@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873377;
-	b=wViPEQLsmgbklAHy8+ZHOhano02ujF3abImsszOE2q71TxlSy3AZOQkYdVVXK53y67mx
-	 LxNTLWQUUUh/vw8finu1CKgHLCKzfSNxIIrgBNiWiC6PalcYhznNoq4wcqv1f/a1k3gIh
-	 lDoFWzF7yyA4ufNoRiOca3sRMPOFb+Kzkh0Vmf42n0oo8Qn4/KfpmsIRLNY+O5Uni78UD
-	 DCySOq3k+OZMYzoSJZ+r+1YuGDAg4s+E50NsauZb6LBqhelGMiV4waUER/WamtO+IRmoT
-	 bgqMtKqgbOLHdurRVdnBaDbDejnr6EjqaXzYi+w9WzhK19XvWWd9IYaZQkuhj2sEj8Q==
+	t=1797873384;
+	b=suMuw6SKQslUvBFuvdBcGNpk6c7SMMjeV+NsHbQ9plfJiHsAY9zwZugXOoeWwDDpHPN4
+	 o5ccMthBrDFag3DHhOdNoDhS0dtdUmDHa29R9yIwiWqE3v9iDrB6+57OlenoD89nDI7/k
+	 yG80jBuBttkSkBXaBcSotKbi+1m/TzhBJPM3zTGjPuOaLvdeZkGs5oep+THB5Ge/PpAGV
+	 qbWx6KorLYU9BqZF3dLmu/GsSdmi7d1/M2R/flCmiDDH/fkYJVf8A/ukGWszW0gclDtNC
+	 8dVmPHEwYSJpIIGcmfOz4lPkRzhQttSruNbLmUSbmeTCIiAh9YZH9ZrzMQvc2ZXfNFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
-	b=PB7qssZdsXB9B7ERJ3kU0Ja3EQwwV3U0BAhgDGlN9c/UfQYvGkKEJjvlFsdhz4Uk7RF8
-	 tR/q/D8zu5MN3VKutvKION1Rhts8KkjBHgTlYkC4RyCsrfHnTkwC94aKoKJYJsN8ed7gq
-	 D9zit/N73Vtve9AGhad928+63KecBZSjdMGsHKdIXLUn4HhxJ6303u43BSAfSw9nuJ915
-	 UvmVdDd/1miG4Ow1urfUG914j5znV5VOJJuuCdeJlFIXZZJpAXbLuilAZ/vo4y+nCKt9M
-	 9wcQIbBdtvXC4Rl2czFIMzVutOA1IXrY/Eo0XprpKLMtiDSF8nJ1daym3BBvvzJyWhQ==
+	bh=LbGCViy8RDLoLOAsXdQxTIMqJhud+U70pvDGHg1eYNM=;
+	b=DETPgbAXrKh//7w683V8QAMD1DkKCUGw9qwxGBqgpVPyoMDnutDMgRH1Fm+ZaK1l+XPm
+	 7gGsDJ3YNSxy4WgllF8OQEPL34B9goHiZejMMjvtwsy8L8FyiAWUxCgenCn/dLSW5VMoF
+	 /cwImqMSd98rYtnsmJP7NaYo1QaBrNLKTZ3Om3Ok0H5EdVvXRAtqGFgVLHxHru+nA2JJs
+	 39edRtwlcJj+lOVbmevF3z4Q6G1ijj5FxfKGHbS/Qe03CNVSngxKd3rB18TG4BgA/6FIL
+	 SRgxJ4LuOXJY+Xf+i/QzLhN0t2VKA9aACzE7mN947hKSfVh41n1C1GiBLq+W0+W1Emg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3sSlXKx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E72606CBA3;
-	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F296606DA57;
+	Mon, 21 Dec 2026 17:16:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75911F000D9;
-	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3sSlXKx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4AB1F00ACA;
+	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873377;
-	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
+	s=k20260515; t=1797873384;
+	bh=LbGCViy8RDLoLOAsXdQxTIMqJhud+U70pvDGHg1eYNM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Di4EvIF3gHgboBgn5QkUcxsgs0Xv+w7z22/J1pm75afecTPgsa3t0P9kcnRM2Xzn4
-	 SWnwCauI8Vw8vgeXfWSWDeHSt3dHBu0yUnJFB5+LQ/zQMCDJLUSrdbIyK9cjoH4CQ9
-	 8xj3GR2wMyfHk57LUQUvhJ7EtqffJtgFbtgZwOALeSuytAuQOCnQvvATYA6AFDqZ6v
-	 KzybMGH75xbEEOw5bQm+g99yG81l2QqKqPW/GqTSg/dR5Hf0vs8tSRDorInblYyrBD
-	 mQWEwi0z0N3pfGyNoqzXOv1xkE7yltGViB/TBJ8vOJzsFefqRBDahCec681z1a+zv5
-	 vzsXgAWci+oxA==
+	b=j3sSlXKx+M3PQSl+83L17Cn7ZeHA3c20Yn1peYTp+uvL+/hHvyqsypWwakk/mrDTr
+	 UinuTnyPku06M3IR8gHQwn/j/B0xUhnMw4S8WpZvVO3VX92NCJ8/QdxyIvpwQcnENy
+	 Z6Hqo5cQO/44EETe0t5wuiXScC0kT/bRAbWZSewHpADm8ZkdTpDqLupP6XMLpUMWCX
+	 QHJn5jfCYioSIVbQDeRFjV9cs8/IBsFG8BwhSQL9GTfQzxlHZ7m2T1+V78TeTPnHAw
+	 A2Pfl7SAhxL93HXfOdb8b5hy+gVMR1R8ijplEuejMBlPkcsmyYKQNIgosnGsBiFoh+
+	 H8L1vEE7nOfXg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	kadlec@netfilter.org,
+	fw@strlen.de,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: set SP in reg connectivity with any channel
-Date: Mon, 21 Dec 2026 11:50:13 -0500
-Message-ID: <20261221171316.1184659-98-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netfilter: nfnetlink: use GFP_KERNEL_ACCOUNT
+Date: Mon, 21 Dec 2026 11:50:17 -0500
+Message-ID: <20261221171316.1184659-102-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,318 +76,390 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit c8189e0929509c743e104de9cec236d2af5fa5e3 ]
+[ Upstream commit ef2344e67c0cfa4add7edba89881e9ccddad31c0 ]
 
-The regulatory connectivity element is informational and for
-debug, per spec, but that didn't stop some situations/tests
-from requiring certain bits to be set, notably the SP bit to
-be set if any channel is available for AFC client behaviour,
-even if that seems to reduce the utility of the bit.
+GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
+GFP_KERNEL by GFP_KERNEL_ACCOUNT.
 
-Set the bit accordingly by initialising the flags to NO_AFC
-and then masking for all enabled channels.
+Use GFP_KERNEL_ACCOUNT for objects that are created from nfnetlink
+subsystems.
 
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `c8189e092950` to the checked-out **Linux
-v7.3.6** tree. When one enabled 6 GHz channel permits AFC client
-operation and another forbids it, this tree sends an association request
-that marks the Standard Power (SP) indication **valid but clear**. The
-patch sets SP for that case, as required by the situations and tests the
-author describes. It applies cleanly, and testing the local helper
-confirmed that only the SP value changes. The recommendation rests on
-the incorrect capability advertisement. An access point rejecting a
-connection because of it remains unverified. [Local element
-writer](/home/sasha/linux-cve/net/mac80211/util.c:2709) · [Original
-submission](https://lore.kernel.org/linux-wireless/20260930120507.2ba7e2
-905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/)
+**Backport `ef2344e67c0c` to the checked-out Linux v7.3.6 tree.** A
+process can create persistent Netfilter objects whose slab memory
+escapes its memory cgroup’s accounting. On this tree, the patch adds the
+accounting flag at all six affected allocations, applies without
+adjustment, and compiles with all four affected subsystems enabled. The
+reason to backport is enforcement of an existing resource limit. I found
+no report of a host crash or OOM attributable to these sites.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Verb `set`. Advertise SP
-when any enabled 6 GHz channel permits AFC client operation. |
-| 1.2 Tags | In order, `Signed-off-by` Johannes Berg
-`<johannes.berg@intel.com>`, `Reviewed-by` Emmanuel Grumbach
-`<emmanuel.grumbach@intel.com>`, `Signed-off-by` Miri Korenblit
-`<miriam.rachel.korenblit@intel.com>`, [`Link` to the submission](https:
-//patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4
-537c8c8e2aeb7415@changeid), and `Signed-off-by` Johannes Berg
-`<johannes.berg@intel.com>`. No `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailers. |
-| 1.3 Body | Berg describes the element as informational and reports
-that some situations and tests require SP when any channel permits AFC
-client behavior. He proposes intersecting channel restrictions. The
-message gives no affected version, named test, device, crash trace, or
-failed association. |
-| 1.4 Hidden fix | This is a correctness fix despite the subject’s
-neutral verb. The existing aggregation produces a demonstrably different
-capability indication for mixed channel permissions. |
+- **1.1 Record:** Subsystem `netfilter: nfnetlink`. Action `use`. The
+  stated intent is to charge allocations made on behalf of nfnetlink
+  requests to the active memory cgroup.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
+  <pablo@netfilter.org>`. The commit has no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author describes a preference for
+  `GFP_KERNEL_ACCOUNT` and identifies the allocations to change. The
+  message gives no affected version, observed symptom, reproducer, or
+  test result.
+- **1.4 Record:** The understated wording covers a correctness fix. The
+  local allocator skips the cgroup charge for ordinary unaccounted slab
+  allocations. Several of these objects survive the request that created
+  them, so their memory stays outside the requesting cgroup’s limit.
+  [Allocation guidance](/home/sasha/linux-cve/Documentation/core-
+  api/memory-allocation.rst:53) · [Slab charge
+  decision](/home/sasha/linux-cve/mm/slub.c:2507)
 
-## Phase 2 — Diff and behavior
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `net/mac80211/util.c`, **2 insertions and 2
-deletions**, entirely inside `ieee80211_put_reg_conn()`. |
-| 2.2 Hunks | The first hunk initializes `flags` to
-`IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT`. The second changes `\|=` to `&=` in
-the enabled-channel loop. Both affect normal association-frame
-construction. |
-| 2.3 Mechanism | The old OR retains the prohibition if **any** enabled
-channel has it. The new AND retains it only if **every** enabled channel
-has it. The existing final test sets SP when the prohibition is clear. |
-| 2.4 Quality | A compiled test of the original and patched local
-helpers passed **4,682 cases**. All **1,912** differing cases had mixed
-enabled-channel permissions. Each difference was exactly `0x07` → `0x0f`
-in the element’s final byte. A missing band, an empty band, or all
-channels disabled produced no element in either version. |
+**2.1 Record:** Four files, five functions, six allocations, **9
+insertions and 6 deletions**. All changes are in Netfilter.
 
-## Phase 3 — Git history
+**2.2 Record:** Each hunk changes a normal control-plane allocation from
+explicit or default `GFP_KERNEL` to `GFP_KERNEL_ACCOUNT`.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `a3262f61d102` introduced both the zero initializer and
-the OR. It deliberately aggregated restrictions across the band.
-Ancestry places it in **v7.3-rc1**, and it is an ancestor of local
-`HEAD`. The earlier `a11ec0dc920b` introduced the element using the
-individual channel’s flags. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
-inspected the blame-identified commit directly. Its diff shows the
-transition from a single channel to the band-wide scan. |
-| 3.3 File history | The local file history contains `a3262f61d102` and
-subsequent unrelated changes. Comparing the complete helper showed that
-local `HEAD` matches the candidate’s upstream parent byte for byte. |
-| 3.4 Author | `MAINTAINERS` lists Johannes Berg as the mac80211
-maintainer. He authored both the band-wide scan and this correction. The
-author-filtered history also shows regular mac80211 contributions.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The band-wide helper and flag definitions are
-present locally. The patch requires no companion change. |
-
-## Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
-revision, **v1**, posted September 30, 2026. Both `b4 -m` and a separate
-Lore thread retrieval returned one message. The retrieved thread
-contains no reply, objection, revision request, or stable nomination.
-[Patch thread](https://lore.kernel.org/linux-wireless/20260930120507.2ba
-7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/) |
-| 4.2 Review | `b4 dig -w` and the message headers identify Miri
-Korenblit as sender, Berg as the maintainer addressed, and `linux-
-wireless`, Berg’s Intel address, and Emmanuel Grumbach on Cc. Grumbach
-supplied the review trailer. |
-| 4.3 Bug report | The commit links to the patch submission. The
-retrieved material contains the author’s account of the bit requirement.
-Independent verification of a particular test failure, affected AP, or
-user count was unavailable. |
-| 4.4 Series | The matching submission is a standalone, unnumbered
-`[PATCH wireless-next]`. The earlier change introducing the scan is a
-separate submission. |
-| 4.5 Stable discussion | Stable-list subject and identifier searches
-found no discussion specific to this SP calculation. A related thread
-concerns the four bytes reserved for the element, a separate sizing
-issue. |
-
-## Phase 5 — Call path and regulatory behavior
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `ieee80211_put_reg_conn()` is the sole modified
-function. |
-| 5.2 Callers | Its single direct caller is
-`ieee80211_add_link_elems()`, guarded by `if (link)`. The main
-association link supplies that pointer. Per-STA profile construction
-passes `NULL`. [Call site](/home/sasha/linux-
-cve/net/mac80211/mlme.c:2309) |
-| 5.3 Callees | The helper reads the 6 GHz channel flags and calls
-`skb_put_u8()` four times to append the element. It does not write
-channel flags or select a transmit power. [Element
-writer](/home/sasha/linux-cve/net/mac80211/util.c:2721) |
-| 5.4 Reachability | `NL80211_CMD_ASSOCIATE` reaches
-`cfg80211_mlme_assoc()`, the mac80211 association callback, and
-`ieee80211_mgd_assoc()`. Managed-station work proceeds through
-`ieee80211_do_assoc()`, `ieee80211_send_assoc()`, and the link-element
-builder. This is the ordinary association and reassociation request
-path. [Netlink operation](/home/sasha/linux-
-cve/net/wireless/nl80211.c:20069) · [Frame
-construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2684) |
-| 5.5 Similar patterns | The symbol search found one SP-value writer.
-Separately, cfg80211 checks the **individual channel’s** AFC restriction
-when evaluating an SP access point. That check continues to apply with
-this patch. [Per-channel check](/home/sasha/linux-
-cve/net/wireless/scan.c:2310) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`; the Makefile
-independently reports `7.3.6`. `HEAD` is `1a0388846138`. The OR
-aggregation is present at [util.c:2728](/home/sasha/linux-
-cve/net/mac80211/util.c:2728). |
-| 6.2 Application | `git apply --check --verbose` accepted both hunks
-with a 22-line offset and no edits. Applying them to a temporary copy
-produced a helper byte-identical to the upstream candidate. |
-| 6.3 Related fixes | Local history includes `1373f94148a5`, which fixed
-element-size accounting. The current function body and path-limited
-history confirm that the SP aggregation still needs correction. |
-
-## Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to managed stations using the
-mac80211 wireless stack. `CONFIG_MAC80211` builds the affected code and
-depends on `CFG80211`. |
-| 7.2 Activity | The last 20 commits touching local `net/mac80211/`
-include fixes to beacon allocation, encryption tailroom, station
-addressing, and mesh handling. The subsystem is active. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | The output changes for mac80211 stations with at
-least one enabled 6 GHz channel permitting AFC client operation and
-another forbidding it. The association itself can be on another band
-because the helper explicitly consults the radio’s 6 GHz band. |
-| 8.2 Trigger | Building an association or reassociation request with
-that channel mix deterministically produces the difference. The direct
-netlink operation requires `CAP_NET_ADMIN` in the relevant namespace.
-Deployment frequency is unknown. |
-| 8.3 Severity | **LOW operational severity on the available evidence.**
-The verified failure is an incorrect, explicitly valid capability
-indication in a transmitted management frame. The author reports that
-the bit is checked. A connection failure or regulatory violation was not
-established. |
-| 8.4 Trade-off | **Modest benefit, very low implementation risk.** The
-patch corrects the advertised capability for affected stations. Testing
-isolated the change to one bit, and source inspection confirmed that
-per-channel eligibility is enforced separately. |
-
-## Phase 9 — Stable rules and decision
-
-**9.1 Record:** The evidence for backporting is a reproducible protocol-
-output error introduced in this release line, a maintainer-authored and
-reviewed correction, a clean application, and a verified one-bit effect.
-The limiting evidence is that the element is advisory and the thread
-documents no field outage. The affected device population and hardware-
-level outcome remain unverified.
-
-**9.2 Record:**
-
-| Criterion | Result | Basis |
+| File | Function | Before → after |
 |---|---|---|
-| Obviously correct and tested | PASS | The AND implements the stated
-any-permitted-channel rule. Compiled helper tests verified the emitted
-bytes and boundary cases. |
-| Fixes a real bug affecting users | PASS | On the normal station
-association path, a mixed channel set produces an SP capability false
-negative. |
-| Important enough for stable | PASS | The regression affects a
-capability explicitly marked valid in association requests, and the
-author reports consumers that require the corrected value. This is a
-narrow protocol compatibility benefit. |
-| Small and contained | PASS | Two insertions and two deletions in one
-helper. |
-| No new feature or API | PASS | Corrects the value of an existing bit
-in an existing element. |
-| Applies to this tree | PASS | Both hunks apply directly to v7.3.6. |
+| [nfnetlink_acct.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_acct.c:115) `+1/−1` | `nfnl_acct_new` |
+Charges a newly created named counter, including its optional quota
+storage. The counter is linked into the network namespace’s list. |
+| [nfnetlink_cthelper.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_cthelper.c:338) `+2/−1` |
+`nfnl_cthelper_update_policy_all` | Charges the temporary expectation-
+policy array. The handler validates entries before updating the helper
+and frees the array before returning. |
+| [nfnetlink_cttimeout.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_cttimeout.c:74) `+5/−3` across both hunks |
+`ctnl_timeout_parse_policy` | Charges the temporary attribute table used
+to parse a timeout policy. The parser frees it before returning. |
+| Same file | `cttimeout_new_timeout` | Charges both the named timeout
+wrapper and its separately allocated protocol policy. Both survive
+successful creation. |
+| [nfnetlink_osf.c](/home/sasha/linux-
+cve/net/netfilter/nfnetlink_osf.c:328) `+1/−1` | `nfnl_osf_add_callback`
+| Charges the fingerprint allocation. The handler frees a duplicate and
+retains a new entry on the fingerprint list. |
 
-**9.3 Record:** No device-ID, hardware-specific quirk, device-tree,
-build, or documentation exception is needed. The ordinary bug-fix
-criterion applies. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:11)
+- **2.3 Record:** The bug is missing resource accounting.
+  `GFP_KERNEL_ACCOUNT` adds exactly `__GFP_ACCOUNT`. With kernel-memory
+  accounting active, the allocator uses the current object cgroup and
+  charges non-root usage. [Flag definition](/home/sasha/linux-
+  cve/include/linux/gfp_types.h:372) · [Object
+  charge](/home/sasha/linux-cve/mm/memcontrol.c:3617)
+- **2.4 Record:** The fix is surgical. Sizes, zeroing, locking,
+  ownership and cleanup are preserved. A charge can now fail under
+  cgroup pressure, and every changed allocation already handles failure
+  with `-ENOMEM` or the appropriate unwind. A before-and-after
+  preprocessor check confirmed that the accounting bit was the only GFP
+  bit added at each site.
 
-**9.4 Record:** The incorrect advertisement is sufficient to justify the
-contained correction in this checkout. The decision does not depend on
-inferring a failed connection.
+### Phase 3 — Git history
 
-## Verification
+- **3.1 Record:** Blame and originating diffs distinguish the age of the
+  allocations from the age of the accounting rule. The OS fingerprint
+  allocation originated in `11eeef41d5f6` (v2.6.31), the counter in
+  `9413902796f5` (v3.3), and the named timeout in `50978462300f` (v3.4).
+  The quota-sized counter dates to `683399eddb9f` (v3.16). Memcg adopted
+  opt-in `__GFP_ACCOUNT` in `a9bb7e620efd` (v4.5). The helper and
+  timeout scratch arrays moved from stack to heap in `1446385904ad` and
+  `8039ab43eeac` (both v4.17). The timeout wrapper and policy became
+  separate allocations in `7d6a9cdb8d3a` (v7.2). All these commits are
+  ancestors of local `HEAD`.
+- **3.2 Record:** No `Fixes` target was supplied. The originating diffs
+  above establish the relevant history independently.
+- **3.3 Record:** Recent changes include allocator spelling conversions,
+  a timeout module-unload fix (`fec9b1de0d02`), and a helper
+  expectation-limit fix (`278296b69fae`). The candidate was submitted in
+  a series, but its six flag changes stand alone.
+- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer and
+  a regular author in the local subsystem history. He also authored the
+  adjacent x_tables accounting change, `ba100f6f2a02`. [Netfilter
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:18837)
+- **3.5 Record:** No prerequisite backport is needed. The typed
+  allocators accept explicit GFP flags in this checkout, and the four
+  local file blobs exactly match the candidate’s parent.
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. Read the full Git message and trailers, then compared them
-  with the submitted mail.
-- **Phase 2.** Inspected `git show --numstat --patch`, the complete
-  helper, and the kernel flag definitions. Compiled both versions
-  against a minimal socket-buffer stub and checked complete output bytes
-  for a missing band and every list of zero to four channels combining
-  disabled, AFC-prohibited, and an unrelated flag. All 4,682 cases
-  passed.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  commits, checked release and `HEAD` ancestry with `git merge-base
-  --is-ancestor`, and reviewed file-, subject-, and author-limited
-  history plus `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the saved mail and independently retrieved the thread with `lei`.
-  Direct web fetches failed, HTTP archive searches returned 403, and an
-  initial `lei` text-output invocation failed. The retried mbox queries
-  succeeded for the thread, related subjects, bug-report terms, and
-  stable identifiers. The IEEE search was blocked, so the specification
-  characterization is attributed to the author.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the netlink callback, station work, frame builder,
-  element writer, and cfg80211 per-channel eligibility check.
-- **Phase 6.** Checked `git describe`, Makefile version fields, `HEAD`,
-  file status, scoped history, clean patch application, and complete
-  helper identity before and after applying the patch to a temporary
-  copy.
-- **Phase 7.** Read mac80211 Kconfig and Makefile entries and the latest
-  20 local subsystem commits.
-- **Phase 8.** Checked the association-link guard, association and
-  reassociation subtypes, transmission call, netlink permission check,
-  and per-channel flag handling. No hardware or end-to-end association
-  test was performed.
-- **Phase 9.** Compared the verified scope, behavior, review, testing,
-  and applicability with the checked-out stable rules. The local
-  checkout was not modified.
+### Phase 4 — Mailing lists
+
+- **4.1 Record:** `b4 dig` matched the September 11 net-next submission
+  by patch ID. `b4 dig -a` found that submission only. A broader archive
+  search found the earlier August 21, September 3 and September 7 nf-
+  next revisions. Those three have identical patch IDs. The final
+  submission adapts the timeout-wrapper hunk to the intervening
+  `kzalloc_obj()` conversion. I found no later revision or objection to
+  this patch in the retrieved threads. [First
+  posting](https://lore.kernel.org/netfilter-
+  devel/20260821143827.183963-2-pablo@netfilter.org/) ·
+  [v2](https://lore.kernel.org/netfilter-
+  devel/20260903113413.1122606-2-pablo@netfilter.org/) ·
+  [v3](https://lore.kernel.org/netfilter-
+  devel/20260907185552.1422008-2-pablo@netfilter.org/) · [Final
+  submission](https://lore.kernel.org/netfilter-
+  devel/20260911084437.1838161-4-pablo@netfilter.org/)
+- **4.2 Record:** `b4 dig -w` showed both `netfilter-devel` and
+  `netdev`, Netfilter co-maintainer Florian Westphal, and networking
+  maintainers among the recipients. The retrieved thread contains an
+  automated application notice. It supplies no independent review or
+  test endorsement for this patch.
+- **4.3 Record:** Neither the commit nor the retrieved discussions
+  identify a reporter, affected deployment, or incident count. The user
+  impact follows from the allocation and charging code.
+- **4.4 Record:** The final posting was patch 3/8. The cover letter
+  describes a broader memcg accounting effort across x_tables,
+  nfnetlink, nf_tables, synproxy, sysctl, NAT and conncount. The other
+  patches are unnecessary to charge these six allocations. [Series cover
+  letter](https://lore.kernel.org/netfilter-
+  devel/20260911084437.1838161-1-pablo@netfilter.org/)
+- **4.5 Record:** Stable-archive searches by subject and commit ID found
+  no nomination, objection, or reason to withhold the patch. An
+  independent query for the v7.3.6 release returned results from the
+  same archive.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** The five modified functions are listed in Phase 2. The
+  patch adds no function.
+- **5.2 Record:** The accounting, timeout-create and fingerprint-add
+  functions are registered Netfilter netlink callbacks. The helper
+  update reaches `nfnl_cthelper_update_policy_all` through
+  `nfnl_cthelper_new` → `nfnl_cthelper_update` →
+  `nfnl_cthelper_update_policy`. Both `cttimeout_new_timeout` and
+  `cttimeout_default_set` call the timeout parser. The affected
+  operations use `NFNL_CB_MUTEX` dispatch. [Netfilter
+  dispatcher](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:281)
+- **5.3 Record:** Counter, timeout and fingerprint creation publish
+  retained objects with `list_add_tail_rcu`. The helper update calls
+  `nfnl_cthelper_update_policy_one` before copying validated values. The
+  timeout parser calls `nla_parse_nested_deprecated` and the protocol’s
+  `nlattr_to_obj`. Both scratch allocations have matching `kfree` calls.
+- **5.4 Record:** Userspace netlink sends reach the kernel receiver
+  through `netlink_unicast_kernel`, then `nfnetlink_rcv` dispatches the
+  request. The receiver checks `CAP_NET_ADMIN` in the network
+  namespace’s owning user namespace. Helper updates and OS fingerprint
+  additions also require that capability in the initial user namespace.
+  Accounting and named timeouts are therefore relevant to delegated
+  network administrators. [Netlink capability check](/home/sasha/linux-
+  cve/net/netlink/af_netlink.c:899) · [Netfilter receive
+  gate](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650) · [Initial-
+  namespace check](/home/sasha/linux-cve/kernel/capability.c:413)
+- **5.5 Record:** The local helper-create path already uses
+  `GFP_KERNEL_ACCOUNT` for its two persistent allocations. This patch
+  extends charging to that helper’s temporary update array. [Existing
+  helper allocations](/home/sasha/linux-
+  cve/net/netfilter/nfnetlink_cthelper.c:233)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile confirms `7.3.6`. All six original
+  allocation expressions are present.
+- **6.2 Record:** The upstream diff passed `git apply --check` on the
+  checkout. In a temporary copy of local `HEAD`, the unmodified patch
+  applied and all four affected x86-64 objects compiled with
+  `CONFIG_MEMCG=y` and the four affected Netfilter options enabled.
+- **6.3 Record:** The original expressions, identical parent blobs and
+  scoped history show that this checkout has no equivalent fix at the
+  six sites.
+
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **IMPORTANT**, configuration-specific networking code.
+  These allocations serve Netfilter administration. Packet processing
+  does not perform the six changed allocations.
+- **7.2 Record:** The subsystem is active. The 20 most recent local
+  `net/netfilter` history entries include November fixes to nfnetlink,
+  conntrack, flowtable and nftables. The allocation history in Phase 3
+  establishes that the accounting gap predates that activity.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is workloads in memory cgroups
+  using one or more of `CONFIG_NETFILTER_NETLINK_ACCT`,
+  `CONFIG_NF_CT_NETLINK_HELPER`, `CONFIG_NF_CT_NETLINK_TIMEOUT`, or
+  `CONFIG_NETFILTER_NETLINK_OSF`. The checkout’s existing `.config`
+  disables `CONFIG_MEMCG`. I enabled it in the isolated test build
+  because the verdict covers configurations supported by the tree.
+  [Netfilter build mappings](/home/sasha/linux-
+  cve/net/netfilter/Makefile:27)
+- **8.2 Record:** The trigger is an authorized create, update, or
+  default-policy operation that reaches an affected allocation. It
+  requires no race. A caller lacking the applicable capability fails the
+  receive check. Deployment frequency is unverified.
+- **8.3 Record:** **HIGH for workloads relying on memory-limit
+  enforcement.** Persistent objects occupy kernel memory after the
+  request completes, while their allocation cost is excluded from the
+  requesting cgroup’s charge. The two temporary arrays have a smaller,
+  request-lifetime impact. A host OOM, crash, or privilege escalation is
+  unverified and carries no weight in the verdict. [Cgroup hard-limit
+  semantics](/home/sasha/linux-cve/Documentation/admin-
+  guide/cgroup-v2.rst:1403)
+- **8.4 Record:** The benefit outweighs the low regression risk. The
+  patch brings retained object memory under the configured limit. The
+  principal behavior change is that a request can encounter memory
+  pressure or fail when the cgroup cannot pay the charge. The handlers
+  already implement those failure paths.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the verified charge
+  omission, persistent object lifetimes, namespace-delegated
+  reachability, exact applicability, and successful targeted build. The
+  qualifications are limited configuration scope, capability checks, and
+  the smaller benefit for scratch buffers. Runtime accounting
+  measurements, deployment incidence and independent testing remain
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | All six preprocessed allocations
+gained only the accounting bit. All four patched objects compiled.
+Testing was compile-time. |
+| Fixes a real user-affecting bug | PASS | Persistent allocations are
+omitted from the requesting cgroup’s charge. |
+| Important issue | PASS | The omission weakens enforcement of a
+configured memory limit. |
+| Small and contained | PASS | Four related files, `+9/−6`, 72 diff
+lines with standard context and headers. |
+| No new feature or API | PASS | Uses the existing memory controller and
+allocation flag. |
+| Applies to the local tree | PASS | Exact preimage, clean application
+and successful object builds. |
+
+- **9.3 Record:** No exception category applies. This qualifies as a
+  resource-accounting fix.
+- **9.4 Record:** Backport the candidate as submitted to v7.3.6.
+
+### Verification
+
+| Phase | Verification action and result |
+|---|---|
+| 1 | Located the candidate by exact subject in path-limited history.
+Read `git show -s --format=fuller` and checked its body and sole trailer
+against the submitted mail. |
+| 2 | Compared `git show --numstat`, the function-context diff and the
+standard-context diff. Read the GFP definitions, slab cache selection,
+charge failure handling and each allocation’s unwind path. |
+| 3 | Blamed all six sites, inspected originating and conversion diffs,
+and checked release boundaries and local ancestry with `git merge-base
+--is-ancestor`. Inspected path-limited file, function and author
+histories and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient and mbox modes.
+Direct web fetches failed with HTTP 403. The `b4` and `liblore` archive
+queries recovered the threads. Compared the earlier patch IDs and diffed
+v3 against the final posting. Stable-list searches returned no match,
+and the release query verified the index answered. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+the netlink receiver, callback registrations, helper and parser callers,
+capability gates, list insertion, deletion and scratch frees. |
+| 6 | Checked `git describe HEAD`, the Makefile, all four Git blob IDs,
+the working-tree diff and `git apply --check`. Initial scratch-build
+attempts omitted build-support files. After adding those files from the
+same `HEAD`, the build succeeded. Confirmed all four outputs were x86-64
+ELF objects. |
+| 7 | Read Netfilter Kconfig and Makefile mappings and examined the 20
+most recent path-limited subsystem commits. |
+| 8 | Followed the slab charge through `current_obj_cgroup()` and
+`obj_cgroup_charge_pages()` to the memory counter. Compared the local
+cgroup documentation, capability checks, and persistent and temporary
+object lifetimes. |
+| 9 | Compared baseline and patched preprocessor output at each
+allocation, verified the six flag assertions, rebuilt the patched
+objects, and checked the local stable rules. No patched kernel was
+booted. |
 
 **YES**
 
- net/mac80211/util.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/netfilter/nfnetlink_acct.c      | 2 +-
+ net/netfilter/nfnetlink_cthelper.c  | 3 ++-
+ net/netfilter/nfnetlink_cttimeout.c | 8 +++++---
+ net/netfilter/nfnetlink_osf.c       | 2 +-
+ 4 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 6b9349a4ec6d6..5f384cd9b9994 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -2735,13 +2735,13 @@ int ieee80211_put_he_cap(struct sk_buff *skb,
- void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
- 			    struct sk_buff *skb)
- {
-+	u32 flags = IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT;
- 	struct ieee80211_local *local = sdata->local;
- 	u8 reg_conn = IEEE80211_REG_CONN_LPI_VALID |
- 		      IEEE80211_REG_CONN_LPI_VALUE |
- 		      IEEE80211_REG_CONN_SP_VALID;
- 	struct ieee80211_supported_band *sband;
- 	bool available_channels = false;
--	u32 flags = 0;
- 	int i;
- 
- 	sband = local->hw.wiphy->bands[NL80211_BAND_6GHZ];
-@@ -2751,7 +2751,7 @@ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
- 	for (i = 0; i < sband->n_channels; i++) {
- 		if (sband->channels[i].flags & IEEE80211_CHAN_DISABLED)
- 			continue;
--		flags |= sband->channels[i].flags;
-+		flags &= sband->channels[i].flags;
- 		available_channels = true;
+diff --git a/net/netfilter/nfnetlink_acct.c b/net/netfilter/nfnetlink_acct.c
+index 8ff1e0ad5cb0d..1a366fbd81332 100644
+--- a/net/netfilter/nfnetlink_acct.c
++++ b/net/netfilter/nfnetlink_acct.c
+@@ -112,7 +112,7 @@ static int nfnl_acct_new(struct sk_buff *skb, const struct nfnl_info *info,
+ 		size += sizeof(u64);
  	}
+ 
+-	nfacct = kzalloc(sizeof(struct nf_acct) + size, GFP_KERNEL);
++	nfacct = kzalloc(sizeof(struct nf_acct) + size, GFP_KERNEL_ACCOUNT);
+ 	if (nfacct == NULL)
+ 		return -ENOMEM;
+ 
+diff --git a/net/netfilter/nfnetlink_cthelper.c b/net/netfilter/nfnetlink_cthelper.c
+index 5b6a09f46903f..a09b2fdbf9b4e 100644
+--- a/net/netfilter/nfnetlink_cthelper.c
++++ b/net/netfilter/nfnetlink_cthelper.c
+@@ -335,7 +335,8 @@ static int nfnl_cthelper_update_policy_all(struct nlattr *tb[],
+ 	struct nf_conntrack_expect_policy *policy;
+ 	int i, ret = 0;
+ 
+-	new_policy = kmalloc_objs(*new_policy, helper->expect_class_max + 1);
++	new_policy = kmalloc_objs(*new_policy, helper->expect_class_max + 1,
++				  GFP_KERNEL_ACCOUNT);
+ 	if (!new_policy)
+ 		return -ENOMEM;
+ 
+diff --git a/net/netfilter/nfnetlink_cttimeout.c b/net/netfilter/nfnetlink_cttimeout.c
+index e751f2b9c51d4..c667a29d92f1d 100644
+--- a/net/netfilter/nfnetlink_cttimeout.c
++++ b/net/netfilter/nfnetlink_cttimeout.c
+@@ -71,7 +71,8 @@ ctnl_timeout_parse_policy(void *timeout,
+ 	struct nlattr **tb;
+ 	int ret = 0;
+ 
+-	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1);
++	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1,
++			  GFP_KERNEL_ACCOUNT);
+ 
+ 	if (!tb)
+ 		return -ENOMEM;
+@@ -150,14 +151,15 @@ static int cttimeout_new_timeout(struct sk_buff *skb,
+ 		goto err_proto_put;
+ 	}
+ 
+-	timeout = kzalloc_obj(*timeout);
++	timeout = kzalloc_obj(*timeout, GFP_KERNEL_ACCOUNT);
+ 	if (timeout == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_proto_put;
+ 	}
+ 
+ 	timeout->timeout = kzalloc(sizeof(*timeout->timeout) +
+-				   l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
++				   l4proto->ctnl_timeout.obj_size,
++				   GFP_KERNEL_ACCOUNT);
+ 	if (!timeout->timeout) {
+ 		ret = -ENOMEM;
+ 		goto err;
+diff --git a/net/netfilter/nfnetlink_osf.c b/net/netfilter/nfnetlink_osf.c
+index 92002079f8eab..e4835b0f4bb1a 100644
+--- a/net/netfilter/nfnetlink_osf.c
++++ b/net/netfilter/nfnetlink_osf.c
+@@ -325,7 +325,7 @@ static int nfnl_osf_add_callback(struct sk_buff *skb,
+ 	    !memchr(f->version, 0, MAXGENRELEN))
+ 		return -EINVAL;
+ 
+-	kf = kmalloc_obj(struct nf_osf_finger);
++	kf = kmalloc_obj(struct nf_osf_finger, GFP_KERNEL_ACCOUNT);
+ 	if (!kf)
+ 		return -ENOMEM;
  
 -- 
 2.53.0
