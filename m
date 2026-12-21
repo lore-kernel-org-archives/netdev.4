@@ -1,159 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.72
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797886074;
-	b=lo5V5DmKbJ16YiRlYjcTjjTFsu4MML2cRJpzV1/dqnRBVxYwBsfIYJDJTiwtxPKKpUPh
-	 Wkm07VakTMESJiT9MvIOs+gz5edGcG/I0ZPjI5RcwhPpm1Ui2ZtA9a+wPfipf3rOfkPxL
-	 iS6tY97yIeFUwrO0jLVUiePYjBlhrGINox/ixILzb+J+koBvvxuSvdItK62qFKRMq/PJe
-	 p2xZc+hT+aSb19rHxFtG6XvRMQffKl3y6wZdWc/LSlwYurKohu58KifIiovAWSDG0wp0l
-	 JkHNKMtALPAnQSpYS9h241a6z48ULnRO925Q4HHpS2lTx9Fq2yEkYKrYfkrQI6665aw==
+	t=1797886829;
+	b=gwgYU3M8NX5b2hCvpXd5nVYTaEpTbiFMxltudwKBGoRu0rJ6Ypy5D58vcg8cfaENML/9
+	 Mk8Mrh+m+SHzuQsMorOwEMBMeRarWjoWDL3lLcbkRyes9/FberSAHLYOTn26kCilYTyY2
+	 WN6dhSZHmLI82nvFqBetN6tcm8QgTK08zeiUsaeLlgXZfx0z+/jbG/5N5PgYCQP+CK/BD
+	 zcRxnLME3RGzmiqnVj2a6WLDsUGM1dSbzDx3NG09LLeiEwwU0rUau7NU07PwBipYvz4AK
+	 z7ZQGLI9IkvkFnhz0yOdG2pwUQybsPwCnFj2QHIcrNDxqewYZEsHY4+9mu3lSohdFlA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886074;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ChvG16om50VZW5VajmcG6fxdPpqMNYsgoMycu07EhYQ=;
-	b=pUcfH9PL3NLg0M4+N9+8TQf7s7wJYCc7tEVLfiKaBb+dhCwHdzFqFun4ghr7p1q1tWVN
-	 gbr0jetdC/S5nlw30sWuU0MEJRpQor31KwOSzOR0rH+JNo5pwxdVxNVR7Eh7iKBCFLbgl
-	 96mx+yHG1RmT2DhS+dmeathloareB0yNtLuiWle05tBkPmrPHFhmTHNYnDTuR9HPDyyb2
-	 wHqclMVrZpBh6P4GdDTRQo+rpCy1ZMHRJEdl3djOVmV7kg9oDPnLuaIsi1qbXaVN1d7AY
-	 rWfV9WLrt2UXVZ7B87Sn0/euxol1aQ9CbiaYPAFdBloBjHU6aVH/V6CmjjVQXGTbYYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Vf3HIhu9e8F1OSpdqgbyNy5Bf3uIv8FXhG3tOrnjyak=;
+	b=leM+3m2GxMdhGLNapC5h4hyC3eO/iaGyyskJgPFuW1XZM22fs8x+AEky+OEuCvOBCSA7
+	 gBqwRSGV50+szrMwi9g8UM3y9+KeVPo7UfVv1yAZ+umu0VZgomOCEjcGtYH9aWWte+zoU
+	 lKJf47S7uuzXjgpDGbao3ABejRgPuSZtBjoUjybdQ5G3Ke+dVa/nlmVTGfaplP14RHWZd
+	 H2uCS2TO78bcX2w+COtSllmC4knhIGcuckyTppSHyOovftnQjnKHyGhEKvc400fUN2/m0
+	 RxgaWrWgAft5L6hamumbn1IOY97KT5U5ccGeJqgFUtbO5bm3ZGrpIoaxJ+Zr4gnCbQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microsoft.com;
-	spf=pass smtp.mailfrom=microsoft.com;
-	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=gLnJyO9I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.72
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11023072.outbound.protection.outlook.com [40.93.196.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXeAA7R8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9168F606A31A;
-	Mon, 21 Dec 2026 20:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9168F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C8ED606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 21:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C8ED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=gLnJyO9I
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o+z+CbRKDsYLD/sPvjCBMAa5d94oXo7yX0T0OG2RN0j4lG0Y0rMSIwAi0tVqby4mify+8BNqIyTi322ICL93zi044t4VnXYDrWMrA9/B4iWyAmJOcJDyiM0WjvbE2Ovv6rpIDAH25lVKjohKKb9x+aS3zNahbM1FU8Zp7oeOMYWYkPmusaCbOYncbO7Nfb6jEQ9Ihkr49JOosxhwauYjOpOCOwJqLDy0nNAEeKrx8ZcS3CZ52+qy/GpreWlFYygYeNZRYIWbnmdmjB6EDaostQztJ2hmBh3GkHJ7yRXVS/e62pt9mVz/il8aVGMmHVlj53VR8z1dnwtzuIdcyBRQLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ChvG16om50VZW5VajmcG6fxdPpqMNYsgoMycu07EhYQ=;
- b=QIv7GYc1E4VFvDbO3gCZSCndrTQtvoAztfyvCO+pdsDwvrOMBtJBY5DkXIOI7+opjF7dJYrgL40kGxBWw3S8fWUolFGEW9SGpsuNl8/azVnpMMLFgNInp1ta2V0ax4cTDKYzAwg6mojIa2Oggz9NORnUE2g1iWoDGWw4noHS3+FaFtZe3p3QehtluvNbc7ikr1cEAWj/KTlqBPyVVpxHETD8x6dhNopUVaCkmAJSrB1HnR5b9Gpz1FmlcRiWWkwOH8aAGct8sUIS2uTYd/L4l+1ggER62czeHIZytDiURfLV1U7IZ8HtRUehjbX2nqdI8SAzw0iYvaAcjU1ho38Hiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ChvG16om50VZW5VajmcG6fxdPpqMNYsgoMycu07EhYQ=;
- b=gLnJyO9IhVU4Hs6xzPdzlBuReeDRvym367w7FoIPiDF84Jy1OOBJ8OlfgWvW9/qDD2jgt6Lf0mN9pRXS5svPEmgwXqVU/zqw50ooufClXYkqE+UjCz1Gn6ZjGjQZpsLLYj5BEjlH3ytbh38BvYR8J6tW5+OdRBcwy7psK2FgoPg=
-Received: from DS4PR21MB6867.namprd21.prod.outlook.com (2603:10b6:8:2e5::19)
- by DS4PR21MB5368.namprd21.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 20:47:49 +0000
-Received: from DS4PR21MB6867.namprd21.prod.outlook.com
- ([fe80::ca4d:7155:e45a:3250]) by DS4PR21MB6867.namprd21.prod.outlook.com
- ([fe80::ca4d:7155:e45a:3250%3]) with mapi id 15.21.0779.000; Mon, 21 Dec 2026
- 20:47:49 +0000
-From: Haiyang Zhang <haiyangz@microsoft.com>
-To: Sahil Chandna <sahilchandna@linux.microsoft.com>, "wei.liu@kernel.org"
-	<wei.liu@kernel.org>, Dexuan Cui <DECUI@microsoft.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>, "horms@kernel.org"
-	<horms@kernel.org>, "ernis@linux.microsoft.com" <ernis@linux.microsoft.com>,
-	"gargaditya@linux.microsoft.com" <gargaditya@linux.microsoft.com>,
-	"mawasthi@linux.microsoft.com" <mawasthi@linux.microsoft.com>,
-	"kees+treewide@kernel.org" <kees+treewide@kernel.org>,
-	"schakrabarti@linux.microsoft.com" <schakrabarti@linux.microsoft.com>,
-	"leitao@debian.org" <leitao@debian.org>, "linux-hyperv@vger.kernel.org"
-	<linux-hyperv@vger.kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-rdma@vger.kernel.org"
-	<linux-rdma@vger.kernel.org>
-CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
- reset
-Thread-Topic: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
- reset
-Thread-Index: AQHdkS1zAB42FmNPNE+fV/x+3eARNrdn9c5Q
-Date: Mon, 21 Dec 2026 20:47:49 +0000
-Message-ID:
- <DS4PR21MB6867E8B260D2B4078D6D42B0CA59A@DS4PR21MB6867.namprd21.prod.outlook.com>
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ActionId=4dcc1a73-939d-4baf-9b32-b67c03d053d0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=true;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=Internal;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-12-21T20:44:32Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: DS4PR21MB6867:EE_|DS4PR21MB5368:EE_
-x-ms-publictraffictype: Email
-client-request-id: 8a8b3e9c-2d3d-491c-8d85-75f76d9227a3
-request-id: 99141661-f667-4f55-ea8c-08df5fa3ad06
-x-ms-office365-filtering-correlation-id: 99141661-f667-4f55-ea8c-08df5fa3ad06
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|6133799003|38070700021|22082099003|18002099003|921020|7053199004|7146999003|10067099003|3023799007|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- k3hND0frfe1pN4XFG3H0OlKkUajLHijVrcZXtittD0UMsnHRU+HXuyh9Ld5Oe3w/GY3F5ueEFuheB8RzrA77XJxYXhYMqSJq+/mZGWNWCFyXkXEhrGfJNe9cfuVw8s7nEsDO/un5WAPI2zQg7Dg8HGCC0XQOzHGR7/ZxMm8rpHaVz6kxiO/XhZKsWo2DeKUQ1k9I3+zJYAIxz63bKBS3rtuCglTkFPa3aLgV4/pOtgdYJ/RbgTEjHKgmsX3u9xBVjdRYsQoXjh1Xu1d5mPLvW3nzlrnsaywM6dw+ktt8Hn34rwlYVdzJmUUHmAPXWiKcgSzS8IRPWnZc71jYRm4yZp+21mP+AqY3ZmfmkUq8zNMj4Pd1UGT16qb+Fd+1W6OT5EC/MRNjzRgE/HEjcMNruaE0YFATAzzxoAWJUOLuLOlI2v2cmLLjYlK27nv9eoYtCVtw5VonBYbXCZpoLmjZKWYk4bSK1L/HuDEf07oIn+YXDBvNElCi7r4FtnjBD61wWVMH0LicGlsLZinajUNNpEvUJ1TsREuNTu/7ZqrYv0d2KuEkmgkLWvS5XNvqg8lqvxKTgPPVHm3ZufCgyu4t/BJ+2d41ylK1DStCMyc+zP/msAUEVXTkG2JPy0NWkjIIy+XN0H/5AngHQbTan4znPLbFAWC9CWHBBJ+dSL4WihyDwSPTfQ1LyW/cfO8nrzp/xotKQ9N0SD4CgPS8hs922+fZd+N4zddp32fQJdxIuShRq5+IL7E2tB1CXn9vu061
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(6133799003)(38070700021)(22082099003)(18002099003)(921020)(7053199004)(7146999003)(10067099003)(3023799007)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?6NOcKc+Mgx884FsxLW/fQsYzKngT7OK1NvQaWmxMve40cInaDbU1yxxIx8dW?=
- =?us-ascii?Q?2U14yDsCzrdrvz6Vah8tQqWRyuqOGMN3GaxwPc3PXYSsgYt8uq7/CYNUBZGt?=
- =?us-ascii?Q?uEME9ROVpqN0jFGmUNrJnn1Ng/6rEa4lG/YImBNCQom0jPq11rdDCOIaWWXL?=
- =?us-ascii?Q?YauKLxH12iousPUnl0BjgCf4SGUEttIvfNwhY9r86/8wATyGFPgTydwl9wY8?=
- =?us-ascii?Q?I6+4OM5Nwg107NXQE7KbXhAhzUBhrpiNG8c3TjGInAvwHoe9A09KPsjCog2p?=
- =?us-ascii?Q?20xMNvNcx86DAS/8jvrZgquUCVbMJb2UOtIK1fbOm+u4c2nF/pb7rky4fZeb?=
- =?us-ascii?Q?mfRL77rE9lmlqsXHT5eOKqRG1RXlJw4K1o7nmwhub/yxzjaCKGU4gqdwphv4?=
- =?us-ascii?Q?ljDzVDmgLCcueFqUHInZCk5/ULaKbY1sLXczBb0wRmL4SZb+t3PqZQ39v5v5?=
- =?us-ascii?Q?z+GGuBMWnPuHew3p1fRTQDDNMSJFBIArZkOOWtwvY3GIr19f0lvzeVskEl69?=
- =?us-ascii?Q?GRUbgX5Szc+FBilyRj+9WKWLsGEOZdPjqx7WjMigRPuEX7zaPJtiFg8s1IzU?=
- =?us-ascii?Q?ieoMuhL3z+rgMhjb65OaXl69US7iVp58cKrxivbqi2ViJAlld6J8uooh1kcY?=
- =?us-ascii?Q?0xWNjaHTwXWXJt0qmYqt0rLdv4cVL9+Xcfi8El+q7r4ATTU8zY6YsrTvcHHu?=
- =?us-ascii?Q?F0sRIaMvmk5Y6988iTzNQsaBuRw5r/2oU/iL2Y0QG+NnvGugv9doz9IHYcj2?=
- =?us-ascii?Q?8fWV3M2swxQK5WedAxLfVDZmL3bsdSiwH9/9PVGWquIsFRmMiDsC7ciFTBI4?=
- =?us-ascii?Q?lt3xFUfNlQcw/smg1I7SVb+Gvlh59b4PyFavnpSluVdAQJWUyjD2hdLlL+A9?=
- =?us-ascii?Q?P0ofU8fmvumI+IqkOU9qnslmU6hbKYzc+iHwOCkExwIBLcLbr5tFOhmG0BTu?=
- =?us-ascii?Q?4tltzyHevwTzoEGYHCE6ihDHHlIo2Y2G80AwRZVaMv5AVOrEgi4MKAUDlgDL?=
- =?us-ascii?Q?BrNGnBeNshGsUnAnvmL269EgTYD4ztqswb/agM0QyxigExGFq8pxfcfbmLvq?=
- =?us-ascii?Q?QeV4HGAQv96/3fRISpHkpdE/owY2PGy8OSoWT0fKoX3saAj1csmnff66K+Tb?=
- =?us-ascii?Q?lFVPzU+EYir3f4m0HSwl5t75JEuEXbMBoO+hzcPpN/FROxalvv2aqiBsp28a?=
- =?us-ascii?Q?AqXn51ANipWAZzcUrsf3+rJbsAxVhkmvpPRtww56GjeK1feJQcB+anvYzO0d?=
- =?us-ascii?Q?whxYsgAKjKSOc0sRsgu1WOUquyW/Efk26TOZ/ipU+E/B0GjrtodHzbgWImq5?=
- =?us-ascii?Q?RLEcG8nVHwXF+Rqqf0GKssdYNsvR/u44XU7xPGlAjZzdojUzoPIUUIgofEyw?=
- =?us-ascii?Q?fmzOifvU+Bg1gLkTOgSJXePZ/3GrKUBPOxicXryo/CNmKtp8fTCtx5IKQxcf?=
- =?us-ascii?Q?7lRIHUmbXTnfQWPhz3+snuk4nhAZH0c17W4ttEZ7ZCyFZsjlFq2Mmh8SYUXp?=
- =?us-ascii?Q?0a0x34DtMCvUBEiNNRBOWVW6lHzmUWz75rTwsxtyUrXcdx3Lr+UTzF3NnL+R?=
- =?us-ascii?Q?WAeod+o0qY3Q5IkEXqs0a6dH227AKJ+I9Q+YaDuH/yDIGijgBiu6A4SqqiQC?=
- =?us-ascii?Q?qhCQPyq+p6nnRdtErQcSDa+ObqF7jPjYF4LgGWmWM6E9bf7a3kaWpYxazrb+?=
- =?us-ascii?Q?vH8yoZ0E1wI6wAEiUVsWM2mRr0u5E5JQvumP0OsJoK+jPgSDfVkgjIotribA?=
- =?us-ascii?Q?x4znFpQyvw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXeAA7R8
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso86530a12.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 13:00:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797886827; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i/ZHpA+gtZyNTDMREtKoWUO7V6PnanLZBS0vUVo7wYqMTOVV4mIyff4vVWfFs/Ge13
+         QbomtO4RCuC4abThl/IWyd1LXMczvlz01dPT6TOn4GWkIwBG6LXv9oY/61kz1KxGckAa
+         IdhV5Ei+cEi6oBQcv59MrUkWfKQdplsDT3CMvzpZdCYK/t0zkok1Vdsizuz8ByciUeYj
+         lxpoiK7smEPopgOEg60xwFAvo8zYhZdG54Qm80G3oDj0Pu0rM+m/Gq7oARAbGsSWqK+M
+         mRH7aOPisJ8mq/3nFyL8bxKEVkEZBuGQJHvBM+iRPaHs10wO35gPgnPo65u1rjMary5f
+         59SQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Vf3HIhu9e8F1OSpdqgbyNy5Bf3uIv8FXhG3tOrnjyak=;
+        fh=3JeTQgb11k+qBSFXuP2QBWxAOhqrkVv5lv4p/Wu9juc=;
+        b=gdJyk4ah7s1CnZb4FRFheIYw5K06A+ijY+KATbk882tFvp0OyQn4HWUf0ziooBy9+K
+         lOQQKGwRC/+IuIKnQ8Yifh1uvXX/XtvLFhLs0rPul/c0nZcn4R+JybYLWcKfIE1jJg72
+         OMw0zkm2nFKC1MBfc45YoSlegOQHzKoKkANg3TXLceyFgX8vDrzKJf6Gw1hTjURTZrFu
+         hbbyYztK1a5nlBsMurC5SV9XDsCgpHG0uHD2Cp2hS4MyRzzK4FXthmYRV3oY5FGald9V
+         8dBHzFVF+/Oh0LzpWAEXW9LxyGDLEIyAokxzpesbPLnUthbPcqbm9EwgDFXpgjC76l0j
+         Jn9Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797886827; x=1798491627; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vf3HIhu9e8F1OSpdqgbyNy5Bf3uIv8FXhG3tOrnjyak=;
+        b=vXeAA7R8SKFBiQgEcbgMAjJpQlb+tz0IRobcEOUcFLHVQa/Ne2XPC4gPEVRftdjVwk
+         L9K6ZyE1Zrx1/RUsmjhfD6PaBgO7w1PXWyjXBOctbmfSbqTwpJQcUgjXiyIQGEO9ZBLa
+         vrmX434McNthwhDCLEPTf/IUsGVolAMa8iKipAhlP2ybA5s+vv7IIoDjnyGtY4Q6cb5j
+         +8wEjF++h99kfkVoclUXtXLCVY9lJ6VB2yq9ZaiWRCXUizHm8LYiwhDFe+HaGiWFPjgn
+         1dLwL6qQphxl5yT57ELuiWYyiL1NLYGOzHwLU+xJ8nDEBMGTO+YhWkHD1+0mBsZju3GB
+         +2PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797886827; x=1798491627;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vf3HIhu9e8F1OSpdqgbyNy5Bf3uIv8FXhG3tOrnjyak=;
+        b=pkJVCsdwHLZofPoS9m6RK1lmPqrTYjB1Y2AlDzTc0ShKqTWxq76C+5PDvGwpEbmGLA
+         6xG2YBhD54tbeTVBMy8XN0VJCDMj3BAHIr0NeVsOOkm6IS+h6oJ1UyYa5OQPAsyde7Nd
+         fYnnYPI9o2YQ3N46pGZseddhY0mN8Ya+Uajt4cUDFxlgJUsDrYq9nyIryl8TAQ5SNikV
+         9+9Fb7NHWLtWOPHwEVpSq/r6HPUORM0nAZK7EggAu2/a1F9onU5oxSBRNkUoyoj9N5VH
+         2/KaLl8LWzyWcIKp916WWLQyoC4gj/X802bwYPTWVEBHpcUN99H+w48wX1h8YtUnoLm5
+         6Onw==
+X-Forwarded-Encrypted: i=1; AL+hErG91hOqdmz2QkBWz5Q7cINJMpoUJm5tHKBH/2RTBLZYnptILj+5LrgyfIZqcIUBWFbAQkqKJsU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0eDMbEiisYFF22sHFsNLrNdzWbIWZF/UJu1SsKxpHRT658AH8
+	h/GQaR0i2iSjUb87ZgvMBac9hRu6cMCki3fIN9anWCVv3ZRX89qtyugrxKE1M2qO+qWBjJQA9vK
+	WRy6ZjruTjtajpOkVN8GcQPqEiem7bbg=
+X-Gm-Gg: AZFdTZcRu7Wrt1y7alsMd8yUiptLMUPoGOpnS7QpNY9FzAz7/yFGjq5NVMFj2b5MrMh
+	JNl+gxcs4iTQtzDyK/V/dbbylHiJzkINd1K60yCIOxcoxVzJhcD1wN+zs5V8eCM6rQZUS3uZojX
+	5H9C82p8p5/NUyjTETyIE43BALUdVlv7SLa8ofJoD5QUEK6LT3TC7GufqUbG9UnntraK4sinIw5
+	sQo6r0KMmXAjFQtgbhgGvmYGHq+hwcSwICMDje9FiKoir7wuGNIkzch+3rttpI+sYTd/UA/YtsM
+	OuqN52b+0JI2sm28UqS5CKv8qbxe+Bg9bDRQOalWuH6zXgCBkVZ3ZW2IZJ9mawzMz6nMXb7iEeL
+	8cqyro0RCeZF09xuX+QcUzQZ8mUnEZhYNV8ql8pm/VG5b3zsQmtNAyexZGDwdvKSe1zLgkznSvD
+	XQeZsUO9uOgbGqQmBFAugPiLyndAPYVWaS3gs9Cl4=
+X-Received: by 2002:a05:6402:cd89:10b0:6ca:e1c7:2d46 with SMTP id
+ 4fb4d7f45d1cf-6ce613e3245mr3061096a12.3.1797886827403; Mon, 21 Dec 2026
+ 13:00:27 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -163,90 +105,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR21MB6867.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 99141661-f667-4f55-ea8c-08df5fa3ad06
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 20:47:49.7093
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: BNSg0VgQ3j6MvM7WPROdccv1Gk2qZJ3t/77ww8JpDdYHK+p7ujxtxFG1qacOB3bDil5GhIHArh3uBYrqbvr3sA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR21MB5368
+References: <20261217194500.1004935-1-matthewmckeever767@gmail.com> <179788333568.3133.10360915352910642841@kernel.org>
+In-Reply-To: <179788333568.3133.10360915352910642841@kernel.org>
+From: Matt McKeever <matthewmckeever767@gmail.com>
+Date: Mon, 21 Dec 2026 15:59:50 -0500
+X-Gm-Features: Aa3M54pjCB3_EyPHGJZJP09U5j6nbUZC-xAZWobGWfBMkeXu8JzGnVghT2eGGcU
+Message-ID: <CAHemDTs4e=6mdJuUb1CtnDwr_L7jr6sTi1-cVt=YUXcJf9hWnA@mail.gmail.com>
+Subject: Re: [PATCH mptcp-net] mptcp: diag: do not dump a released subflow context
+To: netdev-bot+sashiko@kernel.org
+Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, dcaratti@redhat.com, 
+	netdev@vger.kernel.org, mptcp@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 21, 2026 at 3:02=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+> Could the re-check test which ULP is attached instead of only testing for
+> NULL? One option is to compare inet_csk(sk)->icsk_ulp_ops->get_info with
+> subflow_get_info. Another is to also require sk_is_mptcp(sk), since
+> subflow_ulp_fallback() clears is_mptcp.
 
+I don't think the fallback case is reachable from diag: the child stays
+locked from sk_clone_lock() until tcp_child_process(), and
+inet_sk_diag_fill() goes through tcp_get_info() (lock_sock_fast())
+before tcp_diag_get_aux() reads icsk_ulp_ops, so the dump only sees the
+ops after the fallback has reset them. I also could not trigger it with
+delays added on both sides.
 
-> -----Original Message-----
-> From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-> Sent: Monday, December 21, 2026 4:26 AM
-> To: Haiyang Zhang <haiyangz@microsoft.com>; wei.liu@kernel.org; Dexuan Cu=
-i
-> <DECUI@microsoft.com>; andrew+netdev@lunn.ch; davem@davemloft.net;
-> edumazet@kernel.org; kuba@kernel.org; pabeni@redhat.com; Konstantin
-> Taranov <kotaranov@microsoft.com>; horms@kernel.org;
-> ernis@linux.microsoft.com; gargaditya@linux.microsoft.com;
-> mawasthi@linux.microsoft.com; kees+treewide@kernel.org;
-> schakrabarti@linux.microsoft.com; leitao@debian.org; linux-
-> hyperv@vger.kernel.org; netdev@vger.kernel.org; linux-
-> kernel@vger.kernel.org; linux-rdma@vger.kernel.org
-> Cc: stable@vger.kernel.org
-> Subject: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
-> reset
->=20
-> After device reset is issued due to TX drain timeout in
-> mana_dealloc_queues(), hardware channel (HWC) state is non-functional.
-> However, the driver continues to issue HWC commands
-> (mana_disable_vport_rx,
-> mana_fence_rqs, mana_destroy_wq_obj) which will each wait for a
-> completion that never arrives.
->=20
-> The first such command (MANA_CONFIG_VPORT_RX) blocks for the full
-> hwc_timeout (60s as set by the firmware on the tested system), after
-> which the timeout is reduced to 1 ms for subsequent commands. This
-> causes the calling thread to hold the RTNL lock for over 180 seconds
-> (120s TX drain + 60s HWC timeout), triggering hung task warnings and
-> blocking all other networking operations on the system.
->=20
-> Fix this by:
-> 1. Replacing the sleep-based TX drain with CQ polling. Disable NAPI on
->    every TX queue, then poll all the TX CQs on each pass until no sends
->    are outstanding, the HWC is dead, or 5 seconds have passed. The
->    sleep between passes starts at 1 ms and doubles up to 300 ms, so a
->    healthy device drains within a few milliseconds while a stuck one is
->    still checked every 300 ms. All the queues share the one 5 second
->    timeout, so the wait does not grow with the number of queues.
->    Reset the device only if sends are still outstanding after that,
->    then free the uncompleted SKBs. The device is reset at most once per
->    call, and not at all if an earlier reset already marked the HWC
->    dead. The 5 seconds is not based on a hardware limit: in testing
->    under load, the outstanding completions had all arrived within about
->    100 ms.
-> 2. Setting the hwc_dead flag after a successful device reset. If the
->    reset fails, it is handled same as before this patch. The device
->    may not have been reset and may still access memory, so teardown
->    commands are still posted. In that case RTNL can still be held for
->    the full hwc_timeout: pcie_flr() can wait in pci_dev_wait() before
->    it fails, the first teardown command (MANA_CONFIG_VPORT_RX) waits
->    the full hwc_timeout before mana_hwc_send_request() lowers it to
->    1 ms, and mana_fence_rqs() sleeps 100 ms per RX queue on error.
-> 3. Checking the hwc_dead flag in mana_hwc_send_request() before taking
->    an HWC message slot and again before posting the WQE, and returning
->    -ETIMEDOUT immediately without submitting commands to hardware that
->    cannot respond. A request that was already posted, or that passed
->    these checks just before hwc_dead was set (for example from the
->    gf_stats worker or mana_ib, which do not hold RTNL), still waits for
->    its own timeout, as before this patch.
-> 4. Skipping mana_fence_rqs() and the SHM channel teardown handshake
->    once hwc_dead is set.
->=20
-> Fixes: a7dfeda6fdec ("net: mana: Fix MANA VF unload when hardware is
-> unresponsive")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-> Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-> Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
-> ---
+However, the stricter check is cheap and does not depend on that, so I will
+send a v2 comparing get_info as suggested.
 
-Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-
+pw-bot: cr
