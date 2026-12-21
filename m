@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873478;
-	b=WKOFpDvMG2f44XfSrdoexD8B0qrfhUfrbKnuCAX6FaOZdFEZ500T/xVAt1ljLvj1BeeA
-	 dOLOAPldj6Qe2clc6sYHHMXOPzIdq2gx1u/pkogFjWgww7h/sFYDIuMGbwaCbRUYtaFgA
-	 /uCfTJP8Cz/uWwM6/G7dBIiwJY7TtnWow8+252Z+dRX/HBh3seiDVagDlpQlPwSzQYIH+
-	 fhdvlQxj+nZnGlSn0FoSnBoUVPnxkMyf0Z4ItFOhZfpFU8mn6nUQ0FQSxDwarz6xO+pGw
-	 kVUv+HN7p0mKYeo9o1d4q/wBLOp518p7C+o4QRYNC1AdoJtS53VWtjDIQNVl1/YWqbQ==
+	t=1797873499;
+	b=VEaJjcrdbEV8usIBoDlVOBl4xpwdGxMZO9TYGZBTaFOIZawxaoHXw+10U87hHF2oeo6w
+	 UneWhyVsKVgvFCXHldc2cE/wKdXEL7XcvVtG4hJeQGvJ8Pz2lFUZUaluPhgLude9fOF8c
+	 dHQU5j1co5EwHIMgkV39D5oPTTYV9y8sqqekPY0TRT428ILp82ONRi2TG29uGSDKZEy2B
+	 Wg+0okgApvhPeI08hxzzmHwEGryQGmk7WlTjqGajuDF8l0GZJX1qy1xPZluAFWdUHZ3jk
+	 OoW2fmjvE2wYsz/IOIR4WgQlmH/6EqOjjepCttZKNL6+f0gkxTy8Dplk/+9Sw0azVfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZyexUiyOuTafZdMX6stJMl6kjRTfDtTv0NDgq9U0rpw=;
-	b=2fjMud3YU/N8iT+M80CLaSF4N9FuA5/Wtz37+oI1ykDUjyL3G0h+4tIm1FxJ+Vmqbosn
-	 eBTe2fcQ9NHB+h+vEXDo5ucYvn8lwGDyq5got3Me8dPV7eyvHZwuitR4/ijkkSnDHfxYb
-	 lfE4Hyap3weCy7dz9IPgB841e4UPsx08f8eRi5F00jHaQMPcQGyvNLy25WhD5quxaIBnI
-	 qptyM2lO94wl81UgnT08+gQ4FBzbgEgCLqKdbs6BMbTWjPIYFAXpvQS3pGG1e5NbEktGU
-	 Jmjesp+PB1/HfUvQMS6PACaS3nmbKnGCwDecifuQHxnslAGyMFLcRcWy+yWk0vyiwiw==
+	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
+	b=fSA1Dbfe3RQS1qAGrWQIlaIAfD5P5O44qcXcYCPojLt0q6vUPkG6ndyll4KFfh5Wu9pO
+	 YQwVRvqiepgBk/wwhDIOaF12x7j0XSK3aP7LhAc5na9KzDhh4/llXLpR/GIO5X0v6pg6J
+	 eU9ED+rHXiux7a6qm+RW2j8PzKq0QXh1RJ8mjvu0ErrlsrIf6hc+MXnVe9mc107IvNOJ9
+	 ny3eTVIl/ASkjl9wX6wm5/PEnYvRlfV/I8leQzEiszHLkTPcp9ZH6V1XJzFf5hoV19xwV
+	 c4Q2pNiiGMSh3QS6pOM/VgVLhLi7KEW8JqG66C9MYawULHVqLb5/Q6HOgnsBTOpioHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XX5Po+V6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2CE6072A12;
-	Mon, 21 Dec 2026 17:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0118C60726D0;
+	Mon, 21 Dec 2026 17:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XX5Po+V6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28A01F000E8;
-	Mon, 21 Dec 2026 17:17:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42B771F000DE;
+	Mon, 21 Dec 2026 17:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873477;
-	bh=ZyexUiyOuTafZdMX6stJMl6kjRTfDtTv0NDgq9U0rpw=;
+	s=k20260515; t=1797873498;
+	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XX5Po+V6Gmbiyd7xfZZAk3GGHQ1b2gPveNtBl07rhJ8aB/wyMPcCH32DVxkcfxSJj
-	 VUmRgWjNrLlpnx0vQnS9kdfQM7aM8e6tnf5Pg0WR6ruHvm/wI803Oe7tYzWeKrbk24
-	 m8bpwccAG/uiQnqbdg8Wv3VeVgq9dOlTM2oqIlrSiJrqX+9LIFcEEtG/6vxy8IzS1I
-	 E3sN12X9VFC8yeV/B2VS8vt/bT5SdYvrlAwEPH+41cOq5+vBds4Kk+NbrsybEYCW4G
-	 8plxwkc0tCLHZUEsUA0lRtK7t/VNjUQbX1Ga29x66+CaCz7PCGhqESowByuvfbsNk1
-	 kWifStVgMMgFw==
+	b=XeCM8LQMZOONOTacwTvqitNgOazsxaY6z24NJbWNTOWyp5DJ6SsX9y7Y6hTmwJRZa
+	 vmo8e/CTd1ISeSPCEgO/H8dnmr4UGrIbBToXpKHxKHh9xcA7WHNLb5ePMs/22oKZif
+	 5F12hRdHkU/dV/LCtkJ6zlpNbeHdAhFeu/l7UgFlmipGKvJ2Q7NCqOaMWDmEq6QCyQ
+	 BAZkaPj1EXsxQUgH2D+6lMcArR02DrTCMdnqRtYh4Xd+PjUEl+ZLO/LCsS5eFaQxyx
+	 vJI+RgzI1CvwKo5VgZC7nMSOYtKWllbGKoVzAu38rBX3RSREZ32x4COMTT2XRKxW6S
+	 JzhWSwPC0vZLA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steve Grubb <sgrubb@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Heyang Tan <thy15333007817@163.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: preserve socketpair output on setup failure
-Date: Mon, 21 Dec 2026 11:51:05 -0500
-Message-ID: <20261221171316.1184659-150-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound debug info output
+Date: Mon, 21 Dec 2026 11:51:17 -0500
+Message-ID: <20261221171316.1184659-162-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,368 +75,441 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steve Grubb <sgrubb@redhat.com>
+From: Heyang Tan <thy15333007817@163.com>
 
-[ Upstream commit 65734bbe4a9fb78fca55b27c969656bfad1c7dc3 ]
+[ Upstream commit 93a443bb4e91183101f2a5faf826c41293aedcce ]
 
-socketpair() writes the reserved descriptor numbers to userspace before
-creating the sockets and their file objects. A later failure therefore
-leaves a modified caller's array despite returning an error, contrary to
-POSIX. For example, socketpair(AF_UNIX, SOCK_STREAM, -1, fd) returns
-EPROTONOSUPPORT but replaces the array's sentinel values with unused fd
-numbers.
+nxpwifi_debug_read() provides a PAGE_SIZE buffer to
+nxpwifi_debug_info_to_buffer(), which formats debug state with
+unbounded sprintf() calls. The same helper is also used for the firmware
+dump.
 
-Defer the output stores until both file objects have been created, before
-installing either descriptor. If a store faults, drop both file references
-before releasing the reserved descriptor slots. Keep the early descriptor
-reservation and the existing setup-failure cleanup paths.
+Pass the output size to the helper and use scnprintf() while formatting.
+Clamp the debug table counts and window size to the backing array lengths
+before accessing them.
 
-In practice, I doubt anyone notices. But this aligns with the expected
-behavior
-
-Signed-off-by: Steve Grubb <sgrubb@redhat.com>
-Link: https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Heyang Tan <thy15333007817@163.com>
+Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `65734bbe4a9f` to the checked-out v7.3.6 tree.** On this
-tree, `socketpair()` can return `EPROTONOSUPPORT` after overwriting both
-entries of a valid output array with descriptor numbers it never
-installs. That violates a documented guarantee applications can rely on
-during error handling. The patch fixes the ordering in one function and
-applies cleanly. Its benefit is syscall correctness. The evidence
-establishes neither a crash nor a security issue. [Local socketpair
-implementation](/home/sasha/linux-cve/net/socket.c:1839) · [POSIX
-return-value specification](https://man7.org/linux/man-
-pages/man3/socketpair.3p.html) · [Linux
-socketpair(2)](https://man7.org/linux/man-pages/man2/socketpair.2.html)
+**Backport `93a443bb4e911` to the checked-out Linux v7.3.6 tree.** Its
+`nxpwifi` debug reader allocates one page, but the formatter can produce
+more than 4,096 bytes from data that fits its declared arrays. The patch
+bounds both the writes and the length passed to userspace. It applies
+independently and the patched driver compiled against this checkout. The
+evidence establishes the capacity mismatch by inspection and arithmetic.
+Hardware reproduction remains unverified.
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record |
-|---|---|
-| 1.1 | Record: The subsystem is `net`, the verb is *preserve*, and the
-intent is to leave the caller’s output intact when socketpair setup
-fails. |
-| 1.2 | Record: The complete trailers are `Signed-off-by: Steve Grubb
-<sgrubb@redhat.com>`, `Link:
-https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com`, and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
-trailers. |
-| 1.3 | Record: The author gives a concrete example. With a writable
-array containing sentinels, `socketpair(AF_UNIX, SOCK_STREAM, -1, fd)`
-returns an unsupported-protocol error after replacing both sentinels.
-The cause is the two stores before socket creation. The message names no
-affected release and expresses doubt that applications commonly notice.
-[Original submission](https://lists.openwall.net/netdev/2026/09/10/523)
-|
-| 1.4 | Record: This is an explicit correctness fix. The observable
-defect is the change to caller-owned memory on an error return. |
+- **1.1 Record:** Subsystem `wifi: nxpwifi`. Action `bound`. The stated
+  intent is to keep formatted debug information within the caller’s
+  buffer.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Heyang Tan <thy15333007817@163.com>`, `Reviewed-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, `Link`, or stable `Cc` trailers.
+- **1.3 Record:** The body identifies the one-page allocation, unbounded
+  `sprintf()` calls, and a second caller in the firmware-dump path. It
+  describes passing capacity and clamping array traversal. It gives no
+  affected version, observed crash, or stack trace.
+- **1.4 Record:** This is an explicit memory-bounds fix. The word
+  “debug” describes the interface. The writes themselves happen in
+  kernel memory.
 
-### Phase 2 — Diff and ownership
+### Phase 2 · Diff and correctness
 
-| Step | Record |
-|---|---|
-| 2.1 | Record: Only `net/socket.c` changes, with 11 insertions and 12
-deletions in `__sys_socketpair()`. |
-| 2.2 | Record: The first edit updates the reservation comment. The
-second removes both output stores immediately after descriptor
-reservation. The third puts them after both `sock_alloc_file()` calls
-and before auditing or installing either descriptor. A store error now
-drops both file references and takes the existing descriptor-release
-exit. |
-| 2.3 | Record: The bug is premature publication. The old setup-error
-paths correctly release the reserved slots, but that cleanup cannot undo
-the earlier writes to userspace. Deferring the stores covers socket
-creation, security-hook rejection, protocol pairing, and file allocation
-failures. |
-| 2.4 | Record: At the new store site, the function owns two files and
-two reserved slots. On error, two `fput()` calls drop the file
-references and two `put_unused_fd()` calls release the slots. Two
-limitations matter. If only the second store faults, the first entry can
-still change, as it could before. If the buffer is invalid and setup
-also fails, the setup error can now take precedence over `EFAULT`.
-[Socket file allocation](/home/sasha/linux-cve/net/socket.c:550) ·
-[Descriptor installation and ownership](/home/sasha/linux-
-cve/fs/file.c:679) |
+- **2.1 Record:** All four files are in
+  `drivers/net/wireless/nxp/nxpwifi/`. `debugfs.c` changes by +1/−1,
+  `main.c` by +4/−1, `util.c` by +25/−18, and `util.h` by +1/−0. Total
+  **+31/−20**, confined to one formatter, its two callers, and its
+  declaration.
+- **2.2 Record:** `nxpwifi_debug_read()` passes `PAGE_SIZE`.
+  `nxpwifi_drv_info_dump()` passes the remaining dump capacity after its
+  prefix. The first `util.c` hunk introduces the capacity argument, byte
+  counter, table-count clamps, and bounded field-name write. The second
+  bounds the remaining scalar and table output, clamps each RX window
+  traversal, and returns the bytes stored. `util.h` updates the
+  prototype. These are diagnostic output paths.
+- **2.3 Record:** The primary bug is an out-of-bounds write. A
+  conservative count from the local field names, format strings, and
+  array dimensions gives **at least 4,141 bytes** for the fixed fields
+  and a full in-range RX snapshot, before TX output or the terminating
+  NUL. The configured page is 4,096 bytes. The old reader also passes
+  the resulting excessive length to `simple_read_from_buffer()`.
+  [Formatter](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/util.c:222) · [Array
+  dimensions](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cfg.h:464) ·
+  [Reader](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:286)
+- **2.4 Record:** For a positive capacity, `scnprintf()` returns at most
+  the remaining capacity minus one. Accumulating that return value keeps
+  every subsequent write and the final read length within the page.
+  Oversized diagnostics can therefore truncate. One limitation matters
+  for the firmware caller. Its prefix includes unbounded writes, and it
+  still appends a footer with `sprintf()` after the helper. The patch
+  protects the helper given a valid remaining capacity. Exhaustion of
+  the 2 MiB firmware buffer was not established. [Formatting
+  semantics](/home/sasha/linux-cve/lib/vsprintf.c:3011) · [Firmware
+  caller and footer](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/main.c:1114)
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record |
-|---|---|
-| 3.1 | Record: Blame assigns both early stores to Al Viro’s
-`016a266bdfeda`, *socketpair(): allocate descriptors first*. Its diff
-shows that the stores previously followed file creation. The introducing
-commit is absent from v4.14, present in v4.15, and an ancestor of this
-checkout. |
-| 3.2 | Record: There is no `Fixes` trailer to follow. I inspected the
-blame-identified commit directly. Its stated purpose was to simplify
-failure exits. |
-| 3.3 | Record: Intervening changes include `6debc8d834ebc`, which
-introduced the syscall helper, and `d47cd9450d3b1`, which added the
-socketpair security hook. Both early stores survived those changes. The
-submission is a standalone `1/1` patch. |
-| 3.4 | Record: The path-limited author history shows earlier networking
-contributions by Steve Grubb, including `d6fe3945b42d0` and
-`5bdb98868062c`. The general networking maintainer list names Jakub
-Kicinski, the committer. It does not list Grubb as a general networking
-maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19014) |
-| 3.5 | Record: No prerequisite is needed. Every helper the patch uses
-exists locally, and the entire local file matches the candidate’s parent
-blob. |
+- **3.1 Record:** Blame attributes the formatter and original calls to
+  `73b01e57ed3e3`, *wifi: nxp: add nxpwifi driver for IW61x*. Ancestry
+  places it after v7.2 and in v7.3-rc1, v7.3, and this checkout. Its
+  first final release was v7.3.
+- **3.2 Record:** There is no `Fixes` target to follow. Blame and
+  ancestry independently identify the introducing commit.
+- **3.3 Record:** Recent local changes in these files include
+  allocation-helper conversion, firmware-init error handling, station-
+  list protection, and channel-statistics initialization. Upstream, the
+  candidate immediately follows `5033daff1534a`, the histogram debugfs
+  fix. That commit changes a separate read handler.
+- **3.4 Record:** The path-limited author search found three upstream
+  `nxpwifi` commits by Heyang Tan, covering histogram output, debug-info
+  output, and monitor RX header validation. `MAINTAINERS` lists Jeff
+  Chen as the driver maintainer and Francesco Dolcini as reviewer. Chen
+  reviewed this patch. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:19769)
+- **3.5 Record:** The helper-name history search found the candidate.
+  All required functions and array definitions exist locally. The
+  independent apply check and build both succeeded with the histogram
+  patch absent.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 · Mailing-list evidence
 
-| Step | Record |
-|---|---|
-| 4.1 | Record: `b4 dig` matched the submission by patch ID. `-a` found
-one revision, v1, dated September 10, 2026. The automated review
-identified the two-store partial-write case and asked that the earlier
-ordering change be documented. The retrieved thread contains no human
-NAK, request for a stable backport, or later revision. [Original
-thread](https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com) ·
-[Review reply](https://lists.openwall.net/netdev/2026/09/11/364) |
-| 4.2 | Record: `b4 dig -w` showed netdev and networking maintainers
-David Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni among the
-recipients, along with Kuniyuki Iwashima, Willem de Bruijn, Simon
-Horman, and Shuah Khan. Kicinski signed off. The thread supplies no
-independent human review or test attestation. [Submission and
-recipients](https://lists.openwall.net/netdev/2026/09/10/523) |
-| 4.3 | Record: The linked submission contains the author’s example. The
-archive search found no independent incident report for it. The POSIX
-specification and Linux manual both document preservation of the output
-array on failure. The number of affected applications is unknown. [POSIX
-socketpair()](https://man7.org/linux/man-pages/man3/socketpair.3p.html)
-· [Linux socketpair(2)](https://man7.org/linux/man-
-pages/man2/socketpair.2.html) |
-| 4.4 | Record: The author and subject search returned the submission,
-automated review, and application notification. No companion patch or
-test dependency surfaced. |
-| 4.5 | Record: Stable-list queries for the subject and the underlying
-sentinel behavior returned no matching discussion. I found no technical
-objection specific to this stable tree. |
+- **4.1 Record:** `b4 dig` matched v3 patch 2/2 by exact patch ID. Its
+  revision search found a combined v2 and split v3. Dolcini requested
+  separate patches and clearer commit messages, questioned the lack of
+  runtime testing, and said he had not reviewed the code. Chen
+  subsequently gave v3 his `Reviewed-by`. I found no later revision, v3
+  objection, or stable nomination in the retrieved discussion. [Original
+  submission](https://lore.kernel.org/linux-
+  wireless/20260919044439.1042-1-thy15333007817@163.com/) · [v2
+  feedback](https://lists.openwall.net/linux-kernel/2026/09/18/2068) ·
+  [v3 review](https://lists.openwall.net/linux-kernel/2026/09/21/877)
+- **4.2 Record:** `b4 dig -w` confirmed the submission included Chen,
+  Dolcini, Johannes Berg’s address, `linux-wireless`, and `linux-
+  kernel`. Chen’s reply verifies his review.
+- **4.3 Record:** The author reported an x86-64 build with the driver,
+  cfg80211, and debugfs enabled. In v2, the author explicitly described
+  the output-size estimate as static and reported having no hardware or
+  KASAN reproduction. I found no independent incident report or
+  affected-user count. [Author’s testing
+  statement](https://lists.openwall.net/linux-kernel/2026/09/18/1903) ·
+  [v3 cover letter](https://lists.openwall.net/linux-
+  kernel/2026/09/19/315)
+- **4.4 Record:** Patch 1/2 bounds histogram output. Patch 2/2 fixes the
+  shared debug-info formatter. They are independently applicable.
+- **4.5 Record:** Targeted stable-archive searches for the subject and
+  helper found no matching discussion. The broader `nxpwifi` control
+  search returned results. This establishes what the searches found,
+  without ruling out discussion under different wording.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 · Callers, callees, and reachability
 
-| Step | Record |
-|---|---|
-| 5.1 | Record: `__sys_socketpair()` is the sole modified function. |
-| 5.2 | Record: There are three direct call sites in the searched kernel
-sources. The native `socketpair` syscall calls the helper directly. The
-native and compat `socketcall` dispatchers also call it for
-`SYS_SOCKETPAIR`. All three run on behalf of a userspace caller. [Native
-syscall](/home/sasha/linux-cve/net/socket.c:1931) · [Native
-dispatcher](/home/sasha/linux-cve/net/socket.c:3255) · [Compat
-dispatcher](/home/sasha/linux-cve/net/compat.c:467) |
-| 5.3 | Record: The helper reserves slots, creates two sockets, runs the
-security hook and protocol pairing operation, allocates two files,
-audits the pair, and installs the files. `sock_alloc_file()` releases
-its socket on allocation failure. Once it succeeds, the socket is
-associated with the file, which explains the use of `fput()` on the new
-exit. [Socket file allocation](/home/sasha/linux-cve/net/socket.c:550) ·
-[Socket file release](/home/sasha/linux-cve/net/socket.c:1524) |
-| 5.4 | Record: For the reported example, `sock_create()` calls
-`__sock_create()`, which dispatches to the family’s `create` operation.
-AF_UNIX registers `unix_create()`. It rejects protocol `-1` with
-`-EPROTONOSUPPORT`. On local HEAD, both output stores have already run
-at that point. [Family dispatch](/home/sasha/linux-
-cve/net/socket.c:1676) · [AF_UNIX protocol check](/home/sasha/linux-
-cve/net/unix/af_unix.c:1149) |
-| 5.5 | Record: `do_pipe2()` provides a local comparison. It prepares
-both files before copying the descriptor numbers, drops both references
-and reservations on a copy fault, and installs the files after
-successful output. [Pipe implementation](/home/sasha/linux-
-cve/fs/pipe.c:1115) |
+- **5.1 Record:** The changed functions are `nxpwifi_debug_read()`,
+  `nxpwifi_drv_info_dump()`, and `nxpwifi_debug_info_to_buffer()`. The
+  header repeats the formatter declaration.
+- **5.2 Record:** The per-interface debugfs file operations dispatch
+  reads to `nxpwifi_debug_read()`. The SDIO device-dump worker calls
+  `nxpwifi_drv_info_dump()`. Both call the formatter. [File operations
+  and registration](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [SDIO
+  worker](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:2109)
+- **5.3 Record:** The debug reader allocates a page, gets a snapshot,
+  formats it, copies the requested data, and frees the page. The dump
+  caller formats a snapshot into its existing allocation. The snapshot
+  getters already cap the number of TX and RX entries. The formatter’s
+  new clamps independently bound its reads. The RX snapshot producer has
+  its own window-copy loop outside this diff. [Snapshot
+  getters](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/11n.c:633)
+- **5.4 Record:** Userspace can reach the formatter by reading the
+  registered debug file when permissions allow. The driver also queues
+  SDIO dump work from its coredump callback and command-timeout path.
+  Formatting occurs in the worker on that path. [Coredump
+  callback](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:446) · [Timeout
+  path](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:921)
+- **5.5 Record:** The local histogram reader uses the same one-page
+  allocation and unbounded formatting pattern. Its separate upstream fix
+  corroborates the series split. [Histogram reader](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 · Applicability to this checkout
 
-| Step | Record |
-|---|---|
-| 6.1 | Record: `git describe HEAD` gives `v7.3.6`, at `1a0388846138e`.
-The two premature stores are at lines 1868 and 1872, before the first
-`sock_create()` at line 1881. [Local code](/home/sasha/linux-
-cve/net/socket.c:1868) |
-| 6.2 | Record: **Clean apply.** Both `HEAD:net/socket.c` and the
-candidate’s parent resolve to blob
-`c05d86e63abf7d2205ffa983322e9261e5c1884a`. `git apply --check
---verbose` succeeded without modifying the checkout. |
-| 6.3 | Record: The local code still exhibits the defect. The path-
-limited history search found no equivalent correction, and the candidate
-itself is not an ancestor of HEAD. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138e`. The local reader and both formatter calls still have
+  the original three-argument interface and unbounded implementation.
+- **6.2 Record:** `git apply --verbose --check` accepted every hunk. The
+  debugfs hunk moved five lines. No source adjustment was needed. I
+  applied the patch to a temporary copy of the v7.3.6 driver and
+  compiled the combined `nxpwifi.o`. Its symbol table contains all three
+  changed functions.
+- **6.3 Record:** The candidate is not an ancestor of `HEAD`. Local file
+  history and direct source inspection also found no equivalent fix. The
+  latter check rules out the possibility that the bounds were already
+  present under a different commit ID.
 
-### Phase 7 — Subsystem context
+### Phase 7 · Subsystem context
 
-| Step | Record |
-|---|---|
-| 7.1 | Record: **CORE** networking syscall code. The helper is shared
-across socket families and syscall entry points. The checkout’s
-configuration enables both `CONFIG_NET` and `CONFIG_UNIX`. |
-| 7.2 | Record: Networking is actively maintained. The latest 20 local
-`net/` commits include fixes in Bluetooth, netlink, TCP, IPv6, and other
-networking code. Blame independently establishes that this particular
-ordering dates to 2017. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. This
+  is the NXP IW61x wireless driver. The affected paths produce driver
+  diagnostics.
+- **7.2 Record:** The driver is actively maintained. Its 20 most recent
+  local history entries include fixes to SDIO timeouts, RX reorder
+  lifetime, firmware error handling, and beacon parsing.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 | Record: Affected callers are applications using `socketpair()`
-that encounter a setup failure after both slots have been reserved. An
-application with a valid output array can observe the bug directly. |
-| 8.2 | Record: The unsupported-protocol case is deterministic and needs
-no race. I ran the author’s example as UID 1000 with zero effective
-capabilities on the separate running host. It returned `-1` with
-`EPROTONOSUPPORT` and changed `[-71, -72]` to `[4, 5]`. The frequency in
-production is unverified. |
-| 8.3 | Record: **MEDIUM** for syscall correctness. The caller loses
-both prior values and receives numbers for descriptors the failed call
-never installed. The verified consequence ends there. |
-| 8.4 | Record: **Moderate benefit, low regression risk.** The patch
-restores a documented guarantee across several real setup-error paths.
-The concrete trade-off is that a bad output pointer can be detected
-later, after setup work, and a competing setup error can determine the
-returned errno. The second-store fault limitation predates the patch. |
+- **8.1 Record:** Exposure is driver- and configuration-specific. The
+  debugfs object is built with `CONFIG_DEBUG_FS`. The firmware-dump
+  caller is in the SDIO path. [Driver Makefile](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Makefile) · [Driver
+  Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig)
+- **8.2 Record:** The page overrun requires a debug read whose formatted
+  snapshot exceeds the allocation. Frequency on deployed hardware is
+  unknown. The file is created with mode `0644`, while the default
+  debugfs mount root is `0700`. Unprivileged reachability depends on
+  effective mount and directory permissions. [File
+  mode](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Default mount
+  mode](/home/sasha/linux-cve/fs/debugfs/inode.c:33)
+- **8.3 Record:** **CRITICAL consequence if triggered** under the
+  requested severity scale. The formatter writes beyond a kernel
+  allocation. A field crash, privilege escalation, or disclosure was not
+  verified.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch removes the demonstrated page-capacity mismatch. Its
+  observable trade-off is truncation of long diagnostics. Inspection
+  found no change to packet handling, locking, or userspace interfaces.
 
-### Phase 9 — Stable decision
+### Phase 9 · Stable decision
 
-**9.1 Record:** The evidence for backporting is a reproducible
-userspace-visible regression, an exact match to the local source,
-balanced cleanup, and a clean application. The considerations against
-are limited evidence of production impact, later detection of an invalid
-output pointer, and the remaining partial-write case. Independent
-production impact and an end-to-end run of a patched v7.3.6 kernel
-remain unverified.
+- **9.1 Record:** The case for backporting rests on the local unbounded
+  write, the independent size calculation, maintainer review, clean
+  application, and successful compilation. The limitations are the
+  absence of hardware runtime testing, unknown incidence, and the
+  firmware caller’s separate unbounded formatting.
+- **9.2 Record:** The six requested checks are below. The local rules
+  also contain a literal 100-line limit *with context*. The default
+  three-line-context diff has 111 hunk-body lines, including 60
+  unchanged lines. That is a size-guideline exception to weigh alongside
+  the 51 changed lines and narrow functional scope. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-**9.2 Record:** I applied the checklist against the checked-out rules.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified byte-accounting
+invariant, maintainer review, author build, and independent local object
+build. Testing was compile-only. |
+| Fixes a real user-facing bug | PASS | The debug read formats a
+variable-length snapshot into one fixed page. |
+| Important issue | PASS | Oversized output writes beyond kernel memory
+allocated for the read. |
+| Small and contained | PASS on scope | +31/−20 in one driver. The
+literal default-diff count with context exceeds 100. |
+| No new feature or API | PASS | The added parameter is private to the
+driver. |
+| Applies to the local tree | PASS | All hunks applied unchanged and the
+patched driver object compiled. |
 
-| Criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS.** An isolated harness compiled
-the exact old and new function bodies. Eleven cases per version verified
-output values, return codes, simulated resource ownership, and
-installation behavior. Kernel helpers were stubbed. |
-| Fixes a real user-visible bug | **PASS.** The local source trace, host
-observation, and before-and-after harness agree. |
-| Fixes an important issue | **PASS.** A failed public syscall
-overwrites a valid output buffer contrary to its documented contract.
-That is a concrete stable-user benefit at medium severity. |
-| Small and contained | **PASS.** One function, one file, 11 insertions
-and 12 deletions. |
-| No new feature or API | **PASS.** The existing syscall signature and
-successful output are preserved. |
-| Applies to this tree | **PASS.** Identical preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary syscall correctness fix.
-
-**9.4 Record:** Backport the commit as written to v7.3.6. It corrects
-the documented setup-failure behavior without a prerequisite or local
-adjustment.
+- **9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
+  exception applies. The technical basis is the memory-corruption fix.
+- **9.4 Record:** The verified one-page overflow risk outweighs
+  diagnostic truncation and the context-line overage. The firmware-path
+  limitation does not diminish the protection established for the
+  debugfs reader.
 
 ### Verification
 
-- **Phase 1.** Compared the supplied message, all trailers, author, and
-  committer with `git show -s --format=fuller 65734bbe4a9f`. The
-  original submission corroborated the example and the author’s
-  assessment of its practical impact.
-- **Phase 2.** Compared the preimage and postimage blobs, checked
-  `--numstat` and `diff-tree`, and read the full function and file-
-  release helpers. These establish the edit counts, store order, cleanup
-  ownership, partial-write limitation, and error precedence.
-- **Phase 3.** Ran line-limited `git blame`, inspected `git show
-  016a266bdfeda`, and tested ancestry against v4.14, v4.15, and HEAD.
-  Path-limited file, function, and author histories identified the
-  intervening changes. Checked `MAINTAINERS` for the networking roles.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read all three
-  thread messages and the full automated review. Queried the archive for
-  related submissions, the example, and stable-list discussion. Direct
-  archive web fetches failed, so I used b4 and the public netdev mirror.
-  The Open Group site returned HTTP 403, so I verified the requirement
-  in the reproduced POSIX specification and the Linux manual.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, syscall tables,
-  and direct source reads to locate the three callers, trace AF_UNIX
-  dispatch, check file ownership, and compare `do_pipe2()`.
-- **Phase 6.** Checked the Makefile version, `git describe HEAD`, both
-  file blob IDs, ancestry, local history, and `git apply --check`. The
-  reviewed file had no working-tree changes. Initial sandbox launches
-  failed because `/tmp` had exhausted its inodes; the subsequent checks
-  completed.
-- **Phase 7.** Read the networking Makefiles, Kconfig, local `.config`,
-  and latest 20 path-limited `net/` commits. These establish that the
-  reported AF_UNIX path is configured and that the subsystem is active.
-- **Phase 8.** Checked host release, UID, and effective capabilities
-  before interpreting the live observation. The host was
-  `7.3.4+deb14-amd64`. Separately, the exact-function harness exercised
-  success, each descriptor reservation, each socket creation, the
-  security hook, protocol pairing, each file allocation, and each
-  userspace store. All 22 before-and-after expectations passed,
-  including the partial first-entry update on a second-store fault.
-- **Phase 9.** Read the local stable rules and confirmed upstream
-  ancestry on `origin/master`. The verdict relies on the verified
-  syscall contract, local control flow, and clean applicability.
-  Production incidence and full-kernel runtime testing of the patched
-  checkout remain **unverified**.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with path-limited Git searches. Read the
+commit object, author, body, and trailers. |
+| 2 | Checked `git show`, per-file `--numstat`, all five hunks, and
+local `scnprintf()` semantics. Counted 47 fixed fields and the RX text
+from the local formats and dimensions. The conservative totals were 923
++ 3,218 = 4,141 bytes. Verified the checkout’s 4 KiB page configuration.
+|
+| 3 | Ran line-limited blame on all four files, release-tag ancestry
+checks, and path-limited file, author, and helper-name history searches.
+Compared the parent histogram diff and checked the maintainer listing. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, and read the v2 and
+v3 mailboxes. This `b4` requires separate `-a` and `-m` invocations.
+Direct archive web fetches failed, but `b4` retrieved the
+correspondence. Checked the stable archive with targeted queries and a
+positive control. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace file registration, both callers, snapshot producers,
+SDIO work scheduling, and the sibling histogram formatter. |
+| 6 | Checked `HEAD`, release metadata, ancestry, file history, worktree
+differences, and forward patch application. Built the patched x86-64
+`nxpwifi.o` in a temporary directory. `file` and `nm` verified the
+object and changed symbols. |
+| 7 | Read driver Kconfig, Makefile, `MAINTAINERS`, SDIO device
+matching, and 20 path-limited driver history entries. |
+| 8 | Verified access modes, copy length, firmware allocation size, and
+footer placement. **Unverified:** hardware reproduction, deployment
+frequency, actual crashes, and exhaustion of the firmware buffer. |
+| 9 | Read the checkout’s stable rules and counted the default diff’s
+changed and context lines. The recommendation uses the verified local
+bounds defect and build result. |
 
 **YES**
 
- net/socket.c | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/debugfs.c |  2 +-
+ drivers/net/wireless/nxp/nxpwifi/main.c    |  5 ++-
+ drivers/net/wireless/nxp/nxpwifi/util.c    | 43 +++++++++++++---------
+ drivers/net/wireless/nxp/nxpwifi/util.h    |  1 +
+ 4 files changed, 31 insertions(+), 20 deletions(-)
 
-diff --git a/net/socket.c b/net/socket.c
-index 13b4755d65517..ed89e3b130afd 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -1851,10 +1851,7 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
- 	if (SOCK_NONBLOCK != O_NONBLOCK && (flags & SOCK_NONBLOCK))
- 		flags = (flags & ~SOCK_NONBLOCK) | O_NONBLOCK;
+diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+index ccaf0eae37e3d..1ec4ab17b914c 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
++++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+@@ -299,7 +299,7 @@ nxpwifi_debug_read(struct file *file, char __user *ubuf,
+ 	if (ret)
+ 		goto free_and_exit;
  
--	/*
--	 * reserve descriptors and make sure we won't fail
--	 * to return them to userland.
--	 */
-+	/* Reserve both descriptors before creating the sockets. */
- 	fd1 = get_unused_fd_flags(flags);
- 	if (unlikely(fd1 < 0))
- 		return fd1;
-@@ -1865,14 +1862,6 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
- 		return fd2;
- 	}
+-	p += nxpwifi_debug_info_to_buffer(priv, p, &info);
++	p += nxpwifi_debug_info_to_buffer(priv, p, PAGE_SIZE, &info);
  
--	err = put_user(fd1, &usockvec[0]);
--	if (err)
--		goto out;
--
--	err = put_user(fd2, &usockvec[1]);
--	if (err)
--		goto out;
--
- 	/*
- 	 * Obtain the first socket and check if the underlying protocol
- 	 * supports the socketpair call.
-@@ -1916,6 +1905,16 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
- 		goto out;
- 	}
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
+ 				      (unsigned long)p - page);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/main.c b/drivers/net/wireless/nxp/nxpwifi/main.c
+index 8eefd57e92c93..505eee9e56700 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/main.c
++++ b/drivers/net/wireless/nxp/nxpwifi/main.c
+@@ -1119,7 +1119,10 @@ void nxpwifi_drv_info_dump(struct nxpwifi_adapter *adapter)
+ 				continue;
+ 			priv = adapter->priv[i];
+ 			nxpwifi_get_debug_info(priv, debug_info);
+-			p += nxpwifi_debug_info_to_buffer(priv, p, debug_info);
++			p += nxpwifi_debug_info_to_buffer(priv, p,
++					  NXPWIFI_FW_DUMP_SIZE -
++					  (p - (char *)adapter->devdump_data),
++					  debug_info);
+ 			break;
+ 		}
+ 		kfree(debug_info);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
+index ae8444a141058..cf94fba22f791 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.c
++++ b/drivers/net/wireless/nxp/nxpwifi/util.c
+@@ -220,19 +220,24 @@ int nxpwifi_get_debug_info(struct nxpwifi_private *priv,
+ }
  
-+	/* Publish the descriptors now that it shouldn't fail. */
-+	err = put_user(fd1, &usockvec[0]);
-+	if (!err)
-+		err = put_user(fd2, &usockvec[1]);
-+	if (err) {
-+		fput(newfile2);
-+		fput(newfile1);
-+		goto out;
-+	}
+ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
++				 size_t buf_size,
+ 				 struct nxpwifi_debug_info *info)
+ {
+-	char *p = buf;
++	size_t used = 0;
+ 	struct nxpwifi_debug_data *d = &items[0];
+ 	size_t size, addr;
+ 	long val;
++	u32 tx_tbl_num, rx_tbl_num, win_size;
+ 	int i, j;
+ 
+ 	if (!info)
+ 		return 0;
+ 
++	tx_tbl_num = min_t(u32, info->tx_tbl_num, ARRAY_SIZE(info->tx_tbl));
++	rx_tbl_num = min_t(u32, info->rx_tbl_num, ARRAY_SIZE(info->rx_tbl));
 +
- 	audit_fd_pair(fd1, fd2);
+ 	for (i = 0; i < num_of_items; i++) {
+-		p += sprintf(p, "%s=", d[i].name);
++		used += scnprintf(buf + used, buf_size - used, "%s=", d[i].name);
  
- 	fd_install(fd1, newfile1);
+ 		size = d[i].size / d[i].num;
+ 
+@@ -260,41 +265,43 @@ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
+ 				break;
+ 			}
+ 
+-			p += sprintf(p, "%#lx ", val);
++			used += scnprintf(buf + used, buf_size - used, "%#lx ", val);
+ 			addr += size;
+ 		}
+ 
+-		p += sprintf(p, "\n");
++		used += scnprintf(buf + used, buf_size - used, "\n");
+ 	}
+ 
+-	if (info->tx_tbl_num) {
+-		p += sprintf(p, "Tx BA stream table:\n");
+-		for (i = 0; i < info->tx_tbl_num; i++)
+-			p += sprintf(p, "tid = %d, ra = %pM\n",
++	if (tx_tbl_num) {
++		used += scnprintf(buf + used, buf_size - used, "Tx BA stream table:\n");
++		for (i = 0; i < tx_tbl_num; i++)
++			used += scnprintf(buf + used, buf_size - used, "tid = %d, ra = %pM\n",
+ 				     info->tx_tbl[i].tid, info->tx_tbl[i].ra);
+ 	}
+ 
+-	if (info->rx_tbl_num) {
+-		p += sprintf(p, "Rx reorder table:\n");
+-		for (i = 0; i < info->rx_tbl_num; i++) {
+-			p += sprintf(p, "tid = %d, ta = %pM, ",
++	if (rx_tbl_num) {
++		used += scnprintf(buf + used, buf_size - used, "Rx reorder table:\n");
++		for (i = 0; i < rx_tbl_num; i++) {
++			used += scnprintf(buf + used, buf_size - used, "tid = %d, ta = %pM, ",
+ 				     info->rx_tbl[i].tid,
+ 				     info->rx_tbl[i].ta);
+-			p += sprintf(p, "start_win = %d, ",
++			used += scnprintf(buf + used, buf_size - used, "start_win = %d, ",
+ 				     info->rx_tbl[i].start_win);
+-			p += sprintf(p, "win_size = %d, buffer: ",
++			used += scnprintf(buf + used, buf_size - used, "win_size = %d, buffer: ",
+ 				     info->rx_tbl[i].win_size);
+ 
+-			for (j = 0; j < info->rx_tbl[i].win_size; j++)
+-				p += sprintf(p, "%c ",
++			win_size = min_t(u32, info->rx_tbl[i].win_size,
++					 ARRAY_SIZE(info->rx_tbl[i].buffer));
++			for (j = 0; j < win_size; j++)
++				used += scnprintf(buf + used, buf_size - used, "%c ",
+ 					     info->rx_tbl[i].buffer[j] ?
+ 					     '1' : '0');
+ 
+-			p += sprintf(p, "\n");
++			used += scnprintf(buf + used, buf_size - used, "\n");
+ 		}
+ 	}
+ 
+-	return p - buf;
++	return used;
+ }
+ 
+ bool nxpwifi_is_channel_setting_allowable(struct nxpwifi_private *priv,
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.h b/drivers/net/wireless/nxp/nxpwifi/util.h
+index 1a47c8c5b5302..a0ec722e6da5b 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.h
++++ b/drivers/net/wireless/nxp/nxpwifi/util.h
+@@ -82,6 +82,7 @@ static inline dma_addr_t NXPWIFI_SKB_DMA_ADDR(struct sk_buff *skb)
+ }
+ 
+ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
++				 size_t buf_size,
+ 				 struct nxpwifi_debug_info *info);
+ 
+ static inline void le16_unaligned_add_cpu(__le16 *var, u16 val)
 -- 
 2.53.0
 
