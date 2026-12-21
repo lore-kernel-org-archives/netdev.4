@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873350;
-	b=WFBP2qedLAOmlxdnNUeJtC6j8ImTeKDFl63M7pAQ+rqooRexYW8LCi56Zvg9K08BKLfW
-	 /PvN5dV38kF1vh0SCwgKpmeJn1l08lE5OPkugd3liuf7WvoLpckKWNwue73Y2l9HQdr7V
-	 xclP4PWrKk7uHztDb1c68mQq6TqySj9SpLxXzHNvvySi9nXUATDQ9cawPYToCna5j6iB9
-	 vqiU6cwFY3qZoSngasWtBYwRR31krqda+BlZeCo+vs0caf8pfYsfQsw6aIUSzQODUXF5N
-	 mrfsHGOeXz5WksLzgPGlCitc4q4aW7coKqO69gZpPGVkFZ6wLtfQ0UEyJfGx9MgUqxA==
+	t=1797873361;
+	b=Sz959rp3Yd5zlIPUu2w9fbwejha5VK1K+ePEEy54I7u2sk+KoVb2D2av+DVPCsfdHWwo
+	 4Her8LcvEmAzzMAB+tuojBlMZQbU+yiCn3W7iWEikeAEHb6YUOb0tAtxKXeNm0YR5pgyT
+	 u32/q3qIvewZuq8QP8m3SHPuyOM12y0POp8q/Nt8ePe6A6phy4JYVDXGr5qTO0jUS2G6o
+	 P4Z3AiApyI45jfyh9qY3cpGdD8bgPjQAS7w0xP+89WWXQ5s41+SvfpqBp//cJ3WNyrIJ8
+	 J69JSRCpqFBh34NpYyCTkaMmRFjFDEmm29wyCyuZ6FEGcay7ET3CFr1l7fwHPgtm6tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
-	b=05MePmVyzQzBeSpCONIJld8cr6Puo2txlSgtVTgLcq/AUriKKSD6/5KWLJfdAm4pghdD
-	 rDbXjHrgiwjM/3LiNLVBcsYO91nJBRZc29WUbSNOaGn47Z159AexG+iEEHFwMnpPIiZbg
-	 f3cNu/tXQtE956VyPOUAaFeO54sv6c5HhAUmHE49kXcrhYMqDooeWbmh4NbNLayshqjH4
-	 xfTkwv2wrIQZvoXSpLw+tXaobFsb7vUgy+/0Pv3IhirTUoV3vUah+ASoHqDc+FDGd0LV4
-	 yfTnlf+BuH53FKJaDeLCgNYYoBVvcj1tY1P2PCEuY3HWai59orTZ0RlCDS+tPLk0oAg==
+	bh=xSzRJ9cBZ0PO27tC+e9MH4MHyRh3AwCGI2Va5CgHg3k=;
+	b=sbINj+hzxi+IijqUAFbs4Uk82v/PPzi5hs0uCDHluzQsJUiEGFN1ig/ggzbHO+PVNWxH
+	 zDneAop3oDqe+KS30d4tEF3bbw0cbngotRHe71BuwRK+w7kS6GKqUNwVDTV2T/NfajaZb
+	 ueVe5CGgba7Mz0r5gLuWXGSgt7TXnRfHYeHU3A7m5oTANKYpIIWXJI+R94hHK+i8t+Cvz
+	 mDPYMtLRbYViDb8E0nXRJbTgwOqZ14M9FVUMvYoxkg8aXPge06cJd9hPob2x3e1H5kdVb
+	 Y7yi20HodUKPX1VAPHDBHjxU4iOgIwUo0J6C4bxaiikw6yTJn+1qYwSg382kJoFUuIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9VhAO8s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D87260A3831;
-	Mon, 21 Dec 2026 17:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE12606BA79;
+	Mon, 21 Dec 2026 17:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3BD1F00AEE;
-	Mon, 21 Dec 2026 17:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9VhAO8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D8C1F000D9;
+	Mon, 21 Dec 2026 17:15:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873350;
-	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
+	s=k20260515; t=1797873361;
+	bh=xSzRJ9cBZ0PO27tC+e9MH4MHyRh3AwCGI2Va5CgHg3k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dksWBxm4zzJT89YzmoYkos1Ov75mzbW82XtUJvYmC2PTGj6SsjHY/Y9AF32rmpHY+
-	 Nsqm+9v0PEEnc5oq7Gq4/x72fusmRwhCc1f3z1DPE0vvvqZO9dms88wsqMNxOpUE4k
-	 rNR8rnmGXrFbrVOl+QO580mpuMK/F3nAyHTgRcpRcJbuQ9mOXzcl6fi2W7jGL9k1jb
-	 Ys3BcTJyyPoJ7ciygNIlqSBcurHao2Ok8SMWodSX4QhxW4OE+EoOfkovdU1jXrqOuu
-	 JPNQVUzF2GveQ7NsWfoD7ji1vjOq/Bu26isWkmxkFgvvZnvnUaDRe87+xrFDTfczOU
-	 Zupcp5zriratw==
+	b=O9VhAO8sBoOVCFEkCEN8z46+5Qii7f0F4iYsfifHjobYBAdBvKdqF1C9xzs57sanc
+	 N9JpVx09k22AASmTqP62OiqrfbqYcnJflyMvjfPTBERYWSXOpslY16jYmvnirmhAm7
+	 enrN9Q+xNX1xIcv9kWP9baA9IdcWuZTAh3S2InW2AOrrz+oA+wu9YldpgdTJXCbYq/
+	 fq4Lc0rCjgQ5nF1TxhTZOkDS1NpBuQkVcTMrJR0zSI1GF9uSNex+536eyr9OZhNsLO
+	 zs5FHkm4rjr81GIZh/9kOxuvncznPliNWT6Vza6z8ERaMIloTkTLILi8UE4YdjkjT+
+	 pIAsWSH8pEcbQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
-	shuah@kernel.org,
+	kadlec@netfilter.org,
+	fw@strlen.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: tc-testing: keep IPv6 autoconf out of exact-counter checks
-Date: Mon, 21 Dec 2026 11:49:59 -0500
-Message-ID: <20261221171316.1184659-84-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netfilter: nf_tables: use GFP_KERNEL_ACCOUNT
+Date: Mon, 21 Dec 2026 11:50:05 -0500
+Message-ID: <20261221171316.1184659-90-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,256 +76,367 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Victor Nogueira <victor@mojatatu.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit eeb63e1e0bfc6203086dd496247e905b84704343 ]
+[ Upstream commit e8609e8d56fb83e407098ffbe21c068fd5e6cbf9 ]
 
-Several tc-testing cases assert an exact bytes/packets value from a single
-injected frame, but count every frame that traverses an egress qdisc (or
-match with "protocol all"). Every case creates a fresh veth pair (and, for
-the gso_skb cases, a netdevsim device) and brings it up with IPv6 enabled;
-a device whose link-local autoconfiguration runs then emits neighbour
-solicitations, MLD reports and router solicitations for a few seconds.
-Those are ordinary Ethernet frames (0x86DD) and are counted too, so the
-exact assertions race with the autoconf burst and fail intermittently. The
-$DEV0 peer of the veth pair lives in the init netns, so its frames follow
-the init-netns IPv6 sysctls.
+GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
+GFP_KERNEL by GFP_KERNEL_ACCOUNT.
 
-Conditions to recreate the bug:
-Run the affected cases with IPv6 enabled (the tdc default) on net-next
-(7.3.0-rc6+). 4e6b fails intermittently (4/6 here); the four netdevsim
-"gso_skb" cases fail intermittently too (fb6c 1/25, 0235 4/15, 476f 4/8).
-1922 did not trip in the sampled runs but shares the same setup and is
-fixed for uniformity. Each failure carries a stray autoconf frame, e.g.
-"bytes: 98 != 188".
+Just a few leftover in nft_ct and the pipapo set backend,
+including alloc_percpu() calls.
 
-The Fix:
-Fix the affected cases:
-
- - actions/ife.json 4e6b injects only an 0xED3E frame but matches with
-   "protocol all"; scope the filter to that ethertype.
-
- - The four netdevsim "gso_skb" cases (fb6c, 1922, 476f, 0235) create $ETH
-   from within the case and bring it up immediately before installing the
-   qdiscs, so the autoconf burst overlaps the measurement. Set
-   "addrgenmode none" before the link is brought up, so the device
-   generates no link-local address and the counter holds only the injected
-   packet. IPv6 stays usable (a manually added address still works), so
-   cases that exercise IPv6 are unaffected. On a kernel without IPv6
-   (CONFIG_IPV6=n, or booted with ipv6.disable=1) the attribute is not
-   available, so the line is made non-fatal like every neighbouring setup
-   line.
-
-With this change the affected cases pass 20/20, and the whole ife.json
-(51/51) and infra/qdiscs.json (48/48) suites pass, as do the protocol-ipv6
-matchall cases (filters/matchall.json 0596, 41df, 8bd2, 2a4a).
-
-Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Victor Nogueira <victor@mojatatu.com>
-Link: https://patch.msgid.link/QDISC-L9J8.v1.r0.20261014162217-1@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending **YES** for 7.3.y. This is a test-only fix with no
-runtime risk: it stops five tc-testing cases that exist in this tree
-from failing at random, and it applies cleanly.
+**Backport `e8609e8d56fb` to the checked-out v7.3.6 tree.** Five
+allocations made during nftables configuration still omit the memory-
+cgroup charge. Two of them allocate a pointer for every possible CPU, so
+the accounting error grows with the machine’s CPU count. The patch
+applies cleanly. I compiled both affected objects before and after
+applying it and verified that all five allocator calls gained exactly
+the accounting flag. [Upstream
+commit](https://git.kernel.org/netdev/net-next/c/e8609e8d56fb)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `selftests: tc-testing:`, verb "keep". It makes flaky
-  exact-counter test cases deterministic.
-- **1.2 Tags:** Reviewed-by Jamal Hadi Salim (tc maintainer), SoB Victor
-  Nogueira (the author), SoB Jakub Kicinski (net maintainer) and a
-  patch.msgid Link. There is no Fixes:, Reported-by: or Cc: stable.
-- **1.3 Body:** Five cases check an exact bytes/packets count after
-  injecting one frame. But they count every frame on the qdisc, or match
-  with "protocol all". New veth and netdevsim devices send IPv6 link-
-  local autoconf traffic (neighbour solicitations, MLD reports, router
-  solicitations) for a few seconds, and those frames get counted too.
-  The result is intermittent failures such as "bytes: 98 != 188". The
-  author measured failure rates of 4/6 (4e6b), 1/25 (fb6c), 4/15 (0235)
-  and 4/8 (476f).
-- **1.4 Hidden fix?** It is plainly a fix for flaky tests, not a kernel
-  bug.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netfilter: nf_tables`. Verb `use`. The stated
+intent is to apply `GFP_KERNEL_ACCOUNT` to remaining conntrack and
+PIPAPO allocations. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Pablo Neira Ayuso
+<pablo@netfilter.org>`. There are no reporter, tester, reviewer,
+acknowledgement, link, `Fixes`, or stable trailers. |
+| 1.3 Body | The author identifies allocations left out of memcg
+accounting, including `alloc_percpu()` calls. The message gives no
+affected version, observed failure, reproducer, or test result. |
+| 1.4 Hidden fix | The wording describes a preference, but the flags
+have different behavior. The local allocation guide requires accounting
+for untrusted allocations triggered from userspace. These five
+allocations contribute to an nftables configuration’s memory footprint.
+[Local allocation guidance](/home/sasha/linux-cve/Documentation/core-
+api/memory-allocation.rst:53) |
 
-## Phase 2: Diff
+### Phase 2 — Diff and allocation behavior
 
-- **2.1 Scope:** 2 files, +5/−1, all in JSON test definitions.
-- **2.2 Changes:**
-  - In `ife.json` case 4e6b, the filter changes from `protocol all` to
-    `protocol 0xED3E`. Only the injected IFE frame can now reach the
-    decode action.
-  - In `qdiscs.json`, cases fb6c, 1922, 476f and 0235 add `$IP link set
-    dev $ETH addrgenmode none || true` before the link is brought up, so
-    no link-local autoconf traffic is sent.
-- **2.3 Category:** Test reliability, a race between the measurement and
-  background traffic.
-- **2.4 Quality:** Obviously correct. The new setup line ends in `||
-  true`, so it is harmless on kernels built without IPv6. The expected
-  values are unchanged.
+**2.1 Record:** Two files, four functions, five allocation sites.
+`net/netfilter/nft_ct.c` changes by **+3/−2** and
+`net/netfilter/nft_set_pipapo.c` by **+3/−3**. Total **+6/−5**.
 
-## Phase 3: Git history
+**2.2 Record:**
 
-- **3.1 / 3.2:** There is no Fixes: tag. The affected cases came from
-  1704cc8640702 (the multiq/taprio gso_skb tests) and a4004aa0debf6 (the
-  IFE truncated-header test). `git merge-base --is-ancestor` confirms
-  both are in v7.3.
-- **3.3:** Upstream there are no later commits to these two files after
-  eeb63e1e0bfc6 and no revert. The commit stands alone.
-- **3.4:** Victor Nogueira (Mojatatu) wrote the tests being fixed and is
-  a regular tc-testing contributor.
-- **3.5:** No prerequisites. `git apply --check` passes on 7.3.6.
+| Function and allocation | Before → after |
+|---|---|
+| `nft_ct_timeout_parse_policy()` | The temporary netlink attribute-
+pointer table uses the `kzalloc_objs()` default → explicitly requests
+accounting. The parser frees the table before returning. |
+| `nft_ct_timeout_obj_init()` | The protocol-specific timeout policy
+uses plain `GFP_KERNEL` → requests accounting. The policy survives
+successful initialization and is retained by the timeout object. |
+| `pipapo_clone()` | The working copy’s per-CPU scratch-pointer
+allocation uses `alloc_percpu()` → uses `alloc_percpu_gfp()` with
+accounting. |
+| `nft_pipapo_init()` | Both the initial match structure with its field
+array and the per-CPU scratch pointers gain accounting. The separately
+allocated scratch buffers were already charged. |
 
-## Phase 4: Mailing list
+**2.3 Record:** This fixes resource accounting. `GFP_KERNEL_ACCOUNT`
+adds `__GFP_ACCOUNT` to `GFP_KERNEL`. The local per-CPU allocator checks
+that bit before charging the active non-root object cgroup. Its charge
+includes the allocation size multiplied by `num_possible_cpus()`. [GFP
+definitions](/home/sasha/linux-cve/include/linux/gfp_types.h:372) ·
+[Per-CPU charge](/home/sasha/linux-cve/mm/percpu.c:1616) · [Charge size
+calculation](/home/sasha/linux-cve/mm/percpu-internal.h:153)
 
-- **4.1:** `b4 dig` found a single v1, "[PATCH net-next] …", sent
-  2026-10-15. Patchwork-bot confirms it was applied to net-next.
-- **4.2:** Reviewed by Jamal Hadi Salim and merged by Jakub Kicinski.
-- **4.3:** No external bug report; the author measured the failure rates
-  themselves.
-- **4.4:** Not part of a series.
-- **4.5:** The thread has no stable nomination and no objections. I did
-  not search the stable list separately.
+**2.4 Record:** The change is surgical. Allocation sizes, ownership,
+cleanup, locking, and packet evaluation are unchanged. A cgroup unable
+to fund a charge can now encounter an allocation failure during
+configuration. Each changed site already handles allocation failure.
 
-## Phase 5: Code semantics
+### Phase 3 — Git history
 
-- **5.1–5.4:** Not applicable; the change is JSON test data only, with
-  no kernel functions. tdc runs these setup commands as shell commands.
-- **5.5:** The same pattern (fresh device, exact counters) could exist
-  in other tdc cases. This commit fixes only the five that failed in the
-  author's runs.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `7e0b2b57f01d` introduced both timeout allocations with
+`GFP_KERNEL`, first released in v4.19. `3c4287f62044` introduced the
+PIPAPO match allocation and both unaccounted per-CPU allocations, first
+released in v5.6. Later commits `bf4afc53b77a` and `323bbfcf1ef8` made
+the default GFP argument implicit. `76313d1a4aa9` changed the scratch-
+pointer type. All five omissions are present at local HEAD. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The introducing
+diffs and release ancestry were checked directly. |
+| 3.3 Related history | `33758c891479` established nftables accounting
+to protect hosts running memcg-restricted containers. `69e687cea79f`
+subsequently charged omitted objects, including PIPAPO lookup tables,
+mapping tables, scratch buffers, and the clone header. Both commits are
+ancestors of local HEAD. The candidate covers allocations those fixes
+missed. |
+| 3.4 Author | The local `MAINTAINERS` file names Pablo Neira Ayuso as a
+Netfilter maintainer. He authored `69e687cea79f` and the adjacent
+`x_tables` and `nfnetlink` accounting changes. [Netfilter
+maintainers](/home/sasha/linux-cve/MAINTAINERS:18837) |
+| 3.5 Dependencies | The adjacent changes affect other files. All
+allocation interfaces used here exist in v7.3.6. The candidate compiled
+on its own. |
 
-## Phase 6: This tree (v7.3.6)
+### Phase 4 — Mailing-list evidence
 
-- **6.1:** All five cases exist with the pre-fix lines. In this tree,
-  4e6b uses `protocol all` (`ife.json:1411`), and fb6c, 1922, 476f and
-  0235 bring `$ETH` up right after creating the netdevsim device
-  (`qdiscs.json:1558/1601/1643/1683`).
-- **6.2:** Applies cleanly.
-- **6.3:** No equivalent fix is already present.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **nf-next v3 3/8** by
+patch ID. Its revision listing was incomplete, so I compared the
+archived submissions. V2 dropped the change to
+`nft_ct_tmpl_alloc_pcpu()`. V3 added the two PIPAPO per-CPU sites. The
+later net-next posting has the same patch ID as v3 and the commit. I
+found no patch-specific objection or stable nomination in the retrieved
+threads. [Initial posting](https://lore.kernel.org/netfilter-
+devel/20260821143827.183963-3-pablo@netfilter.org/) ·
+[v2](https://lore.kernel.org/netfilter-
+devel/20260903113413.1122606-3-pablo@netfilter.org/) ·
+[v3](https://lore.kernel.org/netfilter-
+devel/20260907185552.1422008-3-pablo@netfilter.org/) |
+| 4.2 Reviewers | `b4 dig -w` identified Pablo and `netfilter-
+devel@vger.kernel.org` on the matched posting. Independent review or
+testing was not documented in the messages I retrieved. |
+| 4.3 Bug report | There is no linked report or named reporter. I could
+not verify a production incident or an affected-user count. |
+| 4.4 Series context | The net-next cover letter describes a broader
+Netfilter memcg accounting effort. This patch was forwarded as 4/8. Its
+two files can be changed independently of the other patches. [Cover lett
+er](https://lore.kernel.org/netdev/20260911084437.1838161-1-
+pablo@netfilter.org/) · [Forwarded
+patch](https://lore.kernel.org/netfilter-
+devel/20260911084437.1838161-5-pablo@netfilter.org/) |
+| 4.5 Stable discussion | List-filtered searches for the candidate
+subject and PIPAPO accounting found no stable-specific nomination,
+objection, or reason to exclude it. Archive access was intermittent, so
+this finding is limited to the messages retrieved. |
 
-## Phase 7: Subsystem
+### Phase 5 — Code semantics and reachability
 
-- **7.1:** Selftests for net/sched. They run in CI (tdc), so they affect
-  kernel users only indirectly.
-- **7.2:** tc-testing is actively developed. 7.3.y has taken 86 selftest
-  commits since v7.3, including flake fixes such as `61281b6c9231b
-  selftests/bpf: Time tc_edt from its first packet with data`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `nft_ct_timeout_parse_policy()`,
+`nft_ct_timeout_obj_init()`, `pipapo_clone()`, and `nft_pipapo_init()`.
+|
+| 5.2 Callers | The timeout object’s `.init` callback calls the policy
+parser. Both generic and AVX2 PIPAPO set types use `nft_pipapo_init()`.
+`pipapo_maybe_clone()` calls `pipapo_clone()` when insertion,
+deactivation, or an update walk needs a working copy. |
+| 5.3 Callees | The timeout paths parse nested attributes, call the
+protocol’s `nlattr_to_obj` callback, and retain the initialized policy.
+PIPAPO initialization publishes the match structure. Cloning allocates
+the per-CPU pointers before constructing the working tables. [Timeout
+implementation](/home/sasha/linux-cve/net/netfilter/nft_ct.c:844) ·
+[Clone](/home/sasha/linux-cve/net/netfilter/nft_set_pipapo.c:1431) ·
+[Set initialization](/home/sasha/linux-
+cve/net/netfilter/nft_set_pipapo.c:2282) |
+| 5.4 Reachability | Netlink delivers the configuration request
+synchronously to `nfnetlink_rcv()`. Its batch dispatcher reaches the
+nftables object, set, and element callbacks. The sender needs
+`CAP_NET_ADMIN` in the user namespace owning the socket’s network
+namespace. These allocations occur during ruleset configuration, outside
+packet lookup. [Capability check](/home/sasha/linux-
+cve/net/netfilter/nfnetlink.c:659) · [Namespace
+scope](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
+| 5.5 Similar code | The generic nftables set and object allocations
+already request accounting. `nft_counter` uses the same
+`alloc_percpu_gfp(..., GFP_KERNEL_ACCOUNT)` pattern. PIPAPO already
+charges its larger scratch buffers and lookup tables. [Counter
+allocation](/home/sasha/linux-cve/net/netfilter/nft_counter.c:72) ·
+[PIPAPO scratch allocation](/home/sasha/linux-
+cve/net/netfilter/nft_set_pipapo.c:1221) |
 
-## Phase 8: Impact and risk
+### Phase 6 — Applicability to the checkout
 
-- **8.1:** It affects people who run tdc against 7.3.y: CI systems and
-  stable validation.
-- **8.2:** It triggers often with IPv6 enabled, which is the tdc default
-  (4/6 runs for 4e6b).
-- **8.3:** The failures are false test failures with no kernel impact.
-  Severity is LOW for the kernel, but they create noise when validating
-  stable releases.
-- **8.4:** The benefit is reliable stable test runs for tests that exist
-  in this tree. The risk is essentially zero because no kernel code
-  changes.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. Both target files match the candidate’s parent byte-for-
+byte. All five original allocation expressions are present. |
+| 6.2 Backport difficulty | `git apply --check --index` passed. The
+unchanged upstream diff also applied to a temporary copy and compiled
+with `CONFIG_MEMCG`, `CONFIG_SMP`, `CONFIG_NF_TABLES`, `CONFIG_NFT_CT`,
+and `CONFIG_NF_CONNTRACK_TIMEOUT` enabled. No adjustment is required. |
+| 6.3 Equivalent fixes | The earlier accounting commits are present.
+Inspection of the five live allocation expressions confirms that none
+receives the candidate’s charge through its existing flags or helper
+default. |
 
-## Phase 9: Synthesis
+### Phase 7 — Subsystem context
 
-**For backporting:**
-- The flaky tests exist in 7.3.y.
-- The fix is tiny and obviously correct, and the tc maintainer reviewed
-  it.
-- It applies cleanly.
-- 7.3.y routinely takes selftest reliability fixes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** The affected subsystem is the
+nftables configuration path for conntrack timeout objects and PIPAPO
+sets. Its impact is specific to users of those facilities. |
+| 7.2 Activity | The latest 20 local `net/netfilter` commits include
+nftables, flowtable, conntrack, and IPVS fixes. Recent history in the
+two target files includes PIPAPO transaction recovery and timeout-object
+lifetime fixes. Neither resolves the accounting omission. |
 
-**Against:**
-- No kernel bug is fixed.
+### Phase 8 — Impact and risk
 
-**Stable rules checklist:**
-1. Correct and tested: PASS (20/20 runs, full suites pass, reviewed).
-2. Real bug: PASS (a real test flake hitting CI).
-3. Important: borderline in general, but PASS under the usual selftest-
-   fix practice.
-4. Small: PASS (+5/−1).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using kernel memory accounting where a non-
+root cgroup configures nftables timeout objects or PIPAPO sets. The
+timeout path additionally depends on conntrack timeout support. |
+| 8.2 Trigger | Ordinary creation of the relevant object or set, or a
+PIPAPO modification that needs a clone. The omission is deterministic
+and requires namespace-scoped network administration privileges.
+Deployment frequency is unverified. |
+| 8.3 Severity | **MEDIUM.** The verified consequence is that the
+cgroup’s recorded and limited memory usage omits these allocations. The
+persistent cost grows with object count, and the per-CPU portion also
+grows with possible CPU count. A crash, host OOM, or privilege
+escalation attributable to these five sites was not established. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+restores enforcement of an existing resource limit. The main
+compatibility effect is that a ruleset operation near its cgroup limit
+can now face reclaim or allocation failure for memory it previously
+obtained without a charge. [Memory-limit semantics](/home/sasha/linux-
+cve/Documentation/admin-guide/cgroup-v2.rst:1403) |
 
-**Exception category:** Test fix, with no runtime risk.
+### Phase 9 — Stable decision
 
-## Verification
+**9.1 Record:** The evidence for backporting is the verified accounting
+gap, its persistence across object lifetimes, the per-CPU cost, the
+established nftables accounting policy, and the clean build and apply
+checks. The evidence limiting urgency is that the larger PIPAPO buffers
+are already charged and no incident was documented. Runtime behavior
+under a constrained cgroup and the magnitude in production remain
+unmeasured.
 
-- [Phase 1] I read the commit message and tags: Reviewed-by Jamal, SoB
-  Kuba, no Fixes:/Reported-by.
-- [Phase 2] I reviewed the diff (+5/−1, JSON only) and `git diff --stat`
-  of eeb63e1e0bfc6.
-- [Phase 3] I confirmed with `git merge-base --is-ancestor` that
-  1704cc8640702 and a4004aa0debf6 are in v7.3.
-- [Phase 3] `git log eeb63e1e0bfc6..master` on both files found no
-  follow-ups or reverts.
-- [Phase 4] `b4 dig -a` found only v1. The saved mbox shows the
-  patchwork "applied to net-next" note, with no stable discussion or
-  objections.
-- [Phase 6] `git describe` reports v7.3.6. Grepping the files showed all
-  five cases with the pre-fix lines. `git apply --check` was clean.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/` showed 86
-  selftest commits in 7.3.y, including flake fixes.
-- UNVERIFIED: I did not run tdc locally to reproduce the flakiness. The
-  failure rates are the author's numbers.
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Source inspection, two
+target-object builds, and a before/after compiled-code comparison
+verified the flag change at all five calls. Testing was compile-time. |
+| Fixes a real user-affecting bug | **PASS** | Memory allocated by
+reachable nftables configuration operations escapes the intended cgroup
+charge. |
+| Important issue | **PASS** | The omission weakens enforcement of a
+configured memory limit. This is a resource-isolation issue of medium
+severity. |
+| Small and contained | **PASS** | +6/−5 across two Netfilter files, 53
+diff lines including context and headers. |
+| No new feature or API | **PASS** | All accounting and allocator
+interfaces already exist in the target. |
+| Applies to this tree | **PASS** | Exact preimages, clean indexed apply
+check, and successful isolated build on v7.3.6. |
+
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies. The ordinary correctness-fix criteria
+cover this patch.
+
+**9.4 Record:** The independently verified effect on cgroup accounting
+justifies backporting the upstream patch unchanged to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, HEAD, Makefile version, and `git
+describe`. Located the exact upstream subject with path-limited history
+and read the full commit message and trailers. |
+| 2 | Read `git show --numstat`, every hunk, the surrounding functions,
+and the slab, GFP, and per-CPU helper definitions. Confirmed five flag
+changes and existing failure handling. |
+| 3 | Ran line-limited `git blame`, inspected the original and
+intervening diffs, and checked release-tag and HEAD ancestry with `git
+merge-base --is-ancestor`. Reviewed path-limited file, author, function,
+and accounting history and the Netfilter `MAINTAINERS` entry. |
+| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes.
+Direct web access failed and the mbox fetch returned HTTP 503. Recovered
+the messages with read-only `lei` queries, compared revision diffs and
+patch IDs, and read the forwarded cover letter and thread. Some direct
+stable-archive queries failed or timed out. Successful list-filtered
+searches returned no matching discussion. |
+| 5 | Semcode was unavailable. Used local source searches and function-
+body inspection to trace synchronous netlink delivery, the privilege
+check, callback registrations, clone callers, allocator hooks, and
+sibling accounting patterns. |
+| 6 | Compared HEAD with the candidate parent for both files and ran
+`git apply --check --index`. Built patched and unpatched x86-64 objects
+with the relevant options enabled. `objdump` comparison found exactly
+five changed allocator flag arguments, each differing only by the
+accounting bit. The temporary build was removed. |
+| 7 | Read the Netfilter Kconfig, Makefile, maintainer entry, and latest
+20 path-limited subsystem commits to verify scope and activity. |
+| 8 | Checked the per-CPU size formula, slab and per-CPU charging
+conditions, object lifetimes, and cgroup `memory.max` documentation.
+Runtime impact and incident frequency remain unverified. |
+| 9 | Checked the local stable rules, upstream ancestry, patch size, and
+`checkpatch.pl` result. Checkpatch produced no diagnostics. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7) |
 
 **YES**
 
- tools/testing/selftests/tc-testing/tc-tests/actions/ife.json  | 2 +-
- tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ net/netfilter/nft_ct.c         | 5 +++--
+ net/netfilter/nft_set_pipapo.c | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-index ece7ec41bf997..135e9fdc6e026 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-@@ -1408,7 +1408,7 @@
-                 "packet": "Ether(type=0xED3E) / Raw(b'\\x00\\x02\\xaa')"
-             }
-         ],
--        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol all matchall action ife decode pipe index 10",
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol 0xED3E matchall action ife decode pipe index 10",
-         "expExitCode": "0",
-         "verifyCmd": "$TC -s -j actions get action ife index 10",
-         "matchJSON": [
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-index 0cf12c50fb74b..556a1dda10472 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-@@ -1555,6 +1555,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1598,6 +1599,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1640,6 +1642,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1680,6 +1683,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
+diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
+index 9dbf127df9c81..3c4c2faa73984 100644
+--- a/net/netfilter/nft_ct.c
++++ b/net/netfilter/nft_ct.c
+@@ -848,7 +848,8 @@ nft_ct_timeout_parse_policy(void *timeouts,
+ 	struct nlattr **tb;
+ 	int ret = 0;
+ 
+-	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1);
++	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1,
++			  GFP_KERNEL_ACCOUNT);
+ 
+ 	if (!tb)
+ 		return -ENOMEM;
+@@ -934,7 +935,7 @@ static int nft_ct_timeout_obj_init(const struct nft_ctx *ctx,
+ 	}
+ 
+ 	timeout = kzalloc(sizeof(struct nf_ct_timeout) +
+-			  l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
++			  l4proto->ctnl_timeout.obj_size, GFP_KERNEL_ACCOUNT);
+ 	if (timeout == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_proto_put;
+diff --git a/net/netfilter/nft_set_pipapo.c b/net/netfilter/nft_set_pipapo.c
+index 978bb0c011068..a40f9d952184c 100644
+--- a/net/netfilter/nft_set_pipapo.c
++++ b/net/netfilter/nft_set_pipapo.c
+@@ -1441,7 +1441,7 @@ static struct nft_pipapo_match *pipapo_clone(struct nft_pipapo_match *old)
+ 	new->field_count = old->field_count;
+ 	new->bsize_max = old->bsize_max;
+ 
+-	new->scratch = alloc_percpu(*new->scratch);
++	new->scratch = alloc_percpu_gfp(*new->scratch, GFP_KERNEL_ACCOUNT);
+ 	if (!new->scratch)
+ 		goto out_scratch;
+ 
+@@ -2298,14 +2298,14 @@ static int nft_pipapo_init(const struct nft_set *set,
+ 	if (field_count > NFT_PIPAPO_MAX_FIELDS)
+ 		return -EINVAL;
+ 
+-	m = kmalloc_flex(*m, f, field_count);
++	m = kmalloc_flex(*m, f, field_count, GFP_KERNEL_ACCOUNT);
+ 	if (!m)
+ 		return -ENOMEM;
+ 
+ 	m->field_count = field_count;
+ 	m->bsize_max = 0;
+ 
+-	m->scratch = alloc_percpu(struct nft_pipapo_scratch *);
++	m->scratch = alloc_percpu_gfp(struct nft_pipapo_scratch *, GFP_KERNEL_ACCOUNT);
+ 	if (!m->scratch) {
+ 		err = -ENOMEM;
+ 		goto out_scratch;
 -- 
 2.53.0
 
