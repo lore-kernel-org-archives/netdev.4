@@ -1,62 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891560;
-	b=JlWWSxgSEFlQLR35qsO4taJCkBur2ymP2Z24gLztoA0mRCB51mlj8Ruh/8BKSxuW6Cso
-	 L9m6RVFoD8zfzMkl2amJbhWToV+gpLVn5MJ9JLnkhHyryPO80HA42hUJL1qIQO0qrkvIn
-	 w8qM4xMbq/cetYAQuEKvEJSjvJO6w5ez0nKB7ARvoRN/u8bPDFXiyLlKhHd4PVUMqyGev
-	 TgU9Zan+kvOYuqbwRKcWaKs35zssKzfNyHkden4gZd2/XTJ8/cd2XmlZFe9zO9PXLp/y4
-	 Eg7duHNTymtpHC3aSAHsxFrzXk9qvWGBynavahb/vvpRFUnRaYjCet+T5CqMgcaFtFw==
+	t=1797891617;
+	b=EMR7hpwYI89Y7JUbrzKgmq4BUYiVe4xliGFvyUYSTAr/XsgjlwCjw9uUf30ia4SBo0i4
+	 8h2qRsUAVzWkV853jsvzJoXi41y9813vhRYt9ClHOhO0O0+FnBvCWY0zrDo0rZcKpccUz
+	 nWQ8kFVPnmWR8r1cfnYef5FbGVCeAlihsY+gUSyxDvoBtFGz+zWS+RKtSWA3kaIZg1pQ4
+	 J6tZzTVjDlw0GmByVWj3JNx1eMWgUgHU/aqsN3OcjW//FxVYneZbA8d4PHdI0FUFeu1MY
+	 5sE/9J45u03pUifVMc5M0ewP8EKZt7u2glNdRw6fVrNfGS9XyYHcIzN6LiGr8xDZwnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891560;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yQfdfEWRdmv6a9YvDDlzhC56hAKyXR0nzu/y6kZkXS8=;
-	b=DNA/IJyY76BviSH4+c6LTBQ6A7cOkxxaX25FEkmGyNAiB0DaEZUxQnCzpdnAa46B1UZZ
-	 MmTotDMUi9LHU5OrCNIZ1U3EQ4Ifk7/xSGsigAIld49Y25diD75//0R2IsD+DUHO3Fq6Q
-	 nmtyEkFU76JGJrdEo64M+JVaySocUGh/AqEck+PghryQ2dwz0bbq71IBZLynVvEcwFHG5
-	 J74TPNXrLtmDj+ims+t5EQwOkO5FQXRNerp0DJI1/dznI0JMf/uJAFLtWy1gyyrroSM8j
-	 6E/87o87D7wiwusQkImH6h6UmWCG6Ls4yW0Baf0SPDHHdl4fPVPmIV8aYHGE2mBKggg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=jvohf+lL54V8YzomH/rvVf0aTAQ9bZyj/od1OqQ7k9c=;
+	b=FOUFuuLkOVYKL9TkmSL7dud/hA/8aF7EcwDJjOutrfN4AmL9njDmPaX/wHhwHmmHTwWU
+	 9Mj1pjfylxfwY0iiRU8GH054j4u8D+yePMvQPe7snS4yKg9SYQH08MYyl6jfn0EjKw0Oh
+	 2K90tVxlFHQRgY7O5kFkVLhBaGoL/qXdxCkKwyMbQizaRJwoLccBovurOT6OCUq0C7A6V
+	 7DZ8wHST+DxVwNPP45KKLPdsiZ2to2n5e786vpZNoJ0F88/a9YnxJSMOE487myi1BpvQ6
+	 e26WxrLqCgz8vHFRZIntut+gvt23Cr77KenQTqSxskLHdcAcsafeeWrD441U0902Bog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvWxIDdj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qOMfGhXA;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92CD2606A31A;
-	Mon, 21 Dec 2026 22:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CCF606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41CCF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvWxIDdj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BEE81F000D9;
-	Mon, 21 Dec 2026 22:19:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797891560;
-	bh=yQfdfEWRdmv6a9YvDDlzhC56hAKyXR0nzu/y6kZkXS8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RvWxIDdjlCZ7QK5jat4YtucbUqUxaGSlS2Xlymm1V5CrmyQFCEDbaWh2c3kY8Hqie
-	 j0BD4DPoRevL6Q/szMj4GyG42WjCD4SLw8H7Fm9tzYxgy9ujyOUkprJXNdV9S6Fkd9
-	 ZFLZ85pZJLVEFSRERexvH8rSVuKvrSBeUl7xR740uSeLrKISMWxgZ4MofC2tSsP29a
-	 oG2ulybW8nrwZlrNRhHsubZkwmh/z8HwHz63J0T6bxDTEDAEJyWrtnYmBjBlWcCUMA
-	 AkMpFIHYOOoGlLn/UeTO24RwvSOeY2msleIrLHQu9L5z28cm00VpowAY0hzRsQmO3s
-	 c4ZomnS4k9mJg==
-Subject: Re: [PATCH net-next v2 2/4] net/mlx5e: TC, add a table for IPsec
- decrypted packets
-From: netdev-bot+sashiko@kernel.org
-To: acassen@corp.free.fr
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, cratiu@nvidia.com, jianbol@nvidia.com,
- borisp@nvidia.com, sd@queasysnail.net, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-Date: Mon, 21 Dec 2026 22:19:18 +0000
-Message-ID: <179789155861.3133.7739032575366039442@kernel.org>
-In-Reply-To: <20261217214412.1857499-3-acassen@corp.free.fr>
-References: <20261217214412.1857499-3-acassen@corp.free.fr>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qOMfGhXA
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso59329f8f.3
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:20:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797891616; x=1798496416; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jvohf+lL54V8YzomH/rvVf0aTAQ9bZyj/od1OqQ7k9c=;
+        b=qOMfGhXAyaJFYz72Xf0z9efVd7EPOgxj0F/zCMZgI8iWGeQe6ydWboOW8VoebTYnfC
+         onGMk1LOFKxKVRypTyF7Z7os6iTgQIPr0+jY67hIA76NJWvPbyh/O2sDG2gFhquXx3iu
+         3CWWXKDjA6lV8LGz8hFbQH64wEO6uSPboTMdMmDxWRMsEHLnUlfZKdDu/A1E3boovVNd
+         suI6VA9RnWVni1wuQVIJ5lyaisHrUgMa1HO3KQzUaStaE/CojdM2Qmw0vs2n+BOmULuY
+         bdiT6zdAve5+lmDqaQHoq1wU9+QAzqv9pA9469sRu7UHXBZLw0YOx1BtlnaPbHNUry9k
+         DQXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797891616; x=1798496416;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jvohf+lL54V8YzomH/rvVf0aTAQ9bZyj/od1OqQ7k9c=;
+        b=MZQ2sPxJRZWAHrs6sORQR5RaqRULqhYlbUtYQUWNebuLFpUrv3dQRH0GwZK3XAHPDY
+         oJthlKgb1CaRVgnel1gwMoi1oLau+7Sffn4gnZ8RL9zr0iJGmnb+rvxxgEb7vl+1nPuq
+         P1/eabk2ClYUsvfLyBQXipRoHzWI6lqIcQucO8/mp1ntc2lfgz4OLXtWJg+2cUgU5Xi9
+         SX4lFbgVinr/D8dt/d/lB8jwbN/FpAY80kAZREoqAH5b0nj9YUIj4h6PATQiDa7CB8OM
+         /C8y41Vgl1D1WEhOTaI9GPuRJzrgzj4Hqcg8hIvsajY8lFpi0lrcvYpOUEC1W+lI6o14
+         nNkQ==
+X-Gm-Message-State: AB4q+uGpFYnuJkK93o2JiYZEoEQHsP81Ww9XRRVKHe1QUrThEkCFosUH
+	jx4W0/iZutEfH1uPuQVQnZ1wfks/sGBMjd46YTFENn3EF14sZpoY9QHX
+X-Gm-Gg: AZFdTZeNBF4z/XPtF5nDgOImfhfKpT8ZtNK7IGQo9RMtYm0648RItLEasBzQFgS2kbY
+	e5lGpqqCXoB7Zqv5zg7G1vH5VUsNUIumQjwNz0xRmrZ+TkznpdB1iy8S+OhLALZwG6I9Iu3NDHn
+	XAiLv46eh+S82N7YNOYBC/cyc4c+6+HmlH2eKGgUcs7w62yYA/va9qou1+OF7dUTML0+7B1rknB
+	wUo6f0Lf5MSKxH4EdYlRwsC9S31dBzjBcoctYqzTAbVHigbqq3SvnKByQ51i8JpL7U6uA2Ucp0I
+	gUF4MVbCdVafm0N7c6INevjCqfU0DnivOD13FqU+UxDU0qEGFpYDFt3083qJfNKw16iZ4D8Eauv
+	vS+5JU8dqbSDBWreXVc1EdhmKYfD8Mj96IuvNX3JwHHkaADjZlLz0olDeQKcy4Zd24X/Qe82ImB
+	upnvJHMZdtR2k/ILaWxk30gx/2GUwizkY5aWWtHRkZnYziKawvHkmrbOn+rVoJD7fTx+ZonjeB7
+	LQ8Ve5sdXvdtRT2yzdcT0ND/T91mW1WO7mnw6uiU/Te7dKOELR4Xw+7sHEuS5R+qCVGE1eAyCRS
+	Uw9WKNCr5eJ7KXB//lCjBT0lSSbG6T15McfDpwhHVcjzhYPRBEnYkFs5tizXuRLWjJiEfVokqO5
+	ExxpyJvTkkIUXrdE1HX3ppYSU1Y+YHVm/RaeZic1hrp8xFgJHsuMnIyz3O9FBw77YXnJbVTUAGk
+	h8pjNV01osVc3Y9x6uyUDJhOyU
+X-Received: by 2002:adf:e942:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4effbcc9472mr102415f8f.35.1797891615689;
+        Mon, 21 Dec 2026 14:20:15 -0800 (PST)
+Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd0255sm19968343f8f.51.2026.12.21.14.20.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 14:20:15 -0800 (PST)
+Message-ID: <1cdee8a3-d124-4cef-8461-9100120af838@gmail.com>
+Date: Mon, 21 Dec 2026 22:20:12 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,162 +92,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
+ provider uninstall
+To: Mina Almasry <almasrymina@google.com>, netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com,
+ bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net,
+ dw@davidwei.uk, axboe@kernel.dk, bestswngs@gmail.com,
+ io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
+References: <20261204231030.3815575-6-almasrymina@google.com>
+ <179651566429.3148.3695287259978976134@kernel.org>
+ <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
+Content-Language: en-US
+From: Pavel Begunkov <asml.silence@gmail.com>
+In-Reply-To: <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Mina,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+On 12/8/26 18:24, Mina Almasry wrote:
+> On Sat, Dec 5, 2026 at 4:07 PM <netdev-bot+sashiko@kernel.org> wrote:
+...
+>>
+>> [Severity: High]
+>> The new comment above says that when busy is true, hardware may still be
+>> using the page pool. io_pp_uninstall() never reads busy, though, and
+>> still unmaps every time:
+>>
+> 
+> This is pre-existing in io_uring/zcrx, not introduced or changed by this
+> series.
+> 
+> Before this series, netif_rxq_cleanup_unlease() already ignored the
+> return value of __netif_mp_close_rxq() and unconditionally called
+> __netif_mp_uninstall_rxq() -> io_pp_uninstall(), which always calls
+> io_zcrx_unmap_areas() and io_zcrx_drop_netdev().
+> 
+> Fixing this properly for both io_pp_uninstall() and io_close_queue()
+> needs deferred-unmap / unregister tracking on the io_uring/zcrx side, so
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I haven't taken a good look at leasing, but do you have some particular
+mechanism for deferral or do you mean any worker pool? I'm trying to
+understand until which point you want it to be deferred. In my mind model,
+we have to unmap everything in the uninstall callback because the queue /
+device are going away and we can't delay it. Same as why
+struct page_pool::dma_mapped was added.
 
-- [Medium] Each side retargets the postdecrypt rule under its own
-  condition, and the delete-side check is not synchronized with rule…
-- [Low] Concern: with TC and IPsec RX offload mutually exclusive, the
-  postdecrypt table can never send decrypted packets to chain 0 in this…
-
---
-
-net/mlx5e: TC, add a table for IPsec decrypted packets
-
-This adds a one-entry NIC RX table at the TC priority. IPsec decrypted
-packets are steered to it instead of directly to the TTC table. Its rule
-points at the chain 0 root table while NIC TC filters are offloaded, and
-at the TTC table otherwise.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> index b6b81f1335667..9fdaece133d9f 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-
-[ ... ]
-
-> @@ -587,14 +588,16 @@ static int ipsec_miss_create(struct mlx5_core_dev *mdev,
->  }
->  
->  static struct mlx5_flow_destination
-> -ipsec_rx_decrypted_pkt_def_dest(struct mlx5_ttc_table *ttc, u32 family)
-> +ipsec_rx_decrypted_pkt_def_dest(struct mlx5e_flow_steering *fs,
-> +				struct mlx5_ttc_table *ttc, u32 family)
->  {
->  	struct mlx5_flow_destination dest;
->  
->  	if (!mlx5_ttc_has_esp_flow_group(ttc))
->  		return mlx5_ttc_get_default_dest(ttc, family2tt(family));
->  
-> -	dest.ft = mlx5_get_ttc_flow_table(ttc);
-> +	dest.ft = mlx5e_tc_postdecrypt_get_ft(fs) ?:
-> +		  mlx5_get_ttc_flow_table(ttc);
->  	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-
-[Severity: Low]
-This isn't a bug, but can the postdecrypt table forward a decrypted packet
-to chain 0 in this commit alone? TC and IPsec RX offload are still mutually
-exclusive here. That seems to leave only the extra lookup per decrypted
-packet.
-
-The commit message says so:
-
-  "Without filter, an IPsec decrypted packet takes one more table lookup.
-  TC offload and IPsec offload are still mutually exclusive."
-
-The last patch in the series ("net/mlx5e: TC, allow filters with IPsec
-tunnel mode packet offload") removes the exclusion for tunnel mode packet
-offload through MLX5_OFFLOAD_COEXIST in accel_ipsec_offload_class(). That
-makes the chain 0 path reachable by the end of the series.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 6fff9a16b28ce..cc99d3d9fb7d7 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-
-[ ... ]
-
-> @@ -1310,6 +1395,16 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
->  			rule = ERR_CAST(tc->t);
->  			goto err_ft_get;
->  		}
-> +
-> +		err = mlx5e_tc_postdecrypt_set_dest(tc, tc->t);
-> +		if (err) {
-> +			mlx5_chains_put_table(nic_chains, 0, 1,
-> +					      MLX5E_TC_FT_LEVEL);
-> +			tc->t = NULL;
-> +			mutex_unlock(&tc->t_lock);
-> +			rule = ERR_PTR(err);
-> +			goto err_ft_get;
-> +		}
->  	}
->  	mutex_unlock(&tc->t_lock);
-
-[ ... ]
-
-> @@ -1443,7 +1539,8 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
->  	 */
->  	mutex_lock(&tc->t_lock);
->  	if (!mlx5e_tc_num_filters(priv, MLX5_TC_FLAG(NIC_OFFLOAD)) &&
-> -	    !IS_ERR_OR_NULL(tc->t)) {
-> +	    !IS_ERR_OR_NULL(tc->t) &&
-> +	    !mlx5e_tc_postdecrypt_set_dest(tc, mlx5_get_ttc_flow_table(ttc))) {
->  		mlx5_chains_put_table(mlx5e_nic_chains(tc), 0, 1, MLX5E_TC_FT_LEVEL);
->  		tc->t = NULL;
->  	}
-
-[Severity: Medium]
-Can this leave an offloaded NIC filter in place while the postdecrypt rule
-points back at the TTC table?
-
-mlx5e_tc_num_filters() just returns atomic_read(&tc_ht->nelems). However,
-mlx5e_configure_flower() adds the flow to tc_ht only after
-mlx5e_tc_add_flow() has installed the HW rule:
-
-mlx5e_configure_flower() {
-    ...
-	err = mlx5e_tc_add_flow(priv, f, flags, dev, &flow);
-    ...
-	err = rhashtable_lookup_insert_fast(tc_ht, &flow->node, tc_ht_params);
-    ...
-}
-
-In mlx5e_add_offloaded_nic_rule(), t_lock only covers creating tc->t and
-retargeting postdecrypt. mlx5_add_flow_rules() runs after the unlock.
-
-mlx5 sets f->unlocked_driver_cb = true, so flower add and delete can run
-at the same time:
-
-CPU0 (delete last filter F1)        CPU1 (add F2)
-mlx5e_delete_flower()
-  rhashtable_remove_fast()
-  /* nelems == 0 */
-                                    mlx5e_add_offloaded_nic_rule()
-                                      /* tc->t != NULL, no retarget */
-                                      mutex_unlock(&tc->t_lock)
-                                      mlx5_add_flow_rules()
-mlx5e_tc_del_nic_flow()
-  mutex_lock(&tc->t_lock)
-  mlx5e_tc_num_filters() == 0
-  mlx5e_tc_postdecrypt_set_dest(TTC)
-  tc->t = NULL
-                                    rhashtable_lookup_insert_fast(F2)
-
-After this, F2 is still offloaded, but decrypted packets skip chain 0. That
-lasts until a later add finds tc->t NULL and retargets again.
-
-Other callers of mlx5e_add_offloaded_nic_rule() can hit a similar case:
-mlx5_tc_rule_insert() for CT entries and mlx5e_tc_rule_offload() for
-post_act. If one of them recreates tc->t after the last flow is gone,
-postdecrypt keeps pointing at an empty chain 0.
-
-Before this patch, a NULL tc->t while rules existed did no harm. Now this
-unsynchronized count decides where decrypted packets go in the datapath.
-
-The final patch in the series lets COEXIST filters run alongside tunnel
-mode packet offload SAs. With that applied, could installed TC filters,
-such as skip_sw drop or redirect rules, silently miss the decrypted inner
-packets? The later patches in the series don't seem to change this.
+> it should be handled in a separate net patch rather than bundled into
+> this net-next devmem lease series.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217214412.1857499-1-acassen%40corp.free.fr
+Pavel Begunkov
+
