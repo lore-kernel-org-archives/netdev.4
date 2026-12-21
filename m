@@ -1,48 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837725;
-	b=AhcpWq2X4KZ1pGtABtsDMyePXBfDxBYwQEMiCxZ+jF3IWHSYgNj06O0JFczSXKiLi619
-	 c4Zx5eCDzVenJh8ReNkwYbeZbSoyMzMo4i53oeoW6z+iasu8ZeWm+DyCjNDTpfPTDTzpM
-	 Z7vWq4NA3m6IlY32UNUka+MemUZkpt31F17Ovj7G29v+hY9BrqHQ931+ffHYbY1Mp0bzB
-	 aWZVEWpXaslVwc1qFbGgh5fjz4DZAljz3bc4X2XznTugvLj6okdZVVi2DDsQePrOBYJR0
-	 8RsxeavETiHlLVodsyMsFCEZTz38BQcK2U47X+L1oYXk9qHcTFZs2rWZnkK3daacgpQ==
+	t=1797837941;
+	b=K9Mu5AvLHhLH7GJtUvdlOhyMs1DV8/eFMcHW9WwsQCgQVFPHOYuXydtCJDmfXvt0ACUF
+	 hVMGAJ6oBtkpnn2Cm0iwa486rOpe6F6ukFicVMcHitjUYnujlIrAFoLxFz6l7izeBQQOl
+	 MYa0otu4lwTIdh9u6KNvjU7Wd9smH/Kzugbm2a1XLpfMKOIVnkFW5m5PghLbZE/2DxJHr
+	 q4GlwzioBGzeJ+hxLjxIhWDTkS+pvtc2mYkUDThkrPt0aqSQcoM2thMg18xKKJRpC5757
+	 HR2TSt0UWlMKNP3C2wBQZBIYIv0zwFHkmhdk6LB71TTf2E8tPC3WsCNJQaN1IDmZjUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837725;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=1bUfI2sawS2ucMZNpq2GaVTdkRM5UlNq1xPSgNej7cs=;
-	b=PMXsqLQtc74+UxKVVDkgzjMzxiTLmJOy+FHfQXRailK5mlVPQQCln+VM6U+boyyiYIQC
-	 oc0NCpqIzFHCNYgxYLvFZaRKTp/ZLsSobvmJPDwE61nNLerH1umRSHWfhntAtsUYZIiaK
-	 PaPO33tj1MTxemd8fcJUfTNiXZvbTnqq6ULkI8LEY5CDkVl3WfmB5mQfYtk7100XpOZGJ
-	 Fxg5JEyJUQfVLItU+s8XUhfhLugJP5HGxjIxDF1qYp0Cjr6WkYG3OE4dZiLrSoEMnwE4/
-	 dEpDVbaYmhcCQmojT4cyMD//dge13SH7vbIWTxAH/hQWe4VKMLMprBLztFq6BnOALvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837941;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=tz6hhwyZnJB+0keeE2uFYI4DIW+EyCR4Z5Kim3R6io9teVgOqmk+mFqZIfNQAEvveL7L
+	 BPXX/jOJuyYojVF0RQj8uGKeKkz3/YTLYTTvwPY/UHod3VPd8Des0s5UcqR8JZn1ZsJ4k
+	 1sKiyMMDYa5zHywlMPHM9eY/b/fuejEpNRs1kHRxHv1zWZukAKuqX81DMrTI7yrJnEsHe
+	 E32SfxxFVnl9K5xUOyxo2KzTCuEfqmRtshQtAurPgna5d917nBPCllr/6Ct2w96v5JZ5v
+	 8J4zLBhgomiP7A/16a29ZY4/0qgX++NZNBRqbrUKSo14ctVuP+UZciqr11sn3GgZewg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZdXmfC/Q";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EAC606A33B
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EAC606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowABHmGOD0yhreYOPAA--.14010S9;
-	Mon, 21 Dec 2026 15:21:57 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: netdev@vger.kernel.org
-Cc: David S. Miller <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Eric Dumazet <edumazet@kernel.org>
-Subject: [BUG] net: enc28j60: spi_transfer_buf lacks ARCH_DMA_MINALIGN
- cacheline isolation
-Date: Mon, 21 Dec 2026 07:21:39 -0000
-Message-ID: <179783769963.7822.3232674653295977225@otcaix.iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94058606A31A;
+	Mon, 21 Dec 2026 07:25:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdXmfC/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D29C1F000D9;
+	Mon, 21 Dec 2026 07:25:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797837941;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZdXmfC/Q1rK4O0l60VKGLSwY2G3uZlCOTCghXOZhIxXQ6QS+lHbQCoCQAyzXTKZoL
+	 Er4mf8/HRzn9Rrfk7ohzqn0c4MhaJJ/7bosIVJdNSqGeimWQ3VMqy3UOEEd5t9ntPO
+	 xjp2yfUfGd1TmIH656lKrgvECRxeGPhEj1Zu0xbGadbbokwk8CvdH5B8YLLMUcVgCe
+	 tuZ9r+dzcqKIRrMor0CnaNAhWQQxqAYjyUxJGsyoSOMMiJb8b3pmxU0BmEMuNs7X4Z
+	 fU8ZHj/YPDfkOS9ydEWyD4YeUMEKgGhNZVeqZ0axRApkkIj9iJrZoBmB/osK6NfhVl
+	 mFpU8jO/6R9dQ==
+From: netdev-bot+sinfo@kernel.org
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
+ Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>,
+ Ursula Braun <ubraun@linux.vnet.ibm.com>, linux-rdma@vger.kernel.org,
+ linux-s390@vger.kernel.org, netdev@vger.kernel.org, hidayath@linux.ibm.com,
+ pasic@linux.ibm.com
+Subject: Re: [PATCH net-next v2] net/smc: validate smc_diag_req length before
+ reading diag_ext
+Date: Mon, 21 Dec 2026 07:25:39 +0000
+Message-ID: <179783793976.382735.8575654780486756271@kernel.org>
+In-Reply-To: <20261221072034.55411-2-mjambigi@linux.ibm.com>
+References: <20261221072034.55411-2-mjambigi@linux.ibm.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,57 +69,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowABHmGOD0yhreYOPAA--.14010S9
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4fCrW8AF1UuF13Cr4kJFb_yoW8Wr47pa
-	y3Kayqv3y8t34kCas7Cr4jvryYg3Zagry3K3ykJwsYqa4qyryfZ3WqkFs8ZF1DGr1SkF17
-	Zr42g3s7ua1DAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
-	87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
-	8IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jryl
-	Yx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
-	xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
-	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAV
-	WUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY
-	1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
-	0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
-	vjxUgXTQUUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Move `spi_transfer_buf` onto an `ARCH_DMA_MINALIGN`-aligned boundary (and separate concurrent `tx_buf` and `rx_buf` into distinct cacheline-aligned buffers) in `struct enc28j60_net` (`drivers/net/ethernet/microchip/enc28j60.c`).
+Hi!
 
-Affected Location:
-- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `drivers/net/ethernet/microchip/enc28j60.c:71`
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-```c
-	u16 max_pk_counter;	/* statistics: max packet counter */
-	u16 tx_retry_count;
-	bool hw_enable;
-	bool full_duplex;
-	int rxfilter;
-	u32 msg_enable;
-	u8 spi_transfer_buf[SPI_TRANSFER_BUF_LEN];
-};
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-/* use ethtool to change the level for any given device */
-static struct {
-	u32 msg_enable;
-} debug = { -1 };
-```
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Analysis:
-SPI DMA buffer cacheline-sharing defect in `drivers/net/ethernet/microchip/enc28j60.c:71` (`struct enc28j60_net`).
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Verification:
-LP64 struct offset verification (`gcc -O2`) on representative layouts confirms DMA buffers share the same 64-byte cacheline with each other and adjacent driver state (`tle62x0_state`: `nr_gpio=40, tx_buff=48, rx_buff=52`; `snd_at73c213`: `wbuffer=64, rbuffer=66, lock=88`). Full kernel driver builds were not run.
-
-Note: Verified struct layout still lacks cacheline/DMA alignment on `torvalds/linux` master. Because SPI DMA buffer isolation changes struct layout and requires Kbuild/driver-owner confirmation (no full kernel build or hardware test was run locally), this is reported as a bug report rather than an untested patch.
-
---
-wangyang
-wangyang25@otcaix.iscas.ac.cn
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
