@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797837062;
-	b=Z71P/5zWoZ5L5cPngcz01pQVaZbcKQYCefI1pnZXkZNw4a29+M/vQNfUHmtd60Hb5u7Q
-	 FfaZSwfW5JN42sptyuOqy45BrnKkc56HfPRa/yYp83XpFGv33Y3RZLFPZjI88zDNqRe4q
-	 2XWKPJD0rJHAAHfAzGdZAHjbvFjVwz7fFkvM//YLxEqMxEOwp6Kz459WjJsT+ko9fzbU5
-	 hujzQ5K8mRky0HkQvUq8oQwHZjZJIFsbqOQpfoDLrFUm8/s33akpX+euRqIVRczlEPkLT
-	 FOP7qZwy69HrUkyX8rXTnipjoG+cTXa3g7RyJkmiufdqU5zyJ8p5SbOmBxAjtNh1QtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837062;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797837543;
+	b=iJq0Bjvf1qogeAl7pCIgGimxJj3118UPYD+JDy46sq0wbyCJZ6lm4CL4z+pKGkWINfLA
+	 Dl8Bje3Us0/V8SxShFzuX8DjWG2bHihqit01GgpgdrAV0G9elF6hMmP6CBu4TWX0gy68e
+	 H9NfT5rjf6eYwoFY0nbU7I7xzVfZzkc08JLELgX1zfvE5Iw3XY7H7ITqqpsvgupkCF8+7
+	 RaKQdLHVu8StG4/1spUso7qNDCIwyBQ+zkaYOu04iLS8e9SMEaYmJuhTSQF6v56/kKggF
+	 QSxhRUQjAPNR9XjRQM1BxcvJomak2D7k09KnXlkYbrvLIUbgGNFs3NRWtq/qZRr4pKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837543;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pUS3QQ8Ndr7xrnCG/K3bKewS8N7+h4ZUAo54Nk2p5bg=;
-	b=N/SMP1xTkIXOvRxgQdP4wIDG8PPI5eYGtYD/AZfwokJ03jQMS1mYtTb+lCDES93tPvSq
-	 4XBcxdQK/n4NRHdc7Gg/Mz51NkE7bY/acwEPunwntX/GxIbzM9wtPoQeAewuuJSEDAyeu
-	 /FI+Hff1iTIKC5pCvc1MlwDPw7/+SUmjcagaD03Ub4BsZ4QpYIMQAQYi6n9t+bRSwYyHF
-	 mezXaab6K77pjPymqDaXVhTjtMYFS2CN8qprz7NbySfmNbrE7QMWfK6cn5k7VlDld9llM
-	 moXrnUaDURpPpO+22Bh/KF2I/tKKDsiClU1zFsm2edhAJ6HBFfkvN4p5hQDmohY2MWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WZY+pYrI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012060.outbound.protection.outlook.com [40.107.209.60])
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Gg5rMzk/q8maqogXQd+Tat7zoOquYRZ85LX+qOpb8nI=;
+	b=bt2QFItEnJPEqO9KriYk5PmrAGiC97rKJtZYEo/pqYZPsFd77hDLArkIykx22f9YLunD
+	 IAuY6qJjAJT8wB6KrS+n+7mm6HCzNC4qLB5fkI1GDGgMaVW8M/Xq9hVTGsQ+ivHwB/frz
+	 MHN+2+8PzcTvhlF3T7Er3cHXbpdQWdIixDbzriE7pIc93so7kg+zA8wGDyecRl6YXovFS
+	 jOvm0/xhlIzY6WJwhH0PWa+0XJxxA6apRC6mcCnt2zAi+4oynYrAqZ5PKVDg2E+Hmp33g
+	 4k74/edufGZlX+0DxI3B+xxvGxjJNXZ0RV0+F00L99+0hDDrrD60GxATLkufTEqSIpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QIFWAEVH;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C16B4606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C16B4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4BB606A31A;
+	Mon, 21 Dec 2026 07:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WZY+pYrI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LTSsmWdhxYsNihJhdK3Mw30j/XQEDivU0U9W0WfMI2SUFuzh42cZ+3NUJDNNoDLRYDOvv1e2w6RGyIFByTWLnPVLuLIokWiS/BV4H6GAHzYpgLQJ9MZczUF8OSxR5kX2Qb7Jqf5YkYgwR7ktfYQ0Pz3lF3GrjY1bKr1WlA3Q+3PiubhLemzQkd4viOC82QlT/4bbjbTsF3u2oTfDtrxWHkxnm0oiSFcQY4ZeBzobt/aFpcXQX7QyrRR7n9wUJ3aGS6N9lRGTlj5xx/4+oHrcwmt774/yseHPLLdzwXlfa28Ggu00BHFf5AEWmr4qRCYxxI9SjlKjdrUU1oFl1W38eA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pUS3QQ8Ndr7xrnCG/K3bKewS8N7+h4ZUAo54Nk2p5bg=;
- b=V3vP71PzNvh8vSYrK1RDzfWUcb2s5KIdR+nk6gkLeDWEn0TuauRQjuNqucJf2UJe2F0k0ndthov2WGIE5sDbCba3RCQAzq96Gv3uDLmP6VskQ/nBnn5/Zpjm5JYhYHGVRfPT3LiMIIHtvJdK3rVT2MjKe1wYdbOZYUxP45A0Zffeche9jOOd4yXaLsaXjCRYk9C1s5JMPnYj5aC69MnODw8etbFFdixSVGU3GLnwgRErX/ZmLR+HwiGMXKC57dtI0XQPsBf1UV2eMbiBbRbZeRZx6l6OC4MOylXooWoOuJLPC8Kb4XTQToKzyZ0BP5BupAdMWTgRmaPNwaHUWXIYfw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pUS3QQ8Ndr7xrnCG/K3bKewS8N7+h4ZUAo54Nk2p5bg=;
- b=WZY+pYrItqC4irpcMpeTx8U/BCPMV10ZdEONvgvlqLxVhDd6NUo4PRshfpQ6HPqX4xKlhvZMvTqzwmuzV8p7XIlQX+UMJdqbsZfpTcLPYbfEmDhTrjK8UmHsQGXavJmz7d9FchiMvTVOYlSqT3NkJhrtegiX47aCpfNldSMV5vt204kS36DTGDKCXWJBZIP4xXdH1ujR7vxQQEvHpzVgR8wEgTaShghzlOry24AgsNMijcKmOIEaQkDGhmlxfb55qFaZIujXAdAdMcSmgjqbHLpinRpTXq48sHAFgdcjgUXAjVASuXhPxkhs21c4JIeH41NJWBWEaS2eO+qERRy/5A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by CH2PR12MB4294.namprd12.prod.outlook.com
- (2603:10b6:610:a9::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 07:10:55 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 07:10:55 +0000
-Message-ID: <98adbad1-192e-44b8-a515-b7d09848746e@nvidia.com>
-Date: Mon, 21 Dec 2026 15:10:49 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net/mlx5e: replace smp_mb__after_atomic() with smp_rmb()
- in __flow_flag_test()
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
-Cc: Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>,
- netdev@vger.kernel.org
-References: <179782992658.3852368.2380872140482444780@otcaix.iscas.ac.cn>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <179782992658.3852368.2380872140482444780@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR01CA0019.apcprd01.prod.exchangelabs.com
- (2603:1096:4:192::12) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QIFWAEVH
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50OVx653984;
+	Mon, 21 Dec 2026 07:18:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Gg5rMz
+	k/q8maqogXQd+Tat7zoOquYRZ85LX+qOpb8nI=; b=QIFWAEVH5050C9pDxOS2Rr
+	aV1WFfnwP/bKdZl7/5IHOyjCIdhz2JsuuqfnJt02YtwOBWrOe9Oaoneo8u64M946
+	GO577hRxbKBMuI1HvyEXfX0bZr0bdm7j3S01jRsoh5EHQNeEa+l8WCxREeq2kiVT
+	KS3vfujo5jZSc15r6QTjGkQWNYJvn7PXpB+7ixlyzTrYN48GyFnoX3nGtRNGGK62
+	NlnVEowJAitdI4Gb+vAk0bBouzTCZXmqaOKWY/9WaOHpbWfLBXitV8fhABztWqOO
+	/rqqj9an+0Cunyadykoyk1OvaBjQZaIPu/kt2/gqbkCa03kJzqUKY+PYRuZ0sFZA
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4yh7y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:18:53 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aUon2882548;
+	Mon, 21 Dec 2026 07:18:52 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xybjes-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:18:52 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7Htf126280478
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 07:17:56 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5AC7158059;
+	Mon, 21 Dec 2026 07:18:50 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6973D5805F;
+	Mon, 21 Dec 2026 07:18:44 +0000 (GMT)
+Received: from [9.123.8.4] (unknown [9.123.8.4])
+	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 07:18:44 +0000 (GMT)
+Message-ID: <1bcd9208-ace2-412e-9e22-9812b0ae2cdf@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:48:42 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,149 +86,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|CH2PR12MB4294:EE_
-X-MS-Office365-Filtering-Correlation-Id: 314310a2-2a74-48e1-87aa-08df5f318e70
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	9HEDDr55UNvkYNh2CJCKQUtXn594p++HoJsHKRaw23yPJjmrniiS3jdbmkYvLjmSbWy0+ZzVz92BqUMKC23q7xCrwJGXebedCiIm5RTlrEjzdTzLQ+c/Zs6Mif+zfpWX4HJFRVtzG/oe2qhnznE3MjNU2RfF4+47D3Qww9/lLlw3n/KnC73M/dvrQmG+l9VO3Wp8+NjXuHuNEtr8uJOk2BI0LhZ5yktamzjDFrenzxjz4wt0MJUztGJB61K4cLkGzOg663AOkBK3UwbPimZ8a0LepvXVITN5A7n9PUf+0NcsCJMVpCDjTc4H/CnHUd29m2rn/wRH+AHb/SN7UT+fpQTkMbm6EX7jtArSqq1mm4PnqC0Ti9toBJ+hqpewimE5PTGX79eqF13Th6k9I3OT4Mm9U7al5aUq6UNjjcUPNun7Vrm3QEXfRlnAT7xqf0sALW7jws5Zcgz5RWCnTFR8L/DJ8NpfBeDSh4/rj+e7u4xabP75E23s1darV3peQs0+CRB1BTZ66S/LPvNRyH6UE5sFvxE/QBboSNlDKE9d37gS3G0OcofK+4jpebCnjCRNFjqk04BotqfGvrRmCaMRO/zl7graIHLgGfSdqovYG0Be/2NFwjUTGgWxI7KdzCLL8KUhoee/w1jGAJeNu3r937R09onaPf+QBrkJUQ0lnF0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?M1Z0S2hwdEptY1A1SkpMTzcwTUZSTUJkMDBRQVJqczdnZ0RzSFRxMWY3ZE1y?=
- =?utf-8?B?NVcxSmJuU1Q1aXVDQm82dlIwa1MrQzZ5VHcrWC9IY25BNzNIRTdMdlJCdnRI?=
- =?utf-8?B?NGNOSmdwc1o3eWxsT3dMcE81clprRGhubmIrRnVwUnNkLytjd1pWbU8wTUVH?=
- =?utf-8?B?TmlSaDJpQllWNVdDYzFhRTBjU3lVMUc2N0JhUlY3QXUrM2Iwbk9rMHBrSExm?=
- =?utf-8?B?WlBiKzNxcXNaNE4wbDE3OFJHVXhTdmlhLzhXMFpxcmpZcTY1cFRpd000Sm1n?=
- =?utf-8?B?Nkw2YmpxeWU1Z3p1RUVOeGgvTzZDQmZXblc5UzdCcUJIUW96UHB3U2RRZ2do?=
- =?utf-8?B?VFA4QkFQN1RuQTg5Y3NjdHUxNTlIK1dOWURFd0N2U2VSUm5QeWVDTDlrNExY?=
- =?utf-8?B?UW1sSzNBSW9QL2UxQVZqV2NwZkVWYXBNclJRNE9qQ25XYmVzdGxRU1FLWi9C?=
- =?utf-8?B?YnVaTkpTL3RFaUE3dUJoRTlSZElaZTBGUHg2RkxhM1ZNOUx3SW0wTm16Nmh0?=
- =?utf-8?B?SmtEZ21DV1RIYXd4M2NFdEVNbXZkbXo2RytVdmFYMnlEU2F2NGdHNDU2aDEv?=
- =?utf-8?B?ay8rMUVKdm5sbTlXVnowZEd2bkwvNGI4YU8xQk9wbHRkcEhVZk9RbGY2ZFZN?=
- =?utf-8?B?N0lhOUVGNzRPYmJ4c3I1WW5MamdoMGFxdmZiWE1uaExVWXZ1aGxWNm1jS0tx?=
- =?utf-8?B?S1lJT0VDdzVQbjhEcUdvNFF2WFNHeGxjbEdRZk9mNlljVzhwV3BSTlUxVEJy?=
- =?utf-8?B?cHViQ0lFN2FaWGVTRWR5anIwZEZHaC9DOXBqd01aamxQRFFoYzI3REtwY2xM?=
- =?utf-8?B?UkRLVlFsaGJVOUlCeWVvaVFKN2dxSmZHbFBjZXo4TUNVRUpma25DK1lnamov?=
- =?utf-8?B?S21aNk1seHI2Q243UWdYOGwvcENwbENGQWU3NmN2WjlGVGpxOHM3ai90Y1g3?=
- =?utf-8?B?VVV6eldSc0p3QStZK2xwNi9iQUF0dnY0R3A1bWpxSDJMa05UdUpTODR5NzRU?=
- =?utf-8?B?RHcrS3AwV0ppb3VsL0ZIdEp2R2pUNFZaZzlVbWRWZVVGbTFWU1gweHBuanhC?=
- =?utf-8?B?N2hsRUVtN1Q4VVQrTk1LVFg0Z29oYmVzRGpzWk5aa1d1NlgyOXJ2WnUvZ25r?=
- =?utf-8?B?dTMyMW5xVUFKRzI2ekxRYVV4R0s0VXdXYnRTOXp5eUJIR2Q5ZVE2ZXhnWThi?=
- =?utf-8?B?UTltWGlvWkdLSHYvK0J1a3BZbEZyaW9PUXB6RnRwblRPTXNvZFFnSkY3OU16?=
- =?utf-8?B?U2g5d3JSOUljSFlRc3REcEozaXh6R1pwNVpnODd1UDNNWExEU2JIYmNVbE1n?=
- =?utf-8?B?TG1tTDNzRHRWMWUwdUt4RzBOTEVqeG11UW80V04reG5qemlWV0prelZ5ZjhR?=
- =?utf-8?B?aXhHQnhiL0hyYkxiaTJ6SzE3cGhuQlhCQ0Z0Mk5tZnYxMXE2UUlqQ0dBNWJq?=
- =?utf-8?B?UitURnptR1UvdmUrZ3FjSWdLMHNxbzV0K0xJenBKUCtjYkFOb1pjZS9FajNs?=
- =?utf-8?B?cno0cWtTN2pZbVBCVStSeUU4Z2NjVDN2bUZiaWJRaHVzOW5LSzgvRzVNT21I?=
- =?utf-8?B?cEdRWlkwWjMxK01iMmYydlhNajF6R3dVbEpJcWF0bnhvVHFGN3l5eUtndW9P?=
- =?utf-8?B?MTVqcHBCRTZOS09CdUJwU3I5YmxrRjlOTWNoTWdxeldoQ1RzaERHNS9hN3dY?=
- =?utf-8?B?Ri9rd0x0T1QwTDNrUXFoSWtjUmlqK3FmdlZzWGpxSmsyYUY4NmVlSm5PWlls?=
- =?utf-8?B?Y3pVWFh5NUZEeWtDUm1CdXlJb0V5VWJURXZkbmp6cWJDcG0xM3R4bGdPNnUx?=
- =?utf-8?B?aHp6NHRhdmc5aVJuUHB0SDljRXVOaDBKa3BLcVRVL2lGY1ptaUJEZGd5NkQ1?=
- =?utf-8?B?K3lZeXBFbmNuUk54eldOcVJNMk9xTFlLZVRkcTkwZ0VrV3ErWW42TWtFRURT?=
- =?utf-8?B?clJ6MHRzUEtENlQ2TCtXcjBMbkl4NCtXNU1hRzhKeTZUWVJ4Zm1aWDg0VFY1?=
- =?utf-8?B?YndMZm9CWWN2bS9GWWlRTjBJUDJWcHlZaTdrbFpBZDJYVG9HVmJ4Sk1ZY3RB?=
- =?utf-8?B?MENpc3BvcWpBcnhZSktqSlJXVHp4M1ZUUEl0cEw3NFMrdUNUTmVvblN6UUFv?=
- =?utf-8?B?eHY1WVl4NDNqamNNek1OT2VOVkRwd1lKU1Zhak5NVEpxSVFqemxDV3dJbTds?=
- =?utf-8?B?NDU4TkI2RzRuNmZJSm84SW55Zm5PYUVvbUUrNEFYSWN6U2VSVjU0ZUU0dFAr?=
- =?utf-8?B?ckJoV2c0Tnl0T1ZIVFNISUNnZjRuWTIvek4xVVVhUGZxYUlQbmQ3ckxpcWs1?=
- =?utf-8?B?R21OTElDTTFSTnp3Y2F1WDVRekxhWEFNMTl4OE5Ic0RxWUVsL3BJZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 314310a2-2a74-48e1-87aa-08df5f318e70
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 07:10:55.8565
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /ojedFnLb4QgrJCnxTfJeaPCX1bRLffDZsgOVbfdybd9rYgf5hjYqy7oAtWZiaECLL111FHxCr1xDjfF3Q9bnQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4294
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net/smc: validate smc_diag_req length before
+ reading diag_ext
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        pabeni@redhat.com, alibuda@linux.alibaba.com,
+        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org
+References: <20261120113708.3950966-1-mjambigi@linux.ibm.com>
+ <20261217165951.3da812f7@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <20261217165951.3da812f7@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXzzrACWyR4RKH
+ NlKoH4UKS9ZHbagNvj6OJeaT+yN9Tlo6e4Vdh/0bcZbDpFz9AWYmjPIZtWDQKpCaggrh5zlcerp
+ hYFut0bNqZcAlhnlBhPt3z6M8zVtMk4=
+X-Proofpoint-GUID: _fkUWu-4NtvI1I5wOScKYXyGg_FTL-E_
+X-Proofpoint-ORIG-GUID: fuvKGdoEP-f7_-uTVw_Nbi6HleYXazME
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b28d2de cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=BCVp5HZkJyts_Nf5aswA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX/ETTU7q+cpy6
+ 5zTBTOBbGonDyhRfqVokBD8tB3KaeBNqddu6KmlBpfU1aCj+o0BNvjA3vN+FlB5ILXWSnhAd+rm
+ gCmg1ae0aSA5Mm+khmUnpdSmHuKcVA4O62v7E3fFlSyUrpqVcn1u3WXkxXym7wudqQi8opo/nZ+
+ 8URkh9q5pNAyUh5eIkyhtOmBj7pC3kizFeqso4NR03gFM+P/1QPMBlOzCD2+XLWAoKJAMqZOhxY
+ 2JvfYQJ9/KdONBHE/IgtVM7hiJH+IonG/gSEgM5Q4O+/GYSFeNWQomlCTIUiZm0PmTDHURl4aQY
+ n2pwxYQJnC4IW+GC29nE4LL0o/sM+40KsXneapf+XJ7SXdiZg8mGfjAcHR1kk4jksesQI1NxuW5
+ DLgTMctynVp5VwPhmWaXQKb7ryVE9jLXZvi5qZ1ided09JgE88GqK5EQRp1LfG1yWwzaGLjGWOD
+ T7Mg+IsccX1wzt79rng==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 
 
 
-On 12/21/2026 1:12 PM, wangyang wrote:
-> Replace `smp_mb__after_atomic()` with `smp_rmb()` in `__flow_flag_test()` (`drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h`) because `test_bit()` is not an atomic RMW.
+On 18/12/26 6:29 am, Jakub Kicinski wrote:
+> On Fri, 20 Nov 2026 12:37:08 +0100 Mahanta Jambigi wrote:
+>> __sock_diag_cmd() only validates nlmsg_len against sizeof(struct
+>> sock_diag_req) (2 bytes). smc_diag_handler_dump() schedules a dump
+>> without a further check, so the dump path reads diag_ext at offset 3 of
+>> struct smc_diag_req from uninitialised skb tailroom. Add the missing
+>> nlmsg_len guard, matching every other sock_diag handler.
+>>
+>> Fixes: f16a7dd5cf27 ("smc: netlink interface for SMC sockets")
+>> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+>> ---
+>>  net/smc/smc_diag.c | 3 +++
+>>  1 file changed, 3 insertions(+)
+>>
+>> diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
+>> index 15485a08d9a0..ed578279dcd0 100644
+>> --- a/net/smc/smc_diag.c
+>> +++ b/net/smc/smc_diag.c
+>> @@ -245,6 +245,9 @@ static int smc_diag_handler_dump(struct sk_buff *skb, struct nlmsghdr *h)
+>>  {
+>>  	struct net *net = sock_net(skb->sk);
+>>
+>> +	if (nlmsg_len(h) < sizeof(struct smc_diag_req))
+>> +		return -EINVAL;
 > 
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h:190`
-> 
-> ```c
-> 
-> static inline bool __flow_flag_test(struct mlx5e_tc_flow *flow, unsigned long flag)
-> {
-> 	bool ret = test_bit(flag, &flow->flags);
-> 
-> 	/* Read fields of flow structure only after checking flags. */
-> 	smp_mb__after_atomic();
-> 	return ret;
-> }
-> 
-> #define flow_flag_test(flow, flag) __flow_flag_test(flow,		\
-> 						    MLX5E_TC_FLOW_FLAG_##flag)
-> 
-> ```
-> 
-> Analysis:
-> LKMM combinator misbinding in `drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h:190` (`__flow_flag_test`).
-> 
-> Verification:
-> Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
-> 
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
-> ---
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-> @@ -187,7 +187,7 @@
->   	bool ret = test_bit(flag, &flow->flags);
->   
->   	/* Read fields of flow structure only after checking flags. */
-> -	smp_mb__after_atomic();
-> +	smp_rmb();
->   	return ret;
->   }
-> 
-> 
+> Apologies for a (very) late review but I think it'd be more idiomatic
+> to switch the code which actually accesses the data from nlmsg_data()
+> to nlmsg_payload() ?
 
-Thanks for the patch.
+Agreed, thanks. v2 takes the request where it is used:
 
-smp_mb__after_atomic() is indeed inappropriate here, as test_bit()
-is not an atomic RMW operation.
+	const struct smc_diag_req *req;
 
-For example, the writer initializes the flow counter before setting
-OFFLOADED, and mlx5e_tc_update_neigh_used_value() checks OFFLOADED
-before accessing the counter. Without proper ordering, the reader
-could observe OFFLOADED while still seeing a stale counter pointer.
+	req = nlmsg_payload(cb->nlh, sizeof(*req));
+	if (!req)
+		return -EINVAL;
 
-smp_rmb() should be sufficient for the intended ordering, but why
-not use test_bit_acquire() directly? It expresses the intended
-semantics and allows architecture-specific optimizations.
-
-The commit message needs a rewrite, though. Please explain the above
-in plain text, wrapped at 75 columns, with no markdown.
-
- > LKMM combinator misbinding
-
-This does not explain anything to the reader. Please say instead how
-the issue was found and which tool you used, as the netdev bot asked.
-
-Please target net and add the following Fixes tag.
-
-Fixes: 226f2ca3075a ("net/mlx5e: Change flow flags type to unsigned long")
-
-Please also build-test the change, use git format-patch and include
-the recipients reported by scripts/get_maintainer.pl.
-
-Please use your full name in both the From: header and the
-Signed-off-by: tag.
-
-Thanks!
-Jianbo
+in smc_diag_dump(), and passes it down to __smc_diag_dump() instead of
+re-deriving it with nlmsg_data() in smc_diag_dump_proto(). The separate
+length check in smc_diag_handler_dump() is dropped.
 
