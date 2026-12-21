@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875045;
-	b=QeoCOR7lXqIkzeM4rCxSHTFPgH7WXxyh5r6YOrifHd2MfxUP426Ukpw+YDQi/fZ/Duck
-	 RDSlcy48Ebdhpeg+qYHviEkeAxoPd/zXXZMKkPElhrBub6yC1Dk5RlId7tQZhoj2vTwjG
-	 ZMioHxxJjMkLSyY6S6zPwGAgRO/P7pubQ3ibM/BZRqWgw0PPNkEMBAR9W84bjLErqxY2k
-	 aQz4uXkXcW4HFtKxJPozDuNmMO5hv5+EGfi6pG7ZLo5DXULkS2b5rMcS2goxiDdiY5gG5
-	 7PXHp5anfADNxyfVGsr3/DnWSxsoyi4PP56qGlK2goSRpqI5651ipCPqI92WeYBE3qQ==
+	t=1797875055;
+	b=WQfMSBpQDdTQ0IjeHHHdgCEvl6bQpMDEtkIai/ESNXpRWIoqI9U4NVSog7+ZkpsxSC8f
+	 EJqqsm6KWBtDD3UmU49txgDPZo7P9Ihx0CuovDq8TZLrFVUDLIvHETvpKO0+4mL8D/JfR
+	 W/7mJs6LZtO7PBkh/MaeS7t4GPa2bgh37g1iijJvfJJ+1tACH0AXwmGYtYGyxNuxXYTuT
+	 9LPbMPKHuj69TTjCIfQFI5hF4U9NbnCGp6FEIchjfGhhmBKDYgsFN1LeXhUj883K1oRmT
+	 adnP1EiS9Hvyv4HpU2ZM7PZHl6Hp72x3xEdSJjZEh5boV0N4evjmXR0s6jWKk+pgVXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7J7lUVDOlGRC9HFCW8uqgwKKjLplhGLigvGqgJn6mjw=;
-	b=mq/jKynw9Dmu1vXY31vpCw4aHb0dwDDRt5CjlM8jKkne/Urc1cGmuNtsODNaIns6Tspp
-	 baIAE2vhjqMpl6v0vX7775+A0gCkCMZ8/WwfClPujFfdlUzc/HoxTA65LVjP+UUsmQuwz
-	 eaa4z/XSZax5gtwa+TVGboGiIO29ezRreDxhiirZtaLDNa2oQ6HemCMDAnI/+F2MfcPCb
-	 KiROtT+tD4+IMJQ09gDNmtLQXpH3EWdDe51s7HGNswfrqi7VMlla9VOPwrhyjRTg5Lk77
-	 ybVrNxjHUDwRpLFSxSro0erp0cGKpcuHguHof2I/OdqIIAgs5Y8xtSodqNhrQqMbLgw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=HJuijh8LgJDzVYz2aXcAYwjgbeEltQcKmDGZ3ARiMIQ=;
+	b=OogyIfBpk4rUpC/qjf3MFRwjYSep6iqMqhqCiLRJWVd4FkaqGsbv3VXnKJsfMq3FJ5eA
+	 0z4kkgtxt8IRh7EVi7rdgrN+NXeQviJUIoCBlmxKX7pR+Um3zucKbGkRZIjLITKKj7Lnh
+	 Q1GncKfaDaNferPvhuCMwHs71yZVm1u0F7pKTElekA0wOlphCd+j6hjkTEf7BX44nb+ol
+	 sB4jV+Byuo8S9FmjuCqsRMOy/NDy8NabZkAcFCPYNew2AefaaNkPbChSyZEi6kE7/4+Iv
+	 gufxl7GpQG4c0HYZHXq9ldrEzSmQPQJrZ2iYEeSRR7ukXcG8m2i3T19KcQsIB1nMKiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf4juVXE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2HdbcpY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC4060C9801;
-	Mon, 21 Dec 2026 17:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAC06073519;
+	Mon, 21 Dec 2026 17:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf4juVXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07681F000DA;
-	Mon, 21 Dec 2026 17:44:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2HdbcpY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A1C1F000E7;
+	Mon, 21 Dec 2026 17:44:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875045;
-	bh=7J7lUVDOlGRC9HFCW8uqgwKKjLplhGLigvGqgJn6mjw=;
+	s=k20260515; t=1797875055;
+	bh=HJuijh8LgJDzVYz2aXcAYwjgbeEltQcKmDGZ3ARiMIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mf4juVXEcAneA2MEKWZhR7wtKxWnpwPRyubsl9oZ+rUwTNpb3iEZaZdCF80d+4+Os
-	 hQtHDevqN2IXmDCWMmXyU6r9NJx/IeCd00nMbnOhsUm3xUJXA8dBiw27+/6uw63Kxj
-	 izwHotIb2WLinyIWf7GfCxK5M04DzhXeCO0ZPFmD2o3/6T/0bfjBPh0pivK8U/0scB
-	 QO6AsyJVJzXQk31dQQlJhxs9o9sCdCLxsU0lCW/v5WsDMR0fxH2zRojWNzcMTjlq8c
-	 yugucdF6dSYyP4ex1dtz9j/SD4yVX0C54a0dfkwC1a67P/Lvl9nlE+gl3pbnEteIpa
-	 THSqm+NgW80DA==
+	b=n2HdbcpYT0X2HzGjXTigImrFCCJAyfpubStYRsGMKl+BXOSgUKxMqEyWQgdqkauk6
+	 Rf0ZAiSXf2e/jj4PrvfPpHzFdGHuHyjWrAki8NDaFS1NP9LLFBM+reNsG3en33Swbt
+	 yo6apjV0amRB4IqwDnwGg4F2cdNz4xhtnUfacf0PR2b3W21ZK36SOhtAp/nreB6W3Q
+	 fbxolQ6yN96IO046k47AQ/T2yuVqJvlDOI5qMmynwqzgUuinUKUE9bLQ53M1UhXiZx
+	 Ek+NZ7oN8EPFXXgRmGsZ+5WnwH2GMJhC+84qrolgYw62LXwAfnpfT6Dxt3Q7mtUoC2
+	 1Lr9QBcYwNw/g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Marco Crivellari <marco.crivellari@suse.com>,
+	Tejun Heo <tj@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	sgoutham@marvell.com,
+	lcherian@marvell.com,
+	gakula@marvell.com,
+	jerinj@marvell.com,
+	hkelam@marvell.com,
+	sbhatta@marvell.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix TDLS setup frame length check
-Date: Mon, 21 Dec 2026 12:05:24 -0500
-Message-ID: <20261221171316.1184659-1009-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] Octeontx2-af: Add WQ_PERCPU to alloc_workqueue users
+Date: Mon, 21 Dec 2026 12:05:30 -0500
+Message-ID: <20261221171316.1184659-1015-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,309 +73,309 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Marco Crivellari <marco.crivellari@suse.com>
 
-[ Upstream commit 2f4bb025e9475e0f9f0b5c29127eccade418b141 ]
+[ Upstream commit ae768e41c03e865ec55a70ff1020a18a83976955 ]
 
-If TDLS setup packets are created by AF_PACKET or so, then
-the payload may not be present. Since we only care about
-those mac80211 generated (which are linear), just replace
-the skb->len check with a skb_headlen() check to avoid any
-out-of-bounds accesses.
+This continues the effort to refactor workqueue APIs, which began with
+the introduction of new workqueues and a new alloc_workqueue flag in:
 
-Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.c3cf023d5191.Id537db8aca13e6df999938a3bc4cc6ce2a28f733@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+    commit 128ea9f6ccfb ("workqueue: Add system_percpu_wq and system_dfl_wq")
+    commit 930c2ea566af ("workqueue: Add new WQ_PERCPU flag")
+
+The refactoring is going to alter the default behavior of
+alloc_workqueue() to be unbound by default.
+
+With the introduction of the WQ_PERCPU flag (equivalent to !WQ_UNBOUND),
+any alloc_workqueue() caller that doesn’t explicitly specify WQ_UNBOUND
+must now use WQ_PERCPU. For more details see the Link tag below.
+
+This is also enforced by:
+
+    commit 21c05ca88a548 ("workqueue: Add warnings and ensure one among WQ_PERCPU or WQ_UNBOUND is present")
+
+In order to keep alloc_workqueue() behavior identical, explicitly request
+WQ_PERCPU.
+
+Link: https://lore.kernel.org/all/20250221112003.1dSuoGyc@linutronix.de/
+Suggested-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Marco Crivellari <marco.crivellari@suse.com>
+Link: https://patch.msgid.link/20260907094822.121457-1-marco.crivellari@suse.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2f4bb025e947` to the checked-out v7.3.6 tree.** Its TDLS
-classifier reads `skb->data[14]` after checking total packet length. A
-fragmented packet can pass that check with only the 14-byte Ethernet
-header in its linear head. The one-line fix checks the storage used by
-the read. It applies without edits, the patched transmit file compiles,
-and all six focused classifier tests passed. [Local
-classifier](/home/sasha/linux-cve/net/mac80211/tx.c:2601) · [Socket-
-buffer length definition](/home/sasha/linux-
-cve/include/linux/skbuff.h:2515)
+**Backport `ae768e41c03e` to the checked-out v7.3.6 tree.** During
+normal PCI probe, the OcteonTX2 Admin Function driver allocates its
+function-level reset (FLR) workqueue without either affinity flag. The
+local allocator reaches `WARN_ONCE` and supplies `WQ_PERCPU` itself.
+Passing that flag explicitly prevents this driver from firing the
+warning while producing the same effective flags. If the warning fires
+with `panic_on_warn=1`, it can panic the kernel during probe. [Driver
+allocation](/home/sasha/linux-
+cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:3373) · [Allocator
+check](/home/sasha/linux-cve/kernel/workqueue.c:5937) · [Panic
+handling](/home/sasha/linux-cve/kernel/panic.c:528)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Action `fix`. The stated
-intent is to correct the TDLS setup-frame length check. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>` · `Link:` [original submission](https://patch
-.msgid.link/20261005224950.c3cf023d5191.Id537db8aca13e6df999938a3bc4cc6c
-e2a28f733@changeid). These are the complete trailers. |
-| 1.3 Body | The author identifies AF_PACKET as a possible source of
-frames whose payload is outside the linear head. mac80211 generates its
-own setup frames linearly. The stated failure is an out-of-bounds
-access. The message gives no affected version, crash trace, or observed
-user symptom. |
-| 1.4 Hidden fix | The subject and body explicitly identify a bounds-
-check bug. |
+- **1.1 Record:** Subsystem `Octeontx2-af`. Action `Add`. The stated
+  intent is to request per-CPU execution explicitly for the FLR queue.
+- **1.2 Record:** The five trailers, in order, are `Link` to the
+  workqueue design discussion, `Suggested-by: Tejun Heo
+  <tj@kernel.org>`, `Signed-off-by: Marco Crivellari
+  <marco.crivellari@suse.com>`, `Link` to the submitted patch, and
+  `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. [Design discussion](https://lore.kernel.org/all/
+  20250221112003.1dSuoGyc@linutronix.de/) · [Patch submission](https://p
+  atch.msgid.link/20260907094822.121457-1-marco.crivellari@suse.com)
+- **1.3 Record:** The author describes a planned change to the default
+  affinity and identifies the commit that warns about omitted flags. The
+  message gives no affected release, crash trace, reproducer, or
+  hardware incident.
+- **1.4 Record:** The migration fixes a present-day issue in this
+  checkout. The driver passes exactly the flag combination that the
+  allocator diagnoses.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `net/mac80211/tx.c`, one insertion and one
-deletion. The only modified function is `ieee80211_is_tdls_setup()`. |
-| 2.2 Before and after | The old predicate accepts `skb->len > 14` as
-permission to inspect byte 14. The new predicate requires
-`skb_headlen(skb) > 14`. C short-circuit evaluation skips the read when
-the head ends at the Ethernet header. This runs during transmit
-classification. |
-| 2.3 Mechanism | A buffer-bounds error. `skb_headlen()` is `skb->len -
-skb->data_len`. Bytes in fragments count toward `skb->len`, but direct
-indexing through `skb->data` addresses the linear head. |
-| 2.4 Quality | The comparison is exact for zero-based offset 14. A
-fragmented frame still qualifies if its marker is in the head. The patch
-adds no copy, allocation, lock, or API. mac80211’s own encapsulated TDLS
-constructor appends the marker linearly. [TDLS frame
-construction](/home/sasha/linux-cve/net/mac80211/tdls.c:803) |
+- **2.1 Record:** One file,
+  `drivers/net/ethernet/marvell/octeontx2/af/rvu.c`, one function,
+  `rvu_flr_init()`, and one line replaced (`+1/−1`).
+- **2.2 Record:** The sole hunk changes the flags from `WQ_HIGHPRI |
+  WQ_MEM_RECLAIM` to `WQ_HIGHPRI | WQ_MEM_RECLAIM | WQ_PERCPU`. It
+  affects queue creation during initialization. The queue name and
+  `max_active = 0` are the same on both sides.
+- **2.3 Record:** This is an allocator API contract violation. With the
+  old argument, the allocator enters the missing-affinity branch, warns
+  once at that shared site, and adds `WQ_PERCPU`. The new argument
+  bypasses that branch.
+- **2.4 Record:** Regression risk is very low. A focused test of the
+  local validation code produced effective flags `0x118` for both
+  inputs. The old input reached the warning once and the new input
+  reached it zero times.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame assigns the current helper to `97ffe75791b3e`, which
-factored it out for v4.1. Following the expression through that refactor
-and `9deba04d0f0b4` identifies the actual origin as `941c93cd03985`,
-*mac80211: data path modification for TDLS peers*. It introduced both
-the total-length check and the byte-14 read. Ancestry places it in
-v3.2-rc1 and v3.2, after v3.1, and confirms it is in local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. The
-introducing commit above was verified from its diff and ancestry. |
-| 3.3 File history | The recent local `tx.c` history includes radiotap
-validation and encapsulation-offload fixes. The adjacent upstream patch,
-`a5f361bc57aed`, changes monitor injection in a different function. |
-| 3.4 Author | `MAINTAINERS` names Johannes Berg as mac80211 maintainer.
-The author-filtered history also shows his nearby transmit fixes,
-including radiotap validation and injected-rate bounds. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The candidate references no prerequisite. The
-existing local helper and `skb_headlen()` are sufficient. Applying and
-compiling this patch in isolation verified that conclusion. |
+- **3.1 Record:** Blame identifies `4e527f1e5c155` as the change from
+  `alloc_ordered_workqueue()` to this `alloc_workqueue()` call, first
+  released in v7.1. The missing-flag warning came from `21c05ca88a548`,
+  first released in v7.2. The latter is when this omission became
+  diagnostic.
+- **3.2 Record:** No `Fixes` target was supplied. I inspected the driver
+  conversion and the warning-introducing commit directly and verified
+  both are ancestors of local `HEAD`.
+- **3.3 Record:** The similarly titled `a77fb1ace44ed` converted the
+  mailbox queue in `rvu_mbox_init()`. Its diff leaves the FLR allocation
+  untouched. The candidate is a standalone follow-up.
+- **3.4 Record:** Marco Crivellari authored that mailbox conversion, the
+  related networking conversion `27ce71e1ce818`, and the allocator
+  warning. `MAINTAINERS` lists other developers as the RVU AF
+  maintainers. [RVU AF maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15902)
+- **3.5 Record:** All three workqueue commits cited in the message are
+  ancestors of `HEAD`. The flag definition from `930c2ea566af` is
+  available. The candidate calls no new function and needs no
+  prerequisite backport. [Flag definition](/home/sasha/linux-
+  cve/include/linux/workqueue.h:406)
 
 ### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the commit by patch ID
-to `[PATCH 10/10]` on October 5, 2026. `b4 dig -a` found v1 only. The
-downloaded thread contained the cover letter and ten patches, with no
-review reply, objection, or stable nomination for this patch. [Original
-submission](https://patch.msgid.link/20261005224950.c3cf023d5191.Id537db
-8aca13e6df999938a3bc4cc6ce2a28f733@changeid) |
-| 4.2 Recipients | `b4 dig -w` identified `linux-
-wireless@vger.kernel.org` and Johannes Berg at his submission and sign-
-off addresses. There is no independent `Reviewed-by:` or `Tested-by:`
-trailer. |
-| 4.3 Bug report | The cover letter says the series arose from private
-Sashiko reports. The public thread gives the mechanism but no user count
-or crash report. A wireless-archive search found the same series. [Cover
-letter](https://lore.kernel.org/linux-
-wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) |
-| 4.4 Series | The other nine submissions address separate issues,
-including monitor injection, beacon allocation, and mesh accounting.
-Patch 10 applies independently. [Archived series](https://lore-
-kernel.gnuweeb.org/linux-wireless/20261005224950.3fdb8d0ff377.I851e79ac6
-25c4926e211642ee7a7e458728b0ad3%40changeid/T/) |
-| 4.5 Stable discussion | A stable-list search for the helper and
-replacement returned release threads. The exact-subject query returned
-HTTP 404. I could not verify a separate stable-specific technical
-discussion and gave this search no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched the September 7 submission by patch
+  ID. The retrieved thread contains the patch and an automated net-next
+  application notice. No later revision, human objection, testing
+  report, or stable nomination appeared in that thread. [Submission thre
+  ad](https://patch.msgid.link/20260907094822.121457-1-
+  marco.crivellari@suse.com)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included `netdev`,
+  `linux-kernel`, workqueue maintainer Tejun Heo, networking maintainer
+  Paolo Abeni, and RVU AF maintainers Sunil Goutham, Geetha Sowjanya,
+  and Subbaraya Sundeep. The thread supplies no individual review
+  endorsements beyond the recorded trailers.
+- **4.3 Record:** The earlier link is a design discussion. Frederic
+  Weisbecker proposed warning on omitted flags to catch missed callers,
+  and Tejun agreed with the staged approach. Neither linked thread
+  documents an OcteonTX2 field failure. The affected-user count is
+  unknown. [Design-thread exchange](https://lore.kernel.org/all/Z-1-
+  _hOEzp9st1wg@slm.duckdns.org/)
+- **4.4 Record:** `b4 dig -a` returned the design thread and the single
+  September driver patch. An author-and-subject search also found the
+  earlier OcteonTX2 conversion. The Git diffs establish that it
+  addressed a different queue.
+- **4.5 Record:** Stable-archive searches by driver subject and by
+  `rvu_afpf_flr` plus `WQ_PERCPU` returned “No results found.” I found
+  no stable-specific objection or nomination in those searches.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ieee80211_is_tdls_setup()` is the sole
-modified function. |
-| 5.2 Callers | Its sole direct caller is `ieee80211_lookup_ra_sta()`.
-The lookup has five call sites in local `tx.c` covering ordinary
-transmit, 802.3 offload transmit, data-template construction, pending
-offload transmit, and control-port transmit. The lookup invokes the
-classifier only on its TDLS station branch. [Direct
-caller](/home/sasha/linux-cve/net/mac80211/tx.c:2661) |
-| 5.3 Callees and result | The new predicate calls only the inline
-length accessor. If classification fails for a TDLS peer awaiting
-authorization, the lookup returns `-EINVAL`. The ordinary transmit
-caller then takes its frame-disposal path. [Transmit
-lookup](/home/sasha/linux-cve/net/mac80211/tx.c:4530) |
-| 5.4 Reachability | Source inspection connects packet-socket transmit
-through netdevice dispatch to `ieee80211_subif_start_xmit()`, its
-internal transmit function, and station lookup. The packet-socket path
-can keep the link header linear and account for the remainder as
-fragments. Creating that socket requires `CAP_NET_RAW` in the user
-namespace governing the network namespace. [Packet
-transmit](/home/sasha/linux-cve/net/packet/af_packet.c:274) ·
-[Capability check](/home/sasha/linux-cve/net/packet/af_packet.c:3412) ·
-[mac80211 netdevice dispatch](/home/sasha/linux-
-cve/net/mac80211/iface.c:974) |
-| 5.5 Similar patterns | Nearby radiotap parsing already uses
-`skb_headlen()` before direct header reads. A search of `tx.c` found one
-`skb->data[14]` access, in this classifier. [Nearby head-length
-checks](/home/sasha/linux-cve/net/mac80211/tx.c:2468) |
+- **5.1 Record:** `rvu_flr_init()` is the only modified function.
+- **5.2 Record:** Its sole direct caller is `rvu_probe()`. Probe calls
+  it after mailbox initialization and before interrupt registration.
+  [Probe sequence](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:3638)
+- **5.3 Record:** `rvu_flr_init()` programs the PF reset configuration,
+  allocates the queue and work-item array, initializes work items with
+  `rvu_flr_handler`, and initializes the mutex. The edit affects only
+  the queue allocation. [Function body](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:3360)
+- **5.4 Record:** PCI device matching invokes `rvu_probe()` →
+  `rvu_flr_init()` → `alloc_workqueue()` → `__alloc_workqueue()` through
+  the allocation wrappers. Reaching queue creation is sufficient. A
+  reset interrupt is unnecessary. [PCI probe
+  dispatch](/home/sasha/linux-cve/drivers/pci/pci-driver.c:476) ·
+  [Workqueue wrapper](/home/sasha/linux-cve/kernel/workqueue.c:6030)
+- **5.5 Record:** The sibling mailbox queue already passes the same
+  three flags. The CGX, representor, and MCS queue allocations inspected
+  in the AF directory also specify `WQ_PERCPU`. [Mailbox
+  allocation](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:2648)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and bug presence | `HEAD` is `1a0388846138e`, exactly
-tagged `v7.3.6`. The Makefile agrees. The checked-out source still has
-`skb->len > 14` immediately before the direct read.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
-line](/home/sasha/linux-cve/net/mac80211/tx.c:2606) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a three-line offset. The same diff applied to an isolated copy of the
-`HEAD` file, and the complete patched `tx.c` compiled against the
-checkout’s configured headers. No backport adjustment was needed. |
-| 6.3 Equivalent fix | The local predicate retains the faulty condition.
-Recent file history and a path-limited TDLS history search found no
-equivalent protection for this read. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. The checkout contains both the driver’s omitted flag
+  and the allocator warning.
+- **6.2 Record:** The entire local `rvu.c` blob matches the candidate’s
+  parent blob. `git apply --check` passed. I applied the patch to a
+  temporary copy and compiled the resulting `rvu.o` against the local
+  v7.3.6 build headers with x86-64 `COMPILE_TEST`.
+- **6.3 Record:** The path-limited history and current source agree. The
+  earlier mailbox fix covers its caller, and the FLR caller still
+  reaches the missing-flag branch.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** mac80211 provides the shared software
-802.11 networking stack. This particular branch serves TDLS-capable
-station interfaces. [Kconfig](/home/sasha/linux-
-cve/net/mac80211/Kconfig:2) |
-| 7.2 Activity | The latest 20 local mac80211 commits include transmit,
-encryption, beacon, and mesh fixes. The subsystem is active, while blame
-establishes that this particular comparison is longstanding. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  change is specific to the Marvell OcteonTX2 RVU Admin Function
+  networking driver. That driver manages hardware resources for the
+  device’s physical and virtual functions. [Driver
+  Kconfig](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/Kconfig:9)
+- **7.2 Record:** The AF driver is actively maintained. Its latest 20
+  local history entries include fixes for completion-queue state
+  tracking, MCS resource cleanup, SR-IOV memory scaling, and mailbox
+  lifetime.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of mac80211 station interfaces with TDLS
-support. The local configuration enables both mac80211 and packet
-sockets. |
-| 8.2 Trigger | The lookup must find a TDLS peer awaiting authorization,
-and the classifier must see a TDLS EtherType with the marker outside the
-linear head. This is a packet-layout condition. The inspected AF_PACKET
-entry requires the capability described in Phase 5. Field frequency is
-unverified. |
-| 8.3 Failure and severity | **HIGH for memory safety.** The predicate
-can use a byte beyond the valid linear packet data to decide whether a
-frame qualifies for the setup exception. The evidence establishes the
-invalid read. It does not establish a kernel crash, disclosure, or
-privilege escalation. |
-| 8.4 Trade-off | **High benefit for the affected path, low regression
-risk.** The fix removes an invalid kernel read. The behavior change is
-confined to frames whose marker cannot be read directly. Source
-inspection and boundary tests confirm that an accessible marker is still
-recognized. |
+- **8.1 Record:** The affected population is systems with
+  `CONFIG_OCTEONTX2_AF` built in or loaded and a matching RVU AF PCI
+  device whose probe reaches FLR initialization. [PCI ID
+  table](/home/sasha/linux-
+  cve/drivers/net/ethernet/marvell/octeontx2/af/rvu.c:44)
+- **8.2 Record:** The condition is deterministic at that allocation.
+  Whether it prints depends on whether another caller has already fired
+  the shared `WARN_ONCE`. The traced entry is PCI probe. Manual driver
+  binding is owner-write-only (`0200`), and I found no direct
+  unprivileged trigger. [Driver bind attribute](/home/sasha/linux-
+  cve/drivers/base/bus.c:277)
+- **8.3 Record:** **MEDIUM** under the default warning policy. The
+  allocator reports the problem and supplies the intended flag.
+  **CRITICAL** if this warning fires with `panic_on_warn=1`, because the
+  warning path calls `panic()`. The latter is a verified code
+  consequence, with no field incident established. [Warning
+  policy](/home/sasha/linux-cve/Documentation/admin-
+  guide/sysctl/kernel.rst:893)
+- **8.4 Record:** The benefit is confined to affected hardware, but it
+  removes a probe-time warning and its conditional panic. The one-line
+  change retains the same priority, reclaim behavior, affinity, and
+  concurrency argument. The benefit outweighs the very low regression
+  risk.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The evidence for backporting is the faulty guard in this
-exact tree, a verified transmit path, a one-line correction, clean
-application, successful compilation, and six passing classifier tests.
-The limits are narrow exposure, no independent test trailer, and no
-verified field incident or hardware test. None affects the demonstrated
-mismatch between the guard and the read.
+- **9.1 Record:** Evidence for backporting includes a reachable warning,
+  identical effective flags, an exact source match, a clean application,
+  and a successful object build. The limits are hardware-specific reach
+  and the allocator’s existing fallback under the default policy.
+  Physical-hardware execution and field incidence remain unverified.
+- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8):
 
-**9.2 Record:** The six requested stable criteria give the following
-results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Patched object compiled.
+  Isolated validation test confirmed the warning difference and equal
+  final flags. |
+  | Fixes a real user-visible bug | PASS | Normal device probe reaches
+  the missing-affinity diagnostic. |
+  | Important issue | PASS | Kernel warning by default, conditional
+  kernel panic under the documented policy. |
+  | Small and contained | PASS | One argument changed in one driver
+  function. |
+  | No new feature or API | PASS | Uses an existing flag to request the
+  existing behavior. |
+  | Applies to the local tree | PASS | Identical parent blob and
+  successful `git apply --check`. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The guard now measures the
-indexed storage. The patched file compiled and six isolated classifier
-cases passed. |
-| Fixes a real user-reachable bug | PASS | Packet-socket transmit can
-supply a fragmented buffer to the affected classifier. |
-| Important issue | PASS | Prevents a kernel read outside valid linear
-packet data. |
-| Small and contained | PASS | One expression in one function, +1/−1. |
-| No new feature or API | PASS | Uses an existing inline accessor and
-preserves the function signature. |
-| Applies to this checkout | PASS | Exact upstream diff applied and
-compiled on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-direct memory-safety fix.
-
-**9.4 Record:** The technical evidence supports backporting the upstream
-change as written to this checkout.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  runtime warning fix.
+- **9.4 Record:** Backport the candidate as written to v7.3.6.
 
 ### Verification
 
-| Phase | Verification actions and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Resolved the exact subject in path-limited Git history. `git show`
-verified author, message, all three trailers, and the supplied diff’s
-blob IDs. |
-| 2 | `git show --numstat` and the full hunk verified +1/−1. Read
-`skb_headlen()`, the classifier, and the TDLS constructor to verify the
-bounds and the generated-frame behavior. |
-| 3 | Ran line-limited blame on the current helper and its earlier
-inline forms. Inspected the introducing and refactoring diffs, checked
-release and `HEAD` ancestry, reviewed file and author history, and
-checked `MAINTAINERS`. The candidate is also an ancestor of the local
-upstream `origin/master` ref. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-the cover letter and series. Direct web access to lore failed, while
-`b4`, a public archive mirror, and a public-inbox wireless query
-supplied the thread. The stable-list query limitations are recorded in
-4.5. A syzbot search hit contained the SHA in a Git log and supplied no
-incident evidence for this fix. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to enumerate the classifier and lookup callers, trace transmit dispatch,
-verify packet-fragment accounting and socket permissions, and compare
-nearby guards. |
-| 6 | Checked the exact tag, commit, Makefile, source against `HEAD`,
-local history, and dry-run application. Applied the diff to a temporary
-copy and compiled the full patched file. An initial temporary-file
-attempt failed because `/tmp` had exhausted its inodes. Workspace
-temporary storage succeeded, and the final scoped status check was
-clean. |
-| 7 | Checked the mac80211 Kconfig and maintainer entry and inspected
-the latest 20 path-limited subsystem commits. |
-| 8 | Verified interface, peer-state, EtherType, and capability
-conditions in source. Ran the patched predicate with local kernel
-headers across six cases covering a header-only frame, a marker outside
-the head, a fully linear marker, a marker in the head of a fragmented
-frame, a different EtherType, and a different marker. All passed after
-correcting a compiler annotation in the temporary test harness. |
-| 9 | Compared the findings with the checkout’s stable rules. Full-
-kernel runtime behavior on hardware, field incidence, and consequences
-beyond the invalid read remain unverified and did not drive the
-decision. |
+| 1 | Located `ae768e41c03e` with a path-limited subject search and read
+its complete Git message. Verified the subject, three referenced
+commits, five trailers, and absence of a reported incident. |
+| 2 | Inspected `git show --numstat --patch`, the flag definitions, and
+the allocator body. Confirmed one line replaced and the fallback to
+`WQ_PERCPU`. |
+| 3 | Ran line-limited blame, inspected the originating diffs, checked
+release-tag and `HEAD` ancestry with `git merge-base --is-ancestor`, and
+searched file and author history. Distinguished the mailbox conversion
+from the FLR allocation. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the two-message
+patch thread and the nine-message design thread. Direct web fetches
+failed, but `b4` recovered both threads. Lore’s mailbox search returned
+related submissions and explicitly returned no results for the two
+stable queries and the exact warning-report query. |
+| 5 | Searched local call sites and sibling allocations, then read PCI
+dispatch, driver probe, FLR initialization, interrupt queueing, and the
+allocator wrappers. Confirmed the warning is on the probe path. |
+| 6 | Checked `git describe HEAD`, the top-level `Makefile`, tracked
+source differences, and blob IDs. Dry-applied the diff, applied it in a
+temporary directory, verified the patched blob against the candidate,
+compiled `rvu.o`, and inspected its allocation calls. |
+| 7 | Read `Kconfig`, the driver Makefile, `MAINTAINERS`, and 20 path-
+limited AF history entries to verify scope, maintainership, and
+activity. |
+| 8 | Read the warning implementation, `__warn()`,
+`check_panic_on_warn()`, the sysctl documentation, and bind permissions.
+Ran an isolated test using the actual allocator condition and both
+source flag expressions, with warnings counted by a stub. The counts
+were `1` and `0`, and both results were `0x118`. |
+| 9 | Compared the findings with the checkout’s stable rules. No
+physical-device runtime test, independent hardware test report, or
+affected-user count was verified. |
 
 **YES**
 
- net/mac80211/tx.c | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 0b04e66122ece..672fc264705df 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -2619,7 +2619,7 @@ static inline bool ieee80211_is_tdls_setup(struct sk_buff *skb)
- 	u16 ethertype = (skb->data[12] << 8) | skb->data[13];
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
+index 937b085582b5f..b8f81e068f531 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
+@@ -3371,7 +3371,7 @@ static int rvu_flr_init(struct rvu *rvu)
+ 	}
  
- 	return ethertype == ETH_P_TDLS &&
--	       skb->len > 14 &&
-+	       skb_headlen(skb) > 14 &&
- 	       skb->data[14] == WLAN_TDLS_SNAP_RFTYPE;
- }
+ 	rvu->flr_wq = alloc_workqueue("rvu_afpf_flr",
+-				      WQ_HIGHPRI | WQ_MEM_RECLAIM, 0);
++				      WQ_HIGHPRI | WQ_MEM_RECLAIM | WQ_PERCPU, 0);
+ 	if (!rvu->flr_wq)
+ 		return -ENOMEM;
  
 -- 
 2.53.0
