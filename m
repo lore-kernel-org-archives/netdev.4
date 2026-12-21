@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875346;
-	b=Lju8F5EZuOv0BFf7wlC/voqsPINfkNYYZfvgCzDR8pA91n5f7VUrMNwrRl825vHlfcji
-	 1QovtRnRQNNKB0kO+hDzSV8AnUFZipob/Gvs/urRpivfcAGdpuzzYkTwG0lPrybxba5te
-	 Houd/6taJEgmauGvpbO0OC1BB/1mALGaGnRZ/9fcjNozWVnI9Hl83+94cW1VK4ag3SK9h
-	 oNyP7Trhxgc7noVaPy3j5GIoUfrmL58RuZ8xyBdk23bqyP/tTCygUQlE+8ILm0lZDTN8S
-	 1BCt/Dk08R9kelmov8ohIlFeuMtaj4+evOMg6K45OsALzZl070IoOo6N2NBaB0w3Zhw==
+	t=1797875370;
+	b=st3rY2awUvMnu/OYHepP1ORkaA/qMr/mc2uVNRWm7ZwUKsjf/+ZF8NJU+BRzkfsQXcLS
+	 o4QQPEzj3906X4Ms0S8Zq7MMqdK6fHewnunM/B+rDMhhrGmQpQImydur0bimSRyre7Bpr
+	 J3CltMEJavWKjTOt6stjPnMcqBzpv+TvN9dSzkvOUf5y/kDrU1eQVLgDAHig6NRhDWaP2
+	 3DjOZM3RIm+9RQubJQYFgyvwB8XYn2lFrCK25DukA8xdLL787TMWxdsYgmkoJIQLEsi4F
+	 OtjFe1UOF50wiTYhHsRfZQYRsJRrCaSologu2fBLF+DgZ3rq2OxIpoT22RRup0DdZyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
-	b=cyC7wJ9xl//HG7rL0yDrGUmnoxh6WnICc23bPXuTnvRC0ZAZ40lc3WCVAlmOi35TMVnW
-	 7Yv4vn0TwjMMU7vxvWyRHK88sVDgtW0bAfKnEWfxYTZXTcALfNI200MU2hSkcSxUPG1TS
-	 mMIMC32q52lpq/2OV3lIIBXLwD3WM328eHHoqlRz4WJxd3AdTC64F//fDp3YExTEWODYR
-	 Xb8RZj9BQUxiPPFeavSwSDLgV0EMol5eiyDFQe04Tq0vGNhiSw5AiAaBwlixBq3IPi7mR
-	 obgjGniWFRm5WogUOYpEzfY3xNO7rHeodI+wKAyE6htLEWGLCpdPGgotB37lFJPp12Q==
+	bh=CiKFzpbWN76RVn0gu1IxOLY6FpH18TRH71zwioy7yO0=;
+	b=A72yUlwNFCKJ+L1TVVHtXULFivXQQtG76VH62mIQDf0gfO1s3NL6XewSAoz3CxqZQ6+i
+	 Wkneb/M5ZeM2E/1JiiX16eNHeQXfdehCDBFKuY8CAbEi8zfEy2ZTpoJ7WnnWP/xtqyxXH
+	 HdGSLMCsh2W7EM2RDpuTH8SYtVjg6PcjSkPB6rktKoF+0dmS/65XmX0emu31Y6o2hN9CJ
+	 2tbqJsPReK18OWyGMYx4WcrF9+3mFWESOjEOcZfapEoKoTH5sjaqBKz/ks2j63U8RWETJ
+	 2UE8iumvdSnopGGS8mz9KFkDzRKp3gDAcmvkX9iYzXw5c1QyBfMAFXbWqT7teOotIYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c33s7YHR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7EA606BA67;
-	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB710608DA9E;
+	Mon, 21 Dec 2026 17:49:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8421F008B4;
-	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c33s7YHR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58FF31F000DA;
+	Mon, 21 Dec 2026 17:49:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875346;
-	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
+	s=k20260515; t=1797875370;
+	bh=CiKFzpbWN76RVn0gu1IxOLY6FpH18TRH71zwioy7yO0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfF9lRuBRQb09CLl7ySHw6WaWVe0+u3XzRzIRW1KNqvYOzmuiLYPUeyrfe7v7e6ZW
-	 1BfwsJ/3yeOyJhvdqoPsGgoY13limWdhDLPs9tuNMTONbkSIcAOXgj+yo86TgEa+Ab
-	 F3PSSV5bXhAvX6rVNdd9ccPSr/nNWvirwMtheTb5ypa407lga9YKcnZgFtUfTLb2G1
-	 aWhSSyJLTaWq01KHNf9ex/W4/Ij6uWcdL81/qulSUH8Q9G//ddBQzQNsEHChlwrh3X
-	 jg1Eb6PIcMMp3cu2z/CnHnYpvUimi94MGE8On3iwMcVwZHmZZUQsr6oLBXNyBbKWRw
-	 ZpLdz91H2sqrg==
+	b=c33s7YHRCAf+c9SMnESJR/1UWQ3fWHoOMuPKRzs6aN5q2ZoGyv2/UWFzlBEzdLAKx
+	 Ew01f017v3bnCpyIKJCQFI79+wqPgQjiWMda0efsjTmoY+KUN1y6SLpgkx2AHpd29I
+	 fpGHjgMrsQnP1NhEeHzrT+YflrZm4NDbb7Il996SC4EaLhiLe4TvbWE/upPEYZqgE1
+	 FxvgwZzS1urJNsJX+F/k9osf00ELIwN+3KB8ki94EE/6k67wlX7K1VzcFpVE5yNPGP
+	 EXGAieZ8nzYEDu8wLAOFl6fheVMH5JiKxDpPr9dqJV0TwUXcxhWw+KE5QBMQ5OWCHp
+	 k3iGdqZ1wtAuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Linkui Xiao <xiaolinkui@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
 	davem@davemloft.net,
+	yoshfuji@linux-ipv6.org,
+	dsahern@kernel.org,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: trans: don't memset trans::conf when it is still needed
-Date: Mon, 21 Dec 2026 12:08:05 -0500
-Message-ID: <20261221171316.1184659-1170-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ipmr, ip6mr: annotate data-races in vif_seq_show()
+Date: Mon, 21 Dec 2026 12:08:19 -0500
+Message-ID: <20261221171316.1184659-1184-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,336 +74,335 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
-[ Upstream commit bd212a6f298841dbc7e74c7726ca5f0e648f322e ]
+[ Upstream commit 0019aa65bbc6223b3c29f519c0c8e040b26ef97e ]
 
-Currently, trans::conf is cleared in opmode_leave(), which means that
-in the rest of the remove() it will be zeroed.
+ipmr_vif_seq_show() and ip6mr_vif_seq_show() read vif->bytes_in,
+vif->pkt_in, vif->bytes_out and vif->pkt_out with only rcu_read_lock()
+held: since commit b96ef16d2f83 ("ipmr: convert /proc handlers to
+rcu_read_lock()") both seq_start helpers are annotated __acquires(RCU)
+and no longer take mrt_lock.
 
-But some of the freeing code still needs some data from it, for example
-the cmd_queue id.
+Those counters are updated from softirq context and the writers already
+use WRITE_ONCE(): ipmr_prepare_xmit() and ip_mr_forward() on the IPv4
+side, ip6mr_prepare_xmit() and ip6_mr_forward() on the IPv6 side. The
+other lockless readers use READ_ONCE() as well - ipmr_ioctl(),
+ipmr_compat_ioctl(), ipmr_fill_vif(), ip6mr_ioctl() and
+ip6mr_compat_ioctl().
 
-For older devices that their cmd_queue id is not 0, it can cause us to
-free queue 0 as it was a command queue.
+The two vif_seq_show() helpers are the only remaining bare readers, so
+KCSAN flags them and the compiler is free to tear or reload the values
+while the /proc/net/ip_mr_vif and /proc/net/ip6_mr_vif lines are being
+formatted. Annotate them like the other readers; these are plain
+statistics, no locking is needed.
 
-A command queue is different from a regular queue, the first has its cmd as
-regular kmalloc'ed memory while a regular queue has it from a
-kmem_cache, so the two should be freed differently.
-
-To avoid that, don't clear the trans::conf, there won't be a new opmode
-anyway in the device's lifecycle.
-
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+Link: https://patch.msgid.link/20260910093452.2070079-1-xiaolinkui@126.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `bd212a6f29884` to the checked-out **Linux
-v7.3.6** tree. Its DVM driver uses command queue **4 or 9**, but device
-removal clears that ID to **0** before freeing the transmit queues.
-Teardown then skips the real command queue’s buffers and can pass data-
-queue pointers to the wrong cleanup routine. The one-line deletion
-applies cleanly, and the resulting file exactly matches the version
-posted for review. [DVM queue IDs](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/commands.h:149) · [Premature
-clear](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-trans.c:424) · [Queue cleanup](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:451)
+**Backport `0019aa65bbc6` to the checked-out Linux 7.3.6 tree.** Both
+multicast-routing proc files read four live counters while forwarding
+can update them. The patch applies cleanly. In a strict-KCSAN build, I
+verified that it changes exactly four plain loads to marked loads in
+each formatter. The benefit is reliable sampling of individual
+statistics. I found no evidence of a forwarding failure, crash, or
+security impact.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: iwlwifi: trans`. The action is “don't
-memset.” The stated intent is to preserve transport configuration until
-its last consumer finishes. |
-| 1.2 Tags | The committed message has `Reviewed-by: Johannes Berg
-<johannes.berg@intel.com>`, `Signed-off-by: Miri Korenblit
-<miriam.rachel.korenblit@intel.com>`, and the `Link:` below. It has no
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
-The posted version has a `Fixes:` tag examined in step 3.2. [Commit’s
-Link trailer](https://patch.msgid.link/20260930122439.5ea1111fca04.I2214
-b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid) |
-| 1.3 Body | The author describes queue 0 being freed as the command
-queue on older hardware. Command and data queues allocate their command
-buffers differently. The message gives no affected release, crash trace,
-or observed user symptom. |
-| 1.4 Hidden fix | The deletion fixes an allocation-lifetime bug.
-Clearing the queue ID changes which buffers teardown frees. |
+- **1.1 Record:** The subsystem is IPv4 and IPv6 multicast routing
+  (`ipmr, ip6mr`). The action is *annotate*. The stated intent is to
+  mark concurrent reads in the two virtual-interface statistics
+  formatters.
+- **1.2 Record:** The committed trailers are `Signed-off-by: Linkui Xiao
+  <xiaolinkui@kylinos.cn>`, the `Link` to the original submission, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
+  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailer. [Original submission](https://patch.msgid.link/20
+  260910093452.2070079-1-xiaolinkui@126.com)
+- **1.3 Record:** The author reports that KCSAN flags bare reads of
+  `bytes_in`, `pkt_in`, `bytes_out`, and `pkt_out`. The explanation is
+  that the proc iterator holds RCU while forwarding updates the counters
+  with `WRITE_ONCE()`. The message identifies `b96ef16d2f83` as the RCU
+  conversion. It supplies no kernel version, trace, observed bad counter
+  value, or reproduction procedure.
+- **1.4 Record:** This is a correctness fix despite the verb *annotate*.
+  `READ_ONCE()` constrains the compiler’s access to each counter and
+  changes how KCSAN instruments that access. Both effects are verifiable
+  independently of the author’s report.
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/intel/iwlwifi/iwl-
-trans.c`. One function, `iwl_trans_op_mode_leave()`. Zero additions and
-one deletion. |
-| 2.2 Before and after | Previously, leave canceled restart work,
-cleared the op-mode pointer, zeroed `trans->conf`, and set
-`IWL_TRANS_NO_FW`. The patch removes only the zeroing. Later queue
-destruction can therefore read the configured ID. |
-| 2.3 Mechanism | `iwl_pcie_txq_alloc()` preallocates `entries[i].cmd`
-with `kmalloc_obj()` for the command queue. Ordinary TX commands come
-from `dev_cmd_pool`. At destruction, `iwl_pcie_txq_free()` uses the
-queue ID to select the `kfree_sensitive()` loop. With an ID of 0, it
-skips that loop for queue 4 or 9, then frees the entries array. It also
-runs the loop on queue 0, where a previously used entry can retain a
-data-command pointer. [Command allocation](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:749) · [Data-
-command pool](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/internal.h:895) ·
-[Data entry assignment](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:2185) |
-| 2.4 Quality and risk | The deletion restores agreement between
-allocation and destruction without changing locking or an interface. It
-preserves the entire configuration. That matters when assessing op-mode
-restart or reload separately from terminal PCI removal. |
+- **2.1 Record:** `net/ipv4/ipmr.c` and `net/ipv6/ip6mr.c` each change
+  by +3/−2 lines, for +6/−4 total. The only modified functions are
+  `ipmr_vif_seq_show()` and `ip6mr_vif_seq_show()`.
+- **2.2 Record:** In each hunk, the normal per-interface row passes four
+  plain counter expressions to `seq_printf()` before the patch and four
+  `READ_ONCE()` expressions afterward. The header branch, format string,
+  field order, and function return are identical. [IPv4
+  formatter](/home/sasha/linux-cve/net/ipv4/ipmr.c:3184) · [IPv6
+  formatter](/home/sasha/linux-cve/net/ipv6/ip6mr.c:469)
+- **2.3 Record:** This is a reader/writer data race. The fields are
+  naturally aligned `unsigned long` members. RCU permits the reader and
+  forwarder to run concurrently. `READ_ONCE()` gives each field one
+  marked, native-word load and prevents compiler-introduced tearing or
+  refetching. Each column is still sampled independently. [Counter
+  definitions](/home/sasha/linux-cve/include/linux/mroute_base.h:28) ·
+  [Kernel memory-barrier documentation](/home/sasha/linux-
+  cve/Documentation/memory-barriers.txt:1773)
+- **2.4 Record:** The fix is surgical and matches the existing ioctl
+  readers. It introduces no lock ordering, allocation, error path, or
+  change to packet accounting. Both modified objects compiled
+  successfully.
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both local and upstream-parent blame identify
-`08e77d5edf706` (“wifi: iwlwifi: rework transport configuration”) as
-adding the exact `memset`. Ancestry checks place its first mainline
-release at v6.16 and confirm it is in local `HEAD`. |
-| 3.2 `Fixes:` investigation | The original email names `432a41232ca9`.
-That commit is in this checkout, but its entire change restores
-`n_no_reclaim_cmds` in DVM startup. Its own `Fixes:` points to
-`08e77d5edf706`. The latter commit introduced the premature clear. The
-report attached to `432a41232ca9` concerns firmware-notification
-warnings. [Original submission](https://lore.kernel.org/linux-wireless/2
-0260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@cha
-ngeid/) |
-| 3.3 File history | Upstream commit `5567873198b2e` changed the nearby
-transport callback dispatch. The local tree calls the PCIe routines
-directly. Both implementations reach the same configuration clear after
-the callback. |
-| 3.4 Author | Local `MAINTAINERS` names Miri Korenblit as the iwlwifi
-maintainer. Her path-limited history includes transport changes and
-teardown work, including `c99bc4d4e0ba6`, which cancels MLD work before
-freeing the wiphy. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:13558) |
-| 3.5 Prerequisites | The fix needs no companion patch. `5567873198b2e`
-is absent from local `HEAD`, and the standard upstream diff applies
-successfully with the local dispatch intact. |
+- **3.1 Record:** IPv4 already had the bare reads in `1da177e4c3f4`, the
+  v2.6.12-rc2 Git baseline. IPv6 gained them with `7bc570c8b4f7` in
+  v2.6.26. In both historical implementations, the proc iterator and the
+  forwarding path held `mrt_lock` in **read** mode, which allowed them
+  to overlap. `b96ef16d2f83` established the current RCU form in v6.0.
+  The underlying concurrency predates that conversion.
+- **3.2 Record:** The committed message has no `Fixes` trailer. The
+  original email did name `b96ef16d2f83` in one. Its diff replaces
+  `read_lock(&mrt_lock)` with `rcu_read_lock()` in both VIF iterators,
+  and ancestry testing confirms it is in local `HEAD`. Later table-
+  lookup RCU fixes `fc9c273d6daa` and `f1553c9894b4` left the counter
+  reads bare. [Submitted email](https://lists.openwall.net/linux-
+  kernel/2026/09/10/1095)
+- **3.3 Record:** `559260fd9d9a` and `638cf4a24a09` established the IPv4
+  and IPv6 ioctl and writer annotations. Both are ancestors of `HEAD`.
+  Another related-looking fix, `3440fa34ad99`, covers multicast
+  forwarding-cache counters in `struct mr_mfc`. The VIF counters
+  reviewed here belong to `struct vif_device`.
+- **3.4 Record:** Linkui Xiao also authored `46bc52d13594`, an IPv4 FIB
+  data-race fix in local history. `MAINTAINERS` lists Jakub Kicinski,
+  the final signatory, as a networking maintainer. It does not list Xiao
+  as an IPv4/IPv6 maintainer. [Networking
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **3.5 Record:** The candidate uses an existing macro on existing
+  fields. The scoped history, single-patch submission, clean
+  application, and successful build support taking it standalone.
 
-### Phase 4 — Mailing list and reports
+## Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
-as **2/5**, posted September 30, 2026. `b4 dig -a` returned v1 only. The
-nine-message thread has no reply to patch 2. All four replies concern
-patch 3. No objection, later revision, or reviewer stable nomination for
-patch 2 was identified. [Archived thread](https://lore-
-kernel.gnuweeb.org/linux-wireless/20260930122439.5ea1111fca04.I2214b2bee
-4d2051f3597d7ab8c7746f521d48cc4@changeid/) |
-| 4.2 Review | `b4 dig -w` and the original headers identify Miri
-Korenblit, `linux-wireless@vger.kernel.org`, and Johannes Berg. Berg
-supplied the review and is listed locally as a mac80211 maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 4.3 Bug report | The commit link leads to the submission. I found no
-separate report, affected-user count, or hardware test result for this
-issue. Syzbot CI lists the series as **skipped**. [CI
-record](https://ci.syzbot.org/series/027f82dc-
-fe73-4ded-b695-d30136cec581) |
-| 4.4 Series | The siblings address an RSS debugfs divisor, a 320 MHz
-regulatory flag, a firmware command, and VHT reporting. None supplies
-code required by the deletion. [Series overview](https://lore-
-kernel.gnuweeb.org/linux-wireless/20260930122439.f8a1ea3af242.I282fab02a
-b2f183633df0f070229fb5a2d5c9ec3@changeid/T/) |
-| 4.5 Stable discussion | Indexed searches found no stable-specific
-discussion of this defect. Direct stable-archive queries returned HTTP
-403 or were inaccessible, so the broader archive result is inconclusive.
-|
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  `-a` found one revision, v1, dated September 10, 2026. The retrieved
+  thread contains the submission and a patchwork-bot reply. It contains
+  no human review objection, requested revision, or stable nomination.
+  The email also carried `Assisted-by: Qwen:Qwen3.8-max` and the `Fixes`
+  trailer described above. [Patch thread](https://lore.kernel.org/netdev
+  /20260910093452.2070079-1-xiaolinkui@126.com/T/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients David Ahern, Ido
+  Schimmel, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
+  Simon Horman, netdev, and linux-kernel. The thread establishes
+  notification of the appropriate maintainers. It contains no
+  independent review or test attestation.
+- **4.3 Record:** The commit link leads to the patch submission itself.
+  I found the author’s KCSAN statement, but no independent report, stack
+  trace, affected-user count, or observed incorrect output.
+- **4.4 Record:** The submission is a single `[PATCH net]` covering both
+  protocol families. `b4` found no companion patch or later revision.
+- **4.5 Record:** The recovered thread contains no stable-specific
+  discussion. Direct stable-archive searches returned HTTP 403/503, and
+  an indexed search found no separate discussion. Stable-list history
+  beyond the recovered thread remains unverified.
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `iwl_trans_op_mode_leave()` is the only modified
-function. |
-| 5.2 Callers | There are seven direct call sites. DVM and MLD each call
-it from startup error handling and normal stop. MVM calls it from
-startup error handling, deferred MEI startup failure, and normal stop. |
-| 5.3 Callees | The local function calls `might_sleep()`, selects the
-generation-specific PCIe leave routine, then synchronously cancels
-delayed restart work. The legacy PCIe leave routine disables interrupts
-and synchronizes IRQs. Queue storage survives until transport teardown.
-[PCIe leave](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:1845) |
-| 5.4 Reachability | `iwl_pci_remove()` calls
-`iwl_pcie_gen1_2_remove()`, which calls **`iwl_drv_stop()` before
-`iwl_trans_pcie_free()`**. DVM stop invokes the affected leave function.
-Transport free subsequently calls `iwl_pcie_tx_free()`, which iterates
-the allocated queues. Administrative PCI unbind reaches this ordinary
-removal path. [Removal ordering](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:4385) · [DVM
-stop](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1551) · [Queue
-iteration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:647) |
-| 5.5 Similar patterns | Gen2 teardown also compares the queue ID
-against `trans->conf.cmd_queue`. MVM configures command queue 0, so
-clearing that particular field does not change MVM’s queue number. DVM
-explicitly configures 4 or 9. The driver-wide search found one whole-
-configuration clear. [Gen2 teardown](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx-gen2.c:903) · [MVM
-queue constant](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/fw/api/txq.h:35) |
+- **5.1 Record:** The two `.show` callbacks are the entire functional
+  scope. Neither function is added or removed.
+- **5.2 Record:** Each callback is registered in its protocol’s VIF
+  `seq_operations`. `proc_create_net()` exposes those operations through
+  `ip_mr_vif` or `ip6_mr_vif`. A process reading the file reaches
+  `.show` through `seq_read()` and `seq_read_iter()`. [IPv4
+  registration](/home/sasha/linux-cve/net/ipv4/ipmr.c:3340) · [IPv6
+  registration](/home/sasha/linux-cve/net/ipv6/ip6mr.c:1381) · [Seq-file
+  dispatch](/home/sasha/linux-cve/fs/seq_file.c:231)
+- **5.3 Record:** The `.start` and `.stop` callbacks bracket iteration
+  with RCU. `.show` calls `seq_puts()` for the header or
+  `vif_dev_read()` and `seq_printf()` for an interface row. The shared
+  iterator selects existing VIF entries from the table. [VIF
+  iterator](/home/sasha/linux-cve/net/ipv4/ipmr_base.c:126)
+- **5.4 Record:** On IPv4, multicast route input reaches `ip_mr_input()`
+  → `ip_mr_forward()` for input accounting and `ipmr_queue_fwd_xmit()` →
+  `ipmr_prepare_xmit()` for output accounting. On IPv6, `ip6_mc_input()`
+  reaches `ip6_mr_input()` → `ip6_mr_forward()`, with `ip6mr_forward2()`
+  → `ip6mr_prepare_xmit()` on output. These receive paths can run in
+  softirq context while a process reads procfs. Both cache-resolution
+  paths can also call the forwarders for queued packets. [IPv4 input
+  accounting](/home/sasha/linux-cve/net/ipv4/ipmr.c:2126) · [IPv6 input
+  accounting](/home/sasha/linux-cve/net/ipv6/ip6mr.c:2252)
+- **5.5 Record:** The native and compat VIF-count ioctls for both
+  protocols already use `READ_ONCE()` on all four fields. IPv4’s
+  `ipmr_fill_vif()` does likewise for netlink. The proc formatters are
+  the outliers among these statistics-export paths. [IPv4
+  ioctl](/home/sasha/linux-cve/net/ipv4/ipmr.c:1723) · [IPv6
+  ioctl](/home/sasha/linux-cve/net/ipv6/ip6mr.c:1972) · [Netlink
+  export](/home/sasha/linux-cve/net/ipv4/ipmr.c:3027)
 
-### Phase 6 — Local applicability
+## Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The premature clear is present at line 424. |
-| 6.2 Application | `git apply --check` passed for the upstream commit’s
-normal diff, with an 11-line offset. The supplied 20-line-context
-rendering fails on surrounding callback differences. Applying the normal
-diff to a temporary copy produced blob `486752d4da75`, exactly the
-posted patch’s result. No source adjustment is needed. |
-| 6.3 Equivalent fixes | The local file still clears the configuration,
-and the later free still reads the cleared field. Path-limited history
-and direct inspection found no intervening fix for this teardown. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. Both bare-read sites are present in this checkout.
+  [IPv4 site](/home/sasha/linux-cve/net/ipv4/ipmr.c:3202) · [IPv6
+  site](/home/sasha/linux-cve/net/ipv6/ip6mr.c:488)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The IPv4 hunk
+  moved by 21 lines and the IPv6 hunk matched directly. No backport
+  edits were needed.
+- **6.3 Record:** Inspection of the actual callbacks and a path-limited
+  search for related fixes found no equivalent correction. The two
+  checked-out source files matched `HEAD` before and after verification.
 
-### Phase 7 — Subsystem
+## Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the Intel PCIe wireless
-driver. The demonstrated nonzero-queue case is DVM-specific. |
-| 7.2 Activity | The latest 20 local iwlwifi commits include ongoing
-maintenance. Examples are `13107a8c842e9` in MLD and `a94f50d95ba33` in
-MVM, both dated November 23, 2026. |
+- **7.1 Record:** **IMPORTANT**, with configuration-specific reach.
+  These are IPv4 and IPv6 multicast-router statistics exposed through
+  procfs.
+- **7.2 Record:** The last 20 commits touching the IPv4/IPv6 directories
+  and the separate affected-file history show active maintenance,
+  including `e81f8fd56caf` and `3b5b353968ba` in these two multicast-
+  routing files. The blame results establish the age of the readers
+  independently of that recent activity.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of DVM hardware with `CONFIG_IWLWIFI` and
-`CONFIG_IWLDVM` enabled. The workspace’s current build configuration
-disables iwlwifi, but the release tree supports it. [Driver
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/Kconfig:66) |
-| 8.2 Trigger | Removal after TX queues have been allocated. The queue-
-ID mismatch follows from teardown order and requires no race. A wrong
-free on queue 0 additionally depends on its entries containing pointers.
-The verified sysfs unbind control is owner-write-only (`0200`). I found
-no evidence of an unprivileged trigger. [Unbind
-implementation](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH**. Teardown loses the real command queue’s
-preallocated buffers and can incorrectly free a data-command pointer. A
-field crash, panic, or security exploit was not verified. |
-| 8.4 Trade-off | **High benefit on affected devices, low backport
-risk.** The exact posted result builds and passes an isolated leave-
-state test. The remaining test gap is hardware teardown and op-mode
-reload. The local core supports startup retries and re-registration, so
-the author’s lifecycle rationale is strongest for terminal PCI removal.
-DVM startup explicitly sets its queue ID before entering the transport.
-[Retry logic](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:1580) · [Re-
-registration](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:2063) · [DVM
-setup](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1352) |
+- **8.1 Record:** Affected users are readers of multicast virtual-
+  interface statistics on kernels with `CONFIG_PROC_FS` and the
+  corresponding `CONFIG_IP_MROUTE` or `CONFIG_IPV6_MROUTE`. The
+  checkout’s `.config` enables the IPv4 path. I enabled both protocols
+  in the isolated test configuration.
+- **8.2 Record:** The relevant overlap is a process reading an existing
+  VIF row while traffic updates a counter for that VIF. Both proc
+  entries request mode zero, which `proc_create_reg()` expands to world-
+  readable permissions. An ordinary process with access to that proc
+  mount can perform the read. The frequency of real-world overlap is
+  unmeasured. [Proc permission handling](/home/sasha/linux-
+  cve/fs/proc/generic.c:572)
+- **8.3 Record:** **MEDIUM** for a reachable statistics race. The
+  observable surface is a KCSAN diagnostic or a potentially unreliable
+  displayed counter. The counter value is passed to `seq_printf()`. I
+  found no evidence of a crash, packet loss, security exposure, or a
+  field observation of a torn value.
+- **8.4 Record:** The benefit is modest and specific. The regression
+  risk is very low because only eight loads in proc formatting change,
+  with no additional synchronization in packet forwarding. That trade-
+  off favors backporting.
 
-### Phase 9 — Synthesis
+## Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The case for backporting rests on the verified
-allocation/free mismatch, the ordering of ordinary device removal, the
-independent review, and a clean one-line application. The main concern
-is that the deletion retains every configuration field across other
-leave paths. Hardware behavior across reload, field incidence, and any
-separate stable-list discussion remain unverified.
+**9.1 Record:** The evidence for backporting is the verified overlap,
+existing writer annotations, matching sibling readers, clean
+application, and successful before-and-after builds. The limiting
+evidence is the statistics-only impact and lack of an independent
+runtime report. The number of affected users and any separate stable-
+list discussion remain unknown.
 
-**9.2 Record:** Assessment against the requested stable criteria and the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8).
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | The allocation and
-destruction predicates agree after the change. The patched translation
-unit compiled, and six isolated state checks passed with PCIe and
-workqueue calls stubbed. |
-| 2. Fixes a real user-affecting bug | PASS | Normal removal of an
-initialized DVM device reaches the incorrect free decision. |
-| 3. Important issue | PASS | Lost command buffers and a possible
-invalid free during kernel driver teardown. |
-| 4. Small and contained | PASS | One deletion in one driver function. |
-| 5. No new feature or API | PASS | The diff removes one `memset`. |
-| 6. Applies to this tree | PASS | Clean application produced the
-reviewed postimage. |
+| Obviously correct and tested | PASS | Both objects built before and
+after with strict KCSAN. Disassembly confirmed all eight intended access
+changes. |
+| Fixes a real user-reachable bug | PASS | A world-readable proc
+callback uses plain loads on live counters updated by forwarding. |
+| Important enough for stable | PASS | A concrete concurrency defect
+affects exported kernel statistics. Severity is medium and the fix has
+very low risk. |
+| Small and contained | PASS | Two functions, +6/−4 lines. |
+| No new feature or API | PASS | Same proc files, columns, format
+strings, and counter types. |
+| Applies to the local tree | PASS | Both hunks applied as written and
+both objects compiled. |
 
-**9.3 Record:** No exception category is needed. This is a driver
-memory-management fix.
+- **9.3 Record:** No special exception is needed. This qualifies as a
+  targeted concurrency fix.
+- **9.4 Record:** The technical evidence supports taking the candidate
+  for this checkout.
 
-**9.4 Record:** The verified teardown defect and the small, directly
-applicable correction justify backporting to v7.3.6.
+## Verification
 
-### Verification
-
-- **Phase 1.** Checked the repository root, project-memory location,
-  Makefile, exact tag, and `HEAD`. The matching project had no memory
-  directory. Located the candidate by a file-scoped subject search and
-  read its complete Git message and trailers.
-- **Phase 2.** Used `git show --numstat --patch`, the parent source, and
-  `git show --check` to verify the single deletion. Read the local
-  allocation, TX entry assignment, reclaim, pool-release, and queue-
-  destruction code.
-- **Phase 3.** Blamed the changed lines in both trees, inspected
-  `08e77d5edf706`, `432a41232ca9`, and `5567873198b2e`, and checked
-  ancestry against `HEAD` and release tags. Examined path-limited file,
-  function, and author histories and both maintainer entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The `-m` fetch
-  returned HTTP 503. A direct download of the canonical Lore mbox
-  succeeded, allowing inspection of all nine messages. Cross-checked the
-  public mirror and CI record. Stable-list searches were inconclusive.
-  An optional vendor-history page also could not be fetched.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source reads to enumerate the seven call sites, trace PCI removal
-  through DVM stop and TX destruction, compare generation-specific free
-  routines, and verify queue constants.
-- **Phase 6.** Checked the local file and scoped history for an
-  equivalent fix. Tested both diff context sizes, applied the normal
-  diff in a temporary copy, and verified the before/after blob IDs
-  against the posting. The checkout’s driver source was unchanged.
-- **Phase 7.** Inspected the driver’s Kconfig, Makefile, maintainer
-  entry, and latest 20 path-limited subsystem commits.
-- **Phase 8.** Traced driver-core unbind permissions and PCI callback
-  dispatch. Built the patched `iwl-trans.o` separately against the
-  checkout and confirmed it contains `iwl_trans_op_mode_leave`. An
-  isolated test of the patched function preserved IDs 0, 4, and 9 across
-  both dispatch branches and verified op-mode detachment, work
-  cancellation, and the no-firmware state. No hardware test was run.
-- **Phase 9.** Compared the verified defect, test scope, diff size,
-  upstream history, and local applicability with
-  `Documentation/process/stable-kernel-rules.rst`. The recommendation
-  does not depend on an assumed crash or an unverified nomination.
+- **Phase 1:** Read the candidate with `git log` and `git show` and
+  compared its subject, body, and trailers with the submitted email.
+- **Phase 2:** Checked both full hunks and `--numstat`, the `struct
+  vif_device` layout, `READ_ONCE()` implementation, and kernel
+  documentation on compiler-introduced loads and tearing.
+- **Phase 3:** Ran line-limited `git blame` on both formatters and
+  iterator starts. Inspected the historical forwarding code, RCU
+  conversion, writer-annotation commits, and related cache-counter fix.
+  Used `git merge-base --is-ancestor` for ancestry and release
+  boundaries. File, author, and subject history searches were path-
+  limited.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Parsed the two-
+  message mailbox and checked the archived submission. An initial
+  recipient lookup returned 503 and succeeded on retry. Direct web and
+  stable-list queries were incomplete due to archive errors.
+- **Phase 5:** Used source searches and function-body inspection to
+  trace proc registration, open/read dispatch, VIF iteration, input and
+  output accounting, cache replay, and sibling exports. Semcode was
+  unavailable.
+- **Phase 6:** Verified the tag, Makefile version, source contents, and
+  clean patch application. Built baseline and patched `ipmr.o` and
+  `ip6mr.o` for x86-64 with both routing options, procfs, and strict
+  KCSAN. An initial temporary build setup exhausted available `/tmp`
+  inodes. I removed it, used a smaller isolated setup, and completed
+  both builds.
+- **Phase 7:** Checked `MAINTAINERS`, both routing Kconfig and Makefile
+  entries, and the last 20 path-limited subsystem changes.
+- **Phase 8:** Traced proc permissions and inspected both compiled
+  callbacks with `objdump`. In **each** callback, `__tsan_read8` calls
+  fell from 6 to 2 and `__tsan_volatile_read8` calls rose from 1 to 5.
+  This verifies exactly four newly marked reads per protocol. I did not
+  run a live KCSAN workload or observe a torn counter.
+- **Phase 9:** Compared those results with the checkout’s stable rules.
+  The verdict rests on the local code, application check, and compiled
+  behavior. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/iwl-trans.c | 1 -
- 1 file changed, 1 deletion(-)
+ net/ipv4/ipmr.c  | 5 +++--
+ net/ipv6/ip6mr.c | 5 +++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-index 73aae11250421..486752d4da75c 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-@@ -421,7 +421,6 @@ void iwl_trans_op_mode_leave(struct iwl_trans *trans)
- 	cancel_delayed_work_sync(&trans->restart.wk);
- 
- 	trans->op_mode = NULL;
--	memset(&trans->conf, 0, sizeof(trans->conf));
- 
- 	trans->state = IWL_TRANS_NO_FW;
- }
+diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
+index 365cf1cf39f38..f7b4e03b1b5bc 100644
+--- a/net/ipv4/ipmr.c
++++ b/net/ipv4/ipmr.c
+@@ -3203,8 +3203,9 @@ static int ipmr_vif_seq_show(struct seq_file *seq, void *v)
+ 		seq_printf(seq,
+ 			   "%2td %-10s %8ld %7ld  %8ld %7ld %05X %08X %08X\n",
+ 			   vif - mrt->vif_table,
+-			   name, vif->bytes_in, vif->pkt_in,
+-			   vif->bytes_out, vif->pkt_out,
++			   name,
++			   READ_ONCE(vif->bytes_in), READ_ONCE(vif->pkt_in),
++			   READ_ONCE(vif->bytes_out), READ_ONCE(vif->pkt_out),
+ 			   vif->flags, vif->local, vif->remote);
+ 	}
+ 	return 0;
+diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
+index da21022d1bb71..b7ae220d6b21d 100644
+--- a/net/ipv6/ip6mr.c
++++ b/net/ipv6/ip6mr.c
+@@ -485,8 +485,9 @@ static int ip6mr_vif_seq_show(struct seq_file *seq, void *v)
+ 		seq_printf(seq,
+ 			   "%2td %-10s %8ld %7ld  %8ld %7ld %05X\n",
+ 			   vif - mrt->vif_table,
+-			   name, vif->bytes_in, vif->pkt_in,
+-			   vif->bytes_out, vif->pkt_out,
++			   name,
++			   READ_ONCE(vif->bytes_in), READ_ONCE(vif->pkt_in),
++			   READ_ONCE(vif->bytes_out), READ_ONCE(vif->pkt_out),
+ 			   vif->flags);
+ 	}
+ 	return 0;
 -- 
 2.53.0
 
