@@ -1,64 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879647;
-	b=gb9fM/vx775SrKLwQU0/sm+X5a7NOC8QVvQbyExZMvQdB0dOt/xdi2qNDQoYihSmiTiv
-	 fzm9qvHwG33iy48+FcKcsilmezlHRCDnyvgSi+1YWOL/llR0BmD20eTTcPNNfCgg1IUCZ
-	 B09a+ZZXNKULwY6/lfqogt6eShPiD/CTbZhsKPi1DNkXj2CMjenA92IWO2wSCynwQ7Zz/
-	 S89Ui6K1A1O1/jsmWONlwIlScRjehdF0X8CdSL9xtjcPV3irNIXlsjkaLv2XBmGMbv1sz
-	 MYXl0fA/4fpunGE3jyBB4i69khzxeuJSvai+wr7fOJRAdoBELjqWCvqWfp+CG0syiPg==
+	t=1797879735;
+	b=LI+0OvIcvTwMgf/wlpsGDr6Pd7d9uSOP1V8B2i8UGGFYxl131PbwPEWB7kASievl8vNY
+	 OdjQXxzQtYTy0sL6kcu9OqNPL8bdoAGaJ46z/4xZAqNgevjf3oVwq1PA2YhrkRZpOBye6
+	 ck61p6ZY4l7sZjrHjA5UElkiPkESWKzSqakz8m73tcmluuvOts36MJ/XfDji/gvLxXRmZ
+	 Ksl1Z64KX4Kd0mfbQxP6C30cV+Cb2Hd6CdhaGUyx1Md7xbIqyLYvhEKZ0Bs85nAQwBtNF
+	 +bjrHpJdKw1NayO6xCYVDHUQJDC04PO+Jd66DInBzbDc9vePnRHQcGFv045neOoZUlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879647;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WfYRY/BO2rC9mfjhoGJjju+KWRPadHNEzjbaZSJMHRo=;
-	b=ky7H2dJQfqnNAWY/Ryi19MXT/GkyLwEq2wQe6nLszx7os5BAZ9YoWcKNNzF2jmAnsbyz
-	 ewvk4u3pC6ERBjVlxQ2kkvJG2ovcnXpZTnZxKHOX5eBk5DwJAJE9Vq5ke+gejogxO0bv7
-	 NN0YwsvqrAH9EDnbnh0uMGazqK/8cg6+Yz7LqnvlYdyech97dEN491nWLgpkg0lH+D/Ii
-	 EGuUoAqUC51jCCecQ6TNXKus0PmpX/1p26P14m1gyhB3EM+LD+CgJwNn1VS9rheVbKOYI
-	 61D8WMUGIExVtFTYgubWNJ/iPHxbHIXER0rYzsX61jH327IVuVspy3uDMk7Rkh8bmpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
+	b=GCrD8saC6qtnWgt7GP4gfsVDJB6grhkUoMfRo5JVzd3WwwuJKssbDdxZ46AIAte3ekJG
+	 dcVx3tCxfDlbBQFZNR94yY1EkYFA6UwUZv1tnPFE7k3rovsKAun9kSMF2DeQQ8gI/IEtC
+	 az5J9PJTCT2ifIX2T8yeV6VOjUvfStYLiBUqMpykPbHgKz2Y59PtM7qC64/bU4Hn1ZyDM
+	 PeBdyRX94wr3vJU3avyORnaoPoLcKaSySAHCIvApnAF9OlP8D6W+FqnAF818kx1cGySJv
+	 pceZSOjfRNOPtJ73PcOXgJAzZhF4ioOyT/WzYdVXKB3P9ELDEMojv7NHVLGUoVsA5fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFhPMIgI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K1ahiEk6;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D173C607350E;
-	Mon, 21 Dec 2026 19:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC0B606BA5B
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 19:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC0B606BA5B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFhPMIgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6A71F000DD;
-	Mon, 21 Dec 2026 19:00:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879647;
-	bh=WfYRY/BO2rC9mfjhoGJjju+KWRPadHNEzjbaZSJMHRo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cFhPMIgIvfiuuDW3/atZFzXl2V0OBJeTTIx2iDr2zYblhnnoCSY6WSIpsnfgqGZBn
-	 tikaYiEXbF4tmBrkNCF2bq2AMqmxJ7CiytgBmRnrZV/6aqu2m+jRzkYAqO7IqKkOJ1
-	 5StSiExLfHgAcDOQvVQVnWNUf+CbtXgD7O/0i8IHapxJ2bzUcb79H0kJqOj1Ujt4jo
-	 Ai/ZCLN+hWOpSUocBeUN0LlLQKw7AqeTypxkfAKydGh6MSAIJZoYlu5VGbZR+ks0M6
-	 wSW/Z00+EkvDhBaEtEChNfOADwavp38yXvVsTE86xe+b+6kImh3XUAujQLyjFvy8Ff
-	 SeKgJBLXETDcA==
-Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: netdev-bot+sashiko@kernel.org
-To: michal.gorlas@9elements.com
-Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
- ratbert@faraday-tech.com, marcello.bauer@9elements.com, linux@armlinux.org.uk,
- tan.siewert@9elements.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- georg.hackel@9elements.com
-Date: Mon, 21 Dec 2026 19:00:46 +0000
-Message-ID: <179787964602.3147.1865819792049186051@kernel.org>
-In-Reply-To: <20261217-umac-v4-4-5b09ed224277@9elements.com>
-References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K1ahiEk6
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bbada0ffb8so157803a91.2
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 11:02:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797879734; x=1798484534; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
+        b=K1ahiEk6rgoVorxDtrx5URu0e9gaMLlDHqcY3hMgOpoidjCgr1tQkn5iZVkKG3WMzJ
+         p+pGX86Q3DGCTBcU/jyQIMcMN/FDX1gxwot128CR59lZSrOhsBDdnPqWQb+OETT9sR8I
+         4PiTxh5xzW1wi65a/oRPWSgqSyh1whmirhH+L2XZ92fbjmmLnSbvIVeCFhWxwweN5NR0
+         Lxr2zJuXPo8u2kbxiGIeuhxl5OoDM8Xmj0usrVZvpyVgKYA+fM+xI+3WGTDiht+WSJLX
+         a6OC73nI5IRnbhqNEn5gK1dyxVJKq0EGpm5fjb6jT0DC92hp0bznVxam4RZKQSA6Jnr2
+         9EoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797879734; x=1798484534;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
+        b=MNSgc7yMBvtnxnjRABEzp5bss8e2WtJSDL7XkqoqMRVAvOOJDx2MsPRJY0a9rqnSBz
+         UQxm6Tn+SjU5V3g80X0ak4azqpzbwtZ3LljP866oanopx7MaEkjHoQK7uKplE6Mtmqlg
+         2HQamwLWVqsmPdzRW6oVT3don6jws6kQcw9nnaPSV2SBXevJodI3fYZopt0r7TMLvfIO
+         9HJ9pazg32qlV88YMxpSvMJGj/geUwDhSJmvk8SfN3g+S8WcjJgTF/3sh+DaV8Ck+LKh
+         oCIW0zap8nWj6Go9VqMs6U8XBo2pNXHU8payadvem0MbzfhBfpGggSzOSZFhBsjFIlqt
+         r5Zw==
+X-Forwarded-Encrypted: i=1; AL+hErG0WNlv2YoBIbdoKnf9v4nV1CMRyH+ednS+vgaFjIEroRaFMC3AelEIOhFZ7iZgU5lzbD0zAXk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG48q5aJXiH9B8rwKLi+zyPRjPi8xbtBLbGMdukNFYmVkeJjLWm
+	bpZceVGrIe3qUbcV5YZMuDOeq0ELpm9lUyFiEKO2rU4rO9JkvQTL74qqXVuNXWK0Rog=
+X-Gm-Gg: AZFdTZcB89FyeIk46YBwYaC+WdmWIpdNpRkJQk2W/SCaDEx89uzeNmaFfDmaqxweoti
+	IZYgsEXk8z15S8bfWLj3tLR963Z3UBybOpVnGCkloInu92rUn8rDlyfUDXWko+EFBNJ51ePeC3V
+	4P/D3umF5qmzk9qoSM/BgNGYt1yaLJNVHv+V1YQR0l+4wHqEyBf4jPOPpE0JAc4L/ng6IxGo7eV
+	e1j2D8K6RCMV4fSH55appPJOkiifPcbNThjW+xDa/HO+RW5Qi2PGASrYNxzCMOs1LMY2veRcrQT
+	rXTtN5pq0pggaTu+64j8CIRlc6wq96ooICW8qNANhfITT8cnQ/JpCaSLjmAXawMV1QjrkOtsrsA
+	m9gdqO8DW8o02NbB/7t84ippAD7RqXpPPrpJquEbDM/06Fn3iM5Azll6NaSEST5ZvZNqnHmpwUv
+	NnNck//hcXXIsD1zsmAtI/qIQvAWBpTrcNihp+UyCjzuo1rqKvwm/ryuR8/ouLze0REo6jFy1FV
+	y7eb5325OZgqYjuZMV/kTg8blqp81La07m+JJCFnBFaDzykkSxxTbg6+MdtJGgSNiC+4qEY6xJa
+	DCiv6j7Oc/6ItTa2UIUhua6w/0i7lS7FbtpSpMqkrrmTNAxodUZ4RdJRrhjDG9Fq
+X-Received: by 2002:a17:90a:d2c6:b0:3bb:a2f5:60e9 with SMTP id 98e67ed59e1d1-3bba2f56149mr1644304a91.13.1797879732377;
+        Mon, 21 Dec 2026 11:02:12 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:46::])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12c3e7sm1238826a12.4.2026.12.21.11.02.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:02:11 -0800 (PST)
+Date: Mon, 21 Dec 2026 11:02:10 -0800
+From: Joe Damato <joe@dama.to>
+To: weidongw@illinois.edu
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in
+ generic_ocp_read()
+Message-ID: <ayl3stOSLVqHdcxW@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, weidongw@illinois.edu,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org
+References: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,114 +108,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Mon, Dec 21, 2026 at 11:18:42AM -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+> 
+> generic_ocp_read() returns without writing the caller's buffer when
+> the device is inaccessible, the arguments are invalid or kmalloc()
+> fails, and get_registers() copies uninitialized memory after a short
+> transfer. Callers such as ocp_read_word() and
+> rtl8152_get_ethtool_stats() ignore the result, so stack or heap
+> contents reach user space, for example via ethtool -S.
+> 
+> Zero the buffer before reading and allocate the bounce buffer with
+> kzalloc(). Zero is what kernels with INIT_STACK_ALL_ZERO see today.
+> The 0xff used for failed transfers since commit f53a7ad18959 ("r8152:
+> Set memory to all 0xFFs on failed reg reads") would make busy-bit
+> polls time out on an inaccessible device.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: ac718b69301c ("net/usb: new driver for RTL8152")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> ---
+> Changes in v2:
+> - Zero the buffer in generic_ocp_read() and use kzalloc() for the
+>   bounce buffer in get_registers(), instead of initializing only the
+>   ethtool stats buffer, so every caller is covered (Sashiko review)
+> - v1: https://lore.kernel.org/all/20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu/
+> 
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+> 
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1): drivers/net/usb/r8152.o;
+>   no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/net/usb/r8152.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index d3bb7ee9c9bf..c2892b33b482 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -1372,7 +1372,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
+>  	int ret;
+>  	void *tmp;
+>  
+> -	tmp = kmalloc(size, GFP_KERNEL);
+> +	tmp = kzalloc(size, GFP_KERNEL);
+>  	if (!tmp)
+>  		return -ENOMEM;
+>  
+> @@ -1421,6 +1421,10 @@ static int generic_ocp_read(struct r8152 *tp, u16 index, u16 size,
+>  	u16 limit = 64;
+>  	int ret = 0;
+>  
+> +	/* Most callers ignore errors, so do not hand them stack contents */
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Yea I dunno about this patch.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I looked and all of the callers of generic_ocp_read pass in valid data (unless
+I missed something), so it seems like the failure case in the commit message
+is hypothetical; a future caller could pass in an invalid argument and cause
+corruption (?)
 
-- [Medium] In Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml,
-  the SGMII PCS used by the PHY-connected UMAC is described only as an…
+I dunno.
 
---
-
-dt-bindings: net: add HPE GXP UMAC Ethernet controller
-
-This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
-MDIO bus. Each internal SGMII PCS is described as an ethernet-pcs@N child
-of a UMAC's mdio subnode. An if/else on use-ncsi then decides whether
-phy-mode, phy-handle and pcs-handle are forbidden or required.
-
-> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-> new file mode 100644
-> index 0000000000000..29e0277af8c98
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-> @@ -0,0 +1,151 @@
-
-[ ... ]
-
-> +    patternProperties:
-> +      '^ethernet-pcs@[0-9a-f]+$':
-> +        type: object
-> +        description:
-> +          Internal SGMII PCS bridging a GXP UMAC to an external SGMII PHY,
-> +          accessed through a Clause 22 register set. The internal SGMII
-> +          PCS used by the PHY-connected UMAC sits on the NC-SI UMAC's MDIO
-> +          bus, which shares that UMAC's reset. The NC-SI UMAC's MDIO holds
-> +          two SGMII PCS.
-
-[ ... ]
-
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
-> +  - if:
-> +      required:
-> +        - use-ncsi
-> +    then:
-> +      properties:
-> +        phy-mode: false
-> +        phy-handle: false
-> +        pcs-handle: false
-> +    else:
-> +      required:
-> +        - phy-mode
-> +        - phy-handle
-> +        - pcs-handle
-
-[Severity: Medium]
-How would this binding describe a board that uses only the dedicated-PHY
-UMAC and has no NC-SI wiring?
-
-The PCS for the PHY-connected UMAC can only be described as an
-ethernet-pcs@N child of the other UMAC's mdio subnode. The MDIO bus has no
-node of its own.
-
-The if/else above also requires every enabled UMAC node to either set
-use-ncsi or provide phy-mode, phy-handle and pcs-handle.
-
-Suppose such a board sets status = "disabled" on ethernet@c0005000. Its
-mdio child and int_pcs0 are then never populated.
-
-The driver in this series (drivers/net/ethernet/hpe/gxp_umac.c) looks up
-pcs-handle during phylink setup like this:
-
-    umac->pcs_phy = of_mdio_find_device(pcs_np);
-    of_node_put(pcs_np);
-    if (!umac->pcs_phy)
-        return -EPROBE_DEFER;
-
-With the PCS node never populated, ethernet@c0004000 would defer its probe
-forever.
-
-The other option is to keep ethernet@c0005000 enabled and give it a false
-use-ncsi. The driver would then register an NC-SI device and call
-ncsi_start_dev() on an interface with nothing connected.
-
-Without use-ncsi, the node would need a made-up phy-handle and pcs-handle
-to pass the else branch.
-
-The commit message says:
-
-    The PCS sits on the NC-SI UMAC's MDIO bus, which shares that UMAC's
-    reset.
-
-It does not say that every board using the first UMAC then has to enable
-the second UMAC and declare it as NC-SI.
-
-DT bindings are ABI, so this layout would be hard to change after merge.
-Could the MDIO bus and PCS be described on their own? Another option is a
-schema that lets a UMAC node exist only to host its MDIO bus, without a
-netdev role.
-
-Neither of the later patches in the series (the driver patch and
-"MAINTAINERS: Add HPE GXP UMAC entry") changes the binding layout.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-umac-v4-0-5b09ed224277%409elements.com
+The patch is technically correct, but it seems like this more like making this
+code path more "robust" and I'm not sure it's really worth it tbh.
