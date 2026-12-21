@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845438;
-	b=0qrIBqcN9sefEEl9B68m1b6b4aaMN5n70FElV+sBVvj/49R3Ia8BbN2mXGbsJzBHFMOr
-	 9tQpvRQhr9lw10QfWyBgiPYCu+8tJBBws8m5KsNSGupg3MCnKAopYcSEskc0LduN78F/O
-	 HOxxY4qZ5hHdfaBwA7aoSdgNCtwSvnfLKtwvhmu67E5JWECwzBmaj6JZm2bQkzoxbeMDC
-	 Qd4+Iaet2AhjuuS5QdRNkmuqUB66lExNoEjgpfRjTd7Kyco/gxZHoDjAQH50ahXQ+Xwvb
-	 3QKGxeRmq8aowA//qGgfiUHazjM7hqXHtdAU7SdjJ0beWqXjQCOhnZvnD9uC0o2fwhw==
+	t=1797845579;
+	b=oFjb2mxgdJAxBqtUVR87S0f+xhOH+VXl48v6jE91CWx1UJZzLs/gujHU7hgTxGL1KuFs
+	 CKXvfmvOodPt9g473eHNAkn9gS5bI2Gr7DUenPZFIYvYUXQbNFU9Dnqyq7ML+XSxcYYL0
+	 mGjrqLkUKcAqK77tVE8NnVKncjGR01UW3RgaFEwUxHL1MlvazZKeSW0cdZyBVQHMUA1gp
+	 ODrz7pRU9mTGXAtvdafg8vxYpm/Ve9GMjApWmBZFxAd5BsYXgk330wRmeq7wTGbez4YwW
+	 WX0eGpTeY7P/PxvdkkT1rJcO/7AES8L99V/LgOZSUF5lZePMzFg0pLR8yFdP+7MpFsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845438;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=vnzoZZA75nzVEJbSUxK2RidCv6qkUkS2FMb2rNK6OXs=;
-	b=0FhkvgJSe5fHnPCcFlyxKVELKxBhtzLAqvpSaB4UHfKYwbcC7z9ypESOwV+J+JULq8ah
-	 Pswk2X/4wZ01fZtgd8p5bwLQzASA0kBH6XAiNFEXlLJkGZxydlIxd+0v6cJKuemq6LEtp
-	 r0HEFwrYP9eQd1HS2YGx7Alszmtuk1yt7Wqv3waZ5LkKeTmJKyGZap/GZ8BqLbub3qMee
-	 FpMHOqbGOctW1eT6KMTRdNqRdijRUj6IsXqOUyawjUR8nzjbQa3McaE0zmlMPKmPTIm3n
-	 Tg+1bSFyqyT0PCseKeNYssqN9Nq0A35s4I2b1umWfkepohk4xiaxAMJzKu1YiZAp1hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845579;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+	b=drm2IW6eEiEzQLH31qVgbDVqAh+9JwMr1AZ/4vt2UJvl1bUvL3L9XJONLdVUPdpeF5ZV
+	 K9pY9aDg9qG+jka9B7hQcVVo3zrsyz7Qpb+XXUaiQRO56dSqm2O1SSKcc5pfvvSxp/foM
+	 ghSsuWO4/vVJlAH8fEGL8pqVl+q0znu3QrlVLJGvqa0dc6CA89OU5Pf1FWwMBZ3b4+4fm
+	 Xh3YHiPFHECVXoP2vSO2QoHkBW9B975JRn7Gw7L0ezrzuj/u56bfkyYzWPjtXQg52bZUt
+	 Jz0PLTNACkHgBKLOHXnHUHn3ZLQmtcTvGRumeWbgN1YkxoM7CWmj6aArm1bCrsTW4Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E82B6606A335
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82B6606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMBGDsi08ShrQUINAA--.31547S2;
-	Mon, 21 Dec 2026 17:30:28 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wDn1Eqy8Shrch0WAA--.4832S2;
-	Mon, 21 Dec 2026 17:30:26 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: netdev@vger.kernel.org,
-	sashal@kernel.org,
-	richardcochran@gmail.com,
-	horatiu.vultur@microchip.com,
-	daniel.machon@microchip.com,
-	UNGLinuxDriver@microchip.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Quan Sun <m202672221@hust.edu.cn>,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH] net: lan966x: fix ptp_skbs double decrement on a stale TX skb
-Date: Mon, 21 Dec 2026 17:30:24 +0800
-Message-ID: <20261221093024.3047258-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FjgKxMYl;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pcaPmJYZ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AAE606A334
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1AAE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FjgKxMYl;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pcaPmJYZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797845576;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+	b=FjgKxMYlN5VIxS78iRJWlRTTMgD7WfD/0RTaftqqZHXjbVVywU188FD+wzOhWdED111Z6O
+	znjSkGnbillIJDm17Or3FOwQ9a61ITc6G09lnmP5j1gXskFyQkSMAe9DVd4higIo/opgTZ
+	70eyyzCpLrULSkMw7mm2cUwVYvEmv+4=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-613-Pu35ZP7hOSeSJBTVpk33iA-1; Mon, 21 Dec 2026 09:32:54 +0000
+X-MC-Unique: Pu35ZP7hOSeSJBTVpk33iA-1
+X-Mimecast-MFC-AGG-ID: Pu35ZP7hOSeSJBTVpk33iA_1797845573
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4efefd7bf4eso286811f8f.3
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 01:32:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797845573; x=1798450373; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+        b=pcaPmJYZJmTVczeCfXVcg1Vb4JyVJ0qXPNNsZJuSdqqDvC4FJAQ+gwdEe5rIC/SLNG
+         CdZnwMeV2OfIve9CiSbkji0cp0p/iSagmjl/T737CA+ndVfDvyj8bZ/Di59iLTZxQKz1
+         2WFfHN3OZ9bnbF8nbIdiPKobrsLOAw3I+YRSisYczPymyxgsAudU3Z8KVreZeYoWUjmJ
+         QvsPOTRi1+4aZKSa86WDrTQopnzFt1Pyv193cMQ4K6buHlnUftvBLtVYZGd0KDi7CODI
+         eZqbHL7eTR3FDDjM9OvY3gX0m9a3PyutBG6jkwrjhJ0Y0qOw5hKdGrAhc/8Er9tUN2Tf
+         b1WQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797845573; x=1798450373;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+        b=STcogxcfzwU3h7tWGKZIjps2waDiQSBXPLpl+1vPIGIsagVYef6a6zZphn42QfP+cW
+         n0Yx36r4/CYx8MqQ3ViMKw0UwCtl0r0IY3elFw9XZ7uZxc3MuLcVOXvlFTUfOfIDAcs6
+         aOBifpjZu2TwRNWma9WgFUaS0kO4PIgHS9+6XWcxPI3zjoe5X+yv4k2RaeE5B6SB2q7C
+         QpmkEoLPYidA6W0Uns4GX6GDF3u8u+qrKjdG8YHp7ZLo7BmoB/V5WIwiATYpD9q3kKUy
+         T6Mi+JZYRfKxb71C+ZLwS+yxhyyxtRMlrzq5/+6VpDa2eksKLkZ3agOAD+bv4hQ+P5fv
+         8kzg==
+X-Forwarded-Encrypted: i=1; AL+hErGOpFUCdN7ENwunRFbxiJbSFbm5BqfHTxTuy38rup1Z2JJQHpGJPtN5u8Uwakw2DhmHDs84kSc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZWi/QVrK6ucUafzEgLPFiEjgXkozgIi7rGNDKd8sFvCUaAriK
+	sHsPK4EJXjBktyUyxlJu6ddWXuAopFyu8dRX4lw0E/k9xmV/rL1gDOUmMjOIO/OD1MeRFwenicI
+	M2HkHklDIlkdD1kKf47lVJKMxxuYbai3Mgmu1Et92p1TDuLNM5IZdld6Byg==
+X-Gm-Gg: AZFdTZc0MxiO7/gV+Rhf3jC9SMPDLZ4tR/yuvtTrQTmkt5EIWMVPYZV2NfqAaDAB5Vj
+	uYFlWmfmarHG/LOteH+wLrbqLgdMNkS4LNlTYhI+/YqTP0ikH79Vmksf6m8TIHrJ+tW53zHiNDs
+	aV7WeY2KeeisZXyL/lrVm1lEE3t3Hpul9zOmesTw+epYeQQ3zx39y8mU6SXPa9K7T+iF6rF+rL8
+	YNzxMwpU2qmYpJv+zV4qhG2EtA+hWk3/aZ1hMVP9C8byaJHtc0ajiaUjDT3BbmBLPv1WMJxoPuC
+	IHgdiSg6kFvAdjhIDK4ozw49YdziNhpLxwas0Fr0GTC3Emdu2+PmKmDLTo9Tu996EvfqCkgqIhV
+	I+rmgq1x2hC67qdbltuX0QsiOFgqxBdMDyCJTTUyWSVdFfVIli3y1wW8TjXy/GEH4Ksxi9ziz8+
+	U9GbvAbugmFPJl3yNA+45HM69TdC0m4pckWFUQPcWZvPNHb5W5htovjYQ=
+X-Received: by 2002:a5d:5f81:0:b0:4ef:deb3:1045 with SMTP id ffacd0b85a97d-4efdeb3134cmr2848187f8f.16.1797845573180;
+        Mon, 21 Dec 2026 01:32:53 -0800 (PST)
+X-Received: by 2002:a5d:5f81:0:b0:4ef:deb3:1045 with SMTP id ffacd0b85a97d-4efdeb3134cmr2848133f8f.16.1797845572775;
+        Mon, 21 Dec 2026 01:32:52 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm2945373f8f.31.2026.12.21.01.32.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 01:32:52 -0800 (PST)
+Message-ID: <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
+Date: Mon, 21 Dec 2026 10:32:50 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,112 +112,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMBGDsi08ShrQUINAA--.31547S2
-Authentication-Results: app2; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAF17CFy7AF47tF47JFy7ZFb_yoWrJF48pF
-	4rX398t34vqw13Aan7Ka40vw4fGF48K3s5CFWxGrnxCr15GrWxur10k3ya9r1DJrsYqF13
-	Xw1Utr98CF1DXFDanT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHYb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxV
-	WxJVW8Jr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r1q6r43Mx
-	kIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I
-	3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07UGzuXUUUUU=
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal
+ to destination port
+To: Enno Richter <enno@nerdworks.de>, netdev@vger.kernel.org
+Cc: ipsec@lists.linux.dev, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S . Miller"
+ <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Simon Horman <horms@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima
+ <kuniyu@google.com>, Antony Antony <antony.antony@secunet.com>,
+ Mark Gray <mark.d.gray@redhat.com>, Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
+ Beniamino Galvani <b.galvani@gmail.com>,
+ "John W . Linville" <linville@tuxdriver.com>
+References: <20261220053559.16002-1-enno@nerdworks.de>
+ <20261220053559.16002-3-enno@nerdworks.de>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261220053559.16002-3-enno@nerdworks.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-lan966x_ptp_txtstamp_old_release() reclaims the slot of skbs that have
-been queued for more than LAN966X_PTP_TIMEOUT, and it runs under
-port->tx_skbs.lock only, before lan966x_ptp_txtstamp_request() takes
-lan966x->ptp_ts_id_lock.
+On 12/20/26 06:35, Enno Richter wrote:
+> Unlike VXLAN (which defaults to ip_local_port_range), Geneve defaults to
+> port_min=1, port_max=USHRT_MAX and therefore hashes 1 in 65,534 flows to
+> an outer UDP source port equal to its destination port (6081).
+> 
+> When Geneve is protected by transport-mode IPsec with bidirectional port
+> selectors (e.g. OVS ovs-monitor-ipsec + Libreswan with equal-priority
+> leftprotoport=udp/6081 and rightprotoport=udp/6081 connections), packets
+> with sport == dport == 6081 match both directional XFRM policies. Across
+> all four possible equal-priority policy orderings on a peer pair, at least
+> one direction drops every packet of that flow on the receiver with
+> XfrmInTmplMismatch and UDP_MIB_INERRORS.
+> 
+> Avoid emitting sport == tp_dst whenever the effective port range contains
+> more than one port by deterministically advancing to the next port in
+> range, preserving per-flow hashing and packet ordering.
+> IFLA_GENEVE_PORT_RANGE,
+> Fixes: e305ac6cf5a1 ("geneve: Add support to collect tunnel metadata.")
+> Fixes: 8ed66f0e8235 ("geneve: implement support for IPv6-based tunnels")
+> Signed-off-by: Enno Richter <enno@nerdworks.de>
+A couple of questions here:
 
-lan966x_ptp_txtstamp_release(), which the xmit error paths call, then
-decrements lan966x->ptp_skbs unconditionally before unlinking the skb.
+- On top of this patch, is patch 1/2 still required to address your use case?
+It looks like that the problematic sport/dport pair will never be picked with
+this patch.
 
-A single increment can therefore be balanced by two decrements: the
-transmitting thread queues a two-step skb, gets delayed past the timeout
-(preemption with no lock held, or the non-FDMA lan966x_port_inj_ready()
-poll), a concurrent xmit on the same port purges the now stale skb and
-subtracts its slot, and when the stalled xmit finally fails it subtracts
-the same slot again through lan966x_ptp_txtstamp_release().
+- Do I read correctly, or setting a tighter geneve configuration would avoid
+the issue, too? That could be done by supporting  IFLA_GENEVE_PORT_RANGE with
+iproute2, or switching to ynl to configure the geneve tunnel.
 
-ptp_skbs is a u16 guarded by an equality-only test against
-LAN966X_MAX_PTP_ID, so the underflow makes the counter wrap and the
-512-slot admission check fails open instead of fail-closed.
-
-Take the purge under ptp_ts_id_lock so that the reclaim and the error
-path release are serialized, and make lan966x_ptp_txtstamp_release()
-drop the slot only when the skb is still on the queue.  Checking
-skb->next under tx_skbs.lock also avoids the
-__skb_unlink() on an already unlinked skb, which would dereference NULL.
-
-Fixes: 33575065401d ("net: lan966x: release the in-flight slot of a stale TX skb")
-Reported-by: Lei Guo <M202572300@hust.edu.cn>
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
- .../ethernet/microchip/lan966x/lan966x_ptp.c  | 30 +++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-index 9be2cfe6f..1fd39cf55 100644
---- a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-+++ b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-@@ -413,9 +413,16 @@ int lan966x_ptp_txtstamp_request(struct lan966x_port *port,
- 	if (rew_op != IFH_REW_OP_TWO_STEP_PTP)
- 		return 0;
- 
--	purged = lan966x_ptp_txtstamp_old_release(port);
--
- 	spin_lock_irqsave(&lan966x->ptp_ts_id_lock, flags);
-+
-+	/*
-+	 * Reclaim the slots of stale skbs under ptp_ts_id_lock, so that this
-+	 * accounting and lan966x_ptp_txtstamp_release() are serialized against
-+	 * each other.  Otherwise a skb that is purged here while its xmit is
-+	 * still in flight gets its slot subtracted a second time when that xmit
-+	 * fails and calls lan966x_ptp_txtstamp_release().
-+	 */
-+	purged = lan966x_ptp_txtstamp_old_release(port);
- 	lan966x->ptp_skbs -= purged;
- 	if (lan966x->ptp_skbs == LAN966X_MAX_PTP_ID) {
- 		spin_unlock_irqrestore(&lan966x->ptp_ts_id_lock, flags);
-@@ -445,9 +452,22 @@ void lan966x_ptp_txtstamp_release(struct lan966x_port *port,
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&lan966x->ptp_ts_id_lock, flags);
--	port->ts_id--;
--	lan966x->ptp_skbs--;
--	skb_unlink(skb, &port->tx_skbs);
-+
-+	/*
-+	 * The skb may already have been reclaimed by
-+	 * lan966x_ptp_txtstamp_old_release() from a concurrent xmit on the same
-+	 * port, in which case its slot has been accounted for.  Only release it
-+	 * if it is still queued; __skb_unlink() on an already unlinked skb
-+	 * dereferences NULL pointers.
-+	 */
-+	spin_lock(&port->tx_skbs.lock);
-+	if (skb->next) {
-+		__skb_unlink(skb, &port->tx_skbs);
-+		port->ts_id--;
-+		lan966x->ptp_skbs--;
-+	}
-+	spin_unlock(&port->tx_skbs.lock);
-+
- 	spin_unlock_irqrestore(&lan966x->ptp_ts_id_lock, flags);
- }
- 
-
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
--- 
-2.43.0
-
+/P
