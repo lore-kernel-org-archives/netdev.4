@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873716;
-	b=vdERAAxF39BUykdex7lAOJ73OTxEjT3dYUd3hYR9741NENt8EREdKRcmx16s1Fu/IM5N
-	 O+W7uba0kOGkaqnn9mmQFOU9cNCKW/hTca43L65BxnDwPc0wcFeI+/RbYFCjS8Xli3mRV
-	 cawh3YUa1a0I5U/8aJKiqFWhJL6DjfO9FZDF8wUmLpTH66IDL3JTKuC3dKtuiCPav6Mt8
-	 hqo9HV04k4ucPFf5IkKNH3AOXQFa4gmdinggubascNN3RR2oEDDSxT2X0vuT4bFNbJxaF
-	 iaY0wdzoSClhxMcvtTzuf2Q2W7R3wrj//6Svz3R8LFweQIwC1E/Ymltebaa6WBhBVWg==
+	t=1797873723;
+	b=rRt7MG7aUNg6g9cXj0UhttSzE54yO93qIo0Hr64d3eX2UpVqeNSAoiWSOS8ysZxPeF8O
+	 XqzXC1b0VV0rxy+S/yE7x9FMF6TWlaBwYIG3Q7PwUECkZA9ldxbQkeY643Hykn7zbiOEY
+	 J4iJsFLnOO/hjWKmY24xDPYLtRBLyiieWPJjRusjIzPWqNkichGIqyNGDBBPpZMccmwDU
+	 naqUNRPbB0F4eTs9rzfeP3dEHM8j3CWVCaoo/qcEaU0ExG/u7W8KQFIPNBkUXHV2a6Yjx
+	 3HiCnAKY4fd8LS4vhi2jWxqhhl364c7BUbWr62rJfUcBpTtODEuB/ly7yHEJj2/7syQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
-	b=wakiG6XR5ZUcm8RkgVfXEE6dUAZTgrT3x0YENz9dLat3TfVdAzWGTUkqBO3tijk0wv83
-	 x9Ic+/6XpNTDChMGf3QlTcbXer+3rKWctLQ1YJUGxjahGZUGe50k3Y7aZbzla6cNvskkM
-	 KIxh/cOgfJVzMITLrjOneHJsYRUrD7ef8bbrKhWtQWifTkm9GbjlerDZlsBTGaCan3bjn
-	 5xWpCrOxVv+xjdcHT+ikQdWmZevz5QQeQSqSvWzQS06uNVRWQKJ9xwvhtuzJzZ/ve+oap
-	 jFTgReslBRf+JTjanJ7Qt4Tn6uhgVdYQoUhMwHs/VNtDBKQ4HCzDdmQxJ8n9oghUVTg==
+	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
+	b=ysDGZS/+XWRn0POx4+UfH3dt/cWtkNcTSmpC+WNqpaBUfzPWeDE58mkBN5G9QZMLpyK2
+	 N+KQ59m/m2yMIt6E7QfWXoEbS5QINvlM33udj3nViQRhefeW6kSloPN8k2FHkWKpD1GKC
+	 SLCfCLpsMPAsn0HKffdoG2l2ejoUz6f5yC6CbBSZJXZViDwwLUUxPR4a1vMWouRfGmImr
+	 HRNrCT+iYxm6JlhA7XZREcnswMNAOgNGGUrJ7h2H27NLZCTEV/gFPxixy0L5fOTxj0/5G
+	 RPU7DgpREnha4zELTsucegkVnJzQdKFsB2vstLizZCGPD7USux4gd4sJc30zzcB6RTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725D460AB5E7;
-	Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B69606A60F;
+	Mon, 21 Dec 2026 17:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087641F000D9;
-	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3DF1F000DA;
+	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873716;
-	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
+	s=k20260515; t=1797873723;
+	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R09Q4eQNKbN5LhrrZx6UQ+Jt/GlzRHnmDSbfk7vsUrIIwKubhgrszXdy5ONBPupjw
-	 r/CW/gwcJ/Ml6Jkrc9Ae+p+L+N0wQgVmonrUHej9hBEjfdvW79gwUagf87wjXuJeE8
-	 XWehTKYn62qpQ+e+hS6ibTJt0vOTnAuVi7qx/vdrtPX/rTXjzBu0PaqrkYLxb3BK2w
-	 WYzDIbtrT/LVrg612cyfog7lIpV3D1gpjE4vTmR3xXUg5H7XIcZvXjua44ISg9mAeK
-	 fmGB1P+fOeOQoevdZr8pSc/eLFO/I0EaKLcV6RZxKBvRomJhc9wJB5uktZGgutYGiJ
-	 7mrRQeUtTbQug==
+	b=M4G8JGkwXzDdTpSpFLywnDav6P13L9HlP6Fjlz9N2pemwf+UsPL+74wOEubDE0+A9
+	 TNUm6vYDzXqsItPiRy88Vkw+E+oc3GrovLou1UbMchCe3snNktphCl734oy6DU2O9/
+	 dGE34fjkC9vBEaf5iJbOBhR6u96WU3TDAhnZMTshF88djgxkey9Khfm0asgkNIVbel
+	 6yqj7t0DmjI7gz+BtvJD3OOTVQY0LCn0uuVQMmrKIgkd0HEj4LlnWekKMC+/GVyRdH
+	 mnZIjU/G3ZAdZZ+QpMQ/0ZJaP3YwGvZzWD0/gVTKPOMyf3vZbIoAWSnuRAbpaEYtd6
+	 YeTDJr82CQr3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: mv88e6xxx: check the port when deleting a policy rule
-Date: Mon, 21 Dec 2026 11:53:17 -0500
-Message-ID: <20261221171316.1184659-282-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: validate TLV length before reading fields
+Date: Mon, 21 Dec 2026 11:53:21 -0500
+Message-ID: <20261221171316.1184659-286-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,280 +76,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-[ Upstream commit 242ebf4c51148d5202b9c57841082c44c4284082 ]
+[ Upstream commit ef292778d590e9db4a4620175221786f84d6c34c ]
 
-ETHTOOL_SRXCLSRLDEL removes the policy the location names out of the
-switch-wide IDR without checking which port owns it, then hands it to
-mv88e6xxx_policy_apply() along with the port the request arrived on.
-Deleting another port's rule therefore purges an ATU entry on and clears
-the policy register of the requesting port, while the owning port keeps
-its hardware policy - and, with the software object freed, no longer has
-a location that can be used to remove it.
+The INI/Yoyo debug TLVs are parsed from an untrusted firmware-debug
+file. The dispatcher only guarantees that the
+TLV length covers the 8-byte common header, yet several per-type
+handlers dereferenced fields located beyond that header before
+checking the TLV length.
 
-Initially I thought that we're just able to delete a rule from one port
-using another port as a handle. But if the reading of the code outlined
-above is correct, this is just broken, not a "feature" someone could
-depend on.
+Add the missing minimum-length check in iwl_dbg_tlv_config_set() so
+the short TLV is rejected before it is stored, and move the field
+reads in the other handlers to after their existing length checks so
+no field is dereferenced before the buffer is known to be large
+enough.
 
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-4-8
+Link: https://patch.msgid.link/20260921233730.6127e849e40a.If963f766dbe29cbb8c226e163ab678be97240730@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `242ebf4c5114` to the checked-out **Linux
-v7.3.6** tree. A delete request on the wrong switch port can discard the
-owning port’s only software handle for a hardware drop rule. Matching
-traffic can then continue to be dropped even though ethtool no longer
-lists the rule. The patch applies cleanly, the patched driver object
-builds, and all three ownership cases passed an isolated test.
+# wifi: iwlwifi: validate TLV length before reading fields (upstream
+ef292778d590e): backport review for v7.3.6
+
+The local tree is **v7.3.6**. The upstream commit is ef292778d590e,
+first in v7.4-rc1. `iwl-dbg-tlv.c` here is the same blob (11763dec77eca)
+as the patch's parent, and `git apply --check` succeeds. Recommendation:
+backport. The `iwl_dbg_tlv_config_set()` part fixes a real heap out-of-
+bounds read and a near-unbounded register-write loop that a malformed
+debug TLV can trigger.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Subsystem is `wifi: iwlwifi:` (the debug TLV parser).
+  The verb is "validate", so it adds a missing safety check.
+- **1.2 Tags.**
+  - Author SoB: Shahar Tzarfati (Intel).
+  - Committer SoB: Miri Korenblit (iwlwifi maintainer).
+  - `Assisted-by: GitHub-Copilot:claude-opus-4-8`.
+  - `Link:` to patch.msgid.link.
+  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
+    stable tags.
+- **1.3 Body.** Debug TLVs come from an untrusted file. The dispatcher
+  only guarantees the 8-byte common header, but per-type handlers read
+  fields past it before checking the length. The patch adds the missing
+  length check in `iwl_dbg_tlv_config_set()` and moves field reads after
+  the existing checks in the other handlers.
+- **1.4 Hidden fix?** It is an explicit input-validation fix. The
+  changelog plays down the config-set consequence, which turns out to be
+  the serious part (see 2.3).
+
+## Phase 2: Diff analysis
+
+**2.1 Scope.** One file, +24/−10, four functions:
+`iwl_dbg_tlv_alloc_hcmd`, `iwl_dbg_tlv_alloc_region`,
+`iwl_dbg_tlv_alloc_trigger` and `iwl_dbg_tlv_config_set`. It is a
+surgical single-file change.
+
+**2.2 Hunks.**
+- **hcmd, region, trigger:** the field reads (`time_point`, `id`,
+  `type`, `reset_fw`) move from before the existing `tlv->length` check
+  to after it. Logic is otherwise identical, including the region id
+  masking by `hdr.version`, which is inside the 8-byte header.
+- **config_set:** there was no length check at all. It now rejects TLVs
+  with `length < sizeof(struct iwl_fw_ini_conf_set_tlv)` (20 bytes:
+  header 8 + time_point + set_type + addr_offset).
+
+**2.3 Bug mechanism.**
+- **hcmd, region, trigger:** a read of a few bytes past the TLV payload,
+  whose value is thrown away because the length check then rejects the
+  TLV. This only matters if the TLV is the last one in the firmware
+  buffer, and then mostly as KASAN noise.
+- **config_set is a real bug.** A conf-set TLV of 8 to 19 bytes with a
+  valid time point and type is stored by `iwl_dbg_tlv_add()`, which
+  allocates exactly `len` payload bytes. Later,
+  `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:874) computes `len =
+  (le32_to_cpu(node->tlv.length) - sizeof(*config_list)) / 8` in u32.
+  - For a 16-byte TLV this underflows to about 0x1FFFFFFF iterations.
+  - Each iteration reads `addr_val[count]` beyond the heap node and
+    writes the values through `iwl_trans_write_prph()`,
+    `iwl_trans_write_mem32()` or `iwl_write32()`.
+  - In the PERIPHERY_MAC case the loop runs with NIC access held.
+  - It also reads `addr_offset` out of bounds.
+  - The result is a heap OOB read that runs off the slab, giving an oops
+    or lockup, plus garbage writes to device registers.
+
+**2.4 Quality.** The fix is obviously correct. Well-formed TLVs are
+never rejected:
+- `apply_config` already assumes `length >= 20`, so any shipped firmware
+  with a shorter conf-set TLV would already crash today.
+- Moving reads after the checks cannot change behaviour for valid input.
+
+Regression risk is negligible.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** `iwl_dbg_tlv_config_set()` and
+  `iwl_dbg_tlv_apply_config()` came from f21baf244112e6 (Mukesh
+  Sisodiya, 2021-10) and 1a5daead217c4b (2021-10). The
+  hcmd/region/trigger ordering dates back to a9248de42464e5 (2019-07).
+  All of it is present in this tree.
+- **3.2 Fixes tag.** None; the buggy code is from 2021, so it is in this
+  tree.
+- **3.3 File history.** Since v7.3 upstream touched this file with:
+  - ef292778d590e (this commit)
+  - 5450e8b28cb4b ("dbg: validate dram_alloc_id from debug TLV")
+  - 1f602dd4678ab ("Don't allocate a DRAM buffer with an invalid ID")
+  - 80f864fa6fa79 and 27a4816f37ce9 (refactors)
+
+  The siblings are independent hardening; 5450e8b28cb4b sits on top of
+this one but is not needed by it. Earlier hardening already in the tree:
+856ab29632c50 ("bound aligned TLV walk length") and 9318bc0c41b24
+("guard against division by zero…").
+- **3.4 Author.** Intel iwlwifi developer with several recent input-
+  validation fixes (e.g. 56fe437aef2dc, a31b0e535fd11, 9d7657aae8c15).
+  Applied by the subsystem maintainer.
+- **3.5 Dependencies.** None. The patch only uses existing struct fields
+  and applies to the identical blob.
+
+## Phase 4: Mailing list
+
+- **4.1 Submission.** `b4 dig` found it as `[PATCH iwlwifi-next 07/15]`
+  in the "wifi: iwlwifi: updates - 2026-09-21" batch. That batch is
+  unrelated patches, not a dependent series. Only v1 exists, and the
+  applied version matches it.
+- **4.2 Recipients.** To the maintainer (Miri), Cc linux-wireless.
+- **4.3 Bug report.** None; the problem was found by code inspection.
+- **4.4 Related patches.** Patches 06, 08, 10 and 11 in the same batch
+  are other independent validation fixes. Patch 07 stands alone.
+- **4.5 Discussion.** The saved thread had 16 messages (cover plus 15
+  patches) and no replies. A lei search for the subject turned up only
+  that thread, with no stable discussion.
+
+## Phase 5: Code semantics
+
+- **5.1 Functions.** The four handlers above, plus the consumer
+  `iwl_dbg_tlv_apply_config()`.
+- **5.2 Callers.** Handlers are reached through the `dbg_tlv_alloc[]`
+  table from `iwl_dbg_tlv_alloc()`, which has two callers:
+  - `iwl-drv.c:1399` parses TLVs from the main `.ucode` file when
+    `enable_ini` is set. `enable_ini` defaults to `ENABLE_INI`, i.e. on.
+  - `iwl_dbg_tlv_parse_bin()` parses the optional `iwl-debug-yoyo.bin`.
+- **5.3 Consumer.** `apply_config` runs from `_iwl_dbg_tlv_time_point()`
+  (iwl-dbg-tlv.c:1392–1415), which is fired automatically during
+  firmware bring-up time points.
+- **5.4 Reachability.** Triggered by a malformed firmware or debug file
+  in the firmware search path. That needs root, not an unprivileged
+  user. Once present, it fires on every device start.
+- **5.5 Similar patterns.**
+  `IWL_FW_INI_CONFIG_SET_TYPE_PERIPH_SCRATCH_HWM` reads `addr_val[0]`
+  even when the TLV is exactly 20 bytes. This patch leaves that alone;
+  it is a minor 4–8 byte over-read.
+
+## Phase 6: Local tree
+
+- **6.1** All the buggy code is present in v7.3.6.
+- **6.2** The patch applies cleanly (identical blob, `git apply --check`
+  OK).
+- **6.3** No equivalent fix is in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1** iwlwifi is IMPORTANT: it is the most common laptop Wi-Fi
+  driver.
+- **7.2** It is actively developed, with steady recent firmware-input
+  hardening.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** every iwlwifi user with family > 8000. Debug
+  TLVs in the main `.ucode` are parsed by default.
+- **8.2 Trigger:** a malformed or crafted firmware or debug file. It
+  needs root to install, and is unlikely with official linux-firmware.
+- **8.3 Failure:** heap OOB read leading to an oops, a long loop holding
+  NIC access, and arbitrary register writes. Severity is HIGH for
+  robustness; security impact is limited by the root precondition.
+- **8.4 Balance:** benefit is moderate (it closes a crash and memory-
+  corruption path from malformed firmware input). Risk is very low (24
+  lines, reordering plus one bounds check that valid TLVs always pass).
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- A concrete u32 underflow leading to an out-of-bounds heap walk and
+  device writes.
+- Tiny, obviously correct and self-contained.
+- Applies cleanly.
+- The code has existed since 2021.
+- Applied by the maintainer, and it matches the earlier dbg-tlv
+  hardening already in this tree.
+
+**Evidence against:**
+- Needs a root-supplied malformed file.
+- No user report.
+- No public review discussion.
+
+**Unresolved:**
+- Whether any shipped firmware contains a conf-set TLV shorter than 20
+  bytes. This is very unlikely, since current code would already
+  misbehave on one.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS (verified by reading) |
+| 2 | Real bug | PASS (underflow in `apply_config`) |
+| 3 | Important | PASS (OOB read/oops and arbitrary register writes on
+malformed input) |
+| 4 | Small | PASS (+24/−10, one file) |
+| 5 | No new features | PASS |
+| 6 | Applies | PASS |
+
+**Exception category:** none. This is a plain bug fix.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-- **1.1 Record:** `git show` identified the subsystem as `net: dsa:
-  mv88e6xxx` and the action as **check**. The stated intent is to verify
-  port ownership before deleting a policy rule.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`, `Link:
-  https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org`,
-  and `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There is no
-  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailer. [Original submission](https://patch.msgid.link/20260918185326
-  .3940857-3-kuba@kernel.org)
-- **1.3 Record:** The author describes a switch-wide rule lookup
-  followed by hardware cleanup on the *requesting* port. The owning port
-  loses the rule location while its hardware policy can persist. The
-  message gives no affected version, crash trace, or field report.
-- **1.4 Record:** This is an explicit correctness fix. The deletion path
-  changes which requests can remove a live configuration object.
-
-### Phase 2 — Diff and hardware behavior
-
-- **2.1 Record:** `git show --numstat -p` found one hunk in
-  `mv88e6xxx_set_rxnfc()`, **3 insertions and 2 deletions** in one file.
-  [Local delete handler](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2490)
-- **2.2 Record:** The old handler calls `idr_remove()` before examining
-  the rule. The patched handler first calls `idr_find()`. A missing or
-  foreign rule returns `-ENOENT` before mutation. An owned rule proceeds
-  through removal, hardware update, and free.
-- **2.3 Record:** This is a port-ownership error. Insertion records
-  `policy->port`, but deletion passes the requesting port to
-  `mv88e6xxx_policy_apply()`. The hardware consequence is conditional:
-  the ATU helper clears that port’s bit and purges the entry only if no
-  bits remain. The policy helper resets that port’s mapping only if no
-  other rule there needs it. That explains how the owner’s drop policy
-  can survive the loss of its software handle. [ATU
-  update](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2267) ·
-  [Policy application](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2304) · [Ownership
-  assignment](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2422)
-- **2.4 Record:** Lookup, ownership check, and removal all run under the
-  existing chip register mutex. The patch adds no lock ordering or
-  allocation. One pre-existing limitation remains relevant: an owned
-  deletion can still lose its software handle if the hardware update
-  fails. [Register mutex](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.h:877)
-
-### Phase 3 — Git history and prerequisites
-
-- **3.1 Record:** `git blame -L 2498,2518 HEAD` traced the delete
-  sequence to Vivien Didelot’s `da7dc8755304`, “net: dsa: mv88e6xxx: add
-  RXNFC support.” Ancestry checks placed it outside `v5.3`, inside
-  `v5.4-rc1`, and in local `HEAD`. Its first mainline release was v5.4.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Independently,
-  `git show da7dc8755304` confirmed that this commit introduced ethtool
-  configuration of per-port Layer 2 drop policies.
-- **3.3 Record:** Path-limited history identified `b1fffc273112e`, which
-  bounds the rule-list dump, and `e3624f5eeac4`, which checks ownership
-  during single-rule readback. Inspection of both diffs confirmed that
-  they change the getter. The candidate changes the setter.
-- **3.4 Record:** The author-filtered DSA log showed that Jakub Kicinski
-  also wrote both related changes. `MAINTAINERS` lists Jakub and Paolo
-  Abeni as general networking maintainers and Andrew Lunn as the Marvell
-  driver maintainer. [Networking maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:19014) · [Driver maintainer](/home/sasha/linux-
-  cve/MAINTAINERS:15748)
-- **3.5 Record:** The local tree already has the IDR, stored owner,
-  lookup helper, and mutex. The readback companion is outside local
-  `HEAD`. Applying and compiling the deletion patch alone confirmed its
-  independence.
-
-### Phase 4 — Mailing list and external review
-
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Separate `-a`,
-  `-w`, and `-m` runs recovered the revision, recipients, and six-
-  message thread after `b4` rejected combining those options. It found
-  one revision, **v1, patch 2/2**. The cover letter says the series was
-  build-tested only and characterizes the outcome as unlikely
-  misconfiguration. Automated review suggested a `Fixes` trailer for
-  stable tracking and raised the existing hardware-error issue. The
-  thread contains no human NAK or explicit human stable nomination.
-  [Cover letter](https://lore.kernel.org/netdev/20260918185326.3940857-
-  1-kuba@kernel.org/) · [Review of the deletion patch](https://lore.kern
-  el.org/netdev/179001694385.2160803.5943748264874534397@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that netdev, Andrew Lunn,
-  Vladimir Oltean, Florian Fainelli, Vivien Didelot, and networking
-  maintainers received the patch. The thread records Paolo applying the
-  series to `net-next`. It contains no independent hardware-test
-  endorsement. [Maintainer application notice](https://lore.kernel.org/n
-  etdev/179007720874.3575540.14084472427997041384.git-patchwork-
-  notify@kernel.org/)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  cover letter attributes discovery to Sashiko’s review of the earlier
-  dump fix. The archive search returned the submission thread without an
-  independent user report. Field incidence and the number of affected
-  users are unverified.
-- **4.4 Record:** The cover letter and both diffs identify patch 1 as
-  single-rule readback and patch 2 as deletion. Only patch 2 is required
-  to correct deletion. [Readback companion](https://lore.kernel.org/netd
-  ev/20260918185326.3940857-2-kuba@kernel.org/)
-- **4.5 Record:** Direct web fetches failed, and the stable archive
-  returned HTTP 403/404 through the attempted interfaces. A working
-  cross-list subject search returned only the netdev thread. A separate
-  stable-list discussion therefore remains **unverified** and carries no
-  weight in the verdict.
-
-### Phase 5 — Call paths and reachability
-
-- **5.1 Record:** The diff modifies only `mv88e6xxx_set_rxnfc()`. No
-  semcode tool was available, so I traced the definitions and operation
-  tables in the checkout.
-- **5.2 Record:** The Marvell switch operations register that setter.
-  `dsa_user_set_rxnfc()` obtains the DSA port from the selected
-  netdevice and passes `dp->index` to it. This is an ethtool
-  configuration path. [DSA caller](/home/sasha/linux-
-  cve/net/dsa/user.c:1765) · [Marvell operation
-  table](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:7278)
-- **5.3 Record:** On deletion, the setter updates the IDR, calls
-  `mv88e6xxx_policy_apply()`, and frees the object. The hardware callees
-  use the supplied port for the ATU update and for the selected policy-
-  register field. [Port register implementations](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/port.c:1673)
-- **5.4 Record:** The socket ethtool ioctl reaches
-  `ethtool_set_rxnfc()`, the DSA callback, and then the Marvell setter.
-  Deletion requires `CAP_NET_ADMIN` in the user namespace governing the
-  network namespace. [Capability check](/home/sasha/linux-
-  cve/net/ethtool/ioctl.c:3334) · [Delete dispatch](/home/sasha/linux-
-  cve/net/ethtool/ioctl.c:3466)
-- **5.5 Record:** Local count and list operations already filter on
-  `policy->port`. Local single-rule readback has the analogous omission
-  addressed by patch 1. These sibling operations establish that ethtool
-  presents the rules per port. [Local getter](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2435)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-  reports `7.3.6`, and `HEAD` is `1a0388846138`. Its delete handler
-  still contains the unconditional `idr_remove()`. [Local
-  source](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2504)
-- **6.2 Record:** `git apply --check --verbose` passed. I applied the
-  upstream diff to a temporary copy of the local file and built
-  `drivers/net/dsa/mv88e6xxx/chip.o` with DSA and the Marvell driver
-  enabled. `nm` confirmed that the object contains the setter. The
-  checkout’s own `.config` disables DSA, so the build used a separate
-  configuration. The checked-out driver file still matches `HEAD`.
-- **6.3 Record:** The path-limited local history and current source show
-  no equivalent delete guard. The related dump-bound fix is present and
-  leaves deletion untouched. A subsequent upstream source check also
-  found the candidate’s guard intact.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL, driver-specific.** The affected code
-  configures receive filtering on Marvell 88E6xxx DSA switches with a
-  `port_set_policy` operation. [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/Kconfig:2) · [Hardware support
-  check](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2316)
-- **7.2 Record:** The 20-entry driver-directory log shows active
-  maintenance, including statistics, PTP, PCS, and rule-dump fixes. Line
-  blame establishes that this particular delete sequence dates to 2019.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Exposure is limited to users configuring hardware-
-  offloaded source- or destination-MAC discard rules on supported
-  switches. The insertion code verifies those supported rule types.
-  [Rule insertion](/home/sasha/linux-
-  cve/drivers/net/dsa/mv88e6xxx/chip.c:2353)
-- **8.2 Record:** The trigger is a privileged delete whose location
-  belongs to another port on the same switch. No race is required. The
-  author considers it unlikely, and the available evidence provides no
-  frequency estimate.
-- **8.3 Record:** **MEDIUM severity.** The concrete failure is loss of
-  configuration control: a hardware rule can continue dropping matching
-  traffic after its software location disappears. The evidence
-  establishes neither a kernel crash nor unprivileged deletion.
-- **8.4 Record:** **Moderate benefit, low regression risk.** An isolated
-  compiled test exercised the patched setter with mocked IDR and
-  hardware operations. Missing and foreign locations both returned
-  `-ENOENT` with no removal, hardware call, or free. An owned location
-  performed one removal, one hardware call, and one free. Physical-
-  switch behavior was not tested.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The case for backporting is the verified loss of a
-  hardware rule’s management handle, the existing per-port ownership
-  convention, clean application, successful build, and passing ownership
-  tests. The limiting evidence is the privileged and reportedly uncommon
-  trigger, absence of a field report or hardware test, and separate pre-
-  existing hardware-error path.
-- **9.2 Record:** Against the requested checklist and the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Existing mutex covers the
-  guard. Patched object built and three isolated ownership cases passed.
-  |
-  | Fixes a real user-visible bug | PASS | A foreign delete removes the
-  owner’s software handle while its hardware rule can persist. |
-  | Important issue | PASS | Losing control of an active traffic-discard
-  rule is a material configuration failure. |
-  | Small and contained | PASS | One hunk, one function, three lines
-  added and two removed. |
-  | No new feature or API | PASS | Uses the existing owner field, IDR
-  API, and `-ENOENT` result. |
-  | Applies to the local tree | PASS | Clean application and compilation
-  on v7.3.6 without the companion patch. |
-
-- **9.3 Record:** No exception category is needed. This is an ordinary
-  driver correctness fix.
-- **9.4 Record:** The ownership check prevents a privileged
-  configuration mistake from orphaning an active drop rule, at a
-  verified low cost to the local tree.
+- [Phase 1] Ran `git show ef292778d590e` on origin/master: tags as
+  listed. `git describe --contains` gives next-20261014; `merge-base
+  --is-ancestor` puts it in v7.4-rc1.
+- [Phase 2] Read the local handlers (iwl-dbg-tlv.c:166–311): they are
+  identical to the pre-patch code. Struct layouts in `fw/api/dbg-tlv.h`
+  confirm `iwl_fw_ini_conf_set_tlv` = 8 + 12 = 20 bytes.
+- [Phase 2] Read `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:866–960):
+  confirmed the unsigned `len` underflow and the per-iteration writes
+  through prph, mem32 and CSR.
+- [Phase 2] Read `iwl_dbg_tlv_add()`: the node payload is exactly
+  `tlv->length` bytes.
+- [Phase 3] Ran `git blame`: f21baf244112e6 and 1a5daead217c4b (2021)
+  for config set, a9248de42464e5 (2019) for the other handlers.
+- [Phase 3] Ran `git log v7.3..origin/master` on the file: sibling fixes
+  listed, none needed as prerequisites.
+- [Phase 3] Author history via `git log --author`.
+- [Phase 4] `b4 dig -a`: single v1, patch 07/15 of an iwlwifi-next
+  batch. Saved mbox: 16 messages, no replies, no stable Cc. A lei search
+  for the subject returned only that thread.
+- [Phase 5] Callers via `git grep`: `iwl-drv.c:1399` (gated on
+  `enable_ini`, default `ENABLE_INI`) and `iwl_dbg_tlv_parse_bin()`. The
+  `apply_config` call sites are in `_iwl_dbg_tlv_time_point()`.
+- [Phase 5] The `iwl-drv.c` TLV walker bounds `tlv_len` against the
+  remaining data (lines 846–858).
+- [Phase 6] `git describe HEAD` = v7.3.6. The file blob equals
+  `ef292778d590e~1`'s blob, and `git apply --check` passed.
+- UNVERIFIED: that no shipped Intel firmware carries a conf-set TLV
+  shorter than 20 bytes. This is reasoned from the existing
+  `apply_config` assumption, not checked against linux-firmware blobs.
 
 **YES**
 
- drivers/net/dsa/mv88e6xxx/chip.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../net/wireless/intel/iwlwifi/iwl-dbg-tlv.c  | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index ee25a4695bc18..a067f9b34c051 100644
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -2503,8 +2503,9 @@ static int mv88e6xxx_set_rxnfc(struct dsa_switch *ds, int port,
- 		break;
- 	case ETHTOOL_SRXCLSRLDEL:
- 		err = -ENOENT;
--		policy = idr_remove(&chip->policies, fs->location);
--		if (policy) {
-+		policy = idr_find(&chip->policies, fs->location);
-+		if (policy && policy->port == port) {
-+			idr_remove(&chip->policies, fs->location);
- 			policy->action = MV88E6XXX_POLICY_ACTION_NORMAL;
- 			err = mv88e6xxx_policy_apply(chip, port, policy);
- 			devm_kfree(chip->dev, policy);
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+index 7f2e157ceec39..5576598cc6e7b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+@@ -167,11 +167,13 @@ static int iwl_dbg_tlv_alloc_hcmd(struct iwl_trans *trans,
+ 				  const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_hcmd_tlv *hcmd = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(hcmd->time_point);
++	u32 tp;
+ 
+ 	if (le32_to_cpu(tlv->length) <= sizeof(*hcmd))
+ 		return -EINVAL;
+ 
++	tp = le32_to_cpu(hcmd->time_point);
++
+ 	/* Host commands can not be sent in early time point since the FW
+ 	 * is not ready
+ 	 */
+@@ -194,9 +196,14 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ {
+ 	const struct iwl_fw_ini_region_tlv *reg = (const void *)tlv->data;
+ 	struct iwl_ucode_tlv **active_reg;
+-	u32 id = le32_to_cpu(reg->id);
+-	u8 type = reg->type;
+ 	u32 tlv_len = sizeof(*tlv) + le32_to_cpu(tlv->length);
++	u32 id;
++	u8 type;
++
++	if (le32_to_cpu(tlv->length) < sizeof(*reg))
++		return -EINVAL;
++
++	id = le32_to_cpu(reg->id);
+ 
+ 	/*
+ 	 * The higher part of the ID from version 2 is debug policy.
+@@ -205,9 +212,6 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 	if (le32_to_cpu(reg->hdr.version) >= 2)
+ 		id &= IWL_FW_INI_REGION_ID_MASK;
+ 
+-	if (le32_to_cpu(tlv->length) < sizeof(*reg))
+-		return -EINVAL;
+-
+ 	/* for safe use of a string from FW, limit it to IWL_FW_INI_MAX_NAME */
+ 	IWL_DEBUG_FW(trans, "WRT: parsing region: %.*s\n",
+ 		     IWL_FW_INI_MAX_NAME, reg->name);
+@@ -217,6 +221,8 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	type = reg->type;
++
+ 	if (type <= IWL_FW_INI_REGION_INVALID ||
+ 	    type >= IWL_FW_INI_REGION_NUM) {
+ 		IWL_ERR(trans, "WRT: Invalid region type %u\n", type);
+@@ -263,13 +269,14 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
+ 				     const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_trigger_tlv *trig = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(trig->time_point);
+-	u32 rf = le32_to_cpu(trig->reset_fw);
++	u32 tp, rf;
+ 	struct iwl_ucode_tlv *new_tlv;
+ 
+ 	if (le32_to_cpu(tlv->length) < sizeof(*trig))
+ 		return -EINVAL;
+ 
++	tp = le32_to_cpu(trig->time_point);
++
+ 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
+ 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
+ 		IWL_ERR(trans,
+@@ -278,6 +285,8 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	rf = le32_to_cpu(trig->reset_fw);
++
+ 	IWL_DEBUG_FW(trans,
+ 		     "WRT: time point %u for trigger TLV with reset_fw %u\n",
+ 		     tp, rf);
+@@ -300,8 +309,13 @@ static int iwl_dbg_tlv_config_set(struct iwl_trans *trans,
+ 				  const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_conf_set_tlv *conf_set = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(conf_set->time_point);
+-	u32 type = le32_to_cpu(conf_set->set_type);
++	u32 tp, type;
++
++	if (le32_to_cpu(tlv->length) < sizeof(*conf_set))
++		return -EINVAL;
++
++	tp = le32_to_cpu(conf_set->time_point);
++	type = le32_to_cpu(conf_set->set_type);
+ 
+ 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
+ 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
 -- 
 2.53.0
 
