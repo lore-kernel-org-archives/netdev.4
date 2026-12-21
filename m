@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875328;
-	b=4BesqIIukkvdmx26j6q93cez0FleOtn+CmRV6V4Gtmyfz5W5fzsLFnEev75DFD/4PNhs
-	 s6sffkckMnYQsdfvf5Ws71jHAhVvNYyPO0te8ce+DSb7/EKzJI8MsQZy2gSN/Rf8lD45w
-	 4uE2O9Q7+aXBsrxIxXvOmk/lpozZ+PLNmXaZVxry4n9r/ROeFKNKECoNIag33AdCA2Hqw
-	 gDti68mh2c29IX7RBrnUBJtgQgGsvpTocuHixJDL9Ppfkkoc9YImocIR5p9TePRUVepOA
-	 Ytq9DHzNz9U+hy558MW2x8Lyf332t0cSasWNtckwmdFG9ADbQpPXuHNf7anygPWMh7Q==
+	t=1797875324;
+	b=T+Iv2lOu7DXVgzfEhRlVoWrBzPXIJOGd4Rz2+QFeqkLbK9n6HBA0tw2eg6URNOsAG3B8
+	 j/AmcuJvQvBv1Etz5R7s8yXAU+rhlx7hAdl6Vxwj/96seHhoYqhxR93qnKPHiv7N9XJ33
+	 Y/cNUNrgUa7irIIpvIIBryo/5kTqYc8VpLDuBs3Jlq59FtDngn6pP+S5mJk43lFtXrhzn
+	 b/AHptBTn+WeIRcmyh8cJWBu4LWrXmaO7OcOmTOxlXXifxKRC/AYpunKLXBmHBZQ9tDsJ
+	 PVK8tiLbLVyXBxlP+exyU54slSBSKdVtxO/ikI689JRSp4Q/lVYKtLfvnAhzWByn41Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875324;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
-	b=ctVEf+1HlshjzVA4TxWSDdJk8lC3xQ0LBIkINu8/hURckjZG74O21NBWNfbWC5CtcNGX
-	 n6xXmHHmsTVROmvtlGo9r7fQUpry9k68f4EHqLPlvcgZ6vPE4tDKMEQbh/3CiurfhyrBR
-	 v5f/bkz2/fsHbjOJHeFfwORRjT1g9HPt7tmoKOoZxx/NTLUcvqC3TcCQrmSriaFFC7buI
-	 52EzTT5m2ChbvwlwsuaKLxZ5rnjaVXorTt9yjvZKTboSsGjuP6LoP4ttxYsaFABlOrMSd
-	 ip401uRAajpZ/8nO5NTP3JFDPQhKltagzg4Lstvg1Z9WNT/CWtEF6bYkhsfBkIWh8FA==
+	bh=tMQ+iEbe9jynq+MgagEh9DbZzvGc98J5qnOv5253otc=;
+	b=xIb/BHGs6+GmW+ghsJ9jOEoMqIJHp/ZQuEtcRg/JuahNNtx3OsazdcOyUx3vCUaZ/pjB
+	 Um2zfF2rUTGGFczaPKgjrijUCcYanCGQyBvh09nDb4b9Yr1utpFLsGndgRtlJ8lMWCrUN
+	 TdIyd/kUZLvUmG2yrZTISm8uWWrJFS2Oms5IqHP/zDV4+ONO7lxdk3mVItsrUdM2r7CVZ
+	 d5lneEp1r3XV3yIwury2CI07rhxWND0HjpD68NrzGdx2IkQXXDrYRm2vAYZ3P7lcTML2g
+	 cDWFBagjDaq7PzSpEi9MDwZYc64rqA8KGRDecq4HjJsWNxr/ypNeaJb6yDoCrnP56Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFmEHtFg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5472460D6C4E;
-	Mon, 21 Dec 2026 17:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9D7608D3ED;
+	Mon, 21 Dec 2026 17:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F31F000D9;
-	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFmEHtFg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D575D1F000D9;
+	Mon, 21 Dec 2026 17:48:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875328;
-	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
+	s=k20260515; t=1797875324;
+	bh=tMQ+iEbe9jynq+MgagEh9DbZzvGc98J5qnOv5253otc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGKHdXKVhhGBLnOFQCFzA/abx9OwRQ1KYhGU1nNvzgbQMwTNTqL5hGsmm78+1K7/t
-	 i+NXbQr3mco4gAZHxArvMEPAPttMo5glVJxIO+/XX0wijEOifypGgXEbZDzo2IBOxc
-	 +KRI1rNhAUOlXyIh+ByCEtqZ+u03CK3HUcCGnFDGd7phgBaTtH8bCISEOaN+RV9PzK
-	 FRpyq18NQRkm4CefybhJ3o+n7G2lVh/J8Y9jiHob/oLMWJoySpL5d2fbOZNsyLHmVP
-	 3twUrxbqPEweM99Veg96me/cEeij5YY8JzFQPx4FFKQ5F9zrfztcSSGVFDgHGkXIrn
-	 r1Re2P2IG2/mg==
+	b=AFmEHtFgERNcGUwBp2zM5gRjOJrIjuVgkXJuuUBiGl1wKLPN3tFhbRmPmhJQPoahv
+	 Ha1j6SPfTJ7FOERF4ZP+fpgZKPPg49KK/VRJ/r0kKSx8xtXsvx2tQKG1SNPlnkuKlr
+	 1lzV1KggrW6iMAnkhM6GOK9VK2C7uxPgAnsPny8ZzDMgmLtG6tg8LG2anBJ9hbRof4
+	 cICeDLKH7zJnB5i802ZIIBKTemsEW0b1npfWLOtrtcFJQLJSDZ6pirhpd502Oit6Cg
+	 0/4Y04+RrmtfqzLNVCEk0oA3s9N5EQJ9ckMlRPyBa0k6uXr+1RfYZuRqe5ptIKLlED
+	 02RFkpgxBiMcg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bui Viet Dung <dungvn2345@gmail.com>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +55,9 @@ Cc: Bui Viet Dung <dungvn2345@gmail.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: Pin module for hwflags debugfs file operations
-Date: Mon, 21 Dec 2026 12:07:54 -0500
-Message-ID: <20261221171316.1184659-1159-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] wifi: iwlwifi: mvm: validate mpdu len before relying on it
+Date: Mon, 21 Dec 2026 12:07:52 -0500
+Message-ID: <20261221171316.1184659-1157-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,348 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bui Viet Dung <dungvn2345@gmail.com>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit 507b014f7f744b2a1317e87babe7c20b7d950f72 ]
+[ Upstream commit ce9a74d575297ec9d937194bd63a16548ce1892c ]
 
-An open debugfs file retains its file_operations pointer in the
-debugfs proxy state. However, hwflags_ops in net/mac80211/debugfs.c
-has no .owner set to THIS_MODULE.
+iwl_mvm_rx_mpdu_mq path only checks that the mpdu_len fits into the pkt
+len, but it doesn't validate len itself before dereferencing parts of
+the mpdu: the header, the padding, and the mic_crc_len.
 
-As a result, full_proxy_open_regular() calls fops_get() which succeeds
-without taking a reference to the mac80211 module. When CONFIG_MAC80211=m
-and wireless debugfs is enabled, a userspace process can open the
-hwflags debugfs file and keep the file descriptor open while the module
-is unloaded (rmmod mac80211).
+Check that the mpdu len covers the hdrlen, the padding (if exists) and
+the mic_crc_len.
 
-When the userspace process subsequently closes the descriptor,
-full_proxy_release() accesses the already unmapped file_operations
-structure, triggering a kernel oops in full_proxy_release():
-
-  BUG: unable to handle page fault for address: fffffbfff8056f03
-  #PF: supervisor read access in kernel mode
-  Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:full_proxy_release+0x8e/0x140
-  Call Trace:
-   <TASK>
-   __fput+0x39f/0xa60
-   fput_close_sync+0xff/0x200
-   __x64_sys_close+0x8c/0xf0
-   do_syscall_64+0x115/0x6a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-
-The issue was discovered via manual code audit of
-net/mac80211/debugfs.c.
-
-Set .owner = THIS_MODULE on hwflags_ops so that debugfs pins the
-module until all open file descriptors have been closed.
-
-Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
-Link: https://patch.msgid.link/20261008052412.541780-1-dungvn2345@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260923160318.fbf29ec27bc0.I4bb0dbd739ff1ddf969e51bbd68c42ca9e4e0634@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `507b014f7f744` to the checked-out **Linux v7.3.6** tree. Its
-`hwflags_ops` table has the missing owner, and its debugfs release path
-dereferences that table on final close. The patch applies cleanly. A
-before-and-after modular build confirmed that the single added line
-gives the table a reference to `__this_module`.
+The commit should go to 7.3.6. It closes a length underflow in the
+iwlwifi mvm receive path that can make an skb point about 64 KB past the
+end of the receive page. The patch is small and applies cleanly here.
+The bad length has to come from the firmware, and no crash has been
+reported.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `wifi: mac80211`. Action verb `Pin`. The
-  intent is to keep mac80211 loaded for the lifetime of an open
-  `hwflags` file.
-- **1.2 Record:** The Git commit has three trailers: `Signed-off-by: Bui
-  Viet Dung <dungvn2345@gmail.com>`, `Link: https://patch.msgid.link/202
-  61008052412.541780-1-dungvn2345@gmail.com`, and `Signed-off-by:
-  Johannes Berg <johannes.berg@intel.com>`. It has no `Fixes`, `Cc`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Acked-by` trailer. The
-  original email has two additional trailers, verified in Phase 4.
-- **1.3 Record:** The author reports a kernel-mode page fault in
-  `full_proxy_release()` during final close. The stated cause is that
-  debugfs retains a pointer into mac80211 while the ownerless table
-  allows module removal. The report includes a call trace from `close()`
-  through `__fput()` and identifies a KASAN-enabled kernel. It gives no
-  kernel release or affected-user count. [Original
-  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **1.4 Record:** This is an explicit lifetime fix. The subject names
-  the missing protection, and the body identifies the dereference that
-  can fault.
+**1.1 Subject.** Prefix is `wifi: iwlwifi: mvm:`, verb is "validate".
+Record: [iwlwifi mvm RX] [validate] [check the firmware-reported MPDU
+length before reading the header, padding and MIC/CRC based on it].
 
-## Phase 2 — Diff
+**1.2 Tags.** Record: Reviewed-by Johannes Berg (Intel, iwlwifi
+maintainer). Link to patch.msgid.link (`...fbf29ec27bc0...@changeid`).
+Signed-off-by Miri Korenblit (iwlwifi maintainer and the author). There
+is no Reported-by, Tested-by, Fixes or Cc: stable, and no syzbot tag.
 
-- **2.1 Record:** One file, `net/mac80211/debugfs.c`, **+1/−0**. The
-  sole edit is to the static `hwflags_ops` initializer.
-  `hwflags_write()` appears in the hunk header because it precedes the
-  table. No function body changes. [Local operations
-  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531)
-- **2.2 Record:** Before the patch, `fops_get()` passes a null owner to
-  `try_module_get()`, which succeeds without incrementing a module
-  reference. With `.owner = THIS_MODULE`, a successful modular open
-  takes the reference. The existing `fops_put()` drops it after the
-  release callback check. This affects the normal open and final-release
-  paths. [Reference helpers](/home/sasha/linux-
-  cve/include/linux/fs.h:2353) · [Debugfs proxy](/home/sasha/linux-
-  cve/fs/debugfs/file.c:415)
-- **2.3 Record:** The bug is a missing module reference leading to use
-  after unload. Even though `hwflags_ops` defines no `.release`
-  callback, evaluating `real_fops->release` reads the table itself. That
-  read requires the module’s storage to remain valid.
-- **2.4 Record:** The fix puts ownership on the object that debugfs
-  already knows how to pin. The open-error path already balances an
-  acquired reference. The intended operational effect is that ordinary
-  unload reports the module in use while the file holds it. Regression
-  risk is very low. [Open handling](/home/sasha/linux-
-  cve/fs/debugfs/file.c:434) · [Unload reference
-  check](/home/sasha/linux-cve/kernel/module/main.c:772)
+**1.3 Body.** Record: `iwl_mvm_rx_mpdu_mq()` only checks `mpdu_len +
+desc_size <= pkt_len`. It never checks that `mpdu_len` covers the 802.11
+header, the 2-byte pad or `mic_crc_len` before using them. The message
+gives no symptom, stack trace or version information.
 
-## Phase 3 — Git history
+**1.4 Hidden fix?** Record: yes. A missing bounds check on device input
+is a memory-safety bug class (Phase 2 shows the concrete OOB).
 
-- **3.1 Record:** Blame attributes the ownerless table and its `0600`
-  registration to `3ad4fce66e4f`, “wifi: mac80211: add strict mode
-  disabling workarounds”. That commit replaced the short read-only
-  operations with a full read/write table. Release-tag ancestry places
-  this form of the bug in **v6.15**, beginning with `v6.15-rc1`. The
-  introducing commit is an ancestor of local `HEAD`.
-- **3.2 Record:** The Git message has no `Fixes` trailer. The original
-  submission names `3ad4fce66e4f`, which agrees with blame and the
-  introducing diff. The intervening local file history contains no
-  repair to the owner field. [Submitted
-  patch](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **3.3 Record:** Recent changes to this file include `c6ffb9514f516`
-  for AQM statistics and `bf29d085e0eba` for debugfs reset handling.
-  Neither changes `hwflags_ops`. The candidate is a standalone edit.
-- **3.4 Record:** A path-limited author search found this candidate in
-  Bui Viet Dung’s history through the upstream commit and no earlier
-  match under `net/mac80211/` in local `HEAD`. The author also submitted
-  the separate cfg80211 sibling fix `ad0726b61b85b`. `MAINTAINERS` lists
-  Johannes Berg, the second signatory, as mac80211 maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15662)
-- **3.5 Record:** No prerequisite was identified. The local tree
-  provides `THIS_MODULE`, the full debugfs proxy, and its paired
-  reference operations. The related history hit `67510d7e2e5f5` concerns
-  `debugfs_create_file_unsafe()`; `hwflags` uses
-  `debugfs_create_file()`.
+## Phase 2: Diff analysis
 
-## Phase 4 — Mailing list and testing
+**2.1 Inventory.** Record: one file, `mvm/rxmq.c`, +20/-6. Functions
+touched: `iwl_mvm_create_skb()` and `iwl_mvm_rx_mpdu_mq()`. Single-file
+surgical change.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found v1 only. The retrieved thread contained one message, the
-  October 8 submission. It contained no reviewer objection, requested
-  revision, or independent test reply. [Original thread](https://patch.m
-  sgid.link/20261008052412.541780-1-dungvn2345@gmail.com)
-- **4.2 Record:** `b4 dig -w` and the archived headers identify Johannes
-  Berg and Miri Korenblit as direct recipients. Ilan Peer, linux-
-  wireless, linux-kernel, stable, and the author were copied. Berg’s
-  maintainer sign-off is present in Git. [Message
-  headers](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **4.3 Record:** The linked submission is the author’s manual-audit
-  report and includes the oops. I found no separate reporter or
-  affected-user count. Public CI passed its base and patched KASAN
-  builds and boot tests and skipped fuzzing. Both CI configurations used
-  `CONFIG_MAC80211=y`, so the boot results do not establish a modular
-  unload test. [Patch CI results](https://ci.syzbot.org/series/5a3fb380-
-  45a8-4f70-bdc2-00ae7a0d83eb)
-- **4.4 Record:** The submission is a single `[PATCH]`. The same-day
-  cfg80211 patch changes tables in `net/wireless/debugfs.c`. The
-  mac80211 change compiles independently. [Sibling
-  submission](https://lists.openwall.net/linux-kernel/2026/10/08/349)
-- **4.5 Record:** The original email contains `Fixes: 3ad4fce66e4f` and
-  `Cc: stable@vger.kernel.org`. The stable-list mirror’s exact-subject
-  search returned the author’s submission. I found no separate reviewer
-  nomination or stable-specific technical objection. [Stable-list
-  message](https://lore-kernel.gnuweeb.org/stable/20261008052412.541780-
-  1-dungvn2345@gmail.com/)
+**2.2 Code flow, hunk by hunk.** Record:
+- **`iwl_mvm_create_skb()`, before:** `len` is a `u16`, and with
+  `IWL_RX_MPDU_MFLG2_PAD` set the code does `len -= 2` unconditionally.
+- **`iwl_mvm_create_skb()`, after:** it computes `pad_len` first. It
+  returns `-EINVAL` unless `len >= hdrlen + crypt_len + pad_len +
+  mic_crc_len`. Only then does it subtract. The old `len > mic_crc_len`
+  guard is dropped because the new check implies it.
+- **`iwl_mvm_rx_mpdu_mq()`, before:** `hdr->frame_control` and the rest
+  of the header were read without checking `len`.
+- **`iwl_mvm_rx_mpdu_mq()`, after:** it drops the frame if `len < 2`
+  (before reading `frame_control`) or `len < ieee80211_hdrlen(fc)`. Both
+  checks run before `alloc_skb()`, so nothing leaks.
+- **TCM check:** the now-redundant `len >= sizeof(*hdr)` is removed.
+  `hdrlen` (at least 10 bytes) covers `addr1` and `frame_control`.
 
-## Phase 5 — Code semantics
+**2.3 Bug mechanism.** Record: an integer underflow leading to an out-
+of-bounds skb fragment. I traced it through the local code:
+- With PAD set and `mpdu_len` of 0 or 1, `len` wraps to about 65534.
+- Because `len` exceeds the tailroom, `headlen = hdrlen + crypt_len +
+  8`, so the `headlen < hdrlen` check passes.
+- `fraglen = len - headlen` comes out near 65K, and `skb_add_rx_frag(...
+  rxb_steal_page(rxb), offset, fraglen ...)` builds a fragment that runs
+  far past the RX page.
+- The result is an OOB read of adjacent memory when mac80211 or a socket
+  consumes the skb: an info leak or a crash.
 
-- **5.1 Record:** The only modified symbol is `hwflags_ops`. Its
-  callbacks are `simple_open`, `hwflags_read`, and `hwflags_write`.
-- **5.2 Record:** `ieee80211_register_hw()` calls `debugfs_hw_add()`
-  after successful wiphy registration. That function registers `hwflags`
-  under the radio’s debugfs directory. The type of `hwflags_ops` selects
-  `debugfs_create_file_full()`, which installs
-  `debugfs_full_proxy_file_operations`. [Hardware
-  registration](/home/sasha/linux-cve/net/mac80211/main.c:1630) · [File
-  registration](/home/sasha/linux-cve/net/mac80211/debugfs.c:645) ·
-  [Proxy selection](/home/sasha/linux-cve/fs/debugfs/inode.c:458)
-- **5.3 Record:** The open proxy obtains `fsd->real_fops`, calls
-  `fops_get()`, then calls `simple_open()`. `simple_open()` copies
-  private data and returns success. The release proxy retrieves
-  `fsd->real_fops`, checks `.release`, and calls `fops_put()`. The
-  table’s lifetime must cover that entire interval. [Simple
-  open](/home/sasha/linux-cve/fs/libfs.c:745) · [Proxy open and
-  release](/home/sasha/linux-cve/fs/debugfs/file.c:415)
-- **5.4 Record:** This is reachable through ordinary VFS file
-  operations. On final close, `fput_close_sync()` calls `__fput()`,
-  which invokes the proxy’s `.release`. Radio unregistration removes the
-  debugfs directory, but an outstanding file still receives its final
-  release. [Close syscall](/home/sasha/linux-cve/fs/open.c:1546) ·
-  [Final file release](/home/sasha/linux-cve/fs/file_table.c:486) ·
-  [Radio teardown](/home/sasha/linux-cve/net/wireless/core.c:1375)
-- **5.5 Record:** `hwflags_ops` is the only full `struct
-  file_operations` table in this source file. Its neighbors use
-  `debugfs_short_fops`, whose proxy has no release callback. The ath9k
-  debugfs code provides an existing wireless example of a full table
-  with `simple_open` and `.owner = THIS_MODULE`. [Short
-  proxy](/home/sasha/linux-cve/fs/debugfs/file.c:493) · [ath9k
-  example](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/debug.c:114)
+For other short lengths, `headlen < hdrlen` already returned `-EINVAL`.
+In those cases the problem is only that header reads in `rx_mpdu_mq` use
+stale RX-buffer bytes; those reads stay inside the RB.
 
-## Phase 6 — Local applicability
+**2.4 Fix quality.** Record: obviously correct, and valid frames always
+satisfy the new inequality. `IWL_FW_CHECK` is only a rate-limited
+`IWL_ERR` (`fw/dbg.h:339`). There are two small behaviour changes:
+- In monitor mode with `RX_INCLUDES_FCS`, truncated frames shorter than
+  the header plus FCS are now dropped with a rate-limited error instead
+  of being passed up.
+- TCM work may be scheduled for 24–29 byte data frames, at most once per
+  `MVM_TCM_PERIOD`.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The top-level Makefile agrees. The local
-  `hwflags_ops` initializer lacks `.owner`. The checkout’s current
-  `.config` builds mac80211 in and disables cfg80211 debugfs. The
-  affected modular configuration is supported by this same tree. [Local
-  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531) ·
-  [Kconfig](/home/sasha/linux-cve/net/mac80211/Kconfig:88)
-- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
-  parent have the identical `debugfs.c` blob, `1f914b48e3bbe`. `git
-  apply --check --verbose` succeeded on the upstream diff. No backport
-  adjustment is needed.
-- **6.3 Record:** The live source and local history show no equivalent
-  fix. The older `4633dfc32c001` “Fix hwflags debugfs file format”
-  restored newline delimiters in the output and has no bearing on module
-  lifetime.
+Regression risk is very low.
 
-## Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **IMPORTANT** — mac80211 wireless networking. The
-  change is confined to a per-radio debugfs file.
-- **7.2 Record:** The last 20 local `net/mac80211/` history entries show
-  active maintenance, including beacon handling, encryption tailroom,
-  mesh, and debugfs fixes. Blame shows that the affected initializer
-  itself dates to the strict-mode change.
+**3.1 Blame.** Record: the PAD subtraction comes from
+4b40571eaf423b/1e5b7750315a8c (2016–2018), the "FW lied" check from
+b8aba27cdc0ea6 (2020), and the `len > mic_crc_len` guard from
+7b41a99ce2d49 (2023). The bug has been present since 4.x and exists in
+every stable tree.
 
-## Phase 8 — Impact and risk
+**3.2 Fixes: tag.** Record: none, so nothing to follow.
 
-- **8.1 Record:** Exposure is configuration-specific: modular mac80211,
-  module unloading enabled, and mac80211 debugfs enabled for a
-  registered radio. `MAC80211_DEBUGFS` depends on `CFG80211_DEBUGFS`,
-  which depends on `DEBUG_FS`. [mac80211 Kconfig](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:88) · [cfg80211 Kconfig](/home/sasha/linux-
-  cve/net/wireless/Kconfig:169)
-- **8.2 Record:** The relevant condition is an open file description
-  that outlives the module. The file is created with mode `0600`, and
-  module removal requires `CAP_SYS_MODULE`. An ordinary unprivileged
-  process cannot independently perform the unload. The frequency of this
-  overlap in deployments is unverified. [File mode](/home/sasha/linux-
-  cve/net/mac80211/debugfs.c:663) · [Capability
-  check](/home/sasha/linux-cve/kernel/module/main.c:812)
-- **8.3 Record:** **CRITICAL under the requested oops criterion.** The
-  author reports a kernel-mode page fault on final close, and the local
-  code confirms the stale-table read. A system-wide panic or privilege
-  escalation was not established. [Crash
-  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **8.4 Record:** **High benefit for the affected configuration, very
-  low regression risk.** The fix prevents a kernel oops with one
-  initializer. In a modular build, ordinary unload is refused while the
-  reference is held. In a built-in build, `THIS_MODULE` evaluates to
-  null. [Module definition](/home/sasha/linux-
-  cve/include/linux/init.h:172)
+**3.3 File history.** Record: upstream ce9a74d575297 (it is in
+origin/master and in next-20261014). The only later change to this file
+is ea8d93d704dfa, which is unrelated. The fix stands alone.
 
-## Phase 9 — Synthesis
+**3.4 Author.** Record: Miri Korenblit maintains iwlwifi.
 
-- **9.1 Record:** Evidence for backporting includes the exact vulnerable
-  table in `v7.3.6`, a reported oops consistent with the local release
-  code, a balanced reference fix, a clean apply, and a verified change
-  in the compiled modular object. The limiting factors are restricted
-  exposure and the absence of a verified post-fix runtime unload test.
-  No dependency or conflicting local change was found.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**3.5 Dependencies.** Record: none. `IWL_FW_CHECK(mvm, ...)` is already
+used four times in the local rxmq.c.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The local modular object test
-verified the owner pointer, source inspection verified the get/put
-pairing, and upstream CI passed build and boot. Runtime unload coverage
-is unverified. |
-| Fixes a real user-visible bug | PASS | The reported final-close oops
-matches the local dereference. |
-| Important issue | PASS | Kernel-mode page fault accessing unloaded
-module storage. |
-| Small and contained | PASS | One initializer line in one private
-table. |
-| No new feature or API | PASS | Uses the existing
-`file_operations.owner` contract. |
-| Applies to this tree | PASS | Identical pre-patch blob, successful
-apply check, and successful patched object build. |
+## Phase 4: Mailing list
 
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a kernel oops fix.
-- **9.4 Record:** The one-line upstream change is appropriate for the
-  checked-out `v7.3.6` tree.
+**4.1 Original thread.** Record: `b4 dig` found it as patch 09/15 of
+"[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates - 2026-09-23" (cover
+letter: "Features, cleanups and fixes"). Only v1 exists. The mbox has 16
+messages and no replies: no NAK, no discussion, no stable nomination.
+
+**4.2 Reviewers.** Record: Johannes Berg reviewed it, and it went to
+linux-wireless.
+
+**4.3 Bug report.** Record: none exists.
+
+**4.4 Related patches.** Record: sibling 14/15 "validate BAID from FW"
+is the same kind of hardening but is independent.
+
+**4.5 Stable list.** Record: the `lei` query returned nothing; I treat
+this check as unverified.
+
+## Phase 5: Semantic analysis
+
+**5.1 Functions.** Record: `iwl_mvm_rx_mpdu_mq` and
+`iwl_mvm_create_skb`.
+
+**5.2 Callers.** Record: `iwl_mvm_rx_mpdu_mq()` is called from
+`ops.c:1805` (default queue) and `ops.c:2143` (RSS queues). That makes
+it the hot RX path for every received frame on MQ-capable mvm devices
+(9000/22000/AX210-class and later).
+
+**5.3 Callees.** Record: `create_skb` puts the header into the skb head
+and attaches the rest of the RX page with `skb_add_rx_frag()`.
+
+**5.4 Reachability.** Record: the bad length comes from the firmware's
+description of a received frame. Monitor mode passes CRC-failed frames
+(`MAC_FILTER_IN_CRC32`, `mac-ctxt.c:749`). Whether a frame sent over the
+air can make the firmware report `mpdu_len < 2` with PAD set is
+unverified.
+
+**5.5 Similar patterns.** Record: the newer iwlmld driver
+(`mld/rx.c:1555`) has the identical unchecked `len -= 2`, still unfixed
+in origin/master. That is not relevant to this mvm commit.
+
+## Phase 6: Local tree
+
+**6.1 Buggy code present?** Record: yes. The tree is v7.3.6 and the
+buggy code is at `mvm/rxmq.c:102-114` and `:2156-2165`.
+
+**6.2 Backport difficulty.** Record: clean apply (`git apply --check`
+passes). The local file differs from the upstream parent by only 3
+unrelated lines.
+
+**6.3 Earlier fix already here?** Record: none.
+
+## Phase 7: Subsystem
+
+**7.1 Criticality.** Record: Intel Wi-Fi driver. Peripheral in the
+abstract, but this driver ships in a very large share of laptops.
+
+**7.2 Activity.** Record: very active, and the code being fixed is
+mature.
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.** Record: mvm-driven Intel Wi-Fi users.
+
+**8.2 Trigger.** Record: firmware has to report an inconsistent
+`mpdu_len`, through a firmware bug or a malformed frame. It is not
+triggerable from local userspace, and remote triggerability is
+unverified.
+
+**8.3 Severity.** Record: an OOB read past the RX page (info leak or
+oops). High if triggered.
+
+**8.4 Risk vs benefit.** Record: benefit is moderate (hardening against
+a real memory-safety outcome). Risk is very low (+20/-6, only drops
+malformed frames).
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- **For:**
+  - A concrete u16 underflow leading to an OOB skb fragment.
+  - The buggy code is long-standing.
+  - The fix is small, maintainer-authored and reviewed, and applies
+    cleanly with no dependencies.
+  - Stable has repeatedly taken the same class of mvm firmware-input
+    validation patches. Examples from ~/stable-queue: `validate-tx_cmd-
+    response-layout` (6.1.191, 6.6.160, 6.12.111, 6.18.53), `validate-
+    sta_id-in-ba-window-status`, `validate-mac_link_id-in-session-pro`,
+    `validate-sar-geo-response-payload-s` (6.6/6.12/6.18/7.1), and `use-
+    iwl_fw_check-for-link-id-check` (6.6.51, 6.10.10).
+- **Against:**
+  - No crash was reported.
+  - It was posted in a -next series.
+  - The trigger depends on firmware behaviour.
+- **Unresolved:** whether a frame received over the air can make the
+  firmware produce a tiny `mpdu_len`.
+
+**9.2 Stable rules.**
+1. Correct: PASS.
+2. Real bug: PASS (verified underflow leading to OOB).
+3. Important: PASS (memory safety).
+4. Small: PASS.
+5. No new features: PASS.
+6. Applies: PASS.
+
+**9.3 Exception category.** Record: none applies.
+
+**9.4 Decision.** The underflow and its OOB result are verified in this
+tree, the fix is tiny and leaves valid traffic alone, and it matches
+iwlwifi validation fixes stable has already taken.
 
 ## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `HEAD` and read the Makefile. Located the candidate
-with a path-limited subject search and read its complete Git message.
-The initial sandbox setup failed with `ENOSPC`; the repository checks
-succeeded on retry. The matching project directory had no memory index.
-|
-| 2 | Compared the candidate blobs, inspected `git show --stat` and the
-full hunk, then read `fops_get`, `try_module_get`,
-`full_proxy_open_regular`, `full_proxy_release`, and `fops_put`.
-Together they establish the one-line scope and balanced ownership
-change. |
-| 3 | Ran focused blame, path-limited file and author logs, and `git
-show` on `3ad4fce66e4f`. Ancestry checks placed the introduction after
-`v6.14` and in `v6.15-rc1` and local `HEAD`. Checked `MAINTAINERS`, the
-related unsafe-proxy commit, and the candidate’s ancestry in mainline. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved the mbox. Verified one
-matching v1 message, its headers, and the original trailers. Direct lore
-web access failed, including an HTTP 403 on the thread download. `b4`,
-the archived original email, and the stable-list mirror supplied the
-records. Read the patch-specific CI result and both CI configurations. |
-| 5 | Semcode was unavailable. Used targeted `git grep`, `rg`, and
-source reads to trace registration, proxy selection, open, final close,
-and radio teardown. Compared the neighboring short operations and the
-ath9k owner initializer. |
-| 6 | Compared both Git blob IDs, ran `git apply --check --verbose`,
-examined the last ten file changes, and inspected the historical
-formatting fix. Built the original and patched `debugfs.o` with the
-checkout’s prepared 7.3.6 headers and isolated modular/debugfs settings.
-`objdump` showed the patched table gained a relocation to
-`__this_module` at offset zero; its three callback relocations matched
-the original. The tracked source was clean afterward. |
-| 7 | Read the mac80211 maintainer entry and the last 20 path-limited
-subsystem commits to establish scope and activity. |
-| 8 | Checked the working `.config`, Kconfig dependencies, Kbuild object
-selection, file mode, unload capability check, module reference
-handling, and built-in expansion of `THIS_MODULE`. |
-| 9 | Compared the findings with the local stable rules. **Unverified:**
-a post-fix runtime unload test on this checkout, deployment frequency,
-and the number of affected users. The decision rests on the local
-lifetime defect and the verified correction. |
+- [Phase 1] Parsed tags from `git show ce9a74d575297`: Reviewed-by
+  Johannes Berg, no reporter.
+- [Phase 2] Traced `iwl_mvm_create_skb` locally (lines 91–185): with PAD
+  set and len below 2, `u16 len` wraps, `fraglen` is about 65K, and
+  `skb_add_rx_frag` attaches a fragment that runs past the page.
+- [Phase 2] `IWL_FW_CHECK` definition (`fw/dbg.h:339`): logging only, no
+  side effects.
+- [Phase 3] `git blame`: code dates from 2016–2023. `git describe
+  --contains`: next-20261014. It is in origin/master.
+- [Phase 3] `git log ce9a74d575297~1..origin/master -- rxmq.c`: one
+  later, unrelated commit.
+- [Phase 4] `b4 dig -a` and `-m`: patch 09/15 of an iwlwifi-next series,
+  v1 only, 16 messages, no replies, no mention of stable.
+- [Phase 4] `lei` search for other mentions of the patch on lore: no
+  results (UNVERIFIED).
+- [Phase 5] Callers: `ops.c:1805` and `ops.c:2143`.
+- [Phase 5] `mld/rx.c:1555` has the same pattern and is still unfixed
+  upstream.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean. `git
+  diff HEAD ce9a74d575297~1 -- rxmq.c`: 3 unrelated lines differ.
+- [Phase 9] ~/stable-queue `releases/`: several iwlwifi mvm "validate FW
+  data" patches shipped in 6.1–7.1 stable releases.
+- UNVERIFIED: whether a frame sent over the air can trigger the
+  underflow.
+- UNVERIFIED: whether the patched file compiles. I did not build it; the
+  risk is low because the same macro and all identifiers already exist
+  in context.
 
 **YES**
 
- net/mac80211/debugfs.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/net/mac80211/debugfs.c b/net/mac80211/debugfs.c
-index 1f914b48e3bbe..a8f677cfc77e0 100644
---- a/net/mac80211/debugfs.c
-+++ b/net/mac80211/debugfs.c
-@@ -529,6 +529,7 @@ static ssize_t hwflags_write(struct file *file, const char __user *user_buf,
- }
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
+index 7f0b4f5daa214..436eeefa1004e 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
+@@ -99,10 +99,14 @@ static int iwl_mvm_create_skb(struct iwl_mvm *mvm, struct sk_buff *skb,
+ 	u8 mic_crc_len = u8_get_bits(desc->mac_flags1,
+ 				     IWL_RX_MPDU_MFLG1_MIC_CRC_LEN_MASK) << 1;
  
- static const struct file_operations hwflags_ops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = hwflags_read,
- 	.write = hwflags_write,
+-	if (desc->mac_flags2 & IWL_RX_MPDU_MFLG2_PAD) {
+-		len -= 2;
+-		pad_len = 2;
+-	}
++	pad_len = desc->mac_flags2 & IWL_RX_MPDU_MFLG2_PAD ? 2 : 0;
++
++	if (IWL_FW_CHECK(mvm, len < hdrlen + crypt_len + pad_len + mic_crc_len,
++			 "invalid len (%d): hdrlen=%u, crypt_len=%u, pad_len=%u, mic_crc_len=%u\n",
++			 len, hdrlen, crypt_len, pad_len, mic_crc_len))
++		return -EINVAL;
++
++	len -= pad_len;
+ 
+ 	/*
+ 	 * For non monitor interface strip the bytes the RADA might not have
+@@ -110,7 +114,7 @@ static int iwl_mvm_create_skb(struct iwl_mvm *mvm, struct sk_buff *skb,
+ 	 * interface cannot exist with other interfaces, this removal is safe
+ 	 * and sufficient, in monitor mode there's no decryption being done.
+ 	 */
+-	if (len > mic_crc_len && !ieee80211_hw_check(mvm->hw, RX_INCLUDES_FCS))
++	if (!ieee80211_hw_check(mvm->hw, RX_INCLUDES_FCS))
+ 		len -= mic_crc_len;
+ 
+ 	/* If frame is small enough to fit in skb->head, pull it completely.
+@@ -2164,7 +2168,17 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
+ 	phy_data.phy_info = le16_to_cpu(desc->phy_info);
+ 	phy_data.d4 = desc->phy_data4;
+ 
++	if (IWL_FW_CHECK(mvm, len < sizeof(hdr->frame_control),
++			 "MPDU len (%u) is smaller than frame control\n",
++			 len))
++		return;
++
+ 	hdr = (void *)(pkt->data + desc_size);
++	if (IWL_FW_CHECK(mvm, len < ieee80211_hdrlen(hdr->frame_control),
++			 "MPDU len (%u) is smaller than header length (%u)\n",
++			 len, ieee80211_hdrlen(hdr->frame_control)))
++		return;
++
+ 	/* Dont use dev_alloc_skb(), we'll have enough headroom once
+ 	 * ieee80211_hdr pulled.
+ 	 */
+@@ -2285,7 +2299,7 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
+ 		struct iwl_fw_dbg_trigger_tlv *trig;
+ 		struct ieee80211_vif *vif = mvmsta->vif;
+ 
+-		if (!mvm->tcm.paused && len >= sizeof(*hdr) &&
++		if (!mvm->tcm.paused &&
+ 		    !is_multicast_ether_addr(hdr->addr1) &&
+ 		    ieee80211_is_data(hdr->frame_control) &&
+ 		    time_after(jiffies, mvm->tcm.ts + MVM_TCM_PERIOD))
 -- 
 2.53.0
 
