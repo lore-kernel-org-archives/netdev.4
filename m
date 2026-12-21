@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874843;
-	b=Nj80o+yiZHQk+wIs3t+Q5+atNZymISiBCJEKeYZUCt7qcONIGYjM5uOdnL+bDHGCyzrM
-	 0cQjX8xzgXxScxMonKMwGW+iv85nMmf1BAEx43oXphJBjbSalyCJADvr9aTdEJldFMQsN
-	 iHZm9Dg/0Z5GFp4keCjODtwi6lL5VMWYRk7cUIqqQgMTXOX+AUcclySSueheJO7sKgNSN
-	 pj889bft8u2CqZFiCj+sIiTXjFpcni21TDE06ivPk7CJc55FBuwwM6DPT2dtx7Lhw0kZu
-	 /IXEpgqnOSy4biYmAWlLZ5QFwiZvEsYeHfHCOgeouNxugt7MQQNStjCWG6SL/d8yuKA==
+	t=1797874855;
+	b=UJScus91WTm+g5dHhekEsDkiRhr5J/HRdtjQASYx+NWB5KxD/K9u1v8gGf5OS/ndzsGX
+	 8ha2G2f8v0VOcnqYDeyPkO+ZGGPdeLf1k0CIgPB26m0Rh0b2vNggAT2er2b6pNGJlGlGW
+	 GlqYQQiB3ebqrpbJCj2FhQixqhlLhbFVT6Qca5IqADjDdif49ojimy2Qk1OKvaduEH4oK
+	 2N6Sgle0y4s4JChFeufO0WlVQTUyozJ8c6a/ZBAnKNc0VkQ1iAtyOVaJEmGfZmc+P1FBF
+	 sipfX9iRy4PbH2+XJbdqrcnMQPvzIvoLl78pehl2JeqZz1mgtkQV+7nXyY2wKlLbTqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7l6YYUGsXKllnFiqVwKMPCwum2R/eEis+Mn/zKF5R5M=;
-	b=gnl3jfC4q3b/yG0bJCpP4bUclvSluAqXNOtY7FZUfw+VRaRxRsH/3Y6TqwK2cC3zP7Bf
-	 kwH3lSnxazyt0YCYNS4oCsYb867LATF6CMUj8giR9eXVoyoyGJXMNpu3hq4m+L3aTUlxI
-	 45RKe4iXCG1WGsP4KAMPTka8pArC2HbOoPzKimc1LLlIqpItvj/NeE7TgBAeBwayl0y6E
-	 9I45w0R1z/DzlVL4n/NUCgssIsMr2M2xAQwTNPkqtSnscXN08P4DeWvTWAWx1VMnzuL6i
-	 lmfhCrHcdTbfR0ubGM02mqMPT2g9WpFBCppxHBADvDpiqHuE58v+P3mgHlqNURqoqdw==
+	bh=hnbCQrn0HBHgVv5nUjYXY8GLPuTAtLGG3Yq8NDB+6Bs=;
+	b=R7bujCVz5uAF9T9rUkjaM1NCht4H3xVMgmNVim1LddAqLvhoZ5QlmhsjirJNwJ0oLoQP
+	 rT2F12Z36aSwzZdhvW84uM4fDQmpyxMpnfPYxr5iY1WgFFopnDir7oSA3iwsIC9zrnm9w
+	 tLBL/wEv14Q9ugudHJjVEtppJHz69YXl32h4o9wECQV7QiGRDBu4osUdMlcXPFYb8ZVvN
+	 Es7sHjXJscfew1RdwcBXY8OXBYfuw+FOW67m1MZvE3918MhQDYSQZpmJ28h0wwY24wdYd
+	 2O3Iw94MRjxQIoQaRPntDrX3caemwfytqDVOavAtCt/mR7ARFsl8bDiIKz4NMOQofAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hmiT6/6j";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FArYCddc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0901960A6F75;
-	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEA560BE4DA;
+	Mon, 21 Dec 2026 17:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmiT6/6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705E81F000D9;
-	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FArYCddc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E781F000DA;
+	Mon, 21 Dec 2026 17:40:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874842;
-	bh=7l6YYUGsXKllnFiqVwKMPCwum2R/eEis+Mn/zKF5R5M=;
+	s=k20260515; t=1797874855;
+	bh=hnbCQrn0HBHgVv5nUjYXY8GLPuTAtLGG3Yq8NDB+6Bs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hmiT6/6jXE96K7tUF8NBD3XCN2lxCOyoUUIXDaRn+W55wS7lY/53Ls/k4CeeS8Ytr
-	 r4V5LZxzyc3TwMtIsrPqsNkmaG4pqJUsma6V5kdTkVKMsifulRY+rkAI5dCgBKlUvQ
-	 eug64d7rKR8l1xO3wK7t4HZ06jclOJAKuhip6kaNSY7rbUeY61DwPuCt3uEnEenqO+
-	 Jveghfd+W8SiCBgzWZe3NkbBq4oLJQO0LRfn7t3Bq0/BgJbUcwjN5dnQ/v2Eli6kK7
-	 P98c+RgjRu82BvaaNn47ZBnj/f2ELUuFKg1jiBI1v2uB4H60Fi/5+c8K0wiQTZPhiZ
-	 5VyFb67jYLkKQ==
+	b=FArYCddcY9S/DiqCOg+w7QzptaYrlMfCXoluIR1q80+mAfNQnSz+SdqPDxQxRbN04
+	 /go89/jkEXA9O3GB0ePvrQdpECaqpSEHEw3VjPB+K47bZ3LIRmrB3yESBfaS4Fwuq7
+	 0bbHEv+fKLNXZqxsZM2hFZNvat/pt0661AKQLOxPZHg1K1UWhFoRSy6y6jkoo8SiNd
+	 07h3U5hJFLdjVQ8dudj1mhRjcInWIRnmQzK8awHnxgp5cBJo7Rp7P7URUZaBreXYzJ
+	 8LixfV4pkFqvuVu0RHzEEJ3IWRpjudSYsjO2C/SAOW4sHeUpZfh3w8ZxBoBynR4RmQ
+	 WTOrPxKOZYdKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Avraham Stern <avraham.stern@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -55,9 +55,9 @@ Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: align QMI target memory to 64 KB
-Date: Mon, 21 Dec 2026 12:03:27 -0500
-Message-ID: <20261221171316.1184659-892-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: config TLC only after attaching station to a link
+Date: Mon, 21 Dec 2026 12:03:35 -0500
+Message-ID: <20261221171316.1184659-900-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,514 +76,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: Avraham Stern <avraham.stern@intel.com>
 
-[ Upstream commit f7f05c443361ebaa503e054e882633913273b3fa ]
+[ Upstream commit 0a0e3d4923e03f0acb058b8839835f316265c09d ]
 
-ath12k_qmi_alloc_chunk() allocates the target memory chunks the firmware
-requests via dma_alloc_coherent() and hands the resulting physical
-addresses to the firmware. The firmware does not require every chunk to
-be aligned, but each unaligned chunk consumes extra TLB entries when the
-firmware maps it, and too many unaligned chunks exhaust the TLB and make
-the firmware crash. The firmware team recommends aligning the chunks to
-64 KB so that the TLB stays within budget. dma_alloc_coherent() only
-guarantees page alignment, so a chunk can end up unaligned.
+When a NAN link is activated, the TLC config command was sent for all
+the NAN stations. The TLC config was sent on all phys used by NAN.
+However, when a new NAN channel is added when there is already a NAN
+station (e.g. during schedule update), the station is not yet
+attached to the link of this phy (until the new schedule is
+applied by firmware). Sending a TLC command for the station on the
+new phy at this stage results in an assert because in firmware the
+station is not yet attached with the phy of this channel.
+Fix it by sending the TLC command only after configuring the station
+for the new phy.
 
-Align the physical address handed to the firmware to 64 KB. A natural
-allocation is often already 64 KB aligned, so try the exact size first
-and keep it when it happens to be aligned; only when it is not, free it
-and over-allocate by SZ_64K - PAGE_SIZE and round the base up. Since the
-DMA allocator already guarantees page alignment, that padding is enough
-to reach the next 64 KB boundary. Record the raw allocation in
-paddr_unaligned/vaddr_unaligned/total_size so the chunk can still be
-freed correctly.
-
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
-
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-3-0fef98dda614@oss.qualcomm.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Avraham Stern <avraham.stern@intel.com>
+Link: https://patch.msgid.link/20260921233730.24cefdd72e7d.Ib32c29716c805531f881c61d13931f5b3d7084a9@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f7f05c443361` to the checked-out Linux v7.3.6 tree with a
-small adaptation.** This tree passes the DMA address returned by
-`dma_alloc_coherent()` directly to ath12k firmware. Qualcomm reports
-that enough misaligned chunks can exhaust the firmware TLB and crash the
-device. The candidate fixes that path, and the author records testing on
-two PCI chipsets. I verified that an adaptation applies and compiles
-without either preceding commit in the upstream series. I did not run it
-on hardware. [Local allocator](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2636) · [Original
-submission](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
-memory-v1-3-0fef98dda614@oss.qualcomm.com/)
+# Should "wifi: iwlwifi: mld: config TLC only after attaching station to
+a link" go to the local v7.3.6 tree?
 
-### Phase 1 — Commit message
+**Short answer: yes.** It is a 5-line-added, 13-line-removed fix in one
+file. It stops the iwlwifi firmware from asserting, which forces a
+device restart, when a NAN schedule update adds a channel while a NAN
+data peer exists. The code it fixes has been in the tree since v7.2-rc1,
+and the patch applies cleanly to v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: ath12k`. Verb `align`. The driver
-should give firmware a 64 KiB-aligned base for dynamically allocated QMI
-target memory. |
-| 1.2 Tags | `Tested-on:` WCN7850 hw2.0 PCI,
-`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
-`Tested-on:` QCC2072 hw1.0 PCI,
-`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by:`
-Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by:`
-Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
-off-by:` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The message has
-no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
-[Commit Link trailer](https://patch.msgid.link/20260730-ath12k-align-
-qmi-memory-v1-3-0fef98dda614@oss.qualcomm.com) |
-| 1.3 Body | The author attributes the firmware crash to the extra TLB
-entries needed to map misaligned chunks. The message identifies the
-firmware team’s recommended alignment and the tested firmware builds. It
-gives no affected kernel version, crash trace, or observed failure rate.
-|
-| 1.4 Hidden fix | “Align” describes the implementation. The body
-explicitly identifies firmware crash prevention as its purpose. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff and correctness
+- **Step 1.1 Record:** Subsystem is `wifi: iwlwifi: mld:` (the Intel Wi-
+  Fi driver, newer firmware API). The verb is "config … only after",
+  which is an ordering fix. The stated intent is to send the rate-
+  control (TLC) config for a NAN station only after the firmware has
+  attached that station to the new link/PHY.
+- **Step 1.2 Record:**
+  - Author: Avraham Stern (Intel). Signed-off-by Miri Korenblit, the
+    iwlwifi maintainer in MAINTAINERS.
+  - Link: patch.msgid.link/20260921233730.24cefdd72e7d…
+  - There are no Fixes:, Reported-by:, Tested-by: or Reviewed-by: tags,
+    and no Cc: stable.
+- **Step 1.3 Record:**
+  - When a NAN link is activated, TLC config was sent for every NAN
+    data-path (NDI) peer, on every NAN PHY.
+  - If a new NAN channel is added while a NAN station already exists
+    (for example during a schedule update), the station is not yet
+    attached to the new link in the firmware.
+  - The TLC command then makes the firmware assert.
+  - The symptom is a firmware crash followed by device recovery. No
+    kernel version is named.
+- **Step 1.4 Record:** This is an open bug fix. The message names the
+  firmware assert explicitly.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `qmi.c` gains 61 lines and loses 18. `qmi.h` gains
-four. Six hunks change three functions, one private structure, and an
-include. |
-| 2.2 Hunk behavior | **1.** Include `linux/sizes.h` for `SZ_64K`.
-**2.** `ath12k_qmi_free_mlo_mem_chunk()` frees shared coherent memory
-using the original allocation and clears the owner and alias records.
-**3.** `ath12k_qmi_free_target_mem_chunk()` does the same for ordinary
-chunks, preserving `iounmap()` for fixed memory. **4.**
-`ath12k_qmi_alloc_chunk()` gains local variables for the raw allocation.
-**5.** It frees mismatched old allocations using the saved tuple, tries
-the exact size first, retries with padding only after a successful
-misaligned allocation, and applies the same byte offset to the DMA and
-CPU addresses. Diagnostics report the attempted size. **6.**
-`target_mem_chunk` gains the raw DMA address, CPU pointer, and
-allocation size. |
-| 2.3 Mechanism | This is a firmware mapping constraint. The local DMA
-documentation gives a size-dependent alignment guarantee, which does not
-give every small allocation a 64 KiB base. From a 4 KiB-aligned base,
-the maximum adjustment is 60 KiB. Saving the original tuple also
-satisfies the DMA API’s free contract. [DMA
-alignment](/home/sasha/linux-cve/Documentation/core-api/dma-api-
-howto.rst:451) · [DMA free contract](/home/sasha/linux-
-cve/Documentation/core-api/dma-api.rst:66) |
-| 2.4 Quality and risk | The aligned fast path keeps the first
-allocation. The fallback costs a second allocation and can fail under
-memory pressure. I found one detail worth adjusting locally. When
-retiring a mismatched chunk, upstream clears `v.addr` but leaves the old
-public `paddr` until replacement succeeds. The local PCI dump code uses
-`paddr` as its validity check. The verified adaptation clears `paddr` at
-retirement too. I found no report of a crash from that stale field. [PCI
-dump check](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/pci.c:1431) |
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **Step 2.1 Record:** One file, `mld/nan.c`, +5/−13.
+  - `iwl_mld_nan_link_set_active()` loses the TLC loop and a stale TODO
+    comment.
+  - `iwl_mld_nan_vif_cfg_changed()` gains a conditional
+    `iwl_mld_config_tlc()` call.
+  - Scope: a surgical change in one file.
+- **Step 2.2 Record:**
+  - **Before:** in `set_active(true)`, which runs right after
+    `iwl_mld_nan_link_add()` and before the station update, TLC config
+    was sent for every NDI peer.
+  - **After:** TLC config is sent inside the existing `for_each_station`
+    loop, right after `iwl_mld_add_modify_sta_cmd()`. That call updates
+    the station's `link_mask` to include the new link. It is gated on
+    `added_links`, which is the same condition as before.
+- **Step 2.3 Record:** This is a logic/ordering bug against the firmware
+  protocol.
+  - `iwl_mld_get_nan_link_mask()` in `sta.c` builds the station's link
+    mask from all valid NAN links. `_iwl_mld_config_tlc_nan` in `tlc.c`
+    walks the same valid links that have a chanctx.
+  - So before the fix, TLC went out for the new link's PHY before
+    STA_CONFIG had attached the station to that link. That is exactly
+    the firmware assert the commit describes.
+- **Step 2.4 Record:** The fix is obviously correct.
+  - It only reorders an existing call to after the station is attached.
+  - The removed links already have `fw_id` set to invalid at that point,
+    so `for_each_mld_nan_valid_link` skips them.
+  - It adds no new locking and no new APIs, and only NAN code paths are
+    affected. Regression risk is very low.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `786f34b5b4a4` moved the allocation into its current
-helper, first present in v6.14-rc1. The underlying behavior is older.
-Initial ath12k commit `d889913205cf` already allocated the exact size
-and sent the resulting address to firmware. It first appeared in
-v6.3-rc1. Both commits are ancestors of this checkout. This dates the
-host behavior. The first affected firmware build is unknown. |
-| 3.2 Fixes tag | No `Fixes:` target to follow. Inspection of the
-original driver and the helper-extraction commit established provenance
-independently. |
-| 3.3 Related changes | The candidate is patch 3/3. `4e286c780d75`
-changes the retry-size threshold per device. `a1af8645cf2d` changes
-ordinary teardown to use a local chunk pointer and clears `paddr` and
-`size`. Neither commit is an ancestor of local `HEAD`. |
-| 3.4 Author | Baochen Qiang co-developed the original driver and
-authored `303c017821d8`, an earlier QMI allocation-lifetime fix for
-resume. The local `MAINTAINERS` entry names final signatory Jeff Johnson
-as ath12k maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:22297) |
-| 3.5 Dependencies | Both earlier patches affect the textual context.
-The alignment calculation needs neither the per-device threshold nor the
-local pointer spelling. I verified a backport retaining v7.3.6’s
-`ATH12K_QMI_MAX_CHUNK_SIZE` and indexed teardown accesses. The threshold
-change addresses a separate retry-policy issue. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists
+- **Step 3.1 Record:** `git blame` shows the TLC loop in `set_active`
+  came from bc2f28ead224 ("add TLC support for NAN stations"), which
+  landed in v7.2-rc1 (`describe --contains`: `v7.2-rc1~143^2~…`). The
+  link management (ef9d9c1c1609) and NAN interface support
+  (6e373b916a60) also landed in v7.2-rc1.
+- **Step 3.2 Record:** There is no Fixes: tag. The effective culprit is
+  bc2f28ead224, which is in this tree.
+- **Step 3.3 Record:** In linux-next, the later commits to `nan.c` are
+  c4286559de5a ("don't use bss_conf in NAN") and 1fd7d9295494 ("remove
+  NAN keys…"). Neither touches these hunks and neither is a
+  prerequisite. The fix stands alone.
+- **Step 3.4 Record:** The author is a regular iwlwifi contributor,
+  including 6f55c4f3ca2b (deferred NAN schedule). The patch was applied
+  by the iwlwifi maintainer.
+- **Step 3.5 Record:** There are no dependencies. `git apply --check`
+  passes on v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-Its revision search returned v1, posted July 30, 2026. In the six-
-message thread, Sundaram reviewed the series and Johnson confirmed
-upstream application. I found no objection, requested revision, or
-stable nomination in that thread. [Series
-thread](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
-memory-v1-0-0fef98dda614@oss.qualcomm.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Baochen Qiang, Jeff Johnson,
-`linux-wireless@vger.kernel.org`, and `ath12k@lists.infradead.org`.
-Sundaram supplied the review in a reply to the cover letter. [Review rep
-ly](https://lore.kernel.org/ath12k/65b0de31-7bce-4ef7-af43-
-7f298d867bc9@oss.qualcomm.com/) |
-| 4.3 Bug report | The commit link points to the patch. The archive
-search for the TLB-exhaustion description returned that submission. The
-firmware diagnosis and two test configurations are documented. An
-independent incident report and affected-user count remain unverified. |
-| 4.4 Series | Patch 1 explains the 512 KiB firmware retry size on
-WCN7850 and QCC2072. Patch 2 explains its teardown cleanup. The cover
-letter and all three patches were present in the retrieved mailbox.
-[Patch 1](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
-memory-v1-1-0fef98dda614@oss.qualcomm.com/) · [Patch
-2](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
-memory-v1-2-0fef98dda614@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Stable-list searches by exact subject and by
-the TLB failure description returned no matches. No stable-specific
-technical objection or nomination was verified. |
+## Phase 4: Mailing list
 
-### Phase 5 — Call paths
+- **Step 4.1 Record:** `b4 dig -a` finds only v1. It is patch 03/15 of
+  "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates - 2026-09-21". The
+  saved thread has 16 messages: the cover letter plus 15 patches, with
+  no replies, no NAKs and no stable nomination.
+- **Step 4.2 Record:** The series was sent by the maintainer, Miri
+  Korenblit, to the iwlwifi-next tree.
+- **Step 4.3 Record:** There is no external bug report. Intel found the
+  assert internally.
+- **Step 4.4 Record:** The other patches in the series are unrelated.
+  This one is independent.
+- **Step 4.5 Record:** The `lei` lore search returned nothing. Stable-
+  list history is unverified.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `ath12k_qmi_alloc_chunk()`,
-`ath12k_qmi_free_target_mem_chunk()`, and
-`ath12k_qmi_free_mlo_mem_chunk()`. |
-| 5.2 Callers | `ath12k_qmi_alloc_target_mem_chunk()` calls the
-allocator for ordinary chunks and for the shared multi-link operation
-(MLO) owner. Target cleanup is called from allocation failure,
-allocation or assignment unwind, QMI deinitialization, and
-`ath12k_qmi_free_resource()`. Its MLO branch calls the MLO free helper.
-|
-| 5.3 Callees and ownership | The helpers allocate and free coherent DMA
-memory. Fixed mappings use `iounmap()`. The MLO group owns the
-allocation, and the per-device record receives the usable address and
-pointer. The group mutex covers dynamic allocation. [Allocation and MLO
-ownership](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2677) |
-| 5.4 Reachability | QMI receive work dispatches the firmware memory-
-request indication to `ath12k_qmi_msg_mem_request_cb()`. In dynamic mode
-that callback allocates chunks, then queues the response event. The
-response sends each chunk’s `paddr` and requested `size`. This is a
-firmware startup or reload path. I found no direct unprivileged trigger.
-[Request callback](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [Firmware
-response](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/qmi.c:2489) |
-| 5.5 Similar patterns | ath12k’s data-ring code already keeps raw
-addresses for freeing and derives an aligned usable address. The local
-QMI target allocator has no equivalent alignment step. [Ring
-allocation](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/dp.c:249) |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **Step 5.1 Record:** The functions involved are
+  `iwl_mld_nan_link_set_active`, `iwl_mld_nan_vif_cfg_changed` and
+  `iwl_mld_config_tlc`.
+- **Step 5.2 Record:** `iwl_mld_nan_vif_cfg_changed` runs when mac80211
+  reports `BSS_CHANGED_NAN_LOCAL_SCHED`, which happens when userspace
+  changes the NAN local schedule. `set_active(true)` is called from it
+  for every newly added link.
+- **Step 5.3 Record:** `iwl_mld_config_tlc` leads to
+  `_iwl_mld_config_tlc_nan`, which sends TLC_MNG_CONFIG once per valid
+  NAN link chanctx.
+- **Step 5.4 Record:** The bug is reachable from userspace through NAN
+  schedule configuration on hardware with firmware that supports NAN.
+  `iwl_mld_nan_supported()` checks the firmware capability TLVs and
+  command versions.
+- **Step 5.5 Record:** The only other `iwl_mld_config_tlc` call in
+  `nan.c` (around line 952) is a different path, which the patch leaves
+  alone.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target tree | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138e`. The Makefile agrees. The exact-size allocator and
-direct address handoff are both present. [Kernel
-Makefile](/home/sasha/linux-cve/Makefile:2) |
-| 6.2 Backport difficulty | **Minor adaptation.** The unmodified
-upstream diff fails `git apply --check` in ordinary teardown. The
-adapted version passes the check against `HEAD`. I also applied it in
-two stages to temporary copies of the local source and compiled `qmi.o`
-after each stage. The checkout’s driver sources were untouched.
-[Allocation bookkeeping
-diff](/tmp/ath12k-alignment-v736.kQFsx8NF/01-track-allocation.diff) ·
-[Alignment diff](/tmp/ath12k-alignment-v736.kQFsx8NF/02-align-
-allocation.diff) |
-| 6.3 Equivalent fix | The local source and path-limited history show
-allocation reuse and smaller-chunk retry handling. Neither enforces the
-firmware-facing 64 KiB alignment. |
+## Phase 6: The local tree
 
-### Phase 7 — Subsystem context
+- **Step 6.1 Record:** The local tree is v7.3.6. The exact buggy code is
+  at `drivers/net/wireless/intel/iwlwifi/mld/nan.c:585-592`.
+- **Step 6.2 Record:** It applies cleanly.
+- **Step 6.3 Record:** Since v7.3 the only iwlwifi/mld change in this
+  tree is 13107a8c842e ("include VI packets in low latency detection"),
+  which is unrelated. No other fix for this bug is present.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the ath12k Wi-Fi driver.
-The exposure is on supported hardware using dynamic QMI target memory.
-The callback sends fixed-region devices through a separate assignment
-path. [Driver configuration](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/Kconfig:2) |
-| 7.2 Activity | The 20 most recent local ath12k history entries include
-DMA, IRQ, and resource-lifetime fixes. The driver is actively
-maintained, while this allocation behavior dates to its introduction. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **Step 7.1 Record:** This is a wireless driver, IMPORTANT tier. Intel
+  Wi-Fi is very common, but the NAN data path is a new, niche feature.
+- **Step 7.2 Record:** NAN support in iwlwifi/mld is under very active
+  development.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of ath12k devices running affected firmware in
-dynamic-memory mode. The local hardware table includes both tested
-chipsets. [WCN7850](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:451) ·
-[QCC2072](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:718) |
-| 8.2 Trigger | Firmware requests host memory and enough returned
-addresses are misaligned to exhaust its mapping budget. The call path is
-verified. The number of chunks needed, frequency in production, and
-unprivileged reachability are unverified. |
-| 8.3 Severity | **HIGH for the affected device.** The reported failure
-is a Wi-Fi firmware crash. The PCI driver handles firmware crash
-notifications through its recovery path. The evidence establishes no
-host panic or security impact from the reported TLB exhaustion. [PCI
-firmware crash handling](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath12k/mhi.c:145) |
-| 8.4 Trade-off | **High benefit, low-to-moderate regression risk.** The
-fix prevents a reported device crash on a normal firmware path. The
-costs are extra memory and another allocation attempt for misaligned
-chunks, plus the need to preserve correct DMA ownership through reload
-and teardown. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable decision
+- **Step 8.1 Record:** Only iwlwifi/mld users who run NAN with NAN data
+  peers, on firmware that advertises NAN, are affected.
+- **Step 8.2 Record:**
+  - **Trigger:** a NAN schedule update that adds a channel while an NDI
+    peer exists. That is a normal operation, not an error path.
+  - **Who can trigger it:** it needs NAN control privileges in
+    userspace.
+- **Step 8.3 Record:** The firmware asserts, which forces a firmware
+  dump and NIC restart and drops every Wi-Fi connection on the device.
+  Severity is MEDIUM-HIGH, a device-level crash.
+- **Step 8.4 Record:** The benefit is moderate, and the risk is very low
+  because the change only reorders a call on the NAN path. The trade-off
+  favours backporting.
 
-**9.1 Record:** The deciding evidence is the firmware team’s diagnosis,
-the exact matching host behavior in v7.3.6, hardware testing on two
-supported devices, and a build-verified local adaptation. The concerns
-are increased allocation pressure, the upstream diff’s size with
-context, and the stale-`paddr` detail addressed in the adaptation.
-Incident frequency and local hardware behavior remain unverified.
+## Phase 9: Synthesis
 
-**9.2 Record:**
+**Step 9.1 Record:**
+- **For:**
+  - It fixes a firmware assert in a normal operation.
+  - The buggy code is in v7.3.6.
+  - It is tiny and self-contained, applies cleanly, and went in through
+    the maintainer.
+- **Against:**
+  - NAN data is a new and niche feature.
+  - It was sent to -next rather than -fixes.
+  - Nobody has tested it on stable.
+- **Unresolved:**
+  - How many shipping firmware builds actually enable NAN.
+  - Whether anyone discussed it on the stable list.
 
-| Stable criterion | Result |
-|---|---|
-| Correct and tested | **PASS.** The padding covers the maximum offset,
-coherent frees use the original tuple, upstream records two hardware
-tests, and the local adaptation compiles. |
-| Real user-affecting bug | **PASS.** The author reports firmware TLB
-exhaustion and a device crash. The relevant host path exists locally. |
-| Important issue | **PASS.** Loss of Wi-Fi firmware operation is a
-serious device failure. |
-| Small and contained | **PASS for the split backport.** The change is
-confined to ath12k QMI. The single upstream diff exceeds the local
-rule’s 100-line limit with context. The two verified local diffs are 96
-and 81 lines including headers and context. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| No new feature or API | **PASS.** The change affects private
-allocation metadata and the address placed in the existing QMI response.
-|
-| Applies to this tree | **PASS with adaptation.** Both stages apply and
-compile against v7.3.6. |
+**Step 9.2 Record:** Stable rules checklist.
 
-**9.3 Record:** This qualifies as a firmware workaround for a hardware-
-specific crash.
+| # | Rule | Result | Evidence |
+|---|------|--------|----------|
+| 1 | Obviously correct | PASS | The order now matches what the firmware
+requires |
+| 2 | Real bug | PASS | The firmware asserts, per the author |
+| 3 | Important | PASS | Firmware crash and device restart |
+| 4 | Small | PASS | +5/−13 in one file |
+| 5 | No features | PASS | No new code paths |
+| 6 | Applies to the local tree | PASS | `git apply --check` is clean |
 
-**9.4 Record:** Backport the alignment fix to v7.3.6 using the local
-allocation and teardown interfaces. Its technical benefit is independent
-of the separate retry-threshold change.
+**Step 9.3 Record:** No exception category applies. It is a plain bug
+fix.
 
-### Verification
+**Step 9.4 Record:** This is a fix for a firmware assert in a code path
+that ships in this tree, with very low risk. The verdict is YES.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | A path-limited subject search located `f7f05c443361` on an
-upstream ref. `git show` matched the supplied subject, mechanism,
-firmware builds, and trailers. |
-| 2 | `git show --numstat --patch` confirmed six hunks and `+65/−18`.
-Read all three functions, the private structure, DMA documentation, and
-the PCI dump checks. Enumerated page-aligned offsets for 4, 8, 16, 32,
-and 64 KiB pages. In each case the maximum offset equaled `64 KiB −
-PAGE_SIZE`. |
-| 3 | Range-limited `git blame`, original-file inspection, and `git
-merge-base --is-ancestor` established the driver and helper release
-boundaries. Path-limited file, function, and author histories identified
-the reuse fix, the two series predecessors, and the author’s driver
-work. Checked the maintainer entry. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all six retrieved
-messages. Direct archive page fetches failed, including an HTTP 403 on
-retry. Mailbox queries recovered the original discussion. The exact-
-subject and list-filtered stable queries returned the archive’s no-match
-response. |
-| 5 | Semcode was unavailable. Searched the driver and read the QMI
-dispatcher, callback registration, allocator, event worker, response
-builder, ordinary and MLO cleanup, and sibling DMA-ring implementation.
-|
-| 6 | Checked `git describe HEAD`, the Makefile, source blobs, recent
-file history, and worktree differences. The original apply check failed.
-The adapted combined check passed. Both split diffs applied sequentially
-and produced an x86-64 `qmi.o` at each stage. The resulting source
-matched the combined adaptation. |
-| 7 | Read ath12k `Kconfig`, `MAINTAINERS`, hardware entries in
-`wifi7/hw.c`, and the last 20 path-limited driver commits. |
-| 8 | Cross-checked the author’s failure description against the local
-allocation, firmware response, and PCI recovery paths. Hardware testing
-is upstream-reported. Local validation covered compilation and source
-inspection. |
-| 9 | Read the checkout’s stable rules, counted the upstream diff with
-context, and measured both split diffs. No local firmware run,
-independent crash count, or direct unprivileged trigger was verified or
-used to justify the verdict. |
+## Verification
+
+- [Phase 1] Read the upstream commit 0a0e3d4923e0 in linux-next/master.
+  Tags are only author/maintainer SoBs and a Link:.
+- [Phase 2] Read the local `nan.c:573-610` and `:670-880`. The diff
+  context matches exactly.
+- [Phase 2] Read `tlc.c:640-720`. NAN TLC walks all valid NAN links that
+  have a chanctx.
+- [Phase 2] Read `sta.c:448-502`. The NAN station `link_mask` is built
+  from valid NAN links and is only updated by
+  `iwl_mld_add_modify_sta_cmd`.
+- [Phase 3] `git blame`: the TLC loop comes from bc2f28ead224, which
+  `describe --contains` places in v7.2-rc1.
+- [Phase 3] `git log 0a0e3d4923e0..linux-next/master -- nan.c tlc.c`: no
+  follow-up fix references this commit.
+- [Phase 3] `merge-base --is-ancestor`: the fix is not in HEAD.
+- [Phase 4] `b4 dig -a`: v1 only, patch 03/15 of the iwlwifi-next
+  series.
+- [Phase 4] `b4 dig -m`: 16 messages, no replies.
+- [Phase 5] `mac80211.c:371`: NAN is enabled only when
+  `iwl_mld_nan_supported()` (`nan.c:19`) finds the firmware
+  capabilities.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] `git apply --check` succeeds.
+- [Phase 6] `git log v7.3..HEAD -- mld/` shows one unrelated change.
+- [Phase 7] MAINTAINERS lists Miri Korenblit as iwlwifi maintainer.
+- UNVERIFIED: the lore/stable search (`lei q`) returned nothing.
+- UNVERIFIED: whether public linux-firmware releases enable NAN, which
+  decides how many users are exposed.
+- UNVERIFIED: the firmware-assert symptom rests on the author's
+  description. I did not reproduce it.
 
 **YES**
 
- drivers/net/wireless/ath/ath12k/qmi.c | 79 +++++++++++++++++++++------
- drivers/net/wireless/ath/ath12k/qmi.h |  4 ++
- 2 files changed, 65 insertions(+), 18 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/nan.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
-index 6ac78db67b8eb..2549a35be9eab 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.c
-+++ b/drivers/net/wireless/ath/ath12k/qmi.c
-@@ -14,6 +14,7 @@
- #include <linux/of_address.h>
- #include <linux/ioport.h>
- #include <linux/of_reserved_mem.h>
-+#include <linux/sizes.h>
- 
- #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
- #define HOST_CSTATE_BIT			0x04
-@@ -2583,20 +2584,28 @@ static void ath12k_qmi_free_mlo_mem_chunk(struct ath12k_base *ab,
- 		mlo_chunk->v.ioaddr = NULL;
- 	} else if (mlo_chunk->v.addr) {
- 		dma_free_coherent(ab->dev,
--				  mlo_chunk->size,
--				  mlo_chunk->v.addr,
--				  mlo_chunk->paddr);
-+				  mlo_chunk->total_size,
-+				  mlo_chunk->vaddr_unaligned,
-+				  mlo_chunk->paddr_unaligned);
-+		mlo_chunk->vaddr_unaligned = NULL;
- 		mlo_chunk->v.addr = NULL;
- 	}
- 
- 	mlo_chunk->paddr = 0;
-+	mlo_chunk->paddr_unaligned = 0;
- 	mlo_chunk->size = 0;
--	if (fixed_mem)
-+	mlo_chunk->total_size = 0;
-+
-+	if (fixed_mem) {
- 		chunk->v.ioaddr = NULL;
--	else
-+	} else {
- 		chunk->v.addr = NULL;
-+		chunk->vaddr_unaligned = NULL;
-+	}
- 	chunk->paddr = 0;
-+	chunk->paddr_unaligned = 0;
- 	chunk->size = 0;
-+	chunk->total_size = 0;
- }
- 
- static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
-@@ -2621,14 +2630,17 @@ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
- 				if (!chunk->v.addr)
- 					continue;
- 				dma_free_coherent(ab->dev,
--						  chunk->prev_size,
--						  chunk->v.addr,
--						  chunk->paddr);
-+						  chunk->total_size,
-+						  chunk->vaddr_unaligned,
-+						  chunk->paddr_unaligned);
-+				chunk->vaddr_unaligned = NULL;
- 				chunk->v.addr = NULL;
- 			}
- 
- 			chunk->paddr = 0;
-+			chunk->paddr_unaligned = 0;
- 			chunk->size = 0;
-+			chunk->total_size = 0;
- 		}
- 	}
- 
-@@ -2641,6 +2653,10 @@ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
- static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
- 				  struct target_mem_chunk *chunk)
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
+index dbe7a54a38b71..8853fcb2b4ecd 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
+@@ -576,21 +576,11 @@ static int iwl_mld_nan_link_set_active(struct iwl_mld *mld,
+ 				       bool active)
  {
-+	dma_addr_t paddr;
-+	size_t size;
-+	void *vaddr;
-+
- 	/* Firmware reloads in recovery/resume.
- 	 * In such cases, no need to allocate memory for FW again.
- 	 */
-@@ -2650,29 +2666,56 @@ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
- 			goto this_chunk_done;
+ 	struct iwl_link_config_cmd cmd;
+-	struct ieee80211_sta *sta;
+ 	int ret;
  
- 		/* cannot reuse the existing chunk */
--		dma_free_coherent(ab->dev, chunk->prev_size,
--				  chunk->v.addr, chunk->paddr);
-+		dma_free_coherent(ab->dev, chunk->total_size,
-+				  chunk->vaddr_unaligned, chunk->paddr_unaligned);
- 		chunk->v.addr = NULL;
-+		chunk->vaddr_unaligned = NULL;
-+		chunk->paddr_unaligned = 0;
-+		chunk->total_size = 0;
+ 	if (nan_link->active == active)
+ 		return 0;
+ 
+-	if (active) {
+-		for_each_station(sta, mld->hw) {
+-			struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
+-
+-			if (mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
+-				iwl_mld_config_tlc(mld, mld_sta->vif, sta);
+-		}
+-	}
+-
+ 	nan_link->active = active;
+ 
+ 	iwl_mld_nan_link_prep_cmd(mld, nan_link, &cmd,
+@@ -602,10 +592,8 @@ static int iwl_mld_nan_link_set_active(struct iwl_mld *mld,
+ 		return ret;
  	}
  
--	chunk->v.addr = dma_alloc_coherent(ab->dev,
--					   chunk->size,
--					   &chunk->paddr,
-+	/*
-+	 * Each unaligned chunk costs the firmware extra TLB entries when
-+	 * mapping it, and too many unaligned chunks exhaust the TLB and
-+	 * crash the firmware, so align the base to 64 KB. The DMA
-+	 * allocator only guarantees page alignment, but a natural
-+	 * allocation is often already 64 KB aligned. Try the exact size
-+	 * first and keep it when it happens to be aligned; only fall back
-+	 * to over-allocating and rounding up when it is not.
-+	 */
-+	size = chunk->size;
-+	vaddr = dma_alloc_coherent(ab->dev, size, &paddr,
-+				   GFP_KERNEL | __GFP_NOWARN);
-+	if (vaddr && !IS_ALIGNED(paddr, SZ_64K)) {
-+		dma_free_coherent(ab->dev, size, vaddr, paddr);
+-	if (!active) {
++	if (!active)
+ 		nan_link->chanctx = NULL;
+-		/* TODO: when FW is ready, Update phy in TLC to invalid after */
+-	}
+ 
+ 	return 0;
+ }
+@@ -847,6 +835,10 @@ void iwl_mld_nan_vif_cfg_changed(struct iwl_mld *mld,
+ 			if (mld_sta->sta_type == STATION_TYPE_NAN_PEER_NMI ||
+ 			    mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
+ 				iwl_mld_add_modify_sta_cmd(mld, &sta->deflink);
 +
-+		size = chunk->size + SZ_64K - PAGE_SIZE;
-+		vaddr = dma_alloc_coherent(ab->dev, size, &paddr,
- 					   GFP_KERNEL | __GFP_NOWARN);
--	if (!chunk->v.addr) {
-+	}
-+
-+	if (!vaddr) {
- 		if (chunk->size > ab->hw_params->qmi_max_chunk_size) {
- 			ab->qmi.target_mem_delayed = true;
- 			ath12k_warn(ab,
--				    "qmi dma allocation failed (%u B type %u), will try later with small size\n",
--				    chunk->size,
-+				    "qmi dma allocation failed (%zu B type %u), will try later with small size\n",
-+				    size,
- 				    chunk->type);
- 			ath12k_qmi_free_target_mem_chunk(ab);
- 			return -EAGAIN;
++			if (added_links &&
++			    mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
++				iwl_mld_config_tlc(mld, mld_sta->vif, sta);
  		}
--		ath12k_warn(ab, "memory allocation failure for %u size: %u\n",
--			    chunk->type, chunk->size);
-+		ath12k_warn(ab, "memory allocation failure for %u size: %zu\n",
-+			    chunk->type, size);
- 		return -ENOMEM;
- 	}
-+
-+	chunk->vaddr_unaligned = vaddr;
-+	chunk->paddr_unaligned = paddr;
-+	chunk->total_size = size;
-+
-+	chunk->paddr = ALIGN(paddr, SZ_64K);
-+	chunk->v.addr = (u8 *)vaddr + (chunk->paddr - paddr);
-+
- 	chunk->prev_type = chunk->type;
- 	chunk->prev_size = chunk->size;
- this_chunk_done:
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.h b/drivers/net/wireless/ath/ath12k/qmi.h
-index 6da10f3cb597c..1b1c88906f1e9 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.h
-+++ b/drivers/net/wireless/ath/ath12k/qmi.h
-@@ -100,6 +100,10 @@ struct target_mem_chunk {
- 		void __iomem *ioaddr;
- 		void *addr;
- 	} v;
-+
-+	dma_addr_t paddr_unaligned;
-+	void *vaddr_unaligned;
-+	u32 total_size;
- };
  
- struct target_info {
+ 		/*
 -- 
 2.53.0
 
