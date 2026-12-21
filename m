@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869376;
-	b=fldFtwQARZgyTWjTI/IKpcpDk0KR+TwWU3FRYp/llNAJlQMqG0VqEWIxsIU0f+UXtRB3
-	 vcn+WnwRY6yyr0nzdZfTjfxtrMu0U5ccuBz//4UdkWaL/zioeuNGdjIb9AyUaOIGVLK/W
-	 8RuWyJEdvijS3nCOq6/fiOz3aJyQm8GgIfqRGzZlcH7PX1Hw5tNmlNT5kqL8hRXwLV4ic
-	 vcJc1JI6GPOuAQ0aiAb50I79a+3u12M2xtyY9Zu1UwXHTuZoB8gE8fAm7GG/eEjVQQmA5
-	 Hn+etyG0IkwzaAep6WPQkAdMBtIdtA6T30wCYnS1Co81N1q6ogaxTo0Ae810o5hMVLA==
+	t=1797869850;
+	b=Ze796PZJB8GVVKe+kjIbB1Ud2Y4H1JLRWUwuPxiGLz3vJBjXUMtpTdyu7Vphaln4WPHd
+	 sTApkfp3eDw5kgWm6I3MaLiqVWJln3Pc/kZ+RFLEprIvaIuI7prNoeN08F1wwxM8d+5ex
+	 zJif2fKMPjwz7RxBKW1GaZ3eMVUrD1Mom3ns6Mksqj9MViHDUlgGfDDpwiNuIPts7hyv/
+	 vitYCqq4JQgU5Iln97yGYzjmdyawcSRDAI2j/+iPFpu1p/euqUxYJwlPLoHhwTorcwk/L
+	 cTy8osAHT7tZiVrsoOH4iUh+eO7WpWg5IQzZWJ+7THfQ7CrWvxyo3/wkIl5EwKKPOAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869376;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pwtOcuVIbO1Z/k/N+CHGSue3XrCK1G2nu7/UcGUqJXw=;
-	b=5VZJvf1QFPeOwp1c8MpwsdGzq8LcdZ8yMAeHIeYSABhbCpVP3eZwQfskMdFY8OZbuInF
-	 Uhh/Txgf+0L8LUVfaEGRjipq3HyhE/0kOZGbTFsWzIvtyCpf4DY5aDRWAj0Y7SjyqFfX0
-	 GodSE28NfWVZjSje+80tLSgcQwxQ89hnH1AAMuwnJaIRnnqnTe9dnsJA+whJiVNY4+7vD
-	 YeRd4lYzUUXYsW5YXKD31WD5bBO+9soQVh6Eyphr5MnwnWadLPfHvcdrGu1elDl1dwkNA
-	 j1dXeKza0bzjzKGdRvyI/G1fHGXfTDCNbsUFoVebDo+10IB0SvHWM9iOYRT0w9GUgNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869850;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=7Jtjq+9143/OWiEZHP3vmoB9alJeT+Sd0gl8IGPkFzk=;
+	b=wbOlNqTbdtnimUeiuNV+j90uteKDSgclIjGwaCE/xxXakBF85cIGcEOYP9UYp3k3sejy
+	 wFC7nXGl25ssfPsfefEajmvGjrxrcGeAjqb7Z/Ev/t4lDj/mYevLMdStKon4JQnwcD54t
+	 KzTXJ/sE+3aSl87p8dQARNujw4yWztIxtxLRSPTcmzfW1X04Fm4IQOwwOcKKlWARc/0Xj
+	 vcM9Ydk5TQdwJwPUqVEQuSbTIZTkzplluH/oVlOlcJwSnm6tUqMncoKirFuy1/EnGjkrt
+	 vozmdJ4+OaPnnAdM6PI6NxpWgz2VAFIdZiJVmfctXiotkQBByDTLdZn+MRQVJH1colA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDhiQ3pC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nerdworks.de;
+	spf=pass smtp.mailfrom=nerdworks.de;
+	dkim=pass header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=cMYoS7W8;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201C0606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 16:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45C7606A68B
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 16:17:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45C7606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nerdworks.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nerdworks.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDhiQ3pC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBD71F000DA
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 16:09:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797869375;
-	bh=pwtOcuVIbO1Z/k/N+CHGSue3XrCK1G2nu7/UcGUqJXw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nDhiQ3pClaGF4c1brWzi6fjYbVSZ2BEmYBds39GFIYsCEP9hhkIsrGF8uSHDqgDBd
-	 rlvk0SqPsgMIkeLviaXoAL/C5SSizDZLhfAjM3rsM16oiXdq4EgLBSGBYROUriY02t
-	 9ZqtBtUlJgBRp+GlavhpLYi3isrX8LB1YpQIbgYMSXEikcYPtWnK3hJTtKDlZ0CAFf
-	 +Ub9yCiy2XOW2/YiX6p7htV0exqmOgmFexLhtuRcAFqBjg8EU2U8KcLrd1DMpsqaCX
-	 Vvqguq9zZ2z5iQ+gNiFkE1xnONrN64BRaofVy5UfH1cvQy9WlSWCSqnT1SIpanwVd0
-	 HD1ZP00FOJIRQ==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so3490356e87.1
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 08:09:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHCJumI/bYS/ZoDw0NaS4NLCFTaHmGeeznOEoRDfqp0BBkPfSO9C9FWepuk1yClFFJYanJKEDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhREjVYWHW1bOqbwXDFpKElCPpf3sToIyoemQNhQAiHd7y+ANh
-	L4UvSCxNXMMcOAxnkyJq2ii/4nhGlVlE6I29i/muJmhGjNA8P1zr1+qzmECEnD8UsYx4Fh6T2P2
-	Ghcl5C3McVc2RXHT+SsdheDvnBP/psKY=
-X-Received: by 2002:a05:6512:3e14:b0:5c5:6579:33ea with SMTP id
- 2adb3069b0e04-5c580a58e5emr1789735e87.50.1797869374563; Mon, 21 Dec 2026
- 08:09:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=cMYoS7W8
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jtNh620gnzMlc5;
+	Mon, 21 Dec 2026 17:17:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nerdworks.de;
+	s=MBO0001; t=1797869846;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7Jtjq+9143/OWiEZHP3vmoB9alJeT+Sd0gl8IGPkFzk=;
+	b=cMYoS7W8T4x6no2Mp8CX0CXfH9XfAQ0YoBYq8Gl5e7UX3YkF0keHjIU7V++h6ZgfBe+DwT
+	4r2amyQ5YDhJ8MY7l08egs+OrOXivDWzJOjGbd8QiGhn/EWhOmx75PtC2fCmF40dyYaBC/
+	PMmY7zPv6ECZyVEnEmvyXZSeIDXw8N0qnHurmZu0h6EwDT25OIyvBCNcw4yBPandsdEbT3
+	EYuKp2IUnYVSWxttbdK5jCXAXlfbc2L52/dZu6EhxmiExG0haOtkTnBRi4gsjWt2H7yQkg
+	hmO6+ke/Z8lFQtM+b93ku9LBRmwvjVsuOqO46MRGMPB8GQSseG/sa8e6sTYYaA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of enno@nerdworks.de designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=enno@nerdworks.de
+From: Enno Richter <enno@nerdworks.de>
+To: Eelco Chaudron <echaudron@ovn.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Antony Antony <antony.antony@secunet.com>,
+	Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
+	Beniamino Galvani <b.galvani@gmail.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Enno Richter <enno@nerdworks.de>
+Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal to destination port
+Date: Mon, 21 Dec 2026 17:17:23 +0100
+Message-ID: <20261221161723.60358-1-enno@nerdworks.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <1C5185A3-AC87-4CB8-A6D2-9B49F1AFE9D1@ovn.org>
+References: <20261220053559.16002-1-enno@nerdworks.de> <20261220053559.16002-3-enno@nerdworks.de> <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com> <20261221134157.14895-1-enno@nerdworks.de> <59156bb8-4337-4f69-ba93-321216016da6@redhat.com> <1C5185A3-AC87-4CB8-A6D2-9B49F1AFE9D1@ovn.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,42 +90,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-gemini-ethernet-fixes-3-v12-0-5734fa072481@kernel.org> <20261220083434.6879bcf3@kernel.org>
-In-Reply-To: <20261220083434.6879bcf3@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 21 Dec 2026 17:09:19 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=ZyRDuRcf4=6exyyJqcK1dtUokz5Uki0WqMGm+BJVarw@mail.gmail.com>
-X-Gm-Features: Aa3M54pj4mkvX97iYbuAL2Jf84OrRIsvyHP5EWEwojVy0OUpUYlDM1VnTSIwul4
-Message-ID: <CAD++jL=ZyRDuRcf4=6exyyJqcK1dtUokz5Uki0WqMGm+BJVarw@mail.gmail.com>
-Subject: Re: [PATCH net-next v12 00/14] net: ethernet: cortina: Fix Gemini RX
- buffer management
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Hans Ulli Kroll <ulli.kroll@googlemail.com>, Willem de Bruijn <willemb@google.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Paolo Abeni <pabeni@redhat.com>, =?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
-	Myeonghun Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jtNh620gnzMlc5
 
-On Sun, Dec 20, 2026 at 5:34=E2=80=AFPM Jakub Kicinski <kuba@kernel.org> wr=
-ote:
-> On Thu, 17 Dec 2026 10:39:16 +0100 Linus Walleij wrote:
+On Mon, Dec 21, 2026 at 04:30:40PM +0100, Eelco Chaudron wrote:
+> On 21 Dec 2026, at 15:21, Paolo Abeni wrote:
+> 
+> > At very least the above needs explicit documentation, but I really
+> > suggest pursuing the explicit port-range configuration.
+> 
+> Hi Enno,
+> 
+> I agree with Paolo that excluding a specific source port in the kernel
+> is not the right approach. This should be fixed in userspace, in this
+> case OVS.
+> 
+> OVS can set IFLA_GENEVE_PORT_RANGE when it creates the Geneve device,
+> for example using the same range the OVS userspace datapath already
+> uses by default (32768-61000). This should still give enough entropy.
+> Older kernels would need commit e1f95b1992b8 ("geneve: Allow users to
+> specify source port range") backported, as Paolo mentioned.
+> 
+> Would you be willing to send a patch for this to ovs-dev? Setting the
+> range in dpif_netlink_rtnl_create(), and checking it in the matching
+> verify function, would probably be a good starting point. I'm happy
+> to review it there, and we can discuss the configuration details as
+> part of that review.
 
-> > The Gemini ethernet uses a custom software free queue shared by both
-> > ports. Its page metadata, DMA mappings and fragment references are not
-> > managed consistently as pages move through the free queue and RX queues=
-.
->
-> As much as I'd love to just apply this and move on - the findings on 7
-> looks new and not obvious in the 10 sec that I spent looking at this.
-> Since these are fixes feel free to switch to targeting net and you can
-> keep posting during the merge window.
+Hi Paolo, Eelco,
 
-It's chill, I know the stress we all feel about the different patches flyin=
-g.
+Thank you both for the clear feedback and direction.  That makes sense --
+I will drop this kernel patch series and move the fix to OVS instead.
 
-I will comb over them in the coming days and see what I can do about the
-new warnings.
+I have implemented and tested an OVS patch setting IFLA_GENEVE_PORT_RANGE
+to 32768-61000 in dpif_netlink_rtnl_create() and validating it in
+dpif_netlink_rtnl_geneve_verify() (with optional handling for older
+kernels without IFLA_GENEVE_PORT_RANGE), and will send it to
+dev@openvswitch.org shortly for review.
 
-Thanks Jakub!
-Linus Walleij
+Thanks,
+Enno
