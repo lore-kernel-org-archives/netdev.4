@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891959;
-	b=X9awPuinyP3QjjGYiXKhn/aICSWK0KSqiiiCrf40n57GMnq00iNfueg8c8AOwmIycoVi
-	 ftgZKY2g7POspCRu1IVnguDpTO4ZX8wV7JCyvSajckq7hL46VhkGcEWzQz+6PDNfZyvln
-	 wQksPKfTgQ7TNF+IOkuOm0aLnvWWy5oNGKnvJys1lhIy17mcosC//GU/YmYWFGbMZ1NUY
-	 2lJdXWvilwkXehNvKk1857NDY5Q9RuL3BOgwOfUY+pAI2J8Ku5r0b+PuPcYFGrAr2387q
-	 8XBwNIEn288Cn04aonqqXPLvLAN1H8ERI7eD33rb1lTGjtrFQHBz4nK+pCMmc4giUIA==
+	t=1797891960;
+	b=gumM0dTK9JELGfVPHWwvb9U7VFQlIIAf/w/JUN7EKNEKqXFw2f9W0HRCzLpu3lwz/Jbn
+	 RDF1/cImh9d8mxXhZKeYPIzyZYwpt8eQal0mVSA7ezAiiwjFwFsQmLDEKJXUWY4gILTxi
+	 xd2MBZzy/TV3ffoEyYzhK7CS8u9aJh/ywTToymxZ83HuUxmP73gEv/1ub7c+QrELD4Z1l
+	 dgc6pfPRviIzkBpu3+IN095zvMiHjVo/qJHham8WvTDvHuASqHvty2l6QcDrzmyfL04qs
+	 LPfobrJ20hnzNcSxvW9UotbONpxVTBo/76jWlI3fVPlNSbi5Zsd4nIehRmAlcHT+4wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=K4Id01+l1ANl4NorSDlKYaiE+9Bc+VtlGu0rmQUqgQM=;
-	b=fI4neaXaWAF+j+8aNDQs/J/B4YyXgaukT1QpNCIL7vVnxf25qbX6+Wea7UQ5zjX1WiJS
-	 ah5tYgYpcFStzEStVApS7yZnSg+3zXnfHXwik9LahuwAvmV4b0aMwdqLFhZ54mQAlZuYy
-	 x+ifr1otI4jk1c0hGpY2X/Y2rELrF+01Y2bMRH7hsZJKaTngPBFdQ7/W8SbjYT0lu/7OR
-	 1OwiscHva6UyH+xbONvrgAEAtCaWaZHjwKmfc6B38M6cTooOwXDaOrMcvHZGakWEPQNpN
-	 Mw4B2HKydIyMvMjDhkaeai5qbu2COcOIzPoXfGBk1gwNM8nRmpUPGdaSZWkyh7pCYfQ==
+	bh=y6f/Q4AkevWpAjFJVNEFbeQk1FxV5hiUqwlahFb6kfg=;
+	b=1Ojxgta6bUvo+BkfrWzY598oFTKOkLupHZzkY3vJdSdiUcs2Ink7hIUVdJgi/vSaV0Z3
+	 wiVmbi53cRCnI2jHajb9V1adMLuKSB7+cRQ1v/cejpxGVjJ+1LN8IJ7jrfA3nW/qs2DLK
+	 fy1Uay2DePafIfUnVcmGWSuWhu0klHD5t/r1VMs9F1rzCgznzjWPg3QMh2O4c4t/EKy69
+	 2206YEmLO8ehcMuj8xljXDpbUzgt9o+CNoRZAWKV6nge5OI1PYWqZCh2tZIZ/dfPc62Vp
+	 ulBb5l3dCpxiPR0e+bSwL0KRjiBFwe+kuqbiM4S8QK6f1ztn85SC0f8jmuvhaGuuaIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZnp2TJU;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oR+V5tB7;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED149606A338
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED149606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB68606A686
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB68606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZnp2TJU
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab327ff1bso124107eec.0
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:25:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oR+V5tB7
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa42d64daso376290eec.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:25:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891958; x=1798496758; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797891959; x=1798496759; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K4Id01+l1ANl4NorSDlKYaiE+9Bc+VtlGu0rmQUqgQM=;
-        b=iZnp2TJUxzJGGd4lenwh+g4l/UMLW3siHpV0m3NvnJCQXCsar57tAthf10uBx3Bg7M
-         hI0rSLgQf8GZPFoNS9DfOvK81gzDA2/VfsY6d68ukrsrwIiGqP/Yv/5p7Gdx1tFJ8b/H
-         yAicaDuUFtIhuFXJhUN1Ad3vt5pYLFzPN6+bKLy22EeMLpn7g+Uy+fjXE7Udzs427tW5
-         c/bWUkULjlYRtEzMxnjRm5+zYDE7bVE3C20CVvoLiu3Q5YJYccjqHo042oykj+sBpnZy
-         ZoMdbBsg4jM+VqTjRGfOrET4Zx5iLnRVmc8rQqjetwGxNYtNU1v9qTRdGV2jiyv+MLAq
-         m7lg==
+        bh=y6f/Q4AkevWpAjFJVNEFbeQk1FxV5hiUqwlahFb6kfg=;
+        b=oR+V5tB7+XR8riiHgWUKjRIwQmt6i4XjwYmfc5qBSmcYfWGH6UKsnYRC09Yw6LnSAI
+         qGVhDN85Srbu5f9zUrrzpsFm675dxKEUB7D8PT1hntuGqOPbl+sxfm3MCLuQonfX30B5
+         ZAmrePi5au2ujytnUWc6TzedEYxXS1MHT2gmcYv5ib7P0UovO8uxxHms8eJ7RSmanhD0
+         NPG4UGyF8ynAYDWuqV5db7gvl7Zy3c/1q25UiNJ7mRYpuDy2rzfGucA6fUPGcsEQg0H4
+         OGefFmWBz0wsPo2fgEojcgmIRW3In8/JeMelub6EJRLYnV8ttakvW5EGh8Sca58Mqn5p
+         fjYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891958; x=1798496758;
+        d=1e100.net; s=20260707; t=1797891959; x=1798496759;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K4Id01+l1ANl4NorSDlKYaiE+9Bc+VtlGu0rmQUqgQM=;
-        b=Lu73mNkQoGMZ1VzOuKQY+vCgQBwILUbqoJXiSetHSZCBjXmuh1YgzIpMglSmLCXTSs
-         EadkzlBT7+d/hXUKskLKdMWkuCu4WpTwFs31Rm9HiYq/6lCBTNsNyxRUCZH0wr7/pXYU
-         0sDQxvscvvJylHaYz1mQze72YBCj6dntQjgIorT+w0gfU18muSnPwHdoi1SI1srKuD08
-         A7ku92Sffuc+5aNdcIdLGoTvfYRMkbYf36ALpnO21MxurEQtW/g43jJd6dJivjhIBClV
-         0xL49X3XwmqUfBhoInC8mH+7zwsAGs6BTPBl3BAczFUQvbWwQXTWkp1eaAwhbuZk8uqh
-         U2ZA==
-X-Gm-Message-State: AB4q+uFHSDVDBsEbpInl7XEu27LLKwGtxZlrrywnSu7bljK4++y0cryJ
-	jxkYIiKdT/xn5ocfEtaJhYrzcRD6nkbh+5Uzdm3EHrHzyM5deHmb52ciXsvqiWpb
-X-Gm-Gg: AZFdTZfAhvUU65+hBNyBIKPOfI4poTjzJAZbUV/MPoPzJOm4LaOoDU5NJlo1sH0XQ9O
-	5PN5Lfb60BQ0zkko9ZHIuFbrxO5aEqPo2pHnKzTPfVXqy2VZvHvKQYLZE7IdJMRoUM6V8ayolKM
-	cEEtN6p3FA/Fi3ggKhcZLtbGgAHjGj5FlZo2te2B0/JrZRBnsvoGAri/vndZLQUQswk3cG0JEGT
-	VA7jvjwc5F6LeV+0Rnn1Aw5h3+hGRcFpGD+d3xi1siVrudsA8jga3xMSvDOzZ3yMr7jybYP3GWS
-	d8Po2KH0Aw2qciLATwuD7jnLWntFItHZnPCvVZI8Y0vli0at0EZ5MsgKWSwTZczvbMtgJhC//0S
-	2VNiB+6AF4V7jGEjy7L/U01IHXsurdez2QxdsQJufm4IkeeHG7tvpR2xmsgSG7HYMEIymRhajIq
-	a5lS7DxqwegDU6yxEc2m5p2mzCD2BCSN5AtAp+oV1RSS3hQJRKNx0McYXrB/vj+XQ0NEFjw2rKD
-	aV0zCRPgW88+vwPNV6d28jufgV6MKR3br8xkVyetLCxBcR8ZHUgDlXTQRcf+I5W6J7sl2NXdGtg
-	SxtWFJxhGOgzX6lrLnrFdFXCL+i1U7HDJSecJegER0An5IlIEwWlvN0MHrCFIFcN2+TSfczb6ZS
-	+qt9UrJQgsseNiPISyHjYQifDyIiK9WsndlaBzF1kmw6hbZ1HSoJp4RETe2uBGIzXLw==
-X-Received: by 2002:a05:7300:c8a:b0:38a:4653:4fd6 with SMTP id 5a478bee46e88-38ad48808d7mr2261803eec.15.1797891957593;
-        Mon, 21 Dec 2026 14:25:57 -0800 (PST)
+        bh=y6f/Q4AkevWpAjFJVNEFbeQk1FxV5hiUqwlahFb6kfg=;
+        b=hR6k3YHUlorUfZ8fZ3uFYwf8TJeKxBZjtGC/SwKnhjT8Kc2GRKnJzsxGdeUWdAdxCQ
+         UuXj8eb01jDSfU06TQNdXPuWUi/AWvMlhrXF6GLIDdb04535phhFHgfHWwsEETL+o+Br
+         0RHzkCzB4qEtHxtP5XVtRUjcF7Bd3pWyXVGSmhnc0cgYVpW23xiJ/u8FJWaSg6MpgZb9
+         6pp9WGYXNgCwrLJaEtrk3Ftw/cFtNji5AMdSbkwjwzX3+l7n0URVFsIGunq8Ra1JEiYI
+         ADvBZLTsY9/HDfuWkXilBYSPb4HyNOJJ1iHDWZCa+yQp9u1+Qxp8vGBHiaZzRKrv3+1y
+         sjMQ==
+X-Gm-Message-State: AB4q+uEWEKWvlXqabQq5dZqabMpeMTaTaVUzKBDkSyCLlb5D0GW6U3Qa
+	YsGB7C/jjOnU712qgKTCnfEjcx0Dyf+7DPtxYjSJ4EUOJr3YCeWeVW25bBAPQ79v
+X-Gm-Gg: AZFdTZf+M4upAFHLo96mDtolNh6k0GsjeWv8RuO0yZtPdXaCO9PXt2fzWPfaxv3V6xV
+	KEeH/SFsb2f20BRZayOygbzpwDxR6s6vtLKXUTrQ+1mA/bBp0ZPHfzh4U7OYNfbt6xle8lnxMd7
+	fnJD3Vg5a6pGxiQ9kqsW0ikx4WhhIFISgaAyRulUx5mVUUCf2Y0sJEvlJOF486k824aVWGdFDl/
+	cvqkbK5UY6eCU0zpjoiKCokUoQsqqB9AralYBmFiFIyPjwaKPPkQtxvrMrXgoA//jTd2e3DXQjx
+	hh/GBSaOe+qSdQP4cS142q/t7hB6Yt9dh6IFHFuJXqpJqrEl1fud8CdpicjOxozVHFu+B93a20U
+	1lQvibM4U+14zJAGUZ8aDvUgWQmnR0kw1lbXOUGF4DJAOpWqRe6usUG1p31trXNmn+u8cjXCEBn
+	NCXm8go8QXK2eaSwtuoIl+gT0LtPe3jaGvG8bVIgR7EyCuWygoChL8cQ27BDInO4dbk+mFg8JhO
+	fRUpVLw7Q4Hu9SMaiz0unXV6H0s7bQpg/rRkshP0GujjjPwBWFndzaXUBxHjmZM3811FsXgiOK/
+	uip0sd8jwXbWnGIg6YYP+ekuchuuPSyDmiOZZTEHpRrLF7G738tnXQYauuIoNVIbzqZa3es8RNc
+	SaS+jcXJL6Y9cYJRfk4WSO2Y5HlQzGIoDcecutE4FrBCmftiCoOIhBuDfqVlQj49zKQ==
+X-Received: by 2002:a05:7300:4354:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a9cfe6483mr12441326eec.5.1797891958651;
+        Mon, 21 Dec 2026 14:25:58 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:54e1:5940:431c:d33])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm29120516eec.13.2026.12.21.14.25.56
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm29120516eec.13.2026.12.21.14.25.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 14:25:57 -0800 (PST)
+        Mon, 21 Dec 2026 14:25:58 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -93,9 +93,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	magomedov.murat@gmail.com
-Subject: [RFC PATCH net-next 1/2] vxlan: use the device VNI for an FDB entry added with a source VNI
-Date: Mon, 21 Dec 2026 14:25:53 -0800
-Message-ID: <20261221222554.1077961-2-dave.seddon.ca@gmail.com>
+Subject: [RFC PATCH net-next 2/2] selftests: net: vxlan: test src_vni without external mode
+Date: Mon, 21 Dec 2026 14:25:54 -0800
+Message-ID: <20261221222554.1077961-3-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261221222554.1077961-1-dave.seddon.ca@gmail.com>
 References: <20261221222554.1077961-1-dave.seddon.ca@gmail.com>
@@ -110,94 +110,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On a VXLAN device without "external", vxlan_find_mac_rcu() looks up
-an FDB entry by MAC address and device VNI. vxlan_fdb_alloc() stores
-the source VNI from the request. If the two VNIs differ, the add
-succeeds but the lookup misses the entry.
+Add an FDB entry with src_vni 3000 on a VXLAN device with VNI 2000
+and no "external" flag. Omit src_vni in the following commands.
 
-I found this while testing bridge commands with nlcapgen. I reproduced
-it with bridge 7.2.0 on unmodified net-next at 73726e7bf8e6.
+Check that get finds the entry and a second add fails. Verify that
+replace succeeds, changes the destination and leaves one entry for
+the MAC. Check that delete removes the entry.
 
-  # ip link add vx0 type vxlan id 100 dstport 4789 nolearning
-  # mac=02:00:00:00:0b:01
-  # bridge fdb add $mac dev vx0 self dst 192.0.2.1 src_vni 300
-  # bridge fdb get $mac dev vx0 self
-  Error: Fdb entry not found.
-  # bridge fdb add $mac dev vx0 self dst 192.0.2.2
-  # bridge fdb show dev vx0 | grep "$mac"
-  02:00:00:00:0b:01 dst 192.0.2.2 self permanent
-  02:00:00:00:0b:01 dst 192.0.2.1 self permanent
-  # bridge fdb del $mac dev vx0 self
-  # bridge fdb show dev vx0 | grep "$mac"
-  02:00:00:00:0b:01 dst 192.0.2.1 self permanent
-
-Transmit uses the same lookup. With the first entry in place, I sent
-three pings to an address behind that MAC. The device dropped all
-three. With a default all-zero entry to 192.0.2.2 as well, the three
-frames went to 192.0.2.2 and not to 192.0.2.1.
-
-Commit 3ad7a4b141eb ("vxlan: support fdb and learning in
-COLLECT_METADATA mode") added NDA_SRC_VNI to distinguish entries for
-the same MAC on different VNIs. For FDB adds, bridge(8) says src_vni
-is used only in external mode.
-
-Before commit 1f763fa808e9 ("vxlan: Convert FDB table to rhashtable"),
-lookup without "external" used the MAC alone. On the parent of that
-commit, get found the entry, the second add failed with EEXIST and
-the delete left no entry. I reproduced the problem at that commit.
-
-Use the device VNI in vxlan_fdb_parse() on devices without "external".
-This gives insertion and lookup the same key and keeps accepting
-requests that worked before the conversion. Keep the length check for
-NDA_SRC_VNI. Leave external mode and the remote VNI unchanged.
-
-A flush by source VNI compares the stored value directly. Even before
-the conversion, a flush with src_vni 300 removed the first entry.
-With this change, src_vni 100 removes it and src_vni 300 leaves it
-in place. An unfiltered flush still removes it.
-
-I also tested a dynamic entry with an all-zero MAC and src_vni 300.
-Bringing the device down removed the entry both before the rhashtable
-conversion and on unpatched net-next. With this change the entry stays in
-the FDB because vxlan_fdb_is_default_entry() now matches it.
-
-Switchdev notifications now carry the device VNI. This can affect
-the VNI check in mlxsw and which entries are replayed to the driver.
-I did not test switchdev hardware.
-
-I ran the commands above and the pings in QEMU with KASAN and
-lockdep. With this change, get finds the entry, the second add fails
-with EEXIST, the delete leaves no entry and the three pings are
-answered through 192.0.2.1. The new selftest failed without this
-change and passed with it. An earlier run on net at 3a45af2378af, with
-two cabled ConnectX-4 Lx ports (mlx5) carrying the VXLAN packets, gave
-the same results.
+Without the previous patch, the first get fails.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- drivers/net/vxlan/vxlan_core.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../net/test_vxlan_fdb_changelink.sh          | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
-diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-index 33a5fabfe7bf..cbabc1c8e4d0 100644
---- a/drivers/net/vxlan/vxlan_core.c
-+++ b/drivers/net/vxlan/vxlan_core.c
-@@ -1215,10 +1215,13 @@ static int vxlan_fdb_parse(struct nlattr *tb[], struct vxlan_dev *vxlan,
- 			NL_SET_ERR_MSG(extack, "Invalid src vni");
- 			return -EINVAL;
- 		}
-+	}
-+
-+	/* Without collect metadata the FDB is keyed on the device's VNI */
-+	if (tb[NDA_SRC_VNI] && (cfg->flags & VXLAN_F_COLLECT_METADATA))
- 		*src_vni = cpu_to_be32(nla_get_u32(tb[NDA_SRC_VNI]));
--	} else {
-+	else
- 		*src_vni = cfg->vni;
--	}
+diff --git a/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh b/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh
+index 8b414d0edada..9bfcb73106fb 100755
+--- a/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh
++++ b/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh
+@@ -4,6 +4,7 @@
+ ALL_TESTS="
+ 	test_set_remote
+ 	test_change_mc_remote
++	test_src_vni
+ "
+ source lib.sh
  
- 	if (tb[NDA_IFINDEX]) {
- 		struct net_device *tdev;
+@@ -107,6 +108,52 @@ test_change_mc_remote()
+ 	log_test "MC group report after changing VXLAN remote MC->UC"
+ }
+ 
++# Without "external" the device has one VNI. An entry added with another
++# source VNI is still found, replaced and deleted without one.
++test_src_vni()
++{
++	local mac=02:00:00:00:0b:01
++	local dump n
++	local what="FDB entry added with a source VNI"
++
++	RET=0
++
++	if ! adf_ip_link_add vx up type vxlan id 2000 dstport 4789; then
++		check_err 1 "could not create vx"
++		log_test "$what"
++		return
++	fi
++
++	bridge fdb add $mac dev vx self dst 192.0.2.20 src_vni 3000
++	check_err $? "add with a source VNI failed"
++
++	bridge fdb get $mac dev vx self &> /dev/null
++	check_err $? "get did not find the entry"
++
++	bridge fdb add $mac dev vx self dst 192.0.2.30 &> /dev/null
++	check_fail $? "a second add of the same MAC was accepted"
++
++	bridge fdb replace $mac dev vx self dst 192.0.2.40
++	check_err $? "replace failed"
++	dump=$(bridge fdb show dev vx)
++	check_err $? "FDB dump after replace failed"
++	n=$(grep -c "^$mac " <<< "$dump")
++	((n == 1))
++	check_err $? "expected 1 entry after replace, got $n"
++	grep -Fq "$mac dst 192.0.2.40 " <<< "$dump"
++	check_err $? "replace did not change the remote"
++
++	bridge fdb del $mac dev vx self &> /dev/null
++	check_err $? "del did not find the entry"
++	dump=$(bridge fdb show dev vx)
++	check_err $? "FDB dump after del failed"
++	n=$(grep -c "^$mac " <<< "$dump")
++	((n == 0))
++	check_err $? "expected no entry after del, got $n"
++
++	log_test "$what"
++}
++
+ trap defer_scopes_cleanup EXIT
+ 
+ tests_run
 -- 
 2.56.0
 
