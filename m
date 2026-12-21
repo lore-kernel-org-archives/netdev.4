@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869287;
-	b=e+yqP73kBr9ZjZvB0akEf1Ngk0lrRK4Kz5cfcbYtfxHr7/rzuoMt2ExMWYzqnPK0vuPl
-	 ypSCogaSubtmFpeHgiAlAbtARbOtQC6iGrZ34yjIIuytWFKpSLzq3i5VWvdvQ9+UxY57B
-	 9gg6Qqbxn4acB/VY73mmgt0u8OQp/Qx9OBA2TDuN9wzSKGhznYp8JUCrd5R+m9A7wB39W
-	 AhEnxfaY8OKeR0gVVHWQWdmr8fPLEqrNB0innUHakOiBD1mKVc6RHbpQGwwlzBEekzq2o
-	 eeAmF6Cfeec2nTo1aKTQaua7NqosGY22fQim4eGDjVmHxhZnikBlNOkSUrLDPAQdcSA==
+	t=1797869368;
+	b=Ik8kheNPUwCFK2oDD5kDQywb9vshJkSxmdgVbAU6dAoCjlSEF3rPQty9vZ0mcsQwwoB3
+	 T753XKtMkZgfrToZ2Zf+zKNGo5biKdUrvEWIVOAgyelKMm8RDndM7hasMLVBTwq+bdJe+
+	 nkXnEv+EDz17H9y83uF/g65tpk5TUSqf9F+GrT2NpPKLUKapGpkW4t2/x+HOjvewtACxm
+	 XJqbD8O9mRQr3ojEP/Z4fUhYko1uhKp0iFHX8bGA/EpuMHtbVsjRHIRz4kHUb62hFeJAZ
+	 HQ+KzrxSts+pcaX7ilVOCa3fIpkwEpgRADmRoQC/cXXDKlNOfaiB0zcGXcO+77y0DuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869287;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=szfnNa6GUBbE5nEwFFP8CpcNb2MHJkho4rmR5FqZRa8=;
-	b=1HUoY3CR5HgxVoatkZRx8+2gQDQpaR4izRtvHGfV+fvAoi5/7DgoIPJrfkh6OaGY7qjP
-	 04psJQfKR5rN5eXxLFuUaVYd8iyk2yU53Bse3wjH7zK1iBWAHhLsAENNVO0z5Aeogxm5x
-	 /qf3U6DvdhYmbp7zFgWmjXkgiqDOZTKl/CUdkTF3ryDSUVVGYhoPKAmGjicOsYCTYNxBa
-	 V61h3K4FHhXl+gvQU5rXvSvZMRsyk1rH509Jq74Gm56m4Q7QjhR8Ix4MBKQ+06ogH4tsh
-	 8gVBMQnNMdqBTzNXuhyUmmklu18QGoY3NXXQN8rc5IeZQptK8kTqpScRJrtJ7uGEyvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869368;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EOjXApK14ylKstrttZUSIRbrAs4IxL9H79dmh3j6qRc=;
+	b=io2rMjP8y8pCSS+dtOgP2bBNpomWHoZSsh1c/CLilbL7X2QSrlOKCh2mocyQ4gNBFG+C
+	 PxrTTdgwd5w+akIf/i8c85d300tEEQQqxP/gj964RshfjTdzoMFmXt/PAA2LGdVa24PAK
+	 2PNDSmKX1tpW65ji7pAk+PwwfsmP/D+NLcd3vMgEySdigXr8hY2tOFJPA+3DR4NhORrPY
+	 kCR1TXr8tALJtmj3bxA76U9UOJ15kQexnyF3UfV6ByzfQHDei3OaBjb/+ezHsDbc1D98C
+	 Dr9+ajvYW5H+sutRUYH/m95Am3G2NBtAuLykQmnvqSuS1A7lbevKyLyxvBzvBlfjelQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ejkx0cbO;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 379CE606A333;
-	Mon, 21 Dec 2026 16:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379CE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zy+c2TSV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4716606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 16:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ejkx0cbO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=szfnNa6GUBbE5nEwFFP8CpcNb2MHJkho4rmR5FqZRa8=;
-	b=Ejkx0cbOsEqQWzEaslzRPn5tfj2XGA1W91VQCYhU4LkqT/TWKoyb2jmuZA++ta
-	zO892A5TI+UzTINbRjMiUDbuAFgu2RwzZqxysnwwFNDvSpCKUHe9e6wLLNMFUse8
-	prQ4uscTIHWkoLC/4ommsiyBQ8hFmKs2Z0Px7cfBe9NX0=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3LBfhTilrynqLAA--.55134S2;
-	Tue, 22 Dec 2026 00:08:01 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAH8undTilrmB8yAQ--.49448S2;
-	Tue, 22 Dec 2026 00:07:59 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [BUG] ice: lock inversion between rtnl, devlink, and vfs.table_lock
-Date: Tue, 22 Dec 2026 00:07:57 +0800
-Message-ID: <179786927792.243262.1910643588047344726@whu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zy+c2TSV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BC71F000DA;
+	Mon, 21 Dec 2026 16:09:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869368;
+	bh=EOjXApK14ylKstrttZUSIRbrAs4IxL9H79dmh3j6qRc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Zy+c2TSVG65XY3FwKZBltDg6jn1fn0Qlv9DoSRW8BZDIW+FzOcONcB1tgS12aDaYi
+	 4aBc7PkRyK/BG+2n4VSWFQdPJTKj7bEbRHP2jW+H1plIUlhQe6Ln0T5zyRJfwMN007
+	 20OR9KPS0QpMZXrCQczyd6XSvxkI4A7z1Q7WwCHEZPKrSxyOZrKPoSsYDrWZ6XxdT3
+	 1hADTyOxPaUmtBEs/Uc5u/tnbt2rdL3StNKUDS+qtBOipml8SxXaWzXba5PW8+vdi4
+	 dP6DMGungHoCzVn9t7tkjXuh7Ow8MrvVO3eSERXeLKoWW56bjXE5B+99ujknfLOYLt
+	 BKWbD8Gw3mEnw==
+Subject:
+ Re: [PATCH net] rocker: Annotate concurrent accesses to FDB ageing intervals
+From: netdev-bot+sashiko@kernel.org
+To: runyu.xiao@seu.edu.cn
+Cc: jiri@resnulli.us, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, qikeyu2017@gmail.com,
+ horms@kernel.org, sfeldma@gmail.com, idosch@mellanox.com,
+ netdev@vger.kernel.org, jianhao.xu@seu.edu.cn, ziwenwang@seu.edu.cn
+Date: Mon, 21 Dec 2026 16:09:27 +0000
+Message-ID: <179786936721.3147.4568861337494983344@kernel.org>
+In-Reply-To: <20261217152713.2521186-1-runyu.xiao@seu.edu.cn>
+References: <20261217152713.2521186-1-runyu.xiao@seu.edu.cn>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,141 +64,241 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgA3LBfhTilrynqLAA--.55134S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Gw4DtF4rZFW5AFW5Cw48WFg_yoW7uw15pr
-	ZagFy7Gr17Xa4jgw4DWw18ArW7Ww4DKr4UKr1IkF4rAa1rAryFqF1UK34fCFyrCrZrC3ZI
-	vFyqvw1xua1DJa7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2kKe7AKxV
-	WUAVWUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
-	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF
-	4lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r1q6r43MxkI
-	ecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2Iq
-	xVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42
-	IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY
-	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aV
-	CY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUTfHjUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUBGgAAs+
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-lock-ordering inversion in the ice driver involving rtnl_mutex, the
-devlink instance lock (devl_lock), pf->vfs.table_lock, and the switchdev
-bridge workqueue (br_offloads->wq / ice_eswitch_br_update_work).
+Critical: 0 · High: 0 (3) · Medium: 1 (1) · Low: 0
 
-I am sending this as a bug report rather than a patch because fixing it
-cleanly depends on the intended lock hierarchy between rtnl_mutex,
-devl_lock(devlink), and pf->vfs.table_lock across DCB/MQPRIO teardown
-and SR-IOV / switchdev VF setup and teardown.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-1. Lock order A: rtnl_mutex -> devl_lock -> pf->vfs.table_lock
---------------------------------------------------------------
-When configuring multiple traffic classes via ndo_setup_tc or DCBNL
-under rtnl_lock(), ice tears down the devlink rate tree:
+- [Medium] The patch says it annotates concurrent accesses to the FDB
+  ageing intervals, but one concurrent writer is still a plain store.
 
-  [caller holds rtnl_mutex]
-  - ice_setup_tc_mqprio_qdisc()
-      (drivers/net/ethernet/intel/ice/ice_main.c:9182)
-    or ice_pf_dcb_cfg() when num_tc > 1, e.g. from DCBNL ops in
-      drivers/net/ethernet/intel/ice/ice_dcb_nl.c:290,848,950,994
-      (drivers/net/ethernet/intel/ice/ice_dcb_lib.c:372)
-  -> ice_tear_down_devlink_rate_tree(pf)
-      (drivers/net/ethernet/intel/ice/devlink/devlink.c:692)
-    -> devl_lock(devlink)
-      (drivers/net/ethernet/intel/ice/devlink/devlink.c:700)
-    -> mutex_lock(&pf->vfs.table_lock)
-      (drivers/net/ethernet/intel/ice/devlink/devlink.c:701)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the FDB
+  cleanup timer can dereference a freed ofdpa_port.
+- [High] This problem wasn't introduced by this patch, but aged-out
+  learned FDB entries are leaked.
+- [High] This problem wasn't introduced by this patch, but learn/age-out
+  notification work items can run after their ofdpa_port and net_device…
+- [Medium] This problem wasn't introduced by this patch, but a cleanup
+  run that is already in progress can cancel the immediate run the…
 
-Note that ice_dcb_process_lldp_set_mib_change()
-(drivers/net/ethernet/intel/ice/ice_dcb_lib.c:1108) also acquires
-rtnl_lock() -> ice_pf_dcb_recfg() (:1119) -> ice_dcb_noncontig_cfg()
-(:764) -> ice_dcb_sw_dflt_cfg() (:716) -> ice_pf_dcb_cfg() (:667),
-though ice_dcb_sw_dflt_cfg() configures 1 TC so it does not enter the
-num_tc > 1 branch at ice_dcb_lib.c:366. However, the DCBNL and
-ice_setup_tc_mqprio_qdisc() paths do reach
-ice_tear_down_devlink_rate_tree() while holding rtnl_mutex.
+--
 
-2. Lock order B: pf->vfs.table_lock -> devl_lock -> rtnl_mutex
---------------------------------------------------------------
-Conversely, both SR-IOV VF enable (on error rollback) and SR-IOV VF
-teardown acquire pf->vfs.table_lock before devl_lock(devlink), and then
-wait on br_offloads->wq and acquire rtnl_lock():
+rocker: Annotate concurrent accesses to FDB ageing intervals
 
-  Path B1 (SR-IOV enable error path in switchdev mode):
-  ice_sriov_configure()
-      (drivers/net/ethernet/intel/ice/ice_sriov.c:1041)
-  -> ice_pci_sriov_ena() (ice_sriov.c:812)
-  -> ice_ena_vfs()
-    -> mutex_lock(&pf->vfs.table_lock) (ice_sriov.c:760)
-    -> ice_start_vfs() (ice_sriov.c:467, :776)
-      -> ice_eswitch_attach_vf() (ice_sriov.c:488)
-        -> devl_lock(devlink)
-            (drivers/net/ethernet/intel/ice/ice_eswitch.c:519)
-        -> ice_eswitch_attach() (ice_eswitch.c:455, :520)
-          -> [err_create_repr] ice_eswitch_disable_switchdev()
-              (ice_eswitch.c:328, :494)
-            -> ice_eswitch_br_offloads_deinit()
-                (ice_eswitch.c:330)
-              -> cancel_delayed_work_sync(&br_offloads->update_work)
-                  (drivers/net/ethernet/intel/ice/ice_eswitch_br.c:1239)
-              -> destroy_workqueue(br_offloads->wq)
-                  (ice_eswitch_br.c:1243)
-              -> rtnl_lock() (ice_eswitch_br.c:1249)
+This patch adds READ_ONCE() and WRITE_ONCE() annotations to the switch
+and port FDB ageing intervals. ofdpa_fdb_cleanup() reads them from the
+timer callback. ofdpa_port_attr_bridge_ageing_time_set() writes them when
+the bridge configuration changes.
 
-  Path B2 (SR-IOV VF teardown in switchdev mode):
-  ice_free_vfs()
-    -> mutex_lock(&pf->vfs.table_lock) (ice_sriov.c:154)
-    -> ice_eswitch_detach_vf() (ice_sriov.c:159)
-      -> devl_lock(devlink) (ice_eswitch.c:591)
-      -> ice_eswitch_detach() (ice_eswitch.c:552, :592)
-        -> ice_eswitch_disable_switchdev() (ice_eswitch.c:560)
-          -> ice_eswitch_br_offloads_deinit() (ice_eswitch.c:330)
-            -> cancel_delayed_work_sync / destroy_workqueue / rtnl_lock()
+> diff --git a/drivers/net/ethernet/rocker/rocker_ofdpa.c b/drivers/net/ethernet/rocker/rocker_ofdpa.c
+> index 1e0558bd78c3b..79d6317c83328 100644
+> --- a/drivers/net/ethernet/rocker/rocker_ofdpa.c
+> +++ b/drivers/net/ethernet/rocker/rocker_ofdpa.c
+> @@ -1972,7 +1972,7 @@ static void ofdpa_fdb_cleanup(struct timer_list *t)
+>  	struct ofdpa_port *ofdpa_port;
+>  	struct ofdpa_fdb_tbl_entry *entry;
+>  	struct hlist_node *tmp;
+> -	unsigned long next_timer = jiffies + ofdpa->ageing_time;
+> +	unsigned long next_timer = jiffies + READ_ONCE(ofdpa->ageing_time);
 
-  Meanwhile, br_offloads->update_work runs on br_offloads->wq:
-  ice_eswitch_br_update_work() (ice_eswitch_br.c:1276)
-  -> ice_eswitch_br_update() (ice_eswitch_br.c:1254, :1282)
-    -> rtnl_lock() (ice_eswitch_br.c:1262)
+[Severity: Medium]
+Is there still a writer of ofdpa->ageing_time without an annotation?
+ofdpa_init() arms the timer to fire right away, and only then sets the
+field with a plain store:
 
-There are two interlocking inversions here:
-1) devl_lock(devlink) vs pf->vfs.table_lock:
-   ice_tear_down_devlink_rate_tree() takes devl_lock -> vfs.table_lock,
-   whereas ice_ena_vfs() and ice_free_vfs() take vfs.table_lock ->
-   devl_lock.
-2) rtnl_mutex vs pf->vfs.table_lock / devl_lock / br_offloads->wq:
-   ndo_setup_tc / DCBNL hold rtnl_mutex while calling
-   ice_tear_down_devlink_rate_tree(), whereas VF enable/free paths hold
-   vfs.table_lock and devl_lock while synchronously flushing
-   br_offloads->update_work (which takes rtnl_lock()) and calling
-   rtnl_lock() directly in ice_eswitch_br_offloads_deinit().
+drivers/net/ethernet/rocker/rocker_ofdpa.c:ofdpa_init() {
+    ...
+	timer_setup(&ofdpa->fdb_cleanup_timer, ofdpa_fdb_cleanup, 0);
+	mod_timer(&ofdpa->fdb_cleanup_timer, jiffies);
 
-3. Questions and possible fix directions
-----------------------------------------
-Before proposing a patch, could maintainers clarify the intended lock
-ordering across rtnl_mutex, devl_lock(devlink), and pf->vfs.table_lock?
+	ofdpa->ageing_time = BR_DEFAULT_AGEING_TIME;
+    ...
+}
 
-Possible directions:
-1) Enforce a consistent order where devl_lock(devlink) (and rtnl_mutex,
-   when needed) is always taken outside pf->vfs.table_lock, or avoid
-   holding pf->vfs.table_lock across ice_eswitch_attach_vf() /
-   ice_eswitch_detach_vf() / ice_eswitch_br_offloads_deinit() (for
-   instance, by using VF references or moving switchdev representor
-   attach/detach and bridge offload teardown outside vfs.table_lock).
-2) In ice_tear_down_devlink_rate_tree(), check whether devl_lock()
-   must wrap pf->vfs.table_lock or whether VF rate leaves can be
-   collected or detached under an ordering compatible with SR-IOV
-   setup/teardown, and ensure rtnl_mutex is not nested inside
-   devl_lock / vfs.table_lock during ice_eswitch_br_offloads_deinit().
+The timer softirq can run ofdpa_fdb_cleanup() before that store. This
+can happen on IRQ exit on the same CPU, or on another CPU if
+ofdpa_init() is preempted and migrated.
 
-I have not reproduced this on hardware; it was found by code
-inspection against v7.4-rc4. Any guidance on the preferred locking
-hierarchy would be appreciated.
+rocker->wpriv comes from kzalloc() in rocker_world_init(), so the
+callback can read 0 and re-arm at round_jiffies_up(jiffies). fdb_tbl is
+still empty at that point, so nothing breaks at runtime. Still, only
+the reader side of this pair is annotated.
 
-Thanks.
+The commit message says:
 
+    The QEMU test also included fixes for port teardown and timer
+    initialization.
+
+Is that timer initialization fix needed before this patch? It isn't
+named here, so a backport that follows the Fixes: tags would still
+have the mismatch.
+
+Could the store move before mod_timer(), or at least use WRITE_ONCE()?
+Could the commit message also reference the companion patch?
+
+The plain store to ofdpa_port->ageing_time in ofdpa_port_pre_init()
+doesn't look concurrent. It runs before register_netdev(), so no FDB
+entry can reference the port yet.
+
+>  	unsigned long expires;
+>  	unsigned long lock_flags;
+>  	int flags = OFDPA_OP_FLAG_NOWAIT | OFDPA_OP_FLAG_REMOVE |
+> @@ -1985,7 +1985,7 @@ static void ofdpa_fdb_cleanup(struct timer_list *t)
+>  		if (!entry->learned)
+>  			continue;
+>  		ofdpa_port = entry->key.ofdpa_port;
+> -		expires = entry->touched + ofdpa_port->ageing_time;
+> +		expires = entry->touched + READ_ONCE(ofdpa_port->ageing_time);
+
+[Severity: High]
+This is a pre-existing issue, but can ofdpa_port point to a freed port
+here? Port teardown frees the ofdpa_port before the cleanup timer is
+stopped:
+
+rocker_remove_ports()
+    rocker_world_port_fini()
+        ofdpa_port_fini()
+            ofdpa_port_ig_tbl(ofdpa_port, OFDPA_OP_FLAG_REMOVE);
+    unregister_netdev()
+    rocker_world_port_post_fini()
+        kfree(rocker_port->wpriv);
+    free_netdev()
+...
+rocker_world_fini()
+    ofdpa_fini()
+        timer_delete_sync(&ofdpa->fdb_cleanup_timer);
+
+ofdpa_port_fini() doesn't remove the fdb_tbl entries whose
+key.ofdpa_port is this port. The only per-port purge is
+ofdpa_port_fdb_flush(), which runs on STP state changes.
+
+That flush returns early on the first ofdpa_port_fdb_learn() error,
+such as an ofdpa_flow_tbl_bridge() allocation failure or a
+rocker_cmd_exec() failure. Any entries it hasn't reached yet stay in
+the table.
+
+It can also race with ofdpa_port_ev_mac_vlan_seen(). That function
+runs in hard IRQ from rocker_event_irq_handler(), checks stp_state
+without synchronization, and can add a learned entry after the flush.
+
+If a learned entry survives, this READ_ONCE() reads freed memory. If
+the entry looks expired, the freed pointer then goes to
+ofdpa_port_fdb_learn(), which uses pport, bridge_dev and ofdpa and
+submits commands.
+
+The commit message says port teardown fixes exist separately, but they
+aren't part of this patch.
+
+>  		if (time_before_eq(expires, jiffies)) {
+>  			ofdpa_port_fdb_learn(ofdpa_port, flags,
+>  					     entry->key.addr,
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the learn work queued
+from here run after the ofdpa_port and its net_device are freed?
+ofdpa_port_fdb_learn() stores the raw pointer without taking a
+reference, then queues the work on system_wq:
+
+drivers/net/ethernet/rocker/rocker_ofdpa.c:ofdpa_port_fdb_learn() {
+    ...
+	lw->ofdpa_port = ofdpa_port;
+    ...
+	schedule_work(&lw->work);
+    ...
+}
+
+The work dereferences the pointer later:
+
+drivers/net/ethernet/rocker/rocker_ofdpa.c:ofdpa_port_fdb_learn_work() {
+    ...
+	rtnl_lock();
+	call_switchdev_notifiers(event, lw->ofdpa_port->dev, &info.info, NULL);
+	rtnl_unlock();
+    ...
+}
+
+Teardown never waits for this work. ofdpa_fini() only flushes
+rocker->rocker_owq, and only after all ports have been freed.
+
+A work item can be queued shortly before removal, from here or from the
+hard IRQ MAC_VLAN_SEEN path. It then blocks on RTNL while
+unregister_netdev() holds it.
+
+Once RTNL is released, rocker_remove_ports() goes on to kfree() the
+ofdpa_port and free_netdev() the device, and the work then runs on
+that freed memory.
+
+[Severity: High]
+This is a pre-existing issue, but does this path leak the aged-out
+struct ofdpa_fdb_tbl_entry? Right after this call the entry is only
+unlinked:
+
+drivers/net/ethernet/rocker/rocker_ofdpa.c:ofdpa_fdb_cleanup() {
+    ...
+			ofdpa_port_fdb_learn(ofdpa_port, flags,
+					     entry->key.addr,
+					     entry->key.vlan_id);
+			hash_del(&entry->entry);
+    ...
+}
+
+ofdpa_port_fdb() allocates each entry with kzalloc_obj(). Once the
+entry is out of the hash, nothing else points to it. The only place an
+FDB entry is freed is kfree(found) in the explicit-remove branch of
+ofdpa_port_fdb().
+
+ofdpa_port_fdb_flush() and ofdpa_fini() also call hash_del() without
+kfree(). ofdpa_fini() does the same for the flow, group, internal VLAN
+and neigh tables.
+
+Learning is on by default (BR_LEARNING in ofdpa_port_pre_init()). A
+peer that keeps sending frames with new source MACs creates entries
+that leak once they age out.
+
+> @@ -2505,12 +2505,13 @@ static int
+>  ofdpa_port_attr_bridge_ageing_time_set(struct rocker_port *rocker_port,
+>  				       u32 ageing_time)
+>  {
+> +	unsigned long ageing = clock_t_to_jiffies(ageing_time);
+>  	struct ofdpa_port *ofdpa_port = rocker_port->wpriv;
+>  	struct ofdpa *ofdpa = ofdpa_port->ofdpa;
+>  
+> -	ofdpa_port->ageing_time = clock_t_to_jiffies(ageing_time);
+> -	if (ofdpa_port->ageing_time < ofdpa->ageing_time)
+> -		ofdpa->ageing_time = ofdpa_port->ageing_time;
+> +	WRITE_ONCE(ofdpa_port->ageing_time, ageing);
+> +	if (ageing < READ_ONCE(ofdpa->ageing_time))
+> +		WRITE_ONCE(ofdpa->ageing_time, ageing);
+>  	mod_timer(&ofdpa_port->ofdpa->fdb_cleanup_timer, jiffies);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can a cleanup run that is
+already in progress cancel the immediate run requested here?
+
+Say ofdpa_fdb_cleanup() is running on another CPU and has already read
+the old intervals. This mod_timer() sets the timer to expire right
+away. The callback's last re-arm then replaces that with a later time
+computed from the old values:
+
+drivers/net/ethernet/rocker/rocker_ofdpa.c:ofdpa_fdb_cleanup() {
+    ...
+	mod_timer(&ofdpa->fdb_cleanup_timer, round_jiffies_up(next_timer));
+}
+
+A shorter ageing interval then may not take effect until the old
+minimum interval has passed. Learned FDB entries stay in hardware
+longer than configured.
+
+READ_ONCE()/WRITE_ONCE() don't change this ordering. Would it help to
+re-arm with timer_reduce() in the callback?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217152713.2521186-1-runyu.xiao%40seu.edu.cn
