@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873791;
-	b=rvZn0vDaZeJyiNpM3vkmLVJp+EChTNScCI1F44qkN5/TyWAmPQnRwVhLjcN2c1rAQEXK
-	 Tde3vZXwlYrEKk9IZX8V3yEfed9eRZLz9l2UDx5oEJzvp4yWyz0c/aZkbUMRu2QljMFZb
-	 13HT7M9am7HCLdiWiJb5cmVc5ak3+QqmQtZGDy4OPJTxmjQTo+i5KONYpP5FxOdqbzrgh
-	 qg1pULFIbmhcXPcHaKv7A1GtvzEP5tLMRtO4vF8ogJb+bR1X+dZ5EUgR0EWmeb/4klizm
-	 LnoU4DaJWzie5stNNlVJDM4DnTpSRa73exyZdu8DFi9ziE2vEnnYmVcTEIG7cpnAOXQ==
+	t=1797873822;
+	b=I1Nc0iidrmg9rekDQDX6zIJW/fIEn03jZHp8ZsBErnlVGcbTn8Ldu5VgDwgpE138IrF9
+	 CUDbzu0ImWnO9+MGuJyySiRRNVgLQ/PZxDmPz9J1UZL03BWAaR7WEJ4wtZ9/8YTj1BhX1
+	 g56zlEEe8hmZYFWtzKy9F1H1+f1ffEjeVGnGNsYmus0X3bFeWvOIX0fTyQ7D6tPNM6Sii
+	 i0P2T7scvyhmzGXdvg59atfvB/exj8q8ruvZt0JXsFLtFU1FMsIKL6FFfJ4z1KGVsn/BG
+	 ryv5mGVwWWi/ZkFhl1g957EYlojeVpd1YMcMlevTPVjGM0ZBX8kZhP+upqp4HLQLwIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
-	b=D3Oxk1ltS/HgWuVK0z7lpvYpAeCwWgdB4EWaJzPmodbaxRtElBHuGAUXM+q8Wuy8NUk9
-	 eZtPZqmK7wW0PrzelpP/jZocOwW8zu3pCEaIY7YexnbxHqZlkaEuao/Tdpf5/OOZAdwgm
-	 cxzxkztdBFI4LMpmYSpdjbbwCS7H1ICBozYUMJ6CcR51O5Fo+KcUMySkWbOwHhk8hN3Sv
-	 44CT4tzakDN4/4tvKIqobNN7k6nGZs9A955KFEUjmnm05fzfpdj2ThAqghYOptLnle5e/
-	 7f/piIl/cdyxuaIvPmIhF8EajKrlz4QQFmt0agHB6l4dAJiemFO9HxcSv6/DkaHQ1Xw==
+	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	b=tohq2aPn8WrFK6ddYiXnQkOao+ED2ajqd2bh2lG0sLWACuPXigajYmbRVOj6fRc2t9Gr
+	 eCCIj1MERb1CfCMTCXIrsjDl4yateOeCJTZxO8KmdZx6fs2M2CwEVlqWZgpGYr3itbxiP
+	 lnbQVFnZEb3UC7AguCl0dm0h803UYFc/ZM0vmiRsH89lrcd4zEF2f18EKIcqN9SRWqioS
+	 bmtBvbx5NneqsCZ3kR1tlgsV7dHQZDYuE2FCoPX1CgNiMUBDkzQiUJQDKP2ODbmeIBCmc
+	 qdJcGSzB5QOGvID96AgNaNbYrbTXcZMei/GCm+p5YePDmFF6BsQCm72TVC8pIF3+hsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VL/LlNbu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF799607204C;
-	Mon, 21 Dec 2026 17:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22326084258;
+	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL/LlNbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9F11F000DA;
-	Mon, 21 Dec 2026 17:23:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AD61F00AC4;
+	Mon, 21 Dec 2026 17:23:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873791;
-	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
+	s=k20260515; t=1797873822;
+	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VL/LlNbuey/KDMPI+7nxGHoVASDTR+x+Fes1xTYlsqL19nAHj+H5VWEakhbbKRX4K
-	 OZ4cNgaU/3l7fF5GLbAQ1F4YctJQqKcSi6/tAILTyjWbV9cN3Pjf+ORiKVS8pAekDb
-	 XSKy71vPkGtPz1n93FHF730t1LfH2fjMKoUVDO+6yvbM6gQGH/Gvl9ftmRCjzNHLGP
-	 rWQydue0qFIWuxclZPMEGsb6OIQLE0D+N/dpxQflr0oVtEkITKxanXKW4Dn0aifeXF
-	 7gQjP7C8pLknRP8lF4nPm9oRn7kbihGidmUITRmEipsQhjFbHEAFmRTp06a82DMeuU
-	 KXvUD3G99FjqA==
+	b=d5mOsZHrkzq3vW6q9SWFiWx7h6K1KPEjriTqVuaT4u2F1H+PaGUBw+giYvTnZH/Cv
+	 i0eLe8WzqHO12SjmYXejshxEScwY3dAy2bSNMs4RNhnMTfaGmPLzR/UNWeGdApHhl6
+	 l96ZOrJDaYwOGPlIRB98jCJEji9xxO4npbeXRkB0wi4zSRh9xUshoqfLkVPMvzL7xT
+	 6utruT3RzZIywHOQv/d35PGweXRxuxeB4CiUSLXj2IO7d6w27q6rLIJovwWTP91Hv9
+	 jcbup7vJjKDupbg1eY5ZiK1IogjOatofzowRmnaPlBmdqpLXd1zCODTwT4GXNcrwk6
+	 mlJXVOvHq8l6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	corbet@lwn.net,
+	jiri@nvidia.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound histogram debugfs output
-Date: Mon, 21 Dec 2026 11:53:59 -0500
-Message-ID: <20261221171316.1184659-324-sashal@kernel.org>
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] devlink: fix the enum behind DEVLINK_ATTR_RELOAD_LIMITS
+Date: Mon, 21 Dec 2026 11:54:15 -0500
+Message-ID: <20261221171316.1184659-340-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,379 +74,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 5033daff1534a586536ee6e7f70f6886122464c5 ]
+[ Upstream commit 6c53effab88df871c5196b4f026cdac6943283e2 ]
 
-nxpwifi_histogram_read() writes histogram entries to a PAGE_SIZE buffer.
-Each entry is formatted with sprintf(), so enough populated buckets can
-write past the allocation.
+DEVLINK_ATTR_RELOAD_LIMITS carries enum devlink_reload_limit, the spec
+says enum devlink_reload_action. The two are unrelated, and have
+a different set of values (bits 1, 2 vs bits 0, 1).
 
-Use scnprintf() with the remaining buffer space when formatting the
-histogram.
+AFAICT this is a cosmetic change - both DEVLINK_RELOAD_LIMIT_UNSPEC
+and the out of bounds bit 2 will be rejected either way because drivers
+don't declare them as supported. User will see either a policy
+validation failure or "Requested limit is not supported by the driver".
 
-Assisted-by: LLM
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+While at it annotate the right enum for reload-stats-limit
+
+Link: https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5033daff1534a` to the checked-out Linux v7.3.6 tree.** Its
-histogram reader contains the exact nine unbounded writes the patch
-replaces. A sufficiently large report can overwrite kernel memory before
-the read returns. The patch applies cleanly, and I compiled the patched
-object against this checkout. The functional trade-off is that an
-oversized report ends at `PAGE_SIZE - 1` bytes and can stop partway
-through a line.
+**Backport `6c53effab88df` to the checked-out v7.3.6 tree.** The current
+kernel rejects the documented `devlink dev reload DEV action fw_activate
+limit no_reset` request before the driver sees it. iproute2 sends
+selector `0x3` and value `0x2`. In a focused test using v7.3.6’s own
+validator, that request returned `-EINVAL` with the current policy and
+passed with the candidate. This restores an existing administrative
+operation on supporting devices. [iproute2 request encoder](https://gith
+ub.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L2476-L2483) ·
+[Kernel reload documentation](/home/sasha/linux-
+cve/Documentation/networking/devlink/devlink-reload.rst:49) · [Bitfield
+validator](/home/sasha/linux-cve/lib/nlattr.c:66)
 
-### Phase 1 · Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: nxpwifi`. The verb is **bound**. The
-stated intent is to keep histogram output inside its allocated page. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` · `Reviewed-by: Jeff Chen
-<jeff.chen_1@nxp.com>` · `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. These are all the trailers. |
-| 1.3 Body | The author identifies a one-page allocation followed by
-repeated `sprintf()` calls. Enough populated buckets produce an out-of-
-bounds write. The message gives no affected version, crash trace, or
-observed failure. |
-| 1.4 Hidden fix | The message explicitly describes a memory-safety bug.
-“Bound” refers to enforcing the allocation limit on every append. |
-
-### Phase 2 · Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/nxp/nxpwifi/debugfs.c`, with 17 insertions and 12
-deletions in `nxpwifi_histogram_read()`. |
-| 2.2 Before and after | The single hunk converts nine append sites.
-Four print the sample count, rate legend, and either the 11ac legend or
-a newline. Five print the base rates, 11ac rates, SNR, noise floor, and
-signal strength. Each now supplies the remaining page capacity to
-`scnprintf()`. All are on the normal read path. |
-| 2.3 Mechanism | The reader formats the report **before**
-`simple_read_from_buffer()` applies the caller’s byte count. A short
-read therefore offers no protection. A static calculation from the local
-format string and array size gives 6,556 bytes for the signal-strength
-table alone if all its counters are one. The checkout’s configured page
-size is 4,096 bytes. This is a capacity calculation, not a hardware
-observation. |
-| 2.4 Quality | With `r` bytes remaining, the kernel’s `scnprintf()`
-advances the cursor by at most `r - 1`. Once only the terminator fits,
-subsequent calls advance by zero. This bounds both the writes and the
-length passed to the copy helper. Reports that fit retain their
-formatting. [Local reader](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193) · [Formatter
-implementation](/home/sasha/linux-cve/lib/vsprintf.c:3011) |
+| 1.1 Subject | Subsystem `devlink`. Action `fix`. The stated intent is
+to associate `DEVLINK_ATTR_RELOAD_LIMITS` with the reload-limit enum. |
+| 1.2 Tags | The complete trailers are `Link:
+https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
+| 1.3 Body | The author identifies the wrong enum and expects only a
+difference in where unsupported values are rejected. The body also
+mentions annotating the statistics attribute. It gives no affected
+version, crash trace, or user report. |
+| 1.4 Hidden impact | The body considers which **value** bits drivers
+support. Netlink also validates the **selector** independently. iproute2
+sets selector bit 0 while leaving value bit 0 clear. That distinction
+explains the failure of a valid request. |
 
-### Phase 3 · Git history
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Every original append and the page allocation trace to
-Jeff Chen’s `73b01e57ed3e3`, “wifi: nxp: add nxpwifi driver for IW61x.”
-Ancestry checks place its first mainline release in v7.3. It is present
-in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit confirms it added the driver
-and reader together. No later commit on the path to local `HEAD` changed
-this file. |
-| 3.3 File history | The local file history contains only the driver
-introduction. On the candidate’s upstream history, the histogram change
-is the next commit touching this file. It was submitted as patch 1 of 2.
+| 2.1 Inventory | `Documentation/netlink/specs/devlink.yaml` changes by
++14/−1 and `net/devlink/netlink_gen.c` by +1/−1. Total +15/−2. The only
+changed C object is the static policy table `devlink_reload_nl_policy`.
 |
-| 3.4 Author | The NXP wireless path search found this candidate as
-Heyang Tan’s only commit through the candidate revision and no commits
-by Tan on local `HEAD`. `MAINTAINERS` lists reviewer Jeff Chen as the
-driver maintainer and Francesco Dolcini as a reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The patch needs only the existing reader and
-`scnprintf()`, which the same file already uses. It applies
-independently of patch 2. |
+| 2.2 Hunks | The first YAML hunk defines `reload-limit` with `unspec=0`
+and `no-reset=1`. The second assigns that enum to the request bitfield.
+The third assigns it to the `u8` statistics field. The generated C hunk
+changes the request mask from `0x6` to `0x3`. |
+| 2.3 Mechanism | Request-validation logic error. For selector `0x3`,
+the existing check evaluates `0x3 & ~0x6` to `0x1` and returns
+`-EINVAL`. With mask `0x3`, validation passes and the handler extracts
+`0x2 & 0x3 = 0x2`, selecting `NO_RESET` alone. |
+| 2.4 Quality | The new mask matches `DEVLINK_RELOAD_LIMITS_VALID_MASK`
+in the local UAPI. The compatibility risk is specific: a client sending
+undefined selector bit 2 alongside a valid value can now receive
+`-EINVAL`. The statistics annotation also changes how schema-aware tools
+can display the existing `u8`. [UAPI definition](/home/sasha/linux-
+cve/include/uapi/linux/devlink.h:370) |
 
-### Phase 4 · Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
-patch ID to v3 1/2. It found v2 and v3, and the newer-revision check
-found no later submission. On v2, Dolcini requested separate fixes and
-clearer commit messages, and questioned the lack of runtime testing. On
-v3, Chen reviewed the bounded formatter and suggested `seq_file` as a
-longer-term option. I found no v3 objection or stable nomination in the
-thread. [v2 discussion](https://lore.kernel.org/linux-
-wireless/20260918131537.904-1-thy15333007817@163.com/) · [v3
-review](https://lore.kernel.org/linux-
-wireless/arDmCFfgOGThdGxX@nxpwireless-Inspiron-14-Plus-7440/) |
-| 4.2 Recipients | `b4 dig -w` identified Heyang Tan, Jeff Chen,
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`.
-Chen supplied the `Reviewed-by`. [Original
-patch](https://lore.kernel.org/linux-
-wireless/20260919040253.590-2-thy15333007817@163.com/) |
-| 4.3 Bug report and testing | There is no linked incident or named
-reporter. The author reported an x86-64 build with `CONFIG_NXPWIFI=m`,
-`CONFIG_CFG80211=m`, and `CONFIG_DEBUG_FS=y`. In v2 the author
-explicitly said they lacked hardware and had no KASAN reproduction. The
-number of affected users is unknown. [Testing
-record](https://lore.kernel.org/linux-
-wireless/20260919040253.590-1-thy15333007817@163.com/) · [Author’s
-runtime-test disclosure](https://lore.kernel.org/linux-
-wireless/20260918131537.904-1-thy15333007817@163.com/) |
-| 4.4 Series | Patch 2 bounds a separate debug-info formatter also used
-for firmware dumps. The histogram reader does not call that helper.
-[Companion patch](https://lore.kernel.org/linux-
-wireless/20260919044439.1042-1-thy15333007817@163.com/) |
-| 4.5 Stable discussion | Searches by subject and reader name yielded no
-matching stable-list discussion. Direct archive access failed, and the
-b4 archive searches returned 404. A separate stable discussion or
-objection remains unverified. |
-
-### Phase 5 · Code semantics
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `nxpwifi_histogram_read()` is the sole
-function changed. |
-| 5.2 Callers | `NXPWIFI_DFS_FILE_OPS(histogram)` installs it as the
-file’s `.read` callback. `nxpwifi_add_virtual_intf()` calls
-`nxpwifi_dev_debugfs_init()` after network-device registration to create
-the per-interface file. [File operations and
-registration](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Interface
-setup](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:2516) |
-| 5.3 Callees | The reader calls `get_zeroed_page()`, reads atomic
-counters, formats them, calls `simple_read_from_buffer()`, and frees the
-page. The copy helper trusts the available length supplied by the
-reader. [Copy helper](/home/sasha/linux-cve/fs/libfs.c:1143) |
-| 5.4 Reachability | Receive processing feeds the counters through
-`nxpwifi_hist_data_add()` and `nxpwifi_hist_data_set()`. A userspace
-read of the accessible histogram file invokes the formatter through VFS
-and debugfs, in the reader’s process context. [Receive
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:149) · [Counter
-updates](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1080) |
-| 5.5 Similar patterns | The same file already uses remaining-capacity
-`scnprintf()` in `nxpwifi_rdeeprom_read()`. The neighboring
-`nxpwifi_debug_read()` uses the separate helper discussed in patch 2.
-[Existing bounded append](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:624) |
+| 3.1 Blame | `f2f9dd164db079` introduced both the wrong YAML enum and
+generated mask `6`. Its parent used the UAPI mask in the handwritten
+policy. `cebe7306073d4` removed the old small-ops table. The generated
+reload policy was in use by v6.7-rc1, and both commits are ancestors of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the blame-identified commit shows the error arose when
+devlink commands were described for generated split operations. |
+| 3.3 File history | Recent changes include devlink index support,
+resource dumping, and nested-device descriptions. The candidate is the
+first patch in its series and needs none of those other series patches
+to correct this mask. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a general
+networking maintainer and Jiri Pirko as the devlink maintainer. Path-
+limited author history also shows Kicinski maintaining this
+specification, including its nested-device descriptions. |
+| 3.5 Prerequisites | The local tree already has the UAPI enum,
+`bitfield32` generator support, reload handler, and statistics field.
+Applying the candidate by itself and regenerating the C policy confirmed
+it is standalone. |
 
-### Phase 6 · Local applicability
+### Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The local `debugfs.c` blob is `ccaf0eae37e3d`,
-identical to the upstream patch’s preimage. All nine unbounded sites are
-present. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` succeeded. I also compiled the patched `debugfs.o` against
-this checkout’s configured x86-64 headers in a temporary directory. No
-source adjustment was needed. |
-| 6.3 Equivalent fixes | The unchanged preimage, the local file history,
-and inspection of the reader confirm that this checkout has no
-equivalent bound. |
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It found v1 1/8 on September 10 and v2 1/9 on September 15, 2026. For
+this patch, v2 added the commit-message sentence about statistics. In v2
+review, Sashiko identified the full-selector failure and suggested a
+`Fixes:` tag. Kicinski replied that bit 1 was the only practically
+useful limit. The iproute2 encoder confirms the selected value is bit 1
+**and** the selector includes bit 0. [v1](https://lore.kernel.org/netdev
+/20260910200312.2665792-2-kuba@kernel.org/) · [v2](https://lore.kernel.o
+rg/netdev/20260915161341.1053476-2-kuba@kernel.org/) · [Author’s reply](
+https://lore.kernel.org/netdev/20260917181926.5bb21a6b@kernel.org/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that netdev, Jiri Pirko,
+networking maintainers, and driver contributors were included. The
+retrieved discussion contains automated review and the author’s
+response. It establishes neither an independent human test nor a formal
+NAK. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+selector issue was raised in review. I found no independent field report
+or affected-user count. |
+| 4.4 Series | The other v2 patches concern port, nested-device, region,
+line-card, padding, and rate attributes. The local application and
+regeneration checks succeeded with patch 1 alone. [Series cover letter](
+https://lore.kernel.org/netdev/20260915161341.1053476-1-
+kuba@kernel.org/) |
+| 4.5 Stable discussion | The reviewer explicitly raised stable-backport
+implications on netdev. The successful stable-list search returned
+unrelated results, and narrower archive queries encountered server
+errors. A separate stable-list request remains unverified. [Review messa
+ge](https://lore.kernel.org/netdev/178958611873.22033.170375096187910352
+32@kernel.org/) |
 
-### Phase 7 · Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code is a diagnostic read in the NXP IW61x wireless driver. |
-| 7.2 Activity | The last 20 local NXP wireless path commits include
-fixes to SDIO timeouts, beacon parsing, and error handling. The driver
-is actively maintained, while the histogram reader dates unchanged to
-its introduction. |
-
-### Phase 8 · Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the supported NXP hardware with
-`CONFIG_NXPWIFI` and `CONFIG_DEBUG_FS` can expose the file. The
-checkout’s `.config` enables debugfs and leaves NXPWIFI disabled. The
-verdict covers users who enable this supported driver in the same source
-tree. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:2) · [Build
-rule](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Makefile:33) |
-| 8.2 Trigger and access | An authorized reader opens the histogram
-after enough counters have accumulated to produce an oversized report.
-The file is `0644`, but the debugfs root defaults to `0700`.
-Unprivileged reachability depends on mount and directory permissions.
-Trigger frequency on hardware is unknown. [Debugfs access
-rules](/home/sasha/linux-cve/Documentation/filesystems/debugfs.rst:25) |
-| 8.3 Severity | **CRITICAL consequence** under the supplied rubric.
-Exceeding the allocation writes into adjacent kernel memory. The
-evidence establishes the write mechanism. No observed panic or privilege
-escalation was verified. |
-| 8.4 Trade-off | **High benefit for affected systems, low backport
-risk.** The fix removes a kernel memory overwrite from a supported
-diagnostic operation. Its cost is truncation of oversized diagnostics,
-potentially mid-line. The diff introduces no locking, allocation, or
-interface change. |
-
-### Phase 9 · Synthesis
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence balance | The decisive evidence is the exact local
-preimage, a verifiable capacity mismatch, complete coverage of the
-append sites, maintainer review, and successful application and
-compilation. The limitations are restricted default access, loss of
-trailing diagnostic text, and absence of hardware runtime testing. |
-| 9.2 Stable rules | All six criteria pass as detailed below. [Local
-stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a kernel memory-
-corruption fix. |
-| 9.4 Decision | Backport the histogram patch independently to this
+| 5.1 Affected code | No function body changes. `DEVLINK_CMD_RELOAD`
+references the modified `devlink_reload_nl_policy` table and dispatches
+to `devlink_nl_reload_doit()`. [Operation
+registration](/home/sasha/linux-cve/net/devlink/netlink_gen.c:992) |
+| 5.2 Callers | Generic Netlink parses the request attributes before
+invoking the operation’s `pre_doit` and `doit` callbacks. A policy
+failure returns immediately. [Dispatch](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1092) |
+| 5.3 Callees | `validate_nla_bitfield32()` checks selector, value, and
+their consistency. Once parsing succeeds, `devlink_nl_reload_doit()`
+checks the selected limit, driver support, and action/limit combination
+before calling `devlink_reload()`. Statistics use
+`devlink_reload_stat_put()` to emit the limit as `u8`. [Reload
+handler](/home/sasha/linux-cve/net/devlink/dev.c:520) · [Statistics
+encoder](/home/sasha/linux-cve/net/devlink/dev.c:58) |
+| 5.4 Reachability | iproute2 parses `no_reset`, constructs
+`DEVLINK_CMD_RELOAD`, and emits the full UAPI selector. The command
+requires `CAP_NET_ADMIN`. Both mlx5 and bnxt implement a firmware live-
+patch path for `FW_ACTIVATE` with `NO_RESET`. [Permission
+check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
+[mlx5](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/devlink.c:228) ·
+[bnxt](/home/sasha/linux-
+cve/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:468) |
+| 5.5 Sibling patterns | The flash-overwrite bitfield already uses its
+own enum and generated mask. The reload-actions-performed field
+correctly uses `reload-action`. The mismatch identified here is on
+`reload-limits`. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
+commit `1a0388846138e`. Its YAML assigns `reload-action` to `reload-
+limits`, and the compiled-source policy still specifies `6`. [Local
+YAML](/home/sasha/linux-
+cve/Documentation/netlink/specs/devlink.yaml:776) · [Local
+policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:337) |
+| 6.2 Application | `git apply --check` passed for both files. I also
+applied the unmodified patch to temporary copies of the local files and
+regenerated the policy with this checkout’s YNL generator. The output
+matched the patched C file byte for byte. |
+| 6.3 Equivalent fixes | Path-limited history and direct inspection
+found no equivalent correction. The old mask is active in the registered
+reload operation. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — devlink is the networking device-
+management interface. This failure is confined to a privileged reload
+operation with an explicit limit. |
+| 7.2 Activity | The latest 20 local `net/devlink/` changes include
+active work on reload, regions, parameters, and rate management. The
+mask itself still blames to the original generated-policy change. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Administrators using iproute2 to request no-reset
+firmware activation on supporting devices. The local mlx5 and bnxt
+implementations establish concrete hardware paths. |
+| 8.2 Trigger | An authorized request with `action fw_activate limit
+no_reset`. The policy rejection is deterministic for iproute2’s encoding
+and occurs before hardware state matters. |
+| 8.3 Severity | **MEDIUM** — the kernel blocks a documented maintenance
+operation that lets an administrator require activation without reset or
+link flap. The observed failure is `-EINVAL` during validation. |
+| 8.4 Trade-off | **High benefit for affected users, low regression
+risk.** The patch restores the documented operation and confines
+stricter validation to an undefined selector bit. Passing validation
+still leaves firmware and device-specific checks in force. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For** — an established client sends the rejected
+encoding, two local drivers implement the operation, the focused test
+confirms the failure and correction, and the patch applies cleanly.
+**Against** — clients using undefined selector bit 2 can lose previously
+accepted behavior, and schema-aware statistics output can change.
+**Unresolved** — field prevalence, independent hardware testing, and
+separate stable-list discussion. |
+| 9.2 Stable rules | **1 PASS** — UAPI agreement, six validator cases,
+and byte-identical regeneration. **2 PASS** — a real iproute2 command is
+affected. **3 PASS** — a supported no-reset maintenance operation is
+blocked, a functional regression of medium severity. **4 PASS** — +15/−2
+across one spec and its generated policy. **5 PASS** — the UAPI already
+defines the operation and enum. **6 PASS** — clean application to
+v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exceptions | No exception is needed. The documentation change
+accompanies a verified runtime fix. |
+| 9.4 Decision basis | Restoring the established userspace request
+warrants the small, independently applicable correction on this
 checkout. |
-
-| Stable criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS.** The formatter’s return
-contract proves the cursor bound. The author reported a build, and the
-patched object compiled locally. Hardware runtime coverage remains
-unverified. |
-| Fixes a real user-facing bug | **PASS.** The registered read callback
-can format more text than its allocation holds. |
-| Fixes an important issue | **PASS.** The failure is an out-of-bounds
-kernel write. |
-| Small and contained | **PASS.** One function, one file, 17 insertions
-and 12 deletions. |
-| No new feature or API | **PASS.** The change bounds existing output. |
-| Applies to the local tree | **PASS.** Exact preimage match, clean
-apply check, successful object build. |
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in the path-limited upstream
-  history and read the full commit and trailers. Confirmed
-  `5033daff1534a` is an ancestor of `origin/master`.
-- **Phase 2.** Compared the pre- and post-change blobs, counted nine
-  formatter substitutions, and checked `get_zeroed_page()`,
-  `vscnprintf()`, and `simple_read_from_buffer()`. Calculated the
-  illustrative 6,556-byte output from the local format and array size.
-  Verified `CONFIG_PAGE_SHIFT=12`.
-- **Phase 3.** Ran line-range blame, inspected `73b01e57ed3e3`, and
-  checked release and `HEAD` ancestry. Read the file, function-name,
-  subsystem, and author histories with path limits. Compared the
-  maintainer entry with the review trailer.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the v2 and v3
-  mailboxes and checked for newer revisions. Direct web retrieval failed
-  and direct HTTP queries returned 403. The b4 retrieval succeeded for
-  the review threads. An initial archive API query failed to initialize;
-  the corrected stable-list queries returned 404.
-- **Phase 5.** Semcode was unavailable. Source searches and manual
-  inspection confirmed the file-operation macro expansion, interface
-  registration, VFS/debugfs read dispatch, RX counter updates, and
-  nearby formatting patterns.
-- **Phase 6.** Confirmed `v7.3.6` with `git describe HEAD`, `make
-  kernelversion`, and the Makefile. Compared blob IDs, checked the local
-  file history, and ran the apply and whitespace checks. Kbuild produced
-  an x86-64 `debugfs.o`; `nm` confirmed the histogram reader and
-  `scnprintf` reference. The driver source had no working-tree changes
-  afterward.
-- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
-  last 20 local NXP wireless commits to establish scope and activity.
-- **Phase 8.** Checked the local configuration, debugfs file and root
-  modes, histogram dimensions, and order of formatting and copying.
-  **Unverified** items are field incidence, hardware runtime behavior,
-  and any crash or exploit outcome.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  The decision rests on local code, verified formatter semantics, and
-  clean applicability.
+- **Phase 1.** Matched the supplied subject against path-limited
+  upstream history and read the full commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected `git diff`, `--numstat`, both UAPI enums, and
+  the generated policy. Confirmed four logical hunks, two files, and one
+  changed C initializer.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  commit and its parent, checked ancestry with `git merge-base --is-
+  ancestor`, and read path-limited file, author, and policy history.
+  This identifies the generated mask’s origin and the removal of the
+  handwritten policy.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read the archived v1 feedback, v2 thread, author response, and series
+  cover. Direct web access failed and some archive requests returned
+  HTTP 403/503. The retrieved mbox established the review discussion.
+  The stable-list results were inconclusive.
+- **Phase 5.** Traced registration, permission checking, attribute
+  parsing, handler dispatch, statistics encoding, and driver callbacks
+  in the checkout. Cross-checked the request construction against
+  iproute2’s released source and bundled UAPI header. [iproute2 encoder]
+  (https://github.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L
+  2476-L2483) · [iproute2 UAPI header](https://github.com/iproute2/iprou
+  te2/blob/v6.12.0/include/uapi/linux/devlink.h#L362-L373)
+- **Phase 6.** Confirmed the exact release by Git tag and Makefile,
+  checked clean application, regenerated the C file from the patched
+  local YAML, and compared it byte for byte. The tracked files were
+  unchanged by the investigation.
+- **Phase 7.** Checked `MAINTAINERS`, devlink’s Kconfig entry, and the
+  latest 20 commits scoped to `net/devlink/`.
+- **Phase 8.** Compiled the checkout’s `validate_nla_bitfield32()` in a
+  focused harness. For `(selector, value) = (3, 2)`, the result changed
+  from `-22` to `0`. `(2, 2)` passed both policies, and `(6, 2)` changed
+  from `0` to `-22`, confirming the compatibility trade-off. All six
+  assertions passed. End-to-end firmware activation on physical hardware
+  was unverified.
+- **Phase 9.** Compared the verified operation failure, diff size, test
+  results, and local applicability against
+  `Documentation/process/stable-kernel-rules.rst`. The decision rests on
+  the userspace regression and its tested policy correction.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/debugfs.c | 29 +++++++++++++---------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 15 ++++++++++++++-
+ net/devlink/netlink_gen.c                |  2 +-
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-index 1ec4ab17b914c..cd6e73a215f0c 100644
---- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-@@ -211,25 +211,26 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
- 
- 	phist_data = priv->hist_data;
- 
--	p += sprintf(p, "\n"
-+	p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n"
- 		     "total samples = %d\n",
- 		     atomic_read(&phist_data->num_samples));
- 
--	p += sprintf(p,
-+	p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
- 		     "rx rates (in Mbps): 0=1M   1=2M 2=5.5M  3=11M   4=6M   5=9M  6=12M\n"
- 		     "7=18M  8=24M  9=36M  10=48M  11=54M 12-27=MCS0-15(BW20) 28-43=MCS0-15(BW40)\n");
- 
- 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
--		p += sprintf(p,
-+		p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
- 			     "44-53=MCS0-9(VHT:BW20) 54-63=MCS0-9(VHT:BW40) 64-73=MCS0-9(VHT:BW80)\n\n");
- 	} else {
--		p += sprintf(p, "\n");
-+		p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n");
- 	}
- 
- 	for (i = 0; i < NXPWIFI_MAX_RX_RATES; i++) {
- 		value = atomic_read(&phist_data->rx_rate[i]);
- 		if (value)
--			p += sprintf(p, "rx_rate[%02d] = %d\n", i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "rx_rate[%02d] = %d\n", i, value);
- 	}
- 
- 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
-@@ -237,27 +238,31 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
- 		     i++) {
- 			value = atomic_read(&phist_data->rx_rate[i]);
- 			if (value)
--				p += sprintf(p, "rx_rate[%02d] = %d\n",
--					   i, value);
-+				p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+					       "rx_rate[%02d] = %d\n",
-+					       i, value);
- 		}
- 	}
- 
- 	for (i = 0; i < NXPWIFI_MAX_SNR; i++) {
- 		value =  atomic_read(&phist_data->snr[i]);
- 		if (value)
--			p += sprintf(p, "snr[%02ddB] = %d\n", i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "snr[%02ddB] = %d\n", i, value);
- 	}
- 	for (i = 0; i < NXPWIFI_MAX_NOISE_FLR; i++) {
- 		value = atomic_read(&phist_data->noise_flr[i]);
- 		if (value)
--			p += sprintf(p, "noise_flr[%02ddBm] = %d\n",
--				     (int)(i - 128), value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "noise_flr[%02ddBm] = %d\n",
-+				       (int)(i - 128), value);
- 	}
- 	for (i = 0; i < NXPWIFI_MAX_SIG_STRENGTH; i++) {
- 		value = atomic_read(&phist_data->sig_str[i]);
- 		if (value)
--			p += sprintf(p, "sig_strength[-%02ddBm] = %d\n",
--				i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "sig_strength[-%02ddBm] = %d\n",
-+				       i, value);
- 	}
- 
- 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 31667f43b8488..5a01304ef9715 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -174,6 +174,18 @@ definitions:
+         value: 1
+       -
+         name: fw-activate
++  -
++    type: enum
++    name: reload-limit
++    entries:
++      -
++        name: unspec
++        doc: no constraints
++      -
++        name: no-reset
++        doc: >-
++          No reset allowed, no down time allowed, no link flap and no
++          configuration is lost.
+   -
+     type: enum
+     name: param-cmode
+@@ -775,7 +787,7 @@ attribute-sets:
+       -
+         name: reload-limits
+         type: bitfield32
+-        enum: reload-action
++        enum: reload-limit
+         enum-as-flags: true
+       -
+         name: dev-stats
+@@ -793,6 +805,7 @@ attribute-sets:
+       -
+         name: reload-stats-limit
+         type: u8
++        enum: reload-limit
+       -
+         name: reload-stats-value
+         type: u32
+diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
+index dec00133178d1..30f01901b5877 100644
+--- a/net/devlink/netlink_gen.c
++++ b/net/devlink/netlink_gen.c
+@@ -334,7 +334,7 @@ static const struct nla_policy devlink_reload_nl_policy[DEVLINK_ATTR_INDEX + 1]
+ 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
+ 	[DEVLINK_ATTR_RELOAD_ACTION] = NLA_POLICY_RANGE(NLA_U8, 1, 2),
+-	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(6),
++	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(3),
+ 	[DEVLINK_ATTR_NETNS_PID] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_NETNS_FD] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
 -- 
 2.53.0
 
