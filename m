@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883830;
-	b=S7clHdGfdrDpyaR97xJlCPraA7HvSyWnX0UFEhuZWX0lDqLbVk1e0Xaw0I6+inK5WLeB
-	 7hUWLDxnXP0r206r5fFGVeAIrx4xHSXIscle0Ov+GV8zEM4uXFkCZzIkrqFKWdL2ryYTD
-	 hTorZ8Rcri/yCJ6RI+SVpSc8UMYwb/zDvA/emA1FPJSsXbzDzyeu6l8nGZhmt2EWXrg5x
-	 MZ3gLaJWw5pP6ThBtHvknIg3ORw7G43fPbzn/wdS8yjvosMqix7S1t7QEofwoSNhwUqhY
-	 YxAmx7os/awsaKU6PaoTt/x8EO+Lj1iH6ENZZtrmbHjs7XueAMumkTfqyJIpkU1yfGg==
+	t=1797883831;
+	b=ApSF//ErKOdqA/ESiAVovOhJu8anYK7WFX8xO9bTAzTnfrQequwdVbJ4F0og7JElnSVt
+	 ttx51TtTINo+rV658YeKh9HzZISbDAl3Hh4FH/Rn3lgnl05Zx4hGWQoS8U0r01acnDGbA
+	 TDsgGdwF89yTUc2UuYhXNz8YNbf7AwDGTXSq4Gw8ZTGFj9nnJ+TSkWOTflkKtOLUcSw77
+	 UOo7RPGN/M7DNmxqzlFimE4/WxAxdGdeX5JeQppc/EmoGzB9B0k6BvKeIxAdwl0vuRP/l
+	 Ublxspg0UIFBBFIAoOIZDCgpE7mXgMZ8pdJgmIUr6uqh79NXAKNqVloo3ZS16FaYTfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NMKArX6SmUXTbKmh6mRyYrei+WnQS/4EhUtplU/Lqgo=;
-	b=FH+TyD+oBstzCkMVyh4/1Z7xrkQ7WkcraZkAziuvXC2U1o3M5F3j202irPwooM1TXEnz
-	 Pj+Nm9fzI59A14RpNgoDe7kZqPSIi7O5mWTvje3ssjkaFSvs/AnHq/xM2nWpVCtHL9xrl
-	 iKOc9mSXkPzQdLwc7YRbKyfIPoirxgzz5+wt89PgnghA7XWaLOZ4PRHMlCr3qDTo6/tC0
-	 ZHp3B/Dmx5hyBl5opcfOPmbDBxqNlv+2WUqOhd5mwvvMtjRHYaMaic9i/G8wPb3u06W29
-	 ZdfOb/QQ3ksQnd+8OcgFvrJQ6gFU+GnlZr8KQUfBsjGQNEZ+hJZjTmXeZqAWCiOqFPA==
+	bh=KUB1Mwrl9uCT53ZEqMwCBvuVQE4nv7oWK4tYgWA6Kko=;
+	b=EUBleJNmHw4HFIbPVfpkeywR85qjjIx3uymHxPVKQoR+LGmr9IuaZQgffZ8DjGOrwgUm
+	 YKGU3SNlktfLzC+IeR/KFN6PcRh4YSHGWxuwjCe1unpsfnMS7yoI/yrdISEzmjNZlRaSd
+	 ftuMaq92u+FS/2NKk/GDDnBUZUUldZ67YvuuK3OzlPG3pqdwgXvMmV9d5Q2F85aEFB29u
+	 Feu//iQaur4/nVLS/5OlNGh6wtsgdQILag9je/8MZBBK5Na+etashkanJpzQG/3CglWvC
+	 5vQxudAVsuUwXq4zvpYhoGXweY4l+wVGdludPWYX3TkC94jxV2MNoB5lbcmvZVgQ7iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=apHjHFWE;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EqVg6nVi;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19821606A33D
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19821606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B080606A338
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B080606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=apHjHFWE
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f76bb5e893so912235ad.2
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 12:10:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EqVg6nVi
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f72cbf9d45so1126305ad.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 12:10:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797883829; x=1798488629; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797883830; x=1798488630; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NMKArX6SmUXTbKmh6mRyYrei+WnQS/4EhUtplU/Lqgo=;
-        b=apHjHFWEiyNfZ/GZv2QSiKdWY6wsrJ5SLYN6ieOgZq1M2iiA7E51n5iYqRAK2H+bWs
-         LI3MVD/MSUgd9TPcZwXBtkL+cttzuAZACTixxJ+hzBZ14HFmEBxeMJOcxvOWu3UidFFQ
-         E/zgWamYUcdn5lkIlpslSjRLH0yYEECgDLxoK+eWSzst4VQR23Wnh0Ji7XGyEGSXkqbx
-         yCcOih+qwr50jp0vu/un6Z6Er54ElP8tCr97LK1ZN7tor+0P1rObU9aH/OZ5XeaitvtV
-         fnw4ckXAW0QkQuLSxytT7cRgQxhHxtJRNOiker67ByyWOM54DI/3lEWpBZSqKMt+qWUR
-         wg9Q==
+        bh=KUB1Mwrl9uCT53ZEqMwCBvuVQE4nv7oWK4tYgWA6Kko=;
+        b=EqVg6nVihdMZFczktD9RGmkQeOTUep8AadUQuhR0H8AP8Tl1KaHlRmFIKYgesKdb8a
+         bnkF0C+Rp+xpWmxyfdJC4v6+NdL7mBpQtQ4PESJKt6yp9FM+lxvjhGFq7PYqTrOcYpG8
+         mBdBWWS3iOOxzkGiR+gAq6BNFL2sDK1FluhfcWDCyUjX5KTsyT7HxPUSRK/hOdwsu29A
+         UPjbqDg8q8sbGf2ZLOltiCE/vEjiiJa+tJgqZQt8pYFgdlMlOj60yW+r5cMjTBPIuAZM
+         DDCEZOl6RWby05qzE8E8P5NC0lSQmREzKjgV4RmzFNineWp6AOfdZTb2mFqE714bSLqp
+         qD/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883829; x=1798488629;
+        d=1e100.net; s=20260707; t=1797883830; x=1798488630;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NMKArX6SmUXTbKmh6mRyYrei+WnQS/4EhUtplU/Lqgo=;
-        b=NFsn8R4mN61Bnebdj0UzNfQ8iPA3lTO15JkqSr2WzXm3NFmbxaSdtjPShlJd6aj+5S
-         PAWP38pU4h53WQInm7wR4lvyri2XNsfwT5QtYAIZwTaHa7ptYVb2mFJhFFZWehfIpyx2
-         hxKF1w6wwxoItD8ZpzElKuuoRLDYDV4UGkSv0rM+sonTWBP9Tup++fptKmKbTQG0dAmc
-         9rQymJo73E5mU0iTkWMUQE62Vdj9ZJvLflXSLri3lYEH1hlLV8sU2+Q5TRSuHdKAJfqk
-         JVgEro/HhLWIYaAoqDMxaFKNbrtQscgOAA75QpJALZ0f9DRf/9Sn485CWCZ4QJRMBvpd
-         aukw==
-X-Gm-Message-State: AB4q+uF81UhaG02YO0ofsQsyVfvmkkweOuBIPAdxsJ1Av2BAIvYx7HQE
-	zYmZdApDFtvm6Zu1NvFrsgy6KzakRWY+wpLHNTIirrMpF804mh+ZzktQR/+B0yN9UK4tNCZiV54
-	FEm+phK8=
-X-Gm-Gg: AZFdTZfvtEjVryThfk/95Zh4WKGA7fChxuvLAqqh4vMBdMlJVte0+/GklA1XmcmXv9t
-	kJXKaB/c060aa0YSah2TE7YbN6Wxm5UYYrgXrnw/+e60Uvee1By/2XBW+TeaWhzBVxOlRb0TYxN
-	H9dpykSDNwLfxl107mB7zgXV+AZ/CaQGZ4tQ/tEhG3NivUGyoTxcUtcETTbv7/IDU8lyqi0XmVQ
-	H1xOm4kOHEnR+4jev4BxtBvnADknqqnVlFBTR2hyKaKeEBGdc+61X9cJN4X2O0meAsU2blNVQxG
-	U4hPS0xKzbBSDHhEQdYOA4h2sqclBdwFgAxYmT0RTb/O7wp0FZfEMmbqAPof3EkptWE2rOXn4Go
-	rcu0Rg0uizFUWdYIL68Ha87eIr7x3RLlMEqqvBtRnIePePjxd9zC+tO/sIYXiaVYlC5SxlprBmb
-	y6J3khRqhfNlCUvIDquwqMYXMwtkyhj2NJcIsMkBKM9gWzhibU/O5G9GO1ELEiScGdcrubK3m2m
-	4U3Kv++UfEI7R5xHel44zDi+Qay6HU1i0y/w7enh8YMMl37W3qOJ2DtN084YBaWrzzpWSywuFJC
-	2udJm+gCjguOym0LGW3fibsyZjmAm1cHfPRx4rXyekFPhnTornzPy9aqP/Tv+dc5C29pwuSpG/Z
-	PYTf75vi7HG5v6A==
-X-Received: by 2002:a17:902:dac5:b0:2f7:1d68:7972 with SMTP id d9443c01a7336-2f71d687e19mr41324895ad.21.1797883828735;
-        Mon, 21 Dec 2026 12:10:28 -0800 (PST)
+        bh=KUB1Mwrl9uCT53ZEqMwCBvuVQE4nv7oWK4tYgWA6Kko=;
+        b=D0I4+6l1NXJzb+oTRw/GTJIe9N+SLkgng8mDsK9ShyAv3TjpYUN2JGFCbqIWbhppAk
+         ds83zmaNj0qxb7E9j7zg4VtU8GRT3IKCdE2zcmV0Zq6YjY6YIPJxJi9CWpwq6rZ9u4so
+         CVRBDkI0B1+EUkUInpekpRbWnb0WIReM1kYQLtGDXJrHhXuP/nhQA3thNGZlsWYp6S7h
+         sbt3FcIH5gDKrisaSAhDXEtpJVVyWxm8oa4swL6SQxmxy0uvP2LbAFT/338iFYnTp66W
+         D274O62dTz7ZDcfuhcqnnW7RmTOO2rNRQKYpgw56YdzXtkc/K8G6UW4jBYHHK+I/JZRp
+         3pTg==
+X-Gm-Message-State: AB4q+uF44lFW3weTtc4+He8OdWiZ20TgGa7O7szXpw6bXALzudXRzHDf
+	eI0QpMOrfg8MXbUTitfHK5trx76RUwLbIJiaiMhmeTLEraEjprg+X1MD63NS8QcVvw9lrNG+iOF
+	IjHE1Sj4=
+X-Gm-Gg: AZFdTZcoiEOhslI3UrJdp9o+YVsYgsdiYLvGkllLLR3U3H+mu/pnNgZuflScNBRDdlV
+	3SwwEdm+Mv7kGxuk2yzNmIAP5znJ7XprrRwPQGsjzordpaef0YxnBOX2wE2zUzRWJNjlwkvzhFU
+	/wyqa76R5hwQfepG0SK9UnW7u1iQptVPYK/3xxPVHHtH+vubnSl7I3g/KLEaqEl/FXAlE2//QRK
+	A+w2OE9boRULWW6r6Eu+NwercCBuGI4D7LM7e6ofXZFdY3Rja1Z0HQHGCGc8C7mTyN6vHIw1bki
+	1P45+CcANFS83/splXkUzbXziZJB6kecNK0lEkxmn8FAQjHqDcsSoWRmHaN6hzVGKFpcoSxZlBs
+	wQFxCKchrUR20ZW3oXyblB8abhDtq/WsASkTyjfWUjIGuEy4McRC5F7sBqE6yfu96Tpy0SqcL40
+	DAH4L+Pe8oZn5ns9zqQ+QhbvSRi0ETn6S2pXLwhQX/Dpr3176+g/fnD9mBgBNHSlukRklMHIP5c
+	X6+Fy3yO0Cdl0yyagKddgmdHgw3113f11k7Uo3l/Gfo6bvsi7I6jKpGm62z+ddYmEMMVvSFiTuL
+	lluxkw0ayx53cxt+rmDo7wJSuIYXab55DBAnujin7MsbAXcbGkoe9diBw4WqZRktezKQQIUYTmW
+	g4JqZdHuOewz1eQ==
+X-Received: by 2002:a17:903:3c4e:b0:2f7:672d:bc79 with SMTP id d9443c01a7336-2f7672dbde7mr6382095ad.15.1797883829852;
+        Mon, 21 Dec 2026 12:10:29 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
         by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm18834235ad.34.2026.12.21.12.10.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 12:10:28 -0800 (PST)
+        Mon, 21 Dec 2026 12:10:29 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2 5/7] man: tc.8: document -Version and -help
-Date: Mon, 21 Dec 2026 12:09:18 -0800
-Message-ID: <20261221201021.409664-6-stephen@networkplumber.org>
+Subject: [PATCH iproute2 6/7] ip: correct the options listed in usage
+Date: Mon, 21 Dec 2026 12:09:19 -0800
+Message-ID: <20261221201021.409664-7-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221201021.409664-1-stephen@networkplumber.org>
 References: <20261221201021.409664-1-stephen@networkplumber.org>
@@ -100,42 +100,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Neither option appeared in the man page although both are parsed.
+The usage text showed the arguments of -batch and -rcvbuf as optional
+although both call missarg() when they are absent, and omitted -force
+and -help from the options list. -force appeared only in the batch
+invocation line even though it is parsed as an independent option.
+
+Spell help as -he[lp]: -human-readable is matched first, so -h does
+not reach it.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- man/man8/tc.8 | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ ip/ip.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/man/man8/tc.8 b/man/man8/tc.8
-index 7ad84de4..724edf42 100644
---- a/man/man8/tc.8
-+++ b/man/man8/tc.8
-@@ -121,6 +121,7 @@ tc \- show / manipulate traffic control settings
- .P
- .ti 8
- .IR OPTIONS " := {"
-+\fB[ -V\fR[\fIersion\fR] \fB] \fR| \fB[ -h\fR[\fIelp\fR] \fB] \fR|
- \fB[ -force ] \fR|
- \fB[ -b\fR[\fIatch\fR] \fIfilename\fR \fB] \fR|
- \fB[ \fB-n\fR[\fIetns\fR] name \fB] \fR|
-@@ -683,6 +684,16 @@ format and contain netlink messages.
+diff --git a/ip/ip.c b/ip/ip.c
+index dd84f94b..6329c7f7 100644
+--- a/ip/ip.c
++++ b/ip/ip.c
+@@ -58,20 +58,20 @@ static void usage(void)
+ {
+ 	fprintf(stderr,
+ 		"Usage: ip [ OPTIONS ] OBJECT { COMMAND | help }\n"
+-		"       ip [ -force ] -batch filename\n"
++		"       ip [ -force ] -b[atch] filename\n"
+ 		"where  OBJECT := { address | addrlabel | fou | help | ila | ioam | l2tp | link |\n"
+ 		"                   macsec | maddress | monitor | mptcp | mroute | mrule |\n"
+ 		"                   neighbor | neighbour | netconf | netns | nexthop | ntable |\n"
+ 		"                   ntbl | route | rule | sr | stats | tap | tcpmetrics |\n"
+ 		"                   token | tunnel | tuntap | vrf | xfrm }\n"
+-		"       OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[esolve] |\n"
+-		"                    -h[uman-readable] | -iec | -j[son] | -p[retty] |\n"
++		"       OPTIONS := { -V[ersion] | -he[lp] | -s[tatistics] | -d[etails] |\n"
++		"                    -r[esolve] | -h[uman-readable] | -iec | -j[son] | -p[retty] |\n"
+ 		"                    -f[amily] { inet | inet6 | mpls | bridge | link } |\n"
+ 		"                    -4 | -6 | -M | -B | -0 |\n"
+ 		"                    -l[oops] { maximum-addr-flush-attempts } | -echo | -br[ief] |\n"
+-		"                    -o[neline] | -t[imestamp] | -ts[hort] | -b[atch] [filename] |\n"
+-		"                    -rc[vbuf] [size] | -n[etns] name | -N[umeric] | -a[ll] |\n"
+-		"                    -c[olor]}\n");
++		"                    -o[neline] | -t[imestamp] | -ts[hort] | -force |\n"
++		"                    -b[atch] filename | -rc[vbuf] size | -n[etns] name |\n"
++		"                    -N[umeric] | -a[ll] | -c[olor]}\n");
+ 	exit(-1);
+ }
  
- .SH OPTIONS
- 
-+.TP
-+.BR "\-V" , " \-Version"
-+print the version of the
-+.B tc
-+utility and exit.
-+
-+.TP
-+.BR "\-h" , " \-help"
-+print usage and exit.
-+
- .TP
- .BR "\-b", " \-batch " <FILENAME>
- read commands from provided file and invoke them. Use
 -- 
 2.53.0
 
