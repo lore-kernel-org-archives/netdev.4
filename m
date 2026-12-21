@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873325;
-	b=mC+TEJ3EBbfjMWcCOlntL7DzL25R9yEk+Eykb4npc8bgKF+1a1WPB+XVQ2w2sAkpQY9k
-	 fIyP7H2rcd52it2WgPkNd/p7ZlkaMmAxpDsoehgPxYrIj/vjxYK84kv0oRpI8LYzrXHZq
-	 fMFzfSmftJkV//E0luQDvfWsPr+40S9aexzOg6mVC6l26oHUcGW7JV8AauZuKR3TgTmzM
-	 L0ZfbY7jcHjecZB2fXCpkgHnyXBh3xbfL+HKN7U4kS8zjvBxiXzUVlJ5H7tNmZuctOjkM
-	 fVtXKnrQ7CTrNcGof7IFszATfERUetbR5XbiP1zEBrj1y6UsMDDh/y+3Q4kJQmkk5Eg==
+	t=1797873350;
+	b=WFBP2qedLAOmlxdnNUeJtC6j8ImTeKDFl63M7pAQ+rqooRexYW8LCi56Zvg9K08BKLfW
+	 /PvN5dV38kF1vh0SCwgKpmeJn1l08lE5OPkugd3liuf7WvoLpckKWNwue73Y2l9HQdr7V
+	 xclP4PWrKk7uHztDb1c68mQq6TqySj9SpLxXzHNvvySi9nXUATDQ9cawPYToCna5j6iB9
+	 vqiU6cwFY3qZoSngasWtBYwRR31krqda+BlZeCo+vs0caf8pfYsfQsw6aIUSzQODUXF5N
+	 mrfsHGOeXz5WksLzgPGlCitc4q4aW7coKqO69gZpPGVkFZ6wLtfQ0UEyJfGx9MgUqxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873350;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
-	b=opXtxt9ioGOO+Li8Qr8kA+CfolwZj4BVyD+kgMhlwzjFYd40jcZqug0rsJZOr3U11vVD
-	 2KSxUJ4FNF3IWpFBc6WNhgTk91UQ9iX7h2po4FQwy0z9iAfw84Lff9wi+O7RTSaprPTrp
-	 w3+baKaDvqEh3xJ8m8TZzW+DS1E/LYPwF7vFOczZ1B2NX5PW5Sst9nG6+9sg9lNjdb6ew
-	 u/C2h6JjgEu+ysIiVffZ733Afh2fDWO7jEzUOJI6QQr9tRyN697NqeOrrdaFupNDiBbqh
-	 7KiKza6jXlHjliauFv0oKO4Op3hN+cTcXCz0Rni/zcJfRmxfy6NF30EYQQvLW880eYw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
+	b=05MePmVyzQzBeSpCONIJld8cr6Puo2txlSgtVTgLcq/AUriKKSD6/5KWLJfdAm4pghdD
+	 rDbXjHrgiwjM/3LiNLVBcsYO91nJBRZc29WUbSNOaGn47Z159AexG+iEEHFwMnpPIiZbg
+	 f3cNu/tXQtE956VyPOUAaFeO54sv6c5HhAUmHE49kXcrhYMqDooeWbmh4NbNLayshqjH4
+	 xfTkwv2wrIQZvoXSpLw+tXaobFsb7vUgy+/0Pv3IhirTUoV3vUah+ASoHqDc+FDGd0LV4
+	 yfTnlf+BuH53FKJaDeLCgNYYoBVvcj1tY1P2PCEuY3HWai59orTZ0RlCDS+tPLk0oAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1233606EB33;
-	Mon, 21 Dec 2026 17:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D87260A3831;
+	Mon, 21 Dec 2026 17:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520A91F000DE;
-	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3BD1F00AEE;
+	Mon, 21 Dec 2026 17:15:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873324;
-	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
+	s=k20260515; t=1797873350;
+	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iArChuK0TRw2m3r1FeXSttrjJk4wMaIIGzphEfYKNxAR/4k9Oqp8Taz/+v6EqHG0O
-	 OLA7NWamrZBxJFYxVok0HHPBFFiQbEA74/sutfMEmpUGDTZoBDiyfqN6jKVTcMTJRb
-	 jhQGiwJC1xD9NaE5YlT+f5uVlBnLehGq0JU3cJLQfZUBdnuZzF6FIKgU7wg3E0AYfK
-	 fmqZENG76tUkcWboa93HJOVCDQS714eZ7h1CQ1kZ4Je1N0IVwRAOq2SmU0z8mQWHaS
-	 QSG7HQG2+1da9ob4XoYnfRWk7zblshFCGIKkHrEi/9Cu4U0KnRlr5l6sUmRfbrNeut
-	 NH1k8cbJIOcIg==
+	b=dksWBxm4zzJT89YzmoYkos1Ov75mzbW82XtUJvYmC2PTGj6SsjHY/Y9AF32rmpHY+
+	 Nsqm+9v0PEEnc5oq7Gq4/x72fusmRwhCc1f3z1DPE0vvvqZO9dms88wsqMNxOpUE4k
+	 rNR8rnmGXrFbrVOl+QO580mpuMK/F3nAyHTgRcpRcJbuQ9mOXzcl6fi2W7jGL9k1jb
+	 Ys3BcTJyyPoJ7ciygNIlqSBcurHao2Ok8SMWodSX4QhxW4OE+EoOfkovdU1jXrqOuu
+	 JPNQVUzF2GveQ7NsWfoD7ji1vjOq/Bu26isWkmxkFgvvZnvnUaDRe87+xrFDTfczOU
+	 Zupcp5zriratw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Ata=20=C4=B0lhan=20K=C3=B6kt=C3=BCrk?= <atailhan2006@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Victor Nogueira <victor@mojatatu.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tony0620emma@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: disable ASPM for Lenovo IdeaPad S340-14IWL
-Date: Mon, 21 Dec 2026 11:49:44 -0500
-Message-ID: <20261221171316.1184659-69-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: tc-testing: keep IPv6 autoconf out of exact-counter checks
+Date: Mon, 21 Dec 2026 11:49:59 -0500
+Message-ID: <20261221171316.1184659-84-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,366 +68,262 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ata İlhan Köktürk <atailhan2006@gmail.com>
+From: Victor Nogueira <victor@mojatatu.com>
 
-[ Upstream commit 53eebd2b7f3e19bf5e94714023d326ab7b8b9c43 ]
+[ Upstream commit eeb63e1e0bfc6203086dd496247e905b84704343 ]
 
-The Lenovo IdeaPad S340-14IWL (DMI product name "81N4") experiences
-severe connectivity issues with the Realtek 8822BE rtw88 PCIe
-wireless card when ASPM is enabled. Reported symptoms include
-frequent disconnections, cannot resume after sleep, kernel panics,
-and the driver failing to load time to time.
+Several tc-testing cases assert an exact bytes/packets value from a single
+injected frame, but count every frame that traverses an egress qdisc (or
+match with "protocol all"). Every case creates a fresh veth pair (and, for
+the gso_skb cases, a netdevsim device) and brings it up with IPv6 enabled;
+a device whose link-local autoconfiguration runs then emits neighbour
+solicitations, MLD reports and router solicitations for a few seconds.
+Those are ordinary Ethernet frames (0x86DD) and are counted too, so the
+exact assertions race with the autoconf burst and fail intermittently. The
+$DEV0 peer of the veth pair lives in the init netns, so its frames follow
+the init-netns IPv6 sysctls.
 
-The issue can be worked around by either adding pci=noaspm to the
-kernel command line or by reloading the driver with disable_aspm=1
-via modprobe. Add a DMI quirk to disable ASPM automatically for
-this device.
+Conditions to recreate the bug:
+Run the affected cases with IPv6 enabled (the tdc default) on net-next
+(7.3.0-rc6+). 4e6b fails intermittently (4/6 here); the four netdevsim
+"gso_skb" cases fail intermittently too (fb6c 1/25, 0235 4/15, 476f 4/8).
+1922 did not trip in the sampled runs but shares the same setup and is
+fixed for uniformity. Each failure carries a stray autoconf frame, e.g.
+"bytes: 98 != 188".
 
-Signed-off-by: Ata İlhan Köktürk <atailhan2006@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com
+The Fix:
+Fix the affected cases:
+
+ - actions/ife.json 4e6b injects only an 0xED3E frame but matches with
+   "protocol all"; scope the filter to that ethertype.
+
+ - The four netdevsim "gso_skb" cases (fb6c, 1922, 476f, 0235) create $ETH
+   from within the case and bring it up immediately before installing the
+   qdiscs, so the autoconf burst overlaps the measurement. Set
+   "addrgenmode none" before the link is brought up, so the device
+   generates no link-local address and the counter holds only the injected
+   packet. IPv6 stays usable (a manually added address still works), so
+   cases that exercise IPv6 are unaffected. On a kernel without IPv6
+   (CONFIG_IPV6=n, or booted with ipv6.disable=1) the attribute is not
+   available, so the line is made non-fatal like every neighbouring setup
+   line.
+
+With this change the affected cases pass 20/20, and the whole ife.json
+(51/51) and infra/qdiscs.json (48/48) suites pass, as do the protocol-ipv6
+matchall cases (filters/matchall.json 0596, 41df, 8bd2, 2a4a).
+
+Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Victor Nogueira <victor@mojatatu.com>
+Link: https://patch.msgid.link/QDISC-L9J8.v1.r0.20261014162217-1@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a DMI quirk for the Lenovo IdeaPad S340-14IWL. It belongs in
-this tree: v7.3.6 already has the rtw88 ASPM quirk table, the Lenovo
-entry is absent, and the patch applies cleanly onto that table.
+I'm recommending **YES** for 7.3.y. This is a test-only fix with no
+runtime risk: it stops five tc-testing cases that exist in this tree
+from failing at random, and it applies cleanly.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+## Phase 1: Commit message
 
-**Step 1.1: Subject**
-Record: [wifi: rtw88] [disable] [PCIe ASPM on Lenovo IdeaPad S340-14IWL
-(DMI product "81N4")]. The verb "disable" is a hardware workaround, not
-a feature.
+- **1.1 Subject:** `selftests: tc-testing:`, verb "keep". It makes flaky
+  exact-counter test cases deterministic.
+- **1.2 Tags:** Reviewed-by Jamal Hadi Salim (tc maintainer), SoB Victor
+  Nogueira (the author), SoB Jakub Kicinski (net maintainer) and a
+  patch.msgid Link. There is no Fixes:, Reported-by: or Cc: stable.
+- **1.3 Body:** Five cases check an exact bytes/packets count after
+  injecting one frame. But they count every frame on the qdisc, or match
+  with "protocol all". New veth and netdevsim devices send IPv6 link-
+  local autoconf traffic (neighbour solicitations, MLD reports, router
+  solicitations) for a few seconds, and those frames get counted too.
+  The result is intermittent failures such as "bytes: 98 != 188". The
+  author measured failure rates of 4/6 (4e6b), 1/25 (fb6c), 4/15 (0235)
+  and 4/8 (476f).
+- **1.4 Hidden fix?** It is plainly a fix for flaky tests, not a kernel
+  bug.
 
-**Step 1.2: Tags**
-Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc:
-stable. Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer).
-Signed-off-by: Ata İlhan Köktürk (author) and Ping-Ke Shih (committer).
-Link:
-https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
-Commit object in this repo: `53eebd2b7f3e19bf5e94714023d326ab7b8b9c43`
-(author 2026-08-23, committed 2026-09-02 to rtw-next). Absence of a
-Fixes: or Cc: stable tag is expected for this review.
+## Phase 2: Diff
 
-**Step 1.3: Body**
-Record: On the IdeaPad S340-14IWL with a Realtek 8822BE, ASPM causes
-frequent disconnects, failure to resume after sleep, kernel panics, and
-intermittent driver load failure. The author states that `pci=noaspm` or
-`modprobe ... disable_aspm=1` avoids it. The patch adds a DMI quirk so
-the driver sets that flag itself. No stack trace, kernel version list,
-or separate bugzilla link is in the message.
+- **2.1 Scope:** 2 files, +5/−1, all in JSON test definitions.
+- **2.2 Changes:**
+  - In `ife.json` case 4e6b, the filter changes from `protocol all` to
+    `protocol 0xED3E`. Only the injected IFE frame can now reach the
+    decode action.
+  - In `qdiscs.json`, cases fb6c, 1922, 476f and 0235 add `$IP link set
+    dev $ETH addrgenmode none || true` before the link is brought up, so
+    no link-local autoconf traffic is sent.
+- **2.3 Category:** Test reliability, a race between the measurement and
+  background traffic.
+- **2.4 Quality:** Obviously correct. The new setup line ends in `||
+  true`, so it is harmless on kernels built without IPv6. The expected
+  values are unchanged.
 
-**Step 1.4: Hidden bug fix?**
-Record: This is an explicit hardware quirk, not a cleanup disguised as a
-fix. It matches the existing `rtw_pci_quirks[]` pattern.
+## Phase 3: Git history
 
-## PHASE 2: DIFF ANALYSIS
+- **3.1 / 3.2:** There is no Fixes: tag. The affected cases came from
+  1704cc8640702 (the multiq/taprio gso_skb tests) and a4004aa0debf6 (the
+  IFE truncated-header test). `git merge-base --is-ancestor` confirms
+  both are in v7.3.
+- **3.3:** Upstream there are no later commits to these two files after
+  eeb63e1e0bfc6 and no revert. The commit stands alone.
+- **3.4:** Victor Nogueira (Mojatatu) wrote the tests being fixed and is
+  a regular tc-testing contributor.
+- **3.5:** No prerequisites. `git apply --check` passes on 7.3.6.
 
-**Step 2.1: Inventory**
-Record: One file, `drivers/net/wireless/realtek/rtw88/pci.c`, +9/−0. One
-new entry in `rtw_pci_quirks[]`. No function bodies change. Scope:
-single-file table addition.
+## Phase 4: Mailing list
 
-**Step 2.2: Code flow**
-Record: Before, probe runs `dmi_check_system(rtw_pci_quirks)` and only
-the HP P3S95EA#ACB and ASUS FA506II entries can set
-`rtw_pci_disable_aspm`. After, a LENOVO / product-name `81N4` match
-calls the same callback with only `BIT(QUIRK_DIS_CAP_PCI_ASPM)`, so
-`rtw_pci_disable_caps()` sets `rtw_pci_disable_aspm = true` before
-`rtw_core_init()` and before `rtw_pci_phy_cfg()` → `rtw_pci_link_cfg()`.
-`rtw_pci_clkreq_set()` and `rtw_pci_aspm_set()` then return without
-programming CLKREQ or L1. This is the probe path, and it also covers
-later link power-save calls.
+- **4.1:** `b4 dig` found a single v1, "[PATCH net-next] …", sent
+  2026-10-15. Patchwork-bot confirms it was applied to net-next.
+- **4.2:** Reviewed by Jamal Hadi Salim and merged by Jakub Kicinski.
+- **4.3:** No external bug report; the author measured the failure rates
+  themselves.
+- **4.4:** Not part of a series.
+- **4.5:** The thread has no stable nomination and no objections. I did
+  not search the stable list separately.
 
-**Step 2.3: Bug mechanism**
-Record: [Hardware workaround] The driver enables PCIe ASPM when the
-link-control register says the host supports it. On this laptop that
-link behavior drops the device, breaks resume, and panics. The quirk
-uses the module-parameter path added for this class of failure
-(`rtw_pci_disable_aspm`). It does not set `QUIRK_DIS_CAP_LPS_DEEP`. The
-author and the maintainer treated ASPM disable alone as the working
-workaround.
+## Phase 5: Code semantics
 
-**Step 2.4: Fix quality**
-Record: The entry uses the existing callback, enum bit, and DMI helpers.
-It is nine lines and device-specific. Regression risk is limited to
-Lenovo systems whose DMI product string contains `81N4` (`DMI_MATCH` is
-a substring match in `dmi_matches()`). Other machines keep the current
-ASPM behavior. No new lock, API, or data structure.
+- **5.1–5.4:** Not applicable; the change is JSON test data only, with
+  no kernel functions. tdc runs these setup commands as shell commands.
+- **5.5:** The same pattern (fresh device, exact counters) could exist
+  in other tdc cases. This commit fixes only the five that failed in the
+  author's runs.
 
-## PHASE 3: GIT HISTORY
+## Phase 6: This tree (v7.3.6)
 
-**Step 3.1: Blame**
-Record: `rtw_pci_disable_caps()` and `rtw_pci_quirks[]` came from
-`b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16), which is in this tree. The
-flag itself came from `68aa716b7dd36` (2020-06-05, "disable aspm for
-platform inter-op with module parameter"), also in this tree, citing
-bugzilla 206411. `rtw_pci_probe()` has called
-`dmi_check_system(rtw_pci_quirks)` since `b2bf9d61e14af`. The 8822BE PCI
-driver (`rtw8822be.c`, PCI ID `10ec:b822`) calls `rtw_pci_probe`.
+- **6.1:** All five cases exist with the pre-fix lines. In this tree,
+  4e6b uses `protocol all` (`ife.json:1411`), and fb6c, 1922, 476f and
+  0235 bring `$ETH` up right after creating the netdevsim device
+  (`qdiscs.json:1558/1601/1643/1683`).
+- **6.2:** Applies cleanly.
+- **6.3:** No equivalent fix is already present.
 
-**Step 3.2: Fixes: tag**
-Record: No Fixes: tag. The underlying ASPM interop problem is the 2020
-module parameter and the 2021/2026 DMI quirk mechanism, not a single
-recent regression. Those prerequisites are in v7.3.6.
+## Phase 7: Subsystem
 
-**Step 3.3: File history**
-Record: Recent quirk commits on this file in HEAD: HP (`b2bf9d61e14af`)
-and ASUS FA506II (`b0034a2e41560`, 2026-07-18). The Lenovo commit's
-parents, Dell Vostro `ab468ac0156f0` and ASUS FA506IH `c5a8c4936dc5d`,
-are not ancestors of HEAD. They only add other table rows. This patch
-does not depend on them. Standalone.
+- **7.1:** Selftests for net/sched. They run in CI (tdc), so they affect
+  kernel users only indirectly.
+- **7.2:** tc-testing is actively developed. 7.3.y has taken 86 selftest
+  commits since v7.3, including flake fixes such as `61281b6c9231b
+  selftests/bpf: Time tc_edt from its first packet with data`.
 
-**Step 3.4: Author**
-Record: Ata İlhan Köktürk has no other rtw88 commits in this tree. Ping-
-Ke Shih, the Realtek maintainer, acked and committed it. Same maintainer
-has been landing the sibling ASPM quirks.
+## Phase 8: Impact and risk
 
-**Step 3.5: Dependencies**
-Record: Needs `rtw_pci_disable_caps`, `QUIRK_DIS_CAP_PCI_ASPM`, and
-`rtw_pci_disable_aspm`. All three are in this tree. `git apply --check`
-of `53eebd2b7f3e` succeeded at line 1789 (offset −20) and inserted the
-entry after the FA506II row and before the `{}` sentinel. `git merge-
-base --is-ancestor 53eebd2b7f3e HEAD` is false, so the fix is not
-already present.
+- **8.1:** It affects people who run tdc against 7.3.y: CI systems and
+  stable validation.
+- **8.2:** It triggers often with IPv6 enabled, which is the tdc default
+  (4/6 runs for 4e6b).
+- **8.3:** The failures are false test failures with no kernel impact.
+  Severity is LOW for the kernel, but they create noise when validating
+  stable releases.
+- **8.4:** The benefit is reliable stable test runs for tests that exist
+  in this tree. The risk is essentially zero because no kernel code
+  changes.
 
-## PHASE 4: MAILING LIST
+## Phase 9: Synthesis
 
-**Step 4.1: Discussion**
-Record: b4 dig matched `53eebd2b7f3e` to
-https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
-Series: v1 (2026-08-20) and v2 (2026-08-23). v2 is what was committed.
-v1 review: Ping-Ke Shih asked to drop redundant parentheses around
-`BIT(...)`; Bitterblue Smith asked which chip it was. v2 dropped the
-parentheses, named the 8822BE, and spelled out `disable_aspm=1` plus the
-resume failure. Maintainer Acked-by on 2026-08-24 and applied it to rtw-
-next on 2026-09-02 (`53eebd2b7f3e`). No NAKs. No reviewer asked for Cc:
-stable.
+**For backporting:**
+- The flaky tests exist in 7.3.y.
+- The fix is tiny and obviously correct, and the tc maintainer reviewed
+  it.
+- It applies cleanly.
+- 7.3.y routinely takes selftest reliability fixes.
 
-**Step 4.2: Recipients**
-Record: To: pkshih@realtek.com. Cc: linux-wireless, linux-kernel. The
-subsystem maintainer reviewed and applied it.
+**Against:**
+- No kernel bug is fixed.
 
-**Step 4.3: Bug report**
-Record: The report is the author's own message. There is no separate
-Reported-by, syzbot report, or bugzilla link in this thread. The symptom
-class matches earlier rtw88 ASPM quirks already in this file (hard
-lockups, device loss, failed resume).
+**Stable rules checklist:**
+1. Correct and tested: PASS (20/20 runs, full suites pass, reviewed).
+2. Real bug: PASS (a real test flake hitting CI).
+3. Important: borderline in general, but PASS under the usual selftest-
+   fix practice.
+4. Small: PASS (+5/−1).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-**Step 4.4: Series**
-Record: Single patch, not part of a multi-patch fix series. v2 is the
-applied revision.
+**Exception category:** Test fix, with no runtime risk.
 
-**Step 4.5: Stable list**
-Record: A direct lore.kernel.org/stable search returned HTTP 403, so a
-stable-list thread was not retrieved. b4's lore match for this patch-id
-only returned the linux-wireless thread above. No stable nomination
-showed up there.
+## Verification
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1: Functions**
-Record: No function added or edited. The new data is consumed by
-`rtw_pci_disable_caps()` from `dmi_check_system()` inside
-`rtw_pci_probe()`.
-
-**Step 5.2: Callers**
-Record: `rtw8822be.c` sets `.probe = rtw_pci_probe`.
-`rtw_pci_disable_aspm` is read in `rtw_pci_clkreq_set()` and
-`rtw_pci_aspm_set()`. `rtw_pci_aspm_set()` is called from
-`rtw_pci_link_ps()`, which is `rtw_pci_ops.link_ps`. `rtw_hci_link_ps()`
-in `hci.h` calls that op. Callers of the power-save path:
-`rtw_enter_ips()` / `rtw_leave_ips()` from mac80211 idle transitions
-(`rtw_ops_config`) and `rtw_ips_work()`; `rtw_enter_lps()` from the
-watchdog in `main.c` when PS is enabled and traffic is idle;
-`rtw_leave_lps()` from the watchdog, mac80211, firmware, and coexistence
-paths. Also from NAPI poll when `rx_no_aspm` is set (8821CE-only, not
-this chip).
-
-**Step 5.3: Callees**
-Record: The quirk callback only writes two static bools. With the ASPM
-bit set, `rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` skip DBI reads
-and writes of `RTK_PCIE_LINK_CFG`.
-
-**Step 5.4: Reachability**
-Record: Reachable on every probe of an rtw88 PCI device, and on ordinary
-Wi-Fi idle/powersave and suspend/resume. On this laptop the bad path is
-the default ASPM-on configuration. An unprivileged user hits it by using
-the laptop, not by a special syscall.
-
-**Step 5.5: Similar patterns**
-Record: The same table already disables ASPM for an HP notebook and the
-ASUS TUF FA506II. This entry is the same shape, with only the ASPM bit.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1: Buggy code present?**
-Record: `git describe HEAD` is `v7.3.6` (Makefile `VERSION=7
-PATCHLEVEL=3 SUBLEVEL=6`). `rtw_pci_quirks[]`, `QUIRK_DIS_CAP_PCI_ASPM`,
-and the `disable_aspm` flag are present. There is no `81N4` or IdeaPad
-S340 entry. The 8822BE driver is present. The bug exists here because
-ASPM is still enabled on this machine.
-
-**Step 6.2: Backport difficulty**
-Record: Clean apply. `git apply --check` of the commit succeeded with a
-−20 line offset. A copy of `pci.c` with the patch applied places the new
-entry immediately before the sentinel, after the FA506II quirk. The
-missing Dell and FA506IH rows are not required.
-
-**Step 6.3: Already fixed here?**
-Record: `git log --grep='IdeaPad S340' --
-drivers/net/wireless/realtek/rtw88/` is empty. `53eebd2b7f3e` is not an
-ancestor of HEAD.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1: Criticality**
-Record: [drivers/net/wireless/realtek/rtw88] [IMPORTANT for users of
-this laptop Wi-Fi; the quirk itself is platform-specific]. A panic in
-the wireless driver takes down the machine, not just the interface.
-
-**Step 7.2: Activity**
-Record: `pci.c` is still receiving quirk and bugfix commits through
-mid-2026 (HP in March, ASUS FA506II in July, both in this tree). The
-quirk mechanism is current, not a stale interface.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1: Who**
-Record: Platform-specific. Lenovo systems whose DMI vendor is `LENOVO`
-and whose product name contains `81N4`, using the in-tree RTL8822BE
-(`10ec:b822`) under `CONFIG_RTW88` PCI. Everyone else is unchanged.
-
-**Step 8.2: Trigger**
-Record: Default behavior whenever that card probes and later enters link
-power save or the machine suspends. Common for an owner of this laptop.
-Not a crafted-userspace security bug.
-
-**Step 8.3: Failure mode**
-Record: Disconnects, driver failing to load, resume failure, and kernel
-panics, as reported by the author and accepted by the maintainer.
-Severity CRITICAL on the affected machines. No independent oops trace
-was attached to the thread; the mechanism matches prior rtw88 ASPM
-quirks that were taken for hard lockups and devices falling off the bus.
-
-**Step 8.4: Risk vs benefit**
-Record: Benefit is high for those laptops (stops panics and failed
-resume without a kernel command line). Risk is very low: nine lines,
-existing callback, DMI-scoped, maintainer-acked, and verified to apply
-in the right place. Power cost is ASPM left off on that one model, which
-is the intended workaround.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1: Evidence**
-For: Real device failure including panics and failed resume; same fix
-pattern as quirks already in v7.3.6; sets the flag the reporter already
-verified via `disable_aspm=1`; nine lines; maintainer Acked-by and
-applied; prerequisites are in this tree; patch applies cleanly; not
-already present.
-Against: Affects one laptop family; no separate bug tracker or panic log
-in the thread; stable-list search could not be fetched (HTTP 403). Those
-do not outweigh a maintainer-acked hardware quirk for a panic.
-Unresolved: No public stack trace beyond the author's description.
-Stable mailing-list history was not readable.
-
-**Step 9.2: Stable rules**
-1. Obviously correct and tested? PASS. It reuses the existing quirk
-   callback. The author tested the equivalent module parameter.
-   Maintainer acked v2.
-2. Fixes a real bug that affects users? PASS. Connectivity loss, failed
-   resume, failed probe, and panics on this laptop.
-3. Important issue? PASS. Kernel panic and suspend/resume failure,
-   severity CRITICAL for affected users.
-4. Small and contained? PASS. +9 lines in one table.
-5. No new features or APIs? PASS. No new ABI; it automates an existing
-   module parameter for one DMI match.
-6. Applies to this tree? PASS. `git apply --check` succeeded; result
-   lands in `rtw_pci_quirks[]`.
-
-**Step 9.3: Exception category**
-Record: Hardware quirk / workaround. This category is accepted in stable
-when the driver already exists, which it does.
-
-**Step 9.4: Decision**
-Backport it to v7.3.6. Owners of the IdeaPad S340-14IWL hit a panic and
-a dead Wi-Fi device with the code that is already in this tree, and the
-fix is a DMI row on the quirk path this tree already uses.
-
-Verification:
-- [Phase 1] Commit `53eebd2b7f3e`: subject, body, Acked-by Ping-Ke Shih,
-  Link msgid `20260823094640.22585-1-atailhan2006@gmail.com`. No Fixes,
-  Reported-by, or Cc: stable.
-- [Phase 2] `git show 53eebd2b7f3e`: +9 lines, one `rtw_pci_quirks[]`
-  entry, `driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM)`.
-- [Phase 2] Local `pci.c`: `rtw_pci_disable_aspm` is honored in
-  `rtw_pci_clkreq_set()` (line 1325) and `rtw_pci_aspm_set()` (line
-  1366). Probe calls `dmi_check_system()` at line 1822 before
-  `rtw_pci_phy_cfg()`.
-- [Phase 3] `git blame` on the quirk table: infrastructure
-  `b2bf9d61e14af` (2026-03-16), FA506II `b0034a2e41560`. Both `merge-
-  base --is-ancestor` of HEAD: yes. Dell `ab468ac0156f0` and FA506IH
-  `c5a8c4936dc5d`: not ancestors.
-- [Phase 3] `git log -S rtw_pci_disable_aspm -- pci.c` includes
-  `68aa716b7dd36` (2020), ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor 53eebd2b7f3e HEAD` exit 1.
-  `git log --grep='IdeaPad S340' -- rtw88/` empty.
-- [Phase 4] `b4 dig -c 53eebd2b7f3e` found the v2 thread. `b4 dig -a`
-  showed v1 (2026-08-20) and v2 (2026-08-23). `b4 dig -w`: To pkshih, Cc
-  linux-wireless and linux-kernel.
-- [Phase 4] v1 mbox: maintainer asked to drop extra parentheses;
-  Bitterblue Smith asked for the chip name. v2 mbox: both addressed;
-  Acked-by; applied to rtw-next as `53eebd2b7f3e`.
-- [Phase 5] `rtw8822be.c` PCI ID `0xB822`, `.probe = rtw_pci_probe`.
-  `rtw_hci_link_ps()` calls `hci.ops->link_ps`. Power-save callers in
-  `mac80211.c`, `main.c` watchdog/`rtw_ips_work`, `ps.c`.
-- [Phase 5] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
-  `strstr` for non-exact `DMI_MATCH`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Lenovo
-  strings absent from `rtw88/`.
-- [Phase 6] `git apply --check` of the commit: hunk succeeded at 1789.
-  Applied copy shows the new entry between FA506II and `{}`.
-- [Phase 8] Failure mode is taken from the committed message and the
-  maintainer's ack. No separate oops log was in the thread.
-- UNVERIFIED: lore.kernel.org/stable search returned HTTP 403, so a
-  stable-list discussion was not read. No follow-up that changes this
-  DMI match was found via b4 patch-id search.
+- [Phase 1] I read the commit message and tags: Reviewed-by Jamal, SoB
+  Kuba, no Fixes:/Reported-by.
+- [Phase 2] I reviewed the diff (+5/−1, JSON only) and `git diff --stat`
+  of eeb63e1e0bfc6.
+- [Phase 3] I confirmed with `git merge-base --is-ancestor` that
+  1704cc8640702 and a4004aa0debf6 are in v7.3.
+- [Phase 3] `git log eeb63e1e0bfc6..master` on both files found no
+  follow-ups or reverts.
+- [Phase 4] `b4 dig -a` found only v1. The saved mbox shows the
+  patchwork "applied to net-next" note, with no stable discussion or
+  objections.
+- [Phase 6] `git describe` reports v7.3.6. Grepping the files showed all
+  five cases with the pre-fix lines. `git apply --check` was clean.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/` showed 86
+  selftest commits in 7.3.y, including flake fixes.
+- UNVERIFIED: I did not run tdc locally to reproduce the flakiness. The
+  failure rates are the author's numbers.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw88/pci.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ tools/testing/selftests/tc-testing/tc-tests/actions/ife.json  | 2 +-
+ tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 04d751cef46a3..66d2e5f514447 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1809,6 +1809,15 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
- 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
- 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
- 	},
-+	{
-+		.callback = rtw_pci_disable_caps,
-+		.ident = "Lenovo IdeaPad S340-14IWL",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "81N4"),
-+		},
-+		.driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM),
-+	},
- 	{}
- };
- 
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
+index ece7ec41bf997..135e9fdc6e026 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
+@@ -1408,7 +1408,7 @@
+                 "packet": "Ether(type=0xED3E) / Raw(b'\\x00\\x02\\xaa')"
+             }
+         ],
+-        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol all matchall action ife decode pipe index 10",
++        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol 0xED3E matchall action ife decode pipe index 10",
+         "expExitCode": "0",
+         "verifyCmd": "$TC -s -j actions get action ife index 10",
+         "matchJSON": [
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
+index 0cf12c50fb74b..556a1dda10472 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
+@@ -1555,6 +1555,7 @@
+         },
+         "setup": [
+             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
++            "$IP link set dev $ETH addrgenmode none || true",
+             "$IP link set dev $ETH up || true",
+             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
+             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
+@@ -1598,6 +1599,7 @@
+         },
+         "setup": [
+             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
++            "$IP link set dev $ETH addrgenmode none || true",
+             "$IP link set dev $ETH up || true",
+             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
+             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
+@@ -1640,6 +1642,7 @@
+         },
+         "setup": [
+             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
++            "$IP link set dev $ETH addrgenmode none || true",
+             "$IP link set dev $ETH up || true",
+             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
+             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
+@@ -1680,6 +1683,7 @@
+         },
+         "setup": [
+             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
++            "$IP link set dev $ETH addrgenmode none || true",
+             "$IP link set dev $ETH up || true",
+             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
+             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
 -- 
 2.53.0
 
