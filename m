@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874337;
-	b=WZnAwqR0qo9qLu5QHlp0j0DaDDodzcjASZ68SRFqjYMW9BSvFz/XujDjx4STjdwxpFEm
-	 kIyRKNgCdeD0Kz+I/Bes+D2t9XiiSWo3Aq/pe7HFJVreRHC28BnNP9F0aVsTOsijXB9hc
-	 34cSfPufWGspgxa1ME6HnGm6iPbmJ+5Vu7CJKyxchZxJ97rmjy10XoSQ+XXI74L/AUVti
-	 2+64VFRnwIAp1ztS/g2X1NjLs2tejInT29sE13r1DAxeChYNABGSGYa3oQs+Ttw68KAdr
-	 UI29jkoeaUOKtwmW/fXNtNLw0AYYFy6bbKrfkff6fHJhPmHjFGwHuM8N0H7zdP1XJfw==
+	t=1797874332;
+	b=Pz/4uOSCgb7ixHKTmZ/HCEgMBjfFlZfBSUrdbe/SAVh9ibbtK1T/6FL72STZA7nA7Mvv
+	 ClkBi01mPoeUu9rc61mghh/DO486ANRxOz36xhvgnlO70nUH/Es9XB0pM0cZOarVh+WJy
+	 v0BwkvnAq+iegrBSTpstPHPqnz6PBsuxYQRZqh+XIVPqwHCg+Cw3JJoKOLr4lVIBfvq4q
+	 akPxBxZG6hYtaGF4GsRpoCMznd3npguXWhvyYW4vF0vABmhvkVpfp/m1UVpK4ex66VwRK
+	 TtIQ/x/nNh6DddldEwDrBLRw4DIr/gKStWla2XHOFoE4PxbcIHoJDvpug4QgMjS7iCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
-	b=kxAoAb2rpe5ZUtsXATm629eZY6uA+tHIciwkrFan72DC1P9E502Nes241M5aBQJeX2Xo
-	 d+q3BplyuIyQbqlPK4pRZsMlTK/merbU5nEb0lurHHCt98bgkt61TcBrxWBYl0ICo+If7
-	 pNw5fZy2nxThppaLGPB5EeM8/ndEWj1iUnUw8m42ZTt0tpdoP994KhUn0Hu88+Xs3YtDc
-	 yCBF5tkV/fEq78RhjTe+Ueirn+nsX4XrGsEBeiOA4TzsQGJ0T0UHeBMar4BgYQhedP6ff
-	 EZvPRI55YJtLEhNsTAnqKZROPvXWy4ROSqJFzhrDV6hrpoCfsZ8MM9G3dqnT4MeEyIg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
+	b=pDyc3ffewDHTiKRqo/ye83FnsNGsY4WffgHw5BaweouIuFO5j1tj8vm0uW36KHBWFOO4
+	 zLXAPqQgy9qN6oKcGoP+5TlysGs5946SGS5lHUK5ysuHEX/ZMC5XqOOh9dKi8S/Ocr+HJ
+	 mqnonP2rTDrpmSNarppk39unbElKQk/6YQR9oS9HX/cBkomSGMw0C+H1Hul/T+lVcfWm5
+	 uq9zhgyhjd8SSBuC9OPR0saNOlf7GRc1xKBBd9ZJqxjqiJYP4wZg4Yr9f5fsdbZYJ2zP5
+	 r+oQyVcm4lePHFBVqhXjCWRTNYiZn1HaWVOHi/bLtk2NeQGj7ofqQY7FLVDrEaLeIXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mL/pS7p6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141D0610A040;
-	Mon, 21 Dec 2026 17:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799C8609BFCB;
+	Mon, 21 Dec 2026 17:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL/pS7p6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425071F000DC;
-	Mon, 21 Dec 2026 17:32:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01911F000DB;
+	Mon, 21 Dec 2026 17:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874336;
-	bh=KpgeRTzMblwVpyFjBzqr6V5AN7BU/whIHMMFBpgxxhM=;
+	s=k20260515; t=1797874332;
+	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mL/pS7p6KLsTO1pMLUWF66mGXG8sWAw8TD0O0aJM3XF4fU0SKA6aMHFTsrLzKEJnP
-	 kXxSUOyRlK4NRBcliOwROKCgI8WiMMRGBBGDllGEp75EU55Sihgl/eMz69uiebvtVR
-	 BD0lBlMSFRyMOOZoZky8dmNU/TrH9KMyaf1qI6ZWl5kpw7OlYWTZbwPy4efaO9Ni6L
-	 L8Dm1SuWZUlP4dYG4BNa9jeXnEO98m3k2TkO21Rqn9YA7fPnJleWnu/SSndx6Gn1to
-	 nBIB/xzGzxXgzWn0bIOGP6w2Td5oZNXz/tejO/nQ6CSVND6pv0zL9yj+kzerZ1A3dW
-	 t0SexVzQq16jg==
+	b=BVEJLIYMuiuJtomdw3AizR7rF2b64p36u3tUsdDw0+sfmvR3ZAvVZ44Yc1yu17ueB
+	 oF/5A/SPhN73J7r9gj6HUUWKDH31YZ/HzJJYYvGeqC0eyW6Jqz6mSt+5Dqthr1KZpK
+	 iwcUsVlrwWZ+hJkf8yZMIJ/UDDNrJyd5nLe4kf325beMWpu5zNzaB2Z+e8GkZzb8oX
+	 Mg8d2emas/ub6dFdo282WSMSvVuaoxWNXBbPKYN+TFv4gBjiNrPTTJptGmYKMD8gcu
+	 odSCHIaRrLKKr6AQNd8DNEsNLzyoqiP09hLEgX84GHI0qrC3yyV4pB0HVN779hNCo7
+	 hsJEQtN+IMJLw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ayush Yaduvanshi <ayush37735@gmail.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	jesse.brandeburg@intel.com,
-	anthony.l.nguyen@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ice: dpll: fix kernel-doc parameter descriptions
-Date: Mon, 21 Dec 2026 11:58:41 -0500
-Message-ID: <20261221171316.1184659-606-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: ath9k: uninline ar9003_paprd_create_curve() helpers
+Date: Mon, 21 Dec 2026 11:58:39 -0500
+Message-ID: <20261221171316.1184659-604-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,277 +69,346 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ayush Yaduvanshi <ayush37735@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit a72690652227ef7a5031268568f178bd3eee5585 ]
+[ Upstream commit 763b13f622e2758726e8e3ecaef819db8fa0430a ]
 
-Remove stale @count and @cgu parameter descriptions from
-ice_dpll_init_fwnode_pins() and ice_dpll_init_pins_e825().
+ar9003_paprd_create_curve() calls the two helpers, but
+if they get inlined the stack can exceed 1k with clang,
+causing warnings/errors. Mark the two helpers to not be
+inlined due to stack ("noinline_for_stack") to fix that.
 
-Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Link: https://patch.msgid.link/20260924232138.69492-1-ayush37735@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Link: https://patch.msgid.link/20261103164331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a72690652227` to the checked-out Linux v7.3.6 tree.** Both
-comments describe parameters their functions have never accepted. On the
-unmodified v7.3.6 file, `kernel-doc -none -Werror` exited **3**. With
-the two comment lines removed, the same check exited **0** with no
-diagnostics. The upstream commit applies cleanly with standard Git
-context. The benefit is specific to documentation readers and builds
-that enforce kernel-doc warnings.
+The checked-out **Linux v7.3.6** tree has a reproducible Clang build
+failure that commit `763b13f622e2` fixes. With ath9k enabled, generic
+KASAN enabled, KASAN stack instrumentation disabled, and a 1,024-byte
+frame limit treated as an error, Clang 21.1.8 rejected
+`ar9003_paprd_create_curve()` with a **1,032-byte frame**. After
+applying the patch, the caller used **112 bytes**, the larger helper
+used **984 bytes**, and the object compiled. [Compiler
+error](/tmp/ath9k-stack-uvQo5C/strict.before.log:1) · [Patched frame
+measurements](/tmp/ath9k-stack-uvQo5C/kasan_nostack.after.su)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ice: dpll`. Action `fix`. The stated intent
-is to correct kernel-doc parameter descriptions. |
-| 1.2 Tags | `Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>` ·
-`Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The `Link` trailer
-points to the [original submission](https://patch.msgid.link/20260924232
-138.69492-1-ayush37735@gmail.com). These are all four trailers. |
-| 1.3 Body | The author identifies stale `@count` and `@cgu` entries.
-The message specifies neither an affected release nor a runtime symptom.
-The checker failure was verified locally. |
-| 1.4 Hidden fix | The documentation correction is explicit. Inspection
-of both hunks found no executable change. |
+- **1.1 Record:** Subsystem `wifi: ath9k`. The action is “uninline” two
+  power-amplifier predistortion (PAPRD) calibration helpers to keep
+  Clang’s caller frame within its configured limit.
+- **1.2 Record:** The complete trailers are `Acked-by: Toke Høiland-
+  Jørgensen <toke@toke.dk>`, `Link:` to the November 3 submission, and
+  `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There is no
+  `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or stable
+  `Cc:` trailer. [Commit and exact trailer values](https://kernel.google
+  source.com/pub/scm/linux/kernel/git/ath/ath/%2B/763b13f622e2758726e8e3
+  ecaef819db8fa0430a) · [Submission](https://patch.msgid.link/2026110316
+  4331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid)
+- **1.3 Record:** Berg attributes the diagnostic to Clang inlining the
+  two helpers. The message describes a compile warning or error above 1
+  KiB. It gives no affected release, exact configuration, stack trace,
+  or runtime failure.
+- **1.4 Record:** This is an explicit build fix. The local before-and-
+  after compilation confirms the failure behind the subject line.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/ethernet/intel/ice/ice_dpll.c`,
-**0 additions and 2 deletions**. Each deletion is inside a kernel-doc
-block. |
-| 2.2 Hunk behavior | The first hunk removes `@count` from
-`ice_dpll_init_fwnode_pins(pf, pins, start_idx)`. The second removes
-`@cgu` from `ice_dpll_init_pins_e825(pf)`. All actual parameters retain
-their descriptions. [First declaration](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:3934) · [Second
-declaration](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:4037) |
-| 2.3 Mechanism | Kernel-doc diagnoses an excess parameter description
-in each block. The ordinary check emits warnings and succeeds. Promoting
-warnings to errors makes the check fail. |
-| 2.4 Quality | Each deletion corresponds exactly to a diagnostic. The
-corrected file passes the strict checker. The diff leaves both
-declarations, function bodies, and error paths intact. |
+- **2.1 Record:** One file,
+  `drivers/net/wireless/ath/ath9k/ar9003_paprd.c`, changes by **+6/−4**.
+  Both hunks change private function declarations. [Local
+  source](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419)
+- **2.2 Record:** Hunk 1 marks `create_pa_curve()` `noinline_for_stack`.
+  Its eight 24-element `int` arrays and its curve calculation stay in
+  the helper body. Hunk 2 applies the same annotation to
+  `ar9003_paprd_retrain_pa_in()`, which checks whether the hardware
+  needs retraining. The caller still invokes both helpers in the same
+  order and handles their results the same way.
+  [Caller](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948)
+- **2.3 Record:** This is a compiler stack-frame sizing issue. The
+  annotation expands to `noinline`, giving each helper a separate frame.
+  The compiler enforces `CONFIG_FRAME_WARN` per function. A smaller
+  caller frame alone does not establish a lower peak across the whole
+  call chain. [Annotation](/home/sasha/linux-
+  cve/include/linux/compiler_types.h:264) · [Build
+  flag](/home/sasha/linux-cve/scripts/Makefile.warn:24)
+- **2.4 Record:** The fix is surgical. It introduces out-of-line calls
+  on the calibration path while preserving function bodies, register
+  operations, allocation, and interfaces. The measured limitation is
+  that sufficiently heavy instrumentation can still push the curve
+  helper over 1 KiB.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `ad1df4f2d591e` (“ice: dpll: Support E825-C SyncE and
-dynamic pin discovery”) introduced both comments together with the
-mismatching declarations. Ancestry places the introduction in v7.0-rc1,
-first released in v7.0. The commit is an ancestor of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes` trailer. Blame
-identified the introducing commit, and its diff directly confirmed the
-mismatch at introduction. |
-| 3.3 File history | Local history includes E825 TX clock support and
-DPLL error-path fixes. Upstream also added the neighboring TSPLL helper
-in `41dfc378867f0`. That helper explains a context difference in the
-displayed patch. |
-| 3.4 Author | A path-limited author search under
-`drivers/net/ethernet/intel` found only this patch through the candidate
-and no entry through local `HEAD`. The local Intel Ethernet maintainer
-entry lists Tony Nguyen and Przemek Kitszel.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:13104) |
-| 3.5 Dependencies | The message names no prerequisite. Applying the
-actual upstream diff to the local file confirmed that neither TSPLL
-support nor any other code change is required. |
+- **3.1 Record:** Blame traces the curve helper, its arrays, and its
+  call to Felix Fietkau’s `717f6bedcd2d3`, first released in v2.6.36.
+  The retraining helper and its call came from his `381c726c09bb4`,
+  first released in v3.6. Both are ancestors of this checkout. These
+  dates establish source provenance. The first compiler or kernel
+  release to emit the diagnostic is unverified.
+- **3.2 Record:** There is no `Fixes:` target to follow. Blame and
+  release-tag ancestry establish when the affected code arrived.
+- **3.3 Record:** The local file history includes earlier calibration
+  and retraining fixes. Its most recent change was `b3a663f0037d2`, a
+  register-macro change. Upstream also has `0af298e62e5cf`, an
+  allocation-helper conversion in the caller. Neither annotation depends
+  on that conversion.
+- **3.4 Record:** `MAINTAINERS` lists Berg for wireless networking
+  drivers and mac80211, and Høiland-Jørgensen for ath9k. Berg’s path-
+  limited history shows prior wireless driver work. The nearby author
+  history revealed no companion ath9k stack patch. [Wireless
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:18935) · [ath9k
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:22328)
+- **3.5 Record:** The annotation already exists locally. The function-
+  name history search found an older PAPRD change, `36d2943ba738a`,
+  which changed the caller’s allocation flags. The candidate applied and
+  compiled without a prerequisite.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing lists and external evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. Its revision
-search found one standalone v1. The three-message thread contains the
-submission, Loktionov’s review, and the netdev patchwork notification.
-The reviewer supplied `Reviewed-by` without an objection, change
-request, or stable nomination. [Patch thread](https://patch.msgid.link/2
-0260924232138.69492-1-ayush37735@gmail.com) |
-| 4.2 Recipients | `b4 dig -w` confirmed that both listed Intel Ethernet
-maintainers, networking maintainer Jakub Kicinski, `intel-wired-lan`,
-`netdev`, and `linux-kernel` were included. Loktionov supplied the
-review. |
-| 4.3 Bug report | The linked message is the patch submission. The
-retrieved thread contains no separate incident report, affected-user
-count, or claim of hardware failure. |
-| 4.4 Series | The revision and author searches identified a single
-patch. There are no companion patches to take. |
-| 4.5 Stable discussion | The exact-subject archive query returned the
-same three netdev messages. Broader results yielded no nomination or
-objection specific to this correction. A separate stable-list-filtered
-query returned a server error, so the absence of discussion elsewhere is
-**unverified**. |
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. Two November 3
+  postings had identical diffs. The earlier subject began `ath: ath9k:`
+  and the later one `wifi: ath9k:`. The later posting matches the commit
+  and received the maintainer’s acknowledgment on November 4. The
+  retrieved thread had one reply, with no objection, requested change,
+  or stable nomination. [Earlier posting](https://lore-
+  kernel.gnuweeb.org/linux-wireless/20261103162555.9462d171c397.I759358d
+  e0d74f858b9410a5db6918cd7e12dd877%40changeid/) · [Later posting and
+  reply](https://lore-kernel.gnuweeb.org/linux-
+  wireless/87pkwkpzup.fsf%40toke.dk/T/)
+- **4.2 Record:** Both postings went to `linux-wireless`. The later one
+  explicitly copied Høiland-Jørgensen. His reply supplies the `Acked-
+  by:` trailer. It makes no testing claim. [Maintainer
+  reply](https://lore-kernel.gnuweeb.org/linux-
+  wireless/87pkwkpzup.fsf%40toke.dk/)
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  archive search found no separate report of this frame warning with a
+  configuration, affected-user count, or runtime incident.
+- **4.4 Record:** Both submissions were standalone, unnumbered patches.
+  Their patch IDs match. The searched wireless archive yielded no later
+  technical revision or required sibling patch.
+- **4.5 Record:** A stable-archive search for
+  `ar9003_paprd_create_curve` returned older chain-mask calibration
+  discussions. I found no stable-specific nomination or objection
+  concerning this frame warning. [Stable archive search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22ar9003_paprd_create_curve%22)
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two documented functions are
-`ice_dpll_init_fwnode_pins()` and `ice_dpll_init_pins_e825()`. Neither
-implementation changes. |
-| 5.2 Callers | Each has one direct caller in this tree.
-`ice_dpll_init_e825()` calls `ice_dpll_init_pins_e825()`, which calls
-`ice_dpll_init_fwnode_pins()`. |
-| 5.3 Callees | The firmware-node helper creates a workqueue and
-initializes pins using `pf->dplls.rclk.num_parents` as the loop bound.
-The E825 helper calls the firmware-node, RCLK, and TX clock pin
-initialization helpers. |
-| 5.4 Reachability | Driver probe and devlink reinitialization can reach
-`ice_load()` → `ice_init_features()` → `ice_dpll_init()` →
-`ice_dpll_init_e825()`. The documentation diagnostic is independently
-reproducible from userspace by checking the source file, without loading
-the driver. [Feature initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_main.c:4721) |
-| 5.5 Similar patterns | The neighboring `ice_dpll_init_pins(struct
-ice_pf *pf, bool cgu)` legitimately documents `@cgu`. The candidate
-preserves that entry. [Neighboring helper](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_dpll.c:4070) |
+- **5.1 Record:** The two modified functions are `create_pa_curve()` and
+  `ar9003_paprd_retrain_pa_in()`.
+- **5.2 Record:** Each has one call site, in
+  `ar9003_paprd_create_curve()`. Its in-tree caller is
+  `ath_paprd_calibrate()`, registered as the `paprd_work` workqueue
+  callback. [Call sites](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948) · [Work
+  registration](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/init.c:741)
+- **5.3 Record:** `create_pa_curve()` uses `find_expn()` and
+  `find_proper_scale()` during its fixed-point calculation and writes
+  the PA table and gain. The retraining helper reads and updates PHY
+  register fields for AR9485 and AR9330. The caller allocates the input
+  buffer and frees it after both calls. [Curve
+  calculation](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419) ·
+  [Retraining](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:820)
+- **5.4 Record:** `ath_ani_calibrate()` queues PAPRD work when
+  calibration is enabled, calibration data exists, and PAPRD is pending.
+  The worker calls curve creation after training completes for an active
+  transmit chain. The build failure requires neither hardware nor a
+  userspace operation. [Work scheduling](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/link.c:439) · [Worker
+  call](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/link.c:300)
+- **5.5 Record:** Nearby ath11k and ath12k code already uses
+  `noinline_for_stack`. The search found no pre-existing use in ath9k.
+  [ath11k example](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath11k/dp_rx.c:4699)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. Both stale entries are present at local lines 3922 and
-4028. |
-| 6.2 Application | `git apply --check` passed for the upstream commit
-with standard context. The supplied 20-line-context rendering fails on
-hunk 2 because it includes the absent TSPLL helper. The same rendering
-passes with `git apply -C3 --check`. No edit to the fix is needed. |
-| 6.3 Equivalent fix | Both comments and both checker diagnostics remain
-in the unmodified checkout. A path-limited history search found no
-equivalent correction. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both unannotated declarations and their caller are
+  present. The checkout’s `.config` disables both ath9k drivers and sets
+  `CONFIG_FRAME_WARN=2048`. I used separate ath9k-enabled configurations
+  to test the supported build path. [Checkout
+  configuration](/home/sasha/linux-cve/.config:2532)
+- **6.2 Record:** `git apply --check` passed against the checkout. The
+  only difference in this file between the candidate’s parent and local
+  `HEAD` is the caller’s allocation-helper spelling. The patch applies
+  without adjustment.
+- **6.3 Record:** The file-scoped history search found no equivalent
+  stack-frame fix. The unmodified source produced the reported error
+  locally.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for the affected code path, which is
-specific to Intel ICE E825 DPLL initialization. The documentation
-checker can run independently of hardware and driver configuration. |
-| 7.2 Activity | The last 20 commits under the local ICE driver include
-timestamping, queue statistics, and teardown fixes. The two stale
-descriptions still trace to the original E825 support commit. |
+- **7.1 Record:** **PERIPHERAL, driver-specific.** The object belongs to
+  `ath9k_hw`. Both `ATH9K` and `ATH9K_HTC` select `ATH9K_HW`, so the
+  compile-time scope includes builds of the shared hardware code.
+  [Object selection](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/Makefile:52) · [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/Kconfig:21)
+- **7.2 Record:** ath9k remains actively maintained. The latest 20 local
+  subsystem commits include November 2026 timer and RCU fixes, while the
+  PAPRD source file itself last changed locally in December 2022.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers of these helper descriptions and developers
-checking or building this file with kernel-doc diagnostics enabled. |
-| 8.2 Trigger | Checking the unmodified file consistently produced two
-distinct excess-parameter diagnostics, each printed twice. An
-unprivileged source check suffices. Local Kbuild invokes the checker for
-in-tree builds with extra warnings enabled and passes `KDOCFLAGS`
-through. [Kbuild rule](/home/sasha/linux-cve/scripts/Makefile.build:170)
+- **8.1 Record:** The affected population is builders compiling
+  `ath9k_hw` with a compiler and configuration that produce an oversized
+  frame. A running adapter is unnecessary to encounter the error.
+- **8.2 Record:** The trigger is deterministic in the reproduced
+  configuration. `CONFIG_FRAME_WARN=1024` requests the diagnostic, and
+  `CONFIG_WERROR=y` makes it fatal. How frequently deployed
+  configurations encounter it is unverified.
+- **8.3 Record:** **HIGH for an affected build** because the required
+  object fails to compile. The evidence establishes a build failure. No
+  runtime stack overflow, crash, or security impact was verified.
+- **8.4 Record:** **High benefit for affected builders, low regression
+  risk.** The patch restores the object build using two private
+  annotations. Hardware behavior and total runtime stack depth were not
+  measured.
+
+The following are individual frame sizes in bytes from Clang 21.1.8
+building the v7.3.6 object with warnings treated as errors.
+
+| Tested configuration | Frame limit | Caller before | Caller / curve
+helper / retraining helper after | Object before → after |
+|---|---:|---:|---:|---|
+| x86-64, generic KASAN, stack instrumentation off | 1,024 | 1,032 | 112
+/ 984 / 80 | Failed → passed |
+| x86-64, generic KASAN, stack instrumentation on | 1,024 | 1,336 | 112
+/ 1,272 / 80 | Failed → failed |
+| Same KASAN stack instrumentation | 1,280 | 1,336 | 112 / 1,272 / 80 |
+Failed → passed |
+| x86-64, unsanitized | 1,024 | 952 | 64 / 904 / 40 | Passed → passed |
+| i386, unsanitized | 1,024 | 920 | 36 / 896 / 28 | Passed → passed |
+| x86-64, UBSAN bounds, tested with and without KCOV | 1,024 | 984 | 64
+/ 952 / 40 | Passed → passed |
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** Evidence for backporting is the reproduced build
+  recovery, clean application, small diff, and ath9k maintainer
+  acknowledgment. The principal limitation is the verified 1,272-byte
+  helper frame with KASAN stack instrumentation enabled. The original
+  reporter configuration, prevalence, and runtime stack high-water mark
+  remain unknown.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before-and-after object builds
+and emitted helper symbols verify the intended compiler behavior. |
+| Fixes a real bug affecting users | PASS | An ath9k-enabled strict
+Clang build fails before and succeeds after. |
+| Important issue | PASS | A reproducible build error is explicitly
+eligible under the local rules. |
+| Small and contained | PASS | Two declarations, one file, +6/−4 lines.
 |
-| 8.3 Severity | **LOW** for ordinary builds and runtime. The concrete
-failure is confined to the strict documentation check. With `-Werror`,
-its exit status changed from 3 to 0 after the patch. |
-| 8.4 Trade-off | The benefit is narrow and reproducible. Regression
-risk is very low because only the two inaccurate descriptions are
-deleted. |
+| No new features or APIs | PASS | Both helpers remain private with the
+same parameters, return types, and bodies. |
+| Applies to this tree | PASS | Clean apply and successful compilation
+on v7.3.6. |
 
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** both defects exist locally, the strict check
-fails before and passes after, the patch was reviewed, and it applies
-independently. **Against:** the issue has low severity and no
-demonstrated runtime impact. **Unresolved:** the number of affected
-users and any discussion outside the retrieved archive results. Neither
-is needed to establish the checker failure. |
-| 9.2 Rules | **1. PASS** — both signatures were inspected and the
-checker was run before and after. **2. PASS** — the incorrect
-descriptions cause reproducible diagnostics. **3. FAIL** — no serious
-runtime issue was established. **4. PASS** — two lines in one file. **5.
-PASS** — no feature or API change. **6. PASS** — the upstream diff
-applies to v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
-| 9.3 Exception | The requested **documentation-fix exception** applies.
-The correction also resolves an observed failure when kernel-doc
-warnings are treated as errors. |
-| 9.4 Decision basis | The demonstrated strict-check failure gives this
-two-line correction a concrete benefit on the checked-out tree. |
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** Backport `763b13f622e2` to the checked-out v7.3.6
+  tree. The demonstrated build recovery justifies the change even though
+  a more heavily instrumented configuration can still exceed 1 KiB.
 
 ### Verification
 
-- **Phase 1.** Located the candidate by path-limited subject search on
-  `origin/master`. `git show` verified its author, subject, body, and
-  all four trailers. The project-specific memory location had no
-  `memory` directory.
-- **Phase 2.** `git show --numstat --patch` established the scope.
-  Reading both local declarations and bodies verified which descriptions
-  were stale.
-- **Phase 3.** Four line-limited blame checks covered both comments and
-  signatures. `git show ad1df4f2d591e` confirmed their origin. `git
-  merge-base --is-ancestor` checked local `HEAD` and the release
-  boundaries. File-, author-, and function-scoped logs checked related
-  history.
-- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes
-  and read the saved thread. Direct web fetching failed, including HTTP
-  403 responses. The b4 archive interface recovered the thread,
-  revision, recipients, and subject-search results. Separate list-
-  filtered and exact-diagnostic queries returned server errors.
-- **Phase 5.** Semcode was unavailable. Scoped source searches and reads
-  of the ICE driver, devlink code, Kconfig, and Makefile verified the
-  call chain, configuration, loop bound, and neighboring `@cgu` entry.
-- **Phase 6.** `git describe`, the top-level Makefile, and the `HEAD`
-  decoration agreed on v7.3.6. Checked standard and extended patch
-  context separately, then applied the upstream patch to a temporary
-  copy of the `HEAD` file. The checkout’s driver file remained
-  unmodified.
-- **Phase 7.** Read the Intel Ethernet and networking-driver maintainer
-  entries and inspected the last 20 local ICE driver commits.
-- **Phase 8.** Ran the tree’s kernel-doc checker on the whole file
-  before and after, both normally and with `-Werror`. Verified Kbuild’s
-  invocation in `scripts/Makefile.build`. The test covered the checker
-  directly. A full kernel build and hardware test were not performed.
-- **Phase 9.** Compared the verified results with the local stable rules
-  and the documentation exception in the requested review criteria.
+- **Phase 1:** Identified the tree from `git describe HEAD`, `git rev-
+  parse HEAD`, and the Makefile version. Located the candidate by file-
+  scoped subject search and checked its complete message with `git show
+  -s --format=fuller`.
+- **Phase 2:** Checked `git show --numstat`, both diff hunks, the local
+  function bodies, the compiler attribute definition, and Kbuild’s
+  warning flags. `git diff --check` passed.
+- **Phase 3:** Blamed both declarations, the arrays, and both call
+  sites. Checked the introducing commits against local `HEAD` and
+  release tags with `git merge-base --is-ancestor`. Inspected the last
+  20 file changes, function-name searches, Berg’s path-limited history,
+  the allocation conversion, and both maintainer entries.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  thread and compared both raw postings with `git patch-id --stable`.
+  Direct Lore web fetches failed, but `b4` and the archive mirror
+  supplied the messages. Searched the mirror’s wireless and stable
+  indexes for related reports and revisions. [Saved
+  thread](/tmp/ath9k-stack-uvQo5C/thread.mbox)
+- **Phase 5:** Semcode was unavailable. Used `git grep` and source
+  inspection to trace callers, the workqueue registration, scheduling
+  conditions, helper operations, and neighboring uses of the annotation.
+- **Phase 6:** Compared the candidate parent’s file to local `HEAD`,
+  searched local file history for equivalent changes, and ran `git apply
+  --check`. Applied the patch in a temporary build tree and confirmed
+  the checkout’s driver file was unchanged.
+- **Phase 7:** Read ath9k Kconfig and Kbuild object selection. Compared
+  the last 20 subsystem commits with the last change to the affected
+  file.
+- **Phase 8:** Built the object before and after with `-fstack-usage` in
+  the configurations tabulated above. Repeated the decisive 1,024-byte
+  build without the measurement flag and confirmed the same failure
+  followed by success. `llvm-nm` confirmed both private helper symbols
+  in the patched object. [1,024-byte failure](/tmp/ath9k-stack-
+  uvQo5C/strict.before.log:1) · [Residual KASAN-stack
+  failure](/tmp/ath9k-stack-uvQo5C/kasan.after.log:1) · [1,280-byte
+  build result](/tmp/ath9k-stack-uvQo5C/kasan1280.after.log:1)
+- **Phase 9:** Read the checked-out stable rules and verified the
+  candidate is an ancestor of the Torvalds `origin/master` ref. Testing
+  covered the affected object. A full kernel build, hardware
+  calibration, and runtime stack-depth measurements were outside the
+  verified results.
 
 **YES**
 
- drivers/net/ethernet/intel/ice/ice_dpll.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/net/wireless/ath/ath9k/ar9003_paprd.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-index 887cee304452c..70e3349f7d347 100644
---- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-@@ -3925,7 +3925,6 @@ ice_dpll_init_fwnode_pin(struct ice_dpll_pin *pin, const char *name)
-  * @pf: board private structure
-  * @pins: pointer to pins array
-  * @start_idx: starting index for pins
-- * @count: number of pins to initialize
-  *
-  * Initialize input pins for E825 RCLK support. The parent pins (rclk0, rclk1)
-  * are expected to be defined by the system firmware (ACPI). This function
-@@ -4031,7 +4030,6 @@ static int ice_dpll_init_txclk_pins(struct ice_pf *pf, int start_idx)
- /**
-  * ice_dpll_init_pins_e825 - init pins and register pins with a dplls
-  * @pf: board private structure
-- * @cgu: if cgu is present and controlled by this NIC
-  *
-  * Initialize directly connected pf's pins within pf's dplls in a Linux dpll
-  * subsystem.
+diff --git a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
+index 83d993fff695e..15945689c0899 100644
+--- a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
++++ b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
+@@ -416,7 +416,8 @@ static inline int find_proper_scale(int expn, int N)
+ 
+ #define NUM_BIN 23
+ 
+-static bool create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
++static noinline_for_stack bool
++create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
+ {
+ 	unsigned int thresh_accum_cnt;
+ 	int x_est[NUM_BIN + 1], Y[NUM_BIN + 1], theta[NUM_BIN + 1];
+@@ -817,9 +818,10 @@ void ar9003_paprd_setup_gain_table(struct ath_hw *ah, int chain)
+ }
+ EXPORT_SYMBOL(ar9003_paprd_setup_gain_table);
+ 
+-static bool ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
+-				       struct ath9k_hw_cal_data *caldata,
+-				       int chain)
++static noinline_for_stack bool
++ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
++			   struct ath9k_hw_cal_data *caldata,
++			   int chain)
+ {
+ 	u32 *pa_in = caldata->pa_table[chain];
+ 	int capdiv_offset, quick_drop_offset;
 -- 
 2.53.0
 
