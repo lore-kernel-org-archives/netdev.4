@@ -1,72 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847638;
-	b=FO0N/4KZ8k9NdcdeHp6QUHDFi9IIIS9UsPrJWulSZGtObHRB3jnushrt07+VpCVI+7Nz
-	 bUlo/fQbAy9f1LMxmI6pTjE+RfZK4maRrZ4oqfQRprt1q31HBragX9rqXFQzHZeLKSMab
-	 KkeUTpHGbGMQxir8YotFa0r75LMVJwNMi20fnJnYb7Z6/ZzcZSUG/phNeaPDix7zF8U5I
-	 xZhkaXgSGGDLY2CRCgR/1LbtGrLrHZOQf8YDxO8rpy4CdlcKpRALiZZ1QLjWwqZPRHkDN
-	 +1dIvQT/7DLYe6vOdXqjuk6UrJLcjORC360la9zafqz0hp3n1cUQ4dR48KsrzR3nzEg==
+	t=1797847687;
+	b=wakx3Vgc7WuW/cFaF9DW0cXw7I2LH05eKDrCj27KYrJvzcfgmNFC1ki6fh39VoQB8g8U
+	 Ouq3DcL2S4XZ7aKByef2BgrsAL+gVZFnCNhRoplIZXl/TtXs/nFtrgHbwRcIzB8QNY7rt
+	 /rie38k3Zfaq8Z4VH3KI+N1KwDKG5b8Gr0tlVsfx5fq1lHDc9nfh3zixa7M1anD4WqKHT
+	 /1ZfyrT1sHgKmafKQP3hdhjl9nJJQJx13SMvvwqlY4wQeWxw9GyNpKILlwo/zftoFW82k
+	 X06rFnCElSwl0Dwlx0cJKGG+vu53V81V6xSuBI2VVGlrbUg4OswwIZ5Z8cGlD+ysv3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=KjfezwJzTr2Q2UL7kgRYd5/4GO+KhMQxisK2Pd9q54o=;
-	b=IPOnmAFTZZPB9engmsH2xwA0kbKjJldUtOZ0x1Y0XZRH0wcLwUFiXjFMFskx9INPdlqS
-	 hI3dnFXqd7ay65OK+7LFsk5WDJuYMefiE8aEa9Tz7Dig5EjoB4q4vK6W+FEuMvIQz2hjk
-	 neFzR6rDjclNfTb87096BLbQPSvlF4Zl/b9AdwIPcB+bK6Y09qxs/NrvuCMdN7QiK1T+R
-	 tAitw+gZe7vCRTKKDv9kigv06PlAK4kSFFlYWuwGoK78mqjmt4RfqBOonLBJgmNZ9TTCw
-	 YH3PIo9wZKD61cwsk2IV5SWmqOlrjTBPFSjg4Dbe0ou5Jtjc7DOqZ1VdVkBDAhw4inw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847687;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=Uq2DAKgu+cYa8jHE66GJuT8CK6DJrQ+su+8uAZ5uI2k=;
+	b=WjYukkbeZKANSKzJe6sE/KVgJt2FxoTDFr5sE2FmCcOJRyx8svntlMQfEvutHsXqu7aL
+	 jH2R7gHFv1ng+w4qiJrwu+30YP6CFPsIMUIH66eiJNB3STp7TFYvMjc8WllgkTGuJ4aQa
+	 01eX+cBVwHlaC7ZaD07BLU/wLgwzdf40bnCa8yyGJHeGNCoUD/BRmfqrqR/Zu4wY3JneG
+	 DEIlv9XLoQgmUB1rFy48o6f00pO1F0FTzAQrnIiPijIOfxYAz5//tTE0rO5gc0hRInWW5
+	 gzPwd2S3eFMDPUN1DHVuSfG+brTua5o2akooww8XSR6kw2q4F2gGr9B7Ch4qu3omwOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UlQu9PoX;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BC2606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21BC2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UlQu9PoX
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-45e6091d8a1so3074007fac.1
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 02:07:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797847637; x=1798452437; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KjfezwJzTr2Q2UL7kgRYd5/4GO+KhMQxisK2Pd9q54o=;
-        b=UlQu9PoX7c83GtUIvnhZD7rbUgyy+kllID2XX6qudsJYowK40rn9Mn3JTnIiUk7tPz
-         esl+McPZ5Y5dmz5gU209M6RLkHPWOEcB3BtEFCd/T8MXcOLZn3Wdi4fc4KXC/OIyAuyD
-         MyFHqC5x0IprHXAK/PP400/BY53i4yJSQun3M24PencwjgDcl7Vg6JXVbkUAJz2D2NKr
-         w4a2fJR+1b7X77y+7+WzeR98/OUJAOZJAPfaKeQzNDvjVFeg3rGLju0z44/4KR2TwfIH
-         82RzmVPebyNXfAX9m5xHJDR5NdrJW/Llc3mmSnvwhyIWsBFZBZdVp59URRbFATD3cpVP
-         j1tA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797847637; x=1798452437;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KjfezwJzTr2Q2UL7kgRYd5/4GO+KhMQxisK2Pd9q54o=;
-        b=2LjvLkJ5zDgaGojGcwCnowdPn8tEiJ4a43UVjc1QmpGG/qg707LYWIb+qCWrKxnRpJ
-         HZh0dUyAXYZYVw9moZyC5fs28ha0LzLXhXPvEq9036e5hUzBVsJvHIy3cqHzTdtZlNFp
-         OGaKnHjs5kYj88uvD+Dzt5C2vKnxV9sAS60ELPjwu0AbisoumbP/h5dI+yBkMeez0wGk
-         8PWxZ0RMDTi0J6ulay+xx7k/wqE/e6++0VIxxp8TZRK2ygRuuRQEzLxU+YUhl4ymxp3v
-         X8fUa+y4kj+b/PPtZTZ4t1Xe0HObyRBUY6kJVx/NT/g4Q+go7Fg6hfnM0P3dTHUQLRDX
-         8+Lg==
-X-Gm-Message-State: AB4q+uFDr+po9i0zBRZ82/FV3MC/rPfdUW70KYMdgskKnNZVdyfsvG1I
-	GgLxBiXlPoHA1EAaz77c2KQ7UY9QETsBf75S4AFnpmFNtSI5Af318N4J083pmXyXbami12Gu1/7
-	oDdgQAVSFtzRqFdjsIbjLUHkoOYRrDyl6rtwZ+PoIKlqhF9NdaaIMa7wmB5s9TeeHA+o6Pcb0SI
-	9wxXZ5/rtug4xp/ou8mhCcDVkDik0sKmvnuRKAYEPi6mbA6CZ/5odvs1RzdztCHpt3C7Ba
-X-Received: from jaic17-n1.prod.google.com ([2002:a05:6638:e0d1:10b0:624:4b09:1a9b])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:448b:b0:581:4c78:292b with SMTP id 5614622812f47-5856b52d504mr5173849b6e.25.1797847636782;
- Mon, 21 Dec 2026 02:07:16 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:07:15 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31015606A691;
+	Mon, 21 Dec 2026 10:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31015606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-01 (Coremail) with SMTP id qwCowABHDe1v+ihrwWN9AA--.53655S10;
+	Mon, 21 Dec 2026 18:08:04 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Alex Elder <elder@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] net: ipa: use atomic_set_release() for modem_state transitions
+Date: Mon, 21 Dec 2026 09:30:27 -0000
+Message-ID: <179784542789.438758.8435227566049237943@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,65 +50,85 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221100715.2136192-1-zhenwenliang@google.com>
-Subject: [PATCH net] tipc: don't distribute an empty bulk publication list
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net
-Cc: Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-CM-TRANSID:qwCowABHDe1v+ihrwWN9AA--.53655S10
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF43uF1rGw48tw1fJrykuFg_yoW8uFW5pw
+	45uFsrGw18WrW0gas3JrW8u34Fy34Yy343G343JF9ruF43Krs8KF18tFWjvryUAFW5WryF
+	ya1xZr97G3WrurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
+	87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
+	8IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4l
+	Yx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
+	xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
+	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXV
+	WUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY
+	1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
+	0_Gr1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZE
+	Xa7IU5aeHJUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-tipc_net_finalize() ignores the result of publishing TIPC_NODE_STATE.
-If that GFP_ATOMIC allocation fails, cluster_scope stays empty, and the
-next peer that comes up makes tipc_named_node_up() run
-buf_msg(skb_peek_tail()) on an empty list in named_distribute(), a NULL
-pointer dereference in softirq.
+ipa_modem_start() and ipa_modem_stop() call smp_mb__after_atomic()
+immediately after atomic_set(&ipa->modem_state, ...). Because
+atomic_set() is not an RMW atomic operation, smp_mb__after_atomic() does
+not order it on weakly ordered architectures such as arm64. Moreover, the
+barrier sits after the state store rather than before it, so it does not
+publish the preceding ipa->modem_netdev / netdev teardown updates before
+transitioning modem_state, and ipa_modem_stop() reads ipa->modem_netdev
+before its atomic_cmpxchg() acquires the RUNNING -> STOPPING transition.
 
-Return early from named_distribute() and skip the transmit when there
-is nothing to send.
+Use atomic_set_release() on both exit transitions and read
+ipa->modem_netdev after the atomic_cmpxchg() check in ipa_modem_stop()
+(atomic_cmpxchg() already provides the pairing acquire ordering).
 
-Reproduced with failslab on tipc_nametbl_publish() during
-"tipc node set address" in one netns, then a TIPC link to a peer netns
-over veth: Oops in tipc_named_node_up(). With this patch the same
-injected failure is harmless and the link comes up.
+Not build- or runtime-tested on Qualcomm IPA hardware (verified patch
+context against current mainline).
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
-
-Fixes: cad2929dc432 ("tipc: update a binding service via broadcast")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-An empty cluster_scope is a valid state, and retrying the publish in
-tipc_net_finalize() would not help with a list that is empty for other
-reasons.
-
- net/tipc/name_distr.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/net/tipc/name_distr.c b/net/tipc/name_distr.c
---- a/net/tipc/name_distr.c
-+++ b/net/tipc/name_distr.c
-@@ -192,6 +192,8 @@
- 		skb_trim(skb, INT_H_SIZE + (msg_dsz - msg_rem));
- 		__skb_queue_tail(list, skb);
- 	}
-+	if (skb_queue_empty(list))
-+		return;
- 	hdr = buf_msg(skb_peek_tail(list));
- 	msg_set_last_bulk(hdr);
- 	msg_set_named_seqno(hdr, seqno);
-@@ -219,7 +221,8 @@
+diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+--- a/drivers/net/ipa/ipa_modem.c
++++ b/drivers/net/ipa/ipa_modem.c
+@@ -356,17 +356,16 @@
  
- 	read_lock_bh(&nt->cluster_scope_lock);
- 	named_distribute(net, &head, dnode, &nt->cluster_scope, seqno);
--	tipc_node_xmit(net, &head, dnode, 0);
-+	if (!skb_queue_empty(&head))
-+		tipc_node_xmit(net, &head, dnode, 0);
- 	read_unlock_bh(&nt->cluster_scope_lock);
+ out_set_state:
+ 	if (ret)
+-		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
++		atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
+ 	else
+-		atomic_set(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
+-	smp_mb__after_atomic();
++		atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_RUNNING);
+ 
+ 	return ret;
  }
  
+ int ipa_modem_stop(struct ipa *ipa)
+ {
+-	struct net_device *netdev = ipa->modem_netdev;
++	struct net_device *netdev;
+ 	enum ipa_modem_state state;
+ 
+ 	/* Only attempt to stop the modem if it's running */
+@@ -382,6 +381,7 @@
+ 		return -EBUSY;
+ 
+ 	/* Clean up the netdev and endpoints if it was started */
++	netdev = ipa->modem_netdev;
+ 	if (netdev) {
+ 		struct ipa_priv *priv = netdev_priv(netdev);
+ 
+@@ -398,8 +398,7 @@
+ 		free_netdev(netdev);
+ 	}
+ 
+-	atomic_set(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
+-	smp_mb__after_atomic();
++	atomic_set_release(&ipa->modem_state, IPA_MODEM_STATE_STOPPED);
+ 
+ 	return 0;
+ }
+
