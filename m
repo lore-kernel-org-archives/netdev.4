@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838320;
-	b=itaBbs7OPvLyEAJH75uqqzER0rR0ZigE9MGfKL+oEBn/6oHnwtEkJHuToY+0KQAgnkig
-	 niXkcOUjM8U39rAJLKNyPamFkQ/+YxbNBNgkOQ6FJqgmEV2WNx8gcShyuCVlgM4btyKlr
-	 Rdk+sJm09swl0sBv/lk/YzqQ+1vSupdzZQ1zXZsA54b3vzthURog9UNWde7AxAsd+kHDA
-	 1d150ih76tbPBWlL6iQF8E1/DcEPG3FT4ZRt74w01gMt0b1MyQNAdIduxzA/ZFpjYMb5V
-	 7EOKboHFKGr0X8BG0ZqBUDK6GIKmgAlsHYH06rZ5/sYAYbM/sG7qVzBOUHb7TIkfYJQ==
+	t=1797838558;
+	b=fS20Q3j5c+siALsbznyPMT5PuLVy/Am1U4z7ttJvcjyIyHm1ElrNY3gQbKaZFTlOXuUb
+	 FxfXUkKRsvtMVjbzD+d8rrbxtFml+pJmQ0v4kg1QYCy8NXfYir6Pyj8wZ74mwQMqtpgQX
+	 KvmAYxUNQ057qAV9kogTs2dMW4DJ6d9AS+/tpOrW63IK3KIfKXT+fWiyB76/uda9BPWx2
+	 /2alEFtxpt7aXmCcgcFHN0UdoqOpYmsSt2ezmxFxn/w8PY2kONlzSIE1Dtdb8vBo9AUHd
+	 wG5PDplWEQt4RAqsnyjhkh9jF8jGCqiK1zk0nLqFZWatusJ/Jie1RQ1kq+9kNXzbPyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838320;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R6IUdsq/SzVAvzhjCLKS34K+RMG7yVrCRV17ftiJf2w=;
-	b=lrREB/BJ/I/iWn7VjNr7KZugDM8JT4PcpcCBDmKNbTC5TRfn/dZ2WmncmUEKa+ZtauWI
-	 T4tvYm17IH11TdLjv0Y63OLNZ+mIFwZqhCcOdFMLryp60tsrGR+j2aWrrj7khZXeLhbjN
-	 fXop0wTm44oLfSk8B9Gcx5ReQTRfNpDPKY90070VPXo0MvBQEOIk/vEeMoHLNmr/EFDGS
-	 Xsoug+2gZKJv8hAF1X472c/rkCeGXLnfr6fI6fsCzMelnOLEdJcF4yzOFWmva5386bfS0
-	 Wbr9zSzv4ZklGRjhD8oj527I8BWe3aAHyEEp1VS+KVZHOiVS0H0wIfl70QAIauKXH1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838558;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HUmp64y73WyzPdXqShVcCRmT+QcPPf1gl8LEdT1kZrk=;
+	b=QL1jd1ssk00yAu9kp71T5LAdD8qKDPsE9g4WaU/mOuhG3Q88cBzSkzOj1bNN74oZipPI
+	 IW3mTeEYlxZff0WKS8OT9t/5tKdoHZ+YSfVp92WNb4B/bHA+m4zPNuIsco/Dn49a4tLPp
+	 eauTNpjFcgvjRNj7dEdhHPdEVpotoGv/ZVapTkG30CSsPDvKgtOdTYN++pi4Y1uRmgUB3
+	 FyABuygDvtIJz2aXPpvkC/DNmJ/ArbpcW6rcjKDin0joj27KOpeLHy8NS8CuPHnFHuJVR
+	 LcXCQvVBg1LzW+H+vgwmpgvDDLs7UHj8qHSKu7z55ZDZ8hniaqMFzJh+dqHgCkONCYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FB/uYjTB";
-	arc=none smtp.remote-ip=95.215.58.51
-Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ekDxtS8Q;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CE5606A335
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97CE5606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C83D606A31A;
+	Mon, 21 Dec 2026 07:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C83D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FB/uYjTB
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=L9Rl1MpxAhWpAqiLpCcLE2Jk1Hsoij3xCayh1IwW1HY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797838317; v=1; x=1798443117;
- b=FB/uYjTBnLdP0BQfCe5pbHlPXbEI4OsFjYBGEgSGPev72lO2eT4HNek87b9p67nUQEkDil8G
- 0nBj77EaVBu3WjD3DEQkXb/rKL6Sa9tgLZYUJfdUEfMCPnx8XIIHKH4z19dxlz4/YJh6Rj21FoQ
- Fdp+cE65L5LkOvVvOGHfm1cg=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id cead7efcaa21f31d;
-	Mon, 21 Dec 2026 07:31:57 +0000
-X-Mizu-Trace-ID: cead7efcaa21f31d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a976fe66-ce41-4796-af7e-5d8ba029bebe@linux.dev>
-Date: Mon, 21 Dec 2026 15:31:54 +0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ekDxtS8Q
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50NaE3096453;
+	Mon, 21 Dec 2026 07:35:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HUmp64
+	y73WyzPdXqShVcCRmT+QcPPf1gl8LEdT1kZrk=; b=ekDxtS8Qqu4Ec+WD3mqyWx
+	ayrftaiL+BJScZ+PNgk2DuVTBYKj0ywShDj0jAthkza6hbUksGOE76BGqczboCdI
+	AI497SK3u0BfVyor3BnzU8t4Cr8IWZGGqt/TdjZZKPfn7v49D+cqJbQ90ZWNpCoY
+	RvxK4auLng2eMMthwGLWTHfEoA3yCazV5O2uju5X4h4veAkKkhcjy51KQuHed2KV
+	EI3FzZzYj+D7nWu+6QSK7hULEPNCR+pcx0PuO4BGYYoIBImR8IVN2yBARGKwpcWx
+	VZHO2tBlQ+m5iKJR1MIVtbdmmHMOD8Zi5Md8amb9XVGppbgFRooiP9AWbW3jCqOw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpkykeh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:35:44 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4adfD2159709;
+	Mon, 21 Dec 2026 07:35:43 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvbydc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:35:43 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7ZgaR9831276
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 07:35:42 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F35358059;
+	Mon, 21 Dec 2026 07:35:42 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B650758043;
+	Mon, 21 Dec 2026 07:35:34 +0000 (GMT)
+Received: from [9.123.8.4] (unknown [9.123.8.4])
+	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 07:35:34 +0000 (GMT)
+Message-ID: <7f516ec3-44a4-42a1-acbc-abfabfe78482@linux.ibm.com>
+Date: Mon, 21 Dec 2026 13:05:32 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,63 +87,94 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net/tls: replace smp_mb__after_atomic() with smp_rmb() in
- tls_is_tx_sync_sched()
-To: netdev@vger.kernel.org
-References: <179782992659.3852368.9851485838714608241@otcaix.iscas.ac.cn>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <179782992659.3852368.9851485838714608241@otcaix.iscas.ac.cn>
+Subject: Re: [PATCH net-next] net/smc: make the SMC-R LLC wait timeouts
+ configurable
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, willemb@google.com, corbet@lwn.net,
+        alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+        sidraya@linux.ibm.com, horms@kernel.org, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, tonylu@linux.alibaba.com,
+        guwen@linux.alibaba.com, netdev@vger.kernel.org,
+        linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, hidayath@linux.ibm.com,
+        pasic@linux.ibm.com
+References: <20261215053429.28527-2-mjambigi@linux.ibm.com>
+ <179753967588.3147.1967061826145017153@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <179753967588.3147.1967061826145017153@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMCBTYWx0ZWRfX0y5ngITm+0TN
+ ka5Obl/wpxCUkdCxOgkVS3iisMCIxZ33BYze+3NRV+mMz12bxyGE7Lw1QXW6anxxjJLGd0tnGsW
+ UXdfKp51PYuMj/1I8R9aAzPOIijad53B2jYUT1Ac1eZin2WjZ2jcgukXYY8fzGaEClFgDA2u9b7
+ KCJJKAKPo6DMj4DqJporAyx+V3dhyz9XWpcs8SzGB/ZUfIG02djBIjpMpzjvdYgTD8kdshuvUlQ
+ vniMfCeGrkr2tHzL2/L3lsdGxRuNVkup2xlhDRXGHQwQ40PB90t1mnTWmeGruFcGfdvGJKwtUhO
+ r9U/i37q3yyo+Mgf8eN1eVoKLVTGZ3wFHC0vS4aAxoRuWqE9S+dmJpZPu2mHeMQKyRZXiEzgUc/
+ C0C0YC6VQCoChZvMdaPIo8s6h3k4u9QQo5HvtiVnvL8hbCfewY25GRhdK28FepIqodxnu12NPAq
+ GhKbpW8nCWB1Tvv71pQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMCBTYWx0ZWRfXwqE1AZyCk6MI
+ 0SV2vyuPIvFJ4p3b21tmwpP5Za7gRzHJC9G7547QUHzTo/UGtAyHxAVdN1THDPnzkB2atYoj0P9
+ AmDiSNjVCjOgB/rpFcuXtAzWNv0bWAs=
+X-Proofpoint-GUID: AqpwOEFxnfVV7FF0rNAijCE4BpqXEtsN
+X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b28d6d1 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=26L_UxVmHum54WlV00AA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: K9bu9ttxJdzLjXndwfKpNoLf-adxqkxj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210020
 
 
 
-On 12/21/26 1:12 PM, wangyang wrote:
-> Replace `smp_mb__after_atomic()` with `smp_rmb()` in `tls_offload_tx_resync_pending()` (`include/net/tls.h`).
+On 18/12/26 2:04 am, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
 > 
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `include/net/tls.h:498`
+> Critical: 0 · High: 1 · Medium: 1 · Low: 2
 > 
-> ```c
-> static inline bool tls_offload_tx_resync_pending(struct sock *sk)
-> {
-> 	struct tls_context *tls_ctx = tls_get_ctx(sk);
-> 	bool ret;
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> 	ret = test_bit(TLS_TX_SYNC_SCHED, &tls_ctx->flags);
-> 	smp_mb__after_atomic();
-> 	return ret;
-> }
-> 
-> struct sk_buff *tls_encrypt_skb(struct sk_buff *skb);
-> 
-> #ifdef CONFIG_TLS_DEVICE
-> ```
-> 
-> Analysis:
-> LKMM combinator misbinding in `include/net/tls.h:498` (`tls_offload_tx_resync_pending`).
-> 
-> Verification:
-> Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
-> 
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
-> ---
-> diff --git a/include/net/tls.h b/include/net/tls.h
-> --- a/include/net/tls.h
-> +++ b/include/net/tls.h
-> @@ -495,7 +495,7 @@
->  	bool ret;
->  
->  	ret = test_bit(TLS_TX_SYNC_SCHED, &tls_ctx->flags);
-> -	smp_mb__after_atomic();
-> +	smp_rmb();
->  	return ret;
->  }
+> - [High] net/smc: mid-CLC CONFIRM_RKEY breaks connections when
+>   llc_wait_time >= 6s
+> - [Medium] The patch makes every LLC wait configurable up to 30 s and
+>   caps only the flow wait in smc_llc_flow_initiate() at 90 s.
+> - [Low] The new field comments in struct smc_link_group
+>   (net/smc/smc_core.h) describe the wrong role for each timeout: -…
+> - [Low] The new smcr_llc_wait_time doc says "The link-group flow wait
+>   uses ten times this value but is capped at 90 seconds", as if there…
 
-1. Please explain why the change is needed in the commit message, and drop the markdown.
-   "test_bit() is not a RMW op, so smp_mb__after_atomic() is a no-op on x86. ......"
-2. Does test_bit_acquire() looks better than smp_rmb() here ? It pairs with the clear_bit_unlock() in tls_device_resync_tx().
-3. The function name in the subject is wrong.
-4. Please write your full name in the SoB.
-5. Use [PATCH net] and add a Fixes tag if it is a fix, or [PATCH net-next] for cleanup.
+Thanks, all four are in the LLC-wait scaling that v2 drops.
+
+High (CONFIRM RKEY vs CLC_WAIT_TIME on a reused LGR): v2 does not scale
+any connect-time LLC wait. The only timeout made configurable is the
+TEST_LINK response wait, which runs from the periodic testlink worker,
+not during the CLC handshake, so the CLC_WAIT_TIME interaction is gone.
+You are right that the v1 sentence only held for first contact.
+
+Medium (global mutex hold times, per-netns sysctl vs global mutex):
+falls away with the scaling. v2 holds no mutex across the new wait and
+does not lengthen the smc_{client,server}_lgr_pending hold times.
+
+Low (swapped llc_wait_first_time/llc_wait_time comments) and Low (1x
+link-down flow wait not documented): both are in code and text that v2
+no longer adds.
+
+v2 will be posted separately.
+
+
