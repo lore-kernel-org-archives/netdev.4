@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879458;
-	b=yfpENyMuoS3vxziFDZ9yX/knQ9J4jvyqO0FZfbEwVsB5SQR8rJ9V+Rfx1pdDXGo+VRs1
-	 iD7+dJhfpD1Eq+tohQ5agKxN9zgnzFdFcWA6wAK9zgHyISD4Exmo0FYLzmHq3Gb+XOnbe
-	 hiRaTMhxzEmuCfx1kw6g1A692vWF0i1pstMMFUQcZjNr0qNMvMNeLwLr4nxtx0Qg9srNx
-	 BiK59R/XYpGXzEdZwE61YTq3nqljIF5hgu6NzdviREu19gX/ZxXLgtkVncWdLWcnofdb8
-	 tEl1w/8HhpAYVBAvQEgoOMaLblSRUr6Y3sqa1A7ZR0rGaWbc27lU2A/NKgiYtBcnqng==
+	t=1797879649;
+	b=SlJ6GZvZTJBhMsgjKTvi9FxprWc1S8S09rGMiWGeHBzDuaCEfsOpZiLqDoZE1Gam9H/9
+	 OBVuvvXAcKFEGaQ41rzK3AQE6v+sgHizjX6ZVhmsos/WvOmNyWX61lgwXCNZtsSUCIall
+	 Nj/TIVcZGiE6ELiauNkB4+O1U6RcNuhS8KWnHodkIU0zSk+Lz+NqKulNIfVrKVrrE5mP7
+	 rqRPM5c2s0Va72A+PIlqguAWzhvs/Ee9nuX3AKTGA6MzFAI9iMtm0doZA4TPn1Ijt+JBv
+	 fzabNGhue8zoZV+O+zyV0ZQcORbEShOc8DYp6ronphu9thId1A06GGVr9JF21G8qknQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879649;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JlPnv7+2tC1pRBDrrgC00doGp1r2Y0MYcMoi024Safw=;
-	b=U1WLetJ1hFNlMG0CneTj8gjDiRd9IltKOC5vQhOyOjTwBWJ0rzqtXlEcthEMFz+VkVro
-	 ms1MwxYnS8g04jE78VUi9MTVKRS0XGjAJ9GE1XfqEEbxHiWqbjD1imVED6SzZj+Cy7I4E
-	 cqqoZ9S9/81huR8ns9bN+iIhGPpkeOHd5r3fwYtV0kTmVj7MalpeRRYAtVkAaQItDJ9gx
-	 4TPEKZ9VqbVnp1XH1fvUHeCOPF4SBEfrfSio3mKYaFw7biuOp0Ztv8p7DjgT8H+OuCyla
-	 reqR+/xzcTNykW9cLKNDbumUx27PTJIfH6NjGXP8gzLrIxKF1zkIsn/GCt/NzqAVZ6Q==
+	bh=FCaFvsNJ0G9vssVQKSQNDlNK3tJ7i8z9ili+f98iuIE=;
+	b=A4z3KpSfBmfp74+5FgOn21xQi9iVGDj20ipfj9574WRkyKQabhuESdhRvqLYqoksQGiJ
+	 smBNubMnrhLCvWVogEHiHB13eEppU0vqngZJqFzPpsWiQoMB4yAajxHvPBk2RPPPJ9dQz
+	 BiMcwqR4nNvfT04joWXYgBIfgyJJ3ZYIzjM70POTNnr0yQ2ixqvwQLDpee+50eUWvgWUd
+	 in7ET8DxDC+6j+4twzFVeiORLN3hi8E6yT9XN/0K7lEJCsL41+SAtwTzM2Q3b8hNyx//K
+	 7ISsH3kVfwaJDg1NEBZGSDfPyUJ1MTS/MiNqwJHEFTknQsP3i75dOzNgAFqrWhBzRdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiMhjX0E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Brqx/OaY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E42606AF0B;
-	Mon, 21 Dec 2026 18:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5516074FA9;
+	Mon, 21 Dec 2026 19:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiMhjX0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0B3B1F000DB;
-	Mon, 21 Dec 2026 18:57:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Brqx/OaY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266281F0181B;
+	Mon, 21 Dec 2026 19:00:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879458;
-	bh=JlPnv7+2tC1pRBDrrgC00doGp1r2Y0MYcMoi024Safw=;
+	s=k20260515; t=1797879649;
+	bh=FCaFvsNJ0G9vssVQKSQNDlNK3tJ7i8z9ili+f98iuIE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YiMhjX0ES7MyiSaknCWC04gSTXTVie8Uwzf31eQ63knw+2AVsf4oPr/mMX89a+7Zs
-	 9kh20BjmpsICZVHLEp4oGWW40ySDHm+mAaQBxxvgOfSUHIfbZtvtv9Vp1Zx/Ryjpw/
-	 Bqla+qcjMUEO+fuODW9ePTN5IG4M9+c2xZLFgyrXEon6st8wRP3TW+6G4Cq8B/aI/J
-	 Yxl4bQeVS+FRXqvLfxeQOWJ/q6QOOrrca0Gk4vE5tdvUEl1x2kea3+KwNyj0Q4oi7U
-	 Yvkwa+v/3Y5d+H1LNx4+3oQ6WRulbmn06UGNf2A7Fb5RpP8/uB+NxJQsC89awNw9J6
-	 MEFR01IcpY20w==
-Subject:
- Re: [PATCH wpan v3 2/2] mac802154: Fix the cleanup after a failed start
+	b=Brqx/OaYtl6+QQo2iAZvAJEn4EGXUb/3yBeZmvzfFBkAPY/A//J+Pe9dqKYzdNc0B
+	 /9lGByP14LBxm/V1uWJa5WvWxcX7K3ZE/Oka2FZHwDLAuDuF6vGwYQ1qAx88Qd9x1C
+	 +qchHbRxrN7VKcut+TNrMmyIgjzGpBXIuOhi3i0TWfxk/SEgfd9G5CzwSG70DQXc1E
+	 KzI3sWcaniLa0BIC2agDDZalTeQquX/nY5MLNtRtKwFg2gk5Le3FVAD5ttnuJzmck5
+	 PY90Avbv7SQcRQKJCdpUC4aIwlnkDwnIFBhVWSm7KHIDDhXjt1qzFHD+VlAxRZU2HG
+	 0LtBMbqW3KCgw==
+Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
 From: netdev-bot+sashiko@kernel.org
-To: shyckless@gmail.com
-Cc: miquel.raynal@bootlin.com, alex.aring@gmail.com, davem@davemloft.net,
- linux-wpan@vger.kernel.org, michael.hennerich@analog.com,
- linux-kernel@vger.kernel.org, pabeni@redhat.com, horms@kernel.org,
- kuba@kernel.org, edumazet@kernel.org, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch
-Date: Mon, 21 Dec 2026 18:57:37 +0000
-Message-ID: <179787945727.3147.3707385663005606843@kernel.org>
-In-Reply-To: <20261217-wpan-v3-2-dd4004475a78@gmail.com>
-References: <20261217-wpan-v3-2-dd4004475a78@gmail.com>
+To: michal.gorlas@9elements.com
+Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
+ ratbert@faraday-tech.com, marcello.bauer@9elements.com, linux@armlinux.org.uk,
+ tan.siewert@9elements.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ georg.hackel@9elements.com
+Date: Mon, 21 Dec 2026 19:00:47 +0000
+Message-ID: <179787964766.3147.16663954144813611385@kernel.org>
+In-Reply-To: <20261217-umac-v4-5-5b09ed224277@9elements.com>
+References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,217 +79,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch silently depends on the previous patch in the
-  series, "mac802154: Do not stop a device that is already stopped", and…
-- [Medium] at86rf230_start() does not undo its hardware state when it
-  fails, even though the new kernel-doc contract in…
-- [Medium] adf7242_start() does not put the radio controller back into
-  IDLE when it fails.
+- [Medium] Resetting the NC-SI UMAC may silently break the SGMII PCS that
+  the other UMAC instance depends on.
+- [Medium] The lockless TX ring handoff between umac_start_xmit() and
+  umac_tx_done() has no SMP memory barriers.
 
 --
 
-mac802154: Fix the cleanup after a failed start
+net: ethernet: add HPE GXP UMAC driver
 
-With this patch, the at86rf230, adf7242 and mcr20a start() callbacks
-disable the interrupt on their error paths, and adf7242 also cancels its
-calibration work. drv_start() now clears local->started when start()
-fails, so a later drv_stop() returns early and stop() is not called after
-a failed start.
+This adds an Ethernet MAC driver for the two UMAC instances on the HPE GXP
+BMC SoC. One instance connects to an external PHY through an internal
+SGMII PCS, and the other is used for NC-SI. The driver uses phylink and
+NAPI with a page_pool based RX ring, and supports multicast hash
+filtering and promiscuous mode.
 
-> diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
-> index cc7ddc40020fd..47e71788b1ed9 100644
-> --- a/drivers/net/ieee802154/adf7242.c
-> +++ b/drivers/net/ieee802154/adf7242.c
-> @@ -697,13 +697,21 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
->  static int adf7242_start(struct ieee802154_hw *hw)
->  {
->  	struct adf7242_local *lp = hw->priv;
-> +	int ret;
->  
->  	adf7242_cmd(lp, CMD_RC_PHY_RDY);
->  	adf7242_clear_irqstat(lp);
->  	enable_irq(lp->spi->irq);
->  	set_bit(FLAG_START, &lp->flags);
->  
-> -	return adf7242_cmd_rx(lp);
-> +	ret = adf7242_cmd_rx(lp);
-> +	if (ret) {
-> +		disable_irq(lp->spi->irq);
-> +		cancel_delayed_work_sync(&lp->work);
-> +		clear_bit(FLAG_START, &lp->flags);
-> +	}
-
-[Severity: Medium]
-Should this error path also put the radio controller back into IDLE?
-
-By this point adf7242_start() has already sent CMD_RC_PHY_RDY, which turns
-the PLL on. FLAG_START is also set before adf7242_cmd_rx() runs.
-adf7242_cmd_rx() calls adf7242_wait_status() and ignores its result. If
-that poll times out without STAT_RC_READY, adf7242_soft_reset() is called,
-and it ends with:
-
-adf7242_soft_reset() {
-    ...
-	if (test_bit(FLAG_START, &lp->flags)) {
-		enable_irq(lp->spi->irq);
-		return adf7242_cmd(lp, CMD_RC_RX);
-	}
-    ...
-}
-
-So the controller may already be in RX when the final CMD_RC_RX spi_write
-returns an error.
-
-adf7242_stop() quiesces the device with:
-
-	adf7242_cmd(lp, CMD_RC_IDLE);
-	clear_bit(FLAG_START, &lp->flags);
-	adf7242_clear_irqstat(lp);
-
-The new error path skips the CMD_RC_IDLE and adf7242_clear_irqstat()
-steps. drv_start() now clears local->started, so a later drv_stop()
-returns early.
-
-Before this patch, two paths still ended in adf7242_stop():
-
-  - a failed resume followed by ifdown
-  - a failed final restart in mac802154_scan_cleanup_locked() followed
-    by ifdown
-
-CMD_RC_IDLE might not succeed after an SPI error, but the error path does
-not try it.
-
-Can the ADF7242 now stay in PHY_RDY or RX while the stack treats it as
-stopped, until a later start/stop cycle succeeds? This also seems to fall
-short of the new "must undo what it did" rule in include/net/mac802154.h.
-
-> diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
-> index f1adca942e3dc..416ed8e210d81 100644
-> --- a/drivers/net/ieee802154/at86rf230.c
-> +++ b/drivers/net/ieee802154/at86rf230.c
-> @@ -913,11 +913,16 @@ static int
->  at86rf230_start(struct ieee802154_hw *hw)
->  {
->  	struct at86rf230_local *lp = hw->priv;
-> +	int ret;
->  
->  	at86rf230_awake(lp);
->  	enable_irq(lp->spi->irq);
->  
-> -	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-> +	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
-> +	if (ret)
-> +		disable_irq(lp->spi->irq);
-
-[Severity: Medium]
-Does this error path leave the transceiver awake and in RX_AACK_ON?
-
-at86rf230_awake() drives SLP_TR low and takes the chip out of sleep.
-at86rf230_sync_state_change() can only fail through its 100 ms timeout:
-
-at86rf230_sync_state_change() {
-    ...
-	if (!rc) {
-		at86rf230_async_error(lp, &lp->state, -ETIMEDOUT);
-		return -ETIMEDOUT;
-	}
-    ...
-}
-
-at86rf230_async_error() queues STATE_FORCE_TRX_OFF, followed by
-at86rf230_async_error_recover(), which does:
-
-	at86rf230_async_state_change(lp, ctx, STATE_RX_AACK_ON,
-				     at86rf230_async_error_recover_complete);
-
-So after start() has returned -ETIMEDOUT, the recovery still moves the
-chip into auto-ACK receive mode. The new error path only undoes
-enable_irq().
-
-drv_start() now clears local->started, so a later drv_stop() returns early
-and at86rf230_stop() (STATE_FORCE_TRX_OFF plus at86rf230_sleep()) no longer
-runs.
-
-Before this patch, a failed resume followed by ifdown reached
-at86rf230_stop() and put the chip back to sleep. So did a failed final
-restart in mac802154_scan_cleanup_locked() followed by ifdown.
-at86rf230_remove() does not put the chip to sleep either.
-
-Could the radio keep receiving and auto-ACKing frames that match its
-address filter while mac802154 treats it as stopped? If a later start()
-calls enable_irq() while a TRX_END interrupt is still latched, could a
-stale frame be delivered?
-
-This also seems to conflict with the new kernel-doc text:
-
- *	  If it fails, it must undo what it did, because stop is
- *	  not called after a failed start.
+> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/hpe/gxp_umac.c
+> new file mode 100644
+> index 0000000000000..40cb5de17981c
+> --- /dev/null
+> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
+> @@ -0,0 +1,1409 @@
 
 [ ... ]
 
-> diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
-> index 1f5fe1df3e108..4e6c5c6d920e5 100644
-> --- a/net/mac802154/driver-ops.h
-> +++ b/net/mac802154/driver-ops.h
-> @@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
->  	smp_mb();
->  	ret = local->ops->start(&local->hw);
->  	trace_802154_drv_return_int(local, ret);
-> +	/* A failed start() cleans up after itself, do not call stop() for it */
-> +	if (ret)
-> +		local->started = false;
+> +static int umac_drop_tx(struct umac_priv *umac)
+> +{
+> +	int ret;
 > +
->  	return ret;
->  }
+> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
+> +
+> +	/*
+> +	 * With MAC stopped under load, and rings are re-initialised
+> +	 * afterwards, the first frame after re-enabling may be lost.
+> +	 * Thus reset on every path that drops the rings.
+> +	 */
+> +	mutex_lock(&umac->reset_lock);
+> +	ret = reset_control_assert(umac->rst);
+> +	if (!ret) {
+> +		usleep_range(10000, 20000);
+> +		ret = reset_control_deassert(umac->rst);
+> +	}
+> +	mutex_unlock(&umac->reset_lock);
 
 [Severity: Medium]
-Does this patch need a stable prerequisite on the previous patch in the
-series, "mac802154: Do not stop a device that is already stopped"?
+Can this reset break the SGMII PCS that the other UMAC instance uses?
 
-The commit message says clearing local->started here means "drv_stop()
-returns early". That depends on this guard in drv_stop(), which the
-previous patch added:
+The hpe,gxp-umac binding says the reset line "also includes UMAC's MDIO
+controller". It also says "The internal SGMII PCS used by the
+PHY-connected UMAC sits on the NC-SI UMAC's MDIO bus, which shares that
+UMAC's reset."
 
-drv_stop() {
-	...
-	/* The scan code may stop a device that is already stopped */
-	if (!local->started)
-		return;
-	...
-}
+umac_drop_tx() runs from umac_stop(), from the umac_open() error paths
+and from umac_tx_timeout_task(). So a normal "ip link set <ncsi-if>
+down", or a TX timeout on the NC-SI interface, pulses the reset that
+covers the bus hosting the peer's PCS.
 
-The previous patch is tagged Fixes: 57588c71177f ("mac802154: Handle
-passive scanning"), which went into v6.3.
+Nothing tells the PHY-connected instance that the reset happened. That
+instance writes its PCS (BMCR, advertisement, forced speed/duplex) only
+from umac_pcs_enable(), umac_pcs_config() and umac_pcs_link_up().
+umac_pcs_inband_caps() returns LINK_INBAND_DISABLE and pcs.poll isn't
+set, so phylink runs those again only when the external PHY link changes.
 
-This patch has much older Fixes tags (e6f7ed9dc116, 7302b9d90117,
-22e8860cf8f7) and Cc: stable, but no prerequisite note. Its hunks do not
-touch drv_stop(), so it would apply cleanly to 5.10, 5.15 and 6.1, which
-do not have the guard.
+umac_setup_phy() adds a device link, but it only covers bind/unbind
+ordering:
 
-In those trees, ieee802154_resume() returns the drv_start() error while
-open_count stays above zero:
+	if (umac->pcs_phy->bus != umac->mii_bus &&
+	    !device_link_add(&umac->pdev->dev,
+			     umac->pcs_phy->bus->parent,
+			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
 
-ieee802154_resume() {
-    ...
-	ret = drv_start(local, local->phy->filtering, &local->addr_filt);
-	if (ret)
-		return ret;
-    ...
-}
+If the reset also clears the PCS registers, would the management port
+keep reporting carrier at the old speed? Its PCS would stay at reset
+defaults until the external PHY link flaps.
 
-The IRQ depth would then go like this:
+reset_lock does serialize MDIO cycles against the reset, so MDIO access
+itself looks safe. The question is only about the PCS register state,
+and I couldn't confirm that from the binding or the code.
 
-suspend -> ieee802154_stop_device() -> stop() -> disable_irq()   (depth 1)
-resume  -> drv_start() -> start() -> enable_irq()                (depth 0)
-           start() fails -> new error path -> disable_irq()      (depth 1)
-ifdown  -> ieee802154_stop_device() -> drv_stop() -> stop()
-           -> disable_irq()                                      (depth 2)
-ifup    -> start() -> enable_irq()                               (depth 1)
+The commit message describes the two instances as independent and
+doesn't mention this coupling. Only the binding patch mentions the
+shared reset.
 
-Would the IRQ then stay disabled until the driver is reloaded? Without
-this patch, the same path is balanced in those older trees.
+The GXP_UMAC Kconfig help also doesn't say that the PHY-connected port
+needs the NC-SI instance to probe first. Without it, umac_setup_phy()
+keeps returning -EPROBE_DEFER when of_mdio_find_device() fails. Should
+both of these be documented?
 
-Could the Cc: stable line name the previous patch as a prerequisite?
+[ ... ]
+
+> +	skb_tx_timestamp(skb);
+> +	netdev_tx_sent_queue(txq, skb->len);
+> +
+> +	dma_wmb();
+> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
+> +
+> +	WRITE_ONCE(umac->tx_cur, cur + 1);
+
+[ ... ]
+
+> +static void umac_tx_done(struct net_device *ndev, int budget)
+> +{
+> +	struct netdev_queue *txq = netdev_get_tx_queue(ndev, 0);
+> +	struct umac_priv *umac = netdev_priv(ndev);
+> +	unsigned int cur = READ_ONCE(umac->tx_cur);
+> +	struct umac_tx_desc_entry *ptxdesc;
+> +	unsigned int done = umac->tx_done;
+> +	unsigned int pkts = 0, bytes = 0;
+> +	struct sk_buff *skb;
+> +	unsigned int idx;
+> +
+> +	while (done != cur) {
+> +		idx = done % UMAC_MAX_TX_DESC_ENTRIES;
+> +		ptxdesc = &umac->tx_descs->entrylist[idx];
+> +
+> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
+> +		    UMAC_RING_ENTRY_HW_OWN)
+> +			break;
+> +
+> +		dma_rmb();
+> +		skb = umac->tx_skb[idx];
+> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
+> +				 DMA_TO_DEVICE);
+> +		pkts++;
+> +		bytes += skb->len;
+> +		napi_consume_skb(skb, budget);
+
+[Severity: Medium]
+Does anything order the tx_cur load against the descriptor status load?
+
+In umac_start_xmit(), the dma_wmb() comes before both the HW_OWN status
+store and the tx_cur store, so nothing orders those two stores against
+each other.
+
+Here, the READ_ONCE() of tx_cur and the READ_ONCE() of ptxdesc->status
+are separated only by the loop condition. That is a control dependency,
+and it doesn't order a later load.
+
+On a weakly ordered SMP system, umac_tx_done() could run in NAPI on
+another CPU, see the new tx_cur, and still read the old status of that
+slot. HW_OWN would be clear from the previous lap or from the memset in
+umac_init_ring_descriptors().
+
+Would it then unmap and free the skb that was just queued, while the MAC
+is about to DMA from it?
+
+Would smp_store_release() in umac_start_xmit() paired with
+smp_load_acquire() here, or smp_wmb()/smp_rmb(), close this?
+
+The in-tree hpe-gxp.dtsi describes a single Cortex-A9, so this can only
+happen on an SMP configuration of this IP.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-wpan-v3-0-dd4004475a78%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-umac-v4-0-5b09ed224277%409elements.com
