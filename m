@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874224;
-	b=ss2uSRlwzTVJC/pNudvW5Lx+b4D+s919bFIdv01Ez83i7uFPkGnmQ1dZBe0h6+OZuf41
-	 N0TiL16bI3C3V8g1Kh17nPzMUKdG4L6nYgqHtZC/rZDKgkPBynSC9HTVTJ3U1GU5P/IgE
-	 JCQ9IGEJQrN+laHAK8oJXgUbrVBBjOj2EbdDR7KYsd8Gei7+RqffYqF8A2mJS7QrI1MHZ
-	 rZ1+tWG2k/3Omi6yZ7fvzCryly5XTZzdQDeReaf0bazWEFzzXX6loAHFWrfAn4vQRnylR
-	 VSA8/m9MEjA0MK5MsldMNXBCdZf9miEbb4ib+lTA5xNg72eaaEZmXo+35V4wxbbr0/A==
+	t=1797874232;
+	b=vj2sKFP5CQYWtkIJ6vxUAqEpo2EsVdifLBrpaV4PfNtYRiDW8dyt7snmIJqpQB4a2iDB
+	 9TXtiibcxiK1E86DEjOzWZB6zZL7hovNx66E6ap7mx1jTe5yNkQydrQEb38KY5+JWVMot
+	 Es3rzZ0mEIlC8k8fsSq5/N2HT9IMFN28U4zNTFmUAf2MUQzoAnNcJllyThjKKAE0Q+PoJ
+	 4ShMfZ/MNwxM1Pqzi/wxwqV6aJ2cLYjHAs1HcaL4TQwv6cUsR31n7H83XP8clSweeeT06
+	 zkVZfu+vARX5xcMGV0GD6VXXIAzZXWUdQX+VIwdqiWhPMxeVEY3OS8A7UstqNNQ9peQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874232;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aAtUGzzt+hj60h/0Oinez1ezp0XPsbvL03y1yCJu8YE=;
-	b=Vh5G3Uo/7m9IsfDWto3M0Ktrroyt5ou96/Gl4c2y2Ni9OtGD0hRlBg9nxio44njncDo3
-	 NzUDseSNzzUpcWRHs6ReiS2MPw/ioBeBUGJdGxypNTyQ6SdAx7PYbYcfuAeiH1xM0Nxex
-	 67Vvz4GonRBOPTIhnxZETwAxVx0bs+cjK6aV2BNOVFtCSvnYbEQXR9HfjAIqivgT6TggX
-	 6hs5YuLnkPzY4uoPJf21QAW/AslAq0GK/JffNyMTr2VhTq/Hq6l8JR8nifxK3AsyWMalc
-	 V8OC+djrJmI1sAXwBb4snhuSFQqYiOVBdywP7hkhaK3AK3jkG0DzGMqo0ulJKGQjCIw==
+	bh=Gm2iitmJzAs6tXRBdPLpqNEbRaVWcNhd9z8NSgoj2OA=;
+	b=mBbVU+1WK0ZkZXGKTwK4gBfB56XJ9YV6VJvTmekYE60iyP3xrDNSDkD9NiKgQvvk/W6r
+	 izXSwgPUqPkXN4z2FHEbZtEDv9Mjmplg9nIcqLpZEmJ8zHb5yliFLpCKT3FGPjwgqzWtf
+	 rgbdD0K6SO4GcDB+LN6c9xPZm1t83TEmEQ9E9/HocAF+KoabIY/OAhV0h9AAYI/1B2Brr
+	 nkRISgdsWz+2WmuEF8LB5xldWc8vx6C2iDS9QbZ1qq/merOFMwKPaSlv0iT8JLeXb7JHl
+	 AhqomZdMBem4Jr5DnO9hWkQUQHLVHD+Jt0pbjczD+kh+5Xy6EUl2XxRXhZxF8DTAuew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hT3VhMZx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ElTyKjw/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C09460F90D4;
-	Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941636097B0A;
+	Mon, 21 Dec 2026 17:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hT3VhMZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F9A1F000DD;
-	Mon, 21 Dec 2026 17:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElTyKjw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB801F000DA;
+	Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874224;
-	bh=aAtUGzzt+hj60h/0Oinez1ezp0XPsbvL03y1yCJu8YE=;
+	s=k20260515; t=1797874232;
+	bh=Gm2iitmJzAs6tXRBdPLpqNEbRaVWcNhd9z8NSgoj2OA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hT3VhMZxnYWGyN0AvpQHt49tmixntdGu2tqpRg/DFh9EM/Gi/kR+0K34QKSfCYrKR
-	 II6BsnzFFJCi/DaNF153u8roXlWqvS/gbuVt1ac2oc7yCuBHihixaZdAHa9apBHz+m
-	 RkpyOJ8PKZSC/T7mTgqerz6py95g1eTA4b8FXBGybMWAcrdql/lfYbI5w2uJ/r/heO
-	 qFqp0t2rdz8IpWTufe3tgII9q7wlj5GUbE7Cw0gx5Ap9rJIaFMyQL8s0OSyz78U03r
-	 Qv+4ZqrgQ54qIiXZ8VkjaC0x9GbhzlsLB/bE9ziaoq32LR3YrzJrACm9uLkZG8hEey
-	 7CFwIl6nLvDIA==
+	b=ElTyKjw/lFGBb3l4rJGQ0WBzEdTMfTvoWXIGQ64EfflfpXFfrTG0ZaB1kwGoPiVON
+	 43T9skMDk95T2IrAREKQ3ICKgzshDXFarPKSmoBzAzQ6xvXeYGhAklZfuo0KoMHu6y
+	 +z888XrTRJLPA0m9322eCIp7+2No1mzVuFK+tbvGqtDrHYyQgPGMIoNv8WfLXY2q9p
+	 oVzmT/Q6iWr0qb0sGBUY+72eNyF//CQTbT/bF1hwD+ZgUTx5saEvKNTQ7IjdXxmY52
+	 oAppIumRD6uucj0vi1r/Ey4oO5CiB4Z3pQAoLt7tQ22+hXWOvLOQrCMK3z09UDDBrd
+	 Ds0UeTW9qIV7g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antonio Quartulli <antonio@openvpn.net>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: ovpn: wait for the TCP server key setup before traffic
-Date: Mon, 21 Dec 2026 11:57:43 -0500
-Message-ID: <20261221171316.1184659-548-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix out-of-bounds read of report gnt_val
+Date: Mon, 21 Dec 2026 11:57:47 -0500
+Message-ID: <20261221171316.1184659-552-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,420 +75,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Antonio Quartulli <antonio@openvpn.net>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 03b7050e67e2d5335cfcec428934d9728d968764 ]
+[ Upstream commit 0a53612e780cd4f8b2d5196805c50168629562a5 ]
 
-In TCP mode ovpn_add_peer() starts the server side from a background
-subshell that first listens for the incoming connections and then
-installs the data key of every peer. The subshell PID is discarded, so
-nothing synchronizes the test against the key installation.
+The firmware report control structures store gnt_val as either
+struct rtw89_mac_ax_gnt or a u8[4] array, so each element is four
+bytes wide. The destination dm->gnt_val[] uses struct
+rtw89_btc_gnt_ctrl, which is eight bytes. Copying
+sizeof(dm->gnt_val[i]) therefore read four bytes past the end of
+every source element on each loop iteration, across all affected
+report versions.
 
-The sleep 5 that follows does not cover it: it elapses while "listen" is
-still waiting for connections, and the peers only connect in the
-subsequent ovpn_add_peer() iterations, so the key loop starts well after
-that sleep has expired. Until now the test happened to work because of
-the unrelated delays that ran in between.
+Bound the copy by the size of the source element instead, so the
+memcpy never reads beyond the report field.
 
-Record the PID of the background subshell and wait for it once all the
-peers have been registered, which is the earliest point at which
-"listen" can have returned. A peer that was not given a key yet would
-otherwise drop the server-to-client packets and make the first ping
-fail.
-
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-3-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `03b7050e67e2` to the checked-out v7.3.6 tree.** Both OpenVPN
-TCP selftests can finish network setup while the server is still
-installing peer keys. That makes a ping failure ambiguous: the test can
-report a networking regression when it sent traffic too early. The patch
-applies cleanly, and isolated tests against both local setup functions
-confirmed that it waits for every key and reports which setup command
-failed. The benefit is reliable stable-kernel testing. The principal
-verified drawback is a temporary log left behind on timeout.
+**Backport `0a53612e780c` to the checked-out v7.3.6 tree.** All six
+affected report handlers copy eight bytes from a four-byte firmware
+field. The upstream patch applies cleanly, the patched driver object
+builds, and a focused test passed for both PHYs in all six report
+formats. The verified consequence is incorrect data copied into driver
+state. A crash or information disclosure remains unverified.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests: ovpn`. Action `wait`. The intent
-  is to finish TCP server key setup before generating test traffic.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Antonio Quartulli
-  <antonio@openvpn.net>`. The commit has no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The server runs `listen` and then the per-peer
-  `new_key` loop in a background shell. The five-second sleep expires
-  before the test starts connecting clients. It therefore cannot certify
-  completion of a key loop that needs those connections first. The
-  author identifies a possible first-ping failure and gives no affected
-  version, failure rate, or crash trace. [Original submission](https://l
-  ore.kernel.org/all/20260930222542.3839327-6-antonio@openvpn.net/)
-- **1.4 Record:** This is an explicit test-ordering fix. It also
-  corrects error reporting: an earlier peer’s key installation can fail
-  even when the final peer’s installation succeeds.
+- **1.1 Record:** The subsystem prefix is `wifi: rtw89: coex`. The
+  action is `fix`. The subject identifies an out-of-bounds read of the
+  firmware grant report.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link` to the original submission.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  16072238.62574-3-pkshih@realtek.com)
+- **1.3 Record:** The author identifies the root cause as using the
+  destination element’s size for `memcpy`. The message describes four
+  excess bytes per iteration. It gives no affected kernel release, crash
+  trace, sanitizer finding, or observed user symptom.
+- **1.4 Record:** This is an explicit memory-safety fix. The source and
+  destination declarations substantiate the claim. [Grant
+  types](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:1320>)
 
-## Phase 2 — Diff analysis
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** `common.sh` changes by +59/−2. `test.sh` and `test-
-  close-socket.sh` each gain two lines. The total is **+63/−2 across
-  three selftest scripts**. The patch modifies `ovpn_add_peer()` and
-  both definitions of `ovpn_prepare_network()`. It adds
-  `ovpn_wait_tcp_keys()` and `ovpn_dump_tcp_keys_log()`.
-- **2.2 Record:** The first `common.sh` hunk saves the background PID
-  and output, attempts every key installation, and retains failure
-  status if any installation fails. The second hunk adds a wait with a
-  default 30-second deadline, collects the child’s status, and prints
-  its saved output on failure. Each test script adds the wait
-  immediately after its registration loop, before configuring peer
-  timeouts or sending traffic. [Final
-  patch](https://lists.openwall.net/netdev/2026/10/12/379)
-- **2.3 Record:** The bug is a race between two userspace test
-  processes. Registering the last client allows the server to finish
-  accepting connections. It does not establish that the server has
-  installed any particular peer’s key.
-- **2.4 Record:** The wait is correctly placed: waiting during server
-  registration would block the same test shell that still has to connect
-  the clients. The normal and key-failure paths remove the log. The
-  timeout path returns before `rm -f`, and killing the subshell targets
-  only that PID. The existing exit cleanup separately targets `ovpn-cli`
-  processes. I confirmed the log leak in the shell test. [Final
-  review](https://lists.openwall.net/netdev/2026/10/13/378)
+- **2.1 Record:** The patch changes one function, `_chk_btc_report()`,
+  in `drivers/net/wireless/realtek/rtw89/coex.c`. The diff is six
+  insertions and six deletions.
+- **2.2 Record:** Each replacement changes the copy length from
+  `sizeof(dm->gnt_val[i])` to `sizeof(prpt->vN.gnt_val[i])` during
+  normal control-report processing. The six branches have two distinct
+  layouts. [Local copy sites](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2045>) · [Report
+  layouts](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:2907>)
 
-## Phase 3 — Git history
+  | Report format | Source per PHY | Where the old copy gets its extra
+  four bytes |
+  |---|---|---|
+  | v4 | Packed four-byte `rtw89_mac_ax_gnt` | PHY 0 reads PHY 1’s
+  grant. PHY 1 reads past the end of the active v4 report, within the
+  larger report union. |
+  | v5, v105, v7, v8, v9 | `u8[4]` | PHY 0 reads PHY 1’s grant. PHY 1
+  reads the first four bytes of the following `bt_cnt` array. |
 
-- **3.1 Record:** Blame and the original diff identify `959bc330a439` as
-  introducing the background `listen`/`new_key` sequence and `sleep 5`.
-  It first appeared in the v6.16 development cycle and is an ancestor of
-  this checkout. `7c29665a3a3c` later renamed helpers and variables
-  while retaining that sequence.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  introduction independently against the original file and release
-  ancestry.
-- **3.3 Record:** `1be93bb979ab` introduced the TAP command flow used
-  here. `6c9b1dc218fe` serialized notification-listener startup, and
-  `006208026819` added peer-address validation. Neither waits for server
-  keys. The candidate was posted in a series and is independently
-  applicable.
-- **3.4 Record:** The local `MAINTAINERS` entry names Antonio Quartulli
-  as OpenVPN data-channel-offload maintainer and covers this selftest
-  directory. He authored the original tests and earlier fixes to the
-  test CLI’s TCP socket creation and address handling. [Local maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:20522)
-- **3.5 Record:** The preceding series patch, `5a5c645415c2`, moved a
-  0.3-second capture delay out of the TCP path. That commit is absent
-  from v7.3.6. The local delay can mask the race in `test.sh`, but it
-  does not check key readiness. `test-close-socket.sh` has no such
-  capture delay. The candidate uses no facility introduced by
-  `5a5c645415c2`.
+- **2.3 Record:** This is a source-field over-read. The driver first
+  validates the incoming report length and copies it into its report
+  union. The incorrect length is used in a subsequent copy *from that
+  union*. A correctly sized firmware report therefore reaches the
+  defect. [Length check and report copy](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1995>)
+- **2.4 Record:** The source expression gives the correct width in every
+  changed branch. The corrected loops copy the four supplied bytes and
+  leave the upper four destination bytes untouched. I found no explicit
+  reader of `dm->gnt_val` in the driver. The distinct eight-byte v11
+  format retains its full-width copy. [v11 handler](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2247>)
 
-## Phase 4 — Mailing-list research
+### Phase 3 — Git history
 
-- **4.1 Record:** `b4 dig` found the September 30 submission by author
-  and subject after its patch-ID query returned an error. Its revision
-  listing was incomplete. The cover letters establish that the fix first
-  appeared in batch v2. V3 added a deadline and propagated failures from
-  every peer after Sashiko review. V4 added the dedicated log. I
-  verified that the October 12 v4 patch and the commit have identical
-  patch IDs. The final review flagged log cleanup and possible PID
-  reuse. I found no patch-specific NAK or stable nomination in the
-  retrieved threads. [V2
-  submission](https://lists.openwall.net/netdev/2026/09/30/694) · [V3
-  cover letter](https://lists.openwall.net/netdev/2026/10/07/234) · [V4
-  cover letter](https://lists.openwall.net/netdev/2026/10/12/372) ·
-  [Final review](https://lists.openwall.net/netdev/2026/10/13/378)
-- **4.2 Record:** `b4 dig -w` listed netdev, Antonio Quartulli, Sabrina
-  Dubroca, Ralf Lici, Jakub Kicinski, Paolo Abeni, Andrew Lunn, David S.
-  Miller, and Eric Dumazet. The final posting confirms those recipients.
-  The recorded patch-specific feedback was automated review. [Final
-  posting](https://lists.openwall.net/netdev/2026/10/12/379)
-- **4.3 Record:** The commit links no separate bug report. I found no
-  independent failure log or affected-user count in the threads
-  examined. The author’s explanation and the local shell test establish
-  the ordering defect.
-- **4.4 Record:** The final posting was patch 5 of 6. Patch 4 changed
-  TCP socket and capture behavior. The key wait applied and passed the
-  focused checks without patch 4. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/10/12/372)
-- **4.5 Record:** I found no stable-specific discussion in the material
-  retrieved. Direct stable-archive searches returned HTTP errors, so the
-  broader mailing-list history remains unverified.
+- **3.1 Record:** `git blame` attributes the first five current copy
+  sites to `b5bfb43844e1b` and the v9 site to `4bedf26e132c7`. The
+  mismatch began earlier in `a20edfbc15a50`, which switched the first
+  five copies from a four-byte grant destination to eight-byte `gnt_set`
+  entries. `b5bfb43844e1b` subsequently redirected them to the equally
+  wide `gnt_val`. All three commits entered mainline by v7.3-rc1 and are
+  ancestors of this checkout. The first affected release series was
+  v7.3.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The introducing
+  diffs and ancestry checks above independently establish applicability.
+- **3.3 Record:** Recent `coex.c` history includes `ffb7d6a1c62fa` for
+  TDMA report parsing and `9c749a763bee0` for a GPIO check. Inspection
+  of the current file confirms that all six grant copies still use the
+  oversized length.
+- **3.4 Record:** Ching-Te Ku is a regular coexistence contributor and
+  authored the earlier grant-assignment change. Ping-Ke Shih, the second
+  signatory, is the listed rtw89 maintainer.
+  [MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:23044>)
+- **3.5 Record:** The preceding series patch, `a4eb406f1705b`, changes
+  `_send_fw_cmd()`. This candidate uses types and branches already
+  present locally and applies and compiles independently.
 
-## Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
-- **5.1 Record:** The affected functions are `ovpn_add_peer()`, both
-  scripts’ `ovpn_prepare_network()`, and the two new wait and log
-  helpers.
-- **5.2 Record:** `test-tcp.sh` and `test-symmetric-id-tcp.sh` use
-  `test.sh`. `test-close-socket-tcp.sh` uses `test-close-socket.sh`.
-  Both setup functions call `ovpn_add_peer()` through `ovpn_cmd_ok()`.
-  Its underlying wrapper calls the function in the current shell, so the
-  later wait can collect the saved child’s status. [Command
-  wrapper](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:51)
-- **5.3 Record:** The local CLI’s `CMD_LISTEN` accepts and registers
-  each peers-file entry, receives test data, then daemonizes. Once the
-  foreground CLI returns, the background shell can run `new_key` for
-  each server peer. The new wait polls that shell and retrieves its exit
-  status. [CLI listener](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/ovpn-cli.c:2012)
-- **5.4 Record:** Both scripts send pings from the server namespace. On
-  transmit, `ovpn_encrypt_one()` returns false if the primary key is
-  missing. Its caller `ovpn_send()` increments the transmit-drop counter
-  and frees the packet. This verifies the packet-loss mechanism
-  described in the commit. [Transmit path](/home/sasha/linux-
-  cve/drivers/net/ovpn/io.c:312)
-- **5.5 Record:** UDP installs server keys synchronously. The other
-  caller in `test-mark.sh` installs its own server keys before
-  registering clients. Neither path needs the TCP wait. [Peer
-  setup](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:224) · [Mark
-  selftest](/home/sasha/linux-cve/tools/testing/selftests/net/ovpn/test-
-  mark.sh:40)
+- **4.1 Record:** `b4 dig` matched the exact patch ID to `[PATCH rtw-
+  next 02/15]` dated September 16, 2026. `b4 dig -a` found v1 only. The
+  retrieved 17-message thread contains a maintainer reply confirming
+  series application to `rtw-next`. It contains no patch-specific
+  objection, test report, or stable nomination. [Patch](https://patch.ms
+  gid.link/20260916072238.62574-3-pkshih@realtek.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-wireless/4170fedf-
+  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
+- **4.2 Record:** `b4 dig -w` and the saved message headers identify
+  Ping-Ke Shih as sender, `linux-wireless@vger.kernel.org` as recipient,
+  and `ku920601@realtek.com` on Cc. Maintainer sign-off is documented.
+  Independent review or hardware testing is unverified.
+- **4.3 Record:** The commit link leads to the patch submission. No
+  separate bug report, affected-user count, or reporter-described
+  severity was found in the retrieved thread.
+- **4.4 Record:** The series covers RTL8922DE coexistence work,
+  including host-to-firmware commands and additional report formats.
+  Patch 02 corrects existing report paths and was verified in isolation.
+  [Series cover letter](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.5 Record:** Broader stable-list discussion is **unverified**.
+  Direct archive queries returned HTTP 403, and alternate web searches
+  yielded no verifiable stable-list discussion.
 
-## Phase 6 — Local applicability
+### Phase 5 — Call paths and related code
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The local TCP branch still backgrounds the key loop
-  and discards its PID. [Local TCP setup](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:264)
-- **6.2 Record:** `git apply --check --verbose` succeeded for all three
-  files. The two `common.sh` hunks applied with a six-line offset. No
-  edits or prerequisite backports were needed.
-- **6.3 Record:** The checked-out code and path-limited history show no
-  equivalent wait. The notification-startup and packet-capture sleeps
-  address different events. [Baseline traffic](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/test.sh:129) · [Close-socket
-  test](/home/sasha/linux-cve/tools/testing/selftests/net/ovpn/test-
-  close-socket.sh:23)
+- **5.1 Record:** `_chk_btc_report()` is the only changed function.
+- **5.2 Record:** Its sole direct caller is `_parse_btc_report()`, which
+  walks firmware reports. The receive path queues this coexistence event
+  for wiphy work. [Parser call](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2679>) · [Work
+  dispatch](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:9154>)
+- **5.3 Record:** The relevant operations are report-type decoding,
+  expected-length validation, `memcpy` into the report union, the per-
+  PHY grant copy, and `_chk_btc_err()` accounting. The candidate changes
+  only the grant copy length.
+- **5.4 Record:** The verified path is device C2H receive →
+  `rtw89_fw_c2h_work()` → `rtw89_fw_c2h_cmd_handle()` →
+  `rtw89_btc_c2h_handle()` → `btc_fw_event()` → `_parse_btc_report()` →
+  `_chk_btc_report()`. The event is `BTF_EVNT_RPT`. I found no direct
+  unprivileged userspace entry point to submit this report. [Device
+  receive](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:4088>) · [Report
+  event](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9798>)
+- **5.5 Record:** The sibling v11 handler copies eight bytes from an
+  eight-byte source. The v1 branch has no corresponding grant copy. The
+  six patched branches account for all undersized `gnt_val` sources
+  found in the driver.
 
-## Phase 7 — Subsystem context
+### Phase 6 — Local applicability
 
-- **7.1 Record:** **PERIPHERAL in runtime scope.** The change is
-  confined to OpenVPN networking selftests. Its users are people and CI
-  systems validating the driver.
-- **7.2 Record:** The last 20 local commits touching the selftest
-  directory include timeout adjustments, ping-count reductions, listener
-  serialization, and address-validation coverage. The suite is actively
-  maintained.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. All six buggy expressions are
+  present in this checkout. [Local Makefile](</home/sasha/linux-
+  cve/Makefile:2>)
+- **6.2 Record:** `git apply --check --verbose` accepted all six hunks
+  with a seven-line offset. No edit or prerequisite was needed. The
+  patched `coex.o` built against the local kernel headers in a temporary
+  directory.
+- **6.3 Record:** Path-limited history and inspection of the current
+  expressions found no equivalent local correction. The checked-out
+  driver matches `HEAD`.
 
-## Phase 8 — Impact and risk
+### Phase 7 — Subsystem context
 
-- **8.1 Record:** The affected population runs the OpenVPN TCP selftests
-  with the driver and network-namespace support available. The local
-  test configuration requests `CONFIG_OVPN=m` and `CONFIG_VETH=y`.
-  [Selftest configuration](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/config)
-- **8.2 Record:** The trigger is traffic reaching a peer before its
-  server key is installed. The harness creates namespaces and configures
-  interfaces, which requires the corresponding namespace privileges. The
-  defect is reachable through ordinary selftest execution. Its frequency
-  on unmodified v7.3.6 systems is unverified.
-- **8.3 Record:** **MEDIUM for test reliability.** The kernel can drop a
-  packet as designed, while the harness reports a failed networking
-  test. A genuine `new_key` failure can also be misreported later as a
-  ping failure.
-- **8.4 Record:** **Moderate benefit, low backport risk.** Reliable
-  pass/fail results and direct setup diagnostics justify the change for
-  stable validation. The timeout-log leak is verified. PID reuse was
-  raised in review, but I did not observe it. [Review
-  discussion](https://lists.openwall.net/netdev/2026/10/13/378)
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected
+  subsystem is Realtek rtw89 Wi-Fi/Bluetooth coexistence. Its chip and
+  firmware table selects all six affected report formats. [Version
+  table](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:134>) · [Selection
+  logic](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:13320>)
+- **7.2 Record:** The last 20 path-limited commits show active driver
+  development, including report parsing, firmware compatibility, and
+  coexistence fixes.
 
-## Phase 9 — Synthesis
+### Phase 8 — Impact and risk
 
-- **9.1 Record:** In favor are a verified local ordering defect, a
-  confirmed packet-drop path, an independently applicable patch, and
-  focused tests of both callers. Against are the limited impact outside
-  testing and incomplete timeout cleanup. The real-network failure rate
-  and a full v7.3.6 integration run remain unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7):
+- **8.1 Record:** Exposure is limited to kernels running rtw89 with a
+  matching chip and firmware. Examples in the local table include
+  RTL8852C using v4 and RTL8852B using v5, v105, v8, or v9 depending on
+  firmware. The workspace `.config` disables `CONFIG_RTW89`, so the
+  build verification explicitly targeted the driver object.
+- **8.2 Record:** Every accepted control report in an affected format
+  takes the faulty copy path for both PHYs. It requires neither
+  malformed input nor a timing window. Field frequency and a direct
+  unprivileged trigger are unverified.
+- **8.3 Record:** **Medium severity on verified evidence.** The driver
+  repeatedly copies unrelated bytes into its grant snapshot. The
+  enclosing union bounds, lack of an identified reader, and absence of a
+  reported crash limit the demonstrated impact. No allocation-boundary
+  violation, disclosure, or hardware malfunction was established.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  removes a deterministic kernel over-read with six size-expression
+  changes. The focused test verified that each PHY receives its own four
+  bytes and that the destination tail is preserved.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** The local defect, normal firmware trigger, clean
+  application, successful object build, and six-format test favor
+  backporting. The main limitation is the absence of a demonstrated
+  downstream user symptom. Hardware behavior and broader stable-list
+  discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](</home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9>)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Correct and tested | PASS | Both setup functions waited for delayed
-  keys and surfaced an injected failure on the first of two peers.
-  Testing used stubbed networking. |
-  | Real user-affecting bug | PASS | Both original setup functions
-  returned while keys were still outstanding in the controlled test. |
-  | Important issue | PASS | A false regression result compromises the
-  TCP selftest’s purpose. Severity is medium and confined to validation.
-  |
-  | Small and contained | PASS | Three scripts, 65 changed lines, 95
-  lines counting standard diff context. |
-  | No new feature or API | PASS | The timeout setting is internal to
-  the selftest. The patch changes no kernel source or UAPI. |
-  | Applies to this tree | PASS | Clean apply check and successful
-  application to temporary copies of the local files. |
+  | Obviously correct and tested | PASS | Source widths verified by
+  compile-time assertions. Patched object built. All six corrected loops
+  passed a focused execution test. |
+  | Fixes a real bug affecting users | PASS | Matching hardware and
+  firmware select a parser that over-reads on valid reports. |
+  | Important issue | PASS | Repeatable kernel source-field over-read
+  and incorrect driver state. Demonstrated severity is medium. |
+  | Small and contained | PASS | Six replacements in one function. The
+  standard-context patch is 58 lines including diff headers. |
+  | No new feature or API | PASS | Only existing `memcpy` length
+  expressions change. |
+  | Applies to this tree | PASS | All six upstream hunks apply directly
+  to v7.3.6. |
 
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** Backport this commit on its own. The test needs a key-
-  completion check with the TCP behavior already present in v7.3.6.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver bug fix.
+- **9.4 Record:** Backport the single commit to this checkout. Its
+  benefit follows from the verified source-field violation and the
+  narrow, tested correction.
 
-## Verification
+### Verification
 
-| Phase | Verification action and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Located the commit by exact subject in path-limited history. `git
-show` matched the supplied message, sole trailer, and six before/after
-blob IDs. |
-| 2 | Inspected all four hunks and counted changes with Git. Read the
-wrapper and exit cleanup. The focused timeout test confirmed failure
-status and the retained log. |
-| 3 | Blamed the TCP branch and both registration loops. Read
-`959bc330a439` and checked ancestry against `HEAD`, v6.15, and
-v6.16-rc1. Examined file history, author history, `MAINTAINERS`, and the
-preceding TCP_NODELAY diff. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Read the submission and review
-threads, then compared the final email diff with the commit using `git
-patch-id --stable`. Both yielded
-`0d2aa4424509f695420ffc739e66066a05598ca0`. Direct archive search errors
-limited the negative findings about separate bug reports and stable
-discussion. |
-| 5 | Semcode was unavailable. Traced script callers, the TAP wrapper,
-CLI accept/receive/key operations, and the driver transmit path in local
-source. Checked UDP, the mark test, and existing listener cleanup for
-analogous behavior. |
-| 6 | Verified the Git tag, HEAD, and Makefile version. Checked local
-file history and ran `git apply --check --verbose`. Confirmed the
-reviewed working-tree files were unchanged afterward. |
-| 7 | Read the selftest Makefile, configuration, maintainer entry, and
-last 20 directory commits to verify scope, entry points, and activity. |
-| 8 | Applied the patch to temporary copies and ran `bash -n` on all
-three scripts. With networking stubbed, both original setup functions
-returned before delayed keys. Both patched functions waited and
-propagated a first-peer error even when the second peer succeeded. The
-no-PID and timeout checks also passed. An initial harness suppressed
-Bash `errexit` while collecting status. The reported results are from
-the corrected harness using the scripts’ error behavior. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** end-to-end TCP traffic on v7.3.6, failure frequency, and
-PID reuse. The host was running a different kernel, the local `ovpn-cli`
-binary was absent, and the test process had no effective capabilities.
-Intermittent sandbox mount failures were retried for the local checks. |
+| 1 | Checked the repository root, `git describe HEAD`, Makefile, and
+project-memory location. The matching project had no memory directory. A
+path-limited subject search found the commit on `origin/master`. `git
+show` confirmed its message, author, and trailers. |
+| 2 | Compared the supplied before/after blobs and the upstream commit
+diff. `--numstat` gave `+6/−6`, and `git diff --check` passed. Inspected
+`core.h` for field ordering and the enclosing union. |
+| 3 | Ran line-limited blame on the six sites and grant declarations.
+Inspected the introducing diffs, tested release and `HEAD` ancestry with
+`git merge-base --is-ancestor`, and searched path-limited file, author,
+and function history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved cover
+letter, patch, recipients, and maintainer reply. `b4` reported an HTTP
+503 on an auxiliary lookup but recovered the 17-message thread. Direct
+web and stable-archive checks did not establish broader discussion. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace callers, firmware-event dispatch, atomic-context
+selection, report validation, grant-field references, and sibling
+handlers. |
+| 6 | Ran `git apply --check --verbose` against the checkout, applied
+the exact diff to a temporary copy, built `coex.o`, and confirmed the
+tracked driver still matches `HEAD`. |
+| 7 | Checked `MAINTAINERS`, driver Kconfig and Makefile, the firmware-
+version selection table, and the last 20 driver commits. |
+| 8 | Compiled assertions for all six source widths, the destination
+width, v11, the PHY count, and v4 union bounds. Executed the exact six
+patched loops with distinct per-PHY data and sentinel destination tails.
+An initial harness build used a conflicting `noinline` spelling. After
+correction, every check passed. No hardware or full-kernel runtime test
+was performed. |
+| 9 | Compared the verified scope, behavior, application, and test
+results with the rules in the checked-out tree. The verdict does not
+rely on an inferred crash, disclosure, or stable nomination. |
 
 **YES**
 
- tools/testing/selftests/net/ovpn/common.sh    | 61 ++++++++++++++++++-
- .../selftests/net/ovpn/test-close-socket.sh   |  2 +
- tools/testing/selftests/net/ovpn/test.sh      |  2 +
- 3 files changed, 63 insertions(+), 2 deletions(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/net/ovpn/common.sh b/tools/testing/selftests/net/ovpn/common.sh
-index 5e9c81e885e66..e6977784a189e 100644
---- a/tools/testing/selftests/net/ovpn/common.sh
-+++ b/tools/testing/selftests/net/ovpn/common.sh
-@@ -262,14 +262,19 @@ ovpn_add_peer() {
- 		fi
- 	else
- 		if [ ${1} -eq 0 ]; then
-+			OVPN_TCP_KEYS_LOG=$(mktemp)
- 			(ip netns exec "${server_ns}" ${OVPN_CLI} listen tun0 \
- 				1 ${M_ID} ${OVPN_TCP_PEERS_FILE} && {
-+				rc=0
- 				for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 					ip netns exec "${server_ns}" \
- 						${OVPN_CLI} new_key tun0 ${p} \
--						1 0 ${OVPN_ALG} 0 data64.key
-+						1 0 ${OVPN_ALG} 0 data64.key \
-+						|| rc=1
- 				done
--			}) &
-+				exit ${rc}
-+			}) >"${OVPN_TCP_KEYS_LOG}" 2>&1 &
-+			OVPN_TCP_KEYS_PID=$!
- 			sleep 5
- 		else
- 			peer_ns="ovpn_peer${1}"
-@@ -287,6 +292,58 @@ ovpn_add_peer() {
- 	fi
- }
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index e4abb61c0bacf..d17c10d759ec5 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -2050,7 +2050,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
  
-+# In TCP mode the server accepts the peers and installs their data keys from a
-+# background subshell. "listen" returns once a connection has been accepted for
-+# every entry of the peers file, so the key installation runs after the last
-+# ovpn_add_peer() call. Wait for that subshell before generating any traffic,
-+# otherwise the first packets may race the key installation and get dropped for
-+# lack of a key.
-+#
-+# The wait is bounded: both the accept loop and the subsequent receive in
-+# ovpn-cli are unbounded, so a peer that never connects (for instance when
-+# OVPN_NUM_PEERS is smaller than the number of entries in the peers file) would
-+# otherwise hang the whole test instead of failing.
-+OVPN_TCP_KEYS_TIMEOUT=${OVPN_TCP_KEYS_TIMEOUT:-30}
-+
-+ovpn_wait_tcp_keys() {
-+	local deadline rc
-+
-+	[ -n "${OVPN_TCP_KEYS_PID:-}" ] || return 0
-+
-+	deadline=$((SECONDS + OVPN_TCP_KEYS_TIMEOUT))
-+	while kill -0 "${OVPN_TCP_KEYS_PID}" 2>/dev/null; do
-+		if [ "${SECONDS}" -ge "${deadline}" ]; then
-+			printf '%s\n' \
-+				"server-side key setup still running after ${OVPN_TCP_KEYS_TIMEOUT}s"
-+			kill "${OVPN_TCP_KEYS_PID}" 2>/dev/null
-+			wait "${OVPN_TCP_KEYS_PID}" 2>/dev/null
-+			ovpn_dump_tcp_keys_log
-+			return 1
-+		fi
-+		sleep 0.2
-+	done
-+
-+	wait "${OVPN_TCP_KEYS_PID}"
-+	rc=$?
-+
-+	# ovpn_cmd_run() has already removed the temporary file this subshell
-+	# inherited, so without this its output would be lost and a failed
-+	# new_key would only show up later as a ping failure.
-+	if [ "${rc}" -ne 0 ]; then
-+		ovpn_dump_tcp_keys_log
-+	fi
-+	rm -f "${OVPN_TCP_KEYS_LOG}"
-+
-+	return "${rc}"
-+}
-+
-+ovpn_dump_tcp_keys_log() {
-+	[ -s "${OVPN_TCP_KEYS_LOG:-}" ] || return 0
-+
-+	printf '%s\n' "--- server-side key setup output ---"
-+	cat "${OVPN_TCP_KEYS_LOG}"
-+}
-+
- ovpn_compare_ntfs() {
- 	local diff_rc=0
- 	local diff_file
-diff --git a/tools/testing/selftests/net/ovpn/test-close-socket.sh b/tools/testing/selftests/net/ovpn/test-close-socket.sh
-index ec9a51bbf3c92..142dc14e2606c 100755
---- a/tools/testing/selftests/net/ovpn/test-close-socket.sh
-+++ b/tools/testing/selftests/net/ovpn/test-close-socket.sh
-@@ -37,6 +37,8 @@ ovpn_prepare_network() {
- 		ovpn_cmd_ok "register peer${p} in overlay" ovpn_add_peer "${p}"
- 	done
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v4.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v4.gnt_val[i]));
  
-+	ovpn_cmd_ok "wait for server-side key setup" ovpn_wait_tcp_keys
-+
- 	for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "set peer0 timeout for peer ${p}" \
-diff --git a/tools/testing/selftests/net/ovpn/test.sh b/tools/testing/selftests/net/ovpn/test.sh
-index 392109d5e14e2..fad182b98081a 100755
---- a/tools/testing/selftests/net/ovpn/test.sh
-+++ b/tools/testing/selftests/net/ovpn/test.sh
-@@ -45,6 +45,8 @@ ovpn_prepare_network() {
- 		ovpn_cmd_ok "register peer${p} in overlay" ovpn_add_peer "${p}"
- 	done
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le32_to_cpu(prpt->v4.bt_cnt[BTC_BCNT_HI_TX]);
+@@ -2082,7 +2082,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
  
-+	ovpn_cmd_ok "wait for server-side key setup" ovpn_wait_tcp_keys
-+
- 	for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "set peer0 timeout for peer ${p}" \
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v5.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v5.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v5.bt_cnt[BTC_BCNT_HI_TX]);
+@@ -2109,7 +2109,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v105.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v105.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v105.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2135,7 +2135,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v7.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v7.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v7.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2167,7 +2167,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v8.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v8.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v8.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2212,7 +2212,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v9.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v9.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v9.bt_cnt[BTC_BCNT_HI_TX_V105]);
 -- 
 2.53.0
 
