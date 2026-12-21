@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873218;
-	b=zF5oi7/WBIy85C1TtHTmb3HkkPegnkRBTRWNW8KwtJFrUa8ntcaftVZ73JeMFB/VzfvQ
-	 HqKDwxQdvFEGONEhLf3h2r12t9Zv7QB0RWs5oPArUObvlW+FB74cVjPA8gmm2xlCCQuDv
-	 iur458Yn36wVQYgUr/P8RLh9J3wUpqu2WU2N4Zygq2IGM1gFa0AaafaDyMH5RvkPDE3zo
-	 +myxcBGp7MBZozheHTr57jsWbwIo8nktncNK110AMLd6w7y/ZWKHc0tPXwoGstWPU4t/E
-	 SbsvHhw+nnYlXcqUJzyF7uGJPaHyv5hBvY0oMlNjWSU7n8IVljEWp5tE8qYE3E/9cQQ==
+	t=1797873229;
+	b=jkjxITy7c+ymm/1Y+KeL06MZ4cFxphYk0jhbfUmLQ4Jz3YnawN/noGO0qEtXOB6vwBWA
+	 sTI0nSQDmBu3vEHdOLcSReIm+Y0iyNi0ipKDINZYsU4mRaa3Tcpxtlv3QBz1YGo5Md682
+	 wpxPqrAru1SGgEQpXPmi7qypGyot04UBDRouuF7qJXc/cNhBwU3iHDWnAnm1ASYDnEIBs
+	 BPB7UL+0TQX+1+Gay755n3e2H8eA2tw0GzatY8EMls8wL/0QQENO3LV+v1lgMJV/9MtPz
+	 D7520/WxvBNQTBPtX+8iGg66cY5WoLZh2TtRuucrK+2DsCNf4pRLYjkmJ0ej0M8DgrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
-	b=4S8fRFPNFXAC1IxtpnOqWz+LlDpt74T1ezEZkI0/DY8Y0McWGvsEeE4tq0b1VR8UeRr5
-	 bye6jhhoScJqQKxJdTrBQwAvrYCy10tj24kquI4Nku9nsVtsf0LcFSwIgf2RnJONgfYS0
-	 TgnIWGOXS1rr8fK7hTvfpzY88xBEujAUWnoLUr7bvji0+IHSEebUbEJcmRAVr1IBNBvhD
-	 RlnPvNrzC4LQCVEdgAX4r3UKtrVEZa7RjoqMjfrpgVEnpOtcPsXtliG3yHrsltHu3mC8l
-	 mjl+XnUPeSN6Z4l0IPqIGcki8XA2Gb9++2x4w1QIyV/9Qh4FqPzVtCmF+6PlszoU0pw==
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
+	b=s+NOhCpfyVvrpQ9yv0RZm0fuQk8BmJxWaqx55dXe0jYa/WUmCWUiHpjEjzqBaRL6aq5O
+	 fGhBhkwXzQxvXyleDlt5AeiKIWFxjJazNlu9ASpif2FBYOA7ded+zozSbzX8wDghjGYbk
+	 8lBpk0XWhhM61VnGCME5nCDMbBwfYb+MBNCjG/hiPwlmb7iXxsf2HLI8GEPvPhd0r+/Rs
+	 PGvAiJI01JJtAmHHsr9p9BY4NWZO3Vsvmf8nMAdyHenp+5e1BqUYFcSGgFGHacwnWJ1Wh
+	 wb9xe5k1apvG5xW1sguSJJ9WeR/uZDWHrpH7ahzXEl85/uEn0RWKGCw+nxmvDqqDIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GctI/CGs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TCVwL7/I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9639F606A31A;
-	Mon, 21 Dec 2026 17:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D051606A31A;
+	Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GctI/CGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E2C1F000E7;
-	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCVwL7/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742C91F000DB;
+	Mon, 21 Dec 2026 17:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873218;
-	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
+	s=k20260515; t=1797873228;
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GctI/CGsjKgRor4BEw87d2P5TC46xNteDZ7wzG9MFGveTBRiBIRe+5h9tuI/K42U0
-	 nX3lcGKMWZu5SFBE+hA43M3nR6GFe58+me+UpIbMbEMPXSzJNqpphzp0qCwkqx3fbU
-	 WNKCW0RETgCgVSZsmy+mBA7ZeSM/dZHolwy/NcNbaU2yFsZes+/HZ4a2g2Kz53RAA9
-	 hwemfOzhTwlEm2pkSMOYyhZJFcWHgRlQRfFbvLY+DjHwyU5gia2R99WDPMOG/JWBo8
-	 mhUTooUT9KjolarK3LawH+Ai5VZQwwvb02ukNWMDznoCHuSJtEEdilQiReOocxnoIE
-	 nnnA5e7FdpCfw==
+	b=TCVwL7/Ij93dSkSFrFbOVNILhfaf6SWVAP8SLcWs/PD+GG3I90rD1XBiFrpg2gaQm
+	 O2S8SLsuP3tWAnJ6TShO2+B1Y8TQfSbDaEDb+1p3TARJpo7r5p8z711A5Spk+zeIh5
+	 2R/pbHxwhaZ3CvIku8kHGdp1sU8htyVDYbMQCoNVMA/8YhwGb94tuXrEdOu3mklExa
+	 Sp0T337+3zccU68Xey1YNbY8NiYc1zVaLJMkTH0CIYGYFHP994oVz6xOcW2SBfNzNT
+	 DO2k0I0X3sXhKFDp+CizcoJPSzsSQButBpr0KTNRSGJr2lXjskNd/djzlujHGnKgyy
+	 DVq6dA0EhfHrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Luczaj <mhal@rbox.co>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	martin.lau@linux.dev,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	bpf@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf: Fix "unresolved symbol tcp_request_sock" build error
-Date: Mon, 21 Dec 2026 11:48:48 -0500
-Message-ID: <20261221171316.1184659-13-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix potential ack-skb leak on error path
+Date: Mon, 21 Dec 2026 11:48:53 -0500
+Message-ID: <20261221171316.1184659-18-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,275 +75,193 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Luczaj <mhal@rbox.co>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 22bc1ef8ac8244eb260529215d82217fd757830d ]
+[ Upstream commit 5cb31978dddd15e51112500000d48f02279118bb ]
 
-CONFIG_WERROR=y CONFIG_NET=y CONFIG_INET=n build fails:
+In case this warning hits, which shouldn't but could at
+least due to an unrelated mesh bug, an ack SKB will not
+be freed correctly if present. Fix that.
 
-    WARN: resolve_btfids: unresolved symbol tcp_request_sock
-    Failed to generate BTF for vmlinux
-    Try to disable CONFIG_DEBUG_INFO_BTF
-    make[2]: *** [scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
-    make[1]: *** [.../Makefile:1379: vmlinux] Error 2
-    make: *** [Makefile:248: __sub-make] Error 2
-
-Handle it in the style of commit d82a532a6115 ("bpf: Fix "unresolved
-symbol" build error with resolve_btfids"): force BTF generation.
-
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-8-7c0bad1ad036@rbox.co
+Reported-by: syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com
+Link: https://patch.msgid.link/20260922144845.729cf61a017b.Iabf0248920a1e70c9f6f321fbf163fc10e5f0884@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `22bc1ef8ac824` to the checked-out **Linux v7.3.6** tree. I
-reproduced the failure on that exact source. The unpatched build stopped
-because `resolve_btfids` could not resolve either `tcp_request_sock` or
-`inet_request_sock`. With only the candidate applied and the same
-`.config`, `vmlinux` linked successfully, both BTF IDs resolved, and the
-`.text` section of `net/core/filter.o` was byte-for-byte identical.
-[Unpatched build log](/tmp/tcp-req-btf.7PVCamCE/before.log) · [Patched
-build log](/tmp/tcp-req-btf.7PVCamCE/after.log)
+# Should "wifi: mac80211: fix potential ack-skb leak on error path" be
+backported to 7.3.6?
+
+Yes. It is a one-line, maintainer-written fix for a syzbot report that
+has a C reproducer, it applies cleanly to this tree, and the risk is
+close to zero. I could not trace exactly how syzbot's reproducer reaches
+the changed path; the details are under Phase 5.
+
+The tree is v7.3.6. The upstream commit is 5cb31978dddd1 and first
+shipped in v7.4-rc1.
+
+## Phase 1: Commit message
+- **1.1 Subject:** subsystem `wifi: mac80211:`, verb "fix", intent: an
+  ack skb leaks on the error path.
+- **1.2 Tags:**
+  - Reported-by: syzbot+ac648b0525be1feba506
+  - Link: patch.msgid.link/20260922144845…
+  - Signed-off-by: Johannes Berg (mac80211 maintainer)
+  - No Fixes:, Cc: stable, Reviewed-by or Tested-by tags.
+- **1.3 Body:** when the `WARN_ON(!chanctx_conf)` in
+  `ieee80211_tx_skb_tid()` fires, the ack skb attached to the frame is
+  not released. The author says this "shouldn't but could" happen, "at
+  least due to an unrelated mesh bug".
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
+
+## Phase 2: Diff
+- **2.1 Scope:** net/mac80211/tx.c, +1/−1, in `ieee80211_tx_skb_tid()`
+  only. Single-line surgical fix.
+- **2.2 Before and after:** on the non-MLD path with no channel context,
+  the skb used to be freed with `kfree_skb()`. Now it goes through
+  `ieee80211_free_txskb()`. That function calls
+  `ieee80211_report_used_skb(…, dropped=true)` and then
+  `dev_kfree_skb_any()`. The report call removes the `status_data_idr`
+  entry from `local->ack_status_frames` and handles the ack skb
+  (reported as not acked). It also handles MLME_CONN_TX and
+  `status_data` frames.
+- **2.3 Category:** resource leak, of both an IDR entry and the cloned
+  ack skb. The leftover IDR entry triggers `WARN_ONCE("Have pending ack
+  frames!")` in `ieee80211_free_ack_frame()` when the hardware is freed
+  (main.c:1755 here).
+- **2.4 Quality:** obviously correct. `ieee80211_free_txskb()` is
+  mac80211's standard way to drop a TX skb. The same caller already uses
+  it on its other error path: offchannel.c:1048, after
+  `ieee80211_start_roc_work()` fails. The context is safe because the
+  rcu lock is already dropped and `dev_kfree_skb_any` works in any
+  context. No regression risk is apparent.
+
+## Phase 3: Git history
+- **3.1 Blame:** the lines come from eef25a6679adb3 ("remove band from
+  TX info in MLO", 2022). The same `WARN_ON(!chanctx_conf)` +
+  `kfree_skb()` pattern already existed in the older inline version in
+  ieee80211_i.h. The bug is long-standing and present here.
+- **3.2 Fixes: tag:** none, so nothing to follow.
+- **3.3 Related commits:** the companion fix 930336208fe2c ("mesh: don't
+  send peering close in listen") was posted 8 seconds earlier for a
+  different syzbot report. The two are independent. 930336208fe2c is not
+  in 7.3.6 either, and this fix does not need it.
+- **3.4 Author:** Johannes Berg, the mac80211 maintainer.
+- **3.5 Dependencies:** none. It only uses `ieee80211_free_txskb()`,
+  which already exists here.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found a single v1 (2026-09-22) with no replies in the
+  thread, so there were no objections and no stable nomination.
+- **4.2** Recipients: linux-wireless and syzbot.
+- **4.3** The syzbot report (extid ac648b0525be1feba506) is titled
+  "WARNING in ieee80211_free_ack_frame (2)". It has had a C reproducer
+  since 2021-11 and was seen on upstream, net and net-next up to
+  2026-07. The sample trace runs through the hwsim netns-exit teardown.
+  The syzbot page lists 5cb31978dddd as the fix commit.
+- **4.4** This is a standalone patch, not part of a series.
+- **4.5** I did not search the stable list. I grepped ~/stable-
+  queue/queue-7.3 for this fix and the mesh companion and found neither.
+
+## Phase 5: Code semantics
+- **5.1–5.3 Paths:** `ieee80211_tx_skb_tid()` sends every internal
+  management frame through `ieee80211_tx_skb()`, from about 40 call
+  sites. Only one path attaches an ack skb before calling it:
+  `ieee80211_mgmt_tx()` (offchannel.c:1024–1032), reached from nl80211
+  `NL80211_CMD_FRAME`. SMPS, TTLM and UHR-OMP frames carry
+  `status_data`, and with this fix they also get their "dropped" status
+  callback.
+- **5.4 Reachability:** `ieee80211_mgmt_tx()` checks the channel context
+  under the wiphy lock before it sends. I could not work out how
+  syzbot's reproducer reaches the WARN with an ack skb attached (marked
+  UNVERIFIED below). The syzbot page does credit this commit as the fix.
+- **5.5 Similar patterns:** the same caller's ROC error path already
+  uses `ieee80211_free_txskb()`.
+
+## Phase 6: This tree
+- **6.1** The buggy code is present at net/mac80211/tx.c:6654–6656. The
+  function signature differs from mainline: no `sta` argument here.
+- **6.2** `git apply --check` succeeds, with "Hunk #1 succeeded at 6653
+  (offset 101 lines)". It applies cleanly.
+- **6.3** No earlier fix for this is in the tree.
+
+## Phase 7: Subsystem
+mac80211 is an important subsystem: every softmac Wi-Fi driver uses it.
+It is actively developed.
+
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** mac80211 users. Triggering needs
+  `CAP_NET_ADMIN`, which syzbot gets through hwsim in a user namespace.
+- **8.2 Trigger:** rare, since it requires a WARN path that "shouldn't"
+  fire.
+- **8.3 Severity:** medium. An skb and an IDR entry leak and a WARN
+  fires at teardown; with `panic_on_warn` set, that WARN becomes a
+  crash.
+- **8.4 Risk vs benefit:** small benefit against essentially zero risk.
+
+## Phase 9: Synthesis
+- **9.1 Evidence:**
+  - For: syzbot report with a C reproducer, written by the maintainer,
+    one line, uses the standard API, applies cleanly, and the bug has
+    existed for a long time.
+  - Against: the trigger is rare, and nobody asked for it in stable.
+  - Open question: the exact reproducer path.
+- **9.2 Stable rules:**
+
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS |
+| 2 | Fixes a real bug | PASS (leak plus WARN, syzbot) |
+| 3 | Important issue | PASS, marginally (medium: leak plus WARN) |
+| 4 | Small and contained | PASS (1 line) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS (clean, with offset) |
+
+- **9.3 Exception category:** none applies.
 
 ## Verification
-
-### Phase 1 — Commit message
-
-- **1.1 Record:** `bpf` is the subsystem and `Fix` is the action. A
-  path-limited `git log` and `git show` identified `22bc1ef8ac824` as
-  the commit matching the supplied subject and diff.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Michal
-  Luczaj <mhal@rbox.co>`, `Signed-off-by: Alexei Starovoitov
-  <ast@kernel.org>`, and `Link:` to the original submission. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original
-  submission](https://patch.msgid.link/20261107-sockmap-update-limit-
-  iter-v3-8-7c0bad1ad036@rbox.co)
-- **1.3 Record:** The author supplied the build diagnostic, the
-  `WERROR=y`, `NET=y`, `INET=n` configuration, and the failing `vmlinux`
-  target. The message names no affected release. It cites `d82a532a6115`
-  as a precedent for forcing type emission.
-- **1.4 Record:** This is an explicit build fix. The reported failure
-  and the changed statements concern the same missing BTF type.
-
-### Phase 2 — Diff
-
-- **2.1 Record:** `git show --numstat` reports **4 additions, 0
-  deletions**, all in one hunk in `bpf_skc_to_tcp_request_sock()`. The
-  additions are one comment, two `BTF_TYPE_EMIT()` statements, and a
-  blank line. [Local helper](/home/sasha/linux-
-  cve/net/core/filter.c:12295)
-- **2.2 Record:** Before the change, the helper examined a generic
-  `struct sock` under the IPv4 and IPv6 configuration guards. With both
-  paths compiled out, it returned `NULL`. The patch references both
-  concrete request-socket types before those guards, so their
-  definitions can be emitted even in that configuration.
-- **2.3 Record:** The defect is a build-time metadata mismatch. With
-  networking and BTF enabled, the socket ID list requests both struct
-  IDs independently of `CONFIG_INET`. A build can therefore require
-  types that its compiled networking code no longer causes to be
-  emitted. [Socket ID list](/home/sasha/linux-
-  cve/include/linux/btf_ids.h:242) · [ID list
-  expansion](/home/sasha/linux-cve/net/core/filter.c:12224)
-- **2.4 Record:** `BTF_TYPE_EMIT(type)` expands to `((void)(type *)0)`.
-  The fix changes no helper condition, return value, or prototype. I
-  extracted and compared `filter.o`’s `.text` before and after the
-  patch. `cmp` found identical bytes. [Macro
-  definition](/home/sasha/linux-cve/include/linux/btf.h:14)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** `git blame`, `git show`, and release-tag ancestry
-  checks distinguish the age of the helper from the age of the
-  regression. `478cfbdf5f13` introduced the helper and `bc4f0548f683`
-  moved socket ID resolution to build time for v5.9. The relevant
-  regression was the later `a90765c6f603`, first present in
-  **v7.0-rc1**. It moved `reqsk_fastopen_remove()`, including its
-  `tcp_rsk(req)->tfo_listener` access, from an unconditional networking
-  object into `net/ipv4/`, which requires `CONFIG_INET`. `git merge-base
-  --is-ancestor` confirmed that move is in the local tree. [Current type
-  access](/home/sasha/linux-cve/net/ipv4/tcp_fastopen.c:62) · [IPv4
-  build guard](/home/sasha/linux-cve/net/Makefile:17)
-- **3.2 Record:** The candidate has no `Fixes:` trailer. I separately
-  checked the commit identified during review, `a90765c6f603`, against
-  its parent’s Makefile, its diff, local ancestry, and subsequent file
-  history. The typed access is still in the IPv4-only object.
-- **3.3 Record:** The last 20 local changes to `net/core/filter.c`
-  include skb, redirect, and verifier fixes. The directly relevant
-  precedent is `d82a532a6115`, which already emits both time-wait socket
-  types in the neighboring helper.
-- **3.4 Record:** Author-filtered history under `net/core/` shows Michal
-  Luczaj previously contributed request-socket and sockmap changes,
-  including `3c3d2c09ec4e` and `66efd3368ae1`. `MAINTAINERS` lists co-
-  signer Alexei Starovoitov as a BPF maintainer. [BPF
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
-- **3.5 Record:** The referenced precedent, emission macro, struct
-  definitions, and ID table all exist locally. The standalone
-  application and successful rebuild verified that the other patches in
-  the submission are unnecessary here.
-
-### Phase 4 — Mailing-list research
-
-- **4.1 Record:** `b4 dig -c 22bc1ef8ac824` matched the exact patch ID.
-  `-a` found v1, v2, and v3. The v3 cover letter identifies this build
-  fix as new in v3, the latest revision found. In the patch-specific
-  replies, Sashiko suggested `a90765c6f603` as the regression origin,
-  and Luczaj agreed. I found no technical objection or stable nomination
-  in those replies. [Cover
-  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-  iter-v3-0-7c0bad1ad036@rbox.co/) · [Author’s
-  reply](https://lore.kernel.org/bpf/9c411cda-
-  cac9-4287-868f-79ac7dcf3b27@rbox.co/)
-- **4.2 Record:** `b4 dig -w` confirmed that recipients included BPF
-  maintainers Alexei Starovoitov, Daniel Borkmann, and Andrii Nakryiko,
-  plus the BPF and netdev lists. Starovoitov signed the commit. The
-  recipient list alone establishes no individual review.
-- **4.3 Record:** `b4 dig -m` recovered the discussion despite direct
-  web access failures and intermittent HTTP 503 responses. The author’s
-  submission contains the build report. The archive search found no
-  separate reporter or affected-user count. [Recovered thread](/tmp/tcp-
-  req-btf.7PVCamCE/series.mbox)
-- **4.4 Record:** This was **v3 patch 8/8**. The cover letter and series
-  diffs identify patches 1–7 as iterator restrictions, tests,
-  documentation, and verifier metadata changes. Patch 8 builds
-  independently on `v7.3.6`. [Series cover
-  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-  iter-v3-0-7c0bad1ad036@rbox.co/)
-- **4.5 Record:** Stable-archive queries for the diagnostic and the
-  implicated function returned no matches through `liblore` (HTTP 404).
-  I could not verify a separate stable discussion or disposition.
-  Neither enters the verdict.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** Hunk inspection identified one modified function,
-  `bpf_skc_to_tcp_request_sock()`.
-- **5.2 Record:** Source search traced the helper through
-  `bpf_skc_to_tcp_request_sock_proto` to `bpf_sk_base_func_proto()` and
-  `tracing_prog_func_proto()`. The tree also has a TC ingress selftest
-  that calls the helper. [Networking dispatch](/home/sasha/linux-
-  cve/net/core/filter.c:12406) · [Tracing dispatch](/home/sasha/linux-
-  cve/kernel/trace/bpf_trace.c:1742) · [Selftest
-  call](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/progs/test_btf_skc_cls_ingress.c:133)
-- **5.3 Record:** The helper’s original body checks socket fields and
-  returns the pointer or `NULL`. The added macro expressions allocate
-  nothing and call no runtime function. In the tested configuration,
-  disassembly shows the helper returns zero.
-- **5.4 Record:** The failure occurs during `vmlinux` linking. `gen-
-  btf.sh` runs `pahole` and then `resolve_btfids`. `CONFIG_WERROR`
-  supplies `--fatal_warnings`, so an unresolved ID makes the tool fail
-  and the link script exit. No userspace BPF program or network traffic
-  is required. [BTF generation](/home/sasha/linux-cve/scripts/gen-
-  btf.sh:69) · [Fatal-warning flag](/home/sasha/linux-
-  cve/scripts/Makefile.btf:28) · [Link failure path](/home/sasha/linux-
-  cve/scripts/link-vmlinux.sh:224)
-- **5.5 Record:** The neighboring time-wait helper uses the same paired
-  emission pattern. Other helpers in the file explicitly emit
-  `tcp6_sock`, `udp6_sock`, `unix_sock`, and `mptcp_sock`. [Time-wait
-  precedent](/home/sasha/linux-cve/net/core/filter.c:12266)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile and isolated build’s `kernel.release`
-  both confirmed `7.3.6`. On an export of that source, the unpatched
-  x86-64 build exited **2**, naming both unresolved types. [Build
-  configuration](/tmp/tcp-req-btf.7PVCamCE/out/.config) · [Failure
-  log](/tmp/tcp-req-btf.7PVCamCE/before.log)
-- **6.2 Record:** `git apply --check --verbose` succeeded with an
-  86-line offset. I applied the exact diff in the isolated source copy
-  and repeated the build. The `.config` checksum matched, the build
-  exited **0**, and `pahole -F btf` read both complete struct
-  definitions from the resulting kernel. [Successful build](/tmp/tcp-
-  req-btf.7PVCamCE/after.log)
-- **6.3 Record:** Path-limited history found the time-wait fix. The
-  unpatched build established that this checkout still lacked an
-  effective request-socket fix. After patching, inspection of the linked
-  `.BTF_ids` section found nonzero IDs for both types: `25575` for
-  `inet_request_sock` and `32934` for `tcp_request_sock` in this build.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **CORE**, by the requested `net/core` classification.
-  The affected population is narrower than the subsystem: kernel
-  builders using the affected BPF/BTF configuration.
-- **7.2 Record:** `git log -20 -- net/core` showed active work on
-  networking and BPF, including skb handling, socket storage, and
-  another configuration-specific BPF build fix. The regression
-  attribution comes from the code movement and build evidence.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The verified population is builders with
-  `CONFIG_NET=y`, `CONFIG_INET=n`, `CONFIG_BPF_SYSCALL=y`,
-  `CONFIG_DEBUG_INFO_BTF=y`, and `CONFIG_WERROR=y`. The local test used
-  x86-64, Clang 21.1.8, and pahole 1.32.
-- **8.2 Record:** Building `vmlinux` with that configuration triggered
-  the defect. It requires neither a timing window nor a runtime syscall.
-  Its prevalence among deployed configurations is unverified.
-- **8.3 Record:** **HIGH for affected builders.** The build stops before
-  it produces `vmlinux`. The evidence establishes a build failure, with
-  no reported runtime crash or data loss.
-- **8.4 Record:** **High benefit for the affected configuration, very
-  low regression risk.** The patch restores the complete build, both
-  metadata references resolve, and the compiled networking object’s
-  `.text` compares equal.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes a reproduced local
-  failure, verified regression ancestry, clean standalone application,
-  successful same-config rebuild, and identical `.text`. The limiting
-  factors are configuration-specific exposure and testing on one
-  compiler/architecture combination. The affected-user count and
-  separate stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria follow the local stable
-  rules, which explicitly accept build-error fixes. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Before/after build and linked
-  BTF ID inspection |
-  | Fixes a real user-affecting bug | PASS | Unpatched `v7.3.6` failed
-  to produce `vmlinux` |
-  | Important issue | PASS | Complete build failure for a valid
-  configuration |
-  | Small and contained | PASS | Four added lines in one helper |
-  | No new feature or API | PASS | Two type-emission annotations for
-  existing IDs |
-  | Applies to the local tree | PASS | Exact diff applied and built
-  without adjustment |
-
-- **9.3 Record:** The stable **build-fix exception** applies.
-- **9.4 Record:** The standalone candidate fixes the demonstrated
-  `v7.3.6` failure with no prerequisite backport.
+- [Phase 1] `git show 5cb31978dddd1`: the tags are as listed above.
+- [Phase 2] `ieee80211_free_txskb()` (status.c:1388) calls
+  `report_used_skb()`, whose `status_data_idr` branch handles the ack
+  skb, and then frees.
+- [Phase 3] `git blame`: the lines come from eef25a6679adb3 (2022), and
+  the same pattern exists in the older inline ieee80211_i.h version.
+- [Phase 3] Mesh companion 930336208fe2c: the mesh plink frames it
+  touches set NO_ACK and attach no ack skb, so it is independent of this
+  fix.
+- [Phase 4] `b4 dig -a`/`-w`/`-m`: single v1, one message in the thread,
+  sent to linux-wireless and syzbot.
+- [Phase 4] syzbot page: "WARNING in ieee80211_free_ack_frame (2)", has
+  a C reproducer, and lists 5cb31978dddd as the fix commit.
+- [Phase 5] grep: `ieee80211_mgmt_tx()` is the only path that attaches
+  an ack skb and then calls `ieee80211_tx_skb_tid()`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. `git
+  describe --contains`: v7.4-rc1.
+- UNVERIFIED: the exact sequence by which syzbot's reproducer reaches
+  the WARN with an ack skb attached.
+- UNVERIFIED: whether syzbot has seen the crash stop since the fix
+  landed.
 
 **YES**
 
- net/core/filter.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/mac80211/tx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 759f9793f6a0e..d0fe86e1bf9c2 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -12384,6 +12384,10 @@ const struct bpf_func_proto bpf_skc_to_tcp_timewait_sock_proto = {
- 
- BPF_CALL_1(bpf_skc_to_tcp_request_sock, struct sock *, sk)
- {
-+	/* Ensure BTF for the structs exists even with CONFIG_INET=n. */
-+	BTF_TYPE_EMIT(struct inet_request_sock);
-+	BTF_TYPE_EMIT(struct tcp_request_sock);
-+
- #ifdef CONFIG_INET
- 	if (sk && sk->sk_prot == &tcp_prot && sk->sk_state == TCP_NEW_SYN_RECV)
- 		return (unsigned long)sk;
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 5854979be1958..25a4050450058 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -6666,7 +6666,7 @@ void ieee80211_tx_skb_tid(struct ieee80211_sub_if_data *sdata,
+ 			rcu_dereference(sdata->vif.bss_conf.chanctx_conf);
+ 		if (WARN_ON(!chanctx_conf)) {
+ 			rcu_read_unlock();
+-			kfree_skb(skb);
++			ieee80211_free_txskb(&sdata->local->hw, skb);
+ 			return;
+ 		}
+ 		band = chanctx_conf->def.chan->band;
 -- 
 2.53.0
 
