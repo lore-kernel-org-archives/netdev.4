@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867224;
-	b=t8lyWBwLZU1i01QxFqoI4g0zH/J3c0hzG7yRrwNMcSwFMy4gW3GE5z10L3wBI4DiRsJn
-	 X3D2/TSe+NcQImucUAyQpF1pKJsVmiGIthKPwE+wWYyv3phnC9ecL4jRhw+HB+ltCLaA5
-	 /CL4yTwRksA581DkvmSrQKWdkE16/QCTsvvVpC9lYhMoahhPlhKnEUgK76Fv6RRh4YJfj
-	 BqOrL9lOv6bw224qaq0TI7b6PoTxhuryQQe8dP5nTUlrgw3UTofeumy3wFCkGO6g/EsTy
-	 wQuHajxC/B7BaVLZ3HJ3fiWOGhPpivN+dfRICwNRVEGy3jmoBCuG1NVNdrUBXZXkovQ==
+	t=1797867554;
+	b=RA9yG+8MsKiEpDwF13pjlz30TZUzlPVtL4Ap7Ocaw+uy06NFAzH79MJt89OuM050Ct4I
+	 XZmO2qBDkSxdfBils1qZv00UnfpJLCfMFn7eiIrwzgW7fHl4Mu7Fjeth3gIO+CN5LaVJS
+	 lePBCzS8mmvwMDEqzd22ykO2KiSRbMjiyaNcYXOQhvb9CrsOGPZcCeYtrQKGkZV1VS5Wt
+	 dFrIHKoFtxHQwF6BGXjPFfOTVIXazn7h7ZjfP4dBZu7Z3Zuvf3KpyLjwZaQxsIr6OdUUC
+	 /akAjstt6Wvi6Dt/zz3MndCP25b9WXf270b7pR/kFLse4jSaaed3N30aEqyLFxcDh+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867224;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate-ID:
-	 X-purgate:X-purgate-type;
-	bh=//cNpwORoVSBGPo34xciE6gefIwtGtHYHqu3kdPPIRo=;
-	b=Gc29s0+1Z9BOKu+JQb26lHALfl80Jd6PrcQGNcAqUlaFrlY7SIiwrWg0sSyMVaqfY19q
-	 PEijH2RvgMFQ5bPT3P8ASYO7/mGe0NuLiCwpG3mV8/vYOlM0EyBLzEN8iOGBY0cGvcFdZ
-	 quEUtCGmJHxCSPLO48dPtbYsp/QI02N4xVVmC5Q4E3j6RX8CU6AE1zG/7dkh6TnxpFA3J
-	 jNRfyIWN8w5/96D3WKpAVXv7OJgVPqVhRXnWla2oWPL8WUaO+x8Lsl0PO4/v1RaHuz/Fi
-	 lNI/jU32wCjyzHmyCnBH8xdOKk+PsUyTazB4SBrR1b3Ter/SHzTDHhntv6EN2y+ec4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867554;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=s4QV30bfCnnOQXLm+R3VCZy/iClRPt9YxIJNGpNfDL0=;
+	b=Tk8wWCW3c1eehl+FOSAGRz+P3hLp1pQCQqq60iXRJgwKUr6ei27DFlCDdhzHdQUzFxyd
+	 BeYG8v5RhxlBIAbIgDJ3D6qBPylbsTuZ6q0zM7sLZ2Tw/h4j8MrLUcNra83Yz6NyAzIzx
+	 oF1FXtMeiCQ/dW/JgkIz3+jeuZNX3GmsIcA9QW4M6XdyRG4cXe9EPFXpiUNsZjSkdnhQq
+	 DoCLwURMGBgG0yR5+Rs9ESexIv+JOQq9CXhIyNpOpeFM7aIJBwE8r5c5okhGlHkaXJTiE
+	 ORq+862KVP/XP+/+wBpdbccChOhjtCcgIk/3EFZOymu6UL1Oe3bqnUHolU3QfMuoXuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b="SLIOHy/j";
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ssq+bqua;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BAF606A687;
-	Mon, 21 Dec 2026 15:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BAF606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80734606A334
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80734606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=SLIOHy/j
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.100.2)
-	(envelope-from <prvs=7829a42c10=ms@dev.tdt.de>)
-	id 1xffOK-0000000EHUq-2nyV;
-	Mon, 21 Dec 2026 16:33:36 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
-	(Exim 4.100.2)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xffOK-0000000DrkU-0Oxu;
-	Mon, 21 Dec 2026 16:33:36 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1797867213;
-	bh=//cNpwORoVSBGPo34xciE6gefIwtGtHYHqu3kdPPIRo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=SLIOHy/jxgKZW5WGQcZ8hTbUZ93ABpCy8FKaUF9ubSqUfSVet6T8JuLkoYvOVILE5
-	 IpLsa3RE98Ex97p99pCv7Af1g6VJWq0fPHfohe8DHwTA74FpKo/4DmdiBhSJOKKFaL
-	 s/Q2UnyuBMl2WOSEX0Q3x4dUd2kX3BmTaZ7XI1CHCQh213czGYiSgSanFoDwtaTrjW
-	 mA1qYgEw0fX79k8P6SFdY6WwslgF9tRJLr6ikveajB96Vllheuu3CkAeQvW1TQdcoR
-	 IWx8V/G3N4Dyyx5w/ppD7ICHQ6MAyV0XVg9sYj0/QtAAVJ4UHj2gVj5O9d7PiXKgkA
-	 P1/jcykgeAFmw==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 1C099240041;
-	Mon, 21 Dec 2026 16:33:33 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 0D90B240040;
-	Mon, 21 Dec 2026 16:33:33 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 3E61D2BDE8;
-	Mon, 21 Dec 2026 16:33:32 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ssq+bqua
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso2175540f8f.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:39:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797867552; x=1798472352; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s4QV30bfCnnOQXLm+R3VCZy/iClRPt9YxIJNGpNfDL0=;
+        b=ssq+bquaG8LZH90irBKKe2K9H6fhvzuS0lGl/denElNInF8IYQte+ugXA8zF9rK/T9
+         FgUynVBzVh0p1OGZJy8CEvmZUEYfViejPZc/FdizXEjG2+v1pJ4WaKBk/DO+4FEZzqil
+         brgqGNxEuGflDmg1PisnTSguMO9aUNxk+Ez9Tr7MDGTprJyReHZXzwfyEjvZDr9f6UmF
+         FvXrip3U5hDcZhXNpOV6Hb/+gy+jgANo2eU9tKp/JpaLCLVjSMNfFaCataw+VBkeOSiT
+         Z0X81PhmByMxClUDAVJuVdXxJXAnlhsPGW3rZOMwmh3u4bahDI2m7Zg2pkcagWb1fPcM
+         R8Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797867552; x=1798472352;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s4QV30bfCnnOQXLm+R3VCZy/iClRPt9YxIJNGpNfDL0=;
+        b=I4SuAa6WgQZxsRDYDyXyAmPH1qiKqdT4fdDH4bauFLEwY8TjTGS2VkEbCadf1tro0H
+         CPh7X5AivfWiBXwBb9Vh/mLVRtJ3utupioGfPbufD0AeNQ6Ha2fQ8TZ1926aTV8cAo+v
+         e4lWp5mlxwCNPeMeZYiiISu0rOQaRQy6DzZ0lGnH0Tf5JkSbfNG1MwaScN9hEEb3n7vn
+         Nz5cEconZU658DoX8qWrfbhSlXsWogNkzhmSFXjDm5PhmVsr1K8WCrNpRO7wuaV1u01t
+         3AQMI5QRy6hb4RF77w/lpE2+/fY3pxQOPHHEZ70wcnYhGa4aqHSi6Yz1CIDvljOaSRj1
+         NUHA==
+X-Gm-Message-State: AB4q+uGl9hxBv6e0XMWpjYVMiev9hcw0BVdhAdteVCkxHWEotej6Of+T
+	dvWJD2t3GmFI7enbKj+NOUFGG6QJLn9Am61KlnHEDbsSno54BGcF70JpcR40J2eJ
+X-Gm-Gg: AZFdTZeIqHZ5Q3eunRNfX/vOl02ABFRFWAOIWFLwWW4EvqpGXZNI5yaFxHJlkiaob8L
+	9jkgxIunval/W9rQImXqvVUC2XBg4ypGQ4KV9ZHpdqPL9jUtkRy2sQl2llr13V1+eiRtkSVBJcS
+	NWklKNfir6WYdTg7MV+HiZ8HSxU/RkYBPEPF8MhK8ukLggk0VVXAhj2kZlI0F8gr5ySEFHK2zNN
+	D9Ypw4Uv3rrgXPVBzADxBM/mpV1+7TVJ+L8oWrOQMQ1ZajSHe+hoH/4MGnv+LUXroLI2QCTDYP2
+	PLdU1kmZRVYtRX1PqETsK+ZmP/HmWzW3tE88FsQVfctwmFcrxUt2R7ZeN8ejSVcJH8WgcZJkg1q
+	m01IwIl6HSB4VXSYmAo9ozYDWZ7X3mCjwDT5BjH28GOTBGFQw0c/BOYhwV03JMtWyr309hY7Eup
+	t/DT8SbF3WIkw6wcIeAXYFcGhy7wDxygMFIHH8ugYP8DvoB7jg+0Lrg01B/eBOxTunxrbJulB3n
+	9I9o7agibiefLsAqbE9KS+OWHTGrY4NYF3ryTPuHpi02nNXALo7bdLMXxmJcSplTsvZn7T+Oy6Y
+	8D0lsUozRmRTErxDpzgzH0L9B2JbFeCDUwdxM39AHr7iGjF7aX/fKz8V1jrt00bA03axwafZBlS
+	ge9VbhO9KEQ==
+X-Received: by 2002:a05:6000:611:b0:4ef:8e1d:4cec with SMTP id ffacd0b85a97d-4ef8e1d509fmr9048186f8f.54.1797867551720;
+        Mon, 21 Dec 2026 07:39:11 -0800 (PST)
+Received: from debian13.8 ([78.241.145.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm11156629f8f.1.2026.12.21.07.39.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:39:11 -0800 (PST)
+From: Olivier De Smet <olivier.2.smet@gmail.com>
+To: netdev@vger.kernel.org
+Cc: linux-m68k@lists.linux-m68k.org,
+	Olivier De Smet <olivier.2.smet@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net] net: 7990: do not wake the TX queue while the ring is full
+Date: Mon, 21 Dec 2026 16:35:46 +0100
+Message-ID: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,77 +98,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Date: Mon, 21 Dec 2026 16:33:32 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: Hyeonwoo So <sid753855@gmail.com>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/1] lapb: orphan skbs in lapb_data_request to
- prevent UAF
-Organization: TDT AG
-In-Reply-To: <20261221145751.504-2-sid753855@gmail.com>
-References: <20261221143411.1737-1-sid753855@gmail.com>
- <20261221145751.504-1-sid753855@gmail.com>
- <20261221145751.504-2-sid753855@gmail.com>
-Message-ID: <d9cf7ff6e00e9cfe674c9da0516d1715@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate-ID: 151534::1797867216-70CF301D-1D24213D/0/0
-X-purgate: clean
-X-purgate-type: clean
+Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 15:57:51 +0100 (CET), Hyeonwoo So wrote:
-> When X.25 sends data through LAPB, lapb_kick() places the original
-> skb (with sock_wfree destructor) in the ack_queue while transmitting
-> a copy.  If the sending socket is closed before the LAPB acknowledgment
-> arrives, lapb_frames_acked() frees the queued skb, triggering
-> sock_wfree() -> sock_def_write_space() on an already-freed socket,
-> causing a slab-use-after-free in sock_inode_cache.
+lance_interrupt() wakes the transmit queue when tx_full is set and
+TX_BUFFS_AVAIL >= 0. TX_BUFFS_AVAIL is never negative, so the queue is
+woken on any interrupt, including a receive interrupt that arrives
+while the TX ring is still full. The next lance_start_xmit() then
+finds no free descriptor, drops the frame and returns with the queue
+stopped but tx_full cleared. Nothing wakes the queue again until the
+TX watchdog fires five seconds later ("NETDEV WATCHDOG: ...: transmit
+queue 0 timed out").
 
-Thanks for the report. I agree that the use-after-free is real, but I
-don't think LAPB is the place to fix it.
+Only wake the queue when a descriptor is really free, and set tx_full
+when lance_start_xmit() returns early on a full ring, so that the next
+TX interrupt wakes the queue.
 
-An skb that is charged to a socket keeps the struct sock alive through
-sk_wmem_alloc, but not the struct socket and its wait queue, which live
-in the socket inode. Protocols normally call sock_orphan() in their
-release function, which clears sk->sk_wq and sk->sk_socket, so that a
-later sock_wfree() -> sock_def_write_space() finds no wait queue.
-x25_release() does that only in X25_STATE_1, X25_STATE_3 and
-X25_STATE_4. In X25_STATE_0, X25_STATE_2 and X25_STATE_5 it jumps to the
-end and skips sock_orphan(), so sk->sk_wq still points into the socket
-inode after close() has freed it. That is the case when the peer has
-cleared the call before the socket is closed: x25_disconnect() moves it
-to X25_STATE_0 while its frames can still be in LAPB's queues.
+Seen on the MVME147 (GoMvme147 emulator), where a remote shell stalled
+for several seconds, for example while running dmesg over telnet. The
+code is shared by the other 7990 users (hplance). Not tested on real
+hardware.
 
-I can reproduce it here on net with a deterministic test: the
-callee's veth drops the caller's data frame (small MTU) while small
-frames still pass, the callee clears the call, and the caller is
-closed in X25_STATE_0. Once the MTU is back, LAPB's retransmission gets
-through, and KASAN reports a slab-use-after-free in sock_inode_cache,
-in skwq_has_sleeper() called from sock_def_write_space(). With
-sock_orphan() also in the X25_STATE_0, X25_STATE_2 and X25_STATE_5
-paths of x25_release(), the report is gone, as it is with your patch.
+Emulator at https://github.com/OulanB/GoMvme147
 
-So please fix x25_release() instead, so that it orphans the socket in
-every state. That covers every skb still charged to the socket,
-wherever it is freed. Orphaning in lapb_data_request() hides the bug
-only for LAPB's queues, and it also takes the frames of other senders
-on a lapbether device, such as packet sockets, out of their send
-buffer accounting, while LAPB's write queue has no limit of its own.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Olivier De Smet <olivier.2.smet@gmail.com>
+---
+ drivers/net/ethernet/amd/7990.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-x25_release() has skipped this cleanup in those states since the
-beginning (it skipped clearing sk->sk_socket there), so the Fixes: tag
-stays the same.
+diff --git a/drivers/net/ethernet/amd/7990.c b/drivers/net/ethernet/amd/7990.c
+index 27792a52b6cf..a4a87f0b0835 100644
+--- a/drivers/net/ethernet/amd/7990.c
++++ b/drivers/net/ethernet/amd/7990.c
+@@ -482,7 +482,7 @@ lance_interrupt(int irq, void *dev_id)
+ 		WRITERDP(lp, LE_C0_STRT);
+ 	}
+ 
+-	if (lp->tx_full && netif_queue_stopped(dev) && (TX_BUFFS_AVAIL >= 0)) {
++	if (lp->tx_full && netif_queue_stopped(dev) && TX_BUFFS_AVAIL > 0) {
+ 		lp->tx_full = 0;
+ 		netif_wake_queue(dev);
+ 	}
+@@ -547,6 +547,7 @@ netdev_tx_t lance_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	netif_stop_queue(dev);
+ 
+ 	if (!TX_BUFFS_AVAIL) {
++		lp->tx_full = 1;
+ 		dev_consume_skb_any(skb);
+ 		return NETDEV_TX_OK;
+ 	}
+-- 
+2.47.3
 
-A few notes on the netdev process, see
-Documentation/process/maintainer-netdev.rst:
-- please mark the target tree in the subject, [PATCH net] for a fix,
-- send the patch to the maintainers that scripts/get_maintainer.pl
-  lists, not only to me,
-- wait at least 24 hours before posting a new version, and
-- describe the reproduction in the commit message, for the tree you
-  tested (v2 still says v7.4.0-rc6+).
-
-pw-bot: cr
