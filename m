@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873451;
-	b=my6VABtzrQpbXxpFGx89An6+Nn144UaEjMf7zj0hJN7DTo6bxzIbMy98J84TzZc6qpMJ
-	 ZjoeLGt66vsj+2w0UZ8NsE0WTFe0qqtO714m97dn9WlBVHvxNsxlbqLHR+AcA4ojCxkvT
-	 lvgWwdkVqMTGLm0a4TTqgvuDKoxd8IOg6DAIlVa95pigJTxma+mB/6b7MjXbLNP9y9zDv
-	 srGckibFOF8ZLtKv4+nKfWhlm5n6Bu4zDaH7GrzMlw4knI0Ek0xICtfus6m9gr0wXl8C7
-	 PxjodL/Bk5LrUVJ9HjgfFz3WaEw02AZDFAlfttmSZQDTr7Nn4VX5uqpBcSepIQtBYCA==
+	t=1797873459;
+	b=nW7tDQH1L6iJ+gzA5XDrp8p/JYG5LZ09RChp2WOW1a7ndkugIyjKIevlYiklcvxEjGEs
+	 S8yeMYE+X59jNXjcP4bUQ9OCRe1Cxqqh779XGYGdFDYY0fVrUCyTy7eyOF0R4waG4/eXz
+	 AxyHY7d/LbULAs1faf0jgqo0bvdwuM7MA4XdUmQfciqkYOMtxUeFBpCMjUe+bWq37ZWHy
+	 pWRvfaQvoohl/6FqwEshcbwL9lezUzxxpEmZJsiAkxi9r/iAGxFsOwzxXQvCLuu6t74hW
+	 XsV3BEOr+m3P65YLcBBRpwm5oEI7cfgLZ90N+kOKFX2OoGnGBfcjJbMBder+S3N87DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NnNhTBiGxGLMouFjQmyn7/uSta6JMjq+xA1x2uMWFsY=;
-	b=qwKIuB001VOpZjDo8dbAlyhnsYN4oMcsjiuxKThlIsppM+gceVltM2Z8pKVoTFr3xUG2
-	 2SJ/oPTkf1jmEpli5GhhYRtq+IwhNhA0rf2V21bPotj1kURMA0MAS7l4ainvOByluYBn/
-	 /4OD/SJtSqMnBAOmUArHIaEY2/mYYiOyz37CqoceT3Z7/sNH2kOm4ZzUtHAm0HNVuHFcQ
-	 xhjXgfssY95wwQz32xhtcSw9muUoi81WFagSBmalinqRanbuD9o8MBgnvXoq1f9ZHTQYm
-	 SehZbvRWUUYOWtSxKqnDB3Tjte7eitKU0xBz3aSmKp31XWKzhW4eDwitfoj76cwwOqw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
+	b=ITXEaoi+8n9CplQfePGq3ftA02PdBbbYQFgsxhyuIZA2Zdc8E6Xd18OccUNEkBMypLEI
+	 H3AAITLWIXWTtPmp7UZNb4cqPKQPwvMJsTqRxbp9d6vt5cBxdLSHGN1/fuBcbQ852vejl
+	 +J56fb/dxqP54rzKnufd3QqkqDK8I8bbRFphuYuc2Fl9KduEPD/Pt4uJwU7d+8kbYc5p7
+	 0lUXkE416F7kmMLHLOJCkR8JftSILDE2SHBLN+VIg1V+2cAnu+u5FiAk/ZubePwgtCQsC
+	 L/SHuhnFyrBgjCISR2g6XewLeRd28+B2GWqVdUBTzdGcVOyeaWJ031P2kXI3Iq9Ux8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZq5n5XD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0158606B85B;
-	Mon, 21 Dec 2026 17:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18E6606B98B;
+	Mon, 21 Dec 2026 17:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZq5n5XD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F221F00AEA;
-	Mon, 21 Dec 2026 17:17:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247B91F000DB;
+	Mon, 21 Dec 2026 17:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873450;
-	bh=NnNhTBiGxGLMouFjQmyn7/uSta6JMjq+xA1x2uMWFsY=;
+	s=k20260515; t=1797873459;
+	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UZq5n5XDN3jFyvL5ObZjaFEsAe9wClVbKD74j31QZuNgmh844NAzUZBhDNmpxucZz
-	 GO4vwFOtpXC4Bwhf1E6Xl5jPJ7OjoaPRGEIrS0S3B8ijRt39nk7pbZo1Yd+Hh5Ly9+
-	 4AcdaHkVKMDOpUUqBsAD0o2NjjO8WL5rZ22GVFgGb1tkykUJQXd320z50HpRuQo8Sg
-	 dFBekG/v+aY/iouAOkrcCg1FEqRkYCEknbW/BRWawAMQPJ3n1qUlS38t0XTMk7fW3y
-	 pUeL41ClJUpF9NGrupWZ9bKGt2RHng5nWvZU0EuhFO+xtBThDWdLYy6mqkBHRctgnp
-	 UH5azN8nuPG8A==
+	b=AQRTWsS3rDTBoVGPcb8ibyrWudh5WSKj7t/4jksdunQCkSf/KbQp81RJWmbNfExo0
+	 T9D5NGUp1u7YIpSw2sDS/OtBxshSuXOuk58xeducDIr85klr0D7n9fqXxn6zE7kwbx
+	 F1hlVGgeS0dgKRMP1HeiehvTzcPJHI1I0ZhAN7gUAEhPNYVGWNPI5lZNxtggFfil/W
+	 liS0DDQZPylWfuUFSaUMRu6LUhVen7CObFo/aomuZpKub1Y1nKnY39+VMFK2UAAEuK
+	 0E6StUZGrWblgwlxnVKX4iSd0+fPf7+OD/rSmx1U6sk1fyOO3CBquj7VPUzyM5k4Kw
+	 Qg2uctWzSW6jg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Antonio Quartulli <antonio@openvpn.net>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
-	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ovpn: Fix the return value in ovpn_bind_from_sockaddr() kernel-doc
-Date: Mon, 21 Dec 2026 11:50:50 -0500
-Message-ID: <20261221171316.1184659-135-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: natsemi: xtsonic: make probe function static
+Date: Mon, 21 Dec 2026 11:50:55 -0500
+Message-ID: <20261221171316.1184659-140-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,288 +67,250 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit c73695b5c2973839ffa5a8f0ad994b6131700fbd ]
+[ Upstream commit 26a8396802ea06c27c014f6d40eaa5ac4ef99a7a ]
 
-ovpn_bind_from_sockaddr() returns an ERR_PTR() on failure, never NULL,
-but its kernel-doc says "NULL otherwise". Say ERR_PTR().
+Avoid a build warning by making the probe function static:
 
-The wrong text came in with commit 80747caef33d ("ovpn: introduce the
-ovpn_peer object").
+drivers/net/ethernet/natsemi/xtsonic.c:200:5: warning: no previous prototype for 'xtsonic_probe' [-Wmissing-prototypes]
+  200 | int xtsonic_probe(struct platform_device *pdev)
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c73695b5c297` to the checked-out v7.3.6 tree.** Its kernel-
-doc tells developers to expect `NULL` from `ovpn_bind_from_sockaddr()`.
-The function actually returns a newly allocated binding on success and
-an error pointer on every failure. The sole caller already handles that
-contract correctly. The patch corrects one line of documentation,
-applies cleanly, and passes a kernel-doc rendering check. It qualifies
-under the requested documentation-fix exception. [Local
-implementation](/home/sasha/linux-cve/drivers/net/ovpn/bind.c:21) ·
-[Caller](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:154)
+No xtensa cross-compiler is installed, so I couldn't reproduce the
+warning by building. Here is the analysis from the source and history
+checks.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ovpn`. Action `Fix`. The subject identifies
-the return-value documentation for `ovpn_bind_from_sockaddr()` as the
-target. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>` · `Signed-off-by: Antonio Quartulli
-<antonio@openvpn.net>`. These are the complete trailers. |
-| 1.3 Body | The author identifies the incorrect `NULL` promise and
-attributes it to `80747caef33d` (“ovpn: introduce the ovpn_peer
-object”). The message gives no affected version, crash, reproducer, or
-runtime symptom. |
-| 1.4 Hidden fix | The documentation defect is explicit. The diff
-contains no executable change, and the existing caller already checks
-for error pointers. |
+**Step 1.1.** Record: [net: natsemi: xtsonic] [make … static] Make
+`xtsonic_probe()` static to silence a `-Wmissing-prototypes` warning.
 
-### Phase 2 — Diff
+**Step 1.2.** Record: tags are SoB Randy Dunlap (author), Reviewed-by
+Björn Töpel, Link to
+patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org, and SoB
+Paolo Abeni (netdev maintainer who applied it). There is no Fixes:,
+Reported-by:, Tested-by: or Cc: stable.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/ovpn/bind.c`, with one line
-added and one removed. Only the `Return:` field above
-`ovpn_bind_from_sockaddr()` changes. |
-| 2.2 Before and after | The old text describes finding a matching bind
-and returning `NULL` on a miss. The replacement describes allocating a
-new bind and returning `ERR_PTR()` on failure. It corrects both halves
-of the contract. |
-| 2.3 Mechanism | The function returns `ERR_PTR(-EAFNOSUPPORT)` for an
-unsupported address family and `ERR_PTR(-ENOMEM)` if allocation fails.
-Otherwise it copies the remote address into the allocation and returns
-it. |
-| 2.4 Quality | The replacement agrees with every return path. Both
-versions rendered successfully with warnings treated as errors. One
-wording issue remains outside the changed line: the opening summary
-still says “retrieve binding matching sockaddr.” |
+**Step 1.3.** Record: the body quotes one compiler warning, `no previous
+prototype for 'xtsonic_probe' [-Wmissing-prototypes]` at xtsonic.c:200.
+It describes no runtime symptom and names no kernel version.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: this is not a hidden runtime fix. It is a build-
+warning fix, which is a listed exception category.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the incorrect line to
-`80747caef33d`. Ancestry checks place its first mainline release at
-v6.16 and confirm it is in local `HEAD`. |
-| 3.2 Origin | The body names the introducing commit directly. Its
-original diff created the comment and both `ERR_PTR()` exits together.
-The documentation was inaccurate from introduction. |
-| 3.3 File history | Local history shows `8534731dbf2d5` for packet
-processing and `69050f8d6d075` for the allocation-helper conversion
-after introduction. Neither corrected the return text. |
-| 3.4 Author | The path-limited author search found only this candidate
-in Karl Mehltretter’s OVPN history through the candidate commit. The
-listed OVPN maintainer is Antonio Quartulli, who signed off.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:20522) |
-| 3.5 Dependencies | The patch introduces no symbol and needs no
-companion change. The local `bind.c` is byte-for-byte identical to the
-candidate’s parent version. |
+## Phase 2: Diff
 
-### Phase 4 — Mailing list
+**Step 2.1.** Record: one file, +1/−1. Only the signature of
+`xtsonic_probe()` changes. It is a single-line, single-file change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1. The retrieved thread contained the submission
-and Quartulli’s acceptance reply, with no objection, requested change,
-or stable nomination. [Original thread](https://lore.kernel.org/netdev/2
-0260911231352.12706-1-kmehltretter@gmail.com/) |
-| 4.2 Review | Original recipients included Quartulli, listed OVPN
-reviewer Sabrina Dubroca, networking maintainers, `netdev`, and `linux-
-kernel`. The thread establishes Quartulli’s acceptance. It contains no
-independent review or test attestation. [Maintainer reply](https://lore.
-kernel.org/netdev/178937657696.1981013.15922073260198899920.b4-ty@b4/) |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The retrieved discussion describes the documentation mismatch without
-reporting a runtime incident or affected-user count. |
-| 4.4 Series | The submission was a standalone `[PATCH net-next]`,
-identified as `[1/1]` in the reply. |
-| 4.5 Stable discussion | Two direct stable-archive searches, by subject
-and by function plus `kernel-doc`, returned “No results found.” This
-establishes the result of those searches only. |
+**Step 2.2.** Record: before, `xtsonic_probe()` had external linkage and
+no prototype in any header. After, it has internal linkage. The
+generated code is unchanged; only the symbol visibility differs.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: build-warning fix. The function is only referenced
+as `.probe = xtsonic_probe` at xtsonic.c:266 in the same file, so
+`static` is correct.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `ovpn_bind_from_sockaddr()` is the only function
-documented by the hunk. Its implementation and declaration are
-untouched. |
-| 5.2 Caller | A checkout-wide C-source search found one direct call, in
-`ovpn_peer_reset_sockaddr()`. It immediately tests `IS_ERR(bind)` and
-returns `PTR_ERR(bind)` before using the binding.
-[Caller](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:154) |
-| 5.3 Callees | `kzalloc_obj(*bind, GFP_ATOMIC)` allocates the object.
-`memcpy()` fills its remote address. There is no lookup that could
-produce a “no match” result. [Implementation](/home/sasha/linux-
-cve/drivers/net/ovpn/bind.c:23) |
-| 5.4 Reachability | Generic Netlink peer creation and modification
-reach the helper through `ovpn_nl_peer_modify()` and
-`ovpn_peer_reset_sockaddr()`. Endpoint updates and IPv4/IPv6 UDP output
-also reach the reset helper. All use the same direct caller and its
-error-pointer check. [Netlink path](/home/sasha/linux-
-cve/drivers/net/ovpn/netlink.c:337) · [Endpoint
-update](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:297) · [IPv4
-output](/home/sasha/linux-cve/drivers/net/ovpn/udp.c:286) · [IPv6
-output](/home/sasha/linux-cve/drivers/net/ovpn/udp.c:376) |
-| 5.5 Similar patterns | The driver’s `ovpn_peer_new()` also returns an
-error pointer on allocation failure. A genuine lookup,
-`ovpn_peer_get_by_id()`, can return `NULL` on a miss. The original bind
-comment described the lookup convention. [Peer
-allocation](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:93) · [Peer
-lookup](/home/sasha/linux-cve/drivers/net/ovpn/peer.c:720) |
+**Step 2.4.** Record: obviously correct. A tree-wide `grep` finds no
+other reference, so nothing can fail to link. Runtime regression risk is
+effectively zero.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`;
-the Makefile independently reports 7.3.6. The inaccurate text is present
-at line 21. [Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-comment](/home/sasha/linux-cve/drivers/net/ovpn/bind.c:21) |
-| 6.2 Application | `git apply --check --verbose` accepted the exact
-candidate diff against the checkout. No backport adjustment is needed. |
-| 6.3 Equivalent fix | The local file retains the old text and matches
-the upstream preimage, blob `e42b60cd04a9`. A path-limited history
-search found no intervening return-documentation fix. |
+**Step 3.1.** Record: `git blame` shows the non-static signature at line
+200 came from 6980cbe4a6dbb3 (Bill Pemberton, 2012, `__devinit` removal,
+v3.8 era). Before that the function dates to 74f2a5f0ef643b (2008). So
+it has been non-static for about 14 years.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: there is no Fixes: tag. The warning only shows up
+in default builds since 0fcb70851fbfe ("Makefile.extrawarn: turn on
+missing-prototypes globally", v6.8 merge window), which is in this tree.
+`scripts/Makefile.warn:22` has `KBUILD_CFLAGS += -Wmissing-prototypes`.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is the OpenVPN
-data-channel offload driver, built under `CONFIG_OVPN`. The change
-concerns its internal developer documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/net/Kconfig:103) |
-| 7.2 Activity | The last 20 local OVPN commits include peer-address
-validation, UDP route-cache changes, and endpoint handling. The narrower
-history of `bind.c` has only three commits, and blame shows the disputed
-line survived all three. |
+**Step 3.3.** Record: recent changes to the file are platform remove-
+callback conversions and older sonic fixes. Nothing related is pending.
+The patch is standalone.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Randy Dunlap regularly fixes build and Kconfig
+problems across drivers/net/ethernet; b0f38e15979fa ("natsemi: xtensa:
+fix section mismatch warnings") is also his. He is not the driver
+maintainer, but the patch went in through the netdev maintainers.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | The direct beneficiaries are developers and
-maintainers consulting the stable tree’s source or rendered kernel-doc.
-|
-| 8.2 Trigger | Reading the return documentation exposes the error.
-Userspace can reach the helper through peer configuration, but executing
-it does not trigger a failure attributable to the comment. |
-| 8.3 Severity | **LOW.** The verified impact is misleading guidance
-about allocation and error handling. The sole in-tree caller handles
-both error exits correctly. |
-| 8.4 Trade-off | **Modest benefit, negligible regression risk.**
-Stable-tree readers get the correct error-checking contract from a one-
-line edit. The patch changes no compiled statement, and the corrected
-documentation renders successfully. |
+**Step 3.5.** Record: there are no dependencies. Upstream it is
+26a8396802ea0 (in next-20261014). `git merge-base --is-ancestor` shows
+it is NOT in this tree.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified mismatch, accurate replacement,
-maintainer acceptance, clean application, successful rendering.
-**Against:** low urgency and no demonstrated runtime consequence.
-**Unverified:** independent testing and downstream incidents. Neither is
-assumed in the decision. |
-| 9.2 Stable criteria | See the six checks below. The local rules
-require a real benefit and exclude trivial edits without user benefit.
-Correcting the documented failure sentinel gives readers a concrete
-benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.3 Exception | **Documentation correction.** The proposed wording
-changes how a reader should interpret a returned pointer. This qualifies
-under the review’s explicit documentation exception. |
-| 9.4 Decision basis | Backport the one-line correction to v7.3.6 on its
-documentation merits. |
+**Step 4.1.** Record: `b4 dig -a` finds a single revision, v1 "[PATCH
+net-next] …", dated 2026-10-08. It was sent to net-next, not net, so the
+author did not treat it as urgent.
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — checked every return path
-and rendered the changed documentation with `-Werror`. |
-| 2. Fixes a real bug affecting users | **PASS** — readers of the local
-kernel-doc are given the wrong failure sentinel. |
-| 3. Fixes an important runtime issue | **FAIL** — low severity, with no
-demonstrated crash, corruption, hang, or security impact. |
-| 4. Small and contained | **PASS** — one comment line replaced in one
-file. |
-| 5. No new features or APIs | **PASS** — declarations and executable
-code are unchanged. |
-| 6. Applies to this tree | **PASS** — exact preimage match and
-successful `git apply --check`. |
+**Step 4.2.** Record: the thread has three messages: the patch, Björn
+Töpel's Reviewed-by (no other comments), and the patchwork-bot "applied"
+notice. There were no NAKs and no stable request.
 
-### Verification
+**Step 4.3.** Record: there is no bug report; the warning comes from the
+author's own build.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located `c73695b5c297` by a path-limited subject search. Read the
-full Git message and checked the subject, body, and three trailers
-against the supplied candidate. |
-| 2 | Inspected `git show --numstat -p`, the complete local helper, and
-every return. Rendered the original and corrected blobs with
-`scripts/kernel-doc -Werror -rst -function ovpn_bind_from_sockaddr`.
-Both exited 0 and emitted their respective return text. |
-| 3 | Ran line-limited blame, inspected `80747caef33d`, and checked
-ancestry against v6.15, v6.16-rc1, v6.16, and `HEAD`. Read path-limited
-file, author, and function history and the OVPN `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c` with the default, `-a`, `-w`, and `-m` forms. Read
-both messages in the matched mailbox. Browser and direct HTTP GET
-attempts could not retrieve the thread; `b4` succeeded. The stable-index
-GET and initial library attempts also failed; direct public-inbox POST
-searches returned explicit empty results for both queries. A separate
-web search returned no matches. |
-| 5 | Searched checkout-wide C sources for the helper and inspected the
-caller, its Netlink and packet paths, and sibling allocation and lookup
-functions. The only direct call tests `IS_ERR()`. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version fields, file
-status, preimage blob IDs, path history, and `git apply --check`. They
-establish the target and clean applicability. Initial sandbox mount
-failures were recovered by retrying the read-only checks. |
-| 7 | Checked the driver Makefile, `drivers/net/Kconfig`, `MAINTAINERS`,
-and the last 20 OVPN commits. The attempted driver-local `Kconfig` path
-does not exist; its definition is in the parent file. |
-| 8 | Compared the old and corrected rendered documentation with the
-implementation and caller. This verifies the documentation impact and
-supports the low severity assessment. No runtime test was performed. |
-| 9 | Read the checkout’s stable rules and applied all six requested
-criteria and the documentation exception. The recommendation depends on
-the verified return contract and local applicability. |
+**Step 4.4.** Record: this is a standalone single patch, not part of a
+series.
+
+**Step 4.5.** Record: `lei q` for xtsonic on the stable list returned 0
+hits.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** Record: one function, `xtsonic_probe()`.
+
+**Step 5.2.** Record: its only caller is the platform driver core,
+through `.probe` in `xtsonic_driver`.
+
+**Step 5.3.** Record: the callees (`platform_get_resource`,
+`alloc_etherdev`, `sonic_probe1`, …) do not change.
+
+**Step 5.4.** Record: no runtime behaviour changes, so reachability does
+not apply. The effect is compile-time only.
+
+**Step 5.5.** Record: the sibling drivers already declare their probes
+static (`jazz_sonic_probe` at jazzsonic.c:178,
+`mac_sonic_platform_probe` at macsonic.c:493). xtsonic is the odd one
+out.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: the tree is v7.3.6. The non-static `xtsonic_probe`
+is at line 200, and `-Wmissing-prototypes` is on by default here, so the
+warning is present.
+
+**Step 6.2.** Record: `git apply --check` succeeds; the patch applies
+cleanly.
+
+**Step 6.3.** Record: no equivalent fix is in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: a network driver for the Tensilica XT2000 board
+onboard SONIC. PERIPHERAL.
+
+**Step 7.2.** Record: the driver sees very little activity, only tree-
+wide API conversions.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: only builds with `XTENSA_PLATFORM_XT2000=y` (a
+non-default choice; the default is ISS) and `XTENSA_XT2000_SONIC`
+enabled are affected. That is platform- and config-specific.
+
+**Step 8.2.** Record: the trigger is compiling the driver. The warning
+appears on every such build. It becomes a build failure when
+`CONFIG_WERROR=y`, which defaults on with `COMPILE_TEST`, for example in
+xtensa randconfig builds.
+
+**Step 8.3.** Record: the failure mode is a compiler warning, or a build
+error under WERROR. There is no runtime impact. Severity is LOW to
+MEDIUM.
+
+**Step 8.4.** Record: the benefit is small (a cleaner, `-Werror`-safe
+build for one niche configuration). The risk is essentially zero (one
+token, `static`, on a file-local function). Benefit clearly outweighs
+risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.**
+- **For:**
+  - It fixes a warning that is on by default in this tree and turns into
+    a build error under `CONFIG_WERROR`.
+  - It is a one-line, obviously correct change, reviewed and applied by
+    the netdev maintainers.
+  - It applies cleanly.
+  - It matches the style of the sibling drivers.
+- **Against:**
+  - It is a niche config on one xtensa board.
+  - The warning is not a runtime bug.
+  - The author sent it to net-next.
+- **Unresolved:** I did not reproduce the warning or the WERROR failure
+  because there is no xtensa toolchain on this host.
+
+**Step 9.2.**
+1. Obviously correct: PASS. The only reference is in the same file.
+2. Real bug: PASS (narrowly). It is a build warning in this tree's
+   default warning set and a build error under WERROR.
+3. Important: FAIL on its own (it is not a crash or corruption), but it
+   falls under the build-fix exception.
+4. Small: PASS, +1/−1.
+5. No new features: PASS.
+6. Applies: PASS (clean apply).
+
+**Step 9.3.** Record: build fix (compiler warning, and a `-Werror` build
+break) exception.
+
+**Step 9.4.** This is a zero-risk build fix for a warning that
+`-Wmissing-prototypes` triggers by default in 7.3.y. Its only cost is
+one more patch in the queue, and stable routinely takes this class of
+fix once the warning is default-on in the tree.
+
+## Verification
+- [Phase 1] Parsed the tags: Reviewed-by Björn Töpel; SoB Paolo Abeni;
+  no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] The diff changes only line 200. `grep -rn xtsonic_probe`
+  finds only the definition (line 200) and the `.probe` initializer
+  (line 266).
+- [Phase 3] `git blame`: line 200 is from 6980cbe4a6dbb3 (2012); the
+  function is from 74f2a5f0ef643b (2008).
+- [Phase 3] `git describe --contains 0fcb70851fbfe` shows missing-
+  prototypes went global for v6.8; `scripts/Makefile.warn:22` in this
+  tree enables it.
+- [Phase 3] Upstream commit 26a8396802ea0 (next-20261014~109^2~5) is not
+  an ancestor of HEAD.
+- [Phase 4] `b4 dig -a`: one revision, `[PATCH net-next]`. The thread
+  mbox has three messages, none mentioning stable.
+- [Phase 4] `lei q` on the stable list for xtsonic: 0 results.
+- [Phase 5] Sibling probes in jazzsonic.c and macsonic.c are already
+  static.
+- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` of the
+  upstream patch succeeds.
+- [Phase 7/8] Kconfig: `XTENSA_XT2000_SONIC` depends on
+  `XTENSA_PLATFORM_XT2000`, a non-default choice (the default is
+  `XTENSA_PLATFORM_ISS`). `init/Kconfig`: `WERROR` defaults to
+  `COMPILE_TEST`.
+- UNVERIFIED: I did not build to reproduce the warning or the WERROR
+  failure (no xtensa cross toolchain under ~/crosstool).
 
 **YES**
 
- drivers/net/ovpn/bind.c | 2 +-
+ drivers/net/ethernet/natsemi/xtsonic.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ovpn/bind.c b/drivers/net/ovpn/bind.c
-index e42b60cd04a98..62a5ccfd3502a 100644
---- a/drivers/net/ovpn/bind.c
-+++ b/drivers/net/ovpn/bind.c
-@@ -18,7 +18,7 @@
-  * ovpn_bind_from_sockaddr - retrieve binding matching sockaddr
-  * @ss: the sockaddr to match
-  *
-- * Return: the bind matching the passed sockaddr if found, NULL otherwise
-+ * Return: the new bind for the passed sockaddr, an ERR_PTR() on failure
+diff --git a/drivers/net/ethernet/natsemi/xtsonic.c b/drivers/net/ethernet/natsemi/xtsonic.c
+index c01a4cb5dc0f6..ca229c688a711 100644
+--- a/drivers/net/ethernet/natsemi/xtsonic.c
++++ b/drivers/net/ethernet/natsemi/xtsonic.c
+@@ -197,7 +197,7 @@ static int sonic_probe1(struct net_device *dev)
+  * Actually probing is superfluous but we're paranoid.
   */
- struct ovpn_bind *ovpn_bind_from_sockaddr(const struct sockaddr_storage *ss)
+ 
+-int xtsonic_probe(struct platform_device *pdev)
++static int xtsonic_probe(struct platform_device *pdev)
  {
+ 	struct net_device *dev;
+ 	struct sonic_local *lp;
 -- 
 2.53.0
 
