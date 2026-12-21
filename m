@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874154;
-	b=dmx0iiP7Hwoav2p9EfRMFNmOEmow7K+FLFlxpxR8Aqgh+W/5uYf20Q25vSKzU4nzWL0R
-	 gGBMsgJusaSZhL90TtbXlUXBTV9XkYokPYCBjhtT3wrDxhSodF4f5pi1/OR7eWw0Ut8Mn
-	 lx++WYFonAmt3WTmgzcNmPh3KlG4vP1nJXge/pWdY8ygxtF5Ogv/GR25FP7YUGUwEOvpL
-	 Pf9jwCLVwBn8x0KKQgVGNvHHwKT59thUnKWQCgeIci3KoDZNYrsukOCYfokNPWwUX94nS
-	 Rp/MTE2f5n1F20YlPB4IvntK0AUTrpGKNa8rG0iIjPP9kVyK8CjO5U8Gw2asQJsZAjQ==
+	t=1797874166;
+	b=O6ha5PizPA6k4Q3BEVWewN2aOgz1JfxuAeD+av+qIEAuH7UkIjvK7ba7KFoTaW2VaqXY
+	 2oKRbMBctgKgmcjpyT6ThBZgNBID+wFFcV2xscMGBj0bhYqv2t/OJWLT3ugr9LxzGdHks
+	 N+/v/wWiVKzw4XBy/6MlhUjoVVlnqCeK7auSnBftlSatDJkGP3i1JRniJ+mrnpMW7JVs1
+	 jI8ErNfuG1rvsRggCFjfaTTjoaHJypQF/dfBFkjyLAUqmxcfRtjgcemo6zAJPHnwigYUQ
+	 SKO4UKBPjVagpNwFmNjt7GwJs+4WWZRY9KAEpGDLWFhs+gvYT/jsRT9xTKR05w5CnUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874166;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9Q1gggupUDBHFzEA5FO4+3dR9MCPyJawNMZ0POWnWbg=;
-	b=uZt0+WkNacNOxSBnGh31xNup2ODU9Xi+0um665B5en8hUyWJGMzQ6ixl3ZQQ/61Yv1Fw
-	 PVyvtdEmL20ZFzQHipynRexIhvjsv/29bEjeAKeOsW1gp6GaRAqOKQzFAFBjQ39CEKxN+
-	 3SHc3p8alUIwrbpRBtxxqIxbZhoFELtsa6HSEE7GJeax4mEfDG4xWtyVdlcVspBR4gv8D
-	 SvnLaCqWSDSWXoGnwxlxetdcF31HxLXosILBL3RnfLb5lVi7qyCKaZnZCAt7co5ZsZ7Jy
-	 tHsy3oMXz1MSV/+V+ROw3X0IDsJXGV+6bs36ykiP8VbePdM2GkN54Hx8IaAbsLnNxmQ==
+	bh=jkE3FWo7FPcZ3hdnU7QtTRrC06c88+LEBPZqPxyc+BY=;
+	b=2RfEzSwlF+OIoYotPqvG1g3EPNbfFb+SyKngy46xlbzAdyDKQVibbuhVNWLKWFbEN4Kx
+	 e0eymHpgGSqaeBA3QbA0y5LKyq59OtecGWXo4IpVx1ONiqRH2BSsvbHY/wIrAmtqFXYsV
+	 xG/1zOzAge39IjRnanRIcG/dHgEdG2jd1cWJ/CXvxPnYu17q8Elm0851S9Rmbu+KWC5lY
+	 NODZJlEXg5w/YxgT1ftm+ZGd3F7oh+qF07B4Wu/BokPW/fSzwPwrQObT966c/hiZDt3Hp
+	 KMbcnnAnG3w5Pqt7KeqrxvjYXTLvKdogK2ph1gHmHO+7vZ2e0Eo0oEZlSBQ1FbXBiZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYgmeS1+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THsP20pz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024956078403;
-	Mon, 21 Dec 2026 17:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A29C60EE561;
+	Mon, 21 Dec 2026 17:29:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYgmeS1+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9348D1F000DB;
-	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THsP20pz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D68C1F000DB;
+	Mon, 21 Dec 2026 17:29:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874153;
-	bh=9Q1gggupUDBHFzEA5FO4+3dR9MCPyJawNMZ0POWnWbg=;
+	s=k20260515; t=1797874165;
+	bh=jkE3FWo7FPcZ3hdnU7QtTRrC06c88+LEBPZqPxyc+BY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dYgmeS1+JQUJXkkN16bIRtemrIrBYidg3PojKfVN1eBI6OFbFQaROvtBg+NLNaWdT
-	 fHRCWmRRgPVAO5DRehQoAfQpx/Jh/4k7fSJ54iw3U2DnHS7EJWmOEvVlcjSMNfqRCD
-	 bcnKzFx6EUh+AtZfkhGvySPXnJ55nW0R2G9O55yvrf8DH4L6IMQHXw9rgSv7apiRok
-	 ytfozREUsn1riltO0COvQ46wIL270/nrWy/uW2s0qp3p57rnMJkoM3eIRoveP0XRVd
-	 Y3HXSgXAHY6wwFSOZua8Bq4wulydPkN3cMOyCzgVLXQ5vJuaqrUXcb62JblPmYNSV9
-	 rXfC/FxymYwMA==
+	b=THsP20pzcxw2eh7IZMXuNaJdi74RRZS72jBFJ06E5ZQKIMtvUaFwl5OJyj205RHW3
+	 D4jZg1/mYlXWbDXmVc7GBbRlexS/LKe9qNTmjBKsWAoKP8fIJe4Nn/22tJcfSrv+Hq
+	 am88ZEAoGXrVSKd/92UeVVT1uxJlw9FesmxE3P3hwu6uFRq42bw0+YTWb11QpMV3eM
+	 U+M6lJqX/FrexPAn662Q8XSscNpUe1EdAOemLsr26Cm0e3+G8EAIPPD6jq0iR/WsGB
+	 6dg+eT6hsecbltIOWwqEyx9EYWNg68oy2H5ZO8p8GkWcmRchKmN+nIGJgyKija2s0c
+	 QFwQbd9TJm/zg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+Cc: Eric Dumazet <edumazet@google.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
+	quic_subashab@quicinc.com,
+	quic_stranche@quicinc.com,
 	davem@davemloft.net,
-	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: split phy_probe() error paths
-Date: Mon, 21 Dec 2026 11:57:02 -0500
-Message-ID: <20261221171316.1184659-507-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: rmnet: annotate data-races around port->data_format
+Date: Mon, 21 Dec 2026 11:57:09 -0500
+Message-ID: <20261221171316.1184659-514-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,414 +75,629 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit b6d201d9714531df2b0194ec7f4a4bcee0a89238 ]
+[ Upstream commit c863bf6a7d7dab8cd9e36b1842c7e58b63bccfdb ]
 
-phy_probe() uses one cleanup path for failures at every initialization
-stage. This runs cleanup for resources that have not been initialized.
+port->data_format is written under RTNL from rmnet_newlink() and
+rmnet_changelink(), but it is read from the data path without any
+lock, both from RX (rmnet_rx_handler() context) and TX
+(rmnet_egress_handler() context).
 
-After a successful probe and remove, phy_led_triggers_unregister() can
-leave phy_num_led_triggers non-zero after freeing the trigger array. If a
-subsequent probe fails before LED trigger registration, the common error
-path calls phy_led_triggers_unregister() with a NULL array and stale count,
-causing a NULL dereference.
+Note that rmnet_newlink() can be called for a real_dev which is
+already hooked to rmnet: the rx_handler is live and traffic can
+already be flowing when port->data_format is overwritten.
 
-Split the cleanup by initialization stage so each failure path unwinds only
-the resources that may have been initialized. Unregister LED triggers
-before releasing the SFP upstream and ports, because the LED triggers are
-initialized after those resources and must be unwound first.
+Add the missing READ_ONCE()/WRITE_ONCE() annotations.
 
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-2-xuanqiang.luo@linux.dev
+While at it, sample port->data_format only once per packet and pass
+the value down, so that all the decisions taken for a given packet
+are based on a single consistent value.
+
+Otherwise the two ends of a packet transformation could disagree.
+On TX, rmnet_map_egress_handler() sized the headroom from one read
+while rmnet_map_add_map_header() decided on MAP_NEXT_HEADER_FLAG
+from another one, so a concurrent rmnet_changelink() could produce
+a MAP header announcing a v5 csum header that was neither reserved
+nor written. On RX, rmnet_map_validate_packet_len() and
+__rmnet_map_ingress_handler() could likewise disagree on the
+expected layout, and rmnet_map_send_ack() could trim a dl csum
+trailer that the ingress path never accounted for.
+
+rmnet_map_add_map_header(), rmnet_map_command(),
+rmnet_map_deaggregate(), rmnet_map_send_ack(),
+rmnet_map_validate_packet_len() and __rmnet_map_ingress_handler()
+therefore get the value from their caller instead of re-reading it.
+
+rmnet_changelink() now computes the new value in a local variable
+and publishes it with a single store, instead of letting the data
+path observe the intermediate (old_data_format & ~flags->mask)
+value.
+
+rmnet_vnd_headroom() is left alone, all its callers hold RTNL.
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Cc: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260916132231.1780091-2-edumazet@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out 7.3.6 tree. It stops
-a NULL dereference in `phy_probe()` after a PHY is removed and then
-fails to probe again, and the patch applies to this tree unchanged.
+**Backport `c863bf6a7d7d` to the checked-out v7.3.6 tree.** Its rmnet
+transmit path can advertise a MAPv5 checksum header that it never wrote.
+The receive path can validate a frame using one layout and process it
+using another. Both errors follow from code present at local `HEAD`. The
+upstream patch applies without edits and the patched driver builds. The
+main qualification is that the diff exceeds the stable guide’s literal
+size limit when context is counted.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message forensics
 
-**Record [1.1]:** Subsystem `net: phy`. Action is a cleanup split, but
-the body describes a crash fix. Intent: stop `phy_probe()` from running
-cleanup for resources that were never initialized on that attempt.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: rmnet`. The verb is `annotate`. The
+stated intent is to correct concurrent accesses to `port->data_format`.
+|
+| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>` · `Cc:
+Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>` · `Reviewed-by:
+Subash Abhinov Kasiviswanathan
+<subash.a.kasiviswanathan@oss.qualcomm.com>` · `Link:` to the [original
+submission](https://patch.msgid.link/20260916132231.1780091-2-
+edumazet@google.com) · `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+or stable Cc appears in the commit. |
+| 1.3 Body | RTNL serializes configuration writers, while RX and TX read
+the field independently of RTNL. The author identifies three
+consequences of mixing values within a packet: an incorrect TX next-
+header flag, disagreement between RX validation and parsing, and
+erroneous trimming of a command ACK. The message gives no affected
+version, observed crash, or reproduction result. |
+| 1.4 Hidden fix | The subject understates the change. Annotating every
+read separately would still let two stages see different values. Passing
+one sampled value through both stages fixes a packet-format error. |
 
-**Record [1.2]:** Tags in the provided commit message:
-- `Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>` (author)
-- `Link: https://patch.msgid.link/20260823035600.188864-2-
-  xuanqiang.luo@linux.dev`
-- `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` (netdev maintainer
-  applied it)
+## Phase 2 — Diff analysis
 
-No `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc: stable` in the
-provided message. The lore submission of the same diff does carry
-`Fixes: c8dbdc6e380e ("net: phy: register phy led_triggers during probe
-to avoid AB-BA deadlock")`. That tag is absent from the text under
-review; its absence is not treated as a reason to reject.
+**2.1 Record:** Five files change under
+`drivers/net/ethernet/qualcomm/rmnet`, totaling **42 insertions and 32
+deletions**. Ten function bodies and four private declarations change.
 
-**Record [1.3]:** After a successful probe and `phy_remove()`,
-`phy_led_triggers_unregister()` frees the trigger array and stores NULL,
-but leaves `phy_num_led_triggers` non-zero. A later probe that fails
-before LED-trigger registration takes the shared error path and calls
-`phy_led_triggers_unregister()` again. The loop indexes a NULL array
-with the stale count and oopses. The fix unwinds only what that attempt
-initialized, and unregisters LED triggers before releasing the SFP
-upstream and ports.
+| File | Added / removed | 2.2 Record: behavior before and after |
+|---|---:|---|
+| `rmnet_config.c` | +6 / −4 | `rmnet_newlink()` publishes the format
+with `WRITE_ONCE()`. `rmnet_changelink()` computes the masked update
+locally and publishes the complete word in one store. MTU failure
+restores the old word with a separate `WRITE_ONCE()`. |
+| `rmnet_handlers.c` | +19 / −13 | `rmnet_map_ingress_handler()` samples
+once per input skb. The same value governs deaggregation, validation,
+and `__rmnet_map_ingress_handler()` for every constituent frame.
+`rmnet_map_egress_handler()` uses one sample for headroom, checksum
+type, and MAP header construction. |
+| `rmnet_map.h` | +5 / −4 | Private declarations for deaggregation, MAP
+header construction, command processing, and length validation carry the
+sampled format. |
+| `rmnet_map_command.c` | +5 / −4 | `rmnet_map_command()` passes the
+ingress sample to `rmnet_map_send_ack()`. The ACK trailer decision now
+uses the format under which the frame was accepted. |
+| `rmnet_map_data.c` | +7 / −7 | `rmnet_map_add_map_header()` sets the
+next-header bit from the TX sample. `rmnet_map_validate_packet_len()`
+checks checksum layout from the RX sample. `rmnet_map_deaggregate()`
+forwards that sample to the validator. |
 
-**Record [1.4]:** This is a real bug fix written as an error-path split.
-The NULL dereference is explicit in the message and matches the code.
+**2.3 Record:** The bug is a configuration/data-path race with a
+concrete wire-format consequence. On local TX, checksum selection
+controls whether a header is pushed. A later, independent read controls
+whether the MAP header says a v5 header follows. On RX, the validator
+and ACK helper independently decide whether the skb includes a v4
+trailer. [Local TX path](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:146) · [MAP
+header construction](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c:309) · [ACK
+trimming](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:57)
 
-## Phase 2: Diff analysis
+**2.4 Record:** The fix adds no data-path lock, allocation, or userspace
+interface. One limitation matters: the driver accepts both v4 and v5
+checksum bits together, and different stages give them different
+precedence. That behavior exists before and after the patch. It limits
+what the fix guarantees for that configuration, while leaving its
+benefit for a change between individually valid formats intact.
 
-**Record [2.1]:** One file, `drivers/net/phy/phy_device.c`. About
-+11/−9. Only `phy_probe()` changes. Surgical, single-function.
+## Phase 3 — Git history
 
-**Record [2.2]:**
-- Driver `probe()` failure and feature-read failure: `goto out` (SFP
-  release, port cleanup, LED unregister, reset) becomes `goto out_reset`
-  (reset only).
-- `phy_setup_ports()` failure and `genphy_c45_read_eee_adv()` failure:
-  `goto out_sfp_release` (SFP release, port cleanup, reset). LED
-  unregister is no longer called.
-- `of_phy_leds()` failure: `goto out_unreg_led_triggers`, which
-  unregisters LED triggers and then falls through to SFP/port cleanup
-  and reset.
-- LED unregister moves to before `sfp_bus_del_upstream()` /
-  `phy_cleanup_ports()`.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | There are distinct origins. `23790ef12082`
+introduced live `changelink` flag updates in v4.16. `b6e5d27e32ef`
+introduced the split MAPv5 TX decisions in v5.14. `d917c35a451e`
+introduced the two-step masked update in v5.14. `f0f1887a9e30`
+introduced the current shared RX validator in v7.2. All four are
+ancestors of local `HEAD`. These versions identify code origins only. |
+| 3.2 Fixes target | No `Fixes:` target to follow. I identified the
+origins through line blame, original diffs, and release-tag ancestry. |
+| 3.3 File history | `f0f1887a9e30` added frame-length validation.
+`a66734a1c5e3` restored `skb->dev` during deaggregation. Neither makes
+the format consistent across stages. The candidate is the first patch of
+a three-patch series. |
+| 3.4 Author | `MAINTAINERS` lists Eric Dumazet as a general networking
+maintainer. His path-limited history also includes `1eb2cded45b3`,
+annotating MTU writes. The candidate carries review from Subash Abhinov
+Kasiviswanathan, a listed rmnet maintainer. |
+| 3.5 Dependencies | The local tree has the validator, checksum helpers,
+and format flags used by the patch. The other series members address mux
+IDs and `rmnet_fill_info()`. Neither is required for this fix. The
+standalone application and build confirm that conclusion. |
 
-**Record [2.3]:** Memory-safety / NULL dereference, plus error-path
-cleanup that runs on objects that were not set up in this probe.
-Mechanism, verified in this tree:
+## Phase 4 — Mailing-list and external research
 
-```140:154:drivers/net/phy/phy_led_triggers.c
-void phy_led_triggers_unregister(struct phy_device *phy)
-{
-        int i;
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to v1,
+`[PATCH net-next 1/3]`, posted September 16, 2026. `b4 dig -a` found one
+revision. Subash reviewed the series without objection. An automated
+review raised the pre-existing checksum-bit precedence issue and
+suggested a `Fixes:` tag. I found no NAK or explicit human stable
+nomination in the thread. [Series review](https://lore.kernel.org/netdev
+/000101dd471a$661ad820$32508860$@oss.qualcomm.com/) · [Automated review]
+(https://lore.kernel.org/netdev/178965135273.22033.11370457643443204587@
+kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed both listed rmnet maintainers,
+Subash and Sean Tranchetti, plus `netdev@vger.kernel.org` and networking
+maintainers including Jakub Kicinski. Sean was copied. Subash supplied
+the review. |
+| 4.3 Bug report and testing | The linked message is the patch
+submission. The retrieved thread contains no field report, affected-user
+count, or hardware test for this race. Patchwork records successful
+32-bit, allmodconfig-warning, and Clang build checks, plus a successful
+1,288-test networking CI run. Its failed check was the automated review.
+Race-specific runtime coverage is unverified. [Patchwork
+checks](https://patchwork.kernel.org/api/1.2/patches/14821868/checks/) ·
+[Remaining check results](https://patchwork.kernel.org/api/1.2/patches/1
+4821868/checks/?page=2) |
+| 4.4 Series | Patch 2 addresses `mux_id`. Patch 3 uses the annotations
+to convert `rmnet_fill_info()` to RCU. The cover letter independently
+describes patch 1’s packet-format fix. [Series cover letter](https://lor
+e.kernel.org/netdev/20260916132231.1780091-1-edumazet@google.com/) |
+| 4.5 Stable discussion | A broader archive query found discussion of a
+different deaggregation fix. Exact candidate searches against the stable
+archive returned HTTP errors. A separate stable-list nomination or
+objection remains **unverified**. |
 
-        for (i = 0; i < phy->phy_num_led_triggers; i++)
-                phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
-        kfree(phy->phy_led_triggers);
-        phy->phy_led_triggers = NULL;
-        /* phy_num_led_triggers is not cleared */
-```
+## Phase 5 — Code semantics and reachability
 
-`phy_led_trigger_unregister()` calls
-`led_trigger_unregister(&plt->trigger)`, so a NULL `phy_led_triggers`
-with a non-zero count dereferences NULL. `phy_device_create()` uses
-`kzalloc_obj()`, so the first probe starts with a zero count and an
-empty `ports` list (`INIT_LIST_HEAD`). `sfp_bus_del_upstream(NULL)`
-returns immediately. Early cleanup on a first probe is a no-op. The
-crash needs a previous successful registration followed by unregister.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The ten modified definitions are `rmnet_newlink`,
+`rmnet_changelink`, `rmnet_map_ingress_handler`,
+`__rmnet_map_ingress_handler`, `rmnet_map_egress_handler`,
+`rmnet_map_add_map_header`, `rmnet_map_validate_packet_len`,
+`rmnet_map_deaggregate`, `rmnet_map_command`, and `rmnet_map_send_ack`.
+|
+| 5.2 Callers | Rtnetlink invokes the two configuration callbacks. The
+registered `rmnet_rx_handler()` calls MAP ingress in VND mode. Ingress
+calls the validator or deaggregator, then the inner handler. The
+deaggregator also calls the validator. The inner handler dispatches
+commands, which can call the ACK helper. On TX, `rmnet_vnd_start_xmit()`
+calls `rmnet_egress_handler()`, which calls MAP egress and then the MAP
+header builder. |
+| 5.3 Callees | TX uses `skb_cow_head()` and the selected checksum
+helper before adding the MAP header. RX uses the validated length to
+split an aggregate and selects the checksum parser in the inner handler.
+The ACK helper calls `skb_trim()` before transmitting the response.
+These operations give the format decisions observable consequences. |
+| 5.4 Reachability | `RTM_NEWLINK` reaches creation or change under
+`rtnl_nets_lock()`. An existing VND-mode real device can be reused with
+its RX handler registered. The packet callbacks do not acquire RTNL.
+Local rtnetlink checks `CAP_NET_ADMIN` for the configuration operation.
+Ordinary traffic can encounter the error during an authorized update.
+[Rtnetlink locking](/home/sasha/linux-cve/net/core/rtnetlink.c:4223) ·
+[Permission check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) ·
+[Live-port reuse](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:59) |
+| 5.5 Similar patterns | The driver already pairs `READ_ONCE()` and
+`WRITE_ONCE()` for the aggregation count. In the patched driver, a
+field-reference search found exactly two packet-path reads of
+`port->data_format`, one each on RX and TX. The remaining plain reads
+are in configuration, link reporting, and MTU/headroom code. |
 
-**Record [2.4]:** The new labels match initialization order: reset is
-taken before any of the failing steps; ports and SFP are set up in
-`phy_setup_ports()`; LED triggers are registered only after that;
-`of_phy_leds()` is the only failure after registration. Skipping
-SFP/port/LED cleanup before those steps does not drop resources that
-this probe acquired. `phy_setup_ports()` already calls
-`phy_cleanup_ports()` on its own failure, and a second call walks an
-empty list. No API or data-structure change. Regression risk is low.
+## Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile and `make kernelversion` agree. The
+checkout has the split TX reads, independent RX reads, and two-step
+writer. Its current `.config` disables rmnet. The tree supports enabling
+the driver. |
+| 6.2 Application | `git apply --check --verbose` passed for all five
+files. One `rmnet_config.c` hunk moved six lines. No edit was necessary.
+I applied the patch to a temporary copy of the driver from `HEAD` and
+built the linked x86-64 `rmnet.o` with `CONFIG_RMNET=m`. The checkout’s
+driver sources were unchanged. |
+| 6.3 Equivalent fix | The file history and present code show no
+equivalent snapshot fix. The earlier RX validation fix checks bounds
+using the format it reads, but the parser can still read a different
+format afterward. |
 
-**Record [3.1]:** `git blame` on the shared `out:` path attributes
-`phy_led_triggers_unregister()` there to `c8dbdc6e380e7` (2026-02-24,
-Andrew Lunn), “net: phy: register phy led_triggers during probe to avoid
-AB-BA deadlock”. `sfp_bus_del_upstream()` on that path is
-`48774e87bbaa0` (2026-06-08). `phy_cleanup_ports()` is `b1e780bb37c64`
-(2026-06-08). The NULL store without clearing the count is
-`b7f0ee992adf6` (2025-04-22, “net: phy: leds: fix memory leak”). All
-three are ancestors of HEAD.
+## Phase 7 — Subsystem context
 
-**Record [3.2]:** The provided message has no `Fixes:` tag. The lore
-copy fixes `c8dbdc6e380e7`. `git merge-base --is-ancestor c8dbdc6e380e7
-HEAD` succeeds. That commit moved trigger registration into
-`phy_probe()` and put unregister on the single error label, which is
-what makes an early failure after `phy_remove()` call unregister with a
-stale count.
+**7.1 Record:** **IMPORTANT**, driver-specific networking. Qualcomm
+rmnet implements MAP for multiplexed mobile-data links. The affected
+operations are normal transmit and receive on an rmnet virtual device.
+[Local driver documentation](/home/sasha/linux-cve/Documentation/network
+ing/device_drivers/cellular/qualcomm/rmnet.rst:10)
 
-**Record [3.3]:** Recent history on this file is active phylib work
-(ports, SFP cleanup, EEE). `git log --grep='split phy_probe' --
-drivers/net/phy/phy_device.c` is empty. This fix is not already in the
-tree. It is patch 1 of 6 (“fix cleanup after probe failure”). Patches
-2–6 fix different bugs (SFP/port unwind order, `PHY_READY` timing,
-driver `remove` on later failure, default-port error propagation, a
-double-free after partial trigger registration). They edit the labels
-this patch introduces. This patch does not need them to be correct on
-the current code: the pre-image blob `94b2e85e00a37` is exactly
-`HEAD:drivers/net/phy/phy_device.c`.
+**7.2 Record:** The path-limited 20-commit history shows active
+maintenance, including endpoint lifetime, ingress validation, and
+deaggregation fixes in 2026. Blame dates the specific TX defect to the
+original MAPv5 egress support.
 
-**Record [3.4]:** Xuanqiang Luo already has phylib fixes in this tree
-(`dp83640` probe/clock fixes). Andrew Lunn is the phylib maintainer and
-shaped the unwind-order wording. Jakub Kicinski applied the patch.
-Maxime Chevallier replied `Reviewed-by` on 2026-08-31.
+## Phase 8 — Impact and risk
 
-**Record [3.5]:** No missing helper or type. `out_reset` still calls
-`phy_device_reset()`, which already ran at the start of `phy_probe()`.
-Standalone.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using an enabled rmnet driver and an active
+MAP data path. The checked-out `.config` itself would not execute this
+code. |
+| 8.2 Trigger | A format update overlaps traffic on the same port.
+Adding a logical link can also rewrite the live port’s format. The
+configuration side requires network-administration capability. Field
+frequency is unknown. |
+| 8.3 Severity | **MEDIUM** on verified evidence. The code can produce a
+malformed wire frame, parse a frame under a different layout than the
+validator used, or shorten a control ACK incorrectly. I found no
+confirmed panic, privilege escalation, or field outage attributable to
+this race. |
+| 8.4 Trade-off | **Favorable.** The benefit is correct framing during
+live reconfiguration. Regression risk is low because the patch keeps the
+existing format logic, passes one `u32` through private helpers, and
+adds no fast-path locking. The five-file footprint and absence of a
+targeted hardware test weigh against it. |
 
-## Phase 4: Mailing list
+## Phase 9 — Synthesis
 
-**Record [4.1]:** No local SHA, so `b4 dig -c` was not usable. The
-message-id resolves on lore: https://lore.kernel.org/netdev/202608230356
-00.188864-2-xuanqiang.luo@linux.dev/ — `[PATCH net v5 1/6]`. Cover
-letter: https://lore.kernel.org/netdev/20260823035600.188864-1-
-xuanqiang.luo@linux.dev/ (`[PATCH net v5 0/6] net: phy: fix cleanup
-after probe failure`). Revisions: v3 and v4 links are in the cover. v5
-is the version whose diff matches the commit under review. v5 added the
-NULL-deref description and the `Fixes:` tag after review. Andrew Lunn
-asked for the “unwind LED triggers first” explanation in v4. Jakub asked
-for verb-style label names in v3. No NAK.
+**9.1 Record:** The strongest evidence for backporting is the
+independently verifiable mismatch between the checksum header TX writes
+and the header it advertises. RX has the same consistency requirement.
+Maintainer review, build checks, and a clean local application support
+the change. The qualifications are the context-inclusive size, the pre-
+existing dual-bit ambiguity, and unverified field incidence and race-
+specific testing.
 
-**Record [4.2]:** To/Cc includes Andrew Lunn, Maxime Chevallier, Heiner
-Kallweit, Russell King, Jakub Kicinski, David Miller, Eric Dumazet,
-Paolo Abeni, and `netdev@vger.kernel.org`. Maxime Chevallier sent
-`Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>`.
+**9.2 Record:**
 
-**Record [4.3]:** No separate bugzilla or syzbot report. The failure
-mode is from code analysis, and it matches
-`phy_led_triggers_unregister()` and `phy_remove()` in this tree.
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** for the identified race.
+The packet path uses one sample throughout. Local compilation and
+upstream build and networking CI passed. Hardware validation remains
+unverified. |
+| 2. Fixes a real user-facing bug | **PASS.** The local TX code can emit
+a MAP header that describes bytes it did not write. |
+| 3. Important issue | **PASS.** Incorrect data and control framing
+affects link correctness during supported reconfiguration. |
+| 4. Small and contained | **FAIL** on the guide’s literal 100-lines-
+with-context limit. The diff has 218 hunk lines with standard context.
+Its semantic scope is nevertheless confined to one field in one driver,
+with 74 added or removed lines. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:14) |
+| 5. No new feature or API | **PASS.** Only driver-private signatures
+and accesses change. |
+| 6. Applies to this tree | **PASS.** Unmodified upstream diff,
+successful dry run, and successful local driver-object build. |
 
-**Record [4.4]:** Series context is above. Patch 6 fixes a different
-double-free inside `phy_led_triggers_register()` that already exists
-here; this patch neither causes it nor depends on that fix.
-`of_phy_leds()` failure still unregisters triggers.
+**9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
+exception applies.
 
-**Record [4.5]:** No stable-list discussion was located for this
-subject. Not used as a negative signal.
+**9.4 Record:** The concrete framing error and low regression risk
+justify backporting this patch on its own despite the context-inclusive
+size.
 
-## Phase 5: Call chain
+## Verification
 
-**Record [5.1]:** Modified function: `phy_probe()`.
-
-**Record [5.2]:** `phy_driver_register()` sets `driver.probe =
-phy_probe` and `driver.remove = phy_remove` on `&mdio_bus_type`. The
-driver core calls `phy_probe()` on match, bind, and module load, and
-`phy_remove()` on unbind. `phy_attach_direct()` can also probe a genphy
-driver.
-
-**Record [5.3]:** Callees on the changed paths: `phy_device_reset()`,
-`sfp_bus_del_upstream()`, `phy_cleanup_ports()`,
-`phy_led_triggers_unregister()`. Unregister walks `phy_num_led_triggers`
-and calls `led_trigger_unregister()`.
-
-**Record [5.4]:** Reachable from PHY driver bind. The oops needs
-`CONFIG_LED_TRIGGER_PHY` (otherwise unregister is an empty inline), a
-non-SFP PHY with at least one supported speed, a prior successful probe
-plus remove (or an `of_phy_leds()` failure that already unregistered),
-and a later probe that fails before `phy_led_triggers_register()`.
-Failures that hit it include the driver `probe()` callback,
-`get_features` / `genphy_read_abilities()`, `phy_setup_ports()`, and
-`genphy_c45_read_eee_adv()`. Bind/unbind is typically privileged. An
-MDIO or resource error on rebind is enough; no special ioctl is
-required.
-
-**Record [5.5]:** The stale count is only in
-`phy_led_triggers_unregister()`. `phy_led_triggers_register()`
-overwrites the count when registration runs again, so a successful
-reprobe is fine. The bad call is unregister without a new registration.
-
-## Phase 6: This tree
-
-**Record [6.1]:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION
-= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `phy_probe()` still has the
-single `out:` label at lines 3814–3826, including unconditional
-`phy_led_triggers_unregister()` for non-SFP PHYs. The bug is present. It
-dates from `c8dbdc6e380e7` (v7.3 contains it; Linux 7.3 is 2026-10-18).
-
-**Record [6.2]:** Clean apply. Local blob
-`94b2e85e00a379cf4da87b03abb01bca6e05d1b5` is the patch’s pre-image
-index `94b2e85e00a37`.
-
-**Record [6.3]:** No earlier fix for this NULL dereference in this
-file’s history.
-
-## Phase 7: Subsystem
-
-**Record [7.1]:** `drivers/net/phy/` phylib. Criticality: IMPORTANT.
-Every Ethernet PHY using phylib goes through `phy_probe()`.
-
-**Record [7.2]:** Active. Multiple 2026 fixes on this file (ports, SFP,
-EEE, LED triggers). The buggy pattern is recent, not legacy code from
-early phylib.
-
-## Phase 8: Impact and risk
-
-**Record [8.1]:** Config-specific (`CONFIG_LED_TRIGGER_PHY`, which
-depends on `LEDS_TRIGGERS` and is not selected by in-tree defconfigs)
-and device-specific (non-SFP PHYs). The code lives in the shared PHY
-probe path.
-
-**Record [8.2]:** Trigger is a failed reprobe after a successful
-probe/remove cycle, or a second probe after `of_phy_leds()` failed and
-unregistered triggers. Not every boot. Rebind, module reload, or a later
-probe retry with an MDIO/SFP/`-ENOMEM` failure will hit it. Unprivileged
-userspace does not normally bind MDIO drivers.
-
-**Record [8.3]:** NULL dereference in `phy_led_triggers_unregister()`
-during probe. Kernel oops. Severity HIGH (crash on a real probe path;
-not a silent warning).
-
-**Record [8.4]:** Benefit is high for kernels with PHY LED triggers:
-probe failure stays a probe error instead of an oops. Risk is low: one
-function, cleanup labels aligned with init order, same blob as
-mainline’s pre-image. Ratio favors backport.
-
-## Phase 9: Synthesis
-
-**For:** Verified NULL-deref oops; introducing commit is in 7.3.6; fix
-is small and matches init order; phylib maintainer review and Maxime
-Chevallier’s `Reviewed-by`; netdev maintainer applied it; clean apply;
-self-contained relative to the rest of the series.
-
-**Against:** Needs `CONFIG_LED_TRIGGER_PHY` and a failed reprobe, so it
-is not universal. No `Tested-by` on this patch. The other five patches
-fix additional probe-cleanup bugs and are not included here; they are
-not required for this oops fix.
-
-**Unresolved:** The mainline SHA is not in this checkout, so `b4 dig -c`
-could not be run. The lore v5 diff is byte-for-byte the change under
-review, including the base blob.
-
-Stable checklist:
-1. Obviously correct and tested? **PASS** on inspection and maintainer
-   review. No separate `Tested-by`.
-2. Fixes a real bug that affects users? **PASS**. Stale count plus NULL
-   array on the shared error path.
-3. Important (crash, security, corruption, deadlock)? **PASS**. Probe-
-   time NULL dereference oops.
-4. Small and contained? **PASS**. One function, ~20 lines.
-5. No new features or APIs? **PASS**.
-6. Applies to this tree? **PASS**. Identical pre-image blob.
-
-Exception category: none. It qualifies as a normal crash fix.
-
-Backporting prevents a phylib oops when a non-SFP PHY with LED triggers
-is removed and a later probe fails before those triggers are registered
-again. The change only skips cleanup that this probe did not set up, and
-it still releases SFP, ports, and LED triggers on the paths that did set
-them up.
-
-Verification:
-- [Phase 1] Parsed subject `net: phy: split phy_probe() error paths` and
-  tags: author SOB, msgid link, Jakub Kicinski SOB. No `Reported-by` /
-  `Tested-by` / `Cc: stable` in the provided message.
-- [Phase 1] Lore raw patch at `20260823035600.188864-2` includes `Fixes:
-  c8dbdc6e380e` and is labeled `[PATCH net v5 1/6]`.
-- [Phase 2] Local `phy_probe()` still uses one `out:` label (lines
-  3814–3826) that always calls `phy_led_triggers_unregister()` for non-
-  SFP PHYs.
-- [Phase 2] `phy_led_triggers_unregister()` frees and NULLs
-  `phy_led_triggers` and does not clear `phy_num_led_triggers`
-  (`drivers/net/phy/phy_led_triggers.c`).
-- [Phase 2] `phy_device_create()` `kzalloc_obj`s the device and
-  `INIT_LIST_HEAD(&dev->ports)`. `sfp_bus_del_upstream()` no-ops on
-  NULL.
-- [Phase 2] With `CONFIG_LED_TRIGGER_PHY` unset, the header provides an
-  empty inline unregister. The oops requires that option.
-- [Phase 3] `git blame`: unregister-on-error is `c8dbdc6e380e7`
-  (2026-02-24). `git merge-base --is-ancestor` confirms it and
-  `b7f0ee992adf6` are in HEAD.
-- [Phase 3] `git log --grep='split phy_probe' --
-  drivers/net/phy/phy_device.c` returned nothing.
-- [Phase 3] Author has prior phylib commits in this tree (`dp83640`
-  fixes).
-- [Phase 4] Cover letter `188864-1` describes patches 1–6 as separate
-  cleanup bugs. v5 changelog records Andrew Lunn’s order comment and the
-  added NULL-deref text.
-- [Phase 4] Lore search shows Maxime Chevallier’s `Reviewed-by` on
-  2026-08-31 and no NAK. v4 and v5 both exist; the reviewed diff matches
-  this commit.
-- [Phase 4] `b4 dig -c` not run: the applied SHA is not in this
-  checkout.
-- [Phase 5] `phy_driver_register()` assigns `probe = phy_probe` and
-  `remove = phy_remove`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. `git hash-object
-  drivers/net/phy/phy_device.c` →
-  `94b2e85e00a379cf4da87b03abb01bca6e05d1b5`, the patch base.
-- [Phase 6] No in-tree `arch/*/configs` hit for `LED_TRIGGER_PHY`.
-- [Phase 8] Failure mode is a NULL dereference oops on failed reprobe,
-  not a warning-only path.
-- UNVERIFIED: mainline commit SHA, and whether any particular distro
-  config enables `LED_TRIGGER_PHY`. Neither changes the code-level
-  result in this tree.
+- **Phase 1:** Matched the subject in path-limited upstream history,
+  then read the full commit object and trailers with `git show`.
+  Verified the commit is in mainline release ancestry.
+- **Phase 2:** Inspected every diff hunk, the private prototypes,
+  `--numstat`, and the context-inclusive count. `git diff --check`
+  passed. Patchwork independently counted 218 lines.
+- **Phase 3:** Ran range-limited `git blame` on all five files,
+  inspected the original changes, checked adjacent release tags with
+  `git merge-base --is-ancestor`, and searched file, function, and
+  author history with path limits. Cross-checked maintainer roles in
+  `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` by commit, revision, recipient list, and
+  saved thread. Read the cover letter, patches, reviews, and maintainer
+  response. Checked both pages of Patchwork results. Direct web fetches
+  failed, but `b4` recovered the original discussion. Stable-specific
+  searches through `lei` and HTTP were inconclusive.
+- **Phase 5:** Semcode was unavailable. Used `git grep` and direct
+  source inspection to trace rtnetlink dispatch, locking, RX
+  registration, TX dispatch, helper calls, format validation, and ACK
+  transmission. Compared field references before and after applying the
+  patch.
+- **Phase 6:** Checked `HEAD`, release description, Makefile version,
+  `.config`, local history, and worktree differences. Dry-ran the exact
+  patch, applied it to a temporary `git archive` copy, built `rmnet.o`,
+  and confirmed the linked object contains the affected functions.
+- **Phases 7–8:** Read rmnet Kconfig, driver and packet-format
+  documentation, UAPI flag definitions, capability checks, and the last
+  20 driver commits. The impact assessment uses the reachable framing
+  error. Hardware behavior, frequency, affected-user count, and a crash
+  from this race remain unverified.
+- **Phase 9:** Compared the measured scope, verified failure mode, build
+  results, and local applicability against
+  `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- drivers/net/phy/phy_device.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ .../ethernet/qualcomm/rmnet/rmnet_config.c    | 10 +++---
+ .../ethernet/qualcomm/rmnet/rmnet_handlers.c  | 32 +++++++++++--------
+ .../net/ethernet/qualcomm/rmnet/rmnet_map.h   |  9 +++---
+ .../qualcomm/rmnet/rmnet_map_command.c        |  9 +++---
+ .../ethernet/qualcomm/rmnet/rmnet_map_data.c  | 14 ++++----
+ 5 files changed, 42 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 5ec2bfdb23370..bf8730371c36a 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -3722,7 +3722,7 @@ static int phy_probe(struct device *dev)
- 	if (phydev->drv->probe) {
- 		err = phydev->drv->probe(phydev);
- 		if (err)
--			goto out;
-+			goto out_reset;
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+index 8bf385ab44a90..0316888d964fb 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+@@ -176,7 +176,7 @@ static int rmnet_newlink(struct net_device *dev,
  	}
  
- 	phy_disable_interrupts(phydev);
-@@ -3743,7 +3743,7 @@ static int phy_probe(struct device *dev)
- 		err = genphy_read_abilities(phydev);
- 
- 	if (err)
--		goto out;
-+		goto out_reset;
- 
- 	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
- 			       phydev->supported))
-@@ -3760,7 +3760,7 @@ static int phy_probe(struct device *dev)
- 
- 	err = phy_setup_ports(phydev);
- 	if (err)
--		goto out;
-+		goto out_sfp_release;
- 
- 	phy_advertise_supported(phydev);
- 
-@@ -3769,7 +3769,7 @@ static int phy_probe(struct device *dev)
- 	 */
- 	err = genphy_c45_read_eee_adv(phydev, phydev->advertising_eee);
- 	if (err)
--		goto out;
-+		goto out_sfp_release;
- 
- 	/* Get the EEE modes we want to prohibit. */
- 	of_set_phy_eee_broken(phydev);
-@@ -3822,20 +3822,22 @@ static int phy_probe(struct device *dev)
- 	if (IS_ENABLED(CONFIG_PHYLIB_LEDS) && !phy_driver_is_genphy(phydev)) {
- 		err = of_phy_leds(phydev);
- 		if (err)
--			goto out;
-+			goto out_unreg_led_triggers;
- 	}
+ 	netdev_dbg(dev, "data format [0x%08X]\n", data_format);
+-	port->data_format = data_format;
++	WRITE_ONCE(port->data_format, data_format);
  
  	return 0;
  
--out:
-+out_unreg_led_triggers:
-+	if (!phydev->is_on_sfp_module)
-+		phy_led_triggers_unregister(phydev);
+@@ -348,14 +348,16 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
+ 	if (data[IFLA_RMNET_FLAGS]) {
+ 		struct ifla_rmnet_flags *flags;
+ 		u32 old_data_format;
++		u32 data_format;
+ 
+ 		old_data_format = port->data_format;
+ 		flags = nla_data(data[IFLA_RMNET_FLAGS]);
+-		port->data_format &= ~flags->mask;
+-		port->data_format |= flags->flags & flags->mask;
++		data_format = old_data_format & ~flags->mask;
++		data_format |= flags->flags & flags->mask;
++		WRITE_ONCE(port->data_format, data_format);
+ 
+ 		if (rmnet_vnd_update_dev_mtu(port, real_dev)) {
+-			port->data_format = old_data_format;
++			WRITE_ONCE(port->data_format, old_data_format);
+ 			NL_SET_ERR_MSG_MOD(extack, "Invalid MTU on real dev");
+ 			return -EINVAL;
+ 		}
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+index d055a2628d8c9..d4fec2fff227c 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+@@ -54,7 +54,8 @@ rmnet_deliver_skb(struct sk_buff *skb)
+ 
+ static void
+ __rmnet_map_ingress_handler(struct sk_buff *skb,
+-			    struct rmnet_port *port)
++			    struct rmnet_port *port,
++			    u32 data_format)
+ {
+ 	struct rmnet_map_header *map_header = (void *)skb->data;
+ 	struct rmnet_endpoint *ep;
+@@ -63,8 +64,8 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
+ 
+ 	if (map_header->flags & MAP_CMD_FLAG) {
+ 		/* Packet contains a MAP command (not data) */
+-		if (port->data_format & RMNET_FLAGS_INGRESS_MAP_COMMANDS)
+-			return rmnet_map_command(skb, port);
++		if (data_format & RMNET_FLAGS_INGRESS_MAP_COMMANDS)
++			return rmnet_map_command(skb, port, data_format);
+ 
+ 		goto free_skb;
+ 	}
+@@ -82,7 +83,7 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
+ 
+ 	skb->dev = ep->egress_dev;
+ 
+-	if ((port->data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV5) &&
++	if ((data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV5) &&
+ 	    (map_header->flags & MAP_NEXT_HEADER_FLAG)) {
+ 		if (rmnet_map_process_next_hdr_packet(skb, len))
+ 			goto free_skb;
+@@ -92,7 +93,7 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
+ 		/* Subtract MAP header */
+ 		skb_pull(skb, sizeof(*map_header));
+ 		rmnet_set_skb_proto(skb);
+-		if (port->data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4 &&
++		if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4 &&
+ 		    !rmnet_map_checksum_downlink_packet(skb, len + pad))
+ 			skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 	}
+@@ -110,6 +111,7 @@ rmnet_map_ingress_handler(struct sk_buff *skb,
+ 			  struct rmnet_port *port)
+ {
+ 	struct sk_buff *skbn;
++	u32 data_format;
+ 
+ 	if (skb->dev->type == ARPHRD_ETHER) {
+ 		if (pskb_expand_head(skb, ETH_HLEN, 0, GFP_ATOMIC)) {
+@@ -120,14 +122,16 @@ rmnet_map_ingress_handler(struct sk_buff *skb,
+ 		skb_push(skb, ETH_HLEN);
+ 	}
+ 
+-	if (port->data_format & RMNET_FLAGS_INGRESS_DEAGGREGATION) {
+-		while ((skbn = rmnet_map_deaggregate(skb, port)) != NULL)
+-			__rmnet_map_ingress_handler(skbn, port);
++	data_format = READ_ONCE(port->data_format);
 +
-+out_sfp_release:
- 	sfp_bus_del_upstream(phydev->sfp_bus);
- 	phydev->sfp_bus = NULL;
++	if (data_format & RMNET_FLAGS_INGRESS_DEAGGREGATION) {
++		while ((skbn = rmnet_map_deaggregate(skb, data_format)) != NULL)
++			__rmnet_map_ingress_handler(skbn, port, data_format);
  
- 	phy_cleanup_ports(phydev);
+ 		consume_skb(skb);
+ 	} else {
+-		if (rmnet_map_validate_packet_len(skb, port))
+-			__rmnet_map_ingress_handler(skb, port);
++		if (rmnet_map_validate_packet_len(skb, data_format))
++			__rmnet_map_ingress_handler(skb, port, data_format);
+ 		else
+ 			kfree_skb(skb);
+ 	}
+@@ -139,14 +143,16 @@ static int rmnet_map_egress_handler(struct sk_buff *skb,
+ {
+ 	int required_headroom, additional_header_len, csum_type = 0;
+ 	struct rmnet_map_header *map_header;
++	u32 data_format;
  
--	if (!phydev->is_on_sfp_module)
--		phy_led_triggers_unregister(phydev);
--
-+out_reset:
- 	/* Re-assert the reset signal on error */
- 	phy_device_reset(phydev, 1);
+ 	additional_header_len = 0;
+ 	required_headroom = sizeof(struct rmnet_map_header);
+ 
+-	if (port->data_format & RMNET_FLAGS_EGRESS_MAP_CKSUMV4) {
++	data_format = READ_ONCE(port->data_format);
++	if (data_format & RMNET_FLAGS_EGRESS_MAP_CKSUMV4) {
+ 		additional_header_len = sizeof(struct rmnet_map_ul_csum_header);
+ 		csum_type = RMNET_FLAGS_EGRESS_MAP_CKSUMV4;
+-	} else if (port->data_format & RMNET_FLAGS_EGRESS_MAP_CKSUMV5) {
++	} else if (data_format & RMNET_FLAGS_EGRESS_MAP_CKSUMV5) {
+ 		additional_header_len = sizeof(struct rmnet_map_v5_csum_header);
+ 		csum_type = RMNET_FLAGS_EGRESS_MAP_CKSUMV5;
+ 	}
+@@ -161,7 +167,7 @@ static int rmnet_map_egress_handler(struct sk_buff *skb,
+ 						 csum_type);
+ 
+ 	map_header = rmnet_map_add_map_header(skb, additional_header_len,
+-					      port, 0);
++					      data_format, 0);
+ 	if (!map_header)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map.h b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map.h
+index 60ca8b780c88a..0977e495f5915 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map.h
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map.h
+@@ -41,12 +41,13 @@ enum rmnet_map_commands {
+ #define RMNET_MAP_ADD_PAD_BYTES       1
+ 
+ struct sk_buff *rmnet_map_deaggregate(struct sk_buff *skb,
+-				      struct rmnet_port *port);
++				      u32 data_format);
+ struct rmnet_map_header *rmnet_map_add_map_header(struct sk_buff *skb,
+ 						  int hdrlen,
+-						  struct rmnet_port *port,
++						  u32 data_format,
+ 						  int pad);
+-void rmnet_map_command(struct sk_buff *skb, struct rmnet_port *port);
++void rmnet_map_command(struct sk_buff *skb, struct rmnet_port *port,
++		       u32 data_format);
+ int rmnet_map_checksum_downlink_packet(struct sk_buff *skb, u16 len);
+ void rmnet_map_checksum_uplink_packet(struct sk_buff *skb,
+ 				      struct rmnet_port *port,
+@@ -59,6 +60,6 @@ void rmnet_map_tx_aggregate_init(struct rmnet_port *port);
+ void rmnet_map_tx_aggregate_exit(struct rmnet_port *port);
+ void rmnet_map_update_ul_agg_config(struct rmnet_port *port, u32 size,
+ 				    u32 count, u32 time);
+-u32 rmnet_map_validate_packet_len(struct sk_buff *skb, struct rmnet_port *port);
++u32 rmnet_map_validate_packet_len(struct sk_buff *skb, u32 data_format);
+ 
+ #endif /* _RMNET_MAP_H_ */
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+index add0f5ade2e61..d334727e1f525 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+@@ -48,13 +48,13 @@ static u8 rmnet_map_do_flow_control(struct sk_buff *skb,
+ 
+ static void rmnet_map_send_ack(struct sk_buff *skb,
+ 			       unsigned char type,
+-			       struct rmnet_port *port)
++			       u32 data_format)
+ {
+ 	struct rmnet_map_header *map_header = (void *)skb->data;
+ 	struct rmnet_map_control_command *cmd;
+ 	struct net_device *dev = skb->dev;
+ 
+-	if (port->data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
++	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
+ 		skb_trim(skb,
+ 			 skb->len - sizeof(struct rmnet_map_dl_csum_trailer));
+ 
+@@ -72,7 +72,8 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ /* Process MAP command frame and send N/ACK message as appropriate. Message cmd
+  * name is decoded here and appropriate handler is called.
+  */
+-void rmnet_map_command(struct sk_buff *skb, struct rmnet_port *port)
++void rmnet_map_command(struct sk_buff *skb, struct rmnet_port *port,
++		       u32 data_format)
+ {
+ 	struct rmnet_map_header *map_header = (void *)skb->data;
+ 	struct rmnet_map_control_command *cmd;
+@@ -98,5 +99,5 @@ void rmnet_map_command(struct sk_buff *skb, struct rmnet_port *port)
+ 		break;
+ 	}
+ 	if (rc == RMNET_MAP_COMMAND_ACK)
+-		rmnet_map_send_ack(skb, rc, port);
++		rmnet_map_send_ack(skb, rc, data_format);
+ }
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+index e6f48dc9fe64d..39d6d084e73f0 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+@@ -294,7 +294,7 @@ static void rmnet_map_v5_checksum_uplink_packet(struct sk_buff *skb,
+  */
+ struct rmnet_map_header *rmnet_map_add_map_header(struct sk_buff *skb,
+ 						  int hdrlen,
+-						  struct rmnet_port *port,
++						  u32 data_format,
+ 						  int pad)
+ {
+ 	struct rmnet_map_header *map_header;
+@@ -306,7 +306,7 @@ struct rmnet_map_header *rmnet_map_add_map_header(struct sk_buff *skb,
+ 	memset(map_header, 0, sizeof(struct rmnet_map_header));
+ 
+ 	/* Set next_hdr bit for csum offload packets */
+-	if (port->data_format & RMNET_FLAGS_EGRESS_MAP_CKSUMV5)
++	if (data_format & RMNET_FLAGS_EGRESS_MAP_CKSUMV5)
+ 		map_header->flags |= MAP_NEXT_HEADER_FLAG;
+ 
+ 	if (pad == RMNET_MAP_NO_PAD_BYTES) {
+@@ -333,7 +333,7 @@ struct rmnet_map_header *rmnet_map_add_map_header(struct sk_buff *skb,
+ 	return map_header;
+ }
+ 
+-u32 rmnet_map_validate_packet_len(struct sk_buff *skb, struct rmnet_port *port)
++u32 rmnet_map_validate_packet_len(struct sk_buff *skb, u32 data_format)
+ {
+ 	struct rmnet_map_v5_csum_header *next_hdr = NULL;
+ 	struct rmnet_map_header *maph;
+@@ -351,9 +351,9 @@ u32 rmnet_map_validate_packet_len(struct sk_buff *skb, struct rmnet_port *port)
+ 
+ 	packet_len = ntohs(maph->pkt_len) + sizeof(*maph);
+ 
+-	if (port->data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4) {
++	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4) {
+ 		packet_len += sizeof(struct rmnet_map_dl_csum_trailer);
+-	} else if ((port->data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV5) &&
++	} else if ((data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV5) &&
+ 		   !(maph->flags & MAP_CMD_FLAG)) {
+ 		/* Mapv5 data pkt without csum hdr is invalid */
+ 		if (!(maph->flags & MAP_NEXT_HEADER_FLAG))
+@@ -381,12 +381,12 @@ u32 rmnet_map_validate_packet_len(struct sk_buff *skb, struct rmnet_port *port)
+  * is responsible for freeing the original skb.
+  */
+ struct sk_buff *rmnet_map_deaggregate(struct sk_buff *skb,
+-				      struct rmnet_port *port)
++				      u32 data_format)
+ {
+ 	struct sk_buff *skbn;
+ 	u32 packet_len;
+ 
+-	packet_len = rmnet_map_validate_packet_len(skb, port);
++	packet_len = rmnet_map_validate_packet_len(skb, data_format);
+ 	if (!packet_len)
+ 		return NULL;
  
 -- 
 2.53.0
