@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874712;
-	b=Xxq+xdccsMHtvbnJbxkl9ZNC6Jg0+3pwtK4bvmtbgBa3qsARs7WyrGN+vCWpQ+sQqjy2
-	 feALtVGenuKWKebW2gyzTAeNdShs5F2//QoeJpgt5+tHCCIaLkDGbgQz4oT/5k4+GbW6P
-	 QCUdP1IQtdLSHkV+QE9b/oftpeFyildLTDnhnXHdLEoY2WMVtr08krzUbA6gCbAYYtRrT
-	 yrB1DPe5zzyU1wlzuGEN0aKWXGGvjObqvrpBwdCsYB5BEINSKXorwRcSgXzzowuvMlBTt
-	 QdcGRj7nHISny3rDIBceObSn/anj5+nDT9H0kK6uw1IBrVrCtKsgVY3mX40W+A9pbLA==
+	t=1797874724;
+	b=WRphzX68aOLe0IHRMZ+j5cGpXB8+t2+U8XjQHngXiXEvlvPwU+PrllPfCPMjSfh9kHlS
+	 Lnfmyi7Dazma5NlrnbLe02lg4Gr0uvmYUGeigfWCD5yiCjIV/qM/T8eWdawG0uUAqbdRe
+	 yfQadX7gRkiDP0xIEfJM0I/YdR948fluFbtT2smk/mTnCgKGjNxE5MYyRNZvrPpKIUIY6
+	 wZqbuzYgTaHQYojLnY6as5zHa1Y4iK6i0dDpdGbTj9tMeU7uksxyrB6ilm8QX3Fft0VI5
+	 YUwtO0Fe9LAzPZg7JRd1/ZkRaJ+GErH8JHeAyyW7128gYt1v1nxybuNxM2vEbpKqpNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874724;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
-	b=cKS7O0wh/+kS1yjKUzn/UE2qXOjHniluM64NP8K2zHDuvUSXdplNiOmeROVic96MceqF
-	 t8WmIycwXRfHRQ5fL/AK8pl5kYzVPUwZSGs9dRKpRJgANKjjxsX4tuXo/XB4w4Rseju82
-	 A5krCoWEmw6YSrivdrAbvkPj2D9C555LvPbaChC8jvKNeDCy393uSr3rsZm+RU8/iVhUa
-	 if/Fs5Ewb3kLkCpCaQ9Z8xsfPrAgE0KaT1cb5y4S7ekb2eR8/jVI0pC86MUFir5JIT5SH
-	 iCLJvTHXOhkqBgqW5XrMgT0mKvJVsJhOUl77hVUrGPGF+LEJTFvy4RfI1ZtgTNfZC7g==
+	bh=lUGX+00yyoz89kJzuf83GDiu0r5qWb6D62y9W5vEyQE=;
+	b=trhKMuYoO7mZ4Jez6p68HcJ4iBjxnDBUadfoyzRbqqFOw0zRfNf6GzwTTeuM+fGoqbkh
+	 y3bX2ixKAvCrWNS0uBu7JAqcHDqmdSisWlR2TXB95EzldcpfkoYAEAtu1N0Ye9KLCrehD
+	 8OcaV2RIEhSTZzR+hDoCC3r6xTWmbyydQiWgLLAizzB5gvshrqTjFwyW2gXR/kgaqjrep
+	 MOWEyG7g5oyrK/E735wi/BDKL2jK8/spEMyUrgPHInjggzNBV/gwh1sUz55BKw7CI5ZMk
+	 aFgbZ9ssZjcGB6CD5NWdIsIZSKok6g5t7H9hw311iShKgFhrOpn2mTue/6c+wWLyHVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/rYdZS+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF08613F71D;
-	Mon, 21 Dec 2026 17:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5407A60B703C;
+	Mon, 21 Dec 2026 17:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD8D1F008B3;
-	Mon, 21 Dec 2026 17:38:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/rYdZS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BAA1F000DD;
+	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874712;
-	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
+	s=k20260515; t=1797874724;
+	bh=lUGX+00yyoz89kJzuf83GDiu0r5qWb6D62y9W5vEyQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CzQ3zV0com7nCW1ESGhuvUf68r8/QgQ0dlsDk6WW72NH1O9PuAUAdU7OlcV6VG2ex
-	 hF5aMqP0cm63P2gCeAXxFHETsmRkI5HanLkAGBwuClCH5+/5ha+MA+BnwZErHZGK88
-	 TKNkpUiRC/1XMFehNwP/GuZPTnKu5gmaEHQPHsr1u6Ifoz7mAgdiuUGkPOtHe1Pts1
-	 ruEFyZz4UfJEzGBd0vEUczBncsPhzJ3PA1sPUnQSQo9B7mVFpijqgK6PGrRGJGzLwj
-	 ip4Tn0lFcY9J3LYEynbz5VhVRHa+QENr5+eBCXklz4jlC50RQcUx7+jUQNrT/NFQm+
-	 oL+FkypTO/v/w==
+	b=c/rYdZS+R5PonwyJAhQ3T54+aJ6tAcsXpG8Ap4jNzZH8Ic/l7jgTqKs0mydn9QG38
+	 6z889Y7VMnLKZRkivHZXIfaSvEvop7ea5yDYSsjXsWWxNj1sIsyjOXrH0iltsLXBbQ
+	 EnnSK9C9FQoToY0aIsLb/PZcFAzHqYDlsWvFBmoae5ICfD002SI4z/H/GxthB37tTL
+	 vLgZEEoKhM1p2Uc1zj06npTNTl32rZc0Ejevzied8fMMcFy8jatLFZXZX9kEOhODGx
+	 ii8cgoX7XilciQS39eXf1/gIxcMC8s2wO9lGtKHxWEDWQBCtNuRXsZad/H70oYRgNI
+	 sjji2jLRBt7Sw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jk@codeconstruct.com.au,
-	matt@codeconstruct.com.au,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	corbet@lwn.net,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct mctp_sk_key name
-Date: Mon, 21 Dec 2026 12:02:14 -0500
-Message-ID: <20261221171316.1184659-819-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: pcie: order RX reads after the write pointer
+Date: Mon, 21 Dec 2026 12:02:20 -0500
+Message-ID: <20261221171316.1184659-825-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,276 +76,252 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 0b799884350f722208206bdecb3f405138e54d92 ]
+[ Upstream commit cc014b0cb9b65e0dff8febee69265d4273b1f5b7 ]
 
-struct sk_key does not exist; the type is struct mctp_sk_key.
+iwl_pcie_rx_handle() reads the last closed RB index from rb_stts and
+then reads the completion descriptor and the RB contents that this
+index makes visible. Nothing orders those two reads: there is no
+barrier, the descriptor address derives from rxq->read rather than
+from the index just read, so there is no address dependency, and the
+"while (i != r)" test is only a control dependency, which does not
+order loads on arm64.
 
-Use it.
+The CPU can therefore speculate past the loop test, perform the
+completion descriptor load early and sample the value from before
+the device's DMA, then resolve the rb_stts load to the value from
+after it. On arm64 (Jetson AGX Orin) this showed up as recurring
+"Invalid rxb from HW <vid>" naming an in-range rbid the driver still
+owned, and "frame on invalid queue" for an RB tagged with the queue
+that used it before the wrap. Both force an NMI and a firmware
+restart. x86 never shows it because loads are not reordered with
+loads there.
 
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260905095150.42180-1-kmehltretter@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Add a dma_rmb() after reading the write pointer, as other NIC drivers
+do when consuming a DMA descriptor ring. It is a no-op on x86 and a
+dmb on arm64. Verified to stop the warnings on Orin.
+
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-5
+Link: https://patch.msgid.link/20260926201527.1bff8cebef69.I24dec81516e37a33674e87ed3359c41e59d12e5e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0b799884350f` to the checked-out v7.3.6 tree under the
-documentation-fix exception.** Its MCTP guide tells readers that
-`reasm_head` belongs to `struct sk_key`. The local header declares it in
-`struct mctp_sk_key`, and the receive code uses that type. The one-line
-patch applies without adjustment. I rendered the guide before and after
-applying it and verified that the type name was the only change in the
-HTML body. [Guide](/home/sasha/linux-
-cve/Documentation/networking/mctp.rst:299) · [Type
-declaration](/home/sasha/linux-cve/include/net/mctp.h:141) · [Reassembly
-code](/home/sasha/linux-cve/net/mctp/route.c:385)
+This should go to 7.3.y. The patch adds a single `dma_rmb()` to
+iwlwifi's main RX path. On arm64 that stops the CPU from reading an RX
+descriptor before it has read the write pointer that makes the
+descriptor valid, which causes repeated warnings and firmware restarts
+on Jetson Orin. On x86 it compiles to nothing.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** The prefix is `docs: mctp:` and the verb is `Fix`. The
-  subject identifies the incorrect structure name in the MCTP
-  documentation.
-- **1.2 Record:** The committed trailers, in order, are `Signed-off-by:
-  Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
-  <rdunlap@infradead.org>`, `Link:` to the original submission below,
-  and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has
-  no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable
-  `Cc:` trailer. [Original submission](https://patch.msgid.link/20260905
-  095150.42180-1-kmehltretter@gmail.com)
-- **1.3 Record:** The author identifies the incorrect name and supplies
-  the actual type. The message describes no packet-processing failure,
-  reproducer, or affected version.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden executable change.
+- **1.1** Subsystem `wifi: iwlwifi: pcie:`. The verb is "order", which
+  is a memory-ordering fix. Claimed intent: make the reads of RX
+  descriptors and buffer contents happen after the read of the device's
+  write pointer.
+- **1.2** Tags:
+  - Author SoB: Emmanuel Grumbach, a long-time iwlwifi developer.
+  - Committer SoB: Miri Korenblit, the iwlwifi maintainer.
+  - `Assisted-by: GitHub-Copilot:claude-opus-5`.
+  - Link to the msgid on patch.msgid.link.
+  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by:.
+  - Record: no notable tag pattern; the author tested it on Orin himself
+    ("Verified to stop the warnings").
+- **1.3** The `rb_stts` load (`r`) and the load of the completion
+  descriptor `used_bd[i]` (with `i = rxq->read`) are ordered by nothing:
+  - no barrier;
+  - no address dependency;
+  - only a control dependency, which arm64 does not honour for load-to-
+    load ordering.
 
-### Phase 2 — Diff
+  Symptom on Jetson AGX Orin: repeated `"Invalid rxb from HW <vid>"` and
+`"frame on invalid queue"` warnings. Both force an NMI and a firmware
+restart. x86 is not affected.
+- **1.4** Not a hidden fix: it says plainly what it fixes.
 
-- **2.1 Record:** `Documentation/networking/mctp.rst` is the only
-  changed file, with one insertion and one deletion in one hunk. No
-  functions change.
-- **2.2 Record:** In the diagram for a multi-packet message arriving at
-  a local endpoint, `struct sk_key->reasm_head` becomes `struct
-  mctp_sk_key->reasm_head`. The edit concerns the description of first-
-  fragment storage.
-- **2.3 Record:** The defect is an incorrect C type name in prose. The
-  local declaration contains `struct sk_buff *reasm_head`, and
-  `mctp_frag_queue()` takes a `struct mctp_sk_key *key` and assigns the
-  first fragment through `key->reasm_head`. [Member
-  declaration](/home/sasha/linux-cve/include/net/mctp.h:165) ·
-  [Assignment](/home/sasha/linux-cve/net/mctp/route.c:399)
-- **2.4 Record:** The replacement matches both declaration and use. It
-  changes no markup delimiters, kernel code, or public interface. The
-  rendered comparison confirmed the scope.
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1** One file, 5 lines added (3 of them comment), in
+  `iwl_pcie_rx_handle()` only. A surgical fix.
+- **2.2** Before: read `r` from `rb_stts`, then read `used_bd[i]` and
+  the RB page, with no ordering between them. After: a `dma_rmb()`
+  between the `rb_stts` read and every later descriptor or buffer read.
+- **2.3** Category: memory ordering, a race between device DMA and the
+  CPU. In the local tree:
+  - `iwl_pcie_get_rxb()` indexes `cd[i]` with `i` from `rxq->read`, not
+    from `r`, so the commit's "no address dependency" claim holds.
+  - `iwl_get_closed_rb_stts()` is a plain `READ_ONCE`, not an acquire.
+  - Both `rb_stts` and `used_bd` come from `dma_alloc_coherent`.
 
-- **3.1 Record:** `git blame` attributes line 299 to Jeremy Kerr’s
-  `f4d41c59135d`, *doc/mctp: Add a little detail about kernel
-  internals*, dated September 29, 2021. Its diff introduced the
-  erroneous line. Ancestry checks and direct inspection place its first
-  mainline release cycle at v5.16, with the line present in v5.16-rc1.
-- **3.2 Record:** The committed message has no `Fixes:` trailer. The
-  original submission does name `f4d41c59135d`, and that commit is an
-  ancestor of local `HEAD`. Subsequent local document history covers
-  socket address types and tag-control ioctls. The typo survives at
-  `HEAD`.
-- **3.3 Record:** The adjacent upstream commit `a07a9480298f` corrects
-  `struct net_device` near line 22 of the same guide. It touches a
-  different paragraph and has a separate submission.
-- **3.4 Record:** Karl Mehltretter also authored that `net_device`
-  correction and a Phonet documentation correction, `413999d2e588`, on
-  September 5, 2026. The local MCTP maintainer entry names Jeremy Kerr
-  and Matt Johnston. [MCTP maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:15712)
-- **3.5 Record:** The candidate introduces no symbol or prerequisite.
-  The local document lacks the adjacent `net_device` correction, and the
-  candidate still passes the apply check on its own.
+  A stale descriptor read gives either an rbid the driver still owns
+(`rxb->invalid` → WARN plus `iwl_force_nmi()`) or a stale RB from before
+the ring wrapped.
+- **2.4** Obviously correct: this is the standard consume-a-DMA-ring
+  pattern. `dma_rmb()` is `dmb(oshld)` on arm64
+  (`arch/arm64/include/asm/barrier.h:68`) and a compiler barrier on x86.
+  It sits once per poll, outside the per-packet loop. Regression risk is
+  close to zero.
 
-### Phase 4 — Mailing-list evidence
+## Phase 3: Git history
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, an unnumbered `[PATCH net-next]` posted September 5. The
-  three-message thread contains the submission, Randy Dunlap’s review,
-  and a netdev patchwork notification. The posted patch also carries
-  `Fixes: f4d41c59135d` and `Assisted-by: LLM`. The thread contains no
-  requested changes, objection, or stable nomination. [Original thread](
-  https://lore.kernel.org/netdev/20260905095150.42180-1-
-  kmehltretter@gmail.com/T/)
-- **4.2 Record:** Both MCTP maintainers were direct recipients. The
-  author copied `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and
-  Randy Dunlap. Dunlap, listed locally as a documentation reviewer,
-  supplied the review. Kicinski, listed as a networking maintainer,
-  signed the commit. [Review reply](https://lore.kernel.org/netdev/0955b
-  c99-242c-4e6f-9791-3a8dd8c1eaa3@infradead.org/) · [Documentation
-  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **4.3 Record:** The `Link:` resolves to the patch submission. The
-  thread and targeted archive search yielded no separate bug report,
-  crash report, or affected-user count.
-- **4.4 Record:** The author posted the `net_device` correction as a
-  separate, unnumbered patch with its own message ID. No companion patch
-  is needed here. [Related submission](https://lore.kernel.org/netdev/20
-  260905095116.42147-1-kmehltretter@gmail.com/)
-- **4.5 Record:** Targeted stable-list searches by subject terms and
-  commit ID found no nomination, objection, or technical reason to
-  exclude this correction through November 27, 2026.
+- **3.1** Blame: the `rb_stts`/`used_bd` read logic comes from
+  `ab697a9f1e73` (pre-v4) and `5eae443eb5e2b` (v4.6, 2016). The bug is
+  present in every multi-queue (mq-RX) iwlwifi kernel.
+- **3.2** No Fixes: tag. The ordering gap is as old as the mq-RX
+  descriptor path.
+- **3.3** Mainline history of `pcie/rx.c`: the commit lands right after
+  `fb15d5e114151` (the revert that moved `gen1_2/` back to `pcie/`).
+  Later commits (`a1cbc81c1278d`, `b4f714ea8feba`, …) are refactors that
+  don't touch these lines. There are no follow-ups or Fixes: referencing
+  `cc014b0cb9b65`. It is standalone, not a series dependency.
+- **3.4** The author has a run of recent pcie fixes (TSO page leak,
+  ctxt-info UAF, txq_id validation). He is a core iwlwifi developer.
+- **3.5** No prerequisites. `dma_rmb()` and every touched symbol exist
+  in 7.3.6.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** The candidate modifies no function.
-  `mctp_frag_queue()` verifies the meaning of the edited line.
-- **5.2 Record:** Local `mctp_dst_input()` calls `mctp_frag_queue()`
-  during receive-side reassembly. This also identifies a separate dated
-  label in the diagram, which calls the handler `mctp_route_input()`.
-  [Local input handler](/home/sasha/linux-cve/net/mctp/route.c:434) ·
-  [Diagram](/home/sasha/linux-cve/Documentation/networking/mctp.rst:297)
-- **5.3 Record:** On the first fragment, `mctp_frag_queue()` stores the
-  result of `skb_unshare()` in `key->reasm_head`. On successful
-  completion, the input handler passes that head to
-  `sock_queue_rcv_skb()`. [First fragment](/home/sasha/linux-
-  cve/net/mctp/route.c:393) · [Completed message](/home/sasha/linux-
-  cve/net/mctp/route.c:605)
-- **5.4 Record:** The documented path runs from `mctp_pkttype_receive()`
-  through destination lookup and the local input callback to fragment
-  queuing. The typo itself is encountered by reading the guide. It has
-  no syscall or packet trigger. [Receive dispatch](/home/sasha/linux-
-  cve/net/mctp/route.c:1388) · [Local callback
-  selection](/home/sasha/linux-cve/net/mctp/route.c:1232)
-- **5.5 Record:** The guide also uses bare `sk_key` as shorthand in
-  lookup and continuation steps. Line 299 is the sole explicit `struct
-  sk_key` occurrence in the searched MCTP guide, core, and header.
-  [Continuation diagram](/home/sasha/linux-
-  cve/Documentation/networking/mctp.rst:305)
+- **4.1** `b4 dig` matched the wrong patch: it keys on the Change-Id,
+  which this patch shares with 01/15. A `lei` search found:
+  - v1 08/15, 2026-09-24:
+    `<20260924133942.bb2e30eca4c0.I24dec…@changeid>`
+  - v2 08/15, 2026-09-26:
+    `<20260926201527.1bff8cebef69.I24dec…@changeid>`
 
-### Phase 6 — Local applicability
+  The v1 and v2 bodies and diffs are identical. The only replies in the
+v2 thread are about 06/15 (UEFI TLV); 08/15 got no review comments,
+objections or NAKs in either thread.
+- **4.2** The series went through the iwlwifi maintainer's pull-request
+  process (iwlwifi-next).
+- **4.3** No external bug report. The report is the author's own Orin
+  observation.
+- **4.4** The rest of the 15-patch series is unrelated (SAR, UEFI, BAID,
+  refactors).
+- **4.5** No stable-list discussion found.
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`. The
-  incorrect line, correct type, and `reasm_head` member are all present
-  in this checkout.
-- **6.2 Record:** The only difference between the candidate’s parent
-  document and the local document is the separate `net_device` spelling
-  near line 22. `git apply --check` passed, and the unmodified candidate
-  applied successfully to an isolated copy of the `HEAD` document.
-- **6.3 Record:** Direct inspection and path-limited history confirm
-  that the local guide still needs the correction. No equivalent local
-  documentation fix was found.
+## Phase 5: Code semantics
 
-### Phase 7 — Subsystem context
+- **5.1** Changed function: `iwl_pcie_rx_handle()`.
+- **5.2** Its only callers are `iwl_pcie_napi_poll()` and
+  `iwl_pcie_napi_poll_msix()` (`gen1_2/rx.c:1015`, `:1042`). This is the
+  hot RX path for every frame and every firmware notification.
+- **5.3** It calls `iwl_pcie_get_rxb()`, which reads `used_bd[i]` and
+  does the `global_table` lookup, and `iwl_pcie_rx_handle_rb()`, which
+  holds the `"frame on invalid queue"` WARN at `gen1_2/rx.c:1337`.
+- **5.4** Any arm64 system with an mq-RX Intel WiFi card hits this path
+  on normal traffic, with no special privileges needed.
+- **5.5** Not checked for the same bug elsewhere; the commit fixes the
+  one consumer.
 
-- **7.1 Record:** **IMPORTANT** at the subsystem level. MCTP is a
-  maintained networking protocol with a socket interface. This patch’s
-  audience is narrower: readers of its kernel-internals guide. [MCTP
-  overview](/home/sasha/linux-cve/Documentation/networking/mctp.rst:7)
-- **7.2 Record:** The local `net/mctp/` history shows active
-  maintenance, including October 2026 reassembly work in
-  `dcc521f4255a3`. Blame shows the documentation error predates that
-  work by five years.
+## Phase 6: Local tree
 
-### Phase 8 — Impact and risk
+- **6.1** The local tree is v7.3.6. The code is identical, but the file
+  lives at `drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c`,
+  because the folder move in `c8a00a6e89ffe` is in 7.3 and its mainline
+  revert is not.
+- **6.2** With only the path rewritten, `git apply --check` passes
+  cleanly. A cherry-pick with rename detection should also handle it.
+- **6.3** No equivalent fix is present.
 
-- **8.1 Record:** The affected population is developers and maintainers
-  using the guide to locate the structure that owns fragment reassembly
-  state.
-- **8.2 Record:** Any reader can encounter the error without privileges,
-  hardware, or a particular kernel configuration. Reader frequency and
-  the number affected are unverified.
-- **8.3 Record:** **LOW severity.** Following the explicit type name in
-  the guide leads to no matching declaration in the MCTP implementation.
-  The defect has no kernel runtime effect.
-- **8.4 Record:** The benefit is modest and concrete: the corrected
-  identifier leads directly to the owning structure. Regression risk is
-  negligible given the single literal-text change, clean application,
-  and verified rendering.
+## Phase 7: Subsystem
 
-### Phase 9 — Stable decision
+- **7.1** iwlwifi is IMPORTANT: one of the most common WiFi drivers.
+  This specific bug only affects arm64 and other weakly ordered
+  architectures.
+- **7.2** The subsystem is very active, but these lines have been
+  unchanged for years.
 
-- **9.1 Record:** Evidence for backporting is the demonstrated local
-  error, exact match to the implementation, independent review, clean
-  application, and successful render comparison. The limiting factor is
-  low severity. No user incident or impact count was verified, and
-  neither is assumed.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+## Phase 8: Impact and risk
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Header and assignment confirm
-the name. Both document versions rendered successfully. |
-| Fixes a real error affecting users | PASS | The published guide
-directs its readers to an incorrect type. |
-| Fixes an important runtime issue | FAIL | The effect is limited to
-documentation accuracy. |
-| Small and contained | PASS | One line replaced in one RST file. |
-| No new features or APIs | PASS | Only the displayed type name changes.
-|
-| Applies to this checkout | PASS | Dry-run and isolated application
-both succeeded. |
+- **8.1** Affected: arm64 (and other weakly ordered) hosts with mq-RX
+  Intel WiFi (9000-series and later, AX210, BZ). Jetson Orin is a
+  confirmed case.
+- **8.2** Triggered by ordinary RX traffic, timing-dependent, and
+  recurring according to the author.
+- **8.3** Each hit gives a WARN, a forced NMI and a firmware restart,
+  which drops the connection. A stale RB could also be processed.
+  Severity: HIGH.
+- **8.4** Benefit is high for arm64 users. Risk is very low: one barrier
+  per poll, and no code change at all on x86.
 
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The local stable rules exclude trivial edits without user benefit.
-  Here, correcting the identifier lets readers find the actual
-  declaration and its member. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on
-  documentation accuracy grounds. It needs no prerequisite or backport
-  adjustment.
+## Phase 9: Synthesis
 
-### Verification
+**For backporting:**
+- It fixes a real ordering bug that causes firmware restarts, observed
+  on real hardware.
+- It is a 2-line fix, obviously correct, and the standard pattern.
+- It was verified on Orin by the author.
+- It has no dependencies and applies cleanly once the path is changed.
 
-| Phase | Verification actions and results |
+**Against:**
+- Only weakly ordered architectures are affected.
+- There was no formal review reply on the list.
+
+**Rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1 | Read the Git commit object and matched its author, subject, body,
-and four trailers to the supplied candidate. |
-| 2 | Inspected the complete patch and `--numstat`, confirming one RST
-hunk and `+1/−1`. Checked the declaration and member in
-`include/net/mctp.h`. |
-| 3 | Ran line-range blame, inspected the introducing diff, checked
-release and `HEAD` ancestry, and read path-limited file and author
-histories. Inspected the sibling commit to establish its separate scope.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the headers and bodies
-of all three messages. Direct web opens were unavailable, but `b4`
-retrieved the thread and `lei` searched the original and stable
-archives. Targeted searches found no separate incident or stable-
-specific discussion. |
-| 5 | Semantic-index tools were unavailable. Used `git grep` and read
-the local receive dispatch, callback selection, fragment helper, and
-socket delivery. Checked explicit and shorthand uses of `sk_key` in the
-guide. |
-| 6 | Checked the exact Git tag, commit ID, Makefile version, working-
-file agreement with `HEAD`, candidate-parent difference, and local fix
-history. The dry-run and isolated application both passed. |
-| 7 | Read the MCTP, documentation, and networking entries in
-`MAINTAINERS`, the guide’s overview, and the latest 20 local commits
-under `net/mctp/`. |
-| 8 | Rendered the original and patched RST with Docutils and compared
-the HTML bodies. Only the intended identifier differed. The thread
-supplied no affected-reader count. |
-| 9 | Checked the local stable rules against the diff, source, review,
-and render results. Applied the requested documentation exception while
-recording the failed runtime-severity criterion. |
+| Obviously correct and tested | PASS |
+| Fixes a real bug | PASS |
+| Important issue (firmware restart, possible stale-RB processing) |
+PASS |
+| Small and contained | PASS |
+| No new feature or API | PASS |
+| Applies to this tree (path change only) | PASS |
+
+No exception category applies. It is a plain bug fix.
+
+## Verification
+
+- [Phase 1] `git show cc014b0cb9b65`: message and tags as above;
+  committed 2026-10-14, first in `next-20261014`.
+- [Phase 2] Read `iwl_pcie_get_rxb()` and `iwl_get_closed_rb_stts()`
+  (`gen1_2/internal.h:195`): `cd[i]` is indexed by `rxq->read`, and the
+  `rb_stts` read is a plain `READ_ONCE`. Confirmed the "Invalid rxb"
+  WARN plus `iwl_force_nmi()` and the "frame on invalid queue" WARN at
+  `gen1_2/rx.c:1337`.
+- [Phase 2] `dma_rmb()` is `dmb(oshld)` on arm64 (`barrier.h:68`); the
+  generic version is `rmb()`.
+- [Phase 3] `git blame`: the logic comes from `ab697a9f1e73` and
+  `5eae443eb5e2b` (v4.6).
+- [Phase 3] `git log cc014b0cb9b65..origin/master` on `rx.c`: later
+  commits are refactors only, and nothing references this sha.
+- [Phase 4] `b4 dig -a` returned a series match on 01/15 (same Change-
+  Id). A `lei` search found v1 (09-24) and v2 (09-26) of 08/15 with
+  identical diffs, and no replies to 08/15 in either thread.
+- [Phase 5] `git grep`: the only callers are the two NAPI poll
+  functions.
+- [Phase 6] `git describe`: v7.3.6. The file is at `pcie/gen1_2/rx.c`,
+  with the same hunk context as upstream. `git apply --check` with the
+  path rewritten passed.
+- UNVERIFIED: whether the reordering also happens on other arm64 SoCs;
+  the only evidence is the commit's Orin report.
 
 **YES**
 
- Documentation/networking/mctp.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
-index 3bff00c11702e..1b4bffa1ed74d 100644
---- a/Documentation/networking/mctp.rst
-+++ b/Documentation/networking/mctp.rst
-@@ -296,7 +296,7 @@ There are a few possible packet flows in the MCTP stack:
- 	: route lookup
- 	-> rt->output() (== mctp_route_input)
- 	   : sk_key lookup
--	   : stores skb in struct sk_key->reasm_head
-+	   : stores skb in struct mctp_sk_key->reasm_head
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
+index 4631e11f2a964..e1f7c58251527 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
+@@ -1519,6 +1519,11 @@ static int iwl_pcie_rx_handle(struct iwl_trans *trans, int queue, int budget)
+ 	r = iwl_get_closed_rb_stts(trans, rxq);
+ 	i = rxq->read;
  
- 	mctp_pkttype_receive()
- 	: route lookup
++	/* Order the read of the write pointer before any read of the
++	 * completion descriptors and of the RB contents it makes visible.
++	 */
++	dma_rmb();
++
+ 	/* W/A 9000 device step A0 wrap-around bug */
+ 	r &= (rxq->queue_size - 1);
+ 
 -- 
 2.53.0
 
