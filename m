@@ -1,77 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797820872;
-	b=G0K5EQLCccSKi4g5kNU2hDZixJ0m1NT8QvYfVJLEkya+vjOpFIlfRr1qCFlqkOW1xGjN
-	 DcpyxBxrIM6xqxDzdQ2fhTXfwgaKQzuJm7+QD1vOqOxa5uVm+wPw2GOYT4uGjmNJtAxfp
-	 shfo8WoJTOFax/C40Yn9mqv+Hsot+QxrR4iTcqMhuZcamtRpof5wiDFOlmiybNL/creKV
-	 MKPPtm2ZYLdZr6DHKfMWlNaGJwdWMVFtZQZg15kynQCMVMISpomsqpBbg5XbnKjSE8UyM
-	 2nM3B9n6lWzKBNPgmOwYqiQb7YU2rPrAtBNFd7d32gLbeTaL9zh2dkkXvz0sZT79AWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797820872;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iI3XcW2mZAZ4CMrxIID6aMOT1HycrbAQ8h8prsYQMC0=;
-	b=n1afdbf1+9KFCzzUMmhA4/hg3iLc+D+3w80KtZoAeXEeK1heGSKh/TA7SiLd/cDALvqE
-	 ocl2JktOS8KkQ53rJSoWJsNyzNvUhQwVOMg6x0qaXuvAkhB24beYnPk4UzvfUZAY4Muqc
-	 hckxQbOChSb9gDl4j1yIjtkfqbXzVdb/NShdMy5TCzL0hCoESJ1wqNYQ8jFhULMZ4T7sr
-	 IzpEnjDYunjTMtVmGYxEO2mMiWeZUrbk9NgzD0KwWmkIEGIsK6MBKRORVX8U5nOVzn/bn
-	 knjTPtQPlEMDSPmTGSVZg1P5jX0C5DyqKKVnf7nOLSmPY+/MMYQe/9K2qhtNoEfOpqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797821169;
+	b=i86NZPl87JTq0vv+nqaur8Hr/STJSCxQ3P5jHziarlZNrhGXY1bTqFzoW/UE47CcxBiw
+	 dWoPli8DSQPEtniOfl9nm8STU7j1IzU4v5w5Nhdw1wHK0QrqFRUIOONbKW/DF6PbTQGrf
+	 w6+LlR6113MWaOymsYuN/sq5r4+wE0sJDmvUDvXyGQ7xljteWc8iudLG/RN2ZX0ROAkrB
+	 y8uoavcLZmUbqI/gFO76KGQhc3Erp0Sn0VJPOmNxJdvG0cl5iYfM2tciTDBklKsx8AP27
+	 7Dtyv+CIAtSHTeXoLXEuHDJOaIpiWI57nrII3sKvjKaqHPZeyssOENcn9dpDogRBfMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=S2upubEqCbja/3U86WOl8zz0rvOJ1npqVd/66leBsEw=;
+	b=FZH5aVu9GIASDYr5z1yFr2O9cztu/5yLqL3i5EOUAe52XJph8PBJuUCvhITQHfIfnvo/
+	 NLn8hAc3EvDzVixshd5TxM12e6fnzK1jmDJC+bQcMfM54dsm+sLGNOM99MSNTV1GANay+
+	 duk3f4/MqfCFbhjTZU/waijT7XYYZ407KQ2Xb6Jjr8PTnlwX2BhYG4g5GGm4Iii5Lf6Ej
+	 qTdt/OwnmBHXdwSRF7lW+7YQTF7cYzCQMZRpQV88P6G5QcpiF9ZCuILTMq+B+CFxzlj6+
+	 Y1Vvg7ZZYf9/p77CIOLHZzqZswviJPF0c2HgCI+yMfkK0r4Vq9AkJRZFXNDTKo7oPhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CyZlSmtO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84312606A332;
-	Mon, 21 Dec 2026 02:41:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84312606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: f771f8c0fce711f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:33e6840f-4e62-49b4-9a2f-892a36bed61d,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:24275325a38745bd5c2701fce5d0ba7e,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:
-	-3,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA
-	:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f771f8c0fce711f19a56ed5b684f684d-20261221
-X-User: lilinmao@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <lilinmao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1410772612; Mon, 21 Dec 2026 10:41:04 +0800
-From: Linmao Li <lilinmao@kylinos.cn>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: hayeswang@realtek.com,
-	nic_swsd@realtek.com,
-	hsu.chih.kai@realtek.com,
-	mail@birger-koblitz.de,
-	vladimir@vtimofeenko.com,
-	sashal@kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linmao Li <lilinmao@kylinos.cn>
-Subject: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
-Date: Mon, 21 Dec 2026 10:40:59 +0800
-Message-Id: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92610606A332
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 02:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92610606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CyZlSmtO
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b008db1662so27799731fa.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 18:46:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797821167; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o+eWrCls4GJapjYjSxho7YAL06UGFck+2obQoOb1cfHqDhfV7+04rd0Y3d2v3SHxiO
+         rGe8aIb0A3r7fWnDZ8CQ4kPoAn24zcwSc3Pg4MdMfXU2kuJL+B2PM8CsDaQu1Pd3Obcm
+         +wa/5HtThrctwHl8++tufPsdAzAgdkc+gvOjQ4LeMGjOZfXSuspO+vqJFEj6O++GIR8i
+         ZuBfiwIStjG7Odlxl9N09c6e4HJnHqid78GHyMSP6T++BCElaNbmCT3P1w/JE+Y4PItd
+         2WYyDAGUlfS427CVSZgs1J6l2HOwoeyDVEv3TFeOVn4V2DfegD7rRLfBiYbzX/qhj1d2
+         v96Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=S2upubEqCbja/3U86WOl8zz0rvOJ1npqVd/66leBsEw=;
+        fh=WZirhqh65yaE2kREmTdFTTqo22sH/28fbWJi+u6JKYU=;
+        b=KVeuDt7Pme2jMBY5f6UTox6nUJf6fuA33muHzjl/6pr70sJWIC2wvMYZBKSuaJydEz
+         9IhX1I7/7wxMPTvSfgCu/RMOFzDZveH4O/KeOPC8iOOeMK51B/CACu597+cqqxqUwPdW
+         kr0EtL7HIkb9qCk0hOrKj+tQPASS/W4eQ2xPXosrwRJraJ0hdJSvRatXYo1wn2U3v5l9
+         QibFw1P4YiOnyxaWJ6uRpACNFYn7MhYr2USqRnjw6grkB968Wj2anC+djqfIrPCvRtfF
+         RHPsixMk+sqQs1MTAkF5UEHgrVWFTUXuGBr4tOYlmW+szMEu12rdMi60UOsPLZ7csace
+         Osvg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797821167; x=1798425967; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S2upubEqCbja/3U86WOl8zz0rvOJ1npqVd/66leBsEw=;
+        b=CyZlSmtOR+SB0i9XjCFWBqyRHY5z2Q38WHyELrIUBJZIzak3k6E/jCs+pMkVM9RPOz
+         dE77PJukJG4XF0JeimBmog49P9Dmbx1sjMWQazBeUrsjxw0JfPyRYIat2tM92ERyJHeb
+         I/wFg+Uvd6AWLTzG8NfSTPQ5og9D6zUcogD7HOoXC9Jdex5jEMDeia3i57U7xhJko+uN
+         c+ySq6XN+QIcXGexVsjjAna8lQuJvItiEJWcsMDp3YffOw7jRKt+ZwfRrL+04e7ETgR0
+         ryCGs6RMnXMl1MPo2g6bi3bvI96pdYAm0dIPT1yTZ2FEyRhzW60bjvEMxT8KbLd8PqkV
+         F3Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797821167; x=1798425967;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S2upubEqCbja/3U86WOl8zz0rvOJ1npqVd/66leBsEw=;
+        b=zKlVmFN5NwmYYagzCxkMljMO+eDWsmUR9ljyDf5MJylIYQ3dkaSRJY/TfX3mZbxe7Q
+         pw0v+MlvqiTbEukvw70kjk272FNbcrYvh+MpvP3Uz0M8+g5U/NKpCsyngpdR4JZUn2kw
+         QXz55LCyBYbRvyMXqXgh/IUW1JhNPzkH5CdbbjKmztq5k15Zuz5YIMKqcEA6Dj/XA0mW
+         Pam6REbOiY6TDpj3YdUls1gY2EyyCQh96TUqqYe5HM39Pugl+rztm2kGRaQzFZccNIcu
+         LiIZhmYG7WMtUxRJU4/GjnVd9Njk22pXTqz2Esxlm+s2XJ538lvT+LRJr5H/g3zBSy+B
+         umFw==
+X-Forwarded-Encrypted: i=1; AL+hErEPJZS6x04ob9dH3+oIa5wHOVS6wHcnV4aldMeJ0Hew3qdMXX6A2aATB469P53SlwbuZmy3kos=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuMXLzfWEG6w6ZyNScIbWnPH43V2sDzRvIUQULFtYLhCErjQPH
+	BcCBW/2F78xk3duYgQW3Ox5dvP+RX/LWUpVZJEj2CdCckTwLZ2OWOOewG1cbvm4opDYouG46A+e
+	Jiu9q4SbqJI/mztvsHlr5Fpe8nTNWiOQ=
+X-Gm-Gg: AZFdTZc2rq5rK0/mNBdGvlCuYoJGvrkmeMgPoCX8Z56+/hyHCCrL8k5B8Ch4H9024aN
+	xf9v1/Lmr16LmhBsoZyH1cJZ5ki82cWl9lMP3dOak/nyqVBqekbiXeXPFF2SbLISgf+1TfHFDnH
+	XzVmaxUyVv4ABy/ip7m7yPOjppqdL0U6z+YFjONJJR84YfHAaIuYW4JM0/+1oeVwmnJcu29vsrM
+	MbSqf+4w6Xf6W7bTQXtLrWk9FGw822jbou6r3bhZJ0iF2Eb8lgjFqoROS9B+RUX7j3tXWfpStFi
+	DBqBxv8dglkaQJpqK66eGR2gFFUFjPJdq7iVnZrsBcd7Hm2eauqNEV/O9jkxCwEv9MIcOjbzV+m
+	gjiyQxxgRTYvcQnRBw59sYsMaqpUIDWw5uSEW9uMTzna2vObMyj6ZYj8M6A==
+X-Received: by 2002:a05:651c:b27:b0:3ba:b042:f66c with SMTP id
+ 38308e7fff4ca-3be730edbddmr9830611fa.15.1797821166437; Sun, 20 Dec 2026
+ 18:46:06 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 20 Dec 2026 18:46:05 -0800
+In-Reply-To: <ayiG4nNKIp_tp8yn@gondor.apana.org.au>
+References: <20261218023826.81764-1-fanjingbo1@gmail.com> <ayiG4nNKIp_tp8yn@gondor.apana.org.au>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,58 +107,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Jingbo Fan <fanjingbo1@gmail.com>
+Date: Sun, 20 Dec 2026 18:46:05 -0800
+X-Gm-Features: Aa3M54oBzcTHZKAr1Yo6ukz03QcC-QZLRtIJra0YnOQxhbNbNHoJ-z1umfJ2Gwc
+Message-ID: <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+Subject: Re: [PATCH] rhashtable: Serialize table publication with walker registration
+To: Herbert Xu <herbert@gondor.apana.org.au>, Jingbo Fan <fanjingbo1@gmail.com>, 
+	Thomas Graf <tgraf@suug.ch>, Andrew Morton <akpm@linux-foundation.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, linux-crypto@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
+On Mon, Dec 21, 2026 at 09:54:42AM +0800, Herbert Xu wrote:
+> Please explain exactly why this is a problem instead of blindly
+> repeating what KCSAN says.
 
-With that commit, the carrier of an RTL8156B never comes up: the link
-partner sees the link, but the interface stays NO-CARRIER. The commit
-turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
-only triggers a recheck, so the carrier stays off if BMSR keeps
-reporting link down. The reporter confirmed that reverting the commit
-on top of 6.18.68 restores the link.
+If we pick the old table, the rehasher has to take ht->lock to
+invalidate walkers and queue the RCU callback.
 
-This brings back the unknown speed that the first query after link up
-can report, which is less severe than losing the link.
+But rhashtable_rehash_table() can publish new_tbl while the walker
+holds ht->lock, so there's no lock handoff from the publisher.
 
-Fixes: 85b4bc79dde7 ("r8152: Use BMSR to detect the link state")
-Cc: stable@vger.kernel.org
-Reported-by: Vladimir Timofeenko <vladimir@vtimofeenko.com>
-Closes: https://lore.kernel.org/netdev/7069e172-9bbb-4043-9474-fabb27681101@vtimofeenko.com/
-Signed-off-by: Linmao Li <lilinmao@kylinos.cn>
----
- drivers/net/usb/r8152.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+On SMP Alpha, even if we load ht->tbl just once and get new_tbl,
+list_add() can read a value of new_tbl->walkers.next that predates
+INIT_LIST_HEAD().  It uses that pointer to update next->prev.
+The mb() in spin_lock() precedes both loads.
+rcu_dereference_protected() omits READ_ONCE(), which would put
+an mb() between them.
 
-diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index d3bb7ee9c9bf..2077ddfa5eb0 100644
---- a/drivers/net/usb/r8152.c
-+++ b/drivers/net/usb/r8152.c
-@@ -6958,8 +6958,11 @@ static void set_carrier(struct r8152 *tp)
- {
- 	struct net_device *netdev = tp->netdev;
- 	struct napi_struct *napi = &tp->napi;
-+	u16 speed;
-+
-+	speed = rtl8152_get_speed(tp);
- 
--	if (r8152_mdio_read(tp, MII_BMSR) & BMSR_LSTATUS) {
-+	if (speed & LINK_STATUS) {
- 		if (!netif_carrier_ok(netdev)) {
- 			tp->rtl_ops.enable(tp);
- 			netif_stop_queue(netdev);
-@@ -6985,11 +6988,6 @@ static void set_carrier(struct r8152 *tp)
- 			tasklet_enable(&tp->tx_tl);
- 			netif_info(tp, link, netdev, "carrier off\n");
- 		}
--
--		if (rtl8152_get_speed(tp) & LINK_STATUS) {
--			set_bit(RTL8152_LINK_CHG, &tp->flags);
--			schedule_delayed_work(&tp->schedule, 0);
--		}
- 	}
- }
- 
--- 
-2.25.1
+On x86-64 I saw the KCSAN report but no list corruption.
 
+For v2 I'd keep the locking as is and use
+rcu_dereference_check(ht->tbl, lockdep_is_held(&ht->lock)) in
+rhashtable_walk_enter().  This also covers both updates to ht->tbl
+in net-next's rhashtable_flush_and_free().
+
+Thanks,
+Jingbo
