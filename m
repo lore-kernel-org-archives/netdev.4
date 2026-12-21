@@ -1,68 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874186;
-	b=DbYbul8ljcICE4KqpJI9Xo5MIIwIRGzsSwmRhU9DmG5PDMcKkDUWrduJl/x2AwQYXFyI
-	 9ecfb3KrJRZwmQCpnCJLKmyuuyEDWUMOfN8kcCc3gjulfYNNtpSW21/N9egcdC5OL0/dz
-	 T5M2UPlH2hxhXInLOeOiknBV+6XjhcEUKL7UfMereDRAp8IxhdNsfFIQTe3u2lKclNrhv
-	 Ur1gxpRX/DsSNUDT1j0vebfgJDYviBBsDOrYBbcY+m/AeLWg6/eOqomQe2qQtuKw/PXgu
-	 ZvmBHlB1ezx93oeodmx1rxShb/taJSV2j832CGMV3i92Odadurh7mFC5in5CDMxqfWA==
+	t=1797874181;
+	b=Pi10zLQeiiELTYwR2WepnKYFWVNPmPzM3qXZN1hNLC/ocgUJTNQNf8oQerr6OUBMiKM1
+	 +mFJ3C+IDO3tCMVPm/Qdh0uz4BsDlXzrIFn9v6+lcF9ECj9y32y5YFCBiM4f5sDMPkKoO
+	 mymFdCBZmKt3OFLzNRcQRVvrKCOFQV2gMIY+oy01TfDQTcPZSpylL370RsR7ke+qKyGK1
+	 jPkiPRcpatvpZs0vfRvsSija8eEQn9ZW4Qtl+5sgXy8PW9G3vdGRFC2LW7e/QmA8vXy9r
+	 c60jrBptqmfdNS6idobzLUyuA/2gUGWNcDRPpBCAbJOVeMBAZRl8h2bZLgZRcSNqcnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sgxPBAvbkx/yvwzGcxpMOHACKXC7Qrl4fMvMJnldQV8=;
-	b=PqudhOOi8wN63TcILKSlFop3YG4Aikn9zcKGc9R/jisTRt++gFA5hwUwyZIhN4HQZNgk
-	 Hye2FJLk1goXp2sypKduNDrY+DmF++GGh82lm/T+enR3K+49IF3mT8IouKLgqboQ3Vxk2
-	 Q7GI/4P1djd1DrSB9Dq9Bp9PNyd/ZC2BTorXOOmf1VJILo2xZ6MSHtOEIG8AD+2U+4Ty9
-	 MHkMEKtGsCCRjZpnoxlbeLdlTbBIfpNgfrTjYVYz5mVL4WsjspAgHmkWbUk3dhg42HIrB
-	 bk2Un1nG1nALeXYkchj6XV80WwYTwLpolK60KrPal6LacPPjSP1Kctt8cK0NiPDkfHw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=KqkH2lLCgt15UoDoJqGSwDgyE2O5QvbDWnJ4+xvyRQ8=;
+	b=P+Mkvtal1mLcTZPRruaHvYDRin5Zs2mLEiyGZL8IzU00D5ob/4Bv9qhnXnHYzIS6cExG
+	 6gQcxkM5gJNQr0azciPWs7NW9G3dGa2poq8XycmkGXzDJEepfiTf0SmmVZtL80r1dh0UX
+	 mjY77I/7JsPifiCGt1MUU1YZ3B9pHQa7BgkJTq0ZsKxUvctPNEwWsTF4fKElwUsmKyrRK
+	 RoC0IgBcCc4BozJdsTDYsBrEE4VUTBm3y/2icCwsSoiA+n6DsNH942kxwZ0/POi6GQu7X
+	 HtmG2aacg6BRJdbgR8ioJMCibSHjsx2Xxrh2Bh9D5jpbvggkdjKLTVfL2fNhzDChlVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E7PTwHF/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI7Klc5l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB4960F2741;
-	Mon, 21 Dec 2026 17:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882046078BDE;
+	Mon, 21 Dec 2026 17:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7PTwHF/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4121F000DE;
-	Mon, 21 Dec 2026 17:29:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI7Klc5l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802841F000D9;
+	Mon, 21 Dec 2026 17:29:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874186;
-	bh=sgxPBAvbkx/yvwzGcxpMOHACKXC7Qrl4fMvMJnldQV8=;
+	s=k20260515; t=1797874181;
+	bh=KqkH2lLCgt15UoDoJqGSwDgyE2O5QvbDWnJ4+xvyRQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E7PTwHF/Z7GEbhz++vJLR7WvjN8qHOCagoG6pFSata5dCLofMK/Nr8DYpmZlloll4
-	 lj1wvfPRkseS7mVLoP92MI+HopI0FrbGxJUnIJzgaOik74X40aaQvvAJbKZI1vBGca
-	 2JBg2BuqEw+0XMmwVpC1Bw4OAuowzJv67/Z5AetceMzukweBVtlqorYD/A7HaePXzj
-	 9H2XFccrLN5Yg+9M/BSc/33sz3tUC8mDPRjBuF58Q6urefzdZrseAXiUAh08MmOSb4
-	 zjTXOnxKD/CMkkpGmbfaqZKsL2sMkf+v4mz83o2Xmlv6NttEPQxFiXHZrFyfQtyL2D
-	 a7mcsCFYBwUKQ==
+	b=MI7Klc5llpCWG5n/S2jHljLthPlKbn5PkCap93noVt4r1JpG5xRp7lWp9/EngxIKa
+	 aRh3t8Q3qlyz199jpisMOYnOZcT4cd4rZNXHsm6RwAMdjp9NgwIcWpAdXb/ImxcHLi
+	 8MoM1n5aTOFNO+VHOhku+n7hgMCFpMKg7KZd1gaQq1muRX3RFEeJ58CC/8dVb+bGVh
+	 9lJUbsLjQD1JnnkGRBLyt8r4eg+3ZKF4H19hTpMktLo/du/S8kqTnk7bH6IMksJlj9
+	 NSS5LNzRS6sx5HRZzIUtuOwu4zhxTr3zQQmqS2YdkWrZz3ZQSdmzV1L06w+ApLgMQN
+	 orgAFhYgv9eyA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tapio Reijonen <tapio.reijonen@vaisala.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Jerry Ray <Jerry.Ray@microchip.com>,
-	Tristram Ha <Tristram.Ha@microchip.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: =?UTF-8?q?Fran=C3=A7ois=20Roux?= <franzelfranzel@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Dale Whinham <daleyo@gmail.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	woojung.huh@microchip.com,
-	UNGLinuxDriver@microchip.com,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: dsa: microchip: enable the SGMII port of the KSZ9897S
-Date: Mon, 21 Dec 2026 11:57:20 -0500
-Message-ID: <20261221171316.1184659-525-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: ath12k: skip hardware rfkill setup on Microsoft Surface devices
+Date: Mon, 21 Dec 2026 11:57:18 -0500
+Message-ID: <20261221171316.1184659-523-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,488 +72,300 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+From: François Roux <franzelfranzel@gmail.com>
 
-[ Upstream commit 3037c2f6a9de3af9775427059546e705237f6723 ]
+[ Upstream commit 5949d1910f13c20f6ebcd26eec9e0c02cb4951aa ]
 
-The KSZ9897 has an SGMII/1000BASE-X capable port 7, but its chip_info
-entry never set .sgmii_port. ksz_has_sgmii_port() is therefore false,
-ksz9477_pcs_create() is never called and ksz9477_phylink_mac_select_pcs()
-returns NULL for port 7, so a phy-mode = "sgmii" or "1000base-x" link on
-that port cannot come up.
+On the Microsoft Surface Pro 11 and Surface Laptop 7 (X1E80100), the
+WCN7850 hardware rfkill input reads as "radio off" and the OS has no
+way to control it. ath12k enables hardware rfkill handling, so Wi-Fi
+stays hard-blocked:
 
-Only the KSZ9897S has that port; the KSZ9897R has a second RGMII port
-instead. Both report chip ID 0x00989700, so the port cannot be enabled
-from the chip ID alone, and enabling it unconditionally breaks the
-KSZ9897R badly: ksz9477_setup() propagates the failure of
-xpcs_create_pcs_mdiodev() on a part without an XPCS, so the switch as a
-whole stops probing.
+  iwd: Error bringing interface 4 up: Operation not possible due to RF-kill
 
-The variants do differ in the read-only bit 7 of the port 7 XMII control
-0 register, which reads one on the KSZ9897S and zero on the KSZ9897R.
-Compare the KSZ9897S data sheet DS00002394C section 5.2.4.1 with the
-KSZ9897R data sheet DS00002330D section 5.2.3.1.
+ACPI platforms can opt out through ath12k_acpi_get_disable_rfkill(),
+but DT platforms cannot. A DT property was proposed for this and
+rejected, because it describes what the OS should do rather than the
+hardware. The suggested alternative was to handle these machines in
+the driver until a connector binding can describe a broken rfkill line.
 
-Read that bit in ksz_switch_register() and use it to select a KSZ9897S
-chip_data entry, which is the KSZ9897 one plus .sgmii_port = 7, with
-port 7 no longer marked as supporting MII, RMII and RGMII. On the
-KSZ9897S that port is permanently an SGMII port and only its
-differential pairs are brought out, so advertising the xMII modes on it
-would let phylink accept a mode the driver never programs:
-ksz_phylink_need_config() skips the XMII control registers for the SGMII
-port. The KSZ9477, which also has SGMII on port 7, is described the same
-way. See DS00002394C section 4.11.
+Add a table of board compatibles and hardware revisions on which
+hardware rfkill is known to be unusable, and skip the rfkill setup
+there. Other affected machines then only need a new table entry.
 
-KSZ9897S_CHIP_ID selects that chip_data entry and nothing else.
-dev->chip_id keeps the KSZ9897 chip ID that both parts report, so no
-other chip ID comparison has to know about the variant,
-ksz_check_device_id() is unchanged, and a device tree naming the KSZ9897
-keeps matching whichever part is fitted. No binding change is needed and
-existing device trees keep working.
+Tested on a Surface Pro 11 (microsoft,denali) with next-20260929,
+booted with the unmodified mainline DTB: the interface is no longer
+blocked and connects. The Surface Laptop 7 entries (microsoft,romulus13
+and microsoft,romulus15) are based on reports from Jérôme de Bretagne
+and Dale Whinham. I have not tested them.
 
-Tested on a KSZ9897S with a 1000BASE-LX fibre SFP on port 7: bit 7 of
-the port 7 XMII control 0 register reads one, the switch is identified
-as a KSZ9897S and the PCS is created. The port advertises
-1000baseX/Full, clause 37 in-band autonegotiation completes against the
-link partner, and the link comes up at 1Gbps/full duplex and passes
-traffic.
-
-Suggested-by: Nicolai Buchwitz <nb@tipi-net.de>
-Suggested-by: Jerry Ray <Jerry.Ray@microchip.com>
-Suggested-by: Tristram Ha <Tristram.Ha@microchip.com>
-Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260904-ksz9897-sgmii-port-v5-1-9bd4a0381aa8@vaisala.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://lore.kernel.org/all/2ixwny6hzumlqmok5cjwutvtk7nzmx4t3dhxc44ao4l2u755pj@n6m7jyxf2o62/
+Suggested-by: Manivannan Sadhasivam <mani@kernel.org>
+Assisted-by: LLM
+Signed-off-by: François Roux <franzelfranzel@gmail.com>
+Tested-by: Dale Whinham <daleyo@gmail.com>
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261006062728.45007-1-franzelfranzel@gmail.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3037c2f6a9de` to the checked-out **Linux v7.3.6** tree. Its
-driver already has the code to operate the KSZ9897S serial port, but its
-chip table prevents that code from running. The patch applies cleanly
-and the patched driver builds. The author’s hardware test demonstrated
-the user-visible result: a 1000BASE-LX link on port 7 negotiated at 1
-Gb/s full duplex and passed traffic.
+I recommend **YES** for v7.3.6. This is a hardware quirk: without it,
+Wi-Fi never comes up on the Surface Pro 11 and Surface Laptop 7, and
+both boards' device trees already ship in this tree. The patch applies
+cleanly and only changes behaviour on those three boards.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `net: dsa: microchip`. Action `enable`. The
-  stated intent is to make physical port 7 usable on the KSZ9897S while
-  preserving the KSZ9897R’s second parallel MAC interface.
-- **1.2 Record:** `Suggested-by` Nicolai Buchwitz `<nb@tipi-net.de>`,
-  Jerry Ray `<Jerry.Ray@microchip.com>`, and Tristram Ha
-  `<Tristram.Ha@microchip.com>`. `Signed-off-by` Tapio Reijonen
-  `<tapio.reijonen@vaisala.com>`. `Reviewed-by` Linus Walleij
-  `<linusw@kernel.org>`. `Signed-off-by` Jakub Kicinski
-  `<kuba@kernel.org>`. The commit has one `Link` trailer. It has no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. The author describes the hardware test in the body. [Link
-  trailer — v5
-  submission](https://patch.msgid.link/20260904-ksz9897-sgmii-
-  port-v5-1-9bd4a0381aa8@vaisala.com)
-- **1.3 Record:** Both variants report `0x00989700`. The shared
-  descriptor leaves `sgmii_port` zero, so switch setup skips PCS
-  creation and phylink cannot select a PCS for port 7. The symptom is
-  loss of the S variant’s SGMII/1000BASE-X link. Unconditionally setting
-  the field would introduce a different failure on the R variant: a
-  failed XPCS probe would abort setup of the whole switch. The message
-  names no affected kernel release.
-- **1.4 Record:** The word *enable* describes a hardware capability
-  correction. The driver already recognizes the switch and implements
-  both serial modes. The missing piece is identifying which port
-  hardware is fitted.
+- **1.1 Subject.** Record: `wifi: ath12k:`, verb "skip". It makes the
+  driver ignore the hardware rfkill input on Microsoft Surface X1E
+  machines.
+- **1.2 Tags.** Record:
+  - Link: the 2025-12 DT-property thread.
+  - Suggested-by: Manivannan Sadhasivam.
+  - Assisted-by: LLM.
+  - Tested-by: Dale Whinham (Surface Pro 11 X1E/OLED).
+  - Reviewed-by: Baochen Qiang (Qualcomm ath12k).
+  - Signed-off-by: Jeff Johnson, the ath maintainer, who applied it.
+  - No syzbot report and no Fixes: tag.
+- **1.3 Body.** Record: on the Surface Pro 11 and Surface Laptop 7 the
+  WCN7850 rfkill input always reads "radio off" and the OS can't change
+  it. Wi-Fi is therefore permanently hard-blocked: `iwd: ... Operation
+  not possible due to RF-kill`. ACPI platforms can already opt out; DT
+  platforms had no way to.
+- **1.4 Hidden fix?** Record: it's an openly described hardware
+  workaround (a quirk), not a disguised fix.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** `drivers/net/dsa/microchip/ksz_common.c` changes by
-  `+60/−1`, `drivers/net/dsa/microchip/ksz_common.h` by `+5/−0`, and
-  `include/linux/platform_data/microchip-ksz.h` by `+1/−0`. Total
-  `+66/−1`. `ksz_switch_register()` is the only function changed.
-- **2.2 Record:** The six hunks add the S descriptor, declare a lookup
-  ID, replace the direct chip-ID lookup with a conditional register
-  read, add the S model index, define the register and bit, and add the
-  synthetic lookup ID. Comparing the descriptors field by field, only
-  the ID, name, `sgmii_port`, and port 7’s MII/RMII/RGMII flags differ.
-  Port 6 retains its parallel modes.
-- **2.3 Record:** This is a hardware identification and capability bug.
-  At address `0x7300`, read-only bit 7 is one on S and zero on R. The S
-  data sheet also identifies port 7 as permanently serial. The patch
-  uses the bit to select driver data and retains the physical ID in
-  `dev->chip_id`, which is what `ksz_check_device_id()` compares against
-  firmware or platform data. [S data sheet, §§4.11 and 5.2.4.1](https://
-  www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/Data
-  Sheets/KSZ9897S-Data-Sheet-DS00002394C.pdf) · [R data sheet, §5.2.3.1]
-  (https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocum
-  ents/DataSheets/KSZ9897R-Data-Sheet-DS00002330D.pdf)
-- **2.4 Record:** The new read is confined to KSZ9897 registration. A
-  read error aborts probe, and a subsequent PCS initialization error
-  aborts setup on an identified S. On a successful read of an R, the
-  original descriptor remains selected. The patch changes neither packet
-  handling nor locking.
+- **2.1 Scope.** Record: one file,
+  `drivers/net/wireless/ath/ath12k/core.c`, +32/-0. It adds a static
+  table and `ath12k_core_rfkill_is_broken()`, plus a 2-line early return
+  in `ath12k_core_rfkill_config()`.
+- **2.2 Before and after.** Record:
+  - Before: on WCN7850 the driver configures the rfkill GPIO in firmware
+    with `WMI_PDEV_PARAM_HW_RFKILL_CONFIG`. Firmware then reports "radio
+    off", and `ath12k_rfkill_work()` calls
+    `wiphy_rfkill_set_hw_state(..., true)`.
+  - After: on boards matching `microsoft,denali`, `microsoft,romulus13`
+    or `microsoft,romulus15` with hw_rev WCN7850_HW20, the function
+    returns 0 before configuring rfkill. That is the same path the
+    existing `ath12k_acpi_get_disable_rfkill()` opt-out already takes.
+- **2.3 Category.** Record: (h) a hardware workaround in the form of a
+  board-compatible quirk table.
+- **2.4 Quality.** Record: obviously correct and minimal. On non-DT
+  systems `of_machine_is_compatible()` returns false, so nothing changes
+  there. The worst case on a matching board is that a real hardware
+  rfkill line would be ignored, which is no worse than the ACPI opt-out.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** `45316818371d` introduced generic KSZ9897 support in
-  v4.19. Blame traces the common table and lookup to `462d525018f0` and
-  the parallel-mode flags to `65ac79e18120`, both first present in
-  v5.19. The relevant PCS omission dates to `e8c35bfce4c1` in v6.16: it
-  introduced `sgmii_port` and the PCS path, enabling KSZ9477 and LAN9646
-  while leaving KSZ9897 unset. These are provenance dates, not separate
-  backport verdicts.
-- **3.2 Record:** There is no `Fixes` target to follow. I inspected the
-  introducing diffs and verified the PCS prerequisite is an ancestor of
-  local `HEAD`.
-- **3.3 Record:** Recent local changes include KSZ8765 fiber detection,
-  KSZ8463 PTP work, and KSZ9477 setup refactoring. `7c494a10f937`, which
-  placed the PCS creation check in `ksz9477_setup()`, is in this tree.
-  The candidate is a single patch.
-- **3.4 Record:** A path-limited author search found no earlier
-  Microchip DSA commit by Tapio Reijonen at local `HEAD`. Upstream
-  history also shows his later, separate IRQ mutex fix, `ba1dc196502f`.
-  The KSZ section of `MAINTAINERS` names Woojung Huh and Microchip’s
-  driver group.
-- **3.5 Record:** The required port helpers, capability callback, XPCS
-  creation function, phylink selector, and Kconfig selection of
-  `PCS_XPCS` are all present. No prerequisite backport was identified.
+- **3.1 Blame.** Record: `ath12k_core_rfkill_config()` and WCN7850
+  hardware rfkill support came from 004ccbc0dd49c (v6.7 cycle). The ACPI
+  opt-out came from c6a7c0b09d5f4 (v6.15 cycle). The bug has existed
+  since the Surface DTs landed: Surface Laptop 7 via 09d77be56093b
+  (v6.12 cycle) and Surface Pro 11 via 0d72ccaa1e840 (2026 cycle).
+- **3.2 Fixes: target.** Record: there isn't one. The trigger is the
+  board wiring combined with the 6.7 rfkill support.
+- **3.3 Related changes.** Record: standalone. The surrounding RXDMA
+  ring commits (643f0bf936176, 15f7603b69a83) don't touch this code.
+- **3.4 Author.** Record: this is the author's only commit in mainline.
+  The fix was suggested by Mani and reviewed and applied by Qualcomm
+  ath12k maintainers.
+- **3.5 Dependencies.** Record: needs only `of_machine_is_compatible()`,
+  `ATH12K_HW_WCN7850_HW20` and `ab->hw_rev`. All are present here, and
+  `linux/of.h` is already included.
 
-### Phase 4 — Mailing list and hardware evidence
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched v5 by patch ID. `b4 dig -a` returned
-  v2–v5, and the archived thread supplied v1. V1 was reposted after
-  queue overflow. Buchwitz identified the R probe problem in v2, and
-  Reijonen requested its withdrawal. V3 distinguished S from R. V4
-  removed invalid parallel modes from S port 7. V5 incorporated Ha’s
-  suggestion to preserve the physical chip ID. V5 was the latest
-  revision found. [V2 discussion](https://lore.kernel.org/r/462378b275d6
-  0c704bd0d97d6383c528@tipi-net.de) · [V5 revision
-  history](https://lore.kernel.org/r/20260904-ksz9897-sgmii-
-  port-v5-1-9bd4a0381aa8@vaisala.com)
-- **4.2 Record:** `b4 dig -w` confirmed both listed KSZ maintainers, the
-  DSA and networking reviewers, Russell King, `netdev`, and `linux-
-  kernel` were recipients. Linus Walleij explicitly reviewed v5. The v5
-  review bot raised one valid caveat: board code supplying the new
-  synthetic ID as `ksz_platform_data.chip_id` would fail the physical-ID
-  check with `-ENODEV`. Existing board descriptions using the shared ID
-  continue to match. I found no human rejection of v5. [V5 review
-  thread](https://lore.kernel.org/netdev/20260904-ksz9897-sgmii-
-  port-v5-1-9bd4a0381aa8@vaisala.com/T/)
-- **4.3 Record:** The author tested an S with a 1000BASE-LX SFP,
-  observed PCS creation and Clause 37 negotiation, and passed traffic.
-  He also relayed Microchip’s confirmation that `0x7300` reads `0xf8` on
-  S and `0x78` on R. He explicitly said he had no R sample. I found one
-  documented S-board test and no independent count of affected users.
-  [Vendor confirmation relayed by the author](https://lore.kernel.org/r/
-  e2feeb88-8e4d-4b00-93db-2305a59b77ce@vaisala.com)
-- **4.4 Record:** V1–v5 are revisions of one patch. The v3 review also
-  identified a pre-existing PCS teardown omission, verified against the
-  local code in Phase 8. [V3 review](https://lore.kernel.org/r/178836911
-  986.3394541.10513395709262597554@kernel.org)
-- **4.5 Record:** The stable-list search for `KSZ9897*` and `SGMII` in
-  the subject returned no matches. A broader `KSZ9897S` search found
-  unrelated IRQ mutex and EEE traffic. I found no stable-specific
-  technical objection or nomination for this port fix.
+- **4.1 Submission.** Record: `b4 dig` found v2 at
+  20261006062728.45007-1-franzelfranzel@gmail.com, and v2 is the applied
+  version. v1 was a single-board check; Jeff asked for a table.
+- **4.2 Reviewers.** Record: Jeff Johnson, Mani, Krzysztof, Konrad,
+  Bjorn, ath12k, linux-wireless and linux-arm-msm were all on Cc.
+  Baochen Qiang gave a Reviewed-by and Dale Whinham a Tested-by.
+- **4.3 Bug report.** Record: the linked thread is the rejected
+  `disable-rfkill` DT property from the Surface Pro 11 v5 series (Dec
+  2025).
+  - Bryan O'Donoghue and Krzysztof said it should be handled in the
+    driver.
+  - Mani proposed this exact driver hack until the M.2 connector binding
+    exists.
+  - Jérôme cited linux-surface issue #1590 for the Laptop 7 and wrote
+    that Wi-Fi had not worked "for 10 months" for SP11/SL7 users.
+- **4.4 Later objection.** Record: on 2026-10-12, after the patch was
+  applied, Konrad and Krzysztof said they don't like a board-compatible
+  table and suggested a DT property such as `qcom,wl-disable-pin-
+  grounded` instead. Jeff shared the concern. There was no NAK and no
+  revert: the table is still in linux-next (630059a5a6323, 2026-11-09).
+- **4.5 Stable discussion.** Record: a lore search of the stable list
+  found nothing.
 
-### Phase 5 — Code semantics
+## Phase 5: Semantic analysis
 
-- **5.1 Record:** `ksz_switch_register()` changes. `ksz_switch_chips[]`
-  provides the new data consumed by existing setup and phylink
-  functions.
-- **5.2 Record:** The direct callers are `ksz_spi_probe()`,
-  `ksz9477_i2c_probe()`, and `ksz8863_smi_probe()`. The SPI and I²C
-  tables match `microchip,ksz9897`. The added read executes in device
-  probe context. [SPI match](./drivers/net/dsa/microchip/ksz_spi.c#L268)
-  · [I²C match](./drivers/net/dsa/microchip/ksz9477_i2c.c#L99)
-- **5.3 Record:** Registration detects the hardware ID, reads the
-  discriminator through `ksz_read8()`, looks up the descriptor, checks
-  the expected ID, and registers the DSA switch. `ksz9477_setup()` calls
-  `ksz9477_pcs_create()` when `sgmii_port > 0`. That function creates
-  the MDIO-backed XPCS and stores the returned PCS on the port. [Local
-  PCS creation](/home/sasha/linux-
-  cve/drivers/net/dsa/microchip/ksz9477.c:321) · [Local setup
-  gate](/home/sasha/linux-cve/drivers/net/dsa/microchip/ksz9477.c:1696)
-- **5.4 Record:** The verified path is bus probe → switch registration →
-  DSA tree setup → `ksz9477_setup()`. During port configuration, DSA
-  obtains the interface capabilities and phylink calls
-  `ksz9477_phylink_mac_select_pcs()`. That callback returns the port PCS
-  for SGMII or 1000BASE-X on the designated port. The user observes the
-  result as Ethernet connectivity. [DSA port
-  configuration](/home/sasha/linux-cve/net/dsa/port.c:1617) · [PCS
-  selection](/home/sasha/linux-
-  cve/drivers/net/dsa/microchip/ksz9477.c:2176)
-- **5.5 Record:** The local KSZ9477 entry already combines `.sgmii_port
-  = 7` with disabled parallel modes on port 7. LAN9646 also uses the
-  existing PCS path, although its parallel-mode flags differ. The
-  KSZ9477 entry is the closer precedent. [Local KSZ9477
-  descriptor](/home/sasha/linux-
-  cve/drivers/net/dsa/microchip/ksz_common.c:1380)
+- **5.1 Functions.** Record: `ath12k_core_rfkill_config()` and the new
+  `ath12k_core_rfkill_is_broken()`.
+- **5.2 Callers.** Record: `ath12k_core_device_setup()`, which runs once
+  at every device bring-up and firmware recovery.
+- **5.3 Callees.** Record: `ath12k_mac_rfkill_config()` returns
+  -EOPNOTSUPP when `rfkill_pin == 0`. In `wifi7/hw.c` only WCN7850 HW20
+  has `rfkill_pin = 48`, so the table's hw_rev match is the only chip
+  this path can affect anyway.
+- **5.4 Reachability.** Record: it runs on every boot of these laptops,
+  with no user action needed.
+- **5.5 Similar code.** Record: the same pattern as the existing ACPI
+  `disable_rfkill` opt-out.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138e`; the Makefile independently reports 7.3.6. The local
-  KSZ9897 entry advertises parallel modes on port 7 and omits
-  `sgmii_port`. Registration looks up only the shared chip ID. [Local
-  descriptor](/home/sasha/linux-
-  cve/drivers/net/dsa/microchip/ksz_common.c:1455) · [Local
-  lookup](/home/sasha/linux-
-  cve/drivers/net/dsa/microchip/ksz_common.c:3936)
-- **6.2 Record:** The upstream diff passed `git apply --check` on this
-  checkout and applied unchanged to an isolated copy. Against the
-  candidate’s parent, the local `ksz_common.c`, `ksz9477.c`, and
-  platform-data header are identical. The common header differs only in
-  an unrelated KSZ8 register value. The patched Microchip driver, SPI
-  and I²C front ends, and XPCS object compiled successfully for x86-64
-  with DSA enabled.
-- **6.3 Record:** Local source inspection and path-limited history
-  searches found no equivalent S/R discriminator or alternate fix for
-  the missing PCS. No backport adjustment is required.
+- **6.1 Buggy code present?** Record: yes. The tree is v7.3.6, and
+  `ath12k_core_rfkill_config()` here is identical to the pre-patch
+  mainline version. Both Surface DTs are present: `x1-microsoft-
+  denali.dtsi`, `x1e80100-microsoft-denali-oled.dts`,
+  `x1p64100-microsoft-denali.dts` and `x1e80100-microsoft-
+  romulus13/15.dts`. All of them carry the compatibles in the table.
+- **6.2 Apply.** Record: `git apply --check` of 5949d1910f13c succeeds
+  cleanly (exit 0).
+- **6.3 Related fixes already here?** Record: none. There is no DT
+  property or other workaround in this tree.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **Peripheral, hardware-specific.** This is the
-  Microchip DSA Ethernet switch driver. The functional benefit applies
-  to KSZ9897S users; both KSZ9897 variants execute the new probe read.
-- **7.2 Record:** The last 20 local Microchip DSA commits show active
-  development, including IRQ operations, PTP, fiber detection, and setup
-  changes. The descriptor and PCS mechanisms used by this patch predate
-  that recent work.
+- **7.1** Record: a wireless driver (ath12k, WCN7850), rated IMPORTANT.
+  It is the standard Wi-Fi chip on Snapdragon X laptops.
+- **7.2** Record: the driver is very actively developed.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is systems using KSZ9897S port
-  7 for a serial Ethernet link. A board using the R variant needs its
-  existing parallel-port behavior preserved.
-- **8.2 Record:** The omission takes effect whenever the driver sets up
-  an S. Link loss is observable when the board uses port 7 in SGMII or
-  1000BASE-X mode. The failure is deterministic. The traced path starts
-  at hardware probe; no unprivileged-user trigger was identified.
-- **8.3 Record:** **High functional impact for the affected port.** A
-  physical Ethernet interface cannot carry traffic. The whole-switch
-  probe failure discussed during review was a defect in the earlier
-  unconditional proposal.
-- **8.4 Record:** **High benefit for affected boards, low-to-moderate
-  regression risk.** The added probe read can fail, and enabling PCS
-  creation also exposes S boards to an existing teardown leak. Local
-  XPCS creation allocates a `dw_xpcs` and takes an MDIO-device
-  reference. The KSZ teardown path has no matching `xpcs_destroy_pcs()`
-  call, so a successful creation followed by unbind leaves those
-  resources unreleased. This is a per-teardown cost, while the missing
-  capability prevents every affected link from operating. [XPCS
-  ownership](/home/sasha/linux-cve/drivers/net/pcs/pcs-xpcs.c:1509) ·
-  [KSZ teardown](/home/sasha/linux-
-  cve/drivers/net/dsa/microchip/ksz_common.c:2567)
+- **8.1 Who is affected.** Record: owners of the Surface Pro 11 and
+  Surface Laptop 7 (13" and 15") running mainline DTs.
+- **8.2 Trigger.** Record: every boot; the bug is deterministic.
+- **8.3 Severity.** Record: Wi-Fi is completely unusable, and these
+  machines have no Ethernet. HIGH for those users.
+- **8.4 Ratio.** Record: high benefit for an affected population and
+  very low risk. The change is 32 additive lines, inert on every other
+  board, and reuses an existing opt-out path.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the local defect, existing
-  PCS implementation, documented variant bit, successful S-board traffic
-  test, clean application, and successful build. Evidence against is the
-  additional probe failure point, the misleading platform-data constant,
-  and the teardown leak newly reachable on S. **Unverified:** a full v5
-  probe and traffic test on R, an SGMII-mode traffic test distinct from
-  the fiber test, and a hardware run on the locally built kernel.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**For backporting:**
+- Hardware quirk with a real-world report and a Tested-by.
+- Reviewed by Qualcomm and applied by the maintainer.
+- All target boards are already supported in 7.3.
+- Applies cleanly and has no dependencies.
+- No new API or uAPI.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Both data sheets support the
-discriminator. The author passed traffic on S, and the local patched
-driver compiled. |
-| 2. Real user-visible bug | PASS | The local descriptor prevents PCS
-creation for a physical serial port. |
-| 3. Important issue | PASS | Complete loss of connectivity on that
-port. |
-| 4. Small and contained | PASS | 67 changed lines, one function, one
-driver family. The default three-line-context diff spans 103 hunk-body
-lines, just over the documented 100. The identical edits with two
-context lines span 91 and also apply cleanly. |
-| 5. No new feature or userspace API | PASS | Corrects the descriptor
-for existing hardware using existing PCS operations and DT bindings. The
-new enum constant is in a kernel platform-data header. |
-| 6. Applies to this tree | PASS | Unmodified apply check and targeted
-patched build both succeeded. |
+**Against backporting:**
+- The Laptop 7 entries are untested by the author; both test reports are
+  on the Surface Pro 11.
+- Konrad and Krzysztof argued after merge for a DT-property approach.
+  That may eventually replace the table, but nothing has been reverted
+  and the table works as-is.
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  capability correction**. The synthetic lookup ID distinguishes
-  variants inside an existing driver.
-- **9.4 Record:** For v7.3.6, restoring a tested physical link outweighs
-  the probe and teardown risks. The final revision includes the
-  discriminator needed to protect R boards.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (Surface Pro 11 tested by the
+   author and Dale Whinham).
+2. Fixes a real bug: PASS (Wi-Fi permanently hard-blocked).
+3. Important issue: PASS (hardware is unusable).
+4. Small and contained: PASS (+32 lines, one file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS (clean).
 
-### Verification
+**Exception category:** hardware quirk or workaround.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in upstream history reachable from
-`v7.4-rc1` after the older local `master` returned no match. Read the
-full commit and trailers. |
-| 2 | Read every hunk, ran `git show --numstat` and `git diff-tree
---check`, and compared both descriptors field by field. Verified the
-register and port capabilities against both Microchip data sheets. |
-| 3 | Blamed the descriptor, flags, lookup, hardware ID, helpers, and
-setup gate. Read the introducing commits. Used tag-boundary and `HEAD`
-ancestry checks plus path-limited file, author, and function history. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access to lore
-failed; the downloaded mbox and `lei` recovered all five revisions and
-their replies. Repeated the stable search restricted to the stable
-archive. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
-reads to verify all three registration callers, the two applicable bus
-matches, DSA setup, port capabilities, PCS selection, and sibling
-descriptors. |
-| 6 | Verified tag, SHA, Makefile, preimage differences, and clean
-application. Enabled DSA, XPCS, SPI, and I²C in an isolated build
-configuration. Checked the resulting ELF objects, archive membership,
-and compiler dependencies on the patched headers. The reviewed files in
-the checkout remained clean. |
-| 7 | Read the KSZ and networking `MAINTAINERS` entries, driver Kconfig,
-and the 20 most recent subsystem commits. |
-| 8 | Traced the probe error returns, XPCS allocation and reference
-acquisition, KSZ port and switch teardown, and `phylink_destroy()`.
-Hardware runtime evidence is limited to the tests and register
-observations identified above. |
-| 9 | Read the checked-out stable rules, counted default and reduced-
-context hunks, and verified that both representations apply. The verdict
-concerns only `1a0388846138e`. |
+## Verification
+
+- [Phase 1] `git show 5949d1910f13c`: tags as listed; the commit is in
+  origin/master (7.4 cycle, next-20261013).
+- [Phase 2] Read the diff and the local `ath12k_core_rfkill_config()`
+  (core.c:77-99), `ath12k_mac_rfkill_config()` (mac.c:9947) and
+  `ath12k_rfkill_work()` (core.c:1405).
+- [Phase 3] `git describe --contains`: 004ccbc0dd49c is in the 6.7
+  cycle, c6a7c0b09d5f4 in 6.15, and the Surface DTs are 09d77be56093b
+  and 0d72ccaa1e840.
+- [Phase 3] No follow-up commit with Fixes: 5949d1910f13 in
+  origin/master or linux-next.
+- [Phase 4] `b4 dig -c`: found the v2 thread. Read the replies: Tested-
+  by from Dale, Reviewed-by from Baochen, and Jeff's "Applied".
+- [Phase 4] `lei q` on the Link: msgid returned 36 messages. I read
+  Bryan, Krzysztof, Hans, Mani and Jérôme's 2025 replies and the
+  2026-10-12/13 objections from Konrad, Krzysztof and Jeff.
+- [Phase 4] linux-next/master (2026-11-09) still contains the table;
+  there is no revert.
+- [Phase 4] Stable-list lore search: 0 matches. A wider lore subject
+  search timed out, so that part is UNVERIFIED.
+- [Phase 5] `grep rfkill_pin`: only the WCN7850 entry (`wifi7/hw.c:508`)
+  has a non-zero pin. `ATH12K_HW_WCN7850_HW20` is set in
+  `wifi7/pci.c:149`.
+- [Phase 6] `git describe HEAD` is v7.3.6. The Surface DTs and
+  compatibles are present, and `git apply --check` exits 0.
+- UNVERIFIED: whether the Surface Laptop 7 rfkill line behaves exactly
+  like the Surface Pro 11's. This relies on user reports and linux-
+  surface issue #1590.
 
 **YES**
 
- drivers/net/dsa/microchip/ksz_common.c      | 61 ++++++++++++++++++++-
- drivers/net/dsa/microchip/ksz_common.h      |  5 ++
- include/linux/platform_data/microchip-ksz.h |  1 +
- 3 files changed, 66 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath12k/core.c | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
-index 9bae6b87a1f88..93bc0ea678dd7 100644
---- a/drivers/net/dsa/microchip/ksz_common.c
-+++ b/drivers/net/dsa/microchip/ksz_common.c
-@@ -1486,6 +1486,41 @@ const struct ksz_chip_data ksz_switch_chips[] = {
- 		.gbit_capable	= {true, true, true, true, true, true, true},
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index e83a194b334f3..f440a44144fe9 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -74,6 +74,35 @@ ath12k_mem_profile_based_param ath12k_mem_profile_based_param[] = {
  	},
+ };
  
-+	[KSZ9897S] = {
-+		.chip_id = KSZ9897S_CHIP_ID,
-+		.dev_name = "KSZ9897S",
-+		.num_vlans = 4096,
-+		.num_alus = 4096,
-+		.num_statics = 16,
-+		.cpu_ports = 0x7F,	/* can be configured as cpu port */
-+		.port_cnt = 7,		/* total physical port count */
-+		.port_nirqs = 2,
-+		.num_tx_queues = 4,
-+		.num_ipms = 8,
-+		.ops = &ksz9477_dev_ops,
-+		.switch_ops = &ksz9477_switch_ops,
-+		.phylink_mac_ops = &ksz9477_phylink_mac_ops,
-+		.phy_errata_9477 = true,
-+		.mib_names = ksz9477_mib_names,
-+		.mib_cnt = ARRAY_SIZE(ksz9477_mib_names),
-+		.reg_mib_cnt = MIB_COUNTER_NUM,
-+		.regs = ksz9477_regs,
-+		.masks = ksz9477_masks,
-+		.shifts = ksz9477_shifts,
-+		.xmii_ctrl0 = ksz9477_xmii_ctrl0,
-+		.xmii_ctrl1 = ksz9477_xmii_ctrl1,
-+		.supports_mii	= {false, false, false, false,
-+				   false, true, false},
-+		.supports_rmii	= {false, false, false, false,
-+				   false, true, false},
-+		.supports_rgmii = {false, false, false, false,
-+				   false, true, false},
-+		.internal_phy	= {true, true, true, true,
-+				   true, false, false},
-+		.gbit_capable	= {true, true, true, true, true, true, true},
-+		.sgmii_port = 7,
-+	},
++/*
++ * On these machines the OS cannot control the WCN7850 hardware rfkill
++ * input, which reads as "radio off", so hardware rfkill must stay
++ * disabled. Ideally this would come from the connector node of the board
++ * DT, but that binding does not exist yet.
++ */
++static const struct ath12k_core_broken_rfkill_table {
++	enum ath12k_hw_rev hw_rev;
++	const char *compatible;
++} ath12k_core_broken_rfkill_table[] = {
++	{ ATH12K_HW_WCN7850_HW20, "microsoft,denali" },
++	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus13" },
++	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus15" },
++	{ /* Sentinel */ }
++};
 +
- 	[KSZ9893] = {
- 		.chip_id = KSZ9893_CHIP_ID,
- 		.dev_name = "KSZ9893",
-@@ -3897,6 +3932,7 @@ int ksz_switch_register(struct ksz_device *dev)
- 	struct device_node *ports;
- 	phy_interface_t interface;
- 	unsigned int port_num;
-+	u32 lookup_chip_id;
- 	int ret;
- 	int i;
- 
-@@ -3934,7 +3970,30 @@ int ksz_switch_register(struct ksz_device *dev)
- 	if (ret)
- 		return ret;
- 
--	info = ksz_lookup_info(dev->chip_id);
-+	lookup_chip_id = dev->chip_id;
++static bool ath12k_core_rfkill_is_broken(struct ath12k_base *ab)
++{
++	const struct ath12k_core_broken_rfkill_table *entry;
 +
-+	/* The KSZ9897S and the KSZ9897R report the same chip ID and differ
-+	 * only in chip_data: only the S has the SGMII port 7, the R has a
-+	 * second RGMII port instead. Bit 7 of the port 7 XMII control 0
-+	 * register is read-only and tells them apart; it reads one on the S.
-+	 * Compare the KSZ9897S data sheet DS00002394C section 5.2.4.1 with
-+	 * the KSZ9897R data sheet DS00002330D section 5.2.3.1.
-+	 *
-+	 * Only the chip_data entry differs, so dev->chip_id keeps the shared
-+	 * chip ID and nothing else has to know about the variant.
-+	 */
-+	if (dev->chip_id == KSZ9897_CHIP_ID) {
-+		u8 val;
-+
-+		ret = ksz_read8(dev, KSZ9897_REG_PORT7_XMII_CTRL_0, &val);
-+		if (ret)
-+			return ret;
-+
-+		if (val & KSZ9897_PORT7_SGMII_SEL)
-+			lookup_chip_id = KSZ9897S_CHIP_ID;
++	for (entry = ath12k_core_broken_rfkill_table; entry->compatible; entry++) {
++		if (ab->hw_rev == entry->hw_rev &&
++		    of_machine_is_compatible(entry->compatible))
++			return true;
 +	}
 +
-+	info = ksz_lookup_info(lookup_chip_id);
- 	if (!info)
- 		return -ENODEV;
- 
-diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
-index f6104f714a8d1..bb75eebba9203 100644
---- a/drivers/net/dsa/microchip/ksz_common.h
-+++ b/drivers/net/dsa/microchip/ksz_common.h
-@@ -284,6 +284,7 @@ enum ksz_model {
- 	KSZ9477,
- 	KSZ9896,
- 	KSZ9897,
-+	KSZ9897S,
- 	KSZ9893,
- 	KSZ9563,
- 	KSZ9567,
-@@ -874,6 +875,10 @@ static inline bool ksz_is_sgmii_port(struct ksz_device *dev, int port)
- #define SKU_ID_KSZ8563			0x3c
- #define SKU_ID_KSZ9563			0x1c
- 
-+/* KSZ9897 specific register: port 7 XMII control 0 */
-+#define KSZ9897_REG_PORT7_XMII_CTRL_0	0x7300
-+#define KSZ9897_PORT7_SGMII_SEL		BIT(7)
++	return false;
++}
 +
- /* Driver set switch broadcast storm protection at 10% rate. */
- #define BROADCAST_STORM_PROT_RATE	10
+ static int ath12k_core_rfkill_config(struct ath12k_base *ab)
+ {
+ 	struct ath12k *ar;
+@@ -85,6 +114,9 @@ static int ath12k_core_rfkill_config(struct ath12k_base *ab)
+ 	if (ath12k_acpi_get_disable_rfkill(ab))
+ 		return 0;
  
-diff --git a/include/linux/platform_data/microchip-ksz.h b/include/linux/platform_data/microchip-ksz.h
-index 028781ad40593..fe8df1774289c 100644
---- a/include/linux/platform_data/microchip-ksz.h
-+++ b/include/linux/platform_data/microchip-ksz.h
-@@ -34,6 +34,7 @@ enum ksz_chip_id {
- 	KSZ9477_CHIP_ID = 0x00947700,
- 	KSZ9896_CHIP_ID = 0x00989600,
- 	KSZ9897_CHIP_ID = 0x00989700,
-+	KSZ9897S_CHIP_ID = 0x00989701,
- 	KSZ9893_CHIP_ID = 0x00989300,
- 	KSZ9563_CHIP_ID = 0x00956300,
- 	KSZ8567_CHIP_ID = 0x00856700,
++	if (ath12k_core_rfkill_is_broken(ab))
++		return 0;
++
+ 	for (i = 0; i < ab->num_radios; i++) {
+ 		ar = ab->pdevs[i].ar;
+ 
 -- 
 2.53.0
 
