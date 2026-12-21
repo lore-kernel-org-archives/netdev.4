@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874404;
-	b=kwOGA9U4Ilev7MPSmpxcU3fHcGHd0PuDwx3TfyoVayVIqMYBjq/7k4dQTLElGI8hSVyf
-	 9uzG9BMzarCorYjLkSOKwo2EPdkIMAVn7cZAXhjpigN/pCedLcr16JclSmJ4WxTrwtZMN
-	 k28Jod1fvQtxG8/HMA01b1OcKuQauNUusiM6tR72gLxYn2R7P9mr+5gmq6YBoBbkg4XS+
-	 tt+xDiH2tZmmF9gMlni+QI5n7hSrZYDv3sXokYInT1ZAyXV//XDht39lWi+LBXBGlZhog
-	 vMkShrKyptoC7N8m/YfgLT11Q/S71oqImUvl5KClpmRg6UbdEYf1ojqjli5uwZJDeUQ==
+	t=1797874416;
+	b=xGc2cvpX6e4a+B148rJhk6Hzwfp8sP0RlMrKpwck7MwvYVjPcrJbKl89hqNjz7oDGLBq
+	 kFBmNluVU3tXoc5Ee6CxiCXdOOW/zNp1bfPOKYUGwIXmqLzJ55A1hDMEp3/BkuGon4hoD
+	 POGRzsajqHkvesxc80/7TpJpdyr8Kke4RogRLBT9tsnlSLtXMkQuWtCwsFH316KqmzxP5
+	 nnTb1u4E7NVKPiFSUlUdijVbwRGq8AK2LMUA9hC8G4S3QTiqQ4aCfR/xtAqVHllM9uqsK
+	 d95HNb47pHBfXdLs33vZbnnpJ/xunQf3/tfkkjgYEPZRby7WNIKmHg8oX+5aNkdAvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9hg0hjKDW+U2BQyihV7VUOPXO94KD91IWpOWkAWYOHM=;
-	b=TRIwrBdsbKxXcMZuI7hilG4UXy1Ru62WAj4jFqflXSHe/Ls7nk5rQc438RBkQDX10A2O
-	 oiP4Vq/Dk+zJFgrXD5Jvdpd1Yi7XxKkJyWdqfFDmlxGq82U1lYy0AZh2BZ5Dl8PiAv/ch
-	 6LR90AsRRw3kM0b+mVeoxL6KKKBR0oRZeOAuZaELS45AFrjHDKUNnyrBi8ABaVj7cew0Y
-	 nndUuVvT4GlpUTbblWg3RMcms+Fxolr+x8OYT0UiT5op5810oi2nav9aVBT4VSnTFO+5m
-	 CwULPkBLjf7F6jVmAygPkO9buYnJFUYgsz3cs2b8ByHnutSGJrn+D+7jPivGZHCbwKg==
+	bh=gh4Q8QHN8IHqcQTwtmjhgdwFSitQmqw4X69iW71Lbfc=;
+	b=vKSQIihU1jwwxppfHhehX1WduX0cuFbDoBM7tG/zqZXwKz+y+ovC9KfWtywIX40oyyXQ
+	 tRj61utAJ3caeD49OORkjXZ1IMq74y2mOAXz6wjWrZGPmZd0NDMIJu50Qp3cTZ+W8nMbL
+	 /CzNdFwdj87FYYarMlK7K0UjJAObliPyltu8yjc7Xh/pWHTQsFY1PU+fWk0Pj+WWlJkB6
+	 QRjccjy617ExyJEnluoEOuKaQEg4DOKJvEdzGSAs98Jk0+sBq/c3TqezqTGxJJm2BmzaD
+	 neC1tj/8cR3CBkerVLvxCai2pHmL5+4Eo6o4ljqgJYI0YDF/Mnp8+rPRwSoZ4260NOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=er65yGHb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms2U8qdL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00C3609F1B3;
-	Mon, 21 Dec 2026 17:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8D1607C896;
+	Mon, 21 Dec 2026 17:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=er65yGHb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C18E1F000DE;
-	Mon, 21 Dec 2026 17:33:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms2U8qdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B1F1F000DA;
+	Mon, 21 Dec 2026 17:33:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874403;
-	bh=9hg0hjKDW+U2BQyihV7VUOPXO94KD91IWpOWkAWYOHM=;
+	s=k20260515; t=1797874415;
+	bh=gh4Q8QHN8IHqcQTwtmjhgdwFSitQmqw4X69iW71Lbfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=er65yGHbjlaRG97UUrlLnl+TmGNqluKBAa1Jm7QcY3cs3/qI2MtsauRmPijTKOCsV
-	 BraJhafgiVa5ijCI8pjn6PFKsU0hRk15w/cXvLqY+lEfnzAbeZ9YjKvT124C0/eJik
-	 abHjUpL+6uFIjtt/sL+X02MpX+cPF++OEsMx/BU3OQRdRZg7vFLhdZkHS9PXzWUNHH
-	 10oQzSTM1QjKECy2uzvGJWuW4p6aAyPjKlkOn8aKiSOWQ3yZlvWFvgwUPWApWB3NA2
-	 6wL0Zw/0ZCL02Dk3vf3N2RJjMkLaJwv2Ql13oufgvGoUwbhQqcHA5OMp5i37GgBf2I
-	 zEnwbTzIHsxgQ==
+	b=ms2U8qdLChn94mhhkkpibAgo7o5oevrp3uv3o4c3lC62cOpqXWlY68prcw3pLA3+Q
+	 /IHxCXgRdVWpyebt8nabqe/KUKCXda9UMXXJtpiBbX69DU/y6KAEtxlc6djf95r489
+	 zqfcErfWlcwny1qu93u7iacn6xq0KlNJyrKgWzd3QKCIW1va8QXrZR3dZn6oqWHTX8
+	 kTDYC6oTtMhDyEhGCnlMW93F6oDh/bj6azCOzZ2zDcgkW1IuqmPc2yQSJry51rur0Y
+	 z+ohZV2jE2rsIpZXMFS00SAMz0nWzbPLpZ1XJ2etpJbieP8aJUw2IpTEET/ccM63gM
+	 Q/WKFlKk4DuNQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Devin Wittmayer <lucid_duck@justthetip.ca>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +54,9 @@ Cc: Devin Wittmayer <lucid_duck@justthetip.ca>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: mac80211: fix monitor filter refcount leak
-Date: Mon, 21 Dec 2026 11:59:17 -0500
-Message-ID: <20261221171316.1184659-642-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: fw: cmd_ofld_flush always reset counter
+Date: Mon, 21 Dec 2026 11:59:24 -0500
+Message-ID: <20261221171316.1184659-649-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,317 +75,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
 
-[ Upstream commit feb3a036d1cd7b708969dfc58feed16c51a496dc ]
+[ Upstream commit a6e919d1473f4bdab0da5f67c7169e8f05871adb ]
 
-When bringing a monitor interface up and down again, the
-refcount is leaked for active monitor interfaces, so the
-hardware filter is never reset.
+Callers expect cmd offload counter is reset after flushing, and then
+use counter++ with array index. Previously, it might cause OOB since
+cmd_ofld_flush gets an error, e.g out of memory, and does not reset
+the cmd offload counter. Fix cmd_ofld_flush to always reset it.
 
-Move the decrement out so it mirrors the increment.
+Resolve OVERRUN (Out-of-bounds write) reported by Coverity.
+Pass info to cmd_ofld_flush to make Coverity aware the changes on
+cmd offload counter.
 
-Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
-Link: https://patch.msgid.link/20260904202817.12564-1-lucid_duck@justthetip.ca
-[rewrite commit message better]
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260909070004.35353-8-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `feb3a036d1cd` to the checked-out **Linux v7.3.6** tree. Every
-successful monitor open accounts for its requested filters, but two
-monitor configurations skip the matching decrement on stop. That leaves
-the driver accepting frame classes after the last requester has closed.
-The patch restores the balance with one moved call and applies cleanly.
-[Local open path](/home/sasha/linux-cve/net/mac80211/iface.c:1517) ·
-[Local stop path](/home/sasha/linux-cve/net/mac80211/iface.c:623) ·
-[Hardware test report](https://lore.kernel.org/linux-
-wireless/20260904202817.12564-1-lucid_duck@justthetip.ca/)
+Backport `a6e919d1473f` to the checked-out **Linux v7.3.6** tree. Its
+rtw89 driver can write past a 125-entry command array when flushing a
+full batch fails. The patch fixes both error exits, applies without
+edits, and passed 12 isolated tests of the patched helper. The tests
+used mocked firmware operations. Hardware behavior remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `wifi: mac80211`. The verb is `fix`.
-  The stated intent is to release a monitor interface’s filter counts
-  when it stops.
-- **1.2 Record:** The complete committed trailers are `Signed-off-by:
-  Devin Wittmayer <lucid_duck@justthetip.ca>`, `Link: https://patch.msgi
-  d.link/20260904202817.12564-1-lucid_duck@justthetip.ca`, and `Signed-
-  off-by: Johannes Berg <johannes.berg@intel.com>`. Berg also recorded
-  that he rewrote the message. The committed text has no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The body describes an active monitor going up and down
-  and leaving the hardware filter enabled. It identifies the asymmetric
-  decrement as the cause. It gives no affected version, crash trace, or
-  error message.
-- **1.4 Record:** This is an explicit correctness fix. The diff also
-  establishes a second affected case beyond the active monitors named in
-  the body.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: rtw89: fw`. The action is “reset.” The
+stated intent is to reset the command-offload counter on every flush
+exit. |
+| 1.2 Tags | `Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
+points to the [original patch](https://patch.msgid.link/20260909070004.3
+5353-8-pkshih@realtek.com). There are no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. |
+| 1.3 Body | The author attributes an `OVERRUN` finding to Coverity. A
+flush error leaves the counter at capacity, and the caller uses it as
+its next array index. The message gives allocation failure as an
+example. It provides no affected version, crash trace, or hardware
+incident. |
+| 1.4 Hidden fix | The body explicitly identifies the out-of-bounds
+write. Passing `info` helps static analysis follow the state change.
+Routing the error exits through the reset is what fixes the bug. |
 
-### Phase 2 — Diff and mechanism
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One hunk changes `ieee80211_do_stop()` in
-  `net/mac80211/iface.c`, with two insertions and one deletion. The only
-  executable change moves `ieee80211_adjust_monitor_flags(sdata, -1)`.
-- **2.2 Record:** Before the patch, stop subtracts the interface’s
-  contribution only for a passive monitor on hardware that supports
-  virtual monitors. Afterward, every monitor stop subtracts it once. The
-  `virt_monitors` decrement and the `IEEE80211_CONF_MONITOR` transition
-  stay inside their original conditional. [Stop path](/home/sasha/linux-
-  cve/net/mac80211/iface.c:623)
-- **2.3 Record:** These are per-radio usage counters. Depending on the
-  interface flags, the helper adjusts `fif_fcsfail`, `fif_plcpfail`,
-  `fif_control`, `fif_pspoll`, `fif_other_bss`, and `tx_mntrs`. A stale
-  positive receive count keeps the corresponding filter bit in the
-  driver request. A stale positive `tx_mntrs` keeps the TX-monitor
-  status path active. [Counter helper](/home/sasha/linux-
-  cve/net/mac80211/iface.c:1208) · [Filter
-  calculation](/home/sasha/linux-cve/net/mac80211/main.c:37) · [TX
-  status](/home/sasha/linux-cve/net/mac80211/status.c:1138)
-- **2.4 Record:** The fix is surgical. Both successful monitor-open
-  branches reach the same increment. Driver or virtual-monitor creation
-  failures return before that increment. Moving the decrement gives each
-  successful open a matching stop and preserves contributions from other
-  interfaces. [Open path](/home/sasha/linux-
-  cve/net/mac80211/iface.c:1517)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
+with **7 additions and 6 deletions**. The three changed functions are
+`rtw89_fw_cmd_ofld_flush()`, `rtw89_fw_cmd_ofld_unpack()`, and
+`rtw89_fw_cmd_ofld_enqueue()`. |
+| 2.2 Five hunks | **1.** Flush takes the caller’s `info` pointer.
+**2.** Failed skb allocation jumps to the reset. **3.** Failed
+transmission still frees the skb, then jumps to the reset. Successful
+transmission still honors the accumulated delay before resetting. **4.**
+Unpack passes `info` when closing the outermost nonempty batch. **5.**
+Enqueue passes `info` when flushing a full batch. |
+| 2.3 Mechanism | The valid indices are 0–124. In v7.3.6, either error
+returns with `cnt == 125` on a full batch. Enqueue then takes
+`&info->cmds[info->cnt++]` and writes the command there. The array is
+the last member of the allocated structure. Resetting `cnt` makes the
+next write use index zero. [Enqueue](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12685) · [Array
+definition](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.h:3239) |
+| 2.4 Quality | Both failure paths clear `cnt` and `accu_delay`
+together. The behavioral trade-off is that a failed batch is discarded.
+The existing flush interface returns `void`, and neither caller
+implements error recovery. The change adds no lock, allocation, or
+public interface. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the introducing diff identify `286e69677065`
-  (`wifi: mac80211: Drop cooked monitor support`). It moved the
-  decrement under the virtual-monitor condition while leaving the
-  increment outside. Tag ancestry places its first mainline release in
-  **v6.15**. It is an ancestor of the local `HEAD`.
-- **3.2 Record:** The committed message has no `Fixes` tag. Both mailed
-  revisions identify `286e69677065`, independently confirming the
-  history. The intervening `129860044c61` repaired the total monitor
-  count for packet mirroring but left the per-filter decrement under the
-  same condition. Both commits are in this checkout. [Original
-  submission](https://lore.kernel.org/linux-
-  wireless/20260825043754.66918-1-lucid_duck@justthetip.ca/)
-- **3.3 Record:** File history also shows later changes to virtual-
-  monitor creation and AP-VLAN teardown. The local monitor open and stop
-  paths retain the mismatch. The candidate is a standalone patch.
-- **3.4 Record:** Wittmayer also authored `2b04d6556964`, which checks
-  whether an active monitor has a TX queue in `cfg.c`. That addresses a
-  separate failure. The listed mac80211 maintainer is Johannes Berg, who
-  signed and committed this fix. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:15661)
-- **3.5 Record:** No prerequisite is missing. The helper, both monitor
-  conditions, and the unconditional increment exist locally. The exact
-  candidate passes the application check in Phase 6.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `ae3d327515f2`, “wifi: rtw89: add IO offload support via
+firmware,” introduced both early returns, the capacity check, and the
+indexed write. Release ancestry places its first mainline release at
+v7.2. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
+blame-identified commit independently confirmed that it introduced
+firmware batching and the faulty flush contract together. |
+| 3.3 Related history | Local commit `730dbda6dc70` changes the firmware
+source field for delay commands. Its diff touches neither flush cleanup
+nor array indexing. The candidate was posted in a series and works
+independently of its neighbors. |
+| 3.4 Author | Path-limited history shows Zong-Zhe Yang repeatedly
+contributed to rtw89, including firmware and bounds fixes. The local
+`MAINTAINERS` entry names co-signatory Ping-Ke Shih as the rtw89
+maintainer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
+|
+| 3.5 Prerequisites | The batching implementation, state fields, and
+both callers exist locally. No preparatory patch is needed. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the committed diff to v2 by patch ID.
-  It found v1 on August 24 and v2 on September 4, 2026. Berg’s v1 reply
-  requested a clearer commit message. V2 supplied hardware measurements
-  and retained the same executable change. V2 was the latest revision
-  found. The retrieved threads contained no technical NAK or reviewer
-  request for stable. [V1 review](https://lore.kernel.org/linux-wireless
-  /8019b79321a8c846f5a4232c2f7fed778c0a1cc7.camel@sipsolutions.net/) ·
-  [V2](https://lore.kernel.org/linux-
-  wireless/20260904202817.12564-1-lucid_duck@justthetip.ca/)
-- **4.2 Record:** `b4 dig -w` identified Wittmayer, Berg, Alexander
-  Wetzel, Felix Fietkau, `linux-wireless`, `linux-kernel`, and `stable`.
-  Berg’s reply documents his participation. The recipient list alone
-  establishes no review by the other recipients.
-- **4.3 Record:** Wittmayer reported reproducing the imbalance with
-  `mac80211_hwsim` in v1. In v2 he reported that counts accumulated
-  across cycles on a 7921 USB device before the patch and returned to
-  the same baseline afterward. This is one author’s report across
-  simulation and hardware. An independent reporter or affected-user
-  count was not established. [Simulation
-  report](https://lore.kernel.org/linux-
-  wireless/20260825043754.66918-1-lucid_duck@justthetip.ca/) · [Hardware
-  measurements](https://lore.kernel.org/linux-
-  wireless/20260904202817.12564-1-lucid_duck@justthetip.ca/)
-- **4.4 Record:** V1 and v2 are revisions of one patch. Neither requires
-  a companion change.
-- **4.5 Record:** The author explicitly copied stable on the mailed
-  submissions. A stable-list search returned v2. I found no separate
-  stable-maintainer objection or nomination in the retrieved results.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+**07/15**, posted September 9, 2026. `b4 dig -a` found v1 only. The
+retrieved thread contains a series-application reply and no patch-
+specific objection, requested revision, test report, or stable
+nomination. [Submission thread](https://lore.kernel.org/linux-
+wireless/20260909070004.35353-8-pkshih@realtek.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Ping-Ke Shih, `linux-
+wireless@vger.kernel.org`, and the Realtek addresses `dian_syuan0116`,
+`echuang`, `phhuang`, and `kevin_yang`. Maintainer sign-off is
+documented. Independent review is unverified. |
+| 4.3 Bug report | The linked submission identifies Coverity as the
+source. It contains no separate Coverity report, reproducer, or
+affected-user count. |
+| 4.4 Series | The cover letter groups patches 05–08 as Coverity fixes.
+The adjacent patches address `ctrl_sco_cck` bounds and TX queue flag
+storage. Neither supplies code used by this fix. [Series cover
+letter](https://lore.kernel.org/linux-
+wireless/20260909070004.35353-1-pkshih@realtek.com/) |
+| 4.5 Stable discussion | Broader stable-list discussion is
+**unverified**. Direct lore searches returned HTTP 403, a mirror timed
+out, and indexed searches returned no results. The original wireless
+thread was retrievable in mailbox format. |
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `ieee80211_do_stop()` is the only modified function.
-  It calls the existing accounting helper at a different scope.
-- **5.2 Record:** Its three direct callers are `ieee80211_stop()`,
-  `ieee80211_runtime_change_iftype()`, and `ieee80211_sdata_stop()`. The
-  monitor netdevice uses `ieee80211_stop()` under the wiphy lock.
-  Runtime type change rejects an existing monitor, and the checked
-  `sdata_stop` callers handle P2P-device or NAN operations. [Monitor
-  netdevice operations](/home/sasha/linux-cve/net/mac80211/iface.c:1008)
-  · [Stop callback](/home/sasha/linux-cve/net/mac80211/iface.c:847) ·
-  [Type-change restrictions](/home/sasha/linux-
-  cve/net/mac80211/iface.c:2020)
-- **5.3 Record:** When another interface remains open on a running
-  radio, normal teardown calls `ieee80211_configure_filter()`, which
-  translates the counters into flags and invokes the driver. When the
-  last interface closes, teardown stops the device and returns before
-  reprogramming it. The accounting decrement belongs before either
-  outcome. [Teardown](/home/sasha/linux-cve/net/mac80211/iface.c:775) ·
-  [Driver callback](/home/sasha/linux-cve/net/mac80211/driver-ops.h:200)
-- **5.4 Record:** A userspace link-state request reaches
-  `netif_change_flags()`, then the netdevice open or close path, then
-  the mac80211 monitor callbacks. The rtnetlink operation requires
-  `CAP_NET_ADMIN` in the applicable namespace. [Link
-  flags](/home/sasha/linux-cve/net/core/rtnetlink.c:3275) · [Capability
-  check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) · [Open/close
-  dispatch](/home/sasha/linux-cve/net/core/dev.c:9891)
-- **5.5 Record:** The other filter-update path,
-  `ieee80211_set_mon_options()`, already subtracts the old flags and
-  adds the new ones when a running monitor changes options. The call-
-  site search isolates the imbalance to open and stop. [Live flag
-  changes](/home/sasha/linux-cve/net/mac80211/cfg.c:145)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Flush, unpack, and enqueue change. The neighboring
+pack function is diff context. |
+| 5.2 Callers | Flush has two direct callers, enqueue at capacity and
+unpack at the end of a batch. Nine helpers call enqueue: three MAC write
+widths, three PHY write widths, RF write, microsecond delay, and
+millisecond delay. Unpack is an I/O callback. Both direct flush callers
+assert the wiphy lock. [Driver I/O operations](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12912) |
+| 5.3 Callees | Flush allocates an skb, copies the commands, sets the
+firmware header, and calls `rtw89_h2c_tx()`. Allocation can return
+`NULL`. Transmission can return an error. Flush frees the skb on
+transmission failure and sleeps for the accumulated delay after success.
+[Allocator](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:78) · [Transmit
+helper](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:1373) |
+| 5.4 Reachability | Ordinary interface bring-up can invoke the mac80211
+start callback, `rtw89_core_start()`, and packed baseband register
+initialization. The PHY write callback then reaches enqueue. This
+establishes a device-operation path. Independent unprivileged control
+over the failure is unverified. [Interface open](/home/sasha/linux-
+cve/net/mac80211/iface.c:1472) · [Driver start](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:6691) · [Packed
+initialization](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/phy.c:1894) |
+| 5.5 Similar patterns | A driver-wide search found this single
+`cmds[info->cnt++]` site. All nine enqueue callers share the corrected
+helper. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local increment is unconditional at line 1542, and
-  the decrement is conditional at line 635.
-  [Increment](/home/sasha/linux-cve/net/mac80211/iface.c:1542) ·
-  [Decrement](/home/sasha/linux-cve/net/mac80211/iface.c:635)
-- **6.2 Record:** `git apply --check --verbose` accepted the exact
-  upstream diff at line 632 with a two-line offset. The offset comes
-  from adjacent AP-VLAN teardown code. No backport edit is needed.
-- **6.3 Record:** The file history, helper call sites, and current
-  function bodies show no equivalent correction. The earlier total-
-  monitor fix leaves the individual filter counts exposed.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `HEAD` is `1a0388846138`, tagged **v7.3.6**. Its `fw.c`
+contains both early returns before the reset and the unchecked write
+after flush. [Local flush](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12608) |
+| 6.2 Application | `git apply --check --verbose` accepted all five
+hunks. Each had a 38-line offset. No source adjustment was required. |
+| 6.3 Equivalent fix | The current source still exhibits the defect. The
+scoped history search found no counter-reset fix, and inspection of the
+related delay-command commit confirmed it addresses a different field. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** This is the shared mac80211 wireless
-  stack. `CONFIG_MAC80211` builds `iface.o`, so the affected population
-  is users of mac80211 monitor interfaces on qualifying hardware.
-  [Kconfig](/home/sasha/linux-cve/net/mac80211/Kconfig:2) · [Build
-  rules](/home/sasha/linux-cve/net/mac80211/Makefile:2)
-- **7.2 Record:** The subsystem is active. The last 20 local
-  `net/mac80211` history entries include beacon, encryption, radiotap,
-  mesh, and teardown fixes. Blame dates this particular regression to
-  the cooked-monitor change.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by reach. The code belongs to
+Realtek’s rtw89 wireless driver, and firmware command offload has an
+additional USB and chip-capability gate. |
+| 7.2 Activity | The latest 20 local rtw89 commits include USB,
+firmware, coexistence, scan, and hardware fixes. Line blame shows the
+affected control flow survived that activity unchanged. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected configurations are active monitors and
-  any monitor on a driver advertising `NO_VIRTUAL_MONITOR`. The latter
-  is a real hardware configuration, including ath12k. [Driver
-  flag](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:14912)
-- **8.2 Record:** One successful open and stop leaves one unmatched
-  contribution for each counter that monitor incremented. Repetition
-  accumulates it. The trigger is deterministic and administrator-
-  reachable. The earlier `mac80211_hwsim` report and the 7921 USB
-  measurements corroborate it.
-- **8.3 Record:** **MEDIUM severity.** Receive filtering stays broader
-  than requested. For example, the local MT7921 driver maps failed-FCS,
-  control, and other-BSS requests into its firmware receive-filter
-  command. The verified impact is persistent incorrect filtering and
-  unnecessary TX-monitor processing where `tx_mntrs` was incremented. I
-  found no evidence of a crash, corruption, or privilege escalation from
-  this defect. [MT7921 filter programming](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7921/main.c:666)
-- **8.4 Record:** **Clear benefit, very low regression risk.** The patch
-  restores the prior filter baseline after ordinary interface use. It
-  moves one accounting call within teardown, uses the existing lock
-  context, and preserves virtual-monitor-specific transitions.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | In this checkout, only the 8852C chip definition
+sets `support_fw_cmd_ofld` to true. USB adapters bound through
+`CONFIG_RTW89_8852CU` use that definition. Successful allocation of
+offload state selects the affected operations. [Selection
+logic](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12927) · [Chip
+capability](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8852c.c:3207) |
+| 8.2 Trigger | Firmware must be ready, packing must be active, and
+flushing a full batch must encounter an allocation or transmit error.
+The driver batches register-table writes during initialization. Field
+frequency is unknown. No race is required. |
+| 8.3 Severity | **CRITICAL consequence** under the requested rubric:
+the driver writes beyond a kernel allocation. The exact outcome on
+hardware, including whether it crashes, is unverified. |
+| 8.4 Benefit and risk | **High benefit for affected devices, low
+regression risk.** The fix prevents a concrete memory-corruption path.
+Its cost on failure is loss of the unsent batch. The isolated tests
+confirmed the reset, skb cleanup, and delay behavior across both
+failures and success. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Backport evidence includes a verified local
-  regression, a driver-visible effect, before-and-after hardware
-  measurements, and a clean application. The limiting factors are the
-  monitor-specific exposure and moderate severity. I did not boot a
-  patched v7.3.6 kernel or independently measure traffic volume on
-  hardware.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matching open/stop accounting,
-  author hardware test, and isolated local counter check |
-  | Fixes a real user-affecting bug | PASS | Filter requests outlive the
-  interface that made them |
-  | Important issue | PASS | Repeatable, persistent hardware-filter
-  misconfiguration |
-  | Small and contained | PASS | One function, +2/−1, one executable
-  call moved |
-  | No new features or APIs | PASS | Existing helper and interface
-  semantics |
-  | Applies to this checkout | PASS | Exact patch passed `git apply
-  --check` |
-
-- **9.3 Record:** No exception category is needed. This is an ordinary
-  regression fix.
-- **9.4 Record:** The local tree contains the faulty accounting, and the
-  candidate corrects it without a prerequisite or adaptation.
+| Step | Record: |
+|---|---|
+| 9.1 Balance | Direct source evidence, a reachable driver path, a clean
+application, and passing helper tests favor backporting. The hardware
+scope is narrow, failed commands are discarded, and hardware testing and
+field incidence remain unverified. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** All 12
+isolated patched-helper cases passed. **2. Real bug — PASS.** A failed
+full-batch flush leaves an invalid index in local code. **3. Important —
+PASS.** The consequence is kernel memory corruption. **4. Contained —
+PASS.** One file, +7/−6. **5. No new feature or API — PASS.** Only a
+private helper signature and its error handling change. **6. Applies
+locally — PASS.** All five hunks apply. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | No exception is needed. This qualifies as a memory-
+safety fix. |
+| 9.4 Decision | Backport the upstream patch as written to v7.3.6. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and release tag.
-The matching project directory had no memory index. Path-limited subject
-searches found the upstream object on `origin/master`. `git show`
-verified its author, body, trailers, and diff. |
-| 2 | Compared the preimage and postimage blobs, checked `--numstat`,
-and read both local lifecycle branches, the counter helper, and filter
-consumers. Confirmed one moved call and the two affected monitor
-configurations. |
-| 3 | Blamed the open and stop lines, inspected `286e69677065` and
-`129860044c61`, and tested ancestry against `HEAD` and release tags. The
-introducing commit is absent from v6.14 and present by v6.15-rc1. Scoped
-file, author, and helper-name history searches and `MAINTAINERS`
-established the related changes and maintainer. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, fetched the v1 mailbox, and
-read both revisions and Berg’s reply. Direct web access to lore failed,
-including HTTP 403 on archive searches. A configured b4 archive search
-succeeded and returned the two submissions and the v1 reply. The stable-
-list query returned v2. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-verified all three stop callers, the monitor callbacks, the privilege
-check, the live flag-change path, the driver callback, and the TX-status
-consumer. |
-| 6 | Compared the upstream parent with local `HEAD`, checked path-
-limited history for equivalent fixes, and dry-ran the exact diff. The
-hunk applied with a two-line offset. `git diff --exit-code HEAD --
-net/mac80211/iface.c` confirmed the checkout file matched `HEAD`. |
-| 7 | Checked mac80211 Kconfig, Kbuild, `MAINTAINERS`, and the last 20
-subsystem history entries. |
-| 8 | Checked the ath12k capability flag and MT7921 firmware filter
-programming. Compiled an isolated userspace check using the local helper
-and open/stop accounting code with successful driver calls stubbed.
-Across two cycles and 128 flag/capability combinations, **93** left
-counters above baseline before the patch and **0** did afterward. This
-tested accounting only. |
-| 9 | Read the checkout’s stable rules and evaluated all six criteria.
-Full-kernel runtime behavior on this exact checkout, deployment
-prevalence, and independent hardware measurements remain unverified. |
+- **Phase 1.** Matched the supplied subject and blob IDs to
+  `a6e919d1473f` in local Git. Read its complete message and trailers.
+- **Phase 2.** Inspected `git show --numstat`, all five diff hunks, the
+  local state structure, and the post-flush writes. `git diff --check`
+  passed.
+- **Phase 3.** Ran line-limited blame, inspected `ae3d327515f2`, and
+  checked ancestry against v7.1, v7.2-rc1, v7.2, and `HEAD`. Read file-
+  and author-limited histories, the delay-command diff, and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Read the original
+  17-message mailbox, including the cover letter and maintainer reply.
+  The web viewer and broader archive searches had the limitations
+  recorded in 4.5.
+- **Phase 5.** Semcode was unavailable. Local source searches and
+  function-body inspection verified both flush callers, all nine enqueue
+  callers, the I/O dispatch, the skb error paths, and the mac80211
+  startup chain.
+- **Phase 6.** Verified the release tag, Makefile version, and that
+  working-tree `fw.c` matched `HEAD`. Ran the forward apply check and
+  searched local file history for an equivalent fix.
+- **Phase 7.** Inspected the last 20 local rtw89 commits and checked the
+  USB and chip-selection logic.
+- **Phase 8.** Applied the patch to a temporary copy of local `fw.c` and
+  confirmed its flush helper matched upstream. Compiled and ran that
+  helper with the local command structures and mocked I/O. All
+  combinations of success, allocation failure, and send failure passed
+  for partial and full batches, with zero and nonzero delay. The
+  checkout’s `.config` disables rtw89. A full driver build, hardware
+  run, and independent field failure rate remain unverified.
+- **Phase 9.** Checked the local stable rules and confirmed the
+  candidate’s mainline ancestry. The initial sandbox launcher exhausted
+  temporary-file inodes. The verification commands subsequently
+  completed outside that launcher, and the final `fw.c` comparison
+  matched `HEAD`.
 
 **YES**
 
- net/mac80211/iface.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/fw.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index 824d570403240..537e6d8ae967d 100644
---- a/net/mac80211/iface.c
-+++ b/net/mac80211/iface.c
-@@ -664,8 +664,9 @@ static void ieee80211_do_stop(struct ieee80211_sub_if_data *sdata, bool going_do
- 				hw_reconf_flags |= IEEE80211_CONF_CHANGE_MONITOR;
- 			}
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 2525ddba86af8..57b5e741e4797 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -12602,9 +12602,9 @@ static int rtw89_fw_cmd_ofld_pack(struct rtw89_dev *rtwdev)
+ 	return 0;
+ }
  
--			ieee80211_adjust_monitor_flags(sdata, -1);
- 		}
-+
-+		ieee80211_adjust_monitor_flags(sdata, -1);
- 		break;
- 	case NL80211_IFTYPE_NAN:
- 		/* Check if any open NAN_DATA interfaces */
+-static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
++static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev,
++				    struct rtw89_fw_cmd_ofld_info *info)
+ {
+-	struct rtw89_fw_cmd_ofld_info *info = rtwdev->fw_cmd_ofld_info;
+ 	struct sk_buff *skb;
+ 	int ret;
+ 	u32 len;
+@@ -12613,7 +12613,7 @@ static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
+ 	skb = rtw89_fw_h2c_alloc_skb_with_hdr(rtwdev, len);
+ 	if (!skb) {
+ 		rtw89_err(rtwdev, "alloc skb fail\n");
+-		return;
++		goto out;
+ 	}
+ 
+ 	skb_put_data(skb, info->cmds, len);
+@@ -12628,12 +12628,13 @@ static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
+ 	if (ret) {
+ 		rtw89_err(rtwdev, "failed to send cmd ofld\n");
+ 		dev_kfree_skb_any(skb);
+-		return;
++		goto out;
+ 	}
+ 
+ 	if (info->accu_delay)
+ 		fsleep(info->accu_delay);
+ 
++out:
+ 	info->cnt = 0;
+ 	info->accu_delay = 0;
+ }
+@@ -12653,7 +12654,7 @@ static int rtw89_fw_cmd_ofld_unpack(struct rtw89_dev *rtwdev)
+ 	if (info->cnt == 0)
+ 		return 0;
+ 
+-	rtw89_fw_cmd_ofld_flush(rtwdev);
++	rtw89_fw_cmd_ofld_flush(rtwdev, info);
+ 
+ 	return 0;
+ }
+@@ -12680,7 +12681,7 @@ static int rtw89_fw_cmd_ofld_enqueue(struct rtw89_dev *rtwdev,
+ 		return -EFAULT;
+ 
+ 	if (info->cnt >= ARRAY_SIZE(info->cmds))
+-		rtw89_fw_cmd_ofld_flush(rtwdev);
++		rtw89_fw_cmd_ofld_flush(rtwdev, info);
+ 
+ 	h2c = &info->cmds[info->cnt++];
+ 
 -- 
 2.53.0
 
