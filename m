@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874969;
-	b=F1KS5OYf75/5kkQknCmuVZm58KH6tVCXLbTNNzhmRTNKDWrBxDUfV6tC1Ns/jOiXsA0r
-	 dQGhDEZNc73JQR94WRS1RyI7YK+/m1jQCQf84O0GGjJDN4vSvIPR2L/Hc1otjDTrO587W
-	 80Trk2hy8C9J7ItpazK9Kkdvg4Aom6UFSfxhHoQWB3VzkaXK+ylvKNXAWLZGBWmFccJIR
-	 7CXOMjZ33emAnJ9x2/mXjYmnTmbWsfWSlAT6FR0ATfNdIfvA+g5q2IO5LJg3UFf7r4vHa
-	 sZUAKb6n6pNREjn4WPt45vmlkiOhZLoZmto/XTWJZpWlDGiDP4oEb/UzJ2+K2U/5qxA==
+	t=1797874990;
+	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
+	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
+	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
+	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
+	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
-	b=WhBd8lr6bthFnNUbOktXiQzV7bsPI4XmjJ1wE+JPJCe1y9NaYJP9Ew1Yec92NA1wed7Z
-	 46i/YxfQpqZHOsRnxjPR59dP82F9QEfCBXTTBMDDcYkmoUQ+F549u5/T5uHt3OjaZ3ApE
-	 TbwGFuuW4t6qirZsTPUxQaX1eVLSYirUveAUp8b1ZROci6Jf6TcTpLZGwdHukozofKC3p
-	 T3/zx/IxG50UPj6weRdTlh5Gtfq4ttb45xZ0WyXeWP20Hr1D+DhzSE+I0oQbWRs/bHhKd
-	 sZF9fT+3mMzvDcHbvqn+7OyFj99MEW+oaTiodVQeIrm5pgcLjhahuBQu+kbrMzTmV9Q==
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
+	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
+	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
+	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
+	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B2E60726FC;
-	Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
+	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04C41F00AE8;
-	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
+	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874969;
-	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
+	s=k20260515; t=1797874989;
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y8HPD9ywZMo4jBnwAAp1mNzob4WvDHiF1eNrFwb2GQuDQCbWTOL+TP6AmTuB/UEVJ
-	 X6gnbw8tBm2yyLR3YKZpUOwmtV75WE5JmBkFEqtfDlBk8ra8hx+2Yzy8uUCc2pcvK4
-	 ot89Cabr8cHou63HOpmcNVL6ASJeWrBDjNXgELFOMT8BDr7GVyodD4EFPwiWejKgG8
-	 8aYzwFLHFTh8dxJxxZyjq4XBhV6+KnbQhWavWIMGaGq9g158iboFdvmp+JPbtZPgVg
-	 GgdHT07yUDA4V6Uq4XaiCzuHy8/gztiBz2etvHTZQB1fEb4f3i2MtPZtdwjy4wevkp
-	 2wMWocjUmL3Xg==
+	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
+	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
+	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
+	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
+	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
+	 XSQx0kxmFrIBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <nikolay@nvidia.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	shuah@kernel.org,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: fix multi-link UHR association
-Date: Mon, 21 Dec 2026 12:04:41 -0500
-Message-ID: <20261221171316.1184659-966-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
+Date: Mon, 21 Dec 2026 12:04:54 -0500
+Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,290 +76,485 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Ido Schimmel <idosch@nvidia.com>
 
-[ Upstream commit 0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb ]
+[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
 
-The maximum connection mode is still set to EHT, and in
-particular in multi-link this matters, the second link
-and further links are otherwise limited to EHT. Fix that.
+Add a test that checks that MDB entries that are rejected because the
+port reached its maximum number of MDB entries (mcast_max_groups) do not
+count towards the maximum number of MDB entries in the bridge
+(mcast_hash_max).
 
-Link: https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+The test lowers mcast_hash_max so that only three more entries can be
+added. It then configures the port's maximum so that new (*, G) entries
+are rejected and tries to add four of them. Next, it raises the maximum
+by one so that a new (*, G) entry is accepted, but its (S, G) entry is
+rejected, and tries this with four groups. Finally, it checks that
+multicast snooping was not disabled because the bridge ran out of MDB
+entries.
+
+Like the other tests, the test is run for entries added both by the
+control path (IGMP / MLD reports) and by the configuration path
+(RTM_NEWMDB), and for both the port and port-VLAN maximums.
+
+Without "bridge: mcast: Delete empty MDB entry when port group creation
+fails", the new tests fail (other tests omitted):
+
+ # ./bridge_mdb_max.sh
+ INFO: 802.1d tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q mcast_vlan_snooping 1 tests
+ TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+
+Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0bfef14586c1` to the checked-out Linux v7.3.6 tree.** This
-tree supports UHR, but mac80211 initializes secondary links with EHT as
-their maximum mode. Even when a station supports UHR, the association
-code takes the lower of those two values and omits UHR from the
-secondary link’s association profile. The one-line fix applies cleanly,
-compiles, and preserves the calculated mode and bandwidth limits for
-less-capable stations. [Local initializer](/home/sasha/linux-
-cve/net/mac80211/util.c:49) · [Mode calculation](/home/sasha/linux-
-cve/net/mac80211/mlme.c:6752) · [Association profile](/home/sasha/linux-
-cve/net/mac80211/mlme.c:2340)
+## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
+rejected MDB entries (upstream 335ae22c2e9db)
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6**. I recommend backporting. This test is
+patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
+already in this tree as 3842c22aaf34d. The test applies cleanly, changes
+no kernel code, and gives 7.3.y a regression check for that fix.
 
-- **1.1 Record:** Subsystem `wifi: mac80211`, action `fix`. The stated
-  intent is to allow UHR on the second and subsequent links of a multi-
-  link association.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
-  Berg <johannes.berg@intel.com>` and `Link:` to the [original submissio
-  n](https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65ac
-  a620a05a07b759755e5896f068f@changeid).
-- **1.3 Record:** The author identifies a stale EHT maximum and
-  describes a link-mode downgrade. The message gives no affected
-  release, crash trace, or separate user report. [Upstream commit](https
-  ://kernel.googlesource.com/pub/scm/linux/kernel/git/iwlwifi/iwlwifi-
-  next/%2B/0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb)
-- **1.4 Record:** This is an explicit functional fix. The local
-  association code confirms the symptom described in the message.
+### Phase 1: Commit message
+- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
+  adds a regression test for rejected MDB entries.
+- **1.2 Tags:**
+  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
+  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
+  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
+  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
+  - No Fixes:, Reported-by: or Cc: stable tags.
+- **1.3 Body:** The test checks that entries rejected because of the
+  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
+  It lowers `hash_max` to leave three free slots, then pushes rejected
+  (*,G) and (S,G) entries. Last, it checks that snooping is still
+  enabled. The commit shows all 12 variants failing without "bridge:
+  mcast: Delete empty MDB entry when port group creation fails".
+- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
+  kernel fix.
 
-### Phase 2 — Diff
+### Phase 2: Diff
+- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
+  - Three new helpers: `bridge_mcast_snooping_get`,
+    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
+  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
+    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
+  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
+    unchanged.
+- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
+  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
+- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
+  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
+  limit can disable snooping on the whole bridge.
+- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
 
-- **2.1 Record:** One file, `net/mac80211/util.c`, with one insertion
-  and one deletion. The sole hunk changes the file-scope constant
-  `ieee80211_conn_settings_unlimited`. No function body changes.
-- **2.2 Record:** The `.mode` initializer changes from
-  `IEEE80211_CONN_MODE_EHT` to `IEEE80211_CONN_MODE_HIGHEST`, which
-  resolves to `IEEE80211_CONN_MODE_UHR` in v7.3.6. The bandwidth ceiling
-  stays at 320 MHz. [Local mode definitions](/home/sasha/linux-
-  cve/net/mac80211/ieee80211_i.h:393)
-- **2.3 Record:** This is a logic error in normal association. Only the
-  association link can reuse matching authentication settings. Other
-  requested links start from the shared initializer. Taking the minimum
-  of EHT and UHR therefore caps those links at EHT. [Link
-  initialization](/home/sasha/linux-cve/net/mac80211/mlme.c:10469) ·
-  [Minimum calculation](/home/sasha/linux-cve/net/mac80211/mlme.c:6752)
-- **2.4 Record:** The fix corrects the starting ceiling. The station-
-  capability check, explicit UHR-disable flag, AP checks, and regulatory
-  downgrade still govern the result. The association-frame builder
-  already budgets space for the UHR capability element per link. These
-  checks support a low regression-risk assessment. [Station
-  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:6705) · [AP
-  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:404) · [Regulatory
-  check](/home/sasha/linux-cve/net/mac80211/mlme.c:1367) · [Frame
-  sizing](/home/sasha/linux-cve/net/mac80211/mlme.c:2574)
+### Phase 3: Git history
+- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
+  selftest"). The latest local change is a8470953b4caf. The kernel bug
+  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
+  here.
+- **3.2 Fixes target:** None on the test itself. The companion fix
+  carries `Fixes: b57e8d870d52`, which is in this tree.
+- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
+  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
+  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
+  confirms it is in HEAD.
+- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
+  and the fix.
+- **3.5 Dependencies:**
+  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
+    arguments (file lines 186-312).
+  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
+    1335).
+  - It applies standalone.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds one revision only (v1). The series is
+  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
+  entries". The 5-message thread has the cover letter, both patches,
+  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
+  notice. There are no objections and no explicit stable discussion.
+- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
+  applied it.
+- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
+  Closes:). The test has no report of its own.
+- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
+- **4.5** I found no stable-specific discussion in the thread. I did not
+  do a separate lore/stable search.
 
-- **3.1 Record:** Blame attributes the EHT initializer to `310c8387c638`
-  (“wifi: mac80211: clean up connection process”), first present in
-  v6.9. It became incorrect in v7.0, when `a1085114715e` (“wifi:
-  mac80211: add initial UHR support”) introduced UHR station connections
-  and defined `HIGHEST` as UHR. Both commits are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the introducing commits independently established when the stale
-  ceiling became observable.
-- **3.3 Record:** Recent `util.c` history includes UHR capability-field
-  ordering and channel-handling changes. The local initializer still
-  contains the original EHT value. The candidate has standalone value.
-- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
-  nearby changes include `8f076d9407f3`, concerning 20 MHz-only station
-  advertising, and `c5c853aa6dcb`, concerning an HT/HE mismatch.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661)
-- **3.5 Record:** The candidate uses only the existing mode definition
-  and initializer. The UHR implementation is present locally, and the
-  patched translation unit builds without either neighboring change as
-  an additional prerequisite.
+### Phase 5: Code semantics
+- **5.1-5.4** The test drives the paths the fix changed:
+  - The ctl tests send IGMP/MLD reports, which go through
+    `__br_multicast_add_group()` and then
+    `br_multicast_new_port_group()` failure followed by
+    `br_multicast_del_group()`.
+  - The cfg tests use RTM_NEWMDB, which goes through
+    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
+    are present in this tree with the fix.
+- **5.5** It follows the same pattern as the existing
+  `test_maxgroups_too_many_entries` tests.
 
-### Phase 4 — Mailing lists and testing
+### Phase 6: Local tree
+- **6.1** Both the test file and the fixed kernel code exist here.
+- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
+  so the local file matches upstream's pre-image byte for byte. `git
+  apply --check` passes.
+- **6.3** The companion fix is present. The test itself is not.
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
-  revision search found one v1 dated September 16, 2026. The retrieved
-  thread contained one message, with no reviewer objection, requested
-  change, or stable nomination. [Original
-  thread](https://lore.kernel.org/linux-wireless/20260916120708.8ddea0ce
-  a883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Johannes
-  Berg as sender, `linux-wireless@vger.kernel.org` as recipient, and
-  Berg’s Intel address on Cc. The thread records no independent
-  reviewer. [Archived message](https://lore-kernel.gnuweeb.org/linux-wir
-  eless/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896
-  f068f@changeid/)
-- **4.3 Record:** The commit link leads to the patch. An archive search
-  for the reported symptom returned only that submission. The separate
-  syzbot CI record shows passing patched KASAN build, boot, and fuzz
-  jobs. It supplies no UHR association result or affected-user count.
-  [CI results](https://ci.syzbot.org/series/188fad7d-6a91-4950-aa49-
-  5eb0c0fd2c5e)
-- **4.4 Record:** The archive and CI both identify a one-patch
-  submission. No companion patch was identified.
-- **4.5 Record:** Stable-archive mirror searches for the subject and for
-  the EHT-limit symptom returned no matches. No stable-specific
-  rationale was found or used in the decision.
+### Phase 7: Subsystem
+- Selftests for net/bridge multicast snooping. The bridge is in the
+  IMPORTANT tier, and its tests are regularly maintained.
+- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
+  1c7e736601bf7 and 781f1375270ef.
 
-### Phase 5 — Code semantics and reachability
+### Phase 8: Impact and risk
+- **8.1** It affects only people who run kselftests: CI, distros and the
+  stable testing farms.
+- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
+  changes.
+- **8.4**
+  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
+    a host behind a limited port can trigger.
+  - **Risk:** essentially zero. The worst case is a test failure in
+    environments with an old iproute2, and the script already gates on
+    that (line 1423).
 
-- **5.1 Record:** The modified symbol is a constant. The decisive
-  consumers are `ieee80211_mgd_assoc()` and
-  `ieee80211_determine_our_sta_mode_assoc()`.
-- **5.2 Record:** Direct references occur in managed association, multi-
-  link reconfiguration, mesh channel switching, and the HE/EHT
-  capability writers. Managed association also uses the default on its
-  single-link path when there are no matching authentication settings.
-  [Managed association](/home/sasha/linux-cve/net/mac80211/mlme.c:10521)
-  · [Reconfiguration](/home/sasha/linux-cve/net/mac80211/mlme.c:11454) ·
-  [Mesh](/home/sasha/linux-cve/net/mac80211/mesh.c:1287)
-- **5.3 Record:** The initializer has no callees. Its association
-  consumer calculates the local station mode and clamps it. Later,
-  `ieee80211_assoc_add_ml_elem()` builds each secondary link’s profile
-  through `ieee80211_add_link_elems()`, which calls
-  `ieee80211_put_uhr_cap()` only for a link whose mode reaches UHR. This
-  is the concrete effect on the outgoing request. [Profile
-  construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2505) · [UHR
-  emission](/home/sasha/linux-cve/net/mac80211/mlme.c:2340)
-- **5.4 Record:** The userspace path is `NL80211_CMD_ASSOCIATE` →
-  `nl80211_associate()` → `cfg80211_mlme_assoc()` → `rdev_assoc()` →
-  `ieee80211_assoc()` → `ieee80211_mgd_assoc()`. Direct use requires
-  `CAP_NET_ADMIN` in the user namespace owning the network namespace.
-  [Command registration](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20069) · [Driver
-  callback](/home/sasha/linux-cve/net/mac80211/cfg.c:3614) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **5.5 Record:** The unrestricted element parser already uses
-  `IEEE80211_CONN_MODE_HIGHEST`. The HE/EHT writers use the default for
-  bandwidth adjustment, and the mesh channel-switch parser’s mode
-  thresholds top out at EHT. Multi-link reconfiguration recalculates its
-  station mode directly. [Parser default](/home/sasha/linux-
-  cve/net/mac80211/ieee80211_i.h:2542) · [Bandwidth
-  adjustment](/home/sasha/linux-cve/net/mac80211/util.c:2601) · [Mesh
-  channel validation](/home/sasha/linux-
-  cve/net/mac80211/spectmgmt.c:206)
+### Phase 9: Synthesis
+- **For:**
+  - It pairs with a fix already in this tree.
+  - Same author and series.
+  - Acked and tested.
+  - Applies cleanly.
+  - Zero runtime risk.
+  - It checks a security-relevant fix (snooping can be disabled from a
+    port that hit its limit).
+- **Against:** It is not itself a bug fix.
+- **Unresolved:** I did not run the test in a VM.
 
-### Phase 6 — Local applicability
+**Stable rules checklist:**
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile confirms 7.3.6. Both the stale EHT
-  initializer and the UHR-capable association path exist in this
-  checkout. [Makefile](/home/sasha/linux-cve/Makefile:2) ·
-  [Initializer](/home/sasha/linux-cve/net/mac80211/util.c:49)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --index`. Kbuild compiled a patched copy of local `util.c` against the
-  checkout’s configured headers. No backport adjustment was required.
-- **6.3 Record:** The local file history and current source show no
-  equivalent correction. The EHT ceiling remains effective at `HEAD`.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
+| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
+by 3842c22aaf34d |
+| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
+disable) |
+| 4 | Small and contained | PASS (+138, test-only) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS (`apply --check` clean) |
 
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT.** mac80211 is the shared, hardware-
-  independent wireless stack. This defect affects its managed-station
-  association path on UHR-capable links. [Kconfig](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** The last 20 local mac80211 commits show active
-  maintenance, including multi-link addressing, beacon handling, and
-  transmit fixes.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is stations using mac80211
-  with UHR-capable hardware and a compatible AP. The checkout contains
-  UHR capability support in both iwlwifi and mac80211_hwsim.
-  [iwlwifi](/home/sasha/linux-
-  cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:709) ·
-  [mac80211_hwsim](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4631)
-- **8.2 Record:** The trigger is an otherwise UHR-capable association
-  link initialized from the shared default, as occurs for secondary
-  links. The clamp is deterministic. Field frequency is unverified.
-- **8.3 Record:** **MEDIUM.** The secondary link loses a supported
-  operating mode and its UHR capability advertisement. The evidence
-  establishes a protocol functionality loss. It does not establish a
-  crash, data loss, or failure of the entire association.
-- **8.4 Record:** The benefit is restoring UHR negotiation for every
-  affected secondary link. Risk is low given the one-line change,
-  retained capability checks, clean build, and focused mode test. The
-  benefit outweighs the risk for v7.3.6.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes a deterministic
-  user-visible defect, both prerequisites in local history, a
-  maintainer-authored standalone correction, passing CI, and a clean
-  local build. The limits are the narrow affected population and lack of
-  a verified over-the-air result or field report.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The initializer now matches
-  the local maximum. A focused test covered all 35 mode/bandwidth
-  combinations. Patched build, boot, and fuzz CI passed. |
-  | Fixes a real user-affecting bug | PASS | The old clamp suppresses
-  UHR in secondary-link association profiles. |
-  | Fixes an important issue | PASS | Deterministic loss of a supported
-  wireless operating mode, with medium severity. |
-  | Small and contained | PASS | One initializer line in one file. |
-  | No new feature or API | PASS | UHR negotiation and its capability
-  checks already exist in this checkout. |
-  | Applies to the local tree | PASS | Exact diff passed the apply check
-  and the patched translation unit compiled. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  functional bug fix.
-- **9.4 Record:** The evidence supports backporting the upstream change
-  as written to v7.3.6.
+- **9.3 Exception category:** A selftest that accompanies a fix
+  backported to the same tree. Stable routinely takes these.
+- **9.4 Decision:** YES.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history.
-Compared the commit message and trailers with the submission. |
-| 2 | `git show --numstat` and the full hunk confirmed `+1/−1`. Read the
-local enum, initializer, station/AP/regulatory checks, and per-link
-frame-size calculation. |
-| 3 | Blamed the initializer, mode definition, and secondary-link
-assignment. Read `310c8387c638` and `a1085114715e`. Release-tag ancestry
-checks placed the initializer in v6.9 and the UHR mismatch in v7.0. Both
-introducing commits passed `git merge-base --is-ancestor` against
-`HEAD`. Inspected path-limited file and author histories and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the retrieved thread
-and CI results. Direct lore web requests returned HTTP 403, and a broad
-author/date query timed out. The archive mirror and narrower subject,
-author, and symptom queries supplied the results reported above. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-identified the constant’s consumers, traced the netlink callback and
-permission check, and verified the per-link UHR emission condition. |
-| 6 | Checked `HEAD`, the Makefile, recent file history, and the exact
-diff against the index. Built the patched `util.o` in a temporary
-directory. The reviewed source files matched `HEAD` afterward. |
-| 7 | Read mac80211 Kconfig and the last 20 local subsystem commits. |
-| 8 | Read the iwlwifi and hwsim UHR capability tables. Compiled and ran
-an isolated check using the local enums, both initializers, and the
-actual two `min_t` expressions. All seven station modes × five bandwidth
-limits passed. Only a calculated UHR mode changed result, from EHT to
-UHR. The initial harness compile used the host’s default C dialect;
-rerunning with the kernel’s GNU11 dialect passed. |
-| 9 | Compared the verified defect, scope, tests, and apply result
-against the checkout’s stable rules. Over-the-air behavior, deployment
-frequency, and affected-user count remain unverified. |
+- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
+  by: on the test.
+- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
+  and 12 wrappers wired into the existing suites.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
+  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
+  b57e8d870d52`.
+- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
+  335ae22c2e9db, both in next-20261021, so they are one series.
+- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
+  and calls it on failure in `br_mdb_add_group()`,
+  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
+- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
+  is a8470953b4caf.
+- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
+  the local copy is identical to the upstream pre-image.
+- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
+  succeeds.
+- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
+  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
+- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
+- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
+  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
+  stable discussion.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
+  commits, so selftest backports already happen in 7.3.y.
+- UNVERIFIED: I did not run the test in this tree.
 
 **YES**
 
- net/mac80211/util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
+ 1 file changed, 138 insertions(+)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 671e2715f710b..6b9349a4ec6d6 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -47,7 +47,7 @@ struct ieee80211_hw *wiphy_to_ieee80211_hw(struct wiphy *wiphy)
- EXPORT_SYMBOL(wiphy_to_ieee80211_hw);
+diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+index 625162fd7e8b4..4ebffe4588a20 100755
+--- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
++++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
+ 	bridge vlan set $locus mcast_max_groups $max
+ }
  
- const struct ieee80211_conn_settings ieee80211_conn_settings_unlimited = {
--	.mode = IEEE80211_CONN_MODE_EHT,
-+	.mode = IEEE80211_CONN_MODE_HIGHEST,
- 	.bw_limit = IEEE80211_CONN_BW_LIMIT_320,
- };
++bridge_mcast_snooping_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_snooping'
++}
++
++bridge_mcast_hash_max_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_hash_max'
++}
++
++bridge_mdb_entries_count()
++{
++	bridge -j mdb show dev br0 |
++	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
++}
++
+ test_ngroups_reporting()
+ {
+ 	local CFG=$1; shift
+@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
+ 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
+ }
+ 
++test_maxgroups_hash_max()
++{
++	local CFG=$1; shift
++	local context=$1; shift
++	local locus=$1; shift
++
++	local hash_max n i
++
++	RET=0
++
++	hash_max=$(bridge_mcast_hash_max_get)
++
++	# Make sure the port has entries, so that max == n is not 0 (no limit).
++	${CFG}_entries_add "$locus" temp 2 120
++	check_err $? "$locus: Couldn't add MDB entries"
++	n=$(bridge_${context}_ngroups_get "$locus")
++
++	# Leave room for three more MDB entries.
++	ip link set dev br0 type bridge \
++		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
++	check_err $? "Couldn't set mcast_hash_max"
++
++	# Port at its maximum: (*, G) entries are rejected.
++	bridge_${context}_maxgroups_set "$locus" "$n"
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 121 124); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	# One more slot: (*, G) is accepted, (S, G) is rejected.
++	bridge_${context}_maxgroups_set "$locus" $((n + 1))
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 125 128); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	[[ $(bridge_mcast_snooping_get) == 1 ]]
++	check_err $? "Multicast snooping disabled by rejected MDB entries"
++
++	bridge mdb flush dev br0
++	ip link set dev br0 type bridge mcast_snooping 1
++	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
++	bridge_${context}_maxgroups_set "$locus" 0
++	check_err $? "$locus: Couldn't set maximum to 0"
++
++	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
++}
++
++test_8021d_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1"
++}
++
++test_8021q_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
++}
++
+ test_maxgroups_too_many_cross_vlan()
+ {
+ 	local CFG=$1; shift
+@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
+ 	test_8021d_maxgroups_zero_cfg4
+ 	test_8021d_maxgroups_too_low_cfg4
+ 	test_8021d_maxgroups_too_many_entries_cfg4
++	test_8021d_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021d_maxgroups_ctl4()
+@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
+ 	test_8021d_maxgroups_zero_ctl4
+ 	test_8021d_maxgroups_too_low_ctl4
+ 	test_8021d_maxgroups_too_many_entries_ctl4
++	test_8021d_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021d_maxgroups_cfg6()
+@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
+ 	test_8021d_maxgroups_zero_cfg6
+ 	test_8021d_maxgroups_too_low_cfg6
+ 	test_8021d_maxgroups_too_many_entries_cfg6
++	test_8021d_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021d_maxgroups_ctl6()
+@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
+ 	test_8021d_maxgroups_zero_ctl6
+ 	test_8021d_maxgroups_too_low_ctl6
+ 	test_8021d_maxgroups_too_many_entries_ctl6
++	test_8021d_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021q_maxgroups_cfg4()
+@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
+ 	test_8021q_maxgroups_zero_cfg4
+ 	test_8021q_maxgroups_too_low_cfg4
+ 	test_8021q_maxgroups_too_many_entries_cfg4
++	test_8021q_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021q_maxgroups_ctl4()
+@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
+ 	test_8021q_maxgroups_zero_ctl4
+ 	test_8021q_maxgroups_too_low_ctl4
+ 	test_8021q_maxgroups_too_many_entries_ctl4
++	test_8021q_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021q_maxgroups_cfg6()
+@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
+ 	test_8021q_maxgroups_zero_cfg6
+ 	test_8021q_maxgroups_too_low_cfg6
+ 	test_8021q_maxgroups_too_many_entries_cfg6
++	test_8021q_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021q_maxgroups_ctl6()
+@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
+ 	test_8021q_maxgroups_zero_ctl6
+ 	test_8021q_maxgroups_too_low_ctl6
+ 	test_8021q_maxgroups_too_many_entries_ctl6
++	test_8021q_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021qvs_maxgroups_cfg4()
+@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
+ 	test_8021qvs_maxgroups_too_low_cfg4
+ 	test_8021qvs_maxgroups_too_many_entries_cfg4
++	test_8021qvs_maxgroups_hash_max_cfg4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
+ }
+ 
+@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
+ 	test_8021qvs_maxgroups_too_low_ctl4
+ 	test_8021qvs_maxgroups_too_many_entries_ctl4
++	test_8021qvs_maxgroups_hash_max_ctl4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
+ }
+ 
+@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
+ 	test_8021qvs_maxgroups_too_low_cfg6
+ 	test_8021qvs_maxgroups_too_many_entries_cfg6
++	test_8021qvs_maxgroups_hash_max_cfg6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
+ }
+ 
+@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
+ 	test_8021qvs_maxgroups_too_low_ctl6
+ 	test_8021qvs_maxgroups_too_many_entries_ctl6
++	test_8021qvs_maxgroups_hash_max_ctl6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
+ }
  
 -- 
 2.53.0
