@@ -1,93 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797833513;
-	b=VXQZsuCAS/eYYnt0F40ca4NiVp/6BUUyxnhJr22CTrctQVdinranGf0n6P3QMwAmUgHO
-	 B0Qvl5NwIR+yKtKAnD5gaTcCSXyuTyw+A2hkzkh53q+XLT7KGRAoRvQ+aZbHoLWh/3iw/
-	 11z0zLDtXGrJOR2AjFSiq2fJA+/rgeohEOtOZOxKOh9oyldcn4dmoR3MTk1S8KZfjF3Qn
-	 YWOJ8S5T5eUpWliW1hyBb+S4JHl3QH0HX0xR5NUb+L0yNCqsAdWuoE8HAF19uDT9uyjPS
-	 X6lnf1Fs4XjL15jfIjQQCtkolM6+ZK48gJ831DcDh8YeRam+G6ynIRFloWj/vKXmLtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833513;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=p36QMWcgTL9o9LrWhhWe17R0nridc4WIuKkLNYELtgc=;
-	b=akx5euXnxYIYdxPtWRNHH1w6h+qPdPxon5b+2BItMwant9wTNUx6UyvhOeMDEdiJkbmK
-	 oYt05/dJHXIPgTgOU1i184GHCYpH4rlXkvX328yaQxsiluDXxGVd4yHpDOfSbw16SJLnb
-	 XEXEYlvYpBwVtxPZqv1VW1GeXy8SokMYREbjYy6vCFwSQuOxVwdGOYPj4DJiunFYqm8As
-	 cnW4le+g9aIgGCEmYGEUQeshozLCAZOZba2WUhH1S8hmjB3p2ZIZPZ2bniI30ENb3joY2
-	 oYhKkCUqkPVCnDYsD84FJCuGP2u05vzRPkNEYzeKuwqulCz6udJdZUuh0I4zTWn5OxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ZvKz+Nkz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.8
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011008.outbound.protection.outlook.com [52.103.66.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797833554;
+	b=QiKHTOxxTMccSst3hXOP8lhRa5n0E4g4HKf2GM4SOsd1v2hR1i9RDDcm7Dko/Fnweb7B
+	 ATHyWfQ5umWf0rSdYPRx5ila3P8leyXkl+4CeHMngFtTNtQKZ59k17brs0RM05EwHKAYi
+	 jLDfAT5HvaRLvBLr4nHSa+UZ4/8VZC9d2ngnaIkt2Kl7gktWCmU6aFaELirIocme7Eae0
+	 vnpwrloXxwUTIX9ymfxt1uu2e+jVhRb8XR6RZcxzAoX09ZdNaAIYYXeumRgE/JCvw1Q9f
+	 2PC3QtSuaaG9ImWW7MAjaTJ00O8ADxknMIlzEWBdPa63KSA9IfBtQBqKjQ8G2xG8+bg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833554;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DvmXDU+MyuG8mGCe7ldziGNn7jjzYvBnfh73sFEfxYM=;
+	b=2E/LzTA00MYBzzYsjMn9kDeicDwribgYow2mkfj5lSYBqiMUcBJCvq0tNPJJ/OnfUVNa
+	 2Hnoo0M4hBwuu+VMeCu/B/8DM4O+w3gNjp6EcY3iRWcnyWZ14tretvtvjywHcRxA/3qn4
+	 XjbtWmS/pR73LombBOG6AC1aRtVNtuHsR7ClzYss338TzP3MxEDpAKnEgvzWSXLIdj6iJ
+	 slVEyXqQFewGCIwyAnvudICnqDSkz25zWUOoEU32jwuSKXM8rRxYbEZkqbTABczqZRepv
+	 bhnfkMblLwu1WJwpwr+z4adNxpuv8VCSYpeDzBPUjCdzJagousM/ogmCeUTssD1fBlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4uqIUfM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B568A606A333;
-	Mon, 21 Dec 2026 06:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B568A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6F0606A338;
+	Mon, 21 Dec 2026 06:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ZvKz+Nkz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lkhYJ43LV1lwW4T69HJQZKnkDhTPW7dYYrrUA4n2/g23mJ+wyBlFU3hiYTSBEtj2M4fyRq/OkG8He6kV1exxi6wWtTdv4RumBUg+5PMPbEnAlneerM+quKHgkJ+ziqjXyXiLmO5suc8CdIAyCdemxWEa0leCtvQKZdIQG9yJ5N2Vy0aDE9Hr1rHXLIORXQ9WlP0EUj/Jcgas0IorinChIstEP3YMf4Yj1GqVM/RGxHj7pePWVZRPUlDMt7AGyVWFvSrPIR63c8/QV9nI8z5u9ZDsqwaMl1ZSbdB0IZD8LG6h7eeETvRT5yx8Ha+fK2OsqsNnFLQ3QG+aFi2xwOiNNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p36QMWcgTL9o9LrWhhWe17R0nridc4WIuKkLNYELtgc=;
- b=ATsY250KWZzSzhNi/FY3uVSC9cm9K9UlPRyhGuC5vjqc0AMuA/f8FwCGsYO+wrnWFFZyY28gKXl3Uv8yGqTn7m0pBd21blmDkV3dOTYB5t+F5VVavIpj7YA2hLCititLPY4JuULwE5NIAnv65AOlnSPf3drI6C5PQHqwzm7GJ8TS4mIKchedGOSOidB07hwTO5QoHcNOOCHsJDJPskFbRkyDdb+mVytx5fFE9HVWuJLO1jLH7aktMjV61eNPnGIjqvsyQEoAb3Als7OYS5kIDFRwhzE1OQYClX/2iBcDRWGWCZQGUJ1mtk+WjcjbGCYquuEtVTPTPHvlRtdfdhfKOg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p36QMWcgTL9o9LrWhhWe17R0nridc4WIuKkLNYELtgc=;
- b=ZvKz+NkzgIpqLhbyJodi2CA6IujW97P6YpXTcoCcxMV1oqntqlCt7zFv09/xbaenLFE6HEorypV7n6RQXrGIgGyzm/t4v/mf+TBPTXA8pcKUgS5HwteWTfU79phiPL4+Hw6xbVbm129GV2BKYlFLmKLHg1uqeg0jRkbCZn7ecsTTN5rKXUauo2pbBMi0iz/UCfKfrf7joouNfWMgHqsBsNEkvmSvlONIjrg+xIyQ9OmKcCRlKbSKs+AQeaQje7tLl9AlkEf5UTJt/kUysiF93C6y7hW7apxDVZ9n1yfmuSCYV5H7+lBZ5TUHidwjsb2fWmePezKC2aGW7AJ1u+vclg==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by OSZPR01MB8171.jpnprd01.prod.outlook.com (2603:1096:604:1a6::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
- 2026 06:11:46 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:11:46 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH] vhost/net: drop the second grace period from vhost_net_release()
-Message-ID:
- <OS3PR01MB1025147507253B221DFADC180E7592@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <qiliang.yuan@linux.dev>
-Cc: <mst@redhat.com>, <jasowangio@gmail.com>, 
-	<eperezma@redhat.com>, <shunsheng1218@gmail.com>, 
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	<netdev@vger.kernel.org>
-In-Reply-To: <20261220-feat-vhost-net-release-gp-v1-1-a9609d0983d8@linux.dev>
-References: <20261220-feat-vhost-net-release-gp-v1-1-a9609d0983d8@linux.dev>
-Date: Mon, 21 Dec 2026 06:11:41 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4uqIUfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E251F000D9;
+	Mon, 21 Dec 2026 06:12:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797833554;
+	bh=DvmXDU+MyuG8mGCe7ldziGNn7jjzYvBnfh73sFEfxYM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=N4uqIUfMgValYt42APXgMh/rFjsXDCt/WymilK7EpqKK99dq2GM842lURZ+bYQy1n
+	 l/SpYRvsMvv+GyWhRjAlS5Q64E4XYiELRdXq+wNtkdP07jEMVj2/6zSf4tRM3LX4oK
+	 2WojrmvP9h9lYqIMpXIdb6vNojiEOPkUoLXkWMO8vIz4fYLWPtam65pyEYtkVUVfqK
+	 RJ9ENAAsZlpDrPsyXwKRGZfxofPIKSqE6BM7YxybJAjHNT7sfQPPoCQZAEuC4Sw11C
+	 H1Fvxa16CXF1RG3YmZlQYtbnZYprsVOChjW5jga3N2Lx5RLzkyX+l2a/nmoBkBU6c8
+	 Q/fzg2rktDG/Q==
+Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
+ removed channels
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, ast@kernel.org, borisp@nvidia.com, bpf@vger.kernel.org,
+ daniel@iogearbox.net, dtatulea@nvidia.com, gal@nvidia.com, hawk@kernel.org,
+ john.fastabend@gmail.com, leon@kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, nils.juenemann@gmail.com, noren@nvidia.com,
+ saeedm@mellanox.com, saeedm@nvidia.com, sdf@fomichev.me, tariqt@mellanox.com,
+ witu@nvidia.com
+Date: Mon, 21 Dec 2026 06:12:32 +0000
+Message-ID: <179783355229.3147.13616353799571041506@kernel.org>
+In-Reply-To: <20261218060934.2262413-1-tariqt@nvidia.com>
+References: <20261218060934.2262413-1-tariqt@nvidia.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0042.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::20) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <e14c72e7-87e8-4152-9560-ae7ab6986fce@milk.local>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,158 +68,357 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OSZPR01MB8171:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1b803b4f-ea0f-4678-e1e1-08df5f294a7d
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|24021099003|6090799003|5072599009|15080799012|55001999006|25031999004|24121999003|22091999003|25010399006|19110799012|8060799015|8022599003|440099028|3412199025|3071699003;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?UVBVdnRCZXgzdXJtK2ltVnFOYUxtdnFrM005RzJoU25vWE5ydUdPeG5aVmdU?=
- =?utf-8?B?TVF6VW5zdWYzZkg0UjZxVkNoWUI0WU1HYW5uL0lnSnJ6U3JIVlFtczBLcVBj?=
- =?utf-8?B?Tkd2Y3k1cWw3UUVORzBlMkZpbHh5OFRYbGhscTc0OWhEQlhXMTFjR04rUXBE?=
- =?utf-8?B?c1d0VW9BVDJLZzJnQUZDSkFnb0tLTEppN1RDdTljb1BrbEdmeFh1aEZjdXZi?=
- =?utf-8?B?WkJvL2o1ZGJnWXZNd2dOdXZRcmxyMmRPeWVQK0RjaEZlcUlpc0ErSW9hb0Ex?=
- =?utf-8?B?dDJ2V1prQmNOR3lkL3VpZE9iZ1g2QTA4dEp2Q3k3L0p3MU1GUlRobzRseEVa?=
- =?utf-8?B?RHh3TlJVTkNiRzFhK2pPb3czQXBzVjl2dHYvd3JJR3lXOThkRGJqSDBLc1ds?=
- =?utf-8?B?S0RCMGRYaWQzTDJBOUlmM2NvS0lXcDY4S0FBSTA3R2xJWktIY05jQzNRcU9x?=
- =?utf-8?B?elVCdkFQVk8xK0Q3U1Z0WVRQWkNwUzZaYTRTZGlVWkJZM2R2QjB0d0dXeVdS?=
- =?utf-8?B?YzVENzA2TkxsRlB5M1JTZW5PNzdOQTlPUGM0RlFMSTU4Z2RaeHVZajNEVkgv?=
- =?utf-8?B?L0J6TFNvZEM0NjBBcTBVdU00NjFmMkNkMFFvVVF0elJGeVZWSmZFMWRhSkky?=
- =?utf-8?B?SytKWE5jUlZkc1Q2U25Md2RYa1RQb1RDcFF2YmNrUWhiNVM3TWVqZGpRMFc0?=
- =?utf-8?B?c1NNM1ZaYnJ4eWNkV2c4N0tocnFPUWtKclVwVy9BTDVTdGdJWk11YkZaTFk2?=
- =?utf-8?B?OGEwd2xaN3cyR0JQS2FBS1RYODNhNUQvRm1oa2dzeDJINDZDcVFYbTZMdnRt?=
- =?utf-8?B?K2xsWWh2YXdFNXFaR0tJdm9wcmlhTVpmbitmUkxicSt5RmdwN1FLS0laejFF?=
- =?utf-8?B?NzN0MStRb25UWHV5REZuem4xNG8rS3lyNlhrYUpPeVZ6Ly9xQWZIZktxMS8r?=
- =?utf-8?B?UTdiSkZHNTBNS0N3ZmE2K01uZmgvUm00NE91d1RTUW9OajA0aEMzYzlaYWFC?=
- =?utf-8?B?UThRL0FlQnQ3Nko0aSsyUGhxZVhPczRrWndlQmlxaEczZnE2Rm10VEVSaTJU?=
- =?utf-8?B?SStMWkNkdTlGU0gzenVKZngycXppRTViWE9waHJ3M0kzY1kyMUQ3LzQvVi80?=
- =?utf-8?B?Nk94T1Z5Z3pMTThpcTlhNzcwbTJhaVRmOVVIdEkzZnJNQW8wYVN1aGtPZFBo?=
- =?utf-8?B?UTlUQW5ZV213QW9IY29NWE5qU0QzSVlYNkVNTTd2WGJuSUhYSGNSTzM4UGcr?=
- =?utf-8?B?ZXpQY0tySnpWY3ZjRm5FcEFnQjJadXprQUpEdGJPSnlYSEs1WE5wM1IxeCsw?=
- =?utf-8?B?Unc0ekxtU1pMNjh6VWNMNlpybW1waUUvM3E1M3lKNWxDanNvbWlVR1psY3Nm?=
- =?utf-8?B?YXVkL2JyMVhXTENBcjVyTmdDQTVYZWd1eHNzRUROZm9sWWlqU25pK204UXFl?=
- =?utf-8?B?Q2V1UW5mR01YYXFSUDlOMTJzSkVBWmtlZzhrbnlRPT0=?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RWxpS0xMdXdza1FmZmdtU0I3TkgwVGpxa1FLQyt0N2FucW05a05hUFR1S2NF?=
- =?utf-8?B?Qy81SGg2ZVJPMDRSdzEva2lUUVpTenRNZ0w1RWd2ZGJKMWhZYytGalY4bnA2?=
- =?utf-8?B?RWIyN3QyTXpCeG93SGZXZFBSektDVGwxWFRtZUUrTE8vMWxSSEg2OGVLWG43?=
- =?utf-8?B?NHhZeTJrNXBpTkRwakY1cnJPSC9XWTNRTkxBZms2V2syV2poNnVtbXVITXZy?=
- =?utf-8?B?aXV2S1pMakdtajJEVGhnaW5PVkdiT01IbEx1cEdGYlRQUDhtTHZjZlJtdlpN?=
- =?utf-8?B?T1JKY0JETEZhWjBPdFBFbmM4MERiZm8rZE51UG1wWkQ4T3RrNW45SXJ1L0Rm?=
- =?utf-8?B?Yy9jS3V3VnBucG92MGlmTS95TFVyS29JK2tTNmtGaFJsMzNzWVdoUi8wN0RP?=
- =?utf-8?B?bDZHYXBiNFNRL2F6U2Y1Wk9FVW8zbDU1VUlxU2huSmg3Ni83bnhDa1J4QjFV?=
- =?utf-8?B?TzM2d1RoZmh0aXRpQlRJSTVaOVN0bW5zTUhkd1ZvbmpCQ2U0YWRHNjBwbnRF?=
- =?utf-8?B?Q0xLNXZzM1pPTHBITWdhdk0vVnhGRjZNaFNCTHlVMjhOVHNNZCtyRkFxbVk0?=
- =?utf-8?B?VnpjRXU1QWtrMUdIZTJUNUJteHdMZ291TmZlckRXYnNSMGI2TkkrSzN1Z0VK?=
- =?utf-8?B?RGZDMHgzbFBQOERNbVNYdjJNa1I4TE42clU4bWN6Z2dmZ250N0ZsWjFkT0wv?=
- =?utf-8?B?THY4UWlkV0w3SjdlVWEwMTJzT2JiNEtMb0VDOFhpa3o1cURoRVU2RUtxQ0k2?=
- =?utf-8?B?MnMvWjlsMThBRTRBUmxPM1hOYVRuREdRZkhkWEd3aStsMmVNQ3JFKzBGZVE4?=
- =?utf-8?B?RjZCZzd2MlJBQnJ5eDFKWWVKa2ltRDRpOWxZdUYvUi9tN3hWS2wyWTYrd2dB?=
- =?utf-8?B?di9OT0dIWXRhdVJ0MWV5c3ZFd0tNK25BVFY1V08xSUZwOTR6M1pOcWFIK0E4?=
- =?utf-8?B?ZnpBZVZOdlhTbW1GU290TndvaStWY2o4amdVdnpVUGFBd3FhNmh2Rk14RVRE?=
- =?utf-8?B?YkcvTXpwZzhsOEk5dHo4LzdsRG5KMzN4ZExlVU9iNVEwemdLTVMzKzNBc1N1?=
- =?utf-8?B?cXRhOUY2ZERjMm9qYmVUU0dCeGxFZVdoUzNKdkVxdklCVWVMeHg3ZnI4MWVm?=
- =?utf-8?B?VU1WWGNUUVI0WHZVTzJkZlNOeGpkNDRPVnNNcTBKejFBSkVqMmFwdGJkM3ZQ?=
- =?utf-8?B?bkhGTzdSQWZGNFBFTkZQajk1amtXN01ueUIreFBGczRsYkJ3OEdnQWlqeHZZ?=
- =?utf-8?B?YnRFT1pKRjRUbitIendSWDJVbDRibVdFU01iaVRlbmtnL00zTzhFOEJseWF2?=
- =?utf-8?B?dVBuOWF6blQySGhxbEpwbE9YdnJQUW0ydmJNL09zQWhUSmlxeE54UkZZd3Fl?=
- =?utf-8?B?c1dWSUtLZSt6aHBMSzZzUU1yRGkwYVJXK0dDK3lYQnllRXJnNngrNGxPbEUw?=
- =?utf-8?B?Mkt0U3UrbE4zazhYa1Bodk11U2lJZzJqNDdEMDJ2MzgzQU1jWDFWQ05UTWp5?=
- =?utf-8?B?M0tuRWdMeE5JTFJQL2hpeDdaWkRrbXlPWWpXSVgvbDJHOWVkWEdwQ1RlR2pz?=
- =?utf-8?B?L1hHWXp2bzVaeFBNclFuZ012TnYxeFRSRWxjYzBiMFdKZzlpRXNNNHdHajVF?=
- =?utf-8?B?bkRnSjVJeUhiSHl2WXl5Ly9lZHA4ZEE1VlRScnkza1hYTWlSWXJjU1BJL0F3?=
- =?utf-8?B?dzJ3cFFabW5lOEw1V3pRT3F1SmhUdG5OWllvSGt3V3BPRDdtY0FzOVRKU3Fa?=
- =?utf-8?B?d2hWVkxRM2FxMUFtd2FML0xrR1BOaENOK0Y5aG1jM1huUlVtdkxNWk1yK1lp?=
- =?utf-8?B?dkhnNXk4a3g2Z2hhUEhvV0VRUjhaeFlkaGJCY09ybVNvOHgvd3JuL1hzM3ZM?=
- =?utf-8?B?c1V1bXExQ3lYT1NKckhHVmlTb1FTTnV0eEZGQ3R4WW5GZ1E9PQ==?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1b803b4f-ea0f-4678-e1e1-08df5f294a7d
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:11:46.7095
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSZPR01MB8171
 
-> vhost_net_release() waits for an RCU grace period after putting the
-> sockets, so that vhost_zerocopy_complete() is done touching the
-> virtqueue before it is freed. Since vhost_dev_cleanup() is called
-> with sync set, it waits for a grace period of its own before freeing
-> the workers, and that one already comes after vhost_net_flush() saw
-> every zerocopy callback drop its ubufs reference.
->
-> Closing a vhost-net fd thus waits for two grace periods back to back.
-> An off-CPU profile of VM lifecycle syscalls on a 32-vCPU guest showed
-> close() of /dev/vhost-net sleeping about 5 ms in vhost_dev_cleanup()
-> and another 8 ms in vhost_net_release(). A VMM closes one such fd per
-> queue pair, so tearing down a multiqueue NIC pays this per queue.
->
-> Drop the synchronize_rcu() in vhost_net_release(). A callback that
-> can still be inside its RCU read-side section has already dropped
-> its ubufs reference, so it started before the grace period in
-> vhost_dev_cleanup() and has left the section when that returns. No
-> new callback can start, as the backends are already detached.
->
-> Closing owned vhost-net fds, with or without a tap backend, takes
-> (median of three rounds of twenty runs each, range of the round
-> medians in parentheses):
->
->   fds  backend  before (ms)            after (ms)           change
->     1  none      11.82 (11.75-11.83)     7.81 (7.78-7.83)    -33.9%
->     1  tap       11.63 (11.63-11.69)     7.70 (7.68-8.60)    -33.8%
->     8  tap      100.73 (99.75-100.79)   56.65 (56.51-57.91)  -43.8%
->
-> Fixes: 803b45f83129 ("vhost: synchronize worker freeing on vhost-net tear=
-down")
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Great patch !
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-This makes vhost-net depend on the grace period itself, not just on safe wo=
-rker destruction.
+Critical: 0 · High: 2 (1) · Medium: 1 · Low: 2
 
-A small suggestion=EF=BC=9Acan we document that guarantee in vhost_dev_clea=
-nup()? To prevent someone from accidentally damaging it in the future
-> ---
->  drivers/vhost/net.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645e..d14b944905186 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -1452,14 +1452,17 @@ static int vhost_net_release(struct inode *inode,=
- struct file *f)
->  	vhost_net_stop(n, &tx_sock, &rx_sock);
->  	vhost_net_flush(n);
->  	vhost_dev_stop(&n->dev);
-> +	/*
-> +	 * Rely on the grace period in here to also cover the zerocopy
-> +	 * callbacks that dropped the last ubufs references in
-> +	 * vhost_net_flush().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [High] The new re-check in the preactivate hook opens a window in which
+  the resync paths see the smaller, not-yet-committed channel array.
+- [Medium] mlx5e_ktls_rx_check_channels() (en_ethtool.c:503-514) refuses
+  any reduction of the channel count while even one kTLS RX offload…
+- [Low] The commit message understates what this fix closes.
+- [Low] num_rx_ctx is stored in priv->tls, but the kTLS RX contexts it
+  counts can outlive priv->tls.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the kTLS RX
+  resync paths can use freed channels after any channel switch.
+
+--
+
+net/mlx5e: kTLS, Prevent RX offload from using removed channels
+
+With this patch, mlx5e_ktls_add_rx() refuses the offload when the
+socket's RX queue is beyond the current channel count. It also looks up
+the channel under RCU after checking MLX5E_STATE_CHANNELS_ACTIVE.
+
+The patch adds a device-wide count of active kTLS RX contexts. While any
+context exists, ethtool -L cannot reduce the number of channels, and
+this is checked again in the preactivate hook of the channel switch.
+
+Closes: https://lore.kernel.org/netdev/20260627210635.89769-1-nils.juenemann@gmail.com/
+
+> - The RX queue of a socket is the one of its last packet. After
+>   "ethtool -L" removes channels, a socket whose last packet came from
+>   one of them still reports it, and turning on kTLS RX offload for it
+>   dereferences a channel that no longer exists.
+
+[ ... ]
+
+> The NULL dereference was reproduced on ConnectX-7 by reducing the
+> channels between the TCP connection setup and the kTLS RX setsockopt,
+> and this patch was verified to fix it.
+
+[Severity: Low]
+Is this description complete? mlx5e_open_channels() allocates
+priv->channels.c with exactly chs->num entries:
+
+    chs->c = kzalloc_objs(struct mlx5e_channel *, chs->num);
+
+So an rxq at or beyond chs->num reads past the end of the array instead
+of finding a NULL entry. post_rx_param_wqes() then takes sq->lock and
+posts WQEs through that pointer.
+
+The early rxq check in mlx5e_ktls_add_rx() also guards
+priv->channel_stats[rxq] and mlx5e_rx_res_tls_tir_create(). The message
+doesn't mention either of these.
+
+There is also another trigger. sk_rx_queue_get() returns the queue of
+whichever device last delivered a packet. get_netdev_for_sock() in
+net/tls/tls_device.c picks the offload device from the egress path:
+
+    dst = __sk_dst_get(sk);
+    dev = dst ? dst_dev_rcu(dst) : NULL;
+    if (likely(dev)) {
+        lowest_dev = netdev_sk_get_lowest_dev(dev, sk);
+
+With asymmetric routing, or LAG slaves that have different queue counts,
+an out-of-range rxq could reach mlx5e_ktls_add_rx() without any channel
+being removed. Any process that can call setsockopt(SOL_TLS, TLS_RX)
+could trigger this.
+
+The code change covers these cases. Could the commit message describe
+the out-of-bounds read and these other triggers, so that stable and
+security triage can assess the fix correctly?
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.h
+> index 07a04a142a2ea..2847044bcdc1f 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.h
+
+[ ... ]
+
+> @@ -94,6 +95,11 @@ struct mlx5e_tls {
+>  int mlx5e_ktls_init(struct mlx5e_priv *priv);
+>  void mlx5e_ktls_cleanup(struct mlx5e_priv *priv);
+>  
+> +static inline bool mlx5e_ktls_rx_has_ctx(struct mlx5e_priv *priv)
+> +{
+> +	return priv->tls && atomic_read(&priv->tls->num_rx_ctx);
+> +}
+> +
+
+[Severity: Medium]
+This is a single device-wide counter. While it is non-zero,
+mlx5e_ktls_rx_check_channels() refuses any channel reduction, whatever
+queue the contexts use. Is that intended?
+
+mlx5e_ktls_add_rx() increments the counter for every offloaded socket.
+That path is reached from setsockopt(SOL_TLS, TLS_RX) with no capability
+check once NETIF_F_HW_TLS_RX is enabled. On a server doing kTLS RX
+offload, remote clients create contexts just by connecting.
+
+Turning off tls-hw-rx-offload doesn't remove existing contexts either.
+tls_dev_event() only tears them down on NETDEV_DOWN.
+
+So one idle offloaded TLS socket held by an unprivileged user, or normal
+server traffic, can block ethtool -L reductions indefinitely. The admin
+is then left with downing the interface or killing connections.
+
+The HTB and MQPRIO checks cited as precedent cover admin-configured
+states. Would a per-queue check be more suitable here, refusing only
+when some context has rxq >= new_count? The core already checks per
+queue for AF_XDP pools, memory providers and RSS contexts.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+> index bca45679e2016..a4ef4143bd8c7 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+> @@ -630,6 +630,21 @@ static int mlx5e_ktls_sk_get_rxq(struct sock *sk)
+>  	return rxq;
+>  }
+>  
+> +/* Call under rcu_read_lock(): the channels are replaced or freed only
+> + * after MLX5E_STATE_CHANNELS_ACTIVE is cleared and RCU is synchronized.
+> + */
+> +static struct mlx5e_channel *mlx5e_ktls_rx_get_channel(struct mlx5e_priv *priv,
+> +						       u32 rxq)
+> +{
+> +	if (!test_bit(MLX5E_STATE_CHANNELS_ACTIVE, &priv->state))
+> +		return NULL;
+> +
+> +	if (unlikely(rxq >= priv->channels.num))
+> +		return NULL;
+> +
+> +	return priv->channels.c[rxq];
+> +}
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch. The
+resync paths have the same hazard but don't use this helper. Can they
+use freed channels after a channel switch?
+
+resync_handle_work() runs on rx_wq with no RCU, no CHANNELS_ACTIVE
+check and no bound check:
+
+    c = resync->priv->channels.c[priv_rx->rxq];
+    sq = c->async_icosq;
+
+    if (resync_post_get_progress_params(sq, priv_rx)) {
+
+resync_post_get_progress_params() then does a sleeping allocation and
+dma_map_single() before it takes the lock:
+
+    buf = kzalloc_obj(*buf);
+    ...
+    spin_lock_bh(&sq->lock);
+
+Meanwhile, this patch still allows several channel changes: an MTU
+change, a ring resize, XDP attach, and ethtool -L growth. These go
+through mlx5e_safe_switch_params() -> mlx5e_close_channels(old_chs).
+That frees each channel, including its async ICOSQ, and then kfree()s
+chs->c. Nothing on that path flushes rx_wq or waits for the resync
+worker.
+
+mlx5e_ktls_rx_resync() does run under rcu_read_lock() taken in
+tls_device_resync_rx(). It never checks CHANNELS_ACTIVE, though, so it
+can start after the synchronize_net() in
+mlx5e_deactivate_priv_channels() and still read the old channel:
+
+    c = priv->channels.c[priv_rx->rxq];
+
+    resync_handle_seq_match(priv_rx, c);
+
+resync_handle_seq_match() then takes ktls_resync->lock and links priv_rx
+into that channel's list.
+
+Should resync_handle_work() and mlx5e_ktls_rx_resync() follow the same
+RCU, CHANNELS_ACTIVE and bound protocol? The worker would also need to
+be flushed or synchronized before the old channels are freed.
+
+[ ... ]
+
+> @@ -732,6 +771,7 @@ void mlx5e_ktls_del_rx(struct net_device *netdev, struct tls_context *tls_ctx)
+>  		mlx5e_ktls_priv_rx_put(priv_rx);
+>  
+>  	atomic64_inc(&priv_rx->sw_stats->rx_tls_del);
+> +	atomic_dec(&priv->tls->num_rx_ctx);
+
+[Severity: Low]
+Can this decrement hit a different priv->tls from the one that
+mlx5e_ktls_add_rx() incremented?
+
+Switching the eswitch to switchdev goes through
+mlx5e_vport_uplink_rep_load() -> mlx5e_netdev_change_profile(). That
+keeps the netdev registered and does:
+
+    mlx5e_detach_netdev(priv);
+    priv->profile->cleanup(priv);
+    mlx5e_priv_cleanup(priv);
+
+mlx5e_detach_netdev() -> mlx5e_nic_disable() -> mlx5e_close() sends no
+NETDEV_DOWN. So tls_device_down() doesn't run and the kTLS RX contexts
+survive. profile->cleanup() -> mlx5e_ktls_cleanup() then frees
+priv->tls:
+
+    kfree(priv->tls);
+    priv->tls = NULL;
+
+Switching back to legacy allocates a fresh priv->tls with
+num_rx_ctx == 0. When a surviving socket closes, mlx5e_ktls_del_rx()
+drives num_rx_ctx negative.
+
+mlx5e_ktls_rx_has_ctx() treats any non-zero value as true. From then on,
+every channel reduction fails with -EBUSY until the driver is reloaded.
+
+This del_rx path already has pre-existing problems in this scenario:
+- sw_stats points into the freed priv->tls.
+- The dek is destroyed in the wrong pool.
+- priv->tls is NULL while in switchdev mode.
+
+The new counter still adds a lasting imbalance, because it isn't tied to
+the lifetime of the contexts it counts.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
+> index 1f534051cdfe4..51c8a3f5d23e6 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
+
+[ ... ]
+
+> @@ -499,6 +500,36 @@ static void mlx5e_get_channels(struct net_device *dev,
+>  	mlx5e_ethtool_get_channels(priv, ch);
+>  }
+>  
+> +/* kTLS RX offload contexts keep using the channel of their queue. */
+> +static int mlx5e_ktls_rx_check_channels(struct mlx5e_priv *priv,
+> +					unsigned int old_count,
+> +					unsigned int new_count)
+> +{
+> +	if (new_count >= old_count || !mlx5e_ktls_rx_has_ctx(priv))
+> +		return 0;
+
+[Severity: High]
+This rule is only enforced on the ethtool set_channels path. Can the
+channel count still shrink under active kTLS RX contexts through
+mlx5e_attach_netdev()?
+
+mlx5e_attach_netdev() recomputes max_nch and silently lowers
+num_channels. Only MQPRIO gets special handling:
+
+    /* max number of channels may have changed */
+    max_nch = mlx5e_calc_max_nch(priv->mdev, priv->netdev, profile);
+    ...
+    if (priv->channels.params.num_channels > max_nch) {
+        ...
+        priv->channels.params.num_channels = max_nch;
+
+On suspend/resume, devlink reload or FW recovery, the path is
+_mlx5e_suspend() -> mlx5e_detach_netdev() -> mlx5e_nic_disable(). This
+closes the channels with mlx5e_close() rather than dev_close(), so no
+NETDEV_DOWN is sent. tls_device_down() doesn't run, and the kTLS RX
+contexts stay bound to the netdev with their old rxq.
+
+priv->tls and num_rx_ctx also survive, because mlx5e_ktls_cleanup() only
+runs from profile->cleanup.
+
+_mlx5e_resume() -> mlx5e_attach_netdev() can then open fewer channels.
+mlx5e_ktls_rx_resync() and resync_handle_work() still index with the
+stored rxq and no bound check:
+
+    c = priv->channels.c[priv_rx->rxq];
+
+mlx5e_ktls_rx_resync() is reached from the TLS strparser via
+tls_device_rx_resync_new_rec() -> tls_device_resync_rx() whenever an
+async resync request is pending. Wouldn't that read past the end of
+chs->c, then take spinlocks and call list_add_tail() through the pointer
+it got?
+
+The commit message says this patch handles "Removing channels while
+kTLS RX offload contexts are active leaves their stored queue beyond the
+channels, for the resync paths". This path seems to leave that case
+reachable.
+
+> +
+> +	netdev_err(priv->netdev, "%s: kTLS RX offloaded connections exist, cannot reduce the number of channels\n",
+> +		   __func__);
+> +	return -EBUSY;
+> +}
+> +
+> +static int mlx5e_set_channels_preactivate(struct mlx5e_priv *priv,
+> +					  void *context)
+> +{
+> +	u16 old_count = *(u16 *)context;
+> +	int err;
+> +
+> +	/* The old channels are deactivated and synchronized with RCU, so no
+> +	 * kTLS RX offload context that uses them is being added.
 > +	 */
->  	vhost_dev_cleanup(&n->dev, true);
->  	vhost_net_vq_reset(n);
->  	if (tx_sock)
->  		sockfd_put(tx_sock);
->  	if (rx_sock)
->  		sockfd_put(rx_sock);
-> -	/* Make sure no callbacks are outstanding */
-> -	synchronize_rcu();
->  	/* We do an extra flush before freeing memory,
->  	 * since jobs can re-queue themselves. */
->  	vhost_net_flush(n);
->
-> ---
-> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-> change-id: 20261220-feat-vhost-net-release-gp-1518f1b3efc4
->
-> Best regards,
-> --
-> Qiliang Yuan <qiliang.yuan@linux.dev>
->
->
+> +	err = mlx5e_ktls_rx_check_channels(priv, old_count,
+> +					   priv->channels.params.num_channels);
+> +	if (err)
+> +		return err;
+
+[Severity: High]
+Does rejecting the change at this point open a window in which the
+resync paths see the smaller, uncommitted channel array?
+
+mlx5e_ktls_add_rx() doesn't take state_lock. So while
+mlx5e_open_channels(new_chs) runs, a context can be added on a high
+queue (rxq >= new count). mlx5e_switch_priv_channels() then does:
+
+    mlx5e_deactivate_priv_channels(priv);
+
+    priv->channels = *new_chs;
+    ...
+    err = preactivate(priv, context);
+    if (err) {
+        priv->channels = *old_chs;
+        goto out;
+    }
+
+Between the assignment and the rollback, priv->channels describes
+new_chs. On the error return, mlx5e_safe_switch_params() calls
+mlx5e_close_channels(new_chs) at err_close. There is no RCU sync and no
+rx_wq flush.
+
+resync_handle_work() and mlx5e_ktls_rx_resync() index
+priv->channels.c[priv_rx->rxq] without checking CHANNELS_ACTIVE or the
+bound. During this window, could either of these happen?
+
+- With rxq >= new_chs->num, they read new_chs->c[rxq] past the end of
+  the array.
+- With rxq < new_chs->num, they pick up a new channel that err_close
+  frees right away. resync_handle_work() may still be sleeping in
+  kzalloc_obj() before it takes sq->lock.
+
+The netdev_err() in the hook and the sleeping allocation in
+resync_post_get_progress_params() both widen this window.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218060934.2262413-1-tariqt%40nvidia.com
