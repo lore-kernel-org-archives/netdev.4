@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895811;
-	b=1i8dm1qiLXXPXincaxF27cDS+MQD6xAtF9fbbhVx4fbxIB5RolekbRvPKg4U/v3klvJi
-	 WvTxGJ44p3a8vSgW6XCak7HCUWbkYBoYMMWY5p3NV3ZKsXXcqPCFdfekU2H1Uf1hdzf+x
-	 ZwLbYO5DVpg0jKFc7qBTPUEoR8abr7QX2EkcPRPcpbSJpDtE6rj/BqzNCU9ADnJEN5Cvr
-	 oPCkP48CIFskzURq7uTTPGWsCo/A3rt5ny9PjpCVulaz0y+7CI4w6mNT/sJKrQVeVigy7
-	 L/fPVPOfqDSGS4WAusjKa7gIzA1oq6fYNSQ25sUGi0p7W0fhVn+cGQKIBNE7yJ2ZKew==
+	t=1797895904;
+	b=CcEdKrUyGopitwtTM/0oj/XOWiWFCEIkp8RHgSZyYZJ3m1sxGoGXs0zJ4CHjFpymTHkv
+	 aXew8Gj8fPmQv5AD3A/HvgCVA/gQ9iF0gQnF3ZttK10vZSaWcwG240EBNKvsbhChXXVEF
+	 Ekije9F8j8iMgH4d0rOXFQvIA1mVwJydAr3xAR3CAXcjOBF9+7GgXysr5Xcg+1aqpK/Vh
+	 pczBquIg1aB8KfTu/eZ7h3xnErWoOMYLzbRQ6g0rv/hi8llKw0wRSF0KSf8pCN5LYN+Rz
+	 WhtlkGX+45Qv2HQXA9XuovgXPcKG729is6S8TLUbZsLTduKVAWoWF6t7o3zJOM7W03w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895811;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=JhQMByKoIhOBFSA0CtxMOGY+Blmg4I54ZnzOspxs4U8=;
-	b=SCmpk/DIkrZgpd/bTAU2X0V58tcbCwglo23oozxRvVsuQzfIqMZchLV9Q7hrlW9CI+9U
-	 NhTdbpx0SKKgNc2sgwvJWC052XLYCK/RprOlCDN0RLoWOWcd5kbNpB53b1BKzRmtz08Ju
-	 +6nxWvKP4KI+OPPOJAlnKLuwFoLR3blBqGDQZA/msq3D0QcDAaB6OkTmUUxFRhjQc/EC2
-	 u98ukaC4teHYRYVH3vJbuHVms9jzHxuKW6a4kCNJs2CJgxUnezLX3FkqaQCQPkjjEuauW
-	 OClWjrN/o1oq4+3Y8Z0z66kVCooq0GhcoGAPGcGnKWuoU75+gZsmmi08DLajYOzdDvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895904;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=sfmoQxlK+VMYSP5ojvFNrdFgYaOGdiGkVqrYAI+lziw=;
+	b=BXd9u9bBc0JkQseVe9L8vPvaYUJM60MsWp2kHTPPbEoK4StvlwrdTEL+yBCEMtnR71/T
+	 JLrp38eEBR/LzsE77CyF6NU+3BMGYfTc9dbz/V34MUf/6R+CR566nYOw20mT9obwvJ4Ad
+	 dmGhSZDJSLZ/vCnOJkLujH4iXwiL4+mBPAbEudJX8vS1iVcFmj8TZBgLkmRLRUUaU6QlO
+	 04Ig1MjJyXQd7sZDNx/WHGnCX+kfJ4HeF3JNIOQ/NCnnFX5H/fyc1fs6b1LGquuHbXVnS
+	 RWAUm1LrJC3qFTWes200SeQHdfKEWnEaAyCEp+zUqNd4+Ew+j20vLa7AzvGgT6EU3LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDSsJT45;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.137
+Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28773606A686
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:30:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDSsJT45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F621F000D9;
-	Mon, 21 Dec 2026 23:30:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797895811;
-	bh=JhQMByKoIhOBFSA0CtxMOGY+Blmg4I54ZnzOspxs4U8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=dDSsJT45JIRSiTuMADy6xY0zeS0INsa+48vQePZopRmE+g7B0YILY7LBPSl7gEAPa
-	 XsnGyH/FkU+NaYFaAuLCINQfyjBsZ9znwHYI52Ympn8vPQ1ZdfImohEtIGG+paI2YA
-	 8jFwfLLpV/lfvhpn8za/fJnMj0DvnxOIM32JEz6+dpRZ0Ta6Fq7EP0VlmO0M1yDl8R
-	 EX6Ay2++w405REZAvMSZgLttEH7zHIcEg213oj85Tuk/fgh1axXWR3yAkq4QjZU2Ze
-	 zpTujsg6LIYHjZvVG4XPW7wgb6aSbiw0WOEBGvQYV96oe+wU1VDE6ht7blXfPDajW+
-	 4jF4tifiNP6iQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C7C3808236;
-	Mon, 21 Dec 2026 23:30:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51227606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51227606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f9.google.com with SMTP id 006d021491bc7-720041f1898so110140eaf.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:31:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797895903; x=1798500703;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sfmoQxlK+VMYSP5ojvFNrdFgYaOGdiGkVqrYAI+lziw=;
+        b=YfxP5Rn2O3KwzJJ6nu+tA4VUdFievzv5Al0MR9UWc2SklV8qlqco0wyE3Ddt/R2jCA
+         h7e2G/PwrdZ8R6pryD6n+cIQmObVgho42C/PR3yEqUtGilVY8kuQSzMAelO2R1k8Vskj
+         kY3f45J2KuZG9aXT+RDW5qLvLDczYDRENx3odOmusycRzLzj+QZks8jc5sctmC1d4+08
+         1pdt5ZKrvD25ptzZGO1y4raATs4jFpxsmToQAG58WWXEr17YYo3/bnp+xvL0Umbwqj8d
+         KFM6/wnd2UazY8I06+BHi3TJaKZLb2BXTTXMu50Ks9YWy7fN2KvW6f1upZRfelmzuLCY
+         A9sg==
+X-Forwarded-Encrypted: i=1; AL+hErG6pu1YfK9v/QalfMfC/hDOWQXjXpp/8+sczbT7xN5JZ/TX+qAiF3dj3wbOFD71YPW9kypxTEw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFW1wLS9bHAtzGoOIOnQoxqbPiAebp8+ZwyYL2hrC/DyJ8L+ZsX
+	4fSzYANF5cO0XhHkF2/gk6IUfccgtrFsRcBqCDk+bc4HibcLsNqtKd65Zh1dM62mE8g=
+X-Gm-Gg: AZFdTZd+nxDttIBIVJnEtuazhvHRluleYoiH9Fz736zGkLrDNDbot9buyBnVKPcAm9q
+	rq7jtggJsgvyHpM31xIndwnb7TjAjohWZ7sl1YY2jYavvCDXa/a2L4eCD9DaqAbAQoV2es9RZIL
+	cwyk2sNaWA7NnokXwDfFq8qxjU4wKaNQUgMaC/rvF5q15e8UIx0lM2LaHBZ2rjVX5HQx6MlBJ7v
+	4iH418ZHIGBHdhco/4LeoRvKeCSXZ+/AKul1t9jM+cw2Op8Thf5xWF+o4I2Zmkkc0eLxd4alfno
+	4moaZXzpgAQ0XeDPZ+giSuWyCZUDEf8rrCva2vYwLTIMOtzA12RwbYkRotriSPQyeh+s3mVeVP1
+	K8HDYDNfkGyBilX0rBTg6C95ZMb16bH2KYXSa9QYuYFEU7KElJtYMM4tWhnCthUlImPUgcOOQce
+	oJcgiPSze1jq2uDQc1MdldJjYsIOLxKNT5miMon/zj7Xg62gwoD2Vo6RUd6VL7GPRAxCryfKKG/
+	KzmGtPVaJDdLP4AiRYK5ZjxOYAe3QTkIFZKBC4+ehurnRKEekf2qOV+KYR3bYNnPRO0lSaWMr6x
+	cqwIUJ5xjlVL4XTZetyIAzH7EgaSMjNSNK4Kw0TXyaEXiTA=
+X-Received: by 2002:a05:6820:1610:b0:73a:6a0f:ef2 with SMTP id 006d021491bc7-73ac5aee957mr272810eaf.40.1797895903233;
+        Mon, 21 Dec 2026 15:31:43 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:d40d:fecd:8072:9e6f])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm9477053a34.4.2026.12.21.15.31.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:31:42 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Joe Damato <joe@dama.to>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	hayeswang <hayeswang@realtek.com>,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in generic_ocp_read()
+Date: Mon, 21 Dec 2026 17:31:41 -0600
+Message-ID: <20261221233141.2933031-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayl3stOSLVqHdcxW@devvm20253.cco0.facebook.com>
+References: <ayl3stOSLVqHdcxW@devvm20253.cco0.facebook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,56 +89,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH iproute2 0/7] man page and options cleanup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179789580949.458298.1126272461262691646.git-patchwork-notify@kernel.org>
-Date: Mon, 21 Dec 2026 23:30:09 +0000
-References: <20261221201021.409664-1-stephen@networkplumber.org>
-In-Reply-To: <20261221201021.409664-1-stephen@networkplumber.org>
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org
 
-Hello:
+On Mon, Dec 21, 2026 at 11:02:10AM -0800, Joe Damato wrote:
+> I looked and all of the callers of generic_ocp_read pass in valid data (unless
+> I missed something), so it seems like the failure case in the commit message
+> is hypothetical; a future caller could pass in an invalid argument and cause
+> corruption (?)
 
-This series was applied to iproute2/iproute2.git (main)
-by Stephen Hemminger <stephen@networkplumber.org>:
+Agreed, no caller passes invalid arguments. The case I meant is the
+RTL8152_INACCESSIBLE return. r8152_control_msg() sets that bit when a
+control transfer fails, without detaching the netdev, and it stays set
+until a USB reset clears it, or for good once the driver gives up after
+REGISTER_ACCESS_MAX_RESETS resets. Meanwhile
+rtl8152_get_ethtool_stats() ignores the -ENODEV and reports the
+uninitialized on-stack tally via ethtool -S, which needs no privileges.
+ocp_read_dword/word/byte() use their stack buffers the same way, so
+zeroing in generic_ocp_read() covers all of them.
 
-On Mon, 21 Dec 2026 12:09:13 -0800 you wrote:
-> Small series of patches to fix man pages.
-> Found by doing make check on man pages followed by AI scans.
-> 
-> Stephen Hemminger (7):
->   man: tc-flower.8: drop stray .TP before NOTES
->   man: tipc-socket.8: drop stray .TP before .SS headings
->   man: tc.8: correct the OPTIONS synopsis
->   tc: correct the options listed in usage
->   man: tc.8: document -Version and -help
->   ip: correct the options listed in usage
->   man: ip.8: sync the synopsis with the parser
-> 
-> [...]
+> The patch is technically correct, but it seems like this more like making this
+> code path more "robust" and I'm not sure it's really worth it tbh.
 
-Here is the summary with links:
-  - [iproute2,1/7] man: tc-flower.8: drop stray .TP before NOTES
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=6cce02cb5b25
-  - [iproute2,2/7] man: tipc-socket.8: drop stray .TP before .SS headings
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=e2a943e9dadb
-  - [iproute2,3/7] man: tc.8: correct the OPTIONS synopsis
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=aeaff6c2398b
-  - [iproute2,4/7] tc: correct the options listed in usage
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=ed446d114b8a
-  - [iproute2,5/7] man: tc.8: document -Version and -help
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=03ebac7675c1
-  - [iproute2,6/7] ip: correct the options listed in usage
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=a79e845d18cb
-  - [iproute2,7/7] man: ip.8: sync the synopsis with the parser
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=22b558a9fb08
+It does need a real transfer failure first. With INIT_STACK_ALL_ZERO,
+the Kconfig default when the compiler supports it, the values read as
+zero today, so there it is hardening. I can reword the commit message
+in a v3.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks,
+Weidong
