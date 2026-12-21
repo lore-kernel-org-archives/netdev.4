@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874925;
-	b=Uga+amZcUwR6SsEvM/6Bit3KZWBKATa9AkvbB2hgLF6yY+iUdWBOczH3fQMVNkXW5p4D
-	 +59OV1RWfpP3kEckhBpIlAAPif+gt9jL7OJAIQG2Ad5y/+33sQk+JvQC5cVDtYfWVD38w
-	 5e2qZk2XMGOBfPGpaKOENmAayb7wop6QG5F7aEBJZPgeg3WqjMddn8/WxF5LMjvl2gOT2
-	 HIC86GFUAEHn6m9yB18VlKCaOh46p4/M9383ZbNjPCi0PfvkQRZnxOn1OuEDJgA8n9K40
-	 SZVoFGpEuO55tw7SBI/Z3W0kRfZo6u9Gg0SuR612GE6D4K97FoOA/GyVzXfaQebanJA==
+	t=1797874938;
+	b=GIIPjEdFf1Io9rtLTbWj45hZPcpWGNDehQ72axaF+yhHt5AMPuMqot/x+qxpiwMYg4Td
+	 FpAEpzXEQWFMM5yImJLxDr/4Bu6JrePBiEZ6rSLWAg4TFNyxGd9DeuG8Jl8g7GhoeVajq
+	 0OoLn85n7CE+kxU38Tjmp4Av18rGCLVaxFmgg2ceQ3UZtKCDKhuLwMT74DWTsnc6XNhW+
+	 IGVSPB9iU15K39bkuvFSM0VLsMi6ie7yiErTA8/s4zkKGIriWp7fVfQ00xKBjlfY8M7Q/
+	 Yy5V69xVd2Nhbi/l7Rau2r09jZLaz3xMxZV/GInPyak8PvADDBn/SR/btOm7jlpsMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
-	b=ZWgajc6B1hvFE9kvPghbvZFlc/E+83+AIoyMCEnDzMD0yMSYTd8VaV+6LG5ZqrrprIKQ
-	 85nKYRS+N4ph02FgDVsbh/+D+yTPLINhfkZIWmtNVnqO2ulKAz0G+H+ATJPMIJhG2kOGp
-	 vQyHU8YXLCU3QtalW7RRe8JetQvPBJfp9O8e+zre9HnJ4TkGPDhEpgnYhYEp74H+UiYu/
-	 E+5zwZaoIOuTmP+iXScKRZWugzmotjnfU9wmGTadAwLZpG8fMoN6DkKshWWd/zvQVcDRa
-	 s080c+1Y1lEaxieZUvZnpV2P4rt9meJBFNVT8vBRCvYJpMK6MxfMMIjuxg8w5hK3CXA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
+	b=1cr+R1uVAzDhz/m8iXlM7bXj/20s7YZdavz5AQxF3X1+xCoR2kxo+PKqLBOVkk4w5+qM
+	 XCbQT1GvQxQlFollY8PnKRjf4kH2bHNHZ/gktMYS9ygRJk9g5RO4YKu205rdCvLAzDkJj
+	 zaDsASW74kMcfEJ772+n7UIebZ/0nnSctGcTT8OLMRzPpOy13to4of+yaWs5UpWHY/E5J
+	 YYJP85NRuhDfLmDGRHzs+oBhBmfbg0A54/R5l5RDXexIzCoWDpB/11XL2VwQaY4UD6O+U
+	 mAKHoll9h4niulqDaGr40jmbA+6UIiHHCxGZGMRFn+64m/am6MEltOGngLSVOKiOU1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EF460C2181;
-	Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47E6085E0E;
+	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58EC1F000DA;
-	Mon, 21 Dec 2026 17:42:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337081F000DE;
+	Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874925;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
+	s=k20260515; t=1797874938;
+	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dF5VLC8lfz6blUPYwk52gSrumb7FImjLWzlH5SuCdOpLCVFcJJWW3Y7dy8jfk3TSZ
-	 ZUuPS+Q/TUCdP44ki6uTPju3tjae/X/Ywb4SLP/Fx1u2z5WCfq1U7lHumtVRhtzUbf
-	 85DwurO6HYydHYWcOnR3o1/Us7kHrkFnNdQIv6c2bbhnCcSoAI7LXP0O6exi7YLY7y
-	 HKys5qn1blvwjD/ZGxGO9xtr0KuIncif6UhjN4HmV23xngnlGj8qfk3wFTyAyUUY31
-	 uL4KKrb+4+lP3M2RWHfjWKNbexSUIs7T3bsDpJnCfmpCdmVvtyoHTG5u/r3hSqGrsw
-	 gUGf9aiez0Pig==
+	b=ol5lJDdE5dSySVUijBcG6PqNNNURSNte87k43l2/eERoX66uLsX/NPXWklRmnTshj
+	 eY38fmZO4CO3iuyudN1OFiUFG70o30ufnhAzp506qS/8sRC8LYsck3vhKcsqysqkgA
+	 8pUM0epNMU4MVGJbS+Hbl4E2WQGaKFJ2n1KNs4OmxDz08MOIXvUlAa6z1rD/40FAzU
+	 H6cY6hzv7+aGjILvWk85Vsk/IrR6XYBJEnYQpbf+TNrWGAzGqooUZVDZveEVXS0MR1
+	 PVU2/AsUjlmQTcSLCvECC2nVb1XszNhT68u8uphX16f0AaKbe/Hqg5eIN/e99MQlnC
+	 Qcfr62jYrlciA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Rouven Czerwinski <rouven.czerwinski@linaro.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
+	lxu@maxlinear.com,
+	hkallweit1@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: support for another device ID
-Date: Mon, 21 Dec 2026 12:04:16 -0500
-Message-ID: <20261221171316.1184659-941-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: phy: mxl-gpy: add 2.5G for MXL86211C
+Date: Mon, 21 Dec 2026 12:04:23 -0500
+Message-ID: <20261221171316.1184659-948-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,186 +72,321 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Rouven Czerwinski <rouven.czerwinski@linaro.org>
 
-[ Upstream commit 80b4900412e06a7b28a196c850f522915aad5836 ]
+[ Upstream commit 83cfac9d70cbc502c763f6ef259fb18f9d27081f ]
 
-Add support of another flavor of AX231.
+The MXL86211C also supports 2.5G via 2500BASEX, switch the config init
+to indicate support for that mode. Datasheet checks indicate that the
+2.5G speed indication is the same between GPY211 & MXL86211C.
 
-Link: https://patch.msgid.link/20260923160318.af9e8f9c1548.I1fd3aa97da28065966952c36edcdb99acd5313cb@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+The same should be true for MXL86252 & MXL86282, those are not modified
+for a lack of testing hardware.
+
+With this change 2.5G negotiates correctly with a Mikrotik
+CRS310-8G+2S+IN.
+
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Rouven Czerwinski <rouven.czerwinski@linaro.org>
+Link: https://patch.msgid.link/20260924-mainline-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a one-line entry that only
-affects AX231 cards with PCI subsystem ID 0x4294. Without it, the driver
-treats those cards as AX211 and turns on 6 GHz and 160 MHz, which AX231
-hardware doesn't support.
+Backport `83cfac9d70cb` to the checked-out **v7.3.6** tree. Its
+MxL86211C driver already recognizes a negotiated 2.5 Gb/s link, but its
+initializer omits the MAC-facing interface mode needed for phylink to
+validate that speed. The one-line fix applies cleanly, and the author
+verified 2.5 Gb/s negotiation with a MikroTik CRS310-8G+2S+IN. [Local
+driver entry](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1405) ·
+[Hardware test report](https://lore.kernel.org/netdev/20260924-mainline-
+rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem `wifi: iwlwifi:`; action "support for
-  another device ID"; it adds a second AX231 subsystem ID.
-- **1.2 Tags.** There is only a Link: tag
-  (`20260923160318.af9e8f9c1548...@changeid`) and the Signed-off-by of
-  Miri Korenblit, the iwlwifi maintainer. There is no Fixes:, Reported-
-  by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body.** "Add support of another flavor of AX231." It names no
-  symptom. The AX231 commit it builds on (1821c068aa5ea) explains why it
-  matters: AX231 is an AX211 variant without 6E and limited to 80 MHz.
-  The subsystem ID is the only way the driver can tell the two apart.
-- **1.4 Hidden fix?** Yes. Without the entry, 0x4294 cards get the wrong
-  configuration (details in Phase 2).
-- Record: hardware identification fix; it adds a device ID to an
-  existing driver.
+- **1.1 Record:** Subsystem `net: phy: mxl-gpy`, verb `add`. The stated
+  intent is to enable 2.5 Gb/s negotiation on an MxL86211C through
+  2500BASE-X.
+- **1.2 Record:** The committed trailers are `Reviewed-by: Andrew Lunn
+  <andrew@lunn.ch>`, `Signed-off-by: Rouven Czerwinski
+  <rouven.czerwinski@linaro.org>`, `Link:
+  https://patch.msgid.link/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org`, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. The original v2 email additionally
+  carries a `Fixes:` trailer. There is no independent `Tested-by` or
+  `Reported-by` in the commit.
+  [Commit](https://git.kernel.org/netdev/net-next/c/83cfac9d70cb) ·
+  [Posted v2](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **1.3 Record:** The author reports successful 2.5 Gb/s negotiation
+  after correcting the initializer. The message identifies the switch
+  and explains the compatible speed encoding. It gives neither an
+  affected kernel version nor the exact pre-fix link speed.
+- **1.4 Record:** Despite the verb `add`, this corrects incomplete
+  support for a PHY already bound to the driver. Both the silicon and
+  the existing driver status path support 2.5 Gb/s. [MaxLinear product s
+  pecification](https://www.maxlinear.com/product/interface/ethernet/eth
+  ernet-transceivers-phy/mxl86211c) · [Driver status
+  path](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:652)
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Scope.** One file,
-  `drivers/net/wireless/intel/iwlwifi/pcie/drv.c`, +1/-0, a new row in
-  `iwl_dev_info_table[]`.
-- **2.2 Before and after.** `iwl_pci_find_dev_info()` searches the table
-  from the last entry to the first. The match must be exact on all 16
-  bits of the subdevice, because `SUBDEV()` sets `subdevice_m_h = 15`
-  and `m_l = 0`.
-  - Before: a GF radio with subdevice 0x4294 skips the AX231 0x0294
-    entry, the AX411 (CDB) entry and the AX210 entry (device 0x2725). It
-    then matches the generic `IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name,
-    RF_TYPE(GF))` entry.
-  - After: it matches `iwl_rf_ot` / `iwl_ax231_name`.
-- **2.3 Mechanism.** `iwl_rf_ot` is defined as `iwl_rf_hr_80mhz`, which
-  sets `.bw_limit = 80` and leaves 6 GHz support off. `iwl_rf_gf` sets
-  `.uhb_supported = true` and has no bandwidth limit. So today a 0x4294
-  AX231 is driven with 6 GHz and 160 MHz turned on and shows up as
-  "AX211 160MHz". Both configurations use firmware API 100, so firmware
-  loading is not affected.
-- **2.4 Quality.** It is obviously correct and copies the 0x0294 line
-  one row above. The same two-ID pattern already exists for AX221
-  (0x0514 and 0x4514). Only subdevice 0x4294 is affected, so regression
-  risk is close to zero.
+- **2.1 Record:** One file, `drivers/net/phy/mxl-gpy.c`, with one
+  insertion and one deletion. The sole hunk changes `.config_init` in
+  the MxL86211C entry of `gpy_drivers[]`. No function body changes.
+- **2.2 Record:** Before the patch, `gpy_config_init()` programs the
+  receive-error counter. Afterward, `gpy21x_config_init()` sets the
+  `2500BASEX` and `SGMII` bits in `phydev->possible_interfaces`, then
+  calls `gpy_config_init()` and returns its result. This is the normal
+  PHY initialization path. [Both callbacks](/home/sasha/linux-
+  cve/drivers/net/phy/mxl-gpy.c:338)
+- **2.3 Record:** The bug is an incomplete declaration of MAC-facing
+  interfaces. The driver already decodes 2.5 Gb/s and selects 2500BASE-X
+  for that speed. The patch makes that information available earlier,
+  when phylink validates supported and advertised link modes. [Speed
+  handling](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:585) ·
+  [phylink validation](/home/sasha/linux-
+  cve/drivers/net/phy/phylink.c:2015)
+- **2.4 Record:** Regression risk is low. The wrapper preserves the
+  original register write and error return. The material behavior change
+  is that phylink now validates the intersection of the declared PHY
+  interfaces and the host interfaces. A host declaring neither mode
+  would fail that validation. [Interface check](/home/sasha/linux-
+  cve/drivers/net/phy/phylink.c:2025)
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** The 0x0294 line comes from 1821c068aa5ea ("wifi:
-  iwlwifi: add support for AX231"). That commit is in v7.2 and v7.3 and
-  not in v7.1.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 File history.** Upstream this is 80b4900412e06, first in
-  v7.4-rc1. Later commits touching these files do not change this area.
-- **3.4 Author.** Miri Korenblit, iwlwifi maintainer.
-- **3.5 Dependencies.** It uses `iwl_rf_ot` and `iwl_ax231_name`, both
-  present in v7.3.6 (`iwl-config.h:674`, `cfg/rf-gf.c:63`). `git apply
-  --check` on v7.3.6 succeeds.
+- **3.1 Record:** `git blame` traces the callback assignment to
+  `9d844da693d6`, which introduced the MxL86211C driver entry. Ancestry
+  checks place it after v6.18 and in v6.19-rc1, v6.19, and local `HEAD`.
+  Its first mainline release was v6.19.
+- **3.2 Record:** Although the committed message has no `Fixes:`
+  trailer, posted v2 names `9d844da693d6` explicitly. Its diff confirms
+  that the model was registered with `gpy_config_init` from the start.
+  Subsequent local file history includes SGMII in-band configuration and
+  PHY statistics. The original assignment persists. [Introducing commit]
+  (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co
+  mmit/?id=9d844da693d6d0813714d9b5b7a58ac05c4cf7f0)
+- **3.3 Record:** The relevant earlier change is `59f95f5da813`, which
+  introduced `gpy21x_config_init()` to populate the GPY21x interface
+  bitmap. The two posted revisions each contain one patch.
+- **3.4 Record:** Rouven Czerwinski authored the change and reported the
+  hardware result. A path-limited author search through the candidate
+  found only this commit under `drivers/net/phy/`. `MAINTAINERS` lists
+  Xu Liang for the MaxLinear driver and reviewer Andrew Lunn as an
+  Ethernet PHY Library maintainer. [Driver
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:16238) · [PHY
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:9760)
+- **3.5 Record:** Both the model entry and the helper are ancestors of
+  local `HEAD`. The candidate introduces no new symbol and requires no
+  companion patch.
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list and hardware evidence
 
-- **4.1 and 4.4.** b4 dig finds it as `[PATCH iwlwifi-next 13/15]` in
-  the "iwlwifi: updates - 2026-09-23" series. The mbox has 16 messages:
-  the cover letter plus 15 patches, with no replies. The other patches
-  are unrelated (debugfs, UEFI, UHR), so this one stands alone.
-- **4.2 Reviewers.** Posted by the maintainer, through the iwlwifi-next
-  tree.
-- **4.3 Bug report.** None.
-- **4.5 Stable discussion.** Nothing in the thread mentions stable.
+- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its `-a` output
+  listed only v1, but retrieving the threads by message ID recovered
+  both v1 and v2. They have identical patch IDs. V2 corrected the part
+  and switch names and added the `Fixes:` trailer after automated
+  review. Andrew Lunn reviewed v1. The retrieved threads contain no code
+  objection or NAK. V2 was the latest revision found. [V1
+  discussion](https://lore.kernel.org/netdev/20260922-mainline-rouven-
+  mxl2g5-v1-1-a0ed53631a5f@linaro.org/) · [V2
+  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Xu Liang, Andrew Lunn,
+  Heiner Kallweit, Russell King, networking maintainers, `netdev`, and
+  `linux-kernel` were included. Andrew supplied the recorded review.
+  [Review reply](https://lore.kernel.org/netdev/b281721e-fcb3-4302-9bb8-
+  589333d9cda8@lunn.ch/)
+- **4.3 Record:** The author’s MikroTik test is the firsthand hardware
+  result I found. The MaxLinear datasheets independently confirm that
+  both chips encode 2.5 Gb/s as `0b100` in `PHY_MIISTAT.SPEED[2:0]`,
+  matching the local driver. The number of affected installations is
+  unknown. [MxL86211C datasheet](https://mm.digikey.com/Volume0/opasdata
+  /d220001/medias/docus/8880/MXL86211C-AQB-T.pdf) · [GPY211 datasheet](h
+  ttps://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8893/61781
+  0.pdf)
+- **4.4 Record:** This is a standalone change. The author explicitly
+  excluded MxL86252 and MxL86282 because testing hardware was
+  unavailable. [V2
+  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **4.5 Record:** The automated netdev reviewer suggested identifying
+  the introducing commit so stable users could receive the fix. No human
+  reviewer explicitly nominated it in the retrieved discussion. A
+  broader archive search returned the submission and netdev replies.
+  Direct stable-list queries failed, so separate stable-list discussion
+  remains unverified. [Review discussion](https://lore.kernel.org/netdev
+  /179021686449.2160803.8908232708246171616@kernel.org/)
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics and reachability
 
-- `iwl_pci_find_dev_info()` is called from `iwl_pci_probe()`, so every
-  iwlwifi PCIe probe goes through it.
-- The selected `rf_cfg` decides which bands and channel widths are
-  advertised.
-- The KUnit `devinfo_table_order` test requires every row to be
-  reachable. The new row is reachable for the same reason the existing
-  AX221 0x4514 row is.
+- **5.1 Record:** The changed object is `gpy_drivers[]`. The two
+  relevant existing functions are `gpy_config_init()` and
+  `gpy21x_config_init()`.
+- **5.2 Record:** `phy_init_hw()` clears `possible_interfaces`
+  immediately before invoking `phydev->drv->config_init()`.
+  Consequently, the old callback leaves the bitmap empty.
+  `phy_attach_direct()` calls `phy_init_hw()` during attachment.
+  [Callback dispatch](/home/sasha/linux-
+  cve/drivers/net/phy/phy_device.c:1364) ·
+  [Attachment](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1875)
+- **5.3 Record:** With the two bits set, `phylink_validate_phy()`
+  validates the modes common to the MAC and PHY. With an empty bitmap it
+  uses a fallback whose behavior depends on the starting interface,
+  Clause 45 status, and rate matching. The old code therefore does not
+  establish a universal 1 Gb/s ceiling on every board. [Validation and
+  fallback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2025)
+- **5.4 Record:** One verified administrative bring-up path is
+  `stmmac_open()` → `stmmac_init_phy()` → `phylink_fwnode_phy_connect()`
+  → `phy_attach_direct()` → `phy_init_hw()`. After attachment, phylink
+  calls `phylink_bringup_phy()` and validates the bitmap. This
+  establishes ordinary interface-open reachability. The author did not
+  identify the test system’s MAC driver. [MAC open](/home/sasha/linux-
+  cve/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:4225) · [Attach
+  and validate](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2337)
+- **5.5 Record:** The GPY211B/C, GPY212B/C, and GPY215B/C entries
+  already use the same wrapper. The candidate changes only the tested
+  MxL86211C entry. [Sibling entries](/home/sasha/linux-
+  cve/drivers/net/phy/mxl-gpy.c:1185)
 
-## Phase 6: This tree (v7.3.6)
+### Phase 6 — Local applicability
 
-- **6.1** The AX231 support and its 0x0294 entry are present
-  (`drv.c:1020`), so the gap exists in this tree.
-- **6.2** The patch applies cleanly, and the context is identical to
-  upstream.
-- **6.3** No 0x4294 entry or equivalent fix is in the tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The Makefile agrees. The checked-out MxL86211C entry
+  still selects the generic initializer. [Local
+  assignment](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1408)
+- **6.2 Record:** The entire local driver file has the same Git blob ID,
+  `0da2d4e9d8548…`, as the candidate’s parent. `git apply --check
+  --verbose` succeeded on the upstream diff. No backport adjustment is
+  needed.
+- **6.3 Record:** The path-limited history search found the earlier
+  GPY21x helper change. Inspection of the MxL86211C entry and the
+  bitmap-clearing call confirms the omission is still present in this
+  checkout.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-Intel WiFi (iwlwifi) is a widely used laptop wireless driver and is
-actively developed.
+- **7.1 Record:** **PERIPHERAL** for this decision. The changed line
+  selects a callback for one hardware model within the Ethernet PHY
+  subsystem.
+- **7.2 Record:** The local PHY subsystem is active. Its latest 20
+  commits include November fixes for Marvell, Realtek, and Qualcomm
+  PHYs. The latest local change to `mxl-gpy.c` was the March statistics
+  commit `05c1fc56d37b`.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Laptops with an AX231 whose subsystem ID is
-  0x4294.
-- **8.2 Trigger.** Every boot or probe on that hardware.
-- **8.3 Severity.** Wrong capabilities are advertised (6 GHz and 160 MHz
-  on hardware without them), and the name is wrong. I could not confirm
-  whether this causes connection failures or firmware errors; firmware
-  or NVM may mask part of it. Rated MEDIUM.
-- **8.4 Benefit and risk.** The benefit is correct support for real
-  hardware. The risk is near zero: one table row that only that
-  subsystem ID can match.
+- **8.1 Record:** Affected users have an MxL86211C bound to
+  `CONFIG_MAXLINEAR_GPHY` and a host and link partner capable of using
+  the 2.5 Gb/s path. [Driver build selection](/home/sasha/linux-
+  cve/drivers/net/phy/Makefile:75)
+- **8.2 Record:** The omission occurs during normal initialization of
+  this model. Its visible effect depends on the MAC interface
+  configuration and link partner. The traced userspace interface-up path
+  requires `CAP_NET_ADMIN` in the relevant network namespace. The
+  evidence establishes a hardware functionality issue. [Rtnetlink
+  capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **MEDIUM severity.** The user-visible failure is loss
+  of the PHY’s rated 2.5 Gb/s operation on the reported setup. The exact
+  fallback speed was not measured in the published report.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch restores a documented operating speed by reusing a
+  tested callback. The main verification limit is coverage of other MAC
+  and board configurations.
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-- **For backporting:** this is a device ID addition to a driver already
-  in the tree. It is one line, applies cleanly, has no dependencies,
-  follows a pattern already in the table, and comes from the maintainer.
-- **Against:** no reported failure, and how badly the wrong
-  configuration behaves on real hardware is unverified.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (the hardware gets the wrong configuration).
-  3. Important issue: PASS through the device ID exception.
-  4. Small and contained: PASS (one line).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean apply verified).
-- **Exception category:** device ID or subsystem-ID addition to an
-  existing driver.
+- **9.1 Record:** Evidence for backporting includes the original faulty
+  assignment in `HEAD`, matching register documentation, a successful
+  hardware test, PHY maintainer review, existing use of the helper, and
+  a clean apply. The principal counterweight is that explicit interface
+  validation can reject a host with no common mode. No such regression
+  was reported in the retrieved threads. Wider hardware coverage and
+  separate stable-list discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-## Verification
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Callback semantics and both
+  datasheets agree. The author tested negotiation on hardware. |
+  | Fixes a real user-visible bug | PASS | The existing driver omitted a
+  mode needed for 2.5 Gb/s operation on the reported setup. |
+  | Important issue | PASS | Loss of the device’s rated link speed is a
+  material hardware functionality failure. |
+  | Small and contained | PASS | One callback assignment in one model
+  entry, +1/−1. |
+  | No new feature or API | PASS | Reuses an existing driver path for a
+  documented capability of an already-supported PHY. |
+  | Applies to the local tree | PASS | Identical preimage and successful
+  `git apply --check`. |
 
-- [Phase 1] Read the commit message of 80b4900412e06: only a Link: tag
-  and the maintainer's Signed-off-by.
-- [Phase 2] `iwl_pci_find_dev_info()` at `drv.c:1104` searches backwards
-  with a 16-bit subdevice mask (`drv.c:564` and `:571`). Without the new
-  row, 0x4294 with a GF radio falls to the AX211 `iwl_rf_gf` entry.
-- [Phase 2] `iwl_rf_ot` is `iwl_rf_hr_80mhz` (from 1821c068aa5ea). `rf-
-  hr.c:49` sets `.bw_limit = 80`, and `rf-gf.c:31` sets `.uhb_supported
-  = true`. Both use firmware API 100.
-- [Phase 3] `git log -L` blames the 0x0294 line on 1821c068aa5ea;
-  `merge-base` shows it is in v7.2 and v7.3, not v7.1.
-- [Phase 3] The upstream commit 80b4900412e06 was found in origin/master
-  and is in v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
-- [Phase 4] `b4 dig` places it as patch 13/15 of iwlwifi-next
-  2026-09-23; the thread mbox has no replies and no stable mention.
-- [Phase 5] The KUnit `devinfo_table_order` test exists. The AX221
-  0x0514/0x4514 pair, which is in v7.3, uses the same pattern.
-- [Phase 6] `git describe` gives v7.3.6; no iwlwifi change since v7.3
-  touches this table.
-- UNVERIFIED: whether 0x4294 AX231 hardware actually fails, or only
-  shows the wrong name and capabilities, with the AX211 configuration.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary rule for a real hardware bug affecting users.
+- **9.4 Record:** Recommend backporting the upstream change unchanged to
+  the checked-out v7.3.6 tree.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. Located the candidate with a range- and path-limited subject
+search. Read its full message and trailers. |
+| 2 | Inspected `git show --numstat --patch`, the driver table, and both
+initializer bodies. Confirmed one changed assignment and preservation of
+the original register write and return value. |
+| 3 | Blamed the entry and wrapper, inspected both introducing commits,
+checked release and `HEAD` ancestry, and searched file history, callback
+history, author history, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`, retrieved both threads with `b4 mbox
+-c`, read the replies, and compared patch IDs. Searched by part number,
+switch, author, and stable list. Direct web archive reads failed,
+including HTTP 403 on retry. An initial uninitialized b4 library query
+was corrected. The broader search succeeded, while stable-only queries
+remained unavailable. Compared both vendor register tables with the
+driver constants. |
+| 5 | Semcode was unavailable. Used scoped source searches and function
+reads to trace callback dispatch, attachment, MAC open, phylink
+validation, speed handling, and the six sibling entries. |
+| 6 | Compared driver blob IDs, checked for local file changes,
+inspected targeted history, checked candidate ancestry, and dry-ran the
+upstream patch. The file matched the upstream preimage and the dry run
+passed. |
+| 7 | Read driver and PHY library maintainer entries and the latest 20
+path-limited subsystem commits. |
+| 8 | Checked Kconfig, Makefile selection, the rtnetlink privilege
+check, and the reported hardware result. I did not independently build
+the kernel or repeat the physical link test. |
+| 9 | Read the local stable rules and ran `checkpatch.pl` on the commit.
+It reported zero errors and zero warnings. The verdict relies on the
+verified code, hardware documentation, and reported test. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/drv.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/phy/mxl-gpy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-index a3e6c9e09a3be..a117c378b1f1e 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-@@ -1018,6 +1018,7 @@ VISIBLE_IF_IWLWIFI_KUNIT const struct iwl_dev_info iwl_dev_info_table[] = {
- /* GF RF */
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name, RF_TYPE(GF)),
- 	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x0294)),
-+	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x4294)),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax411_name, RF_TYPE(GF), CDB),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax210_name, DEVICE(0x2725)),
- 
+diff --git a/drivers/net/phy/mxl-gpy.c b/drivers/net/phy/mxl-gpy.c
+index 0da2d4e9d8548..089a1a9e5bc61 100644
+--- a/drivers/net/phy/mxl-gpy.c
++++ b/drivers/net/phy/mxl-gpy.c
+@@ -1405,7 +1405,7 @@ static struct phy_driver gpy_drivers[] = {
+ 		PHY_ID_MATCH_MODEL(PHY_ID_MXL86211C),
+ 		.name		= "Maxlinear Ethernet MxL86211C",
+ 		.get_features	= genphy_c45_pma_read_abilities,
+-		.config_init	= gpy_config_init,
++		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
 -- 
 2.53.0
 
