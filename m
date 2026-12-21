@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874874;
-	b=KGj3HbFitf3IKE7drz7OiDNqaT+4A5glz5YNQFlOvAufwQSDaXFVhVbeGcGHPLs8BQnn
-	 ETvRfKO7ZSbA5fpod9FZCrXAAWCw+gbIS+YGAnyKpyBP0flTO4SAMGo5WRebMhuixvAJw
-	 KsqsbgEPgXt/2t0GsYZN/18gMWbtaISymuJ9rn3EoqM/fH/x1iFzckqF960Ts46kZ3OGX
-	 0AlKUSm4mUZ88I/VshrQOA4j5lmkPIUtNxY7dFZPDZXZ2MGTr+kgyT6p/TIGiS/yDC34s
-	 mUEIW8H5MzndPP97YavC0gqHrOWCT+9HWispV/kOnwNdb3QfAOn2k0K48FtmNWPzCzQ==
+	t=1797874890;
+	b=5dUtmzbo9/veISfOi0LrrZNkoUTjsaAv+ARFGKZH/Is3wrMFswyh/5khsKU2W1Fg6SCY
+	 xIHTpvX1G5im9kgMcTMYZwwWSbkukAbKZliJbZS/PKAtlDR9sObkW4feEH29VHlrUFvL+
+	 x2DnNL5LfS5KY9hmAo2lm/MjxDYERn6jfxo8k8whUK7PeqU0mDvAi/lpI+zz7KEcAROcx
+	 TIyzL+D0qG1+IrwLkC6wciyisFN9sdUYxzanqverP5S422csoPGq5k8BQ7gd+5qTrIFOB
+	 UiC9pdYEL/d84pXUDR9n9ICwOd/dsMuYvST1j9c0gExFcZRwz6BX+pKmDzxyNuhU39A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7H174N+XF3Y5/bBB4E2PmqevUHKk0JoatRq6hQTBcoQ=;
-	b=LaWQC4qVpo1jd35W7vMpKt4uQojMwwusJYAN6qZWlsD/JimUk1mgNard5tDRQZsLIWo+
-	 AOLIXhADCprPN4s4huMXKEMiR7S46w/VSrZq+pPu4NEEKcVwfhZxiXYm5BbBOA0J4AZNv
-	 oqx0f5+HXD+nG+XtgQ6g3Iegehp+OfwZwiwUvJJXi6of3b6vh9XpwAWs24djVyyy6S9cL
-	 yfW9G5nTiySlLplpn/cbEH1k8ZMQra2/3pDNAh00NAsicN2DlgNku1beIS819iVfCVNzV
-	 qGKmcW6MbUYQ2RTywjFsNVTxkw4QZs1T0fOsqTiiqoeuJqx+YSqh4WiMCTsM27qkC1g==
+	bh=Om8Kpzhy7hCtfbVZ8bxjIfrFcGU8cnIv/j37KGKxWng=;
+	b=sG5iuG344XzuxOvHL39iuXGbhzXE7rK2lEp4TEZtGe1xHcNYNvK28A8so+ts+USQlafA
+	 k2metaw+5wWgyKGotCkz9cLJJ4Zu53pWW0MWumMvQx91aOyLEjm6K3+BdsYR6OCwSjexv
+	 3EQyH57JuCOOINfig1v/lUCOVftG3+H+l+oNkoDYLrlV5qKDCyuuUN0zBlI9jir7Vvk2M
+	 3990StYIXWURcqjzypUO+qa2DkbdlPYbMaqvdPhh1IBb3pdKF9M+eXDty0kAoE1lbl1VF
+	 qZGMnMw5bLUHfythYqq1rOZqMsaABIMeOwipPk3CUnRmtoMZssA8s4vrHiXShdGxNEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWKAl2mS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvLbjcNN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B206084F1A;
-	Mon, 21 Dec 2026 17:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF9E60C045A;
+	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWKAl2mS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2048A1F000DE;
-	Mon, 21 Dec 2026 17:41:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvLbjcNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8141F000DE;
+	Mon, 21 Dec 2026 17:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874874;
-	bh=7H174N+XF3Y5/bBB4E2PmqevUHKk0JoatRq6hQTBcoQ=;
+	s=k20260515; t=1797874889;
+	bh=Om8Kpzhy7hCtfbVZ8bxjIfrFcGU8cnIv/j37KGKxWng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OWKAl2mS0g4Ve1iYygSI+KGJdKPIR8lDVf/SykHWA0xNA8uICPGoaAGJK2qsWxVTO
-	 G9X5ueElelGZMIzv/LxGVc4bfCCIu9tf9Kba58bPq6Qh/iMF5JVtbEIQnZifoGETc4
-	 PiGlYtGsESIW5mCOYaaxpUBfqWRibbpRFerQQqfyoKNjcH5mlQc/ls7wOVWP2oCV2q
-	 yZjBMNSg+DtWXSq0ZCgRBnuXQDwBG14ZFOHpIRvb0mx8c1HlboNipKqSjv3Rg46FOL
-	 cN5oAcSozEinYEXuLu1InISJ/+LnM/Q2ub5gTB0uSA3IGWVGxi+lcbGplTOhqKpFBg
-	 mVxp/lN/gH9LA==
+	b=PvLbjcNNv08RMtFMJa88R5hsKcrWbhV9DKzwo2DQi+KEbKE6xeR+zD5KL28Ha+wgQ
+	 qELG2C3NQ3ArW8tREfVrZTMGY6q6Zm1sGIhD3Ao7Jl6b0A5SqCcUZgkAzzAMTBQMV2
+	 lhVL4l+PbD5A/Qb6AIkrxo2D1sa1ZYwFFGca/VXoF8f0lEML0XD0aY3/INf1p3/8Z6
+	 ioHfL1uU8BEzNmJWauuMNY57EujBVy+3yXb01+nryfW8y+TORnd66UABzZXggO36ao
+	 zTvPsO+u4CBlR3Fc+fVMH3GUQ5Xg1igJVN6qlgSAX/rwRrrfTvONlZ1PG80TMWbeLU
+	 mn8pPjYY6EQIA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rokas Juras <asrokasjuras@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] rndis_host: enable RX aggregation for OnePlus Nord CE 2
-Date: Mon, 21 Dec 2026 12:03:46 -0500
-Message-ID: <20261221171316.1184659-911-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas_tf: validate firmware block extents
+Date: Mon, 21 Dec 2026 12:03:55 -0500
+Message-ID: <20261221171316.1184659-920-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,410 +75,362 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rokas Juras <asrokasjuras@gmail.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit f688218baa7128a1ef3f8377679fc5fcbc22fa2e ]
+[ Upstream commit f2e8260ad4093f9921b07686eb5cc027c38b1c7d ]
 
-USB tethering on the OnePlus Nord CE 2 (IV2201, USB ID 22d9:2766)
-running Android 13 has download speeds of approximately 2mbps
-with the default 2048-byte receive limit.
+check_fwfile_format() reads each block header and trusts its data length
+before proving that both fit in the firmware image. A truncated header or
+oversized block can therefore pass malformed extents to the download path.
 
-The phone's published RNDIS code only enables packet batching
-when the computer reports a receive limit above 2048 bytes.
-Testing shows that increasing this limit to 2560 bytes
-restores normal speeds.
+Require the remaining image to contain the complete header and payload
+before accepting each block.
 
-Add a quirk for USB device 22d9:2766 to use and advertise a
-receive buffer of at least 16 KiB. This fits the phone code's default
-batch of ten packets at a 1500-byte MTU.
-
-Tested on 7.3.0-rc5 with the affected phone, including reconnecting
-USB tethering. Download speeds with the change exceed 100mpbs.
-
-Link: https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/function/f_rndis.c#L538-L551
-Link: https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/function/u_ether.c#L869-L874
-Signed-off-by: Rokas Juras <asrokasjuras@gmail.com>
-Link: https://patch.msgid.link/20261005074852.76818-1-asrokasjuras@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260830124810.97223-1-pengpeng@iscas.ac.cn
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f688218baa71` to the checked-out v7.3.6 tree.** The OnePlus
-Nord CE 2 already binds to this driver, but the receive limit it gets
-disables packet batching in the phone’s firmware. The author measured
-about 2 Mbit/s before the fix and over 100 Mbit/s afterward. The patch
-applies cleanly, and I compiled the patched driver object against this
-checkout. The throughput and reconnection results come from the author’s
-hardware test. [Original submission](https://patch.msgid.link/2026100507
-4852.76818-1-asrokasjuras@gmail.com)
+The firmware-block bounds check should be backported to this tree. It is
+v7.3.6, the buggy parser is still the 2008 code, and the preimage blob
+matches the patch, so the change applies as written.
 
-### Phase 1 — Commit message
+`check_fwfile_format()` walks `lbtf_usb.bin` during USB probe and treats
+each block header’s `datalength` as trustworthy. A short image reads
+past the firmware buffer. A length that wraps a `u32` (`sizeof(struct
+fwheader) + blksize` stored in a `u32`) spins forever in
+`if_usb_probe()`. A last block whose length does not fit is still
+accepted, and `if_usb_send_fw_pkt()` then `memcpy()`s that length out of
+the image and into the 1574-byte `ep_out_buf`. The patch rejects a block
+unless the remaining bytes hold both the 16-byte `struct fwheader` and
+its payload, and returns failure before download.
 
-- **1.1 Record:** Subsystem `rndis_host`, action `enable`. The intent is
-  to restore USB tethering download speed on the OnePlus Nord CE 2 by
-  enabling receive aggregation.
-- **1.2 Record:** The committed message has two `Signed-off-by`
-  trailers, Rokas Juras `<asrokasjuras@gmail.com>` and Jakub Kicinski
-  `<kuba@kernel.org>`. Its three `Link` trailers point to the [phone’s
-  RNDIS initialization](https://github.com/OnePlusOSS/android_kernel_one
-  plus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/
-  gadget/function/f_rndis.c#L538-L551), [phone’s transmit batching logic
-  ](https://github.com/OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1
-  e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/function/u_et
-  her.c#L869-L874), and [original submission](https://patch.msgid.link/2
-  0261005074852.76818-1-asrokasjuras@gmail.com). There are no other
-  committed trailers.
-- **1.3 Record:** The author tested model IV2201 on Android 13 with
-  Linux 7.3.0-rc5. The reported default was 2,048 bytes. A separate test
-  at 2,560 bytes restored normal speed. The submitted 16 KiB fix
-  exceeded 100 Mbit/s and was tested across a tethering reconnect. The
-  message reports degraded downloads without a crash or error trace.
-  [Hardware test report](https://patch.msgid.link/20261005074852.76818-
-  1-asrokasjuras@gmail.com)
-- **1.4 Record:** Although the subject says “enable,” this fixes an
-  observed interoperability problem. The local driver already matches
-  the phone’s interface and already processes batched RNDIS packets.
-  [Local tethering match](/home/sasha/linux-
-  cve/drivers/net/usb/rndis_host.c:685) · [Local batch
-  parser](/home/sasha/linux-cve/drivers/net/usb/rndis_host.c:505)
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff analysis
+**Step 1.1.** Record: [wifi: libertas_tf] [validate] [reject firmware
+blocks whose header or payload extends past the image].
 
-- **2.1 Record:** `drivers/net/usb/rndis_host.c` changes by +21/−0 and
-  `include/linux/usb/rndis_host.h` by +3/−2. The only function body
-  changed is `generic_rndis_bind()`. The remaining changes define a
-  driver profile, a USB match, and a quirk bit. [Commit
-  diff](https://git.kernel.org/netdev/net-next/c/f688218baa71)
-- **2.2 Record:** The bind hunk retains the existing receive-size
-  calculation, then gives flagged devices a 16,384-byte minimum before
-  writing `RNDIS_INIT.max_transfer_size`. The profile hunk copies the
-  generic callbacks and sets the quirk bit. The ID-table hunk places
-  `22d9:2766` with interface `e0/01/03` ahead of the generic tethering
-  match. The header hunk adds bit `4` and preserves existing values `1`
-  and `2`. [Commit diff](https://git.kernel.org/netdev/net-
-  next/c/f688218baa71)
-- **2.3 Record:** The firmware tests **strictly greater than 2,048**. At
-  exactly 2,048 it disables multi-packet transfers. Its default packet-
-  count limit is ten. Ten ordinary 1,500-byte payloads with 14-byte
-  Ethernet and 44-byte RNDIS headers total 15,580 bytes, which fits in
-  16 KiB. [Firmware threshold and packet-count check](https://github.com
-  /OnePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded9
-  74b50fa6617219e0f/drivers/usb/gadget/function/f_rndis.c#L538-L551) ·
-  [Default packet count](https://github.com/OnePlusOSS/android_kernel_on
-  eplus_mt6877/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb
-  /gadget/function/f_rndis.c#L70-L72) · [RNDIS
-  header](/home/sasha/linux-cve/include/linux/usb/rndis_host.h:41)
-- **2.4 Record:** The fix keeps the host’s promise to the phone
-  consistent with the buffer it actually supplies. `usbnet` uses
-  `rx_urb_size` for both the skb allocation and the bulk-IN request.
-  `max_t()` also preserves any larger calculated size. The concrete
-  trade-off is a larger individual allocation on matching interfaces.
-  [Receive allocation and URB setup](/home/sasha/linux-
-  cve/drivers/net/usb/usbnet.c:498)
+**Step 1.2.** The prepared commit message has `Signed-off-by: Pengpeng
+Hou <pengpeng@iscas.ac.cn>`, `Link:
+https://patch.msgid.link/20260830124810.97223-1-pengpeng@iscas.ac.cn`,
+and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
+`Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc: stable`. The
+mailing-list copy also has `Fixes: c305a19a0d0a ("libertas_tf: usb
+specific functions")`.
 
-### Phase 3 — Git history
+**Step 1.3.** Record: [The checker reads a block header and trusts
+`datalength` before proving the header and payload lie inside the image.
+A truncated header or an oversized block is then handed to the download
+path.] [Failure mode is malformed extents reaching
+`if_usb_send_fw_pkt()`.] [No version range in the message.] [Root cause
+is missing remaining-length checks in `check_fwfile_format()`.]
 
-- **3.1 Record:** Blame attributes the receive-size calculation and
-  advertisement to `ad55d71a3d44`, first present in v2.6.21. The generic
-  tethering match came from `7e99eeddb35c`, first present in v2.6.27.
-  Both are ancestors of local `HEAD`. These dates establish the history
-  of the host code. The earliest affected phone firmware is unverified.
-- **3.2 Record:** The final commit has no `Fixes:` trailer. The mailed
-  patch did name `7e99eeddb35c` and also carried `Assisted-by: LLM`. I
-  inspected the named commit. It added the `e0/01/03` tethering match
-  that sends this phone to the generic profile. The receive-size formula
-  predates it. The intervening file history yielded no OnePlus-specific
-  fix. [Original submission](https://patch.msgid.link/20261005074852.768
-  18-1-asrokasjuras@gmail.com)
-- **3.3 Record:** Recent local changes include `965a251f23ff` in the
-  receive parser and `c847ff789f01` and `3dfc7fe1d553` for Telit device
-  matching and power management. All are present here. The OnePlus
-  change is standalone.
-- **3.4 Record:** The author-filtered USB-networking history returned no
-  earlier commit by Rokas Juras on local `HEAD` and only this patch
-  through the candidate. Juras supplied the hardware test. Kicinski, the
-  committing signatory, is listed as a networking-driver maintainer.
-  [Local MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18896)
-- **3.5 Record:** No prerequisite backport was identified. Both local
-  files are byte-identical to the candidate’s parent versions, the quirk
-  bit is available, and the patched object compiles.
+**Step 1.4.** Record: [This is an explicit bounds fix, not a cleanup
+disguised as one.]
 
-### Phase 4 — Mailing list and external evidence
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one v1
-  submission dated October 5, 2026. The full thread contains the
-  author’s patch and a Patchwork bot reply. It contains no human review
-  objection, revision request, or stable nomination. [Patch thread](http
-  s://lore.kernel.org/netdev/20261005074852.76818-1-
-  asrokasjuras@gmail.com/)
-- **4.2 Record:** `b4 dig -w` listed the networking maintainers Andrew
-  Lunn, David Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni, as
-  well as Greg Kroah-Hartman and the netdev, linux-usb, and linux-kernel
-  lists. The evidence establishes distribution and Kicinski’s sign-off.
-  There is no independent `Reviewed-by` or `Tested-by` trailer.
-  [Original submission](https://patch.msgid.link/20261005074852.76818-1-
-  asrokasjuras@gmail.com)
-- **4.3 Record:** The author’s submission is the hardware report. The
-  linked vendor sources independently confirm both the threshold and the
-  use of packet-count and transfer-length limits during batching. I
-  found one documented tester and no separate bug report. [Firmware init
-  ialization](https://github.com/OnePlusOSS/android_kernel_oneplus_mt687
-  7/blob/3c1e3d432d0c35afa7fded974b50fa6617219e0f/drivers/usb/gadget/fun
-  ction/f_rndis.c#L538-L551) · [Batch-length logic](https://github.com/O
-  nePlusOSS/android_kernel_oneplus_mt6877/blob/3c1e3d432d0c35afa7fded974
-  b50fa6617219e0f/drivers/usb/gadget/function/u_ether.c#L869-L874)
-- **4.4 Record:** Revision, author, subject, and USB-ID searches found
-  the same single-patch thread. No companion patch or later revision
-  surfaced.
-- **4.5 Record:** Stable-archive searches for the model and USB ID
-  returned no matches. A control query on the same archive returned the
-  Linux 7.3.5 announcement. I found no stable-specific technical
-  objection or nomination. [Stable-list
-  search](https://lore.kernel.org/stable/?q=%22OnePlus+Nord+CE+2%22)
+**Step 2.1.** Record:
+[`drivers/net/wireless/marvell/libertas_tf/if_usb.c`, +9/−1, function
+`check_fwfile_format()` only. Single-file surgical fix.]
 
-### Phase 5 — Code semantics and reachability
+**Step 2.2.** Record:
+- Before the header load, `totlen - len < sizeof(*fwh)` breaks out and
+  leaves `ret == 1` (failure). Previously the code cast `data` to
+  `struct fwheader` and read `dnldcmd` and `datalength` with no
+  remaining-length test.
+- After those fields are read, `blksize > totlen - len - sizeof(*fwh)`
+  likewise fails the image. Previously `FW_HAS_LAST_BLOCK` set `ret = 0`
+  for any `datalength`, and `FW_HAS_DATA_TO_RECV` did `offset =
+  sizeof(struct fwheader) + blksize` and advanced `data` and `len` with
+  no cap.
+- The `switch` and the caller in `if_usb_prog_firmware()` are unchanged.
+  Nonzero still goes to `release_fw` and skips `if_usb_send_fw_pkt()`.
 
-- **5.1 Record:** `generic_rndis_bind()` is the only modified function.
-  `rndis_rx_aggregation_info` is constant data.
-- **5.2 Record:** The only direct in-tree caller found was
-  `rndis_bind()`. The USB core returns the first matching ID.
-  `usbnet_probe()` reads that entry’s `driver_info` and calls its bind
-  callback during interface probe. [USB matching](/home/sasha/linux-
-  cve/drivers/usb/core/driver.c:817) · [Probe
-  callback](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1824) ·
-  [RNDIS bind wrapper](/home/sasha/linux-
-  cve/drivers/net/usb/rndis_host.c:460)
-- **5.3 Record:** `generic_rndis_bind()` calls
-  `usbnet_generic_cdc_bind()`, obtains the endpoint packet size with
-  `usb_maxpacket()`, and sends the initialization request through
-  `rndis_command()`. The existing `rndis_rx_fixup()` loops over received
-  messages and passes frames up through `usbnet_skb_return()`. [Bind
-  implementation](/home/sasha/linux-
-  cve/drivers/net/usb/rndis_host.c:290) · [Receive
-  implementation](/home/sasha/linux-
-  cve/drivers/net/usb/rndis_host.c:495)
-- **5.4 Record:** Enabling tethering presents the USB interface. Probe
-  negotiates the receive limit, `rx_submit()` posts buffers of that
-  size, and `rx_process()` invokes the RNDIS parser on received traffic.
-  Ordinary downloads on an established tether exercise the affected
-  path. [Receive submission](/home/sasha/linux-
-  cve/drivers/net/usb/usbnet.c:498) · [Receive
-  dispatch](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:576)
-- **5.5 Record:** The driver already uses `driver_info->data` for 2Wire
-  status polling and ZTE MAC handling. The neighboring AX88179 driver
-  also sets device-specific receive sizes. The candidate uses an
-  established mechanism. [RNDIS profiles](/home/sasha/linux-
-  cve/drivers/net/usb/rndis_host.c:615) · [AX88179 receive
-  sizing](/home/sasha/linux-cve/drivers/net/usb/ax88179_178a.c:1619)
+**Step 2.3.** Record: [Memory safety / logic. Out-of-bounds header read
+on a short tail; `u32` truncation of `sizeof(header) + blksize` to 0
+when `blksize == 0xfffffff0`, so `len` never reaches `totlen` and the
+`do/while` never exits; last-block success with a payload that does not
+fit, so the later `memcpy()` uses a bad length. The fix rejects those
+extents before the download path.]
 
-### Phase 6 — Local applicability
+**Step 2.4.** Record: [Obviously correct for valid images: a real
+block’s payload is copied from the file, so it already has to fit. Exact
+fit still passes (`>` rather than `>=`). Failure still prints the
+existing error and skips download. No API or locking change. Residual:
+`if_usb_send_fw_pkt()` still copies `datalength` into `ep_out_buf` with
+no `FW_MAX_DATA_BLK_SIZE` (600) cap. A block that fits in the file but
+is larger than 1554 bytes (`1574 - 20`) can still overrun that buffer.
+Mainline’s copy of this commit has the same scope.]
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The local bind function directly advertises the
-  calculated size, and the phone’s interface falls through to the
-  generic tethering entry. [Receive limit](/home/sasha/linux-
-  cve/drivers/net/usb/rndis_host.c:346) · [Tethering
-  entry](/home/sasha/linux-cve/drivers/net/usb/rndis_host.c:685)
-- **6.2 Record:** `git apply --check --index` passed for both files
-  without adjustment. An isolated Kbuild produced `rndis_host.o` against
-  the checkout’s prepared headers. I verified the patched header
-  dependency and the new profile symbol in the object.
-- **6.3 Record:** Local source and path-limited history searches found
-  neither an entry for this USB ID nor an equivalent aggregation
-  override. The prepared local `.config` disables `CONFIG_USB_USBNET`,
-  so that particular build configuration does not expose the driver. The
-  source-tree fix applies to v7.3.6 builds that enable RNDIS host
-  support. [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/usb/Kconfig:399)
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1.** Record: [`git blame` attributes the checker body to
+`c305a19a0d0a47` (`libertas_tf: usb specific functions`, 2008-08-22).
+That commit is an ancestor of HEAD. The bug has been in this driver
+since it was added.]
 
-- **7.1 Record:** **PERIPHERAL**, USB networking. The behavior change is
-  confined to an existing driver and requires the specified vendor,
-  product, class, subclass, and protocol match.
-- **7.2 Record:** `MAINTAINERS` describes USB networking as receiving
-  “Odd Fixes.” The recent 20-commit local subsystem history includes
-  active maintenance of usbnet and individual drivers. The RNDIS file
-  itself has substantially less churn. [USB networking
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:28297)
+**Step 3.2.** Record: [The mailed patch’s `Fixes:` target is
+`c305a19a0d0a47`, present here. `git show -s` matches the title. No
+later commit in this file repairs the same checker.]
 
-### Phase 8 — Impact and risk
+**Step 3.3.** Record: [Recent history of `if_usb.c` is endpoint lookup,
+timer renames, and unrelated leak fixes. Nothing in that list is a
+prerequisite. The subject is not `N/M`. Standalone.]
 
-- **8.1 Record:** The verified affected population is users tethering
-  through the OnePlus Nord CE 2 IV2201 on Android 13 with RNDIS host
-  support enabled. The match uses USB descriptors, so other firmware
-  presenting the same identifiers also receives the quirk. Its behavior
-  was not independently tested.
-- **8.2 Record:** The trigger is ordinary USB tethering followed by
-  download traffic. It does not depend on timing or fault injection.
-  Once the link is configured, an unprivileged application can
-  experience the slowdown through normal network traffic. [Hardware repo
-  rt](https://patch.msgid.link/20261005074852.76818-1-
-  asrokasjuras@gmail.com)
-- **8.3 Record:** **MEDIUM severity**, a large, measured throughput loss
-  on a working connection. The author reported about 2 Mbit/s before the
-  fix and over 100 Mbit/s with it. [Hardware report](https://patch.msgid
-  .link/20261005074852.76818-1-asrokasjuras@gmail.com)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The main cost is increasing an individual RX allocation from
-  the reported 2 KiB to 16 KiB. On high- and SuperSpeed links, usbnet
-  calculates queue depth inversely with receive-buffer size. Allocation
-  failure already has a recovery path. Memory-pressure behavior on the
-  phone was not measured. [Queue sizing](/home/sasha/linux-
-  cve/drivers/net/usb/usbnet.c:367) · [Allocation failure
-  handling](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:516)
+**Step 3.4.** Record: [`git log --author='Pengpeng Hou' --
+drivers/net/wireless/marvell/libertas_tf/` is empty in this tree.
+`MAINTAINERS` lists libertas_tf as Orphan, lists `linux-wireless` and
+`libertas-dev`, and lists Johannes Berg as maintainer of 802.11. The
+commit’s second SOB is his.]
 
-### Phase 9 — Synthesis
+**Step 3.5.** Record: [No prerequisite commit. `struct fwheader`,
+`FW_HAS_DATA_TO_RECV`, and `FW_HAS_LAST_BLOCK` are already in
+`if_usb.h`. The same missing checks exist in
+`drivers/net/wireless/marvell/libertas/if_usb.c`; a separate libertas
+patch was posted and is not required for this one.]
 
-- **9.1 Record:** The case for backporting rests on the measured
-  hardware benefit, independently confirmed firmware threshold, existing
-  host batch parser, precise USB match, and clean applicability. The
-  counterweights are larger individual allocations and test coverage
-  limited to one documented phone and firmware. Local hardware
-  throughput, memory-pressure performance, and behavior on other
-  firmware remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
+## Phase 4: Mailing list and external research
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Firmware threshold verified,
-  advertised and allocated sizes agree, author tested transfer speed and
-  reconnect, local object compiled. |
-  | Fixes a real user-visible bug | PASS | The author measured severe
-  download degradation on an identified phone. |
-  | Important enough for stable | PASS | The local rules explicitly
-  recognize hardware quirks. The measured impact is substantial for
-  affected users. |
-  | Small and contained | PASS | +24/−2 across two related files, one
-  changed function, 62 diff lines including standard context and
-  headers. |
-  | No new feature or public API | PASS | The existing driver, protocol,
-  and batch parser are reused through an internal device flag. |
-  | Applies to this checkout | PASS | Both preimages match exactly and
-  the indexed dry run passed. |
+**Step 4.1.** Record: [Message-id
+`20260830124810.97223-1-pengpeng@iscas.ac.cn` (30 Aug 2026), archived at
+https://lists.openwall.net/linux-kernel/2026/08/30/383 and
+https://patchew.org/linux/20260830124810.97223-1-pengpeng@iscas.ac.cn/.
+Single revision, base `08dbfad3f5040f5bdb6c529da20d6d4e81fefd72`
+(present in this tree). lore.kernel.org returned 403, so replies that
+exist only there were not read. Openwall and patchew show the patch with
+no replies. No NAK found. Syzbot CI
+https://ci.syzbot.org/series/e6fc1ebc-accc-4dfc-9239-b44dd75bd7ee built
+and booted the patched tree; the KASAN fuzz session was skipped.]
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  interoperability quirk**. The new ID entry selects a corrected receive
-  limit for hardware the driver already handles.
-- **9.4 Record:** The measured improvement and narrow match justify the
-  allocation trade-off on v7.3.6. No prerequisite or backport adjustment
-  is needed.
+**Step 4.2.** Record: [To `linux-wireless@vger.kernel.org`. Cc
+`libertas-dev@lists.infradead.org` and `linux-kernel@vger.kernel.org`.
+Those are the lists in `MAINTAINERS`.]
 
-### Verification
+**Step 4.3.** Record: [No `Reported-by` and no syzbot bug URL on this
+patch. An earlier 25 Aug 2026 mail from Yang Zi,
+https://lists.openwall.net/linux-kernel/2026/08/25/706, describes
+`if_usb_send_fw_pkt()` copying `hdr.datalength` into the 1574-byte
+`ep_out_buf` and calls that a slab-out-of-bounds write. That mail
+contains no pasted KASAN splat and no syzbot id. Its patch was a
+different, larger change and is not this commit.]
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile. Located the candidate by path-limited subject
-search on `origin/master` and read its complete message and trailers.
-The matching project directory had no `memory/` index. |
-| 2 | Compared both pairs of Git blobs, inspected each hunk, ran `git
-show --numstat` and `git show --check`, and counted the standard-context
-diff. Confirmed the size floor, match fields, callback profile, flag
-values, line counts, and header sizes. |
-| 3 | Blamed the sizing, ID-table, and header lines. Inspected both
-historical commits and checked release boundaries and local ancestry
-with `git merge-base --is-ancestor`. Searched file, function, author,
-and intervening history with path restrictions. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. An
-independent `b4 mbox` fetch confirmed both thread messages. Direct web
-access to some archive pages failed, and one direct b4 library
-invocation failed to initialize its configuration. The b4 CLI and
-liblore searches supplied the thread, revisions, recipients, and stable-
-list results. Read both pinned vendor files from their raw sources. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace USB matching, bind callbacks, control transfer, RX
-allocation, URB submission, frame delivery, and sibling quirk patterns.
-|
-| 6 | Compared local `HEAD` with the candidate parent on both paths,
-checked working-tree contents, ran `git apply --check --index`, and
-inspected Kconfig and `.config`. Temporary-inode exhaustion interrupted
-some commands. The retries completed. A repeated object build resolved
-the header-dependency check and confirmed `rndis_rx_aggregation_info`
-with `nm`. |
-| 7 | Read the USB-networking and networking-driver `MAINTAINERS`
-entries and inspected the most recent 20 commits under
-`drivers/net/usb/`. |
-| 8 | Cross-checked the author’s measurements against firmware batching
-conditions and inspected usbnet queue sizing and allocation failure
-handling. No local handset benchmark, firmware comparison, or pressure
-test was performed. |
-| 9 | Compared the evidence against the checkout’s stable rules,
-including the express hardware-quirk category. The verdict uses the
-documented handset result and verified local code. |
+**Step 4.4.** Record: [This submission is one patch. A sibling, `wifi:
+libertas: validate firmware block extents` (`20260830140420.26399-1`),
+touches the other driver. Current mainline `if_usb.c` contains these two
+checks and does not add an `FW_MAX_DATA_BLK_SIZE` cap in the sender.]
+
+**Step 4.5.** Record: [No stable-list discussion was retrieved.
+lore.kernel.org stable search was not available (403). Absence of a
+stable tag was not treated as a reason to reject.]
+
+## Phase 5: Code semantic analysis
+
+No semantic-code index is available in this session. Call sites were
+taken from `git grep` and the file.
+
+**Step 5.1.** Record: [`check_fwfile_format()` only.]
+
+**Step 5.2.** Record: [One caller, `if_usb_prog_firmware()`, after
+`request_firmware()`. That function is `if_usb_ops.hw_prog_firmware`.
+`lbtf_add_card()` calls it directly from `if_usb_probe()`. Probe matches
+USB `1286:2001` and `05a3:8388`. This is process context on the USB
+probe path, not a packet hot path.]
+
+**Step 5.3.** Record: [The checker only reads the image and may
+`pr_err`. On success, `if_usb_prog_firmware()` reaches
+`if_usb_send_fw_pkt()`, which `memcpy()`s `sizeof(struct fwheader)` and
+then `le32_to_cpu(fwdata->hdr.datalength)` bytes from the image into
+`ep_out_buf` (`MRVDRV_ETH_TX_PACKET_BUFFER_SIZE` = `ETH_FRAME_LEN +
+sizeof(struct txpd) + EXTRA_LEN` = 1574). `usb_tx_block()` then submits
+that buffer; the copy happens first. `if_usb_send_fw_pkt()` is also
+called again from `if_usb_receive_fwload()`.]
+
+**Step 5.4.** Record: [Plug-in or boot with a matching USB device loads
+`lbtf_fw_name` (default `lbtf_usb.bin`, module param mode `0644`) and
+runs the checker before any firmware command is sent. A bad image is
+enough; no scan or data-path packet is required. Whether an unprivileged
+user can replace that file on a given distro was not verified. The
+default path is root-owned firmware plus a root-writable parameter.]
+
+**Step 5.5.** Record: [`drivers/net/wireless/marvell/libertas/if_usb.c`
+still has the unchecked loop. `FW_MAX_DATA_BLK_SIZE` is defined in
+`libertas_tf/if_usb.h` and is not used by the checker or the sender in
+this tree.]
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: [`git describe HEAD` is `v7.3.6`
+(`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6, tagged 2026-11-23).
+`check_fwfile_format()` at
+`drivers/net/wireless/marvell/libertas_tf/if_usb.c:762` is the pre-patch
+loop. The bug dates to v2.6.28-era commit `c305a19a0d0a47`.]
+
+**Step 6.2.** Record: [Clean apply. `git rev-parse
+HEAD:drivers/net/wireless/marvell/libertas_tf/if_usb.c` is
+`b85c6d783bf7b282ca27f8ff5061dfa6f437dd70`, the same prefix as the patch
+index `b85c6d783bf7b`. The surrounding lines match the hunk context.]
+
+**Step 6.3.** Record: [`git log --grep='firmware block' --
+drivers/net/wireless/marvell/` found nothing. No other fix for this
+checker is in this tree. Raw mainline `if_usb.c` already contains both
+new checks.]
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [Wi-Fi USB driver,
+`drivers/net/wireless/marvell/libertas_tf/`. Criticality: PERIPHERAL.
+In-tree defconfigs that set `LIBERTAS_THINFIRM_USB`:
+`arch/arm/configs/sama5_defconfig` only. Kconfig is `Marvell Libertas
+8388 USB` with thin firmware, depending on `MAC80211` and `USB`.]
+
+**Step 7.2.** Record: [The file is quiet. The checker itself is
+unchanged since 2008; later commits are tree-wide timer/allocator sweeps
+and small driver fixes. The bug is old, not a regression from a recent
+refactor.]
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: [Driver-specific and config-specific. Users of
+`LIBERTAS_THINFIRM_USB` with a matching USB device.]
+
+**Step 8.2.** Record: [Trigger is firmware programming at probe, once
+per device attach. A image shorter than 16 bytes, a tail shorter than
+one header, a `datalength` of `0xfffffff0` on `FW_HAS_DATA_TO_RECV`, or
+a last block whose `datalength` exceeds the remaining bytes all hit it.
+A normal `lbtf_usb.bin` whose blocks already fit is unaffected.
+Unprivileged reachability was not verified.]
+
+**Step 8.3.** Record: [Short image: out-of-bounds read of the firmware
+allocation in probe. Wrapping `datalength`: tight loop in
+`if_usb_probe()` with no sleep, so the probe thread stalls (soft
+lockup). Last block accepted with a length past EOF: `memcpy()` reads
+past the firmware buffer and can write past `ep_out_buf`. Severity: HIGH
+(oops / hang / out-of-bounds write). The in-file length that is still
+larger than `ep_out_buf` is a leftover hole in the sender, not a
+behavior this patch adds.]
+
+**Step 8.4.** Record: [Benefit: high for anyone who hits a truncated or
+corrupt image, because probe oopses or hangs instead of the existing
+“firmware file format check FAIL” path. Risk: very low. Nine lines,
+failure path only, valid in-file blocks still pass. Benefit outweighs
+risk.]
+
+## Phase 9: Synthesis
+
+Evidence for backporting:
+- Out-of-bounds read, probe hang, and a bad length passed into
+  `memcpy()` are present in this tree and reachable from USB probe.
+- The introducing commit is in this tree. The patch blob matches.
+  Mainline already has the same two checks.
+- The change is small, local, and fails closed.
+- Syzbot CI built and booted it. The wireless maintainer’s SOB is on the
+  commit.
+
+Evidence against:
+- Orphan driver, one in-tree defconfig, and the image is normally root-
+  installed firmware.
+- No user `Reported-by` and no pasted KASAN splat on this patch.
+- `if_usb_send_fw_pkt()` can still overrun `ep_out_buf` when
+  `datalength` fits in the file and is greater than 1554. That needs a
+  later cap; it is not a reason to keep the unfixed parser.
+
+Unresolved: public review replies on lore (403). Whether a non-root user
+can supply the firmware file on a given distribution.
+
+Stable-rules checklist:
+1. Obviously correct and tested? PASS. The inequalities match the bytes
+   the sender copies. Syzbot CI build and boot passed. Fuzz was skipped.
+2. Fixes a real bug that affects users? PASS. Corrupt or truncated
+   firmware on this hardware takes the probe path.
+3. Important issue? PASS. Out-of-bounds access and a probe hang.
+   Severity HIGH.
+4. Small and contained? PASS. One function, about 10 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Identical preimage.
+
+Exception category: none. This is a bugfix, not a device-id, quirk, DT,
+build, or documentation change.
+
+## Verification
+
+- [Phase 1] Parsed the supplied message: Pengpeng Hou SOB, msgid link,
+  Johannes Berg SOB. No reporter, tester, or stable tag.
+- [Phase 1] Openwall copy of `20260830124810.97223-1` includes `Fixes:
+  c305a19a0d0a`.
+- [Phase 2] Read `check_fwfile_format()` at `if_usb.c:762-800` and the
+  hunk: two remaining-length checks, failure leaves `ret == 1`.
+- [Phase 2] Read `if_usb_send_fw_pkt()` at `if_usb.c:288-304`: unbounded
+  `memcpy` of `hdr.datalength` into `ep_out_buf`.
+- [Phase 2] `struct fwheader` is four `__le32`s (16 bytes).
+  `MRVDRV_ETH_TX_PACKET_BUFFER_SIZE` is `ETH_FRAME_LEN + sizeof(struct
+  txpd) + EXTRA_LEN` = 1574. `struct txpd` is 24 bytes packed. Safe
+  payload in that buffer is 1554. `FW_MAX_DATA_BLK_SIZE` is 600 and
+  unused.
+- [Phase 2] `u32` store of `16 + 0xfffffff0` truncates to 0, so the old
+  loop does not advance `len`.
+- [Phase 3] `git blame -L 762,800` → `c305a19a0d0a47`. `git merge-base
+  --is-ancestor c305a19a0d0a47 HEAD` succeeded. `git show -s` title is
+  `libertas_tf: usb specific functions`.
+- [Phase 3] `git log -20 -- if_usb.c` shows no prerequisite and no prior
+  checker fix. Author log for Pengpeng Hou in this directory is empty.
+- [Phase 3] `git merge-base --is-ancestor
+  08dbfad3f5040f5bdb6c529da20d6d4e81fefd72 HEAD` succeeded (2026-08-29
+  scsi merge).
+- [Phase 4] Openwall and patchew show a single v1. Syzbot CI: KASAN
+  build and boot passed, fuzz skipped. Yang Zi’s 25 Aug mail describes
+  the sender overflow; no splat attached.
+- [Phase 4] lore.kernel.org fetch returned 403. UNVERIFIED: review
+  replies that were not mirrored to Openwall or patchew.
+- [Phase 5] `git grep` callers: `if_usb_probe` → `lbtf_add_card` →
+  `hw_prog_firmware` → `check_fwfile_format` → `if_usb_send_fw_pkt`.
+  Second sender call from `if_usb_receive_fwload()`.
+- [Phase 5] Firmware name `lbtf_usb.bin`, `module_param_named(...,
+  0644)`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob `b85c6d783bf7b…`
+  matches the patch index. Checker in this tree is still the old loop.
+- [Phase 6] Raw mainline `if_usb.c` contains both `totlen - len` checks
+  and no `FW_MAX` cap in the sender.
+- [Phase 7] `MAINTAINERS`: libertas_tf Orphan; 802.11 maintainer
+  Johannes Berg. Only `sama5_defconfig` enables `LIBERTAS_THINFIRM_USB`.
+- [Phase 8] Failure modes confirmed from the probe call and the `memcpy`
+  lengths above.
+- UNVERIFIED: unprivileged firmware injection. Not used as the basis of
+  the decision; a corrupt root-installed image is enough to oops or hang
+  probe.
 
 **YES**
 
- drivers/net/usb/rndis_host.c   | 21 +++++++++++++++++++++
- include/linux/usb/rndis_host.h |  5 +++--
- 2 files changed, 24 insertions(+), 2 deletions(-)
+ drivers/net/wireless/marvell/libertas_tf/if_usb.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/usb/rndis_host.c b/drivers/net/usb/rndis_host.c
-index 37d4865f5c5e6..b001bc83475ab 100644
---- a/drivers/net/usb/rndis_host.c
-+++ b/drivers/net/usb/rndis_host.c
-@@ -345,6 +345,11 @@ generic_rndis_bind(struct usbnet *dev, struct usb_interface *intf, int flags)
+diff --git a/drivers/net/wireless/marvell/libertas_tf/if_usb.c b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
+index b85c6d783bf7b..b9d1a33bddfce 100644
+--- a/drivers/net/wireless/marvell/libertas_tf/if_usb.c
++++ b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
+@@ -769,10 +769,18 @@ static int check_fwfile_format(const u8 *data, u32 totlen)
+ 	exit = len = 0;
  
- 	dev->rx_urb_size = dev->hard_mtu + (dev->maxpacket + 1);
- 	dev->rx_urb_size &= ~(dev->maxpacket - 1);
+ 	do {
+-		struct fwheader *fwh = (void *) data;
++		struct fwheader *fwh;
 +
-+	/* some devices require a receive limit above 2048 for RX aggregation */
-+	if (dev->driver_info->data & RNDIS_DRIVER_DATA_RX_AGGREGATION)
-+		dev->rx_urb_size = max_t(size_t, dev->rx_urb_size, 16 * 1024);
++		if (totlen - len < sizeof(*fwh))
++			break;
 +
- 	u.init->max_transfer_size = cpu_to_le32(dev->rx_urb_size);
++		fwh = (void *)data;
  
- 	net->netdev_ops = &rndis_netdev_ops;
-@@ -612,6 +617,17 @@ static const struct driver_info	rndis_info = {
- 	.tx_fixup =	rndis_tx_fixup,
- };
- 
-+static const struct driver_info	rndis_rx_aggregation_info = {
-+	.description =	"RNDIS device",
-+	.flags =	FLAG_ETHER | FLAG_POINTTOPOINT | FLAG_FRAMING_RN | FLAG_NO_SETINT,
-+	.data =		RNDIS_DRIVER_DATA_RX_AGGREGATION,
-+	.bind =		rndis_bind,
-+	.unbind =	rndis_unbind,
-+	.status =	rndis_status,
-+	.rx_fixup =	rndis_rx_fixup,
-+	.tx_fixup =	rndis_tx_fixup,
-+};
+ 		bincmd = le32_to_cpu(fwh->dnldcmd);
+ 		blksize = le32_to_cpu(fwh->datalength);
++		if (blksize > totlen - len - sizeof(*fwh))
++			break;
 +
- static const struct driver_info	rndis_poll_status_info = {
- 	.description =	"RNDIS device (poll status before control)",
- 	.flags =	FLAG_ETHER | FLAG_POINTTOPOINT | FLAG_FRAMING_RN | FLAG_NO_SETINT,
-@@ -649,6 +665,11 @@ static const struct driver_info	rndis_info_lowpower = {
- 
- static const struct usb_device_id	products [] = {
- {
-+	/* OnePlus Nord CE 2 */
-+	USB_DEVICE_AND_INTERFACE_INFO(0x22d9, 0x2766,
-+				      USB_CLASS_WIRELESS_CONTROLLER, 1, 3),
-+	.driver_info = (unsigned long)&rndis_rx_aggregation_info,
-+}, {
- 	/* 2Wire HomePortal 1000SW */
- 	USB_DEVICE_AND_INTERFACE_INFO(0x1630, 0x0042,
- 				      USB_CLASS_COMM, 2 /* ACM */, 0x0ff),
-diff --git a/include/linux/usb/rndis_host.h b/include/linux/usb/rndis_host.h
-index 489cfb1d00f61..3eaf57a9b282d 100644
---- a/include/linux/usb/rndis_host.h
-+++ b/include/linux/usb/rndis_host.h
-@@ -182,8 +182,9 @@ struct rndis_keepalive_c {	/* IN (optionally OUT) */
- #define FLAG_RNDIS_PHYM_WIRELESS	0x0002
- 
- /* Flags for driver_info::data */
--#define RNDIS_DRIVER_DATA_POLL_STATUS	1	/* poll status before control */
--#define RNDIS_DRIVER_DATA_DST_MAC_FIXUP	2	/* device ignores configured MAC address */
-+#define RNDIS_DRIVER_DATA_POLL_STATUS		1	/* poll status before control */
-+#define RNDIS_DRIVER_DATA_DST_MAC_FIXUP		2	/* device ignores configured MAC address */
-+#define RNDIS_DRIVER_DATA_RX_AGGREGATION	4	/* needs RX limit > 2048 */
- 
- extern void rndis_status(struct usbnet *dev, struct urb *urb);
- extern int
+ 		switch (bincmd) {
+ 		case FW_HAS_DATA_TO_RECV:
+ 			offset = sizeof(struct fwheader) + blksize;
 -- 
 2.53.0
 
