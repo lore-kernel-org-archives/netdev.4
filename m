@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874070;
-	b=or9Bwvhs7EBTOZhJLcxG1klIDAbhAlVkc4832VNjC+kaamFgEi/FOcRVvVJrzAIVvbkc
-	 3KLhQcF1w2QKFjuPVsCDc88RbcRQpecql9frlF25edM5MHS9HsEyRMheEJy6OJi4TPgLe
-	 EG9B78X3W+AuhVzzcspYoBs7lDR72IBYB+ZqVv59Owx6UDYKp/P9V4SJU1UYXJbUqipXs
-	 xYn0TUNPX+lmuqx47SFHS72Ee/gXBmXx1Cjozb9H5fImUsj0ZenUoncrMnXYKeCuKH7RO
-	 ljgEGa3iv3uFKzE/NfEHqOXpP3j0+SOkaeDE6kV0EgVPck4n98TluL2hwUhuE65PEJg==
+	t=1797874078;
+	b=owPGuwqqVBQhPc6sXvBeNMHSLdA+K/MaTTql66020u8cf1x0XYJYUNQfx1a2J3Dk90H3
+	 RkQk0+B3OK0J+StyyoEECsEA1VSoiGi5kfzPBBLrhz6hdtzClXHNpbFifWavV7t/wkv9F
+	 +n0AYheDNSZxELxRQ3E6jwxC7PPvTGinNBYN70Vg5d6waNwhTyd9aM9RGB9SHA1woXuiP
+	 6c2IAoD7FhyyS5B+Tnrhmas25ulJR6seDVseIqwScLxC2pbOza6Y9C11V77En23A8dxW9
+	 UVmYaFaFRLtkBe4IYijOGsyp/471uLoHx1rHftofVonaodObkM0yWIa+sE8HWDCteGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874078;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+mt/BS4nm0Ulv1opAWTdQBOiQoXkNxyh8mbvHQ5qy50=;
-	b=RbRAeqqbtf79m0Q6QvoYDVW9Oj7JKkDR0sJzutJQIGsRzKriapbiAUpaVFlJHCl/r955
-	 ZgrBRn4IQOOu3S5E6FT/v5g9Uf1UEYE2EKncSRpKZ0y2yJHvDHkuKhCiJpPF+YD1dun7q
-	 toWIU/TnJO1PYyZD/JD6XXhfOT74emu/utxGuZvhP0aQzpPTLQjE1NZnH3rnhBoviWs9X
-	 erpc/DYqTNfENttvZqrtnbh5ciVT7Xg+lkRJQnIrR3DL5BijzDrihjYSoS1p+oDWtJirJ
-	 vC3RfoUvCmt1PNC95z80Eo/yDcK0mM/PshczvRWAG6SZGTb7SdvLPD2TenbufWnwn9w==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=bYFJr3DHmxikxG5rnFZTez5zHMza5ln5QZ3EiMoUBoU=;
+	b=FHZCFtAbS3Ruvih2fJQHtLDzo5QvpOwmABsc0jt3+vmQn/DUJyO+KYWGQM03Cr+Jk35P
+	 EL+iulrdWW2lZQBRKGV7DyYIY6NyC+45mvSFUl6R4fKmvNMMIjkhw0R1cgNGUQSAUEt8V
+	 68PGnzFcwXLu3k7Hh96nPZVwxo0YzMEAQ4S1OFgiAN6x3uCp7Bq4ShcNECigCvbs+Ni9r
+	 w6W3CuV2J8TDfn2uBTdFNvhvsPfJuRJf/RpMUwruQEZEM8RO0uAL2pOsuP9cvf54s70V/
+	 fZKZDiPOMBUBZFg+TzkPi6RDak6PAgZ6KK6J0UFWuukUu+tdaMoMzpZN4y65LLNOVkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqdrsIlz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q6hYsMg/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41F060768B0;
-	Mon, 21 Dec 2026 17:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3A460E0E59;
+	Mon, 21 Dec 2026 17:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqdrsIlz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336CA1F008B5;
-	Mon, 21 Dec 2026 17:27:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6hYsMg/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1438A1F000D9;
+	Mon, 21 Dec 2026 17:27:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874070;
-	bh=+mt/BS4nm0Ulv1opAWTdQBOiQoXkNxyh8mbvHQ5qy50=;
+	s=k20260515; t=1797874078;
+	bh=bYFJr3DHmxikxG5rnFZTez5zHMza5ln5QZ3EiMoUBoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nqdrsIlzUZ0tYulLp2Owz/gqbd2WIUZLgNpdNg6qFcRHniIGKMb/ErSbfi+66IGMG
-	 ycltVjoXUhyCEJskSqIh6Pr9yQ3mtX/6HWXPZDhd9b4AqdunFvpB6qFflJ2qNNStxM
-	 HspdsMsBgi0dHP59xhFn3q/T9FmxosRoNMPpKIOq0/ykOrSsZT8Ce2rbkmY7s/VV0i
-	 wYpdgnh9kyBliOg1AXBWpq4HUEVHWBKtm31z7gdsv9epoiACdYilzSBhXGMVWFnl3p
-	 5WID3/TH3iFb48DhpPMn59rBEs/VTFDugdL+QmgPuY1DS2YG6IIp7hDPe+pZg3WROZ
-	 bst6IzX8ToxUA==
+	b=Q6hYsMg/gyTBVHlj4xKbCBB0TpECNBH35ZhtQH7BZ11BV2o16hN3BmYDTFW/2+yeM
+	 wmrqiHYLTHT2RPNqtjVMJNHleEG+uPazBdU1J9jMiQvUBL7/IlraSGv1ZbecCl1Ddt
+	 bgQICrrqwI9+dCrHXi/MSeKk/KktJf/4VrZu02oXU2Q1V66JgU+KgKvoZarTIRLg07
+	 pJKeYgLlXzYrJ7vc/yugG+ugRyrlg8IMc4UJ2V13d7PwVN8xPoFJF5ghv7eIEJ4lwM
+	 LK+HgHyCcb4p1LS4JaauFfeayy1qXz5MYSIRut+6+ygvNSUDnCp0IdeHOLgm9T31Hw
+	 SZw1E7VeLmFZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Abdifatah Suruur <suruurism@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Kim Wooseok <5mghybrid@khu.ac.kr>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	=?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	quic_subashab@quicinc.com,
-	quic_stranche@quicinc.com,
+	nicolas.ferre@microchip.com,
+	claudiu.beznea@microchip.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
+	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: qualcomm: rmnet: require CAP_NET_ADMIN in the real device netns for config ops
-Date: Mon, 21 Dec 2026 11:56:18 -0500
-Message-ID: <20261221171316.1184659-463-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: macb: Enable RX timestamping for specific PTPv1 filters
+Date: Mon, 21 Dec 2026 11:56:22 -0500
+Message-ID: <20261221171316.1184659-467-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,407 +70,352 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Abdifatah Suruur <suruurism@gmail.com>
+From: Kim Wooseok <5mghybrid@khu.ac.kr>
 
-[ Upstream commit 26ee8cd69d46a14b37ba5e512084fe80d730127a ]
+[ Upstream commit 059a5a238c22c11e29e55fe6908e4b73cb763ad5 ]
 
-An rmnet device may be created with its real device in a different
-netns than the rmnet device itself (rmnet_newlink() resolves it in
-link_net), and the config paths below only check CAP_NET_ADMIN against
-dev_net(dev), while mutating rmnet port state attached to the real
-device:
+Selecting a PTPv1 Sync or Delay_Req filter in gem_set_hwtst() returns
+success, but leaves rx_bd_control at its initial value of
+TSTAMP_DISABLED. The requested filter therefore appears to have been
+applied, even though received packets have no hardware timestamps.
 
-- rmnet_changelink() rewrites the endpoint mux table and
-  port->data_format and, via rmnet_vnd_update_dev_mtu(), can shrink the
-  MTU of the rmnet endpoint netdevs.
-- rmnet_add_bridge() and rmnet_del_bridge(), reachable via
-  ndo_add_slave/ndo_del_slave through RTM_SETLINK IFLA_MASTER, flip
-  port->rmnet_mode and port->bridge_ep on the real device's port; with
-  bridge_ep pointing at a caller-owned device, rmnet_rx_handler() then
-  forwards real-device ingress frames to it.
-- rmnet_set_coalesce() rewrites the port aggregation parameters via
-  ETHTOOL_SCOALESCE (ioctl) or ETHTOOL_MSG_COALESCE_SET (netlink),
-  whose capability checks likewise only cover dev's netns.
+The PTPv1 event case already enables timestamping for all frames, so
+use that path for Sync and Delay_Req as well. This enables timestamping
+for both requests and returns HWTSTAMP_FILTER_ALL to tell the caller
+which filter was actually applied.
 
-A caller privileged only in the rmnet device's netns can therefore
-rewrite the shared cellular data-path state owned by another netns, and
-steer its ingress traffic.
-
-Gate the rtnl paths with rtnl_dev_link_net_capable(), matching the
-"require CAP_NET_ADMIN in the device netns for changelink" series
-(vxlan/geneve, CVE-2026-68432), and gate the ethtool setter with
-ns_capable() in the real device netns, mirroring the check dev_ethtool()
-already applies to dev's netns.  Report the new rejections through
-extack where one is available.
-
-The gates cover the configuration paths only.  Teardown (RTM_DELLINK
-reaching rmnet_dellink(), and rmnet_config_notify_cb() unregistering
-the bridge when the slave device is deleted) is intentionally left
-ungated: link deletion is normal netdev lifecycle behaviour, and the
-changelink series this matches (vxlan/geneve, CVE-2026-68432) gated
-only the configuration paths.
-
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
-Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260915195642.1912-1-suruurism@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Tested-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Kim Wooseok <5mghybrid@khu.ac.kr>
+Link: https://patch.msgid.link/20260923-macb-hwtstamp-rework-v2-2-75c909b2676d@khu.ac.kr
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `26ee8cd69d46` to the checked-out v7.3.6 tree.** An
-administrator of an rmnet endpoint can change shared port state
-belonging to a backing device in another network namespace. The clearest
-consequence is that the port’s bridge configuration determines where
-real-device ingress traffic goes. The patch checks authority over the
-backing device before changing that state. It applies cleanly, the
-patched driver compiles, and all 34 isolated checks of the permission
-logic passed.
+Backport `059a5a238c22` to the checked-out **Linux v7.3.6** tree. The
+driver accepts two PTPv1 receive filters, reports success, and programs
+the hardware with RX timestamping disabled. The author reproduced that
+failure on a Raspberry Pi 5. I verified that the upstream change applies
+cleanly with a three-way merge and that the resulting driver object
+builds. Neither neighboring commit in the series is required.
 
-### Phase 1 — Commit message
+## Verification
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`net: qualcomm: rmnet` · `require`**. Require `CAP_NET_ADMIN`
-in the user namespace that owns the backing device’s network namespace
-for four configuration callbacks. |
-| 1.2 | `Reviewed-by: Simon Horman <horms@kernel.org>` · `Signed-off-by:
-Abdifatah Suruur <suruurism@gmail.com>` · `Reviewed-by: Subash Abhinov
-Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>` · `Link:
-https://patch.msgid.link/20260915195642.1912-1-suruurism@gmail.com` ·
-`Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. These are all the
-trailers. There is no `Tested-by`, independent `Reported-by`, `Fixes`,
-`Acked-by`, or stable Cc in the commit. |
-| 1.3 | The message identifies a mismatch between the device on which
-the caller is authorized and the device whose port is modified. It
-describes changes to mux routing, endpoint MTUs, bridge forwarding, and
-aggregation. It gives no affected release, crash trace, or runtime test
-result. Its CVE reference concerns the earlier VXLAN/Geneve work. |
-| 1.4 | This is an explicit authorization fix. The protected writes and
-their effects are visible in the local source. |
+### Phase 1 · Commit message
 
-### Phase 2 — Diff
+- **1.1 Record:** The subject prefix is `net: macb:` and the action verb
+  is `Enable`. The claimed intent is to supply hardware RX timestamps
+  for the existing PTPv1 Sync and Delay_Req filters.
+- **1.2 Record:** `git show` confirmed the following trailers. The
+  commit message has no `Fixes:`, `Reported-by:`, `Acked-by:`, or stable
+  `Cc:` trailer. The original submission’s `Fixes:` target is verified
+  in step 3.2. [Original
+  submission](https://patch.msgid.link/20260923-macb-hwtstamp-
+  rework-v2-2-75c909b2676d@khu.ac.kr)
 
-| Step | Record: |
-|---|---|
-| 2.1 | `rmnet_config.c` **+20/−1** and `rmnet_vnd.c` **+10/−1**. Five
-hunks touch four callbacks and one include block, all within rmnet. |
-| 2.2 | `rmnet_changelink()` now checks permission after validating the
-backing device and before accessing its port. `rmnet_add_bridge()`
-checks before registering or linking the slave. `rmnet_del_bridge()`
-checks before looking up the slave port and unregistering the bridge.
-`rmnet_set_coalesce()` checks before validating or writing aggregation
-settings. The remaining hunk includes the capability and netlink
-headers. |
-| 2.3 | This is a missing authorization check on normal configuration
-paths. All four callbacks return `-EPERM` on denial. The three with an
-extack argument can report the reason. |
-| 2.4 | Both bridge callbacks use `slave_dev` as the device the request
-was authorized against. That matters especially on removal, where
-rtnetlink obtains the existing master through the device relationship.
-The checks precede the protected mutations and add no locks,
-allocations, or per-packet work. |
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Nicolai Buchwitz `<nb@tipi-net.de>` |
+  | `Reviewed-by` | Théo Lebrun `<theo.lebrun@bootlin.com>` |
+  | `Tested-by` | Nicolai Buchwitz `<nb@tipi-net.de>` |
+  | `Signed-off-by` | Kim Wooseok `<5mghybrid@khu.ac.kr>` |
+  | `Link` | [September 23 netdev
+  submission](https://patch.msgid.link/20260923-macb-hwtstamp-
+  rework-v2-2-75c909b2676d@khu.ac.kr) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
 
-### Phase 3 — Git history
+- **1.3 Record:** The body describes a successful configuration request
+  followed by received packets with no hardware timestamps. It
+  identifies the cause as two `break` statements that leave
+  `rx_bd_control` at `TSTAMP_DISABLED`. The body specifies no affected
+  release. The packet test appears in the mailing-list discussion.
+- **1.4 Record:** The word *Enable* understates the defect. Both filter
+  values already exist in the UAPI, pass core validation, and have
+  explicit cases in the local driver. Applications can already request
+  them and receive a false confirmation. [UAPI filter
+  definitions](/home/sasha/linux-
+  cve/include/uapi/linux/net_tstamp.h:160) · [Core
+  validation](/home/sasha/linux-cve/net/core/dev_ioctl.c:214)
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and release-tag ancestry place bridge support at
-`60d58f971c10` in v4.15, the changelink callback at `23790ef12082` in
-v4.16, and the aggregation setter at `db8a563a9d90` in v6.3. The
-distinction for changelink matters: its original implementation looked
-up the lower device in the endpoint’s namespace. `1eb1f43a6e37` switched
-it to the stored `priv->real_dev` in v5.6. All are ancestors of this
-checkout. |
-| 3.2 | The final commit has no `Fixes` trailer. I also checked the
-three commits named in v7. The bridge and aggregation commits introduced
-those operations. `2abb5792387e` revised existing mux-update logic and
-is also present locally. |
-| 3.3 | Recent local file history includes `4fa0619d039f` for endpoint
-lookup under RTNL and `d00c953a8f69` for endpoint lifetime during
-deletion. Neither adds the missing permission check. |
-| 3.4 | The bounded Qualcomm Ethernet history search found no earlier
-commit by Abdifatah Suruur before this patch. Subash Abhinov
-Kasiviswanathan, who reviewed it, is a listed rmnet maintainer and
-authored the original bridge and changelink code.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22618) |
-| 3.5 | The required helper came from `8165f7ff57d9` and is declared,
-implemented, and exported in v7.3.6. Local Geneve and VXLAN already use
-it. The rmnet change stands alone. [Helper
-implementation](/home/sasha/linux-cve/net/core/rtnetlink.c:2501) |
+### Phase 2 · Diff
 
-### Phase 4 — Mailing-list evidence
+- **2.1 Record:** `git show --numstat` reports one file,
+  `drivers/net/ethernet/cadence/macb_ptp.c`, with **2 additions and 4
+  deletions**. Both hunks change `gem_set_hwtst()`.
+- **2.2 Record:** The first hunk removes the two cases that immediately
+  exit the RX switch. The second places their labels above
+  `HWTSTAMP_FILTER_PTP_V1_L4_EVENT` and `HWTSTAMP_FILTER_ALL`. On the
+  successful configuration path, both requests now select
+  `TSTAMP_ALL_FRAMES` and report `HWTSTAMP_FILTER_ALL`. [Local switch
+  and register-programming call](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:438)
+- **2.3 Record:** This is a configuration correctness bug. The local
+  setter caches the requested filter, writes the disabled RX mode
+  through `gem_ptp_set_ts_mode()`, and returns zero. The getter then
+  returns that cached configuration. This accounts for both the missing
+  timestamp and the misleading readback. [Register writer and
+  getter](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:377)
+- **2.4 Record:** The fix reuses the driver’s existing all-frame mode
+  and changes only which arm handles these two inputs. The broader
+  filter is intentional. The timestamping API permits a driver to
+  timestamp a superset of the requested packets and requires it to
+  report the effective filter. [Timestamping
+  contract](/home/sasha/linux-
+  cve/Documentation/networking/timestamping.rst:559)
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v8 by exact patch ID. `b4 dig -a` found v3–v8,
-and an author search recovered v1–v2 under the earlier `changelink`
-subject. Review expanded coverage to bridge operations and ethtool,
-corrected which device’s MTU changes, and corrected the bridge
-authorization target. V8 is the latest revision I found. [Final
-submission and revision notes](https://lore.kernel.org/netdev/2026091519
-5642.1912-1-suruurism@gmail.com/) |
-| 4.2 | `b4 dig -w` confirmed that both listed rmnet maintainers, Simon
-Horman, Jakub Kicinski, netdev, and LKML were included. Horman reviewed
-v7. Kasiviswanathan reviewed v8. [Horman’s review](https://lore.kernel.o
-rg/netdev/20260911104906.GC48209@horms.kernel.org/) |
-| 4.3 | V1 named the author as reporter. The linked thread is the patch
-discussion. I found no independent incident report, sanitizer report,
-affected-user count, or published runtime result. [Original submission](
-https://lore.kernel.org/netdev/20260813174727.14857-1-
-suruurism@gmail.com/) |
-| 4.4 | These were revisions of one patch. The prior tunnel-driver
-series supplied a helper already available locally. |
-| 4.5 | **There was an explicit objection to stable nomination.** The
-author Cc’d stable on v7. Kicinski requested removal of the stable and
-`Fixes` tags, saying “it’s not that deep.” V8 complied. His reply also
-requested shorter diagnostics and removal of comments. It identified no
-functional defect in the final checks. This weighs against backporting,
-but the local forwarding code establishes a concrete isolation impact.
-[Kicinski’s reply](https://lore.kernel.org/stable/20260914175550.4889da8
-7@kernel.org/) |
+### Phase 3 · Git history
 
-### Phase 5 — Code semantics
+- **3.1 Record:** `git blame -L 438,465` attributes both empty cases and
+  the working all-frame fallback to `ab91f0a9b5f4` (`net: macb: Add
+  hardware PTP support`). Ancestry checks found that commit in
+  `v4.13-rc1` and local `HEAD`, and outside `v4.12`. The defect dates to
+  the v4.13 development cycle.
+- **3.2 Record:** The posted v2 patch names `ab91f0a9b5f4` in `Fixes:`.
+  I inspected its diff and the subsequent path-limited history. The
+  introducing commit added the disabled initializer and both empty cases
+  together. Both cases survive in this checkout. [Posted
+  patch](https://patch.msgid.link/20260923-macb-hwtstamp-
+  rework-v2-2-75c909b2676d@khu.ac.kr)
+- **3.3 Record:** The last 20 local file commits include `202cb220026e`
+  converting the setter to `ndo_hwtstamp_set`, `e1406330d70e` changing
+  PTP initialization order, and `9ca4ba2425918` fixing timestamp read
+  ordering. Inspection of the current switch confirms those changes left
+  the two empty cases in place.
+- **3.4 Record:** The author-filtered Cadence history showed Kim
+  Wooseok’s three commits in this upstream series and no earlier commit
+  by that author in the local Cadence history searched. The local
+  `MAINTAINERS` file names reviewer Théo Lebrun as the MACB maintainer
+  and signatory Jakub Kicinski as a networking-driver maintainer. [MACB
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:4304) · [Networking
+  drivers](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 Record:** The upstream parent, `381cb968fa89`, reworks
+  validation, locking, and register writes. It is outside local `HEAD`.
+  The next commit, `7ca3702d40d9`, clears stale `SRTSM` state when
+  leaving PTPv2. Inspection of all three diffs and the standalone
+  application test in step 6.2 establish that neither is a prerequisite
+  for the two case-label moves.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are `rmnet_changelink`,
-`rmnet_add_bridge`, `rmnet_del_bridge`, and `rmnet_set_coalesce`. |
-| 5.2 | Rtnetlink dispatches an existing-link update through
-`.changelink`. Its master-management path invokes `.ndo_add_slave` and
-`.ndo_del_slave`. The ethtool ioctl and generic-netlink paths both
-dispatch to `.set_coalesce`. These are administrative configuration
-callbacks. [Rtnetlink master handling](/home/sasha/linux-
-cve/net/core/rtnetlink.c:3046) · [rmnet callback
-registration](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:165) |
-| 5.3 | Changelink updates the endpoint table and port format.
-`rmnet_vnd_update_dev_mtu()` can reduce **endpoint** MTUs. Bridge
-operations set or clear forwarding state that `rmnet_rx_handler()`
-consumes. `rmnet_map_update_ul_agg_config()` writes the real port’s
-aggregation parameters. [MTU update](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:389) · [Ingress
-forwarding](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:185) ·
-[Aggregation writes](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c:686) |
-| 5.4 | `rtnl_newlink_create()` creates the endpoint in the target
-namespace, while `rmnet_newlink()` resolves the backing device in the
-link namespace. Later configuration uses the saved backing-device
-pointer. One qualification to the commit message: ethtool **netlink**
-accepts new rmnet aggregation values. The legacy ioctl reaches the
-setter but passes back the kernel-only aggregation fields obtained from
-the getter. [Device lookup](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:120) · [Netlink
-setter](/home/sasha/linux-cve/net/ethtool/coalesce.c:582) · [Ioctl
-setter](/home/sasha/linux-cve/net/ethtool/ioctl.c:2184) |
-| 5.5 | Geneve and VXLAN use the same helper. It accepts an already-
-authorized same-network-namespace rtnetlink operation and otherwise
-checks `CAP_NET_ADMIN` against the link namespace’s owner.
-[Geneve](/home/sasha/linux-cve/drivers/net/geneve.c:2474) ·
-[VXLAN](/home/sasha/linux-cve/drivers/net/vxlan/vxlan_core.c:4445) |
+### Phase 4 · Mailing-list evidence
 
-### Phase 6 — Applicability to this checkout
+- **4.1 Record:** `b4 dig -c 059a5a238c22` matched the v2 submission by
+  exact patch ID. `b4 dig -a` identified net-next v1 on September 22 and
+  v2 on September 23. The archive also contains a September 11 `net`
+  resend. V2 was the latest matching revision found. Both reviewers
+  endorsed this patch. Lebrun’s objection concerned a separate TX-off
+  patch, which the author dropped in v2. [V1 review](https://lore.kernel
+  .org/netdev/DLM2T3FD87GC.2VFTTSYAIPXOR@bootlin.com/) · [V2 cover
+  letter and revision
+  notes](https://lore.kernel.org/netdev/20260923-macb-hwtstamp-
+  rework-v2-0-75c909b2676d@khu.ac.kr/)
+- **4.2 Record:** `b4 dig -w` and the original headers confirm that
+  netdev, linux-kernel, MACB maintainer Lebrun, MACB reviewer Conor
+  Dooley, original PTP author Rafal Ozieblo, Richard Cochran, Nicolai
+  Buchwitz, and the networking maintainers were included. Buchwitz also
+  identified his independent test platform as a Raspberry Pi CM5.
+  [Series test report](https://lore.kernel.org/netdev/1130cfbd992c343c4c
+  c32d08b9bad662@tipi-net.de/)
+- **4.3 Record:** The author reported that on a Raspberry Pi 5, **0 of
+  61** packets of the requested type had a hardware timestamp for each
+  affected filter before the fix. Afterward, the driver reported `ALL`,
+  and **60 of 60 Sync and 60 of 60 Delay_Req** test packets carried
+  timestamps. The tests measured raw hardware timestamp presence. The
+  report establishes a real hardware failure; the wider affected
+  population is unquantified. [Author’s hardware
+  results](https://lists.openwall.net/netdev/2026/09/11/136)
+- **4.4 Record:** I read the early submission and the v1 and v2 threads.
+  Earlier review raised surrounding issues involving NCR locking, PTPv2
+  reporting, and resume. The author separately explained why stale
+  `SRTSM` does not govern the descriptor timestamps used here. The v2
+  series kept rejected-request handling, PTPv1 filter selection, and
+  `SRTSM` handling in separate commits. [Author’s response](https://lore
+  .kernel.org/netdev/CAH1Bc_yQYJ6cWyYVvfWK0pAgrXW1TMkpzmNxZvAXAKZJdiOqWQ
+  @mail.gmail.com/) · [Series
+  layout](https://lore.kernel.org/netdev/20260923-macb-hwtstamp-
+  rework-v2-0-75c909b2676d@khu.ac.kr/)
+- **4.5 Record:** Stable-list searches with `lei` found no subject match
+  for MACB and PTPv1. A broader function-and-protocol search returned
+  older one-step-sync material. I found no stable-specific nomination or
+  objection for this RX fix. A netdev bot’s stable-tag comment concerned
+  the separate `SRTSM` patch. Direct web archive requests failed, as did
+  the first `b4` mbox fetch. A successful `b4` retry recovered the
+  discussion, and `lei` completed the archive searches. [SRTSM discussio
+  n](https://lore.kernel.org/netdev/179019787507.2160803.110616126490777
+  40296@kernel.org/)
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
-target files exactly match the candidate’s pre-patch blobs. All four
-affected callbacks are present. |
-| 6.2 | `git apply --check` passed without adjustment. I applied the
-patch to a temporary copy of the driver and built the combined x86-64
-`rmnet.o` against this checkout with `CONFIG_RMNET=m`. The checkout’s
-existing `.config` disables rmnet and user namespaces, so that
-configured image does not expose the issue. The source-tree decision
-covers supported builds that enable them. |
-| 6.3 | Inspection of the four callbacks, their core dispatch paths, and
-path-limited history found no equivalent real-device check. The
-previously added tunnel helper is available for use. |
+### Phase 5 · Code semantics and reachability
 
-### Phase 7 — Subsystem context
+- **5.1 Record:** The diff headers identify `gem_set_hwtst()` as the
+  sole modified function. Semcode was unavailable, so I traced
+  definitions, operation tables, and call sites with `git grep` and
+  `rg`.
+- **5.2 Record:** `gem_ptp_info.set_hwtst` points to `gem_set_hwtst()`.
+  The driver’s `ndo_hwtstamp_set` callback, `macb_hwtstamp_set()`,
+  dispatches through that pointer after checking that the interface is
+  running and PTP operations exist. The changed function runs during
+  device configuration. [Operation table](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:3810) · [Driver
+  callback](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:4228)
+- **5.3 Record:** In the local setter, `macb_dma_ptp()` checks
+  capability and `gem_ptp_set_ts_mode()` writes `RXBDCTRL.RXTSMODE`. On
+  receive, `gem_rx()` calls `gem_ptp_do_rxstamp()`. `gem_ptp_rxstamp()`
+  attaches a timestamp to the skb when the descriptor has `DMA_RXVALID`.
+  [RX register write](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:382) · [Receive
+  path](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:1657) · [Descriptor
+  check](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:285)
+- **5.4 Record:** Both `SIOCSHWTSTAMP` and ethtool `TSCONFIG_SET` reach
+  `dev_set_hwtstamp_phylib()`, which dispatches to the netdevice setter
+  for a MAC timestamp provider. The ioctl copies the driver-adjusted
+  configuration back to userspace. Both interfaces require
+  `CAP_NET_ADMIN` in the applicable namespace. [Ioctl dispatch and
+  copyback](/home/sasha/linux-cve/net/core/dev_ioctl.c:397) · [Ioctl
+  permission](/home/sasha/linux-cve/net/core/dev_ioctl.c:801) · [Ethtool
+  setter](/home/sasha/linux-cve/net/ethtool/tsconfig.c:426) · [Netlink
+  permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1539)
+- **5.5 Record:** The closest analogue is in the same switch. The
+  generic PTPv1 event request already selects all-frame RX timestamping,
+  and the PTPv2 cases likewise normalize narrower requests to a
+  supported broader filter. `gem_get_ts_info()` advertises `NONE` and
+  `ALL` as RX modes. [Local fallback](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:459) · [Advertised
+  modes](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_main.c:3781)
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT, driver-specific.** Qualcomm rmnet carries
-multiplexed cellular data. A single physical link can serve multiple
-logical data networks, so port-wide changes can affect traffic beyond
-one endpoint. [Driver documentation](/home/sasha/linux-cve/Documentation
-/networking/device_drivers/cellular/qualcomm/rmnet.rst:10) |
-| 7.2 | The driver is maintained and continues to receive fixes. Its
-last 20 local subsystem commits include endpoint lifetime, MAP frame
-validation, and receive-device fixes. The affected configuration
-operations are longstanding. |
+### Phase 6 · Checked-out tree and applicability
 
-### Phase 8 — Impact and risk
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The Makefile independently reports `7.3.6`. The
+  checked-out file matches `HEAD`, with the two empty cases at lines
+  441–444. [Local Makefile](/home/sasha/linux-cve/Makefile:2) ·
+  [Affected lines](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb_ptp.c:441)
+- **6.2 Record:** Plain `git apply --check` on the upstream diff failed
+  because the local switch uses `tstamp_config->rx_filter` and has
+  different surrounding register code. **`git apply --cached --3way`
+  succeeded** against the exact `HEAD` file in an isolated index. Its
+  output was byte-identical to applying the author’s September 11 diff,
+  which also passed plain `git apply --check`. All six added or removed
+  lines match upstream. I compiled that result as `macb_ptp.o` with
+  `W=1` against the local x86-64 build tree, explicitly enabling the
+  hardware-timestamp code for the object. The build passed, and `nm`
+  confirmed it contains `gem_set_hwtst`. [Earlier source
+  patch](https://lists.openwall.net/netdev/2026/09/11/137)
+- **6.3 Record:** Local file history and path-limited searches for PTPv1
+  and receive-filter fixes found no equivalent correction. The unchanged
+  `HEAD` source independently confirms the defect. All application and
+  compilation checks used temporary files.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected deployments have rmnet enabled and an endpoint whose
-backing device is in a namespace under different administrative control.
-|
-| 8.2 | The caller needs endpoint-side network administration rights and
-an existing cross-namespace relationship. A caller without those
-endpoint-side rights is blocked by the core checks. The issue needs no
-timing race. Deployment frequency is unverified. |
-| 8.3 | **High security impact in an affected deployment.** The caller
-can change shared configuration, and bridge state controls where
-backing-device ingress is transmitted. The source establishes a loss of
-network isolation. No field incident or traffic capture was verified. |
-| 8.4 | **High benefit for exposed deployments, low backport risk.** The
-intended compatibility change is that administrators with endpoint-only
-authority receive `-EPERM` for operations affecting the backing port.
-The patch is confined to configuration callbacks. Device deletion and
-notifier-driven cleanup keep their existing lifecycle behavior. |
+### Phase 7 · Subsystem
 
-### Phase 9 — Stable decision
+- **7.1 Record:** **IMPORTANT, hardware-specific.** The affected
+  component is the Cadence MACB/GEM Ethernet driver’s PTP support. Its
+  Kconfig ties hardware timestamp support to MACB and the PTP clock
+  subsystem. [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/Kconfig:37)
+- **7.2 Record:** The latest 20 Cadence commits in the checkout show
+  active maintenance, including TX-ring handling, DMA allocation
+  cleanup, and PTP read ordering. Blame independently establishes the
+  age of this particular defect.
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** concrete cross-namespace writes and forwarding
-consequences, exact source match, existing helper, two reviews,
-successful build, and isolated permission tests. **Against:** Kicinski
-explicitly discouraged stable nomination, and exposure requires a
-particular deployment topology. **Unverified:** deployment prevalence,
-field incidents, and end-to-end behavior on a running v7.3.6 kernel. |
-| 9.2 | **1. Correct and tested — PASS** at source, build, and isolated
-permission-test level. **2. Real bug — PASS** because endpoint authority
-reaches backing-port mutations. **3. Important — PASS** because ingress
-routing crosses an administrative boundary. **4. Small and contained —
-PASS**, 30 additions and two removals in one driver. **5. No new feature
-or API — PASS. 6. Applies locally — PASS**, clean application and
-successful object build. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 | No exception category is needed. This qualifies under the
-ordinary security-fix criterion. |
-| 9.4 | The demonstrated isolation failure and low integration risk
-outweigh the objection to stable nomination for this checkout. |
+### Phase 8 · Impact and risk
 
-### Verification
+- **8.1 Record:** Affected users run a PTP-capable Cadence GEM with
+  `CONFIG_MACB_USE_HWSTAMP`, use the MAC as timestamp provider, and
+  request either specific PTPv1 UDP filter. The capability check
+  requires `MACB_CAPS_DMA_PTP`. [Capability check](/home/sasha/linux-
+  cve/drivers/net/ethernet/cadence/macb.h:1468)
+- **8.2 Record:** The trigger is an accepted configuration request on a
+  running interface with a supported TX setting. Each affected RX value
+  unconditionally takes its empty case. Timing is immaterial. An
+  administrator can trigger it; deployment frequency is unverified.
+- **8.3 Record:** **MEDIUM severity.** The application loses every
+  requested hardware RX timestamp in the reported test while receiving a
+  successful configuration result. That is a complete failure of the
+  requested operation. The verified impact is timestamp availability.
+  [Packet counts and test
+  scope](https://lists.openwall.net/netdev/2026/09/11/136)
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The change restores a hardware-tested operation through a mode
+  the driver already supports. Its observable trade-off is that other
+  frames can also receive timestamps. The caller learns this from the
+  returned `HWTSTAMP_FILTER_ALL`.
 
-- **Phases 1–2:** Matched the supplied subject and trailers to the git
-  commit. Compared both pre- and post-patch blobs, inspected every hunk,
-  checked the per-file counts, and ran `git diff --check`.
-- **Phase 3:** Ran line-limited blame on both files, inspected
-  introducing commits, checked ancestry against `HEAD` and adjacent
-  release tags, and searched path-limited file, author, and helper
-  history. Checked reviewer roles in `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the revision
-  threads, and searched lore with `lei`. Direct web fetches failed. An
-  initial stable query timed out and a temporary inode shortage
-  interrupted some reads. The successful bounded stable-list query
-  returned ten messages, including Kicinski’s reply. The v7 mailbox was
-  read by streaming it. A later-author search found no newer revision
-  through November 27.
-- **Phase 5:** Semcode was unavailable. I traced registrations, callers,
-  capability checks, state writes, teardown, and the receive handler in
-  local source. I checked the ioctl and netlink aggregation arguments
-  separately.
-- **Phase 6:** Verified the tag, Makefile version, file blobs, helper
-  export, clean patch application, and compiled driver object. A
-  separate harness exercised the four patched callback prefixes with
-  mock namespace credentials and a sentinel before port access. All **34
-  cases passed**, including denial, authorized continuation, null extack
-  handling, and bridge removal with the master and slave in different
-  namespaces. The rmnet working files remained clean.
-- **Phases 7–9:** Checked Kconfig, `.config`, driver documentation,
-  recent subsystem history, and the local stable rules. The severity and
-  risk ratings are judgments based on those findings. The tests did not
-  exercise live hardware or a running kernel.
+### Phase 9 · Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the defect in
+  `HEAD`, a before-and-after packet test, independent hardware testing,
+  driver-maintainer review, a clean three-way application, and a
+  successful object build. The limitations are the broader effective
+  filter and the context mismatch for plain patch application.
+  **Unverified locally:** runtime behavior on physical v7.3.6 hardware
+  and deployment prevalence. The hardware results above are the
+  submitter’s and tester’s reports.
+- **9.2 Record:** I checked the requested criteria against the local
+  stable rules, which allow an equivalent upstream fix for a real user-
+  visible problem. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing fallback, before-and-
+  after hardware results, independent test, local object build |
+  | Fixes a real user bug | PASS | A successful request yielded zero
+  hardware timestamps |
+  | Important issue | PASS | Both accepted filter requests completely
+  fail their requested function |
+  | Small and contained | PASS | One function, one file, +2/−4 |
+  | No new feature or API | PASS | Existing filter values, register
+  mode, and reporting contract |
+  | Applies to this tree | PASS | Clean three-way application,
+  independently verified against the earlier diff |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver correctness fix.
+- **9.4 Record:** Backport the two case-label moves to v7.3.6. The
+  verified three-way result supplies the complete fix for this tree.
 
 **YES**
 
- .../ethernet/qualcomm/rmnet/rmnet_config.c    | 21 ++++++++++++++++++-
- .../net/ethernet/qualcomm/rmnet/rmnet_vnd.c   | 11 +++++++++-
- 2 files changed, 30 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/cadence/macb_ptp.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-index bed6f63facf25..8bf385ab44a90 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-@@ -312,6 +312,12 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
- 	if (!rmnet_is_real_dev_registered(real_dev))
- 		return -ENODEV;
- 
-+	if (!rtnl_dev_link_net_capable(dev, dev_net(real_dev))) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "request modifies device in another netns");
-+		return -EPERM;
-+	}
-+
- 	port = rmnet_get_port_rtnl(real_dev);
- 
- 	if (data[IFLA_RMNET_MUX_ID]) {
-@@ -441,6 +447,12 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
- 	struct rmnet_port *port, *slave_port;
- 	int err;
- 
-+	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev))) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "request modifies device in another netns");
-+		return -EPERM;
-+	}
-+
- 	port = rmnet_get_port_rtnl(real_dev);
- 
- 	/* If there is more than one rmnet dev attached, its probably being
-@@ -489,7 +501,14 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
- int rmnet_del_bridge(struct net_device *rmnet_dev,
- 		     struct net_device *slave_dev)
- {
--	struct rmnet_port *port = rmnet_get_port_rtnl(slave_dev);
-+	struct rmnet_priv *priv = netdev_priv(rmnet_dev);
-+	struct net_device *real_dev = priv->real_dev;
-+	struct rmnet_port *port;
-+
-+	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev)))
-+		return -EPERM;
-+
-+	port = rmnet_get_port_rtnl(slave_dev);
- 
- 	rmnet_unregister_bridge(port);
- 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-index 4f0ddcedfa979..53802b485a813 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-@@ -4,9 +4,11 @@
-  * RMNET Data virtual network driver
-  */
- 
-+#include <linux/capability.h>
- #include <linux/etherdevice.h>
- #include <linux/ethtool.h>
- #include <linux/if_arp.h>
-+#include <linux/netlink.h>
- #include <net/pkt_sched.h>
- #include "rmnet_config.h"
- #include "rmnet_handlers.h"
-@@ -240,9 +242,16 @@ static int rmnet_set_coalesce(struct net_device *dev,
- 			      struct netlink_ext_ack *extack)
- {
- 	struct rmnet_priv *priv = netdev_priv(dev);
-+	struct net_device *real_dev = priv->real_dev;
- 	struct rmnet_port *port;
- 
--	port = rmnet_get_port_rtnl(priv->real_dev);
-+	if (!ns_capable(dev_net(real_dev)->user_ns, CAP_NET_ADMIN)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "request modifies device in another netns");
-+		return -EPERM;
-+	}
-+
-+	port = rmnet_get_port_rtnl(real_dev);
- 
- 	if (kernel_coal->tx_aggr_max_frames < 1 || kernel_coal->tx_aggr_max_frames > 64)
- 		return -EINVAL;
+diff --git a/drivers/net/ethernet/cadence/macb_ptp.c b/drivers/net/ethernet/cadence/macb_ptp.c
+index 14ae57fa00cba..9565c5eee7ca9 100644
+--- a/drivers/net/ethernet/cadence/macb_ptp.c
++++ b/drivers/net/ethernet/cadence/macb_ptp.c
+@@ -438,10 +438,6 @@ int gem_set_hwtst(struct net_device *netdev,
+ 	switch (tstamp_config->rx_filter) {
+ 	case HWTSTAMP_FILTER_NONE:
+ 		break;
+-	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
+-		break;
+-	case HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ:
+-		break;
+ 	case HWTSTAMP_FILTER_PTP_V2_EVENT:
+ 	case HWTSTAMP_FILTER_PTP_V2_L2_EVENT:
+ 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
+@@ -456,6 +452,8 @@ int gem_set_hwtst(struct net_device *netdev,
+ 		regval = macb_readl(bp, NCR);
+ 		macb_writel(bp, NCR, (regval | MACB_BIT(SRTSM)));
+ 		break;
++	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
++	case HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ:
+ 	case HWTSTAMP_FILTER_PTP_V1_L4_EVENT:
+ 	case HWTSTAMP_FILTER_ALL:
+ 		rx_bd_control = TSTAMP_ALL_FRAMES;
 -- 
 2.53.0
 
