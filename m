@@ -1,64 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845990;
-	b=FDj1ff2OQjgzT/96StJIAB7qBu3b7se0b84h8sQc1IpzFhkQtHaUITyVAbbXKJ84zhaW
-	 z0dNlZwi9VV/+5eh6Ha5T01MSO7kTYg8DFFa/iOwHAkmVaMqyp5Q8ajwrFeosa3i8jBFr
-	 beh2r/2v4cYbZfNDfHu5Dy4OQ2tazTTk9Km09NwNS59men1IMVuycJsMRzqbt9wTRUtkE
-	 LiYzIE3nIKqQ1vZUfKs15xfUCK/KqHwW0Qq1LRTMJDiW0E8Y8A1/WsFsgSNVcTREg94Vw
-	 uhJfptO472DroOix9xjG1D3t0scF/jTFE3dO8MfT1+bqxWITJoyOWc7g1G8qzVZfcKQ==
+	t=1797846047;
+	b=5cRH0CGDlQEy+xvl/Ko6eDk/5djyDLZWqPvukbnNQzSTiLdmrz+97l6Pl2EXw/Sq2Khq
+	 mxd3LsOgzAo/kI7VsBN0m9iHBy37iVOzyCsdSsQwuLwx4l1/ABUuoPDd39vUpT0HPheNh
+	 gkggfV/p35Ziu7A4Ho38LeVTpElJJQ0S9LcGxJoJNdTyGPuybvyhTIBq4qCPRgno36AjS
+	 euXOltOHm+yM+p6M3gpdMBiUdznXZRKxWgK2b8dcPca7k9jSF2AbjwmunmMcOfEc8AQe9
+	 s2H+w9VSIHWafY5jO93IgxpAhbTCd8/54Jg4rtAYaCd61ZWjYxFV1F0LjpP/MuYywvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845990;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=XOOX6QDamx/KWlZF51eMtJ3hdUJKXIFZ360oyzwIn+5OBedKRm0YBmWobwmJavHaVx+1
-	 8iHzr1ZBFKxPZmt2qFVbdlWj+ZbknVSRMXREOhtGWvUR64GsqenE/6XTGJiNEM2IS53pW
-	 kOGEqnLGJ1mYwU9JBhjYkcc9Q7s+O6eH9stCdEnusV471EHgO3dtAu9Z1HxvuhBc0Qhy2
-	 EtA5LPCdgSw2QpzrPP0Ob5OhXLk7y6KSxPuyDmbNb9Anh9FbJksP/i08zOwSklSgt4acs
-	 5wI+0fGPHXAAm1bb9A1Dlj9LF9ZZ5stP451zcTtFpTj8UF29YntTwo4rcfbDdKuAs9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846047;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=zZAO161+oh5R7PpkzUjLZjyEc1hSduqGR6B9I8Ru1HE=;
+	b=0Gc87Bu6bosBjBJHzKte6yfCn4d1WI2UkQwSQbIbyqqb3mOn5pKYA4YJl/nACNP8oT8x
+	 1af4ncdHGBHJ+W92ISzBO6BPKlspUW3nJZ0NLCl1LuOZ8xbdiHgBDQ37uIoF1J2wyF2h1
+	 17yRU9c40VHeqy9MC99HuEUJ/dL8oCRja5jmQJ9RbTYBkoaltL4M0agDCy8w+9ParFDhV
+	 XwrDuuXnE5e9/gc0gQVpwimQ7cv4CjhsDDvLZ1ST/JQJk/SWsP4oGdGJ28ugPXYmg1TP8
+	 /9IUH9mpCVHwfxsFXEG2KxaWiWAD4r/DOyZR5zlN5ZPZp7b967Jcv/MichFxR+OQY2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgOPltKF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTS3ADRd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0424C606A31A;
-	Mon, 21 Dec 2026 09:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1122606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:40:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgOPltKF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D93D1F000D9;
-	Mon, 21 Dec 2026 09:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTS3ADRd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55C491F000D9;
+	Mon, 21 Dec 2026 09:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845989;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	s=k20260515; t=1797846047;
+	bh=zZAO161+oh5R7PpkzUjLZjyEc1hSduqGR6B9I8Ru1HE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GgOPltKFXr9loSLsvvn4ufmp8uLfN5c8XloQ90DC8E2QQqXs2zlJp5oko/gi4fWA7
-	 Ho9IONaKIIVTzswhZNKTT3/b5mXrS+7XSd7SEVONHnHXDV3tLLwfITC+6UtGeNxSo/
-	 j1sb0D5SklOpv+O4c4VM6DFnK0cm/iTMdpDEyA7MCVmj8M2QDAj5Qb57XT25JdbDWi
-	 Dfp6xR6S4UBqwLUULAvpkzDI8WKGocJeCXtvwIojiB2kJz47GLsE0jmT3zX7+lUUlb
-	 rJzCZ67qLbcpba8FzBQmb4EAHLpuXZdLRmY+evTM+I1SEdXWyt7CXhlYCk/Er61Myj
-	 cmQq5EKqdG3PA==
-From: netdev-bot+sinfo@kernel.org
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Alex Lazar <alazar@nvidia.com>, Elliot Edmunds <eedmunds@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- linux-rdma@vger.kernel.org, Maher Sanalla <msanalla@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>,
- Saeed Mahameed <saeedm@nvidia.com>
-Subject: Re: [PATCH net V2] net/mlx5e: Fix shared buffer size underflow
-Date: Mon, 21 Dec 2026 09:39:48 +0000
-Message-ID: <179784598818.382735.15058505984835658026@kernel.org>
-In-Reply-To: <20261221093646.3176788-1-tariqt@nvidia.com>
-References: <20261221093646.3176788-1-tariqt@nvidia.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	b=PTS3ADRdGrlQO1TO1v5sUC71usRCneRsn+WyiEOGjEwbv76afaRyDYus6tBQISbBI
+	 viBopsWlGDqw7N8u4S03HyW7MLVXkP+7h4i0rFdNpbdoFBLWPhZBT+NUSicY1lohg9
+	 noXyhoLG5sdi43Xz6z3LUdN4z5SEbFgzvEA+gX8ifn3LnyMJ++1/j1oV+vNUyTGNpM
+	 2Y8fIp1QO4PTKuOfC/J/7cS54Fiph83X1ZXY9jLd02npgssnBLvU9yr8U4zFGPIy5n
+	 Krnoz9WS1mn3ZdypMlLUxqIRROcC9CDyzvR/OuCJh+/hp780Fj5/Y/zj7VZxrp7eAL
+	 pMxzms+2ejbuQ==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: julius@bairaktaris.de
+Cc: airlied@gmail.com,
+	aravind.iddamsetty@linux.intel.com,
+	daniel.zahka@gmail.com,
+	davem@davemloft.net,
+	donald.hunter@gmail.com,
+	dri-devel@lists.freedesktop.org,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	jiri@resnulli.us,
+	kuba@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	raag.jadav@intel.com,
+	riana.tauro@intel.com,
+	rodrigo.vivi@intel.com,
+	simona@ffwll.ch,
+	tzimmermann@suse.de,
+	willemb@google.com
+Subject: Re: [PATCH net-next] tools: ynl-gen: share the policy of ops that take the same attributes
+Date: Mon, 21 Dec 2026 10:40:41 +0100
+Message-ID: <20261221094041.3166484-1-geert@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261206230505.628389-1-julius@bairaktaris.de>
+References: <20261206230505.628389-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,26 +76,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+	Hi Julius,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Mon, 7 Dec 2026, Julius Bairaktaris wrote:
+> With split policies every op gets a policy array of its own, sized up to
+> the highest attribute the op takes. Every devlink op accepts
+> DEVLINK_ATTR_INDEX, the third to last attribute of the set, so each of
+> the 71 devlink op policies is an array of at least 185 entries, and
+> net/devlink/netlink_gen.o carries 220 kB of read-only data, most of it
+> zeros.
+> 
+> Ops that take the same attributes of the same set, under the same config
+> condition, have byte-identical policies. Emit the policy once, for the
+> first such op, and point the other ops at it. Validation is unchanged:
+> each op still has its own maxattr and only the attributes it takes.
+> 
+> .rodata, x86_64:
+>   net/devlink/netlink_gen.o    220128 -> 123872
+>   net/psp/psp-nl-gen.o           1536 ->   1312
+>   net/shaper/shaper_nl_gen.o     1792 ->   1600
+>   net/core/netdev-genl-gen.o     2720 ->   2656
+>   drivers/gpu/drm/drm_ras_nl.o    832 ->    640
+> 
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+It was a very pleasant surprise to notice this size reduction in v7.4!
+Thanks a lot!
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Gr{oetje,eeting}s,
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+						Geert
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+							    -- Linus Torvalds
