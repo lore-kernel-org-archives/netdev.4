@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873605;
-	b=32Mk2i1oPYIJ1zwejiiHXO2SJL9UjZ2ET4H1CX4ewIaGFhxXHbuPxv0dH24Ym8cd4l9O
-	 OJQJb8tQG2phnxg0nGsfWIT+UDKHki8WQcELqy48AkMIt77HEnzgNOyBCDzz/vFIyDnZn
-	 5UUHwrW6PqlOCROzH7nSjU02Hs/64kHu17ZbXGf8C3Yag76jQKGr8tvFjVgzlwYXQFlfD
-	 7qs56po9odaIRr2PB+8PFuShzOPJ6Gfn52weSsGCGvrk1oWE0u00vI9D7x+bFqji/eotJ
-	 7Brakg0PIJMfjOlATItqhca6FQzgY09ezDKF9fqhif+3Xg6KEvBQleqn1uau+kMA5tQ==
+	t=1797873637;
+	b=1ZFF7+p3dIPBYusaabeWT8osbPahZn9W3H7CiOMXB40AHge26sNCAChG4kkbO68IBvY2
+	 ETVxjGpV1v07KwvDqRc9kxWlG786MiUfKzq0YzbdranVgTRiZ0H8EVAXrYnX7omNthbXh
+	 DE5rsrTvp9uIw9netXYDVKj+fOwHUa52tqqOcF1XLqTYwF3b9kfB9a1/MQAZnlPK85Gqb
+	 O5XFTtZ/V8VZpM65hFkQkAfbfMGpemxjdZHEvS5NRVq3DV2zQxMo6Wmlf8/vxLhTslEbv
+	 HXjrJHd41ExFMrA2wopSKRP9jn/dBvplpN5KOcFIDk8OJp5MLG+afB7IqB6vhskPTfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873637;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
-	b=OreYN/Fr0ff9tDeefJ+PTcyEXHnzSKLJMm7qNeRitL3sPqPKGv2zO65NkTpK+opa1hDV
-	 ydkME0oF1f3ZM+XViLkG1lVJQLbnoZQxu9AQag77MGHOggTt3rIuX0HUfzS5x6C9cEKgb
-	 vmCJW3tEyfK5rbUpO8kn10Yzp7l8f4rtpzvemKxq8qYFvZPRxamjny9Q2JfZiZ4ehmetN
-	 bJGL/t18CSAlzp4U+dsgLCHpX2d3Dkne+0uWw18vAhpk4zSnIedvjslwZvLwVPOLtmCMX
-	 xdTP/feU++luLRuQ0CZcHoFbYOj55ckMK+PJulG0KH9zmSrvjqN5HwwQeA1E8VK1fag==
+	bh=bo4iq1M8FPDeJX6aFQ+4vuYY72fwOdhNNs9ERrpeB2k=;
+	b=ibyvOtjSjvTdAwbskmTi7i443/OD0Vrt087TfzZuUgIL4kDQsnoQiQkAIjeyvQyO5SyC
+	 HWZpCdeggSHM7IScjhwmVrgYX9/Rv6o0LwrfC2CI5TT/bRUBvoyzgnlblxRjJrR+H5SOy
+	 tfu/d3SW1Wo/NMeGNtzjWdyYmDedzQvBXkAv8mi26P6vnZXLj1DnV0qE++8HBSguOkMtd
+	 e76bQTfyHqeAqICCMVef3tV6uZvtqcAVhMLfBjz9GMK2eAGN00Hr1JsfelzlWCG6UxF2c
+	 G2NIMnoCDFI8ARkirfwJBXuEVehYk5VXPJfSjBpdR2LnZIaauY2UAvDoQaImP9vU8FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHrzjal8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E449606A33D;
-	Mon, 21 Dec 2026 17:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880F3606A679;
+	Mon, 21 Dec 2026 17:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EA51F000DE;
-	Mon, 21 Dec 2026 17:20:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHrzjal8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACE31F000DE;
+	Mon, 21 Dec 2026 17:20:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873604;
-	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
+	s=k20260515; t=1797873637;
+	bh=bo4iq1M8FPDeJX6aFQ+4vuYY72fwOdhNNs9ERrpeB2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N03wdi6J14i0FWMcUQ22APzgsB/qScPyF6ECIOYRR1RWwEYteaD1uPsHT7LrLsNbS
-	 wh+b+DRf6NTIo/iwCH3VVIwpax8EOod63+rDLFW0GJUhDLZUPgaLka1CY9eWxf4dus
-	 nX550rKpucM0HcjhTmEZg88Ricc7IJzyB4gDzVUPoCS3j4j2GCh4FD0FtBCcjc54mm
-	 pCgha9V4McyO0mjenUqJWjnKPweoqk3l2Gksy1P1PYxQn4YEF4HMu7YbzGPHXKTx0r
-	 eQr9BJVpXrAMgViqVVj7biY1vwP7vGrlem2Yy8gDOMPAlDeP32LU1M/WWuyuscUVHL
-	 ZxQ6NDN0Vustg==
+	b=CHrzjal86mAMDPOXv78esExgG4Eoq8lqVgG/z0+V7dMBwC2oi902WWuYPrVsHeyZH
+	 DG+y0Vi8UH7ehF8sLhQs+skZqmSRKM2ZPGvIUUYsxmNZshlUJFO1O0BzuTDp+wKogk
+	 66FZb6AWIVDV19GUgJrtKlcnclOepPTLHo8PK8VZvmc4WOxFITOht8rh8hw9dxSgFN
+	 uqWkHfTYelvAOBZ+YDklGd+ng9kni8v9Vza2KtUXRsY7rLNSVF7rnpkohVXOp2Z+5D
+	 kvPodJVtwCdTn9M8Tb11DyIgy3wIb81iGKX9A7tKsi23P/tYo6g2GqY9Aabj70UxsF
+	 tabX8jI1W3Lbg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: do not clear MASTER_EN after a failed page select
-Date: Mon, 21 Dec 2026 11:52:15 -0500
-Message-ID: <20261221171316.1184659-220-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on leftover length in skb_copy_and_csum_bits()
+Date: Mon, 21 Dec 2026 11:52:34 -0500
+Message-ID: <20261221171316.1184659-239-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,369 +72,238 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 2fc23f832e30a7918ca3e97e03845ea2f863af45 ]
+[ Upstream commit 417261779eab5e2be1cfe60e1018ba9612a410e0 ]
 
-qca8k_mdio_write() and qca8k_mdio_read() take the common exit path when
-selecting the page of QCA8K_MDIO_MASTER_CTRL fails. That path clears
-MASTER_CTRL[31:16] with a raw write to phy 0x10, reg 0x1f, which only
-addresses MASTER_CTRL while page 0 is selected. After a failed page
-select that did not reach the switch, the previous page remains selected.
-The write can then clear the upper half of an unrelated register at
-page * 0x200 + 0x3c.
+skb_copy_and_csum_bits() has the same check as skb_checksum(): it BUG()s
+if it runs out of skb before it runs out of @len.  This one gets hit:
+commit 7d63b6712538 ("icmp: guard against too small mtu") and commit
+f99cd56230f5 ("net: Remove acked SYN flag from packet in the transmit
+queue correctly") each fixed a crash here from icmp_glue_bits().
 
-No MDIO master transaction has been started at that point, so there is
-nothing to clean up. Unlock and return the error directly.
+It can't just return, though.  Its callers copy into a buffer that is
+about to go out on the wire, an ICMP error quoting the offending packet
+for example, so bailing out early would send whatever was left in the
+rest of that buffer.
 
-qca8k_set_page() also keeps the old cached page when the page write
-fails. If the write did reach the switch, a later access to the cached
-page skips the page select and reaches the wrong register. Invalidate
-the cache on failure so that the next access selects the page again.
+Zero the part of the buffer we didn't fill and return 0, with a
+DEBUG_NET_WARN_ON_ONCE() for debug kernels.  As with skb_checksum(), the
+checksum usually won't match the data, so the receiver will usually drop
+the packet, but either way it carries nothing it shouldn't.  @len is an
+int, so only zero when it is positive; a negative @len from a broken
+caller must not turn into a huge memset().
 
-The Sashiko review of v1 identified the stray cleanup write. A userspace
-model of the driver's functions reproduces both problems by injecting
-page-select failures with and without a hardware page change; these cases
-pass after this change.
-
-The cleanup write comes from commit 759bafb8a322 ("net: dsa: qca8k: add
-support for internal phy and internal mdio"), and the stale page cache
-from commit ba5707ec58cf ("net: dsa: qca8k: handle qca8k_set_page
-errors").
-
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-6-b9a5f732895b@toxicpanda.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2fc23f832e30` to the checked-out **Linux v7.3.6** tree. Both
-defects are present. A failed MDIO page selection can direct a cleanup
-write to an unrelated switch register, and the cached page can misdirect
-a later access. The upstream diff needs a small adjustment for this
-tree. I verified that the adjusted patch applies, builds for arm64 with
-`W=1`, and passes six local mock-bus checks. [Verified v7.3.6
-backport](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch)
+I recommend YES for the local v7.3.6 tree. The patch is a 7-line
+hardening change: a BUG() that crashed the machine becomes a safe
+fallback. Patch 5 of the same series, the one it depends on, is already
+in this tree.
+
+## Phase 1: Commit message
+- **1.1 Record:** net: skbuff. Action: "don't BUG()". It replaces
+  `BUG_ON(len)` at the end of `skb_copy_and_csum_bits()` with a zero-
+  fill and `return 0`.
+- **1.2 Record:** Tags: SoB Josef Bacik, Link to `20261007-b4-skbuff-
+  bug-on-v2-6-...` (net-next v2 6/8), SoB Jakub Kicinski. There is no
+  Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Record:** The BUG() fires when the skb ends before `@len` does.
+  The message cites two earlier real crashes here from
+  `icmp_glue_bits()`: 7d63b6712538 (v6.3) and f99cd56230f5 (v6.7).
+  Returning early would leave stale bytes in a buffer headed for the
+  wire, so the patch zeroes the rest first. It zeroes only when `len >
+  0`, so a negative length can't turn into a huge memset.
+- **1.4 Record:** This is hardening against a crash with a history of
+  being hit. It does not fix a newly reported bug.
+
+## Phase 2: Diff
+- **2.1 Record:** One file, `net/core/skbuff.c`, +7/-1, all inside
+  `skb_copy_and_csum_bits()`. A surgical change.
+- **2.2 Record:** Before: leftover `len` causes BUG(). After:
+  `DEBUG_NET_WARN_ON_ONCE()`, the unfilled tail is zeroed and the
+  function returns 0. The normal path is unchanged.
+- **2.3 Record:** Category: BUG_ON turned into graceful degradation.
+  With the checksum forced to 0, the receiver normally drops the packet,
+  and no stale memory goes out.
+- **2.4 Record:** The fix is obviously correct, and the new path only
+  runs where the kernel used to crash. It copies the exact pattern of
+  ab9414ed70bd7, which is already in this tree. In a recursive frag_list
+  call, each level zeroes its own part of the buffer. Regression risk is
+  minimal.
+
+## Phase 3: Git history
+- **3.1 Record:** `BUG_ON(len)` comes from 09a626600b437d (2006) and the
+  function from the initial git import, so the code is present here.
+- **3.2 Record:** There is no Fixes: tag. The cited crash fixes
+  7d63b6712538 and f99cd56230f5 are both in this tree.
+- **3.3 Record:** This is patch 6 of 8 in "net: skbuff: replace most
+  BUG_ON()s with error returns". All eight patches landed in v7.4-rc1.
+  Two related patches are already in this tree: ab9414ed70bd7 (the
+  stale-bytes fix, sent to net with Cc: stable, in v7.3-rc7) and
+  5fe6757584ab7 (the v7.3.y backport of patch 5).
+- **3.4 Record:** The author, Josef Bacik, is a regular contributor and
+  the patch went in through net-next maintainer Jakub Kicinski.
+- **3.5 Record:** Patch 5 says it guards the `csum_offset` store "once
+  [skb_copy_and_csum_bits()] returns instead" of crashing. That makes
+  patch 5 the safety prerequisite, and it is already here. Patches 1–4,
+  7 and 8 touch other functions and are not needed. The candidate passes
+  `git apply --check` with only a -19 line offset.
+
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` found the thread at
+  https://patch.msgid.link/20261007-b4-skbuff-bug-
+  on-v2-6-b9a5f732895b@toxicpanda.com. There were two revisions, and v2
+  is the one applied. In v1→v2 the author switched to
+  `DEBUG_NET_WARN_ON_ONCE()` at the request of Willem and Fernando, and
+  split the stale-bytes fix out to net with Cc: stable.
+- **4.2 Record:** I did not run `b4 dig -w`. The v2 thread shows no
+  human Reviewed-by or Acked-by; Jakub applied it through patchwork.
+- **4.3 Record:** There is no bug report. The review bots raised three
+  points:
+  - The unreadable-frags exit still leaves stale bytes. That is already
+    fixed in this tree by ab9414ed70bd7.
+  - A negative `len` was already a problem before this patch, and the
+    patch does not make it worse.
+  - The sunrpc caller is on the receive side. There, zero-fill plus a
+    bad checksum makes `csum_partial_copy_to_xdr()` reject the data,
+    which is safe.
+- **4.4 Record:** The thread shows no NAKs.
+- **4.5 Record:** I found no stable-specific discussion.
+
+## Phase 5: Callers
+- **5.1 Record:** The only function changed is
+  `skb_copy_and_csum_bits()`.
+- **5.2 Record:** It is called from `icmp_glue_bits()`, the IPv6 ICMP
+  glue in `net/ipv6/icmp.c`, the fraggap path in `__ip_append_data()`
+  and `__ip6_append_data()`, the non-SG path in `skb_segment()`,
+  `skb_copy_and_csum_dev()` (NIC bounce buffers), `xdr_skb_read_bits()`
+  in sunrpc, and `sunvnet_common.c`.
+- **5.3 Record:** It calls `csum_partial_copy_nocheck()` and recurses
+  into itself for frag_list skbs.
+- **5.4 Record:** ICMP error generation runs in response to incoming
+  packets, so the BUG() was reachable from the network. Both historical
+  crashes came through that path.
+- **5.5 Record:** `skb_checksum()`, `skb_crc32c()` and
+  `__skb_to_sgvec()` have the same `BUG_ON(len)` (patch 4, not needed
+  here).
+
+## Phase 6: Local tree
+- **6.1 Record:** This is v7.3.6, and the `BUG_ON(len)` is at
+  `net/core/skbuff.c:3701`.
+- **6.2 Record:** It applies cleanly, and `DEBUG_NET_WARN_ON_ONCE`
+  exists in `include/net/net_debug.h`.
+- **6.3 Record:** Patch 5 and the stale-bytes fix are already here, and
+  nothing else touches this site.
+
+## Phase 7: Subsystem
+- **7.1 Record:** net/core, a core subsystem used by everyone.
+- **7.2 Record:** The file changes often, but this function is old and
+  settled.
+
+## Phase 8: Impact and risk
+- **8.1 Record:** Every networking user, mainly through the ICMP error
+  path.
+- **8.2 Record:** The crash needs a length miscalculation in some
+  caller. It has happened twice before, and both times it was reachable
+  from received packets.
+- **8.3 Record:** Without the patch the result is a kernel BUG(), which
+  is CRITICAL. With it, one packet goes out or is accepted with a bad
+  checksum and gets dropped.
+- **8.4 Record:** Benefit is medium to high: a network-reachable crash
+  point with real history. Risk is very low: 7 lines, only on a path
+  that used to crash, and the same zero-fill pattern is already in this
+  function. It also completes the pair with patch 5, which this tree
+  carries.
+
+## Phase 9: Synthesis
+**For:**
+- It removes a crash point that has a record of real crashes from
+  network-reachable code.
+- The change is tiny and mirrors code already in the function.
+- Its safety prerequisite (patch 5) and the stale-bytes fix are both in
+  this tree.
+- It applies cleanly and has been in mainline since v7.4-rc1.
+
+**Against:**
+- No crash is known to reach this BUG() in v7.3 today; the change is
+  hardening.
+- It came through net-next and has no human review tags.
+- With `CONFIG_DEBUG_NET` off, a future bug here would no longer crash
+  or warn.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Real bug: PASS, as hardening against a crash that has really
+   happened.
+3. Important: PASS, it removes a kernel BUG().
+4. Small: PASS, +7/-1.
+5. No new feature or API: PASS
+6. Applies to this tree: PASS
+
+**Exception category:** none applies.
+
+**Decision:** The bug's effect would be a system crash. The fix is
+minimal, and it closes the set this tree already started with patch 5.
 
 ## Verification
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git show` identified `net: dsa: qca8k` as the subsystem
-and “do not clear” as the action. The intent is to skip MDIO master
-cleanup when page selection fails before the transaction begins. |
-| 1.2 Tags | The commit has four trailers. `Signed-off-by: Yongzhao Chen
-<yongzhao.derek@gmail.com>`, `Reviewed-by: Andrew Lunn
-<andrew@lunn.ch>`, `Link:
-https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com`,
-and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The mailed
-submission additionally carried `Assisted-by: LLM`. [Original submission
-](https://patch.msgid.link/20261003172405.342-3-
-yongzhao.derek@gmail.com) |
-| 1.3 Body | The author describes two possible hardware outcomes after
-the page write returns an error. If the switch retained its previous
-page, the immediate cleanup can write to the wrong register. If the
-switch changed pages, the old cache can make a later access skip a
-necessary page selection. The body reports model tests and identifies
-two historical commits. It gives no affected release or field incident.
-|
-| 1.4 Hidden fix | The cache defect is a second correctness fix beyond
-the subject. Skipping the immediate cleanup alone leaves later accesses
-exposed to a stale cache hit. |
-
-### Phase 2 — Diff and control flow
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` reports **6 insertions and 2
-deletions** in `drivers/net/dsa/qca/qca8k-8xxx.c`. The three modified
-functions are `qca8k_set_page()`, `qca8k_mdio_write()`, and
-`qca8k_mdio_read()`. |
-| 2.2 Hunks | The first hunk invalidates `*cached_page` on a failed
-selector write. In each MDIO function, one hunk redirects the page-
-selection error to `unlock`, and a second places that label after the
-cleanup write. Once page selection succeeds, the existing transaction
-and cleanup paths still run. |
-| 2.3 Mechanism | `QCA8K_MDIO_MASTER_CTRL` is `0x3c`.
-`qca8k_split_addr()` maps its upper half to PHY `0x10`, register `0x1f`,
-on page zero. The cleanup writes zero there without selecting a page. On
-another page it instead addresses the upper half of `page * 0x200 +
-0x3c`. This is switch-register corruption on an I/O error. [Address
-split and write helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:28) · [Register
-definition](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k.h:76) |
-| 2.4 Quality | The page field is ten bits, so no valid page equals
-`0xffff`. The driver already initializes the cache to that value at
-probe. Both changed branches run under the existing bus mutex, release
-it once, and preserve the selector error in the low-level helper. [Page
-cache](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:142) ·
-[Probe initialization](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:2096) |
-
-### Phase 3 — Git history and dependencies
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Range-limited `git blame` and the historical diffs confirm
-that `ba5707ec58cf` retained the previous cached page on error.
-`759bafb8a322` changed cleanup to a raw write on the selected page.
-Later, `a4165830ca23` narrowed that write to the upper half. Ancestry
-checks place both original defects in the v5.14 development cycle and in
-local `HEAD`. |
-| 3.2 Introducing commits | The candidate has no `Fixes:` trailer. I
-followed both SHAs named in its body. `git show` confirms the changes
-above, and `git merge-base --is-ancestor` succeeds for both against
-v7.3.6. |
-| 3.3 File history | The path-limited local history includes lock
-nesting, MDIO registration, and phylink changes. The upstream candidate
-immediately follows `d11306ac2689`, which propagates MDIO errors and
-changes the surrounding cleanup code. |
-| 3.4 Author | The path-limited author search found Yongzhao Chen’s
-three related qca8k commits upstream. Local `MAINTAINERS` lists
-Christian Marangi for qca8k and Andrew Lunn and Vladimir Oltean for DSA.
-Lunn reviewed this patch. [qca8k maintainership](/home/sasha/linux-
-cve/MAINTAINERS:22337) · [DSA maintainership](/home/sasha/linux-
-cve/MAINTAINERS:18963) |
-| 3.5 Prerequisites | `d11306ac2689` is absent from local `HEAD`. It
-explains the textual conflict. The standalone backport built and passed
-the checks below using v7.3.6’s existing helpers. Patch 3,
-`fe0811dd1a33`, changes management-Ethernet polling and is independent
-of this fix. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig -c 2fc23f832e30` matched **v3
-2/3** by patch ID. `-a` found v2 and v3. Reading the v1 thread confirmed
-that Sashiko identified the stray cleanup while reviewing an earlier
-patch. This candidate first appeared separately in v2. Lunn questioned
-field impact during v2 review and requested `net-next` routing in the
-absence of reports. He gave the v3 candidate his `Reviewed-by`. I found
-no later revision or technical objection to v3 in the retrieved threads.
-[v1 discussion](https://lore.kernel.org/netdev/20260928220858.1982-1-
-yongzhao.derek@gmail.com/) · [v2 feedback](https://lore.kernel.org/netde
-v/12875133-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [v3 review](https://l
-ore.kernel.org/netdev/6c5a59a0-a75e-4d0b-8231-9a126ed9fa9a@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Marangi, Lunn, Oltean,
-Jakub Kicinski, other networking maintainers, `netdev`, and `linux-
-kernel` received the patch. Lunn’s reply verifies his review
-independently of the recipient list. |
-| 4.3 Report and tests | Chen explicitly said he knew of no real MDIO
-failure reports. His model exercised both possible page-selection
-outcomes. He also reported normal connectivity checks on a QCA8337
-board, but that board used the SoC MDIO bus and did not exercise the
-internal-master failure path. The number of affected users is unknown.
-[Author’s reply](https://lore.kernel.org/netdev/20260930212323.1031-1-
-yongzhao.derek@gmail.com/) · [Test coverage](https://lore.kernel.org/net
-dev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.4 Series | The retrieved cover letter and commits identify three
-changes in order: MDIO error propagation, this page-selection fix, and
-management-Ethernet busy-wait handling. The local build and mock checks
-isolate the middle fix. [Series cover letter](https://lore.kernel.org/ne
-tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | I found no explicit stable nomination or
-stable-specific rejection in the retrieved review. Direct archive
-fetches failed, but `b4` retrieved the review threads. Separate stable-
-archive queries returned HTTP 404 and the web search returned no hits.
-**Unverified:** whether a separate stable-list discussion exists. |
-
-### Phase 5 — Callers, callees, and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Diff headers and local source confirm three existing
-functions changed and no function added. |
-| 5.2 Callers | `qca8k_set_page()` has five local callers: the two MDIO
-master functions, `qca8k_read_mii()`, `qca8k_write_mii()`, and
-`qca8k_regmap_update_bits_mii()`. The internal MDIO bus callbacks invoke
-the master functions when management Ethernet is unavailable or fails.
-The legacy callbacks delegate to the internal ones. [Register-access
-callers](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:429) ·
-[PHY callbacks and registration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
-| 5.3 Callees | The selector calls `bus->write()`. After selection, the
-master functions issue the command and poll for completion. The read
-path then reads the low half. Both use `qca8k_mii_write_hi()` for
-cleanup. On this checkout, the outer internal-read callback maps a
-negative low-level result to `0xffff`. The backport preserves that
-existing callback behavior. [Local MDIO
-implementation](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:816) |
-| 5.4 Reachability | On a DSA port with a PHY on this bus, a Clause 22
-MII register ioctl passes through the DSA and phylink handlers to
-`mdiobus_read()` or `mdiobus_write()`, then to the registered driver
-callback. The ioctl route requires `CAP_NET_ADMIN` in the relevant user
-namespace. I found no evidence that an unprivileged user can force the
-underlying bus error. [DSA ioctl](/home/sasha/linux-
-cve/net/dsa/user.c:579) · [Phylink dispatch](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:3541) · [Permission
-checks](/home/sasha/linux-cve/net/core/dev_ioctl.c:757) |
-| 5.5 Sibling paths | The three ordinary MII register helpers already
-jump directly to unlock on a selector error. All three benefit from
-invalidating the shared page cache. A source search found the raw high-
-half zero cleanup at the two master paths identified by the candidate. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Tree and defects | `git describe --exact-match HEAD` returned
-`v7.3.6`, commit `1a0388846138`. The Makefile independently gives
-`7.3.6`. Direct inspection confirmed the stale-cache return and both
-jumps to raw cleanup. [Selector error](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:151) · [Write
-path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:835) ·
-[Read path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:872)
-|
-| 6.2 Backport adjustment | `git apply --check` rejected the upstream
-diff at the write path. The local version uses a `void` write helper and
-has one fewer branch to cleanup. I redirected both selector failures to
-unlock, invalidated the cache, and removed the write path’s now-unused
-`exit` label. The result is **+6/−3**. It passed `git apply --check
---whitespace=error` and built as `qca8k.o` with `ARCH=arm64`,
-`CONFIG_NET_DSA_QCA8K=m`, and `W=1` in an isolated source and build
-directory. [Adjusted
-patch](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch) |
-| 6.3 Equivalent fixes | The path-limited history search found the
-earlier cache relocation and master cleanup changes. Reading `HEAD`
-confirmed neither corrects these failure paths. The tracked checkout was
-clean after verification. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** Kconfig and the
-device match table identify the QCA8327, QCA8328, QCA8334, and QCA8337
-switch driver. The affected code controls switch register and PHY
-access. [Driver configuration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/Kconfig:11) · [Device table](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:2214) |
-| 7.2 Activity | The latest 20 path-limited commits under
-`drivers/net/dsa/qca` include LED, fixed-link, phylink, locking, and
-bridge changes. The introducing-commit ancestry establishes that this
-particular defect predates those changes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | QCA8K users whose switch registers are accessed over
-paged MDIO are exposed to the stale cache. The immediate stray cleanup
-specifically affects the internal PHY master’s MDIO path. |
-| 8.2 Trigger | The driver must need a page change and the selector
-write must return an error. The subsequent effect depends on whether the
-switch accepted that write. The code and reported model tests establish
-the mechanism. Its frequency on deployed hardware is unverified. |
-| 8.3 Severity | **HIGH for switch-register integrity.** An operation
-that already returned an error can also overwrite an unrelated register,
-or leave later accesses targeting the wrong page. The evidence
-establishes the register-level failure. A particular outage, kernel
-crash, or security impact remains unverified. |
-| 8.4 Benefit and risk | The benefit is preventing a second, unintended
-hardware operation during error handling. Regression risk is **low**. I
-compiled the adapted functions against a mock bus and ran six cases
-covering read and write, each with selector failure, busy timeout, and
-success. All passed. The checks verified unlock and error return, no
-transaction or cleanup after selector failure, reselection of the
-formerly cached page, and retained cleanup after a transaction starts. |
-
-### Phase 9 — Synthesis and stable criteria
-
-**9.1 Record:** The strongest evidence for inclusion is the pair of
-demonstrable register-addressing errors in local code, the narrow
-correction, and the standalone build and test results. The strongest
-evidence against inclusion is the absence of a known field incident, the
-reviewer’s explicit concern about real-world impact, and the lack of
-hardware fault-path coverage. The decision rests on the verified wrong-
-register operation. It does not require assuming a particular outage or
-trigger frequency.
-
-**9.2 Record:** I checked the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Correct and tested | PASS | Control-flow inspection, author’s fault
-model, local arm64 build, and six passing mock-bus cases. |
-| Real bug affecting users of the driver | PASS | The registered access
-paths can use the wrong hardware register after a selector error. Field
-incidence is unknown. |
-| Important issue | PASS | Unintended modification of switch-register
-state and misdirection of subsequent accesses. |
-| Small and contained | PASS | Three internal functions in one file. The
-adjusted diff is 49 lines including context. |
-| No new feature or API | PASS | The changes are confined to error
-branches and the existing cache field. |
-| Applies to this tree | PASS | The linked v7.3.6 adjustment applies
-cleanly and builds independently of the surrounding series. |
-
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
-
-**9.4 Record:** Use the verified standalone backport for v7.3.6. It
-fixes both failure modes while preserving cleanup whenever the local
-driver has attempted a transaction.
+- [Phase 1] `git show 417261779eab5`: tags as listed above; no Fixes:,
+  Reported-by: or Cc: stable.
+- [Phase 2] Read `skb_copy_and_csum_bits()` at HEAD (lines 3614–3703).
+  The unreadable-frags exit already zero-fills (ab9414ed70bd7).
+- [Phase 3] `git blame`: `BUG_ON(len)` from 09a626600b437d (2006).
+- [Phase 3] `git merge-base --is-ancestor ab9414ed70bd78 v7.3`: true
+  (v7.3-rc7). 5fe6757584ab7 (upstream 56453199d28f0) is in v7.3..HEAD.
+- [Phase 3] 7d63b6712538 is in v6.3-rc6 and f99cd56230f5 in v6.7-rc6;
+  both are in this tree.
+- [Phase 3] The candidate, patch 4 and patch 5 are all ancestors of
+  v7.4-rc1.
+- [Phase 3] `git apply --check`: hunk succeeds with offset -19.
+- [Phase 4] `b4 dig -c` / `-a` / `-m`: v1 (9 patches) → v2 (8 patches).
+  I read the cover letter and both review-bot replies on patches 5 and 6
+  in the saved mbox. No NAKs and no human review tags.
+- [Phase 5] `git grep`: the 7 external call sites listed above. Read
+  `icmp_glue_bits()`, the fraggap path in `__ip_append_data()` and the
+  `skb_segment()` call.
+- [Phase 6] `git describe HEAD` = v7.3.6. `DEBUG_NET_WARN_ON_ONCE` is
+  defined in `include/net/net_debug.h:152/155`.
+- [Phase 6] `git log --grep=skb_copy_and_csum_bits`: no other related
+  fixes needed.
+- UNVERIFIED: whether any v7.3 caller can still reach this BUG() today;
+  no current reproducer is known.
+- UNVERIFIED: I did not run `b4 dig -w`, so the exact Cc list is
+  unchecked; the thread shows no human review tags.
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/core/skbuff.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 27c0f527bed90..c3170db8e662f 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -153,6 +153,8 @@ qca8k_set_page(struct qca8k_priv *priv, u16 page)
- 
- 	ret = bus->write(bus, 0x18, 0, page);
- 	if (ret < 0) {
-+		/* The switch may or may not have switched pages. */
-+		*cached_page = 0xffff;
- 		dev_err_ratelimited(&bus->dev,
- 				    "failed to set qca8k page\n");
- 		return ret;
-@@ -839,7 +841,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 
- 	ret = qca8k_set_page(priv, page);
- 	if (ret)
--		goto exit;
-+		goto unlock;
- 
- 	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 	if (ret < 0)
-@@ -854,6 +856,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 	if (!ret)
- 		ret = ret1;
- 
-+unlock:
- 	mutex_unlock(&bus->mdio_lock);
- 
- 	return ret;
-@@ -880,7 +883,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 
- 	ret = qca8k_set_page(priv, page);
- 	if (ret)
--		goto exit;
-+		goto unlock;
- 
- 	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
- 	if (ret < 0)
-@@ -899,6 +902,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 	if (!ret)
- 		ret = ret1;
- 
-+unlock:
- 	mutex_unlock(&bus->mdio_lock);
- 
- 	if (ret >= 0)
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 339520b5824e7..aed6e71388ba8 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -3721,7 +3721,13 @@ __wsum skb_copy_and_csum_bits(const struct sk_buff *skb, int offset,
+ 		}
+ 		start = end;
+ 	}
+-	BUG_ON(len);
++	if (unlikely(len)) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		/* Don't hand the caller a buffer with stale bytes in it. */
++		if (len > 0)
++			memset(to, 0, len);
++		return 0;
++	}
+ 	return csum;
+ }
+ EXPORT_SYMBOL(skb_copy_and_csum_bits);
 -- 
 2.53.0
 
