@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874891;
-	b=PxvUh/e+yxzV7DNvZeDd0eqskaw/RQVgQfTxCmn0uGbFi2id6xSYLg/PdIbyUgDZROrV
-	 3eWihiCXwcbwzZVL1Wug6QR0N2cHeV1ethiSi/lTLBq98raOdbEdXhtGSzsSjHiOwQoO9
-	 yiA4jwTBt590XlCM9PnucTCl2zeyxSbVrNBIR/NCCowhX2gqcOswswShnq15I2wb1cP+l
-	 RMdz/dqQ0MpDFi2o4BzaDkPR/Dr2gX4soPYhwWWJ/ZUjqwPadxamEDsG+foF9zDyykwal
-	 IrneOgUuYNJCYFLT4KwrHoLzqc4Afubxm7e2wXib2inl11kOub/3qH3RENv4gdzYcrQ==
+	t=1797874907;
+	b=xlz6B/RUh0Mrs+HlKBhChRLqma94cQq4GMqZGu/Kg+cEE9Zpvc3hhvY+E1RSDOLNPOcz
+	 sjkBV7fRmZY8APErdDl7/3O+dXRa+LoKhrO9IsLp+r8BhYmDlOSLeCDo6stPeSrCV+CwJ
+	 NWSUcgGBvz3+L4QeXlWdwbEuzMnVSZal+Cnk7TkBQFYU7JOGVQI3ggUIBsHn32sumRuOK
+	 9qUljcIPiXsAc4paunw2yV+/NiUIqUMm6MFQLRig2o0GW1YLz3cTm3vu7FXX/ORoPoL4M
+	 i1QdU2TO0efwTvW2ccylHNarkxzFCja9BlGLdgjMnbYqh1nFV0OA8VbSwEIcvhT42Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874907;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
-	b=QEAoIHyKf4YJ580ZIMmYchB7S0wGDxly9ghStYCGf/+2SIgiVvgy3EmDoTP2oNpfnEpQ
-	 VV8qY70zchwsco0T/rKhFMBLM53Raz+ugaBdXNRNkfaKmh+FPPqpKqX8HFXKT8qSfFd4t
-	 zuvc1pi7N6Wu5NMWVmZ5CzBGN7yNTuGu7zCVl3COfSL2zc53zljz4SnVDM1cwMXI9YlX+
-	 Dre8kwH600t6liQeYMxXOogDQc/swV3RVusv9Jeg76lE+mql6Vru3Bo1siFm9cMngk/xw
-	 HV0tUFPFTD+zRaN/G2Pg9OYVLuglefpJ/SGLIRZ27E8c/LD2iAkt7icnmUWKFt2gxwQ==
+	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
+	b=xq/dcxES58ychlJQJPvYkn0xrErqLML5dUIHzvQ1yutEGuB4RDagNL236uOpLnq5FY29
+	 4GlsvKnfFHjsteaTv7b9NzLFigAUTY0cmShqcv2C/mTnTCpbwhUJ0ZPS8Zvb/Obzio/lt
+	 +0PMlmP1bSxjt7N+Fi4xbm27zRnBgRrflsjrdABaB0QTPNbsRYh/k0EhCPx9LRJBm7e4I
+	 uBkp/hZMXOf6jeYtIHgnFkfwkHTs4PwZ6T7/nuDU2oDzrVEhB+Zpl9iiFspqeK2x2elkI
+	 ojhD0Zgo4nNmk1hgngwCMhjZXoN1J+EA7M4Ba9RpFRbdkH57sF/tYCKYyyOIo4rjblA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECD96072A2F;
-	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B51608555B;
+	Mon, 21 Dec 2026 17:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1159B1F000E8;
-	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EB11F008B4;
+	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874891;
-	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
+	s=k20260515; t=1797874907;
+	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=neWRHF9JIZAkU7jI6V1NNkw2aJ2kJvwTtkm1WT9qEJZOdt6wf9R0K0ITZxKHXSL7G
-	 YZ9ftlR/4h26y7raRYCGPL1J+Qj8QLNAoWq4Is+ETndmseBjEsk6ygOsWww8RKJuIP
-	 qjaxMm73016D9bazgqsymgVlca9/Co538p0ixnLGXNjkpVKkvUal0vJjlZaYPx7wAJ
-	 WoWTzJhTYuDQvBw80Wxs4SFh36PZh98P7uUiZF2NfMBc4u9jElfVg5YMI1dA3Lyv1J
-	 pATUDc1Bw1yUfPVU9KKSNdOqt8uwqIHFPqyr2Hu3fHPHmBoNm2kR6NPLPPCEidAweT
-	 ZkJ1tXp/KSbVQ==
+	b=ky6bEXE+waguCQqMB63WUNtZ6lU1IBRoOsp8T2kgzC8o/8Ic1uPJdOvtS86YrTbi8
+	 1KkyPOJCCJD8JHeB8+Gy7h2EDBdIZ/XzcYT5xhOZB1jUN3TnV7XdmbvsegUzO96uZf
+	 /l1U24QsPmExyi0p1JYIcrzqhNprh1eds+6rNr4ZKLzFr3awE/EViKZfdfi71QXD+l
+	 /1V99hefCyNvHViczWQ9rm/6ngeclrWql6Wjz54jNHQJ2lLBQ8FYXxlygGYMmNNqvg
+	 5nn5vpfX31btLQ3NHtyWD/bzXYPb/ZOJMz9JgjYm+cVbFQHzO8yyHC1PuIhIz0nEtM
+	 JVbyn0jA97eLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Daniel Palmer <daniel@0x0f.com>,
-	Denis Ahrens <denis@h3q.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
+	corbet@lwn.net,
 	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: i825xx: 82596: use MMIO accessors for the MVME16x PORT/CA registers
-Date: Mon, 21 Dec 2026 12:03:56 -0500
-Message-ID: <20261221171316.1184659-921-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: networking: radiotap: Fix bracket
+Date: Mon, 21 Dec 2026 12:04:05 -0500
+Message-ID: <20261221171316.1184659-930-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,346 +75,267 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Daniel Palmer <daniel@0x0f.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit 7cceaba6ffbc34be198ab0ee2a669ca657d6a681 ]
+[ Upstream commit 49969c37035bb6c22cd9d0b32a4e2bfa4b2c86fc ]
 
-On the MVME16x the two port registers need to be written in order to latch
-the correct 32bit value.
+Remove needless ')' from code.
 
-The way the code is currently written means that modern GCC can decide to
-optimize the writes and break that latching.
-
-Convert the MVME16x specific register accesses to use the proper io
-accessors to restore the latching and make the driver functional again.
-
-The Patch was tested by me on real Hardware (Motorola MVME177).
-On the Board is a Intel i82596CA 10Mb Ethernet Chip Stepping C.
-
-Reported-by: Denis Ahrens <denis@h3q.com>
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
-Tested-by: Denis Ahrens <denis@h3q.com>
-Link: https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260916123458.314458-8-manuelebnerli@mailbox.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7cceaba6ffbc` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** I cross-compiled the local driver with m68k GCC 15.3
-and `mvme16x_defconfig`. On interface initialization, GCC combined the
-two PORT reset writes into one 32-bit instruction. With the patch, GCC
-emitted two 16-bit writes in the order Motorola specifies. The patch
-applies cleanly, and the commit records a successful test on an MVME177.
-[Motorola MVME177 manual, Table 3-2, note 8](https://www.bitsavers.org/p
-df/motorola/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Upstream
-commit](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
+Backport `49969c37035b` to the checked-out **Linux v7.3.6** tree. The
+radiotap guide contains an unmatched `)` in the antenna assignment. I
+extracted that statement and checked it with a C compiler. The local
+version fails, the corrected version passes, and the upstream patch
+applies cleanly. The benefit is modest and concrete for developers using
+the example. The change affects one character in documentation and
+qualifies under the requested documentation-fix exception. [Local
+example](/home/sasha/linux-cve/Documentation/networking/radiotap-
+headers.rst:136)
 
 ## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 — Record:** `git show` identified the subsystem as `net: i825xx:
-  82596` and the action as **use MMIO accessors**. The stated purpose is
-  to restore reliable PORT command latching on MVME16x.
-- **1.2 — Record:** The complete trailers, in order, are `Reported-by:
-  Denis Ahrens <denis@h3q.com>`, `Signed-off-by: Daniel Palmer
-  <daniel@0x0f.com>`, `Tested-by: Denis Ahrens <denis@h3q.com>`, the
-  `Link` below, and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`.
-  Ahrens is both reporter and tester. The commit has no `Fixes`,
-  `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link trai
-  ler](https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com)
-- **1.3 — Record:** The author reports that GCC can optimize ordinary
-  stores in a way that breaks the hardware latch and leaves Ethernet
-  unusable. The commit identifies the test hardware as a Motorola
-  MVME177 with an Intel i82596CA 10 Mb/s stepping C. It gives no
-  affected kernel range, GCC version, or crash trace. [Commit
-  message](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
-- **1.4 — Record:** This is an explicit functional fix despite the
-  neutral subject verb. The body describes a broken device, and the
-  local compilation below demonstrates the incorrect access width.
+- **1.1 Record:** A path-limited subject search identified
+  `49969c37035b`. `git show` gives the subsystem as `docs: networking:
+  radiotap`, the action as “Fix,” and the intent as removing a stray
+  closing parenthesis.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Manuel Ebner
+  <manuelebnerli@mailbox.org>`, `Acked-by: Randy Dunlap
+  <rdunlap@infradead.org>`, the `Link` below, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Commit’s Link tr
+  ailer](https://patch.msgid.link/20260916123458.314458-8-
+  manuelebnerli@mailbox.org)
+- **1.3 Record:** The body identifies the extra `)` as the cause. It
+  gives no affected version, user report, or crash. The compiler
+  diagnostic was verified independently in Phase 2.
+- **1.4 Record:** The subject describes the defect directly. Inspection
+  of the full diff found only the documentation correction.
 
-### Phase 2 — Diff and generated instructions
+### Phase 2 — Diff and correctness
 
-- **2.1 — Record:** `git show --numstat -p` reports **16 additions and 9
-  deletions** in `drivers/net/ethernet/i825xx/82596.c`. Three hunks
-  change the private register definitions and the MVME16x branches of
-  `CA()` and `MPU_PORT()`.
-  [Patch](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
-- **2.2 — Record:** The first hunk replaces the register struct with
-  offsets `0x00`, `0x02`, and `0x04`. The second changes the channel-
-  attention store to `__raw_writel(1, base + 4)`. The third preserves
-  the existing data mapping: the low 16 bits of the command go to
-  `PORT_HI` at `+0`, then the high 16 bits go to the latching `PORT_LO`
-  at `+2`. Each PORT write now uses `__raw_writew()`.
-- **2.3 — Record:** This is an MMIO access-width and ordering bug. The
-  original struct members are ordinary C objects. The local m68k
-  accessors expand to volatile `u16` and `u32` stores. I built both
-  driver objects with GCC 15.3 at the board configuration’s `-Os`
-  setting and disassembled `init_i596_mem()`. The first `PORT_RESET`
-  compiled as follows. [m68k accessor definitions](/home/sasha/linux-
-  cve/arch/m68k/include/asm/raw_io.h:30)
+- **2.1 Record:** `git show --stat --patch` and `git diff --numstat`
+  show one hunk in `Documentation/networking/radiotap-headers.rst`,
+  **+1/−1**. It edits the illustrative `MyFunction()` under “Using the
+  Radiotap Parser.”
+- **2.2 Record:** In the `IEEE80211_RADIOTAP_ANTENNA` switch case,
+  `antenna = *iterator.this_arg);` becomes `antenna =
+  *iterator.this_arg;`. The example still reads the antenna value and
+  breaks from the case. [Switch case](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:134)
+- **2.3 Record:** This is a C syntax error. I extracted the assignment
+  from `HEAD` and from the candidate into otherwise identical minimal
+  functions. `cc -fsyntax-only` returned **1** for `HEAD`, reporting
+  `expected ‘;’ before ‘)’ token`, and **0** for the candidate.
+- **2.4 Record:** The correction also matches the field semantics.
+  `this_arg` is an `unsigned char *`, and the parser defines the antenna
+  field as one byte. The test establishes correctness of the edited
+  statement. The surrounding example independently passes three
+  arguments to an initializer whose local prototype requires four, so
+  the full example still needs adaptation. [Iterator
+  declaration](/home/sasha/linux-cve/include/net/cfg80211.h:7657) ·
+  [Antenna field size](/home/sasha/linux-cve/net/wireless/radiotap.c:29)
+  · [Example call](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:109) · [Local
+  prototype](/home/sasha/linux-cve/include/net/cfg80211.h:7670)
 
-  | v7.3.6 driver | Patched driver |
-  |---|---|
-  | `clr.l (%a0)` | `clr.w (%a0)` followed by `clr.w 2(%a0)` |
+### Phase 3 — Git history and prerequisites
 
-- **2.4 — Record:** Motorola specifies two 16-bit PORT writes, upper
-  register first. The patched object satisfies that requirement and
-  preserves the existing halfword mapping and channel-attention value.
-  The change adds no locks, delays, allocation, or public interface. The
-  separate BVME6000 protocol is outside all three functional edits.
-  [MVME177 hardware specification](https://www.bitsavers.org/pdf/motorol
-  a/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Patched assembly](
-  /tmp/i82596-
-  review.XLFMgkmZ/build/drivers/net/ethernet/i825xx/82596.s:1343)
+- **3.1 Record:** Plain `git blame` attributes the current line to the
+  2020 reStructuredText conversion, `66d495d0a5aec`. `git blame -w`
+  traces the typo through that conversion to Andy Green’s
+  `179f831bc3310`, “cfg80211: Radiotap parser.” `git show` confirms the
+  original added line already had the `)`. Ancestry checks place the
+  introduction after v2.6.22, by v2.6.23-rc1, and in the local `HEAD`.
+  Its first final release was **v2.6.23**.
+- **3.2 Record:** There is no `Fixes` target to follow. The original
+  diff and ancestry check independently establish the introducing
+  commit.
+- **3.3 Record:** Path-limited `git log -20` and rename-following
+  history show the parser example’s introduction and the later markup
+  conversion. The local `.rst` history contains no intervening
+  correction to the assignment.
+- **3.4 Record:** Path-limited author searches found Manuel Ebner’s
+  contemporaneous ethtool and DSA documentation corrections,
+  `35a4b983c5112` and `a0afc297a048c`. The local `MAINTAINERS` file
+  identifies Randy Dunlap as a documentation reviewer and Jakub Kicinski
+  as a networking maintainer. Ebner is the patch contributor.
+  [Documentation reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
+  [Networking maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **3.5 Record:** A path-limited history search for the sample function,
+  iterator, and bracket fix found no prerequisite. The candidate changes
+  no declaration or implementation. The identical file contents and
+  clean application check in Phase 6 establish that it can stand alone.
 
-### Phase 3 — Git history
+### Phase 4 — Mailing-list evidence
 
-- **3.1 — Record:** Local `git blame` traces the struct and stores to
-  `1da177e4c3f41`, the Linux 2.6.12-rc2 initial Git import. The
-  historical release archive goes further: `b5a22d4d57e3`, the **Linux
-  2.1.110 import**, added `drivers/net/82596.c` with these stores. I
-  checked the preceding 2.1.109 directory and its `apricot.c`
-  predecessor. This dates the source defect; the first compiler release
-  to expose it remains unverified. [Historical driver source](https://ke
-  rnel.googlesource.com/pub/scm/linux/kernel/git/history/history/+/refs/
-  tags/2.1.110/drivers/net/82596.c)
-- **3.2 — Record:** There is no `Fixes` target to follow. `git merge-
-  base --is-ancestor` confirmed the 2.6.12-rc2 import is in local
-  `HEAD`. I verified the defective lines directly.
-- **3.3 — Record:** The path-limited 20-entry history shows the last
-  local file change was `9ac40d080befb`, an SPDX update in 2023. Earlier
-  changes include Ethernet address handling and probe maintenance. The
-  candidate’s parent and local `HEAD` have identical driver contents.
-- **3.4 — Record:** A path-limited author search found only this commit
-  by Daniel Palmer in the candidate’s `i825xx` history. Local
-  `MAINTAINERS` lists him for the neighboring MVME147 platform. Jakub
-  Kicinski, who signed the commit, is listed under Networking Drivers.
-  [MVME147 entry](/home/sasha/linux-cve/MAINTAINERS:15632) · [Networking
-  Drivers entry](/home/sasha/linux-cve/MAINTAINERS:18896)
-- **3.5 — Record:** File-scoped history searches for `MPU_PORT`, port
-  registers, channel attention, and MVME16x found no prerequisite. The
-  driver already includes `<asm/io.h>`, the required m68k accessors
-  exist, and the patched object built with the single candidate diff.
+- **4.1 Record:** `b4 dig -c 49969c37035b` matched the submitted patch
+  by patch ID. `b4 dig -a` grouped differently titled DSA, ethtool,
+  radiotap, and SCSI postings as apparent revisions. Checking message
+  IDs, subjects, the author’s archive results, and the `b4 dig -m`
+  mailbox identified one radiotap submission. Its direct replies were
+  Randy Dunlap’s acknowledgment and the netdev patchwork notification.
+  Neither raised an objection or requested stable inclusion. [Submission
+  ](https://lore.kernel.org/all/20260916123458.314458-8-
+  manuelebnerli@mailbox.org/) · [Dunlap’s
+  acknowledgment](https://lore.kernel.org/all/239ec20e-103b-4dbe-
+  add5-61241fad7e19@infradead.org/)
+- **4.2 Record:** `b4 dig -w` lists networking maintainers David Miller,
+  Eric Dumazet, Jakub Kicinski, and Paolo Abeni, along with Simon
+  Horman, Jonathan Corbet, Shuah Khan, Randy Dunlap, and the `netdev`,
+  `linux-doc`, and `linux-kernel` lists. The mailbox verifies Dunlap’s
+  acknowledgment specifically.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  matched thread contains no separate bug report, test report, or
+  affected-user count. The number of readers who encountered the typo is
+  **unverified**.
+- **4.4 Record:** The archive search and `b4` output identify sibling
+  documentation edits in other files. The radiotap mail contains its
+  complete one-line correction. No sibling patch is needed to apply it.
+- **4.5 Record:** Direct web fetches were inaccessible, and direct HTTP
+  searches returned 403. `b4` recovered the thread. Independent `lei`
+  searches found the original submission in the general archive and
+  returned no stable-list matches for the radiotap/bracket subject or
+  the filename plus “bracket.” No stable-specific discussion was found
+  in those searches.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 5 — Code semantics and reachability
 
-- **4.1 — Record:** `b4 dig -c 7cceaba6ffbc` matched the original
-  submission by patch ID. `b4 dig -a` found one unnumbered v1 dated
-  October 25, 2026. I read the four-message thread using `b4 dig -m` and
-  the archive mirror. A netdev bot requested hardware test details.
-  Palmer identified an earlier MVME177 test and asked Ahrens to test the
-  submitted version. The final commit carries Ahrens’s `Tested-by`. The
-  public thread contains no NAK, technical objection, or reviewer stable
-  nomination. [Original thread](https://80x24.org/lore/netdev/2026102502
-  4514.802862-1-daniel@0x0f.com/T/)
-- **4.2 — Record:** `b4 dig -w` lists Andrew Lunn, David Miller, Eric
-  Dumazet, Jakub Kicinski, Paolo Abeni, Denis Ahrens, and the netdev,
-  linux-kernel, and linux-m68k lists. This verifies who received the
-  patch. The formal endorsements are the trailers in step 1.2.
-  [Patchwork record](https://patchwork.kernel.org/project/netdevbpf/patc
-  h/20261025024514.802862-1-daniel@0x0f.com/)
-- **4.3 — Record:** Palmer says Ahrens emailed him the report and a
-  working approach using volatile struct members. I found one identified
-  reporter and one tested board. The private report and a separate
-  public final-test email were unavailable. The committed test credit
-  identifies who tested the fix. [Submission and replies](https://80x24.
-  org/lore/netdev/20261025024514.802862-1-daniel@0x0f.com/T/)
-- **4.4 — Record:** Both b4 and Patchwork identify a single-patch v1.
-  Palmer explicitly deferred a platform-driver conversion until after
-  Ethernet worked again. That conversion is independent of this fix.
-  [Original submission](https://80x24.org/lore/all/20261025024514.802862
-  -1-daniel@0x0f.com/)
-- **4.5 — Record:** Direct lore web requests returned HTTP 403. The
-  stable archive mirror returned no results for the patch subject or for
-  `MVME177` during the submission and review period. I found no stable-
-  specific technical objection or rationale in those searches. [Stable
-  archive subject search](https://80x24.org/lore/stable/?q=s%3A%22use+MM
-  IO+accessors+for+the+MVME16x%22)
-
-### Phase 5 — Call paths and reachability
-
-- **5.1 — Record:** Semcode was unavailable. Diff headers, `git grep`,
-  and manual source inspection identify two modified functions,
-  `MPU_PORT()` and `CA()`. [Local driver](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:374)
-- **5.2 — Record:** `init_i596_mem()` is the only direct caller of
-  `MPU_PORT()`. It issues the initial reset, sets the alternate system
-  configuration pointer, and resets again on initialization failure.
-  `CA()` has six direct callers: `init_i596_mem()`, `i596_reset()`,
-  `i596_add_cmd()`, `i596_tx_timeout()`, `i596_interrupt()`, and
-  `i596_close()`. They cover initialization, recovery, command
-  submission, interrupt handling, and shutdown.
-- **5.3 — Record:** On MVME16x, the modified helpers perform register
-  stores. `MPU_PORT()` emits the command halves and `CA()` signals
-  channel attention. `init_i596_mem()` subsequently waits for controller
-  initialization; its failure path logs `Failed to initialise 82596` and
-  resets the chip. [Initialization and error
-  handling](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:614)
-- **5.4 — Record:** I traced administrative interface bring-up through
-  `SIOCSIFFLAGS`, the flag-change path, `__dev_open()`, `ndo_open =
-  i596_open`, and `init_i596_mem()`. An initialization failure
-  propagates as `-EAGAIN` from `i596_open()`. The verified ioctl path
-  requires `CAP_NET_ADMIN` in the relevant user namespace. [Ioctl
-  permission check](/home/sasha/linux-cve/net/core/dev_ioctl.c:788) ·
-  [Driver open and error propagation](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:977)
-- **5.5 — Record:** The sibling SNI 82596 driver also uses two explicit
-  word writes in its 16-bit PORT mode. The BVME6000 branch of the
-  reviewed driver implements its own protocol with two volatile 32-bit
-  writes and a delay. The candidate preserves that board-specific
-  behavior. [SNI implementation](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/sni_82596.c:52) · [BVME6000
-  branch](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:400)
+- **5.1 Record:** Semcode was unavailable. Hunk and source inspection
+  identified one edited example function, `MyFunction()`.
+- **5.2 Record:** `git grep` across tracked C sources, headers, and
+  networking documentation found `MyFunction` only in the guide. There
+  is no compiled caller of the edited example.
+- **5.3 Record:** The sample calls `ieee80211_radiotap_iterator_init()`
+  and `ieee80211_radiotap_iterator_next()`. The edited assignment itself
+  has no callee. The parser implementation explicitly directs readers to
+  this document for example code. [Parser’s example
+  reference](/home/sasha/linux-cve/net/wireless/radiotap.c:85)
+- **5.4 Record:** Following the sample shows iterator initialization,
+  advancement, field-index dispatch, then the antenna assignment. The
+  defect is encountered when compiling code copied from the guide. There
+  is no syscall, interrupt, or packet-processing path into the
+  documentation.
+- **5.5 Record:** The neighboring transmit-power case already uses `pwr
+  = *iterator.this_arg;`. An exact-pattern search found the malformed
+  antenna assignment only in the guide among the networking
+  documentation, wireless core, and mac80211 paths searched.
+  [Neighboring case](/home/sasha/linux-
+  cve/Documentation/networking/radiotap-headers.rst:139)
 
 ### Phase 6 — Local applicability
 
-- **6.1 — Record:** `git describe HEAD` returned `v7.3.6`, consistent
-  with the top-level Makefile. The checked-out driver, the `HEAD` blob,
-  and the candidate’s parent all hash to `773d7aa29ef5…`. The local file
-  therefore contains the exact defective source. [Local PORT
-  stores](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:391)
-- **6.2 — Record:** `git apply --check --verbose` passed. I applied the
-  diff to a temporary export of local `HEAD` and built `82596.o` before
-  and after with `mvme16x_defconfig`. Both builds succeeded. The patched
-  source hash matched the upstream result, `bb8798b0d3ae…`. The initial
-  out-of-tree build encountered the checkout’s existing configuration;
-  using the temporary export preserved it. No backport adjustment was
-  required.
-- **6.3 — Record:** The candidate is not an ancestor of `HEAD`. The
-  identical preimage, matching file history, and incorrect reset
-  instruction in the local object independently establish that this
-  checkout still needs the fix. [Original
-  assembly](/tmp/i82596-review.XLFMgkmZ/original.s:1343)
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, `HEAD` is
+  `1a0388846138`, and the Makefile confirms version 7.3.6. Line 136
+  contains the original defective assignment. [Local
+  version](/home/sasha/linux-cve/Makefile:2) · [Affected
+  line](/home/sasha/linux-cve/Documentation/networking/radiotap-
+  headers.rst:136)
+- **6.2 Record:** `git rev-parse` returned the identical blob
+  `1a1bd1ec065002df5a0f58b741046955ab060db0` for the local file and the
+  candidate’s parent file. Piping the upstream diff to `git apply
+  --check --verbose` succeeded. **Clean application, no adjustments
+  required.**
+- **6.3 Record:** The path-limited related-fix search returned no match.
+  Direct inspection of the line rules out an equivalent local
+  correction. The path-specific worktree status was clean before and
+  after verification.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 — Record:** **PERIPHERAL**, a platform-specific Ethernet driver.
-  `CONFIG_MVME16x_NET` depends on `MVME16x`, selects `82596.o`, and is
-  enabled in the board defconfig. The driver checks `MACH_IS_MVME16x`
-  and skips boards marked as lacking Ethernet. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/Kconfig:43)
-  · [Hardware probe](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:1139)
-- **7.2 — Record:** `git log -20 -- drivers/net/ethernet/i825xx/` shows
-  occasional maintenance, including sibling-driver fixes in 2024. The
-  affected file’s local history ends with the 2023 license update.
-  Recent churn poses little integration risk here.
+- **7.1 Record:** The networking documentation index includes the guide,
+  and `MAINTAINERS` covers the path under networking and documentation.
+  **PERIPHERAL** for this change’s impact, which is confined to
+  developers consulting the wireless parser example. [Networking
+  index](/home/sasha/linux-cve/Documentation/networking/index.rst:103)
+- **7.2 Record:** `git log -20 HEAD -- Documentation/networking` shows
+  recent activity through November 23, 2026. The history of this
+  specific guide is sparse, with the 2020 conversion its latest local
+  edit.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 — Record:** The affected population is users of MVME16x systems
-  with onboard 82596 Ethernet and this driver enabled. The specifically
-  documented hardware is the MVME177 with i82596CA stepping C.
-- **8.2 — Record:** Every call to `init_i596_mem()` issues `PORT_RESET`,
-  including normal interface bring-up and driver reset recovery. The GCC
-  15.3 board build emits the invalid width on that ordinary path.
-  Triggering it requires neither a timing race nor an unusual error
-  condition. I verified privileged administrative bring-up; an
-  independent unprivileged trigger remains unverified.
-- **8.3 — Record:** **HIGH for affected users.** The reported
-  consequence is loss of onboard Ethernet functionality. The code shows
-  how failed initialization prevents the interface from opening. The
-  exact diagnostic seen on Ahrens’s board was not published.
-- **8.4 — Record:** **High benefit on affected hardware, low backport
-  risk.** The change restores the documented device protocol, has a
-  named hardware tester, and corrects the generated machine
-  instructions. Its scope is two private helpers and their register
-  definitions. Local verification covered compilation and disassembly;
-  runtime verification comes from Ahrens’s hardware test.
+- **8.1 Record:** The affected population is developers reading or
+  reusing the radiotap example. The documentation index and the
+  reference from the parser establish how readers encounter it.
+- **8.2 Record:** Compiling the copied assignment triggers the
+  diagnostic deterministically. This requires no privileges, hardware,
+  kernel configuration, or timing condition. Frequency of real-world
+  encounters is **unverified**.
+- **8.3 Record:** **LOW severity.** The demonstrated failure is a
+  compiler error in a copied example. The one-file diff and caller
+  search establish that the installed kernel has no runtime exposure to
+  this typo.
+- **8.4 Record:** **Modest benefit, negligible regression risk.** The
+  patch removes a verified obstacle for readers of the example. Its one-
+  character scope, correct field type, and identical local file context
+  make the trade-off favorable.
 
-### Phase 9 — Stable rules and synthesis
+### Phase 9 — Stable decision
 
-- **9.1 — Record:** Evidence for backporting includes the hardware
-  specification, a user-reported loss of functionality, a hardware test
-  credit, a reproduced compiler transformation, corrected machine code,
-  and an exact clean application. The limitations are the narrow
-  hardware population and the absence of a local board test. The
-  reporter’s GCC version and the number of other affected users remain
-  unverified.
-- **9.2 — Record:** I checked the requested criteria against the local
-  stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+- **9.1 Record:** Evidence for backporting is the local defect, the
+  before-and-after compiler result, the documentation reviewer’s
+  acknowledgment, and clean standalone application. The limiting factors
+  are low severity and the example’s separate outdated initializer call.
+  Reader incidence and independent testing by a submitter or reviewer
+  remain unverified. Neither is needed to establish the syntax error.
+- **9.2 Record:** The checklist below uses the local stable rules and
+  the requested documentation exception. The local rules exclude trivial
+  edits without user benefit. The compiler result establishes a specific
+  benefit here. An ancestry check also verified the candidate in a
+  mainline release-candidate tag. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | The fixed instruction sequence
-  matches the board manual; Ahrens supplied `Tested-by`. |
-  | Fixes a real user bug | PASS | Ahrens reported broken Ethernet; the
-  local object demonstrates the invalid PORT access. |
-  | Important issue | PASS | The affected board can lose use of its
-  onboard Ethernet interface. |
-  | Small and contained | PASS | One file, three hunks, 16 additions and
-  9 deletions. |
-  | No new feature or API | PASS | The change corrects access to
-  existing registers in an existing driver. |
-  | Applies to the local tree | PASS | Exact preimage, successful apply
-  check, and successful patched m68k build. |
+  | Obviously correct and tested | PASS | The extracted statement fails
+  before the edit and passes afterward. |
+  | Fixes a real user-facing defect | PASS | The guide publishes invalid
+  C in the antenna case. |
+  | Fixes a serious stability issue | FAIL | Low-severity documentation
+  defect with no runtime failure. |
+  | Small and contained | PASS | One character in one line of one `.rst`
+  file. |
+  | No new feature or API | PASS | Only punctuation in an example
+  changes. |
+  | Applies to this checkout | PASS | Identical preimage and successful
+  `git apply --check`. |
 
-- **9.3 — Record:** The hardware-specific fix category applies. The
-  driver already supports this controller, and the patch restores the
-  register protocol required by the board.
-- **9.4 — Record:** The technical evidence supports taking the candidate
-  unchanged for the checked-out v7.3.6 tree.
+- **9.3 Record:** The applicable exception is **correction of incorrect
+  documentation**. The edit repairs C syntax in an example that the
+  parser source directs developers to use.
+- **9.4 Record:** The verified documentation benefit and clean, one-
+  character change justify backporting to **v7.3.6** under that
+  exception.
 
 **YES**
 
- drivers/net/ethernet/i825xx/82596.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ Documentation/networking/radiotap-headers.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/i825xx/82596.c b/drivers/net/ethernet/i825xx/82596.c
-index 773d7aa29ef5f..bb8798b0d3ae0 100644
---- a/drivers/net/ethernet/i825xx/82596.c
-+++ b/drivers/net/ethernet/i825xx/82596.c
-@@ -196,11 +196,10 @@ enum commands {
- #define TX_TIMEOUT	(HZ/20)
+diff --git a/Documentation/networking/radiotap-headers.rst b/Documentation/networking/radiotap-headers.rst
+index 1a1bd1ec06500..aadc7bc6b43b8 100644
+--- a/Documentation/networking/radiotap-headers.rst
++++ b/Documentation/networking/radiotap-headers.rst
+@@ -133,7 +133,7 @@ its prototypes available in include/net/cfg80211.h.  You use it like this::
  
+ 		    case IEEE80211_RADIOTAP_ANTENNA:
+ 			    /* radiotap uses 0 for 1st ant */
+-			    antenna = *iterator.this_arg);
++			    antenna = *iterator.this_arg;
+ 			    break;
  
--struct i596_reg {
--	unsigned short porthi;
--	unsigned short portlo;
--	unsigned long ca;
--};
-+/* MVME16x: the 82596 PORT and CA registers */
-+#define MVME_I596_PORT_HI	0x00
-+#define MVME_I596_PORT_LO	0x02
-+#define MVME_I596_CA		0x04
- 
- #define EOF		0x8000
- #define SIZE_MASK	0x3fff
-@@ -375,7 +374,9 @@ static inline void CA(struct net_device *dev)
- {
- #ifdef ENABLE_MVME16x_NET
- 	if (MACH_IS_MVME16x) {
--		((struct i596_reg *) dev->base_addr)->ca = 1;
-+		void __iomem *regs = (void __iomem *)dev->base_addr;
-+
-+		__raw_writel(1, regs + MVME_I596_CA);
- 	}
- #endif
- #ifdef ENABLE_BVME6000_NET
-@@ -392,9 +393,15 @@ static inline void MPU_PORT(struct net_device *dev, int c, volatile void *x)
- {
- #ifdef ENABLE_MVME16x_NET
- 	if (MACH_IS_MVME16x) {
--		struct i596_reg *p = (struct i596_reg *) (dev->base_addr);
--		p->porthi = ((c) | (u32) (x)) & 0xffff;
--		p->portlo = ((c) | (u32) (x)) >> 16;
-+		void __iomem *regs = (void __iomem *)dev->base_addr;
-+		u32 v = (u32)c | (u32)x;
-+
-+		/*
-+		 * The 32bit value is latched on the write of the lo register,
-+		 * so the 16bit writes must happen in this order.
-+		 */
-+		__raw_writew(v & 0xffff, regs + MVME_I596_PORT_HI);
-+		__raw_writew(v >> 16, regs + MVME_I596_PORT_LO);
- 	}
- #endif
- #ifdef ENABLE_BVME6000_NET
+ 		    case IEEE80211_RADIOTAP_DBM_TX_POWER:
 -- 
 2.53.0
 
