@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897109;
-	b=BjR9c2dkpbUaSrTXimdQGOLqp1F3pwoUDWUf+7ypBv62I6b3Bb+T4nRG8Jp4DRipRum0
-	 KcRhYUt+eVg4saJtbAlR9Ts9sj1gtlv6QV/HwZoyqqPXFYSURjX+ZBM0ZKm4J2imsnH9r
-	 zf4KbXnblV+VxRqdTmrwiphTg8UuskNBdD6KJXkdihPsow8ZA93RFiCH4CieWXsmMHzKW
-	 Kn1G6OSp86DosjloUMoX6dMwe0KCA1hiH3Xhj4gOdXABnkJywTvLcYLVsyl5VvEeRcuO6
-	 B1TgwNjvnptt0lepU26/1lAXdyjgcy4ApXfWshLCU8ub+OYTVcEmzJCiWQ+CdLTdqLA==
+	t=1797897258;
+	b=2UlSi0tVjJgeyKle+xvXMZpH+jtaEQclQKnsDJwWpUHEPyywj96xkoSJwnzkozF7upHE
+	 cL2r5gT9GJX5yrwugPeGWRJxfSMwhallHvBw7dE/aHfMQVgEGy2+74TPrq8cztd3xDGDd
+	 1vJZYYemw/GjdCyxPfUTfqTomljhKITS8w8tc4ZusqIlYLUgNcnrDdZWVmDwRl+b/RnyO
+	 JEhtFgPjqw63ixGz1pDHKOzol27eZZCX2YVQOqAq9Xdcc5BmAlyQC81l9dukr96V3FcKj
+	 cMIQcD8hoSx6+0lG9UJW7hQaryMmKUKyKlV+zqcdyz2wc1/BKCY2JepJTDzDWPLUQZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897109;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=j26v4xTuSwaa9+WxIKXcmjmq6q9UucgNo3qdWCJjmrk=;
-	b=fO7pBsl+pRYM7FjqpiNqiHFa5t4ncKsRHlPiIx0hQy3Kkh4Los3RW/iWtdKK99N+l8Di
-	 fMFQk+91vN+I5wR/cBsdSGp/aGtk2HSnyJtH71N66Kwdu1Y2lXmkDtXj0EwmpZXGrzCov
-	 I0q5iC4KpiG62EqBo1Y1z+T0isuPpmAhr5gBsBzvx2agk6Kfed2jUBoY0mq7tm+NMUqud
-	 XpzjRNZU3M/Cm0ksFnatIsx8/m5VrTAL65lHaI6xhqfZn9h8y3GsMZ1YO28Q8ZH1ypBs8
-	 q4yegxqyght4S9miGBfYIYprtEtvydSO8iIyxMmgkTLBnjPy+/2Ca4so2r4GREyHGgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897258;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=g1NOWF4dBEwJ77cbGgJDXedXWaVuGzNXclwjZ1ecjfk=;
+	b=EmlMuJGqWFzO97aqlsaAvgyBPBm0oVjB2q6ZJAYooxdtL12SIifl27/mmf0I7kZghggR
+	 dKGZqFfy9hxPptXMMZRKtsygC2Clb9h9g1FTzkAB6rFB2lXfY4yPZbfuGdn8ntC5wWgid
+	 N1VOynrBCoUEYaxYNA9IC5GW0Xs3ho/CuQodVCGoiWhOaKxf6miKgXf18Ink32O2GERJ5
+	 Od6haJ9JjarycrmR9zPFIvMHmY6QVI9WEEa0xNlqubo16QrcpoBHo5YHkvAWbMU0MYTEA
+	 TjOCgdAgvxJyvSX9KEKcazHxlwDoSmhDhgVeAbVP3Bfv64bWn2nH4c68k4MR4uxbHFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dErsFCiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAqhXP2a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B704F606A333;
-	Mon, 21 Dec 2026 23:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB89F606A31A;
+	Mon, 21 Dec 2026 23:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dErsFCiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4281F000DB;
-	Mon, 21 Dec 2026 23:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAqhXP2a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ADD21F000D9;
+	Mon, 21 Dec 2026 23:54:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897109;
-	bh=j26v4xTuSwaa9+WxIKXcmjmq6q9UucgNo3qdWCJjmrk=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=dErsFCiT41br5Jfa4oZwE1NA52iPaSA6yTXh2kLjVbDYAZ9EaL+H+lOn67dNuz6FZ
-	 MyoJTpWFHCUix6xjJAAFkNzGna7N0wmJq1nN6rIO/wErkKZJ09JDmxJTp0lfyDiOL+
-	 71r4kdyMXGRSTxbVZDr5JpJIIDRqlcJrvRSKLAugpRoo3w41sQgYSPi7CBowGhN6d7
-	 Eczd2Amsfg5PuDwgN5WqEGJeWj/fGIXKTyoROHBKN9LtQfKiw6cl9yDvHq333hxNgf
-	 wj2AcilhfZ/Ag2ppOZhVmMrsigzSlfZkzk5afJkW0uYnG3kzMCpvOmUTG3pONN7lDP
-	 NtJ4/xWNekaBw==
-Content-Type: multipart/mixed; boundary="===============1639307182375671596=="
+	s=k20260515; t=1797897258;
+	bh=g1NOWF4dBEwJ77cbGgJDXedXWaVuGzNXclwjZ1ecjfk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IAqhXP2a8F9dUxlqH88DEr0C3h0M+qQt2pA1+TaXsorTFIThaSWqb37Ps0znNGt3M
+	 R3o7dx7+U+LdSG1skRKAQ/9quqcv0IHWKwi8VpcDglfoiGJOJy8m2+DcJKe5focy88
+	 qNGuH/JV/oJcmlWcsJ93RQiPF9bQZjpt0nXI4spInZr+bm9ZEZjOQCL20BSlY1EQ/v
+	 d9SUA89UdnBvxIODg9ewMhTxVOGhUpD24bRVcAaKDXfy/EUQGrT6BggOWsWkTraqAQ
+	 BRgTjkoF9U1icifQFTdcaFxSV46Vwg8Wz97xMvUcoXBbNm3jP1TLjN3X0ifvfBprvf
+	 tcSqNc+fzVQ+g==
+Subject: Re: [PATCH net-next 1/3] net: sched: limit dev_watchdog() scan to
+ real_num_tx_queues
+From: netdev-bot+sashiko@kernel.org
+To: hawk@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ tianyi.gao@linux.dev, jhs@mojatatu.com, jiri@resnulli.us, willemb@google.com,
+ ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
+ sdf@fomichev.me, bpf@vger.kernel.org, kernel-team@cloudflare.com,
+ simon.schippers@tu-dortmund.de, j.koeppeler@tu-berlin.de,
+ toshiaki.makita1@gmail.com, mkroemeke@cloudflare.com, matt@readmodwrite.com,
+ alex.austin@amd.com, andy.moreton@amd.com, linux-net-drivers@amd.com
+Date: Mon, 21 Dec 2026 23:54:16 +0000
+Message-ID: <179789725666.3133.7372184915120370867@kernel.org>
+In-Reply-To: <20261217225712.4006907-2-hawk@kernel.org>
+References: <20261217225712.4006907-2-hawk@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,71 +68,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <e852a48602613865b4838a5e5b2122208ac5aab7f737398e04992f25b1889881@mail.kernel.org>
-In-Reply-To: <20261221231643.4148390-6-priya13swarn@gmail.com>
-References: <20261221231643.4148390-6-priya13swarn@gmail.com>
-Subject: Re: [PATCH bpf-next 5/6] bpf: Give the union of spilled scalars to a stack read at a variable offset
-From: bot+bpf-ci@kernel.org
-To: priya13swarn@gmail.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,sdf@fomichev.me,netdev@vger.kernel.org,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 21 Dec 2026 23:51:46 +0000 (UTC)
 
---===============1639307182375671596==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> bpf: Give the union of spilled scalars to a stack read at a variable offset
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-TL;DR: Nit only: the comment above check_stack_read_var_off() may now be
-stale, since variable-offset 8-byte reads of spilled scalars are now detected
-and unioned. Could it mention that case?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
+- [Medium] This patch changes the dev_watchdog() loop bound in
+  net/sched/sch_generic.c:579 from num_tx_queues to real_num_tx_queues.
+- [Low] dev_watchdog() (net/sched/sch_generic.c:579) now uses
+  dev->real_num_tx_queues as its loop bound.
 
-[ ... ]
+--
 
-> @@ -4503,6 +4548,10 @@ static int check_stack_read_var_off(struct bpf_verifier_env *env, struct bpf_reg
->  	if (err)
->  		return err;
->  
-> +	if (size == BPF_REG_SIZE &&
-> +	    mark_stack_read_union(env, ptr_state, reg, off, dst_regno))
-> +		return 0;
-> +
->  	min_off = reg_smin(reg) + off;
->  	max_off = reg_smax(reg) + off;
->  	mark_reg_stack_read(env, ptr_state, min_off, max_off + size, dst_regno);
+net: sched: limit dev_watchdog() scan to real_num_tx_queues
 
-This isn't a bug, but is the comment above check_stack_read_var_off() still
-accurate after this change?
+This commit changes the loop in dev_watchdog() so it only checks the
+first real_num_tx_queues TX queues instead of all num_tx_queues. The goal
+is to skip work on devices that allocate many more queues than they use.
+The commit message notes that sfc EF10 and Siena with
+efx_separate_tx_channels=1 stop queues above real_num_tx_queues.
 
- * As opposed to check_stack_read_fixed_off, this function doesn't deal with
- * filling registers (i.e. reads of spilled register cannot be detected when
- * the offset is not fixed). We conservatively mark 'dst_regno' as containing
- * SCALAR_VALUE. A fixed offset gets here only for a part of a spilled
- * pointer, see check_stack_read().
+> diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+> index d2e0d20f3ba1c..2caff3468c387 100644
+> --- a/net/sched/sch_generic.c
+> +++ b/net/sched/sch_generic.c
+> @@ -576,7 +576,7 @@ static void dev_watchdog(struct timer_list *t)
+>  			unsigned long trans_start;
+>  			unsigned long oldest_start = jiffies;
+>
+> -			for (i = 0; i < dev->num_tx_queues; i++) {
+> +			for (i = 0; i < dev->real_num_tx_queues; i++) {
 
-With this patch, an 8-byte read where every possible offset is the start of
-a slot holding an 8-byte spilled scalar does detect the spilled registers
-and returns early with their union:
+[Severity: Medium]
+Does this remove TX hang recovery for sfc EF10 and Siena when
+efx_separate_tx_channels=1 (or efx_siena_separate_tx_channels=1) is set?
 
-    if (size == BPF_REG_SIZE &&
-        mark_stack_read_union(env, ptr_state, reg, off, dst_regno))
-            return 0;
+In that mode, efx_allocate_msix_channels() sets n_tx_channels to about
+n_channels / 2 and does:
 
-mark_stack_read_union() reads ss->spilled_ptr for each candidate slot, which
-is the case the comment says cannot be detected.
+    efx->tx_channel_offset =
+        n_channels - efx->n_tx_channels;
 
-Could the comment mention this spilled-scalar union case, and that it is
-limited to 8-byte reads of full 8-byte scalar spills?
+efx_set_channels() then calls:
 
+    rc = netif_set_real_num_tx_queues(efx->net_dev, efx->n_tx_channels);
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+But efx_init_tx_queue_core_txq() in drivers/net/ethernet/sfc/tx.c maps
+each core_txq to the raw channel number:
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50924760826
---===============1639307182375671596==--
+    /* Must be inverse of queue lookup in efx_hard_start_xmit() */
+    tx_queue->core_txq =
+        netdev_get_tx_queue(efx->net_dev,
+                            tx_queue->channel->channel);
+
+efx_siena_init_tx_queue_core_txq() in drivers/net/ethernet/sfc/siena/tx.c
+has the same mapping, and adds n_tx_channels for HIGHPRI.
+
+Because of this, every queue that efx_tx_maybe_stop_queue() stops with
+netif_tx_stop_queue(txq1->core_txq) has an index at or above
+real_num_tx_queues. With 16 channels, real_num_tx_queues is 8 and the
+driver stops queues 8 to 15.
+
+Before this patch, dev_watchdog() scanned those queues. A stalled ring
+would time out, and efx_watchdog() would schedule a RESET_TYPE_TX_WATCHDOG
+reset. After this patch the loop never reaches those indices, so
+efx_watchdog() is never called. A stuck TX ring then stays stuck, and
+nothing is logged.
+
+The commit message calls this "an existing sfc bug". The wrong mapping is
+old, but losing the watchdog coverage is new with this change.
+ef100_tx_init() already subtracts the offset:
+
+    tx_queue->core_txq =
+        netdev_get_tx_queue(tx_queue->efx->net_dev,
+                            tx_queue->channel->channel -
+                            tx_queue->efx->tx_channel_offset);
+
+Could the same fix for sfc/tx.c and sfc/siena/tx.c go in as a patch
+ordered before this one? Then this core change could not be applied or
+backported without it. The later patches in the series do not touch sfc,
+so the problem is still there at the end of the series.
+
+[Severity: Low]
+Is this a new data race on dev->real_num_tx_queues?
+
+dev_watchdog() runs in timer softirq context and holds only
+dev->tx_global_lock. netif_set_real_num_tx_queues() writes the field with
+a plain store under RTNL or the netdev instance lock, and never takes
+tx_global_lock:
+
+net/core/dev.c:netif_set_real_num_tx_queues() {
+    ...
+        dev->real_num_tx_queues = txq;
+    ...
+}
+
+The old bound, num_tx_queues, never changes after allocation, so the
+old read could not race. Now an ethtool set_channels call that overlaps
+a watchdog run, with carrier still up, could be reported by KCSAN.
+
+The effect looks harmless. The value is an aligned unsigned int and is
+never larger than num_tx_queues, so netdev_get_tx_queue() stays inside
+_tx. A reload in the middle of the loop can only end the scan early or
+extend it to an index that is still valid.
+
+Would it make sense to read READ_ONCE(dev->real_num_tx_queues) into a
+local variable once, before the loop?
+
+>  				struct netdev_queue *txq;
+>
+>  				txq = netdev_get_tx_queue(dev, i);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217225712.4006907-1-hawk%40kernel.org
