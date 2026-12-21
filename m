@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875266;
-	b=y37niPsEoI96y5FEo6t1M6oEuZ207RtiXAX+/2NgdigHfNl0f8nLmS2/ZVwfuEWLYami
-	 EyMSr2fnpenwS2c0Tyb2De9OvGdcOwfeJsDoptfkkAjsQgUp8JhQzKRdXZASLfGK+bzz/
-	 FOOJG3NQ3p7aZnC0A+Aa2cJGtC2NMgKLytgk1BB+0t2v4teFPV/a+GjbiYUZ82NRSg65x
-	 kJzDRiVzQtcrRFKdf27qzhLcBvUKY3iWiXavR5mwbkhNNVGIFfsNTSfXUvmi9x5LAxpCv
-	 3S1C06mC32zwIYQG79vQdaGlBvObJA9zIkrTtECFC/9GuyxfGzG4BLOGHRa+byx3lAw==
+	t=1797875285;
+	b=Otvw8PB2yDnzacATxwQvigPBt5+NKHw7+K4MeHARvNeBfj6Red/IrEDL0xISuo85L3db
+	 +n6blkAjhbtwdBGG/cveWa67ER9EOEWZrSbOImG1qsIQ1Uhy8chLmPY4iunFrnZ6JR/js
+	 jkYl0Y0HjxdD7wyyRC0Zzuzv2kMDFsd4drw45Pm97RscM7I/TjL49p/ZjCy5bbm+qd0sn
+	 xlbEJgZBQrqHgVeEq6JiDt43p+l+md2H34K+sfxisBXpPClxhDgMydR46vX49pGp+gwzi
+	 gm7NrfOgp99fwiANUPHOhbCv7Y/aw+P7fP8sd6WmsVpIoSJbd1WC2l2h2lUCoM0fcJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=0spWi6LJJmaF3iqtaxmG48clr+lgMEaQ34rgFXMO2Ec=;
-	b=KHH0JoGHLHyS8SYxthvrqp+P0btG2larelpWBI29OmssIh0ZLxoRFIkYZ39PoQLZBgT+
-	 nrPpoIH728iTuP99/mtVzPZIOtJ0Vl2qhaPoi/ug2B+GjORm2FZ078TqIDoK48wFJjVD/
-	 y6FU6SS0JcAzlix9RCWvls3AmnrYYo91jlHW8SkTjgZPNzoUSfbtOp+WkuAq0hFRvPq3b
-	 u097EVLPBL/+mHaMBpOrmNT26uI7goVQTkOPSHdE22WiM16mzqenLF6ad76FuUwlcGrAE
-	 MtqTLUhmpfRiFFdzvOX9adCAtRW1xXTvXlQsbvRVpx92nPmBO/tCDVziEPB+Kl0e9qA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
+	b=FNdF5Adj75saZfbFcVUiFzzb065BVQqp2yTFFmh6BvedXdpALuqh4IuEPGIy0Udwiwc0
+	 Btj1zKMTxJ42PT2XRkZ3GPXzPFga0VAvn643AP/pSrE6vbR9X1AAtPnC8+Uso6BfdrZJS
+	 cAznzx8pizxz+ruOxjCUEjU9+M6KitIYsHVbio4k6N3dmPfLcrQQ1H/ri4qjnUOLO/CpV
+	 CtkyKG3lXOVxwoEHELTb3PvXFoZHlQtv8EIZCBg8ZraMxX/kYx6Zac1vCSqxrp5t2hqQ5
+	 Gl/4uSvRuDInLPf/OuvltQmcIPxSpbIbLbEOqJrupsFxWTngLAi1NM9ZhtapKjeaU9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GsUKTNS/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA30606BA4C;
-	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAD3619A0E5;
+	Mon, 21 Dec 2026 17:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsUKTNS/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D22C1F000E4;
-	Mon, 21 Dec 2026 17:47:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4569C1F00AC4;
+	Mon, 21 Dec 2026 17:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875265;
-	bh=0spWi6LJJmaF3iqtaxmG48clr+lgMEaQ34rgFXMO2Ec=;
+	s=k20260515; t=1797875285;
+	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GsUKTNS/C+0qA/+iIhusilkUTmTpptPoFkOWnWWCexP8zuir96rtu3QAaMlHagEN1
-	 Z9n6ivR0O1MIwCVjBEqRSBuM2RWagwCqLaf0Xccu7pquomKO6x1CpFmfminudRODHJ
-	 xQFutOZ3IZ/fG+INbKRSX7SrgiBEnBecefj0oFUEONaNtDJNjX3ZSDHk72OOZ4zvSP
-	 ElMRwSttAZiMbKI0OWwhF4wIxBGjUCX0wN+hmegJ/dK/mxFdhf1FMW8+3CdEVw9h3b
-	 q/Rg+qKP+ZTE3LIOukySekWW/+flTurqG3U9hRnF5H7LdAQzfFF6yVPLOYWflZA1/m
-	 Ff4bv+utaD0+g==
+	b=EaTT0QwLPvj5zaR+VcXKTPUlabpk+Kdr0CwZDbTQ2WSxjaGITHwTqXU2FBHWKPjbR
+	 XGlkiwNdy3Yd7DVMmRofgeuAQdLOwkkFgNOoLHiwvpwmRowsfSHuHz3n/903IhAsC6
+	 0kcbDZ3RM4vGp5yiWngsbbrMiNVbS623HVSCpSwtxc7733UkyN01Fz5UH+mSvFJcKn
+	 zIWRYgs89lr5fuQN4KGRxHNuEYGdSyI6YNtq6mmmNUStS4PDP3Qh/PPcckPOzBiLGj
+	 E1eDO8LOhTaTpFFknh2yfDwnlfgl7aQkU0r+2AgD0/Vz+DpeinlGtTQ77e5emh60pN
+	 0VdaWFyiMdixg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nathan Whitehorn <nwhitehorn@pa.msu.edu>,
-	=?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	nicolas.ferre@microchip.com,
-	claudiu.beznea@microchip.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: macb: Poll for link state changes when using the internal PCS.
-Date: Mon, 21 Dec 2026 12:07:22 -0500
-Message-ID: <20261221171316.1184659-1127-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: fix potential channel crash
+Date: Mon, 21 Dec 2026 12:07:31 -0500
+Message-ID: <20261221171316.1184659-1136-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,313 +68,411 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nathan Whitehorn <nwhitehorn@pa.msu.edu>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 456a389f594a1a46a2913cf082579a9ceec481eb ]
+[ Upstream commit abc142dab56c649ec11ec3615f2b3b6f50478de5 ]
 
-When used with an offboard transceiver (e.g. an SFP), link state needs
-to be measured at the PCS rather than an onboard PHY. Poll the link
-state when the PCS is active to allow the kernel to detect link state
-changes in this case.
+If wmediumd is used together with a hwsim radio that has
+channel contexts enabled, the channel pointer can be NULL.
 
-Signed-off-by: Nathan Whitehorn <nwhitehorn@pa.msu.edu>
-Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>
-Link: https://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Track the frequency so we don't need it at that point,
+avoiding the crash but still reporting the right freq.
+
+Link: https://patch.msgid.link/20260911154632.44cf5d8492c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Linux **v7.3.6** at `1a0388846138` already supports reading in-band
-SGMII link state from the Cadence GEM’s internal PCS. The driver neither
-requests periodic reads nor forwards PCS link-change interrupts to
-phylink. If the physical link comes up after the initial check and no
-PHY event follows, the kernel can leave a working port marked down.
-Commit `456a389f594a` fixes that existing path with one line. It applies
-cleanly, and the patched driver object compiled against this checkout.
-[Driver initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:1023) · [Phylink polling
-condition](/home/sasha/linux-cve/drivers/net/phy/phylink.c:979)
+Backport `abc142dab56c` to the checked-out **Linux v7.3.6** tree. Its
+transmit-status handler can pass a NULL radio-wide channel to the
+monitor even though the frame was transmitted on a valid channel. The
+patch saves the frequency with the frame, so both the frame report and
+its ACK report use the correct value. It applies cleanly, and the
+patched driver compiled against this checkout. [Local completion
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 | **Subsystem** `net: macb:`. **Action** “Poll.” The stated intent
-is to detect link transitions at the internal PCS when an offboard
-transceiver supplies link state. |
-| 1.2 | `Signed-off-by: Nathan Whitehorn <nwhitehorn@pa.msu.edu>` ·
-`Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>` · `Link:
-https://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
-trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-or stable Cc. |
-| 1.3 | The body describes missed link-state changes with an offboard
-transceiver such as an SFP. It identifies the PCS as the status source
-and polling as the remedy. It gives no affected version, crash trace, or
-reproducer. |
-| 1.4 | This is a functional fix despite the neutral verb. The driver
-already knows how to read link status. The missing operation is
-arranging another read after initialization. [Original submission](https
-://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu) |
+| 1.1 | **Record:** Subsystem `wifi: mac80211_hwsim`. Action `fix`. The
+claimed intent is to prevent a channel-related crash during monitoring.
+|
+| 1.2 | **Record:** The complete trailer list is `Signed-off-by:
+Johannes Berg <johannes.berg@intel.com>` and one `Link:` to the
+[original submission](https://patch.msgid.link/20260911154632.44cf5d8492
+c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid). |
+| 1.3 | **Record:** The author identifies wmediumd operating with a
+channel-context radio, a potentially NULL channel pointer, and a crash.
+The proposed fix tracks the transmit frequency. The message gives no
+affected release, crash trace, or test result. |
+| 1.4 | **Record:** This is an explicit crash fix. Tracking frequency
+also preserves the information the monitor needs to report the frame
+correctly. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 | `drivers/net/ethernet/cadence/macb_main.c`, **+1/−0**, one hunk
-in `macb_mii_probe()`. |
-| 2.2 | Before the change, probe installs the SGMII PCS operations and
-leaves `poll` false. Afterward it sets `bp->phylink_sgmii_pcs.poll =
-true`. Phylink arms its existing timer when this PCS is selected and the
-configured link mode is `MLO_AN_INBAND`. |
-| 2.3 | **Link-state notification bug.** MACB has a status reader but no
-call to `phylink_pcs_change()` or `phylink_mac_change()`. Its existing
-`poll_fixed_state` setting is consumed in fixed-link mode. It does not
-schedule checks for an in-band link. [PCS reader](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:573) · [Fixed-link timer
-condition](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2490) |
-| 2.4 | The fix uses the documented PCS flag and existing timer,
-workqueue, and status decoder. The direct cost is a periodic wakeup,
-nominally once per second while polling. Wake-on-LAN is the material
-regression concern, assessed below. [PCS flag](/home/sasha/linux-
-cve/include/linux/phylink.h:482) · [Timer callback](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:1759) |
+| 2.1 | **Record:** One file,
+`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 14 insertions
+and 12 deletions across six functions. The ordinary three-line-context
+diff contains 92 changed and context lines. |
+| 2.2 | **Record:** Hunks 1–4 change `mac80211_hwsim_monitor_rx()` and
+`mac80211_hwsim_monitor_ack()` to accept a frequency and write it into
+their radiotap headers. Hunk 5 saves `channel->center_freq` in the
+original skb’s `rate_driver_data[1]`. Hunks 6–7 update the synchronous
+RX and ACK callers to pass their transmit channel’s frequency. Hunks
+8–11 declare and recover the saved frequency in the completion handler,
+move the skb control-block lookup ahead of status clearing, and pass the
+value to both monitor calls. |
+| 2.3 | **Record:** The bug is a NULL dereference on the normal
+completion path. Channel-context TX can select `chanctx_conf->def.chan`
+while `data->channel` is NULL. Completion currently passes
+`data2->channel` to helpers that dereference it when the monitor is
+running. The frame-report call occurs before the ACK decision, so the
+crash does not require an acknowledged frame. |
+| 2.4 | **Record:** The fix records the same `u32` frequency already
+sent in `HWSIM_ATTR_FREQ`. Slot 0 retains the cookie. Slot 1 has room in
+the existing driver-private array, and completion copies it to a local
+variable before `ieee80211_tx_info_clear_status()` wipes the array. Both
+radiotap fields retain their existing little-endian encoding. Regression
+risk is low. [TX frequency](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1708) · [TX
+control-block layout](/home/sasha/linux-cve/include/net/mac80211.h:1417)
+· [Status clearing](/home/sasha/linux-cve/include/net/mac80211.h:1518) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 | Blame distinguishes two dates. `8876769bf936` introduced the
-separate SGMII PCS object in v5.17. `7f44b2acc5a1` introduced functional
-SGMII in-band status reporting in v7.1, replacing a callback that always
-reported link down. The latter is where the missing notification matters
-for the current implementation. |
-| 3.2 | There is no `Fixes:` target. I checked the status-reader commit
-directly and verified that it is an ancestor of local `HEAD`. |
-| 3.3 | `8fab174b78f7` added fixed-link polling. `d3549e2b4818` added
-SGMII in-band capability reporting, and `348baefbb635` made in-band
-negotiation the SGMII default where applicable. All appear in local
-history. The recent file history also contains TX, PTP, and probe-
-cleanup fixes. |
-| 3.4 | The author-limited Cadence history returned Nathan Whitehorn’s
-polling patch and its 1000BASE-X companion. Local `MAINTAINERS` lists
-reviewer Théo Lebrun as the MACB maintainer and Conor Dooley as
-reviewer. [MACB maintainership](/home/sasha/linux-cve/MAINTAINERS:4304)
-|
-| 3.5 | The candidate is patch **1/2**. Its immediate upstream child,
-`f342b1208f8d`, adds 1000BASE-X selection and autonegotiation support.
-That feature is absent locally. The polling change works independently
-for the SGMII mode this checkout already selects. [Local PCS
-selector](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:952) |
+| 3.1 | **Record:** Blame identifies two origins. `e75129031f1c` moved
+frame monitoring into deferred completion, first present in v7.2. The
+ACK call dates to `c0e30763f7ef`, first present in v3.13, whose
+rationale assumed wmediumd lacked multichannel support. `361c3e0485c7`,
+first present in v3.15, allowed a **single-channel** radio to use
+channel contexts. All three changes are ancestors of this checkout. |
+| 3.2 | **Record:** The candidate has no `Fixes:` trailer. The
+originating diffs and release ancestry above were checked directly. |
+| 3.3 | **Record:** Local file history includes `f15350104130` for TX-
+status link reporting, `3dc723ac78a6` for TX-info length validation, and
+`87840d4a3a21` for receive handling during stop. The current completion
+handler still contains both radio-wide channel uses. |
+| 3.4 | **Record:** Johannes Berg is the listed maintainer for this
+driver and a regular contributor. His local history includes
+`87840d4a3a21` and `847f7ead7bdc` in hwsim.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 3.5 | **Record:** The private storage, cookie handling, pending queue,
+and both monitor helpers exist locally. The candidate works as the first
+patch of its series and applies independently. |
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 | `b4 dig` matched v6 by patch ID. The retrieved threads cover v1
-through v6. Andrew Lunn requested a separate polling patch and later
-requested clearer wording. Lebrun verified a link interrupt on onboard
-SGMII hardware when unmasked and reviewed the polling approach.
-Whitehorn deferred interrupt handling. V6 was a rebase without
-functional changes. I found no human NAK or stable nomination for the
-final polling patch in those threads. [Lunn’s review](https://lore.kerne
-l.org/netdev/a060301e-24c4-4f83-8720-ddc3936a9352@lunn.ch/) · [Lebrun’s
-review](https://lore.kernel.org/netdev/DKH9MEANKO19.1B5B9Y1V1YEXY@bootli
-n.com/) |
-| 4.2 | `b4 dig -w` identified `netdev`, Lebrun, Dooley, Charles Perry,
-Andrew Lunn, Jakub Kicinski, Paolo Abeni, and Whitehorn. Lebrun supplied
-the candidate’s review trailer. |
-| 4.3 | Whitehorn reported that link transitions went undetected after
-initialization without polling. He reported testing the **series** on
-Microchip PolarFire SoC with copper, fiber, and GPON SFPs. I found no
-independent count of affected users or separate hardware test of patch 1
-on v7.3.6. [Author’s observation](https://lore.kernel.org/netdev/ab0883e
-3-fc15-41f7-a851-07bc4697aa42@pa.msu.edu/) · [Test report](https://lore.
-kernel.org/netdev/20260922151429.23272-1-nwhitehorn@pa.msu.edu/) |
-| 4.4 | Earlier review raised two pertinent questions about patch 1.
-Whitehorn explained that he lacked 10G hardware and had scoped the
-change to the gigabit PCS. He also acknowledged uncertainty about
-polling while Wake-on-LAN is armed. The 1000BASE-X advertisement and
-restart revisions concern patch 2. [Polling review](https://lore.kernel.
-org/netdev/20260818131419.191979-1-pabeni@redhat.com/) · [Author’s respo
-nse](https://lore.kernel.org/netdev/621e5f0f-8fba-4912-8e94-
-825bb70ddcdf@pa.msu.edu/) |
-| 4.5 | Targeted stable-list searches produced no matching discussion.
-Archive requests also returned HTTP errors, so a comprehensive absence
-of prior discussion is **unverified**. This does not affect the
-technical assessment. |
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID. It found v1,
+posted September 11, 2026, as patch 1/2. The retrieved thread contains
+the two submissions and no review replies, objections, revision
+requests, or stable nominations. [Original
+thread](https://lore.kernel.org/linux-wireless/20260911154632.44cf5d8492
+c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid/) |
+| 4.2 | **Record:** `b4 dig -w` and the message headers identify `linux-
+wireless@vger.kernel.org` and Johannes Berg at his `sipsolutions.net`
+and Intel addresses. The maintainer authored the patch. Independent
+review is unverified. |
+| 4.3 | **Record:** The link leads to the patch submission. The wireless
+archive search returned the series. I found no separate incident report,
+sanitizer trace, or affected-user count. |
+| 4.4 | **Record:** Patch 2/2, `41416127e37e`, changes which skb is
+reported and adds a monitor-suppression attribute. Neither is needed to
+save and recover the transmit frequency. [Companion submission](https://
+patch.msgid.link/20260911154632.c06da6d18055.Iaba24acec4c5765fbad7737641
+8b17d1b863791b@changeid) |
+| 4.5 | **Record:** Exact-subject and date-limited underlying-bug
+searches found no matching stable-list discussion. The broader search
+surfaced unrelated hwsim patches. No stable-specific endorsement or
+objection was verified. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 | `macb_mii_probe()` is the only modified function. |
-| 5.2 | `macb_mii_init()` calls it on both its MDIO-bypass and
-registered-bus paths. `macb_probe()` calls `macb_mii_init()` during
-platform-device probe. The assignment runs during initialization.
-[Direct callers](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:1125) |
-| 5.3 | `macb_mii_probe()` initializes the PCS objects and calls
-`phylink_create()`. At runtime, the selected callback
-`macb_pcs_get_state()` reads `PCSSTS` and `PCSANLPBASE` and passes both
-to `phylink_mii_c22_pcs_decode_state()`. |
-| 5.4 | Opening the interface reaches `macb_open()` →
-`macb_phylink_connect()` → `phylink_start()`. Initial configuration
-selects the PCS. With the patch, the timer queues `phylink_resolve()`,
-which samples the PCS in active in-band mode and updates carrier on a
-transition. A firmware-configured in-band link can start without a PHY
-handle. Users can observe carrier through sysfs. [Open
-path](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:3206) · [PHY connection
-rules](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2303) ·
-[Resolver](/home/sasha/linux-cve/drivers/net/phy/phylink.c:1646) ·
-[Carrier reporting](/home/sasha/linux-cve/net/core/net-sysfs.c:307) |
-| 5.5 | The MediaTek Lynxi PCS uses the same `.poll = true` mechanism.
-Within MACB, the 10GBASE-R interface selects the separate USX PCS and
-reads a different status register. Its behavior is outside this hunk.
-[Lynxi example](/home/sasha/linux-cve/drivers/net/pcs/pcs-mtk-
-lynxi.c:350) · [USX reader](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:535) |
+| 5.1 | **Record:** The six modified functions are
+`mac80211_hwsim_monitor_rx`, `mac80211_hwsim_monitor_ack`,
+`mac80211_hwsim_tx_frame_nl`, `mac80211_hwsim_tx_frame_no_nl`,
+`mac80211_hwsim_tx`, and `hwsim_tx_info_frame_received_nl`. |
+| 5.2 | **Record:** `monitor_rx` is called by `tx_frame_no_nl` and the
+completion handler. `monitor_ack` is called by `tx` and the completion
+handler. Both `tx_frame_*` functions are called by `tx` and
+`mac80211_hwsim_tx_frame`. `tx` is a mac80211 driver callback and is
+called by `ieee80211_hwsim_wake_tx_queue`. Generic netlink and the
+virtio receive dispatcher both call the completion handler. |
+| 5.3 | **Record:** The netlink TX helper sends the frame description
+and queues the original skb. Completion unlinks the cookie-matched skb
+under the pending-queue lock, reports it to the monitor, and calls
+`ieee80211_tx_status_irqsafe()`. The monitor helpers allocate or copy a
+report skb and deliver it through `netif_rx()`. |
+| 5.4 | **Record:** The userspace path is reachable during ordinary
+wmediumd operation. Radio creation permits channel contexts with one
+channel, while wmediumd registration checks the channel count.
+Consequently, registration can succeed for a radio whose transmit path
+uses a context-specific channel. [Radio
+configuration](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6838) ·
+[Registration check](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6611) |
+| 5.5 | **Record:** The synchronous path already uses the frame’s
+selected channel. The sibling cloned-frame receive handler separately
+handles channel contexts and checks for a missing channel before its
+fallback frequency dereference. [Cloned-frame
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6488) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 | Exact local tag **v7.3.6**. The SGMII selector, functional
-status reader, in-band configuration, and phylink polling API are
-present. The driver’s polling assignment is missing. |
-| 6.2 | **Clean apply.** `git apply --check --verbose` accepted the
-upstream diff. I applied it to a temporary copy of this checkout’s
-driver and built `macb_main.o` successfully with the checkout’s x86-64
-build configuration. No backport adjustment was needed. |
-| 6.3 | Targeted local history and source searches found fixed-link
-polling and the in-band status reader. Neither supplies a periodic in-
-band check or a forwarded PCS link interrupt. |
+| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both unsafe arguments are present in this checkout at
+lines 6444 and 6474. [Frame report](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444) · [ACK
+report](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6474) |
+| 6.2 | **Record:** `git apply --check --index` passed for the upstream
+diff. I also applied it to a temporary copy of the exact `HEAD` sources
+and compiled the combined x86-64 `mac80211_hwsim.o`. No adaptation was
+needed. |
+| 6.3 | **Record:** A path-limited history search and direct inspection
+found no equivalent local repair. The local driver stores the cookie but
+does not save a per-frame frequency for completion. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 | **IMPORTANT**, hardware-specific Ethernet connectivity.
-`CONFIG_MACB` builds the Cadence driver and selects PHYLINK.
-[Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/cadence/Kconfig:22)
-|
-| 7.2 | The latest 20 local Cadence changes show active maintenance
-across TX handling, PTP, queue configuration, and probe error paths. |
+| 7.1 | **Record:** **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` is the
+optional simulated-radio driver used to test the mac80211 networking
+stack. Exposure is specific to hosts using that driver. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
+| 7.2 | **Record:** The subsystem is active. The latest 20 local
+virtual-wireless changes include fixes to TX status, queue draining,
+userspace message validation, and shutdown handling. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 | The beneficiaries are users of PCS-capable Cadence GEM hardware
-using SGMII in-band status, particularly when no independent PHY event
-prompts another sample. |
-| 8.2 | A link changes after phylink’s initial sample. In the absence of
-another notification, carrier can remain stale until some other event
-schedules resolution. Physical disconnect or reconnect suffices on an
-affected link. I found no evidence of an unprivileged software-only
-trigger or a measured occurrence rate. |
-| 8.3 | **HIGH for availability of the affected port.** In particular, a
-missed recovery can leave carrier down on a usable link. MACB’s link-up
-callback enables RX/TX and wakes the transmit queues. [MAC link-up
-path](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:947) |
-| 8.4 | **Benefit outweighs risk.** Normal interface shutdown
-synchronously deletes the timer. The qualification is that
-`macb_suspend()` skips `phylink_stop()` when Wake-on-LAN is enabled.
-Polling adds an opportunity for a link transition to run MAC callbacks
-during that interval. The control flow is verified. An actual wake
-failure is unverified. [Phylink stop](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:2510) · [MACB suspend](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:6149) |
+| 8.1 | **Record:** The affected population is hwsim users monitoring
+simulated wireless traffic, including test hosts running wmediumd with
+channel-context radios. |
+| 8.2 | **Record:** A valid TX completion can reach the dereference when
+the radio-wide channel is NULL, the monitor is running, and report
+allocation succeeds. This follows from the configured state without a
+timing race. Wmediumd registration requires `CAP_NET_ADMIN` in the
+relevant network namespace’s owning user namespace, and ordinary netlink
+completions must match the registered sender. Incident frequency and
+independent unprivileged setup are unverified. [Netlink
+permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 | **Record:** **CRITICAL under the requested oops
+classification.** The handler can dereference NULL in kernel context. A
+host panic was not observed, and the evidence does not establish
+privilege escalation or data corruption. |
+| 8.4 | **Record:** Benefit is high for affected test hosts. Risk is low
+because the patch carries one scalar through existing per-skb storage,
+preserves the cookie and queue locking, and leaves the userspace
+interface intact. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
+**9.1 Record:** The evidence for backporting is a reachable kernel fault
+in local code, correct per-frame frequency reporting, a clean
+application, and successful build and focused data-path checks. The
+considerations against are limited exposure and the absence of an end-
+to-end runtime test. Independent incident frequency and external testing
+remain unverified.
+
+| 9.2 Record: stable criterion | Result |
 |---|---|
-| 9.1 | **For backporting:** an existing supported mode can miss carrier
-transitions, the maintainer reviewed the fix, the author reported
-hardware testing of the series, and the exact one-line change applies
-and compiles. **Against:** periodic work on affected ports and the Wake-
-on-LAN interaction. **Unresolved:** standalone v7.3.6 hardware testing,
-Wake-on-LAN results, and field prevalence. |
-| 9.2 | **1. Correct and tested — PASS.** The code uses the existing
-phylink mechanism, with series-level hardware testing and a local object
-build. **2. Real user-visible bug — PASS.** Carrier can remain stale.
-**3. Important issue — PASS.** A usable network port can remain down.
-**4. Small and contained — PASS.** One driver initialization line. **5.
-No new feature or API — PASS.** SGMII status reporting already exists
-locally. **6. Applies locally — PASS.** Exact diff checked and compiled.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 | No exception category is needed. This qualifies as a driver
-correctness fix. |
-| 9.4 | Backport `456a389f594a` on its own to the checked-out tree. Its
-benefit here is reliable carrier detection for existing SGMII links. |
+| Obviously correct and tested | **PASS.** The selected TX frequency
+survives through completion. The driver compiled, and a focused test
+verified frame and ACK frequency reporting across status clearing. |
+| Fixes a real user-affecting bug | **PASS.** A supported hwsim
+configuration reaches a NULL channel dereference with the monitor
+running. |
+| Important issue | **PASS.** Kernel oops in the simulated-radio
+transmit-status path. |
+| Small and contained | **PASS.** One driver file, 26 changed lines, 92
+lines including ordinary diff context. |
+| No new feature or API | **PASS.** The patch changes driver-private
+storage and internal helper arguments. |
+| Applies to this tree | **PASS.** Exact upstream diff accepted and
+patched driver object built on v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary crash fix under the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8).
+
+**9.4 Record:** Backport the candidate alone to v7.3.6. The companion
+patch is unnecessary for this fix.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the Makefile, HEAD, and exact tag. A path-limited subject
-search located `456a389f594a`. Read the full Git message and compared
-all four trailers with the supplied candidate. |
-| 2 | `git show --numstat` and the full diff confirmed one insertion.
-Inspected the probe, PCS selector, `.poll` definition, timer gates, and
-fixed-link branch. |
-| 3 | Line-limited `git blame`, `git show`, tag snapshots, and `git
-merge-base --is-ancestor` established the PCS-object and status-reader
-history. Path-limited file, author, and subject logs identified related
-commits. Inspected the parent relationship and diff of `f342b1208f8d`. |
-| 4 | The first `b4 dig` received HTTP 503. A retry matched the exact
-patch ID. Ran `b4 dig -a`, `-w`, and `-m`, then read the original, v2,
-and v3–v6 discussions. Direct web and stable-archive requests returned
-access errors or no matches. An initial standalone b4-library query also
-failed without initialized configuration. The configured query recovered
-the series results. Stable-list coverage remains incomplete. |
-| 5 | Semcode was unavailable. Scoped `git grep`, `rg`, and source reads
-traced probe, interface open, PHY attachment, PCS selection, polling,
-resolver work, carrier updates, and PHY notifications. Compared fixed-
-link, USX, and Lynxi behavior. |
-| 6 | Checked local source and history for equivalent fixes. Ran `git
-apply --check`, applied the diff under `/tmp`, and compiled the patched
-`macb_main.o`. Confirmed the tracked driver and phylink sources match
-HEAD. |
-| 7 | Read Cadence Kconfig, Makefile, `MAINTAINERS`, and the latest 20
-path-limited subsystem commits. |
-| 8 | Traced carrier changes to MAC queue and RX/TX control. Inspected
-timer teardown, both suspend branches, and the Wake-on-LAN review. The
-host had no MACB-driven interface for a local cable or wake test. |
-| 9 | Compared those findings with the local stable rules. The
-assessment credits the reported hardware test at series scope and the
-local test at compile scope. |
+- **Phase 1:** Located the upstream object by path-limited subject
+  search and read its full message and trailers with `git show`. The
+  initial searches of local `master` and `HEAD` had no subject match.
+  The mainline release-candidate history supplied the exact object.
+- **Phase 2:** Read the complete diff, counted its hunks and context,
+  and checked the frequency type, radiotap fields, private-array
+  capacity, and status-clearing implementation against the checkout.
+- **Phase 3:** Ran line-limited `git blame`, inspected the originating
+  diffs, checked ancestry against `HEAD` and the bounding release tags,
+  and searched path-limited file, author, and function history.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  archived messages. Direct HTML retrieval failed, but the public-inbox
+  mbox endpoint returned the thread and answered the wireless and stable
+  searches.
+- **Phase 5:** Traced definitions, callers, pending-queue operations,
+  radio configuration, sender checks, and virtio dispatch in the source.
+  Semcode was unavailable, so the call review used repository searches
+  and direct source reads.
+- **Phase 6:** Verified the tag, commit, Makefile version, exact
+  application against the index and worktree, and successful build of
+  the combined driver object from patched temporary sources. The tracked
+  driver files remained untouched.
+- **Phase 7:** Checked `MAINTAINERS`, driver Kconfig, hwsim
+  documentation, and the latest 20 path-limited subsystem changes.
+- **Phase 8:** Checked the monitor-running and allocation guards,
+  channel selection, netlink capability check, and registered-sender
+  check. A focused userspace test using the local kernel types, the
+  patch’s frequency operations, and the actual status-clearing helper
+  passed two pairs of frequencies completed in reverse order. Both frame
+  and ACK fields retained the expected values.
+- **Phase 9:** Compared the results with the checkout’s stable rules.
+  **Unverified:** end-to-end wmediumd execution on a booted patched
+  kernel, an independently observed crash or panic, and the number of
+  affected users.
 
 **YES**
 
- drivers/net/ethernet/cadence/macb_main.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../wireless/virtual/mac80211_hwsim_main.c    | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index ab9f6f25cd6a6..f8b16e342a5e2 100644
---- a/drivers/net/ethernet/cadence/macb_main.c
-+++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -1025,6 +1025,7 @@ static int macb_mii_probe(struct net_device *netdev)
- 	struct macb *bp = netdev_priv(netdev);
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index bcc24eb87107d..7b9843dc233af 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -1337,7 +1337,7 @@ mac80211_hwsim_get_tx_rate(struct ieee80211_hw *hw,
  
- 	bp->phylink_sgmii_pcs.ops = &macb_phylink_pcs_ops;
-+	bp->phylink_sgmii_pcs.poll = true;
- 	bp->phylink_usx_pcs.ops = &macb_phylink_usx_pcs_ops;
+ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ 				      struct sk_buff *tx_skb,
+-				      struct ieee80211_channel *chan)
++				      u32 freq)
+ {
+ 	struct mac80211_hwsim_data *data = hw->priv;
+ 	struct sk_buff *skb;
+@@ -1369,7 +1369,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ 	hdr->rt_tsft = __mac80211_hwsim_get_tsf(data);
+ 	hdr->rt_flags = 0;
+ 	hdr->rt_rate = bitrate / 5;
+-	hdr->rt_channel = cpu_to_le16(chan->center_freq);
++	hdr->rt_channel = cpu_to_le16(freq);
+ 	flags = IEEE80211_CHAN_2GHZ;
+ 	if (txrate && txrate->flags & IEEE80211_RATE_ERP_G)
+ 		flags |= IEEE80211_CHAN_OFDM;
+@@ -1387,8 +1387,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ }
  
- 	bp->phylink_config.dev = &netdev->dev;
+ 
+-static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
+-				       const u8 *addr)
++static void mac80211_hwsim_monitor_ack(u32 freq, const u8 *addr)
+ {
+ 	struct sk_buff *skb;
+ 	struct hwsim_radiotap_ack_hdr *hdr;
+@@ -1410,7 +1409,7 @@ static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
+ 					  (1 << IEEE80211_RADIOTAP_CHANNEL));
+ 	hdr->rt_flags = 0;
+ 	hdr->pad = 0;
+-	hdr->rt_channel = cpu_to_le16(chan->center_freq);
++	hdr->rt_channel = cpu_to_le16(freq);
+ 	flags = IEEE80211_CHAN_2GHZ;
+ 	hdr->rt_chbitmask = cpu_to_le16(flags);
+ 
+@@ -1735,6 +1734,9 @@ static void mac80211_hwsim_tx_frame_nl(struct ieee80211_hw *hw,
+ 	if (nla_put_u64_64bit(skb, HWSIM_ATTR_COOKIE, cookie, HWSIM_ATTR_PAD))
+ 		goto nla_put_failure;
+ 
++	/* track the frequency */
++	info->rate_driver_data[1] = (void *)(uintptr_t)channel->center_freq;
++
+ 	genlmsg_end(skb, msg_head);
+ 
+ 	if (hwsim_virtio_enabled) {
+@@ -1912,7 +1914,7 @@ static bool mac80211_hwsim_tx_frame_no_nl(struct ieee80211_hw *hw,
+ 
+ 	mac80211_hwsim_write_tsf(data, skb, sim_tsf);
+ 
+-	mac80211_hwsim_monitor_rx(hw, skb, chan);
++	mac80211_hwsim_monitor_rx(hw, skb, chan->center_freq);
+ 
+ 	memset(&rx_status, 0, sizeof(rx_status));
+ 	rx_status.flag |= RX_FLAG_MACTIME_START;
+@@ -2276,7 +2278,7 @@ static void mac80211_hwsim_tx(struct ieee80211_hw *hw,
+ 	ack = mac80211_hwsim_tx_frame_no_nl(hw, skb, channel);
+ 
+ 	if (ack && skb->len >= 16)
+-		mac80211_hwsim_monitor_ack(channel, hdr->addr2);
++		mac80211_hwsim_monitor_ack(channel->center_freq, hdr->addr2);
+ 
+ 	ieee80211_tx_info_clear_status(txi);
+ 
+@@ -6397,6 +6399,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	int i;
+ 	unsigned long flags;
+ 	bool found = false;
++	u32 freq;
+ 
+ 	if (!info->attrs[HWSIM_ATTR_ADDR_TRANSMITTER] ||
+ 	    !info->attrs[HWSIM_ATTR_FLAGS] ||
+@@ -6442,7 +6445,9 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	if (!found)
+ 		goto out;
+ 
+-	mac80211_hwsim_monitor_rx(data2->hw, skb, data2->channel);
++	txi = IEEE80211_SKB_CB(skb);
++	freq = (uintptr_t)txi->rate_driver_data[1];
++	mac80211_hwsim_monitor_rx(data2->hw, skb, freq);
+ 
+ 	/* Tx info received because the frame was broadcasted on user space,
+ 	 so we get all the necessary info: tx attempts and skb control buff */
+@@ -6451,8 +6456,6 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 		       info->attrs[HWSIM_ATTR_TX_INFO]);
+ 
+ 	/* now send back TX status */
+-	txi = IEEE80211_SKB_CB(skb);
+-
+ 	ieee80211_tx_info_clear_status(txi);
+ 
+ 	for (i = 0; i < IEEE80211_TX_MAX_RATES; i++) {
+@@ -6472,8 +6475,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	if (!(hwsim_flags & HWSIM_TX_CTL_NO_ACK) &&
+ 	   (hwsim_flags & HWSIM_TX_STAT_ACK)) {
+ 		if (skb->len >= 16)
+-			mac80211_hwsim_monitor_ack(data2->channel,
+-						   hdr->addr2);
++			mac80211_hwsim_monitor_ack(freq, hdr->addr2);
+ 		txi->flags |= IEEE80211_TX_STAT_ACK;
+ 	}
+ 
 -- 
 2.53.0
 
