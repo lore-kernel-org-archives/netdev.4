@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837941;
-	b=K9Mu5AvLHhLH7GJtUvdlOhyMs1DV8/eFMcHW9WwsQCgQVFPHOYuXydtCJDmfXvt0ACUF
-	 hVMGAJ6oBtkpnn2Cm0iwa486rOpe6F6ukFicVMcHitjUYnujlIrAFoLxFz6l7izeBQQOl
-	 MYa0otu4lwTIdh9u6KNvjU7Wd9smH/Kzugbm2a1XLpfMKOIVnkFW5m5PghLbZE/2DxJHr
-	 q4GlwzioBGzeJ+hxLjxIhWDTkS+pvtc2mYkUDThkrPt0aqSQcoM2thMg18xKKJRpC5757
-	 HR2TSt0UWlMKNP3C2wBQZBIYIv0zwFHkmhdk6LB71TTf2E8tPC3WsCNJQaN1IDmZjUg==
+	t=1797838320;
+	b=itaBbs7OPvLyEAJH75uqqzER0rR0ZigE9MGfKL+oEBn/6oHnwtEkJHuToY+0KQAgnkig
+	 niXkcOUjM8U39rAJLKNyPamFkQ/+YxbNBNgkOQ6FJqgmEV2WNx8gcShyuCVlgM4btyKlr
+	 Rdk+sJm09swl0sBv/lk/YzqQ+1vSupdzZQ1zXZsA54b3vzthURog9UNWde7AxAsd+kHDA
+	 1d150ih76tbPBWlL6iQF8E1/DcEPG3FT4ZRt74w01gMt0b1MyQNAdIduxzA/ZFpjYMb5V
+	 7EOKboHFKGr0X8BG0ZqBUDK6GIKmgAlsHYH06rZ5/sYAYbM/sG7qVzBOUHb7TIkfYJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837941;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=tz6hhwyZnJB+0keeE2uFYI4DIW+EyCR4Z5Kim3R6io9teVgOqmk+mFqZIfNQAEvveL7L
-	 BPXX/jOJuyYojVF0RQj8uGKeKkz3/YTLYTTvwPY/UHod3VPd8Des0s5UcqR8JZn1ZsJ4k
-	 1sKiyMMDYa5zHywlMPHM9eY/b/fuejEpNRs1kHRxHv1zWZukAKuqX81DMrTI7yrJnEsHe
-	 E32SfxxFVnl9K5xUOyxo2KzTCuEfqmRtshQtAurPgna5d917nBPCllr/6Ct2w96v5JZ5v
-	 8J4zLBhgomiP7A/16a29ZY4/0qgX++NZNBRqbrUKSo14ctVuP+UZciqr11sn3GgZewg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838320;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=R6IUdsq/SzVAvzhjCLKS34K+RMG7yVrCRV17ftiJf2w=;
+	b=lrREB/BJ/I/iWn7VjNr7KZugDM8JT4PcpcCBDmKNbTC5TRfn/dZ2WmncmUEKa+ZtauWI
+	 T4tvYm17IH11TdLjv0Y63OLNZ+mIFwZqhCcOdFMLryp60tsrGR+j2aWrrj7khZXeLhbjN
+	 fXop0wTm44oLfSk8B9Gcx5ReQTRfNpDPKY90070VPXo0MvBQEOIk/vEeMoHLNmr/EFDGS
+	 Xsoug+2gZKJv8hAF1X472c/rkCeGXLnfr6fI6fsCzMelnOLEdJcF4yzOFWmva5386bfS0
+	 Wbr9zSzv4ZklGRjhD8oj527I8BWe3aAHyEEp1VS+KVZHOiVS0H0wIfl70QAIauKXH1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZdXmfC/Q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FB/uYjTB";
+	arc=none smtp.remote-ip=95.215.58.51
+Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94058606A31A;
-	Mon, 21 Dec 2026 07:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CE5606A335
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97CE5606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdXmfC/Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D29C1F000D9;
-	Mon, 21 Dec 2026 07:25:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797837941;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZdXmfC/Q1rK4O0l60VKGLSwY2G3uZlCOTCghXOZhIxXQ6QS+lHbQCoCQAyzXTKZoL
-	 Er4mf8/HRzn9Rrfk7ohzqn0c4MhaJJ/7bosIVJdNSqGeimWQ3VMqy3UOEEd5t9ntPO
-	 xjp2yfUfGd1TmIH656lKrgvECRxeGPhEj1Zu0xbGadbbokwk8CvdH5B8YLLMUcVgCe
-	 tuZ9r+dzcqKIRrMor0CnaNAhWQQxqAYjyUxJGsyoSOMMiJb8b3pmxU0BmEMuNs7X4Z
-	 fU8ZHj/YPDfkOS9ydEWyD4YeUMEKgGhNZVeqZ0axRApkkIj9iJrZoBmB/osK6NfhVl
-	 mFpU8jO/6R9dQ==
-From: netdev-bot+sinfo@kernel.org
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Tony Lu <tonylu@linux.alibaba.com>,
- Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>,
- Ursula Braun <ubraun@linux.vnet.ibm.com>, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org, hidayath@linux.ibm.com,
- pasic@linux.ibm.com
-Subject: Re: [PATCH net-next v2] net/smc: validate smc_diag_req length before
- reading diag_ext
-Date: Mon, 21 Dec 2026 07:25:39 +0000
-Message-ID: <179783793976.382735.8575654780486756271@kernel.org>
-In-Reply-To: <20261221072034.55411-2-mjambigi@linux.ibm.com>
-References: <20261221072034.55411-2-mjambigi@linux.ibm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FB/uYjTB
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=L9Rl1MpxAhWpAqiLpCcLE2Jk1Hsoij3xCayh1IwW1HY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797838317; v=1; x=1798443117;
+ b=FB/uYjTBnLdP0BQfCe5pbHlPXbEI4OsFjYBGEgSGPev72lO2eT4HNek87b9p67nUQEkDil8G
+ 0nBj77EaVBu3WjD3DEQkXb/rKL6Sa9tgLZYUJfdUEfMCPnx8XIIHKH4z19dxlz4/YJh6Rj21FoQ
+ Fdp+cE65L5LkOvVvOGHfm1cg=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cead7efcaa21f31d;
+	Mon, 21 Dec 2026 07:31:57 +0000
+X-Mizu-Trace-ID: cead7efcaa21f31d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a976fe66-ce41-4796-af7e-5d8ba029bebe@linux.dev>
+Date: Mon, 21 Dec 2026 15:31:54 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,26 +58,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net/tls: replace smp_mb__after_atomic() with smp_rmb() in
+ tls_is_tx_sync_sched()
+To: netdev@vger.kernel.org
+References: <179782992659.3852368.9851485838714608241@otcaix.iscas.ac.cn>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <179782992659.3852368.9851485838714608241@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi!
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+On 12/21/26 1:12 PM, wangyang wrote:
+> Replace `smp_mb__after_atomic()` with `smp_rmb()` in `tls_offload_tx_resync_pending()` (`include/net/tls.h`).
+> 
+> Affected Location:
+> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+> - File: `include/net/tls.h:498`
+> 
+> ```c
+> static inline bool tls_offload_tx_resync_pending(struct sock *sk)
+> {
+> 	struct tls_context *tls_ctx = tls_get_ctx(sk);
+> 	bool ret;
+> 
+> 	ret = test_bit(TLS_TX_SYNC_SCHED, &tls_ctx->flags);
+> 	smp_mb__after_atomic();
+> 	return ret;
+> }
+> 
+> struct sk_buff *tls_encrypt_skb(struct sk_buff *skb);
+> 
+> #ifdef CONFIG_TLS_DEVICE
+> ```
+> 
+> Analysis:
+> LKMM combinator misbinding in `include/net/tls.h:498` (`tls_offload_tx_resync_pending`).
+> 
+> Verification:
+> Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
+> 
+> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+> ---
+> diff --git a/include/net/tls.h b/include/net/tls.h
+> --- a/include/net/tls.h
+> +++ b/include/net/tls.h
+> @@ -495,7 +495,7 @@
+>  	bool ret;
+>  
+>  	ret = test_bit(TLS_TX_SYNC_SCHED, &tls_ctx->flags);
+> -	smp_mb__after_atomic();
+> +	smp_rmb();
+>  	return ret;
+>  }
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+1. Please explain why the change is needed in the commit message, and drop the markdown.
+   "test_bit() is not a RMW op, so smp_mb__after_atomic() is a no-op on x86. ......"
+2. Does test_bit_acquire() looks better than smp_rmb() here ? It pairs with the clear_bit_unlock() in tls_device_resync_tx().
+3. The function name in the subject is wrong.
+4. Please write your full name in the SoB.
+5. Use [PATCH net] and add a Fixes tag if it is a fix, or [PATCH net-next] for cleanup.
