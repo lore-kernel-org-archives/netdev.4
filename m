@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878397;
-	b=lhmeA11WoQIZyDC1W9nqIQjaXN8FDsP0tGT4VidJPmUb8emvms1RSMptUMIUY9ofuBbX
-	 rUDNtL/YsVs5VPbjOVLCyMnJ7Wr6Bh2DZF63D7v+yl3ZQpWvjAUTN/TUGeWNGvt7FjUAK
-	 kjJTVvh8mj+jV0qRpfAImYWOoJoT990XhVCouEN1Jz61OZYrUeQzRMmRu2hk7Fw40BUGY
-	 BC0tApxLNfk4wWxRhJcPP6z4sGxU65FVE4FeFI9mjAdx5DxMAUNtMzobZ9fRH0GY20TZb
-	 UUOYD+6xG4nMg5P/oFuipIQHcjOqnxAoT2nCQ/OZLN4EEV9XxInYg2NFSMORjQhlZYw==
+	t=1797878399;
+	b=0pT/pEHFZJiOF4TYmdSbJwt8fxh9/x3A3XJ2esYa0ZBJBJzEGNFbUjWmrtgiTi8QFYhy
+	 ZxA/iGUJ0PbROexAvMuHn+TjFp+dRIRnFlPyiB+MhQbxykxjiXutZ3w4pobECEComSAyd
+	 jTDsEs44BF0r2+u7tF70v4bJzILYacSZNq1Un/OtvhjPKM/m9ktPWWYTMga2dAJJ0H0R/
+	 jYIG8FPye6n02CNjpyb4McHO6J7Als7duW6sjisbzR3oRoqZEzFrq20sl3M4Sx3dAk+FC
+	 R29qMM4vJ7qouuUnWfvNa0eIXTXzV0IwHuO8oX1ff2TRoxtqw7pgkap5RRsX/fF6c9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
-	b=iQiyjoCTbcGblA4xqSZ3LhsDgUukpU5TA9IT3K+3uxDCFQRZF2xVUy+n4Eh9acokcZNj
-	 bwrN4bi5K/TVyxXHYy8cynYtZK2orOaSVqBHUMn2vq+hBnapqrWWLr6taTWMuzYuwYcN6
-	 pgnFRfz5EdPBfkveoB9s2HQzYIe4m1AZPgpRGI9QcaSInWgO63bfXDr3Sq+6kzPaVqIls
-	 RHxkqpyHmSP/+gnCqBVlL8wrMmLEL3i00TcLnYA/Fn5hOAGr7q4Zo7YJPcGqB/USWMADJ
-	 YBMkmB9lBpKdC3RyZyuNvdYMwAWu8ibqQnRuytHk/fUJh2lEmvIN1CAh5oho9UI4o/w==
+	bh=8RzT9O3bRS1UejGOHhg2Hw12jo0EWj5+Qs9cnS/v0dY=;
+	b=47unk30Z0hZVL86Inl3c/i1q6CVOXpM83kdcll50dLSqPUDIIM6CAcknmIvkS7jzZcIV
+	 3AR6/Xb6o17MfZSPsoajPmnqaiL4nGYr4aeCAZrPJNAQBSJfdAKiF0BEPqRC2dpJfFAja
+	 VlHxTve0YhdM9k+YO2Xo49wAgTtHG/nnu5dn1aI+MJ3iTyKb8Ymz6AT2YXksuoj9/DNYR
+	 b/UdG+JcKDSkya3iBU/YWq9y6HBouc1hg3TFZYuRw98tZHn+0+AJ5Tjh2miXrhsjOMpWd
+	 coipdsbETMepVksYomr5A0T5QacQmEg6WEwAvs8fyRwCQOlQ0/vInQYd8JNhldmhSWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=t0.technology;
 	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Y3sFitku;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=ce34eRvD;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B915860839F9
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B915860839F9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE2060839F9
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE2060839F9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Y3sFitku
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso12820b3a.1
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:39:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=ce34eRvD
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so19736b3a.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 10:39:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797878396; x=1798483196; darn=vger.kernel.org;
+        d=t0.technology; s=google; t=1797878398; x=1798483198; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
-        b=Y3sFitku+I8PzhixcsP/q3VyZXKpvEsaFmlySb+AwWMXEQjHLlXeY5p87Wf0x2CJMC
-         RUu2xoZttgDf71spfnhEYAfY39sG8GqGBff7AJ6Hh0IGXX0OJ8k+naC+4lZquFIKhtDn
-         XQAigNQ9HPJuZk+nwXMIbzIrsg64SW1vHFrPMNNo0LwV34gXFq/rdfKK+0gXO5JRsCgP
-         x/zC8FmAcFnZaQnL6IMM7SeDkJpV8nq24FG7EGI1UzjABpz/NGbI9VtJyxtcUEGAsC7M
-         m0nCBEDpTg3evA59XygSWbrBDkFz1NgqeGcj3OiamxyfSXgV4VDJ/n5yZ3RdVJAfuabg
-         IvTg==
+        bh=8RzT9O3bRS1UejGOHhg2Hw12jo0EWj5+Qs9cnS/v0dY=;
+        b=ce34eRvDDJqYjs6mK2rIorPnIIT7lg2cW3Praucmy437dn+xHbBaosfFrnOM0TfJDM
+         ZUnl/I17+uofQ0nkj+HMrUKAuIqIcaIjBnNosgUZG8NOA++VMo5qYSZHnDmBAMJyyov1
+         S823WINlPvX+Pu0i+/3kAItaDOQEL2fz4+4ncTsjJhOoaBH49ITa8fakoQxQFsOi7/TT
+         JpYWiGlMtLIfIvvtJe33NiCNc46FJPClRmh6NzREUMGWWDw5sYDI8+cFvAjG7dB9xvg6
+         sxoH2ViWKKSVaYgXmCIKvxL5+mSQCKdLwzBvGb7dkFPkxc7T2XlBe+llCRGEJFNmWgKC
+         NwYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797878396; x=1798483196;
+        d=1e100.net; s=20260707; t=1797878398; x=1798483198;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JwillElMA//jIe+i5YCyD03LExm+mpwBqeIrHLgLUyI=;
-        b=mibqZ6PfxLgjDm5B83/V/u5mhQAOxTPPo/gCwvDK9UrtN+/Xg4YUAqMZVkSEsowqe9
-         vuFmm1PwtjUR67FGr/VzVFDXjVbUverEkdW3CqZibU4oc6MjSd6jP1vyYdswW7BSuFBf
-         dOzTCmCb1C5X6+FuUEA3em44OpIizWXN9i8mXYOkzkw70rVRadX+ss6NjUqPZinoKbKF
-         +aCNKqIqPSANLx55gOr1FR/COcnE8C3Z0+upi8BMjQ7mWi0KFYU1RdS6TiokAzukTh2C
-         74XCfdwW3FcUc/fwq4sPnm35ex56XwAqujA8zDmx5rcP3k0QQIWsjsrSHcFwsSTf3/gz
-         UAKQ==
-X-Gm-Message-State: AB4q+uHbTn0cRfRWMbUcsUze9Fg5wI+sI6hyZGL5lO9uI6RaRUf7tY7N
-	Ybdanagf3oySHbaOP5c5XdAQGmAfw1pbyXb5zV2S8JrNhOCV41NtlyW17T/sBh/aVYnUVQbb7tt
-	W9LbZKAyvhQ==
-X-Gm-Gg: AZFdTZfdyhrfQut31AaC2vYaQ3bs49mltgt0IEh/wUPWanU/d6CawxboRQgXNCPVswo
-	ObdACR938L6FCsfqFZtKQR907FAy4bCCHc3buDrt4ZXLZBEaVC/KUALFSrh2PePLxFIBWkuh/m1
-	/RjvyghaQjUxBLtCGpUvYfXcHx9GJvCYr5oUsfOsI2rimLUZVPFGp9q2EFCji7YXdB/Y1G6CMdk
-	CY7fyPohnOOH8uzgZTZdYSEYPDHWstzb746jid6y8x1tEeA+wNAGAiZxhLfuAZ5cITdn3tllrML
-	I8zGVQ59jdAlH6uMLGmKu/9tMyFJ3P91aMXNfPxhv3r3BLi/Jci1eJXEY5GE1qePuDGY34QR7dF
-	K/OvtF+eyV8qDNat+K4kVZ9zhRCudtiub5TC7xvU84GkJhxoQeVss7+ASf4WDaLNluPi8MyrD+K
-	yQFGM67H8NkvTK4qncG/t+b7vgeNPRh8jYpVmieekTkeKhSWiuBROzOTUyLxxtMusW6UCLohmpn
-	D8V+cBLfcyNOGZvLOetfvFaLHEvGo4U5WHLAoN1wzwn2/t2n7/Ky7QsfwfyrXFIIFtDE6YnCSPp
-	kmA9rd0B29PoezVMM+9DZbE5YmNlmF7YX6U0RiexzCnGdJSlWUc8wR4YGbCmsUEL7XlfyewlXkD
-	I/+xcj+d9tt1hnQ==
-X-Received: by 2002:a05:6a00:a21d:b0:8f2:23d7:2cd3 with SMTP id d2e1a72fcca58-8f26fc4c9bamr505114b3a.41.1797878396178;
-        Mon, 21 Dec 2026 10:39:56 -0800 (PST)
+        bh=8RzT9O3bRS1UejGOHhg2Hw12jo0EWj5+Qs9cnS/v0dY=;
+        b=ddRTCoUhgLiBFxXSuYaESolGI1jc8/1S3THspnHEbe3G9dono8lTNjmvfp+jzLUnEP
+         cbtXYF971jMZ06/hSbKJypBVsHLRwNUaRO8YqG+EC9Glt6+RCflkuXL0C+i5nzkKpJFc
+         VhMUCX+ay2XLzM6jSEWI2ICNTDqzEx7AZv5CAZCwzR2/jXWmFlmXs6buwg7vylAj6jPr
+         aNy7ZafFmP4ozC3RdN1/zfQfkw1v7dsHgre68gEuM5UCqvzWGh7S0EkmYezb7ip/uZh/
+         0Lzv8Drln+iIn71RK2e0ev59n4tw3p8QlsqqVkxGSBALLVDis1yFR4C3arUujeprYf9b
+         jlig==
+X-Gm-Message-State: AB4q+uGvm5fRqic8eMocpQyijIQVQ2Lft5eRFdjYaccrk8XPykPAs6gE
+	PGwa72OHAxhvHYwAmFKKoX420c6zuUKl45PmrPSIPtFFxRVtHIhp2lCdjqKcBwDga8HfvYBXhtu
+	Dw1zFK6AMlQ==
+X-Gm-Gg: AZFdTZfpTBhm31h8eXrebS2bSDFE4FCKl2j5SzRI15JlV9QhSKR8/yoYr12nqa8b/+D
+	6ay1P5MuOJsXmOqInf3yzrAJ6iFOC2u7qhRHHFC+3puyZz7ZTc7uaPkz5R7wplPlPTy5HGahYR2
+	U0XUpksAzxzZTubtKYOU/rqe8FvjAnNaKrzQKBmg5TX5KETuFlNSZQ7EYdCGUehfg5r1/WMamxb
+	XmMGnoN1XImXsmhxAvoPkvWUgFFXApNpEoRvU4HAW5HSQgcjfHHske7q88l2zGDasvvRKY/v5XP
+	iUJVo9Kq4Wehek1Zd8e9WFhof09kjWNUVk8x1e6inu6pLctg4j0RreyfODYzcHBEVamZYbE05dk
+	APmFaWluf+/opX8eyGEe9rFYiwalFyunY0K241fJFlwG7k7q/exoZL4lyKCefl7SwMJC2cinpbK
+	Pu6sAaWg8vkEjmjWkLL1bj3O/oydpUEHEFrbxbboGaPDOd6Kb31uP34i+eXQ+LRygyQqHQk0Q3k
+	CiPE4P8eXGg5DobnDw3tS/g43mmL0DM2j13IHEkFWsLBBV36+S1Z93dSVcXjmXpTFwfdHioHYqe
+	Ee1pND76reI5DUHRwIEZ6bi/AcFarY5+Am3vQQauZL4tNeGcBy/s/Eqr3qM+z4vVrDaoBmewu5K
+	DpvUr7osgB61uIg==
+X-Received: by 2002:a05:6a00:a243:b0:8e1:b5e7:a95a with SMTP id d2e1a72fcca58-8f246112210mr5997568b3a.35.1797878398342;
+        Mon, 21 Dec 2026 10:39:58 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm6314713b3a.37.2026.12.21.10.39.54
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm6314713b3a.37.2026.12.21.10.39.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:39:55 -0800 (PST)
+        Mon, 21 Dec 2026 10:39:57 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -130,9 +130,9 @@ Cc: bpf@vger.kernel.org,
 	Philippe Schenker <philippe.schenker@impulsing.ch>,
 	Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
 	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy when XSK zero-copy XDP_TX fails
-Date: Mon, 21 Dec 2026 11:39:36 -0700
-Message-ID: <20261221183927.15351-19-gsmecher@t0.technology>
+Subject: [PATCH net v4 9/9] ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
+Date: Mon, 21 Dec 2026 11:39:37 -0700
+Message-ID: <20261221183927.15351-20-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221183927.15351-11-gsmecher@t0.technology>
 References: <20261221183927.15351-11-gsmecher@t0.technology>
@@ -147,61 +147,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On zero-copy XDP_TX, xdp_convert_buff_to_frame() copies the XSK buff into
-a new page and releases the buff. The copy is leaked if the frame can't be
-queued. Free it.
+An XDP frame with frags uses one descriptor per buffer, and only the last
+one has the RS bit. The cleanup for rings with an AF_XDP socket frees the
+frame when the first one is done, and treats the others as AF_XDP
+descriptors: it reports bogus completions to userspace, and never unmaps
+the frags.
 
-Compile-tested only.
+Wait for the last descriptor of a frame, and clean all of them together.
+ndo_xdp_xmit can run on another CPU and reuse the frame's slots as soon as
+next_to_clean moves, so publish both ring indexes with release semantics.
+This does not make a ring shared with ixgbe_xmit_zc() safe; that needs a
+lock and is an older bug.
 
-Fixes: 7a64bb388df3 ("net: ti: icssg-prueth: Add AF_XDP zero copy for RX")
+Tested on X520 by redirecting 1000 and 3014 byte frames to a ring with an
+AF_XDP socket.
+
+Fixes: 470bcfd6039b ("ixgbe: add xdp frags support to ndo_xdp_xmit")
 Cc: stable@vger.kernel.org
 Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
 ---
- drivers/net/ethernet/ti/icssg/icssg_common.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/intel/ixgbe/ixgbe.h      |  8 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |  8 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c  | 92 +++++++++++--------
+ 3 files changed, 65 insertions(+), 43 deletions(-)
 
-diff --git a/drivers/net/ethernet/ti/icssg/icssg_common.c b/drivers/net/ethernet/ti/icssg/icssg_common.c
-index 4a7d1a6f470b1..b1ecdcd5d8227 100644
---- a/drivers/net/ethernet/ti/icssg/icssg_common.c
-+++ b/drivers/net/ethernet/ti/icssg/icssg_common.c
-@@ -801,7 +801,8 @@ EXPORT_SYMBOL_GPL(emac_xmit_xdp_frame);
-  *
-  * Return: XDP state
-  */
--static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len)
-+static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len,
-+			bool is_zc)
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe.h b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
+index 9b8217523fd26..62a8a2d3c1f49 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe.h
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe.h
+@@ -561,12 +561,18 @@ static inline __le32 ixgbe_test_staterr(union ixgbe_adv_rx_desc *rx_desc,
+ 	return rx_desc->wb.upper.status_error & cpu_to_le32(stat_err_bits);
+ }
+ 
++static inline u16 __ixgbe_desc_unused(const struct ixgbe_ring *ring, u16 ntc,
++				      u16 ntu)
++{
++	return ((ntc > ntu) ? 0 : ring->count) + ntc - ntu - 1;
++}
++
+ static inline u16 ixgbe_desc_unused(struct ixgbe_ring *ring)
  {
- 	struct net_device *ndev = emac->ndev;
- 	struct netdev_queue *netif_txq;
-@@ -833,6 +834,9 @@ static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len
- 		__netif_tx_unlock(netif_txq);
- 		if (result == ICSSG_XDP_CONSUMED) {
- 			ndev->stats.tx_dropped++;
-+			/* With zero-copy, xdpf is a copy: free it */
-+			if (is_zc)
-+				xdp_return_frame(xdpf);
- 			goto drop;
+ 	u16 ntc = ring->next_to_clean;
+ 	u16 ntu = ring->next_to_use;
+ 
+-	return ((ntc > ntu) ? 0 : ring->count) + ntc - ntu - 1;
++	return __ixgbe_desc_unused(ring, ntc, ntu);
+ }
+ 
+ #define IXGBE_RX_DESC(R, i)	    \
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+index b9496f0bee131..cc99d537d725b 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+@@ -9321,8 +9321,11 @@ int ixgbe_xmit_xdp_ring(struct ixgbe_ring *ring,
+ 	union ixgbe_adv_tx_desc *tx_desc = IXGBE_TX_DESC(ring, index);
+ 	u32 cmd_type, len = xdpf->len;
+ 	void *data = xdpf->data;
++	u16 ntc;
+ 
+-	if (unlikely(ixgbe_desc_unused(ring) < 1 + nr_frags))
++	/* Pairs with ixgbe_clean_xdp_tx_irq() */
++	ntc = smp_load_acquire(&ring->next_to_clean);
++	if (unlikely(__ixgbe_desc_unused(ring, ntc, index) < 1 + nr_frags))
+ 		return IXGBE_XDP_CONSUMED;
+ 
+ 	tx_head->bytecount = xdp_get_frame_len(xdpf);
+@@ -9369,7 +9372,8 @@ int ixgbe_xmit_xdp_ring(struct ixgbe_ring *ring,
+ 	smp_wmb();
+ 
+ 	tx_head->next_to_watch = tx_desc;
+-	ring->next_to_use = index;
++	/* Pairs with ixgbe_clean_xdp_tx_irq() */
++	smp_store_release(&ring->next_to_use, index);
+ 
+ 	return IXGBE_XDP_TX;
+ 
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
+index 37ca74862331d..6bfe5c113d377 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
+@@ -446,57 +446,75 @@ static bool ixgbe_xmit_zc(struct ixgbe_ring *xdp_ring, unsigned int budget)
+ 	return !!budget && work_done;
+ }
+ 
+-static void ixgbe_clean_xdp_tx_buffer(struct ixgbe_ring *tx_ring,
+-				      struct ixgbe_tx_buffer *tx_bi)
++/* Unmap and free the XDP frame that starts at ntc. Returns the index of the
++ * descriptor after the frame.
++ */
++static u16 ixgbe_clean_xdp_tx_frame(struct ixgbe_ring *tx_ring, u16 ntc)
+ {
+-	xdp_return_frame(tx_bi->xdpf);
+-	dma_unmap_single(tx_ring->dev,
+-			 dma_unmap_addr(tx_bi, dma),
+-			 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
+-	dma_unmap_len_set(tx_bi, len, 0);
++	struct ixgbe_tx_buffer *tx_bi = &tx_ring->tx_buffer_info[ntc];
++	union ixgbe_adv_tx_desc *eop_desc = tx_bi->next_to_watch;
++	struct xdp_frame *xdpf = tx_bi->xdpf;
++	union ixgbe_adv_tx_desc *tx_desc;
++
++	tx_bi->xdpf = NULL;
++	tx_bi->next_to_watch = NULL;
++
++	do {
++		tx_bi = &tx_ring->tx_buffer_info[ntc];
++		tx_desc = IXGBE_TX_DESC(tx_ring, ntc);
++
++		dma_unmap_single(tx_ring->dev,
++				 dma_unmap_addr(tx_bi, dma),
++				 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
++		dma_unmap_len_set(tx_bi, len, 0);
++
++		if (++ntc == tx_ring->count)
++			ntc = 0;
++	} while (tx_desc != eop_desc);
++
++	xdp_return_frame(xdpf);
++
++	return ntc;
+ }
+ 
+ bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *q_vector,
+ 			    struct ixgbe_ring *tx_ring, int napi_budget)
+ {
+-	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
++	/* Pairs with ixgbe_xmit_xdp_ring(), which may run on another CPU */
++	u16 ntu = smp_load_acquire(&tx_ring->next_to_use);
+ 	unsigned int total_packets = 0, total_bytes = 0;
+ 	struct xsk_buff_pool *pool = tx_ring->xsk_pool;
+-	union ixgbe_adv_tx_desc *tx_desc;
++	u16 ntc = tx_ring->next_to_clean;
++	union ixgbe_adv_tx_desc *eop_desc;
+ 	struct ixgbe_tx_buffer *tx_bi;
+ 	u32 xsk_frames = 0;
+ 
+-	tx_bi = &tx_ring->tx_buffer_info[ntc];
+-	tx_desc = IXGBE_TX_DESC(tx_ring, ntc);
+-
+ 	while (ntc != ntu) {
+-		if (!(tx_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
++		tx_bi = &tx_ring->tx_buffer_info[ntc];
++
++		/* Only the last descriptor of an XDP frame has the RS bit */
++		eop_desc = tx_bi->xdpf ? tx_bi->next_to_watch :
++					 IXGBE_TX_DESC(tx_ring, ntc);
++		if (!(eop_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
+ 			break;
+ 
+ 		total_bytes += tx_bi->bytecount;
+ 		total_packets += tx_bi->gso_segs;
+ 
+-		if (tx_bi->xdpf)
+-			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
+-		else
++		if (tx_bi->xdpf) {
++			ntc = ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
++		} else {
+ 			xsk_frames++;
+-
+-		tx_bi->xdpf = NULL;
+-
+-		tx_bi++;
+-		tx_desc++;
+-		ntc++;
+-		if (unlikely(ntc == tx_ring->count)) {
+-			ntc = 0;
+-			tx_bi = tx_ring->tx_buffer_info;
+-			tx_desc = IXGBE_TX_DESC(tx_ring, 0);
++			if (unlikely(++ntc == tx_ring->count))
++				ntc = 0;
  		}
  
-@@ -993,7 +997,7 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
- 		xsk_buff_dma_sync_for_cpu(xdp);
+ 		/* issue prefetch for next Tx descriptor */
+-		prefetch(tx_desc);
++		prefetch(IXGBE_TX_DESC(tx_ring, ntc));
+ 	}
  
- 		if (prueth_xdp_is_enabled(emac)) {
--			ret = emac_run_xdp(emac, xdp, &pkt_len);
-+			ret = emac_run_xdp(emac, xdp, &pkt_len, true);
- 			switch (ret) {
- 			case ICSSG_XDP_PASS:
- 				/* prepare skb and send to n/w stack */
-@@ -1096,7 +1100,7 @@ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
- 		xdp_init_buff(&xdp, PAGE_SIZE, &rx_chn->xdp_rxq);
- 		xdp_prepare_buff(&xdp, pa, PRUETH_HEADROOM, pkt_len, false);
+-	tx_ring->next_to_clean = ntc;
++	/* Pairs with ixgbe_xmit_xdp_ring(): the slots are clean before reuse */
++	smp_store_release(&tx_ring->next_to_clean, ntc);
+ 	ixgbe_update_tx_ring_stats(tx_ring, q_vector, total_packets,
+ 				   total_bytes);
  
--		*xdp_state = emac_run_xdp(emac, &xdp, &pkt_len);
-+		*xdp_state = emac_run_xdp(emac, &xdp, &pkt_len, false);
- 		if (*xdp_state == ICSSG_XDP_CONSUMED) {
- 			page_pool_recycle_direct(pool, page);
- 			goto requeue;
+@@ -544,22 +562,16 @@ void ixgbe_xsk_clean_tx_ring(struct ixgbe_ring *tx_ring)
+ {
+ 	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
+ 	struct xsk_buff_pool *pool = tx_ring->xsk_pool;
+-	struct ixgbe_tx_buffer *tx_bi;
+ 	u32 xsk_frames = 0;
+ 
+ 	while (ntc != ntu) {
+-		tx_bi = &tx_ring->tx_buffer_info[ntc];
+-
+-		if (tx_bi->xdpf)
+-			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
+-		else
++		if (tx_ring->tx_buffer_info[ntc].xdpf) {
++			ntc = ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
++		} else {
+ 			xsk_frames++;
+-
+-		tx_bi->xdpf = NULL;
+-
+-		ntc++;
+-		if (ntc == tx_ring->count)
+-			ntc = 0;
++			if (++ntc == tx_ring->count)
++				ntc = 0;
++		}
+ 	}
+ 
+ 	if (xsk_frames)
 -- 
 2.47.3
 
