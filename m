@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875135;
-	b=oWJkJr+cpTPiNcuqlVLODu5G41pW1yhfXdJyd726jENhopbDq/BydP8QPKX3Xoegnn0t
-	 cjD+VaBOv+elXt0JkEHQDrsuPi8eQaWyZenu5LoVwS3ph00rPnlweQaBvULA4Wlccn97Z
-	 kIL94Vf5ue/zatnA4cAEaBCBGi/DqPQGIwWSYyHKNqhw0RcOdqYqLwhURPCgkhPdXShZ4
-	 8K6NEj9lCAkS6oFGWkPxHvz2YW0V5nQnA/BKWdLy9iyvCTM55RiQkJi95lSTz5VlJ7gc8
-	 AS8Qwsq0eJ8PAcoC4YOkGOAMwGCDeO5R2W9addjz17fPMe1lf7fCELZaooKV0jvSnjg==
+	t=1797875139;
+	b=BO+dic3VFwXbNzzsgZm6RVEwPo+k16VjyV6o2oIqrSydNkAHkM8M9I+4Bn4yiFBtfzbp
+	 C/opW6rImcPbsWBglB/Dkbacz7eB309hcwoFKZjxlrU8VA46MhvitAb8qy5xo+wt9PKjT
+	 G83FDZIY0D7Lm9RcYhuR+a6wqxp9cuA++r0d/8TLHmj3NMdrEHPVih7sTnCGvLxW9Uk2k
+	 XIuLvMXXTV+q72Iwk0Fz4KBXblGmNspEUNOlERMlqxYjbiFG2BkQ4c3Ii+GhMCLwMd/EF
+	 B3Q1LJhlJE0Nw8gj1JuFQSoBz3YIGr0ZtTxSo5NBRSSepTtU5GpnkBesR1EBRD42WFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LhQITs6aa+2lKAW4SRstpI0yvcdKK/ZpjCKBh93xKLg=;
-	b=EJ/Ii0GyL3rroaPXjCOnWWk44FZSmzkTV/LFUAWVyZoNXATgsU1HedMAazZGIagFMo0j
-	 AFM3kUyQ+3To5Bfh/FLK2sSDzjISZ4GooOykN9902fLGC2wZQtJ0mOH3xkaVmlVlI9Dvu
-	 ee899JYrH6U4gpO+8BOrL2sO9kbhp+69tPJS3sH0UE4L7gypCp5G3+1VpfACqkJg1L2n2
-	 8a8B/LTmSXwUHp99O3a2SJPtSBTJYEuQ5iW8GmPmj/aixRMIH+fXhRFWU54EMDBNCo85a
-	 rsbcWNJ6zr1f6hxDBbmqhv33gxPpjMlein23QcWAmjxIDPSwJqMeSIuJ1xjAq4fn8xg==
+	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
+	b=TAs2tKWF39oEWKXzTcrgAuo7rTR4ZEpkqmIYmH1RkimCz8xnbmWsEJtJveukdsnz93Ny
+	 6TMHMOSmgPy1NAcQxZAf7ZPnJq4bZlQlrikA8BYNmstF/otYRTkPJH9fuZO0RvflilFoE
+	 DkEGi6KCzsRDI0ocfzhm65UakIavbc/xBWA+a0olaJgRF57aDXcAmzpIiiGepmUAK9viN
+	 G1HKxgVgzHIWoTBamQK3+gOHgoSFUrgjQHVv4LoSTjPAjIFf/4Nq7bCSW2dAzpEsivpDp
+	 qSDOwYXiAkYJckd/QjlqfTTwhaKNnDCas6MofHsjJpsuPUur/+UlpiZ70Op61PhtFFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tks9Jl0g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C9660CD559;
-	Mon, 21 Dec 2026 17:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92423608A0E4;
+	Mon, 21 Dec 2026 17:45:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tks9Jl0g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D021A1F000DA;
-	Mon, 21 Dec 2026 17:45:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FE1F000DB;
+	Mon, 21 Dec 2026 17:45:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875135;
-	bh=LhQITs6aa+2lKAW4SRstpI0yvcdKK/ZpjCKBh93xKLg=;
+	s=k20260515; t=1797875139;
+	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tks9Jl0gRZfy1ds3ywuil2zOxCMYMP41K5Ea8V3FfWxi7Io4WtaYaDFOs37ccUklL
-	 BBGJSO/ghnm+nljH0exj6ZgTVJcBDxwz0y6xdW4/CzEkUFHG6m4EojMwd2rDXG2og8
-	 iJiO9aXhG8GzRNrdxHLwM4RwfzyIOaRc1n8pC/9Igad5DMQu9w3avRlrws0Ty1bBBp
-	 IpSaE/fizv9+ZVqCh9Nkz+TWM94pdtFYgQEBAsRyJB7hm5LbfjKQMJBqKktVvZcbo6
-	 ZwAJRKKthSLU4PXgAATAaJYLTgPQx4+flSUO0FN8GzOEhqjcGj3xy86k594EzP0Y0h
-	 2Qe2EDu8D7emw==
+	b=WJ0Nxdib2T04xcSIYa1RxmuPbOpq7V/4avC7E+sTXXAr4+1jyAF8edG59ViRZE8ox
+	 R/b55HFGL92XK7EJIlY6uRK1CMG1R2D6YUBHdIuytd/Qd0hu7TtXEBAReYQ0GYspNp
+	 O5+lKVsl9nW0Q82crrMjBaXPwb/7c2IkTavQ7s1p7gPn+kbIJ1ayUD/G60NLKU7rTB
+	 tGUo0mcwZM+2fWIUBf/+gl4ghP1oqIA1zOxs817uVzSg9K6jVB1yNDP2hor6T133wF
+	 7KEr5q84C1ZEwVeTIUwMtq+TQZrz0XV8za1mjpj4NduESEnkHrRzDBtmuZxLLa7uPF
+	 kVRACZUqk2SzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
 	kvalo@kernel.org,
 	davem@davemloft.net,
@@ -54,9 +53,9 @@ Cc: Ching-Te Ku <ku920601@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix SET_H2C_MACRO not sent for BTC_FEAT_H2C_MACRO chips
-Date: Mon, 21 Dec 2026 12:06:16 -0500
-Message-ID: <20261221171316.1184659-1061-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: 8852b: update default value for ANA SWR
+Date: Mon, 21 Dec 2026 12:06:18 -0500
+Message-ID: <20261221171316.1184659-1063-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,307 +74,326 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Ping-Ke Shih <pkshih@realtek.com>
 
-[ Upstream commit a4eb406f1705b21cd689f482ba49a185e61ae187 ]
+[ Upstream commit 0bd0557aefe635e5ffaeca86631362818aa86098 ]
 
-For chips with BTC_FEAT_H2C_MACRO (e.g. RTL8922D), _send_fw_cmd
-buffers each BTC H2C command as a TLV entry into hbuf, then falls
-through to the shared rtw89_fw_h2c_raw_with_hdr call. The else-
-branch was missing the reassignment of h2c_func, buf, and len to
-SET_H2C_MACRO and hbuf before that shared send, causing each
-command to be delivered directly rather than through the MAC FW
-macro mechanism 8922D requires. Add the three assignments and
-reset hbuf after the macro is sent.
+The RTL8852BE randomly card drops on certain platforms. Adjust ANA_SWR
+behavior by compensation parameters to stabilize the switching regulator
+output to prevent unwanted drop.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
 Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-2-pkshih@realtek.com
+Link: https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a4eb406f1705` to the checked-out v7.3.6 tree.** The RTL8922D
-driver enables firmware macro mode during normal interface startup, but
-sends eligible coexistence commands with the wrong firmware command ID
-and payload. The patch applies cleanly. In a transport test using the
-local send function, the original code also dropped the seventh command
-after retaining six earlier payloads. The patched code sent all seven
-with the required framing and cleared the buffer after each attempt.
+I recommend backporting `0bd0557aefe6` to the checked-out **Linux
+v7.3.6** tree. The rtw89 maintainer reports intermittent loss of the
+RTL8852BE card on certain platforms. This tree contains the exact
+regulator-setting code the patch changes. The patch applies cleanly, and
+the patched driver object compiles. The main regression risk is that
+RTL8852BU shares the same power callbacks, while the report names only
+RTL8852BE. [Original submission](https://lore-kernel.gnuweeb.org/linux-
+wireless/20260909070004.35353-15-pkshih%40realtek.com/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `wifi: rtw89: coex` is the subsystem. The action is
-  `fix`. The stated intent is to send `SET_H2C_MACRO` on chips that
-  require it.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
-  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and `Link:
-  https://patch.msgid.link/20260916072238.62574-2-pkshih@realtek.com`.
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, or stable Cc trailers. [Original submission](https://patch
-  .msgid.link/20260916072238.62574-2-pkshih@realtek.com)
-- **1.3 Record:** The author identifies RTL8922D and explains that the
-  driver builds a type-length-value entry in `hbuf`, then passes the
-  original function ID, buffer, and length to the firmware transport.
-  The message gives no affected kernel version, crash trace, or measured
-  radio symptom.
-- **1.4 Record:** This is an explicit protocol fix. Inspection also
-  reveals a second consequence of the missing reset: retained entries
-  can make the driver reject a later command before transmission.
+- **1.1 Record:** `wifi: rtw89: 8852b` identifies the chip driver. The
+  action is “update,” and the stated purpose is to prevent card drops by
+  changing the analog switching regulator’s default compensation.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>` and `Link:
+  https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com`.
+  There is no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, or stable `Cc` trailer.
+- **1.3 Record:** The author attributes random RTL8852BE card drops on
+  certain platforms to regulator behavior. The message identifies
+  neither a platform model nor a kernel version and gives no reproducer,
+  trace, or measurements. [Patch message](https://patch.msgid.link/20260
+  909070004.35353-15-pkshih@realtek.com)
+- **1.4 Record:** This is a hardware reliability fix beneath a neutral
+  subject. The author explicitly identifies an existing user-visible
+  failure and the hardware setting intended to correct it.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** Only `drivers/net/wireless/realtek/rtw89/coex.c`
-  changes, with seven lines added and none removed. Only
-  `_send_fw_cmd()` changes.
-- **2.2 Record:** After appending the entry, the patch selects
-  `SET_H2C_MACRO`, `btc->hbuf`, and `btc->hbuf_len` for the send. After
-  counting success or failure, it clears the macro buffer on either
-  outcome. The direct-send branch returns earlier. [Local send
-  path](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:1048)
-- **2.3 Record:** This fixes command framing and buffer bookkeeping. On
-  v7.3.6, the full-buffer guard increments `cnt_h2c_fail` and returns
-  zero without submitting the command. A caller checking only the return
-  value can therefore see apparent success. [Buffer-full
-  guard](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:1085)
-- **2.4 Record:** The transport copies the payload into an skb before
-  submitting it, so clearing `hbuf` after the call is safe. Clearing it
-  on send failure discards that attempted command, consistent with the
-  existing explicit-macro path. The candidate adds no retry, allocation,
-  lock, or API. [Firmware transport](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:8979)
+- **2.1 Record:** `reg.h` changes by `+1/−1` and `rtw8852b.c` by
+  `+1/−4`, totaling **2 insertions and 5 deletions**.
+  `rtw8852b_pwr_sps_ana()` is the only function modified.
+- **2.2 Record:** The header hunk replaces `RTL8852B_RFE_05_SPS_ANA`
+  (`0x4A82`) with `RTL8852B_DEFAULT_SPS_ANA` (`0x4F42`). The function
+  hunk removes the efuse RFE-type check. Previously, type 5 received
+  `0x4A82` and other types skipped this write. Afterward, every
+  invocation writes `0x4F42` to `R_AX_SPS_ANA_ON_CTRL2` at `0x0228`.
+  [Local register definition](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/reg.h:267) · [Local
+  helper](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:356)
+- **2.3 Record:** The mechanism is hardware regulator compensation. The
+  driver uses its existing 16-bit register accessor at the existing
+  point in the power sequence.
+- **2.4 Record:** The implementation matches the stated intent and
+  introduces no allocation, locking, ABI, or error-path changes. Source
+  inspection establishes the address, width, value, and scope of the
+  write. Electrical behavior across board variants requires hardware
+  evidence.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the introducing diff identify `a67bb858ba4d`
-  (“Refine send firmware command function”) as the origin of the faulty
-  buffering branch. Ancestry checks place it in the v7.3 development
-  cycle, present by v7.3-rc1 and in this checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. The introducing
-  commit was identified independently from the changed lines.
-- **3.3 Record:** `4406b550ae2d` fixed a duplicate send by returning
-  from the direct branch. It is in this tree. The buffered branch still
-  falls through with the original arguments.
-- **3.4 Record:** Ching-Te Ku authored the introducing change, the
-  duplicate-send fix, and other recent coexistence changes.
-  `MAINTAINERS` lists the second signer, Ping-Ke Shih, as the rtw89
-  maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23044)
-- **3.5 Record:** All symbols and state used by the candidate exist
-  locally. A later change, `c43d4f8796dc`, allows an entry to exactly
-  fill `hbuf`. That addresses a separate boundary condition and is
-  unnecessary for this framing fix.
+- **3.1 Record:** Blame attributes the helper, type-5 guard, register
+  definition, and old value to `3ef60f44830a`, first present in mainline
+  v6.10. Commit `2c1fc7c24cd4`, first present in v6.11, put the calls at
+  their current power-on and power-off sites to restore the setting
+  across suspend/resume. Both are ancestors of local `HEAD`. This dates
+  the code. The first release to exhibit card drops is unknown.
+- **3.2 Record:** The candidate has no `Fixes` target. The original
+  type-5 change documents different external components on that module.
+  This is a concrete reason to account for board variation when
+  assessing the new default.
+- **3.3 Record:** The two-file history includes `baef3d5d96d2`, another
+  type-5 adjustment. Its diff changes the **digital** regulator at
+  `0x0400`. The candidate changes the **analog** regulator at `0x0228`.
+  The candidate was submitted in a series and can be applied
+  independently.
+- **3.4 Record:** The local `MAINTAINERS` file names Ping-Ke Shih as the
+  rtw89 maintainer. He also authored the original analog setting and its
+  resume correction. His neighboring September 9 commits concern other
+  changes, including RTL8851B calibration and firmware scan information.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
+- **3.5 Record:** No missing prerequisite was identified. The register,
+  write accessor, helper, and both power callbacks exist locally.
+  Applying and compiling this patch alone confirmed source-level
+  independence.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched by patch ID. It found one revision,
-  v1, posted September 16, 2026 as patch 01/15. The archived reply from
-  Ping-Ke Shih records upstream application. The retrieved thread
-  contains no objection, revision request, or reviewer stable
-  nomination. [Maintainer reply](https://lore.kernel.org/linux-
-  wireless/4170fedf-
-  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
-- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
-  wireless@vger.kernel.org`, and Ching-Te Ku. The thread supplies no
-  independent test result or formal review trailer.
-- **4.3 Record:** The commit link points to the patch submission.
-  Archive searches found the posting and maintainer reply, with no
-  separate field report or affected-user count.
-- **4.4 Record:** The 15-patch series covers RTL8922DE coexistence. This
-  first patch uses existing interfaces and builds independently of the
-  later report-format, policy, and Bluetooth changes. [Series cover
-  letter](https://lore.kernel.org/linux-
-  wireless/20260916072238.62574-1-pkshih@realtek.com/)
-- **4.5 Record:** Searches of the stable archive for `SET_H2C_MACRO` and
-  for `rtw89` with `macro` returned no matching discussion.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1, patch
+  14/15**. `b4 dig -a` found only v1. The archived thread has zero
+  direct replies to patch 14. The series-level maintainer reply records
+  application to `rtw-next` and gives no hardware test result,
+  objection, or stable nomination. [Original posting](https://patch.msgi
+  d.link/20260909070004.35353-15-pkshih@realtek.com) ·
+  [Thread](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
+- **4.2 Record:** The maintainer sent the patch to `linux-
+  wireless@vger.kernel.org`, copying `dian_syuan0116@realtek.com`,
+  `echuang@realtek.com`, `phhuang@realtek.com`, and
+  `kevin_yang@realtek.com`. The thread provides no independent review or
+  test endorsement for patch 14.
+- **4.3 Record:** The `Link` points to the submission itself. The author
+  reports the card loss directly. I found no separate report
+  establishing affected models, user count, recovery procedure, or
+  frequency.
+- **4.4 Record:** The cover letter groups firmware and hardware updates
+  with unrelated MLO and Coverity changes. Patch 13 concerns RTL8851B
+  calibration and patch 15 concerns a PHY report register. Neither
+  supplies anything needed to apply or compile patch 14. [Series
+  thread](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
+- **4.5 Record:** Stable-list mirror searches for the exact subject and
+  for `8852be` with `switching regulator` returned no matches. The same
+  exact-subject search on the wireless list found the posting. I found
+  no stable-specific nomination, objection, or technical reason to omit
+  the fix.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `_send_fw_cmd()` is the sole modified function. It
-  reuses `_reset_h2c_macro()`, which clears the byte count, entry count,
-  and buffer contents.
-- **5.2 Record:** There are 14 direct call sites in ten functions:
-  `rtw89_btc_fw_set_slots`, `rtw89_btc_fw_en_rpt`, `btc_fw_set_monreg`,
-  `_fw_set_policy`, `_fw_set_gpio`, `_set_bt_ignore_wlan_act`,
-  `_set_bt_tx_power`, `_set_bt_rx_gain`, `_set_bt_afh_info`, and
-  `_sned_h2c_w2bscbd`. The direct-send exceptions determine which
-  commands take the affected branch.
-- **5.3 Record:** `_send_fw_cmd()` appends the original command ID, two
-  length bytes, and the payload. `rtw89_fw_h2c_raw_with_hdr()` copies
-  the bytes, constructs the header from the supplied class and function,
-  and calls `rtw89_h2c_tx()`. This establishes that the three changed
-  arguments control what reaches the transport.
-- **5.4 Record:** Opening the first wireless interface reaches mac80211
-  `drv_start()`, `rtw89_ops_start()`, `rtw89_core_start()`, and
-  `rtw89_btc_ntfy_init()`. Initialization selects macro mode and calls
-  `rtw89_btc_fw_set_slots()`, which submits `SET_SLOT_TABLE` through
-  `_send_fw_cmd()`. This is a normal startup path. [mac80211 interface
-  open](/home/sasha/linux-cve/net/mac80211/iface.c:1468) · [Driver
-  startup](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:6695) · [Coexistence
-  initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:8756)
-- **5.5 Record:** The neighboring explicit `SET_H2C_MACRO` branch
-  already resets `hbuf` after a transport attempt. Searching the driver
-  found no separate flush that repairs the buffered fallthrough.
-  [Existing macro reset](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:1063)
+- **5.1 Record:** The affected function is `rtw8852b_pwr_sps_ana()`. The
+  other hunk changes its constant.
+- **5.2 Record:** It has two direct callers, `rtw8852b_pwr_on_func()`
+  and `rtw8852b_pwr_off_func()`. Both call it at the start of the chip
+  power sequence. The 8852B operations table registers both callbacks.
+  [Power-on call](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:390) · [Power-off
+  call](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:519) · [Operations
+  table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:885)
+- **5.3 Record:** The helper’s sole callee is `rtw89_write16()`, which
+  dispatches through `rtwdev->io->write16`.
+  [Accessor](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:8120)
+- **5.4 Record:** RTL8852BE PCI probe calls `rtw89_chip_info_setup()` →
+  `rtw89_mac_pwr_on()` → `rtw89_mac_power_switch()` → chip power-on
+  callback. Normal mac80211 start also reaches it through
+  `rtw89_core_start()` → `rtw89_mac_preinit()`. Core stop reaches the
+  power-off path. The driver programs the regulator during ordinary
+  device operation. [PCI probe](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/pci.c:4817) · [Core
+  start](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:6658) · [MAC
+  dispatch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/mac.c:1521)
+- **5.5 Record:** A driver-wide search found this helper as the sole
+  writer using the `R_AX_SPS_ANA_ON_CTRL2` symbol. The adjacent digital-
+  regulator helper has its own RFE-specific settings. The RTL8852BE and
+  RTL8852BU bindings both select `rtw8852b_chip_info`, so the patch
+  changes behavior on both buses. [PCI binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852be.c:73) · [USB
+  binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852bu.c:31)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, commit
-  `1a0388846138`. RTL8922D has `.para_ver = 0x3ff`, which includes
-  `BTC_FEAT_H2C_MACRO` at bit 5. The PCI driver and its Kconfig entry
-  are present. The current build configuration has rtw89 disabled, but
-  this tree supports configurations that enable it. [Chip
-  descriptor](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [Feature
-  bit](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.h:268) ·
-  [Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
-- **6.2 Record:** `git apply --check` succeeded. The local send and
-  reset functions matched the candidate parent byte-for-byte. Applying
-  the patch to a temporary copy produced the upstream fixed functions
-  byte-for-byte, and the patched `coex.o` compiled.
-- **6.3 Record:** Local file history and direct source inspection found
-  no equivalent fix. The earlier duplicate-send change leaves this
-  branch exposed.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile independently gives `7.3.6`. The checked-
+  out helper still contains the type-5 guard and `0x4A82` write.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
+  local `rtw8852b.c` blob exactly matches the upstream preimage. The
+  header differs elsewhere, but its hunk applies without adjustment. I
+  applied the patch to temporary copies and compiled `rtw8852b.o`
+  against the checkout’s configured kernel headers.
+- **6.3 Record:** The local code and path-limited history show the
+  earlier resume and digital-regulator fixes. Neither implements the new
+  analog default. The two target files match `HEAD` after verification.
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, in the requested criticality scale.
-  The change affects Realtek rtw89 Wi-Fi/Bluetooth coexistence on macro-
-  enabled hardware.
-- **7.2 Record:** The subsystem is actively maintained. The latest 20
-  driver changes in this checkout include RTL8922DE build enablement,
-  coexistence corrections, firmware handling, and PCI/USB changes.
+- **7.1 Record:** **PERIPHERAL** by scope. This is chip-specific code in
+  the Realtek rtw89 wireless driver. The relevant local configurations
+  are `CONFIG_RTW89_8852BE` and `CONFIG_RTW89_8852BU`.
+  [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:91)
+- **7.2 Record:** The 20 most recent local rtw89 history entries include
+  active USB, firmware, coexistence, and power-management work. Line
+  blame separately establishes that the analog setting predates those
+  changes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified affected population is users of
-  RTL8922DE/RTL8922DE-VS hardware running its PCI driver. Both variants
-  reference the RTL8922D chip descriptor. [PCI
-  bindings](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922de.c:72)
-- **8.2 Record:** Normal interface startup on an initialized, powered
-  device issues eligible commands. The framing error is deterministic
-  and requires no race. Direct invocation by an unprivileged process was
-  not established.
-- **8.3 Record:** **MEDIUM**, a hardware-functionality failure. The
-  observed driver behavior is wrong command framing followed, for a
-  buffer-filling sequence, by command loss. In a mock-transport test
-  with seven 300-byte payloads, the original function submitted six raw
-  commands, counted one failure, and retained 1,818 bytes. The patched
-  function submitted seven macros, counted zero failures, and retained
-  zero bytes. Radio throughput, audio quality, and firmware behavior on
-  physical hardware were not measured.
-- **8.4 Record:** The benefit is substantial for affected adapters
-  because the command path runs during ordinary startup. Regression risk
-  is low. The change is confined to the buffered path, and tests
-  exercised macro framing, reset after transport failure, a direct-send
-  exception, and non-offload operation.
+- **8.1 Record:** The reported beneficiaries are RTL8852BE users on
+  affected platforms. The implementation also reaches RTL8852BU and all
+  RFE types using those callbacks. A corresponding USB failure or
+  benefit is unverified.
+- **8.2 Record:** The register programming runs on the verified probe
+  and power paths. The author describes the **drop** as intermittent.
+  Its precise trigger and rate are unknown. I found no evidence of an
+  unprivileged action that reliably induces it.
+- **8.3 Record:** **HIGH for affected users.** Losing the wireless card
+  interrupts use of that adapter. The report establishes a device-
+  availability failure and gives no evidence of a kernel crash,
+  corruption, or security impact.
+- **8.4 Record:** **High benefit on affected machines, low integration
+  risk, and residual hardware risk.** Two small hunks implement the
+  maintainer’s correction through an existing register write. The
+  material uncertainty is how the new default behaves on previously
+  unprogrammed RFE types and on USB hardware.
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  defect, demonstrated command loss, a clean standalone application, a
-  successful object build, and passing transport tests. The remaining
-  uncertainty is the magnitude of the on-device symptom and the absence
-  of a reported hardware test.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+- **9.1 Record:** The case for inclusion is the maintainer-reported loss
+  of a working adapter, the matching local power sequence, the narrow
+  change, and successful standalone application and compilation. The
+  case for caution is the broader hardware scope and lack of published
+  before-and-after hardware results.
+- **9.2 Record:** The six requested checks are below. The local stable
+  rules explicitly include hardware quirks among qualifying user-visible
+  fixes. [Stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Exact patched functions passed
-  framing and reset tests. The patched object compiled. |
-  | Real bug affecting users | PASS | Supported hardware selects this
-  path during interface startup. |
-  | Important issue | PASS | Required coexistence commands are misframed
-  and later commands can be dropped. |
-  | Small and contained | PASS | Seven insertions in one function and
-  one file. |
-  | No new feature or API | PASS | Uses the existing firmware opcode,
-  staging buffer, and reset helper. |
-  | Applies to this tree | PASS | Clean apply and successful object
-  build against the checkout. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **FAIL** on hardware-test evidence |
+The register operation matches the maintainer’s description and
+compiles. No available result verifies card-drop prevention on hardware.
+|
+| Fixes a real user-visible bug | **PASS** | The rtw89 maintainer
+reports intermittent RTL8852BE card loss. |
+| Important issue | **PASS** | The affected user loses use of the Wi-Fi
+adapter. |
+| Small and contained | **PASS** | Two insertions and five deletions
+across one constant and one chip-specific helper. |
+| No new feature or API | **PASS** | Only the regulator value and the
+condition for writing it change. |
+| Applies to this checkout | **PASS** | Both hunks apply cleanly and the
+patched driver object builds. |
 
-- **9.3 Record:** This is a hardware-specific firmware protocol
-  correction. It qualifies under the ordinary functional bug-fix rule
-  without requiring an exception.
-- **9.4 Record:** Recommend the standalone backport to v7.3.6.
+- **9.3 Record:** The qualifying category is a **hardware workaround**
+  for an existing supported device.
+- **9.4 Record:** The reported device loss warrants the localized power-
+  setting correction in v7.3.6. The recommendation rests on the
+  maintainer’s report, the verified local call paths, and the clean
+  backport. Hardware efficacy remains the qualification on that
+  recommendation.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject and supplied blob IDs to `a4eb406f1705`. Read
-the full Git message, author, committer, and trailers. |
-| 2 | Inspected `git show --numstat`, the complete parent function, the
-reset helper, and the transport’s skb copy. Confirmed seven insertions
-and both success and error paths. |
-| 3 | Ran line-limited blame, path-limited file and author histories,
-`git show` on the introducing and related fixes, and `git merge-base
---is-ancestor` checks. Confirmed the origin, release boundary, earlier
-direct-send fix, and mainline ancestry. |
-| 4 | Ran `b4 dig` in patch-match, revision, recipient, and mbox modes.
-Read the cover letter, patch subjects, and maintainer reply. Direct web
-retrieval failed and HTTP GET returned 403. `b4` retrieved the thread,
-and `lei` archive queries verified the submission and searched for
-separate bug and stable discussions. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-enumerate callers, trace first-interface startup, inspect the skb copy,
-and locate all macro-buffer resets. |
-| 6 | Checked `git describe HEAD`, Makefile version, chip flags, PCI
-bindings, Kconfig, `.config`, and local history. Ran clean-apply and
-exact-function comparisons. Built the patched object in a temporary
-directory and verified the driver source remained clean. |
-| 7 | Checked the rtw89 `MAINTAINERS` entry and the latest 20 path-
-limited driver commits. |
-| 8 | Compiled and ran the original and patched send functions with a
-mock firmware transport. Checked opcode, both length bytes, payload,
-repeated sends, failure cleanup, second-Bluetooth ID preservation, LNA
-bypass, and non-offload transmission. Physical-device effects and direct
-unprivileged triggering remain unverified. |
-| 9 | Compared the verified scope, reachability, test results, and local
-applicability against the checkout’s stable rules. |
+| 1 | Located the exact subject on named upstream refs with file-limited
+Git searches. `git show` verified the author, commit body, and complete
+trailers. The matching project directory had no memory index. |
+| 2 | `git show --numstat --patch` verified both hunks and line counts.
+Local source searches confirmed the register address, old constant,
+guard, and write width. |
+| 3 | Range-limited `git blame`, historical `git show`, and `git merge-
+base --is-ancestor` dated the old setting and both call sites. Path-
+limited file, function-name, and author histories plus `MAINTAINERS`
+established the related changes and authorship. A subsequent upstream
+search of the two files found no correction to the new constant. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact posting,
+v1, recipients, cover letter, and replies. Direct lore web requests
+returned HTTP 403. The downloaded b4 thread and public mirror supplied
+the messages. A local `lei` attempt failed on temporary storage, and a
+direct stable archive query returned 404. The mirror explicitly reported
+no search results and returned the known wireless posting as a positive
+control. |
+| 5 | Semcode was unavailable. `rg` and direct source reads traced the
+helper, callers, MAC dispatch, probe/start/stop paths, I/O accessor, and
+PCI/USB bindings. An initial lookup included a nonexistent `hci.h` path.
+The accessor was verified in `core.h`. |
+| 6 | `git describe`, `git rev-parse`, Makefile inspection, blob
+comparison, `git diff`, and `git apply --check` verified the target and
+applicability. Sandbox startup and the first isolated build attempt
+encountered exhausted `/tmp` inodes. The retry used workspace temporary
+storage and produced an x86-64 relocatable `rtw8852b.o`. The checkout’s
+`.config` disables rtw89, so this was an explicit object build. |
+| 7–8 | Read the rtw89 Kconfig, Makefile, bindings, and 20-entry
+subsystem history. Compared the actual shared-code scope with the
+narrower device named in the submission to assess benefit and regression
+risk. |
+| 9 | Checked the local stable rules against the verified diff, history,
+archive, and build result. **Unverified:** affected platform models and
+user count, first occurrence of the drops, exact trigger, electrical
+measurements, and runtime results across PCI/USB and RFE variants. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/realtek/rtw89/reg.h      | 2 +-
+ drivers/net/wireless/realtek/rtw89/rtw8852b.c | 5 +----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index eb009f8108561..e4abb61c0bacf 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -1102,6 +1102,10 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
- 			    "[BTC], %s():Buffer H2C-MACRO cnt=%d/bt%d-func=%s/len=%d\n",
- 			    __func__, btc->hbuf_cnt, bid,
- 			    id_to_h2c(h2c_func_mask), len);
-+
-+		h2c_func = SET_H2C_MACRO;
-+		buf = btc->hbuf;
-+		len = btc->hbuf_len;
- 	}
+diff --git a/drivers/net/wireless/realtek/rtw89/reg.h b/drivers/net/wireless/realtek/rtw89/reg.h
+index 53d0c8e92831d..43987b79cd5d3 100644
+--- a/drivers/net/wireless/realtek/rtw89/reg.h
++++ b/drivers/net/wireless/realtek/rtw89/reg.h
+@@ -265,7 +265,7 @@
+ #define R_AX_SPSANA_ON_CTRL1 0x0224
  
- 	ret = rtw89_fw_h2c_raw_with_hdr(rtwdev, h2c_class, h2c_func, buf, len,
-@@ -1111,6 +1115,9 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
- 	else
- 		pfwinfo->cnt_h2c++;
+ #define R_AX_SPS_ANA_ON_CTRL2 0x0228
+-#define RTL8852B_RFE_05_SPS_ANA 0x4A82
++#define RTL8852B_DEFAULT_SPS_ANA 0x4F42
  
-+	if (h2c_func == SET_H2C_MACRO)
-+		_reset_h2c_macro(btc);
-+
- 	return ret;
+ #define R_AX_WLAN_XTAL_SI_CTRL 0x0270
+ #define B_AX_WL_XTAL_SI_CMD_POLL BIT(31)
+diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b.c b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
+index 356623341f65f..c3c53a6b81191 100644
+--- a/drivers/net/wireless/realtek/rtw89/rtw8852b.c
++++ b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
+@@ -355,10 +355,7 @@ static const u8 rtw89_btc_8852b_bt_rssi_thres[BTC_BT_RSSI_THMAX] = {50, 40, 30,
+ 
+ static void rtw8852b_pwr_sps_ana(struct rtw89_dev *rtwdev)
+ {
+-	struct rtw89_efuse *efuse = &rtwdev->efuse;
+-
+-	if (efuse->rfe_type == 0x5)
+-		rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_RFE_05_SPS_ANA);
++	rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_DEFAULT_SPS_ANA);
  }
  
+ static void rtw8852b_pwr_sps_dig_off(struct rtw89_dev *rtwdev)
 -- 
 2.53.0
 
