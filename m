@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875375;
-	b=uyTqyNPQGKAajUCfnN8P8fWtxPHn+aiO0EAe+5w0S7aytE357wZ2AWcmpauYMQbGLLE0
-	 ONufTGO0Uzqb3HU0sty89bf1GJTwxOL2qsqH+qN5awWD/R4Df1sIoZHzgWO9z5ylvi5Ek
-	 UP5USVdYzH3olLQC7kQrUw7orVsOUnXWWHrow9rTsXYL5hXZ8DyKNWpPP0iQ9LsuRc36k
-	 4kdZf0UleI9Cx6CFGsqme9rVzw+X5z5hxsQ10ccSZsA5clGoxxmAcZLSLJf+rB87ClJe5
-	 WZytk0cG1nJVxOYdWJ4Tynu+2Qa852viveFXFhVr9T2I3WlhtScb8PBIK5Px27ulHTg==
+	t=1797875379;
+	b=5kDHIuxgqX9Fbd31FIZZ+hDzIXAI9P2pXqZBUvZV+lPngd1Xw08FKmydEbbYN7+EU0s/
+	 5WcEEUEheOEhpY+DP5HaKQMuxM0bkDfgqeuIVb556upFeLguciRdUa0Yh9WOqmK/gG5M3
+	 BtNRiAtdzFYsNuirDeQk5VgUmKtgPoJ8WPYu4fCkaHt+5OQEJRUTbWSa1zdVuL3Jo71uz
+	 hNM+fKS+CWFD1Z3U5hDy3wDAvcyJMRTDT+2aP+FEOAZSWq4pAiKlSzWf7lElBc6766o2q
+	 XrEMkAI+8iftFrFN6Etsc2UZsvUEGBLaRzrf47b85N6SMHnJr4CC338Sxdx9jV8YzkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Dz7mgTxNMD8psRT3k/1SDvwLJUpzzRry6VoPB+Imeno=;
-	b=kdNxKMqXxvc5EU52YcEZVHtTBCGFY65FsNSBZ83yOxtvhhbRi9RHysF7mkQ/GP2+/h/n
-	 DZX6xXahA7P64loAWODbGZbKUrrtM9c1ksYnjVBNRznr1xDMCRCaZRm5/yrFr8P5s5p9h
-	 FfODWJSPAdMMmR0PWogeSfinl6Qmmkf4urVnKClIAGGc5//P10X+BLEW0SMkTsHnNlqku
-	 hoshfvvNc7LIZwlaHbz60C2n7xQiRrGKWD2Cb/ZgvbA6otPGldiCu0inE0fFFEgYFg3mk
-	 sm+Y+cufpVCIhv+Gx5FP5/XBmOMX824SqOLbIHbRh0mbFIjaZia0NsbQDYc29jH42JQ==
+	bh=jGpDBzk9QQdiOYPsjKLesOLHZ72/2G2wWLA3MHcFOCg=;
+	b=2My3DplLBA0eEEUOsIwumsh4JV6yZ1ow5QQ+M8HaxFE8LHhpG66B/JngR3O0fHpA48a1
+	 u0KFEhdm8BIw18JQpBgs2Qc8pnTNEm6mLF+04Yy/L65ZGO7XP5wxfadQbRR3diwodO52D
+	 1P+F1vXvzA20PsGiYzVft9twGIf3FX1TZ7KRhVsEt+SnEqhJdS/Yq+zmoh+YTddAH+uKs
+	 1Jl8hY3EpWv7qL6IVOpX2C5lxmy9GRTEPFvUFC8C0ywuwVDED9VZClYK5arNMeO4rt53k
+	 rt4cxxb32Qn46Hf5X/C1DlyuF8PAibdSz2KnPzyTOq/oR6rn+qfMN5GI7+IgKQ1qu+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlaseDJp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbXtfwZq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E748B608DAAB;
-	Mon, 21 Dec 2026 17:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED74460D89A1;
+	Mon, 21 Dec 2026 17:49:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlaseDJp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228801F008B3;
-	Mon, 21 Dec 2026 17:49:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbXtfwZq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA131F000D9;
+	Mon, 21 Dec 2026 17:49:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875374;
-	bh=Dz7mgTxNMD8psRT3k/1SDvwLJUpzzRry6VoPB+Imeno=;
+	s=k20260515; t=1797875378;
+	bh=jGpDBzk9QQdiOYPsjKLesOLHZ72/2G2wWLA3MHcFOCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HlaseDJptD9GXO7vDNkblxUZSNv27ZY7nKVfhM2ubnLLdO5cEVrN2pOV76o3ePjg1
-	 ipiG1qJgrPnL7BBF7EN6+N6xCvm8caWD4YBPy0tzQ9VOFWAfAi6DU6KLVhTKklp8zW
-	 561eXa/bGejyqcdw6U4aj4H1H3KVY1oPGfncQ8OeGxmMLPswC4E+tvqtTX1uZ9FNvr
-	 i37Cg+y/vxgFSIZP6V7InSci8pH2a/cS3q88S5RrEMhvbLkZS0g4ijte3ShC7gxh/s
-	 OkWIPORBbSwmrUSJKQGo6HuWnrWaZSUa/hGw1c/F7iNPicVj33Y01NBAtowMnS9AvS
-	 PbSV2L3sD5MeQ==
+	b=BbXtfwZqmF5xbxUJwLHuMIKnGEIo8gsXf+yrRm291RW+oObV7LVn5btD5Fiao4ybu
+	 IhWcvXVm68NLZEfcWV47fflCjDUaMZBPNXFzVCEJ2gtVdAOOOjiWSWQmnDSB2KRppw
+	 OHtrVSESLv5xWPg5rdDSDCm1p7KJqaNFs3wViuryfGU47CrBgGV5W1rtrkWybnnai9
+	 D2XOsHy4Ml0VFZvHOiKXuHOXhjxUtkkxezPM4cDgJdOM05fU20GKfDWlbOpQ9gEBfQ
+	 2hKAwDOlc7P/OQ1X3cRDYxlRBhgN6xymyzrFBAFTpPzJ0V3zHdaaZg4En2dXex5vo/
+	 caWEgZ69+e7vw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vitor Soares <vitor.soares@toradex.com>,
-	Kang Yang <kang.yang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Ruide Cao <caoruide123@gmail.com>,
+	Vega <vega@nebusec.ai>,
+	Ren Wei <weir@nebusec.ai>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -57,9 +56,9 @@ Cc: Vitor Soares <vitor.soares@toradex.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: advertise interface MAC address pool
-Date: Mon, 21 Dec 2026 12:08:21 -0500
-Message-ID: <20261221171316.1184659-1186-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: start next ROC after purging an interface
+Date: Mon, 21 Dec 2026 12:08:23 -0500
+Message-ID: <20261221171316.1184659-1188-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,527 +77,302 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vitor Soares <vitor.soares@toradex.com>
+From: Ruide Cao <caoruide123@gmail.com>
 
-[ Upstream commit 4b2f8de21708c02203a31e2e83f8240dbdc702e8 ]
+[ Upstream commit 1359b631c7c8455de947b2cc44b335b0ebc84d9e ]
 
-ath12k supports creating vdevs with addresses provided by mac80211.
-Userspace can already make concurrent interfaces work by explicitly
-assigning different locally administered addresses.
+When an interface owning the active hardware ROC is purged, a ROC
+queued for another interface can become the head of roc_list without
+being started. Subsequent requests only append to the non-empty list,
+so no driver work is scheduled and the entries are never freed.
 
-However, ath12k does not advertise an address list, so when a second
-interface is created without an explicit address, mac80211 has nothing
-to pick from and falls back to the permanent address. If the first
-interface is already running with that address, bringing up the second
-one fails with -ENOTUNIQ.
+Flush pending ROC start work and cancel pending completion work before
+handing the remaining queue to the normal next-ROC path. This preserves
+the existing software ROC handling and avoids stale workers operating
+on the newly started ROC.
 
-As in ath11k, provide a list of usable addresses so
-ieee80211_assign_perm_addr() can hand each new interface an unused one.
-Keep the first entry as the wiphy's permanent MAC address. Generate the
-remaining entries as locally administered variants by changing only the
-upper nibble of the first octet, which naturally limits the pool to 16
-unique addresses.
-
-The cfg80211 definition of wiphy->addresses does not specify where the
-addresses must come from. Some ath12k platforms use it as an interface
-MAC address pool, while others use it for firmware-provided per-radio
-addresses. Gate the generated address pool behind
-advertise_iface_mac_pool and enable it for WCN7850 and QCC2072. The flag
-is read from the first radio, as all radios behind a wiphy are
-expected to have the same setting.
-
-Other platforms keep the existing behavior.
-
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
-
+Reported-by: Vega <vega@nebusec.ai>
 Assisted-by: LLM
-Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-Tested-by: Kang Yang <kang.yang@oss.qualcomm.com>
-Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
-Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260922200643.1133491-2-ivitro@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Ruide Cao <caoruide123@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Link: https://patch.msgid.link/6975ce9d8e9a153e8319d10e6e7c7be004d6df88.1787220252.git.vega.cover-letter@nebusec.ai
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4b2f8de21708c` to the checked-out v7.3.6 tree.** On WCN7850
-and QCC2072, ath12k advertises interface combinations that can run
-together, but automatic MAC assignment can give both interfaces the
-permanent address. mac80211 then rejects the second interface at bring-
-up with `-ENOTUNIQ`. The patch fixes that default path on the two tested
-chips. It applies cleanly, and both changed C files compiled against the
-local v7.3.6 headers.
+**Verdict: backport to 7.3.y.** The patch applies cleanly here (offset
+-5). It fixes a real stall of the off-channel (ROC) queue that also
+blocks all scans on the radio, and with repeated requests it lets kernel
+memory grow without bound. The fix is 11 lines.
 
-### Phase 1 — Commit message
+(I couldn't delete my scratch directory `/tmp/roc-thread-1359`, which
+holds the two lore mboxes I fetched. A safety check blocked the `rm`
+because that path was my working directory at the time. You can remove
+it by hand.)
 
-- **1.1 Record:** Subsystem `wifi: ath12k`. Action `advertise`. The
-  driver supplies a per-wiphy MAC address pool so mac80211 can choose an
-  unused address for a new interface.
-- **1.2 Record:** The commit carries the following tags. It has no
-  `Fixes`, `Reported-by`, `Acked-by`, or `Cc: stable` trailer. [Original
-  submission](https://lore.kernel.org/ath12k/20260922200643.1133491-2-
-  ivitro@gmail.com/)
+## Phase 1: Commit message
 
-  | Tag | Value |
-  |---|---|
-  | `Tested-on` | WCN7850 hw2.0 PCI
-  `WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3` |
-  | `Tested-on` | QCC2072 hw1.0 PCI
-  `WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1` |
-  | `Assisted-by` | LLM |
-  | `Signed-off-by` | Vitor Soares `<vitor.soares@toradex.com>` |
-  | `Tested-by` | Kang Yang `<kang.yang@oss.qualcomm.com>` |
-  | `Reviewed-by` | Rameshkumar Sundaram
-  `<rameshkumar.sundaram@oss.qualcomm.com>` |
-  | `Reviewed-by` | Baochen Qiang `<baochen.qiang@oss.qualcomm.com>` |
-  | `Link` | [20260922200643.1133491-2-
-  ivitro@gmail.com](https://patch.msgid.link/20260922200643.1133491-2-
-  ivitro@gmail.com) |
-  | `Signed-off-by` | Jeff Johnson `<jeff.johnson@oss.qualcomm.com>` |
+**1.1 Subject.** Subsystem `wifi: mac80211:`. The verb is "start" (start
+the next ROC), which describes restoring missing scheduling. It is a bug
+fix.
 
-- **1.3 Record:** The failure occurs when an interface is brought up
-  alongside a running interface with the same MAC and their types
-  require distinct addresses. The author reports that assigning distinct
-  addresses explicitly works. The message gives the errno and firmware
-  versions, with no kernel-version claim or crash trace.
-- **1.4 Record:** The subject describes an addition, but the body
-  identifies a functional bug. The local driver already accepts the
-  address supplied by mac80211 when it creates a firmware vdev. The
-  missing part is automatic address selection. [Local vdev
-  creation](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:10468)
+**1.2 Tags.**
+- Reported-by: Vega <vega@nebusec.ai>
+- Assisted-by: LLM
+- SoBs: Ruide Cao (author), Ren Wei (submitter), Johannes Berg (mac80211
+  maintainer, applied it)
+- Link: patch.msgid.link/6975ce9d8e9a…
+- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
 
-### Phase 2 — Diff
+**1.3 Body.** Two interfaces, A and B, share one radio. A owns the
+active hardware ROC and a ROC for B is queued. When A is stopped,
+`ieee80211_roc_purge()` cancels and frees A's ROC but never starts B's.
+B's entry is then at the head of `roc_list` and not started. Every later
+request only appends to the non-empty list, so nothing is ever started
+and the entries are never freed.
 
-- **2.1 Record:** Three ath12k files change, totaling **61 insertions
-  and zero deletions**. `hw.h` adds one line to `struct
-  ath12k_hw_params`. `mac.c` adds 54 lines across two new helpers and
-  the existing hardware registration and unregistration functions.
-  `wifi7/hw.c` adds six hardware-table initializers.
-- **2.2 Record:** The header hunk adds the hardware flag. The first
-  `mac.c` hunk adds pool setup and cleanup. The other three call setup
-  immediately after setting the permanent address, free the pool on
-  normal unregister, and free it on registration unwind. The six table
-  hunks enable WCN7850 hw2.0 and QCC2072 hw1.0 and disable the flag for
-  both QCN9274 revisions, IPQ5332, and IPQ5424.
-- **2.3 Record:** This is a driver configuration and address-selection
-  bug. Entry zero copies the permanent address. Each subsequent entry
-  sets the local-address bit and increments the upper nibble by its
-  index. The pool is capped at the smaller of the configured vdev count
-  and 16. That cap keeps entries distinct even when the permanent
-  address is already locally administered.
-- **2.4 Record:** The first entry satisfies cfg80211’s permanent-address
-  check. Allocation failure lets registration continue with its previous
-  behavior. Cleanup frees the allocation and resets both pointer and
-  count. I found no other ath12k writer of the wiphy address list in
-  this tree. The remaining design assumption is that radios sharing a
-  wiphy agree on the capability flag. [cfg80211 registration
-  checks](/home/sasha/linux-cve/net/wireless/core.c:1007)
+The cover letter adds more:
+- ath10k's cancel path does not later call
+  `ieee80211_remain_on_channel_expired()`, so nothing outside mac80211
+  repairs the queue.
+- Scans are deferred while `roc_list` is non-empty, so scanning also
+  stalls.
+- Repeated nl80211 ROC requests build up `struct ieee80211_roc_work`
+  allocations without limit. A network-namespace administrator (`unshare
+  -Urn` plus mac80211_hwsim) can exhaust host memory. The included
+  reproducer reaches a `panic_on_oom` panic on 6.12.95.
 
-### Phase 3 — Git history
+**1.4 Hidden fix?** No, it is stated openly as a fix.
 
-- **3.1 Record:** The permanent-address-only setup dates to the original
-  driver, `d889913205cf7`, first released in v6.3. WCN7850 initially
-  advertised station mode alone. The verified station-plus-AP case
-  became relevant with `ed7e818a7b501` in v6.8. QCC2072 gained its
-  hardware parameters in `12048e2c052b1` and PCI enablement in
-  `d8e1f4a193101` in v7.0. Blame attributes the current permanent-
-  address assignment to the later registration refactor `ba12f08f31674`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the original source and ancestry checks independently establish that
-  the omission and both devices’ relevant support predate this checkout.
-- **3.3 Record:** Recent local changes include `afeeced83707b` and
-  `2d6acb04562dd`, both concerning management-TX IDR cleanup. Neither
-  supplies interface addresses. The candidate is a standalone patch.
-- **3.4 Record:** The path-limited author search found this submission
-  in the candidate history and no earlier ath12k commit by Vitor Soares
-  in the local history searched. `MAINTAINERS` names Jeff Johnson, the
-  final signatory, as the ath12k maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:22297)
-- **3.5 Record:** The checkout has the per-wiphy registration functions,
-  hardware table, `TARGET_NUM_VDEVS()`, `kzalloc_objs()`, and mac80211
-  address-list consumer. No prerequisite commit or source adaptation was
-  needed for the local object build.
+## Phase 2: Diff
 
-### Phase 4 — Mailing-list evidence
+**2.1** One file, `net/mac80211/offchannel.c`, function
+`ieee80211_roc_purge()`: +10/-0 lines, small and contained.
 
-- **4.1 Record:** `b4 dig` matched v4 by exact patch ID. Its revision
-  search found v3 and v4. The v4 changelog linked v1 and v2 under the
-  earlier subject. Baochen Qiang reported that a similar broad
-  implementation broke QCN9274. Kang Yang requested a hardware gate
-  because platforms use the address list differently. Subsequent
-  revisions added the gate, reset the list on cleanup, included QCC2072,
-  and documented the first-radio choice. The v4 thread contains two
-  positive reviews and no outstanding objection or stable nomination.
-  [Initial hardware concern](https://lore.kernel.org/ath12k/54f89935-
-  526c-4582-a8ca-4f645257db53@oss.qualcomm.com/) · [Hardware-gating rati
-  onale](https://lore.kernel.org/ath12k/24d3c84a-a4a8-47c5-ba46-
-  1d928b463f56@oss.qualcomm.com/) · [Final thread](https://lore.kernel.o
-  rg/ath12k/20260922200643.1133491-2-ivitro@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Jeff Johnson, Baochen
-  Qiang, Kang Yang, `ath12k`, `linux-wireless`, and `linux-kernel` were
-  original recipients. Rameshkumar Sundaram and Baochen Qiang supplied
-  the recorded reviews.
-- **4.3 Record:** The linked submission is the bug description. Kang
-  Yang independently showed three created QCC2072 interfaces with
-  distinct addresses. That output verifies automatic assignment. It does
-  not demonstrate three simultaneously running stations, and the local
-  driver advertises a one-station limit. The number of affected users is
-  unknown. [QCC2072 test output](https://lore.kernel.org/ath12k/974e540d
-  -d6e2-4ebf-8714-98e4056083d9@oss.qualcomm.com/) · [Local interface
-  limits](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:14485)
-- **4.4 Record:** The maintainer’s response identifies the patch as
-  `1/1`. The four submissions are revisions of the same change. No
-  companion patch was identified. [Maintainer response](https://lore.ker
-  nel.org/ath12k/179155393169.875832.17468268809769517120.b4-
-  ty@oss.qualcomm.com/)
-- **4.5 Record:** A stable-list archive search for the subject or ath12k
-  with `ENOTUNIQ` returned no matching discussion. A control search
-  returned other ath12k stable mail. The verdict relies on the local
-  code and hardware evidence.
+**2.2 Hunk by hunk.**
+- **Flush (new):** for hardware-ROC drivers, flush `hw_roc_start` before
+  the loop. A late `ready_on_channel` for the purged ROC can then no
+  longer mark the next ROC as started.
+- **Flag (new):** set `start_next_roc` when a started hardware ROC is
+  destroyed.
+- **Restart (new):** after the loop, if no software work is needed,
+  cancel `hw_roc_done` and call `ieee80211_start_next_roc()` if the list
+  is non-empty.
 
-### Phase 5 — Code semantics
+**2.3 Mechanism.** It is a logic fix for missing state-machine progress.
+The result is a hang (stalled ROC and scan queues) plus unbounded memory
+growth.
 
-- **5.1 Record:** The new functions are
-  `ath12k_mac_setup_mac_address_list()` and
-  `ath12k_mac_cleanup_mac_address_list()`. The modified functions are
-  `ath12k_mac_hw_register()` and `ath12k_mac_hw_unregister()`.
-- **5.2 Record:** `ath12k_mac_register()` calls hardware registration
-  for each hardware instance. `ath12k_mac_unregister()` and partial-
-  registration rollback call hardware unregistration. Pool setup
-  therefore runs at device registration. Cleanup runs on registration
-  failure or device teardown. [Local callers](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:15316)
-- **5.3 Record:** Setup reads radio zero’s hardware parameters, bounds
-  the count, allocates the array, copies the addresses, and publishes it
-  before `ieee80211_register_hw()`. When hardware was registered,
-  teardown calls `ieee80211_unregister_hw()` before freeing the list.
-  The local WMI vdev-create path accepts the link or vif MAC selected by
-  mac80211. [Registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:15042) · [WMI address
-  handling](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/wmi.c:944)
-- **5.4 Record:** `NL80211_CMD_NEW_INTERFACE` reaches
-  `ieee80211_add_iface()`, then `ieee80211_if_add()` and
-  `ieee80211_assign_perm_addr()`. With a zero mask and at most one
-  advertised address, assignment returns the permanent MAC. With a pool,
-  it scans for an unused entry. Later, `ieee80211_open()` calls
-  `ieee80211_check_concurrent_iface()`, which returns `-ENOTUNIQ` for a
-  disallowed duplicate. Station plus AP is one such pair. [Address
-  selection](/home/sasha/linux-cve/net/mac80211/iface.c:2139) ·
-  [Duplicate check](/home/sasha/linux-cve/net/mac80211/iface.c:329) ·
-  [Open path](/home/sasha/linux-cve/net/mac80211/iface.c:461)
-- **5.5 Record:** The sibling ath11k driver already advertises a
-  hardware-gated interface address list. Its arithmetic differs
-  slightly. I checked the ath12k candidate’s arithmetic independently
-  for all 128 unicast first octets and every pool size from 2 through
-  16. All 1,920 cases preserved entry zero and produced distinct locally
-  administered unicast secondary addresses. [ath11k
-  implementation](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/mac.c:10272)
+**2.4 Quality.** The fix copies existing patterns in the same file:
+- `ieee80211_cancel_roc()` already does `wiphy_work_cancel(hw_roc_done)`
+  followed by `ieee80211_start_next_roc()`.
+- `ieee80211_reconfig_roc()` already calls
+  `wiphy_work_flush(hw_roc_start)` with the wiphy lock held.
 
-### Phase 6 — Local applicability
+Head-of-list safety:
+- Started ROCs are only combined for the same sdata and channel. Purging
+  that sdata therefore removes every started entry, so the new head is
+  unstarted and the `WARN_ON_ONCE(roc->started)` in `start_next_roc()`
+  cannot fire.
+- The software-ROC path is unchanged.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. Both hardware entries exist and advertise station and
-  AP modes. Local ath12k registration sets the permanent address and
-  supplies neither an address list nor an address mask. The reported
-  failure path exists here. [Registration site](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:14881) · [WCN7850
-  modes](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:483) · [QCC2072
-  modes](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:750)
-- **6.2 Record:** `git apply --check --verbose` accepted every upstream
-  hunk with line offsets only. In a disposable copy, the patch also
-  applied with zero fuzz. The patched `mac.o` and `wifi7/hw.o` both
-  compiled against this tree’s prepared headers with `CONFIG_ATH12K=m`
-  for the build.
-- **6.3 Record:** A path-limited history search found no equivalent fix.
-  Inspection of the current registration code and the driver-wide search
-  for address-list or mask assignments confirmed the omission directly.
+Regression risk is low. One small side effect: the early flush can fire
+`ready_on_channel` (or transmit the pending mgmt frame) for a ROC that
+is about to be destroyed. That same ordering could already happen if the
+work ran just before `do_stop()`.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The change
-  affects Qualcomm ath12k Wi-Fi hardware. All modified files are in
-  ath12k. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/Kconfig:2)
-- **7.2 Record:** The subsystem is actively maintained. Its latest 20
-  local commits include fixes to management-TX cleanup, NAPI error
-  paths, DMA handling, and RX buffers. The address-selection omission
-  predates that recent activity.
+- **3.1 Blame:** the purge logic comes from aaa016ccd5df ("mac80211:
+  rewrite remain-on-channel logic"), first in v4.5. The bug has existed
+  since 2015 and is present in this tree.
+- **3.2 Fixes: tag:** none. The logical origin is aaa016ccd5df, which is
+  in 7.3.
+- **3.3 Related commits:** 733f0fde95392 ("don't start a ROC while
+  scanning", syzbot) is already in 7.3.6. The local blob e30767853c36 is
+  exactly that commit's post-image. The only other difference from the
+  upstream parent is the unrelated `no_sta` mgmt_tx feature. Upstream
+  after the fix, the only changes to this file are mgmt-TX refactors
+  (c9f648b31b4d, bd3f374d0156) that don't touch `roc_purge`. No `Fixes:
+  1359b631c7c8` follow-up exists in origin/master.
+- **3.4 Author:** an external security researcher (nebusec), but the
+  patch was applied by maintainer Johannes Berg.
+- **3.5 Dependencies:** none. `wiphy_work_flush`, `wiphy_work_cancel`
+  and `ieee80211_start_next_roc` are already used in this file.
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-- **8.1 Record:** The affected population is users of WCN7850 hw2.0 or
-  QCC2072 hw1.0 with ath12k enabled who need concurrent interfaces with
-  distinct MACs. Both chip entries advertise a supported station-plus-AP
-  combination subject to the driver’s existing limits. [Combination
-  setup](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/mac.c:14450)
-- **8.2 Record:** The trigger is deterministic under the stated
-  conditions. One interface is running, the second receives the same
-  default MAC, and their types require different addresses. An
-  explicitly supplied valid, distinct MAC avoids this collision.
-  Creating the interface through nl80211 requires `CAP_NET_ADMIN` in the
-  applicable namespace. [Explicit address handling](/home/sasha/linux-
-  cve/net/mac80211/iface.c:2352) · [nl80211
-  permission](/home/sasha/linux-cve/net/wireless/nl80211.c:19843) ·
-  [Capability enforcement](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM severity.** The second interface cannot be
-  brought up, which blocks an advertised networking configuration with
-  default addressing. The verified failure is an errno returned to the
-  caller.
-- **8.4 Record:** **High benefit for affected configurations, low
-  regression risk.** The workaround requires userspace to manage
-  addresses. The fix supplies them once at registration, limits
-  generation to two tested chips, preserves the permanent address, and
-  leaves the driver’s interface-combination limits intact.
+- **4.1** `b4 dig -a` found a single v1 ("[PATCH 1/1] mac80211: start
+  next ROC after purging an interface", 2026-09-22). The applied version
+  is that v1.
+- **4.2** It went to linux-wireless with johannes@sipsolutions.net on
+  Cc. No replies, NAKs or objections; it was applied as-is.
+- **4.3** The cover letter has a C reproducer (hwsim radio plus second
+  interface plus a ROC loop), trace output, and a `panic_on_oom` crash
+  log on 6.12.95.
+- **4.4** Standalone single patch.
+- **4.5** A lore subject search found only the submission and the
+  "Networking for 7.4" pull. There was no stable discussion.
 
-### Phase 9 — Synthesis and stable rules
+## Phase 5: Code semantics
 
-- **9.1 Record:** Evidence for backporting includes a reachable
-  functional failure, existing hardware support for the operation, tests
-  on both enabled chips, two reviews, clean application, and successful
-  local object builds. Factors weighing against it are the available
-  workaround, limited hardware scope, and the size of the default-
-  context diff. Local runtime behavior on physical hardware and the
-  affected-user count remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+- **5.1 Function changed:** `ieee80211_roc_purge()`.
+- **5.2 Callers:**
+  - `ieee80211_do_stop()` in `iface.c:502` (any interface going down).
+  - `__ieee80211_suspend()` in `pm.c:38`, with sdata NULL. Everything is
+    purged there, so the new branch is a no-op.
+- **5.3 Callees:** `ieee80211_start_next_roc()` leads to
+  `drv_remain_on_channel`. Its existing error path marks the entries
+  aborted and queues `hw_roc_done`, so a driver failure is handled.
+- **5.4 Reachability:**
+  - ROC is requested through `NL80211_CMD_REMAIN_ON_CHANNEL` / `FRAME`.
+  - The interface is removed through `NL80211_CMD_DEL_INTERFACE` or by
+    taking it down.
+  - Both need CAP_NET_ADMIN, which a user+net namespace grants for hwsim
+    radios that namespace creates.
+  - In real use this means drivers with a hardware `remain_on_channel`
+    op (ath10k/11k/12k, iwlwifi, mt76, rtw89 and others) running a
+    P2P-device or station interface alongside another interface.
+- **5.5 Scan blocking:** `ieee80211_can_scan()` returns false when
+  `roc_list` is non-empty (`scan.c:629`). The scan request is parked in
+  `local->scan_req`, and later scans get -EBUSY. The stall therefore
+  spreads to all scanning on the radio.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Hardware test records,
-  independent QCC2072 address output, arithmetic check, and local
-  compilation |
-  | Fixes a real user-visible bug | PASS | Local mac80211 rejects the
-  duplicate at bring-up |
-  | Important issue | PASS | A supported concurrent configuration fails
-  under default addressing |
-  | Small and contained | PASS | 61 added lines in one driver. The
-  normal three-context diff has 127 changed-plus-context lines, above
-  the documented 100-line limit. The identical change with one context
-  line has 83 and also passes the local apply check |
-  | No new feature or API | PASS | Uses existing `wiphy->addresses` and
-  existing vdev capabilities |
-  | Applies to this tree | PASS | All hunks apply unmodified and both
-  affected objects compile |
+## Phase 6: This tree
 
-- **9.3 Record:** No automatic exception is needed. This is a hardware-
-  gated correction to default addressing for an existing operation.
-- **9.4 Record:** The verified bring-up failure and narrow, tested
-  remedy justify backporting the commit to v7.3.6.
+- **6.1** Running `git describe` gives v7.3.6. The buggy code (lines
+  1069-1096) is identical to the upstream pre-image. The fix is not in
+  v7.3 and first appears in v7.4-rc1.
+- **6.2** `git apply --check` succeeds on all three hunks with a -5 line
+  offset.
+- **6.3** No other fix for this problem is present.
 
-### Verification
+## Phase 7: Subsystem
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository root and HEAD, checked the Makefile
-version, found the upstream commit by path-limited subject search, and
-read the full message and trailers. Initial sandbox commands failed
-before execution because `/tmp` had exhausted its inode allocation. The
-checkout checks succeeded on retry. The matching project directory had
-no `memory/` subdirectory. |
-| 2 | Read the full upstream diff and `git show --numstat`. Counted
-`+1`, `+54`, and `+6`. Checked every hardware initializer, allocation
-branch, registration call site, and cleanup path. |
-| 3 | Ran scoped blame on all three files, inspected the original driver
-and device-enablement commits, and checked release boundaries and local
-ancestry with `git merge-base --is-ancestor`. Examined file, author, and
-function histories and the local maintainer entry. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read v1 through v4, the
-QCC2072 test, review replies, and the maintainer response. Direct web
-fetches failed, including HTTP 403 responses. The b4 archive supplied
-the messages. An initial archive API query lacked configuration and was
-rerun successfully. Searches found no separate earlier matching report
-or stable-specific discussion. |
-| 5 | Traced registration, nl80211 creation, mac80211 assignment and
-open, and WMI vdev creation in source. Compared ath11k and exhaustively
-checked the first-octet arithmetic. An initial search included the
-obsolete `ath12k/hw.c` pathname. The active hardware table was verified
-in `ath12k/wifi7/hw.c`. |
-| 6 | Verified v7.3.6, searched the local driver and history for an
-equivalent fix, checked every hunk, applied the patch in a disposable
-copy, and compiled both changed objects. The checkout’s saved
-configuration has ath12k disabled. The build override was confined to
-the object check. |
-| 7 | Read ath12k Kconfig and `MAINTAINERS`, and inspected the 20 most
-recent path-limited subsystem commits. |
-| 8 | Checked hardware mode tables, combination limits, duplicate-
-address exceptions, explicit-MAC handling, and the netlink capability
-check. These establish the trigger, workaround, privilege requirement,
-and functional impact. |
-| 9 | Read the checkout’s stable rules, counted context at both diff
-settings, verified both forms apply, and confirmed the upstream commit
-is an ancestor of `origin/master`. **Unverified:** a local physical-
-hardware run, a full kernel or module link, and the number of affected
-users. |
+The subsystem is mac80211, which is IMPORTANT tier because every softmac
+Wi-Fi device uses it. The ROC code is mature and actively maintained,
+with several 2026 fixes.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** users of hardware-ROC mac80211 drivers that
+  run more than one interface (P2P, Wi-Fi Direct, DPP/GAS off-channel
+  TX).
+- **8.2 Trigger:** an interface goes down while it owns the active ROC
+  and another interface has one queued. This is realistic, for example a
+  P2P device teardown during station GAS/DPP. It can also be forced
+  deliberately by a namespace admin.
+- **8.3 Failure:**
+  - ROC and mgmt-TX off-channel stall permanently.
+  - Scans stall (deferred forever, then -EBUSY).
+  - Memory grows without bound through repeated requests, and the
+    reporters reached OOM.
+  - Severity is HIGH: a functional hang plus a memory-exhaustion DoS.
+- **8.4 Risk/benefit:** high benefit, low risk. The change is 10 lines
+  and reuses patterns already in the same file.
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- Real bug since v4.5, with a reproducer and an OOM log.
+- Scans wedge on the whole radio.
+- Applied by the maintainer.
+- Small fix using existing patterns.
+- Applies cleanly; its only relevant neighbour, 733f0fde9539, is already
+  in the tree.
+
+**Evidence against:**
+- No reviewer comments on the list.
+- The demonstrated OOM path uses hwsim (test driver), though the stall
+  logic is driver-independent for hardware-ROC drivers.
+
+**Unresolved:** behaviour has not been tested on real hardware in this
+tree.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS (mirrors `cancel_roc`/`reconfig_roc`) |
+| 2 | Fixes a real bug | PASS (reproducer in the cover letter) |
+| 3 | Important issue | PASS (hang plus memory-exhaustion DoS) |
+| 4 | Small and contained | PASS (+10 lines, one function) |
+| 5 | No new features | PASS |
+| 6 | Applies to this tree | PASS (clean, offset -5) |
+
+**Exception category:** none applies; this is a plain bug fix.
+
+## Verification
+
+- [Phase 1] Read the upstream commit 1359b631c7c84 on origin/master; the
+  tags are as listed above.
+- [Phase 2] Read `roc_purge`, `start_next_roc`, `_start_next_roc`,
+  `hw_roc_start`, `hw_roc_done`, `cancel_roc`, `reconfig_roc` and
+  `start_roc_work` in this tree. A new ROC appends without being started
+  when the list is non-empty (`offchannel.c` around line 640-700).
+- [Phase 2] Combining started ROCs is limited to the same sdata and
+  channel (`_ieee80211_start_next_roc`, `coalesce_hw_started_roc`).
+- [Phase 3] `git blame` traces the purge logic to aaa016ccd5df, first in
+  v4.5.
+- [Phase 3] `git merge-base`: 733f0fde95392 is in HEAD; the fix is not
+  in v7.3 and is in v7.4-rc1/rc2.
+- [Phase 3] The local file differs from the upstream parent only in the
+  `no_sta` mgmt_tx code. No upstream follow-up fix exists.
+- [Phase 4] `b4 dig -a`: single v1. Thread and cover letter fetched with
+  `lei`: no replies; reproducer and crash log present.
+- [Phase 4] lore subject search: no stable-list discussion.
+- [Phase 5] `git grep`: the callers are `iface.c:502` (`do_stop`) and
+  `pm.c:38` (suspend). `ieee80211_can_scan()` blocks scans on a non-
+  empty `roc_list` (`scan.c:629`, `scan.c:753`).
+- [Phase 6] `git apply --check`: clean, offset -5.
+- UNVERIFIED: no kernel build or runtime test in this tree (the helpers
+  it calls are already used in the same file). The real-hardware trigger
+  (for example ath10k) rests on the cover letter's claim.
 
 **YES**
 
- drivers/net/wireless/ath/ath12k/hw.h       |  1 +
- drivers/net/wireless/ath/ath12k/mac.c      | 54 ++++++++++++++++++++++
- drivers/net/wireless/ath/ath12k/wifi7/hw.c |  6 +++
- 3 files changed, 61 insertions(+)
+ net/mac80211/offchannel.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
-index 98a6634ff1e81..a55d08e89aba2 100644
---- a/drivers/net/wireless/ath/ath12k/hw.h
-+++ b/drivers/net/wireless/ath/ath12k/hw.h
-@@ -239,6 +239,7 @@ struct ath12k_hw_params {
- 	} client;
- 
- 	bool host_alloc_ml_id;
-+	bool advertise_iface_mac_pool;
- };
- 
- struct ath12k_hw_ops {
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index beccf11eb8aad..8623500ce9d5a 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -14757,6 +14757,56 @@ static void ath12k_mac_cleanup_unregister(struct ath12k *ar)
- 	kfree(ar->mac.sbands[NL80211_BAND_6GHZ].channels);
- }
- 
-+static void ath12k_mac_cleanup_mac_address_list(struct ath12k_hw *ah)
-+{
-+	kfree(ah->hw->wiphy->addresses);
-+	ah->hw->wiphy->addresses = NULL;
-+	ah->hw->wiphy->n_addresses = 0;
-+}
-+
-+static void ath12k_mac_setup_mac_address_list(struct ath12k_hw *ah,
-+					      const u8 *mac_addr)
-+{
-+	struct mac_address *addresses;
-+	struct ath12k *ar;
-+	u16 n_addresses;
-+	int i;
-+
-+	/*
-+	 * wiphy->addresses is per wiphy, so the generated interface MAC
-+	 * pool is advertised for the whole ath12k_hw. The hw_params flag is
-+	 * expected to be consistent across all radios in an ath12k_hw, so
-+	 * use the first radio as the source.
-+	 */
-+	ar = ath12k_ah_to_ar(ah, 0);
-+	if (!ar->ab->hw_params->advertise_iface_mac_pool)
-+		return;
-+
-+	/*
-+	 * Only the upper nibble of the first octet is varied, so at most 16
-+	 * addresses can be derived from one base.
-+	 */
-+	n_addresses = min_t(u16, TARGET_NUM_VDEVS(ar->ab), 16);
-+	if (n_addresses <= 1)
-+		return;
-+
-+	addresses = kzalloc_objs(*addresses, n_addresses);
-+	if (!addresses)
-+		return;
-+
-+	ether_addr_copy(addresses[0].addr, mac_addr);
-+	for (i = 1; i < n_addresses; i++) {
-+		ether_addr_copy(addresses[i].addr, mac_addr);
-+		/* set Local Administered Address bit */
-+		addresses[i].addr[0] |= 0x2;
-+
-+		addresses[i].addr[0] += i << 4;
-+	}
-+
-+	ah->hw->wiphy->addresses = addresses;
-+	ah->hw->wiphy->n_addresses = n_addresses;
-+}
-+
- static void ath12k_mac_hw_unregister(struct ath12k_hw *ah)
+diff --git a/net/mac80211/offchannel.c b/net/mac80211/offchannel.c
+index e30767853c361..36210e07cf494 100644
+--- a/net/mac80211/offchannel.c
++++ b/net/mac80211/offchannel.c
+@@ -1070,10 +1070,14 @@ void ieee80211_roc_purge(struct ieee80211_local *local,
+ 			 struct ieee80211_sub_if_data *sdata)
  {
- 	struct ieee80211_hw *hw = ah->hw;
-@@ -14776,6 +14826,7 @@ static void ath12k_mac_hw_unregister(struct ath12k_hw *ah)
- 		ath12k_mac_cleanup_unregister(ar);
+ 	struct ieee80211_roc_work *roc, *tmp;
++	bool start_next_roc = false;
+ 	bool work_to_do = false;
  
- 	ath12k_mac_cleanup_iface_combinations(ah);
-+	ath12k_mac_cleanup_mac_address_list(ah);
+ 	lockdep_assert_wiphy(local->hw.wiphy);
  
- 	SET_IEEE80211_DEV(hw, NULL);
- }
-@@ -14892,6 +14943,7 @@ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
- 	wiphy->available_antennas_tx = antennas_tx;
- 
- 	SET_IEEE80211_PERM_ADDR(hw, mac_addr);
-+	ath12k_mac_setup_mac_address_list(ah, mac_addr);
- 	SET_IEEE80211_DEV(hw, ab->dev);
- 
- 	ret = ath12k_mac_setup_iface_combinations(ah);
-@@ -15113,6 +15165,8 @@ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
- 		ath12k_mac_cleanup_unregister(ar);
- 	}
- 
-+	ath12k_mac_cleanup_mac_address_list(ah);
++	if (local->ops->remain_on_channel)
++		wiphy_work_flush(local->hw.wiphy, &local->hw_roc_start);
 +
- 	SET_IEEE80211_DEV(hw, NULL);
- 
- 	return ret;
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-index e53f4ccb9ef32..ecffe85339497 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-@@ -447,6 +447,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		},
- 
- 		.host_alloc_ml_id = true,
-+		.advertise_iface_mac_pool = false,
- 	},
- 	{
- 		.name = "wcn7850 hw2.0",
-@@ -542,6 +543,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		},
- 
- 		.host_alloc_ml_id = false,
-+		.advertise_iface_mac_pool = true,
- 	},
- 	{
- 		.name = "qcn9274 hw2.0",
-@@ -633,6 +635,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		},
- 
- 		.host_alloc_ml_id = true,
-+		.advertise_iface_mac_pool = false,
- 	},
- 	{
- 		.name = "ipq5332 hw1.0",
-@@ -718,6 +721,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		},
- 
- 		.host_alloc_ml_id = true,
-+		.advertise_iface_mac_pool = false,
- 	},
- 	{
- 		.name = "qcc2072 hw1.0",
-@@ -814,6 +818,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		},
- 
- 		.host_alloc_ml_id = false,
-+		.advertise_iface_mac_pool = true,
- 	},
- 	{
- 		.name = "ipq5424 hw1.0",
-@@ -902,6 +907,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
- 		},
- 
- 		.host_alloc_ml_id = true,
-+		.advertise_iface_mac_pool = false,
- 	},
- };
- 
+ 	list_for_each_entry_safe(roc, tmp, &local->roc_list, list) {
+ 		if (sdata && roc->sdata != sdata)
+ 			continue;
+@@ -1083,6 +1087,7 @@ void ieee80211_roc_purge(struct ieee80211_local *local,
+ 				/* can race, so ignore return value */
+ 				drv_cancel_remain_on_channel(local, roc->sdata);
+ 				ieee80211_roc_notify_destroy(roc);
++				start_next_roc = true;
+ 			} else {
+ 				roc->abort = true;
+ 				work_to_do = true;
+@@ -1093,4 +1098,9 @@ void ieee80211_roc_purge(struct ieee80211_local *local,
+ 	}
+ 	if (work_to_do)
+ 		__ieee80211_roc_work(local);
++	else if (start_next_roc) {
++		wiphy_work_cancel(local->hw.wiphy, &local->hw_roc_done);
++		if (!list_empty(&local->roc_list))
++			ieee80211_start_next_roc(local);
++	}
+ }
 -- 
 2.53.0
 
