@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873697;
-	b=nSI5NlwVh4zam1b+qz0YhF0lx0dLB8rYNBoyVNitTT/ifH2JqXB76TRS6jWW8RtUImmK
-	 jcLGfpZh+dn0+CmQgtwdhmQ1MAP6Ch1o5HzzIUR48fjz/M+MxCe1b+Vo749zZMfxgJrRL
-	 QRndCAwKDPI2icJKmbA75Q3fe6reIu2hU2keS658a8C8X9iDaMfUUVWZpMjWXeKPFmkaW
-	 hu8ghOUtMLyarAeBzUUJIvNwHRWgprhBCcdi/wTa23NeaGjB49OCSgDWlcYhor7xcy8Mz
-	 tSpKJDLYwWoxV+A8uz0DvXX22vMdWabQZy86Wie91Pn4I1tvtY5YIICAOClLkJ1repg==
+	t=1797873706;
+	b=W8iWvrLyw8HaWQ3H5fInLGSUwpfmuuXHWpe9MgCCNI4xHHcJ4/pUbeJ+9dcCUVXQcCcC
+	 dPEXvBncTAs4TjtEo+ULwzvnEMtxzk7yPvKgcgpD/pYE1+VIdh5VzHdV7fkpDJhBUiALz
+	 7JagNpFUIKjbIr/eo+eGF1O9YTr6yni6tRwk3VK7UsgTWrd0A2PM3TX+NXiA0QjEHD0ww
+	 Lq5wjzci4L3N5ng1HB2z82VkgumDD7/q6pM3yQ7CbgrDOkm9aLnaM5Y3+HMT2IphM+jTm
+	 4xh9EU/1moG+nZjIN8wXEtp6f1+25ehMObLnKEHqImWWQx4FfsVOYIlfruaRbu6VJQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873706;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WknFbDyjQ9NeQ4hgpLwRH3gFCseIs6BZSkRkTpO9QOQ=;
-	b=ATjj2Fof5OZc5iS+Dqh4J31JdFnkqbPnGdWEGNSooM0qeoQkdV56MQJbW31rVb6Tv2HT
-	 LDpx8DZGEJjgmMZz9B2ZqHgICAfp2CO0UmtL0zReTKkljSAjsFqIXfwK+aSvOaJpbMKhv
-	 PruXGUyA3cGYcNxaZZnuu/VZxtVoHE3xaEW5Rn5TT4352Hl7ztoM/L5NoQJZqLxue+zuc
-	 kpx5L7y3TSoK3febpXm43s+QhIDMwR/IRBZ9ksFa17PxKezHCBCpGNZ1MpGb01OF8SLGJ
-	 KY+vgzyTsJ8BS6L/Q2pmAIlRy22Hw9/+zxTG/TWjBI2996NSARnCnGXv+Q6jqibO3bA==
+	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
+	b=uw7kUyhha6iTWZy3IvbUOa6LcRvB3YqAgtpy7MYq+RKxSesX5XlyFTdZAxyF1gDDuekh
+	 zR9Svw7Is5XreYsFVa8ixbZ5dcVpyjsLKPv/7bZSOwf1h7JuN52h6yNcytCUw1kDzIZ9y
+	 sKlxfpoyxUW/0NGt9HoHaOMpZXziZl3aISIeAj00C/u/xg4qYnxlRi/i34qYFwb3Q0oBt
+	 CGjXrhRNbOf8P9a9B8gAbi7Ui9GZ8bJAwEATLlmhtdKGUvMkHI0S5GC/OtKIGrevdAlpT
+	 gjUhvP7k2ynUFDp6rp5g0+A0du14rSj3LBbMbt1NTFJwEu46owp/ylH8D3uZWPsL1Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIKhAmgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AF6606EB3F;
-	Mon, 21 Dec 2026 17:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F054607EB04;
+	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIKhAmgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921581F000E4;
-	Mon, 21 Dec 2026 17:21:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086F01F000DD;
+	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873696;
-	bh=WknFbDyjQ9NeQ4hgpLwRH3gFCseIs6BZSkRkTpO9QOQ=;
+	s=k20260515; t=1797873706;
+	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eIKhAmgTKZWPhQr2i2nvw2/aA18uaWbht4c4v4OewiMUIhujo7FtEeWjeHNMD0Rfz
-	 ESLrDS0e0M5qXJIOCqCkGNGe6j26eOHSCSfA6dikgy/6RVoTK55Hou4PiFXUEjriKh
-	 EqtKfpBWRo69uPuUDQ4zt00O8exNnATKyXpOTjM+nI1WeAD23Ww1jhw3ZaDFR6mAmz
-	 qqhJdH1oWNsQOCS/JoKfRPWSDPdMqfuw6uNjJK4Xs5fXpKk1oReQJXsOfa1/zdm0pe
-	 smEdpQgtaUABv2FN+99d4TSY8bQw2hVRR15YFcrC4XRFPEcvF0UhB7io9rOjuK+VAT
-	 15Y+tqdu/uB+g==
+	b=a4CLQZWuffac361Ak5wzCu8hGavfZgc3b5uAt6znbHKah9iBON3RkMc7wNy54cczt
+	 40abpNWRYleUjrvW9R/0PT0ivaxwQu+AOdJOQ5/T6Tke5tecvALmfaSeg6o7FTPhB6
+	 N+BNteseazief+70ViiYBP4GwieT7sxzNKUoEjwnuNtoexcA8sM2f++c9ysba8IQKt
+	 gJYNoNhmSEH93pj4QBM6c6iJbqyWmFOhgZxtahPJNzDUnZfZG32NNqBrGRuobMmvIp
+	 EsfcT/eImrU9XQuyQq0xmgfEGYVSxHzxnTZQ8E3RIQuHGkQgQVhZc+KM/7HWVD8fHe
+	 i+gNn3IRD4zwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: dsa: mxl-gsw1xx: force internal PHYs into a known reset state
-Date: Mon, 21 Dec 2026 11:53:06 -0500
-Message-ID: <20261221171316.1184659-271-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: fix potential requested_regd leak
+Date: Mon, 21 Dec 2026 11:53:11 -0500
+Message-ID: <20261221171316.1184659-276-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,443 +74,209 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 82e2c7db0830d67d335ed4d1174fb2a9a2becb34 ]
+[ Upstream commit a4190accbf7e05496754004bb701fb3e7d04e57f ]
 
-When bootstrapped with PS_NOWAIT = 0 the internal PHYs stay held in
-reset, so the driver only worked with PS_NOWAIT = 1 where they are
-released automatically.
+If a custom regdomain is registered by a driver by
+calling regulatory_set_wiphy_regd() (the async one)
+before the wiphy is registered, and then registration
+fails or it's unregistered before the worker ran, we
+leak the regdomain. Free it on wiphy free.
 
-Add a ->setup() hook, run before the MDIO bus is registered so PHY IDs
-are readable during the bus scan, that programs the RST_REQ PHY reset
-lines: release the PHYs of used ports and hold all other internal PHYs
-in reset. Driving both directions yields the same state regardless of
-the PS_NOWAIT bootstrap and keeps unused PHYs from staying powered.
-
-A single 300ms settle delay is applied only when at least one PHY is
-released.
-
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Link: https://patch.msgid.link/20260929125143.2890583-1-alexander.sverdlin@siemens.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261013151817.9c197c4779d4.I983cf65a625fbc99e13b0a2710167157c34b6cd9@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `82e2c7db0830` to the checked-out v7.3.6 tree.** Its GSW1xx
-driver registers the MDIO bus while the internal PHYs can still be held
-in reset. On a board strapped with `PS_NOWAIT=0`, that prevents
-discovery of the PHYs used by its Ethernet ports. The patch supplies the
-reset sequence the hardware requires, applies cleanly, and builds
-against this checkout. The main cost is a 300 ms wait during switch
-setup on working `PS_NOWAIT=1` boards that use an internal PHY. [Local
-switch setup](/home/sasha/linux-
-cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:690) · [MaxLinear
-GSW141 datasheet, boot
-procedure](https://www.maxlinear.com/ds/617911_gsw141_ds_rev1.13.pdf)
+I recommend **YES** for v7.3.6. It's a one-line fix for a small memory
+leak that has existed since v4.0, it applies cleanly, and it carries
+essentially no regression risk. The benefit is low, though: the leak
+only happens on a failed registration or in a narrow teardown race.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `net: dsa: mxl-gsw1xx`. The verb is *force*.
-  The intent is to establish the required internal-PHY reset state
-  before MDIO discovery.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Alexander
-  Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://patch.msgid
-  .link/20260929125143.2890583-1-alexander.sverdlin@siemens.com`, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailers. [Original submission](https://patch.msgid.link/2026092912514
-  3.2890583-1-alexander.sverdlin@siemens.com)
-- **1.3 Record:** The author describes two bootstrap settings. With
-  `PS_NOWAIT=1`, the hardware releases the PHYs automatically. With
-  `PS_NOWAIT=0`, the host must release them. The existing driver omits
-  that step, leaving PHY IDs unreadable during discovery. The message
-  gives no affected kernel version, crash trace, or measured power
-  saving. [Author’s submission](https://lkml.iu.edu/2609.3/12579.html)
-- **1.4 Record:** This is an explicit hardware-initialization fix.
-  Holding unused PHYs in reset is a secondary benefit. Restoring the
-  used ports is the reason to backport it.
+- **1.1 Subject:** `wifi: cfg80211:`, verb "fix". It frees a pending
+  driver regdomain request that would otherwise leak.
+- **1.2 Tags:** one Link: (patch.msgid.link) and the author's Signed-
+  off-by (Johannes Berg, the wireless maintainer). There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body:** a driver calls the async `regulatory_set_wiphy_regd()`
+  before the wiphy is registered. If registration then fails, or the
+  wiphy is unregistered before the regulatory worker runs, the copied
+  regdomain stays in `rdev->requested_regd` and leaks. The symptom is a
+  memory leak; no version is mentioned.
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** Four files under `drivers/net/dsa/lantiq/`, **49
-  insertions and zero deletions**. `lantiq_gswip.h` gains 2 lines,
-  `lantiq_gswip_common.c` gains 10, `mxl-gsw1xx.c` gains 35, and `mxl-
-  gsw1xx.h` gains 2. The executable changes are in `gswip_setup()` and
-  the new `gsw1xx_setup()`.
-- **2.2 Record:** The eight hunks add an optional private callback,
-  invoke it after disabling MDIO auto-polling and before registering the
-  bus, implement the callback, install it in four variant descriptors,
-  and define the per-port reset bit. A register-access error returns
-  from setup before discovery proceeds. [Upstream commit and
-  diff](https://git.kernel.org/netdev/net-next/c/82e2c7db0830)
-- **2.3 Record:** This fixes an initialization-order bug. `phy_mask`
-  selects the internal-port reset bits. Within that mask, `~active_mask`
-  clears reset for used ports and asserts it for unused ports. The
-  variant capability functions stop the loop before the first external
-  port. The SGMII shell reset at bit 5 is outside both resulting masks.
-  [Local capability functions](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/mxl-gsw1xx.c:530) · [Regmap mask
-  semantics](/home/sasha/linux-cve/drivers/base/regmap/regmap.c:3270)
-- **2.4 Record:** The change is contained to switch setup. One timing
-  detail matters for stable: after a successful register update, the
-  code sleeps whenever `active_mask` is nonzero, even if the selected
-  PHYs were already out of reset. I also checked the two-PHY GSW120/125
-  variants. With their physically absent ports 2 and 3 unused, the patch
-  sets both corresponding bits to one, as both datasheets require.
-  [GSW120 reset
-  register](https://www.maxlinear.com/ds/617931_gsw120_ds_rev1.8.pdf) ·
-  [GSW125 reset
-  register](https://www.maxlinear.com/ds/620247_gsw125_ds_rev1.3.pdf)
+- **2.1** One file, `net/wireless/core.c`, +1/-0, in
+  `cfg80211_dev_free()`. A surgical change.
+- **2.2** Before, `cfg80211_dev_free()` freed `wiphy.regd` and `rdev`
+  but not `rdev->requested_regd`. After, it also does
+  `kfree(rdev->requested_regd)`.
+- **2.3** Bug category: a resource leak on the error and teardown path.
+  - `__regulatory_set_wiphy_regd()` (`reg.c:4087-4093`) stores a
+    `reg_copy_regd()` copy in `rdev->requested_regd`.
+  - Only `reg_process_self_managed_hint()` (`reg.c:3203-3206`) consumes
+    it. It runs for rdevs on `cfg80211_rdev_list` (reg_todo, or
+    `wiphy_regulatory_register()` at `reg.c:4151`).
+  - An rdev that is never registered, or was removed from the list
+    first, never has the pointer consumed.
+- **2.4 Quality:** obviously correct, and `kfree(NULL)` is safe.
+  - There is no double-free path. The pointer is only ever replaced (the
+    old value is freed) or set to NULL when consumed, both under
+    `reg_requests_lock`.
+  - There is no concurrency issue either. `wiphy_unregister()` does
+    `list_del_rcu()` plus `synchronize_rcu()` under RTNL (`core.c`
+    around 1376-1378). `reg_todo` walks the list under RTNL, so nothing
+    can reach the rdev when `cfg80211_dev_free()` runs.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame and the original source trace the omission to
-  `22335939ec90`, which introduced the GSW1xx driver. Its shell-reset
-  operations addressed SGMII only. Ancestry checks place the driver in
-  v6.19-rc1 and v6.19, and outside v6.18. It is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. I inspected the
-  driver-introduction commit directly and verified its membership in
-  `HEAD`.
-- **3.3 Record:** Relevant local history includes `322a1e6f3d68` for the
-  common/MMIO split, `6d6228402249` for the capability switch
-  statements, and `afe813fd89ec` for GSW150 support. All the structures
-  used by the patch exist locally. The submission is a single patch.
-- **3.4 Record:** Sverdlin previously implemented this driver’s R(G)MII
-  slew-rate configuration in `dbf24ab58fec` and tested the original
-  driver. That earlier test applies to the driver introduction. Hauke
-  Mehrtens is the listed driver maintainer. [Local MAINTAINERS
-  entry](/home/sasha/linux-cve/MAINTAINERS:14725)
-- **3.5 Record:** The patch has no missing prerequisite. The exact
-  upstream diff applied to v7.3.6, and the resulting driver objects
-  compiled.
+- **3.1 Blame:** the producer code comes from b0d7aa59592b ("cfg80211:
+  allow wiphy specific regdomain management", Dec 2014, v4.0). The
+  consumer was reshaped in a05829a7222e (2021). The leak has existed
+  since v4.0.
+- **3.2** No Fixes: tag. b0d7aa59592b is the real origin and it is in
+  this tree.
+- **3.3** Recent `core.c` churn is unrelated (NAN, netns, RTNL
+  reduction). This is a standalone patch, not part of a series.
+- **3.4** The author is the cfg80211/mac80211 maintainer.
+- **3.5** No prerequisites. It only uses an existing field.
 
-### Phase 4 — Mailing-list investigation
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched v5 by patch ID. `-a` found v3–v5
-  under the final subject, and the changelog and downloaded threads
-  supplied v1 and v2. Andrew Lunn commented on v1. Daniel Golle
-  requested consistent reset state across strap settings, identified
-  unused ports missed by v3, and conditionally reviewed v4. V5 corrected
-  variant detection and included used DSA cascade ports. Sverdlin
-  explicitly omitted Golle’s v4 `Reviewed-by` after changing the loop.
-  V5 was the latest revision found. [V5
-  changelog](https://lkml.iu.edu/2609.3/12579.html) · [V4 discussion](ht
-  tps://lore.kernel.org/netdev/20260922104124.311334-1-
-  alexander.sverdlin@siemens.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed that Golle, Mehrtens, DSA
-  maintainers Lunn and Vladimir Oltean, networking maintainers including
-  Kicinski, Russell King, `netdev`, and `linux-kernel` received the
-  patch. The v5 thread contains the submission and application
-  notification. It supplies no independent hardware-test result.
-- **4.3 Record:** The commit links to the patch discussion. Sverdlin
-  reported the limitation himself and believed he was the only person
-  affected. An earlier message from Rasmus Villemoes independently
-  documents observing `PS_NOWAIT=0` hardware, but concerns SerDes
-  polarity. I found no second report of this specific PHY-discovery
-  failure. [Sverdlin’s
-  account](https://lists.openwall.net/netdev/2026/09/25/170) ·
-  [Villemoes’s
-  observation](https://lore.kernel.org/netdev/878qfivctr.fsf@prevas.dk/)
-- **4.4 Record:** V1–v5 are revisions of one patch. No companion patch
-  is required.
-- **4.5 Record:** **The author deliberately targeted net-next.** He said
-  the released driver worked on tested `PS_NOWAIT=1` hardware and viewed
-  `PS_NOWAIT=0` as extending board support. An automated v3 review also
-  raised the effect on working configurations. I found no stable-list
-  nomination or maintainer veto. The author’s objection is the strongest
-  evidence against backporting. [Author’s stable-suitability
-  explanation](https://lists.openwall.net/netdev/2026/09/25/170)
+- **4.1** `b4 dig -a` finds a single v1, "[PATCH wireless-next] …",
+  dated 2026-10-13. The saved mbox holds just the patch, with no
+  replies, NAKs or stable nominations.
+- **4.2** `b4 dig -w`: sent to linux-wireless only, by the maintainer,
+  and applied by himself.
+- **4.3** No bug report and no Reported-by.
+- **4.4** It went through wireless-next into net-next. The "Networking
+  for 7.4" pull lists it. `git describe --contains` gives
+  v7.4-rc1~136^2~117^2.
+- **4.5** A `lei` search for "requested_regd" finds only that pull and
+  the pr-tracker reply. There is no stable discussion.
 
-### Phase 5 — Code semantics
+## Phase 5: Semantics
 
-- **5.1 Record:** The modified function is `gswip_setup()`. The added
-  function is `gsw1xx_setup()`. The existing capability functions supply
-  the variant-specific port layout.
-- **5.2 Record:** The MDIO driver’s `gsw1xx_probe()` calls
-  `gswip_probe_common()`, which registers the DSA switch. DSA parses the
-  available firmware ports and assigns port roles before calling
-  `ds->ops->setup()`. Consequently, the new callback can distinguish a
-  used port from an absent or disabled one at this point. [Driver
-  probe](/home/sasha/linux-cve/drivers/net/dsa/lantiq/mxl-gsw1xx.c:778)
-  · [DSA probe ordering](/home/sasha/linux-cve/net/dsa/dsa.c:1534)
-- **5.3 Record:** The callback queries `phylink_get_caps()`, checks
-  `dsa_is_unused_port()`, calls `regmap_update_bits()` once, and
-  conditionally calls `msleep(300)`. The shared capability function
-  marks indices 0–3 internal. The GSW150 function marks 0–4 internal.
-  [Port capabilities](/home/sasha/linux-cve/drivers/net/dsa/lantiq/mxl-
-  gsw1xx.c:539) · [DSA unused-port test](/home/sasha/linux-
-  cve/include/net/dsa.h:557)
-- **5.4 Record:** For a DT-described Clause 22 PHY without a supplied
-  ID, `gswip_mdio()` registers the bus, firmware-node PHY registration
-  calls `get_phy_device()`, and `get_phy_c22_id()` reads
-  `MII_PHYSID1/2`. The MDIO parser can report a missing PHY and
-  continue. The dependent user port can then fail PHY attachment before
-  its netdevice is registered. The verified impact is loss of the
-  affected ports. [MDIO setup](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:187) · [PHY ID
-  reads](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1002) ·
-  [User-port setup](/home/sasha/linux-cve/net/dsa/user.c:2821)
-- **5.5 Record:** The sibling Lantiq GPHY firmware path already waits
-  300 ms before MDIO communication and documents reports of failed PHY
-  detection without a delay. The existing GSW1xx shell-reset writers
-  target the separate SGMII bit. [Sibling driver
-  delay](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/lantiq_gswip.c:296)
+- **5.1** Modified function: `cfg80211_dev_free()`. It is called from
+  the wiphy device release path (`wiphy_free()` → `put_device()`).
+- **5.2 Producers of the leaked object:** async
+  `regulatory_set_wiphy_regd()` callers are ath11k, ath12k, iwlwifi
+  mvm/mld (chub MCC update notifications), mt7921/mt7925 and qtnfmac.
+  - qtnfmac calls it right after `wiphy_register()`, so a teardown
+    before reg_work runs hits the leak window.
+  - iwlwifi mld handles firmware notifications during op-mode start,
+    before `iwl_mld_register_hw()`, so the pre-registration window is
+    plausible there. I did not confirm that a chub notification actually
+    arrives then.
+- **5.3/5.4** The trigger is a driver probe failure after an async regd
+  set, or unregister racing the reg_work. It is not reachable on demand
+  by an unprivileged user.
+- **5.5** It mirrors the existing
+  `kfree(rcu_dereference_raw(rdev->wiphy.regd))` cleanup just above it.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile agrees. The checkout goes directly from
-  disabling auto-polling to configuring the MDIO clock and registering
-  the bus. [Local setup sequence](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:690)
-- **6.2 Record:** `git apply --check --verbose` succeeded for all four
-  files. Five hunks in `mxl-gsw1xx.c` had a one-line offset. No edits
-  were needed. In a temporary patched copy, Kbuild compiled the
-  MaxLinear driver, shared GSWIP code, and sibling Lantiq driver.
-- **6.3 Record:** The candidate is outside `HEAD` ancestry. Path-limited
-  history and direct inspection found no equivalent internal-PHY reset
-  fix in the checkout.
+- **6.1** `git describe` gives v7.3.6. The buggy code is present:
+  `requested_regd` at `core.h:62`, and `cfg80211_dev_free()` lacks the
+  free.
+- **6.2** `git apply --check` succeeds, hunk at offset -16. The context
+  is identical.
+- **6.3** The commit is not in this tree and there is no other fix for
+  this leak.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in scope. This is a hardware-specific
-  Ethernet switch driver under `drivers/net/dsa/lantiq/`. Only the four
-  GSW1xx variant descriptors install the callback.
-- **7.2 Record:** The local subsystem history shows ongoing maintenance,
-  including GSW150 support, chip-ID validation, SerDes fixes, and an
-  MDIO flow-control register correction. The missing PHY reset dates to
-  the original driver.
+- **7.1** `net/wireless` (cfg80211) is IMPORTANT: it is used by every
+  Wi-Fi device.
+- **7.2** The subsystem is very active, but this code has been unchanged
+  since 2014.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is boards using
-  `CONFIG_NET_DSA_MXL_GSW1XX` with used internal PHYs. The local
-  binding’s GSW125 example describes two LAN ports that depend on those
-  PHYs. [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/Kconfig:14) · [GSW125 binding
-  example](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/net/dsa/lantiq,gswip.yaml:300)
-- **8.2 Record:** The trigger is switch initialization with
-  `PS_NOWAIT=0` and PHY reset still asserted. It is determined by
-  hardware state at probe. I found no ordinary unprivileged packet or
-  syscall trigger. Deployment frequency is unknown.
-- **8.3 Record:** **HIGH for the affected board.** Its configured
-  internal Ethernet ports can be unusable. The evidence establishes a
-  connectivity failure, with no reported system crash, corruption, or
-  security impact.
-- **8.4 Record:** **High benefit on affected boards, low regression
-  risk.** The register update has a bounded mask, and the code runs at
-  setup. The measurable trade-off is the requested 300 ms sleep on each
-  successful setup that uses an internal PHY, including already-working
-  boards. Physical timing and power savings were not measured here.
+- **8.1** Affects users of drivers with self-managed regulatory (Intel,
+  Qualcomm ath11k/12k, MediaTek mt792x, Quantenna).
+- **8.2** Triggers only on a registration failure or a teardown race. It
+  is uncommon and not attacker-controllable.
+- **8.3** The failure mode is a leak of one regdomain struct (tens to a
+  few hundred bytes) per occurrence. Severity is LOW.
+- **8.4** Benefit is low and risk is close to zero (one `kfree` on a
+  teardown path, ownership verified). Net positive.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the vendor-
-  documented reset requirement, the missing operation in v7.3.6, loss of
-  usable ports, clean applicability, and successful build and logic
-  tests. Evidence against includes the author’s narrow assessment of
-  demand, the added delay on working boards, and the lack of a v5
-  hardware-test report. The number of affected deployments remains
-  unknown.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+- **For:** a real leak since v4.0 in core cfg80211, fixed with a one-
+  line, obviously correct change by the subsystem maintainer. It is in
+  mainline v7.4-rc1 and applies cleanly here.
+- **Against:** low severity, a rare trigger, no reported user hit, and
+  the maintainer queued it for -next rather than the fixes tree.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS.
+  3. Important: weak PASS (a memory leak on probe failure or teardown).
+  4. Small: PASS (+1).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
+- **Decision:** the fix cannot hurt anything and closes a real leak that
+  kmemleak would flag on probe failure. That passes the "keep real fixes
+  that are net positive" bar.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reset polarity and ordering
-match the datasheet. The objects compiled and 34,816 simulated setup
-cases passed. Physical-switch validation remains unverified. |
-| Fixes a real user-visible bug | PASS | The existing MDIO path needs a
-responding PHY to discover the device and attach the port. |
-| Important issue | PASS | Affected boards lose the use of their
-internal Ethernet ports. |
-| Small and contained | PASS | 49 added lines across four related driver
-files, 97 lines counting ordinary diff context. |
-| No new feature or public API | PASS | An optional driver-private
-callback programs an existing register on already-matched switch models.
-|
-| Applies to this tree | PASS | Exact upstream patch applied and
-compiled against v7.3.6. |
+## Verification
 
-- **9.3 Record:** The applicable category is hardware-specific
-  initialization for an existing driver.
-- **9.4 Record:** I give the documented loss of Ethernet service more
-  weight than the uncertain deployment count. The author identified a
-  real limitation, the hardware manual assigns the missing operation to
-  the host, and this checkout contains the code that omits it.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `git describe HEAD`, Makefile version,
-and commit trailers. Located the exact candidate by a path-limited
-subject search. The matching project-memory directory had no memory
-index. |
-| 2 | Read the complete upstream diff, counted files, hunks and lines,
-inspected regmap’s mask operation, and checked the GSW120/125 register
-specifications. `git diff --check` passed. |
-| 3 | Ran bounded blame on all four affected files, inspected the
-original driver and GSW150 commits, checked release and `HEAD` ancestry,
-and searched file, author, and function history with path limits. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Retrieved and read all five
-revision threads. Direct Lore HTML requests failed with HTTP 403, and an
-auxiliary search returned 503. The `b4` mailboxes recovered the
-discussion. A stable-list-filtered archive query found no match, and a
-control query returned known stable-list mail. |
-| 5 | Semcode was unavailable. Traced callers and callees in the local
-DSA, OF-MDIO, PHY, regmap, and driver sources. Checked port-role
-initialization, PHY-ID discovery, and the sibling delay. |
-| 6 | Ran a clean-apply check, applied the patch in a temporary copy,
-built all three driver objects, and verified the MaxLinear object
-contains `gsw1xx_setup`. The checkout’s driver files remained clean. |
-| 7 | Checked Kconfig, hardware match tables, `MAINTAINERS`, and the
-last 20 path-limited subsystem commits. |
-| 8 | Ran the actual setup and capability function bodies with simulated
-port state, register I/O, errors, and sleep. All 34,816 cases passed,
-including reset already released, all internal ports unused,
-preservation of other bits, and register failure. No GSW1xx device was
-available for a physical test. |
-| 9 | Compared the verified behavior, author’s objection, and test
-limits against the local stable rules. Hardware timing, power
-consumption, and deployment count remain unverified. |
+- [Phase 1] `git show a4190accbf7e0`: tags are a Link: and the author's
+  Signed-off-by only.
+- [Phase 2] Diff is one added `kfree(rdev->requested_regd)` in
+  `cfg80211_dev_free()`.
+- [Phase 2] Read `reg.c:3192-3228` (consumer) and `reg.c:4061-4095`
+  (producer). Grep confirms the field is written and freed only there.
+- [Phase 2] Read `wiphy_unregister()`: `list_del_rcu()` plus
+  `synchronize_rcu()` under RTNL, and no flush of reg_work. So the
+  "unregistered before worker ran" leak is real and the new `kfree`
+  cannot race.
+- [Phase 2] Read `wiphy_register()`: many early `return -EINVAL` paths
+  come before `wiphy_regulatory_register()`, which is the only
+  synchronous consumer on registration.
+- [Phase 3] `git blame` traces the producer to b0d7aa59592b (2014). `git
+  log -S requested_regd -- net/wireless/core.h` shows the same origin.
+- [Phase 3] `git log -- net/wireless/core.c`: no prerequisite found.
+- [Phase 4] `b4 dig -a`: single v1, to wireless-next. `b4 dig -m`: the
+  thread has no replies. `b4 dig -w`: linux-wireless only.
+- [Phase 4] `lei q` for requested_regd: only the "Networking for 7.4"
+  pull mentions it.
+- [Phase 4] `git describe --contains`: v7.4-rc1~136^2~117^2.
+- [Phase 5] `git grep regulatory_set_wiphy_regd`: 6 drivers. Read the
+  qtnfmac (async set right after `wiphy_register()`), ath11k (after
+  `ieee80211_register_hw`) and iwlwifi mld (op-mode start before
+  `register_hw`) call sites.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  applies cleanly at offset -16.
+- UNVERIFIED: whether any driver actually hits the pre-registration
+  async path in practice. I did not confirm that iwlwifi mld gets chub
+  MCC notifications during start. No user report exists.
 
 **YES**
 
- drivers/net/dsa/lantiq/lantiq_gswip.h        |  2 ++
- drivers/net/dsa/lantiq/lantiq_gswip_common.c | 10 ++++++
- drivers/net/dsa/lantiq/mxl-gsw1xx.c          | 35 ++++++++++++++++++++
- drivers/net/dsa/lantiq/mxl-gsw1xx.h          |  2 ++
- 4 files changed, 49 insertions(+)
+ net/wireless/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/dsa/lantiq/lantiq_gswip.h b/drivers/net/dsa/lantiq/lantiq_gswip.h
-index 0b75be14dc109..4f95877c59d1d 100644
---- a/drivers/net/dsa/lantiq/lantiq_gswip.h
-+++ b/drivers/net/dsa/lantiq/lantiq_gswip.h
-@@ -261,6 +261,8 @@ struct gswip_hw_info {
- 	const struct gswip_pce_microcode (*pce_microcode)[];
- 	size_t pce_microcode_size;
- 	enum dsa_tag_protocol tag_protocol;
-+
-+	int (*setup)(struct dsa_switch *ds);
- 	void (*phylink_get_caps)(struct dsa_switch *ds, int port,
- 				 struct phylink_config *config);
- 	struct phylink_pcs *(*mac_select_pcs)(struct phylink_config *config,
-diff --git a/drivers/net/dsa/lantiq/lantiq_gswip_common.c b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-index 0e8eedf64d3a3..61624f251aeb3 100644
---- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-+++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-@@ -689,6 +689,16 @@ static int gswip_setup(struct dsa_switch *ds)
+diff --git a/net/wireless/core.c b/net/wireless/core.c
+index 625cb2c2a05a5..ecfcfa7e8697c 100644
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -1445,6 +1445,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
+ 	 * can just free it here.
  	 */
- 	regmap_write(priv->mdio, GSWIP_MDIO_MDC_CFG0, 0x0);
+ 	kfree(rcu_dereference_raw(rdev->wiphy.regd));
++	kfree(rdev->requested_regd);
  
-+	/* GSW1xx will wake up the PHYs here, so it makes sense that it happens
-+	 * after the auto-polling deactivation above, but before the MDIO bus
-+	 * registration below
-+	 */
-+	if (priv->hw_info->setup) {
-+		err = priv->hw_info->setup(ds);
-+		if (err)
-+			return err;
-+	}
-+
- 	/* Configure the MDIO Clock 2.5 MHz */
- 	regmap_write_bits(priv->mdio, GSWIP_MDIO_MDC_CFG1, 0xff, 0x09);
- 
-diff --git a/drivers/net/dsa/lantiq/mxl-gsw1xx.c b/drivers/net/dsa/lantiq/mxl-gsw1xx.c
-index a1104b2f92a92..13fc0b3ec76da 100644
---- a/drivers/net/dsa/lantiq/mxl-gsw1xx.c
-+++ b/drivers/net/dsa/lantiq/mxl-gsw1xx.c
-@@ -588,6 +588,37 @@ static void gsw150_phylink_get_caps(struct dsa_switch *ds, int port,
- 	gsw1xx_phylink_get_lpi_caps(config);
+ 	kfree(rdev);
  }
- 
-+static int gsw1xx_setup(struct dsa_switch *ds)
-+{
-+	struct gsw1xx_priv *priv = container_of(ds->priv, struct gsw1xx_priv, gswip);
-+	struct gswip_priv *gswip_priv = ds->priv;
-+	u32 active_mask = 0;
-+	u32 phy_mask = 0;
-+	int port, ret;
-+
-+	for (port = 0; port < gswip_priv->hw_info->max_ports; port++) {
-+		struct phylink_config cfg = {};
-+
-+		gswip_priv->hw_info->phylink_get_caps(ds, port, &cfg);
-+		if (!test_bit(PHY_INTERFACE_MODE_INTERNAL, cfg.supported_interfaces))
-+			break;
-+
-+		phy_mask |= GSW1XX_RST_REQ_PHY(port);
-+
-+		if (!dsa_is_unused_port(ds, port))
-+			active_mask |= GSW1XX_RST_REQ_PHY(port);
-+	}
-+
-+	ret = regmap_update_bits(priv->shell, GSW1XX_SHELL_RST_REQ, phy_mask, ~active_mask);
-+	if (ret)
-+		return ret;
-+
-+	if (active_mask)
-+		msleep(300);
-+
-+	return 0;
-+}
-+
- static struct phylink_pcs *gsw1xx_phylink_mac_select_pcs(struct phylink_config *config,
- 							 phy_interface_t interface)
- {
-@@ -829,6 +860,7 @@ static const struct gswip_hw_info gsw12x_data = {
- 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
- 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
- 	.phylink_get_caps	= &gsw1xx_phylink_get_caps,
- 	.supports_2500m		= true,
-@@ -851,6 +883,7 @@ static const struct gswip_hw_info gsw140_data = {
- 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
- 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
- 	.phylink_get_caps	= &gsw1xx_phylink_get_caps,
- 	.supports_2500m		= true,
-@@ -873,6 +906,7 @@ static const struct gswip_hw_info gsw141_data = {
- 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
- 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
- 	.phylink_get_caps	= gsw1xx_phylink_get_caps,
- 	.port_setup		= gsw1xx_port_setup,
-@@ -894,6 +928,7 @@ static const struct gswip_hw_info gsw150_data = {
- 		[5] = 1,
- 		[6] = 11,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.phylink_get_caps	= gsw150_phylink_get_caps,
- 	/* There is only a single RGMII_SLEW_CFG register in GSW150 and it is
- 	 * unknown if RGMII slew configuration affects both RGMII ports
-diff --git a/drivers/net/dsa/lantiq/mxl-gsw1xx.h b/drivers/net/dsa/lantiq/mxl-gsw1xx.h
-index caa8f1008587a..81bc00eabbfb3 100644
---- a/drivers/net/dsa/lantiq/mxl-gsw1xx.h
-+++ b/drivers/net/dsa/lantiq/mxl-gsw1xx.h
-@@ -110,6 +110,8 @@
- #define GSW1XX_SHELL_BASE			0xfa00
- #define  GSW1XX_SHELL_RST_REQ			0x01
- #define   GSW1XX_RST_REQ_SGMII_SHELL		BIT(5)
-+/* Valid only for internal-PHY ports (vary per switch type) */
-+#define   GSW1XX_RST_REQ_PHY(p)			BIT(p)
- #define  GSW1XX_SHELL_MANU_ID			0x10
- #define   GSW1XX_SHELL_MANU_ID_PNUML		GENMASK(15, 12)
- #define   GSW1XX_SHELL_MANU_ID_MANID		GENMASK(11, 1)
 -- 
 2.53.0
 
