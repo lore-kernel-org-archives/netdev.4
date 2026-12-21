@@ -1,107 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797823143;
-	b=YYMBHnrl/VrVbSx1Rf1ZhYM6B1o+TLdl956RoPSDjc7r/unhnXvWOWVYvE7nKeozHhuu
-	 mPMPMDmvug61G2666NAc66Z0M9V+Gs1EyLyGdriJ7lzCP6aOvzUEFCwl5XIlbh5dd3IWk
-	 7R7RF9ZcPdMs0UHL33WbbCHw9f+lJV2AIBfLlWezaV/mSes6iEuM1izM//jd80vj2+Ftp
-	 LcYjXqng+iMGeC2wbC7D8dgz9O/YXtfRIvZyvLJN2322EevCkZhn1egqsAmR+4ydEYuar
-	 Q9D8Scx203Nz1rv73bTMaxKqMEkos0bGAH+D2o5R0GygWoWrhWzfevlDErrh9RYGL4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823143;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797823175;
+	b=NQd6y4nOKaHLPAEA5omCWnF+/k5w2FoB6lD97LvmeXi5+s0tRBgeW+MkRYb1YeJAHldZ
+	 vt5mrctid0AfGA5ItVBF43WEEWy8sEc9xFIUPVfYaoW7T6wcRGT0Eq8BzaxdxnYKwGt9x
+	 1lwQ4pHLJgex5RtIxS/XwZBpqmG0a8ZMNQQLCts96F1mMuw66seWiNOBTdcGSWQnhJnoV
+	 eZz9U3ELfOli5XbA6hDam1Fh7YnelsE6itX5J7XKAuJ9/rjWvhhuS8d8OBfaEAXbPOgLu
+	 YYFV8LMOgADuy9nQGjKLtC/SpjLEEGEhv3kjKo1aSiMCbZBKLcriZLdRCd8l3NunIbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
-	b=nSRr01JI99NE+NKIgDpCa/HT4qhrGwntGCR7YnN01CR9DAQZIwX+S4gj4zwMPjoDBDpG
-	 8kG4RK6uAhEo4+jXVhqYKXkzlrgO19XClVUoHVbPWhL34/+6y/xoy/7bv5+voOesqHFh2
-	 FZCjgnEsEAOJFQ+P4dgduBQhutTE6WovxXQgvL87Q1GceYgARqcgFZPKCpjWb6wFLhVnx
-	 aVw1N37zyB3XBQ9XOOVtfqH2sgmLUeVlXsZBPO2nC4JnrEti/PA+bChXyIx+inv6Fmqvb
-	 h/HkHbPZTGyQ+TyaM5/gHILvoghPlMPSYG6LxsloaMtO439c6BsswW46AXOFndXKhgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RIEHznHMrYckrr+xgvF3QFCI7qJnO4I1ea6hKuf276s=;
+	b=nglgm3TAukPdS1C1nxtEXc+/JOmjOOardhM0n7eXNgn6MMeRohvGKV8ucnqDAWJ7NSUc
+	 3AqfzxSRmV9fxc+gq2/xSCZPFY1G5LcmhBJcMMcAqLLHcnSMQuBZuOv1LqoG4Bhf9ch13
+	 S1p3ZsxQJpkibwJeXE/AOGYDi/TwP6i5GxJ/+6y63niZ/dKR1qZluVnBXTed7SZRapNrm
+	 ecBl3kRX8apyQimANf1a92WUbL4Blib5/yeWOnfcJIuLpf5oUQb7xLX51dLypD9NSdamt
+	 23rH6qxRVcf0XCbS06mE63an2UT6ya4pKUKscikxZ1aTkRsqx6ugz7+s648tooQ/HhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1qqLWjz;
-	arc=fail smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ksh9Zi4p;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D993C606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 03:19:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D993C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A000A606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 03:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A000A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1qqLWjz
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38ab585c86aso814269eec.0
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:19:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797823142; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DCrzdJGuJS9ogXLMMpANvsTrFs/e5zN+qYvmlpgGXqorgkeTZEh2EHyquHyI1skj1/
-         PkwwDh0Abpq0zLsX0+L8j1I1AN+3pGhO7SJjm6DerD6UqSw0OvSsXYtKnSjswTuWJIUF
-         XTYHSSB0NW0SKiSuwAbnTrOFQmJfDcbyNZQ+ngbNdbLEUk886eUM7/u8VkSe7UtL3muX
-         Bgz92X2DCM9c1vtghLMoGIVjm6//A8B6k6glqQgTReZSYdimN/i2FAkKaWlgZgdWlC+R
-         JFZdXxIhRyPTMPyFDKj2v4BPDZeG8Z4M0K/0NYyaSwaTXHKqWqHWJ+tDlh3uKAPTTI7Z
-         RfPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
-        fh=dIGa0z3So6+q757rcfEm0HkWrm1EwdBP+hBnIxU7S1Q=;
-        b=fDx5h5intINASfG8mWz8qSN6BZMafC5FcNN3K0/FyYqW+WyCBlVmDYc4m1oLA496nl
-         2EHdIzpIe+/EfgJ7MWoNXoCMBtbKXrVWdyX+r3FMRb6k9IJMtakTf0jipacv786VWCZf
-         XfdTSPHFtd6obS6gmdNhCQu/Pc5nJRQHjnvxowf95Uc4If36Oaj7SDCIchd4Nkt47QU4
-         Ka0AxPuc+7mw9QjdvUrB0Axe7W7dyGxJnZ5nXp1FEauIUlfn/vGA9VDn+qMOZiBWAV2y
-         OQOZt0LmnCu1GBX4ZNG23JF11Y3aphQ6rKNzV5VZFXicIyRuwzBc5OHH1C61uix3Ydoi
-         N7iQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ksh9Zi4p
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso2737337a12.2
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:19:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797823142; x=1798427942; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
-        b=h1qqLWjz7kxmjEFZENNU+V80SruvBd9EfC9EYBPBZzrZJ8JgStaTx7AA6FU1nZVj+P
-         T808V74WjOs6AgoklXTPGDoAMLVV8N/jJha5zwHDOywe3Re7uhagQGX7JV22ZW8eF8b0
-         WiR1zzwkLf78/06jCLZ5bE3pGIm2LFFQvhj2Zkm0RzIIEV4INylIGrUvpFfa5NspZdOI
-         4kF5w9WS/IUEXDxao7nHKOGz4//ULLTZptny3QjOk4WS8Pg79w9ClG3EVzoxcVysNTlO
-         yUZnEFIE3X9RImQ910p+R/WkcWk8dni85ym6cVYSTYdY7ASn0TF9zwPZ+6oOKXYi+i6k
-         npVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797823142; x=1798427942;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797823174; x=1798427974; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
-        b=mDTpnqjMgICfRe2lGT6+TJbWf05zmL/swdXiIx+YLosNmv8gZOMmNaAJwJ/wvUrDcQ
-         yFOB3itaclAx8pJ0Rxda6WV3TZ3nAx8RfdBxALIYF9SygnbzKYGC27Xhjg18QQKDvmJy
-         IhVnbGwg2tj5YHSP/kF8YD1d1EWW+3u1xTaNd5iRf6GqrgdsoL9ABRvMmli2xbXzb8dx
-         Rva232ei8ucTLdIYN4g9jlTUetDT227TDcu/KL5+pkn0G70DQ2bP++i4yISF+VhPrv4o
-         WJFKSovNWaw9JvhMZpPmBiJWhZ9RUqKEWJhOUPsDVTKyfyTbITBAyVnX3JFVPYFQuLoe
-         GTcA==
-X-Forwarded-Encrypted: i=1; AL+hErFUswjkTviEFYyvJHtY5VWDYkoiHB1DZzqCK/OOPZ2MoEcBTU4ZADXSpeym/plTGk5UcCf6KSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvD50ZR9UBWWUH80OUM2Zt+lkBGqvNhsz1SqnG8AfksB06+fIq
-	6GOukktoCNm+w2/5NG1KhbrIdjBQ4RA+j1SF2f3Yefa3yyBrYOTEPe/ppuN6t62B8SvjiCuFutE
-	FM8TRu9qc0qAXDIoipYY1nDL7Vvb8vLg=
-X-Gm-Gg: AZFdTZeStHX1uR6fTAtyqMvUNhFlfNnvXx8ptPgOCIceOUTq/BPPVqHM1fc1Sa5h9C5
-	/0RNzLZxESd+/g8ZgACRVF/wIhO6J22tPZCjTwrYxQjqjcOaowPV1+xAvoGTAHz8ACvcuj1Fi27
-	SGCAdw1AXSAD9AnLf81lweuPm3U5pakUpRTVJttHoNnU/rcSzEaOakPMrs/dPpIbgrPgPEIbY/u
-	y7gZrI2NDunW5Y/9APVPdpSs7qe2/MTcOrvxUH82nVHhatZajrDuGGoP4c4iELkW+8TPEG8zrRH
-	Ah6vY7IAbz+Y0VOLjVW+rvtaxDIsEh6E2zWQ2cQjKTOTPhFvPhiQUvLGe48ijw0mAcQcR4YZNX5
-	VC8+aA4cLoU3JxfsHH/tFZEE48TbRdinKBsWDL/3JQYUWYUH6nTBKoeGH3miR7ceR9D3sIdkmhc
-	RmcbcFZ0ss/6NUb+XlB436uLe6pGjuLudYIoqm
-X-Received: by 2002:a05:7300:114c:20b0:389:d38e:935 with SMTP id
- 5a478bee46e88-38a9a3c373amr5271994eec.29.1797823141701; Sun, 20 Dec 2026
- 19:19:01 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 20 Dec 2026 22:19:00 -0500
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 20 Dec 2026 19:18:37 -0800
-From: =?UTF-8?B?5YiY5Y2a5a+S?= <p4nda0223@gmail.com>
-In-Reply-To: <CALBkoDZ1yXaHz7azYeA86N6KUeby7Cixj8nqNw3SjXBm48Lf=A@mail.gmail.com>
-References: <CALBkoDZ1yXaHz7azYeA86N6KUeby7Cixj8nqNw3SjXBm48Lf=A@mail.gmail.com>
+        bh=RIEHznHMrYckrr+xgvF3QFCI7qJnO4I1ea6hKuf276s=;
+        b=Ksh9Zi4p5vztfCH5Evhf+4PqeQq2WZc557UNVFO8w6ayqDoiiqxNvQTPrvhf3Yd3Yh
+         JZglPFZRSEJffau7g07EtWMCA9sjO6Ub1G0opYNQENuL6g2d8LVOGhmmNdG4gJRMYE1e
+         idMpN9drRCXPj2rPibWccKIoUs/yAqMHTmu8/wILESfLYe0wMUbvXJ+VGyrVcHEIitVa
+         sMHh9pEIirZvTAvWXnH48YnAOaFb51LXB+L4lDVKHE0U2bEO9oRHsT9stDAa6oC1WQOc
+         xLmlpit+iPKf3FNLK2ZA784JN5JsYpbRlZocx9Bp7fPm6K7WNj18oC1bFAEVZl+9ajFf
+         wWgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797823174; x=1798427974;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RIEHznHMrYckrr+xgvF3QFCI7qJnO4I1ea6hKuf276s=;
+        b=g5gwHfEUqfPT/aeH+u/DefCJSonVBLrE0lYkP6kXcD46BK/aE6QEfHfb36MrQSqJsu
+         qClLURAWLzNfrOUMkuROkUd+fj0ZNSn4ldxlOEiLGA/GXFIvbiZcB+VtDu1c9OMWBoWh
+         C0A/z3Cdapj4KtHn2w1oPsbTsVMCm/O7Yiizkd+Ko4lnUKZEvIOREYqLk4gWlrriIqWb
+         +TpAbSV315E/sWn01QV1iLT6INh9Sup2Cwl0l2/ByJxNVqWJZ3YjS02aEBZxTfdfuKb6
+         6c8tFmFangh+qFDFD05a1+2A0khFaGqXmhI2vpbUfX47tykt1FhhbXFqWjgtiZH0f8ud
+         7lSw==
+X-Gm-Message-State: AB4q+uGEvvIbvHRnO4sF2w07MCpCXPJsMqQTbDtJ6r9kA7RLR4KfSjSG
+	u6Tmst6awBxXP2/xUWsmkmIzFrenGpy+usaAb4CRfvBsZXre3gutqQOr
+X-Gm-Gg: AZFdTZdpbZJuVgSS7ts6Z5yXREBxScnnCIZxiX8IPDgnbViCvzbnGSPc5tiRIaGHeIg
+	EU6saRfhjpAq+UMe/XN+H7vQPwSsZUx+YF7Da2TkJDCQIFrhTzYMcOsVbStFI+hMMDKKUKI/1ID
+	m+tMXC2sDvzpJkNn2lzZgnjbrHQ4lgI1L8BTGEzJUy1E+FPePiEW7occ61+40sjRZ3v9P41qXgw
+	FHstnUMU0k847/kltZ5oFGLbl6atr8HBeZg1v9phXUAhkUpISDsBX3RXYwNpU2sXy1h8jcCTGnc
+	U/bzJGh8xZicY2kYFJKSC6dXUNv2aMkxFKdEH8MwBKZu4NMK7M/iED3fhOKMDXLmYZ9N+iyzLTb
+	YXETcvTW6aI3C0LqjCY5CHJei3ssV75p3WoHEEDxYDM6nv8ZFEjFfs2mCnm4RgWc8FD+4ALMrG2
+	/Ba9fRbEpdwUaB58Wvp0Qk9DGL3F40rXF/r87DbS0wx9ff27zFcgaF0V4hpjdJHR8WTFtGofsR3
+	915WKdv+/0+8GIpZHdH5gt43auLML9csm7jSXdZMNNN3z+tG3jd/l7EcNsfqtBDtJYCBNisYrL2
+	3T/rxxl/WMwacMy/LNT5sOMSJS2Yax2cbgVGGd9zrwaQ6TBkuYnaCRzSmmyz7YtHxUIlyaILkfS
+	Jm8Hy5HtnpFAbuZNK1cmTfgIyyswb7pjOVlsSE+HP/uuSZzhtjmY48Lp6ig==
+X-Received: by 2002:a17:90b:2704:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b9b6925baamr4451755a91.49.1797823173842;
+        Sun, 20 Dec 2026 19:19:33 -0800 (PST)
+Received: from WR5220G5-Peking-BMC.labs.lenovo.com ([103.244.59.5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm10076011a91.2.2026.12.20.19.19.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 19:19:33 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	sam@mendozajonas.com,
+	fercerpav@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	gwshan@linux.vnet.ibm.com,
+	joel@jms.id.au,
+	lvsr1@lenovo.com,
+	xuyq21@lenovo.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v3] net/ncsi: keep the request alive through transmit
+Date: Mon, 21 Dec 2026 11:19:27 +0800
+Message-ID: <20261221031927.1055563-1-xuyuqiabc@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179753554286.3147.2293022525564440763@kernel.org>
+References: <20261216072303.2220069-1-xuyuqiabc@gmail.com> <179753554286.3147.2293022525564440763@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,47 +109,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:19:00 -0500
-X-Gm-Features: Aa3M54o5VsaEyJ7VoR19dttY9XvjBT02BztRYouBf-CfrmgMdltTYvvZMlncO5I
-Message-ID: <CALBkoDavTasL1SBWBH4jn06SQ-J1ka6UemSmK71kODK70cOFOg@mail.gmail.com>
-Subject: Re: [RFC PATCH] smack: take the socket lock in netlabel paths
-To: Casey Schaufler <casey@schaufler-ca.com>
-Cc: Eric Dumazet <edumazet@kernel.org>, Jann Horn <jannh@google.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Casey, Eric, Jann,
+On Thu, Dec 17, 2026 at 07:25:42PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Can this report success for a command that was never sent?
 
-Adding Eric (at @kernel.org) and Jann here, and linking this RFC patch
-to the earlier discussion on "[PATCH net] cipso: stop modifying live
-ip_options_rcu":
+Yes. In v3, ncsi_xmit_cmd() returned 0 if timer_delete() failed after
+a transmit error. The caller would miss the error and the state machine
+could act on a stale response -- in the worst case applying a MAC
+address after a failed OEM GMA request as if it had succeeded.
 
-  https://lore.kernel.org/all/0f1b2571-c573-4762-92fc-e3a8e4695f23@schaufler-ca.com/
+v4 supersedes v3:
 
-I noticed Eric's side note there regarding Smack calling
-netlbl_sock_setattr() and netlbl_sock_delattr() under
-bh_lock_sock_nested() only, as well as Casey's comment inviting a
-viable patch. In case it is helpful, the RFC patch above attempts to
-address that bh_lock_sock_nested() vs. lock_sock() mismatch on
-inet->inet_opt by hoisting smack_netlbl_delete() out of
-rcu_read_lock() in smk_ipv4_check() and taking lock_sock() in both
-smack_netlbl_add() and smack_netlbl_delete(), following
-selinux_netlbl_socket_connect().
+https://lore.kernel.org/r/20261221031700.1017931-1-xuyuqiabc@gmail.com
 
-Sorry for the separate thread -- I wanted to make sure the two
-discussions are cross-referenced. As noted in the patch, it has only
-been checked with git apply --check and scripts/checkpatch.pl --strict
-on commit 015013480 so far, and compile/runtime testing (KASAN +
-LOCKDEP + PROVE_RCU + DEBUG_ATOMIC_SLEEP) has not been completed yet.
-Details and reproducers for the resulting double kfree_rcu() race
-against setsockopt(IP_OPTIONS) were sent privately to the maintainers
-and security@kernel.org per Documentation/process/security-bugs.rst.
+In v4, the return from dev_queue_xmit() is the commit point for
+completion. Until then, ncsi_rcv_rsp() saves at most one early response
+in nr->rsp without processing it. On a negative return, the sender
+frees the request and any saved response synchronously and returns the
+error to the caller. As in the base tree, this decrements
+pending_req_num for event-driven requests before the caller sees the
+error.
 
-I would be very grateful for any feedback on whether this direction
-looks reasonable, and am happy to run the tests and follow up with a
-tested patch (or adjust as needed) whenever convenient.
+On success, the sender either processes the saved response or arms the
+response timer with a second reference to the request. RX takes that
+reference only if timer_delete() succeeds. If the timer has expired,
+the timeout handler owns completion. The sender holds an RCU read lock
+across the transmit and any deferred response processing, so that
+processing cannot outlive the network synchronization performed at
+device removal.
+
+Both High findings are pre-existing in the base tree. Request timers
+are not stopped when the device is unregistered, and the received frame
+length is not checked before the response payload and checksum are
+read. I'll follow up separately on the timer shutdown in
+ncsi_unregister_dev(). Response frame length validation already has
+fixes on the list from other contributors, so I won't duplicate them
+here.
 
 Thanks,
-Bohan Liu
+Yuqi
+
+pw-bot: cr
