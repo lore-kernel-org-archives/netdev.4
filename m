@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863782;
-	b=ppcu1s7bWShgBxpAN0TJToDBYWjREp3OomG5UYCdBFaU+hL3X5gdSJ7I2DT000BqXYZw
-	 i47y1WLVCsveFoaZJ6O0y3nWtm+tGCAUM9juQZgKPpRtZXJfZYYZS4OBC9To59+Tyy3eb
-	 Ybcip96Ay62WnpK49xHR3+cSD53fxOTXcC93UHV01a4r9z6QKPpd6+3t7sqGSgpgp03yM
-	 LHIBz7dXsmfJ5+8Gw28R32gzUZvhdDGLVFAzdKvFb+Xku3Ep05tMM8+gJqjS5Ope+smVU
-	 xrhbUb+1YZf4Zo+HEHk+I3dYBaMdod4g4H5YINiwpBneBMKGEbFLviWHEjPNPJSNa3A==
+	t=1797863785;
+	b=ve+vh/zFtuRrZgWiuJXeooFfXj7sPD0k1PfAm1jFSjF/tjU60uEQ+oUIAZGZrnFboP5A
+	 h9nwJeNTHL7BEhJz5EFiaHCW8Rsd4e0gGInMyVm4FfJZ4dB2wAIRJIQXJ7ifU4AL+xpis
+	 upU7qEfgtGGLw0Z1GBFxH+7li0fQvTrBtx73Z5ykGkFQbQgnee+RJnkGLOhmaV/3gy3QE
+	 tySZqcirA2XD3X3sFVKF8wUt5GBHQ3oXSp/WvQZh8oMhjhOpYqm21u9sHO5zwLNt0WOT7
+	 vIcfjj5SYM3ilaHW/iEGcjAGgReWLD1sMzG4zt+PAljdmKS5H6T4vb5x50Axg7tLmlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wVBWK4eIVwP7hkWEf/h05V3EMvMAkeCR6m8gO9BVHo0=;
-	b=JF0a+8p/AJeIvW/IDppxs1cW+FAiu284dWVlFUtKkpCe7EUI+wGEyP5V56hWQwjbtYKy
-	 2DzIlklVA6sj5XTCilqLWERsZ9R+HTW4wlT0SKFfLdRGkZZfmsNSzZqXg8ybot7RyE5H3
-	 PtX1UGzhn5HOkJ3V81Wxtzf4ZdPdAAM9DkjzyrHSgmDUSyY+2QA1nsnjQhGsIFk0Sn6il
-	 f1QdB9z1t3qtHg+3IqLnFxHi/3YD8DBz/bXEcgGPGzLkykwYAcRvoOH6q1O8g/XVrtnJ6
-	 TYD0CrG9FbjFijiMf2gELkl5MnQ1Pr+CDR3Cu9f8LaoMICoQO7YcF9FrUaX4KkAe+uA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=e3DYnlp7zJGtR77fM9CeEEBunW09vG1aIWbHDexj7/c=;
+	b=l9jOGhSBh2Yhc0MyXPiFaWdQrdijBodr148bm3nER3KznK/mKOEUxU9Yja6zzP5Yn11C
+	 9dMNzGGckyBlmzL9loOSvOAK8sSXGXPXM1otLp4oHr2gZV2IE2/6G+Vf1lNiStFik089i
+	 uKyNZ00zLDIpwd3lYR5Z+L+yVLAdqwmg6T5zwHyocDMOcvueTbk9F3zSLuHKZpLjYE/wv
+	 X/Nf5hWXJApM1H4w0iUqV36BsI6NvlPF0VXQNP1REi7I89QqZCI9oSTRi6HdOcdlmcfPa
+	 kzYf2fkiRbfL3S7TkwwCBPc4WXal/S0fqDnBBCUM/Y0l7krm2tm4heJIxJEUj5k848w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6norGW6;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DpC9ZwTn;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80104606A333
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80104606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C2C606A335
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C2C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6norGW6
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b970c6b56eso2180930a91.1
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 06:36:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DpC9ZwTn
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b586179dso139524a12.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 06:36:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797863782; x=1798468582; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wVBWK4eIVwP7hkWEf/h05V3EMvMAkeCR6m8gO9BVHo0=;
-        b=F6norGW6HoBTkEACHPCgK4rX4WWwRU+OBHhQcg2xIronF/8v0+URP5oynyR6EqDK1Y
-         5KZ8jz5SS8h+SNEz5COvcFdz6GuEWmpenxnRgpf3I1qLkmzSuXFPpOwWE1Y7AuIXd0cE
-         I+xzw2w1zxyJCFI0J0NcsVnNFuJym1+KCsXBo2PPVC0MXi3pgVaXZZFCygWWPNFUOlMD
-         5hsAZAcsqgsiDgimXcqiR3HvC2s4io9zK/5+Bpm+SlrCEoJbrXgydQmSULcam51TZ/rv
-         jJKK0RNks7V9hNTQBZsdA7F+9mQNEAV2MCuqvldIWh2Gc24hkUIWHCDMgzlXviXOL6cg
-         2dJw==
+        d=gmail.com; s=20260707; t=1797863784; x=1798468584; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e3DYnlp7zJGtR77fM9CeEEBunW09vG1aIWbHDexj7/c=;
+        b=DpC9ZwTnvuUCmmudcPeBuJKkF0AAA7Ptji7U2OxaZp+UtCgefrtLR1YqRFU0Yl2A3K
+         PLXnQHku+8X++dKnblbV8f+FIEu/XooXEYsQbBaYpLUbUMUtdFC7clDNVEcRzc+OELPU
+         hY9CfTJ9qnckChoK4jtQP1/PDb3dHUD+9m5AhRgIvrEv+wth4MBSwEkGb/5l2rYg4jrt
+         woPJdli45I5vubWNUrdgs1PAoXho+brK/WTSFu2fxxGzwpWZToGojLLLEZ/N18DGBA0d
+         UnwdI7DmBsPZH3hxGOPw1sdq3K2zoYdTmh59Mhrmm4PhklU6vkpY/y19JNM4uQ6f6Zvf
+         opCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797863782; x=1798468582;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wVBWK4eIVwP7hkWEf/h05V3EMvMAkeCR6m8gO9BVHo0=;
-        b=m5iOEinj0O46zZRFWLibjuJmj0j8wcUNHJkWYAD1gQ9G1bN0F6SI7yKJc0NPiAy2qj
-         F/mWFF+hymkTXAD04xu8inAB7mdGC7V7biTg+VDTLCgY6bHBr+CWyskok+0V6h+RyENm
-         Y7k+Q6rY8EDmFebD1h8/+wGcJ8nsktODo0cEA497DSxGCnWiXfKog4ADN6/6WWhy6+LW
-         ICSk5zdCPpaYMGxslVXrL2qnfz1igNxlQqXLtbEE3nhNTK3giJ7pYdJpHp2H7guzTeG/
-         shU0+CeORVu/j6e5K+D17SM4bZzypnLO570PXAkSBv7BIComgx+NtqBYykMDMgnwuCuD
-         ZQNQ==
-X-Forwarded-Encrypted: i=1; AL+hErF81t7JGFbmpkB5gy+Hf78cLLmNgkVsv/iUifQcSF9rjYVthbxejVz9n3iZFGxlTpSXZwh+Fp8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgP6RjgRy9iAHQktXiOhCeCJ/qzytdMpxaKWDCjPdYLwOPde+C
-	tJlkks7+zXw2PyENxIENKHRTEdGi28GcGb2mCowya9X0Xa90U/6Lg160
-X-Gm-Gg: AZFdTZeRRPNBVvd/MrQ0nVtUHgLNaVOIJ5ZbPw/5r2+6rp+1UPoH/lUJijieFNmAa8l
-	6TGl5IWwqdXMHqiVM4GfycmVY3bLtBCx7e0XVV5h8vRp50XUAtfen9+kjD0N8W7rooh8XTXP3QB
-	qsvHduLSQQ/yMvld4slUfTPw9VHuC2Hf8ogbDvLrLDlpqcjmbM8nEqEtWld+9BFZbbK+a4yHEBO
-	qaaTtXTQhyH4n5lLNbHfjGEwH1xriqkegsQrIq3ZCsynU/vzE/VNCxuL9vMukDTlNaY0fCK0/hi
-	IuPhUS5N8Mh8Z8BYTiZQTPHxn+eejDd+LqSNbIDvGDxKRmx+uU2UlMg6TFF54hj7kRiFL0H/W2S
-	Bn9051tewOlaPVN6H8r6B5zpQueD77aL4F4nTmL5cWO2AQghMiAqzdBhPEOcvdNJKAvCwkbJYWP
-	zfAi7y8KZXjBRpG5XoY83LzpsKiP6jeK9Q23OMopLae79Xs5akkriV/ZkehOhECrzSAFM8hw5hj
-	UyBPL+AKGjAymRlL+70dN0yJAt6YN/Q29L8/kFEcBWbVo/Kja6XXNn7XFfspSgGN+i3GXeNRD/G
-	Ed7mG975XeVoGOpFoI2DqMTfxX2SeIS2fxFqBsnb8zbqDRTkVLnKGpazOi6U0EbHWht/rsbr4Lx
-	S+3L0e6p62BXTYFZyUYqc+QJR+w7OkvrZofgFdWHDVn8HijQ5nEt66I3k9QhumNa/vg+Zb9yJuk
-	4P
-X-Received: by 2002:a17:90b:3c8d:b0:3b9:9e2b:7257 with SMTP id 98e67ed59e1d1-3b9b3a8bab6mr5978090a91.19.1797863781594;
-        Mon, 21 Dec 2026 06:36:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797863784; x=1798468584;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e3DYnlp7zJGtR77fM9CeEEBunW09vG1aIWbHDexj7/c=;
+        b=IrRjXDrt6ZMC93fvz923Rl/PrkWTSxrwnPMv6Nk2565IvD6XPbK6a9ue9KsoCOzLsy
+         FxzVCJFgEOBGJrpDuRHApPY30nCEtzDCFGRRywUpQa0/VpE2zNnFMiJU1zmE2TPDKo1e
+         E2q3aVy+tQZX4Ubql9CLZeH4gtChG0crEcamgarhNiMrQXKGPnJtqlmsqqSTsXSzcZVB
+         LuduJpD8g+t7Zpomy3Cy5ec7WBmj9D9oiH/pnAiJGvmjuz2WN10koPG/FBAVLinAz54p
+         zxR8k90FuvCFs4zfp4Ue8epbUDTaEZpHoALL8qH83Fa/+bkTBGLKTeYdlZr1r6C99vlO
+         ySTg==
+X-Forwarded-Encrypted: i=1; AL+hErGQgrL9oq1nQTs8vQD0ihc7DBJlLfzDn34PPi6RFO0ppv6EEbQ/YSgbbQoCkGjU39JeseLPyCA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoKrPiyUv63otq4vOfc+X66Y4NlOt7QzfRPZ8FVRY4iU1iS1et
+	xQgAA8x1ES0urfZIB92Wz1xuibt3VewsfNSeEITkXfkudMOBA9NEUrvY
+X-Gm-Gg: AZFdTZdncNqleEmfQxIHNkzWOT14zzskKnQgx7nieOJHLruVr299npnbf/g2Ngtlu3Y
+	6JNrM6gL66WiSfmGJ3TsnM1jnJ2MoTseIu2YUFrL6ez4u1MK03tnkfP/oC7FnOhzO4ghTr/moTb
+	p7ZpwceOC3ZEK6W5V2fVlCjk61zUSqY+Olfh/x5OIUxJkUvY72gkGWVJjswsI96XycEM//pYRzn
+	y7K1qhoUMeAkO4ND5kq37aLkK1WJzNPIogdi1p63d6gi23JXUcupWCWClSHBdWqrYYcxBjn5KE4
+	GjO6/9ltWu2OEphzlCyTgcwJq4qHPOuqrVUz072EfFzh/nseAMBRS7s0heIkKC63RXBlDPymGxa
+	mxa+X5RPc043ac6URom9p+QeJlmrHr+Q35DzI5Zo7n9z03+cKld2sey8N5LSHt4ZaIl6ahbcIGS
+	J3EALg98NHybeSJR8eLijOm0WIerRRngb/x2tUWwrEzeC9slfIU17ZMOyHYXuF3I9O+3R9foucP
+	kcVK6+Gfe0d0lMDI9IeMQw6Ph5eFUeyrR+5W3nvrel2eMvlGuFzz+EY4hyWvE8GkQqNsC1U2nOP
+	IryFyyxlf6Azuav8qlKDK16M5PsRkuL68uGw7E9vQY3m4uj8DMHzjwrxAc/DwZ0Oo5oMpqw+KLC
+	+QCBb4WtnbcGAnYjwMBBi4Yz4lRR28VYhmWl0N2meTd1ThAt9z3fon5/yEc+dO3qg6LlVjCmitU
+	vb
+X-Received: by 2002:a17:90a:d005:b0:3bb:7e99:a198 with SMTP id 98e67ed59e1d1-3bbada0db41mr124993a91.32.1797863783849;
+        Mon, 21 Dec 2026 06:36:23 -0800 (PST)
 Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm12831987a91.12.2026.12.21.06.36.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm12831987a91.12.2026.12.21.06.36.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:36:21 -0800 (PST)
+        Mon, 21 Dec 2026 06:36:23 -0800 (PST)
 From: Hyeonwoo So <sid753855@gmail.com>
 To: ms@dev.tdt.de
 Cc: linux-x25@vger.kernel.org,
 	netdev@vger.kernel.org,
-	Hyeonwoo So <sid753855@gmail.com>
-Subject: [PATCH 0/2] x25/lapb: fix two socket lifetime bugs
-Date: Mon, 21 Dec 2026 23:34:02 +0900
-Message-ID: <20261221143411.1737-1-sid753855@gmail.com>
+	Hyeonwoo So <sid753855@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] lapb: orphan skbs in lapb_data_request to prevent UAF
+Date: Mon, 21 Dec 2026 23:34:03 +0900
+Message-ID: <20261221143411.1737-2-sid753855@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221143411.1737-1-sid753855@gmail.com>
+References: <20261221143411.1737-1-sid753855@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,50 +101,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two bugs in the X.25/LAPB networking stack, both present since
-Linux-2.6.12-rc2.  Found with AI assistance, reproduced on
-kernel.org ksmbd-for-next HEAD 14be9d75aaad (Makefile v7.4-rc6)
-with KASAN enabled.  Reproducer available privately on request.
+When X.25 sends data through LAPB, lapb_kick() places the original
+skb (with sock_wfree destructor) in the ack_queue while transmitting
+a copy.  If the sending socket is closed before the LAPB acknowledgment
+arrives, lapb_frames_acked() frees the queued skb, triggering
+sock_wfree() -> sock_def_write_space() on an already-freed socket,
+causing a slab-use-after-free in sock_inode_cache.
 
-Patch 1 — slab-use-after-free in sock_def_write_space:
+Orphan the skb before queueing it in LAPB so that the protocol-agnostic
+LAPB layer does not hold socket references through skb destructors.
 
-  lapb_kick() places the original skb (with sock_wfree destructor)
-  in the LAPB ack_queue while transmitting a copy.  If the socket
-  is closed before the LAPB acknowledgment arrives,
-  lapb_frames_acked() triggers sock_wfree() on a freed socket.
+This was found with AI assistance and reproduced on v7.4.0-rc6+ with
+KASAN enabled.
 
-  KASAN:
-    BUG: KASAN: slab-use-after-free in sock_def_write_space+0x85/0x100
-    Call Trace:
-     sock_wfree <- lapb_frames_acked <- lapb_data_input
-     <- lapb_data_received <- lapbeth_rcv
-
-  Fix: orphan skbs in lapb_data_request() before queueing.
-
-Patch 2 — NULL pointer dereference in x25_sendmsg:
-
-  x25_sendmsg() drops the socket lock around sock_alloc_send_skb().
-  The backlog may deliver a CLEAR_REQUEST during release_sock(),
-  setting x25->neighbour to NULL.  The code then dereferences
-  x25->neighbour->extended without re-checking.
-
-  KASAN:
-    BUG: KASAN: null-ptr-deref in x25_sendmsg+0x488/0x840
-    Read of size 4 at addr 000000000000001c
-
-  Fix: re-validate neighbour and sk_state after lock_sock().
-
-Hyeonwoo So (2):
-  lapb: orphan skbs in lapb_data_request to prevent UAF
-  x25: re-validate neighbour and state after release_sock in sendmsg
-
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+---
  net/lapb/lapb_iface.c | 7 +++++++
- net/x25/af_x25.c      | 12 ++++++++++++
- 2 files changed, 19 insertions(+)
+ 1 file changed, 7 insertions(+)
 
-base-commit: 14be9d75aaada119c6bf73595816040417a742dc
+diff --git a/net/lapb/lapb_iface.c b/net/lapb/lapb_iface.c
+index 670e0859a3e..6153219a551 100644
+--- a/net/lapb/lapb_iface.c
++++ b/net/lapb/lapb_iface.c
+@@ -378,6 +378,13 @@ int lapb_data_request(struct net_device *dev, struct sk_buff *skb)
+ 	if (lapb->state != LAPB_STATE_3 && lapb->state != LAPB_STATE_4)
+ 		goto out_put;
+ 
++	/*
++	 * Orphan the skb so that its destructor (e.g., sock_wfree) is not
++	 * called when LAPB frees acknowledged frames in lapb_frames_acked().
++	 * Without this, the socket may be freed before the LAPB ack arrives,
++	 * leading to a use-after-free in sock_def_write_space().
++	 */
++	skb_orphan(skb);
+ 	skb_queue_tail(&lapb->write_queue, skb);
+ 	lapb_kick(lapb);
+ 	rc = LAPB_OK;
 -- 
 2.53.0
+
