@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891817;
-	b=jSuJydBC/77IO9KenOwfkB7W8gJOgZYKD4fvh72FnwhdrVj8LkIR+BIGrDq2B/6GiO6g
-	 ZZe8tcbmVG3vLwpSXKQQF2gzIORgCmhUYg+uBw9Kh/6y+AY/AT6suXtrSOxAoh2snm3Bu
-	 OY/mXf5yDnDXsRS3gOCmd1T3/5otqADUspbGFS0J3hrPTynXlP+QU7vrxaNh5H01M1h8J
-	 j+5BCqSuTT7QV0MqnGDZvjKs8A6Nns791lQchjNSJSsVAo4Jxz9MLA6pC+xqi0jaEB5AS
-	 lTiPPChsft9kse8LovoA3ioJio+0XBjS0U41An/b6aQJZYqxjCOFeaA1OSnWazTkN1w==
+	t=1797891821;
+	b=FAx9Fv7yndNmObn0AoLI6iOSkZkPVHMrvtsw1ZBQ4ycq5gFmlhEt35HCkxMCn0iAv2Ps
+	 0/y82my0fsT6VES3LLTruEUtBoq+YtmFdeXHcJpMSLL6YjZf856SikVYRTx5Ft3cFX8hQ
+	 eUN+wgPutrITEBAkDnIFYRZqoBSwQnrukCRYegfJ4jkvU73qLju8buM4es1Cbux+y313c
+	 u10ia026YV73+6LqrmwkIvNk2vQGKosYv4dK6W2rdXLtReRHidyhuzfKDxyAFZt1HCDWe
+	 JCdvbJd9oeMpGMtRWBAz3PPBPqxy9oT7Fq1MMX7dxYQtL3ciewvJZgnkgZ19QiCtXbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891821;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pcsbqydih8/+sKi2fvOuwH21Aqs9auxmGFYmoMGykBg=;
-	b=LmX+orRN2sKiuoUVWBgIcQgM5uAkPZ3evZrM0E0ENQK1ZK0LQ/qEdsJKJYDNHZq1TxUw
-	 2PQ7aQyCvyxWHhZ4No/O6zRytDL+TNCfUd1vl/qB0jrBSBp7nmna8bIXAzRE81zynp9GH
-	 uSmOo92axhoxo6dbZ93Tx5HkuzAr32bUACkTEtyrZ4Wc/5Ekq83XQQoYs5S2FEUJHq6B3
-	 xRG6AiDY3d2QCkGj4zgqHqiHD6CPu+qt88kY0uxVrZwc70cuoIs/VY3MJn3gBvnPik2aT
-	 6C/4ywwUhN3N1+/Dav0GKVPg4LLm5pPBcmeRkzyC3jYiRttasCqwptR5IGAZS9ZD/Pw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D1e31IFhcwd6NHtHY1tL1UAJRa+0mpUB+rbxdx1UBEw=;
+	b=DqSeQx9SjHShBLeWyy5nvY3WmQnzWGG1BBy7zf7nz3OlBHKqkIteVOaXWpAn5Yk355Mv
+	 e1xSej2bQKMpLXm7cLncV5L2Tmf91GWrUc+H9/nuj1AYpuLGpQQ6P2J8mqfxLdyK9Zvns
+	 K4GFRqKGAMSbkRw3OmxQI8EsvqGHYM4Qbv/DhFPK5vQM8Cw66EKOtShR0dD6TYeCD7tDz
+	 auFPyp+crMzsGKZpqjh39QEsm4OGID+DzxRmVtyj9r2heeaoDH0iyRzMA7uBb2LsqBDFV
+	 Ur1sIROeoVPR6ljI1D8GP7tZHrT3/TspCcvvpvLYrvX02cRwavPl6ANOcFDn5eaJ3uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02UnOSpi;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5JNhkdW;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37365606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37365606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE80606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE80606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02UnOSpi
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ac3fbf066so26754eec.0
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:23:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5JNhkdW
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa67866a5so25866eec.2
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:23:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891816; x=1798496616; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pcsbqydih8/+sKi2fvOuwH21Aqs9auxmGFYmoMGykBg=;
-        b=02UnOSpisbzYEok2I4BHiPKswXi8YbiaSu9Lqe4OkiOp4wuix+fq8NFqiV8mBD01Bv
-         EX+lr984cMVRXTG88qYcd6+S/LYG3jp0aYhjUcnfiRlQo/sP9hEmxQtrECkifzBTp23O
-         a3h9Yi1aslZNJQn/xIbXf7kGOFdCNuZv1F3hx3VDmhhRtNQZIoxxr72le9fv2QYS/buS
-         INEpLPpZYC7gSjABrmxcsn7qxtSZpcj1vzsuz0ByDWTSYtdLs/KT/xNAPuXLDePDpSeo
-         coqM8K2B7DBDmFiCPb+WaSWybNlhztw5qW3jCeLK79jMEcEdC0RrhSWoOU0kesRUbmIR
-         kEVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891816; x=1798496616;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797891820; x=1798496620; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pcsbqydih8/+sKi2fvOuwH21Aqs9auxmGFYmoMGykBg=;
-        b=kMd5VZF647zvKbyJKSUcnKTcN9dbzwhBDMnBwYpgnvcsg+Iyf8f7vpTR865ZjUCtrc
-         ke7PntEEzpsZR2slcLt3aWzWHNhwoMwSzsjk3aNJWPScLajJhuuWSRbFbmCbzvCDaXgs
-         gS9vgqjhSwHWJL0Sk776yMXybrf4jbN0Q9x57jGXw7e80GZDXOuFfZnL9tlCLxlxxMu7
-         cw4MWx7azB3hsfTMj/gzQBxMs2mEKj0FNrmbV7+6mdsYNSWX59zYHlED561LzB0RzNfq
-         uEDYaHtOkBS8QrGq4MpARVuQvVkFWL2Yb04VPkKLGXoKwRUW3rxh8bL4YUEWoQZtIJCk
-         44xA==
-X-Gm-Message-State: AB4q+uFu1GJZ5PTiTJc3y2gF00XJXzmwsWZx8C/ibqNDy/Oov7uCjYPo
-	vESPt8P8FeK9OA10QbVATxUiHSUJW/r67Ru+I1EHbXLXdmRmOKfDc3H1
-X-Gm-Gg: AZFdTZdR1kt0anV5HNzqXWhepGtyIZ/42+HNGZLmFq+DmO6bB8Oetg5zyhUpt+GZI0i
-	xPiKPHSdBL/QD32gCpN1FyIdSpmuyskZVzg/buucNZOuxpxqKS9SurG6x7Tvn7imRgOyLza+wIp
-	tDx4kys9KJKKK3gJbXN53vYuAVfrye+YNuuss9iqHL6HXnshr65eniUil5kB9ER2u/PnGHzAE+M
-	fqQFP+2XLmmv03hEnG/uuEUacwbnF1dusdbkVbo9bQeBX5q1WH+m/2+i0iccJHywBdMqRHWnlp1
-	tr+4f+vP/IdjjiUuFKUZO+KrfTsgVZf3oWkOtzX/u2HoeSGk0Z6VvSkdoSRl/EDDX1OMpHbjjOe
-	t8P1NT6f9lJOcOzRZNNwy9mnUltqMMknT7x1if4HlDp6s7fndrpKwFQxyE/MHMiajQX9ToTDaqE
-	7IouqA6FZGWkAcVgma92xKiO45/MTU88CLL4EleI4o5XDLEyNqOg2YuNKRav0UZelI7jdJWuZoo
-	LStUKja6UAkBKpJyGx3osFKTxkA+U8itiLwjf5R1gnfFESFhWuO54slxr4p63ncyFm6w76MPOKW
-	7o2PR1wPpVtucNbLJu9243tBR9qAvVFRWbkHjiLOcDSLGE4F1CIZqjt2QWd8NIXTSLl8CxkZJP9
-	9Z/6vps6wPNVsb8iQgV2vtTpoHV84H1r2psL5DbNW4Khjd96hvq2RGLj3
-X-Received: by 2002:a05:7301:d196:b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-38b145b57bamr1182eec.0.1797891815961;
-        Mon, 21 Dec 2026 14:23:35 -0800 (PST)
+        bh=D1e31IFhcwd6NHtHY1tL1UAJRa+0mpUB+rbxdx1UBEw=;
+        b=X5JNhkdW7xpZh5iq/AZf30E90dxN1CJU16itJ66/vCynXGlo/zquSlr9ZNm1YBFroW
+         a5ha4GLX/b1JJQxi99dGuFDp1CLdwb4XYW7cujipCZlJBab382LB2WlzO2w3hLz1c2zb
+         BhbYy46GfIXUCMRMIux40GbPY/F3VWFdlwatemY9zDX9GoXit+OmpORUtrhphTYYyQty
+         vWIp88SpWU1iC7b0L1G3lL5gcqdDPLdSjMxikIqnkhCE4PJJQ82MoCCT8sRLTlNp1L9a
+         eJ41qp3Fl5h2o72Dj4geGnzobCyBp9xPWPvQjoXQmL1F6wpj26xMqOI3V5T33I6pq2Ix
+         3buA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797891820; x=1798496620;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D1e31IFhcwd6NHtHY1tL1UAJRa+0mpUB+rbxdx1UBEw=;
+        b=fOse04V69SPlzSQ0LLC+KllLYzC41HgObmMTHnfIJrv1nIhGoEWKF4JcnluntlpbkO
+         fvMD8YzpQgestUWgCLa58OyZNtU8yTf16TD7a7cZEb2gGosUUi05v7dwDg4+soADPOX4
+         4xRANuid3obmUOrO1mq4cSL1hwu9GnFuHR3zNZ69Cj7EgvWuHQ85uyuMhf6mENX3IAUr
+         hK1Ckbx7xh/vKJB1Si1y0tUgGKQoPWgvivCCRN7yugscJN5e8u8fylfRCGpWA6uZ2Bxd
+         nGFLbFnbINW6IMzL8AyHKS/tB0XXD0OlgYZvC1MQfGt5bgeB9nwwUO6b0TLGcoCdHxdW
+         nBUQ==
+X-Gm-Message-State: AB4q+uEyMBDw5RYaqnLjJVWGrsksVJWfkx3vSNq9jRt1HVNigzPAjg3z
+	LJ0x/hsNC6nxuv7ATw6tC6cs+GI5UNrGwrx60gJi9rJriWpse2KWI7t+
+X-Gm-Gg: AZFdTZcWBkXkOrXD0DsRaNpud6ONAoazxXXynmbRPGhg+Lh1wJ/Dhzy5YvwvqNKbE45
+	LTXb6HwiTUngBXMB9GfvnQDyLQagDajinT7K0SxDq/os7r7Is4yI5nZkbF3pGQkVkq3mvllzXu9
+	JUl5WUDIU4YzMel79DcJOx/GOQkKmkAH8hADet7WfSZts11XSB6fgrnr68jakMVPD/UKufErzZm
+	DODsoabNJsclN/hPrlFJEw+MpE1+o1Y1XmFQmBxrxER8+5uckNJCE9dLjJtPNOdf5Rp0jBw8QWF
+	yi6bxYpGu4eijcMHYUQ1vrgLLS5XtPwdZbE2/Gns59jnxMOlYKeCGVXt9jX/KM+JC1rRV5wlss5
+	3K/PMyqFfySwBl5oiBz39Lb7Aapu9p1HNaL0wlHCWcJtfEWoJiFfvToZ+5pyL8G8hzZv/wwZg1x
+	9yiP9XyA2opP5lXgCsoMx5iFvndOC7OPvsiiYA1RB+vErFokWUyrlPrI3iBGfScBGcxhDv5ZhIG
+	vzhEuvv4kMirCMx/VRZTicjcJnVzcWKPZ6HJC6XW2OGtEZUaUdBx+FP88u5bXXdGYc9eQ/8vwEL
+	Whbr1d5/DnlS++P9CuUa7HJtFPkEQjgT0V5YXNjQ2qe6LFfmfShLbncA1iAHm3xnBX9gsP094SY
+	4AhIaB2Tmk4Ayg6IH7DyjOb+3yxowAJdOVuThGyVyPGn5jxfoBclhhlN5
+X-Received: by 2002:a05:7300:115c:20b0:381:6297:8f99 with SMTP id 5a478bee46e88-38a9a0dbef8mr10710619eec.2.1797891819932;
+        Mon, 21 Dec 2026 14:23:39 -0800 (PST)
 Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm27643671eec.14.2026.12.21.14.23.32
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm27643671eec.14.2026.12.21.14.23.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 14:23:35 -0800 (PST)
+        Mon, 21 Dec 2026 14:23:39 -0800 (PST)
 From: Sanghyun Park <z2ad0nam@gmail.com>
 To: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Jiri Pirko <jiri@resnulli.us>,
@@ -96,10 +98,12 @@ Cc: netdev@vger.kernel.org,
 	Zero Day Initiative <zdi-disclosures@trendmicro.com>,
 	Aaron Conole <aconole@redhat.com>,
 	Eelco Chaudron <echaudro@redhat.com>
-Subject: [PATCH net v3 0/3] net/sched, openvswitch: fix skb state after conntrack defragmentation
-Date: Tue, 22 Dec 2026 07:23:15 +0900
-Message-ID: <20261221222319.9125-1-z2ad0nam@gmail.com>
+Subject: [PATCH net v3 1/3] net/sched: act_ct: restore tc_at_ingress and nf_skip_egress after defrag
+Date: Tue, 22 Dec 2026 07:23:16 +0900
+Message-ID: <20261221222319.9125-2-z2ad0nam@gmail.com>
 X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261221222319.9125-1-z2ad0nam@gmail.com>
+References: <20261221222319.9125-1-z2ad0nam@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,101 +115,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-act_ct and the openvswitch conntrack action queue fragments under
-IP_DEFRAG_CONNTRACK_IN + zone (IP6_DEFRAG_CONNTRACK_IN + zone for IPv6),
-the same defrag user that the netfilter defrag hook uses in PRE_ROUTING
-outside a bridge, so fragments of one datagram in the same family and
-zone can share a queue across all three. The skb that completes a
-datagram is turned into the head of that queue, so it comes back
-carrying the state of the first fragment: its tc_at_ingress,
-nf_skip_egress and tc_depth, its head and headroom, and its link-layer
-header and mac_len. Both actions continue as if it were still the skb
-they pulled.
+When a fragment that is not the first one completes a datagram,
+inet_frag_reasm_prepare() morphs it into the head of the queue, so the
+skb that act_ct gets back from nf_ct_handle_fragments() carries the
+header fields of the first fragment. tcf_ct_handle_fragments() puts
+the tc control block back after the call, but skb->tc_at_ingress and
+skb->nf_skip_egress are among those header fields and stay as they
+were when the first fragment was queued.
 
-Patch 1 makes act_ct restore tc_at_ingress, nf_skip_egress and tc_depth.
-Without it, a mirred redirect in a filter of the egress device's root
-qdisc gives the skb away and the qdisc enqueues the freed skb.
+The first fragment may have been queued by act_ct on the other hook.
+If it was queued at tc ingress and act_ct on the clsact egress hook
+completes the datagram, the skb leaves sch_handle_egress() with
+tc_at_ingress set, although __dev_queue_xmit() cleared it before
+running the hook. A mirred redirect in a filter of the device's root
+qdisc then takes the ingress path: it does not clone the skb, passes
+it to the target device and returns TC_ACT_CONSUMED. The qdisc
+classify functions do not handle that verdict, so the qdisc enqueues
+an skb that has already been transmitted and freed.
 
-Patch 2 makes act_ct set mac_len from the reassembled skb and, when it
-pulled a link-layer header, drop the packet unless the reassembled skb
-has one of the same length to push back. That also drops a datagram
-whose VLAN tag is in the payload of one fragment and offloaded on
-another.
+nf_skip_egress goes wrong in a similar way. If the first fragment was
+queued on clsact egress and act_ct in a qdisc qevent block (e.g. RED
+early_drop) completes the datagram, the skb has nf_skip_egress set and
+tc_at_ingress clear there, so skb_at_tc_egress() is true and
+act_skbedit queue_mapping sets the per-CPU skip_txqueue flag from the
+qdisc. In the opposite order, the flag is clear while the skb is in
+sch_handle_egress(), and queue_mapping does not set skip_txqueue.
 
-Patch 3 does the same for ovs_ct_execute(), also dropping a reassembled
-skb that has no MAC header at all, with a new drop reason, and restores
-the same fields as patch 1.
+tc_depth, which mirred uses to stop redirect loops and netem to avoid
+duplicating a duplicate, is copied from the first fragment as well.
 
-Not changed here, on purpose:
-- A reassembled frame leaves with the first fragment's link-layer
-  header, VLAN tags included, when it has the same length as the one
-  that was pulled, as it did before. In openvswitch the flow key's L2
-  fields still come from the fragment that completed the datagram.
-- Other fields of the first fragment, such as mark and priority, stay on
-  the reassembled skb, as with any IP reassembly.
+Save the two flags and tc_depth before calling nf_ct_handle_fragments()
+and restore them together with the control block. The headroom,
+link-layer header and mac_len that also come from the first fragment
+are handled in the next patch.
 
-Testing, in QEMU on KASAN + DEBUG_NET kernels built from net at
-8092f60a2062 with and without the series:
-- the v1 reproducer (IPv4 and IPv6): use-after-free without the series,
-  clean with it;
-- act_ct with mismatched fragment pairs (first fragment with a shorter
-  or longer link-layer header, from a tap or tun device, or from an
-  NBMA GRE device): skb_under_panic or a wrong link-layer header
-  without the series, dropped with it; a first fragment sent on egress
-  and completed on ingress before a mirred redirect leaves without an
-  Ethernet header without the series and with one with it;
-- act_ct in a RED early_drop qevent block followed by skbedit
-  queue_mapping: with the series, netdev_xmit_skip_txqueue() is called
-  as when both fragments go through clsact egress;
-- openvswitch with the first fragment queued by act_ct on a tun or tap
-  device or by nf_defrag_ipv6 after SRv6 End.DT6 decapsulation, with
-  and without push_mpls: a wrong MAC header, or a skipped nft egress
-  chain, without the series; dropped with the new reason, or the egress
-  chain run, with it;
-- datagrams whose fragments take the same path are forwarded as before;
-- tc-testing actions/ct.json: 25/25 with the series;
-- selftests/net/openvswitch/openvswitch.sh, full run: the same results
-  with and without the series in my guest (ct and NAT pass; upcall,
-  tunnel metadata, action_set, trunc, icmpv6 and psample fail);
-  action_set, trunc and icmpv6 pass with the series when run on their
-  own.
+This was found with the help of an AI coding assistant. I reproduced the
+use-after-free on unmodified x86_64 kernels in QEMU with KASAN, with a
+reproducer that I can share privately. With the series applied, the
+reproducer shows no KASAN report, and mirred redirects a clone of the
+reassembled packet, as it does for any packet on the egress hook. For
+nf_skip_egress I traced netdev_xmit_skip_txqueue() while RED was
+dropping on a tap device with a full queue: without the series it is
+called from the qevent block in the first case and not at all in the
+second; with it, both behave as when both fragments go through clsact
+egress. The existing tc-testing tests in actions/ct.json pass with the
+series applied.
 
-As in v1 and v2, I used an AI coding assistant to find the problem; it
-also helped adjust Jamal's patches and write the changelogs.
+Fixes: b57dc7c13ea9 ("net/sched: Introduce action ct")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+---
+ net/sched/act_ct.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Changes in v3:
-- patch 1: also save and restore nf_skip_egress (Jamal) and tc_depth
-  (sashiko); reword the testing paragraph, which claimed more than patch
-  1 does on its own (sashiko)
-- patch 2: instead of pushing back whatever link-layer header the
-  reassembled skb has, drop the packet unless it has one of the pulled
-  length, and set mac_len from it; this also covers a first fragment
-  from an NBMA GRE device and a stale mac_len on ingress (sashiko); new
-  subject
-- patch 3: save and restore tc_at_ingress, nf_skip_egress (Jamal) and
-  tc_depth; drop the packet whenever the reassembled skb has no MAC
-  header, which happens when netfilter queued the first fragment after
-  an SRv6 End.DT6 decapsulation (Ilya, see my reply to v2 3/3), or one
-  of another length than the flow key's, with the drop reason renamed to
-  OVS_DROP_FRAG_INVALID_MAC_HEADER; add Suggested-by: Ilya
-- rebased on net 8092f60a2062
-
-v2: https://lore.kernel.org/netdev/20261218102225.148646-1-z2ad0nam@gmail.com/
-v1: https://lore.kernel.org/netdev/20261216082959.90885-1-z2ad0nam@gmail.com/
-
-Sanghyun Park (3):
-  net/sched: act_ct: restore tc_at_ingress and nf_skip_egress after
-    defrag
-  net/sched: act_ct: check the link-layer header after defragmentation
-  net: openvswitch: conntrack: fix skb state after defragmentation
-
- net/openvswitch/conntrack.c | 30 ++++++++++++++++++++++++++++++
- net/openvswitch/drop.h      |  1 +
- net/sched/act_ct.c          | 23 +++++++++++++++++++++++
- 3 files changed, 54 insertions(+)
-
-
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+index 7602733d7f..dfe4a94eaa 100644
+--- a/net/sched/act_ct.c
++++ b/net/sched/act_ct.c
+@@ -850,9 +850,11 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
+ 				   bool *skb_is_ours)
+ {
+ 	enum ip_conntrack_info ctinfo;
++	bool at_ingress, skip_egress;
+ 	struct tc_skb_cb cb;
+ 	struct nf_conn *ct;
+ 	int err = 0;
++	u8 tc_depth;
+ 	bool frag;
+ 	u8 proto;
+ 
+@@ -873,12 +875,18 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
+ 		return 0;
+ 
+ 	cb = *tc_skb_cb(skb);
++	at_ingress = skb_at_tc_ingress(skb);
++	skip_egress = skb->nf_skip_egress;
++	tc_depth = skb->tc_depth;
+ 	err = nf_ct_handle_fragments(net, skb, zone, family, &proto, &cb.mru);
+ 	if (err)
+ 		return err;
+ 
+ 	*defrag = true;
+ 	*tc_skb_cb(skb) = cb;
++	skb->tc_at_ingress = at_ingress;
++	skb->nf_skip_egress = skip_egress;
++	skb->tc_depth = tc_depth;
+ 
+ 	return 0;
+ }
 -- 
 2.47.3
 
