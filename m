@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887353;
-	b=d0LbJmhzGt0WISoGells74tJE3CcBQ+JE0CPcqnP9OoIvISWapZYOP2sv7OaMDU0sj71
-	 X/wM9dtA0VhLApKdDxHgfSxKidm50LqE5+XBSqcYNcsc3AQIGT+v9xdxuFxx4rS3cIYAU
-	 F9gS/gIJwOYGMVV8Rfx8A9ND3wO/s437/k5N0OBQ2OlEILVu7WRzBB3LbfN57uO8+fk6G
-	 Itd1mNhWv148tXjzmxCORo7g66BNM8TIOLQetsM6OroHUt9B4xAqbAJCVmTUOvP0Y/+Vd
-	 N7TNxpOZZVc1VfSoKav2oGihiT2ylGWCRzlaKyJddsB6H6iFCIJQiLITckwMnX1uevA==
+	t=1797887727;
+	b=cfdPfK1Ugja59piKP0eVHC0BpfjfCYjToXWcF/F4OftSKKq9gIkCdogPAuWM9bNU7z5/
+	 jgGbI8YUzOvUaKL9SD1XzsNSISHxzHCf29WggEJUVyIGZ5J/vYombpxqAHEz0MctVDARP
+	 WakzmFdbH9yQAMCswvI4SL5XNK/tTHjKWiUgRowdKSvHxqDErIZAGrfw/ZOdPibeb7YzQ
+	 0w7/RRJ6mQml2Zn4TwuEfl5eednxlNi0R2wNLW2x0Ks3ZqZdYEMBezCWJx5ltIiLYpa4z
+	 V8KfmVYc6dpxc5vGc/BITli4YbnYcd6Lx8WhzjQDK5xLBdtMe5fKGwqxvzLs8/MEVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887353;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=IRHftKjJVQXQFHgd7DtP7+PmapympLBhUu8KFVkZkxGA5I5MTtf6HE8XX3mOO/pjCa8K
-	 Op3p7uRzMtsaEahsqYm6rOA4IGHjMK0+wANV0pR9PaPUQ9ZHkvO24UHHBYrEFECE5byF9
-	 SjRmzYskmRSIyH0yOIsScKVkkVYDIWX1huka+xbJjA1DfM3gezrOu7rjoGEkqrfPQl3uW
-	 z7Ry6STY4BJ9j8NvN/oFKsoC04A5KJQMPJlMSykoT2NsaNSjqO2uIR5a5qtd1v4bM8v7/
-	 lxUADm3uo3CYW9dIykPKaS1Nt77Dafk1pZT0rj7XsXxbWSjd4lU7DT+DDw7HohEXQ1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887727;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=U7efO9gN+HfewMeV7oqPRU+7YWMu6OGk36857SXTFes=;
+	b=ISSm+DmvmwDuYbQY1gc0NMyY/5UfsmE/6r4cAJedG6q0FuryHqtLjmA7QY7FbUMrbEnB
+	 WAmAdaediEZfrjSvvcazBgRTCIH0cA4HxiOiUlM+MQoRSBzeFSK2wThe3qAl2aPWV0uoL
+	 Czzfh2B1YOyYpmdwS/t6BaoZ8Wfafakb4PCBNpfUgp9rkloRqEgcV6QWGO9J+u66UgyH9
+	 FKjCMDKjSQwYWrVO1x8cTAIwXt3cXb2FyEugsCfezlKUYN9Q3yej4jM76yyYnrlQgAYtR
+	 mLC171wfHvAYUUlgL7OF77S/yaAhJHeeF7zrBp3BLIcUrMBK4SB0GPPwJKLyNNERmGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxw89YOz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90986606A31A;
-	Mon, 21 Dec 2026 21:09:13 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MeD5FxW6;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88820606A31A;
+	Mon, 21 Dec 2026 21:15:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88820606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxw89YOz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE501F000DA;
-	Mon, 21 Dec 2026 21:09:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797887353;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dxw89YOzeiJNh2flGXHgmdcVFoKQ5F+J1b0xJOMB/t2y9KK0tzOsPpB401vF+FEDk
-	 NC6l3UdEv/14F0PvYm9Jt9UK5GwzpZ4i1LM5nHTgKs50KaiRI7kSQRQnSvkG40lPTD
-	 693MZbzYoSWvbL3lCPlou9ExMhbnhaMKcq4ZSvKRaUd35yysjDvyCOhaldvilTz5y+
-	 7gRzAMmzsF/A5ezIW4jt47yuwxyMjYnfb4qsPblfBdudpRn28xay5StxWj2I4Dhx+T
-	 8qb8F5R+a88YFMT3s3n0q5kDgt6E7G3MXmOxjUgbeKX0CWYDmsd28GmG3cQi4MS5NM
-	 Od3xIQtJ6Tn2A==
-From: netdev-bot+sinfo@kernel.org
-To: Matthew McKeever <matthewmckeever767@gmail.com>
-Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, dcaratti@redhat.com,
- netdev@vger.kernel.org, mptcp@lists.linux.dev
-Subject: 
- Re: [PATCH mptcp-net v2] mptcp: diag: do not dump a released subflow context
-Date: Mon, 21 Dec 2026 21:09:11 +0000
-Message-ID: <179788735195.3287.6863595650944474136@kernel.org>
-In-Reply-To: <20261221210317.1610900-1-matthewmckeever767@gmail.com>
-References: <20261221210317.1610900-1-matthewmckeever767@gmail.com>
-Auto-Submitted: auto-generated
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MeD5FxW6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=U7efO9gN+HfewMeV7oqPRU+7YWMu6OGk36857SXTFes=;
+	b=MeD5FxW6aNrgygytYK+9+oZYqZ0n7TEleU3uP0sGIMGL/rPFrJfl+e6GHONOyp
+	g6FJcdVMqOMgBziR8T22LmLU/lw6UjQtgHIN4NdiheGFBdWGiN1JHPEVUxVcHcnU
+	6HBg2GBcDN4Jlj3kkYNLuY0ZZ3bqKwxRK5UHJXGtJOZzk=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgAHtx7olilrR06_AA--.44716S2;
+	Tue, 22 Dec 2026 05:15:20 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wDHsOjllilr8gYzAQ--.48090S2;
+	Tue, 22 Dec 2026 05:15:18 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Pavan Chebbi <pavan.chebbi@broadcom.com>,
+ Michael Chan <michael.chan@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] tg3: rtnl_lock deadlock in tg3_reset_task()
+Date: Tue, 22 Dec 2026 05:15:17 +0800
+Message-ID: <179788771749.243262.15216793041515259081@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,22 +63,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:Bg4BCgAHtx7olilrR06_AA--.44716S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxCF1UKw4UGr45uFy5WF1fCrg_yoW5Gry7p3
+	W3tFy3Ka45Xr1qvFWIg3WrAr1UJa1Fk3y7Gr1xtFsYka1jyr4UKF1IkFyxuFW3Gry3AF9I
+	qw1jg3yUuF4UJFUanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnuOJ7UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUGVwAAs0
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+In Linux v7.4-rc4 (7cd8495c0f16), tg3_stop() and tg3_suspend() in
+drivers/net/ethernet/broadcom/tg3.c call tg3_reset_task_cancel() ->
+cancel_work_sync(&tp->reset_task) while holding rtnl_lock(), whereas
+tg3_reset_task() unconditionally blocks on rtnl_lock().
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+1. Deadlock call paths
+----------------------
+Path A (close / set_channels / suspend holding rtnl_lock):
+  tg3_close()                        (drivers/net/ethernet/broadcom/tg3.c:11872)
+  / tg3_set_channels()               (tg3.c:12830) [both under rtnl_lock()]
+  -> tg3_stop(tp)                    (tg3.c:11780)
+    -> tg3_reset_task_cancel(tp)     (tg3.c:7249, :11784)
+      -> cancel_work_sync(&tp->reset_task) (tg3.c:7252)
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+  tg3_suspend()                      (tg3.c:18207)
+  -> rtnl_lock()                     (tg3.c:18212)
+  -> tg3_reset_task_cancel(tp)       (tg3.c:18217)
+    -> cancel_work_sync(&tp->reset_task) (tg3.c:7252)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Path B (reset worker acquiring rtnl_lock):
+  tg3_reset_task()                   (tg3.c:11275)
+  -> rtnl_lock()                     (tg3.c:11280)
+
+If tg3_reset_task() is queued or begins executing before tg3_stop() or
+tg3_suspend() acquires rtnl_lock(), tg3_reset_task() blocks on
+rtnl_lock() while tg3_reset_task_cancel() waits indefinitely in
+cancel_work_sync(&tp->reset_task).
+
+2. Why a minimal fix is non-trivial
+-----------------------------------
+- Simply replacing rtnl_lock() in tg3_reset_task() with a
+  rtnl_trylock() / usleep_range() polling loop is fragile, and note also
+  that tg3_stop() (tg3.c:11784) and tg3_suspend() (tg3.c:18217) invoke
+  tg3_reset_task_cancel() *before* tg3_netif_stop() and
+  tg3_timer_stop(), meaning TG3_FLAG_RESET_TASK_PENDING can be cleared
+  while tg3_timer() (tg3.c:11106) or tg3_tx_timeout() (tg3.c:7312) can
+  still call tg3_reset_task_schedule() and re-set the flag / re-arm
+  reset_task.
+- Furthermore, tg3_reset_task() uses rtnl_lock() to synchronize with
+  dev_close() on failure (tg3.c:11318), netdev_lock(tp->dev), and
+  ethtool/interface state transitions across multiple call sites
+  (tg3_remove_one, tg3_shutdown, tg3_io_error_detected).
+
+Possible fix directions:
+- Replace the raw rtnl_lock() + cancel_work_sync() pattern with
+  wiphy/netdev-style trylock/requeue or a dedicated reset serialization
+  state that cancels/stops timer and NAPI before cancelling reset_task
+  (or moves reset_task cancellation outside rtnl_lock() where
+  applicable, while ensuring tg3_reset_task_schedule() cannot re-arm
+  after teardown begins).
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.
+
+Thanks.
+
