@@ -1,77 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861806;
-	b=pJAYLOWSr3PMUosV2IwqYMHsx4DYPcO0CZPWtfi1yjLV4blhKgmgJMDwXSo5477YGHnj
-	 j2rBTyXP4dhBicVJxleO7zBQt4RymbT1V59GgfLyFQUs6pCMD92XCNsnmnNOdGPxEZ3IR
-	 DefhrYL6HrIPSYENIVl+AR5w4k/Lq+3Xe0v/vAWTJQWr8mbKT6WDtVWHbDMmpICnMZtFj
-	 u+HoU3dnQokwnp1cni160+09a/x4ER6WjUKIbCG26QmDDQxs2ixEi6wXzF253AhY+hjNr
-	 V/XNpbwvBeGbFeWh1pB6HRt3CDZH6I27iiUFjoilxSH3bdAauQGNDmYm8+A3Dou4E5g==
+	t=1797862907;
+	b=VVuEf5X5Nhxrh75CerFCi02aBjI1VcXHI3sDTSPKpREZTguwWjTAHeTDZsu5t86MklZR
+	 3I7eBMIPldg8zCw3jdgFpr78u6g5ONXdawBKeErSpNExvl553WNh9awFiTOYhLL292ndI
+	 E6baLOOBsIx8YlydKmtQTRRh2i6vveUAYxICaqHZjLkiGmPBR3Ujv6nNTd4C/g74kBsxk
+	 u/CHTprECewRfnyLNHEu+JJcxVU/ZN1onnoKbHdviwJd90GIKqszZf3NiJmnQ5KGMqkU1
+	 A+EziVamPaolYdAifL9QTkXbbaCMd9BE17EX749mEjfSEMcUFwafPurN7RpSmvkM2mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861806;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=/n0FFxVIJ958RHDQcQY0p1G+pxdO/Lzfdxn85bjFLSQ=;
-	b=iXnJ+hoMrI4PERjiok3b/K5TmW2u3SLrij2gv5wcJL1GJwb6tpJywBnZCwar2SOSC+zW
-	 v4wp8jT1WtfyWbHV9/EiimLhJoTIQzpXU5ysuBsz9wUYOEWuE7LJQs9dyQhWdOGBkPAnI
-	 0t6TA15fzvr3cnna/6+FD4DmmSQtH0rZlat7cunNNxrvjQ4wCOGNyIhT4sr2XJKxt+QiC
-	 Nk4ogW20VogS5sKsdHljeXrLEw9RBfYLLYst+lWMVF+doaLrCP6r58KrHfI5DGLJ5KXOA
-	 1rR92hNUHkj5Mt/wHqNbAY31PLnnadjGdxL4ievTilUSLTARapvm3674nccBwUHaBOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862907;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9XyxMuTFtlwf/zTe3rle2d2wpPcTHM3ullsHs/6OfAM=;
+	b=LPpS6p6V52QPMwdx0oRSZSw3s9FCIgtgLZPfO6FIZGpf+R0GOGIfNpvhsCiumuKp+YFJ
+	 FtvCDfTjAsXsBdOtOc95d0Zr7OyfVbJaCbJqPikPDAMvElXLPSo3BlwX5LW2tOzu8hiLP
+	 ZuPQLlAlt2/uSJU1xoTAXs7RgZk7S1z/d1vlka+/QsAp3M1U/qvb2xmx7wrQkSyBBye82
+	 RpqSF6+shvjTaP0edsSEW6k9CDrnKcJdiEtrz+eu/fe0hr1KJ73CVI1Q0D+dDlAy+78Ys
+	 tUvZ8YZCYRcw6X7kbn1XzUJ6ILZN6/xCw/mRyfmv2hgyzaMRrPvK6+CsPE31zg4zlRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=nuY09Yq4;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GjfaISUH;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=p+kewYGA;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB8F606A31A;
-	Mon, 21 Dec 2026 14:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571FD606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=nuY09Yq4
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 43C6720639;
-	Mon, 21 Dec 2026 16:03:17 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=/n0FFxVIJ958RHDQcQY0p1G+pxdO/Lzfdxn85bjFLSQ=; b=nuY09Yq4zqeF
-	VGNWUYPrrlDdaJo5JZqXdnLBAfUW46CTTuPLtxmfhFRvbj7CA/M7qVxySD7c+v8l
-	E+k+mBj4BeceI9zgAzYpQExLdZEX4Ka6E6kKCNGT9oCizzg8acrv+Sb/QWXmo5DU
-	Q+8C8CwaxGyhDunID2hCqQFLsHjf4X7l1S5xKwcBV5b2/3YVTuCxxdDqyio03WmK
-	BO42dHdQvOBLtocbJIvEiOyq7tYNvdSW8XrBYYlztxJWKSTZFg3l+TVyKmq2jYQ5
-	yM1EmcTOej6m/94DbJDo7smvSYwxIZjKqCK27OPUsdUhnSIiyD70zMGdc9uake/r
-	pOPDEOpMq5TtMbK8idknR6QwHATSji27+L/DMKSMHSPMAjnMehgqid2CMvIRfc2F
-	60C629c3sr+HPqEk16ftuwG3cESPyALXIB6sYR1g7fA7turAvLK/KKfw9uzNNQiH
-	28cZVD5S/290KHlCgLi5FriX8/XUh7XSng+XlzitWQnuvlVRe6JBt1zBjaeiuKU3
-	ppWzeYiTudD0naRQIqPjJ5JZsJKlQWhzqnJjxfU/MkWphuuv8FR9cIsiiL/fqGwj
-	gx0z8McqqJq+K2aoRG12y9IxESAPSo7JaN/uDtDWm9O7XN2hhAp7rQIIqGM1hliq
-	Lrjz0gzENfOs3yZobGYiubR3Hwa0gfk=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 21 Dec 2026 16:03:17 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id C76C7601D8;
-	Mon, 21 Dec 2026 16:03:16 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BLE34Cv013134;
-	Mon, 21 Dec 2026 16:03:05 +0200
-Date: Mon, 21 Dec 2026 16:03:04 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: No Thanks <lord.xidious@gmail.com>
-cc: zrgu@stu.xjtu.edu.cn, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
-        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
-        netdev@vger.kernel.org, regressions@lists.linux.dev,
-        xingfeng@stu.xjtu.edu.cn, p-zhang@xjtu.edu.cn
-Subject: Re: [BUG] ipvs: replies of a connection leave with the address of
- another virtual service after a conn_tab resize
-In-Reply-To: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
-Message-ID: <75188c7c-2073-52e2-2a2e-047a76270bd9@ssi.bg>
-References: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GjfaISUH;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=p+kewYGA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797862906;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9XyxMuTFtlwf/zTe3rle2d2wpPcTHM3ullsHs/6OfAM=;
+	b=GjfaISUHeUCt32qValQfEk0WkfHOZBP8JMY42KOl24eTxAsZhABfKcbXNAbOyDIEqryOfb
+	Tvs9SEqLLXX5+ttDKyVIKOsF3VPYUo66Uti8RmufAwJW83tIytj4NzflOZmbZRiUJrMw4P
+	hrty0ZU/qHn/mNS56ziD64iFostJIXg=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-541-1ESaXzaoOvudf8IOHOEgmw-1; Mon, 21 Dec 2026 14:21:41 +0000
+X-MC-Unique: 1ESaXzaoOvudf8IOHOEgmw-1
+X-Mimecast-MFC-AGG-ID: 1ESaXzaoOvudf8IOHOEgmw_1797862900
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4ed53c7adf3so2066385f8f.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 06:21:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797862900; x=1798467700; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9XyxMuTFtlwf/zTe3rle2d2wpPcTHM3ullsHs/6OfAM=;
+        b=p+kewYGAtXofyEZW8ZuHeG7aarIUiz4WBNvKzGJwz05hBSYfDmuiKnTeAp8AmuYyic
+         XiY/GB1ls/PWMLzCkq3pGp74X1kfWhbhHbQ0mBldheOjZeGjxaGouljs2/i3cAauTdPI
+         TdhW3lJ6Q8oPS8kz5m5TV1WQUnOXsRrREiSg6EVdH7AuZtwx5IiVUlFb2YIyFN1DIM5w
+         Fbn0qkbLokW/rBeU8/YQJovBiD6vn/dduC2i/oa5cJWDthtAKp1WjOhLoXEh696B2UpR
+         qYTOpfqq8RnxhpTIBDcKiDf7+zkEXGoh2IkRVwMoEr02WikekaDH/TO8bvLvKcw3YJFi
+         O6UA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797862900; x=1798467700;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9XyxMuTFtlwf/zTe3rle2d2wpPcTHM3ullsHs/6OfAM=;
+        b=I9t0pYJ5BauftDSaP179lYVAMCbydAz7q0z+nkX6qZ6lAIgzLQ1FAs0sWZI68wYhyX
+         MrmcNYFzvt3FhkR8X4C+uldEIFgf1uVrsWkwuhHI6nnKryNsq9Wgg1+nmhCQc2oRl4Xv
+         ad3M8jE9JNgNFW5FSho+LK+/lPKnStVPVzfg5YnDLEdQxLQK+feQlfggSb4FgH2yipC3
+         U6MJSJkS2/HWuviD5SKPt+po6tqMLYGd0ns7bW5VdSG4V0d7iVZACzbUD5/XO7Ot8UVo
+         agcwmFmnnHutT0XLWSHoQFCvp2bjN6W5g9NOXmZ1198ALxi8aJLrROrGoib+VttjXLHJ
+         60jg==
+X-Gm-Message-State: AB4q+uGLJEr9cim+4WATfbhZltdO9hVbFl7KG5YIlL9e/UOdLA7ygWWa
+	z7hTryRqoRswSxIBzm0vH4uA+H4rHl3acsuEsau9VhpAw95ehzhIB2SsXQ8YE7A26KXgS+pgTB1
+	GXCt+3H1wAwWsErAFEbEabD6tjFS9ye3IlJtWcD9lQhLXyfsw/zrgNFPtBA==
+X-Gm-Gg: AZFdTZfrofHIdnTPmHV1P6aevndx/VcMcenaRHsSO00PbAwIsZ/rkT2WEvJQ+Ut6GVB
+	/LaoLHkrT+4UdxeEJx64mj9A6qbjJUNJuOsRdKTc+d6aMTgP9Q8UU7awfdbC+gLKAdwpW/sToSK
+	wZlP8kwfFu0z8N01IbV8aEv2HqzhNplyLpLvOFFYhkDSLD+lXxX5ROMi1RSiQtIlbPZVWW1CcGH
+	zt5rw29VutIgqH6mqQUSUr+lB3qndDBCHH9rcs+7I300q7KJc6tKUVLeP0EuEZHZxGWpVj4s/oZ
+	wcPkFWJT93vNtVtwUDgDMwMlNuHPFtYC53EmIiojCD4Ou8SpduZzZorvWHjvtMF7/Wv9DDJDcPC
+	EjlaYoOOl/32qi4PGI+pKQivxfTFJoR+VAEgIRNCgO7EwDkFb4VWEXTnS+HwO+nGLp6oxYmVq7x
+	TXSHw5rrkAanzIf7PEqCvGu1tzlnfnikTGVl6ezjtt8SH6liMYvD3Xc3c=
+X-Received: by 2002:a05:6000:2507:b0:4ef:959d:e83f with SMTP id ffacd0b85a97d-4ef959de8b8mr7931667f8f.42.1797862900289;
+        Mon, 21 Dec 2026 06:21:40 -0800 (PST)
+X-Received: by 2002:a05:6000:2507:b0:4ef:959d:e83f with SMTP id ffacd0b85a97d-4ef959de8b8mr7931627f8f.42.1797862899721;
+        Mon, 21 Dec 2026 06:21:39 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efb1526b15sm11937292f8f.0.2026.12.21.06.21.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 06:21:39 -0800 (PST)
+Message-ID: <59156bb8-4337-4f69-ba93-321216016da6@redhat.com>
+Date: Mon, 21 Dec 2026 15:21:37 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,63 +111,132 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal
+ to destination port
+To: Enno Richter <enno@nerdworks.de>
+Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+ "David S . Miller" <davem@davemloft.net>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Simon Horman <horms@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima
+ <kuniyu@google.com>, Antony Antony <antony.antony@secunet.com>,
+ Mark Gray <mark.d.gray@redhat.com>, Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
+ Beniamino Galvani <b.galvani@gmail.com>,
+ "John W . Linville" <linville@tuxdriver.com>
+References: <20261220053559.16002-1-enno@nerdworks.de>
+ <20261220053559.16002-3-enno@nerdworks.de>
+ <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
+ <20261221134157.14895-1-enno@nerdworks.de>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261221134157.14895-1-enno@nerdworks.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/21/26 14:41, Enno Richter wrote:
+> On Mon, Dec 21, 2026 at 10:32:50AM +0100, Paolo Abeni wrote:
+>> A couple of questions here:
+>>
+>> - On top of this patch, is patch 1/2 still required to address your use case?
+>> It looks like that the problematic sport/dport pair will never be picked with
+>> this patch.
+> 
+> No, for the OVS/OVN Geneve (UDP/6081) + Libreswan use case specifically,
+> patch 2/2 alone is sufficient: once Geneve never emits sport == 6081,
+> outbound packets never match Libreswan's -in-1 ('sport 6081') policy and
+> dst_cache is never poisoned, eliminating both XfrmInTmplMismatch and
+> XfrmInStateMismatch.
+> 
+> There is also an explicit trade-off with patch 1/2 in its v2 form:
+> because Libreswan installs the unused 'dir out proto udp sport 6081'
+> policy on every OVS IPsec node, patch 1/2 ends up bypassing dst_cache
+> for all OVS/OVN IPsec Geneve packets even when patch 2/2 ensures
+> sport == 6081 can never occur.
+> 
+> Patch 1/2 was kept because it fixes a separate, general bug in
+> udp_tunnel_dst_lookup() / udp_tunnel6_dst_lookup() (affecting Geneve,
+> VXLAN, and bareudp) whenever any real outbound sport-selective XFRM
+> policy is configured (e.g., 'sport P -> ESP', 'sport P allow' above
+> 'dport -> ESP', or 'sport P block' / alternate SA above 'dport -> ESP'),
+> where inner-flow hashing can otherwise poison dst_cache into cleartext
+> leaks or policy bypasses.
 
-	Hi David,
+IMHO such change (patch 1/2) is a layering violation and should be
+avoided. AFAICS vxlan avoids the problematic ports pair by default,
+and both geneve and bareudp can be configured in a similar way, even
+if it's not the default.
 
-On Sun, 20 Dec 2026, No Thanks wrote:
+> If you prefer keeping the two decoupled (and avoiding the dst_cache
+> bypass on OVS/Libreswan deployments), I am happy to split them and send
+> patch 2/2 standalone while handling patch 1/2 separately.
+> 
+>> - Do I read correctly, or setting a tighter geneve configuration would avoid
+>> the issue, too? That could be done by supporting  IFLA_GENEVE_PORT_RANGE with
+>> iproute2, or switching to ynl to configure the geneve tunnel.
+> 
+> Yes, on kernels >= v6.15, setting IFLA_GENEVE_PORT_RANGE to exclude
+> 6081 (for example, ip_local_port_range, matching VXLAN's default) would
+> also avoid the collision.
+> 
+> However, relying on userspace IFLA_GENEVE_PORT_RANGE alone leaves a few
+> practical gaps:
+> 
+> 1. In OVS/OVN deployments, genev_sys_6081 is created directly by
+>     ovs-vswitchd via netlink (lib/dpif-netlink-rtnl.c, passing only
+>     IFLA_GENEVE_COLLECT_METADATA, IFLA_GENEVE_UDP_ZERO_CSUM6_RX, and
+>     IFLA_GENEVE_PORT), not via iproute2 or ynl.
+> 2. IFLA_GENEVE_PORT_RANGE was only added in v6.15 (commit e1f95b1992b8),
+>     so existing stable/LTS kernels (5.15, 6.1, 6.6, 6.12) and enterprise
+>     kernels (e.g. RHEL 9 / 5.14, where we hit this in production on
+>     OpenShift 4.21) hardcode 1..USHRT_MAX and have no netlink knob to
+>     narrow the source port range.
 
-> Hi Julian,
-> 
-> You said the NAT-collision patch in your reply was not tested yet, so
-> I tested it.
-> 
-> Setup: v7.4-rc7 with your "[PATCH RFC nf v2] ipvs: fix connection
-> reuse with the resizable hash tables" applied first, then this patch
-> on top. Two network namespaces for client and real server, two NAT
-> virtual services (VIP1, VIP2) sharing one real server, rr scheduler,
-> ipvsadm/iptables NAT as in the bug report. I wrote a reproducer
-> following the scenario in your and Daniel's messages: a client opens
-> a connection to VIP1 from a given source port, the real server
-> closes, the client reconnects from the same source port to VIP2,
-> repeated continuously under load for 30 seconds, while watching with
-> tcpdump for a SYN-ACK whose source address does not match the VIP the
-> client actually connected to. I ran three variants of this: one that
-> forces conn_tab to resize on every check (conn_lfactor=0), one that
-> only lets it grow, and one that holds the table at a fixed size, to
-> see whether the bug needs a resize in either direction or happens
-> regardless.
-> 
-> Unpatched (v7.4-rc7, no ipvs fix): misrouted SYN-ACKs in all three
-> variants, 771 to 1223 wrong out of roughly 6000 to 7000 pairs per
-> 30-second run, resize counts (checked independently with a kprobe on
-> conn_resize_work_handler) ranging from 21 to 169 depending on the
-> variant.
-> 
-> With v2 and this patch applied: zero misrouted SYN-ACKs in all three
-> variants, with resize counts in the same range as the unpatched runs
-> (21 to 169), so the fix is not just happening to avoid resizes.
-> 
-> To make sure the NAT-collision patch itself was doing the work, and
-> not just its v2 prerequisite, I reverted this patch alone, rebuilt
-> with v2 still applied, and reran the same three variants: the
-> misrouting came back in all three (923, 359 and 1016 wrong
-> respectively), confirming this patch is what is needed, not only v2.
-> 
-> It builds with W=1 and no warnings, and checkpatch.pl --strict reports
-> no errors or warnings.
-> 
-> The test setup and analysis were prepared with the help of Claude, an
-> AI coding assistant. I read the patch, built it, and ran every test
-> myself.
-> 
-> Tested-by: David Fisk <lord.xidious@gmail.com>
+Does not sound a compelling reason. Even this fix would need backporting,
+and in general additional patches can be backported to stable (or distro)
+kernels, as required.
 
-	Thank you for the testing! I'll push it forward soon...
+> 3. Unlike VXLAN (which defaults to ip_local_port_range and naturally
+>     excludes its IANA port 4789), Geneve's kernel default of 1..65535
+>     includes its own IANA dstport (6081), so any default-configured
+>     Geneve tunnel over transport-mode IPsec hits this out of the box.
+> 
+> Avoiding sport == tp_dst in drivers/net/geneve.c makes the default safe
+> for all callers (OVS, Cilium, iproute2, ynl) and backports cleanly to
+> older stable kernels without needing UAPI or userspace changes.
+I'm unsure that patch 2/2 is a good trade off: enforcing a given
+behavior to deal with a specific configuration does not sounds good.
+I think we should avoid hard-coding policies into the kernel.
 
-Regards
+Additional note:
 
---
-Julian Anastasov <ja@ssi.bg>
+ > diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+ > index 0ab729f05..a381886a5 100644
+ > --- a/drivers/net/geneve.c
+ > +++ b/drivers/net/geneve.c
+ > @@ -1379,6 +1379,26 @@ static u8 geneve_get_dsfield(struct sk_buff *skb, struct net_device *dev,
+ >  	return dsfield;
+ >  }
+ >
+ > +static __be16 geneve_flow_src_port(struct net *net, struct sk_buff *skb,
+ > +				   const struct geneve_config *cfg)
+ > +{
+ > +	int min = cfg->port_min;
+ > +	int max = cfg->port_max;
+ > +	__be16 sport;
+ > +
+ > +	if (min >= max)
+ > +		inet_get_local_port_range(net, &min, &max);
 
+The above fallback to inet_get_local_port_range() looks like a new
+feature, and a quite strange one. i.e. setting [5000,10000] as the
+port range let the kernel skip 6081 as src port, setting
+[10000, 5000] will yield the same range but without such skip.
+All undocumented. Sounds quite hackish.
+
+At very least the above needs explicit documentation, but I really
+suggest pursuing the explicit port-range configuration.
+
+/P
