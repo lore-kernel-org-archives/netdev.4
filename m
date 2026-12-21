@@ -1,93 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867055;
-	b=rm9pq43X4TLl7LGfSPng5BCxZhx3ee/WL8GYeJZr3Kh59rx7xYqaVRu8zKnbTH/3X9KE
-	 uFDLnu4YlMaZMqXYxENwjKO8AzLUZZ9tYawPYl5IA33uiTBLkysJ6Axn8NiNsmX/K0qrM
-	 g2ByplAJWMMddqqtksy1nR5BAXK7R1Vc63UDMcDJnRNFjOQy36uUH+tXDGf3RO3mbdZK7
-	 DXga2AzjhiD0vvZ5hBZCiLGnngVuzv8bxcXXwNdQlB2eoyywriw5qNnfdqmnlRDobcs4E
-	 Qyr+h5twAf+v1Bey+xiWMgl4j9UhWOW2OFW0s+eebuFEF4hbCaRlrHYg7qRtt6CP/mA==
+	t=1797867224;
+	b=t8lyWBwLZU1i01QxFqoI4g0zH/J3c0hzG7yRrwNMcSwFMy4gW3GE5z10L3wBI4DiRsJn
+	 X3D2/TSe+NcQImucUAyQpF1pKJsVmiGIthKPwE+wWYyv3phnC9ecL4jRhw+HB+ltCLaA5
+	 /CL4yTwRksA581DkvmSrQKWdkE16/QCTsvvVpC9lYhMoahhPlhKnEUgK76Fv6RRh4YJfj
+	 BqOrL9lOv6bw224qaq0TI7b6PoTxhuryQQe8dP5nTUlrgw3UTofeumy3wFCkGO6g/EsTy
+	 wQuHajxC/B7BaVLZ3HJ3fiWOGhPpivN+dfRICwNRVEGy3jmoBCuG1NVNdrUBXZXkovQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867055;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:X-Mailer:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 X-MS-Reactions;
-	bh=XFs9jHBr1Pmysl6FyaWGKhGCPtvex65DfV9/NkC4mVs=;
-	b=JZSCJaWwrccYCOD/jw/q0kag8/m9tqXVbxEsI7DyMudkP2ZzrYORA/8WtP1ZqGLgcI8U
-	 kP3ThCNIid2PNb4qmCaq0BHkuIJtAx+ht9mopXt6RK86ugaNoPaUbY4BP4DKeL72f4PdH
-	 KfJcz62F8f3/fxfdQ7jRKzPFY8jj8M6ygkce7pN6nokLSLtEmsmz4uGyqOE95PF0YwgUy
-	 mVDu9UjR0zrrkhk4Wfh/OpJIGbq2jLSf+JhwGE1i+TGfqumwN4MGicvMZ0cjYgUAh1S6r
-	 yKrMQRAgbLSU0PM73DBrI3HB/mETMzUEAo07HA9984nvz8hDKLNqeq5Hizf49wYYqGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867224;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate-ID:
+	 X-purgate:X-purgate-type;
+	bh=//cNpwORoVSBGPo34xciE6gefIwtGtHYHqu3kdPPIRo=;
+	b=Gc29s0+1Z9BOKu+JQb26lHALfl80Jd6PrcQGNcAqUlaFrlY7SIiwrWg0sSyMVaqfY19q
+	 PEijH2RvgMFQ5bPT3P8ASYO7/mGe0NuLiCwpG3mV8/vYOlM0EyBLzEN8iOGBY0cGvcFdZ
+	 quEUtCGmJHxCSPLO48dPtbYsp/QI02N4xVVmC5Q4E3j6RX8CU6AE1zG/7dkh6TnxpFA3J
+	 jNRfyIWN8w5/96D3WKpAVXv7OJgVPqVhRXnWla2oWPL8WUaO+x8Lsl0PO4/v1RaHuz/Fi
+	 lNI/jU32wCjyzHmyCnBH8xdOKk+PsUyTazB4SBrR1b3Ter/SHzTDHhntv6EN2y+ec4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=j42MBxGv;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=dKmTAv5u;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b="SLIOHy/j";
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9F5606A334
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9F5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BAF606A687;
+	Mon, 21 Dec 2026 15:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BAF606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=j42MBxGv;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=dKmTAv5u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1797867048;
- bh=XFs9jHBr1Pmysl6FyaWGKhGCPtvex65DfV9/NkC4mVs=;
- b=j42MBxGvidw79UYUNgLOAnVGCTeZPmwchLQqbAf8/ibtQOZz1kmFlhTMcqDYboARL4j7hYJ4w
- xEBYFbHjGrW0lAgYADF0ELcl7qZ98R1t3BYGaKlywrnXESF87tB3ZL0xT0jBIbb2yrXd/peU7cF
- wBktCqc4hZQDoajToRF0lw0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1797867048; bh=XFs9jHBr1Pmysl6FyaWGKhGCPtvex65DfV9/NkC4mVs=;
- b=dKmTAv5uqbYCVBsWsauefJGgeZxMWhxJZydnL7Jk9eXsph9z5/fvo1kIA0MbnSOmvHcap2c4C
- 6yZotuqmFVkGgbfY8n+Y6iD3QsowdkjCFpAP24hoIKQVO03t4sEmDbzk3rw18J6FfM6kip+YQWb
- Yr9R+bE9quE5VlkT7aomgaA=
-CFBL-Feedback-ID: 6b294625a53590ce18b3a423:645f4da9a5b7b264310c3ef2f1406419
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b294625a53590ce18b3a423
-X-Forward-Email-Sender: rfc822; echaudron@ovn.org, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Eelco Chaudron <echaudron@ovn.org>
-To: Paolo Abeni <pabeni@redhat.com>, Enno Richter <enno@nerdworks.de>
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- "David S . Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, Simon Horman <horms@kernel.org>,
- David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Antony Antony <antony.antony@secunet.com>,
- Mark Gray <mark.d.gray@redhat.com>, Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
- Beniamino Galvani <b.galvani@gmail.com>,
- "John W . Linville" <linville@tuxdriver.com>
-Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal
- to destination port
-Date: Mon, 21 Dec 2026 16:30:40 +0100
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <1C5185A3-AC87-4CB8-A6D2-9B49F1AFE9D1@ovn.org>
-In-Reply-To: <59156bb8-4337-4f69-ba93-321216016da6@redhat.com>
-References: <20261220053559.16002-1-enno@nerdworks.de>
- <20261220053559.16002-3-enno@nerdworks.de>
- <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
- <20261221134157.14895-1-enno@nerdworks.de>
- <59156bb8-4337-4f69-ba93-321216016da6@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=SLIOHy/j
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.100.2)
+	(envelope-from <prvs=7829a42c10=ms@dev.tdt.de>)
+	id 1xffOK-0000000EHUq-2nyV;
+	Mon, 21 Dec 2026 16:33:36 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
+	(Exim 4.100.2)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xffOK-0000000DrkU-0Oxu;
+	Mon, 21 Dec 2026 16:33:36 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1797867213;
+	bh=//cNpwORoVSBGPo34xciE6gefIwtGtHYHqu3kdPPIRo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=SLIOHy/jxgKZW5WGQcZ8hTbUZ93ABpCy8FKaUF9ubSqUfSVet6T8JuLkoYvOVILE5
+	 IpLsa3RE98Ex97p99pCv7Af1g6VJWq0fPHfohe8DHwTA74FpKo/4DmdiBhSJOKKFaL
+	 s/Q2UnyuBMl2WOSEX0Q3x4dUd2kX3BmTaZ7XI1CHCQh213czGYiSgSanFoDwtaTrjW
+	 mA1qYgEw0fX79k8P6SFdY6WwslgF9tRJLr6ikveajB96Vllheuu3CkAeQvW1TQdcoR
+	 IWx8V/G3N4Dyyx5w/ppD7ICHQ6MAyV0XVg9sYj0/QtAAVJ4UHj2gVj5O9d7PiXKgkA
+	 P1/jcykgeAFmw==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 1C099240041;
+	Mon, 21 Dec 2026 16:33:33 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 0D90B240040;
+	Mon, 21 Dec 2026 16:33:33 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 3E61D2BDE8;
+	Mon, 21 Dec 2026 16:33:32 +0100 (CET)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,43 +73,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-MS-Reactions: disallow
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 16:33:32 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: Hyeonwoo So <sid753855@gmail.com>
+Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/1] lapb: orphan skbs in lapb_data_request to
+ prevent UAF
+Organization: TDT AG
+In-Reply-To: <20261221145751.504-2-sid753855@gmail.com>
+References: <20261221143411.1737-1-sid753855@gmail.com>
+ <20261221145751.504-1-sid753855@gmail.com>
+ <20261221145751.504-2-sid753855@gmail.com>
+Message-ID: <d9cf7ff6e00e9cfe674c9da0516d1715@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate-ID: 151534::1797867216-70CF301D-1D24213D/0/0
+X-purgate: clean
+X-purgate-type: clean
 
-On 21 Dec 2026, at 15:21, Paolo Abeni wrote:
+On Mon, 21 Dec 2026 15:57:51 +0100 (CET), Hyeonwoo So wrote:
+> When X.25 sends data through LAPB, lapb_kick() places the original
+> skb (with sock_wfree destructor) in the ack_queue while transmitting
+> a copy.  If the sending socket is closed before the LAPB acknowledgment
+> arrives, lapb_frames_acked() frees the queued skb, triggering
+> sock_wfree() -> sock_def_write_space() on an already-freed socket,
+> causing a slab-use-after-free in sock_inode_cache.
 
-> On 12/21/26 14:41, Enno Richter wrote:
+Thanks for the report. I agree that the use-after-free is real, but I
+don't think LAPB is the place to fix it.
 
-[...]
+An skb that is charged to a socket keeps the struct sock alive through
+sk_wmem_alloc, but not the struct socket and its wait queue, which live
+in the socket inode. Protocols normally call sock_orphan() in their
+release function, which clears sk->sk_wq and sk->sk_socket, so that a
+later sock_wfree() -> sock_def_write_space() finds no wait queue.
+x25_release() does that only in X25_STATE_1, X25_STATE_3 and
+X25_STATE_4. In X25_STATE_0, X25_STATE_2 and X25_STATE_5 it jumps to the
+end and skips sock_orphan(), so sk->sk_wq still points into the socket
+inode after close() has freed it. That is the case when the peer has
+cleared the call before the socket is closed: x25_disconnect() moves it
+to X25_STATE_0 while its frames can still be in LAPB's queues.
 
->> Avoiding sport == tp_dst in drivers/net/geneve.c makes the default safe
->> for all callers (OVS, Cilium, iproute2, ynl) and backports cleanly to
->> older stable kernels without needing UAPI or userspace changes.
-> I'm unsure that patch 2/2 is a good trade off: enforcing a given
-> behavior to deal with a specific configuration does not sounds good.
-> I think we should avoid hard-coding policies into the kernel.
+I can reproduce it here on net with a deterministic test: the
+callee's veth drops the caller's data frame (small MTU) while small
+frames still pass, the callee clears the call, and the caller is
+closed in X25_STATE_0. Once the MTU is back, LAPB's retransmission gets
+through, and KASAN reports a slab-use-after-free in sock_inode_cache,
+in skwq_has_sleeper() called from sock_def_write_space(). With
+sock_orphan() also in the X25_STATE_0, X25_STATE_2 and X25_STATE_5
+paths of x25_release(), the report is gone, as it is with your patch.
 
-[...]
+So please fix x25_release() instead, so that it orphans the socket in
+every state. That covers every skb still charged to the socket,
+wherever it is freed. Orphaning in lapb_data_request() hides the bug
+only for LAPB's queues, and it also takes the frames of other senders
+on a lapbether device, such as packet sockets, out of their send
+buffer accounting, while LAPB's write queue has no limit of its own.
 
-> At very least the above needs explicit documentation, but I really
-> suggest pursuing the explicit port-range configuration.
+x25_release() has skipped this cleanup in those states since the
+beginning (it skipped clearing sk->sk_socket there), so the Fixes: tag
+stays the same.
 
-Hi Enno,
+A few notes on the netdev process, see
+Documentation/process/maintainer-netdev.rst:
+- please mark the target tree in the subject, [PATCH net] for a fix,
+- send the patch to the maintainers that scripts/get_maintainer.pl
+  lists, not only to me,
+- wait at least 24 hours before posting a new version, and
+- describe the reproduction in the commit message, for the tree you
+  tested (v2 still says v7.4.0-rc6+).
 
-I agree with Paolo that excluding a specific source port in the kernel
-is not the right approach. This should be fixed in userspace, in this
-case OVS.
-
-OVS can set IFLA_GENEVE_PORT_RANGE when it creates the Geneve device,
-for example using the same range the OVS userspace datapath already
-uses by default (32768-61000). This should still give enough entropy.
-Older kernels would need commit e1f95b1992b8 ("geneve: Allow users to
-specify source port range") backported, as Paolo mentioned.
-
-Would you be willing to send a patch for this to ovs-dev? Setting the
-range in dpif_netlink_rtnl_create(), and checking it in the matching
-verify function, would probably be a good starting point. I'm happy
-to review it there, and we can discuss the configuration details as
-part of that review.
-
-//Eelco
+pw-bot: cr
