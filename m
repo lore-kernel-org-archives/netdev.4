@@ -1,86 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797821859;
-	b=tcI+u0igna9UJW3LmVhuexjq23MsCvi3Cb0cI1lJg+1ryVY1f+nCgZJ5d/u8DPWvzlC6
-	 sslWo6I0D0OdSpC7W5dIFF+fq8Wkasx7jpvSVJOdf255xJ3ap6DXvc+uWI2tJV8TiJwbO
-	 bwwq0mCvfBVIc5HJ7bXBzM+poSCPZ8v3R5MS+2nyPpLCQWFITwQ94sNIUCYSW32H2YPnC
-	 ZPlJ4QTwN08RvfskPn+plNcT0N3p+8MdHnGfbDzhMk5Zl8ul/kCkbLO+rD/EeAE5ffiaA
-	 azGzRvqKqxF9yB20tG8glb2LzMguO+7bizG2uA44V1qs6eEUlVcbCuZRT2/HHTycW7A==
+	t=1797822518;
+	b=Mh4DGLTLubo4isaHrq3QsbX52+L4zrxEMR0vDZYFL3cG7v1ncJxTXPKOFDQHoA54dV9D
+	 ClbvTrIWZw6VeEyTrCLh2jUL7nCUBAFQjWURbMv0knlxj6HT14U6wD7kjArgNqDIQByp0
+	 d98ODHeY1QzETXjBOBsJgoCPAvnoQ9YecUSixraDX+LlYkhib9gsZJ+jvZNR1J8eQOF5B
+	 XW0LxJo/6if3ehDD32r3G7vwKdRwaVRvUFfgKw5j4dW5OEK8Q6IHe9eMiIQFd1DF5eEWg
+	 1bsIixtC3xPBTjQN58BpOmA+2uZ480WWSIhMnjgJRpSYb/2G8tJ/Zqd4OmdbxgvHyLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821859;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=rhelOcmLxTZ2XoyLFzpySG7+y8hZ6Cct0+w1uatAk/0=;
-	b=18ITvxN/L7+bgz88/08y44QabuVN8zD78KvisjYLJVy+tk0YunhR20r81qzajFjYbwfa
-	 PRf2avYRaehWINpxTVawju/8S9zzConVrNAK8r8iXJj7BmvT6OjGdgCsAGLefVrkegalb
-	 paIT+p07xQV7+sfi6msC/iX0xWcMJwnvwbuPZEcxK1aZHRaHdhTOliW6Ieimot3CAp4oY
-	 gKiXl+sFpA2Kqhop4o7TbD0pdPxCYCYUl9P4ITorEP45twakaOVopY43PNvoRUT6dXP7H
-	 bI/c9cm3sg3DCJPDdHd56KRMThMfklzTzq9CEjY1Tuoe4NfmriYfYaMOyYjiWg8MYPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QRe6oHiiFCxgp8l93+aSNa7CPoPdonpxbRiR/h+uyvg=;
+	b=2USCrI4kKmJDvu3E/CG+jSNKYAQeHnHO0SiswhIcdO5ldJbWJVR70Cbwm7fhM+U3W702
+	 xqCVe86ZOqRVMn5FZZ3f2JpkvNfC7XMp6H4nV5ZTZSng6YMED1ZgxXT6MqavjNVN8//In
+	 fQ1ycOLNCaiQYtNI1VUMeYgHBdip5DkLXTCb/F8dk/zgDItJ+Iz1dOxRHp7QpHnnzOWh5
+	 XrwoEZ13Oo1cb+QGwA6xczUV0JAhu9z6+cLHxt2Yihq1o7FNb1JRvca5enSte/glwr5CB
+	 PxdVuMjp00ar84ySL9TQc4jVAoPj8wLJLRiJRM2wjiv+HErfMOJ77B+HbuunI4iI0hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=nb0wv5rm;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=EXY7gPyE;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 658C4606A31A;
-	Mon, 21 Dec 2026 02:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7IZxZrd;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEB2606A339
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 03:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEB2606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=nb0wv5rm;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=EXY7gPyE
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BL2uxDc010718;
-	Mon, 21 Dec 2026 03:57:05 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 408921205A1;
-	Mon, 21 Dec 2026 03:56:54 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1797821814; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rhelOcmLxTZ2XoyLFzpySG7+y8hZ6Cct0+w1uatAk/0=;
-	b=nb0wv5rms+VCIyDEGgR0dY3jKazItQMyPlwlfL6btuyIuBIaoZmsSQdalW25c7qHv0O5Bt
-	MY8Lx9Mn9BjYFuCA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1797821814; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rhelOcmLxTZ2XoyLFzpySG7+y8hZ6Cct0+w1uatAk/0=;
-	b=EXY7gPyEYv23vc+p3c1xRxmE3hoUnTRQa28+a9l/RULDGqf0X2CM+ZK+OthCs7hZSbHUn/
-	z2hSHwGyKVm2HpfwRQBiLcspjOXl9y+0mCEY7JURC7ioJAnD21pW5PHWaeI3ZJwVCsZgBJ
-	v9FTCXOUAx9AUMio4/q/wEiz26xwOaxgbp/Buz2kHYRgiZYQkek/DhsnMrjRUV9rsW5sZa
-	7d6KFSmd8SPcCcvYG1zKYhN58tNcw2dL6ZMXYjw8ZMOJJz+beRwEMcc4/mvcmodsH+9l2h
-	y+VVXcTeav/iSwD3IAskvrliQhXOKtcoutTFEcIxXMFPNVwg+lHmQteY7YKzNQ==
-Date: Mon, 21 Dec 2026 03:56:53 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Yunzhi Ke <1578597627@qq.com>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
-        stable@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-        Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo
- Abeni <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Simon
- Horman <horms@kernel.org>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net 2/2] ipv6: sr: check destination address during SRv6
- HMAC verification
-Message-Id: <20261221035653.c1a4f50297b167de355f0de6@uniroma2.it>
-In-Reply-To: <tencent_DADFAA718BBD8FC3999352E0425323411505@qq.com>
-References: <20261214091154.1018-1-1578597627@qq.com>
- <tencent_DADFAA718BBD8FC3999352E0425323411505@qq.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7IZxZrd
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b903d98bf6so3070907b3.0
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:08:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797822517; x=1798427317; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QRe6oHiiFCxgp8l93+aSNa7CPoPdonpxbRiR/h+uyvg=;
+        b=M7IZxZrd7nZ/jAQ5SiZx+gV8XZoc6R3z254zALT/HcN1JCGHXVOG6CQX5HtHzm2gxl
+         8VnFRsc1EdJUPFiDHMf4reK531xlWnKfWV4N/XkMn1naahmH/d3cuZymrR+mO+ul+mBw
+         IQ1teEnvv2G7wTwgnNAVzV/dTei3x5m+afV5HNMQHSagwiDg11/HSt2qUPojh5eB0oxU
+         gT6SL6ZbyVlNNNcNPHYJao/Iq4h1Kq/N4JTzjzNlyxb9uonqytWY28qPs3HND8kibFLP
+         BKCd4F9yG7qx0VHwjFbEM1BlqdTcYybWtZstNpDdbGl47Cv/uDGKmplLW0Q0rt+H5TCc
+         l2Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797822517; x=1798427317;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QRe6oHiiFCxgp8l93+aSNa7CPoPdonpxbRiR/h+uyvg=;
+        b=y4ki/kP+d9DUSpCcUtJa4UDmOZljc1jBFrf1acH44y4QbzU/Bb6kJHpd33xWLxgsV9
+         O76AK97ZAG4vAI7nSXuW6v0ZVlcDvM/7eimgbF4qmEWZFnAbWyy26TkvM0nSgGn8f/Od
+         TW50jdFFzLhVQW7kaPRlL7JqFYq0igvgdXFkrGCl254u2YxrRWstjcDiQhmRrlfmC+r4
+         U3tFw6yiQe/dkwd8iqLjkf38X8HCv6GkaLmOoAMrUzZ9E3PGHztbz3S7iQiSpnuXRIdR
+         BnqawjdJtu5CE0iJQqJBRwfoSjMaIpzO8lBbvBU+QSOcDEMiUHXVJ/Zt+gocide9839g
+         F3Vw==
+X-Forwarded-Encrypted: i=1; AL+hErF3wnSyCGbYi19igrGlmDh/g6yKjd7wggadiSPzYoXUM7VNSVHDbWZttW/T/2pFqXKi5+XqN1A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsB/oYIJS+qam6s7l6U+/YcNf7c1FoN/EFBc+gYabvGMcb/sMY
+	78j+LaBjooisTK5SC9rQB0UxhdZemHPM1OKTmoHU400Hjkq0eLY9aZbETKibqg92
+X-Gm-Gg: AZFdTZeOZs/FAOCD7Q6BbzMRLeNDtWRLEoIcPeG33LoWNGGEht/jGYtJtp6G4S/yJKv
+	xp2gn1IGIAmTQ9N0gvPmhRxamt4ESexP2oadBmQJz+avJTdx4dgdGRtkQhQkeiXbKNLwHZOLyHT
+	QuccHsQRAH0Xupj0J68vHDBjI835uhgKHvO4KVWTdP9LvJsx1OYp7G8INsV7O2MtrOqz9hSsHj5
+	m/pgg4xMUrXdPUjFSmJY4iQXrkMdBHEAgZ4RftuhD+K8uNHGWQ/OGUq1XYxCtUqvEVEDnjXTXOd
+	BZKLsAQd75sSiainpatbvG32cUhdoNDbm87Kz6AiVL7TKcLP5nQ26TW54OpihsKU1tBK3DfRVb8
+	09HTbPRQht7ad7tpR1OUfRSASkUU1+FPTKdNWqky3rWMYdHUgtIA09aMD5w0pzYRBWfgrGMdLb5
+	pfAdUA+8kbkiufA4jTk+qaqD55zwgE0zlBr/C96HQV0aX9x8r6ZrfGTIljzCA/3EQUqI7UxObWp
+	d029JqKxhfpRlbteQc+rEd5uBTtBBggWKkHQUEw8bhFYTrTsTcSY6v1OxYyQkWYLYjBFQ+twV6+
+	Rebp6iRI1oqt4UBtiE189y9323tPN7j3tP8q3KuRhnyWa74KcfXU6zIXZ3Ap0k3rFClwysHCIwo
+	5aUnxBg==
+X-Received: by 2002:a05:690c:800e:10b0:8b4:e17f:f801 with SMTP id 00721157ae682-8b8e327b128mr12018827b3.9.1797822516776;
+        Sun, 20 Dec 2026 19:08:36 -0800 (PST)
+Received: from mm-saas.. ([162.142.111.32])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8f6cbab58sm15724897b3.8.2026.12.20.19.08.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 19:08:36 -0800 (PST)
+From: James Widner <jameswidner2@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Harshitha Ramamurthy <harshitha.ramamurthy@intel.com>,
+	Przemyslaw Patynowski <przemyslawx.patynowski@intel.com>,
+	Avinash Dayanand <avinash.dayanand@intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Mitch Williams <mitch.a.williams@intel.com>
+Subject: [PATCH iwl-net 0/5] i40e: fixes for five failure paths
+Date: Mon, 21 Dec 2026 03:08:30 +0000
+Message-ID: <20261221030835.2626358-1-jameswidner2@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,146 +110,62 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 17:11:54 +0800
-Yunzhi Ke <1578597627@qq.com> wrote:
+Five small, independent fixes for i40e. Each one is in a failure path: a
+firmware command or a setup step fails. In patches 1, 2, 3 and 5 the
+driver is then left with state that does not match what happened. In
+patch 4 the VF is told that the failed delete succeeded.
 
-> RFC 8754, section 2.1.2.1 requires HMAC verification to start by checking
-> that the current segment matches the IPv6 destination address: either the
-> reduced-SRH D bit is set and Segments Left is greater than Last Entry, or
-> Segments Left is at most Last Entry and the destination address equals
-> Segment List[Segments Left].
+ - Patch 1: when Suspend Port Tx fails during a DCB reconfiguration, the
+   port suspended bit stays set, also across the PF reset that the
+   failure requests, and until that reset the DCB flag keeps the value
+   of the rejected configuration.
+ - Patch 2: when macvlan offload setup fails part of the way, the rings
+   keep pointers to the channels that the error path frees.
+ - Patch 3: when a rejected SCTPv6 Flow Director filter is removed, the
+   UDPv6 counter is decremented instead of the SCTPv6 one.
+ - Patch 4: when the delete of a VF cloud filter fails, the VF is told
+   that it succeeded.
+ - Patch 5: when the firmware update for VF spoof checking fails, the
+   cached setting has already been changed.
 
-Hi Yunzhi,
+Testing performed:
 
->
-> seg6_hmac_validate_skb() only recomputes and compares the HMAC value.  The
-> destination address is not part of the HMAC text, so a captured HMAC TLV
-> can be replayed with a modified destination address, or at a different
-> segment, and is accepted by both ipv6_srh_rcv() and the seg6local
-> decapsulation paths.  This defeats the current-segment authorization
-> provided by the HMAC TLV.
+  - KUnit run of the driver's own functions in an x86_64 QEMU guest with
+    KASAN on net 3a45af2378af, the firmware replaced by a stub (patch 3:
+    a table-full status given to the Rx handler): each case fails
+    without the series and passes with it, a control per patch on both;
+  - W=1 build of the i40e directory at every commit;
+  - whole-kernel W=1 allmodconfig and allyesconfig builds at the base
+    and the tip, no new warnings;
+  - checkpatch --strict.
 
-I could reproduce the replay with a modified destination address,
-through ipv6_srh_rcv() and through End.DT6. With this patch, it is
-dropped. With an SRH of three segments and an HMAC TLV, a captured
-packet for the first segment can be sent to the second one, with
-Segments Left set to its index. The first segment is skipped, and the
-packet is still accepted with this patch, because Segments Left is not
-in the HMAC text. Does "at a different segment" include this case?
+Nothing was run on hardware or with real firmware.
 
->
-> Linux also does not include the HMAC TLV D/RESERVED 16 bits in its HMAC
-> text (seg6_hmac_compute() uses a legacy layout), unlike RFC 8754 2.1.2.1.
-> The D bit is therefore not authenticated and must not be used to skip the
-> destination address check.  For now, reject reduced-SRH HMAC packets
-> (Segments Left greater than Last Entry) instead of trusting the D bit.
-> This is a deliberate conservative behavior change for that deployment;
-> non-reduced SRH HMAC traffic is unchanged.  A separate RFC-compliance patch
-> can add the D/RESERVED bytes to the HMAC text and re-enable the D-bit path
-> later.
+The patches do not depend on each other. They are based on net
+(base-commit below) and also apply, with line offsets only, to dev-queue
+of tnguy/net-queue.git at 38c446a95ced.
 
-You are right that the D bit is not authenticated. The HMAC text of
-seg6_hmac_compute() follows draft-ietf-6man-segment-routing-header-05,
-since 013e8167899d ("ipv6: sr: remove cleanup flag and fix HMAC
-computation"). In that draft, the 16 bits after Length in the HMAC TLV
-are RESERVED and are not in the HMAC text. The D bit came later, and is
-in RFC 8754.
+These findings were researched and validated with substantial assistance
+from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
+Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the series and
+take responsibility for it.
 
-As you wrote, this is a behavior change. In encap.red mode, the kernel
-builds reduced SRHs with an HMAC TLV. With iproute2, the D bit is 0.
-Today these packets are accepted. With this patch they are dropped. I
-measured this through ipv6_srh_rcv() and at End, End.X, End.T, End.B6,
-End.B6.Encaps, End.BPF and End with PSP, and also with l2encap.red. The
-D bit does not change this, because the new checks do not read it.
-Through ipv6_srh_rcv() and at End, as with a wrong HMAC, these drops
-send no ICMP, and Ip6InHdrErrors and Ip6InDiscards do not change.
+James Widner (5):
+  i40e: restore DCB state when port Tx suspend fails
+  i40e: clear ring channel pointers when macvlan setup fails
+  i40e: fix SCTPv6 counter when a rejected FDIR filter is removed
+  i40e: report VF cloud filter delete failure to the VF
+  i40e: update the cached VF spoofchk setting only on success
 
-With the NEXT-C-SID flavor (RFC 9800, section 4.1.1), when the argument
-in the destination address is not zero, End shifts the argument into the
-destination address and does not change Segments Left. The destination
-address is then not Segment List[Segments Left]. This means that some
-non-reduced SRH HMAC traffic is affected too. SRHs with an HMAC TLV
-built in encap mode that go through such a shift are accepted today and
-dropped with this patch. The same happens with a NEXT-C-SID container
-that ends with End.DT4, End.DT6, End.DT46, End.DX4, End.DX6 or a local
-address.
+ drivers/net/ethernet/intel/i40e/i40e_main.c   | 19 ++++++++++++-------
+ .../ethernet/intel/i40e/i40e_virtchnl_pf.c    | 13 +++++++------
+ 2 files changed, 19 insertions(+), 13 deletions(-)
 
->
-> Add the destination address check before the HMAC computation.
->
-> Fixes: 9baee83406d6 ("ipv6: sr: add calls to verify and insert HMAC signatures")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Yunzhi Ke <1578597627@qq.com>
 
-Same comments as for patch 1/2 on the Assisted-by line and on the commit
-message.
+base-commit: 9287b6bb221d039c444faf4176187fcbf09e8bf8
+-- 
+2.43.0
 
-> ---
->  net/ipv6/seg6_hmac.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
->
-> diff --git a/net/ipv6/seg6_hmac.c b/net/ipv6/seg6_hmac.c
-> index bd2704d4c..7d393ceb2 100644
-> --- a/net/ipv6/seg6_hmac.c
-> +++ b/net/ipv6/seg6_hmac.c
-> @@ -207,6 +207,20 @@ bool seg6_hmac_validate_skb(struct sk_buff *skb, struct ipv6_sr_hdr *srh)
->  	if (!hinfo)
->  		return false;
->  
-> +	/* RFC 8754, section 2.1.2.1: verify the current segment.
-> +	 *
-> +	 * The HMAC TLV D/RESERVED 16 bits are not part of the HMAC text in
-> +	 * this implementation, so the D bit is not authenticated and cannot
-> +	 * be used to skip this check.  Reject reduced-SRH packets until the
-> +	 * HMAC text is fixed; a separate RFC-compliance patch adds the
-> +	 * D/RESERVED bytes to seg6_hmac_compute().
-> +	 */
-
-seg6_hmac_compute() has left these 16 bits out of the HMAC text since it
-was added in bf355b8d2c30 ("ipv6: sr: add core files for SR HMAC
-support"). How would the separate patch planned here keep working with
-the kernels that compute it that way?
-
-> +	if (srh->segments_left > srh->first_segment)
-> +		return false;
-
-This is the check that drops the reduced SRHs described above. It also
-runs before the checks of patch 1/2 in ipv6_srh_rcv(). An SRH with a
-valid HMAC and Segments Left greater than Last Entry + 1 gets an ICMPv6
-Parameter Problem with patch 1/2 alone, and no ICMP with both patches.
-
-> +	if (!ipv6_addr_equal(&ipv6_hdr(skb)->daddr,
-> +			     &srh->segments[srh->segments_left]))
-> +		return false;
-
-This is the check that drops the NEXT-C-SID cases described above.
-
-> +
->  	if (seg6_hmac_compute(hinfo, srh, &ipv6_hdr(skb)->saddr, hmac_output))
->  		return false;
->  
-
-With encap.red or NEXT-C-SID and HMAC, Linux nodes can exchange traffic
-with an HMAC TLV today. With this patch, the traffic described above is
-dropped. The patch changes only the receiving side, so upgrading the
-sending nodes does not help. I tested this with the patch on all nodes,
-and the traffic is still dropped.
-
-I agree that the replay with a modified destination address is something
-that needs to be addressed. But with this patch, some configurations
-that work today stop working.
-IMO, this patch needs more work before it is ready. We should look for a
-way to address the replay while keeping as many of these configurations
-working as possible, including between nodes with and without this
-change. In any case, the effects on these configurations need to be well
-understood, tested and documented, also in the commit message.
-
-Thanks,
-Andrea
