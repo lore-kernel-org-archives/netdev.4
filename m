@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874938;
-	b=GIIPjEdFf1Io9rtLTbWj45hZPcpWGNDehQ72axaF+yhHt5AMPuMqot/x+qxpiwMYg4Td
-	 FpAEpzXEQWFMM5yImJLxDr/4Bu6JrePBiEZ6rSLWAg4TFNyxGd9DeuG8Jl8g7GhoeVajq
-	 0OoLn85n7CE+kxU38Tjmp4Av18rGCLVaxFmgg2ceQ3UZtKCDKhuLwMT74DWTsnc6XNhW+
-	 IGVSPB9iU15K39bkuvFSM0VLsMi6ie7yiErTA8/s4zkKGIriWp7fVfQ00xKBjlfY8M7Q/
-	 Yy5V69xVd2Nhbi/l7Rau2r09jZLaz3xMxZV/GInPyak8PvADDBn/SR/btOm7jlpsMjQ==
+	t=1797874953;
+	b=ZwrazlgznZxc1v+Z9i3D4rYwniNXsdMRFcTuIBiolRMVqTTwcSPBYvMj7TxDThn0IAdU
+	 Tj24cX920ne2WA9PPYvq++68nuc2CVZgiksMjOoK8FNSpq3DoA7Lbh9svgtApXkoqC4xK
+	 orUeJovcu+kEryW/+7IeREaiuUs1a22QoJ6RJASOwri0v+MPhiP+qJlIrVOGaUJ7gVUUp
+	 ab5ZMms8wpSLxo9frRKL5Q26YxFf7stgKtyHAqU5XjOpdsVK9Cj0lRDqTsr3eJOcGc5hR
+	 tFafjB01/scu2KtiJBDTJ6NCtMs4FoD4xcARweXwWshT+gkJSoOLXYJsFkKZ5sJwcYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
-	b=1cr+R1uVAzDhz/m8iXlM7bXj/20s7YZdavz5AQxF3X1+xCoR2kxo+PKqLBOVkk4w5+qM
-	 XCbQT1GvQxQlFollY8PnKRjf4kH2bHNHZ/gktMYS9ygRJk9g5RO4YKu205rdCvLAzDkJj
-	 zaDsASW74kMcfEJ772+n7UIebZ/0nnSctGcTT8OLMRzPpOy13to4of+yaWs5UpWHY/E5J
-	 YYJP85NRuhDfLmDGRHzs+oBhBmfbg0A54/R5l5RDXexIzCoWDpB/11XL2VwQaY4UD6O+U
-	 mAKHoll9h4niulqDaGr40jmbA+6UIiHHCxGZGMRFn+64m/am6MEltOGngLSVOKiOU1w==
+	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
+	b=rijmFgb9dlZCY66lZ1iGcXdmVhLyLwLdo4OS9SsPuhU21nzeaw4ISdEhuOnhh3sA8e4D
+	 yXCHzJDR9zWk0GsgWfG3sSNPYEJD/FahfJedRjhFh1IdTPoFGgTxq2slKTwHppfqaMrJR
+	 GtR+NP6DOy5eIcT+l/8DTphopnuGVhst2cURVNFeJQaY5SIwNSeCY4z1aZVMQ/uGr/EB+
+	 vbCYEtM84T6/IbYnVWri0cBBBNwUZanpyNp92xw+U0e9fv7W99H4OvwDMk9ZmgoKqMeWW
+	 WiqoleO1dx1SxI/mod7ECAB4VV3njPePimqKIdEiMovLzh9SsHjVUENwC0iXYQ5N2Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47E6085E0E;
-	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0134261664AD;
+	Mon, 21 Dec 2026 17:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337081F000DE;
-	Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68D371F000DA;
+	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874938;
-	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
+	s=k20260515; t=1797874952;
+	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ol5lJDdE5dSySVUijBcG6PqNNNURSNte87k43l2/eERoX66uLsX/NPXWklRmnTshj
-	 eY38fmZO4CO3iuyudN1OFiUFG70o30ufnhAzp506qS/8sRC8LYsck3vhKcsqysqkgA
-	 8pUM0epNMU4MVGJbS+Hbl4E2WQGaKFJ2n1KNs4OmxDz08MOIXvUlAa6z1rD/40FAzU
-	 H6cY6hzv7+aGjILvWk85Vsk/IrR6XYBJEnYQpbf+TNrWGAzGqooUZVDZveEVXS0MR1
-	 PVU2/AsUjlmQTcSLCvECC2nVb1XszNhT68u8uphX16f0AaKbe/Hqg5eIN/e99MQlnC
-	 Qcfr62jYrlciA==
+	b=TsHT2p5fzgupJG9VkcYAxuXuvlRXl4OgrRxdux+cQInPV9KdnKVqbzuLyaNyr7qhj
+	 OSWhmn8Z54D6ViEkAWBkVgPZd5nh7wHBa1x15eCrId1nQLI9FqOqpIOstCapfLFvmc
+	 Bi0XJC8LuZZB78BUzdS/hGxM5hjpfw3UPioRCTzPtXcl/du7Z+V3JsSuL3NtjakwcJ
+	 Kf7qJCu74tmeruGY3HyZCpD7/R7DpCxjTUsUFFqIyb2iI2GMSDFSjbpzd3gvXl8oV2
+	 tWYzd2ysa5iTbz4TxmW7AHLG6JqWpqGkKzsKZObQ251RzDuTxhjfUACAgf6or6qmpL
+	 z1E+tEFcCWAdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rouven Czerwinski <rouven.czerwinski@linaro.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lxu@maxlinear.com,
-	hkallweit1@gmail.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: mxl-gpy: add 2.5G for MXL86211C
-Date: Mon, 21 Dec 2026 12:04:23 -0500
-Message-ID: <20261221171316.1184659-948-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: wow: check AOAC report C2H event length
+Date: Mon, 21 Dec 2026 12:04:32 -0500
+Message-ID: <20261221171316.1184659-957-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,318 +75,218 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rouven Czerwinski <rouven.czerwinski@linaro.org>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit 83cfac9d70cbc502c763f6ef259fb18f9d27081f ]
+[ Upstream commit 39884f761fe68b58f1f2b35d2abef855f006a986 ]
 
-The MXL86211C also supports 2.5G via 2500BASEX, switch the config init
-to indicate support for that mode. Datasheet checks indicate that the
-2.5G speed indication is the same between GPY211 & MXL86211C.
+The AOAC report C2H event contains fixed-size fields including GTK
+and IGTK. The received C2H skb may contain less data than the expected
+AOAC report size.
 
-The same should be true for MXL86252 & MXL86282, those are not modified
-for a lack of testing hardware.
+Check the skb length before processing the AOAC report to ensure the
+complete report is available.
 
-With this change 2.5G negotiates correctly with a Mikrotik
-CRS310-8G+2S+IN.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Rouven Czerwinski <rouven.czerwinski@linaro.org>
-Link: https://patch.msgid.link/20260924-mainline-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `83cfac9d70cb` to the checked-out **v7.3.6** tree. Its
-MxL86211C driver already recognizes a negotiated 2.5 Gb/s link, but its
-initializer omits the MAC-facing interface mode needed for phylink to
-validate that speed. The one-line fix applies cleanly, and the author
-verified 2.5 Gb/s negotiation with a MikroTik CRS310-8G+2S+IN. [Local
-driver entry](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1405) ·
-[Hardware test report](https://lore.kernel.org/netdev/20260924-mainline-
-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+# wifi: rtw89: wow: check AOAC report C2H event length (upstream
+39884f761fe68) for v7.3.6
 
-### Phase 1 — Commit message
+**Verdict: YES.** It is a small, standalone bounds check for code that
+has been in this tree since v6.10, it applies cleanly, and it closes an
+out-of-bounds read.
 
-- **1.1 Record:** Subsystem `net: phy: mxl-gpy`, verb `add`. The stated
-  intent is to enable 2.5 Gb/s negotiation on an MxL86211C through
-  2500BASE-X.
-- **1.2 Record:** The committed trailers are `Reviewed-by: Andrew Lunn
-  <andrew@lunn.ch>`, `Signed-off-by: Rouven Czerwinski
-  <rouven.czerwinski@linaro.org>`, `Link:
-  https://patch.msgid.link/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org`, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. The original v2 email additionally
-  carries a `Fixes:` trailer. There is no independent `Tested-by` or
-  `Reported-by` in the commit.
-  [Commit](https://git.kernel.org/netdev/net-next/c/83cfac9d70cb) ·
-  [Posted v2](https://lore.kernel.org/netdev/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
-- **1.3 Record:** The author reports successful 2.5 Gb/s negotiation
-  after correcting the initializer. The message identifies the switch
-  and explains the compatible speed encoding. It gives neither an
-  affected kernel version nor the exact pre-fix link speed.
-- **1.4 Record:** Despite the verb `add`, this corrects incomplete
-  support for a PHY already bound to the driver. Both the silicon and
-  the existing driver status path support 2.5 Gb/s. [MaxLinear product s
-  pecification](https://www.maxlinear.com/product/interface/ethernet/eth
-  ernet-transceivers-phy/mxl86211c) · [Driver status
-  path](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:652)
+## Phase 1: Commit message
+- **1.1 Subject:** `wifi: rtw89: wow:`, verb "check". It adds a missing
+  length check before parsing the AOAC report the firmware sends back.
+- **1.2 Tags:** author Chih-Kang Chang (Realtek). Signed-off-by Ping-Ke
+  Shih, the rtw89 maintainer. Link is
+  `20260923072741.54118-3-pkshih@realtek.com`. There is no Reported-by,
+  Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** the report struct has fixed-size fields (GTK, IGTK and
+  others), but the received skb may be shorter. The cover letter says
+  this is "out-of-bound checking reported by LLM tool". No crash or user
+  report is cited.
+- **1.4 Hidden fix?** It is an explicit out-of-bounds read fix (category
+  6).
 
-### Phase 2 — Diff
+## Phase 2: Diff
+- **2.1 Scope:** one file (`mac.c`), +8 lines, one function,
+  `rtw89_mac_c2h_wow_aoac_rpt()`. Surgical.
+- **2.2 Before:** the handler casts `skb->data` to `struct
+  rtw89_c2h_wow_aoac_report` and copies every field without checking the
+  length.
+  - **After:** if `skb->len < sizeof(*c2h)`, it warns, sets `data.err =
+    true`, and jumps straight to `rtw89_complete_cond()`.
+- **2.3 Mechanism:** the struct is 156 bytes (8-byte `c2h_hdr` + 148
+  bytes of payload). Both the PCI path (`pci.c:369`) and the USB path
+  (`usb.c:474`) allocate the C2H skb with exactly `desc_info->pkt_size`.
+  A short report therefore makes the memcpy/le64 reads run past the skb
+  data. The garbage lands in `rtw_wow->aoac_rpt`, which on WoWLAN resume
+  is pushed to mac80211 as PTK/GTK/IGTK sequence counters and GTK/IGTK
+  key material (`wow.c:395-441`).
+  - The dispatcher (`rtw89_mac_c2h_handle`, `mac.c:6235`) calls this
+    handler for any WOW/AOAC C2H, not only when the driver asked for
+    one.
+- **2.4 Quality and risk:** obviously correct. On failure, `data.err`
+  turns into `-EFAULT` in `rtw89_wait_for_cond_eval()` (`core.c:6583`).
+  `rtw89_wow_get_aoac_rpt()` then logs an error and skips the key
+  update, and resume continues. The success path is unchanged. The
+  struct layout has not changed since it was created (`git log -L` on
+  the struct shows only ff53fce5c78ba), so a correct full-length report
+  always passes the check.
 
-- **2.1 Record:** One file, `drivers/net/phy/mxl-gpy.c`, with one
-  insertion and one deletion. The sole hunk changes `.config_init` in
-  the MxL86211C entry of `gpy_drivers[]`. No function body changes.
-- **2.2 Record:** Before the patch, `gpy_config_init()` programs the
-  receive-error counter. Afterward, `gpy21x_config_init()` sets the
-  `2500BASEX` and `SGMII` bits in `phydev->possible_interfaces`, then
-  calls `gpy_config_init()` and returns its result. This is the normal
-  PHY initialization path. [Both callbacks](/home/sasha/linux-
-  cve/drivers/net/phy/mxl-gpy.c:338)
-- **2.3 Record:** The bug is an incomplete declaration of MAC-facing
-  interfaces. The driver already decodes 2.5 Gb/s and selects 2500BASE-X
-  for that speed. The patch makes that information available earlier,
-  when phylink validates supported and advertised link modes. [Speed
-  handling](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:585) ·
-  [phylink validation](/home/sasha/linux-
-  cve/drivers/net/phy/phylink.c:2015)
-- **2.4 Record:** Regression risk is low. The wrapper preserves the
-  original register write and error return. The material behavior change
-  is that phylink now validates the intersection of the declared PHY
-  interfaces and the host interfaces. A host declaring neither mode
-  would fail that validation. [Interface check](/home/sasha/linux-
-  cve/drivers/net/phy/phylink.c:2025)
+## Phase 3: History
+- **3.1 Blame:** the handler comes from ff53fce5c78ba (22 lines),
+  940cd99625de8 (IGTK) and d9dd3ac77cf7c (wait condition). All three are
+  v6.10 / v6.12 era and all are in this tree.
+- **3.2 Fixes:** no Fixes: tag. The effective origin is ff53fce5c78ba,
+  which is present here.
+- **3.3 Series:** this is patch 2/3 of "add out-of-bound checking and
+  reset map for hw_reconfig flow".
+  - 1/3 (533c404af22c5, SER link map) is unrelated.
+  - 3/3 (cab0aec92072f, key-index check in `wow.c`) is a separate,
+    independent sibling.
+  - This patch is standalone.
+- **3.4 Author:** a regular Realtek rtw89 contributor, mostly WoW work;
+  it was applied by the maintainer.
+- **3.5 Dependencies:** none. `rtw89_warn` and
+  `rtw89_completion_data.err` already exist here (`mac.c` mlo handler).
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** `b4 dig` matches `[PATCH rtw-next 2/3]` at
+  https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com.
+  There was a single revision (v1). The only reply is the maintainer's
+  "3 patch(es) applied to rtw-next" (2026-09-30). There were no
+  objections and no stable nomination.
+- **4.2** Sent to linux-wireless by the maintainer.
+- **4.3** There is no bug report; per the cover letter it was found by
+  an LLM tool.
+- **4.4** The siblings are covered in 3.3.
+- **4.5** A lei search on lore for the subject found no stable
+  discussion.
 
-- **3.1 Record:** `git blame` traces the callback assignment to
-  `9d844da693d6`, which introduced the MxL86211C driver entry. Ancestry
-  checks place it after v6.18 and in v6.19-rc1, v6.19, and local `HEAD`.
-  Its first mainline release was v6.19.
-- **3.2 Record:** Although the committed message has no `Fixes:`
-  trailer, posted v2 names `9d844da693d6` explicitly. Its diff confirms
-  that the model was registered with `gpy_config_init` from the start.
-  Subsequent local file history includes SGMII in-band configuration and
-  PHY statistics. The original assignment persists. [Introducing commit]
-  (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co
-  mmit/?id=9d844da693d6d0813714d9b5b7a58ac05c4cf7f0)
-- **3.3 Record:** The relevant earlier change is `59f95f5da813`, which
-  introduced `gpy21x_config_init()` to populate the GPY21x interface
-  bitmap. The two posted revisions each contain one patch.
-- **3.4 Record:** Rouven Czerwinski authored the change and reported the
-  hardware result. A path-limited author search through the candidate
-  found only this commit under `drivers/net/phy/`. `MAINTAINERS` lists
-  Xu Liang for the MaxLinear driver and reviewer Andrew Lunn as an
-  Ethernet PHY Library maintainer. [Driver
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:16238) · [PHY
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:9760)
-- **3.5 Record:** Both the model entry and the helper are ancestors of
-  local `HEAD`. The candidate introduces no new symbol and requires no
-  companion patch.
+## Phase 5: Semantics
+- **Call chain:** RX (PCI NAPI or USB) → `rtw89_core_rx_process_report`
+  → `rtw89_fw_c2h_irqsafe` → `c2h_work` → `rtw89_fw_c2h_cmd_handle` →
+  `rtw89_mac_c2h_handle` → this handler.
+- **Who controls the input:** the firmware or device does; userspace
+  does not, directly. On USB, a malicious or broken device could send a
+  short report.
+- **Similar patterns:** upstream fixed several sibling rtw89 out-of-
+  bounds reads in the same cycle (0a53612e780cd, 4b639de3bd853,
+  cfa33d16a4187). A similar rtw89 PHY-status length check was assigned
+  CVE-2026-97500.
 
-### Phase 4 — Mailing-list and hardware evidence
+## Phase 6: This tree
+- `git describe` gives v7.3.6. The buggy code is present
+  (`mac.c:5890-5916`).
+- `git apply --check` applies cleanly, with hunks at offset -1.
+- No equivalent fix is present. 7.3.y already carries comparable rtw89
+  hardening: 05900047061ff ("cap firmware section_num before parsing")
+  and 1d8cd3c8de8ca (the WoW AKM IE length fix).
 
-- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its `-a` output
-  listed only v1, but retrieving the threads by message ID recovered
-  both v1 and v2. They have identical patch IDs. V2 corrected the part
-  and switch names and added the `Fixes:` trailer after automated
-  review. Andrew Lunn reviewed v1. The retrieved threads contain no code
-  objection or NAK. V2 was the latest revision found. [V1
-  discussion](https://lore.kernel.org/netdev/20260922-mainline-rouven-
-  mxl2g5-v1-1-a0ed53631a5f@linaro.org/) · [V2
-  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that Xu Liang, Andrew Lunn,
-  Heiner Kallweit, Russell King, networking maintainers, `netdev`, and
-  `linux-kernel` were included. Andrew supplied the recorded review.
-  [Review reply](https://lore.kernel.org/netdev/b281721e-fcb3-4302-9bb8-
-  589333d9cda8@lunn.ch/)
-- **4.3 Record:** The author’s MikroTik test is the firsthand hardware
-  result I found. The MaxLinear datasheets independently confirm that
-  both chips encode 2.5 Gb/s as `0b100` in `PHY_MIISTAT.SPEED[2:0]`,
-  matching the local driver. The number of affected installations is
-  unknown. [MxL86211C datasheet](https://mm.digikey.com/Volume0/opasdata
-  /d220001/medias/docus/8880/MXL86211C-AQB-T.pdf) · [GPY211 datasheet](h
-  ttps://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8893/61781
-  0.pdf)
-- **4.4 Record:** This is a standalone change. The author explicitly
-  excluded MxL86252 and MxL86282 because testing hardware was
-  unavailable. [V2
-  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
-  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
-- **4.5 Record:** The automated netdev reviewer suggested identifying
-  the introducing commit so stable users could receive the fix. No human
-  reviewer explicitly nominated it in the retrieved discussion. A
-  broader archive search returned the submission and netdev replies.
-  Direct stable-list queries failed, so separate stable-list discussion
-  remains unverified. [Review discussion](https://lore.kernel.org/netdev
-  /179021686449.2160803.8908232708246171616@kernel.org/)
+## Phase 7: Subsystem
+This is a Wi-Fi driver for common Realtek 802.11ax/be laptop chips and
+USB dongles: important but peripheral. The driver is under active
+development.
 
-### Phase 5 — Code semantics and reachability
+## Phase 8: Impact and risk
+- **Who is affected:** rtw89 users, through the WoWLAN resume path (the
+  handler itself runs on any AOAC C2H).
+- **Trigger:** truncated or malformed firmware output, or a malicious
+  USB device. Not common.
+- **Severity:** MEDIUM. It is an out-of-bounds read past the skb that
+  feeds garbage key counters and key material into mac80211 after
+  resume.
+- **Benefit vs risk:** moderate benefit, very low risk. Eight lines, the
+  error path is already handled, and there have been no upstream follow-
+  ups or Fixes: since v7.4-rc1.
 
-- **5.1 Record:** The changed object is `gpy_drivers[]`. The two
-  relevant existing functions are `gpy_config_init()` and
-  `gpy21x_config_init()`.
-- **5.2 Record:** `phy_init_hw()` clears `possible_interfaces`
-  immediately before invoking `phydev->drv->config_init()`.
-  Consequently, the old callback leaves the bitmap empty.
-  `phy_attach_direct()` calls `phy_init_hw()` during attachment.
-  [Callback dispatch](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:1364) ·
-  [Attachment](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1875)
-- **5.3 Record:** With the two bits set, `phylink_validate_phy()`
-  validates the modes common to the MAC and PHY. With an empty bitmap it
-  uses a fallback whose behavior depends on the starting interface,
-  Clause 45 status, and rate matching. The old code therefore does not
-  establish a universal 1 Gb/s ceiling on every board. [Validation and
-  fallback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2025)
-- **5.4 Record:** One verified administrative bring-up path is
-  `stmmac_open()` → `stmmac_init_phy()` → `phylink_fwnode_phy_connect()`
-  → `phy_attach_direct()` → `phy_init_hw()`. After attachment, phylink
-  calls `phylink_bringup_phy()` and validates the bitmap. This
-  establishes ordinary interface-open reachability. The author did not
-  identify the test system’s MAC driver. [MAC open](/home/sasha/linux-
-  cve/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:4225) · [Attach
-  and validate](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2337)
-- **5.5 Record:** The GPY211B/C, GPY212B/C, and GPY215B/C entries
-  already use the same wrapper. The candidate changes only the tested
-  MxL86211C entry. [Sibling entries](/home/sasha/linux-
-  cve/drivers/net/phy/mxl-gpy.c:1185)
+## Phase 9: Synthesis
+**For:**
+- A real memory-safety gap (out-of-bounds read) in code that has shipped
+  since v6.10.
+- Tiny, obviously correct, written by the vendor and applied by the
+  maintainer.
+- Applies cleanly and has no dependencies.
+- Matches sibling hardening already accepted in this tree.
 
-### Phase 6 — Local applicability
+**Against:**
+- No observed crash; the issue was found by a tool.
+- Needs misbehaving firmware or a malicious device to trigger.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The Makefile agrees. The checked-out MxL86211C entry
-  still selects the generic initializer. [Local
-  assignment](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1408)
-- **6.2 Record:** The entire local driver file has the same Git blob ID,
-  `0da2d4e9d8548…`, as the candidate’s parent. `git apply --check
-  --verbose` succeeded on the upstream diff. No backport adjustment is
-  needed.
-- **6.3 Record:** The path-limited history search found the earlier
-  GPY21x helper change. Inspection of the MxL86211C entry and the
-  bitmap-clearing call confirms the omission is still present in this
-  checkout.
+**Stable rules:**
+1. Obviously correct: PASS
+2. Fixes a real bug: PASS (out-of-bounds read on short input)
+3. Important issue: PASS, borderline (memory safety, medium severity)
+4. Small and contained: PASS (+8 lines)
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS
 
-### Phase 7 — Subsystem context
+**Exception category:** none applies.
 
-- **7.1 Record:** **PERIPHERAL** for this decision. The changed line
-  selects a callback for one hardware model within the Ethernet PHY
-  subsystem.
-- **7.2 Record:** The local PHY subsystem is active. Its latest 20
-  commits include November fixes for Marvell, Realtek, and Qualcomm
-  PHYs. The latest local change to `mxl-gpy.c` was the March statistics
-  commit `05c1fc56d37b`.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected users have an MxL86211C bound to
-  `CONFIG_MAXLINEAR_GPHY` and a host and link partner capable of using
-  the 2.5 Gb/s path. [Driver build selection](/home/sasha/linux-
-  cve/drivers/net/phy/Makefile:75)
-- **8.2 Record:** The omission occurs during normal initialization of
-  this model. Its visible effect depends on the MAC interface
-  configuration and link partner. The traced userspace interface-up path
-  requires `CAP_NET_ADMIN` in the relevant network namespace. The
-  evidence establishes a hardware functionality issue. [Rtnetlink
-  capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
-- **8.3 Record:** **MEDIUM severity.** The user-visible failure is loss
-  of the PHY’s rated 2.5 Gb/s operation on the reported setup. The exact
-  fallback speed was not measured in the published report.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The patch restores a documented operating speed by reusing a
-  tested callback. The main verification limit is coverage of other MAC
-  and board configurations.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the original faulty
-  assignment in `HEAD`, matching register documentation, a successful
-  hardware test, PHY maintainer review, existing use of the helper, and
-  a clean apply. The principal counterweight is that explicit interface
-  validation can reject a host with no common mode. No such regression
-  was reported in the retrieved threads. Wider hardware coverage and
-  separate stable-list discussion remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Callback semantics and both
-  datasheets agree. The author tested negotiation on hardware. |
-  | Fixes a real user-visible bug | PASS | The existing driver omitted a
-  mode needed for 2.5 Gb/s operation on the reported setup. |
-  | Important issue | PASS | Loss of the device’s rated link speed is a
-  material hardware functionality failure. |
-  | Small and contained | PASS | One callback assignment in one model
-  entry, +1/−1. |
-  | No new feature or API | PASS | Reuses an existing driver path for a
-  documented capability of an already-supported PHY. |
-  | Applies to the local tree | PASS | Identical preimage and successful
-  `git apply --check`. |
-
-- **9.3 Record:** No exception is needed. This qualifies under the
-  ordinary rule for a real hardware bug affecting users.
-- **9.4 Record:** Recommend backporting the upstream change unchanged to
-  the checked-out v7.3.6 tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version. Located the candidate with a range- and path-limited subject
-search. Read its full message and trailers. |
-| 2 | Inspected `git show --numstat --patch`, the driver table, and both
-initializer bodies. Confirmed one changed assignment and preservation of
-the original register write and return value. |
-| 3 | Blamed the entry and wrapper, inspected both introducing commits,
-checked release and `HEAD` ancestry, and searched file history, callback
-history, author history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`, retrieved both threads with `b4 mbox
--c`, read the replies, and compared patch IDs. Searched by part number,
-switch, author, and stable list. Direct web archive reads failed,
-including HTTP 403 on retry. An initial uninitialized b4 library query
-was corrected. The broader search succeeded, while stable-only queries
-remained unavailable. Compared both vendor register tables with the
-driver constants. |
-| 5 | Semcode was unavailable. Used scoped source searches and function
-reads to trace callback dispatch, attachment, MAC open, phylink
-validation, speed handling, and the six sibling entries. |
-| 6 | Compared driver blob IDs, checked for local file changes,
-inspected targeted history, checked candidate ancestry, and dry-ran the
-upstream patch. The file matched the upstream preimage and the dry run
-passed. |
-| 7 | Read driver and PHY library maintainer entries and the latest 20
-path-limited subsystem commits. |
-| 8 | Checked Kconfig, Makefile selection, the rtnetlink privilege
-check, and the reported hardware result. I did not independently build
-the kernel or repeat the physical link test. |
-| 9 | Read the local stable rules and ran `checkpatch.pl` on the commit.
-It reported zero errors and zero warnings. The verdict relies on the
-verified code, hardware documentation, and reported test. |
+## Verification
+- [Phase 1] Read the upstream commit 39884f761fe68 on origin/master.
+  Tags as listed above; no Fixes:, Reported-by or Cc: stable.
+- [Phase 2] Read `mac.c:5890-5916`, the struct at `fw.h:4276` (156
+  bytes), the dispatcher at `mac.c:6204-6254`, and the error propagation
+  at `core.c:6545-6586` (`data.err` → `-EFAULT`). Checked the consumers
+  in `wow.c` (622-647, 1435-1442, 395-441).
+- [Phase 2] Confirmed RX skbs are sized to `pkt_size` (`pci.c:369`,
+  `usb.c:474`, `rtw89_alloc_skb_for_rx` in `core.h`).
+- [Phase 3] Ran `git blame` and `git describe --contains`: the origin
+  commits are from the v6.10 / v6.12 cycles and are in HEAD. The struct
+  has not changed since ff53fce5c78ba. Found no follow-up commits
+  referencing 39884f761fe6.
+- [Phase 3] Identified the series siblings 533c404af22c5 and
+  cab0aec92072f and confirmed this patch does not depend on them.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: single v1 submission; the cover
+  letter says "reported by LLM tool"; only reply is the maintainer
+  applying it. lei search found no stable thread.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check -v`
+  succeeded with offset -1. The sibling hardening commits 05900047061ff
+  and 1d8cd3c8de8ca are present in v7.3..HEAD.
+- UNVERIFIED: whether any shipped Realtek firmware actually emits a
+  short AOAC report. I am relying on the vendor's authorship and the
+  unchanged struct for the claim that valid reports are never rejected.
 
 **YES**
 
- drivers/net/phy/mxl-gpy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/mac.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/phy/mxl-gpy.c b/drivers/net/phy/mxl-gpy.c
-index 0da2d4e9d8548..089a1a9e5bc61 100644
---- a/drivers/net/phy/mxl-gpy.c
-+++ b/drivers/net/phy/mxl-gpy.c
-@@ -1405,7 +1405,7 @@ static struct phy_driver gpy_drivers[] = {
- 		PHY_ID_MATCH_MODEL(PHY_ID_MXL86211C),
- 		.name		= "Maxlinear Ethernet MxL86211C",
- 		.get_features	= genphy_c45_pma_read_abilities,
--		.config_init	= gpy_config_init,
-+		.config_init	= gpy21x_config_init,
- 		.probe		= gpy_probe,
- 		.inband_caps	= gpy_inband_caps,
- 		.config_inband	= gpy_config_inband,
+diff --git a/drivers/net/wireless/realtek/rtw89/mac.c b/drivers/net/wireless/realtek/rtw89/mac.c
+index 093291e8854dd..ad849e4b4a50f 100644
+--- a/drivers/net/wireless/realtek/rtw89/mac.c
++++ b/drivers/net/wireless/realtek/rtw89/mac.c
+@@ -5897,6 +5897,13 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
+ 		(const struct rtw89_c2h_wow_aoac_report *)skb->data;
+ 	struct rtw89_completion_data data = {};
+ 
++	if (skb->len < sizeof(*c2h)) {
++		rtw89_warn(rtwdev, "wow: aoac rpt skb len %u is too short\n",
++			   skb->len);
++		data.err = true;
++		goto out;
++	}
++
+ 	aoac_rpt->rpt_ver = c2h->rpt_ver;
+ 	aoac_rpt->sec_type = c2h->sec_type;
+ 	aoac_rpt->key_idx = c2h->key_idx;
+@@ -5913,6 +5920,7 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
+ 	aoac_rpt->igtk_ipn = le64_to_cpu(c2h->igtk_ipn);
+ 	memcpy(aoac_rpt->igtk, c2h->igtk, sizeof(aoac_rpt->igtk));
+ 
++out:
+ 	rtw89_complete_cond(wait, RTW89_WOW_WAIT_COND_AOAC, &data);
+ }
+ 
 -- 
 2.53.0
 
