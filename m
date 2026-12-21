@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813591;
-	b=VorwDnhp+AOJFKcQuW1JAckJiJT05ZNZquzTdtNTDx7HW615N4mMAT0KqrnlGh/8E7SX
-	 HsIW25bEsXRxL4RQs4xK6ZrB2lIOvWSy3nOEqxbNZzjl0rRS1bl1wcOizdblRp/QlcNhv
-	 mBtSiQzD1Grcj7WMHnTM24HkxC1DQUNDvWJ107Ly8AxKo21Dlk9n0BlJLSeD0iwN/m14C
-	 GS11cSkpG5LDZk271vUIyYAjzdJ20I7Zfi3BIyC+4DzGBI8zEL1FDCMeEHsfYmnrs02jj
-	 fnHN7tNQOfV6RdRo3nLsh5dv4fweRK4Crxhve7zeOLmA0YmlhCATBDKBFMtarkeUzXQ==
+	t=1797813841;
+	b=Ct2zZIQf7Q13XhJVg531VkUt+JvMb9Xg1BUUG5BlNV4LignjvnJ5mP9C0osFs0NFZujO
+	 mW0pmpJYGId7bW7wVRKsjFQxdkjC0yPUlk3KWrmYRKvPOQtGxMLnsKrg5dkdkPbiJN1pI
+	 2FFaptOjurxFGz7N73rzqO9dILcnyXUBEeBp9rtmCjHMpTTeTNVPzp23I95q0b40zLdJU
+	 fDebTPmB6/9mwv1RSzAuJQvI0u1hQcotvlV0tPJ8J/LQVVHhQOYC6ZTFEMUfHO4wiE9yb
+	 88I5n0Mqme2YIbuOvzBuvm12XlYiiSTRlxeTCyOQS0EAJGHTfMEH3S+DqElakIMLbxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813591;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zh/bU7CSXJEaybWF9gS61yM3UGm4eFEGIqZrLPKg6zA=;
-	b=ffuE2fWZXGvTG21bCkoTwAzCFr9nOsjOTn1OU6Z1w9b+C1IyiefH5lwcDx6/xH/C8b7P
-	 8ZIp4y6mE3fjvLQz59+P5BVo85TGz5erTHuHzzv9T5+40GF2KL0QFl0cb5ffkqT74pDEa
-	 2kY8UXa+GvcuiuOGiykhmao7Z1SANbnNssxfcTWVCTQcAIiNLGdXy0YqPW6odYJKgrNfn
-	 r8fvqxNHhbI5HtKuPUfLh8b5hVkbmZh5HYEU6WWn2bzrrmAgq+HlbkyQyxjzUhcl7vZ0J
-	 bQarnX28GIC2znW2/Sf9tLTtJphplC54bRgSS+9JpaCn5+7pfyMPTqP9bAjT/3Og1Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813841;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=FpJXpZTKrKAFjsoiAYzWRZqh/4cevb3N7vYFJVi9CSU=;
+	b=bQFEPiWlExyfYAqcvywuMfDCYzFsv9Ie3DrJwR0yNVEG657IYBMiCL2Ge/O4zDaJwFuj
+	 sizwsx6f02+U9amtNV9+j/l8oIU1Gdxfcd6V9eurNQ5ZROOO/TyLn9eRE21Sq6x3wfEh3
+	 SdS55FBZ2V9R779B9Ys+iAaV60vyaTI1gcQfDxdchTM2XYB++WpMrSW+NWZ02StOupPbS
+	 WKOsBI7lA4q20wbQqb86eiCJbW4EzkuCVmp4xPaCGs8SNpbP8PhzPeVFFUFVNq68vrqxL
+	 9OFZcIgZzRQDOplNYwl3T2VQh1C1MDaNGUHaewTrQqwoIkH/lM+6w8KF9V7jPDZXLvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeqaUJi4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079DA606A31A;
-	Mon, 21 Dec 2026 00:39:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeqaUJi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07CF1F000D9;
-	Mon, 21 Dec 2026 00:39:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813590;
-	bh=zh/bU7CSXJEaybWF9gS61yM3UGm4eFEGIqZrLPKg6zA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FeqaUJi45drJjAwsT2jsrnA+z4Pe88Dz/OslYbUKNiAeskNIZUszItUmiyUch7H7E
-	 dyirNGLhRM1sTgXL4L9Z5wp6iwMAWRls4u12+iEUMD9FP1vZPstzTKsDb2nadI6hbi
-	 WnVyL/xSdBIuBCw/fpnDP0clFEwZleouFFaUquej9mOqBIuotLmjjQoTS5H09uzjwd
-	 mM6cBTyVCJ+ZupVIP/VSGgsmhXvfP3wOGTGWWv9sqrG8fQO/EH4o0pDtXtONGXS5XS
-	 Z406YBxWv2lh5+m5/IfiA64wXg/hMGmNkUVqIRwYRbvTbSyDfjcx/mMFapT2nllo2B
-	 eDZD0n3WNwd9w==
-Subject: Re: [PATCH net v3 3/3] vsock/test: add test for SOCK_STREAM queues
- over INT_MAX
-From: netdev-bot+sashiko@kernel.org
-To: ryosuke@ikotaslabs.com
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com,
- leonardi@redhat.com, niuxuewei.nxw@antgroup.com
-Date: Mon, 21 Dec 2026 00:39:49 +0000
-Message-ID: <179781358939.3147.17701276386241169164@kernel.org>
-In-Reply-To: <20261217001330.2669971-4-ryosuke@ikotaslabs.com>
-References: <20261217001330.2669971-4-ryosuke@ikotaslabs.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3269D606A32F
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3269D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-86520115f81so1631276a34.0
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:44:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797813840; x=1798418640;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FpJXpZTKrKAFjsoiAYzWRZqh/4cevb3N7vYFJVi9CSU=;
+        b=AjaasdfJw1qA9c5xrZmXi/QL0MPRrPaU5ecIwiiDYufbcKlPhuJZEyki/L0e/cIPO4
+         GrAZa+ALIQlhohjpOA8cDAnlumMypGE0n707yJJhvlrk1gj9BHGQFHB+RdLn945568RZ
+         aykjT2TsnfIy2Wh2A+oEtW2aDl054xx2omG1bC1jaHHEDDV/5emn6CXtA6dg0r0HiB72
+         yMLSceaZoIoAIa6PUmF1/EXOqTuEj8FOThc332hMVxBl7ACp+zVacjLCg+lgjYPSmmrj
+         Hl/kbZ7ytEyHfUmV1hO392saXTGkNjAP84EmytaIHHbHsXD8ArXn595IpAxBSVJEj6uv
+         st+w==
+X-Forwarded-Encrypted: i=1; AL+hErE/cRsL1ol0Y+jdkAMAGqEvW7WiEN88W6ITMrqKoWPOpiDtazGE12rmRgGaIk50w9u/pEg1YOs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCfCGecVIIRqjcxB28XRG7D1pBB0wm6WKAorBo7tocH/HrGQrD
+	wpZEIA6ZAwe0CrEMw23JYd8fEOlzof6dMAn1/3BCBvrZjrF9/iBhiK/44C5zhPdoOHPyvuk2AKm
+	OFkwcBB8lBOi/YLkTnsPY+rSTGMugB5iJA2jXItVHdXW+bWsfoBejhkfecU8=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,159 +58,207 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:2391:b0:582:4a0d:8cd3 with SMTP id
+ 5614622812f47-58542f1d96cmr4923014b6e.44.1797813840135; Sun, 20 Dec 2026
+ 16:44:00 -0800 (PST)
+Date: Sun, 20 Dec 2026 16:44:00 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b287650.17e21be8.380889.01f6.GAE@google.com>
+Subject: [syzbot] [perf?] WARNING in hrtimer_forward (5)
+From: syzbot <syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com>
+To: acme@kernel.org, anna-maria@linutronix.de, frederic@kernel.org, 
+	irogers@google.com, kan.liang@linux.intel.com, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
+	netdev@vger.kernel.org, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
+	tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hello,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+syzbot found the following issue on:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+HEAD commit:    db76e4b3b62c Merge tag 'bpf-fixes' of git://git.kernel.org..
+git tree:       bpf
+console output: https://syzkaller.appspot.com/x/log.txt?x=10bec9e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=ef889e7199356cfa917c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-- [Medium] In tools/testing/vsock/vsock_test.c, the test gates on cgroup
-  memory limits that the queued data is never charged against.
-- [Low] In check_large_queue() (tools/testing/vsock/vsock_test.c), the
-  per-batch recheck `memory_available(QUEUE_MEMORY_MIN - sent)` (line…
+Unfortunately, I don't have any reproducer for this issue yet.
 
---
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/376daf5ef9ad/disk-db76e4b3.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/a518ed4c047a/vmlinux-db76e4b3.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/169c13118afe/bzImage-db76e4b3.xz
 
-vsock/test: add test for SOCK_STREAM queues over INT_MAX
+The issue was bisected by AI to:
 
-This adds a vsock_test case that queues INT_MAX + 2 bytes on a client
-loopback SOCK_STREAM socket. It then checks MSG_PEEK and the SIOCINQ
-saturation behavior. The test is gated on /proc/meminfo and cgroup
-memory limits. The patch also adds an optional run callback to struct
-test_case so both sides can report a skip.
+commit bc4394e5e79cdda1b0997e0be1d65e242f523f02
+Author: Kan Liang <kan.liang@linux.intel.com>
+Date:   Fri Jun 6 19:25:46 2025 +0000
 
-> diff --git a/tools/testing/vsock/vsock_test.c b/tools/testing/vsock/vsock_test.c
-> index 10b9074fb87f7..8ac8cd2fcf038 100644
-> --- a/tools/testing/vsock/vsock_test.c
-> +++ b/tools/testing/vsock/vsock_test.c
+    perf: Fix the throttle error of some clock events
 
-[ ... ]
+reasoning:      https://syzkaller.appspot.com/ai_job?id=f195c061-ecd6-49f6-9f61-ee2226d8917b
 
-> @@ -2694,6 +2698,372 @@ static void test_so_inq_validation_client(const struct test_opts *opts)
->  	close(fd);
->  }
->  
-> +/* Allow another GiB for skb overhead and other allocations. */
-> +#define QUEUE_MEMORY_MIN	(3ULL << 30)
-> +#define QUEUE_BATCH		(32U << 20)
+AI-generated root cause summary:
+In `kernel/events/core.c`, `perf_swevent_cancel_hrtimer()` skips calling
+`hrtimer_try_to_cancel(&hwc->hrtimer)` whenever `hwc->interrupts ==
+MAX_INTERRUPTS`. If a sampling `task_clock` or per-task `cpu_clock` perf event
+is throttled (for example via `perf_event_throttle_group()`), its hrtimer
+remains queued on the old CPU even after the task schedules out and migrates to
+another CPU. On the new CPU, `event_sched_in()` unthrottles the event, clears
+`PERF_HES_STOPPED`, and calls `perf_swevent_start_hrtimer()` ->
+`hrtimer_start()` concurrently with the stale hrtimer firing
+`perf_swevent_hrtimer()` on the old CPU, causing `hrtimer_start()` to re-enqueue
+the timer (`timer->is_queued = HRTIMER_STATE_ENQUEUED`) before
+`perf_swevent_hrtimer()` calls `hrtimer_forward_now()` and hits
+`WARN_ON(timer->is_queued)`.
 
-[ ... ]
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef889e7199356cfa917c
 
-> +static bool check_large_queue(int tx, int rx)
-> +{
-> +	static const char buf[60 * 1024] = { 'A', 'B', 'C' };
-> +	const unsigned int before = INT_MAX - 1;
-> +	unsigned int sent = 0;
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
 
-[ ... ]
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
 
-> +	while (sent < before) {
-> +		unsigned int goal = sent + min(before - sent, QUEUE_BATCH);
-> +
-> +		if (!memory_available(QUEUE_MEMORY_MIN - sent)) {
-> +			fprintf(stderr, "Cannot confirm enough memory\n");
-> +			return false;
-> +		}
+------------[ cut here ]------------
+timer->is_queued
+WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099, CPU#0: syz.8.5908/31049
+Modules linked in:
+CPU: 0 UID: 0 PID: 31049 Comm: syz.8.5908 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099
+Code: 4c 89 33 48 8b 04 24 eb 07 e8 0a 17 14 00 31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 ef 16 14 00 90 <0f> 0b 90 eb df 48 89 e8 4c 09 f8 48 c1 e8 20 74 0a 48 89 e8 31 d2
+RSP: 0018:ffffc90000007b40 EFLAGS: 00010002
+RAX: ffffffff81b53e81 RBX: ffff8880505eadf8 RCX: ffff88807e118000
+RDX: 8000000001000001 RSI: 0000000001000001 RDI: 0000000000000000
+RBP: 00000000000013d8 R08: 0000000001000001 R09: 0000000000000000
+R10: ffffc900000078e0 R11: ffffffffa0406688 R12: 0000000000002710
+R13: 0000010e5e9c2dac R14: 1ffff1100a0bd5c4 R15: ffff8880505eae30
+FS:  00007fc9d07b76c0(0000) GS:ffff8881233eb000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000000000000000 CR3: 000000004e122000 CR4: 00000000003526f0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000ffff0ff0 DR7: 0000000000000600
+Call Trace:
+ <IRQ>
+ hrtimer_forward_now include/linux/hrtimer.h:331 [inline]
+ perf_swevent_hrtimer+0x4dc/0x650 kernel/events/core.c:12501
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x371/0xa10 kernel/time/hrtimer.c:2136
+ hrtimer_interrupt+0x4cd/0xaa0 kernel/time/hrtimer.c:2255
+ local_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1051 [inline]
+ __sysvec_apic_timer_interrupt+0x102/0x430 arch/x86/kernel/apic/apic.c:1068
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0xa1/0xc0 arch/x86/kernel/apic/apic.c:1062
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0010:lock_is_held_type+0x106/0x150 kernel/locking/lockdep.c:6021
+Code: 1c 00 00 b8 ff ff ff ff 65 0f c1 05 ac 2e d7 08 83 f8 01 75 25 9c 58 a9 00 02 00 00 75 39 41 f7 c4 00 02 00 00 74 01 fb 89 d8 <5b> 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc 90 0f 0b 90 48 c7
+RSP: 0018:ffffc9000d277068 EFLAGS: 00000206
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000046
+RDX: 0000000000000000 RSI: ffffffff8e93d2fa RDI: ffffffff8c8eba80
+RBP: 00000000ffffffff R08: ffffc9000d276def R09: 0000000000000000
+R10: ffffc9000d276de0 R11: ffffffffa0406688 R12: 0000000000000246
+R13: ffff88807e118000 R14: ffffffff909bd928 R15: ffff88807e118000
+ lock_is_held include/linux/lockdep.h:249 [inline]
+ depot_fetch_stack+0x31/0xa0 lib/stackdepot.c:503
+ inc_stack_record_count mm/page_owner.c:227 [inline]
+ __set_page_owner+0x140/0x4c0 mm/page_owner.c:363
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
+ alloc_pages_mpol+0x21e/0x390 mm/mempolicy.c:2520
+ alloc_frozen_pages_noprof mm/mempolicy.c:2591 [inline]
+ alloc_pages_noprof+0xb1/0x2b0 mm/mempolicy.c:2611
+ get_free_pages_noprof+0xf/0x80 mm/page_alloc.c:5581
+ __kasan_populate_vmalloc_do mm/kasan/shadow.c:364 [inline]
+ __kasan_populate_vmalloc+0x38/0x1c0 mm/kasan/shadow.c:424
+ kasan_populate_vmalloc include/linux/kasan.h:587 [inline]
+ alloc_vmap_area+0xd10/0x1410 mm/vmalloc.c:2154
+ __get_vm_area_node+0x200/0x2f0 mm/vmalloc.c:3289
+ __vmalloc_node_range_noprof+0x36e/0x16f0 mm/vmalloc.c:4120
+ __vmalloc_node_noprof mm/vmalloc.c:4221 [inline]
+ __vmalloc_noprof+0xd2/0x120 mm/vmalloc.c:4237
+ bpf_prog_alloc_no_stats+0x47/0x550 kernel/bpf/core.c:112
+ bpf_prog_alloc+0x3c/0x1a0 kernel/bpf/core.c:158
+ bpf_prog_load+0x81e/0x1e20 kernel/bpf/syscall.c:3078
+ __sys_bpf+0xd86/0xe00 kernel/bpf/syscall.c:6483
+ __do_sys_bpf kernel/bpf/syscall.c:6605 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6602 [inline]
+ __x64_sys_bpf+0xba/0xd0 kernel/bpf/syscall.c:6602
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fc9cf9a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fc9d07b7028 EFLAGS: 00000246 ORIG_RAX: 0000000000000141
+RAX: ffffffffffffffda RBX: 00007fc9cfc36478 RCX: 00007fc9cf9a9c99
+RDX: 0000000000000094 RSI: 0000200000000300 RDI: 0000000000000005
+RBP: 00007fc9cfa3c203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fc9cfc36510 R14: 00007fc9cfc36478 R15: 00007ffee78fcdb8
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	1c 00                	sbb    $0x0,%al
+   2:	00 b8 ff ff ff ff    	add    %bh,-0x1(%rax)
+   8:	65 0f c1 05 ac 2e d7 	xadd   %eax,%gs:0x8d72eac(%rip)        # 0x8d72ebc
+   f:	08
+  10:	83 f8 01             	cmp    $0x1,%eax
+  13:	75 25                	jne    0x3a
+  15:	9c                   	pushf
+  16:	58                   	pop    %rax
+  17:	a9 00 02 00 00       	test   $0x200,%eax
+  1c:	75 39                	jne    0x57
+  1e:	41 f7 c4 00 02 00 00 	test   $0x200,%r12d
+  25:	74 01                	je     0x28
+  27:	fb                   	sti
+  28:	89 d8                	mov    %ebx,%eax
+* 2a:	5b                   	pop    %rbx <-- trapping instruction
+  2b:	41 5c                	pop    %r12
+  2d:	41 5d                	pop    %r13
+  2f:	41 5e                	pop    %r14
+  31:	41 5f                	pop    %r15
+  33:	5d                   	pop    %rbp
+  34:	c3                   	ret
+  35:	cc                   	int3
+  36:	cc                   	int3
+  37:	cc                   	int3
+  38:	cc                   	int3
+  39:	cc                   	int3
+  3a:	90                   	nop
+  3b:	0f 0b                	ud2
+  3d:	90                   	nop
+  3e:	48                   	rex.W
+  3f:	c7                   	.byte 0xc7
 
-[Severity: Low]
-Does this recheck account for the kernel memory used for each queued
-byte?
 
-The requirement goes down only by the number of payload bytes sent.
-Each 60 KiB send becomes a virtio_transport_alloc_skb() skb with frag
-pages, a kmalloc'd head and a struct sk_buff. These skbs are at or
-above MAX_COLLAPSE_LEN, so the receiver's collapse path does not merge
-them. They all stay queued until close.
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-After s bytes are sent, MemAvailable has dropped by roughly k * s with
-k > 1, but the requirement has dropped only by s. The QUEUE_MEMORY_MIN
-comment sets aside an extra GiB for skb overhead, but this formula
-never lets that margin be used. The full GiB has to be available at
-every batch.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-Say MemAvailable or LowFree starts just above 3 GiB, or other activity
-lowers MemAvailable during the fill. Could a later batch then fail this
-check and print "Cannot confirm enough memory" after up to about 2 GiB
-has already been queued?
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-The README added by this patch says:
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-    It skips if loopback or SIOCINQ is
-    unavailable or if the client cannot confirm 3 GiB of available memory
-    before filling the queue.
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-Should it also say that the skip can happen partway through the fill?
-
-[ ... ]
-
-> +static bool cgroup_matches(const char *root, const char *dir, bool v2)
-> +{
-
-[ ... ]
-
-> +	f = cgroup_file(root, v2 ? "cgroup.type" : "cgroup.sane_behavior");
-> +	if (f) {
-> +		fclose(f);
-> +		if (v2)
-> +			return false;
-> +	} else if (!v2 || errno != ENOENT) {
-> +		return false;
-> +	}
-
-[ ... ]
-
-> +static bool cgroup_has_room(const char *dir, bool v2, unsigned long long needed)
-> +{
-
-[ ... ]
-
-> +	return !ret && limit >= usage && limit - usage >= needed;
-> +}
-
-[Severity: Medium]
-Is the queued data ever charged to the memcg that this function checks?
-
-virtio_transport_alloc_skb() allocates each TX skb with:
-
-    skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-
-There is no __GFP_ACCOUNT here. vsock_loopback_work() passes that same
-skb to virtio_transport_recv_pkt(), which puts it on the receiver's
-rx_queue.
-
-Nothing in net/vmw_vsock calls sk_mem_charge(), sk_rmem_schedule() or
-skb_set_owner_r(), and nothing touches sk_memcg. The only ownership
-taken is skb_set_owner_w(), which counts against sk_wmem_alloc and not
-the memcg.
-
-If that is right, memory.current does not grow while the 2 GiB fills,
-and memory.max or memory.high cannot limit it. The commit message says
-the client checks for "3 GiB of headroom, including visible cgroup
-limits". The cgroup part of that check does not seem to protect
-against anything.
-
-The cgroup check can still make the test skip on systems that have
-plenty of global memory.
-
-First, a memory.max or memory.high below about 3 GiB in the test's
-cgroup or any ancestor causes a skip. CI runners, systemd slices and
-containers often have limits like this.
-
-Second, under a private cgroup namespace, the cgroup2 mount root is a
-non-root cgroup, so it has a cgroup.type file. This is the default for
-cgroup v2 containers. cgroup_matches() then returns false in the check
-quoted above, so no mount matches. cgroup_available() returns false,
-and the test always skips, even with no memory limit set.
-
-The real exhaustion risk here is global kernel memory that no memcg
-accounts for. Would the MemAvailable and LowFree check in
-memory_available() be enough on its own?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217001330.2669971-1-ryosuke%40ikotaslabs.com
+If you want to undo deduplication, reply with:
+#syz undup
