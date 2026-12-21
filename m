@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874277;
-	b=Y3eVX4lSPnc1K157DGYJm6TY1SCHPlcZfKXjkXUU0M80Dy6RtsTS7A7+h21ScWNpTmcZ
-	 HD2jds50ub8l+XIR8jw1TP2/ojsi+ciK54LHJVpzm2PqnwNLEI2UsRhSUBhG9RfWiqXnb
-	 k3NwfHA7NQt7QFQ8ZG21CTVsDzQuqQkbX1wNLiU9/C/rV7TVy1ONfxBeC5U0lGRtQv3z/
-	 odPlhyvPbVaivw7YiAV8RAl29Kt8N8AHt8ORRdOqWtPTchGJGIrn84BMJGMe7AYQny2DJ
-	 vCVOLGA4hjS+NxZQlkUj4PzLDty50bIQVidiY8wy0q0TvmIfKBC9vYjNVXWvxJoagZQ==
+	t=1797874284;
+	b=BEijM8b1pXugP8liG3P+w12EyeZpgAtzuUlVQMiL4kPDTg9L4TzpWblZh4fXpW/Xwu5x
+	 qK8HgySB89lbqPJYuPCMmYO1/VwBQwbHDvk1PtPV0tM1SgM5CJt8vFjl1yEka9qfMgajA
+	 bG/qiqRvsb+T7Jj37JA4uS3aXquZaUz2k3b/JJGmVRkC7onzcJoMHEJHgUrXxNTIpgkZJ
+	 a4F3SFTIfgv/lL5A/5JApbN94Qy247294pu7HwVN4N9dh5GfhLkJlRgANM4klRPa7Pm+r
+	 wNy6lI/vkUGDGBS7HKIdpHjsipLw8/vIXieSJ1SZu/tE6AxBTCAsDlBgRPa+IaOumdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Nw6XO0lx8zl7KQ7ju/AaKV6lz3Hn12fz8uoEAMB7qR0=;
-	b=pzNKUBWWJD7dzNc1iL/EMXaCNmNIu2nim/dvwpaNHcRvKf3I3pIjB+tM0DTl1Kg59NCC
-	 RZKwh2JOb0blcjfoLsnoEMaD3dR71xSzmm0/epwXren+W0XFMUOZhBectREihGV5xm1XU
-	 xmhnSiKQepiV2gBqd7Pw+sCv+zmhz+aE2gFen9OCD2aoxsbVMmqAigw2QLgmfPnLLFtV5
-	 aSu7Vgc4dJMB2kttKYg8sB9hI1e7VhzlVSq+4OaPAbtdEWmYLWugm/ZbwcuHVFAq+0Paw
-	 jn8zHoCrhEo5EEggCjPVu1XjG/O8LLHvBKXixlcdQmSGxJlMzavHxbaMhpsg+vbaNZA==
+	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
+	b=1X1chrv56hGq4smfFDN1FNsqphcqpAC4ZPBpGD3y5rz+2BbRRDar6Cpu+uNLAa9XcTwF
+	 hjXhndtXoYreynKDP+D6rHiqj5TP8FFBiGDjRDFw43YKEZP23KjoEHC1DqGTNDF9UuGXi
+	 qz622FEfsUFh9kTbpzCczwfPxUkRtpJwXo6Thoz0ESFNZl2LKGf7h2XjwKu/gHiimwPc2
+	 9dctDXssLNRtk03iEjenDibgXhOHLtKuVxq7tIWK0JlmFGlffJR4cFRHmv3thvipZmroG
+	 0IUC7vFnIutt0AkdMoDIHODPS2vJEbwXrHulWnnl26HBkUng7n8AxouVgDgnIPv+wnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lErewUqW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A128606A654;
-	Mon, 21 Dec 2026 17:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463C606A665;
+	Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lErewUqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CBC81F000DA;
-	Mon, 21 Dec 2026 17:31:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF94D1F008B5;
+	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874277;
-	bh=Nw6XO0lx8zl7KQ7ju/AaKV6lz3Hn12fz8uoEAMB7qR0=;
+	s=k20260515; t=1797874284;
+	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lErewUqW/NKvbgMxlu40T80sPqUky9NTliCnJ+ki/AVUmwW/qDW1adLcLQgmPfXJ/
-	 3jAk1Uk2V+QIWedxSvbwDoCljGTqKFckmQ1NrRseLn6phoGjUb2JXtj3nr3NMLuBy3
-	 6ElGfnamCebAu3Uj/UTeM5e1vdxTA5bIBqdhjVwdHoLFz6uKN37w20r/vMyeBHYwpG
-	 yy/WDoR2G3bIIT57+GcTouR7y8GniDyflAovUwOLZdxsJs+msWBLgy/Awcy6ssUfA/
-	 erNKXmgfx+VAqyIHKpi+q+xzIxYaRBjwL8qR8iGu0x6/919Y43cFpUGiDbunuUoOlS
-	 3JLUWqxwYNPiQ==
+	b=KSAvRNUb0zs/b2p9p52QKj5FNy1OC35nyX+F3L9pi/Y0g2PAKT89V0Sh5mHlMzM0L
+	 qgiAAO9dcRDnPgHRvUNyzH+TJQ4zY5ZBVphYBEqSjCNtRMo1Ckvd4HQtYFMCGzM60W
+	 ITRcirIy/LGIsnfXEKn+uu9x8FhH+pDdrrJU1fD8dPCxff/5oiRvtoc7dD1w3aub4e
+	 IMCmkPyUw09NOPBuA8kGuJaWCuZCBl+9sYa9f/Jkez0BwSD/Zjvl1xYRi1IjDSu955
+	 xk6UNg+vHeZmjYiKZjXGFfbnTCdE/vdFOPbu/GTu2Wz4JNBtiTjaYZuW/Cfmm+fseC
+	 3AelfnPzp71bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: downgrade BUG_ON EIOCBQUEUED in sock_sendmsg_nosec
-Date: Mon, 21 Dec 2026 11:58:11 -0500
-Message-ID: <20261221171316.1184659-576-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: remove indirection_tbl debugfs entry
+Date: Mon, 21 Dec 2026 11:58:14 -0500
+Message-ID: <20261221171316.1184659-579-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,321 +76,272 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Willem de Bruijn <willemb@google.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit ee1972def665f4ea965bd654925711261a9ad241 ]
+[ Upstream commit b154c5bdb728491765f7b6cb24a3f989b962865a ]
 
-sock_sendmsg_nosec() runs in syscall context but calls BUG_ON() if
-proto_ops->sendmsg() returns -EIOCBQUEUED. Crashing the kernel on an
-unexpected return value is dangerous for production workloads.
+The RSS indirection table debugfs knob is not used, and its pattern
+repetition logic triggered a static analysis out-of-bounds report on
+the trailing copy that forms a one-past-the-end pointer.  Rather than
+reworking unused code, drop the entry entirely.
 
-This risk is real: any signed integer overflow in a sendmsg handler
-that returns 0xfffffdef (-529, -EIOCBQUEUED) triggers this BUG_ON. In
-one month, two such bugs were reported in PF_PACKET, reachable by
-a local user with CAP_NET_RAW in a user namespace:
-- Commit 73e594c19b4f ("af_packet: Don't cast tpacket_hdr.tp_len to int
-  in tpacket_parse_header().")
-- In review ("net/packet: prevent TX_RING byte count overflow")
-  https://lore.kernel.org/netdev/20260925124829.6595-1-ilkka.lappetelainen@gmail.com/
-
-Replace the BUG_ON with DEBUG_NET_WARN_ON_ONCE() to retain debug and
-syzbot coverage, and return -EIO so that -EIOCBQUEUED does not leak to
-userspace or trigger the BUG_ON(ret == -EIOCBQUEUED) in VFS callers of
-sock_write_iter() such as new_sync_write().
-
-Failing gracefully is safe because the original reason for the BUG_ON
-is gone. It was added in commit 599bd19bdc4c ("fs: don't allow to complete
-sync iocbs through aio_complete") and commit d8725c86aeba ("get rid of the
-size argument of sock_sendmsg()") to prevent an async completion from
-corrupting a caller's on-stack kiocb. Commit 1b784140474e ("net: Remove
-iocb argument from sendmsg and recvmsg") removed that on-stack kiocb.
-More recently commit fcc77d33a34c ("net: Remove support for AIO on
-sockets") removed socket AIO support entirely.
-
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20260928020420.3097018-1-willemdebruijn.kernel@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Assisted-by: GitHub-Copilot:claude-opus-5
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260923160318.bc19cf5a20b9.I04cbf6a929070775a7e0cb04c7330421e6777f4e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Analysis: net: downgrade BUG_ON EIOCBQUEUED in sock_sendmsg_nosec
-(upstream ee1972def665f)
+I recommend backporting this to 7.3.y. The commit message says it is
+only cleaning up an unused knob, but in this tree (`v7.3.6`) the code it
+removes crashes the kernel when root writes 0 or 1 bytes to the debugfs
+file. Removing the file is how mainline fixed that crash.
 
-**Tree under evaluation:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6)
+## Phase 1: Commit message
 
-## Phase 1: Commit message forensics
+- **1.1 Subject.** Record: "wifi: iwlwifi: mvm:" / "remove" / drop the
+  RSS `indirection_tbl` debugfs write entry.
+- **1.2 Tags.** Record: Author SoB Emmanuel Grumbach (Intel). Committer
+  SoB Miri Korenblit, who sends the iwlwifi patches. One Link: to
+  patch.msgid.link. `Assisted-by: GitHub-Copilot`. There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body.** Record: it says the knob is unused, and that a static
+  analyser flagged the trailing `memcpy`, which forms a one-past-the-end
+  pointer.
+- **1.4 Hidden fix?** Record: yes, and a different one from the one
+  described. The one-past-the-end report is harmless: it is a zero-
+  length copy. The real bug is that `nbytes = count / 2` is 0 when the
+  write is 0 or 1 bytes. The code then runs `ARRAY_SIZE(...) / nbytes`
+  and `% nbytes`, which is an integer divide-by-zero.
 
-**Step 1.1.** Subsystem is `net:` (net/socket.c, the core socket layer).
-The verb is "downgrade": a `BUG_ON` becomes a warning plus an error
-return.
-Record: [net core sockets] [downgrade] [stop crashing the kernel when a
-sendmsg handler returns -EIOCBQUEUED]
+## Phase 2: Diff
 
-**Step 1.2.** Tags:
-- Author SoB: Willem de Bruijn, a listed `M:` of NETWORKING [SOCKETS],
-  which covers net/socket.c.
-- Committer SoB: Paolo Abeni, a co-maintainer.
-- Link: patch.msgid.link/20260928020420.3097018-1-
-  willemdebruijn.kernel@gmail.com.
-- None of these: Fixes:, Cc: stable, Reported-by:, Reviewed-by:, Tested-
-  by:.
-
-**Step 1.3.** The commit body says:
-- Any signed-int overflow in a sendmsg handler that produces 0xfffffdef
-  (-EIOCBQUEUED) hits this `BUG_ON`.
-- Two such bugs turned up in PF_PACKET within one month. Both are
-  reachable with CAP_NET_RAW inside a user namespace.
-- An -EIOCBQUEUED that gets past this point also reaches `BUG_ON(ret ==
-  -EIOCBQUEUED)` in VFS callers such as `new_sync_write()`.
-- The original reason for the BUG_ON (protecting an on-stack kiocb from
-  async completion) went away with 1b784140474e and fcc77d33a34c ("net:
-  Remove support for AIO on sockets").
-
-Record: the failure is a kernel BUG/oops (a panic with panic_on_oops) in
-syscall context. The trigger is any return-value wrap in a sendmsg
-handler.
-
-**Step 1.4.** This is hardening that turns a user-reachable assertion
-crash into an error return. It is not a cleanup.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** One file, net/socket.c, +4/-1, all in
-`sock_sendmsg_nosec()`. A single surgical hunk.
-
-**Step 2.2.**
-- **Before:** `BUG_ON(ret == -EIOCBQUEUED)` oopses.
-- **After:** the same condition gives `DEBUG_NET_WARN_ON_ONCE(1)` (a
-  WARN only with CONFIG_DEBUG_NET) and `ret = -EIO`.
-- Every other return value behaves exactly as before.
-
-**Step 2.3.** Bug category: logic/robustness, an assertion that crashes
-the kernel on a path userspace can reach. The -EIO also keeps
--EIOCBQUEUED away from the `BUG_ON`s in fs/read_write.c (lines 494, 596
-and 829 in this tree). `sock_write_iter()` → `__sock_sendmsg()` →
-`sock_sendmsg_nosec()` feeds those.
-
-**Step 2.4.** The fix is obviously correct.
-- The new branch only runs for a value that cannot legitimately occur in
-  this tree: no net/ sendmsg code returns -EIOCBQUEUED, and socket AIO
-  is gone.
-- The `algif_*` hits are recvmsg-side only.
-- No locking change, and the hot path is unaffected (the check is
-  `unlikely`).
-- Regression risk is essentially nil.
+- **2.1 Scope.** Record: one file, `mvm/debugfs.c`. 50 lines are deleted
+  and none added. It removes `iwl_dbgfs_indirection_tbl_write()`, its
+  `MVM_DEBUGFS_WRITE_FILE_OPS` line and its `MVM_DEBUGFS_ADD_FILE`
+  registration.
+- **2.2 Flow.** Record: before, a root write parsed hex, repeated the
+  pattern across the 128-entry table and sent `RSS_CONFIG_CMD` to the
+  firmware. After, the file no longer exists.
+- **2.3 Bug mechanism.** Record: logic/arithmetic bug.
+  - The wrapper in `mvm/debugfs.h:20-26` passes `count = min(count,
+    255)` straight to the handler.
+  - `hex2bin(dst, src, 0)` returns 0, which I checked in
+    `lib/hexdump.c:64-78`.
+  - So `echo -n 1 > .../indirection_tbl` reaches `128 / 0`, which gives
+    a #DE oops.
+  - For `nbytes` from 1 to 127 the copies stay in bounds, so the
+    analyser's report is a false positive.
+- **2.4 Quality.** Record: deleting self-contained static debug code is
+  obviously correct. The only regression risk is that debugfs users lose
+  the knob, and the maintainer says nobody uses it.
 
 ## Phase 3: Git history
 
-**Step 3.1.** `git blame` attributes the BUG_ON line to d8725c86aebaf
-(Al Viro, 2014). It has been present for over a decade.
-
-**Step 3.2.** There is no Fixes: tag. All the commits the message
-references are in HEAD:
-- 599bd19bdc4c
-- d8725c86aeba
-- 1b784140474e
-- fcc77d33a34c (v7.2-rc1)
-- 73e594c19b4f (v7.3-rc2)
-
-Because fcc77d33a34c is in 7.3, the commit's safety argument ("socket
-AIO support removed") holds exactly for this tree.
-
-**Step 3.3.**
-- Upstream ee1972def665f landed in v7.4-rc1 via net-next. It is a
-  standalone single patch.
-- The second PF_PACKET trigger, 2cf81fc9505b1 ("net/packet: prevent
-  TX_RING byte count overflow", Cc: stable), is in v7.3-rc6 and
-  therefore in this tree.
-
-**Step 3.4.** The author maintains net sockets and reviews af_packet. He
-also reviewed the TX_RING overflow fix.
-
-**Step 3.5.** No prerequisites. `DEBUG_NET_WARN_ON_ONCE` exists in
-include/net/net_debug.h:152 in this tree.
+- **3.1 Blame.** Record: the pattern logic came in with 43413a975d06e
+  ("iwlwifi: mvm: support rss queues configuration command", 2015-12-31,
+  about v4.5), so the bug is roughly ten years old and present here.
+- **3.2 Fixes: tag.** Record: none; the bug origin is 43413a975d06e
+  above.
+- **3.3 File history.** Record: the file has had unrelated churn (TAS,
+  the `suppress_cmd_error` changes, the d3 test code removal). This is
+  patch 01/15 of an iwlwifi-next batch, and it stands alone.
+- **3.4 Author.** Record: Emmanuel Grumbach is a long-time iwlwifi
+  developer at Intel. The patch went in through the iwlwifi maintainer
+  flow.
+- **3.5 Dependencies.** Record: none.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig -a` found a single revision, "[PATCH net-next] …"
-(v1, 2026-09-27). The thread has only the patch and the patchwork-bot
-"applied" notice. No review comments, no NAKs, no stable nomination.
+- **4.1 Submission.** Record: `b4 dig -a` finds a single revision: v1,
+  "[PATCH iwlwifi-next 01/15]", 2026-09-23. The thread has 16 messages
+  (cover letter plus 15 patches) and no replies, NAKs or stable
+  nominations.
+- **4.2 Reviewers.** Record: no review replies on the thread; the
+  committer is Miri Korenblit.
+- **4.3 Bug report.** Record: a lore search turned up "[PATCH iwlwifi-
+  fixes 1/5] wifi: iwlwifi: mvm: debugfs: avoid zero divisor in RSS
+  writer" from the same author, sent 2026-09-30. It adds `if (!nbytes ||
+  nbytes > sizeof(...)) return -EINVAL;`, which confirms the authors
+  knew about the divide-by-zero.
+- **4.4 Related series.** Record: patches 3/5, 4/5 and 5/5 of that fixes
+  series reached mainline (01d682fdd6e3e, b1d515352b883, f77034f1f5b11).
+  Patch 1/5 is not in mainline or in this tree. This removal
+  (b154c5bdb7284, in `v7.4-rc1`) is mainline's only fix for the crash.
+- **4.5 Stable list.** Record: no stable discussion found.
 
-**Step 4.2.** Sent to netdev with davem, kuba and others on Cc. It was
-applied by co-maintainer Paolo Abeni.
+## Phase 5: Code reach
 
-**Step 4.3.** The linked TX_RING bug (2cf81fc9505b1) describes a two-
-thread TPACKET_V2 reproducer that triggered this exact BUG on 7.3-rc4
-arm64. A CAP_NET_RAW holder (including one in a user namespace) could
-panic the host.
+- **5.1–5.3 Functions and callees.** Record: the only function is the
+  debugfs write handler. It is reached from the `vfs_write` →
+  `_iwl_dbgfs_indirection_tbl_write` wrapper and calls `hex2bin`,
+  `memcpy`, `netdev_rss_key_fill` and `iwl_mvm_send_cmd_pdu`.
+- **5.4 Reachability.** Record: only a write by root to a `0200` debugfs
+  file. That needs `CONFIG_IWLWIFI_DEBUGFS` and an MVM-driven device.
+- **5.5 Similar patterns.** Record: none relevant. `hex2bin` and
+  `netdev_rss_key_fill` are still used elsewhere (`inject_packet`,
+  `inject_beacon_ie`, `fw.c:67`), so the removal leaves nothing unused.
 
-**Step 4.4.** It is standalone. The related PF_PACKET fixes are separate
-commits that are already in this tree.
+## Phase 6: This tree
 
-**Step 4.5.** ~/stable-queue has no queue or release entry for this
-commit. Both PF_PACKET trigger fixes were shipped to stable (for example
-6.12.111/113, 6.18.53/56, 7.2.7/10).
-
-## Phase 5: Code semantics
-
-**Step 5.1.** The only function modified is `sock_sendmsg_nosec()`.
-
-**Step 5.2.** Its callers in this tree:
-- `__sock_sendmsg()`, used by `sock_sendmsg()`, `sock_write_iter()` and
-  `__sys_sendto()`
-- the `____sys_sendmsg()` fast path at line 2710
-
-These cover send/sendto/sendmsg/sendmmsg/write on every socket family,
-and io_uring send.
-
-**Step 5.3.** It calls `proto_ops->sendmsg` and the tracepoint.
-
-**Step 5.4.** Reachability: this is the main userspace sendmsg path.
-Whether the bad value can appear depends on some protocol handler
-wrapping its return value.
-
-**Step 5.5.** I did not exhaustively audit all sendmsg handlers in 7.3.6
-for unbounded byte accumulation. The two known PF_PACKET instances are
-fixed here.
-
-## Phase 6: Local tree
-
-**Step 6.1.** The buggy BUG_ON is present at net/socket.c:803.
-
-**Step 6.2.** `git apply --check` of the upstream patch succeeds. It
-applies cleanly.
-
-**Step 6.3.** Neither this change nor an equivalent is present. The
-specific known triggers (73e594c19b4f, 2cf81fc9505b1) are already in
-this tree.
+- **6.1 Buggy code present?** Record: yes. The identical function is at
+  `debugfs.c:1213`, and the 128-entry table is defined at
+  `fw/api/rx.h:902`.
+- **6.2 Backport difficulty.** Record: `git apply --check` succeeds with
+  offsets of 66–68 lines. After applying, no `indirection_tbl`
+  references remain.
+- **6.3 Related fixes already here?** Record: no `!nbytes` guard, so the
+  zero-divisor fix is absent.
 
 ## Phase 7: Subsystem
 
-- **Step 7.1.** net/socket.c is CORE: every socket user.
-- **Step 7.2.** It is actively maintained. The PF_PACKET overflow bugs
-  show this bug class is still being found.
+- **7.1 Subsystem.** Record: an iwlwifi debug interface; IMPORTANT
+  driver, but a PERIPHERAL code path.
+- **7.2 Activity.** Record: the subsystem is very active.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Affected users: all users.
-
-**Step 8.2.** The trigger needs a separate return-value wrap bug in some
-sendmsg handler. Historically those have been reachable by unprivileged
-users through user namespaces with CAP_NET_RAW. No known remaining
-trigger exists in 7.3.6.
-
-**Step 8.3.** If triggered, the result is an oops (a host panic with
-panic_on_oops), which is CRITICAL. After the fix, the same case returns
--EIO.
-
-**Step 8.4.**
-- **Benefit:** moderate. Defense in depth that turns an entire class of
-  future sendmsg overflow bugs from a kernel crash into an -EIO.
-- **Risk:** very low. Four lines, and they only run on a value that
-  cannot occur legitimately in this tree.
+- **8.1 Who is affected.** Record: Intel Wi-Fi (MVM) users whose kernel
+  is built with `CONFIG_IWLWIFI_DEBUGFS`.
+- **8.2 Trigger.** Record: root writes 0 or 1 bytes to the file. It
+  reproduces every time, but needs privilege.
+- **8.3 Severity.** Record: kernel oops from a divide error. That is
+  MEDIUM here, because only root can trigger it through debugfs.
+- **8.4 Risk vs benefit.** Record: the benefit is low to medium and the
+  risk is close to zero. The change only deletes code, touches no shared
+  state, and nothing else references what it removes.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.**
-
-Evidence for:
-- A user-reachable BUG_ON in the hottest socket syscall path.
-- Two real, reproduced crashes through it in a single month.
-- Written by the subsystem maintainer.
-- Trivial and applies cleanly.
-- Its safety rationale (fcc77d33a34c) holds in this tree.
-- It also protects the VFS `new_sync_write()` BUG_ON.
-
-Evidence against:
-- No known live trigger remains in 7.3.6, because both PF_PACKET fixes
-  are present. That makes this hardening rather than a fix for a
-  currently reproducible bug.
-- It went through net-next with no stable tag.
-
-Unresolved: I could not prove that no other sendmsg handler in 7.3.6 can
-wrap.
-
-**Step 9.2.** Stable rules checklist:
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested? | PASS: trivially correct, in
-mainline since v7.4-rc1 |
-| 2 | Fixes a real bug that affects users? | PASS (borderline): the
-crash is real and was demonstrated; the remaining exposure is latent |
-| 3 | Important issue? | PASS: kernel BUG, host panic from user
-namespace |
-| 4 | Small and contained? | PASS: +4/-1, one function |
-| 5 | No new features or APIs? | PASS |
-| 6 | Applies to the local tree? | PASS: clean |
-
-**Step 9.3.** It falls in no exception category. It is closest to the
-commonly accepted "BUG_ON → WARN + error on a user-reachable path"
-hardening.
-
-**Step 9.4.** This removes a kernel crash point that userspace has
-demonstrably reached twice recently. The change is tiny and essentially
-free of risk, and its precondition (no socket AIO) is satisfied in 7.3.
-Even though the known triggers are already fixed here, I lean toward
-including it, because it prevents a crash for any future bug of the same
-kind.
+- **9.1 Evidence.**
+  - For: a real, reproducible oops present since about v4.5. Mainline's
+    only fix for it is this removal, because the targeted fix was
+    dropped. The patch applies cleanly and only deletes code.
+  - Against: the trigger needs root and a debugfs-enabled build. The
+    commit message misdescribes the bug. Users lose a debugfs file, but
+    debugfs is not ABI.
+- **9.2 Stable rules checklist.**
+  1. Obviously correct and tested: PASS (pure removal, in mainline since
+     `v7.4-rc1`).
+  2. Fixes a real bug: PASS (the divide-by-zero).
+  3. Important issue: PASS, at the low end (an oops, root only).
+  4. Small and contained: PASS (−50 lines, one file).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category.** Record: none applies.
+- **9.4 Decision.** Record: backport. It is a harmless pick that removes
+  a real crash and is the only upstream fix for it.
 
 ## Verification
 
-- [Phase 1] Read the full upstream commit ee1972def665f with `git show`:
-  tags are as listed, with no Reported-by, Fixes or Cc: stable.
-- [Phase 2] Checked the diff against net/socket.c:798-808 in this tree:
-  the context is identical. Confirmed `DEBUG_NET_WARN_ON_ONCE` is
-  defined in include/net/net_debug.h:152/155.
-- [Phase 2] `grep EIOCBQUEUED fs/read_write.c`: BUG_ONs at lines 494,
-  596 and 829 exist in this tree.
-- [Phase 3] `git blame -L 803,803 net/socket.c`: the line came from
-  d8725c86aebaf (Al Viro, 2014).
-- [Phase 3] `git merge-base --is-ancestor`: 73e594c19b4f, fcc77d33a34c,
-  1b784140474e, 599bd19bdc4c and d8725c86aeba are all in HEAD.
-- [Phase 3] `git describe --contains`: fcc77d33a34c is in v7.2-rc1,
-  73e594c19b4f in v7.3-rc2, 2cf81fc9505b1 (TX_RING overflow) in
-  v7.3-rc6, and ee1972def665f in v7.4-rc1.
-- [Phase 3] Read the 2cf81fc9505b1 message: it describes a reproducer
-  that hits this exact BUG on 7.3-rc4, with a CAP_NET_RAW panic risk.
-- [Phase 3] MAINTAINERS: Willem de Bruijn is an M: of NETWORKING
-  [SOCKETS], which includes net/socket.c.
-- [Phase 4] `b4 dig -a`: a single v1 "[PATCH net-next]".
-- [Phase 4] `b4 dig -m`: the thread is the patch plus the patchwork-bot
-  applied notice only. No review discussion, no NAK, no stable
-  nomination.
-- [Phase 4] ~/stable-queue grep: this commit is in no queue or release.
-  Both PF_PACKET trigger fixes are in several stable releases.
-- [Phase 5] `git grep EIOCBQUEUED net/ drivers/net/ crypto/`: no sendmsg
-  handler returns it. The algif hits are recvmsg-side.
-- [Phase 5] `grep sock_sendmsg_nosec/__sock_sendmsg net/socket.c`:
-  callers at lines 815, 838, 1266, 2281, 2710 and 2713.
-- [Phase 6] `git format-patch | git apply --check` on v7.3.6: applies
-  cleanly.
-- UNVERIFIED: whether any other sendmsg handler in 7.3.6 can still wrap
-  its return value to -529. I did not audit all of them exhaustively.
+- [Phase 1] Read the commit tags: no Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Read the wrapper in `debugfs.h:14-27`: it passes `min(count,
+  255)` to the handler.
+- [Phase 2] Read `hex2bin` in `lib/hexdump.c`: it returns 0 when the
+  length is 0, so the divide by `nbytes` is reached.
+- [Phase 3] `git log -S num_repeats`: the code was introduced by
+  43413a975d06e in 2015.
+- [Phase 3] Found the upstream commit as b154c5bdb7284 on
+  `origin/master`; it is in `v7.4-rc1` and later.
+- [Phase 4] `b4 dig -a`: only v1 of the patch exists. `b4 dig -m`: the
+  thread has 16 messages and no replies.
+- [Phase 4] `lei` found the iwlwifi-fixes 1/5 zero-divisor patch. Its
+  subject is not in mainline, and there is no `!nbytes` guard in this
+  tree.
+- [Phase 6] `git describe` shows `v7.3.6`. The patch applies with
+  offsets, and no `indirection_tbl` references remain afterwards.
+- [Phase 5] `hex2bin` and `netdev_rss_key_fill` are still used
+  elsewhere, so the removal leaves nothing unused.
+- UNVERIFIED: why the iwlwifi-fixes 1/5 patch was dropped. The likeliest
+  reason is that this removal superseded it, but I found no message
+  saying so.
+- UNVERIFIED: which distributions build with `CONFIG_IWLWIFI_DEBUGFS`,
+  and whether arbitrary queue indices sent to the firmware cause further
+  problems. Neither affects the verdict.
+- NOT DONE: I did not build the change.
 
 **YES**
 
- net/socket.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../net/wireless/intel/iwlwifi/mvm/debugfs.c  | 50 -------------------
+ 1 file changed, 50 deletions(-)
 
-diff --git a/net/socket.c b/net/socket.c
-index ed89e3b130afd..e657038e66900 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -800,7 +800,10 @@ static inline int sock_sendmsg_nosec(struct socket *sock, struct msghdr *msg)
- 	int ret = INDIRECT_CALL_INET(READ_ONCE(sock->ops)->sendmsg, inet6_sendmsg,
- 				     inet_sendmsg, sock, msg,
- 				     msg_data_left(msg));
--	BUG_ON(ret == -EIOCBQUEUED);
-+	if (unlikely(ret == -EIOCBQUEUED)) {
-+		DEBUG_NET_WARN_ON_ONCE(1);
-+		ret = -EIO;
-+	}
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
+index e6b9896dc4ac3..87060de48df7d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
+@@ -1211,53 +1211,6 @@ iwl_dbgfs_scan_ant_rxchain_write(struct iwl_mvm *mvm, char *buf,
+ 	return count;
+ }
  
- 	if (trace_sock_send_length_enabled())
- 		call_trace_sock_send_length(sock->sk, ret, 0);
+-static ssize_t iwl_dbgfs_indirection_tbl_write(struct iwl_mvm *mvm,
+-					       char *buf, size_t count,
+-					       loff_t *ppos)
+-{
+-	struct iwl_rss_config_cmd cmd = {
+-		.flags = cpu_to_le32(IWL_RSS_ENABLE),
+-		.hash_mask = IWL_RSS_HASH_TYPE_IPV4_TCP |
+-			     IWL_RSS_HASH_TYPE_IPV4_UDP |
+-			     IWL_RSS_HASH_TYPE_IPV4_PAYLOAD |
+-			     IWL_RSS_HASH_TYPE_IPV6_TCP |
+-			     IWL_RSS_HASH_TYPE_IPV6_UDP |
+-			     IWL_RSS_HASH_TYPE_IPV6_PAYLOAD,
+-	};
+-	int ret, i, num_repeats, nbytes = count / 2;
+-
+-	ret = hex2bin(cmd.indirection_table, buf, nbytes);
+-	if (ret)
+-		return ret;
+-
+-	/*
+-	 * The input is the redirection table, partial or full.
+-	 * Repeat the pattern if needed.
+-	 * For example, input of 01020F will be repeated 42 times,
+-	 * indirecting RSS hash results to queues 1, 2, 15 (skipping
+-	 * queues 3 - 14).
+-	 */
+-	num_repeats = ARRAY_SIZE(cmd.indirection_table) / nbytes;
+-	for (i = 1; i < num_repeats; i++)
+-		memcpy(&cmd.indirection_table[i * nbytes],
+-		       cmd.indirection_table, nbytes);
+-	/* handle cut in the middle pattern for the last places */
+-	memcpy(&cmd.indirection_table[i * nbytes], cmd.indirection_table,
+-	       ARRAY_SIZE(cmd.indirection_table) % nbytes);
+-
+-	netdev_rss_key_fill(cmd.secret_key, sizeof(cmd.secret_key));
+-
+-	mutex_lock(&mvm->mutex);
+-	if (iwl_mvm_firmware_running(mvm))
+-		ret = iwl_mvm_send_cmd_pdu(mvm, RSS_CONFIG_CMD, 0,
+-					   sizeof(cmd), &cmd);
+-	else
+-		ret = 0;
+-	mutex_unlock(&mvm->mutex);
+-
+-	return ret ?: count;
+-}
+-
+ static ssize_t iwl_dbgfs_inject_packet_write(struct iwl_mvm *mvm,
+ 					     char *buf, size_t count,
+ 					     loff_t *ppos)
+@@ -1933,8 +1886,6 @@ MVM_DEBUGFS_READ_WRITE_FILE_OPS(scan_ant_rxchain, 8);
+ MVM_DEBUGFS_READ_WRITE_FILE_OPS(fw_dbg_conf, 8);
+ MVM_DEBUGFS_WRITE_FILE_OPS(fw_dbg_clear, 64);
+ MVM_DEBUGFS_WRITE_FILE_OPS(dbg_time_point, 64);
+-MVM_DEBUGFS_WRITE_FILE_OPS(indirection_tbl,
+-			   (IWL_RSS_INDIRECTION_TABLE_SIZE * 2));
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_packet, 512);
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie, 512);
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie_restore, 512);
+@@ -2134,7 +2085,6 @@ void iwl_mvm_dbgfs_register(struct iwl_mvm *mvm)
+ 	MVM_DEBUGFS_ADD_FILE(fw_dbg_clear, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(dbg_time_point, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(send_echo_cmd, mvm->debugfs_dir, 0200);
+-	MVM_DEBUGFS_ADD_FILE(indirection_tbl, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_packet, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie_restore, mvm->debugfs_dir, 0200);
 -- 
 2.53.0
 
