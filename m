@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873536;
-	b=1d8j10D+PLCIWXQ3T1G2ib0exvnXnpaswpHOR4+bnpCWTxUDhdaStot3KEu1EHicSwbs
-	 VO+DkO0IPi77wIsRaNJKQO/TvcGR3twPYMwINH+K2CollSLZnn2bHLCBds7jiq+GrVHU2
-	 MdNw/uNgpcl4bU8e/5YklHxT5tvPrEaVBpR23O2R964rnwSvYD8CIvSoBMizh8kzwJefN
-	 erDk1yHlQQXbx2Q9vVuovgFYIefhwz6CZSbLOR8bWuFTAzC9DFbdDCafjksqn/xgVd3Ie
-	 gUHliUowUghTQlsRmCNt+6D38ofpYEZEZBSk+LGOwqWqz8q7SQ9ZhLTfcygASDbLUHw==
+	t=1797873546;
+	b=VoY966HPAxn/USjzi/39zB4UABVxmnOOf1yArv7GKpqPDpl7qYeqFp6okS1yHkCAxpTk
+	 +k7jzNM6l7GLC/kmdwQG2Yeut8Gyint1A9xLco0mlwaTTGoynytrWL6m5TyXAF5dzi+t2
+	 UU/7M2L9Pz4c0CbvNSp1u43hbGu0XoDMKL0jiWDXYlPA0h2Rp3d5L5n8wABFRXvkoXtQj
+	 +7Arqz5wryb1eBnaUDM/2Iu0vyQaf2OQZxAb0GGww55X7Wv9EWdSFGHciWtFqu2LK/nzX
+	 HydiWX5QMpJg9EEn5q+gN232oPkkMZDNk41CntDsRRAQswR4O/NZZMmlvUt4IBDsBHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=j9aK5bf1p5svZkdMUb6oO7eqDZGmhJas8XrlVpJ7URE=;
-	b=DmTWAuIrjp0m9LJM0CiRDXmI5IvUIYtL3nIoWZMFBh9nt+KTVmQl/h6zbUuA4bs5VZxy
-	 ozhre9gIFk0l6fqrwEWYKytEHqO45hwdxgFscn14FRDYleZ8d1qGt6yQrP6o6m6P21Kw0
-	 Yx6TONV2vPYq5dLCiPDtRyPoz6JG4bswxiY7Eed8rVbff2kKdA0OfpIVNMfcnwwHcV5xv
-	 PCE8m63Ne5J0TNjF3QhS07TgahzqNBFOxEglwnZYAhSMJvnoopHH82dDvSqJxfNSwQoHK
-	 KLKw5Eq7xYOoN9ZuMdW600dT6Vdh6ZhRbkxJAmUpR+2fzdEc5ySoT62N6uoPSLtTgEw==
+	bh=0y4iuJ/PIkzqzEZm6KJcRak0WZoCd422ydHwjJnqhwg=;
+	b=eJlj3ISSAZq+CbwTn4wo+1iLdH+wmM4fQegMO0Xd6Vo6ptHshw86BvsegbnXuLElMK6S
+	 9r8kfgKxaz3HuwUFOOyzanNOoYu8HIVPSAwfruKmtPJ0g8jALjr347zHAbcsO5de1ilfM
+	 6t7gHg38g4QBDKfdwnXkAun+M8bXrpQa6V3JeFxglsMwIiqULnp1wNLoG9L+UqUMMtsjV
+	 kiMd54i+1BANhu32zsVSZojd+0bU3tLsITqrxyhaqI/eieY1AbbO9PBoIfON1L7kYYiuT
+	 YiHdeBADuUo+ke10t6rFNXuXho7U0GUC6c8bgqORkswaeVYPXnJv2mDFMB4cgDjWOsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js4vhjZ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fn/7TD1c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83597607541B;
-	Mon, 21 Dec 2026 17:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7116606C898;
+	Mon, 21 Dec 2026 17:19:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js4vhjZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB8F1F008B5;
-	Mon, 21 Dec 2026 17:18:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fn/7TD1c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38D91F000D9;
+	Mon, 21 Dec 2026 17:19:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873536;
-	bh=j9aK5bf1p5svZkdMUb6oO7eqDZGmhJas8XrlVpJ7URE=;
+	s=k20260515; t=1797873546;
+	bh=0y4iuJ/PIkzqzEZm6KJcRak0WZoCd422ydHwjJnqhwg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=js4vhjZ5S+uVl/ko1OHiuESIq0F5SIzOeEz6x1+jKtH/VjWJ5+l//E18Zpgzel+HB
-	 GD3l3Atp7G5ONltGSBa1JrHmuCoSMPB4Z2Kd64hRELALnlaBvCmyYpwVU1spziBXdG
-	 MHwSvdALK+dpT278z0mzue/oljtc4EGdMcUWkIv+WXjKL8jdr5e7vHIGW//KdK55Nh
-	 WILQe4M7LLLPk/ZugBM+C7OM6zg9EYjaoIu/14oCYUWDBHOUCXeHelM95TsiKx4Jh1
-	 CRenHARr50dAz90BXr4bEuc5ltF9PNKFpalxkkIkTa8zq4mxOWoxoHr5Gg0RNRQMjO
-	 qluuD0Lm4FNZA==
+	b=fn/7TD1cqT5Dguq7K1JyrThxdentj2fKtR+WdAh4yyAER3K4Cm0TKWVg+nDitufRQ
+	 TBENY9bzGF4YEltIw5Ft54Pvo+8r5TeTWBnkxaOecT0IjwJQOa5P3LMHEMpjTnIqwY
+	 KEAx4uXG5rkQBWu33fNE+McsRB8rPnlLB3aN4u/U8O2ohqCDImvFueQYhGJJzoQFgZ
+	 VJQixaj3wZAj9djUuOhADNDKro943pSsuN1f8SrG+ih4qXXMWMqYievKZ4DocCXBBU
+	 Cm6Qk8S3y650Ve7mZ460NvCr7lvwT0rcHeMA9eBH0uEV+2mhC7JkU/QVN9c4yevXPp
+	 eW3oWTbcQCbtg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jin Li <jinli@lanxincomputing.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: net: forwarding: bridge_vlan_mcast: Allow default startup query interval to vary by HZ
-Date: Mon, 21 Dec 2026 11:51:38 -0500
-Message-ID: <20261221171316.1184659-183-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mvm: validate BAID from FW
+Date: Mon, 21 Dec 2026 11:51:43 -0500
+Message-ID: <20261221171316.1184659-188-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,204 +76,218 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jin Li <jinli@lanxincomputing.com>
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-[ Upstream commit 9e2ba4a17735de011acf3ba3f6af977d29da5ff4 ]
+[ Upstream commit 5c0c0c189bc74c599cb6ed4a7ad8651c75994ecc ]
 
-The mcast_startup_query_interval default value is calculated as
-125 * HZ / 4. With CONFIG_HZ=250, this results in 3124 instead of
-3125 due to integer truncation. The test currently hardcodes 3125,
-which fails on kernels built with CONFIG_HZ=250.
+The BAID from the ADD_STA response is used to access mvm->baid_map[]
+without an upper bound check.
+Check and reject an invalid value.
 
-Allow a +/- 1 tolerance for the default value check to account for
-this rounding, while still catching genuine regressions in the
-default value.
-
-Signed-off-by: Jin Li <jinli@lanxincomputing.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261022103023.834927-1-jinli@lanxincomputing.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Link: https://patch.msgid.link/20260923160318.22624c6dfa10.I9a99a140ab72cb1790a03a130ae7c8aa93cfac01@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It changes only the
-selftest, it fixes a test failure on every kernel built with
-`CONFIG_HZ=250`, and it applies cleanly.
+## Analysis: wifi: iwlwifi: mvm: validate BAID from FW (upstream
+5c0c0c189bc74) for the v7.3.6 tree
 
-## Phase 1: Commit message
+**Phase 1: Commit message**
+- 1.1 Record: subsystem `wifi: iwlwifi: mvm`; verb "validate"; intent is
+  to bound-check the BAID that firmware returns in the ADD_STA response
+  before it is used to index `mvm->baid_map[]`.
+- 1.2 Record: tags are the author's SoB (Shahar Tzarfati, Intel), Link:
+  to the patch.msgid, and the SoB of iwlwifi maintainer Miri Korenblit.
+  There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- 1.3 Record: the bug is that the BAID from the ADD_STA response indexes
+  `baid_map[]` without an upper bound check. No crash trace or version
+  information is given.
+- 1.4 Record: this is not hidden; it is plainly a bounds-check fix for
+  an out-of-bounds index.
 
-- **1.1 Subject.** Record: [selftests: net: forwarding:
-  bridge_vlan_mcast] [Allow] the default `mcast_startup_query_interval`
-  check to vary with HZ, which fixes a false failure in the test.
-- **1.2 Tags.** Record: Signed-off-by Jin Li (the author); Reviewed-by
-  Ido Schimmel (bridge/forwarding selftest reviewer); Link to
-  patch.msgid.link 20261022103023.834927-1-jinli@lanxincomputing.com;
-  Signed-off-by Jakub Kicinski (netdev maintainer). There are no Fixes:,
-  Reported-by:, Tested-by: or Cc: stable tags.
-- **1.3 Body.** Record: the kernel's default is `125 * HZ / 4` jiffies,
-  and it is reported in USER_HZ clock ticks. With HZ=250 the value comes
-  out as 3124, but the test hardcodes 3125, so it fails on every HZ=250
-  kernel. The fix accepts 3124 to 3126.
-- **1.4 Hidden fix?** Record: it isn't hidden. It openly fixes a false
-  failure in the test. The kernel is correct; the test's expected value
-  is wrong.
+**Phase 2: Diff**
+- 2.1 Record: one file, `mvm/sta.c`, +6/-2 (two of those lines are the
+  copyright year). It touches only `iwl_mvm_fw_baid_op_sta()`. It is a
+  single-function surgical change.
+- 2.2 Record: before the patch, `return u32_get_bits(status,
+  IWL_ADD_STA_BAID_MASK)` could return 0..127. After it, the value is
+  stored in `ret`, and if `start && ret >= ARRAY_SIZE(mvm->baid_map)`
+  the function prints a rate-limited `IWL_FW_CHECK` error and returns
+  -EINVAL.
+- 2.3 Record: this is an out-of-bounds fix.
+  - `IWL_ADD_STA_BAID_MASK` is 0x7F00 (`fw/api/sta.h:199`), so values up
+    to 127 are possible.
+  - `baid_map` is `[IWL_MAX_BAID]`, which is 32 (`mvm.h:1225`,
+    `datapath.h:494`).
+  - In `iwl_mvm_sta_rx_agg()` an out-of-range BAID reaches
+    `baid_data->rcu_ptr = &mvm->baid_map[baid]`,
+    `WARN_ON(rcu_access_pointer(mvm->baid_map[baid]))` and
+    `rcu_assign_pointer(mvm->baid_map[baid], baid_data)`. That is an OOB
+    read plus an OOB pointer write into the fields of `struct iwl_mvm`
+    after the array: `drop_bcn_ap_mode`, then `cs_tx_unblock_dwork`, a
+    `delayed_work` that holds a function pointer and a timer.
+  - The stop path later reads and frees `baid_map[baid]` with the same
+    bad index.
+- 2.4 Record: the fix is obviously correct. It mirrors the identical
+  existing check in sibling `iwl_mvm_fw_baid_op_cmd()` (`baid >=
+  ARRAY_SIZE(mvm->baid_map)` at sta.c:2853). The -EINVAL return goes
+  through the existing `baid < 0` → `out_free` path, which frees the
+  preallocated `baid_data`, so nothing leaks.
+  - Small residual risk: the check also applies to old-RX-API devices on
+    start. If their firmware ever set BAID bits ≥ 32 on success, BA
+    sessions would now be refused. I could not verify this; mainline
+    carries the same risk.
 
-## Phase 2: Diff analysis
+**Phase 3: Git history**
+- 3.1 Record: blame points to 0f3a4e480c6ab5 ("iwlwifi: mvm: refactor
+  iwl_mvm_sta_rx_agg()", in v5.19 per `git describe --contains`). The
+  unchecked BAID use goes back to the original new-RX-API reorder code,
+  so it has been in this tree for many releases.
+- 3.2 Record: there is no Fixes: tag. The functional origin is
+  0f3a4e480c6ab5, which is present here.
+- 3.3 Record: the patch is 14/15 of an iwlwifi-next series, "updates -
+  2026-09-23". Sibling "validate from FW" hardening patches in that
+  series include `ce9a74d575297` (mpdu len) and `e8fa92f169ff5` (TAS).
+  None of them is a prerequisite; this patch is standalone.
+- 3.4 Record: the author is an Intel iwlwifi developer, and the patch
+  was applied by the iwlwifi maintainer.
+- 3.5 Record: the only dependency is `IWL_FW_CHECK` with format args
+  (568db7fd27fad), which is present in `fw/dbg.h:339`. `git apply
+  --check` on v7.3.6 reports APPLIES.
 
-- **2.1 Scope.** Record: one file,
-  `tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh`, +2/-1,
-  in `vlmc_startup_query_test()`. Test-only, surgical.
-- **2.2 Flow.** Record: the jq filter `== 3125` becomes `>= 3124 and <=
-  3126`. Nothing else changes. The later steps still set the interval to
-  100 and then restore 3125 explicitly (line 411).
-- **2.3 Mechanism.** Record: the expected test value ignored integer
-  truncation. I worked it through with the tree's
-  `jiffies_to_clock_t()`. With HZ=250, `TICK_NSEC %
-  (NSEC_PER_SEC/USER_HZ)` is not 0, so it uses `div_u64(7812 * 4000000,
-  10000000)`, which gives 3124. With HZ=100, 300 or 1000 the result is
-  3125.
-- **2.4 Quality.** Record: obviously correct, and the window is still
-  tight enough to catch real regressions. It has no effect on the kernel
-  at runtime.
+**Phase 4: Mailing list**
+- 4.1 Record: `b4 dig -a` finds only v1, [PATCH iwlwifi-next 14/15]. The
+  `lei` thread query returned only the series patches, with no review
+  replies, NAKs or stable discussion.
+- 4.2 Record: the patch went to linux-wireless via the iwlwifi
+  maintainer.
+- 4.3 Record: not applicable; there is no bug report.
+- 4.4 Record: other series members are features or independent hardening
+  patches, and none is needed.
+- 4.5 Record: no stable-specific discussion found.
 
-## Phase 3: Git history
+**Phase 5: Semantics**
+- 5.1 Record: `iwl_mvm_fw_baid_op_sta()` is modified.
+- 5.2 Record: the call chain is `iwl_mvm_fw_baid_op()` →
+  `iwl_mvm_sta_rx_agg()` → mac80211's AMPDU RX start. That runs every
+  time a peer starts an RX block-ack session, a routine part of
+  802.11n/ac/ax traffic. The STA path is taken when firmware lacks
+  `BAID_ML_SUPPORT`.
+- 5.3 Record: the callee is `iwl_mvm_send_cmd_pdu_status`, and the
+  response status comes from firmware.
+- 5.4 Record: the trigger is a firmware response (a bug or a compromised
+  device), not a direct userspace input.
+- 5.5 Record: the RX paths already bound-check BAID (`rxmq.c:655` has
+  `WARN_ONCE(baid >= IWL_MAX_BAID)`), as does the cmd path. The ADD_STA
+  path was the only unchecked consumer.
 
-- **3.1 Blame.** Record: lines 383–388 come from bdf1b2c05e09b2 (Nikolay
-  Aleksandrov, 2021-11, first released in v5.17). The `125 * HZ / 4`
-  default dates from eb1d16414339 (original bridge multicast code). So
-  the test has failed on HZ=250 since v5.17.
-- **3.2 Fixes: tag.** Record: none. The effective origin is
-  bdf1b2c05e09b2, and it is in this tree.
-- **3.3 File history.** Record: recent changes to the file
-  (ae743a8ca8dbd, 529dbe762de03, efaa71faf2123, and others) don't touch
-  these lines. The patch is standalone, not part of a series.
-- **3.4 Author.** Record: Jin Li is an occasional contributor. The patch
-  was reviewed by Ido Schimmel, who effectively maintains these tests.
-- **3.5 Dependencies.** Record: none. The patch only edits a jq
-  expression.
+**Phase 6: Local tree**
+- 6.1 Record: the tree is v7.3.6. The buggy code is present, identical
+  to mainline's parent (sta.c:2795).
+- 6.2 Record: the patch applies cleanly.
+- 6.3 Record: there is no prior BAID fix in this tree (the BAID grep
+  over v7.2..HEAD came back empty).
 
-## Phase 4: Mailing list
+**Phase 7: Subsystem**
+- 7.1 Record: Intel WiFi driver; IMPORTANT tier, given widely deployed
+  laptop hardware.
+- 7.2 Record: actively developed, with an ongoing firmware-input
+  hardening effort.
 
-- **4.1 Discussion.** Record: `b4 dig -a` found v1 (2026-10-09) and v2
-  (2026-10-22, net-next); the applied version is v2. On v1, Ido asked
-  for the `[PATCH net-next]` prefix "given that this never worked" and
-  for tab-folded indentation, and v2 made those changes. On v2, Ido gave
-  his Reviewed-by. The patchwork bot confirmed it was applied.
-- **4.2 Reviewers.** Record: the netdev maintainers, Shuah Khan, netdev
-  and linux-kselftest were all on Cc.
-- **4.3 Bug report.** Record: no separate report exists; the author hit
-  the failure directly.
-- **4.4 Related patches.** Record: none; this is a single patch.
-- **4.5 Stable discussion.** Record: none found. Ido routed it to net-
-  next because the test never passed on HZ=250, which is netdev's net vs
-  net-next policy. Nobody raised a stable objection.
+**Phase 8: Impact and risk**
+- 8.1 Record: affects users of iwlmvm devices (9000/22000-class hardware
+  and older firmware without `BAID_ML_SUPPORT`).
+- 8.2 Record: the trigger is firmware returning BAID ≥ 32. It is rare,
+  and an unprivileged user cannot cause it directly.
+- 8.3 Record: the failure is a kernel memory write past the array into a
+  `delayed_work`, i.e. memory corruption. Severity is HIGH when it
+  triggers.
+- 8.4 Record: benefit is medium (hardening against memory corruption).
+  Risk is very low (a 4-line check mirroring existing code). Precedent
+  supports it: the analogous iwlwifi firmware-input OOB fixes (SMEM lmac
+  parsing, and the mld "validate sta_mask before ffs()" fix that became
+  CVE-2026-64255) were treated as stable/CVE material.
 
-## Phase 5: Code semantics
-
-- **5.1–5.4 Reachability.** Record: the default is set at
-  `net/bridge/br_multicast.c:4196` (`125 * HZ / 4`) and reported through
-  `jiffies_to_clock_t()` in `br_vlan_options.c:441`. The patch only
-  affects how the test reads that value; no kernel code path changes.
-- **5.5 Similar patterns.** Record: only line 386 checks a hardcoded HZ-
-  dependent default in this file.
-
-## Phase 6: Local tree
-
-- **6.1 Code present?** Record: the tree is v7.3.6 and contains the
-  hardcoded `== 3125` at line 386. 9e2ba4a17735d is not an ancestor of
-  HEAD.
-- **6.2 Apply.** Record: `git apply --check` of the upstream patch
-  succeeds, so it applies cleanly.
-- **6.3 Related fixes.** Record: none are already in the tree.
-
-## Phase 7: Subsystem
-
-- **7.1 Subsystem.** Record: net selftests (bridge VLAN multicast).
-  PERIPHERAL as far as runtime is concerned, but these tests are part of
-  stable validation.
-- **7.2 Activity.** Record: the file is actively maintained.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** Record: anyone running net forwarding
-  selftests on a kernel built with `CONFIG_HZ=250`. That is the Kconfig
-  default HZ, so it covers many distro builds and the CI systems that
-  test stable.
-- **8.2 Trigger.** Record: deterministic. The test fails on every run on
-  an HZ=250 kernel.
-- **8.3 Severity.** Record: LOW to MEDIUM. It is a false test failure
-  with no kernel misbehavior, but it adds noise to stable test results
-  and can hide real regressions.
-- **8.4 Risk and benefit.** Record: the risk is essentially zero (a
-  2-line change to a test). The benefit is that a persistent false
-  failure disappears from stable validation. The trade-off clearly
-  favors backporting.
-
-## Phase 9: Synthesis
-
-- **For:** it fixes a deterministic false failure on a very common
-  configuration, it's tiny and obviously correct, the right reviewer
-  approved it, it applies cleanly, and it can't cause a runtime
-  regression. Stable trees regularly take selftest fixes like this.
-- **Against:** no runtime bug is fixed, and the maintainer called it
-  net-next material because the test "never worked" (a netdev policy
-  call, not a stable NAK).
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS.
-  2. Real bug: PASS. The selftest is wrong on HZ=250.
-  3. Important: PASS, under the test-fix category. It isn't a runtime
-     fix, but it keeps stable validation reliable.
-  4. Small: PASS (+2/-1).
+**Phase 9: Synthesis**
+- For backporting:
+  - It is a real OOB write path.
+  - It is tiny and mirrors the existing check in the sibling function.
+  - It applies cleanly.
+  - The buggy code has been here since v5.19.
+- Against backporting:
+  - The trigger needs firmware misbehaviour.
+  - Nobody has reported hitting it.
+- Unresolved: whether old firmware ever sets the high BAID bits (I
+  consider it unlikely).
+- Stable rules checklist:
+  1. Obviously correct: PASS.
+  2. Real bug: PASS, an unchecked index into a 32-entry array with a
+     7-bit value.
+  3. Important: PASS, memory corruption when triggered.
+  4. Small: PASS.
   5. No new features: PASS.
   6. Applies: PASS.
-- **Exception category:** test-only fix, the same zero-risk kind as a
-  build or documentation fix.
+- Exception category: none applies; it stands as a plain bug fix.
 
-## Verification
+**Verification**
+- [Phase 1] Parsed tags from `git show 5c0c0c189bc74`. There is no
+  Reported-by, Fixes or stable tag.
+- [Phase 2] Confirmed the mask is 0x7F00 in `fw/api/sta.h:199`,
+  `baid_map[IWL_MAX_BAID]` at `mvm.h:1225`, and `IWL_MAX_BAID` = 32.
+  Read the OOB write sites in `iwl_mvm_sta_rx_agg()` and the fields
+  after `baid_map`.
+- [Phase 3] `git blame`: the line comes from 0f3a4e480c6ab5 (v5.19).
+  `IWL_FW_CHECK` exists in `fw/dbg.h`. `git apply --check` succeeds on
+  v7.3.6.
+- [Phase 4] `b4 dig -a`: single v1, patch 14/15. The `lei` thread query
+  found no replies or objections.
+- [Phase 5] Read `rxmq.c`: the RX paths already bound-check BAID, and
+  the cmd path does too (sta.c:2853).
+- [Phase 6] `git describe HEAD` = v7.3.6; no related BAID fix found in
+  v7.2..HEAD.
+- [Phase 8] Precedent comes from the memory index: the iwlwifi SMEM OOB
+  and mld sta_mask (CVE-2026-64255) records.
+- UNVERIFIED: whether pre-9000 firmware sets BAID bits ≥ 32 in
+  successful ADD_STA responses, which would be a regression trigger.
+  Mainline has the same exposure.
 
-- [Phase 1] Parsed the tags in `git show 9e2ba4a17735d`: Reviewed-by Ido
-  Schimmel, SoB Kuba, Link present, no Reported-by or Fixes.
-- [Phase 2] Checked `jiffies_to_clock_t()` in `kernel/time/time.c`: with
-  HZ=250 it takes the `div_u64` branch, and 7812 jiffies give 3124.
-- [Phase 2] `net/bridge/br_multicast.c:4196` contains `125 * HZ / 4`;
-  `br_vlan_options.c:441` reports the value with `jiffies_to_clock_t`.
-- [Phase 3] `git blame` puts lines 383–388 in bdf1b2c05e09b2 (2021-11,
-  first in a v5.17 merge).
-- [Phase 3] `git log -S` traces the `125 * HZ / 4` default to
-  eb1d16414339.
-- [Phase 4] `b4 dig -a` found v1 (10-09) and v2 (10-22); v2 was applied.
-- [Phase 4] Read the thread mbox: Ido's v1 review asked for net-next
-  ("never worked") and indentation fixes, and he gave Reviewed-by on v2.
-  No NAKs.
-- [Phase 6] `git describe` is v7.3.6. 9e2ba4a17735d is not an ancestor
-  of HEAD, and `git apply --check` succeeds.
-- UNVERIFIED: I didn't check whether a specific CI system (LKFT,
-  KernelCI) actually reports this failure on stable.
-
-This is a tiny, zero-risk selftest fix for a failure that happens every
-time on `CONFIG_HZ=250` kernels, and it applies cleanly to this tree.
+The fix is a 4-line bounds check that closes an out-of-bounds pointer
+write into `struct iwl_mvm`. It matches the checks already on the other
+BAID consumers and applies cleanly to this tree.
 
 **YES**
 
- tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/mvm/sta.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh b/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
-index c4cd2078a8db7..c07c2af5df943 100755
---- a/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
-@@ -383,7 +383,8 @@ vlmc_startup_query_test()
- 
- 	echo -n $goutput |
- 		jq -e ".[].vlans[] | select(.vlan == 10 and \
--					    .mcast_startup_query_interval == 3125) " &>/dev/null
-+					    .mcast_startup_query_interval >= 3124 and \
-+					    .mcast_startup_query_interval <= 3126) " &>/dev/null
- 	check_err $? "Wrong default mcast_startup_query_interval global vlan option value"
- 	log_test "Vlan mcast_startup_query_interval global option default value"
- 
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/sta.c b/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
+index 2d0811be73462..a66128a62546b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
+ /*
+- * Copyright (C) 2012-2015, 2018-2025 Intel Corporation
++ * Copyright (C) 2012-2015, 2018-2026 Intel Corporation
+  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
+  * Copyright (C) 2016-2017 Intel Deutschland GmbH
+  */
+@@ -2792,7 +2792,11 @@ static int iwl_mvm_fw_baid_op_sta(struct iwl_mvm *mvm,
+ 		if (WARN_ON(start && iwl_mvm_has_new_rx_api(mvm) &&
+ 			    !(status & IWL_ADD_STA_BAID_VALID_MASK)))
+ 			return -EINVAL;
+-		return u32_get_bits(status, IWL_ADD_STA_BAID_MASK);
++		ret = u32_get_bits(status, IWL_ADD_STA_BAID_MASK);
++		if (IWL_FW_CHECK(mvm, start && ret >= ARRAY_SIZE(mvm->baid_map),
++				 "invalid BAID %d from FW\n", ret))
++			return -EINVAL;
++		return ret;
+ 	case ADD_STA_IMMEDIATE_BA_FAILURE:
+ 		IWL_WARN(mvm, "RX BA Session refused by fw\n");
+ 		return -ENOSPC;
 -- 
 2.53.0
 
