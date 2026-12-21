@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797826464;
-	b=JJaKaiIYxhn2PsGTzUkskDQxxfQaAqGa5hv0Tw10QUmfbkrxA1C8cyBYoSsdLYtyIZui
-	 P4RiNEcluwQDDtey6Xj/xNE3mgtJNvnZ/Jdszui2v2ek57DfjGbcGBJlErvUPldM5ABN8
-	 Cqa2KVqIpoAUworS2hQGH5qkZwRAF+dxieEW08q/Dn80svtmlrv3LFnzbk+ZsSqP6zgAq
-	 PQIrYUX5BBKBxuGN+ZiyeNtHvZT5CswmOK4/iVBH/nawRp95ENgXMnR9aZt9OLiaM+qde
-	 elNSf8OETlSRiMp9meDiDt74I+KhMYVRuVH9gNdTnChTfl13zC3+hlgS+eg03YPJd6Q==
+	t=1797828282;
+	b=yLaWbYbhBNUT8L/F5oTJsWpPBdR3DffzQg5HPkTo8cXfLvyo6FZJeqaTIjqTm643kIS8
+	 dT2fuPO/bAeXfmd+enynmO3tYTx03GbUbRzVLX6qt2eJpeVUd4RXDija+zpjM7BrwsL/p
+	 iCoC+fcRVLVqXl4OSsrMfRN9GSVVUrq+dstnq4PqmG4+qgy3rpZllRm854OSynnxDKBpe
+	 sAr6IoptsdJfe7uAoB59glZPNsWvioSv9Zer4bxSTVu4Vg1c1Y6Cayi0xDKBsKXCmzvrr
+	 LCVQ+4z8GzRMGlNXzL0ugP7zLzIKfQnpAJ0rcH8n+Ip1wXE3/8k9Fp/zTbRTZgLXdXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797826464;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=mZdTsBFqmgsX/ut3RKozhjyGPuV+KWnqouIH1UhLAYs=;
-	b=dhUE7mYoPB4j8XJWmh20OQxaDboBjVvn4S/rLeoAv1FQgAHb2np8zuTCPDm5KFoWiUl0
-	 xVWs68vwbRpc08JggC+0gGYCnFf1Pj/r4stEoV1bzxVnM2cC9sdkEW8COiwoasvYpnbM/
-	 8wj/H/BgRTwjMxpAntholw/8qlmTSwq5MmCoeXKJ6p3mf7feX2KQxQgLoBZpFqcFFEvGd
-	 3ZmG9VO/hyztD0vkikGLY8P697jdClnR1cLfFfhHoQJ6hNiS+wRGUkLrr6u9bzwy/MeeU
-	 kpyeNL9zQP5a+HpXQHGtBChBLdQgNBl7NDJwLB7cUmcPKFUEiX3NSHpZA2+G9C1lI9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828282;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
+	b=WbmVOjAEqQHM52QHd9TGWNzcI4lSbJi5XZ04I1b/8rQD5xIPuIG+GdlLpyp4Wy4QZQaT
+	 PuL7+etvY9U2VwcY9EVmKymCNPetHtNeRePmRcWA76OA6J/2IGW/SMJYpKp5vlznVCgo5
+	 ngI75cv3JT1++2jD29NwfDEOcvjMmNmcfKwia3XG0bYYDO7i1g40MoXW7w4F1FZ/CU+2H
+	 Lq80XCtjt2ZAmhG+pCNYW4zfcQPv/Bi3XshvJ7hIOd1cmocHYunBehSq/Xpc/zGoIT706
+	 JTBEtv3E0AOZKTNd1g8tm1h39o33phJiS9Vu3Ki/SX1Lo94JW1zvV4rImbPS+BTdxXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApbsmSxo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CBF606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 04:14:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApbsmSxo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED7E1F000D9;
-	Mon, 21 Dec 2026 04:14:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797826464;
-	bh=mZdTsBFqmgsX/ut3RKozhjyGPuV+KWnqouIH1UhLAYs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ApbsmSxomB9Br0yHAsXdbv6xylb3CngQEnc8pefj47aEozoAeN2bNTD3t+dVk1W8Z
-	 KeDQHDQLMRgbPZVFyALpXj5AOLhilGdqMU+hJEgYoJEFXa9ZlIHC9yNf1VB3mQOtQr
-	 lhOvRKqI/JSlo0EvDM9DHo3f79wHMSmApPJoMlZV1bjq8mynAWMzuV4DMk6rza33Gt
-	 D3uGT0b5O+CCmvXlPTG1A7VG/ApTEF6nDiiYVwvOeNMP1QfSUKy1NraxYtfUlVuIX7
-	 ihSxMQxQ55D8fS0LEnOXINyMiKIk/yEtVy/7cI/mR7/DTlwwTQXE9z70AxW7rTARwy
-	 +viqWMAjOYjOg==
-Subject: Re: [PATCH net-next] net: pse-pd: report searching for a PI that
- waits for a PD
-From: netdev-bot+sashiko@kernel.org
-To: piotr@kubik.pl
-Cc: netdev@vger.kernel.org, o.rempel@pengutronix.de, kory.maincent@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, daniel@makrotopia.org
-Date: Mon, 21 Dec 2026 04:14:23 +0000
-Message-ID: <179782646332.3147.12397418360917550152@kernel.org>
-In-Reply-To: <20261218161229.3766387-1-piotr@kubik.pl>
-References: <20261218161229.3766387-1-piotr@kubik.pl>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D62D606A333
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 04:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D62D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4ab4f652f9bso3451388b6e.0
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 20:44:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797828281; x=1798433081;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
+        b=jZ/WjvmMZDBXLQLKzkSDn8AkqO8Z9BqQr/j5nsMAA1BVGUBTwA5vFzrP8rpk8iXv+w
+         l5JnXCwkKENa3QQG8LD6AoedJ2wl779cp8hb/XvYrPEaPR3ODfBS/SXEL7b86cJm62GK
+         hwarG1va2UYPp5Yna//DUAA2VNFrjTdm4YqUaWspRKWj6QT368J3vthEXyBoUPxn8KoJ
+         AiKvrT3wV2qsarPRweJD4OJwosX+6fJI+1w80V0MoPbPPvzTfBQfUIK4DZQjQ1rfEeoY
+         Qu5cjJl+lOgaNWScs25PLr1oxJ1dICeUypO4gjHUn3MXquu2hxGmTpEK1xksQJ4HZ7x2
+         OiSA==
+X-Forwarded-Encrypted: i=1; AL+hErHo9Pv2tcMLVy7OWpxhB01i5My+3jKPi0NkTy2TFa85aTxcDPrB2sHz0vgc4VSV9Vmdco5Imms=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDRalD3KMetTVLjS0/Lzjlqo6hhXMgOywyZJKVjJqPDtduO14d
+	b72iGVYCC+/fxbAexRY1Whqecr9XkRidYrx1+awsCcwmJ85YT94XmzMeoZMnTRmp7migpkLOYVm
+	6r5lXHhCPlaTdgRH12jCFCUIZkjgiFOH6W64oxT7ToRywNkp+1yOGKFNWcOY=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,176 +58,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:6717:b0:573:1dfa:f0c6 with SMTP id
+ 5614622812f47-5856c721457mr5277830b6e.68.1797828281310; Sun, 20 Dec 2026
+ 20:44:41 -0800 (PST)
+Date: Sun, 20 Dec 2026 20:44:41 -0800
+In-Reply-To: <6b287650.17e21be8.380889.01f6.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b28aeb9.32eedea3.a494a.0004.GAE@google.com>
+Subject: Re: [syzbot] [perf?] WARNING in hrtimer_forward (5)
+From: syzbot <syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com>
+To: acme@kernel.org, anna-maria@linutronix.de, frederic@kernel.org, 
+	irogers@google.com, kan.liang@linux.intel.com, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
+	netdev@vger.kernel.org, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
+	tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+syzbot has found a reproducer for the following issue on:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+HEAD commit:    db76e4b3b62c Merge tag 'bpf-fixes' of git://git.kernel.org..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=13131f9b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=ef889e7199356cfa917c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14609687580000
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The issue was bisected by AI to:
 
-- [Medium] On tps23881, the new rewrite in pse_ethtool_get_status() also
-  reports a port that the chip has shut down after a fault as…
-- [Low] The comment above the new override is narrower than the condition
-  it explains.
-- [Low] The commit message treats the old "disabled" report as wrong
-  under IEEE 802.3-2022 30.9.1.1.5, so the patch is a correctness fix to…
-- [Low] In this tree, the only driver whose reported status changes with
-  this patch is tps23881, and the author says it was not tested.
+commit bc4394e5e79cdda1b0997e0be1d65e242f523f02
+Author: Kan Liang <kan.liang@linux.intel.com>
+Date:   Fri Jun 6 19:25:46 2025 +0000
 
---
+    perf: Fix the throttle error of some clock events
 
-net: pse-pd: report searching for a PI that waits for a PD
+reasoning:      https://syzkaller.appspot.com/ai_job?id=f195c061-ecd6-49f6-9f61-ee2226d8917b
 
-Under software power control, the PSE core powers an admin enabled PI
-only after its PD is classified. Until then the driver reports the PI as
-disabled. This patch makes pse_ethtool_get_status() change a
-driver-reported DISABLED c33 power status to SEARCHING when the PI is
-admin enabled under software power control.
+AI-generated root cause summary:
+In `kernel/events/core.c`, `perf_swevent_cancel_hrtimer()` skips calling
+`hrtimer_try_to_cancel(&hwc->hrtimer)` whenever `hwc->interrupts ==
+MAX_INTERRUPTS`. If a sampling `task_clock` or per-task `cpu_clock` perf event
+is throttled (for example via `perf_event_throttle_group()`), its hrtimer
+remains queued on the old CPU even after the task schedules out and migrates to
+another CPU. On the new CPU, `event_sched_in()` unthrottles the event, clears
+`PERF_HES_STOPPED`, and calls `perf_swevent_start_hrtimer()` ->
+`hrtimer_start()` concurrently with the stale hrtimer firing
+`perf_swevent_hrtimer()` on the old CPU, causing `hrtimer_start()` to re-enqueue
+the timer (`timer->is_queued = HRTIMER_STATE_ENQUEUED`) before
+`perf_swevent_hrtimer()` calls `hrtimer_forward_now()` and hits
+`WARN_ON(timer->is_queued)`.
 
-> IEEE 802.3-2022 30.9.1.1.5 reports "disabled" only for a PI that is
-> administratively disabled; an enabled PI that waits for a PD is
-> "searching".
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef889e7199356cfa917c
 
-[Severity: Low]
-This calls the old "disabled" value in ETHTOOL_MSG_PSE_GET replies wrong
-per the standard. Should the patch carry a Fixes: tag, or say whether it
-targets net or net-next?
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
 
-The software power control model hides the admin state from the driver.
-That model is pse_pw_d_is_sw_pw_control() plus the software control path
-in pse_pi_enable(). It came in with commit ffef61d6d27374 ("net: pse-pd:
-Add support for budget evaluation strategies").
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
 
-tps23881_pi_get_pw_status() has always returned DISABLED for any port that
-is not delivering power, so picking the Fixes target may take some care.
-
-If this is meant as a net-next behaviour change that is not intended for
-stable, could the commit message say so?
-
-> Tested on an SDG-9000 board (MediaTek MT7988A, two Si3474 with the
-> interrupt support posted for net-next) with Linux 6.18: [ ... ]
-> Not tested on other than si3474 drivers.
-
-[Severity: Low]
-In this tree, is tps23881 the only driver whose reported status changes
-with this patch?
-
-tps23881_i2c_probe() sets:
-
-	priv->pcdev.supp_budget_eval_strategies = PSE_BUDGET_EVAL_STRAT_STATIC;
-
-so pse_pw_d_is_sw_pw_control() is always true for its PIs.
-
-The in-tree si3474 driver has no IRQ support and does not set
-supp_budget_eval_strategies. Its power domains therefore fall back to
-PSE_BUDGET_EVAL_STRAT_DISABLED with pcdev->irq == 0, so this check in
-pse_pw_d_is_sw_pw_control() never passes:
-
-	if (pw_d->budget_eval_strategy == PSE_BUDGET_EVAL_STRAT_DISABLED &&
-	    pcdev->ops->pi_enable && pcdev->irq)
-		return true;
-
-pd692x0 and realtek-pse-mcu use the DYNAMIC strategy, so they are not
-affected either.
-
-The tested si3474 setup depends on out-of-tree IRQ patches. The one
-in-tree configuration that does change behaviour was not exercised.
-
-tps23881_pi_disable() re-arms detection and classification through
-TPS23881_REG_DET_CLA_EN, so "searching" is probably correct there in the
-normal case.
-
-Could the commit message name tps23881 as the affected driver, and could
-the patch be tested on it?
-
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index ae31175921a07..d7cf4de5df8bd 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -1745,6 +1745,15 @@ int pse_ethtool_get_status(struct pse_control *psec,
->  	status->podl_pw_status = pw_status.podl_pw_status;
->  	status->c33_pw_status = pw_status.c33_pw_status;
->  
-> +	/* Under software power control, an admin enabled PI keeps its power
-> +	 * off until a PD is classified, so the driver cannot tell it from a
-> +	 * PI that is admin disabled.
-> +	 */
-
-[Severity: Low]
-This isn't a bug, but the comment covers less than the condition below
-it. The condition does not check pi->isr_pd_detected. So it also changes
-DISABLED to SEARCHING for PIs whose PD is detected and classified but
-which have no power for other reasons.
-
-pse_pi_enable() sets admin_state_enabled = 1 even when
-_pse_pi_delivery_power_sw_pw_ctrl() returns -ERANGE because the budget
-was denied.
-
-pse_set_config_isr() sets isr_pd_detected = true and treats -ERANGE as
-success. Other delivery errors also leave the PI admin enabled with no
-power.
-
-pse_disable_pi_pol() removes power when it evicts a PI for being over
-budget, but it leaves admin_state_enabled and isr_pd_detected set.
-
-The core already tracks that "PD present, power pending" state separately
-in pse_pi_is_admin_enable_pending().
-
-The uAPI kernel-doc defines ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING as
-"a state other than those listed", so SEARCHING is a reasonable value for
-these cases. Adding a !isr_pd_detected check would bring DISABLED back for
-PIs whose budget was denied.
-
-Could the comment be updated to cover these cases too?
-
-> +	if (pi->pw_d && pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d) &&
-> +	    pi->admin_state_enabled &&
-> +	    status->c33_pw_status == ETHTOOL_C33_PSE_PW_D_STATUS_DISABLED)
-> +		status->c33_pw_status = ETHTOOL_C33_PSE_PW_D_STATUS_SEARCHING;
-
-[Severity: Medium]
-Can this report "searching" for a tps23881 port that the chip has shut
-down after a fault?
-
-The change depends only on the software admin_state_enabled flag and on
-the driver returning DISABLED. tps23881_pi_get_pw_status() reads only the
-power-good bits in TPS23881_REG_PW_STATUS. It returns DISABLED for any
-port that is not delivering power, including ports the chip turned off
-itself.
-
-On a thermal shutdown, tps23881_irq_event_over_temp() only raises a
-notification for every port:
-
-drivers/net/pse-pd/tps23881.c:tps23881_irq_event_over_temp() {
-    ...
-	if (reg_val & TPS23881_REG_TSD) {
-		for (i = 0; i < TPS23881_MAX_CHANS; i++) {
-			...
-			notifs[i] |= ETHTOOL_PSE_EVENT_OVER_TEMP;
-    ...
-}
-
-The core forwards that through pse_to_regulator_notifs(). However,
-pse_set_config_isr() only acts on ETHTOOL_C33_PSE_EVENT_CLASSIFICATION
-and ETHTOOL_C33_PSE_EVENT_DISCONNECTION. admin_state_enabled stays set
-and no fault state is recorded. After a TSD, every admin enabled port
-would then be reported as searching.
-
-The TI TPS2388x documentation describes TSD putting the channels into OFF
-mode. If that is what happens, detection is not running at all. IEEE
-802.3 30.9.1.1.5 would report that as otherFault, not searching.
-
-tps23881 has no pi_get_ext_state callback, so nothing else in the reply
-shows the fault.
-
-Before this patch, ports that really were searching were also reported as
-DISABLED, so no information is lost. The concern is that the core now
-reports "searching" with no hardware evidence that detection is running.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218161229.3766387-1-piotr%40kubik.pl
+------------[ cut here ]------------
+timer->is_queued
+WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099, CPU#0: syz-executor384/6063
+Modules linked in:
+CPU: 0 UID: 0 PID: 6063 Comm: syz-executor384 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099
+Code: 4c 89 33 48 8b 04 24 eb 07 e8 0a 17 14 00 31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 ef 16 14 00 90 <0f> 0b 90 eb df 48 89 e8 4c 09 f8 48 c1 e8 20 74 0a 48 89 e8 31 d2
+RSP: 0000:ffffc900036a7a80 EFLAGS: 00010002
+RAX: ffffffff81b53e81 RBX: ffff88807af7baa8 RCX: ffff88807ec61f40
+RDX: 8000000001000001 RSI: 0000000001000001 RDI: 0000000000000000
+RBP: 0000000000012e2f R08: 0000000001000001 R09: 0000000000000001
+R10: 000000000000000b R11: 8000000001000001 R12: 0000000000017318
+R13: 000000211d99e07a R14: 1ffff1100f5ef75a R15: ffff88807af7bae0
+FS:  00007f7c33c686c0(0000) GS:ffff8881233eb000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f7c33c68600 CR3: 0000000072dcc000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ hrtimer_forward_now include/linux/hrtimer.h:331 [inline]
+ perf_swevent_hrtimer+0x4dc/0x650 kernel/events/core.c:12501
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x371/0xa10 kernel/time/hrtimer.c:2136
+ hrtimer_interrupt+0x4cd/0xaa0 kernel/time/hrtimer.c:2255
+ local_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1051 [inline]
+ __sysvec_apic_timer_interrupt+0x102/0x430 arch/x86/kernel/apic/apic.c:1068
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0x52/0xc0 arch/x86/kernel/apic/apic.c:1062
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0033:0x7f7c33c7d390
+Code: 24 08 48 c7 04 24 01 00 00 00 48 89 d7 48 89 e2 f3 48 ab 31 ff e8 e0 19 02 00 83 f8 ff 75 0b e9 76 ee ff ff 66 0f 1f 44 00 00 <8b> 05 6e 37 0c 00 85 c0 74 f6 31 c0 48 81 c4 88 00 00 00 c3 66 2e
+RSP: 002b:00007f7c33c68190 EFLAGS: 00000246
+RAX: 0000000000000000 RBX: 00007f7c33c68cdc RCX: 00007f7c33c9ed67
+RDX: 00007f7c33c68190 RSI: 0000000000000080 RDI: 0000000000000000
+RBP: 0000000000000021 R08: 0000000000000000 R09: 00007f7c33c686c0
+R10: 0000000000000008 R11: 0000000000000246 R12: ffffffffffffffd0
+R13: 0000000000000000 R14: 00007ffeeddfd4f0 R15: 00007ffeeddfd5d8
+ </TASK>
