@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875082;
-	b=vh0iGSFMTEd4EIqLME/XsvDndJviqpP7d3mxmjMACE1BwOWwqqg9U2ZPVRCeeRXGyBWY
-	 jGHIOVQAWKUUaRv7HGC+QVIQhSuPrCXZZGadkUp8VyawBZ1jVA20wCvl4Qmbx9NVCPK9X
-	 B7VKyIg8fZCbVlHOsZnyEo/7SgLy0uB/z8M99OTHAuEJWUXdHZDetcUMzBJedLAVFa1Bn
-	 wK5qmjmSkDAxvKMrxtXVdvK0nJ2DgHjoeqfPRWVVfbrXTQcUaTJArZE4TLh+ytXKCs32A
-	 oo50PIkQ+7XMu6cC8atNkXJg8ObxTwZUylkBYOUGC4wtlqYD5RlGjddwIkydL1m1O7g==
+	t=1797875093;
+	b=vc4/f2tbFu5C8NqOvKKRE7kpmCEWfP7DrWPS55pXlR/xBm5r/oZBYfeSrT92P0dhrtqN
+	 uAbP/5A8iezVL/ADYqDNGyMpWaFUG7kNIRW7bVgyjst5PaKG0B4Ap/N4KyhDfNUuz0npw
+	 3U9tczfN4tfR8iHhTd38+D3CZjFIVs3FtxKvzTiTZQGwW2leOotk6TWJ71mYHPl7SNr7q
+	 D3BnJOksxeEDoGiEUcG0Xqr79ORcsxRjCxzh4laxujRh4UyQmdPqu33pt+x/KZZxWJFJT
+	 0fJvoLptA0fk7ZRAlKsy9OSGxjGOwaCXUZlec7dku6byUvg4MJrbgCRz59pLix+uP2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875093;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
-	b=Qak2yXAWVDYqtRV39FV56CqMmyzDkslbU83IfJgIn7X1Cgf1jC8H6JOOS3+zplxrP8AF
-	 +Jgwf+UCKFABnBCk2mJb07qXVosX2vrfu/l6J6ssBavNYcps7B0TLjXD/+5JspFTHgFrH
-	 ybFz2qf4Br6Pm8VX2ceB0X5QlZMqmXPwfADd/LGhdIRWlFIrUNFJxD9bjXIakz6ZU4z6R
-	 VsK4iYlrptYAwU6u5GeV30MKMq4lwxBCUG6ivGNSGVf6HXKBGmc4eymMvKogw+X6giR1r
-	 vaP9UIgkOYc0piD2F/rGexsYg/iQP7CmAnGzPZh79am/TU6WlkeJURHGRtd5MAJ9/EA==
+	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
+	b=40QZnuSvzieiDOY+ZCVeLA/w5xYaskcHDoaUeQd8/EUVLMnV4VxVdGWWJ2e9V/d1BwGP
+	 7oow5OccSk9loufofOPq4VKWI6SZuGSHJ6AURceaZYZcN0pudNUWnNYA/AdUEbERt6JpX
+	 uU2iyOCtTI2rSv8SBGDdsS0cSkPlEIL86Y8Hy3RYzuUuKFr/tDNIjuBw6nWSaqDLwUZYz
+	 yo0mZ8i4hk1UTndhZ16hbKWX8T1mOSHWlZV4WcxLXHVQVRWacV8BA0vnydgZnjJyDgF06
+	 18uWEUS1yYTl+RltBXEW7+Co3PUVp9fzc2Ex7U/7F2pT1GKfAxHvvuGgF42hYMA84Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zi/k97ry";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EAE60CB315;
-	Mon, 21 Dec 2026 17:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF73C60726F3;
+	Mon, 21 Dec 2026 17:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D35B1F000D9;
-	Mon, 21 Dec 2026 17:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zi/k97ry
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F53D1F000DB;
+	Mon, 21 Dec 2026 17:44:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875082;
-	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
+	s=k20260515; t=1797875092;
+	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WRVHFAAgEfHG+nuztVesH0sM4O1dH/1/2kyfiS+TkWgQXvj4rWhBSrGCJzHj/26IR
-	 LtUfOX/cWwy/V5+A1gjlAYixMQ2xvZ+B7xOOzbYTMY19XL25LSAUS2rtB3ZwuTkw6/
-	 Vo5WpowsREKiBSiNeN5L20C9/xROY2hXeRRs2JA27OfjA+YdVK37vF2MIM45zjDJBo
-	 9slir30T+cNWAoXRNsVWsMNwhgwDiXlL85hwkmMcqK/ciD7/nPDTQ7jDRsmh/HZPiR
-	 GaKZNtkOeynyIMRVvuhAVHbkd5f+Sw3EfbL1rGqdGc5ZniuOtt/Uv2pH3gsMBoBXVw
-	 HgaxYfF7T9TvA==
+	b=Zi/k97ry0nXH0xuyhtqA6xKisb0b/2c9VjZ2d/u50ObSM22lxW0u2QU4pThzqzjZD
+	 dE2O9tgIavNdjCpdyoAPlHXi3VpPN5GfYHhIVmJvns9oAwDdDwHqSGkgNjJ8zykWMz
+	 VPfOlcWwBGKnpxOoUJokcPZurSSn/XoVh9nC5r6fJIaEh1X+oqKzKrfPG5+GLM7U8c
+	 vxSGSMGBbD/CNvly/G/Xg+hZ7nywhZUaeZJOAgoKSuPWnQfu4hp8mDOHGLYz3WPSh3
+	 550QAWDbaNqhsSBcmeY+LmGJSkhxjrDTehSQgE/1aAwQghLRG60unc0I0eIr8hRMFT
+	 XVxRlmHUlt9ig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	corbet@lwn.net,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] netfilter: conntrack: fix nf_conntrack_expect_max default value in documentation
-Date: Mon, 21 Dec 2026 12:05:46 -0500
-Message-ID: <20261221171316.1184659-1031-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: poke the config space in case of command timeout
+Date: Mon, 21 Dec 2026 12:05:52 -0500
+Message-ID: <20261221171316.1184659-1037-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,282 +76,210 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaojie Sun <sunshaojie@kylinos.cn>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 409df11c5674e1e6c8a79e8d008f007ad6f9b448 ]
+[ Upstream commit a552da3e4fd01672c4f72754f0d2ca21d943302b ]
 
-The documentation for nf_conntrack_expect_max incorrectly states that the
-default value is nf_conntrack_buckets / 256. However, the code in
-nf_conntrack_expect_init() shows:
+There is a race between the PCI link power save flow and the
+notification flow from the firmware. The firmware prepares the
+notification in DRAM and then sends an MSI-X message to interrupt the
+CPU and let it know it can handle the notification. In case the PCI
+link goes L1.2 between the access to the DRAM to copy the notification
+and the MSI-X interrupt, the host won't be interrupted.
 
-    nf_ct_expect_hsize = nf_conntrack_htable_size / 256;
-    nf_ct_expect_max = nf_ct_expect_hsize * 4;
+Add a work-around to cope with this situation. If the command response
+was not received after 200ms, read the config space of the device just
+to wake up the link. This will allow the MSI-X interrupt to go through
+and the CPU will get the interrupt.
 
-This means the default value is actually nf_conntrack_buckets / 64
-(i.e. 4 times the hash table size, which defaults to
-nf_conntrack_buckets / 256).
-
-Fix the documentation to reflect the correct default value and add
-explanation of the calculation.
-
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221501
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260922144819.ef433f3da32b.I017c1c7a1dd3ac6f111d4640966968b82f37e291@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `409df11c5674e` to the checked-out **Linux v7.3.6** tree. Its
-guide understates the default conntrack expectation limit by a factor of
-four. With 65,536 conntrack buckets and default settings, the guide
-predicts **256** expectations, while the local initialization code sets
-**1,024**. The candidate corrects that number with a one-line
-documentation change and applies cleanly. [Local
-guide](/home/sasha/linux-cve/Documentation/networking/nf_conntrack-
-sysctl.rst:45) · [Initialization code](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_expect.c:799)
+The code this patch touches is unchanged in 7.3.6 and the patch applies
+cleanly. It works around a hardware race, reported by users, that ends
+in command timeouts and forced firmware restarts. I recommend YES.
 
-### Phase 1 — Commit message
+**Phase 1: Commit message**
+- **1.1 Subject.** Record: `wifi: iwlwifi:` / "poke" / adds a
+  workaround: if a host command gets no response, read PCI config space
+  to wake the link.
+- **1.2 Tags.** Record: `Closes:` bugzilla 221501, `Link:` patch.msgid
+  (iwlwifi-next 02/15, 2026-09-22), SoB from the author (Emmanuel
+  Grumbach) and from Miri Korenblit, the iwlwifi maintainer. There is no
+  Reported-by, Tested-by, Reviewed-by or Fixes.
+- **1.3 Body.** Record: the firmware writes a notification to DRAM and
+  then sends an MSI-X. If the PCIe link drops into L1.2 between those
+  two steps, the interrupt never reaches the host. The command response
+  is lost and the 2s sync-command timeout fires.
+- **1.4 Hidden fix?** Record: yes. It is called a "work-around", but it
+  fixes a real hang/timeout. It belongs with the hardware workarounds.
 
-- **1.1 Record:** The subsystem is `netfilter: conntrack`. The verb is
-  `fix`. The stated intent is to correct the documented default for
-  `nf_conntrack_expect_max`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shaojie Sun
-  <sunshaojie@kylinos.cn>` and `Signed-off-by: Pablo Neira Ayuso
-  <pablo@netfilter.org>`. There are no other trailers.
-- **1.3 Record:** The author identifies the root cause: the guide
-  reports the divisor used to size the expectation hash, but the kernel
-  multiplies that size by four to set the entry limit. The message
-  identifies no affected release, crash, or user incident.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no executable change.
+**Phase 2: Diff**
+- **2.1 Scope.** Record: one file (`pcie/gen1_2/tx.c`), +27/−4, one
+  function (`iwl_trans_pcie_send_hcmd_sync()`).
+- **2.2 Before and after.** Record: before, a single
+  `wait_event_timeout()` of 2s. After, a 200ms wait; if no response
+  arrives, one `pci_read_config_dword(PCI_VENDOR_ID)` plus a debug
+  print, then a 2s wait. The error path after a timeout is unchanged.
+- **2.3 Category.** Record: (h) hardware workaround for a link power
+  state race that drops an interrupt.
+- **2.4 Quality.** Record: obviously correct. The normal case still
+  returns as soon as the response arrives. The worst case only gets
+  200ms longer (2.2s instead of 2s). A config read is harmless in this
+  sleepable context. Regression risk is very low.
 
-### Phase 2 — Diff
+**Phase 3: Git history**
+- **3.1 Blame.** Record: the wait/timeout code is long-standing (most
+  lines from 49101078be769e, which is well before 7.3).
+- **3.2 Fixes tag.** Record: none, so nothing to follow.
+- **3.3 Related changes.** Record: mainline's later changes to this file
+  are a folder-move revert (fb15d5e114151) and a TSO leak fix. Neither
+  is needed here. There is no follow-up fix to a552da3e4fd01 in
+  mainline: no "Fixes: a552da3e4fd0" commits, and the code is unchanged
+  in v7.4-rc5.
+- **3.4 Author.** Record: Emmanuel Grumbach is a long-time Intel iwlwifi
+  developer; the maintainer applied the patch.
+- **3.5 Dependencies.** Record: standalone. `IWL_DEBUG_HC` (iwl-
+  debug.h:185) and `trans_pcie->pci_dev` (internal.h:552) exist in this
+  tree.
 
-- **2.1 Record:** One file, `Documentation/networking/nf_conntrack-
-  sysctl.rst`, changes by one insertion and one deletion. No function
-  changes.
-- **2.2 Record:** The sole hunk changes `nf_conntrack_buckets / 256` to
-  `nf_conntrack_buckets / 64`. It retains “Minimum is 1.” The
-  calculation is explained in the commit message only.
-- **2.3 Record:** The bug is an incorrect numeric default. With
-  `expect_hashsize` unset, the exact initializer is `4 * max(1,
-  floor(buckets / 256))`. The main hash allocation rounds the bucket
-  count before expectation initialization. An explicit `expect_hashsize`
-  overrides automatic sizing. [Hash allocation](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_core.c:2523) · [Expectation
-  sizing](/home/sasha/linux-cve/net/netfilter/nf_conntrack_expect.c:787)
-- **2.4 Record:** The edit is surgical. I compiled the sizing statements
-  from this checkout and checked the proposed divisor against 1,021
-  bucket counts from 1,024 through 262,144 in increments of 256. Every
-  comparison passed. The sysctl separately enforces a writable minimum
-  of one, so the retained sentence is accurate. [Sysctl
-  definition](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:681)
+**Phase 4: Mailing list**
+- **4.1 Thread.** Record: `b4 dig` found it as patch 02/15 of the
+  "iwlwifi updates 2026-09-22" pull for iwlwifi-next. Only one version
+  was posted, and the thread has no replies (16 messages: the cover
+  letter plus 15 patches).
+- **4.2 Reviewers.** Record: none on the list; the maintainer took it.
+- **4.3 Bug report.** Record: bugzilla 221501 could not be read: a web
+  fetch returned 403 and a curl request was denied by the permission
+  checker. A lore search found that the same bug is closed by an earlier
+  fix, 093305d801fae ("pcie: simplify the resume flow if fast resume is
+  not used"). That fix was tagged Cc: stable, went out in 6.18 and 7.0
+  stable reviews, and is already in this tree (v7.1-rc7). So the bug was
+  a real user report, and this patch is the second workaround for it.
+- **4.4 Series.** Record: the other 14 patches in the pull are
+  unrelated.
+- **4.5 Stable discussion.** Record: none found for this patch.
 
-### Phase 3 — Git history
+**Phase 5: Code reach**
+- Record: the path is `iwl_trans_send_cmd()` →
+  `iwl_trans_pcie_send_hcmd()` (iwl-trans.c:322) →
+  `iwl_trans_pcie_send_hcmd_sync()`. Every synchronous firmware command
+  on PCIe iwlwifi devices goes through it, so it runs constantly in
+  normal operation.
+- Record: on timeout the driver calls `iwl_trans_pcie_sync_nmi()`, which
+  forces a firmware NMI (`iwl_force_nmi`). The user gets a firmware
+  error dump and a restart, and WiFi drops.
 
-- **3.1 Record:** Blame traces the incorrect wording to Jiri Pirko’s
-  `c9f9e0e1597f9`, which first shipped in v3.9. The code at that commit
-  already multiplied by four. Blame of today’s initializer points to
-  `83b4dbe19844b`, which moved the existing calculation.
-- **3.2 Record:** There is no `Fixes:` trailer. I checked the
-  introducing documentation commit directly and verified it is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** `13df433f8c133` converted the guide to
-  reStructuredText. `d532bcd0b2699` revised the main conntrack table
-  defaults. Neither corrected the expectation-limit entry. The candidate
-  stands alone.
-- **3.4 Record:** The path-limited author history through the candidate
-  returned only this change for Shaojie Sun. `MAINTAINERS` identifies
-  signer Pablo Neira Ayuso as a Netfilter maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18837)
-- **3.5 Record:** History searches found earlier changes to allocation
-  and error unwinding in `nf_conntrack_expect_init()`. The documentation
-  edit requires neither. Its entire preimage matches the local file.
+**Phase 6: This tree (v7.3.6)**
+- Record: the code is identical to the mainline pre-image.
+- Record: `git apply --check` succeeds, with both hunks at offset −8.
+- Record: 093305d801fae, the earlier fix for the same bug, is already
+  here. It did not fully fix the problem, which is why this patch
+  exists.
 
-### Phase 4 — Mailing-list research
+**Phase 7: Subsystem**
+- Record: an IMPORTANT driver, used on very many laptops. The subsystem
+  is actively developed.
 
-- **4.1 Record:** `b4 dig` recovered the original August 20, 2026
-  submission by author and subject after its patch-ID lookup returned a
-  server error. `b4 dig -a` found one posted revision. Pablo asked the
-  author to remove the parenthetical explanation, and the committed diff
-  incorporates that request. The recovered thread contains no objection
-  to `/64` or stable nomination. [Original submission](https://lore.kern
-  el.org/all/20260820125718.1027116-1-sunshaojie@kylinos.cn/) ·
-  [Maintainer
-  reply](https://lore.kernel.org/all/aqreZOGHlFJfrZYd@chamomile/)
-- **4.2 Record:** `b4 dig -w` listed Shaojie Sun, Pablo Neira Ayuso,
-  Florian Westphal, Phil Sutter, Jonathan Corbet, `netfilter-devel`, and
-  `coreteam`. Pablo’s reply verifies his review participation. The
-  recipient list alone establishes only who received it.
-- **4.3 Record:** There is no `Reported-by:` or `Link:` trailer. The
-  original submission documents the arithmetic discrepancy. Neither
-  message reports an operational incident or gives an affected-user
-  count.
-- **4.4 Record:** The posted `[PATCH]` contains one documentation
-  change. `b4 dig -a` identified no companion patch or later posted
-  revision.
-- **4.5 Record:** Separate stable-list discussion is **unverified**.
-  Direct archive searches returned HTTP 403 or 404, and a site-
-  restricted web search returned no result. This carries no weight in
-  the verdict.
+**Phase 8: Impact and risk**
+- **Who:** Intel PCIe WiFi users whose links use L1.2 power saving.
+- **Trigger:** a timing race in normal operation.
+- **Failure:** "Error sending X: time out", then a forced firmware error
+  and restart (MEDIUM-HIGH).
+- **Benefit vs risk:** moderate-high benefit for very low risk.
 
-### Phase 5 — Code semantics
+**Phase 9: Synthesis**
+- **For:** a real, user-reported bug in a widely used driver; small and
+  self-contained; applies cleanly; only touches the timeout path; same
+  bugzilla as a fix already shipped to stable.
+- **Against:** sent through -next without a stable tag; no review on the
+  list; the bugzilla details could not be checked.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS.
+  3. Important: PASS (firmware restart and connection loss).
+  4. Small: PASS (27/−4).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** hardware workaround.
 
-- **5.1 Record:** No function is modified. The function that determines
-  whether the wording is correct is `nf_conntrack_expect_init()`.
-- **5.2 Record:** The initialization chain is
-  `nf_conntrack_standalone_init()` → `nf_conntrack_init_start()` →
-  `nf_conntrack_expect_init()`. The last function runs after allocation
-  of the main hash table. [Module initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:1140) · [Core
-  initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_core.c:2664)
-- **5.3 Record:** The expectation initializer sets `nf_ct_expect_max`
-  before creating the expectation cache and allocating its hash table.
-  `__nf_ct_expect_check()` later compares the network namespace’s
-  expectation count against that limit. [Limit
-  initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_expect.c:806) · [Limit
-  enforcement](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_expect.c:521)
-- **5.4 Record:** The `nf_conntrack_expect_max` sysctl exposes
-  `nf_ct_expect_max` directly. A user can therefore observe the
-  discrepancy by comparing the guide with the initialized sysctl value.
-  No packet traffic or timing condition is required. [Sysctl
-  binding](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:681)
-- **5.5 Record:** The nearby `nf_conntrack_max` entry describes a
-  distinct limit for ordinary connection tracking entries. A search of
-  the networking guide found one `nf_conntrack_expect_max` entry to
-  correct. [Adjacent setting](/home/sasha/linux-
-  cve/Documentation/networking/nf_conntrack-sysctl.rst:94)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile agrees. Local commit `1a0388846138e` contains both the
-  incorrect `/256` documentation and the factor-of-four initializer.
-- **6.2 Record:** `git apply --check --index --verbose` passed for the
-  exact candidate diff. The local documentation blob is identical to the
-  candidate parent’s blob, `35f889259fcdd`. No backport adjustment is
-  needed.
-- **6.3 Record:** The local file still gives the old divisor. File
-  history and sysctl-specific history searches found no equivalent
-  correction.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT** — Netfilter connection tracking. The
-  affected artifact is the networking sysctl reference used by readers
-  configuring or inspecting conntrack.
-- **7.2 Record:** The local `net/netfilter` history shows active
-  maintenance, including conntrack and flowtable fixes dated November
-  23, 2026. The documentation defect itself dates to v3.9.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is readers of conntrack
-  documentation, particularly administrators checking defaults on
-  systems with `CONFIG_NF_CONNTRACK` and sysctl support.
-- **8.2 Record:** The discrepancy arises when interpreting the
-  documented default. The sysctl’s read permissions allow an
-  unprivileged reader to observe it where the sysctl is exposed. The
-  number of users who acted on the incorrect guidance is unverified.
-- **8.3 Record:** **LOW severity.** The verified consequence is a
-  materially understated capacity figure. Neither the diff nor the
-  mailing-list thread establishes a crash, security failure, or data
-  loss.
-- **8.4 Record:** The benefit is accurate guidance for an observable
-  limit. Runtime regression risk is negligible because the patch changes
-  one documentation numeral. The clean applicability and verified
-  arithmetic favor inclusion.
-
-### Phase 9 — Stable criteria and decision
-
-- **9.1 Record:** Evidence for backporting includes the local mismatch,
-  the arithmetic check, maintainer review, and exact applicability. The
-  limiting consideration is low operational severity. Separate stable
-  discussion and the number of affected readers remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules distinguish user-benefiting corrections from
-  trivial edits. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local initializer inspected and
-extracted arithmetic tested |
-| Fixes a real user-facing bug | PASS | The published default conflicts
-with the sysctl’s initialization |
-| Fixes a serious runtime issue | FAIL | Verified severity is low and
-confined to documentation |
-| Small and contained | PASS | One line replaced in one guide |
-| No new feature or API | PASS | Only the divisor changes |
-| Applies to this tree | PASS | Identical preimage and successful apply
-check |
-
-- **9.3 Record:** The requested **documentation correction** exception
-  applies. The edit corrects the meaning of an existing setting.
-- **9.4 Record:** Include the candidate in this tree. The factor-of-four
-  error is verifiable, and the exact patch corrects it without a
-  prerequisite.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate with a path-limited subject search and read
-the full Git message. The subject, body, and two sign-offs match the
-supplied candidate. |
-| 2 | Inspected `git show --numstat`, the full diff, the two
-initializers, and the sysctl bounds. `git diff --check` passed. Compiled
-the extracted sizing code and verified all 1,021 aligned cases,
-including 65,536 → 1,024. An explicit expectation hash size of 17
-produced 68. |
-| 3 | Ran targeted blame, inspected the introducing and relocation
-commits, and checked ancestry against v3.8, v3.9-rc1, v3.9, and `HEAD`.
-Searched file, function, and author history and checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the two-
-message mailbox and compared the posted diff with the commit. The
-browser could not open the thread directly. The mailbox supplied the
-review evidence. Separate stable-list research was inconclusive. |
-| 5 | Used `git grep` and direct source reads to trace initialization,
-hash sizing, limit enforcement, sysctl registration and permissions, and
-the adjacent setting. Semcode was unavailable. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version fields, local
-file contents, preimage blob IDs, path history, and the exact indexed
-apply check. The relevant working-tree files were clean. The matching
-project directory had no `memory/` subdirectory. |
-| 7 | Read the Netfilter maintainer entry and the 20 most recent local
-`net/netfilter` commits to assess ownership and activity. |
-| 8 | Checked Kconfig, Makefile selection, sysctl permissions, sizing
-arithmetic, and the retrieved thread. These establish observability and
-documentation impact. No live-kernel test or affected-user count is
-claimed. |
-| 9 | Read the checked-out stable rules and checked the candidate’s
-mainline ancestry. Applied the requested documentation exception to the
-verified local defect. |
+**Verification:**
+- [Phase 1] `git show a552da3e4fd01`: the tags are as listed above; the
+  commit is in v7.4-rc1.
+- [Phase 2] Read the function in the local tree; the pre-image matches.
+- [Phase 3] `git blame`: the code is long-standing. A mainline log
+  search found no follow-up fix.
+- [Phase 4] `b4 dig -a` and `-m`: a single version with no replies.
+- [Phase 4] `lei` lore search: bug 221501 is also closed by
+  093305d801fae, which is in this tree.
+- [Phase 5] Checked the `send_hcmd` dispatch and the `sync_nmi` timeout
+  handling in this tree.
+- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; the
+  helpers it uses exist here.
+- UNVERIFIED: the bugzilla contents (hardware, frequency, whether this
+  patch was tested there). The web fetch got 403 and the REST request
+  was denied.
 
 **YES**
 
- Documentation/networking/nf_conntrack-sysctl.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../wireless/intel/iwlwifi/pcie/gen1_2/tx.c   | 31 ++++++++++++++++---
+ 1 file changed, 27 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/networking/nf_conntrack-sysctl.rst b/Documentation/networking/nf_conntrack-sysctl.rst
-index 35f889259fcdd..4426cce2a73f3 100644
---- a/Documentation/networking/nf_conntrack-sysctl.rst
-+++ b/Documentation/networking/nf_conntrack-sysctl.rst
-@@ -44,7 +44,7 @@ nf_conntrack_events - BOOLEAN
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
+index dc2fe0c4f68c8..ac6c82ba6f78b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
+@@ -2552,6 +2552,7 @@ void iwl_pcie_freeze_txq_timer(struct iwl_trans *trans,
+ 	}
+ }
  
- nf_conntrack_expect_max - INTEGER
- 	Maximum size of expectation table.  Default value is
--	nf_conntrack_buckets / 256. Minimum is 1.
-+	nf_conntrack_buckets / 64. Minimum is 1.
++#define HOST_COMPLETE_QUICK_TIMEOUT	msecs_to_jiffies(200)
+ #define HOST_COMPLETE_TIMEOUT	(2 * HZ)
  
- nf_conntrack_frag6_high_thresh - INTEGER
- 	default 262144
+ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
+@@ -2585,10 +2586,32 @@ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
+ 		return ret;
+ 	}
+ 
+-	ret = wait_event_timeout(trans_pcie->wait_command_queue,
+-				 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
+-					   &trans->status),
+-				 HOST_COMPLETE_TIMEOUT);
++	/*
++	 * There is a race between the PCI link power save flows and the
++	 * notification / MSI-X interrupt in the firmware.
++	 * If we didn't get a response after 200ms, poke the config space
++	 * to force a wake-up of the PCI link.
++	 */
++	for (int i = 0; i < 2; i++) {
++		ret = wait_event_timeout(trans_pcie->wait_command_queue,
++					 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
++						   &trans->status),
++					 i == 0 ? HOST_COMPLETE_QUICK_TIMEOUT :
++						  HOST_COMPLETE_TIMEOUT);
++		if (ret)
++			break;
++
++		if (i == 0) {
++			u32 val;
++
++			pci_read_config_dword(trans_pcie->pci_dev,
++					      PCI_VENDOR_ID, &val);
++			IWL_DEBUG_HC(trans,
++				     "write_ptr: %d: no response after %ums poking config space\n",
++				     txq->write_ptr,
++				     jiffies_to_msecs(HOST_COMPLETE_QUICK_TIMEOUT));
++		}
++	}
+ 	if (!ret) {
+ 		IWL_ERR(trans, "Error sending %s: time out after %dms.\n",
+ 			cmd_str, jiffies_to_msecs(HOST_COMPLETE_TIMEOUT));
 -- 
 2.53.0
 
