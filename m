@@ -1,105 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797823175;
-	b=NQd6y4nOKaHLPAEA5omCWnF+/k5w2FoB6lD97LvmeXi5+s0tRBgeW+MkRYb1YeJAHldZ
-	 vt5mrctid0AfGA5ItVBF43WEEWy8sEc9xFIUPVfYaoW7T6wcRGT0Eq8BzaxdxnYKwGt9x
-	 1lwQ4pHLJgex5RtIxS/XwZBpqmG0a8ZMNQQLCts96F1mMuw66seWiNOBTdcGSWQnhJnoV
-	 eZz9U3ELfOli5XbA6hDam1Fh7YnelsE6itX5J7XKAuJ9/rjWvhhuS8d8OBfaEAXbPOgLu
-	 YYFV8LMOgADuy9nQGjKLtC/SpjLEEGEhv3kjKo1aSiMCbZBKLcriZLdRCd8l3NunIbQ==
+	t=1797823275;
+	b=Nh/mCSckZitynfig1ZB8eTfN2ER8pmKfwz3wI9ITAZvu7QkaHsnMr1vAxiRJGptG+AXD
+	 7qmc82XDoBeBmoWvw9GAJlt73TehCR4TP0w7fOylgoXwnxplhavMbaPEevgnyvVBrs7Wn
+	 G2X+Zanu01hnY3tGJmAd30FOMs/Emkz0VlfxcjqqlgounH89IZcc4O9RwRL76Eg5lkj+C
+	 BD7v6zaUPjxYKx6CJeilW/gKMres15bDp4tYOMv2Gm/A/zBZq7KtE+TKlue6H7HuMOq+r
+	 diV2IXSQOvHYM8FNIT8odKZ8sTfT0Jf0VWP/8SXznGpNZtm522OtDphJokVi9VamzKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823275;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RIEHznHMrYckrr+xgvF3QFCI7qJnO4I1ea6hKuf276s=;
-	b=nglgm3TAukPdS1C1nxtEXc+/JOmjOOardhM0n7eXNgn6MMeRohvGKV8ucnqDAWJ7NSUc
-	 3AqfzxSRmV9fxc+gq2/xSCZPFY1G5LcmhBJcMMcAqLLHcnSMQuBZuOv1LqoG4Bhf9ch13
-	 S1p3ZsxQJpkibwJeXE/AOGYDi/TwP6i5GxJ/+6y63niZ/dKR1qZluVnBXTed7SZRapNrm
-	 ecBl3kRX8apyQimANf1a92WUbL4Blib5/yeWOnfcJIuLpf5oUQb7xLX51dLypD9NSdamt
-	 23rH6qxRVcf0XCbS06mE63an2UT6ya4pKUKscikxZ1aTkRsqx6ugz7+s648tooQ/HhQ==
+	bh=XTmUQ73SEK3VHw3tDfW8kR8A8KR1PNJvexgaOCY0flc=;
+	b=oFh7qeWPeCFGn3Zw8FJtWYy+XlixL8Tb2xA95e4c/PGvurEf8ArnUt+g6AvjBdXz4Hoa
+	 +Y7mu/usD5ajIQTs2AsuzOtdbCbfCirTCQzjHkOb+VRnWvFX2tlkaBeLVBCgSQi5bdIAd
+	 n2SdI4KV9QiNReeMnlqve+easF8YEmqk2zphs7XpeWtCyNhXbS6Gjwfkdi7ODGd57Qh5Z
+	 J4tZJrPnEzepko+zfhHeNAzHTxffZFBgYgg6GFpz2Q39ObUrUJMmrcx9IOKIeGzEEFW4A
+	 6tcrHPYXnpdPjFuTcgpeCnCQjSPvM4u6GToIvzhVkPqN9rc4Kf3BDte3prxkbSVX7lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ksh9Zi4p;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dGC6Nkn3;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A000A606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 03:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A000A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786E8606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 03:21:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786E8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ksh9Zi4p
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso2737337a12.2
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:19:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dGC6Nkn3
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f156ce1844so1857543b3a.1
+        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 19:21:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797823174; x=1798427974; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RIEHznHMrYckrr+xgvF3QFCI7qJnO4I1ea6hKuf276s=;
-        b=Ksh9Zi4p5vztfCH5Evhf+4PqeQq2WZc557UNVFO8w6ayqDoiiqxNvQTPrvhf3Yd3Yh
-         JZglPFZRSEJffau7g07EtWMCA9sjO6Ub1G0opYNQENuL6g2d8LVOGhmmNdG4gJRMYE1e
-         idMpN9drRCXPj2rPibWccKIoUs/yAqMHTmu8/wILESfLYe0wMUbvXJ+VGyrVcHEIitVa
-         sMHh9pEIirZvTAvWXnH48YnAOaFb51LXB+L4lDVKHE0U2bEO9oRHsT9stDAa6oC1WQOc
-         xLmlpit+iPKf3FNLK2ZA784JN5JsYpbRlZocx9Bp7fPm6K7WNj18oC1bFAEVZl+9ajFf
-         wWgQ==
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797823274; x=1798428074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XTmUQ73SEK3VHw3tDfW8kR8A8KR1PNJvexgaOCY0flc=;
+        b=dGC6Nkn3GaCA7CE6tObVLJp/iwhic0zFcbCuWL20kJG921z9vKwJKKaJZSz28VO3re
+         YrcIg77rEGD1LLX7YcdS8I0i0xw9VIMZvx5UM6yc+Odm/JYMpjydK/XYjPZAibnpGKoG
+         WbOmBUyOes5Cee2XCwvdLBBRzLpNF6UAzKZaC4subvXWFG0QtiH7Z1vDTjkZ4E8T1bkS
+         4zuQdZS9NhqcbtGmCRhV0Ev6tEe+wkH/39CFiM0MR03zS8HCefVLK/82KBQnEKxKQ53t
+         JIXqjvJPHL21QgwRK1fjX4A8HR465bb0S5+A5cMNWLkef7ReaITkprII/PDfjIlNKiqq
+         4M1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797823174; x=1798427974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RIEHznHMrYckrr+xgvF3QFCI7qJnO4I1ea6hKuf276s=;
-        b=g5gwHfEUqfPT/aeH+u/DefCJSonVBLrE0lYkP6kXcD46BK/aE6QEfHfb36MrQSqJsu
-         qClLURAWLzNfrOUMkuROkUd+fj0ZNSn4ldxlOEiLGA/GXFIvbiZcB+VtDu1c9OMWBoWh
-         C0A/z3Cdapj4KtHn2w1oPsbTsVMCm/O7Yiizkd+Ko4lnUKZEvIOREYqLk4gWlrriIqWb
-         +TpAbSV315E/sWn01QV1iLT6INh9Sup2Cwl0l2/ByJxNVqWJZ3YjS02aEBZxTfdfuKb6
-         6c8tFmFangh+qFDFD05a1+2A0khFaGqXmhI2vpbUfX47tykt1FhhbXFqWjgtiZH0f8ud
-         7lSw==
-X-Gm-Message-State: AB4q+uGEvvIbvHRnO4sF2w07MCpCXPJsMqQTbDtJ6r9kA7RLR4KfSjSG
-	u6Tmst6awBxXP2/xUWsmkmIzFrenGpy+usaAb4CRfvBsZXre3gutqQOr
-X-Gm-Gg: AZFdTZdpbZJuVgSS7ts6Z5yXREBxScnnCIZxiX8IPDgnbViCvzbnGSPc5tiRIaGHeIg
-	EU6saRfhjpAq+UMe/XN+H7vQPwSsZUx+YF7Da2TkJDCQIFrhTzYMcOsVbStFI+hMMDKKUKI/1ID
-	m+tMXC2sDvzpJkNn2lzZgnjbrHQ4lgI1L8BTGEzJUy1E+FPePiEW7occ61+40sjRZ3v9P41qXgw
-	FHstnUMU0k847/kltZ5oFGLbl6atr8HBeZg1v9phXUAhkUpISDsBX3RXYwNpU2sXy1h8jcCTGnc
-	U/bzJGh8xZicY2kYFJKSC6dXUNv2aMkxFKdEH8MwBKZu4NMK7M/iED3fhOKMDXLmYZ9N+iyzLTb
-	YXETcvTW6aI3C0LqjCY5CHJei3ssV75p3WoHEEDxYDM6nv8ZFEjFfs2mCnm4RgWc8FD+4ALMrG2
-	/Ba9fRbEpdwUaB58Wvp0Qk9DGL3F40rXF/r87DbS0wx9ff27zFcgaF0V4hpjdJHR8WTFtGofsR3
-	915WKdv+/0+8GIpZHdH5gt43auLML9csm7jSXdZMNNN3z+tG3jd/l7EcNsfqtBDtJYCBNisYrL2
-	3T/rxxl/WMwacMy/LNT5sOMSJS2Yax2cbgVGGd9zrwaQ6TBkuYnaCRzSmmyz7YtHxUIlyaILkfS
-	Jm8Hy5HtnpFAbuZNK1cmTfgIyyswb7pjOVlsSE+HP/uuSZzhtjmY48Lp6ig==
-X-Received: by 2002:a17:90b:2704:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b9b6925baamr4451755a91.49.1797823173842;
-        Sun, 20 Dec 2026 19:19:33 -0800 (PST)
-Received: from WR5220G5-Peking-BMC.labs.lenovo.com ([103.244.59.5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm10076011a91.2.2026.12.20.19.19.29
+        d=1e100.net; s=20260707; t=1797823274; x=1798428074;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XTmUQ73SEK3VHw3tDfW8kR8A8KR1PNJvexgaOCY0flc=;
+        b=rbZ25nqhwrkfz33Opgr0Bd4ziPZAsSCpy0PGwxd5uNN4hbw0cZ1yGFORVo/Q+uYDMj
+         kQVKJHH8llcLWBSlVu/llfFBDKnWQksha98sZcuyG9CxXK6ZIH1glDAM0T9eBaemkPre
+         S5FOcr06OF9p+9W1a812C/nZ9cJp521hI7sClT9XV00w8r2Vcu4yGp33xZea4C6u9lNm
+         cmZPSOoU6FvEJNfZ0PGrYgUNkF1hgdhI2wRIFD24mafzdVxFMzUe66wAIVAET8AQzA2o
+         BKUPtfcpb4hG6j64HJXklGhsznIXXo4XOqFmIX/4UmXsJjYRVfDN2bqyYPFryd2uaSpq
+         4u7A==
+X-Forwarded-Encrypted: i=1; AL+hErHr2RZOI1Cisf6Wt02wE+4Tv8qR9g+KIAXYjeWWya8tcn080bW66KeQUXWd2Ee9tlVg+Sao9Qg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+LyTdPN7zeIXitIvSqub0XYsLzt/vCrFmk4PXGGXnz8daOn3v
+	N7FHhjoui6jR333i92rLPkrpOvSpBpfs/jF/zcxFRyx3iSJI1aRZjI3EmPLrUJU70ByFLVTFwZt
+	oqNFi8w==
+X-Gm-Gg: AZFdTZeLK7kENdoOsd/M6h25EGASbYoMKmmEiczYotnnsn+vXeyQlhZjG+eLMRV80J1
+	j8yCqru5NeD4svGiwyZX1eK0/y+ZCpkyuJH4jFeW4T93qJoS6zMWHWQxbJ3dI5BpL2g6ThTp1Y/
+	OgH3pV13vQMPFV9SS90BnAPSHbhcV54pO8ZqMYeqXdVbkPPAp8WPnSsVWjZElj3zI9g2b4oMoLk
+	x5ki4VM610B0fpiRPV8Q1Rv0Yelk40wh/VsSg80Fb4gs4NbBc8SbEtB33CyVVPGuU0VsvGokcVW
+	27sMmgDiWHoJ3jds8U+zF023M+3xUahtXaxzScaYWlhAXePqkVC2o+ip1vtCHvPeHa70uajylnj
+	p1PXKnQTazh6ISmQqrEzYF7veXQ7ngSamXujt+yoD5GTwCU2bs4hBNNeH7v2Wt65RZMnVOyhAjv
+	/cFWfq+c32SX2QvSYoSMeDSZimcj+w2J9Pcu/TO50nyTfOWYdCnrhwSosw/vWN6JctZT7mMbDZ2
+	cQXMKwHNqbaPckMnzehaKiHx1q7dLFRNDhrE93XiIoUpVxm8e8i1a5vT7uPBP1XUnuynWoXeM/u
+	ib4dEK+LdSVgtkg35Ln67iv8908bvWwBxfgw+T286AMDLP0zMStlzA+3WkZBSUVbQKvLMCp91gH
+	cw0RzOtwNNviymNANxJClxa9w++00iy0l6KfYRQ==
+X-Received: by 2002:a05:6a00:140c:b0:8f2:36af:c334 with SMTP id d2e1a72fcca58-8f24612e601mr4123695b3a.36.1797823273673;
+        Sun, 20 Dec 2026 19:21:13 -0800 (PST)
+Received: from cantal.lan ([58.136.75.69])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626ff9dsm4028712b3a.40.2026.12.20.19.21.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:19:33 -0800 (PST)
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	sam@mendozajonas.com,
-	fercerpav@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	gwshan@linux.vnet.ibm.com,
-	joel@jms.id.au,
-	lvsr1@lenovo.com,
-	xuyq21@lenovo.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v3] net/ncsi: keep the request alive through transmit
-Date: Mon, 21 Dec 2026 11:19:27 +0800
-Message-ID: <20261221031927.1055563-1-xuyuqiabc@gmail.com>
+        Sun, 20 Dec 2026 19:21:13 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Subject: [PATCH iwl-net] igc: Fix system timestamp placement when reading the PHC
+Date: Mon, 21 Dec 2026 10:21:07 +0700
+Message-ID: <20261221032108.2353905-1-jjc@jclark.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179753554286.3147.2293022525564440763@kernel.org>
-References: <20261216072303.2220069-1-xuyuqiabc@gmail.com> <179753554286.3147.2293022525564440763@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,43 +110,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 07:25:42PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can this report success for a command that was never sent?
+On igc, the system timestamp interval returned by
+PTP_SYS_OFFSET_EXTENDED covers two register reads, SYSTIML and SYSTIMH,
+instead of one. This was found on an I225-V while testing a change to
+phc2sys that synchronizes two PHCs by reading each against
+CLOCK_MONOTONIC_RAW with PTP_SYS_OFFSET_PRECISE/_EXTENDED. The measured
+offset between the I225-V and an E810 jumped whenever the CPU core and
+uncore frequencies changed.
 
-Yes. In v3, ncsi_xmit_cmd() returned 0 if timer_delete() failed after
-a transmit error. The caller would miss the error and the state machine
-could act on a stale response -- in the worst case applying a MAC
-address after a failed OEM GMA request as if it had succeeded.
+Reading SYSTIML latches the PHC time, including the seconds, into a
+shadow register for SYSTIMH. Taking the second system timestamp after
+SYSTIMH makes the interval midpoint late by half the SYSTIMH read time.
+That read latency varies with CPU core and uncore frequencies, so the
+measured PHC offset shifts when those frequencies change.
 
-v4 supersedes v3:
+Take the second system timestamp immediately after reading SYSTIML.
 
-https://lore.kernel.org/r/20261221031700.1017931-1-xuyuqiabc@gmail.com
+Tested on an I225-V (rev 03). With CPU core and uncore frequencies
+fixed, the median interval width fell from 3552 ns to 1815 ns at
+800 MHz and from 3028 ns to 1545 ns at 3.2 GHz.
 
-In v4, the return from dev_queue_xmit() is the commit point for
-completion. Until then, ncsi_rcv_rsp() saves at most one early response
-in nr->rsp without processing it. On a negative return, the sender
-frees the request and any saved response synchronously and returns the
-error to the caller. As in the base tree, this decrements
-pending_req_num for event-driven requests before the caller sees the
-error.
+Fixes: e5f020ad610b ("igc: Remove references to SYSTIMR register")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+igc_ptp_getcyclesx64() takes its system timestamps around the reads of
+both SYSTIML_1 and SYSTIMH_1 in the same way. This patch does not
+address it.
 
-On success, the sender either processes the saved response or arms the
-response timer with a second reference to the request. RX takes that
-reference only if timer_delete() succeeds. If the timer has expired,
-the timeout handler owns completion. The sender holds an RCU read lock
-across the transmit and any deferred response processing, so that
-processing cannot outlive the network synchronization performed at
-device removal.
+With the modified phc2sys synchronizing the I225-V to the E810 at 1 Hz,
+switching CPU core and uncore frequencies between 800 MHz and 3.2 GHz
+every five seconds over 60 updates gave a median absolute offset on the
+first update after a switch of 126.5 ns before the fix and 17.5 ns
+after. The RMS offset over all 60 updates fell from 106 ns to 15 ns, or
+from 63 ns to 15 ns excluding one five-update block with an 8599 ns
+delay in the unpatched run.
 
-Both High findings are pre-existing in the base tree. Request timers
-are not stopped when the device is unregistered, and the received frame
-length is not checked before the response payload and checksum are
-read. I'll follow up separately on the timer shutdown in
-ncsi_unregister_dev(). Response frame length validation already has
-fixes on the list from other contributors, so I won't duplicate them
-here.
+I used an LLM coding assistant to help prepare this patch.
 
-Thanks,
-Yuqi
+ drivers/net/ethernet/intel/igc/igc_ptp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-pw-bot: cr
+diff --git a/drivers/net/ethernet/intel/igc/igc_ptp.c b/drivers/net/ethernet/intel/igc/igc_ptp.c
+index b40aba9ab685..1c85b3399b6d 100644
+--- a/drivers/net/ethernet/intel/igc/igc_ptp.c
++++ b/drivers/net/ethernet/intel/igc/igc_ptp.c
+@@ -99,10 +99,11 @@ static int igc_ptp_gettimex64_i225(struct ptp_clock_info *ptp,
+ 
+ 	spin_lock_irqsave(&igc->tmreg_lock, flags);
+ 
++	/* SYSTIML latches the timestamp, including the seconds. */
+ 	ptp_read_system_prets(sts);
+ 	ts->tv_nsec = rd32(IGC_SYSTIML);
+-	ts->tv_sec = rd32(IGC_SYSTIMH);
+ 	ptp_read_system_postts(sts);
++	ts->tv_sec = rd32(IGC_SYSTIMH);
+ 
+ 	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
+ 
+
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+-- 
+2.56.1
+
