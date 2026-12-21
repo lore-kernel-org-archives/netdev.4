@@ -1,92 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878666;
-	b=Pq3NlgR9vBvk1gjXMduvFwGuY/GBF6VkZyft5YdPs1meot5s5A5xQ0A/91zVFnaKSOrO
-	 j5mhBpaIIturoyXxsI/r7QQqSwTgX7wAi8eu+mSaKnEllepTkg8AgVbKdJbZ1j9NvQwfq
-	 8ySJsoTomoWNBSKYyiaBOREDTZ0p0pRl6l+Kew5mrumdJrgUrj7/0/xZ5xWiOW6cq0U5h
-	 R4FWyrQxjzoxpX1b+fakG6YsI38hZPREIITFtKyXF8ugAD2rqJDJ9SQmRD762BM9/bjKv
-	 Yug4GL3eD8zJZLwP97FYrm6/ttg8jYAeUyQX7jvYBQHGWnU6Bn2rhSm3z0feFRUHnvA==
+	t=1797878716;
+	b=R7RvC3e9pdjNTyZPkGnWTWrSl7/WphcQPSNRQQpe1fyU3bYAQaKI1NcE/22YNQaDgzv9
+	 44LbxOKVvg5QUuE0IbfbLnj6qS05JAJu5h+N6ZqPx0DxFU4+9AtMueg5BpPlYgKOEAE7J
+	 uGFLKgHjMPQ4CIpDeGZStOTw0aiNCxaqshFeqUY/QUGnS98ijLuNEW9YTYJnuRxPG6wx9
+	 gOm+OjH7vqpg0DJBUprNe31GKK3N79QkBj72/0CSGlU81gU0cxkyjBz7YnyhbOIeQ/SD/
+	 hQj5KLNwLVOiDW/pJviJAjLLKnHR9pqsyrRcSP1BcOypDNworU7OLTGQTAiFtMk7ROQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878666;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=tHt4Jt4bcWu2h94rxXUEaenQ0cbFgxkaGuhmlpBkkbdhqIIxbT7YMXB+C4YfwAX2pVp7
-	 1aa7TJYUAbFUjSOBjDJL7Lc+DUneeQpNTjwrC5pOGP233yI5qEKm0w5Vm2NKIcC1F6j9Y
-	 TBHgeTuNxGGL8UPT1cycFuIbfcxn59HYMGMOcoMyPGHVUli3LmmHodEJjK/W9GUCQkOsF
-	 vB7IHtI5K/E5Zc7hTCLvI9+6/e0KIwwiHkOXyvyvXZFM4YWndVoLwvEV4+5eo8BtkU6L4
-	 Eq5unv7LeVPnfHDFjlHSKCddgGaVqTurn/PQ09LrACQUepwotnJfNa8bXLqWhYehg6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878716;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jLvHFrUi6Xlon/HXs6Mcq52+4uDyLaoFC9MwE/f1yN4=;
+	b=2Ve4f9Eh6t4D/m/rbUcloGaN9jsvrrHIi4LIOlyUWzpDw+2Id28+GrA7QE5Xsaat9yI2
+	 YA2N7wjNTIP2edaMbxlTTvYoZBxrMQ3W7o78asnMHCh9i+3YSquzEev/MeNzE1pCmr5rc
+	 AzuILIKvTJM614Rs9WUitl+AZ0svcRqEyl52MPyEEslJJ7EsIewq2X9nRh5DV9iaLwAFH
+	 6yR8GAEnH1wwDxUBg9Qto87oavwWqQtjRoYUNQ+KboIo7rjcGvBKyOdL25s1IhkW2NsKv
+	 NCoCzzT6//GawJQCtshETaUewqAs1jtI+NfwVwXulE1E5gTF+LATW4w+6NpXMmYNDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8o+LtWc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E70606B9A0;
-	Mon, 21 Dec 2026 18:44:26 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Xsu0NFvZ;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B4EF6073521;
+	Mon, 21 Dec 2026 18:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4EF6073521
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8o+LtWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58FA81F000D9;
-	Mon, 21 Dec 2026 18:44:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797878665;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8o+LtWcApuS//Qy9CxQMh/fNzVFCho5bycmKGFUXhbGwg1hE+Nj71gXGCP+Pi1dE
-	 Tu3xz33C1fhsFfrYeN8I7ETGzTF+q/CpTf8P0fiJpf65EUn3o79K0JI18TCklB0wly
-	 Lbj3cKyV18ICxhBd94YYGEd0W2BclbzqVnytBOVZ1MGIOs6EbsRnzIFaLNWLcYR4PE
-	 01EnK9a13og6YPry/gXTmsQZuF/mYBI2gt3nA8WLklYoBk7GQHH0+GXNlzLtN20HCb
-	 Kpdb4HMH7u2CQymO2tiKEzxO1Hl1qWuwYZUmIU7R3RNhNs1a1NU1ou0GbhhrL1WEu3
-	 Um70OORywVbmA==
-From: netdev-bot+sinfo@kernel.org
-To: Graeme Smecher <gsmecher@t0.technology>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>,
- Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org,
- Joshua Washington <joshwash@google.com>,
- Harshitha Ramamurthy <hramamurthy@google.com>,
- Gerhard Engleder <gerhard@engleder-embedded.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Dima Ruinskiy <dima.ruinskiy@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Jeroen de Borst <jeroendb@google.com>, Kurt Kanzenbach <kurt@linutronix.de>,
- Praveen Kaligineedi <pkaligineedi@google.com>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
- Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>,
- linux-arm-kernel@lists.infradead.org, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ankit Garg <nktgrg@google.com>, Jordan Rhee <jordanrhee@google.com>,
- Philippe Schenker <philippe.schenker@impulsing.ch>,
- Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: 
- Re: [PATCH net v4 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
-Date: Mon, 21 Dec 2026 18:44:22 +0000
-Message-ID: <179787866283.382735.17423169159874287954@kernel.org>
-In-Reply-To: <20261221183927.15351-11-gsmecher@t0.technology>
-References: <20261221183927.15351-11-gsmecher@t0.technology>
-Auto-Submitted: auto-generated
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Xsu0NFvZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=jLvHFrUi6Xlon/HXs6Mcq52+4uDyLaoFC9MwE/f1yN4=;
+	b=Xsu0NFvZwdziazXd+Q17YDk2dh+c4JRB43T95+B7ypHyWnz8hPfp1UVZM0fhkN
+	7ntiitpldkzDsuYOdpU8D11v8STWV8Q7k5J2tNGweuutAyTFVFDEQyNm1my2zKaw
+	Na1134l4k/uErYfoNhBMczecSUCa4Wldyai68S5JVG01I=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgA3KCCxcylrGCG_AA--.62630S2;
+	Tue, 22 Dec 2026 02:45:05 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wA3mFCucylrH6AyAQ--.36473S2;
+	Tue, 22 Dec 2026 02:45:03 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Steffen Klassert <klassert@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] net: 3c59x: deadlock and hardirq sleep in HostError reset path
+Date: Tue, 22 Dec 2026 02:45:02 +0800
+Message-ID: <179787870277.243262.12678886014666142801@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,22 +63,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:Bg4BCgA3KCCxcylrGCG_AA--.62630S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxGF17tr4UXr4UCFy8Zr1xGrg_yoW5XFykpr
+	sag3sIyw4DXw1UKr4UX3WUuFyDAr1fKryDGF4rJw4xCa1qyF4UtF1IyF9Ygayq9r9rJw1F
+	yr4rt395Can8ZFUanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJxhJUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUEZwAAsF
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+In Linux v7.4-rc4 (7cd8495c0f16), vortex_error() in
+drivers/net/ethernet/3com/3c59x.c
+performs a full adapter reset via vortex_down() -> timer_delete_sync()
+and vortex_up() from hardirq context while holding vp->lock, causing an
+AB-BA deadlock against vortex_timer() as well as sleeping-in-atomic bugs.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+1. Deadlock call paths (vp->lock <-> vp->timer)
+------------------------------------------------
+Path A (interrupt handler holding vp->lock):
+  vortex_boomerang_interrupt()       (drivers/net/ethernet/3com/3c59x.c:2503)
+  -> spin_lock_irqsave(&vp->lock, flags)        (3c59x.c:2510)
+  -> _boomerang_interrupt() / _vortex_interrupt() (3c59x.c:2370, :2254)
+    -> vortex_error(dev, status)                (3c59x.c:2470, :2331)
+      -> if (status & HostError)                (3c59x.c:2002)
+         if (vp->full_bus_master_tx)            (3c59x.c:2008)
+         -> vortex_down(dev, 0)                 (3c59x.c:2017)
+           -> timer_delete_sync(&vp->timer)     (3c59x.c:2694)
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Path B (media selection timer acquiring vp->lock):
+  vortex_timer()                                (3c59x.c:1784)
+  -> if (!ok)                                   (3c59x.c:1835)
+     -> spin_lock_irq(&vp->lock)                (3c59x.c:1838)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+If vortex_timer() is running on another CPU when HostError triggers
+vortex_boomerang_interrupt() -> vortex_error() -> vortex_down(),
+vortex_timer() blocks on spin_lock_irq(&vp->lock) while
+timer_delete_sync(&vp->timer) waits for vortex_timer() to complete.
+
+In addition, vortex_error() invokes vortex_up(dev) (3c59x.c:2019) from
+hardirq context with vp->lock held; vortex_up() calls
+pci_set_power_state() / pci_enable_device() (3c59x.c:1556-1559) and
+mdio_read()/issue_and_wait() under irq-disabled spinlock context.
+
+2. Why a minimal fix is non-trivial
+-----------------------------------
+Deferring the HostError full reset out of vortex_error() into a
+work_struct interacts with several paths that currently lack a unified
+outer serialization lock:
+- vortex_close() (3c59x.c:2726) and vortex_suspend() (3c59x.c:848) run
+  under rtnl_lock() / PM lock and must drain any pending reset work
+  before freeing IRQs or suspending the device; taking rtnl_lock() in a
+  reset worker would invert with vortex_close() calling
+  cancel_work_sync().
+- Conversely, running vortex_down() / TotalReset / vortex_up() in a
+  worker without rtnl_lock() or equivalent synchronization races with
+  vortex_tx_timeout() (3c59x.c:1882), ethtool/MII operations, and
+  set_rx_mode() accessing hardware windows and ring state.
+- vortex_error() also runs RxReset/set_rx_mode() when fifo_diag & 0x3000
+  (3c59x.c:2022-2031) immediately after the full_bus_master_tx reset
+  branch.
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.
+
+Thanks.
+
