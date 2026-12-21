@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873706;
-	b=W8iWvrLyw8HaWQ3H5fInLGSUwpfmuuXHWpe9MgCCNI4xHHcJ4/pUbeJ+9dcCUVXQcCcC
-	 dPEXvBncTAs4TjtEo+ULwzvnEMtxzk7yPvKgcgpD/pYE1+VIdh5VzHdV7fkpDJhBUiALz
-	 7JagNpFUIKjbIr/eo+eGF1O9YTr6yni6tRwk3VK7UsgTWrd0A2PM3TX+NXiA0QjEHD0ww
-	 Lq5wjzci4L3N5ng1HB2z82VkgumDD7/q6pM3yQ7CbgrDOkm9aLnaM5Y3+HMT2IphM+jTm
-	 4xh9EU/1moG+nZjIN8wXEtp6f1+25ehMObLnKEHqImWWQx4FfsVOYIlfruaRbu6VJQw==
+	t=1797873703;
+	b=U9dueec6RaNl27rL0QKdyyz+hjai6b1sLxLqzJwD/fSwRGit+IvSlSuFjfpdA4VaT8Kh
+	 EWqN16oB2TTTTqsRfnXwrZmR32F9UhCodzT7h/c3syRmk7ibjtI6TfGX2oJrpw/3c+fBf
+	 dcVgb08aKPgFCbvJtwt8Bl2L0h2y3YvubliWu+qowOZTwNui1r+kkEbWrHe3LKL/34cu9
+	 5zvkc3VIg84xlFLMmMUaSqz8b1R/RgHOH4MYjFrdvuTkeklWNPG9uPbki/p4NsU3hk9nc
+	 2BHgQSyR5FB9NrmZAfXhatJok7EyNnKkWyVGmoddKL4iis63Iv6quOiHKTqioWP3xjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
-	b=uw7kUyhha6iTWZy3IvbUOa6LcRvB3YqAgtpy7MYq+RKxSesX5XlyFTdZAxyF1gDDuekh
-	 zR9Svw7Is5XreYsFVa8ixbZ5dcVpyjsLKPv/7bZSOwf1h7JuN52h6yNcytCUw1kDzIZ9y
-	 sKlxfpoyxUW/0NGt9HoHaOMpZXziZl3aISIeAj00C/u/xg4qYnxlRi/i34qYFwb3Q0oBt
-	 CGjXrhRNbOf8P9a9B8gAbi7Ui9GZ8bJAwEATLlmhtdKGUvMkHI0S5GC/OtKIGrevdAlpT
-	 gjUhvP7k2ynUFDp6rp5g0+A0du14rSj3LBbMbt1NTFJwEu46owp/ylH8D3uZWPsL1Rg==
+	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
+	b=dlMBrIi0GCx7UCfCMzzY21EgcngoAtHPKGEZdIjaQDaNdxPyqZAqttzFdtdbI++SGA1E
+	 ESxrx0FJgqOdnOLMF028mzGK/hd5WfrrQ7tYiU255zF2M5RqEkmSqvuLhb9F817zeMLo+
+	 tDUcxmZmgMpUboFJoxEyCuCpoIB0codEYJ+VFhdEM2p1pVcXu4ckO/6IqwCYEflysvMmJ
+	 VXRMZUZy0g6OH/9gdTVWn4WXd2+e+z/jXX0Dvw8LwFAyZPD7uEzL1ol0TLA0PTR++HRpo
+	 B18nP0NftoqgwFRyqZC9J6Az81a1oSoy/1lqV2SV8LeJu5nt9eEPy4cgvUAOc2Q/zwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F054607EB04;
-	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3449D60A92EA;
+	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086F01F000DD;
-	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9B41F000E7;
+	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873706;
-	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
+	s=k20260515; t=1797873702;
+	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a4CLQZWuffac361Ak5wzCu8hGavfZgc3b5uAt6znbHKah9iBON3RkMc7wNy54cczt
-	 40abpNWRYleUjrvW9R/0PT0ivaxwQu+AOdJOQ5/T6Tke5tecvALmfaSeg6o7FTPhB6
-	 N+BNteseazief+70ViiYBP4GwieT7sxzNKUoEjwnuNtoexcA8sM2f++c9ysba8IQKt
-	 gJYNoNhmSEH93pj4QBM6c6iJbqyWmFOhgZxtahPJNzDUnZfZG32NNqBrGRuobMmvIp
-	 EsfcT/eImrU9XQuyQq0xmgfEGYVSxHzxnTZQ8E3RIQuHGkQgQVhZc+KM/7HWVD8fHe
-	 i+gNn3IRD4zwQ==
+	b=ButLtz7DifAHfT0Ejwqu9dmPUZHTETm4Cqtl4AA6gBCeJrXjkKKAE22JcISkLLTFg
+	 l1tqQ6z/++hXnsUyn0KURH8LqPJY5XKI8oIx+vlU9ORDyp5yoj5A3E4KY1jeBtFXZK
+	 +wop4knMpZ5V9POgCcr1kX9YVk+/mD3ej0vPei/kRCC7H956WhmGra8uSsX4jxkw42
+	 /vjdivewiEmYi7iUREAffeO4GAhse3PoK0h9DJt2b0cXunqK445DoPzMGdgu2nXpbH
+	 Sd7XTSaXckqbfyVoxoXNRqZt4pmF/ANS/nWm3KTm7opY019ucxT6jmVhzrmbqHha8x
+	 iE/DcYVWXRGPQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: fix potential requested_regd leak
-Date: Mon, 21 Dec 2026 11:53:11 -0500
-Message-ID: <20261221171316.1184659-276-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a missing head_frag in skb_zerocopy()
+Date: Mon, 21 Dec 2026 11:53:09 -0500
+Message-ID: <20261221171316.1184659-274-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,209 +72,238 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit a4190accbf7e05496754004bb701fb3e7d04e57f ]
+[ Upstream commit 433380f5ab8f1b6bd6f10284c77c8a8031f68f6e ]
 
-If a custom regdomain is registered by a driver by
-calling regulatory_set_wiphy_regd() (the async one)
-before the wiphy is registered, and then registration
-fails or it's unregistered before the worker ran, we
-leak the regdomain. Free it on wiphy free.
+skb_zerocopy() BUG()s if @from has no head_frag and the caller passed
+hlen == 0, meaning the caller didn't ask for the head to be copied and
+the head can't be referenced as a page either.  The check runs before
+anything is touched, and skb_zerocopy() already documents -EFAULT for
+bad skb geometry.  Return that, with a DEBUG_NET_WARN_ON_ONCE() for
+debug kernels.
 
-Link: https://patch.msgid.link/20261013151817.9c197c4779d4.I983cf65a625fbc99e13b0a2710167157c34b6cd9@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-7-b9a5f732895b@toxicpanda.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for v7.3.6. It's a one-line fix for a small memory
-leak that has existed since v4.0, it applies cleanly, and it carries
-essentially no regression risk. The benefit is low, though: the leak
-only happens on a failed registration or in a narrow teardown race.
+# Should 433380f5ab8f ("net: skbuff: don't BUG() on a missing head_frag
+in skb_zerocopy()") go into v7.3.6?
+
+Yes. In v7.3.6 the `BUG_ON` this commit removes can be hit by any user
+from inside their own user namespace, through Open vSwitch, and it
+brings the kernel down. The fix is a 4-line change, the patch applies
+cleanly here, and it needs nothing else from its series. There is a
+better follow-up, but it is only in net-next so far. It should be picked
+up later through its `Fixes:` tag.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** `wifi: cfg80211:`, verb "fix". It frees a pending
-  driver regdomain request that would otherwise leak.
-- **1.2 Tags:** one Link: (patch.msgid.link) and the author's Signed-
-  off-by (Johannes Berg, the wireless maintainer). There is no Reported-
-  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body:** a driver calls the async `regulatory_set_wiphy_regd()`
-  before the wiphy is registered. If registration then fails, or the
-  wiphy is unregistered before the regulatory worker runs, the copied
-  regdomain stays in `rdev->requested_regd` and leaks. The symptom is a
-  memory leak; no version is mentioned.
-- **1.4 Hidden fix?** No. It is an explicit leak fix.
+- **1.1 Subject:** `net: skbuff:`, verb "don't BUG()". It turns a
+  `BUG_ON` into an error return.
+- **1.2 Tags:** author Josef Bacik; SoB from Jakub Kicinski (net
+  maintainer); `Link:` to v2 7/8 of "net: skbuff: replace most BUG_ON()s
+  with error returns". There is no Reported-by, Fixes or Cc: stable.
+  Mina Almasry gave a Reviewed-by on v1; it was not carried into the
+  commit.
+- **1.3 Body:** says `skb_zerocopy()` BUG()s when `!from->head_frag &&
+  hlen == 0`, and that the check runs before anything is touched. The
+  fix returns the already documented `-EFAULT`, plus
+  `DEBUG_NET_WARN_ON_ONCE()`. The body treats the condition as a caller
+  bug and does not mention that userspace can reach it.
+- **1.4 Hidden fix?** Yes. It reads like hardening, but the review
+  thread shows the BUG is reachable from userspace (Phase 4).
 
-## Phase 2: Diff
+## Phase 2: The diff
 
-- **2.1** One file, `net/wireless/core.c`, +1/-0, in
-  `cfg80211_dev_free()`. A surgical change.
-- **2.2** Before, `cfg80211_dev_free()` freed `wiphy.regd` and `rdev`
-  but not `rdev->requested_regd`. After, it also does
-  `kfree(rdev->requested_regd)`.
-- **2.3** Bug category: a resource leak on the error and teardown path.
-  - `__regulatory_set_wiphy_regd()` (`reg.c:4087-4093`) stores a
-    `reg_copy_regd()` copy in `rdev->requested_regd`.
-  - Only `reg_process_self_managed_hint()` (`reg.c:3203-3206`) consumes
-    it. It runs for rdevs on `cfg80211_rdev_list` (reg_todo, or
-    `wiphy_regulatory_register()` at `reg.c:4151`).
-  - An rdev that is never registered, or was removed from the list
-    first, never has the pointer consumed.
-- **2.4 Quality:** obviously correct, and `kfree(NULL)` is safe.
-  - There is no double-free path. The pointer is only ever replaced (the
-    old value is freed) or set to NULL when consumed, both under
-    `reg_requests_lock`.
-  - There is no concurrency issue either. `wiphy_unregister()` does
-    `list_del_rcu()` plus `synchronize_rcu()` under RTNL (`core.c`
-    around 1376-1378). `reg_todo` walks the list under RTNL, so nothing
-    can reach the rdev when `cfg80211_dev_free()` runs.
+- **2.1** One file, `net/core/skbuff.c`, +4/−1, in `skb_zerocopy()`.
+- **2.2** Before: `BUG_ON()` crashes the kernel. After: return `-EFAULT`
+  early, before any state is touched. A WARN fires only with
+  `CONFIG_DEBUG_NET`; otherwise the macro compiles to
+  `BUILD_BUG_ON_INVALID`.
+- **2.3** Category: a user-reachable kernel crash (BUG/oops) becomes a
+  clean error return.
+- **2.4** Obviously correct. Both callers already handle errors:
+  - nfnetlink_queue does `goto nla_put_failure`.
+  - OVS does `goto out`, which drops the upcall and counts it in
+    `n_lost`.
+
+  For skbs with a `head_frag`, nothing changes.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the producer code comes from b0d7aa59592b ("cfg80211:
-  allow wiphy specific regdomain management", Dec 2014, v4.0). The
-  consumer was reshaped in a05829a7222e (2021). The leak has existed
-  since v4.0.
-- **3.2** No Fixes: tag. b0d7aa59592b is the real origin and it is in
-  this tree.
-- **3.3** Recent `core.c` churn is unrelated (NAN, netns, RTNL
-  reduction). This is a standalone patch, not part of a series.
-- **3.4** The author is the cfg80211/mac80211 maintainer.
-- **3.5** No prerequisites. It only uses an existing field.
+- **3.1 Blame:** the `BUG_ON` comes from af2806f8f90a (Thomas Graf,
+  2013-12, v3.14). The trigger path needs `pop_eth`, added in
+  91820da6ae85 (v4.12 era). Both are in this tree.
+- **3.2** No `Fixes:` tag to follow.
+- **3.3 Series:** this is 7/8 of Josef's BUG_ON-removal series. Sibling
+  5/8 (`skb_copy_and_csum_dev`) is already in this tree as
+  5fe6757584ab7. The other siblings are not, and this patch does not
+  need them.
+- **3.4 Author:** Josef Bacik is an established contributor, active in
+  net/bpf. It went in through the netdev maintainers.
+- **3.5 Dependencies:** none. `DEBUG_NET_WARN_ON_ONCE` already exists
+  (`include/net/net_debug.h`) and is used 15 times in `skbuff.c` here.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` finds a single v1, "[PATCH wireless-next] …",
-  dated 2026-10-13. The saved mbox holds just the patch, with no
-  replies, NAKs or stable nominations.
-- **4.2** `b4 dig -w`: sent to linux-wireless only, by the maintainer,
-  and applied by himself.
-- **4.3** No bug report and no Reported-by.
-- **4.4** It went through wireless-next into net-next. The "Networking
-  for 7.4" pull lists it. `git describe --contains` gives
-  v7.4-rc1~136^2~117^2.
-- **4.5** A `lei` search for "requested_regd" finds only that pull and
-  the pr-tracker reply. There is no stable discussion.
+- **4.1** `b4 dig -a` finds v1 (2026-10-06, as 8/9) and v2 (2026-10-07,
+  as 7/8). The applied version is v2, whose change was WARN_ON_ONCE →
+  DEBUG_NET_WARN_ON_ONCE so that `panic_on_warn` systems don't panic.
+- **Key finding:** the Sashiko AI review of both v1 and v2 traced a
+  userspace-reachable path to the old BUG():
+  1. `OVS_PACKET_CMD_EXECUTE` only needs `GENL_UNS_ADMIN_PERM`, i.e.
+     CAP_NET_ADMIN in a user namespace.
+  2. It allocates the packet with `__dev_alloc_skb(..., GFP_KERNEL)`, so
+     the head is kmalloc'd and `head_frag` is 0.
+  3. A 14-byte Ethernet frame with action `POP_ETH` leaves the skb with
+     `len == 0`.
+  4. A following `USERSPACE` action reaches `queue_userspace_packet()`,
+     which calls `skb_zerocopy(user_skb, skb, 0, 0)` and hits the BUG().
+- **Author confirmation:** Josef's follow-up "net: skbuff: let
+  skb_zerocopy() copy a short skb without head_frag" (`Fixes:
+  433380f5ab8f`) states: "That used to BUG(), and now the upcall fails …
+  with the openvswitch module loaded any user can do this from their own
+  namespace."
+- **4.2 Reviewers:** Willem de Bruijn, Fernando Fernandez Mancera and
+  Mina Almasry reviewed the series. No NAKs.
+- **4.3** No external bug report. The bug was found by AI review, and
+  the author confirmed it.
+- **4.4 Follow-up:** 86cc1a8a942b1 moves the check below the small-
+  payload path, so a zero-length copy returns 0 instead of `-EFAULT`. It
+  is in net-next (applied 2026-11-11), not in mainline as of
+  origin/master 2026-11-29, so stable cannot take it yet. It builds on
+  this commit.
+- **4.5 Stable list:** a lore search turned up no stable discussion of
+  this patch.
 
-## Phase 5: Semantics
+## Phase 5: Code semantics
 
-- **5.1** Modified function: `cfg80211_dev_free()`. It is called from
-  the wiphy device release path (`wiphy_free()` → `put_device()`).
-- **5.2 Producers of the leaked object:** async
-  `regulatory_set_wiphy_regd()` callers are ath11k, ath12k, iwlwifi
-  mvm/mld (chub MCC update notifications), mt7921/mt7925 and qtnfmac.
-  - qtnfmac calls it right after `wiphy_register()`, so a teardown
-    before reg_work runs hits the leak window.
-  - iwlwifi mld handles firmware notifications during op-mode start,
-    before `iwl_mld_register_hw()`, so the pre-registration window is
-    plausible there. I did not confirm that a chub notification actually
-    arrives then.
-- **5.3/5.4** The trigger is a driver probe failure after an async regd
-  set, or unregister racing the reg_work. It is not reachable on demand
-  by an unprivileged user.
-- **5.5** It mirrors the existing
-  `kfree(rcu_dereference_raw(rdev->wiphy.regd))` cleanup just above it.
+- **5.1** Function changed: `skb_zerocopy()`.
+- **5.2 Callers:**
+  - `nfqnl_build_packet_message()` cannot trigger it: it calls only when
+    `data_len != 0`, so `hlen > 0` for `!head_frag` skbs.
+  - `queue_userspace_packet()` (OVS) can trigger it.
+- **5.3** I checked every step of the path above in this tree:
+  - `__netdev_alloc_skb` with `__GFP_DIRECT_RECLAIM` or a small length
+    goes to `__alloc_skb`, so no head_frag.
+  - For an unknown ethertype, `key_extract()` resets the network header
+    at offset 14.
+  - `skb_eth_pop()` passes its checks and pulls to len 0.
+  - The POP_ETH validation only requires Ethernet with no VLAN.
+  - `output_userspace` → `ovs_dp_upcall` (portid comes from the action,
+    so it is nonzero).
+  - In `queue_userspace_packet`, `skb_len = 0`. `hlen = 0` on both the
+    aligned and unaligned branches, because `skb_zerocopy_headlen()`
+    returns `from->len`, which is 0.
+- **5.4** Reachable from an unprivileged user namespace whenever the
+  openvswitch module is available.
+- **5.5** Part of the systematic BUG_ON cleanup in this file.
 
 ## Phase 6: This tree
 
-- **6.1** `git describe` gives v7.3.6. The buggy code is present:
-  `requested_regd` at `core.h:62`, and `cfg80211_dev_free()` lacks the
-  free.
-- **6.2** `git apply --check` succeeds, hunk at offset -16. The context
-  is identical.
-- **6.3** The commit is not in this tree and there is no other fix for
-  this leak.
+- **6.1** `git describe` = v7.3.6. The `BUG_ON` is at
+  `net/core/skbuff.c:3892`.
+- **6.2** `git apply --check` succeeds (hunk offset −28).
+- **6.3** No other fix for this is present. 1a9c180cd8435 (shared-frag
+  marker in `skb_zerocopy`) is present and does not conflict.
 
 ## Phase 7: Subsystem
 
-- **7.1** `net/wireless` (cfg80211) is IMPORTANT: it is used by every
-  Wi-Fi device.
-- **7.2** The subsystem is very active, but this code has been unchanged
-  since 2014.
+- **7.1** net/core, which is core networking. Only OVS users are
+  exposed, but any user namespace can be.
+- **7.2** Very active area; there are many recent skbuff hardening and
+  fix commits.
 
-## Phase 8: Impact and risk
+## Phase 8: Impact
 
-- **8.1** Affects users of drivers with self-managed regulatory (Intel,
-  Qualcomm ath11k/12k, MediaTek mt792x, Quantenna).
-- **8.2** Triggers only on a registration failure or a teardown race. It
-  is uncommon and not attacker-controllable.
-- **8.3** The failure mode is a leak of one regdomain struct (tens to a
-  few hundred bytes) per occurrence. Severity is LOW.
-- **8.4** Benefit is low and risk is close to zero (one `kfree` on a
-  teardown path, ownership verified). Net positive.
+- **8.1 Who:** systems with openvswitch loaded (common on virtualization
+  and cloud hosts) and unprivileged user namespaces enabled.
+- **8.2 Trigger:** one crafted netlink request from a user namespace.
+  Deterministic, not a race.
+- **8.3 Severity:** CRITICAL. The kernel hits BUG() and oopses, so a
+  local user can crash the machine.
+- **8.4 Benefit vs risk:** high benefit and very low risk. The only
+  behavioural change is on the input that crashes today. That input now
+  returns `-EFAULT`; once the follow-up lands it will return 0.
 
-## Phase 9: Synthesis
+## Phase 9: Decision
 
-- **For:** a real leak since v4.0 in core cfg80211, fixed with a one-
-  line, obviously correct change by the subsystem maintainer. It is in
-  mainline v7.4-rc1 and applies cleanly here.
-- **Against:** low severity, a rare trigger, no reported user hit, and
-  the maintainer queued it for -next rather than the fixes tree.
+- **For:**
+  - A kernel crash that unprivileged users can reach, with the
+    reachability confirmed by the author.
+  - A 4-line, self-contained change that applies cleanly.
+  - Reviewed upstream; a sibling patch from the same series is already
+    in this tree.
+- **Against:** none of substance. A zero-length OVS upcall without a
+  head_frag still fails with `-EFAULT` until the net-next follow-up
+  reaches mainline.
 - **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: weak PASS (a memory leak on probe failure or teardown).
-  4. Small: PASS (+1).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none applies.
-- **Decision:** the fix cannot hurt anything and closes a real leak that
-  kmemleak would flag on probe failure. That passes the "keep real fixes
-  that are net positive" bar.
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS |
+| 2. Fixes a real bug | PASS |
+| 3. Important (crash/DoS) | PASS |
+| 4. Small and contained (+4/−1) | PASS |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS |
+
+- **Exception category:** none needed.
+- **Later action:** when 86cc1a8a942b1 reaches mainline, its `Fixes:
+  433380f5ab8f` tag should bring it in after this commit.
 
 ## Verification
 
-- [Phase 1] `git show a4190accbf7e0`: tags are a Link: and the author's
-  Signed-off-by only.
-- [Phase 2] Diff is one added `kfree(rdev->requested_regd)` in
-  `cfg80211_dev_free()`.
-- [Phase 2] Read `reg.c:3192-3228` (consumer) and `reg.c:4061-4095`
-  (producer). Grep confirms the field is written and freed only there.
-- [Phase 2] Read `wiphy_unregister()`: `list_del_rcu()` plus
-  `synchronize_rcu()` under RTNL, and no flush of reg_work. So the
-  "unregistered before worker ran" leak is real and the new `kfree`
-  cannot race.
-- [Phase 2] Read `wiphy_register()`: many early `return -EINVAL` paths
-  come before `wiphy_regulatory_register()`, which is the only
-  synchronous consumer on registration.
-- [Phase 3] `git blame` traces the producer to b0d7aa59592b (2014). `git
-  log -S requested_regd -- net/wireless/core.h` shows the same origin.
-- [Phase 3] `git log -- net/wireless/core.c`: no prerequisite found.
-- [Phase 4] `b4 dig -a`: single v1, to wireless-next. `b4 dig -m`: the
-  thread has no replies. `b4 dig -w`: linux-wireless only.
-- [Phase 4] `lei q` for requested_regd: only the "Networking for 7.4"
-  pull mentions it.
-- [Phase 4] `git describe --contains`: v7.4-rc1~136^2~117^2.
-- [Phase 5] `git grep regulatory_set_wiphy_regd`: 6 drivers. Read the
-  qtnfmac (async set right after `wiphy_register()`), ath11k (after
-  `ieee80211_register_hw`) and iwlwifi mld (op-mode start before
-  `register_hw`) call sites.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  applies cleanly at offset -16.
-- UNVERIFIED: whether any driver actually hits the pre-registration
-  async path in practice. I did not confirm that iwlwifi mld gets chub
-  MCC notifications during start. No user report exists.
+- [Phase 1] `git show 433380f5ab8f1`: tags as listed; it is in v7.4-rc1.
+- [Phase 2] Diff: one hunk in `skb_zerocopy()`, BUG_ON replaced by WARN
+  plus `-EFAULT`.
+- [Phase 3] `git blame`: the BUG_ON is from af2806f8f90a (2013).
+  `pop_eth` comes from 91820da6ae85.
+- [Phase 3] Sibling 5fe6757584ab7 is in v7.3..HEAD. Siblings 1–4, 6 and
+  8 are absent and not needed.
+- [Phase 4] `b4 dig -a`: v1 and v2 found. `b4 mbox` of both threads:
+  Sashiko traced the OVS path in each version; Mina gave a Reviewed-by
+  on v1; no NAKs.
+- [Phase 4] `lei` search: Josef's follow-up with `Fixes: 433380f5ab8f`
+  confirms the old behaviour was a user-triggerable BUG(). It is in
+  sasha-next/net-next as 86cc1a8a942b1, not in origin/master or linux-
+  next/master.
+- [Phase 5] Read `ovs_packet_cmd_execute`, `__netdev_alloc_skb`,
+  `key_extract`, `skb_eth_pop`, POP_ETH validation, `ovs_dp_upcall` and
+  `queue_userspace_packet` in this tree. The path is valid.
+- [Phase 5] nfnetlink_queue is guarded by `if (data_len)`.
+- [Phase 6] `git describe` = v7.3.6; `git apply --check` succeeds;
+  `DEBUG_NET_WARN_ON_ONCE` is in `include/net/net_debug.h`.
+- UNVERIFIED: I did not run the OVS reproducer or build the patched
+  file. The crash path is confirmed by reading the code and by the
+  author's statement.
 
 **YES**
 
- net/wireless/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/core/skbuff.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index 625cb2c2a05a5..ecfcfa7e8697c 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -1445,6 +1445,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
- 	 * can just free it here.
- 	 */
- 	kfree(rcu_dereference_raw(rdev->wiphy.regd));
-+	kfree(rdev->requested_regd);
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index aed6e71388ba8..27639af8f4d26 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -3919,7 +3919,10 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+ 	struct page *page;
+ 	unsigned int offset;
  
- 	kfree(rdev);
- }
+-	BUG_ON(!from->head_frag && !hlen);
++	if (unlikely(!from->head_frag && !hlen)) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		return -EFAULT;
++	}
+ 
+ 	/* dont bother with small payloads */
+ 	if (len <= skb_tailroom(to))
 -- 
 2.53.0
 
