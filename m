@@ -1,163 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.78
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797842100;
-	b=yGNWGa0HkF5+eQSJfaVFYdkzyUMlyxfjSpxIkSv9HfdTJLcLzeG4R4UtrI4EpnoDUW84
-	 XrOWJHxdpMqqNaj4RJO2UqUXoualh96RbIQs88N7lJNu46NvJ3+kUqlHi6+8ab+5xN6Yh
-	 I/61qnQ0RLOf4oDP4YEBCTDChHdD6VM44bGPG5nMSHcmdNuTQFVjUnQHHAKP3CQdmGdBq
-	 c90qnT6xVMwQUeGm+bFxraaw/gUvRklmLWOptgIeAU4shPHtn5pSrBeHgNnBnCRIYFaoq
-	 2vJC3xXWaH85n3CNAli8sgDVw7Y95gzuHQ0WBx2LJZEOPKE/eF41qGmHEK0Qz3Xw6ug==
+	t=1797842131;
+	b=HquZQuIkXHfO7ig3pZwyOuaTbqKV1syJfe67laD7serSbC5I4zK7UCSiAtUCga7TGPEF
+	 1j5mfVx19mXweMuk6X2moC3nF2wjKx+KxB22aAcABxi/0/pd8oHav/OT5sHpI9V1bIA6M
+	 njNgHlhH0vTUpIJZAn5fPUvY31LtT145kLPPr+KH9b6ifgdyihjxaB2FHBe/xnfo0nx85
+	 WNkoOta9Z4jRc2awl3TVhS8K3PcUylwXdvGu5QDKv2m5IsVN7gz8K/E05Ek9wbuJgyxf+
+	 5gY/XkEln8w+Eogi8MmY0PHDP+XN2AVStYl0Ni5DYDiKUv8XeupS1MxadGA7lR9IhBQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842100;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842131;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=deYiRTxKdlU74jgumw1k+iVzPTZKXU72ZwlQlyv5zk8=;
-	b=YBmOVd17WpsfIRksQwgZwpoxEvHryb4Fm+z6aGNWEp0MTCGPLFqEf4oAnLdw43QLU7/6
-	 kqeKVQRaT314ULXkhiIZ2HResLES8O2sbIuc+CKIohqCTZ9CzU+9UOZdwULb5139ocu3u
-	 G6HqIlEgOwFdIHpJ42MB9hla9dMsos0UXxnjL1h2nIaFx3iE8IDxX3yuubq2wt2/5AKIs
-	 cjzfz3p/zaUmoqBm8MSUpUsiBGUEzEX5WGXzgku+l2MMjpL3v0FYpUHqEbuxSrqR4oj6W
-	 lnesZqGCjNvAz2KmxoTxcW10ICwmIBodmle7G8Iu86Bs+0JwyydH1SfpWvZyAaIUT5w==
+	bh=gyq/T6KuUrGRFRajoOs/yvEwZ3XyB6cqLd0O6VsJ8A4=;
+	b=AWu7xCikRhslGFzidvMO0e+Gf0g9GBwsi5d82fO5g+/s+EpG9U7IeFgASH20EBnuQ0Ff
+	 vbg/ZlV0a/2nQvuwMVaO8DgbDG88mN4+B+A53L/PGg6m8AwXkw4fMLHOh6dGIQnDVHIGp
+	 Lo3wlvfUDododTnwU6iB7U9XC2A1v7cPJapKOa9J6q8BRJ35eg493F92aeIwAcUkxyHtz
+	 tAHKNHFh+HuXFlr9nMDJCo9gwK0JozVU9drSxdHhfxaCYwICXKdfItUVjigVMaLKckuvd
+	 bwrF8KarO3DDY6hN14HRx6dN6MPkOL9hedcIK4JWMug5tfqmo4om2CHsU3G3vl8kpsg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	dkim=pass header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=fPHan95j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.78
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023078.outbound.protection.outlook.com [40.107.44.78])
+	dmarc=pass header.from=jabil.com;
+	spf=pass smtp.mailfrom=jabil.com;
+	dkim=pass header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=kNgrgl1q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.47
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011047.outbound.protection.outlook.com [52.101.52.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CFE606A31A;
-	Mon, 21 Dec 2026 08:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91CFE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57BA606A31A;
+	Mon, 21 Dec 2026 08:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57BA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jabil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jabil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=fPHan95j
+	dkim=pass (2048-bit key, unprotected) header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=kNgrgl1q
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f6Pp5yln0OVazqhgYOkuZH5RL7Tt7c3nAidhbIu7b/6JMDYdS4P2XgX1oIr7SELcD3w+DZggzky4NBTFfvM/OkDSKXWRF4VZAAlKfA3ZtjyjdWR8LTKhSI20gRPEq7aoir9EPbUl1wx7U8aS4/u2vG0xynJNj6y30dLZKEKOJfXT7cPnS7SQW9Ytxcrtsgr1oFERlumbRTodi6c6LAv09uFekvoWwXI79Kh0whWgB0NnjTfnGUmPmgTMijRF9E1oy6VJMUzE4VKIe9Jp2HqE+vumKB1wcGtrC3/YjtF8A7fU0tFk4gi+Eq8BrSmRa24A7tJ/rIQEq31e5sxWDvI7cg==
+ b=gnQbtCE/bAxUAO8AgOy1o9RshQfk692e7tb1uDIKdFJuMSluuq/dCsCR4B4HYUBDrIxyPRajnVT6ueH68iwJfA7bM7S/W9wgpmEI1jb25IX57IdDquiFULeOtRruiJ/G3rptm5F8QJcQk8w6VvuNbLQRIuBKJqnI0A4klrZq85f8Gt/j9FYdB3cCc4b02mzF6iuYos8igdHDOVRTcwtXrnRNYVgArFZXag0yiEkG/eJmPLFfSmdrWZWataILyTGKOYSKKXX7m9paPdU1eq7XI48UodTysOeobXqXCTuxCivcylGRCrauDSc8ztjrAJHgZxnEkv8FJ9bK9vYEJPBNCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=deYiRTxKdlU74jgumw1k+iVzPTZKXU72ZwlQlyv5zk8=;
- b=UyymBFuTJExJXsOKEXNUKvEQTpwJHN6aX3s1XoNXKqHafbaRlxqLr1GvY8hFkKG42/Npkt+MvAmwUlA/dkujYvQ/2JBhn/Zxdog5rxbEriACsoJH84J68l6RXriwqS3jOIxfW1yE9dScnrjrKKhrOys3fodOwcrgnnzcmbkpmwVnvZlCMMUz5GXoSNcoFb7/3lYSSSTtbrp2Ew6ujJjvDpMQUa3/MJKcxyEuFCC2Q0udoQkrfe4QWzhVyWEw4/ugR4xB8z3EDnpyfKXTZdPakVj903glYWIw9VyBKqJCMRItEOvLuunuTp/AiHpH+J5rbG07F+3LBTARghf7zu/frg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ bh=gyq/T6KuUrGRFRajoOs/yvEwZ3XyB6cqLd0O6VsJ8A4=;
+ b=A9Ptv6R+l4KSH10qP/nYmNa86C/Z+pENyKANagV6fdiDd60L9EQUewiYsnAblWushC5k8ZnsNw1lcBttpMcvsU8lVLZv3RhJlaxtzMAxhjl+B2pWAWSD8bNuQWUTnQEu9jRec1m5taSWANeLcJdXdlgHaXONFBQZGzdbZmGfGwJFuaElAGfvFA2BU5aAuFNmqVKFzQVa2/vmWEc7KBcDrVoIhrEPi/0alBXH83L91qAo5FekaDuhuCjuiXWNLyZCVHibzeDL2gtWZYdyipV4Cs+aQL5P+6vOX2TLxqNoXpu/xQmfQdAnnM5eV8DIo6jr83xjpwU0dfE7Z6oc4O4aUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 69.31.5.41) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=jabil.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=jabil.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jabil.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=deYiRTxKdlU74jgumw1k+iVzPTZKXU72ZwlQlyv5zk8=;
- b=fPHan95jXJJMRyvj0SiyVX8wQHJaEMQfah1imiCZqqnI9BTa+fIrP54mn7XFAprz7f19CCdJhn9EWE3Zfy6aO+o4vRiXHwR79LmuF4C4lDUqX21fe8rBjuBrQfLRhUacajI3719UK5ktTYnGthqZlYfusTNumKm2sTAt/RkIPLa6eFPI8Jcnba76GV71I3jGkIvP/HqQQ6Kli75/2qpKSN7KvLLLsBlwcQYAbtGUw0/mjO5kZhkSMVdmVNKfvGSgCz6nX0bZQhhUxYJKo56C/VspsttilqfObeDHiNEaiEVy3gl6lyaaBZJzVdEAevolmwztcDoOssNQQpKM5niF1w==
-Received: from SEYPR06MB5134.apcprd06.prod.outlook.com (2603:1096:101:5a::12)
- by KUXPR06MB9036.apcprd06.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 08:34:54 +0000
-Received: from SEYPR06MB5134.apcprd06.prod.outlook.com
- ([fe80::f53d:547a:8c11:fc6c]) by SEYPR06MB5134.apcprd06.prod.outlook.com
- ([fe80::f53d:547a:8c11:fc6c%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 08:34:54 +0000
-From: Jacky Chou <jacky_chou@aspeedtech.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "ratbert@faraday-tech.com" <ratbert@faraday-tech.com>,
-	"edumazet@kernel.org" <edumazet@kernel.org>, "hkallweit1@gmail.com"
-	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"conor.dooley@microchip.com" <conor.dooley@microchip.com>
-Subject:
- =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggUkVTRU5EIG5ldC1uZXh0IHY3IDYvN10gbmV0OiBm?=
- =?utf-8?Q?tgmac100:_Add_AST2700_upper_DMA_address_support?=
-Thread-Topic: [PATCH RESEND net-next v7 6/7] net: ftgmac100: Add AST2700 upper
- DMA address support
-Thread-Index: AQHdhreLYJ5NKPvKPEqvOoIKSAniJrdY1xKAgA5ns6A=
-Date: Mon, 21 Dec 2026 08:34:54 +0000
-Message-ID:
- <SEYPR06MB5134F04DFAE047F661944ECC9D592@SEYPR06MB5134.apcprd06.prod.outlook.com>
-References: <20261208-support_ast2700-v7-6-02c08cf464e5@aspeedtech.com>
- <179705014547.3148.7774098424866845341@kernel.org>
-In-Reply-To: <179705014547.3148.7774098424866845341@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEYPR06MB5134:EE_|KUXPR06MB9036:EE_
-x-ms-publictraffictype: Email
-client-request-id: 42d1a7b1-cb1d-4414-81ad-b04c61777ad4
-request-id: c2069f97-c6ff-4e6e-b83a-08df5f3d49a0
-x-ms-office365-filtering-correlation-id: c2069f97-c6ff-4e6e-b83a-08df5f3d49a0
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261009223027099003|4143699003|5023799004;
-x-microsoft-antispam-message-info:
- /e/lAXjZYV+o6QVfet0kVW349hwD7NU9sEZhNnmvhpeyYDs2rVsYQmhQq+p7rI2K2f2iVyPaSVIf/YTGXQQ4TzuakR3FSnd6Giz/g78uqCuWBovDUXnHWdurdUo2XhQ2EIvYSpksKOO+7d91XrEdInG62iowbmvn+U3fsYM0/5oeNSobKB1dPg+3p+1exUEZKDFb/4mIIp8L2j1iiHWbySC3aG9SO+5yT2pEZxdzWGdpppGnmVEUEbZqOiJu0MU/HEBCCc6BmpGLUC41BjGKlVN0oecdtDrakjRtjffQpc7SP17bncS2B7XmUDqlZZeKkkfq/mawoJoqUL5osj2/+NEuWaYCE+EOA+sivLOUCZjGJNEZowVoMavA5H2te4PgRoHrGROIFTWE8bPXPqPl63oSQFApxZYLp9wCS/WZP6SntyduPxagJLllj5El2fEp20IStqXXpJ1tUd4qiBTijFn0qKnJ+bw3lbBoYPRRVRQXWwfLe8wiKYM1fj3EQz86cHdBPFTZFUWkprsUAtpRVZyx7rveTk5nVzT13LFqv52Nly+FKEg5PnD+TWsmFrcE7LyOqsd/qUCDQPjYEitP0Pco0Qkd1vtN+vSFkkKetzO6v+MPhxF9XMsMNUteLS9067+i5juv8ho6EdUoluaZKP95xSKeDznR4HFtiZYKat0PeEEtdkQocQ75zkLGiCPasMr24aAJt6di3l8y56QbrQ==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261009223027099003)(4143699003)(5023799004);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?QUdkRU1SZ2ZydjRTL0hXN2JXOWl4a1FENEIwNHJzbG8xSlZaU2dRd1BGSFFk?=
- =?utf-8?B?Y2p4ZmVHalhOaHVxaldsL0RwdE95QXkxd1NmU21hTHdoWndUb0dzUWdtUVRX?=
- =?utf-8?B?clVUc0pWNmdORlc0bmVmb3I0czVDWTBwVzBKeXJtMzJZSFVCYVlGMVh4UXdk?=
- =?utf-8?B?WlQ1UmdnandyNWw4djJVN3JGYzh4dDRRcEZaaGl3aHVHcXZtTWhHanE2cEt3?=
- =?utf-8?B?OWk1NWxjZjVSak9NbVVJYUFoeU1lanNxU3JNK3RnS1BNV2NFVWNoK0FPazFS?=
- =?utf-8?B?Q0N1TVJWNG9Sd09TUDdiaUdFaUNUejVML1RYVVVmaUJlOEhvbWR2b1kvRXpL?=
- =?utf-8?B?SGpyZWlkK01tTGFlb2VPZlByY3hZVEQzZ0Q3N3Q1RGx5eVVoZXRxNTBJNmx1?=
- =?utf-8?B?dFlPOXJnMmM0ZDBYRHJMYlByNlhMbzFieTc0REY0UlBOSW5URkVaVjBIN3Jx?=
- =?utf-8?B?RWpXa05mbUkzazdyM0t5Sm1kbUZrZUdGVVE4ZzEzbHlRcVhwNHpjMWRTQWsv?=
- =?utf-8?B?TFZDRUJaYjh3VzZ2a09NbEsxLzVXQ2pLSDVtV3B4cHZZUG9GZzZ2c0tzM3B4?=
- =?utf-8?B?Smd3MHg5eVZ5TzlDU0RrZS9zQWZWcWprSVc1K1lJTnpPZFFxUEkxMUxpSzJI?=
- =?utf-8?B?V3pIMUJtWE9yS1RONlNNbWJKSGtwSndBanlmSVRBaFZGMHkvNjhGZG9abHlZ?=
- =?utf-8?B?dDBDRUhGS2xlenlCd0dFVnIwUnBQbE1QSHZ3NldadDZQMzU1QVRscmJmQ3dX?=
- =?utf-8?B?eTNLbFNBdFlraXcxZHNQTXU2SjAxMVEvNThFNmhNVkFLb0lqSUpQZmc3blkz?=
- =?utf-8?B?Wk8rYUNnN2l3U09neFlsT0RSN29EOHJsWVZDZENSNDNLa3kvWVR4b3JlYVFh?=
- =?utf-8?B?SDZWdTF2TFVYbkYvYkhObU1RcTNJU29TSEdteklZZkUxdkwvbnZHMUpPcDBE?=
- =?utf-8?B?aCtzU29kbVcyeGVyZlV3VWFLczl3WWhzUmxQaS9mSmxmUWpHVTlwMVR5RVla?=
- =?utf-8?B?NW1UR0w5UXk0V1hOQ3NNRFExVFQwUm5ycnZydTZtNlB0U2RtMEt5SnQwTUJj?=
- =?utf-8?B?WG5TNGNoa1doVUx1UzA1dTZFUWNqVmtNUGV4N0J0Vld5S3NXSlJCU2JuTUEw?=
- =?utf-8?B?d3RuclZITG9tYzk0WG94SUNHSTllbHRmQWl6Z09aN2sxRDFmWUFpaEpCeEhL?=
- =?utf-8?B?ekJCWXQxUjJWc0JDS20veWdZay9SQkhaOHVWQVg1N0FJTHRoaGxMVEJpT1Jk?=
- =?utf-8?B?UUNaQXNHNEVKSjNKaFVLelNXaXVNZnZyT1Bva0krQm5GbWFwb1V5OWRvaHBM?=
- =?utf-8?B?UlJsNWZ0WFcwT3FzaFNzVGdpNjlxT2NFN1dzZnM5VHV5NnVKTlBTRDJrY2Ir?=
- =?utf-8?B?WDZlUXNjeWVSZjdwR2pKUUxBQkNTNWxiYVdmSW9uT0JNaFZYNzBQZ29zT0hE?=
- =?utf-8?B?dEI1eGQ5MzRnSU5WYmN6ZE4rdExtTit4ZGpuUFFNcjdUL3dZY3RnWkh3dkVs?=
- =?utf-8?B?YmJvTE9QMVNrVkpXT0E5YmhjUmhHRVZ3R3ArODRuQ2JBd28rUGtBWnRwRHho?=
- =?utf-8?B?V0FBaFBSMFdjdUwvcm5jUEUwOGlOcDRVc2g1SVBEMjlCYktZV0JXY0N2enZP?=
- =?utf-8?B?L2paUHRXSGRYZ1pnZWRjQVBNeGlmd1ZKcXl6Rzhia0V1dEtoRTBhcHc2d3Fx?=
- =?utf-8?B?WVc3M0VaK3BSdWhKQ0d2eDVoRXI4ZzB5bXg3R2FBKzh1cFVmK0lzMC94OHk2?=
- =?utf-8?B?TFR5OW9GUjYwSVF2dncvTFVId0s2VUZieTRDZ2owRk90T1B5U0ZIdWl4VERI?=
- =?utf-8?B?M3ZqQ2pyZGJWaGZsOTFVNFNkaGxDeitMTGszRmR6TE1pdXM4VFF5OHQ3bWhG?=
- =?utf-8?B?cXkwZHMxaHZBcTlrREc1bnFWQVpCeitiSW9EaUptSmtOWHNOTVdDNFF3VGpL?=
- =?utf-8?B?cTltcENMZGFoMEdlNWZJN05xV2haMTF2dTRzVFVDV1pSZ0pieVhzbkZ6OFlP?=
- =?utf-8?B?MHU5aTQ3bjNiTWtaN1ZDaHpWT2xUNGgwODNSMURTenoySkprei9kOFZFZ1lP?=
- =?utf-8?B?L1l6R0ZvSVVxdUZDc2pvTDVIajV1aDdqYmVDb3pFay82S1IyKzZpSndvZnlz?=
- =?utf-8?B?N0hwUEI5aTh1YTkvWm80cksybWdma29nNUdWR0FFbDNHRlpiYnZ4cmxveHp2?=
- =?utf-8?B?WXAzb1kxY3o5aXNTaVZmdzJsMU1RVkxobTNGZlAvU0JnenR4bkFycUhpY0VO?=
- =?utf-8?B?UVU5Z1FNMFpVRnhhZWFxWUJHT3ZsWERSZ2RmendmaFZLT0xadHZFMUd5Y2Rq?=
- =?utf-8?B?WHMvcjRrc21KWWdZWmtoMXFjNTg5NG9wdnZLUURrMHlQRlNKRktRQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ bh=gyq/T6KuUrGRFRajoOs/yvEwZ3XyB6cqLd0O6VsJ8A4=;
+ b=kNgrgl1qMmMwLeLp5JvivH9dVNqpYoDiHO/tCS3UaBRy+PSTmJFDj1rmH6baStzMCP4+j1yvTq+tW4hEhkm0AhSL+e4mjX8mGoGhOOOynTQGlu1CPUxPBZ/Sx+rdYRqBSsi9Yc5CtdethrbQ+kLEr2fAfj8eZCo7R/k1iU3He4/92NVX7/MrhwjShia8ORi11/kzcCZHW9BVwkXeVQF0Rm9H2neoU6nmLXJbwW7hTlUWrv0HD/N+F5qKG/42sxVHyMjIeFE36g6FvAAla9YnzP2zNXKD0N1fq2HX50V0CmAxOMb82bSC3jnyLWGB9eOm0UUokRTUKS7z65SgPytDIg==
+Received: from BN0PR08CA0004.namprd08.prod.outlook.com (2603:10b6:408:142::22)
+ by SA0PR02MB340043.namprd02.prod.outlook.com (2603:10b6:806:af::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 08:35:25 +0000
+Received: from BN1PEPF00018072.namprd04.prod.outlook.com
+ (2603:10b6:408:142:cafe::6f) by BN0PR08CA0004.outlook.office365.com
+ (2603:10b6:408:142::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 08:35:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 69.31.5.41) smtp.mailfrom=jabil.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=jabil.com;
+Received-SPF: Pass (protection.outlook.com: domain of jabil.com designates
+ 69.31.5.41 as permitted sender) receiver=protection.outlook.com;
+ client-ip=69.31.5.41; helo=jabil.com; pr=C
+Received: from jabil.com (69.31.5.41) by
+ BN1PEPF00018072.mail.protection.outlook.com (10.167.245.200) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 08:35:24 +0000
+Received: from USASHC0HUB02.corp.JABIL.ORG (10.11.24.125) by
+ USASHC0HUB02.corp.JABIL.ORG (10.11.24.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.49; Mon, 21 Dec 2026 03:35:14 -0500
+Received: from 0BMCAMI.corp.JABIL.ORG (10.11.27.252) by
+ USASHC0HUB02.corp.JABIL.ORG (10.11.24.125) with Microsoft SMTP Server id
+ 15.2.2562.49 via Frontend Transport; Mon, 21 Dec 2026 03:35:10 -0500
+From: Kenny Hsieh <kenny_hsieh@jabil.com>
+To: <netdev@vger.kernel.org>, Jeremy Kerr <jk@codeconstruct.com.au>, Matt
+ Johnston <matt@codeconstruct.com.au>, Andi Shyti <andi.shyti@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, <linux-i2c@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH net-next v7] mctp i2c: add sysfs control for mux child netdevs
+Date: Mon, 21 Dec 2026 16:35:08 +0800
+Message-ID: <20261221083509.162474-1-kenny_hsieh@jabil.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -167,62 +112,389 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	Rmw3lst9XdAPw4oWuUa6PAwE0YTW5wBYcMdm8epL0oAiXqfpyHFYIKh+SQG5+4sQzkt3uOJIlKfcP2/JBeoCeSi1EzHwQH2W0Jt2XTZwE963ip2AboibYbzZXbZ6CM85J7tHvrGngWQe2p/fuPnXW+8fIj8bKHhakH5G33YALSxNIT+vnaUnOlVrqtUjQY4k9Ybu0uXjpyGhiQFaNN0NfJv5CO/SXjVmbqqjSwzkcfXkHwGcwIfq+neR62gansub1UlQPZ2Buy4UtNT7BOhMMsbYtAWHhVdVy0RYr64Z8fRi4Sc9bDlaHkNQ6/Jl4GgeaRyqn77c3lydYCLi60u2vg==
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SEYPR06MB5134.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2069f97-c6ff-4e6e-b83a-08df5f3d49a0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 08:34:54.2196
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN1PEPF00018072:EE_|SA0PR02MB340043:EE_
+X-MS-Office365-Filtering-Correlation-Id: 85546733-eda3-42b0-6cad-08df5f3d5bca
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|7416014|376014|36860700016|56012099006|11063799006|5023799004|13003099007|18002099003|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022115727099003|261022113327099003|261022075727099003|261009223027099003|261021121427099003|261021123027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	t0QLw8awFzbdaNCbTCrTr2xje8pSpIerq+GboLUDF8MnLvvSX9KtwbFp2cIbvEH1m8HibxA7pdnFEvnJCRF/JhcpKW5ROCTchpYshM2eRmA5UcfXC3gZQPEmqsq3qtxcCsyu+6hszqN2bJRnRXth08hjMZlguP1xcTaa77JRDVuXJD7036uH7re0xJc6puLhIAHn7Xold/EQXgeLOf2LRO3anyJxAHCub+lLYrWKdBQuGopmGq0W9My+27/R6cUidettZ+DTe+KSEpuBQpHaA3iMeJTqKXBLA7jgZxOsna93NAKE47deDUp0f3D4mnaPv3q9ECC24QMeEbqdEJoD+MV65j8wKAFq2EOexSS5AHx2444/3FlOc9KSyEvgXb8S8mLfBnXiLXACr4eQlG0QWHrj2OxNEYpxmxmx7kspmPylg0tSqOl0ICAuWl3tS2Vb9RD4yGqFRa3QDSbcZQZFGo7Oh0NVisJ1xss7byou2nXKr1ZPtg3n+Z/HTIwNe+kmCzNW6fBaV6kuB9RAdfBf5lArkgwnDjnZpm3yPPtdoGtVeoqhjVk8pN8QDAEVRc6k3y0hd7y5UjDDce++CpDLRl/1vDH1oOKlpW+IZa6TNnC8BgpGAh/XrVQ6XNX42DuP9dFlItzDnhGN7jzjeoiedA==
+X-Forefront-Antispam-Report:
+	CIP:69.31.5.41;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:jabil.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(7416014)(376014)(36860700016)(56012099006)(11063799006)(5023799004)(13003099007)(18002099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022115727099003)(261022113327099003)(261022075727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	cCp8tjydgEAkOuJyyziGQ3BwQhICsT5oEw0xb2wPgwyjQpN3RP5GzerrJAKE0z5N/PftaeCyIo1EP08ekxydfsPW2wcwNt/BmmvxwmFFoPhnu9MRIiE0hA2zNTfV3q3Gqnc3zgTh1oJ+ao5WlIov6aQb06xO/MAt3tdCgLtaxf/lLBLZyBmGzyxFogUowBTr+tPgeSSegswImQDFvm/LGK71Y1pkCseL8/vL6EF5z6pNudZ348kFeZL/zj8Oz0uaqP2Dzt8m27oAsvysxio8PI73NAzC8NqjBnx7g8BNOIvRC7wlTOHQcLX3mXfL9g2RGShhJmNtRZNqRmUq4OeL63A5wg14EjHOj8JcjV6sFfkEPHJAkAHJRxfhfP6GyUdz4bpy7eLEBUhCyNWfKlbiEHTa1/box4UEd4s56+9mv/VX5dapUfmpDv8MHtgtmOqX
+X-OriginatorOrg: jabil.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 08:35:24.7328
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: IlaNIOyDg1AMureJEAx4s5RjU0KfwfsMGHZ3Tdh0rX7wG7GaZ22bz5DmoccUkIS2/YB1da4iZ1NDzQf56nnxY8oEilQOkaNQwC+CBGH8cp4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB9036
+X-MS-Exchange-CrossTenant-Network-Message-Id: 85546733-eda3-42b0-6cad-08df5f3d5bca
+X-MS-Exchange-CrossTenant-Id: bc876b21-f134-4c12-a265-8ed26b7f0f3b
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bc876b21-f134-4c12-a265-8ed26b7f0f3b;Ip=[69.31.5.41];Helo=[jabil.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN1PEPF00018072.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR02MB340043
 
-PiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gSXMgaXQgc2FmZSB0byByZWJ1aWxkIHRoZSB1bm1hcCBh
-ZGRyZXNzIGZyb20gcnhkZXMyIGFmdGVyIHRoZSBoYXJkd2FyZSBoYXMNCj4gY29tcGxldGVkIHRo
-ZSBkZXNjcmlwdG9yPw0KPiANCj4gVGhpcyByZWFkIGNvbWVzIGFmdGVyIHRoZSBGVEdNQUMxMDBf
-UlhERVMwX1JYUEtUX1JEWSBjaGVjayBhbmQNCj4gZG1hX3JtYigpLCBzbyBpdCBzZWVzIHdoYXRl
-dmVyIHRoZSBSWCBlbmdpbmUgd3JvdGUgYmFjay4gVGhlIGhlYWRlcg0KPiBkZXNjcmliZXMgcnhk
-ZXMyIGFzIGEgd29yZCB0aGUgaGFyZHdhcmUgd3JpdGVzOg0KPiANCj4gCV9fbGUzMglyeGRlczI7
-IC8qIGxlbmd0aC90eXBlIG9uIEFTVDI1MDAgKi8NCj4gDQo+IEJlZm9yZSB0aGlzIHBhdGNoIHRo
-ZSB1bm1hcCBhZGRyZXNzIGNhbWUgb25seSBmcm9tIHJ4ZGVzMy4NCj4gDQo+IERvZXMgdGhlIEFT
-VDI3MDAgUlggZW5naW5lIGxlYXZlIGJpdHMgMTg6MTYgb2YgcnhkZXMyIGFsb25lIHdoZW4gaXQg
-d3JpdGVzDQo+IHRoZSBkZXNjcmlwdG9yIGJhY2s/IElmIGl0IHJld3JpdGVzIHRoZW0gd2l0aCBz
-dGF0dXMsIHRoZW4NCj4gZG1hX3VubWFwX3NpbmdsZSgpIGhlcmUgYW5kIGluIGZ0Z21hYzEwMF9m
-cmVlX2J1ZmZlcnMoKSB3b3VsZCBnZXQgYW4NCj4gYWRkcmVzcyB0aGF0IHdhcyBuZXZlciBtYXBw
-ZWQuIFRoZSByZWFsIG1hcHBpbmcgd291bGQgbmV2ZXIgYmUgcmVsZWFzZWQsDQo+IGFuZCBjYWNo
-ZSBtYWludGVuYW5jZSB3b3VsZCBydW4gb24gdGhlIHdyb25nIHJhbmdlLg0KPiANCj4gVGhlIGRy
-b3AgcGF0aCBpbiBmdGdtYWMxMDBfcnhfcGFja2V0KCkgaXMgcmVhY2hlZCBieSBlcnJvcmVkLCBy
-dW50IG9yDQo+IGZyYWdtZW50ZWQgZnJhbWVzLCBhbmQgaXQgb25seSByZXdyaXRlcyByeGRlczA6
-DQo+IA0KPiBkcm9wOg0KPiAJLyogQ2xlYW4gcnhkZXMwICh3aGljaCByZXNldHMgb3duIGJpdCkg
-Ki8NCj4gCXJ4ZGVzLT5yeGRlczAgPSBjcHVfdG9fbGUzMihzdGF0dXMgJiBwcml2LT5yeGRlczBf
-ZWRvcnJfbWFzayk7DQo+IA0KPiBBIG1vZGlmaWVkIHJ4ZGVzMiB3b3VsZCB0aGVuIGdvIGJhY2sg
-dG8gdGhlIGhhcmR3YXJlLiBUaGUgbmV4dCBmcmFtZSBpbiB0aGF0DQo+IHNsb3QgY291bGQgYmUg
-RE1BJ2QgdG8gYW4gYWRkcmVzcyB3aXRoIGRpZmZlcmVudCBiaXRzIDM0OjMyLg0KPiANCj4gQVNU
-MjcwMCBEUkFNIHN0YXJ0cyBhdCAweDRfMDAwMF8wMDAwIChtZW1vcnlANDAwMDAwMDAwIGluDQo+
-IGFzdDI3MDAtZXZiLmR0cyksIHNvIGJpdCAzNCBpcyBzZXQgZm9yIGV2ZXJ5IGJ1ZmZlci4gSWYg
-dGhlc2UgYml0cyB3ZXJlIGJlaW5nDQo+IGNsb2JiZXJlZCwgUlggd291bGQgcHJvYmFibHkgaGF2
-ZSBicm9rZW4gcmlnaHQgYXdheS4gVGhhdCBzdWdnZXN0cyB0aGUNCj4gaGFyZHdhcmUga2VlcHMg
-dGhlbSwgYnV0IG5vdGhpbmcgaW4gdGhlIGNvZGUgb3IgY29tbWVudHMgY29uZmlybXMgaXQuDQo+
-IA0KPiBJZiB0aGUgYml0cyBhcmUga2VwdCwgY291bGQgdGhlIHJ4ZGVzMiBjb21tZW50IGluIHN0
-cnVjdCBmdGdtYWMxMDBfcnhkZXMgYmUNCj4gdXBkYXRlZCB0byBkb2N1bWVudCB0aGUgQVNUMjcw
-MCB1cHBlciBhZGRyZXNzIGZpZWxkPw0KPiANCj4gQW5vdGhlciBvcHRpb24gd291bGQgYmUgdG8g
-a2VlcCBhIHNvZnR3YXJlIGNvcHkgb2YgZWFjaCBzbG90J3MgZnVsbA0KPiBkbWFfYWRkcl90LiBX
-b3VsZCB0aGF0IHJlbW92ZSB0aGUgZGVwZW5kZW5jZSBvbiBkZXNjcmlwdG9yIG1lbW9yeSB0aGUN
-Cj4gZGV2aWNlIGNhbiB3cml0ZT8gZnRnbWFjMTAwX2ZyZWVfdHhfcGFja2V0KCkgcmVhZHMgdHhk
-ZXMyIGluIHRoZSBzYW1lIHdheS4NCj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gZGlmZiAtLWdpdCBh
-L2RyaXZlcnMvbmV0L2V0aGVybmV0L2ZhcmFkYXkvZnRnbWFjMTAwLmgNCj4gPiBiL2RyaXZlcnMv
-bmV0L2V0aGVybmV0L2ZhcmFkYXkvZnRnbWFjMTAwLmgNCj4gPiBpbmRleCA4YzM1Yzg5NWIxNDY1
-Li4wYzI0NGIxYzBhMzUxIDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvbmV0L2V0aGVybmV0L2Zh
-cmFkYXkvZnRnbWFjMTAwLmgNCj4gPiArKysgYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9mYXJhZGF5
-L2Z0Z21hYzEwMC5oDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC0yMjYsNiArMjI5LDcgQEAg
-c3RydWN0IGZ0Z21hYzEwMF90eGRlcyB7DQo+ID4gICNkZWZpbmUgRlRHTUFDMTAwX1RYREVTMV9U
-WDJGSUMJCSgxIDw8IDMwKQ0KPiA+ICAjZGVmaW5lIEZUR01BQzEwMF9UWERFUzFfVFhJQwkJKDEg
-PDwgMzEpDQo+ID4NCj4gPiArI2RlZmluZSBGVEdNQUMxMDBfVFhERVMyX1RYQlVGX0JBRFJfSEkJ
-R0VOTUFTSygxOCwgMTYpDQo+IA0KDQpDb25maXJtZWQgd2l0aCB0aGUgaGFyZHdhcmUgdGVhbTog
-dGhlIFJYL1RYIGVuZ2luZXMgbmV2ZXIgdG91Y2ggYml0cw0KMTg6MTYgb2YgcnhkZXMyL3R4ZGVz
-MiB3aGVuIHdyaXRpbmcgYmFjayBhIGNvbXBsZXRlZCBkZXNjcmlwdG9yLCBzbw0KcmVidWlsZGlu
-ZyB0aGUgdW5tYXAgYWRkcmVzcyBmcm9tIHRoZW0gaXMgc2FmZS4NCg0K
+An MCTP netdev is created for an I2C bus, root or mux channel, that
+carries the "mctp-controller" devicetree property. A mux created at
+runtime through the I2C sysfs interface has no devicetree node, and
+neither do its channels, so they can never get a netdev.
+
+This matters when the mux topology is only known at runtime. A BMC
+that ships one firmware image across several chassis cannot describe
+every chassis's mux tree in its devicetree, so userspace creates the
+muxes it finds over I2C sysfs instead.
+
+Add two write-only attributes to the mctp-i2c-controller device:
+
+  echo i2c-30 > /sys/bus/i2c/devices/9-1010/add_mctp_controller
+  echo i2c-30 > /sys/bus/i2c/devices/9-1010/remove_mctp_controller
+
+Writing the name of a bus in the controller's mux tree creates or
+removes the netdev for that bus. The netdev is created in the writer's
+network namespace, and a remove finds it in any namespace.
+
+The attributes belong to the driver, through dev_groups, so they exist
+only while the controller is bound. Netdevs added through them are
+removed on unbind and are not restored on rebind. The devicetree
+property keeps working, and both can be used on the same mux tree.
+
+mctp_i2c_add_netdev() now skips an adapter that already has a netdev.
+An adapter can be reached twice: by the probe walk and then by its own
+add notifier, or by a sysfs write that lands before that notifier.
+The notifier also handles BUS_NOTIFY_REMOVED_DEVICE, since the probe
+walk or a sysfs write can add a netdev after BUS_NOTIFY_DEL_DEVICE.
+Both changes also close races between the probe walk and the notifier
+that predate this patch.
+The notifier also checks every controller on an adapter's root, not
+just the first, since two controllers can share a root.
+The notifier is also registered before the driver and removed after
+it, so it is in place while the attributes exist.
+
+A write requires CAP_NET_ADMIN in the initial user namespace, as for
+mctp-serial, since the netdev is for a physical bus.
+
+Tested on an AST2700 BMC with a two-level mux tree: add and remove on
+a channel without the devicetree property, unbind and bind of the
+controller, and a loop of both while MCTP traffic runs on the channel.
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Kenny Hsieh <kenny_hsieh@jabil.com>
+---
+v7:
+  - Added "on this controller" for EEXIST and ENODEV in the ABI doc,
+    since the checks are per controller. Found by Sashiko.
+  - Described the notifier and driver registration order in the commit
+    message, as Sashiko asked.
+
+v6:
+  - Check every controller on the root when an adapter goes away, not
+    just the first, so a netdev owned by a second controller on the
+    same root is removed too. Found by Sashiko.
+  - Register the bus notifier before the driver and unregister it
+    after, so it is in place while the attributes exist. Found by
+    Sashiko.
+
+v5:
+  - Said in the commit message that the duplicate check and the
+    REMOVED_DEVICE case also close existing probe walk races, as
+    Sashiko pointed out.
+  - Documented the netns in the ABI doc and the commit message.
+  - Rebased on net-next, which now has the double free fix,
+    c502311f8d57 ("mctp i2c: fix double free of midev on netdev
+    register failure").
+
+v4:
+  - Check CAP_NET_ADMIN with capable() instead of in the writer's own
+    netns, as Sashiko pointed out. Any task can get CAP_NET_ADMIN in a
+    netns it creates, which made the old check no gate at all.
+  - Fixed the commit message on where a duplicate add comes from, and
+    explained BUS_NOTIFY_REMOVED_DEVICE in it.
+  - Listed EPERM, EINVAL and the second ENODEV case in the ABI doc.
+
+v3:
+  - Moved the attributes to the mctp-i2c-controller device, as Matt
+    suggested. The driver core handles their lifetime now, so the
+    tracking list and the races Sashiko found with it are gone.
+  - Repeated add returns -EEXIST, remove with no netdev returns -ENODEV,
+    per Matt.
+  - Also remove on BUS_NOTIFY_REMOVED_DEVICE, so a write racing an
+    adapter delete can't leave a netdev behind.
+  - Dropped the stored netns, since get_net() kept it alive while the
+    controller was bound. The netdev goes in the writer's netns now.
+  - Dropped the midev = NULL change, the double free is fixed separately:
+    https://lore.kernel.org/netdev/20261118090515.3390034-1-kenny_hsieh@jabil.com/
+  - Rewrote the ABI doc, rebased on current net-next.
+
+v6: https://lore.kernel.org/netdev/20261214043546.922299-1-kenny_hsieh@jabil.com/
+v5: https://lore.kernel.org/netdev/20261208023659.2221949-1-kenny_hsieh@jabil.com/
+v4: https://lore.kernel.org/netdev/20261125025411.986998-1-kenny_hsieh@jabil.com/
+v3: https://lore.kernel.org/netdev/20261118100231.3827609-1-kenny_hsieh@jabil.com/
+v2: https://lore.kernel.org/netdev/20261015081341.1262695-1-kenny_hsieh@jabil.com/
+v1: https://lore.kernel.org/netdev/20261002073156.759005-1-kenny_hsieh@jabil.com/
+
+ .../ABI/testing/sysfs-bus-i2c-devices-mctp    |  31 +++++
+ MAINTAINERS                                   |   1 +
+ drivers/net/mctp/mctp-i2c.c                   | 124 +++++++++++++++---
+ 3 files changed, 138 insertions(+), 18 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
+
+diff --git a/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
+new file mode 100644
+index 00000000000000..eab8ed8681107e
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
+@@ -0,0 +1,31 @@
++What:		/sys/bus/i2c/devices/<bus>-<addr>/add_mctp_controller
++What:		/sys/bus/i2c/devices/<bus>-<addr>/remove_mctp_controller
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Kenny Hsieh <kenny_hsieh@jabil.com>
++Description:
++		Write-only, on each bound mctp-i2c-controller device.
++
++		Writing an I2C bus name such as "i2c-30" to add_mctp_controller
++		creates an MCTP network device for that bus, and writing it to
++		remove_mctp_controller removes it. The bus must be the
++		controller's root bus or a mux child below it. Adding a bus
++		that already has a network device on this controller fails
++		with EEXIST, and removing one that has none on this
++		controller fails with ENODEV.
++		Writes need CAP_NET_ADMIN, else EPERM. A name that matches no
++		I2C device fails with ENODEV, and one that is not a bus in this
++		controller's mux tree with EINVAL.
++
++		The network device is created in the writer's network
++		namespace. A remove finds it in any namespace.
++
++		This covers busses instantiated at runtime, which have no
++		devicetree node for the "mctp-controller" property. Network
++		devices added here are removed on unbind and not restored on
++		rebind.
++
++		Example::
++
++		  # echo i2c-30 > /sys/bus/i2c/devices/9-1010/add_mctp_controller
++		  # echo i2c-30 > /sys/bus/i2c/devices/9-1010/remove_mctp_controller
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac65..9b06aa4f971ec4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16098,6 +16098,7 @@ M:	Jeremy Kerr <jk@codeconstruct.com.au>
+ M:	Matt Johnston <matt@codeconstruct.com.au>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
+ F:	Documentation/networking/mctp.rst
+ F:	drivers/net/mctp/
+ F:	include/linux/usb/mctp-usb.h
+diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
+index f9a8c4e829e66d..fc3a164b3e6bda 100644
+--- a/drivers/net/mctp/mctp-i2c.c
++++ b/drivers/net/mctp/mctp-i2c.c
+@@ -897,6 +897,24 @@ static int mctp_i2c_ndo_open(struct net_device *dev)
+ 	return 0;
+ }
+ 
++static struct mctp_i2c_dev *mctp_i2c_find_dev(struct mctp_i2c_client *mcli,
++					      struct i2c_adapter *adap)
++{
++	struct mctp_i2c_dev *midev = NULL, *m = NULL;
++	unsigned long flags;
++
++	spin_lock_irqsave(&mcli->sel_lock, flags);
++	/* List size is limited by number of MCTP netdevs on a single hardware bus */
++	list_for_each_entry(m, &mcli->devs, list)
++		if (m->adapter == adap) {
++			midev = m;
++			break;
++		}
++	spin_unlock_irqrestore(&mcli->sel_lock, flags);
++
++	return midev;
++}
++
+ static int mctp_i2c_add_netdev(struct mctp_i2c_client *mcli,
+ 			       struct i2c_adapter *adap)
+ {
+@@ -916,6 +934,9 @@ static int mctp_i2c_add_netdev(struct mctp_i2c_client *mcli,
+ 	}
+ 
+ 	WARN_ON(!mutex_is_locked(&driver_clients_lock));
++	if (mctp_i2c_find_dev(mcli, adap))
++		return 0;
++
+ 	snprintf(namebuf, sizeof(namebuf), "mctpi2c%d", adap->nr);
+ 	ndev = alloc_netdev(sizeof(*midev), namebuf, NET_NAME_ENUM, mctp_i2c_net_setup);
+ 	if (!ndev) {
+@@ -960,19 +981,10 @@ static int mctp_i2c_add_netdev(struct mctp_i2c_client *mcli,
+ static void mctp_i2c_remove_netdev(struct mctp_i2c_client *mcli,
+ 				   struct i2c_adapter *adap)
+ {
+-	struct mctp_i2c_dev *midev = NULL, *m = NULL;
+-	unsigned long flags;
++	struct mctp_i2c_dev *midev;
+ 
+ 	WARN_ON(!mutex_is_locked(&driver_clients_lock));
+-	spin_lock_irqsave(&mcli->sel_lock, flags);
+-	/* List size is limited by number of MCTP netdevs on a single hardware bus */
+-	list_for_each_entry(m, &mcli->devs, list)
+-		if (m->adapter == adap) {
+-			midev = m;
+-			break;
+-		}
+-	spin_unlock_irqrestore(&mcli->sel_lock, flags);
+-
++	midev = mctp_i2c_find_dev(mcli, adap);
+ 	if (midev)
+ 		mctp_i2c_unregister(midev);
+ }
+@@ -1070,11 +1082,10 @@ static void mctp_i2c_notify_del(struct device *dev)
+ 		return;
+ 
+ 	mutex_lock(&driver_clients_lock);
++	/* Several controllers can share a root, and any of them can own it */
+ 	list_for_each_entry(mcli, &driver_clients, list) {
+-		if (mcli->client->adapter == root) {
++		if (mcli->client->adapter == root)
+ 			mctp_i2c_remove_netdev(mcli, adap);
+-			break;
+-		}
+ 	}
+ 	mutex_unlock(&driver_clients_lock);
+ }
+@@ -1117,6 +1128,79 @@ static void mctp_i2c_remove(struct i2c_client *client)
+ 	mutex_unlock(&driver_clients_lock);
+ }
+ 
++/* Returns the named adapter in mcli's mux tree, with a reference held */
++static struct i2c_adapter *mctp_i2c_find_named(struct mctp_i2c_client *mcli,
++					       const char *name)
++{
++	struct i2c_adapter *adap = NULL, *root = NULL;
++	struct device *dev;
++
++	dev = bus_find_device_by_name(&i2c_bus_type, NULL, name);
++	if (!dev)
++		return ERR_PTR(-ENODEV);
++
++	adap = mctp_i2c_get_adapter(dev, &root);
++	if (!adap || root != mcli->client->adapter) {
++		put_device(dev);
++		return ERR_PTR(-EINVAL);
++	}
++	return adap;
++}
++
++static ssize_t mctp_i2c_controller_write(struct device *dev, const char *buf,
++					 size_t count, bool add)
++{
++	struct mctp_i2c_client *mcli = i2c_get_clientdata(to_i2c_client(dev));
++	struct i2c_adapter *adap;
++	int rc = 0;
++
++	if (!capable(CAP_NET_ADMIN))
++		return -EPERM;
++
++	mutex_lock(&driver_clients_lock);
++	adap = mctp_i2c_find_named(mcli, buf);
++	if (IS_ERR(adap)) {
++		rc = PTR_ERR(adap);
++		goto out;
++	}
++
++	if (add && mctp_i2c_find_dev(mcli, adap))
++		rc = -EEXIST;
++	else if (add)
++		rc = mctp_i2c_add_netdev(mcli, adap);
++	else if (!mctp_i2c_find_dev(mcli, adap))
++		rc = -ENODEV;
++	else
++		mctp_i2c_remove_netdev(mcli, adap);
++	put_device(&adap->dev);
++out:
++	mutex_unlock(&driver_clients_lock);
++	return rc < 0 ? rc : count;
++}
++
++static ssize_t add_mctp_controller_store(struct device *dev,
++					 struct device_attribute *attr,
++					 const char *buf, size_t count)
++{
++	return mctp_i2c_controller_write(dev, buf, count, true);
++}
++static DEVICE_ATTR_WO(add_mctp_controller);
++
++static ssize_t remove_mctp_controller_store(struct device *dev,
++					    struct device_attribute *attr,
++					    const char *buf, size_t count)
++{
++	return mctp_i2c_controller_write(dev, buf, count, false);
++}
++static DEVICE_ATTR_WO(remove_mctp_controller);
++
++static struct attribute *mctp_i2c_attrs[] = {
++	&dev_attr_add_mctp_controller.attr,
++	&dev_attr_remove_mctp_controller.attr,
++	NULL,
++};
++ATTRIBUTE_GROUPS(mctp_i2c);
++
+ /* We look for a 'mctp-controller' property on I2C busses as they are
+  * added/deleted, creating/removing netdevs as required.
+  */
+@@ -1130,6 +1214,8 @@ static int mctp_i2c_notifier_call(struct notifier_block *nb,
+ 		mctp_i2c_notify_add(dev);
+ 		break;
+ 	case BUS_NOTIFY_DEL_DEVICE:
++	/* A sysfs write or the probe walk can add a netdev after DEL_DEVICE */
++	case BUS_NOTIFY_REMOVED_DEVICE:
+ 		mctp_i2c_notify_del(dev);
+ 		break;
+ 	}
+@@ -1156,6 +1242,7 @@ static struct i2c_driver mctp_i2c_driver = {
+ 	.driver = {
+ 		.name = "mctp-i2c-interface",
+ 		.of_match_table = mctp_i2c_of_match,
++		.dev_groups = mctp_i2c_groups,
+ 	},
+ 	.probe = mctp_i2c_probe,
+ 	.remove = mctp_i2c_remove,
+@@ -1167,12 +1254,13 @@ static __init int mctp_i2c_mod_init(void)
+ 	int rc;
+ 
+ 	pr_info("MCTP I2C interface driver\n");
+-	rc = i2c_add_driver(&mctp_i2c_driver);
++	/* The notifier must outlive the sysfs attributes, so it goes first */
++	rc = bus_register_notifier(&i2c_bus_type, &mctp_i2c_notifier);
+ 	if (rc < 0)
+ 		return rc;
+-	rc = bus_register_notifier(&i2c_bus_type, &mctp_i2c_notifier);
++	rc = i2c_add_driver(&mctp_i2c_driver);
+ 	if (rc < 0) {
+-		i2c_del_driver(&mctp_i2c_driver);
++		bus_unregister_notifier(&i2c_bus_type, &mctp_i2c_notifier);
+ 		return rc;
+ 	}
+ 	return 0;
+@@ -1182,10 +1270,10 @@ static __exit void mctp_i2c_mod_exit(void)
+ {
+ 	int rc;
+ 
++	i2c_del_driver(&mctp_i2c_driver);
+ 	rc = bus_unregister_notifier(&i2c_bus_type, &mctp_i2c_notifier);
+ 	if (rc < 0)
+ 		pr_warn("MCTP I2C could not unregister notifier, %d\n", rc);
+-	i2c_del_driver(&mctp_i2c_driver);
+ }
+ 
+ module_init(mctp_i2c_mod_init);
+-- 
+2.50.1
+
