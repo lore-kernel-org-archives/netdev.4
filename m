@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874905;
-	b=5OXFXk7hRDhidHpuNxxpLvuYc7BNN7oMINd4O1sRHglyG9HNp37RE/counRyr8HZizPO
-	 b2SDNrjhen8LyYlse2kaFekK4cRX2jVFHo04A8T/jt1aqL+nYEphZC7iRxYtV50aiPljb
-	 OUNnpbellhZuInv7nYFe4qv+U3kLf+a7jTOdM028hsf+PXtJMFMC/05glEHEavrki/3nE
-	 aaY/UQFaroY+e9ITBwaIp3tSceSqFsGZiIb0zSXP/fTuBfEsNo49blSFD8UXGgYqIPjVb
-	 mKCjg8lAYgHt+J7D0w13/K3USDraaKaanTRc2vfhtO+ZIb5Hjb9CDycJyKxVC4NBOtw==
+	t=1797874915;
+	b=KkOjtE0t/2I6VJsIuK/Lcaso9EpJn2ncUz5ZX0c4DiCnRkXv2/BvGmbTYYbdHLtj9juE
+	 W1poKgHMVh63gGbBH1G9CQ95GnOJyI4GG5Xk3ujVWWmq2qVVhwxWJACZNROS0ahOEpz+7
+	 8gsQWvWUHOmTGhFlu+ixGTzruB8zLer3gh4KiWB7jgjR4xEttT1ACHbo4nh9VwCPVYGlA
+	 R+pe+Rs1dcqbSxEIbckaCoxQZ2lWd9rmtS00soHbcYRvwLfg2XYljL2r3uWTW7EXMJhvj
+	 fWSnZroaU8/BNnx0WwItECVGLx4oFPLg/OEOw14VcOL5s4FwbjjJK5e6hxr/Bn/6V9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
-	b=S9wf+bJa4pAoOqbGV9fxMRIYV7p0mJJT+rMDRmQn+GX0hEva3ji5AfcPZePkWcruff/w
-	 XUmA7QrreecJE9l4wtqLBY6kpm68nBcGUTREyZzTzbRB5a9pYXEvEitradirzBCUz/Cu5
-	 xSt6Gbs4FNArlhZZ0fdLwaV9H0SV6q5JJ+C7yenkxHjJkLayP5w04kFPG3uJDBkORcv/W
-	 Z+L5zHmiculMDNWC0vaXr8DmzTk85vC2yEZrVvSlyzDlVDF8CRlVGh7X0asZjKoWdMxxC
-	 1aN1h8wz5//zcepHjhvjjxE38pbzH9tRlNTylaFaxFUpEy8PEDtGtpcTTAVZ8hm5z8A==
+	bh=y88YEXZyaQMHwlja2zJuJWraq+dymKJFMoXtnRo9L8k=;
+	b=biclHmKMZm+JN4Fw0DxQTtfMq6DhVHYQKvbMXjxe6VcVqJKDyPMNh2EV/T8aJe+BjCff
+	 4bq9QxafYlB2GOYtxrUXAs6E5HIBmOrJLzlgPUAusfS3CXo4k8MwAxIFFma3TnPyqOPHR
+	 MfMCn05aPRgB+PMKPsBTziYFdY9EIOEonJuD8uvyKt564r4yQFNh9mrUqmyeJ0gb9nNg+
+	 6/O7A7DeqQSpNXdfZWnSFSF+MRNf7/HVd00QHMuTSBzWUhO1BBAvR5wMhAc9dhKe7K/QK
+	 NmyoZxx0MQkL41JSa3gdLEUVcqWAGdfU5zW93EgoWDbNCcwI/3wKOv35kMAlW/SYjTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOj4pW89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A069615E56A;
-	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F320608557D;
+	Mon, 21 Dec 2026 17:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B8D1F000DA;
-	Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOj4pW89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C351F000E7;
+	Mon, 21 Dec 2026 17:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874905;
-	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
+	s=k20260515; t=1797874915;
+	bh=y88YEXZyaQMHwlja2zJuJWraq+dymKJFMoXtnRo9L8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UiMiYBQy+K/eklBubkDXQzYoYVDlCwVO9fEQgkKKJXIQRGgAtrv96ZIKR8sYMowNr
-	 xdA2oWRM0xxTKv/2B79R1998wdn4U7mAJJka7EMybaw/NcDkp8DSEnErdzyMUNdkJ1
-	 LKsz9jUu4WthOw+15hn6YTkML4YJGpeb5ZKSCXdk/rkKZVfLUft6mztC8V903VHSZd
-	 0akgOpVZsDO4pGW8xC8Fm6Hdms8vKKdHr7KbZjoMJp+0PWKmxzoKEm44QJ0wTqQzT8
-	 hxfkTjSwlh2ezx1i0Wu+vBQh6UDGmK4KlZfK6twYAU+ynMDWJOY/WdoaPBNmXDNeQP
-	 IxtQ2eDhAcNOA==
+	b=BOj4pW89+h6CcvZv6tmn6lYdslgnoXjQJqzRfDKLPFg/TFLdOZx8xCYsnMh8a2aTI
+	 oxA2ct1cdii0nYH3ywfSCOB1AmTVt9ZT9nyHGO39vx1lpb9fvDEDQ5L5gf6eovCHhJ
+	 TZCMHR4zl+WZacFtg+LOQuibJH0mBuK5Xg45MxKu0DJVCcnGfO81u/tVRGm+JLSIUc
+	 Ky5AwdkqGY9UDL3PS0nvo8Iu5d/YlaPHGrB2ekgM8CZPm0ns3Wq1eFCWTUlDhRES2o
+	 6HUtB2xrgYQP7GRonJE4ACx95cJjAEnERhAV+KAUnfCTkQoxgQoIrNIBpBSllefIiW
+	 DFep8UKGcdCxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kuba Pawlak <kuba.pawlak@canonical.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	shuah@kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests: net: Skip so_incoming_cpu on single-CPU systems
-Date: Mon, 21 Dec 2026 12:04:04 -0500
-Message-ID: <20261221171316.1184659-929-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix off-by-one in H2C macro buffer full check
+Date: Mon, 21 Dec 2026 12:04:10 -0500
+Message-ID: <20261221171316.1184659-935-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,318 +75,343 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kuba Pawlak <kuba.pawlak@canonical.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 5bb36cd12006500fe6b96c17c2fbe870ae89eb96 ]
+[ Upstream commit c43d4f8796dc073a6980a1640168d22950c740f7 ]
 
-The test requires at least two CPUs to exercise the distribution of
-connections between per-CPU listeners.  It currently enforces this
-prerequisite with an assertion, causing all test cases to fail on
-single-vCPU systems even though no kernel functionality was tested.
+The buffer full check used >=, which rejects a command that would
+exactly fill the buffer even though it still fits. Change to > so a
+command is only rejected when it would actually overflow hbuf.
 
-Report the unsupported environment as a skip instead.  Check the
-prerequisite before setting up the network namespace so skipped tests do
-not make unnecessary system changes.
+Also drop the duplicate BTC_H2C_MAXLENC definition in core.h and keep
+BTC_H2C_MAXLEN from coex.h as the single source of truth for the H2C
+macro buffer size.
 
-Link: https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546
-
-Signed-off-by: Kuba Pawlak <kuba.pawlak@canonical.com>
-Link: https://patch.msgid.link/20260904140334.562593-1-kuba.pawlak@canonical.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20261005053855.17740-1-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5bb36cd12006` to the checked-out v7.3.6 tree.** On one vCPU,
-I reproduced all 12 false failures with the local selftest. With the
-patch, all 12 reported `SKIP` and the binary exited successfully. On two
-vCPUs, all 12 tests exercised the socket behavior and passed both before
-and after the change. The patch applies cleanly.
+I recommend backporting `c43d4f8796dc` to the checked-out **Linux
+v7.3.6** tree. On RTL8922D, a valid coexistence command that would fill
+byte 2020 is dropped while `_send_fw_cmd()` returns success. I
+reproduced a consequence with the local report-control code and a mocked
+firmware transport. The driver recorded a new report setting even though
+it had never sent that setting. With the patch, the driver sent the
+command and its recorded setting matched the transmission.
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `selftests: net` is the subsystem. `Skip` is the action.
-The intent is to report that a single-CPU system cannot exercise
-distribution between per-CPU listeners. |
-| 1.2 Tags | The commit has two `Link:` entries and two `Signed-off-by:`
-entries. The signers are Kuba Pawlak `<kuba.pawlak@canonical.com>` and
-Jakub Kicinski `<kuba@kernel.org>`. There are no `Fixes:`, `Reported-
-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
-trailers. The links point to the [Ubuntu bug
-report](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) and
-the [original submission](https://patch.msgid.link/20260904140334.562593
--1-kuba.pawlak@canonical.com). |
-| 1.3 Body | The author describes a fixture assertion that fails every
-case when only one CPU is online. Execution stops before any listener
-distribution is tested. The proposed fix checks the prerequisite before
-network namespace setup. The message names no affected release. |
-| 1.4 Hidden fix | The reporting bug is explicit. The additional
-practical benefit is that a skipped case avoids creating a namespace,
-bringing up loopback, and writing two sysctls. |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, one hunk, four lines added and three
-removed. Only `FIXTURE_SETUP(so_incoming_cpu)` changes. [Local fixture
-source](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:82) |
-| 2.2 Before and after | The old setup creates the network namespace,
-calls `get_nprocs()`, then asserts `2 <= nr_server`. The patch reads the
-same count first and returns through `SKIP` if it is below two. Counts
-of two or more proceed to namespace setup, listener allocation, and the
-original tests. |
-| 2.3 Mechanism | This is a selftest result-classification bug. A valid
-machine configuration produces a failing TAP result before the test
-reaches its socket checks. The patch records `KSFT_SKIP` with a reason.
-|
-| 2.4 Quality and risk | The early return is safe even though
-`self->servers` has not been allocated. The local harness checks the
-setup exit code before it enables teardown or enters the test body. The
-fixture’s close loop therefore cannot run on the skipped path. [Skip
-macro](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:133) · [Fixture
-wrapper](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:435) |
+| 1.1 Subject | Subsystem `wifi: rtw89: coex`. Action `fix`. The stated
+intent is to allow a host-to-firmware command that exactly fills the
+macro buffer. |
+| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
+points to the original submission. There are no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailers. [Original
+submission](https://patch.msgid.link/20261005053855.17740-1-
+pkshih@realtek.com) |
+| 1.3 Body | The author identifies the incorrect `>=` comparison and two
+independent definitions of the 2020-byte limit. The body gives no
+affected release, field symptom, crash trace, or reproducer. |
+| 1.4 Hidden fix | The functional fix is explicit. Consolidating the
+constants also ties the capacity check to the array declaration. Both
+old constants already equal 2020. |
 
-### Phase 3 — Git history
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Origin | Blame attributes the current assertion to
-`97de5a15edf2d`, which changed the variable to `nr_server` and placed
-namespace setup first. Inspecting the original test shows that
-`6df96146b2025` already had `ASSERT_LE(2, self->nproc)`. The behavior
-first shipped in v6.2. |
-| 3.2 `Fixes:` target | No target was supplied. I checked both history-
-derived commits with `git merge-base --is-ancestor`. Both are ancestors
-of this checkout. |
-| 3.3 Related changes | The local file history contains the original
-test, `3ff1617450ece` correcting the affinity return-value assertion,
-`97de5a15edf2d` addressing port reuse, and `e6fbd1759c9ec` centralizing
-the harness include. None corrects the single-CPU result. |
-| 3.4 Author | The author-filtered networking-selftest history returned
-only this patch at the candidate revision and no entries at local
-`HEAD`. The listed networking maintainer who signed and committed the
-patch is Jakub Kicinski. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19014) |
-| 3.5 Dependencies | The CPU-count call, namespace helper, and harness
-skip support are all present locally. The candidate introduces no helper
-or prerequisite commit. |
+| 2.1 Inventory | `coex.c` +1/−1, `coex.h` +0/−1, `core.h` +2/−2. Total
+**+3/−4** within one driver. `_send_fw_cmd()` is the only function
+changed. |
+| 2.2 Hunks | In `coex.c`, `>=` becomes `>` on the normal command-
+buffering path. `coex.h` drops its definition. In `core.h`, one hunk
+renames `BTC_H2C_MAXLENC` to `BTC_H2C_MAXLEN`, and the next uses that
+name for `hbuf[]`. The diff places the surviving definition in
+**`core.h`**. |
+| 2.3 Mechanism | Each entry occupies one byte for type, two for length,
+and `len` for payload. At a resulting length of 2020, the final write is
+at zero-based index 2019. The old guard increments `cnt_h2c_fail` and
+returns zero before either appending or sending the command. [Local
+guard and write]( /home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:1085) |
+| 2.4 Quality | Only equality changes behavior. The array size and entry
+format stay the same. In the boundary test, both versions accepted 2019
+and rejected 2021. The patched version also accepted 2020, wrote the
+expected payload, and preserved the guard bytes after the array. |
 
-### Phase 4 — Mailing list and bug report
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1, posted September 4, 2026. The retrieved thread
-contains the submission, an automated Sashiko review, and a Patchwork
-notification. The review raised a CPU-affinity limitation and two
-trailer questions. I found no NAK or explicit stable nomination in the
-thread. [Submission](https://patch.msgid.link/20260904140334.562593-1-
-kuba.pawlak@canonical.com) · [Review](https://lore.kernel.org/netdev/178
-897343132.219967.15956418454562518941@kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
-netdev, linux-kselftest, linux-kernel, the networking maintainers,
-kselftest maintainer Shuah Khan, and original test author Kuniyuki
-Iwashima. The thread contains no human review or testing trailer. |
-| 4.3 Bug report | Andrei Gherzan supplied a 12-failure log from
-Ubuntu’s AWS `a1.medium` and reported a pass on `c3.xlarge`. Po-Hsu Lin
-subsequently reported the issue on Azure `Standard_B1ms`, including the
-current `nr_server (1)` assertion. Launchpad lists one affected-person
-vote, zero duplicates, and undecided importance. The total affected
-population is unknown. [Ubuntu bug
-2023546](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) |
-| 4.4 Series | `b4 dig -a` identified a standalone `[PATCH net-next]`.
-The author-and-file archive search returned the same thread. |
-| 4.5 Stable discussion | Direct lore web searches returned HTTP 403.
-The indexed `b4` searches worked. I found older stable discussions of
-the affinity return-value and port-reuse fixes, and no stable-specific
-request or objection for this candidate. That finding is limited to the
-retrieved results. |
+| 3.1 Blame | `a67bb858ba4d` introduced the `>=` check, the macro
+buffer, and its second size constant. It first reached mainline in the
+v7.3 cycle and is an ancestor of this checkout. The older `coex.h`
+constant traces to `eae888cfb734`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I inspected the
+blame-identified commit, “wifi: rtw89: coex: Refine send firmware
+command function.” It introduced buffering for coexistence commands. |
+| 3.3 Related history | `4406b550ae2d` later corrected a redundant send
+on the direct-send path. It left the buffering comparison intact. The
+candidate was submitted as a standalone patch. |
+| 3.4 Author | Ching-Te Ku wrote the introducing change and multiple
+subsequent coexistence fixes, including `4406b550ae2d`. Ping-Ke Shih,
+the second signatory, is the listed rtw89 maintainer. [MAINTAINERS
+entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
+| 3.5 Prerequisites | The buffer, feature gate, send helper, and
+relevant hardware support are present locally. The patch uses existing
+types and functions and needs no companion change. |
 
-### Phase 5 — Code semantics
+## Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed function | The fixture setup is the sole modified
-function. |
-| 5.2 Callers | The harness-generated wrappers call setup once for each
-test and variant. Three `TEST_F` bodies and four fixture variants give
-12 executions. This runs in a userspace test process.
-[Variants](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:31) · [Test
-bodies](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:235) |
-| 5.3 Callees | Setup reads `get_nprocs()`. On the supported path,
-`setup_netns()` calls `unshare(CLONE_NEWNET)`, brings up loopback, and
-writes `ip_local_port_range` and `tcp_tw_reuse`. Setup then allocates
-the server array. [Namespace helper](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:69) |
-| 5.4 Reachability | The net selftest Makefile registers the binary. Its
-harness runs fixture setup before `create_servers()`,
-`create_clients()`, and `verify_incoming_cpu()`. Those functions create
-per-CPU listeners, pin clients, and verify accepted sockets with
-`getsockopt(SO_INCOMING_CPU)`. The old one-CPU assertion precedes all
-three. [Build entry](/home/sasha/linux-
-cve/tools/testing/selftests/net/Makefile:198) · [Socket
-verification](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:209) |
-| 5.5 Similar patterns | Other local networking fixtures already use
-`SKIP(return, ...)` for unmet prerequisites. One example checks
-privileges at the beginning of fixture setup. [Sibling
-selftest](/home/sasha/linux-
-cve/tools/testing/selftests/net/af_unix/scm_rights_denial_lsm.c:62) |
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID and found one
+revision, v1. The thread contains the submission and Ping-Ke Shih’s
+upstream application notice. Neither message raises an objection,
+requests a revision, reports a hardware test, or nominates the fix for
+stable. [Original thread](https://lore.kernel.org/linux-
+wireless/20261005053855.17740-1-pkshih@realtek.com/) |
+| 4.2 Recipients | Ping-Ke Shih sent the patch to `linux-
+wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
+maintainer handled the patch. The thread contains no independent review
+or test endorsement. |
+| 4.3 Bug report | The commit link leads to the patch. The archive
+search found the fix and the earlier RTL8922D development series. I
+found no field report establishing symptoms, frequency, or affected-user
+count. |
+| 4.4 Series | The October fix is standalone. The July series introduced
+RTL8922D coexistence support and contains the blame-identified change.
+[Introducing patch](https://lore.kernel.org/linux-
+wireless/20260712030506.43438-7-pkshih@realtek.com/) |
+| 4.5 Stable discussion | The cross-list exact-subject search returned
+two `linux-wireless` messages. Direct stable-archive queries returned
+HTTP 403/404, so a separate stable discussion remains unverified. |
 
-### Phase 6 — Local applicability
+## Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile confirms 7.3.6. The working file contains
-the failing assertion at line 87. [Local assertion](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:87) |
-| 6.2 Backport difficulty | **Clean apply.** The working file, `HEAD`
-blob, and candidate parent blob all hash to
-`4740701f1a9ac840001c9044d7011bf25be7497d`. `git apply --check
---verbose` succeeded with the upstream diff. |
-| 6.3 Equivalent fix | Direct source inspection, path-limited history,
-and the reproduced 12 failures establish that the checkout still has the
-bug. No adjustment is needed. |
+| 5.1 Modified function | `_send_fw_cmd()` selects direct firmware
+transmission or macro buffering. The changed guard is in the buffering
+branch. |
+| 5.2 Callers | The ten direct callers are `rtw89_btc_fw_set_slots`,
+`rtw89_btc_fw_en_rpt`, `btc_fw_set_monreg`, `_fw_set_policy`,
+`_fw_set_gpio`, `_set_bt_ignore_wlan_act`, `_set_bt_tx_power`,
+`_set_bt_rx_gain`, `_set_bt_afh_info`, and `_sned_h2c_w2bscbd`. Command
+type and driver state determine which reach the guard. |
+| 5.3 Callees and consequences | The buffering path can reset `hbuf`,
+writes the entry with `memcpy`, updates length and count, and then calls
+`rtw89_fw_h2c_raw_with_hdr()`. Early success matters because
+`rtw89_btc_fw_en_rpt()` updates its cached report map on a zero return.
+`_fw_set_policy()` likewise updates its cached TDMA and slot settings on
+success. [Report-map caller](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3086) · [Policy
+caller](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3244) |
+| 5.4 Reachability | Opening the first mac80211 interface reaches
+`drv_start()` → `rtw89_ops_start()` → `rtw89_core_start()` →
+`rtw89_btc_ntfy_init()` → `rtw89_btc_fw_set_slots()` → `_send_fw_cmd()`.
+Initialization selects macro offload when the chip advertises
+`BTC_FEAT_H2C_MACRO`. This establishes a normal device path to the
+check. The exact occupancy at any particular interface start is
+unverified. [Driver startup](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:6695) · [Feature
+gate](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8756) |
+| 5.5 Similar code | The adjacent policy-buffer builder
+`_append_slot_v7()` also checks whether the resulting length is
+**greater than** its capacity before writing. [Policy-buffer
+checks](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:2799) |
 
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | Networking kselftests. **Peripheral to kernel
-runtime**, with direct impact on distribution test results. The entire
-diff is under `tools/testing/selftests/net/`. |
-| 7.2 Activity | The directory is actively maintained. Its latest 20
-local history entries include November 2026 fixes to checksum handling,
-test return values, and other selftests. This individual file has only
-four commits in local history. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | People and CI systems running this selftest on
-single-CPU machines or VMs. Ubuntu documented the failure in both AWS
-and Azure validation. |
-| 8.2 Trigger | A run with `get_nprocs() == 1` deterministically hits
-the old assertion once namespace setup succeeds. That setup requires
-`CAP_SYS_ADMIN` in the relevant user namespace. The patched one-CPU skip
-happens before that privilege check. [Namespace permission
-check](/home/sasha/linux-cve/kernel/nsproxy.c:211) |
-| 8.3 Severity | **Medium for validation.** A single invocation reports
-12 failures and exits 1, even though it exercised none of the socket
-behavior. The observed failure is confined to test reporting. |
-| 8.4 Benefit and risk | **High benefit for affected test runners, very
-low regression risk.** One-vCPU runs gain an accurate result, and two-
-vCPU runs retained all 12 passing checks. The review correctly
-identifies a scope limit. The test still counts online CPUs and iterates
-numeric CPU IDs, so the patch does not address sparse CPU IDs or cpuset
-restrictions. Those configurations were not runtime-tested here. [CPU
-iteration](/home/sasha/linux-
-cve/tools/testing/selftests/net/so_incoming_cpu.c:184) |
-
-### Phase 9 — Synthesis
+## Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For backporting:** a distribution-reported bug
-reproduced with the local source, a verified safe skip, passing two-CPU
-coverage, and an exact preimage match. **Against:** the impact is
-limited to selftest users. **Unresolved:** prevalence beyond the reports
-and behavior under restricted CPU masks. Neither is needed to establish
-the single-vCPU failure. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Both sides of
-the CPU-count check were exercised. **2. Real user bug — PASS.** Ubuntu
-supplied failing logs. **3. Important issue — PASS for validation
-impact.** Every case falsely fails on an affected runner. The local
-rules include real problems that bother users. **4. Small and contained
-— PASS.** One hunk, +4/−3. **5. No new feature or API — PASS.** The
-fixture uses existing skip semantics. **6. Local applicability — PASS.**
-Exact preimage and successful apply check. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
-documentation exceptions applies. This qualifies as a directly verified
-selftest correctness fix. |
-| 9.4 Decision | Backport the upstream commit as written to the local
-v7.3.6 tree. |
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile agrees. The checkout has the faulty
+comparison at `coex.c:1085` and a 2020-byte array at `core.h:4413`.
+[Local array declaration](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.h:4413) |
+| 6.2 Backport difficulty | `git apply --check --index --verbose`
+accepted all four hunks with line offsets only. I applied the patch to a
+temporary copy and compiled the patched `coex.o` against this checkout’s
+configured kernel headers. |
+| 6.3 Equivalent fixes | The local source still rejects equality. Path-
+limited history identified the related direct-send fix, but no local
+change correcting this guard. |
 
-### Verification
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Scope | **PERIPHERAL** under the requested classification. This is
+Realtek Wi-Fi/Bluetooth coexistence logic. The local chip definitions
+enable the macro feature on RTL8922D, used by the RTL8922DE and
+RTL8922DE-VS PCI entries. [Chip feature mask](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [PCI driver
+entries](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922de.c:94) |
+| 7.2 Activity | The latest 20 local rtw89 history entries include
+coexistence updates, firmware fixes, and `86c3125c75d7`, which enabled
+RTL8922DE in Kconfig and the Makefile. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the affected RTL8922D-based PCI adapters
+with `CONFIG_RTW89_8922DE` enabled and coexistence macro offload active.
+[Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
+| 8.2 Trigger | A bufferable command reaches `used + 3 + payload ==
+2020`. The result is deterministic. I exercised it from an empty buffer
+using the driver’s report-control helper. Field frequency and an
+unprivileged trigger remain unverified. |
+| 8.3 Severity | **MEDIUM.** The driver silently loses a valid firmware
+command and can record it as successful. In a test of 202 alternating
+report-map updates, the original code made 201 transport calls, cached
+map `0`, and last transmitted map `1`. The patched code made 202 calls
+and last transmitted map `0`. The transport was mocked. No hardware
+outage, crash, or security impact was established. |
+| 8.4 Trade-off | **Targeted benefit, very low regression risk.** The
+patch corrects a demonstrated command/state mismatch on a supported
+device path. Its behavioral scope is one valid boundary value, and the
+oversized case still takes the failure path. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The local defect, supported hardware path, incorrect
+success return, reproduced state mismatch, clean application, and
+successful object build favor backporting. The limits are the narrow
+trigger, unknown field frequency, and lack of a physical-device test.
+
+**9.2 Record:** I applied the six requested criteria against the
+checkout’s stable rules. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | The last legal index is 2019.
+The patched object builds, and the before/after tests exercise equality
+and both neighboring lengths. |
+| 2. Fixes a real bug | PASS | The local driver drops a valid command
+and updates its report-map cache as though transmission succeeded. |
+| 3. Important issue | PASS | Silent loss of device-control state is a
+functional correctness issue of medium severity under the local rules. |
+| 4. Small and contained | PASS | Three insertions and four deletions in
+one driver, with one executable comparison changed. |
+| 5. No new feature or API | PASS | The existing command format,
+capacity, and interfaces are preserved. |
+| 6. Applies to the local tree | PASS | All hunks passed the indexed
+applicability check, and the patched translation unit compiled. |
+
+**9.3 Record:** No exception category is needed. This is an ordinary
+driver correctness fix.
+
+**9.4 Record:** Backport the commit as written to v7.3.6.
+
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject to
-`5bb36cd12006500fe6b96c17c2fbe870ae89eb96` with a path-limited upstream
-search. Read the full commit message and checked the tags against the
-supplied text. |
-| 2 | Inspected `git show --numstat --patch`, the entire fixture, and
-the local `SKIP`, wrapper, and teardown implementations. Confirmed one
-changed setup hunk and a safe early exit. |
-| 3 | Blamed the changed lines at `HEAD` and the candidate parent. Read
-the originating and intervening commits. Ancestry checks placed the
-original test after v6.1 and in v6.2-rc1, v6.2, and local `HEAD`. Ran
-file-, function-, and author-limited history searches and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read all three
-archived messages. Retrieved the Launchpad page, bug record, comments,
-and task importance. Direct web access to lore failed, so I used the
-indexed archive. A broad stable search returned 904 messages, which I
-filtered for the candidate subject, hash, and bug number. No candidate-
-specific discussion was found. |
-| 5 | Semcode was unavailable. Used source reads and `git grep` to trace
-registration, wrappers, setup, test bodies, teardown, and sibling skip
-usage. |
-| 6 | Checked `git describe`, Makefile version fields, blob hashes,
-path-limited local history, working-file status, and `git apply
---check`. The source matches the upstream preimage and the check passed.
-|
-| 7 | Read the networking and kselftest maintainer entries and the 20
-most recent commits under `tools/testing/selftests/net/`. |
-| 8 | Built the before-and-after binaries with the **v7.3.6 checkout’s
-harness** and ran them in one- and two-vCPU QEMU guests. The guest
-kernel was Debian `7.3.4+deb14-amd64`. On one vCPU, the baseline
-recorded 12 CPU-count assertions and exit 1. The patched binary recorded
-12 TAP skips with the stated reason and exit 0. On two vCPUs, both
-binaries recorded 12 socket verifications, 12 passes, and exit 0. [One-
-vCPU log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-1.log) · [Two-vCPU
-log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-2.log) |
-| 9 | Checked the verdict against the local stable rules, the observed
-test results, and upstream ancestry. The recommendation relies on the
-verified single-vCPU behavior and clean local applicability. |
+| 1 | Located the commit by exact subject on `origin/master` using the
+affected file path. Read the full commit message, author, committer, and
+trailers. |
+| 2 | Inspected `git show --numstat`, all four diff hunks, the local
+array and length types, the early return, and the append and send
+operations. Confirmed +3/−4 and the last legal index. |
+| 3 | Ran line-limited `git blame` in all three files, inspected
+`a67bb858ba4d` and `4406b550ae2d`, checked ancestry against release tags
+and `HEAD`, and searched path-limited local and upstream file and author
+histories. Checked the rtw89 `MAINTAINERS` entry. |
+| 4 | Ran `b4 dig -c c43d4f8796dc` and its `-a`, `-w`, and `-m` modes.
+Read both saved messages. Direct web fetches failed, and an initial b4
+library query lacked configuration. Retried through liblore and verified
+the subject and related-series results. Stable-specific searches
+remained inconclusive. |
+| 5 | Used `git grep` and source inspection to enumerate direct callers,
+follow the mac80211 start callback through driver initialization,
+inspect the firmware transport and success-dependent cache updates, and
+compare nearby capacity checks. |
+| 6 | Checked the repository root, `HEAD`, `git describe`, Makefile
+version, and tracked-worktree status. Ran the indexed patch check,
+applied the diff in a temporary directory, and built `coex.o`. |
+| 7 | Read the latest 20 path-limited subsystem commits, the chip
+feature masks, PCI entries, Kconfig, and Makefile. Verified RTL8922D
+advertises bit 5 and initialization uses that bit to enable the affected
+path. |
+| 8 | Compiled and ran the original and patched function bodies with a
+mocked transport and bounds instrumentation. At totals **2019 / 2020 /
+2021**, transport-call counts were **1 / 0 / 0** before and **1 / 1 /
+0** after. Checked counters, bytes, length, and guard bytes. Separately
+ran the report-map caller from an empty buffer and verified the cached
+and last-transmitted maps. |
+| 9 | Read the local stable rules and checked the six criteria against
+the results above. Physical-device behavior, field frequency, and an
+unprivileged exact-fit trigger remain unverified. |
 
 **YES**
 
- tools/testing/selftests/net/so_incoming_cpu.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 +-
+ drivers/net/wireless/realtek/rtw89/coex.h | 1 -
+ drivers/net/wireless/realtek/rtw89/core.h | 4 ++--
+ 3 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/so_incoming_cpu.c b/tools/testing/selftests/net/so_incoming_cpu.c
-index 4740701f1a9ac..1b73442386aef 100644
---- a/tools/testing/selftests/net/so_incoming_cpu.c
-+++ b/tools/testing/selftests/net/so_incoming_cpu.c
-@@ -81,10 +81,11 @@ static int nr_client_per_server, nr_server, nr_client;
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index dea43769e0e44..771432b923342 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -1083,7 +1083,7 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
+ 			_reset_h2c_macro(btc);
  
- FIXTURE_SETUP(so_incoming_cpu)
- {
--	setup_netns(_metadata);
--
- 	nr_server = get_nprocs();
--	ASSERT_LE(2, nr_server);
-+	if (nr_server < 2)
-+		SKIP(return, "requires at least two CPUs");
-+
-+	setup_netns(_metadata);
+ 		/* Type:1 byte, Length:2 Bytes, Data:len bytes */
+-		if (btc->hbuf_len + len + 3 >= BTC_H2C_MAXLEN) {
++		if (btc->hbuf_len + len + 3 > BTC_H2C_MAXLEN) {
+ 			rtw89_debug(rtwdev, RTW89_DBG_BTC,
+ 				    "[BTC], %s():return by MACRO buf full(%d)\n",
+ 				    __func__, btc->hbuf_len + len + 3);
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.h b/drivers/net/wireless/realtek/rtw89/coex.h
+index 3e9e1510c44f2..38ffd0eff2c37 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.h
++++ b/drivers/net/wireless/realtek/rtw89/coex.h
+@@ -7,7 +7,6 @@
  
- 	if (NR_CLIENT_PER_SERVER_DEFAULT * nr_server < NR_PORT)
- 		nr_client_per_server = NR_CLIENT_PER_SERVER_DEFAULT;
+ #include "core.h"
+ 
+-#define BTC_H2C_MAXLEN 2020
+ #define BTC_TLV_SLOT_ID_LEN_V7 1
+ #define BTC_SLOT_REQ_TH 2
+ 
+diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
+index b6e699f735eb5..c2ee073ea30a2 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.h
++++ b/drivers/net/wireless/realtek/rtw89/core.h
+@@ -4390,7 +4390,7 @@ struct rtw89_btc_btf_fwinfo {
+ };
+ 
+ #define RTW89_BTC_POLICY_MAXLEN 512
+-#define BTC_H2C_MAXLENC 2020
++#define BTC_H2C_MAXLEN 2020
+ 
+ struct rtw89_btc {
+ 	const struct rtw89_btc_ver *ver;
+@@ -4411,7 +4411,7 @@ struct rtw89_btc {
+ 	u32 bt_req_len[RTW89_PHY_NUM];
+ 
+ 	u8 policy[RTW89_BTC_POLICY_MAXLEN];
+-	u8 hbuf[BTC_H2C_MAXLENC]; /* H2C Macro buffer */
++	u8 hbuf[BTC_H2C_MAXLEN]; /* H2C Macro buffer */
+ 	u8 hbuf_cnt; /* H2C cmd count in buffer */
+ 	u8 ant_type;
+ 	u8 btg_pos;
 -- 
 2.53.0
 
