@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891960;
-	b=gumM0dTK9JELGfVPHWwvb9U7VFQlIIAf/w/JUN7EKNEKqXFw2f9W0HRCzLpu3lwz/Jbn
-	 RDF1/cImh9d8mxXhZKeYPIzyZYwpt8eQal0mVSA7ezAiiwjFwFsQmLDEKJXUWY4gILTxi
-	 xd2MBZzy/TV3ffoEyYzhK7CS8u9aJh/ywTToymxZ83HuUxmP73gEv/1ub7c+QrELD4Z1l
-	 dgc6pfPRviIzkBpu3+IN095zvMiHjVo/qJHham8WvTDvHuASqHvty2l6QcDrzmyfL04qs
-	 LPfobrJ20hnzNcSxvW9UotbONpxVTBo/76jWlI3fVPlNSbi5Zsd4nIehRmAlcHT+4wQ==
+	t=1797892244;
+	b=FFOHn7In729igwm+QGHzNI6H/vIIi/44fVTB26ZGes25O4DaRIo7VN4hQCPYIAeAA/Te
+	 1OE8jP6z0ZZrxT7hqdCip+HJa+E6/o3ZMyb8mLJBifLNYei0P2+w/B+8FAISK+VBqdEUn
+	 9AFge0YtfCAEeZlXLqDnZp790mOP9CJL1xTs9z0kqgXLVsJ+/afJ/Hg271EIs7Vb+ec0M
+	 RIDPmNyAO8Inv4qlZklt7FoFdXBDMMyyJzrJ3JGT2dz40eDZBl3raMqHht3IOyzo7fBBi
+	 pvkuy/Lyo3r6hyTov9Hri6mSlmTb4tuyy+tOjC/fhTDtG3h7q9WBvt7vim4B4HlB39g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y6f/Q4AkevWpAjFJVNEFbeQk1FxV5hiUqwlahFb6kfg=;
-	b=1Ojxgta6bUvo+BkfrWzY598oFTKOkLupHZzkY3vJdSdiUcs2Ink7hIUVdJgi/vSaV0Z3
-	 wiVmbi53cRCnI2jHajb9V1adMLuKSB7+cRQ1v/cejpxGVjJ+1LN8IJ7jrfA3nW/qs2DLK
-	 fy1Uay2DePafIfUnVcmGWSuWhu0klHD5t/r1VMs9F1rzCgznzjWPg3QMh2O4c4t/EKy69
-	 2206YEmLO8ehcMuj8xljXDpbUzgt9o+CNoRZAWKV6nge5OI1PYWqZCh2tZIZ/dfPc62Vp
-	 ulBb5l3dCpxiPR0e+bSwL0KRjiBFwe+kuqbiM4S8QK6f1ztn85SC0f8jmuvhaGuuaIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892244;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jh6NB4bVoXccNDzU82sPmgpRHRQxDr8/lgkjW9LB8wk=;
+	b=wr1P1zCEjYIXqLeViAHLOtnu3W5xT5RhFJAKcCjfZFLrEO5/7G5NnRuffS6b7PWcnd5Z
+	 kfbtBsiVAzvyAODxVD9NxBOSJdZxYdnnol/fi/+6IPnqtRDB5BpQvdb3JdWe/MvN+Nc0R
+	 ELM2m3pOqacJVUVW/YGas2hCAfCtQaheG7GBUDcEru4jxny4aUZUGTTy2qG1741rkhVhm
+	 yIWxsmYGOu3h+NB/SWReDvfLaWFZEiHwLZoRsNvhy5fyErYpP43gKiOaRVLIhoqTc3I/s
+	 PdgX4pOr3Oq5I8TSpW1ubgwKfol9KtJk29TBLQcb1uKTecODDuBe6YmcZSjEn7sLaRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oR+V5tB7;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB68606A686
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:25:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB68606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B3lDcVCF;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED4B8606A31A;
+	Mon, 21 Dec 2026 22:30:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oR+V5tB7
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa42d64daso376290eec.0
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 14:25:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B3lDcVCF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891959; x=1798496759; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y6f/Q4AkevWpAjFJVNEFbeQk1FxV5hiUqwlahFb6kfg=;
-        b=oR+V5tB7+XR8riiHgWUKjRIwQmt6i4XjwYmfc5qBSmcYfWGH6UKsnYRC09Yw6LnSAI
-         qGVhDN85Srbu5f9zUrrzpsFm675dxKEUB7D8PT1hntuGqOPbl+sxfm3MCLuQonfX30B5
-         ZAmrePi5au2ujytnUWc6TzedEYxXS1MHT2gmcYv5ib7P0UovO8uxxHms8eJ7RSmanhD0
-         NPG4UGyF8ynAYDWuqV5db7gvl7Zy3c/1q25UiNJ7mRYpuDy2rzfGucA6fUPGcsEQg0H4
-         OGefFmWBz0wsPo2fgEojcgmIRW3In8/JeMelub6EJRLYnV8ttakvW5EGh8Sca58Mqn5p
-         fjYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891959; x=1798496759;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y6f/Q4AkevWpAjFJVNEFbeQk1FxV5hiUqwlahFb6kfg=;
-        b=hR6k3YHUlorUfZ8fZ3uFYwf8TJeKxBZjtGC/SwKnhjT8Kc2GRKnJzsxGdeUWdAdxCQ
-         UuXj8eb01jDSfU06TQNdXPuWUi/AWvMlhrXF6GLIDdb04535phhFHgfHWwsEETL+o+Br
-         0RHzkCzB4qEtHxtP5XVtRUjcF7Bd3pWyXVGSmhnc0cgYVpW23xiJ/u8FJWaSg6MpgZb9
-         6pp9WGYXNgCwrLJaEtrk3Ftw/cFtNji5AMdSbkwjwzX3+l7n0URVFsIGunq8Ra1JEiYI
-         ADvBZLTsY9/HDfuWkXilBYSPb4HyNOJJ1iHDWZCa+yQp9u1+Qxp8vGBHiaZzRKrv3+1y
-         sjMQ==
-X-Gm-Message-State: AB4q+uEWEKWvlXqabQq5dZqabMpeMTaTaVUzKBDkSyCLlb5D0GW6U3Qa
-	YsGB7C/jjOnU712qgKTCnfEjcx0Dyf+7DPtxYjSJ4EUOJr3YCeWeVW25bBAPQ79v
-X-Gm-Gg: AZFdTZf+M4upAFHLo96mDtolNh6k0GsjeWv8RuO0yZtPdXaCO9PXt2fzWPfaxv3V6xV
-	KEeH/SFsb2f20BRZayOygbzpwDxR6s6vtLKXUTrQ+1mA/bBp0ZPHfzh4U7OYNfbt6xle8lnxMd7
-	fnJD3Vg5a6pGxiQ9kqsW0ikx4WhhIFISgaAyRulUx5mVUUCf2Y0sJEvlJOF486k824aVWGdFDl/
-	cvqkbK5UY6eCU0zpjoiKCokUoQsqqB9AralYBmFiFIyPjwaKPPkQtxvrMrXgoA//jTd2e3DXQjx
-	hh/GBSaOe+qSdQP4cS142q/t7hB6Yt9dh6IFHFuJXqpJqrEl1fud8CdpicjOxozVHFu+B93a20U
-	1lQvibM4U+14zJAGUZ8aDvUgWQmnR0kw1lbXOUGF4DJAOpWqRe6usUG1p31trXNmn+u8cjXCEBn
-	NCXm8go8QXK2eaSwtuoIl+gT0LtPe3jaGvG8bVIgR7EyCuWygoChL8cQ27BDInO4dbk+mFg8JhO
-	fRUpVLw7Q4Hu9SMaiz0unXV6H0s7bQpg/rRkshP0GujjjPwBWFndzaXUBxHjmZM3811FsXgiOK/
-	uip0sd8jwXbWnGIg6YYP+ekuchuuPSyDmiOZZTEHpRrLF7G738tnXQYauuIoNVIbzqZa3es8RNc
-	SaS+jcXJL6Y9cYJRfk4WSO2Y5HlQzGIoDcecutE4FrBCmftiCoOIhBuDfqVlQj49zKQ==
-X-Received: by 2002:a05:7300:4354:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a9cfe6483mr12441326eec.5.1797891958651;
-        Mon, 21 Dec 2026 14:25:58 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:54e1:5940:431c:d33])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm29120516eec.13.2026.12.21.14.25.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 14:25:58 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Petr Machata <petrm@nvidia.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	magomedov.murat@gmail.com
-Subject: [RFC PATCH net-next 2/2] selftests: net: vxlan: test src_vni without external mode
-Date: Mon, 21 Dec 2026 14:25:54 -0800
-Message-ID: <20261221222554.1077961-3-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261221222554.1077961-1-dave.seddon.ca@gmail.com>
-References: <20261221222554.1077961-1-dave.seddon.ca@gmail.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=jh6NB4bVoXccNDzU82sPmgpRHRQxDr8/lgkjW9LB8wk=;
+	b=B3lDcVCFD4CythapayIUDxkbhqTLpZ/36fEWMc4QUQwwHcGOFDkKrsdUUg8Ibc
+	mEzo9mDLGW1taO3nKaQnzPmBZzgcBE5s5TeW8t/quI5d2pvuDZeqKyL3zrSHGMcU
+	w6qXHZDW2uULSdVI47LJP1iIVa51p76CITCf9AFjTr9CM=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgBXjxqOqClrf9iLAA--.48849S2;
+	Tue, 22 Dec 2026 06:30:38 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAXAuqKqClrHzczAQ--.49135S2;
+	Tue, 22 Dec 2026 06:30:36 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] mlxsw: core_linecards: avoid deadlock cancelling status timeout work
+Date: Tue, 22 Dec 2026 06:30:35 +0800
+Message-ID: <179789223514.243262.1642745619989457677@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,87 +64,132 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bw4BCgBXjxqOqClrf9iLAA--.48849S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxGF48Cr4UJrykZrWxGw4fAFb_yoWrKr1kpa
+	4UXr13t3y5Xr4jvFW8Z39rury5Was2gas8X3yktF98AFWUGrn8AF45Jry5tF4UXrs5Ar1I
+	q3W8ZFnxAFWktFUanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
+	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnuOJ7UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUHMAAAsR
 
-Add an FDB entry with src_vni 3000 on a VXLAN device with VNI 2000
-and no "external" flag. Omit src_vni in the following commands.
+mlxsw_linecard_status_event_to_schedule() and
+mlxsw_linecard_status_event_done() call cancel_delayed_work_sync() on
+linecard->status_event_to_dw while holding linecard->lock (called from
+mlxsw_linecard_provision(), mlxsw_linecard_unprovision(), and
+mlxsw_linecard_status_process()). Meanwhile,
+mlxsw_linecard_status_event_to_work() acquires linecard->lock, causing a
+deadlock if the timeout worker runs concurrently.
 
-Check that get finds the entry and a second add fails. Verify that
-replace succeeds, changes the destination and leaves one entry for
-the MAC. Check that delete removes the entry.
+Track timeout arming with linecard->status_event_to_pending under
+linecard->lock and use asynchronous cancel_delayed_work() in
+mlxsw_linecard_status_event_to_schedule(),
+mlxsw_linecard_status_event_done(), and mlxsw_linecard_provision_fail().
+In mlxsw_linecard_status_event_to_work(), exit early under
+linecard->lock if the timeout was cancelled or superseded by a newer
+pending schedule. mlxsw_linecard_fini() continues to call
+cancel_delayed_work_sync() without linecard->lock held before teardown.
 
-Without the previous patch, the first get fails.
-
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+Fixes: b217127e5e4e ("mlxsw: core_linecards: Add line card objects and implement provisioning")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
- .../net/test_vxlan_fdb_changelink.sh          | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
+Hi maintainers,
 
-diff --git a/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh b/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh
-index 8b414d0edada..9bfcb73106fb 100755
---- a/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh
-+++ b/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh
-@@ -4,6 +4,7 @@
- ALL_TESTS="
- 	test_set_remote
- 	test_change_mc_remote
-+	test_src_vni
- "
- source lib.sh
- 
-@@ -107,6 +108,52 @@ test_change_mc_remote()
- 	log_test "MC group report after changing VXLAN remote MC->UC"
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/ethernet/mellanox/mlxsw/core.h        |  3 ++-
+ .../net/ethernet/mellanox/mlxsw/core_linecards.c  | 15 ++++++++++++---
+ 2 files changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.h b/drivers/net/ethernet/mellanox/mlxsw/core.h
+index 1a871397a6df..56eb2ccb72fb 100644
+--- a/drivers/net/ethernet/mellanox/mlxsw/core.h
++++ b/drivers/net/ethernet/mellanox/mlxsw/core.h
+@@ -622,7 +622,8 @@ struct mlxsw_linecard {
+ 	struct delayed_work status_event_to_dw;
+ 	u8 provisioned:1,
+ 	   ready:1,
+-	   active:1;
++	   active:1,
++	   status_event_to_pending:1;
+ 	u16 hw_revision;
+ 	u16 ini_version;
+ 	struct mlxsw_linecard_bdev *bdev;
+diff --git a/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c b/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
+index f801f04cafb7..939374d3e14b 100644
+--- a/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
++++ b/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
+@@ -42,8 +42,9 @@ static void
+ mlxsw_linecard_status_event_to_schedule(struct mlxsw_linecard *linecard,
+ 					enum mlxsw_linecard_status_event_type status_event_type)
+ {
+-	cancel_delayed_work_sync(&linecard->status_event_to_dw);
++	cancel_delayed_work(&linecard->status_event_to_dw);
+ 	linecard->status_event_type_to = status_event_type;
++	linecard->status_event_to_pending = true;
+ 	mlxsw_core_schedule_dw(&linecard->status_event_to_dw,
+ 			       msecs_to_jiffies(MLXSW_LINECARD_STATUS_EVENT_TO));
+ }
+@@ -52,8 +53,10 @@ static void
+ mlxsw_linecard_status_event_done(struct mlxsw_linecard *linecard,
+ 				 enum mlxsw_linecard_status_event_type status_event_type)
+ {
+-	if (linecard->status_event_type_to == status_event_type)
+-		cancel_delayed_work_sync(&linecard->status_event_to_dw);
++	if (linecard->status_event_type_to == status_event_type) {
++		linecard->status_event_to_pending = false;
++		cancel_delayed_work(&linecard->status_event_to_dw);
++	}
  }
  
-+# Without "external" the device has one VNI. An entry added with another
-+# source VNI is still found, replaced and deleted without one.
-+test_src_vni()
-+{
-+	local mac=02:00:00:00:0b:01
-+	local dump n
-+	local what="FDB entry added with a source VNI"
-+
-+	RET=0
-+
-+	if ! adf_ip_link_add vx up type vxlan id 2000 dstport 4789; then
-+		check_err 1 "could not create vx"
-+		log_test "$what"
-+		return
-+	fi
-+
-+	bridge fdb add $mac dev vx self dst 192.0.2.20 src_vni 3000
-+	check_err $? "add with a source VNI failed"
-+
-+	bridge fdb get $mac dev vx self &> /dev/null
-+	check_err $? "get did not find the entry"
-+
-+	bridge fdb add $mac dev vx self dst 192.0.2.30 &> /dev/null
-+	check_fail $? "a second add of the same MAC was accepted"
-+
-+	bridge fdb replace $mac dev vx self dst 192.0.2.40
-+	check_err $? "replace failed"
-+	dump=$(bridge fdb show dev vx)
-+	check_err $? "FDB dump after replace failed"
-+	n=$(grep -c "^$mac " <<< "$dump")
-+	((n == 1))
-+	check_err $? "expected 1 entry after replace, got $n"
-+	grep -Fq "$mac dst 192.0.2.40 " <<< "$dump"
-+	check_err $? "replace did not change the remote"
-+
-+	bridge fdb del $mac dev vx self &> /dev/null
-+	check_err $? "del did not find the entry"
-+	dump=$(bridge fdb show dev vx)
-+	check_err $? "FDB dump after del failed"
-+	n=$(grep -c "^$mac " <<< "$dump")
-+	((n == 0))
-+	check_err $? "expected no entry after del, got $n"
-+
-+	log_test "$what"
-+}
-+
- trap defer_scopes_cleanup EXIT
+ static const char *
+@@ -435,6 +438,8 @@ static int mlxsw_linecard_device_info_update(struct mlxsw_linecard *linecard)
  
- tests_run
+ static void mlxsw_linecard_provision_fail(struct mlxsw_linecard *linecard)
+ {
++	linecard->status_event_to_pending = false;
++	cancel_delayed_work(&linecard->status_event_to_dw);
+ 	linecard->provisioned = false;
+ 	linecard->ready = false;
+ 	linecard->active = false;
+@@ -814,10 +819,14 @@ static void mlxsw_linecard_status_event_to_work(struct work_struct *work)
+ 			     status_event_to_dw.work);
+ 
+ 	mutex_lock(&linecard->lock);
++	if (!linecard->status_event_to_pending ||
++	    delayed_work_pending(&linecard->status_event_to_dw))
++		goto unlock;
+ 	dev_err(linecard->linecards->bus_info->dev, "linecard %u: Timeout reached waiting on %s status event",
+ 		linecard->slot_index,
+ 		mlxsw_linecard_status_event_type_name[linecard->status_event_type_to]);
+ 	mlxsw_linecard_provision_fail(linecard);
++unlock:
+ 	mutex_unlock(&linecard->lock);
+ }
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.56.0
+2.43.0
 
