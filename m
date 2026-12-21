@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874586;
-	b=c+d2UfJDiblmS9qTsuF/CXkFMA6UdJRsiDq4omdTAPLuSGXRCLBrd/SBELHq6a28mGbF
-	 sJGxH4rBdcagvbCq7M69cHi6D0nN7nLfDzZ19a3J0ivcWvlMWrGluq/CyJSLNdYpr2Tll
-	 mmunKyG4ivmbGNwyt73YrbB0028lKyti6pLKWJy3TFIGtEHNuztQ8VDbps6YFeG2y3tjY
-	 oYTZdqPWT9DIEJyRVo1fwuLaLHB/wY0rnthdXEZ1bOJQ4wz/jEfU05Kq7XN4prBdhdc9r
-	 B4FTVy/dYGLPkjXQE76Gqs8orXKd9/1GDJmoA0tBwk6zFaGTxniA7IpjD1gQjSwSABQ==
+	t=1797874612;
+	b=037bGOrs3E52UnG5BbeT2fvw6hwuuRkoBTmlG4FIv+44ynB2UDK+/dik8e8c8jHUce/S
+	 T2xNRrqivqWtjKs/srBuGW96VyBR3LevBsvgqR+zMXdBtIGHjJlq2ncUW3AoL5g67+DTi
+	 FMsckMnSOL0DkDtX0yFLu2pEY9UJY/K8D8CrRiFbZtbHSmX2Ims001JFpCAe3Fzw+aiGk
+	 6UBCIofrxrDcKu08UjsUk5OCPnrWa9kd2IcAL+nvH6cjpxekbN0IVSBevdtSx067FniT/
+	 N2QcfsDCaZVV2HcF+jsIiEWD7Yb2fKWaxsP0Or0Zd0eSJqwNQ2DIqP+Qc0oB2PJmWbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874612;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
-	b=t20TiHV+rn3DxyvtWx/cgZBlCTkgxYgMw2uzsMeypaSNNSS3oXuYTi5GHsW28HfUviLG
-	 sTEKlm0YOTUCWPAN6feSvw8p+OqQ6kPkxozHoCjmhlgfF6PbwJIVo3lXrcGp0L6KldhLV
-	 hCaWzQPgtMzl7e+JPKGVQXJ7ZlVmgUY4K86cK06WMBXrh6uf1Nl4SbXxuH6e2m3y6ucbr
-	 C50wPz5pE+JguhZr1XhKXZDXDNf6WiKEeloiqlwrSDYpljPVDDDVz96nUKFYT7vfKEh2F
-	 9eo4rtWzvBJJH71yV7f3Ji+ctRKoX4YtLlFji27P5C1EsVB/JlWwRHdt8kQl8js/upw==
+	bh=6o34SeDLNGch7K1+p9Eqeo/B1xpxiVFEyErj3JRTjnY=;
+	b=DIp1yeunDm4ebyMKU5MTtIro+Wd6FpzUoLIfyoqzBH5KF9dBCG1DKX4uX9mpsMdIvQEf
+	 Md9ecVkzc0nV1dg/vebj7eEeCH9/CQs0NV7qHKaOGDKSJ1zdrZ3PSHOt7zLvU7FnHUTI1
+	 K26/JJDoqBSrT2hZdWfNg7/6kT5y8iM5SFon78x/d5X+QQUoGI2DZH6cdcdUSwh21fy4O
+	 l6D1ItOHDDVFDCcg1urUKU12LDzA/37DDxsgvzmxsnVuhgy72xISk46gkCbeenNBZAYZ+
+	 bmDk4/FyA0H2+rGsPmMGrZmYeOM92yomuHDmgoIKHM7MWMh0kKp1C8IGPkJ1tNX2hDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJ+9EVSt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B008B612EB0E;
-	Mon, 21 Dec 2026 17:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F260B026B;
+	Mon, 21 Dec 2026 17:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0BF1F000DC;
-	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJ+9EVSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598851F000D9;
+	Mon, 21 Dec 2026 17:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874586;
-	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
+	s=k20260515; t=1797874612;
+	bh=6o34SeDLNGch7K1+p9Eqeo/B1xpxiVFEyErj3JRTjnY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dgbcJcnel9fuLT+ghXNAR/KlzRv7p7SPhWzmosDhdaCxsHPXG4/Lne3zDEiO00wpF
-	 dNsARrqnyoy5VMBF0EAR0xIZNyqDcjcujBbYfVUqPHJiPSfqyJnqa6Hd/wzsipRRG4
-	 Vvm/nToAoO5fFX+2Sg6TsdygWkXzSNbPRFsyqBLvy0A1QxIr3ij9WNDF6ymXGyhBrL
-	 wX9L8vbrNoDO+kItUiTqIRRN2cCEMrsW+8ukzrIsGkKmf4Koctbr9A5LH9/RLVIHFI
-	 l4emMQj2QkKKsw7d+CzzQJKOWmsdQK9FGRidzChi+iS6iPE25rm3tHTjHv1yX9x1X8
-	 i6hr9AIe7kAfA==
+	b=eJ+9EVStLtYnvaTW+DrSSdq2rjxilRXTVTcKYdNRh3C+hsGFY0A9uXRry4Raa5p4Z
+	 +SJ6yYmVyYQ4piEWOAMzGtwMo8nf8iQ2nW9wZLFkrn/a5Py6GCKxkB4q/98+47qIaG
+	 J7QQd0EYINf2TV8b7kn3qd00AMBNppHSaGLVVNYObDI42lbFBPoz12kdPYiyf38b2+
+	 EoMYEeUzErD9XFuFHez/z821DyfTSV4sDwGW1isZZi40qK4GKowMObRlO61VkU7gtc
+	 3UG/fQEuULcfhfBszievMAX4st52kN7ULiiSiCVC4mvqS6XxXpdH/w2ZlFd9uu62/6
+	 gLXKWIvyT2wJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Bui Viet Dung <dungvn2345@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -55,9 +54,9 @@ Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: fix integer overflow in INI dump size calc
-Date: Mon, 21 Dec 2026 12:01:05 -0500
-Message-ID: <20261221171316.1184659-750-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: Pin module for debugfs file operations
+Date: Mon, 21 Dec 2026 12:01:19 -0500
+Message-ID: <20261221171316.1184659-764-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,292 +75,313 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shahar Tzarfati <shahar.tzarfati@intel.com>
+From: Bui Viet Dung <dungvn2345@gmail.com>
 
-[ Upstream commit 56fe437aef2dc9bd37ad2b0abd9404a65d69e102 ]
+[ Upstream commit 81a6e0248d8362c69636f312ae78708cad543e93 ]
 
-The INI debug dump get_size handlers compute the region size as
-hdr_size + ranges * (size + sizeof(range)) using u32 arithmetic.
-Both the per-range size and the number of ranges originate from
-debug TLVs with no upper bound, so the multiplication and additions
-can overflow u32. A small value passes the
-size < sizeof(*header) check in iwl_dump_ini_mem_prep().
+An open debugfs file retains its file_operations pointer in the
+debugfs proxy state. However, hwsim_background_cac_ops and
+hwsim_simulate_incumbent_signal_fops in mac80211_hwsim_main.c have no
+.owner set to THIS_MODULE.
 
-Add the size computation in each handler using
-check_add_overflow()/check_mul_overflow() and return 0 when the
-result would overflow. For the block handler the variable per-pair
-sizes are summed with check_add_overflow() before computing size,
-since that accumulation can overflow on its own.
+As a result, full_proxy_open_regular() calls fops_get() which succeeds
+without taking a reference to the mac80211_hwsim module. When a userspace
+process opens either of these debugfs files, a subsequent module unload
+(rmmod mac80211_hwsim) can succeed while the file descriptor remains open.
 
-Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
-Assisted-by: GitHub-Copilot:claude-opus-4-8
-Link: https://patch.msgid.link/20260921233730.0644f76cd8af.Id0d26b11fcdb33a5eff7824343caa6dc23385fd5@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+When the userspace process subsequently closes the descriptor,
+full_proxy_release() accesses the already unmapped file_operations
+structure, triggering a kernel oops in full_proxy_release():
+
+  BUG: unable to handle page fault for address: fffffbfff84f49e7
+  Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:full_proxy_release+0x8e/0x140
+  Call Trace:
+   <TASK>
+   __fput+0x39f/0xa60
+   __x64_sys_close+0x80/0xe0
+   do_syscall_64+0xc3/0x590
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+   </TASK>
+
+The issue was discovered via manual code audit of mac80211_hwsim_main.c
+and reproduced on a Linux 7.3-rc6 test VM with CONFIG_MAC80211_HWSIM=m.
+
+Set .owner = THIS_MODULE on both debugfs file_operations structures in
+mac80211_hwsim_main.c so that debugfs pins the module until close has
+completed.
+
+Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
+Link: https://patch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Phase 1: Commit message forensics**
+Backport `81a6e0248d83` to the checked-out **Linux v7.3.6** tree. Both
+affected debugfs operations tables lack a module owner. On final close,
+debugfs reads the saved table even when the driver supplies no release
+callback. The author reported a kernel oops at that read. The two-line
+patch applies cleanly, and I verified that the compiled driver object
+points both tables at the owning module.
 
-- **1.1 Subject.** Subsystem `wifi: iwlwifi: fw:`, verb "fix". It claims
-  to fix u32 overflow in the INI debug-dump `get_size` handlers.
-- **1.2 Tags.**
-  - Signed-off-by: Shahar Tzarfati (Intel, the author) and Miri
-    Korenblit (the iwlwifi maintainer who applied it).
-  - Assisted-by: GitHub-Copilot.
-  - Link: patch.msgid.link/20260921233730.0644f76cd8af…
-  - There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
-    stable tag.
-- **1.3 Body.** The region size is computed as `hdr + ranges * (size +
-  sizeof(range))` in u32 arithmetic. Both `size` and `ranges` come from
-  debug TLVs, and `size` has no upper bound. An overflow can produce a
-  small value that still passes the `size < sizeof(*header)` check in
-  `iwl_dump_ini_mem_prep()`. The fix computes the size with
-  `check_add_overflow()`/`check_mul_overflow()` and returns 0 on
-  overflow.
-- **1.4 Hidden fix?** No. It is an explicit memory-safety fix, and the
-  consequence (an undersized buffer followed by a large write) is only
-  implied in the message. I verified that consequence in Phase 2.
+### Phase 1 — Commit message
 
-**Phase 2: Diff analysis**
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: mac80211_hwsim`. The verb is **Pin**. The intent
+is to keep the simulator module loaded for the lifetime of an open
+debugfs file. |
+| 1.2 Tags | `Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com` ·
+`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. These are all
+the trailers in the Git commit. The original email also copied the
+stable list. |
+| 1.3 Body | The author found the issue by manual audit and reported
+reproducing it on v7.3-rc6 with `CONFIG_MAC80211_HWSIM=m`. The trace
+shows a page-fault oops in `full_proxy_release()` from `__fput()` during
+close. The missing owner lets an open file retain a pointer into module
+memory without holding a reference to that module. |
+| 1.4 Hidden fix | This is an explicit lifetime fix. The message
+identifies the invalid access, gives a crash trace, and explains which
+reference is missing. |
 
-- **2.1 Scope.** One file, `fw/dbg.c`, +31/−6. Three functions change:
-  `iwl_dump_ini_mem_get_size()`, `iwl_dump_ini_mem_block_get_size()` and
-  `iwl_dump_ini_mon_dbgi_get_size()`. This is a surgical, single-file
-  change.
-- **2.2 Before and after.** Each handler used to return a possibly
-  wrapped u32. Now each one returns 0 if any add or multiply overflows.
-  If nothing overflows, the result is exactly the same as before,
-  because the operations happen in the same order.
-- **2.3 Mechanism.** This is an integer overflow that leads to a heap
-  buffer overflow. I confirmed the path in this tree:
-  1. `iwl_dump_ini_mem_prep()` calls
-     `vzalloc(sizeof(*entry)+sizeof(*tlv)+size)` with the wrapped size.
-  2. `iwl_dump_ini_mem()` then calls `ops->fill_range()`.
-  3. For the device-memory regions, `iwl_dump_ini_dev_mem_iter()` calls
-     `iwl_trans_read_mem_bytes_no_grab(..., range->data,
-     le32_to_cpu(reg->dev_addr.size))`. That writes the full, unwrapped
-     size into the small buffer.
-  4. The `WARN(range_size > free_size)` check runs only after
-     `fill_range()` has written, so it does not prevent the overflow.
+### Phase 2 — Diff
 
-  Example: `dev_addr.size = 0xFFFFFFF4`. Then `size + 12` wraps, the
-computed region size becomes just the header size, and the check passes.
-- **2.4 Quality.** The fix is obviously correct. Returning 0 is the
-  existing "skip this region" path that `mem_prep` already handles.
-  Regression risk is minimal, because the results for non-overflowing
-  values are unchanged.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, **+2/−0**. Both
+changes are static initializers. No function body changes. |
+| 2.2 Hunks | Hunk 1 sets `.owner = THIS_MODULE` in
+`hwsim_background_cac_ops`. Hunk 2 does the same in
+`hwsim_simulate_incumbent_signal_fops`. Each previously had an
+implicitly null owner. |
+| 2.3 Mechanism | `fops_get()` calls `try_module_get(owner)`. In this
+tree a null owner succeeds without incrementing a count. With the owner
+set, a successful open holds a module reference. `full_proxy_release()`
+reads the table and then calls `fops_put()` to release that reference. |
+| 2.4 Quality | The fix uses the reference pair debugfs already
+implements. It covers both affected tables and follows the ownership
+convention used by adjacent debugfs attributes. The intended observable
+effect is that ordinary module removal reports busy while a reference is
+held. |
 
-**Phase 3: Git history**
+### Phase 3 — Git history
 
-- **3.1 Blame.** The code comes from 8d534e96b5000a and c9fe75e9f34704
-  (Shahar S Matityahu, 2018–2019), 66125c42fd59b4 (2023), and
-  34bc27783a31a0 for the dbgi handler (2022). So the bug is old and is
-  present in this tree.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 Related commits.** Upstream this is 56fe437aef2dc (first in
-  next-20261014, v7.4 merge window). It is patch 6/15 of the "iwlwifi
-  updates 2026-09-21" series. That series has related hardening patches:
-  - ef292778d590e "validate TLV length before reading fields"
-  - 90f99edd71697 "validate txq_id in txq_disable"
-  - 5450e8b28cb4b "validate dram_alloc_id from debug TLV"
-  - 1f602dd4678ab "Don't allocate a DRAM buffer with an invalid ID"
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `668b233b7a3e` introduced the background-CAC table.
+`4e0417a00971` introduced the incumbent-signal table. Both original
+diffs omit `.owner`. Both commits first appeared in the v7.1 release
+cycle and are ancestors of local `HEAD`. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame and the
+two introducing diffs independently establish provenance. |
+| 3.3 File history | `340f2ab83a5c` renamed `mac80211_hwsim.c` to
+`mac80211_hwsim_main.c` during the NAN split. The checkout includes that
+rename. Recent changes such as `87840d4a3a21` concern other driver
+paths. |
+| 3.4 Author | Bui Viet Dung also authored `ad0726b61b85`, a similar fix
+in `net/wireless/debugfs.c`. `MAINTAINERS` lists Johannes Berg, the
+final signatory, as maintainer for the hwsim files. |
+| 3.5 Dependencies | The candidate uses an existing field and existing
+module-reference machinery. The separate cfg80211 change touches a
+different file. The hwsim patch applies and builds on local `HEAD` on
+its own. |
 
-  None of these is in this tree and none has a stable tag. This patch
-does not depend on any of them.
-- **3.4 Author.** Intel iwlwifi developer; applied by the iwlwifi
-  maintainer.
-- **3.5 Prerequisites.** None. `git apply --check` on v7.3.6 succeeds
-  cleanly. `check_add_overflow` and `check_mul_overflow` exist in
-  `include/linux/overflow.h` in this tree.
+### Phase 4 — Mailing-list evidence
 
-**Phase 4: Mailing list**
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the commit by patch ID.
+`-a` found one revision, v1, submitted October 8, 2026. The retrieved
+thread contained the submission alone. It supplied no reviewer
+objection, revision request, or independent post-fix test result.
+[Original submission](https://patch.msgid.link/20261008122838.224835-1-
+dungvn2345@gmail.com) |
+| 4.2 Recipients | `b4 dig -w` identified Johannes Berg, `linux-
+wireless`, `linux-kernel`, the author, and `stable`. Berg signed the Git
+commit. There is no `Reviewed-by:` trailer. |
+| 4.3 Bug report | The submission itself contains the author’s VM report
+and crash trace. An archive search for the driver and
+`full_proxy_release` returned that report. The number of other affected
+users is unverified. |
+| 4.4 Series | The submission is a standalone `[PATCH]`. The author sent
+similarly titled fixes for cfg80211, WWAN, and Bluetooth separately that
+day. |
+| 4.5 Stable discussion | The driver-specific stable archive search
+returned the original submission, which explicitly copied stable. I
+found no separate reviewer nomination or objection in the matching
+results. |
 
-- **4.1 Original thread.** `b4 dig` found the submission as [PATCH
-  iwlwifi-next 06/15]. There was only one revision (v1). The thread mbox
-  has 16 messages: the cover letter plus the 15 patches, with no review
-  replies, NAKs or stable nominations.
-- **4.2 Reviewers.** The patch was posted to linux-wireless by the
-  maintainer. There is no separate review.
-- **4.3 Bug report.** There is no Reported-by. The bug was found by code
-  audit, AI-assisted.
-- **4.4 Series.** Covered in 3.3. This patch is standalone.
-- **4.5 Stable list.** A lei search found only the original posting and
-  no stable discussion.
+### Phase 5 — Code semantics
 
-**Phase 5: Semantic analysis**
+| Step | Record: |
+|---|---|
+| 5.1 Modified symbols | `hwsim_background_cac_ops` and
+`hwsim_simulate_incumbent_signal_fops` are the only modified symbols. |
+| 5.2 Callers | `mac80211_hwsim_new_radio()` registers each table once.
+Both module initialization and the netlink radio-creation handler call
+that function. [Driver registration](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6168) |
+| 5.3 Callees | Both tables use `simple_open()`, which sets private data
+and returns success. The debugfs proxy handles the module reference. On
+release it must inspect `real_fops->release` even though neither table
+defines that callback. [Debugfs release and open](/home/sasha/linux-
+cve/fs/debugfs/file.c:415) |
+| 5.4 Reachability | The VFS dispatches open through the debugfs full
+proxy. Final file cleanup in `__fput()` dispatches to its release
+callback. This verifies the userspace close path in the reported trace.
+Neither driver write callback needs to run. [VFS release
+dispatch](/home/sasha/linux-cve/fs/file_table.c:512) |
+| 5.5 Similar patterns | The neighboring power-save, simulated-radar,
+group, and RSSI attributes use `DEFINE_DEBUGFS_ATTRIBUTE`, which already
+sets `.owner = THIS_MODULE`. [Debugfs attribute
+definition](/home/sasha/linux-cve/include/linux/debugfs.h:54) |
 
-- **5.1 Functions.** The three `get_size` ops changed.
-  `iwl_dump_ini_mem_get_size` is used by 6 region types and
-  `mem_block_get_size` by 2 (dbg.c ~1565–1640).
-- **5.2–5.4 Callers and reachability.** The call chain is
-  `iwl_dump_ini_mem_prep()`, reached from the INI dump on a firmware
-  error or a debug time point, or from the root-only debugfs dump. The
-  region TLVs come from the `.ucode` firmware file, parsed when
-  `enable_ini` is on, which is the default (`ENABLE_INI`). They can also
-  come from `iwl-debug-yoyo.bin`. `iwl_dbg_tlv_alloc_region()` validates
-  the id and type but does not bound `dev_addr.size`. An attacker would
-  have to control the firmware files, which needs root, so unprivileged
-  users cannot trigger this.
-- **5.5 Similar patterns.** The paging, txf and mon_dram `get_size`
-  handlers also do unchecked adds, but this patch leaves them alone.
+### Phase 6 — Local applicability
 
-**Phase 6: Local tree**
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both ownerless tables are present at driver lines 1151
+and 1211. [Background CAC table](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1151) ·
+[Incumbent-signal table](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1211) |
+| 6.2 Application | `git apply --check --index --verbose` accepted both
+hunks with a one-line offset. I applied the patch to a disposable copy
+and built `mac80211_hwsim.o` against the checkout’s v7.3.6 headers. Both
+tables had a relocation to `__this_module` at offset zero, the `owner`
+field. |
+| 6.3 Equivalent fix | The scoped history search found no equivalent
+driver fix. Direct inspection confirmed that local `HEAD` still combines
+both ownerless tables with the affected debugfs release behavior. |
 
-- **6.1** The tree is v7.3.6. All three buggy expressions are present
-  exactly as in the patch's preimage.
-- **6.2** The patch applies cleanly.
-- **6.3** No other fix for this bug is present.
+### Phase 7 — Subsystem
 
-**Phase 7: Subsystem**
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** `MAC80211_HWSIM` is the virtual
+radio testing driver. The affected population is users of modular hwsim
+with accessible debugfs files. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/Kconfig:1) |
+| 7.2 Activity | The latest 20 commits under
+`drivers/net/wireless/virtual/` include active hwsim maintenance, among
+it fixes for radio cleanup, stop handling, and PMSR state. Blame
+identifies the precise origin of this fault. |
 
-- **7.1** iwlwifi, the Intel Wi-Fi driver. It is IMPORTANT and widely
-  deployed on laptops.
-- **7.2** The driver is very active. This dump code has been stable
-  since 2018–2022.
+### Phase 8 — Impact and risk
 
-**Phase 8: Impact and risk**
+| Step | Record: |
+|---|---|
+| 8.1 Population | The unload fault requires a module build, module
+unloading, and an accessible hwsim debugfs entry. Radio creation
+registers the incumbent-signal entry and conditionally registers the
+background-CAC entry when background radar is enabled. |
+| 8.2 Conditions | The fault requires an open file whose lifetime
+overlaps module removal. Both entries are registered with mode `0200`.
+The module-removal syscall checks `CAP_SYS_MODULE`, so an unprivileged
+process acting alone cannot perform the complete sequence through
+ordinary unload. Frequency is unverified. [Module removal
+checks](/home/sasha/linux-cve/kernel/module/main.c:812) |
+| 8.3 Severity | **CRITICAL under the requested oops classification.**
+The observed outcome was a kernel page-fault oops. The available
+evidence establishes neither a system-wide panic nor privilege
+escalation. |
+| 8.4 Trade-off | **High benefit for affected users, very low regression
+risk.** Two initializers prevent the reported invalid access. The normal
+unload path already refuses removal while references remain, and the
+existing final-close path drops the reference. [Module reference
+check](/home/sasha/linux-cve/kernel/module/main.c:772) |
 
-- **8.1 Who is affected.** All iwlwifi users.
-- **8.2 Trigger.** It needs a malformed or corrupted firmware or debug
-  TLV with huge size fields, plus a dump being taken. That is rare in
-  practice and requires root to set up.
-- **8.3 Severity.** If triggered, it is a heap buffer overflow in a
-  vmalloc'd buffer: HIGH.
-- **8.4 Benefit vs risk.** The benefit is moderate: hardening against
-  out-of-bounds writes driven by the firmware file. The risk is very
-  low: 31 lines, results unchanged for valid input, and the existing
-  skip path is reused.
+### Phase 9 — Stable decision
 
-**Phase 9: Synthesis**
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** reported oops, verified local lifetime defect,
+maintainer sign-off, clean application, successful object build, and
+direct verification of both compiled owner fields. **Limits:** exposure
+is confined to a simulator and requires module removal. A post-fix
+runtime test and incidence in deployed systems remain unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** for source, build,
+and compiled-owner verification. Runtime validation is unverified. **2.
+Real user-visible bug — PASS** on the author’s crash report and matching
+local code. **3. Important issue — PASS** for a kernel oops. **4. Small
+and contained — PASS** at two lines in one driver. **5. No new feature
+or API — PASS. 6. Applies locally — PASS** by indexed apply check and
+build. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exception | None needed. The local stable rules explicitly
+identify an oops as a qualifying problem. |
+| 9.4 Decision basis | The local tree contains both sides of the
+demonstrated lifetime defect. The candidate corrects both tables without
+prerequisites or backport adjustments. |
 
-- **For backporting:**
-  - It closes a real kernel heap overflow, verified through
-    `dev_mem_iter`.
-  - The code has existed since 2018 and is in this tree.
-  - The fix is small, self-contained, obviously correct and applies
-    cleanly.
-  - It changes nothing for valid input.
-- **Against backporting:**
-  - Only a malformed or malicious firmware file (root-controlled) can
-    trigger it.
-  - There are no user reports and no stable nomination.
-- **Unresolved:** I did not compile-test it here; it only uses helpers
-  that exist in this tree.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (overflow leading to an out-of-bounds write).
-  3. Important: PASS (memory corruption), with the trigger limited by
-     privilege.
-  4. Small: PASS (+31/−6).
-  5. No new features: PASS.
-  6. Applies to this tree: PASS.
-- **Exception categories:** None apply.
-- **Decision:** This is a low-risk memory-safety hardening patch for a
-  widely used driver. Stable routinely takes this kind of fix for
-  firmware-TLV-driven out-of-bounds writes. The benefit outweighs the
-  near-zero regression risk.
+### Verification
 
-**Verification**
-- [Phase 1] `git show 56fe437aef2dc`: tags are as listed above, with no
-  Fixes/Reported-by/stable.
-- [Phase 2] I read `iwl_dump_ini_mem_prep()`, `iwl_dump_ini_mem()` and
-  `iwl_dump_ini_dev_mem_iter()` in this tree. The `vzalloc` uses the
-  computed size, the `read_mem_bytes` uses the raw TLV size, and the
-  WARN check comes after the write.
-- [Phase 3] `git blame`: the lines come from
-  8d534e96b5000a/c9fe75e9f34704 (2018–19), 66125c42fd59b4 (2023) and
-  34bc27783a31a0 (2022).
-- [Phase 3] `git describe --contains`: next-20261014. The sibling series
-  patches are not in HEAD and have no stable tags.
-- [Phase 3] `git apply --check` on v7.3.6: clean.
-- [Phase 4] `b4 dig -c`, `-a` and `-m`: series 06/15, v1 only, 16
-  messages, no replies.
-- [Phase 4] lei lore search: only the original posting, nothing on
-  stable.
-- [Phase 5] `iwl-dbg-tlv.c`: `iwl_dbg_tlv_alloc_region()` does not bound
-  the size. The `enable_ini` default is ENABLE_INI, and region TLVs are
-  parsed from the firmware file and `iwl-debug-yoyo.bin`.
-- [Phase 6] `git describe HEAD` = v7.3.6, and the preimage code is
-  identical.
-- UNVERIFIED: no local compile test was done; the risk is low because
-  only existing overflow helpers are used.
+- **Phase 1.** Read the original Git object, author, body, and trailers.
+  Compared them with the submitted email to distinguish its stable Cc
+  from the committed trailers.
+- **Phase 2.** Checked `git show --numstat` and both diff hunks. Read
+  `fops_get()`, `fops_put()`, `try_module_get()`, and the debugfs
+  proxy’s success, open-error, and release paths.
+- **Phase 3.** Ran line-limited blame, inspected both introducing
+  commits, and checked ancestry against v7.0, v7.1-rc1, v7.1, and
+  `HEAD`. Checked path-limited file and author history, the rename, the
+  separate cfg80211 diff, `MAINTAINERS`, and the candidate’s mainline
+  ancestry.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the matched
+  message and searched the public-inbox mbox indexes by subject, author,
+  driver, and faulting function. Direct web retrieval failed and some
+  archive requests returned HTTP 403. The b4 and mbox queries succeeded.
+- **Phase 5.** Semcode was unavailable. Source searches and direct reads
+  verified the table registrations, both radio-creation callers, debugfs
+  proxy selection, VFS open and release dispatch, `simple_open()`, and
+  the sibling attribute definitions.
+- **Phase 6.** Checked `HEAD`, the top-level Makefile, generated kernel
+  release, both table definitions, and path-limited equivalent-fix
+  history. Ran the indexed apply check, built the patched module object
+  in a disposable directory, and inspected its symbols and relocations.
+  The initial sandbox launch failed on `/tmp` inode exhaustion. The
+  subsequent checks completed.
+- **Phase 7.** Read the driver Kconfig and inspected the latest 20 path-
+  limited subsystem commits.
+- **Phase 8.** Checked registration conditions and modes, module-unload
+  configuration, the capability gate, busy-reference handling, and the
+  author’s oops trace. I did not run a live unload test.
+- **Phase 9.** Compared the verified scope, failure mode, build result,
+  and applicability with the checkout’s `Documentation/process/stable-
+  kernel-rules.rst`. The decision does not rely on mailing-list
+  nomination or an assumed post-fix runtime result.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 37 +++++++++++++++++----
- 1 file changed, 31 insertions(+), 6 deletions(-)
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-index 6621ef9358bce..a314fabbf06dc 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-@@ -1016,8 +1016,16 @@ static u32 iwl_dump_ini_mem_get_size(struct iwl_fw_runtime *fwrt,
- 	if (!size || !ranges)
- 		return 0;
- 
--	return sizeof(struct iwl_fw_ini_error_dump) + ranges *
--		(size + sizeof(struct iwl_fw_ini_error_dump_range));
-+	if (check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
-+			       &size) ||
-+	    check_mul_overflow(ranges, size, &size) ||
-+	    check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump),
-+			       &size))
-+		return 0;
-+
-+	return size;
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index d6db56d5e9847..9bd03bb639201 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -1149,6 +1149,7 @@ static ssize_t hwsim_background_cac_write(struct file *file,
  }
  
- static u32
-@@ -1028,15 +1036,24 @@ iwl_dump_ini_mem_block_get_size(struct iwl_fw_runtime *fwrt,
- 	struct iwl_fw_ini_addr_size *pairs = (void *)reg->addrs;
- 	u32 ranges = iwl_dump_ini_mem_block_ranges(fwrt, reg_data);
- 	u32 size = sizeof(struct iwl_fw_ini_error_dump);
-+	u32 range_hdrs;
- 	int range;
- 
- 	if (!ranges)
- 		return 0;
- 
- 	for (range = 0; range < ranges; range++)
--		size += le32_to_cpu(pairs[range].size);
-+		if (check_add_overflow(size, le32_to_cpu(pairs[range].size),
-+				       &size))
-+			return 0;
-+
-+	if (check_mul_overflow(ranges,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
-+			       &range_hdrs) ||
-+	    check_add_overflow(size, range_hdrs, &size))
-+		return 0;
- 
--	return size + ranges * sizeof(struct iwl_fw_ini_error_dump_range);
-+	return size;
+ static const struct file_operations hwsim_background_cac_ops = {
++	.owner = THIS_MODULE,
+ 	.write = hwsim_background_cac_write,
+ 	.open = simple_open,
+ 	.llseek = default_llseek,
+@@ -1209,6 +1210,7 @@ static ssize_t hwsim_simulate_incumbent_signal_write(struct file *file,
  }
  
- static u32
-@@ -1112,8 +1129,16 @@ static u32 iwl_dump_ini_mon_dbgi_get_size(struct iwl_fw_runtime *fwrt,
- 	if (!size || !ranges)
- 		return 0;
- 
--	return sizeof(struct iwl_fw_ini_monitor_dump) + ranges *
--		(size + sizeof(struct iwl_fw_ini_error_dump_range));
-+	if (check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
-+			       &size) ||
-+	    check_mul_overflow(ranges, size, &size) ||
-+	    check_add_overflow(size,
-+			       (u32)sizeof(struct iwl_fw_ini_monitor_dump),
-+			       &size))
-+		return 0;
-+
-+	return size;
- }
- 
- static u32 iwl_dump_ini_txf_get_size(struct iwl_fw_runtime *fwrt,
+ static const struct file_operations hwsim_simulate_incumbent_signal_fops = {
++	.owner	= THIS_MODULE,
+ 	.open	= simple_open,
+ 	.write	= hwsim_simulate_incumbent_signal_write,
+ };
 -- 
 2.53.0
 
