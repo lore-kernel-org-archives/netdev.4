@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797868351;
-	b=gAyfVGh55douPowPqBht/bzZA7VE02OTgnwJPN8iu6QVzoTUsfi/+QInsuky+Z31beWv
-	 px9XLf8dEMoFUym3zhpy0W1kuaogaJAeom9cZe92gzzjVzpwI0T3GvUibIlrfdzL0b2Hv
-	 fgzQ+DYjLFrqioGjxOOcgRzqm+asE7agSkTv4kaOrAFiecIhZYgYviUgMfaB2Kv+xviS4
-	 LEAQKo8n4qfmyEitcxh0Dz5JjxixtO+EP4JBJxPUGKzW7gkiXltN3LOXuc3kYxXN9p91n
-	 J6KUG/9bpGUkwozvv3g9+SZWWdrpTlNHVN1Cz9sZvxeFJkvV24Yeop881ZVPiFPR4Qw==
+	t=1797868633;
+	b=rdU50h9OJ8jHSG6qXwJlNxTntfABDn5MrxUDCgiIJ9jGWLighgawnhmHuwlST8BTnb7L
+	 uS/tkIHzt+QUT66xRY+ZckeRJmnPHVzH5EPk3cU2OQ1v/8i6mcJohkOlgIrCjkyqdFFP9
+	 PlBoN8A1gpTm4NMUNWPCOLxZlY4lzjqQY+KW+Ob12K4oTsPbKq7lQHrr87LFG8UGsBtGK
+	 DlrQYLtYykBxcPYoqUuPGF8XSIkCSnW8VS9IRuCcvG+kg8/euaBGVLfrPJc6Uy8W5p7nZ
+	 Bk4oGRG0UtK1LjTmdP682LQiKboc9xFItCcyFCZQVSuqbSEiLgMqY1wfNsJLg9Vwnqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868633;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6/uh80oKSmcebACtCTi4cc5DVujJguB0chlAVyAslIc=;
-	b=g+vIxK92Be9CeUOXUTl3OSEeEgOfLTH4AXaHSekmBEv6g11288JLin5KtbjCBl5CgAIB
-	 /2pi6wzurdroOO+NDN6W9MYorQE54O9CXae+Aw7LkFu1qTTnH9k0sPFmlGGLEd0oaonUG
-	 hJ6/D+pUvuGrCz6NDV4r8p9zyxO6lyXvm4SStEJocPeiFnqYo2109KR53UXjDRcLp4mOr
-	 Uwf0v648h2RiCgOO0sg2MPHIo8sDTmzWfDvw5ULxwG++wUCmyIttBdTvCFzqOznbyrnkx
-	 e4OAS8FdttvUqeJCPkA4aF+x/Sias/zKylEQRb60syIlAjZaMVCTBb03um54URxNEzg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+	b=BoiOdPz0+tmOYzYWBsXw7Lc9KNlimyPM3OZ7C+/nIdgKVwWaXVyRlaxHnAtRZicRE6gu
+	 1oHK6NzrTjR5dtc0C/LCjcdDIPs3oM0BOgWBt9IFgy0TtMz9oKm8bhlo9j5UxitzKpR69
+	 odr5G1BSNAN3F9hhYBh2xcdrG3QmaTPl0aLVA8IHh1ggbiCaZIAQSDbtQpI/kX4OAbnF4
+	 LcIZtKhzG2BE+bZl+SICnwvAP+VvZqhSBVz69ln4Tux577wLlVbNRsX/AgdeXTwyVs1Sb
+	 0GCn4T5m1UI0q8EyDLIIBY4ur5tDG12pUMO1ECvexcF+QC1oI1Y3hnT6mkAWIQlsOZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6QLF9KT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=h4Pn47v6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A55606A336
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A55606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDC1606A334
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDC1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6QLF9KT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c56afafd76so316753e87.0
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:52:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797868349; cv=none;
+	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=h4Pn47v6
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so3072168c88.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:57:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797868632; cv=none;
         d=google.com; s=arc-20260327;
-        b=Mt8zEFHKKGjPB9lmkpPo+T64pEfKNznzr9qyj4Y/WRPNWly69Xv38VmkeGXivBYfNf
-         rovHl6xTj8Q4YzidmH+4kqXBEqn5RBFC6BJS082AJLcjRabFjWkBQ66+iydfAekvHKay
-         sMCD/pLbz4+4MXYImD1QPJoFozySUrexk0LOQQMtaop3jgPzdiBTVCyAxNzGG/QllPT/
-         uP8Ijj6pfKqcnoaZWMY3yqcfQ0v4rf8845RQ/LDy9gdZiVnJVhA4MpHTuz07IzX6ytcM
-         HLCRqWlpSH5Xvwkz/iXxkLIb/uNUZQYJKpGOjCsml4Z4yqfA7w6TdjqRbfBbbY09FMyx
-         bz5g==
+        b=X/tXJhMx64Zxa/p/LYai4gRWmJr6/gn9O7nQeJGY9tLp9KwfVrR2hHK5YcI1MnCuSY
+         g+ld3FITDyqkUqa49zRfNzw9SqkWw5snZ9tNCrQT6Lp/aH/clfQMxxRqBQpT5oJyXjjK
+         ocGPu7hCoTq2DgjO+vnRzOdlHjDdS1X7UB0WUDkTi4b9fGtd/7f09Xal1vstSa7rnSb9
+         r0Q7S8Xcu/8PzSkoMRD7KttL+nvRiBvKIICoTqdcLiu8I4n1O/nFGEHPkl5ZbYI7SdKI
+         /HK/PyXIP2X72Oietr9RDX4oqK3Mqx7ekTXmFuwMgXjqzbIEg2ennGmFdk05Wu4Y9xkh
+         VNcA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=6/uh80oKSmcebACtCTi4cc5DVujJguB0chlAVyAslIc=;
-        fh=rkFwGlIE9V88sRtLUb209NrU39tc64bUGcn3VoeQIJk=;
-        b=mD+NcXHg0u/jrBCJwDtx1GlDWNXM5oGDxqjTuz6HHzc02wWfBmH1D3GCgIBfovgKT5
-         Y0fadTWO+G3uGeSuYDb2CXxrOUFGxLURN7PRz0baMiwBlNrzFp47CVA9HpyQqPEyQhJi
-         VMC5B3ybeS1wu9FSXRwtu2iS/eYlZeRoomnafRnfklMpY4lAcsvBhFycb12UpRhfZyvS
-         dz8gCUjBF34wzjkRs4JP7tYBUfY9JHTcncjrPGE4jeS5VenN+0zdz0JwRs6LkqFiZc5j
-         rDxsVDc4+pOqKUes2AxpNQGlyI8ijswo3aqNanx9xCpPVqNiagkMNcutupWnD3ghoIMQ
-         5dog==;
+        bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+        fh=kjb2CMERhgbDe/3s3IV0OnjGCx18ljQ+K93tDFZiSP8=;
+        b=QvBRJjIDHusDq9MMHHJPL2PHThnZ7YnOwCGIyttKBJNlGL5zonBSeCLZsdKdEK2aXO
+         RwJp/6sx9KsrAWwYA+t1r3k+WrWszjVyJ/5Caz0i/NyctUqcA6Vk3o1rlOjnnzBVV8Nc
+         X6XUvI7pm/SJHeTGJOJo3qeV1P4z+VHxdONAadYnUNzNhxkJIWQT+UlpcCDfkFMX5G55
+         EqHH/d12dBeTgOMPui5yOcdSelsNI0WmTLCzlHUUGw4Srk/6UX24QRbz6IQqxLJZFn1l
+         bgk52/POGU5S88+l/YILDljgOwCH9EcC2LYQYG/5UtGIYWbKlQwh1h+OyrYqQawl/rPI
+         vfZw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797868349; x=1798473149; darn=vger.kernel.org;
+        d=0x0f.com; s=google; t=1797868632; x=1798473432; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6/uh80oKSmcebACtCTi4cc5DVujJguB0chlAVyAslIc=;
-        b=u6QLF9KTW7YTJDXi+/z3fjclH/+Acxoooz1b7GEn869LCdeJeC8b6W7se1qyklR7jp
-         luFgHSUGbKOtVKLdjBazRZBaIdmLl6hTmFFy3+VhDb2F/Q3ypUxQFcEfAKt2DI4Bhot9
-         3mcxUtb4aamRy01nNGxwQVMeAo23nIwurz+SxV/ccHV1DXQscaKbVVdkEB8zwJ25qy+S
-         dTu9tIKAfCSuvM5BMO5MQWBiivs3HcJX/dvSJaDOGNpB88MI6UAgvgCC0coyTU7AmnpS
-         krCYfNuJykS4em3QHO6qA1u6fe1C44BxFoOt2Bk3qpj4EdPQrlIeb3/paY+A589W2JKp
-         2AFg==
+        bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+        b=h4Pn47v6szHYAAkViYy8OCHqGdQYTyWh75985ATmkvNPHKPRIZuIXoY3OAu4smcsEz
+         kWb5XFcO2ZRss72WamURV0seePkh0B6xrn1n23X+cMaPBzHMuQsXKO9WivTN0fTLQZXp
+         z5KPzD5AWobjGMvW+vus2zu37lly5g/+2Ly+Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868349; x=1798473149;
+        d=1e100.net; s=20260707; t=1797868632; x=1798473432;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=6/uh80oKSmcebACtCTi4cc5DVujJguB0chlAVyAslIc=;
-        b=KwOC9Q/fHjGtUVZpaHH3an7DLnh9mw3Q0vAcQCn9gzzAzdfUXxOkCwrLKS9NeW9fAV
-         KH09Y7vJWdZoDEcOB/z3nAlyVwz6I5Yp6/OUUHOnGH9PDG6EjAKKGyusiAnml5TJjn+b
-         K32ziHLDZ0j+6Fcib5CqoROnD5BibI/1Fm+LfRxd4PMk8eKSSjjHlcsthBQJQ4HsavJn
-         WhbVZJ2jD0YJVkHTC8G8f/ij+wg9m/3UTmurk/qzDLbORbaQr5vfaUzeGez+Vn30NE0a
-         2jd5eEiuPWZJg4mubWqfI/iyG4CcHR+A19RKFO9d2q4w8I+qEcN4loqcGH/aEICjIOKR
-         BGTg==
-X-Forwarded-Encrypted: i=1; AL+hErFfe3/qkWRxUdGJLm8G7KYsUgy674GPNC285p3IMciowCI7DTlgZ4K/50WMwNg3U1Dr0bLIxW0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2TxuLfLppEFByZa9a/bShphRryDhAALNe0mXf93svvjQyKSq/
-	5czCqypXTrP1ew2n5up0B+OHnV0zChX2Q7sBI3YMdPR65YxteORBzgGJQMLQ9Rb6wzw8htVAy0L
-	cCsr98vwl49yUhaVEvQI5w5eWtzTAbEg=
-X-Gm-Gg: AZFdTZdNUmooptRvAeLg1euzx42ygsibGV5hq6fUp5k85UTsWgYnv6BnQbQgMZY15Pb
-	9i39DS14rHnZcR2CWgoo0sbLbXnLcOKz8CBg48u+2eS+x8s3L79mKUOSDVuGPINgiJS5/4IqR9s
-	tZFg2R6UVWMrWTqEywpgQPyWyR/VuGOOcLpjhXG1TgWU+RLZm4dz1zeiuAxQrnKWiuKyGP2uWJH
-	qiNWS8wL9uRlWDuHxRP9RZCiplaq1XFupbteETfkyiSmfXs25RAiGows22jVoSPEOxD/KaJ8mSI
-	yuxuhYDBQVlMxkHJnIH9I2Kqx9/vWPCFpjRAhfACQNmKtcqCA7xHtNykyMjIz8Qe2vwhBiYQGB/
-	suz9g3PD2Y+/jZwZwTbpSxJMRw9poI864GVRGYTDUba1Mkuxrj7QZ3cU4kSlzDk2OXon/4kz7wY
-	kvsRg8Lam7lGZrfg==
-X-Received: by 2002:a05:6512:b96:b0:5c3:9f38:369b with SMTP id
- 2adb3069b0e04-5c59eb604e0mr77745e87.1.1797868349102; Mon, 21 Dec 2026
- 07:52:29 -0800 (PST)
+        bh=JKr20XrMLGPE/WV/BcpXSc9ecUCRYYDPk0rjpMTxXsw=;
+        b=v28JRK0c3JFapRCy3q4+xBmHm1lAybi8baaJYIuvFlhcfl0OTNK9/fcivXLf/WLiFj
+         MKNmMrfOqbQXoBbPyWRABWagv4+T5PA39VkQikoJzvRun4HrqxJom6EaKyImCWLFK400
+         HrgJzLqaBTqHf/gbCrpKx8zaDlxtSmpwSzXn5BGkll4QjktLHj9h67zUFgOe4CmFrbGI
+         szdA7eJk8C1ceLounV76O3WU0RatS1ohAwzSbrkTKu2PJeaOODT5gZ48n9ZeCwYuarDC
+         gFdrkaaeHGD1dF5EjFpB8ApmsIQIXtjVjdMKpu2VZtrhQuCiIdeytp/CYRhbkr0g8Abf
+         fSlw==
+X-Gm-Message-State: AB4q+uGu8eIyp1f6KbYqYiOF6oqsguJz0K4KdWsMEkwiHl2htCL5ypFn
+	FOXKAQANkYvZTXtBy/np0CrEhg29Rp3IMRKD0PiXxYlhphTWNhAa8a3bskkSwbAtuGLpMhLzR9S
+	K9nwg32swcw2Gj3sOrApgtaFNKLzvchcSKaYAI0zy0w==
+X-Gm-Gg: AZFdTZfDfrL1K4PGZXDtX4gGTpQSjlpBnvchA1UF5BsAdsSsokaA7POMPBYk/FBfpvi
+	d/g5kWXj8tdkYIB+if4LuWwamLA0IcMqQmVAELVjRBw66Wj6livwrmXVjlq++PebaPd11PCf32Q
+	acApp4aKnLd2QxGTWsvMCHnCBb2wipoAzEpkbfnA8FACYKcNs2JrKqiEUVLv4cZm0sAzhfGCWbt
+	LvY3VpfmmoAgkpQ08tGDEjZ6AKjrR34w+DwwC40DzEVh7SC5bbyryz4TOiC6olP/F6Dz/wrq/6h
+	+jqr0DwqtLgYA/76cjIpMWG0xED6MJGrJR9g5hC03kT3WQtSubYNEDsnwh1KMz9vP3xoXQrrkAg
+	04RDec3l0BTGACFVOOURsQ1Uaki69M2jkMrgWLnbmPMhOmXYNrnz9cXZPDL0blJIOs7M+v0j9pP
+	bv3QUYmtbEPB2F+bsO
+X-Received: by 2002:a05:701a:cc0c:10b0:1c4:6b9b:82fc with SMTP id
+ a92af1059eb24-1c46b9b8842mr4093572c88.32.1797868631720; Mon, 21 Dec 2026
+ 07:57:11 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,115 +100,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221030835.2626358-1-jameswidner2@gmail.com>
- <20261221030835.2626358-2-jameswidner2@gmail.com> <PH0PR11MB5902FF582523042D9569E343F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
-In-Reply-To: <PH0PR11MB5902FF582523042D9569E343F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
-From: James Widner <jameswidner2@gmail.com>
-Date: Mon, 21 Dec 2026 10:52:17 -0500
-X-Gm-Features: Aa3M54qzY_0zBygfCSaA_tSMkUEYs2PR27Nmai264X3zZgsU81i2_YV7-mc0yb8
-Message-ID: <CANY+HFeOn9f3ihaC2PZJX8ycvBWOSU17ENH77=fM2DqNvp+0pA@mail.gmail.com>
-Subject: [PATCH iwl-net v2] i40e: restore DCB state when port Tx suspend fails
-To: jedrzej.jagielski@intel.com, anthony.l.nguyen@intel.com, 
-	przemyslaw.kitszel@intel.com, jacob.e.keller@intel.com
-Cc: aleksander.lobakin@intel.com, maciej.fijalkowski@intel.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org, 
-	netdev@vger.kernel.org, aleksandr.loktionov@intel.com, 
-	arkadiusz.kubalewski@intel.com, harshitha.ramamurthy@intel.com, 
-	przemyslawx.patynowski@intel.com, avinash.dayanand@intel.com, 
-	jbrandeb@kernel.org, mitch.a.williams@intel.com
+References: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+In-Reply-To: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Tue, 22 Dec 2026 00:57:00 +0900
+X-Gm-Features: Aa3M54oRsD2SNAeAgcrTvQu4Hka5hgYK84Q95ZlHEP7_2aDoFLDQFs7zKrTMfNg
+Message-ID: <CAFr9PXkBx=Dz=FFP=RMADsA1W1Ppp8tquPqYJNJ2KRG1PDETog@mail.gmail.com>
+Subject: Re: [PATCH net] net: 7990: do not wake the TX queue while the ring is full
+To: Olivier De Smet <olivier.2.smet@gmail.com>
+Cc: netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 
-During a DCB change, the firmware can reject the Suspend Port Tx
-command. Before this command, the driver changes I40E_FLAG_DCB_ENA and
-sets __I40E_PORT_SUSPENDED. If the command fails, the driver requests
-a PF reset but leaves both changes in place.
+Hi Olivier,
 
-A dcbnl request can reach this path when firmware LLDP is disabled.
-The PF reset does not clear __I40E_PORT_SUSPENDED. As a result,
-i40e_vsi_stop_rings() can skip the wait for disabled queues. The
-rebuild normally clears I40E_FLAG_DCB_ENA.
+On Tue, 22 Dec 2026 at 00:39, Olivier De Smet <olivier.2.smet@gmail.com> wrote:
+> Seen on the MVME147 (GoMvme147 emulator), where a remote shell stalled
+> for several seconds, for example while running dmesg over telnet. The
+> code is shared by the other 7990 users (hplance). Not tested on real
+> hardware.
 
-Save the old flag value. If the command fails, clear the suspended bit
-and restore the flag. Then request the PF reset. The reset service can
-start at once. Restoring the flag after that request could overwrite
-the value set during the rebuild.
+I will test this on a real MVME147 but I can't remember seeing this
+issue. Maybe it's not possible on the real hardware.
 
-Put this failure handling in i40e_suspend_port_tx(), as requested in
-the review. Its only caller, i40e_hw_dcb_config(), saves the old flag
-value and passes it to the helper. The VSIs stay stopped for the reset.
+> Emulator at https://github.com/OulanB/GoMvme147
 
-I tested the path with KUnit in a QEMU guest. A stub made the firmware
-reject the suspend command. Without this patch, the bit and flag kept
-the new values. With this patch, the driver restored both values. I
-did not test this path on hardware.
+I have a working mvme147 machine for QEMU too but it needs a lot of
+patches to work.
+If you could add emulating multiple mvme147s on the same vme backplane
+that would be fun. :)
 
-Codex Daybreak, DeepSeek 4.1 Heretic, Claude Mythos 5.2, and Claude
-Opus 5.5 helped with research and tests. I reviewed this patch and
-take responsibility for it.
+Cheers,
 
-Suggested-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-Fixes: 4b208eaa8078 ("i40e: Add init and default config of software based DCB")
-Signed-off-by: James Widner <jameswidner2@gmail.com>
-
----
-Changes in v2:
-- Move the failure handling into i40e_suspend_port_tx(), as Jedrzej
-  Jagielski suggested. The caller only saves and passes the old flag.
-- Restore the state before the reset request to avoid a rebuild race.
----
- drivers/net/ethernet/intel/i40e/i40e_main.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c
-b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index abbc71e81..687d2d6d0 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -6869,10 +6869,12 @@ static int i40e_resume_port_tx(struct i40e_pf *pf)
- /**
-  * i40e_suspend_port_tx - Suspend port Tx
-  * @pf: PF struct
-+ * @dcb_ena: I40E_FLAG_DCB_ENA before this reconfiguration
-  *
-- * Suspend a port's Tx and issue a PF reset in case of failure.
-+ * Suspend a port's Tx. If that fails, restore the DCB state saved in
-+ * @dcb_ena and schedule a PF reset to recover.
-  **/
--static int i40e_suspend_port_tx(struct i40e_pf *pf)
-+static int i40e_suspend_port_tx(struct i40e_pf *pf, bool dcb_ena)
- {
-        struct i40e_hw *hw = &pf->hw;
-        int ret;
-@@ -6882,6 +6884,8 @@ static int i40e_suspend_port_tx(struct i40e_pf *pf)
-                dev_info(&pf->pdev->dev,
-                         "Suspend Port Tx failed, err %pe aq_err %s\n",
-                         ERR_PTR(ret), libie_aq_str(pf->hw.aq.asq_last_status));
-+               clear_bit(__I40E_PORT_SUSPENDED, pf->state);
-+               assign_bit(I40E_FLAG_DCB_ENA, pf->flags, dcb_ena);
-                /* Schedule PF reset to recover */
-                set_bit(__I40E_PF_RESET_REQUESTED, pf->state);
-                i40e_service_event_schedule(pf);
-@@ -7013,6 +7017,8 @@ int i40e_hw_dcb_config(struct i40e_pf *pf,
-struct i40e_dcbx_config *new_cfg)
-         * and suspend port tx
-         */
-        if (need_reconfig) {
-+               bool dcb_ena = test_bit(I40E_FLAG_DCB_ENA, pf->flags);
-+
-                /* Enable DCB tagging only when more than one TC */
-                if (new_numtc > 1)
-                        set_bit(I40E_FLAG_DCB_ENA, pf->flags);
-@@ -7022,7 +7028,7 @@ int i40e_hw_dcb_config(struct i40e_pf *pf,
-struct i40e_dcbx_config *new_cfg)
-                set_bit(__I40E_PORT_SUSPENDED, pf->state);
-                /* Reconfiguration needed quiesce all VSIs */
-                i40e_pf_quiesce_all_vsi(pf);
--               ret = i40e_suspend_port_tx(pf);
-+               ret = i40e_suspend_port_tx(pf, dcb_ena);
-                if (ret)
-                        goto err;
-        }
-
---
-2.43.0
+Daniel
