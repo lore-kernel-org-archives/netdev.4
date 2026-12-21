@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873459;
-	b=nW7tDQH1L6iJ+gzA5XDrp8p/JYG5LZ09RChp2WOW1a7ndkugIyjKIevlYiklcvxEjGEs
-	 S8yeMYE+X59jNXjcP4bUQ9OCRe1Cxqqh779XGYGdFDYY0fVrUCyTy7eyOF0R4waG4/eXz
-	 AxyHY7d/LbULAs1faf0jgqo0bvdwuM7MA4XdUmQfciqkYOMtxUeFBpCMjUe+bWq37ZWHy
-	 pWRvfaQvoohl/6FqwEshcbwL9lezUzxxpEmZJsiAkxi9r/iAGxFsOwzxXQvCLuu6t74hW
-	 XsV3BEOr+m3P65YLcBBRpwm5oEI7cfgLZ90N+kOKFX2OoGnGBfcjJbMBder+S3N87DA==
+	t=1797873468;
+	b=t432/Hf+fwYz4yEoC+QWB34lyb/baNUzWjibAGD9MnTUsRGXrLDoH7RtDBJCW61liQvk
+	 Ff+FnPetpdrg6uEZo6l9yikNvtjOK1QL6wOADfpxQQzd+nMDz8RB8y4B1OqAquoMdv2vQ
+	 NX7LgPfMXdz6NhrdOfxt+/P0ySt2DKbvw01JAQTMFVc2oZdpE/ssxxYI7wtewa83w20U3
+	 n1AZJpIX1ow3u4MxY6VYPOqh9x5c/qqx6DRFmjZGXNuElQGr9VL0kFLKu11HJd2nFpIRn
+	 wFcdH0wm4rnlTzDmk/zMXH+e4xsCa8NTScbL8DA6p4ni5qqp8ULn6BmtebbPqLR5VwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
-	b=ITXEaoi+8n9CplQfePGq3ftA02PdBbbYQFgsxhyuIZA2Zdc8E6Xd18OccUNEkBMypLEI
-	 H3AAITLWIXWTtPmp7UZNb4cqPKQPwvMJsTqRxbp9d6vt5cBxdLSHGN1/fuBcbQ852vejl
-	 +J56fb/dxqP54rzKnufd3QqkqDK8I8bbRFphuYuc2Fl9KduEPD/Pt4uJwU7d+8kbYc5p7
-	 0lUXkE416F7kmMLHLOJCkR8JftSILDE2SHBLN+VIg1V+2cAnu+u5FiAk/ZubePwgtCQsC
-	 L/SHuhnFyrBgjCISR2g6XewLeRd28+B2GWqVdUBTzdGcVOyeaWJ031P2kXI3Iq9Ux8Q==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=c6zPrOCSFH7TcTMLpw4SxQXCUbz9A3B9RdcJ9r5wCEw=;
+	b=ZoCOqKI61YbIkrcaW8h7023KTx7ShYpcAAMG+E0ahkLz5VBCL9OhmXnoNBnJnqXs6FwN
+	 UvtxoM9c6eRDh8y65ygY+HFiD98MEDqeQtWwklibSvLhA40xT+iR4p6KA5dN9Zucq8A1f
+	 sL1jgrEl4GXjT6+Xg+0S7IcfusEEgbq8xy34C18V1rU93uLqSKBmWNdQMx8lDnO8qdv+m
+	 RN1f3cE5sfGxQmI3JMITjRLUXgWGKeELiUHpybfwz1MGvqLc8JY+WzSemp/xomeE+8yN9
+	 xzAH3rzGBIbUOoxRFlHxySQe7guWugN4ZPn13ZKXhKqojEodtsQJszWEPeBCdaW50jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8jPkqfz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18E6606B98B;
-	Mon, 21 Dec 2026 17:17:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43C46072069;
+	Mon, 21 Dec 2026 17:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247B91F000DB;
-	Mon, 21 Dec 2026 17:17:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8jPkqfz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4351F000E7;
+	Mon, 21 Dec 2026 17:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873459;
-	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
+	s=k20260515; t=1797873468;
+	bh=c6zPrOCSFH7TcTMLpw4SxQXCUbz9A3B9RdcJ9r5wCEw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AQRTWsS3rDTBoVGPcb8ibyrWudh5WSKj7t/4jksdunQCkSf/KbQp81RJWmbNfExo0
-	 T9D5NGUp1u7YIpSw2sDS/OtBxshSuXOuk58xeducDIr85klr0D7n9fqXxn6zE7kwbx
-	 F1hlVGgeS0dgKRMP1HeiehvTzcPJHI1I0ZhAN7gUAEhPNYVGWNPI5lZNxtggFfil/W
-	 liS0DDQZPylWfuUFSaUMRu6LUhVen7CObFo/aomuZpKub1Y1nKnY39+VMFK2UAAEuK
-	 0E6StUZGrWblgwlxnVKX4iSd0+fPf7+OD/rSmx1U6sk1fyOO3CBquj7VPUzyM5k4Kw
-	 Qg2uctWzSW6jg==
+	b=l8jPkqfzGZeGpry8IGjDe2ao3ObPz4TiM1jYxZwbsiDFx53+5RsRpNYnqtt3fDQsr
+	 /TGvsKt7seR/lb/XPZpFg20m8wJVtMjeEnHLGR1qrZeJolbxINfdkHKF4ILSX6srJS
+	 2uNQy2985DtkglhwcOsPShwGqE1JbBYjUCPiVgTYYA76Wb8X8XcUM7H8Q81TEgrKIV
+	 BBr2XDt/GPQlVKSpudEmoXrxqazICxsTHoaLXgC7tvcspjPY5WffoEj14sMAiX4WhY
+	 b87zqwXucHGisPHMP8ceGwMfsGyknMrzoqoreUF2vAhamQrb3HrnJHAywaNVKsFrvx
+	 /KVXtGudpaBUg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: natsemi: xtsonic: make probe function static
-Date: Mon, 21 Dec 2026 11:50:55 -0500
-Message-ID: <20261221171316.1184659-140-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: mvm: uninline iwl_mvm_ftm_start versions
+Date: Mon, 21 Dec 2026 11:51:00 -0500
+Message-ID: <20261221171316.1184659-145-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,250 +70,321 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 26a8396802ea06c27c014f6d40eaa5ac4ef99a7a ]
+[ Upstream commit 9811953945bceebf3e3362ee55227df0617d8ae0 ]
 
-Avoid a build warning by making the probe function static:
+This is not a performance-critical path, and with clang
+and KASAN it can use a lot of stack space. Uninline the
+various versions to avoid that.
 
-drivers/net/ethernet/natsemi/xtsonic.c:200:5: warning: no previous prototype for 'xtsonic_probe' [-Wmissing-prototypes]
-  200 | int xtsonic_probe(struct platform_device *pdev)
-
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20261011140453.97f5c8503204.Ib88f908b0638889e84753ae334525c4c52064838@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-No xtensa cross-compiler is installed, so I couldn't reproduce the
-warning by building. Here is the analysis from the source and history
-checks.
+# wifi: iwlwifi: mvm: uninline iwl_mvm_ftm_start versions (upstream
+9811953945bce): backport decision for 7.3.6
+
+**Verdict: YES.** This is a build fix. I built the file on this tree:
+unpatched, 7.3.6 fails to compile `ftm-initiator.o` with clang 21 +
+KASAN_STACK + WERROR. With the patch it compiles cleanly. The patch
+applies cleanly and does not change runtime behaviour.
 
 ## Phase 1: Commit message
 
-**Step 1.1.** Record: [net: natsemi: xtsonic] [make … static] Make
-`xtsonic_probe()` static to silence a `-Wmissing-prototypes` warning.
-
-**Step 1.2.** Record: tags are SoB Randy Dunlap (author), Reviewed-by
-Björn Töpel, Link to
-patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org, and SoB
-Paolo Abeni (netdev maintainer who applied it). There is no Fixes:,
-Reported-by:, Tested-by: or Cc: stable.
-
-**Step 1.3.** Record: the body quotes one compiler warning, `no previous
-prototype for 'xtsonic_probe' [-Wmissing-prototypes]` at xtsonic.c:200.
-It describes no runtime symptom and names no kernel version.
-
-**Step 1.4.** Record: this is not a hidden runtime fix. It is a build-
-warning fix, which is a listed exception category.
+- **1.1 Subject.** Prefix `wifi: iwlwifi: mvm:`, verb "uninline". It
+  keeps the per-version FTM start helpers out of line so they don't use
+  too much stack.
+- **1.2 Tags.**
+  - Author: Johannes Berg (iwlwifi/mac80211 maintainer).
+  - Two SoBs from Miri Korenblit (iwlwifi maintainer).
+  - `Link:` to patch.msgid.link.
+  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
+- **1.3 Body.** The path is not performance-critical, and under clang +
+  KASAN the inlined versions use a lot of stack. The commit message
+  names no error and no versions.
+- **1.4 Hidden fix?** Yes. "A lot of stack space" means a `-Wframe-
+  larger-than` failure, and the build test below confirms it.
 
 ## Phase 2: Diff
 
-**Step 2.1.** Record: one file, +1/−1. Only the signature of
-`xtsonic_probe()` changes. It is a single-line, single-file change.
-
-**Step 2.2.** Record: before, `xtsonic_probe()` had external linkage and
-no prototype in any header. After, it has internal linkage. The
-generated code is unchanged; only the symbol visibility differs.
-
-**Step 2.3.** Record: build-warning fix. The function is only referenced
-as `.probe = xtsonic_probe` at xtsonic.c:266 in the same file, so
-`static` is correct.
-
-**Step 2.4.** Record: obviously correct. A tree-wide `grep` finds no
-other reference, so nothing can fail to link. Runtime regression risk is
-effectively zero.
+- **2.1 Inventory.** One file, `mvm/ftm-initiator.c`, +29/−20. The eight
+  functions `iwl_mvm_ftm_start_v5/v7/v8/v9/v11/v12/v13/v14` each gain
+  `noinline_for_stack`, their parameters are re-wrapped, and one blank
+  line is added.
+- **2.2 Before → after.**
+  - Before: all eight static helpers are inlined by clang into the one
+    caller, `iwl_mvm_ftm_start()`. Each helper has its own on-stack
+    command struct (5 AP entries each). Under KASAN_STACK every stack
+    slot gets redzones and slots are not merged, so the caller's frame
+    grows to 5592 bytes.
+  - After: each helper keeps its own frame, and only one runs per call.
+    Logic is identical.
+- **2.3 Category.** Build fix (stack frame size / `-Werror=frame-larger-
+  than`).
+- **2.4 Quality.** Only a function attribute changes, so the regression
+  risk is essentially zero.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` shows the non-static signature at line
-200 came from 6980cbe4a6dbb3 (Bill Pemberton, 2012, `__devinit` removal,
-v3.8 era). Before that the function dates to 74f2a5f0ef643b (2008). So
-it has been non-static for about 14 years.
-
-**Step 3.2.** Record: there is no Fixes: tag. The warning only shows up
-in default builds since 0fcb70851fbfe ("Makefile.extrawarn: turn on
-missing-prototypes globally", v6.8 merge window), which is in this tree.
-`scripts/Makefile.warn:22` has `KBUILD_CFLAGS += -Wmissing-prototypes`.
-
-**Step 3.3.** Record: recent changes to the file are platform remove-
-callback conversions and older sonic fixes. Nothing related is pending.
-The patch is standalone.
-
-**Step 3.4.** Record: Randy Dunlap regularly fixes build and Kconfig
-problems across drivers/net/ethernet; b0f38e15979fa ("natsemi: xtensa:
-fix section mismatch warnings") is also his. He is not the driver
-maintainer, but the patch went in through the netdev maintainers.
-
-**Step 3.5.** Record: there are no dependencies. Upstream it is
-26a8396802ea0 (in next-20261014). `git merge-base --is-ancestor` shows
-it is NOT in this tree.
+- **3.1 Blame.** The helpers date from v6.11 (`d29fc6af1ab84`, v14
+  support) and earlier; the v14 struct was touched by `180d52d224cca`
+  (v6.15 era). All of it is present in 7.3.6.
+- **3.2 Fixes: target.** None given. I did not determine when the frame
+  crossed 2048 bytes (growth of the command structs, or newer clang).
+- **3.3 File history.** Recent changes in 7.3.6 (`8cb6c719fa3c0`,
+  `33f6b403ec081`) do not conflict. The patch is patch 11/13 of an
+  iwlwifi-next batch. Patch 10/13, "fix beacon flags compiler warning",
+  is a separate clang fix in `mac-ctxt.c` and is not a dependency.
+- **3.4 Author.** Johannes Berg is the subsystem maintainer.
+- **3.5 Prerequisites.** None. `git apply --check` passes against 7.3.6.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig -a` finds a single revision, v1 "[PATCH
-net-next] …", dated 2026-10-08. It was sent to net-next, not net, so the
-author did not treat it as urgent.
-
-**Step 4.2.** Record: the thread has three messages: the patch, Björn
-Töpel's Reviewed-by (no other comments), and the patchwork-bot "applied"
-notice. There were no NAKs and no stable request.
-
-**Step 4.3.** Record: there is no bug report; the warning comes from the
-author's own build.
-
-**Step 4.4.** Record: this is a standalone single patch, not part of a
-series.
-
-**Step 4.5.** Record: `lei q` for xtsonic on the stable list returned 0
-hits.
+- **4.1 Submission.** `b4 dig`: a single revision, v1, `[PATCH iwlwifi-
+  next 11/13]`, 2026-10-11. The saved 14-message thread is the cover
+  letter plus 13 patches, with no replies, NAKs or stable discussion.
+- **4.2 Reviewers.** Sent by the iwlwifi maintainer to linux-wireless.
+- **4.3 Bug report.** None linked.
+- **4.4 Series.** The other 12 patches are unrelated. This one stands
+  alone.
+- **4.5 Stable list.** `lei` found no other posting touching `ftm-
+  initiator.c` since 2026-10-01, so no prior stable request.
 
 ## Phase 5: Code semantics
 
-**Step 5.1.** Record: one function, `xtsonic_probe()`.
+- **5.1 Functions changed:** the eight `iwl_mvm_ftm_start_vN()` helpers.
+- **5.2 Callers.** Only `iwl_mvm_ftm_start()`, which is called from the
+  mac80211 `start_pmsr` op (`mvm/mac80211.c:6294`). That op is reached
+  from `nl80211_pmsr_start`, flagged `GENL_UNS_ADMIN_PERM`.
+- **5.3 Callees.** `iwl_mvm_ftm_cmd_*`, `iwl_mvm_ftm_put_target*`,
+  `iwl_mvm_ftm_send_cmd`. Unchanged.
+- **5.4 Reachability.** The bug is a compile failure, so it hits anyone
+  building this config, regardless of runtime path.
+- **5.5 Similar patterns.** `noinline_for_stack` is the standard tool
+  for clang/KASAN frame-size fixes.
 
-**Step 5.2.** Record: its only caller is the platform driver core,
-through `.probe` in `xtsonic_driver`.
+## Phase 6: Local tree (v7.3.6)
 
-**Step 5.3.** Record: the callees (`platform_get_resource`,
-`alloc_etherdev`, `sonic_probe1`, …) do not change.
+- **6.1** All eight helpers exist at the same locations (lines 522–954).
+- **6.2** The patch applies cleanly.
+- **6.3** No equivalent fix is present.
 
-**Step 5.4.** Record: no runtime behaviour changes, so reachability does
-not apply. The effect is compile-time only.
+Build tests (detached scratch worktree on nvme, removed afterwards):
 
-**Step 5.5.** Record: the sibling drivers already declare their probes
-static (`jazz_sonic_probe` at jazzsonic.c:178,
-`mac_sonic_platform_probe` at macsonic.c:493). xtsonic is the odd one
-out.
+| Configuration | Unpatched 7.3.6 | Patched 7.3.6 |
+|---|---|---|
+| clang 21, KASAN_STACK=y, WERROR=y, FRAME_WARN=2048 | **build error**,
+`iwl_mvm_ftm_start` frame is 5592 bytes | builds clean; largest frame is
+`iwl_mvm_ftm_start_v14` at 1048 bytes |
+| clang, KASAN_STACK=n | caller frame 832 bytes, no failure | not tested
+|
+| gcc, KASAN_STACK=y | not inlined, largest frame 976 bytes, no failure
+| not tested |
 
-## Phase 6: Local tree
-
-**Step 6.1.** Record: the tree is v7.3.6. The non-static `xtsonic_probe`
-is at line 200, and `-Wmissing-prototypes` is on by default here, so the
-warning is present.
-
-**Step 6.2.** Record: `git apply --check` succeeds; the patch applies
-cleanly.
-
-**Step 6.3.** Record: no equivalent fix is in the tree.
+So the failure is specific to clang with KASAN_STACK. Clang only offers
+KASAN_STACK when `!COMPILE_TEST`, which means clang allmodconfig misses
+it. Clang KASAN debug or fuzzing builds hit it, as do randconfigs.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: a network driver for the Tensilica XT2000 board
-onboard SONIC. PERIPHERAL.
-
-**Step 7.2.** Record: the driver sees very little activity, only tree-
-wide API conversions.
+- iwlwifi is a widely used Intel WiFi driver (IMPORTANT tier). It is
+  actively maintained, and the FTM initiator code is mature.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: only builds with `XTENSA_PLATFORM_XT2000=y` (a
-non-default choice; the default is ISS) and `XTENSA_XT2000_SONIC`
-enabled are affected. That is platform- and config-specific.
+- **8.1 Who is affected:** people building with clang + KASAN_STACK and
+  iwlmvm enabled.
+- **8.2 Trigger:** deterministic at compile time.
+- **8.3 Severity:**
+  - With CONFIG_WERROR: build failure (HIGH for those builders).
+  - Without WERROR: a warning, plus a 5.5 KB stack frame on a netlink-
+    reachable path in debug kernels (MEDIUM).
+- **8.4 Risk vs benefit:** a small benefit for an affected group (clang
+  KASAN builders) at near-zero risk, since only a function attribute
+  changes. Favourable.
 
-**Step 8.2.** Record: the trigger is compiling the driver. The warning
-appears on every such build. It becomes a build failure when
-`CONFIG_WERROR=y`, which defaults on with `COMPILE_TEST`, for example in
-xtensa randconfig builds.
+## Phase 9: Decision
 
-**Step 8.3.** Record: the failure mode is a compiler warning, or a build
-error under WERROR. There is no runtime impact. Severity is LOW to
-MEDIUM.
+**For:**
+- Verified build break on this exact tree with a realistic debug config.
+- Build fixes are an explicit stable exception, and frame-size fixes
+  like this are routinely taken.
+- Tiny change, no behaviour change, applies cleanly, written by the
+  subsystem maintainer.
 
-**Step 8.4.** Record: the benefit is small (a cleaner, `-Werror`-safe
-build for one niche configuration). The risk is essentially zero (one
-token, `static`, on a file-local function). Benefit clearly outweighs
-risk.
+**Against:**
+- Narrow config (clang + KASAN_STACK).
+- No external reporter.
+- No review replies on the list.
 
-## Phase 9: Synthesis
+**Unresolved:**
+- Which earlier change pushed the frame over 2048 bytes.
 
-**Step 9.1.**
-- **For:**
-  - It fixes a warning that is on by default in this tree and turns into
-    a build error under `CONFIG_WERROR`.
-  - It is a one-line, obviously correct change, reviewed and applied by
-    the netdev maintainers.
-  - It applies cleanly.
-  - It matches the style of the sibling drivers.
-- **Against:**
-  - It is a niche config on one xtensa board.
-  - The warning is not a runtime bug.
-  - The author sent it to net-next.
-- **Unresolved:** I did not reproduce the warning or the WERROR failure
-  because there is no xtensa toolchain on this host.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (attribute-only change; I built
+   it).
+2. Fixes a real bug: PASS (reproduced build failure).
+3. Important issue: PASS as a build fix (exception category).
+4. Small and contained: PASS (+29/−20, one file).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS (clean).
 
-**Step 9.2.**
-1. Obviously correct: PASS. The only reference is in the same file.
-2. Real bug: PASS (narrowly). It is a build warning in this tree's
-   default warning set and a build error under WERROR.
-3. Important: FAIL on its own (it is not a crash or corruption), but it
-   falls under the build-fix exception.
-4. Small: PASS, +1/−1.
-5. No new features: PASS.
-6. Applies: PASS (clean apply).
-
-**Step 9.3.** Record: build fix (compiler warning, and a `-Werror` build
-break) exception.
-
-**Step 9.4.** This is a zero-risk build fix for a warning that
-`-Wmissing-prototypes` triggers by default in 7.3.y. Its only cost is
-one more patch in the queue, and stable routinely takes this class of
-fix once the warning is default-on in the tree.
+**Exception category:** build fix.
 
 ## Verification
-- [Phase 1] Parsed the tags: Reviewed-by Björn Töpel; SoB Paolo Abeni;
-  no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] The diff changes only line 200. `grep -rn xtsonic_probe`
-  finds only the definition (line 200) and the `.probe` initializer
-  (line 266).
-- [Phase 3] `git blame`: line 200 is from 6980cbe4a6dbb3 (2012); the
-  function is from 74f2a5f0ef643b (2008).
-- [Phase 3] `git describe --contains 0fcb70851fbfe` shows missing-
-  prototypes went global for v6.8; `scripts/Makefile.warn:22` in this
-  tree enables it.
-- [Phase 3] Upstream commit 26a8396802ea0 (next-20261014~109^2~5) is not
-  an ancestor of HEAD.
-- [Phase 4] `b4 dig -a`: one revision, `[PATCH net-next]`. The thread
-  mbox has three messages, none mentioning stable.
-- [Phase 4] `lei q` on the stable list for xtsonic: 0 results.
-- [Phase 5] Sibling probes in jazzsonic.c and macsonic.c are already
-  static.
-- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` of the
-  upstream patch succeeds.
-- [Phase 7/8] Kconfig: `XTENSA_XT2000_SONIC` depends on
-  `XTENSA_PLATFORM_XT2000`, a non-default choice (the default is
-  `XTENSA_PLATFORM_ISS`). `init/Kconfig`: `WERROR` defaults to
-  `COMPILE_TEST`.
-- UNVERIFIED: I did not build to reproduce the warning or the WERROR
-  failure (no xtensa cross toolchain under ~/crosstool).
+
+- [Phase 1] Read the upstream commit `9811953945bce` (in
+  `origin/master`, contained in v7.4-rc1): tags as listed above.
+- [Phase 2] Diff read: only `noinline_for_stack` plus re-wrapping on 8
+  static functions.
+- [Phase 3] `git describe HEAD` = v7.3.6. Blame on lines 954–960 points
+  to `d29fc6af1ab84` (2024) and `180d52d224cca` (2025).
+- [Phase 3] The neighbouring series commits were inspected;
+  `b750e75cb9267` is not a prerequisite.
+- [Phase 4] `b4 dig -a`: only v1. Mbox: 14 messages, no replies. The
+  `lei` search found only the series itself.
+- [Phase 5] `git grep`: one caller of `iwl_mvm_ftm_start()`, from
+  mac80211 `start_pmsr`. nl80211 `PEER_MEASUREMENT_START` uses
+  `GENL_UNS_ADMIN_PERM`.
+- [Phase 6] `git apply --check` on v7.3.6: clean.
+- [Phase 6] clang 21 + KASAN_STACK + WERROR, unpatched: `error: stack
+  frame size (5592) exceeds limit (2048) in 'iwl_mvm_ftm_start'`.
+- [Phase 6] Patched, default limit: rc=0, object built. With `-Wframe-
+  larger-than=1024` the largest frame is 1048 bytes (`_v14`).
+- [Phase 6] clang without KASAN_STACK: caller frame 832 bytes. gcc with
+  KASAN_STACK: largest frame 976 bytes, helpers not inlined.
+- [Phase 6] The FRAME_WARN default for 64-bit in this tree is 2048
+  (`lib/Kconfig.debug`).
+- UNVERIFIED: which change first pushed the frame past 2048 bytes;
+  whether common CI or fuzzing setups (e.g. syzbot) set KASAN_STACK with
+  clang.
 
 **YES**
 
- drivers/net/ethernet/natsemi/xtsonic.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../intel/iwlwifi/mvm/ftm-initiator.c         | 49 +++++++++++--------
+ 1 file changed, 29 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/ethernet/natsemi/xtsonic.c b/drivers/net/ethernet/natsemi/xtsonic.c
-index c01a4cb5dc0f6..ca229c688a711 100644
---- a/drivers/net/ethernet/natsemi/xtsonic.c
-+++ b/drivers/net/ethernet/natsemi/xtsonic.c
-@@ -197,7 +197,7 @@ static int sonic_probe1(struct net_device *dev)
-  * Actually probing is superfluous but we're paranoid.
-  */
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c b/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
+index 8d7f60dcd0270..f40e9e6131fe0 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
+@@ -519,8 +519,9 @@ static int iwl_mvm_ftm_send_cmd(struct iwl_mvm *mvm, struct iwl_host_cmd *hcmd)
+ 	return err;
+ }
  
--int xtsonic_probe(struct platform_device *pdev)
-+static int xtsonic_probe(struct platform_device *pdev)
+-static int iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+-				struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
++		     struct cfg80211_pmsr_request *req)
  {
- 	struct net_device *dev;
- 	struct sonic_local *lp;
+ 	struct iwl_tof_range_req_cmd_v5 cmd_v5;
+ 	struct iwl_host_cmd hcmd = {
+@@ -545,8 +546,9 @@ static int iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+ 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
+ }
+ 
+-static int iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+-				struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
++		     struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd_v7 cmd_v7;
+ 	struct iwl_host_cmd hcmd = {
+@@ -575,8 +577,9 @@ static int iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+ 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
+ }
+ 
+-static int iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+-				struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
++		     struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd_v8 cmd;
+ 	struct iwl_host_cmd hcmd = {
+@@ -601,8 +604,10 @@ static int iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+ 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
+ }
+ 
+-static int iwl_mvm_ftm_start_v9(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+-				struct cfg80211_pmsr_request *req)
++
++static int noinline_for_stack
++iwl_mvm_ftm_start_v9(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
++		     struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd_v9 cmd;
+ 	struct iwl_host_cmd hcmd = {
+@@ -735,9 +740,10 @@ iwl_mvm_ftm_put_target_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+ 					      &target->initiator_ap_flags);
+ }
+ 
+-static int iwl_mvm_ftm_start_v11(struct iwl_mvm *mvm,
+-				 struct ieee80211_vif *vif,
+-				 struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v11(struct iwl_mvm *mvm,
++		      struct ieee80211_vif *vif,
++		      struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd_v11 cmd;
+ 	struct iwl_host_cmd hcmd = {
+@@ -807,9 +813,10 @@ iwl_mvm_ftm_put_target_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+ 	return 0;
+ }
+ 
+-static int iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
+-				 struct ieee80211_vif *vif,
+-				 struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
++		      struct ieee80211_vif *vif,
++		      struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd_v12 cmd;
+ 	struct iwl_host_cmd hcmd = {
+@@ -835,9 +842,10 @@ static int iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
+ 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
+ }
+ 
+-static int iwl_mvm_ftm_start_v13(struct iwl_mvm *mvm,
+-				 struct ieee80211_vif *vif,
+-				 struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v13(struct iwl_mvm *mvm,
++		      struct ieee80211_vif *vif,
++		      struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd_v13 cmd;
+ 	struct iwl_host_cmd hcmd = {
+@@ -951,9 +959,10 @@ iwl_mvm_ftm_put_target_v10(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
+ 	return 0;
+ }
+ 
+-static int iwl_mvm_ftm_start_v14(struct iwl_mvm *mvm,
+-				 struct ieee80211_vif *vif,
+-				 struct cfg80211_pmsr_request *req)
++static int noinline_for_stack
++iwl_mvm_ftm_start_v14(struct iwl_mvm *mvm,
++		      struct ieee80211_vif *vif,
++		      struct cfg80211_pmsr_request *req)
+ {
+ 	struct iwl_tof_range_req_cmd cmd;
+ 	struct iwl_host_cmd hcmd = {
 -- 
 2.53.0
 
