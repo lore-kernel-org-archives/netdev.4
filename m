@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892244;
-	b=FFOHn7In729igwm+QGHzNI6H/vIIi/44fVTB26ZGes25O4DaRIo7VN4hQCPYIAeAA/Te
-	 1OE8jP6z0ZZrxT7hqdCip+HJa+E6/o3ZMyb8mLJBifLNYei0P2+w/B+8FAISK+VBqdEUn
-	 9AFge0YtfCAEeZlXLqDnZp790mOP9CJL1xTs9z0kqgXLVsJ+/afJ/Hg271EIs7Vb+ec0M
-	 RIDPmNyAO8Inv4qlZklt7FoFdXBDMMyyJzrJ3JGT2dz40eDZBl3raMqHht3IOyzo7fBBi
-	 pvkuy/Lyo3r6hyTov9Hri6mSlmTb4tuyy+tOjC/fhTDtG3h7q9WBvt7vim4B4HlB39g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892244;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jh6NB4bVoXccNDzU82sPmgpRHRQxDr8/lgkjW9LB8wk=;
-	b=wr1P1zCEjYIXqLeViAHLOtnu3W5xT5RhFJAKcCjfZFLrEO5/7G5NnRuffS6b7PWcnd5Z
-	 kfbtBsiVAzvyAODxVD9NxBOSJdZxYdnnol/fi/+6IPnqtRDB5BpQvdb3JdWe/MvN+Nc0R
-	 ELM2m3pOqacJVUVW/YGas2hCAfCtQaheG7GBUDcEru4jxny4aUZUGTTy2qG1741rkhVhm
-	 yIWxsmYGOu3h+NB/SWReDvfLaWFZEiHwLZoRsNvhy5fyErYpP43gKiOaRVLIhoqTc3I/s
-	 PdgX4pOr3Oq5I8TSpW1ubgwKfol9KtJk29TBLQcb1uKTecODDuBe6YmcZSjEn7sLaRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B3lDcVCF;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED4B8606A31A;
-	Mon, 21 Dec 2026 22:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797892683;
+	b=uoIXcJP5tNG+dPmVh4HYqKXVzqUXfzSQQS5usPZ5NF98SmlTz2SikKLYYD84ugMdma8y
+	 si1uhwXSaOnBB5Io0J8rCGq40IsnX01IdoJX9zo1RcLnDq12D0EB3dvHzNE3HIK/5Z1cp
+	 rSDbYoxOyREKoWsa3t9odK/fJf09EBGZv63x+EPTJ6/GlnUa8Ahoji9bUxBz0MLXkXpqU
+	 sgZCve6ckrTt0AiYXKqVjAFdO/6vafO9KpyUZx0j4ubirLRCTZz5v47yekJU/BnCDxMRi
+	 uewz2DhclZ/0fhIQX24l1S2OCDn7UI6z8p+VKigujfKNte6X2DwPHccYf5w9L1F1KLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892683;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=03fNGOlEpUl4uYRfO/Ka0dieNjulrH/pQ+EXM7mTn3E=;
+	b=uRxxX2zq7/FHjsRh6j+i3XJTc9acqfsgVUXn3MMeh8btUEiN+Tw3ikPaoJXR5JQQ7Q3U
+	 M0AiAJu3Vz2mjSAwaSQgmIiambQAFJuRT3RmXvMWUZ6h4cmRwZJJCsl1VhoA0WMag4scs
+	 cBeIFn2LTwCWt8A3UPGhuz8xlnks//r7cHDIGgDGGAV4gvyCn9QgRzaHuZ+/+w+Oi2GOS
+	 lATbde+F3JxL3LsndG0b36/c9SIH557CIbiRcstz8b0fcrw+tbFuqLxyUsbjr3eq6Y8mW
+	 yKbtPcUZqAhwarYDV1tBoevaxJrfJ4LqtypfnWnq9fwm6LhMCCJg8vpB4yjPdJmYnOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/59ezf7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384F2606A33C;
+	Mon, 21 Dec 2026 22:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B3lDcVCF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=jh6NB4bVoXccNDzU82sPmgpRHRQxDr8/lgkjW9LB8wk=;
-	b=B3lDcVCFD4CythapayIUDxkbhqTLpZ/36fEWMc4QUQwwHcGOFDkKrsdUUg8Ibc
-	mEzo9mDLGW1taO3nKaQnzPmBZzgcBE5s5TeW8t/quI5d2pvuDZeqKyL3zrSHGMcU
-	w6qXHZDW2uULSdVI47LJP1iIVa51p76CITCf9AFjTr9CM=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBXjxqOqClrf9iLAA--.48849S2;
-	Tue, 22 Dec 2026 06:30:38 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAXAuqKqClrHzczAQ--.49135S2;
-	Tue, 22 Dec 2026 06:30:36 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] mlxsw: core_linecards: avoid deadlock cancelling status timeout work
-Date: Tue, 22 Dec 2026 06:30:35 +0800
-Message-ID: <179789223514.243262.1642745619989457677@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/59ezf7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797892682;
+	b=ouulPnQX8W6sLdAOtoWw+saI4uDqkoVfzWloLLWxTmbsOMilyFtxzndSzxUDupCZ7fan
+	 3tAXgnqdqqKOVUA20D7OLRAAwcWSi+WFmGti7EDMe6Y7+EEOSMe8hOOGMW5e11ZzUpQDQ
+	 gI4IsRAVdYgmCLjiB6ibdKX4vBFwDwdNiBg0geWShr2f0tXyK4mOJrqEU6+Bne5uPnSbv
+	 v9USu/EewrKnq/EcCamYvt6Eo2tlDYxor4OJ7z3Fv/k25+JZpVKJvUCGiSxpjErhnnGcw
+	 9pxTK3zg73m9QUfVtB6d+AjtDUidm+QQnYqg2qgOTqdot5Xef56pniWomb0FgWwDmyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797892682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=03fNGOlEpUl4uYRfO/Ka0dieNjulrH/pQ+EXM7mTn3E=;
+	b=pmX8JXk7RXFAehrcLDgBV29ajdvFv8Cnx1YvI4D7Ub6RiFQE3u05/0RiRqvHpfMee+bL
+	 ZMz2PcNns0HcaAtrNAYqJ0F6zYkaNEYQfGTXyZL7izYQ2qNuS7dGXGSRxx6DTjf3y55nD
+	 rvud2RTvuTOwdS3iLw55Nw67lod73tV+RFXgBM14ViujuhtJLsP/KUE2SXJyo4jUCPXpO
+	 tIviHv2u/BprVVRrRy90B70DBBPYKBpyVRs/ofKSMOyxsmSbfl6t9XfbXxogUFdcpDLHk
+	 u82pdWtT9Frb3Np2jW2DfvoFp9JLvRZTvKXTHNVicSXXkXsUITza1hU0jxBWFBx36ZA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 32F241F000DA;
+	Mon, 21 Dec 2026 22:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797892682;
+	bh=03fNGOlEpUl4uYRfO/Ka0dieNjulrH/pQ+EXM7mTn3E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=C/59ezf7UtgPEuX40x/gqR20AcX+HR8B48SdTblCIhBvDhavgQeP3ul6qSX2IBRfI
+	 ezODE1VvuVRqsZkpxDBnzu40Md7F/roWwiDb8XlPv4LXtdwc7oGCEmYACkDuWnwR9g
+	 WnAVJ3KFEM4VyYHxuONOWO4blnQ1DRxKuu9s80rZ9CJC/lDzNU1oSJx7AFYIZNoUq9
+	 czA4gYd+J8hOdsMsEUGm7D7KzcLecdUUVtNkZRDS+P+d7d7D74LKTbtvVtxe+H490m
+	 Wsuw70YO2+5GxoaNzF5kdWuJubMEgGAvBohZVRtQv5Ff4mB/0ie5wpdxEZWl4qo4my
+	 MhuQ0fo9cVvwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A5BFF564B7;
+	Mon, 21 Dec 2026 22:38:01 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Date: Mon, 21 Dec 2026 23:37:54 +0100
+Subject: [PATCH RFC net-next 1/2] vxlan: add an option to send the mark as
+ GBP in collect metadata mode
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,132 +83,164 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBXjxqOqClrf9iLAA--.48849S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGF48Cr4UJrykZrWxGw4fAFb_yoWrKr1kpa
-	4UXr13t3y5Xr4jvFW8Z39rury5Was2gas8X3yktF98AFWUGrn8AF45Jry5tF4UXrs5Ar1I
-	q3W8ZFnxAFWktFUanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY
-	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnuOJ7UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUHMAAAsR
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-for-upstream-vxlan-gbp-src-v1-v1-1-66700760c020@free.fr>
+References: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
+In-Reply-To: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Ido Schimmel <idosch@nvidia.com>, 
+ Nikolay Aleksandrov <razor@blackwall.org>, 
+ Matthieu Baerts <matttbe@kernel.org>, Vincent Jardin <vjardin@free.fr>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892680; l=5061;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=qG+t5tpdPownxcB5XnINaIc1i7wO9cGrrM1OC4zp71s=;
+ b=OYX+QokRyvnzUkGQ1OfUiyGk/bcPTPafwW2hTN42u57yL2a8m3eCMlU657bAYyVJWiGrqWRIN
+ Kk/pOXF89znBkXZ57zz+iP8lfWsAa8pFtdef/CNA8Nxt3MMOhSjuFb7
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
+Content-Transfer-Encoding: 7bit
 
-mlxsw_linecard_status_event_to_schedule() and
-mlxsw_linecard_status_event_done() call cancel_delayed_work_sync() on
-linecard->status_event_to_dw while holding linecard->lock (called from
-mlxsw_linecard_provision(), mlxsw_linecard_unprovision(), and
-mlxsw_linecard_status_process()). Meanwhile,
-mlxsw_linecard_status_event_to_work() acquires linecard->lock, causing a
-deadlock if the timeout worker runs concurrently.
+From: Vincent Jardin <vjardin@free.fr>
 
-Track timeout arming with linecard->status_event_to_pending under
-linecard->lock and use asynchronous cancel_delayed_work() in
-mlxsw_linecard_status_event_to_schedule(),
-mlxsw_linecard_status_event_done(), and mlxsw_linecard_provision_fail().
-In mlxsw_linecard_status_event_to_work(), exit early under
-linecard->lock if the timeout was cancelled or superseded by a newer
-pending schedule. mlxsw_linecard_fini() continues to call
-cancel_delayed_work_sync() without linecard->lock held before teardown.
+In collect metadata mode, the Group Policy ID of a routed packet comes
+only from the VXLAN option of its tunnel metadata, never from its mark.
 
-Fixes: b217127e5e4e ("mlxsw: core_linecards: Add line card objects and implement provisioning")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Two hosts behind the same VTEP, in groups 100 and 200, that send to the
+same remote prefix thus send the same group: the receiving VTEP cannot
+filter them by sender, as micro-segmentation needs.
+
+Add IFLA_VXLAN_GBP_SRC for a device in collect metadata mode:
+- VXLAN_GBP_SRC_MARK: the device sends the mark of a packet whose
+  tunnel metadata has no VXLAN option, as it already does for a
+  bridged packet
+- VXLAN_GBP_SRC_NONE, the default: the current behavior is kept
+The option needs both GBP and collect metadata mode. With
+VXLAN_GBP_SRC_MARK, a rule of the sending VTEP can then mark the
+packets by source.
+
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
 ---
-Hi maintainers,
+ drivers/net/vxlan/vxlan_core.c | 20 ++++++++++++++++++++
+ include/net/vxlan.h            |  1 +
+ include/uapi/linux/if_link.h   |  8 ++++++++
+ 3 files changed, 29 insertions(+)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/net/ethernet/mellanox/mlxsw/core.h        |  3 ++-
- .../net/ethernet/mellanox/mlxsw/core_linecards.c  | 15 ++++++++++++---
- 2 files changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.h b/drivers/net/ethernet/mellanox/mlxsw/core.h
-index 1a871397a6df..56eb2ccb72fb 100644
---- a/drivers/net/ethernet/mellanox/mlxsw/core.h
-+++ b/drivers/net/ethernet/mellanox/mlxsw/core.h
-@@ -622,7 +622,8 @@ struct mlxsw_linecard {
- 	struct delayed_work status_event_to_dw;
- 	u8 provisioned:1,
- 	   ready:1,
--	   active:1;
-+	   active:1,
-+	   status_event_to_pending:1;
- 	u16 hw_revision;
- 	u16 ini_version;
- 	struct mlxsw_linecard_bdev *bdev;
-diff --git a/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c b/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
-index f801f04cafb7..939374d3e14b 100644
---- a/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
-+++ b/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
-@@ -42,8 +42,9 @@ static void
- mlxsw_linecard_status_event_to_schedule(struct mlxsw_linecard *linecard,
- 					enum mlxsw_linecard_status_event_type status_event_type)
- {
--	cancel_delayed_work_sync(&linecard->status_event_to_dw);
-+	cancel_delayed_work(&linecard->status_event_to_dw);
- 	linecard->status_event_type_to = status_event_type;
-+	linecard->status_event_to_pending = true;
- 	mlxsw_core_schedule_dw(&linecard->status_event_to_dw,
- 			       msecs_to_jiffies(MLXSW_LINECARD_STATUS_EVENT_TO));
- }
-@@ -52,8 +53,10 @@ static void
- mlxsw_linecard_status_event_done(struct mlxsw_linecard *linecard,
- 				 enum mlxsw_linecard_status_event_type status_event_type)
- {
--	if (linecard->status_event_type_to == status_event_type)
--		cancel_delayed_work_sync(&linecard->status_event_to_dw);
-+	if (linecard->status_event_type_to == status_event_type) {
-+		linecard->status_event_to_pending = false;
-+		cancel_delayed_work(&linecard->status_event_to_dw);
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index 33a5fabfe7bf..4d5b93eec7d8 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -2500,6 +2500,8 @@ void vxlan_xmit_one(struct sk_buff *skb, struct net_device *dev,
+ 			if (info->options_len < sizeof(*md))
+ 				goto drop;
+ 			md = ip_tunnel_info_opts(info);
++		} else if (cfg->gbp_src == VXLAN_GBP_SRC_MARK) {
++			md->gbp = skb->mark;
+ 		}
+ 		ttl = info->key.ttl;
+ 		tos = info->key.tos;
+@@ -3554,6 +3556,8 @@ static const struct nla_policy vxlan_policy[IFLA_VXLAN_MAX + 1] = {
+ 	[IFLA_VXLAN_LABEL_POLICY]       = NLA_POLICY_MAX(NLA_U32, VXLAN_LABEL_MAX),
+ 	[IFLA_VXLAN_RESERVED_BITS] = NLA_POLICY_EXACT_LEN(sizeof(struct vxlanhdr)),
+ 	[IFLA_VXLAN_MC_ROUTE]		= NLA_POLICY_MAX(NLA_U8, 1),
++	[IFLA_VXLAN_GBP_SRC]		= NLA_POLICY_MAX(NLA_U32,
++							 VXLAN_GBP_SRC_MAX),
+ };
+ 
+ static int vxlan_validate(struct nlattr *tb[], struct nlattr *data[],
+@@ -3945,6 +3949,14 @@ static int vxlan_config_validate(struct net *src_net, struct vxlan_config *conf,
+ 		return -EINVAL;
+ 	}
+ 
++	if (conf->gbp_src &&
++	    (conf->flags & (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA)) !=
++	    (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA)) {
++		NL_SET_ERR_MSG(extack,
++			       "GBP source needs GBP and collect metadata mode");
++		return -EINVAL;
 +	}
- }
++
+ 	if (conf->remote_ifindex) {
+ 		struct net_device *lowerdev;
  
- static const char *
-@@ -435,6 +438,8 @@ static int mlxsw_linecard_device_info_update(struct mlxsw_linecard *linecard)
+@@ -4293,6 +4305,8 @@ static int vxlan_nl2conf(struct nlattr *tb[], struct nlattr *data[],
+ 			     IPV6_FLOWLABEL_MASK;
+ 	if (data[IFLA_VXLAN_LABEL_POLICY])
+ 		conf->label_policy = nla_get_u32(data[IFLA_VXLAN_LABEL_POLICY]);
++	if (data[IFLA_VXLAN_GBP_SRC])
++		conf->gbp_src = nla_get_u32(data[IFLA_VXLAN_GBP_SRC]);
  
- static void mlxsw_linecard_provision_fail(struct mlxsw_linecard *linecard)
- {
-+	linecard->status_event_to_pending = false;
-+	cancel_delayed_work(&linecard->status_event_to_dw);
- 	linecard->provisioned = false;
- 	linecard->ready = false;
- 	linecard->active = false;
-@@ -814,10 +819,14 @@ static void mlxsw_linecard_status_event_to_work(struct work_struct *work)
- 			     status_event_to_dw.work);
+ 	if (data[IFLA_VXLAN_LEARNING]) {
+ 		err = vxlan_nl2flag(conf, data, IFLA_VXLAN_LEARNING,
+@@ -4710,6 +4724,7 @@ static size_t vxlan_get_size(const struct net_device *dev)
+ 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_DF */
+ 		nla_total_size(sizeof(__be32)) + /* IFLA_VXLAN_LABEL */
+ 		nla_total_size(sizeof(__u32)) +  /* IFLA_VXLAN_LABEL_POLICY */
++		nla_total_size(sizeof(__u32)) +  /* IFLA_VXLAN_GBP_SRC */
+ 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_LEARNING */
+ 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_PROXY */
+ 		nla_total_size(sizeof(__u8)) +	/* IFLA_VXLAN_RSC */
+@@ -4823,6 +4838,11 @@ static int vxlan_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 	    nla_put_flag(skb, IFLA_VXLAN_GBP))
+ 		goto nla_put_failure;
  
- 	mutex_lock(&linecard->lock);
-+	if (!linecard->status_event_to_pending ||
-+	    delayed_work_pending(&linecard->status_event_to_dw))
-+		goto unlock;
- 	dev_err(linecard->linecards->bus_info->dev, "linecard %u: Timeout reached waiting on %s status event",
- 		linecard->slot_index,
- 		mlxsw_linecard_status_event_type_name[linecard->status_event_type_to]);
- 	mlxsw_linecard_provision_fail(linecard);
-+unlock:
- 	mutex_unlock(&linecard->lock);
- }
++	if ((cfg->flags & (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA)) ==
++	    (VXLAN_F_GBP | VXLAN_F_COLLECT_METADATA) &&
++	    nla_put_u32(skb, IFLA_VXLAN_GBP_SRC, cfg->gbp_src))
++		goto nla_put_failure;
++
+ 	if (cfg->flags & VXLAN_F_GPE &&
+ 	    nla_put_flag(skb, IFLA_VXLAN_GPE))
+ 		goto nla_put_failure;
+diff --git a/include/net/vxlan.h b/include/net/vxlan.h
+index c3c9f2ccc3d1..3e83182b20dd 100644
+--- a/include/net/vxlan.h
++++ b/include/net/vxlan.h
+@@ -222,6 +222,7 @@ struct vxlan_config {
+ 	u8				ttl;
+ 	__be32				label;
+ 	enum ifla_vxlan_label_policy	label_policy;
++	enum ifla_vxlan_gbp_src		gbp_src;
+ 	u32				flags;
+ 	unsigned long			age_interval;
+ 	unsigned int			addrmax;
+diff --git a/include/uapi/linux/if_link.h b/include/uapi/linux/if_link.h
+index 245b36204525..f5322d3e36d2 100644
+--- a/include/uapi/linux/if_link.h
++++ b/include/uapi/linux/if_link.h
+@@ -1464,6 +1464,7 @@ enum {
+ 	IFLA_VXLAN_LABEL_POLICY, /* IPv6 flow label policy; ifla_vxlan_label_policy */
+ 	IFLA_VXLAN_RESERVED_BITS,
+ 	IFLA_VXLAN_MC_ROUTE,
++	IFLA_VXLAN_GBP_SRC, /* GBP source; ifla_vxlan_gbp_src */
+ 	__IFLA_VXLAN_MAX
+ };
+ #define IFLA_VXLAN_MAX	(__IFLA_VXLAN_MAX - 1)
+@@ -1488,6 +1489,13 @@ enum ifla_vxlan_label_policy {
+ 	VXLAN_LABEL_MAX = __VXLAN_LABEL_END - 1,
+ };
  
++enum ifla_vxlan_gbp_src {
++	VXLAN_GBP_SRC_NONE = 0,
++	VXLAN_GBP_SRC_MARK = 1,
++	__VXLAN_GBP_SRC_END,
++	VXLAN_GBP_SRC_MAX = __VXLAN_GBP_SRC_END - 1,
++};
++
+ /* GENEVE section */
+ enum {
+ 	IFLA_GENEVE_UNSPEC,
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
 2.43.0
+
 
