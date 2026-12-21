@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873769;
-	b=MX8Ry7lQ0kOVzKlL5mJV8XqwabkHei+Bpp3ENkYZ679rcEyaSJrngHF5P2O4lCVhFPWZ
-	 mfqLIBz5BuPt1Ybm5x1y3WFRlLksI0IcYrcASTYYX2luBWPJJW337H7Yaitnoqn2i9VV4
-	 IcQEoft8ygyZnVMlQt77OjcLCQ3gGqEVwTzeM8d4rV0zS8GBBEGPamZC3VRsbLnHwAV6V
-	 0cBdtEiId9pNhkFkvtcN9IGrhI3BH0bQHRzDAiuXIz6vgj23MolGYyq/DWX5R89hP4N7l
-	 TfSf0aObQ/OB6RIen9WG0H4L4nyYZ6lt9eO6D8rIcTcgQo0KWaQHUczuj7WAgQQEMKQ==
+	t=1797873777;
+	b=y7ATvG51vYaXzSOjNJJRQmvqNCibHyaJD0ARLYL1usIYAMsKXUpRzwPB0vtG0WE83OvP
+	 Iwtd/VoRDoyXGZ/87roUBsJndMApe6uqdBmFqltgoj0OmWCkm2bXnGLrZilsDjTT+mZL1
+	 ihYWmQMG+3vfNRjFPJtezjkWwwPKwLsbcu9AAQgtWGyGLMms9YK+NXV9H0tpd2zwMlLA1
+	 NXrzOE9Npd8A5zJ34ihnoAo/H7mpYCk4h8qPpxS3eFMAsXXw5IpqnGLITix00kF5frgsU
+	 QDe5eweod/7svdNpc3IngjEA7inFLVHxsVKgCFieU0LfKJzCvTAvK3GR9F89lVyD4kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873777;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Transfer-Encoding;
-	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
-	b=uHgfrnxqAqQZQIS+h0ONyuzXo+FKE7TmeSb+a83TkYWCOv2TI1FAb4Ge5A/JTB1lOJ+A
-	 YWY2eW6CnCR55hfMLQIx7y0iBiqyMo7U0TUGqAv+MD0dr+G2ACtCS0+3db5aQunaPjrDS
-	 pUwDk0aSN6/EhE2WOsouoegM7c9IGoRQeAUCfzjasVsclrvwv/0cvlDuWxu+mScQt/OOO
-	 mjixx99nGAZQe8rlKRc/yhgKUpSJb26Y+4nymmvA6LPQLOM6/rtCmz+jyIAuceZCeuVaz
-	 ZR0sp5JPeK2gFm/c1DdJCdyw36hbDu7hRL+R1b+UqMG0u7QOvYexpJgKbEdskpSc00w==
+	bh=HhUNfUJaacCSxK39w1D0rjlCDKi5KRH0AYInej/ICVU=;
+	b=S4i3YxSZq8o5kn69tXQTZcqemw9XAh1qwoQvFa6pjulSG5KMLEpjqkSkzCpl0rLkfTx/
+	 0IInLZ6t2Mw1ek2f/aMgtm4nwaE/JRk91Dc8gpaSWJYtCOs+Z1sy1FaHQYPRvsOPZTedS
+	 JlQFjvwiZ/D+3ZLSBWlYkHW0So0uKWGX4+J+Ar1dOjVXnFQOiua/eA3mPuF3vAgFALq0G
+	 OeNpEirfaOWiqtpXcsUk5CMjqzA5+b1pQycvBAO9+3HHLG/zCQzZrM2kqJgehM3CTT/m8
+	 hUAPns50GtLYmh7ecoVGjvD3E8tEzC741xKj6goIPV8JBW8UW3HFh6lCaS3TkmPElyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wt35rMdQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A22606F672;
-	Mon, 21 Dec 2026 17:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C59606A6B1;
+	Mon, 21 Dec 2026 17:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iebfJJuI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1371F00AC4;
-	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wt35rMdQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EAF1F000DB;
+	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873768;
-	bh=hK1ePRvwmv2KmkplUYOKQd0qDvSwf2oVgeCOLt8NXww=;
+	s=k20260515; t=1797873777;
+	bh=HhUNfUJaacCSxK39w1D0rjlCDKi5KRH0AYInej/ICVU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iebfJJuI4XPiR67F9zfZXbFYn1z2pt/t9thgICW+jZ8QY7g15u8aHetPW5bgsn8+A
-	 ILB3OHkIgY+uQWEJwyZMgnCO1p72cDim+FzGLWebZgFdxHXoaOQ1d3/dqaW/kgbITc
-	 DncFirmzcjKWVe0zhnBNTOcCe5Ifv0nZR4bB69PAxiEMQ6iavbMPh57LXeI5bhgrkG
-	 yCwsIfq+cxnrZFfvpEmDXGIp3Ypoqk9qziymMclesqYH20GQD08tJ6UDWjHBDidlru
-	 pUv1fa7oS3fwau49syOKl0TL81aIOdwo8E2kOYqW6Pl7yuvmgw0+wpntNQaoWvHRU5
-	 HjMIJWruLqG1g==
+	b=Wt35rMdQ/QKZOROoKVSiqdGFqbTskefvkzVcc/BHNpxFNfVJ68IpFAuNGn1l4NlU2
+	 npU1GVXeM1nZq3yHRS3gIfsToYKdrE6S7v7GenUJqfFJkey1La1t97VsLK7nwbOF09
+	 aHXETSaJUEkY3LbsEo7upjtACq5AwQeVv0DmsHQnlZnY7Z6rF3nHh3Es2bZ32l5U4N
+	 jjizDI0eYvulRBzJrngu06QnCnj8sP5aCh18sVVLG2/3cKDUbqgIjcc2eBGxXg4GLa
+	 zXFiUCVCxK3lmbSrRJJirT8tuKVNyXxY+irlBXgAlwXYW7Z4Vu0dlpr8Tvxqba2uvc
+	 Mvf8mQ+vGx1Ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianchu Chen <flynnnchen@tencent.com>,
-	Brian Norris <briannorris@chromium.org>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	amitkarwar@gmail.com,
-	ganapathi017@gmail.com,
-	sharvari.harisangam@nxp.com,
-	huxinming820@gmail.com,
+	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -59,9 +56,9 @@ Cc: Tianchu Chen <flynnnchen@tencent.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: bound SDIO fw dump count by memory table size
-Date: Mon, 21 Dec 2026 11:53:47 -0500
-Message-ID: <20261221171316.1184659-312-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: add Google-ASUS TAS approved DMI match
+Date: Mon, 21 Dec 2026 11:53:51 -0500
+Message-ID: <20261221171316.1184659-316-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -79,283 +76,214 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Tianchu Chen <flynnnchen@tencent.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit dbca9dfd3bfc6fd3592a0fee997bf418f805c321 ]
+[ Upstream commit db96b53de2e04c67d8f28ab1c6fc67d53d1ea9cf ]
 
-mwifiex_sdio_fw_dump() reads the number of memory regions (dump_num)
-from a device register and uses it to index the static 15-entry
-mem_type_mapping_tbl[] without any bounds check.  A bogus device can
-report a dump_num larger than the table; each out-of-table loop
-iteration then reads entry->mem_name and entry->done_flag and stores
-a vmalloc pointer and a device-controlled size past the end of the
-table, into adjacent .data (up to ~5.6KiB when dump_num is 255).
+Some Google devices with ASUS board vendor need to be included in the
+TAS approved DMI list so TAS policy is applied for this platform
+combination.
 
-The dump path runs after command timeouts or firmware crashes, so a
-bogus device can first force an error to trigger the dump and then
-report a bogus dump_num.
+Add a new GOOGLE-ASUS match entry using DMI_SYS_VENDOR=Google and
+DMI_BOARD_VENDOR=ASUS in the approved list. This change only extends
+platform coverage and does not alter existing matching behavior.
 
-Limit dump_num to the table size instead of aborting the dump. This
-is not expected to change the behavior on normal devices.
-
-Discovered by Atuin - Automated Vulnerability Discovery Engine.
-
-Assisted-by: LLM
-Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
-Acked-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/33a45fd59b5569cbce79142d2e012e191989ec26@linux.dev
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Assisted-by: GitHubCopilot:GPT-5.3-Codex
+Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260921233731.43ea7ba69e05.Ib2ec495e6dea3db1db783d43171505bd03d24cf6@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: mwifiex: bound SDIO fw dump count by memory table size (upstream
-dbca9dfd3bfc6), evaluated for v7.3.6
-
-**Recommendation: backport.** The fix is a 3-line clamp that stops a
-device-supplied count from writing past a 15-entry static table into the
-driver's `.data`. The buggy loop has been there since v3.17, and the
-patch applies to this tree without changes. The main point against:
-Johannes Berg removed the author's `Fixes:` and `Cc: stable` tags when
-he applied it, and the trigger needs a misbehaving SDIO device.
+All checks are done. This adds one DMI entry to iwlwifi's TAS approved
+list. It applies cleanly to v7.3.6, and the same kind of change has been
+taken into stable before.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem: `wifi: mwifiex:` (SDIO). Verb: "bound".
-  Intent: limit the device-reported number of dump regions to the size
-  of the static table.
-- **1.2 Tags.**
-  - Committed version: `Assisted-by: LLM`, author SoB (Tianchu Chen,
-    Tencent), `Acked-by: Brian Norris` (mwifiex reviewer), `Link:` to
-    the v2 posting, SoB from Johannes Berg (wireless maintainer).
-  - No Reported-by, Tested-by or syzbot. The bug was found by the
-    "Atuin" automated vulnerability tool.
-  - The submitted v1 and v2 both carried `Fixes: 54881c6b37c8d
-    ("mwifiex: add firmware dump feature for SDIO")` and `Cc:
-    stable@vger.kernel.org`. Both were removed when the patch was
-    applied.
-- **1.3 Body.**
-  - `dump_num` is a `u8` read from a device register.
-  - It indexes the 15-entry static `mem_type_mapping_tbl[]` with no
-    bounds check.
-  - Each iteration past the table reads `mem_name` and `done_flag`, and
-    writes a vmalloc pointer and a device-controlled size into adjacent
-    `.data` (about 5.6 KiB at `dump_num` = 255).
-  - The dump runs after command timeouts or firmware crashes, so a bogus
-    device can cause a timeout first and then report a bad count.
-- **1.4 Hidden fix?** No. It openly fixes an out-of-bounds write.
+- **1.1 Subject:** `wifi: iwlwifi: fw:`, verb "add". It adds Google
+  systems whose board vendor is ASUS to the TAS (Time-Average SAR)
+  approved DMI list.
+- **1.2 Tags:** Author Pagadala Yesu Anjaneyulu (Intel). Reviewed-by
+  Emmanuel Grumbach (Intel iwlwifi). Signed-off-by Miri Korenblit, the
+  iwlwifi maintainer. There is a Link: to the patch msgid and an
+  Assisted-by: GitHubCopilot tag. It has no Reported-by, Tested-by,
+  Fixes: or Cc: stable.
+- **1.3 Body:** Some Google systems with an ASUS board vendor need the
+  TAS policy applied. The commit says it "only extends platform coverage
+  and does not alter existing matching behavior".
+- **1.4 Hidden fix?** It is not a code bug fix. It is a platform
+  approval quirk: without it, these machines get TAS blocked in the US
+  and Canada.
 
 ## Phase 2: Diff
 
-- **2.1 Scope.** One file,
-  `drivers/net/wireless/marvell/mwifiex/sdio.c`, +3 lines in
-  `mwifiex_sdio_fw_dump()`.
-- **2.2 Flow.**
-  - Before: the loop runs `dump_num` times (up to 255) over a 15-entry
-    table.
-  - After: `dump_num` is clamped to `ARRAY_SIZE(mem_type_mapping_tbl)`
-    and the dump continues.
-  - Only the firmware-dump error-recovery path is affected.
-- **2.3 Bug type.** Out-of-bounds read and write on a static array,
-  indexed by a value the device controls.
-- **2.4 Quality.**
-  - Obviously correct.
-  - Devices reporting 15 or fewer regions behave exactly as before.
-  - Devices reporting more used to corrupt memory and now dump only 15
-    regions.
-  - v1 aborted the dump instead; v2 switched to clamping, and Brian
-    Norris called that "probably a better one".
-  - Regression risk is effectively zero.
+- **2.1** One file (`fw/regulatory.c`), +6/-0, one entry added to the
+  `dmi_tas_approved_list[]` table. No function logic changes.
+- **2.2** Before: on a machine with SYS_VENDOR "Google" and BOARD_VENDOR
+  "ASUS", `iwl_is_tas_approved()` returns false. Both
+  `iwl_mvm_tas_init()` (`mvm/fw.c:1257`) and the mld TAS init
+  (`mld/regulatory.c:569`) then add US and Canada to the TAS block list.
+  After: TAS stays enabled in US/CA on that platform, using the BIOS TAS
+  table.
+- **2.3** Category: hardware/platform quirk (a DMI match table entry).
+  It follows the existing "GOOGLE-HP" entry exactly: SYS_VENDOR "Google"
+  plus BOARD_VENDOR "HP".
+- **2.4** Obviously correct. Both fields must match, so only Google-
+  branded ASUS boards are affected. There is no regression risk on other
+  systems.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The `dump_num` read and the loop come from
-  54881c6b37c8d (Amitkumar Karwar, 2014-06-19), first released in v3.17.
-- **3.2 Fixes target.** 54881c6b37c8d is in this tree (`git merge-base
-  --is-ancestor` succeeds). The table in this tree is the same 15
-  entries (lines 500-516).
-- **3.3 File history.** Recent changes to `sdio.c` in 7.3 are unrelated
-  (host MLME, constify). Upstream after v7.3 the file has only this fix
-  plus treewide kmalloc conversions. It is a standalone patch, not part
-  of a series.
-- **3.4 Author.** An outside contributor who sent several Atuin-found
-  fixes in the same period (also libertas 076e00b142a25 and cw1200
-  d4b21975f47b1).
-- **3.5 Dependencies.** None. `ARRAY_SIZE` and the static table are
-  already there.
+- **3.1** The neighbouring GOOGLE-HP entry and the table itself come
+  from ad5a85d8fdd34 ("prepare for reading TAS table from UEFI", v6.9
+  cycle). The table has existed in this tree for many releases.
+- **3.2** There is no Fixes: tag to follow.
+- **3.3** The file's recent history has similar list additions:
+  c5318e6e1c643 ("Add ASUS to PPAG and TAS list") and 71027eac55feb
+  ("add XIAOMI to PPAG approved list"). This commit stands alone and
+  does not depend on either.
+- **3.4** The author regularly contributes regulatory/LARI/TAS code to
+  iwlwifi (01f41f5fd823f, 974cbad4c86d6 and others).
+- **3.5** No prerequisites. It is pure table data.
 
 ## Phase 4: Mailing list
 
-- **4.1 Revisions.** `b4 dig -a` found two:
-  - v1 (2026-09-04) aborted the dump with an error message.
-  - v2 (2026-09-23) clamps instead; this is the committed version.
-  - Patchwork marked v1 "Changes Requested" without any comment on the
-    list.
-- **4.2 Review.**
-  - On v1, Brian Norris wrote: "I'm not sure if we're in the business of
-    distrusting SDIO registers, but sure? Acked-by". He also pointed out
-    that the per-region size register can drive very large allocations.
-  - On v2 he gave an `Acked-by` and preferred the clamp.
-  - Neither version received a NAK.
-- **4.3 Bug report.** None. The issue was found by a tool.
-- **4.4 Related patches.**
-  - The libertas and cw1200 siblings from the same author also had
-    `Fixes:` and `Cc: stable` removed by Johannes. I confirmed this on
-    the lore posting for libertas.
-  - Johannes kept `Cc: stable` on 8 of 113 wireless commits he applied
-    after v7.3, including 3 that went through wireless-next during the
-    merge window. So the removal was a choice about these patches, not
-    his routine for wireless-next.
-  - I found no message from him explaining why.
-- **4.5 Stable list.** No discussion of this patch found on lore.
+- **4.1** Posted as `[PATCH iwlwifi-next 14/15]` on 2026-09-21 in the
+  "iwlwifi: updates - 2026-09-21" batch. Lore shows no replies to patch
+  14/15: no objections and no stable nomination.
+- **4.2** Sent to linux-wireless, Cc the author and Emmanuel Grumbach.
+  It was merged through iwlwifi, wireless-next, net-next and the
+  "Networking for 7.4" pull.
+- **4.3** No bug report linked.
+- **4.4** The other 14 patches in the batch are unrelated. This entry
+  does not depend on them.
+- **4.5** Stable precedent: c5318e6e1c643 (the ASUS entry added to the
+  same table) shipped in 6.12.58 and 6.17.8 (`stable-queue/releases/`).
+  Nothing found for this specific commit.
 
 ## Phase 5: Code semantics
 
-- **5.1 Function modified:** `mwifiex_sdio_fw_dump()`.
-- **5.2 Callers.**
-  - `mwifiex_sdio_device_dump_work()` (when `fw_dump_enh` is not set),
-    run from `mwifiex_sdio_work()`.
-  - That work is queued by `mwifiex_sdio_device_dump()`
-    (`if_ops.device_dump`).
-  - `device_dump` is called from the command-timeout path in
-    `cmdevt.c:1015`, just before the card reset. `sdio.c:950` also sets
-    the same dump bit.
-- **5.3 Callees.** `sdio_readb()`, `mwifiex_sdio_rdwr_firmware()` and
-  `vmalloc()`. The pointer and size are stored into the (out-of-bounds)
-  table entry.
-- **5.4 Reachability.** Not reachable from userspace. It needs the SDIO
-  device to time out or crash and then report a count over 15. Only
-  chips with `can_dump_fw = true` take this path; six of the ten chip
-  descriptors in `sdio.c` have it.
-- **5.5 Similar patterns.** `mwifiex_pcie_fw_dump()`
-  (`pcie.c:2712-2723`) has the same unbounded `fw_dump_num` loop, and it
-  is still unfixed upstream. That is a separate gap and does not affect
-  this decision.
+- **5.1/5.2** `iwl_is_tas_approved()` calls
+  `dmi_check_system(dmi_tas_approved_list)`. Callers: `mvm/fw.c:1257`
+  and `mld/regulatory.c:569`, both TAS init during firmware
+  configuration, plus two debugfs readouts.
+- **5.3/5.4** It runs at every firmware start or restart on Intel WiFi
+  with TAS-capable firmware and a BIOS TAS table. No userspace trigger
+  is involved; only the platform identity matters.
+- **5.5** The same two-field pattern already exists as GOOGLE-HP in both
+  the PPAG and TAS lists.
 
-## Phase 6: This tree (v7.3.6)
+## Phase 6: Local tree
 
-- **6.1** The buggy code is present, identical to the upstream pre-
-  image. The blob hash `f039d6f19183a` matches the patch's `index` line.
-- **6.2** `git apply --check` succeeds; it applies cleanly.
-- **6.3** No related fix is in `stable/linux-7.3.y`. 7.3.y is the newest
-  stable branch (7.4 is not released), so no newer tree is waiting on
-  it.
+- **6.1** The tree is v7.3.6. The table and its consumers are present,
+  and GOOGLE-HP is at line 164.
+- **6.2** `git apply --check` succeeds with a -3 line offset. It applies
+  cleanly.
+- **6.3** No Google-ASUS entry exists in this tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** The mwifiex SDIO driver (Marvell/NXP 88W87xx/89xx), used on
-  embedded and ARM boards and Chromebooks. Criticality: important, but
-  limited to users of this driver.
-- **7.2** Moderately active: host MLME additions, plus a series of
-  input-validation fixes in this cycle.
+- **7.1** Intel WiFi driver (iwlwifi). IMPORTANT tier: widely used on
+  laptops and Chromebooks.
+- **7.2** Very active subsystem. This table is updated periodically as
+  OEMs get certified.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** users of mwifiex SDIO hardware on the
-  non-`fw_dump_enh` dump path.
-- **8.2 Trigger:** a firmware timeout or crash, followed by the device
-  reporting a dump count above 15. That needs malicious or seriously
-  broken hardware or firmware. Unprivileged users cannot trigger it.
-- **8.3 Severity when triggered:** up to about 5.6 KiB of the module's
-  `.data` overwritten with kernel pointers and device-chosen values.
-  That is memory corruption, which can lead to a crash or worse.
-  **HIGH** when hit, but rare.
-- **8.4 Risk vs benefit:** the benefit is moderate (closes an OOB write;
-  precedent: 7.3.y already carries 40bd161aa1544, "mm81x: validate YAPS
-  receive framing", which also validates device-controlled register
-  counts). The risk is close to nil: 3 lines with no behavior change for
-  real devices. The balance favours backporting.
+- **8.1** Affects Google-branded systems with an ASUS board
+  (Chromebooks) and Intel WiFi.
+- **8.2** On those machines in the US or Canada, TAS is always disabled,
+  on every boot.
+- **8.3** Failure mode: TX power falls back to static SAR limits instead
+  of the time-averaged policy the platform was certified for. That means
+  reduced range and throughput. It is not a crash. Severity MEDIUM/LOW,
+  but it is a functional difference users see.
+- **8.4** Benefit: the platform behaves as certified. Risk: essentially
+  zero, since it is a table entry that matches only this platform pair.
 
 ## Phase 9: Synthesis
 
-**For:**
-- Real out-of-bounds write into kernel `.data`.
-- Trivial, obviously correct clamp; acked by the mwifiex reviewer.
-- The author nominated it for stable.
-- Bug dates to v3.17 and exists here; clean apply with no dependencies.
+**For backporting:**
+- It is a DMI quirk entry in an existing driver table, the same kind as
+  device ID and quirk additions.
+- It is 6 lines of data and applies cleanly here.
+- The same kind of change (ASUS in this table) was taken into 6.12.y and
+  6.17.y.
+- It was reviewed by the iwlwifi team and merged by the maintainer.
 
 **Against:**
-- The maintainer removed the `Fixes:` and `Cc: stable` tags, and did the
-  same on two sibling patches.
-- Only reachable with a misbehaving SDIO device. The reviewer doubted
-  that SDIO registers need to be treated as untrusted.
-- No real-world report.
-
-**Unresolved:** why Johannes removed the stable tags. I found no stated
-reason.
+- No crash or security impact; the benefit is better TX power policy on
+  one platform family.
+- No bug report.
 
 **Stable rules:**
-1. Obviously correct: PASS (simple clamp, reviewed and acked).
-2. Real bug: PASS (out-of-bounds index on a device-controlled count,
-   confirmed in this tree's code).
-3. Important: PASS, marginally (memory corruption, but only with bad
-   hardware).
-4. Small: PASS (+3 lines).
-5. No new features: PASS.
-6. Applies here: PASS (clean `git apply --check`).
+1. Obviously correct: PASS, a pure table entry.
+2. Real issue for users: PASS. TAS is blocked in US/CA on these
+   platforms (from the code path in `mvm/fw.c` and `mld/regulatory.c`).
+3. Important: borderline on its own, but it falls under the quirk
+   exception.
+4. Small and contained: PASS, +6 lines.
+5. No new features or APIs: PASS. It is a platform allowlist entry for
+   existing functionality.
+6. Applies to the local tree: PASS.
 
-**Exception category:** none applies.
+**9.3 Exception category:** hardware/platform quirk (DMI match table
+entry).
 
-**Decision:** the change cannot regress real hardware and closes a
-memory-corruption path present since v3.17. The removed tags argue for
-caution, but they don't outweigh a risk-free fix for an out-of-bounds
-write.
+**9.4 Decision:** It qualifies under the quirk exception, carries no
+regression risk, and matches what stable has already taken for this
+table.
 
 ## Verification
 
-- [Phase 1] `git show dbca9dfd3bfc6`: tags as listed; no `Fixes:` or
-  `Cc: stable` in the committed version.
-- [Phase 2] Read `mwifiex_sdio_fw_dump()` in this tree
-  (`sdio.c:2760-2880`): `u8 dump_num` from `sdio_readb()`, loop indexes
-  `mem_type_mapping_tbl[idx]`, writes `entry->mem_ptr` and
-  `entry->mem_size`. The table has 15 entries (lines 500-516).
-- [Phase 3] `git blame -L 2790,2802`: lines from 54881c6b37c8d (2014).
-  `git describe --contains` places it in the v3.17 merge window. `merge-
-  base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git log` on `sdio.c` (HEAD and v7.3..origin/master): no
-  prerequisites.
-- [Phase 4] `b4 dig -a`: v1 and v2 found. The thread mbox shows v2 with
-  `Fixes:` + `Cc: stable` and Brian Norris's Acked-by.
-- [Phase 4] `lei q` on the v1 msgid: v1 aborted the dump; Brian's
-  "distrusting SDIO registers" comment and Acked-by.
-- [Phase 4] `lei q` on the libertas sibling: its submission had `Cc:
-  stable`; the committed 076e00b142a25 does not.
-- [Phase 4] Counted Johannes-applied wireless commits after v7.3: 113
-  total, 8 with `Cc: stable`, 3 of those merged by v7.4-rc1.
-- [Phase 4] `lei q` for the subject or SHA after 2026-09-01: no stable-
-  list thread. `grep` in `~/vulns/cve/published`: no CVE.
-- [Phase 5] `grep` callers: `device_dump` is called from `cmdevt.c:1015`
-  (command timeout), leading to `mwifiex_sdio_device_dump` and then
-  `mwifiex_sdio_fw_dump`. Counted `can_dump_fw = true` entries.
-- [Phase 5] `pcie.c:2712-2723`: the same unbounded pattern exists on the
-  PCIe path.
-- [Phase 6] `git describe HEAD` = v7.3.6. Blob `f039d6f19183a` matches
-  the patch pre-image. `git apply --check` is clean. Not in
-  `stable/linux-7.3.y`. The fix is in v7.4-rc1.
-- UNVERIFIED: the exact layout of what follows `mem_type_mapping_tbl` in
-  `.data` (it depends on the compiler), and Johannes's reason for
-  removing the stable tags.
+- [Phase 1] Read the commit message: author Pagadala Yesu Anjaneyulu,
+  Reviewed-by Emmanuel Grumbach, SoB Miri Korenblit, no Reported-by or
+  Tested-by.
+- [Phase 2] Read the diff and the local table (`regulatory.c:123-189`):
+  one entry, same shape as GOOGLE-HP.
+- [Phase 2/5] Read `iwl_is_tas_approved()` (`regulatory.c:347`) and its
+  callers in `mld/regulatory.c:569` and `mvm/fw.c:1257`: when not
+  approved, US and CA go on the TAS block list.
+- [Phase 3] `git blame`: GOOGLE-HP and the table come from ad5a85d8fdd34
+  (v6.9 cycle).
+- [Phase 3] `git log` on the file: c5318e6e1c643 (ASUS) and
+  71027eac55feb (XIAOMI) are similar list additions, both already in
+  v7.3.
+- [Phase 4] Lore (lei): patch 14/15 of the iwlwifi-next batch dated
+  2026-09-21. No replies. Merged in "[GIT PULL] Networking for 7.4".
+- [Phase 4] stable-queue: c5318e6e1c643 was released in 6.12.58 and
+  6.17.8.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds (offset -3). No existing Google-ASUS entry.
+- UNVERIFIED: which Chromebook models carry this DMI combination, and
+  how large the real TX power difference is.
 
 **YES**
 
- drivers/net/wireless/marvell/mwifiex/sdio.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/fw/regulatory.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/sdio.c b/drivers/net/wireless/marvell/mwifiex/sdio.c
-index f039d6f19183a..c15d6e1dd8f63 100644
---- a/drivers/net/wireless/marvell/mwifiex/sdio.c
-+++ b/drivers/net/wireless/marvell/mwifiex/sdio.c
-@@ -2795,6 +2795,9 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
- 		mwifiex_dbg(adapter, ERROR, "SDIO read memory length err\n");
- 		goto done;
- 	}
-+	/* Limit the dump count to the memory table size */
-+	if (dump_num > ARRAY_SIZE(mem_type_mapping_tbl))
-+		dump_num = ARRAY_SIZE(mem_type_mapping_tbl);
- 
- 	/* Read the length of every memory which will dump */
- 	for (idx = 0; idx < dump_num; idx++) {
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+index 1d6d38ee55b49..3ab383b569bc9 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+@@ -167,6 +167,12 @@ static const struct dmi_system_id dmi_tas_approved_list[] = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
+ 		},
+ 	},
++	{ .ident = "GOOGLE-ASUS",
++	  .matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
++			DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
++		},
++	},
+ 	{ .ident = "MSI",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
 -- 
 2.53.0
 
