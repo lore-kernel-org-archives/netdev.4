@@ -1,67 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875386;
-	b=ysdHilPgepT254rJubgwjZXQmcbUOcj0bLooGGRMuC223PZIlioeKhs1ivkVhgeNF2+n
-	 R42tlucKsrAxnFopc8RCyO1cWJbv0SOSN2He3LfW3JLVFk/yglA+M0curLKBSZ/+2zG7A
-	 eMVdrWBzIfFH90WhFiK0RxVANrr1fR58qoCqnnUWp8yLdrCOwlVC5FZLudwrJF+Tqm5R1
-	 6AQkZ1+8bSkaxOB6X2Nds6NjAf5gxB9om5t5NW0AZ0ELmWxpyDldYI9kU8twm0WhqDDH2
-	 lp+OLYk4fMpP1zCOZ+5C4WYP3QLE91gwJbHuK406zYAsi3D5x5z2TNH+5IGvzRB0sIg==
+	t=1797875394;
+	b=G9sdi7rzUkCAZgn8QGvrYPn9l0WriVit0iPONJoAxETblKn/BGWG0n6eZJbVu5HPli0+
+	 Ta/KUS3jBsUB9B88SS1lrm4uFBkScEIMyFlqJgqxWLeui0D8p+eTcQ0Q/ldO1z9Ch8iKu
+	 aqxfD3G3BaApZEcNzDqq5i6jjKvTdE3D0lU1jVtL37IbSCXELhdfaoNnz6AB43ZUBjzSp
+	 lcSAq/9m1juaLUMGsMsn9b5seeBt/9Lwaf52QbHEGxG5fb9+TGtSXaVAKugOfbFP0L4dN
+	 mnxBR/r0gR47OftEQHNeSG+tJriYEZ5LDSsuSuBSwaf4kFXaNU3tAu7F8/iFKNQF5Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=kJJg2B/S1jK8uw62/HyOrNYXzCnlyMBX78PO45VANtQ=;
-	b=Hm15oD8NzePwEefuJrV+3c7sTGD9I+K3O4aGaySNleHrPJhZ5DisqZtezSWvwHRr3+oS
-	 ym5oCLNAw1N/64bkM+Yj4pxvONpYhdea9qvEeSW6EZ95pO9nfVHMswgu42zNozqPsCpBk
-	 WkvaG3o2Bh0e3XEvMHGuwRttA5mP3V+dC73GuOebD4v1ShXq2HAZho2KT9Z6nS+wugsQQ
-	 owFdWo0bGbppMZErMD1DvIRYS3FfTrIlKN3x2fucwUa+KfVeS6XfiVV7mEhjE9xXSlJyv
-	 b8R9gZYm6msnFHMga7x8cRLwgBZKeJnBs8MPeplSEB32EE8Jt4oGkJB/lMmdW57nwAA==
+	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
+	b=wkIXNuv7wW5yI6BeMP53yjjIA20JMTAahMkrkrDeE2oPTdvpPQQZl44RZMLCpgHUmOIY
+	 nxhA+9bsxBFCSnVrHkj4bDWB6JfZ7VEv8aXX17Or2oU9JuCEfRhOLPKWhlQLIdcZRM0pY
+	 dK/wPsT2sJfQ9fXJ45jWozxXShcE8T9dpYGQ5jvR70fS8spimcP4TVKKrgWt0WL8RvDNf
+	 k8DWxZ36b5bgcSGLbd9kapAZpqRVz0lsRHoTm64pSUlbctM3+qJCOt0uokP7PJmHwzttO
+	 zjpoD0/p0G+TXQ9qKx5eNjZ8q27fS8ab5tpv+WuLrbZmhQu1dHVoHqmjfejvoqzAZWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8RK5UKe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E76C6075AE6;
-	Mon, 21 Dec 2026 17:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF092608EBC3;
+	Mon, 21 Dec 2026 17:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8RK5UKe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0BD1F000D9;
-	Mon, 21 Dec 2026 17:49:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3BF1F000D9;
+	Mon, 21 Dec 2026 17:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875386;
-	bh=kJJg2B/S1jK8uw62/HyOrNYXzCnlyMBX78PO45VANtQ=;
+	s=k20260515; t=1797875394;
+	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b8RK5UKehWqKneznFKrTF/3TQKIOUOfCVVVm3CD2rLTr3X3e68b3HdhncybrtvGdT
-	 YVc/7e002Ey8LZ/3EyAr62PVGVo727Hr0OhuVALkEWviG9OEB+iAvNyB17sIBPWAgJ
-	 l4OVB3WfvdB0FHwUHcyJqvkLmX7JiFGjF/f9ZxOKIkmKHNCqLuva+Yw0qWdPP2UWex
-	 PQmI2Sa3myF/jQw1mLzXZQRr9tE9Fizb+ve1ehBm5te+wHSaWPwQ6llCR+E1UnxpnI
-	 pXszMtQXAzRR2DOmuHA+2Q9aUfeUvhSGyoZw9PXbOnLyXT+e2dZsSxYPd4snk/k/pt
-	 MsDFsAQBYV7jg==
+	b=lCIrooJIrl8lZPH0HDBv4TG2v7mDiH84uo9kVBKraPjQqBDUEoCXba47ASk7FwXwJ
+	 fN9JQtMxe1qU2XekS7ZbYIeQrgTUfMCKsHVYb03aPJopB0hJrYLIvgzMjM2R9XSS1p
+	 yH48WtDcwWPaaGKZTefMJjvZG67NgDkQUvaZ/XPpmz8myh8JmG0WCqjvWWGmMw8Ozy
+	 Kkzq7UrxqPoW8GhI6K7pCLkXA15bLUtsaTnB1TOfvjZ3qbld5oQhUoS07THm+/yrl3
+	 ri9epYSU0iw2V1Am7Mj4xSxjAA6400TL8mcZYJmsLAFP6VoHnaNPbNnHZC0N+4s9Kr
+	 gxpfofQcFwYtA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kiran Kumar K <kirankumark@marvell.com>,
-	kmahammadraf <kmahammadraf@marvell.com>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+Cc: Adi Prasan <itsadi2409@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sgoutham@marvell.com,
-	lcherian@marvell.com,
-	gakula@marvell.com,
-	jerinj@marvell.com,
-	hkelam@marvell.com,
-	sbhatta@marvell.com,
+	alex.aring@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wpan@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] octeontx2-af: fix inner LC ltype match for RSS flowkey
-Date: Mon, 21 Dec 2026 12:08:26 -0500
-Message-ID: <20261221171316.1184659-1191-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: mac802154: fix race between slave_close() and in-flight async tx
+Date: Mon, 21 Dec 2026 12:08:30 -0500
+Message-ID: <20261221171316.1184659-1195-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,376 +76,393 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kiran Kumar K <kirankumark@marvell.com>
+From: Adi Prasan <itsadi2409@gmail.com>
 
-[ Upstream commit 22dd6bb2bafdf8b9740773a1e05cdb4df7a09ca2 ]
+[ Upstream commit 8f382e9fe920d612e1159b8309d14be3a675bce7 ]
 
-Inner LC ltypes differ from outer LC ltypes, but RSS flowkey programming
-was using outer LC IP/IP6 ltype masks for inner IP keys.
+netif_stop_queue() prevents new packets from being sent to the driver,
+but it does not wait for a transmission that is already in progress.
 
-For inner IPv4/IPv6, match only the base IP ltype and do not include
-extension-header matches. Keep existing outer LC masks unchanged.
+drv_xmit_async() can still be running on another CPU when
+mac802154_slave_close() calls drv_stop(). Stopping the queue only
+prevents new transmissions; it does not synchronize with an already
+running tx operation.
 
-This fixes inner-tunnel RSS key calculation and prevents mismatches in
-inner IP flow classification.
+This was checked against mac802154_hwsim as well. hwsim_hw_xmit() is
+synchronous, while hwsim_hw_stop() only sets a flag, so there is no
+pending work or locking in the driver that needs to be synchronized.
 
-Signed-off-by: kmahammadraf <kmahammadraf@marvell.com>
-Signed-off-by: Kiran Kumar K <kirankumark@marvell.com>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+The race is in the core between stopping the queue and an in-flight
+tx operation. The fix therefore belongs in the common mac802154 code,
+using the same handling already used by ieee802154_suspend(): hold and
+synchronize the queue around ieee802154_stop_device().
+
+Signed-off-by: Adi Prasan <itsadi2409@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `22dd6bb2bafd` to the checked-out Linux v7.3.6 tree.** The
-current driver programs an inner IPv6 RSS field that also matches
-tunneled ARP. The patch restores exact matching for inner IPv4 and IPv6
-while preserving the outer IPv4-options and IPv6-extension matches. It
-applies cleanly, and all 16 configurations in a local test of the field-
-generation code passed. Packet steering on physical hardware remains
-unverified.
+The 7.3.6 tree still closes a mac802154 interface without waiting for an
+in-flight transmit. This patch closes that race the same way suspend
+already does, and it belongs in this tree.
 
-### Phase 1 — Commit message forensics
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `octeontx2-af`, action `fix`. The intent is to
-correct the layer-type match used to build an inner-tunnel receive-side
-scaling (RSS) key. |
-| 1.2 Tags | `Signed-off-by: kmahammadraf
-<kmahammadraf@marvell.com>`<br>`Signed-off-by: Kiran Kumar K
-<kirankumark@marvell.com>`<br>`Signed-off-by: Dave Miller <davem@davem-
-thinkpadp1gen8.ibmlond.csb>`<br>These are the only trailers. Git
-identifies Kiran Kumar K as the author. There is no separate reporter,
-tester, reviewer, acknowledgment, link, `Fixes`, or stable trailer. |
-| 1.3 Body | The author describes incorrect inner-tunnel RSS key
-calculation caused by reuse of the outer IP masks. The message gives no
-affected version, packet trace, reproducer, or test result. The
-subject’s “inner LC” is imprecise. The actual inner parser layer is
-**LG**. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The diff changes
-which packet types qualify for address extraction into the RSS key. |
+**Step 1.1.** Record: [net: mac802154] [fix] [race between
+`slave_close()` and an in-flight asynchronous transmit].
 
-### Phase 2 — Diff and mechanism
+**Step 1.2.** Tags in the committed patch:
+- Reviewed-by: Miquel Raynal `<miquel.raynal@bootlin.com>` (mac802154
+  maintainer)
+- Link:
+  https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
+- Signed-off-by: Adi Prasan `<itsadi2409@gmail.com>`
+- Signed-off-by: Stefan Schmidt `<stefan@datenfreihafen.org>` (wpan
+  maintainer, applied it)
+- No Fixes: tag and no Cc: stable (expected for this review)
+- No Reported-by on the committed message
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c`, **6 insertions
-and 2 deletions**. Only `set_flowkey_fields()` changes. |
-| 2.2 Hunks | The first hunk assigns the outer IPv4 mask before the
-inner branch and sets the inner mask to `0xF`. The second removes the
-trailing IPv4 assignment that would overwrite it and makes the
-corresponding IPv6 change. The third removes the trailing IPv6
-assignment. This is the normal RSS configuration path. |
-| 2.3 Mechanism | The NIX register compares the masked parser type with
-the masked programmed type. Both outer masks evaluate to `0xE`, which
-ignores bit 0. That bit distinguishes inner IPv6 from inner ARP. The
-default parser profile emits both types. |
-| 2.4 Quality | `ltype_mask` is four bits wide, so `0xF` gives the
-intended exact match. A compiled comparison of the original and patched
-helpers confirmed that only the inner mask changed across all 16 tested
-configurations. The diff introduces no allocation, locking, interface,
-or error-path change. |
+The v1 mail in the same thread did carry `Reported-by:
+syzbot+adb0bf16414b8bb2d799@syzkaller.appspotmail.com` and a Closes:
+link. v2 dropped those lines when the commit text was rewritten.
 
-The register comparison gives the following complete match sets. The
-IPv4 row describes the comparator result for numeric type `0` without
-assuming what a particular packet does on hardware. [NIX flow-key
-register definition](https://github.com/Gateworks/bdk-
-newport/blob/sdk-10.1.1.0-newport/libbdk-arch/bdk-csrs-
-nix.h#L17989-L18002) · [Local parser type
-definitions](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/npc.h:68) · [Local parser
-profile for inner ARP](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/npc_profile.h:16038)
+**Step 1.3.** Record: `netif_stop_queue()` only blocks new sends.
+`drv_xmit_async()` can still be running, or the async operation it
+started can still be in flight, when `mac802154_slave_close()` calls
+`drv_stop()` through `ieee802154_stop_device()`. Symptom described in
+v1, and reproduced by syzbot: `WARN_ON(current_phy->suspended)` in
+`hwsim_hw_xmit()` from `packet_sendmsg`. On real hardware the same
+window lets a transmit continue after `->stop()` has shut the
+transceiver down. The author places the fix in common mac802154 code,
+matching `ieee802154_suspend()`. hwsim itself needs no extra locking:
+`hwsim_hw_xmit()` completes before it returns, and `hwsim_hw_stop()`
+only sets a flag. No kernel version is named in the message.
 
-| RSS field | Types accepted by v7.3.6 | Types accepted after patch |
-|---|---|---|
-| Inner IPv4, LG | `0`, `1` | `1` — inner IPv4 |
-| Inner IPv6, LG | `2`, `3` | `2` — inner IPv6. Inner ARP is `3`. |
-| Outer IPv4, LC | `2`, `3` | `2`, `3` — IPv4 and IPv4 with options |
-| Outer IPv6, LC | `4`, `5` | `4`, `5` — IPv6 and IPv6 with extensions |
+**Step 1.4.** Record: This is an explicit race fix, not a cleanup
+disguised as one.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `206ff848a1ab` added the inner RSS cases in 2019. The
-regression came later. `e23ac1095b9e` broadened the IPv6 mask and
-`60795bbf0476` broadened the IPv4 mask. Each replaced a trailing `0xF`
-assignment shared by the inner and outer cases. Both first appeared in
-the mainline **v6.10** release and are ancestors of this checkout. |
-| 3.2 `Fixes` target | The candidate has no `Fixes` trailer to follow.
-Direct inspection of the two commits identified by blame establishes the
-origin independently. Their messages explain the need to recognize outer
-IPv6 extensions and IPv4 options. |
-| 3.3 Related history | Recent file history includes CQ enable-state
-fixes and RoCEv2 RSS support. Comparison with the candidate’s parent
-shows that the local field-generation helper is identical. The
-correction stands alone. |
-| 3.4 Author | Kiran Kumar K is a recurring contributor to this driver.
-The author history includes the original inner RSS cases, the IPv6
-extension change, and later RSS offload work. The local `MAINTAINERS`
-entry lists four other people for the AF driver. |
-| 3.5 Prerequisites | The local tree has the inner-key mailbox bits, LG
-parser types, four-bit mask field, and runtime RSS algorithm
-reservation. The patch uses existing definitions and requires no
-prerequisite backport. |
+**Step 2.1.** Record: `net/mac802154/iface.c` only, +5/−1. Function:
+`mac802154_slave_close()`. Single-file surgical change.
 
-### Phase 4 — Mailing-list evidence
+**Step 2.2.** Record: Before, the last open interface did
+`ieee802154_stop_device(local)` immediately after `netif_stop_queue()`.
+After, that path does `ieee802154_sync_and_hold_queue()`,
+`synchronize_net()`, `ieee802154_stop_device()`, then
+`ieee802154_release_queue()`. This is the normal `ndo_stop` path, and
+only when `open_count` drops to zero (the only time the PHY is stopped).
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by patch ID.
-`b4 dig -a` identified an October 23, 2026 v1. An automated review
-flagged the LC/LG wording and identified both regression commits.
-Another bot asked how the issue was discovered and which hardware was
-tested. The three replies recorded by Patchwork contain no NAK or
-hardware-test report. [Original submission](https://patch.msgid.link/202
-61023071905.2922825-1-kmahammadraf@marvell.com) · [Archived replies](htt
-ps://patchwork.kernel.org/api/1.2/patches/14909696/comments/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that `netdev`, `linux-kernel`,
-all four listed AF maintainers, and the networking maintainers received
-the patch. There is no formal `Reviewed-by` trailer. [Original mail
-headers](https://lists.openwall.net/linux-kernel/2026/10/23/535) |
-| 4.3 Bug report and testing | Neither the commit nor the retrieved
-discussion identifies an affected installation, user count, or hardware
-test. Patchwork marked the 32-bit, allmodconfig-warning, and Clang build
-checks successful. Its aggregate also includes broader test warnings and
-a missing-`Fixes` metadata failure. [Patchwork
-checks](https://patchwork.kernel.org/api/1.2/patches/14909696/checks/) |
-| 4.4 Series | Patchwork records one patch in v1. The exact-subject
-project search returned that submission. No companion patch or later
-revision was found. [Series
-record](https://patchwork.kernel.org/api/1.2/series/1191860/) |
-| 4.5 Stable discussion | The automated netdev review suggested adding
-the two regression tags to help the fix reach affected trees. The stable
-archive mirror returned no result for the candidate subject or SHA.
-Direct lore access was intermittent, so archive coverage is incomplete.
-[Review](https://lists.openwall.net/netdev/2026/10/27/127) · [Stable
-archive query](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22inner+LC+ltype%22) |
+**Step 2.3.** Record: Synchronization race.
+`ieee802154_sync_and_hold_queue()` holds the queue,
+`netif_tx_disable()`s every interface (that takes the TX lock, so an in-
+progress `ndo_start_xmit` finishes), and `wait_event()`s until
+`ongoing_txs` is zero. `synchronize_net()` then waits for RCU packet
+processing. `ieee802154_stop_device()` flushes the sync-TX workqueue,
+cancels the IFS timer, and calls `drv_stop()`. The final
+`ieee802154_release_queue()` drops the extra hold so the next open is
+not stuck with `hold_txs > 0`. Suspend already does the same
+hold/sync/stop sequence and releases the queue on resume.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.4.** Record: The change is the existing suspend sequence plus
+the release that close needs because there is no resume. It does not
+change APIs or data structures. `ndo_stop` may sleep, and `wait_event` /
+`synchronize_net` match that. A driver that never completes a TX can now
+stall `ifdown` the same way suspend already can. `dev_deactivate_many()`
+has already swapped in `noop_qdisc` before `ndo_stop`, so the
+`netif_wake_queue()` inside `ieee802154_release_queue()` does not start
+a new transmit. These devices do not set `NETIF_F_LLTX`
+(`ieee802154_if_setup()` only sets `IFF_NOARP | IFF_BROADCAST`), so the
+TX lock really does cover `ndo_start_xmit`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `set_flowkey_fields()` is the only modified function.
-|
-| 5.2 Callers | Its sole direct caller is `reserve_flowkey_alg_idx()`.
-Both NIX initialization and the AF RSS mailbox handler call that
-reservation function. Initialization requests outer IP keys. The mailbox
-path can request inner keys when reserving a new algorithm. |
-| 5.3 Callees and effects | The helper clears and fills the algorithm
-fields using `memset`, `fls`, and `memcpy` among its operations. Its
-caller writes the resulting words to `NIX_AF_RX_FLOW_KEY_ALGX_FIELDX`.
-The mailbox handler then associates the algorithm index with the
-requested RSS configuration. [Local helper and register
-writer](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c:4381) |
-| 5.4 Userspace reachability | DPDK’s CNXK driver provides a concrete
-caller. It maps an inner RSS request to the inner IPv4/IPv6 bits and
-sends `NIX_RSS_FLOWKEY_CFG` through a device function’s mailbox. The
-local AF handles that message. The local Linux NIC ethtool setter does
-not select those inner bits. [DPDK key selection](https://github.com/DPD
-K/dpdk/blob/v25.11/drivers/net/cnxk/cnxk_ethdev.c#L968-L1015) · [DPDK
-mailbox request](https://github.com/DPDK/dpdk/blob/v25.11/drivers/common
-/cnxk/roc_nix_rss.c#L297-L333) · [Local AF handler](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c:4415) |
-| 5.5 Similar patterns | The local NIX parser profile independently uses
-`0x0F` for inner IPv4 and IPv6 and `0x0E` for their outer counterparts.
-The adjacent inner Ethernet destination-address RSS case also uses an
-exact mask. [Parser profile](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/npc_profile.h:16515) |
+## Phase 3: Git history
 
-### Phase 6 — Local applicability
+**Step 3.1.** Record: In v7.3.6, `mac802154_slave_close()`’s stop call
+comes from `c4227c8a6246b` (2015-06-24, “mac802154: util: add
+stop_device utility function”). The surrounding close path dates to
+`19ec690a431d8` (2014). The helpers come from `f0feb34904735` and
+`ddd9ee7cda122` (both 2022-06-10). All three are ancestors of v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agrees. Both trailing outer-mask
-assignments are present in the checked-out source. [IPv4
-assignment](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c:4136) · [IPv6
-assignment](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c:4165) |
-| 6.2 Application | `git apply --check --verbose` succeeded for all
-three hunks, each at a one-line offset. No backport adjustment is
-required. |
-| 6.3 Related fixes | Local history contains both outer-header fixes.
-Direct inspection and execution of the local helper confirm that the
-inner fields still receive `0xE`. There is no equivalent local
-correction. |
+**Step 3.2.** Record: No Fixes: tag. Not applicable. The missing
+synchronization has been in `slave_close()` since the stop-device helper
+was added.
 
-### Phase 7 — Subsystem context
+**Step 3.3.** Record: On this branch, after v7.3.6,
+`net/mac802154/iface.c` also has an ioctl-callback cleanup and a typo
+fix. Neither is a prerequisite. The upstream commit `8f382e9fe920` is in
+`origin/master` (Linux 7.4, 2026-12-20) and is not an ancestor of
+v7.3.6. Later mac802154 commits on `origin/master` (`b2c0ed45f1eab`,
+`f89a03c1e1db4`, and others) touch other bugs. None edits this close
+sequence or reverts it. The patch is standalone, not “patch X/Y”.
 
-| Step | Record: |
-|---|---|
-| 7.1 Subsystem | **PERIPHERAL by reach** under the requested
-classification. This is the Marvell OcteonTX2 RVU Admin Function
-Ethernet driver, selected by `CONFIG_OCTEONTX2_AF`. It supplies hardware
-configuration for supported PFs and VFs. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/Kconfig:9) |
-| 7.2 Activity | The last 20 local AF-directory changes span
-July–October 2026 and include fixes for queue configuration, SR-IOV,
-mailbox lifetime, and resource cleanup. The affected RSS assignments
-date to 2024. |
+**Step 3.4.** Record: Adi Prasan has this one mac802154 commit. Miquel
+Raynal reviewed it; Stefan Schmidt applied it to wpan.git.
 
-### Phase 8 — Impact and risk
+**Step 3.5.** Record: No prerequisite commit.
+`ieee802154_sync_and_hold_queue()`, `synchronize_net()`,
+`ieee802154_stop_device()`, and `ieee802154_release_queue()` are all in
+v7.3.6 and already used by `ieee802154_suspend()` /
+`ieee802154_resume()`. The upstream diff and the candidate diff are
+identical.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of supported hardware who configure RSS over
-inner tunnel IP addresses. The default outer-IP algorithms do not
-exercise the faulty selection. |
-| 8.2 Trigger | A device-function client selects an inner IP RSS key,
-and traffic reaches that algorithm with a parser type admitted by the
-overbroad mask. This is deterministic. Configuration through an assigned
-userspace device function is verified. A general unprivileged
-configuration path and production frequency are unverified. |
-| 8.3 Severity | **MEDIUM — receive-steering correctness.** For example,
-a tunneled ARP header can qualify for the configured IPv6 address
-extraction. That gives RSS incorrect hash input and can change receive-
-queue selection. No crash, packet loss, or measured throughput impact
-was established. [Local ingress and queue-selection
-documentation](/home/sasha/linux-cve/Documentation/networking/device_dri
-vers/ethernet/marvell/octeontx2.rst:146) |
-| 8.4 Trade-off | **Meaningful benefit for affected deployments, low
-regression risk.** The patch restores the historically exact inner
-encoding. Byte-for-byte comparison of the generated fields showed
-identical outer configurations and identical inner configurations apart
-from the mask. |
+## Phase 4: Mailing list
 
-### Phase 9 — Synthesis
+**Step 4.1.** Record: `b4 dig` found the series.
+- v1 (2026-09-20): “mac802154: synchronize pending transmissions before
+  stopping the hardware” —
+  https://patch.msgid.link/20260920170655.608419-1-itsadi2409@gmail.com
+- v2 (2026-10-02), the applied patch:
+  https://patch.msgid.link/20261002144827.3479-1-itsadi2409@gmail.com
 
-**9.1 Record:** The evidence for backporting is a demonstrable selector
-collision, a parser profile that emits the colliding type, a verified
-userspace client, two identified regression commits in the local tree,
-and a cleanly applicable correction. The limits are the hardware-
-specific population and the absence of a packet-level hardware test or
-production measurements.
+v1 cited syzbot `WARN_ON` at `mac802154_hwsim.c:266` from
+`packet_sendmsg` → `__netdev_start_xmit` → `ieee802154_subif_start_xmit`
+→ `drv_xmit_async`. Miquel Raynal asked for a real name, called the
+comment AI-generated and asked to drop it, and said hwsim is a test
+double so a hwsim-only fix might be enough. v2 dropped the comment,
+explained why the race is in the core, and kept the same five-line
+change. Miquel replied `Reviewed-by`. Stefan Schmidt applied it to
+wpan.git on 2026-11-26 (`8f382e9fe920`). No NAK on v2. Nobody added Cc:
+stable in the thread.
 
-**9.2 Record:** The local stable rules include concrete user-visible
-correctness problems among qualifying fixes. [Local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6)
+**Step 4.2.** Record: Recipients were Miquel Raynal, Alexander Aring,
+Stefan Schmidt, `linux-wpan@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Documented register
-semantics, 16 passing software configurations, and successful build
-checks. Hardware validation is unverified. |
-| Fixes a real user-affecting bug | **PASS** | An existing userspace
-driver can request an inner IPv6 key whose mask also accepts ARP. |
-| Important issue | **PASS** | The hardware receives an incorrect
-selector for an existing packet-steering function. Severity is medium. |
-| Small and contained | **PASS** | One function, one file, `+6/−2`. |
-| No new feature or API | **PASS** | Only an existing register field’s
-value changes for the two inner IP cases. |
-| Applies to the local tree | **PASS** | All hunks passed the dry run. |
+**Step 4.3.** Record: The bug report is the v1 syzbot mail. The live
+syzkaller page and lore web pages returned 403, so the report body is
+taken from the saved mbox, not from the website. One syzbot report, a
+WARN_ON, reached from `packet_sendmsg`. No separate user bugzilla report
+is in the thread.
 
-**9.3 Record:** No exception category is needed. This is a driver
-programming regression.
+**Step 4.4.** Record: Single patch, two revisions. v2 is what was
+applied. No companion patches are required.
 
-**9.4 Record:** Restoring exact inner-layer matching is warranted for
-v7.3.6 on the verified functional impact alone.
+**Step 4.5.** Record: lore.kernel.org/stable returned 403. No stable
+discussion was retrieved. UNVERIFIED whether anyone already asked for
+this on stable.
 
-### Verification
+## Phase 5: Code paths
 
-- **Phase 1.** Located the candidate with a path-limited subject search
-  and read the Git author, body, and trailers. The subject, body, and
-  sign-offs match the supplied candidate.
-- **Phase 2.** Checked the commit diff, numstat, local parser enums,
-  four-bit register layout, and the BDK definition of the specific flow-
-  key register. Enumerated all 16 possible parser values for each
-  selector to produce the match-set table.
-- **Phase 3.** Blamed the changed ranges, inspected both introducing
-  diffs, and tested ancestry. Both regressions are absent at
-  `v6.10-rc7`, present at `v6.10`, and present at `HEAD`. Checked path-
-  limited file, function, and author history, the AF maintainer entry,
-  and candidate ancestry in `origin/master`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. The combined `-a -w`
-  invocation was rejected because the options are mutually exclusive.
-  Separate invocations recovered the revision and recipients. Direct
-  lore requests returned intermittent HTTP 403/503 errors, and an
-  alternate archive request timed out. The original message, comments,
-  series, and CI checks were recovered through mail mirrors and
-  Patchwork. A project-scoped Patchwork search succeeded after an
-  unscoped query returned HTTP 400. Stable mirror searches by subject
-  and SHA returned no results.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  function-body inspection to trace the mailbox, reservation, field
-  generation, register writes, and initialization defaults. Cross-
-  checked the Linux ethtool setter, DPDK request construction, default
-  parser actions, and sibling exact-mask uses.
-- **Phase 6.** Checked `HEAD`, the Makefile, local assignments, file
-  history, and candidate-parent differences. The local helper matched
-  the candidate parent exactly. The patch dry run succeeded, and the
-  working-tree diff was clean.
-- **Phase 7.** Read the driver Kconfig and `MAINTAINERS` entry, and
-  inspected the last 20 AF-directory commits to establish scope and
-  activity.
-- **Phase 8.** Compiled and executed the original and patched helpers in
-  an isolated software harness. Tested inner and outer IPv4 and IPv6
-  with default, source-only, destination-only, and both-address
-  selections. All 16 passed. Also checked the driver documentation
-  connecting RSS to receive-queue selection.
-- **Phase 9.** Compared the verified behavior, patch size, test results,
-  and applicability with the local stable rules. **Unverified:**
-  physical-device packet hashes and queue outcomes, affected user count,
-  production frequency, and comprehensive stable-list coverage.
+**Step 5.1.** Record: `mac802154_slave_close()` is the only function the
+diff changes. It calls `ieee802154_sync_and_hold_queue()`,
+`synchronize_net()`, `ieee802154_stop_device()`,
+`ieee802154_release_queue()`.
+
+**Step 5.2.** Record: `mac802154_slave_close` is `ndo_stop` for both
+`mac802154_wpan_ops` and `mac802154_monitor_ops` (`iface.c`).
+`__dev_close_many()` clears `__LINK_STATE_START`, calls
+`dev_deactivate_many()` (waits until the qdisc is not running), then
+`ndo_stop`. Trigger is `ip link set down`, interface removal, and
+`ieee802154_unregister_hw()` → `ieee802154_remove_interfaces()`.
+
+**Step 5.3.** Record: `ieee802154_tx()` does `ieee802154_hold_queue()`,
+increments `ongoing_txs`, and for async drivers calls `drv_xmit_async()`
+and returns. Completion is `ieee802154_xmit_complete()` /
+`ieee802154_xmit_error()`, which release the queue and decrement
+`ongoing_txs`. `ieee802154_stop_device()` only flushes the sync
+workqueue and cancels the IFS timer; it does not wait for async TX. That
+is why suspend already calls `ieee802154_sync_and_hold_queue()` first,
+and close did not.
+
+Concrete drivers in this tree:
+- `at86rf230_xmit()` stores `tx_skb` and starts an SPI async state
+  machine, then returns 0. `at86rf230_stop()` forces
+  `STATE_FORCE_TRX_OFF`, disables the IRQ, and sleeps the chip, with no
+  wait for that chain.
+- `atusb_xmit()` submits a USB control URB and returns.
+- `ca8210_xmit_async()` sets `async_tx_pending` and returns.
+- `hwsim_hw_xmit()` warns if `suspended` is already set, then completes
+  synchronously. `hwsim_hw_stop()` sets the flag. v7.3.6 has that
+  `WARN_ON` at line 266.
+
+`at86rf230_remove()` calls `ieee802154_unregister_hw()` (which closes
+the netdev) and then `ieee802154_free_hw()`. A completion that runs
+after free uses the freed local/phy. Waiting for `ongoing_txs == 0`
+before `drv_stop()` returns makes that completion finish first.
+
+**Step 5.4.** Record: Reachable from userspace. `packet_sendmsg` is the
+syzbot path. `ifdown` / unregister is the close path. An unprivileged
+process cannot down the interface; this needs the usual netadmin
+capability. The race window is real: async xmit returns while the driver
+is still transmitting, and `dev_deactivate_many()` only waits for
+`ndo_start_xmit` to return, not for `ongoing_txs`.
+
+**Step 5.5.** Record: The same hole is what `ieee802154_suspend()`
+already closed. No sibling function in this tree still stops the device
+without that wait. `ieee802154_mlme_tx_locked()` already syncs the queue
+after an async MLME send.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is 7.3.6. `Makefile` has `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6` is an ancestor of HEAD. v7.3.6’s
+`mac802154_slave_close()` still does the unsynchronized
+`ieee802154_stop_device()` call. v7.3.6’s suspend path already has the
+helper sequence. The bug has been in this tree since well before 7.3; it
+was not introduced after the branch point. Upstream `8f382e9fe920`
+(committed 2026-11-26, three days after 7.3.6 on 2026-11-23) is in
+`origin/master` and is not an ancestor of v7.3.6.
+
+**Step 6.2.** Record: Clean apply. The hunk context in v7.3.6 matches
+the patch, and the candidate diff is byte-identical to the upstream
+diff. No rework.
+
+**Step 6.3.** Record: `git log v7.3.6..HEAD -- net/mac802154/iface.c`
+shows no other fix for this race. Nothing in-tree already waits for
+async TX in `slave_close()`.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `net/mac802154`, IEEE 802.15.4 MAC. Criticality:
+IMPORTANT for 802.15.4 users (several in-tree radios share this core),
+not universal like TCP or the page allocator. Config-specific
+(`CONFIG_MAC802154` and a driver).
+
+**Step 7.2.** Record: The subsystem is mature. The close path is from
+2014/2015; queue flushing has existed since 2022. Recent history is
+small bugfixes, not a new subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver- and config-specific. Users of mac802154
+(at86rf230/231/233/212, atusb, ca8210, mrf24j40, mcr20a, hwsim, and
+others that use async xmit).
+
+**Step 8.2.** Record: Trigger is bringing the last interface down, or
+unregistering the PHY, while an async transmit is in flight. Common for
+`ip link set down` and module remove during traffic. Not an unprivileged
+trigger. Syzbot hit the hwsim WARN from `packet_sendmsg` racing with
+close.
+
+**Step 8.3.** Record: Failure mode is a kernel WARN on hwsim (syzbot)
+and, on async hardware, `->stop()` running while the driver’s TX is
+still using `tx_skb` and the bus. `at86rf230_remove()` then frees the
+hw. That is a use-after-free / hardware teardown race. Severity: HIGH.
+
+**Step 8.4.** Record: Benefit is high for that user population
+(crash/WARN and TX-after-stop on a normal admin path). Risk is low: five
+lines, same sequence suspend has used since 2022, maintainer reviewed,
+wpan maintainer applied, still present unchanged on Linux 7.4. Residual
+edge: if a driver arms the IFS timer (`ifs_handling == true`),
+`hrtimer_cancel()` inside `ieee802154_stop_device()` can skip the
+timer’s `ieee802154_release_queue()`. Suspend already has that behavior;
+most in-tree callers pass `ifs_handling = false` (`at86rf230`, hwsim,
+atusb).
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real race; syzbot WARN; async drivers stop the radio
+and can free the hw while TX completion is still pending; fix matches
+the existing suspend path; tiny; helpers present in 7.3.6 since 2022;
+reviewed and applied by the subsystem maintainers; still upstream with
+no revert; clean context in this tree.
+
+Against: limited to 802.15.4; needs netadmin to trigger; v1 reviewer
+wondered if hwsim-only was enough (withdrawn by the v2 Reviewed-by);
+ifdown can wait if a driver never completes; IFS-timer hold leak is
+copied from suspend.
+
+Unresolved: stable-list discussion (lore 403) and the live syzkaller
+page (not fetched). Neither changes the code evidence.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Same sequence as suspend;
+   maintainer Reviewed-by; applied to wpan and present in Linux 7.4.
+   Syzbot reproduced the WARN that v1 targeted. No separate Tested-by on
+   v2.
+2. Fixes a real bug that affects users? PASS. Close/unregister vs in-
+   flight async TX, confirmed in v7.3.6 and in
+   at86rf230/atusb/ca8210/hwsim.
+3. Important? PASS. WARN plus TX-after-stop / completion-after-free on
+   interface teardown. HIGH, not a universal core crash.
+4. Small and contained? PASS. One function, +5/−1.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Context matches v7.3.6; required helpers
+   are already here.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4.** Backport it to this 7.3.6 tree. The buggy close path is
+here, the helpers it uses have been here since 2022, and the patch is
+the suspend-path fix applied to the one caller that was missing it.
+
+Verification:
+- [Phase 1] Parsed the committed message: Reviewed-by Miquel Raynal,
+  Link to `20261002144827.3479-1`, SOB Adi Prasan and Stefan Schmidt. No
+  Fixes:, no Cc: stable, no Reported-by on the committed text.
+- [Phase 2] Diff is `net/mac802154/iface.c`, +5/−1 in
+  `mac802154_slave_close()`: hold queue, `synchronize_net()`,
+  `ieee802154_stop_device()`, `ieee802154_release_queue()`.
+- [Phase 2] Read `ieee802154_sync_and_hold_queue()`,
+  `ieee802154_sync_queue()`, `ieee802154_tx()`,
+  `ieee802154_stop_device()`, and `ieee802154_suspend()` in this tree.
+  Suspend already uses the same hold/`synchronize_net`/stop order.
+- [Phase 2] `ieee802154_if_setup()` sets `IFF_NOARP | IFF_BROADCAST` and
+  `tx_queue_len = 300`, not `NETIF_F_LLTX`.
+- [Phase 2] `__dev_close_many()` calls `dev_deactivate_many()` before
+  `ndo_stop`. `dev_deactivate_many()` installs `noop_qdisc` and waits
+  while `some_qdisc_is_busy()`.
+- [Phase 3] `git blame -L 298,325 v7.3.6 -- net/mac802154/iface.c`: stop
+  call is `c4227c8a6246b` (2015). Helpers `ddd9ee7cda122` and
+  `f0feb34904735` (2022) are ancestors of v7.3.6 (`merge-base --is-
+  ancestor` exit 0).
+- [Phase 3] Upstream `8f382e9fe920` is an ancestor of `origin/master`
+  and not of v7.3.6 or HEAD. `git diff` of the two patch bodies is
+  empty.
+- [Phase 3] `git log v7.3.6..HEAD -- net/mac802154/iface.c`: no other
+  fix of this race. `git log 8f382e9..origin/master -- net/mac802154`
+  shows later unrelated fixes, not a revert.
+- [Phase 4] `b4 dig -c e1bf584333af6` and `-a` / `-w`: v1 then v2; v2 is
+  the applied patch; recipients include Miquel Raynal, Alexander Aring,
+  Stefan Schmidt, linux-wpan. Mbox shows Miquel’s v1 comments and v2
+  Reviewed-by, and Stefan’s “Applied to wpan/wpan.git”.
+- [Phase 4] v1 mbox quotes the syzbot WARN at `hwsim_hw_xmit` from
+  `packet_sendmsg`.
+- [Phase 4] UNVERIFIED: lore and lore/stable HTTP returned 403, so the
+  website thread and any stable-list mail were not read. The mbox from
+  `b4 dig -m` was read instead.
+- [Phase 5] `ndo_stop` for wpan and monitor is `mac802154_slave_close`.
+  `at86rf230_xmit()` returns after `spi` async setup; `at86rf230_stop()`
+  forces TRX_OFF, `disable_irq`, and sleep. `at86rf230_remove()`
+  unregisters and frees the hw. v7.3.6 hwsim still has
+  `WARN_ON(current_phy->suspended)` at line 266.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:net/mac802154/iface.c` still
+  calls `ieee802154_stop_device()` with no queue sync. v7.3.6
+  `ieee802154_suspend()` already has the helper sequence.
+- [Phase 8] Failure mode is a WARN on hwsim and stop/free racing an
+  async TX completion on real radios. Severity HIGH. Trigger is
+  interface down or driver unregister during TX.
 
 **YES**
 
- drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/mac802154/iface.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-index 95f782d479276..9cace7c4c9e15 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-@@ -4112,9 +4112,12 @@ static int set_flowkey_fields(struct nix_rx_flowkey_alg *alg, u32 flow_cfg)
- 		case NIX_FLOW_KEY_TYPE_INNR_IPV4:
- 			field->lid = NPC_LID_LC;
- 			field->ltype_match = NPC_LT_LC_IP;
-+			field->ltype_mask = NPC_LT_LC_IP_MATCH_MSK;
-+
- 			if (key_type == NIX_FLOW_KEY_TYPE_INNR_IPV4) {
- 				field->lid = NPC_LID_LG;
- 				field->ltype_match = NPC_LT_LG_TU_IP;
-+				field->ltype_mask = 0xF;
- 			}
- 			field->hdr_offset = 12; /* SIP offset */
- 			field->bytesm1 = 7; /* SIP + DIP, 8 bytes */
-@@ -4133,16 +4136,18 @@ static int set_flowkey_fields(struct nix_rx_flowkey_alg *alg, u32 flow_cfg)
- 					field->bytesm1 = 3; /* DIP, 4 bytes */
- 				}
- 			}
--			field->ltype_mask = NPC_LT_LC_IP_MATCH_MSK;
- 			keyoff_marker = false;
- 			break;
- 		case NIX_FLOW_KEY_TYPE_IPV6:
- 		case NIX_FLOW_KEY_TYPE_INNR_IPV6:
- 			field->lid = NPC_LID_LC;
- 			field->ltype_match = NPC_LT_LC_IP6;
-+			field->ltype_mask = NPC_LT_LC_IP6_MATCH_MSK;
-+
- 			if (key_type == NIX_FLOW_KEY_TYPE_INNR_IPV6) {
- 				field->lid = NPC_LID_LG;
- 				field->ltype_match = NPC_LT_LG_TU_IP6;
-+				field->ltype_mask = 0xF;
- 			}
- 			field->hdr_offset = 8; /* SIP offset */
- 			field->bytesm1 = 31; /* SIP + DIP, 32 bytes */
-@@ -4162,7 +4167,6 @@ static int set_flowkey_fields(struct nix_rx_flowkey_alg *alg, u32 flow_cfg)
- 					field->bytesm1 = 15; /* DIP,16 bytes */
- 				}
- 			}
--			field->ltype_mask = NPC_LT_LC_IP6_MATCH_MSK;
- 			break;
- 		case NIX_FLOW_KEY_TYPE_TCP:
- 		case NIX_FLOW_KEY_TYPE_UDP:
+diff --git a/net/mac802154/iface.c b/net/mac802154/iface.c
+index bdd0e8753b0ff..1db2308a37e4f 100644
+--- a/net/mac802154/iface.c
++++ b/net/mac802154/iface.c
+@@ -313,8 +313,12 @@ static int mac802154_slave_close(struct net_device *dev)
+ 
+ 	clear_bit(SDATA_STATE_RUNNING, &sdata->state);
+ 
+-	if (!local->open_count)
++	if (!local->open_count) {
++		ieee802154_sync_and_hold_queue(local);
++		synchronize_net();
+ 		ieee802154_stop_device(local);
++		ieee802154_release_queue(local);
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
