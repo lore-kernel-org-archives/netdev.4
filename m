@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874907;
-	b=xlz6B/RUh0Mrs+HlKBhChRLqma94cQq4GMqZGu/Kg+cEE9Zpvc3hhvY+E1RSDOLNPOcz
-	 sjkBV7fRmZY8APErdDl7/3O+dXRa+LoKhrO9IsLp+r8BhYmDlOSLeCDo6stPeSrCV+CwJ
-	 NWSUcgGBvz3+L4QeXlWdwbEuzMnVSZal+Cnk7TkBQFYU7JOGVQI3ggUIBsHn32sumRuOK
-	 9qUljcIPiXsAc4paunw2yV+/NiUIqUMm6MFQLRig2o0GW1YLz3cTm3vu7FXX/ORoPoL4M
-	 i1QdU2TO0efwTvW2ccylHNarkxzFCja9BlGLdgjMnbYqh1nFV0OA8VbSwEIcvhT42Mg==
+	t=1797874900;
+	b=5Tc54GQxIkO7WAGuaEFNN6OA68owSIZH9Pm0Ir0RtgTZX+8wlXg5/IqXEasWX55xww/l
+	 xe7SZteiQ/XmEJkCDzGoQZywpILlUSzGwDcDJ9/xkdOWnR16F7ac20zxMYQrOF22ANc7+
+	 fvDswU/HCRAgfI/wTe/YqS3S8CeHmUQYYyN7CL42OEtt+0H1ry5oJmDFC9XGeOzxAtICZ
+	 i7vBHpet4oOwi7fRCP+GxSF735HqoVnCv9sv2AGjM8n5EjntODxp4bWE/s96yySkVrpxt
+	 ZSRvZPkkmp7RxK4c1pEpGX8PAJRq6n6LTwSehs32QWwNDMp01pkRmdA1eLJFu2ZP/6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874900;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
-	b=xq/dcxES58ychlJQJPvYkn0xrErqLML5dUIHzvQ1yutEGuB4RDagNL236uOpLnq5FY29
-	 4GlsvKnfFHjsteaTv7b9NzLFigAUTY0cmShqcv2C/mTnTCpbwhUJ0ZPS8Zvb/Obzio/lt
-	 +0PMlmP1bSxjt7N+Fi4xbm27zRnBgRrflsjrdABaB0QTPNbsRYh/k0EhCPx9LRJBm7e4I
-	 uBkp/hZMXOf6jeYtIHgnFkfwkHTs4PwZ6T7/nuDU2oDzrVEhB+Zpl9iiFspqeK2x2elkI
-	 ojhD0Zgo4nNmk1hgngwCMhjZXoN1J+EA7M4Ba9RpFRbdkH57sF/tYCKYyyOIo4rjblA==
+	bh=SKBlkJC5ifXTNgxK6tcucwTgOYQthV+9BpEE00sIhTk=;
+	b=Ev33pVfa/wQhxl2v1cVVnxEFggTwzOI5gP+ZI/pLAYPlZDfvlK4NKgyy4dz/4/W7M2N8
+	 agvCMwyk4VrZ/DFOIn3TC0BeRnI1a5dTR//MIa8y4oNpqSIpwngBLR1gM+b3xAALn9Ko2
+	 AS2JRauM82JLcsIUK5Qqtk/xCBZydcRLsFAl78MH257cuJHlMJrCj/y7WOvOGPCW0ZVU+
+	 tGKlZmUiiGk/wm9UqlbBHHcYTmHbNASDm2DYTwaPMQIf2N5bPwCFSPA6iYyQI8nQkdL3g
+	 jBgGiOnvzisliqLH2KcjOvJVpCKjCRowQ8xDxTOppF58wyAidazNBIFfdw5oM7oJFbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=as7FnnRj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B51608555B;
-	Mon, 21 Dec 2026 17:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE97C60C047D;
+	Mon, 21 Dec 2026 17:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6bEXE+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EB11F008B4;
-	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=as7FnnRj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760F31F00AC4;
+	Mon, 21 Dec 2026 17:41:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874907;
-	bh=6SKDCj4Ac70bb8tWDhsSOaCBF/JBJiMFFYTbRkwej0Q=;
+	s=k20260515; t=1797874899;
+	bh=SKBlkJC5ifXTNgxK6tcucwTgOYQthV+9BpEE00sIhTk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ky6bEXE+waguCQqMB63WUNtZ6lU1IBRoOsp8T2kgzC8o/8Ic1uPJdOvtS86YrTbi8
-	 1KkyPOJCCJD8JHeB8+Gy7h2EDBdIZ/XzcYT5xhOZB1jUN3TnV7XdmbvsegUzO96uZf
-	 /l1U24QsPmExyi0p1JYIcrzqhNprh1eds+6rNr4ZKLzFr3awE/EViKZfdfi71QXD+l
-	 /1V99hefCyNvHViczWQ9rm/6ngeclrWql6Wjz54jNHQJ2lLBQ8FYXxlygGYMmNNqvg
-	 5nn5vpfX31btLQ3NHtyWD/bzXYPb/ZOJMz9JgjYm+cVbFQHzO8yyHC1PuIhIz0nEtM
-	 JVbyn0jA97eLg==
+	b=as7FnnRjWhhNkMOPc72jb318xYgVaU7mpcGt9fa831ONm0KSIJOpVAY/+fvXE/YRe
+	 4zy14qVl1CAyt9dBNs4NTHZLH/jzgbBNZ+5sI6Eo2svMzD2FIV1ddgU5Gz5/YtcaBF
+	 AGXOMOR/8V2RdLfS1zSjDhCkUwFd4T3VSc6VJAJobUOIjwSXhJY+pd7UfqLGuoNDle
+	 gkvB39UvbWKDEfVNCjwzYTsn++s0Kqk2MuieK5KGuMoNzsDFJglAIiPVniCbZidNh0
+	 C6Sza6yVqXia9ugse3yxlmYquZ1Ocvi+UwsWzzVYA2yf1GGG5PIqcvfhC2gfAxrGVt
+	 nJowhofG5S02g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
+Cc: Alexandra Winter <wintera@linux.ibm.com>,
+	Simon Horman <horms@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	wenjia@linux.ibm.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
-	corbet@lwn.net,
+	linux-s390@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: networking: radiotap: Fix bracket
-Date: Mon, 21 Dec 2026 12:04:05 -0500
-Message-ID: <20261221171316.1184659-930-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net/iucv: Add lock nesting annotation in iucv_sock_close()
+Date: Mon, 21 Dec 2026 12:04:01 -0500
+Message-ID: <20261221171316.1184659-926-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,267 +75,430 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manuel Ebner <manuelebnerli@mailbox.org>
+From: Alexandra Winter <wintera@linux.ibm.com>
 
-[ Upstream commit 49969c37035bb6c22cd9d0b32a4e2bfa4b2c86fc ]
+[ Upstream commit aa5ec571b93ff8a8d7c0716d6a70b45c02756263 ]
 
-Remove needless ')' from code.
+iucv_sock_close() acquires lock_sock(sk) and then, when the socket is in
+IUCV_LISTEN state, calls iucv_sock_cleanup_listen() which acquires
+lock_sock(child_sk) for each pending child socket. Moreover
+iucv_sock_close(child_sk) is called on the pending child sockets.
 
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260916123458.314458-8-manuelebnerli@mailbox.org
+Avoid lockdep warning by using lock_sock_nested() in iucv_sock_close().
+Split off __iucv_sock_close(), so iucv_sock_cleanup_listen() can call it
+without nesting.
+
+This is a missing lockdep annotation - not a real deadlock.
+
+Example warning:
+[ 6690.906930] ============================================
+[ 6690.906935] WARNING: possible recursive locking detected
+[ 6690.906942] 7.3.0-rc1net_KCSAN_KASAN-00240-g641d03105cc0 #23 Not tainted
+[ 6690.906948] --------------------------------------------
+[ 6690.906953] afiucv_test_loc/5183 is trying to acquire lock:
+[ 6690.906959] 000601ad13f20a78 (sk_lock-IUCV){+.+.}-{0:0}, at: iucv_accept_dequeue+0xdc/0x340 [af_iucv]
+[ 6690.906984]
+               but task is already holding lock:
+[ 6690.906989] 000601ad1c115278 (sk_lock-IUCV){+.+.}-{0:0}, at: iucv_sock_close+0x82/0x7d0 [af_iucv]
+[ 6690.907006]
+               other info that might help us debug this:
+[ 6690.907010]  Possible unsafe locking scenario:
+
+[ 6690.907014]        CPU0
+[ 6690.907018]        ----
+[ 6690.907021]   lock(sk_lock-IUCV);
+[ 6690.907028]   lock(sk_lock-IUCV);
+[ 6690.907034]
+                *** DEADLOCK ***
+
+[ 6690.907038]  May be due to missing lock nesting notation
+
+[ 6690.907043] locks held by afiucv_test_loc/5183: 2, last CPU#0:
+[ 6690.907085]  #0: 000601ad137a5550 (&sb->s_type->i_mutex_key#12){+.+.}-{3:3}, at: __sock_release+0x7e/0x230
+[ 6690.907109]  #1: 000601ad1c115278 (sk_lock-IUCV){+.+.}-{0:0}, at: iucv_sock_close+0x82/0x7d0 [af_iucv]
+[ 6690.907127]
+               stack backtrace:
+[ 6690.907135] CPU: 0 UID: 0 PID: 5183 Comm: afiucv_test_loc Kdump: loaded Not tainted 7.3.0-rc1net_KCSAN_KASAN-00240-g641d03105cc0 #23 PREEMPT
+[ 6690.907140] Hardware name: IBM 8561 T01 703 (z/VM 7.4.0)
+[ 6690.907142] Call Trace:
+[ 6690.907144]  [<00061ab555fd6208>] dump_stack_lvl+0xe8/0x140
+[ 6690.907151]  [<00061ab55623a110>] print_deadlock_bug+0x340/0x350
+[ 6690.907156]  [<00061ab55623f768>] __lock_acquire+0x11b8/0x15d0
+[ 6690.907159]  [<00061ab55623fc9c>] lock_acquire.part.0+0x11c/0x290
+[ 6690.907162]  [<00061ab55623fec4>] lock_acquire+0xb4/0x1e0
+[ 6690.907164]  [<00061ab5580d6b96>] lock_sock_nested+0x46/0xf0
+[ 6690.907167]  [<00061ab4d66e38dc>] iucv_accept_dequeue+0xdc/0x340 [af_iucv]
+[ 6690.907171]  [<00061ab4d66e541c>] iucv_sock_close+0xdc/0x7d0 [af_iucv]
+[ 6690.907174]  [<00061ab4d66e5b62>] iucv_sock_release+0x52/0x130 [af_iucv]
+[ 6690.907177]  [<00061ab5580c5b24>] __sock_release+0xa4/0x230
+[ 6690.907180]  [<00061ab5580c5cdc>] sock_close+0x2c/0x40
+[ 6690.907183]  [<00061ab556ac7a00>] __fput+0x2f0/0x880
+[ 6690.907187]  [<00061ab556ac8cc0>] fput_close_sync+0xd0/0x1c0
+[ 6690.907189]  [<00061ab556abbc70>] __s390x_sys_close+0x90/0xf0
+[ 6690.907192]  [<00061ab55894df0e>] __do_syscall+0x1be/0x5a0
+[ 6690.907196]  [<00061ab558976a7a>] system_call+0x72/0x90
+[ 6690.907200] INFO: lockdep is turned off.
+
+Signed-off-by: Alexandra Winter <wintera@linux.ibm.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260910162919.2100124-1-wintera@linux.ibm.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `49969c37035b` to the checked-out **Linux v7.3.6** tree. The
-radiotap guide contains an unmatched `)` in the antenna assignment. I
-extracted that statement and checked it with a C compiler. The local
-version fails, the corrected version passes, and the upstream patch
-applies cleanly. The benefit is modest and concrete for developers using
-the example. The change affects one character in documentation and
-qualifies under the requested documentation-fix exception. [Local
-example](/home/sasha/linux-cve/Documentation/networking/radiotap-
-headers.rst:136)
-
-## Verification
+**Backport `aa5ec571b93f` to the checked-out v7.3.6 tree.** Closing an
+AF_IUCV listener with a pending child can produce a false recursive-
+locking report that turns off lockdep for the running kernel. The patch
+gives the listener and child distinct lock subclasses, following the
+convention already used by `accept()`. It applies unchanged. I cross-
+built the patched s390 object with lockdep enabled and verified the
+subclass arguments in the generated code. A post-fix run on z/VM remains
+unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** A path-limited subject search identified
-  `49969c37035b`. `git show` gives the subsystem as `docs: networking:
-  radiotap`, the action as “Fix,” and the intent as removing a stray
-  closing parenthesis.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Manuel Ebner
-  <manuelebnerli@mailbox.org>`, `Acked-by: Randy Dunlap
-  <rdunlap@infradead.org>`, the `Link` below, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Commit’s Link tr
-  ailer](https://patch.msgid.link/20260916123458.314458-8-
-  manuelebnerli@mailbox.org)
-- **1.3 Record:** The body identifies the extra `)` as the cause. It
-  gives no affected version, user report, or crash. The compiler
-  diagnostic was verified independently in Phase 2.
-- **1.4 Record:** The subject describes the defect directly. Inspection
-  of the full diff found only the documentation correction.
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `net/iucv`. **Action** “Add.” The stated intent is
+to annotate the lock nesting in `iucv_sock_close()`. |
+| 1.2 | `Signed-off-by: Alexandra Winter <wintera@linux.ibm.com>` ·
+`Reviewed-by: Simon Horman <horms@kernel.org>` · `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. The fourth trailer is the submission link.
+There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
+`Cc` trailers. [Link trailer](https://patch.msgid.link/20260910162919.21
+00124-1-wintera@linux.ibm.com) |
+| 1.3 | The author recorded `afiucv_test_loc` closing a socket on an IBM
+z/VM 7.4.0 system running a `7.3.0-rc1` development kernel. The trace
+shows **different socket addresses** with the same `sk_lock-IUCV` class.
+It ends with lockdep disabled. The report documents a lockdep diagnostic
+failure. It records no hang, corruption, or sanitizer finding. [Original
+report](https://lists.openwall.net/linux-kernel/2026/09/10/2350) |
+| 1.4 | The word “Add” describes a real diagnostic fix. The author
+explicitly identifies the missing annotation and later explains that the
+false report interfered with investigating other bugs. [Review
+thread](https://lore-kernel.gnuweeb.org/linux-
+s390/20260910162919.2100124-1-wintera@linux.ibm.com/T/) |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --stat --patch` and `git diff --numstat`
-  show one hunk in `Documentation/networking/radiotap-headers.rst`,
-  **+1/−1**. It edits the illustrative `MyFunction()` under “Using the
-  Radiotap Parser.”
-- **2.2 Record:** In the `IEEE80211_RADIOTAP_ANTENNA` switch case,
-  `antenna = *iterator.this_arg);` becomes `antenna =
-  *iterator.this_arg;`. The example still reads the antenna value and
-  breaks from the case. [Switch case](/home/sasha/linux-
-  cve/Documentation/networking/radiotap-headers.rst:134)
-- **2.3 Record:** This is a C syntax error. I extracted the assignment
-  from `HEAD` and from the candidate into otherwise identical minimal
-  functions. `cc -fsyntax-only` returned **1** for `HEAD`, reporting
-  `expected ‘;’ before ‘)’ token`, and **0** for the candidate.
-- **2.4 Record:** The correction also matches the field semantics.
-  `this_arg` is an `unsigned char *`, and the parser defines the antenna
-  field as one byte. The test establishes correctness of the edited
-  statement. The surrounding example independently passes three
-  arguments to an initializer whose local prototype requires four, so
-  the full example still needs adaptation. [Iterator
-  declaration](/home/sasha/linux-cve/include/net/cfg80211.h:7657) ·
-  [Antenna field size](/home/sasha/linux-cve/net/wireless/radiotap.c:29)
-  · [Example call](/home/sasha/linux-
-  cve/Documentation/networking/radiotap-headers.rst:109) · [Local
-  prototype](/home/sasha/linux-cve/include/net/cfg80211.h:7670)
+| Step | Record: |
+|---|---|
+| 2.1 | The committed diff changes one file, `net/iucv/af_iucv.c`, with
+**14 insertions and 6 deletions**. It changes
+`iucv_sock_cleanup_listen()` and `iucv_sock_close()` and introduces the
+file-local `__iucv_sock_close()`. |
+| 2.2 | **Hunk 1** replaces the forward declaration with one for the new
+helper. **Hunk 2** makes listener cleanup explicitly lock each dequeued
+child, call the helper, release the child, then call `iucv_sock_kill()`.
+**Hunk 3** moves the close state machine into the helper and removes its
+entry-time lock acquisition. **Hunk 4** makes the outer wrapper acquire
+subclass 1, call the helper, and release the socket. These changes
+affect socket teardown. |
+| 2.3 | **Lockdep classification error.** The old close path presents
+the listener and child as subclass 0 of the same family lock class. The
+fix records the listener as subclass 1. Both child acquisitions use
+subclass 0, first during dequeue and then during child close. Dequeue
+releases the child before returning it. [Local dequeue
+code](/home/sasha/linux-cve/net/iucv/af_iucv.c:539) |
+| 2.4 | The socket-core implementation uses the subclass argument for
+`mutex_acquire()` bookkeeping. Socket ownership and waiting use the same
+implementation for either value. The helper preserves the close state
+machine and lock boundaries. The main review consideration is that the
+wrapper also annotates ordinary closes, so I checked its release and
+receive-error callers. [Socket lock implementation](/home/sasha/linux-
+cve/net/core/sock.c:3833) |
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 — Git history
 
-- **3.1 Record:** Plain `git blame` attributes the current line to the
-  2020 reStructuredText conversion, `66d495d0a5aec`. `git blame -w`
-  traces the typo through that conversion to Andy Green’s
-  `179f831bc3310`, “cfg80211: Radiotap parser.” `git show` confirms the
-  original added line already had the `)`. Ancestry checks place the
-  introduction after v2.6.22, by v2.6.23-rc1, and in the local `HEAD`.
-  Its first final release was **v2.6.23**.
-- **3.2 Record:** There is no `Fixes` target to follow. The original
-  diff and ancestry check independently establish the introducing
-  commit.
-- **3.3 Record:** Path-limited `git log -20` and rename-following
-  history show the parser example’s introduction and the later markup
-  conversion. The local `.rst` history contains no intervening
-  correction to the assignment.
-- **3.4 Record:** Path-limited author searches found Manuel Ebner’s
-  contemporaneous ethtool and DSA documentation corrections,
-  `35a4b983c5112` and `a0afc297a048c`. The local `MAINTAINERS` file
-  identifies Randy Dunlap as a documentation reviewer and Jakub Kicinski
-  as a networking maintainer. Ebner is the patch contributor.
-  [Documentation reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
-  [Networking maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **3.5 Record:** A path-limited history search for the sample function,
-  iterator, and bracket fix found no prerequisite. The candidate changes
-  no declaration or implementation. The identical file contents and
-  clean application check in Phase 6 establish that it can stand alone.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the listener lock, child dequeue lock, and
+recursive close call to `eac3731bd04c` (`[S390]: Add AF_IUCV socket
+support`). That commit is in local `HEAD` and in `v2.6.21-rc1`, and is
+absent from `v2.6.20`. The pattern dates to the original AF_IUCV
+implementation. |
+| 3.2 | No `Fixes` trailer to follow. The introduction was verified
+independently by blame and ancestry. |
+| 3.3 | The closest precedent is `561e036006dc`, which annotated the
+listener in `iucv_sock_accept()`. Another close-related commit,
+`f558120cd709`, changed path-pointer ownership in `iucv_sever_path()`.
+Recent receive-window and ingress-device fixes affect other code. |
+| 3.4 | Alexandra Winter is a listed S390 IUCV maintainer. Her local
+subsystem history includes `f558120cd709` and `80230a18c164`. Simon
+Horman is a listed networking reviewer, and Jakub Kicinski is a
+networking maintainer. [IUCV maintainers](/home/sasha/linux-
+cve/MAINTAINERS:24134) · [Networking maintainers and
+reviewers](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 | The change is standalone. The local tree already provides
+`lock_sock_nested()` and `SINGLE_DEPTH_NESTING` and uses them in this
+file. The compiled backport required no prerequisite or adjustment. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and testing evidence
 
-- **4.1 Record:** `b4 dig -c 49969c37035b` matched the submitted patch
-  by patch ID. `b4 dig -a` grouped differently titled DSA, ethtool,
-  radiotap, and SCSI postings as apparent revisions. Checking message
-  IDs, subjects, the author’s archive results, and the `b4 dig -m`
-  mailbox identified one radiotap submission. Its direct replies were
-  Randy Dunlap’s acknowledgment and the netdev patchwork notification.
-  Neither raised an objection or requested stable inclusion. [Submission
-  ](https://lore.kernel.org/all/20260916123458.314458-8-
-  manuelebnerli@mailbox.org/) · [Dunlap’s
-  acknowledgment](https://lore.kernel.org/all/239ec20e-103b-4dbe-
-  add5-61241fad7e19@infradead.org/)
-- **4.2 Record:** `b4 dig -w` lists networking maintainers David Miller,
-  Eric Dumazet, Jakub Kicinski, and Paolo Abeni, along with Simon
-  Horman, Jonathan Corbet, Shuah Khan, Randy Dunlap, and the `netdev`,
-  `linux-doc`, and `linux-kernel` lists. The mailbox verifies Dunlap’s
-  acknowledgment specifically.
-- **4.3 Record:** The commit link leads to the patch submission. The
-  matched thread contains no separate bug report, test report, or
-  affected-user count. The number of readers who encountered the typo is
-  **unverified**.
-- **4.4 Record:** The archive search and `b4` output identify sibling
-  documentation edits in other files. The radiotap mail contains its
-  complete one-line correction. No sibling patch is needed to apply it.
-- **4.5 Record:** Direct web fetches were inaccessible, and direct HTTP
-  searches returned 403. `b4` recovered the thread. Independent `lei`
-  searches found the original submission in the general archive and
-  returned no stable-list matches for the radiotap/bracket subject or
-  the filename plus “bracket.” No stable-specific discussion was found
-  in those searches.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the September 10 submission by author and
+subject after its patch-ID query returned a server error. `b4 dig -a`
+found one revision, v1. Simon reviewed it and considered the automated
+review’s concerns about pre-existing code orthogonal. Jakub removed a
+redundant forward declaration when applying it, and Alexandra
+acknowledged the edit. The eight-message thread contains no NAK or
+direct stable nomination. [Full review thread](https://lore-kernel.gnuwe
+eb.org/linux-s390/20260910162919.2100124-1-wintera@linux.ibm.com/T/) |
+| 4.2 | `b4 dig -w` confirmed that IUCV co-maintainer Thorsten Winkler,
+networking maintainers including Jakub, and reviewer Simon were
+recipients, together with `netdev`, `linux-s390`, and `linux-kernel`.
+Simon supplied the review trailer. [Submission
+recipients](https://lists.openwall.net/netdev/2026/09/10/468) · [Simon’s
+review](https://lists.openwall.net/netdev/2026/09/13/56) |
+| 4.3 | The submission itself contains the bug report. It documents one
+test instance. The trace identifies UID 0. Neither an affected-user
+count nor an independent post-fix z/VM run was established. [Reported
+trace](https://lists.openwall.net/linux-kernel/2026/09/10/2350) |
+| 4.4 | The original submission was a single patch. Netdev Patchwork
+records successful build checks and CI runs for the submission. A later
+receive-locking RFC explicitly names this commit because its own change
+uses `__iucv_sock_close()`. That dependency runs from the later RFC to
+this patch. [Patchwork checks](https://patchwork.kernel.org/project/netd
+evbpf/patch/20260910162919.2100124-1-wintera@linux.ibm.com/) · [Later
+RFC](https://lore-kernel.gnuweeb.org/b4-sent/20261110-b4-disp-2a6b4364-
+v3-4-35677b68e697%40proton.me/T/) |
+| 4.5 | The later RFC provides a verified stable-related prerequisite
+discussion. The official stable archive returned HTTP 403 for the direct
+subject query, including on retry. A separate nomination or objection
+specific to this checkout remains unverified and carries no weight in
+the verdict. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** Semcode was unavailable. Hunk and source inspection
-  identified one edited example function, `MyFunction()`.
-- **5.2 Record:** `git grep` across tracked C sources, headers, and
-  networking documentation found `MyFunction` only in the guide. There
-  is no compiled caller of the edited example.
-- **5.3 Record:** The sample calls `ieee80211_radiotap_iterator_init()`
-  and `ieee80211_radiotap_iterator_next()`. The edited assignment itself
-  has no callee. The parser implementation explicitly directs readers to
-  this document for example code. [Parser’s example
-  reference](/home/sasha/linux-cve/net/wireless/radiotap.c:85)
-- **5.4 Record:** Following the sample shows iterator initialization,
-  advancement, field-index dispatch, then the antenna assignment. The
-  defect is encountered when compiling code copied from the guide. There
-  is no syscall, interrupt, or packet-processing path into the
-  documentation.
-- **5.5 Record:** The neighboring transmit-power case already uses `pwr
-  = *iterator.this_arg;`. An exact-pattern search found the malformed
-  antenna assignment only in the guide among the networking
-  documentation, wireless core, and mac80211 paths searched.
-  [Neighboring case](/home/sasha/linux-
-  cve/Documentation/networking/radiotap-headers.rst:139)
+| Step | Record: |
+|---|---|
+| 5.1 | The affected functions are `iucv_sock_close()`,
+`__iucv_sock_close()`, and `iucv_sock_cleanup_listen()`. The unchanged
+`iucv_accept_dequeue()` performs the acquisition identified in the
+warning. |
+| 5.2 | After the patch, `iucv_sock_release()` and the HiperSockets
+receive-over-limit error path in `iucv_sock_recvmsg()` call the outer
+wrapper. The wrapper and listener cleanup call the helper. Only the
+helper’s `IUCV_LISTEN` case calls listener cleanup. [Release
+caller](/home/sasha/linux-cve/net/iucv/af_iucv.c:1494) · [Receive-error
+caller](/home/sasha/linux-cve/net/iucv/af_iucv.c:1317) |
+| 5.3 | Listener cleanup calls dequeue, closes the returned child under
+its own socket lock, releases it, then calls `iucv_sock_kill()`. The
+connection-request paths allocate a separate `nsk` and enqueue it on the
+listener. This explains the two distinct lock addresses in the report.
+[Classic IUCV connection path](/home/sasha/linux-
+cve/net/iucv/af_iucv.c:1615) · [HiperSockets connection
+path](/home/sasha/linux-cve/net/iucv/af_iucv.c:1872) |
+| 5.4 | The reported userspace path is `close()` → final file release →
+`sock_close()` → `__sock_release()` → `iucv_sock_release()` →
+`iucv_sock_close()` → listener cleanup → child dequeue. The local socket
+operations table and the reported stack agree. [Socket release
+dispatch](/home/sasha/linux-cve/net/socket.c:726) · [AF_IUCV
+operations](/home/sasha/linux-cve/net/iucv/af_iucv.c:2249) |
+| 5.5 | The sibling `iucv_sock_accept()` path already takes the
+**listener** with `SINGLE_DEPTH_NESTING` before calling the same dequeue
+routine. The patch follows that established subclass order. [Local
+accept path](/home/sasha/linux-cve/net/iucv/af_iucv.c:826) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, `HEAD` is
-  `1a0388846138`, and the Makefile confirms version 7.3.6. Line 136
-  contains the original defective assignment. [Local
-  version](/home/sasha/linux-cve/Makefile:2) · [Affected
-  line](/home/sasha/linux-cve/Documentation/networking/radiotap-
-  headers.rst:136)
-- **6.2 Record:** `git rev-parse` returned the identical blob
-  `1a1bd1ec065002df5a0f58b741046955ab060db0` for the local file and the
-  candidate’s parent file. Piping the upstream diff to `git apply
-  --check --verbose` succeeded. **Clean application, no adjustments
-  required.**
-- **6.3 Record:** The path-limited related-fix search returned no match.
-  Direct inspection of the line rules out an equivalent local
-  correction. The path-specific worktree status was clean before and
-  after verification.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
+The Makefile independently reports 7.3.6. The checkout still has the
+original listener lock and recursive child close. [Local close
+path](/home/sasha/linux-cve/net/iucv/af_iucv.c:398) |
+| 6.2 | **Clean apply.** The entire local `af_iucv.c` blob is
+`db261ecd19af`, exactly the candidate’s preimage. `git apply --check`
+passed. Applying it to an isolated copy produced `5ba875798aa4`, exactly
+the candidate’s postimage. |
+| 6.3 | The affected source and path-limited history show no equivalent
+close annotation. The earlier accept annotation covers a different entry
+point. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** The networking documentation index includes the guide,
-  and `MAINTAINERS` covers the path under networking and documentation.
-  **PERIPHERAL** for this change’s impact, which is confined to
-  developers consulting the wireless parser example. [Networking
-  index](/home/sasha/linux-cve/Documentation/networking/index.rst:103)
-- **7.2 Record:** `git log -20 HEAD -- Documentation/networking` shows
-  recent activity through November 23, 2026. The history of this
-  specific guide is sparse, with the 2020 conversion its latest local
-  edit.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by platform scope. AF_IUCV is an s390 socket
+family supporting z/VM IUCV and HiperSockets. `CONFIG_AFIUCV` controls
+compilation of `af_iucv.o`. [Kconfig](/home/sasha/linux-
+cve/net/iucv/Kconfig:11) · [Makefile](/home/sasha/linux-
+cve/net/iucv/Makefile:6) |
+| 7.2 | The local 20-commit subsystem history shows active maintenance,
+including receive-window handling, socket references, and locking fixes.
+Blame separately establishes the age of this particular defect. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is developers reading or
-  reusing the radiotap example. The documentation index and the
-  reference from the parser establish how readers encounter it.
-- **8.2 Record:** Compiling the copied assignment triggers the
-  diagnostic deterministically. This requires no privileges, hardware,
-  kernel configuration, or timing condition. Frequency of real-world
-  encounters is **unverified**.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is a
-  compiler error in a copied example. The one-file diff and caller
-  search establish that the installed kernel has no runtime exposure to
-  this typo.
-- **8.4 Record:** **Modest benefit, negligible regression risk.** The
-  patch removes a verified obstacle for readers of the example. Its one-
-  character scope, correct field type, and identical local file context
-  make the trade-off favorable.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is AF_IUCV users on s390 kernels running
+lock-dependency validation. Once the warning fires, the loss of lockdep
+coverage extends beyond AF_IUCV because the kernel disables the global
+`debug_locks` state. [Lockdep report path](/home/sasha/linux-
+cve/kernel/locking/lockdep.c:3054) · [Global debug
+state](/home/sasha/linux-cve/lib/debug_locks.c:25) |
+| 8.2 | The trigger is final close of a listening socket with a child
+still queued. It needs no particular scheduling interleaving. AF_IUCV
+create, bind, listen, and release have no explicit capability check on
+this path. An unprivileged run was not demonstrated, and trigger
+frequency is unknown. |
+| 8.3 | **MEDIUM severity.** The observed failure is loss of subsequent
+lock-dependency checking. That had a concrete consequence for the
+maintainer investigating other issues. The evidence establishes neither
+a production hang nor a security or data-integrity failure. [Maintainer
+discussion](https://lore-kernel.gnuweeb.org/linux-
+s390/20260910162919.2100124-1-wintera@linux.ibm.com/T/) |
+| 8.4 | **Moderate benefit for affected debug kernels, low regression
+risk.** The patch preserves useful diagnostics with a one-file change,
+an existing subclass convention, an exact source match, and a successful
+target-architecture build. The remaining uncertainty is post-fix runtime
+coverage. |
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting is the local defect, the
-  before-and-after compiler result, the documentation reviewer’s
-  acknowledgment, and clean standalone application. The limiting factors
-  are low severity and the example’s separate outdated initializer call.
-  Reader incidence and independent testing by a submitter or reviewer
-  remain unverified. Neither is needed to establish the syntax error.
-- **9.2 Record:** The checklist below uses the local stable rules and
-  the requested documentation exception. The local rules exclude trivial
-  edits without user benefit. The compiler result establishes a specific
-  benefit here. An ancestry check also verified the candidate in a
-  mainline release-candidate tag. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+**9.1 Record:** Evidence for backporting includes the captured failure,
+global loss of lockdep coverage, the maintainer’s account of its impact,
+the matching accept-path convention, independent review, exact
+applicability, and the s390 build. The limiting factors are the narrow
+configuration and diagnostic severity. Post-fix hardware behavior,
+unprivileged reproduction, and wider incidence remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The extracted statement fails
-  before the edit and passes afterward. |
-  | Fixes a real user-facing defect | PASS | The guide publishes invalid
-  C in the antenna case. |
-  | Fixes a serious stability issue | FAIL | Low-severity documentation
-  defect with no runtime failure. |
-  | Small and contained | PASS | One character in one line of one `.rst`
-  file. |
-  | No new feature or API | PASS | Only punctuation in an example
-  changes. |
-  | Applies to this checkout | PASS | Identical preimage and successful
-  `git apply --check`. |
+**9.2 Record:** The local stable rules require a real problem that
+bothers users and allow consequential problems beyond crashes and
+corruption. This case meets that threshold because one false report
+disables further checking. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-- **9.3 Record:** The applicable exception is **correction of incorrect
-  documentation**. The edit repairs C syntax in an example that the
-  parser source directs developers to use.
-- **9.4 Record:** The verified documentation benefit and clean, one-
-  character change justify backporting to **v7.3.6** under that
-  exception.
+| Criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — the existing accept path
+establishes the intended order. Patchwork CI and the local lockdep-
+enabled s390 build passed. Disassembly confirms the relevant subclass
+arguments. Runtime retesting has not been verified. |
+| 2. Fixes a real bug | **PASS** — the trace records both the false
+report and lockdep turning off. |
+| 3. Important issue | **PASS** — medium-severity loss of kernel-wide
+diagnostic coverage, with documented impact on debugging. |
+| 4. Small and contained | **PASS** — one file, 14 insertions, 6
+deletions. |
+| 5. No new feature or API | **PASS** — the new helper is `static`. The
+change affects internal lock accounting. |
+| 6. Applies to the local tree | **PASS** — exact preimage and
+postimage, clean application, successful s390 object build. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+diagnostic correctness fix.
+
+**9.4 Record:** The verified loss of lockdep coverage justifies the
+small, directly applicable change in v7.3.6.
+
+### Verification
+
+- **Phase 1** — `git show` identified
+  `aa5ec571b93ff8a8d7c0716d6a70b45c02756263` and confirmed the subject,
+  four trailers, reported environment, distinct socket addresses, and
+  final lockdep message.
+- **Phase 2** — `git show --numstat --patch`, `git diff --check`, and
+  inspection of `lock_sock()` and `lock_sock_nested()` confirmed the
+  four hunks, scope, subclass semantics, and lock boundaries.
+- **Phase 3** — Targeted `git blame`, `git show`, release-tag ancestry
+  checks, path-limited file and author logs, and `MAINTAINERS`
+  established the introduction, accept precedent, unrelated prior close
+  fix, and reviewer roles.
+- **Phase 4** — `b4 dig -c`, `-a`, and `-w` found the submission,
+  revision, and recipients. Direct lore fetches and `b4 dig -m` failed.
+  I recovered and read the eight-message thread from an archive mirror.
+  Patchwork supplied CI results. The later RFC supplied the dependency
+  reference. The direct stable-list search remained inaccessible.
+- **Phase 5** — Semcode was unavailable. `git grep` on both revisions
+  and inspection of the socket operations, connection callbacks,
+  dequeue, accept, release, and receive paths established the callers
+  and lock order.
+- **Phase 6** — `git describe`, Makefile inspection, blob comparisons,
+  `git apply --check`, and application to an isolated copy verified the
+  target and patch fit. The checkout’s source file retained its original
+  hash.
+- **Phase 7** — I checked `net/iucv/Kconfig`, its Makefile, the IUCV
+  maintainer entry, and the 20 most recent path-limited subsystem
+  commits.
+- **Phase 8** — I checked the global lock-debug disable path, protocol
+  capability checks, and reported trace. Frequency, wider incidence, and
+  unprivileged execution remain unverified.
+- **Phase 9** — I checked the local stable rules and cross-built the
+  patched `net/iucv/af_iucv.o` with `CONFIG_AFIUCV=y`,
+  `CONFIG_PROVE_LOCKING=y`, and `CONFIG_LOCKDEP=y`. `readelf` confirmed
+  an IBM S/390 object. `objdump` showed subclass **1** in the outer
+  wrapper and **0** at both child lock sites. No post-fix z/VM runtime
+  result was verified.
 
 **YES**
 
- Documentation/networking/radiotap-headers.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/iucv/af_iucv.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/networking/radiotap-headers.rst b/Documentation/networking/radiotap-headers.rst
-index 1a1bd1ec06500..aadc7bc6b43b8 100644
---- a/Documentation/networking/radiotap-headers.rst
-+++ b/Documentation/networking/radiotap-headers.rst
-@@ -133,7 +133,7 @@ its prototypes available in include/net/cfg80211.h.  You use it like this::
+diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+index b02c865c71fa5..ce13fe3c85b52 100644
+--- a/net/iucv/af_iucv.c
++++ b/net/iucv/af_iucv.c
+@@ -90,7 +90,7 @@ do {									\
+ static struct sock *iucv_accept_dequeue(struct sock *parent,
+ 					struct socket *newsock);
+ static void iucv_sock_kill(struct sock *sk);
+-static void iucv_sock_close(struct sock *sk);
++static void __iucv_sock_close(struct sock *sk);
  
- 		    case IEEE80211_RADIOTAP_ANTENNA:
- 			    /* radiotap uses 0 for 1st ant */
--			    antenna = *iterator.this_arg);
-+			    antenna = *iterator.this_arg;
- 			    break;
+ static void afiucv_hs_callback_txnotify(struct sock *sk, enum iucv_tx_notify);
  
- 		    case IEEE80211_RADIOTAP_DBM_TX_POWER:
+@@ -302,7 +302,9 @@ static void iucv_sock_cleanup_listen(struct sock *parent)
+ 
+ 	/* Close non-accepted connections */
+ 	while ((sk = iucv_accept_dequeue(parent, NULL))) {
+-		iucv_sock_close(sk);
++		lock_sock(sk);
++		__iucv_sock_close(sk);
++		release_sock(sk);
+ 		iucv_sock_kill(sk);
+ 	}
+ 
+@@ -394,15 +396,16 @@ static int iucv_send_ctrl(struct sock *sk, u8 flags)
+ 	return err;
+ }
+ 
+-/* Close an IUCV socket */
+-static void iucv_sock_close(struct sock *sk)
++/**
++ * __iucv_sock_close() - close socket, caller holds lock_sock(sk)
++ * @sk: network socket
++ */
++static void __iucv_sock_close(struct sock *sk)
+ {
+ 	struct iucv_sock *iucv = iucv_sk(sk);
+ 	unsigned long timeo;
+ 	int err = 0;
+ 
+-	lock_sock(sk);
+-
+ 	switch (sk->sk_state) {
+ 	case IUCV_LISTEN:
+ 		iucv_sock_cleanup_listen(sk);
+@@ -454,7 +457,12 @@ static void iucv_sock_close(struct sock *sk)
+ 
+ 	/* mark socket for deletion by iucv_sock_kill() */
+ 	sock_set_flag(sk, SOCK_ZAPPED);
++}
+ 
++static void iucv_sock_close(struct sock *sk)
++{
++	lock_sock_nested(sk, SINGLE_DEPTH_NESTING);
++	__iucv_sock_close(sk);
+ 	release_sock(sk);
+ }
+ 
 -- 
 2.53.0
 
