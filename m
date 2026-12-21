@@ -1,126 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811674;
-	b=FGPwXJzn0fL331gxlnfSiTkk0x8bU4rh0hOjMLJRqsg1e+Bcv1u3xQrgnth4UIxUfW55
-	 oY8qeYzNR8vnfZzVP0+NBsE6r9uGmh30JYtmuZMKlwMmfub4gehMXbU2Zd51XG8R//U5l
-	 xhYRQTSZ6eAC0O8rO/VCJdFWhsXrUL2jxiHFzixG2QBBJakdw6ZSPyrloAGrfXrypXik2
-	 GMrH7tp2vOOYjUrKx4jNSlQk0cxQ6qyXvN5BlmWqp6DZMvmD5k71dquVgyGKhcAuvPudk
-	 COfPxhj9AF2k68ZbUXA4MoWmV7mbNNavi8HSaycfz6YxwLMIt3ZU/OtnxYy5r6FLtsg==
+	t=1797811671;
+	b=rGmjy3CIArm9S40hHqxFS3qhe03iyLv0b50GSnN77hbzVktD4MT44NfhOKG3zWz5E8qX
+	 nP9sF640fp5fR1jh53cpojrJcVjJYElOpL6HaS3qzw3IbI/mYji20gan4667FwIeXJp6x
+	 pc6whjTugzhgfU7jd+YaL0Q/EMrlmxNLuf4jjDldoe31VvFbXj/28aVaziSJDeDvfnDcb
+	 yovR98ZEnuxqO7fjNI3QvFfHUgoIxJodkmNLLHAQa8a/MwH7cWVNdvWE9/MMZnCVGhJ5d
+	 Pd/0Wpc8Zo0SEdJlvfpC9+BIx+Ki7SPr2hpcinQ3Ea8l2tvCwHczlhCzACqtaSueaGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811674;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
-	b=seouYFHaHhnTGgRn8zM+WXHj2H4vWKYqc2BksqMCRuMSlIWLSop2Cynn1fYu5hn/yz3g
-	 Oi+u1Td+LQHW5UzLQky/xUZXFC/W/r6M88x2HIsEfpkaYaURYwFQwp5m6zOkz8sMtQTOd
-	 Ma3FvkFG7C6cdyH5ktk+bdGrsX0m7Gg3/SiE7ee3HYEh627syboRDmI4dWJAS5/4lin68
-	 +v1RdRSrMB21YUl/a/As1uQwydrYXq1uz8rdUEORfSqHVuTSGk+/WthZgHG8YrbSpooKF
-	 h//xO7TK9tVHTsMqNzTE7w0fW2Pm1YzKpZQEfyT4tzxg4QT4MMFGItcM3T7s1mtsFwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811671;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=6z+hewGWksNKuAMpwiZ172fdFI0N5bp51u5JzwGrmGE=;
+	b=21OOEiobp59YOV/rLZecx3cNvGnKbWMaakwMgwj3H2lc2lptiYtLH8EJ09xU7AVWVVM/
+	 U/UA1b44ktTELybapDMq/Js54WIo8DFD+EDGZHEExBItYfSQKnD0ZCzDJUXpii2XJfI8n
+	 RWx3cEPbo69EHoAmcW9+CM270rFYjiqo1dxn97HB9ui4dyuCm5oWvHuxbwk91fjH4j7VU
+	 2/rR5ySir1jONQ7zL8PX9hkcDO5IBEuN5+xj1pM4lDvo5y1ARcWI6J1hlOqgOswTFX3E5
+	 9YrpaKr1QWpM+PCrdVcvg4VLj3PjvHn0d3lKHxK2drkPaHRh5V7v+tRlI6mRZDAuUcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=izlofZeu;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GXBIqfLz;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3POkNCQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F50606A695
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 00:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F50606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8A7AC606A333;
+	Mon, 21 Dec 2026 00:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=izlofZeu;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GXBIqfLz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797811673;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
-	b=izlofZeu+zj/QQtAFlIK3KSxdaDynUbc9n1QrAyamUrHqlMl+jDu6fR2hyLqvGUO6fa7Cc
-	3Tg9qim2EOP1EkTgAU0ePavbUux5lPiwml+N5fQ06INsW+3MUUDQarvQmDkIq5H7qUgdx8
-	pKHyUphf6TE4x72LXMVAgtlKJmglngA=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-443-LZ8Pl9w6Oh-HuFEbqG7wIg-1; Mon, 21 Dec 2026 00:07:51 +0000
-X-MC-Unique: LZ8Pl9w6Oh-HuFEbqG7wIg-1
-X-Mimecast-MFC-AGG-ID: LZ8Pl9w6Oh-HuFEbqG7wIg_1797811670
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bdbc44a234so4878055e9.3
-        for <netdev@vger.kernel.org>; Sun, 20 Dec 2026 16:07:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797811670; x=1798416470; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
-        b=GXBIqfLzG7ZNnVolM9yR1ybCjvA7I78iijUl3LWI+/A2dYNIiKhemcWGNLo6sKcmnF
-         Ik6jbJsHo+N5jsZlbVJcJnGpUQHSmY0FXhbRR96d65iBYDTi3UUJOUmqhaKtJKhhxMFY
-         EngqV6fEcPrvuZ51rt9QJhlYvxZKMJWlymwtK8YlQALRLRoE+V6N94Ik9UsG9LBCwMRr
-         abUO4XZ3KdKfC+DLDXttbyLUTqWPGICfrdvNwHc16UsD9JMAG170idHEWpkTpVDjUgI5
-         qB3ExP2xT1lMiFaBEqEm8yvaYHQgVUYLkYzDb6sT6uNRm1nm5SM4StxI9HADwXzaJBQ/
-         9uHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797811670; x=1798416470;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
-        b=wpqb9CT65f9fQWBhMeEMVFIHmHCAyyuEd2GNxmWun7Ru4qMc9qM5fPV8VmDGgv9P8u
-         Jgm7fU5oOJIvhy24BegKJ1OT4xdDPcSUJU1M1AnBfYM3ZU5fH+idHLGK7e5r67NmTnMt
-         NSgRq3SbNZlNswYmRt9ec2ulHKBcRluEdel4Q7QOwvufFeE82qfWsIWmk7ZB3TbQXMGC
-         sVJhUXJcN0lsOzAVHfZ+QoCvJ6hM4jpLABsYkdnsW2tM3QM6R1YZRnejMNHq3++FDxBx
-         gLiAnbWZ/vMWJvg9lL5G5+WlMDc0MRmYZNBNWFiAI7Nt0exOtvEO4HPZY+UeEVWnZrT/
-         HBYA==
-X-Forwarded-Encrypted: i=1; AL+hErEmJ+HILfmTcfBWKQgrJPLsuzSAqDJqFcT8HMcx5RIgb50lnjZf9+WYVJxN6aHwJn/EcaKk/sc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ0kmHqdMG5bFaigHA0ckG39zjCdUanz1TyxBAb2aCfUZiXa7u
-	W3GVNjrf4jnp4KR36TzxQVPOW5MoMkrGMSVTi5gmzv/gDSItmOPeJF8AkY3ziLP0XQCb8rVaup6
-	wbos8s2OlypBNNVNw8YVQUqHr84DIpWMY1G/HENLoj0T5Aw6/wdFFNxZHDA==
-X-Gm-Gg: AZFdTZclGoUDvvEzsU2/l7YLvQb78dvfN5gqaJ88TzIow33FQaFcRIpYHM0GRvUhXaH
-	cTvP1Laa8qr5uQt0QFE71IW6uz5PgDCrfrNTe2ZDdRa3RbY45Ol2R+a3VFLp75QNYSK5LCkGJbw
-	kjOgnsSH7scghPEV3ZX0Sz7TO4HJdvRqYM1pa3ihGliOYljZ4k0l6bpUUGcNPmlqBtrsf2Njq4r
-	X0Vo7gj7OZ7UTYfyzS0Y2LddEq6ZRygIfX+GoTGeSpG5ubXw5s3q6JpEZ3/xk4c+E0MGnawbgRS
-	ItSfwoaOcRM7fckiJGltCOw+RT8+QmxakYXe8rIlycxPKfKiKESvJ/HbCCigu+RC4x906VC1heY
-	et2JGiw3CPegEMoJTzPQQqEWbHxY7Lazl87DST77HNQzDPlKRd6EssQ==
-X-Received: by 2002:a05:600d:c:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdb28dec53mr75662075e9.6.1797811670199;
-        Sun, 20 Dec 2026 16:07:50 -0800 (PST)
-X-Received: by 2002:a05:600d:c:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdb28dec53mr75661815e9.6.1797811669748;
-        Sun, 20 Dec 2026 16:07:49 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e03e7sm13427788f8f.33.2026.12.20.16.07.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:07:47 -0800 (PST)
-Date: Sun, 20 Dec 2026 19:07:42 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
-	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
-	alison.schofield@intel.com, iweiny@kernel.org, jasowangio@gmail.com,
-	eperezma@redhat.com, xuanzhuo@linux.alibaba.com, jgross@suse.com,
-	sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
-	baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
-	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
-	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
-	kvm@vger.kernel.org, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 06/10] vdpa: Allow untainted use of driver_override
-Message-ID: <20261220190653-mutt-send-email-mst@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <20261220231616.2142382-7-dakr@kernel.org>
- <20261220182928-mutt-send-email-mst@kernel.org>
- <DNPYXSZP6Z28.3CQOZB188BAJB@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3POkNCQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 652C51F000DE;
+	Mon, 21 Dec 2026 00:07:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797811671;
+	bh=6z+hewGWksNKuAMpwiZ172fdFI0N5bp51u5JzwGrmGE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=c3POkNCQgYX3VxmXV3TSM6904aBW/uddMG2L7vbLgT+AuV2XgN+deqLcW3ZndFNRN
+	 jL+cUQEE+s0SrbIs11jRDvdRl/bgUslKkvlL5/Rb9xfZF1eFcG8wyZWwxR5qxehA3U
+	 fR+LjlQD2xdouOZ2NJH8CbrL3okvu1AtDbeo6kIgwQ46xys/2FnNb/TT4Oa8EbgX9A
+	 pyTU839cBw0pD9yqa9Z35u8JGp7yaNxAeefrQjPFo3HI5Q/76OFqV+vGb7AepJ+gfO
+	 qiFh2KluktOq0RyIWMw6AoCUb+u5O5vg8VQ4BrcXLZGGHXHcf/0osoF9OSI3wpcIUq
+	 VDJHiVS+S1ESA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v10 09/15] s390/cert_store: Start tracking subsystem keys
+Date: Mon, 21 Dec 2026 02:06:51 +0200
+Message-ID: <20261221000657.335245-10-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261221000657.335245-1-jarkko@kernel.org>
+References: <20261221000657.335245-1-jarkko@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -130,63 +101,348 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNPYXSZP6Z28.3CQOZB188BAJB@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 01:02:39AM +0100, Danilo Krummrich wrote:
-> On Mon Dec 21, 2026 at 12:30 AM CET, Michael S. Tsirkin wrote:
-> > On Mon, Dec 21, 2026 at 12:15:50AM +0100, Danilo Krummrich wrote:
-> >> Commit 539fec78edb4 ("vdpa: add driver_override support") added
-> >> driver_override so userspace can choose which vDPA driver binds to a
-> >> device. Without an override, vdpa_dev_match() matches all vDPA drivers
-> >> and the first one to probe successfully binds.
-> >> 
-> >> Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
-> >> rejects matches via driver_override for both drivers by default.
-> >> 
-> >> Set .support_driver_override for both drivers to restore explicit driver
-> >> selection.
-> >> 
-> >> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
-> >> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-> >
-> > But can actually limit what is the override?
-> 
-> Only virtio_vdpa and vhost_vdpa opt in to driver_override, both of which already
-> match all vDPA devices unconditionally in the absence of an override.
-> 
-> > Because the reason we have these is just so people
-> > can bind virtio-vdpa as an option.
-> 
-> Commit 539fec78edb4 ("vdpa: add driver_override support") suggests that vDPA
-> treats driver_override as a regular uAPI rather than a pure debug mechanism, is
-> that correct?
+cert_store falls back to unregistering and re-registering
+key_type_cert_store_key to purge keys when keyring invalidation fails.
+Once unregister_key_type() stops reaping live keys via key_type_dead,
+that fallback can no longer clear extant certificates.
 
-Yes.
+Register key_type_cert_store_key once during init before creating sysfs
+attributes, and track subsystem-created keys explicitly so that the
+refresh operation unlinks and invalidates previous entries directly.
 
-> If so, without this patch setting driver_override would either fail, or with
-> allow_driver_override in the kernel command line taint the kernel.
-> 
-> If that is fine, that'd be even better, as I'd like to reduce the use of
-> driver_override, and I'm happy to drop the patch. :)
+Unlink the old keyring from its parent before invalidating it so GC
+cannot remove the link first.
 
-It's not fine.
+Represent the uninitialized state with a positive value, since a failed
+refresh stores a negative error code and -1 (-EPERM) would otherwise be
+reported as "uninitialized". Access the status with READ_ONCE() and
+WRITE_ONCE(), as cs_status_show() reads it without cs_refresh_lock.
 
-> > It is not an arbitrary driver.
-> 
-> The comment in vdpa_dev_match() says
-> 
->         /* Currently devices must be supported by all vDPA bus drivers */
-> 
-> and vdpa_dev_match() indeed returns 1 unconditionally in the absence of an
-> override.
-> 
-> Hence, driver_override only restricts which of the otherwise matching drivers
-> can bind to a vDPA device.
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ arch/s390/kernel/cert_store.c | 190 ++++++++++++++--------------------
+ 1 file changed, 79 insertions(+), 111 deletions(-)
 
-
-OK.
-
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 6e518ff38322..bc12d415b071 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -17,6 +17,7 @@
+ #include <linux/key.h>
+ #include <linux/keyctl.h>
+ #include <linux/kobject.h>
++#include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/rwsem.h>
+ #include <linux/seq_file.h>
+@@ -317,6 +318,18 @@ static int check_certificate_valid(const struct vce *vce)
+ 	return check_certificate_hash(vce);
+ }
+ 
++struct cert_store_key {
++	struct list_head list;
++	struct key *key;
++};
++
++static DEFINE_MUTEX(cs_refresh_lock);
++/* Owned references, protected by cs_refresh_lock. */
++static LIST_HEAD(cs_keys);
++static struct key *active_cs_keyring;
++static struct key *cs_keyring_parent;
++
++/* Return an owned reference to the user session keyring. */
+ static struct key *get_user_session_keyring(void)
+ {
+ 	key_ref_t us_keyring_ref;
+@@ -326,139 +339,79 @@ static struct key *get_user_session_keyring(void)
+ 	if (IS_ERR(us_keyring_ref)) {
+ 		pr_dbf_msg("Couldn't get user session keyring: %ld",
+ 			   PTR_ERR(us_keyring_ref));
+-		return ERR_PTR(-ENOKEY);
++		return ERR_CAST(us_keyring_ref);
+ 	}
+ 	return key_ref_to_ptr(us_keyring_ref);
+ }
+ 
+-/* Invalidate all keys from cert_store keyring. */
+-static int invalidate_keyring_keys(struct key *keyring)
+-{
+-	unsigned long num_keys, key_index;
+-	long keyring_payload_len, rc;
+-	key_serial_t *key_array;
+-	struct key *current_key;
+-
+-	scoped_guard(rwsem_read, &keyring->sem) {
+-		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
+-		if (keyring_payload_len <= 0)
+-			return keyring_payload_len;
+-
+-		num_keys = keyring_payload_len / sizeof(key_serial_t);
+-		key_array = kzalloc_objs(key_serial_t, num_keys);
+-		if (!key_array)
+-			return -ENOMEM;
+-
+-		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
+-	}
+-
+-	if (rc != keyring_payload_len) {
+-		pr_dbf_msg("Couldn't read keyring payload");
+-		rc = rc < 0 ? rc : -EINVAL;
+-		goto out;
+-	}
+-
+-	rc = 0;
+-	for (key_index = 0; key_index < num_keys; key_index++) {
+-		current_key = key_lookup(key_array[key_index]);
+-		if (IS_ERR(current_key))
+-			continue;
+-		pr_dbf_msg("Invalidating key %08x", current_key->serial);
+-
+-		rc = key_unlink(keyring, current_key);
+-		if (rc)
+-			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
+-		key_invalidate(current_key);
+-		key_put(current_key);
+-		if (rc)
+-			break;
+-	}
+-out:
+-	kfree(key_array);
+-	return rc;
+-}
+-
+-static struct key *find_cs_keyring(void)
+-{
+-	struct key *us_keyring;
+-	key_ref_t cs_keyring_ref;
+-
+-	us_keyring = get_user_session_keyring();
+-	if (!IS_ERR(us_keyring)) {
+-		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
+-						&key_type_keyring,
+-						CERT_STORE_KEYRING_NAME,
+-						false);
+-		key_put(us_keyring);
+-		if (!IS_ERR(cs_keyring_ref))
+-			return key_ref_to_ptr(cs_keyring_ref);
+-	}
+-	return NULL;
+-}
+-
+ static void cleanup_cs_keys(void)
+ {
+-	struct key *cs_keyring, *us_keyring;
++	struct cert_store_key *entry, *tmp;
++	int rc;
+ 
+-	cs_keyring = find_cs_keyring();
+-	if (!cs_keyring)
++	if (!active_cs_keyring)
+ 		return;
+ 
+-	pr_dbf_msg("Found cert_store keyring. Purging...");
+-	/*
+-	 * Remove cert_store_key_type in case invalidation
+-	 * of old cert_store keys failed (= severe error).
+-	 */
+-	if (invalidate_keyring_keys(cs_keyring))
+-		unregister_key_type(&key_type_cert_store_key);
+-
+-	keyring_clear(cs_keyring);
+-	key_invalidate(cs_keyring);
+-	us_keyring = get_user_session_keyring();
+-	if (!IS_ERR(us_keyring)) {
+-		key_unlink(us_keyring, cs_keyring);
+-		key_put(us_keyring);
++	/* Invalidate even certificates unlinked or linked into other keyrings. */
++	list_for_each_entry_safe(entry, tmp, &cs_keys, list) {
++		key_invalidate(entry->key);
++		key_put(entry->key);
++		list_del(&entry->list);
++		kfree(entry);
+ 	}
+-	key_put(cs_keyring);
++
++	rc = keyring_clear(active_cs_keyring);
++	if (rc)
++		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
++
++	/* Unlink before invalidation can schedule keyring GC. */
++	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
++	if (rc && rc != -ENOENT)
++		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
++
++	key_invalidate(active_cs_keyring);
++	key_put(active_cs_keyring);
++	key_put(cs_keyring_parent);
++	active_cs_keyring = NULL;
++	cs_keyring_parent = NULL;
+ }
+ 
++/* Return a borrowed reference; cleanup_cs_keys() owns the keyring. */
+ static struct key *create_cs_keyring(void)
+ {
+ 	struct key_restriction *restriction;
+-	struct key *cs_keyring, *us_keyring;
++	struct key *cs_keyring, *parent;
+ 
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+ 	cleanup_cs_keys();
+-	us_keyring = get_user_session_keyring();
+-	if (IS_ERR(us_keyring))
+-		return NULL;
++	parent = get_user_session_keyring();
++	if (IS_ERR(parent))
++		return parent;
++
+ 	restriction = kzalloc_obj(*restriction);
+ 	if (!restriction) {
+-		key_put(us_keyring);
+-		return NULL;
++		key_put(parent);
++		return ERR_PTR(-ENOMEM);
+ 	}
+ 	/* Reject all links, the kernel bypasses the restriction. */
+ 	restriction->check = restrict_link_reject;
++
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   restriction, us_keyring);
+-	key_put(us_keyring);
++				   restriction, parent);
+ 	if (IS_ERR(cs_keyring)) {
+ 		kfree(restriction);
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+-		return NULL;
++		key_put(parent);
++		return cs_keyring;
+ 	}
+ 
++	active_cs_keyring = cs_keyring;
++	cs_keyring_parent = parent;
+ 	pr_dbf_msg("Successfully allocated cert_store keyring: %08x", cs_keyring->serial);
+ 
+-	/*
+-	 * In case a previous clean-up ran into an
+-	 * error and unregistered key type.
+-	 */
+-	register_key_type(&key_type_cert_store_key);
+-
+ 	return cs_keyring;
+ }
+ 
+@@ -496,6 +449,7 @@ static char *get_key_description(struct vcssb *vcssb, const struct vce *vce)
+ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 			       struct key *keyring)
+ {
++	struct cert_store_key *entry;
+ 	key_ref_t newkey;
+ 	char *desc;
+ 	int rc;
+@@ -504,6 +458,13 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 	if (!desc)
+ 		return -ENOMEM;
+ 
++	/* Reserve cleanup tracking before the key can be linked elsewhere. */
++	entry = kmalloc_obj(*entry);
++	if (!entry) {
++		rc = -ENOMEM;
++		goto out;
++	}
++
+ 	newkey = key_create_or_update(
+ 		make_key_ref(keyring, true), CERT_STORE_KEY_TYPE_NAME,
+ 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
+@@ -515,10 +476,12 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 	if (rc) {
+ 		pr_dbf_msg("Couldn't create a key from Certificate Entry (%d)", rc);
+ 		rc = -ENOKEY;
++		kfree(entry);
+ 		goto out;
+ 	}
+ 
+-	key_ref_put(newkey);
++	entry->key = key_ref_to_ptr(newkey);
++	list_add_tail(&entry->list, &cs_keys);
+ out:
+ 	kfree(desc);
+ 	return rc;
+@@ -738,13 +701,13 @@ static int fill_cs_keyring(void)
+ 	if (rc)
+ 		goto cleanup_keys;
+ 
+-	rc = -ENOMEM;
+ 	cs_keyring = create_cs_keyring();
+-	if (!cs_keyring)
++	if (IS_ERR(cs_keyring)) {
++		rc = PTR_ERR(cs_keyring);
+ 		goto cleanup_keys;
++	}
+ 
+ 	rc = add_certificates_to_keyring(vcssb, cs_keyring);
+-	key_put(cs_keyring);
+ 	if (rc)
+ 		goto cleanup_keys;
+ 
+@@ -757,18 +720,19 @@ static int fill_cs_keyring(void)
+ 	return rc;
+ }
+ 
+-static DEFINE_MUTEX(cs_refresh_lock);
+-static int cs_status_val = -1;
++static int cs_status_val = 1;
+ 
+ static ssize_t cs_status_show(struct kobject *kobj,
+ 			      struct kobj_attribute *attr, char *buf)
+ {
+-	if (cs_status_val == -1)
++	int status = READ_ONCE(cs_status_val);
++
++	if (status > 0)
+ 		return sysfs_emit(buf, "uninitialized\n");
+-	else if (cs_status_val == 0)
++	if (!status)
+ 		return sysfs_emit(buf, "ok\n");
+ 
+-	return sysfs_emit(buf, "failed (%d)\n", cs_status_val);
++	return sysfs_emit(buf, "failed (%d)\n", status);
+ }
+ 
+ static struct kobj_attribute cs_status_attr = __ATTR_RO(cs_status);
+@@ -793,7 +757,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 			break;
+ 	}
+ 	WRITE_ONCE(cs_refresh_task, NULL);
+-	cs_status_val = rc;
++	WRITE_ONCE(cs_status_val, rc);
+ 	mutex_unlock(&cs_refresh_lock);
+ 
+ 	return rc ?: count;
+@@ -829,14 +793,18 @@ static int __init cert_store_init(void)
+ 	if (!cert_store_kobj)
+ 		goto cleanup_dbf;
+ 
+-	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
++	rc = register_key_type(&key_type_cert_store_key);
+ 	if (rc)
+ 		goto cleanup_kobj;
+ 
+-	register_key_type(&key_type_cert_store_key);
++	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
++	if (rc)
++		goto cleanup_key_type;
+ 
+ 	return rc;
+ 
++cleanup_key_type:
++	unregister_key_type(&key_type_cert_store_key);
+ cleanup_kobj:
+ 	kobject_put(cert_store_kobj);
+ cleanup_dbf:
+-- 
+2.47.3
 
