@@ -1,71 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.143
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839690;
-	b=2M1ziv95GVlNe3Th98gnzMRq9nMIKzHg0p5Nr5U/Q/dVDgjjCih9R5nQMfH0TLfGtxys
-	 dwRgR2WEOVBOXD+5x7c+2HUhbct7uvAr7JoUiT8rwP67QKp41nWIeWlSH6QQ7snb19K33
-	 yr6vWwSCYeVGj1AUzm91AvApacDAjn2lDWZlpWIYHV9gaUH2SE0YjbYRIVJmFmT4NKDCL
-	 QDpWcg67yLtx83HI2OPxevIqmL8PqpGgKMrKKjXABu8vBJdYxY+HadiXRLkjOaLTnQ1CF
-	 fFnj8lLH4FU/x7W6hKQo+q/Uac65h7NJ6Z/5ZyRs7794BvLBupqs6MbvEbx60N1BBpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839690;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=30BNK3JWxwGd/gshUk+qJA8AuWERMyD/fJo52giGVqI=;
-	b=D9gIDGU0/Y+iAtqY6ofjdmIAoq9HKigHJWTXxizpuuK0RwPtckNN4kY3l/Y8YR2qKZeI
-	 kwpZ9wSXTymKpvvy7J2DlV572xyi+K3Gs1HC1ILC8xnKBsJg9DCmtQs7n3l8a1C87rl4g
-	 7/CxgcasZhK2D1/GtiJ6xvj3Ni0Np09G736xfLpY3lNkwpEsJWVitTfMMIje/A0zQHKSX
-	 Ix7/RypQ+0huiKEC1dC6HZQ70zsNF1kew2uGzbeas1qZT/sADFqF0H8tVO8wL+EQAnDB7
-	 UQgQimmAS9qKKkHet5vc73yQjgyW+NySTgUDwyjqlt4ErmcQ6PrT2gzu5dzSltZnviQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dilluti0n.com;
-	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=XBHztgTW;
-	arc=none smtp.remote-ip=170.10.71.143
-Received: from a5i143.smtp2go.com (a5i143.smtp2go.com [170.10.71.143])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797839720;
+	b=mSjE233BoI6pH/sBTSAdxOmAWoO26aTgyrmm/gNwaT012P0SzGnnGwRvJ9F3oYDPCczJ
+	 cizzLPNl1Fkl2n+ik6IjOvfFLODtIVjbe3xoX1kTCqofrcFGaxDGyUGg5dnDzAAfXWpc3
+	 l62oLNg1u7Nz0ep64vMXVj1h0m3Dyu3qfa+D2Xb0oSGd3G/DsymqQZ4iEFWDNFDnnEJpk
+	 +q3Kl41oNQKUKJVODC8/ARB3muFxUhSs/fgOgoCDnsKEqgYPacbs86VQDdwWTfdxTdq4/
+	 kQzSxFA0bRxuy4BAWKi22PMSWrO4iPRQw9+98WvKQWAg1jqppkjZr4FeDcewMmn1EQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839720;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=awhCi6Xe0LaPOKpdpBx5to8wpTE0bXsU8jyXMMhedeg=;
+	b=bbKavcDVkC8IDhpNk2UE0/PitZbtkuGo3Hl5zwYcCGm+zRhXcrf7XcjFInXAM41yFSq4
+	 GckxJwirJgmkmYa4vPvvCIZXKtMhdIpgKsqVx5Sn3pivwVudFz476XY7MAUgN/u5SDhvx
+	 gPUMNeoT38Sqo8+1pTG+Sti1YF4c14U7yjp4Q6PfbIFxWfxaWozIIs9hvVOeoFQGGtuD8
+	 ubm2tVG2G5IPe2F+FNLmVnRRh72YAAeG2jgM277DXwvnDbvpZ59ICyblHLUPlYPChN5j+
+	 1ow0YYIeWO7dFPV+vpaEIFylZkfPfsQe6QttHlNadEsWXn4puncek8/B40TiN07V0OA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=est.tech;
+	spf=pass smtp.mailfrom=est.tech;
+	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=w6jXei8T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.4
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010004.outbound.protection.outlook.com [52.101.84.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0A1606A68B
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:54:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0A1606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C71606EB15
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 07:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60C71606EB15
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=XBHztgTW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1797839682; h=from : subject
- : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=30BNK3JWxwGd/gshUk+qJA8AuWERMyD/fJo52giGVqI=;
- b=XBHztgTWMl/kOlBJw93SoZcwzKDyL9X4yIGUdDfkllkdQtAPv+GyoW0GrYxxZGwyMYREK
- Ro/3ckU8gfIWak8/Eznu9oRwSFJ3C41EIr8Qv2/uAjmRFnvrFXAWLa6IWBcqvtN5cfmcHoF
- cV/veDEbEdYolWXAnRQp4ShT7acfH1xRNubwkNU/pU2VsauFD3JDgvzphLS2rip5n/2YIbo
- lFC7jbFmXNpKcoKmaWwmejq2hdO9CbgD9d0PG0xhsi6YRxbJEM7S3xl5olLrcxzS/8DGRov
- iLwGEmuyr85EgJ5THK3HVnaZkWAN/W1udXRy+WihNxDbCLc651lhjbvND8sw==
-Received: from [10.40.244.132] (helo=dilluti0n.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <hskim@dilluti0n.com>)
-	id 1xfYE7-AIkwcC8yTC7-8Gcy;
-	Mon, 21 Dec 2026 07:54:36 +0000
-Received: from localhost (<unknown> [10.42.0.2])
-	by dilluti0n.com (OpenSMTPD) with ESMTP id 4d22852a;
-	Mon, 21 Dec 2026 07:54:26 +0000 (UTC)
-From: Hee-Suk Kim <hskim@dilluti0n.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- maxime.chevallier@bootlin.com, daniel@makrotopia.org,
- nic_swsd@realtek.com, andrew+netdev@lunn.ch, linux-kernel@vger.kernel.org,
- javen_xu@realsil.com.cn, bjorn@kernel.org
-Subject: Re: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
-In-Reply-To: <179679322548.3148.11909285611172581520@kernel.org>
-References: <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
- <179679322548.3148.11909285611172581520@kernel.org>
-Date: Mon, 21 Dec 2026 16:54:26 +0900
-Message-ID: <87jyl3oyq5.fsf@dilluti0n.com>
+	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=w6jXei8T
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gr0IK5yMqVb054wUv4At5CEm39wUSA463QDbuF84UQhwLYHBMishaUgZvtWZHH5XpOgE3Ei7GGEe0RQNsLzX+WJWYfCR7+0rNuIvcrivXXhWKIqUGq1AaflGwVyGmbXpoF2t9NZt7qw3a37nvDCqQ7nX4FgI8WM2duVKFLWBvaGmInHZUJKt2ABFnN8pUvSkSy5IZqplHxNfNix6zKyED4jF3O8n+UpajgT47TAGWHxrtEEXnl4ktub3nHA35XNt2szwPHBPbglJJUdrpc02n58JLWgya97c2loNls8ldLKGQFXXdht95S2d5ZxmnwV1nxpJCzeuZyZ0lOsn/103lQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=awhCi6Xe0LaPOKpdpBx5to8wpTE0bXsU8jyXMMhedeg=;
+ b=i+uEin/3aeZ3rSUFCSksHxqdLrvZdz/QCwqQNuKqP/XcKi50rM/Ko77j9wPFcj19uQTy7AV6aUQ09IPdBIpcrXvtyzFUW8eEhdn2v1RRceEgROuxeQ9gcCvWTDpLuaXEUfFPujPExl5m9rFZ4XFxF7bFpGqorEscJnylfbf3lAhImxE3d7SU9XKNmknPmgix9GrbTMAF/JdBxve1841XE9iZ1FB9Ns87INqsn9C+oIOAAd4R3H9kUH8CbDeIjRlcXFYpdWOX0uXTe200ey1+UZyKv/YHJK2o1K1a7c0yKF35xOqPQzuGrIJlfHyISGfkdHT2QWeFJq4oAbmpOsBq3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=awhCi6Xe0LaPOKpdpBx5to8wpTE0bXsU8jyXMMhedeg=;
+ b=w6jXei8TBD4OyIacxyV7gSc7YyxxmQCmUA6yhipC1XdHzPu/RLPkZk7nKlVdKDom9xwG4HydyW0Fok2mD94y8MlE7mgjrJ62xrWsQc5tFGxOsrRxgdgOQmxNHhCBxI6esPSJeRiwMoSzvii1JWklnVCugcqcjdAp3mxk/RNNJrNl0ggEt8ckVml9y9juTgvuSzDBG83m1JFzdzkeP5qGXSqQY/eFMRimVqgFVjy5MrJnaPSjGgcK/9SiKOfeYUK18jqbvD9SwJCJqG4tDoLhnYbbL0SIakHmYrso7bKBJpkec9ZFK1oWyrLXC3HM+D2wSTsBkq+Je5NmTU8aRLIJAw==
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
+ GV2P189MB2210.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 21 Dec 2026
+ 07:55:14 +0000
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 07:55:14 +0000
+From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"tipc-discussion@lists.sourceforge.net"
+	<tipc-discussion@lists.sourceforge.net>, Jon Maloy <jmaloy@redhat.com>
+Subject: Re: [PATCH] tipc: order bearer initialization before b->up
+ publication and acquire on read
+Thread-Topic: [PATCH] tipc: order bearer initialization before b->up
+ publication and acquire on read
+Thread-Index: AQHdkQnxg+AdcVAk1E++UpO6mne5RbdnHYb/
+Date: Mon, 21 Dec 2026 07:55:13 +0000
+Message-ID:
+ <DU0P189MB2369D0407FA3E06AE8758C26C6592@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
+References: <179782992660.3852368.13184417298145808980@otcaix.iscas.ac.cn>
+In-Reply-To: <179782992660.3852368.13184417298145808980@otcaix.iscas.ac.cn>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+x-ms-traffictypediagnostic: DU0P189MB2369:EE_|GV2P189MB2210:EE_
+x-ms-publictraffictype: Email
+client-request-id: 3e35db25-df28-4e21-8b3f-a8b0a8f36ce1
+request-id: 52ffd901-4f7e-40a9-df63-08df5f37bed5
+x-ms-office365-filtering-correlation-id: 52ffd901-4f7e-40a9-df63-08df5f37bed5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|10070799003|366016|23010399003|18002099003|22082099003|38070700021|10067099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|6133799003|56012099006|11063799006;
+x-microsoft-antispam-message-info:
+ 9KorBTFj1XR9bC3y1JqxAyhh+vpLEWO1fMaKxgXpVW1XwXzmnMIwQP1atKWJfbXPoOMbIxEP4A1eQkFv7R3NCgc1qmlR/ZG+Jw0BU3O/84HHEdxBIRnT/+sLjlp1WVMxZR3t0LhKdPmby+5D7iXt3QsgTDV8mJ95XjQKCYHrEK2ykPLt0fLhSvzkafQBXXw2ny5QPZgYqKzFtcf+WudqdHZrpUc4CCtxKvZ31SlguRaoTP2D3CSKKwyGUtbqMJrlzdFb92P29pA7rM+OrjGIjfo313aEGQFe20VfFF+oQWjUxHBRS8UA+wKWh7I+Onevzw4sy0Xi66vun+lz39A5orzHAzgzI6nxdLgDNLX/lakitcPeR+N2Glj+CqRpnRbcng0nHMK3NA2x+KKA1MnFOmDOiaXVQ9gPzWp9yxK7aUwatQlU95tP3LoDMnTlwxht6TZuGOZu/4OkG2KBRcgGwHgBCPMRUYOYYUqEA+0ymEudKRZ+QRBNAxsVejNzYm8+fkzUffU+zyiPbBgLG9UM63m6CWfEQrvivdVx1Wraim6Fh+xmhwmJzkLVj8bfzIp4l7wDaF/rLZTephyuMNBUalPThcgaQrqHlD/phTKXa9CJQC1cyD2M2NeeGwwjhqT2NXMrfIy8tTRmNnT5cs8prn0EZHVRbgqsGq4IGUHhw7g=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(10070799003)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?RUDiQ8w/rYCMyhEG3793moUCXRsB9J2kv5CeeXSzE3GSPSJ1eXMi+7Uw/m?=
+ =?iso-8859-1?Q?Y6mw1u+ArrQHemTBrPSFsW6NvTIWrpjZNNAGYncIpb7Zt4FyzY/PmHGjPB?=
+ =?iso-8859-1?Q?T7PDDUrihag5iqfo5LbXCBY7ftOX/YUfTI7s7FpcjCzysf58y2nSa6rAG5?=
+ =?iso-8859-1?Q?n8M4pxYMzNB+O19cb3QovlfX3JQC7AiQMQfDKi0ebU5NOB/bRiZOu6Rt2D?=
+ =?iso-8859-1?Q?hx4c82LdThPReCSWN5M15C/EwmHWmYuIYpCwNfEK5G9TnZDg0A4dM7vCGE?=
+ =?iso-8859-1?Q?QrWykikAt4qgrgnv8c/cs9KUxfYqrveW6IsLXG+8Yfi6YEwDuGKbBcR/yV?=
+ =?iso-8859-1?Q?+RH+TX6WCPXXG0oQR5VnKFWjbkO/XXO9y3NY08kj1NAAZfTQnoBrCQ1QNc?=
+ =?iso-8859-1?Q?9B3uwhEdz3ngDS7u/C4JQQPYrDVkhzhZKJekOVmGXT3COyoquQTJJgiydu?=
+ =?iso-8859-1?Q?Fb6zTvKP30Cit8GYf6I0dW7Aqb43mKv4sIMZDXDyQW52t2soNp5Gtf0YxP?=
+ =?iso-8859-1?Q?2KAEQOPlNX96Vp92zwA/iTdE3RGE5HD3bjmWuGvidwJQDLo2OSPEVh/fxM?=
+ =?iso-8859-1?Q?JHQ4cWCmGF/lBUY4AI6QmwgRi4ckLvQnrIzcgC/wo4c92//yf5mFuWnDow?=
+ =?iso-8859-1?Q?sjfcXNy75Zhi2c/Mcq4uxBAMzanbYSlKpoOb4Nyqj+2igJmUVNAhXQKkJC?=
+ =?iso-8859-1?Q?WuGKtuL0MJ0COhW+Nc14zP0ITlIxf5HmQUFxWJrdTu5ofNhINRZJputN/a?=
+ =?iso-8859-1?Q?uw6/4H1t7ztLR1zpPG/uBYeRSipcf4d2FnbzdOyb2JdQL8exQ2m2igZEyC?=
+ =?iso-8859-1?Q?qdTwaU+MUGenlzmjBchCQ1Nv5ewHYKr7oEKUuY+9pkubwUukn8T2K83N12?=
+ =?iso-8859-1?Q?mWf900iJFjpM3NJs/BD4UuadciehkDO9G/WgsPLSnHW8w5+or283Enca9o?=
+ =?iso-8859-1?Q?9eZ6HypmG5/q1oWfGcfRpcxzheJfq1hlUvGNgMuUs9cD03XvuoWKgbyDCX?=
+ =?iso-8859-1?Q?iB3rlXOBf2ji+8lBwkN/a4MUMea7hhTaMvWsmZkJC4Duq2qI0ls20OlCA6?=
+ =?iso-8859-1?Q?BT+KBQ5wN3ABsXzxBUZ++/fhaMOGWt7IzLF4XoNuE9/HO6ysHlBgkqz/36?=
+ =?iso-8859-1?Q?wYlPdJpfCFggVS0VG4ca/ud0jmoSumkkien7Hc5BoTe9eVs/ZXwJRnAcg2?=
+ =?iso-8859-1?Q?V75hjCOrwW9wRC+7DWuQjTvv+y+cjRND/abpmQR99iTcybFJJQe8PhTqzO?=
+ =?iso-8859-1?Q?vObw2eh727F3Ak4qW7zN8SiPnVCEKy+rD+CB4vpvMb0/ZdnIpYm1ARXpWb?=
+ =?iso-8859-1?Q?aiXJoh7HpZu2Tok+nv9OiMP71/t2dCaKNejZKDVzWnrbDjqda6i7vcAdLf?=
+ =?iso-8859-1?Q?tB2V29Gr+GWKktyFGuPmXkbZs7mxPtZ13GezSPHkHByt1qVxClmnXi4Stk?=
+ =?iso-8859-1?Q?fJI1RmFKfHnAjxTP8ernM2Kr0SL6Do4RgT9Z75usLYvxdChL7bQFqG//nG?=
+ =?iso-8859-1?Q?yhpry8u/rPMV1qfZBuLhsx2fMLae+1zE0AOtICLxjh6BqozXAmlNEf+5wq?=
+ =?iso-8859-1?Q?9c9M2uXe3t1icPdgDWzNU+mFoqI2lrrm0bux8ETvwW3yb1tMdoMNPqZG+p?=
+ =?iso-8859-1?Q?omkFUBg/mJKli/rxA+8KFYkKTWJV9BPHtWmePWzsIeAppfJOY/9z26jSQq?=
+ =?iso-8859-1?Q?TjEmSj1OhmvEbm4hQT0Qx5bU4nSH+CjZLix3FukmxCro45QAu2/fsv1LNn?=
+ =?iso-8859-1?Q?oasZTkhhyM1o2/V8EFu/YDXxsfK/u1IbUafu1Rns1pJjAkeRF4etxgq2Uz?=
+ =?iso-8859-1?Q?TQLyvTLiL0t+IYUrie/hvfkegt14Zn3qEXtflL6F3hiXFqyiBIR5l+Vfbt?=
+ =?iso-8859-1?Q?uq?=
+x-ms-exchange-antispam-messagedata-1: /K/psk/rjVESKA==
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,200 +151,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 840244m:840244atORciv:840244sa_QQ-eHhd
-X-smtpcorp-track: aFP5x5OFIx4W.ldPj_kXE_Cai.TUDPegu8mAM
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 52ffd901-4f7e-40a9-df63-08df5f37bed5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 07:55:13.9073
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Y9vSTMjq3L3cEHxUFIqMo7FV5wqrGI3ZqLoAjdJA60zD8K2DPT8ECg6aOJDne7MdYsov6b7pMMFd89NERgla1qiu+uYxAr9N/mpHkaX1VQ4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2P189MB2210
 
-netdev-bot+sashiko@kernel.org writes:
-
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] This patch adds SPEED_500 as a new uAPI speed, but the bonding
->   802.3ad speed mapping in drivers/net/bonding/bond_3ad.c was not=E2=80=A6
-> - [Medium] The link_mode_params entry for 500baseT2 is
->   `__DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 2, Full, T)`, i.e.=E2=80=A6
-> - [Low] net: ethtool: changelog omits 500baseT2 UAPI rationale and GMII
->   restriction
->
-> --
->
-> net: ethtool: add 500baseT2 link mode
->
-> This commit adds ETHTOOL_LINK_MODE_500baseT2_Full_BIT and the SPEED_500
-> uAPI constant. It also adds the matching LINK_CAPA_500FD phylib
-> capability, which is advertised for GMII interfaces.
->
->> diff --git a/include/uapi/linux/ethtool.h b/include/uapi/linux/ethtool.h
->> index 9e60c17b48c81..aa978de7390af 100644
->> --- a/include/uapi/linux/ethtool.h
->> +++ b/include/uapi/linux/ethtool.h
->
-> [ ... ]
->
->> @@ -2204,6 +2205,7 @@ enum ethtool_link_mode_bit_indices {
->>   */
->>  #define SPEED_10		10
->>  #define SPEED_100		100
->> +#define SPEED_500		500
->
-> [Severity: Low]
-> The changelog says what is added but not why. This adds a new link
-> mode bit and a new SPEED_ constant to include/uapi/linux/ethtool.h,
-> and both become permanent once merged. Could the commit message also
-> explain the reason for them?
-
-Will add more context for v3.
-
->
-> 500 Mbps over two pairs is not an IEEE 802.3 mode. From the rest of
-> the series, the motivation seems to be Realtek's proprietary Giga Lite
-> mode, which is used by "net: phy: realtek: add Giga Lite support" and
-> "r8169: enable Giga Lite on RTL8168H/EP/FP". Anyone who later runs git
-> blame on ETHTOOL_LINK_MODE_500baseT2_Full_BIT or SPEED_500 will find
-> only this commit. It would help to name Giga Lite here and say that it
-> is a vendor extension and not a standard mode. Earlier non-standard
-> additions, such as the BroadR-Reach link mode added for bcm54811,
-> described the motivating mode in the uAPI commit itself.
->
-> The phy_caps_from_interface() change also needs a sentence in the
-> changelog. The new check grants LINK_CAPA_500FD only when interface is
-> PHY_INTERFACE_MODE_GMII. It sits outside the RGMII/SGMII/QSGMII/GMII
-> fallthrough that every other gigabit capability uses, so RGMII and
-> SGMII users never get the capability. The in-code comment says the
-> only PHYs known to support 500baseT2 are attached over GMII. The
-> changelog does not say which PHYs those are, or why GMII in particular
-> is the right gate. Could you spell that out? Could you also say what a
-> future driver using a different interface mode would need to change
-> to expose 500baseT2?
->
-> [Severity: Medium]
->
-> SPEED_500 is now a valid speed. Should the bonding 802.3ad speed mapping
-> in drivers/net/bonding/bond_3ad.c be updated to match?
-
-Yeah, I think this should be updated along with since if user puts
-Giga-Lite NIC as bond slave this may occur.
-
-    ip link add bond0 type bond mode 802.3ad miimon 100
-    ip link set enp1s0 master bond0
-    ip link set enp1s0 up
-
-Are there any other feature the kernel offers to handle internal PHYs
-like this?
-
->
-> enum ad_link_speed_type has no AD_LINK_SPEED_500MBPS. __get_link_speed()
-> has no case for SPEED_500, so a slave that reports 500 Mbps takes the
-> default branch:
->
-> drivers/net/bonding/bond_3ad.c:__get_link_speed() {
->     ...
-> 		default:
-> 			/* unknown speed value from ethtool. shouldn't happen */
-> 			if (slave->speed !=3D SPEED_UNKNOWN)
-> 				pr_err_once("%s: (slave %s): unknown ethtool speed (%d) for port %d (=
-set it to 0)\n",
-> 				...
-> 			speed =3D 0;
->     ...
-> }
->
-> This seems to cause the following:
->
-> - ad_update_actor_keys() builds the LACP actor key with speed 0 and logs
->   "speed changed to 0 on port N".
->
-> - Because speed is 0, it takes the !speed branch and skips setting
->   AD_PORT_BEGIN. A real speed change, such as a downshift from 1000 to
->   500, then does not restart the LACP state machine.
->
-> - __get_agg_bandwidth() also has no 500 Mbps case and returns 0 for the
->   aggregator, so ad_select=3Dbandwidth can pick the wrong aggregator.
->
-> This case can happen later in the same series. "net: phy: realtek: add
-> Giga Lite support" makes the PHY report SPEED_500, and "r8169: enable
-> Giga Lite on RTL8168H/EP/FP" sets MAC_500FD. An RTL8168H/EP/FP bond slave
-> linked at Giga Lite would therefore reach this path. No patch in the
-> series touches bond_3ad.c.
->
-> Earlier speed additions such as SPEED_800000 and SPEED_1600000 did update
-> these tables.
->
->> diff --git a/net/ethtool/common.c b/net/ethtool/common.c
->> index ec67fbd6bb86a..f8fc67e1f3a2c 100644
->> --- a/net/ethtool/common.c
->> +++ b/net/ethtool/common.c
->
-> [ ... ]
->
->> @@ -469,6 +471,7 @@ const struct link_mode_info link_mode_params[] =3D {
->>  	__DEFINE_LINK_MODE_PARAMS(1600000, KR8, Full, K),
->>  	__DEFINE_LINK_MODE_PARAMS(1600000, DR8, Full, D),
->>  	__DEFINE_LINK_MODE_PARAMS(1600000, DR8_2, Full, D),
->> +	__DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 2, Full, T),
->
-> [Severity: Medium]
->
-> Is (2, 2) the right pair encoding for this mode? It sets both min_pairs
-> and pairs to 2, which says 500baseT2 only works on a BASE-T port with
-> exactly 2 pairs.
->
-> phy_caps_medium_get_supported() in drivers/net/phy/phy_caps.c keeps a
-> pair-aware mode only when:
->
-> 		if (link_mode_params[i].mediums & BIT(medium) &&
-> 		    (!link_mode_params[i].min_pairs ||
-> 		      (link_mode_params[i].min_pairs <=3D pairs &&
-> 		      link_mode_params[i].pairs >=3D pairs)))
-> 			linkmode_set_bit(i, supported);
->
-> On a 4-pair port the check "pairs >=3D 4" fails for this entry, so the mo=
-de
-> is dropped. Here is the path:
->
-> phy_setup_ports()
->   phy_default_setup_single_port()
->     port->pairs =3D 4 (taken from 1000baseT)
->   phy_add_port()
->     phy_port_update_supported()
->       phy_caps_medium_get_supported(.., BASET, 4)
->
-> The same happens for a DT-described port with pairs =3D <4>.
->
-> 500baseT2 is then missing from port->supported, which user space sees
-> through ETHTOOL_A_PORT_SUPPORTED_MODES. phy_setup_ports() then ANDs
-> phydev->supported with that mask, so the mode is removed from
-> phydev->supported as well.
->
-> 10baseT and 100baseT also use 2 pairs of a 4-pair cable, and they are
-> encoded as (2, 4). Giga Lite also runs over ordinary 4-pair RJ45 cabling.
->
-> Should this be __DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 4, Full, T)?
->
-> The only user in this series, rtlgen_config_init() from "net: phy:
-> realtek: add Giga Lite support", avoids the filter only because it sets
-> the bit in config_init(), which runs after the probe-time
-> phy_setup_ports(). A PHY driver that declares 500baseT2 in get_features()
-> or probe would silently lose the mode.
-
-Good catch, I'll update it for whenever that happens. 2 and 4 are
-semantically correct anyway.
-
-Thanks,
-hsk
-
->
-> --=20
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261205-giga-lite-v2-0-5b84410edb9f%40dilluti0n.com
+> Subject: [PATCH] tipc: order bearer initialization before b->up publicati=
+on and acquire on read=0A=
+=0A=
+You target net or net-next ?=0A=
+=0A=
+>=0A=
+> Add `smp_mb__before_atomic()` before `test_and_set_bit_lock(0, &b->up)` i=
+n `tipc_enable_bearer()` and replace `test_bit(0, &b->up)` with `test_bit_a=
+cquire(0, &b->up)` in `tipc_l2_rcv_msg()` and `tipc_udp_recv()`.=0A=
+>=0A=
+> Affected Location:=0A=
+> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)=0A=
+> - File: `net/tipc/bearer.c:665`=0A=
+>=0A=
+> ```c=0A=
+> {=0A=
+>         struct tipc_bearer *b;=0A=
+>=0A=
+>         rcu_read_lock();=0A=
+>         b =3D rcu_dereference(dev->tipc_ptr) ?:=0A=
+>                 rcu_dereference(orig_dev->tipc_ptr);=0A=
+>         if (likely(b && test_bit(0, &b->up) &&=0A=
+>                    (skb->pkt_type <=3D PACKET_MULTICAST))) {=0A=
+>                 skb_mark_not_on_list(skb);=0A=
+>                 TIPC_SKB_CB(skb)->flags =3D 0;=0A=
+>                 tipc_rcv(dev_net(b->pt.dev), skb, b);=0A=
+>                 rcu_read_unlock();=0A=
+>                 return NET_RX_SUCCESS;=0A=
+> ```=0A=
+>=0A=
+> Analysis:=0A=
+> release/acquire ordering defect on `b->up` in `net/tipc/bearer.c:365,665`=
+ and `net/tipc/udp_media.c:387`.=0A=
+=0A=
+Please rewrite your changelog following this format:=0A=
+1. What issue do you observe ?=0A=
+2. How do you reproduce/discover it ?=0A=
+3. How do you fix it ?=0A=
+=0A=
+>=0A=
+> Verification:=0A=
+> Verified directly against the target source tree; full project build and =
+hardware test were not executed in this environment.=0A=
+=0A=
+It is not acceptable.=0A=
+=0A=
+>=0A=
+> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>=0A=
+=0A=
+Your full name is required.=0A=
+=0A=
+---=0A=
+pw-bot: cr=
