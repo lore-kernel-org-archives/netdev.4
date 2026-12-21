@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873777;
-	b=y7ATvG51vYaXzSOjNJJRQmvqNCibHyaJD0ARLYL1usIYAMsKXUpRzwPB0vtG0WE83OvP
-	 Iwtd/VoRDoyXGZ/87roUBsJndMApe6uqdBmFqltgoj0OmWCkm2bXnGLrZilsDjTT+mZL1
-	 ihYWmQMG+3vfNRjFPJtezjkWwwPKwLsbcu9AAQgtWGyGLMms9YK+NXV9H0tpd2zwMlLA1
-	 NXrzOE9Npd8A5zJ34ihnoAo/H7mpYCk4h8qPpxS3eFMAsXXw5IpqnGLITix00kF5frgsU
-	 QDe5eweod/7svdNpc3IngjEA7inFLVHxsVKgCFieU0LfKJzCvTAvK3GR9F89lVyD4kQ==
+	t=1797873788;
+	b=L9eUQnVDz22+B30E2BHDBvbszBCTSBNlGSvtkiLL2iqXUWSlslAFkmk5UtBwkn5kFTEb
+	 dYlQlKnoTL7ESECyDxIGUf++MxRuJHO2SzGJ4GePuTugyOSfI0TRUIkW7ZIHybJ1P7CBv
+	 LiVq7W6o3CrauNN8Big6Frmz7Y+aTZGMgGtyspM0vkdGqWCqbXFrkIVTcDXjwEx05Re+e
+	 1AFlMfpwKMwnFnK8DH4XzucxOBRzBx1wSX32LURy7lY4KnvDeSdTyNu1bmE4B2y/NsUAk
+	 dejpwmUdKBALWGlq0KeAVRbigHvTlFbm/DZhpvSDfwgetpX0ylSveqYgNqSdUAz8ObA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=HhUNfUJaacCSxK39w1D0rjlCDKi5KRH0AYInej/ICVU=;
-	b=S4i3YxSZq8o5kn69tXQTZcqemw9XAh1qwoQvFa6pjulSG5KMLEpjqkSkzCpl0rLkfTx/
-	 0IInLZ6t2Mw1ek2f/aMgtm4nwaE/JRk91Dc8gpaSWJYtCOs+Z1sy1FaHQYPRvsOPZTedS
-	 JlQFjvwiZ/D+3ZLSBWlYkHW0So0uKWGX4+J+Ar1dOjVXnFQOiua/eA3mPuF3vAgFALq0G
-	 OeNpEirfaOWiqtpXcsUk5CMjqzA5+b1pQycvBAO9+3HHLG/zCQzZrM2kqJgehM3CTT/m8
-	 hUAPns50GtLYmh7ecoVGjvD3E8tEzC741xKj6goIPV8JBW8UW3HFh6lCaS3TkmPElyg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ydxdRP4X9VlS/DIAG9cNgf0y5E2dTexug9ZiqB7iMvc=;
+	b=ZgPPK3zFK6c7di00zc0U4bS4abdSEGK7kK3u6knTtgmdpk+7p1fICx0UemxjADoGYOGg
+	 s5uT76I88lgfzDkvm6YPANTh7Ty0DZEQs5fVs5BX/Db/7VR3x30TK3XEghcLQxWTQfNoN
+	 AXSbc6oFHC1v8Sn+pLWsK9G+978YZqotcCN5E47dJfQ+lu6xqnm4nhncgj7+48Eaha/Yn
+	 QtVaIqv8dCUo4sasFhudAWrWzhTmo5/JIjLAlnzoGvbBr03+N1Ldqz/jgIMf/FVdKP8jw
+	 fwcMKKMvOvSU5zUp+HhqtDHP6zcxhMdfMoPhW/vxT36/V8Hcxh9hgvOOdQ2djxLEZnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wt35rMdQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3qVZse;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C59606A6B1;
-	Mon, 21 Dec 2026 17:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C106081BBD;
+	Mon, 21 Dec 2026 17:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wt35rMdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EAF1F000DB;
-	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3qVZse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063A51F00AE8;
+	Mon, 21 Dec 2026 17:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873777;
-	bh=HhUNfUJaacCSxK39w1D0rjlCDKi5KRH0AYInej/ICVU=;
+	s=k20260515; t=1797873787;
+	bh=ydxdRP4X9VlS/DIAG9cNgf0y5E2dTexug9ZiqB7iMvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wt35rMdQ/QKZOROoKVSiqdGFqbTskefvkzVcc/BHNpxFNfVJ68IpFAuNGn1l4NlU2
-	 npU1GVXeM1nZq3yHRS3gIfsToYKdrE6S7v7GenUJqfFJkey1La1t97VsLK7nwbOF09
-	 aHXETSaJUEkY3LbsEo7upjtACq5AwQeVv0DmsHQnlZnY7Z6rF3nHh3Es2bZ32l5U4N
-	 jjizDI0eYvulRBzJrngu06QnCnj8sP5aCh18sVVLG2/3cKDUbqgIjcc2eBGxXg4GLa
-	 zXFiUCVCxK3lmbSrRJJirT8tuKVNyXxY+irlBXgAlwXYW7Z4Vu0dlpr8Tvxqba2uvc
-	 Mvf8mQ+vGx1Ww==
+	b=ZL3qVZseSxpOqSmAXPnXJxO3xjGNm9crY5KtfREfepqNPOv1v7gQG6VLRiUcNuW0S
+	 k3svO/rGytXQCNWs4fwpKZk0A84UGq/ZBdpwhYCZM0DYi/gzQxmpGBOkPkSuBEkFGb
+	 Wetgjr1A/aApxVepxHbNZOpS/z2WL53zgndIpkuo6mTt8yGkpFemIlt2DUQyKot8j2
+	 HqUAQyL+QbG2mfaWGeBl6mTUDlwiCX9B/vOYAm2sZW3rrDEV4k8DQi2oDtdp7R+Nz7
+	 5mwDqJZBwYWl/VcWZ93j+crpwC+w9739JkUSfrUNY3rzPngOztsDDqPchKGEK4LnFi
+	 MOxH810cntQXg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
+	hawk@kernel.org,
+	ilias.apalodimas@linaro.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	corbet@lwn.net,
 	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: add Google-ASUS TAS approved DMI match
-Date: Mon, 21 Dec 2026 11:53:51 -0500
-Message-ID: <20261221171316.1184659-316-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: networking: page_pool: Use page_pool_put_netmem_bulk() in the kernel-doc directive
+Date: Mon, 21 Dec 2026 11:53:57 -0500
+Message-ID: <20261221171316.1184659-322-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,216 +74,285 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit db96b53de2e04c67d8f28ab1c6fc67d53d1ea9cf ]
+[ Upstream commit bcf03907c5ec714f7b4fa0662b01be81f2919a17 ]
 
-Some Google devices with ASUS board vendor need to be included in the
-TAS approved DMI list so TAS policy is applied for this platform
-combination.
+page_pool.rst asks net/core/page_pool.c for page_pool_put_page_bulk().
+Commit 024bfd2e9d80 ("page_pool: make page_pool_put_page_bulk() handle
+array of netmems") renamed the function to page_pool_put_netmem_bulk().
+Since then the directive finds nothing and the bulk release helper is
+missing from the rendered page.
 
-Add a new GOOGLE-ASUS match entry using DMI_SYS_VENDOR=Google and
-DMI_BOARD_VENDOR=ASUS in the approved list. This change only extends
-platform coverage and does not alter existing matching behavior.
+Use the current name.
 
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Assisted-by: GitHubCopilot:GPT-5.3-Codex
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260921233731.43ea7ba69e05.Ib2ec495e6dea3db1db783d43171505bd03d24cf6@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-All checks are done. This adds one DMI entry to iwlwifi's TAS approved
-list. It applies cleanly to v7.3.6, and the same kind of change has been
-taken into stable before.
+Backport `bcf03907c5ec` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). I rendered its Page Pool API page before and after the
+one-line change. The current page omits the bulk-release helper. The
+corrected page includes its signature, both parameters, and the warning
+that the function overwrites the caller’s input array. The patch applies
+cleanly.
 
-## Phase 1: Commit message
+### Phase 1 · Commit message
 
-- **1.1 Subject:** `wifi: iwlwifi: fw:`, verb "add". It adds Google
-  systems whose board vendor is ASUS to the TAS (Time-Average SAR)
-  approved DMI list.
-- **1.2 Tags:** Author Pagadala Yesu Anjaneyulu (Intel). Reviewed-by
-  Emmanuel Grumbach (Intel iwlwifi). Signed-off-by Miri Korenblit, the
-  iwlwifi maintainer. There is a Link: to the patch msgid and an
-  Assisted-by: GitHubCopilot tag. It has no Reported-by, Tested-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** Some Google systems with an ASUS board vendor need the
-  TAS policy applied. The commit says it "only extends platform coverage
-  and does not alter existing matching behavior".
-- **1.4 Hidden fix?** It is not a code bug fix. It is a platform
-  approval quirk: without it, these machines get TAS blocked in the US
-  and Canada.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `docs: networking: page_pool`, action verb `Use`. The
+patch updates a kernel-doc directive to use the helper’s current name. |
+| 1.2 Tags | In commit order: `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`, `Acked-by: Randy Dunlap
+<rdunlap@infradead.org>`, `Link:
+https://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com`,
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc`
+trailer. |
+| 1.3 Body | The author identifies `024bfd2e9d80` as the rename that
+left the directive pointing at `page_pool_put_page_bulk()`. The reported
+symptom is a missing entry in the rendered page. The message gives no
+affected version or crash report. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+changes only the identifier used to extract the entry. |
 
-## Phase 2: Diff
+### Phase 2 · Diff
 
-- **2.1** One file (`fw/regulatory.c`), +6/-0, one entry added to the
-  `dmi_tas_approved_list[]` table. No function logic changes.
-- **2.2** Before: on a machine with SYS_VENDOR "Google" and BOARD_VENDOR
-  "ASUS", `iwl_is_tas_approved()` returns false. Both
-  `iwl_mvm_tas_init()` (`mvm/fw.c:1257`) and the mld TAS init
-  (`mld/regulatory.c:569`) then add US and Canada to the TAS block list.
-  After: TAS stays enabled in US/CA on that platform, using the BIOS TAS
-  table.
-- **2.3** Category: hardware/platform quirk (a DMI match table entry).
-  It follows the existing "GOOGLE-HP" entry exactly: SYS_VENDOR "Google"
-  plus BOARD_VENDOR "HP".
-- **2.4** Obviously correct. Both fields must match, so only Google-
-  branded ASUS boards are affected. There is no regression risk on other
-  systems.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, `+1/−1`. The only changed line is
+the identifier in [page_pool.rst](/home/sasha/linux-
+cve/Documentation/networking/page_pool.rst:86). No function is modified.
+|
+| 2.2 Before and after | With `net/core/page_pool.c` as input, the old
+identifier produces zero bytes of kernel-doc output.
+`page_pool_put_netmem_bulk` produces the documented function and its
+parameters. |
+| 2.3 Mechanism | A stale symbol name causes the documentation extractor
+to silently omit an entry. The extractor exits successfully in both
+cases. |
+| 2.4 Quality | The replacement matches both the kernel-doc comment and
+the function definition. The one-line change restores the entry in HTML
+and has no runtime regression surface. [Helper documentation and
+definition](/home/sasha/linux-cve/net/core/page_pool.c:969) |
 
-## Phase 3: Git history
+### Phase 3 · Git history
 
-- **3.1** The neighbouring GOOGLE-HP entry and the table itself come
-  from ad5a85d8fdd34 ("prepare for reading TAS table from UEFI", v6.9
-  cycle). The table has existed in this tree for many releases.
-- **3.2** There is no Fixes: tag to follow.
-- **3.3** The file's recent history has similar list additions:
-  c5318e6e1c643 ("Add ASUS to PPAG and TAS list") and 71027eac55feb
-  ("add XIAOMI to PPAG approved list"). This commit stands alone and
-  does not depend on either.
-- **3.4** The author regularly contributes regulatory/LARI/TAS code to
-  iwlwifi (01f41f5fd823f, 974cbad4c86d6 and others).
-- **3.5** No prerequisites. It is pure table data.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `82e896d992fa` introduced the directive
+in 2023, when the old name was correct. `024bfd2e9d80` renamed the
+helper and its kernel-doc comment in December 2024, leaving the RST
+reference stale. The mismatch first shipped in **v6.14**, as confirmed
+by ancestry against `v6.13`, `v6.14-rc1`, and `v6.14`. |
+| 3.2 Introducing commit | The commit body names `024bfd2e9d80`, and the
+original email carries it as a `Fixes` trailer. Its diff confirms the
+rename. It is an ancestor of local `HEAD`. The three subsequent changes
+to this RST file before `HEAD` left the obsolete name in place. |
+| 3.3 File history | Blame attributes today’s line to `ac0056e4f14b`
+because that commit removed the adjacent `page_pool_get_stats`
+identifier. It retained the stale bulk-helper name. The candidate is
+standalone. |
+| 3.4 Author | Karl Mehltretter also authored networking documentation
+corrections for MCTP and a separate page-pool kernel-doc correction,
+`47dbcfdf942a`. The local `MAINTAINERS` file lists Jesper Dangaard
+Brouer and Ilias Apalodimas as page-pool maintainers. |
+| 3.5 Prerequisites | The renamed, documented helper exists locally. The
+directive selects it by name and extracts its local signature, so no
+implementation or signature change needs backporting. |
 
-## Phase 4: Mailing list
+### Phase 4 · Mailing-list investigation
 
-- **4.1** Posted as `[PATCH iwlwifi-next 14/15]` on 2026-09-21 in the
-  "iwlwifi: updates - 2026-09-21" batch. Lore shows no replies to patch
-  14/15: no objections and no stable nomination.
-- **4.2** Sent to linux-wireless, Cc the author and Emmanuel Grumbach.
-  It was merged through iwlwifi, wireless-next, net-next and the
-  "Networking for 7.4" pull.
-- **4.3** No bug report linked.
-- **4.4** The other 14 patches in the batch are unrelated. This entry
-  does not depend on them.
-- **4.5** Stable precedent: c5318e6e1c643 (the ASUS entry added to the
-  same table) shipped in 6.12.58 and 6.17.8 (`stable-queue/releases/`).
-  Nothing found for this specific commit.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, a standalone `[PATCH net-next]` dated September 5,
+2026. The three-message thread contains the submission, Randy Dunlap’s
+acknowledgment, and a patchwork notification. It contains no objection,
+requested revision, or stable nomination. The posted patch also carried
+`Fixes: 024bfd2e9d80` and `Assisted-by: LLM`. [Original submission](http
+s://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com) |
+| 4.2 Recipients | Both page-pool maintainers, networking maintainers
+including Jakub Kicinski, documentation maintainer Jonathan Corbet, and
+the `netdev` and `linux-doc` lists received the patch. Randy Dunlap, a
+listed documentation reviewer, explicitly acknowledged it. [Reviewer rep
+ly](https://lore.kernel.org/netdev/a9eb3030-3f51-45ef-a675-
+94c1b2389555@infradead.org/) |
+| 4.3 Bug report | The commit link leads to the author’s report of the
+omission. A search for the symptom returned the same thread. A separate
+affected-user count is unverified. |
+| 4.4 Related patches | The author’s later `page_pool_alloc_va()`
+documentation correction concerns a different identifier. The submission
+and revision history show no companion patch required here. |
+| 4.5 Stable discussion | Stable-archive searches for the helper in the
+subject and for the reported symptom returned no matches. A positive-
+control lookup confirmed the stable archive answered queries. |
 
-## Phase 5: Code semantics
+### Phase 5 · Code semantics
 
-- **5.1/5.2** `iwl_is_tas_approved()` calls
-  `dmi_check_system(dmi_tas_approved_list)`. Callers: `mvm/fw.c:1257`
-  and `mld/regulatory.c:569`, both TAS init during firmware
-  configuration, plus two debugfs readouts.
-- **5.3/5.4** It runs at every firmware start or restart on Intel WiFi
-  with TAS-capable firmware and a BIOS TAS table. No userspace trigger
-  is involved; only the platform identity matters.
-- **5.5** The same two-field pattern already exists as GOOGLE-HP in both
-  the PPAG and TAS lists.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is added or modified.
+`page_pool_put_netmem_bulk()` is the documentation target. |
+| 5.2 Callers | The relevant consumer is Sphinx’s `kernel-doc`
+directive. A runtime caller, `xdp_flush_frame_bulk()`, already uses the
+current name. [XDP call site](/home/sasha/linux-
+cve/include/net/xdp.h:461) |
+| 5.3 Callees | The directive passes the requested identifier into
+`KernelFiles.msg()` after parsing the C file. The helper itself writes
+into `data[]`, confirming the practical value of restoring its caller
+warning. [Sphinx directive](/home/sasha/linux-
+cve/Documentation/sphinx/kerneldoc.py:154) · [Helper
+implementation](/home/sasha/linux-cve/net/core/page_pool.c:983) |
+| 5.4 Reachability | Building the Page Pool API page processes the stale
+directive and reproduces the omission. No syscall, device, privilege, or
+timing condition is needed. |
+| 5.5 Similar patterns | The obsolete name appears once under
+`Documentation/networking`. The neighboring `page_pool_create` directive
+selects from the same C file and produced one HTML entry in both builds.
+|
 
-## Phase 6: Local tree
+### Phase 6 · Local applicability
 
-- **6.1** The tree is v7.3.6. The table and its consumers are present,
-  and GOOGLE-HP is at line 164.
-- **6.2** `git apply --check` succeeds with a -3 line offset. It applies
-  cleanly.
-- **6.3** No Google-ASUS entry exists in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`. This checkout
+has the old identifier at RST line 86 and the renamed helper at C line
+983. |
+| 6.2 Backport difficulty | Clean application. The local RST file and
+the upstream patch’s preimage have identical Git blob IDs. `git apply
+--check` passed without adjustment. |
+| 6.3 Equivalent fix | The local file history and the before-build both
+confirm that the entry is still missing. |
 
-## Phase 7: Subsystem
+### Phase 7 · Subsystem context
 
-- **7.1** Intel WiFi driver (iwlwifi). IMPORTANT tier: widely used on
-  laptops and Chromebooks.
-- **7.2** Very active subsystem. This table is updated periodically as
-  OEMs get certified.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem: networking page-pool API
+documentation, maintained under `PAGE POOL`. The affected artifact is
+the developer reference. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:20661) |
+| 7.2 Activity | Path-limited history shows ongoing networking
+documentation changes. Recent edits to this page covered statistics,
+NAPI consumer requirements, and a removed flag. |
 
-## Phase 8: Impact and risk
+### Phase 8 · Impact and risk
 
-- **8.1** Affects Google-branded systems with an ASUS board
-  (Chromebooks) and Intel WiFi.
-- **8.2** On those machines in the US or Canada, TAS is always disabled,
-  on every boot.
-- **8.3** Failure mode: TX power falls back to static SAR limits instead
-  of the time-averaged policy the platform was certified for. That means
-  reduced range and throughput. It is not a crash. Severity MEDIUM/LOW,
-  but it is a functional difference users see.
-- **8.4** Benefit: the platform behaves as certified. Risk: essentially
-  zero, since it is a table entry that matches only this platform pair.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers of the v7.3.6 Page Pool API reference,
+including driver developers consulting the bulk-release contract. |
+| 8.2 Trigger | Rendering this page deterministically omits the entry.
+The build succeeds, so checking only its exit status misses the defect.
+|
+| 8.3 Severity | **LOW.** Readers lose the signature, parameter
+descriptions, and input-array warning. The verified failure is confined
+to documentation. |
+| 8.4 Trade-off | Modest, demonstrated benefit at very low risk. One RST
+substitution restores the existing API contract with no change to
+compiled code. |
 
-## Phase 9: Synthesis
+### Phase 9 · Synthesis
 
-**For backporting:**
-- It is a DMI quirk entry in an existing driver table, the same kind as
-  device ID and quirk additions.
-- It is 6 lines of data and applies cleanly here.
-- The same kind of change (ASUS in this table) was taken into 6.12.y and
-  6.17.y.
-- It was reviewed by the iwlwifi team and merged by the maintainer.
+**9.1 Record:** The reproduced omission, restored caller warning, exact
+preimage match, and documentation reviewer’s acknowledgment favor
+backporting. The limited severity weighs against prioritizing it. The
+number of affected readers is unknown and does not drive the decision.
 
-**Against:**
-- No crash or security impact; the benefit is better TX power policy on
-  one platform family.
-- No bug report.
+**9.2 Record:** The six requested stable criteria give the following
+results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**Stable rules:**
-1. Obviously correct: PASS, a pure table entry.
-2. Real issue for users: PASS. TAS is blocked in US/CA on these
-   platforms (from the code path in `mvm/fw.c` and `mld/regulatory.c`).
-3. Important: borderline on its own, but it falls under the quirk
-   exception.
-4. Small and contained: PASS, +6 lines.
-5. No new features or APIs: PASS. It is a platform allowlist entry for
-   existing functionality.
-6. Applies to the local tree: PASS.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before-and-after extraction and
+HTML rendering verified the change. |
+| Fixes a real user-visible bug | PASS | The existing helper’s entire
+API entry is missing from the local page. |
+| Important crash, security, corruption, or deadlock issue | FAIL |
+Severity is low and confined to documentation. |
+| Small and contained | PASS | One identifier replaced in one RST file.
+|
+| No new feature or API | PASS | The helper and its documented contract
+already exist locally. |
+| Applies to the local tree | PASS | Identical preimage and successful
+apply check. |
 
-**9.3 Exception category:** hardware/platform quirk (DMI match table
-entry).
+**9.3 Record:** The requested documentation-fix exception applies.
+Restoring a missing API entry provides a concrete benefit to readers.
 
-**9.4 Decision:** It qualifies under the quirk exception, carries no
-regression risk, and matches what stable has already taken for this
-table.
+**9.4 Record:** Backport the one-line change as written to v7.3.6.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the commit message: author Pagadala Yesu Anjaneyulu,
-  Reviewed-by Emmanuel Grumbach, SoB Miri Korenblit, no Reported-by or
-  Tested-by.
-- [Phase 2] Read the diff and the local table (`regulatory.c:123-189`):
-  one entry, same shape as GOOGLE-HP.
-- [Phase 2/5] Read `iwl_is_tas_approved()` (`regulatory.c:347`) and its
-  callers in `mld/regulatory.c:569` and `mvm/fw.c:1257`: when not
-  approved, US and CA go on the TAS block list.
-- [Phase 3] `git blame`: GOOGLE-HP and the table come from ad5a85d8fdd34
-  (v6.9 cycle).
-- [Phase 3] `git log` on the file: c5318e6e1c643 (ASUS) and
-  71027eac55feb (XIAOMI) are similar list additions, both already in
-  v7.3.
-- [Phase 4] Lore (lei): patch 14/15 of the iwlwifi-next batch dated
-  2026-09-21. No replies. Merged in "[GIT PULL] Networking for 7.4".
-- [Phase 4] stable-queue: c5318e6e1c643 was released in 6.12.58 and
-  6.17.8.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds (offset -3). No existing Google-ASUS entry.
-- UNVERIFIED: which Chromebook models carry this DMI combination, and
-  how large the real TX power difference is.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and the Makefile
+version. Located the upstream commit by path-limited subject search and
+read its complete message and trailers. The matching project directory
+had no `memory/` index. |
+| 2 | Inspected `git show`, `--numstat`, the C comment and definition,
+and the directive implementation. Ran `scripts/kernel-doc` for both
+names: zero bytes for the old name, 761 bytes for the new one. |
+| 3 | Ran line-limited blame on the RST and C files, inspected the
+introducing and intervening diffs, tested release and `HEAD` ancestry,
+and searched path-limited file, author, and helper history. These checks
+distinguish the 2024 rename from the later edit that owns the RST line
+in blame. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three messages. Direct archive HTML requests returned HTTP 403, so I
+used the archive’s mbox interface for the author, symptom, and stable-
+list searches. The original-thread search and stable positive control
+succeeded. |
+| 5 | Inspected the Sphinx parser, XDP caller, helper body, networking
+index, and neighboring directives. Searched networking documentation for
+the old name. The neighboring `page_pool_create` entry served as a
+rendering control. |
+| 6 | Compared the local and upstream-parent RST blobs, checked local
+file history, and ran `git apply --check`. The tracked RST and C files
+were clean after verification. |
+| 7 | Read the `PAGE POOL`, `DOCUMENTATION`, and `NETWORKING [GENERAL]`
+maintainer entries and inspected the latest 20 path-limited networking
+documentation commits. |
+| 8 | Built the single page twice with Sphinx and the checkout’s kernel-
+doc extension. Both builds succeeded and emitted the same two unrelated
+`page_pool_params` warnings. The helper’s HTML anchor count went from
+zero to one, and its parameter descriptions and overwrite warning
+appeared. [Before build](/tmp/page-pool-doc-
+review.XMi3h5/before/html/page_pool.html) · [After build](/tmp/page-
+pool-doc-review.XMi3h5/after/html/page_pool.html) |
+| 9 | Compared the observed rendering failure, diff scope, test results,
+and applicability against the local stable rules and the requested
+documentation exception. The test covered the affected page only. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/fw/regulatory.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ Documentation/networking/page_pool.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-index 1d6d38ee55b49..3ab383b569bc9 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-@@ -167,6 +167,12 @@ static const struct dmi_system_id dmi_tas_approved_list[] = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
- 		},
- 	},
-+	{ .ident = "GOOGLE-ASUS",
-+	  .matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
-+			DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+		},
-+	},
- 	{ .ident = "MSI",
- 	  .matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
+diff --git a/Documentation/networking/page_pool.rst b/Documentation/networking/page_pool.rst
+index 817f8b78d2460..d0be2b800a060 100644
+--- a/Documentation/networking/page_pool.rst
++++ b/Documentation/networking/page_pool.rst
+@@ -83,7 +83,7 @@ that NAPI context, the page pool may safely access consumer-side resources
+ 		 page_pool_get_dma_addr page_pool_get_dma_dir
+ 
+ .. kernel-doc:: net/core/page_pool.c
+-   :identifiers: page_pool_put_page_bulk
++   :identifiers: page_pool_put_netmem_bulk
+ 
+ DMA sync
+ --------
 -- 
 2.53.0
 
