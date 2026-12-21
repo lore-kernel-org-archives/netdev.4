@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874428;
-	b=DpxwMVlf+JredEvk4FUQIFs6/Iomjsfbsaov2rxqEWJAkWP/xD/VfohCvQRVg4SSmsiF
-	 f+sr+nYonAd16+wkRnexrXZPdlaAJPkGGmkZTeEoeOe3tMap8GqyPGHeJ8JyZO+wKd0wv
-	 C6RmOI0qxyoFhEF0oTMnM2a+DH6LwrL3AV29iNSVnCYH5oasP8X+C993byNSsh7gdwG0s
-	 Ly9UdknVtFgdBKjV5P3F+zmOujmbniqH+lj3vfwAlCUPi1WO9Yo7ipil2xEBeDON8XXGz
-	 qGYRhW0uISRd+aqPkMNAT5ioLyg5JWGdoM3gWdmQiuFR5PMjzSWGxQ1oogzQTL00LnQ==
+	t=1797874448;
+	b=whOXZNSRxITGdwwCy3qrFti4FIUwp4cF9LoQ/6b1yeBlxjaSytjs48+u7ZQS1lIUoSJM
+	 MCJNIetwxteoG6REwXwbAqr5VRdFpDen9+eRYJtFpa1M2HpJ4+3WXRq7nfsdG/F8jCeIw
+	 0ihUorbNcfvgyen80ZDxlXLHXeXYZT5oXzrYQmSVDp83e/Sl/B5IUD56oo/csP1N62ZJK
+	 zw8D/CHUdgUds6VwGfLIDr/lMeofpMBUfE2gsoyEnrl3x97tocx7gERz0bYcv8iM94DvM
+	 5ZqRZlnfeHNejbFuI1+gRO6kB1wSq4+5qw5w8LsrvB2gWDPYVCmf91gpp2/qejFUU7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874448;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uI98Zf6WUhzafeVTS5+XuAA8xlztXghKS8qb4qc4YGY=;
-	b=cbMSajxFjp6gW2BzR7EtqdF4qjxNO0XFd+IporeX8Se+6IGX5x04FnLhb2zB5bBEk0Aq
-	 kpHoqkYGoyeikEM8nnT0nMsUubCjzSb2Ff/rOstcz8Y+Ql8VLpk2CFBokDhQI3kEHYKOd
-	 jphGfc6TM0QXFI01TnKb9fX0x8DYdY2GML9G+FKWToCf5y/m47lF0jfboWNUfmNkrRuMt
-	 lV6ah3qYsBX1fffXVOZv84vDSG6FNZCC0BgLr4uVOQRA48VjQvcXpU9vdDdz54+qoVk/s
-	 u7D+4vI2qluJE3soj2PAD1uWsaG9SmwKMbRZPS14/zGUePjoc/S0USJ12LS/erOjvOQ==
+	bh=KUgiohq5BGB8MQsnknW20dxggQpDTbFKHdccThas4ac=;
+	b=AbxkPm6bnUwdnqLjNMKp/H+EuRgpuBpNQ64Vkri+3PZUlfnC3cYe5dhJ9ljvjpXmAuC8
+	 6UEpnYcY1NXK8rtQBkzCfcC85UfM04MCrDR77SGcj/fQQqSZvZxKFLOHF6LnleLeghNRK
+	 z44yKeGbIVZFEWEGZC59rCl3oaAcJITPtgPduYblELdD/YggJY+K2LI+nhhfyecXzxToU
+	 rYsba+0gqlyPv7XYotb0JPELVGurA7eR3bh6jprjXGzXr55PQW+XvQzD1Ww8UvwOT5XbO
+	 YfQdQhVQxlTqsCDWT0rf/9+YIWFqKi5xofBDdnQ0B6rHr3zN7EEQ7NYwUGU4Msgm+9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcDtj6dP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bz8478eT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0FD607D6F1;
-	Mon, 21 Dec 2026 17:33:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98202606F16D;
+	Mon, 21 Dec 2026 17:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcDtj6dP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67E21F00AF6;
-	Mon, 21 Dec 2026 17:33:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bz8478eT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207B61F000DA;
+	Mon, 21 Dec 2026 17:34:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874428;
-	bh=uI98Zf6WUhzafeVTS5+XuAA8xlztXghKS8qb4qc4YGY=;
+	s=k20260515; t=1797874448;
+	bh=KUgiohq5BGB8MQsnknW20dxggQpDTbFKHdccThas4ac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KcDtj6dPfwfcfMq/CI3H/UQbbEXbrD9hbZPy3r+UqlHSc01+XFDYjBQ9sNnu/d5y3
-	 qU+cZOZTD3jdJoqNoOZFZpRle0ctNnX5eviokEE3KO2rCwUMhtYBT0BVvIMeYKKsTZ
-	 9jVDMva0GaozXdx7pap0zRM+QgIG+CYDZWnbS6uD8ceZoMZilM0VkBU0wvMFI1M0mV
-	 qmeAHXq72H/SFi1CjZ5VxlAoh6TP78TjUtW7xmNBV1SMLVa+8W/TndhmAWiIo9i7lF
-	 pL939ZqAe7eV0vMJfbXiK2KPvej0HYgA93jx1ksdBCfwrjgMseSSb7q/APUw4XFew0
-	 lVl/hojNnGmRQ==
+	b=bz8478eTcC8mVaf9tRUF44TOnGwBjUOLbvYvw/NdM5arYKHPMoTu/qoKANiY2hDcU
+	 ddOS0rt7Y5WtpvFpRMvdCMtphtGuZ22YlMKd2JbEpwf9utmWA7dMc7FRewrpHlYQ57
+	 10u/cvJ+tKkc23kAuq1VzuFmFZTocgbdeaDxfX3Grmau2pe5+uhLOYDaxO9BcwCzON
+	 rZ4CEt26MKaXsEda6MU14Wgr/jWxjcfrPuEeQhzOsAulFK0Ibc3vqvOWtrUn3Qcrp8
+	 5QmcJCW0mBw57ytXGCjnzi5N9la6pB1hcXIrROS0wIsQUnR0EihF/hW8zj1CN1BF5R
+	 bTrsQ5OGOyhHQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chin-Yen Lee <timlee@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Felix Fietkau <nbd@nbd.name>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +54,9 @@ Cc: Chin-Yen Lee <timlee@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: pci: disable D3cold on ASUS ExpertBook B3/P3 series
-Date: Mon, 21 Dec 2026 11:59:31 -0500
-Message-ID: <20261221171316.1184659-656-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: use the AP address as RA for a 4-addr MLO station
+Date: Mon, 21 Dec 2026 11:59:44 -0500
+Message-ID: <20261221171316.1184659-669-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,360 +75,315 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chin-Yen Lee <timlee@realtek.com>
+From: Felix Fietkau <nbd@nbd.name>
 
-[ Upstream commit 8cf894e2c6935bf29d5fbaa4d8e22eeb6640c1f3 ]
+[ Upstream commit b6f009284138884c4b07bbef7b07d780aa9b5daf ]
 
-ASUS ExpertBook models (B3406CMA, B3606CMA, P3406CMA, and P3606CMA) may
-encounter PCIe link loss or recovery issues after entering the L2 low-power
-state associated with D3cold.
+In 4-address mode, ieee80211_build_hdr() and ieee80211_check_fast_xmit()
+set A1 to sdata->deflink.u.mgd.bssid, which is not valid for an MLO
+connection.
 
-Prevent these affected platforms from entering D3cold to avoid the
-problematic PCIe L2 state transition.
+Use sdata->vif.cfg.ap_addr instead, like the 3-address case does.
 
-Add a DMI quirk match table so that other non-affected platforms can
-continue utilizing D3cold power saving.
-
-Signed-off-by: Chin-Yen Lee <timlee@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260911065358.34375-1-pkshih@realtek.com
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+Link: https://patch.msgid.link/20260930084819.3000572-2-nbd@nbd.name
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8cf894e2c6935` to the checked-out v7.3.6 tree.** Realtek
-reports that four ASUS ExpertBook boards can lose the Wi-Fi adapter’s
-PCIe link or fail to recover it after a D3cold-associated L2 transition.
-The local driver permits that transition. The patch uses an existing PCI
-power-management control, applies without adjustment, and compiled
-against the local kernel headers. All 11 synthetic matching and policy
-tests passed. Physical suspend/resume on the four laptops remains
-unverified. [Original submission](https://lore.kernel.org/linux-
-wireless/20260911065358.34375-1-pkshih@realtek.com/) · [Upstream commit]
-(https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm
-it/?id=8cf894e2c6935bf29d5fbaa4d8e22eeb6640c1f3)
+**Backport `b6f009284138` to the checked-out v7.3.6 tree.** Both
+mac80211 transmit paths can put the wrong receiver address in four-
+address data frames from an MLO station. A focused test confirmed the
+mismatch in both paths and verified that the two-line fix selects the AP
+address for MLO while preserving the BSSID for non-MLO. The patched
+transmit object also compiled against this checkout.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: pci`. Action `disable`. The
-intent is to disable D3cold for the affected ExpertBook boards. |
-| 1.2 Tags | `Signed-off-by: Chin-Yen Lee <timlee@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
-points to the [original submission](https://patch.msgid.link/20260911065
-358.34375-1-pkshih@realtek.com). No `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, or stable `Cc` trailer appears. |
-| 1.3 Body | The author identifies B3406CMA, B3606CMA, P3406CMA, and
-P3606CMA. The reported failure is PCIe link loss or difficulty
-recovering the link after entering L2 in connection with D3cold. The
-message gives no affected kernel version, failure rate, trace, or test
-procedure. |
-| 1.4 Hidden fix | The hardware failure and workaround are explicit. The
-DMI table limits where the driver changes power policy. |
+| 1.1 Subject | `wifi: mac80211:` · `use` · Select the associated AP’s
+address as the receiver address (RA) for a four-address MLO station. |
+| 1.2 Tags | The commit has three trailers. `Signed-off-by: Felix
+Fietkau <nbd@nbd.name>`, `Link:
+https://patch.msgid.link/20260930084819.3000572-2-nbd@nbd.name`, and
+`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. The original
+email also carried a `Fixes:` trailer, documented in Phase 3. |
+| 1.3 Body | The author identifies an incorrect address in A1 of both
+the per-packet header and the cached header. The message gives no
+affected release, packet capture, crash, or end-user report. |
+| 1.4 Hidden fix | This is a protocol correctness fix. The subject says
+“use,” but the body identifies the wrong field and the existing three-
+address code supplies the correct comparison. |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/pci.c`,
-with 44 additions and zero deletions. The patch adds
-`rtw89_pci_d3cold_quirks()` and one call in `rtw89_pci_probe()`. |
-| 2.2 Hunk behavior | The first hunk adds four vendor-and-board entries
-and a terminator. The helper returns on a miss. On a match it logs the
-board identity and calls `pci_d3cold_disable(pdev)`. The second hunk
-invokes the helper on the normal probe path, after hardware allocation
-and before the two existing quirk checks and core initialization. |
-| 2.3 Mechanism | This is a hardware power-management workaround. The
-PCI helper sets the endpoint’s `no_d3cold` flag and updates upstream
-bridge power policy. The local ACPI state chooser then caps the deepest
-permitted state at D3hot. [PCI helper](/home/sasha/linux-
-cve/drivers/pci/pci.c:3200) · [ACPI state selection](/home/sasha/linux-
-cve/drivers/pci/pci-acpi.c:914) |
-| 2.4 Quality | Both DMI fields must match. `DMI_MATCH` uses case-
-sensitive substrings, so a board-name suffix can also match. The change
-adds no allocation, locking, or packet-path work. The intended cost is
-surrendering D3cold power savings on matching systems. [DMI
-matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
-
-### Phase 3 — Git history
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `e3ec7017f6a20` introduced the PCI driver in the v5.16
-development cycle. The adjacent DMI and PCI subsystem-ID checks trace to
-`5b919d726b613` and `9ef90a49b0db7`. Blame establishes the probe’s age.
-The first kernel or firmware version to exhibit the ASUS failure is
-unknown. |
-| 3.2 Fixes target | No `Fixes:` target was supplied. The message
-describes a board incompatibility and identifies no regressing kernel
-commit. |
-| 3.3 File history | The 20-entry histories for the local file and the
-candidate show the same preceding changes, including the shutdown
-callback and an unrelated DMA quirk. The candidate is a standalone
-submission. |
-| 3.4 Author | Chin-Yen Lee is a recurring rtw89 contributor. The
-author-filtered history includes multiple WoWLAN fixes. Ping-Ke Shih,
-the second signatory and committer, is the listed rtw89 maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 Prerequisites | The local tree supplies the DMI declarations,
-matching function, debug facility, and exported PCI helper. The
-candidate’s parent and local `HEAD` have the same `pci.c` blob. No
-prerequisite backport is needed. |
+| 2.1 Inventory | One file, `net/mac80211/tx.c`, with two insertions and
+two deletions. Each hunk replaces the source of one `ETH_ALEN` copy. |
+| 2.2 Before and after | `ieee80211_build_hdr()` copies
+`vif.cfg.ap_addr` into `hdr.addr1` for ordinary four-address station
+data. `ieee80211_check_fast_xmit()` makes the same substitution in the
+cached header. Both previously copied `deflink.u.mgd.bssid`. |
+| 2.3 Mechanism | Association sets `ap_addr` from the AP multi-link
+device address for MLO and from the associated BSS’s BSSID otherwise.
+MLO setup allocates separate link structures. The embedded default link
+therefore cannot supply the connection-wide AP address. |
+| 2.4 Quality | The change matches the adjacent three-address branches
+and the existing four-address null-frame builder. It preserves the
+header layout, other address fields, locking, and allocation behavior.
+Regression risk is low. |
 
-### Phase 4 — Mailing-list evidence
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch by exact patch
-ID. Its revision search returned one v1. The complete thread contained
-the submission and Shih’s acknowledgment of application to `rtw-next`.
-It contained no objection, requested change, hardware test result, or
-stable nomination. [Thread](https://lore.kernel.org/linux-
-wireless/20260911065358.34375-1-pkshih@realtek.com/) |
-| 4.2 Review | `b4 dig -w` and the message headers identify Shih as
-sender, `linux-wireless@vger.kernel.org` as recipient, and
-`timlee@realtek.com` on copy. Maintainer involvement is documented. The
-thread records no independent reviewer. |
-| 4.3 Bug report | The linked message is Realtek’s description of the
-failure. The all-list search for `B3406CMA` and `D3cold` returned only
-the submission and its reply. The number of affected users and an
-independent ASUS reproduction remain unknown. |
-| 4.4 Related work | A later submission proposed adding a Lenovo board
-to the ASUS quirk table. It depends on this table. The ASUS fix is
-complete on its own. The Lenovo report supplies no ASUS hardware test.
-[Lenovo submission](https://lore.kernel.org/linux-
-wireless/20261107235819.19758-1-freddiewatkins6@gmail.com/) |
-| 4.5 Stable discussion | The broad stable-list search returned
-unrelated material. Searches narrowed to the ASUS board plus D3cold and
-to the patch subject returned no matches. I found no stable-specific
-technical objection or nomination. |
+| 3.1 Blame | Both default-link reads trace to `bfd8403adddd`, the MLD
+data-structure reorganization. Both neighboring three-address reads
+trace to `8a9be422f5ff`. Ancestry checks place those changes in v6.0,
+together with initial MLO station association support in `81151ce462e5`.
+The checkout contains all three. |
+| 3.2 Origin of the omission | The committed message has no `Fixes:`
+trailer. The original submission names `8a9be422f5ff` (“wifi: mac80211:
+tx: use AP address in some places for MLO”). Its diff confirms that it
+converted the three-address branches in both functions and left the
+four-address branches using the default link. |
+| 3.3 Related history | Local commit `26ecca35d1e61` fixes A2 on an AP
+transmitting to a non-MLO four-address station. The candidate fixes A1
+in the opposite direction. The two local station-side reads still need
+correction. |
+| 3.4 Author | Felix Fietkau authored the original mac80211 AP/client
+four-address support in `f14543ee4d06` and the related AP-side
+correction. `MAINTAINERS` lists Johannes Berg, who signed off and
+committed this change, as the mac80211 maintainer. |
+| 3.5 Prerequisites | The AP address field, its association-time
+initialization, and both transmit paths exist locally. The candidate
+applies independently of its series companion. |
 
-### Phase 5 — Code semantics
+## Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `rtw89_pci_probe()` is the modified entry point.
-`rtw89_pci_d3cold_quirks()` is the new private helper. |
-| 5.2 Callers | Seven local PCI drivers register the common probe for
-8851BE, 8852AE, 8852BE, 8852BTE, 8852CE, 8922AE, and 8922DE. The common
-probe is the helper’s sole caller. |
-| 5.3 Callees | The new helper calls `dmi_first_match()`,
-`rtw89_debug()`, and `pci_d3cold_disable()`. The existing allocator
-initializes `rtwdev->dev` before the new debug call. Without DMI
-support, `dmi_first_match()` returns `NULL`.
-[Allocator](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:7637) · [DMI
-stub](/home/sasha/linux-cve/include/linux/dmi.h:170) |
-| 5.4 Reachability | PCI device binding reaches the driver through
-`pci_call_probe()` and `local_pci_probe()`. During a system suspend, the
-PCI core can call `pci_prepare_to_sleep()`, which chooses the target
-state and requests it. This establishes an ordinary suspend path to the
-affected policy. [PCI probe dispatch](/home/sasha/linux-
-cve/drivers/pci/pci-driver.c:336) · [Suspend path](/home/sasha/linux-
-cve/drivers/pci/pci-driver.c:949) |
-| 5.5 Similar patterns | rtw89 already uses `dmi_first_match()` for
-platform quirks. The local xHCI driver likewise calls
-`pci_d3cold_disable()` for hardware power-state problems. [rtw89 DMI
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:6640) · [xHCI
-precedent](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:821) |
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
+to v1, patch 2/2, dated September 30, 2026. `b4 dig -a` and a newer-
+revision check found one revision of this change. The retrieved thread
+contained the two submissions and no review replies, objections, or
+stable nomination. [Original submission](https://lore.kernel.org/linux-
+wireless/20260930084819.3000572-2-nbd@nbd.name/) |
+| 4.2 Recipients | Felix sent the patch to `linux-
+wireless@vger.kernel.org` and copied Johannes Berg at
+`johannes@sipsolutions.net`. The commit records Berg’s sign-off. There
+is no separate `Reviewed-by:` or `Tested-by:` trailer. |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+contains the address-selection diagnosis. There is no separate reporter,
+reproducer, or count of affected users in the retrieved thread. |
+| 4.4 Series | Patch 1/2 addressed the AP-side transmitter address.
+Felix later reposted that change separately. The station-side
+candidate’s two assignments do not use the companion’s AP address-
+selection helper. [Original companion](https://lore.kernel.org/linux-
+wireless/20260930084819.3000572-1-nbd@nbd.name/) · [Separate
+posting](https://lore.kernel.org/linux-
+wireless/20261007105249.1234601-1-nbd@nbd.name/) |
+| 4.5 Stable discussion | Stable-list searches for the subject phrase
+and the four-address/default-link diagnosis returned no matches. [Stable
+archive search](https://lore.kernel.org/stable/?q=s%3A%22use+the+AP+addr
+ess+as+RA%22) |
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`.
-The driver contains the common probe and both existing quirk checks,
-with no ExpertBook D3cold restriction. PCI power-management
-initialization allows D3cold by default for PM-capable devices. [Local
-probe](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/pci.c:4769) · [PCI
-initialization](/home/sasha/linux-cve/drivers/pci/pci.c:3247) |
-| 6.2 Backport difficulty | Clean apply. The local file and upstream
-preimage both hash to `8c3f4eb52cc5f`. `git apply --check` passed, and
-the patched translation unit compiled against the prepared v7.3.6
-headers. |
-| 6.3 Equivalent fixes | File-limited history and current-source
-searches found no equivalent restriction in local rtw89 and no matching
-board quirk in the inspected PCI or ACPI code. |
-
-### Phase 7 — Subsystem
+## Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** for connectivity on the affected
-laptops. The change is confined to the Realtek rtw89 PCI wireless
-driver. |
-| 7.2 Activity | The 20 most recent local rtw89 history entries include
-November fixes for LED configuration, coexistence, USB, WoWLAN, and
-firmware parsing. The subsystem is actively maintained. |
+| 5.1 Functions | `ieee80211_build_hdr()` constructs a header for an
+individual frame. `ieee80211_check_fast_xmit()` constructs the reusable
+station transmit header. |
+| 5.2 Callers | The direct callers of `ieee80211_build_hdr()` are
+`__ieee80211_subif_start_xmit()` and `ieee80211_build_data_template()`.
+Direct fast-cache callers cover TX preparation, station insertion and
+state changes, power-save transitions, key changes, IBSS station
+updates, and the interface-wide and device-wide cache refresh functions.
+The changed branch selects station interfaces. |
+| 5.3 Callees and effects | The normal builder pushes the constructed
+header into the skb. The fast builder duplicates its template with
+`kmemdup()` and publishes it through `sta->fast_tx`. Fast transmission
+copies that template and fills A3 and A4 from the Ethernet frame, so the
+cached A1 persists into subsequent packets. |
+| 5.4 Reachability | The station network device’s `ndo_start_xmit`
+reaches `ieee80211_subif_start_xmit()`, then
+`__ieee80211_subif_start_xmit()`. That function looks up the AP by
+`vif.cfg.ap_addr`, tries fast TX when eligible, and otherwise calls the
+normal builder. Ordinary traffic on a configured interface reaches these
+paths. |
+| 5.5 Comparable code | Both three-address station branches and
+`ieee80211_send_4addr_nullfunc()` already use `vif.cfg.ap_addr` for A1.
+A separate default-link lookup exists when toggling four-address mode
+after association in `cfg.c`. Its runtime impact was not established
+here. |
 
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of a matching ASUS board with an
-rtw89-supported PCI adapter and driver. DMI matching is required for the
-workaround to activate. |
-| 8.2 Trigger | The reported failure requires the D3cold-associated L2
-transition. System suspend is a verified route when platform policy
-permits that state. Direct writes to `/sys/power/state` are owner-only
-by default. Frequency and any separate unprivileged trigger are
-unverified. [Suspend control](/home/sasha/linux-
-cve/kernel/power/main.c:799) · [Attribute
-permissions](/home/sasha/linux-cve/kernel/power/power.h:89) |
-| 8.3 Severity | **HIGH for the affected adapter.** Loss of its PCIe
-link can prevent Wi-Fi recovery after a power transition. The report
-establishes a device-availability failure and makes no claim of system
-crash or data corruption. |
-| 8.4 Balance | High benefit for an affected machine and low regression
-risk. The power trade-off is confined to DMI matches, and the PCI core
-already implements the required endpoint and bridge policy. Actual
-battery impact was not measured. |
-
-### Phase 9 — Synthesis
+## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For backporting:** a vendor-described link failure,
-four identified boards, a verified local power-management path, a clean
-preimage match, successful compilation, and passing policy tests.
-**Against:** matching systems lose a power-saving state, and substring
-matching includes board-name variants. **Unresolved:** physical ASUS
-results, deployed firmware strings, failure frequency, first affected
-release, and power cost. |
-| 9.2 Stable rules | The six criteria are assessed below against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7). |
-| 9.3 Exception | Hardware-specific power-management workaround. The
-local stable rules explicitly recognize hardware quirks. |
-| 9.4 Decision | Backport the candidate unchanged to v7.3.6. |
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Both incorrect reads are present. [Per-packet
+A1](/home/sasha/linux-cve/net/mac80211/tx.c:2973) · [Cached
+A1](/home/sasha/linux-cve/net/mac80211/tx.c:3323) |
+| 6.2 Apply and build | The upstream commit diff applies cleanly with
+standard Git context, and the patched `tx.o` compiled. The supplied
+20-line-context rendering fails a strict apply at the second hunk
+because its trailing AP-VLAN context has changed. Reducing context
+succeeds with the exact same two replacements. No code adaptation is
+required. |
+| 6.3 Equivalent fix | The local history search and direct inspection
+found no equivalent station-side fix. The nearby AP-side change accounts
+for the context difference. |
 
-| Stable criterion | Assessment |
+## Phase 7 — Subsystem
+
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | **PASS** for the software mechanism.
-The patched object compiled and all 11 synthetic cases passed. Hardware
-recovery remains unverified. |
-| 2. Fixes a real user-facing bug | **PASS** — Realtek identifies the
-boards, transition, and PCIe link failure. |
-| 3. Important issue | **PASS** — the affected wireless adapter can lose
-its link or fail to recover. |
-| 4. Small and contained | **PASS** — 44 added lines in one file,
-primarily the DMI table, with one probe call. |
-| 5. No new feature or API | **PASS** — a private helper invokes
-existing DMI and PCI APIs. |
-| 6. Applies to this tree | **PASS** — identical preimage, successful
-apply check, and successful object build. |
+| 7.1 Criticality | **IMPORTANT** — mac80211 is shared wireless
+networking code. The affected branch serves four-address station traffic
+using mac80211 header construction. |
+| 7.2 Activity | The latest 20 local mac80211 changes include active
+work on TX, encryption, queues, and AP addressing. Blame dates this
+particular omission to the original MLO conversion. |
 
-### Verification
+## Phase 8 — Impact and risk
 
-| Phase | Actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Checked repository root, `HEAD`, Makefile version, and exact tag.
-Read the full commit with `git show`. The initial sandbox launcher
-failed because `/tmp` had exhausted its inodes. The subsequent checks
-succeeded outside that launcher. The matching project directory had no
-memory index. |
-| 2 | Inspected the ordinary and function-context diffs and `--numstat`.
-Verified both hunks, all four entries, the empty terminator, the early
-return, and the placement of the probe call. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-commit lookups, ancestry checks, and a `MAINTAINERS` lookup. Confirmed
-the original driver was present by v5.16-rc1 and the candidate is in the
-Torvalds `origin/master` history. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The web reader and initial
-archive searches failed. Direct lore mbox retrieval succeeded for both
-threads, and mbox searches returned the results recorded above. The two
-narrow stable searches returned lore’s no-match response. |
-| 5 | Semcode was unavailable. Traced registrations, callers, callees,
-DMI matching, bridge policy, ACPI state selection, system suspend, and
-the xHCI precedent directly in source. |
-| 6 | Compared Git blobs and working source, searched for equivalent
-fixes, and ran `git apply --check`. Built the patched `pci.o` as a
-temporary Kbuild target because the checkout’s `.config` disables rtw89.
-`nm` confirmed references to both `dmi_first_match` and
-`pci_d3cold_disable`. The driver source remained clean. |
-| 7 | Checked rtw89 Kconfig, its maintainer entry, and 20 local
-subsystem history entries for scope and activity. |
-| 8 | Ran a temporary harness using the candidate’s helper and the local
-DMI matcher and PCI flag-setting code, with bridge updates stubbed. All
-11 cases passed, covering four board matches, substring matching, wrong
-or missing fields, and previously disabled D3cold. Checked the suspend
-control’s permissions. Physical link recovery, failure rate, and power
-consumption remain unverified. |
-| 9 | Compared those findings with the checked-out stable rules. The
-recommendation rests on the vendor’s hardware report, verified local
-applicability, and tested policy behavior. |
+| 8.1 Population | Users of mac80211 MLO stations configured for four-
+address traffic, including stations bridging a network behind them. The
+local configuration enables `CONFIG_MAC80211`. |
+| 8.2 Trigger | Ordinary non-TDLS, non-control-port data on such an
+association takes the affected software header path. Enabling four-
+address mode through nl80211 requires `CAP_NET_ADMIN` in the relevant
+namespace. Once configured, ordinary unprivileged traffic can exercise
+it. The wrong selection is deterministic when the two address values
+differ. |
+| 8.3 Severity | **HIGH for connectivity in the affected
+configuration.** The focused test demonstrated an incorrect A1 in both
+paths. One concrete packet-loss mechanism follows from the code:
+software CCMP authenticates A1, and the receiver drops a frame if
+verification against the reconstructed MLD header fails. An over-the-air
+loss rate was not measured. |
+| 8.4 Trade-off | The benefit is correcting a repeatable error in
+ordinary data traffic. The risk is low because the change selects an
+existing, initialized field, and the non-MLO checks passed for both
+transmit paths. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The local code, association semantics, historical
+omission, and before-and-after header test support backporting. The
+principal limits are the narrow affected configuration and the lack of
+an end-to-end radio test or field report. The wider-context apply
+failure is mechanical and was resolved without changing either
+replacement.
+
+**9.2 Record:** Applying the requested stable criteria gives the
+following results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Field semantics, patched-object
+build, and focused execution of both four-address header blocks. |
+| Fixes a real user-facing bug | PASS | Both original blocks produced an
+incorrect RA for distinct MLO addresses in the station data path. |
+| Important issue | PASS | Incorrect addressing can prevent delivery of
+protected data in an existing networking mode. |
+| Small and contained | PASS | Two one-line substitutions in one file. |
+| No new feature or API | PASS | Uses an existing field for an existing
+frame format. |
+| Applies to this tree | PASS | Standard-context diff applied and
+compiled against v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This is a functional
+networking fix.
+
+**9.4 Record:** The verified address error and the low-risk correction
+justify backporting to this checkout.
+
+## Verification
+
+| Phase | Verification action and result |
+|---|---|
+| 1 | Located the matching commit with a path-limited subject search.
+`git show -s --format=fuller` confirmed the author, committer, body, and
+three trailers. |
+| 2 | `git show --numstat` and the contextual diff confirmed the two
+replacements. Checked the field definition, association assignments, and
+allocation of separate MLO links. [Field definition](/home/sasha/linux-
+cve/include/net/mac80211.h:2122) · [Association address
+selection](/home/sasha/linux-cve/net/mac80211/mlme.c:10362) · [Link
+setup](/home/sasha/linux-cve/net/mac80211/link.c:315) |
+| 3 | Ran bounded blame on both sites, inspected the historical diffs
+and author history, and checked ancestry with `git merge-base --is-
+ancestor`. Path-limited file, function, and subject searches
+distinguished the local AP-side fix. Checked the maintainer entry.
+[mac80211 maintainership](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then `b4 mbox -c`. Read the
+two archived messages, including the submission-only `Fixes:` trailer.
+Direct web fetches failed, but `b4` retrieved the thread, and direct
+archive searches returned the wireless and stable results recorded
+above. |
+| 5 | Semcode was unavailable. Used `git grep` and function-body
+inspection to trace callers, skb construction, cache publication and
+use, and the comparable null-frame path. [TX
+dispatch](/home/sasha/linux-cve/net/mac80211/tx.c:4530) · [Cached header
+use](/home/sasha/linux-cve/net/mac80211/tx.c:3888) · [Four-address null
+frame](/home/sasha/linux-cve/net/mac80211/mlme.c:2863) |
+| 6 | Verified the tag, HEAD, Makefile version, and both local reads.
+Tested standard and extended-context application, applied the patch to a
+temporary copy of HEAD’s `tx.c`, and compiled it with Kbuild against
+this checkout. The tracked source file has no diff. |
+| 7 | Checked the mac80211 Makefile, local configuration, `MAINTAINERS`,
+and the last 20 path-limited subsystem commits. |
+| 8 | Checked nl80211 mode validation and permissions, the network-
+device transmit entry, and the CCMP authentication and receive-drop
+paths. A compiled harness executed the two extracted four-address blocks
+with controlled addresses. Before the patch, both MLO cases mismatched.
+Afterward, both matched. Both non-MLO cases matched before and after.
+[Mode validation](/home/sasha/linux-cve/net/wireless/nl80211.c:5001) ·
+[TX authentication data](/home/sasha/linux-cve/net/mac80211/wpa.c:357) ·
+[RX address translation](/home/sasha/linux-cve/net/mac80211/rx.c:5245) ·
+[CCMP verification](/home/sasha/linux-cve/net/mac80211/wpa.c:589) |
+| 9 | Compared the evidence with the checkout’s stable rules.
+**Unverified** items are end-to-end radio behavior, the number of
+affected users, and independent hardware testing. The demonstrated
+result is the header correction in both transmit paths. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/pci.c | 44 ++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ net/mac80211/tx.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/pci.c b/drivers/net/wireless/realtek/rtw89/pci.c
-index 8c3f4eb52cc5f..941fb5ca15b65 100644
---- a/drivers/net/wireless/realtek/rtw89/pci.c
-+++ b/drivers/net/wireless/realtek/rtw89/pci.c
-@@ -4766,6 +4766,49 @@ static const struct rtw89_hci_ops rtw89_pci_ops = {
- 	.rst_bdram	= rtw89_pci_reset_bdram,
- };
- 
-+static void rtw89_pci_d3cold_quirks(struct rtw89_dev *rtwdev, struct pci_dev *pdev)
-+{
-+	static const struct dmi_system_id d3cold_quirks[] = {
-+		{
-+			.ident = "ASUS EXPERTBOOK B3406CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "B3406CMA"),
-+			},
-+		},
-+		{
-+			.ident = "ASUS EXPERTBOOK B3606CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "B3606CMA"),
-+			},
-+		},
-+		{
-+			.ident = "ASUS EXPERTBOOK P3406CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "P3406CMA"),
-+			},
-+		},
-+		{
-+			.ident = "ASUS EXPERTBOOK P3606CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "P3606CMA"),
-+			},
-+		},
-+		{},
-+	};
-+	const struct dmi_system_id *match;
-+
-+	match = dmi_first_match(d3cold_quirks);
-+	if (!match)
-+		return;
-+
-+	rtw89_debug(rtwdev, RTW89_DBG_STATE, "Disable D3Cold on %s\n", match->ident);
-+	pci_d3cold_disable(pdev);
-+}
-+
- int rtw89_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct rtw89_dev *rtwdev;
-@@ -4791,6 +4834,7 @@ int rtw89_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	rtwdev->hci.rpwm_addr = pci_info->rpwm_addr;
- 	rtwdev->hci.cpwm_addr = pci_info->cpwm_addr;
- 
-+	rtw89_pci_d3cold_quirks(rtwdev, pdev);
- 	rtw89_check_quirks(rtwdev, info->quirks);
- 	rtw89_check_pci_ssid_quirks(rtwdev, pdev, pci_info->ssid_quirks);
- 
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 25a4050450058..65b4cb501ebce 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2983,7 +2983,7 @@ static struct sk_buff *ieee80211_build_hdr(struct ieee80211_sub_if_data *sdata,
+ 			fc |= cpu_to_le16(IEEE80211_FCTL_FROMDS |
+ 					  IEEE80211_FCTL_TODS);
+ 			/* RA TA DA SA */
+-			memcpy(hdr.addr1, sdata->deflink.u.mgd.bssid, ETH_ALEN);
++			memcpy(hdr.addr1, sdata->vif.cfg.ap_addr, ETH_ALEN);
+ 			memcpy(hdr.addr2, sdata->vif.addr, ETH_ALEN);
+ 			memcpy(hdr.addr3, skb->data, ETH_ALEN);
+ 			memcpy(hdr.addr4, skb->data + ETH_ALEN, ETH_ALEN);
+@@ -3333,7 +3333,7 @@ void ieee80211_check_fast_xmit(struct sta_info *sta)
+ 			fc |= cpu_to_le16(IEEE80211_FCTL_FROMDS |
+ 					  IEEE80211_FCTL_TODS);
+ 			/* RA TA DA SA */
+-			memcpy(hdr->addr1, sdata->deflink.u.mgd.bssid, ETH_ALEN);
++			memcpy(hdr->addr1, sdata->vif.cfg.ap_addr, ETH_ALEN);
+ 			memcpy(hdr->addr2, sdata->vif.addr, ETH_ALEN);
+ 			build.da_offs = offsetof(struct ieee80211_hdr, addr3);
+ 			build.sa_offs = offsetof(struct ieee80211_hdr, addr4);
 -- 
 2.53.0
 
