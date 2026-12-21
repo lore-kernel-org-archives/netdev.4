@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833879;
-	b=PcPkvJ9hAQa8KL/nU9ES/lyB/b84EB/guTKToVaLg5p6NGhdWMyBRwkVb1+OqAZAxSc2
-	 oxrOyQN+wmsTOz3Qfs6t5J1Xkg4iSAya2JntPduHc6pdfOyj8d0ffbRBFGk+evFd/TLAS
-	 bUTctZxXb5zowCTGWpz6Zeq8ATxpnX7J9hfU0bQiC7apwjDBfYqPcRqbKcp4K/qewf4cq
-	 t9DH/ycc72btBnp8/hrS3jPOB5f1830ZU1ajWx9GON5+n6A8IbX+xMr0JuhBC6mfEre27
-	 SqPbA8sAqMYaHjk8wu/XDkmW0g6bF3iCY0TUtOEHm6QyTGMoFGaJW11zJbzDBnmenHQ==
+	t=1797834287;
+	b=XglF0AVOFgREat6XQoLxnPUgZCfs8u07lw/cJ9i2z1sYP5DJKxEI2N10LRh8dbjt3Bo8
+	 1v92/hNtTp3DczfDVlS8zAL+n/bo31nYSjJ7xzM9ttaSFXvMnWe3n15UD5Vuwm0nzTBPy
+	 O3CIGN+c1XjQ8PYQRLo8m1TgnuVVSGclK8hNLLQjo/G7T+V6tlRiLizWW3amZ/AEOs/b8
+	 pF/OT+0OisZQQvd4QzhwLhUKnlfjNkeuQYKlg2OlJhREbfehKHJ7z4EEb45PqDIE2wmiq
+	 kVZfIF54XypAhNBD1VnnhYakrkQlAegpm356skfmAeCuZJMFSMMyi/tfPd2bYnkm3UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833879;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MuFfOe2GYi6TVorjdtPfSTGlMCgDjyznAX/wsB6xan4=;
-	b=muOtPw33jlSr3YsELWiBtdpD6hRhgsS6/kVAC3fiVwrJnP/qbbUKcbCANZfKKNhcGdYv
-	 o2g/C0l6y+eU7cFekF61VfsGIB5xCHXqvKHNjDruER4b6SgA5uBkZABcPJCD2woTq+Hqr
-	 ibbOlJps2xEEnyc9ua1DCIlg5v9bOIlCT3J8xhKtboI4grIy7ae3T+bZjwhRGiS4U3wkn
-	 QQh9uZgtm31FGVbFJJzPTlKlkzlIoiu4wAWNGM2XZEW+ZqAJ1DHcORXDrOQFUUayW3BP1
-	 0WuWTCwecAXW+9VB7hrMPx9E+cgICNs8uTfLmo+SDyv2Obto/ZUu2nCiV6nmXjnIunw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797834287;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=D0FsVGGFknssQ8huaqDs/m5+5q7ujE0xGBLLtqpDqyU=;
+	b=hyJ1IDlwY9ko7+Qqo2LwU42YcnWXJbcut+dOSUNHlUlK8MZF562s7JjlcQD/sB2v6I6q
+	 nddHYi5tEKzwrvvKKXH40dhdpBKlIkVRlKaW/HpR8mpdZmnxtzieMP38aoVd9AaeS8PBZ
+	 nYU2mLyYY3xbqzFm3b9zzLwnlOFdBMNIXdjHLbZ91Q69gllTNfVc6KcuNSxLfLCJnpfTU
+	 EyO4NDrsadzqLzkIo9M537DOxPBU2D1t4vh9HMYf9a/rvysEuEAoeSrJSiwrY6XIphHlD
+	 yrfUkAP1EyusKe0E4xxafGRTTIw4sK/GsOboEHqoiSlbLsAfKSPl8FO3jyPFo5/yAOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U1cGnaNz;
-	arc=none smtp.remote-ip=95.215.58.122
-Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW4n8wYe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501DA606A31A
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 06:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 501DA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D3E606A31A;
+	Mon, 21 Dec 2026 06:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U1cGnaNz
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MuFfOe2GYi6TVorjdtPfSTGlMCgDjyznAX/wsB6xan4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797833876; v=1; x=1798438676;
- b=U1cGnaNzF809RIiPnvOsuX/XdGSW8ebu0/xqhDn/B/JXjx9CaAHoIrAbCVfAycMNtrKyjkE8
- 7gQrJrwOuOYC4YP2XurcSUFHPt17rirO/FbelyCELB/lVKgDoGey/uHXlM7X4Yo1uSXVwLAOz2f
- gMMuRg/VuE00Ox+yKvIuworI=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7e9a5346f838b6f0;
-	Mon, 21 Dec 2026 06:17:56 +0000
-X-Mizu-Trace-ID: 7e9a5346f838b6f0
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	shunsheng1218@gmail.com,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] vhost/net: drop the second grace period from vhost_net_release()
-Date: Mon, 21 Dec 2026 01:17:50 -0500
-Message-ID: <20261221061750.960622-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <OS3PR01MB1025147507253B221DFADC180E7592@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <20261220-feat-vhost-net-release-gp-v1-1-a9609d0983d8@linux.dev> <OS3PR01MB1025147507253B221DFADC180E7592@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW4n8wYe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE01E1F000D9;
+	Mon, 21 Dec 2026 06:24:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797834286;
+	bh=D0FsVGGFknssQ8huaqDs/m5+5q7ujE0xGBLLtqpDqyU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WW4n8wYec7PVXoqS6sB4YkR0UKmh2m8ARZ2vMI2yGo/oGbMVGjvtbEj5dxE4WGc7G
+	 aMy1e5m5nKmzsp75Y8zUNywLf3ITw6u/X2tSOwaAVyPBtodJbhEKzHuNDWiix3OClt
+	 bWM+05lCDzKcOnYGWieAIEB3BdQ763tbSQoWeKlIcyg47F0ZlNI0gf0tAEpEjeTlbp
+	 u902vHuJHoxL6EVP269flqZtJdNl9H4gixuTR8ZYHS7cPBxLtoLvn/DHu1m9Wx82DM
+	 EacMqjltUOgBhC/X0TRDJp7++Rp6cEjsI5cURcx4ytMxhm7Iie95D5/6McFDheLpga
+	 MuDpDFX+Y7Q7g==
+Subject: Re: [PATCH] net: fix xmit recursion stack overflow on 32-bit
+From: netdev-bot+sashiko@kernel.org
+To: tristmd@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, maheshb@google.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org, tristan@talencesecurity.com
+Date: Mon, 21 Dec 2026 06:24:45 +0000
+Message-ID: <179783428544.3147.4465424057985031208@kernel.org>
+In-Reply-To: <20261217152434.3619277-1-tristmd@gmail.com>
+References: <20261217152434.3619277-1-tristmd@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,25 +63,180 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 06:11:41 +0000, Jiaming Fan wrote:
-> This makes vhost-net depend on the grace period itself, not just on
-> safe worker destruction.
->
-> A small suggestion: can we document that guarantee in
-> vhost_dev_cleanup()? To prevent someone from accidentally damaging it
-> in the future
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Agreed. The patch only notes the dependency in vhost_net_release(),
-while the grace period itself is the synchronize_rcu() under "if (sync)"
-in vhost_workers_free(), whose comment only mentions the lockless work
-queuers and the vsock RESET_OWNER path.
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-v2 will add there that vhost-net also relies on it to cover the
-zerocopy callbacks that dropped their last ubufs reference in
-vhost_net_flush(), so that it is not dropped or deferred without
-another way to wait for them.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Qiliang
+- [High] By the commit message's own figures, a limit of 4 still
+  overflows the 8K stack it is meant to protect.
+- [Medium] The `THREAD_SIZE <= 8192` condition lowers the transmit
+  nesting allowance from 9 to 5 levels in production kernels on every…
+- [Medium] On every THREAD_SIZE <= 8K build (and KASAN builds),
+  XMIT_RECURSION_LIMIT is now 4.
+- [Low] net: Fixes trailer cites ipvlan check-in instead of 11a766ce915f
+
+--
+
+net: fix xmit recursion stack overflow on 32-bit
+
+This patch lowers XMIT_RECURSION_LIMIT from 8 to 4 whenever THREAD_SIZE is
+8K or less. The CONFIG_KASAN case already used 4. The goal is to stop the
+ipvlan/IPVS NAT xmit recursion loop from overflowing the 8K x86_32 stack,
+which has no guard page.
+
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index e7a91d3febc04..54e88085a4c67 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -3710,7 +3710,7 @@ struct page_pool_bh {
+>  };
+>  DECLARE_PER_CPU(struct page_pool_bh, system_page_pool);
+>  
+> -#ifdef CONFIG_KASAN
+> +#if defined(CONFIG_KASAN) || THREAD_SIZE <= 8192
+>  #define XMIT_RECURSION_LIMIT	4
+
+[Severity: Low]
+The Fixes: tag points at 2ad7bf363841 ("ipvlan: Initial check-in of
+the IPVLAN driver."), but nothing under drivers/net/ipvlan/ is
+touched here. The patch changes the core XMIT_RECURSION_LIMIT that
+dev_xmit_recursion() checks in __dev_queue_xmit(). The commit message
+itself says macvlan and bonding can drive the same loop, so this is
+not an ipvlan-specific bug.
+
+The ipvlan check-in did not add or change XMIT_RECURSION_LIMIT. The
+non-KASAN limit was raised from 3 to 10 by 11a766ce915f ("net:
+Increase xmit RECURSION_LIMIT to 10."). When fb7861d14c8d ("net:
+core: reduce recursion limit value") later trimmed it from 10 to 8,
+it cited that same commit in its own Fixes: tag.
+
+Should the trailer be the following instead?
+
+Fixes: 11a766ce915f ("net: Increase xmit RECURSION_LIMIT to 10.")
+
+As written, the tag points stable backport tooling and anyone reading
+the history at the ipvlan driver. That also implies the stack depth
+problem started with ipvlan, rather than with the core limit that
+this patch is lowering.
+
+[Severity: High]
+Using the commit message's own numbers, does a limit of 4 keep this loop
+inside an 8K stack?
+
+dev_xmit_recursion() only trips when the counter is strictly greater than
+the limit:
+
+include/linux/netdevice.h:dev_xmit_recursion() {
+	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) >
+			XMIT_RECURSION_LIMIT);
+}
+
+__dev_queue_xmit() also runs the check before it increments the counter:
+
+net/core/dev.c:__dev_queue_xmit() {
+    ...
+		if (dev_xmit_recursion())
+			goto recursion_alert;
+    ...
+			dev_xmit_recursion_inc();
+			skb = dev_hard_start_xmit(skb, dev, txq, &rc);
+			dev_xmit_recursion_dec();
+    ...
+}
+
+So counter values 0 through 4 pass. Five full levels of this chain still
+run:
+
+ipvlan -> ip_local_out -> IPVS -> ip_output -> neigh_resolve_output ->
+__dev_queue_xmit
+
+The sixth entry then pushes its own __dev_queue_xmit() frame and calls
+net_crit_ratelimited() at recursion_alert, at the deepest point of the
+stack. Commit 7f1de03e3103 states the same rule: a limit of 4 permits 5
+levels of nesting and blocks the 6th.
+
+The commit message says:
+
+    XMIT_RECURSION_LIMIT is 8, so the check fires after 9
+    entries: 9 * 1.4K + ~2K initial chain = 14.6K, far exceeding the 8K
+    thread stack.
+
+The same formula with the new limit gives 5 * 1.4K + ~2K = ~9K. That is
+still more than the 8K THREAD_SIZE on x86_32, and without VMAP_STACK the
+overflow would still corrupt memory silently.
+
+The THREAD_SIZE <= 8192 test also covers 4K-stack configurations. Those
+get the same 5 levels, so the shortfall there is larger.
+
+The ~1.4K per level figure appears to come from the objdump measurements
+on a non-KASAN x86_64 kernel in commit 7f1de03e3103. Was it re-measured on
+x86_32?
+
+Has the overflow been reproduced, and has it been confirmed gone with this
+patch? Per-level stack cost also depends on the path taken (netfilter
+rules, encapsulation), so a fixed nesting count may not bound stack use
+here.
+
+[Severity: Medium]
+The THREAD_SIZE <= 8192 test applies to every 8K-stack architecture, not
+only to x86_32 without VMAP_STACK. That includes arm32, which can select
+HAVE_ARCH_VMAP_STACK, and also ppc32, mips32, sparc32, csky, nios2, sh,
+m68k and others.
+
+On those production kernels, the allowed no-queue transmit nesting drops
+from 9 levels to 5. Anything deeper now ends at recursion_alert in
+__dev_queue_xmit() with "Dead loop on virtual device" and
+SKB_DROP_REASON_RECURSION_LIMIT.
+
+Commit 7f1de03e3103 measured 5 levels in the VXLAN/VRF selftests (VRF ->
+VLAN SVI -> bridge -> VXLAN -> veth), so a limit of 4 leaves no headroom.
+MAX_NEST_DEV is still 8, so users can still build deeper stacks, and those
+will now fail at transmit time.
+
+Should the commit message mention this behavior change? The patch carries
+a plain Cc: stable@vger.kernel.org. The earlier KASAN-only version of this
+change used stable+noautosel and said there was no behavior change for
+production kernels.
+
+[Severity: Medium]
+Should IP_TUNNEL_RECURSION_LIMIT be adjusted along with this? It is
+defined in include/net/ip_tunnels.h:
+
+/* Recursion limit for tunnel xmit to detect routing loops.
+ * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
+ * recursion involves route lookups and full IP output, consuming much
+ * more stack per level, so a lower limit is needed.
+ */
+#define IP_TUNNEL_RECURSION_LIMIT	5
+
+On KASAN and THREAD_SIZE <= 8K builds, the tunnel limit (5) is now higher
+than the general limit (4). That is the reverse of what the comment says,
+and the (8) in the comment is no longer accurate for these builds.
+
+Both limits use the same counter. iptunnel_xmit() and ip6tunnel_xmit()
+check dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT and increment the
+counter themselves.
+
+__dev_queue_xmit() only checks and increments the counter in the no-queue
+branch. The qdisc branch (__dev_xmit_skb() -> sch_direct_xmit()) does
+neither.
+
+So a chain of qdisc-backed tunnel devices is bounded only by
+IP_TUNNEL_RECURSION_LIMIT. An example is gretap over gretap, which can be
+built from a user namespace. That still allows 6 tunnel levels on 8K
+stacks, and each tunnel level costs more stack than the ~1.4K level that
+this patch treats as unsafe to allow 9 times.
+
+Could that path still overflow the stack on the configurations this patch
+targets?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217152434.3619277-1-tristmd%40gmail.com
