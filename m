@@ -1,66 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874650;
-	b=Vkt7Uo27zX4zqyEh7Mo5438b/d/PTZpg3FgWfGot20MQ7lS7Qqfbu3xhTtUaDXhFDGNh
-	 zYr2F4WgfF0aKKUlgoghTZ42NJCc/0nH2CvEKSvLGKmfWF3XW75gZkQYovH56vIVX1NRX
-	 yptqmsaMVoW4LuW8c5IEWAT9xW63DKWdg4UyQ4mJGy4Sw3AgXMpkcuNa4LuC9+YUC2N7F
-	 nbqkmaSm8lUVwdumDd01h2ePofZeLsSqzV0ndttGIRNPEYrBJFJP7aTbtuC1ik8xprMWS
-	 DazNzw3qexXnYxpn0sX8/+B8U4T16nrlf4dkjqJGsPBiuBMHoCqa92eHmXou986UOig==
+	t=1797874658;
+	b=MiYmjx/25YBgTw/f1iwAfzsWG1Cjg2Puwe2UfqyehJ+kzmbOgMRpgo8LrJcDanSwRqZ8
+	 Hewvi/xoTc3hL+Ae8qw3l2GRMavhzpSYA3wgi8ybVTAyqPEUGQzQoLyWZxpfVy/ESyLpZ
+	 1DwBSO1RDHq6TOJAL0XcTB/mj+FgYKOQUkgfDPZnbiPmwX1947qSfVUAGsG5AUw73+Jf9
+	 mwe30NoJNiORa0vcJ19GQEszcy2cOaAB7P9R7VgY+khLknk3OFneasyGEd6RK+6IJJyCh
+	 ftCiPVZrh7zcEO/v1eyrcxmsXdQncPb8t47j+yBJ1m9Vag/zXmLRkQJf3MyGDUx9GJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874650;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HpYRCpmdPt9Y3X13+5WowJRrCjaJjHQ4KxzL6/O4nPI=;
-	b=obunWs0NeG2fyl/3ZT1y4aD4qc++AdV3e1NkUAdHczvIit7bHTlxclkQxshSMX2+8SVP
-	 ZrK71AleFbb328hBJxSW8tmYH+zdcXGg2FP0kiwBP26rcKqAwXEvLM6GLiHqgrd8DA0nb
-	 cC8Ysbo/F1t1qMzyqR9nn4Yx4u4rkNl6dv3IXnV1IOe5yVaJzg8dsAiztXh0wdFY86mKv
-	 /Dk0rM7pOks3yQ85HlwDCBP0Qm8VXUdz0Nxibg/bz44nAzi0M79uU7tUtiF5ft9l7xEiP
-	 /+JGRcebV0ZrKnyXOEWxU+lZrmXsWlKROr6FVx4gmFRkQrCeSHbhFnmvA2R8lRbe7Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=+2SQgVCpf7Q14jABw9HnDIxWCUXfG3ofMPWH7WRPp3Y=;
+	b=g7+Nf7xjxSz4YNAqHtAmgFdT05+gk5D7FCftI+ip43KCdcJ4wa5PHjvqYkGPfh2EQHb+
+	 deZpFenQX5ahsVI6UqhlX2kW1Jkog5/9h9DI9QWUXAdTVWVumQO86/bmzv2reYccT8bdu
+	 fzS9G3JM/+hpm5rSPXrGXYSajcWz+oRtYhCa19lbb7KAWmqBEH20akiveqIFx+HAprm4a
+	 rP4/Ixy9doz+AJK4d+QbO1fUYJhYCwhJmVFOTX955mC7bMvBSTTbgq/3lFSYGeTdS8JTV
+	 m8pRXjHYblqmXeCUf6/QcEEqUegjYUcjx1j39/XlveqjrMBXPTlWZ5/Tvh49HhSCcNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezHj4FF0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHIkTTLj;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EAA6137BAC;
-	Mon, 21 Dec 2026 17:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204786081449
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 17:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 204786081449
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezHj4FF0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529021F000D9;
-	Mon, 21 Dec 2026 17:37:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874650;
-	bh=HpYRCpmdPt9Y3X13+5WowJRrCjaJjHQ4KxzL6/O4nPI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ezHj4FF0US3Wu9yweJmHIPIozxRl57IJ6sbMQI2BsYaEyf0O7JLPkVj3x4zO+/T3o
-	 nlWs79ga/XWzUdLD0jkNwIi4aBDq1PNwOUMK65+EZy5Kj9ULiVgFHU3+V5ip2Yxz5u
-	 O7EHhjzZjBhcCX4jOKKASc3ch6sPyQvkoEj+8DrFvb/c+ZexxDLBueVPWPaHSdNpJu
-	 lhlprBF83O/ZyBh3LbExLiU+2RjBiX3AHUTsHMs0yvwk4vyN+y0NabJ8I5+bHUwcDg
-	 cAfPm4wJpwk2/GmS7K7P1ix4cJz1q+ngObvE/jHYjaGz13nT4P113/kzQBIS8ujcS7
-	 o0D4F1CwGZaRQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: don't use bss_conf in NAN
-Date: Mon, 21 Dec 2026 12:01:40 -0500
-Message-ID: <20261221171316.1184659-785-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHIkTTLj
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso829593f8f.3
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 09:37:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797874656; x=1798479456; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+2SQgVCpf7Q14jABw9HnDIxWCUXfG3ofMPWH7WRPp3Y=;
+        b=WHIkTTLjFwO3PhvXO7FR7+SYSSm+9TAR6AjLhCm3VENAxC9XOuaH/eTom7rHhEqgry
+         DU/aUdncE0k6lPFUCKWZB6vnVv10dTOor/FI1aYT34/FoQpJTv/Dmn1ZUeM2BbR+8MTG
+         4z8ahcRD1iYlGvvhaER3zlIj+j3NypdsOa4g21jCCSeVg7Kj5jka5T2ZODBhDyloUl7g
+         XLpmynDoy3ThIhNj33wmz8cyVWAAtx6paZG2RtBkmNfOQstFXVUm0YoMIzsiav6UeU8H
+         Yv3S8M9fLC3A+/DgVPUXt8Qc/iXvwHTyw/im7+8VFm1XSVY1qBq1VWR1+Ity529D5HXx
+         iJsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874656; x=1798479456;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+2SQgVCpf7Q14jABw9HnDIxWCUXfG3ofMPWH7WRPp3Y=;
+        b=aeeUKKNjRMRgMyxCIZRPx4u+dQmlxKAdcRjocS0d991FBj6QJSDZfW4RzSGq6rqv58
+         js+vQdzR0jJXLZgqJ8HHJ7ld+JFMfilSwcVYYVVhSzaLX0vDHwrL05O1fTirrdYfRODb
+         A2xzhxPX8byVqbgkkjzb5oMskOqfsrkNK/wC+2u3iRFnxI7ohsY/iGAJ66QmkNMXaAnw
+         aYISXW6Xs7B4LEJKrK+qkvOft9cOQ2Jvi0aTc7vBvIaDZ0LX274yrEvTGnRnpme0whBV
+         nhgKmgJ1SBQN2ZyeqJLYqgPuLUBWvt5Ax0XnchYzgYRqwPaZ/oW26qI5wglqTW3oJfLD
+         cTTg==
+X-Gm-Message-State: AB4q+uG6EeXlT3I4XgQ3gQVO04p7eGiMJWuQXA/+dVMT/v7AIiWL5p5+
+	U2UaAWdF/Xum3A02JCoWczS9TFc/KKWZ5E9Wgbe6P80dlHq6cG44myo3ZeUpLg==
+X-Gm-Gg: AZFdTZfZnQLe/R3JAWzGtrFUgiuaRKzXY2R/EzjW1nguZ9nKbxrKIZFYFPUC30o6DMH
+	qISgNZuWKsTNOE5AsIZthwB8fegKqhJssjapFOSD6JLrqlV6RZJJ97GCOMX67G8icGzmSIXUHYo
+	NAxtp8a8cwwltwAyH+qtHdoHJCsrNm1d3Cp1jYoZOUfNO6L5jBHR9Ne8DQ9LQgPEjSgycvcJYaR
+	x3K83pGCRFz9EtzKFw1eUVBZAAYayCkDysbuS7W240Sg+ws8AJdPEnE/Re6J2UNKXUUlZekKkQA
+	bwiepafjXWeHac6W5CWpvDLYnzJiTmMLXfBSysTBRMsxEdcbsYCPW4Z+qEj3GITG4D6sFRAj5GQ
+	qek3lZw3eWQMLUHOxCqqWl9588Rnm0U1b9SOmVPZjOzfsoJi4cF0avV44STYaBs0G8nFEiQQq6W
+	gImLeORQwqzH/964DTjs2RzwXaH9eZsJo/vjsvb2z6NJflpeKLROziyygprsqcNqn7GNpb4F3yN
+	4EhaeZJtHOYjrV8RIf18rfIt1Y3dxhCURLkSYHQIZVj2LvHu2VaGZjCEDzVRL17thUX6cMUG4DR
+	WxRfC+ESrWa7OjREklrYfUbbKOSLDi978ITKV6iColiKwq83AkCRjt3eUs6NkTkVrE3IGjkA6Wd
+	l1RoXWmQ3tlK47gHWSYErP8RvblzyVFw=
+X-Received: by 2002:a05:6000:2007:b0:4ef:f1a5:6d41 with SMTP id ffacd0b85a97d-4eff1a56e4cmr4499991f8f.32.1797874656246;
+        Mon, 21 Dec 2026 09:37:36 -0800 (PST)
+Received: from archbook.localnet (46-126-188-148.dynamic.hispeed.ch. [46.126.188.148])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm7196672f8f.42.2026.12.21.09.37.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:37:35 -0800 (PST)
+From: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>
+To: netdev@vger.kernel.org
+Cc: willemdebruijn.kernel@gmail.com, davem@davemloft.net, dsahern@kernel.org,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ "Jonghyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+Subject:
+ Re: [PATCH net v4 1/2] udp: restore the network header before the encap error
+ handlers
+Date: Mon, 21 Dec 2026 18:37:34 +0100
+Message-ID: <8IyiVu4nQCukKfV-fZmR4w@gmail.com>
+In-Reply-To: <20261216155812.2796911-2-malhyuk97@gmail.com>
+References:
+ <20261216155812.2796911-1-malhyuk97@gmail.com>
+ <20261216155812.2796911-2-malhyuk97@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,215 +102,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+On Mittwoch, 16. Dezember 2026 16:58:11 Mitteleurop=C3=A4ische Normalzeit J=
+onghyuk Kim(MalHyuk) wrote:
+> From: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+>=20
+> __udp4_lib_err_encap() handles ICMP errors for UDP tunnels. It points
+> the network header at the IPv4 header quoted in the ICMP payload and the
+> transport header at the UDP header behind it, so the encap_err_lookup()
+> callbacks can match the tunnel on the quoted packet. Both stay there
+> across __udp4_lib_err_encap_no_sk(), where the FOU/GUE error handler
+> runs.
+>=20
+> gue_err() dispatches to the inner protocol's err_handler via
+> inet_protos[]. For IPPROTO_ICMP that is icmp_err(), which calls
+> ping_err() once the byte it reads as the ICMP type (here the first byte
+> of the quoted UDP source port) is not ICMP_ECHOREPLY. ping_err() then
+> queues a clone on the ping socket error queue with ip_icmp_error(), so
+> the chain is gue_err() -> icmp_err() -> ping_err() -> ip_icmp_error().
+>=20
+> Those handlers are otherwise reached from icmp_socket_deliver(), where
+> ip_hdr() is the received ICMP packet and IPCB(skb)->opt describes that
+> same packet. On the tunnel path the option offsets still describe the
+> ICMP packet while the network header has been moved to the quoted one.
+> The clone keeps the stale IPCB, so on recvmsg(MSG_ERRQUEUE):
+>=20
+>   - IP_RETOPTS runs __ip_options_echo(), which applies the ICMP packet's
+>     srr/rr/ts offsets to the quoted header and copies an option length
+>     read from there into the 40-byte optbuf on the stack in
+>     ip_cmsg_recv_offset(). The length byte comes from the sender, so up
+>     to 255 bytes are written past the buffer:
+>=20
+>       BUG: KASAN: stack-out-of-bounds in __ip_options_echo
+>       Write of size 255
+>=20
+>     and on a non-KASAN build "stack-protector: Kernel stack is corrupted
+>     in: ip_cmsg_recv_offset". An unprivileged task can reach this over
+>     lo once fou is built in and ping sockets are allowed.
+>=20
+>   - IP_RECVOPTS runs ip_cmsg_recv_opts(), which copies the ICMP packet's
+>     optlen bytes from just past the quoted header.
+>=20
+> gue_err() works off the transport header and does not read ip_hdr(),
+> and only the encap_err_lookup() callbacks need the network header on the
+> quoted packet. Put the network header back before
+> __udp4_lib_err_encap_no_sk() so ip_hdr() and IPCB(skb)->opt describe the
+> ICMP packet again, as on the plain ICMP path. The error handlers and the
+> queued clone then see a consistent header, and the echoed options are
+> the ICMP packet's own instead of an out-of-bounds read of the quoted
+> one.
+>=20
+> Found during static analysis of the callers that hand a stale
+> IPCB(skb)->opt to __ip_options_echo().
+>=20
+> Fixes: e7cc082455cb ("udp: Support for error handlers of tunnels with arb=
+itrary destination port")
+> Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+> ---
+>  net/ipv4/udp.c | 11 ++++++++--
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index 22eee4fdd5d8d..8fb7110de9756 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -753,11 +753,20 @@ static struct sock *__udp4_lib_err_encap(struct net=
+ *net,
+>  	}
+> =20
+>  out:
+> +	/* __udp4_lib_err_encap_no_sk() runs the FOU/GUE error handler, which
+> +	 * dispatches to the inner protocol's err_handler. Those handlers are
+> +	 * otherwise reached from icmp_socket_deliver() with ip_hdr() on the
+> +	 * received ICMP packet, and several of them read it. Only the
+> +	 * encap_err_lookup() callbacks above need the network header on the
+> +	 * quoted packet, so put it back before the dispatch; gue_err() works
+> +	 * off the transport header, restored afterwards.
+> +	 */
 
-[ Upstream commit c4286559de5af81ada13d948e3cdc567f764b255 ]
+This comment makes my brain leak out of my ears, as LLM-written comments
+usually tend to do.
 
-When we receive the TLC notif, we try to fetch the band from the vif
-link. However, in NAN we don't have the bss_conf (link_conf[0] is
-technically pointing to vif::bss_conf, but it doesn't point to a
-channel).
+e.g. this bit:
 
-For now we don't have a way to fetch the channel used by this TLC
-instance (a NAN station can have multiple), but in the future we will
-have a TLC object in the driver and then we will have a phy id in it.
+> Those handlers are otherwise reached from icmp_socket_deliver() with
+> ip_hdr() on the received ICMP packet, and several of them read it.
 
-For now, just take either the minimum between both lmacs or the only
-existing one.
+Is this relevant for a comment that describes why skb_set_network_header()
+is called before __udp4_lib_err_encap_no_sk()? Would it not be sufficient
+to simply specify that __udp4_lib_err_encap_no_sk() may run the inner=20
+protocol's error handlers, which require the quoted packet's network header?
+This sounds like it's describing the other path of a PoC exploit of the bug
+being fixed, and not a comment describing a non-obvious part of the code.
 
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260921233730.18fefde9f26d.I8bc0c16de230f3bd45b80101db0936f1e4aea516@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+Kind regards,
+Nicolas Frattaroli
 
-LLM Generated explanations, may be completely bogus:
+> +	skb_set_network_header(skb, network_offset);
+> +
+>  	if (!sk)
+>  		sk =3D ERR_PTR(__udp4_lib_err_encap_no_sk(skb, info));
+> =20
+>  	skb_set_transport_header(skb, transport_offset);
+> -	skb_set_network_header(skb, network_offset);
+> =20
+>  	return sk;
+>  }
+>=20
 
-## Analysis: wifi: iwlwifi: mld: don't use bss_conf in NAN (upstream
-c4286559de5af)
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `wifi: iwlwifi: mld`. The verb is "don't use",
-  which is an avoid-pattern. The stated intent is to stop deriving the
-  band from `bss_conf` for NAN stations in the TLC notification path.
-- **1.2** Tags: Reviewed-by Johannes Berg (wireless maintainer), a Link
-  to patch.msgid, and SoB from Miri Korenblit (iwlwifi maintainer, also
-  the author). There is no Reported-by, Fixes, Cc: stable or Tested-by.
-- **1.3** When a TLC notification arrives, the driver reads the band
-  from the vif link. A NAN vif has no usable `bss_conf`: `link_conf[0]`
-  points at `vif->bss_conf`, but that has no channel. The fix takes the
-  minimum over both LMACs, or uses the only LMAC.
-- **1.4** This is a hidden bug fix. The old path always hits a `WARN_ON`
-  for NAN data stations (shown in Phase 2).
 
-### Phase 2: Diff
-- **2.1** One file, `mld/tlc.c`, +7/−2 lines, in
-  `iwl_mld_get_amsdu_size_of_tid()`. It is a surgical single-file
-  change.
-- **2.2** Before: any station with `valid_links <= 1` takes the "one
-  link" branch and reads `vif->link_conf[link_id]->chanreq.oper.chan`.
-  After: `NL80211_IFTYPE_NAN_DATA` vifs skip that branch. They fall
-  through to the CDB branch (minimum of the 5G and 2.4G LMAC TXF sizes)
-  or, without CDB, to the single-LMAC branch.
-- **2.3** Category: logic error that triggers a `WARN_ON` plus a
-  possibly wrong FIFO limit.
-  - NAN data peers are non-MLD, so `valid_links` is 0 and the single-
-    link branch is taken.
-  - `link_conf[0]` is `&vif->bss_conf`, which is non-NULL.
-  - mac80211 never sets `bss_conf.chanreq` for NAN_DATA. NAN channels
-    live in `nan_channel->chanreq` in `net/mac80211/nan.c`, and `chan.c`
-    treats NAN_DATA as an invalid case for link channel use.
-  - Result: `WARN_ON(!link->chanreq.oper.chan)` fires on every A-MSDU
-    TLC notification for a NAN data peer. The band then defaults to 2
-    GHz, which picks the 2.4G LMAC FIFO size even if the NAN data link
-    runs on 5 GHz.
-- **2.4** The fix is obviously correct. Taking the minimum across LMACs
-  is the conservative choice and already exists in the driver for MLO.
-  It is gated on the vif type, so non-NAN paths are unchanged.
-  Regression risk is very low.
-
-### Phase 3: Git history
-- **3.1** The blamed lines come from d1e879ec600f9 (the original iwlmld
-  driver). The bug became reachable with bc2f28ead224b "add TLC support
-  for NAN stations". That commit is in v7.2 and v7.3 but not v7.1.
-  NAN_DATA itself was added in 0e8ec738a71ee.
-- **3.2** There is no Fixes: tag. The effective trigger is the NAN-
-  station TLC support, which is present in this tree.
-- **3.3** Patch 03/15 of the same pull (0a0e3d4923e03 "config TLC only
-  after attaching station to a link") is not in this tree. This fix does
-  not depend on it: `git apply --check` succeeds on v7.3.6.
-- **3.4** The author is the iwlwifi maintainer.
-- **3.5** No prerequisites. `NL80211_IFTYPE_NAN_DATA` and
-  `IWL_UCODE_TLV_CAPA_CDB_SUPPORT` both exist here.
-
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found it as `[PATCH iwlwifi-next 05/15]` in the
-  "iwlwifi updates - 2026-09-21" pull. It is v1 only, and the thread has
-  16 messages: cover letter plus 15 patches, with no replies, objections
-  or NAKs.
-- **4.2** Reviewed by Johannes Berg.
-- **4.3** No external bug report. The defect is evident from the code.
-- **4.4** The rest of the series is unrelated (fw TLV validation,
-  debugfs, DMI match, and so on), so this patch stands alone.
-- **4.5** A lore search for stable discussion found nothing relevant.
-  The search was noisy, so this is partly unverified.
-
-### Phase 5: Semantics
-- `iwl_mld_get_amsdu_size_of_tid()` has one caller,
-  `iwl_mld_handle_tlc_notif()`. It runs for each enabled TID whenever
-  firmware sets `IWL_TLC_NOTIF_FLAG_AMSDU`.
-- NAN data peers get TLC configured through `iwl_mld_config_tlc_nan()`,
-  which passes `max_amsdu_len`. So once a NAN data link carries traffic,
-  firmware A-MSDU notifications for those peers are expected.
-- Reachability: firmware with NAN capability, NAN support advertised by
-  `iwl_mld_nan_supported()`, and userspace setting up a NAN data
-  interface.
-
-### Phase 6: Local tree (v7.3.6)
-- The buggy code is present unchanged, and `iwl_mld_hw_set_nan()`
-  advertises `NAN_DATA` when firmware supports it.
-- The patch applies cleanly.
-- No other fix for this is in the tree.
-
-### Phase 7: Subsystem
-iwlwifi mld is an IMPORTANT, widely used Intel Wi-Fi driver. The NAN
-part is a newer, actively developed feature area.
-
-### Phase 8: Impact and risk
-- **Who:** iwlmld users with NAN-capable firmware who use NAN data
-  paths.
-- **Trigger:** every A-MSDU rate-scale update for a NAN data peer. The
-  `WARN_ON` repeats, and with `panic_on_warn` it crashes the system. It
-  can also apply the wrong LMAC TXF limit.
-- **Severity:** MEDIUM. Repeated WARN splats, plus a possibly oversized
-  A-MSDU limit on 5 GHz (that effect is unverified).
-- **Risk:** very low. Seven lines, limited to the NAN_DATA vif type,
-  conservative fallback.
-
-### Phase 9: Synthesis
-- **For:**
-  - It fixes a guaranteed `WARN_ON` in a feature that ships in this
-    tree.
-  - It is tiny and self-contained.
-  - It comes from the maintainer and was reviewed by Johannes Berg.
-  - It applies cleanly.
-  - It has no effect on non-NAN users.
-- **Against:**
-  - NAN data is a niche, new feature, and it is firmware-gated.
-  - There is no user report.
-  - The failure is a WARN rather than a hard crash.
-- **Stable rules:**
-  1. Correct: PASS.
-  2. Real bug: PASS (verified that the WARN path is hit).
-  3. Importance: PASS, borderline (WARN_ON trigger / wrong FIFO limit).
-  4. Small: PASS.
-  5. No new feature: PASS.
-  6. Applies: PASS.
-- No exception category applies.
-
-On balance this is a low-risk fix for a WARN_ON that will reliably fire
-in code shipped in this tree, so it is worth taking.
-
-### Verification
-- [Phase 1] Parsed tags: Reviewed-by Johannes Berg, Link, maintainer
-  SoB. No Reported-by or Fixes.
-- [Phase 2] Read `iwl_mld_get_amsdu_size_of_tid()` and
-  `iwl_mld_handle_tlc_notif()` in the local tree. The only caller loops
-  over TIDs on the AMSDU flag.
-- [Phase 2] `net/mac80211/nan.c` never touches `bss_conf`/`link_conf`.
-  NAN channels use `nan_channel->chanreq`, and `chan.c` lists NAN_DATA
-  under `WARN_ON` cases for link channel handling. So
-  `bss_conf.chanreq.oper.chan` is NULL for NAN_DATA.
-- [Phase 2] `iwl_mld_get_lmac_id()` without CDB returns
-  `IWL_LMAC_24G_INDEX`, so the non-CDB result is the same as before,
-  minus the WARN.
-- [Phase 3] `git blame`: the lines come from d1e879ec600f9.
-  bc2f28ead224b (NAN TLC) is in v7.2 and v7.3 but not v7.1.
-- [Phase 3] 0a0e3d4923e03 is not in HEAD and is not needed. `git apply
-  --check` of c4286559de5af succeeds on v7.3.6.
-- [Phase 4] `b4 dig`: patch 05/15 of the iwlwifi-next 2026-09-21 series,
-  v1 only. The saved thread has 16 messages and no replies.
-- [Phase 5] `iwl_mld_config_tlc_nan()` sets up TLC for NAN_DATA peers.
-  NAN_DATA is advertised in `mac80211.c` via `iwl_mld_hw_set_nan()`
-  behind `iwl_mld_nan_supported()`.
-- [Phase 6] `git describe HEAD` = v7.3.6. The code is present and
-  identical to the patch context.
-- UNVERIFIED: whether a wrong-LMAC A-MSDU limit causes a real TX failure
-  on 5 GHz NAN links; how widely NAN-capable firmware is deployed;
-  whether any stable-list discussion exists (lore search was
-  inconclusive).
-
-**YES**
-
- drivers/net/wireless/intel/iwlwifi/mld/tlc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-index b6c2fa3664cbc..1f5994f8be262 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-@@ -824,8 +824,13 @@ iwl_mld_get_amsdu_size_of_tid(struct iwl_mld *mld,
- 
- 	txf = iwl_mld_mac80211_ac_to_fw_tx_fifo(ac);
- 
--	/* Only one link: take the lmac according to the band */
--	if (hweight16(sta->valid_links) <= 1) {
-+	/*
-+	 * Only one link: take the lmac according to the band
-+	 * In NAN, we don't have a link_conf.
-+	 * TODO: once we have a TLC object, we can know better the band.
-+	 */
-+	if (hweight16(sta->valid_links) <= 1 &&
-+	    vif->type != NL80211_IFTYPE_NAN_DATA) {
- 		enum nl80211_band band;
- 		struct ieee80211_bss_conf *link =
- 			wiphy_dereference(mld->wiphy,
--- 
-2.53.0
 
