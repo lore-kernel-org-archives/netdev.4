@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874066;
-	b=jayBfdiaDWI8RggP+0jlSg+TbP+Ea+m2bHhI5IQI70wvfVxd8CygprAkjjcmwj5OB2uy
-	 LFh+B7bzAzheSHSRKyE12ujlctdoGQlT+QKf2DpvnjxEmhRyaXzQuhs6yyQdAh2zFPbbS
-	 Ller8g5+Kripj2gWGy0zcaGPIVCChLhQ+OsH9sTNE7VCxq5ScU4nlJahXzHSyx/9gkfq/
-	 oPeyp6rdiI+44S7ZC3HFbMv6SeXIeoIeQ4glmpGzxxBjcIen+LNeIJCNNp4hfF8xp/tQQ
-	 f+C60LP4OfSCnYo5a5N5JySw2ptPkKak/UJtHIR7Ul+7AVUsX5F/0/CxcJ5WWUHSObg==
+	t=1797874070;
+	b=or9Bwvhs7EBTOZhJLcxG1klIDAbhAlVkc4832VNjC+kaamFgEi/FOcRVvVJrzAIVvbkc
+	 3KLhQcF1w2QKFjuPVsCDc88RbcRQpecql9frlF25edM5MHS9HsEyRMheEJy6OJi4TPgLe
+	 EG9B78X3W+AuhVzzcspYoBs7lDR72IBYB+ZqVv59Owx6UDYKp/P9V4SJU1UYXJbUqipXs
+	 xYn0TUNPX+lmuqx47SFHS72Ee/gXBmXx1Cjozb9H5fImUsj0ZenUoncrMnXYKeCuKH7RO
+	 ljgEGa3iv3uFKzE/NfEHqOXpP3j0+SOkaeDE6kV0EgVPck4n98TluL2hwUhuE65PEJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=EPPMIw2fmjwFknLtW87hldz1FM6UHtoITwJWta7fxHk=;
-	b=EMcsONbEdD3VV82WEjkwl2DuThHva56ExThOQgVzJFubI5dagD54h4ha02NViswJNALh
-	 l9heWuXobeM+Ibb9tUn74r/+d6QSbagr4dSSBhkBKelchjgZ7RIP4rAkDJy5iRlQDopx4
-	 IBLjEO8X1zLBIFswzzszUXM682DgHIpS74SB0ReEN3BzCNC5iOL/z52wBLJ+r0vw+xeuF
-	 qNoHtN+5dW0E/9VtMzNW/KOpN5KJHCuqSzhiIekhJuccBxf3DJQM0HOHLFkt7ZnBiToC3
-	 MkPhRFRnt42KtPqUkx3qjgzfXkAQtNFqL4EdS1bKpBvLyD3FdVhs+VREx6UMZp9iQNg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=+mt/BS4nm0Ulv1opAWTdQBOiQoXkNxyh8mbvHQ5qy50=;
+	b=RbRAeqqbtf79m0Q6QvoYDVW9Oj7JKkDR0sJzutJQIGsRzKriapbiAUpaVFlJHCl/r955
+	 ZgrBRn4IQOOu3S5E6FT/v5g9Uf1UEYE2EKncSRpKZ0y2yJHvDHkuKhCiJpPF+YD1dun7q
+	 toWIU/TnJO1PYyZD/JD6XXhfOT74emu/utxGuZvhP0aQzpPTLQjE1NZnH3rnhBoviWs9X
+	 erpc/DYqTNfENttvZqrtnbh5ciVT7Xg+lkRJQnIrR3DL5BijzDrihjYSoS1p+oDWtJirJ
+	 vC3RfoUvCmt1PNC95z80Eo/yDcK0mM/PshczvRWAG6SZGTb7SdvLPD2TenbufWnwn9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHV0QBu1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqdrsIlz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8933D60DEEEE;
-	Mon, 21 Dec 2026 17:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41F060768B0;
+	Mon, 21 Dec 2026 17:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHV0QBu1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF3A1F008B5;
-	Mon, 21 Dec 2026 17:27:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqdrsIlz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336CA1F008B5;
+	Mon, 21 Dec 2026 17:27:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874066;
-	bh=EPPMIw2fmjwFknLtW87hldz1FM6UHtoITwJWta7fxHk=;
+	s=k20260515; t=1797874070;
+	bh=+mt/BS4nm0Ulv1opAWTdQBOiQoXkNxyh8mbvHQ5qy50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHV0QBu1rTuXPyOWWTSXGTuzi+gQdNcSNXw/pemPbE/dCCxev41X4EYGK7fLiEm8n
-	 cVlKDIqS2V2cEt48EcQpq9Te79qYhwFNoAR3BOaOeBJxCpNcYeGObmT8JfDcilQxM5
-	 fGAHYeqycK98vYH+ESbt0Z8XsnPSxXUlve7uhEhXxs3b1ZnpI2uHFGHnC54eDkkTrN
-	 7zmVTvezt+5zwNLOas4Iny3tMa/l7+e8Ye+7aFETeoEh/xUyM0DYsiT/Kh2DgGr7YU
-	 ApKZLhGY6DWp6wr1zH1OiDOzVTePXhzCLTq32Ovh9mXAUDu0wIZZrAXMwIPSrfGZcA
-	 z9ju34iR0KcQg==
+	b=nqdrsIlzUZ0tYulLp2Owz/gqbd2WIUZLgNpdNg6qFcRHniIGKMb/ErSbfi+66IGMG
+	 ycltVjoXUhyCEJskSqIh6Pr9yQ3mtX/6HWXPZDhd9b4AqdunFvpB6qFflJ2qNNStxM
+	 HspdsMsBgi0dHP59xhFn3q/T9FmxosRoNMPpKIOq0/ykOrSsZT8Ce2rbkmY7s/VV0i
+	 wYpdgnh9kyBliOg1AXBWpq4HUEVHWBKtm31z7gdsv9epoiACdYilzSBhXGMVWFnl3p
+	 5WID3/TH3iFb48DhpPMn59rBEs/VTFDugdL+QmgPuY1DS2YG6IIp7hDPe+pZg3WROZ
+	 bst6IzX8ToxUA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Abdifatah Suruur <suruurism@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	hkallweit1@gmail.com,
+	quic_subashab@quicinc.com,
+	quic_stranche@quicinc.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	pabeni@redhat.com,
+	kuba@kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: sfp: ignore LOS also on Hisense GPON modules
-Date: Mon, 21 Dec 2026 11:56:16 -0500
-Message-ID: <20261221171316.1184659-461-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: qualcomm: rmnet: require CAP_NET_ADMIN in the real device netns for config ops
+Date: Mon, 21 Dec 2026 11:56:18 -0500
+Message-ID: <20261221171316.1184659-463-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,320 +70,407 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marek Behún <kabel@kernel.org>
+From: Abdifatah Suruur <suruurism@gmail.com>
 
-[ Upstream commit 0fd5dfa99cfc7555fe7eb034136e0bad12c5e2c1 ]
+[ Upstream commit 26ee8cd69d46a14b37ba5e512084fe80d730127a ]
 
-Similar to commit 87d126852158467a ("net: sfp: improve Huawei MA5671a
-fixup"), in order to be able to communicate with the module for
-configuration even if the fiber is not connected, apply also the
-sfp_fixup_ignore_los() fixup to the following SFP modules:
+An rmnet device may be created with its real device in a different
+netns than the rmnet device itself (rmnet_newlink() resolves it in
+link_net), and the config paths below only check CAP_NET_ADMIN against
+dev_net(dev), while mutating rmnet port state attached to the real
+device:
 
-  Hisense-Leox LXT-010S-H
-  Hisense ZNID-GPON-2311NA
-  HSGQ HSGQ-XPON-Stick
+- rmnet_changelink() rewrites the endpoint mux table and
+  port->data_format and, via rmnet_vnd_update_dev_mtu(), can shrink the
+  MTU of the rmnet endpoint netdevs.
+- rmnet_add_bridge() and rmnet_del_bridge(), reachable via
+  ndo_add_slave/ndo_del_slave through RTM_SETLINK IFLA_MASTER, flip
+  port->rmnet_mode and port->bridge_ep on the real device's port; with
+  bridge_ep pointing at a caller-owned device, rmnet_rx_handler() then
+  forwards real-device ingress frames to it.
+- rmnet_set_coalesce() rewrites the port aggregation parameters via
+  ETHTOOL_SCOALESCE (ioctl) or ETHTOOL_MSG_COALESCE_SET (netlink),
+  whose capability checks likewise only cover dev's netns.
 
-Note: tested only on the Hisense-Leox LXT-010S-H module, but applying to
-all three modules, since they were all added in the same
-commit 95aca8602ef70ffd ("net: sfp: add quirks for Hisense and HSGQ GPON
-ONT SFP modules"), which says they are all based on the same chipset
-Realtek RTL960x.
+A caller privileged only in the rmnet device's netns can therefore
+rewrite the shared cellular data-path state owned by another netns, and
+steer its ingress traffic.
 
-Signed-off-by: Marek Behún <kabel@kernel.org>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20260924115055.196631-1-kabel@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Gate the rtnl paths with rtnl_dev_link_net_capable(), matching the
+"require CAP_NET_ADMIN in the device netns for changelink" series
+(vxlan/geneve, CVE-2026-68432), and gate the ethtool setter with
+ns_capable() in the real device netns, mirroring the check dev_ethtool()
+already applies to dev's netns.  Report the new rejections through
+extack where one is available.
+
+The gates cover the configuration paths only.  Teardown (RTM_DELLINK
+reaching rmnet_dellink(), and rmnet_config_notify_cb() unregistering
+the bridge when the slave device is deleted) is intentionally left
+ungated: link deletion is normal netdev lifecycle behaviour, and the
+changelink series this matches (vxlan/geneve, CVE-2026-68432) gated
+only the configuration paths.
+
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915195642.1912-1-suruurism@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0fd5dfa99cfc` to the checked-out v7.3.6 tree.** With the
-fiber disconnected, optical loss of signal (LOS) can keep the host from
-reaching the GPON module for configuration. The patch fixes that on the
-tested Hisense-Leox LXT-010S-H by changing one callback in its existing
-quirk entry. It makes the same change for two related modules. All
-prerequisites are present, the patch applies cleanly, and the patched
-driver object compiles. The main uncertainty is hardware behavior on
-those two untested models.
+**Backport `26ee8cd69d46` to the checked-out v7.3.6 tree.** An
+administrator of an rmnet endpoint can change shared port state
+belonging to a backing device in another network namespace. The clearest
+consequence is that the port’s bridge configuration determines where
+real-device ingress traffic goes. The patch checks authority over the
+backing device before changing that state. It applies cleanly, the
+patched driver compiles, and all 34 isolated checks of the permission
+logic passed.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `net: sfp`. Action `ignore`. Extend the
-existing workaround so optical LOS no longer blocks host-side
-configuration on three named GPON modules. |
-| 1.2 Tags | `Signed-off-by: Marek Behún <kabel@kernel.org>` ·
-`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:
-https://patch.msgid.link/20260924115055.196631-1-kabel@kernel.org` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`,
-`Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailer. The author
-records his hardware test in the body. |
-| 1.3 Body | The author reports that configuration requires
-communication with the module even when the fiber is disconnected. He
-tested the LXT-010S-H and cites the common Realtek RTL960x chipset
-family as the reason to include the ZNID-GPON-2311NA and HSGQ-XPON-
-Stick. The message identifies the Huawei precedent and the original
-three-device quirk. It gives no affected kernel version or crash report.
-|
-| 1.4 Hidden fix | The user-visible fault is explicit. An optical-side
-condition prevents use of the host-side management link. |
+| 1.1 | **`net: qualcomm: rmnet` · `require`**. Require `CAP_NET_ADMIN`
+in the user namespace that owns the backing device’s network namespace
+for four configuration callbacks. |
+| 1.2 | `Reviewed-by: Simon Horman <horms@kernel.org>` · `Signed-off-by:
+Abdifatah Suruur <suruurism@gmail.com>` · `Reviewed-by: Subash Abhinov
+Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>` · `Link:
+https://patch.msgid.link/20260915195642.1912-1-suruurism@gmail.com` ·
+`Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. These are all the
+trailers. There is no `Tested-by`, independent `Reported-by`, `Fixes`,
+`Acked-by`, or stable Cc in the commit. |
+| 1.3 | The message identifies a mismatch between the device on which
+the caller is authorized and the device whose port is modified. It
+describes changes to mux routing, endpoint MTUs, bridge forwarding, and
+aggregation. It gives no affected release, crash trace, or runtime test
+result. Its CVE reference concerns the earlier VXLAN/Geneve work. |
+| 1.4 | This is an explicit authorization fix. The protected writes and
+their effects are visible in the local source. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/phy/sfp.c`, with 3 additions
-and 3 deletions in one hunk of `sfp_quirks[]`. No function body changes.
-|
-| 2.2 Before and after | The `Hisense-Leox` / `LXT-010S-H`, `Hisense` /
-`ZNID-GPON-2311NA`, and `HSGQ` / `HSGQ-XPON-Stick` entries each switch
-from `sfp_fixup_ignore_tx_fault` to `sfp_fixup_ignore_tx_fault_and_los`
-during module probe. All three retain `sfp_quirk_2500basex`. |
-| 2.3 Mechanism | The combined helper calls the existing TX-fault fixup,
-masks `SFP_F_LOS`, and clears both LOS-polarity flags in the driver’s
-cached EEPROM options. The link-state check then treats LOS as
-unavailable and can signal host-side link-up. |
-| 2.4 Quality and risk | Three exact vendor/part matches bound the
-change. The main behavioral trade-off is that a later optical LOS
-transition also ceases to drive the SFP link down on those models. |
+| 2.1 | `rmnet_config.c` **+20/−1** and `rmnet_vnd.c` **+10/−1**. Five
+hunks touch four callbacks and one include block, all within rmnet. |
+| 2.2 | `rmnet_changelink()` now checks permission after validating the
+backing device and before accessing its port. `rmnet_add_bridge()`
+checks before registering or linking the slave. `rmnet_del_bridge()`
+checks before looking up the slave port and unregistering the bridge.
+`rmnet_set_coalesce()` checks before validating or writing aggregation
+settings. The remaining hunk includes the capability and netlink
+headers. |
+| 2.3 | This is a missing authorization check on normal configuration
+paths. All four callbacks return `-EPERM` on denial. The three with an
+extack argument can report the reason. |
+| 2.4 | Both bridge callbacks use `slave_dev` as the device the request
+was authorized against. That matters especially on removal, where
+rtnetlink obtains the existing master through the device relationship.
+The checks precede the protected mutations and add no locks,
+allocations, or per-packet work. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `git blame` attributes all three TX-fault-only entries to
-John Pavlick’s `95aca8602ef7`. Ancestry checks place their first
-mainline release at v7.0, after v7.0-rc7. |
-| 3.2 Origin | There is no `Fixes` trailer. I checked both commits cited
-in the body. `95aca8602ef7` added 2500BASE-X support and the TX-fault
-workaround for the three RTL960x modules. `87d126852158` introduced the
-combined helper for offline configuration of the Huawei MA5671A. Both
-are ancestors of local `HEAD`. |
-| 3.3 Related history | Subsequent local changes include prefix matching
-and quirks for other devices. The three target entries still use exact
-matches and the original callback. |
-| 3.4 Author | Marek Behún is a recurring SFP contributor. His prior
-changes include the Lantech LOS quirk (`86a8e8e0ddbc`) and Ubiquiti SFP
-fixes (`adcbadfd8e05`, `eeee5a710f26`). `MAINTAINERS` lists Russell King
-for SFP module support. |
-| 3.5 Dependencies | The table entries and the combined helper are the
-code prerequisites. Both exist here. The upstream parent also has an
-unrelated XikeStor quirk, which the candidate does not use. |
+| 3.1 | Blame and release-tag ancestry place bridge support at
+`60d58f971c10` in v4.15, the changelink callback at `23790ef12082` in
+v4.16, and the aggregation setter at `db8a563a9d90` in v6.3. The
+distinction for changelink matters: its original implementation looked
+up the lower device in the endpoint’s namespace. `1eb1f43a6e37` switched
+it to the stored `priv->real_dev` in v5.6. All are ancestors of this
+checkout. |
+| 3.2 | The final commit has no `Fixes` trailer. I also checked the
+three commits named in v7. The bridge and aggregation commits introduced
+those operations. `2abb5792387e` revised existing mux-update logic and
+is also present locally. |
+| 3.3 | Recent local file history includes `4fa0619d039f` for endpoint
+lookup under RTNL and `d00c953a8f69` for endpoint lifetime during
+deletion. Neither adds the missing permission check. |
+| 3.4 | The bounded Qualcomm Ethernet history search found no earlier
+commit by Abdifatah Suruur before this patch. Subash Abhinov
+Kasiviswanathan, who reviewed it, is a listed rmnet maintainer and
+authored the original bridge and changelink code.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22618) |
+| 3.5 | The required helper came from `8165f7ff57d9` and is declared,
+implemented, and exported in v7.3.6. Local Geneve and VXLAN already use
+it. The rmnet change stands alone. [Helper
+implementation](/home/sasha/linux-cve/net/core/rtnetlink.c:2501) |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, a standalone `[PATCH net-next]` dated September 24,
-2026. The recovered thread contains the submission, Andrew Lunn’s
-review, and the netdev bot’s reply. It contains no objection, change
-request, or stable nomination. [Original submission](https://lore.kernel
-.org/netdev/20260924115055.196631-1-kabel@kernel.org/) |
-| 4.2 Recipients | The patch went to `netdev`, with Russell King, Marcin
-Nita, John Pavlick, Andrew Lunn, and the author copied. Lunn, listed as
-an Ethernet PHY library maintainer, supplied the review. [Review reply](
-https://lore.kernel.org/netdev/099ef2ac-a9d0-41db-9356-
-65205c79c21e@lunn.ch/) |
-| 4.3 Bug report | The linked submission is the first-hand source for
-the LXT-010S-H test. The thread identifies no independent reporter,
-affected-user count, or hardware test on either sibling model. |
-| 4.4 Series | `b4 dig -a` found only v1. Its patch ID matches the
-commit. No companion patch was identified. |
-| 4.5 Stable history | A model-name search recovered discussion of the
-original three-device quirk. I found no stable-specific rationale for or
-against this LOS change. The exact-subject stable archive query returned
-a server error, so the wider archive result is incomplete. |
+| 4.1 | `b4 dig` matched v8 by exact patch ID. `b4 dig -a` found v3–v8,
+and an author search recovered v1–v2 under the earlier `changelink`
+subject. Review expanded coverage to bridge operations and ethtool,
+corrected which device’s MTU changes, and corrected the bridge
+authorization target. V8 is the latest revision I found. [Final
+submission and revision notes](https://lore.kernel.org/netdev/2026091519
+5642.1912-1-suruurism@gmail.com/) |
+| 4.2 | `b4 dig -w` confirmed that both listed rmnet maintainers, Simon
+Horman, Jakub Kicinski, netdev, and LKML were included. Horman reviewed
+v7. Kasiviswanathan reviewed v8. [Horman’s review](https://lore.kernel.o
+rg/netdev/20260911104906.GC48209@horms.kernel.org/) |
+| 4.3 | V1 named the author as reporter. The linked thread is the patch
+discussion. I found no independent incident report, sanitizer report,
+affected-user count, or published runtime result. [Original submission](
+https://lore.kernel.org/netdev/20260813174727.14857-1-
+suruurism@gmail.com/) |
+| 4.4 | These were revisions of one patch. The prior tunnel-driver
+series supplied a helper already available locally. |
+| 4.5 | **There was an explicit objection to stable nomination.** The
+author Cc’d stable on v7. Kicinski requested removal of the stable and
+`Fixes` tags, saying “it’s not that deep.” V8 complied. His reply also
+requested shorter diagnostics and removal of comments. It identified no
+functional defect in the final checks. This weighs against backporting,
+but the local forwarding code establishes a concrete isolation impact.
+[Kicinski’s reply](https://lore.kernel.org/stable/20260914175550.4889da8
+7@kernel.org/) |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Affected code | Only `sfp_quirks[]` changes. The relevant existing
-functions are `sfp_lookup_quirk()`, `sfp_sm_mod_probe()`, the TX-
-fault/LOS fixups, and `sfp_sm_link_check_los()`. |
-| 5.2 Callers | Module insertion schedules a probe timeout.
-`sfp_sm_module()` handles that timeout and calls `sfp_sm_mod_probe()`,
-which matches the EEPROM vendor and part and invokes `quirk->fixup`
-under `st_mutex`. |
-| 5.3 Callees | The combined callback invokes the TX-fault and LOS
-helpers. Probe removes ignored bits from the hardware mask, and software
-polling also excludes them. With both LOS-polarity flags clear,
-`sfp_sm_link_check_los()` calls `sfp_sm_link_up()`. |
-| 5.4 Reachability | With the module present and the host interface up,
-`sfp_sm_main()` starts the module and checks LOS. Recognized active LOS
-enters `SFP_S_WAIT_LOS`; an active LOS event can also take an
-established SFP link down. The link-up path notifies the SFP bus and
-allows phylink to resolve the host link. This accounts for the
-configuration failure reported by the author. |
-| 5.5 Similar patterns | The local Huawei MA5671A entry already uses the
-identical combined helper. The Lantech 8330-265D independently uses the
-LOS-only helper. |
+| 5.1 | The affected functions are `rmnet_changelink`,
+`rmnet_add_bridge`, `rmnet_del_bridge`, and `rmnet_set_coalesce`. |
+| 5.2 | Rtnetlink dispatches an existing-link update through
+`.changelink`. Its master-management path invokes `.ndo_add_slave` and
+`.ndo_del_slave`. The ethtool ioctl and generic-netlink paths both
+dispatch to `.set_coalesce`. These are administrative configuration
+callbacks. [Rtnetlink master handling](/home/sasha/linux-
+cve/net/core/rtnetlink.c:3046) · [rmnet callback
+registration](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:165) |
+| 5.3 | Changelink updates the endpoint table and port format.
+`rmnet_vnd_update_dev_mtu()` can reduce **endpoint** MTUs. Bridge
+operations set or clear forwarding state that `rmnet_rx_handler()`
+consumes. `rmnet_map_update_ul_agg_config()` writes the real port’s
+aggregation parameters. [MTU update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:389) · [Ingress
+forwarding](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:185) ·
+[Aggregation writes](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c:686) |
+| 5.4 | `rtnl_newlink_create()` creates the endpoint in the target
+namespace, while `rmnet_newlink()` resolves the backing device in the
+link namespace. Later configuration uses the saved backing-device
+pointer. One qualification to the commit message: ethtool **netlink**
+accepts new rmnet aggregation values. The legacy ioctl reaches the
+setter but passes back the kernel-only aggregation fields obtained from
+the getter. [Device lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:120) · [Netlink
+setter](/home/sasha/linux-cve/net/ethtool/coalesce.c:582) · [Ioctl
+setter](/home/sasha/linux-cve/net/ethtool/ioctl.c:2184) |
+| 5.5 | Geneve and VXLAN use the same helper. It accepts an already-
+authorized same-network-namespace rtnetlink operation and otherwise
+checks `CAP_NET_ADMIN` against the link namespace’s owner.
+[Geneve](/home/sasha/linux-cve/drivers/net/geneve.c:2474) ·
+[VXLAN](/home/sasha/linux-cve/drivers/net/vxlan/vxlan_core.c:4445) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. All three entries select the TX-fault-only callback in
-this checkout. [Local quirk table](/home/sasha/linux-
-cve/drivers/net/phy/sfp.c:583) |
-| 6.2 Backport difficulty | `git apply --check --index` succeeded with a
-13-line offset. A second check using the wider supplied context also
-succeeded. No edit or prerequisite backport is needed. |
-| 6.3 Equivalent fix | The current table, helper bodies, LOS state
-checks, and path-limited history show no equivalent fix for these three
-entries in local `HEAD`. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+target files exactly match the candidate’s pre-patch blobs. All four
+affected callbacks are present. |
+| 6.2 | `git apply --check` passed without adjustment. I applied the
+patch to a temporary copy of the driver and built the combined x86-64
+`rmnet.o` against this checkout with `CONFIG_RMNET=m`. The checkout’s
+existing `.config` disables rmnet and user namespaces, so that
+configured image does not expose the issue. The source-tree decision
+covers supported builds that enable them. |
+| 6.3 | Inspection of the four callbacks, their core dispatch paths, and
+path-limited history found no equivalent real-device check. The
+previously added tunnel helper is available for use. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** — networking PHY/SFP support. The
-driver serves SFP cages, while this patch changes behavior for three
-module identities. |
-| 7.2 Activity | The latest 20 non-merge commits under
-`drivers/net/phy/` include active PHY, phylink, and module-quirk work.
-Blame still traces the target callbacks to their original addition. |
+| 7.1 | **IMPORTANT, driver-specific.** Qualcomm rmnet carries
+multiplexed cellular data. A single physical link can serve multiple
+logical data networks, so port-wide changes can affect traffic beyond
+one endpoint. [Driver documentation](/home/sasha/linux-cve/Documentation
+/networking/device_drivers/cellular/qualcomm/rmnet.rst:10) |
+| 7.2 | The driver is maintained and continues to receive fixes. Its
+last 20 local subsystem commits include endpoint lifetime, MAP frame
+validation, and receive-device fixes. The affected configuration
+operations are longstanding. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Hardware- and configuration-specific. The host must
-use `CONFIG_SFP` and a matching module. |
-| 8.2 Trigger | The host interface is up and the module presents active
-LOS while its fiber is disconnected. This is an ordinary offline-
-configuration scenario. The evidence establishes a physical trigger;
-unprivileged software-only triggering is unverified. |
-| 8.3 Severity | **MEDIUM** — loss of management access when configuring
-the device offline. The demonstrated impact is functional. |
-| 8.4 Balance | **High benefit for affected users, low regression risk
-overall.** The tested model regains an existing management capability.
-Exact matching limits exposure, while ignoring optical link-down
-indications is a real trade-off for the two models without direct test
-evidence. |
+| 8.1 | Affected deployments have rmnet enabled and an endpoint whose
+backing device is in a namespace under different administrative control.
+|
+| 8.2 | The caller needs endpoint-side network administration rights and
+an existing cross-namespace relationship. A caller without those
+endpoint-side rights is blocked by the core checks. The issue needs no
+timing race. Deployment frequency is unverified. |
+| 8.3 | **High security impact in an affected deployment.** The caller
+can change shared configuration, and bridge state controls where
+backing-device ingress is transmitted. The source establishes a loss of
+network isolation. No field incident or traffic capture was verified. |
+| 8.4 | **High benefit for exposed deployments, low backport risk.** The
+intended compatibility change is that administrators with endpoint-only
+authority receive `-EPERM` for operations affecting the backing port.
+The patch is confined to configuration callbacks. Device deletion and
+notifier-driven cleanup keep their existing lifecycle behavior. |
 
-### Phase 9 — Decision
+### Phase 9 — Stable decision
 
-**9.1 Record:** The local failure path, the author’s hardware test, the
-existing Huawei implementation, maintainer review, and the clean apply
-support backporting. The evidence against is the lack of hardware
-results for two models and the intentional loss of LOS-driven link-down
-on all three. The shared chipset family is documented; equivalent
-behavior across models and firmware revisions remains unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Existing helper implements
-the required behavior. The author tested one model, and the patched
-object compiled locally. |
-| Fixes a real user-visible bug | **PASS** | The author reports offline
-configuration access on the tested module, and the local state machine
-explains the failure. |
-| Important issue | **PASS** | Loss of access needed to configure
-hardware qualifies under the stable rules’ hardware-quirk provision. |
-| Small and contained | **PASS** | Three callback substitutions in one
-driver table. |
-| No new feature or API | **PASS** | The patch reuses existing callbacks
-for existing device entries. |
-| Applies to the local tree | **PASS** | Both dry runs succeeded without
-adjustment. |
-
-**9.3 Record:** Hardware-specific SFP quirk for existing devices. [Local
-stable kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9)
-
-**9.4 Record:** The verified management failure and narrow
-implementation justify taking the upstream patch as written for v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** concrete cross-namespace writes and forwarding
+consequences, exact source match, existing helper, two reviews,
+successful build, and isolated permission tests. **Against:** Kicinski
+explicitly discouraged stable nomination, and exposure requires a
+particular deployment topology. **Unverified:** deployment prevalence,
+field incidents, and end-to-end behavior on a running v7.3.6 kernel. |
+| 9.2 | **1. Correct and tested — PASS** at source, build, and isolated
+permission-test level. **2. Real bug — PASS** because endpoint authority
+reaches backing-port mutations. **3. Important — PASS** because ingress
+routing crosses an administrative boundary. **4. Small and contained —
+PASS**, 30 additions and two removals in one driver. **5. No new feature
+or API — PASS. 6. Applies locally — PASS**, clean application and
+successful object build. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 | No exception category is needed. This qualifies under the
+ordinary security-fix criterion. |
+| 9.4 | The demonstrated isolation failure and low integration risk
+outweigh the objection to stable nomination for this checkout. |
 
 ### Verification
 
-- **Phase 1.** Located the commit by exact subject in path-limited Git
-  history and read its full message and trailers. It matches the
-  supplied candidate. [Upstream
-  commit](https://git.kernel.org/netdev/net-next/c/0fd5dfa99cfc)
-- **Phase 2.** Checked `git show --numstat --patch`, the parent blob,
-  and the local callback bodies. Confirmed `+3/−3`, unchanged speed
-  callbacks, and both LOS operations. [Local fixups](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:374)
-- **Phase 3.** Ran targeted blame, inspected both cited commits, checked
-  release and `HEAD` ancestry, and searched file and author history.
-  These established the origin, first release, prerequisites, and author
-  experience.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read all three
-  recovered messages and cross-checked recipients against `MAINTAINERS`.
-  Direct web access failed and some archive queries returned server
-  errors. The recovered thread verifies the review; archive-wide absence
-  of other discussion is **unverified**.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace exact matching, timed probe,
-  hardware and software masks, LOS transitions, bus notification, and
-  phylink resolution. [Quirk lookup](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:668) · [Probe callback](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2677) · [LOS decision](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2153) · [Phylink
-  callback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:3924)
-- **Phase 6.** Checked `HEAD`, the Makefile version, local entries, path
-  history, and the diff against the upstream parent. Ran both apply
-  checks. Applied the patch to a temporary copy and compiled `sfp.o`
-  against the checkout’s prepared x86-64 headers with SFP and PHYLINK
-  enabled for that compilation. This was an object build; runtime
-  verification is limited to the author’s reported test.
-- **Phase 7.** Read the SFP and Ethernet PHY maintainer entries, SFP
-  Kconfig and Makefile, and the latest 20 non-merge PHY commits. [SFP
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:24913) · [SFP
-  configuration](/home/sasha/linux-cve/drivers/net/phy/Kconfig:73)
-- **Phase 8.** Cross-checked the author’s offline-configuration account
-  against both the startup wait and established-link down transition.
-  Hardware behavior on the ZNID-GPON-2311NA and HSGQ-XPON-Stick,
-  affected-user counts, and software-only triggering remain
-  **unverified**. [Link-state transitions](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2990)
-- **Phase 9.** Compared the verified scope, test coverage, hardware
-  impact, and apply results with the acceptance criteria in the
-  checkout’s stable rules.
+- **Phases 1–2:** Matched the supplied subject and trailers to the git
+  commit. Compared both pre- and post-patch blobs, inspected every hunk,
+  checked the per-file counts, and ran `git diff --check`.
+- **Phase 3:** Ran line-limited blame on both files, inspected
+  introducing commits, checked ancestry against `HEAD` and adjacent
+  release tags, and searched path-limited file, author, and helper
+  history. Checked reviewer roles in `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the revision
+  threads, and searched lore with `lei`. Direct web fetches failed. An
+  initial stable query timed out and a temporary inode shortage
+  interrupted some reads. The successful bounded stable-list query
+  returned ten messages, including Kicinski’s reply. The v7 mailbox was
+  read by streaming it. A later-author search found no newer revision
+  through November 27.
+- **Phase 5:** Semcode was unavailable. I traced registrations, callers,
+  capability checks, state writes, teardown, and the receive handler in
+  local source. I checked the ioctl and netlink aggregation arguments
+  separately.
+- **Phase 6:** Verified the tag, Makefile version, file blobs, helper
+  export, clean patch application, and compiled driver object. A
+  separate harness exercised the four patched callback prefixes with
+  mock namespace credentials and a sentinel before port access. All **34
+  cases passed**, including denial, authorized continuation, null extack
+  handling, and bridge removal with the master and slave in different
+  namespaces. The rmnet working files remained clean.
+- **Phases 7–9:** Checked Kconfig, `.config`, driver documentation,
+  recent subsystem history, and the local stable rules. The severity and
+  risk ratings are judgments based on those findings. The tests did not
+  exercise live hardware or a running kernel.
 
 **YES**
 
- drivers/net/phy/sfp.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ethernet/qualcomm/rmnet/rmnet_config.c    | 21 ++++++++++++++++++-
+ .../net/ethernet/qualcomm/rmnet/rmnet_vnd.c   | 11 +++++++++-
+ 2 files changed, 30 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 6bbb02117217a..96361584791b4 100644
---- a/drivers/net/phy/sfp.c
-+++ b/drivers/net/phy/sfp.c
-@@ -594,17 +594,17 @@ static const struct sfp_quirk sfp_quirks[] = {
- 	// can operate at 2500base-X, but reports 1000BASE-LX / 1300MBd in its
- 	// EEPROM
- 	SFP_QUIRK("Hisense-Leox", "LXT-010S-H", sfp_quirk_2500basex,
--		  sfp_fixup_ignore_tx_fault),
-+		  sfp_fixup_ignore_tx_fault_and_los),
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+index bed6f63facf25..8bf385ab44a90 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+@@ -312,6 +312,12 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
+ 	if (!rmnet_is_real_dev_registered(real_dev))
+ 		return -ENODEV;
  
- 	// Hisense ZNID-GPON-2311NA can operate at 2500base-X, but reports
- 	// 1000BASE-LX / 1300MBd in its EEPROM
- 	SFP_QUIRK("Hisense", "ZNID-GPON-2311NA", sfp_quirk_2500basex,
--		  sfp_fixup_ignore_tx_fault),
-+		  sfp_fixup_ignore_tx_fault_and_los),
++	if (!rtnl_dev_link_net_capable(dev, dev_net(real_dev))) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "request modifies device in another netns");
++		return -EPERM;
++	}
++
+ 	port = rmnet_get_port_rtnl(real_dev);
  
- 	// HSGQ HSGQ-XPON-Stick can operate at 2500base-X, but reports
- 	// 1000BASE-LX / 1300MBd in its EEPROM
- 	SFP_QUIRK("HSGQ", "HSGQ-XPON-Stick", sfp_quirk_2500basex,
--		  sfp_fixup_ignore_tx_fault),
-+		  sfp_fixup_ignore_tx_fault_and_los),
+ 	if (data[IFLA_RMNET_MUX_ID]) {
+@@ -441,6 +447,12 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
+ 	struct rmnet_port *port, *slave_port;
+ 	int err;
  
- 	// Lantech 8330-262D-E and 8330-265D can operate at 2500base-X, but
- 	// incorrectly report 2500MBd NRZ in their EEPROM.
++	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev))) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "request modifies device in another netns");
++		return -EPERM;
++	}
++
+ 	port = rmnet_get_port_rtnl(real_dev);
+ 
+ 	/* If there is more than one rmnet dev attached, its probably being
+@@ -489,7 +501,14 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
+ int rmnet_del_bridge(struct net_device *rmnet_dev,
+ 		     struct net_device *slave_dev)
+ {
+-	struct rmnet_port *port = rmnet_get_port_rtnl(slave_dev);
++	struct rmnet_priv *priv = netdev_priv(rmnet_dev);
++	struct net_device *real_dev = priv->real_dev;
++	struct rmnet_port *port;
++
++	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev)))
++		return -EPERM;
++
++	port = rmnet_get_port_rtnl(slave_dev);
+ 
+ 	rmnet_unregister_bridge(port);
+ 
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+index 4f0ddcedfa979..53802b485a813 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+@@ -4,9 +4,11 @@
+  * RMNET Data virtual network driver
+  */
+ 
++#include <linux/capability.h>
+ #include <linux/etherdevice.h>
+ #include <linux/ethtool.h>
+ #include <linux/if_arp.h>
++#include <linux/netlink.h>
+ #include <net/pkt_sched.h>
+ #include "rmnet_config.h"
+ #include "rmnet_handlers.h"
+@@ -240,9 +242,16 @@ static int rmnet_set_coalesce(struct net_device *dev,
+ 			      struct netlink_ext_ack *extack)
+ {
+ 	struct rmnet_priv *priv = netdev_priv(dev);
++	struct net_device *real_dev = priv->real_dev;
+ 	struct rmnet_port *port;
+ 
+-	port = rmnet_get_port_rtnl(priv->real_dev);
++	if (!ns_capable(dev_net(real_dev)->user_ns, CAP_NET_ADMIN)) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "request modifies device in another netns");
++		return -EPERM;
++	}
++
++	port = rmnet_get_port_rtnl(real_dev);
+ 
+ 	if (kernel_coal->tx_aggr_max_frames < 1 || kernel_coal->tx_aggr_max_frames > 64)
+ 		return -EINVAL;
 -- 
 2.53.0
 
