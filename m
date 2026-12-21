@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874172;
-	b=x763PA9lwCDMEwdxhR/kvx/8HxhzG+BCCbK8Da6akA9aTwhi4G0BlfBkkuuGoQXkLa7v
-	 /uhJvI9ynbMjhvt3z/15L6z+2XoAJstC9Dbn2EG+gSiNPrT30R3rNnVOjs9Aoc5nmrAAx
-	 aseE/zXDOXnuHkLw40DDWRi461EyamdG1mxjCSri5UFzuKNTHWHH984ekjMsTihTAdff0
-	 YZHcgP+KsAgScA6Zw6sMx+qICejzBQ5ZTbl51nWzDtjbnNqY3tm97dTXF0kiNDdakBoE4
-	 XEI0IFSy+xZJO//n2yx9kJmJqUDVo16NDzehXqM6w/PEUkh1pr9mZeyoAoqouz5+LCA==
+	t=1797874186;
+	b=DbYbul8ljcICE4KqpJI9Xo5MIIwIRGzsSwmRhU9DmG5PDMcKkDUWrduJl/x2AwQYXFyI
+	 9ecfb3KrJRZwmQCpnCJLKmyuuyEDWUMOfN8kcCc3gjulfYNNtpSW21/N9egcdC5OL0/dz
+	 T5M2UPlH2hxhXInLOeOiknBV+6XjhcEUKL7UfMereDRAp8IxhdNsfFIQTe3u2lKclNrhv
+	 Ur1gxpRX/DsSNUDT1j0vebfgJDYviBBsDOrYBbcY+m/AeLWg6/eOqomQe2qQtuKw/PXgu
+	 ZvmBHlB1ezx93oeodmx1rxShb/taJSV2j832CGMV3i92Odadurh7mFC5in5CDMxqfWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874186;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4oGpyn32Gg8chFNZoTmCHuooH7iJKkPgqYXoIfjUi5A=;
-	b=HTcNkDhikpFwdolP94bOwd8sj/KeWaO2eyvP3A47/Flboh2ZCQafMyjYGnhrTaSRY9sv
-	 NfppjRd/syVCRO8WMhvB6Sf6tIRgOcGI1wiqhGu6ikndCjsQvaIHZKZB+t/kZ1eejoygj
-	 weyN5dQEMDByhLzkc7I5/zieyk5VLIsiY+uBlRvWNku1W/hntqmQhrtnkyxxIEh754QS0
-	 WA25ECJ6+PjlzsrTue5AqkF5BOW9Ko7f/W5100F1FgZd9ce8vdK9yGnnWk1X3RYGUQY5s
-	 cBIzEEy51Frl1BrQT1B9QMrsKaVC5ennqDdlEesKhvTNhCqt4CV8/wuQ28FCj2DIhcw==
+	bh=sgxPBAvbkx/yvwzGcxpMOHACKXC7Qrl4fMvMJnldQV8=;
+	b=PqudhOOi8wN63TcILKSlFop3YG4Aikn9zcKGc9R/jisTRt++gFA5hwUwyZIhN4HQZNgk
+	 Hye2FJLk1goXp2sypKduNDrY+DmF++GGh82lm/T+enR3K+49IF3mT8IouKLgqboQ3Vxk2
+	 Q7GI/4P1djd1DrSB9Dq9Bp9PNyd/ZC2BTorXOOmf1VJILo2xZ6MSHtOEIG8AD+2U+4Ty9
+	 MHkMEKtGsCCRjZpnoxlbeLdlTbBIfpNgfrTjYVYz5mVL4WsjspAgHmkWbUk3dhg42HIrB
+	 bk2Un1nG1nALeXYkchj6XV80WwYTwLpolK60KrPal6LacPPjSP1Kctt8cK0NiPDkfHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnGFfeUk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E7PTwHF/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C0D6094BA1;
-	Mon, 21 Dec 2026 17:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB4960F2741;
+	Mon, 21 Dec 2026 17:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnGFfeUk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E26E1F000D9;
-	Mon, 21 Dec 2026 17:29:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7PTwHF/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4121F000DE;
+	Mon, 21 Dec 2026 17:29:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874171;
-	bh=4oGpyn32Gg8chFNZoTmCHuooH7iJKkPgqYXoIfjUi5A=;
+	s=k20260515; t=1797874186;
+	bh=sgxPBAvbkx/yvwzGcxpMOHACKXC7Qrl4fMvMJnldQV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TnGFfeUkVhUp64IsCIdsEhN8aEr8/ILFzd9GzBUeEzHEfVK7geSMH0n4h80j76XBC
-	 sVnhKNAB+7ZVqRBjD2lpdU3UXmEMnFFGM18ugvnUWmazAyOGKMLzEqw6uLy+h/f8ZW
-	 TH8KbFcRNzBgKLAQkLuE58pvQCvogAXvLxj6foUx20XgQzxJj+VegrnS9XFkvUQT5Z
-	 IjagNwSBC4l6mbKoMBSIY6P3wRHNedSLg1nUc1eA+hriM+w/ungo60Ezf5C6+Q1U8f
-	 YhBBxx5tV9Uwj0I7itrImv81U4Cv9KnRgYVbdHgfjeRm+JPNdK2ZH7cyIvQBGqC4x5
-	 pMMBMN2D20oVg==
+	b=E7PTwHF/Z7GEbhz++vJLR7WvjN8qHOCagoG6pFSata5dCLofMK/Nr8DYpmZlloll4
+	 lj1wvfPRkseS7mVLoP92MI+HopI0FrbGxJUnIJzgaOik74X40aaQvvAJbKZI1vBGca
+	 2JBg2BuqEw+0XMmwVpC1Bw4OAuowzJv67/Z5AetceMzukweBVtlqorYD/A7HaePXzj
+	 9H2XFccrLN5Yg+9M/BSc/33sz3tUC8mDPRjBuF58Q6urefzdZrseAXiUAh08MmOSb4
+	 zjTXOnxKD/CMkkpGmbfaqZKsL2sMkf+v4mz83o2Xmlv6NttEPQxFiXHZrFyfQtyL2D
+	 a7mcsCFYBwUKQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Tapio Reijonen <tapio.reijonen@vaisala.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Jerry Ray <Jerry.Ray@microchip.com>,
+	Tristram Ha <Tristram.Ha@microchip.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	woojung.huh@microchip.com,
+	UNGLinuxDriver@microchip.com,
 	andrew@lunn.ch,
 	f.fainelli@gmail.com,
 	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
+	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: mv88e6xxx: check the port when reading back a policy rule
-Date: Mon, 21 Dec 2026 11:57:13 -0500
-Message-ID: <20261221171316.1184659-518-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: dsa: microchip: enable the SGMII port of the KSZ9897S
+Date: Mon, 21 Dec 2026 11:57:20 -0500
+Message-ID: <20261221171316.1184659-525-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,309 +81,482 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
 
-[ Upstream commit e3624f5eeac40e2f95e54e5ed684222438d56e23 ]
+[ Upstream commit 3037c2f6a9de3af9775427059546e705237f6723 ]
 
-chip->policies is one IDR for the whole switch, so the location an
-ETHTOOL_GRXCLSRULE caller supplies can name a rule belonging to any port.
-mv88e6xxx_get_rxnfc() copies it out without looking at policy->port, which
-lets a user on one user port read the MAC address and VID of a policy an
-admin installed on another.  ETHTOOL_GRXCLSRULE needs no CAP_NET_ADMIN.
+The KSZ9897 has an SGMII/1000BASE-X capable port 7, but its chip_info
+entry never set .sgmii_port. ksz_has_sgmii_port() is therefore false,
+ksz9477_pcs_create() is never called and ksz9477_phylink_mac_select_pcs()
+returns NULL for port 7, so a phy-mode = "sgmii" or "1000base-x" link on
+that port cannot come up.
 
-The GRXCLSRLCNT and GRXCLSRLALL arms of the same switch statement already
-filter on policy->port, which makes the GRXCLSRULE omission look
-unintentional. Nonetheless, changing this does carry some regression
-risk.
+Only the KSZ9897S has that port; the KSZ9897R has a second RGMII port
+instead. Both report chip ID 0x00989700, so the port cannot be enabled
+from the chip ID alone, and enabling it unconditionally breaks the
+KSZ9897R badly: ksz9477_setup() propagates the failure of
+xpcs_create_pcs_mdiodev() on a part without an XPCS, so the switch as a
+whole stops probing.
 
+The variants do differ in the read-only bit 7 of the port 7 XMII control
+0 register, which reads one on the KSZ9897S and zero on the KSZ9897R.
+Compare the KSZ9897S data sheet DS00002394C section 5.2.4.1 with the
+KSZ9897R data sheet DS00002330D section 5.2.3.1.
+
+Read that bit in ksz_switch_register() and use it to select a KSZ9897S
+chip_data entry, which is the KSZ9897 one plus .sgmii_port = 7, with
+port 7 no longer marked as supporting MII, RMII and RGMII. On the
+KSZ9897S that port is permanently an SGMII port and only its
+differential pairs are brought out, so advertising the xMII modes on it
+would let phylink accept a mode the driver never programs:
+ksz_phylink_need_config() skips the XMII control registers for the SGMII
+port. The KSZ9477, which also has SGMII on port 7, is described the same
+way. See DS00002394C section 4.11.
+
+KSZ9897S_CHIP_ID selects that chip_data entry and nothing else.
+dev->chip_id keeps the KSZ9897 chip ID that both parts report, so no
+other chip ID comparison has to know about the variant,
+ksz_check_device_id() is unchanged, and a device tree naming the KSZ9897
+keeps matching whichever part is fitted. No binding change is needed and
+existing device trees keep working.
+
+Tested on a KSZ9897S with a 1000BASE-LX fibre SFP on port 7: bit 7 of
+the port 7 XMII control 0 register reads one, the switch is identified
+as a KSZ9897S and the PCS is created. The port advertises
+1000baseX/Full, clause 37 in-band autonegotiation completes against the
+link partner, and the link comes up at 1Gbps/full duplex and passes
+traffic.
+
+Suggested-by: Nicolai Buchwitz <nb@tipi-net.de>
+Suggested-by: Jerry Ray <Jerry.Ray@microchip.com>
+Suggested-by: Tristram Ha <Tristram.Ha@microchip.com>
+Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260904-ksz9897-sgmii-port-v5-1-9bd4a0381aa8@vaisala.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20260918185326.3940857-2-kuba@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e3624f5eeac4` to the checked-out **Linux v7.3.6** tree. An
-unprivileged ethtool read on one Marvell switch port can return another
-port’s configured MAC filter and optional VLAN ID. The one-line fix
-applies cleanly. I tested the patched getter in isolation and verified
-that it returns the rule on its owning port and `-ENOENT` on another
-port. The remaining compatibility risk is limited to software that
-relies on cross-port reads.
+Backport `3037c2f6a9de` to the checked-out **Linux v7.3.6** tree. Its
+driver already has the code to operate the KSZ9897S serial port, but its
+chip table prevents that code from running. The patch applies cleanly
+and the patched driver builds. The author’s hardware test demonstrated
+the user-visible result: a 1000BASE-LX link on port 7 negotiated at 1
+Gb/s full duplex and passed traffic.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `net: dsa: mv88e6xxx`. The action verb is
-**check**. The intended change is to verify that a policy belongs to the
-requesting port before returning it. |
-| 1.2 Tags | `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. `Link:
-https://patch.msgid.link/20260918185326.3940857-2-kuba@kernel.org`.
-`Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. These are the complete
-upstream trailers. |
-| 1.3 Body | The author identifies a switch-wide policy table, a single-
-rule lookup that omits the port check, and an unprivileged read that
-exposes the stored flow specification. The count and list operations
-already filter by port. The author flags compatibility risk and gives no
-affected version, crash trace, or user incident. |
-| 1.4 Hidden fix | The message explicitly describes an information
-disclosure. The subject’s modest wording understates the consequence of
-the missing check. |
+- **1.1 Record:** Subsystem `net: dsa: microchip`. Action `enable`. The
+  stated intent is to make physical port 7 usable on the KSZ9897S while
+  preserving the KSZ9897R’s second parallel MAC interface.
+- **1.2 Record:** `Suggested-by` Nicolai Buchwitz `<nb@tipi-net.de>`,
+  Jerry Ray `<Jerry.Ray@microchip.com>`, and Tristram Ha
+  `<Tristram.Ha@microchip.com>`. `Signed-off-by` Tapio Reijonen
+  `<tapio.reijonen@vaisala.com>`. `Reviewed-by` Linus Walleij
+  `<linusw@kernel.org>`. `Signed-off-by` Jakub Kicinski
+  `<kuba@kernel.org>`. The commit has one `Link` trailer. It has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. The author describes the hardware test in the body. [Link
+  trailer — v5
+  submission](https://patch.msgid.link/20260904-ksz9897-sgmii-
+  port-v5-1-9bd4a0381aa8@vaisala.com)
+- **1.3 Record:** Both variants report `0x00989700`. The shared
+  descriptor leaves `sgmii_port` zero, so switch setup skips PCS
+  creation and phylink cannot select a PCS for port 7. The symptom is
+  loss of the S variant’s SGMII/1000BASE-X link. Unconditionally setting
+  the field would introduce a different failure on the R variant: a
+  failed XPCS probe would abort setup of the whole switch. The message
+  names no affected kernel release.
+- **1.4 Record:** The word *enable* describes a hardware capability
+  correction. The driver already recognizes the switch and implements
+  both serial modes. The missing piece is identifying which port
+  hardware is fitted.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/dsa/mv88e6xxx/chip.c`, with one
-insertion and one deletion in `mv88e6xxx_get_rxnfc()`. |
-| 2.2 Before and after | Previously, any successful `idr_find()` caused
-the driver to copy `policy->fs` and return success. The new condition
-also requires `policy->port == port`. A foreign or absent rule follows
-the existing `-ENOENT` path. |
-| 2.3 Mechanism | This is a missing ownership check. Insertion saves
-both the flow specification and its owning port in a per-switch IDR.
-Looking up a location alone therefore establishes that the rule exists
-somewhere on the switch. [Policy insertion](/home/sasha/linux-
-cve/drivers/net/dsa/mv88e6xxx/chip.c:2399) |
-| 2.4 Quality | The comparison uses the port already recorded by
-insertion, under the existing register mutex. The patch changes one
-readback decision. A caller deliberately using another port as a handle
-will now receive `ENOENT`. [Local getter](/home/sasha/linux-
-cve/drivers/net/dsa/mv88e6xxx/chip.c:2435) |
+- **2.1 Record:** `drivers/net/dsa/microchip/ksz_common.c` changes by
+  `+60/−1`, `drivers/net/dsa/microchip/ksz_common.h` by `+5/−0`, and
+  `include/linux/platform_data/microchip-ksz.h` by `+1/−0`. Total
+  `+66/−1`. `ksz_switch_register()` is the only function changed.
+- **2.2 Record:** The six hunks add the S descriptor, declare a lookup
+  ID, replace the direct chip-ID lookup with a conditional register
+  read, add the S model index, define the register and bit, and add the
+  synthetic lookup ID. Comparing the descriptors field by field, only
+  the ID, name, `sgmii_port`, and port 7’s MII/RMII/RGMII flags differ.
+  Port 6 retains its parallel modes.
+- **2.3 Record:** This is a hardware identification and capability bug.
+  At address `0x7300`, read-only bit 7 is one on S and zero on R. The S
+  data sheet also identifies port 7 as permanently serial. The patch
+  uses the bit to select driver data and retains the physical ID in
+  `dev->chip_id`, which is what `ksz_check_device_id()` compares against
+  firmware or platform data. [S data sheet, §§4.11 and 5.2.4.1](https://
+  www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/Data
+  Sheets/KSZ9897S-Data-Sheet-DS00002394C.pdf) · [R data sheet, §5.2.3.1]
+  (https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocum
+  ents/DataSheets/KSZ9897R-Data-Sheet-DS00002330D.pdf)
+- **2.4 Record:** The new read is confined to KSZ9897 registration. A
+  read error aborts probe, and a subsequent PCS initialization error
+  aborts setup on an identified S. On a successful read of an R, the
+  original descriptor remains selected. The patch changes neither packet
+  handling nor locking.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the unchecked lookup and copy to
-`da7dc87553046`, “net: dsa: mv88e6xxx: add RXNFC support.” Release-tag
-ancestry places its first mainline release at **v5.4**. It is an
-ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the blame-identified commit directly. It introduced per-port
-Layer 2 policy configuration through ethtool, including MAC matching and
-optional VLAN matching. |
-| 3.3 File history | `b1fffc273112e` fixed the rule-list buffer bound in
-this getter. It is present locally and addresses a different command.
-The candidate was submitted as patch 1 of 2. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for networking drivers
-and ethtool. His path-limited history includes the earlier mv88e6xxx
-rule-list fix and the corresponding Broadcom fix. Andrew Lunn is the
-listed mv88e6xxx maintainer. [Driver maintainership](/home/sasha/linux-
-cve/MAINTAINERS:15749) |
-| 3.5 Dependencies | The getter already has the requesting port, stored
-owner, lookup, lock, and error path. Companion commit `242ebf4c51148`
-changes deletion and has the readback commit as its parent. The readback
-fix applies independently. |
+- **3.1 Record:** `45316818371d` introduced generic KSZ9897 support in
+  v4.19. Blame traces the common table and lookup to `462d525018f0` and
+  the parallel-mode flags to `65ac79e18120`, both first present in
+  v5.19. The relevant PCS omission dates to `e8c35bfce4c1` in v6.16: it
+  introduced `sgmii_port` and the PCS path, enabling KSZ9477 and LAN9646
+  while leaving KSZ9897 unset. These are provenance dates, not separate
+  backport verdicts.
+- **3.2 Record:** There is no `Fixes` target to follow. I inspected the
+  introducing diffs and verified the PCS prerequisite is an ancestor of
+  local `HEAD`.
+- **3.3 Record:** Recent local changes include KSZ8765 fiber detection,
+  KSZ8463 PTP work, and KSZ9477 setup refactoring. `7c494a10f937`, which
+  placed the PCS creation check in `ksz9477_setup()`, is in this tree.
+  The candidate is a single patch.
+- **3.4 Record:** A path-limited author search found no earlier
+  Microchip DSA commit by Tapio Reijonen at local `HEAD`. Upstream
+  history also shows his later, separate IRQ mutex fix, `ba1dc196502f`.
+  The KSZ section of `MAINTAINERS` names Woojung Huh and Microchip’s
+  driver group.
+- **3.5 Record:** The required port helpers, capability callback, XPCS
+  creation function, phylink selector, and Kconfig selection of
+  `PCS_XPCS` are all present. No prerequisite backport was identified.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list and hardware evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found v1 only. The cover letter says the author build-tested the
-series, considered the scenario unlikely, and chose `net-next`.
-Sashiko’s automated reply asked about a `Fixes:` tag for stable
-tracking. The six-message thread contains no human NAK or explicit human
-stable nomination. [Cover letter](https://lore.kernel.org/netdev/2026091
-8185326.3940857-1-kuba@kernel.org/) · [Review reply](https://lore.kernel
-.org/netdev/179001694253.2160803.16390239637008123615@kernel.org/) |
-| 4.2 Review participants | `b4 dig -w` confirmed that netdev, Andrew
-Lunn, Vladimir Oltean, Florian Fainelli, Vivien Didelot, and networking
-maintainers including Paolo Abeni received the patch. Paolo signed it.
-The commit records no `Reviewed-by:` or `Tested-by:` trailer. [Original
-submission](https://lore.kernel.org/netdev/20260918185326.3940857-2-
-kuba@kernel.org/) |
-| 4.3 Bug report | The commit link leads to the patch. The cover letter
-attributes discovery to review of the earlier rule-list fix. I found no
-separate user report or hardware reproduction in the retrieved
-discussion. The number of affected deployments is unknown. |
-| 4.4 Series | Patch 1 fixes readback. Patch 2 checks ownership during
-deletion in `mv88e6xxx_set_rxnfc()`. The readback verdict relies solely
-on patch 1. [Companion patch](https://lore.kernel.org/netdev/20260918185
-326.3940857-3-kuba@kernel.org/) |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject
-and for the driver, command, and policy terms returned no matches.
-Control queries returned stable-list messages. I found no stable-
-specific objection or request in those searches. |
+- **4.1 Record:** `b4 dig` matched v5 by patch ID. `b4 dig -a` returned
+  v2–v5, and the archived thread supplied v1. V1 was reposted after
+  queue overflow. Buchwitz identified the R probe problem in v2, and
+  Reijonen requested its withdrawal. V3 distinguished S from R. V4
+  removed invalid parallel modes from S port 7. V5 incorporated Ha’s
+  suggestion to preserve the physical chip ID. V5 was the latest
+  revision found. [V2 discussion](https://lore.kernel.org/r/462378b275d6
+  0c704bd0d97d6383c528@tipi-net.de) · [V5 revision
+  history](https://lore.kernel.org/r/20260904-ksz9897-sgmii-
+  port-v5-1-9bd4a0381aa8@vaisala.com)
+- **4.2 Record:** `b4 dig -w` confirmed both listed KSZ maintainers, the
+  DSA and networking reviewers, Russell King, `netdev`, and `linux-
+  kernel` were recipients. Linus Walleij explicitly reviewed v5. The v5
+  review bot raised one valid caveat: board code supplying the new
+  synthetic ID as `ksz_platform_data.chip_id` would fail the physical-ID
+  check with `-ENODEV`. Existing board descriptions using the shared ID
+  continue to match. I found no human rejection of v5. [V5 review
+  thread](https://lore.kernel.org/netdev/20260904-ksz9897-sgmii-
+  port-v5-1-9bd4a0381aa8@vaisala.com/T/)
+- **4.3 Record:** The author tested an S with a 1000BASE-LX SFP,
+  observed PCS creation and Clause 37 negotiation, and passed traffic.
+  He also relayed Microchip’s confirmation that `0x7300` reads `0xf8` on
+  S and `0x78` on R. He explicitly said he had no R sample. I found one
+  documented S-board test and no independent count of affected users.
+  [Vendor confirmation relayed by the author](https://lore.kernel.org/r/
+  e2feeb88-8e4d-4b00-93db-2305a59b77ce@vaisala.com)
+- **4.4 Record:** V1–v5 are revisions of one patch. The v3 review also
+  identified a pre-existing PCS teardown omission, verified against the
+  local code in Phase 8. [V3 review](https://lore.kernel.org/r/178836911
+  986.3394541.10513395709262597554@kernel.org)
+- **4.5 Record:** The stable-list search for `KSZ9897*` and `SGMII` in
+  the subject returned no matches. A broader `KSZ9897S` search found
+  unrelated IRQ mutex and EEE traffic. I found no stable-specific
+  technical objection or nomination for this port fix.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `mv88e6xxx_get_rxnfc()` changes. |
-| 5.2 Callers | The driver registers the function as its DSA
-`.get_rxnfc` operation. `dsa_user_get_rxnfc()` derives the port from the
-addressed netdevice and passes `dp->index` to the driver. The ethtool
-core also has channel and RSS checks that read locations first listed on
-the same device. [DSA callback](/home/sasha/linux-
-cve/net/dsa/user.c:1753) · [Et­htool core](/home/sasha/linux-
-cve/net/ethtool/common.c:698) |
-| 5.3 Callees | The single-rule arm takes the chip mutex, calls
-`idr_find()`, conditionally copies the saved specification, and releases
-the mutex. This arm performs no switch-register I/O. |
-| 5.4 Reachability | The socket ioctl path dispatches to ethtool on the
-named interface. `dev_ethtool_locked()` explicitly allows
-`ETHTOOL_GRXCLSRULE` without `CAP_NET_ADMIN`. `ethtool_get_rxnfc()`
-calls the driver and copies the result to userspace only after success.
-That last check is why returning `-ENOENT` closes the disclosure.
-[Permission check](/home/sasha/linux-cve/net/ethtool/ioctl.c:3318) ·
-[Userspace copy](/home/sasha/linux-cve/net/ethtool/ioctl.c:1277) |
-| 5.5 Similar patterns | The same driver filters count and list by
-`policy->port`. The Broadcom SF2 DSA driver likewise matches both port
-and location for individual rule reads. Local mv88e6xxx deletion has a
-separate ownership omission covered by patch 2. [Broadcom
-lookup](/home/sasha/linux-cve/drivers/net/dsa/bcm_sf2_cfp.c:567) |
+- **5.1 Record:** `ksz_switch_register()` changes. `ksz_switch_chips[]`
+  provides the new data consumed by existing setup and phylink
+  functions.
+- **5.2 Record:** The direct callers are `ksz_spi_probe()`,
+  `ksz9477_i2c_probe()`, and `ksz8863_smi_probe()`. The SPI and I²C
+  tables match `microchip,ksz9897`. The added read executes in device
+  probe context. [SPI match](./drivers/net/dsa/microchip/ksz_spi.c#L268)
+  · [I²C match](./drivers/net/dsa/microchip/ksz9477_i2c.c#L99)
+- **5.3 Record:** Registration detects the hardware ID, reads the
+  discriminator through `ksz_read8()`, looks up the descriptor, checks
+  the expected ID, and registers the DSA switch. `ksz9477_setup()` calls
+  `ksz9477_pcs_create()` when `sgmii_port > 0`. That function creates
+  the MDIO-backed XPCS and stores the returned PCS on the port. [Local
+  PCS creation](/home/sasha/linux-
+  cve/drivers/net/dsa/microchip/ksz9477.c:321) · [Local setup
+  gate](/home/sasha/linux-cve/drivers/net/dsa/microchip/ksz9477.c:1696)
+- **5.4 Record:** The verified path is bus probe → switch registration →
+  DSA tree setup → `ksz9477_setup()`. During port configuration, DSA
+  obtains the interface capabilities and phylink calls
+  `ksz9477_phylink_mac_select_pcs()`. That callback returns the port PCS
+  for SGMII or 1000BASE-X on the designated port. The user observes the
+  result as Ethernet connectivity. [DSA port
+  configuration](/home/sasha/linux-cve/net/dsa/port.c:1617) · [PCS
+  selection](/home/sasha/linux-
+  cve/drivers/net/dsa/microchip/ksz9477.c:2176)
+- **5.5 Record:** The local KSZ9477 entry already combines `.sgmii_port
+  = 7` with disabled parallel modes on port 7. LAN9646 also uses the
+  existing PCS path, although its parallel-mode flags differ. The
+  KSZ9477 entry is the closer precedent. [Local KSZ9477
+  descriptor](/home/sasha/linux-
+  cve/drivers/net/dsa/microchip/ksz_common.c:1380)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The local single-rule arm still
-says `if (policy)` immediately before the copy. [Unchecked
-condition](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2457)
-|
-| 6.2 Backport difficulty | The entire local getter matches the upstream
-parent’s getter byte for byte. `git apply --check --verbose` passed on
-the exact upstream diff. I also applied it to a temporary copy for
-testing. No adaptation is needed. |
-| 6.3 Alternative fix | The local source and path-limited history show
-the earlier list-bound fix. Direct inspection confirms the single-rule
-path still returns a foreign-port policy, so that earlier change does
-not resolve this issue. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138e`; the Makefile independently reports 7.3.6. The local
+  KSZ9897 entry advertises parallel modes on port 7 and omits
+  `sgmii_port`. Registration looks up only the shared chip ID. [Local
+  descriptor](/home/sasha/linux-
+  cve/drivers/net/dsa/microchip/ksz_common.c:1455) · [Local
+  lookup](/home/sasha/linux-
+  cve/drivers/net/dsa/microchip/ksz_common.c:3936)
+- **6.2 Record:** The upstream diff passed `git apply --check` on this
+  checkout and applied unchanged to an isolated copy. Against the
+  candidate’s parent, the local `ksz_common.c`, `ksz9477.c`, and
+  platform-data header are identical. The common header differs only in
+  an unrelated KSZ8 register value. The patched Microchip driver, SPI
+  and I²C front ends, and XPCS object compiled successfully for x86-64
+  with DSA enabled.
+- **6.3 Record:** Local source inspection and path-limited history
+  searches found no equivalent S/R discriminator or alternate fix for
+  the missing PCS. No backport adjustment is required.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is the Marvell
-88E6xxx Ethernet switch driver under DSA. `CONFIG_NET_DSA_MV88E6XXX`
-depends on `NET_DSA`, and policy installation requires chip support for
-`port_set_policy`. [Driver configuration](/home/sasha/linux-
-cve/drivers/net/dsa/mv88e6xxx/Kconfig:2) |
-| 7.2 Activity | The latest 20 local directory commits include November
-statistics fixes, September PTP and policy-list fixes, and earlier PCS
-and SERDES changes. The unchecked read itself dates to the original
-RXNFC implementation. |
+- **7.1 Record:** **Peripheral, hardware-specific.** This is the
+  Microchip DSA Ethernet switch driver. The functional benefit applies
+  to KSZ9897S users; both KSZ9897 variants execute the new probe read.
+- **7.2 Record:** The last 20 local Microchip DSA commits show active
+  development, including IRQ operations, PTP, fiber detection, and setup
+  changes. The descriptor and PCS mechanisms used by this patch predate
+  that recent work.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Users of policy-capable mv88e6xxx switches
-with a rule installed on another user port of the same switch. |
-| 8.2 Trigger | A read through an accessible port names a location owned
-by another port. Installation is privileged, but the read is
-unprivileged. The mismatch is deterministic and requires no race.
-Deployment frequency is unverified. |
-| 8.3 Severity | **CRITICAL under the requested information-disclosure
-rubric.** The verified exposure is bounded to the stored filter
-specification, including the matched MAC address and optional VLAN ID.
-The read path establishes a confidentiality impact. |
-| 8.4 Trade-off | The benefit is restoring port-scoped policy
-visibility. Regression risk is low and specific: software relying on
-switch-wide single-rule reads will receive `ENOENT` on the wrong port.
-Same-port reads and per-port enumeration passed the isolated tests. |
+- **8.1 Record:** The affected population is systems using KSZ9897S port
+  7 for a serial Ethernet link. A board using the R variant needs its
+  existing parallel-port behavior preserved.
+- **8.2 Record:** The omission takes effect whenever the driver sets up
+  an S. Link loss is observable when the board uses port 7 in SGMII or
+  1000BASE-X mode. The failure is deterministic. The traced path starts
+  at hardware probe; no unprivileged-user trigger was identified.
+- **8.3 Record:** **High functional impact for the affected port.** A
+  physical Ethernet interface cannot carry traffic. The whole-switch
+  probe failure discussed during review was a defect in the earlier
+  unconditional proposal.
+- **8.4 Record:** **High benefit for affected boards, low-to-moderate
+  regression risk.** The added probe read can fail, and enabling PCS
+  creation also exposes S boards to an existing teardown leak. Local
+  XPCS creation allocates a `dw_xpcs` and takes an MDIO-device
+  reference. The KSZ teardown path has no matching `xpcs_destroy_pcs()`
+  call, so a successful creation followed by unbind leaves those
+  resources unreleased. This is a per-teardown cost, while the missing
+  capability prevents every affected link from operating. [XPCS
+  ownership](/home/sasha/linux-cve/drivers/net/pcs/pcs-xpcs.c:1509) ·
+  [KSZ teardown](/home/sasha/linux-
+  cve/drivers/net/dsa/microchip/ksz_common.c:2567)
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a verified unprivileged disclosure in the
-local tree, an existing ownership field, consistent sibling operations,
-a one-line fix, clean application, and passing isolated tests.
-**Against:** the author identified compatibility risk and reported build
-testing only. **Unresolved:** physical-switch behavior, incident
-frequency, and whether deployed tools rely on cross-port reads. |
-| 9.2 Stable rules | The six requested criteria are assessed below
-against the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9). |
-| 9.3 Exceptions | None needed. This qualifies as a security and
-correctness fix. |
-| 9.4 Decision basis | The verified disclosure and narrow fix outweigh
-the compatibility risk. The existing count and list operations already
-direct callers to rules owned by the addressed port. |
+- **9.1 Record:** Evidence for inclusion is the local defect, existing
+  PCS implementation, documented variant bit, successful S-board traffic
+  test, clean application, and successful build. Evidence against is the
+  additional probe failure point, the misleading platform-data constant,
+  and the teardown leak newly reachable on S. **Unverified:** a full v5
+  probe and traffic test on R, an SGMII-mode traffic test distinct from
+  the fiber test, and a hardware run on the locally built kernel.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Direct owner comparison,
-author-reported build test, and five passing isolated behavior checks.
-Hardware validation remains unverified. |
-| 2. Fixes a real user-visible bug | **PASS** | The local driver returns
-a foreign rule, and the ioctl copies it to userspace. |
-| 3. Important issue | **PASS** | An unprivileged read discloses another
-port’s configured filter. |
-| 4. Small and contained | **PASS** | One predicate in one function,
-`+1/−1`. |
-| 5. No new features or APIs | **PASS** | The existing operation uses
-its existing `-ENOENT` result for a rule outside the addressed port. |
-| 6. Applies to this tree | **PASS** | Exact getter preimage and
-successful clean-apply check on v7.3.6. |
+| 1. Obviously correct and tested | PASS | Both data sheets support the
+discriminator. The author passed traffic on S, and the local patched
+driver compiled. |
+| 2. Real user-visible bug | PASS | The local descriptor prevents PCS
+creation for a physical serial port. |
+| 3. Important issue | PASS | Complete loss of connectivity on that
+port. |
+| 4. Small and contained | PASS | 67 changed lines, one function, one
+driver family. The default three-line-context diff spans 103 hunk-body
+lines, just over the documented 100. The identical edits with two
+context lines span 91 and also apply cleanly. |
+| 5. No new feature or userspace API | PASS | Corrects the descriptor
+for existing hardware using existing PCS operations and DT bindings. The
+new enum constant is in a kernel platform-data header. |
+| 6. Applies to this tree | PASS | Unmodified apply check and targeted
+patched build both succeeded. |
+
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  capability correction**. The synthetic lookup ID distinguishes
+  variants inside an existing driver.
+- **9.4 Record:** For v7.3.6, restoring a tested physical link outweighs
+  the probe and teardown risks. The final revision includes the
+  discriminator needed to protect R boards.
 
 ### Verification
 
-- **Phase 1.** Resolved the subject in path-limited upstream history and
-  read the full commit, author, committer, body, and trailers. The local
-  `master` search had no match. `origin/master` supplied the exact
-  object `e3624f5eeac4`.
-- **Phase 2.** Inspected the upstream diff, `--numstat`, local policy
-  structure, insertion path, and complete getter. Verified one changed
-  condition, the saved owner and specification, and the existing error
-  and lock handling.
-- **Phase 3.** Ran bounded line blame, inspected the introducing and
-  related commits, checked file and author history, and tested ancestry
-  with `git merge-base --is-ancestor`. The introducing commit is absent
-  from v5.3 and present in v5.4-rc1, v5.4, and local `HEAD`. Verified
-  the companion patch’s parent.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
-  all six recovered messages. Direct web fetches failed and direct
-  archive requests returned HTTP 403, including on retry. The b4/liblore
-  archive interface recovered the thread and completed the subject, bug-
-  term, series, and stable-list searches. Stable-list control queries
-  succeeded.
-- **Phase 5.** Semcode was unavailable. Traced the operations tables,
-  socket and ethtool dispatch, capability check, DSA port argument,
-  driver lookup, and userspace copy directly in source. Checked the
-  count, list, deletion, and Broadcom lookup paths. A filename glob
-  matched no ethtool source files, so I repeated the search across
-  `net/ethtool/`.
-- **Phase 6.** Checked `HEAD`, the release description, Makefile
-  version, file history, and getter preimage. Ran the exact patch
-  through `git apply --check` and applied it to a temporary copy of the
-  local source. The checkout’s driver file had no diff against `HEAD`.
-- **Phase 7.** Read `Kconfig`, `MAINTAINERS`, the chip policy-operation
-  tables, and the latest 20 commits scoped to the driver directory.
-- **Phase 8.** Compiled the exact patched getter from the temporary copy
-  with stand-ins for the IDR and mutex. Five checks passed: owning-port
-  read, foreign-port rejection, absent-rule rejection, per-port count,
-  and per-port list. Both rejected reads preserved the output
-  specification. This was an isolated function test. No physical-switch
-  test was performed.
-- **Phase 9.** Compared the verified behavior and test coverage with the
-  checkout’s stable rules. Deployment prevalence and reliance on the
-  former behavior remain unverified and did not determine the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in upstream history reachable from
+`v7.4-rc1` after the older local `master` returned no match. Read the
+full commit and trailers. |
+| 2 | Read every hunk, ran `git show --numstat` and `git diff-tree
+--check`, and compared both descriptors field by field. Verified the
+register and port capabilities against both Microchip data sheets. |
+| 3 | Blamed the descriptor, flags, lookup, hardware ID, helpers, and
+setup gate. Read the introducing commits. Used tag-boundary and `HEAD`
+ancestry checks plus path-limited file, author, and function history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access to lore
+failed; the downloaded mbox and `lei` recovered all five revisions and
+their replies. Repeated the stable search restricted to the stable
+archive. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
+reads to verify all three registration callers, the two applicable bus
+matches, DSA setup, port capabilities, PCS selection, and sibling
+descriptors. |
+| 6 | Verified tag, SHA, Makefile, preimage differences, and clean
+application. Enabled DSA, XPCS, SPI, and I²C in an isolated build
+configuration. Checked the resulting ELF objects, archive membership,
+and compiler dependencies on the patched headers. The reviewed files in
+the checkout remained clean. |
+| 7 | Read the KSZ and networking `MAINTAINERS` entries, driver Kconfig,
+and the 20 most recent subsystem commits. |
+| 8 | Traced the probe error returns, XPCS allocation and reference
+acquisition, KSZ port and switch teardown, and `phylink_destroy()`.
+Hardware runtime evidence is limited to the tests and register
+observations identified above. |
+| 9 | Read the checked-out stable rules, counted default and reduced-
+context hunks, and verified that both representations apply. The verdict
+concerns only `1a0388846138e`. |
 
 **YES**
 
- drivers/net/dsa/mv88e6xxx/chip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/dsa/microchip/ksz_common.c      | 61 ++++++++++++++++++++-
+ drivers/net/dsa/microchip/ksz_common.h      |  5 ++
+ include/linux/platform_data/microchip-ksz.h |  1 +
+ 3 files changed, 66 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 070086cda0618..ee25a4695bc18 100644
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -2457,7 +2457,7 @@ static int mv88e6xxx_get_rxnfc(struct dsa_switch *ds, int port,
- 	case ETHTOOL_GRXCLSRULE:
- 		err = -ENOENT;
- 		policy = idr_find(&chip->policies, fs->location);
--		if (policy) {
-+		if (policy && policy->port == port) {
- 			memcpy(fs, &policy->fs, sizeof(*fs));
- 			err = 0;
- 		}
+diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
+index 9bae6b87a1f88..93bc0ea678dd7 100644
+--- a/drivers/net/dsa/microchip/ksz_common.c
++++ b/drivers/net/dsa/microchip/ksz_common.c
+@@ -1486,6 +1486,41 @@ const struct ksz_chip_data ksz_switch_chips[] = {
+ 		.gbit_capable	= {true, true, true, true, true, true, true},
+ 	},
+ 
++	[KSZ9897S] = {
++		.chip_id = KSZ9897S_CHIP_ID,
++		.dev_name = "KSZ9897S",
++		.num_vlans = 4096,
++		.num_alus = 4096,
++		.num_statics = 16,
++		.cpu_ports = 0x7F,	/* can be configured as cpu port */
++		.port_cnt = 7,		/* total physical port count */
++		.port_nirqs = 2,
++		.num_tx_queues = 4,
++		.num_ipms = 8,
++		.ops = &ksz9477_dev_ops,
++		.switch_ops = &ksz9477_switch_ops,
++		.phylink_mac_ops = &ksz9477_phylink_mac_ops,
++		.phy_errata_9477 = true,
++		.mib_names = ksz9477_mib_names,
++		.mib_cnt = ARRAY_SIZE(ksz9477_mib_names),
++		.reg_mib_cnt = MIB_COUNTER_NUM,
++		.regs = ksz9477_regs,
++		.masks = ksz9477_masks,
++		.shifts = ksz9477_shifts,
++		.xmii_ctrl0 = ksz9477_xmii_ctrl0,
++		.xmii_ctrl1 = ksz9477_xmii_ctrl1,
++		.supports_mii	= {false, false, false, false,
++				   false, true, false},
++		.supports_rmii	= {false, false, false, false,
++				   false, true, false},
++		.supports_rgmii = {false, false, false, false,
++				   false, true, false},
++		.internal_phy	= {true, true, true, true,
++				   true, false, false},
++		.gbit_capable	= {true, true, true, true, true, true, true},
++		.sgmii_port = 7,
++	},
++
+ 	[KSZ9893] = {
+ 		.chip_id = KSZ9893_CHIP_ID,
+ 		.dev_name = "KSZ9893",
+@@ -3897,6 +3932,7 @@ int ksz_switch_register(struct ksz_device *dev)
+ 	struct device_node *ports;
+ 	phy_interface_t interface;
+ 	unsigned int port_num;
++	u32 lookup_chip_id;
+ 	int ret;
+ 	int i;
+ 
+@@ -3934,7 +3970,30 @@ int ksz_switch_register(struct ksz_device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	info = ksz_lookup_info(dev->chip_id);
++	lookup_chip_id = dev->chip_id;
++
++	/* The KSZ9897S and the KSZ9897R report the same chip ID and differ
++	 * only in chip_data: only the S has the SGMII port 7, the R has a
++	 * second RGMII port instead. Bit 7 of the port 7 XMII control 0
++	 * register is read-only and tells them apart; it reads one on the S.
++	 * Compare the KSZ9897S data sheet DS00002394C section 5.2.4.1 with
++	 * the KSZ9897R data sheet DS00002330D section 5.2.3.1.
++	 *
++	 * Only the chip_data entry differs, so dev->chip_id keeps the shared
++	 * chip ID and nothing else has to know about the variant.
++	 */
++	if (dev->chip_id == KSZ9897_CHIP_ID) {
++		u8 val;
++
++		ret = ksz_read8(dev, KSZ9897_REG_PORT7_XMII_CTRL_0, &val);
++		if (ret)
++			return ret;
++
++		if (val & KSZ9897_PORT7_SGMII_SEL)
++			lookup_chip_id = KSZ9897S_CHIP_ID;
++	}
++
++	info = ksz_lookup_info(lookup_chip_id);
+ 	if (!info)
+ 		return -ENODEV;
+ 
+diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
+index f6104f714a8d1..bb75eebba9203 100644
+--- a/drivers/net/dsa/microchip/ksz_common.h
++++ b/drivers/net/dsa/microchip/ksz_common.h
+@@ -284,6 +284,7 @@ enum ksz_model {
+ 	KSZ9477,
+ 	KSZ9896,
+ 	KSZ9897,
++	KSZ9897S,
+ 	KSZ9893,
+ 	KSZ9563,
+ 	KSZ9567,
+@@ -874,6 +875,10 @@ static inline bool ksz_is_sgmii_port(struct ksz_device *dev, int port)
+ #define SKU_ID_KSZ8563			0x3c
+ #define SKU_ID_KSZ9563			0x1c
+ 
++/* KSZ9897 specific register: port 7 XMII control 0 */
++#define KSZ9897_REG_PORT7_XMII_CTRL_0	0x7300
++#define KSZ9897_PORT7_SGMII_SEL		BIT(7)
++
+ /* Driver set switch broadcast storm protection at 10% rate. */
+ #define BROADCAST_STORM_PROT_RATE	10
+ 
+diff --git a/include/linux/platform_data/microchip-ksz.h b/include/linux/platform_data/microchip-ksz.h
+index 028781ad40593..fe8df1774289c 100644
+--- a/include/linux/platform_data/microchip-ksz.h
++++ b/include/linux/platform_data/microchip-ksz.h
+@@ -34,6 +34,7 @@ enum ksz_chip_id {
+ 	KSZ9477_CHIP_ID = 0x00947700,
+ 	KSZ9896_CHIP_ID = 0x00989600,
+ 	KSZ9897_CHIP_ID = 0x00989700,
++	KSZ9897S_CHIP_ID = 0x00989701,
+ 	KSZ9893_CHIP_ID = 0x00989300,
+ 	KSZ9563_CHIP_ID = 0x00956300,
+ 	KSZ8567_CHIP_ID = 0x00856700,
 -- 
 2.53.0
 
