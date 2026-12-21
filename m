@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829517;
-	b=UhXXPUKPFIXaj70yRfc1FrZAjFhJIhEZ/cc3Gi62tA5FylHCMZJLeSY75uiATzhBBAed
-	 NfptWfndOaIzBh03PuIX6YKUPpp/obiMpgWefrkOr7rN005pbvNMgjlf6zfduC1enTfKU
-	 E5/0LgWtm9OeAEJIcz4nWrPdidQKooS3kKa0WCbqAhQv3+sDPFcXPwSQt1y21p9z7gM6o
-	 //bIbo/98JaZDMgEm4c6MV1fmnZ8cApnZ9PRKWCVd7RU84YZQFravxlqgKSxeUdYmCiSG
-	 nEVebTfczn80IgvyQUVu4rasgfxmgVgBOJlTriFlNq8mkLy5u1+fiVu+jkCeteQaeGQ==
+	t=1797829775;
+	b=QL3PTwPEV3th3JTncX6hisISQW+ThCFrv6PGFyXM0Z1oyeYDOex8nSQRAldIe5Qo0V8L
+	 2hwVhpfY21Jn1dq5P3fsjucvi8USo1sHkSqbNSpQuQ5EAP9WnzmvKZlkfR70Ldl+RwUzs
+	 Ot90AHn52Fv7c/ZPS2iFnzH7a07UYnvF0qpq6Y79Al6uyirjOIenjueZHtZXJOqdsNiST
+	 RB1kcnNn6lFZPYlVZjf8mamIxS94SWQlFhaJYkG/86IMHznQIZ9Q4WQukVSYirM4A8dqh
+	 nBVK8yH3UdfcCOybUsrt9BHfs+ZOsxZiIwdwbJ2DGPNUj6By32Jp5ycjCTxb0hMiQfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829517;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=wL+u+qtpWWuhRTvujgPfn8n9SMyM5ElKn5hAZDcR8TI=;
-	b=R76rUs1dBWSIdIunz8wXPqI0Ke4g9Lm4Wlh6SCId/vH+Nv3z2h7s0KEVQB3dInev9M1f
-	 dS/ElbUkLWfpKpMPb6tSP+FyQCR6c8e6k5ss/gi9XpWbynw8ZaX7AXjz8d7KBD1IpQEg3
-	 ilUuengaG6I9omHxnv8PUZt0pZkMxf/RxO7g5H029R15xnQChBAxNw6lf/OYUmMIOuHhZ
-	 R8/1c45i7NbTwVFsccgibuIOpy0JzEEdVCg+VT6lQtNlojTuGpjUP6cCMCoc3h/CrjYD7
-	 3cw7qJ0Hgux+5a5BKMgH3Ej9AjeaxyJQgcJ2q9Mh/gC2zuHK2vAxaRlLwb+ULL1zBzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829775;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=LAPdWJLIGDHGgY6NqBDIhn0boPFn+1acrfGAE2oI6zAHtKBumgdseZJWec3ZHxFcY66s
+	 lOXFHHo87Qio7xo9zkdqazWPQuCDokoLhaoz09GDRbdAeRBzr+6hNjVsGWGsQ0lWsASYt
+	 1dczKCpn4mI3CobeA+HRlmpYohQ0goKZ0YOoRo17YWZI3v/bbtSisUSfyLYfankZvvNUQ
+	 RgASFbm3frlhzDggZK8PWO05y7BldmM0khctehQh739AYz7jg+lQjvCmok+p1yww4nrCp
+	 NTRJqHeNUaKt4/Hsq59rER3dpbiiasK98+ILcZBV2UxTkLVXzDAP39QimtRnvJvMvDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igjwZD73;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F6E606A680
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 05:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F6E606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S18;
-	Mon, 21 Dec 2026 13:05:10 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Mat Martineau <martineau@kernel.org>, Matthieu Baerts <matttbe@kernel.org>,
- Geliang Tang <geliang@kernel.org>
-Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org
-Subject: [PATCH] mptcp: use refcount_inc_not_zero_acquire() in token lookups
-Date: Mon, 21 Dec 2026 05:04:29 -0000
-Message-ID: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4FC606A333;
+	Mon, 21 Dec 2026 05:09:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igjwZD73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7561F000DC;
+	Mon, 21 Dec 2026 05:09:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797829775;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=igjwZD73U0y2l3hZYT8LYsgOKJ5SglFp5WeFTaEaityRM8+tUHy1r0wba0/sf4O6t
+	 0HtKHuQKtKHjWPPDCbJezjcjdTY3q9OSq2NZHzbal1/RgzWMT9Zxmy1erSanv8eHPN
+	 2UePY6t+tSrfQzFU2inWQHvIn65cUr529TldR9nF0I6MOjUeKx/iB8w/o0WgWxtNAn
+	 zlFRz3zEyF5CseDhupg9ucNpnXhN2SjwOmigm4EkdxoYr/rr8qXGQwatKI1UfFk6VL
+	 M4FmjsWxowDEqdgq1z8sHm2o2DBduuwCUdDJvQmCljG+E1BEJYI8nGMMBNsViAwv8h
+	 A82TQKFnQXiOw==
+From: netdev-bot+sinfo@kernel.org
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Guo-Fu Tseng <cooldavid@cooldavid.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: jme: replace smp_wmb() with smp_mb__after_atomic()
+ in jme_stop_queue_if_full()
+Date: Mon, 21 Dec 2026 05:09:34 +0000
+Message-ID: <179782977426.382735.4165922279840436722@kernel.org>
+In-Reply-To: <179782946957.3834726.2329080068939711782@otcaix.iscas.ac.cn>
+References: <179782946957.3834726.2329080068939711782@otcaix.iscas.ac.cn>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,75 +62,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S18
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF18Zw1UXr4Dtw48XrWrXwb_yoW8Ar1kpr
-	129rWrWw1Iv34Skr4vv3y8Zry8W3Z8J3WrK34SkryfZFZxKa1Yy3y3KFy7Aa43AFs8tFZY
-	q3y3W3sFk3ZrZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2
-	z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07
-	x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15
-	McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
-	CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCa
-	FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
-	Wlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj
-	6F1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r
-	1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWx
-	JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5LJ53UUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Replace `refcount_inc_not_zero(&sk->sk_refcnt)` with `refcount_inc_not_zero_acquire(&sk->sk_refcnt)` in `mptcp_token_get_sock()` and `mptcp_token_iter_next()` (`net/mptcp/token.c`).
+Hi!
 
-Affected Location:
-- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `net/mptcp/token.c:263`
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-```c
-	sk_nulls_for_each_rcu(sk, pos, &bucket->msk_chain) {
-		msk = mptcp_sk(sk);
-		if (READ_ONCE(msk->token) != token ||
-		    !net_eq(sock_net(sk), net))
-			continue;
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-		if (!refcount_inc_not_zero(&sk->sk_refcnt))
-			goto not_found;
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-		if (READ_ONCE(msk->token) != token ||
-		    !net_eq(sock_net(sk), net)) {
-			sock_put(sk);
-			goto again;
-```
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Analysis:
-`SLAB_TYPESAFE_BY_RCU` acquire-ordering defect in `net/mptcp/token.c:263,324`.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Verification:
-`herd7 7.58` AArch64 litmus verification: relaxed RMW pin (`LDXR`/`STXR`) allows reading a stale identity field before secondary revalidation (`Sometimes 1 7`), whereas acquire-ordered RMW (`LDAXR`/`STXR`, matching `refcount_inc_not_zero_acquire`) yields `Never 0 6`.
-
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
----
-diff --git a/net/mptcp/token.c b/net/mptcp/token.c
---- a/net/mptcp/token.c
-+++ b/net/mptcp/token.c
-@@ -260,7 +260,7 @@
- 		    !net_eq(sock_net(sk), net))
- 			continue;
- 
--		if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 			goto not_found;
- 
- 		if (READ_ONCE(msk->token) != token ||
-@@ -321,7 +321,7 @@
- 			if (num <= *s_num)
- 				continue;
- 
--			if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 				continue;
- 
- 			if (!net_eq(sock_net(sk), net)) {
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
