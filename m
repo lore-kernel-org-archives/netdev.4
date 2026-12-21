@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895022;
-	b=RvfNDN8jnp1kgVxTp3zIm0tD/rXQqi6vtPFexqxajUQ2AhiGEDHclDF3Io7GNd8wShVj
-	 JS8QS47b8hEZH16WHTspk1VvsyrEfxu2goqd+K/GNQLU9YRjUxAUUXCIb0437G/KvUfZx
-	 xX1o1MXLF8ynJ7vsPqZBf3e00lnciCvJvCFNdQMFvHxcp3pZDj5EvkBY6EWlDEMZHQ4IP
-	 qhk+aGUZWHuXMGF7pHPK82xrmej1lwt0QBj/wy6XiurjtlRyrShF1azsvztjrHAF+dlkf
-	 BkBa3/L7rTNKkuudl/n79GsL1UKmuhW7OucgUYrKAKWMuIma10M2Op5qeVPsRCbpWLA==
+	t=1797895023;
+	b=4g6zox+om/NBXhQUDjt0hVs97lUWQHtQmsNNfotPyPB4YG+z0QLx1a7Ide6dknFiwM1V
+	 wRcb3lcVhRgafcU58T0COcN+t7rTgO98uY9D8VwAwebkwI77sbx33biD5IIHuG+Mdq1Gb
+	 OvCVug+0yAuEDhojp5MHf8ZGZ2NBpTisYv1ESM8qnBqpoK3g1dw+3eDuPYh+XRWOlnDJU
+	 T4NbaLXsZOoMK4yk+MvFSjoDSbj2wtLHVbGoi3xkz74Zfb0ylln7DTB9WH1mVBpDPAjPm
+	 6o+oxl5UFqdXu2cr5G67pTmKnLZgoCSmPij90gTEaTI172eEMR2WeX2Jn27Kzl1KBng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SmBG7fH27BC3dwQG6YXVkfttiWOcWwFgceOkLslYEvY=;
-	b=kj81blnXQglz3z5o6PSW9CtbJcF/XiyLbaPtGnLVT1aUxKg8Al4rI0FOsYEqvaVRoPAP
-	 09O8IqO5thqRMbwQ9Nh8n7Q+61c7swvfvbs4DQH16pZaCNRFHvQfzQKU5bULcKOVKSsDG
-	 VPGRDUwx3O0cbwKk/d0x+LInjNRfXbEnBcXMS0u2CRi+W5vGL701ZMben4pLHtZ2bE2U8
-	 VHF7Zx7qTy1+uxY/n8zhe4HJbqm9N5dx/x8tb9HcEWS+Ft7RLIGyZGxNrokHsWxiaf/TE
-	 8lBkOfJenDoacwjh712X1vkG5nESvStkA8goyAnZ6fJt5MoAb17gOfUz7mZxydvlmvA==
+	bh=VmgtraagAXgOYFQMl3SrIg/zxx/+sAboB6IVXCyokYQ=;
+	b=eO4iFJ2yDXDIoBnwoLZxvsQx/WMLI7J3WLRPLcDXKuM9d/WrVtv5kNoa+sFr5gpOVbSp
+	 qj0HiNuaWG0+ypN2ixtIUXBZn2JteB+H+53xy5PPx7H0MCn5qMtsdUnpE/9m0Z4FsrWhe
+	 +tAI/q0peihGf7sN8Pc3KhLNPMk9pqCJbytkbeTtLkwiMMIv57oo2sP6ZGIZCSQ3ew00p
+	 TiGoyuF0IDUzWIBjs85R0TCsqMC+aSeoGUuU4eeyq83Cdw41ZkC4Y60NzOSVf8INfmsBy
+	 G/gBbC5S616kwQJDg1TQ/0EIN934Pcv2xa9mwlrdWW5Bk4n38vAvkbt2zbJ+87kFw9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMQ5g6wf;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBmY4pJl;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63359606A6B1
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:17:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63359606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F84606A6B9
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F84606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMQ5g6wf
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so72879a12.2
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:17:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBmY4pJl
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso84920a12.2
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:17:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797895022; x=1798499822; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797895023; x=1798499823; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SmBG7fH27BC3dwQG6YXVkfttiWOcWwFgceOkLslYEvY=;
-        b=GMQ5g6wfBjNsRhVE0m6qM12PEReiqlgkT4H6rZbXzeGDbnTPAuvXekn6U0pqxyryvm
-         INoPz5gFCCk1zACzSPQKK4G0CQbj2HlCesAPLg/fX9JbSoswZOQ/O9R9s0F+sS/Tmht8
-         RtueDY/PZNrHBuraBG2qu96PTUXmlZwnG2rc2N3Jf4WRUsEzMNA3JtOT9N6RfGOUN06I
-         SqkTG6LQNPnHIUgJWfOmnUNM6NU3Z/NNDShNzH5Dz5SvRXUHNXJ6OM8qecblfGDPypII
-         /h1qwoKP7KB02AJJg0XBeXNwF7NcoxnNwVWElg/DrzOdFY5Y6Jev5egIROLtzfmrUAP9
-         FpqQ==
+        bh=VmgtraagAXgOYFQMl3SrIg/zxx/+sAboB6IVXCyokYQ=;
+        b=nBmY4pJllvsXTlXp+QqpYN+Mmbono3lU0fkjABtD//1cyRgF7i1ntVlHMjvXxM04fc
+         L2jE98F45/nYGgckbEGepOsdS/I/nsi5VkrQuTVbwml4KmvEYuETwDtPkVCO2sWgRO2N
+         yTD8TR2qKTt9BryJCF3VkHduWDEfU8WQhPvbdvbPNvZYpjy69ytRec8u8tUyHOYGraN7
+         qdomseg3gpIoBK1njDzgIp3bfGj1vsD8wlFppmM6KD37NE96s8pH2esc1zXtYyG4AGgO
+         VPaWAYJfxTvKVO8OTNqxDuAGJMZugYjNxGUuCfh8cAv/wdVYnPQY50rvzJ/5kQttjo7g
+         sNWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797895022; x=1798499822;
+        d=1e100.net; s=20260707; t=1797895023; x=1798499823;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SmBG7fH27BC3dwQG6YXVkfttiWOcWwFgceOkLslYEvY=;
-        b=iUs8ZW1S3Lk9LFTQG00pAbUeQJ/CnOlDLkL67Znl0/KQjPtYUWuv0Q5YaU0euseqIx
-         mEyTrmGhMVqL6zWatTRtZoLUDPvrtyOVJ1yp1bxKgj6kDUuprsZMMn+UnmQC6YLmUKsU
-         tlMgrH46jogAAUc+KXJ53J8j555jMsLaSYAEHIjPOb9VXrS/UwPqtzbLwg2hW2tuB1bH
-         ZH1tiSItSSfQp+6jpaVzCZyxH9om5SYDhYNxg6n9YO3bDt7H5hQ8Ttiz+P0yOvZhhpP0
-         ACSTUyvOwdwrmzBwaGpZGuVozvbkfzIazi73DZuPl7UjeCz9WZdDqt7E5rf7n1u9pYoZ
-         WADw==
-X-Forwarded-Encrypted: i=1; AL+hErHY6T8f7pweP8sdMtrp7p3tQ7iWruTNA4iJ2+XrJamD60zGHUp1GdoQUQcBldVkIwFsL/mYh6A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESqRvo9kAaqS4il6EjaYtAtVfKTjnxwAawu290HIzOxVMgWQgH
-	ux/85gTbNq30VXY2V3gw3TxP5bhCHnYYde+HkaX5Zo4U4Z7SLuemOWjp
-X-Gm-Gg: AZFdTZfeFJRSBZWF82nF2yGS0DnzWYOClIvyLpQz8amNGGcUxJ0Oq1MxJL5dlfKQ0ec
-	K49Ey3kEcXZIpKSLTIoA0YwSgAdHo/+rPKkz0copjif+EaVcm5TCXtwzdeEnv+jDR8tOQ71bSvD
-	DUlIxVJsnOHyX6hPx3YOhWSHp5y1dk2s/PMpCFVvRhM40NRbKrIxm1t/K9O4MErRifM2VLFtKdZ
-	XvN4G5cSxLrJISmmzE0rla9wX/khMF2hXiYwPs6hpmVqRCR+zByOnCrosu/d0Vzmpyt8TcFjKvi
-	Gz6H9gh9ANMTTJ4WkrYdM43YdzHO5GYaOi4qLivLKTpmLnJck3t4sZNkY9Jxuomp4H+zMfHMHCG
-	Xcn3bsg3hN6woMICrTmwlCQALbP5A8x3CXJ4ILVG+SAO/sdBRrU8pkBgJHlOnXLH7PdfA8wLwlv
-	yQMr1Y1o5PM2YBCEcuMI44SZ+sNt5F6UosLfnIL0qfq7/YEl6jnnxOHGGqukTmah0WWCSrJ4/Er
-	DSNrpCtiuoqTKKhAuoeVeGechIT9tw/m8sVh7uslIKr2HZsTBcxhE1SKTnzfi/yWSaLvEGyuR5N
-	faaH64WWL3IyM53J5T86AXRJGHIM2wzaSfWdlXQkFl0Zq+1mdfQaYOUjsZxI/nU9tleyUUKaVui
-	5rxEppogcH2Ih+rEDZpSfbCQbS5XyWV2TEcB3x/uKosYXjWz2R2U4zZT3nw==
-X-Received: by 2002:a05:6a20:3c8e:b0:42d:a927:9dfa with SMTP id adf61e73a8af0-430dd91572cmr175520637.37.1797895021703;
-        Mon, 21 Dec 2026 15:17:01 -0800 (PST)
+        bh=VmgtraagAXgOYFQMl3SrIg/zxx/+sAboB6IVXCyokYQ=;
+        b=yWNzmCKhTngzueiOtVdKwjVD3nqWrILYzPle2/JsiAVGs1NCjAQ77ByZjHwPnuPcIa
+         l8IOZuMyKIkUtTCdLF9G3/AMpUI2Cm9cRYfkEA/pvbDKLF1X6jRmUTABUOmi0dSNKoFE
+         q8Z7iPxzRstLUCGdXSYSq3FX6/HZgMdqKEwQf2E9FK4HJoeHHigsaaZvWNEFbi9LjeY/
+         D91iLPike0x/ixczXnlINEym89T+XbO5HkBBwFmvPRTaBfevp7AHNBKOyRMB2QGrnDa+
+         P0oowDyCHR/6X3/sL1DaloBwFk89BHbCCDbaj2n27UDfeP3OU4cRqOl4mc6eEarSgVnX
+         E+sw==
+X-Forwarded-Encrypted: i=1; AL+hErGYeQ2w2gUXW6duQ4h3ZsIYj9BSNfUc8fR1vyszVeNECLn3LSWNgmP4MYAfvI2Z/CACMm6a6QU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwpAr/6gXLSwH5vjyWc5kmnqWaEtbtY3/lysLbykrpzKgp7kwL
+	T/JeqNjzQl5FP5iCD841en2WJy1F1L4MAoEucCBpriw1UJsllHU2NCCooLye1bsx
+X-Gm-Gg: AZFdTZeWDRfHS0TAQPBlUvRhIbIpp//AtYLcGMBY4CoyziBKbtXEbcAEEfh3ZmAK3RU
+	k248dSgjLKrWCVbooCLyn0YEI8B8KtwkRXLV4MMmdWdcR0pTUoCi3+x32xj16Ux6VG0j0nP5qQX
+	ivsDy7Tpoh/LNd7vzld7liPQNepjBJKnbbYUvWk4o5W2coiKC2MWg6qTZu3ebvoktGE8YlYppfE
+	ZaUVcsHbcZXqNxsnJ85jg/7dae9NylgbeGu/htylgeWpzy/Yacm6TGaN19km8iE6o1d7LRXkB1N
+	ly4flCNuQVMZgiMElK+H2SSxgEfFl6i/W3H94FjzJ0zopYDbtn+iNiYSVWmf6o3FblOrzqUO3/K
+	/GsoaRGphEVHi0JrPEN/jFkDwLDjsHT3nRqdODvkVXL6vz11qQ2YEW4hGf43bHthq9tapYgGmw4
+	Yj18rUm6Sr1DsLlMf0S1xLBqFguOALBAnBnIg+BPVna75kIonxSXX52h8BVZDv0o736TSuMY9Tt
+	qf9cWfA4Y0eAtM8VFW9EwEto6S9jvk3ktal/ADd7dTCZ3dyS2QMQV4NX6SC9lUSUieOo90zVU/J
+	yGKS00J+ll4tnrpikqyZJAKf4l31c0v5I5cxm25KzF+7215DQ0ZE55y4WMx83egPP8BkzpS7mMw
+	GrRm/pBKXytcyvjtoBOuHua0muAljIx8bBYWEjVEm8wLbmIePxPz1WttjOw==
+X-Received: by 2002:a05:6300:218f:b0:42d:171f:6b15 with SMTP id adf61e73a8af0-430dd41b7b3mr207586637.38.1797895022862;
+        Mon, 21 Dec 2026 15:17:02 -0800 (PST)
 Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc77sm6872530a12.24.2026.12.21.15.17.00
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc77sm6872530a12.24.2026.12.21.15.17.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:17:01 -0800 (PST)
+        Mon, 21 Dec 2026 15:17:02 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -103,9 +103,9 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 4/6] bpf: Bound a read-only map read at a variable offset
-Date: Mon, 21 Dec 2026 15:16:41 -0800
-Message-ID: <20261221231643.4148390-5-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next 5/6] bpf: Give the union of spilled scalars to a stack read at a variable offset
+Date: Mon, 21 Dec 2026 15:16:42 -0800
+Message-ID: <20261221231643.4148390-6-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221231643.4148390-1-priya13swarn@gmail.com>
 References: <20261221231643.4148390-1-priya13swarn@gmail.com>
@@ -120,126 +120,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A read from a read-only map at a constant offset gets the value stored
-there. A read at a variable offset gets an unknown value, even when the
-offset can take only a few values. clang emits such reads for constant
-tables, and for __builtin_ctzll(), which it computes with a de Bruijn
-table in .rodata:
+A read from the stack at a variable offset gets an unknown value, unless
+every byte it may read is zero. When every value stored there is a
+bounded scalar, the read is rejected later:
 
-  static const u8 c[16] = { 3, 61, 4, 1, ... };   /* all < 64 */
-  u8 table[64];
-  return table[c[x & 15]];                  r1 += r2 /* r1 = &c */
-                                            w1 = *(u8 *)(r1 + 0)
-                                            r3 += r1 /* r3 = &table */
-                                            w0 = *(u8 *)(r3 + 0)
+  volatile u64 v[4];
+  v[0] = x & 63; ... v[3] = (x >> 18) & 63;  *(u64 *)(r10 - 32) = r1 ...
+  return table[v[y & 3]];                     r2 += r10
+                                              r1 = *(u64 *)(r2 - 32)
 
-The second read is rejected: c[x & 15] is only known to be below 256.
-
-When the offset takes at most 256 values, read the value at each offset
-in its tnum and range, and give the register the range of these values.
-
-The far_rodata test of verifier_barrier.c reads at offset 0, 1 or 2 of
-{ 1, 2, 3, 4 } and compares with 4. The read now gets [1, 3], the compare
-is decided and the instruction the test looks for is removed. Make
-bytes[0] 4, so that the compare stays and the test still checks that the
-read is not folded to a constant.
+When the read is 8 bytes and every offset it may have is the start of a
+slot that holds an 8-byte spilled scalar, give the register the union of
+those scalars, with scalar_union().
 
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- kernel/bpf/verifier.c                         | 54 +++++++++++++++++++
- .../selftests/bpf/progs/verifier_barrier.c    |  6 ++-
- 2 files changed, 58 insertions(+), 2 deletions(-)
+ kernel/bpf/verifier.c | 49 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 24f524e0d18..bdc4fc45ce3 100644
+index bdc4fc45ce3..8281db139f3 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -7753,6 +7753,54 @@ static int check_func_ptr_read(struct bpf_verifier_env *env, struct bpf_reg_stat
- 	return -EACCES;
+@@ -4276,6 +4276,51 @@ static void mark_reg_stack_read(struct bpf_verifier_env *env,
+ 	}
  }
  
-+/* Most offsets a read from a read-only map at a variable offset may take
-+ * for the verifier to read the value at each of them.
++/* An 8-byte read at a variable offset where every offset the pointer may
++ * have is the start of a slot that holds an 8-byte spilled scalar reads
++ * one of those scalars: give the register their union.
++ * Example: every v[k] of a u64 v[8] on the stack holds a number below 64,
++ * so v[y & 7] does too.
 + */
-+#define RDONLY_READ_MAX_OFFS 256
-+
-+/* A read from a read-only map at a variable offset gives one of the values
-+ * at the offsets the pointer may have: give the register their range.
-+ * Example: a table of 16 bytes, all below 64, read at offset (x & 15)
-+ * gives a number in [0, 63].
-+ */
-+static int mark_rdonly_read_range(struct bpf_map *map, const struct bpf_reg_state *reg,
-+				  int off, int size, bool is_ldsx,
-+				  struct bpf_reg_state *dst)
++static bool mark_stack_read_union(struct bpf_verifier_env *env,
++				  struct bpf_func_state *ptr_state,
++				  const struct bpf_reg_state *reg, int off,
++				  int dst_regno)
 +{
-+	u64 umin = U64_MAX, umax = 0, o;
-+	s64 smin = S64_MAX, smax = S64_MIN;
-+	int err;
++	struct bpf_verifier_state *vstate = env->cur_state;
++	struct bpf_reg_state *dst = &vstate->frame[vstate->curframe]->regs[dst_regno];
++	struct scalar acc;
++	bool found = false;
++	s64 o;
 +
-+	if (reg_umax(reg) - reg_umin(reg) >= RDONLY_READ_MAX_OFFS)
-+		return -ENOENT;
-+	for (o = reg_umin(reg); o <= reg_umax(reg); o++) {
-+		u64 val = 0;
++	for (o = reg_smin(reg); o <= reg_smax(reg); o++) {
++		struct bpf_stack_state *ss;
++		int slot;
 +
 +		if (!tnum_in(reg->var_off, tnum_const(o)))
 +			continue;
-+		err = bpf_map_direct_read(map, off + o, size, &val, is_ldsx);
-+		if (err)
-+			return err;
-+		umin = min(umin, val);
-+		umax = max(umax, val);
-+		smin = min_t(s64, smin, val);
-+		smax = max_t(s64, smax, val);
++		if ((o + off) % BPF_REG_SIZE)
++			return false;
++		slot = -(o + off) - 1;
++		ss = bpf_stack_slot(ptr_state, slot / BPF_REG_SIZE);
++		if (!bpf_is_spilled_scalar_reg(ss) ||
++		    bpf_spill_size(ss) != BPF_REG_SIZE)
++			return false;
++		if (found) {
++			scalar_union(&acc, scalar_of(&ss->spilled_ptr));
++		} else {
++			acc = *scalar_of(&ss->spilled_ptr);
++			found = true;
++		}
 +	}
++	if (!found)
++		return false;
 +	bpf_mark_reg_unknown(dst);
-+	if (umin > umax)
-+		return 0;
-+	if (is_ldsx) {
-+		reg_set_srange64(dst, smin, smax);
-+		reg_set_srange32(dst, smin, smax);
-+	} else {
-+		reg_set_urange64(dst, umin, umax);
-+		if (size < sizeof(u64))
-+			reg_set_urange32(dst, umin, umax);
-+	}
++	*scalar_of(dst) = acc;
 +	reg_bounds_sync(dst);
-+	return 0;
++	return true;
 +}
 +
- static int check_map_mem_read(struct bpf_verifier_env *env, struct bpf_reg_state *reg, int off,
- 			      int bpf_size, int value_regno, bool is_ldsx)
+ static void bpf_diag_stack_read_invalid(struct bpf_verifier_env *env, int off, int i, int size,
+ 					enum bpf_stack_slot_type type)
  {
-@@ -7798,6 +7846,12 @@ static int check_map_mem_read(struct bpf_verifier_env *env, struct bpf_reg_state
- 		__mark_reg_known(&regs[value_regno], val);
- 		return 0;
- 	}
-+	if (bpf_map_is_rdonly(map) && map->ops->map_direct_value_addr) {
-+		err = mark_rdonly_read_range(map, reg, off, size, is_ldsx,
-+					     &regs[value_regno]);
-+		if (err != -ENOENT)
-+			return err;
-+	}
+@@ -4503,6 +4548,10 @@ static int check_stack_read_var_off(struct bpf_verifier_env *env, struct bpf_reg
+ 	if (err)
+ 		return err;
  
- reg_unknown:
- 	mark_reg_unknown(env, regs, value_regno);
-diff --git a/tools/testing/selftests/bpf/progs/verifier_barrier.c b/tools/testing/selftests/bpf/progs/verifier_barrier.c
-index 0982873ed0c..f6de10d6318 100644
---- a/tools/testing/selftests/bpf/progs/verifier_barrier.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_barrier.c
-@@ -682,9 +682,11 @@ __naked void log_of_speculative_state(void)
- 	"exit;");
- }
- 
--static const volatile char bytes[4] = { 1, 2, 3, 4 };
-+static const volatile char bytes[4] = { 4, 2, 3, 4 };
- 
--/* const_fold.c does not follow 'r3 *= 2'. If it has r2 = 3, then r2 == 4 is a verifier bug. */
-+/* const_fold.c does not follow 'r3 *= 2'. If it has r2 = 3, then r2 == 4 is a verifier bug.
-+ * The verifier reads r2 at offset 0, 1 or 2, so it may be 4 and the compare stays.
-+ */
- SEC("socket")
- __description("a far pointer to .rodata that comes back loads no constant")
- __success __retval(0) __xlated("r0 = r2")
++	if (size == BPF_REG_SIZE &&
++	    mark_stack_read_union(env, ptr_state, reg, off, dst_regno))
++		return 0;
++
+ 	min_off = reg_smin(reg) + off;
+ 	max_off = reg_smax(reg) + off;
+ 	mark_reg_stack_read(env, ptr_state, min_off, max_off + size, dst_regno);
 -- 
 2.53.0
 
