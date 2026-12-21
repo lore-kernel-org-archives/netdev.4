@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873674;
-	b=OUYBjhGHV53bjQzdzZLa+QL/vqmS9yacBmyHyzMwtY0byQTdhZoNG9H+R0O+/lRHtJTV
-	 +yzglZ3Bmn6KIwuzMJT8lLQ7XTbVNo3F9+tFzvUg0x6QHFBpkRUynyl3dvH2ljQzWxWYQ
-	 vIcTzB7vBmKDe1wE8v9VSU4XgUVcIdPbBnoLIwTLYL93NrKgIoZw471m6E/CjhIgd8IMm
-	 aYyhXKB1mfLgnOB/KUKjR7QiMtB02jj3gs/xanq6oQFm9p6kyPBztQNQrkvz3uQCZs8cP
-	 jCApCe2D4IW1wjPsOk1B0GH78UrnmiTLdGrjcM9+wcZatUoUkqkX1/ETAtRwMK33Wsg==
+	t=1797873682;
+	b=v1g2GyOZ3iIXuLspgeOyq7BaT3j0XM0TDDwUmF9bawkrXR88EWNcS0ghLvH10HiSPGja
+	 Czse8HNZei9Fnz4iWPqaA+tducDxJJj9OEJan4lXH4RdpAFap4zeHlilTQrEw+njPeN6F
+	 EmJvx48Ab6Ys5fFbE3iLftnBGen32FzE9wyEjVmaBTN+ts3pchsPG5yYNLeFlpi+eC1Hc
+	 nasse8UGDy49UGFCJDJRxLT3/rH6AFLHCma3ycqnrJycuN0qVEYM+Xtvoi79tfoivw3Qp
+	 erdDBIGNLHkYaQeINVmisNma6ROebLjd/f1RV7x5H/IzZ8U2Ft/tvn6uyGtWXW+63Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
-	b=YBD1mcuNa/EHlG7e6DkERai7l+Gl+JUwFdzjsovjaOGLuTvUAZMfM7Ob2fC6vk2V3Dr0
-	 Y/WHcmD5jDLna59IajK1rTqbukKekuMeRaKTBmLL8p2nxmFXFrk+gQeY+4tgmFnyeH6c0
-	 OnMOiuDbzA0wGIbtaFc7/s5u+C2w2XL+wUBSQDAr5gsMXCGRebehouxbnt70wRlQwiIMf
-	 bx+BStIILj+DTf1FG1P2S/hQsEYxKkMz8oIaQcUiPnAI+8h4Z82QmtImMTNIA/iEOStt3
-	 qqsJ4XhT3UturyTZk9qPKFATkUAYglIDoT2QMf+y21/1v3rGo6StK4Q/owHetIVJDaw==
+	bh=y0SoyA1Q6ANZP3BxCJXWBlFqL5R4eP0IsR1i2Pn+1Vg=;
+	b=KVw5LYOJsBcJ+LwzRQdYNosU9VpuqM9qiAppUtM+Ean/EUBscFRKm9T4CO1bSiASNfcv
+	 wHOfTTezLzW+IEn7Lf1ePUXqg99+pJMzAK8nttiYNha3gjgljwFJJBZHLxQ8iulAyFHxt
+	 MIPKUXhPfozjI/VHktSx0UIUjmQjpZ9b1pJDXZzbg8FVFVKZLkTWCwbL3nJ+8jprEPhhe
+	 pD0CdH23HFOQIoyuFKRimhXPlOOQsr9o3tGoTBOteoRdkckN/c8kT8pyEcht6eCkQ8m2W
+	 /5Dtq1FFJYESStoBL0wYUPfxtuLKzrLuCAYDiz05Pwo9jeDdM7fkXDDPSqFHGLaWAKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5PmLgIi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C3607D6F7;
-	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEFF60A2BFA;
+	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835A1F000E7;
-	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5PmLgIi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3C11F008B3;
+	Mon, 21 Dec 2026 17:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873674;
-	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
+	s=k20260515; t=1797873682;
+	bh=y0SoyA1Q6ANZP3BxCJXWBlFqL5R4eP0IsR1i2Pn+1Vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTxQLV3QR9NCBjYdR2FP54bZD+b5iNu/Y/Z/SyDB+uZRIMMJNcgO8oxAh+z7PkYoe
-	 X/9FEFVSNE7pnpzODZNwr9v/TBn152HclgpniKE+J7bCDfFP7ltwJxX56iHpJiCGH2
-	 xIHG2lKyvukL/hN93StFj8dWc9haYI/YNvQ31iH4yLzbVIvqasp1KxQmLNM2aXhJXe
-	 jiV23IJJB1NYhegPwbfJ8z5XGAsPi4s1h2N7cWFcPpTE7SSIDOFajG1qRaXZ4T6dQh
-	 RYLCyfRGI+hXGpgG6vdJQTrjqhaF0er6Ubc5xh2e0vcZujX9OIKEDLhfNGqtYeDmdH
-	 e9Q/No1mnnwIQ==
+	b=F5PmLgIiCf82MEan/zMh6WHw7I8iR1RDVO4JPkAAS3ZsTcOHSOe9IY6BHEDtqtnX4
+	 VB0f9Irm7Ek3Xhxvfl6DMRRWMcjWS2AshMVEfuQvWZW8mVjc0r2dJSVKEs6lzCk1+6
+	 iEOa+VmkiszeLz/FF/UZAyuOb6huJk8xmlM9UO8mL1VymYPk59v2+AbtLWwgQi6evq
+	 kEgS/b7/o7MqmUScaLCY7XFB4a77BWBRzKacRwNDF2QdWoHOLpcqiVaPyy0mabzAk0
+	 fnpVlbNMYDkkoxA1YrC1UoRQfqL/hZKrWtWmufGL+BWQ+WUZOqdyVW5KddLCQpTAlt
+	 4HRQBUYtRRNFg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Haseeb Malik <haseebulhaq55@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: detect BT HID activity from scoreboard
-Date: Mon, 21 Dec 2026 11:52:54 -0500
-Message-ID: <20261221171316.1184659-259-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] macsec: check the resolved SCI for duplicates
+Date: Mon, 21 Dec 2026 11:52:58 -0500
+Message-ID: <20261221171316.1184659-263-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,310 +72,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Haseeb Malik <haseebulhaq55@gmail.com>
 
-[ Upstream commit 98ded88f18c0012d213351e01c4fc83aebb59be6 ]
+[ Upstream commit 2554c08e16aaeeaa7284bce64e16618f4b8cb0b7 ]
 
-The BT scoreboard reports HID activity on a dedicated bit, but the
-driver only mirrored the A2DP, PAN and HFP activity bits into the BT
-link info. HID was therefore never marked present, so coexistence
-decisions that depend on an active HID device treated it as absent.
+An all-ones IFLA_MACSEC_SCI selects the default SCI derived from the
+MACsec device's MAC address and port 1. macsec_init_secy() resolves this
+value and stores the result in secy.sci, but macsec_newlink() checks for
+duplicates using the unchanged local sci argument.
 
-Read the HID activity bit alongside the other profile bits so that an
-active HID link is reflected in the BT link state.
+Consequently, an all-ones request can create a second MACsec device with
+the same transmit SCI on the same lower device, while requesting that
+SCI explicitly returns -EBUSY.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-13-pkshih@realtek.com
+Resolve an undefined SCI in macsec_newlink() before initializing the
+SecY, so initialization and duplicate detection use the same value.
+Preserve the all-ones fallback when the resulting SCI is available.
+
+The duplicate acceptance was flagged by Sashiko, an LLM review bot,
+during review of an earlier MACsec initialization fix. Source and history
+inspection, followed by raw-netlink checks and selftests on the unfixed
+kernel, confirmed the issue.
+
+Link: https://lists.openwall.net/netdev/2026/09/16/11
+Signed-off-by: Haseeb Malik <haseebulhaq55@gmail.com>
+Link: https://patch.msgid.link/20261001-fix-macsec-duplicate-sci-v3-1-0f179fbe1f2d@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `98ded88f18c0` to the checked-out **Linux
-v7.3.6** tree (`1a0388846138e`). When a Bluetooth scoreboard update is
-the only indication that HID became active, this driver can select the
-idle coexistence policy for an active HID link. The two-line patch
-applies cleanly and corrects that decision. A local test also confirmed
-the reverse transition: clearing the HID bit restores the idle policy.
+**Backport `2554c08e16aa` to the checked-out v7.3.6 tree.** This kernel
+can accept two MACsec devices with the same transmit Secure Channel
+Identifier (SCI) on one lower device. The patch makes initialization and
+duplicate detection use the same resolved SCI, while preserving the
+default when it is available. All three hunks apply cleanly, and the
+patched driver object compiled against this checkout.
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: coex`. The verb is “detect.” The
-intent is to recognize Bluetooth HID activity reported by the
-scoreboard. |
-| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The only other
-trailer is the `Link:` to the [original submission](https://patch.msgid.
-link/20260916072238.62574-13-pkshih@realtek.com). |
-| 1.3 Body | The author identifies a missing profile bit in scoreboard
-decoding. The claim that HID was “never marked present” applies
-specifically to that path. The local Bluetooth-info message handler
-independently sets `hid->exist` from `btinfo.lb2.hid`. The message gives
-no affected release, trace, or observed peripheral symptom. [Bluetooth-
-info parser](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9068) |
-| 1.4 Hidden fix | This corrects an existing policy input. The tree
-already implements HID-specific coexistence actions and already consumes
-the field this patch updates. [Policy selection](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:6744) |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
-with **2 additions and 0 deletions**. The two hunks touch `enum
-btc_b2w_scoreboard` and `_update_bt_scbd()`. |
-| 2.2 Before and after | The first hunk names bit 23 `BTC_BSCB_HID_ACT`.
-The second assigns its Boolean value to `bt_2g->hid_desc.exist`
-alongside A2DP, PAN, and HFP. Previously, a scoreboard refresh preserved
-whatever HID value was there before. [Local decode
-site](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7884) |
-| 2.3 Mechanism | This is a stale-state bug in the normal update path.
-It works in both directions: the driver can miss HID activation or
-retain HID after the scoreboard reports inactivity. |
-| 2.4 Quality | The assignment follows the three neighboring decoders.
-It adds no allocation, lock, I/O, or interface change. The material risk
-is that a stale scoreboard with bit 23 clear can overwrite HID state
-previously learned from Bluetooth-info. |
+| 1.1 Subject | Subsystem `macsec`, action `check`. The intent is to
+check uniqueness using the SCI the device will actually transmit. |
+| 1.2 Tags | The commit has four trailers, in order. `Link` to the
+[original report](https://lists.openwall.net/netdev/2026/09/16/11),
+`Signed-off-by` Haseeb Malik `<haseebulhaq55@gmail.com>`, `Link` to the
+[v3 submission](https://patch.msgid.link/20261001-fix-macsec-duplicate-
+sci-v3-1-0f179fbe1f2d@gmail.com), and `Signed-off-by` Jakub Kicinski
+`<kuba@kernel.org>`. The committed message has no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | An all-ones SCI requests the default derived from the
+MACsec device’s MAC address and port 1. The initializer resolves its
+private copy. The caller still checks all ones. Consequently, creation
+can succeed where explicitly requesting the same effective SCI returns
+`-EBUSY`. The author reports raw-netlink and selftest confirmation. The
+message names no affected release and describes no crash. |
+| 1.4 Hidden fix | This is a direct correctness fix. The observable
+difference is whether the kernel accepts a duplicate link. |
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `04e91bb237a43` added PAN and HFP alongside A2DP.
-`36f90091ee57d` established the current per-radio assignments. Both
-first appeared in the v7.3 development cycle and are ancestors of this
-checkout. That dates the current code layout. The first firmware release
-to report HID in bit 23 is unverified. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. Blame and the
-introducing diffs establish the history of the neighboring assignments.
-|
-| 3.3 Related changes | Local history includes `cf7f33eb04618` for
-Bluetooth-info parsing and `dd7e70e76bf63` for profile-based low-power
-control. Neither decodes scoreboard HID. The candidate was submitted as
-patch 12/15. |
-| 3.4 Author | Ching-Te Ku regularly contributed to this code, including
-both changes above. `MAINTAINERS` names the second signatory, Ping-Ke
-Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:23045) |
-| 3.5 Dependencies | The local tree supplies every field and function
-the patch needs. A later upstream change, `d6c34b67ad5c1`, repairs
-scoreboard acquisition on non-firmware-event paths. That change is
-absent locally. It matters for the stale-cache risk, but the HID decode
-works independently on an incoming scoreboard event. |
-
-### Phase 4 — Mailing list
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1. The retrieved thread contains the maintainer’s
-series-application reply. It contains no patch-specific objection, test
-report, or stable nomination. [Original
-patch](https://lore.kernel.org/linux-
-wireless/20260916072238.62574-13-pkshih@realtek.com/) |
-| 4.2 Participants | Ping-Ke Shih submitted the patch to `linux-
-wireless@vger.kernel.org`, copying Ching-Te Ku. The maintainer’s sign-
-off and reply establish involvement. The patch carries no separate
-`Reviewed-by:` or `Tested-by:` trailer. |
-| 4.3 Bug report | The linked message is the patch itself. Archive
-searches located the patch and series discussion. A separate user
-report, affected-user count, or measurement of HID disruption remains
-unverified. |
-| 4.4 Series | The cover letter identifies RTL8922DE coexistence as the
-series focus. Patch 11 changes per-band Hi-LNA handling and patch 13
-checks firmware statistics. The HID patch applies and builds
-independently of both. [Series cover
-letter](https://lore.kernel.org/linux-
-wireless/20260916072238.62574-1-pkshih@realtek.com/) |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject,
-`BTC_BSCB_HID_ACT`, and the HID-scoreboard description returned no
-matches. |
+| 2.1 Inventory | One file, `drivers/net/macsec.c`, with 3 insertions
+and 5 deletions across `macsec_init_secy()` and `macsec_newlink()`. |
+| 2.2 Hunk behavior | Hunk 1 removes the private fallback from
+`macsec_init_secy()`. Hunk 2 initializes the caller’s `sci` to
+`MACSEC_UNDEF_SCI`. Hunk 3 resolves that sentinel after reading the SCI
+or port attribute and after MAC-address inheritance. The resolved value
+then reaches both consumers. |
+| 2.3 Mechanism | A value passed by copy was normalized for storage but
+compared in its original form. `sci_exists()` compares its argument
+directly with the SCIs stored on the lower device. [Local duplicate
+comparison](/home/sasha/linux-cve/drivers/net/macsec.c:4128) |
+| 2.4 Quality | The fix preserves explicit SCIs, port-derived SCIs, and
+an available default. Collisions take the existing `-EBUSY` cleanup
+path. The diff changes no locking, allocation, packet-processing code,
+or public interface. |
 
-### Phase 5 — Code semantics
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `_update_bt_scbd()` is the sole modified
-function. It updates the selected Bluetooth radio’s 2.4 GHz link
-information. [Function body](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7808) |
-| 5.2 Callers | There are three direct callers. `rtw89_btc_c2h_handle()`
-handles a Bluetooth scoreboard event, `btc_fw_event()` reconciles
-firmware report readback, and `_run_coex()` refreshes cached state
-during initialization or radio-state changes. [Event
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:9809) · [Report
-readback](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:3599) · [Initialization
-and radio state](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8476) |
-| 5.3 Callees | The function can call `_reset_btc_var()` when Bluetooth
-re-enables and calls `_update_bt_ctrl_lps()` after decoding. The latter
-checks A2DP, HFP, and PAN. The verified HID effect is in coexistence
-policy selection. [Low-power control](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:7779) |
-| 5.4 Reachability | Firmware work dispatches the scoreboard event to
-`rtw89_btc_c2h_handle()`, which decodes it and calls `_run_coex()`. In
-the 2.4 GHz station path, `_action_by_bt()` can dispatch an HID-only
-profile to `_action_bt_hid()` and an empty profile to
-`_action_bt_idle()`. Those actions program coexistence policy. This is
-an ordinary device-event path. [Firmware dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:9144) · [Station
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8604) · [HID
-action](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:5846) |
-| 5.5 Sibling patterns | The scoreboard uses the same Boolean assignment
-for the three neighboring profiles. The separate Bluetooth-info parser
-updates all four, including HID. This explains why the fault depends on
-which report supplies the latest state. |
+| 3.1 Blame | `c09440f7dcb3`, which introduced the MACsec driver,
+contained both the raw duplicate check and the helper-local fallback. It
+first appeared in v4.6. The original source and release-tag ancestry
+confirm this independently of the submitted description. |
+| 3.2 Introducing commit | The emailed v3 patch names `c09440f7dcb3` in
+a `Fixes` trailer. That commit is an ancestor of local `HEAD`. The later
+`c2de369c5c5b8` moved initialization before registration and retained
+the mismatch. [Submitted
+patch](https://lore.kernel.org/netdev/20261001-fix-macsec-duplicate-
+sci-v3-1-0f179fbe1f2d@gmail.com/) |
+| 3.3 Related changes | The local tree contains the initialization
+change. A separate follow-up, `de3ef6921c00`, moves duplicate rejection
+before registration to avoid link notifications for a rejected device.
+It builds on this candidate. |
+| 3.4 Author | Haseeb Malik also authored the earlier initialization fix
+and the later registration-order change. `MAINTAINERS` names Sabrina
+Dubroca as MACsec maintainer and Jakub Kicinski as a networking
+maintainer. |
+| 3.5 Dependencies | All required helpers and the expected
+initialization order exist locally. The driver fix stands alone. The
+companion selftest and later notification fix are independent of its
+ability to reject duplicates. |
 
-### Phase 6 — Applicability to this checkout
+## Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
-Makefile reports `7.3.6`. The local scoreboard block updates A2DP, PAN,
-and HFP and omits HID. |
+| 4.1 Discussion | `b4 dig` matched the exact patch ID and found v1, v2,
+and v3. Sabrina suggested resolving the fallback in the caller. V2
+adopted that design. Jakub requested a separate test patch, and v3 split
+the series without changing the v2 driver code. I found no NAK or stable
+nomination in those threads. [Maintainer
+review](https://lore.kernel.org/netdev/ar2KmwhtCMbOKLsG@krikkit/) · [V3
+submission](https://lore.kernel.org/netdev/20261001-fix-macsec-
+duplicate-sci-v3-1-0f179fbe1f2d@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed Sabrina Dubroca, Jakub
+Kicinski, other networking maintainers, Shuah Khan, and the netdev,
+linux-kselftest, and linux-kernel lists received the patch. Sabrina’s
+design feedback is documented in her reply. |
+| 4.3 Report | Sashiko flagged duplicate acceptance as a pre-existing,
+medium-severity issue during review of the earlier fix. The author
+subsequently confirmed it. Production incidence and the number of
+affected users are unknown. [Original
+report](https://lists.openwall.net/netdev/2026/09/16/11) |
+| 4.4 Series and tests | Patch 2, `2dcf7c1af689`, covers duplicate
+rejection, valid fallback, and SCI reuse after deletion. The author
+reported **5 pass / 2 fail before and 7 pass / 0 fail after**, plus
+**15/15** for the full MACsec selftest on arm64/virtme with KASAN and
+lockdep. These are author-reported runtime results. [Test
+submission](https://lore.kernel.org/netdev/20261001-fix-macsec-
+duplicate-sci-v3-2-0f179fbe1f2d@gmail.com/) |
+| 4.5 Stable discussion | A stable-list search from September 1 through
+November 29 found discussion of the earlier initialization change. I
+found no nomination, objection, or exclusion rationale specific to this
+duplicate-SCI fix in the results. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `macsec_newlink()` chooses the transmit SCI.
+`macsec_init_secy()` stores it in the MACsec security entity. |
+| 5.2 Callers | `macsec_link_ops.newlink` points to `macsec_newlink()`,
+the sole caller of `macsec_init_secy()`. The change runs during link
+creation. [Driver link operations](/home/sasha/linux-
+cve/drivers/net/macsec.c:4445) |
+| 5.3 Callees | `dev_to_sci()` combines the device address and port.
+`sci_exists()` scans the lower device’s registered security entities. On
+successful creation, `register_macsec_dev()` adds the new entity to that
+list. [Driver implementation](/home/sasha/linux-
+cve/drivers/net/macsec.c:4101) |
+| 5.4 Reachability | Userspace `RTM_NEWLINK` reaches `rtnl_newlink()`,
+`__rtnl_newlink()`, `rtnl_newlink_create()`, and the driver callback.
+Rtnetlink requires `CAP_NET_ADMIN` in the applicable namespace context.
+[Callback dispatch](/home/sasha/linux-cve/net/core/rtnetlink.c:3977) ·
+[Capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) |
+| 5.5 Similar patterns | The receive-side `create_rx_sc()` also enforces
+SCI uniqueness on the lower device, comparing the SCI it subsequently
+stores. [Receive-side check](/home/sasha/linux-
+cve/drivers/net/macsec.c:1465) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local initializer resolves its copy at line 4151.
+The caller later checks its original value at line 4262.
+[Fallback](/home/sasha/linux-cve/drivers/net/macsec.c:4151) · [Duplicate
+check](/home/sasha/linux-cve/drivers/net/macsec.c:4262) |
 | 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. The second moved by 71 lines with intact
-context. Both the original and patched `coex.c` compiled as kernel
-objects against the local v7.3.6 build headers. |
-| 6.3 Equivalent fix | Inspection of the decoder and path-limited
-history found no equivalent scoreboard assignment. Bluetooth-info can
-supply HID state separately, but it cannot correct the decision made on
-a scoreboard-only transition. |
+--verbose` accepted all three hunks with a 27-line offset. I applied the
+patch to a temporary copy and compiled `macsec.o` against the checkout’s
+prepared x86-64 headers with MACsec enabled for the object build. |
+| 6.3 Equivalent fixes | File history and direct inspection found no
+equivalent fix in `HEAD`. The recent local packet-number-wrap fix,
+`504eaccdb56f2`, changes `tx_sa_update_pn()` and leaves SCI selection
+untouched. |
 
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Realtek Wi-
-Fi/Bluetooth radio coexistence. The local tree includes RTL8922DE
-support, the hardware named in the series. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
-| 7.2 Activity | The latest 20 local rtw89 commits show active
-maintenance, including coexistence, firmware parsing, USB, and Kconfig
-fixes. The recent local `coex.c` GPIO-MUX fix touches a different part
-of the file. |
-
-### Phase 8 — Impact and risk
+## Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of scoreboard-capable rtw89 hardware whose
-Bluetooth firmware reports HID activity in bit 23. The RTL8922D chip
-data enables scoreboard support. [Chip data](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3777) |
-| 8.2 Trigger | A scoreboard reports a different HID state from the
-cached one, and coexistence policy consults the profile before a
-separate Bluetooth-info update corrects it. The event comes from
-firmware. Field frequency and direct unprivileged control were not
-established. |
-| 8.3 Severity | **MEDIUM, functional.** A focused test reproduced idle
-policy for an HID-only report, plain A2DP policy for an A2DP-plus-HID
-report, and retained HID policy after HID cleared. The patch corrected
-all three. Physical input loss or latency was not measured. |
-| 8.4 Balance | **Moderate benefit, low risk.** The change corrects a
-reproducible policy error in two lines. The main caveat is the local use
-of cached scoreboard data on radio-state changes. Firmware coverage and
-hardware behavior on that path remain unverified. |
+| 7.1 Criticality | **IMPORTANT.** MACsec implements IEEE 802.1AE
+Ethernet protection. The defect is specific to configuring this driver.
+[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:318) |
+| 7.2 Activity | The last 20 path-limited commits show active
+maintenance, including fixes for SecY initialization, promiscuity
+accounting, replay protection, and packet-number wrap. |
 
-### Phase 9 — Synthesis
+## Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For:** the local omission, reachable policy consumer,
-reproduced wrong actions, clean application, and successful compilation.
-**Against:** a clear bit can replace an earlier Bluetooth-info value
-even when the cached scoreboard is stale. **Unresolved:** firmware
-coverage, event frequency, and end-user symptom severity. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for the decode and
-policy dispatch in a focused software test. **2. Real bug — PASS**
-because valid scoreboard data produces the wrong driver action. **3.
-Important issue — PASS** as a functional hardware-policy error of medium
-severity. **4. Small and contained — PASS**, two additions in one file.
-**5. No new feature or API — PASS**, existing HID state and policy. **6.
-Applies locally — PASS**, clean application and object build. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This is a correction to an
-existing driver’s interpretation of hardware state. |
-| 9.4 Decision basis | The demonstrated benefit is correct coexistence
-policy selection on a valid scoreboard event. That is sufficient to
-backport the patch to this tree without assuming a crash, a security
-impact, or a particular peripheral symptom. |
+| 8.1 Population | Administrators configuring MACsec links with
+`CONFIG_MACSEC` built in or loaded as a module. |
+| 8.2 Trigger | An all-ones SCI request resolves to an SCI already used
+on the same lower device. This is a deterministic configuration error
+requiring network-administration capability. Field frequency is unknown.
+|
+| 8.3 Severity | **MEDIUM.** The kernel silently accepts two transmit
+channels with the same identifier. That identity has a packet-level
+purpose: the transmit path copies it into the MACsec tag when the SCI is
+included. The evidence establishes duplicate identity; traffic loss,
+compromise, and crashes were not demonstrated. [Transmit tag
+construction](/home/sasha/linux-cve/drivers/net/macsec.c:306) |
+| 8.4 Benefit and risk | **Moderate benefit, low regression risk.** The
+patch restores an existing uniqueness rule for a confirmed failure.
+Tests cover the important compatibility case where the default SCI is
+free, as well as reuse after deletion. |
 
-### Verification
+## Phase 9 — Synthesis
 
-- **Phase 1.** Located the commit by its message ID in path-limited
-  upstream history. `git show` confirmed the author, subject, body, and
-  three trailers.
-- **Phase 2.** `git diff-tree`, blob comparison, and `--numstat`
-  confirmed the supplied preimage and postimage, both hunks, and the
-  `+2/−0` scope.
-- **Phase 3.** Blamed the enum, profile assignments, Bluetooth-info
-  writer, and HID policy reader. Inspected the introducing commits, file
-  history, author history, and `MAINTAINERS`. Release-tag ancestry
-  checks dated the current layout to v7.3. `git show` and ancestry
-  checks confirmed the later non-event scoreboard fix is absent from
-  `HEAD`.
-- **Phase 4.** Ran `b4 dig` in its default, revision, recipient, and
-  mbox modes. Read the cover letter, patch, and series reply. Direct web
-  and HTML archive fetches failed, including with HTTP 403. The mbox was
-  retrieved successfully, and public-inbox searches returned the
-  wireless series and no matching stable discussion.
-- **Phase 5.** Used `git grep` and source inspection to trace all three
-  direct callers, firmware dispatch, the separate HID writer, and the
-  policy branches. Semcode was unavailable.
-- **Phase 6.** Verified the tag, Makefile version, and local decoder.
-  Ran `git apply --check --verbose`, applied the patch to a temporary
-  copy, and built the original and patched `coex.o`. The checkout’s
-  `.config` disables rtw89, so these were explicit object builds.
-- **Phase 7.** Checked the driver Kconfig, RTL8922D scoreboard
-  capability, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Compiled and ran the actual profile assignments and
-  `_action_by_bt()` dispatch in a host test with stubbed hardware
-  actions. It exercised all 16 combinations of HID, A2DP, PAN, and HFP
-  with both prior HID values. **Stale HID results fell from 16/32 to
-  0/32.** The three sibling profiles decoded correctly in both versions.
-  These counts describe test cases, not field incidence.
-- **Phase 9.** Compared the results with the checked-out stable rules.
-  On-device behavior, firmware-by-firmware bit support, and peripheral
-  latency remain unverified.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the local bug is present, the author
+demonstrated it, the maintainer proposed the implemented design,
+regression tests passed upstream, and the patch applies and compiles
+locally. **Limits:** the trigger is narrow and privileged. Rejection
+still occurs after registration, which the later follow-up addresses.
+Production incidence and a runtime test on this exact checkout remain
+unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** (source trace and
+upstream before/after tests). **2. Real user-visible bug — PASS**
+(duplicate creation succeeds). **3. Important issue — PASS** (two
+transmit channels can acquire the same identity, a medium-severity
+configuration failure). **4. Small and contained — PASS** (+3/−5, one
+driver). **5. No new feature or API — PASS. 6. Applies locally — PASS**
+(clean application and object build). [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | None needed. This qualifies as a functional bug fix.
+|
+| 9.4 Decision | Backport the driver change to v7.3.6 as submitted. |
+
+## Verification
+
+- **Phase 1:** Located the upstream object by path-limited subject
+  search and read its full message and trailers with `git show`.
+- **Phase 2:** Compared the supplied blob IDs and inspected the upstream
+  diff, hunk by hunk. The commit statistics confirmed one file, +3/−5.
+- **Phase 3:** Ran line-limited `git blame`, inspected the original
+  driver and initialization-order diffs, and checked ancestry against
+  v4.5, v4.6, and local `HEAD`. Searched path-limited file, function,
+  and author history and checked maintainer assignments.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and saved-
+  thread modes. Read the v1–v3 correspondence, original report, and
+  companion test. Some browser and archive requests failed. Direct
+  archive downloads recovered the review and report, and a successful
+  stable-list query returned 160 messages for the bounded MACsec search.
+- **Phase 5:** Used `git grep`, `rg`, and direct source reads to verify
+  link dispatch, privilege checks, helper callers, SCI construction,
+  duplicate lookup, registration, transmit-tag use, and the receive-side
+  comparison.
+- **Phase 6:** Checked the release tag, Makefile, unchanged driver
+  source, related commit ancestry, and equivalent-fix history. Dry-ran
+  the actual patch, compiled the patched temporary source, and verified
+  the resulting x86-64 object.
+- **Phase 7:** Checked the driver Kconfig and Makefile entries,
+  `MAINTAINERS`, and the last 20 commits touching the MACsec subsystem
+  paths.
+- **Phase 8:** Cross-checked the trigger and severity against local
+  control flow, transmit-tag construction, and the published test
+  results. **Unverified:** production frequency, downstream traffic
+  loss, and any security compromise.
+- **Phase 9:** Compared those findings with the checked-out stable
+  rules. Local validation covered patch application and compilation. The
+  runtime test results came from the upstream submission.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/macsec.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 5ef548339d2ad..8962b46dfe91b 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -517,6 +517,7 @@ enum btc_b2w_scoreboard {
- 	BTC_BSCB_BT_CONNECT_56G = BIT(17),
- 	BTC_BSCB_BT_LNAB0_56G = BIT(18),
- 	BTC_BSCB_BT_LNAB1_56G = BIT(19),
-+	BTC_BSCB_HID_ACT = BIT(23),
- 	BTC_BSCB_BT_15DOT4 = BIT(24),
- 	BTC_BSCB_BT_PROTECT = BIT(27),
- 	BTC_BSCB_PAN_ACT = BIT(28),
-@@ -7897,6 +7898,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
- 		bt_2g->a2dp_desc.exist = !!(val & BTC_BSCB_A2DP_ACT);
- 		bt_2g->pan_desc.exist = !!(val & BTC_BSCB_PAN_ACT);
- 		bt_2g->hfp_desc.exist = !!(val & BTC_BSCB_HFP_ACT);
-+		bt_2g->hid_desc.exist = !!(val & BTC_BSCB_HID_ACT);
+diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
+index 34eaea102d353..4751f37869b65 100644
+--- a/drivers/net/macsec.c
++++ b/drivers/net/macsec.c
+@@ -4153,9 +4153,6 @@ static void macsec_init_secy(struct net_device *dev, sci_t sci, u8 icv_len)
+ 	struct macsec_dev *macsec = macsec_priv(dev);
+ 	struct macsec_secy *secy = &macsec->secy;
  
- 		bt->lna_constrain = 4 + !!(val & BTC_BSCB_BT_LNAB0) +
- 				    !!(val & BTC_BSCB_BT_LNAB1) * 2;
+-	if (sci == MACSEC_UNDEF_SCI)
+-		sci = dev_to_sci(dev, MACSEC_PORT_ES);
+-
+ 	secy->netdev = dev;
+ 	secy->operational = true;
+ 	secy->key_len = DEFAULT_SAK_LEN;
+@@ -4188,7 +4185,7 @@ static int macsec_newlink(struct net_device *dev,
+ 	u8 icv_len = MACSEC_DEFAULT_ICV_LEN;
+ 	struct net_device *real_dev;
+ 	int err, mtu;
+-	sci_t sci;
++	sci_t sci = MACSEC_UNDEF_SCI;
+ 
+ 	if (!tb[IFLA_LINK])
+ 		return -EINVAL;
+@@ -4241,7 +4238,8 @@ static int macsec_newlink(struct net_device *dev,
+ 		sci = nla_get_sci(data[IFLA_MACSEC_SCI]);
+ 	else if (data && data[IFLA_MACSEC_PORT])
+ 		sci = dev_to_sci(dev, nla_get_be16(data[IFLA_MACSEC_PORT]));
+-	else
++
++	if (sci == MACSEC_UNDEF_SCI)
+ 		sci = dev_to_sci(dev, MACSEC_PORT_ES);
+ 
+ 	/* Registration can notify listeners before returning. */
 -- 
 2.53.0
 
