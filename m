@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875324;
-	b=T+Iv2lOu7DXVgzfEhRlVoWrBzPXIJOGd4Rz2+QFeqkLbK9n6HBA0tw2eg6URNOsAG3B8
-	 j/AmcuJvQvBv1Etz5R7s8yXAU+rhlx7hAdl6Vxwj/96seHhoYqhxR93qnKPHiv7N9XJ33
-	 Y/cNUNrgUa7irIIpvIIBryo/5kTqYc8VpLDuBs3Jlq59FtDngn6pP+S5mJk43lFtXrhzn
-	 b/AHptBTn+WeIRcmyh8cJWBu4LWrXmaO7OcOmTOxlXXifxKRC/AYpunKLXBmHBZQ9tDsJ
-	 PVK8tiLbLVyXBxlP+exyU54slSBSKdVtxO/ikI689JRSp4Q/lVYKtLfvnAhzWByn41Q==
+	t=1797875332;
+	b=Q/wMc5ONaOTzqkapZaCB+i7/HTIhNj0AjfGUX0Nfwaaom631wqkwdrD8lfE6mcNWh42d
+	 mvBNEFdO4RykVENS101XFdWKwAztffoWNkAYoPmaf8zJzMc2djTdC06rPa3GJrM516EHP
+	 Fup6fgZnXdMzVANJJ1h3P7byTmIvJEPJ6O3+jLkT6hQRNTaXCyQFDsPFSveHii/1hEmXj
+	 QG7s/L7+6642jHYn5teyEqCVo4chD96mSnc5HPL7lXvvKiY5a3+ckZk4Baaf+PWGgccPQ
+	 X8uSzSxSwcemfGk8yWsPOuiRYWw5AcIEejQSR6EJeN9eBLt8izIlmsI2CVzA+os5gkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tMQ+iEbe9jynq+MgagEh9DbZzvGc98J5qnOv5253otc=;
-	b=xIb/BHGs6+GmW+ghsJ9jOEoMqIJHp/ZQuEtcRg/JuahNNtx3OsazdcOyUx3vCUaZ/pjB
-	 Um2zfF2rUTGGFczaPKgjrijUCcYanCGQyBvh09nDb4b9Yr1utpFLsGndgRtlJ8lMWCrUN
-	 TdIyd/kUZLvUmG2yrZTISm8uWWrJFS2Oms5IqHP/zDV4+ONO7lxdk3mVItsrUdM2r7CVZ
-	 d5lneEp1r3XV3yIwury2CI07rhxWND0HjpD68NrzGdx2IkQXXDrYRm2vAYZ3P7lcTML2g
-	 cDWFBagjDaq7PzSpEi9MDwZYc64rqA8KGRDecq4HjJsWNxr/ypNeaJb6yDoCrnP56Qw==
+	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
+	b=JJBLjBISXzL534R/TRvs/eZFdlo6f3ExYMtBucR9KDRk/rEgj92i7vnoaYK1KfF75CS2
+	 aQvAJPEMcYB+gEYAWzUbVWUzyvTxVTJYCJL6BE1JcWQ5cZQymnUu01gdpofcv/tEY0PML
+	 rsFXli/HGAkirpgTubKYsU8RUeRfNpZdshBXBqhqtrHsvYCszcTMHOdu8divp1Td+HqoK
+	 DOpiUeZAn0uhf4Uwx7c7bP8ljFYeQYO5+wJ/YPCZdywZK8yedR0dJ7/JsRSKBmNr+cM5n
+	 M1ig8ZRvGy9agBrnAGHDZFlETUo3CPZw9EDjHsT6cKXgo9Sfkx+/+qDSUvXIAe0+Blg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFmEHtFg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9D7608D3ED;
-	Mon, 21 Dec 2026 17:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677126074FA3;
+	Mon, 21 Dec 2026 17:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFmEHtFg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D575D1F000D9;
-	Mon, 21 Dec 2026 17:48:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4091F000DB;
+	Mon, 21 Dec 2026 17:48:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875324;
-	bh=tMQ+iEbe9jynq+MgagEh9DbZzvGc98J5qnOv5253otc=;
+	s=k20260515; t=1797875331;
+	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AFmEHtFgERNcGUwBp2zM5gRjOJrIjuVgkXJuuUBiGl1wKLPN3tFhbRmPmhJQPoahv
-	 Ha1j6SPfTJ7FOERF4ZP+fpgZKPPg49KK/VRJ/r0kKSx8xtXsvx2tQKG1SNPlnkuKlr
-	 1lzV1KggrW6iMAnkhM6GOK9VK2C7uxPgAnsPny8ZzDMgmLtG6tg8LG2anBJ9hbRof4
-	 cICeDLKH7zJnB5i802ZIIBKTemsEW0b1npfWLOtrtcFJQLJSDZ6pirhpd502Oit6Cg
-	 0/4Y04+RrmtfqzLNVCEk0oA3s9N5EQJ9ckMlRPyBa0k6uXr+1RfYZuRqe5ptIKLlED
-	 02RFkpgxBiMcg==
+	b=dU7IOX26FIZtzq9eYckBmr3Q0B16e+KnTvluKN9wAkxiJnOYLSRRQMafnFEC7f8vp
+	 ZZs+lDqUmDEtaXKAUJgzQ93D9CpGn2t23DdmKGLhSn34INnQXQgEhh2tuptDCYu1Ny
+	 +x5TTRinfxkRIFH/vhLMHlMMFguvkCoYT4AiErzDhm23T55l0R8A9xBfNnON5icMFv
+	 4Yj/vAKiXJfClMcgPFSIvli7BTHdBXzqfyTnDn6wYYthITLLQV9aECmBzaxI/DK0vn
+	 4vpaM3ZWECGCyLto3an+mAA8lxkFgsKeMqRz/h/tY6eccDpWQ3PLi4pNXBN2wAJlMA
+	 sYObyzpNQUiGQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Sagi Maimon <maimon.sagi@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
+	radhey.shyam.pandey@xilinx.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	michal.simek@xilinx.com,
 	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: iwlwifi: mvm: validate mpdu len before relying on it
-Date: Mon, 21 Dec 2026 12:07:52 -0500
-Message-ID: <20261221171316.1184659-1157-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: axienet: do not report TX completions as NAPI work
+Date: Mon, 21 Dec 2026 12:07:56 -0500
+Message-ID: <20261221171316.1184659-1161-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,320 +76,373 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Sagi Maimon <maimon.sagi@gmail.com>
 
-[ Upstream commit ce9a74d575297ec9d937194bd63a16548ce1892c ]
+[ Upstream commit f9d58127380a5370b207279a215ff1d8ce37a018 ]
 
-iwl_mvm_rx_mpdu_mq path only checks that the mpdu_len fits into the pkt
-len, but it doesn't validate len itself before dereferencing parts of
-the mpdu: the header, the padding, and the mic_crc_len.
+axienet_tx_poll() reclaims every completed TX descriptor in one pass:
+it passes lp->tx_bd_num to axienet_free_tx_chain() as the descriptor
+limit, and @budget is only used as the napi_consume_skb() bulk-free
+hint.  It then returns the number of packets reclaimed, which is bounded
+by the ring size rather than by the budget, so the poll can report more
+work than it was given.  This was seen after TX completion interrupts
+had not been taken for a while and a full ring was reclaimed at once:
 
-Check that the mpdu len covers the hdrlen, the padding (if exists) and
-the mic_crc_len.
+  eth0: NAPI poll function axienet_tx_poll+0x0/0x180 [xilinx_emac]
+        returned 96, exceeding its budget of 64.
 
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260923160318.fbf29ec27bc0.I4bb0dbd739ff1ddf969e51bbd68c42ca9e4e0634@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+netpoll is affected as well.  poll_one_napi() polls with a budget of 0
+to reclaim the TX path only, and warns once if any work is reported.
+
+TX completions are not budgeted work: Documentation/networking/napi.rst
+lets a poll process any number of them.  Do as bcmgenet does since
+commit a58cdf56b6eb ("net: bcmgenet: complete Tx NAPI after one reclaim
+pass"): reclaim the ring, complete NAPI with no work done, re-enable the
+TX completion interrupt and return 0.  Re-enabling the interrupt raises
+it straight away if more completions are already pending, so none is
+left behind.  This also drops the extra poll that used to follow a full
+budget's worth of completions, which only found an empty ring.
+
+netpoll polls with a budget of 0 and must not complete NAPI, so skip
+the completion then; napi_complete_done() refuses it in that case
+anyway.
+
+Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The commit should go to 7.3.6. It closes a length underflow in the
-iwlwifi mvm receive path that can make an skb point about 64 KB past the
-end of the receive page. The patch is small and applies cleanly here.
-The bad length has to come from the firmware, and no crash has been
-reported.
+**Backport `f9d58127380a` to the checked-out Linux v7.3.6 tree.** Its
+AXI Ethernet driver can reclaim 96 transmitted packets and report all 96
+against a NAPI budget of 64. A user observed that exact error on
+hardware. The same callback can also trigger netpoll’s warning by
+reporting positive work against a zero budget. The patch applies
+cleanly, preserves TX packet and byte accounting, and corrects both
+return paths. The final revision was build-tested and passed isolated
+control-flow tests here. Hardware validation of that revision remains
+open.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1 Subject.** Prefix is `wifi: iwlwifi: mvm:`, verb is "validate".
-Record: [iwlwifi mvm RX] [validate] [check the firmware-reported MPDU
-length before reading the header, padding and MIC/CRC based on it].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: axienet`. Action `do not report`. The
+change stops the TX-only callback from charging reclaimed packets
+against the NAPI work budget. |
+| 1.2 Tags | The committed message contains `Signed-off-by: Sagi Maimon
+<maimon.sagi@gmail.com>`, `Reviewed-by: Daniel Machon
+<daniel.machon@microchip.com>`, the submission `Link`, and `Signed-off-
+by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. The mailed v5
+separately identifies the introducing commit. [Original submission](http
+s://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com) |
+| 1.3 Body | The author reports 96 completions against a budget of 64
+after TX interrupts went unserviced for a while. The reclaim limit is
+the ring size, while the callback returns the number of completed
+packets. The body also identifies the zero-budget netpoll warning and
+cites the bcmgenet precedent. It specifies no affected release. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The networking
+core checks the returned value and uses it in scheduling decisions. |
 
-**1.2 Tags.** Record: Reviewed-by Johannes Berg (Intel, iwlwifi
-maintainer). Link to patch.msgid.link (`...fbf29ec27bc0...@changeid`).
-Signed-off-by Miri Korenblit (iwlwifi maintainer and the author). There
-is no Reported-by, Tested-by, Fixes or Cc: stable, and no syzbot tag.
+### Phase 2 — Diff
 
-**1.3 Body.** Record: `iwl_mvm_rx_mpdu_mq()` only checks `mpdu_len +
-desc_size <= pkt_len`. It never checks that `mpdu_len` covers the 802.11
-header, the 2-byte pad or `mic_crc_len` before using them. The message
-gives no symptom, stack trace or version information.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with 9 insertions
+and 4 deletions. Only `axienet_tx_poll()` and its kernel-doc change.
+[Local callback](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1035>) |
+| 2.2 Hunk behavior | The first hunk corrects the budget and return
+documentation. The second changes the completion condition from `packets
+< budget` to a nonzero budget and passes zero work to
+`napi_complete_done()`. A successful completion rearms TX interrupts
+through the existing locked register write. The third hunk returns zero
+on every path. |
+| 2.3 Mechanism | This is a work-accounting bug. The helper walks
+completed descriptors up to `lp->tx_bd_num`, stopping at the first
+incomplete descriptor. It counts completed SKBs and passes `budget` to
+`napi_consume_skb()`. The resulting packet count is valid for queue and
+interface statistics. Returning it as NAPI work is what causes the
+error. [Reclaim loop](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:832>) |
+| 2.4 Quality | The fix is surgical. Descriptor reclamation, queue
+wakeup, statistics, and locking retain their existing behavior. The
+material timing change is that a large reclaim can rearm interrupts on
+the first pass. AMD documents latched, write-one-to-clear interrupt
+status and the corresponding enable and coalescing conditions, which
+supports the driver’s rearm logic. [AMD AXI DMA status
+register](https://docs.amd.com/r/en-US/pg021_axi_dma/MM2S_DMASR-
+MM2S-DMA-Status-Register-Offset-04h) |
 
-**1.4 Hidden fix?** Record: yes. A missing bounds check on device input
-is a memory-safety bug class (Phase 2 shows the concrete OOB).
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `9e2bc267e780` introduced TX NAPI in v5.19. At that point
+the helper was limited to `budget`. `5a6caa2cfabb` changed the limit to
+the ring size and counted actual packets, creating the over-budget
+return. It first appears in mainline v6.12. Both commits are ancestors
+of local `HEAD`. |
+| 3.2 Introducing commit | The committed candidate has no `Fixes`
+trailer to follow. Mailed v5 names `5a6caa2cfabb` (“net: xilinx:
+axienet: Fix packet counting”). Its diff independently confirms the
+change that introduced this defect. Subsequent BQL and teardown fixes
+leave the poll return intact. |
+| 3.3 File history | Recent local changes include `d1978d03e8678` for
+multi-descriptor BQL accounting and `c0266be66c208` for outstanding TX
+buffers at teardown. Neither corrects the NAPI return. The candidate is
+a standalone patch. |
+| 3.4 Author | Sagi Maimon also authored the local AXI Ethernet TX and
+RX teardown fixes `c0266be66c208` and `ea3570709ff0f`. The driver
+maintainer listed in this checkout is Radhey Shyam Pandey.
+[MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:29879>) |
+| 3.5 Prerequisites | The cited bcmgenet commit `a58cdf56b6eb`
+demonstrates the same completion pattern in another driver. AXI Ethernet
+uses no symbol or code from it. All interfaces required by the candidate
+exist locally. |
 
-**2.1 Inventory.** Record: one file, `mvm/rxmq.c`, +20/-6. Functions
-touched: `iwl_mvm_create_skb()` and `iwl_mvm_rx_mpdu_mq()`. Single-file
-surgical change.
+### Phase 4 — Mailing-list investigation
 
-**2.2 Code flow, hunk by hunk.** Record:
-- **`iwl_mvm_create_skb()`, before:** `len` is a `u16`, and with
-  `IWL_RX_MPDU_MFLG2_PAD` set the code does `len -= 2` unconditionally.
-- **`iwl_mvm_create_skb()`, after:** it computes `pad_len` first. It
-  returns `-EINVAL` unless `len >= hdrlen + crypt_len + pad_len +
-  mic_crc_len`. Only then does it subtract. The old `len > mic_crc_len`
-  guard is dropped because the new check implies it.
-- **`iwl_mvm_rx_mpdu_mq()`, before:** `hdr->frame_control` and the rest
-  of the header were read without checking `len`.
-- **`iwl_mvm_rx_mpdu_mq()`, after:** it drops the frame if `len < 2`
-  (before reading `frame_control`) or `len < ieee80211_hdrlen(fc)`. Both
-  checks run before `alloc_skb()`, so nothing leaks.
-- **TCM check:** the now-redundant `len >= sizeof(*hdr)` is removed.
-  `hdrlen` (at least 10 bytes) covers `addr1` and `frame_control`.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched v5 by patch ID. Its
+revision search listed v5, and the links in that submission led to all
+four earlier threads. V1 limited reclaim, v2 restored zero-budget
+reclaim, v3 corrected the zero-budget return, and v4 capped the return
+while draining the ring. Paolo Abeni supported full reclaim. Jakub
+Kicinski then requested completing with zero work, which v5 implements.
+I found no later revision or outstanding objection in the retrieved
+threads. [V3 discussion](https://lore.kernel.org/netdev/a3275288-1eae-
+463e-ba9f-dbb2d715d1b4@redhat.com/) · [Jakub’s v4 review](https://lore.k
+ernel.org/netdev/20261001183814.4e9e88e6@kernel.org/) |
+| 4.2 Review | Original recipients included the driver maintainer,
+networking maintainers, Robert Hancock, Sean Anderson, `netdev`, `linux-
+arm-kernel`, and LKML. Daniel Machon reviewed v5. Suraj Gupta’s review
+applied to v4 and was dropped when the implementation changed. [V5 revie
+w](https://lore.kernel.org/netdev/20261007190120.ne5xjp5rhvsbezjv@DEN-
+DL-M70577/) |
+| 4.3 Report and testing | The author identified the ADVA TimeCard X2
+with built-in AXI DMA as the device that produced the 96/64 error.
+Earlier code passed traffic on hardware, but that test did not exercise
+the over-budget or netpoll cases. The author explicitly confirmed v5 was
+build-tested only. One hardware report was identifiable. [Author’s
+testing clarification](https://lore.kernel.org/netdev/CAMuE1bFcB73iDAogQ
+QKrSmj9vUvfcV9x-HahvQDXiMxq_d_4rw@mail.gmail.com/) |
+| 4.4 Series | V1–v5 are revisions of one patch. No companion patch is
+required. |
+| 4.5 Stable discussion | Searches by subject, warning text, and stable-
+list recipient found no separate nomination, objection, or reason to
+withhold the change. Direct archive pages were inaccessible through the
+web fetcher. The review evidence above comes from the retrieved mailing-
+list messages. |
 
-**2.3 Bug mechanism.** Record: an integer underflow leading to an out-
-of-bounds skb fragment. I traced it through the local code:
-- With PAD set and `mpdu_len` of 0 or 1, `len` wraps to about 65534.
-- Because `len` exceeds the tailroom, `headlen = hdrlen + crypt_len +
-  8`, so the `headlen < hdrlen` check passes.
-- `fraglen = len - headlen` comes out near 65K, and `skb_add_rx_frag(...
-  rxb_steal_page(rxb), offset, fraglen ...)` builds a fragment that runs
-  far past the RX page.
-- The result is an OOB read of adjacent memory when mac80211 or a socket
-  consumes the skb: an info leak or a crash.
+### Phase 5 — Code semantics
 
-For other short lengths, `headlen < hdrlen` already returned `-EINVAL`.
-In those cases the problem is only that header reads in `rx_mpdu_mq` use
-stale RX-buffer bytes; those reads stay inside the RB.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `axienet_tx_poll()` is the sole modified function. |
+| 5.2 Callers | Probe registers it as `napi_tx` on the direct AXI DMA
+path. The TX IRQ handler masks completion interrupts and schedules this
+NAPI instance. The normal NAPI core invokes its poll callback, and
+netpoll can invoke it separately with zero budget. The DMAengine
+transmit path uses `axienet_dma_tx_cb()`. [IRQ
+handler](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1397>) · [NAPI
+registration](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3077>) |
+| 5.3 Callees | `axienet_free_tx_chain()` unmaps completed descriptors
+and consumes SKBs. `netdev_completed_queue()` and the TX statistics
+receive the actual packet and byte counts. `napi_complete_done()`
+controls permission to rearm interrupts. Under netpoll, the core sets
+`NAPI_STATE_NPSVC`, which makes completion refuse ownership release. The
+explicit budget guard also follows the documented zero-budget rule.
+[NAPI completion](</home/sasha/linux-cve/net/core/dev.c:6896>) · [NAPI
+contract](</home/sasha/linux-cve/Documentation/networking/napi.rst:67>)
+|
+| 5.4 Reachability | Ordinary socket traffic routed through this
+interface reaches the driver’s transmit operation. DMA completion
+schedules TX NAPI. Separately, `netpoll_poll_dev()` → `poll_napi()` →
+`poll_one_napi()` invokes the callback with zero and executes
+`WARN_ONCE` on any positive return. [Driver
+transmit](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1098>) ·
+[Netpoll](</home/sasha/linux-cve/net/core/netpoll.c:136>) |
+| 5.5 Similar code | The sibling `axienet_rx_poll()` bounds its receive
+loop by `budget` and legitimately reports received packets. The separate
+bcmgenet TX fix uses the candidate’s zero-work completion pattern. [AXI
+Ethernet RX poll](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1268>) |
 
-**2.4 Fix quality.** Record: obviously correct, and valid frames always
-satisfy the new inequality. `IWL_FW_CHECK` is only a rate-limited
-`IWL_ERR` (`fw/dbg.h:339`). There are two small behaviour changes:
-- In monitor mode with `RX_INCLUDES_FCS`, truncated frames shorter than
-  the header plus FCS are now dropped with a rate-limited error instead
-  of being passed up.
-- TCM work may be scheduled for 24–29 byte data frames, at most once per
-  `MVM_TCM_PERIOD`.
+### Phase 6 — Applicability to this checkout
 
-Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local callback passes the ring size to reclaim,
+completes only when `packets < budget`, and returns `packets`. The
+defect is present. |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks with a 49-line offset. No edits were needed. I also applied the
+patch to a temporary copy of the tracked driver and compiled the changed
+object. |
+| 6.3 Equivalent fix | The local source and path-limited history confirm
+that no equivalent fix supersedes the candidate. |
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**3.1 Blame.** Record: the PAD subtraction comes from
-4b40571eaf423b/1e5b7750315a8c (2016–2018), the "FW lied" check from
-b8aba27cdc0ea6 (2020), and the `len > mic_crc_len` guard from
-7b41a99ce2d49 (2023). The bug has been present since 4.x and exists in
-every stable tree.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. The change is
+confined to one hardware driver’s direct-DMA TX path. |
+| 7.2 Activity | The last 20 commits under
+`drivers/net/ethernet/xilinx/` show active maintenance, including
+descriptor accounting, DMA shutdown, and buffer release. The incorrect
+return survives those changes. |
 
-**3.2 Fixes: tag.** Record: none, so nothing to follow.
+### Phase 8 — Impact and risk
 
-**3.3 File history.** Record: upstream ce9a74d575297 (it is in
-origin/master and in next-20261014). The only later change to this file
-is ea8d93d704dfa, which is unrelated. The fix stands alone.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_XILINX_AXI_EMAC` with direct
+AXI DMA are affected. The zero-budget warning additionally requires
+netpoll to service that interface. |
+| 8.2 Trigger | The local default ring has 128 descriptors and the
+registered NAPI weight is 64. More than 64 completed packets can
+therefore produce the reported error. Exactly 64 can request an
+unnecessary repoll. Under netpoll, a single reclaimed packet suffices
+for the warning. Unprivileged traffic can exercise the normal transmit
+path. The frequency of the required completion backlog is unmeasured. |
+| 8.3 Severity | **MEDIUM.** The normal path emits a one-time error,
+deducts the inflated count from the shared softirq budget, and
+ordinarily repolls after a full-budget return. Netpoll has a separate
+`WARN_ONCE`. The hardware report establishes the accounting failure. It
+records no crash, hang, or data loss. [Core poll
+check](</home/sasha/linux-cve/net/core/dev.c:7857>) · [Softirq budget
+deduction](</home/sasha/linux-cve/net/core/dev.c:8091>) |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+corrects a field-observed failure and the netpoll warning with two
+executable-line replacements. The remaining uncertainty is interrupt
+timing on hardware with the final revision. |
 
-**3.4 Author.** Record: Miri Korenblit maintains iwlwifi.
+### Phase 9 — Synthesis
 
-**3.5 Dependencies.** Record: none. `IWL_FW_CHECK(mvm, ...)` is already
-used four times in the local rxmq.c.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For backporting:** field report, both core checks
+present locally, verified introducing commit, maintainer guidance,
+independent review, clean application, object compilation, and passing
+control-flow tests. **Against:** limited hardware population and no
+final-revision board test. **Unresolved:** field frequency and on-device
+interrupt timing after rearm. |
+| 9.2 Stable rules | **1. PASS** — the NAPI contract, code inspection,
+build, and isolated tests support correctness. **2. PASS** — a user
+observed the precise error. **3. PASS** — incorrect shared-budget
+accounting and a reachable kernel warning are meaningful stability
+issues of medium severity. **4. PASS** — one function, +9/−4 including
+comments. **5. PASS** — no feature or API addition. **6. PASS** — the
+exact patch applies and the changed object compiles against v7.3.6.
+[Local stable rules](</home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6>) |
+| 9.3 Exceptions | None needed. This qualifies as a driver correctness
+fix. |
+| 9.4 Decision | The observed failure, local applicability, and narrow
+change justify the backport despite the hardware-testing gap. |
 
-## Phase 4: Mailing list
+### Verification
 
-**4.1 Original thread.** Record: `b4 dig` found it as patch 09/15 of
-"[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates - 2026-09-23" (cover
-letter: "Features, cleanups and fixes"). Only v1 exists. The mbox has 16
-messages and no replies: no NAK, no discussion, no stable nomination.
-
-**4.2 Reviewers.** Record: Johannes Berg reviewed it, and it went to
-linux-wireless.
-
-**4.3 Bug report.** Record: none exists.
-
-**4.4 Related patches.** Record: sibling 14/15 "validate BAID from FW"
-is the same kind of hardening but is independent.
-
-**4.5 Stable list.** Record: the `lei` query returned nothing; I treat
-this check as unverified.
-
-## Phase 5: Semantic analysis
-
-**5.1 Functions.** Record: `iwl_mvm_rx_mpdu_mq` and
-`iwl_mvm_create_skb`.
-
-**5.2 Callers.** Record: `iwl_mvm_rx_mpdu_mq()` is called from
-`ops.c:1805` (default queue) and `ops.c:2143` (RSS queues). That makes
-it the hot RX path for every received frame on MQ-capable mvm devices
-(9000/22000/AX210-class and later).
-
-**5.3 Callees.** Record: `create_skb` puts the header into the skb head
-and attaches the rest of the RX page with `skb_add_rx_frag()`.
-
-**5.4 Reachability.** Record: the bad length comes from the firmware's
-description of a received frame. Monitor mode passes CRC-failed frames
-(`MAC_FILTER_IN_CRC32`, `mac-ctxt.c:749`). Whether a frame sent over the
-air can make the firmware report `mpdu_len < 2` with PAD set is
-unverified.
-
-**5.5 Similar patterns.** Record: the newer iwlmld driver
-(`mld/rx.c:1555`) has the identical unchecked `len -= 2`, still unfixed
-in origin/master. That is not relevant to this mvm commit.
-
-## Phase 6: Local tree
-
-**6.1 Buggy code present?** Record: yes. The tree is v7.3.6 and the
-buggy code is at `mvm/rxmq.c:102-114` and `:2156-2165`.
-
-**6.2 Backport difficulty.** Record: clean apply (`git apply --check`
-passes). The local file differs from the upstream parent by only 3
-unrelated lines.
-
-**6.3 Earlier fix already here?** Record: none.
-
-## Phase 7: Subsystem
-
-**7.1 Criticality.** Record: Intel Wi-Fi driver. Peripheral in the
-abstract, but this driver ships in a very large share of laptops.
-
-**7.2 Activity.** Record: very active, and the code being fixed is
-mature.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: mvm-driven Intel Wi-Fi users.
-
-**8.2 Trigger.** Record: firmware has to report an inconsistent
-`mpdu_len`, through a firmware bug or a malformed frame. It is not
-triggerable from local userspace, and remote triggerability is
-unverified.
-
-**8.3 Severity.** Record: an OOB read past the RX page (info leak or
-oops). High if triggered.
-
-**8.4 Risk vs benefit.** Record: benefit is moderate (hardening against
-a real memory-safety outcome). Risk is very low (+20/-6, only drops
-malformed frames).
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- **For:**
-  - A concrete u16 underflow leading to an OOB skb fragment.
-  - The buggy code is long-standing.
-  - The fix is small, maintainer-authored and reviewed, and applies
-    cleanly with no dependencies.
-  - Stable has repeatedly taken the same class of mvm firmware-input
-    validation patches. Examples from ~/stable-queue: `validate-tx_cmd-
-    response-layout` (6.1.191, 6.6.160, 6.12.111, 6.18.53), `validate-
-    sta_id-in-ba-window-status`, `validate-mac_link_id-in-session-pro`,
-    `validate-sar-geo-response-payload-s` (6.6/6.12/6.18/7.1), and `use-
-    iwl_fw_check-for-link-id-check` (6.6.51, 6.10.10).
-- **Against:**
-  - No crash was reported.
-  - It was posted in a -next series.
-  - The trigger depends on firmware behaviour.
-- **Unresolved:** whether a frame received over the air can make the
-  firmware produce a tiny `mpdu_len`.
-
-**9.2 Stable rules.**
-1. Correct: PASS.
-2. Real bug: PASS (verified underflow leading to OOB).
-3. Important: PASS (memory safety).
-4. Small: PASS.
-5. No new features: PASS.
-6. Applies: PASS.
-
-**9.3 Exception category.** Record: none applies.
-
-**9.4 Decision.** The underflow and its OOB result are verified in this
-tree, the fix is tiny and leaves valid traffic alone, and it matches
-iwlwifi validation fixes stable has already taken.
-
-## Verification
-- [Phase 1] Parsed tags from `git show ce9a74d575297`: Reviewed-by
-  Johannes Berg, no reporter.
-- [Phase 2] Traced `iwl_mvm_create_skb` locally (lines 91–185): with PAD
-  set and len below 2, `u16 len` wraps, `fraglen` is about 65K, and
-  `skb_add_rx_frag` attaches a fragment that runs past the page.
-- [Phase 2] `IWL_FW_CHECK` definition (`fw/dbg.h:339`): logging only, no
-  side effects.
-- [Phase 3] `git blame`: code dates from 2016–2023. `git describe
-  --contains`: next-20261014. It is in origin/master.
-- [Phase 3] `git log ce9a74d575297~1..origin/master -- rxmq.c`: one
-  later, unrelated commit.
-- [Phase 4] `b4 dig -a` and `-m`: patch 09/15 of an iwlwifi-next series,
-  v1 only, 16 messages, no replies, no mention of stable.
-- [Phase 4] `lei` search for other mentions of the patch on lore: no
-  results (UNVERIFIED).
-- [Phase 5] Callers: `ops.c:1805` and `ops.c:2143`.
-- [Phase 5] `mld/rx.c:1555` has the same pattern and is still unfixed
-  upstream.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean. `git
-  diff HEAD ce9a74d575297~1 -- rxmq.c`: 3 unrelated lines differ.
-- [Phase 9] ~/stable-queue `releases/`: several iwlwifi mvm "validate FW
-  data" patches shipped in 6.1–7.1 stable releases.
-- UNVERIFIED: whether a frame sent over the air can trigger the
-  underflow.
-- UNVERIFIED: whether the patched file compiles. I did not build it; the
-  risk is low because the same macro and all identifiers already exist
-  in context.
+- **Phase 1.** Checked the repository root, `git describe HEAD`, `HEAD`
+  SHA, and Makefile version. Located the candidate by path-limited
+  subject search and read its full Git message. The matching project
+  directory had no memory index.
+- **Phase 2.** Compared `git show --numstat`, normal-context and zero-
+  context diffs, and the before/after callback. Confirmed the single
+  file, +9/−4 count, and two executable replacements.
+- **Phase 3.** Blamed the poll and reclaim functions, read both
+  introducing diffs, checked release boundaries and local ancestry with
+  `git merge-base --is-ancestor`, and inspected path-limited file,
+  author, and related-fix history. Read the bcmgenet diff and local
+  maintainer entries.
+- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after the installed version rejected combined modes. Read the five
+  revision threads and searched the archive for the warning and stable
+  discussion. Direct web requests failed, including HTTP 403 responses.
+  The b4 archive search retrieved the review threads and returned no
+  stable-list matches.
+- **Phase 5.** Used source searches and function bodies because semcode
+  was unavailable. Traced socket transmit, IRQ scheduling, ordinary and
+  threaded NAPI dispatch, netpoll dispatch, SKB consumption, queue
+  accounting, and interrupt rearm. Compared the RX and DMAengine paths.
+- **Phase 6.** Ran the clean-apply check, applied the exact diff to a
+  temporary copy, and compiled `xilinx_axienet_main.o`. The first x86
+  build optimized away the callback. Rebuilding with static functions
+  retained and checking with `nm` verified that the object included both
+  `axienet_tx_poll` and `axienet_free_tx_chain`. The tracked driver
+  stayed unchanged.
+- **Phase 7.** Checked the driver Kconfig, Makefile, `MAINTAINERS`, and
+  the last 20 path-limited subsystem commits.
+- **Phase 8.** Verified the default ring size, NAPI weight, core error
+  and repoll branches, shared-budget deduction, netpoll warning, and DMA
+  interrupt register semantics. An isolated C harness ran the actual
+  reclaim and poll function bodies with mocked kernel and hardware
+  operations. All **28 cases per version** matched their expected
+  behavior across budgets 0 and 64, seven completion counts including 64
+  and 96, and both completion-permission outcomes. The patched callback
+  returned zero throughout, retained packet and byte accounting, and
+  rearmed only when permitted.
+- **Phase 9.** Compared the findings with the checkout’s stable rules.
+  **Unverified:** runtime behavior of v5 on an AXI Ethernet board,
+  including physical interrupt reassertion, and the frequency of the
+  failure in deployed systems.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-index 7f0b4f5daa214..436eeefa1004e 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-@@ -99,10 +99,14 @@ static int iwl_mvm_create_skb(struct iwl_mvm *mvm, struct sk_buff *skb,
- 	u8 mic_crc_len = u8_get_bits(desc->mac_flags1,
- 				     IWL_RX_MPDU_MFLG1_MIC_CRC_LEN_MASK) << 1;
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index 612d34350f442..0d290fcbe0f43 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -1035,9 +1035,9 @@ axienet_start_xmit_dmaengine(struct sk_buff *skb, struct net_device *ndev)
+  * axienet_tx_poll - Invoked once a transmit is completed by the
+  * Axi DMA Tx channel.
+  * @napi:	Pointer to NAPI structure.
+- * @budget:	Max number of TX packets to process.
++ * @budget:	NAPI budget, or 0 when polled by netpoll.
+  *
+- * Return: Number of TX packets processed.
++ * Return: Always 0.  TX completions are not counted against the budget.
+  *
+  * This function is invoked from the NAPI processing to notify the completion
+  * of transmit operation. It clears fields in the corresponding Tx BDs and
+@@ -1069,7 +1069,12 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
+ 			netif_wake_queue(ndev);
+ 	}
  
--	if (desc->mac_flags2 & IWL_RX_MPDU_MFLG2_PAD) {
--		len -= 2;
--		pad_len = 2;
--	}
-+	pad_len = desc->mac_flags2 & IWL_RX_MPDU_MFLG2_PAD ? 2 : 0;
-+
-+	if (IWL_FW_CHECK(mvm, len < hdrlen + crypt_len + pad_len + mic_crc_len,
-+			 "invalid len (%d): hdrlen=%u, crypt_len=%u, pad_len=%u, mic_crc_len=%u\n",
-+			 len, hdrlen, crypt_len, pad_len, mic_crc_len))
-+		return -EINVAL;
-+
-+	len -= pad_len;
+-	if (packets < budget && napi_complete_done(napi, packets)) {
++	/* The whole ring was reclaimed above, so there is nothing left to
++	 * poll for: complete with no work done, as TX completions do not
++	 * count against the budget.  netpoll polls with a budget of 0 and
++	 * must not complete NAPI.
++	 */
++	if (budget && napi_complete_done(napi, 0)) {
+ 		/* Re-enable TX completion interrupts. This should
+ 		 * cause an immediate interrupt if any TX packets are
+ 		 * already pending.
+@@ -1078,7 +1083,7 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
+ 		axienet_dma_out32(lp, XAXIDMA_TX_CR_OFFSET, lp->tx_dma_cr);
+ 		spin_unlock_irq(&lp->tx_cr_lock);
+ 	}
+-	return packets;
++	return 0;
+ }
  
- 	/*
- 	 * For non monitor interface strip the bytes the RADA might not have
-@@ -110,7 +114,7 @@ static int iwl_mvm_create_skb(struct iwl_mvm *mvm, struct sk_buff *skb,
- 	 * interface cannot exist with other interfaces, this removal is safe
- 	 * and sufficient, in monitor mode there's no decryption being done.
- 	 */
--	if (len > mic_crc_len && !ieee80211_hw_check(mvm->hw, RX_INCLUDES_FCS))
-+	if (!ieee80211_hw_check(mvm->hw, RX_INCLUDES_FCS))
- 		len -= mic_crc_len;
- 
- 	/* If frame is small enough to fit in skb->head, pull it completely.
-@@ -2164,7 +2168,17 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
- 	phy_data.phy_info = le16_to_cpu(desc->phy_info);
- 	phy_data.d4 = desc->phy_data4;
- 
-+	if (IWL_FW_CHECK(mvm, len < sizeof(hdr->frame_control),
-+			 "MPDU len (%u) is smaller than frame control\n",
-+			 len))
-+		return;
-+
- 	hdr = (void *)(pkt->data + desc_size);
-+	if (IWL_FW_CHECK(mvm, len < ieee80211_hdrlen(hdr->frame_control),
-+			 "MPDU len (%u) is smaller than header length (%u)\n",
-+			 len, ieee80211_hdrlen(hdr->frame_control)))
-+		return;
-+
- 	/* Dont use dev_alloc_skb(), we'll have enough headroom once
- 	 * ieee80211_hdr pulled.
- 	 */
-@@ -2285,7 +2299,7 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
- 		struct iwl_fw_dbg_trigger_tlv *trig;
- 		struct ieee80211_vif *vif = mvmsta->vif;
- 
--		if (!mvm->tcm.paused && len >= sizeof(*hdr) &&
-+		if (!mvm->tcm.paused &&
- 		    !is_multicast_ether_addr(hdr->addr1) &&
- 		    ieee80211_is_data(hdr->frame_control) &&
- 		    time_after(jiffies, mvm->tcm.ts + MVM_TCM_PERIOD))
+ /**
 -- 
 2.53.0
 
