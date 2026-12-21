@@ -1,62 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853776;
-	b=VDUQMIHbI83/wK7KznrpnoRO45NMZV+NBCj4v+ahFjbaFJU6fB8+09yUV4zoqiPlQNc4
-	 FcNIbXWQDhrjxr/ZdiQc0+Lc4aTcvMVSM350ncSTDFxhuSPdmNANIksMaIJLE5FgdaiXG
-	 o1GuNNWwHUhaM89Tg26DcQA10PdejNHo++Yb2cX3n0YIrKyJ5Wf+DcLqm4vRy4wLC/ZJg
-	 f3aicZutEoEYMRiy2wEUf9eA1Tjwri64i9jx5z1SGnXsSlBlC4sugl0xm9XRyG2hO0nGI
-	 TW0tVQbjCUichL0ZcPkh7Xk7PQKAx9JTZEMLtf0qre/aKw5Z0HgYJmm3Y6YyRFuhGiw==
+	t=1797854162;
+	b=U+SroOeZiSUJR1ecdeXuGsvIhaLYUxdi2EWy8B46XmBTyYwA+0yUflLZx6KT4D+s6LNz
+	 R0TCzkvskop0pjCNKHLxngKg6QmRjYFMZn2a7KhP+4qtWuKS5FSbw6M5AjHBJejOQ4FeM
+	 C35ProVWnw57mEI/wgZ9xk3uuKWzHMErz/GRDiHbOPO6UVX/J3v9oud+9YoEx422fqsz5
+	 2Wb1P0MLnVvZa9jTH3O8FWEd5uGXsoh132TZ418H10CX0kedRYNJXOFAFyt1/N+2tNMB3
+	 +zIy2A22/oQWDCLxu48CZBGuCVJqLt9akNoSbyoKemq4uYtb/avmPQRj3Zb2BvHAKGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853776;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=plzblgdtNHBAxGFGJfx/yTFEHEC7j9heKuwnVVgJe/g=;
-	b=yTgzJrbEwggk7j8fzd/eCnGjHYiU5FO2rIhAhL20TtpESdkNbpNazDchf8EMyPGsbvVm
-	 PrHbDbYPpMb+VyvuhiIssj0g1yTd4urKa1UpYdZfMD5j+llaytQB5uVLGrCDz+HsLdCEg
-	 /5RzFFVQ8gS2uzgdL7mtUyNMfxe6ZqzTlBHvD7WDYz9XTDRleC9THJdw7lC2FhGYZgaXK
-	 aIp9koaoIhSRbV4os839cafrjRAqm81JevmD8diL0d/1JZ5jrhHCKnTq9G7fTP8jLDeG8
-	 Pp+wb6dZQTsLzTVCDblwV+DtU4wly8fVVYS8HgGe15WHfGdMu35HP1f+AhnS6cIhNyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854162;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
+	b=AuvivFiJCHVxVHPtNKW+fS36srX7eye5Z5XijwGSVRIk/fkmI+b6HYhlWfBuEs7Cnv3p
+	 sxZHqFUiQYrXvWuZ/D92/WUWK//yy9WUYkCQq1jTws++usub5uxHhPjWCq+8UD+f0zUXu
+	 zzYlNtwZOBVldzUDxwis8W5A+32/cAVFPY4MH7ZxCvN+xcKRlnkSKeMYmgNWlORHD6g4r
+	 oRMuLbw+6yIKu9Fj5QC3JmXvnp5lHjLJefrnnwkyQLX8thUzWtx3uB+/CHDHLZEb4Ure6
+	 8p1JDsqP9GGtNdeV3kihJpAUHv8fBdoNAugkYr0tUt1CM7vJECSv6DbYm0t60WI1asg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XozI/zUW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51873606A335;
-	Mon, 21 Dec 2026 11:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078DC606A31A;
+	Mon, 21 Dec 2026 11:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 078DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XozI/zUW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DFC31F000DA;
-	Mon, 21 Dec 2026 11:49:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853776;
-	bh=plzblgdtNHBAxGFGJfx/yTFEHEC7j9heKuwnVVgJe/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XozI/zUWjoxQNqn6TkR5pfnHZP2CM2Bx4q56clKrblEFd1Gw4SgxDtYVrC72O3bOD
-	 5M+1qEoj7L8NBEOoIw3BEChpahyJ/l3satg4VNep7yNU0SSrDQLBfRm7CT9IOVwfQI
-	 u7QRqKfamGUlJ5vIlN3vJBSW2763ydBKSdpegz4P2HWOzcju3RnxiDmRE4v7pMVQO0
-	 KBsAso/29wXdIx/anxrtDEXTIZyO12OPj6ZcbHoAoOwX5p7K81NIQYAXxv8JW6Sgir
-	 gtNquVbLWu3Ph5XCHjfqe/y9SJu2S7JG7u2Htx49oD3U2aNoOemzM1rb0OZgmzBOSd
-	 fBcE0xxxtmvxw==
-Date: Mon, 21 Dec 2026 12:49:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, linux-clk@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Richard Cochran <richardcochran@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org, 
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	Imran Shaik <imran.shaik@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 01/14] dt-bindings: clock: qcom: Add PDM GP_MN clock
- divider
-Message-ID: <20261221-wonderful-gorgeous-buffalo-b4eeaf@quoll>
-References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
- <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797854162; x=1829390162;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
+  b=KhiXoMh8j/AyjnZ6XyTgKcRoc5Lt5hPusIpFm+eqBLx9gb2CCZmFu1cv
+   yemt3BLkks/8oomSPgA8KfeeOfqn9FYJZls9XMirqcQ+ltMUqAtCv61Hu
+   bRIlObNuHApVyyjZFkiqRm8jCI9KNGsNZefvD/+YflvW/f896HC95kcjf
+   v5m/q6o2VujgoZ4g8E0EcHspQ5MEXYiEu8m8TTqydJ6EkoUX8/Tfx/WGO
+   jj3Iaj94IkBQ1Bc9p6UZRGkKxk/WOJWz5ytqUsFaK2KE3usHzSwQllcv5
+   gOmtesajMIeZx+Mj1D6MGYVFpINgTackmaikdm8Bi9T915cjkeO1HEFtV
+   w==;
+X-CSE-ConnectionGUID: ATWL0XiaS0mh1CTuI1ICAw==
+X-CSE-MsgGUID: AhOnGOP2TiCF5BLEXHRz7Q==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37547585"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:55:59 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:31895]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id 50198270-eff8-40e2-b574-0c0dbefa3f54; Mon, 21 Dec 2026 11:55:58 +0000 (UTC)
+X-Farcaster-Flow-ID: 50198270-eff8-40e2-b574-0c0dbefa3f54
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:55:58 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:55:57 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: David Hildenbrand <david@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, Eric Dumazet <edumazet@google.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+	<linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Bjoern Doebel <doebel@amazon.de>, "David S.
+ Miller" <davem@davemloft.net>
+Subject: [PATCH 6.6.y 0/6] Backport of the pagecache folio refcount limit series to 6.6.y
+Date: Mon, 21 Dec 2026 11:55:38 +0000
+Message-ID: <20261221115544.3245732-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,29 +87,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
+Hi,
 
-On Mon, 21 Dec 2026 11:44:59 +0530, Taniya Das wrote:
-> Add device tree bindings for the Qualcomm Peripheral Web's PDM GP_MN
-> clock divider. The hardware generates a fractional output frequency
-> from a fixed input clock (typically TCXO4) using the relation
-> Fout = Fin * (M / N), with duty cycle controlled by a separate D
-> register. The clock output is routed over a gpio controlled pin.
-> 
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> ---
->  .../bindings/clock/qcom,sc7280-gp-mnd.yaml         | 96 ++++++++++++++++++++++
->  1 file changed, 96 insertions(+)
-> 
+this backports the remaining pieces of the pagecache folio/page refcount
+limit series (David Hildenbrand) to linux-6.6.y, completing the series
+for this tree. 6.6.y already carries "mm/mmu_gather: flush pending
+references early before the folio limit" and "net: skbuff: limit folio
+refcount when splicing pages into skbs" in-tree, and 6.6.166 released
+"net: splice: Drop unused @pipe" and "net: skbuff: limit folio refcount
+when splicing from sockets".
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The series prevents folio refcount (and mapcount) overflows with large
+pagecache folios. The missing pieces for 6.6.y are the mapping/GUP/splice
+mm legs and the skb copy/rearrange legs:
 
-Best regards,
-Krzysztof
+  mm: limit pagecache folio refcount when mapping pages
+  filemap: Add folio_next_pos()                    [ prerequisite ]
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
 
+The net patches follow the rollback convention of Sasha Levin's queued
+6.12.y backport of the copying patch (ee5c8fcd0263): plain
+try_get_page() acquisition with plain-release rollbacks
+(__skb_frag_unref(..., false)) - the extra references do not own
+page-pool recycling, so they must not be released through the
+pp_recycle path.
 
+Testing: every commit compiles warning-free on its own with
+CONFIG_WERROR; the series was boot-tested natively on EC2: driving a
+folio's refcount towards the limit gets capped at FOLIO_REF_COUNT_LIMIT
+(SIGBUS plus the ratelimited "reached refcount limit" warning). The skb
+copy/rearrange paths were exercised under load
+(AF_PACKET trimmed clones); no reference-count regression was observed
+there, though those runs stayed on the healthy-refcount path and did
+not hit the new rollback paths at the limit.
 
+David: patch 1 ("mm: limit pagecache folio refcount when mapping pages")
+is not a pure cherry-pick - the checks move into 6.6's pre-batching
+copy_present_pte() and pre-is_cow finish_fault() forms, as described in
+its backport note. I'd specifically appreciate your review of that one.
+Patches 5 and 6 also change the rollback release semantics (plain page
+references instead of the pp_recycle-forwarding skb_frag_unref()),
+matching the 6.12.y backport convention; the rest are mechanical.
+
+David Hildenbrand (Arm) (5):
+  mm: limit pagecache folio refcount when mapping pages
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
+
+Matthew Wilcox (Oracle) (1):
+  filemap: Add folio_next_pos()
+
+---
+ fs/fuse/dev.c           |    4 +-
+ fs/ocfs2/alloc.c        |    2 +-
+ include/linux/mm.h      |   88 ++++++++++++++++-
+ include/linux/pagemap.h |   11 ++
+ include/linux/skbuff.h  |   43 ++++++++++
+ mm/filemap.c            |   29 +++---
+ mm/gup.c                |   28 +++--
+ mm/huge_memory.c        |   11 ++
+ mm/internal.h           |    4 +-
+ mm/memory.c             |   31 ++++-
+ mm/migrate.c            |   12 ++
+ mm/shmem.c              |    7 +-
+ mm/swap.c               |   26 ++++
+ mm/userfaultfd.c        |    4 +
+ net/core/skbuff.c       |   70 +++++++++---
+ net/ipv4/tcp_output.c   |    8 +-
+ 16 files changed, 311 insertions(+), 67 deletions(-)
+
+--
+2.48.1
 
