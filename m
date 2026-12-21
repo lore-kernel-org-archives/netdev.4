@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878716;
-	b=R7RvC3e9pdjNTyZPkGnWTWrSl7/WphcQPSNRQQpe1fyU3bYAQaKI1NcE/22YNQaDgzv9
-	 44LbxOKVvg5QUuE0IbfbLnj6qS05JAJu5h+N6ZqPx0DxFU4+9AtMueg5BpPlYgKOEAE7J
-	 uGFLKgHjMPQ4CIpDeGZStOTw0aiNCxaqshFeqUY/QUGnS98ijLuNEW9YTYJnuRxPG6wx9
-	 gOm+OjH7vqpg0DJBUprNe31GKK3N79QkBj72/0CSGlU81gU0cxkyjBz7YnyhbOIeQ/SD/
-	 hQj5KLNwLVOiDW/pJviJAjLLKnHR9pqsyrRcSP1BcOypDNworU7OLTGQTAiFtMk7ROQ==
+	t=1797878935;
+	b=WwTdOs3BwNzzo9B5VUqxXPZHyzCfdM7XHkhbNbEJNc51bEUOsHJXJh0IBIqCIWbFWwUv
+	 gO3kPozAGAq8j3UTtLJ7YacnlLFHWs3Ac+7l740+EOFES34XZNwl51XgQbS+HeD6eiwk6
+	 OUpkNdolRGQMrHvUFkTGrA/RFu9tgGYXSvDwZ+rk6pZ6bN+mlN9WJIohXUscvNlOMo9i4
+	 fBDdTpXpDzZksXPGYKIrI7z3wLN6q1bR45Hm1ceg1IT5ZjMeNeTsQ6z+Jc1bEOAZZHFSy
+	 JX2uzl7hUEUmxfocPYcydCcADCt3q1++95iIQJN1O+d6Eb2sGWjjmuWBa1TskPvq8JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878716;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jLvHFrUi6Xlon/HXs6Mcq52+4uDyLaoFC9MwE/f1yN4=;
-	b=2Ve4f9Eh6t4D/m/rbUcloGaN9jsvrrHIi4LIOlyUWzpDw+2Id28+GrA7QE5Xsaat9yI2
-	 YA2N7wjNTIP2edaMbxlTTvYoZBxrMQ3W7o78asnMHCh9i+3YSquzEev/MeNzE1pCmr5rc
-	 AzuILIKvTJM614Rs9WUitl+AZ0svcRqEyl52MPyEEslJJ7EsIewq2X9nRh5DV9iaLwAFH
-	 6yR8GAEnH1wwDxUBg9Qto87oavwWqQtjRoYUNQ+KboIo7rjcGvBKyOdL25s1IhkW2NsKv
-	 NCoCzzT6//GawJQCtshETaUewqAs1jtI+NfwVwXulE1E5gTF+LATW4w+6NpXMmYNDjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878935;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vb+WHsXdbjEOvlEDFLBZIS3ZwCqRDzxsYELeJWIXk60=;
+	b=34iaQzGUqmg7HRfS8Gy25BKvaKNlVAw0ZOn8vcLbEXM0pUiwm8iOmJ9Ua9Cw1/BA8luO
+	 wTpZ84vnyOZ/1D/fFT05EZ89g59opMrVa4QHbbTM0mVJl+kTVOn2KuHGlrHD74BUYgcDc
+	 YTpAP3U1HRVHxjmBS8sH1D9SNzdJB3vHgrCbxrOs4ecQnkMzJ1BHZfwo3BRgyScyJanNd
+	 kidpcfcWTNjxHNrFbXZrizT/MiNYCz8xUjGBtkNH0F2vYrM3YWACq3sOU+/NyOCUIUvJ5
+	 iBC32eyr9hTa1yWW2NgMhDNW/aixtwd8wufk6nHWQt6PZI+vMuVipXU3jMpIyiQxlWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Xsu0NFvZ;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B4EF6073521;
-	Mon, 21 Dec 2026 18:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4EF6073521
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bb4Aj8y2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99099606AB01
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Xsu0NFvZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=jLvHFrUi6Xlon/HXs6Mcq52+4uDyLaoFC9MwE/f1yN4=;
-	b=Xsu0NFvZwdziazXd+Q17YDk2dh+c4JRB43T95+B7ypHyWnz8hPfp1UVZM0fhkN
-	7ntiitpldkzDsuYOdpU8D11v8STWV8Q7k5J2tNGweuutAyTFVFDEQyNm1my2zKaw
-	Na1134l4k/uErYfoNhBMczecSUCa4Wldyai68S5JVG01I=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgA3KCCxcylrGCG_AA--.62630S2;
-	Tue, 22 Dec 2026 02:45:05 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wA3mFCucylrH6AyAQ--.36473S2;
-	Tue, 22 Dec 2026 02:45:03 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Steffen Klassert <klassert@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] net: 3c59x: deadlock and hardirq sleep in HostError reset path
-Date: Tue, 22 Dec 2026 02:45:02 +0800
-Message-ID: <179787870277.243262.12678886014666142801@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bb4Aj8y2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C568A1F000D9;
+	Mon, 21 Dec 2026 18:48:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878935;
+	bh=vb+WHsXdbjEOvlEDFLBZIS3ZwCqRDzxsYELeJWIXk60=;
+	h=From:To:Cc:Subject:Date;
+	b=Bb4Aj8y25KJqLqhbhfnMMF3zeiPOt35nnowoQpPy76zQSqBGFivisxBrhWiG4dGAi
+	 4qyI3M+yuR1Np8k2BU3ZrOSLkUX95eFpn/76tTLtuN8w/LU7mgUT3ZmdeFQmgM3k3F
+	 tuNMDIBY2Df30zf4CcadqtM9FWNp1hLEEiwh3rIIiByBjpKAliGUEUJA+hyefsToEt
+	 H1hiNhykGV4AVZkMgH2h7SVy0IBUR3FKK2v/l22MbIQ2o67rPnTfC03RmyS3TXZfcP
+	 PprXmqrUFZ/KvFY8aLuArHy9ub8UJT8B1/cUK7CX3GKYf+4GV6N+bSChjY4YIIBxeu
+	 DWxhcUPmISfoA==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Subject: [PATCH net v3 0/2] net: stmmac: Fix normal descriptor and 8 KiB DMA buffer sizes
+Date: Tue, 22 Dec 2026 02:48:32 +0800
+Message-ID: <20261221184837.3003136-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,82 +66,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgA3KCCxcylrGCG_AA--.62630S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGF17tr4UXr4UCFy8Zr1xGrg_yoW5XFykpr
-	sag3sIyw4DXw1UKr4UX3WUuFyDAr1fKryDGF4rJw4xCa1qyF4UtF1IyF9Ygayq9r9rJw1F
-	yr4rt395Can8ZFUanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
-	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJxhJUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUEZwAAsF
+Content-Transfer-Encoding: 8bit
 
 Hi,
 
-In Linux v7.4-rc4 (7cd8495c0f16), vortex_error() in
-drivers/net/ethernet/3com/3c59x.c
-performs a full adapter reset via vortex_down() -> timer_delete_sync()
-and vortex_up() from hardirq context while holding vp->lock, causing an
-AB-BA deadlock against vortex_timer() as well as sleeping-in-atomic bugs.
+This is v3 of the two standalone fixes ensuring stmmac RX DMA buffer
+sizes fit within their descriptor bitfields and satisfy the 4/8/16-byte
+DMA bus-width alignment requirement across all DWMAC cores.
 
-1. Deadlock call paths (vp->lock <-> vp->timer)
-------------------------------------------------
-Path A (interrupt handler holding vp->lock):
-  vortex_boomerang_interrupt()       (drivers/net/ethernet/3com/3c59x.c:2503)
-  -> spin_lock_irqsave(&vp->lock, flags)        (3c59x.c:2510)
-  -> _boomerang_interrupt() / _vortex_interrupt() (3c59x.c:2370, :2254)
-    -> vortex_error(dev, status)                (3c59x.c:2470, :2331)
-      -> if (status & HostError)                (3c59x.c:2002)
-         if (vp->full_bus_master_tx)            (3c59x.c:2008)
-         -> vortex_down(dev, 0)                 (3c59x.c:2017)
-           -> timer_delete_sync(&vp->timer)     (3c59x.c:2694)
+Patch 1 leaves BUF_SIZE_2KiB (2048) untouched so enhanced-descriptor,
+GMAC4, and XGMAC cores are unaffected, defines a new macro for the
+16-byte-aligned 11-bit RX buffer size limit (2032 bytes) used in
+stmmac_setup_dma_desc() (without calling stmmac_set_bfsize()) and
+ndesc_init_rx_desc(), removes the broken RBS2 programming in
+ndesc_rx_set_on_ring(), and replaces BUF_SIZE_2KiB - 1 with
+FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047) in
+norm_set_tx_desc_len_on_ring().
 
-Path B (media selection timer acquiring vp->lock):
-  vortex_timer()                                (3c59x.c:1784)
-  -> if (!ok)                                   (3c59x.c:1835)
-     -> spin_lock_irq(&vp->lock)                (3c59x.c:1838)
+Patch 2 (code unchanged from v2) aligns BUF_SIZE_8KiB to 8176
+(8192 - 16), keeping enhanced ring-mode dual-buffer 16 KiB RX within
+BUF_SIZE_16KiB (2 * 8176 = 16352 <= 16368), and caps dma_buf_sz to
+BUF_SIZE_8KiB for enhanced descriptors in chain mode.
 
-If vortex_timer() is running on another CPU when HostError triggers
-vortex_boomerang_interrupt() -> vortex_error() -> vortex_down(),
-vortex_timer() blocks on spin_lock_irq(&vp->lock) while
-timer_delete_sync(&vp->timer) waits for vortex_timer() to complete.
+Changes since v2:
+- Patch 1: Leave BUF_SIZE_2KiB at 2048 and introduce NDESC_RX_BUF_MAX
+  (= ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16)) for normal
+  descriptors so enhanced-descriptor, GMAC4, and XGMAC cores do not
+  bump MTU 2007..2022 from order-0 to order-1 allocations (addresses
+  Sashiko Low finding, per discussion with Maxime).
+- Patch 1: Retitle to "net: stmmac: Explicitly limit normal descriptor
+  buffer sizes", correct the first Fixes tag to 48febf7e6476, and drop
+  Maxime's and Lorenzo's Reviewed-by tags due to the code changes.
+- Patch 2: No code changes; capitalize subject, add Fixes tag for
+  b2f3a481c4cd, carry Maxime's and Lorenzo's Reviewed-by tags, and note
+  that the enhanced chain-mode cap also lowers dma_buf_sz from 16368
+  (order-3) to 8176 (order-2) for existing MTU 8163..9000 (addresses
+  Sashiko Low finding).
+- Both patches: Fold runtime reproduction symptoms (H616, RK3328,
+  RK3568, and T527 silent payload corruption / page-pool leak) from
+  the v2 netdev-bot+sinfo reply directly into the commit messages,
+  clarify discovery/validation details, and add Cc: stable@vger.kernel.org.
+- Link to v2:
+  https://lore.kernel.org/r/20261213112607.477267-1-wens@kernel.org
 
-In addition, vortex_error() invokes vortex_up(dev) (3c59x.c:2019) from
-hardirq context with vp->lock held; vortex_up() calls
-pci_set_power_state() / pci_enable_device() (3c59x.c:1556-1559) and
-mdio_read()/issue_and_wait() under irq-disabled spinlock context.
+Changes since v1:
+- Patch 1: Remove broken RBS2 programming in ndesc_rx_set_on_ring(),
+  cap dma_buf_sz for normal descriptors in stmmac_setup_dma_desc(),
+  keep norm_set_tx_desc_len_on_ring() at
+  FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047), and document the
+  2033..2044 B single-descriptor RX trade-off.
+- Patch 2: Cap dma_buf_sz to BUF_SIZE_8KiB for enhanced descriptors in
+  chain mode in stmmac_setup_dma_desc(), note the dual-buffer 16 KiB
+  fit (2 * 8176 <= 16368), and document the 8177..8188 B chain-mode RX
+  trade-off.
+- Tighten commit-message wording on 64/128-bit alignment behavior to
+  match the cited DWMAC 3.x manuals directly.
+- Link to v1:
+  https://lore.kernel.org/r/20261208145335.2357050-1-wens@kernel.org
 
-2. Why a minimal fix is non-trivial
------------------------------------
-Deferring the HostError full reset out of vortex_error() into a
-work_struct interacts with several paths that currently lack a unified
-outer serialization lock:
-- vortex_close() (3c59x.c:2726) and vortex_suspend() (3c59x.c:848) run
-  under rtnl_lock() / PM lock and must drain any pending reset work
-  before freeing IRQs or suspending the device; taking rtnl_lock() in a
-  reset worker would invert with vortex_close() calling
-  cancel_work_sync().
-- Conversely, running vortex_down() / TotalReset / vortex_up() in a
-  worker without rtnl_lock() or equivalent synchronization races with
-  vortex_tx_timeout() (3c59x.c:1882), ethtool/MII operations, and
-  set_rx_mode() accessing hardware windows and ring state.
-- vortex_error() also runs RxReset/set_rx_mode() when fifo_diag & 0x3000
-  (3c59x.c:2022-2031) immediately after the full_bus_master_tx reset
-  branch.
+Testing:
+- Standalone testing (Patch 1 + Patch 2 on net):
+  - Rockchip RK3328 (ROC-RK3328-CC, DWMAC1000 v3.50a, ring mode, normal
+    descriptors): verified RDES1 = 0x800007f0 (RBS1 = 2032, RBS2 = 0,
+    RDES3 = 0) at MTU 2022, clean ring-mode TX across 2028..2036 B
+    Ethernet frames, byte-exact RX up to 2032 B (w/ FCS) and clean
+    rx_length drops above 2032 B with zero DMA/MMC errors.
+  - Allwinner H616 (Orange Pi Zero 2, dwmac-sun8i, chain mode, normal
+    descriptors): verified RDES1 = 0x010007f0 (2032 B) at MTU 2022,
+    lossless RX up to 2032 B (w/ FCS) and clean rx_length drops above
+    2032 B.
+  - Allwinner T527 (Orange Pi 4A, DWMAC4/5 v5.20a) and Rockchip RK3568
+    (ROCK 3A, DWMAC4/5 v5.10a): verified RBSZ = 1536 at MTU 1500,
+    RBSZ = 2048 at MTU 2020 (BUF_SIZE_2KiB unchanged), RBSZ = 8176 at
+    MTU 4096/6000, and RBSZ = 16368 at MTU 8162; byte-exact UDP RX
+    across 8172..8194 B Ethernet frames (zero 4-byte page-pool splice)
+    and 32 MiB SHA-256 TCP at MTU 9000 with zero MMC/DMA errors.
+- Full-stack jumbo-frame testing on Allwinner H3 (arm32), H616, T527,
+  A733 (Radxa Cubie A7A, DWMAC4/5 v5.30a: RBSZ 1536/2048/8176/16368,
+  90/90 byte-exact UDP echo up to 9014 B, 32 MiB bidir SHA-256 TCP at
+  974.3/989.1 Mbps, and 802.1Q VLAN-100 at 989.0/990.9 Mbps, zero
+  errors), and Rockchip RK3328 and RK3568, plus out-of-tree
+  allmodconfig and allyesconfig W=1 builds and C=1 sparse checks on arm
+  and arm64. Enhanced descriptors were compile-tested only.
 
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.
+Thanks
+ChenYu
 
-Thanks.
+Chen-Yu Tsai (2):
+  net: stmmac: Explicitly limit normal descriptor buffer sizes
+  net: stmmac: Align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor
+    field
 
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  2 +-
+ drivers/net/ethernet/stmicro/stmmac/descs.h   |  4 ++++
+ .../net/ethernet/stmicro/stmmac/descs_com.h   | 12 ++---------
+ .../net/ethernet/stmicro/stmmac/norm_desc.c   |  4 ++--
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 24 +++++++++++++++++------
+ 5 files changed, 27 insertions(+), 19 deletions(-)
+
+-- 
+2.53.0
