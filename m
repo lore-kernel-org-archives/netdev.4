@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874828;
-	b=vB6BQGmXN/c05tMoefZ3MHb2dX/DNdUbUujca7P5C2FlaDsWg9WbmF3zqhf/JwtPuiSn
-	 n6yWgA8Qslj4T/oCHsDgLH9DRSMwOpqTxH5oT/vzJj7whtbbaznMaCygoLlplkO1MoWps
-	 C8D2RD+DQ6vth9ZBGCqPspbD5as/5LY24JXW255edyd+ThZ7BhFgpGu9uaGjLLgyiEPHn
-	 xjDuis78a7w2a98v5P/DxZ4iRCvsPN0oBlObPFNDzhxf3mMt6sYMP8zZ2WQ/J+vpwhnKk
-	 x3dCXIIyqQskr9DMBwAtIRlkbq2maAxt6Vqfp7H1Dezgrv6LuzYOt/PfH9jb2ncXO2A==
+	t=1797874823;
+	b=5V9DaGqaWD6sFUoy5JzS1JRJmi8J+tk4ymrfOp2sQeWTJRIjkeLgcFwhrG6O9Q2mfble
+	 9gnfijpKi58HFxdtQUJnRV7AUpLfYtM4zqJL2Hb5Cf+gwV3V8ZVtFeco+mQK78+ihzCDW
+	 p3SFBVM0+1+5l2gf0dE09TFaQFW15HmHm0LaeOkm9+rPE8NA1YFin9HD0tm7udF+RWtq1
+	 ERDhSqwGBXdIV4kh4V5qfnc2QkV2NIzv/bEvjZVjmekXApLfdba3vsxjH7YC++el0uEhb
+	 IikyVpluJhzyI+7hDbqKPJT9eu7M6CuN28Il8scwIWy22c0mYANJVNr77LMtP60rGdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3bVfvpFxlOAS9ro0pHHTyOR/afiASN8bqcKZDirxPC0=;
-	b=U3HfBRHlgQgrvjziBhLCbskeQjt9fCL8JKqLzDJHiNSQziDXtZw7U7BMDsqnEujqU9k4
-	 8qQGm2BOK6GXezxJ4+5Y+kh3LJO10V/agHXc13aSdp4ze2oPN3R8c45SjBQe2amWy6PKj
-	 nVOzkf1rpyy1D1zbypepDmlqsmhAPaAGf2di5SOdA1guKMPiqMC3YDCwTBq2g3EXRvn3e
-	 fK+A2jj+UFDk5GlZhxBnkQKSkUGLLaKPFG6UK/2X2QBAqdPPpAKKIu/vRWiUBMSGA8fhQ
-	 g89hrWoBtHOoYjQlOVeTuG9HvlI3sLBaL7rKKeH/FrR440+pu5HmUkznf/vZ02EXprg==
+	bh=GOyRigHsZUKtG5EoFidnVagTDrE8KVh4+aoJXwJxkSk=;
+	b=d3ngtcNrtl8qoEj/UgncurpOzFgRc0y7psH1CaPId7+13BdTcTOC2tgvOkXa7Bllz7VS
+	 Jy5b8+1yY3tBFJMeDr7dwNUp/xQyl/+kD+ATxnRGd/hrdvmP/BAjinHfftbw+Lz8Lvt23
+	 hc+MRnNq7A1bb7WgJ1t5RhL9aXHSHkQmfytEmc4mV3ckMdi5bbmGB0t4Wx2G0yf3YNBAK
+	 Bpk3VfHRSXjvtBTDpnPcEz4dpmNrpQTb5AKjdj2OyedaNpim4GOxn0GzPUTY6nnMc8rLy
+	 AHcGVP8u6gqxNC8+FKFzMwr2hSGkXxLu+EQgdfVhRcaOEpuXcHk7Ehkr+3MKLllQILg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxrICauY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxDH+5wP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281226150A4B;
-	Mon, 21 Dec 2026 17:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B04160839F2;
+	Mon, 21 Dec 2026 17:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxrICauY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C031F000D9;
-	Mon, 21 Dec 2026 17:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxDH+5wP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCD861F000DE;
+	Mon, 21 Dec 2026 17:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874827;
-	bh=3bVfvpFxlOAS9ro0pHHTyOR/afiASN8bqcKZDirxPC0=;
+	s=k20260515; t=1797874823;
+	bh=GOyRigHsZUKtG5EoFidnVagTDrE8KVh4+aoJXwJxkSk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MxrICauYj40twYIHsQTTbuhvXlSJ/3Lt2VwLJDnsOaGNcgTtpy0nUEL7nmjUOyn6T
-	 TV8nCC+SmxncCuD+/B/FIGdnXFgyquZdlIiscmU9BUnEkIFoMqzaHPuhmhDA5naMdF
-	 TRZLubEFpvgt+eWk7+O1SXLmE3o9sgrn6m7Tj4LIbTnY09m4Gww6KSm4fD+xqvAm5j
-	 JZ+XlaYqy+O8EkRFbDRJljklEV//TR8MoKkN5rSiKXuovga/XYaleiPUpdW+Q6c/GL
-	 9v+pUnQvs8VWDZsBLkb2w8mgoUoCWch8VZw2KQbvimjLt5P1gZ/nj2M0Hw7Aru1Ac5
-	 lPTDFOy3ejitg==
+	b=IxDH+5wPYL2pAdtrwGe0Ojrjnv2DkhsmZN1N5i3nhLZ38cukCo9r+KjWC4Pz6oN9k
+	 Y5IPkTaze0eNtNwRX5cBKt+fu/oN6MtXFDwEcz/6CH9AS+vd7bd07uSwWm3SRkbdkI
+	 TC1YMNEqWNA1qTv4RAOVi1Q09FyP4bMTvhNFB9sXLa1ZTz0yHOadK/x9byZbZvpEWS
+	 knyXv70fwQ8iVAATZWXnTMPpBpperfLAzQctl8lfng1LLgNX90+YEQoGNpGtVk42zK
+	 8HiBSRbd+SpqayeT9fPxbVMLmOwhhzv24xfuugzGvpi9gWoPvhncNS/0+9jDFgbBYL
+	 IWTVraMt5kKSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Tianchu Chen <flynnnchen@tencent.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	libertas-dev@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a bad frag_list layout in skb_segment()
-Date: Mon, 21 Dec 2026 12:03:18 -0500
-Message-ID: <20261221171316.1184659-883-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas: fix RX OOB access from device-controlled pkt_ptr
+Date: Mon, 21 Dec 2026 12:03:15 -0500
+Message-ID: <20261221171316.1184659-880-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,308 +76,283 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Tianchu Chen <flynnnchen@tencent.com>
 
-[ Upstream commit 7b32bee7db821e6b4d92d29708c24539e2b5464f ]
+[ Upstream commit 076e00b142a25c689862a2443bad0d1229268eca ]
 
-skb_segment()'s frag_list walk assumes the GRO-shaped layout it expects
-and BUG()s when the layout doesn't match.  Anybody who can get a
-malformed GSO skb to a segmentation point gets to crash the box.  Most
-recently commit d5dc1e69fd72 ("inet: frags: strip GSO state from
-fragments before reassembly") fixed one that an unprivileged user could
-trigger with two writes to a tap device in their own user namespace.
-commit 3382a1ed7f77 ("net: fix udp gso skb_segment after pull from
-frag_list") fixed another.
+lbs_process_rxed_packet() computes the packet header pointer as
+skb->data + rxpd->pkt_ptr, where pkt_ptr is a 32-bit value supplied
+by the device, and never checks it against the packet length. The
+only validation (skb->len < ETH_HLEN + 8 + sizeof(struct rxpd))
+bounds the total length, not pkt_ptr.
 
-skb_segment() already has an error path for a bad layout: the
-too-many-frags check sets -EINVAL and frees the partial segment list.
-Take that path for the four layout checks, with a
-DEBUG_NET_WARN_ON_ONCE() for debug kernels.  The packet gets dropped,
-which is what should happen to a packet we can't segment.
+A bogus device can report an arbitrary pkt_ptr:
 
-The one check that runs after skb_clone() and before the clone is
-linked into the segment list frees the clone itself.
+- the memcmp() against the RFC1042 header reads 6 bytes at
+  pkt_ptr + 14, potentially past the skb buffer
+- if the compared bytes happen to match, the EthernetII header
+  reconstruction writes 12 bytes at pkt_ptr + 8;
+- hdrchop derived from pkt_ptr is later passed to skb_pull().
 
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-2-b9a5f732895b@toxicpanda.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Validate pkt_ptr before using it: it must leave room for a full
+struct rxpackethdr within the received frame. It is not expected
+to affect the driver behavior in most cases, only invalid pkt_ptr
+packets being dropped.
+
+Discovered by Atuin - Automated Vulnerability Discovery Engine.
+
+Assisted-by: LLM
+Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
+Link: https://patch.msgid.link/f22d4f23e5e54b1debd6038b3b75119f97920a73@linux.dev
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 7b32bee7db821 ("net: skbuff: don't BUG() on a bad frag_list
-layout in skb_segment()") go to the local 7.3.6 tree?
+## Verdict for v7.3.6: backport (YES)
 
-Yes. The four `BUG_ON()`s exist unchanged in 7.3.6, and one of them has
-crashed production systems. The patch applies cleanly. Each new exit is
-the error path `skb_segment()` already uses, so behaviour only changes
-where the kernel used to crash.
+This tree is v7.3.6. The fix is upstream as 076e00b142a25 (in v7.4-rc1)
+and is not in this tree. The code it patches has been here unchanged
+since 2007, and the patch applies cleanly.
 
 ## Phase 1: Commit message
 
-**1.1 Subject.** Record: subsystem `net: skbuff:`; verb "don't BUG()".
-It turns crash-on-bad-input into an error return, so it is a robustness
-fix.
+- **1.1 Subject.** Record: subsystem `wifi: libertas`; verb "fix"; it
+  bounds the device-supplied `pkt_ptr` so the RX path can't read or
+  write outside the skb.
+- **1.2 Tags.** Record: Signed-off-by Tianchu Chen (author) and Johannes
+  Berg (wireless maintainer, committer); `Assisted-by: LLM`; Link to the
+  lore msgid. There is no Reported-by, Tested-by or Reviewed-by. The
+  posted v1 had `Fixes: e45d8e534b67` and `Cc: stable@vger.kernel.org`;
+  neither is in the applied commit (see 4.1).
+- **1.3 Body.** Record: the device supplies the 32-bit `pkt_ptr` and the
+  driver never checks it against `skb->len`. A bad value leads to three
+  problems:
+  - a 6-byte out-of-bounds read in the `memcmp()`;
+  - if those bytes match the RFC1042 header, a 12-byte out-of-bounds
+    write when the Ethernet II header is rebuilt;
+  - a bogus `hdrchop` passed to `skb_pull()`.
 
-**1.2 Tags.** Record:
-- Signed-off-by: Josef Bacik (author) and Jakub Kicinski (net
-  maintainer, applied it).
-- Link: `20261007-b4-skbuff-bug-on-v2-2-...`, i.e. patch 2/8 of v2 of
-  "net: skbuff: replace most BUG_ON()s with error returns".
-- No Fixes:, Reported-by:, Tested-by: or Cc: stable. Mina Almasry gave a
-  Reviewed-by on v1 of this patch, but it was not carried into v2.
+  The bug was found by an automated tool ("Atuin"). There is no crash
+trace and no report from real hardware.
+- **1.4 Hidden fix?** Record: no. This is an openly labelled memory-
+  safety fix.
 
-**1.3 Body.** Record: the frag_list walk in `skb_segment()` assumes a
-GRO-shaped layout and calls BUG() when the layout doesn't match. Anyone
-who can get a malformed GSO skb to a segmentation point can crash the
-machine. The body cites two earlier producers of such skbs:
-- d5dc1e69fd72: an unprivileged user could trigger it with two writes to
-  a tap device inside their own user namespace.
-- 3382a1ed7f77: UDP GSO after a pull from frag_list.
+## Phase 2: Diff analysis
 
-The fix sends the four layout checks to the existing `-EINVAL` error
-path, and the packet is dropped.
-
-**1.4 Hidden fix?** Record: this is hardening that removes a remotely or
-locally triggerable panic. The trigger is always an upstream producer of
-malformed skbs. The consequence fixed here is a crash of the whole
-system.
-
-## Phase 2: Diff
-
-**2.1 Inventory.** Record: one file, `net/core/skbuff.c`, +21/−4, all
-inside `skb_segment()`. Surgical.
-
-**2.2 Hunk by hunk.**
-
-| Check | Location | Before | After |
-|---|---|---|---|
-| `skb_headlen(list_skb) > len` | before `skb_clone()` | BUG |
-`err=-EINVAL; goto err`. Nothing is allocated yet; `segs` gets
-`kfree_skb_list`. |
-| `i >= nfrags` | after `skb_clone()`, before the clone is linked | BUG
-| `kfree_skb(nskb)`, then `goto err`. Same pattern as the existing
-`pskb_trim()` failure path a few lines below. |
-| `!nfrags` | SG loop | BUG | `goto err` |
-| `!list_skb->head_frag` | SG loop | BUG | `goto err` |
-
-In the SG loop, `nskb` is already linked into `segs`. The state is
-identical to the existing "too many frags" `-EINVAL` path a few lines
-further down, which also just does `goto err`.
-
-**2.3 Bug class.** Record: crash/DoS (BUG on attacker- or packet-
-influenced input) becomes an error return. In every case the function
-bails out instead of carrying on, so no out-of-bounds access follows.
-
-**2.4 Quality.** Record: obviously correct, minimal, and no new API. It
-only takes effect where BUG would have fired. `DEBUG_NET_WARN_ON_ONCE`
-means `panic_on_warn` production systems don't panic either; that was
-the v1→v2 change requested by Willem de Bruijn and Fernando Fernandez
-Mancera.
+- **2.1 Scope.** Record: one file, +9 lines, all in
+  `lbs_process_rxed_packet()`. It is a surgical fix.
+- **2.2 Flow.** Record: before the change, `p_rx_pkt = skb->data +
+  pkt_ptr` was dereferenced with nothing bounding `pkt_ptr`. After it, a
+  packet with `pkt_ptr > skb->len - sizeof(struct rxpackethdr)` is
+  dropped, using the same error pattern as the length check above it
+  (`rx_length_errors++`, `dev_kfree_skb`, `-EINVAL`).
+- **2.3 Bug class.** Record: out-of-bounds read and write (category d,
+  bounds check). I checked the arithmetic:
+  - `sizeof(struct rxpackethdr)` is 14 (`eth803hdr`) + 8 (`rfc1042hdr`)
+    = 22, which equals `ETH_HLEN + 8`.
+  - The existing check guarantees `skb->len >= 22 + sizeof(rxpd)`, so
+    `skb->len - 22` cannot underflow.
+  - After the check, the whole `rxpackethdr` lies inside the frame. The
+    12-byte write lands at `pkt_ptr + 8 .. pkt_ptr + 20`, which is
+    inside it, and `hdrchop` is at most `pkt_ptr + 8`, which is at most
+    `len`.
+- **2.4 Quality.** Record: obviously correct. With normal firmware
+  (`pkt_ptr == sizeof(rxpd)`) the new check is exactly the old length
+  check, so valid frames are unaffected. A larger `pkt_ptr` was already
+  reading the full header, so rejecting short frames there removes only
+  out-of-bounds cases. Regression risk is very low.
 
 ## Phase 3: Git history
 
-**3.1 Blame.** Record: the checks come from 1a4cedaf6549 (2014),
-9d8506cc2d7e (2013) and 13acc94eff12 (2018). All are long-standing and
-present in this tree.
-
-**3.2 Fixes: target.** N/A, there is no Fixes: tag. Both cited producer
-fixes, d5dc1e69fd72 and 3382a1ed7f77, are ancestors of HEAD.
-
-**3.3 Series.** Record: patch 2/8 of v2.
-- Patch 1/8 (c7d8bc3dd511, `pskb_expand_head`) touches a different
-  function. It is not a prerequisite; its absence only produces a 6-line
-  offset.
-- Patch 5/8 (56453199d28f) is already in 7.3.6 as 5fe6757584ab7.
-- Later follow-ups are independent: e447e46ce9766 (NULL `list_skb`),
-  7d02a2b237645 (KUnit tests) and c0073ae6e9d33 (comment updates). None
-  carries a Fixes: tag against this commit.
-
-**3.4 Author.** Record: Josef Bacik is a regular contributor. Jakub
-Kicinski applied the series, and Willem de Bruijn (GSO expert) endorsed
-the approach.
-
-**3.5 Dependencies.** Record: none. `DEBUG_NET_WARN_ON_ONCE` exists at
-`include/net/net_debug.h:152`.
+- **3.1 Blame.** Record: the `memcmp` and header-rebuild code comes from
+  876c9d3aeb989c (Marcelo Tosatti, 2007-02) and ece56191932623
+  (2007-08). The bug has been present since the driver was merged
+  (2.6.22 era).
+- **3.2 Fixes tag.** Record: the applied commit has no Fixes: tag. The
+  v1 named e45d8e534b675 ("libertas: add support for Marvell SD8688
+  chip", 2009), which is in this tree. Blame shows the code is older
+  than that commit, so that tag was inaccurate in any case.
+- **3.3 File history.** Record: `rx.c` has had only cleanups since 2020
+  (`netif_rx`, the rfc1042 constant). There are no later changes to
+  `rx.c` upstream after 076e00b142a25 and no follow-up fixes. The commit
+  stands alone.
+- **3.4 Author.** Record: an outside contributor who sent a batch of
+  similar "device-controlled length" fixes through Johannes: cw1200
+  (×2), wilc1000, rsi, mwifiex, plus rtl8723bs through staging.
+- **3.5 Dependencies.** Record: none. It uses only existing fields and
+  helpers.
 
 ## Phase 4: Mailing list
 
-**4.1 Thread.** Record:
-- `b4 dig` found v1 (2026-10-06, 9 patches) and v2 (2026-10-07, 8
-  patches); the applied version is v2.
-- In v1 review, Willem suggested `DEBUG_NET_WARN_ON_ONCE` so that
-  `panic_on_warn` systems don't panic, and Fernando agreed.
-- The one patch that was a real fix (stale bytes in
-  `skb_copy_and_csum_bits()`) was split out and sent to net with Cc:
-  stable. The remaining patches, this one included, went to net-next as
-  hardening. That is a mild signal that the author didn't nominate this
-  one for stable.
-- The Sashiko AI review raised a Medium finding: a NULL `list_skb` with
-  nested frag_lists can still oops. That is a separate, pre-existing gap
-  with no known in-tree producer, fixed later by e447e46ce9766. It does
-  not affect this patch's correctness. No NAKs.
+- **4.1 Thread.** Record: `b4 dig` matched the patch by patch-id: v1
+  only, https://patch.msgid.link/f22d4f23e5e54b1debd6038b3b75119f97920a7
+  3@linux.dev. The thread has no replies, so there were no NAKs. The v1
+  carried `Fixes:` and `Cc: stable`, and Johannes removed both when he
+  applied it without saying why on the list. He kept `Cc: stable` on the
+  sibling wilc1000, rsi and cw1200-TX-padding fixes, and also dropped it
+  from the cw1200 link_id fix. Most likely he dropped the inaccurate
+  Fixes: tag and the stable Cc went with it. That is not certain, but
+  nothing in the record shows he objects to a stable backport.
+- **4.2 Recipients.** Record: linux-wireless and libertas-dev. The
+  wireless maintainer committed it.
+- **4.3 Bug report.** Record: none. The issue was found by a tool.
+- **4.4 Series.** Record: a standalone single patch.
+- **4.5 Stable history.** Record: no stable discussion of this patch.
+  The author's sibling fix "rtl8723bs: fix RX buffer OOB write from
+  device-reported length" went to every stable tree from 5.10 to 7.3, so
+  this class of fix is routinely accepted.
 
-**4.2 Reviewers.** Record: netdev, Willem, Mina Almasry and Fernando
-were involved, and Jakub applied it.
+## Phase 5: Code semantics
 
-**4.3 Bug reports.** Record: 679f6929a66db shows
-`BUG_ON(skb_headlen(list_skb) > len)` firing on a production router
-("kernel BUG at net/core/skbuff.c:4917", forwarding TCP over VXLAN with
-generic XDP). 12d07c38e1b0f shows another `bpf_skb_adjust_room` path
-reaching a NULL dereference in `skb_segment`. So this function's
-assertions keep getting hit by new producers.
-
-**4.4 Related.** Record: the series is a sweep; this patch stands alone.
-
-**4.5 Stable list.** Record: `lei` found no stable discussion of this
-patch.
-
-## Phase 5: Semantics
-
-**5.1–5.4 Callers and reachability.** Record: `skb_segment()` is called
-by `tcp_gso_segment`, `udp_offload` (IPv4 and IPv6) and sctp. All check
-`IS_ERR` / `IS_ERR_OR_NULL`. The path is reached from
-`validate_xmit_skb` → `__skb_gso_segment` on forwarding and transmit.
-Inputs come from GRO, tun/tap virtio headers and bpf. Per d5dc1e69fd72,
-an unprivileged user can reach it from a user namespace.
-
-**5.5 Similar patterns.** Record: other BUG_ONs remain in `skbuff.c`;
-the rest of the series addresses them.
+- **5.1 Functions.** Record: `lbs_process_rxed_packet()`.
+- **5.2 Callers.** Record: the RX completion paths of all three bus
+  drivers: `if_usb.c:626` `process_cmdtypedata()` (the URB completion),
+  `if_sdio.c:257` and `if_spi.c:773`. It runs on every received data
+  frame when not in monitor mode.
+- **5.3 Callees.** Record: `memcmp`, `memcpy`, `skb_pull`,
+  `eth_type_trans`, `netif_rx`.
+- **5.4 Reachability.** Record: `pkt_ptr` comes straight from firmware
+  or device data. On USB a malicious or emulated device (BadUSB-style)
+  controls it fully. The out-of-bounds write is 12 attacker-supplied
+  bytes at an offset of up to 4 GB from the skb, gated on 6 bytes
+  matching the RFC1042 header. Unprivileged local users cannot reach it;
+  it needs a hostile or broken device.
+- **5.5 Similar patterns.** Record: the monitor-mode path
+  `process_rxed_802_11_packet()` does not use `pkt_ptr`, so it has no
+  equivalent bug.
 
 ## Phase 6: Local tree
 
-**6.1 Code present?** Record: `git describe` gives v7.3.6. The four
-BUG_ONs are at `net/core/skbuff.c:4933`, `:4946`, `:5053` and `:5055`,
-identical to upstream's pre-image.
-
-**6.2 Apply.** Record: `git apply --check` succeeds; all three hunks
-apply at a 6-line offset.
-
-**6.3 Already applied?** Record: no, the tree has neither this fix nor
-an alternative.
+- **6.1 Buggy code present?** Record: yes. `rx.c` lines 76–135 match the
+  patch context exactly.
+- **6.2 Backport difficulty.** Record: `git format-patch -1
+  076e00b142a25 | git apply --check` passes. It applies cleanly.
+- **6.3 Related fixes already here?** Record: none.
 
 ## Phase 7: Subsystem
 
-Record: net/core, CORE criticality. It is actively developed, and there
-have been many `skb_segment` fixes since v7.3.
+- **7.1 Subsystem.** Record: wireless driver (Marvell Libertas
+  USB/SDIO/SPI). Criticality PERIPHERAL; it is old hardware (OLPC XO,
+  embedded boards).
+- **7.2 Activity.** Record: low, mature code. The bug is long-lived.
 
 ## Phase 8: Impact and risk
 
-- **Affected:** anyone who segments in software, which includes
-  forwarding, tunnels, tun/tap, bpf and veth.
-- **Trigger:** a malformed GSO skb from any present or future producer
-  bug. Some past producers were reachable without privileges.
-- **Failure mode:** kernel BUG, a full system crash. CRITICAL.
-- **Risk:** very low. 21 lines, and the existing error path only runs
-  where BUG would have fired.
-- **Ratio:** high benefit, very low risk.
+- **8.1 Who is affected.** Record: users with libertas hardware, or any
+  system with `CONFIG_LIBERTAS_USB` built where someone can plug in a
+  USB device. Distributions build it as a module, so it autoloads on a
+  matching USB ID.
+- **8.2 Trigger.** Record: a malicious or faulty device reports a bogus
+  `pkt_ptr`. Legitimate firmware does not trigger it.
+- **8.3 Failure mode.** Record: an out-of-bounds read (possible oops on
+  unmapped memory) and a constrained out-of-bounds kernel write, i.e.
+  memory corruption. Severity HIGH; it is a security-relevant physical-
+  access attack surface.
+- **8.4 Risk and benefit.** Record: benefit medium (memory-safety
+  hardening against hostile USB devices). Risk very low: 9 lines, an
+  early drop path, no effect on valid frames. The ratio is favourable.
 
 ## Phase 9: Synthesis
 
-**For:**
-- Removes system-crash assertions that real systems have hit.
-- The error path is already proven in the same function.
-- Applies cleanly, with no dependencies.
-- Patch 5/8 of the same series is already in 7.3.y.
+**9.1 Evidence**
+- For:
+  - a real out-of-bounds read and write on a device-controlled offset;
+  - a tiny, obviously correct fix that the maintainer applied;
+  - the author originally asked for stable;
+  - the author's sibling fixes of the same class are in every stable
+    tree;
+  - clean apply;
+  - the bug exists here.
+- Against:
+  - the maintainer removed the `Cc: stable` (probably along with the
+    wrong Fixes: tag);
+  - the threat model needs a malicious device;
+  - no real-world report.
+- Unresolved: why exactly Johannes dropped the tags.
 
-**Against:**
-- No Cc: stable; the author sent it as net-next hardening.
-- The known producers are already fixed in 7.3.6.
+**9.2 Stable rules**
 
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug: PASS. A malformed packet panics the machine instead of
-   being dropped.
-3. Important: PASS. Crash/DoS.
-4. Small: PASS. +21/−4.
-5. No new features: PASS.
-6. Applies: PASS.
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS. Bounds arithmetic checked; in
+mainline since v7.4-rc1 with no follow-ups. |
+| 2 | Fixes a real bug | PASS. Unchecked device offset used for memory
+access. |
+| 3 | Important issue | PASS, medium-high severity. Memory corruption
+from a hostile USB device. |
+| 4 | Small and contained | PASS. +9 lines, one function. |
+| 5 | No new features or APIs | PASS. |
+| 6 | Applies to the local tree | PASS. `git apply --check` is clean. |
 
-**Exception category:** none.
+**9.3 Exception category.** Record: none applies; it is judged as a
+plain bug fix.
+
+**9.4 Decision.** This closes a memory-safety hole (an out-of-bounds
+kernel write driven by device data) that has been in the code since
+2007. The fix is 9 lines, trivially correct, leaves valid traffic alone,
+and applies cleanly to 7.3.6. It is the same class as the author's
+rtl8723bs fixes, which stable already took. The maintainer dropping `Cc:
+stable` is a mild negative, but there is no recorded objection, and the
+dropped Fixes: tag was inaccurate.
 
 ## Verification
-
-- [Phase 1] Read the upstream commit 7b32bee7db821 (`linus-next`). It is
-  in v7.4-rc1 and carries no Fixes:, Cc: stable or Reported-by: tags.
-- [Phase 2] Read the local `skb_segment()` and confirmed the error-path
-  state for each hunk, including the existing `-EINVAL` "too many frags"
-  exit.
-- [Phase 3] `git blame`: checks date from 2013, 2014 and 2018.
-  d5dc1e69fd72 and 3382a1ed7f77 are ancestors of HEAD. Of the series,
-  only patch 5/8 (local 5fe6757584ab7) is in 7.3.y.
-- [Phase 3] No upstream commit has a Fixes: tag referencing
-  7b32bee7db82.
-- [Phase 4] `b4 dig -a` found v1 and v2; the applied version is v2. Read
-  the v1 replies (Willem, Fernando, Mina's R-b) and the v2 Sashiko
-  review with its Medium finding.
-- [Phase 4] Read 679f6929a66db (production BUG at this exact check) and
-  12d07c38e1b0f. Both are in 7.3.6.
-- [Phase 4] `lei` search of the stable list found no discussion of this
-  patch.
-- [Phase 5] `git grep` of the callers in tcp, udp and sctp offload: all
-  handle `IS_ERR`.
-- [Phase 6] `git apply --check` on v7.3.6: clean, offset 6.
-  `DEBUG_NET_WARN_ON_ONCE` is defined at `include/net/net_debug.h:152`.
-- UNVERIFIED: the patched file was not compile-tested. It only uses
-  symbols already in the file, so I don't expect a problem.
+- [Phase 1] `git show 076e00b142a25`: tags as quoted above; no Fixes: or
+  Cc: stable in the applied commit.
+- [Phase 2] Read `rx.c` and `struct rxpd` (`host.h:328`): `pkt_ptr` is
+  `__le32`; `rxpackethdr` is 22 bytes; checked that the existing length
+  check rules out underflow.
+- [Phase 3] `git blame`: the buggy lines come from 876c9d3aeb989c and
+  ece56191932623 (2007).
+- [Phase 3] e45d8e534b675 (2009) is in HEAD but is newer than the buggy
+  code.
+- [Phase 3] `git log 076e00b142a25..origin/master -- rx.c`: no follow-
+  ups.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
+  and not in HEAD.
+- [Phase 3] Checked the author's sibling commits: wilc1000, rsi and
+  cw1200-TX kept `Cc: stable`; libertas and cw1200 link_id lost it.
+- [Phase 4] `b4 dig -a`: only v1. The thread mbox has one message, which
+  carried `Fixes:` and `Cc: stable`. `b4 dig -w`: sent to linux-wireless
+  and libertas-dev.
+- [Phase 4] `lei` searches: no Johannes reply about the tags. The patch
+  reached mainline in "Networking for 7.4". The rtl8723bs sibling fixes
+  were posted for 5.10 through 7.3 stable.
+- [Phase 5] Grepped for callers: `if_usb.c:626`, `if_sdio.c:257`,
+  `if_spi.c:773`. Confirmed the USB path checks only the total length
+  (30 bytes minimum, buffer size maximum), not `pkt_ptr`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
+  patch: clean.
+- UNVERIFIED: Johannes's reason for removing `Cc: stable`; whether
+  anyone has hit this on real hardware; whether the out-of-bounds write
+  is practically exploitable.
 
 **YES**
 
- net/core/skbuff.c | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ drivers/net/wireless/marvell/libertas/rx.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index cd3e24a05d8b3..339520b5824e7 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4967,7 +4967,11 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+diff --git a/drivers/net/wireless/marvell/libertas/rx.c b/drivers/net/wireless/marvell/libertas/rx.c
+index c34d30f7cbe03..a9d1320d90b15 100644
+--- a/drivers/net/wireless/marvell/libertas/rx.c
++++ b/drivers/net/wireless/marvell/libertas/rx.c
+@@ -89,6 +89,15 @@ int lbs_process_rxed_packet(struct lbs_private *priv, struct sk_buff *skb)
+ 		goto done;
+ 	}
  
- 		if (hsize <= 0 && i >= nfrags && skb_headlen(list_skb) &&
- 		    (skb_headlen(list_skb) == len || sg)) {
--			BUG_ON(skb_headlen(list_skb) > len);
-+			if (unlikely(skb_headlen(list_skb) > len)) {
-+				DEBUG_NET_WARN_ON_ONCE(1);
-+				err = -EINVAL;
-+				goto err;
-+			}
- 
- 			nskb = skb_clone(list_skb, GFP_ATOMIC);
- 			if (unlikely(!nskb))
-@@ -4980,7 +4984,12 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 			pos += skb_headlen(list_skb);
- 
- 			while (pos < offset + len) {
--				BUG_ON(i >= nfrags);
-+				if (unlikely(i >= nfrags)) {
-+					DEBUG_NET_WARN_ON_ONCE(1);
-+					kfree_skb(nskb);
-+					err = -EINVAL;
-+					goto err;
-+				}
- 
- 				size = skb_frag_size(frag);
- 				if (pos + size > offset + len)
-@@ -5087,9 +5096,17 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 				skb_shinfo(nskb)->flags |= skb_shinfo(frag_skb)->flags & SKBFL_SHARED_FRAG;
- 
- 				if (!skb_headlen(list_skb)) {
--					BUG_ON(!nfrags);
-+					if (unlikely(!nfrags)) {
-+						DEBUG_NET_WARN_ON_ONCE(1);
-+						err = -EINVAL;
-+						goto err;
-+					}
- 				} else {
--					BUG_ON(!list_skb->head_frag);
-+					if (unlikely(!list_skb->head_frag)) {
-+						DEBUG_NET_WARN_ON_ONCE(1);
-+						err = -EINVAL;
-+						goto err;
-+					}
- 
- 					/* to make room for head_frag. */
- 					i--;
++	if (le32_to_cpu(p_rx_pd->pkt_ptr) >
++	    skb->len - sizeof(struct rxpackethdr)) {
++		lbs_deb_rx("rx err: pkt_ptr beyond packet\n");
++		dev->stats.rx_length_errors++;
++		ret = -EINVAL;
++		dev_kfree_skb(skb);
++		goto done;
++	}
++
+ 	lbs_deb_rx("rx data: skb->len - pkt_ptr = %d-%zd = %zd\n",
+ 		skb->len, (size_t)le32_to_cpu(p_rx_pd->pkt_ptr),
+ 		skb->len - (size_t)le32_to_cpu(p_rx_pd->pkt_ptr));
 -- 
 2.53.0
 
