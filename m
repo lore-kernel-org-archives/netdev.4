@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874374;
-	b=pLzvPGWRAH5MBzQGRuxLzbSEUxxwrVNTn5TKdbrDVrsaIdsRhthS1dgo761YpCPL1n9U
-	 2uNKdPCpUktGo4nUJMbDeGdYiDNqG6FPptqbjYLd4NQRBdHyKOGyyBiVjdOuP7e7PUOVd
-	 kuN4BP4jI/banbsRfO+Gpt+PE+JSF3KzoPN1x7rbN1YaPBAFynTma2gv3XfXRnx71lb9g
-	 9pRL0S2vaHFplUYXDyO/fwyMDjBTm4/s+K2TuiwfqbU6aIvprKa/U4oSt4f/PKAdEGpVv
-	 gpKpX41INrkQfGV0sTF/mKEEFdiyTb9tuXKCqnFXLp070LKa1QZ9zYgnJdP7cztB4Iw==
+	t=1797874395;
+	b=He6iycj6gjVh3WlOFXzXmu3Dvo330YwzrlAmy+VcBRL4a3O9ugtHhb/gcbuAOe2YtMyH
+	 uXzKg8JfhpScafMJklzAj48ovUH6IDJeXRAVAtG/ejw3syrit7thSV/EsLM8H38y5Bxvo
+	 FrYLP9+zIJ5FPptIlnO8mt+rtWDTUWxwqQJgHBSirOp1ti4ORli6QUQIY4aGpd+WYfaAU
+	 HfrwovYhNbee1PIarjzAkVW336q46irkHnppfgAFxTK/CKlNgCGg4+xSGdh8XfY5BVcPn
+	 I4IqF2TmCa+PcmqkCLWLM3HDr9xfShE6Sfu0EQUaXAf4PY3Qyf56kITim8Zljlbdutg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
-	b=AVs6PKJbo82S7KzYI2eSZK3htrCKKzDubquFYrVZZjtbXG3EqVT5kX+JhWQ4h4dAMFKg
-	 FubFahksrlWiih+rvhpTc7h9guqQFD/S5mwGVn+6u9REZzqTSCbkk+/LrJjyusxuaXVgf
-	 Y5ZNo2kpzWRasT9Y6ejebdxyaxxMInlr83Waf6M+4LXdOJXXFJGp8JRQPnh2DPDdtGWw4
-	 mMZ093sUIzpJMJAK93WPqqXR9JL/K5MUkR8V0CSmi0Lxo9EkxO5Uei+koUTXtrzP4BH+p
-	 6QM1XrUXe/4PhU5kc5BGcI403StkAkFL14iC0xHlpP0ascc1jlCA15V4KszR7E095gg==
+	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
+	b=K6AZAhM+4IsK79I+z68T3f/41+Ng9ViqLWIhGHWYVES5qTUqOKvhGLZd7H71njTR+o79
+	 j4ED5fdubfw0gXENsDuq3lz3wiuM9mm3MPvrSjDlH2t9oPts2anBMt6UzFQh1Kx3EYcEv
+	 /cDSvxlWeIBb7mcjLzssX76WnAW+PvGoRUpojxjl8+g24whoNn+1usyAeMKlsydKVnzYl
+	 lWbWocPdC20aGyiwDTSNadAFlzGKAXxGHZQA+GOrzYulrVHXcfzo6ag18LdFGUR/yfGrN
+	 j4VEqtZGlypeJ0TNWIUNKslepwjBkEGs8TxwRfSuniv+xQxKTZItVZFbVs0sRlSGSfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40288610EF7F;
-	Mon, 21 Dec 2026 17:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38479611217A;
+	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlvuOvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95D31F000DA;
-	Mon, 21 Dec 2026 17:32:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559021F008B4;
+	Mon, 21 Dec 2026 17:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874373;
-	bh=31jFPIKjzP+AeoIETcoIXHZDsShiNn1/EuSdAWbaUis=;
+	s=k20260515; t=1797874395;
+	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oZlvuOvi6kvUA/dWoR+EwNmvoQKPa4OZOH1PPWuKUayYa3I/OL9PmPACnW+6s9fpd
-	 rO4PRof46bGGpvhGjt/h4TlzSUF2xR0owWMBTwytcNcMc0ceupSOdIgZhaY/v4FzIV
-	 GyZxH1SdN11UymjL5DdkkoQb5bWa9DqrHbGUdtt3qBeScAu/OZBFyyVt+PHuKCDK+J
-	 JRWUOLqm7VpTKnTPQsULP2432xeoJ1XNco3dC17NZcsTVRCUveMEbPsrJJrf6vHelk
-	 0VagwIkIxcMNFAGHcMHB0PJ1H2mkeGQ0cSmiQPcJTmGVFSMgvcsuypC2lTWQUhklBv
-	 Oe8s+Zs3Trvwg==
+	b=kdh4Dwxs1nqy4TiT26VKXhGU8o8Fg6Vwtu6+F8NBvWrr/jR7InIvP0IeP2gyIVrJR
+	 MgHKtKdAvSXNDxZmsomk0CxUfE1L8r3FW5B3beogzvFDHj8oSJf7u7VlCmQ823KJri
+	 4QdifinyEP/f/7ja9BSuo1H/Fandwf19+ei0nStCFgEEw9N/LsccAYu7djPAkERu+x
+	 Y+vLj+RSXbf7164IE3ji3mJzYYnFMm9TtXzCIJ9DMcmakLVNEU791IFTggOp0z4vah
+	 QRrZ1R3Re5y27bjBpocvZnx8CQgr3pXShqBwpIa9RsEsYdn90G5+RionWJBgTpN+EI
+	 FtIlxHj70s+Dw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
+	vyasevich@gmail.com,
+	nhorman@tuxdriver.com,
 	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
 	edumazet@google.com,
-	pabeni@redhat.com,
+	linux-sctp@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ip6_gre: Initialise ign->tunnels_wc[0] before register_netdev().
-Date: Mon, 21 Dec 2026 11:59:02 -0500
-Message-ID: <20261221171316.1184659-627-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] sctp: don't let a blocked reader take write-space wakeups
+Date: Mon, 21 Dec 2026 11:59:13 -0500
+Message-ID: <20261221171316.1184659-638-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,307 +79,420 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 3e6af2e485e4cb8bcef0690bdc9a60902b77f905 ]
+[ Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]
 
-ip6gre_init_net() links the fallback device ip6gre0 to
-ign->tunnels_wc[0] after publishing it by register_netdev().
+sctp_wait_for_packet() waits exclusively on sk_sleep() with the default
+autoremove wake function, so it accepts any wakeup and consumes it.
 
-While ip6_gre module is being loaded, there is a small race window.
+Then __sctp_write_space() sends EPOLLOUT with a wake-one wakeup:
+sctp_wait_for_packet() wakes up, finds no data, goes back to sleep, and
+the walk stops.
 
-If ioctl(SIOCADDTUNNEL) is called before ip6gre0 is linked to
-the hash table, a new device could be linked to ign->tunnels_wc[0].
+End result: anybody else queued behind it that was waiting for EPOLLOUT
+will never see it.
 
-Then, the fallback device overwrites ign->tunnels_wc[0], and the new
-device will be no longer found by ip6gre_tunnel_lookup(), resulting
-in no RX.
+Filter on EPOLLIN | EPOLLERR like receiver_wake_function() in
+net/core/datagram.c.  State changes (using sock_def_wakeup()) use an
+unkeyed wake-all and still get through and will ignore the exclusive
+nature of sctp_wait_for_packet().
 
-Let's link the fallback device before register_netdev().
-
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+Cc: Xin Long <lucien.xin@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Acked-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3e6af2e485e4c` to the checked-out Linux v7.3.6 tree.** The
-local driver can successfully register a GRE tunnel and then overwrite
-the hash-table entry that receive lookup needs to find it. The candidate
-closes that window by moving one existing pointer assignment. It applies
-cleanly, builds on v7.3.6, and passes a focused initialization-order
-test.
+The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`). A blocked SCTP reader sleeps
+as an exclusive waiter on the socket wait queue and accepts every
+wakeup, so it consumes the single `EPOLLOUT` wake from
+`__sctp_write_space()` and the walk stops. Waiters queued behind it
+never observe that the send buffer has space again. The patch stops that
+reader from taking write-space wakeups, using the same filter UDP has
+used since 2009.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ip6_gre`, verb “Initialise”. Set up the
-fallback tunnel’s wildcard bucket before registering `ip6gre0`. |
-| 1.2 Tags | `Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>` ·
-`Link:
-https://patch.msgid.link/20260916230353.367014-2-kuniyu@google.com` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are the
-complete trailers. |
-| 1.3 Body | The author describes a module-load race. A tunnel created
-after `ip6gre0` becomes visible can enter wildcard bucket zero before
-the initializer overwrites its head. The stated symptom is loss of RX on
-the newly created tunnel. The message gives no affected version, crash
-trace, or field report. |
-| 1.4 Hidden fix | The subject describes initialization order, and the
-body explicitly identifies the resulting receive failure. The change has
-standalone bug-fix value. |
+**Step 1.1:** Record: [sctp] [don't let] a blocked reader take write-
+space wakeups. The verb is a prohibition of the current behavior: a
+receiver must not consume an unrelated wakeup.
 
-### Phase 2 — Diff
+**Step 1.2:** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
+by:` in the commit text. `Cc:` Oleg Nesterov, Marcelo Ricardo Leitner,
+Xin Long, Eric Dumazet, Jakub Kicinski. `Acked-by: Paolo Abeni`. Author
+`Signed-off-by: Linus Torvalds`. The Sasha Levin sign-off and the `[
+Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]` marker are
+pipeline annotations and are ignored for the verdict. The original
+submission also Cc'd `stable@vger.kernel.org` (see Phase 4).
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `net/ipv6/ip6_gre.c`, confined to
-`ip6gre_init_net()`. Three insertions and two deletions move a two-line
-statement and add a blank line. |
-| 2.2 Before and after | The local initializer sets up the fallback
-device, calls `register_netdev()`, then assigns `ign->tunnels_wc[0]`.
-The patch moves that assignment immediately before registration. |
-| 2.3 Mechanism | `register_netdev()` releases the namespace RTNL lock
-before returning. A tunnel insertion under RTNL can therefore publish a
-new head before the initializer’s unconditional store. RCU makes the
-pointer publication safe for readers, but it does not preserve an
-intervening writer’s value. With the new order, an insertion links the
-new tunnel ahead of the fallback. |
-| 2.4 Quality and risk | The patch adds no lock or receive-path
-operation. I checked the main error-path concern from linking earlier.
-During module load, the GRE protocol handler is installed only after
-per-network initialization succeeds. During namespace creation,
-initialization precedes namespace publication. If initialization fails,
-`ops_init()` discards the failed per-network state. [Registration
-helper](/home/sasha/linux-cve/net/core/dev.c:11699) · [Module
-initialization](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:2331) · [Per-
-network error handling](/home/sasha/linux-
-cve/net/core/net_namespace.c:120) |
+**Step 1.3:** Record: `sctp_wait_for_packet()` sleeps exclusively on
+`sk_sleep()` with `autoremove_wake_function`, so any wakeup is accepted
+and consumed. `__sctp_write_space()` then does a wake-one `EPOLLOUT`.
+The reader wakes, finds no data, sleeps again, and the walk stops.
+Anyone queued behind that reader who was waiting for `EPOLLOUT` never
+runs. Symptom: a missed write-space wakeup, so the waiter stays asleep
+after send buffer space has been freed. Root cause, as stated by the
+author: the reader does not filter the wake key. State changes go
+through `sock_def_wakeup()`, an unkeyed wake-all, and still reach the
+reader.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is an explicit lost-wakeup fix, not a cleanup
+disguised as a fix.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both the registration and the subsequent bucket assignment
-trace to `c12b395a46646`, “gre: Support GRE over IPv6”. Its original
-source has that ordering. Release-tag ancestry places its first mainline
-release at v3.7 and confirms it is an ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Blame, direct inspection of `c12b395a46646`, and ancestry checks
-independently establish the origin. |
-| 3.3 File history | The candidate starts a series. The subsequent
-`3b2813cc6b1f8` converts the buckets to hlists. The local tree still
-uses the singly linked representation on which patch 1 operates. |
-| 3.4 Author | Kuniyuki Iwashima is a recurring IPv6 contributor. Local
-history includes the tunnel teardown conversion `f76758f18fb86` and the
-ERSPAN correction `dd47bcf279f10`. `MAINTAINERS` lists David Ahern and
-Ido Schimmel for IPv4/IPv6. |
-| 3.5 Prerequisites | The candidate uses the bucket, RCU assignment,
-device-private storage, and registration helper already present here. It
-applies and compiles independently of the later series patches. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list
+**Step 2.1:** Record: `net/sctp/socket.c`, +10/−1. New static
+`sctp_receiver_wake_function()`. `sctp_wait_for_packet()` switches from
+`DEFINE_WAIT(wait)` to `DEFINE_WAIT_FUNC(wait,
+sctp_receiver_wake_function)`. Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. Its
-revision search found v1, patch 1 of 6. The retrieved thread contained
-the cover letter, six patches, and a Patchwork bot reply. It contained
-no human review objection, change request, test report, or stable
-nomination. [Original submission](https://patch.msgid.link/2026091623035
-3.367014-2-kuniyu@google.com) |
-| 4.2 Recipients | `b4 dig -w` identified David Miller, Eric Dumazet,
-Jakub Kicinski, Paolo Abeni, David Ahern, Ido Schimmel, Simon Horman,
-the author, and `netdev@vger.kernel.org`. Kicinski signed the commit.
-The recipient list establishes who received it, while the trailers
-contain no `Reviewed-by:`. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-archive search for the bucket and RX symptom returned the series. An
-independent reporter, affected-user count, and field incidence remain
-unverified. |
-| 4.4 Series | The cover letter describes per-network-namespace device
-unregistration. Patches 2–6 change the list representation, teardown,
-and locking. Patch 1 fixes the existing list’s publication order on its
-own. [Series cover letter](https://patch.msgid.link/20260916230353.36701
-4-1-kuniyu@google.com) |
-| 4.5 Stable discussion | A stable-list-filtered archive query returned
-no match. Direct stable archive access failed, so this establishes only
-what the search found. The verdict rests on the local code. |
+**Step 2.2:** Record: Before, the exclusive waiter uses
+`autoremove_wake_function`, which wakes the task for every key and
+returns success. After, the waiter returns 0 when `key` is non-NULL and
+`key_to_poll(key)` has neither `EPOLLIN` nor `EPOLLERR`, and otherwise
+calls `autoremove_wake_function`. The affected path is the blocking
+receive sleep in `sctp_wait_for_packet()`, reached from
+`sctp_skb_recv_datagram()`.
 
-### Phase 5 — Code semantics
+**Step 2.3:** Record: Lost wakeup / synchronization. In this tree
+`__wake_up_common()` does `if (!ret) continue;` before the exclusive
+accounting. A 0 return neither wakes the reader nor decrements
+`nr_exclusive`, so the walk continues. `wake_up_interruptible_poll(...,
+EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)` passes `nr_exclusive == 1`. A
+successful exclusive wake (`autoremove_wake_function()` →
+`default_wake_function()` → `try_to_wake_up()`, which returns true) hits
+`else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive) break;` and
+stops the walk. `prepare_to_wait_exclusive()` sets `WQ_FLAG_EXCLUSIVE`
+and queues at the tail.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ip6gre_init_net()` is the only modified
-function. |
-| 5.2 Callers | `ip6gre_net_ops.init` points to it. `ip6gre_init()`
-registers those operations for existing namespaces. `setup_net()`
-invokes registered initializers for a new namespace. [Callback
-registration](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1617) ·
-[Namespace setup](/home/sasha/linux-cve/net/core/net_namespace.c:433) |
-| 5.3 Callees | The initializer checks `net_has_fallback_tunnels()`,
-allocates `ip6gre0`, assigns its namespace, initializes its private
-tunnel, and registers the device. Registration failure reaches
-`free_netdev()`. [Local initializer](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1579) |
-| 5.4 Reachability | The socket ioctl path dispatches `SIOCADDTUNNEL` to
-`ip6gre_tunnel_siocdevprivate()`. With `CAP_NET_ADMIN` in the user
-namespace governing the tunnel’s network namespace, the handler can call
-`ip6gre_tunnel_locate()`, register a device, link it, and return
-success. Inbound GRE goes through `gre_rcv()`, `ip6gre_rcv()`, and
-`ip6gre_tunnel_lookup()`. Once displaced from its bucket, the new tunnel
-cannot be selected by that lookup. A fallback can receive the packet
-instead, or lookup can fail. [Ioctl dispatch](/home/sasha/linux-
-cve/net/core/dev_ioctl.c:832) · [Driver handler](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:1279) · [Tunnel creation](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:315) · [Receive lookup](/home/sasha/linux-
-cve/net/ipv6/ip6_gre.c:140) |
-| 5.5 Sibling pattern | The local IPv6 tunnel driver already assigns its
-wildcard fallback pointer in `ip6_fb_tnl_dev_init()` before calling
-`register_netdev()`. [Sibling initializer](/home/sasha/linux-
-cve/net/ipv6/ip6_tunnel.c:1999) · [Registration call](/home/sasha/linux-
-cve/net/ipv6/ip6_tunnel.c:2359) |
+**Step 2.4:** Record: The predicate is the same one
+`receiver_wake_function()` in `net/core/datagram.c` has used since
+`bf368e4e70cd4` (2009), including the `key_to_poll()` form from
+`a9a08845e9acbd`. It adds no lock and no allocation. Read wakeups from
+`sctp_data_ready()` carry `EPOLLIN`. `sock_def_error_report()` carries
+`EPOLLERR`. `sock_def_wakeup()` is `wake_up_interruptible_all()` with a
+NULL key, which this filter accepts, and SCTP calls
+`sk->sk_state_change()` on association state changes
+(`net/sctp/sm_sideeffect.c`). SCTP does not replace `sk_state_change`.
+Regression risk is low.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The Makefile agrees. Local line 1603 registers the
-fallback and line 1607 assigns the bucket. [Affected
-code](/home/sasha/linux-cve/net/ipv6/ip6_gre.c:1603) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a seven-line offset. I applied the unmodified patch to a temporary copy
-and built `net/ipv6/ip6_gre.o` for x86-64 with `CONFIG_IPV6_GRE=m`. |
-| 6.3 Other fixes | Direct source inspection confirms the overwrite
-remains possible. The related local `dd47bcf279f10` corrects an ERSPAN
-metadata unlink in `ip6erspan_changelink()`. It does not touch fallback
-registration. |
+**Step 3.1:** Record: `DEFINE_WAIT(wait)` in this function goes back to
+`1da177e4c3f41` (v2.6.12-rc2). The keyed wake-one that makes the filter
+effective was introduced in this tree by `af295892a7abbf` (`sctp: Do not
+wake readers in __sctp_write_space()`, 2025-05-20), which replaced
+`wake_up_interruptible(&wq->wait)` with `wake_up_interruptible_poll(...,
+EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)`. That commit is an ancestor of
+HEAD. It stopped epoll from treating a write-space wake as “any event”,
+and it left the in-kernel exclusive reader accepting every key.
 
-### Phase 7 — Subsystem
+**Step 3.2:** Record: No `Fixes:` tag. The upstream hash
+`de59f08259545ba089fe7d33ac95f6b4b479abe0` is not an ancestor of HEAD.
+The behavior being fixed is the pre-change `sctp_wait_for_packet()` in
+the parent of `b74f7e83d7bc4`, which is in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for users of GRE over IPv6.
-`CONFIG_IPV6_GRE` selects this driver, and the affected initializer
-additionally requires fallback tunnels to be enabled for the namespace.
-[Kconfig](/home/sasha/linux-cve/net/ipv6/Kconfig:210) · [Fallback
-policy](/home/sasha/linux-cve/include/linux/netdevice.h:743) |
-| 7.2 Activity | The last 20 local `net/ipv6` commits show active
-maintenance across routing, tunnels, and sockets. File-specific history
-also shows recent GRE and ERSPAN fixes. Blame distinguishes this
-longstanding ordering bug from that recent activity. |
+**Step 3.3:** Record: Recent SCTP socket history is unrelated
+association/migration and getsockopt fixes. This change is the latest
+commit touching `net/sctp/socket.c`. No follow-up to this function. On
+the list it was sent as `[PATCH 1/7]` in Linus’s wait-queue series.
+Patches 2 and 3 are in this tree (`367ca6b6606c5`, `4de5e46088993`). The
+io_uring exclusivity patch and the “always queue at the tail” / helper-
+removal patches are not: `io_uring/poll.c` still calls
+`add_wait_queue_exclusive()`, and `__add_wait_queue_entry_tail()` is
+still present. This patch does not call any of that new infrastructure.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Author is Linus Torvalds. The same series also
+changes `kernel/sched/wait.c` and `fs/eventpoll.c`. Oleg Nesterov
+reviewed the wait-queue patches in the thread. Paolo Abeni, a networking
+maintainer, is recorded as `Acked-by` on the committed patch.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users configuring a GRE-over-IPv6 tunnel that shares
-wildcard bucket zero with `ip6gre0`. Other hash buckets are unaffected
-by this store. |
-| 8.2 Trigger | A privileged tunnel creation must overlap fallback-
-device publication during module initialization in an existing
-namespace. The window is narrow. Its frequency in deployed systems is
-unverified. |
-| 8.3 Severity | **HIGH for the affected tunnel.** Configuration can
-report success, yet inbound traffic cannot reach that interface through
-GRE lookup. The damage persists beyond the initialization window because
-the entry has been disconnected from the list. |
-| 8.4 Trade-off | The benefit is preventing complete receive loss on an
-affected interface. Regression risk is low given the single
-initialization-order change, the checked failure paths, and successful
-local validation. |
+**Step 3.5:** Record: No prerequisite commit. `DEFINE_WAIT_FUNC`,
+`key_to_poll`, `autoremove_wake_function`, `EPOLLIN`, and `EPOLLERR` are
+all in this tree (`include/linux/wait.h`, and the datagram copy). The
+patch applies on its own. Blocking `sendmsg` waits on `asoc->wait` via
+`sctp_wait_for_sndbuf()`, which `__sctp_write_space()` wakes separately
+with `wake_up_interruptible(&asoc->wait)` before the socket poll wakeup.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified lost update, user-visible receive
-failure, longstanding local code, clean application, successful build,
-and focused testing. **Against:** narrow timing and limited affected
-population. **Unresolved:** field frequency and live-kernel traffic
-validation. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** The patched
-driver object built, and a harness executing the patched initializer
-verified the bucket at registration entry. **2. Real user-visible bug —
-PASS.** Successful creation can leave RX lookup unable to find the
-device. **3. Important issue — PASS.** The affected tunnel loses receive
-service. **4. Small and contained — PASS.** One function, `+3/−2`. **5.
-No new feature or API — PASS.** One existing assignment moves. **6.
-Applies to this tree — PASS.** The upstream diff applied directly.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exception | No exception is needed. This qualifies as a networking
-correctness fix. |
-| 9.4 Decision | Backport this commit alone to the checked-out v7.3.6
-tree. |
+**Step 4.1:** Record: `b4 dig -c b74f7e83d7bc4` matched https://patch.ms
+gid.link/CAHk-=wiBBNtcLyu2fq47oXi-
+v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com and saved the thread to an
+mbox. Subject on the list: `[PATCH 1/7] sctp: don't let a blocked reader
+take write-space wakeups`. Linus sent it on 24 Nov 2026 as part of seven
+patches, Cc `stable@vger.kernel.org`, and wrote that he was running a
+kernel with the series applied and that it built cleanly with
+`allmodconfig` and his local config. `b4 dig -a` also associated the
+message with an unrelated Mani Tofigh `sched/wait` v1/v2 thread because
+this series was posted as a reply there. No newer revision of the SCTP
+patch itself. No NAK and no review comment aimed at patch 1/7.
 
-### Verification
+**Step 4.2:** Record: To: Oleg Nesterov. Cc includes Mani Tofigh
+(reporter of the surrounding lost-wakeup issue), Jens Axboe, Peter
+Zijlstra, Ingo Molnar, Christian Brauner, `linux-fsdevel`, `linux-
+kernel`, and `stable@vger.kernel.org`. The patch body also Cc’s Marcelo
+Ricardo Leitner, Xin Long, Eric Dumazet, Jakub Kicinski, and Paolo
+Abeni. Oleg’s replies in the mbox review patches 2, 3, and 5 (`Reviewed-
+by: Oleg Nesterov` on the wait-queue changes). The separate Acked-by
+email from Paolo is not in the saved mbox; the ack is in the committed
+message.
 
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read `git show`. The local commit object matches the supplied subject,
-  body, and three trailers.
-- **Phase 2.** Compared the preimage and postimage blobs, checked the
-  commit diff and numstat, and inspected `register_netdev()`, driver
-  teardown, and per-network failure handling.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
-  and checked ancestry against release tags and `HEAD`. Examined file-
-  and author-limited histories, related commit diffs, function-name
-  searches, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`, then
-  read all eight saved messages. Direct web fetches failed, and some
-  archive endpoints returned HTTP 403 or 503. The recovered mbox
-  verified the original discussion. The alternate archive search
-  returned the series for the RX symptom and no match for the stable-
-  list-filtered query.
-- **Phase 5.** Used source searches and direct reads to trace per-
-  network registration, socket ioctl dispatch, capability checking, hash
-  insertion, RCU traversal, receive fallback, and the sibling IPv6
-  tunnel initializer.
-- **Phase 6.** Verified `HEAD`, version fields, clean tracked source,
-  and exact patch application. Confirmed the resulting object is an
-  x86-64 ELF containing `ip6gre_init_net`.
-- **Phase 7.** Checked the driver’s Kconfig and Makefile entries,
-  namespace fallback policy, and the last 20 local subsystem commits.
-- **Phase 8.** Checked lock release against ioctl lock acquisition and
-  traced a successful creation through insertion to the receive lookup.
-  **Unverified:** production frequency and independent affected-user
-  reports.
-- **Phase 9.** Read the checkout’s stable rules. A userspace harness ran
-  the patched initializer with mocked kernel helpers and passed four
-  cases: fallback disabled, allocation failure, registration failure,
-  and registration success. It checked bucket initialization at
-  registration entry. Live-kernel concurrency and packet delivery were
-  not tested.
+**Step 4.3:** Record: No syzbot or bugzilla link on this patch. The
+surrounding report is Mani Tofigh’s lost-wakeup report, cited on patches
+2 and 3 (`Reported-by: Mani Tofigh <mt4022@columbia.edu>`). The failure
+mode Linus describes for SCTP is the same class: a waiter that returns
+success stops a wake-one walk, and a later waiter never runs.
+
+**Step 4.4:** Record: Series shortlog from Linus’s cover note: (1) this
+SCTP fix, (2) `WQ_FLAG_POLL_EXCLUSIVE`, (3) eventpoll, (4)
+io_uring/poll, (5) always queue new waiters at the tail, (6) remove
+`__add_wait_queue_entry_tail()`, (7) remove exclusive add helpers. Patch
+1 only changes SCTP’s wake callback. It is the fix for this protocol;
+the later patches change core wait-queue policy and are not required for
+the filter to work.
+
+**Step 4.5:** Record: The submission was posted on
+`stable@vger.kernel.org` with `Cc: stable@vger.kernel.org`. No objection
+to backporting it appears in the saved thread.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: `sctp_receiver_wake_function()` added.
+`sctp_wait_for_packet()` modified.
+
+**Step 5.2:** Record: `sctp_wait_for_packet()` has one caller,
+`sctp_skb_recv_datagram()` (`net/sctp/socket.c`). That is called from
+`sctp_recvmsg()`, which is `.recvmsg` for both SCTP proto ops (IPv4 and
+IPv6), so a blocking `recvmsg()` reaches it.
+`sctp_ulpevent_read_nxtinfo()` calls `sctp_skb_recv_datagram()` with
+`MSG_PEEK | MSG_DONTWAIT`, which does not sleep. The waker is
+`__sctp_write_space()`, called from `sctp_wake_up_waiters()` /
+`sctp_write_space()`, and `sctp_wfree()` calls `sctp_wake_up_waiters()`
+from the transmit-buffer destructor.
+
+**Step 5.3:** Record: The new function calls `key_to_poll()` and
+`autoremove_wake_function()`. `sctp_wait_for_packet()` uses
+`prepare_to_wait_exclusive()`, `sock_error()`, the receive queue,
+`schedule_timeout()`, and `finish_wait()`.
+
+**Step 5.4:** Record: Userspace `recvmsg()` → `sctp_recvmsg()` →
+`sctp_skb_recv_datagram()` → `sctp_wait_for_packet()`. The stolen event
+is produced when transmitted data is freed and `__sctp_write_space()`
+finds the socket writable. Both sides are ordinary SCTP socket use. In
+this tree, non-exclusive poll/epoll entries are inserted at the head and
+exclusive sleepers at the tail, so a normal poll/epoll entry is visited
+before the reader. An `io_uring` `EPOLLEXCLUSIVE` waiter still uses
+`add_wait_queue_exclusive()` and sits at the tail; if the reader is
+already queued, that waiter is behind the consumer of the single
+exclusive slot.
+
+**Step 5.5:** Record: `net/core/datagram.c` `receiver_wake_function()`
+is the same filter. `sctp_wait_for_accept()` is still
+`prepare_to_wait_exclusive(sk_sleep(sk))` with the default wake
+function. It waits for an association on a listening socket, which is
+not the write-space path this patch describes. `sctp_wait_for_sndbuf()`
+waits on `asoc->wait`, a different queue.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: The buggy code is in this tree. The parent of
+`b74f7e83d7bc4` has `DEFINE_WAIT(wait)` plus
+`prepare_to_wait_exclusive(sk_sleep(sk), ...)`. `__sctp_write_space()`
+already uses the keyed wake-one from `af295892a7abbf`, which is an
+ancestor of HEAD. The socket code has been here since v2.6.12-rc2; the
+keyed form has been here since May 2025, which is inside the history of
+7.3.6.
+
+**Step 6.2:** Record: The patch is 11 lines against symbols and control
+flow that match this file (`key_to_poll`, `DEFINE_WAIT_FUNC`,
+`autoremove_wake_function`, `sctp_wait_for_packet`). Expected apply:
+clean.
+
+**Step 6.3:** Record: No other commit on `net/sctp/socket.c` adds
+`sctp_receiver_wake_function`. `af295892a7abbf` is the related earlier
+change; it keys the wakeup and does not filter the in-kernel reader.
+`git log --grep` of this subject finds only `b74f7e83d7bc4`.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: Networking, SCTP (`net/sctp/socket.c`).
+Criticality: IMPORTANT. SCTP is not on every machine; it is the
+transport for the applications that use it (telecom signaling, WebRTC
+data channels, and similar), and a stuck writer is a functional failure
+for those sockets.
+
+**Step 7.2:** Record: The file is actively fixed (association migration,
+connect races, getsockopt bounds, this wakeup bug). The sleep/wake
+pattern itself is old.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: SCTP socket users who block in `recvmsg()` while
+the association is also sending. Config-specific (`CONFIG_IP_SCTP` / the
+SCTP module) and protocol-specific.
+
+**Step 8.2:** Record: Trigger is a blocked reader on `sk_sleep()`
+together with `__sctp_write_space()` after send buffer space is freed
+(`sctp_wfree()` on transmit completion). That is a normal full-duplex
+SCTP association, not an error path. An unprivileged process that can
+use an SCTP socket can block in `recvmsg()` and also wait for
+writability. With this tree’s queue order, a non-exclusive poll/epoll
+entry is in front of the reader and is still visited. A real exclusive
+waiter queued later is not. `io_uring` `EPOLLEXCLUSIVE` is that later
+waiter here, because patch 4 of the series is not in this tree.
+
+**Step 8.3:** Record: The reader returns success from
+`autoremove_wake_function()`, `__wake_up_common()` stops the wake-one
+walk, and a later `EPOLLOUT` waiter stays asleep even though
+`sctp_writeable()` is true. That is a lost wakeup and can hang the
+waiter until some other event (data, error, or an unkeyed state change)
+happens. Severity: HIGH. The same path also schedules the blocked reader
+on every write-space wake, which is the extra wakeup `bf368e4e70cd4`
+removed for UDP.
+
+**Step 8.4:** Record: Benefit is high for any SCTP user whose exclusive
+write waiter sits behind a blocked reader, and the reader no longer
+wakes on unrelated write-space events. Risk is low: one predicate,
+copied from datagram receive, no API or lock change. Benefit outweighs
+risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: lost wake-one is a hang; the mechanism matches
+`__wake_up_common()` in this tree; the waker is the existing keyed
+`EPOLLOUT` path from `af295892a7abbf`; the fix is the datagram receiver
+filter; Linus wrote it, ran it, and Cc’d stable; Paolo Abeni is Acked-
+by; Oleg Nesterov was the direct recipient and reviewed the rest of the
+wakeup series; 11 lines, one file; symbols it uses exist here; read,
+error, and unkeyed state-change wakes still match the filter.
+
+Against: it was mailed as 1/7, and patches 4–7 are not in this tree.
+Those later patches change wait-queue ordering and io_uring exclusivity;
+this patch does not depend on them. Ordinary non-exclusive poll is
+queued at the head in this tree, so it is visited before the reader. The
+hang is for exclusive waiters behind the reader, which still includes
+`io_uring` `EPOLLEXCLUSIVE`.
+
+Unresolved: the Acked-by email from Paolo was not in the saved mbox (the
+tag is on the committed patch). No separate user report naming only this
+SCTP function was found; the user-visible class is the lost wakeup Linus
+describes.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Same filter as
+   `receiver_wake_function()`; Linus ran the series and built
+   `allmodconfig`.
+2. Fixes a real bug that affects users? PASS. Exclusive `recvmsg()`
+   consumes the write-space wake-one.
+3. Important issue? PASS. Missed `EPOLLOUT` leaves the later waiter
+   asleep (hang).
+4. Small and contained? PASS. +10/−1, one function, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Buggy `sctp_wait_for_packet()` and
+   keyed `__sctp_write_space()` are both in this 7.3.6 tree.
+
+**Step 9.3:** Record: No device-ID, quirk, devicetree, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4:** Backport it to this tree. The reader filter is self-
+contained, the bug it closes is present, and a consumed wake-one is a
+stuck waiter.
+
+Verification:
+- [Phase 1] `git show -s --format=fuller b74f7e83d7bc4`: author Linus
+  Torvalds, Acked-by Paolo Abeni, Cc list as above; no Fixes/Reported-
+  by. Upstream marker and Sasha Levin sign-off ignored.
+- [Phase 2] Diff is +10/−1 in `net/sctp/socket.c`: new
+  `sctp_receiver_wake_function()`, `DEFINE_WAIT` → `DEFINE_WAIT_FUNC`.
+- [Phase 2] `kernel/sched/wait.c` `__wake_up_common()`: `if (!ret)
+  continue;`; exclusive success decrements `nr_exclusive` and breaks.
+  `default_wake_function()` returns `try_to_wake_up()`.
+- [Phase 2] `include/linux/wait.h`: `wake_up_interruptible_poll()` is
+  `__wake_up(..., 1, poll_to_key(m))`. `DEFINE_WAIT` uses
+  `autoremove_wake_function`.
+- [Phase 2] `sctp_data_ready()` wakes with `EPOLLIN | EPOLLRDNORM |
+  EPOLLRDBAND`. `sock_def_wakeup()` is `wake_up_interruptible_all()`.
+  `sock_def_error_report()` uses `EPOLLERR`. No `sk_state_change`
+  assignment under `net/sctp`.
+- [Phase 3] `git log -S 'DEFINE_WAIT(wait)' -- net/sctp/socket.c`:
+  removed by this commit, introduced in `1da177e4c3f41`.
+- [Phase 3] `git show af295892a7abbf`: switched `__sctp_write_space()`
+  to keyed `EPOLLOUT` wake-one. `git merge-base --is-ancestor
+  af295892a7abbf HEAD` exit 0. Upstream `de59f0825954` ancestor check
+  exit 1.
+- [Phase 3] `git merge-base --is-ancestor` of the wait-queue commits:
+  `367ca6b6606c5` and `4de5e46088993` are in the log. `io_uring/poll.c`
+  still has `add_wait_queue_exclusive()`.
+  `__add_wait_queue_entry_tail()` still exists.
+- [Phase 4] `b4 dig -c b74f7e83d7bc4` → patch.msgid.link
+  `CAHk-=wiBBNtcLyu2fq47oXi-v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com`.
+  Mbox shows `[PATCH 1/7]`, Cc `stable@vger.kernel.org`, Linus’s
+  “running a kernel with these” note. No NAK on patch 1. `b4 dig -a`
+  lists it inside that 7-patch series.
+- [Phase 4] WebFetch of patch.msgid.link returned 403; the mbox from `b4
+  dig -m` was used instead.
+- [Phase 5] `sctp_recvmsg()` calls `sctp_skb_recv_datagram()`; proto ops
+  `.recvmsg = sctp_recvmsg` at both SCTP ops tables. `sctp_wfree()`
+  calls `sctp_wake_up_waiters()`.
+- [Phase 5] `sctp_wait_for_sndbuf()` and `sctp_wait_for_connect()` wait
+  on `asoc->wait`. `sctp_wait_for_accept()` is a separate exclusive
+  waiter on `sk_sleep()`.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. Parent of the patch still has `DEFINE_WAIT` +
+  `prepare_to_wait_exclusive`.
+- [Phase 6] `net/core/datagram.c` `receiver_wake_function()` matches the
+  new predicate. Blame: filter body from `bf368e4e70cd4`,
+  `key_to_poll()` from `a9a08845e9acbd`.
+- [Phase 8] Failure mode verified from `__wake_up_common()` plus
+  exclusive `prepare_to_wait_exclusive()`: a positive wake return stops
+  a wake-one walk. Severity HIGH (stuck `EPOLLOUT` waiter).
+- UNVERIFIED: Paolo Abeni’s ack mail was not in the saved mbox. No count
+  of affected production users beyond the mechanism and Linus’s stable
+  Cc.
 
 **YES**
 
- net/ipv6/ip6_gre.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ net/sctp/socket.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index d0adc4acf686f..6747b43a2e697 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1602,12 +1602,13 @@ static int __net_init ip6gre_init_net(struct net *net)
- 	ip6gre_fb_tunnel_init(ign->fb_tunnel_dev);
- 	ign->fb_tunnel_dev->rtnl_link_ops = &ip6gre_link_ops;
- 
-+	rcu_assign_pointer(ign->tunnels_wc[0],
-+			   netdev_priv(ign->fb_tunnel_dev));
-+
- 	err = register_netdev(ign->fb_tunnel_dev);
- 	if (err)
- 		goto err_reg_dev;
- 
--	rcu_assign_pointer(ign->tunnels_wc[0],
--			   netdev_priv(ign->fb_tunnel_dev));
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index 519063833aac8..e97eb78e202f0 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -9073,6 +9073,15 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
  	return 0;
+ }
  
- err_reg_dev:
++/* Don't take wakeups for other events, e.g. EPOLLOUT from write space. */
++static int sctp_receiver_wake_function(wait_queue_entry_t *wait,
++				       unsigned int mode, int sync, void *key)
++{
++	if (key && !(key_to_poll(key) & (EPOLLIN | EPOLLERR)))
++		return 0;
++	return autoremove_wake_function(wait, mode, sync, key);
++}
++
+ /*
+  * Wait for a packet..
+  * Note: This function is the same function as in core/datagram.c
+@@ -9081,7 +9090,7 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
+ static int sctp_wait_for_packet(struct sock *sk, int *err, long *timeo_p)
+ {
+ 	int error;
+-	DEFINE_WAIT(wait);
++	DEFINE_WAIT_FUNC(wait, sctp_receiver_wake_function);
+ 
+ 	prepare_to_wait_exclusive(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+ 
 -- 
 2.53.0
 
