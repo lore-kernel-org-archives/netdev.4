@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883443;
-	b=kgZiDbTyfCJR5v5TlYcschOUrB1zMt9avAUuk33rv8HJp7iMPFN1Xxqyl9mcqnCXPFIp
-	 qTzU1L/vUK83l16QZ4Jmws+ttqiQE8u1LtmrN2pbGbu3lyXcqCC/tvgx4tvo7yv/PXvGT
-	 UiMYbjpt3LDRwrn7sMNTVO4BYoy4BYZhYwKefcXGFr/ytx0iCyD/lD8UTQQPbi8dreit4
-	 OmP17RXBYK0YLhMHfhHHTw+G+1BzvOCHcXlHf1eqzULMqOcojkVhsbapN7Q/yPHHv7f9e
-	 6RThzBxmxEpcTyHqI+010HCvmLoxx4gWyC1j3FI/y8380peH353ZkUJ3GGUMRUenB9g==
+	t=1797883812;
+	b=ZTT8+pUk+9L6vmM1y3dsGkhYZUW9gD2MK5CImIYCp1x5csCPqf9XjYojT45VpN14t1bO
+	 9tz8cVxT9Hx6Tgxhk9bPaDW+L+sU2HTWBwBLDRRMvBQBvFwbBEMu1JP1rdpTmUE48UW51
+	 Yva2mogJk/Nh21UXqAFBQjdUzXMMHvNrUHh0YJS2H5QRzbpOon6CsEXsqefWphUn6XD6E
+	 ixm6+rFvCUXDZqlX0xVFm4lhtsKjrF894kT3wSyA3trNKJgCRkeqprmb/MWIcx1BXEOFJ
+	 1ISRP8cnBadLTyEB0G+E3wttBhu/0uttw8vnTkADqIePlPzvjy7/WP08uif43Vu5ayQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883443;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qFwoNLXF2JlaMKxhKOwhI2y1P44GIMp88rmOeJ+1NTg=;
-	b=HR+qHgpWSuwinATwfLbr/JfXgqy5ChqH4LLg5+LGaqgSPGE2JXvYFax5fT+KxTyBIUcG
-	 K/CR17QWZvAc0qFuNt4RmZurcjJ0+C3/fydVJCfTt8qHPwEtDYzGs/7McfvfHppBWIZim
-	 V7QqWEpAj5fs3ItdUbOj+Y0cyjkyHaQgwjkEkqL4PWKR6lRh/t/VRD0vknK2jYgq2DMlS
-	 Sv3fLH6OSiRdiRivVKBVAlfBjzj4bno+vqhLnIsZDMd62M7xCbZ2sHhcblbgWcLt2AkqK
-	 9ZKD1w/9gZmXxHLDqUIV/nbsDItQ8lNQMZi26wguI64OMw3L+uCZVtv7IGQQMG3W4Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883812;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K1fbUAmMAuDsm7VpOjnFjG5jsdp6nYQg/OA1VL/RCXk=;
+	b=D80+zYEQohnuxZmyjDZX53EPRscd9j+L64mInMMm+ig39FXo5T+B8LaafJLm4uKnm772
+	 k5tqBxAyt477m8C7NY7TyZkh6O+ehA8SZw7WRhfv0GguDYzGHZhN1lPbZRkiKbMIIAaY0
+	 cs33ilkNxmH6+XJZptwZeYyBIcicav18kp6UenENKWBcM1MWnIRHjJoj3dgcBiPcqtkiQ
+	 ydzBI9YhDkzg0Rv2FHpDXtGJ00f/8/pXCHnCRioOTahjsPJcJ0ffLQxPMRLBNqQjQntF4
+	 9tJ9hD4O/rxtcNQlAUf7iotFF4DZoi9HEu3ZP3xslVsm6apC6yjypsYPcYydnPuav2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=M3UCK1z4;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68AE5606A334;
-	Mon, 21 Dec 2026 20:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68AE5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmWvaXBi;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551CF606A31A
+	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:10:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 551CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=M3UCK1z4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmWvaXBi
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b8f7e93005so1020737b3.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 12:10:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=qFwoNLXF2JlaMKxhKOwhI2y1P44GIMp88rmOeJ+1NTg=;
-	b=M3UCK1z4kk5rri5MO5z+SKBPZJXmVnI0lIOx3PwQi0Vl2P5ey9xMbZoS39FopI
-	cltHFWALM3tmhjSaGTxCxa6ilk2o35cBKoGIgraXf1KIICRHuBH1ertbF3QFeQvq
-	XRZ4OTe7gnd0Dj1NXr9K5jroBtxqKe9dDc5z4hY4Z3Pfc=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBnnxouhilrNLeLAA--.48722S2;
-	Tue, 22 Dec 2026 04:03:58 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wD34ekrhilr+NgyAQ--.48534S2;
-	Tue, 22 Dec 2026 04:03:57 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Chris Snook <chris.snook@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] net: alx: deadlock on alx->mtx in __alx_stop()
-Date: Tue, 22 Dec 2026 04:03:55 +0800
-Message-ID: <179788343555.243262.10403007948040472898@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797883811; x=1798488611; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K1fbUAmMAuDsm7VpOjnFjG5jsdp6nYQg/OA1VL/RCXk=;
+        b=ZmWvaXBigTbQQQQb3Y1/G0xfMNxgG/mYyLRHTeaTFkTkSE1XvP7y7QSdnayAhqyRFt
+         Mg1VUdJDbszBfJVGeZfuxGiwKk+T110dO1k4ZWIcZzAGWlOo/9gAJgIjCORbcxNuloQV
+         UTEYVk0ZquCZ9D8B6F5gtCBRd1H9+6pbC4sRe/aq4/GMvj2X7zPTs2v1HtH6BkhIBTbI
+         M9LlDtJw2sVQw6pb5qu0/+5VdixoIDuOvy1dLvVAO4iOLtsJUJjpLkqW7dMf6fr33goj
+         XA9Va5WNHw5MQICY5DcercpUd7Vm39VJ9CHhNH6rVcVS94YDrTCD4dpTWFcpsZ4LucKA
+         quAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797883811; x=1798488611;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K1fbUAmMAuDsm7VpOjnFjG5jsdp6nYQg/OA1VL/RCXk=;
+        b=gcLAyiHOEQe6lLfdMgFB/cdUF4PdL0rJbAtsruby66f8FOLc/5kerHqd8f3YtaF6Gp
+         HslFsW22BqY5LU73buqhv7FSxp+uw72SRUGhcIG4fuQ8a/QLysJVSZuiv7KDF6lIE+Rf
+         OIc58kWEacVSm+sN5WxC0PPYhhoJwb8k3ijkFuUOqxKcGH/lufDIAoWk7S4yL577nQhe
+         Awz6CO9RkOscZmIntnaUPnldJiPfyAwfySxuBID83W4YPkf1O2a9qh+z10dNq18kSEfH
+         CNF4UdTcO5S6VQvkkQaI8jHdbv52yQJqpTZ43aJGWL0wvUCP/VV5xOwL7tCFcCt+2kBA
+         q9xA==
+X-Forwarded-Encrypted: i=1; AL+hErFq+v70tKX17FXf+jhermuGrHKs58dtzOUnsX5XpMVgxDhZCPStTzDt1l+t04nV+b9RUMu8Bzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgOeBqq7C+SwFEG3WI0ArA+MscTisuVepF16aElPEKeMFwT8Cg
+	CeL33grQLDcb+on/2qq28MyHn0wCe6LdV3kIFngsHdMOpICy7Ol4ny5a3KWVAgXF
+X-Gm-Gg: AZFdTZe2XOgkzAgfpwSwRqsiJYX/RAO9asaZU2bkwRlUvlN/gQIpoUgPNPc/x8zXuA3
+	NmS/AD2tEgtf/VsR9I5zsX0SkHGhfNVVo2KopvNs3OXJ+tEkwsq0GqRVlBpvcLMUlcrG/qjRW00
+	EsteWy1j0WuAqDBoHr4JVLtbOaeSga+EJhwoy+S+Dkyz8EDRDSWNvGp7QG8fHFmbRda1MtA70IQ
+	kxRUE/Fi6Q2+ADq03bcznYBw0pJrAeDsnLXzDC/dBCyGtq6YztALLczZVdMR4Y2UUfTgqrth5iP
+	WZlslKPd2O58rva50kyrjNh08yfDZOPl4dwSlhXCVXwR0x7QzlrA/TS7bsTrIqVklqyemjOd39w
+	7zvAyeCLsQRMD508YWwiGtZ4C0EzuD4+TCz2Us0wBqG9lefmUKsFVZw/1h2NG9aIcVTIzF8Uq6m
+	P9/ypMP+KePLixYzDKlqDjOa5jvBwen1q28WdKgbwrI73rFoJt19HqZa5HCPu3eFSdDNzigbVMm
+	bbPG+6ntXk0xNzMylJHKyaD2XcQ2TNoKVZS0/I39oISO/amne8g2WemjlijNJru3TMcGJF+OGf1
+	y/E51WBmiRsgft8TQHyGnL6mDd66IUrc
+X-Received: by 2002:a05:690c:7107:b0:8b4:d554:3244 with SMTP id 00721157ae682-8b8e2efc885mr25060497b3.8.1797883811072;
+        Mon, 21 Dec 2026 12:10:11 -0800 (PST)
+Received: from host.arpa ([2600:1700:7c:96e0::46])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ed99d1sm37893757b3.32.2026.12.21.12.10.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 12:10:10 -0800 (PST)
+From: Altan Hacigumus <ahacigu.linux@gmail.com>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Fred Chen <fred.cc@alibaba-inc.com>,
+	Cambda Zhu <cambda@linux.alibaba.com>,
+	Philo Lu <lulie@linux.alibaba.com>,
+	Yubing Qiu <yubing.qiuyubing@alibaba-inc.com>,
+	Craig Gallek <kraig@google.com>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Altan Hacigumus <ahacigu.linux@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] udp: avoid creating duplicate reuseport groups
+Date: Mon, 21 Dec 2026 14:09:07 -0600
+Message-ID: <20261221200907.33753-1-ahacigu.linux@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,86 +105,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBnnxouhilrNLeLAA--.48722S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXFW7KFWUGw47Zr17tFW7XFb_yoW5XF4rpa
-	y3KFZrt3y0q34xZ3y7KF10yFy8A3y3trZrCrnxGFs5ZwnrZFZ0kr40y3Z5uFWDK392yF42
-	vrsxXrW5Ar4DAF7anT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
-	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUf0edUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGspRmUFcgAAsQ
+Content-Transfer-Encoding: 8bit
 
-Hi,
+When a UDP socket bound to a specific address connects,
+udp_lib_hash4() calls reuseport_detach_sock(), removing it from its
+reuseport group. For a socket bound to the wildcard address,
+udp_lib_rehash() does the same. The socket remains in the port hash
+chain, though.
 
-In Linux v7.4-rc4 (7cd8495c0f16), __alx_stop() in
-drivers/net/ethernet/atheros/alx/main.c calls cancel_work_sync() on
-alx->link_check_wk and alx->reset_wk while holding alx->mtx, while both
-work handlers unconditionally acquire alx->mtx.
+When another socket binds to the same address and port,
+udp_reuseport_add_sock() may find the detached socket first and create
+a new group instead of joining the existing one. Depending on the hash
+chain order, this can leave the new socket as the only receiver, while
+the existing group receives no traffic.
 
-1. Deadlock call paths
-----------------------
-Path A (interface stop / suspend holding alx->mtx):
-  alx_stop()                         (drivers/net/ethernet/atheros/alx/main.c:1362)
-  -> mutex_lock(&alx->mtx)           (main.c:1366)
-  -> __alx_stop(alx)                 (main.c:1367)
-    -> cancel_work_sync(&alx->link_check_wk) (main.c:1263)
-    -> cancel_work_sync(&alx->reset_wk)      (main.c:1264)
+The 4-tuple hash was added for servers that connect() a socket per
+client on the listening port. When such a server is bound to a specific
+IPv4 address and a worker is restarted or added, that worker gets all
+new clients and the unconnected sockets of the other workers silently
+get none.
 
-  alx_suspend()                      (main.c:1901)
-  -> rtnl_lock()                     (main.c:1908)
-  -> mutex_lock(&alx->mtx)           (main.c:1911)
-  -> __alx_stop(alx)                 (main.c:1912)
-    -> cancel_work_sync(&alx->link_check_wk) (main.c:1263)
-    -> cancel_work_sync(&alx->reset_wk)      (main.c:1264)
+BPF_SK_LOOKUP is not enough here. Before the 4-tuple hash, SO_REUSEPORT
+spread the new clients of such a server over all its workers, without
+a BPF program. With BPF_SK_LOOKUP the server would need CAP_BPF and
+CAP_NET_ADMIN, and the program would have to do all the socket selection
+work in place of the kernel (BPF_SK_LOOKUP_F_NO_REUSEPORT).
 
-Path B (work handlers acquiring alx->mtx):
-  alx_link_check()                   (main.c:1373)
-  -> mutex_lock(&alx->mtx)           (main.c:1379)
+Prefer a matching socket that already belongs to a reuseport group. If
+there is none, fall back to the first matching socket, as before. IPv6
+sockets share this code and are fixed as well.
 
-  alx_reset()                        (main.c:1384)
-  -> mutex_lock(&alx->mtx)           (main.c:1388)
+The lookup during bind() may now continue past connected sockets to find
+an existing group. The receive path is unchanged.
 
-If either link_check_wk or reset_wk is pending or has started running
-before alx_stop() / alx_suspend() acquires alx->mtx, the worker blocks
-on alx->mtx while __alx_stop() waits indefinitely in cancel_work_sync().
-(Note also that alx_check_link() at main.c:1347 can queue reset_wk via
-alx_schedule_reset() while holding alx->mtx.)
+Found in a KVM test bed without error injection. After four SO_REUSEPORT
+sockets joined a group, a fifth socket was bound and connected, then a
+sixth socket was bound. The sixth one received all 4000 datagrams, while
+the original four received none. With the fix, traffic across the
+original four sockets and the last (sixth) is balanced.
 
-2. Why a minimal fix is non-trivial
------------------------------------
-Simply unlocking alx->mtx around cancel_work_sync() inside __alx_stop()
-interacts with paths that do not hold rtnl_lock():
-- The PCI AER callbacks alx_pci_error_detected() (main.c:1948),
-  alx_pci_error_slot_reset() (main.c:1974), and alx_pci_error_resume()
-  (main.c:2000) synchronize via alx->mtx without rtnl_lock(), so
-  dropping alx->mtx mid-teardown in __alx_stop() exposes hardware reset /
-  PCI disable / activate transitions unless coordinated with AER.
-- Also in __alx_stop(), alx_halt() -> alx_netif_stop() (main.c:1113)
-  only calls netif_tx_disable() and napi_disable() when
-  netif_carrier_ok(alx->dev) is true, so care is needed around teardown
-  ordering relative to cancel_work_sync() and alx_resume() error paths.
+Fixes: 78c91ae2c6de ("ipv4/udp: Add 4-tuple hash for connected socket")
+Fixes: e32ea7e74727 ("soreuseport: fast reuseport UDP socket selection")
+Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Signed-off-by: Altan Hacigumus <ahacigu.linux@gmail.com>
+---
+v2: Extended the commit message per review (udp_lib_rehash() and BPF_SK_LOOKUP).
+    Added the second Fixes tag and reworded the code comment (Sashiko).
+v1: https://lore.kernel.org/netdev/20261207220307.67956-1-ahacigu.linux@gmail.com/
+---
+ net/ipv4/udp.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Possible fix directions:
-- Introduce an outer serialization boundary (or refactor alx_stop() /
-  alx_suspend() so alx_free_irq(), quiescing, and cancel_work_sync()
-  complete before acquiring alx->mtx for alx_halt() / resource teardown,
-  while coordinating PCI AER callbacks via rtnl_lock() or an explicit
-  lifecycle state).
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.
-
-Thanks.
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index 10fb54148d74..985b2270eab8 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -216,9 +216,9 @@ static int udp_lib_lport_inuse2(struct net *net, __u16 num,
+ 
+ static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot)
+ {
++	struct sock *sk2, *match = NULL;
+ 	struct net *net = sock_net(sk);
+ 	kuid_t uid = sk_uid(sk);
+-	struct sock *sk2;
+ 
+ 	sk_for_each(sk2, &hslot->head) {
+ 		if (net_eq(sock_net(sk2), net) &&
+@@ -229,11 +229,23 @@ static int udp_reuseport_add_sock(struct sock *sk, struct udp_hslot *hslot)
+ 		    (sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
+ 		    sk2->sk_reuseport && uid_eq(uid, sk_uid(sk2)) &&
+ 		    inet_rcv_saddr_equal(sk, sk2, false)) {
+-			return reuseport_add_sock(sk, sk2,
+-						  inet_rcv_saddr_any(sk));
++			/* Not every matching socket is in a reuseport group,
++			 * e.g. a socket leaves its group on connect(). Prefer
++			 * an existing group over creating a second one.
++			 */
++			if (rcu_access_pointer(sk2->sk_reuseport_cb)) {
++				match = sk2;
++				break;
++			}
++
++			if (!match)
++				match = sk2;
+ 		}
+ 	}
+ 
++	if (match)
++		return reuseport_add_sock(sk, match, inet_rcv_saddr_any(sk));
++
+ 	return reuseport_alloc(sk, inet_rcv_saddr_any(sk));
+ }
+ 
+-- 
+2.98.0
 
