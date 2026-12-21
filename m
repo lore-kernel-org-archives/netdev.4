@@ -1,68 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874499;
-	b=niE+wxvVqbp97aHK3aapn5CR8lLttsffmVHgGB6WgIDDmF2qGCVINHEHxsC92ukDeiaa
-	 r/XpVJ56Hil+hp/fp7TzqmTIux40y86B759hZOR3/5EH8K/chmWkNqsWa57KUtpztulXQ
-	 p84IVRmARRPYjNzJWOTOFyY9BCoUug+bEAJxu8PqPPibs/innFPM/kegGZQsD/neaa80+
-	 pFAYf1m0Levj0/BwQKEV4o0CmzjBmdEs0qO9WjHSB3C/W62TLEHxZYrJlLUzosgIVt40f
-	 yibNMjKnvsilnXX8yHQRFSQ1zMhLefjpPpK5AgnTZl8107eQcCgZhswq9cY7IDcPMPA==
+	t=1797874521;
+	b=Oz89F4WXRkbGJbrl5P7csl9q7kWN2V4ClD8rHr4e0p3LrRlJho0m3vatwsVfcq66CEhm
+	 y/s1z+dicrhL3zCUSS4j/9T9YZi38mfayWMhJOsk5be3WF/EgBi9LUNjDGuOsst1eGn1a
+	 zk1VTVJJhuqJzQLfT0KuulRv+dYoAb6XPuAniCD4dcpVw1rfSpRFZ8M6ISQ9VBMf4Qrtk
+	 E592OtV4AdHXWgZYN1WbEsC/6nbNR2nnSGZDT9Xzbl62UMo8pFnB4RyIa8ebWkj67xBUs
+	 4NcXq7uZYjrfRfVeLO6Gr5kMhX2scUcBo0EWwD4Oez4L9AVGpejHN3aWV4xzJCk+bEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
-	b=q44db9SIV1Wrg1+aLUdB45s8qOm4wx8mO85ZNORpmUKn9ETjrEARCLIaSVu7brLgshQy
-	 K/aiiBiQiuQbaJFVcn9dBJKAe3NO+2Op5UgLE3/vu1Oble+f3/sHIsXmuMCmXplJwWqaB
-	 +iPTKZKYCL47Wzj1zWim+sRniwMOQfaC7wDbSICKrEbPKk8imGJFvO7TLs2nRjgWfY03g
-	 T6ubPnnTavcuP6P3DQYayMZRcRlm+McvgQlf/mV1Pg+weI9L6CCpO/PNj4j1gZl1/VbbC
-	 gwtePdJFnQY5YByADjMH7LHDStJMiPNRKvvH+CddgTivY2v6eCogG+PSfluN9KalycQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
+	b=vYK3XFCabczZDxv6DGzLS/IrDfZhs9LKxVEqvldJ9PdkLvHkd/lWTHFyLSaW2nlvbOpq
+	 7csVdGqhf0/WGXXGHeSKPTxTeTWKQVgOCqdMrbeR2VBcfQy85UFg7vbaqFAN9K6oaUuNu
+	 +7K7UJBGHFf/OpEq4YWbJn7Qc6drcbmkCACtzQRn9Mt8jKs3vZ+KPmMct+seRUhhwZGEF
+	 P277lj11akKYLPUcRsDLeX8woX9aQQq5uonBLjLEBmJtbGo7qL/rvfU1QfTbZHA4hGZFz
+	 tmQTvr5JrO6OoQsfHsJM+QasV7vzRVKDuOrRCEABAd9Tniy+Hn96ihvf/opuLH7T+AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8435D60AA817;
-	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88D8606F3AB;
+	Mon, 21 Dec 2026 17:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2521F000DA;
-	Mon, 21 Dec 2026 17:34:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5C11F000DA;
+	Mon, 21 Dec 2026 17:35:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874499;
-	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
+	s=k20260515; t=1797874521;
+	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P+clIbFszKzy8vF8TJ9KRhwj18cvEbDUFKcTQ9RhwAJh//DZFXKoUmslsfRUOXTb8
-	 FhQiR542FU3vR3tmICxyRDRgN8QsBEVHpmFQAsqNfj6X3lz79aWrs5MXYMx/5Z6sX4
-	 27P7ZXNz+csuHRfyZaV726RPOQnUye1BPMiM9/CbPo6jUil3Gwm8VUmpijEhfh+7Cx
-	 KOhvb2m2i8UD+n1mlCKhvmAQlmwLEh5+1etCq4JhMyD3yuobxL5R4ARJDz81olwOiM
-	 lHa3MT3ZWcDLIW3FLUcBsg68C3jpI+0BXhU4ttBI88CtQggGCKHc42RVqv095w1oDX
-	 cfneEYwaTEDJQ==
+	b=Lu23gJc4XbglNR34zOOqtMn4VE3g72qn4Qp9AmSG3BPDVrNB68N/UQrkZYazW2n1C
+	 CMQC62NCZOetlIGB0DQqlz98n1AVcyRMw/MWG/Wq8fiyGOgUqCPKWQYRVhHFmRStal
+	 0Cl0hUt+eCGZdyQsS9/Py2fgwMwfZ8vtWcRq2uAsA0BeD61RmZLDoiOelEuGnfO2k5
+	 iJNQ4PzpP2Eo/yCaldgdpo0BiGhQ8RGQJxhWamD739qNqvUm6+hq8kv4aQy9ns+TN9
+	 JF4p0RYSsMaQffIcuR1jX1g83qa82DI8T5PGuNmTv2sQBfPXm83p8bTmGkyrh/tKY6
+	 8RO6StDNfeaJw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Vin=C3=ADcius=20Ramon=20Fontanela?= <vfontanela@gmail.com>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Cristian Deluxe <me@cristiandeluxe.dev>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	aspriel@gmail.com,
-	franky.lin@broadcom.com,
-	hante.meuleman@broadcom.com,
+	tony0620emma@gmail.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	linux-wireless@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	SHA-cyfmac-dev-list@infineon.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: brcmfmac: allow ISO3166 fallback for BCM4350
-Date: Mon, 21 Dec 2026 12:00:17 -0500
-Message-ID: <20261221171316.1184659-702-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw88: 8703b: complete the card-disable to card-emulation transition
+Date: Mon, 21 Dec 2026 12:00:30 -0500
+Message-ID: <20261221171316.1184659-715-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +70,402 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vinícius Ramon Fontanela <vfontanela@gmail.com>
+From: Cristian Deluxe <me@cristiandeluxe.dev>
 
-[ Upstream commit c56821fb3eeec2a8fbf30086b85fdb836cf4e781 ]
+[ Upstream commit 43f6347e8bbe947d664f2ec3667c6cb6fb5e447e ]
 
-BCM4350 devices using brcmfmac on x86/PCIe may have no platform-provided
-country code map. In that case brcmf_translate_country_code() falls back to
-ISO3166 codes only for chips accepted by
-brmcf_use_iso3166_ccode_fallback().
+On an RTL8723CS the driver cannot power the MAC on after a warm reboot:
+the power-on sequence waits forever for power ready and probe fails.
 
-BCM4350 is currently missing from that list, despite the adjacent BCM4345
-and BCM4356 being present. Add BCM4350 so these devices can use the ISO3166
-country code with revision 0.
+  rtw88_8723cs mmc2:0001:1: failed to poll offset=0x6 mask=0x2 value=0x2
+  rtw88_8723cs mmc2:0001:1: mac power on failed
 
-Signed-off-by: Vinícius Ramon Fontanela <vfontanela@gmail.com>
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Link: https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+trans_carddis_to_cardemu_8703b has a single entry, clearing the hardware
+power-down bit. Its sibling trans_carddis_to_cardemu_8723d has six more,
+and 8822b and 8822c carry the same SDIO pair: withdraw the SDIO suspend
+request on local register 0x86 and wait for the interface to leave the
+suspended state, clear the WL suspend bit alongside the power-down bit,
+and take the 12H LDO out of sleep mode. The transition is the reverse of
+trans_cardemu_to_carddis_8703b, which sets 0x23[4] and asks the
+interface to suspend, so with those operations missing neither is ever
+undone.
+
+The chip then comes back with the WLAN MAC unpowered while the SDIO
+function still enumerates and CMD52 still works, and nothing in the
+sequence wakes it. rtw_mac_pre_system_cfg() does not cover it either: it
+returns early for 8051 wcpu chips, of which this is one.
+
+It survives a reboot on any board where WL_REG_ON is the only reset the
+host has and the chip's rail is not switchable. On the Denver TAQ-102
+the pwrseq reset line, the BT enable line, the 32.768 kHz clock and
+every switchable PMIC rail were each toggled against a wedged chip and
+none of them cleared it, while the vendor driver recovered it every
+time.
+
+Take the operations 8723d has and this table lacks. That table's USB-only
+and PCI-only entries are left out: this chip has no such variant.
+
+Tested on an RTL8723CS over SDIO: recovers a chip left wedged by a
+previous boot, and survives repeated warm reboots and loader-mode flash
+cycles.
+
+Signed-off-by: Cristian Deluxe <me@cristiandeluxe.dev>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/178914109042.64584.1377616159988360897@cristiandeluxe.dev
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c56821fb3eee` to the checked-out v7.3.6 tree
-(`1a0388846138`).** Its brcmfmac driver drops a country update on a
-BCM4350 with no platform map or fallback override. The author tested the
-one-line fix on a MacBookPro14,1: a channel-116 access point missing
-from scans became visible, and NetworkManager connected. The patch
-applies cleanly to this checkout. [Hardware test and review
-thread](https://lore-kernel.gnuweeb.org/linux-wireless/CAKuTqBQoU9sSN7Az
-OQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.com/T/)
+**Backport `43f6347e8bbe` to the checked-out Linux `v7.3.6` tree.** Its
+RTL8723CS driver has the exact one-command power transition that left
+Wi-Fi unavailable after a warm reboot on the Denver TAQ-102. The fix
+restores the SDIO wake sequence, was tested on that hardware, and
+applies cleanly without the companion patch.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: brcmfmac`. The verb is *allow*. The
-  stated intent is to let BCM4350 use the existing ISO 3166 country-code
-  fallback.
-- **1.2 Record:** The four trailers, in order, are `Signed-off-by:
-  Vinícius Ramon Fontanela <vfontanela@gmail.com>`, `Acked-by: Arend van
-  Spriel <arend.vanspriel@broadcom.com>`, `Link:
-  https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com`,
-  and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable
-  `Cc` trailers.
-- **1.3 Record:** The body identifies the missing BCM4350 switch case
-  and the x86/PCIe configuration in which a platform map may be absent.
-  It specifies revision 0 for the fallback. The body gives no kernel
-  version, scan symptom, or test result. Those details come from v1.
-- **1.4 Record:** *Allow* describes a hardware fix. The original
-  submission documents loss of connectivity to an existing network and a
-  successful before-and-after test. [Original submission](https://lore.k
-  ernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8GwocBn1dOEVdVNA@mail.g
-  mail.com)
+- **1.1 Record:** The subsystem is `wifi: rtw88: 8703b`. The verb is
+  “complete.” The stated intent is to bring the chip out of card-disable
+  before the driver tries to activate the MAC.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Cristian
+  Deluxe <me@cristiandeluxe.dev>`, `Acked-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link` below. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. The
+  author describes the hardware test in the body. [Original submission](
+  https://patch.msgid.link/178914109042.64584.1377616159988360897@cristi
+  andeluxe.dev)
+- **1.3 Record:** The author reports that SDIO still enumerated and
+  CMD52 worked after warm reboot, but MAC register `0x06` never asserted
+  power-ready bit 1. Probe failed. The vendor driver could recover the
+  same device. The commit body gives no kernel version. The cover letter
+  identifies the test kernel as `7.3.0-rc2` and the board as a Denver
+  TAQ-102. [Hardware report and test
+  conditions](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **1.4 Record:** This is a functional fix. The failed poll, failed
+  probe, and recovery of a previously wedged device give a concrete
+  before-and-after result.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One file, one hunk, **+1/−0**. The sole edit adds
-  `case BRCM_CC_4350_CHIP_ID:` to `brmcf_use_iso3166_ccode_fallback()`.
-  [Local switch](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:7973>)
-- **2.2 Record:** For a changed country on an affected device, the
-  current helper returns false, translation returns `-EINVAL`, and the
-  notifier exits before writing to firmware. With the new case,
-  translation zeroes the request, copies the two country letters into
-  `country_abbrev` and `ccode`, and succeeds. Zeroing sets `rev` to 0.
-  [Translation](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8003>)
-  · [Notifier](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8293>)
-- **2.3 Record:** The defect is chip-specific regulatory configuration.
-  An explicit country table takes precedence. A device with
-  `trivial_ccode_map` already takes the fallback.
-- **2.4 Record:** The line selects an existing, tested translation path.
-  The material risk is firmware variation: the switch matches the
-  BCM4350 chip ID across revisions, while the published hardware test
-  covers one machine. The notifier checks the firmware write result
-  before refreshing the bands.
+- **2.1 Record:** One hunk changes one static command table,
+  `trans_carddis_to_cardemu_8703b[]`, in
+  `drivers/net/wireless/realtek/rtw88/rtw8703b.c`. The diff is **29
+  insertions and one deletion**. No function changes.
+- **2.2 Record:** Previously the transition only cleared MAC `0x05[7]`.
+  The replacement executes five operations in order: clear MAC
+  `0x05[3,7]`, clear the suspend request at SDIO-local `0x86[0]`, poll
+  until `0x86[1]` signals resume-ready, clear MAC `0x05[3,4]`, and clear
+  MAC `0x23[4]` to wake the 12H LDO. These run on the normal power-on
+  path before the power-ready poll. [Local transition and activation
+  sequence](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:189)
+- **2.3 Record:** The bug is an incomplete hardware power-state
+  transition. Two details qualify the commit message. The local disable
+  table explicitly sets the LDO sleep bit, but contains no explicit
+  write to SDIO `0x86`. Also, “waits forever” describes the hardware’s
+  failure to become ready. The driver’s poll is bounded and returns
+  `-EBUSY`, which explains the failed probe. [Disable
+  table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:198) · [Poll
+  implementation](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:140)
+- **2.4 Record:** All five operations match the local 8723D table’s
+  SDIO-applicable entries, field for field and in the same order. The
+  interpreter preserves register bits outside each write mask. The
+  concrete regression risk is the added resume-ready check on every
+  8703B power-on. A device that never asserts that bit will fail at the
+  new bounded poll. The sibling sequences and the hardware results
+  support taking that risk. [8723D table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8723d.c:1583) · [Command
+  interpreter](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:185)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `73345fd21298` introduced the missing-map `-EINVAL`
-  path in v4.6. `a21bf90e927f` introduced the current per-chip fallback
-  in v5.18, initially for BCM4345. Blame attributes the switch and its
-  default rejection to that commit. These dates establish the code
-  history. The BCM4350 hardware report establishes the symptom.
-- **3.2 Record:** There is no `Fixes` target to follow. The relevant
-  earlier revert, `151a7c12c4fc`, records that a blanket fallback broke
-  access-point mode on BCM4359/9. That history explains why the
-  candidate names one chip.
-- **3.3 Record:** Local file history shows the same mechanism extended
-  individually to BCM43602 (`21947f3a74d6`), BCM43430 (`d173d0207bda`),
-  and BCM4356 (`659fda7f35f0`). The last 20 file changes reveal no
-  prerequisite for the proposed case.
-- **3.4 Record:** Author-filtered brcmfmac history found only this patch
-  through the candidate and no prior match at local `HEAD`. The listed
-  Broadcom driver maintainer is Arend van Spriel, who acknowledged it.
-  Johannes Berg is listed for wireless networking drivers. [Broadcom
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:5369>) · [Wireless
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:18935>)
-- **3.5 Record:** The helper, chip constant, PCIe device match, and
-  firmware entries all exist locally. The patch requires no companion
-  commit. [Chip ID](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h:37>)
-  · [PCIe firmware entries](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:88>)
+- **3.1 Record:** `git blame` attributes the entire one-command
+  transition to Fiona Klute’s `61a486bcd782`, “wifi: rtw88: Add
+  rtw8703b.c.” Release-tag ancestry places its first mainline release at
+  `v6.10`. The introducing commit is an ancestor of this checkout.
+- **3.2 Record:** There is no `Fixes` tag to follow. Blame independently
+  identifies the introducing commit. The RTL8723CS SDIO binding was
+  added by `64be03575f9e`.
+- **3.3 Record:** Local file history includes the power-control refactor
+  `fbb5e1b3637a` and RX/TX fix `a806a8160a0f`. The affected table still
+  has its original contents. Upstream, the candidate was patch 1 of 2.
+- **3.4 Record:** Path-limited author history identifies Cristian Deluxe
+  as the author of both 8703B changes in this series. `MAINTAINERS`
+  lists Ping-Ke Shih as the rtw88 maintainer. He acknowledged this
+  patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23037)
+- **3.5 Record:** The second commit, `73e3b1c94c7d`, restricts a PCIe
+  DMA register write in `trans_act_to_lps_8703b[]`. It changes a
+  different table and follows the candidate. This fix uses commands and
+  register addressing already implemented in `v7.3.6` and applies
+  independently.
 
-### Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing list and external evidence
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
-  September 1 and v2 on September 15, 2026. Arend said the change looked
-  good and requested a resend because line wrapping prevented `git am`
-  from applying v1. He acknowledged v2 on October 4. The four-message
-  thread contains no technical objection or stable nomination.
-  [Submission and replies](https://lore-kernel.gnuweeb.org/linux-wireles
-  s/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.c
-  om/T/)
-- **4.2 Record:** `b4 dig -w` identified the author, Arend, `linux-
-  wireless@vger.kernel.org`, `brcm80211@lists.linux.dev`, and
-  `brcm80211-dev-list.pdl@broadcom.com`. Arend replied personally.
-  [Maintainer acknowledgment](https://lore.kernel.org/r/20261004094519.1
-  323940-1-arend.vanspriel@broadcom.com)
-- **4.3 Record:** One reporter tested a 2017 13-inch MacBook Pro, PCI ID
-  `14e4:43a3`, running Fedora 44 with kernel 7.1.12. The concrete test
-  used an access point on channel 116 at 5580 MHz. The author observed
-  it missing before the patch and connected afterward. [Author’s test re
-  port](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8Gw
-  ocBn1dOEVdVNA@mail.gmail.com)
-- **4.4 Record:** Both submissions contain the same single case
-  addition. The archive search by author and chip returned those two
-  revisions. There is no companion patch in the thread.
-- **4.5 Record:** Searches for `BCM4350 ISO3166` in the stable archive
-  and with a stable-list filter found no matching discussion. This
-  search result carries no weight in the technical verdict.
+- **4.1 Record:** `b4 dig` found the September 11 submission by author
+  and subject after its patch-ID lookup returned a server error. `b4 dig
+  -a` returned v1 only. Comparing the mailed and committed hunks
+  confirmed identical register operations. Ping-Ke Shih suggested
+  describing the vendor-driver origin more directly, confirmed the
+  settings matched, and acknowledged the patch. The retrieved thread
+  contains no NAK or stable nomination.
+  [Submission](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1377616159988360897@cristiandeluxe.dev/) ·
+  [Maintainer review](https://lore.kernel.org/linux-
+  wireless/e78eb1e6ce404a04a3001b13a1f87002@realtek.com/)
+- **4.2 Record:** `b4 dig -w` listed Cristian Deluxe, Ping-Ke Shih,
+  `linux-wireless@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+  The maintainer replied on the thread.
+- **4.3 Record:** The author reports recovery of a previously wedged
+  RTL8723CS and successful repeated warm reboots and loader-mode flash
+  cycles. One board is documented. The cover letter’s 35 hours of
+  continuous association was a test of **both patches together**. The
+  archive search found no separate reporter. [Test
+  report](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **4.4 Record:** The cover letter and patch 2 confirm that the
+  companion change addresses a PCIe-only write during entry to low
+  power. It supplies no part of the wake sequence evaluated here.
+  [Companion patch](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.11316164845616306056@cristiandeluxe.dev/)
+- **4.5 Record:** Direct lore web queries were inaccessible. The b4
+  archive backend returned the six-message wireless thread for the
+  symptom and series searches. Stable-list searches by subject and by
+  `RTL8723CS` plus “warm reboot” returned no match. I found no stable-
+  specific nomination or objection in the material retrieved.
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `brmcf_use_iso3166_ccode_fallback()` is the only
-  modified function.
-- **5.2 Record:** Its sole caller is `brcmf_translate_country_code()`,
-  whose sole caller is `brcmf_cfg80211_reg_notifier()`. The driver
-  registers that function as `wiphy->reg_notifier`. [Callback
-  registration](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8403>)
-- **5.3 Record:** The helper calls no functions. The notifier reads the
-  firmware `country` value, translates the requested country, writes
-  `country` on success, then calls `brcmf_setup_wiphybands()` if
-  firmware accepts the write. [Notifier
-  implementation](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8268>)
-- **5.4 Record:** A userspace `NL80211_CMD_REQ_SET_REG` request can
-  queue a regulatory hint. When cfg80211 establishes the new domain, it
-  updates registered radios and invokes their notifier. The explicit
-  request requires `CAP_NET_ADMIN`. The user-visible consequence is a
-  missing network during ordinary Wi-Fi use. [Netlink
-  operation](</home/sasha/linux-cve/net/wireless/nl80211.c:20002>) ·
-  [Capability check](</home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182>) · [Regulatory
-  dispatch](</home/sasha/linux-cve/net/wireless/reg.c:2531>)
-- **5.5 Record:** The four existing chip cases share the same fallback.
-  The nearby code also supports a platform opt-in through `brcm,ccode-
-  map-trivial`. [Platform handling](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:25>)
+- **5.1 Record:** The changed object is
+  `trans_carddis_to_cardemu_8703b[]`. Its only direct consumer is
+  `card_enable_flow_8703b[]`, which runs it immediately before
+  `trans_cardemu_to_act_8703b[]`. [Power-on flow](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:481)
+- **5.2 Record:** The RTL8723CS SDIO ID selects `rtw8703b_hw_spec`,
+  whose `pwr_on_seq` selects that flow. Both device probe and the
+  mac80211 start callback reach MAC power-on. [SDIO
+  binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8723cs.c:11) · [Chip
+  specification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:1886) · [Start
+  callback](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac80211.c:53)
+- **5.3 Record:** `rtw_mac_power_switch()` selects `chip->pwr_on_seq`.
+  `rtw_pwr_seq_parser()` and `rtw_sub_pwr_seq_parser()` filter commands
+  by interface and chip cut, issue masked writes, and call
+  `rtw_pwr_cmd_polling()`. Both writes and polls honor
+  `SDIO_LOCAL_OFFSET`. The 8703B uses an 8051 WLAN CPU, so
+  `rtw_mac_pre_system_cfg()` returns before the generic SDIO resume
+  handshake. [Power sequencing](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:150) · [8051 early
+  return](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:62)
+- **5.4 Record:** The failing probe chain is `rtw_sdio_probe()` →
+  `rtw_chip_info_setup()` → `rtw_chip_efuse_info_setup()` →
+  `rtw_chip_efuse_enable()` → `rtw_mac_power_on()` →
+  `rtw_mac_power_switch()` → sequence parser. The error propagates back
+  to probe before `rtw_register_hw()`. Ordinary device enumeration
+  reaches the failure without a userspace request. [Probe and
+  registration order](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/sdio.c:1381) · [Efuse power-
+  on](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/main.c:1919)
+- **5.5 Record:** In addition to the full 8723D match, the local 8822B
+  and 8822C tables use the same two-command SDIO suspend-request/resume-
+  ready handshake. [8822B](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8822b.c:1603) ·
+  [8822C](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8822c.c:4575)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**. The local
-  switch omits BCM4350, and the no-map path returns `-EINVAL`. An
-  isolated test of the local translation functions reproduced that
-  return value.
-- **6.2 Record:** `git apply --check --verbose` succeeded at local line
-  7978. The 101-line offset required no edit to the patch.
-- **6.3 Record:** The local code and path-limited history showed no
-  equivalent BCM4350 fix. Applying the candidate to a temporary copy
-  changed the observed translation result from `-EINVAL` to the
-  requested two-letter code with revision 0.
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`; the
+  Makefile also reports `7.3.6`. Both the committed driver file and its
+  working copy match `b5e7ae7ebd95a`, the candidate’s preimage.
+- **6.2 Record:** `git apply --check --verbose` succeeded on the
+  upstream diff with exit status 0. No context adjustment or
+  prerequisite backport is needed.
+- **6.3 Record:** The local table still contains only the `0x05[7]`
+  write. The 8051 preconfiguration path skips the generic handshake, and
+  the path-limited history search found no equivalent fix.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
-  in Broadcom’s FullMAC Wi-Fi driver. The reported PCIe configuration
-  uses `CONFIG_BRCMFMAC` and `CONFIG_BRCMFMAC_PCIE`. [Driver
-  Kconfig](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig:40>)
-- **7.2 Record:** The driver is active. Its last 20 local commits
-  include fixes for receive DMA handling, P2P removal, and transmit
-  completion. Blame shows that the specific fallback mechanism predates
-  this recent work.
+- **7.1 Record:** **PERIPHERAL, hardware-specific.** This is the Realtek
+  rtw88 RTL8723CS SDIO driver. Its Kconfig option depends on MMC and
+  selects the 8703B chip support. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/Kconfig:148)
+- **7.2 Record:** The subsystem is active. The latest 20 local rtw88
+  commits include SDIO, USB, PCI, and shared-core fixes. Blame shows
+  that the specific transition under review has retained its original
+  contents.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is BCM4350 users whose
-  platform supplies neither an explicit country table nor the trivial-
-  map override. The switch itself has no x86 or Mac model restriction.
-- **8.2 Record:** The affected path runs when the driver receives a
-  valid, different country and successfully reads the current firmware
-  setting. It skips the boot default `00` and short-circuits an already-
-  set country. The failure is deterministic under those conditions. Its
-  population-wide frequency is unverified.
-- **8.3 Record:** **MEDIUM severity.** The demonstrated failure prevents
-  discovery of and connection to an affected access point. One machine
-  and one channel have a documented before-and-after result. [Hardware r
-  eport](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8G
-  wocBn1dOEVdVNA@mail.gmail.com)
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The fix restores connectivity with one chip case. The
-  historical BCM4359/9 regression makes firmware compatibility a real
-  consideration. The candidate keeps that chip outside the fallback, and
-  the BCM4350 reporter tested the behavior being enabled.
+- **8.1 Record:** The affected population is users of the RTL8723CS SDIO
+  driver on hardware that retains the disabled state across reboot. The
+  Denver TAQ-102 is the verified example.
+- **8.2 Record:** The observed trigger is a warm reboot with the chip’s
+  power state retained. The author also tested loader-mode flash cycles.
+  Probe reaches the bug automatically. The available evidence
+  establishes neither prevalence across boards nor a direct unprivileged
+  trigger.
+- **8.3 Record:** **HIGH for affected users.** Probe aborts before
+  wireless hardware registration, leaving Wi-Fi unavailable. The cover
+  letter reports that disconnecting the battery cleared the wedged
+  hardware on the test board. [Hardware
+  report](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **8.4 Record:** **High benefit on affected hardware, low backport
+  risk.** Recovering a device that otherwise stays unusable across
+  reboot outweighs the risk of an additional bounded ready check. The
+  change is confined to one chip’s table, uses an established sequence,
+  and has direct hardware test evidence.
 
-### Phase 9 — Stable-rule assessment
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The evidence for backporting is the hardware result,
-  maintainer acknowledgment, locally reproduced translation failure, and
-  clean application. The limitation is test coverage across BCM4350
-  firmware revisions and operating modes. I did not run a full kernel
-  build or an on-device v7.3.6 test.
-- **9.2 Record:** The six requested criteria are assessed against the
-  [local stable-kernel rules](</home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10>).
+- **9.1 Record:** Evidence for backporting includes a reproduced loss of
+  Wi-Fi, a matching local failure path, successful recovery on hardware,
+  the maintainer acknowledgment, matching sibling commands, and a clean
+  dry-run. The limitations are single-board test coverage and the new
+  ready check on every power-on. The exact origin of the retained SDIO
+  suspend state is unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The author tested the one-line
-change on hardware. Local before-and-after translation checks passed. |
-| Real user-affecting bug | PASS | The reporter could see and join the
-channel-116 network after applying the fix. |
-| Important issue | PASS | Loss of connectivity to an affected network
-is a functional hardware failure. The local rules explicitly include
-hardware quirks. |
-| Small and contained | PASS | One added line in one driver function. |
-| No new feature or API | PASS | The patch selects an existing firmware
-country-code format for an already-supported chip. |
-| Applies to the local tree | PASS | The exact candidate diff passed
-`git apply --check`. |
+| Obviously correct and tested | PASS | All five commands match the
+8723D SDIO sequence. The author demonstrated recovery and repeated warm
+reboots. |
+| Fixes a real user-visible bug | PASS | The affected device fails probe
+before Wi-Fi registration. |
+| Fixes an important issue | PASS | The adapter can remain unusable
+across warm reboots. |
+| Small and contained | PASS | One file, one static table, 29 insertions
+and one deletion. |
+| No new feature or API | PASS | The patch uses existing commands to
+correct an existing power transition. |
+| Applies to this tree | PASS | Exact preimage match and successful `git
+apply --check` on `v7.3.6`. |
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  workaround**. The PCI device ID and driver support already exist.
-- **9.4 Record:** The demonstrated connectivity benefit and narrow scope
-  justify backporting the candidate unchanged to v7.3.6.
+- **9.3 Record:** The applicable exception category is a hardware-
+  specific workaround. The reproduced probe failure also meets the local
+  stable rules’ ordinary real-bug criterion. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** Backport the candidate unchanged to this checkout. Its
+  technical merit stands independently of patch 2.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
-Located the candidate by a file-scoped subject search and read its full
-Git message and trailers. The matching project directory had no memory
-index. |
-| 2 | Read `git show --numstat --patch`, the candidate’s parent switch,
-and the local helper, translator, and notifier. Confirmed one insertion
-and the error path before the firmware write. |
-| 3 | Ran range-limited `git blame`, inspected the historical patches
-and revert, and checked introduction-release boundaries with `git merge-
-base --is-ancestor`. Searched file history, author history, related
-function names, local chip definitions, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the four-message thread. Direct web access to lore search pages failed,
-but the mbox and archive mirror supplied the discussion. Public-inbox
-searches recovered both author submissions and returned no stable-list
-match. |
-| 5 | Semcode was unavailable. Scoped `git grep` and source reads
-verified direct callers, firmware operations, notifier registration,
-regulatory dispatch, netlink permissions, and sibling cases. |
-| 6 | Confirmed inspected files matched `HEAD`. Dry-ran the exact patch
-and applied it to a temporary source copy. Compiled the local helper and
-translator before and after with a standalone harness. All seven cases
-passed in both versions: BCM4350 without a map, already-set country,
-explicit map hit and miss, excluded BCM4359, included BCM4356, and the
-trivial-map override. |
-| 7 | Read driver Kconfig and the last 20 brcmfmac commits to check
-configuration scope and subsystem activity. |
-| 8 | Cross-checked trigger conditions against local source and the
-reported symptom against v1. Broader firmware coverage and prevalence
-remain unverified. |
-| 9 | Checked each criterion against the checkout’s stable rules, exact
-diff, applicability result, and available test evidence. |
+| 1 | Read the Makefile and exact HEAD tag. A path-limited mainline
+subject search located `43f6347e8bbe`. `git show` verified the subject,
+body, author, and four trailers. Initial sandbox startup failed because
+`/tmp` had exhausted its inodes. The repository reads succeeded on
+retry. The matching project had no memory directory. |
+| 2 | Compared the preimage and postimage blobs and checked `git show
+--stat`. Read the enable, disable, and activation tables and the masked-
+write and poll implementations. These verified the line count, five
+operations, LDO reversal, absence of an explicit disable-table `0x86`
+write, and bounded failure behavior. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and SDIO-
+binding commits, and tested ancestry against `HEAD` and release tags.
+`61a486bcd782` is absent from `v6.9` and present in `v6.10` and `HEAD`.
+Path-limited file and author logs, the companion diff, and `MAINTAINERS`
+verified history, authorship, review role, and dependency independence.
+|
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the six-message mbox and
+compared the mailed and committed hunks. Direct web access failed and
+web search returned no results. After initializing b4’s archive client,
+the report and series searches retrieved the thread. Both stable-
+specific searches returned 404/no match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads traced
+the ID binding, probe, interface start, efuse setup, 8051 branch, table
+interpreter, and error propagation. A field-by-field comparison verified
+the five-command 8723D match and the 8822B/8822C handshake matches. |
+| 6 | `git describe --exact-match HEAD`, `git rev-parse`, `git hash-
+object`, `git diff HEAD`, path-limited history, and `git apply --check
+--verbose` verified the target, identical preimage, and clean
+applicability. |
+| 7 | Read the rtw88 `MAINTAINERS` and Kconfig entries and the latest 20
+local subsystem commits to verify scope and activity. |
+| 8 | Cross-checked the author’s hardware results against the local
+power-ready poll and probe’s registration order. Severity and risk are
+assessments based on those findings. |
+| 9 | Read the checked-out stable rules, verified the candidate is
+reachable from the mainline ref, and checked the final diff for
+whitespace errors. The target source file remained unchanged. |
+
+**Unverified:** I did not build the kernel or independently repeat the
+hardware test. Other boards’ behavior, an unprivileged trigger, and the
+precise cause of the retained suspend state remain unverified. The
+decision rests on the documented hardware failure and recovery, the
+matching local code, and the verified patch applicability.
 
 **YES**
 
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/realtek/rtw88/rtw8703b.c | 30 ++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 62d072b6369ef..24f8c78e2671f 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -7978,6 +7978,7 @@ static bool brmcf_use_iso3166_ccode_fallback(struct brcmf_pub *drvr)
- 	switch (drvr->bus_if->chip) {
- 	case BRCM_CC_43430_CHIP_ID:
- 	case BRCM_CC_4345_CHIP_ID:
-+	case BRCM_CC_4350_CHIP_ID:
- 	case BRCM_CC_4356_CHIP_ID:
- 	case BRCM_CC_43602_CHIP_ID:
- 		return true;
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8703b.c b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+index b5e7ae7ebd95a..956b5093b9af7 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8703b.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+@@ -187,11 +187,39 @@ static const struct rtw_pwr_seq_cmd trans_pre_enable_8703b[] = {
+ };
+ 
+ static const struct rtw_pwr_seq_cmd trans_carddis_to_cardemu_8703b[] = {
++	/* clear WL suspend enable and HW power down enable */
+ 	{0x0005,
+ 	 RTW_PWR_CUT_ALL_MSK,
+ 	 RTW_PWR_INTF_ALL_MSK,
+ 	 RTW_PWR_ADDR_MAC,
+-	 RTW_PWR_CMD_WRITE, BIT(7), 0},
++	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(7), 0},
++	/* withdraw the SDIO suspend request */
++	{0x0086,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_SDIO,
++	 RTW_PWR_CMD_WRITE, BIT(0), 0},
++	/* and wait for the interface to leave the suspended state */
++	{0x0086,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_SDIO,
++	 RTW_PWR_CMD_POLLING, BIT(1), BIT(1)},
++	/* disable WL suspend */
++	{0x0005,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_ALL_MSK,
++	 RTW_PWR_ADDR_MAC,
++	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(4), 0},
++	/*
++	 * take the 12H LDO back out of sleep mode, which the card-disable
++	 * transition put it into
++	 */
++	{0x0023,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_MAC,
++	 RTW_PWR_CMD_WRITE, BIT(4), 0},
+ 	{TRANS_SEQ_END},
+ };
+ 
 -- 
 2.53.0
 
