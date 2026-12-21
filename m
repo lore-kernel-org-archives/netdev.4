@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885556;
-	b=D6itR+xrFNaeki3w3nGzOiR7RwdOAgtpbUlsDUaCQRu0ajp5iJkFu+VKPdRnosWJ22Gv
-	 v+dSLnL8Us3za7TCdeAYKjYESraJlPg6uoRzh/B5WXmF3qY/5q/MnZ+VS4tHicgVg1VYZ
-	 HMLSwFLodqY5jGBxH2fPwZACAudngJSNyLkXakNpzAEwq6i4x+e6FmevZu4gH4YgomH0r
-	 b8ECcPf3lLZhfVmJSi++JigVK18eFhCavnVVPPZ1V+tGIM5grl+qf94+eBVFYul7Qb2L2
-	 pl2jG35Czskvxt5pcD5/evP6+Hl116BgqQt+g5wP77bAeEgUQvB8Yq8CngZklBB3Hig==
+	t=1797885563;
+	b=tloKS6Jqk6y+OpGIe+7KYmvooCM8kE2mYAJra+oDvRyebCcRsk/OyjB2uklusaLEWEv1
+	 wGp1v5xykNxFThA+5cIFBaPFuQUtQfkBY6LuZ1zX9LVXcfOya84VAVEd6+RXgJDSo6vLb
+	 hhQQIMgL95/tAXFFJwAXrfWiMpsonZHmDTX2Yz7SdbyXUXtjk4HEXhUXjKbunZitoT2z6
+	 h7JpHnMGftJU9Qu+USwuUhsFlg2dCFUkpExxsEMCwk7G/3/ErZ2pP/xd2z4lQgsbVOp4z
+	 pVE1Z2Rx0ZssE3axs04XsRE1vuhfzHWr0B+aoOwu5g6EvabP3cHbFOtscGe0/02ifXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885563;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9Z4YlY/LHBj8hc/HL4eLxK5Hv/JlsSvmWM7Al31HVKs=;
-	b=HLjjo77XhR2Qsed5LrAlw7DqawuoCPcD5nGNB3f2IL1kFR6cZfP6kjHZzQEwIOA0soGt
-	 fBVS8FJjNBWCo443pax/p+UOEwbH1kUNIxmY+2fgz62TZT6oIkKpd5gg3FdkhJMDxoXG2
-	 1ntmHFxKi9CwdJD+0fzsf/MTFIu/1QMeUZobugGNzp4c3U7vqrsXPVFFXrw21HMsoD8Ba
-	 GW0HWuG051nwNkEz7adNJ0szgI9p9iYOz6tb/QcRQGT0Cg6z389TQrpf6cORrcck3+qYM
-	 7725inD79NaziMtpzKgC/gV25u9N9MNLujJed7TVrUhTkkBKOs/n8+GbMk1/Xp2RpSw==
+	bh=xApdee38pM7gyeOIGGiIvFKU04kn7dnCEletHkE8UEs=;
+	b=cl79Cn7UJLkTdH7K+IsZzfu/+oZ8aL6EthhCcn7IWsVRVbNQC7p57SAPYN1ERYnRiFcU
+	 yG3wYX7PaTPn/t0xBiaeQgwE8FyAFtFnq0kXfcyX492bKt9pcU+oUXLDvf/EE5u4rIlmQ
+	 KDAOqvcO95BpO9zLvHaTC1iKCpft9BjiED2+MyM3+O2BLR6K2LaZxeUnD8GLMT0BtcPPQ
+	 alGnbrOz+FT2xH4pJWiIF0WQTnIOlCwK1mFabk9nqzzAaqEUig4tQBm6kRmVCyjsBgIyV
+	 LfDNHK6WcES6QDJ6VrXDMWMshqZzj5gTldpW+p3qNIvmLGFIsJC8rEibYbYcH8fDlag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guvl2vVl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OWKBY6/P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E6F606A685;
-	Mon, 21 Dec 2026 20:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4230606A33A;
+	Mon, 21 Dec 2026 20:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guvl2vVl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB861F008B3;
-	Mon, 21 Dec 2026 20:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWKBY6/P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7031F000D9;
+	Mon, 21 Dec 2026 20:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797885556;
-	bh=9Z4YlY/LHBj8hc/HL4eLxK5Hv/JlsSvmWM7Al31HVKs=;
+	s=k20260515; t=1797885562;
+	bh=xApdee38pM7gyeOIGGiIvFKU04kn7dnCEletHkE8UEs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=guvl2vVlj8XNWmIcC8l4slNApqdkaRVS1vJMyxjxXQmbJtaBX3Q+srRpMCFR04MZL
-	 7u7UpdwkW1lfFbTPs39iHgOiIQA+ZldNjZFCawucBvE0mi+2ltSwJQ3EIH9RnW4w1n
-	 YHw2O9LxzQP/Zorlv0/EXAHEwufntm/gYT9vxayzFl0MVFJZFskdPmfhH4Fl+IencJ
-	 ca+Ma2aH9Zh4eefZzvjndUNYDpbB6IT9lXf77C+RAUOO4EkjlSHsrOYUs/I7q9FlZ1
-	 vD0xbwT7MxdXSidxEwPOe8zPyUtz+AXo7xUXBHrM5jj58+z6f8GnxejEkeM1jSKFUH
-	 JqfnKjlAzkunQ==
-Subject:
- Re: [PATCH net-next v3 12/15] net/mlx5e: Receive into AF_XDP memory providers
+	b=OWKBY6/PIrAQbfsRXOqwz7SAZISkZvr0niDfWOz8J9C8dWovfT+e5AFiMy1M1CpCs
+	 H61rCErV8Y63k4xmeTBPl4rFd65zllLqdWLQKNhfQ2T6iXF6HULNIeyivNbQfPSjHu
+	 dMky9Z9lYQERJRyr4Wmgdpq3cSPiHEGT0dQ7ecrlfl79+X58QDMe6ZXIJ53VVUpk/B
+	 MpsvpZ5XWwRFBMKtFpuorrbbBATau2DnWCgTtS/GH1ai25oHnhyHrjHAx7jTyhb69V
+	 eAVV/wzT1DYpI/3Ef92QcIJ1O8GUfUSMvx5Y3kZa2kFZmm+dqhNI9KXU8KMZwoNC3i
+	 Z7kQ7+CpDcDyg==
+Subject: Re: [PATCH net-next v3 15/15] Documentation: xsk: Describe explicit
+ chunk return
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -60,11 +60,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 21 Dec 2026 20:39:13 +0000
-Message-ID: <179788555318.3133.5729192796412631236@kernel.org>
-In-Reply-To: <20261218133846.1145413-13-bjorn@kernel.org>
-References: <20261218133846.1145413-13-bjorn@kernel.org>
-X-sashiko-severity: High
+Date: Mon, 21 Dec 2026 20:39:19 +0000
+Message-ID: <179788555996.3133.8446959772471152157@kernel.org>
+In-Reply-To: <20261218133846.1145413-16-bjorn@kernel.org>
+References: <20261218133846.1145413-16-bjorn@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -77,153 +77,124 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] net/mlx5e: devlink eswitch switchdev change causes xsk_mp UAF on
-  unbind
-- [Medium] Once an AF_XDP memory provider is bound to an mlx5 striding
-  RQ, nothing stops the user from turning on PTP RX, TX port timestamps…
+- [Low] The intro of the new 'Explicit Chunk Return' section in
+  Documentation/networking/af_xdp.rst (line 782-783) says: "The UMEM…
+- [Low] The 'Receiving' subsection of the new 'Explicit Chunk Return'
+  section (af_xdp.rst lines 855-857) says that XDP_PKT_CONTD chains the…
 
 --
 
-net/mlx5e: Receive into AF_XDP memory providers
+Documentation: xsk: Describe explicit chunk return
 
-This lets mlx5 striding RQs that have an XDP program take AF_XDP memory
-providers, and it allows queue restarts while an XDP program is attached.
-It refuses with -EBUSY two changes while a provider is bound: leaving the
-striding RQ, and growing the RQs of a down device. It also closes a
-refused new channel in mlx5e_queue_mem_free() under state_lock.
+This adds an "Explicit Chunk Return" section to af_xdp.rst for the
+XDP_UMEM_EXPLICIT_RETURN UMEM mode. It covers setup and its errors, the
+XDP program rules, receive and chunk return, and need_wakeup. It also
+covers the driver requirements and TX of received buffers.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 23e4f440e9651..e3d751c19d4d3 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> diff --git a/Documentation/networking/af_xdp.rst b/Documentation/networking/af_xdp.rst
+> index 538e71adb7593..6434b9605ea4a 100644
+> --- a/Documentation/networking/af_xdp.rst
+> +++ b/Documentation/networking/af_xdp.rst
 
 [ ... ]
 
-> @@ -5950,10 +6002,9 @@ static int mlx5e_queue_mem_alloc(struct net_device *dev,
+> @@ -761,6 +763,195 @@ processing. Note that the Tx batch API guarantees that it will provide
+>  a batch of Tx descriptors that ends with full packet at the end. This
+>  to facilitate extending a zero-copy driver with multi-buffer support.
 >  
->  	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
->  	    chs->params.ptp_rx   ||
-> -	    chs->params.xdp_prog ||
->  	    priv->htb) {
->  		netdev_err(priv->netdev,
-> -			   "Cloning channels with Port/rx PTP, XDP or HTB is not supported\n");
-> +			   "Cloning channels with Port/rx PTP or HTB is not supported\n");
->  		err = -EOPNOTSUPP;
->  		goto unlock;
->  	}
+> +Explicit Chunk Return
+> +=====================
+> +
 
-[Severity: High]
-The commit message says a devlink eswitch mode change bypasses the
-new checks and leaves the queue on system pages that the socket
-drops. Is that the whole story when the provider is bound on a queue
-other than 0?
+[ ... ]
 
-mlx5_devlink_eswitch_mode_set() does not look at dev_has_xsk_mp(), so
-a switch to switchdev goes through esw_offloads_start() ->
-mlx5e_vport_uplink_rep_load() -> mlx5e_netdev_change_profile(). The
-uplink rep profile then runs mlx5e_build_rep_params(), which sets
-params->num_channels to MLX5E_REP_PARAMS_DEF_NUM_CHANNELS. After that,
-mlx5e_attach_netdev() -> mlx5e_num_channels_changed() shrinks
-real_num_rx_queues to 1.
+> +The UMEM backs the page pools of the bound queue through a memory
+> +provider, so the driver needs no AF_XDP code. A driver supports the
+> +mode if it runs native XDP with XDP_REDIRECT, takes its receive
+> +buffers from a page pool that allows such providers, and can restart a
+> +queue.
 
-Nothing touches dev->_rx[q].mp_params for q >= 1 along the way, so
-mp_priv still points at the struct xsk_mp. Because dev_has_xsk_mp()
-only scans up to real_num_rx_queues, it now returns false. The XDP
-detach and cyclic RQ guards from this patch therefore stop applying
-as well.
+[Severity: Low]
+Is "the driver needs no AF_XDP code" accurate?
 
-When the AF_XDP socket is then closed:
+The Drivers subsection later in this section says a driver opts in with
+PP_FLAG_ALLOW_XSK_NETMEM. It also says the driver:
 
-xsk_mp_unbind()
-  netif_mp_close_rxq()  <- WARN_ON_ONCE(rxq_idx >= real_num_rx_queues)
-  netif_close()
-  xsk_mp_detach()
-    xsk_mp_put()
-      xsk_mp_free()
+  - lets only one context at a time use the buffers of the queue
+  - fills the rings outside the NAPI only under the instance lock
+  - runs the NAPI once after the queue starts
+  - sizes each page pool in the pages its rings may post
 
-netif_mp_close_rxq() returns -EINVAL before it clears mp_params, but
-xsk_mp_unbind() frees the struct xsk_mp anyway. That leaves
-dev->_rx[q].mp_params.mp_priv dangling.
+The Setting up subsection also says that, while the device is down, a
+driver may refuse a larger RX ring or MTU with EBUSY.
 
-real_num_rx_queues can later grow back above q, for example through
-ethtool -L or a switch back to legacy mode. Opening queue q with an
-XDP program then reaches page_pool_create() -> xsk_mp_init() with the
-freed mp_priv. Unregistering the netdev reaches
-dev_memory_provider_uninstall() -> xsk_mp_uninstall() ->
-xsk_mp_stop() on the same freed object. Either path is a
-use-after-free.
+The in-tree drivers also have code just for this provider. In fbnic,
+fbnic_txrx.c sizes the page pool for xsk_mp queues:
 
-This needs CAP_NET_ADMIN, but it is a deterministic sequence of
-ordinary admin commands. The result is heap corruption, not just
-dropped packets.
+    if (netif_rxq_has_xsk_mp(fbn->netdev, rxq_idx))
+        pp_params.pool_size = fbnic_bdq_pages(fbn->hpq_size,
+                                              fbn->ppq_size);
 
-Should mlx5_devlink_eswitch_mode_set() refuse with -EBUSY while a
-provider is bound, the way the other paths in this patch do? Or should
-the core keep the provider from outliving its socket when
-netif_mp_close_rxq() fails on a queue that is now out of range? In
-either case, the commit message's description of the eswitch case
-would need updating.
+fbnic_ethtool.c returns -EBUSY when dev_has_xsk_mp() is true and the
+BDQs would grow while the device is down.
 
-[Severity: Medium]
-This check runs on bind, and it also runs on the restart that removes the
-provider when the AF_XDP socket is closed. What happens if PTP RX, TX port
-timestamps or HTB offload is turned on after the bind?
+In mlx5, en_main.c adds mlx5e_xsk_mp_busy() and mlx5e_xsk_mp_rq_grows().
+It also skips the min-WQE wait for xsk_mp queues and disables
+defer_close when dev_has_xsk_mp() is true. en_rx.c has its own
+xsk_mp_key paths.
 
-The new mlx5e_xsk_mp_busy() guard is used only in
-set_pflag_rx_striding_rq() and mlx5e_xsk_mp_rq_grows(). I don't see a
-similar check in mlx5e_hwstamp_config_ptp_rx(), set_pflag_tx_port_ts() or
-the HTB setup path. So it looks like these features can be enabled while a
-provider is bound.
+Would "the driver needs no separate AF_XDP zero-copy receive path" be
+closer to what is meant here?
 
-If the socket is closed after that, the unbind goes through:
+[ ... ]
 
-xsk_mp_unbind()
-  netif_mp_close_rxq()
-    __netif_mp_close_rxq()
-      netdev_rx_queue_reconfig()
-        mlx5e_queue_mem_alloc()  <- returns -EOPNOTSUPP
+> +Receiving
+> +---------
+> +
+> +A FILL entry hands a whole chunk to the kernel, by its address. Each
+> +buffer of a packet becomes one RX descriptor that points at the data,
+> +anywhere in a chunk, and XDP_PKT_CONTD chains the buffers of a packet
+> +as described in the multi-buffer section. The device leaves the
 
-__netif_mp_close_rxq() treats only -ENETDOWN as benign:
+[Severity: Low]
+This points to the multi-buffer section, but that section is not
+qualified for this mode. Some of its general rules no longer hold here.
 
-	err = netdev_rx_queue_reconfig(dev, rxq_idx, &qcfg[0], &qcfg[1]);
-	if (err == -ENETDOWN)
-		return 0;
-	WARN_ON(err);
-	return err;
+Its definitions say:
 
-xsk_mp_unbind() then takes the whole interface down:
+  * A descriptor in one of the AF_XDP rings always refers to a single
+    frame. In the case the packet consists of a single frame, the
+    descriptor refers to the whole packet.
 
-	if (READ_ONCE(mp->rxq) &&
-	    netif_mp_close_rxq(pool->netdev, pool->queue_id, &p))
-		netif_close(pool->netdev);
+Its RX description says:
 
-Can a CAP_NET_ADMIN user trigger a WARN and a forced netif_close() this
-way? Two examples would be SIOCSHWTSTAMP enabling PTP RX, or "ethtool
---set-priv-flags tx_port_ts on", run between the bind and closing the
-socket.
+  When a descriptor with XDP_PKT_CONTD == 0 is received, it
+  means that this is the last buffer of the packet.
 
-The commit message says:
+Its RX sample also derives end of packet the same way and then recycles
+desc->addr into the FILL ring:
 
-    Binds fail with -EOPNOTSUPP while PTP RX, TX port timestamps or HTB
-    offload is on.
+    bool eop = !(desc->options & XDP_PKT_CONTD);
 
-It does not say what happens when these features are enabled after the
-bind. The v3 changelog also notes that the AF_XDP-only PTP, TX port
-timestamp and HTB checks were dropped.
+In this mode, xsk_mp_return() in net/xdp/xsk_mp.c posts return-only
+descriptors between packets:
 
-Should enabling these features also be refused through
-mlx5e_xsk_mp_busy() while a provider is bound?
+    __xskq_prod_reserve_desc(xs->rx, (u64)net_iov_idx(niov) << PAGE_SHIFT,
+                             0, XDP_RX_CHUNK_RETURNED);
+
+Such a descriptor has length zero and no XDP_PKT_CONTD. It belongs to no
+packet and refers to a chunk, not a frame. An RX loop written from the
+multi-buffer section would take it for a complete zero-length packet.
+
+Should the multi-buffer section note the XDP_UMEM_EXPLICIT_RETURN
+exception? Or should this text point to it with a qualification that
+the zero-length descriptors in the table below follow different rules?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218133846.1145413-1-bjorn%40kernel.org
