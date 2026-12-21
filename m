@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874306;
-	b=fULRLbcYXx4MzycxlbtyXfPvQzUqrBogd2tNpzVDtsUnGHV8eDLzigqNi125Kj/g4Ce/
-	 cEYyuUbIoh743ZArzM8Ad96DzOHBAP9w1Zu/94iIq6gJVJlfVKvjp7DZ1raXvzolh4uOG
-	 nns6/Ghb5WDXy5Lpb/diHlh8Fp8/j6jOctSAaeALroWEeuRtaCHgGn0QW/ML3pWy4qDTP
-	 9pUGZxeUmnhI46E/CtRJuYmp91a2X/BCv3pcm7Nbd6tkY/AQm8DmYM4tUiw4vPRrl+lTW
-	 70uEWSBSac/63jYNRrAXOQQBb5vK9t2iBo4TuKhw9NLt6Y3/aU9eAGc5X9uNvKwi8YQ==
+	t=1797874328;
+	b=qxEb5pOR/3IcD13eqUb8STVS7/vSHCkThpWgP0ZxlmmKcMexUoMYTUB6hMMec0tX8IDp
+	 mtaBaEcuYJQjbrZ0+JqdWuuPMupBBU2RotjnsBv8W+DZwuKdh10iEvEqIAYoHpuBDQeom
+	 61iBg+DOMC9JSPwFKecrBm5G1oPQEqGREQ+c0is+swk/u9Yokr+IhVvRH+R040qvcnzI5
+	 x2PPWuyMZT1+bdaNAl0IbRKz/lBLaFKcDqfWGimiunCfRZuLfEKZff+jq6K0EV8NXk/Um
+	 xl50BRpbicMJeKE8dZqJdPLudYzt1RUkeJocdWMxvzUkuAgqqQ8ea5W6DflciremPWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
-	b=OW5AfAYM6UaVm1dayXIbvfKwfVlLW4lQMFZh7v7xuqz9jvFjI4kvBqzwjR7lgyY6K9xr
-	 9cL0HSlPAvEmUvQoxuhTvXB06VWpAvb4W2X4hJjPWy/OQwqrWj6TJcl0IvB93I+sjl1cr
-	 DxBjjhuXKAwNoDd17qeYE1JAclgK/iSgbCztN0UBi+VzQBk4Ltxb1UpO8jilofHwpOTtF
-	 pcnNTBfADNhOYH3nHr4MkOeBrOT1cyeRUy0FBs67aJi+xxYBn2elSRPIohsE1SJEEqSHS
-	 +f13IUxNix8cQKs/Xg0bs1mXh0WcDIRka8AxdNr8lcx2sDJmJ97bPu0/6Ma34LrKwZw==
+	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
+	b=eyUSdygLNWOKB/Uvm2x0IUAbDlsuWB1IDVsAAc8KB8VySSf7+Rh80tdN4e2lrWr48eLy
+	 MSyrPvneQ4q9IGRGOqaJZyVv3n22tl5MEbIruLLycBMzU02Ao6kFlZIWLdZghtTA0/B8f
+	 RCv0nkFnZVmkg+dRd/W8rBeycl1a21n/T6sAQMe/gdzdmx8tsQXRHkFkKCAyo9shParpV
+	 3mrY64rUBSbwpKONIRmqE2OzMMorpGhUpECsermRDjMZJr4tkeq2C7S3DhXxX12Kl4bax
+	 Np+T4UY/HhD7OTiQR7tzH1yvhy03Y2m4kcMLdbEsJ+M4dyHmZzWn4+M5WUBiSzpOxPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A25609B08D;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9096107F36;
+	Mon, 21 Dec 2026 17:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB901F00AEB;
-	Mon, 21 Dec 2026 17:31:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32D81F000DC;
+	Mon, 21 Dec 2026 17:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874306;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
+	s=k20260515; t=1797874328;
+	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MnlqQywrq8nMFiQNzZNudo5o72wTXg6BEZ44OK0pKjtTQ/JRd9E1Q/cltBTMcauTX
-	 BtBny7edi9aZEqiqX+W6Io8f4tPJsHeBwbYMY7d9qpuX3uopFZ2ECgzBHrTG7xnKte
-	 chNStBFYWwMtrURmze+dbWOwZk4geBYutQ33bOwJBU9Bh3xGEysA7sywyUCjr3DXdI
-	 F9hY5STaIXnTDhbpxuxNIUhgT7aTS4GDlZ/FUL/itLQRwFar5FjxSfLns5UROBS4oz
-	 Knfs1ewOZhVCEqSvkJ1QRYrJdmHdX91ag1GbAT9QhU1vZsExRpGnNXDJD98XXBioP6
-	 JE+LTbeDyfMSw==
+	b=JYuWDyJyWHL26HbM3BIMW+NfhpscY9FTD4nSh7zkyKpxMqqzgTwF/lKYW4cob7Khq
+	 1UUnyvZrlCvXqjPW/iM4UhSyaRFUZKFUen38zoG6NtjW6GMVanhdLDj+KrhYuV4qqb
+	 P4Y0+4YwvCtaLvwlVtg69EBPHgSIk6eP3FamWsby/jIfdUCyhB1qJ4OaVEgRcsPgn6
+	 /fNRXZgGBQkYrm1PsWTm5q/ThufhTny7p3xmlM1HQNgk1eZkOqoJik9ZRzHI1KqcT4
+	 7LShOt2NvJJg1YVNJ30sSGSpX5KMX9DdJuqB8O2St/QVq4MPnw0bn2W76LJ0elq/0X
+	 ecgmP5IkUezig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	jiri@nvidia.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: complete the port function nest
-Date: Mon, 21 Dec 2026 11:58:26 -0500
-Message-ID: <20261221171316.1184659-591-sashal@kernel.org>
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: set dbcc_en for dual-band-active MLO modes
+Date: Mon, 21 Dec 2026 11:58:37 -0500
+Message-ID: <20261221171316.1184659-602-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,395 +75,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 4ced66fc97bf7f979f76256ee04a180f65261b7e ]
+[ Upstream commit 6e8e123df1d83c2129adc40412925eba5b78fef7 ]
 
-dl-port-function stops at caps, but the nest also carries
-DEVLINK_PORT_FN_ATTR_DEVLINK (5) and DEVLINK_PORT_FN_ATTR_MAX_IO_EQS (6)
-both put by devlink_nl_port_function_attrs_put() on every port-get
-do and dump. YNL raises
+The 1+1, 2+2 and legacy DBCC link modes are inherently active on both
+hardware bands, but the multi-link update path left dbcc_en untouched
+for these modes, so it retained a stale value from a previous update
+and the coexistence logic could act on the wrong DBCC state.
 
-  Space 'dl-port-function' has no attribute with value '6'
+Set dbcc_en directly in that branch, matching the single-band-active
+modes that already clear it explicitly.
 
-for any port reporting max_io_eqs or a nested devlink handle,
-i.e. for mlx5 SFs and VFs.
-
-Commit 5af3e3876d56 ("devlink: Support setting max_io_eqs") added the
-uAPI value and the hand written policy but never touched the spec.
-
-Add the missing attributes, subsequent commit reworks the code
-to use the YNL-generated policy.
-
-Link: https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4ced66fc97bf` to the checked-out Linux v7.3.6 tree.** I
-reproduced both decoding failures with this checkout’s Python YNL
-decoder. Before the patch, a port reply containing attribute 5 or 6
-raised an exception. After applying the candidate to a temporary copy,
-the same replies decoded as a peer devlink handle and `max-io-eqs: 32`.
-All three files applied cleanly, both generated files matched the local
-generator’s output byte for byte, and the generated C object compiled.
+Backport `6e8e123df1d8` to the checked-out **Linux v7.3.6** tree. On
+RTL8922D, switching from single-band to dual-band operation can leave
+the coexistence driver reporting DBCC disabled to firmware. In a host
+test of the local driver code, a `2+0 → 1+1 → 0+2` transition produced
+`0 → 0 → 0` before the patch and the expected `0 → 1 → 0` afterward. The
+patch applies cleanly and the patched driver object compiles.
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `netlink: specs: devlink:`. **Verb** `complete`.
-The stated intent is to describe two existing attributes missing from
-the port-function nest. |
-| 1.2 | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable Cc
-trailers. |
-| 1.3 | The author reports that YNL fails to decode port-get replies
-carrying a peer handle or maximum I/O event-queue count. The body
-identifies `5af3e3876d56` as the origin of the queue-count omission and
-gives the exception for attribute 6. It names mlx5 subfunctions and
-virtual functions, gives no affected release number, and describes the
-policy rewrite as subsequent work. |
-| 1.4 | This is a functional fix under a descriptive subject. An unknown
-attribute aborts strict YNL decoding of the reply. I reproduced that
-behavior separately for each attribute. |
+- **1.1 Record:** The subsystem is `wifi: rtw89: coex`, the verb is
+  `set`, and the intent is to mark dual-band concurrent operation
+  enabled whenever the driver selects a dual-band-active mode.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link:` to the [original submission](ht
+  tps://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com).
+- **1.3 Record:** The author describes an omitted write that preserves a
+  previous DBCC value. The message gives no affected version, crash,
+  measured radio symptom, or reproduction procedure.
+- **1.4 Record:** This is an explicit correctness fix. The word `set`
+  describes the missing operation on an existing field.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | `Documentation/netlink/specs/devlink.yaml` **+8/−0**,
-`net/devlink/netlink_gen.c` **+10/−1**, `net/devlink/netlink_gen.h`
-**+2/−1**. Total **+20/−2**. One spec and its two generated artifacts
-change. No function body changes. |
-| 2.2 | **YAML:** the list ending at `caps` gains `devlink` as a `dl-
-nested-devlink` nest and `max-io-eqs` as `u32`. **C:** a peer-handle
-policy is generated and the port-function policy gains entries for IDs 5
-and 6. **Header:** the new policy is declared and the port-function
-array bound grows to `DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1`. |
-| 2.3 | **Protocol-description mismatch.** The kernel’s UAPI and reply
-formatter already support both fields. The old spec gives YNL no mapping
-for either ID. The new entries supply the existing wire types at the
-correct positions. |
-| 2.4 | The fix is narrow and its correctness is directly testable. The
-generated policy also participates in `port-set` request validation, so
-there is a kernel-side effect. The local setter still performs its own
-strict nested parse, omits the output-only peer field from its input
-policy, and checks support before setting the queue count. Regression
-risk is low. |
+- **2.1 Record:** One hunk in `_update_wl_mlo_info()` changes
+  `drivers/net/wireless/realtek/rtw89/coex.c` by **+2/−0**. One line is
+  blank. The other assigns `wl_rinfo->dbcc_en = 1`.
+- **2.2 Record:** During a normal role update, the shared 1+1, 2+2, and
+  legacy DBCC branch selects the arbitration band and 2.4 GHz PHY.
+  Previously it then exited with the old `dbcc_en`. The patch sets it
+  before `break`, covering all three arbitration-band outcomes. The
+  single-band branches already write zero. [Local mode
+  switch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7336)
+- **2.3 Record:** This is a stale-state logic bug. When the old value is
+  zero, the caller also misses the transition because it compares the
+  value before and after the update. [Change
+  detection](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7691)
+- **2.4 Record:** The assignment agrees with
+  `rtw89_get_active_phy_bitmap()`, which identifies both PHYs as active
+  for exactly these four case labels when device DBCC is enabled. One
+  qualification is that the role-field comment mentions 2.4 GHz, while
+  the patch follows the hardware mode even when neither band is at 2.4
+  GHz. Firmware behavior in that case was not hardware-tested. [Active-
+  PHY helper](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:9172) · [Role-field
+  comment](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:2094)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `0b7a2721e36c` as introducing the peer-handle
-UAPI and `f2f9dd164db0` as introducing the spec and generated policy
-ending at `caps`. Both first appeared in v6.7, so the peer handle was
-missing from the spec at its introduction. `5af3e3876d56` added the
-queue-count field in v6.10. All three commits are ancestors of this
-checkout. |
-| 3.2 | There is no formal `Fixes:` trailer. I followed the body
-reference anyway. `5af3e3876d56` added the UAPI enum entry, reply
-emission, handwritten input policy, and setter support. Its diff did not
-update `devlink.yaml`. The current local spec confirms the omission
-persisted. |
-| 3.3 | This was patch 4 in a series. The relevant preceding change
-defined `dl-nested-devlink`, which is present locally through
-`d9a8d1dc40a6`. The following change, `3ec610a6bb12`, converts the
-setter to generated policy. The decoder test passed without that
-conversion. |
-| 3.4 | `MAINTAINERS` lists Jakub Kicinski as a general networking
-maintainer and Jiri Pirko as the devlink maintainer. Path-limited author
-history shows Kicinski also authored the initial partial devlink spec,
-`74bf6477c18b`, and related spec corrections. |
-| 3.5 | The reusable nested-handle type, both UAPI constants, and the
-generated index-range validator exist in v7.3.6. Applying, regenerating,
-and compiling the candidate independently confirmed that no additional
-patch is needed here. |
+- **3.1 Record:** Blame traces the switch to `ccd57356f311`, but its
+  original dual-band branch **did write** `dbcc_en`. Commit
+  `af7f59e8e876` (“Add Wi-Fi role info version 10”) removed both sides
+  of that assignment. Ancestry checks place the regression in
+  **v7.3-rc1**, first released in **v7.3**, and present at local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` trailer. Comparing the original
+  implementation with the role-info v10 diff independently identifies
+  the regression.
+- **3.3 Record:** Local file history includes role-notification
+  restructuring and firmware-format updates. The candidate was submitted
+  as patch 10/15. Its one assignment stands alone.
+- **3.4 Record:** Ching-Te Ku authored both the original MLO logic and
+  the role-info v10 change, along with other coexistence fixes in the
+  same submission. `MAINTAINERS` lists the second signatory, Ping-Ke
+  Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:23044)
+- **3.5 Record:** The field, switch cases, change detector, and firmware
+  encoder all exist locally. A later upstream change, `57dc6b251419`,
+  sets a separate `rf_combination` field. It supplies no prerequisite
+  for this assignment.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch ID. It found v1 **4/8** on September
-10 and v2 **4/9** on September 15, 2026. The v2 submission records no
-change to this patch. The automated review suggested origin tags for
-stable tracking, a description for `max-io-eqs`, and noted the inherited
-`netns-id` signedness issue. I found no NAK in either retrieved patch
-discussion. [v1 submission](https://lore.kernel.org/netdev/2026091020031
-2.2665792-5-kuba@kernel.org/) · [v2 submission](https://lore.kernel.org/
-netdev/20260915161341.1053476-5-kuba@kernel.org/) · [v2 review](https://
-lore.kernel.org/netdev/178958612108.22033.8567015919160539222@kernel.org
-/) |
-| 4.2 | `b4 dig -w` confirmed that netdev, Jiri Pirko, the networking
-maintainers, Donald Hunter, and NVIDIA recipients were included. The
-retrieved patch replies were automated. I found no independent human
-review or test endorsement for this patch. |
-| 4.3 | The commit link leads to the submission. An archive search for
-the decoder error returned the patch discussions. I found no separate
-user report or affected-user count. Local decoder testing independently
-confirmed the symptom. |
-| 4.4 | The cover letter and patches 3–5 establish the dependency
-direction. Patch 3 supplies the nested-handle description. Patch 4 fixes
-decoding. Patch 5 separates writable attributes and replaces the
-handwritten setter policy. [Series cover letter](https://lore.kernel.org
-/netdev/20260915161341.1053476-1-kuba@kernel.org/) · [Setter conversion]
-(https://lore.kernel.org/netdev/20260915161341.1053476-6-
-kuba@kernel.org/) |
-| 4.5 | The v1 automated reviewer explicitly suggested tags so affected
-stable trees would pick up the fix. Searches of the stable archive by
-subject and by attribute names returned no matches. I found no separate
-maintainer nomination or objection there. [v1 review](https://lore.kerne
-l.org/netdev/178915747642.219967.2565421837062696358@kernel.org/) |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found v1, dated September 16, 2026. The retrieved 17-message
+  thread contains the cover letter, 15 patches, and one maintainer reply
+  confirming series application. It contains no patch-specific
+  objection, test result, or stable nomination. [Submission](https://pat
+  ch.msgid.link/20260916072238.62574-11-pkshih@realtek.com) · [Series
+  thread](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.2 Record:** Ping-Ke Shih sent the patch to `linux-
+  wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
+  thread establishes maintainer involvement. It carries no independent
+  `Reviewed-by` or `Tested-by`.
+- **4.3 Record:** Searches for the subject and stale-value description
+  found the submission. I found no separate bug report, affected-user
+  count, or measured Wi-Fi or Bluetooth symptom.
+- **4.4 Record:** The cover letter identifies RTL8922DE coexistence as
+  the series target. Neighboring patches concern firmware commands,
+  reports, and radio policy. The isolated build and test below used just
+  patch 10.
+- **4.5 Record:** Two targeted stable-list searches returned no matching
+  discussion. That result carries no weight in the technical verdict.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | The changed C objects are `devlink_dl_port_function_nl_policy`
-and the new `devlink_dl_nested_devlink_nl_policy`. The validation
-function visible in the diff context is untouched. |
-| 5.2 | On input, `devlink_port_set_nl_policy` references the generated
-port-function policy. On output, both `devlink_nl_port_get_doit()` and
-the dump callback `devlink_nl_port_get_dump_one()` use
-`devlink_nl_port_fill()`. The notification and port-creation reply paths
-also reuse that formatter. |
-| 5.3 | `devlink_nl_port_function_attrs_put()` calls
-`devlink_port_fn_max_io_eqs_fill()`, which writes a `u32` when the
-driver getter succeeds. It also calls
-`devlink_rel_devlink_handle_put()`, which emits a nested handle when the
-peer relation resolves. The formatter checks both on each fill. Their
-presence in the reply is conditional. |
-| 5.4 | A userspace `DEVLINK_CMD_PORT_GET` request reaches the single-
-port or dump handler, then the common formatter. Neither GET operation
-has an admin-permission flag. YNL decodes the returned attributes using
-the operation’s attribute set and recursively enters `dl-port-function`.
-An unprivileged reader with visibility of an affected port can encounter
-the error. |
-| 5.5 | The local spec already uses `dl-nested-devlink` for device-level
-`nested-devlink` and for `parent-dev` replies. The candidate reuses that
-representation. Its inherited `netns-id` is `u32`, while the kernel
-emits it with `nla_put_s32()`. The author addressed the negative-
-sentinel display issue separately in the series discussion. [Author’s re
-sponse](https://lore.kernel.org/netdev/20260917182146.228f838f@kernel.or
-g/) |
+- **5.1 Record:** `_update_wl_mlo_info()` is the only modified function.
+- **5.2 Record:** Its only direct caller is `_update_wl_info()`, gated
+  by `BTC_FEAT_MLO_SUPPORT`. RTL8922D sets that bit.
+  [Caller](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7693) · [RTL8922D
+  feature mask](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775)
+- **5.3 Record:** The function queries each hardware band's channel
+  context and calls `_update_wl_link_mode()`. That helper updates the
+  link classification. On returning to the notification path, the driver
+  sends `CXDRVINFO_ROLE`. The RTL8922D v10 encoder copies `r->dbcc_en`
+  directly into the firmware command. [Role
+  notification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9221) · [Firmware
+  payload](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:6626)
+- **5.4 Record:** A normal station association reaches the change
+  through mac80211’s `vif_cfg_changed`, the station-association helpers,
+  `rtw89_core_sta_link_assoc()`, and `BTC_ROLE_MSTS_STA_CONN_END`. That
+  notification refreshes role information. The local channel selector
+  returns 1+1 when both hardware-band bits are active and neither PHY is
+  forced. [Association callback](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/mac80211.c:709) · [Connection
+  notification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:5957) · [Mode
+  selection](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/chan.c:478)
+- **5.5 Record:** Both single-band branches explicitly clear the field,
+  and the non-MLO sibling explicitly copies the device DBCC state. The
+  local pre-AGC policy also reads the role field. [Non-MLO
+  assignment](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7451) · [Pre-AGC
+  decision](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:6284)
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local UAPI defines IDs 5 and 6, the formatter emits them, and the
-local spec stops at ID 4. [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:738) · [Port-function
-spec](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:960) · [Reply
-formatter](/home/sasha/linux-cve/net/devlink/port.c:453) |
-| 6.2 | `git apply --check --verbose` passed for all three files. Only
-the YAML hunk moved, by 13 lines. I applied the exact diff to a
-temporary copy, regenerated the C and header with this checkout’s
-generator, compared both byte for byte, and compiled `netlink_gen.o`. No
-backport adjustments were necessary. |
-| 6.3 | Related local fixes describe other nests. None adds either field
-to `dl-port-function`. The unmodified local decoder raised the expected
-exceptions for both IDs, ruling out an equivalent fix for this path. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The affected branch is present and exits without
+  writing the field. [Local branch exit](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7395)
+- **6.2 Record:** Worktree and index apply checks passed. Git located
+  the hunk with a 62-line offset. No edit or prerequisite patch was
+  needed.
+- **6.3 Record:** File-scoped history searches and direct inspection
+  found no equivalent correction. The pre-patch test independently
+  confirmed the stale zero.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** — devlink is a networking device-management
-interface. The affected operation reads port information. The failure
-affects clients decoding that information. |
-| 7.2 | The last 20 path-limited `net/devlink/` commits include active
-work on port attributes, resource reporting, rate management, and
-reference leaks. Blame and the release ancestry checks establish the age
-of this particular mismatch. |
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected code
+  controls Wi-Fi/Bluetooth coexistence in the Realtek rtw89 driver. The
+  local tree exposes RTL8922DE support through `CONFIG_RTW89_8922DE`.
+  [Driver configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
+- **7.2 Record:** The most recent 20 driver commits show active
+  development, including RTL8922DE enablement, coexistence fixes, and
+  firmware handling.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run spec-driven YNL against devlink ports
-exposing one of these fields. The mlx5 PF/VF and SF operation tables
-both register the queue-count getter, and the mlx5 SF code establishes
-peer devlink relations. The devlink subsystem is gated by
-`CONFIG_NET_DEVLINK`. [mlx5 port operations](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c:132) ·
-[SF peer registration](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c:474) |
-| 8.2 | The trigger is an ordinary GET or dump containing either field,
-decoded with unknown attributes treated as errors. It is deterministic
-for that payload. Device capabilities and peer registration determine
-which fields appear. YNL’s permissive mode can instead return an
-`UnknownAttr` entry. [YNL decoder](/home/sasha/linux-
-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 8.3 | **MEDIUM** — one valid field can abort the port query or dump in
-userspace. The observed failure was a decoder exception. The
-investigation found no kernel crash, corruption, or security impact. |
-| 8.4 | **Benefit is high for affected tooling; regression risk is
-low.** The change restores a routine management operation, matches the
-existing wire format, and passes focused before-and-after tests. The
-principal risk is the enlarged request-validation policy. The
-handwritten setter continues to enforce the writable subset. [Generated
-request policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:93) ·
-[Setter validation](/home/sasha/linux-cve/net/devlink/port.c:781) |
+- **8.1 Record:** The verified population is RTL8922D-based hardware
+  using the MLO-aware coexistence path, including RTL8922DE. The
+  checkout’s build configuration has rtw89 disabled, so I compiled the
+  patched object separately.
+- **8.2 Record:** The concrete trigger is a role refresh in dual-band
+  mode after the role flag was clear. Association supplies a normal
+  path. Direct `NL80211_CMD_CONNECT` requires `CAP_NET_ADMIN` in the
+  relevant namespace. Trigger frequency in the field is unknown.
+  [Connect operation](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20115) · [Permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
+- **8.3 Record:** **Medium functional severity.** Affected updates can
+  send a false DBCC value to firmware and skip setting the DBCC-change
+  flags. The evidence establishes these driver failures. Packet loss,
+  audio dropouts, crashes, and security impact remain unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** One
+  assignment corrects a reproducible hardware-control error. The
+  remaining uncertainty is firmware interpretation with no 2.4 GHz link
+  or no assigned channel context. The local selector can default to 1+1
+  with no active contexts, so the test establishes mode consistency
+  there, not a measured radio outcome.
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The evidence for backporting is the reproduced user-
-visible failure, matching on-wire types, available prerequisite, clean
-application, exact regeneration, and successful object build. The
-limiting factors are the hardware-dependent reach, the change to
-generated input validation, and the inherited namespace-ID signedness
-issue. I tested representative encoded replies offline. Live mlx5
-behavior and the number of affected installations remain unverified.
+- **9.1 Record:** Evidence for backporting includes a reachable local
+  regression, incorrect firmware-command contents, a clean application,
+  a successful object build, and a passing before/after logic test. The
+  limiting evidence is the absence of an on-device test or quantified
+  radio symptom, particularly for the no-2.4 GHz case.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The local decoder failed before
-and returned the expected values after. Generated artifacts matched and
-the C object compiled. |
-| Fixes a real user-visible bug | PASS | A valid peer handle or queue
-count independently caused a strict YNL read to fail. |
-| Important issue | PASS | Loss of a normal port-management query or
-dump qualifies as a functional failure under the local stable rules.
-Severity is medium. |
-| Small and contained | PASS | 20 additions and 2 deletions across one
-spec and its generated C and header. |
-| No new feature or API | PASS | Both UAPI values, their wire types, and
-the kernel emitters predate the candidate. |
-| Applies to this tree | PASS | Exact patch applied to v7.3.6 with a
-YAML line offset only. |
+| Obviously correct and tested | PASS | The assignment matches the
+active-PHY helper. The patched code passed all 144 host cases. |
+| Fixes a real bug affecting users | PASS | An ordinary association can
+propagate the stale value into an RTL8922D firmware command. |
+| Important issue | PASS | Incorrect coexistence control state reaches
+firmware and suppresses transition handling. Severity is medium. |
+| Small and contained | PASS | One executable line in one existing
+switch branch. |
+| No new feature or API | PASS | The patch writes an existing field in
+an existing firmware interface. |
+| Applies to this tree | PASS | Both apply checks and the isolated
+`coex.o` build succeeded. |
 
-**9.3 Record:** The documentation/specification correction category
-applies. The machine-readable spec also drives executable decoding and
-kernel policy generation, so the functional tests matter.
-
-**9.4 Record:** The candidate fixes the demonstrated failure on this
-checkout as a standalone backport.
+- **9.3 Record:** No exception category is needed. This corrects driver
+  logic for supported hardware.
+- **9.4 Record:** The verified firmware-state error and the narrow,
+  tested correction justify backporting the candidate by itself to
+  v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified HEAD with `git describe`, `git rev-parse`, and the
-Makefile version fields. Located the candidate by path-limited subject
-search and read its complete commit object and trailers. The matching
-project directory had no memory index. |
-| 2 | Read the full candidate diff and `--numstat`, then checked each
-schema field, array bound, and policy entry against the local UAPI and
-handwritten setter. |
-| 3 | Ran line-limited blame on the YAML, generated C/header, and UAPI
-enum. Inspected `0b7a2721e36c`, `f2f9dd164db0`, `5af3e3876d56`, the
-local nested-handle prerequisite, and the subsequent setter conversion.
-Used `merge-base --is-ancestor` for release boundaries and local
-presence. Checked file and author history and `MAINTAINERS`. |
-| 4 | The initial `b4` lookup received HTTP 503; the retry matched the
-patch ID. Ran `b4 dig -a`, `-w`, and `-m` separately after the tool
-rejected combining them. Read both revisions’ replies and the v2 series
-mailbox. Direct web requests failed, including HTTP 403 on the stable
-archive. Public-inbox mailbox searches retrieved the netdev discussions
-and returned no matches for the two stable queries. |
-| 5 | Semcode was unavailable. Used symbol searches and direct source
-reads to trace GET, dump, notifications, port creation, setters, mlx5
-callbacks, peer-handle encoding, Generic Netlink permissions, and YNL
-reply decoding. Checked sibling nests and the signed namespace-ID
-emitter. |
-| 6 | Checked relevant tracked files against HEAD. Ran a dry
-application, applied the candidate under `/tmp`, validated the spec,
-regenerated and compared both generated artifacts, and built the patched
-x86-64 object. The reviewed checkout files remained clean. |
-| 7 | Checked subsystem ownership, Kbuild gating, and the 20 most recent
-devlink commits. |
-| 8 | Fed the local decoder two encoded port-function replies
-independently. Before the patch, IDs 5 and 6 each raised the unknown-
-attribute exception. Afterward, ID 5 yielded the expected bus/device
-handle and ID 6 yielded `32`. Checked strict and permissive handling in
-source. No live hardware or full-kernel runtime test was performed. |
-| 9 | Checked the findings against the checkout’s stable rules and
-confirmed upstream ancestry. The decision rests on the local failure,
-fix, and applicability tests. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 1 | Checked the repository root, Makefile version, `git describe`,
+commit object, body, and trailers. The exact upstream subject and diff
+matched `6e8e123df1d8` on `origin/master`. |
+| 2 | Compared the supplied before/after blobs, inspected `git show
+--numstat` and the full local switch, and checked the active-PHY helper
+and field comments. Confirmed +2/−0 and the four affected case labels. |
+| 3 | Ran line-limited blame, inspected `ccd57356f311` and
+`af7f59e8e876`, and checked release ancestry with `git merge-base --is-
+ancestor`. Reviewed file-scoped, author-scoped, and follow-up history.
+These checks distinguish the original working implementation from the
+v7.3 regression. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
+web/raw fetches failed and initial `b4` lookups returned some HTTP 503s.
+Both the saved `b4` mailbox and an independent `lei` fetch recovered 17
+messages. Read the submission, cover letter, and reply. Targeted `lei`
+searches found only the submission in the general archive and no stable-
+list match. |
+| 5 | Semcode was unavailable. Traced callers, callees, feature masks,
+channel selection, role change flags, pre-AGC, and the firmware encoder
+with source searches and direct reads. |
+| 6 | Checked local ancestry, worktree and index applicability, file
+history, and assignment history. Built the patched `coex.o` against the
+checkout’s prepared headers in a temporary directory. The driver sources
+still matched `HEAD`. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, chip data,
+and the 20 most recent driver commits. |
+| 8 | Checked the connect permission in nl80211 and generic netlink. Ran
+the original and patched MLO functions with mocked channel queries
+against the local active-PHY helper: nine mode values, two prior flag
+values, two hardware-band arguments, and four channel arrangements. **32
+of 144 mismatched before the patch; zero mismatched afterward.** The
+explicit single→dual→single sequence also passed. An initial harness
+build needed the local link-mode enum and kernel-compatible compiler
+flags. The corrected harness ran successfully. |
+| 9 | Compared the results with the checked-out stable rules.
+**Unverified:** on-device firmware behavior, field incidence, and radio-
+level symptoms. None is assumed in the verdict. |
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml |  8 ++++++++
- net/devlink/netlink_gen.c                | 11 ++++++++++-
- net/devlink/netlink_gen.h                |  3 ++-
- 3 files changed, 20 insertions(+), 2 deletions(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 5a01304ef9715..7a7b6208c78ff 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -992,6 +992,14 @@ attribute-sets:
-         type: bitfield32
-         enum: port-fn-attr-cap
-         enum-as-flags: true
-+      -
-+        name: devlink
-+        type: nest
-+        nested-attributes: dl-nested-devlink
-+        doc: Handle of the peer devlink instance instantiated for this function.
-+      -
-+        name: max-io-eqs
-+        type: u32
- 
-   -
-     name: dl-dpipe-tables
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index 30f01901b5877..17d1edcdb935e 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -46,17 +46,26 @@ devlink_attr_param_type_validate(const struct nlattr *attr,
- }
- 
- /* Common nested types */
-+const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
-+	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
-+	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
-+};
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index b1834e7109e8b..5ef548339d2ad 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -7403,6 +7403,8 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
+ 			wl_rinfo->pta_req_band = RTW89_MAC_0;
+ 			wl_rinfo->dbcc_2g_phy = RTW89_PHY_0;
+ 		}
 +
- const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- };
- 
--const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1] = {
-+const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1] = {
- 	[DEVLINK_PORT_FUNCTION_ATTR_HW_ADDR] = { .type = NLA_BINARY, },
- 	[DEVLINK_PORT_FN_ATTR_STATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_OPSTATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_CAPS] = NLA_POLICY_BITFIELD32(15),
-+	[DEVLINK_PORT_FN_ATTR_DEVLINK] = NLA_POLICY_NESTED(devlink_dl_nested_devlink_nl_policy),
-+	[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS] = { .type = NLA_U32, },
- };
- 
- const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1] = {
-diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
-index a70e0e4769aa5..75572a9a23f6f 100644
---- a/net/devlink/netlink_gen.h
-+++ b/net/devlink/netlink_gen.h
-@@ -13,8 +13,9 @@
- #include <uapi/linux/devlink.h>
- 
- /* Common nested types */
-+extern const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1];
- extern const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1];
--extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1];
-+extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1];
- extern const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1];
- extern const struct nla_policy devlink_dl_selftest_id_nl_policy[DEVLINK_ATTR_SELFTEST_ID_FLASH + 1];
++		wl_rinfo->dbcc_en = 1; /* two HW-band both active */
+ 		break;
+ 	}
  
 -- 
 2.53.0
