@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797957483;
-	b=dAMjn7Us7Q7OKBnAz1Ss5hMlv4Uovg+ZZ1RG9M+PmzKJ2cadVjuTvRVbMXl+m9ZdlxoY
-	 VaWt3xkh2i0mu1fgLzwqlgxNe7QtjAflaSHUT/PiseQEweBVMNNGDnbAd9TcbdplWTZWe
-	 eQBA1La1EL9e+GgGsJYnC3uQbhSSUn1erSHQIRLP5tCjf2QF44oYDORY1IS8YinCmNc0p
-	 +0Ik5VVVF8q9mQ96auNOnuwoE3NooxnuVFggv10n1ZTK4sRvzVw9Uu0nPX1X2iUXYFFy3
-	 rDS9nKCgk6vxuaCr4fIr3exmTKXLA+ALJYkGf8JCS0v6NvQT+wdds83uudXLwQdwVhQ==
+	b=QAH4+BLbQy+p5VCP/i3KTIrS+NNLnASsYrisfQvI6D52SsckWV2h4abb26TEMsnPQieI
+	 usPd38fhIYx9dz5ePNbrK4DJcgjCVC9GiYGd7NagIOKFFIGiv+YuJ11Q6qNtMwX+cr+Nt
+	 bjnS8FcK3KzlOhdBMBjCKgrqIQyCD1YOKF1R8GngLhCEBtMPPBp4Mp+F12vYVgTliOLpq
+	 zNsUgFH1q1jtBqPKVHKOw+nWWIXcx7qZFIgc46w/0f379kFxSsgjo0SRrdCKRTZGC0R1j
+	 aaz2Q/7rMvNM9+mrhW/0zCzZldwhQrjn0n2NyLK0hNYUTrE5BlwWXIqA1ATVMtOKpgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797957483;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nrzsc78BFGCJp0zbCMgcHNGXBxTE1zbIMm7GkMY6srE=;
-	b=DhdqOKBOj3EKdgp6vJqC0IDbuRvQ2VUNWFlv7IdvNKwD7WzFEv1f2FwmCLJ/cgFvi7dH
-	 VAejEbxqsnhbNv20iRcbUZ+QxvKZZ22EC44eZfykzIBr6sR3lL27BVAJPhyzTeYEG+In0
-	 vD4x6gRhl2ccg7ZKGMJtpUYb2HuVY/xF/OIpK+87asBtI+8d1pttRLDWeRRfnTpR6ILdC
-	 nY+5h4Fqz8Rmh5IuA/qbwVUB0tR4ivRZTo+0VcG1XUaF7RmO7uDoMN+O4pAHDEJNiVU/U
-	 IcwDPdQ+5F97uWJbh+wlPE6Mv4f0cur7gg/0nFRp10Wtyj2bZ5fTPuL2lWOUKUELmVQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0AbAjso7xCcFjykHu1zSph1a9EyhQSfmqxfK3xfOYtI=;
+	b=kRZL34fQOicR3nsJGkI91ozhk10GZKQBVCIL0to/TXeUbmsU4pxAZiIic/NYm2FkFSEm
+	 0wbiQI81UNbQKX1AW5ncFBnP3qXJx3Z/PXmZEqiaPMTF656/vju5aZFiBjlEM0DbUksrM
+	 byS59jZn+pZazu8lycmmYJsnMNJFaKtuxIUfEPytZmvsTjAiL28NMlxoo+RtzCsZm8J8i
+	 kmqwgTESH+oQKp2hmg5bM0c5l3jxlMpuNKInohW5kjnvz0SPUpijwbgeXKusgf6SZ5RnO
+	 Qa/ZwyFnCqtElrLS0ijGFvUuWkxKWtfmPpWnfw+Sn7ZhL6zJf6QAieuKgshJjLY0gag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZ0utOA8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DVIEFe/Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD90606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB529606A337
 	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZ0utOA8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAECF1F000D9;
-	Tue, 22 Dec 2026 16:38:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIEFe/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1F31F000DB;
+	Tue, 22 Dec 2026 16:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797957483;
-	bh=nrzsc78BFGCJp0zbCMgcHNGXBxTE1zbIMm7GkMY6srE=;
-	h=From:To:Cc:Subject:Date;
-	b=KZ0utOA8yPFA+Wxm2LkNLuF3yMrxeX/vXQV+oM43rlKSLmat4xZZvJnYoA1uc/8yW
-	 Nx8C/gDKuJCakOJx9zhBkt5/JT3HC2qRrAw2vR/3vrjBmW82FfOFUoALDAciHzA8LN
-	 B59HrX797A7ZU30BHcYGCe4QPxS6Sxwtk7BXOZs9+fAJq/ygErifcX/EWiA8ERNrSb
-	 nRCwCQY5mi8EOtT87CBcWdXjcElwMbhKiDzDx9sPwYvZCYnYvJOzfAawuqLXfbdmuJ
-	 BAYKWQUuRLmxt5Sv6vMNO4q1lhz6K5vQ0oh7Yh4uAL4i8Bnoi/Wu59YiSlFmMxXHKb
-	 2cwjq3rX3dejg==
+	bh=0AbAjso7xCcFjykHu1zSph1a9EyhQSfmqxfK3xfOYtI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DVIEFe/YNyLCTonEckg1YNjAjl0UkvrQpNkTo8mIdKNNztIEPNTbmbHoxi/1/bF0P
+	 tK8SJi/NPKTQM0kjdc03iL4Oi7gWvTkFFo9sOTao3VIv0dT603me4uiY1bXfjXgBIH
+	 wAEAjUgaGfXBAGDveyyxOXH+Ro5MbSKrO0nd/s4DidgVq8jq55b9OpaCJ4Nw7WdsPm
+	 3tqRZs8BvnRfpq5JhuQVh0ayA7q7lQK7DOXMete+EuBJt/JayNgvmHowebmu9v1EJs
+	 tf/cDkIaU8FYf5R+0nmemdxOxNGiNgxxCOYUNZe185JDt3jLGTa/3HDsa25Lbp3GdJ
+	 Sk4gfNuA6P+VA==
 From: Jakub Kicinski <kuba@kernel.org>
 To: davem@davemloft.net
 Cc: netdev@vger.kernel.org,
@@ -46,11 +46,21 @@ Cc: netdev@vger.kernel.org,
 	pabeni@redhat.com,
 	andrew+netdev@lunn.ch,
 	horms@kernel.org,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH net 0/4] net: add missing netif_device_present() checks
-Date: Tue, 22 Dec 2026 08:37:49 -0800
-Message-ID: <20261222163753.84577-1-kuba@kernel.org>
+	Jakub Kicinski <kuba@kernel.org>,
+	willemb@google.com,
+	razor@blackwall.org,
+	daniel@iogearbox.net,
+	sdf.kernel@gmail.com,
+	bobbyeshleman@meta.com,
+	xuanzhuo@linux.alibaba.com,
+	amritha.nambiar@intel.com,
+	michael.chan@broadcom.com
+Subject: [PATCH net 1/4] netdev: qstats: check netif_device_present()
+Date: Tue, 22 Dec 2026 08:37:50 -0800
+Message-ID: <20261222163753.84577-2-kuba@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222163753.84577-1-kuba@kernel.org>
+References: <20261222163753.84577-1-kuba@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,32 +72,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Someone at Meta reported that their machine crashed while playing
-with switchdev modes on mlx5. Crash came from our stats collection
-daemon which was trying to get qstats at the same time as the user
-was changing the switchdev mode.
+Switching the mlx5 eswitch mode re-inits the registered uplink netdev.
+Neither rtnl nor the instance lock are held the entire time, so
+a user request may hit a half-initialized device. The expectation
+appears to be that detaching the netdev blocks any user request.
+Check netif_device_present() in qstats.
 
-While, ideally, the driver should not be using the detached device
-state as a way to work around locking problems (I think that's
-what's happening here?) most of net's driver facing APIs already
-check that the device is present. So qstats not checking feels
-like a legitimate gap.
+We've seen the following crash during development when monitoring
+system tried to poll qstats while something else was changing eswitch
+mode:
 
-Patch 1 fixes qstats. I asked a bot to find similar bugs in
-other APIs, patches 2-4 fix the bugs it found. There's arguably
-more gaps but not as clear cut as these 4.
+  BUG: kernel NULL pointer dereference, address: 0000000000000368
+  RIP: 0010:mlx5e_is_uplink_rep+0xc/0x40
+  Call Trace:
+   mlx5e_get_queue_stats_rx+0x1d/0xb0
+   netdev_nl_stats_queue+0x248/0x2c0
+   netdev_nl_qstats_get_dump_one+0x2cb/0x360
+   netdev_nl_qstats_get_dumpit+0xae/0x220
+   genl_dumpit+0x3e/0x60
+   netlink_dump+0x24e/0x510
+   __netlink_dump_start+0x27d/0x340
+   genl_family_rcv_msg_dumpit+0x9c/0xc0
+   genl_rcv_msg+0x156/0x200
+   netlink_rcv_skb+0x129/0x170
+   genl_rcv+0x24/0x40
+   netlink_unicast+0x291/0x3c0
+   netlink_sendmsg+0x308/0x3a0
+   __sys_sendto+0x143/0x1b0
 
-Jakub Kicinski (4):
-  netdev: qstats: check netif_device_present()
-  net-sysfs: check netif_device_present() in tx_maxrate_store()
-  dcbnl: check netif_device_present()
-  rtnetlink: check netif_device_present() for bridge SELF ops
+Same crash was reproduced on net-next. Let's block requests to detached
+devices like most of rtnl, ethtool etc already do.
 
- net/core/net-sysfs.c   |  4 +++-
+A small refactor is needed because we want to make sure the user requests
+which ask for a specific ifindex get a -ENODEV, while full dump quietly
+skips over such devices.
+
+Tested on CX7 HW.
+
+Fixes: af7b3b4adda5 ("eth: bnxt: support per-queue statistics")
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+---
+CC: willemb@google.com
+CC: razor@blackwall.org
+CC: daniel@iogearbox.net
+CC: sdf.kernel@gmail.com
+CC: bobbyeshleman@meta.com
+CC: xuanzhuo@linux.alibaba.com
+CC: amritha.nambiar@intel.com
+CC: michael.chan@broadcom.com
+---
  net/core/netdev-genl.c | 30 +++++++++++++++++-------------
- net/core/rtnetlink.c   |  6 +++++-
- net/dcb/dcbnl.c        |  3 +++
- 4 files changed, 28 insertions(+), 15 deletions(-)
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
+diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
+index d2ccb1090496..97f9d881f43a 100644
+--- a/net/core/netdev-genl.c
++++ b/net/core/netdev-genl.c
+@@ -891,14 +891,20 @@ netdev_nl_stats_by_netdev(struct net_device *netdev, struct sk_buff *rsp,
+ 	return -EMSGSIZE;
+ }
+ 
++static int netdev_nl_qstats_check(struct net_device *netdev)
++{
++	if (!netdev || !netif_device_present(netdev))
++		return -ENODEV;
++	if (!netdev->stat_ops)
++		return -EOPNOTSUPP;
++	return 0;
++}
++
+ static int
+ netdev_nl_qstats_get_dump_one(struct net_device *netdev, unsigned int scope,
+ 			      struct sk_buff *skb, const struct genl_info *info,
+ 			      struct netdev_nl_dump_ctx *ctx)
+ {
+-	if (!netdev->stat_ops)
+-		return 0;
+-
+ 	switch (scope) {
+ 	case 0:
+ 		return netdev_nl_stats_by_netdev(netdev, skb, info);
+@@ -931,20 +937,15 @@ int netdev_nl_qstats_get_dumpit(struct sk_buff *skb,
+ 
+ 	if (ifindex) {
+ 		netdev = netdev_get_by_index_lock_ops_compat(net, ifindex);
+-		if (!netdev) {
++		err = netdev_nl_qstats_check(netdev);
++		if (err)
+ 			NL_SET_BAD_ATTR(info->extack,
+ 					info->attrs[NETDEV_A_QSTATS_IFINDEX]);
+-			return -ENODEV;
+-		}
+-		if (netdev->stat_ops) {
++		else
+ 			err = netdev_nl_qstats_get_dump_one(netdev, scope, skb,
+ 							    info, ctx);
+-		} else {
+-			NL_SET_BAD_ATTR(info->extack,
+-					info->attrs[NETDEV_A_QSTATS_IFINDEX]);
+-			err = -EOPNOTSUPP;
+-		}
+-		netdev_unlock_ops_compat(netdev);
++		if (netdev)
++			netdev_unlock_ops_compat(netdev);
+ 		return err;
+ 	}
+ 
+@@ -955,6 +956,9 @@ int netdev_nl_qstats_get_dumpit(struct sk_buff *skb,
+ 			ctx->rxq_idx = 0;
+ 			ctx->txq_idx = 0;
+ 		}
++		if (netdev_nl_qstats_check(netdev))
++			continue;
++
+ 		err = netdev_nl_qstats_get_dump_one(netdev, scope, skb,
+ 						    info, ctx);
+ 		if (err < 0)
 -- 
 2.56.1
+
