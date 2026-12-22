@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906812;
-	b=TD9STd0yb+hCXhXOLHF87zrK3x3vg780SwDMEIzg2QJdaEbaULYYI+JFmzQJPJJnrmMi
-	 6Af/1jwMnondWRsinYKwJ5anAxK5Bk9pLGIpgCoYhR2XLEfSE27HaTg0tNBtU/sQ71IQ9
-	 moZUyLd7efgO+lMahURV9g5zM1hf0jo0F37A7Gc+3F601N8GKkH2+a2z2hOFFNACI8ycJ
-	 RcDqfXeVC8k7SieXsgwyYoh1cCpUY0Dr9MXtQRbcTVyItXitHVjjEaNRhrZ4eTu3LydLi
-	 x1Ss2cugVnvvB+uGPZkTguZGat6vCp2hH0nNspS1yyR0xPJVf0PG24A7lV1Dwqm9vZA==
+	t=1797906848;
+	b=TgV8KRh09U0VNO4Sja4j4AkiS+JLtLLpMUT5xzJ7W0cW0pYu1OVTvNUDeHKn2fhhFsM+
+	 AGnpskAqDg76cyG+TzgLqLFQQ1C/nRctJeKK9MivBbG2iY08D+QxAcyrhOchG/ojUyKlu
+	 4fKabzq38FNQFHpnOtXafl37l7W34AMoO5ZwCI78s1tw2C80gV059KcuvduWm6/5kxDjB
+	 TIJuZkhUTS9klgQ00XAguEf3CH/47OfqCLi0V0HozHD/LARcdd2HzImSJSOKQ7i9UNY5K
+	 FQwg2IMzYO/ay7fN/dqC7qmpoSBR8g8M4XLI6oIIx7kbUJl8DfRPyhJl9lgMnblSKFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906812;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wROSn5cLqPhxCDkeKAVkKSGFcUS0DwnqTaUha3tfXAk=;
-	b=4w5bB9gekeO6mmQutzuJDW4CovAhqlOjcvltwGtwnOlRDCgBNHi19hp1WA+AMHFxnGaH
-	 +ISvQRmhQVLps9E+hvDpJ8U9mrag6rXs4+AH9J1/HRmlLxPhPlA0vLzvskzPyIrqxBRiM
-	 asHaTezyX9FjPVJZjg7S06lTNV7vKS1PY1CUIGVJjU37mAmMtT6Q8NuaSXpow2j6Uj1qp
-	 3z8OhN19hmWNjM2kdXaAHnJ2BRYku74TcxI0Gc1ki9XF7WtfQnbQsT6nbQoxcIS8zPVhO
-	 nKuv+Nv8yYaGFjJ8YAvz1WN6ygllz4LymA7ADh4RhNCuz+eEe/2pDRkMwbe20K/XaMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906848;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7y7szDe59DD31L7ejrRC49u5MMylnr61HoKNZ8EP6iE=;
+	b=3l3YWQ86eUIpi2Dq3pPiZd779BDCp63oRhHTluxfrd+QRpZmjrMAAyBUkfrXD1HPX/SD
+	 /akEEEaFZIEJgvEsThPrF1pN25lQbVNfb5XAHde8g/YTi7QIiFmGux8CVJ6l7v+nVo/dA
+	 8EoH/q2597i6mflu2T5xFcOXZm3YAx1QlNLmfxht4QrQAbtHlQudmOxx3Er8rBdllywn1
+	 Tyn0p0tU6I/80M6fgCE8ShIurkDJFLoI6I1CI0ASl0mnq55VALfZb/Qwc6I8SA8Ty+ltm
+	 SFf388jti+WephsKROz/LvECUKb1WWHP0W+MJS9j6zT/i7NR7cshYe9FYOLns+q57tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HzdzYUds;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C80E606A31A;
-	Tue, 22 Dec 2026 02:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C80E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQdiQkhh;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B45606A33B;
+	Tue, 22 Dec 2026 02:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B45606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HzdzYUds
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eQdiQkhh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=wROSn5cLqPhxCDkeKAVkKSGFcUS0DwnqTaUha3tfXAk=;
-	b=HzdzYUdsrZnZeanSlKeTX9wtIwmhSn3d0fYAp7vyPhGR//m75lwcp3JMoDMFHY
-	aSnD38kZE26IdFVOe+FwvugjprXsUpZiWSV62W5jN7OPXJ9cL3dUO/MGFCzRw1c+
-	wb0FWXLRm6WH5n6N5z/x/RRUboR6wTXHFquKsdXUJmcjE=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCHvxp34SlruB6MAA--.49111S2;
-	Tue, 22 Dec 2026 10:33:27 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDXkt104SlrqggdAQ--.53075S2;
-	Tue, 22 Dec 2026 10:33:25 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Richard Cochran <richardcochran@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] ptp: idt82p33: avoid deadlock cancelling extts_work under lock
-Date: Tue, 22 Dec 2026 10:33:25 +0800
-Message-ID: <179790680528.243262.10256152203091994006@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797906848; x=1829442848;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7y7szDe59DD31L7ejrRC49u5MMylnr61HoKNZ8EP6iE=;
+  b=eQdiQkhhrOjsj3+D1FFj0vWsm6xpRQug/iz/lF3g+LoBc2guB7ciBw7r
+   5jHOf175PvZxdDhrMs0lVcx39NNllhi2fFSETAOuVT7zglQTAc2N9CL/E
+   5dUUs+DriLbXdVP2xExJ3jChP+nLLi50he8xFzu619qcvvg6Tx8mb0+U4
+   P18fNE1H1r8IYKuoOxx0uC9jTo6fw3w/dT1ighz+LSpVS7h2CQRIjqqxv
+   Qylw2d/yIMVnqyybQDL/43F1tRVD21k+h3EY8TY/8mXj4QfNeGLZdR3CD
+   8ZYkKce6PZGJ7cOiFpZHEHM+zn4hiS3XRpjxe2K1AlVo2xV8ASHh8epz3
+   w==;
+X-CSE-ConnectionGUID: yGxosZYfQX6mt8AE+x5o9Q==
+X-CSE-MsgGUID: IFKFTaEhTQu2YMDt2z7D+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7070751"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7070751"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:34:08 -0800
+X-CSE-ConnectionGUID: iWUpNtS9QJ6PXzFIBht9UA==
+X-CSE-MsgGUID: VJui0Ia4QAqRpogp5D8oYQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18828171"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa006.jf.intel.com with ESMTP; 21 Dec 2026 18:34:01 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfphP-000000000dX-0rWM;
+	Tue, 22 Dec 2026 02:33:59 +0000
+Date: Tue, 22 Dec 2026 03:33:00 +0100
+From: kernel test robot <lkp@intel.com>
+To: Graeme Smecher <gsmecher@t0.technology>, netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	intel-wired-lan@lists.osuosl.org,
+	Joshua Washington <joshwash@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>
+Subject: Re: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy
+ when XSK zero-copy XDP_TX fails
+Message-ID: <20261222032841.dszyqcYG-lkp@intel.com>
+References: <20261221183927.15351-19-gsmecher@t0.technology>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,80 +108,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCHvxp34SlruB6MAA--.49111S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ary7uFyfJrWxKryrJw4xJFb_yoW8urW3pF
-	Zxtas0y3yjvFWUuwsrZa15Aa4UGws0qr1UJry8Kw1IvF1rAF1rJw1rKF4rtF1qgw4qyFW2
-	qr1rAFyfWw10vaUanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUbR6wDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmURfAABsL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221183927.15351-19-gsmecher@t0.technology>
 
-idt82p33_gettime(), idt82p33_adjtime(), and idt82p33_adjtime_workaround()
-acquire idt82p33->lock and call _idt82p33_gettime() ->
-idt82p33_extts_enable_mask(..., false), which calls
-cancel_delayed_work_sync(&idt82p33->extts_work). Meanwhile,
-idt82p33_extts_check() acquires idt82p33->lock, deadlocking if extts
-polling runs while ToD is read or adjusted.
+Hi Graeme,
 
-Use asynchronous cancel_delayed_work() in idt82p33_extts_enable_mask(),
-matching idt82p33_extts_enable(). idt82p33->lock already serializes
-extts_work against _idt82p33_gettime(), and
-idt82p33_ptp_clock_unregister_all() performs cancel_delayed_work_sync()
-outside idt82p33->lock on teardown.
+kernel test robot noticed the following build warnings:
 
-Fixes: ad3cc7760dc4 ("ptp: idt82p33: Add PTP_CLK_REQ_EXTTS support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+[auto build test WARNING on 484e57d2728ce26614e362891e2567e84245eab3]
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+url:    https://github.com/intel-lab-lkp/linux/commits/Graeme-Smecher/i40e-fix-double-free-when-mapping-an-XDP-frame-fails/20261221-113929
+base:   484e57d2728ce26614e362891e2567e84245eab3
+patch link:    https://lore.kernel.org/r/20261221183927.15351-19-gsmecher%40t0.technology
+patch subject: [PATCH net v4 8/9] net: ti: icssg-prueth: free the frame copy when XSK zero-copy XDP_TX fails
+config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261222/20261222032841.dszyqcYG-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222032841.dszyqcYG-lkp@intel.com/reproduce)
 
-Thank you very much for your time and review.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222032841.dszyqcYG-lkp@intel.com/
 
-Best regards,
-Keqin Zhang
+All warnings (new ones prefixed by >>):
 
- drivers/ptp/ptp_idt82p33.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+>> Warning: drivers/net/ethernet/ti/icssg/icssg_common.c:805 function parameter 'is_zc' not described in 'emac_run_xdp'
+>> Warning: drivers/net/ethernet/ti/icssg/icssg_common.c:805 function parameter 'is_zc' not described in 'emac_run_xdp'
 
-diff --git a/drivers/ptp/ptp_idt82p33.c b/drivers/ptp/ptp_idt82p33.c
-index ef141311b6c3..a61fd4ce175c 100644
---- a/drivers/ptp/ptp_idt82p33.c
-+++ b/drivers/ptp/ptp_idt82p33.c
-@@ -327,8 +327,12 @@ static u8 idt82p33_extts_enable_mask(struct idt82p33_channel *channel,
- 	if (extts_mask == 0)
- 		return 0;
- 
--	if (enable == false)
--		cancel_delayed_work_sync(&idt82p33->extts_work);
-+	/* Callers hold idt82p33->lock, which also serializes extts_check();
-+	 * final synchronous cancellation happens in
-+	 * idt82p33_ptp_clock_unregister_all() outside the lock.
-+	 */
-+	if (!enable)
-+		cancel_delayed_work(&idt82p33->extts_work);
- 
- 	for (i = 0; i < MAX_PHC_PLL; i++) {
- 		mask = 1 << i;
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
