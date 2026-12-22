@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955227;
-	b=rfkzxMr0dVuYuWBvw1nQ0H2g7dzf04F/dxBhuG6UXE50SKrtdmzkEUffPOYp0f+TBnEL
-	 pvkQAMSv13tlMW+locCAPN9dZ96qz8k0v8WkC+4VjGlTNJIyNgQE9pKtvKjuu83GkpAg7
-	 LqJ3xOD2z5ljts/O7Hqa4qVrTZzAeV9u872MqlE3G7rNkrEq0ulqn8TmhOLVOqDZlDGsy
-	 bwOmoXJFoFkCvHR3okmEcUZO0wAHBqQQ6cYkPYO84SCx2ZHYwxIlZVIrvDcYHXyG1hDoN
-	 WYqNrW5cZaktxLOSG1vAj7nh2xTPpKERW8Qc/u5FLfzj7njiC5Y8SkXRhI+cGEwOVRw==
+	t=1797956298;
+	b=3k91FSFOC5OwslbXJhW1+VJiMRrnkczvAifBplrVStQb6BL3X3sPDWgJAXkzQ9fagHSO
+	 0X8Q+G9hSIj5qbvCyuokkh8GQwsnOM7kIzOFmMS/sS8eSFU14r4ABA2H38I6VOa5bMkYV
+	 XGznC1xzJGWic3EFc+jR3f3JI+Nyzau2KEEmFPtjpJMttaveHcbgz/nQUxjcS67XA07cu
+	 5L5CtBdD0JYqym1YjS60ybxsuf4IDgl0WCxOp+bp3eGRTtyDilnBVBen3he88v09Co+no
+	 RWJ5sVGX+l2F2OAjc24TjniA9LMltggWLRvcquig3Dc5gGiBv4sP9HqZ5G1k3eO7DUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955227;
-	h=DMARC-Filter:DKIM-Signature:To:Content-Type:User-Agent:Received:From:
-	 Content-Transfer-Encoding:Subject:Date:Mime-Version:X-Lms-Return-Path:
-	 References:Cc:Message-Id:X-Original-From:In-Reply-To;
-	bh=otUs2n6PHsl+T81fTJmlfXdvPeFZ30DV2Ys+V0TF34k=;
-	b=0mI1mYjk5nTMUjoabPkuDlW18+XszS2OirAMUeoJqOkOhHYZwtkDhpfPNjgTTaijWWyA
-	 MHvWN6ur4+QW8oEyJPw31GGjgJTBguXvhz/43Xc+smJqgKrsUTSdyXJN3sYB+v1BEA0ND
-	 lsouaPWTojrnLAxWwbhXzbWhZZvq2TduHGwX8SRzV1V3GAMH6nRrSryClHXClnzKmET0n
-	 uD9Yf0pgPqmCzzYTCyzRqlKsIw8AkYLVvfysV6GtlUvd1kCIhGaYPaiyaFBvEizbv54Q6
-	 GS22u+dWBQ3TeykcenoSZYmQu0gH9E6LeX7r2gDicYEXYiMgVYtSkPBjPxYapKWyAnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=rEV7SMfOYuEh9kMzJa4JklVpo0gOIKHur299N+ruTp0=;
+	b=1K7MTIhdfhl/6dudFYzN8b7Jhe+5VQTEiDUTwH4q4MNaTNscyfc5ZvRN70tpaCvE+sd1
+	 AA12KNPpjwQEccBBSZCFl1ZW1TJQ/we4bM2VxkccA9fcMmzAGfdolY7jvAOTMC0y04Ogb
+	 xVlsxBVOav2E8gZb68JXLr2KOynJpX5OYcAwSThYHHyL6PeV7eLsLRY+22RaREU1m2Fre
+	 aEhOjOhyyfQ/tiBk2FdwxKqkvfGRiTfXs4v9RjTfZK+RqTTBUvaRN6XDekelHidJmWtf3
+	 CT2v0OBdOxFM8Qd0Zi2LUiD/QO/u3D3L6qdQZq7Qy/pqeVKqZr9Ue8p3rXAaBlA0qSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=WM5g52Pk;
-	arc=none smtp.remote-ip=209.127.231.40
-Received: from va-2-40.ptr.blmpb.com (va-2-40.ptr.blmpb.com [209.127.231.40])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zj3G83wM;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1463C606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1463C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74401606A33B
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74401606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=WM5g52Pk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1797955214; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=otUs2n6PHsl+T81fTJmlfXdvPeFZ30DV2Ys+V0TF34k=;
- b=WM5g52PkUGpmJXJZLu5yUMlJ4XW+NFupeciyt00EAsBaKbXibRD51QuiV76sNbIG/DMHyF
- u9awSLfIBkZ1RvJJJ2DECzmp5ZVzNbn03213VroNnkwZ5IXjq0MqT/cspNG5SVI4Wl3JbI
- wWM5IsYlcvWARtQaMgR0In7reSkioCDyMlO+UtkOoSBx1vv1xfIbf75rSMpl0NlP6Gh6I2
- sVNYZPh5cOscAkDEk5693TEyMG+ENgFrACpbYJ665ymcuEwHJaE5obL7hoqAsXRMFDpsFT
- pMzIatOQyNXWi+MVGatNhhN986kDdcxKB22aQkqTZT2fMiejHZ7Nmn6IDrrlhQ==
-To: <netdev-bot+sashiko@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-User-Agent: Mozilla Thunderbird
-Received: from [127.0.0.1] ([183.193.56.44]) by smtp.feishu.cn with ESMTPS; Wed, 23 Dec 2026 00:00:07 +0800
-From: "Xin Tian" <tianx@yunsilicon.com>
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 03/11] net/xsc: add the command queue
-Date: Wed, 23 Dec 2026 00:00:01 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zj3G83wM
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff4679153so695570f8f.2
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 08:18:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797956296; x=1798561096; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rEV7SMfOYuEh9kMzJa4JklVpo0gOIKHur299N+ruTp0=;
+        b=zj3G83wM6SbV8Q8c5BIFuZkz/9/mhqyz7Xx5/jZaWMAnf8epmHL75v0uB+nW0fH9wS
+         jXkvqPfCcwLEr5Sb14eQTmZfus+Vf8a4HmJUFPkbaJ6ih2rUTA5bmawdTdWNw2KceLEI
+         63OCNigWsNL6YgdRPjl83lhJPrac1EVZtOsrxvqGKBxlbdu+RnzctOVVrkDLIWqbppJR
+         bWGCJwbrwkvkKCqsLJSrCJXVU+pJv8oK1FlEst9hxMKF6J7tyCxXZrTvakUAj4wXG+S4
+         7nx3Fj4fzIxs62KrreUfOz3mQ6Ha1HL/H+YPTabQkTX8RgQcDXuzm6evAfVCdiEWZR2c
+         ctbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797956296; x=1798561096;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rEV7SMfOYuEh9kMzJa4JklVpo0gOIKHur299N+ruTp0=;
+        b=rz0iR9TwedPS1Zdy6UYJNMCao6GWsexBpc7SoMJazkQ2YuhWlXxMpW8gHvSl+XVko4
+         gBvj+KJAsuEFNN+laxdjZAcoJirQmywHof6BhI0Ryy8VlQ6UXukMr77Z1NB3/1MXxH9V
+         7+PfyzforgI+P6Bruzcne6IdVLgshJBXHi6bvCqZSY6bkGds1g0rQv/siGKjJYwexJX9
+         zGP48On9nde2Lr+y09/GG6SqzveEee8cE6A86iDR7ZFpVTK5DE9939v2tqNt3uXzbu8p
+         XQHXf2nSkWTlV05uPwZ0ZDZ8aEb87fKeoeOm5giYV+0HzTTmgZ3bdVPLC+rFRUwAxLTQ
+         H2oQ==
+X-Gm-Message-State: AB4q+uF4fY/taeJ2C/CUxeQu+UAzMhwizqyyc3HARWWW9kLvVsF+JXgQ
+	aSWwxAnbANOEo8M6djaFXGi0nPfrB1Legaa0xlXhQLlEFpfr6yKYqpZO
+X-Gm-Gg: AZFdTZcd/JquL7C5/txp4MKLhDp6CMLhel3SnZ7T0VtPf6zo/z4cX/deU8AdmWJbgJD
+	PijpfULB11kgdsVHXLdfZLHwabCpLVW2Uf3SzsXZyhfod6S/enEHML98g6qUFThlpUTOJgTWdQO
+	UzesHOXsFkuMD2Tss+dfeoVvmBw6jdvWZsAM7InZnXQ8yTAqQ174Yosg03szJ0z2x7ETgQb3DzN
+	Nk6/p+VWq1jx5krfK3v69ci/4RCFI5ew0wMrPy1hOLeEPjRrLCa3klzlIPGe9rTfKY1PN3BjuRz
+	5P49N6KS1zSE8rvTjdRLfOFoRBwGArUiUA6CaEVgO2lzwGxJtty9dIoH+A/1irCcYBk9MHpEYFm
+	mUfHkH2Ffv3iZ7neWM6kixrU7uf+Eb4R+CVjxhWwWL1wk3omkEfsKlHuI1Ge9Xo9/9r3fh0/1oG
+	W7kAFSivxBBUHsBR74ce54Xpv5e9Rhl6spKQ7pRAJiMXpxlYf6ryqCzrhg0LRO6WxWE0MQhwFln
+	8B4Cf8FxCkMVwXzvDFeRtz6NmkcYftpGsaMBaWEgp0YB5hoE1ukColrT82utwmOICphrue9QAJr
+	VFzAUZWZ19dkmj6qUHLuTCiv+/W2YGbWHzL1nhdm02PEPj8XQEqhM2QvmCT3dbwIY0xU+1F9AQ5
+	VV0vZ6uk3iUC/+0o9n760IYutD7xXfSrJzdMoz9KTGYSZ5w==
+X-Received: by 2002:adf:d02a:0:b0:4d6:2a4e:17a0 with SMTP id ffacd0b85a97d-4f00deefd00mr4494699f8f.40.1797956295707;
+        Tue, 22 Dec 2026 08:18:15 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain ([109.52.225.136])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm20807395f8f.5.2026.12.22.08.18.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:18:15 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH net-next v27 00/15] net: pcs: Introduce support for fwnode
+ PCS
+Date: Tue, 22 Dec 2026 17:17:56 +0100
+Message-Id: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,512 +92,467 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b2a9e87+12da9d+vger.kernel.org+tianx@yunsilicon.com>
-References: <20261208120501.692010-4-tianx@yunsilicon.com> <179708466494.3148.8658520762366772932@kernel.org>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <leon@kernel.org>, 
-	<huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<netdev@vger.kernel.org>, <kerneljasonxing@gmail.com>
-Message-Id: <d8fcad3b-b19c-4c21-aade-4f83c3ba55e6@yunsilicon.com>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-In-Reply-To: <179708466494.3148.8658520762366772932@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OwQ6CMBBEf4Xs2TW0xBI9+R+GQ20XWIVC2kogh
+ H+34N3j7MybnRUCeaYAt2wFTxMHHlwSsjxlYFrtGkK26QAyl0pIkePYLh27NzbkEmpwNAH11Sp
+ dkiqVqCGRo6ea56P2AY4iOpojVD8nfJ4vMnEv3bMthzj45VgwSXUgf5+lEOZ4scpSYYSiorg3v
+ ebubIYeqm3bvj1/gqrVAAAA
+X-Change-ID: 20261210-phylink-generic-pcs-a9d6a7e6761f
+To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Christian Marangi <ansuelsmth@gmail.com>, 
+ Daniel Golle <daniel@makrotopia.org>, 
+ Zhengping Zhang <zhengping.zhang@airoha.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19586; i=ansuelsmth@gmail.com;
+ h=from:subject:message-id; bh=3sZ6pwEuLWOr/nJAoMlIOtXnPNOVf+12tWyfQwpcsmw=;
+ b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrKqK/GH9mP/NRARfoEtg+A2J4KGijsHL5qTYJL
+ ITQKuJGMYuJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCayqivwAKCRCsAB0Jrb/q
+ 12CYCACEdu5FvP+lU753voD65XUfwQDE+tzieLRwQOCSXOJuwps4K9oDjOYJ58x4wbpKo6+Ka8c
+ QZvkkm1/XkUW5MmqMzK1VcM6pQXkiMClbO929dNDbcbrn023oHjdBt3jO2taWNN+3Xrad2pWjwY
+ nOpNLHYLQrsJeKIAGNw484AdsDnoyjkyqI8lVi9ao99IJZgAMAi/MMCI6ZkQnj6ieDgtVmz1Pf4
+ XljPdLHExhsFXta0Eqf2j2Eaf6COt65dpqy65ijlJ1Mhqrt5j5p0IAin3aDnIKufJZLD8ujTvQW
+ 8Ey6OdAyNwQ/oZeKXkKOc5ql/qUCoRZpyml1+EVHO7HgFuON
+X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
+ fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
 
-On 12/12/2026 10:11 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 9 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 7 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] Command completions are collected by an always-on polling
->    kthread, and the commit message does not say so.
-> - [Medium] One command timeout disables the command queue until the
->    driver is unbound.
-> - [Medium] Teardown leaves the device with stale DMA targets and an
->    unquiesced command queue.
-> - [Medium] A timed-out command's entry and its DMA mailboxes leak if its
->    slot is reused after a late completion.
-> - [Medium] The response-ring phase (owner) bit is learned from an entry
->    that may not have been written yet.
-> - [Medium] xsc_cmd_comp_handler() trusts the device-supplied rsp->idx and
->    reads cmd->cmd_entry_mask and cmd->ent_arr[idx] without alloc_lock=E2=
-=80=A6
-> - [Medium] net/xsc: missing PCIe disconnect check and log flood in
->    xsc_cmd_cq_polling()
-> - [Low] The comment and the code disagree on whether entry allocation can
->    fail.
-> - [Low] The sticky 'queue is dead' gate, cmd->cmd_status, is read and
->    written without any lock or READ_ONCE/WRITE_ONCE.
->
-> --
->
-> net/xsc: add the command queue
->
-> This adds the firmware command queue for the xsc driver. It sets up
-> request and response rings with dma_pool mailboxes and a kthread that
-> polls for completions. It also adds a synchronous xsc_cmd_exec() that
-> maps firmware status to an errno, and probe now checks the cmdq version.
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c b/drivers/net=
-/ethernet/yunsilicon/xsc/pci/cmd.c
->> new file mode 100644
->> index 0000000000000..39516d126e976
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c
->> @@ -0,0 +1,723 @@
-> [ ... ]
->
->> +static int xsc_cmd_invoke(struct xsc_core_device *xdev, struct xsc_cmd_=
-msg *in,
->> +			  struct xsc_cmd_msg *out, u8 *status)
->> +{
-> [ ... ]
->
->> +	init_completion(&ent->done);
->> +	down(&cmd->sem);
->> +	ent->idx =3D xsc_alloc_ent(cmd);
->> +	if (ent->idx < 0) {
->> +		pci_err(xdev->pdev, "failed to allocate command entry\n");
->> +		up(&cmd->sem);
->> +		kfree(ent);
->> +		return -ENOMEM;
->> +	}
-> [Severity: Low]
-> This isn't a bug, but the comment in struct xsc_cmd in cmd.h says:
->
->      /* the bitmap holds per-entry slots, the semaphore caps outstanding
->       * commands at max_reg_cmds so xsc_alloc_ent() cannot fail
->       */
->
-> If that is true, this branch is dead code. If it isn't, the comment is
-> wrong. Either way, this branch turns the -ENOSPC from xsc_alloc_ent()
-> into -ENOMEM. Should one of them be adjusted?
-Thanks for pointing out. Will del the branch.
->
->> +	spin_lock_irqsave(&cmd->alloc_lock, flags);
->> +	cmd->ent_arr[ent->idx] =3D ent;
->> +	spin_unlock_irqrestore(&cmd->alloc_lock, flags);
-> [ ... ]
->
->> +	timeout =3D msecs_to_jiffies(XSC_CMD_TIMEOUT_MSEC);
->> +	if (!wait_for_completion_timeout(&ent->done, timeout)) {
->> +		cmd->cmd_status =3D XSC_CMD_STATUS_TIMEDOUT;
-> [Severity: Medium]
-> Does one 10 second timeout disable the command queue until the driver is
-> unbound?
->
-> Once cmd_status is set to XSC_CMD_STATUS_TIMEDOUT here, _xsc_cmd_exec()
-> rejects every later command as soon as it is called:
->
->      if (cmd->cmd_status =3D=3D XSC_CMD_STATUS_TIMEDOUT)
->          return -ETIMEDOUT;
->
-> The only other write to cmd_status is the XSC_CMD_STATUS_NORMAL setting
-> in xsc_cmd_init(). If the late response does arrive,
-> xsc_cmd_comp_handler() frees the slot and calls up(&cmd->sem). It never
-> restores cmd_status, so the queue cannot recover from a short firmware
-> stall.
->
-> Later in the series every CQ/QP/EQ create and destroy goes through
-> xsc_cmd_exec(). So do the MTU, MAC and vport queries and the event
-> query. After one timeout, every destroy command fails immediately and
-> the objects stay allocated in the firmware.
->
-> The commit message describes a plain synchronous submit. Could this
-> policy be described in the commit message? Or could the queue recover
-> when the late completion arrives?
+This series introduce a most awaited feature that is correctly
+provide PCS with fwnode without having to use specific export symbol
+and additional handling of PCS in phylink.
 
- =C2=A0 Yes, this is intentional. Once a command times out, we treat the
- =C2=A0 command queue as unusable and fail all subsequent commands rather t=
-han
- =C2=A0 trying to recover from a late completion. We will describe this pol=
-icy
- =C2=A0 in the commit message.
+At times there were 2 different implementation (this and the one
+from Sean) but Sean agreed that this can be picked and used in favor
+of his implementation as long as his case with race condition is
+correctly handled.
 
->> +		pci_err(xdev->pdev, "wait for opcode 0x%x response timeout\n",
->> +			xsc_msg_to_opcode(in));
->> +		/* the entry stays registered for the completion handler */
->> +		return -ETIMEDOUT;
->> +	}
->> +
->> +	err =3D ent->ret;
->> +	*status =3D ent->status;
->> +
->> +	spin_lock_irqsave(&cmd->alloc_lock, flags);
->> +	if (cmd->ent_arr[ent->idx] =3D=3D ent)
->> +		cmd->ent_arr[ent->idx] =3D NULL;
->> +	spin_unlock_irqrestore(&cmd->alloc_lock, flags);
->> +	kfree(ent);
->> +
->> +	return err;
->> +}
->> +
->> +static void xsc_cmd_comp_handler(struct xsc_core_device *xdev, u8 idx,
->> +				 struct xsc_rsp_layout *rsp)
->> +{
->> +	struct xsc_cmd *cmd =3D xdev->cmd;
->> +	struct xsc_cmd_work_ent *ent;
->> +
->> +	if (idx >=3D cmd->max_reg_cmds || (cmd->cmd_entry_mask & BIT(idx))) {
->> +		pci_err(xdev->pdev, "idx[%d] exceeds max cmds or has no request\n",
->> +			idx);
->> +		return;
->> +	}
->> +	ent =3D cmd->ent_arr[idx];
->> +	if (!ent) {
->> +		pci_err(xdev->pdev, "idx[%d] has no command entry\n", idx);
->> +		return;
->> +	}
->> +
->> +	memcpy(ent->out->first, rsp->out, sizeof(rsp->out));
-> [Severity: Medium]
-> Can a duplicate or spurious completion cause a use-after-free here?
->
-> The idx comes from the device. It is checked against cmd_entry_mask and
-> used to look up ent_arr[idx] without holding alloc_lock.
->
-> In xsc_cmd_invoke(), the bitmap clear in xsc_alloc_ent() and the
-> ent_arr[idx] =3D ent store happen under two separate lock sections. Later
-> the waiter clears ent_arr[idx] and kfree()s the entry, and then
-> _xsc_cmd_exec() frees the mailboxes.
->
-> Suppose the device sends a second response for an idx that was just
-> completed and has already been given to a new command Y, so its bit is
-> clear. The poller passes the bitmap check and can load the previous
-> entry X while X's waiter is freeing it:
->
-> poller thread                        X's waiter in xsc_cmd_invoke()
-> xsc_cmd_comp_handler()
->    ent =3D cmd->ent_arr[idx];  /* X */
->                                       cmd->ent_arr[ent->idx] =3D NULL;
->                                       kfree(ent);
->    memcpy(ent->out->first, ...);
->    xsc_free_ent(cmd, ent->idx);
->    complete(&ent->done);
->    up(&cmd->sem);
->
-> This writes device data into freed memory. It sets a bit using an index
-> read from freed memory and completes a freed completion. It also adds an
-> extra count to the semaphore. If ent_arr[idx] already points to Y, Y is
-> completed with X's duplicate data instead.
->
-> Nothing links a reply to a specific submission, such as a sequence or
-> generation tag. One possible non-malicious source of duplicate replies
-> is the retry in xsc_cmd_err_handler(). It rewrites REQ_PID on HW
-> read/write request errors:
->
->      spin_lock_irqsave(&cmd->doorbell_lock, flags);
->      xsc_update_cmdq_req_pid(xdev, cmd->cmd_pid);
->      cmd->retry_cnt++;
->
-> Another is stale request entries left over from a previous binding.
->
-> If the device sends exactly one response per request, this path is
-> safe. Does the hardware guarantee that, including after the retry?
- =C2=A0 This is guaranteed by the hardware: each request receives exactly o=
-ne
- =C2=A0 response, and there is no retry path. Duplicate or spurious complet=
-ions
- =C2=A0 cannot occur, so no additional defense is needed here.
->> +	ent->ret =3D 0;
->> +	ent->status =3D ((struct xsc_outbox_hdr *)ent->out->first)->status;
->> +	cmd->retry_cnt =3D 0;
->> +
->> +	xsc_free_ent(cmd, ent->idx);
->> +	complete(&ent->done);
->> +	up(&cmd->sem);
->> +}
-> [Severity: Medium]
-> Does this leak the timed-out work entry and both of its mailbox chains
-> when the late completion arrives?
->
-> On timeout, xsc_cmd_invoke() leaves ent in cmd->ent_arr[ent->idx].
-> _xsc_cmd_exec() then returns without freeing inb/outb, so ent->in and
-> ent->out are the only references to them.
->
-> When the late response arrives, this handler calls xsc_free_ent(), which
-> puts the bit back in cmd_entry_mask, and then up(&cmd->sem). It neither
-> clears ent_arr[idx] nor frees the entry.
->
-> Another submitter may have passed the cmd_status check in
-> _xsc_cmd_exec() before the TIMEDOUT store. It can then get the same slot
-> from find_first_bit(), and xsc_cmd_invoke() overwrites the only pointer
-> to the old entry:
->
->      cmd->ent_arr[ent->idx] =3D ent;
->
-> When the new command finishes, ent_arr[idx] is set to NULL, so the loop
-> in xsc_cmd_cleanup() never sees the old entry. Later in the series there
-> are concurrent submitters, xsc_event_work() and the netdev/ethtool ops.
->
-> The leaked mailboxes are still allocated from cmd->pool, so
-> dma_pool_destroy() reports the pool as busy and skips freeing all of its
-> pages.
->
-> Should the late-completion path free the timed-out entry and its
-> messages?
- =C2=A0 A late completion is not an expected condition; it indicates a seri=
-ous
- =C2=A0 failure. The driver does not try to recover from that case, so ther=
-e is
- =C2=A0 no need to free the timed-out entry and its mailboxes in the
- =C2=A0 late-completion path.
->
-> [ ... ]
->
->> +static int xsc_cmd_cq_polling(void *data)
->> +{
-> [ ... ]
->
->> +	while (!kthread_should_stop()) {
->> +		cond_resched();
->> +
->> +		err_status =3D xsc_read_cmdq_err_status(xdev);
->> +		if (err_status)
->> +			xsc_cmd_err_handler(xdev, err_status);
->> +
->> +		cq_pid =3D xsc_get_cmdq_rsp_pid(xdev) & XSC_CMDQ_INDEX_MASK;
->> +		if (cmd->cq_cid =3D=3D cq_pid) {
->> +			usleep_range(1000, 2000);
->> +			continue;
->> +		}
-> [Severity: Medium]
-> What happens to the poller if the device goes away while the driver is
-> bound, for example on surprise removal or a link drop?
->
-> Every pass of this loop reads the error status and RSP_PID registers
-> from BAR0. Neither value is checked for the all-ones pattern that a
-> failed MMIO read returns.
->
-> When err_status reads as 0xffffffff, xsc_cmd_err_handler() goes through
-> every branch of its while (stat) loop. That prints five pci_err()
-> lines, plus the pci_warn() once retry_cnt has reached
-> XSC_CMD_MAX_RETRY_CNT. retry_cnt is only reset in
-> xsc_cmd_comp_handler(), so after three passes all six messages come
-> out on every pass. Writing the value back through
-> xsc_clear_cmdq_err_status() cannot clear it on a dead link. The same
-> thing happens with any error bit the hardware fails to clear.
->
-> The idle path sleeps only 1-2 ms, so this is several thousand
-> unratelimited lines per second per function. That can stall a system
-> logging to a serial console. Only the "buffer not ready" message in
-> this loop uses dev_err_ratelimited().
->
-> The RSP_PID read has a related problem. 0xffffffff masked with
-> XSC_CMDQ_INDEX_MASK becomes 31, which looks like a valid producer
-> index. If cq_cid is anywhere else, the poller treats the slots up to 31
-> as newly written. Those slots hold either zeroes or stale entries from
-> an earlier lap.
->
-> When a slot's owner bit matches the learned one, it is passed to
-> xsc_cmd_comp_handler(). That can complete an outstanding command with a
-> stale or zeroed reply and status OK, instead of letting it time out.
-> For slots with no matching request, it prints the unratelimited "has
-> no request" error instead.
->
-> Could the poller treat an all-ones read as a dead device and stop
-> processing, using PCI_POSSIBLE_ERROR() or pci_dev_is_disconnected()?
-> Could the messages in xsc_cmd_err_handler() also be ratelimited?
- =C2=A0 We will adopt the suggestion: the poller will detect an all-ones MM=
-IO=20
-read
- =C2=A0 (PCI_POSSIBLE_ERROR() / pci_dev_is_disconnected()) and stop=20
-processing on a
- =C2=A0 dead device, and the messages in xsc_cmd_err_handler() will be=20
-ratelimited.
-> [Severity: Medium]
-> Is an always-on polling kthread the intended way to collect command
-> completions?
->
-> xsc_cmd_init() always creates and wakes xsc_cmd_cq_polling, and the
-> thread runs until xsc_cmd_cleanup(). When the queue is idle, each pass
-> does at least two MMIO reads (error status and RSP_PID) and then sleeps
-> for 1-2 ms.
->
-> That is roughly 500-1000 wakeups per second for each bound function,
-> even with no command outstanding. At this commit the only command sent
-> is the version query at probe.
->
-> The commit message only says "Provide a synchronous submit that waits
-> for the reply". Could it mention and justify this periodic wakeup, for
-> example if the hardware has no cmdq completion interrupt? At the end of
-> the series the only interrupt registered is the async event vector
-> (xsc_eth_event), not a cmdq completion interrupt.
->
-> Also, every instance gets the same thread name, "xsc_cmd_cq_polling",
-> so the threads for different devices can't be told apart in ps.
-We will describe and justify the periodic polling in the commit message.
->> +
->> +		rsp =3D xsc_get_cq_inst(cmd, cmd->cq_cid);
->> +		if (!cmd->ownerbit_learned) {
->> +			cmd->ownerbit_learned =3D 1;
->> +			cmd->owner_bit =3D xsc_rsp_owner_bit(rsp);
->> +		}
->> +		if (cmd->owner_bit !=3D xsc_rsp_owner_bit(rsp)) {
-> [Severity: Medium]
-> Can the first response entry be consumed before the device has written
-> it?
->
-> The owner bit is learned from the same entry it is about to check, so
-> the check below always passes for that entry. xsc_cmd_init() zero-fills
-> cq_buf and sets ownerbit_learned =3D 0. cq_cid is read from the hardware,
-> so it is unknown which wrap the ring is on.
->
-> The "rsp doorbell advanced but buffer not ready" branch suggests that
-> RSP_PID can advance before the entry's DMA write is visible. If the
-> first poll lands in that window, the poller consumes a zeroed entry:
-> rsp->idx is 0 and out[] is all zeros.
->
-> xsc_cmd_comp_handler() then completes slot 0 with status OK and a zeroed
-> reply. Slot 0 always belongs to the first command, the cmdq version
-> check. The real response lands in a ring slot the poller has already
-> passed.
->
-> The learned owner bit is then 0. If the device is actually writing 1,
-> every later entry mismatches and the poller keeps looping in the
-> msleep(20) branch. Every command then times out.
->
-> Separately, on any lap where the device writes owner=3D0, a zeroed ring
-> can't tell a written entry from an unwritten one. A CQ or QP create
-> could then complete with a zeroed reply (object number 0, status OK).
->
-> Could the poller start from a known owner bit value instead of learning
-> it from an entry that may not have been written yet?
- =C2=A0 We would prefer to keep this as is. The initial owner bit cannot be
- =C2=A0 determined up front and must be learned from the first response. Th=
-e=20
-first
- =C2=A0 response is for the short QUERY_CMDQ_VERSION command, so there is n=
-o=20
-window
- =C2=A0 where the doorbell advances before the data is written. For longer=
-=20
-responses
- =C2=A0 to later commands, the existing owner-bit check branch remains as t=
-he
- =C2=A0 safeguard. We will add a comment in xsc_cmd_cq_polling() explaining=
-=20
-this.
->> +			dev_err_ratelimited(&xdev->pdev->dev,
->> +					    "rsp doorbell advanced but buffer not ready %u %u\n",
->> +					    cmd->cq_cid, cq_pid);
->> +			msleep(20);
->> +			continue;
->> +		}
-> [ ... ]
->
->> +static int _xsc_cmd_exec(struct xsc_core_device *xdev,
->> +			 void *in, unsigned int in_size,
->> +			 void *out, unsigned int out_size)
->> +{
-> [ ... ]
->
->> +	if (cmd->cmd_status =3D=3D XSC_CMD_STATUS_TIMEDOUT)
->> +		return -ETIMEDOUT;
-> [Severity: Low]
-> Can this check race with the store in xsc_cmd_invoke()?
->
-> cmd_status is a plain u8. It is read here and written with a plain store
-> after a timeout, with no lock and no READ_ONCE()/WRITE_ONCE().
->
-> The flag is checked only once, before the mailboxes are allocated and
-> before down(&cmd->sem) and the slot allocation. Nothing checks it again
-> after down() or under alloc_lock.
->
-> So a submitter that read XSC_CMD_STATUS_NORMAL just before another
-> thread stored XSC_CMD_STATUS_TIMEDOUT still sends its command to
-> firmware that has just stalled. This same window allows the ent_arr[idx]
-> overwrite described above in xsc_cmd_comp_handler(). KCSAN would also
-> report the data race on cmd_status.
-cmd_status is now accessed with WRITE_ONCE() and READ_ONCE().
-> [ ... ]
->
->> +void xsc_cmd_cleanup(struct xsc_core_device *xdev)
->> +{
-> [ ... ]
->
->> +	pci_clear_master(xdev->pdev);
->> +
->> +	/* With DMA stopped, release entries still registered for late respons=
-es
->> +	 * that will never come.
->> +	 */
->> +	for (i =3D 0; i < cmd->max_reg_cmds; i++) {
->> +		if (!cmd->ent_arr[i])
->> +			continue;
->> +		xsc_free_msg(xdev, cmd->ent_arr[i]->in);
->> +		xsc_free_msg(xdev, cmd->ent_arr[i]->out);
->> +		kfree(cmd->ent_arr[i]);
->> +		cmd->ent_arr[i] =3D NULL;
->> +	}
->> +
->> +	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cq_buf, cmd->cq_dm=
-a);
->> +	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cmd_buf, cmd->dma)=
-;
->> +	dma_pool_destroy(cmd->pool);
-> [Severity: Medium]
-> Does the device still hold DMA addresses for these rings and mailboxes
-> after they are freed?
->
-> Neither this function nor the err_free_cq path in xsc_cmd_init() resets
-> the cmdq or clears the CMDQM_HOST_{REQ,RSP}_BUF_BASE_{H,L} registers
-> before freeing cq_buf, cmd_buf and the mailboxes. The only protection is
-> pci_clear_master().
->
-> A timed-out command also stays outstanding in the device, still holding
-> its in_ptr/out_ptr mailbox addresses. No abort or reset is sent.
->
-> The comment says the late responses "will never come", but that is only
-> true while Bus Master Enable stays off. The next probe can come from a
-> rebind, a module reload, or a retry after a failed version check. On
-> that probe the sequence is:
->
-> xsc_pci_init()
->    pci_set_master(pdev);
->    ...
->    xsc_cmd_init()
->      xsc_set_cmdq_req_buf_addr(xdev, addr_h, addr_l);
->      xsc_set_cmdq_rsp_buf_addr(xdev, addr_h, addr_l);
->
-> The pci_disable_device() call between the two probes does not reset the
-> function. So in that window the device is a bus master whose ring and
-> mailbox addresses point into freed memory. If the firmware then
-> completes the pending command or fetches requests, it would DMA into, or
-> read from, memory that has since been reallocated.
->
-> There is also no REQ consumer-index register (xsc_reg.h only defines
-> REQ_PID). So xsc_cmd_init() can't tell whether the device still has
-> unconsumed request entries. The device could fetch them from the freshly
-> zeroed cmd_buf (idx 0, in_ptr/out_ptr 0), and the bogus response would
-> be matched to slot 0.
->
-> Whether this happens depends on whether the device holds a DMA it could
-> not issue while Bus Master Enable was off and issues it once the bit is
-> set again, rather than dropping it. Could the teardown reset the cmdq or
-> clear the ring base registers before freeing the rings?
- =C2=A0 We would prefer not to change this. On normal close the device is i=
-dle:
- =C2=A0 commands are strictly synchronous request/reply, so there is no in-=
-flight
- =C2=A0 DMA when teardown runs. The only case with outstanding DMA is a com=
-mand
- =C2=A0 timeout, where the device is already broken and recovery requires a=
- power
- =C2=A0 cycle; in that state the command channel is left fail-stop and is n=
-ot
+---
+First the PCS fwnode:
 
- =C2=A0 touched again.
+The concept is to implement a producer-consumer API similar to other
+subsystem like clock or PHY.
 
+That seems to be the best solution to the problem as PCS driver needs
+to be detached from phylink and implement a simple way to provide a
+PCS while maintaining support for probe defer or driver removal.
 
-Thanks,
+To keep the implementation simple, the PCS driver devs needs some
+collaboration to correctly implement this. This is O.K. as helper
+to correctly implement this are provided hence it's really a matter
+of following a pattern to correct follow removal of a PCS driver.
 
-Xin
+A PCS provider have to implement and call fwnode_pcs_add_provider() in
+probe function and define an xlate function to define how the PCS
+should be provided based on the requested interface and phandle spec
+defined in fwnode (based on the #pcs-cells)
+
+fwnode_pcs_get() is provided to provide a specific PCS declared in
+fwnode at index.
+
+A simple xlate function is provided for simple single PCS
+implementation, fwnode_pcs_simple_xlate.
+
+A PCS provider on driver removal must call fwnode_pcs_del_provider()
+to delete itself as a provider.
+
+---
+Second PCS handling in phylink:
+
+We have the PCS problem for the only reason that in initial
+implementation, we permitted way too much flexibility to MAC driver
+and things started to deviate. At times we couldn't think SoC
+would start to put PCS outside the MAC hence it was OK to assume
+they would live in the same driver. With the introduction of
+10g in more consumer devices, we are observing a rapid growth
+of this pattern with multiple PCS external to MAC.
+
+To put a stop on this, the only solution is to give back to phylink
+control on PCS handling and enforce more robust supported interface
+definition from both MAC and PCS side.
+
+This series introduce handling of PCS in phylink and try to deprecate
+.mac_select_pcs.
+
+Phylink now might contain a linked list of available PCS and
+those will be used for PCS selection on phylink_major_config.
+
+MAC driver needs to define pcs_interfaces mask in phylink_config
+for every interface that needs a dedicated PCS.
+
+These PCS needs to be provided to phylink at phylink_create time
+by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
+Helpers to parse PCS from fwnode are provided
+fwnode_phylink_pcs_count() that will return the count of PCS entries
+described in the firmware node and fwnode_phylink_pcs_parse() that will
+fill a preallocated array of PCS pointer with the actual available PCS
+(ignoring the one that still needs to be probed).
+
+phylink_create() will fill the internal PCS list with the passed
+array of PCS. phylink_major_config and other user of .mac_select_pcs
+are adapted to make use of this new PCS list.
+
+The supported interface value is also moved internally to phylink
+struct. This is to handle late removal and addition of PCS.
+(the bonus effect to this is giving phylink a clear idea of what
+is actually supported by the MAC and his constraint with PCS)
+
+Phylink starts with the MAC interface modes that do not require a
+dedicated PCS. It then adds the modes listed in pcs_interfaces that
+are supported by an attached PCS.
+
+PCS removal is supported by forcing a mac_config, refresh the
+supported interfaces and run a phy_resolve().
+
+PCS late addition is supported by introducing a global notifier
+for PCS provider. If a phylink have the pcs_interfaces mask not
+zero, it's registered to this notifier.
+
+PCS provider will emit a global PCS add event to signal any
+interface that a new PCS might be available.
+
+The function will then check if the PCS is related to the MAC
+fwnode and add it accordingly.
+
+A user for this new implementation is provided as an Airoha PCS
+driver. This was also tested downstream with the IPQ95xx QCOM SoC
+and with the help of Daniel also on the various Mediatek MT7988
+SoC with both SFP cage implementation and DSA attached.
+
+Lots of tests were done with driver unbind/bind and with interface
+up/down also by adding print to make sure major_config_fail gets
+correctly triggered and reset once the PCS comes back.
+
+The dedicated commits have longer description on the implementation
+so it's suggested to also check there for additional info.
+
+It's worth to mention that OpenWrt is currently using this on
+Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
+already ported in staging tree for testing.
+
+Also realtek is using this and proved to correctly work.
+
+---
+Due to the introduction of Sashiko and the introduction of
+the notifier, a major reorg of the different scenario and capabilities
+parsing was needed. This is to make the bot happy (in theory, but
+it never is) and try to improve the state of the code by
+moving the capabilitis parsing to a centralized place trying to
+address all the scenario in one place.
+
+To: Russell King <linux@armlinux.org.uk>
+To: Andrew Lunn <andrew@lunn.ch>
+To: Heiner Kallweit <hkallweit1@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Willem de Bruijn <willemb@google.com>
+To: Simon Horman <horms@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+
+---
+Changes in v27:
+- Rebase on top of net-next
+- Link to v26: https://patch.msgid.link/20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com
+
+Changes v26:
+- Rebase on top of net-next (no idea why it failed to apply)
+- Switch to b4 tooling
+
+Changes v25:
+- Better handle RCU sync for no PCS implementation
+- Improve error message validation on create
+- Add details for fill_available_pcs
+- Return error for fwnode_phylink_pcs_count
+- Better handle AUTONEG tracking and disable advertise
+- Better handle SFP on PCS remove/add
+- Protect access to pcs_state
+- Improve example for fwnode_phylink_pcs_count
+Changes v24:
+- Rebase onto net-next
+- Share PCS selection between validation, in-band capability queries
+  and major configuration. Exclude modes that require a PCS from the
+  supported interface mask until a matching PCS is attached, while
+  allowing in-band ports to be created before their PCS is available.
+- Use the common capability update path during creation and refresh.
+  Preserve existing Base-T reporting for fixed links where possible,
+  and fall back to other validated modes with the exact speed and duplex.
+  Clear stale capabilities when validation fails.
+- Refresh SFP cage capabilities on PCS list changes. Publish optical
+  module capabilities only after successful configuration, preserve
+  alternate usable interfaces when the active one disappears, and
+  defer insertion only while a required PCS may still become available.
+- Preserve explicit ethtool requests to re-enable advertisements for
+  temporarily unavailable modes. Apply interface changes and retry
+  failed configurations through resolve, and use the PHY's current
+  interface during forced reconfiguration even while its link is down.
+- Make the PCS provider header self-contained and clarify the consumer
+  setup, PCS ownership and teardown rules in the documentation.
+- On AN7581, run SerDes bring-up only when the interface changes and
+  cache the new interface after successful bring-up. Force writes to
+  clear pending USXGMII interrupt status, report link down for unknown
+  10GBASE-R speed encodings, and correct the TXPLL SSC delta fields
+  and the two-lane JCPLL LDO field mask.
+v23: https://lore.kernel.org/r/20261129230558.612526-1-ansuelsmth@gmail.com/
+
+Changes v23:
+- Rebase onto net-next at 8b5aba6d328e.
+- Wait for RCU readers on teardown even if the active PCS
+  was already cleared. Share PCS attachment and teardown helpers and
+  serialize ownership changes across phylink instances.
+- Validate pcs_interfaces, num_possible_pcs and fill_available_pcs
+  together in phylink_create(). Limit PCS additions to the supported
+  interface mask to modes selected by pcs_interfaces.
+- Track provider ownership on first lookup, require stable PCS instances
+  from the xlate callback, use unsigned reference indexes and document
+  lookup errors, RTNL requirements and provider resource lifetime.
+- Drop the saved phylink firmware node and fwnode_pcs_get_from_provider().
+  Rescan with fill_available_pcs() on provider add and remove. Serialize
+  list updates with initialization and teardown, and detach departing
+  PCS synchronously even when a rescan fails.
+- Move PCS list and interface helpers into the initial PCS patch. Put
+  in-band capability queries and initial major configuration under the
+  state mutex, and validate an attached PHY with its mutex taken first.
+- Add deferred SFP insertion and retry optical module insertion when a
+  PCS becomes available.
+- Retain raw SFP capabilities and EEPROM limits during recalculation.
+  Clear cached capabilities after failed insertion, invalidate stale
+  modes after PCS removal and check a replacement PCS's in-band
+  autonegotiation mode. Reconfigure when the SFP signal returns after
+  losing the PCS while the signal was down.
+- Track user pause restrictions on links without a PHY. With a PHY,
+  revalidate phylib's current advertisement, retain pause changes across
+  PHY speed down and speed up, and complete EEE clock setup before
+  publishing PHY-derived state.
+- Update the PCS documentation for rescans, deferred insertion and
+  advertisement ownership. Update commit descriptions, local variable
+  ordering and networking comment formatting.
+v22: https://lore.kernel.org/r/20261117123956.11981-1-ansuelsmth@gmail.com/
+
+Changes v22:
+- Rebase on top of net-next (no idea why patchwork reported failed to apply...)
+Changes v21:
+- Add fixes tag for the RCU patch
+- Preserve user-disabled ethtool advertising during capability
+  updates and SFP interface selection.
+- Add additional kconfig select for Airoha PCS and Airoha Ethernet
+- Fix wrong rcu_assign_pointer NULL in RCU patch
+- Use "pcs-handle-names" as already defined (instead of "pcs-names")
+- Skip phylink_pcs_disable if already disabled
+- Skip phylink_major_config if phylink disabled
+- Better handle capabilites from phylink_parse_mode and phylink_parse_fixedlink
+- Set link_failed on late attach so that resolve is triggered 2 times
+- Improve description of fwnode_pcs_get_from_provider()
+- Improve capabilities tracking for PHY and SFP scenario
+- Add variant for __phy_get_rate_matching
+Changes v20:
+- Fix double declaration error in Documentation
+- Drop mutex from patch 8 for validate_mac_and_pcs
+- Correctly use non lock version in __phylink_validate
+Changes v19:
+- Rebase on top of net-next
+- RCU protect phylink from pcs struct
+- Fix dead-lock on phylink_validate
+- Handle possible PCS provider returning NULL (protective coding)
+- Improve capabilities handling refresh
+Changes v18:
+- Improve handling on late PCS addition
+- Fix wrong comment on airoha PCS driver
+- Rebase on top of net-next
+Changes v17:
+- Rebase on top of net-next
+- Add Review tag for DT patch
+- Recalculate capabilities on late removal/attach
+Changes v16:
+- Rebase on top of net-next
+- Add Tested-by tag
+- Add ACK for airoha ethernet patch + nit fix
+Changes v15:
+- Rebase on top of net-next
+- Fix Coccicheck  warning
+Changes v14:
+- Fix deadlock when fill_available_pcs fails
+- Move notifier and fill down after resolve disable bit is set
+- Fix kconfig description
+Changes v13:
+- Fix regression in fwnode_pcs_get_from_pcsspec from v12
+- Fix reverse lock for phy_lock and state_mutex
+- Better handle lock in phylink_validate_mac_and_pcs and inband
+- Fix wrong pointer to fwnode_pcs_add_provider notifier
+- Fix compilation error for new C type in pcs_provider_notify
+Changes v12:
+- Fix kdoc for function
+- Rework PCS provider add and delete to be provider driven (instead of
+  relaying on scan of fwnode every time) (this also handle
+  multi PCS scenario)
+- Even further rework state mutex locking for concurrent pcs list
+- Restore MAC supported_interfaces validation in phylink_create()
+  wrongly dropped.
+- Use get/put for fwnode reference
+- Fix possible unment depndency for FWNODE_PCS
+- Fix almost impossible problem for PCS calibration
+- Hold rtnl with PCS deletion
+Changes v11:
+- Rework PCS release to notifier way (fix race as pointed out by bot)
+- Add Ack from Lorenzo for Airoha Ethernet driver
+- Introduce devm variant for pcs_provider_add
+- Better support firmware node reference for PCS late attach
+- Better protect list iteration with state mutex
+- Minor fixup to airoha pcs driver (flow control fixup)
+- Rebase on top of net-next
+Changes v10:
+- Minor code cleanup and fixes as suggested by bot
+- Drop devlink patch
+- Add reviewed by tag
+- Configure old_link_state on PCS release
+- Unlink PCS on error in phylink_create()
+- Use list_add_tail
+- Fix typo in Airoha PCS driver
+- Update phylink migration guide
+- Better handle late PCS attach (idempotent function and
+  add unser state_mutex)
+- Use dedicated lock in Airoha ethernet driver
+Changes v9:
+- Rebase on top of net-next/main
+- Drop early verification of supported_interface
+  (it can also be provided by get_capabilites MAC OP)
+Changes v8:
+- Back to RFC (net-next closed)
+- Address additional bug reported by Sashiko bot
+  - Better handle priv interface for Airoha PCS driver
+  - Better handle locking for modifying the PCS list in
+    phylink code
+  - Improve fwnode_phylink_pcs_parse() parsing on -ENOENT
+  - Better handle error condition in phylink_create()
+  - Turn down the link when current PCS is released
+- Fix compilation warning caused by copy paste error
+Changes v7:
+- Address all the bug from the Sashiko bot
+- Rename .num_available_pcs to .num_possible_pcs
+- Link PCS in phylink_create()
+- Correctly unregister the notifier on phylink_destroy()
+- Introduce fwnode_phylink_pcs_count()
+- Better handle locking in phylink for PCS handling
+- Better handle unavailable PCS at phylink_create() time
+- Improve Documentation file
+- Other minor fixes to address suggestion from bot
+- Rebase on top of net-next
+Changes v6:
+- Rebase on top of net-next
+- Add Documentation files
+- Add fw_devlink patch
+- Fix some comments typo
+- Rework the airoha_eth.c implementation with new multi serdes code
+- Extend PCS code with PCIe and USB support
+- Align schema to new property
+Changes v5:
+- Rebase on top of net-next
+- Use the new force_major_config
+- Reword some comments and commit description
+- Return -ENODEV instead of -EPROBE_DEFER to perevent race condition
+- Drop phy_interface_copy patch (Russell pushed an equivalent version)
+Changes v4:
+- Move patch 0002 phy_interface_copy to 0002 (fix bisectability
+  problem)
+- Address review from Lorenzo for Airoha ethernet driver
+- Fix kdoc error with missing Return (actually missing : before Return)
+- Fix UNMET dependency reported error for CONFIG_FWNODE_PCS
+- Revert to pcs.c instead of core.c (due to name conflict with other kmod)
+- Fix clang compilation error for Airoha PCS driver
+- Add missing inline function to pcs.h function
+Changes v3:
+- Out of RFC
+- Fix various spelling mistake
+- Drop circular dependency patch
+- Complete Airoha Ethernet phylink integration
+- Introduce .pcs_link_down PCS OP
+Changes v2:
+- Switch to fwnode
+- Implement PCS provider notifier
+- Better split changes
+- Move supported_interfaces to phylink
+- Add circular dependency patch
+- Rework handling with indirect addition/removal and
+  trigger of phylink_resolve()
+---
+Christian Marangi (15):
+      net: phylink: make PCS phylink instance access RCU protected
+      net: phylink: keep and use MAC supported_interfaces in phylink struct
+      net: phylink: introduce internal phylink PCS handling
+      net: pcs: implement Firmware node support for PCS driver
+      net: phylink: make phylink_validate state locked
+      net: phylink: add capabilities helpers and track modified advertising
+      net: sfp: support deferred module insertion
+      net: phylink: support PCS provider release
+      net: phylink: support late PCS provider attach
+      net: Document PCS subsystem
+      MAINTAINERS: add myself as PCS subsystem maintainer
+      net: phylink: add .pcs_link_down PCS OP
+      dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
+      net: pcs: airoha: add PCS driver for Airoha AN7581 SoC
+      net: airoha: add phylink support
+
+ .../devicetree/bindings/net/pcs/airoha,pcs.yaml    |  261 +++
+ Documentation/networking/index.rst                 |    1 +
+ Documentation/networking/pcs.rst                   |  265 +++
+ Documentation/networking/sfp-phylink.rst           |   44 +-
+ MAINTAINERS                                        |    9 +
+ drivers/net/ethernet/airoha/Kconfig                |    2 +
+ drivers/net/ethernet/airoha/airoha_eth.c           |  203 +-
+ drivers/net/ethernet/airoha/airoha_eth.h           |    5 +
+ drivers/net/ethernet/airoha/airoha_regs.h          |   12 +
+ drivers/net/pcs/Kconfig                            |    8 +
+ drivers/net/pcs/Makefile                           |    3 +
+ drivers/net/pcs/airoha/Kconfig                     |   17 +
+ drivers/net/pcs/airoha/Makefile                    |    7 +
+ drivers/net/pcs/airoha/pcs-airoha-common.c         | 1323 ++++++++++++
+ drivers/net/pcs/airoha/pcs-airoha.h                | 1311 ++++++++++++
+ drivers/net/pcs/airoha/pcs-an7581.c                | 2115 ++++++++++++++++++++
+ drivers/net/pcs/pcs.c                              |  317 +++
+ drivers/net/phy/phy-internal.h                     |   22 +
+ drivers/net/phy/phy.c                              |   11 +-
+ drivers/net/phy/phy_device.c                       |    8 +-
+ drivers/net/phy/phylink.c                          | 2044 ++++++++++++++-----
+ drivers/net/phy/sfp-bus.c                          |   16 +
+ drivers/net/phy/sfp.c                              |   17 +
+ drivers/net/phy/sfp.h                              |    1 +
+ include/linux/pcs/pcs-provider.h                   |   92 +
+ include/linux/pcs/pcs.h                            |  144 ++
+ include/linux/phylink.h                            |   37 +-
+ include/linux/sfp.h                                |   10 +-
+ 28 files changed, 7753 insertions(+), 552 deletions(-)
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261210-phylink-generic-pcs-a9d6a7e6761f
+
