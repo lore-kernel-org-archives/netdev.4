@@ -1,106 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953847;
-	b=UXe319zoqxmtDQfSiYsiejoJM6JSWzvMHgnnSPQD9WrWT/1I2wps51edV4opA5sFzu5t
-	 k9DjbiVn4oAzLg92iy6hLOxBMEG4iCAgtxCxfl7VVG2ZWN5g4/+BS0psbgOp3xqgBQdi/
-	 +X/uwrjCS4FOH4VUbDq8dQFXBFB2xvCm1fK6DnAo+OKrcknmUce451CwUsRPALV01Pn0e
-	 vhnnig9o2JB4Qo1TCB4VgC0/RM+VCm+cwn6A4F2JpciE8r1J6s64EdEzbB74fJ858RuaX
-	 k76WwYW4hZBs5Nn7Ud4nkKFMoDHE99fzZd2KU61bjoSDYNGwdIGbA0u4YE32RwA3KRg==
+	t=1797953865;
+	b=vc05GeY99P98qdaN3gsTLvBNBtldwuBuH5h4qvB80AkpTGXHaF8DLNv7UhvlVBFacl3b
+	 0KOK3UXhKGO2ZZHc1Ten6anPExhJPXUWSMM3HfyX7C6Gk4bR5gMYGG3VD4I/4o9ftQKaE
+	 WWdznDrOX2BIwAzXlfSUeFRFYFBPIC7WYNkNWyVlb+2Yj7KYrl6rgnl4uHsm7uu+x3vya
+	 PZ6Vu1YirxVwHsAfjqB7BxaoEVC1Otq073Z/vVd9avtuTSNQZIJg6vEuMc534mP6U5sZR
+	 syhu2+rpuoJCMgSk02gPkk18m5Kp6ihulZ9v8GAKx3LuVkejWBDY6GNYc2nim9HK6ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953865;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=m7rao81lVSAjsTaTLGtRqCGoWIYBZ99+YpjqlWhcgVI=;
-	b=rP4Z4/AEGF6iAZN73swdVIf6A8Jvj10MSoQ6NoGUH7Qq7aVdmmIpvH2xSYwvyCnHrZB1
-	 GS87N26ppqF7vULNEXyVGtBKZuLiklzN8qgRdoQWx0tJeB5AKaF9XOZBt1/g7eslnjbA5
-	 O6TFPdv5Xc1xsXteZMZQRxCf/FmjDEwLeLSRYptXQfBfq2OKVRh+viwf+L1BNhVUYxC0W
-	 Ij2N9L3De3t3VBQrusqKF39l6JjYtbRs7weeLj3ZU5PH2pqN+Tv2G/ZFc3xIsXuedz8I0
-	 Oivf4F09ClXb1GcCMBUkZdmySYrydrraoQjiekg4NBeZtf1pc6S6vimCjLkoQc+XCEw==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=cUC7vAe2wfLBkrbbD2ISQ7UN74hXccEo2ljDq6NNjLI=;
+	b=h0V3/TS0Ccl/rK2+fOoIJMMEk0aL8RqU5cDnQ1gbZeTHGnS4DnCzKi+toAxkkKcelMAr
+	 5pT4m9uf/MkH91RbIfVG8pjK5PUZqvYcU+0i1c8O7nWBVD/k5kOFClPakLLvUcFfNpLFT
+	 JnE28uHGAXdZjPkwUpte7tVuGBFdBAkNshleqfVetljR1P8RXTCuTlLctHriDr/RxnQO7
+	 97vvRUDIPqc4weY9wzFJi8nk+PW8wSFFA06x2yoK37TeggXkKiWypgD7VITch6aEXBxv5
+	 CFh9ADUjmBN5qQea7rs8jhYAkrajVdxoLnAzuKhKf0CCVOgQQNkEG8I+4fpg7FTMwyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBmYXJ1b;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=ZJ9CbLXr;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8220C606A692
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:37:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8220C606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBF2606A336
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBF2606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBmYXJ1b
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso562384f8f.2
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:37:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=ZJ9CbLXr
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so9103715e9.1
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797953846; x=1798558646; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m7rao81lVSAjsTaTLGtRqCGoWIYBZ99+YpjqlWhcgVI=;
-        b=kBmYXJ1bkALx5ru9e2wnBOnIH5x0dgvRWqEpTXaGGdVYdlxW57q/iyvjJUaKhhFav1
-         aG0RfTFxeO0uJHdUR/xuZkwGBttLSmtlyf8dbaRxMIM782HiAhb6fLnfg4sSg65R2dN7
-         T6iZGhy6ozZszdgBjm9OYgZAmBIoov3T6mRpphQ+N4PgjoUROXvcfl47bvn5yui0PVLr
-         ManEDeD3pQs+4Eac3y28fLrR8hhpz154uuKiX+p6OerkCKloVNt5OAos2sApPdKwOg5h
-         Cli+AUgUieKYjl05pPyr9l2737LbbeXzEWziiKQwLWCs2byZtji/AZAk0GUWcEk2HcNV
-         kLhg==
+        d=9elements.com; s=google; t=1797953863; x=1798558663; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cUC7vAe2wfLBkrbbD2ISQ7UN74hXccEo2ljDq6NNjLI=;
+        b=ZJ9CbLXrtCQ+4Q3YOr40+xufGnzXVv/NA1fW+XESofu02Mt6brvfJ5KiaOKq0AtYfa
+         01AamW6/mXXg3Z2ApvFLll20z9Dc9MO2YKZzqHWzIl2oFoSF65bSHnaw0e5qP8WXq+ny
+         1ie5leulbUALOGdQxzm+IlX6ZNFxv8QJNyPk+V3fCkIH0iccOTcTzIRo54SWPlZH6kKf
+         q+QioOkB6UK5sdNNbSG/o+oPPuN3qLecRaXbK+apfQhgj+k2OLmCR+IBkGJby111G9Bo
+         GNHjDDlvjVmWh9/A9v3D6O38UDNfD0HKuYjvQpMnswL/C4kPD2pcxhq3olARS97Zk1KH
+         Gpdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953846; x=1798558646;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m7rao81lVSAjsTaTLGtRqCGoWIYBZ99+YpjqlWhcgVI=;
-        b=PZaU+ttBuraGe9hodJO7JedZVVudXIsMZs/k9QyQKO71O51zPNfXLcaK2gxv8+2D6t
-         RvMOhSxB3icw771CqjOaCbwU8+UtSIkLsfZKCs4KM/KHdBDKoZvx8DCeAyZUEcIt/ZIa
-         6lbyaBVbLDcF0FxlIVHtqwByniJArrqy/V8G/S+BSgImHdkO/7DO5hKGboMpDeTUzU1G
-         4zYdkdDXfegYHPD75ojvDDvMP8gL28E1EZwWauufliqtjTr9amh3K1HjYbDCbkPJf055
-         t+0dwjU3hsw2KGRn7oIXsCmtLuTiT4CywgymUvcX2VWahe0NI8sXDDZoDBs2pmes6GgG
-         I5dw==
-X-Forwarded-Encrypted: i=1; AL+hErGnl5vO+AgHnL0qpqH0KRXWOAp9yEzFts01BwBNjSWN8PMiB8f5aPOJTYSdOGuwxo8cpR9UiFw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3C/qKqd9FkWi8j6AzmaSpiuFQwbrWWuVaIbH5aNKA8CIwQrQC
-	pMhGRAu3aVgw+Lv1L0l5x3gibH+hj6ijmJY0plLOtb0nSuq8pFyH5ks8
-X-Gm-Gg: AZFdTZedBJ0FHTp7X+/+8dFv2EJ5foi0kadD1gZ1LcZezWuxz7EakbKOP5LS0piPSBL
-	It1HQrkMYukUPGZKp8T+NphM3M0EvCwCjbaM2xstZtwiNYlq2RlBZBZYAPHRuuExYS8iy3npWtS
-	PyScig1+d+hTZF35JvGkucClfMX7UtN/CTpjbbO8RgZ0+tyO7Zf0KAV/X0D564kjQw7J0Pw5cz5
-	mw2VW2c/NSt4H3RCFc7Ze/pQnPi8AkyNg/EjHgcAHyOzYjvZYJjElSkuxzDb9w2V1cH7IyVJSVM
-	RnYJcv4sZw1BEzP4ILS5UHGTmxkKMuAlYxvXCB4RZz6g6tlucFNGwUGwG8v4Ix7UzcA5z+dnDkN
-	v1xRVs32yYmVK6f+5W29u8sh8VP5KkhtKyXWrP1r+AgI1oO37QTBmkAwDKCA/ZV5HtgaHqtO/pt
-	x1rCbK/JwN7Hbd7DhMlqpnD9ooos+eBfYvMr02onzeQ7geM/UMWDXBwrf+2BPQYjcknVKWYtj4x
-	bOzFUqUl08r3YDmvfUDrgfITHvQKCg7aPwXpSgz/XHmal5PAeFNdJkgRr7J6T9O63m6+xxqoirw
-	D7ZZwpM/z4aVVCtoW72eJ0j75AK+ARmgv9MoZgFyocxqEjFv7w9zcrxLS8yaxGaCz3dxkbVUwFo
-	lotroW8LdjFJBVuYjDwXhrgSLrN8NH7XbHFXWEkRHVtiSI+DPlhDt5gp9k5dv6t0K
-X-Received: by 2002:a05:600c:3b2a:b0:4bc:9068:fc5b with SMTP id 5b1f17b1804b1-4bdcf8bfc8amr46833865e9.17.1797953845894;
-        Tue, 22 Dec 2026 07:37:25 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (ip157-104-231-195.pool-bba.aruba.it. [195.231.104.157])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm251430705e9.9.2026.12.22.07.37.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:37:25 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH net-next v3 2/2] net: airoha: npu: attach passive devfreq scaling
-Date: Tue, 22 Dec 2026 16:37:09 +0100
-Message-ID: <20261222153711.369425-3-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261222153711.369425-1-ansuelsmth@gmail.com>
-References: <20261222153711.369425-1-ansuelsmth@gmail.com>
+        d=1e100.net; s=20260707; t=1797953863; x=1798558663;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cUC7vAe2wfLBkrbbD2ISQ7UN74hXccEo2ljDq6NNjLI=;
+        b=TV30XNRNzKOw/lcD5EFJe5Gl76eJmGRc+zy+7EyXc4a/Aa2aXKd9gsG04UHxtO8RFN
+         gFPFUQPg7iOceZfRw+qupTGwbIF7z82/4dB4uYz/i4O2zl6zVgjerE01kn6wEihDxCDr
+         ZssWbY6BFPBfyJyzGG1wKYidImyp+zmtWYyy8ahLf5m7vDFHjptlrWXE0Yx2jsVzCtyo
+         UBcOyz+INvpCi+0k7kIL6FjLkBodMXoOrEihch76mJDKXL5kfEI9VA8+RxZ07QtbgrP8
+         gfiqszkJJ8VHf+AAoDAiSPY66sRczT3mk0Fg2l1hVlUcNTDKjVldN7khTywCXufF8ocL
+         LnoA==
+X-Forwarded-Encrypted: i=1; AL+hErEjWMdPYPVeYofo5zYvUCP3dRfQ6kHWP7YepgSXtvKMamHxCY6VwRrE1+rdonS4H5TCWlqruqM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnLqWNFQByl7/5PtmRLZPClukKXudaicLFxcBsXdc3HVmEDYhr
+	xSkX9p6R7uwcl1aOvoTBVapEg03LSvuvWCdtGbSKSEOna6aXZwdY04e7EF3EYVFJbA==
+X-Gm-Gg: AZFdTZf4YOI0fREBonLGGVki85FoGj7r5iF5eGS2GZSOnoitwYtk2VM+J1427zYqNrq
+	bdccCCDhz//EljpvhJS22dZKaESJUgeKDYAWSacvidATf1Aty9buwIyvAfs5W9+7MODnTV+0Buq
+	va4PFlwddyK6y2DbThHTAGpflcDG2sfo5PELlUvpY5+iN2J/zsfJmFccUV3eiUkWT8fbIEg78lu
+	xbbvQ3gU8SpVRXIwvtHtMdbb3LIo3A9VDv7DH/+4rHzUSZXoqdYYAlwvv24w/0vFz5O/Qk2jPCr
+	k1W8uojXHuNIPUfWHD0YVoW/aRdbwCD0Yf+5ePLFl85H1FZ/L5gx62L55SR9jhIdqmIArg1Bukm
+	T0epJ5LmIWGxx7ClEFcAr+yIU7VnrukOesyOk5Y3pJQAmT4yzIKrAfdyvwy5CyEd0I5ImLUI4Rv
+	UZ81d5zWBt5KOYfGbllzO6EaaIEha/gnMZd8tIPj1JIshEvx9hPQnhlU0m+GrrJPcw+fgCHqTTc
+	972Ci7F3J1IjH7rPuiqJQcFHaplInKbQnYABgaW8ztlMEEUXJB3WRhDc7YAz5Bfl6aO74pSXSyL
+	JnDvCmqEQuyQWYsbSRHarxom9PiB9uIYrRk04nz4Vgg/AGxIpGhSzdw8SZWcijYiuUcTbw==
+X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id 5b1f17b1804b1-4bdcf88f629mr46415235e9.5.1797953863532;
+        Tue, 22 Dec 2026 07:37:43 -0800 (PST)
+Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm245379275e9.11.2026.12.22.07.37.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 07:37:43 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,187 +87,58 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:37:41 +0100
+Message-Id: <DNRDG9I7P3GX.D9QYP9R6GTB0@9elements.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+Cc: <netdev-bot+sashiko@kernel.org>, <verdun@hpe.com>,
+ <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <andrew+netdev@lunn.ch>,
+ <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+ <pabeni@redhat.com>, <hkallweit1@gmail.com>, <ratbert@faraday-tech.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+X-Mailer: aerc 0.22.1
+References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
+ <179787964766.3147.16663954144813611385@kernel.org>
+ <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
+ <51e8987c-a0a8-48ae-a938-044446d2270e@lunn.ch>
+In-Reply-To: <51e8987c-a0a8-48ae-a938-044446d2270e@lunn.ch>
 
-The NPU can scale to different operating state from idle to normal to
-turbo. Attach a passive devfreq that will scale the NPU frequency with the
-CPU with the use of OPP table and opp-required properties.
+On Tue Dec 22, 2026 at 11:27 AM CET, Andrew Lunn wrote:
+>> > If the reset also clears the PCS registers, would the management port
+>> > keep reporting carrier at the old speed? Its PCS would stay at reset
+>> > defaults until the external PHY link flaps.
+>>=20
+>> It does not clear PCS regs. In the previous revision there was the same =
+remark,
+>> and I have checked that case on the board.
+>
+> Maybe add a comment to the code, if there is not one already. Knowing
+> the scope of a reset is something a human would also like to know when
+> debugging issues.
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/ethernet/airoha/airoha_npu.c | 116 +++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
+I think that I haven't add it yet. Will do then.
 
-diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-index 4d3195eb00f7..b6ca13d05b96 100644
---- a/drivers/net/ethernet/airoha/airoha_npu.c
-+++ b/drivers/net/ethernet/airoha/airoha_npu.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include <linux/devcoredump.h>
-+#include <linux/devfreq.h>
- #include <linux/devm-helpers.h>
- #include <linux/firmware.h>
- #include <linux/platform_device.h>
-@@ -12,6 +13,8 @@
- #include <linux/of_platform.h>
- #include <linux/of_reserved_mem.h>
- #include <linux/regmap.h>
-+#include <linux/pm_opp.h>
-+#include <linux/clk.h>
- 
- #include "airoha_eth.h"
- 
-@@ -118,6 +121,12 @@ struct airoha_npu_soc_data {
- 	struct airoha_npu_fw fw_data;
- };
- 
-+struct airoha_npu_devfreq {
-+	struct clk *clk;
-+	struct devfreq_dev_profile profile;
-+	struct devfreq_passive_data gov_data;
-+};
-+
- #define MBOX_MSG_FUNC_ID	GENMASK(14, 11)
- #define MBOX_MSG_STATIC_BUF	BIT(5)
- #define MBOX_MSG_STATUS		GENMASK(4, 2)
-@@ -656,6 +665,104 @@ void airoha_npu_put(struct airoha_npu *npu)
- }
- EXPORT_SYMBOL_GPL(airoha_npu_put);
- 
-+static void airoha_npu_devfreq_release(struct device *dev, void *res)
-+{
-+	dev_pm_opp_of_remove_table(dev);
-+}
-+
-+static int airoha_npu_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
-+{
-+	struct airoha_npu_devfreq *ctx;
-+
-+	ctx = devres_find(dev, airoha_npu_devfreq_release, NULL, NULL);
-+	*freq = ctx ? clk_get_rate(ctx->clk) : 0;
-+
-+	return ctx ? 0 : -ENODEV;
-+}
-+
-+static int airoha_npu_devfreq_target(struct device *dev, unsigned long *freq,
-+				     u32 flags)
-+{
-+	struct airoha_npu_devfreq *ctx;
-+	unsigned long rate = *freq;
-+	struct dev_pm_opp *opp;
-+	long rounded_rate;
-+	int ret;
-+
-+	ctx = devres_find(dev, airoha_npu_devfreq_release, NULL, NULL);
-+	if (!ctx)
-+		return -ENODEV;
-+
-+	opp = devfreq_recommended_opp(dev, &rate, flags);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+	dev_pm_opp_put(opp);
-+
-+	rounded_rate = clk_round_rate(ctx->clk, rate);
-+	if (rounded_rate < 0)
-+		return rounded_rate;
-+	if (rounded_rate != rate)
-+		return -EINVAL;
-+
-+	ret = clk_set_rate(ctx->clk, rate);
-+	if (ret)
-+		return ret;
-+
-+	*freq = clk_get_rate(ctx->clk);
-+	return *freq == rate ? 0 : -EIO;
-+}
-+
-+static int airoha_npu_devfreq_get_dev_status(struct device *dev,
-+					     struct devfreq_dev_status *stat)
-+{
-+	stat->busy_time = 0;
-+	stat->total_time = 0;
-+
-+	return airoha_npu_devfreq_get_cur_freq(dev, &stat->current_frequency);
-+}
-+
-+static const struct devfreq_dev_profile airoha_npu_devfreq_profile = {
-+	.target = airoha_npu_devfreq_target,
-+	.get_dev_status = airoha_npu_devfreq_get_dev_status,
-+	.get_cur_freq = airoha_npu_devfreq_get_cur_freq,
-+};
-+
-+static int airoha_npu_devfreq_probe(struct device *dev, struct clk *clk)
-+{
-+	struct airoha_npu_devfreq *ctx;
-+	struct devfreq *devfreq;
-+	int ret;
-+
-+	if (!clk || !IS_ENABLED(CONFIG_DEVFREQ_GOV_PASSIVE) ||
-+	    !IS_ENABLED(CONFIG_CPU_FREQ))
-+		return 0;
-+
-+	ctx = devres_alloc(airoha_npu_devfreq_release, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+
-+	ret = dev_pm_opp_of_add_table(dev);
-+	if (ret) {
-+		devres_free(ctx);
-+		if (ret == -ENODEV)
-+			return 0;
-+		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n");
-+	}
-+
-+	ctx->clk = clk;
-+	ctx->profile = airoha_npu_devfreq_profile;
-+	ctx->profile.initial_freq = clk_get_rate(clk);
-+	ctx->gov_data.parent_type = CPUFREQ_PARENT_DEV;
-+	/* The governor can invoke the callbacks during registration. */
-+	devres_add(dev, ctx);
-+	devfreq = devm_devfreq_add_device(dev, &ctx->profile, DEVFREQ_GOV_PASSIVE,
-+					  &ctx->gov_data);
-+	if (IS_ERR(devfreq))
-+		return dev_err_probe(dev, PTR_ERR(devfreq), "failed to add devfreq\n");
-+
-+	return 0;
-+}
-+
- static const struct airoha_npu_soc_data en7581_npu_soc_data = {
- 	.fw_rv32 = {
- 		.name = NPU_EN7581_FIRMWARE_RV32,
-@@ -699,6 +806,7 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 	struct airoha_npu *npu;
- 	struct resource res;
- 	void __iomem *base;
-+	struct clk *clk;
- 	int i, irq, err;
- 	u32 val;
- 
-@@ -711,6 +819,10 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	npu->dev = dev;
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "failed to get clk\n");
-+
- 	npu->ops.ppe_init = airoha_npu_ppe_init;
- 	npu->ops.ppe_deinit = airoha_npu_ppe_deinit;
- 	npu->ops.ppe_init_stats = airoha_npu_ppe_stats_setup;
-@@ -776,6 +888,10 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 	if (err)
- 		return err;
- 
-+	err = airoha_npu_devfreq_probe(dev, clk);
-+	if (err)
-+		return err;
-+
- 	err = airoha_npu_run_firmware(dev, base, &res);
- 	if (err)
- 		return err;
--- 
-2.55.0
+>
+>> Again, all boards "in the wild" are having two UMAC's (phy and ncsi).
+>
+> That is not too strong an argument. Can you at least make a single
+> instance design fail in an obvious way, an error message and return
+> -EINVAL?  That should keep the LLM happy, if you care about that, but
+> also make it clear to whoever designs such a board that they have some
+> work to do to get it working correctly
 
+Alright, will do.
+
+>
+> 	Andrew
+
+Best,
+Michal
