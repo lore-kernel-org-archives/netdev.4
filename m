@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797916596;
-	b=GaD1SSrsRrheWPxczxPhOnyAEC+U44p40PamNXCbmiuxoWukFAZYZNjTAQXW6DtU5kz8
-	 yxeJxRJoS+sSqI4CQWzsxsD54MQS2u/JJMUuKGgofFJyLQ+qlJUR6ZsP1oDkG0W97aCzb
-	 FDtcmlQRMZvoH8yZb+3GAqdFjo2fnDO/6bBq+IUjUoC8K7c8h5CZAxFnDCsKIf7fgzCNF
-	 B5aRP9ZNJwrqPINSXFMyCRzIQBOok7JRpbSD7V1oS+ywA6zsHqI90+32JsstoNWln/nFr
-	 TPCMoB3BPAh3+t91S74J2j9aXZ3Ev6SWH5WHUKOqGPeXjH3Bmbib+u9H0xaqkoVPlLw==
+	t=1797916593;
+	b=lZ+VVXCZoJacFdoUSClQDKRklK5RfvD8nsODQwozve0sauda+Jxn90dz0sGLLXJZw+Dl
+	 Fhu3+4bmroOEk+zYMopO/YPRH5V0/tcxWNQy0qA6Y8SWOVjGbE4xLjEfpn+YjL9X6ISm3
+	 B6rLHifwkYgI1hQCHeyxtooK13QDTf/EAoofLZy4LNVCquMnMO1rz5aOhQ3PhKaqq7EEF
+	 Ia16vJrMJBSJ4RDY716OK+Loa4HpD/R6hDTtt1M5foAi02xTKA2v3V/E/nxhA/5a8GDhM
+	 glmYC9ngsQNPdJsBq4m/3XHZkuG6650qAyeiHMPRxRZK9AFScomq20T8OKz7BQoh/dA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916593;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fENDiRLRcDzx6E2Z3TPJ5IBrbbKOxUVyGcDI26H6jWA=;
-	b=RwyxX38dhmRCHOSkv+6ooRAPsTkD0SZ3//TF8NZHdsurlj1g6kK2WTqmUiN531/+df5a
-	 d38vKAuDs9jsTtull9vRZBUWZqmMY4POxFK8GOlfr1Nkl7I35+WDNB5OnbHby9lQhJdy0
-	 akEWmaSzvZuAFJLKfzrd/EGMsH7XVbMQ40Y+gjMRVA8R2DWf7rl/z81Y2LtDeimsYdOSn
-	 5+4G7L/Zhbce+LYvqe634bTjj6A70Fq9Nb6wFXUrOMmZzNHFzhZtJUgfsdtUbQBrBJbLh
-	 jUSKipMVx0UVUv+1VK36u4tFtaxQ6lX65KgqAiwW9RbVnEV/T8MmMkR/2VqiVkE2ncw==
+	bh=gYxI5Al49vjnXp4X5brtXyfvmBcUUeSo45dh7IXTMgc=;
+	b=K2ji2qfRH1/zQ6y29G4HeKkzqMRF0lKwp0rg6M6bKjn2C3nHJnlqJb5p9aJqjGjV1v0n
+	 4G2dYdvGCCf3ALDui84X+awUa+oqzigAExraXIm8kZbcwT8zST8Psk/3iLiHpvMUVTzHw
+	 VyukvGN1+6ux8Cv9vScEcnfaIQDxlknuibLbu6hOrKZznYfXzzQRRCN53hEVNmxy5EL5b
+	 zF6WRdzkOrXqfV92VsxUJ2ud4EtEko4o3CGanecTCBjFglZv9N0KZO/SNSgsi0dUiQudu
+	 cITEDud2/51sOlU9e77eYvP+ZZEan7yq+It977gatRUXo+A3XUbmIjh/0VwMy09bWnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf3vNWOM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWDCompX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D836C606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 05:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B4B606A33B;
+	Tue, 22 Dec 2026 05:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf3vNWOM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWDCompX
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797916596;
-	b=NSy4o07eWB3IKySdGXmmNgpfDqSSlxQyiHBJW66BU/zOKHXKrfpCPRKmAXbr0NrKeSK9
-	 XDuuToKG8pPwdGvOnQcwzPw2vex0Ydmu+OyAPj2bPS6xUgoT1fOWUAlgIGfkKm3hQxzdV
-	 elzw09GEklBW25gO9JwFsSXr6G9w2HrtgN1SKWA0saGUGHOeIAZTtFMEgQ3VMG23fNtrG
-	 WUoe9G+S86+80WSX21XUzTQ3tbCpWgnypHcl+ZIAjs1Y2lQDXMXe/HonM0/ydgsxUxQEB
-	 WvUP7XvFOLRm7E6exhMeIIWSrboXYL3aEw54iLTMrY6b2TWI8GWXSovdhC5ZhcBt6mA==
+	t=1797916592;
+	b=Mllt4sn0My4FrFU+PJFfT0v3ixh0vI7wgO/fCl8Ya6vOAU619Vecvy0ei8vzAO9tNJL5
+	 ITTvnjoA2Yuz5/mSv/NZgF+CMshr7nJdvnzdKSMqxZFmK6fLcULzrE6RMtASuRMPNDEeA
+	 wuOTjF2W10q9gsQXRH0CZraugTDtpvN4ShiIzWw2gv7vvSQTbWREGUxoh3e9WKluAMG1U
+	 F+YfxMGrTR6EQa03wZRTvXWRAC75YmAxF35x6oteMkO3qJNbj1BXJSx5xOsiH3Q3hBn/D
+	 LnSJz2xl1jYS9z10/AXvuMrSbf3rWJV7ZLs/eTyTIPQAnGq6e4r3w+gYPq+WxBDU22g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797916596;
+	c=relaxed/relaxed; t=1797916592;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fENDiRLRcDzx6E2Z3TPJ5IBrbbKOxUVyGcDI26H6jWA=;
-	b=GaunlK1Keh5nUJ09x1iWSgT47SXmmGRXYtECyCMXWgRNAabiG1/ZGURr7+PMlyk2mJ9+
-	 vpscgaUXxEDQI/m6fOCuFLLLMuWYO533pKxwSYRjW4xIdHRcuEbLx/jpj7juzHzVPeBTA
-	 ycy1vwlgBOv+pAW/tFDdwK6bl9s/89DPSAwGFL1UNt8HvEUadOlupGZJoNAkVzTA46Pol
-	 eZqCFYpKDLJmarGyhFdiAn6eGzLrvgND+fIj6W4y6KkJ34QPJgcbpdqn+v+LTunVMcxno
-	 ztjDuKrFj3ivkH33BJ2vU1RADFnAZ/KYLLrku+lU4TsjzUmlmC+Zg+OYZCCWAVUtruw==
+	bh=gYxI5Al49vjnXp4X5brtXyfvmBcUUeSo45dh7IXTMgc=;
+	b=ytmChfcybrbShOS43dDDLd+Fv7webSri0ob3EsWhBsSvhcNOUlkMolxk+N0hgdImqPff
+	 KtF8zTFAdACr1hZUtLw2//sHPudyqDI7CRZ8ZZxHP2v6wbpOkOzgjcWM8dzvei/Q2+gkm
+	 hO6cLCqCUaXTGZwrNANkCg62tgt6/iHwf7QC4yo6y57sPoEeh0ZargyLqs4/hAQ6moz+j
+	 P++1gDLBQbEY74+cssgDbVo1Tp1+10dscO4l3BudsCC/CqK6miuJO3+YzAmXYKUCb1yab
+	 z7UauH8jxIo4Ajiry5VxeFPNENMukpR+OSYLCI7IUrNlh5uowmy6om3CbohL5ukoPXA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 281511F000DC;
-	Tue, 22 Dec 2026 05:16:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 297F61F000DA;
+	Tue, 22 Dec 2026 05:16:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797916596;
-	bh=fENDiRLRcDzx6E2Z3TPJ5IBrbbKOxUVyGcDI26H6jWA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nf3vNWOMQshwS+W2mEak0UrsQHVHnntZBQXLJTG5ml+xBm5du6IIh08BU3sdx+BPb
-	 Ri6mf9y0f+GM43XxzMDGk7AWGRauDMcP+950PXD1FaIX0s/s8R2cdtGnYJkDQkYrMv
-	 PlxT0T5oGvBZ4ZyfAenU9LxDyXQZbMsr9xvcy5/57V+LFE78LyDA90UMpgPQm6mY5q
-	 pgBELdKg5rGujc9gazja+ljLd5eA2QeNbnLqKq5HvD+GlmmsKLl9hM7ScVdg+D+yfu
-	 BGO8Q+5YqF6ZW3U+EwjoZuzE1YAUF/CbBF0HXj/8I+ktCsUAXBoawi1qXYASQRPYzX
-	 aQAVwz/v6xL2A==
+	s=k20260515; t=1797916592;
+	bh=gYxI5Al49vjnXp4X5brtXyfvmBcUUeSo45dh7IXTMgc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZWDCompXqdf+ysqeVnCmjoYaovVEBRyNi+g4dx335MT6B9zX4Bjc0RbZyVUm/Dbpv
+	 Gz5sasG8bYLBK40RcKjONcgxgT3mfBVn3l6qYk/4FmxT/wsGIjy+VqwcxABh0g/scg
+	 c+RzyPq/9WEMMSJTkgPRKqVHZUGsZtnYyF0SghhtasG5GyBSjLqsWp9Hrvosimac28
+	 xRQkBCKAPEd4TCkpyHAZjR2rEiyl486IcpsJ00+rMJjLFI6SC/UVdLIaLAokdO+85/
+	 keEjW85wnpBjxeu6iQzgqEXHN0OYGC+mZvShol5RPmXxirJIBPjdD/d2zeVY5BWAQt
+	 xQeaHQKBXsE/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB91C56626;
-	Tue, 22 Dec 2026 05:16:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A9A755662E;
+	Tue, 22 Dec 2026 05:16:31 +0000 (UTC)
 From: Yu Gao via B4 Relay <devnull+evangao.dev.foxmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 13:16:34 +0800
-Subject: [PATCH net] psp: restore psd->generation when key_rotate() fails
+Date: Tue, 22 Dec 2026 13:16:30 +0800
+Subject: [PATCH ipsec 1/3] xfrm: iptfs: orphan subsequent skbs before
+ aggregation
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,26 +84,22 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-wave1a-psp-v1-1-d4cc416fc89b@foxmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QrCMAxFf2Xk2aCNMpm/IntIa+oiWEczpzD27
- 7bu8RzuPQuYZBWDS7NAlllNX6mA2zUQBk53Qb0VBjpQ64gI/Qk/PItjHG3ENp7jMUTqqHNQPmO
- WqN9/7wpJJug3aW//kDDVUp15NkGfOYWhqjLcP1nTVoZ1/QHlwde+lwAAAA==
-X-Change-ID: 20261222-b4-wave1a-psp-6f7f3cf29291
-To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, 
- Daniel Zahka <daniel.zahka@gmail.com>
-Cc: Bhargava Marreddy <bhargava.marreddy@broadcom.com>, 
- Kiran Kella <kiran.kella@broadcom.com>, 
- Akhilesh Samineni <akhilesh.samineni@broadcom.com>, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- "David S. Miller" <davem@davemloft.net>, Wei Wang <weiwan@google.com>, 
- Simon Horman <horms@kernel.org>
+Message-Id: <20261222-b4-wave1b-iptfs-v1-1-f0ccb2f9f18c@foxmail.com>
+References: <20261222-b4-wave1b-iptfs-v1-0-f0ccb2f9f18c@foxmail.com>
+In-Reply-To: <20261222-b4-wave1b-iptfs-v1-0-f0ccb2f9f18c@foxmail.com>
+To: netdev@vger.kernel.org, ipsec@lists.linux.dev, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ Steffen Klassert <steffen.klassert@secunet.com>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Christian Hopps <chopps@labn.net>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797916595; l=1550;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797916590; l=1512;
  i=evangao.dev@foxmail.com; s=20261125; h=from:subject:message-id;
- bh=h5969o5alrMsD5Z5Ix+fZxQ6l5NI/cZMlAI7C1mqcIU=;
- b=qdfYCmqMK+GSSk6g1bVHEfVNzbJD7HT+II+sdGf6q5WhG/sRZOxSl85k5Rtojmj7NiIeLg1nj
- 8WphI6er9wnAd52loQVI0fkL53MWzLbmpFdxDTDK/lxFADUkxqS5+sZ
+ bh=9J79jn8B7MwNcQHPe6VK3FNMxl3Hm02HNhss8SClW7I=;
+ b=0HzOT35IK7tjnCpsnIcKVNg/tdGQCxhX4p0SJQ5WEel5kUueal4aOCr+zUyryNx1PkeWee02T
+ ayWqMBcWl7PD/cIDKtA88CIFtwyzdFMQ7t3tszb7dTDqqhF8oD40KYZ
 X-Developer-Key: i=evangao.dev@foxmail.com; a=ed25519;
  pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
 X-Endpoint-Received: by B4 Relay for evangao.dev@foxmail.com/20261125 with
@@ -113,48 +110,42 @@ Content-Transfer-Encoding: 7bit
 
 From: Yu Gao <evangao.dev@foxmail.com>
 
-psp_nl_key_rotate_doit() updates psd->generation to the next candidate
-value before calling psd->ops->key_rotate(). If key_rotate() fails, it
-returns without calling psp_assocs_key_rotated(), incrementing
-psd->stats.rotations, or restoring prev_gen.
+In iptfs_output_queued(), the aggregation loop calls skb_orphan(skb)
+instead of skb_orphan(skb2) after unlinking skb2. The outer skb is
+already unowned (orphaned in iptfs_first_skb() or newly allocated as a
+final fragment), leaving skb2 attached to its originating socket.
 
-For drivers that track key generations and can fail rotation, leaving
-the candidate generation in place causes subsequent Rx associations to
-use a generation that was never rotated.
+When skb2 is appended to the outer frag_list, its destructor and socket
+wmem reclamation are delayed until the outer packet is freed. When
+iptfs_consume_frags() transfers skb2's fragments into skb, it shrinks
+skb2->truesize before consume_skb(skb2) runs, which can break socket
+wmem accounting for destructors such as sock_wfree().
 
-Restore psd->generation to prev_gen on key_rotate() failure. Verified
-with netdevsim by temporarily returning -EIO from nsim_key_rotate() and
-checking the generation returned by PSP_CMD_RX_ASSOC.
+Call skb_orphan(skb2) instead. Tested on the frag_list aggregation path
+over veth/netns by tracing sock_wfree() relative to xfrm_output().
 
-Fixes: e78851058b35 ("psp: track generations of device key")
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+Cc: stable@vger.kernel.org
 Signed-off-by: Yu Gao <evangao.dev@foxmail.com>
 ---
- net/psp/psp_nl.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/xfrm/xfrm_iptfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
-index cdfc2d72f..1c9e2afb6 100644
---- a/net/psp/psp_nl.c
-+++ b/net/psp/psp_nl.c
-@@ -511,8 +511,10 @@ int psp_nl_key_rotate_doit(struct sk_buff *skb, struct genl_info *info)
- 	psd->generation = (prev_gen + 1) & PSP_GEN_VALID_MASK;
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index a0df08490..e6ce1226a 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -2302,7 +2302,7 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
+ 			__skb_unlink(skb2, list);
  
- 	err = psd->ops->key_rotate(psd, info->extack);
--	if (err)
-+	if (err) {
-+		psd->generation = prev_gen;
- 		goto err_free_ntf;
-+	}
+ 			/* Consider the buffer Tx'd and no longer owned */
+-			skb_orphan(skb);
++			skb_orphan(skb2);
  
- 	WARN_ON_ONCE((psd->generation && psd->generation == prev_gen) ||
- 		     psd->generation & ~PSP_GEN_VALID_MASK);
+ 			/* If we don't have a cksum in the packet we need to add
+ 			 * one before encapsulation.
 
----
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
-change-id: 20261222-b4-wave1a-psp-6f7f3cf29291
-
-Best regards,
---  
-Yu Gao <evangao.dev@foxmail.com>
+-- 
+Git-157)
 
 
