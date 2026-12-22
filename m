@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975610;
-	b=41xTV1YHFjfP4Kyd/asXMGCzCj+MAjQU1gndVUUAJUlGp2a1Qo7eMsMIZvWcPQnbDQ0t
-	 CiPD8Qk3lc4vo/dP70dnXhqLio1MGaEFPSTZKo0zXgtettDEBi4Kcg330vS7zReuckjn1
-	 m/ygmASyNmK+FzzqJTb8oXKYgov4sd+zZ7JfJwDdGqUG5ZiZQifPFQg1ubEvT/ISxr0za
-	 GS9W+TDpjwVWArHw59dK+m2m7lDv20QZRuuPNCYPjgor6n/JOdiDb5GHi70PdqgkJtt2d
-	 fQDDp2tf0jUrAyOX7/q9SSv+GnwEzuivNfaOCPUaiYrBW3127Eo+XUUh+TCggGnB7NQ==
+	t=1797975616;
+	b=cTjhtxhuGZ6sNJ2qOGhAb61bHX6bk2inclqNNuyjgxFRKCzRVrRLOjVaSVCxl5o6KdxA
+	 Lp/jLBdMP2fnsuvotMLh/sZGJi1v1q/ljqtqg0dzi8R3Trcik1QmRKq8qfexlMvyXJWY1
+	 /ipVdBbjRnAZNUpVDR9/HtTn+so5wktecUD8GjpJd+Bkk723V6H3cJQss7P0l+8v9K211
+	 WsSyWm4vHxZY5AZ8upYflnu2mR8JIA6m5DgcjVCGJ2MYz8pAkhL+iVbVZNHcoWe//IEr5
+	 k2H16IxGwHOzZ/OocE9GuvQaRPNtoC2IMbGa2XAH0mAd2kr7/4jeCHiq9EcPYK98Hdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975616;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=goB3dcHjrhGWqXt+oZzxM9SNQ4AfJRk/pRKSu1Rh0C4=;
-	b=mGItkX+P/XUUlZDgr1nu4AwAJEaCeRQATxxKEy1jDH8MfTUH7uFko4WmzJxKHHrY5U50
-	 NA+oNXZnBlpqb0li6XHgQBapI5F8Bu2Tec62bkyJ9eErvAZtg2liFiBWuGNDrEkTq+Tz2
-	 g2fqbIL++0lrK2XB/ki4DeYtxAP6CfsnPdX7oQhGb1rNHVpO+p9zh1f6NdTSF6rUgmPOh
-	 QOIDIsddT5JFWrdEPpyqMVsqM8LfIhjei2YILbBBrfdfYHvwbvejvqHl890US2URjv7+G
-	 aYSOUUP2HO+b/CNRdi0jWT89AUgHpCeuhS8HRLJL9GMEee4Z8bRDxzOIgDWp5EiUdaw==
+	bh=rWC4T2hdmL6EqSUlmJK1/yLIMR+HPPaL0jQrnfYFewc=;
+	b=F90M8lZ57HGHWwAP2IXjQ+3JFcfBR+UIGRH5kuG1K7vOotRQeJDnMyU+T5YNxWjQWPJI
+	 wAJQDkl0g3/TDV1DkBZw0Z9+Gkb9eb7v1xiWOCqvWk7tYgL7mL8wlWEWR8GrgKNDRDZHj
+	 F8Q7YI0p3MhIkMRDQsHzuBlAQYiRysURGfduHGLdeBz6AyKB1dFCDG4QRslGiw/y1WQOf
+	 pMq8X1YH/Z4fZjX2HXATtGtbXb0sPZTFYN6ee4tkQlVtzHQuxoUOxvj8MV8bXw9Kl51aU
+	 tyxRR8GibAmRvWFIUqxoLUBOdSqZ48OVmagFJdE5fbJgwgt5q5ubU9NhzIlWoqGFniQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVPNf70z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaJ8uHp0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50FC606A33B;
-	Tue, 22 Dec 2026 21:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF75606A6A5
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVPNf70z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7838C1F000D9;
-	Tue, 22 Dec 2026 21:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaJ8uHp0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7932C1F000DA;
+	Tue, 22 Dec 2026 21:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975610;
-	bh=goB3dcHjrhGWqXt+oZzxM9SNQ4AfJRk/pRKSu1Rh0C4=;
+	s=k20260515; t=1797975616;
+	bh=rWC4T2hdmL6EqSUlmJK1/yLIMR+HPPaL0jQrnfYFewc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KVPNf70zE0s6Y9BQS8nGhSsjXzs8zdwx7+dzbhBKL3WpqscpJAXcI63vQbKY6Dzrv
-	 J4Ws0ZQSXjko04NnG1Dy9oT9beXUqSdcA/e7aTcs1+o3Eo03+FpvFEDm1SdAP/bsW2
-	 ZQ+arpbdl5uxc+/qud8/mTTTiPl/qKiymnF3fEnrmj7fcAWtAY+ehb5u6trGVmnz+L
-	 Jz4WYb+CxJkTPprPZdPnY7pU0O6CkKPkoviYj9GJzmnd0NBFUNNVL0c/bRtTJGKIAb
-	 +uuB4yRpy9R4aL4pvjAsWyEp3tH1FpMPtb/Q3H9ZgjoRFmij/wn5tB5oTZTNMFRACr
-	 zQX7qOb15xkSQ==
+	b=SaJ8uHp0n32UQ+J97BoW3AIkKAYybbm0kGsiQ2BkikoD220AX73ex3M3XfA4I5xnJ
+	 t8/NZKlYWrX6MnkeLGAFGb2LMlAZOGxxIuJRFaidKT2X+1mDzsdWjDOzdRog/gYmuX
+	 g/S0mG/k/RlAC08qsJMy6zaOXYvmHyvedQBfRUhT2G3jvEo0MBd5k1Gu2GQu97JdOZ
+	 ihGfQOumzURG8YRKwd0B5Y1kr0PeS4cJvBUf7HU81QmJctLvXYL9VBErkLwhHHA0Q0
+	 ONHCIBtmf4b0rpxaq4qrSfYlrfoTYooWDm+ssyU8agsj3dL+tbedhWxPLoPxDB41Kx
+	 8fAHRY1EaFhLw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBAC3808236;
-	Tue, 22 Dec 2026 21:40:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB383808236;
+	Tue, 22 Dec 2026 21:40:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ppp: prevent reconnecting channel during unregister
+Subject: Re: [PATCH net] hsr: unshare skb linear head before modifying path_id
+ in
+ hsr_create_tagged_frame()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179797560904.1300017.14300706285312402976.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 21:40:09 +0000
-References: 
- <20261213-ppp-fix-unregister-connect-race-v1-1-448e1738143b@yandex.ru>
-In-Reply-To: 
- <20261213-ppp-fix-unregister-connect-race-v1-1-448e1738143b@yandex.ru>
-To: Slava Birin <slavabirin1@yandex.ru>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-ppp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, dqfext@gmail.com,
- syzbot+3b775de8f788645b9a61@syzkaller.appspotmail.com
+ <179797561499.1300017.5925916949493646239.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 21:40:14 +0000
+References: <20261212030324.892292-1-pointerliu@126.com>
+In-Reply-To: <20261212030324.892292-1-pointerliu@126.com>
+To: Zizhen Liu <pointerliu@126.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ luka.gejak@linux.dev, fmancera@suse.de, xiexinet@gmail.com,
+ fmaurer@redhat.com, m-karicheri2@ti.com, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sun, 13 Dec 2026 01:42:33 +0100 you wrote:
-> From: Slava Birin <slavabirin1@yandex.ru>
+On Sat, 12 Dec 2026 11:03:24 +0800 you wrote:
+> When forwarding an already HSR-tagged frame (frame->skb_hsr),
+> hsr_create_tagged_frame() should update path_id on a private writable
+> header copy rather than mutating the shared linear buffer of
+> frame->skb_hsr in place.
 > 
-> After commit 6a196e83a1a7 ("ppp: disconnect channel before nullifying
-> pch->chan"), ppp_unregister_channel() calls ppp_disconnect_channel()
-> before clearing pch->chan. Between those steps, a concurrent
-> PPPIOCCONNECT can still re-attach pch to a ppp unit because pch->file.dead
-> is not set yet and pch->chan is still non-NULL. Clearing pch->chan then
-> causes a NULL pointer dereference in ppp_push(). Similarly, dropping
-> pch->upl before list_del_rcu() in ppp_disconnect_channel() allows a
-> concurrent disconnect to race with unregister before synchronize_net()
-> completes.
+> Currently, hsr_create_tagged_frame() calls hsr_set_path_id() directly on
+> frame->skb_hsr before calling skb_clone(). Because frame->skb_hsr shares
+> its skb->head buffer with clones already queued to AF_PACKET taps (or
+> forwarded to another port), mutating path_id in place overwrites the HSR
+> tag header seen by sibling clones.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ppp: prevent reconnecting channel during unregister
-    https://git.kernel.org/netdev/net/c/b8aecee0ad8f
+  - [net] hsr: unshare skb linear head before modifying path_id in hsr_create_tagged_frame()
+    https://git.kernel.org/netdev/net/c/a10972952218
 
 You are awesome, thank you!
 -- 
