@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897426;
-	b=jFtcclgW/VQZCdqN89HQfhStBP7lEgiJdgX42lKGeZjiFOs8mmTziugrChGA/zlI5Fgr
-	 Fl1uTJcDohJJj9DT1ZFeaTQmVsuU4G5vZV1nCJXslINuilKfCM/CCDeHuPxryfdlpQHcX
-	 wB7Pn6ATMZOa7GjF2yQ71BZEhV8ExZuJXMamcKvsaB68vkcX7rSNCnz4E1ISR+8q5d1R1
-	 vi6/VWSnuBCfjXnCsOKbmXFqmVsJ6niMZ50kYhdBEp/jNPw1beQlZXsrpKbhhCVpjEOQg
-	 +rF4gnRnrKIo1X2gE6TllqAxXpX0atXAZF7Kh42dlrpYx9KmCr6OVYDdYPEKe9yLn9Q==
+	t=1797897628;
+	b=K+48hFCgBbOsGIc2iEXM8C7Nx7E37I1YIH2M0LN6MWeNgO1iOVRQY1eZoWD88BNwFd6C
+	 BKHHfbAfCw+zu8EfeT21Ke5D2FE8KAl8awpmMGkJgRKm5d7a1xdxxlp7uUmPc1ypFL29P
+	 ha60Qqy1UwDYTmX4DRDwpTia2H+kQrs7GkkKfr5bnTqsDTSWfHDmLhILZsjeTf42VYRsG
+	 xJ3XPqpa+PHC4q8nYEDmmayUhrz77KDvPewiFHYd8DnoTXnCOJqb5Q/dY0JBmZAUZ+MBT
+	 OjEc6xDm/B95yUpW3Xzn+NbuWt6j0LrAfldKAYm0QKg+SxrwG20MjT36DQxjph/yshw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897426;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uqO72aSdBGbW0y6W4oaIsdEe6lFC4VvaXhPis3bslyk=;
-	b=z6FAPaEKAvSsdQ19s1b/onVjdC8mJrXVnKc0SEZGKeUa24giLRQe/8szdpE0od0J7F+V
-	 Bs0ko6Qkf5L3LS4KWUQAZEB4yY7Ip7wHPOVb0W9IM8wImKS11ukFV/QAdJFE7dCsTdRgh
-	 auWLgKjUKlZPae/9Y6cGAKf3GZedtvMoIi8efZbKDzANP3QU85F/aZScA9YV2AuSz7fM7
-	 u0jo7UFokolJFqNOuBg73ZpC8PHbAjWWYq5IoN+epD53JtQO0V1KuLkYn4le2Gs8Vmijk
-	 KNz/KvirTyi/LDcBEfDltmUZoopiPJAuYpwv9I+tT4KH9+gyWFlv71O27yM/TKwoGtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897628;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HKUwjqGRitGsmPSVt6xDI3QIq3AFP46w6HmKju1X4Ao=;
+	b=pZf2woQTWTkUvbHAJYpkH9QefP2ZxzqYaHglVwAkSxUln4PHF7aotQJRypcujxpqariq
+	 K6oiYlRaGMNmBe7EDIYmwRpqYOTMRdhhlbWpNhe60my4SEqyshlO25Hvq33mB0wt16Lm+
+	 AV6dT79iWaArSYJLMYEtrRbZ3IAGmXtJE5gpxx4hvCEqFgQcHqq1jDagFtE4spf7601LO
+	 kCSLZM0+gRLqYxp3WtK0lNiZ3hAyxUTqZHVzzciuk2nKQRYZa1wWhKJl/cg5Ywu/Devfp
+	 i4hn+6NTItMIfX607peqQ7RhdvPZUr04fO7BPGOHn82MndbKAinpa/GLVbsIff2yjAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyD3R7rC;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIwOPuvC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F5F606A682
-	for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F5F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1BE606A31A;
+	Tue, 22 Dec 2026 00:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyD3R7rC
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-7206decfbc3so162359eaf.2
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 15:57:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897424; x=1798502224; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uqO72aSdBGbW0y6W4oaIsdEe6lFC4VvaXhPis3bslyk=;
-        b=JyD3R7rC//j13E2JnfnHQp04Q0Zu0UDFqUY7UNRPO2S13UIvH11IVxHuierojwXQ8n
-         aVD82rOmvE/DcOa6HJltxApIG31QkhO6vtALCSi2+30yxw2Jrj0L7RoHysdmiWAzmTVT
-         lla/kxRMKyvBfXKrXFE0b4Xq7vV/zalrnZ9Ck2hMZ5vcBi/P2AkdZP3oqX1IX65mCZYj
-         2IKmYSRUUwSDb3Wg1zZk7u2YPiRESWxAuyPZGjt0Lvs4Err9odXk8DBvSr6lQ60wiXd+
-         THfgmRoHLE3pcUmRnHtoQvxi/stiN+qTpTXkqr2npCM9g+qT5CZQFshtnUzoeKIQZj/N
-         JeWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897424; x=1798502224;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uqO72aSdBGbW0y6W4oaIsdEe6lFC4VvaXhPis3bslyk=;
-        b=suCjybH2oWI+JD/rmkvJolIR/vplbO4iCryF7Mso1rBd5TEFnDPHTYse/+rABzCmrR
-         3XH+jSyt8hvFJ+PI5QTHMUSixyQbJ9N2CpTgE61xXBZb/PyLD+r9WmwL3vJlYdavJou3
-         hk3j7AF0KdqrgH+0owpT2BMmw1PJratUMBoZEA7tQC1YeuTXB5GFXdGHUvMUwGQf6OlU
-         iJi6Zntxvgw8cqyi5m4SK1nKfdRqEyLnj934WFyG5kjO5uUIdwnr9nEFqmS+FisdPAeE
-         COtF6N94Y6o7qAuGJpuxycqlh1/RYcJYnW4VyIPAdiQmIR8YbbHX5z4QbP/VFoLthf1A
-         81EQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvzONqmSv/23eqYU4EcEFPX5Jdu0HepXF31rPzSyrq/WsCunAMhmMIN5b5tbeTYeJfzLqVHps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZ4BD4EpbNL/Dzf9Bxz/i1y5ERzS40W4XdrpXZJ+p/qPuo0ycO
-	O8CNPAHI5PjPkRItgMeETS8LY9h/ocn0GU+Q0N55Ymo+QZ1dI+sgfLXmsbEsuC0H
-X-Gm-Gg: AZFdTZdepoxAA07UKr13FkG33i0TIPt0B4nMfY9w8Nf0H+xFvzZYcMaX9UjOcBQ5ruH
-	JisnKAZmitRrcQnzOGGFed/irgkbfuOK2wx7SdyAWYGtFfukYkVbjGLvUnAzIclY54EjLkd65U0
-	gs8RbVKtkCYXkEGKtdPI1/xFDXCfHE+AncT08qDNkVtVkfe87cP7uQOoc/xYTRRqrmrjTgRYD5e
-	rUztfwfJG/1gTRjB8rUDhTCITo5JDTfBRkRgbwWImiU+p99uxYW1xdct1pWRsXECSVyuzHKC+nm
-	AnNYPat/BVLXyXvxlM2kQWX+cG0r6/i9haKmvnSgQ4tb+Cfk3e+B7DFPrsjzp7/Xtqs8O92Ph4Q
-	Lof5SqxOsEi4AYxp5jDrilByyeFyMoWmtKZ/w5qVufe+hnbHnuYAgtPO9jyMfg4kSAuXk2kxYp3
-	zueakHOzebtQuHBmSEni+9K1hLICfmL5bkyUB88ITjzTyPfrs49dlDWA3+KbMlnWn51WGyAavXG
-	CYmoJ9S/dRP6qfKu2zdHONF9CV/JEfC/eiyUc8cqnSfQLrifo/IDgQ8IjaTu1ffylINPq+fAPuO
-	zKe+mqO/HZ8YifNZMispzCZKoDFhFECC+bKC7ra89fLRysJUTpCVC6Ya157Gyz93m2QrXpVi5jr
-	194ws65zh6JMd2N0e24L4TnKgDwqsYOPANaQ2vGo=
-X-Received: by 2002:a05:6820:1387:b0:723:9bec:388a with SMTP id 006d021491bc7-73ac59021fcmr287149eaf.47.1797897424639;
-        Mon, 21 Dec 2026 15:57:04 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-51204326681sm7967039fac.1.2026.12.21.15.57.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:57:04 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Antonio Quartulli <antonio@openvpn.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>
-Cc: Ralf Lici <ralf@mandelbit.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] selftests: ovpn: fix socket leak in nl_ctx_alloc_flags()
-Date: Mon, 21 Dec 2026 23:57:01 +0000
-Message-ID: <20261221235701.1021323-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIwOPuvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E711F000DB;
+	Tue, 22 Dec 2026 00:00:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797897628;
+	bh=HKUwjqGRitGsmPSVt6xDI3QIq3AFP46w6HmKju1X4Ao=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KIwOPuvC5blBY7xgOmFqpTwIg+VyG4WYDjmCbTrkMU8FOon0IZlP30U0PdcaFJ7IH
+	 1D3CwRSAhaZD3cEbRBITttSSmXT64CRlziHmh7uCm/MwdjzWJZrtK7/rcrWNqX20iK
+	 lPw863+juSEdI4TqSJdmXi+N6js5UX0j8Bph37dOKEVo8zBWogqMXxSdI7gQ1yZIe6
+	 jSdbAMzE8SRa0YOKMQPbTNCJ0vYCb1cYV3Rc0qu2H11WzsinEYmI+lxRtZUSiBiB9g
+	 gqa96PQ595dsnLlOL8YsHQk2CFmuQMGk88ekaluMBxOpgponMn+b6IdPjzdDH8KI/r
+	 n78bRFKL3lnCw==
+Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
+From: netdev-bot+sashiko@kernel.org
+To: leegun25@proton.me
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me
+Date: Tue, 22 Dec 2026 00:00:26 +0000
+Message-ID: <179789762672.3133.8399021972368326013@kernel.org>
+In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
+References: <179755031766.264047.2738421551197204319@proton.me>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,66 +64,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-nl_ctx_alloc_flags() allocates and connects a netlink socket before it
-resolves the ovpn generic netlink family. When genl_ctrl_resolve()
-fails, for example on a kernel without ovpn support, the code jumps to
-err_free, which only frees ctx, so the socket is not freed. The error
-paths before and after this one go to err_sock. ovpn-cli exits soon
-after this failure, so the leak only shows under a leak checker.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Jump to err_sock here as well, so that the socket is freed with
-nl_socket_free().
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-This was found with an experimental script that looks for error gotos
-that skip the release of something the function has already acquired.
-We wrote it for a research project that turns review feedback on
-earlier kernel patches into search rules. The hit was then checked by an
-AI code review agent, and I confirmed it by reading the code.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I tested by building ovpn-cli with -fsanitize=address and running
-"ovpn-cli get_peer lo" in a QEMU guest whose kernel
-(v7.4-rc7-58-gdb76e4b3b62c) has no ovpn support, so that
-genl_ctrl_resolve() fails. Without this patch LeakSanitizer reports the
-64 bytes allocated by the nl_socket_alloc() call in
-nl_ctx_alloc_flags() and the 224 bytes of the callback set that belongs
-to that socket. With this patch it reports no leak.
+- [High] The BPF End.DT6 fix brings back only half of the header state
+  that native End.DT6 sets up.
+- [Low] No in-tree selftest exercises the path this patch fixes.
 
-Fixes: 959bc330a439 ("testing/selftests: add test tool and scripts for ovpn module")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- tools/testing/selftests/net/ovpn/ovpn-cli.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+--
 
-The fix and this changelog were drafted with an AI coding assistant and
-checked by a separate AI review pass; I reviewed the analysis and the
-change before sending.
+seg6: reset IP6CB after BPF End.DT6 decapsulation
 
-For the test, ovpn-cli.c was built outside the selftests Makefile,
-against the UAPI headers of the same tree. The build and run scripts
-are not part of this patch; I can send them if that is useful.
+This patch makes bpf_lwt_seg6_action() record an End.DT6 decapsulation
+in the per-CPU seg6_bpf_srh_state. input_action_end_bpf() then resets
+IP6CB(skb) after the BPF program returns. The IP6CB setup code from
+decap_and_validate() moves into a new seg6_reset_ip6cb() helper that both
+paths use.
 
-The nla_put_failure path of the same function does not drop the
-reference it holds on ctx->nl_cb, unlike nl_ctx_free(). I left it alone
-because I found no way to reach it (the message has just been
-allocated); I can add it if you prefer.
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b71049cd..79952830f7294 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
+>  		skb_reset_network_header(skb);
+>  		skb_reset_transport_header(skb);
+>  		skb->encapsulation = 0;
+> +		srh_state->reset_ip6cb = true;
 
-diff --git a/tools/testing/selftests/net/ovpn/ovpn-cli.c b/tools/testing/selftests/net/ovpn/ovpn-cli.c
-index 00b80bc5157f..ebc1d694e932 100644
---- a/tools/testing/selftests/net/ovpn/ovpn-cli.c
-+++ b/tools/testing/selftests/net/ovpn/ovpn-cli.c
-@@ -204,7 +204,7 @@ static struct nl_ctx *nl_ctx_alloc_flags(struct ovpn_ctx *ovpn, int cmd,
- 	if (ctx->ovpn_dco_id < 0) {
- 		fprintf(stderr, "cannot find ovpn_dco netlink component: %d\n",
- 			ctx->ovpn_dco_id);
--		goto err_free;
-+		goto err_sock;
- 	}
- 
- 	ctx->nl_msg = nlmsg_alloc();
+[Severity: High]
+Is this fix complete if the transport header is not moved as well?
 
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+seg6_reset_ip6cb() sets IP6CB(skb)->nhoff to
+offsetof(struct ipv6hdr, nexthdr). That value assumes the ip6_rcv_core()
+layout, where the transport header is sizeof(struct ipv6hdr) past the
+network header.
+
+Here, though, skb_reset_transport_header() puts the transport header at
+the same offset as the network header. Nothing in input_action_end_bpf(),
+seg6_lookup_nexthop() or dst_input() moves it later.
+
+The native decap paths in net/ipv6/seg6_local.c set the transport header
+alongside the IP6CB reset:
+
+	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+
+They include input_action_end_dt6() in legacy mode, end_dt_vrf_core()
+and End.DX6.
+
+The inner packet can be delivered locally, for example through a VRF
+table, or for a multicast inner destination via ip6_mc_input(). In that
+case ip6_input_finish()->ip6_protocol_deliver_rcu() does:
+
+	nhoff = IP6CB(skb)->nhoff;
+	if (!have_final) {
+		if (!pskb_pull(skb, skb_transport_offset(skb)))
+			goto discard;
+		nexthdr = skb_network_header(skb)[nhoff];
+	}
+
+With a transport offset of 0 the pskb_pull() removes nothing. Handlers
+such as udpv6_rcv(), tcp_v6_rcv(), icmpv6_rcv() or ipv6_destopt_rcv()
+would then get skb->data and the transport header pointing at the inner
+IPv6 header.
+
+Wouldn't udp_hdr(skb) then read the version and flow label bytes as
+ports, and payload_len as the UDP length?
+
+The skb_reset_transport_header() call itself comes from 486cdf21583e.
+However, this patch follows the native End.DT6 path, and the commit
+message says the inner packet was delivered.
+
+Should the transport header also be set to sizeof(struct ipv6hdr), the
+way input_action_end_dt6() does it?
+
+[ ... ]
+
+> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+> index 27157a4456b54..306a5a1d93ba9 100644
+> --- a/net/ipv6/seg6_local.c
+> +++ b/net/ipv6/seg6_local.c
+
+[ ... ]
+
+> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
+>  
+>  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
+>  		goto drop;
+> +	if (srh_state->reset_ip6cb)
+> +		seg6_reset_ip6cb(skb);
+>  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
+
+[Severity: Low]
+This isn't a bug, but does any selftest reach this branch? The commit
+message says:
+
+    The existing lwt_seg6local BPF selftest also passed.
+
+The programs under tools/testing/selftests/bpf call bpf_lwt_seg6_action()
+only with SEG6_LOCAL_ACTION_END_X and SEG6_LOCAL_ACTION_END_T. None of
+them use SEG6_LOCAL_ACTION_END_DT6.
+
+As a result, that test never sets reset_ip6cb = true in
+bpf_lwt_seg6_action() and never calls seg6_reset_ip6cb() here.
+
+Could a test be added where an End.BPF program calls End.DT6 and the
+inner packet is delivered locally? That test would also cover the
+transport header problem above.
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179755031766.264047.2738421551197204319%40proton.me
