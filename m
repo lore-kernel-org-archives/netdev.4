@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973207;
-	b=vZeoXEq3plzT4lyWuCNIcV+iuGZCIShfDTAdp/9h6D3QjcTwiUbhAWzUAAJm+AICva6P
-	 LtDaq710QU1Yk4adRTUcSREoGpPZRo6VCl5RjnphOQI31JD2e5jTVAtINqOQD+dEB0iSF
-	 BkNQJOizJWzKXOTJaxtQdCL67y0aZvsXGJOCFNoUPCYjSharu7fM+rCjxMbBMuXkVgSHR
-	 ipIwuFxS721T5fb1Qewt2CHNG4Qp7paOSzJJUWIS8+/DVyumgJ/STUJW9k4r8HDCs521a
-	 S1kxqVlj801vd5PiaFvGrptfAtYICyOuG+IA0zP1p4guQQTyTwmJq71sGmUyz1BScWw==
+	t=1797973209;
+	b=qCCoBGTAy5Z14bHsk5gqghGgJuE9Ry27FK2T6wGbybFbBkWhcevFtw9/UP8agQ77TFDX
+	 MuCvLTuGJtuVw8Gv52IXYMTR+oxey4rJZGqhpxmFCOYjjNf5R6T+7ArJvLfM3fjzqCqV1
+	 SE2DsXrMLvgSq5Had1ZtHPAQhvzxbsScnIWqFmk+19wXiH5Ys2hsKn7pLC1MVou1z85Wv
+	 2wm21p0AWhO9M/4zpgH/XhmWaGCL9kgJ8bmgYcj6RW5FnqwewgiaRM+Z6oT4HYFduG5fc
+	 4bbLAu43IR4+/iruaL7gVyPDFxxxQaQQY2FtlhAS9Re6Oi1vpjmkA+ZaLzl3UwB1feQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=P0iJHH6/KsOIC7qVRcG6sLcwf58WwW6lh8klcDyQvP8=;
-	b=DRTOowOIfdimFWrf1KUXyCm4oA2Gn1RA1I+nSG8E/YQsYr2D0fnyyD+L2L9uELDV+S+l
-	 dmoYZZU1QIw19dVELh5E1hBVgUCqG5XUEhi0DJZ4l558AazFFBjTj40mCrDrmOyMpSTpb
-	 sZyMdS50UNgewTjRZ5cQS5oYDgMO/QsBVhPyW1Ws43V/Ng7J60t6ojcSWjvOVD+Q2KxSc
-	 HO3cEBGevd3ZiM4updPpztBn/hADsQIq7WJB+cxVFFk9M1VGRwpBT7Zrm+RU5MXwg/Z1x
-	 j6IbFjgYQi4HEaIVMYc7bgjXDLvgc7HBcQ2pWaoGBEfReWLmDQdnAgtFEJTeTUK/YKQ==
+	bh=UEFsK2dJI8kKb1qQDWs6nXFCnYsg2amdBFrEdr3pZMc=;
+	b=T9hi9Gss1vlwUJbj2X36uSqb1lEfEsrGHfvuNlHHW7kg0pFAjuh47iek5yYbv/lOsd2m
+	 K01RahQU+XuLRrAZbrFGgajSa930CdfB1rEirg41+GbMwmRDibEKc/NREZtL05+4pp2Q+
+	 DIlTns2+ZycqiuPPGM1NRCokpuv7imFjdDXyg9hxIfy+EfFQlbg2HUJ6SWHeWoZF7UB8/
+	 L7MYGQ3OGUHFqCWeC+5Uotn+aICfHMqsUB5Te1fnzF/Coq39bFpE21Ns2Dl8Zoh5vNUkU
+	 G3KwR9dogGwH6RknfdWDIOYi7TmDATfYaKBtGas9VBu43g5El99bQLuzZReQGNncWcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSzReCNE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KR2wwrhU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ACC606A33B;
-	Tue, 22 Dec 2026 21:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7CA606A681
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSzReCNE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C35C1F000D9;
-	Tue, 22 Dec 2026 21:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KR2wwrhU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F05C81F000DB;
+	Tue, 22 Dec 2026 21:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973207;
-	bh=P0iJHH6/KsOIC7qVRcG6sLcwf58WwW6lh8klcDyQvP8=;
+	s=k20260515; t=1797973209;
+	bh=UEFsK2dJI8kKb1qQDWs6nXFCnYsg2amdBFrEdr3pZMc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YSzReCNE7fskC4QX1D6XsYEpPZoaQ0+iBLmcneUvXtGCUvBzlGfBdyRvp2zC3Q4lu
-	 IAT7RQLV2s3qVFUbh4/ydEHGRmUONYRZcCsuO+zfiu0v8clbeSO2EVQK7QLIC+GG74
-	 1BwXWlccNm+poEVMVvD3WDi//xALc6Aqq1vPt/YoE4g8mF3ZSoaiff50eTBllMxGZd
-	 hImiuRwaXlqhIJb/CyutGLKdHGqnGa5qsdZNJNw/Kx5jfDly+UXEBwttVNIUEcr5rJ
-	 z0KiCJaD0sSzbtwWKwDQKQcMok4r7EYZyp0VfPrvu4dPm7Rj9i9CjWTH/EkIQ08BU8
-	 IIHKkJb/Oi11Q==
+	b=KR2wwrhUqOtm9WzSN5LQW9rHEgCAc7MC3rO3DC8u1iG32fFBuOi1mv1ApwBVJibO6
+	 K4NPH57bP41SfrX6XPDIWV1ztMl0QRorD/tYmyhbWebl8QzZneqFlL0BUdian0IPsU
+	 8mAbxqG3KiwFb0tqoNZpTmPQXUFqNrEtuKXliXL4PKKkG/XGgs2yxLT5bGeNn2ivyI
+	 E/5JrnfJZL4XbmOVEQ2Qs7ssslnYfwmwqJYknXBw/Sxm83XcxfKNPyl1iOIWZdZFQy
+	 5OK62Eca2PLlyvgIJ4tUTC4bzZUDR6DXhKmKY7CIjdaJVjzcwAvxSff4z3w7k4qSbZ
+	 YgyFSwzLgY7cg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FAFF3808236;
-	Tue, 22 Dec 2026 21:00:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E067F3808236;
+	Tue, 22 Dec 2026 21:00:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,37 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] dt-bindings: net: renesas,rzv2h-gbeth: Document
- RZ/T2N SoC
+Subject: Re: [PATCH net] devlink: rate: Destroy nodes children first in
+ devl_rate_nodes_destroy()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179797320627.1264422.14641858051869140230.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 21:00:06 +0000
-References: <20261210064339.8476-1-biju.das.au@gmail.com>
-In-Reply-To: <20261210064339.8476-1-biju.das.au@gmail.com>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: prabhakar.mahadev-lad.rj@bp.renesas.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- geert+renesas@glider.be, magnus.damm@gmail.com, biju.das.jz@bp.renesas.com,
- netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- devicetree@vger.kernel.org
+ <179797320749.1264422.9629285630263770396.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 21:00:07 +0000
+References: <20261214155559.2704596-1-cjubran@nvidia.com>
+In-Reply-To: <20261214155559.2704596-1-cjubran@nvidia.com>
+To: Carolina Jubran <cjubran@nvidia.com>
+Cc: jiri@resnulli.us, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dlinkin@nvidia.com, vladbu@nvidia.com, cratiu@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 10 Dec 2026 06:43:26 +0000 you wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
+On Mon, 14 Dec 2026 17:55:59 +0200 you wrote:
+> Drivers call devl_rate_nodes_destroy() on teardown. It first unsets the
+> parent of all rate objects associated with the devlink instance being
+> removed, then deletes all rate nodes.
 > 
-> Document the Gigabit Ethernet (GBETH) IP found on the Renesas RZ/T2N
-> (R9A07G076) SoC. It is based on the Synopsys DesignWare MAC (version
-> 5.20) and is the same as the one found on the RZ/T2H (R9A09G077) SoC, so
-> use "renesas,r9a09g077-gbeth" as a fallback compatible.
+> Unsetting the parent of a node with children fails, leaving rate nodes
+> behind.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] dt-bindings: net: renesas,rzv2h-gbeth: Document RZ/T2N SoC
-    https://git.kernel.org/netdev/net/c/c011199abd66
+  - [net] devlink: rate: Destroy nodes children first in devl_rate_nodes_destroy()
+    https://git.kernel.org/netdev/net/c/fe6f624b7ae2
 
 You are awesome, thank you!
 -- 
