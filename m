@@ -1,40 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957932;
-	b=O64MTKrw50u8u5Ql47K4WGIfmbec4ebhWII0sooiJNjtHG4+e5KB5WpD0koVEOCxzU59
-	 wDHc1nQQ96ucmc7CTxB6tRmfiKuCSJWPWgrGk8siqx6xVIlaFMel+K78ZlqbHtJ+k2dtn
-	 eoLhhK9VvsqNjCu5qhCFFAQ0Vq7UufnY4nlE9SsGod4u8GUtu15diFDNEQvkp6eFBu+B6
-	 b+mDmYzcvd9qWgey1ex+ATUFvvMNqRkLD6l7c+MXdxQVH42cZQi9Cm1lkuOUgwJDl6B5h
-	 wYZF4CAMxrhStWdkNWnQSCv8vdw5x7xNWKB+k2pOPAehKGYQp3DVBuxg2C1g27cRxfQ==
+	t=1797958564;
+	b=is64nSoiuVrmfegIwn1Q1v9flXWcRA22MZWxhTeOkq/tjwcg2OuN4o58c6wIMzUBD44P
+	 DG6gTNtWUNT5stS8CYAQD4t2+fu4Kls3L3VcY+Cd7XxG8ddMm9+Eehsms1PaLXxNgJspw
+	 tQXsMSE6HLc5ZI2SJPPrcLTrsRb7Dg3HGmF0fsNG3lwiiGQDMy3aH10c6FuevYoSwWM49
+	 HiB7xAFuJK2Ier7HuRFMdnh4Ke3PLnn7EUDMAH1273AUDBcGVd4YmCdAll3y+h+rn391m
+	 P0eUxrjWs2QoWku1+JaW38WGPMvMG9XNV2aNcsWL2CwRpx/Zpz5JH8OrqDBWF0FCOMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957932;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=ItpmUeXT/7oy6XoatozXS80Zmu/GKJXL+dizMA6um/4=;
-	b=FyRz+83Vsq6vb9JmuP8V6S8hdLdT0YoO56J65QOXgindSC3v61+q0tUNEvNdQtdZv1jD
-	 656nNY+t7cAsGrAoeeiBNntg+NmmK+kWXWxOEziQ1uvY33zyR1fcapCksDH5vKW7vDewh
-	 dORCYzsr+nze7A1Bs0l3yLF+QeqsxuGfsgkIS/DO425GJ+B3BBgjm2EQ5+XetW9eZRMW+
-	 zjtne09YmTo+szvp3t/m51D2BrYlaMh8Z9i6QdMxjnp/antba2d92lw/tLR+ulT0xvIUm
-	 GKHaKtyVHMemfXXwn4JJ3d/UzfF0Fv6PNVgaxDnxr6wObyU+0BXkZ4Q6tRM/8QWL9IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958564;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jMPsb1HW0fu3yCj/RVeKY9gKhsMtZvDiykE/fkdhuWg=;
+	b=E22pwtkNCJfBmeEL4DHYe/ga71ExlGjuGSTOCg+w4VBQIqZkwxgwlO4z3BbR5mK7Qwco
+	 4h26z9RwwoWj224IbVDIBaEDsEUzpmfGZ5RlCiHFC26wiN0faq8qZWLJAfiTkRxM58LND
+	 xPPWXhGi19JhmtLacgAn4q8SjxGtCsxPZFoRfgSSbdTHs9sHtjDu7xmzG03Wxd9L3WtoZ
+	 g/AGvkBf30e7a6i5c0E9ImPZH6I2nntcLNhWlnCk3cRppPEpCD+eKeVn/K1YvLM5udKJl
+	 YofNkOFjc9xGgxorJb3yvXb7cSzi2b7KRXhjkhpN8B5RQXsaW7paecgQfonDT2W3kqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fyffe.ca;
-	spf=pass smtp.mailfrom=fyffe.ca;
-	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=GA4bSSTt;
-	arc=none smtp.remote-ip=192.99.251.43
-Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C37F2606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C37F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=YhCHxtBO;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8E2606A31A;
+	Tue, 22 Dec 2026 16:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C8E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=GA4bSSTt
-Received: from [10.10.10.117] (bras-base-toroon0569w-grc-50-184-147-187-18.dsl.bell.ca [184.147.187.18])
-	by mail.itperspective.ca (Postfix) with ESMTPSA id 90BAF7FE43;
-	Tue, 22 Dec 2026 11:45:20 -0500 (EST)
-Message-ID: <f0c63025-762c-4b63-8c69-262e3b98f735@fyffe.ca>
-Date: Tue, 22 Dec 2026 11:45:20 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=YhCHxtBO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797958560; bh=RiH7aL/SaTt1FGo1v/VPONm4KimfgdpVa28bO6t5NoI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=YhCHxtBOlwaxl6ajoCNjf7sJXPSVkNhqNVOdc69WZkMkA2JUttgh8BXaTS2nIQ1Gn
+	 832mH0zo0canrfO2E9ow64M6qa+Ym1tVfAGz48Xq5mm6+hkeNY60ce2CJVylmvfDl6
+	 wymDeNPzIhbo9pSF4zKlkXEdz2WDzssyeaaUlP+QU39qh+ptQOrPkn2JTqV09J9i2J
+	 CrFHPgE1RXN8UDW5tWPe8Xf2gEiToDhT+AKRMuqwj5co0WRd8fmo9GWV4ol3UADVAL
+	 niFllEtZvmOnPa3agbSw/ZQ4r+KgSY50g1tjqk4pw5XGH8tHoO87X+U/g/asgNzwRg
+	 NCx5ZUzkVwwOw==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id AA64A44C6BD8;
+	Tue, 22 Dec 2026 17:55:59 +0100 (CET)
+Message-ID: <3cd4b280-47cb-4c9b-a096-51df6d26460c@corp.free.fr>
+Date: Tue, 22 Dec 2026 17:55:59 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -45,66 +57,71 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Ian Fyffe <kernel@fyffe.ca>
-Subject: Re: [PATCH net] r8169: suspend and resume phylink during system sleep
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, regressions@lists.linux.dev,
- hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, linux@armlinux.org.uk, javen_xu@realsil.com.cn,
- briannorris@chromium.org, linux@leemhuis.info
-References: <20261218010636.260827-1-kernel@fyffe.ca>
- <179790259836.3133.15947515102040451419@kernel.org>
+Subject: Re: [PATCH net] net/mlx5e: IPsec, fix NULL deref on xmit of a
+ decrypted packet
 Content-Language: en-US
-In-Reply-To: <179790259836.3133.15947515102040451419@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, steffen.klassert@secunet.com,
+ jhs@mojatatu.com, cratiu@nvidia.com, jianbol@nvidia.com, borisp@nvidia.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+References: <20261217212006.1833772-1-acassen@corp.free.fr>
+ <179785565209.3147.12363105294561058376@kernel.org>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179785565209.3147.12363105294561058376@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1797957923; bh=ItpmUeXT/7oy6XoatozXS80Zmu/GKJXL+dizMA6um/4=; h=Message-ID:Date:MIME-Version:From:Subject:To:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding; b=GA4bSSTt1wX1s3MgaoETkQoJWC48lpnBG5hLHT2MSLk9mZCxRDvVuT7TQ9O6/n5ihJ8WKeprGskmgcoR+1GmNAzH/mwoRwtYlKTEEyMAHlAS85RMdpNA7l1g/SkL6qZbS7k61EUbGdWC9TEQSK5bSgoba68effVcyWNP3k88Dcc=
 
-On 12/21/26 8:23 PM, netdev-bot+sashiko@kernel.org wrote:
+
+
+On 12/21/26 1:20 PM, netdev-bot+sashiko@kernel.org wrote:
 > [Severity: Medium]
-> When WoL is armed, does calling phylink_suspend() before
-> rtl8169_net_suspend() stop the WoL speed-down in rtl_prepare_power_down()
-> from working?
+> Can a TX crypto offload packet now leave the NIC unencrypted if it
+> reaches mlx5e_xmit() without XFRM_XMIT set?
 
-Yes.  Confirmed in hardware.
 
-> v7.3, before the phylink conversion, also called phy_stop() before
-> phy_speed_down(). So the speed-down was already broken there after commit
-> 60f887b1290b, and this patch brings that behaviour back.
+Yes. v2 will test the direction of the SA and no longer XFRM_XMIT. It 
+only skips the IPsec TX handlers for a packet that carries an RX SA (as 
+in validate_xmit_xfrm()). A packet of a TX SA keeps the same path as today.
 
-Also confirmed that speed-down is broken in 7.3.
 
-> Could the speed-down be done before phylink_suspend()? Alternatively,
-> could mac_wol follow the armed WoL state?
 
-I'm testing a V2 that does the speed down first, so far so good.  Link 
-speed drops to 10Mbit during sleep with WoL enabled.
+> [Severity: High]
+> Does XFRM_XMIT by itself show that the SA is an mlx5 TX SA owned by this
+> netdev?
 
-I tried having mac_wol follow the WoL state. That kept the speed-down 
-working, but if I pulled the cable during sleep, the carrier was still 
-up after resume.
 
-phylink restores the old link state there, and nothing re-reads the PHY 
-after r8169 resets it. So for this fix I'd rather do the full stop and 
-restart, as v7.3 did.
+No. It reproduces with netdevsim as the bonding slave. v2 will add a 
+patch that no longer reads the SA handle on TX. set_iv_op was its only 
+use there. The driver still handles such a packet as a crypto offload 
+request.
 
-> [Severity: Medium]
-> The commit message says "Runtime PM is not changed." The runtime PM
-> callbacks still run rtl8169_down() and rtl8169_up() with phylink and
-> phylib left running. Can the same reduced-speed link happen after a
-> runtime PM resume?
+the device has no SA for it and sends it without encryption...
 
-I couldn't reproduce that on my RTL8125B. With runtime PM enabled, the 
-NIC suspended while unplugged and linked at 2.5Gbps after runtime 
-resume, on v7.3, net and net-next.  I also tested another machine with 
-Ubuntu's 7.0 kernel, whose r8169 also uses phylink, giving the same result.
 
-After a system suspend with WoL disabled, mii-tool shows that the PHY no 
-longer advertises 1000baseT-FD. After those runtime resumes it still 
-did. So the setting seems to be lost during system sleep, not in 
-rtl8169_init_phy(). Since I can't reproduce a problem there, I'm 
-planning to keep v2 to system suspend.  Though I'm happy to look into 
-this if anyone would like.
+> If the slave is a different mlx5 function, the call succeeds, but the
+> eseg is built with the other device's ipsec_obj_id.
+
+
+eseg only carries the IPsec marker and the trailer flags.
+
+
+
+> This uses the same CAP_NET_ADMIN tc mirred redirect mechanism as the
+> reproducer in the commit message.
+> 
+> Should the new check also require a TX SA owned by this netdev? For
+> example: x->xso.dir == XFRM_DEV_OFFLOAD_OUT and
+> (x->xso.dev == netdev || x->xso.real_dev == netdev).
+
+
+Not that way. include/net/xfrm.h asks drivers not to use xso.dev and 
+keeps xso.real_dev private to bonding. A test on OUT would also send a 
+packet of a software SA in clear text in the race above. The driver 
+drops it today.
+
 
 pw-bot: cr
+
+
