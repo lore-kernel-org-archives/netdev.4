@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931765;
-	b=mGdfS9CDW6ejn1U6XldeeW0J60BH0+7LXt9OVThkg7kBDxnyq5NCb5V0tT73eF5TtA1T
-	 Y6lXvJlv9ZzpjbDYGC2UDz+uAK4NoMKZvXfHAzj/658Lvqd5SfElktudIRxQZhAIsgHVQ
-	 SLEy3cY8zBdCAwhyXEYgKJxCFgbMs9HEzRidVtFL4nsJRPF60r9CluifJCnFSWaF7PaY+
-	 MDAGZqm7RPOgSO+Jiypo8Twwrj8doMHW/giivu57hFgXmB9COqI8476Fd5aGjoRNCtO9h
-	 A07zTJ1wzSpZ98qZYMTtVL07b0oY1WXygc6RvOOmynrkJyNu4V3Hzo2oRqfDCyvbyBw==
+	t=1797931988;
+	b=ynxpNV+wKA7kxrDa15A4o8kht58XLlVOO+VOYwjBQFj2if9XuLi8c7iuubPHxVzyzKtl
+	 vZydeTK4guX6oYrUVaXROVufoO8zv8sAC+ixrRbJGsRXddtS019ySE2JrhQEtLCuSdCKX
+	 wT/ALP4eFa2fFhproCZQ+EaZOeqpTg2+4V8hchfTKi8XHnVhTdTukU0XCLsfzzLPpeVuP
+	 hOvskwbetZa73tSNdzCm0ydckgROrzs+qux2HTJjvj6u91mTFC3hT94d8kX25yUbW/lHl
+	 nkbSI0k7Wro6F2Kop5mahtcoRI/XlQ3ezUEp22jyI45IqGIiKizvfYolphXU+zxiCRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931765;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
-	bh=/hahSK7Ju5S0K4KUZkzhIZK/EWmNppX9TCKa+jeCPDM=;
-	b=GExsOSrmBbpaG92eDlOXvOdWloVUUy3t7Zich6klJFxTvJZAns6a2f6tyb03S70gSXJT
-	 2yFDp0ke4IU2Yl3pAxlGcJ3V2NyrkgtJ3nC9pkVpWpqu+TCe1F0grNntbcI2i5FHARq03
-	 p1YjHbYDmJNbJMooLuI+XfX/mgL0lJU2bOBlTrvPz8QR0btA/ig0BgcDHKUzOi34n9769
-	 JjMo/TgrlYcVoGz4bw+HKtDY44WWP5Pein7GOVyNCGGIiDrz4quCzCLBuwzIaJl53pMh9
-	 ywY5DUDF9hE7dhBuaX4PNzwnlyMMhRdZ7E4qwTEYP1YVmeRdRO4PlVckppkvkPOebmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931988;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Wo3OA+Rvw279AUzPiseY8/exiGIFOPqWs4NbxWTKBYU=;
+	b=gm68iSQQP0DguXaq095bIzBJZ42dQOHAp8b+SrWRpTz9LUFPLe6O2goidGW3NZumfpdr
+	 lH1ch8mhPyaOLbQ9A3Wrf2PFzUHqQHJaAKdlu2IXpTIuR4B6DF1QH5t3nOCUAOnnzNmZM
+	 zMd4tXZCvQ2doy/NSi8AzLk4UxpKKnpVaCwVlIG8t20w2X9mSgN9OFZRuNQQ+Uxw83v/h
+	 h41iszF4Y0N2xXAgFGEmPX3+7Elc6Q85WADZlKeEq9uGhGUfM0j15F457T4AHDPWYbrbr
+	 TauxyWx5x7GKlnrO6kkpxBjg7hISgiWtQLQiHF/XKOAo7/agMPgZhNAghiuLhXNLCKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=OjrAEwun;
-	arc=none smtp.remote-ip=67.231.156.173
-Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ4Yw2pX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416AB606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 416AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E91606A339;
+	Tue, 22 Dec 2026 09:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=OjrAEwun
-Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9CPIR4005169;
-	Tue, 22 Dec 2026 01:28:58 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pfpt0220; bh=/hahSK7Ju5S0K4KUZkzhIZK
-	/EWmNppX9TCKa+jeCPDM=; b=OjrAEwundCVjowEnu+H90Z73pCs4oxhQ3gLNLqg
-	aYkLnX5tNlYD0hPp/IxC+lKbSDcj2qSUnRbduWTYZbgKX0PzlUBxQ2Dq+LcExHfp
-	CpbccnstEm62m1T6q5k3txem/dEoeZKpX+QF3W+QL1sNJxzDjdRAFTO+Evtb+POp
-	YrlRo2NQKdDK3IJ18fjZZsM1zkuW4zFgCxA4InlbDCwb4FywgGiJs3vI/1txUXSu
-	RO+BN5ZRgnulmd5u894TxBVOLgIOEiq1XafX4S3dCK69hFNwM1uCmjbCwkT7rxQI
-	QYgXVTA9rQowL13BtSiBTBl0kzqVbPzu76ugPo6m765HRKw==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jqpcdr105-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 01:28:58 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Tue, 22 Dec 2026 01:28:57 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Tue, 22 Dec 2026 01:28:57 -0800
-Received: from sjc4ccscust-vm03.sclab.marvell.com (unknown [10.110.24.73])
-	by maili.marvell.com (Postfix) with ESMTP id 4E9C33F707C;
-	Tue, 22 Dec 2026 01:28:57 -0800 (PST)
-From: Harshal Chaudhari <hchaudhari@marvell.com>
-To: <netdev@vger.kernel.org>, <davem@davemloft.net>, <kuba@kernel.org>,
-        <marcin.s.wojtas@gmail.com>, <linux@armlinux.org.uk>
-CC: <edumazet@kernel.org>, <pabeni@redhat.com>, <andrew+netdev@lunn.ch>,
-        <hbh25y@gmail.com>, <rmk+kernel@armlinux.org.uk>,
-        <dingwei@marvell.com>, <salee@marvell.com>,
-        Harshal Chaudhari <hchaudhari@marvell.com>
-Subject: [PATCH net] net: mvpp2: fix false -EMSGSIZE in ethtool rule dump
-Date: Tue, 22 Dec 2026 09:28:54 +0000
-Message-ID: <20261222092854.406480-1-hchaudhari@marvell.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ4Yw2pX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B5C1F008B3;
+	Tue, 22 Dec 2026 09:33:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797931987;
+	bh=Wo3OA+Rvw279AUzPiseY8/exiGIFOPqWs4NbxWTKBYU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NZ4Yw2pXdx29TGI1sXbscKdUoKjM2rQMAi++N4DHJ2vlwcoXocAcXwO2Lb9dpkhjN
+	 3wiLEbAlAQLPeNU93EQ4Uee9GK6sPg5SBQ9oU2vDbQGUkiqr3go6HemqIDQPFOE0nU
+	 GUVkE4veW2lYpp7MV4yFx0PSEXi6+uGT4lFtNRVonJavS7mi3dj8EvJY9UClQ5ienZ
+	 POGvw/XfR+gnDUtYn0KvcJshgDrqKynYqNPMy+mi/OZ/VAriin5p2/A6oIu7G6V+gm
+	 kP8cR2JQb4j160uRMgt+CEO+xU0FLTX8Hcu4XpSLUf/8lPwKPP/tYiZoYANmCk6ntz
+	 NwSTCe1DQvF9w==
+Message-ID: <5cf11af3-32f8-454b-b253-304f20ecf196@kernel.org>
+Date: Tue, 22 Dec 2026 10:33:02 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,72 +51,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMSBTYWx0ZWRfX1qQhzBYeC1M5
- EO928Q6rypRnQu9W9SHiczsxhRVmE+JdDGe6d0+LzLHhlkU5NKpnaCME5fRmAfF/OXWdxQW7vx/
- Ttez8kvn4bLEF+MDnlZaRqrmV2lw9URqYl5RQ8lXBFY0dOKkYNJNQqE8kCqJEZq+wZWz4Au+jj0
- 5yGi8PplWGN2poFV1akroHtWPZpmlIv5KOmPspcBZfF9chfSl3fwZ34YsNsHDEQ1yl2Rlbf/pod
- mcMEjeADhgB2puCrmP4HvT3Y1CdSYwxlBnN3v+FiAKnBw1f+BHt5QUJiwhcjcX6+4gIcRYaowpf
- FvZgYRAUEiR6VtVVA8l8m6Mzzs+6utKbU8gJ3E70ZB9i0VsaSBlwnNpY3hdOSiOqourJESZIphf
- lWDbRkJMpXUO9qRc2uPLrZcbR4unWx5mPf/l+NT04u6D5UVxdgjRbmWqMmdtdOMv8H28f8fFcWp
- Wt2Ro1GTp3M2jMQwrmw==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b2a42da cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=QXcCYyLzdtTjyudCfB6f:22 a=M5GUcnROAAAA:8 a=2sjYKZEqoPNpGt_UQxcA:9
- a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-ORIG-GUID: O7SQ3f0x5-vNoatGXI_iPpmG66hTLeWg
-X-Proofpoint-GUID: O7SQ3f0x5-vNoatGXI_iPpmG66hTLeWg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMSBTYWx0ZWRfX/6u7b3neL3dh
- fHksWX3ammtx96Gk47/ha9P35k2zrD+7HD5dwJ0d7emkKas6OQ1IPs4GKAsLzMG9p+q5ko2KTt3
- nTox0EBiCAb3hVws9CcnOb77aClckNo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-net v2] mptcp: diag: do not dump a released subflow
+ context
+Content-Language: fr
+To: Matthew McKeever <matthewmckeever767@gmail.com>
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, netdev-bot+sinfo@kernel.org
+References: <20261221210317.1610900-1-matthewmckeever767@gmail.com>
+ <179788735195.3287.6863595650944474136@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179788735195.3287.6863595650944474136@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-mvpp2_ethtool_get_rxnfc() checks, for each of the
-MVPP2_N_RFS_ENTRIES_PER_FLOW slots, whether the buffer provided by
-userspace is full before looking at whether the slot holds a rule.
-Once the buffer is full, a later empty slot makes ETHTOOL_GRXCLSRLALL
-fail with -EMSGSIZE although every rule has already been copied.
+Hi Matthew,
 
-For example, with a single rule in slot 0, rule_cnt is 1, so the check
-fires on slot 1 and "ethtool -n" fails.
+On 21/12/2026 22:09, netdev-bot+sinfo@kernel.org wrote:
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+> 
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+> 
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
 
-Check for a full buffer only when a rule is about to be added. This
-keeps the protection against writing past the buffer.
+Please next time reply to this message and add such info in the commit
+message.
 
-Fixes: 51fe0a470543 ("net: ethernet: mvpp2_main: fix possible OOB write in mvpp2_ethtool_get_rxnfc()")
-Signed-off-by: Harshal Chaudhari <hchaudhari@marvell.com>
----
- drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+From what I got here: the analysis, reproducer, and fix were done with
+the help of an AI coding assistant.
 
-diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-index 35adcee9aa24..920f20f0ed93 100644
---- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-+++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-@@ -5618,13 +5618,13 @@ static int mvpp2_ethtool_get_rxnfc(struct net_device *dev,
- 		break;
- 	case ETHTOOL_GRXCLSRLALL:
- 		for (i = 0; i < MVPP2_N_RFS_ENTRIES_PER_FLOW; i++) {
--			if (loc == info->rule_cnt) {
--				ret = -EMSGSIZE;
--				break;
--			}
--
--			if (port->rfs_rules[i])
-+			if (port->rfs_rules[i]) {
-+				if (loc == info->rule_cnt) {
-+					ret = -EMSGSIZE;
-+					break;
-+				}
- 				rules[loc++] = i;
-+			}
- 		}
- 		break;
- 	default:
+Cheers,
+Matt
 -- 
-2.25.1
+Sponsored by the NGI0 Core fund.
 
