@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978606;
-	b=ln7UewVXxIwwEJZlDv4SJ0qN9XFr2hJHgq9Y51vXGXadmZxdECrSNSJRtbKCr4VyEOkH
-	 +2LTYEwUoIcDhOiIFxMuQMOGiQn9nr4nDYTvWxcOWblYN1d2aGxqdIHpjs41TJZW4jYMo
-	 UQYPZNvZ1ulbgSKJgWy/CF09AOJzjUX+tN0/bo0JQobeQInZFLSn+tRYXBxZSytLCOVxz
-	 EgFj3q43DgthUZOul75iFJQp7hby8Iu2k7eOdrvTL0zhMqXA8IB2RYtY+ZZH+K6xe8+n5
-	 pVcAELAVaPDrPYi1Zxlb5F2Fyft45jAanuf6eN9sWRvc4v3zG/LbD23fR8UTSLU/ddQ==
+	t=1797978698;
+	b=HCqBHfRM2OkiO356n4LfBdJDs5MGARnPo/UTqCgI2dcZ0Kx2LqI+Fu8o6etfqr5njosE
+	 ikM+y2JsapqoMkcbxCN2ej737wjLxYhBHIy1M96wHKoWaL0VbNpsys9gJchkj03upMI1A
+	 PmLd+5ndMKF2PgVDhCDcF0k6nIzuPHYDeQbEr7lQUya3GgTSKhraRq0sNtVl/13Uiyadh
+	 WTRGkAhFn/n6hrhxgCo5dTCoxEtgvnk7YVM3rugqJN2mdAn3zeoF1uougZS4zsKB6+K5t
+	 Bn6jor0QUWqBAd7FOzXTyoPYPVPsEUrbyeVEevYu9JJ3IBXN02drFmfwM0CqniqOO+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=G7QDxDGJSjuY1SOFfwzaz8gUTnvomIch3Xed+PbCIN4=;
-	b=uM30RZ8RO/0UX17NE2mof+VfAwvmI1SzvpMSJsgnp7RHZKmH56w7Cj9rEoURKnPIEy3E
-	 XMYaqm050elhEVMhgmACAIOLgSFw1FOfg4rxickIq5U4839CHRpUvSQCRsyijvPOZo/oZ
-	 FC3SzAQYfqdnH/knKPo6fBtMiXu4+N6C4dBSgF24UYinMNOmPENSFPwTx6lqhc6oWRN/E
-	 N5kzsQ7OQDhvz7dV3VLSxMfyIA4sLGCjN0hx16ZPKCUtuTuAZwDZhG9nSnkafNDMq0rx2
-	 GUk5rsqpVUsBf99oD89V1LGI8NSD5quvW02OLUm+30OePTp9Uxv69zq9/D9kwdb0JIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978698;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=S/MkVA9iPouIRdrk/8ZNqb2KEZy0ugSWMuCVpOYCIXI=;
+	b=VZjx24J4bnRu4l8WVDRKAGNJhBxf8PUnBsKNBCm7MW2tpI/qsVZEqTkr18JwqZOWsXyO
+	 UYEHiMksFFn1zFieNjqBGtPDyT3yploUrWCLRmNNony12I3uWBNTsBZBy4h21RID0OE98
+	 TvdpaoLyN5jtwQGM7rtiqOsn5VjUGupmyVWhmaEDnRVscIvjSbBuZtCpfiU4RZLSHPXzK
+	 r83+1xE+t3URhvZV284UrdozMCdmCMc+q9oesAdrBhaBB/E+Rq+es+pZ5PLjeSsQBU7BH
+	 rzIlaTwWmLcfHbCaqJjlWIOrVoe6dKxkMJkxGjz4MSE2t1o6vKo3i9qreYJq7IfQsNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHGegSne;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GATyQmNA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E060606A334;
-	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A41606A31A;
+	Tue, 22 Dec 2026 22:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHGegSne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E401F000DA;
-	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GATyQmNA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5306E1F000D9;
+	Tue, 22 Dec 2026 22:31:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978605;
-	bh=G7QDxDGJSjuY1SOFfwzaz8gUTnvomIch3Xed+PbCIN4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cHGegSnebKExqGxW0WRoxVU2Dd4gg3kYt04YmavEt+coYzZ+wgyspngkvZZRzOJUk
-	 wHrfq1h+rg2PZ63MSSRnxYfWu1Cv7FeI4DwnKksFFEEFyZjZ4xlGk/4lsLJi6dNrS7
-	 eOdc+ocE5+xRAv+6DtrPFfRz+AlIq248c/Z9RJ0aDNzhWF8ozrk6nOnNYdMZgo5Z2s
-	 sZOEa5dXaJf9+j4SYYTiK1OeZ+qPrDjA0SU8g5cBsuhYW1id8bD7tRUNckP7yoQhYr
-	 rMpD32kTl47YEaRuVOO8qLMExW1tgpumKAQuwMbnhEMTlHBMx+rrVk7lBwCacyUnjt
-	 oDfIBmvFJSZoQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB903808236;
-	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797978698;
+	bh=S/MkVA9iPouIRdrk/8ZNqb2KEZy0ugSWMuCVpOYCIXI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GATyQmNAD3CyA7dPvr+usFIQaj6HuqTg6yB7Oxm1mKJgfa0aRGtWunPIEKAH6ygX0
+	 BGf8jvrW/arHddE+kFYH/SX/nSHchdof9l295OFkSEV8QsCKU/qgYKvqkZI8ze1ECH
+	 r3aEBWr6brPmwPeOhA0YeM2gsbBKnKwG1UkTl0O6NGxOXPIvToYTeuJj8Bvh8Cfy5L
+	 NwszAoa0t6jeAVn25YHrIqxtompaXVXnTsV6AgiDad/dJTXf2u8gLQuB2rIWrLT1Dr
+	 3xHOJxx7hOMmmnJU1gxk0wGhY8TvyeKu2NoBit1opyCH1wVvm9Au4Y2QyNB2wh5B3H
+	 2rqUQQmNPtf9w==
+Date: Tue, 22 Dec 2026 15:31:33 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Jakub Kicinski <kuba@kernel.org>, pabeni@redhat.com, willemb@google.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, rosenp@gmail.com
+Subject: Re: [GIT PULL] Networking for v7.5
+Message-ID: <20261222223133.GB182344@ax162>
+References: <20261220222308.3384451-1-kuba@kernel.org>
+ <20261221185453.GA3464525@ax162>
+ <20261221114912.0eb5b8db@kernel.org>
+ <CAHk-=wgn+wu3fWZze1HAwmhhdc59Or2GRxNM6zg1YOfuhZxA4w@mail.gmail.com>
+ <CAHk-=wjSq7kaj_sCywbG-kSJYEnrgG+++aHsWOtNaMOOT_zvvA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,50 +61,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the
- per-CPU lock
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179797860425.1319001.13221610550179095731.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 22:30:04 +0000
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
-In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
- victor@mojatatu.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wjSq7kaj_sCywbG-kSJYEnrgG+++aHsWOtNaMOOT_zvvA@mail.gmail.com>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Mon, 14 Dec 2026 12:33:14 -0500 you wrote:
-> This is a followup of commit 975b5b067f52 ("ipv6: sr: restore network
-> header before routing and forwarding") as reported by Sashiko. That change
-> fixed the negative L2 length that could reach sch_fragment(); this patch
-> addresses a separate pre-existing bug in the same fragment path.
+On Tue, Dec 22, 2026 at 09:15:14AM -0800, Linus Torvalds wrote:
+> Ok, I did something different and - I think - simpler.
 > 
-> The issue:
-> sch_fragment() stores the per-packet fragment state in one per-CPU
-> sch_frag_data and protects it with a per-CPU local_lock_nested_bh() held
-> across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
-> calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirred
-> redirect and can re-enter TC egress on the same CPU:
-> 
-> [...]
+> But it might be garbage. So please check out my merge and call me
+> names if it's broken.
 
-Here is the summary with links:
-  - [net,v3] net/sched: sch_frag: keep the fragment state off the per-CPU lock
-    https://git.kernel.org/netdev/net/c/11329569f37b
+Looks good to me from a build standpoint, my LLVM 23+ build are happy.
+Thanks!
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Cheers,
+Nathan
