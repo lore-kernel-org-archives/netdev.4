@@ -1,103 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953872;
-	b=3jewUxwgIdYfwJb4XRKxS9C0p2pAZtjzk4VzWKlhshn0ElBVp74qRTiPp+LNLYpqpxjL
-	 lz1FlzWAi8lyGKotWzHIli0D/kP/ZIoUDuggC6g/zTIokdoL1qHjqwByhc8930xKaPzIh
-	 b+rrkhUSPVDcZ8cmc6F8aS1LEIIiGdYR/sigTRfgTi68D3Ar3GC8gxgylbiY5dabgbqXm
-	 6Beb89rDsrYwUDlWS7DUn/v9hDZVdM8siUNlp55xQJtG1dmmfA8Q4xa/51Ko+0/dQQG+u
-	 TiT2b4MV7yQATrZD+w1UQ2dtIhB2fYJqwi7AUyHwB/U6hBS906NJfFjB1npGWV+2ePQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xXH2cwhaDZrS9QSAtUqW+t8ue6hQ0HksWdLZTSr2jiU=;
-	b=5sJ07FcYdRza76+6LcMC+YUPC1FRuz0FbqxcTQgVG4j2/+rHxhe2ifyPS2Cr0q3iln1b
-	 nAenean5dFlirYsSEFNg0MrA8BPAFHutAW3e3pnXXIPjygeuOJCOSjDpRECEqwKKjTdxS
-	 zwBNj9BP6+6/WeJ31iDbh72hCnHA+xdXWreFv37o7QmoCzDfOU5cRzbmHbCTLsaDDGFpE
-	 H0VanYnhdAEOmsLUOqnKgoMKF+n1uHUmeCOtC2FsLphXQRZzfnoN5OuP68NiQ+TmQMl2e
-	 alO5f1azGThw9zrMhGGCLIhu9DPxEv3gc6i2D9yMhfWmArfN3umUmPFPEiADdTVJZyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vu1IzWIB;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797953918;
+	b=YBVT+KVs5DmQwyXampJZPyThGSLBTVsX/+qyy4l+oZtKwNh1f8PM0zdr34p2BaeB11d1
+	 sqE1NfQf6kpNITTZtq3Q6fPdMlQ6h7pTFQvyMMOLbSw9h39a+kUAGC7ecn3D2whFykldc
+	 h5hxs2vRvXcT362zEDs+/g2DYQXAdFIpF9kl3tf259oqeghlKCqPh1c56VVoyVlREYSOo
+	 B4Lno8lolsbi+yoEyv20RTf2rWn4izZMGBa7q9atTSeH49inNbFO5gYEbfOaYmoYznt6A
+	 XKBMrzXcFT79XCIRSUmR/70Gbva5m/CDEiOOL/MYLkao++ZYPBjdjM/vQYbeDDZU45g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953918;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vcNNCnGEacu6ZUF80uOCOb/cXPcZGzbTX540Tx5SFR4=;
+	b=QWASN/9J3YVck7IODSLUfrrzFQCe76EUu96SgySo5ni1FLE7g7THxF3/Phz2nJlDZzFR
+	 pwXC3ycue058qCETVge/e2C0JrYA05K1RMhKNi9x33B8FY8Ie2/KzViayi5Gems683yXh
+	 NTFClJ+Wb7bqXycv2SvoOakE8+Edfj/eppy5HOlylBWXLaZ1Zp60kQQQj8bVufttUozKR
+	 lINebHczeKzPoElGPt/hvfnDBo4RmpZQbbpDb5Nj3hFe8IW3AdEG/oUUYEk7rLetq/QzU
+	 XJDdAh1d1Bh+6KG7IldXmU962hKRVfxK421BgpM8aX6hENz10m/vpSuufrxZAc3khgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oqvA3STY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.18
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012018.outbound.protection.outlook.com [40.93.195.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E34D606A334
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E34D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99AA5606A6BF
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99AA5606A6BF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vu1IzWIB
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f47a86637fso5813105ad.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:37:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797953872; x=1798558672; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xXH2cwhaDZrS9QSAtUqW+t8ue6hQ0HksWdLZTSr2jiU=;
-        b=Vu1IzWIBOlPjIYNtHw7N+lV4o6xilOL8EuhiKenAP0NzRLnJdNtLBca7ItIXtRODuK
-         HJYxmNQyVCCguSpEEk2WSHhgrm1zbXmTnfo+H/uz8PZjAjpKFySMUHgK2NVXajrAkI5M
-         8K+sj3p4o7WjmpoQZ8xbBMWHXXjhoEmko7CdcU1mlbTNU0s9SayP4DMQCGpvyzt9MiRQ
-         JUslED/VWN+FtRTX4xSHtqKafwso1U4Q+7Wy6HbNTEJNdNiy/3vh7vrFznxD+DJftZAP
-         dBT6c/MwzHQV5ok/rEkwGQZ/iJbZ7vRRRgEONqg6Zi0lrxkuSxjxDZy2IgsxyXbLEA8p
-         IbmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953872; x=1798558672;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xXH2cwhaDZrS9QSAtUqW+t8ue6hQ0HksWdLZTSr2jiU=;
-        b=acmtoWF/rCMdGid90pjvampC3RRLxrpr0782MaB32T9I565tL9nTaFzdS3kXRUqhGV
-         4wWMIY1vkFkTeDRooDH9kplQhSxp+EBJ+QkdKyNoyMCbOWCl+BJTC5jr9oYSz/jg0ZJK
-         qemZ2NSv0HYATpqnyHrURSqIoSQSjuNDtQz4nfMTkYM8Zo8M/RLOzAkYNUbUg5FB82D5
-         e4uZK1jYPFXvEmc+5fe7ZdENN8kkgs/0zZi+eoBvMktE/LgE2bvu9wBGByIJNFyR+Zyl
-         rIHeSRt7GD/yKLS7JHwJi0/tE8inkZmHtEZlF8ycQMU7vvS7PsTsY2Hs1E4COWLPKuux
-         p7kw==
-X-Forwarded-Encrypted: i=1; AL+hErHpoitTyA8B92TTzrHPJC9nSyIyrAag6HUoFHmA2UgFOCZdzFib1nbsHapHa7eLp/aRr0LJS4w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2OMj0XLMxHnmrlxm2px5rmdXmw4uiXrAAobCeccw2A8KMOg3U
-	mpzb5zrFJS+ac7xnvlMqvsqd5WPK885Oj56PS+1m+Fkngnb5o8pW6qHy
-X-Gm-Gg: AZFdTZeaCYt/1bhBCU0R8iBeuiM2JYjIEGU7kdDL7Bg6f11C+r9Yp8o3rZ83hsUS8Is
-	N1DhHxcXrp6tanuVb/REISxwT7PUb8uRY4GmorbruhewVLWVZEx5DP4ESrHscpuOESOdwxzm7WY
-	VrTz1+EJXFohV3864MyFXIDCJc1qHMguNr28Uc2SKphTq7B0Z8Q7cYNrjIippLw9Opr+njh6UZe
-	m1hlxt39uo9GGZKklsSx8uaMGK3gfnLfMUz5tmfp7bJqbTLG2HJT/vVqz/oKWkmlEhS3m737ASL
-	9YUeYqUrVCD7Z42QjBnrovl7Eg5KdKQbTOpL/wjTbDfyLfR8CuR5iG4zoRVwBn6/6aRoHMm0Di/
-	21MI3oeMOJb8K6VYfmjIQDNdls/CoL3KFs82veLlzwOzZNAMwfSh+4XbGJgjrO5PN/aQlvNFEFl
-	HnXFwTc5ElZ3S06v7YiNavxXIip/sRCBErisYkQp9DmxQpDazBLHnZuidHzFh5P44q6Dliq7srV
-	+3fnc0o39QwsO7LjFwN0FAaD6Ms9/n+qjIc3VEzuWKUZkM1WyFpn5HNyUZ8YL56TvbT2xrV2Q3I
-	tvlHqhTlJsyr2ILQiIWALPdJkye+vKxTUeG2HfwriG7vrlozlAHoNGZp7hMXPUQrG4ETExCeKcK
-	kUjP59iz6XmfL/izO/hG7cOa5B6X9KDPNWyKubBB80c4eyUB4vD03ZhU=
-X-Received: by 2002:a17:902:e804:b0:2f7:1b60:cc16 with SMTP id d9443c01a7336-2f77210a838mr21999625ad.6.1797953871849;
-        Tue, 22 Dec 2026 07:37:51 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm43188335ad.76.2026.12.22.07.37.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:37:51 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: ms@dev.tdt.de,
-	davem@davemloft.net,
-	edumazet@google.com,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oqvA3STY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mkSVmOe9aUyJz2d3bHh30+UL1JY7Omi6kyhpLm+HKXlzxo36AehpWSIvLelMteUV91uSzmA6jYAE/WKPZeEvuffvzwZdvyw34K8NPw5ilO8O5YwUlXErvgyDwCxa7NofeYBnO6LwKhgqjTUrprHjOdNAW+D+xHk8fKXiuLMVbzcWlUMDuq4tjp1QEcQlf8i//qXNEfqcZ5ixZa2J2vkunU1CPY5fMY8ZBcH7s+iV5bBLmUOeNJwG7pG0BrX3Fd0iAPdWryL0+POZ0Xj75CLd9tG7GU/ggRMKDqP17PPpYjamDR70aPva5UGrahSWld+s1A+/ywxldWaDX1L2vWcZQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vcNNCnGEacu6ZUF80uOCOb/cXPcZGzbTX540Tx5SFR4=;
+ b=U2Ozt/ILuj4SDJHTUbW+why66b2s1w2PL1FIlZT4lBv39ENjIW7lhPgofwkuCvTsh4qFqS7dBfe9nDRNL3ewzAqmGMqaH8S70Biil0n77xxTwHg22xvVyoiFkeruTGQM1wCsDJ+n08Ann98kZEeR2OZo+M7J4Yn3TqmgsfLXu4CPcSGog/8TtXSnXy9HMlzKpG41hdtO0DiRxtM8d/7x3cY7bFQkR7inO8AaCCUyhu2ncFwW8N2ygyiHlCmumEwccvQj7LKL8ZqtDLLLnAY7LFHze/SAxl0lcHDhueOLePF/unTAUPVklQgnHU2qMjJ2DAyutuZnKGTgTBOvrQUGaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vcNNCnGEacu6ZUF80uOCOb/cXPcZGzbTX540Tx5SFR4=;
+ b=oqvA3STYESsS3BwlrWN18PQilWcEGQsJbJNfxFjOJHC/Xp2kQp8GYpz5pLc3zJ8oWz4CKAXPb7hQvPaDs+cOBKcMqCsU4CayUNItAeFVA1wKnk+1jLpVOhRo8oBAP2gF9aea8sLKy9ZSB5+beO6vLvOT0N8zl6MFyQKLwUZH4sPD7iCd8nS1aAataVY+5ZW7AM5rAeHMhHyrnhIUrQ7AfaVLZjBtC/1uInGCO/MgErsHqREP0K+JLUU+cAfOVXgqcJMBBop7NotP+VUUsE76HugUF98oh8Ag4ovfIGsjerLDHenE7Y4tPk2JSq5LmZORkQOxXjl3S8fgMg7r4RWoIA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by SA1PR12MB8143.namprd12.prod.outlook.com (2603:10b6:806:333::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 15:38:34 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 15:38:34 +0000
+From: Shahar Shitrit <shshitrit@nvidia.com>
+To: netdev@vger.kernel.org,
+	mst@redhat.com,
+	jasowang@redhat.com,
+	pabeni@redhat.com
+Cc: virtualization@lists.linux.dev,
+	parav@nvidia.com,
+	shshitrit@nvidia.com,
+	yohadt@nvidia.com,
+	xuanzhuo@linux.alibaba.com,
+	eperezma@redhat.com,
+	jgg@ziepe.ca,
+	kevin.tian@intel.com,
 	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	linux-x25@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH net v3 1/1] x25: call sock_orphan() in x25_release() for every socket state
-Date: Wed, 23 Dec 2026 00:37:40 +0900
-Message-ID: <20261222153740.522-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222153740.522-1-sid753855@gmail.com>
-References: <20261221145751.1143-1-sid753855@gmail.com>
- <20261222153740.522-1-sid753855@gmail.com>
+	andrew+netdev@lunn.ch,
+	edumazet@google.com,
+	gal@nvidia.com,
+	tariqt@nvidia.com,
+	jiri@nvidia.com,
+	feliu@nvidia.com
+Subject: [PATCH net 0/2] virtio_pci: Lock admin virtqueue info across driver bind and unbind
+Date: Tue, 22 Dec 2026 17:39:05 +0200
+Message-ID: <20261222153907.3967572-1-shshitrit@nvidia.com>
+X-Mailer: git-send-email 2.49.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TLZP290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::10) To BL0PR12MB5505.namprd12.prod.outlook.com
+ (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,66 +109,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|SA1PR12MB8143:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7fe9379c-d956-4823-2ed7-08df6041a332
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|56012099006|11063799006|3023799007|18002099003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261021123027099003|261009223027099003|261022105027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	j045B4NU+uyKPwcwbkJ3akaN3UXj2KFKjEoRIeBx9e3LSGqfgCEDOO963U+6VPgmkVOiiq3L6DCicre+g5YmardVMTlKQOXp+tmjWx9UklFSx95ElMz7T5lKtzBWu6ZLTkR/D9sNLCCprIteBsN+jEnPuS482RvrcGW+rYhBcYIof3lC7Zb0RapGj2HWZ1FAF8OoTvfyQWtRUfY3ptUro6aROUXCuVKnUhLDoHN41BwIa4UZR1NYcfL3/S9sNJz3NbbSw6ZibaZ2YwdCxabPDnQR1gjVsA5pKO6D2XxY5UOur12nnfwSJYaFql4KJR5/KEQFmSzTF4sFK5qOMeFqudUTQm8DAusuuoXIZecI63eZZ03+90ZDFoNDt3Cv3f3v1irBy4PdCf+2eDo0EA2eb5+q88urFV8gYVrOYRw2ImzC/Zka9ySNwO3TGZaw43o1ll1UIqeYZ8c/hTbwG1bjhhMLs+IALDep8Ye/gv+bPfrF9M2BLUBF6gFpGAS4n5DAa3075j7oqhCTGfSKmv6tZwcoW3FOAl+nkZD04xKHDj7PA7tUgY3AjS4lZK6yoIgbRLjZTH1cFOt3tiQbifJMjBMS2Xha8U2NNfpISFU3We/8OA6KWYiNQSpbwdZ69K5Wzswv45FBTYr46nBmRmLi3HTAo5o3Wx7LTuwYAAslibM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(56012099006)(11063799006)(3023799007)(18002099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021123027099003)(261009223027099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?djU6cH/dN4K28dOnnSFUcga3CMWRRf2C4+lPUjyY7oT2t3UTL59S135SRTiw?=
+ =?us-ascii?Q?H1WJwBds1eVegnNpAqx8TuwhHcAQAKN6ujIBpWcdup9nbf+zVEbXlkAGIJXh?=
+ =?us-ascii?Q?fkj6ygO3j29ogDJMszIXaIckYLLBnRK90ErwrJPLqZdsAb4V1ibB0XX1GROZ?=
+ =?us-ascii?Q?tYGW9lcqYm3uMeSBtEb/WbjQcIozbOmDs6WHquCl+HMweAeaWs1ybrIPkBW9?=
+ =?us-ascii?Q?tp8RNNLVKlPckWJ5+W2F/SeKcFRw4A9xy23A9k8Li6EXa9BWUQPHUDOp3fY9?=
+ =?us-ascii?Q?qFV7OSF3ZnnfI69tRilMj0/gYxzhLS/lUBcaZC88CPS91RrMqnZUqisBeesS?=
+ =?us-ascii?Q?9Cxu1QO1lnZyiQZdc0TZdauKniGcDL1KTPtSH4Jb8pqsPWqWz+MqJ0VcSSPs?=
+ =?us-ascii?Q?ocbotWodahB+uyzOO7kQfBv4r2kU1dydF0i4sQhOcPX/9Uh9jUr5NjzS0SER?=
+ =?us-ascii?Q?pAFHrt+9f5W38maZ/lqxyrRQvpD6Kr2L1jmmn0pYOn7r5gBr2JPxwFe5Ab1D?=
+ =?us-ascii?Q?Cx4yl0zz8MjzdLssvo2dLBng3EAP7GPC/GANq9KiugcG/4iWVLUBUQWbvkGB?=
+ =?us-ascii?Q?7Fuf92c8bLAR+XHTdo6INHOK54LAOao65I4dwEhm4AJNb/aUkdMuYDMl0in/?=
+ =?us-ascii?Q?owZZzRj1EwYzRDTzPHxyCGIjOazQsDV1r+JbIx4TjtfGX+sr02f1siEnkYd1?=
+ =?us-ascii?Q?e//tw1QI7F3ahvpLTvuPMCNuOaoHzV0nWoaDlXMoXhK2KIhlsz5F4D+aGZOa?=
+ =?us-ascii?Q?bE1IzvY4hnnwZXOiTAXpkTX/F1yIEfqaKjx4nkDMocFrZgu9K9ZQH9TO1NZU?=
+ =?us-ascii?Q?XgKJL9YJnoIKB3ULJ+T1/IARjOTFwnAWDSuH9z2pprhYnEniL6Lgci52LDyk?=
+ =?us-ascii?Q?s5wyEUztONgHWPFiVVb3pFdvXC+F87WdzuZ+7HJvSaMqbjSNOfiOYEgl17qF?=
+ =?us-ascii?Q?6BYT388y2w9IPpUL2HLRbo2/qm8Lwb4ZS4AZF4VD22wE1OxmqFK+ezEmGvYl?=
+ =?us-ascii?Q?9b/iS3W0XpAI3dwyMH6YbKm1QKQeo+5so+HEgN+vRXCMT95MRS3Dkrv/osX+?=
+ =?us-ascii?Q?RVtZ7Y6p1gwt7WWUlZbtsHy1hSYMOvaSI84m4RcD+UY1cSkZ8uVJmChIMvos?=
+ =?us-ascii?Q?UK2tUz2CNFJovA27BOK4WyyW5Ek/vqIeiVM5yMvpncHqe5Dwb9zakB4YRWm1?=
+ =?us-ascii?Q?88ucXvrzWnD+dYj92A8a004dBCVgD0wwi1hsk2sFuktAd8SVtt3fBUxJpV/w?=
+ =?us-ascii?Q?RyoWpg5t9WD9TnRYgqs0Jb6S+hgPjjH6Xz0YZXDZF8DYtgL56E9H8l5g1ouj?=
+ =?us-ascii?Q?R/MVW+XI8BnJRHQSRfQ6ceABUbXhl9xaX8DgujJLP74HadiAwddYVmQCc3p3?=
+ =?us-ascii?Q?+gGS7a/U2Yr3BdTYw3jM0Uv3V5ThsD35lyN3CQB0j4PXWJXI9U5BseZNoBSb?=
+ =?us-ascii?Q?JmXRwHaQF1oUK44kM6TqTj6uAw6uv94seCYZ7WHb3HmiEYI+eQd/j0abdpdp?=
+ =?us-ascii?Q?2HLHQd+MYN1wM46+tqdhMvzNDhUMmunSdHIw5+xg0EeEpogNUrTQF2rkOymn?=
+ =?us-ascii?Q?2dRecltlnbi3R4yCwZ0aQsedLQxMkGNfZ+TOFuxM4PqiVF7/lvIeTIBnp22S?=
+ =?us-ascii?Q?QjAiEihgiuQjQHZZQHFequSCP0h7vyeBL7Rrvu/nv6BDtZoAyik9dyWpjuBS?=
+ =?us-ascii?Q?HRO9Dekd9eivMtK4CEat7rTDLZK9w8PyCIpqbt+rzYcqjtcD44Fz+l7cBoM7?=
+ =?us-ascii?Q?V4BB/lRNBQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7fe9379c-d956-4823-2ed7-08df6041a332
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 15:38:33.8848
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Hgh8c2cbF2mo5HuWVVZ/XI4SRpCiTVS1ZboTTA9f+OTFrNk7fuzjWhXDtjwy5RSPcljCu+adtoh1jmCc2U9bVw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8143
 
-x25_release() calls sock_orphan() only for X25_STATE_1, X25_STATE_3
-and X25_STATE_4. The X25_STATE_0, X25_STATE_2 and X25_STATE_5 paths
-jump to the end label and skip it. When a peer clears the call before
-the local socket is closed, x25_disconnect() moves the socket to
-X25_STATE_0 while skbs charged to it may still sit in LAPB queues.
-The subsequent close takes the STATE_0 path, leaving sk->sk_wq
-pointing into the now-freed socket_alloc in sock_inode_cache.
-When LAPB later frees those skbs, sock_wfree() calls
-sock_def_write_space(), which dereferences the stale sk->sk_wq,
-causing a slab-use-after-free.
+This series fixes unprotected access to the admin virtqueue info while
+a virtio type specific driver (e.g. virtio_net) binds to or unbinds
+from the PF. It makes every access to admin_vq.info take the admin
+virtqueue lock.
 
-Move sock_orphan() before the switch statement so it runs in every
-state, clearing sk->sk_wq and sk->sk_socket before any path can
-skip it.
+The admin virtqueue belongs to virtio-pci, but it is set up and deleted
+together with the other virtqueues when the type specific driver binds
+or unbinds. The PF stays bound to virtio-pci meanwhile, so
+virtio_vfio_pci can still send admin commands for its VFs.
+Commit 4199107e3912 ("virtio_pci_modern: treat
+vp_dev->admin_vq.info.vq pointer as static") assumed no VF exists in
+that window, which is wrong.
 
-Reproducer: set up X.25 over lapbether on a veth pair, connect,
-let the callee close (CLEAR_REQUEST moves caller to STATE_0),
-then close the caller while LAPB ack_queue still holds charged skbs.
+For example, unloading virtio_net from the PF and then stopping a VM
+with a VF bound to virtio_vfio_pci sends an admin command to stop the
+VF. It uses the freed admin virtqueue and crashes the host. With this
+series the command fails with -EIO instead.
 
-Tested on net-next HEAD 73726e7bf8e (Makefile 7.4.0-rc7+) with
-KASAN enabled in QEMU. KASAN report before fix:
+Patch 1 fixes this use-after-free on unbind: clear admin_vq.info under
+the admin virtqueue lock when the queue is deleted, and check it under
+the lock before sending a command.
 
-  BUG: KASAN: slab-use-after-free in sock_def_write_space+0x85/0x100
-  Call Trace:
-   sock_def_write_space <- sock_wfree <- lapb_frames_acked
-   <- lapb_data_input <- lapb_data_received <- lapbeth_rcv
-  Allocated by: sock_alloc_inode
-  Freed by: sock_free_inode -> rcu_core
+Patch 2 fixes the remaining races with bind and unbind: take the lock
+when setting up and cleaning up the queue, so a command can no longer
+read admin_vq.info while it is written, or be left pending on a queue
+that is about to be deleted.
 
-This was found with AI assistance.
+Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
----
- net/x25/af_x25.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Shahar Shitrit (2):
+  virtio_pci: Fix admin virtqueue use-after-free after driver unbind
+  virtio_pci: Access the admin virtqueue only under its lock
 
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index b15046beb6c..eed6969c2b3 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -710,6 +710,7 @@ static int x25_release(struct socket *sock)
- 
- 	sock_hold(sk);
- 	lock_sock(sk);
-+	sock_orphan(sk);
- 	switch (x25->state) {
- 
- 		case X25_STATE_0:
-@@ -739,7 +740,6 @@ static int x25_release(struct socket *sock)
- 			goto out;
- 	}
- 
--	sock_orphan(sk);
- out:
- 	release_sock(sk);
- 	sock_put(sk);
+ drivers/virtio/virtio_pci_common.c | 20 +++++++++++++++++---
+ drivers/virtio/virtio_pci_common.h |  2 +-
+ drivers/virtio/virtio_pci_modern.c | 23 +++++++++++++----------
+ 3 files changed, 31 insertions(+), 14 deletions(-)
+
 -- 
-2.53.0
+2.49.0
 
