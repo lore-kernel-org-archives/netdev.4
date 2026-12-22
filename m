@@ -1,65 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917436;
-	b=D5GfpJ+SZwK7tWU86U+EKVZPQWQbR2tz0Ywz8HgqAG94By2M1zLMHkLsSgAxYxdPQlst
-	 T41tEv1g2O+Q24+5CDw8lWoGoTbG8vvSJsfADFjE7gRok/+0Ifj3tLz0TCQKXXfNBhwUY
-	 fxVKgV9qJ2LoMO174iFWCSu9QDSPTnHypCGA8dn/GNu/gseIIS4uNxiOMs/qZxe83xuOe
-	 sxbglHnc4qLMqoIw3EF5Tlr5rCvP3gYb1Y56UKxbeBn/Nf/LOAeZavU83X+bXG89Qc40Q
-	 iVj0pQIE61W8Nub7eo7XLCMbluBc0zIIyikP0t9Wzgg333uo+A6y9SvQNzBR3uUv/gQ==
+	t=1797917444;
+	b=R2KIU80oaJ7sYIOUmNUD0BJuOWQwWhu2CJEX36qE1VprHH9qwGMR44u66CoqYsxYEWS2
+	 3aoa8K8l90k7KCkdGiCqTkHWGXU3mLiRTCnJVRWxIPSO8WqkF8s4C6/0HdGYswLK4HzWV
+	 6tvbSPcI/lq4whv1srOmLy0QSOctSvZfHY/NtFHpEzVfikK0l4qzWqfIASfLphJLoE6nY
+	 vS5MCsSMaBEVV3Z1PIFdFVTtPf1HCuzrpPDQHeYw6PdXKvJ2QHxPi5oYECCzFatXjIQFC
+	 oDOrN4javdJiIhrb0WVx2w+TaOzAwRJkyjtl0kPiM4sKhDpjudwn+eQkuq7dh8WkBpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917436;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=edH6yYMR2KYM8M0VRhBcL/YXtBm1Wlpi3O7gxsniC90=;
-	b=SJUeGtXGbb4Oyf++L//ajL7UgrzhEQFleZg02Ms9iWEyOq+97JolgRFnsXpdL/OpFXJA
-	 FSE7WoOI/WvQFEmW4GACHr0AZpcoDg8SOqAn2DEvR6fipDVhXwW5Eoybmpcupee5joHZN
-	 e5LDgjqBrTBQdwzuyVBQo3phGqOx8ZT2l2roXWyjZO4Gk0t7ejqG0fpU3bAjLBTrnnl5O
-	 nQ8/q5bMnIZ/ElSYVZ0uM6OG5LdE+Iqg8hsvjuONrG2Pu+8Tn4b0kbiItY8/kexNYIUp2
-	 karWClc/5aLH+Xs2WZ9Iq9l/z5yYA8Lv9sqAkawfYf+2u9tk4kt8eR7WkC12KoPdqMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917444;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=H4UGWKxUlURPzr5s/tJAliLYieqkAbK30RX4dr7lA1I=;
+	b=J1Tk4V2lGx1o8qlMJtPH4lTxgMUW+ca1pXWUFiLKE0iG+iCSOSd8egelfr4oV4JDiZf/
+	 eWO5B9mJCPC+7ansEbbGwHwLOywn21IOx1J2V8xdsd3+gUrd4e/ck7rL6RRxI+zj/jqHN
+	 i7+YNbWoS6gzikdULfuTmUk/CO/uxKgmObGgniA9R55sZ9M+eFJwR5oOla47ZXe0TQkHZ
+	 MVryKb1kV2rZHCUMwNv/MuV7qc7Y26X/MmocUxmXK4D+zEUzaxJMl+jD1yQsLDiTDZ7ao
+	 0xgC3SaxbTYAFmBBtzKH9eABCakyOplcV8ZK9SVZBgwINrShzqq+pWY6NHg0kn9ZIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=AW2wDYrx;
-	arc=none smtp.remote-ip=203.205.221.235
-Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qbE2ERVU;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9F7606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 05:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9F7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38C2606A31A;
+	Tue, 22 Dec 2026 05:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=AW2wDYrx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797917431;
-	bh=edH6yYMR2KYM8M0VRhBcL/YXtBm1Wlpi3O7gxsniC90=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=AW2wDYrx5rHGLrYN1d/QbhDKoqWOd69oycN6BDKxaaeOw+OCIe10gdxD8YYd7iFY+
-	 UMOZiXMr6T/TnLtwaHivEJ8o9hZRBei58L5asR9ec+Ri20tE6lO/1n22iFRu1yAJ5x
-	 8lilGc+VcEhB9/XfhfF+VFRceASJ7LOUwCz+UNvg=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-XMAILINFO: Ni24FD4hLGY+mQSCrpkl498yvLKqBoUAOiphqjXlzeu95Dn3wLq1m9TrUtkIlR
-	 4djiIoybJJ7MFk+jUv6g8TfF4fMTE7LM1SW3hQcUYm9Fg4Ny8Q3eVSfSVVx8l8bLwQ7+OmYN+9kZU
-	 rTKDll4nbrJa9Z5i1nlMBST25Fmv7TBI4tNEkvZYukZwWkJp/xHo8/Gh2TZQfZNxF9pcGYLyKb5tp
-	 WGaXG63PQze0ixZjjYFeOFW74L5UTKZDaIt4lsQ0L4BGBiznMrryn8sGpCH44h+A82/rtg1ldtdpA
-	 S4/O0TDkU3XKPnyeQp8kY4MFSxhUm4JGV+5GVjAyI8mfqIvHx5jkGYpO5mH8aNiH4RsB2SzYgN/6W
-	 dUQN6gmHhT0/klX2pWS6AGVqk5TP8lK5mLtS77uTTCq9JGn6Nl7i0Ua4cMCxTz/64tQ2cHfOrqm8g
-	 7KqIAS9yZG6YauCp//H/5tiXiTJ/AsOn5prAfw/6Ox1NGhOoNRKrk2nztCgaDABpnQjHpI/NRSRYX
-	 PxjV5lnD7ZRbtenDk3w4eSUG6TQUgt7evn/6fT0U5K5Y0eBETNr4aPCvRTPiZoK6xJIcnYIyG980D
-	 EJ2MkRGu1o82LEMPaez7hfWbDIQed1RVJKHvBoJe8ZZNAeG5ELaL8HMqAwXWsbJmwSE3ydrHQMJuT
-	 B+Okpy/3Y6wgz3EuXsSvzciestZzpkdrgU8/BMjDTyEsz73QtInPpp6Zra2qrgH9jY3xVBn8aSXNx
-	 th6Gm45bINUrlm2SCiUF4r+FIHZbteYSvZ7sTeH5Bq/6KUUd/Kz4dlEuu9zbE866T97k2fZ0OGZYQ
-	 9m+VCuvS6aynccgJvbuJA5+LGBBDo5zGT0+nUd9AvxmLE3GF35QSF/zds0KkzCkuTWDrGaUlOGkTo
-	 DhQ0nij9gxhPLh/edbhoUQJAy8NNhnf96jXM1erWhBYVIixO2GFCFCBRTHcuGtibpJaqJYrmpx2iP
-	 DudUenmefKmEWUMpNrJcQwynZNMq63HAhfLcp+/EF3tQ7G+UUIBW5oCrw+eSvACcTwJ53Ap7FynJV
-	 cqC4VSepw7LidQ67Wu55+uFSWGh2KJXIzk/QNUwyKprI4uMzB4ZB5Klbo1vG2/1NvPUq/
-From: "=?utf-8?B?ZXZhbmdhby5kZXY=?=" <evangao.dev@foxmail.com>
-To: "=?utf-8?B?bmV0ZGV2LWJvdCtzaW5mbw==?=" <netdev-bot+sinfo@kernel.org>
-Cc: "=?utf-8?B?V2lsbGVtIGRlIEJydWlqbg==?=" <willemdebruijn.kernel@gmail.com>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?RGFuaWVsIFphaGth?=" <daniel.zahka@gmail.com>, "=?utf-8?B?QmhhcmdhdmEgTWFycmVkZHk=?=" <bhargava.marreddy@broadcom.com>, "=?utf-8?B?S2lyYW4gS2VsbGE=?=" <kiran.kella@broadcom.com>, "=?utf-8?B?QWtoaWxlc2ggU2FtaW5lbmk=?=" <akhilesh.samineni@broadcom.com>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?RGF2aWQgUy4gTWlsbGVy?=" <davem@davemloft.net>, "=?utf-8?B?V2VpIFdhbmc=?=" <weiwan@google.com>, "=?utf-8?B?U2ltb24gSG9ybWFu?=" <horms@kernel.org>
-Subject: Re: [PATCH net] psp: restore psd->generation when key_rotate() fails
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qbE2ERVU
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5UBHD2101282;
+	Tue, 22 Dec 2026 05:30:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=H4UGWKxUlURPzr5s/
+	tJAliLYieqkAbK30RX4dr7lA1I=; b=qbE2ERVUgZz5PHT4yEKXFebOkajAVBfu1
+	TG7c83LmjxbUlNxsVrflnth/Uphba9JkuCz/pIlvG7+l5b9HgqZSCms3bWAvqSgP
+	yPOuMFWTYa/67gsfWoUjsUUcyK51UG4htfWByUvFC4lMXpOWJxcKO717KBqQtQP/
+	RDX2lC4mfITyflIMozEqKM+AaDZ52a+fzBaocdO/KosLCV5YxFMAcyKgegeMoQCt
+	fkyK3H1YSRaP3ahsjn2/tzFXQZ8GXE6/MyDwpeuBKE79l0gnjcieSYmCT2ynb6Tf
+	+fOKFF/c+OLBEp8ygBJiNloI6xk+NTxbB0hPLyKKebijcdY6CaMmQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpm4p4s-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 05:30:41 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0nWNJ3462717;
+	Tue, 22 Dec 2026 05:30:40 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvfn0d-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 05:30:40 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BM5Udcb34603684
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 22 Dec 2026 05:30:39 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E12E05803F;
+	Tue, 22 Dec 2026 05:30:38 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A74E258056;
+	Tue, 22 Dec 2026 05:30:35 +0000 (GMT)
+Received: from mahanta-jambigi.bl1-in.ibm.com (unknown [9.123.8.4])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 22 Dec 2026 05:30:35 +0000 (GMT)
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: "D . Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>, hidayath@linux.ibm.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>
+Subject: Re: [PATCH 0/2] net/smc: fix smcd_dev_list.mutex deadlock and report abort_work deadlock
+Date: Tue, 22 Dec 2026 11:00:33 +0530
+Message-ID: <20261222053033.43989-1-mjambigi@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <179786034284.243262.2688210120634045599@whu.edu.cn>
+References: <179786034284.243262.2688210120634045599@whu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,26 +95,112 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Tue, 22 Dec 2026 13:30:28 +0800
-X-Priority: 3
-Message-ID: <tencent_4846B83FDCB1D2702FD4DD6F74C3CA69C909@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <20261222-b4-wave1a-psp-v1-1-d4cc416fc89b@foxmail.com>
-	<179791677863.3287.17460863895060969728@kernel.org>
-In-Reply-To: <179791677863.3287.17460863895060969728@kernel.org>
-X-QQ-mid: xmsezc57-0t1797917428t0vb6fq78
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNSBTYWx0ZWRfXxOaprvmUDr0s
+ hs72+Tj19qpbDeh4fItH2ppja12Txskm9Pz7w1Dve76y7SBofLK25Wyc1yxN6hfJR79iYHiMMG3
+ Fv6ehtOMynmM8rAMAigqepKhkBOlSItwMB7LBuMnor3jHeYoDM6A+np31Nf4zelXhxQLW3zfxGP
+ oOMaHVcwWLuZvg+fPkCyLVivEz9I55b9b7XHONFkfcPESk43jr7lQk25BlcVBCZnyQg8s1tVHS/
+ u/WRW+uRybQX6Qd433+WUSJz/eGMY5HWxZc3i1pRl/eCp/OA/xULm0o75NNIygvhianFhd2khpo
+ y/+mzthMJysWrJaYtscFvT6eWziCQpOCJA9RVotxwgzXRaIkphs83LRReR7cwirRT4qLhBZ0S7L
+ 5qU3d2HrggUhB2ogNtRPOshLXHDM61IzUwpHgvNR312OW1arT7GCiL376b+rpl2EJQ4jMfVYvp2
+ 0JF4A6FKwO/EaLrVWgA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNSBTYWx0ZWRfX3aDFrECs+a0P
+ Ne23zON2wnYKntc6G8x4ZYz3lfHIfgJoUbJqFi9jGDqEFLAkKop60K1sDck8YVg224y1WYojTl9
+ yC0TK3/7M9r6+/SiSkt1dx1lkmxY9SA=
+X-Proofpoint-GUID: UzLISaYOPlYmVysACHJOTXUlYRDdKVWO
+X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b2a0b01 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=gMpYsTeBeRlLV07DBYwA:9
+X-Proofpoint-ORIG-GUID: LtAj34GOV5QkNpR5Zj7lSdULk-ZOAo2D
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1011 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220015
 
-PiAtIEhvdyB0aGUgaXNzdWUgd2FzIGRpc2NvdmVyZWQsIGUuZy4gaGl0IGluIHByb2R1Y3Rp
-b24sIGhpdCBkdXJpbmcKPiAgIGRldmVsb3BtZW50LCBzeXpib3QgcmVwb3J0LCBtYW51YWwg
-Y29kZSBpbnNwZWN0aW9uLCBMTE0gb3Igc3RhdGljCj4gICBhbmFseXNpcyB0b29sIHNjYW4u
-CgpIaSwKClRoaXMgaXNzdWUgd2FzIGZvdW5kIGJ5IG1hbnVhbCBjb2RlIGluc3BlY3Rpb24g
-b2YgbmV0L3BzcCB3aGlsZSB3cml0aW5nCmxvY2FsIGZ1enppbmcgdGFyZ2V0cywgYW5kIHZl
-cmlmaWVkIGluIGEgUUVNVSBWTSB3aXRoIG5ldGRldnNpbSBhcwpkZXNjcmliZWQgaW4gdGhl
-IGNvbW1pdCBtZXNzYWdlLgoKVGhhbmtzLApZdSBHYW8=
+> smc_lgrs_shutdown() holds smcd_dev_list.mutex while calling
+> smc_smcd_terminate_all(smcd) -> __smc_lgr_terminate() -> smc_conn_kill()
+> -> smc_close_active_abort() -> smc_clcsock_release(), which calls
+> cancel_work_sync(&smc->smc_listen_work). Meanwhile, smc_listen_work()
+> calls smc_listen_find_device() -> smc_pnet_find_ism_by_pnetid() (or
+> smc_find_ism_v2_device_serv()) and acquires smcd_dev_list.mutex. If
+> smc_listen_work() is running and waiting on smcd_dev_list.mutex while
+> smc_lgrs_shutdown() waits for it inside cancel_work_sync(), both
+> deadlock.
 
+I don't think the two ends can meet. The conn is registered in the lgr only
+after the device lookup: smc_find_ism_v2_device_serv() takes the mutex for
+matching, drops it ("separate - outside the smcd_dev_list.lock"), and then
+calls smc_listen_ism_init() -> smc_conn_create(). The v1 path is the same:
+smc_find_ism_device() takes the mutex, smc_listen_ism_init() runs after it.
+While the listen work waits on smcd_dev_list.mutex its conn is not in
+lgr->conns_all, so __smc_lgr_terminate() never waits for that work.
+
+The cancel_work_sync() leg is also unreachable for a handshaking child: it
+stays SMC_INIT until smc_listen_out_connected(), and
+smc_close_active_abort() does nothing for SMC_INIT, so smc_clcsock_release()
+(and the cancel) only runs for sockets in the active/close-wait states,
+where the listen work has long finished.
+
+What terminate can do is wait in lock_sock() for a registered child that is
+sitting in smc_clc_wait_msg() for up to CLC_WAIT_TIME while the dev-list
+mutex is held. That stalls other listen work and new connects, but it
+completes. If you have a trace with the listen work blocked on
+smcd_dev_list.mutex while its conn is already in an lgr, please send it; it
+would change the picture.
+
+> Collect all SMCD link groups into a local list under smcd_dev_list.mutex
+> and smcd->lgr_lock (mirroring smc_smcr_terminate_all()), release
+> smcd_dev_list.mutex, and then call __smc_lgr_terminate() outside the
+> mutex. Active link groups keep smcd->lgr_cnt non-zero so concurrent
+> smcd_unregister_dev() still waits on smcd->lgrs_deleted before freeing
+> smcd.
+
+Two problems with the implementation as sent:
+
+- __smc_lgr_terminate() lost its soft argument in 5ddb3125d457 ("net/smc:
+  kill the SMC-D receive tasklet when terminating a link group"), which is
+  in net-next. __smc_lgr_terminate(lgr, false) does not compile there.
+
+- The patch drops the lgrs_deleted wait that smc_smcd_terminate_all()
+  performs. smc_lgrs_shutdown() depends on it: an lgr that is already
+  terminating makes __smc_lgr_terminate() return early and it is freed
+  asynchronously, so shutdown can return with lgrs still alive.
+
+If the goal is only to keep smcd_dev_list.mutex out of the termination,
+collect the devices under the mutex (with a reference) and call
+smc_smcd_terminate_all() after dropping it, rather than inlining half of
+that function and losing its wait.
+
+> I noticed an AB-BA deadlock between smc_conn_free() and
+> smc_conn_abort_work() on the socket lock (&smc->sk).
+
+This one is real, and we are already tracking it. Hidayath Khan has a v3,
+"net/smc: fix abort_work termination in smc_conn_free()", that cancels with
+non-blocking cancel_work(), checks conn->freed in the work handler and moves
+INIT_WORK() to smc_sk_init():
+https://lore.kernel.org/netdev/20261006073550.1595003-1-hidayath@linux.ibm.com/
+It is changes-requested in patchwork.
+
+> I am sending this part as a bug report rather than a patch because
+> temporarily releasing lock_sock(&smc->sk) inside smc_conn_free() inverts
+> lock ordering with smc_client_lgr_pending and smc_server_lgr_pending on
+> handshake abort paths and opens a mid-teardown window after conn->freed
+> is set.
+
+That reasoning matches that thread. Please post this analysis there as a
+reply; it is useful input for the v3 rework. The asynchronous-cancel
+direction also runs into the lifetime problems you list, since the work
+still takes lock_sock() and touches conn.
+
+Thanks,
+Mahanta
