@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976327;
-	b=PypMnyiESlCwnJyhlyMPhLkqoI06aEvXl76qEzvbrpeLNVff6nQRHsDMu3CLSVSOY4P8
-	 B5pnPbS3esFoAjxS+jsPq9Z8ZEJZdcZS2zY68Yhv0nXvTh9UevFSY362UjCJHMc5NLHZz
-	 3EUtqSnA7Ce5MGbaQD8khwjgm3eJrxQl3Gq/m7htEqfV4pQfD7Ydl42Anl5ROEB1TZKKf
-	 ptTS94TPHt+2JlVJw+8KZ2Q9Kjj1FOx35yXbZF6HK2/p0r/l3DGHOIPctWGwgJusC1WtY
-	 kZissVXZVoUZaGThu8Qv4XtlhNYlazq+Hyv2HZ7rDeNYCEDnEKUiTj3ofguqKr/yf1w==
+	t=1797976420;
+	b=xPvBxju3hMCSY4vo+0pv0VDaqkxP4ww6gni/Kagbs+u1tlGVQiSZcn0BN446aJ4UTCBm
+	 BkXNUok1K9YpK7KFBi65DixwCbjmuQCeIb1sUOorgtGdWyDnC8Qu9QqJiK6wRHBI80u08
+	 HHKs72uCAhogZQXp10UFNpcou6SnsTU2XyZR+oTMbQ2KJyeLN+v58nHrVUnDIaor4v7Dc
+	 mQfBZyZMI5ZTey07O+4BiEe9T87XBGf8CVFmvfeNVdr9IUeZ0tt3xcYEZPnSfe7V43W/6
+	 ZIOGgo5GiW0Fn6ZG3SW4kae/LdDVE4QJF1rnNzuCGZBIbxv5NI5iPHBVhOxS0PB9QfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976327;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=T7eUq8IWtXsott6l1qTU2s4AVcix3YERPvjc7l6vjN8=;
-	b=pi1tEvjXHUvPRm9krJW08U59nOJ3cUrpxbcsa4SP3MJcD4mLP8s8FfYloZrKU29lsMqP
-	 A0C3cc1jqj93HrDzoGiz0jv8NtddxsV6BfSznlTP26orP9bynfurp7tvP0ogjGzEhWuJr
-	 jRhiLiBi2OK37etE2sc56KDRX7esU6v2275vomRTZeK5IKiZ9JfxGPvNXnR3xs+lc7raE
-	 Y7HW6NYQAxHoQSO4TAkXME8zJ/3xmmvk9gRdqsy9wGf7xergkeT2fXr67+CrJqOltalDt
-	 wZ/y9VIJNUftQuJlIpT9TdJktjdwDExtzEoKvDNO1CQYacLJN0RojXgbpt7Irkx6+YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976420;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=;
+	b=JZG3zghqWx9TVw9jjLBuuoJ9/iNbqQ/Dbfw36mFCqVFoVYOrMqIX9srZiz+AWsKea2OA
+	 yUR9A6SPd/YoLor8SBC7Ci1AJPclljMS95Kuqrigl7nSlvX7TGXax/4SbSad48nniMg+5
+	 ZlxXIkByxWjWRIxwLZWiUrNiszmOyJsjojA4WI8LP8p2vf9/rX1cVuXQj6MuIZupbQPMA
+	 ezfx3QR/4kxW1EgZNt4cUOXUt5nKxbkaHMKEr1rUD6OKf1ynKdLeweugN1N3wwF2hworM
+	 S3a2pLUT6sy0umhNvKmGcQJ6nHm0kkpaXfCZz+6IFlQeq8DK86sw+Rm7neVSd6p1Pkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXmiRR9h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73434606A683;
-	Tue, 22 Dec 2026 21:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A774F606A31A;
+	Tue, 22 Dec 2026 21:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A774F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXmiRR9h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7431F000D9;
-	Tue, 22 Dec 2026 21:52:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797976327;
-	bh=T7eUq8IWtXsott6l1qTU2s4AVcix3YERPvjc7l6vjN8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EXmiRR9hahtvozED95CgyC1geHDlsu+YWZr82Y9MP54Ry+w6JfWlzFlDq1ZMKP7CX
-	 A37A56mQQEZ4c+c8NfUvZais/7D1+Lsruxd2huQ1v33G+sc0VG0dSo6aKC8T75nti+
-	 CvR/m1BwD9Iv8stDlyeHNcoVeR+hhtwtHNEo476cJwQkcK3kHJQmkEdkNJzkHGe323
-	 gAq43Cl3UEtIlBiExMwQZ1q1LvyG8UIli6E5b5E0JczDSsCvXpoHAXeFxg2KhARrvK
-	 rcMO6ya6WvJN+lAIVsV4Hc7XUcOXKzSiecVX0DTRRy4x7vNAPqp92DF9Fcz4qHEajR
-	 Mel21VVfGz42Q==
-Date: Tue, 22 Dec 2026 13:52:06 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Ziheng Wei <zihengw03@163.com>, Jose Abreu <Jose.Abreu@synopsys.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: dwc-xlgmac: clear skb after freeing on RX
- error path
-Message-ID: <20261222135206.62ecf9f2@kernel.org>
-In-Reply-To: <2d91c185-1b1d-4216-8e13-78fbbbc479be@bootlin.com>
-References: <20261214132953.228176-1-zihengw03@163.com>
-	<2d91c185-1b1d-4216-8e13-78fbbbc479be@bootlin.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=; b=1IGODViZcx22ehOgnTwTPi2A+w
+	y2iq30WxskvRtsMRzVzJ91jj2T8zgbU2GHMvhdW4gYrepnsA04Egp+lUCssVE9g/JgzueMrFnUrxe
+	N0fRsewqxco/p/5Wm2maVpDJKVFsl5StZcYZdK/S28ZE88Cnjv70N8jXorblaKU2vq+s=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xg7nY-006di2-Nt; Tue, 22 Dec 2026 22:53:32 +0100
+Date: Tue, 22 Dec 2026 22:53:32 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Ingo Reitz <ir@9lo.re>
+Cc: "oliver@neukum.org" <oliver@neukum.org>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>
+Subject: Re: [PATCH] net: usb: cdc_ether: receive frames after a MAC address
+ change
+Message-ID: <6232bbe4-2a9f-4aaf-90ef-a19f18e9c09b@lunn.ch>
+References: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,14 +68,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
 
-On Thu, 17 Dec 2026 15:58:08 +0100 Maxime Chevallier wrote:
-> Is this driver even used ? It has no in-tree user, zero activity besides
-> the LLM fixes and broad API conversion, and overlaps with stmmac (although
-> the XLGMAC path in stmmac doesn't seem to be used too)
+On Tue, Dec 22, 2026 at 05:30:12PM +0000, Ingo Reitz wrote:
+> cdc_ether and cdc_ncm use eth_mac_addr() to change the MAC address, which
+> only updates the netdev. The device is not told, so its directed packet
+> filter keeps matching the permanent address and it drops unicast frames
+> sent to the new one. The link is up and transmit works, but DHCP fails
+> when the server replies with unicast.
+> 
+> This was seen with an ASIX AX88179B (0b95:1790) bound to cdc_ncm on an
+> arm64 system, using a MAC address different from the permanent one.
+> Setting the interface to promiscuous mode by hand made it work.
+> 
+> Request promiscuous mode from the device in usbnet_cdc_update_filter()
+> while a user-set address differs from the permanent one.
 
-Please post a patch to delete it once net-next reopens. Looks like this
-driver has never seen much action, and only PCI ID is for Synopsys
-itself?! 
+This feels like the wrong fix to me. If you cannot change the hardware
+filter, you probably should return EOPNOTSUPP to the request to change
+the MAC address.
+
+    Andrew
