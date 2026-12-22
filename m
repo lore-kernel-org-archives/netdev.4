@@ -1,108 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942916;
-	b=g9B9uGNFi/D7WMzieLJ2Vi0SC8YHnDndzJ1CutciRVBG/jlF0PLnvDx/IRKL+fvJX628
-	 /cDUTZ68Y2sS1R0zhQ0/OlQDQ/7UfvlS17NlEaQGwUjx9hbe2rgCoxhVvQ309E0+3OnUN
-	 H2lmK35OTpoZ9pUKF8/izULD7+39NOkktFmKmi2tg0kIUzpF5b5JDohzUFACSXL14xFPc
-	 ue4V4Qgu179x+2HNaozo4aOEFVIRON9idcKZeiSQkVNpau1KLuCb3+OBCdp8RaR78hZza
-	 dCqWr+UyF5/vLsXQIhlvLYjPL9rofEB74N/rhc7tYluVrwni4jAkhPvdQtivOUuZaYQ==
+	t=1797943380;
+	b=jSz+sEFeTqXXKlU2uQmLk276abhkhjAuAzK5x9yd/4WDoPZ57UCPy8r8Q4Uz5CsHXpvm
+	 Bla0tjS+spUh0l6jWwFRIJAHLohiRZ6AlTy//NKcZbTFdx1tpOdt6yayII8MmIa/z+5lA
+	 FfrTBlyXmhd+UHiDab3GbNgaJLmVhjVBDaQQ9Qxkt0z4HtSCd/B/9LulVSgsTeQc7ULxJ
+	 Rrj1ec2hu2X4NJ+CQ8GszbgI1iW2kwinMX+mTh3m0Wfh7cg2XD5+sjq7dtgO55Vt6IfMd
+	 M4rneSpEdlGcl3eUMWx7dLh78ajlVVJOqMIPzPW281Pr0Z6xIMfpoQZVDD1y5MkQThQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942916;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RBoLVMZDyiB1thOVL9iTxuBuxl1fdAHsNOyCW/6DZnU=;
-	b=S5MdrufqGBeMp/vvKExkhUVwicJZJB+vX+2oC5BUup8jGcsoIMJUw1rRvc7j4Rhpz1xV
-	 v8N45hYbE5mwgW5nhL09R/BW+dyW4d86IsziifGVpgqGni91rAVP5LwAdJ8QLLpthW6go
-	 tBCMJpqEZaK01ikrIq0LSCi7EgxoCr1w/UtSUHmcOk8hNa9glGZClBx5PJchyIrygolJj
-	 9LwBC60HfH5737uApUIzOFoJi9mC5zvgmas/YBfpBG1UiZ7RiSro6+ZJvYk+VGZC8wnEv
-	 CMzrAMSjnABz0ZTC/ZnAJwnQ1VR2amk7bdwITpyPD+tZ3ldFsw4RuHSYfP4wVCUnNiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mJp2oWEBl8GLVbCX+yvEdCm+dvm9W6aowTbHk5uRbWI=;
+	b=1wVliTKCCZpusVBZiWARrfGlsvm+mwj2jC58cen2v0T7Vdhla0GXN+HQdbc54JzzAIjh
+	 zD2mDOnpRpweLU2DFhcBopgUFrZQpK/c5GkI8YR68d1I1Xu79+tIDjDe1bmHTtXPEhhlv
+	 PIFd9KVHpmiaZMdf2Oys6b+E5EhTiKrHdkIVHzas2525tK5ifKSy/CLeRC7nhlPNY0onH
+	 DbUScDLEXKYKQE5y2zjjN+Klu7JI2oyaK8VgbqcJo8H5ItJs03iCnH3jD37x5WZBOvnCU
+	 zdut4f+HdY5/nrpz/dkN6LUmSkWhvHXL1URWjA5BRmTaqN5hfx4hnvcu4Wnx1k/OJGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3G+IUE+;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=X04zVBZq;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTWlNtbi;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FD3606A693
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 12:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FD3606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D17606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 12:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D17606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3G+IUE+;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=X04zVBZq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797942914;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RBoLVMZDyiB1thOVL9iTxuBuxl1fdAHsNOyCW/6DZnU=;
-	b=e3G+IUE+yXsrDfhv5osUncqmDOuKHqV9X6/92NJ5kslscxrqwTKzHfKuwcPCOw3PyiF5eQ
-	NY5xQrfenWgCdILytDM64c0LraWyt8h1rpr4Ll6Y2ysMUh83KlVgHslxTFQfFsPJ/S0B1a
-	oOXJPfRa0Pd7EQ+2LktH7pPInpJMGQA=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-637-xOnBxXQrPn2Ci4M51TOssw-1; Tue, 22 Dec 2026 12:35:12 +0000
-X-MC-Unique: xOnBxXQrPn2Ci4M51TOssw-1
-X-Mimecast-MFC-AGG-ID: xOnBxXQrPn2Ci4M51TOssw_1797942911
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bdb750b41cso6276265e9.2
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 04:35:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTWlNtbi
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so953308a12.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 04:43:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797942911; x=1798547711; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RBoLVMZDyiB1thOVL9iTxuBuxl1fdAHsNOyCW/6DZnU=;
-        b=X04zVBZqpLJcW3woMYE7QW5PBRiSCLvPi2h7JqtKOTxYQmr7K8OquPJeCxeTPvjkEi
-         S6wwOLu5lpWDWYiDAeeS0cQ8Okl+ghddcx6GWiYSHCnDUvB7gN7TtqqI9Fjw0ew1G4OW
-         D+c/CY4YtKC4rTGlO65zL7fqK2gelcbWWjTQw9rFFUShxn9amNLhz1/28ZSOPlUWLLrv
-         igDZHrNE4KxSOf/GG1a/dkRHFNteZJkP1thEitC/nQ5HL38xvlVHvBwa+sTM2hea+QQ7
-         DQ0aoSnB6NYgIwlGAEV1R2DQdAtUOA+25yf4LfmUe1uA+M6xoYLUk3+JARQPfmxPOpJ6
-         3a/A==
+        d=gmail.com; s=20260707; t=1797943379; x=1798548179; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mJp2oWEBl8GLVbCX+yvEdCm+dvm9W6aowTbHk5uRbWI=;
+        b=nTWlNtbie1HKFb7srzcUenUtZXpjMQA89O15J6JJtLC0XaUOYtv3G/uYLWbg+nEE7r
+         NXAqTJj4ngbZlZJrDgeeh+vApI0KEBwNEiSxVthLKuZqZmhaQEPjy3nJVyw0t2aYFIjG
+         df1vSo10WUj7D5Rcp4PKLne640n2Ra6grhD4BNgtQIfQsdLzU1VaGVz5SEZy6+YwGT1k
+         XiEIza/FODgK7wXwCOj+VPy2lU7PFOePQ2FbiJL5PHILWjln9YA9DhidBxU/BtUbY6Bt
+         p2oablRnN5FlxWi+wAPQsODElKDBiiW6RCtd36nT2c70NgB7/ZxKkus9S0VtZ7cQpF1G
+         lOxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942911; x=1798547711;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797943379; x=1798548179;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RBoLVMZDyiB1thOVL9iTxuBuxl1fdAHsNOyCW/6DZnU=;
-        b=skIf/prKYDKfwbR/f4liCABXJbtKcqgi9Q67B+y6XLFDcxvgG/4YJz7x7CbTdQr3GF
-         qZk2QkxQRYWVnOUF+l+mEzANbf8/cOIA/pSHGoS+VuARtjTlqqWJ/8xqa2VPTrpOp/0I
-         fO31n0ZwysbZMCzLAF9d+ntZn/wYAM9e7J3BjTLv/YgStQGQBiIX/ujRd1CZytOVWD0C
-         LWHh9o3fvr9PpcWa/5ggNNq7zM0Qc2u08hWfshjtjUSMU1U5SX8NIJUAVCIY5Upp7HeA
-         YvQXdoQ055EcRt/Baw+9660skq/QB6m8B2exAY242xrm33xVbSJas9V4bJI2+aFj8aoM
-         QWHg==
-X-Forwarded-Encrypted: i=1; AL+hErFpazXrO01vcdRyab2iy+cxg4SPe6j3iCJGco/0vgWoHCTfAKxd2hFCIMPLQI6CVDit34acg8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+/96U9tTKj9BGXjzYe/j4mxu1Xo84EyjZeTg6lKhmgMMtnPRb
-	8dH7ZiJljtmg10cHM12gyZq/ANUPXcslCzDY7wrG9TOC393a1JMrnW5AiX7Ld10zpHtS+B/NZN3
-	NdMfW2qVx6uR3l6DQQyUlIbkcdmQCruV9Gp6pWKLNbk/fcIiV7O9aZQ04jQ==
-X-Gm-Gg: AZFdTZc4IfV40FbfJWPwB+g+5TVlSpDHSUWHC3f4rEKCyzCdSOoVkcq+t7SZDZwBmFo
-	eNcwrbJB5+zOowUU2OjZEF0z4enJTFyeWawy4xGv3IAPowP3f2eKArQa/rLQSWc442ckPRfR4qO
-	rxLPwXOtJkZmZr+u+sz3cyu7CspBci8b7T4+yew+slzwhacJJPXuvtveBBdDo0b/anrkmBhpJGJ
-	GL/SEmETP6UKhKf6CGdQ0p9YFmgThhjJsaPIuHK1pxAblyfJIx9tTdHnqTM3ZS9zH9vlgb1BCSG
-	fbUzuv5YFDVh7xYfLC1lhlo+lTjzAnMYWjcEunD/OGFJKemJP2Mjgdfig0rimWqnqmZO95SaqJk
-	/RxIiRAaxMkt/vILwBfbl0q/NF95hjrLkpHKEr4cxgdBLA+YalXSw3jaA/AbTcPFlJDeGzykO4n
-	jl7CYbSVNisJxeqNvLA1XsQeAjkSrvowF8ABsn0U7N
-X-Received: by 2002:a05:600c:4f06:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bdcf8bed1fmr37101345e9.31.1797942911120;
-        Tue, 22 Dec 2026 04:35:11 -0800 (PST)
-X-Received: by 2002:a05:600c:4f06:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bdcf8bed1fmr37100645e9.31.1797942910637;
-        Tue, 22 Dec 2026 04:35:10 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm70295685e9.0.2026.12.22.04.35.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 04:35:10 -0800 (PST)
-Message-ID: <a9f7864f-e035-4997-a404-e82f258f5c6a@redhat.com>
-Date: Tue, 22 Dec 2026 13:35:08 +0100
+        bh=mJp2oWEBl8GLVbCX+yvEdCm+dvm9W6aowTbHk5uRbWI=;
+        b=Kf3YYlyNPcy/a1LWV3++Z1luxA3JkOeH0ALADxcY844wtWPpmQxQcyX4LXIVfkPEXP
+         b4IIp6TdHKY+LTQvXgsuGyinwd09wQ51NrT0qgxLM0HzjZrEam/suPgnIPVjAA1i2fRn
+         vjUSBd++GVJi88AZL9MAqj8OHO5xtyQrTYRK9xosgipLV4kzGMn0+ftKnNw7AAqTg/VM
+         UhnAMFK+GIoW+H3Ruy1cSJ+yVrIpZu8q/HHMZMbmnStxdO6tLXDYN6mkKxSfDhWhjiSv
+         d9MfWeh1cgFzw2t6G3xLNEoRJyU0/XX09I6zUfLAknPMeCV01SPiifK8NSL0DMDTBtv3
+         6b2w==
+X-Gm-Message-State: AB4q+uFcRLQxbe59D10OCUvlmJM3HhcSqpMO+rxwT5m4Z/Ee2tBb4fBF
+	Eux5ljz6DaoTS0gUoHMpPXAQTaEpeiIk1QMTOeQ9EmQ5kL+SUgM6Ghfqqit88NzaV44=
+X-Gm-Gg: AZFdTZc9tDciR/lkFS4GvKqVaIr2MrOEskezHklmumnM32uFdr4e5cQRX42/VMBwmkl
+	ABQDiMJiVj3MMpnv/VDBAtUKsTubkkvuZSKyVIlQMGt1T9d4eJI8euz442154DDP+DQ5xzK9CJd
+	wA5oaxRRON5jWlqLAAVaoL8ZEp/IJmfX+sbZCbTBWRpnnPobvB8ePnoW1M34rZzEE+jWwSZIlQY
+	8iUj9zvIeBf8lZt7VQN8sCPcPbUeZZFi5/IEYBqjxoc246Fv0V2SeY1v1R3bRwXh/Zyq5eG5P98
+	1r7OZImBJlaF9awODJS5pprEulThGjCOUvM3shh8iKaZeqN3yfbRya4eElvV8ofWW1gqm+Z4Gg5
+	gZ+0ou+HI0gLOyBVbkIT3D5oxrkEquVXdvXq/N1bu8L3qVM9qdhq4Ec9yxfFLmPeC5zVAiXwC5f
+	PglYdDjzeIBBSwQd9jq8EVXvfAceyLJOmx7F5IRVWJki8qD9nya5zaqibMVZ8JBG4sixAyKdaws
+	hDH4hfdSy88H96DtT83k3bgGosv0VgsWCoImzDCezxJJ30fXImQKItCRs37z5XZOTAtbo9wQLnJ
+	rInZOGbCWyQpU461kAfLHC86c6ftkHqC2rCJuHaDM16msiKgOGHK/nWpApJWxFXHPBdMs23zbPL
+	5
+X-Received: by 2002:a05:6402:1ece:b0:6d0:b84e:2dd2 with SMTP id 4fb4d7f45d1cf-6d2fff908a4mr1357701a12.33.1797943378647;
+        Tue, 22 Dec 2026 04:42:58 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce448267e3sm2835066a12.22.2026.12.22.04.42.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:42:58 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: dsa: bcm_sf2: enable assisted learning on the CPU port
+Date: Tue, 22 Dec 2026 13:42:54 +0100
+Message-ID: <20261222124254.362678-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,62 +102,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
- enable on resume
-To: Biju Das <biju.das.jz@bp.renesas.com>, Andrew Lunn <andrew@lunn.ch>
-Cc: Willem de Bruijn <willemb@google.com>,
- "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>,
- "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
- "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
- "davem@davemloft.net" <davem@davemloft.net>,
- "edumazet@kernel.org" <edumazet@kernel.org>,
- "kuba@kernel.org" <kuba@kernel.org>,
- "shenwei.wang@nxp.com" <shenwei.wang@nxp.com>,
- "f.fainelli@gmail.com" <f.fainelli@gmail.com>,
- "kmehltretter@gmail.com" <kmehltretter@gmail.com>,
- "xiaoning.wang@nxp.com" <xiaoning.wang@nxp.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>, Igor Velkov <iav@iav.lv>
-References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
- <179734835269.3136.6403872952382996258@kernel.org>
- <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
- <20261221-010353-re-willem-rtl8211f@iav.lv>
- <5ba57380-ee4e-4b15-86a2-02d687d060a6@lunn.ch>
- <20261221-194200-re-andrew-rtl8211f@iav.lv>
- <TYYPR01MB6603073A9B6F8BFC57EA972E86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <TYYPR01MB6603073A9B6F8BFC57EA972E86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/21/26 18:47, Biju Das wrote:
-> Hi Andrew,
-> 
->> -----Original Message-----
->> From: Igor Velkov <iav@iav.lv>
->> Sent: 21 December 2026 17:43
->> To: Andrew Lunn <andrew@lunn.ch>
->> Cc: Biju Das <biju.das.jz@bp.renesas.com>; Willem de Bruijn <willemb@google.com>; netdev-
->> bot+sashiko@kernel.org; hkallweit1@gmail.com; linux@armlinux.org.uk; davem@davemloft.net;
->> edumazet@kernel.org; kuba@kernel.org; pabeni@redhat.com; shenwei.wang@nxp.com;
->> f.fainelli@gmail.com; kmehltretter@gmail.com; xiaoning.wang@nxp.com; netdev@vger.kernel.org;
->> stable@vger.kernel.org
->> Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt enable on resume
->>
->> On Mon, Dec 21, 2026 at 11:02 +0100, Andrew Lunn wrote:
->>> Please remind us about the whole issue and specifically about mv643xx.
->>
->> It was Biju who asked Marvell, added to Cc. Biju, could you send the reminder?
-> 
-> As per the analysis,
-> 
-> " mv643xx does a phy_init_hw(), resetting the PHY, it applies some ethtool settings and then it calls
-> phy_start(). Since we are calling phy_init_hw() again during phy_start(),we might be undoing the
-> ethtool settings"
-FWIW, I would be quite surprised to see any reply from marvel at all.
+The switch does not learn addresses from the frames that the CPU sends.
+Their Broadcom tag has opcode 1, which names the port to send them out
+of, and such frames bypass the address table.
 
-The per device fix sounds reasonable to me. @Andrew: WDYT?
+So when a station moves from a LAN port to an interface of the same
+bridge that is outside the switch, for the switch it stays behind that
+port, as long as the link of the port stays up. This is what happens to
+a client that roams from an access point behind a LAN port to the Wi-Fi
+of the router itself: the bridge knows where it is now, but frames from
+the LAN do not reach it until the old entry ages out, which takes five
+minutes by default. Commit d5f19486cee7 ("net: dsa: listen for
+SWITCHDEV_{FDB,DEL}_ADD_TO_DEVICE on foreign bridge neighbors")
+describes the same case.
 
-/P
+Let DSA put the addresses that the bridge learns on such interfaces into
+the address table, as static entries towards the CPU port. DSA removes
+such an entry when the bridge sees the station on a LAN port again. This
+also stops the switch from flooding the frames for Wi-Fi clients to all
+LAN ports, which it did because it did not know their addresses.
+
+Tested on a TP-Link Archer AX6000 v1 (BCM4908) with a station that moves
+from a LAN port to the 2.4 GHz Wi-Fi of the router, with the same MAC
+address, and is then pinged from the LAN port it left. Without this
+patch none of 20 pings was answered, with it all 20 were. With it the
+station also answers all 20 pings from another LAN port, on Wi-Fi as
+well as after it has moved back to the first port. With a TAP interface
+in the bridge in place of the Wi-Fi, and without this patch, the first
+answer came about five minutes after the move.
+
+Fixes: 12f460f23423 ("net: dsa: bcm_sf2: add HW bridging support")
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+---
+
+Notes:
+    Florian explained the opcode in 2020:
+    https://lore.kernel.org/netdev/6a86a756-51c8-51a1-b782-5dee7baf9b77@gmail.com/
+    So enabling learning on the CPU port does not help: with bit 8 of the
+    Disable Learning register cleared by hand, the switch still floods the
+    frames for a station behind the CPU port.
+    
+    This sets the flag for all the switches of the driver. The BCM7278 and
+    the BCM7445 get the same tag, but I could test only the BCM4908.
+    
+    About the questions that came up for the same change in lantiq_gswip:
+    b53_arl_read() keeps the entries of different VIDs apart, and there is
+    one table for all bridges, so the reference counts that DSA keeps
+    without fdb_isolation match it. The static entries do take space in the
+    table, which has 1024 entries on the BCM4908 and the BCM7278 and 4096 on
+    the BCM7445.
+    
+    Tested on Linux 6.18 with OpenWrt's patches and my own for this board.
+    Seven of mine change bcm_sf2 or b53; none of them is about address
+    learning. On net this is compile-tested only.
+    
+    Most of the switches that b53 drives get the same tag, so they probably
+    need the same. I have not tested one, so this patch leaves b53 alone.
+
+ drivers/net/dsa/bcm_sf2.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
+index cbaa5de9b107..563d75107b6a 100644
+--- a/drivers/net/dsa/bcm_sf2.c
++++ b/drivers/net/dsa/bcm_sf2.c
+@@ -1435,6 +1435,9 @@ static int bcm_sf2_sw_probe(struct platform_device *pdev)
+ 	ds->ops = &bcm_sf2_ops;
+ 	ds->phylink_mac_ops = &bcm_sf2_phylink_mac_ops;
+ 
++	/* The switch does not learn addresses from the frames the CPU sends */
++	ds->assisted_learning_on_cpu_port = true;
++
+ 	/* Advertise the 8 egress queues */
+ 	ds->num_tx_queues = SF2_NUM_EGRESS_QUEUES;
+ 
+
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+-- 
+2.56.1
+
