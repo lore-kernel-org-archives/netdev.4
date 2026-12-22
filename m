@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797966603;
-	b=yysRoAl4cXrtERe7taP4JpcGBWrVFqJsSc8MOmdA/BsKu+fccgnsI4vpK+X+WssmXQPY
-	 56LXKM3905OuU6SNTIb/2G9Wbqe+r7NR+/a5suUVf/e67nqjLdOlz0dgg46BDfvcillbt
-	 UhvaWArVIo6hKQPVKeBDTAhezG/VRKRa3/wHJLQOpubWjGitzyMiJjquQaX0zjbYRRjWI
-	 gZ2Y2TI2olT9EOrK/cfbvLMx5lR7WMMWwj+k+mIk0POelrWe9Z3fOw5YnB87jbF6mhBLg
-	 6qA1JCZcaFAEC85ykXsfB05reX6VQdm6n8r7E1ToKbTebUBPXPAEzvxx8C8MZNL2W4A==
+	b=bOtpA8wrJ4ErfF3d90+CKXBcSibW5xIWnO2cvMyjfPsufVRBKOpOMUPDN6gj5DnX+3OU
+	 NjoC1ZrC5eP5DMbf4vPx+VbSRzhfJgyWR0xnqI9TJcN2l685P7yKNJTb094Vph7dn/SvS
+	 bEp/dyFZ4ec0OWxXGA8Axdem5LJdlY8LjVNLyqIveA0ERk8dVFNtE5jUPyL2YZ5YkmjhE
+	 QOEo3rKxtKNlLVaq5S9qJjRb7Ty9BesQ48le+tVjaMuahbrHN3oBAFBu0YOJx9JGlX1J3
+	 qp3JELka/FDiRzGN/oUrFWs/PyVGRPOqMF0jqu2/vnOeKcZ8wmalm448AQ9u/UXvp5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797966603;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=krR7cBY3p7hDdhskS7m8oXFZD4bA9V+38HbxPHDWMAc=;
-	b=00w3WFYtP0thSOFS2/VXidWM00Ist0Tk32Q62rOtDDFajgVM22cV63xATIKNlB7R3x7o
-	 ujDEGRf4rki9cUU5aA0S9QZhgjFMZxib+w4XCHZefbkeiU4w1g/uPtb4a7+lyaWXr21VK
-	 viE+a5uLXgl6VM8RhgRce32ByjaRU/+NSJ7bqb69zGcAw9gNMkTAx1P/1n0erSWmKMn3m
-	 6zV4BqwOv+GEePg4JABrY/Bpb+DEbeG5+4utbA2hsv0HMWYB8mRIxFF0uqrTPV7PfspEZ
-	 ImHKnFH459tnIxEbkagjNhwwX8Ag9+wfBrQojtUqlkaTyoYoMTzQ+oVWJOJve/Ii2pg==
+	bh=hyHY71hUC+4oeUJtw7L3SBHek/YWcNbCG8Gw9PU7FD0=;
+	b=uJqQcbZoSSwBVEZrzYsm4z8j0JSoRz5yA0fnlgPw3Zin57Xd6PUdr2ob5D9UDAXVuBp7
+	 tewuRux1ujStOkYkG8zpkLEPQ3fZKadLP3ubf7RBTMITSPoH6gNU7Rmi6hWetFA2td7Zb
+	 C9BiVIrePne1NSfsNOlZG6KSh/Fi+kMqtUDaaKEIcftZX8C/UPWuqg1dFLxvMzOS75HUb
+	 1Odr7ZEMKPtINMFQaDZ8vOYT2BV1+zK6oYEOeENrN1MKpywxvVfjkAgqRbyCjMqgmjfgy
+	 yaTCwxsNTzAqxZ5kRoIaPuJZZYzd36ewENoiJXk6P6AQ03Eg8qrONwf3c4jXcGgN8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O894ZXnb;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evQ4ek0n;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DFF606A339
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 19:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0DFF606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38338606A683;
+	Tue, 22 Dec 2026 19:10:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38338606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O894ZXnb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evQ4ek0n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797966603; x=1829502603;
+  t=1797966604; x=1829502604;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=krR7cBY3p7hDdhskS7m8oXFZD4bA9V+38HbxPHDWMAc=;
-  b=O894ZXnbfY3IAAirljpZDiEr2az3+fJxcYq7P6EDk0grvtODMTsw51SD
-   m3qioHJf465Ml676kef9jY3bWxoD5mt9Id+aGT9vX9Rz9GYZYJ4ETIJTS
-   psg9pLy5y+UMYKdtngYMyumvo32r4yr13EdR/WF3dDw+1nP1mcMlvaV8c
-   eCgTTWEIWtuXN/zN2+1Xw/4aBjD3LBDPGUeSZcyapILM60qCTMsOn7dzf
-   EVIbBo0Y2h3sMpA4L+5IgDoSEYqdnb8c6eFEYZTkyGHKt2qDkdDMxpQd9
-   atBWmLzxMudZnVKNfIKZ4ax58mTikfEpZLunMzn1f23tNZqi3L0090gr6
-   Q==;
-X-CSE-ConnectionGUID: +l5o8eV/R82qyFsWd6dhNw==
-X-CSE-MsgGUID: mjt4chnrT6ODF8qxkPlmDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7098730"
+  bh=hyHY71hUC+4oeUJtw7L3SBHek/YWcNbCG8Gw9PU7FD0=;
+  b=evQ4ek0nUgAx+RZcAerMGXlqWZT/ulGVsQpPYAUellYiXWNr0UQCLZ+S
+   BWziHUcG2EJ+Utw7Sk03rY091NBcIDAxLJj5sGdogdO9Uk+bJc73154rN
+   XO+UB0g7bbBOjzJlzU/nd/KTrkb3Eyj0EvuqNp5xX+wHeogwUadNiJ4Fz
+   fMraOhizKN7743+qKf9oaHvjv1UcWqUNrCb+ByK5/HfakCgTGNPUmDE8u
+   dburErcHng9m8vSlnaAUNW/x0pgJ1EMCz4kUFNut3IJ/OKHGSxaGMl24V
+   zkWWwQdiEBkH6fBk9dk155aK1xF2a8Mcmt2XPyoDIE2GrwhsJtGX6px3u
+   g==;
+X-CSE-ConnectionGUID: KOWjnyCZREyjNwQnkUWMRQ==
+X-CSE-MsgGUID: rbHPU9GfQBqmm4GVBN2Cnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7098747"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7098730"
+   d="scan'208";a="7098747"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
   by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:10:02 -0800
-X-CSE-ConnectionGUID: RYfJ8FwMSPuMa1VFIhcqCw==
-X-CSE-MsgGUID: iFNQ9fd4QtS7AzYEnlWbNg==
+X-CSE-ConnectionGUID: 90HLco1WSeybYuIRP0GEfA==
+X-CSE-MsgGUID: kH8b+phmSc61AdlYubm3Ig==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19000269"
+   d="scan'208";a="19000276"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
   by orviesa003.jf.intel.com with ESMTP; 22 Dec 2026 11:10:01 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
@@ -69,16 +69,16 @@ To: davem@davemloft.net,
 	andrew+netdev@lunn.ch,
 	willemb@google.com,
 	netdev@vger.kernel.org
-Cc: Andre Brait <andrebrait@gmail.com>,
+Cc: Ivan Fedyunin <ivan.fedyunin@gmail.com>,
 	anthony.l.nguyen@intel.com,
 	dima.ruinskiy@intel.com,
 	tactii@gmail.com,
-	ivan.fedyunin@gmail.com,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Moriya Kadosh <moriyax.kadosh@intel.com>
-Subject: [PATCH net 2/6] e1000e: work around TSO erratum that corrupts data and hangs Tx
-Date: Tue, 22 Dec 2026 11:09:49 -0800
-Message-ID: <20261222190954.3459950-3-anthony.l.nguyen@intel.com>
+	andrebrait@gmail.com,
+	stable@vger.kernel.org,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net 4/6] e1000e: add Dell Latitude 5450 to disable K1 list
+Date: Tue, 22 Dec 2026 11:09:51 -0800
+Message-ID: <20261222190954.3459950-5-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
 References: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
@@ -93,113 +93,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andre Brait <andrebrait@gmail.com>
+From: Ivan Fedyunin <ivan.fedyunin@gmail.com>
 
-On I219, a TSO packet whose first buffer is long and has a 4 KB
-boundary just after the TCP checksum field makes the NIC send corrupted
-data and then hang the Tx DMA. Forwarded VM traffic (tun/vhost-net)
-produces such packets, so hosts bridging guests onto an I219 hit it
-within minutes:
+The I219-LM [8086:550a] in the Dell Latitude 5450 silently drops about
+half of the received packets once the link has been down for ~25 seconds
+and comes back, until the port is reset. Drops of ~2 seconds do not
+trigger it.
 
-  e1000e 0000:00:1f.6 eno1: Detected Hardware Unit Hang
+Packet loss after a 25 second link loss, on 7.2.12:
 
-Right before the hang the receiver gets TCP segments carrying data from
-128 bytes earlier in the stream, with a valid checksum.
+  K1 enabled:   42-64%
+  K1 disabled:  0% (0 of 2500 packets)
 
-This is the erratum Intel documents for the 82571/82572 (#76), 82574
-(#17) and 82583V (#7): if the first buffer is larger than
-3 * (max_read_request - 4) bytes and a 4 KB boundary falls just after
-the headers, a read is repeated, wrong data goes out with a correct
-checksum, and the Tx DMA hangs. e1000e never implemented the documented
-workaround.
+Disable K1 by default on this system.
 
-Apply it to all e1000e parts: limit the first data descriptor of a TSO
-packet to 3 * (max_read_request - 4) bytes (372 on the I219, where
-pcie_get_readrq() returns 128). The rest of the linear part goes into
-the next descriptor, and the NIC still segments the packet.
+The problem was diagnosed and tested on the affected laptop with an AI
+assistant (Claude), which also wrote this patch and changelog.
 
-The split can take one descriptor more than before, which
-e1000_xmit_frame() already reserves: it counts one descriptor more than
-e1000_tx_map() uses, a leftover from e1000, which spends it on a 4-byte
-TSO sentinel that e1000e does not use. Comment that count.
-
-Tested on I219-LM (8086:15bb), v7.0.14, byte-verified traffic:
-
-                                        unpatched        patched
-  packets placed inside the window [1]  hang <12m        no hang
-  guest traffic, TCP timestamps on      hang <27m        60 min ok
-  guest traffic, TCP timestamps off     hang <7m         40 min ok
-  guest traffic, VLAN tag from stack    hang <20m        40 min ok
-
-  [1] 785-1013 packets at each of 10 offsets, 54- to 70-byte headers
-  "hang <Xm": every run hung, the slowest within X minutes
-
-Unpatched, data was corrupted at every hang. Patched, no corruption, no
-Tx timeouts or drops, and hardware TSO stayed in use (26.5M segments).
-
-Developed with an AI coding assistant (Claude); details below the cut.
-
-Fixes: bc7f75fa9788 ("[E1000E]: New pci-express e1000 driver (currently for ICH9 devices only)")
-Signed-off-by: Andre Brait <andrebrait@gmail.com>
+Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ivan Fedyunin <ivan.fedyunin@gmail.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Moriya Kadosh <moriyax.kadosh@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 ---
- drivers/net/ethernet/intel/e1000e/e1000.h  |  1 +
- drivers/net/ethernet/intel/e1000e/netdev.c | 14 ++++++++++++++
- 2 files changed, 15 insertions(+)
+BIOS 1.16.2. When it happens, the link comes back like this:
 
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 63ebe00376f5..704284188f23 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -219,6 +219,7 @@ struct e1000_adapter {
- 	/* Tx - one ring per active queue */
- 	struct e1000_ring *tx_ring ____cacheline_aligned_in_smp;
- 	u32 tx_fifo_limit;
-+	u32 tx_hdr_buf_max;
- 
- 	struct napi_struct napi;
- 
+  NIC Link is Up 1000 Mbps Half Duplex, Flow Control: Rx/Tx
+  NIC Link is Down
+  NIC Link is Up 1000 Mbps Full Duplex, Flow Control: None
+
+Disabling EEE does not help. Same loss with two link partners
+(AX88179, RTL8153).
+
+Built and loaded on 7.2.12: K1 is off by default with the patch and on
+without it.
+
+ drivers/net/ethernet/intel/e1000e/netdev.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 65d35b784f8d..59c813a5bab9 100644
+index 5df8d88ce844..4bab059dff24 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -4140,6 +4140,15 @@ void e1000e_reset(struct e1000_adapter *adapter)
- 	adapter->tx_fifo_limit = min_t(u32, ((er32(PBA) >> 16) << 10) - 96,
- 				       24 << 10);
+@@ -60,6 +60,13 @@ static const struct e1000_info *e1000_info_tbl[] = {
+ };
  
-+	/* TSO erratum (82571/82572 #76, 82574 #17, 82583V #7, also seen on
-+	 * I219): when the first buffer of a TSO packet is larger than
-+	 * 3 * (max_read_request - 4) bytes and a 4 KB boundary lies just
-+	 * after its headers, the NIC repeats a read, sends wrong data with a
-+	 * correct checksum and then hangs. Keep the headers in a first buffer
-+	 * no larger than that.
-+	 */
-+	adapter->tx_hdr_buf_max = 3 * (pcie_get_readrq(adapter->pdev) - 4);
-+
- 	/* Disable Adaptive Interrupt Moderation if 2 full packets cannot
- 	 * fit in receive buffer.
- 	 */
-@@ -5627,6 +5636,8 @@ static int e1000_tx_map(struct e1000_ring *tx_ring, struct sk_buff *skb,
- 	while (len) {
- 		buffer_info = &tx_ring->buffer_info[i];
- 		size = min(len, max_per_txd);
-+		if (!offset && skb_is_gso(skb))
-+			size = min(size, adapter->tx_hdr_buf_max);
- 
- 		buffer_info->length = size;
- 		buffer_info->time_stamp = jiffies;
-@@ -5900,6 +5911,9 @@ static netdev_tx_t e1000_xmit_frame(struct sk_buff *skb,
- 	/* reserve a descriptor for the offload context */
- 	if ((mss) || (skb->ip_summed == CHECKSUM_PARTIAL))
- 		count++;
-+	/* spare descriptor: e1000_tx_map() splits the linear part of a long
-+	 * TSO packet to keep its headers within tx_hdr_buf_max (TSO erratum)
-+	 */
- 	count++;
- 
- 	count += DIV_ROUND_UP(len, adapter->tx_fifo_limit);
+ static const struct dmi_system_id disable_k1_list[] = {
++	{
++		.ident = "Dell Latitude 5450",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Latitude 5450"),
++		},
++	},
+ 	{
+ 		.ident = "Dell Pro 16 Plus PB16250",
+ 		.matches = {
 -- 
 2.47.1
 
