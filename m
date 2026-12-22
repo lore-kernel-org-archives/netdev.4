@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904614;
-	b=bvhgBGULU4GbkTjx0O2c+5CbJnQcmcMvSgRNeEAc56gJ728s6WVJzFA8aB8ovZ136cbU
-	 KJpG9i6++rGHJHJ1CTK+Oe3JDLyHZ0jbvL3INniDicX5diSwahGZwrA+SISkc2YlcE5wq
-	 uEUCaZnv0ionCK7z/CKVuJhUCidT6Z7V1yStRKtksUySDboB96UyNXWlv+3zRgClFxrDv
-	 en3dGgVXVi7q2xfHQMWS9F3sCqD0W2coQa2WWBDZU3YpHft20nYy6kBrXcSQ6b2OYTQYW
-	 jbjzeQe217I5SBVcW80R+0cRWwIFhuR4Pbbrv3rL1rfVzngzMGOAVVIcGg4qqNdDdpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904614;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eIv59aHGVAwU+rdsACiQ7/nEdM5lCbTYwwJOdcdDRmY=;
-	b=AE8NICMAbaKtjBaeDKA715HySteO5kHBsDmjuRIjVOZrGXMf5E7BwA8KpYIxVvbtzGX5
-	 RcO99BPkElWBDHSbNB1AyWN6mG5w7F7srOB1/W03Om2lVHyfx0onymtiUzucnIue69V3z
-	 K4jXuuN9c+8ttCxT7Vz2OgGvcIr528ZXO1Z+GPNrwB5a6wJU04a0A2PSaF68DH/+Sjz+l
-	 D+X80h+meEEGEFGg6TJv/KiFlKX1vnLWmzT4x/8Vor9RTbBy01cBV/pfQ7GsbO5qhtupi
-	 pvJNajJpEnEWqyDrLfICPZiDQYPL4Jf4TCTjhuuduu5dINdsX62CeB13PAUvmq1zOBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6iPse7c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797905296;
+	b=tvS6UbYeq03RLgsMoA2pzOaAxAa1k5QJjgJT/sVgBZeG7+twdaR1ATVDdPrlTJg6ZNEI
+	 4RJhx0X0FP6nBzKPl8VHuRpOKyhAYHT5kcunAhQ/yNIQRUDoeI268iJTzRBRHvCZNlGb4
+	 2Qu2ilv4hzhBcUp0C9TB04hai0VynggGjkacNBXMNIjc0MDNNxhyvjLdtH4+AIlRU6aEp
+	 G74t1hVmRB9VeqzxJu4TKQ6jdC2WldGT6NH8dW+8eQ+kWfsGRh1qVqm655ohTT3W8fW7R
+	 rXL6AUfwEmEXyaYBYOGG1LsdMWAEZ/ZEajGMyEqd1BYXjKCoob6l6Bs/wWn7PyQP3Rw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+	b=lGWU51IkYrmgoERnReA7cShvPEK9rjHQ39k7UCLntibXkVlvrQChHlqs466NMLEsJna8
+	 2BFUgkvWWwNZKur3iGOWgeJSDIvM8mfdsS56XcEG+KB+y2/QS7pE+TxlcuQ/zOKD+sRjz
+	 AaLL12riUPUJGAO11QnKH8a9R+unTx64JGMwvVdWMRyORfYhsooxtHi3V5AkGTao0bLvE
+	 YQpJCnB+gW3sg+owcy79egloRQcBkuGbKHhovnauxzzSBBL7vFVrz1M3pp//Sz6YmeBAE
+	 Ax9+JmXsvGx/J01vmGSVKrkDHsCA/0twTvpqbtjvclwxNljI+dENm/q0yL7KSEjjn2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb1Oj9Kj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64637606A31A;
-	Tue, 22 Dec 2026 01:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E2C606A334
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E2C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6iPse7c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E321F000DA;
-	Tue, 22 Dec 2026 01:56:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904614;
-	bh=eIv59aHGVAwU+rdsACiQ7/nEdM5lCbTYwwJOdcdDRmY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l6iPse7cZJ+2uWH2WSjslhLpuwAeYA07T3LWYmrNDSIwxKndk1D+dZT6eMRW+2QEa
-	 YUFo7+XT5zK6pzje/z/ftj4XMaZXLDMWfIyEiorVCjJcR3S6sZA8wXPnrb4VylDo2c
-	 9MSEdngQFFvScLtLr0RfGT+orlhXwBFQEA0zkyvOZAT4OD941xhLhPLJABHlCIIuZb
-	 ttVGiayRh0fK5NeefN5Ulcgm0bFTx0enqWVEqRmoCNEilfPSmXBBNlf6H19VyS8qiC
-	 Y6z2NAqzcf0X1XJnrDYAExZ4BUe9C4rvQ5EXrLaCeY81M8PEzKiIydmF0rE46oIPxb
-	 4zdkxDrXbVRkQ==
-Subject: Re: [PATCH] net: wwan: t7xx: Serialize FSM notifier callbacks with
- unregistration
-From: netdev-bot+sashiko@kernel.org
-To: guomin16600@163.com
-Cc: chandrashekar.devegowda@intel.com, loic.poulain@oss.qualcomm.com,
- ryazanov.s.a@gmail.com, haijun.liu@mediatek.com,
- ricardo.martinez@linux.intel.com, johannes@sipsolutions.net,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org, byu@xidian.edu.cn,
- 23159100078@stu.xidian.edu.cn
-Date: Tue, 22 Dec 2026 01:56:52 +0000
-Message-ID: <179790461285.3133.18189589304295891795@kernel.org>
-In-Reply-To: <20261218013857.65431-1-guomin16600@163.com>
-References: <20261218013857.65431-1-guomin16600@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xb1Oj9Kj
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d60183f9so288885c88.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:08:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797905294; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZCqpnUjjXNpg0TtOGPH7t+SAZ9icQeDFJQ6bfffegqabyRendIKznWhIxkDHP0Kfxh
+         YjkJlzeyg2H0+bEXyA6l2MdY1PACgglQzNfecsanrW2qtEBLHdunKTHfHTbn55BvlwFM
+         JOkQvvhNZgD+q2rXF6U5ZxdNwDK9ODPpnR8/nALv7TTiXxuP7+kV6W2nqXGq3L3+H+QY
+         iXC/AtB5W1flw0tRaWKIp+GQQW8EFgpA0Djk1zGZQFHXu7w3CLvPHc0XdHZwf6uVNd8I
+         X9HI4GpJ1Fw92IumyYXui6B4Yy5OsCp7YEXZhwIar/IAPmCZT/eWfw72763w09QMdvT8
+         KL6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+        fh=SG3rzaV2uBA0YhZnmxpnb9l6pqjhjsT43QL806qQOQ0=;
+        b=nSZ/MJ9rnxmIyhHyxieY+YUjHUwCsOfKMvkEpsXsxr2NkqHhskvOvZrvPE7j81+hKn
+         DDGaM5Fnf64YGOgXA7sb/92iH/QYLMknxV9uGUvFqry47lJ186FRmpnqFoCl7ARVyZDW
+         l8OuV0X1M+KWvyS+31E5ivX1zKsWUGw5rKL6UPzKJ9Cmg/i1In768w38CgW0PJc363A6
+         FYRUf0bBBZRiezIMBmpx/W7HJrJNwf/YEaikUhyFSEUbrvGKd5CIWySyCNqAE52fyeSY
+         MxKswdMb6A3y6HWtk37EOgAT/I+Z7CDWkDlEYFWLgkRXuMz8wMscQI2gcS0xP6uPcOOu
+         JmrA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797905294; x=1798510094; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+        b=xb1Oj9Kjk6KFuO06REnXhoC2wNbV7ksDHtVimf+mkpLei0B51ytMQOKLwVqN2B737G
+         XK9SRH4zAY1Aqaj6Uy2o1M4+7SgZ2G4NXtdNGUypW8w9X5Q4qpA9anFN2W8LTprb8uNR
+         JkOfjvLlPPVE4sDOBtWYkCHjYzWQhTAhgjG4AmorA9Ru8pvw6SxxiNxeTSTemviWfo6o
+         MRbbCvcAYWaqgCW8fhYO0/GebU9nocS04hSTI8t1RqbJB7nvsDTf/tkwSbvgRPrW+lLi
+         nlWfkNav76c8eu4EdHGZmtSBIX0j9TOYW5p3fzeUg6k311ybNkG4EKmQWSbsJ5DGkqOr
+         BkYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797905294; x=1798510094;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VWhl3O4E6ng5QiXkQ1ThCmGtZ/TLamKmRdXMRC2JYEM=;
+        b=eyeUBENisjMG5LMvfYzbvMC2O6G+qNWhfqQOxsk1FwNCURrivJTPbrjuPlxevrTYPH
+         KVELUs8X0XsL6qyuJ8Qee30iGKtD158/oP/NGxRkQ5tyqpxQEdzKExryX52dXkru+pPi
+         ogq29riYgED6ubbse+vjR0M7PNQlbB0xV8SmkUU8jPtIK5VVuL7sqAJd2VDaNGCOZ1gb
+         YZPTbCjOoQ3IBsKQbrolcw9XFEcJBtKtGHD/8EhnKRdaRXbcE3CPYx/ho2Gh0GchsV27
+         b5N4qQwQQEhlda3bxYjaZ8rG+hnJsK13NwqWvHDSTei8VQZIaE+oy8XSpiiydw9rLvl0
+         CxSw==
+X-Gm-Message-State: AB4q+uHUqc70SH3gvxvGY9LFThHcqrNbIgELS0xvxz/9Fs2UMqIYhxAP
+	IPCOgPdZl4+Qd4idt7YWe1x7UTBrkh5NdDzplxK8bUa5G73vEuaxCNiIN5VX6uQws3WSblpxHfE
+	75K6FFcp2e+5NdnzCRScxq3acN8rN9IzlOeDiP78=
+X-Gm-Gg: AZFdTZeNM99IBE4UJFTqdCU5SspuQxpyC5jkXiNc4/wfpbcs1yeSRDnm49B4mED/q00
+	YVSNCwKqE7gpbYIU0oA7wWGrI/Ujj/RLaUBE3iZDSn/gcHrgAp9jqCsnPooWRQ5fCyYSYgndhaU
+	ReFu1mbbJYf6XIh0f7u2KfGlRGtJ5I0PhpvNK3C8lNMP2Cr65O6OUSNLm/g8e2G7dnnBShFIrtV
+	F5iChlgJ7c9klPa8f866VRHdEErQVHF8clvofXfhelMV2Sviy++5bkuGDydolvfv1ajluSvFj9i
+	lpbxif9TxoWVqRt5tgrEKDP/KyXxP/5ohVZVNV4ftX/v14Z8vMx6vPOk53+f0Ey3LpwrIjEkJFB
+	TtAQmt5l4ZjaBCweVInhkGpNJQOHmBX0h+UWEwBI/TzbZbRi10jLO9KAtXsqjKSIdTpsJfN9Prl
+	Xfh3dApBHYb38=
+X-Received: by 2002:a05:7022:b186:10b0:1a4:4194:fc04 with SMTP id
+ a92af1059eb24-1c9b96c9116mr499774c88.28.1797905293932; Mon, 21 Dec 2026
+ 18:08:13 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 21 Dec 2026 18:08:13 -0800
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,163 +103,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 18:08:13 -0800
+X-Gm-Features: Aa3M54pOgisKo6zkZNZA8v62sRLVSARrlQthDtUGByD_KnIY-sY8SR0hGkzgG-w
+Message-ID: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
+Subject: [PATCH net v3] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+To: netdev@vger.kernel.org
+Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
+locations until the caller's array is full.  rule_cnt is the array
+capacity on entry, not the number of filters installed on the port.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The old loop incremented index unconditionally and ignored every error
+from cxgb4_ntuple_get_filter().  Past the end of the filter table the
+helper returns -ERANGE, count never grows, and the loop keeps running
+with RTNL held.  The command is available to unprivileged users, so a
+caller that passes a rule_cnt larger than the port's filter count can
+stall the kernel on a cxgb4 port.
 
-- [High] The fix is incomplete.
-- [Low] The fault was found by QEMU Q35 fuzzing, so a reproducer
-  environment exists.
+adap->ethtool_filters is also dereferenced without a check.  It stays
+NULL when init_one() takes the fw_attach_fail path, when tid_init()
+fails, or when cxgb4_init_ethtool_filters() fails, while the port
+netdevs remain registered.  A plain "ethtool -n ethX" from an
+unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
+ETHTOOL_GRXCLSRLALL.
 
---
+Walk the filter table once, bounded by nentries.  Skip empty slots
+(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
+CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
+so a device that is going down does not report an empty list as
+complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
+truncated list is not reported as complete either.  Do not dereference
+a filter table that failed to initialize.
 
-net: wwan: t7xx: Serialize FSM notifier callbacks with unregistration
+Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
 
-This patch turns the t7xx FSM notifier_lock from a spinlock into a mutex.
-fsm_state_notify() now holds it across the whole notifier list walk and
-the callbacks, so t7xx_fsm_notifier_unregister() waits for any running
-callback to finish. The trigger was a fault in fsm_state_notify() seen
-during modem shutdown after a PRE_STOP timeout.
+---
+v3:
+ - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
+   device that is going down cannot report an empty list as complete
+ - describe the unprivileged NULL pointer dereference in the message
+ - correct the testing note; the subject now covers both fixes
 
-> Hold a mutex across the list walk and callbacks so unregister waits
-> for both to finish. All callers run in task context and the CCMNI
-> callback can sleep without modifying the notifier list. Codex helped
-> analyze the logs and draft the fix. Testing was limited to x86-64
-> driver builds with W=1.
+v2:
+ - propagate errors other than -ENOENT instead of ignoring them
+ - return -EMSGSIZE when the caller's buffer is too small
+ - align From and Signed-off-by on the sending identity
 
-[Severity: Low]
+Correction to the v1 note: the hunk context only exists after
+8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
+ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so this
+diff does not apply to v5.15; stable backports will need a rebased
+version.  v3 was checked with patch --dry-run against the
+cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
+built here.  No cxgb4 hardware is available, so the hang and the oops
+are verified by code inspection only.
 
-The fault came from QEMU Q35 fuzzing, so a reproducer environment exists.
-Was the fix run against that reproducer?
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Documentation/process/coding-assistants.rst asks that AI-assisted fixes be
-checked either with the reproducer or by re-running a complete analysis.
-The commit message says only build testing was done, yet the patch carries
-Cc: stable and changes the locking in the shutdown path.
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index c72c0bcd45c80..320f791292534 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -1801,19 +1801,31 @@
 
-Running the reproducer would also help check the wider teardown race
-described below.
-
-> diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-> index 52c8f337aa8a2..182b4fab97089 100644
-> --- a/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-> +++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
-
-[ ... ]
-
->  static void fsm_state_notify(struct t7xx_modem *md, enum md_state state)
->  {
->  	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
->  	struct t7xx_fsm_notifier *notifier;
-> -	unsigned long flags;
->  
-> -	spin_lock_irqsave(&ctl->notifier_lock, flags);
-> +	mutex_lock(&ctl->notifier_lock);
->  	list_for_each_entry(notifier, &ctl->notifier_list, entry) {
-> -		spin_unlock_irqrestore(&ctl->notifier_lock, flags);
->  		if (notifier->notifier_fn)
->  			notifier->notifier_fn(state, notifier->data);
-> -
-> -		spin_lock_irqsave(&ctl->notifier_lock, flags);
->  	}
-> -	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
-> +	mutex_unlock(&ctl->notifier_lock);
->  }
-
-[Severity: High]
-
-This serializes the list walk against unregistration. Does it also cover
-the PRE_STOP timeout named in the commit message?
-
-On timeout, t7xx_fsm_append_cmd() returns -ETIMEDOUT and leaves the
-command queued. t7xx_md_exit() ignores the return value and goes on with
-the teardown:
-
-drivers/net/wwan/t7xx/t7xx_modem_ops.c:t7xx_md_exit() {
-    ...
-	if (mode != T7XX_RESET && mode != T7XX_UNKNOWN)
-		t7xx_fsm_append_cmd(md->fsm_ctl, FSM_CMD_PRE_STOP, FSM_CMD_FLAG_WAIT_FOR_COMPLETION);
-	t7xx_port_proxy_uninit(md->port_prox);
-	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_AP]);
-	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_MD]);
-	t7xx_ccmni_exit(t7xx_dev);
-	t7xx_fsm_uninit(md);
-    ...
-}
-
-The only kthread_stop() of the FSM thread is in t7xx_fsm_uninit(), which
-runs after all of this. fsm_routine_stopping() and fsm_stopped_handler()
-never check kthread_should_stop(). So the thread can keep running the
-stop path at the same time as the teardown:
-
-fsm_routine_stopping()
-  t7xx_cldma_stop(md_ctrl)
-  fsm_stopped_handler()
-    t7xx_fsm_broadcast_state(ctl, MD_STATE_STOPPED)
-    t7xx_md_reset()
-      t7xx_cldma_reset(md->md_ctrl[CLDMA_ID_MD])
-      t7xx_cldma_reset(md->md_ctrl[CLDMA_ID_AP])
-        t7xx_cldma_late_release()
-      t7xx_port_proxy_reset()
-
-Can t7xx_cldma_late_release() then free the same rings and gpd_dmapool
-twice? Its check-then-free is unlocked:
-
-drivers/net/wwan/t7xx/t7xx_hif_cldma.c:t7xx_cldma_late_release() {
-	if (!md_ctrl->is_late_init)
-		return;
-    ...
-	dma_pool_destroy(md_ctrl->gpd_dmapool);
-	md_ctrl->gpd_dmapool = NULL;
-	md_ctrl->is_late_init = false;
-}
-
-It is reached from t7xx_cldma_exit() in t7xx_md_exit() and from
-t7xx_cldma_reset() in the FSM thread. Neither caller holds a lock, so
-both can see is_late_init == true.
-
-In the same way, t7xx_cldma_stop() in the FSM thread can flush the
-per-queue cldma_work while t7xx_cldma_exit() is destroying those
-workqueues.
-
-PRE_STOP can also time out while the FSM thread is in
-fsm_routine_starting(), which waits up to 60 seconds for the handshake.
-kthread_stop() cannot interrupt that wait.
-
-If the handshake completes after t7xx_port_proxy_uninit(), this happens:
-
-fsm_routine_ready()
-  t7xx_fsm_broadcast_ready_state()
-    t7xx_port_proxy_md_status_notify(ctl->md->port_prox, MD_STATE_READY)
-      t7xx_port_wwan_md_state_notify()
-        t7xx_port_wwan_create()
-
-Are the re-created WWAN ports then leaked? Their priv points into the
-devm-allocated port_prox, which is freed after remove returns.
-
-The t7xx_port_proxy_md_status_notify() call in t7xx_fsm_broadcast_state()
-also runs outside notifier_lock, so the new mutex does not cover it.
-
-In the exact ordering from the commit message, the follow-up accesses
-seem to hit devm memory that is still allocated. That ordering is the FSM
-thread in the CCMNI callback after t7xx_md_exit() has passed
-t7xx_cldma_exit(). md_cd_queue_struct_reset() only clears pointers, and
-the port md_state_notify handlers only act on MD_STATE_READY. The
-overlapping orderings above do not seem to be covered, though.
-
-Would it work better to quiesce the FSM thread before freeing anything it
-can reach? Two options are calling t7xx_fsm_uninit() before the port,
-CLDMA and CCMNI teardown in t7xx_md_exit(), or not continuing when
-PRE_STOP times out. Either way the notifier mutex would no longer be
-needed.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218013857.65431-1-guomin16600%40163.com
+ 	switch (info->cmd) {
+ 	case ETHTOOL_GRXCLSRLCNT:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->rule_cnt =
+ 		       adap->ethtool_filters->port[pi->port_id].in_use;
+ 		return 0;
+ 	case ETHTOOL_GRXCLSRULE:
+ 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+ 	case ETHTOOL_GRXCLSRLALL:
++		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
++			return -EAGAIN;
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->data = adap->ethtool_filters->nentries;
+-		while (count < info->rule_cnt) {
++		if (adap->ethtool_filters->port[pi->port_id].in_use >
++		    info->rule_cnt)
++			return -EMSGSIZE;
++		for (index = 0; index < adap->ethtool_filters->nentries &&
++		     count < info->rule_cnt; index++) {
+ 			ret = cxgb4_ntuple_get_filter(dev, info, index);
+ 			if (!ret)
+ 				rules[count++] = index;
+-			index++;
++			else if (ret != -ENOENT)
++				return ret;
+ 		}
++		info->rule_cnt = count;
+ 		return 0;
+ 	}
