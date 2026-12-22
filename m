@@ -1,63 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908992;
-	b=tcOCnB6M+RETmhoiMbCDM4w3lXOcYqagCFoEZVT1lMYmNeOS6Uh7cu+2+hkuJqTKjYIi
-	 bm/v1XA89jL+Y1Hyoei96k0T63LP7kHS8kvz80FbDvkS31DkBZcNBLgdKU5dp58zqQDqR
-	 0IAZur705zY/ksix9J+/F1j03Wuw++D9krm8h+xOpe/JoTMEmKvCfgnfxlY9IEa/T07Wd
-	 dsnd6QBIgK5i76dmkE8N/uVa7+eJWUD8CsEU7qJW2TQeMHpHaNa2Do/TIjUBPftSqqK6S
-	 w7Is3EqaUoGJRYLdjXVZCD8LIKMxwDvzveaQTNcLbCs3BZuW0PZmiU6HGPRKnvwnpWg==
+	t=1797909801;
+	b=4e4pkLDUBRfx1d8Duo+rWkrSaO2S0kwMeUOX6OrkYQAk2Q5gNK/m5VWhqCzXJ6xRnDIO
+	 msIHCD3pAUxfv2GwbNa08PUpQ7tb+OO+hPTDXSS8yztOS59H7uZxLV1Rx3fuFcMNoD2C0
+	 tIoXokFP8TJrksFBlTL69E2mYWsrvdgqxUQhtF1TYbt+nK5tia8lqV6oMhcurU+mxsCJp
+	 3ZunW+AxZhTi8lWFygQoZ7inHRBfzOUVOmh4xt9yJhR+0naimkOcHf1X2KJ3K9tUyrhz5
+	 XMTyKwoq79AJK8krNEAkhnRJujlje8T/p6T8LFffbzdTchXeUrmRiMbnWFC4bvpRkxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908992;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=SSb0G7fdm5pTvPMGNgx/oixg6QVrsu0RRHqJVEYXFro=;
-	b=p+BoI8STcq6kyRVdVr1I4a8KJ5DLJ9bsL+KEyA2NcUGea4mOVIReDEImxm0jWrZTT/Mr
-	 c4zEcpLooQ+uVDXSsUnN+0uZgyHM4VRxlgjZowIGP9somzAP0Khz39rC98FShDGRjzbih
-	 yvV/pALQoHz7foG6IbAmXGKtkDi+n9CD/6RRjCfvZbBCduXLo0wReuRQHPMAQ3Lk5cerh
-	 h6EoYDlA58naZtJkIsWuDcAA5m1jMiL5+z/gHYYsExGqzXrc8GwJM6Tn9v0LlwOgLIeu5
-	 5wdabE2gr3D5Wo+fVHKVBQ7d0zHP3PPNBcyPFURvbaIeFzMbcX249xpgaSwCBYrVjdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vxH1M+7NKa3nfIkR0sRPU9ocS4+UPfwLRrbBcLs/yJ8=;
+	b=FNf5afSeidIUt2CiximGxsQ8XvL2BbQ7M9tCIFVS2f99Mg9v5m9NlbTn4gSCwvlEZrHm
+	 WZF50uhgUKUk6sAcL5KTH8l7IBCm8RyOqxWrSzeN4z+mx6zen0gyN+4/V7q38wXqNtXSA
+	 Gz5ZeQ6ReQEN28KrLsiC4Ha7xAuGXxdLYu2y0UDKfW0Az88JyeG8XY/IpNWMYTxViJjVk
+	 vAD4sfGKspsegjzlnQWRNIxR/yEwMcOQ+Kw0frhvo1EHgb65FJ9ssHRwKeO9yu9ms2NAY
+	 xkDSqNQJEx+GJruMZfLqSOKNLQLSVVQE+kPN55M4sQCBqfPIWDff91SkKmXLxm5a6jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="N0/vx6om";
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwmNgE3P;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50DE3606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 03:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50DE3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398E9606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 03:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 398E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=N0/vx6om
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797908988; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=SSb0G7fdm5pTvPMGNgx/oixg6QVrsu0RRHqJVEYXFro=;
-	b=N0/vx6omCh5OJn8HFQmeWPEjOKJ42/T3J7g3kYjhMKaB3gFSff1aVJ0np3MfUWOeh/cwfEHL3xn301/ui3Sf7Oj7ALWS+j0DrEPt4ikqIcHhDEYltBO18vuxvwCXUF4KipKSP93u9X7lqS76wnLUt4V8m1ZlYMedt3eFeO4i/Zo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XI0wUrC_1797908987;
-Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XI0wUrC_1797908987 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 11:09:47 +0800
-Date: Tue, 22 Dec 2026 11:09:47 +0800
-From: Dust Li <dust.li@linux.alibaba.com>
-To: Wentao Luo <luowentao077@gmail.com>,
-	Hangbin Liu <hangbin.liu@linux.dev>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwmNgE3P
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so272742a12.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 19:23:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797909800; x=1798514600; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vxH1M+7NKa3nfIkR0sRPU9ocS4+UPfwLRrbBcLs/yJ8=;
+        b=LwmNgE3PYfcqZ17u47UVCDsivb1jv9RlywpXM7tzTaaFrfEOzXgcCayF33yz/NY4xH
+         6+ZAxKdhJNXC/nQdNZFqg4mSOWIrQwTtTsGpBlMterP0WmB28K+b1+GDzWLaaHcmyOAz
+         FsDg9yRkY0xQ9xOFygUKpNIn/WuXRFyVw3CV391rxtrbDu8fsb4YoqCnil7qL33js7ZP
+         2Xk4fF4qjztSx9uSUtCGMXbHmf04s+gyXU+Fbc56wV8l8eA2MX0z//N1WwNcmJ+3hwxF
+         2I/m1yM1RVEO7zOQNtl9E2a9Hs3zezAXPKdFAsUWl3+oim3G06HZyckHg2HD6USSh1ju
+         Yc+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797909800; x=1798514600;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vxH1M+7NKa3nfIkR0sRPU9ocS4+UPfwLRrbBcLs/yJ8=;
+        b=HAFpuam9UsQgllzT/HhPUa2DSGoUvNTMJ7xN6Q8mFXMmoXvMCIvUas/xHTAI2DaPcY
+         4VEwJF8WYJ6Gy2smJYmACAcnuLTzw4Ps6JPd+Rxjcj2cakJa0OxPAIp9O+k6Z2hQOWOk
+         SFArLyna5W0qKRlA/DZVkPvmWziaS7Fo15ZzBxy+dkqK8z4NbMQ/KWZxjXi9t1BDE6MG
+         S/VPuAnxtNpTvLtmvXeThZjCXaQeyEmnAIJC18HwGij8hm6FBGC7zULSNWglXYrccfGy
+         6p4W8h8rLxexiLEcSBI6rNkvWYJ3RbbUaw9xCb03HoJv4LepcrthHS76U+5PcEBKJ33F
+         s63w==
+X-Forwarded-Encrypted: i=1; AL+hErH3mKwUmkdgX000MGMG6/JVHC2/0X10hLlb8gvDSj/mtWPqukOeeEIeTBEDRCuuITWs6dRgmm0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3TH2W/uuzOV4XBJCrVz7RUuSnPdLWQlcd+Gvn3Kx59kSCvKs8
+	l+l2QwMTivdo0JRfZUimePR7bzCvl5KvygdAt9EuZmF538BAhG2vdjqy
+X-Gm-Gg: AZFdTZcRN+MJExh7EiOobRSNcqWQtA2CdT79Q9bGXLOtQGSOEcjU1oMJuQBUye1GUQN
+	I6YqdBaviufZxkELsUkLC2xt/F3iZUrWjzOrZxDGB5A+qAniA6Ywadwu4z+F7/uo2Se5Pk3rvCw
+	3wvEOiOz5Fwmzxsj3gnqyYu0qmQNNz3enXHlIQny6Uhy7JQHeyYsejWe4/iE3Gy+qEUhWstPI1a
+	nYFljOzALiSAZxVSV0kzToCvZsvKRP8KbXTxrjHrdsIrmPzx5rRIRBDVnRQAP5y3uOHAFKOyrOP
+	q5muyPgny91jTyFltX/ly91nCASXVU+A/xQTz8WgZSiUZHPsADwZdEKdssX/chk66dGwdrzZTe4
+	fFtmUk8s+JnhW5nuFsPLqvuO+Fzim0UICHFqCQIzTRCPmUHJIQ/+/dvq1V+7Pu4W86fvq19zy6t
+	NsQ2RUNjBNq0xgahJt3oHfvmUKNffOL0LJuzBkdH4PxFcpFbywrM6+vZ5n2NS/sQP8KKVXyjOc2
+	cU8VMZYfFVKD0dyjhVv7xi0BVVHoQKf83Q003xyCrg0rTjtjITbt+dZd+jM/GysZVCRSrOtifU6
+	1IoVL/GVQ4+RVF5MVvgVS6KF7XvvXc860WHEHENliqZtTeVS3/8S1SXDZAtN0tQRVOzCpJRTmHu
+	BFdkKAAHw0tCYERCmK8ttnI4ClBUW/RATMDE/oH4C+xbVeLdkRUpDdMZiH1BAVplO9xpucoJuex
+	wL9XNs4iIfmshuI4v3mahk4N8GEDMFag==
+X-Received: by 2002:a17:90a:e7c3:b0:3b9:b95d:262e with SMTP id 98e67ed59e1d1-3bbbb7d4a22mr848141a91.44.1797909800368;
+        Mon, 21 Dec 2026 19:23:20 -0800 (PST)
+Received: from manbing-B360-AORUS-GAMING-3-WIFI.dynamic.kbronet.com.tw (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b9b08d8900sm14236960a91.11.2026.12.21.19.23.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 19:23:19 -0800 (PST)
+From: Eren Chou <manbing3@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Jiri Benc <jbenc@redhat.com>,
-	Fernando Fernandez Mancera <fmancera@suse.de>
-Subject: Re: [PATCH net] vxlan: fix NULL vn6_sock dereference in igmp
- join/leave
-Message-ID: <aynp-wOLBokgF_Nn@linux.alibaba.com>
-Reply-To: dust.li@linux.alibaba.com
-References: <20261218115225.320275-1-dust.li@linux.alibaba.com>
- <ca31d880-7ad0-4432-9a6f-ce6e4c1dac0e@gmail.com>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jeff Garzik <jeff@garzik.org>,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Eren Chou <manbing3@gmail.com>,
+	syzbot+c9ecf60a8adb7629821e@syzkaller.appspotmail.com
+Subject: [PATCH net] net: usbnet: don't reattach a netdev that is not open on suspend
+Date: Tue, 22 Dec 2026 11:23:03 +0800
+Message-Id: <20261222032303.1466957-1-manbing3@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,72 +104,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca31d880-7ad0-4432-9a6f-ce6e4c1dac0e@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-21 18:06:35, Wentao Luo wrote:
->On 2026/12/18 at 20:52 Dust Li wrote:
->> When the kernel is booted with ipv6.disable=1, AF_INET6 socket creation
->> fails with -EAFNOSUPPORT. Since commit d074bf960044 ("vxlan: correctly
->> handle ipv6.disable module parameter"), vxlan_sock_add() tolerates this
->> error for collect-metadata devices and falls back to an IPv4-only
->> socket, leaving vxlan->vn6_sock NULL.
->> 
->> Such a device can still be configured with an IPv6 multicast group, and
->> vni-filtering devices can have IPv6 remotes per VNI. Bringing the device
->> up then dereferences the NULL vn6_sock in vxlan_igmp_join():
->> 
->>   # ip link add veth0 type veth peer name veth1
->>   # ip link set veth0 up
->>   # ip link add vxlan0 type vxlan external local 2002:fee1::1 \
->> 	group ff07::1 dev veth0 dstport 4789
->>   # ip link set vxlan0 up
->> 
->>   BUG: kernel NULL pointer dereference, address: 0000000000000010
->>   RIP: 0010:vxlan_igmp_join+0x41/0xe0
->>   Call Trace:
->>    <TASK>
->>    vxlan_multicast_join+0x72/0x200
->>    vxlan_open+0x9d/0x100
->>    __dev_open+0x117/0x220
->>    __dev_change_flags+0x182/0x1d0
->>    netif_change_flags+0x20/0x60
->>    do_setlink.constprop.0+0x314/0x1280
->>    rtnl_newlink+0x89c/0xc90
->>    ...
->> 
->> vxlan_igmp_leave() has the same problem. The transmit path already
->> handles a NULL vn6_sock gracefully; make the multicast join/leave paths
->> do the same: fail the join with -EAFNOSUPPORT so that bringing the
->> device up (or adding a VNI with an IPv6 remote to a running device)
->> fails cleanly, and treat leave as a no-op since no group could have
->> been joined without an IPv6 socket.
->
->This overlaps with an ongoing series (v2 [1] took the same approach,
->and I just posted v3 [2] with you and Hangbin on Cc).
+syzbot reports a WARNING in dev_shutdown() because the TX watchdog
+timer is still pending when a usbnet netdev (net1080 in the report) is
+unregistered after the USB device is disconnected.
 
-Sorry, I didn't notice that before.
+usbnet_suspend() detaches the netdev, stops the URBs and then reattaches
+it so that runtime PM can later wake the device on transmit.
+netif_device_attach() arms the TX watchdog whenever netif_running() is
+true.
 
->
->Failing only inside vxlan_igmp_join() leaves two issues:
->
->1. In vxlan_multicast_join_vnigrp(), when the first multicast VNI join
->   fails, vgood stays NULL so the rollback loop iterates over the whole
->   list and calls vxlan_igmp_leave() without vxlan_group_used(), which
->   can drop active memberships on a shared socket. vxlan_multicast_join()
->   also leaks cfg->remote_ip on vnigrp failure.
->
->2. Rejecting only in vxlan_igmp_join() lets newlink/changelink install
->   an unusable IPv6 group, and on RTM_NEWTUNNEL leaves partially
->   committed VNI/FDB/remote_ip state (while vxlan_vni_add() still emits
->   RTM_NEWTUNNEL).
->
->v3 addresses those alongside the NULL socket checks. Could you take a
->look at [2] instead?
+netif_running() already becomes true in __dev_open() before ndo_open()
+is called. If a runtime suspend runs in that window, for example right
+after usbnet_open() fails and drops its autopm reference,
+netif_device_attach() arms the watchdog for a netdev that was never
+activated. __dev_open() then clears __LINK_STATE_START without calling
+dev_deactivate(), and because IFF_UP was never set, unregister skips the
+close path as well. Nothing deletes the timer and dev_shutdown() warns:
 
-Glad to do that, I'll drop this patch.
+  ip link set usbN up               pm_runtime_work
+  -------------------               ---------------
+  __dev_open()
+    set_bit(__LINK_STATE_START)
+    usbnet_open()
+      usb_autopm_get_interface()
+      ->reset()/->check_connect() fail
+      usb_autopm_put_interface()
+                                    usbnet_suspend()
+                                      netif_device_detach()
+                                      netif_device_attach()
+                                        netdev_watchdog_up()
+    clear_bit(__LINK_STATE_START)
+  ...
+  unregister_netdev()
+    dev_shutdown()
+      WARN_ON(timer_pending(&dev->watchdog_timer))
 
-Best regards,
-Dust
+Only detach and reattach the netdev once usbnet_open() has completed,
+i.e. when EVENT_DEV_OPEN is set. This matches usbnet_resume(), which
+only restarts traffic for an open device. For an interface that is not
+open there is no traffic to stop, so skipping the detach/attach pair
+changes nothing except that the watchdog is no longer armed. Suspend of
+an open interface is unchanged.
+
+Reproduced in QEMU with the syzbot config and reproducer, plus a loop
+running the command "ip link set usbN up" inside the guest: the warning
+is triggered within about 10 to 20 minutes without this patch. With this
+patch applied, the same step ran for 2 hours without triggering it.
+
+Fixes: a11a6544c0bf ("support for USB autosuspend in the asix driver")
+Reported-by: syzbot+c9ecf60a8adb7629821e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=c9ecf60a8adb7629821e
+Signed-off-by: Eren Chou <manbing3@gmail.com>
+---
+ drivers/net/usb/usbnet.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
+index 5f39e54cca87..e587311f8a6a 100644
+--- a/drivers/net/usb/usbnet.c
++++ b/drivers/net/usb/usbnet.c
+@@ -1959,6 +1959,8 @@ int usbnet_suspend(struct usb_interface *intf, pm_message_t message)
+ 	struct usbnet		*dev = usb_get_intfdata(intf);
+ 
+ 	if (!dev->suspend_count++) {
++		bool open;
++
+ 		spin_lock_irq(&dev->txq.lock);
+ 		/* don't autosuspend while transmitting */
+ 		if (dev->txq.qlen && PMSG_IS_AUTO(message)) {
+@@ -1969,11 +1971,21 @@ int usbnet_suspend(struct usb_interface *intf, pm_message_t message)
+ 			set_bit(EVENT_DEV_ASLEEP, &dev->flags);
+ 			spin_unlock_irq(&dev->txq.lock);
+ 		}
++
++		/*
++		 * Only detach/reattach an interface that usbnet_open() has
++		 * fully opened: netif_device_attach() arms the TX watchdog
++		 * whenever netif_running() is true, which is already the case
++		 * while __dev_open() is still calling usbnet_open().
++		 */
++		open = test_bit(EVENT_DEV_OPEN, &dev->flags);
++
+ 		/*
+ 		 * accelerate emptying of the rx and queues, to avoid
+ 		 * having everything error out.
+ 		 */
+-		netif_device_detach(dev->net);
++		if (open)
++			netif_device_detach(dev->net);
+ 		usbnet_terminate_urbs(dev);
+ 		__usbnet_status_stop_force(dev);
+ 
+@@ -1981,7 +1993,8 @@ int usbnet_suspend(struct usb_interface *intf, pm_message_t message)
+ 		 * reattach so runtime management can use and
+ 		 * wake the device
+ 		 */
+-		netif_device_attach(dev->net);
++		if (open)
++			netif_device_attach(dev->net);
+ 	}
+ 	return 0;
+ }
+-- 
+2.34.1
 
