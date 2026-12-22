@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957484;
-	b=EdEBtR7MI0Zm8rUqYkCHi/06PscOHNnTH5hsLgCRzKTm6ekpcMVSSUXIy9andK0YpcGR
-	 wmQayODrhJLitraBud3JiY6LhzZXytgJc4rYI7p9mZk93IN9MeOmFkKUlHA4L4Tb8MpUx
-	 ZMy2nP2XA2A2qSaims+kTTao6ef0eJINb3YfTSmBkdsuPtF8rWAXUdfiSzduRHLX4ByiH
-	 9STcofK4G2r9Q8UtfWXPXYD/CAsCPUEKCzF/SHlj0TQLN7UTt14+RK5IqLjtqk7FqY9yt
-	 H5SFaBlZfhqrg9SJgIJDib8qlmsN61A2FbttFGsvdLAFtdZaCX2YH0aQ1zfbzYcKnEw==
+	t=1797957485;
+	b=K8/Nc69YGY3AEwT6VLGpSRGYxYCAeqZFNxpi1vyFQdJxDIfZGyBb5/Ol2zeMxqyfvIQI
+	 xR60caSdvjRFON6wsNWjviKIJrWFuw4p0hoX5T9T6W86+2MTk28G+dyb7DYicu+gqYnhO
+	 OwYYBsFrq2TQVGPbJ70SanlNaAYpZmKG/Kr7iU4l3MiDgdVYPAYFQPjlKEV/yIPkoODVA
+	 KganGsfIdt8v6lWvCfF8McJUzSY8NtwBNlpqTzK/2NJbL1VBUnfhfOB0pV25l443Dw99L
+	 i29SbT5BhxMMAJMhR23F+tMbMYpmM+Ny0u1tAWzsmYtc4Y3faPAwtWUpwLqRUzvGGVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kQi8ZLRW+C4cwSFYEZUZ6XcWicb/DsU/uvRTVvlEBFM=;
-	b=nM9Z8/6Z3MO7/NGJcnpzGddwnJLlGZqqEPJHyQ7QhYkc8W7uqlCHNF7qSzH8a3DKuyja
-	 GvqTPJ/ozjvYboQBODAj6xMzGno2WJyqLv87vjUVRd2dU06uzj68ozmPoZI4XGuH7XcWR
-	 gcDwmRuKV2neEj2fT1zcK/UwAbzNO0u8z4FXeKsyS/CUZ4NAConUxa1YutiSuHoTcGuu4
-	 R7Iv6mqR/ZOdczgFb1zBv/TvAaTAkN5Nuq4OCUre7C5ztDVX7R5YbpEFsQKbY+kU2mTb2
-	 UPoKKyQ5to/Efz5COOXepJ8HJo/fyaDpQ/37X0L0tLLiq5OpKEx7xUMsKmtcEmSApeA==
+	bh=DhFutOvG3k2z8rtxF9aqOi8mLVCGZ2dE1a97M4lwC4w=;
+	b=bVdg99b6aZK+B1dbNx/YBkrHs2nYzj93QdxVrz4J1tuDqdlPlfAOPDt9Mj8av/+B1uPb
+	 xTHdkC5DIvDvUXcUPWaGGiAo01H8reSOzDslpMd/z0ZI8TjzCoQqb/D16gFvA6DnYg1JX
+	 oZRtxcqCYs8EMjwbtkfT5h5MtAQgMOVlBElPL5weaMwoMa2Ylz0ZEY/5FaSj8feKLVaPq
+	 H79nrVQ9o1NN+OuJVjQ6gYoIxTfuDWNcTVagB9IEGy2zddpldPCRZTxYlJ0ZfGeZ+Cs/w
+	 Gp+wXkTzaXHjf5bUnHfTe7GdH8U8lgSTn0OcwsptTXjaDaB/Ah4Rl8JGUym+N4GoTHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e1np2i/H";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kA5St/Bv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7726606A339
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF5D606A681
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:38:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1np2i/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2743A1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA5St/Bv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1491F000DC;
 	Tue, 22 Dec 2026 16:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797957484;
-	bh=kQi8ZLRW+C4cwSFYEZUZ6XcWicb/DsU/uvRTVvlEBFM=;
+	bh=DhFutOvG3k2z8rtxF9aqOi8mLVCGZ2dE1a97M4lwC4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e1np2i/HiaaJNjn0nasUh3WyWJ6VbUbGmtOu1Y8qtIHCwBqwUGzilyjq3QrDf6YOD
-	 Tm8kDrBK6pmJuRcs5r3+Q4RhaKfke15/vQCcgE9v6aiGCOmV9xQwc205ZiWbrSZE7e
-	 AAw66WSt/a0wsBCTcVYydvYEky5j8gt/c8ZH/9PPcgTZRRmk/uofJkewaI2sWoCl++
-	 AHtBh4moHsOl2KeE+G/V3Q2QnmHwl8qbcKgPTUEL13tNVpqweenYGMFy/urvwwBjfq
-	 98bo3sDcpgk+j74ylK4S08/nY298yS93hH6E2WflWJLrOYkfZRFEGHNC22BDULoUPd
-	 nTKkfYicE8ilg==
+	b=kA5St/BvYH7m3Iop+iH2mBfEG26vyDjipvAJQL/q3pgskCnFec9iTCllk+Wrb9ams
+	 exHykONAIYgZU+7LaHe9SXNnEVa3ru+LXpZ21yLV+nuHXyqZi/J7pi88EFTvmVM1nd
+	 NnaGqj12frUP+K7Rb0y1xpciA66eg8rOJBDWyFyiuFT3wCsSEe+pystR9H0mWEFcez
+	 Vu1ONvblctwEeH0CN14GZc/UpD61RorVX0n8UngEtCP85v9M8S9scGC6fPmW+2qxas
+	 maN+hQCxgy6vpf4e+5DsVRy99Z0fGQwjE7P1grY7+lgMaL1AqKD9stvUbZwfeoWI5W
+	 gyg3jSOvXo6yA==
 From: Jakub Kicinski <kuba@kernel.org>
 To: davem@davemloft.net
 Cc: netdev@vger.kernel.org,
@@ -48,13 +48,11 @@ Cc: netdev@vger.kernel.org,
 	horms@kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
 	willemb@google.com,
-	alazar@nvidia.com,
-	sunwenbo@cmss.chinamobile.com,
-	eric.w.multanen@intel.com,
-	donald.c.skidmore@intel.com
-Subject: [PATCH net 3/4] dcbnl: check netif_device_present()
-Date: Tue, 22 Dec 2026 08:37:52 -0800
-Message-ID: <20261222163753.84577-4-kuba@kernel.org>
+	kuniyu@google.com,
+	ajit.khaparde@emulex.com
+Subject: [PATCH net 4/4] rtnetlink: check netif_device_present() for bridge SELF ops
+Date: Tue, 22 Dec 2026 08:37:53 -0800
+Message-ID: <20261222163753.84577-5-kuba@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222163753.84577-1-kuba@kernel.org>
 References: <20261222163753.84577-1-kuba@kernel.org>
@@ -71,50 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 Switching the mlx5 eswitch mode re-inits the registered uplink netdev.
 The netdev is detached while the driver frees and re-allocates its
-private state, but rtnl is not held the entire time, so dcbnl requests
+private state, but rtnl is not held the entire time, so bridge requests
 can call into the half-initialized device.
 
-The mlx5e dcbnl ops dereference priv->mdev, which is NULL for part
-of the profile change. qede has the same problem after a failed error
-recovery, which leaves the netdev registered and detached with
-edev->cdev NULL. ixgbe's DCB set ops re-open the device even while
-it is detached for PCI error recovery, on older kernels this crashed
-once the recovery completed.
+mlx5e_bridge_getlink() and mlx5e_bridge_setlink() dereference
+priv->mdev, which is NULL for part of the profile change. be2net's
+bridge ops can race with the MCC queue being freed after the device
+is detached for error recovery.
 
-Check netif_device_present(), like rtnl and ethtool do.
+Skip detached devices in the dump and return -ENODEV from setlink
+and dellink.
 
 Discovered by searching for instances of missing netif_device_present()
 checks, not able to trigger without kernel modifications.
 Window where priv->mdev is NULL is very short.
-Tested on CX7 HW: dcb ets show run during eswitch mode changes now
-gets -ENODEV instead of calling into the driver.
+Tested on CX7 HW: bridge link show run during eswitch mode changes
+now skips the device instead of calling into the driver.
 
-Fixes: 1486a61ebcd2 ("net: fix DCB setstate to return success/failure")
+Fixes: a77dcb8c8ff0 ("be2net: set and query VEB/VEPA mode of the PF interface")
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 ---
 CC: willemb@google.com
-CC: alazar@nvidia.com
-CC: sunwenbo@cmss.chinamobile.com
-CC: eric.w.multanen@intel.com
-CC: donald.c.skidmore@intel.com
+CC: kuniyu@google.com
+CC: ajit.khaparde@emulex.com
 ---
- net/dcb/dcbnl.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/core/rtnetlink.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/dcb/dcbnl.c b/net/dcb/dcbnl.c
-index 95250658ecc1..846a032a056e 100644
---- a/net/dcb/dcbnl.c
-+++ b/net/dcb/dcbnl.c
-@@ -1959,6 +1959,9 @@ static int dcb_doit(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	if (!netdev->dcbnl_ops)
- 		return -EOPNOTSUPP;
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index 9ce85498763f..f80345216719 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -5657,7 +5657,7 @@ static int rtnl_bridge_getlink(struct sk_buff *skb, struct netlink_callback *cb)
+ 		}
  
-+	if (!netif_device_present(netdev))
-+		return -ENODEV;
-+
- 	reply_skb = dcbnl_newmsg(fn->type, dcb->cmd, portid, nlh->nlmsg_seq,
- 				 nlh->nlmsg_flags, &reply_nlh);
- 	if (!reply_skb)
+ 		if (ops->ndo_bridge_getlink) {
+-			if (idx >= cb->args[0]) {
++			if (idx >= cb->args[0] && netif_device_present(dev)) {
+ 				err = ops->ndo_bridge_getlink(skb, portid,
+ 							      seq, dev,
+ 							      filter_mask,
+@@ -5791,6 +5791,8 @@ static int rtnl_bridge_setlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	if ((flags & BRIDGE_FLAGS_SELF)) {
+ 		if (!dev->netdev_ops->ndo_bridge_setlink)
+ 			err = -EOPNOTSUPP;
++		else if (!netif_device_present(dev))
++			err = -ENODEV;
+ 		else
+ 			err = dev->netdev_ops->ndo_bridge_setlink(dev, nlh,
+ 								  flags,
+@@ -5866,6 +5868,8 @@ static int rtnl_bridge_dellink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	if ((flags & BRIDGE_FLAGS_SELF)) {
+ 		if (!dev->netdev_ops->ndo_bridge_dellink)
+ 			err = -EOPNOTSUPP;
++		else if (!netif_device_present(dev))
++			err = -ENODEV;
+ 		else
+ 			err = dev->netdev_ops->ndo_bridge_dellink(dev, nlh,
+ 								  flags);
 -- 
 2.56.1
 
