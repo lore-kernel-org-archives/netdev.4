@@ -1,166 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.153.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904448;
-	b=oNB0veqJb9AtfnVbB2tz/zMEsVvbGSNYZtQpavMP0VZAsJXzuK2IXVbDerqcW12pjzz2
-	 oxi9TyBVKJLw1jgbnvOjtrbZW2yzexhcAfULZe9R/tSifNsLU60hg2P8TeO1AHf8SlEFy
-	 v7prRPMq1UI3iA/sk11Z3Xw099+WlaLq5Qg/w8F4wulOkgiJO51usm2gnaP3NhvroUIaW
-	 pMGhJIWM+s9GTI3HLdewpnNpsjEIB7qLE+/DBUjTMC2F1ifuGtyvjOiT6XgHTBc4GWHl/
-	 YSCZJORUjxHh41ksAMDUDifLvFJ1azzdq8FH/wmS5+dhdjyQYmz7BoIx85W0JrGl7hg==
+	t=1797904505;
+	b=Rx4DifNTTBGEuKmLwYbZXC2nAHL5h+gnO6BQdw5ziytZOG4Gt1iYyr93fuhyypUJ+NWC
+	 a+w+B7YDsqMjkdE4iCeJ5NZNdriI+bsfleoRpEs+1jTAvLUkCfnPbFvLEEYvdC2q2wv+K
+	 v5hIXK5RqdSnk9N7cpW5/ANfIzd9UuL1j4HJ1HE1sK/HZTgYUyENmaRUpq83gh5zj6+wL
+	 Xl9DaBmGqt+qd/pP52xBR2MkRwnRgTTMZblM02zLtxaQ9v6Q2aWfQqfxcjszewUtbh01y
+	 kckV1xOO6N5ADOLkwMJiZaSiYQiM5knjuDOTCa1o7aTvmF6MKJ/37/W9sLaqdRu8tyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904448;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=1PT4MP/ys9hXqYU2xgNfBgh2WZBDH0obAMpOUJutoR0=;
-	b=2AOcm8MoWMwKCDGN1PjQRuo79rFbBmDRrJsBvSTZS4ZERboNiWio8BlJ1VMKzyHuWI+L
-	 MjkQs+nG9pmNF7ntLnj8pb5NgBv/s2k8n+79TjaaJTlRxm7oKUieZtp+CR8oLeiv8XuhN
-	 u3pYrMVTXkDz2irNHCcFdVV6LybUxEOoZRxbayZHdwmqwLNAlPEPL0cQUk5dHxIwjLH82
-	 D1z4YEKGxhHMQrozp7QiwbrHDmrOgeY5nyxdke2SixBqn2qVxI3aCdHLXIXYeQrKHuyvN
-	 IXvJTkMnFWCzShZxJQNdtmvmrl1GbJIUWP4AEmSdF6ro/y7wUFmGNVbOhumsPDpWdBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904505;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
+	b=xCuXlWMt8gcIsjf2lM4TfbB2/XgRDevCFDo4OqySXYe0vaT/rocy6s4ayOa5r9olcSYd
+	 g+S30Z0yVvzuThmiHjfqE/EkRYjngzAfEXzl1fvYz6KOW6D7pEpFmup4Tc2fnRXGTID9p
+	 HqKxzQY4qBvQqEq8gffsj/0Rv/Jx0ACMOpXIWNsQqafth/ajvo4AMPfwtiLcY5cWbtIwE
+	 s9ek93if4u8cbh6dyuKHk425WwEgCM+IjHax4Q7ZNkWnJsUK/8xmaxZHI8J8c4nNyhl2M
+	 ZYOCNSVqcMetpYs6VGckk35Wg5+KsCB1ZRGaY60ycesDT2NZVU8sxFYzxO14jAnYb2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onsemi.com;
-	spf=pass smtp.mailfrom=onsemi.com;
-	dkim=pass header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=FZNmvUmp;
-	arc=none smtp.remote-ip=170.10.153.120
-Received: from usb-smtp-delivery-120.mimecast.com (usb-smtp-delivery-120.mimecast.com [170.10.153.120])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxThgHES;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28FC606A6A6
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28FC606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=onsemi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onsemi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D903606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D903606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=FZNmvUmp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onsemi.com;
-	s=mimecast20250127; t=1797904441;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1PT4MP/ys9hXqYU2xgNfBgh2WZBDH0obAMpOUJutoR0=;
-	b=FZNmvUmpZesdf/ixgfGcuxbdazQxiGrSRNhRULyzuClkvT03WZYfcFaFQvhETktFkTbRAA
-	F0tuHvIMfsmTHoJjn+IofOPuybDd++WS/57CTpj04xM4Dx0RtecZftY5LuBTy/CmeN9HCw
-	y2r6NF1sXFKPV9Wgo/G+D0zkLHPJzK5Dk895fbgp+XEzyZn3RN6tOoTPZ5cLrEse0zviNC
-	UHhYmO8MPaC0mrjege1AoiIDaooq27xb9loz4o215CkEepEQ9zybc/e7af21hHYC3ycBSy
-	CPQPLAzedESinBlFsjBBpld93f5oeYeTZZieLnhEP0qQ1HzfNsRGcoZNXmqpZw==
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011010.outbound.protection.outlook.com [40.107.208.10])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id usb-mta-64-qBjgU1JfNJ6gmzuKPX76mQ-1; Tue,
- 22 Dec 2026 01:53:56 +0000
-X-MC-Unique: qBjgU1JfNJ6gmzuKPX76mQ-1
-X-Mimecast-MFC-AGG-ID: qBjgU1JfNJ6gmzuKPX76mQ_1797904433
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com (2603:10b6:610:110::22)
- by CH4PR02MB745452.namprd02.prod.outlook.com (2603:10b6:610:505::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Tue, 22 Dec
- 2026 01:53:51 +0000
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e]) by CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 01:53:51 +0000
-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "parthiban.veerasooran@microchip.com"
-	<parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>,
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org"
-	<skhan@linuxfoundation.org>, "rdunlap@infradead.org" <rdunlap@infradead.org>,
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch"
-	<andrew@lunn.ch>, "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "piergiorgio.beruto@gmail.com"
-	<piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>,
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
-Subject: RE: [PATCH net-next v14 08/15] net: ethernet: oa_tc6: Drop frames if
- footer has FD bit set
-Thread-Topic: [PATCH net-next v14 08/15] net: ethernet: oa_tc6: Drop frames if
- footer has FD bit set
-Thread-Index: AQHdjCRGuAIHfm9TRku/W7OJ/dwIo7disG8AgAWk8PA=
-Date: Tue, 22 Dec 2026 01:53:51 +0000
-Message-ID: <CH0PR02MB7867F737259E73BD0D5502428358A@CH0PR02MB7867.namprd02.prod.outlook.com>
-References: <20261214-s2500-mac-phy-support-v14-8-75475944266b@onsemi.com>
- <179759393409.3147.11746380940386364201@kernel.org>
-In-Reply-To: <179759393409.3147.11746380940386364201@kernel.org>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH0PR02MB7867:EE_|CH4PR02MB745452:EE_
-x-ms-office365-filtering-correlation-id: d906c815-fd22-4409-1223-08df5fce6d5c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|38070700021|22082099003|18002099003|261009223027099003|10067099003|261021121427099003|261026140227099003|261102123227099003|261026121527099003|261028144727099003|261022105027099003|11063799006|5023799004|4143699003|56012099006
-x-microsoft-antispam-message-info: pndqQRJnVN9DirRGpp7z4u4mFMG5i5OKzM65DADqaZCnzmG76QPwHO7iw4d6OMpSEi5aEn03e3S86e+Xl8BmB8FzLPViaKg0uBkw7Q5AdhD29zB2Fr6R01Wjh9N8fzhR0W+19S9z5leK9xQ7zSKjvxfvrZjfaTg8oaeqJets6pwrFvjMAM8O2ZPAvOROSqA/0vBLgv6H3Tb8aQTFgQ4vjf1Y3LLUcdkUFY2yxnfksVWbb/ACSymKPEib9kyKkcwUP40vX8cesXeK/JkkPM/WZhFod2dzsoj5Xobs927T5HlEVhcqaPl7AJIexozP4U8QACqhHcwDeivOhD3i4C4RvxYinkgOes4DSIeOinWEXRW5zFw0P8bdDB8iKgfL+dnbPUqd9sw1LUeydd0BSfHGgpqFYIg6bfWLfarb6pLE5Tyg6j67ibqqVhh+gs2qgYSk8aN33KoXO4LX5KOix3PLYICo9mZsOAWM2Wm2n/9JRTvlZs0XtdZ7jfifnkIn0Kr5KxKXvmbzX1F01rsTvGgvLDmRPO1wuvMujhcy1vu4FnirjLfolsyR5a1bn1htswKhKpTbTqjDZhq975nWt5vL91j2VTzJ1GYvfOF7fcCHWtYxhvyPAGWAfd5X/0mNRbYSqPuJaAmX3o6PkY94JGqRqIZJllNqJ9SdyA6S/90ILE8=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR02MB7867.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(38070700021)(22082099003)(18002099003)(261009223027099003)(10067099003)(261021121427099003)(261026140227099003)(261102123227099003)(261026121527099003)(261028144727099003)(261022105027099003)(11063799006)(5023799004)(4143699003)(56012099006);DIR:OUT;SFP:1101
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YlFWenV2MDhKVDJTTk9xc1VPTWpaRW9NZFFIOXdNNzZZLzBCWExtYlVxamlQ?=
- =?utf-8?B?cmZSakVZN29mRVVkSEFja2NtblNpdEtkblQrd0VsRW4zMlN1V1A3TGJLZUg5?=
- =?utf-8?B?dDB5dkxUM1hPOEFndysyRW5BOW1KeWFOaTNESVIvbWlYc3hwNWUwc3NSNGh4?=
- =?utf-8?B?OU01TUZpeHBVa1V3YWdLYWsySmpOcVZIZGxUQW1Ya01NUXNlMTVRcmw2TW85?=
- =?utf-8?B?cGkvb1hUZ0Z1MWtSYXBuUjJNei9YL0NIRzkwNUZxU1ZJWE5WSmxwbkZXRThY?=
- =?utf-8?B?WDdxZW03VDBVKzdZSW5nSjBFZFJFNnpBcXdVUnJWTU9xcThxSHVFakRrcE96?=
- =?utf-8?B?Vld1c3U2K2NlK3NpTm9DQmVQOTBDdEFaOVJuWDJIOWZuZ25pRGlJbXYxRWFS?=
- =?utf-8?B?UVp2bmhIWFNtTndOMHdOUzQ2QUdEMStRZGxyS3AwSENqS2VKVmlZTE1yTzEy?=
- =?utf-8?B?VGd3SlNwc2MrL0lRRmFBald3N0w2OW95QXJIdzJwTjZRcUY3L0xDZElqUjJN?=
- =?utf-8?B?cTJrc1BOYUJPcEZVdW5hbHZIR2x1eW81NU9mN0hoNlJDSWJDYmZqY2U5THpK?=
- =?utf-8?B?bmsrWk5ELzJ6a3pmaVJLNkNJYWtUY1V6NGwxdWp6SVJhTFNhcEVqT0Z2NDRu?=
- =?utf-8?B?bXZOdDJBc1dKSnFWN29FeS8xMUhEa1Z6WnpJWnVyWUw5T1ZHRkR1QlJiT002?=
- =?utf-8?B?aC96RGdzNUQvaDl3VVJ1bS83MlMrT3VyYVo4TEhTdW5JdjJDOVRKSTZ6c2tz?=
- =?utf-8?B?eFFnVDZZajVuOE1WUkR4NHlidE1TajJPWEM5aEIrZTlRZ0psajJOd0xHZjR6?=
- =?utf-8?B?U1dqVXF4eTd3YVpES2xRYnZLVjFLQmZVTkhFdjZFWHliWGxYYm5BT2JGTWFy?=
- =?utf-8?B?amltd2tyeXEzRzJkbDNhWmFUOTVUVExtOHh0Umx0Y1RySVdzRGFQYnBUdDJH?=
- =?utf-8?B?R0pEc05SeForV0VQZEZPbVI2dFplbjdSUitubHlpdUUvcU5LOVgxZVRlMnI3?=
- =?utf-8?B?YnQ1NTZQejBVaCtFK2RQZlN4SDZVcDJzL2pUcUtab09zOGIvcFNBdTNMUVN4?=
- =?utf-8?B?SFd1K2pHb3AyQ1UzaVN4cXIxODI4dk16bVFrL1NqdjJmaWsxeGMvYWlmSzFz?=
- =?utf-8?B?NERoRzdFMlU2K1d1MzRaZkx4TXhMYnJGbS9vS3JFOEVPQkEyaTFVazg5VGxP?=
- =?utf-8?B?VDAwS1BXbEJCUVF2WUdWL1E1OGZEOXNkQ3J2djJYRTEyTDVGU25hRk4zS3Ji?=
- =?utf-8?B?VFBYcU50eHdZVEV5NUduYStqbWZ0V3VDV1hVMVNIclNyWlQ2eTZYMUxaa0F1?=
- =?utf-8?B?Y0t2OXcxcEV4UjNtM1FVamF4RlpiRGM5d3VvVlgwcGQxUHE1d1BiWmpjZVBm?=
- =?utf-8?B?VzFCRkV2Mnp3MFN2MkZobVIzUDduZFlabTcvTEMyYlZuRXJ6MjFGNEdqRlMy?=
- =?utf-8?B?S1FCc1U4WFBBVXNRVUVwbzVaaTRGZ2JzVG9wczFnQ05UWURIV0FLMXduRFlm?=
- =?utf-8?B?UmF3MjVYMzRmWlZlaldhZ0dUN1lmQUpLQm1mdEdMSWZwVy9zeFVPdFc5KzFX?=
- =?utf-8?B?SFI0UW12cXJzNTdwSGI2UjZWMWlCSmt1SERtTFJwaWRaSkhaamVYVnVMT2xL?=
- =?utf-8?B?bTlJbnhCN3RucUFnMHBkOXlWYitJWCtoMDNSWnd3eG5aRVNpN0pMU2ZjUlRx?=
- =?utf-8?B?eDl6ZVlSeU9Ta0RiR3BQMFhsY2NnYnQxYldNbXRRNzBnT3V1VU9lV0FLTHlF?=
- =?utf-8?B?NXplS1ZlWWgzaXpNOVV4V1NFeklLVmlOTnhrRFY1RmRndDZWOU5QNitoaHN5?=
- =?utf-8?B?VmdTT0ZKa2VCSHNKbnFvQm9rcUtpOVZ2OSsyekhEWTFudnNabTdCUEdaOFB1?=
- =?utf-8?B?QVpWc294Mm1VM3hGdzg4T3d6UnV3dTRSdHF1Z2tYSFN6UGxWa04rbVVNT1Na?=
- =?utf-8?B?MXhkMjg5cHFlTUpLN1lQTkN3ZjRLc2l5Umd0Q09ualQzU3FhSnNNd2cvUWRh?=
- =?utf-8?B?TER1ZnljNHplYUVidGdjZ3ZJWnhFY0Nscy9sSGF3YUtPb2dPNnBYdGNPSVdU?=
- =?utf-8?B?UVdDSG9uSnV4Ymx3MEVnQ2FQblJpQ2NROU11eGNaT0liQWJTbS9ac1MxS1dx?=
- =?utf-8?B?bFJCY2xEL0tOODZIc25JNkUxNlBCeTJBMU5GNnVHRHIxRG5WSFE4bG5tS1du?=
- =?utf-8?B?WkRaVTBLcnl1elNBOTR1Z1lEeXJ4dXdXQUlCSnBTdDF0enM3a2Y3ZXFISjdD?=
- =?utf-8?B?NzkvUGMraFpzbmt1YklRKzlGRGdzZ25RSVh0S3ptNklnZGVqSTF0L0JWV1lx?=
- =?utf-8?B?MTBlN3YycTNGaTB4aFBTejQ1bUU2U0pMZEJwYjlQQlRUV3EyamJhbFF4M1B1?=
- =?utf-8?Q?r5gHH9N/M2/x96Ms=3D?=
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxThgHES
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f776e574d7so27495ad.2
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 17:55:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797904504; x=1798509304; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
+        b=uxThgHESJ+JE6hURsW8z9qNkJGl9pPCz6Mj0NmccGtnmV90WYbdLzDoUNsQJsNqAbP
+         SweIx5jdOtPMLUeLne/77hkMjXxdapcyGC4NGvViNcv67Mlw252O8vu2oGEUePPtKNnD
+         WdtGITBOPfz0G1cj69wyMiRsfM3sxKG7E5ti2PXyuH4D2x+/z4wGKH6r9hMPsNmltEU2
+         22Wcfc3atbuIdlF+KFBZnw/NenqscE5g27Cjg0HhIMKXOKpkis4ElozHrhQav/hJ2tM+
+         Wr2fJpEeZry6azy80oY3wYabXeORiHX1sTZ33ftu72qdecr2qKaWZVO1CVf7b6ImRlvl
+         xl1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797904504; x=1798509304;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
+        b=puPL8yrcNm1U8q8TzGJ3K4vZlQsVJzZ62d5hgQDDmuWLnyV5dtNSV98aqU1wq4KAt2
+         pSfqxwBP3dSTUI7wlh7U8U0JVRjZN7DqP8eyVNQtSSQOS+1riZf6j2XHTLTObrr9dV1s
+         +jMw5MWURKRoaGXFbVwKLilVaJAKs3Xro5JY73jeoRuBjGD0ALfVXnROqVJiqJzLxyMX
+         KH7MMqdDBnl62T9sTwVFbXDwJwZ9QXUZiKoqVJyiAQryDnncuyUt6hWFmXiU1Dqmt4mE
+         K+ObsHnac4Oo8SbQz60uswuw9W5AIKAPSzI8rs2zD59wWxtKdviQC7IOHfa8KGhQGdJz
+         /XeA==
+X-Forwarded-Encrypted: i=1; AL+hErF1ilC+EIWtFHHctGmin9UXLJI2O7vtX4L4YXGA97ErGh+v7mpntEGeqOyM9ms/RnKLlGnhywY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNCs2UHLiyQJh41OrNYz+HoH5ILfYd4NUg7O21cCKjZmu/IbOh
+	tPpE/7S2fnqxqVaHaT/BMf5rihHf9ePA5cZBJ4bYPUgQ92Z+YX0a3wPB
+X-Gm-Gg: AZFdTZckBRX5QNvNA+jmGUbg0G7YhH+SEzASX5c97aMKMe4AoyjxeU4A51aeX3gif1H
+	0eDbBHGke6sUl6CJVrMV3ol7PLNt0HESrjZ2moAOzoAlMypA5hjJFPN1rumhTkvZsy6Eux1TOGW
+	pYx78B4GYDBm5Bzae5mxBSt8s7dLMHejpXatQxO8FpBx+szfXo5t+JCqXmp0s/fU0TotTyrDGn1
+	RlA5cryA6JMp5MX2h38Xpx15w1I/xT0XXfqjkDRZv3mbApoLdDXRbUsi9t9cN77Ab68cpFrsNNm
+	eBxPp9FEVQydPA94I9UMRyy4aTba6YXylt2B3e6cpz932Yx11V3BeQlpHfnO5VxPZOKRcKJtqw0
+	r6ijhJZ+cet8U3A1cB0eS6YympbVtEWsg3hxnQrxhK8H2WlBUg6C476y7R3sn62hGPuvmZfOEf0
+	p3tfLbhzqNmqrXQ3j7iN9V7ZujmHKRVYgModjpDKTN8sGwccekNPNFedZBzyTEQBPLvWHFZ+bva
+	VhdVQh6ajOPuSSlyjLEsJQiZuDZn9ug9w8Uo2kg8n30X9W0JjceKyzoKGnd+tOVKH7xqRr6dy1o
+	/kY2PhsXcyC4TzPvfz2T0wSQxnG6YlQUyrEhFLuDRB7FadWAlJ89i4ATRk8ECbmgaWPggNMr2vG
+	S+KNmKlTbeZF4fR4vA4BDGWayT2xT9IJsAXj5PVD3V1qZdTukMcUG4yn7oQ==
+X-Received: by 2002:a17:902:ef52:b0:2f7:7005:cfd9 with SMTP id d9443c01a7336-2f772128cabmr3906745ad.33.1797904504392;
+        Mon, 21 Dec 2026 17:55:04 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm34880445ad.12.2026.12.21.17.55.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 17:55:03 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Swarn Priya <priya13swarn@gmail.com>
+Subject: [PATCH bpf-next v2 0/6] bpf: Ranges from callbacks, ctx fields, rodata and the stack
+Date: Mon, 21 Dec 2026 17:54:11 -0800
+Message-ID: <20261222015417.4167978-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -170,41 +115,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: d48GPNtEy6LtCq7e3SbysxDa25je0EzCpiesNRZJcjKOOi5+JYTmrV5nMWTGW5oMncph8f0HTh0fluVZajVrVD1zTq2ym1SCdnWq5B2Ts5qXdvEwL3knUHO+rQS7Y/DAKJkFYW+UW15IKygOItvA3kOCvL1wanZS9wK45hlSDpEHwF+8Xo8AguUiwaCkO9LkHhKgQfTb0OGfiZZv6N0SS+FIIDPlNb2k2mHuLD/iwKk38IbtA0xKOO3g5UZtGm6sl7iT0ERTTL0A53zoBEXHSjdLy7gZ+czwKRyvqek3trm5FmnU/DMdJtZuBP92kQ92n04qvRnxjikmDzKH6OdGiA==
-X-OriginatorOrg: onsemi.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR02MB7867.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d906c815-fd22-4409-1223-08df5fce6d5c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 01:53:51.2516
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 04e1674b-7af5-4d13-a082-64fc6e42384c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: eREF/ACF6PqHPEst9NSpr28FOwcxMqb/upuiyvQoys6+0MdkwnESjyzEw7OkYMItb1N9isN1auD0FFCdWw8sUoqg3iCv/fIAHR7b/cCbR6A=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR02MB745452
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 8xN8uE19wciQ6OuMiyzJbQmX8XOyEnRi0agyOuGGEP0_1797904433
-X-Mimecast-Originator: onsemi.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBuZXRkZXYtYm90K3Nhc2hpa29A
-a2VybmVsLm9yZyA8bmV0ZGV2LWJvdCtzYXNoaWtvQGtlcm5lbC5vcmc+DQo+IFNlbnQ6IEZyaWRh
-eSwgRGVjZW1iZXIgMTgsIDIwMjYgMzozOSBBTQ0KPiBTdWJqZWN0OiBSZTogW1BBVENIIG5ldC1u
-ZXh0IHYxNCAwOC8xNV0gbmV0OiBldGhlcm5ldDogb2FfdGM2OiBEcm9wIGZyYW1lcyBpZiBmb290
-ZXIgaGFzDQo+IEZEIGJpdCBzZXQNCg0KDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiANCj4gU2hv
-dWxkIHRoaXMgYmUgc3RhcnRfYnl0ZV9vZmZzZXQgPD0gZW5kX2J5dGVfb2Zmc2V0PyBUaGUgZXhp
-c3RpbmcNCj4gY29tcGxldGUgZnJhbWUgY2hlY2sgZnVydGhlciBkb3duIHVzZXMgdGhlIHNhbWUg
-c3RyaWN0IGNvbXBhcmlzb24sIHNvDQo+IGl0IG1heSBuZWVkIHRoZSBzYW1lIGNoYW5nZS4gT3Ig
-aXMgdGhlcmUgc29tZXRoaW5nIGluIHRoZSBzcGVjIHRoYXQNCj4gcnVsZXMgb3V0IFNXTyAqIDQg
-PT0gRUJPIHdpdGggU1YsIEVWIGFuZCBGRCBhbGwgc2V0Pw0KDQoNClRoYW5rcywgYWdyZWVkLiBX
-aWxsIGNoYW5nZSB0aGUgY29kZS4gVGhlIGNvbXBsZXRlLWZyYW1lIGNoZWNrIGRvZXNuJ3QgbmVl
-ZCBpdC4gQmVjYXVzZSBhIGZyYW1lIA0KZW5kaW5nIHdpdGhvdXQgRkQgaGFzIHBhc3NlZCB0aGUg
-TUFDJ3MgY2hlY2tzLCBzbyBpdCBjYW4ndCBiZSBhIDEtYnl0ZSBmcmFtZSwgZXZlbiBpbiBjdXQt
-dGhyb3VnaCBtb2RlLg0KDQoNCj4gDQo+IC0tDQo+IFNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBz
-Oi8vbmV0ZGV2LWFpLmJvdHMubGludXguZGV2L3Nhc2hpa28vIy9wYXRjaHNldC8yMDI2MTIxNC1z
-MjUwMC0NCj4gbWFjLXBoeS1zdXBwb3J0LXYxNC0wLTc1NDc1OTQ0MjY2YiU0MG9uc2VtaS5jb20N
-Cj4gPGh0dHBzOi8vbmV0ZGV2LWFpLmJvdHMubGludXguZGV2L3Nhc2hpa28vIy9wYXRjaHNldC8y
-MDI2MTIxNC1zMjUwMC1tYWMtcGh5LXN1cHBvcnQtdjE0LTAtNzU0NzU5NDQyNjZiJTQwb25zZW1p
-LmNvbQ0KPiBuPW5ldGRldi1haS5ib3RzLmxpbnV4LmRldj4NCg0K
+The verifier gives an unknown value to five kinds of reads whose range it
+can know from what it already tracks:
+
+1. the index bpf_loop() passes to its callback: below nr_loops;
+2. the key of an array map in a callback: below max_entries;
+3. __sk_buff pkt_type and vlan_present, which bpf_convert_ctx_access()
+   keeps at most 7 and 1;
+4. a read-only map read at a variable offset whose range is less than 256
+   bytes wide: the range of the values at those offsets;
+5. an 8-byte stack read at a variable offset where every offset is an
+   8-byte spilled scalar: the union of those scalars.
+
+Each gives safe C programs that are rejected today. We found them while
+comparing C programs with the same programs written in a language whose
+compiler inserts the bounds checks; small C programs for each are in the
+commit logs, and patch 6 adds a selftest for each, with a near program
+that must stay rejected. Ranges 1-4 are given only with bypass_spec_v1;
+5 needs it anyway for the variable offset.
+
+Patches 1-5 do not depend on each other; patch 6 tests all five. Patch 4
+changes the data of two far-pointer tests (far_rodata in
+verifier_barrier.c, far_map_value.c), so that the read they check is
+still not decided by the new range.
+
+Changes in v2 (all from the review of v1, thanks to Sashiko and the BPF
+CI reviewer):
+- All: ranges only with bypass_spec_v1, since a mispredicted branch may
+  give a value outside them (patches 1-4; 5 needs it already).
+- Patch 2: skip maps with BPF_F_INNER_MAP, whose array at run time may
+  have more entries; read the key pointer before the load overwrites its
+  register; no range for a sign-extending load.
+- Patch 3: only pkt_type and vlan_present (v1 also bounded five 16-bit
+  fields, which selftests use as unknown numbers, and broke linked_list);
+  pkt_type is 7 on big endian too (v1 failed on s390x).
+- Patch 4: fall back to an unknown value when the map's values cannot be
+  read (v1 rejected such reads, e.g. from a frozen array with more than
+  one entry); charge the scan to the verifier's cost; a loop that cannot
+  wrap; the limit is the width of the range, as now stated;
+  far_map_value.c updated as well as far_rodata (skipped on -ENOMEM).
+- Patch 5: the union is from_unproven if any slot is, and not grown;
+  the scan is charged to the verifier's cost; the slots show in the log;
+  the comment above check_stack_read_var_off() is updated.
+- Patch 6: each table in its own .data.* map, so the rejected programs do
+  not depend on variable order (and GCC); exact messages; the accepted
+  programs also run with CAP_BPF only, where they must be rejected; new
+  tests for the key loaded into its own pointer register, a per-CPU
+  array, inner arrays with and without BPF_F_INNER_MAP.
+- Comments in the multi-line style.
+v1: https://lore.kernel.org/bpf/20261221231643.4148390-1-priya13swarn@gmail.com/
+
+Testing, on bpf-next 6eb627effe3d, x86-64, with and without the series:
+
+- test_progs, test_progs-no_alu32 and test_progs-cpuv4, whole suites
+  with -j: no test fails with the series that does not also fail
+  without it, apart from mmap and livepatch_trampoline, which fail on
+  and off on both kernels in parallel runs and pass when rerun alone.
+  The new tests pass, and the programs they expect to load are rejected
+  without the series. linked_list, which failed in v1's CI, passes.
+- Not run on v2 here: bpf_testmod does not load on this machine, so the
+  test groups that need it (among them verifier_ctx and ldsx_insn) and
+  test_verifier did not run. Big endian is not run here either; the
+  s390x failure of v1 (pkt_type) is fixed in patch 3 but untested.
+- veristat on the 239,104 programs of bpf-corpus (clang-20 objects):
+  233,325 load with and without the series, none lost or gained. Total
+  instructions +0.013%, total states +0.002%; 30 programs verify more
+  instructions and 81 fewer. The largest increase is in tracexec's
+  execve programs (sys_execve_fentry, clang-20 cpu v3: 3,219 -> 5,505
+  instructions, 717 -> 1,219 states): a bpf_loop() callback derives
+  values from its index, and with a bounded index they take more trips
+  to settle (patch 1).
+- The range oracle of a syzkaller-based fuzzer, which checks each
+  register value of a test run against the ranges in the verifier's
+  log: 50,000 generated graphs (112,368 programs), about 2.47 million
+  values, no violation with or without the series. Its coverage of the
+  new code is not measured.
+- Each patch builds on its own.
+
+Swarn Priya (6):
+  bpf: Bound the index that bpf_loop() passes to its callback
+  bpf: Bound the key of an array map read in a callback
+  bpf: Give ranges to __sk_buff pkt_type and vlan_present
+  bpf: Bound a read-only map read at a variable offset
+  bpf: Give the union of spilled scalars to a stack read at a variable
+    offset
+  selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
+
+ include/linux/bpf.h                           |   1 +
+ kernel/bpf/verifier.c                         | 188 +++++++++++++++++-
+ net/core/filter.c                             |  23 +++
+ .../selftests/bpf/prog_tests/far_map_value.c  |  25 +++
+ .../selftests/bpf/progs/verifier_barrier.c    |   7 +-
+ .../selftests/bpf/progs/verifier_const.c      |  28 +++
+ .../bpf/progs/verifier_ctx_rewritten.c        |  37 ++++
+ .../bpf/progs/verifier_iterating_callbacks.c  | 180 +++++++++++++++++
+ .../selftests/bpf/progs/verifier_var_off.c    |  36 ++++
+ 9 files changed, 518 insertions(+), 7 deletions(-)
+
+
+base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+-- 
+2.53.0
+
