@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978698;
-	b=HCqBHfRM2OkiO356n4LfBdJDs5MGARnPo/UTqCgI2dcZ0Kx2LqI+Fu8o6etfqr5njosE
-	 ikM+y2JsapqoMkcbxCN2ej737wjLxYhBHIy1M96wHKoWaL0VbNpsys9gJchkj03upMI1A
-	 PmLd+5ndMKF2PgVDhCDcF0k6nIzuPHYDeQbEr7lQUya3GgTSKhraRq0sNtVl/13Uiyadh
-	 WTRGkAhFn/n6hrhxgCo5dTCoxEtgvnk7YVM3rugqJN2mdAn3zeoF1uougZS4zsKB6+K5t
-	 Bn6jor0QUWqBAd7FOzXTyoPYPVPsEUrbyeVEevYu9JJ3IBXN02drFmfwM0CqniqOO+g==
+	t=1797979206;
+	b=sETE3K2Pb9lPZKpN7CD9qHI4SAZSEI5RFaYt3b1+Rgry13XKkZVi/yVtSD/wakpl/niB
+	 IZM1az/wtdINZxRtsMRQVYzdRpud5omuD4iWLadiM2hglMrD2lO6fkTc86c0jtyKHprOS
+	 AT86OCDcqLSc/Kxvn0aUv2GGzAT6/0fbumSh4X7+dnnfybS9b0CqedrHSPycpdh853vuZ
+	 jw+SUCcL9LmehliVHctEbFmc52cwYigQdqYb59EmxpNIey//NtcdqTEzCiRJ7J3tvwUnZ
+	 fRt7OfNMkU98ToCYuyWHVaIDhPtdw/UxMdRoIzTlxiW9YHrxelZFbM9uSfLwMlNkqAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978698;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S/MkVA9iPouIRdrk/8ZNqb2KEZy0ugSWMuCVpOYCIXI=;
-	b=VZjx24J4bnRu4l8WVDRKAGNJhBxf8PUnBsKNBCm7MW2tpI/qsVZEqTkr18JwqZOWsXyO
-	 UYEHiMksFFn1zFieNjqBGtPDyT3yploUrWCLRmNNony12I3uWBNTsBZBy4h21RID0OE98
-	 TvdpaoLyN5jtwQGM7rtiqOsn5VjUGupmyVWhmaEDnRVscIvjSbBuZtCpfiU4RZLSHPXzK
-	 r83+1xE+t3URhvZV284UrdozMCdmCMc+q9oesAdrBhaBB/E+Rq+es+pZ5PLjeSsQBU7BH
-	 rzIlaTwWmLcfHbCaqJjlWIOrVoe6dKxkMJkxGjz4MSE2t1o6vKo3i9qreYJq7IfQsNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=TmHHH974J8n1PJo5pikd+0RUPQIj2no5x9O553z7keM=;
+	b=F/h1gj4d4KioK0WHKBg1a7yXLhMGmVoISYQW08gl42jCyczfFoWEFZ6G9h4I1uGSNWsI
+	 RYYe3Hym0f7ngLs2RvbT2Ww774wwVxB6BGxZHZO9f5vwxV96Sq95iEbqtB7Mxu89D1j0E
+	 jl1eryfekFSZ22wk+f51dD/5Mkl+9QpERHQkNp7TMLIIFnzkwV6IkRbw04v5YfIOn8O9S
+	 d5qHxp6XXQ8WmqLQEoBS3OkoBdTmK/sEaX3KWZNdDWbqi7OWVXvj9QZsPs2ETHrS6e9bA
+	 lm+OhmCRhb2rAkxev8RgmDab3zjDLhK5bsTSiWnzFZ1FeosyY6Uf5WsPIQu/L8QnfQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GATyQmNA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cq/nYAmP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A41606A31A;
-	Tue, 22 Dec 2026 22:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC77606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 22:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GATyQmNA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5306E1F000D9;
-	Tue, 22 Dec 2026 22:31:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq/nYAmP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28091F000D9;
+	Tue, 22 Dec 2026 22:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978698;
-	bh=S/MkVA9iPouIRdrk/8ZNqb2KEZy0ugSWMuCVpOYCIXI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GATyQmNAD3CyA7dPvr+usFIQaj6HuqTg6yB7Oxm1mKJgfa0aRGtWunPIEKAH6ygX0
-	 BGf8jvrW/arHddE+kFYH/SX/nSHchdof9l295OFkSEV8QsCKU/qgYKvqkZI8ze1ECH
-	 r3aEBWr6brPmwPeOhA0YeM2gsbBKnKwG1UkTl0O6NGxOXPIvToYTeuJj8Bvh8Cfy5L
-	 NwszAoa0t6jeAVn25YHrIqxtompaXVXnTsV6AgiDad/dJTXf2u8gLQuB2rIWrLT1Dr
-	 3xHOJxx7hOMmmnJU1gxk0wGhY8TvyeKu2NoBit1opyCH1wVvm9Au4Y2QyNB2wh5B3H
-	 2rqUQQmNPtf9w==
-Date: Tue, 22 Dec 2026 15:31:33 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, pabeni@redhat.com, willemb@google.com,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, rosenp@gmail.com
-Subject: Re: [GIT PULL] Networking for v7.5
-Message-ID: <20261222223133.GB182344@ax162>
-References: <20261220222308.3384451-1-kuba@kernel.org>
- <20261221185453.GA3464525@ax162>
- <20261221114912.0eb5b8db@kernel.org>
- <CAHk-=wgn+wu3fWZze1HAwmhhdc59Or2GRxNM6zg1YOfuhZxA4w@mail.gmail.com>
- <CAHk-=wjSq7kaj_sCywbG-kSJYEnrgG+++aHsWOtNaMOOT_zvvA@mail.gmail.com>
+	s=k20260515; t=1797979206;
+	bh=TmHHH974J8n1PJo5pikd+0RUPQIj2no5x9O553z7keM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Cq/nYAmP/+vBY/3GqVrv/Y+mp0BsJlzrEvfZ4eTd86N+6B1N5XYG7GI/f1iV4oZ/T
+	 aiS4ozQXk7KuvIldfOzC4tXzPDT/lO1hadQVjVCUcySwM4tNi3BsilmNcd7+eN+gZc
+	 x5gKKLTMKfex7oXqVRkMn6tMPXYZsmdoEnDLLkl6K5ef+KR/UHXmWbp7/vY8QyKGVv
+	 IPoJI1Jl3NV/dVY6Cwt8m4TBNdu8zn2BO0l7TDzkyYfIKYDqVIjyYIm20MbJbSZmVz
+	 903H08rwOXqdciTm3vL2O6zsRZBvleT6BRVGVetoUR5y2mC4wjRBXc6VEoJjoZ9t6u
+	 oaLOhCAgEmLOA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E173808236;
+	Tue, 22 Dec 2026 22:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,19 +53,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wjSq7kaj_sCywbG-kSJYEnrgG+++aHsWOtNaMOOT_zvvA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: thunderx: Free the RBDR page cache array on
+ teardown
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179797920475.1323545.2445514677464715924.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 22:40:04 +0000
+References: <20261215-kbug-l3390-v1-1-b5ef623e80df@gmail.com>
+In-Reply-To: <20261215-kbug-l3390-v1-1-b5ef623e80df@gmail.com>
+To: Zijie Zhao <zzjas98@gmail.com>
+Cc: sgoutham@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org
 
-On Tue, Dec 22, 2026 at 09:15:14AM -0800, Linus Torvalds wrote:
-> Ok, I did something different and - I think - simpler.
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Tue, 15 Dec 2026 16:24:55 -0600 you wrote:
+> From: Zijie Zhao <zzjas98@gmail.com>
 > 
-> But it might be garbage. So please check out my merge and call me
-> names if it's broken.
+> nicvf_init_rbdr() allocates rbdr->pgcache each time the queue set is
+> enabled, but nicvf_free_rbdr() only drops the page references held in
+> it and never frees the array, so it leaks on every RBDR teardown. Free
+> it in nicvf_free_rbdr().
+> 
+> [...]
 
-Looks good to me from a build standpoint, my LLVM 23+ build are happy.
-Thanks!
+Here is the summary with links:
+  - [net] net: thunderx: Free the RBDR page cache array on teardown
+    https://git.kernel.org/netdev/net/c/6993daa63f84
 
+You are awesome, thank you!
 -- 
-Cheers,
-Nathan
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
