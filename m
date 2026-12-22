@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797901047;
-	b=d3q/MINnU8kOU0rhN8AnDvPuadsuHCV4ZdM6JFP+UYJI7KEqVeZu5tD+ws+Iotr7+8R1
-	 jGob46Fm+hchc/3bnZYo5si8yPqmRrgZaudcD7/JIFXswf1lesh1qhugBGRDLxhnCTHX0
-	 mx4pYcZmaOP8WUc1ovYwf+WGEKdlzOymTVJvdLhECmYwWoWSoZn+cMZUSwbHU+lKMpXxU
-	 R2v9/wxQ9zHAJSqWiOov856vJFFtiNxCh5tkWj+bbOBUnH8lz8EEnmf01nI4oIi99GoIR
-	 Chy2SmHRDTyWwKkkMnZmJ3IltH2k+bbt1vf6eI3mAqMePaeLtHdgBjF+O6F8BufKr3Q==
+	t=1797901723;
+	b=vYS7AGxenmHNcQJl4Ymzw3Bp33blsHBEkVdF9MP+Mah2BeNgFmdQ/J7ljLybHsAvwwjd
+	 IRWGhBsi7xyZDPqs3UlGJR4BPoDErm44j7dN2mxsPbHoxhroRjLFNX54kfFSmVBQGFC8A
+	 z1g3whTVuSXaPqg4OcY74MPliZSXJF15tJwylcR1vmt55f5GF2hTnIiMzCHEtWXErFJ0d
+	 db0/Z2n8+VDIi1f/C8gmk//KMhIZeM57waQL8r7ZrREJjBHPVI/bHnalnfCdU3N06gMwV
+	 RTBvF2FUjV/PtH2jZzo1LxTolm4csYQdYHj/jB0EG6EQ73funpLwwr2dPYmINKJ2q9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797901047;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=xDo3P+ssQzC/MpFs0Iq/lFAoMIpSXPxAyOYiWFW56XE=;
-	b=4Lx4diejwM4ojfc4cBsLNIsNqTibOr+mrA2826TRfMSV0/KAF9mUkiYnjw5q7N3/vDCu
-	 xmX847CYDtBXh0tDS5yGNqF3EZPxSo2jjJi1kiGJqvou8qYyfeqF8Hxfc8tWmVdE47qEy
-	 GVk0ubIxvvi0HOw+kYHKQaj2RoC/2e2bA30MyuROu8e11hV6BjwAXR13wihOWr5xBl/RY
-	 HK/EGIR7b5HCylhR2RyX49CvcgJ+g4AqUant1JIUEGQ59ByuEQAMvXt/nCYnwUqjN0PfX
-	 WRqj6zi8R0IYw7UNviuaXdVPHvzd5btmiJ0yx/2JFUfO37C4JdSIv/uD1SnR89l3X1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797901723;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=cLBpGBPF/ofMKxLBbRwsGYHbnnutvCfQX1PjX+aiwdo=;
+	b=JGMvBly/9jmZjXkXFt9Mf2G+XOe68a3n/id06H4O8F6kSsBlffF8L38g+wsBZJ+nUdV3
+	 CsWhUohT/oCRBWhVX3ssahOWQDZIUfbIVhivTm24+WOAuhlMxM6FT7RISuGlJrMCgrDmX
+	 Zy4hRc7e4wSlIzA/6B2ZheBrQwBejNx2Dj1w0GF9g9PbMxhcgOnbQ5xBzmXrG9qD68bZ1
+	 V5HLPQwSt3ekCyz+Da/z+vo8+372dJz+wOCoDe6CuDW0ZwUu5RVxfx+wJGfL65E27XV8Z
+	 usZaFdH8eDmm+rOy5WwpZrRhLbwwsI+Cr4IP+JWYokhst/qWAdOSULVgp1lnrRfJXHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=AWxxEW73;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C59C606A339;
-	Tue, 22 Dec 2026 00:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C59C606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WTodXwDs;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E0F7606A31A;
+	Tue, 22 Dec 2026 01:08:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E0F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=AWxxEW73
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WTodXwDs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797901043;
-	bh=xDo3P+ssQzC/MpFs0Iq/lFAoMIpSXPxAyOYiWFW56XE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AWxxEW73uKb31iHNGcBooBkduSZLoHoQDyHnOdxDSl1RyardhQV/PVhuK9PGNwoZv
-	 YEb2Ke8R68DMCiFE0s6io+8cEYCHSCn5mCXzDL8vfbl/0ivjpekgnj4Iywo/0yN07Y
-	 gMzojU9vf5H4SvpIfW+xZHFuJwsFx2O4xQApFtiOt3FE7JDgI4BFSJ9UPZBx6AjXGs
-	 f7AYp0lMM/a/hrP+ofyoM4xKDBizAk5DObX/Nj108epO+d6JDb9hUwMgv8O+ERFiQs
-	 s3f2H7eBiwcv4meteqcutSbM/wavuCzEPsU4tJNKB49Gnb3P853Y23Js7KZIAf7z10
-	 Rdx37rn9hVj1w==
-Received: from pecola.lan (unknown [159.196.93.152])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 045A160349;
-	Tue, 22 Dec 2026 08:57:22 +0800 (AWST)
-Message-ID: <9bd2071733d61474a029ac6ce471d6c3aa1a06e6.camel@codeconstruct.com.au>
-Subject: Re: [PATCH] net: mctp: i3c: separate per-bus device list lock from
- busdevs_lock
-From: Jeremy Kerr <jk@codeconstruct.com.au>
-To: Keqin Zhang <2024302183046@whu.edu.cn>, Matt Johnston	
- <matt@codeconstruct.com.au>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=cLBpGBPF/ofMKxLBbRwsGYHbnnutvCfQX1PjX+aiwdo=;
+	b=WTodXwDskQxODt7LzJC1RiSI3Tolcc7KIcxN7seZRm3KfzMVNpSOC/E4dibWwT
+	pmA0iNkH2qS83wF001GMK1LUAd8J2CSdqN/EVW58jAdy5S1zpr7a/bfY2XrQiB2v
+	Ja/8x3FfEAo6quc7SEhAS9O5n+V3zTv5ydi0VsjpCoRHY=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBeUzSlr8gGMAA--.30565S2;
+	Tue, 22 Dec 2026 09:08:36 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wCHQt2RzSlrPtkcAQ--.52718S2;
+	Tue, 22 Dec 2026 09:08:34 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Rain River <rain.1986.08.12@gmail.com>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 22 Dec 2026 08:57:22 +0800
-In-Reply-To: <179787429364.243262.16531032434996920426@whu.edu.cn>
-References: <179787429364.243262.16531032434996920426@whu.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+Subject: [PATCH] forcedeth: call nv_disable_irq() outside np->lock in
+ nv_set_loopback()
+Date: Tue, 22 Dec 2026 09:08:33 +0800
+Message-ID: <179790171360.243262.2506138150114285040@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,81 +64,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:Bw4BCgDXzBeUzSlr8gGMAA--.30565S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxur1UKw17uF4rKF48JFyUAwb_yoW5Ar4UpF
+	48Ja4Fka48Xr95W3Z7Jw4vvFs8Aws2gry8Cr1Y9a4fZ345J34rJFyFyFWYvF4UtFWxXrnx
+	tr4YyFySyF4kC3DanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUf0edUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzULVAAEsu
 
-Hi Keqin Zhang,
+nv_set_loopback() acquires np->lock with spin_lock_irqsave() and then
+calls nv_disable_irq(), which calls disable_irq() -> synchronize_irq()
+in atomic context with np->lock held. Meanwhile, the device interrupt
+handlers (such as nv_nic_irq_rx()) acquire np->lock, causing a deadlock
+if an interrupt is running concurrently on another CPU (as well as
+sleeping in atomic context).
 
-> mctp_i3c_bus_remove_all() and mctp_i3c_notify_bus_remove() acquire
-> busdevs_lock and invoke mctp_i3c_bus_remove() -> mctp_unregister_netdev()
-> -> mctp_i3c_ndo_uninit() -> mctp_i3c_bus_free(), which calls
-> kthread_stop(mbus->tx_thread) while busdevs_lock is still held.
-> Meanwhile, mctp_i3c_tx_thread() calls mctp_i3c_xmit() ->
-> mctp_i3c_lookup(), which also acquires busdevs_lock, causing a deadlock
-> during bus removal or module unload if a packet is being transmitted.
+Move nv_disable_irq() before spin_lock_irqsave(&np->lock, flags) and
+move nv_enable_irq() outside np->lock (including on the early-return
+paths when loopback is already in the requested state), matching the
+other configuration paths in this driver.
 
-OK, that scenario seems applicable; is this something you are able to
-hit?
+Fixes: e19df76a1113 ("net-forcedeth: Add internal loopback support for forcedeth NICs.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-And have you been able to give this a run through with
-CONFIG_PROVE_LOCKING?
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-> Introduce a per-bus devs_lock mutex on struct mctp_i3c_bus to protect
-> mbus->devs (ordered busdevs_lock -> mbus->devs_lock -> mi->lock).
-> mctp_i3c_lookup() then only acquires mbus->devs_lock, which is not held
-> across kthread_stop(mbus->tx_thread) in mctp_i3c_bus_free().
+Thank you very much for your time and review.
 
-You have a note on ordering above, but it really belongs alongside the
-code. Can you add it there instead?
+Best regards,
+Keqin Zhang
 
-You would also need to update the comment on busdevs_lock.
+ drivers/net/ethernet/nvidia/forcedeth.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-> Also read i3cdev_get_drvdata() under busdevs_lock in mctp_i3c_remove()
-> to keep device lookup and removal serialized.
+diff --git a/drivers/net/ethernet/nvidia/forcedeth.c b/drivers/net/ethernet/nvidia/forcedeth.c
+index f0218a0eab5c..e8e2aa34ddc4 100644
+--- a/drivers/net/ethernet/nvidia/forcedeth.c
++++ b/drivers/net/ethernet/nvidia/forcedeth.c
+@@ -4864,15 +4864,16 @@ static int nv_set_loopback(struct net_device *dev, netdev_features_t features)
+ 	u32 miicontrol;
+ 	int err, retval = 0;
+ 
++	nv_disable_irq(dev);
+ 	spin_lock_irqsave(&np->lock, flags);
+ 	miicontrol = mii_rw(dev, np->phyaddr, MII_BMCR, MII_READ);
+ 	if (features & NETIF_F_LOOPBACK) {
+ 		if (miicontrol & BMCR_LOOPBACK) {
+ 			spin_unlock_irqrestore(&np->lock, flags);
++			nv_enable_irq(dev);
+ 			netdev_info(dev, "Loopback already enabled\n");
+ 			return 0;
+ 		}
+-		nv_disable_irq(dev);
+ 		/* Turn on loopback mode */
+ 		miicontrol |= BMCR_LOOPBACK | BMCR_FULLDPLX | BMCR_SPEED1000;
+ 		err = mii_rw(dev, np->phyaddr, MII_BMCR, miicontrol);
+@@ -4895,19 +4896,17 @@ static int nv_set_loopback(struct net_device *dev, netdev_features_t features)
+ 	} else {
+ 		if (!(miicontrol & BMCR_LOOPBACK)) {
+ 			spin_unlock_irqrestore(&np->lock, flags);
++			nv_enable_irq(dev);
+ 			netdev_info(dev, "Loopback already disabled\n");
+ 			return 0;
+ 		}
+-		nv_disable_irq(dev);
+ 		/* Turn off loopback */
+ 		spin_unlock_irqrestore(&np->lock, flags);
+ 		netdev_info(dev, "Internal PHY loopback mode disabled.\n");
+ 		phy_init(dev);
+ 	}
+ 	msleep(500);
+-	spin_lock_irqsave(&np->lock, flags);
+ 	nv_enable_irq(dev);
+-	spin_unlock_irqrestore(&np->lock, flags);
+ 
+ 	return retval;
+ }
 
-This isn't really serialising device lookup vs. removal, but instead the
-access to device drvdata. A note on that below.
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
-> @@ -301,7 +303,9 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
-> =C2=A0		/* probably no "mctp-controller" property on the i3c bus */
-> =C2=A0		rc =3D -ENODEV;
-> =C2=A0	} else {
-> +		mutex_lock(&mbus->devs_lock);
-> =C2=A0		rc =3D mctp_i3c_add_device(mbus, i3c);
-> +		mutex_unlock(&mbus->devs_lock);
-> =C2=A0	}
-> =C2=A0	mutex_unlock(&busdevs_lock);
-> =C2=A0
-> @@ -309,7 +313,7 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
-> =C2=A0}
-> =C2=A0
-> =C2=A0static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
-> -__must_hold(&busdevs_lock)
-> +__must_hold(&mi->mbus->devs_lock)
-> =C2=A0{
-> =C2=A0	/* Ensure the tx thread isn't using the device */
-> =C2=A0	mutex_lock(&mi->lock);
-> @@ -329,16 +333,20 @@ __must_hold(&busdevs_lock)
-> =C2=A0
-> =C2=A0static void mctp_i3c_remove(struct i3c_device *i3c)
-> =C2=A0{
-> -	struct mctp_i3c_device *mi =3D i3cdev_get_drvdata(i3c);
-> +	struct mctp_i3c_device *mi;
-> +	struct mctp_i3c_bus *mbus;
-> =C2=A0
-> -	/* We my have received a Bus Remove notify prior to device remove,
-> +	mutex_lock(&busdevs_lock);
-> +	mi =3D i3cdev_get_drvdata(i3c);
-> +	/* We may have received a Bus Remove notify prior to device remove,
-> =C2=A0	 * so mi will already be removed.
-> =C2=A0	 */
-
-The spelling fix is not strictly necessary, but justified here I think.
-
-If we're considering the drvdata to be protected by busdevs_lock here,
-we don't have any indication of that on the set side. Perhaps a
-__must_hold(busdevs_lock) annotation on mctp_i3c_remove_device would
-help?
-
-Cheers,
-
-
-Jeremy
