@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957483;
-	b=QAH4+BLbQy+p5VCP/i3KTIrS+NNLnASsYrisfQvI6D52SsckWV2h4abb26TEMsnPQieI
-	 usPd38fhIYx9dz5ePNbrK4DJcgjCVC9GiYGd7NagIOKFFIGiv+YuJ11Q6qNtMwX+cr+Nt
-	 bjnS8FcK3KzlOhdBMBjCKgrqIQyCD1YOKF1R8GngLhCEBtMPPBp4Mp+F12vYVgTliOLpq
-	 zNsUgFH1q1jtBqPKVHKOw+nWWIXcx7qZFIgc46w/0f379kFxSsgjo0SRrdCKRTZGC0R1j
-	 aaz2Q/7rMvNM9+mrhW/0zCzZldwhQrjn0n2NyLK0hNYUTrE5BlwWXIqA1ATVMtOKpgw==
+	t=1797957484;
+	b=X0FNW5xTvTsHNatOHWVug4GBmxEYd50HfUAadTWXJhPWXmghSemWNzkMfLRKQkdPrt48
+	 4t0ya1ZMhScKAOUVbyCCimsR7s5wz6ot/YsnvrxEL9Jzrcdt3qIeGHeqh9Ecmu95O434z
+	 SB/c98htUhH/AFHkJs33PrYvzvBgi0akKKkYHwRBzM8RYfrr2Gb4T6ji5g918/LrZoqMW
+	 DZ2JN27eDweVBhv59AfVQspcvp+80E9CsTwTzimh5o9AmT1mLeC2KoT5Rg+e3yRUr6O0V
+	 jcuBo9TeGaazrGwZWY7ola8yg2N0A7e6xFSsS9A7yDwzHjoItianRCzihaUNpFdsaxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0AbAjso7xCcFjykHu1zSph1a9EyhQSfmqxfK3xfOYtI=;
-	b=kRZL34fQOicR3nsJGkI91ozhk10GZKQBVCIL0to/TXeUbmsU4pxAZiIic/NYm2FkFSEm
-	 0wbiQI81UNbQKX1AW5ncFBnP3qXJx3Z/PXmZEqiaPMTF656/vju5aZFiBjlEM0DbUksrM
-	 byS59jZn+pZazu8lycmmYJsnMNJFaKtuxIUfEPytZmvsTjAiL28NMlxoo+RtzCsZm8J8i
-	 kmqwgTESH+oQKp2hmg5bM0c5l3jxlMpuNKInohW5kjnvz0SPUpijwbgeXKusgf6SZ5RnO
-	 Qa/ZwyFnCqtElrLS0ijGFvUuWkxKWtfmPpWnfw+Sn7ZhL6zJf6QAieuKgshJjLY0gag==
+	bh=6wZBNuaCjCVEcbSOItwWCSx7vcyL0xhbz/fakYZebi4=;
+	b=ET4rynqvc+RnCa44KGNPnEn1Yk8QElC0TqrpIFvr+bBPgsst7C8AEzfyrwnGCq7SxiXm
+	 zB0rYLl+smoX/ZRqZodF6wMeaV+91547kG+3mhDH5jFJSzIz7jBP7lwjcaZ8b7YpuntcU
+	 e+7oUsiWDgDSOkXpx2ARQrhyqQ/vDNXQ5X7PIk2bnHB0c544aXaUQxTmSO6KSqeskTVIZ
+	 f5teZEnE1kQgyB36aU5W1+XiRaCGOqxOTs4vEuhh7WXEXJ4Yih7hdRz0yFkLPmOz9Nj7E
+	 WgrKoqCJui27Gicp7m70IlY+9hfjRbB9aWTPwXkk0QONw0SKOUnGIiQvb7K/wtPJIug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DVIEFe/Y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LldK79vZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB529606A337
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D31606A33F
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIEFe/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1F31F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LldK79vZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AADF21F000DA;
 	Tue, 22 Dec 2026 16:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797957483;
-	bh=0AbAjso7xCcFjykHu1zSph1a9EyhQSfmqxfK3xfOYtI=;
+	s=k20260515; t=1797957484;
+	bh=6wZBNuaCjCVEcbSOItwWCSx7vcyL0xhbz/fakYZebi4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DVIEFe/YNyLCTonEckg1YNjAjl0UkvrQpNkTo8mIdKNNztIEPNTbmbHoxi/1/bF0P
-	 tK8SJi/NPKTQM0kjdc03iL4Oi7gWvTkFFo9sOTao3VIv0dT603me4uiY1bXfjXgBIH
-	 wAEAjUgaGfXBAGDveyyxOXH+Ro5MbSKrO0nd/s4DidgVq8jq55b9OpaCJ4Nw7WdsPm
-	 3tqRZs8BvnRfpq5JhuQVh0ayA7q7lQK7DOXMete+EuBJt/JayNgvmHowebmu9v1EJs
-	 tf/cDkIaU8FYf5R+0nmemdxOxNGiNgxxCOYUNZe185JDt3jLGTa/3HDsa25Lbp3GdJ
-	 Sk4gfNuA6P+VA==
+	b=LldK79vZ8+sbL2EMfTPJ1aDmZuVeLRHM9EhdmemC5ea8lZPGI0D3Gt7+H2ET5GEvi
+	 tkrSsCJuVkqrk58q/YpWoptUsxiEZq+apZ9XuRc9K98DriQ9IMbvWmj7eUD/YIAlb8
+	 b6jEgfAE/f+93LEbjR6Jf+fj6ibOmYgUVeoc/K1OzBiNB8fLTOZIfSR/pM/Y5jfBUU
+	 yViVC6XRwc9stKLYnaI5/XtxuJfvQ2Bway7OQmhBS8Xcz5bVbrODbcp4xkPSsHg2uQ
+	 TDtLyZXOXIubewtBHYBWmmKZFlBvfd8X25Od0Vcdurhwcpl0Ci3E20Tx9AxNac0pnD
+	 b//iIzBEd6J7A==
 From: Jakub Kicinski <kuba@kernel.org>
 To: davem@davemloft.net
 Cc: netdev@vger.kernel.org,
@@ -48,16 +48,12 @@ Cc: netdev@vger.kernel.org,
 	horms@kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
 	willemb@google.com,
-	razor@blackwall.org,
-	daniel@iogearbox.net,
-	sdf.kernel@gmail.com,
-	bobbyeshleman@meta.com,
-	xuanzhuo@linux.alibaba.com,
-	amritha.nambiar@intel.com,
-	michael.chan@broadcom.com
-Subject: [PATCH net 1/4] netdev: qstats: check netif_device_present()
-Date: Tue, 22 Dec 2026 08:37:50 -0800
-Message-ID: <20261222163753.84577-2-kuba@kernel.org>
+	wang.zhan@smartx.com,
+	ogerlitz@mellanox.com,
+	idos@mellanox.com
+Subject: [PATCH net 2/4] net-sysfs: check netif_device_present() in tx_maxrate_store()
+Date: Tue, 22 Dec 2026 08:37:51 -0800
+Message-ID: <20261222163753.84577-3-kuba@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222163753.84577-1-kuba@kernel.org>
 References: <20261222163753.84577-1-kuba@kernel.org>
@@ -73,121 +69,80 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 Switching the mlx5 eswitch mode re-inits the registered uplink netdev.
-Neither rtnl nor the instance lock are held the entire time, so
-a user request may hit a half-initialized device. The expectation
-appears to be that detaching the netdev blocks any user request.
-Check netif_device_present() in qstats.
+The netdev is detached while the driver frees and re-allocates its
+private state, but rtnl is not held the entire time, so writes to
+tx_maxrate can call into the half-initialized device.
 
-We've seen the following crash during development when monitoring
-system tried to poll qstats while something else was changing eswitch
-mode:
+mlx5e_set_tx_maxrate() accesses priv->txq2sq[] and priv->tx_rates[],
+which mlx5e_priv_cleanup() frees and then clears:
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000368
-  RIP: 0010:mlx5e_is_uplink_rep+0xc/0x40
+  BUG: KASAN: slab-use-after-free in mlx5e_set_tx_maxrate+0x94/0x210
+  Read of size 8 at addr ff110002ab2dc000 by task sh/152749
   Call Trace:
-   mlx5e_get_queue_stats_rx+0x1d/0xb0
-   netdev_nl_stats_queue+0x248/0x2c0
-   netdev_nl_qstats_get_dump_one+0x2cb/0x360
-   netdev_nl_qstats_get_dumpit+0xae/0x220
-   genl_dumpit+0x3e/0x60
-   netlink_dump+0x24e/0x510
-   __netlink_dump_start+0x27d/0x340
-   genl_family_rcv_msg_dumpit+0x9c/0xc0
-   genl_rcv_msg+0x156/0x200
-   netlink_rcv_skb+0x129/0x170
-   genl_rcv+0x24/0x40
-   netlink_unicast+0x291/0x3c0
-   netlink_sendmsg+0x308/0x3a0
-   __sys_sendto+0x143/0x1b0
+   mlx5e_set_tx_maxrate+0x94/0x210
+   tx_maxrate_store+0x2cf/0x430
+   kernfs_fop_write_iter+0x2ed/0x480
+   vfs_write+0x4dc/0x9d0
+   ksys_write+0x108/0x1e0
+   do_syscall_64+0xf9/0x470
+  [...]
+  Freed by task 152631:
+   kfree+0x1d6/0x5f0
+   mlx5e_priv_cleanup+0x222/0x490
+   mlx5e_netdev_change_profile+0x130/0x3f0
+   mlx5e_vport_rep_load+0x95a/0xd70
+   mlx5_esw_offloads_rep_load+0x1dc/0x460
+   esw_offloads_enable+0x993/0x1330
+   mlx5_eswitch_enable_locked+0x8ce/0x12f0
+   esw_offloads_start+0xc3/0x560
 
-Same crash was reproduced on net-next. Let's block requests to detached
-devices like most of rtnl, ethtool etc already do.
+and a little later, once priv got cleared:
 
-A small refactor is needed because we want to make sure the user requests
-which ask for a specific ifindex get a -ENODEV, while full dump quietly
-skips over such devices.
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP DEBUG_PAGEALLOC KASAN
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:mlx5e_set_tx_maxrate+0x17e/0x210
+  Call Trace:
+   tx_maxrate_store+0x2cf/0x430
+   kernfs_fop_write_iter+0x2ed/0x480
+   vfs_write+0x4dc/0x9d0
+   ksys_write+0x108/0x1e0
+   do_syscall_64+0xf9/0x470
 
-Tested on CX7 HW.
+Discovered by searching for instances of missing netif_device_present()
+checks, not hit in production. Triggered and tested on CX7 HW, with
+this change writes to tx_maxrate fail with -ENODEV during the profile
+change.
 
-Fixes: af7b3b4adda5 ("eth: bnxt: support per-queue statistics")
+Unclear where the Fixes tag should point, AI says mlx4 had the same
+problem until v4.7, if allocating new rings failed during ethtool ring
+or channel reconfiguration.
+
+Fixes: c10e4fc6c456 ("net/mlx4_en: Add tx queue maxrate support")
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 ---
 CC: willemb@google.com
-CC: razor@blackwall.org
-CC: daniel@iogearbox.net
-CC: sdf.kernel@gmail.com
-CC: bobbyeshleman@meta.com
-CC: xuanzhuo@linux.alibaba.com
-CC: amritha.nambiar@intel.com
-CC: michael.chan@broadcom.com
+CC: wang.zhan@smartx.com
+CC: ogerlitz@mellanox.com
+CC: idos@mellanox.com
 ---
- net/core/netdev-genl.c | 30 +++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ net/core/net-sysfs.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
-index d2ccb1090496..97f9d881f43a 100644
---- a/net/core/netdev-genl.c
-+++ b/net/core/netdev-genl.c
-@@ -891,14 +891,20 @@ netdev_nl_stats_by_netdev(struct net_device *netdev, struct sk_buff *rsp,
- 	return -EMSGSIZE;
- }
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 69e9966069b1..6a97432e4190 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1528,7 +1528,9 @@ static ssize_t tx_maxrate_store(struct kobject *kobj, struct attribute *attr,
  
-+static int netdev_nl_qstats_check(struct net_device *netdev)
-+{
-+	if (!netdev || !netif_device_present(netdev))
-+		return -ENODEV;
-+	if (!netdev->stat_ops)
-+		return -EOPNOTSUPP;
-+	return 0;
-+}
-+
- static int
- netdev_nl_qstats_get_dump_one(struct net_device *netdev, unsigned int scope,
- 			      struct sk_buff *skb, const struct genl_info *info,
- 			      struct netdev_nl_dump_ctx *ctx)
- {
--	if (!netdev->stat_ops)
--		return 0;
--
- 	switch (scope) {
- 	case 0:
- 		return netdev_nl_stats_by_netdev(netdev, skb, info);
-@@ -931,20 +937,15 @@ int netdev_nl_qstats_get_dumpit(struct sk_buff *skb,
+ 	err = -EOPNOTSUPP;
+ 	netdev_lock_ops(dev);
+-	if (dev->netdev_ops->ndo_set_tx_maxrate)
++	if (!netif_device_present(dev))
++		err = -ENODEV;
++	else if (dev->netdev_ops->ndo_set_tx_maxrate)
+ 		err = dev->netdev_ops->ndo_set_tx_maxrate(dev, index, rate);
+ 	netdev_unlock_ops(dev);
  
- 	if (ifindex) {
- 		netdev = netdev_get_by_index_lock_ops_compat(net, ifindex);
--		if (!netdev) {
-+		err = netdev_nl_qstats_check(netdev);
-+		if (err)
- 			NL_SET_BAD_ATTR(info->extack,
- 					info->attrs[NETDEV_A_QSTATS_IFINDEX]);
--			return -ENODEV;
--		}
--		if (netdev->stat_ops) {
-+		else
- 			err = netdev_nl_qstats_get_dump_one(netdev, scope, skb,
- 							    info, ctx);
--		} else {
--			NL_SET_BAD_ATTR(info->extack,
--					info->attrs[NETDEV_A_QSTATS_IFINDEX]);
--			err = -EOPNOTSUPP;
--		}
--		netdev_unlock_ops_compat(netdev);
-+		if (netdev)
-+			netdev_unlock_ops_compat(netdev);
- 		return err;
- 	}
- 
-@@ -955,6 +956,9 @@ int netdev_nl_qstats_get_dumpit(struct sk_buff *skb,
- 			ctx->rxq_idx = 0;
- 			ctx->txq_idx = 0;
- 		}
-+		if (netdev_nl_qstats_check(netdev))
-+			continue;
-+
- 		err = netdev_nl_qstats_get_dump_one(netdev, scope, skb,
- 						    info, ctx);
- 		if (err < 0)
 -- 
 2.56.1
 
