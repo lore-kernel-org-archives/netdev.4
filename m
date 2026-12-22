@@ -1,81 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940457;
-	b=L1AguqvVsY9HtNBGJFb91vJps7HajKMIvcfGWacRiNe/DZ5TWXgVClveh6CC3hw0TfJn
-	 WVN6GYn5XakSuH5RKpGunjttQjtOjEVo5t6Z7Zjy9wE+SmqDZI/TigDN3PoRAxmQlhBC7
-	 Z4qLm5jaCQ83C9XT0ewcD5JKQKOi1ffYo5uca5uUxoFIuOLGleh0u7CdaSAuaTm8x9gfG
-	 vPPzwwj16vmGwBciM7jzQiKBqq7kr0TNnv9w+MP1cJYNc/Gcx5dimlLrF0onByefKydRo
-	 jWUQEgc7wJ1iVW5nM9mC6sRN48nHgiecUnY9M5dYYvNWRzpktAPS4NDOdMpcSuVqjEg==
+	t=1797940478;
+	b=syp/0Myx66gXodqv07Zj8FCvNl5ZYTvwpcOEGsC7VBJllsWQdxE9R3OnQwMmCqvjOrx4
+	 RyNZ4Y1M9FgqUtI7ur16kg3gYvWSNBtEDV3tfWZ8ySwNDgSlL6Y0V0lh1b4xCiJsq1IQW
+	 dquTBVwhEhSNbpeUKCbKbiKiBuI+KDvJZKlZV5UeHQB+ZINjLRYQvJpIAThFcJ1/zOF1/
+	 GygzgH59QvEsspioMcJbeidQmBM4lmYd3g1HRIV38FqLECaFkyIG6dKcORIqI6mhM6uij
+	 tnXkGKB+1mMtdzGQRlY8whGGaqa4xJPsk2F68xcu772J8KV6rxGOdPELuhfqgT2yijg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940457;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=aigEEEzw7r3sR13ptnd+XD8pSpF4K9YH83O0NNVf1qM=;
-	b=rceF0AoiR/zWIRKsFn/R1UjbgKMGTsTf523lSi1fRQbb6il6pb7Mt97rnQWDpM6xYrI1
-	 uHt8WeyXhXTOKHbuWDwewQ9xzQH9po+CH7bivdim4ixjjLKo7MG65FlkD2aFss4t7IphG
-	 GoaYvS7xhZAAnbLeFGYaRfNAoBxPpfsGzpfFKvKSdwMJLKjV0l/fwZj8YKQYfmEG1vEvC
-	 m4/7LWrz0NtJh+iOWGsQtRosBGOFkl96eXW7sVIPtve9BI/W7QrWxxRIDd1Zq0rRvdcLb
-	 pDSCr57xouFXNgC7WJWnp74cEYUS2K3wuhA0O0LV7w0z5ASrXRk1vF8gL7kJJG3zg8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940478;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KG5xUlWaVnEn2+oixSr708dfThw/WULgSX/81bH8Rww=;
+	b=Ol9pp7zaqLiA6p18ftAOQVkRGPWTveTSKwruFe3iykW/s8wPUkH6pp+cxG8IRIN/ngxy
+	 DPYMaOFbvj2iYXEOPzohZQLv21GXjpG4rMyjjHVK+3xItJHrSdRaTQ7Y1eudnCzFhwXBy
+	 ZU6XQkyhRj3yQeaC6MUii8Mpe3CjOQI5ikVh61RipK6wceM8+Fx4BdGOcyuUqyfor7CRE
+	 y7vR2uRmX0GdMqSqog3dB9KMWvpnhdQ/x+W/NsqbzKjCkSC8dDOm5MaVv9NFyk+O/mvOj
+	 XjbzUaJq36eqep8uQAePu0Da5Vj9m777eOlyqZ8GgK8clNyN31rYsenbNv3GXffkEMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8qrdQ6N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOEYX7St;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743A9606A688;
-	Tue, 22 Dec 2026 11:54:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF45A606A337;
+	Tue, 22 Dec 2026 11:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8qrdQ6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4B821F000D9;
-	Tue, 22 Dec 2026 11:54:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOEYX7St
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D27B1F000D9;
+	Tue, 22 Dec 2026 11:54:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940457;
-	bh=aigEEEzw7r3sR13ptnd+XD8pSpF4K9YH83O0NNVf1qM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8qrdQ6Npnn8/TvksETpBeSLJ2gJ6U4LKmwcovcjJH1qVc4eteIhrSG9LOxuSy0Xr
-	 /i9xKFU1fU2lA4079Sf40SoqxKe+WQJBntcCZydgkd6foOKuNOxp0GL/GP2BUu8xS/
-	 gKL5d92w5L1bOQMfmGkO0bv5SzMZj2rGKQahroJXVO+EgjcYqUGAdDrCIkLxxsXzmP
-	 KrA0pIOASsY2feHITtSx6y05oCup9eXLbyt2SbFqhnC7glavQ2wHbffWumcYMECoVE
-	 uWikLNWKfiTzMHD62jx6M4L9E/uipUn+Z6TSwpHm3h4sea3u2oUITm+gwdA43om7dn
-	 VMA29B5v/9HiA==
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
-	j.koeppeler@tu-berlin.de,
-	netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	akpm@linux-foundation.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-	david.laight.linux@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	bpf@vger.kernel.org,
-	carges@cloudflare.com,
-	mfreemon@cloudflare.com,
-	toke@toke.dk,
-	leitao@debian.org,
-	kernel-team@cloudflare.com,
-	netdev-bot+sashiko@kernel.org
-Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL) for latency reduction
-Date: Tue, 22 Dec 2026 12:54:08 +0100
-Message-ID: <20261222115408.1352511-1-hawk@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
-References: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+	s=k20260515; t=1797940478;
+	bh=KG5xUlWaVnEn2+oixSr708dfThw/WULgSX/81bH8Rww=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NOEYX7StsmQY9UugFyPAxZ5+tF8zoqwlbY+cUCX2H/cmUMoQCKQykuleFFHPxPxZS
+	 0sULuzxKVk0HbV1ez+ojy59Dux35ByWmgRDEpPIm1ItY93x+tSZqfTSq2WHNIhm4tu
+	 y5eINMVM0ZopGcsD2Ug4MkCu3laChyplASHDoQrjMkC3Rmwf8sW3e/Yl/oV1Q1WBTc
+	 yLyu1srE/9ghvOiM479/bpW7buzgAXPy86kQ89+4eLiX6fKwMVZFl79VG/EvHMlogB
+	 iXd84QkIwC/VxGMHfs3Amd6tUkK1iG36wZ6+GPaef/fJ5iCdyQ5XsBGupDi/8PZFaV
+	 K/QBU1roGOd0Q==
+Message-ID: <823b72eb-304f-4844-880f-f906654755a5@kernel.org>
+Date: Tue, 22 Dec 2026 12:54:31 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,82 +51,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH RFC net-next 0/2] vxlan: send the mark as GBP in collect
+ metadata mode
+Content-Language: fr
+To: Vincent Jardin <vjardin@free.fr>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Ido Schimmel <idosch@nvidia.com>, Nikolay Aleksandrov <razor@blackwall.org>
+References: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 10:27:31 +0100, Simon Schippers wrote:
-> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
->> [Severity: Medium]
->> Does putting packet counts under byte_queue_limits risk making a
->> mixed-unit ABI permanent?
-[...]
-> Jesper, Jonas: I am considering moving veth's BQL files to a new
-> sysfs packet_queue_limits directory, documented in packets and selected
-> by a net_device bit. It only needs a few lines of code changes and a
-> bit of documentation. Are you fine with that?
+Hi Vincent,
 
-Yes, I am fine with that. Sashiko is right to point out the unit
-problem, and a packet_queue_limits directory makes sense to me.
+On 21/12/2026 23:37, Vincent Jardin via B4 Relay wrote:
+> Add micro segmentation using VXLAN GBP,so that the receiving VTEP can
+> filter properly.
 
-DQL (Dynamic Queue Limits), the library under BQL (Byte Queue Limits),
-already counts objects, not bytes. Its goal, from the comment in
-include/linux/dynamic_queue_limits.h, is "to calculate the limit as the
-minimum number of objects needed to prevent starvation". BQL makes the
-object a byte. So DQL can and should support a PQL (Packet Queue
-Limits) variant, where the object is a packet.
+(...)
+> The iproute2 support of this option, "gbp_src mark", will be sent on
+> its own to iproute2-next. If missing, the selftest is skipped.
+> 
+> For Matthieu:
+> a branch with it and the uAPI header, for the CI:
+> 
+>   https://github.com/vjardin/iproute2/tree/vxlan-gbp-src-v1+uapi
 
-We need PQL for virtual devices that have no physical bandwidth limit.
-Their limit is the cost to process each packet, which depends on the
-CPU speed and on CPU scheduling. Essentially, PQL finds the minimum
-packet queue needed to prevent starvation, that is, to hide the
-scheduling latency.
+Thank you!
 
-On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
-> Inside the kernel, try_bulk_dequeue_skb() computes
-> qdisc_avail_bulklimit(txq) - skb->len and then keeps subtracting
-> nskb->len. So it mixes packet units from dql_avail() with skb lengths
-> in bytes. The commit message says this never dequeues more than the
-> limit allows, and that holds because skb->len is at least ETH_HLEN.
-> But it also suppresses bulk dequeue unless dql_avail(), counted in
-> packets, exceeds the length in bytes of the first skb. That is rarely
-> the case.
+FYI, I added the two patches, but please note that RFC series are not
+included in the test branches validating the selftests.
 
-But sysfs is not the only place where the unit matters. Sashiko is
-also right [1] that try_bulk_dequeue_skb() treats the BQL limit as
-a byte count. This series must include a patch that fixes it.
-
-try_bulk_dequeue_skb() in net/sched/sch_generic.c uses the BQL limit
-to decide how many skbs to dequeue in one go:
-
-	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
-	...
-	while (bytelimit > 0) {
-		...
-		bytelimit -= nskb->len; /* covers GSO len */
-
-qdisc_avail_bulklimit() returns dql_avail(), the room left under the
-limit. With this series, veth counts that room in packets, but the loop
-subtracts skb->len in bytes.
-
-The loop never takes more than the limit, but only by accident.
-skb->len is so large that the value soon drops to zero or below, and
-the while (bytelimit > 0) check then stops the loop. Subtracting bytes
-from a packet count is still wrong. Example: with room for 100 packets
-and a first skb of 1514 bytes, the start value is 100 - 1514 = -1414.
-The loop never runs, and the qdisc dequeues one skb at a time, while
-BQL allows 100.
-
-I added this bulk dequeue in commit 5772e9a3463b ("qdisc: bulk dequeue
-support for qdiscs with TCQ_F_ONETXQUEUE"), and it assumes that the
-BQL limit is in bytes. When the limit is in packets, the loop must
-subtract packets. But one skb is not always one packet: a GSO skb
-carries several. So the loop must subtract qdisc_pkt_segs(nskb), not
-one per skb. qdisc_pkt_segs() counts the packets in an skb, as
-nskb->len counts its bytes. Both cover GSO.
-
-The net_device bit that selects packet_queue_limits can also select
-the unit here. Please put the fix before the veth patch, so that no
-commit in the series mixes the units.
-
-[1] https://lore.kernel.org/all/179761815663.3147.15445759560157447104@kernel.org/
-
---Jesper
+Cheers,
+Matt
