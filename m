@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966880;
-	b=mr67r4Z2COKO/u4IS3vQVdHg3nXHRK+lvxHI09aFLDaQ3meEcdYoaELBoc8VhQN0Bsgi
-	 hHI9ar4+B1eWh4GDPQGJzejD6immBcMjF0ANP6qw+XDo1B4yMaebjxiux99uhQtk2zUy+
-	 xcTeSpVSaPKDJiBXn7fMyV8OZXFzxLpj9d4t8NRIFm6QwCX8UypomExx2vibt0yCe8B81
-	 4p1rukQDlYlpAFZcZG0yPPVEabiGfWvRfeyz/QFK3aigEIWD+FZHX2OY23EcmWskgKfg/
-	 duRSKnZiLPrwqtJbRyr94y4R7hv1QssKYbgEB8gJqc35BKIjwF8RjOYtyMKjVdcyZbg==
+	t=1797966904;
+	b=gTgmlf51kaIMUk+EDnpm6VNipXPk/EpO+adyN6QXc63yljQz0ku6kD7yH0a/m0yZ0UXW
+	 E3gXBGoH3eha8LWB59bGGdhuGpHmxxmaOSz55hfvdyLFFg0xuxYriQjMoJZsuLi4iLUPH
+	 hrVO2rmI/Dz9cl4Xz/7EWhqAi5B3Iqqrfv3NU6FgYWjoO0xI28jm76dX9XI2qOfPWhzOv
+	 dnI/p4QSRF/dte/9sY1WcxKpO7J2huItyTZOH63l9eHu9jXN2YxSIBPv/EG+kTXVNmkEv
+	 IAfBUTfrGX9CC61koD+NT6bxd2pZ9dvU6/LlssfVuSMwrHAOtD2lX1t//EgqMGlrt9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966880;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=pmGwN4z2o8catuaJDVbsF5zL7OqiDp6KsLFFrnX5Eug17nAZvrSIf/sfmn4DyEt+DWy7
-	 6ZI+OWif2FyEQytmnb41VbkDH9D3q5DrxT5C/7xxiqQEJY0uFntDIv5LxKR9oo3O/oOQ4
-	 Yiqo/6rTvx+TkXOg0sEVoCsQg/+tPMNSIIiJlLnRDrxrTbEanRuuMOnswo+79mPyv1hTQ
-	 s3sCWqzGfi043lSrj/8E4/+dl+SZS7DR2GDE/izXa20buV4A+WrjsXxIbMJIbQEvKhRlt
-	 Om0KpWmRF3a+a/sZt03n/mTWgt0QwpgBIzGmNKFQheFIG1oALZ8AtQgErz64ierAY8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966904;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Oa2c5Djf6+YpTUaDW48xKmVUMiCPyDoebQ88SrepSKQ=;
+	b=tB2bnFPMXPCczR9YpPmz/yXfVEbzFOwXdZPJzRDYsJMdcItjBAHlz5khacTeQws+6sqe
+	 KhVRVG1t9UfmteqSa37WPlHE021PCA4718idRqcJ1w2cLa28Q/fzrsDKiQedu5TXkrt+P
+	 +OzUvMaXu8qsWLOySS2BJwHOQ2B/hKO1tBvz6RYpn+/rwcBBSxajacQ8u3yDH1xiqmGQq
+	 W1FYoYpI/Txhi6GQvII8z2Y+q2iunh3uDqCdIuYcSmmHzr4CadDaV9sll8ZCsSPf676f9
+	 xO1cQdyfPXGsZZEfthUAAU3vbQMEh0B7OnCJLw2pqDd9MdiutvmZsu6EwP7rXAvCMKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhV5JcXv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAJTnKb+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE34D606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 19:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0AF606A690
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 19:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhV5JcXv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9821F000D9;
-	Tue, 22 Dec 2026 19:14:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAJTnKb+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B3721F00ACA;
+	Tue, 22 Dec 2026 19:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966879;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lhV5JcXvOnysN98sjlAtowRqBhB/Uj7ECCkM8wWmwPM8ETNXrLOHJhVuDRuvKLWIz
-	 eOLN90b35Wg0YToU0fYdWRcT2Q++CwMCDyC67hfKqSx0FFgiLisrl1SZNPL9kmpbr4
-	 DAIG1s2dHLRo3x9buSyKZd3pxcgUfFEYfmMzxMwSmxFFHa8Lhr0iumwVxPPdybpYpv
-	 CY+w2TQivNT1+rfmH1kXo403hTo/fvWT/zf7NzWFjNy8z4Y3KW/NATWq4v+7FoEp5s
-	 8Nrh3vQoeV8Oy5QJtgWH1tLWSSNAtz9Z9xGEHwD571rlsl1Pbe9Zs8il4DSdx7hWxr
-	 ZgqWlolbivhMw==
-From: netdev-bot+sinfo@kernel.org
-To: Tony Nguyen <anthony.l.nguyen@intel.com>
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
- netdev@vger.kernel.org, dima.ruinskiy@intel.com, tactii@gmail.com,
- andrebrait@gmail.com, ivan.fedyunin@gmail.com
-Subject: Re: [PATCH net 0/6][pull request] Intel Wired LAN Driver Updates
- 2026-12-22 (e1000e)
-Date: Tue, 22 Dec 2026 19:14:38 +0000
-Message-ID: <179796687869.3287.17495111411129652472@kernel.org>
-In-Reply-To: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
-References: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797966904;
+	bh=Oa2c5Djf6+YpTUaDW48xKmVUMiCPyDoebQ88SrepSKQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=NAJTnKb+XvjfZcD7uLI+sl74vfKec+tHHV5t+o9KXARO4ikxgofI4W3v2lTpJFSoM
+	 ZtGLgVCKfn3ZB3dD5D5Rmu+CE3QzHZCPgPfoeXOHeVQEFrGfHHy13eY0n4DJt/gx8D
+	 u6BWBWIGnKwtmy2E1VbzjwNVENNNgS+pnMCEoZF1OdgBKfKMXbawzUjGtggyQNGN+V
+	 FsYbFAReRiNG774krn9R/VuGUrfCU6TCTyu2GPvkXWZ6fzRtuVuB/DhFEEAUQ9NKtf
+	 4Pcd14O4lXBQL9yWqTlX6KTC+0QGg5XKKRjBIuOTQ9iHQvvfTIkGziFw1wedr7ZLTN
+	 tkACoQTwvfNYQ==
+Date: Tue, 22 Dec 2026 11:15:03 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Juanlu Herrero <juanlu@fastmail.com>
+Cc: netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Pavel Begunkov
+ <asml.silence@gmail.com>, Mina Almasry <almasrymina@google.com>
+Subject: Re: [PATCH net-next v3] selftests: net: make iou-zcrx area size
+ configurable
+Message-ID: <20261222111503.054c7f82@kernel.org>
+In-Reply-To: <20261221-iou-zcrx-area-v2-v3-1-ac5ae7991a85@fastmail.com>
+References: <20261221-iou-zcrx-area-v2-v3-1-ac5ae7991a85@fastmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,22 +59,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On Mon, 21 Dec 2026 12:26:03 -0800 Juanlu Herrero wrote:
+> Add -a to select the ZCRX area size in pages, defaulting to 8192.
+> Together with -d, this allows registration testing without traffic.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Sorry I didn't read previous versions but you say it allows testing
+something but there's no selftest/cased added in this submission
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+> Cap refill entries at 32768 and round up to a power of two before sizing
+> the region, so non-power-of-two areas work without oversized rings.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+## Form letter - net-next-closed
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+net-next pull request for v7.5 has already been merged, and therefore
+the net-next tree is closed for new drivers, features, code refactoring
+and optimizations. We are currently accepting bug fixes only.
+
+Please repost when net-next reopens after January 4th.
+
+See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+pw-bot: defer
+pv-bot: closed
