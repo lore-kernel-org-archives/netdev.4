@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797961558;
-	b=1C0voDtaZG6zqcdDDMXF2mFn6JHztT8ErwMfNhSBaKe9wbUWkRA+oBQFJYU0hjxH9HyP
-	 Q3zIJ0NTMPohicLO/7HearHoMRe5M5m4II0BbBlApov6sfstpehEZRxznCfrZ5xxg3jax
-	 3ZaE2eDT0pxhXGaW1hgf1D78EIVADqN6d7O4Mx5/nuw+I1RdUiHTxXLsQ9ovZqAPA8LUU
-	 4yrmISgGeAIfjcsRctgk/KHf9J/5i+XHQhqU15xIq8N/tnUpIyp47Z759ETOc9tuI+2+z
-	 zqgVYr96QI0ygwFr4D7+Dbn8U0JaVHR+xFEfGJ1lQTpQJpB9AkNpR1j52xVxWR/tQ1w==
+	t=1797961567;
+	b=hQqONGrZLQ7D2KvnL/g30e/79+ZHpV4zPLm78f10qUpLlIhDElsBD5oL0gmzCNfHhgUB
+	 9+JL/QJk33H5Xd48WLQ9dPvPi8i3YrRQUpf5L/3trfJ0TTiGPDqBt1IDQrX/rdbzI9u8R
+	 3A7ddrwfrfSoCgAAh7pSk7xei6iSDu/PT98QNCfmAgrl57PUSn1EbxJTDYZQCr78WH031
+	 4hoEpcPqlvf/xvXKdV/2a35bks8Jf/SYJOpeaaP1+/Y8PhuJ0F8VE1+2mZgGuFgxFHnMK
+	 6twoe/TzePaiDnEI3D+l6VKOBKwvgnp8nXy5IPBLM4zLGgBYULsTCqcvrgmFPyCdX3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797961558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961567;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LjrguWNu6Tj9pJfh5jtn36l0bwkc0JbSmkGPsUYkfEs=;
-	b=CeeinT62tw5cKTA8XNtjc+saV8KM4q2eMbsUj9AgAjMZdk1wrA8JHqzDppz7OM/fq/+e
-	 OJf01n8g4Ue+aU5hxDjDBKz5NdAxgRJy8a/u8KjncpDG5R4iUl7FN03Awzm63zXEFPuru
-	 /EIeugIhl3jDqiCoMeFb1X7GMFyVK4jEdzAkd41/Me9awgk5Z9dohpRePP4xNleWIvGlk
-	 l9E9bS+sWucrbRfaeX9VPA2sASVyV861qvN0OE/5ib/7Elzbo8DBKIe3HckMRJZvzUtFB
-	 UaFUij6OH/UfcGC2xwJj0gWvQinCvgUhlR9wWMTeA4vH+z4bp79nyhVIeXEXEE20TnQ==
+	bh=utEnQuz9qOH4RLcUizRoSigCkAcc3hwGQ4IWeO9o3Ho=;
+	b=u/8PL4T8CVquJO3XAnXZzJ8bABeOXYiE2w0+I9UcUwEaSlOvIaABB12x2txfWagWX7zi
+	 wPp2AYmyZndV8nz8OsEjEKUHRmfTCY3tUk/5Q6g00AEEgPbAyKNjf2gxUUVWowLGaygt3
+	 x9Bh4KlyiyVLjS+N5v8rQPqHUv5DNFSGUXb+enMbMJ4amlW2SFREQ9IuAZYUvtcerOvBg
+	 V2TZvynW9p3oHvHjUZRnV3DjzO7GA9qnd9143zEdhPd5xI87ivFGXhA8J4TLQEJb29FR9
+	 SA4WOW20ly+NFxhA+bdxph5+wSY7pZFOP0nXi4IKxeLbFpJBmHD+w/oy3Cc+u/eGtCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paXgKaYA;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6pUk9nU;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08189606A6A0
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08189606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF80606A333
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF80606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paXgKaYA
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b589050416so889380c88.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:45:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6pUk9nU
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf160dso999233c88.1
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:46:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797961556; x=1798566356; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797961566; x=1798566366; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LjrguWNu6Tj9pJfh5jtn36l0bwkc0JbSmkGPsUYkfEs=;
-        b=paXgKaYAzhzPdxf4jEfEJDCMTPA8VftKyTHo/ZxYrrNxbCE9ronqUcLv2hVfyF+kqZ
-         ymTRO0vahykU/y301jU1xFvK/Ppr9G5dN8ApJ5GObfX8Kouxyh3JzhAqJEWgHPdbhlLp
-         BlGJNQWT+I7a8hxRQHU1XNexOi5pSIYNoE3gAMxX0YPeHfQ2i24TNnsatVEjoQ1JaeOk
-         gBc4FphxCDEPKaZdNMXMRY6Tin9STuwKM27jDmE/fmZfqwE1EFfzbnqO34ewmVKihxaL
-         V+cIpJeQktfmCwAAwqujR7TxFT+Uwcjdi24nPURMD/J5ZjyZG0oZ82yeNHCseXt2o9SJ
-         B8ow==
+        bh=utEnQuz9qOH4RLcUizRoSigCkAcc3hwGQ4IWeO9o3Ho=;
+        b=L6pUk9nUhCYXdSw/oL6d4q14srlF0KEYasI8fs/2jx3ChfEjtLHhQlhJt+DFOa7Edg
+         iLBu2JS6mWiaxRf7lhGmeESljmqQIGDGY9Iy5yAqv+HOQyA4rIu4akZdSgqNrKK6rWY+
+         3zg+O05vbQvvVmWfkBPq8KD5+py1Brcbgs1vhUNu10Iu0jWFWfP1csUHgxmnsOaaAgWx
+         NUhPymLnwDRAI491jC/heKCyQ6CXOIEcNDl+XoGUxWrfiyK+B5sSgpuHQfUfkv17oZRp
+         2nCgpWwo80nZV1QGIcTI+XZBJzkWN3YPQryac7HuzYpGXPRiBDNQIGSmmqTo8NIOmUpX
+         4tHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797961556; x=1798566356;
+        d=1e100.net; s=20260707; t=1797961566; x=1798566366;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LjrguWNu6Tj9pJfh5jtn36l0bwkc0JbSmkGPsUYkfEs=;
-        b=KgR6/mQuLbwpSqih/h5CLCfdqBP13o6Okx35pfDqJ0QojZpLW+lQYEoxQlVTZyo6cs
-         hDVcubwaFfk0ak0b8KjhiFTlLfSw41Lm1gaDqSmy9Z/ovDRnWO99IGz2xON3KRIUB5tD
-         yp1tUM0gqx0cZ10wOd1BkmKwQYFSOTqNehMP001nD01O21/L7CHjDLEQHpizbRpC0cHS
-         xBwcicC5jMzBCWR0DhgbUQw3gRfDoqpOmMSfUlhuZNyPKabuchIqtvLUw6z/Rx2pFkzZ
-         Dx3eYPZQpzp4dxZIy3YVrqcbgP3eRtrX4YGPRuN/+ZwNcbTqD2bUbO86yyOy1PXHu6Ad
-         +P4Q==
-X-Gm-Message-State: AB4q+uEjvbtCHjk6mLca3HSNRofnyx/cJ/e7co5ea5UV+JHS2VSJdeBV
-	/4AGDVD+RiT946dr6d4bP0f0i/p+UHL219wnw4Zu7GooWt04uS3br1TlurxQvw==
-X-Gm-Gg: AZFdTZcId90kL+CaF7pYFYqxx/kIUbAi9oBiP8QQ7x+odmsYl2Q4Mb2by6i8MHb2eCj
-	PsifNotblTjicrcit+VcbeglM8UWbqwcf0vl9al6bX7UHPsrk4tgXdAkEMwTmGlZIEyWWT/LJ7N
-	zPog2ez/Eh4OKVLRGMe6S1W56xzoTlKpEGZ1/G5iG+5EFoQRgs7TGh2F8bLDIdF94NEtMPpc0+m
-	hMe68mLhdpvY1YNJixLSxQiWhU5zzFGl6mrntk66BnV2My2HJlUeIsB0yRZO2fc5UEU3jl2nNBq
-	CrFPzXgjieHhcylevzqyQp5kjF+1BTlQa7k0wp5hJO9toVdjBAztPE+VkAt0ag0O09P3dG6tlGK
-	zSai0SVtA+vEij5yBcXI6rJABP6owzRlL2zZkavva9fldQLjcpQ8vZfIDKkb2nAu5caFZyebQXJ
-	uF2tleO/pzmmY1DtxFZKp5VEwBEDstFuJJ5NClhzMERoEmwAyDSCIeNjz3I+NqiOlV82xDu+sjg
-	+hMhxgP9VZTh2y5FXmAxpbdBp+0yilm4SJ/7tW5QXxdefy2WmsMjqrZcTARtH09a/TJoJzmiMn3
-	j62/Ys0DHCVX6fe/29gwbUl0uUsBfkSjOQb6mIfPwO5aU13y2ba6
-X-Received: by 2002:a05:701a:cbce:20b0:1c3:7255:fa4 with SMTP id a92af1059eb24-1c9b8372191mr2270382c88.28.1797961556091;
-        Tue, 22 Dec 2026 09:45:56 -0800 (PST)
+        bh=utEnQuz9qOH4RLcUizRoSigCkAcc3hwGQ4IWeO9o3Ho=;
+        b=ntUvo5gJXe2wIGAunBd94j79jUg5IGPu+H4EziHtlzpVRoLn94KQ7AmOVarGsvsOQp
+         FfknHxVjOoDp0pU6r9OT6EmbW2yLc2KTE72mC8pCsDZ9Heb780ajdiwWXQq0VpMaw6R6
+         pqzMhQzMR5svy1GJPcw7aF/SSdDTSkDmSVllKkKGcHPPMoy8vtYrAk5lILdYE6LTl7rD
+         6DPViuoY00Yit7kYLXqxtw+Jv/qJtyNSQUq09laYICBC8SF/d1reehiYv5bYphpDG12l
+         aDlKmA43kPBplp4teGlBqrolB6UYxzafwdUsodWQQXNgwtK7SibrNvx5yovXv4z/Klnc
+         WdIQ==
+X-Gm-Message-State: AB4q+uGWZ+dBMkWNGv9bJ+Ez/QQdd3HnzyKmW0E7jsHHk74e4lCHFrEj
+	E5zkMb/k6xtehBV3PInH1n1rj2o2Q6I6Acp2uwlkFJY0nToJcyGLeOVzKZn7BA==
+X-Gm-Gg: AZFdTZepYg+j8X2KSDuC3XF33BBEbqIqm5hzYvN5+0Tdi5VyjEhujkcfkLHdZEB/PEa
+	ZupcxKVo8f9aYW1YRyr0uA42zAeG3Fa2bj6g08SFvsLoQg33ko+qwF40ynTlkXsdScrTbV8XVFi
+	uHww4XQx1VGf2AElAS+5laWKzojMpmEwdtVUqT3UWXxtN8hnw85NecoqwUpHUpZS1gyJ37ZVh7Y
+	hQIHddkD3jZq8g0wYZyTK5rc90MI3uRL88x/KmdlrMycEyqUYteoEA8CjNgIHPf9NMwIzVbkjKz
+	lLdsLc0NpAEodoTY8tGWyQ+x388O1yFB/xnu8VTL8upe9yQmJ/4Esiv3ncybunLSFgHcrAHSXrs
+	7sdRpLOwT0Bu2WbS6mfSnsm9InWO1nqzKz0DHTPMKK8pzdkl7lnNdfpqo0Pwc700s/mTyizHMwT
+	menLw94IVZpB4RnBZR6jI7qYpZX8Ddt4NPxm15kPasdDvSP8vv43GNMKhUhodNvkpZxxxJZzIFS
+	BxKGz+q63KKI5tL3HNipIhimP+T8yHe/AqF9K23pvFVhCd4iacDf3ON6NFQsiNwdy8PgF2zotNl
+	Ecf+EcaFdlIav7RPY0PlPW1auOwOAQ==
+X-Received: by 2002:a05:701a:cc4f:10b0:1a4:c892:b14f with SMTP id a92af1059eb24-1c9b8188813mr2281863c88.29.1797961566314;
+        Tue, 22 Dec 2026 09:46:06 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33569833c88.9.2026.12.22.09.45.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33569833c88.9.2026.12.22.09.45.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:45:54 -0800 (PST)
+        Tue, 22 Dec 2026 09:46:00 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Simon Horman <horms@kernel.org>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -89,6 +88,7 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
 	Russell King <linux@armlinux.org.uk>,
 	Jijie Shao <shaojijie@huawei.com>,
+	Simon Horman <horms@kernel.org>,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	David Yang <mmyangfl@gmail.com>,
 	Herbert Valerio Riedel <hvr@gnu.org>,
@@ -97,9 +97,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v8 08/12] net: phy: smsc: wait for LAN83C183 power-down recovery
-Date: Tue, 22 Dec 2026 09:41:29 -0800
-Message-ID: <20261222174133.2885567-9-f.fainelli@gmail.com>
+Subject: [PATCH net v8 09/12] net: phy: add helpers for MAC-managed PHY power transitions
+Date: Tue, 22 Dec 2026 09:41:30 -0800
+Message-ID: <20261222174133.2885567-10-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222174133.2885567-1-f.fainelli@gmail.com>
 References: <20261222174133.2885567-1-f.fainelli@gmail.com>
@@ -114,114 +114,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The LAN83C183 uses the generic PHY driver, which returns immediately
-after clearing BMCR_PDOWN. Section 1.11 of the datasheet allows 500 ms
-before normal operation is restored. Starting the Au1000 MAC before the
-MII clocks recover can hang the MTX-1 when reopening its interface.
+Au1000 needs to recover the PHY before enabling the MAC and to stop
+the PHY before gating the MAC clock that supplies MDIO. Setup errors
+and Wake-on-LAN both affect whether it is safe to suspend the PHY.
 
-Add a LAN83C183 driver entry and resume callback. Wait for recovery only
-when BMCR_PDOWN was actually cleared, and propagate MDIO errors without
-waiting. Resuming an already awake PHY does not incur the delay.
+Add phy_init_hw_and_resume() for a stopped PHY. On initialization
+failure, honor the suspend state left by phy_init_hw(). A successful
+soft reset clears that state. If a suspended PHY has no soft reset
+and configuration fails, invoking the suspend callback again could
+unbalance resources such as a PHY clock.
 
-This supplies the PHY recovery delay; it does not by itself fix the
-Au1000 MAC/PHY ordering on reopen. The companion patch, "net: au1000:
-keep the MAC stopped until the PHY link is ready", resumes the PHY
-synchronously before MAC initialization and stops the MAC before PHY
-suspend. Both changes are needed to address the MTX-1 reopen hang.
-Keep this PHY change first so the recovery delay is available when the
-MAC sequencing fix is applied.
+A failing resume callback may have already powered up the PHY. In
+that case clear the cached state so cleanup can try to suspend it.
+Drop the PHY lock before checking WoL, since the driver's get_wol
+path can take the same lock. Preserve the original setup error.
 
-The specific PHY driver must be bound before the MAC attaches the PHY.
-For a built-in au1000 MAC used during early boot, enable CONFIG_SMSC_PHY=y.
-Module configurations must arrange for smsc.ko to be loaded before PHY
-attachment. If attachment falls back to genphy, loading smsc.ko later
-does not replace that binding and the recovery delay will not run.
-MTX-1 validation used CONFIG_MIPS_AU1X00_ENET=y and CONFIG_SMSC_PHY=y;
-the boot logs confirmed attachment to the SMSC LAN83C183 driver.
+Add phy_suspend_for_pm() for callers that can leave a wake source
+powered. Return success when phylib skips suspend for WoL. Propagate
+all driver errors, including -EBUSY from a PHY_ALWAYS_CALL_SUSPEND
+driver. Keep phy_suspend() semantics unchanged for existing callers.
 
-The LAN83C183 and LSI L80227 document the same LSI/SEEQ OUI and model 4,
-so this ID match also binds the L80227 and applies the same conservative
-500 ms delay when clearing power-down. The entry otherwise uses generic
-PHY helpers and does not program SMSC-specific registers. Hardware
-validation is limited to the LAN83C183; the L80227 was not tested.
-
-Fixes: be9dad1f9f26 ("net: phy: suspend phydev when going to HALTED")
-Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
-Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- drivers/net/phy/Kconfig |  2 +-
- drivers/net/phy/smsc.c  | 27 +++++++++++++++++++++++++++
- 2 files changed, 28 insertions(+), 1 deletion(-)
+ drivers/net/phy/phy_device.c | 64 ++++++++++++++++++++++++++++++++++--
+ include/linux/phy.h          |  2 ++
+ 2 files changed, 64 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
-index 30e9d22c8d1a..10466b2574eb 100644
---- a/drivers/net/phy/Kconfig
-+++ b/drivers/net/phy/Kconfig
-@@ -421,7 +421,7 @@ config SMSC_PHY
- 	tristate "SMSC PHYs"
- 	select CRC16
- 	help
--	  Currently supports the LAN83C185, LAN8187 and LAN8700 PHYs
-+	  Currently supports the LAN83C183, LAN83C185, LAN8187 and LAN8700 PHYs
- 
- config STE10XP
- 	tristate "STMicroelectronics STe10Xp PHYs"
-diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
-index 48487149c225..c0713017e54b 100644
---- a/drivers/net/phy/smsc.c
-+++ b/drivers/net/phy/smsc.c
-@@ -13,6 +13,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/delay.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/mii.h>
-@@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index 06c5a8c8cc2a..a6720ce35870 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -2085,7 +2085,7 @@ int phy_attach_direct(struct net_device *dev, struct phy_device *phydev,
  }
- EXPORT_SYMBOL_GPL(smsc_phy_probe);
+ EXPORT_SYMBOL(phy_attach_direct);
  
-+static int lan83c183_resume(struct phy_device *phydev)
-+{
-+	int ret;
-+
-+	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* The PHY needs up to 500 ms to restore operation after power-down. */
-+	if (ret)
-+		msleep(500);
-+
-+	return 0;
-+}
-+
- static struct phy_driver smsc_phy_driver[] = {
+-int phy_suspend(struct phy_device *phydev)
++static int phy_suspend_internal(struct phy_device *phydev, bool allow_wol)
  {
-+	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
-+	.phy_id		= 0x0016f840,
-+	.phy_id_mask	= 0xfffffff0,
-+	.name		= "SMSC LAN83C183",
-+
-+	.get_features	= genphy_read_abilities,
-+	.suspend	= genphy_suspend,
-+	.resume		= lan83c183_resume,
-+	.set_loopback	= genphy_loopback,
-+}, {
- 	.phy_id		= 0x0007c0a0, /* OUI=0x00800f, Model#=0x0a */
- 	.phy_id_mask	= 0xfffffff0,
- 	.name		= "SMSC LAN83C185",
-@@ -887,6 +913,7 @@ MODULE_AUTHOR("Herbert Valerio Riedel");
- MODULE_LICENSE("GPL");
+ 	struct net_device *netdev = phydev->attached_dev;
+ 	const struct phy_driver *phydrv = phydev->drv;
+@@ -2098,7 +2098,7 @@ int phy_suspend(struct phy_device *phydev)
+ 			      (netdev && netdev->ethtool->wol_enabled);
+ 	/* If the device has WOL enabled, we cannot suspend the PHY */
+ 	if (phydev->wol_enabled && !(phydrv->flags & PHY_ALWAYS_CALL_SUSPEND))
+-		return -EBUSY;
++		return allow_wol ? 0 : -EBUSY;
  
- static const struct mdio_device_id __maybe_unused smsc_tbl[] = {
-+	{ 0x0016f840, 0xfffffff0 },
- 	{ 0x0007c0a0, 0xfffffff0 },
- 	{ 0x0007c0b0, 0xfffffff0 },
- 	{ 0x0007c0c0, 0xfffffff0 },
+ 	if (!phydrv->suspend)
+ 		return 0;
+@@ -2109,8 +2109,30 @@ int phy_suspend(struct phy_device *phydev)
+ 
+ 	return ret;
+ }
++
++int phy_suspend(struct phy_device *phydev)
++{
++	return phy_suspend_internal(phydev, false);
++}
+ EXPORT_SYMBOL(phy_suspend);
+ 
++/**
++ * phy_suspend_for_pm - suspend a PHY unless it must stay awake for WoL
++ * @phydev: PHY device to suspend
++ *
++ * Like phy_suspend(), but allow the system to sleep when phylib keeps
++ * the PHY awake for Wake-on-LAN. Drivers with PHY_ALWAYS_CALL_SUSPEND
++ * still get their suspend callback.
++ *
++ * Return: Zero on success or when keeping the PHY awake, or the error
++ * returned by the PHY driver, including -EBUSY.
++ */
++int phy_suspend_for_pm(struct phy_device *phydev)
++{
++	return phy_suspend_internal(phydev, true);
++}
++EXPORT_SYMBOL_GPL(phy_suspend_for_pm);
++
+ int __phy_resume(struct phy_device *phydev)
+ {
+ 	const struct phy_driver *phydrv = phydev->drv;
+@@ -2141,6 +2163,44 @@ int phy_resume(struct phy_device *phydev)
+ }
+ EXPORT_SYMBOL(phy_resume);
+ 
++/**
++ * phy_init_hw_and_resume - initialize and resume a stopped PHY
++ * @phydev: PHY device to bring up
++ *
++ * The caller must serialize this with other power transitions and keep
++ * the PHY state machine stopped. On failure, try to suspend the PHY again
++ * before the caller removes access to the MDIO bus.
++ *
++ * Return: Zero on success or the original setup error.
++ */
++int phy_init_hw_and_resume(struct phy_device *phydev)
++{
++	int ret, err;
++
++	ret = phy_init_hw(phydev);
++	if (!ret) {
++		mutex_lock(&phydev->lock);
++		ret = __phy_resume(phydev);
++		/* A failed resume may already have powered up the PHY. */
++		if (ret)
++			phydev->suspended = false;
++		mutex_unlock(&phydev->lock);
++	}
++
++	if (ret) {
++		/* On init failure, keep the suspend state left by reset.
++		 * Checking WoL can take phydev->lock.
++		 */
++		err = phy_suspend_for_pm(phydev);
++		if (err)
++			phydev_warn(phydev, "failed to suspend after setup error: %d\n",
++				    err);
++	}
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_init_hw_and_resume);
++
+ /**
+  * phy_reset_after_clk_enable - perform a PHY reset if needed
+  * @phydev: target phy_device struct
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 21afc2082b17..64069320e853 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -2190,7 +2190,9 @@ void phy_device_free(struct phy_device *phydev);
+ void phy_device_remove(struct phy_device *phydev);
+ int phy_get_c45_ids(struct phy_device *phydev);
+ int phy_init_hw(struct phy_device *phydev);
++int phy_init_hw_and_resume(struct phy_device *phydev);
+ int phy_suspend(struct phy_device *phydev);
++int phy_suspend_for_pm(struct phy_device *phydev);
+ int phy_resume(struct phy_device *phydev);
+ int __phy_resume(struct phy_device *phydev);
+ int phy_loopback(struct phy_device *phydev, bool enable, int speed);
 -- 
 2.53.0
 
