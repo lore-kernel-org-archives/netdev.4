@@ -1,59 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907206;
-	b=iYOw4c5kAd9mSkM8aBsshPbkfQYF/2+aR5H36H18rxEOU5lt2YAv1ZdMGDRWwcIsmCvC
-	 XZ9LvpgM3ftbr3EL1eqwz+LFc/a3IJtmZIZ2bGBpGcH4jEVq4a2gWW/A04CMZWjQOdTK8
-	 Y6yJhdyjDtykfdNbFRxOkn3uNADvqczuL/VjRlmkcHPpyJCSREnZIkkWkA0yF8QuVsTUI
-	 CqnBIe2iELDqmo3qC7dvofufeDUQ4Cn4DVJ+xszLSmJ8g7lEpU8d9UjCm3zzm2AtozNUK
-	 vSLwRHtr1ByLB2aE0VtHi4qeuKAmrI4eXLEUiD6FxWfDllS12f9N3udkS/F0Q3qcdZQ==
+	t=1797907207;
+	b=gXSFVw0EQTID+cUe7K1JClcOrBythG99kq71SQn4JdrFGv5dc54Mb01dxSTRIIv7y72p
+	 FmoFxpFS/eQonJRUgjO6CVlLtAVIpTiGd1OXL5vquY/JvyKZncgDNigkjHcRjThH3qEES
+	 xf2fK2QdHMj2gg9pBE25rdWzSvY7pyibZ0R3DlxP9l/0mSSEqphPbaCIdoVIipQ2zsR6U
+	 uYUSEsLfRd++1+PBdVtWHOwnSHLfy5xY34cJHZrVOuLB5Ldk5zb/5QYvMGhu2DqF37sGy
+	 cuHrSs+wUJtwl/IQx7N98MbpGgcQaQscR4fzdNytsgBt7AocGhyqLPsbeCtZhcGos5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907206;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=G8NPKg/GzP2ZoEUg6mbJAKRznIpu2kx8vPDnw0Uhjzk=;
-	b=t/akkXlu3fjKQV4KVs7vwH3DttA4uwb6FxTCED1ZlyHzfkYqnN4eFJKVERkIU3h0maP1
-	 9DS3zo7JOc4yyLdKca+JfshHOWRDEsYLYUsU2UmabT/Jikr2+EovxkICjrHI4qx1sxVcT
-	 yAtF4EntrLMmBIXg8CTfONU/kgMSO6eeoHwdJOO7DHS7Gzx+clEGuiiBoYNc7rEoqkhpO
-	 e+rfBaZG+mWtVJMHkW6PQIL6SoK8tSc24QjQw5C42DndW+kZwHJCHaKi9BWHOa52yAebX
-	 v2eiQs/L9jQvJy8GncO7yiSNpjZIla5dpSZLpgUg3W+90NMmnNtXN84EmxNnMB+kdbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907207;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fFquKwFK4zNeA3WmaZNnaW4fvyXloL+rSwDH58IOq2s=;
+	b=NvnwdZUYFB7GXH2aS1uGGq64IfzCQoYMmsoAe4jPcIWWXDy6CG5umzdx36VhbLyQ8gaX
+	 Q5yFIN/eHU8ZC3V08sAb/lIXkExSXkCrZabiMpG6OBED2nDJvz8Pnay2K7USQwWSfiDQf
+	 4Ffay0C5Ml74yTcrOghrpATbr0Bkc6FhF9WzTM6nVu4OpfqO1l3uOBfYsGjbyslTpQRP1
+	 8kKeFdmqAT99bUqHjsIiP+9sbAm2O0yX4N+xkoY/TuqP6eGS6CN/EZtM6ulHLwysRPIVP
+	 2qXgpAMHxp+4L7BBODNd1JDVihumI3ADc8R3Ygf7htRKDJuZT7Qht068m2oowduvPfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX9tsEaz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UMrHEM1S;
+	arc=none smtp.remote-ip=91.218.175.224
+Received: from mta0.migadu.com (out-224.mta0.migadu.com [91.218.175.224])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6717606A33D;
-	Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C574606A682
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C574606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX9tsEaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281971F000D9;
-	Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797907206;
-	bh=G8NPKg/GzP2ZoEUg6mbJAKRznIpu2kx8vPDnw0Uhjzk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FX9tsEazMhfYof6qihP2l+QM4bZd8vZSrm3XjyqwJ+bpoS9vMWcEbBg/067vfCaYL
-	 wBusiuMud0lkY0H3Mw2FVoSGHgspiZySgDJgLW7Px2/yMj4xhIXfwnoSsjbunoI2v4
-	 GjyIuw3CTMJtNwma5/sZr5MYj4OySiiayhhBU/zAiVHNOlsQAnN8fb7OCoAvdYPCVr
-	 Gs66rxKGufx/RH66Jdfpsvt5lCqLa2E623Cgb1+DpSqfXVtKuPXnjYUZgDViwyo9Ql
-	 Y7Yfhi3PX4G+bo7Dsbuj+ewAR9Tsrc8z9mcTq7oVV75L/CvBa5ruQTYEKG5fX1S/2d
-	 lWC+2obeI4R4g==
-Subject: Re: [PATCH v6 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on
- VXLAN encapsulated packets
-From: netdev-bot+sashiko@kernel.org
-To: lvjunyu@cmss.chinamobile.com
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
- coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 22 Dec 2026 02:40:05 +0000
-Message-ID: <179790720566.3133.16978575382806044617@kernel.org>
-In-Reply-To: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
-References: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UMrHEM1S
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=a7AxRN0MLGnNQyEYYQXY+BP4LG9ItLTXTMi5rJPik4g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797907205; v=1; x=1798512005;
+ b=UMrHEM1StImqghZYeCX2KBuv6uw2UcKh1TXxf/5hAZ1WZ3+g3cjlJYB94x9DGXNAhVODJ2DZ
+ mCV/BqI2E2u7UD4fWC8dud3UMYnCqs3NLmb5x9157zxFfTaBSNAx+4dN88jhpqz7MyTObRP3hdf
+ FBIrcyscFsBTVKI1oTChx//s=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e73d9296005f8e72;
+	Tue, 22 Dec 2026 02:40:05 +0000
+X-Mizu-Trace-ID: e73d9296005f8e72
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org,
+	idosch@nvidia.com
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	David Ahern <dsahern@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>
+Subject: [PATCH net v3 2/2] nexthop: fix NULL deref during IPv6 nexthop replace
+Date: Tue, 22 Dec 2026 10:39:39 +0800
+Message-ID: <20261222023941.117998-2-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222023941.117998-1-jiayuan.chen@linux.dev>
+References: <20261222023941.117998-1-jiayuan.chen@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,150 +74,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+An IPv6 route being deleted is unlinked from f6i_list first, but its
+nexthop is still read afterwards for the delete notification:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+  CPU0 (RTM_DELROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  spin_lock_bh(&table->tb6_lock)
+  fib6_del_route()
+    fib6_purge_rt()
+      list_del_init(&rt->nh_list)
+                                      rtnl_net_lock()
+                                      replace_nexthop()
+                                        fib6_check_nh_list()
+                                          // old->f6i_list is empty
+                                        replace_nexthop_single()
+                                          old->nh_info = newi // IPv4
+                                      rtnl_net_unlock()
+    inet6_rt_del_notify()
+      rt6_fill_node()
+        nexthop_fib6_nh(nh) // NULL
+        fib_nexthop_info()  // NULL deref
+  spin_unlock_bh(&table->tb6_lock)
 
-- [Medium] netfilter: nf_nat: toggle ip_summed in __udp_manip_pkt()
-  instead of net/core
-- [Low] The commit as applied has no Signed-off-by trailer.
-- [Low] The new comment in __udp_manip_pkt()
-  (net/netfilter/nf_nat_proto.c) says that 'LCO skbs carry a complete…
+An empty f6i_list does not mean no IPv6 route is still using the nexthop.
+The delete holds tb6_lock, so call synchronize_net() before the nexthop
+is changed from IPv6 to IPv4, to wait for the in-flight delete.
 
---
+This predates the RTNL removal: a nexthop route can also be deleted
+without RTNL by the GC, e.g. "ip route add ... nhid 1 expires 10".
 
-netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Fixes: 7bf4796dd099 ("nexthops: add support for replace")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+---
+Sashiko AI review worried this synchronize_net() runs before the replace
+is validated, so a replace bound to fail (e.g. an IPv6 nexthop replaced
+by a group with an IPv4 member) also waits one expedited grace period,
+and that an unprivileged loop of them could stall the whole host.
 
-This patch changes __udp_manip_pkt() so that it detects when the UDP check
-field is not the CHECKSUM_PARTIAL offload target. This covers LCO
-VXLAN-encapsulated packets and UDP headers embedded in ICMP errors. In that
-case ip_summed is temporarily set to CHECKSUM_NONE, so that the address and
-port deltas are applied to a complete checksum and not to a seed.
+I tested it: flooding such failing replaces is no worse for the rest of
+the system than flooding failing replaces that take no grace period, since
+both are serialized by the rtnl they already hold and the grace period
+mostly slows the caller itself. Keeping the form Ido reviewed.
 
-> Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
-> Cc: stable@vger.kernel.org
+Sashiko also noted that fib6_check_nexthop(old/new, NULL, NULL) runs
+NL_SET_ERR_MSG(), which traces netlink:netlink_extack before checking
+for a NULL extack, so a plain IPv4 replace now emits a bogus "IPv6
+routes can not use an IPv4 nexthop" trace event even when it succeeds.
+That is only a trace artifact with no functional effect; kept the simple
+fib6_check_nexthop() call rather than open-coding the family/has_v4/fdb
+checks.
+---
+ net/ipv4/nexthop.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-[Severity: Low]
-The applied commit seems to have no Signed-off-by: tag, since the message
-ends at the Cc: stable line above.
-
-In the posted patch the Signed-off-by: line comes after the first "---"
-separator, below the v2 to v6 changelog and the lore links. git am treats
-everything after the first "---" as notes, so it dropped the sign-off along
-with the changelog.
-
-The follow-up commit "netfilter: nf_flow_table: Fix stale outer UDP
-checksum in the fastpath" also has no Signed-off-by: in the tree.
-
-Could the Signed-off-by: be moved above the first "---" and the series
-resent?
-
-> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
-> index 64b9bac228eae..eefa4ed8fbdf9 100644
-> --- a/net/netfilter/nf_nat_proto.c
-> +++ b/net/netfilter/nf_nat_proto.c
-> @@ -54,9 +54,26 @@ __udp_manip_pkt(struct sk_buff *skb,
->  		portptr = &hdr->dest;
->  	}
->  	if (do_csum) {
-> +		/* LCO skbs carry a complete checksum despite
-> +		 * CHECKSUM_PARTIAL, as does any check field that is not
-> +		 * the offload target; temporarily flip it to CHECKSUM_NONE
-> +		 * so the helpers update the complete checksum.
-> +		 */
-> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-> +			   !skb_is_gso(skb) &&
-> +			   skb_checksum_start(skb) + skb->csum_offset !=
-> +			   (unsigned char *)&hdr->check;
-
-[Severity: Low]
-This isn't a bug, but is the comment accurate for GSO UDP tunnel skbs?
-
-The comment says that any check field that is not the offload target holds
-a complete checksum. For GSO skbs, udp_set_csum() in net/ipv4/udp.c writes
-a pseudo-header seed into the outer header instead:
-
-net/ipv4/udp.c:udp_set_csum() {
-    ...
-	} else if (skb_is_gso(skb)) {
-		uh->check = ~udp_v4_check(len, saddr, daddr, 0);
-    ...
-}
-
-udp6_set_csum() does the same. In both cases csum_start still points at the
-inner transport header. So the outer check field is not the offload target,
-but it holds a seed rather than a complete checksum.
-
-The predicate handles this with !skb_is_gso(skb), but the comment does not
-mention the exclusion. Only the commit message does.
-
-Could the comment be narrowed to non-GSO skbs, or say why GSO skbs are
-excluded? Otherwise a later edit that follows the comment might drop the
-!skb_is_gso() term and corrupt the seed that the UDP tunnel GSO
-segmentation path relies on.
-
-> +
-> +		if (lco)
-> +			skb->ip_summed = CHECKSUM_NONE;
-> +
->  		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
-
-[Severity: Medium]
-The commit message already names the root cause. In net/core/utils.c,
-inet_proto_csum_replace4(), inet_proto_csum_replace16() and
-inet_proto_csum_replace_by_diff() look only at skb->ip_summed to decide
-how to treat *sum. Under CHECKSUM_PARTIAL they assume *sum is an
-uncomplemented pseudo-header seed. They do this even when sum is not
-the field at skb_checksum_start(skb) + skb->csum_offset.
-
-Flipping skb->ip_summed to CHECKSUM_NONE around the helper calls in
-__udp_manip_pkt() fixes only this caller. The follow-up flowtable patch
-repeats the same toggle in nf_flow_nat_port_udp(),
-nf_flow_nat_ip_udp() and nf_flow_nat_ipv6_udp().
-
-The other users of these helpers still corrupt the outer checksum of a
-locally generated LCO VXLAN or Geneve packet:
-
-  - tcf_nat_act() in net/sched/act_nat.c
-  - update_ip_l4_checksum() and update_ipv6_checksum() in
-    net/openvswitch/actions.c
-  - bpf_l4_csum_replace() in net/core/filter.c
-  - ila_csum_adjust_transport() in net/ipv6/ila/ila_common.c
-
-nft_payload and the IPVS UDP SNAT/DNAT handlers open-code the same
-ip_summed test.
-
-This file has the same gap. tcp_manip_pkt(), icmp_manip_pkt() and
-icmpv6_manip_pkt() make the same nf_csum_update() and
-inet_proto_csum_replace2() calls without this check. A TCP or ICMP
-header embedded in a CHECKSUM_PARTIAL ICMP error is the case the commit
-message cites for UDP. Isn't its check field also not the offload
-target?
-
-The effect is a bad L4 checksum and drops at the peer, not a crash.
-But the patch is tagged for stable, so the per-caller toggles would
-spread through stable trees and become redundant once the helpers are
-fixed.
-
-Could the helpers in net/core/utils.c be fixed directly instead? They
-could check whether sum is the offload target before taking the
-CHECKSUM_PARTIAL branch.
-
-If the caller-local approach stays, could the target pointer comparison
-come before !skb_is_gso(skb)? As written, every CHECKSUM_PARTIAL skb
-reads skb_shinfo(), which is on a separate cacheline. That read happens
-even in the common case where hdr->check is the offload target and the
-comparison alone would short-circuit.
-
-[ ... ]
-
+diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
+index 42e55b5a755e..829f5b4f7951 100644
+--- a/net/ipv4/nexthop.c
++++ b/net/ipv4/nexthop.c
+@@ -2617,6 +2617,14 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
+ 			return err;
+ 	}
+ 
++	/* An IPv6 route unlinked from f6i_list may still be in use, e.g. for
++	 * the delete notification. Wait for it before 'old' can no longer be
++	 * used by IPv6.
++	 */
++	if (!fib6_check_nexthop(old, NULL, NULL) &&
++	    fib6_check_nexthop(new, NULL, NULL))
++		synchronize_net();
++
+ 	if (old->is_group)
+ 		err = replace_nexthop_grp(net, old, new, cfg, extack);
+ 	else
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217112931.303806-1-lvjunyu%40cmss.chinamobile.com
+2.43.0
+
