@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920588;
-	b=yqeK4gXXMSpUCULOpueSdNmmm3lCqaRFRQzA0hdj5hLRnMSIQVWz6wzVhPC41hXM1J0O
-	 PuJj3EKTTky+WQo9TI+rn5/YaLQC+ChbMSKHzyyAG8fiaKBofm/c1Mrl8gDqZUWJ9O4Ie
-	 BVaxEZgG00Hs55Y2BrpKEbIYwEE733LOQZEmcOdUjqUpl1xyY35UIUP+xrmFinC5r1h0u
-	 c5qv810FGcNfx3CccoB9NpZDwjwXbU0KOGfZmvtbYNr8p5aIJoZHxPEXJYmSQ+oe2xUdo
-	 GnGcnx4Eq7c7o95ubwV8FGonmibaXZRifWt4r3LTJGJf/yIAgWzxkfJqcSkICLrQnhA==
+	t=1797920746;
+	b=A6pGYiJ/lmGhaAKeF/JhqoKYLtSNxTHwmYoRF6kVJj6OqSv59C5T8alldQE1SvzVkdC+
+	 ZS/xXSnT6da7NcBlPnXPb4Iu//brBEANQOnMgaeJNQE1Qh9kLnZN3h4PYe6cKMX5q+yVH
+	 VgArrRx6bY7SfxJfarado1H9ZOXwAeGx6ORrVekHO2lSg4UJWqJ/ewL6jNtRA431ISVK9
+	 IL6oL/QY0OuAB9PBZurGWeyNhZMZCupPn/4SrzAFV3EqFh82BmCojD8GG2TbsN0XmDLyg
+	 8nJ46y8/HYqFE4m4/LfNCY0bm1ZjHBou3dThe4bBj4krSUzTlW0epLM5umxlggv8uCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RTJu3oc1+N9EcrNTwQ/yTDj3yqiMz2grl/WDdtpJukA=;
-	b=Bbv4/fBWInmXdbgxoOOppTr25xJW1vdayEKBFyeTm1w9jeCGhxRU1LuuIfhn402nxiQB
-	 eaTqllnwMRU7cWbH7w6oMsZHRU8oRGlcvfzafRfgZeH5uMEZsesm0vt/uiavRD8+BA+B6
-	 vxTe4TAvcmSIIU2kB2eWJB0Uh/XbGpVOOZzAKII6J7ZpzAttRj2AvSJfdy+Y4pV5oG2Ko
-	 08FmiZnfbIQ+38KTHaR9/H9EboGOZMnSvqGZnSGVV6eIgXBSelLaorvfhx+xM0I2aqG29
-	 7ufPmeRoTrFmUyN1KDbTaaK2RvQrbGQNnkh2iu2suc7iSi5d/cQDHtq3pxRIr33gEDw==
+	bh=M/TfxZDogFYTQUtWqo0GX+oOA2PYhRLat3BHX0FNWQA=;
+	b=44nhUO0p9/UCrJXfCFvJNnyx9fh4sBptalRGYRdCrYmE1aQaOiqe9MvBhhFc5iUJR6yC
+	 dJlB+LeadIktB4VkMGN5bd4MCmCQyNjI/Byg+7DtKXNKZfLCg4D348h/GBJo1MpBQBwIw
+	 hDIPmOBEctqo/qPop18c0ZM1RuoQFUERxPbyd+ZkBWnnNeOqyWVrseeJD87HFfBdsp3eY
+	 iVRwMJr0XFKF3kbOhR91XK5CBUL6AM3g0Ha0z23yBNVVWEbfAqa49sfA9Xb3/9NlZfm/4
+	 YlTWnPjfY2vYR1e90v0TCZLSLI15pTAtaJXK50X5h/e+BcBGAGS8KbN43Vapq5aSVlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjsyANFs;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dmarc=pass header.from=nebusec.ai;
+	spf=pass smtp.mailfrom=nebusec.ai;
+	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=BUPY5zWV;
+	arc=none smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD303606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 06:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD303606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3CF606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 06:25:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjsyANFs
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso538227c88.1
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:23:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=BUPY5zWV
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-6820c8356e4so488307d50.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 22:25:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797920587; x=1798525387; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RTJu3oc1+N9EcrNTwQ/yTDj3yqiMz2grl/WDdtpJukA=;
-        b=wjsyANFsvmZOkSHwLlOQboy8QfVJ+Ic5xYtxlETow5m0705rUkN8hujiqwK0u8hblB
-         4LwZV8MpjxpWn8eZGDxJ6hBr9FVV9Rzpn+pKY40PMcWjS57/OBSMdGz3cfc9XUNRkZUd
-         tA8PP3Zrqvx/pnzi+78jprLrNncLioNktrhsD9Tl2AWe5hnIXJf0kY9wAUzqCObQSrkg
-         uijCiikJfjswcxJqP6sRc+OvPHWnvZYNqVsyo4RuCW1MmeJs0Rj2ujbdQNcMrzUJ7gYE
-         UBuopjrDFEWmak3sWhJBcjwZAkEo+XzvhjMPi2SEk/94InOD537I1+W3syaaFyH/KN+j
-         I7ww==
+        d=nebusec.ai; s=google; t=1797920744; x=1798525544; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M/TfxZDogFYTQUtWqo0GX+oOA2PYhRLat3BHX0FNWQA=;
+        b=BUPY5zWVlM50hxUqCdUrQdAX4Gnsow9w9ccx+hUEG2pcP5zwbXefbQkX/kjIqSEJp+
+         P6vukbNbzvXncK5GyC8kHTsSZCE/1/0yU4t6XFNad3MI0BBzJ21JPNlNTQqlR6khKatT
+         3+qdvb/dnjPCqhTJpus1y+AFeM+yyQbglh+Xh+86oi9LL/EQkuii3noGw4qio+hYLZHu
+         u06Oa9PtJvqGhqk8vTjKO0D6TrMHOb4NhVGLt3GmFlEuulBDYNc7D3olMgNi0Bbj7uV4
+         zIxTdoVXE7JLFtpSCWlfVPOpwH46NEagMtSap1X5kAYBqxWzC+XJAZYXR9RB2GGUUsjQ
+         pKCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797920587; x=1798525387;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797920744; x=1798525544;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RTJu3oc1+N9EcrNTwQ/yTDj3yqiMz2grl/WDdtpJukA=;
-        b=zPMZd3k5FAe8ZWnpnMjPuRptv4piLG5YMBOXkbmOzg90XIb5jVe5ZXKcMD/JWh0z0k
-         vbWu3XQR1KTOxVz/J3uq/zVEJS4sHnDgjed6VvQLRIDW4Uk20IYAc8gEs7lLA6wh1ZQt
-         oBDP8SsvzxJfb7ZZ5YCWmmroTNP3zkatC0s8PhI+rXhjHAetcmOfN1mQBe0IcqU98lON
-         /b7enk17x9Bh04JdHGyWhnROV1KjBckjo0Qby8QCCw6nLIVFpvrmiI7foGa5i2gzaXE7
-         PbZ8llWZx40p4DFpr8aFID6ZV4gbkBDjMvvRW7LScO2uuThMW7S3sii1a6PvzyL1h0Lw
-         qFtg==
-X-Forwarded-Encrypted: i=1; AL+hErEYC8eW5E7wc6WAR+9fFf3mQWVSiKg5xm/mM+T5pyezq06vDGXHdN0ipM3g7h3QllSPE1l4lrY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFetyu43IOZGy2SM+Qqfg1Q6ah2O4XtoyLKfm4dm1MCv5ohgI6R
-	ASOj1/VyhV3HEDRo+Bn5/o12o9XEcFBw5dCxz6t2ay7WM5JTDLZ1TmY+
-X-Gm-Gg: AZFdTZcNfIlajglNab4f4e+zTpsTqbO1sZKAimqRKskW7p9kRUit5WV9siFbNwiIjv+
-	65HygCllHFZK02HsN+UUeJObOPRB8QGlglnXH2i+sNel1xkabBTcke4BJXuI1uDkxfPIVuk340f
-	vaGA6GV0kfJH6flDA47r/RYqfsyUqBsKEOS8knAbOxmuc/LA/2MEiQboB/26pnrV7N+mb8jT8W7
-	r0bZVWJo/goi3m/LxgZyO6hbpDfJWVQTBVogDwjdJnGh0zZr/zP+aZG31JPzUOwdPLVmCUtjsK+
-	BWnI34r769f9RGK6u2Qg7JS0DSAq8sFaM2P65cJmVCIeRHHYbnoXxoGH765Nd77JaTr+FPWhbct
-	+R3ogSu50wPk4+JdKBJ1gE82UKHYaYPWfevVKMT2u6LAyx0PUE5oPWPi9qk2haL3q2yqy2TqvaK
-	1TVqWchJHhoMc52R7hf+JsaxtSW5T+ZMT8f6x9QBofQ5D3xdJAzBnNtuJj8guOPxriMjhaHzc6J
-	nch6cFFFF8fAfj9wWMqvCAW+wUm5z96VZSZXOUDjUG4u3LDMQmDf6NIcPxN+eXDpM7qI+t3Cbpf
-	lGk6OJ1yuZrh27uDcCTy3PylOM6A226DBFUoukGssMqBS/Km8FaHLfI8t5n3/eO/AsaU9RPbV4x
-	COjoVXt6mRjseNeoTiSYSWuc5
-X-Received: by 2002:a05:701a:cb89:10b0:1b5:5699:6703 with SMTP id a92af1059eb24-1c9b7132df2mr1138168c88.17.1797920586738;
-        Mon, 21 Dec 2026 22:23:06 -0800 (PST)
-Received: from lattop.tailc8f45f.ts.net (pc-132-5-241-201.cm.vtr.net. [201.241.5.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm32407764c88.10.2026.12.21.22.23.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 22:23:06 -0800 (PST)
-From: Ivan Fedyunin <ivan.fedyunin@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	intel-wired-lan@lists.osuosl.org
-Cc: Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH iwl-net] e1000e: add Dell Latitude 5450 to disable K1 list
-Date: Tue, 22 Dec 2026 03:23:00 -0300
-Message-ID: <20261222062300.62173-1-ivan.fedyunin@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        bh=M/TfxZDogFYTQUtWqo0GX+oOA2PYhRLat3BHX0FNWQA=;
+        b=CRclIjADd8ie0MeGd15YtwkvSd0tjJr+9hOTNneP0L1YlgwNDxOGbM0BT3jiu3y4db
+         4V34FtySL9slCghRVu3x2it0mTwTL2zHW7wT5fFmFtOpfk3p78XAVqvREMMUKkWPJ7BD
+         E+sRQhOIjUJMihbmyv8BCOKo7w4JeM9+bSK4gI3NMnCB6Dl5iBnFuzDQGU881bdWkcPL
+         4G6TrJuFYKR8Ej3NgWiIhHArZum3Cy02HPg2GNY6mI9um4SxFG/aS5akIveu4Z5R6Lck
+         os0mdgsUU80EHZ+XCxHqczOs7c1WJS/SsMu0uQHn9ZPcYVJpNH6CRNpTyK9CMtq6oNUx
+         O25A==
+X-Forwarded-Encrypted: i=1; AL+hErFNcxlmsKsm17PIjHMtESYHlOufmYyGmf4/C5bFcaHVnzGEHC02QE+vHGzZX98hRMEhX/oXkh8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH11E/jCRUVchKMiQ4iCTsgiyhMyfFF3DRSNiHC2q8bcTdTsSwr
+	ha3jImsTsP5ll2E/esAtueXgCd1aWK7Bt+zndUfzjxsxkUh/0p8yPEBnxOa9oDpHcyte
+X-Gm-Gg: AZFdTZdjnYH56JILpy0DgVL6X8iFLN1rEykerGPQhjfHJR+zqENaSIuD9lwewYfOfA7
+	aVveA6juFuLfH/YBjf/bXIsIUGfed6rAc6peBRERXYVQlGFM2y+AL9XVvXQA7VEy5lwFwwogNJr
+	mlgpN0UAD0EbMbNNGtiVFB05gcIkzWlmgyWv52Vqh8AjPR3jhzmZanMtF207FgApuw7SS+uInWc
+	HRd5u0qZYPiYCJnkp+nlYtNfAk0Y++iHRAmH8D1wIIMsLX8rKcUp/RtmSh/INc9uYK7l8KVs8xf
+	otjewWIKqpso+cueVHWDdFAJvKpFegxWxIUMOnL/NZU/RW20ml7mRnMFnkMjkUJ0zUeqglg2jfj
+	Xa4MBqdxiKy299+l+OfI9PaqFaUyB70+FfBM94VAuOGcacwH9f79JAZRb6J+Ve+SUzS0sMDMLCE
+	zPlCUcfGZeJSSCOPOCcHGm20nYKIseRwmiXZQq8g2Ur4rRR74H9AM9Txurg15Flq650nr6YHC1x
+	B3rsgBpw2txmvTzZVcVlDTz3oFBZGNjHObciB12Vp0O5yjQeGw9/etp6NjBis9wDIhyIoO7Fiil
+	S7Fow8A3V5FGHB0gnSPAWWEgQ/5RMVPe87cMOTzw+P8fnjFc7qNJmZgNrPeGKzGX3jHmottNJVR
+	fXZODQvXGpx34IJeZPTMWZfiqeA8zMz03/kM8cBB2J5ifXlBOfA==
+X-Received: by 2002:a05:690e:118a:b0:680:cdc7:b7e0 with SMTP id 956f58d0204a3-6820eb84163mr291234d50.87.1797920744387;
+        Mon, 21 Dec 2026 22:25:44 -0800 (PST)
+Received: from [10.147.101.252] ([63.195.233.244])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e9f0865fsm2678686d50.11.2026.12.21.22.25.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 22:25:43 -0800 (PST)
+Message-ID: <5bec0a2a-8bce-4377-896b-9d75d0159d48@nebusec.ai>
+Date: Mon, 21 Dec 2026 22:25:41 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,56 +93,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/1] ipv6: validate prefix lengths in
+ rtm_to_fib6_config()
+To: Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Ren Wei <weir@nebusec.ai>, netdev@vger.kernel.org, dsahern@kernel.org,
+ idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org,
+ willemb@google.com, horms@kernel.org, x24n8t@gmail.com,
+ Jason Xing <kerneljasonxing@gmail.com>
+References: <cover.1796818005.git.x24n8t@gmail.com>
+ <8468be3cf8e303e39beda19b0f35e43aa40c8747.1796818005.git.x24n8t@gmail.com>
+ <a2ff251b-292b-4517-8203-c934b4c7ce7f@redhat.com>
+ <20261219072006.116a4691@kernel.org>
+Content-Language: en-US
+From: Yuan Tan <yuant@nebusec.ai>
+In-Reply-To: <20261219072006.116a4691@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The I219-LM [8086:550a] in the Dell Latitude 5450 silently drops about
-half of the received packets once the link has been down for ~25 seconds
-and comes back, until the port is reset. Drops of ~2 seconds do not
-trigger it.
 
-Packet loss after a 25 second link loss, on 7.2.12:
+On 12/19/26 07:20, Jakub Kicinski wrote:
+> On Tue, 15 Dec 2026 09:48:34 +0100 Paolo Abeni wrote:
+>>> rtm_to_fib6_config() computes plen as (rtm->rtm_dst_len + 7) >> 3 and
+>>> (rtm->rtm_src_len + 7) >> 3 before validating prefix lengths. Because
+>>> rtm_ipv6_policy does not cap RTA_DST or RTA_SRC, an attacker-controlled
+>>> prefix length > 128 causes nla_memcpy() into the 16-byte struct
+>>> in6_addr fields (fc_dst and fc_src) to copy up to 32 bytes, triggering
+>>> a stack out-of-bounds write into adjacent fields of struct fib6_config.
+>>> In particular, rtm_src_len > 128 overwrites from fc_src into fc_prefsrc
+>>> regardless of whether CONFIG_IPV6_SUBTREES is enabled.
+>>>
+>>> In addition, inet6_rtm_delroute() does not invoke
+>>> fib6_config_validate() at all. Reject rtm_dst_len > 128 and
+>>> rtm_src_len > 128 in rtm_to_fib6_config() before copying RTA_DST and
+>>> RTA_SRC. With this check in place, RTM_DELROUTE with a prefix length
+>>> over 128 returns -EINVAL early instead of -ESRCH, matching IPv4
+>>> rtm_to_fib_config().  
+>> Please do not send reproducers directly to netdev.
+> We may want to discuss this sort of policy more between maintainers.
+> People started emailing us the repros off list which is super messy.
+> I think we can assume people are clever enough not to share exploits
+> for serious bugs?
 
-  K1 enabled:   42-64%
-  K1 disabled:  0% (0 of 2500 packets)
+lol, I doubt anyone would post an actual exploit directly to a public
+mailing list. Our practice so far has been to share only reproducers
+(i.e., ones that just trigger KASAN, without actually escalating
+privileges). I figured having a reproducer might help maintainers better
+understand how the bug is triggered.
 
-Disable K1 by default on this system.
+I recall there were some discussion at LPC that reported bugs should
+ideally come with a reproducer, since a working reproducer serves as
+proof that the bug is real. To be honest, I'm not really sure how
+helpful it is to include reproducers in the cover letter, and I'm quite
+torn about it. 
 
-The problem was diagnosed and tested on the affected laptop with an AI
-assistant (Claude), which also wrote this patch and changelog.
+Our volunteers also often ask me what to include in the cover letter and
+whether they should still include reproducers in v2. Some maintainers
+explicitly ask us for reproducers, while others aren't particularly fond
+of this practice.
 
-Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ivan Fedyunin <ivan.fedyunin@gmail.com>
----
-BIOS 1.16.2. When it happens, the link comes back like this:
+We'd be happy to follow whatever approach the maintainers agree on.
 
-  NIC Link is Up 1000 Mbps Half Duplex, Flow Control: Rx/Tx
-  NIC Link is Down
-  NIC Link is Up 1000 Mbps Full Duplex, Flow Control: None
-
-Disabling EEE does not help. Same loss with two link partners
-(AX88179, RTL8153).
-
-Built and loaded on 7.2.12: K1 is off by default with the patch and on
-without it.
-
- drivers/net/ethernet/intel/e1000e/netdev.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -61,6 +61,13 @@
- 
- static const struct dmi_system_id disable_k1_list[] = {
- 	{
-+		.ident = "Dell Latitude 5450",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Latitude 5450"),
-+		},
-+	},
-+	{
- 		.ident = "Dell Pro 16 Plus PB16250",
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
