@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939089;
-	b=QTxUbawIF22gm61u1dOPQcWNNd0WdKJvSebPA569PVioqXvCm3pWK4PyaXZHijWfKCt5
-	 OGTPPHub2cGC+4pwBwpVNIQafG3QrdrIVHR3B6G9dxKq4qN25Is0cBSpcThjsLqjLurY9
-	 57EYX4949X70Tqi18WFQC3nHOTuYSywDP69lUeWiCu4NIa97tHd2ihmXPVdytPEDk1VyH
-	 HV6+iz1odE6PKr6b78GOaiHPUqI0lTeJBhX2uxYipH2dGeYLVq+5+YrigW8u5YSzKPVYL
-	 SacpRuTd5Og0Q9TV0AcMYT7WfdDOpjqdFPOTge37w/kg+UmGqXp2uTBfmGoY15VZOEw==
+	t=1797939088;
+	b=FXI4r6iY9wj+p0O1rcnxHFZAxOEGFhqyXPnMNA57xuQx+sTIp/8SFsRfFLjVAHFo+5wO
+	 K1gB2XG0DzzQ6mkm+yXheH2hRFWryUvlp05QxWzhRlfxXZ4RZAq/6n0TVJOrWjQFhS5ie
+	 +IQ9yp2Z+81nnIOEqtT9qZzFvZV2QX4r+2e6mGI5J57gDIPypGTjUxzVE074FkW1neEJT
+	 e2aUpG+NTHKhWlNNlcrTJQwNxjhQ8QeJrNRX7dWnSNQOOf+xvKWi3hzyRqOpz5f+v1+63
+	 ZkHNqfuGQkqn7FPTfa+4IQPoShedwx1F/+/XJ1t0fBzNbEYLRY+lPTX//yqnNoZphLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939088;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=PugKxKXjoUIO7CIxKaeT29FmvBBcBxvK6BToWQkgkP0=;
-	b=RM+VOpxxtJGDLJ4goKFNjAxprXuOC/8cp3nsn+RmTRZmu/74Pjy8RnVZHjQopFDl7B83
-	 pzvFQ8U564agaDl9tpf+aB5d3PifeP7Y+MLj20aAkhes2b3YzZ1UpMBqRDG8TPEJahtZ0
-	 REouTc34s5ujzmsaZ56cIjrV1CpvAV2Yjzb2lsEKwi3zPn8ZcFOSAvHQDZtbk03Mhi5Mi
-	 QoFEjg8xzRUvaKWtj0g+6fX06kQpA74+ZIhllFl8rZmkb9jK1xAAv05Ubw+lPwZhVJLOs
-	 keI0rMv+eofahdZl1qzZSIR5hUdokirVGkAUVFAw/xkb6N3RIMLph8TKkK0zKAznH4Q==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XqaSlJ5Ut/BgUo5ouZONe3GBRu7G8I6PT1IAgFOtg+I=;
+	b=kJZcotreT6CCJixyjAI9otJxdA7KfEufbTVVUtxs5BjSETfIEz8TYKWIDIxT/f5Gee7y
+	 +L1HrDVNJvAYemoXcW/xMcOx90u82sQHbKqGL8YPCO0W70aQH2WsaSNhvVlNttkO5pMXJ
+	 BZA7OCI1HrkXJEsra+XDh+tx/y9bFgygUfZdZd+WBthDIbUXPevQu6fNO7jJ8jfX5FHp6
+	 XvOZmck85wTXdKxR72y6FQTpRQNwkqKVyScYJndMA9eTQSAjnRaO6gNh4/WjPtLkANu8t
+	 ZIEwCtsKkp+StDYJtJpAwlDKhLBhYlWkvA1I+yRcwcUT6mnd3WKWMt1J2ejmmZqwuBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z9pDzvX5;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IoRDrFgH;
 	arc=none smtp.remote-ip=117.135.210.3
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B00606A31A;
-	Tue, 22 Dec 2026 11:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B00606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F061606A333;
+	Tue, 22 Dec 2026 11:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F061606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z9pDzvX5
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IoRDrFgH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Pu
-	gKxKXjoUIO7CIxKaeT29FmvBBcBxvK6BToWQkgkP0=; b=Z9pDzvX5vOM4LGBf9s
-	KtP9jJ+ell8+XKnufDE1Wbebtg4MvMhc+eH06JiHccZZd720e40qQk5N3lhJlUwC
-	49nR949/Zk+278A8mfjwTQufwX5vaVdEsB31LMnLXJ0urd5/1L4Nh53Kgkk2Wful
-	njqQvbcjcWnLzxBcmZmXhFIlY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xq
+	aSlJ5Ut/BgUo5ouZONe3GBRu7G8I6PT1IAgFOtg+I=; b=IoRDrFgHme7tNA2hjG
+	gSM/FakjRdD4TzZzP7vLHvpOddITTIo+ME5yBImrvrC28U4/7XDjYP3RYAd7e0Vp
+	FVGwPXDlnvKkP9sITZseM3X0EJPlH6XYYzAIyQuwjNf0s7cooJoNmZeyMAwuaS7I
+	0ggPJfa0zINUcMMQK4NgYUGao=
 Received: from GHT-5854251031.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnD0FeXypraFUZQw--.42683S3;
-	Tue, 22 Dec 2026 19:30:41 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnD0FeXypraFUZQw--.42683S2;
+	Tue, 22 Dec 2026 19:30:39 +0800 (CST)
 From: Wanquan Zhong <zwq2226404116@163.com>
 To: mhi@lists.linux.dev,
 	linux-arm-msm@vger.kernel.org,
@@ -57,12 +56,10 @@ Cc: Wanquan Zhong <zwq2226404116@163.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH v11 1/2] bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151 support
-Date: Tue, 22 Dec 2026 19:30:36 +0800
-Message-ID: <918b462c50b30e6da968540cd0b076e6bcd0c594.1797938360.git.zwq2226404116@163.com>
+Subject: [PATCH v11 0/2] add Rolling Wireless RW135R-GL and RW151 MHI support
+Date: Tue, 22 Dec 2026 19:30:35 +0800
+Message-ID: <cover.1797938360.git.zwq2226404116@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797938360.git.zwq2226404116@163.com>
-References: <cover.1797938360.git.zwq2226404116@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,212 +70,49 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD0FeXypraFUZQw--.42683S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtr4rWw45Cry5uw1rtF4kXrb_yoWfWr45pF
-	WSkrZ5tr4kJw15WFW8A34kGF9Yvan8GryUKrsrKw1Ig3WFya18XrWkK347tFyYvw4vgr1F
-	qrn3Cry8uanrJrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRq9aPUUUUU=
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC0gFVrGsqX2GQFwAA3S
+X-CM-TRANSID:_____wDnD0FeXypraFUZQw--.42683S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CrWDury8Gw4DKry5Xr17GFg_yoW8Xw45pF
+	W7Kwn5Jr40vry7tF4fGa1xAFWrWan3Gryjqr17tw18Wa98Kr1Fk390gry8Kr1DW3y8Wa4j
+	kanxWFWFg3WDuFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pREoGPUUUUU=
+X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC9ABVrGsqX2AQQAAA3j
 
-Add MHI PCIe device configuration for Rolling Wireless modules:
+Follow-up to v10. Address Loic's review: MBIM SKUs use IP_HW0_MBIM for
+the hardware data path (mhi_wwan_mbim); SP QMI SKU keeps IP_HW0. Carry
+Loic's Reviewed-by on patch 2/2 in the commit message.
 
-- RW135R-GL (Qualcomm sdx35): SAHARA, DIAG, MBIM, DUN, FIREHOSE, ADB,
-  NMEA and IP_HW0_MBIM
-- RW151 (Qualcomm sdx75): MBIM-based config for most SKUs
-- RW151 SP (2099:1502): QMI on channels 14/15 with IP_HW0 (QMAP)
-
-Share one channel, event and controller config for RW135R-GL and RW151
-MBIM SKUs. Keep separate channel and event tables for the SP variant so
-SP-only tuning does not affect other Rolling modules.
-
-Register PCI_DEVICE_SUB on QCOM 0x011a and 0x0309 using
-PCI_VENDOR_ID_ROLLING_WIRELESS: PCI_ANY_ID sub-device where the MHI layout
-matches the MBIM config (same approach as Foxconn T99W696 in this file);
-explicit 1502 before the wildcard for the QMI SP SKU. HP OEM sub-vendor
-0x103c sub-devices 0x8fb8 and 0x8fb4 use the RW151 MBIM config.
-
-Add PCI_VENDOR_ID_ROLLING_WIRELESS to pci_ids.h and use it in the ID
-table.
-
-Use Rolling-specific EDL firmware paths under qcom/sdx35/rolling/ and
-qcom/sdx75/rolling/.
-
-Earlier revisions (v7 through v10) used IP_HW0 on MBIM SKUs; on Rolling
-RW135R-GL and RW151 we validated MHI bring-up, MBIM, and dial-up/data on
-that configuration (MBIM via mhi_wwan_ctrl, data via mhi_net on IP_HW0).
-v11 uses IP_HW0_MBIM per review so mhi_wwan_mbim handles the data path;
-both setups were tested successfully on the same hardware. I will follow
-up to understand why both channel names work here.
-
-Tested-on: Rolling RW135R-GL hardware (MHI probe, MBIM, mhi_wwan_mbim,
-DIAG, ADB, dial-up/data, suspend-to-RAM)
-Tested-on: Rolling RW151 hardware (MHI probe, MBIM, mhi_wwan_mbim, DIAG,
-ADB, dial-up/data, suspend-to-RAM)
+Earlier revisions (v7 through v10) listed IP_HW0 for MBIM SKUs. On
+Rolling RW135R-GL and RW151 we tested and confirmed normal MBIM operation
+and dial-up/data on that configuration (MBIM control via mhi_wwan_ctrl,
+data via mhi_net on IP_HW0). v11 aligns channel names with other MBIM
+modems in pci_generic; both IP_HW0 (v10) and IP_HW0_MBIM (v11) were
+validated on hardware. I will follow up to understand why both channel
+names work on this hardware.
 
 Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
----
- drivers/bus/mhi/host/pci_generic.c | 120 +++++++++++++++++++++++++++++
- include/linux/pci_ids.h            |   2 +
- 2 files changed, 122 insertions(+)
 
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index b636e2c23b4d..728e7638dca7 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -948,6 +948,112 @@ static const struct mhi_pci_dev_info mhi_netprisma_fcun69_info = {
- 	.sideband_wake = true,
- };
- 
-+static const struct mhi_channel_config mhi_rolling_generic_channels[] = {
-+	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0_MBIM", 128, 2),
-+	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0_MBIM", 128, 3),
-+};
-+
-+static struct mhi_event_config mhi_rolling_generic_events[] = {
-+	MHI_EVENT_CONFIG_CTRL(0, 128),
-+	MHI_EVENT_CONFIG_DATA(1, 128),
-+	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
-+	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
-+};
-+
-+static const struct mhi_controller_config modem_rolling_generic_config = {
-+	.max_channels = 128,
-+	.timeout_ms = 8000,
-+	.num_channels = ARRAY_SIZE(mhi_rolling_generic_channels),
-+	.ch_cfg = mhi_rolling_generic_channels,
-+	.num_events = ARRAY_SIZE(mhi_rolling_generic_events),
-+	.event_cfg = mhi_rolling_generic_events,
-+};
-+
-+static const struct mhi_pci_dev_info mhi_rolling_rw135r_info = {
-+	.name = "rolling-rw135r",
-+	.edl = "qcom/sdx35/rolling/prog_firehose_ddr.elf",
-+	.config = &modem_rolling_generic_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = false,
-+	.edl_trigger = true,
-+};
-+
-+static const struct mhi_pci_dev_info mhi_rolling_rw151_info = {
-+	.name = "rolling-rw151",
-+	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
-+	.config = &modem_rolling_generic_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = false,
-+	.edl_trigger = true,
-+};
-+
-+static const struct mhi_channel_config mhi_rolling_rw151_sp_channels[] = {
-+	MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
-+	MHI_CHANNEL_CONFIG_UL(14, "QMI", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(15, "QMI", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
-+	MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
-+	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
-+	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
-+};
-+
-+/* SP (2099:1502): same as generic today; kept separate so SP-only tuning
-+ * does not affect MBIM SKUs sharing mhi_rolling_generic_events.
-+ */
-+static struct mhi_event_config mhi_rolling_rw151_sp_events[] = {
-+	MHI_EVENT_CONFIG_CTRL(0, 128),
-+	MHI_EVENT_CONFIG_DATA(1, 128),
-+	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
-+	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
-+};
-+
-+static const struct mhi_controller_config modem_rolling_rw151_sp_config = {
-+	.max_channels = 128,
-+	.timeout_ms = 8000,
-+	.num_channels = ARRAY_SIZE(mhi_rolling_rw151_sp_channels),
-+	.ch_cfg = mhi_rolling_rw151_sp_channels,
-+	.num_events = ARRAY_SIZE(mhi_rolling_rw151_sp_events),
-+	.event_cfg = mhi_rolling_rw151_sp_events,
-+};
-+
-+static const struct mhi_pci_dev_info mhi_rolling_rw151_sp_info = {
-+	.name = "rolling-rw151",
-+	.edl = "qcom/sdx75/rolling/prog_firehose_lite.elf",
-+	.config = &modem_rolling_rw151_sp_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = false,
-+	.edl_trigger = true,
-+};
-+
- /* Keep the list sorted based on the PID. New VID should be added as the last entry */
- static const struct pci_device_id mhi_pci_id_table[] = {
- 	{PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0116),
-@@ -961,6 +1067,9 @@ static const struct pci_device_id mhi_pci_id_table[] = {
- 	/* Telit FE912C04 (sdx35) */
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x1c5d, 0x2045),
- 		.driver_data = (kernel_ulong_t) &mhi_telit_fe912c04_info },
-+	/* Rolling RW135R-GL (sdx35), MBIM SKUs same MHI layout */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, PCI_VENDOR_ID_ROLLING_WIRELESS, PCI_ANY_ID),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw135r_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x011a),
- 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx35_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0304),
-@@ -995,6 +1104,17 @@ static const struct pci_device_id mhi_pci_id_table[] = {
- 	/* Telit FE990B40 (sdx72) */
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x1c5d, 0x2025),
- 		.driver_data = (kernel_ulong_t) &mhi_telit_fe990b40_info },
-+	/* Rolling RW151 (sdx75), SP variant (QMI); before MBIM wildcard */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLING_WIRELESS, 0x1502),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_sp_info },
-+	/* Rolling RW151 (sdx75), MBIM SKUs same MHI layout */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLING_WIRELESS, PCI_ANY_ID),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
-+	/* Rolling RW151 (sdx75), HP variant */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb8),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb4),
-+		.driver_data = (kernel_ulong_t) &mhi_rolling_rw151_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0309),
- 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx75_info },
- 	/* QDU100, x100-DU */
-diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 63774ae2bf71..e4c5eb9fa3a1 100644
---- a/include/linux/pci_ids.h
-+++ b/include/linux/pci_ids.h
-@@ -2644,6 +2644,8 @@
- #define PCI_DEVICE_ID_SPACEMIT_K1	0x0001
- #define PCI_DEVICE_ID_SPACEMIT_K3	0x0002
- 
-+#define PCI_VENDOR_ID_ROLLING_WIRELESS	0x2099
-+
- #define PCI_VENDOR_ID_PICOHEART		0x20fa
- 
- #define PCI_VENDOR_ID_HINT             0x3388
+---
+Changes in v11:
+- MBIM: IP_HW0_MBIM on channels 100/101 (was IP_HW0 in v10; v10/v9 tested)
+- 2/2: Reviewed-by: Loic Poulain in commit message (v10 review)
+
+Changes in v10:
+- modem_rolling_generic_config; PCI_VENDOR_ID_ROLLING_WIRELESS; PCI_ANY
+- HP 0x103c:8fb8/8fb4 explicit; 1502 before wildcard
+
+v10: https://lore.kernel.org/mhi/cover.1797411130.git.zwq2226404116@163.com/
+v9: https://lore.kernel.org/mhi/cover.1796868087.git.zwq2226404116@163.com/
+
+Wanquan Zhong (2):
+  bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151
+    support
+  net: wwan: mhi_wwan_ctrl: add ADB channel support
+
+ drivers/bus/mhi/host/pci_generic.c | 120 +++++++++++++++++++++++++++++
+ drivers/net/wwan/mhi_wwan_ctrl.c   |   1 +
+ include/linux/pci_ids.h            |   2 +
+ 3 files changed, 123 insertions(+)
+
 -- 
 2.53.0
 
