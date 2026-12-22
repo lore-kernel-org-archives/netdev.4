@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797977700;
-	b=sPeEtujSi/ppS8PYOA71/f0QNIsfVbj5oQtKkDpjkWN6g/80QcV0glo4Lav1lRJMPTQS
-	 PHPkdf9UGIp/4pU0oKHyorIfqCn3fQ8y6pVplS4u/XpXxTrPvCpgro19KurjILNQwViOy
-	 11AqRiX44gVZA9lMj7GwYNRjOCwkTYe/EtKDb8PtZDTkJKeEX1npd0hRLTjv8OJvFWOsw
-	 X8q82/6i/VFqyBoP/lDaw0t/Ugragoy1/+mHeCVtJhI30omDsPchjteN65RTa5SCac9Jx
-	 mIdpB8fr/kNRuIssrzvvvtl8VQ6ONQ0xxi/AzzzwPqdWqGL2iqsmwaUri2GIXV5a+Rw==
+	t=1797977801;
+	b=qFmiIPKlKJFTmcJm1oxmqoc1ypIy4BqhiZrRBTx1a52WOe5XVaqmb+NtjQ5hv0QypixR
+	 MvKo7HVVioVrYOn+UAVE/UITmZ0mTdy0mim/vDqDBTG2F0lkEw4VKACawkF1VJH0ZHncf
+	 99nxzycyZCtza1EABoWtotp4y35oHCEL5jfE6gGy4VrORLQAJILNihhgcQ8B8/Uy9H41O
+	 IYhE5i06ch9/0lZFXwEZn5a5pulBU6LnGM6u4aA1pknMBtRcBcBFvMXjvhg/9JCMLOOze
+	 NYsQK/N5UZTuqZSiQUkAcxuRLghKD5YGrFqs6miB/2MPLx/xz5PvEESniooJ48MdZXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797977801;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Fys/NJ6HlaUSExTP0Z2ihMmA0u8bZJ6hwtNlufXE5N4=;
-	b=Oom0m6MoCv2s7JoDs6ox5ljZh4/hZ8ZVaR5t2zCF6zbifzKVWyujSjxI3FH0CwKMbUOk
-	 o+cAFPQN7CQpufdITUiw4pDwGnTwNKEPeamDvEXDwQllpRmubgAXAKOoMkDQ+R6ttU65g
-	 hjCNeKs1HkZqFvigvATgZfX/xpUOc90656I1zNhUxvPsR4dMn6FRTD0G3KTPU9mu9W9DU
-	 yPUOcuunN5+Mkz5xOCg//+kV4oi59KSk+soyjYgbTSpxC1ML7wlCwR2M9WapT1uIeTQTB
-	 Dran/+/Z8I+ngttygWcB04FPA4uFeWpmRSM3mM3/vOIUaslKxeZLb0WRl9yMN04AekQ==
+	bh=G6p1tYueId0IzhutoWhhf17m9XK9PCVk7H67XfIyN+s=;
+	b=DHasw/i8CBSJ5Bble740Ic3+XE0mY/buj9esarFCJw5jMPN/NjJF16j0We46iI/hc0dW
+	 nz1HyPb8mSwbxrrOSiJLzlHcW2yAFDMPbYHwuBcWw81W1ki6yWjWO91DUHLjiRgw3mive
+	 3bf/wTjAZFoKj6XpkaLxSE1+E43wSYaD6UYcRdyV7fj23esjFz46kCiEbPrYJVSFt17Fa
+	 fDgsme8eNaYplyaEd57vYOSuRy8ggCu+dSXy8JALHom7ApQ8sf2D862MJydqq20JeSvuC
+	 EpRujfxZlOuRkLBLBskEhTJZRxmpJNtZvpZbZBjSYsvnwnDrzQRFU+fhJIivVB5qX3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdRIA9JI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdHx3Z9G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B2D606A31A;
-	Tue, 22 Dec 2026 22:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5316606A31A;
+	Tue, 22 Dec 2026 22:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdRIA9JI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AE4F1F000D9;
-	Tue, 22 Dec 2026 22:14:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdHx3Z9G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27DD41F000D9;
+	Tue, 22 Dec 2026 22:16:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797977699;
-	bh=Fys/NJ6HlaUSExTP0Z2ihMmA0u8bZJ6hwtNlufXE5N4=;
+	s=k20260515; t=1797977801;
+	bh=G6p1tYueId0IzhutoWhhf17m9XK9PCVk7H67XfIyN+s=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YdRIA9JInkYy9GTDsscYBXWSJ09HgdyPv7MmiSsJdUDdSzGrHkUy6ZzZj34kKyArp
-	 TGPQ+caND74XZNzR26xw/1IjXURYbdOhMLx6hotaQyx0ytXUH72ViUtrPwTjEZzm9D
-	 0BtYHhmvOVJzV57ZHblC7AfsvmNrddyNHlFXpvaDIozRu1GgS4upJXRVu2E7iCFMj7
-	 M5P3Ug/2oWZTi3ocsMFEThboXz+wvhr++Q4jiBrtZTQexoiNtvd/Jbm/NYEL65Nv8L
-	 NnNT4OkuVfHszF0jWhLd2UjaErkIOweJSz4zp6nA6Mx2DVr8oSQcLhrKI8WcYh7mxJ
-	 tb1Gmb8fX/XIQ==
-Date: Tue, 22 Dec 2026 14:14:58 -0800
+	b=YdHx3Z9GmszqfVRZp+XKvf49Slz/mRvue7w9iQyq71bxHE/PIqFLMRbR01kerH1nj
+	 Rmr2rCfpp0b8iXhDdZ/f7UseaB+B0bmOLRtvBVnFUood9y84Wxy6fU+rSCjj9Y9auS
+	 G7JRoWJ3id/gAxUGThCsPU3xCY/Mw4gZCWGjz6/YR8mkbxjjUKvo8RK2eipv8tZU2T
+	 Wq348PXLK64kHU3DjQ6HgWK+FbcgW3xghVHZot91OQ2qAqMdeYc8QJF/Pu77Me4kw1
+	 J8+j1wutMssQfrq97HX94xdYc6NTYFteTrkthZu6EFD90dVzL/galBwUW4tVS1mUX/
+	 6GTTIlK3rnMCg==
+Date: Tue, 22 Dec 2026 14:16:40 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: "Rao, Nikhil" <nikhirao@amd.com>
-Cc: "Nikhil P. Rao" <nikhil.rao@amd.com>, Brett Creeley
- <brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Eric Joyner <eric.joyner@amd.com>, Abhijit
- Gangurde <abhijit.gangurde@amd.com>, Allen Hubbe <allen.hubbe@amd.com>,
- stable@vger.kernel.org
-Subject: Re: [PATCH net v3 0/4] ionic: fix register reads racing the BAR
- unmap on PCI reset
-Message-ID: <20261222141458.723e154a@kernel.org>
-In-Reply-To: <3373579d-4cc2-4189-ad9e-f97adae09012@amd.com>
-References: <20261214-b4-pr60-v3-0-2dacf1c4d348@amd.com>
-	<3373579d-4cc2-4189-ad9e-f97adae09012@amd.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Vikas Gupta <vikas.gupta@broadcom.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Bhargava
+ Marreddy <bhargava.marreddy@broadcom.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] bng_en: add the 800G CR8 and SR8 PHY types to
+ bnge_phy_types
+Message-ID: <20261222141640.3805184a@kernel.org>
+In-Reply-To: <179730623930.3231201.14266343274211646282@gmail.com>
+References: <179730623930.3231201.14266343274211646282@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,14 +65,13 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 16:39:36 -0800 Rao, Nikhil wrote:
-> On 12/14/2026 11:49 AM, Nikhil P. Rao wrote> Patch 1 clears and sets the 
-> device command registers under
-> > dev_cmd_lock and takes the lock in the two readers that did not.  
-> 
-> Patch 1 conflicts with 243b74542587 ("ionic: make the command timeout 
-> per device") in net-next, in ionic_vf_start().
+On Tue, 15 Dec 2026 03:43:59 +0000 Alex Guo wrote:
+> bnge_phy_types[] translates the PHY type reported by firmware into a media
+> type, but it ends at 400G_BASEER4 (0x37). The bnge firmware interface
+> defines PHY types up to 800G_BASEDR8 (0x3d), so for the 800G types
+> (0x38-0x3d) the index is past the array and bnge_get_media() returns
+> BNGE_MEDIA_UNKNOWN.
 
-Please respin
+Please fill in DR as suggested by the AI bot
 -- 
 pw-bot: cr
