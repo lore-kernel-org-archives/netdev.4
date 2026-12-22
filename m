@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906465;
-	b=LRiEfy1pYLRHHoV4yOX11MWnYaUKJz67PgVeh0aJ4heeYnm4gFtaMODLdZ4226gBwVB9
-	 A6oUhif0tfTvI1EsyMp/nITmVOe35C7F1+yeL0Y+LWBq5n1GxJpL28RqQduwgChRX1SCT
-	 kal+90f0ZdpKWEB109mMQ/W0yfvBBknXK9D6YFppPHRaJA98PFtbfp7SNjg/8DqMVs6Ot
-	 LNjx05Iijb4LbO6JrpOIZLQ/GXVeuHt/AsejEuaq4DBn0tkbohLfcgwyldBXbKmqbHQ5S
-	 +jbYc+qakq2awsgJYj/IT6IFPGLgcFoPH5UZy1ClIs8Pp1H30+1Oe11w5gDI8v80Q5Q==
+	t=1797906707;
+	b=GEuCArL5nAtnTJFAQt/9zcPie8ce/h9AxcCloT3Y5M43HK8Tq93v8mpmzRnQTlfcl4Wr
+	 qB+3PLImEMYZyxAsO35EOGTe/MHN0CYAZSe5Q+SkGquYoRYSy4tR0KN5xvkKqGHTFW+Cb
+	 W3+r+gWYZtDIwQ8bkT0prI9ePvANVx3i5Q9gmv5coklBNUI9RaYqyARzkxIrqtlm2KvpN
+	 9r5nI9ELWMeakifyKYYzNq+v0Hsq1weKu99BPXjgUgguVk/eCKwtjhX2BW6afKledtmM4
+	 NDbO7Or8Xh09s6X6vofWQBhNJ3y0aZvxmF2/Pnn5UxSDwwiEhJ7TAeWxZHgThEwHtUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906465;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zigf+AMIMLzQ9abjSIGSQX1iztKICLSXE5XW41SLaGo=;
-	b=fYMJVgxAq5RiB6Je4nG7Hp4PC8322JDsLS84FyBRCmxbCaOAYz0nCB/T9oJK+/W0sSad
-	 XfIr8aAXYeJfUXlZftC3l2dNwKgbUzzRODDdg3MwjJdwK7AYr5ycEHg/dg+wgR/p4ZbyM
-	 RZGAHzyeRwUrqWGwxDXbZrJmpuQ5GI64t4et/akBQREoS71tGyv28prneJoob6YIk4f0y
-	 QKwV6cdsfwlgRRY7mRkjgX26UD3CodR9mBiAm14eA1xBsabd4DBeT7LQdAYUYMKRGw5ID
-	 ZcyxYxdM+f8xA7odDXauNgtm2XVdHGhm2efi6PmPqsbZQ5XL4k3y1d/02No7XBpJamQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906707;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YnEkYtLDoou61MHDaODQPigUAFzwDg6Z4exy9ey8nLM=;
+	b=yH7xO9RMThr0yIH+/9LSKpxWQUmK+r+oZYwpOxuxE8AyDynBVd2nsDRdmeW9kSKllSbX
+	 0M6VWOq39sX/EydTySl5wQF+r6e8Xd0Jr/omsTv9RUorUdfAY8bGw8/A+pM4acwKF3k2w
+	 egwNH2VHz6+aPhGhoe4K/+UTEE9v4iNPnr/DmZGA9FrAPXlLpzk88KLX0bJQ2/bz8PEtD
+	 h1naAfME9RaGYYjSWPMJaFARQ0hJggTmcDumdJsywOU5JhDmy4+tkWmJoKiEmMi9roPSG
+	 Vw5jL1rIaV0acPI6aXsqQY/KhA/tSDZtI3sDRu9RBjVdd2qe9VMPXkpMUNEuA/2i3Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m73nBUE/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CD8606A31A;
-	Tue, 22 Dec 2026 02:27:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m73nBUE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63BFB1F000D9;
-	Tue, 22 Dec 2026 02:27:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797906465;
-	bh=zigf+AMIMLzQ9abjSIGSQX1iztKICLSXE5XW41SLaGo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=m73nBUE/kq/gKlQLWJwcIIMdnJUz6tcgqKoJw32GySB8toYsfXzqAtmqI19x+y+UT
-	 6aw2ilrtOwxEy/M4rXO52L6UieSo2LOO6AWdGJwHRBv0ZuPzOPxzrlpCiHserOVIc0
-	 qbw6YTjnmY5QNDfQc8FI7B8lz0B2Pi0Si6ayV10J96aX1fLOnnCJxMCCOKwiQznf4p
-	 ou6qXgBbfQbj7ZPPRM9hqXqU6nC+Qi5sLNRKe7eQ4hXYMlNDvHMo388u5n0L1JGzi+
-	 /qxejqmb/DIfxeyBFw8XA9FDn7EV+r6/UsZPxbT5ymo5l8eF8f7N58uQlb4PwuuWex
-	 cDxn815cfNj7Q==
-Subject: Re: [PATCH net v5] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
-From: netdev-bot+sashiko@kernel.org
-To: piyus@presceralabs.ai
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
- rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai, jgg@ziepe.ca,
- leon@kernel.org
-Date: Tue, 22 Dec 2026 02:27:43 +0000
-Message-ID: <179790646389.3133.16232278374634905091@kernel.org>
-In-Reply-To: <20261218020425.3353819-1-piyus@presceralabs.ai>
-References: <20261218020425.3353819-1-piyus@presceralabs.ai>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F095606A31A;
+	Tue, 22 Dec 2026 02:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F095606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YnEkYtLDoo
+	u61MHDaODQPigUAFzwDg6Z4exy9ey8nLM=; b=fCWkeP0ehQQToY4D9RiYt6lgXZ
+	GPs9BzuFW3bAb3if/oQdIwFI32fI5fMlsfpTpQjxNebL2dUV/1djJS/M/KiTN+ms
+	w+k/KWmqyna7uJyXRNsxMdCSIjHjHgwvmQ7l7hAaRjClm/AeS0GNEHLmbG3drRWt
+	9FbAlyNMIFOM4N8RQ=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWnyL14ClrMhMYAA--.11401S2;
+	Tue, 22 Dec 2026 10:31:18 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH net v2] net: natsemi: remove broken dspcfg_workaround sysfs attribute
+Date: Tue, 22 Dec 2026 10:31:17 +0800
+Message-Id: <20261222023117.22587-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,300 +60,172 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkBWnyL14ClrMhMYAA--.11401S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3JF4ktF13uryDXr4rZr18Xwb_yoW7ZF4xpa
+	9xXayqkrWxtr1vgw4DAw47Xa4a9rs3t3yfGFWfK3WS9rn0qr1kKa48CFy0kry3Gr95Cr13
+	Ja1kJry7Gr4kAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMxC20s026x
+	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
+	JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
+	1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_
+	Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU5gzV7UUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUPBWspPAJGNgAAsC
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+The dspcfg_workaround sysfs attribute is attached to the PCI device via
+NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
+passed to natsemi_show_dspcfg_workaround() and
+natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
+Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
+struct pci_dev as a struct net_device and triggering KASAN
+slab-out-of-bounds accesses:
 
-Critical: 0 · High: 0 (2) · Medium: 2 · Low: 0
+  BUG: KASAN: slab-out-of-bounds in natsemi_show_dspcfg_workaround+0x86/0x90
+  Read of size 4 at addr ffff88800d32cdf8
+  Call Trace:
+   natsemi_show_dspcfg_workaround+0x86/0x90 [natsemi]
+   dev_attr_show+0x5b/0xe0
+   sysfs_kf_seq_show+0x1fa/0x410
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  BUG: KASAN: slab-out-of-bounds in _raw_spin_lock_irqsave+0x4b/0x70
+  Read of size 1 at addr ffff88800d0f8e20
+  Call Trace:
+   _raw_spin_lock_irqsave+0x4b/0x70
+   natsemi_set_dspcfg_workaround+0x8d/0x150 [natsemi]
+   dev_attr_store+0x5c/0x90
 
-- [Medium] The new path-up gate in __rds_rdma_map()
-  (net/rds/rdma.c:299-308) runs for every request where cp != NULL,…
-- [Medium] rds_conn_shutdown() now blocks in wait_event(cp->cp_waitq,
-  !atomic_read(&cp->cp_rdma_map_pending)) (net/rds/connection.c:444-445).
+Since this sysfs interface has been completely broken ever since it was
+introduced, remove the dspcfg_workaround sysfs attribute, its show/store
+callbacks, and the now-unused NATSEMI_ATTR/NATSEMI_CREATE_FILE/
+NATSEMI_REMOVE_FILE macros. Keep the working dspcfg_workaround module
+parameter and netdev_timer() logic intact.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it lives in
-  the same FRMR invalidation path at teardown.
-- [High] This problem wasn't introduced by this patch, but the patch's
-  invalidation fix depends on it ('the teardown already waits for every…
+Found while testing with syzkaller in QEMU. Compile-tested on x86-64
+with W=1 (no physical hardware).
 
---
+Fixes: 1a1478096088 ("Subject: natsemi: Allow users to disable workaround for DspCfg reset")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+Changes in v2:
+- Remove the broken dspcfg_workaround sysfs attribute, its show/store
+  callbacks, and the unused NATSEMI_ATTR/NATSEMI_CREATE_FILE/
+  NATSEMI_REMOVE_FILE macros instead of trying to fix it, as requested
+  by Jakub Kicinski.
 
-net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
+v1: https://lore.kernel.org/netdev/20261214084320.519512-1-26031212453@stu.xidian.edu.cn/
 
-This patch adds a cp_rdma_map_pending counter. __rds_rdma_map()
-increments it before checking that the path is up, and rds_conn_shutdown()
-waits for it to reach zero before calling the transport shutdown. It also
-makes rds_ib_post_inv() check fr_state before reading the cm_id, and holds
-an extra i_fastreg_inuse_count reference across ib_post_send().
+ drivers/net/ethernet/natsemi/natsemi.c | 59 +-------------------------
+ 1 file changed, 1 insertion(+), 58 deletions(-)
 
-Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-
-> diff --git a/net/rds/connection.c b/net/rds/connection.c
-> index c752a8623cfca..95be2d2c8bd7c 100644
-> --- a/net/rds/connection.c
-> +++ b/net/rds/connection.c
-
-[ ... ]
-
-> @@ -436,6 +437,12 @@ void rds_conn_shutdown(struct rds_conn_path *cp)
->  			   !test_and_set_bit_lock(RDS_IN_XMIT, &cp->cp_flags));
->  		wait_event(cp->cp_waitq,
->  			   !test_and_set_bit(RDS_RECV_REFILL, &cp->cp_flags));
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it before the
-> +		 * transport frees it; see __rds_rdma_map().
-> +		 */
-> +		wait_event(cp->cp_waitq,
-> +			   !atomic_read(&cp->cp_rdma_map_pending));
-> 
->  		conn->c_trans->conn_path_shutdown(cp);
-
-[Severity: Medium]
-Can this wait deadlock against a mapper that is already inside get_mr()?
-
-This wait runs before conn->c_trans->conn_path_shutdown(cp). Only that
-step moves the QP to error with rdma_disconnect(), calls
-rds_ib_flush_mrs(), and re-queues i_send_work/i_recv_work.
-
-A mapper that passed the gate in __rds_rdma_map() stays counted for the
-whole get_mr() call. On the FRMR path it sleeps uninterruptibly:
-
-__rds_rdma_map()
-  rds_ib_get_mr()
-    rds_ib_reg_frmr()
-      rds_ib_map_frmr()
-        rds_ib_post_reg_frmr()
-          wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-It can also wait on the pool's flush_lock/flush_wait. Or it can wait in
-the wait_event(fr_inv_done) in rds_ib_post_inv() for an MR on another
-connection that shares the per-device pool.
-
-The REG_MR completion is ordered behind earlier SENDs on the RC send
-queue. rds_ib_cm_fill_conn_param() sets rnr_retry_count = 7, so those
-SENDs can be retried indefinitely while the QP stays in RTS.
-
-Several drop triggers leave the QP in RTS:
-
-- a malformed incoming message, via rds_ib_conn_error()
-- an incoming connect while the path is UP
-- ADDR_CHANGE
-- a DREQ from the peer
-- device removal
-
-Before this patch, the rdma_disconnect() in the shutdown flushed the
-REG_MR and woke the mapper. Now the three parties wait on each other:
-
-rds_conn_shutdown() waits for cp_rdma_map_pending == 0
-the mapper waits for the REG_MR completion
-the REG_MR completion waits for rdma_disconnect() in conn_path_shutdown()
-
-While blocked, the worker holds the path's ordered cp_wq (or rds_wq). So
-cp_send_w, cp_recv_w and cp_conn_w stall, and the
-flush_work(&cp->cp_down_w) in rds_conn_path_destroy() can hang.
-
-Would it work to wait for pending maps after the QP has been moved to
-error, but before rdma_destroy_qp()/rdma_destroy_id()?
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index 8397aa4a17ac8..c909bbdc11a10 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -270,13 +270,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret = -EINVAL;
-> 
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-> +	if (smp_load_acquire(&frmr->fr_state) != FRMR_IS_INUSE)
->  		goto out;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but this change relies on "the
-teardown already waits for every MR in use", and that wait has no bound.
-
-rds_ib_conn_path_shutdown() loops:
-
-	while (!wait_event_timeout(rds_ib_ring_empty_wait,
-				   rds_ib_conn_path_shutdown_check_wait(cp) == 0,
-				   msecs_to_jiffies(1000))) {
-		queue_work(system_bh_wq, &ic->i_send_work);
-		queue_work(system_bh_wq, &ic->i_recv_work);
-	}
-
-rds_ib_conn_path_shutdown_check_wait() requires i_fastreg_inuse_count to
-be zero.
-
-That count goes up in rds_ib_post_reg_frmr(). It only comes down on an
-INUSE->FREE/STALE transition in rds_transition_frwr_state().
-
-An FRMR MR created by sendmsg(RDS_CMSG_RDMA_MAP) without RDS_RDMA_USE_ONCE
-stays FRMR_IS_INUSE in rs->rs_rdma_keys until RDS_FREE_MR or socket close.
-
-rds_ib_flush_mrs() only collects drop_list, free_list and (with free_all)
-clean_list, so it never invalidates such an MR.
-
-Can an unprivileged local user who holds one such MR keep the shutdown
-worker of the shared rds_connection spinning here after any drop? If so,
-the connection is never rebuilt, and other sockets' traffic to that peer
-stalls.
-
-A simple timeout on this loop would reopen the cm_id use-after-free that
-the new rds_ib_post_inv() check depends on. User-held MRs would probably
-need to be moved out of FRMR_IS_INUSE at shutdown instead.
-
-[ ... ]
-
-> @@ -293,7 +299,15 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
->  	s_wr->send_flags = IB_SEND_SIGNALED;
-> 
-> +	/* The invalidation can complete and release the MR before
-> +	 * ib_post_send() returns, and the shutdown could then free the QP
-> +	 * that ib_post_send() is still using.  Count one more MR in use
-> +	 * until it returns, so the shutdown keeps waiting.
-> +	 */
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. The comment
-says the invalidation can complete before ib_post_send() returns, so is the
-ibmr itself still protected here?
-
-The extra i_fastreg_inuse_count reference keeps the QP alive, but not the
-rds_ib_mr. rds_ib_mr_cqe_handler() keeps using ibmr after it publishes the
-fr_state change that releases the waiter:
-
-rds_ib_mr_cqe_handler() {
-	...
-	if (wc->status != IB_WC_SUCCESS) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-		...
-	}
-
-	if (frmr->fr_inv) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_FREE);
-		frmr->fr_inv = false;
-		wake_up(&frmr->fr_inv_done);
-	}
-
-	if (frmr->fr_reg) {
-		frmr->fr_reg = false;
-		wake_up(&frmr->fr_reg_done);
-	}
-	...
-}
-
-rds_transition_frwr_state() also reads ibmr->ic after its cmpxchg.
-
-This is the waiter at the end of rds_ib_post_inv():
-
-	wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
-
-It can return as soon as it sees FRMR_IS_STALE. rds_ib_unreg_frmr() then
-calls ib_dereg_mr() and kfree(ibmr) for STALE MRs.
-
-Take a LOCAL_INV that is flushed after rdma_disconnect() moved the QP to
-error:
-
-rds_ib_conn_path_shutdown()
-  rds_ib_flush_mrs()
-    rds_ib_flush_mr_pool()
-      rds_ib_unreg_frmr()
-        rds_ib_post_inv()   <- returns once fr_state is STALE
-        kfree(ibmr)
-
-Can the handler's later accesses then hit freed memory? These are the
-reads of frmr->fr_inv and frmr->fr_reg, the second cmpxchg on
-frmr->fr_state, the store to frmr->fr_inv, and the spinlock taken by
-wake_up(&frmr->fr_inv_done).
-
-In the INUSE->FREE case with free_all == 0, the MR goes back to clean_list
-and can be reused. The late "frmr->fr_reg = false;
-wake_up(&frmr->fr_reg_done)" could then end a new registration's wait
-early.
-
-[ ... ]
-
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c42..58f75d1799a77 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-> @@ -288,6 +288,25 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
-> 
->  		rdsdebug("RDS: trans_private nents is %u\n", nents);
->  	}
-> +
-> +	/* get_mr() uses the connection's QP, and the connection shutdown
-> +	 * frees that QP.  rds_conn_shutdown() first marks the path down and
-> +	 * then waits until cp_rdma_map_pending is zero.  We do the reverse:
-> +	 * count ourselves first, then check that the path is up.  So either
-> +	 * the shutdown waits for us, or we see the path down and give up
-> +	 * without touching the QP.
-> +	 */
-> +	if (cp) {
-> +		atomic_inc(&cp->cp_rdma_map_pending);
-> +		/* The count must be visible before we read the state. */
-> +		smp_mb__after_atomic();
-> +		/* Acquire: if the path is up, its QP is fully set up. */
-> +		if (atomic_read_acquire(&cp->cp_state) != RDS_CONN_UP) {
-> +			trans_private = ERR_PTR(-ENODEV);
-> +			goto get_mr_done;
-> +		}
-> +	}
-
-[Severity: Medium]
-Should this gate skip ODP registrations?
-
-When rds_pin_pages() returns -EOPNOTSUPP, need_odp is set.
-rds_ib_get_mr() handles that case using only rds_ibdev->pd, and returns
-before it looks at the connection:
-
-rds_ib_get_mr() {
-	...
-	if (need_odp == ODP_ZEROBASED || need_odp == ODP_VIRTUAL) {
-		...
-		ib_mr = ib_reg_user_mr(rds_ibdev->pd, start, length, virt_addr,
-				       access_flags);
-		...
-		return ibmr;
-	}
-
-	if (conn) {
-		ic = conn->c_transport_data;
-		if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
-	...
-}
-
-rds_sendmsg() always sets rm->m_conn_path before rds_cmsg_send() runs, so
-cp is non-NULL here. rds_cmsg_send() then turns the new -ENODEV into
--EAGAIN.
-
-Consider an ODP RDS_CMSG_RDMA_MAP to a new peer, or one sent while a
-connection is reconnecting. Before this patch it created the MR and queued
-the message. Does sendmsg() now fail with -EAGAIN in that case?
-
-The comment "get_mr() uses the connection's QP" also doesn't hold for ODP,
-and the commit message doesn't mention this change in behaviour. Would
-gating only when !need_odp keep the fix without changing ODP?
-
-[ ... ]
-
+diff --git a/drivers/net/ethernet/natsemi/natsemi.c b/drivers/net/ethernet/natsemi/natsemi.c
+index 35a63b788..21654e15e 100644
+--- a/drivers/net/ethernet/natsemi/natsemi.c
++++ b/drivers/net/ethernet/natsemi/natsemi.c
+@@ -650,56 +650,6 @@ static int netdev_get_regs(struct net_device *dev, u8 *buf);
+ static int netdev_get_eeprom(struct net_device *dev, u8 *buf);
+ static const struct ethtool_ops ethtool_ops;
+ 
+-#define NATSEMI_ATTR(_name) \
+-static ssize_t natsemi_show_##_name(struct device *dev, \
+-         struct device_attribute *attr, char *buf); \
+-	 static ssize_t natsemi_set_##_name(struct device *dev, \
+-		struct device_attribute *attr, \
+-	        const char *buf, size_t count); \
+-	 static DEVICE_ATTR(_name, 0644, natsemi_show_##_name, natsemi_set_##_name)
+-
+-#define NATSEMI_CREATE_FILE(_dev, _name) \
+-         device_create_file(&_dev->dev, &dev_attr_##_name)
+-#define NATSEMI_REMOVE_FILE(_dev, _name) \
+-         device_remove_file(&_dev->dev, &dev_attr_##_name)
+-
+-NATSEMI_ATTR(dspcfg_workaround);
+-
+-static ssize_t natsemi_show_dspcfg_workaround(struct device *dev,
+-				  	      struct device_attribute *attr,
+-					      char *buf)
+-{
+-	struct netdev_private *np = netdev_priv(to_net_dev(dev));
+-
+-	return sprintf(buf, "%s\n", np->dspcfg_workaround ? "on" : "off");
+-}
+-
+-static ssize_t natsemi_set_dspcfg_workaround(struct device *dev,
+-					     struct device_attribute *attr,
+-					     const char *buf, size_t count)
+-{
+-	struct netdev_private *np = netdev_priv(to_net_dev(dev));
+-	int new_setting;
+-	unsigned long flags;
+-
+-        /* Find out the new setting */
+-        if (!strncmp("on", buf, count - 1) || !strncmp("1", buf, count - 1))
+-                new_setting = 1;
+-        else if (!strncmp("off", buf, count - 1) ||
+-                 !strncmp("0", buf, count - 1))
+-		new_setting = 0;
+-	else
+-                 return count;
+-
+-	spin_lock_irqsave(&np->lock, flags);
+-
+-	np->dspcfg_workaround = new_setting;
+-
+-	spin_unlock_irqrestore(&np->lock, flags);
+-
+-	return count;
+-}
+-
+ static inline void __iomem *ns_ioaddr(struct net_device *dev)
+ {
+ 	struct netdev_private *np = netdev_priv(dev);
+@@ -951,9 +901,6 @@ static int natsemi_probe1(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	i = register_netdev(dev);
+ 	if (i)
+ 		goto err_register_netdev;
+-	i = NATSEMI_CREATE_FILE(pdev, dspcfg_workaround);
+-	if (i)
+-		goto err_create_file;
+ 
+ 	if (netif_msg_drv(np)) {
+ 		printk(KERN_INFO "natsemi %s: %s at %#08llx "
+@@ -970,9 +917,6 @@ static int natsemi_probe1(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	}
+ 	return 0;
+ 
+- err_create_file:
+-	unregister_netdev(dev);
+-
+  err_register_netdev:
+ 	iounmap(ioaddr);
+ 
+@@ -1781,7 +1725,7 @@ static void init_registers(struct net_device *dev)
+  *    and there exist boards that aren't quite right.  An unexpected voltage
+  *    drop can cause the PHY to get itself in a weird state (basically reset).
+  *    NOTE: this only seems to affect revC chips.  The user can disable
+- *    this check via dspcfg_workaround sysfs option.
++ *    this check via dspcfg_workaround module parameter.
+  * 3) check of death of the RX path due to OOM
+  */
+ static void netdev_timer(struct timer_list *t)
+@@ -3236,7 +3180,6 @@ static void natsemi_remove1(struct pci_dev *pdev)
+ 	struct net_device *dev = pci_get_drvdata(pdev);
+ 	void __iomem * ioaddr = ns_ioaddr(dev);
+ 
+-	NATSEMI_REMOVE_FILE(pdev, dspcfg_workaround);
+ 	unregister_netdev (dev);
+ 	iounmap(ioaddr);
+ 	free_netdev (dev);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218020425.3353819-1-piyus%40presceralabs.ai
+2.34.1
+
