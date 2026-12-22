@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903608;
-	b=QfQj7n5ecvHt8oTdL+ayzAgKIYcv/TiApjwUHvfcgpymPokou/OYndVDUSd56dsWOCrh
-	 8W8giSAn39FVWJn27XdKzLRDJNYxs2m3bl4fxQG0lmPOqC52xAq4v+SJ2nHfNQ8c89ezF
-	 f3eySuMcKH97HtNE0s6WXyytZt4gevKIWCnWcsLQYhjnCBuDDg+ey1id0VXLxzyCxgeda
-	 E9qndDqWeRXI4L2l6DVsguJc0VMZ6SgaVQxYBy7DFxfF8BOGS3gsZsqY0PCx/MnbeGMFu
-	 xbfAEVk7lcwyD7rBwpiEu3l1hSOXxepvvIa9vVsHe0VosjKSa4DviVJRBh4VYya8Pyg==
+	t=1797903964;
+	b=m5iBFo0t+htAKWwfq8wRrvop9FkygtvnzGMAU72EEU5ifQDNLo7tEvIv68wcXvNxxZnX
+	 PzQr43YzAZ+h+VFaprjsZF4PkijJvilLRynKLp47OQh/kj4Hjo8yemC457kXABF6g/KMU
+	 eeZQiloiKdEzDl3Pg/TFAd1OjH9m4xgQv1JLXwbHBDQqo8xVlsucALYornmx0PWFwQTVe
+	 b/T2baHUoO7SeDVDG4jAJWSC1PO/utHRMVaj2vHuPIerk5xqlIdEDrPs0+rKHooBWs1CW
+	 LfZ7+dDoQjTXpR19oWpmdMpXxf1hh8P+00RfCfdczolo6rCHlZogmt6u8vzl4o1Q60Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903608;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=WZP0JNRAZ+0jlrcATb6sCIYYksCaYXH0G4+vJesh0zQ=;
-	b=fr49bC+AENHh1UVzB19XXz4X9dutXQY2Ekmbo4EJq5taqJcn8gCOP0Zjgh+krm7+VImz
-	 41NptKrm1R9Z/4xwet/CfEjDI693o8ZEUEFhJ9L50kh7sJGGA54WoRzlRLqic31lk/xzy
-	 J2Tg5iFQooTEpl77GZ+pdpJZ7j+I4o/4XUnfn1AxMqteD+CNcX1pfxIdU6J4dpk8CPN3L
-	 aZFl1cd5RpbQXOIPWI1iqej+wmcWruOls93Eid2avaCJWu0X8hp4iSC+k8hhPlHzySnTy
-	 okRNAMuXNg/c8C0h3vFecmgUMA8NL3QBWYMDJOyifh5+1LDsLYoa1uNE3dcaUkjxVeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903964;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=u0YncRo/vZXdVfmrcPw3MMa2RgxVR/K7wXACj7Uojac=;
+	b=zBT0y+UA/xQbvvDFnlMIrdaTnnx1BqR2AyfdRKI4OghMmqgrbKllwEzfitt/M20DCZMQ
+	 j45iXUtRnW2jvDm/mseZdi8pibns1KVh0VBmXiXijQour2QfKxr4no9UaLhlpG5Laj29y
+	 PsWZ3WsWYnbABT5Kuw7yo0/p6k+BPvA09k41jfy8d2cI6040xRcqohb//QPhy78rM7Wiq
+	 5vyczJLK8p9WBRv2GQJLE9AqrkptXh0HczYopDNI5cV73TPh6VlfRBJ53HLFZmAruMQPr
+	 ALy/vUfvpBxA6uwhIySM6uRykvGFOZLCMczsPJq4QFmJcxhn8J4PVzVMT+LLtkKXiog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMsWGBoW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ARaknU3r;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 617E0606A33C
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908C3606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMsWGBoW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007D11F000D9;
-	Tue, 22 Dec 2026 01:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797903608;
-	bh=WZP0JNRAZ+0jlrcATb6sCIYYksCaYXH0G4+vJesh0zQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kMsWGBoWSZ+vZF1rS3WMIvSVTPqfPc/AGpLISUNs4CNbQx9+7nWfGBMT2FZIye0hV
-	 cclLrMqhR/0F6B/mpu9LuBw6c/A4Wi86fsVgrAvyswozUJCger+hWjziHOgGhgUE1J
-	 SKDOSzGWZK3G3nbprMCMsLvwbtog/ZxHgoxunU4tDHM1bknDP7p++JtdJuLJ5Trf8i
-	 Bnq/xwW0qE+OpScbhikCVlIsA3fuF3LZL+x1QXMn22SV5aeONTsfvoYmQFF+76EyxT
-	 m8cvOFNOfwtGdT9hQjwvMfdW5bqIeqUu9i+BUXtaiqAGF/3s51LSGDZwrpdor9k7pF
-	 qJ+gWWNiFwifQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C573808236;
-	Tue, 22 Dec 2026 01:40:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ARaknU3r
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=u0YncRo/vZXdVfmrcPw3MMa2RgxVR/K7wXACj7Uojac=;
+	b=ARaknU3rZWZt/3GmBXjXOJyBe1fjwqJz8MnVDFIM/O6YkQ9WnWyQ5xVouhEQQyJVGfPX2/6r6
+	SflkLY+WLyTCPaJ34NdNlU5fVXBwuyV6oHUBh4MCZiw5GDPG/yDUwuVBezAsh8RYfrFypqjVIOc
+	62uvRF+EXHGh2uP5qATtHLQ=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jtdGJ6PkPzRj2K;
+	Tue, 22 Dec 2026 09:44:24 +0800 (CST)
+Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
+	by mail.maildlp.com (Postfix) with ESMTPS id 5A58740561;
+	Tue, 22 Dec 2026 09:46:01 +0800 (CST)
+Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
+ (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
+ 2026 09:46:00 +0800
+From: Yue Haibing <yuehaibing@huawei.com>
+To: <dsahern@kernel.org>, <idosch@nvidia.com>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <horms@kernel.org>, <shuah@kernel.org>,
+	<tom@herbertland.com>
+CC: <netdev@vger.kernel.org>, <kuniyu@google.com>
+Subject: [PATCH net v2 1/6] ip6_tunnel: apply encap after validating changelink
+Date: Tue, 22 Dec 2026 10:10:12 +0800
+Message-ID: <20261222021017.2722096-2-yuehaibing@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222021017.2722096-1-yuehaibing@huawei.com>
+References: <20261222021017.2722096-1-yuehaibing@huawei.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,38 +73,95 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH iproute2-next] tc: end show records with a real newline
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179790360649.524085.14289722500152800358.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 01:40:06 +0000
-References: <20261217191528.533547-1-stephen@networkplumber.org>
-In-Reply-To: <20261217191528.533547-1-stephen@networkplumber.org>
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, jhs@mojatatu.com
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemk100014.china.huawei.com (7.202.194.62)
 
-Hello:
+ip6_tnl_encap_setup() clears the tunnel's struct ip_tunnel_encap before
+calling ip6_encap_hlen(). The latter fails for an unsupported or not yet
+registered encapsulation type, so the request reports an error to user
+space, but the live tunnel is left with its encapsulation cleared while
+encap_hlen and hlen still describe the old encapsulation.  The memset()
+also allowed concurrent readers to transiently observe a zeroed encap.
 
-This patch was applied to iproute2/iproute2-next.git (main)
-by David Ahern <dsahern@kernel.org>:
+In addition, ip6_tnl_changelink() parses and applies the requested
+encapsulation before validating the new tunnel parameters (rejecting
+collect_md and conflicting parameters).  If that later validation fails,
+the live tunnel keeps the new encapsulation and hlen without
+ip6_tnl_update() re-running link_config(), so the MTU and headroom are
+left inconsistent with the encapsulation.
 
-On Thu, 17 Dec 2026 11:15:28 -0800 you wrote:
-> print_nl() emits _SL_, which in oneline mode is the backslash marking
-> where a separator newline would go.  Using it to end a record leaves a
-> trailing backslash and no newline at all:
-> 
->   $ tc -o qdisc show dev lo
->   qdisc noqueue 0: root refcnt 2 \
-> 
-> [...]
+Validate the requested encapsulation before touching the tunnel state,
+drop the memset() (all four encap fields are overwritten immediately
+below), and mark the stores with WRITE_ONCE() as IPv4's
+ip_tunnel_encap_setup() does.  Move the encap update in
+ip6_tnl_changelink() after the parameter validation so that a failed
+changelink leaves the tunnel unchanged.
 
-Here is the summary with links:
-  - [iproute2-next] tc: end show records with a real newline
-    https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git/commit/?id=f12e5bf3f464
+Fixes: 058214a4d1df ("ip6_tun: Add infrastructure for doing encapsulation")
+Fixes: b3a27b519b22 ("ip6_tunnel: Add support for fou/gue encapsulation")
+Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
+---
+ net/ipv6/ip6_tunnel.c | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-You are awesome, thank you!
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+index d743904425f8..8fbc0e7ef8e0 100644
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -1839,19 +1839,16 @@ int ip6_tnl_encap_setup(struct ip6_tnl *t,
+ {
+ 	int hlen;
+ 
+-	memset(&t->encap, 0, sizeof(t->encap));
+-
+ 	hlen = ip6_encap_hlen(ipencap);
+ 	if (hlen < 0)
+ 		return hlen;
+ 
+-	t->encap.type = ipencap->type;
+-	t->encap.sport = ipencap->sport;
+-	t->encap.dport = ipencap->dport;
+-	t->encap.flags = ipencap->flags;
+-
+-	t->encap_hlen = hlen;
+-	t->hlen = t->encap_hlen + t->tun_hlen;
++	WRITE_ONCE(t->encap.type, ipencap->type);
++	WRITE_ONCE(t->encap.sport, ipencap->sport);
++	WRITE_ONCE(t->encap.dport, ipencap->dport);
++	WRITE_ONCE(t->encap.flags, ipencap->flags);
++	WRITE_ONCE(t->encap_hlen, hlen);
++	WRITE_ONCE(t->hlen, hlen + t->tun_hlen);
+ 
+ 	return 0;
+ }
+@@ -2165,12 +2162,6 @@ static int ip6_tnl_changelink(struct net_device *dev, struct nlattr *tb[],
+ 		return 0;
+ 	}
+ 
+-	if (ip_tunnel_netlink_encap_parms(data, &ipencap)) {
+-		int err = ip6_tnl_encap_setup(t, &ipencap);
+-
+-		if (err < 0)
+-			return err;
+-	}
+ 	ip6_tnl_netlink_parms(data, &p);
+ 	if (p.collect_md)
+ 		return -EINVAL;
+@@ -2182,6 +2173,13 @@ static int ip6_tnl_changelink(struct net_device *dev, struct nlattr *tb[],
+ 	} else
+ 		t = netdev_priv(dev);
+ 
++	if (ip_tunnel_netlink_encap_parms(data, &ipencap)) {
++		int err = ip6_tnl_encap_setup(t, &ipencap);
++
++		if (err < 0)
++			return err;
++	}
++
+ 	ip6_tnl_update(t, &p);
+ 	return 0;
+ }
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.43.0
 
