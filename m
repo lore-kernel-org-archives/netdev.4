@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965825;
-	b=O00VUpNpMHxzrcv8JSivWL8T1EDHhY4Ob5M/1xBf3hzddOdveeyLELOb4YrvJCg23as/
-	 GeuAyHeB/AZ3CbUL2GLLCV6DvCRzDLMCxwCqCD9OBBf419pPItz90jq6vm11dNmSbCpml
-	 XaQiqs6MZ7mZcsRs1MWXPfF2xnxoVATKSnHCgKZ8aT6ptRT3ZjIFwaxIfXxXB0C8k2Dxm
-	 nsxMeOzwxRji6rVfpFzKK079A4/vp2vyAfsZAgKV3tDAXseJqYrf2BLp+2ELH2ymxHeaE
-	 rNudc8H3KfB7GlIsRlvZghuKq/Y9VwNRJaQFVN0Ydoqqa6MyNxcZmdvDX7W5estS4uQ==
+	t=1797965962;
+	b=gdMwmA5TfGh782tVSllNfkjD1sj1mvZ+20atg9w7aMoOs9c+mxIR5PSP6iYY6oc2c9lX
+	 +nDgJcq9o4h2ctREpqH0iIXpHwLZtrBCW+9jMmMMvrXa+Btu0xQfpsnarJ5iqCZDTTrb/
+	 NvC2cM85GgaxQreLUuPqh3RWBmZKMm4zr9O8zXb8f9tHKEkh2Mv6qbZnN+qpCBzgOWOM7
+	 WqWgwWX3uvycADLWVEpG1WEffb3E+hJ/ZIYMlq+S02RiUIRnMBN9YWOeRLl+bTCHdqIbp
+	 nXIBYpBOYj+NVx44EU93jk/X5u241Bm4Jg6AHbX3bV7qIjsj41SUWcVVu4FWss3kXfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965962;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7a4nj+9UOEnugYbHzFLbh1YhyGqutxvOYzZ74s+5CVo=;
-	b=oDhz9j9b9tltpLs7HxWCJ4QxzPRqIRH4jGs4fQ/iL4JsDx7QlyF7DBZNjr7zGvPoHs5s
-	 QmE9n3TTNYBHEAvkO4uGYvOGEFd3aOAoKVWOPtSnTrXaiS3OJFcoUhMyESd50xdjUtwcG
-	 FH6JGXfyeo3GAtIJ8bWa1617++goI+32Gd2SqQu1A90rQ4jDUP1zhc70RDfK+0Om8f9lU
-	 x+o1DDw9O6DbAXN8kwt3zLrsG/lAQVjnzhcrbSv/590vcGzLrO1UO89xvlcgktdsk4vi4
-	 63VC6zYLoRZWl3H+h43MG5FNmKOXbbmpGPPQ1TVbnW6T2tdkgj3Pmxi9PVFxEpa1xbg==
+	bh=zPevEG7sDc8NUJVNCaGH1J5iJsm3QbJLWF2gle0ZYSk=;
+	b=qELRWE5bZgz3kycr/USODxWNnOkM+lIe47zZRRMVaWcmCpCoTvDoD7ImCpfCQ9dmczyS
+	 kBS42gf9cONLdI4w18aXERGrxFhl2Fcj1uNF7J95wU/WDKLtllP6b3Sduhr7QtnSzGP1f
+	 ukWyJvfC9H7lTnSpW1WXk5ZJhWsGB5G4HS8F6efvoRdQRZFyFVvbcSKBvSHRHBIIk0xSQ
+	 Ldpu8725h+2goeY9D8r7HU8+7c9fJUiuVYRqPiB9tTWErO1yAIArDn3oz9ZchZEjNSkjj
+	 7ZEwokyQeP5GsJg0Lsk6BYzTVveav1/VIOXn+StNw3l0GG/LsYhYkqIpr7X4CFtIQCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTAkKfdt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYvPREn1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA51606A31A;
-	Tue, 22 Dec 2026 18:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAAE606A31A;
+	Tue, 22 Dec 2026 18:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTAkKfdt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418711F000D9;
-	Tue, 22 Dec 2026 18:57:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYvPREn1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FEF11F000D9;
+	Tue, 22 Dec 2026 18:59:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965824;
-	bh=7a4nj+9UOEnugYbHzFLbh1YhyGqutxvOYzZ74s+5CVo=;
+	s=k20260515; t=1797965962;
+	bh=zPevEG7sDc8NUJVNCaGH1J5iJsm3QbJLWF2gle0ZYSk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JTAkKfdtiIb5OIupsuLdXdfuhp5ud6Ey0cM1W877soqkxv6/LkmEnZVMYkC/YJufz
-	 hTzXPkkOxq/+QBjrbgJIAVstXvRRoyJ2+XS386Rn+vwBPvfS2OdOxx1H2jumtCdsp5
-	 +9HrgBQBn+zEieAAC+PSbJ0jDXwNK/2swUx4tOK3XIeXlyf9Rc2xBKcK+HCOxfkaFr
-	 ZUW44JjeR6nclmcWV8xuiSzcGpYL9BPslcGzZxP3/aCb83A+zK4RcQr4HLkm62bT6w
-	 VG9h0/5yWihzePackeJsH/p5+vdtqLR7Nsl3wrZ2f/6oQ+s4G3Va0hlKKchKBiZERw
-	 Cyc+ElM074vgw==
-Date: Tue, 22 Dec 2026 10:57:03 -0800
+	b=kYvPREn18MhWGzHeUguK7HSXmtYOneXMPrOaES+0OQz4WYg/FWByg09VH7LC+U/UI
+	 evWM7sJQsUPlIqItAu7X5jyt8TPyMQoIBaMfg1e1sXiqbRpm+BHn1u7s2acORmsYe8
+	 0uSoFYER8AERQ6GCXhfuK4FYfw1hSz+6ppwT9KyTtG6TUmqGU0L1wvkhuSARondkCR
+	 puzztrCXLtoBywm9bHI2Sf1/J6tU/6KP26m2+WvFO64fGNGwznod4Z+mc2/xR1LYhS
+	 bXqCIFmgmRiviRikPqqcKbHu6vySrK5bgkarJW/jJEvTcxcac1TN/6A1uQBEhjvbh7
+	 g4R9WByHrQfig==
+Date: Tue, 22 Dec 2026 10:59:21 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, juvazq@linux.microsoft.com, linmq006@gmail.com,
- gregkh@linuxfoundation.org, kys@microsoft.com, stephen@networkplumber.org,
- mikelley@microsoft.com, shradhagupta@linux.microsoft.com,
- parri.andrea@gmail.com, julius@bairaktaris.de
-Subject: Re: [PATCH v2 9/9] net: hv_netvsc: do not wait forever for the host
- on a rescinded channel
-Message-ID: <20261222105703.1b75f6e9@kernel.org>
-In-Reply-To: <20261222125904.95118-10-ernis@linux.microsoft.com>
-References: <20261222125904.95118-1-ernis@linux.microsoft.com>
-	<20261222125904.95118-10-ernis@linux.microsoft.com>
+To: Wanquan Zhong <zwq2226404116@163.com>
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ netdev@vger.kernel.org, Manivannan Sadhasivam <mani@kernel.org>, Jeff Hugo
+ <jeff.hugo@oss.qualcomm.com>, Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+ <johannes@sipsolutions.net>, Krishna Chaitanya Chundru
+ <krishna.chundru@oss.qualcomm.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>
+Subject: Re: [PATCH v11 0/2] add Rolling Wireless RW135R-GL and RW151 MHI
+ support
+Message-ID: <20261222105921.5f231ef8@kernel.org>
+In-Reply-To: <cover.1797938360.git.zwq2226404116@163.com>
+References: <cover.1797938360.git.zwq2226404116@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,21 +67,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 04:59:00 -0800 Erni Sri Satya Vennela wrote:
-> RNDIS requests, subchannel setup and send draining can wait forever
-> when rescind prevents the host from completing them. A waiter holding
-> RTNL can block removal and prevent release of the channel ID.
-> 
-> Check for rescind at one-second intervals and stop waiting when the
-> primary is rescinded. Return -ENODEV from request and setup waits, fail
-> synchronous attach rather than falling back on rescind, and skip
-> rescinded channels when checking for outstanding sends.
-> 
-> Stop TX and multicast work before RNDIS teardown. Keep RNDIS requests
-> alive while the receive path uses them, and unmap request DMA on final
-> release. Discard unsent batches, but reclaim outstanding TX SKBs only
-> after successful ring teardown.
+On Tue, 22 Dec 2026 19:30:35 +0800 Wanquan Zhong wrote:
+> Follow-up to v10. Address Loic's review: MBIM SKUs use IP_HW0_MBIM for
+> the hardware data path (mhi_wwan_mbim); SP QMI SKU keeps IP_HW0. Carry
+> Loic's Reviewed-by on patch 2/2 in the commit message.
 
-Acked-by: Jakub Kicinski <kuba@kernel.org>
+## Form letter - net-next-closed
+
+net-next pull request for v7.5 has already been merged, and therefore
+the net-next tree is closed for new drivers, features, code refactoring
+and optimizations. We are currently accepting bug fixes only.
+
+Please repost when net-next reopens after January 4th.
+
+See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
 -- 
-pw-bot: nap
+pw-bot: defer
+pv-bot: closed
+
