@@ -1,64 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931118;
-	b=pxw5wGYOkSHXaVUCzYZi6NQQW400czOu93awsj1CPYIlNzAUWH5/mUh6ROREYeaz2WLg
-	 u6ECatgsInAIVYq2yo6SINmp1lLy99vTcLtNapw/TF7l9TdHPk9sRDGfSS5tVLgdf8XTR
-	 aUhqb7CmspodqxvlPcjwjxQTVd9+C0CVjWoIAAEpQKClEFKEuwxWVvyB0eWJdhnaHoASq
-	 5ETjZyxCeheq5GQwGVh10zY23RZ2QpVU4WSECsEdc5wk23Nh79tpKuRVhclULxxaplCJ6
-	 k+tJKj6/ueo/AeA0kIqIh3K06qgFmLPNB+TtSMYWeQcJY5ebrx0V2/aXLzRDIwln2NA==
+	t=1797931239;
+	b=TXsu/+YbCNnl8IVSs6arNXGhx7pAoG9nzKG9/0q3ExbKnVH9QL4Y6m0mSgwXC+MJzSG6
+	 OxfOphJCcPS8T7lmdA5Zb4x72vjGrVgJE6rQwQAXRsCX1Q504S2AgVSBGmfYr8ff790Q7
+	 TUti0NlOgFq+tyU6sQNcUoi6jKnoLcaOMlHi3Aukmcmaescuk1lIDQCZ6S07Qn2nYDhcO
+	 UGdPKsFDam+v7hY9UTU7tuukCiCfw+wWPzFe9uZLwcBrDFJ2XwSr4neuvFKZcnGQqZ5yQ
+	 CNi7mndcnONVDNwh8+4zPZfZ2WBpRgfJQxP3wCZzhDwRggG2XuqEv6EuoIDDA+DCMeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931118;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yLmUN2LKh6Z0U21ApQI5Rq59SgYkCBkFKVcpfd37Y3g=;
-	b=3RwVXYc8rCdtfEk0r0R3+jcaoXf8aSlJ7beSZJfP6pZpOe3yEweYNAhp1T5INIyyXSyV
-	 /LK+jqI/edyuDkNVWDH+gaalML32v/6jPxji+SSViLcqqz/9YCjcAWQHqJeW48Gi2duna
-	 d9l0CIhiQ3auLs6jLR/64UzlOJrwgH+D3a0QMD+BiBIwy1Ap1yel0MZZSvzBIoasm7Kfa
-	 7HA1kq11IhfMw6Rnbw7ZAqfMllWth0CF1GO/4E3PsGji87tFSCeWu84ed/UKsXOiTERIG
-	 pXpdRWMC87y4hp3as6N/yFM520XRPmEMzx58FA4ExybN864i4G4pTVTBbxdWekdNs4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931239;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MIFT9jcnhE297oVSfR4ZHg7dt2JPKTREKFX+Uc3FZHI=;
+	b=RnCEYRNbGCxdKglfd7JNhduNtU51lwGiWBpsztnAaU+IdgwQlss+kfQ75xAykZ3IxTke
+	 qRSPalYNfqveS9y4Y6Igo3mMn8HxuD4lcHKWjl+5hG3k3jkYVMyCYeF0XijUhXLnXzOUX
+	 ZdruGmNuRCZgsyIQx5PTAM3BXfUvzxe5im6RK8dMW8eWIpkud/mrqjIk9DJS1U1a0AJCP
+	 88NmzwolqY5wRoRRQtI63pbN7A5mRYoOYdmLUptP+9iOEShJgLYzojsunyAgf7Qg32MrV
+	 mIAjODnhrFZnZbZnMV190LVTshX+SJ7qC4zT2jTiC1PHNOjODfLxwWcUngxDBP0ndWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=hKtIdaKb;
-	arc=none smtp.remote-ip=115.124.28.197
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166F9606A31A;
-	Tue, 22 Dec 2026 09:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pKvF0ivb;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C557E606A31A;
+	Tue, 22 Dec 2026 09:20:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C557E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=hKtIdaKb
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797931108; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=yLmUN2LKh6Z0U21ApQI5Rq59SgYkCBkFKVcpfd37Y3g=;
-	b=hKtIdaKbvtAWLdPw8QJ0cRFgWfskdZGSC8jFzac0ynefmbMSyRgTlJo4cuAdleCZiKzuYJIo2XHc1JqICLJMKY22BzNDjLx94NDZEZIb7/6xCRyZkfWY+So8e6hp7jUN6W4VDj2VkYmwrDJvRJb868ie3nSqmO5pk1hsMtyH4eM=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07485886|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0040952-0.000830322-0.995075;FP=17255218742771724145|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kTVWbHK_1797931106;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTVWbHK_1797931106 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 17:18:27 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Sudarsana Kalluru <skalluru@marvell.com>,
-	Manish Chopra <manishc@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Yaniv Rosner <yanivr@broadcom.com>,
-	Vladislav Zolotarov <vladz@broadcom.com>,
-	Eilon Greenstein <eilong@broadcom.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pKvF0ivb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=pKvF0ivbIAWNXkKdTEbltFMzMXhMtq67t69YY5ZwlPzEdtXCB2SPdTBQ0oP6XstPtNx8JzftBbgOP
+	 I9zDjkxC3cnNKpK1fWARHrQJKw5lXGtgbCBD618itAQbXv7E4CwcLCIBkjtNlK4/yTZORfJk5IGLNZ
+	 lRRHm3o6l+UVCT/U=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2a40dcdb3-22dc4;
+	Tue, 22 Dec 2026 17:20:28 +0800 (CST)
+X-RM-TRANSID:2ee16b2a40dcdb3-22dc4
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b2a40d6c70-6ba8e;
+	Tue, 22 Dec 2026 17:20:28 +0800 (CST)
+X-RM-TRANSID:2ee66b2a40d6c70-6ba8e
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: ralf@mandelbit.com,
+	netfilter-devel@vger.kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
 	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] net: bnx2x: split SFP eeprom reads at 16-byte block boundaries
-Date: Tue, 22 Dec 2026 17:18:26 +0800
-Message-ID: <20261222091826.1279787-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v6 0/2] netfilter: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Tue, 22 Dec 2026 17:20:20 +0800
+Message-ID: <20261222092020.523483-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218074911.62758-1-ralf@mandelbit.com>
+References: <20261218074911.62758-1-ralf@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,56 +75,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bnx2x_warpcore_read_sfp_module_eeprom() fetches a 4-byte aligned block
-into local u32 data_array[4] (16 bytes) and copies from it starting at
-the block offset.
+Hi Ralf,
 
-The length check only validates byte_cnt, so a read of up to
-SFP_EEPROM_PAGE_SIZE bytes at an unaligned address can copy up to 3
-bytes past the end of data_array.
+thanks a lot for the review and for the offer to review the net/core
+fix - you will be Cc'd on it for sure.  Having it independently
+suggested by you is a good confirmation of the direction.
 
-Through the ethtool module EEPROM read, these stack bytes are returned
-to userspace.
+On the churn argument: I hear you, and on reflection I am withdrawing
+this series instead of sending a v7.  The caller-level fixes stay
+correct on their own, but you are right that landing them into
+netfilter + stable while the net/core fix is on the way creates churn
+that Pablo should not have to arbitrate: the blamed commit is 10
+years old and the bug has been latent all that time, so a few more
+weeks is not a real counter-argument.  The withdrawal note follows
+this reply.
 
-Limit each transfer in bnx2x_read_sfp_module_eeprom() to the bytes
-remaining in the current 4-byte-aligned 16-byte block, and keep the
-length check in the lower-level helper as a guard.
+The net/core fix is being submitted as "[PATCH RFC net-next] net:
+handle LCO complete checksums in inet_proto_csum_replace*()".  It
+keeps the seed semantics for the actual offload target and for the
+SKB_GSO_UDP_TUNNEL_CSUM seed, updates complete checksums in place,
+leaves a zero (nocheck) field alone, and comes with an audit of all
+55 in-tree callers plus delegation patches for nft_payload and IPVS
+so the open-coded call sites move onto the fixed helpers.  Your
+cacheline point is in as well: the offload-target test runs before
+the GSO type check, so the common non-encapsulated path never touches
+skb_shinfo.
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+Both v7 points were fixed along the way and carry over to the RFC:
+the target comparison now runs first in the predicate, and the
+Signed-off-by placement bug (git am dropped it, it landed after ---
+because the commit was made with -s on a message file containing the
+changelog) is corrected in every patch of the new series - good
+catch, that one would have bitten at apply time.
 
-Fixes: 3c9ada227c56c ("bnx2x: Add Warpcore support for 578xx")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+--
+lvjunyu
 
-diff --git a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c
-index 84d002b31920..4dd17582abfd 100644
---- a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c
-+++ b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c
-@@ -7950,7 +7950,7 @@ static int bnx2x_warpcore_read_sfp_module_eeprom(struct bnx2x_phy *phy,
- 	u16 addr32;
- 	struct bnx2x *bp = params->bp;
- 
--	if (byte_cnt > SFP_EEPROM_PAGE_SIZE) {
-+	if (byte_cnt > SFP_EEPROM_PAGE_SIZE - (addr & 0x3)) {
- 		DP(NETIF_MSG_LINK,
- 		   "Reading from eeprom is limited to 16 bytes\n");
- 		return -EINVAL;
-@@ -8105,8 +8105,8 @@ int bnx2x_read_sfp_module_eeprom(struct bnx2x_phy *phy,
- 	}
- 
- 	while (!rc && (byte_cnt > 0)) {
--		xfer_size = (byte_cnt > SFP_EEPROM_PAGE_SIZE) ?
--			SFP_EEPROM_PAGE_SIZE : byte_cnt;
-+		xfer_size = min_t(u16, byte_cnt,
-+				  SFP_EEPROM_PAGE_SIZE - (addr & 0x3));
- 		rc = read_func(phy, params, dev_addr, addr, xfer_size,
- 			       user_data, 0);
- 		byte_cnt -= xfer_size;
--- 
-2.50.1
 
