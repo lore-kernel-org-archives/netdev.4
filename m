@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922378;
-	b=mtK2ToI6dQQnoVU8lkZbBEKeSwuGqHhKZSoxgeNlC1JAP0RwusFf2ZHV8AKx/R11rjE0
-	 7hnSSnpkPOq9X4nXXFP+ynjJsN/xqZrjk0mNvZFWakK2hYvl+PWgnxF7h2YGxyJVDCyxb
-	 1VKutGRWbC4jJuzLtV9WOCqpJuaYlV7tO4KW8ezWNOPc3OHMlzlj9mqvL0GR3qhKvKydb
-	 3BnFzp5dU+ubffsDPS2obqQtv3lbuY4giFm3hOzYQOyvcKlv4ht+jXYgY4zdW7CAq3fOe
-	 ZyHXluQHrFBRWm3aB1xek+FEAQW2a8W+W3W3IjL7wNpIaynfh8+LUjn0ExGG6jeyY0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922378;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797922936;
+	b=0CgfHkD8kOAdw3rJkzah6b/Fe+FvqECc5RrcotlG+GE/2YrqJRI/HxUKjqrzOL8qM03u
+	 4Zw95BKD5WRmmYefpW4+cw3Harm2BXTr868HkroSbDLgQJrnxtJsycApRkYpKgPuuGIBC
+	 UEE6vQNz/wnKLaeOaHFiQDf1gZMtMyBwZqa6dsG28W87N7VeNPqPHfJQfHReW/NcOd10K
+	 dy9KsW6kxOyca3x4c4T2jX8nlrshzhCvR+mIk8D/qGdd/sm4EHie4hEDpZwXBgBzSfFXA
+	 DWhWotRHC+W7jculoxw0Wq7c8aFdleBSGv2Tb5w2l+lxRDOmf1XTygrgdvPzmakoo2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922936;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jQmXf1yfS7T4wOSBALjk6AZGFfaQfZ/KlojtViZS6go=;
-	b=iQECkaMg5W3MalLw0lsYkxiZJZ8NLRn0MQWfdpkGmOo+kiRqcwV9dq7+iimTI+NvAqk2
-	 YQVumI41ISZNk+ZbK5YBa++8+5JD8MWvDI/kt6msH51QwDjM9uGrVAGV7upuR4M3RYf6E
-	 1Ue0Krk31Nk8Nvk/NjIHor0Suge8hRnUmWZTo7tREhzQsfo4NDdpOGPBl0n8fd/f7YWvm
-	 /d8AXRxvIldYc7vRAY31FI9S6Vpzi8E+KfQwD3lyZA42Fon5eEFdQKa6n4THCjURYEhzu
-	 mhFSDdwg7ONHoAiHwieA+1gZmj7gaw9Sm1OfwabGInCdk4gnpAgu3fWpc5hNrv9tkRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B4AjoNbU;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54096606A337;
-	Tue, 22 Dec 2026 06:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54096606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mOyp5uCri/nU2+6RLJ/pd1+BEV7C3HpTv3DZ2g+TkKU=;
+	b=VbKBo123knCPAJHN1JZM3cAOVIYW4wmBZfmmeErROTEiJuFvQczNvJIEfJLB/I3xkWJg
+	 YbxDuZc+rELjbJbK1Kaj9axK/qWUktkKn7PsQsoyyv8ZJAMtlMbkCig24Ynz/Otnj50w0
+	 Bs3RFXkvtPo8feX0FQHaizbmJiLX/gU5arorB1M+GVydB/rPyYZsYEEXzIJeG46fk6Tko
+	 wLFPPa7TUYjWn17z4KQQS7xfXqdbG528tYHDQjxoHG1AQaBI3KjoB2v1nMgDbYN/9tiI9
+	 cJ2ZDi2rKAK1WUnTDtC1gkW7D3kM3dWm1GpurK1UV2oLVN37ysIAeRnk1zhWm8y3T5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FvjVV6hN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.36
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011036.outbound.protection.outlook.com [40.107.130.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493A8606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493A8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B4AjoNbU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=jQmXf1yfS7T4wOSBALjk6
-	AZGFfaQfZ/KlojtViZS6go=; b=B4AjoNbUXWwddoTvWotnYNwUqTSjoaRcdSPdG
-	fN83wSzdXiCybNRBoJo0ClKmE9QJzK1yheRuYgH+9UexkpWdy/f8goTXU7zDSpoC
-	vc1JWBVYxXQoCGWcuAQAqRw+7qj4ZEtcEdOfuVL5Ctt3qMGEDjy537mKbfUQl4W5
-	6zYzlY=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_RdHHipr4mmMAA--.32796S2;
-	Tue, 22 Dec 2026 14:52:55 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S8;
-	Tue, 22 Dec 2026 14:52:53 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: hidayath@linux.ibm.com
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>,
- "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
- netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] net/smc: fix abort_work termination in smc_conn_free()
-Date: Tue, 22 Dec 2026 14:51:56 +0800
-Message-ID: <179792231621.288180.17631965260692884054@whu.edu.cn>
-In-Reply-To: <20261006073550.1595003-1-hidayath@linux.ibm.com>
-References: <20261006073550.1595003-1-hidayath@linux.ibm.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FvjVV6hN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b3jTcm2krMvsAwPtePFA5cHtl3El7SmmVrm1hLDrm+pe8gv8E4+IuTfzUyTYtuK9Fdkw+8jW0yDUoFxQyR7fjBsGzDBRZUt2A2+r5LGkex5iDIE6mO2oJg6+al68hXnAuNva5ezFni1B3riNQG1+DuJCe9rTV8pvvetYEZCz17fpiY37Ab7JVky6XtFHHm1Kauk31ltZkFgvSP15URXPly7oli1fZIH7ppbLlzOpoxRetyw5C48oYgFGaITaQsS1FWPLlcOxfEmhmZAR94FUUz/eC1RNpz+yAP6w0ARIYyZH8XalL1R12kywxCJ1a94mNeg+khre2PC21XUYj60rMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mOyp5uCri/nU2+6RLJ/pd1+BEV7C3HpTv3DZ2g+TkKU=;
+ b=VqV4+SzUTwm30/qFp2BfWqC9pOtjB9Un7KFVZ/BOMkiFjPDSTCq+KtreezFuuacdIociCUwLwPwr1yhGqdO1q3KbYM8+JZQdEQBaMpL+q2uTx9j+a0BrSFPuWNcfrVAsooKKQhHzakiU1cHJ/hkiPo9Syy49HYy1lyY++Np1mYp/G8iZWTebmj+Y4lberuXM0dUjjBkuI79WbirejyRuUZJYmzx8jYLbgAe/NpMKDANJzCgETVGLRfG5OrHJ9KoLtwWsEF+Jpf3E5vyGbxcildD9zDlRqMGzkUq9/6AEYY/2aWvjp7WT+bZPLopYy+ziYk6TfP0TJpRUHn95lVkssw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mOyp5uCri/nU2+6RLJ/pd1+BEV7C3HpTv3DZ2g+TkKU=;
+ b=FvjVV6hNeOr4Fz39Fyzoqw+Fmv9Vmr5xe+FXXQvDU6uZr0pev3FiRw4VXk5iGojECIufwwX/PVkD+/UQXzr87/E6X3nuCkqT/IFbRsDR1PZd3lx8YmwUnDbYyiv9wDOhu7IeH+HpP6TPoXizA4YvI+zpmVbfvGcpJWiNyy3sJEQMnbLxZ67Xdyla+UzWWjTY2AIUG1cOKmCY6Jga3NwrPe3F8mcFUlxsylAF0pFgDSBV3NoiPOhk1gVRy4dXq8fdTiMihExPwO/5kaeKJMEPSbTqh0x5r+cGgNeyzzdiwd7pjThtHErmdJTNRi842121DC8SQ2tKZuW1QwntF9D95w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+ by ZR6PR04MB505964.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
+ 2026 07:02:13 +0000
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0731.005; Tue, 22 Dec 2026
+ 07:02:13 +0000
+From: wei.fang@oss.nxp.com
+To: frank.li@nxp.com,
+	shenwei.wang@nxp.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: wei.fang@nxp.com,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net: fec: clear staged TX descriptors on SG DMA mapping failure
+Date: Tue, 22 Dec 2026 15:07:23 +0800
+Message-Id: <20261222070723.1173791-1-wei.fang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2P153CA0039.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::8)
+ To VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,66 +98,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAH_RdHHipr4mmMAA--.32796S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7tF1rKrWUCry5KF1kXFyUtrb_yoW8Cw4xp3
-	y3W343AayDt34FvFs8J3WkuFykuw1qgF4UCr45Jr1kJ3yrWr1SkrW8Zwn09F4jkwn29rnF
-	vrW8Wr95ua15A3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE-syl42xK82IY
-	c2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
-	67AKxVW8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73Uj
-	IFyTuYvjxUbT5lUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUfzAAAsn
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|ZR6PR04MB505964:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a53c23cf-027c-44da-836f-34208187b698
+request-id: 2155e260-46f3-4557-c74e-08df5ff98165
+X-MS-Office365-Filtering-Correlation-Id: 2155e260-46f3-4557-c74e-08df5ff98165
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|1800799024|366016|376014|23010399003|10067099003|261021123027099003|261022075727099003|261022105027099003|261021121427099003|261028144727099003|11063799006|56012099006|261026140227099003|261102123227099003|261009223027099003|6133799003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	RG+4KOGztPX+aEpSs9Yo6Wdejy2HquZ8DbQ/oi/pa7kfkPT6WgDGeNibuSsAuoZBCCGYs6wWOE6H5LkpFLY/JBbpjclrkQOkATfs5m5cO4mZajZ2aCDVEsa7BUtoV0pxRRRh7vNRZEYznr/DNMj/2M9tJsNH5KcOcYK11T1YjN+ryko87GcDRU7N6YEHxBm8L4OLO7BSTT9TjYWOGd7XvYU4PDFU4slVFVCH6S6q4puWjPzNdHHwkDJHZPwPNnSlf5x5Q25vGTJev/ufZRxiTqvU+VYqQ5alU+3JUgx0OoSeFUJQT85h/ivLHCD/2eh6xs+Uid8bX+PPkqN8+nCJ3Jfl18ayGrIjEEwbotU5+G6IAd6ioa7lOnDtfvpha7KTa701Crei78kvgJ4xQ2mILo5Gn4ghaL1iaF30ARg/JH0FmF9g2qzkTvoijBob6ux+yG4V5wpBvcitgJJJRe6EQysj04pbBVFQXzNFbDPzHeW43N2Lsn6+PownLUMzEUUxOlsC/1IqHcYBrlJJdAdsLBRG8W7nVIcugPyQGsqQDwaI7ksyImMSJ7+W/bFWhegV7xL2D0Gr10idV5NbcNRjADLDcmceAqpZmqeOwl07BeDpICUjx5yqufA1B+D8zo9SFHsJhD22xnme8EFCRNItHNdxMqjrrZ+KEv+T/Bru/w4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(366016)(376014)(23010399003)(10067099003)(261021123027099003)(261022075727099003)(261022105027099003)(261021121427099003)(261028144727099003)(11063799006)(56012099006)(261026140227099003)(261102123227099003)(261009223027099003)(6133799003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hK1rO/vpd0IHs10NHP/pQeExATumXJ0iuzRbaRNlTSA1ZmXsmQr1XkXTf4vF?=
+ =?us-ascii?Q?adq5G1nLCXW6nLWyQNg3W+Yyhn8eKdyqLSb1/b58CvxZjt1OLag6txukevQO?=
+ =?us-ascii?Q?yU9YsKqVYlX2u0ZSDqLtEdhWCQktdXWrs95HFkPrrBbNQ3eEImeGuKemmw6f?=
+ =?us-ascii?Q?x7TugqYNaNP0umanMg2j9q6dP1+SBA+HpxlqfO25X0IH5AlFnmQVp8jm+wdi?=
+ =?us-ascii?Q?FC8EQCRn27REsRnWwYbqt181Zp0vGLZf9tVg5BbaFouTAFFOJW5O4MYVcuze?=
+ =?us-ascii?Q?my77bcuEA1jk1gLwS9ytd6sNhmsESoAHAn3G/VlpXxiXJHWoB5cKTlUaK550?=
+ =?us-ascii?Q?bmA8hsapGuSX1THr/+n2Kf4wUAWnes021kDLUhyJC97L+kbm6aNCbCvtjtN9?=
+ =?us-ascii?Q?IFwGWjp/Oddk2w6yDpz3KrHapRoDSkocq5YzpZUjpoHEQ/1fnDnlHWVhaF+3?=
+ =?us-ascii?Q?s6uQq8ib9QrnVk6fuAsCV84J1fSzAIlFdl7scN6tpeKX24lEOVr+5WO/XnXr?=
+ =?us-ascii?Q?rR1c5V8VanjIWIz6ShpX8KUDhpN8CLucE5zcMLvR+AzxGqPKiZdldKTFwVlE?=
+ =?us-ascii?Q?mNN/eOP0ZlhTjyaL4ytqvH/QqpILxt71tDUiuV44ZYuKHuRmvmD11C9nsfvQ?=
+ =?us-ascii?Q?GtTZwpN8Jb7SO+WxSwf/Ul6kaRtPu3qXjp+fEMtnSDnVpEjtwJSdHSJY9B9n?=
+ =?us-ascii?Q?AJl3xR06zUyEwTMFWJaUbFnXef0ApjPeX1PiXt4qLTZ/TmF2hUZhJk3UjaPP?=
+ =?us-ascii?Q?9mxKrfKWv7yrfJPbjhmMqoObbPPV1z+7LWV0oLQXum4KqLWvpwL/TMZZdsWp?=
+ =?us-ascii?Q?OSuOSVWqBzGxuRdDIdV+2HSLpWtKq9VqghTUDhbjfUJGkl6U+ec45ps4wdTV?=
+ =?us-ascii?Q?3lJf0fzj6iu5JalIf8gN5tluQbvgI+ieSZc45QHapdIfHDlrxUZVJaNv3G+n?=
+ =?us-ascii?Q?2dmUh0VlzVCcQcIyGcNPN+zgxZZDdpq4fwLNPz+3B1Q/M4OJWJcCkGQFpQWk?=
+ =?us-ascii?Q?9cLtnar8uQbqHgZ6crbeOzN3lOImVZSBfbCFuRGthAT7y3ks10rGyFJ2gqEX?=
+ =?us-ascii?Q?tLqyt4HfJkdCcW8LKNS11zDbUm+sNLKefm7eIDBAr5qB463uNvk2YojL7b9K?=
+ =?us-ascii?Q?lgiwQZ9sk8iCS9taxyOz3qF87f7R++vXu00QGGecU71p7mPwv/ETnsaUJE8T?=
+ =?us-ascii?Q?RBwzGICX/n8Xf8nsTwyc7glxzp/JpR+pj4PPxGBPNUkAfjBN6CmZYxKWcR1E?=
+ =?us-ascii?Q?IZp+B1GwtrTafVjs+bRE3nHfMJ/obwEn2FGjQi2uV/vvTh7B+L2dqhmyBIip?=
+ =?us-ascii?Q?KDDYfKiifkIflquHJ98FayASmam8nZo+PxxR7Uc2twmubf8vZE4YgCQVCLUm?=
+ =?us-ascii?Q?0rIel3SIlXe1+QjXS4A4LLBJFAWNu5C0R+h2myWavNk2ibwkbiZG+QWUQnad?=
+ =?us-ascii?Q?+j/noF1NY/iSZNmt/CEXNCfbiaBsrFOB+xGdGyl6wcC4yb+yX1GnXH01TGq3?=
+ =?us-ascii?Q?6ZFv3xgtmjuN7wOcOaoGQQ6p8BCVbrdMSlh4byrMQEiBSNik1YH+GdpHTwmb?=
+ =?us-ascii?Q?C5SOE/5ZAcU+80Y/X+yb3t3qTcbRRiryGocb6BW0Ee8e2uoFr5QN/EnV9jaN?=
+ =?us-ascii?Q?9Obrhck3HjrZNoM6TAM2ZsLR2rtU/E3H1IgPYQ2Jjx9IZxoc7+UkVmauEYAZ?=
+ =?us-ascii?Q?sC2H+hf/mRymDGve6jHYLYZtojsmgNuFrvz1RPh9D/ngATlkHr3xfkezGvDq?=
+ =?us-ascii?Q?wJZqB5mXeT4zrXUAYI23Hd7jHzURVWEISdxz2KmnfEwhmv0Vd1tF?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2155e260-46f3-4557-c74e-08df5ff98165
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 07:02:13.6555
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vGtbplRlmbuslGmpQLOI8URd7xFD5cjrP4f8IJb8Cz1FcKqrIzFWqPhvAtvIW/aD30E5rRmhE1VTVkmF8vh1lVN+deZ1JnkDuWV//lWsbDi3oHPdcde0CmD4Jv0Waw3m
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR04MB505964
 
-Hi Hidayath,
+From: Wei Fang <wei.fang@nxp.com>
 
-Mahanta suggested sharing these notes from a recent review of
-smc_conn_free() vs smc_conn_abort_work() on v7.4-rc4, in case they are
-helpful for the v3 rework:
+If mapping a TX fragment fails, the scatter-gather error path unmaps
+previous fragments but leaves their descriptors marked READY. A later
+packet that uses fewer descriptors can expose those stale entries to
+the MAC, which can DMA from an unmapped buffer.
 
-1. Why dropping lock_sock(&smc->sk) inside smc_conn_free() is unsafe:
-   - Several handshake abort paths invoke smc_conn_abort() ->
-     smc_conn_free() while holding both lock_sock(&smc->sk) and a
-     pending lgr mutex:
-       * smc_connect_rdma() holds smc_client_lgr_pending across
-         connect_abort -> smc_conn_abort() (net/smc/af_smc.c).
-       * smc_listen_work() holds smc_server_lgr_pending across
-         smc_listen_rdma_init(), smc_find_rdma_v2_device_serv(), and
-         smc_listen_decline() -> smc_conn_abort().
-     Because both functions acquire lock_sock(&smc->sk) before
-     smc_{client,server}_lgr_pending, temporarily releasing and
-     re-acquiring lock_sock() inside smc_conn_free() inverts that lock
-     order.
-   - Dropping lock_sock() after setting conn->freed = 1 but before
-     smc_buf_unuse() and smc_lgr_unregister_conn() also exposes a
-     mid-teardown window where another lock_sock() holder can see a
-     connection still linked in lgr->conns_all with buffers still marked
-     used.
+Write the extended descriptor fields only after mapping succeeds so
+that a failed mapping leaves its descriptor untouched. Unmap and clear
+the previously staged descriptors, preserving WRAP. Order the clears
+before the next packet can expose those descriptors to the MAC.
 
-2. Lifetime considerations with non-blocking cancel_work():
-   - If smc_conn_free() uses cancel_work(&conn->abort_work) and
-     smc_conn_abort_work() is already running (waiting on lock_sock()),
-     both the smc_sock (for lock_sock(&smc->sk) and conn->freed) and
-     any lgr/conn state touched before the conn->freed check must remain
-     valid until smc_conn_abort_work() returns, including on handshake
-     abort/retry paths where the socket may proceed to teardown or
-     re-use.
-   - Balancing the sock_hold() reference taken when queueing abort_work
-     whenever cancel_work() returns true (i.e. cancelled before running)
-     is also needed to avoid leaking the socket reference.
+Fixes: 6e909283cb34 ("net: fec: Add Scatter/gather support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei Fang <wei.fang@nxp.com>
+---
+ drivers/net/ethernet/freescale/fec_main.c | 32 ++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-Hope this is useful context for v4.
-
-Best regards,
-Keqin Zhang
+diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethernet/freescale/fec_main.c
+index 65689545349f..c1d779305de7 100644
+--- a/drivers/net/ethernet/freescale/fec_main.c
++++ b/drivers/net/ethernet/freescale/fec_main.c
+@@ -543,16 +543,6 @@ fec_enet_txq_submit_frag_skb(struct fec_enet_priv_tx_q *txq,
+ 			}
+ 		}
+ 
+-		if (fep->bufdesc_ex) {
+-			if (fep->quirks & FEC_QUIRK_HAS_AVB)
+-				estatus |= FEC_TX_BD_FTYPE(txq->bd.qid);
+-			if (skb->ip_summed == CHECKSUM_PARTIAL)
+-				estatus |= BD_ENET_TX_PINS | BD_ENET_TX_IINS;
+-
+-			ebdp->cbd_bdu = 0;
+-			ebdp->cbd_esc = cpu_to_fec32(estatus);
+-		}
+-
+ 		bufaddr = skb_frag_address(this_frag);
+ 
+ 		index = fec_enet_get_bd_index(bdp, &txq->bd);
+@@ -573,6 +563,16 @@ fec_enet_txq_submit_frag_skb(struct fec_enet_priv_tx_q *txq,
+ 			goto dma_mapping_error;
+ 		}
+ 
++		if (fep->bufdesc_ex) {
++			if (fep->quirks & FEC_QUIRK_HAS_AVB)
++				estatus |= FEC_TX_BD_FTYPE(txq->bd.qid);
++			if (skb->ip_summed == CHECKSUM_PARTIAL)
++				estatus |= BD_ENET_TX_PINS | BD_ENET_TX_IINS;
++
++			ebdp->cbd_bdu = 0;
++			ebdp->cbd_esc = cpu_to_fec32(estatus);
++		}
++
+ 		bdp->cbd_bufaddr = cpu_to_fec32(addr);
+ 		bdp->cbd_datlen = cpu_to_fec16(frag_len);
+ 		/* Make sure the updates to rest of the descriptor are
+@@ -589,7 +589,19 @@ fec_enet_txq_submit_frag_skb(struct fec_enet_priv_tx_q *txq,
+ 		bdp = fec_enet_get_nextdesc(bdp, &txq->bd);
+ 		dma_unmap_single(&fep->pdev->dev, fec32_to_cpu(bdp->cbd_bufaddr),
+ 				 fec16_to_cpu(bdp->cbd_datlen), DMA_TO_DEVICE);
++
++		bdp->cbd_sc &= cpu_to_fec16(BD_ENET_TX_WRAP);
++		bdp->cbd_datlen = 0;
++		bdp->cbd_bufaddr = 0;
++
++		if (fep->bufdesc_ex) {
++			ebdp = (struct bufdesc_ex *)bdp;
++			ebdp->cbd_esc = 0;
++		}
+ 	}
++
++	dma_wmb();
++
+ 	return ERR_PTR(-ENOMEM);
+ }
+ 
+-- 
+2.34.1
 
