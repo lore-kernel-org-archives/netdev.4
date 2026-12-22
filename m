@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908705;
-	b=y9pB1Q5X9sdG3LzRR2WM2vQ5uJhNhxWhS+q7d2usmzg8HbLgVo5+w6I5brMoFPbAg288
-	 0qX2v3CGiOH6XFAkQCHHdYKhRw/Ta7JZBMCDEyu67xkwIxNa8j4S4a24M4VetPMHsMXpW
-	 YsY0gcLmhCfzsQOmiBFmP1QRJYChwQroR83ReOZVSCkZ8iI98OYojIfHzPg33kvgA86Cb
-	 hUsDl4qt987vFfBeiJDsbKH0jv0j+SVo3yqgr7bBkJYlZQNIxCVqVJPkKRl1ezLHTa4Wm
-	 S2f69LV53dxPjM+TWorFazurKz0B9Dj/VvQsDcO8DE2cyxKo4pVIynfZVj5bmVetl1g==
+	t=1797908738;
+	b=CEil5UW0hvSpgz6t+H7AmRJy3trpDUG0wKgSfMGq1szuZlIsJlvH9AEzuE2DdgwXeWa/
+	 GYc01rGfKmY2Qry6B/kG9p1sRM1AYzI4EeTdUPawUvhr+PIHHAqiehds12hiMxUHtlwNe
+	 fPrw/0VKuIBulBKtK7nT4myP11WLpRGX1VQe+32y4gNzLiuK7R6s0dLLCm9HUJ3ZP1zvO
+	 X2WAbun8WyvlTpQgqOxOJwZHa7YnTLDDCObcgkaO4cuZ8w9qbnF4BoXuSZYbF3RC8VYJ4
+	 FZiPMak4gfqKjBzZsQWLxsMe5vWaz6iIL7GnkzsZvfkFNTSZxLWKsz4FYvQWSLCMisw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908705;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iuySfn1n/AwlytCAfV9MNVHxVCIzGXYrJrGqMqQD7zg=;
-	b=HDYuH9pZKZyuC1/zNv6pdp9jn1PvWcYAefMoQ5hofpksuGqPULPQFmAYZKm1yaRX6wpB
-	 obzAbyT34319HvjwH9PlaQu5v2uC1ZS8FP7ynEW9CJv5Rq/Hb2vsFMci0SbrVKCmR/Zxm
-	 zHiQ/Tx/3OXrZBRavhP8EFeBteFFFQtJVuaamMzh5w4C4lH8yMLKSUOV7FbYnERgzzzUb
-	 m1f7DHcaoegl2ReFef4Z7SqFKZlJ7xtdDue0ZzKSCk2C2YPLXb87BtqYc3ZdcEgJ1IbgB
-	 V1/Rf+RX8m27WoRhosR+cUvSUX7tebgaovWR9Y5N0Cy3WtzQxSTSeSL2QU0s8006E8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908738;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qzudK988S6o4dbD3DbvnbX6nLP1uYdwnjCEBlNeMZPA=;
+	b=4UINx0ZLZMtXIpBjY4OT1tS9h3t693OuQeX6mS9HbvsO0SgNrbTpmqMcqRgCC8TmDH4K
+	 CINnzzk912KgA1sgQq8AMUFHdQog8a0fgbDvBg59Y9w+J8+EAeK7WQ3IfM9uf2MBOVNDT
+	 yku2TYFrvcrTHsR5yc6rQkzJ35saj5HpcvpzixnvKMTzyrtAqa1iekt5rNhuQArC9COND
+	 xl7/M56+YSnb8ffJG4QMBILkWSetZiDZIK9rim3BlUdDkeqbubpbgkHK32ujrdgV8DWw0
+	 kL1iCFUh1EfRucwCq6VxPcRaKKKImsroj9EFbyQ4WrkFF+v6stM4sQs1TzVch3ctPTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTh5UWSR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.53
+Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF47606A31A;
-	Tue, 22 Dec 2026 03:05:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTh5UWSR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F781F000D9;
-	Tue, 22 Dec 2026 03:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797908705;
-	bh=iuySfn1n/AwlytCAfV9MNVHxVCIzGXYrJrGqMqQD7zg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FTh5UWSRGkKOt+JbNsh81fA6Z/NsdyU6y53/Hxy2C8IwazAgKrUEWxbIhXYYbLvkJ
-	 HsIV0jbsxg4FkadcJ7N1X7pPNFIQyiD//Ltaw3JVXRiF61xfvuvlZRviXHUvjz0K+k
-	 CM6UehI5BfE7FfHo6fyoYMmTqNXu0UVMkAIZCuWimpxOmvSXMSwSO8ePF3+u3D0ssv
-	 YxCbC+vSo48PS6ZYQaqmBq0BzyUi0vEMW5D+bbCqXprnGL5ybTEi2rjOAZiW5cXszs
-	 P0t2VGtaFBiHYC+4Z1M6tcmHolCvf2f9zRzOZPDp7wvt6AoSXaQtUQcNmWCK5GFzYG
-	 /mfo9SD5yYyqg==
-Subject: Re: [PATCH net] net: slicoss: make the firmware size checks match
- what the loader reads
-From: netdev-bot+sashiko@kernel.org
-To: guozh23@xiaopeng.com
-Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 22 Dec 2026 03:05:04 +0000
-Message-ID: <179790870439.3133.14765766115872567484@kernel.org>
-In-Reply-To: <20261218022405.136461-1-guozh23@xiaopeng.com>
-References: <20261218022405.136461-1-guozh23@xiaopeng.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53473606A31A;
+	Tue, 22 Dec 2026 03:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53473606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06713223|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0101623-0.000530725-0.989307;FP=12552196531744951978|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kTCF8jv_1797908726;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kTCF8jv_1797908726 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 11:05:27 +0800
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	almasrymina@google.com,
+	josef@bacik.io,
+	wangxiaolei01@kaihong.com,
+	arnd@arndb.de,
+	wang.zhan@smartx.com,
+	nilayvaish@google.com,
+	daniel@iogearbox.net,
+	fw@strlen.de
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v2] net: net_test: fix skb_shared_info alignment in gso_test_func()
+Date: Tue, 22 Dec 2026 03:04:40 +0000
+Message-Id: <20261222030440.2331389-1-wangxiaolei01@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,137 +63,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+The gso_test_func() test builds skbs with build_skb() using sizes
+derived from the logical data length.  For the frag_list members, the
+non-uniform layout uses 1- and 2-byte members, so build_skb() ends up
+with skb->end == 1 and skb_shinfo() pointing at page + 1, leaving
+skb_shared_info unaligned.  The head skb has the same problem:
+sizeof(hdr) is 9 (including the NUL), so sizeof(hdr) + linear_len is
+9, 17, 1009, 1509, 2009 or 2010, again misaligning skb_shinfo().
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+This is normally harmless, since build_skb() only does a memset() and
+an atomic_set() on skb_shared_info, both plain accesses.  But with SG
+enabled, skb_segment() clones such a frag_list member and __skb_clone()
+does atomic_inc(&skb_shinfo(skb)->dataref).  On arm64 the LSE atomic
+requires a 4-byte aligned address:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+    Unable to handle kernel paging request at virtual address
+    ESR = 0x96000021
+    FSC = 0x21: alignment fault
+    pc : __skb_clone+0x4f0/0x6e0
+    Call trace:
+     __skb_clone
+     skb_clone
+     skb_segment
+     gso_test_func
 
-- [High] slic_load_firmware() in
-  drivers/net/ethernet/alacritech/slicoss.c still lets the section-size…
-- [Medium] The new check in slic_load_firmware()
-  (drivers/net/ethernet/alacritech/slicoss.c, lines 1160-1161) rejects…
+Both sites allocate a full page with alloc_page(GFP_KERNEL), so pass
+PAGE_SIZE to build_skb() to keep skb_shinfo() naturally aligned and
+make truesize reflect the real allocation.  This also removes the local
+shinfo_size variable.
 
---
+Tested on arm64 and qemu x86_64: all gso_test_func cases pass, no oops
+on arm64.
 
-net: slicoss: make the firmware size checks match what the loader reads
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+---
 
-This patch tightens the firmware size checks in slic_load_rcvseq_firmware()
-and slic_load_firmware() so they cover the bytes the loaders actually read.
-It also changes datalen from unsigned int to size_t so the section-size sum
-in slic_load_firmware() does not wrap.
+Changes in v2:
+- Also fix the head skb build_skb() call in gso_test_func(): it passes
+  sizeof(hdr) + tcase->linear_len + shinfo_size, which leaves skb_shinfo()
+  misaligned on every case as well.
+- Pass PAGE_SIZE to build_skb() at both sites, matching the other
+  build_skb() callers in net_test.c, and drop the now unused shinfo_size
+  local.
+- Reword the commit message and drop the Fixes tag.
+- Link to v1: https://lore.kernel.org/all/20261217065700.3594950-1-wangxiaolei01@kaihong.com/ 
 
-> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-> index 9456ffd5067e8..bc0bf5fbcba26 100644
-> --- a/drivers/net/ethernet/alacritech/slicoss.c
-> +++ b/drivers/net/ethernet/alacritech/slicoss.c
+ net/core/net_test.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-[ ... ]
-
-> @@ -1112,7 +1112,7 @@ static int slic_load_firmware(struct slic_device *sdev)
->  	u32 sectstart[SLIC_FIRMWARE_MAX_SECTIONS];
->  	u32 sectsize[SLIC_FIRMWARE_MAX_SECTIONS];
->  	const struct firmware *fw;
-> -	unsigned int datalen;
-> +	size_t datalen;
-
-[Severity: High]
-
-Does this type change stop the wrap on 32-bit kernels? size_t is 32 bits on
-i386 and ARM32. SLICOSS only depends on PCI, so those builds are supported.
-
-The sum is still built from unchecked u32 values taken from the image:
-
-	datalen = numsects * 8 + 4;
-	for (i = 0; i < numsects; i++) {
-		sectsize[i] = slic_read_dword_from_firmware(fw, &idx);
-		datalen += sectsize[i];
-	}
-
-Take numsects = 1, sectsize[0] = 0xFFFFFFF8 and fw->size = 64. Then datalen
-is 12 + 0xFFFFFFF8, which wraps to 4. The new check evaluates as
-4 > 64 || 60 < 4, which is false, so the image is accepted.
-
-The first pass then runs with ssize = 0xFFFFFFF8 >> 3 = 0x1FFFFFFF:
-
-	for (addr = 0; addr < ssize; addr++) {
-		...
-		instr = slic_read_dword_from_firmware(fw, &idx);
-		...
-		instr = slic_read_dword_from_firmware(fw, &idx);
-	}
-
-Can this read gigabytes past the end of fw->data, and overflow the int idx
-along the way?
-
-The commit message says the check now works "without wrapping", and the
-patch is tagged for stable. Would any of these also cover 32-bit kernels:
-doing the sum in u64, using check_add_overflow(), or checking each
-sectsize[i] against fw->size before adding it?
-
->  	const char *file;
->  	int code_start;
->  	unsigned int i;
-> @@ -1157,10 +1157,11 @@ static int slic_load_firmware(struct slic_device *sdev)
->  	}
->  
->  	/* do another sanity check against firmware size */
-> -	if (datalen > fw->size) {
-> +	if (datalen > fw->size ||
-> +	    fw->size - datalen < 4 * numsects) {
-
-[Severity: Medium]
-
-Could this reject real firmware images that the old check accepted? Before,
-any image with fw->size >= datalen passed, meaning the header plus
-contiguous section data. Now the image also needs 4 * numsects bytes of
-slack after that.
-
-The extra 4 * numsects comes only from the per-section read in the
-SLIC_WCS_COMPARE pass, which advances idx:
-
-	for (sect = 0; sect < numsects; sect++) {
-		unsigned int ssize = sectsize[sect] >> 3;
-
-		instr = slic_read_dword_from_firmware(fw, &idx);
-		base = sectstart[sect];
-		...
-
-This driver was ported from drivers/staging/slicoss/slicoss.c (as of
-60c140df15db). That version read this word without advancing the index:
-
-	instruction = *(u32 *)(fw->data + index);
-
-The pass that programs the device reads at most datalen + 4 bytes, and its
-last read is a look-ahead dword that is never used.
-
-Suppose slicoss/gbdownload.sys or slicoss/oasisdownload.sys in
-linux-firmware is exactly datalen bytes long, or has less than
-4 * numsects bytes of trailing slack. Then slic_load_firmware() now returns
--EINVAL. slic_init() calls it at probe and fails through dev_err_probe(),
-so the card would never get its microcode.
-
-Whether this happens depends on the real sizes of those files, which I have
-not checked. The commit message only mentions synthetic test images. Were
-the real images checked against the new bound?
-
-Would it be safer to stop the compare pass (and the trailing look-ahead)
-from reading past the section data, rather than requiring images to be
-padded to fit the current read pattern?
-
->  		dev_err(&sdev->pdev->dev,
-> -			"invalid firmware size %zu (expected >= %u)\n",
-> -			fw->size, datalen);
-> +			"invalid firmware size %zu (expected >= %zu)\n",
-> +			fw->size, datalen + 4 * numsects);
-
-[ ... ]
-
+diff --git a/net/core/net_test.c b/net/core/net_test.c
+index 80b41a2b6d7f..fbea10dea5b1 100644
+--- a/net/core/net_test.c
++++ b/net/core/net_test.c
+@@ -374,7 +374,6 @@ KUNIT_ARRAY_PARAM(gso_test, cases, gso_test_case_to_desc);
+ 
+ static void gso_test_func(struct kunit *test)
+ {
+-	const int shinfo_size = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+ 	struct sk_buff *skb, *segs, *cur, *next, *last;
+ 	const struct gso_test_case *tcase;
+ 	netdev_features_t features;
+@@ -388,7 +387,7 @@ static void gso_test_func(struct kunit *test)
+ 	} else {
+ 		page = alloc_page(GFP_KERNEL);
+ 		KUNIT_ASSERT_NOT_NULL(test, page);
+-		skb = build_skb(page_address(page), sizeof(hdr) + tcase->linear_len + shinfo_size);
++		skb = build_skb(page_address(page), PAGE_SIZE);
+ 	}
+ 	KUNIT_ASSERT_NOT_NULL(test, skb);
+ 	__skb_put(skb, sizeof(hdr) + tcase->linear_len);
+@@ -428,8 +427,7 @@ static void gso_test_func(struct kunit *test)
+ 			} else {
+ 				page = alloc_page(GFP_KERNEL);
+ 				KUNIT_ASSERT_NOT_NULL(test, page);
+-				frag_skb = build_skb(page_address(page),
+-						     frag_size + shinfo_size);
++				frag_skb = build_skb(page_address(page), PAGE_SIZE);
+ 			}
+ 			KUNIT_ASSERT_NOT_NULL(test, frag_skb);
+ 			__skb_put(frag_skb, frag_size);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218022405.136461-1-guozh23%40xiaopeng.com
+2.34.1
+
