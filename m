@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953952;
-	b=wPS9Ur1QnGELH7G6WX6b/d6/vNoTKgtG/KnrBPFHFS5jszumSIMuwtibdyqbz3Y9ntNz
-	 Lt/NElFjaKAML37ftpdqbjluWaTeVWtsovsmmcwfzRZC+XC25qQrKHnzHWFHJeelAx+D6
-	 GHeXeK3VZGwNeDzgEZ5cZacPX4HhMm9Hfj/4DRuI+B4oEh67J0Psq4ejJqF5B7sJmYvcL
-	 6Mk9EKlD1eEkRIVNAA+YqRE15THRNppxUBCUJwxpKvUDXFniLxbJluUnp0BsnF0hsl/tw
-	 0XAGk9/e6mAtTHHj+4LlOBeD4QZja1hSrSDCX2C9/GJ9IkYZsvNJ/b58wE6+kUun1Yg==
+	t=1797954055;
+	b=s2OiljW/x5uAM+Dfwtxj2M5I9dhhnwSJNMJJ49AWrJRirp4yr2BqsADFucViMU51MY7d
+	 HdG23lgT01V1HgOSTrRjJWq86TKa2mplvaQ3JnTA9U3W9XZsZbqnhuLYkBmby7Kfve2/Z
+	 u5zQtPRaR3WIJQmkpCYhmXaH0tu9l7T7vAhzfghIQfHPA/OnKI2fniRFS+4nW9fdqcesE
+	 Dx/CZv4KR1qzjZOPhM/kWwDqZ++teq1eddIfWtl5BojYoT7urZ1Q/KuE1E6Kb2QUW1Pba
+	 sT+6O+06yRMATbyCquK0sVeQTQhptlc9msYWhGohpd7fJ0kw0r809qmITEGOticeTfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953952;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XlDrSeYm40EnGnzhlHAIWgVB5tJsKXGX6kOt0NJXzqk=;
-	b=5AnF8RmkR8cCVV6h+3H59KbAZ5KKI7RwrzxQIDvEZtMgnmSWlYeoBvPP5OpegXEuNC1m
-	 4kIpiQxU4jnIdLCwWtYKO3OiQ0AtUHmkdPB5vZJllpyQuXSiomnQhtMdp4EzQj7JrpMRh
-	 FoT5yhcFXKkssTsojLoxn7HrLk5LrkE1Kr9bV3z2oHne9IO9wH3MAyIPZREFwoZ3wFL6s
-	 E4ypHMwM8NdOH3jK68b+lV3qe9/lT9uqtgqw9jjEf9XDGVwC45jPcuLF0ZQxorulMRkCH
-	 8N/ijnVvPmaXuUoYtentHWvGiGC5DM1oWpQ32RZrFGd8bgmT5z9vd4oJql6kt5gXOCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954055;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
+	b=HAMuAhaFCuXXoJpPdN6qArE6MR8lBcV5jAyDBsyl7i+Jkk6P9R/9ysp3eJCKMB8NIcwW
+	 fJZVIcFA5WJVZZxE7V+iKYx2x8e9uX0RQgyG4TBqUEKG6LZNcTxIs4Sif87H+xnvwmwl9
+	 FVZpfOb6c+2Zx+Gczt5lpVyEGgisa3CAxmwuL863hAR9jN0MP3KmdzUr1zRFQhacMxMPB
+	 lU8feA5il9a0AaOW14cbT/hH9s1VKWCy4UM+lwrtahvmbyxo2JSkwp4XsZfWe9uH/Axsm
+	 Eh7lqfEB30dsjZZbDLEmfPEYqTpSEygNArs4mY0olxAMPDl8yahtlsiYAUtRTErqCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvU1tzNB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA85606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB01B606A334;
+	Tue, 22 Dec 2026 15:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvU1tzNB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81B6A1F000D9;
-	Tue, 22 Dec 2026 15:39:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC3C1F000DA;
+	Tue, 22 Dec 2026 15:40:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797953952;
-	bh=XlDrSeYm40EnGnzhlHAIWgVB5tJsKXGX6kOt0NJXzqk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nvU1tzNBbCQ/GH3feN8HcOXc7GeNHBKrtW3TbrtR6quJSDo9m4HbrgY4zzvAnuIKK
-	 6LgomBkkI/SnzalUEDSmfDkHHY/scFjivWLpGfsj67TnDuEdHnhD4HUL/vZvyPmXEy
-	 V8aVZRBa/Hdrvw6WvCoAFkf+aFXCAQBHLHbICWdGc5SJhzDhSBOMIJVU6NmslJdoDF
-	 /AxAzoJThaL3NnBRLXxbsMlqRQQIrBK9Yok+w8DD4WCZ5yYwTd5X7mhNlPocOb2S22
-	 f5M7c2QsjIzeqNwlJXJ3L0wkH+4UFdq+jI9yoJor3GHwtwXYukaYiuGHviTICBAmL7
-	 FVrPF2QD25vcA==
-Date: Tue, 22 Dec 2026 07:39:11 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: <netdev@vger.kernel.org>
-Subject: Re: [ANN] netdev development stats for 7.5
-Message-ID: <20261222073911.00383305@kernel.org>
-In-Reply-To: <ayqSOv+Dyla+rUuj@boxer>
-References: <20261221152440.30aeeab5@kernel.org>
-	<ayqSOv+Dyla+rUuj@boxer>
+	s=k20260515; t=1797954055;
+	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=d0N9z64BVHYD5kLKyVDsBjNy1q2BmjuW7JCGzwR5g2AeUS245nwfKW03fOl+Gevdk
+	 Co6639vfSLlVp0cRWmod85etgHXauYWGbkrbZ5YfGUenIVd+ZtwV2I5znB/NLoP1lb
+	 5zYOoVd764xAd32m9UJSFt/I0fv89vkFk2TIRZARvre26aW5i42CuZ7cxCOEHqK/v7
+	 OYKAu+It09wZXQywE9s1+bklYEaFJulKcb3IGmm59d1X7uRUVuEPsDmiQU7uuzQ1Rk
+	 zYbmzTj4mikZp+2EMSQ4gJNJJotGe1rOO3tew6Q6q4olDNZR6ZpnJwci6wYXKMsdmW
+	 eFffrV6d4LR/g==
+Message-ID: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+Date: Tue, 22 Dec 2026 16:40:51 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,47 +51,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token lookups
+Content-Language: fr
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+ <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
+ YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
+ c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
+ WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
+ CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
+ nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
+ TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
+ nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
+ VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
+ 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
+ YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
+ AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
+ EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
+ /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
+ MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
+ cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
+ iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
+ jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
+ 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
+ VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
+ BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
+ ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
+ 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
+ 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
+ 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
+ mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
+ Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
+ Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
+ Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
+ x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
+ V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
+ Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
+ HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
+ 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
+ Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
+ voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
+ KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
+ UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
+ vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
+ mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
+ JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 16:07:38 +0100 Maciej Fijalkowski wrote:
-> I think Willem might be missing from the list of committers passed to
-> git-stat.py.
-> 
-> I noticed that I have 5 selftest commits in the stats, while the networking PR
-> contains 20. The remaining 15 were applied by Willem.
-> 
-> I was able to reproduce your numbers exactly without Willem. Adding
-> willemb@google.com brings the direct commit count from 1594 to 2347 and the
-> selftest commit count from 106 to 190.
-> 
-> Could you double-check?
+Hi Yang Wang,
 
-Ahh, I did add him but a backslash sneaked into the command line
-so I think the script may have tried to match with a space in front
-" willem.."
+On 22/12/2026 03:54, Yang Wang wrote:
+> mptcp_token_get_sock() and mptcp_token_iter_next() call
+> refcount_inc_not_zero() and immediately inspect socket fields such as
+> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+> expresses the required acquire ordering before reading those fields.
 
-With that fixed we are back to 20% commit growth release-to-release:
+Thank you for this fix, it looks good to me:
 
--Diff: -17.1% (-33.8%) commits/day
-+Diff: +22.1% ( -2.5%) commits/day
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-And you take the cake for selftests :)
 
-Contributions to selftests:
-   1 [ 20] Maciej Fijalkowski
-   2 [ 12] Mohsin Bashir
-   3 [  9] Stanislav Fomichev
-   4 [  8] Petr Oros
-   5 [  8] Jingjing Xu
-   6 [  7] Eric Dumazet
-   7 [  7] Ido Schimmel
-   8 [  6] Omokefe Emmanuel Onanaroghene
-   9 [  5] Matthieu Baerts
-  10 [  5] Hangbin Liu
-  11 [  5] Yongjian Wang
-  12 [  5] Kuniyuki Iwashima
+@net maintainers: this can be directly applied in net (or net-next, it
+doesn't look urgent to me).
 
-The rest of the stats are not affected by committers. 
 
-Thanks for catching!
+@Yang: note that this fix has already been shared before, see:
+
+https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
+
+So it would have been good to add at least:
+
+Reported-by: Hang Nan <2122295973@qq.com>
+
+(Maybe the net maintainers can add it?)
+
+
+While at it, next time:
+
+- Wait at least 24h before submissions, and ideally wait for Netdev
+  Sashiko review before sending a new version.
+
+- Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
+  with "b4 prep --auto-to-cc".
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
