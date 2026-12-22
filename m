@@ -1,101 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797951942;
-	b=s8i1xIFVR0Tlp5vkoB7phcDPqUZe7jPoC75rGs4dECNEaCPgzg/LKDENBs5VmValaC+5
-	 x0ls/kRRZVIXumMp32AoPddGnocgjjVRkbiqAC5TfVGn/O2YTMO/K8annu2Am6ujHK7fs
-	 8VKKSjOTFDYGewrBzeBOeQzX/QSc5kPmQ5Ds/dHrpHodsrPlROEn2AYRu782zoQkjoOBh
-	 L6iGNbS9+U47EtktJ3IgWByx9IX6ozX2o6zvN+6Zxln2UvHJnB1HEXT7cLG/SCy+KTLWD
-	 OQr4UQ/0702Gg4Y4CFnJ9uDQ/1x6+QglfQ+t5uTZ/k+l1e1B8qoB5aYiTeznI6b0f/Q==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797952073;
+	b=tKxve2SNSMqdqm8Nj3DS1jz0hUAjvN9TL6pSZoNG8pDqYZL8WvpoHhNdIOuL1JeU+3+W
+	 dzVh5KvLTI6X5YzQq8eE/wmTbPAzLP/AuR+gd6xwsnIu7sdZCBBK0i7hql5PBKrX5XaLG
+	 FEybF0D/ErscrZ9rOqGSSrWLUDVIPOKWQNO7CsmhlnzztrSaG+bBBd3w+9dT3YeWt6zqQ
+	 JWktzEcnCsrmIedRjnHWRiwMNbMsIJoJHmqCEMGf1oVpCymIaZp4nogv4DA9BRPWldCk6
+	 zVudYxBdKmDkQ1DDRdysjhnfv83aGlVIRv4Am2pwWsPgQNy0/2IilxoyTS1MBNZ/Z2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951942;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-	b=GMzC0OoOrVzWqTNCr2h83QlZcJi1uH3W3ctTNFdtTbBU3Up845dahENcYdEc4B4O3BGh
-	 o/9qMDQVkXeuJ0XnV6rRiSicKBX9i0DpW964zNvNdAXW8tlv54f8dAtNOm0/PjHm8qG0P
-	 AeCXsmXbSQdmu42R63TECh1MD12csCC2njh5huzj4/XcbwI9+IyyEqwpPBy8EJ/cwPUV6
-	 yBMOIjxEk1nKe7xBXAOiFZuiqx0iQyIsDkK2XvaEqJ8UsY4FTpItywVZE0X8qw1GQTLtB
-	 eZaFtc/XovVv0Rg312OfvM0cY5ZXV07dtyD3DUVduJojdBWf2FEUrAEriBke4LUKvFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952073;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=hNE0Nt+LVmJPzF2KKWl1Wcp8NjPoTULdU/YZG+IJDXE=;
+	b=1T+rsa7z2uL1L7CoadNEiQxoJ1EJWkl8aoKCu+U/QntTT0E7LWwq29NueWHqgjniHNAN
+	 hRbrbm9LWBgBKkPFdqVF5USzi94RHTqCqeFfSw3+3M3nZCI0dJYZRVDwkBgIGQJZm7TwS
+	 fEuNswGobMAZwoz8o0xh58OZ4THxOV4R281V7AM09dgckG6u+s8wlQgqBjrI5mGeWnIIX
+	 r8lAdI6CAPV+dEzr+AzvRFbaOGQ09Q57iwYmHem36F090ewQcn/8xGUOdD0XsFo0TOyG+
+	 gqlZYF66igpf0r5XsVO6PlStnHRTXbXwBcngMa0ZIu8q9RxjoqWsTthuiC4Dp7tfTvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7bKYwiF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N3p7H4cB;
+	arc=fail smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003E0606A684
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003E0606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F029606A680
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F029606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7bKYwiF
-Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b8ff9ba035so3320727b3.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:05:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797951941; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Yp2Rt55BpKtE2wgbtIYEkpAb5X/s1Oe4RlKfr5KloO8BsG5IO8VxW86tFUgoZjPVii
-         WPBWsPJObvOdKGfy73kaZddRE3yFKdxtFh8PzTAQq8KcRc8tUHdnfb8CEQL3qtkZNjr7
-         yj17q7Q6ceRJhZd3wlvpASnJfK3HGJKVJ+bFED39rjBwZW1Gs5caLHz08eEQnOyVyryc
-         r6OXbwguJC3CDXe+X8jS09LKlf+AKWAuoXEabw+j5JS7tZVpRzWx0LYQz78TA8hr1PBH
-         LQm9zNFFN9pU9LZP9QAWOq+5UQCxfagTcfjAKmJt7jJcDLsmxrzCiFjWyUg6Hez6xEFZ
-         cxJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-        fh=+sfpC5MOE7QMNHpVN2G6UYdg9kjLAnJ12mnYLLKwjuQ=;
-        b=Y7bytqQjBc4+ZAlWpCHkveCErT8/m4YvNDvQE87xJeIE1l53MjijkfQs19bu4VlnJS
-         F3z+A9lOZztWrv4Y3F8evt0dVbO5eKetshgtKIU/dQsXif7IQ5GDwRak8X8RhKK3mZsn
-         Y3mdcWMRrFCyUGtv/V5hTsgriEa8lCugC5bxfd6l2c4zyaeZmrzfVMEuOFWrlXhY33Ht
-         P37f9tSosWzV5docCt2UoBbz0oKAgGV0YjlVAzh1HQ4e1d6ent9oH04+zLuHukYtMRhW
-         mSqIfk0iNvp5FSLXUMK8pRHwWrlCnBRMeD6Sk6t7ntmeTg3yfXrCuCHGL3CZqbz+GY9Z
-         lBCA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951941; x=1798556741; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-        b=D7bKYwiFRgEx0VawvOPfX1z26PPO83Uexa8rIGD8eG3V3AvvsCgNlEaavSToJWaHCo
-         6J0Q1Svt4pyCuVfhc3kxwdggssWfvnfAlXj6qgpfDt08v2FF2NnPY+mL0JVVdKx+B7bE
-         6G93k+uaL1pqF34mW17q7xq/RLZMoyhW2C/Jr50GzaceQtJq1L+C9e+5e4J2WrfyLUTn
-         6MwsSS7jAw3WtfqDqSXL0XDDR9cEdimRL8fp7ankhL/lQwqjo+Zxu8h4da7qCTOZno/E
-         8FR4Gf/DfiLlPozAu/GjEU/nu0h4zOsGwNrVep74NDhIMevlYrvmat4uHNQm/YTkJlze
-         UN0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951941; x=1798556741;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
-        b=x7vNoTdZVGDHokLmA0XyB+a7KeAUIvPH0cq5kyU1hAm4nxoZ6ruQEwdPAYJDiyUI81
-         YOW+rIVi8XrbxUz9BTfvTogLS0ycMX2tEJHyGfkzXVlTPsrYfLeOgsqXZ8i65Ot1NOba
-         78+lh8JffbXe0TBiobDmrH+Cx4oaL8vBqIf4o+83d1+U7jiOoo8oFp9HZIhErxfHk0be
-         hElFMKoRJrL9sEnRLTd2QNR+9mlop0KaUbpCDyGqFj0gXE5IX7d8As+UwYGA0LvF/3di
-         27sOgoOZVy/cg547oSCcsJfs+rmVSQJYIesXpiwWRCykqs/Uf7RdP+Rivlr2NRBiX9Yp
-         9byQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkKtz/VyPklfefF5i/YTc7bMXcF0IILDl5A9JHmqDvCm5EhtWa6mOJh8CA9cD07XuN/5PQkwI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvTVkvBCcKQwvcLYuFncIOobbTio31HoVYYiqDpsTRXPArPNEw
-	2veW0d5Zhb1SxzgjIo1e2CFEOa53ZuIa2rCGT5q5aVsgsMPYuiFv7AZT0WtPiq9XN3+jbhTaVQn
-	bk5+MCz1Ekl17XqmVgg2eH7wRDayl8MA=
-X-Gm-Gg: AZFdTZeBixI1TJ88Z5KrAntlz6MQZlL9JPvJGCK1umnAYfH7h4J08ZHQ9Ea2P6VHTEp
-	evs0pEpmhfKJp0Rocpu9xwylxdJE9J3r6Cc8PG8cLxI901g9rwdFwf8GFY0p9JJ8F37yX2Y6WZo
-	4uw+RlIU8Hg4878ViGj6TLpRHX489j+nJW7DP2Z1bOVuZQXLqKdcLooCQrXmKOM7pl0al2UF80B
-	m/eAceBJJRI8LbSc2BLd787VObhMEfi7Y4IjIG6fsuOEBACAD1tAIpLqTQem4vt//+XfHf6O5O+
-	2sxf6EKDn5xR5R2T0zK4X4Uf0u2RaVZKwzxIz1b8i7dzPldbdUVSz18Xd7eyni6HMoiw/P84yge
-	/4/d8KcvhqjJK/QoQviSrcMGHdKeu3IvsTg7rjYBTcPEY7RQhtYgSyt/yk23Pg044Vpib0k6xAT
-	/BJmxVKw==
-X-Received: by 2002:a05:690c:c112:b0:8b2:9c73:95aa with SMTP id
- 00721157ae682-8b919324369mr5317827b3.68.1797951940637; Tue, 22 Dec 2026
- 07:05:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N3p7H4cB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797952071; x=1829488071;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=3lh6rNJMY1FQeo1JFa2xKV7XK5hvMbWU5rSFkgetyrM=;
+  b=N3p7H4cBJCkL6o00yIIGbJZgEo698hNsvFFyj0q1qAsAbJGbBhFQF8AF
+   aS3NihJxhrKOdmrozw5IdSFbrdvFnuMG3UhEq7myltyCEJbTLruN1r9Jn
+   nL/qoFrAeIMpjlLaZRcCF8jWmNJwN3nR2NwWs91zTiy+XY3zc+T9PW7H5
+   2FEdzrfoMcjlJBoTX7Dcl2DfNWpZLKzsHdLMtX0juslYTeY6ANBOvaD9S
+   zwU02byCn7aZaxCNP2WrQu3rIFdGDEO94AUJsA0LmaWfBRb5Gz0NAwKVJ
+   /HczWQ+CcAeuksfX9cHn/UgW/2+ri1UXDJRy4nPluyQsl4FU7mkBCJZuv
+   g==;
+X-CSE-ConnectionGUID: TqDdlydzTY6+1yKzpfYI9Q==
+X-CSE-MsgGUID: uvb33987RMSMgFHc8iYBqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1020654"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="1020654"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:07:51 -0800
+X-CSE-ConnectionGUID: G74trjdmQ9iRXGDmKFZ1/w==
+X-CSE-MsgGUID: 6mePUzxCRyy6BcBXk7EkIA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="20778312"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 07:07:51 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 07:07:50 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 07:07:50 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.43) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 07:07:50 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KpxI+8J4bsAk5di+wDmUhyaXa1famIJSf3qn5l4ogyoF7z0w2tP29JLqj9hZnDxW+ZsQwMuN2brTDP9xbCThARyVfTjDGfhZUh3jo6VvGFZIVSAigWuX50v54jrbHWnz4rb7joKSP52bCX5S2WqWPJhne5Gd7ghUlgmWOz9fsypJR670fTZvKW4ezID5o3mJ2caCI1mMA9ThqUhuynsGKQJ8gsSCwV4JZvywW8+HFrUx7huCwUdiVNXsrE7HvoZ5WmwN4XIivsjZpVlzUa8qX+XF1qPo7prQgH3JU/mIInXK9fcZb+Pur6JLCJy+fJ/DLnmQYHke27qoxXOWq1H6Hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aYpyFdqm4s5lKTTyVh1THqROf4ch5ubUzWpPqs3h2rI=;
+ b=rBilfr8XxjlwYIgS5DtnfsuXCnXVXY+TCPeCA+s0MoxDUEaB+Fn4CIfRcqy5O9nGZQd87QD9K5N4WgIVQdu2NdZTihKPn/vmqhn+Nxje9kAcD8q9vwZuoJcYLvLG1gPmTBAXgPpX4clf5FGZ9Wsk57AY2kwGcDtATkIDRG0ovulIPY3C95zSiuaG4dFISB5m2DSZcxtvyg5+DrSubZuYiQ/t66C4CBBsCqZVTFOunZPV5B9evCZparVEVLwyXH/BGTXTiSb2dUdkGvKLD48ZRfLLlO93sq606ePWfFQ4bhL/LZI1O41Y0I+qKbnb/ceJS+rOI63TVPmPuu+4/8Hi2w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13) by PH8PR11MB6878.namprd11.prod.outlook.com
+ (2603:10b6:510:22a::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 15:07:47 +0000
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 15:07:47 +0000
+Date: Tue, 22 Dec 2026 16:07:38 +0100
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+To: Jakub Kicinski <kuba@kernel.org>
+CC: <netdev@vger.kernel.org>
+Subject: Re: [ANN] netdev development stats for 7.5
+Message-ID: <ayqSOv+Dyla+rUuj@boxer>
+References: <20261221152440.30aeeab5@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261221152440.30aeeab5@kernel.org>
+X-ClientProxiedBy: DU7P190CA0022.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:10:550::8) To LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,461 +131,223 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com> <179765572588.382735.10520326073756202851@kernel.org>
- <CAAwbnpfQzH6Xt2M31xgR9D2fqYTUE4a9yrnUrpwoqj-VorW7+w@mail.gmail.com> <CAAwbnpeMNGC8B67=j4xaMrDmHxn1b0s-ja_XRnFrZzh5shtqEQ@mail.gmail.com>
-In-Reply-To: <CAAwbnpeMNGC8B67=j4xaMrDmHxn1b0s-ja_XRnFrZzh5shtqEQ@mail.gmail.com>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 23:05:28 +0800
-X-Gm-Features: Aa3M54ozAJrEbiQIXdm6PgOsM3iapcAfK75a55R40xiQF3d9jUT8vmrD2gRSVco
-Message-ID: <CAAwbnpejydtZgYkKNpxHGv-YTJRKcYwrQCgQKNtU2UL+nsFAdg@mail.gmail.com>
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-To: netdev-bot+sinfo@kernel.org
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|PH8PR11MB6878:EE_
+X-MS-Office365-Filtering-Correlation-Id: 18fe7f7b-35df-4fa8-323b-08df603d56d8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|11063799006|56012099006|3023799007|22082099003|18002099003|261021121427099003|261021135927099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261026135527099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: jW5J5pZ71KSZDA4UpvWK+igr6i0HQQgazoVvJlDYiaJ7PtKRF5ceIUPRUe9aCHhK1kF0D8xlq2NB1C8m/hkKHZIcnIzZ0+WiWCg3BHT4fxlAbFzthJ+S8nAhuI7LShwCsxoGm4iCiMP9ZyA1zyaprtM0mw/xpOSBq7KH0RY7ivUBhnf0wDYt5Z9lTvdFrvarfPnNLab9B/ZL6u72Lnj113jGogISTMptEz9CeLv5bkyG8DPbpHRuw5j0RyoE7rsqKqLLuKbVakE/fXSwU/YBb51J/3kfsKs/9zkgAR2c9xFxJ5JunsMSMrGEt//XFD95oFeK6uwGjZuF8VVoZV/IiIhM1EsjaGHSD1SfDcWRQOvAMPnj1wdqSdZGhqTQdhGNqpja3KtHZ7DilMcVV+Of7EOUhHlQj47c4G/V5O/0Bdm80xOnALFtA8t15iIMUGh49X5PBFC43idorAor7R759Ec2jm4kZhjRT8A1HHS0JepitBEUyRtfxpptxdX7OOYND9pDbcdNBu07U3eVjlXZcNzJhXBIUvXlKhS3R3gFOkJMLW+TuFtoQH3OikZz53gyY8h8lqjtQvmSc6JkVJNABUjLOx7XRHMPoNeFVJGUMT4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(11063799006)(56012099006)(3023799007)(22082099003)(18002099003)(261021121427099003)(261021135927099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026135527099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?dZTa1jSLmMPxZu6b48LnCWQCvLJbT2oVGqQd0PVQG1L90eKOBk48cIVjjA?=
+ =?iso-8859-1?Q?uiOs4q9lNK4dPg1hwDD5dGLDYApzijqMBTSFYErZEpHZu6zPwGZI3F4Tq+?=
+ =?iso-8859-1?Q?NAxFrXGir9DWudVM+/D8lQRN717597e5n67JhtsicoKuSbfyhTTXW4JyjT?=
+ =?iso-8859-1?Q?VMdAXLVLTfo8gdQtZnGrfMQGMVJst+k7S79daAEIJhWnO+CS7euul2p5PP?=
+ =?iso-8859-1?Q?dSY3mUMImqxulFgxKe2BbZn0+eTMIqNUM4uNUT9f/1vxHVrjcl1oiaTZg2?=
+ =?iso-8859-1?Q?Zz/HtsDnmDlcFpELZE+F8vHxEE3p2NSMumz2jk3ySNQvp/hzbA8y361AJB?=
+ =?iso-8859-1?Q?POpQg9MkcfWQBXXedmIMLfmW7lY8ibV8odUnzYDBDeeXSV8Nv0ksGhjVm5?=
+ =?iso-8859-1?Q?DCLCgqs5EFbGWGitAN93vwVg7NrRJYrCNK62FxtIPdE45ZBohIO+AbQ8eB?=
+ =?iso-8859-1?Q?uWGl1Zc7K+24FgNoXHC+WHmWBnRJJAwbOPZltJ7T48qvdggib8tq1ovR9d?=
+ =?iso-8859-1?Q?oaGhIQlIA3PoLCKrVIMSjYur1eYxUdaMPbGqllWBhXK8dPDhkD2n8cZ1kK?=
+ =?iso-8859-1?Q?EhWrUTRfzLPqHf4K+J3rRclEtnXhbpLY+cKRkiIsJbtGYRqQMWYS2bxjvk?=
+ =?iso-8859-1?Q?vvzf8OB9rY4eiyoNS0vywyYlOwDFTaL7r7zEIylCvdEIRuOGc9z1WC5DTD?=
+ =?iso-8859-1?Q?GlTO4BeoN3HrptDw5T+Rr3Aod0wDNDTT1/hp8q9tUs/aMGq+3hBZjeKrpw?=
+ =?iso-8859-1?Q?+Y72ZynWjo0XWh3lQZCbJt68DAOlpYRkMffiYTk5BDP/0bWWczr+AngpRM?=
+ =?iso-8859-1?Q?9ICzRJWz/Uk9cYqw8JSMhM1PsVBeX7uY1J/ECYeQxK2mzwYZ0b16BWGyaa?=
+ =?iso-8859-1?Q?y+CnbKL6fJYovpaM2W/ZcdC5gSUZp2nWAlIQD85tU7jsdi5UbUK1bdYqTm?=
+ =?iso-8859-1?Q?I9CMPRKPjNUc8o8eZykbZOjAG+3eIH+RYAW/6gGRPIFGGQTWZKU4zKPx1R?=
+ =?iso-8859-1?Q?skA2Bc85YSmQXDTuCCGZijGS6mPiyxbwJKk4KaaLnGrWjEZwGH1+KsIGE7?=
+ =?iso-8859-1?Q?2m2EXJhaG55ggPxd5qaraHLDHftNmYQS2VZkcXXxcVslVo8B4goKipbSaM?=
+ =?iso-8859-1?Q?IFJjgpKXnSi3pnF0Yi+rnlr53sKVaJdPMk/LVdF5AHnJA/xGocXF8MfFlf?=
+ =?iso-8859-1?Q?U3InQki4nCddANpyWXYyx846lzlldcf/y+mnR4g7y3q+0ptZVjUmKRoxAp?=
+ =?iso-8859-1?Q?GvwGxiRvWwDxklnlPpNkjhxrD0N/VaqrKGeP4E76SLZCuFos6HZaS6ZPZf?=
+ =?iso-8859-1?Q?vFkBLr3E3rxJ7siEHTovMCOsPCSQRTabN7w350SVglJeaPK4n0GrNprB5I?=
+ =?iso-8859-1?Q?6LROniQxbHg9Ew4vYQMAzEjFpJiNt8lGAJq3xXSyBY4uSLD2uJfQkWks6P?=
+ =?iso-8859-1?Q?SdQVMLANHVNqiGfKjvf1PjsrY2i96i3dKj3ZnOxFea0YO88IGGYXdmNmFR?=
+ =?iso-8859-1?Q?BoIODR1qczB7VLrOqA6rbFtcl/A8phFjOpn2GBaqo43eljDeRE2CWKKszB?=
+ =?iso-8859-1?Q?jEbg8TFeWzk2qlqjgNffUqgtZmAIMTcZODgz2GM552TW6XKuUBeKEyoBoy?=
+ =?iso-8859-1?Q?wBawxSfcc3oC0XxAszz7jM62YXASTaQ7gBidkZSFLoevK9rdKe4XiZMW1s?=
+ =?iso-8859-1?Q?5eHfACP1NJXf8SQbl+DqLJqaoyi9fmMgc7UMp1azdZnMjjOWcIsD74RBc2?=
+ =?iso-8859-1?Q?OVvDXzUhJnosNUJ/6w4U4IkZRFOdgagdZxKOjP/HUD2RUtlH2Rv6pKOjcg?=
+ =?iso-8859-1?Q?rOTbtI37RHwmw5l+UHrXS3y0/c4Emo0=3D?=
+X-Exchange-RoutingPolicyChecked: CO3m/7YFqqBaF1rQU1XKVCel7xmqQxtX81C1cR6AFwP2VaoqmfLpylY7E6kOY0L/Hbsx19CL2sG2q8FPIwbidPjom2Ea9LmKN3qj/PZcn8QSOUHo331RaF2jinFneGnCxrMzfZc/en8/gwNoJvvWox2pwBezvChgBT6ql1MrIH28JTqmgtJCIZLmt4HF7zVGit6lQ7iAv2lMljjfnZuWVIHzAYnhJd0T/+yPps5KGBzsZ/Cvj8KSAa8NdCIZGBeLjfCGvzk5sivN5nu/ypvBcHpLZHn81JDcMR4uivjebTuFlkI9Iwgj1PjV4gxjUb0lsEgJBzsFNOk84tquY+qtOQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 18fe7f7b-35df-4fa8-323b-08df603d56d8
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 15:07:47.7021
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +2mpjsfRM94E92L+ef1f41SPwzk6MmBLecURqQkdjypkYLgAdJHvGCdbmTUXbgGi3tlBu4UYYD5wfd8wp3Twq7jX94TZ3IW8msJFxYW7xO4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6878
+X-OriginatorOrg: intel.com
 
-On Sun, Dec 20, 2026 at 3:25=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrote:
->
-> On Sat, Dec 19, 2026 at 5:17=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrot=
-e:
-> >
-> > On Sat, Dec 19, 2026 at 12:48=E2=80=AFPM <netdev-bot+sinfo@kernel.org> =
-wrote:
-> > >
-> > > Hi!
-> > >
-> > > This is an automated message. This series looks like a fix, but its
-> > > commit messages seem to be missing some information:
-> > >
-> > >  - How the issue was discovered, e.g. hit in production, hit during
-> > >    development, syzbot report, manual code inspection, LLM or static
-> > >    analysis tool scan.
-> > >
-> > >  - Whether the issue was actually triggered, or is only theoretical
-> > >    (e.g. found by LLM and not proven at runtime). If it was triggered
-> > >    please include the symptoms, like the stack trace or kernel messag=
-es.
-> > >
-> > > Please do not repost the series just to address the above. Instead,
-> > > reply to this email with the missing information, so that reviewers
-> > > can take it into account.
-> > >
-> > > *IMPORTANT*: If you do repost (for other reasons) - please include
-> > > the relevant info in the cover letter or commit messages.
-> > > --
-> > > The evaluation is done by an LLM so it may be wrong, if you think
-> > > that is the case please reply and explain.
-> >
-> > Hi,
-> >
-> > The issue was identified by a tool developed by our research group.
-> > The tool combines static analysis with LLM-based analysis to identify
-> > potential bugs in Linux kernel drivers.
-> >
-> > These issues were identified through analysis only and have not been
-> > triggered or reproduced at runtime. Therefore, we do not have runtime
-> > symptoms or corresponding kernel logs to report.
-> >
-> > Best regards,
-> > Haocheng, Yihe
->
-> Please hold off on applying this patch for now. I need to properly reprod=
-uce
-> and verify the issue before resending it.
->
-> Sorry for the inconvenience.
+On Mon, Dec 21, 2026 at 03:24:40PM -0800, Jakub Kicinski wrote:
+> Preface
+> -------
+> 
+> As is tradition here are the development statistics based on mailing
+> list traffic on netdev@vger.
+> 
+> These stats are somewhat like LWN stats: https://lwn.net/Articles/1088776/
+> but more focused on mailing list participation. In particular "review
+> score" tries to capture the balance between reviewing other people's
+> code vs posting patches.
+> 
+> Previous 3 reports:
+>  - for 7.2:  https://lore.kernel.org/20260617115319.43a5942d@kernel.org
+>  - for 7.3:  https://lore.kernel.org/20260819114659.271292db@kernel.org
+>  - for 7.4:  https://lore.kernel.org/20261022135723.07412855@kernel.org
+> 
+> Stats
+> =====
+> 
+> General
+> -------
+> 
+> Number of messages posted to the list increased by 42%, to a crazy 660
+> messages a day. We saw a 25% increase in the number of contributors.
+> netdev maintainers only averaged applying 27 commits a day, which is 
+> a 17% drop. Our stats for this release may have been impacted by my 
+> 3 week absence.
+> 
+> 42% of merged patches had a Fixes tag, increase of 4%.
+> 
+> Developer rankings
+> ------------------
+> 
+> Top reviewers (cs):                  Top reviewers (msg):                
+>    1 (   ) [32] Jakub Kicinski          1 ( +1) [62] Andrew Lunn         
+>    2 ( +2) [26] Paolo Abeni             2 ( -1) [47] Jakub Kicinski      
+>    3 ( +7) [25] Willem de Bruijn        3 ( +4) [42] Willem de Bruijn    
+>    4 ( -1) [25] Andrew Lunn             4 ( +1) [37] Paolo Abeni         
+>    5 ( -3) [20] Simon Horman            5 ( -2) [33] Simon Horman        
+>    6 ( -1) [13] Eric Dumazet            6 ( -2) [24] Eric Dumazet        
+>    7 ( -1) [12] Ido Schimmel            7 ( +5) [22] Hangbin Liu         
+>    8 ( +1) [12] Hangbin Liu             8 ( -2) [19] Ido Schimmel        
+>    9 ( +2) [10] Kuniyuki Iwashima       9 ( -1) [16] Maxime Chevallier   
+>   10 ( +3) [10] Krzysztof Kozlowski    10 ( +1) [16] Kuniyuki Iwashima   
+>   11 ( -4) [ 9] Maxime Chevallier      11 ( +3) [16] Krzysztof Kozlowski 
+>   12 (+11) [ 9] Alexei Starovoitov     12 (+17) [14] Alexei Starovoitov  
+>   13 ( +2) [ 7] Daniel Machon          13 ( -4) [10] Nicolai Buchwitz    
+>   14 ( +5) [ 6] Jiayuan Chen           14 ( +7) [10] Daniel Machon       
+>   15 ( +5) [ 5] Matthieu Baerts        15 ( +4) [ 9] Matthieu Baerts     
+> 
+> Only minor movements. As always thanks a ton to all the code reviewers!
+> 
+> Top authors (cs):                    Top authors (msg):                  
+>    1 (   ) [8] Eric Dumazet             1 (+17) [64] Christian Brauner   
+>    2 ( +6) [7] Tariq Toukan             2 (+31) [34] Florian Fainelli    
+>    3 (***) [6] Stephen Hemminger        3 ( +8) [25] David Yang          
+>    4 (***) [6] Kyuwon Cho               4 (+12) [24] Jamal Hadi Salim    
+>    5 (***) [4] Yuanfu Xie               5 ( +7) [24] Christian Marangi (Ansuel)
+>    6 ( -2) [4] Wentao Liang             6 (+49) [20] Julius Bairaktaris  
+>    7 (***) [4] Shawn Shao               7 (***) [19] Petr Oros           
+>    8 (+30) [4] David Yang               8 (***) [18] Stephen Hemminger   
+>    9 (***) [4] Piyus Kedia              9 ( -8) [17] Eric Dumazet        
+>   10 (***) [3] Kyle Zeng               10 (***) [16] Todd Freed          
+>   11 (***) [3] Daniel Machon           11 (***) [15] Leon Romanovsky     
+>   12 (+13) [3] Jiayuan Chen            12 (+30) [15] Omar Ramadan        
+>   13 (+32) [3] Julius Bairaktaris      13 (***) [15] Björn Töpel         
+>   14 (***) [3] Cheng Yongkang          14 (-12) [15] Kuniyuki Iwashima   
+>   15 (+47) [3] Joas Antonio dos Santos 15 ( -1) [14] Josef Bacik         
+> 
+> Top scores (positive):               Top scores (negative):              
+>    1 ( +1) [435] Andrew Lunn            1 ( +9) [242] Christian Brauner  
+>    2 ( -1) [407] Jakub Kicinski         2 ( +6) [ 95] David Yang         
+>    3 ( +4) [366] Willem de Bruijn       3 ( +4) [ 90] Christian Marangi (Ansuel)
+>    4 (   ) [358] Paolo Abeni            4 (***) [ 90] Florian Fainelli   
+>    5 ( -2) [270] Simon Horman           5 (+25) [ 76] Julius Bairaktaris 
+>    6 ( -1) [164] Ido Schimmel           6 (***) [ 63] Todd Freed         
+>    7 ( +6) [144] Hangbin Liu            7 (***) [ 61] Petr Oros          
+>    8 ( +1) [138] Krzysztof Kozlowski    8 ( +9) [ 61] Jamal Hadi Salim   
+>    9 ( -3) [136] Eric Dumazet           9 (+16) [ 60] Omar Ramadan       
+>   10 ( +6) [116] Alexei Starovoitov    10 ( -4) [ 56] Josef Bacik        
+>   11 ( -1) [110] Maxime Chevallier     11 (***) [ 53] Fil Dunsky         
+>   12 (***) [ 93] Kuniyuki Iwashima     12 (+42) [ 46] Vikas Gupta        
+>   13 (+22) [ 65] Steffen Klassert      13 (***) [ 43] Bryam Vargas       
+>   14 ( +3) [ 58] Rob Herring           14 (***) [ 43] Antonio Quartulli  
+>   15 ( +3) [ 58] Matthieu Baerts       15 (***) [ 40] Alexandre Cassen   
+> 
+> Top contributors to selftests:
+>    1 [  6] Eric Dumazet
+>    2 [  5] Ido Schimmel
+>    3 [  5] Kuniyuki Iwashima
+>    4 [  5] Stanislav Fomichev
+>    5 [  5] Maciej Fijalkowski
+>    6 [  4] Dimitri Daskalakis
+>    7 [  4] Yongjian Wang
+>    8 [  4] Sasha Levin
+>    9 [  3] Omokefe Emmanuel Onanaroghene
+>   10 [  3] Jingjing Xu 
 
-Hi,
+Hi Jakub,
 
-Since there are no code changes, I'm following up in this thread with
-the runtime
-validation results and a complete reproducer.
+I think Willem might be missing from the list of committers passed to
+git-stat.py.
 
-Testing:
+I noticed that I have 5 selftest commits in the stats, while the networking PR
+contains 20. The remaining 15 were applied by Willem.
 
-Validated on Linux 7.4.0-rc7 at commit 9e74372f2d5d53703018ea93805f0f331539=
-9193
-in a fresh x86-64 QEMU TCG guest (q35, 512 MiB, 2 vCPUs, no NIC, disk or ho=
-st
-share). The kernel was built from x86-64 defconfig with CONFIG_IP_SCTP enab=
-led.
+I was able to reproduce your numbers exactly without Willem. Adding
+willemb@google.com brings the direct commit count from 1594 to 2347 and the
+selftest commit count from 106 to 190.
 
-The reproducer uses a static init that creates an AF_INET/SOCK_RAW/IPPROTO_=
-SCTP
-socket and sends hand-crafted SCTP packets over loopback with valid
-CRC32c checksums.
-No SCTP socket is bound to the destination port, so the packets reach
-sctp_sf_ootb()
-through the control-socket endpoint without an association (CLOSED state).
+Could you double-check?
 
-A HEARTBEAT-only control packet received ABORT (chunk type 6) both
-before and after
-the patch. For a HEARTBEAT followed by a final four-byte SHUTDOWN ACK
-header, the
-unpatched kernel returned ABORT on five fresh boots, while the patched
-kernel returned
-SHUTDOWN COMPLETE (type 14), with the T bit set and the request's
-verification tag
-echoed, on ten fresh boots. For a HEARTBEAT followed by a final
-four-byte COOKIE ACK
-header, the unpatched kernel returned ABORT, while the patched kernel
-silently discarded
-the packet without replying within 500 ms.
+Thanks!
 
-The reply chunk type, flags, length and verification tag were recorded
-from the raw socket.
-All fifteen boots completed with QEMU_EXIT=3D0, without any WARNING,
-BUG, Oops or panic.
-
-This exercises the actual guest SCTP receive path at packet level over
-loopback. It does not
-involve a remote peer or an established association.
-
-
-Reproduce:
-
-To reproduce, build Linux 7.4.0-rc7 at commit
-9e74372f2d5d53703018ea93805f0f3315399193
-with CONFIG_IP_SCTP enabled, run bash build.sh to generate the
-initramfs, and then boot the
-kernel with bash run-qemu.sh build/arch/x86/boot/bzImage run.log.
-
-The expected result is SC_RESULT=3DABORT_ON_TRAILING_ACK without the patch =
-and
-SC_RESULT=3DSHUTDOWN_COMPLETE_AND_SILENT_COOKIE_ACK with the patch. The
-reproducer also verifies the actual reply chunk fields rather than
-relying on the result string alone.
-
-The full reproducer and the build/run helper scripts are attached below:
-
-=3D=3D=3D sctp_ootb_probe.c =3D=3D=3D
-#define _GNU_SOURCE
-#include <arpa/inet.h>
-#include <errno.h>
-#include <endian.h>
-#include <net/if.h>
-#include <netinet/in.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/reboot.h>
-#include <sys/socket.h>
-#include <sys/syscall.h>
-#include <sys/time.h>
-#include <unistd.h>
-
-#ifndef IPPROTO_SCTP
-#define IPPROTO_SCTP 132
-#endif
-
-#define DEST_PORT 40000
-#define SRC_PORT_CTRL 45000
-#define SRC_PORT_SA 45001
-#define SRC_PORT_CA 45002
-#define REQ_VTAG 0xa1b2c3d4U
-
-#define SCTP_CID_HEARTBEAT 4
-#define SCTP_CID_ABORT 6
-#define SCTP_CID_SHUTDOWN_ACK 8
-#define SCTP_CID_COOKIE_ACK 11
-#define SCTP_CID_SHUTDOWN_COMPLETE 14
-#define SCTP_CHUNK_HAS_BIT 0x01
-
-struct sctphdr_local {
-uint16_t source;
-uint16_t dest;
-uint32_t vtag;
-uint32_t checksum;
-} __attribute__((packed));
-
-struct chunkhdr_local {
-uint8_t type;
-uint8_t flags;
-uint16_t length;
-} __attribute__((packed));
-
-struct obs {
-int got;
-unsigned int type;
-unsigned int flags;
-unsigned int length;
-uint32_t vtag;
-};
-
-static int say(const char *fmt, ...)
-{
-char b[512];
-va_list ap;
-int n;
-
-va_start(ap, fmt);
-n =3D vsnprintf(b, sizeof(b), fmt, ap);
-va_end(ap);
-if (n > 0)
-(void)write(STDOUT_FILENO, b, n < (int)sizeof(b) ? n : (int)sizeof(b));
-return n;
-}
-
-static uint32_t crc32c(const void *data, size_t len)
-{
-const unsigned char *p =3D data;
-uint32_t crc =3D 0xffffffffU;
-size_t i;
-int j;
-
-for (i =3D 0; i < len; i++) {
-crc ^=3D p[i];
-for (j =3D 0; j < 8; j++)
-crc =3D (crc >> 1) ^
-     (0x82f63b78U & (0U - (crc & 1U)));
-}
-return ~crc;
-}
-
-static int lo_up(void)
-{
-int s =3D socket(AF_INET, SOCK_DGRAM, 0);
-struct ifreq ifr;
-int rc;
-
-if (s < 0)
-return -1;
-memset(&ifr, 0, sizeof(ifr));
-strncpy(ifr.ifr_name, "lo", IFNAMSIZ - 1);
-if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0) {
-close(s);
-return -1;
-}
-ifr.ifr_flags |=3D IFF_UP | IFF_RUNNING;
-rc =3D ioctl(s, SIOCSIFFLAGS, &ifr);
-close(s);
-return rc;
-}
-
-/* Build an SCTP packet. Each chunk is just a 4-byte header. */
-static size_t build_packet(unsigned char *buf, uint16_t sport, int second_t=
-ype)
-{
-struct sctphdr_local *sh =3D (struct sctphdr_local *)buf;
-struct chunkhdr_local *ch =3D (struct chunkhdr_local *)(buf + 12);
-size_t len =3D 12 + 4;
-
-memset(buf, 0, 64);
-sh->source =3D htons(sport);
-sh->dest =3D htons(DEST_PORT);
-sh->vtag =3D htonl(REQ_VTAG);
-sh->checksum =3D 0;
-
-ch[0].type =3D SCTP_CID_HEARTBEAT;
-ch[0].flags =3D 0;
-ch[0].length =3D htons(4);
-
-if (second_type !=3D 0) {
-ch[1].type =3D (uint8_t)second_type;
-ch[1].flags =3D 0;
-ch[1].length =3D htons(4);
-len +=3D 4;
-}
-sh->checksum =3D htole32(crc32c(buf, len));
-return len;
-}
-
-/* Wait for a reply to a particular request port pair; return 1 and fill o.=
- */
-static int get_reply(int fd, uint16_t sport, int timeout_ms, struct obs *o)
-{
-unsigned char buf[2048];
-struct timeval tv;
-
-memset(o, 0, sizeof(*o));
-tv.tv_sec =3D timeout_ms / 1000;
-tv.tv_usec =3D (timeout_ms % 1000) * 1000;
-(void)setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-
-for (;;) {
-ssize_t n =3D recv(fd, buf, sizeof(buf), 0);
-struct sctphdr_local *sh;
-struct chunkhdr_local *ch;
-int l4 =3D 0;
-
-if (n < 0) {
-if (errno =3D=3D EINTR)
-continue;
-return 0;
-}
-if (n >=3D 20 && (buf[0] >> 4) =3D=3D 4)
-l4 =3D (buf[0] & 0x0f) * 4;
-if (n < l4 + 16)
-continue;
-sh =3D (struct sctphdr_local *)(buf + l4);
-if (ntohs(sh->source) !=3D DEST_PORT ||
-   ntohs(sh->dest) !=3D sport)
-continue;
-ch =3D (struct chunkhdr_local *)(buf + l4 + 12);
-o->got =3D 1;
-o->type =3D ch->type;
-o->flags =3D ch->flags;
-o->length =3D ntohs(ch->length);
-o->vtag =3D ntohl(sh->vtag);
-return 1;
-}
-}
-
-int main(void)
-{
-int fd;
-int rc;
-struct sockaddr_in dst;
-unsigned char pkt[64];
-size_t plen;
-struct obs ctrl, sa, ca;
-int ctrl_ok, sa_abort, sa_complete, ca_abort, ca_silent;
-const char *result;
-
-say("SC_BEGIN reproducer=3Dsctp-ootb-last-chunk\n");
-rc =3D lo_up();
-say("SC_LOOPBACK rc=3D%d errno=3D%d\n", rc, rc < 0 ? errno : 0);
-if (rc < 0)
-goto out;
-
-fd =3D socket(AF_INET, SOCK_RAW, IPPROTO_SCTP);
-say("SC_RAW fd=3D%d errno=3D%d\n", fd, fd < 0 ? errno : 0);
-if (fd < 0)
-goto out;
-
-memset(&dst, 0, sizeof(dst));
-dst.sin_family =3D AF_INET;
-dst.sin_port =3D htons(DEST_PORT);
-dst.sin_addr.s_addr =3D htonl(INADDR_LOOPBACK);
-
-/* Control: a lone HEARTBEAT is a valid OOTB packet that should get an
-* ABORT regardless of the loop-bound fix. */
-plen =3D build_packet(pkt, SRC_PORT_CTRL, 0);
-rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
-say("SC_SEND kind=3Dheartbeat-only port=3D%u len=3D%zu rc=3D%d errno=3D%d\n=
-",
-   SRC_PORT_CTRL, plen, rc, rc < 0 ? errno : 0);
-(void)get_reply(fd, SRC_PORT_CTRL, 500, &ctrl);
-say("SC_CONTROL got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0x%08x\n"=
-,
-   ctrl.got, ctrl.type, ctrl.flags, ctrl.length, ctrl.vtag);
-
-/* Target 1: last complete chunk is the 4-byte SHUTDOWN ACK.
-* Unfixed: it is skipped, so the OOTB fallback sends ABORT (6).
-* Fixed: the scan sees it and sends SHUTDOWN COMPLETE (14). */
-plen =3D build_packet(pkt, SRC_PORT_SA, SCTP_CID_SHUTDOWN_ACK);
-rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
-say("SC_SEND kind=3Dheartbeat-shutdown_ack port=3D%u len=3D%zu rc=3D%d errn=
-o=3D%d\n",
-   SRC_PORT_SA, plen, rc, rc < 0 ? errno : 0);
-(void)get_reply(fd, SRC_PORT_SA, 500, &sa);
-say("SC_TARGET_SHUTDOWN got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0=
-x%08x\n",
-   sa.got, sa.type, sa.flags, sa.length, sa.vtag);
-
-/* Target 2: last complete chunk is the 4-byte COOKIE ACK.
-* Unfixed: OOTB fallback sends ABORT (6).
-* Fixed: it is recognized and the packet is silently discarded. */
-plen =3D build_packet(pkt, SRC_PORT_CA, SCTP_CID_COOKIE_ACK);
-rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
-say("SC_SEND kind=3Dheartbeat-cookie_ack port=3D%u len=3D%zu rc=3D%d errno=
-=3D%d\n",
-   SRC_PORT_CA, plen, rc, rc < 0 ? errno : 0);
-(void)get_reply(fd, SRC_PORT_CA, 500, &ca);
-say("SC_TARGET_COOKIE got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0x%=
-08x\n",
-   ca.got, ca.type, ca.flags, ca.length, ca.vtag);
-
-ctrl_ok =3D ctrl.got && ctrl.type =3D=3D SCTP_CID_ABORT && ctrl.length =3D=
-=3D 4 &&
-         ctrl.vtag =3D=3D REQ_VTAG;
-sa_abort =3D sa.got && sa.type =3D=3D SCTP_CID_ABORT && sa.length =3D=3D 4 =
-&&
-  sa.vtag =3D=3D REQ_VTAG;
-sa_complete =3D sa.got && sa.type =3D=3D SCTP_CID_SHUTDOWN_COMPLETE &&
-     sa.length =3D=3D 4 && (sa.flags & SCTP_CHUNK_HAS_BIT) &&
-     sa.vtag =3D=3D REQ_VTAG;
-ca_abort =3D ca.got && ca.type =3D=3D SCTP_CID_ABORT && ca.length =3D=3D 4 =
-&&
-  ca.vtag =3D=3D REQ_VTAG;
-ca_silent =3D !ca.got;
-
-if (ctrl_ok && sa_abort && ca_abort)
-result =3D "ABORT_ON_TRAILING_ACK";
-else if (ctrl_ok && sa_complete && ca_silent)
-result =3D "SHUTDOWN_COMPLETE_AND_SILENT_COOKIE_ACK";
-else
-result =3D "UNEXPECTED";
-
-say("SC_RESULT=3D%s ctrl_abort=3D%d shutdown_ack_abort=3D%d "
-   "shutdown_ack_complete=3D%d cookie_ack_abort=3D%d cookie_ack_silent=3D%d=
-\n",
-   result, ctrl_ok, sa_abort, sa_complete, ca_abort, ca_silent);
-close(fd);
-out:
-say("SC_END\n");
-say("SC_EXIT\n");
-sleep(1);
-sync();
-(void)syscall(SYS_reboot, 0xfee1dead, 672274793, 0x4321fedc, NULL);
-for (;;)
-pause();
-return 0;
-}
-
-=3D=3D=3D build.sh =3D=3D=3D
-#!/usr/bin/env bash
-set -euo pipefail
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-out=3D"$here/artifacts"
-mkdir -p "$out"
-gcc -static -O2 -Wall -Wextra -Werror -o "$out/init" "$here/sctp_ootb_probe=
-.c"
-sha256sum "$out/init" "$here/sctp_ootb_probe.c"
-file "$out/init"
-root=3D"$out/initramfs-root"
-rm -rf "$root"
-mkdir -p "$root"
-cp "$out/init" "$root/init"
-chmod 0755 "$root/init"
-find "$root" -exec touch -h -d @0 {} +
-(
-cd "$root"
-find . -print0 | LC_ALL=3DC sort -z | cpio --null -o --format=3Dnewc --owne=
-r=3D0:0
-) | gzip -n -9 > "$out/initramfs.cpio.gz"
-sha256sum "$out/initramfs.cpio.gz"
-gzip -t "$out/initramfs.cpio.gz"
-find "$root" -type f -printf '%P %s\n' | LC_ALL=3DC sort >
-"$out/initramfs-files.txt"
-cat "$out/initramfs-files.txt"
-
-=3D=3D=3D run-qemu.sh =3D=3D=3D
-#!/usr/bin/env bash
-set -uo pipefail
-here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-kernel=3D${1:?missing bzImage}
-log=3D${2:?missing output log}
-extra=3D${3:-}
-limit=3D${QEMU_TIMEOUT_SECONDS:-60}
-mkdir -p "$(dirname -- "$log")"
-test -r "$kernel"
-test -r "$here/artifacts/initramfs.cpio.gz"
-set +e
-timeout --foreground --signal=3DTERM --kill-after=3D2s "${limit}s" \
-qemu-system-x86_64 \
--machine q35 -accel tcg -cpu max -m 512M -smp 2 \
--kernel "$kernel" -initrd "$here/artifacts/initramfs.cpio.gz" \
--append "console=3DttyS0 rdinit=3D/init panic=3D1 loglevel=3D7 $extra" \
--display none -serial stdio -monitor none -no-reboot -nic none \
-</dev/null >"$log" 2>&1
-rc=3D$?
-set -e
-printf 'QEMU_EXIT=3D%s\n' "$rc" | tee -a "$log"
-exit "$rc"
+> 
+> Company rankings
+> ----------------
+> 
+> Top reviewers (cs):                  Top reviewers (msg):                
+>    1 (   ) [59] RedHat                  1 ( +1) [104] RedHat             
+>    2 (   ) [42] Meta                    2 ( -1) [ 76] Meta               
+>    3 ( +3) [42] Google                  3 ( +2) [ 75] Google             
+>    4 ( -1) [25] Andrew Lunn             4 ( -1) [ 62] Andrew Lunn        
+>    5 ( -1) [25] nVidia                  5 ( -1) [ 42] nVidia             
+>    6 ( +1) [16] Intel                   6 (   ) [ 35] Intel              
+>    7 ( -2) [13] Eric Dumazet            7 (   ) [ 24] Eric Dumazet       
+>    8 ( +2) [13] Linaro                  8 ( +2) [ 23] Kylin Software     
+>    9 (   ) [13] Kylin Software          9 (   ) [ 22] Linaro             
+>   10 ( -2) [12] Bootlin                10 ( -2) [ 21] Bootlin                    
+> 
+> Top authors (cs):                    Top authors (msg):                  
+>    1 (   ) [15] Google                  1 ( +7) [99] Microsoft           
+>    2 (   ) [13] Meta                    2 (   ) [92] Meta                
+>    3 ( +2) [12] nVidia                  3 ( +1) [81] nVidia              
+>    4 ( +9) [11] Microsoft               4 ( -3) [65] Google              
+>    5 (***) [11] China Mobile            5 ( +1) [61] RedHat              
+>    6 ( -2) [ 8] Eric Dumazet            6 ( +6) [60] Broadcom            
+>    7 ( -4) [ 8] Kylin Software          7 ( -2) [53] Qualcomm            
+>    8 ( -1) [ 7] RedHat                  8 ( -5) [49] Intel               
+>    9 ( -1) [ 6] Qualcomm                9 ( -2) [27] Kylin Software      
+>   10 (***) [ 6] Kyuwon Cho             10 (***) [26] China Mobile             
+> 
+> Top scores (positive):               Top scores (negative):              
+>    1 (   ) [626] RedHat                 1 (   ) [309] Microsoft          
+>    2 ( +1) [435] Andrew Lunn            2 (+19) [149] Broadcom           
+>    3 (***) [373] Google                 3 ( +2) [117] Qualcomm           
+>    4 ( -2) [281] Meta                   4 ( +6) [ 95] David Yang         
+>    5 (   ) [136] Eric Dumazet           5 ( +4) [ 90] Christian Marangi (Ansuel)
+>    6 (   ) [132] Bootlin                6 (***) [ 86] China Mobile       
+>    7 ( +4) [101] Linaro                 7 (+22) [ 76] Julius Bairaktaris 
+>    8 (***) [ 84] Kylin Software         8 ( +5) [ 68] Mojatatu           
+>    9 (***) [ 66] Intel                  9 (***) [ 61] Pengutronix        
+>   10 (***) [ 64] Secunet               10 (+14) [ 60] Blockcast          
+> 
+> Great to see companies which used to be in debt now on the positive
+> side: Bootlin (thanks Maxime!), Kylin (thanks Hangbin Liu!).
+> 
+> Broadcom is only getting deeper in debt, Florian's review work used
+> to balance out the rest of Broadcom, which is no longer the case.
+> China Mobile blesses us with a ton of fixes and no review help.
+> Last but not least data bears out my feeling that Mojatatu re-focused
+> on slop-generating fixes and not reviewing what others post.
+> -- 
+> Code: https://github.com/kuba-moo/ml-stat
+> Raw output: https://netdev.bots.linux.dev/ml-stats/stats-7.5
+> 
