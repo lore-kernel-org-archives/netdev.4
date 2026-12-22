@@ -1,95 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945510;
-	b=bNJnNAqTfxbCgf9+wCMBd+b0RqHVrJUHKXXSlZXhg9BDFPOESMs9Ph6sepkhVqutt6lr
-	 n9Wetx7X1WO9cSDZ/q/GC0G0tTHrtP0CtcKrAAYmYXYJj5Gs+U61zWdbudJMEc81p30FJ
-	 ungfn4Ea7W3hPJbqPQheConqKMxsxziR9xM8YWDYuwBFW8BVRiKTr0wZhcOhlHr7QeYo+
-	 f3jO30aeNDm+ErEA+JlW2i25H06iDHCkTdWvruvMJwuwSrXnVEGVaXfI5dkcfILGPwIa4
-	 ajPmUgKi0fJ6ex72t2puITelTNrNbEsDT7WyznR3zMVfTntBqbgo+yiATFh69fV7dbA==
+	t=1797945557;
+	b=Ust3cQkO2URNcUrtC/I4KFk/izfSwf569you7hRSSSg0wA13I+JOK2Einvl7IwWxh6eU
+	 HA8EaSCt7BeQMLmZ2WmC4jCZ6xJvvaCOXQcrqpgWsXQx+9XPphLxEb6kUH9ivU2xuwYd1
+	 alUiokdN1YHXWkjHPbP1Mm5iqyJlqbA8YpxwMueghF397G9UVABnVE9SuTgT9mQtAYMrH
+	 MPt3R7iLbO3ZkIQ6nbjiR8LtuvAMTIAeOzFUUQVnQi8tRhepRudxCHhCZkRuYNnkEcTym
+	 b9VfqCVLrwOpTbLIhBUy2N9aDabuRHMRdWAMTJaQSBkmeyYCYSeNBn4lMoTDjZ7OOww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fs/FaxkpcWnkRSdUj7jLS8IK2bVehHYELrcyHrXrLmY=;
-	b=tp7UbAig3jezaWKhEQJ8Z7sDR6R7L7AadS3XffH5xJ1agJq6YAeB8Cz+NZ/SostQtYyn
-	 bt0XDpFs4KX4hRmc1dfgsdnsXvR45Lfx01pqBTjk2HT6b/vTDnA7TKgkowOlLuoPz77CY
-	 7wIrJPcVQHB5k8BCsZDRYWv1MmKLguB1G7iP4y0biiG5akyCmjmLdqrQrBbOHIb77he+U
-	 BbxFLipjEzVbEofzhowb0uPlU31Ssr02KZzynUj/2TVBO37rA9Te/e/g3+J5ZRnn8WdNI
-	 dbs9ADUL5cZEbBhqJKBu/iLI5gcb8+pO3rSFuA5I63nV21sW/eJHpuMiSXUDc07/5Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945557;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Vv64WcrG41TjtCKW2sP4I1hQD14XhI9lebYx3Tn90yU=;
+	b=zdGpmdt4q194XE+icvTbn9f9eyY9AQp7SbdfIBwF0tNhW4KyxrS7KxSOI7vhsxOjRVsK
+	 Kf/eeuift83GtUQIwvhit9AoOxJxFL5F069sI7/W9e+BklAhlcIT4QrEU2Ydqa274KVCK
+	 7G155/zqPumaxpTxedGjwOSxtYcV+S6Y0dnAKPHYpeqW6yZOrr91x/5puQ0aDZaw7qc5z
+	 NamgooCh8oHnLd46UbgRsDzGbY/Fzj3BI1qm099mev8Izemc2cY/GWd0APmVK2/0K/zK6
+	 vMYxWNorRbz92z24gPdY934Zzg4AGhsN4C2YuRyvxv0IByJHp3xN+EkaOtckYYow+4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eS//yuIe";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCp6kIcf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7912E606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 13:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7912E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC3D606A31A;
+	Tue, 22 Dec 2026 13:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eS//yuIe
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso7519365e9.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 05:18:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945509; x=1798550309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fs/FaxkpcWnkRSdUj7jLS8IK2bVehHYELrcyHrXrLmY=;
-        b=eS//yuIeZO/EvYTCXfeXr80bqImTvsoPyUKb5AewXiOwlTxL+FCWSu4kmsPt3lV4Pn
-         XKnLWhEB8AJNuNYRu1P7TfSNFyWP7BVHVcx32pyxGdce0TbKNW8yPovRZEI4GslVGavD
-         /20qsVE95tgw3yWs56Bp4hFxmzOSKQw7DBiAKivY0nHVsn1YLima+ItSVnLpWaCSEM0v
-         lEKD+7e7CS5lwirzCOT2p/Cy3lGCEPrwFFShlfE9WJzQzO/lhlsAxqeqEKD2A5eyBC4C
-         7kbH8w3vI33w33r4Jw9NU4LkJeEu2KvJ9vbTHLHD+mKiV2DaK5Oe7ixxPC3lHZHEosZs
-         aOwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945509; x=1798550309;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fs/FaxkpcWnkRSdUj7jLS8IK2bVehHYELrcyHrXrLmY=;
-        b=Pq3MzLDrRixGfQngink39yIWARiGE1pg+Vq6dl9BU55QORgqmdG3c6vIk8dECyX5vL
-         BKqzV/yxs3L3oDf4U/w6ZmXzrYACZikRpkd/ja9rZqHmbJWTwGijIsy3XkoUKPV32N0k
-         VgnBaxbqhg/pKwoLqyjysn1q1warr96t0DCd74ZsLjNXIp8tF3JEC+m6hV25kCxcNLMh
-         eODWMy2HlaE67QqQxkLkwqSEee4QfKHeMgXk1PCabgnEkKN6pMYCY+CuzwwABlz8NuvK
-         HqF0V0qotWegOvC0klCLn6EoTvuIpN8SzIIHveHixmNEdty6FF+b6lk2pM7D2Ne4PAXG
-         upWA==
-X-Gm-Message-State: AB4q+uE2giu27NNJRifgRokdsvYWcF7e96FQiv90j9odgbxyydADsWn1
-	qICdx8O+Hwb3xfGVDoQ6g5bnVrbEwnCY4ddG8cbJScTNT9KQwjD7Rtco
-X-Gm-Gg: AZFdTZfWfqwOc8+ziTFUODaNzGikXodoQLzQrFrS9G8ae48knwMAlMozubzcrpI0AyX
-	0yABMXEX1aJMNEZCzUFMS1m8seFy269aToekYXvZCw789d/Iskufd6ufKWaRImj3TC75csGVtML
-	3ievxRmMxAocDVGhX+yMHL9+oEWZwZ3NRAY5Y1KJMIxCZgaV78l2J63lkpaQFC4NdSHPLaophWn
-	JkljxIUoae8uH6zp15y9hKv87kakA8LGgNwSKEJCmwED7WTKeR0iGTn1wZNqMvVRRVVmm/56C1A
-	NWFIFYH6m4vASCNhTtYw0ItBI6UBrggPQ9FMIDZeEjS+ESYsDNVhag/OZzMeC8j+EEBJUjiI0vg
-	MZo/5ejhWjPVCvMC6JttwTdNKVvEDVWYWk2JmWwwvNhj5oWSG7wiFcUNSL019R3JTYh6ZK4ScO6
-	r0lysFFO03r2G9+uWSSWq61WnNE2FGBotHZstlx+LnW7I1H3SiQ+q4smWeJ+G7E1A8b3nGFWl3U
-	syaBWMLGXmu+3aHzd/M5x883yWYYNB49jNEGS9GYWNvluDnMZsuw5o0UergchybX//3wH9FBAU+
-	9a2YszIGP2zSuHJ/4/+ghp45QWU7AOmsrgzJdY6XCivlIKKov0nSCODYelOOutQCvNoIpdJewdT
-	XFRb8do0EmhyZWIhGItU8EtK4x2QY4gK3
-X-Received: by 2002:a05:600c:468e:b0:4bd:c852:6e2e with SMTP id 5b1f17b1804b1-4bdcf8ce5eamr41989645e9.21.1797945508747;
-        Tue, 22 Dec 2026 05:18:28 -0800 (PST)
-Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm288204645e9.14.2026.12.22.05.18.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:18:28 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Tariq Toukan <tariqt@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH net-next] net/mlx4_core: remove unneeded local variable err
-Date: Tue, 22 Dec 2026 14:18:15 +0100
-Message-ID: <20261222131815.49288-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCp6kIcf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711EC1F000D9;
+	Tue, 22 Dec 2026 13:19:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797945557;
+	bh=Vv64WcrG41TjtCKW2sP4I1hQD14XhI9lebYx3Tn90yU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=HCp6kIcft3NA5KF+/C9M5YfG2w6VrY7wq1JWU3VLx2rS4oHp8ZDBrsHOIV3/tR2Ry
+	 qeyto5LnDoxrUxwM8K6Qcp4Jc+r4fMs1oeF9JfTS656Y4yQBXa+Cl+okq7fLWMcqnp
+	 Eg0ZztTEpIKJayH4rR4fvieB2OwzR9XbiwDgIzi/piioCnBQQurtWtS7mACrjG6B/h
+	 3+TmkJMuMZqIXYI/vXr9b6ULGo+xd6h080ErW9tkO2QtSlYs1UC0ok/jI1OjmOm6sF
+	 S7r7V+XIoji4OW2giVXb5b1G4gy9XUIleotyr3K9k/MuXXYr7b+vyJlB5AVrul3VPg
+	 WgXAiINVMvQlA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 12/15] net/mlx5e: Receive into AF_XDP memory
+ providers
+In-Reply-To: <179788555318.3133.5729192796412631236@kernel.org>
+References: <20261218133846.1145413-13-bjorn@kernel.org>
+ <179788555318.3133.5729192796412631236@kernel.org>
+Date: Tue, 22 Dec 2026 14:19:14 +0100
+Message-ID: <87cxqtlagd.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,45 +73,120 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Remove the unnecessary local variable 'err' in
-mlx4_SET_MCAST_FLTR_wrapper() and mlx4_SET_VLAN_FLTR_wrapper() and
-return 0 directly, matching mlx4_DUMP_ETH_STATS_wrapper().
+netdev-bot+sashiko@kernel.org writes:
 
-Found by Coccinelle (returnvar.cocci).
+> [Severity: High]
+> The commit message says a devlink eswitch mode change bypasses the
+> new checks and leaves the queue on system pages that the socket
+> drops. Is that the whole story when the provider is bound on a queue
+> other than 0?
+>
+> mlx5_devlink_eswitch_mode_set() does not look at dev_has_xsk_mp(), so
+> a switch to switchdev goes through esw_offloads_start() ->
+> mlx5e_vport_uplink_rep_load() -> mlx5e_netdev_change_profile(). The
+> uplink rep profile then runs mlx5e_build_rep_params(), which sets
+> params->num_channels to MLX5E_REP_PARAMS_DEF_NUM_CHANNELS. After that,
+> mlx5e_attach_netdev() -> mlx5e_num_channels_changed() shrinks
+> real_num_rx_queues to 1.
+>
+> Nothing touches dev->_rx[q].mp_params for q >=3D 1 along the way, so
+> mp_priv still points at the struct xsk_mp. Because dev_has_xsk_mp()
+> only scans up to real_num_rx_queues, it now returns false. The XDP
+> detach and cyclic RQ guards from this patch therefore stop applying
+> as well.
+>
+> When the AF_XDP socket is then closed:
+>
+> xsk_mp_unbind()
+>   netif_mp_close_rxq()  <- WARN_ON_ONCE(rxq_idx >=3D real_num_rx_queues)
+>   netif_close()
+>   xsk_mp_detach()
+>     xsk_mp_put()
+>       xsk_mp_free()
+>
+> netif_mp_close_rxq() returns -EINVAL before it clears mp_params, but
+> xsk_mp_unbind() frees the struct xsk_mp anyway. That leaves
+> dev->_rx[q].mp_params.mp_priv dangling.
+>
+> real_num_rx_queues can later grow back above q, for example through
+> ethtool -L or a switch back to legacy mode. Opening queue q with an
+> XDP program then reaches page_pool_create() -> xsk_mp_init() with the
+> freed mp_priv. Unregistering the netdev reaches
+> dev_memory_provider_uninstall() -> xsk_mp_uninstall() ->
+> xsk_mp_stop() on the same freed object. Either path is a
+> use-after-free.
+>
+> This needs CAP_NET_ADMIN, but it is a deterministic sequence of
+> ordinary admin commands. The result is heap corruption, not just
+> dropped packets.
+>
+> Should mlx5_devlink_eswitch_mode_set() refuse with -EBUSY while a
+> provider is bound, the way the other paths in this patch do?
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- drivers/net/ethernet/mellanox/mlx4/port.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+I think so, and you're right that the commit message only holds for
+queue 0. I'll fix that. I think devmem and io_uring zcrx have the same
+problem, so this should be a net fix for all providers.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx4/port.c b/drivers/net/ethernet/mellanox/mlx4/port.c
-index e3d0b13c1..d4e3cb906 100644
---- a/drivers/net/ethernet/mellanox/mlx4/port.c
-+++ b/drivers/net/ethernet/mellanox/mlx4/port.c
-@@ -1800,9 +1800,7 @@ int mlx4_SET_MCAST_FLTR_wrapper(struct mlx4_dev *dev, int slave,
- 				struct mlx4_cmd_mailbox *outbox,
- 				struct mlx4_cmd_info *cmd)
- {
--	int err = 0;
--
--	return err;
-+	return 0;
- }
- 
- int mlx4_SET_MCAST_FLTR(struct mlx4_dev *dev, u8 port,
-@@ -1820,9 +1818,7 @@ int mlx4_SET_VLAN_FLTR_wrapper(struct mlx4_dev *dev, int slave,
- 			       struct mlx4_cmd_mailbox *outbox,
- 			       struct mlx4_cmd_info *cmd)
- {
--	int err = 0;
--
--	return err;
-+	return 0;
- }
- 
- int mlx4_DUMP_ETH_STATS_wrapper(struct mlx4_dev *dev, int slave,
--- 
-2.53.0
+Nvidia/Mellanox folks: would refusing the mode change work for you?
 
+> [Severity: Medium]
+> This check runs on bind, and it also runs on the restart that removes the
+> provider when the AF_XDP socket is closed. What happens if PTP RX, TX port
+> timestamps or HTB offload is turned on after the bind?
+>
+> The new mlx5e_xsk_mp_busy() guard is used only in
+> set_pflag_rx_striding_rq() and mlx5e_xsk_mp_rq_grows(). I don't see a
+> similar check in mlx5e_hwstamp_config_ptp_rx(), set_pflag_tx_port_ts() or
+> the HTB setup path. So it looks like these features can be enabled while a
+> provider is bound.
+>
+> If the socket is closed after that, the unbind goes through:
+>
+> xsk_mp_unbind()
+>   netif_mp_close_rxq()
+>     __netif_mp_close_rxq()
+>       netdev_rx_queue_reconfig()
+>         mlx5e_queue_mem_alloc()  <- returns -EOPNOTSUPP
+>
+> __netif_mp_close_rxq() treats only -ENETDOWN as benign:
+>
+> 	err =3D netdev_rx_queue_reconfig(dev, rxq_idx, &qcfg[0], &qcfg[1]);
+> 	if (err =3D=3D -ENETDOWN)
+> 		return 0;
+> 	WARN_ON(err);
+> 	return err;
+>
+> xsk_mp_unbind() then takes the whole interface down:
+>
+> 	if (READ_ONCE(mp->rxq) &&
+> 	    netif_mp_close_rxq(pool->netdev, pool->queue_id, &p))
+> 		netif_close(pool->netdev);
+>
+> Can a CAP_NET_ADMIN user trigger a WARN and a forced netif_close() this
+> way? Two examples would be SIOCSHWTSTAMP enabling PTP RX, or "ethtool
+> --set-priv-flags tx_port_ts on", run between the bind and closing the
+> socket.
+>
+> The commit message says:
+>
+>     Binds fail with -EOPNOTSUPP while PTP RX, TX port timestamps or HTB
+>     offload is on.
+>
+> It does not say what happens when these features are enabled after the
+> bind. The v3 changelog also notes that the AF_XDP-only PTP, TX port
+> timestamp and HTB checks were dropped.
+>
+> Should enabling these features also be refused through
+> mlx5e_xsk_mp_busy() while a provider is bound?
+
+Refused, yes, but for any provider. devmem has the same problem. I have
+a patch for that [1].
+
+
+Bj=C3=B6rn
+
+[1] https://lore.kernel.org/netdev/87h5gcovkv.fsf@all.your.base.are.belong.=
+to.us/
