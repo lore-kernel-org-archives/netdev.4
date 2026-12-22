@@ -1,66 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974873;
-	b=3pkxbAVx49J4lSv9luKf0j6ZHPqqAH4MxlHgRGCbAXec5kuE4N7qGWIVHx94FCLT0DjT
-	 uq7oSnOtbU1Cosz2cdZ2kWYMWK8P82rYV3Q+lq9rWKB+rIFCDTTWHz4S7jNreGBtr7qfp
-	 QI7357zkTKQxcyPnVUH7MVXfUOgAgWF9Lagoi9FtlariwesQvDCw7pTGk8fYxkUwD9mlU
-	 npLuC5bSyb5wYl4kJZr60YH4AeNcB1Ndjcih38pvszciC+8rjueZ9nDUL8wzailsstxLg
-	 62onfkfKrrDG1fGeitrRkrgN0vAxpCUkPqadJpTOPCTcRbGFKH7Ms2l4SRryF0NRuYw==
+	t=1797974973;
+	b=yzWml3APj15diFiKOhnnyK3lWHTNyY3qUfjqvR9vjNysMBpEjlmnW0ynB+1Ak3+Padt+
+	 B3Ydai7i++TC0MpV1t//Cgv9BReTRHAhlkksD1gRIdxB5JsMvyHVfN3tb0qFlMYOIWXBk
+	 fscTSL6L2kQN9Z8HPGjzJRjErTohD0lymMbHH9HmR+G8F3rrylpDLOWKZWW1HU2OJBz4s
+	 KXv+ktZSlV/5Ni0pwZwXfFVVgCqlNCr7czNZ5BvmX7JbhNaE3vIff0IbFW9lu+3uGtueM
+	 PQSHNvfM6jUM1ww7vMouYTTW2Vzx3TiWUQkVk+87j6ln1jbIdO2BaNuTAM595IU3Bqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974973;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=orXJUfEgTivDxZIIiGNTgb9AyOYjU6uSHPM93fUZCIc=;
-	b=4eI67ggZmGt9PoBcefGyPiT0lEZ7jluGPkXQbI24wo9aOrzBNKyaKL7Ht4yiRLQ01YTn
-	 IzvnBnMNyi/Q54S+7Vr/Pdpf/eLL6iiRO55gDJ1ak6UigNtIty8dgczlkPB7T19nJUwUv
-	 u/DoD74ffZnxPqYAdqCJJFDNLSNl38zPjZbLydc/GJrWbBETp0M2k1oM9eDbfRXTAQ5mY
-	 1RFKf9x0Gne35mqAGuEgID8DqUIJ91YQoSz+jLWyCS/2a3RJgz/TANs20ecIPWpJ1ra0Y
-	 56VBxj6tws7JbNyfsG8JvJDNEHI2Zq4LulqUdbzobppPUWOniDL6fWs3t4+dCqrh5AA==
+	bh=aVSzXWNiBtCMIzLgFajwBhiO0qqi9peNDL/FEeIOsZE=;
+	b=N+r7mSEZVtV6PXQ4cQZS5nTJGBhwf7jyjJLneclyCWwV+qalL82HkrM/f0ylKadOhYiw
+	 QvhxqlJOB762GeHplsOUvUWlCwH+blE2jDhVOaMkhg/JfnrTZr6MLtEV9RodboSeDpK4N
+	 634dLKVdh083n806XvjrOk3ApYGAUwuazaUzwf8kJX14OqiOEdHT0397RQzAxrTDRjT/T
+	 VjWOX0D/pA4IXCzNLMGIjXhzrC5pXIsTC0tJTaf5ZP4eNooiyUtk24ejUblYwKShTB+ft
+	 XDMObq1JXbyBizKW0Ej1EM40nWQdDx2Sp3PJ9l6A2xv1RH8n8atmzWwliskF/i58fww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgKBgjGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIAlVOv1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F0C606A31A;
-	Tue, 22 Dec 2026 21:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF77C606A31A;
+	Tue, 22 Dec 2026 21:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgKBgjGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AEBE1F000D9;
-	Tue, 22 Dec 2026 21:27:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIAlVOv1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3CB1F000D9;
+	Tue, 22 Dec 2026 21:29:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974872;
-	bh=orXJUfEgTivDxZIIiGNTgb9AyOYjU6uSHPM93fUZCIc=;
+	s=k20260515; t=1797974972;
+	bh=aVSzXWNiBtCMIzLgFajwBhiO0qqi9peNDL/FEeIOsZE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XgKBgjGsMxPjvf/uV4l6jQgoFzPIGl8/FLQmn6B2PXruc/tY7Sj0SdpVqvgvcnL++
-	 5I9Y6ZYWtnqALDEhInHYJWVR2suTGMkZODt+gAlrJShN6riDwMmpZJ/GnP3Byuflp5
-	 2evzLC1bZxmtE3NiGkTN6xzIMunQ3zM+5AyDs65srTwoMNr8eCUZoVzS91M3drsPx9
-	 7KFg+HqQR6jnrMOvTGrOUoW1H68YcyzWi3N5Xf4OTJ30daz8S3P+7vZTZEpN/vnzjI
-	 934OOputN2eZL6WEZroyF3MEZ7ok5+W1/vD9GknUgBEEnFxFC7VPioQKCPLnE13hbz
-	 PgfXUiQl6pi1g==
-Date: Tue, 22 Dec 2026 13:27:51 -0800
+	b=SIAlVOv173b/VcrEgQ+RWyUMKXSe0xDYDja3sdBFP60mT0bgJ1af5Bok7/FbQwM+V
+	 OMH0+AAuX4XygN7CLZw+Yq6+OuLTu52/kZoszW1NCyJ3cFkGo87eSi+ruQ39pttkR0
+	 SlaAHu7vuvpE/Z1BgyznR3UXot0O7rVxDyxGxN4jkpiM/+4JSXTH3p/Syn7eCkkzPg
+	 2Lmjv2LClTy3ldx79RaVztlChiRk3fAtF/Hl4TepNvVYPH/2zMZKUb8qympvCd00s+
+	 dFJm7XbrGBthdQAkjWwP5aYbu9NlAzS198tDuIQr11zjRpbYa+O552Tqdrt3IFM+Hy
+	 X2jPHbD9Shb4Q==
+Date: Tue, 22 Dec 2026 13:29:31 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Mina Almasry
- <almasrymina@google.com>, Narcisa Vasile <narcisav.kernel@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>,
- David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, John
- Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina
- Dubroca <sd@queasysnail.net>, Ilias Apalodimas
- <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
- Herbert Xu <herbert@gondor.apana.org.au>, Edward Cree
- <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v4 7/9] tls: handle skb_copy_bits() errors in
- tls_strp
-Message-ID: <20261222132751.3de796ba@kernel.org>
-In-Reply-To: <0f8f1899f4dc7ddefb4a31031b94cb6f1948f914.1797037761.git.tavip@google.com>
-References: <cover.1797037761.git.tavip@google.com>
-	<0f8f1899f4dc7ddefb4a31031b94cb6f1948f914.1797037761.git.tavip@google.com>
+To: Carlo Szelinsky <github@szelinsky.de>
+Cc: Kory Maincent <kory.maincent@bootlin.com>, Oleksij Rempel
+ <o.rempel@pengutronix.de>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/4] net: pse-pd: pd692x0: firmware update fixes
+Message-ID: <20261222132931.77513ecd@kernel.org>
+In-Reply-To: <20261212203813.2704048-1-github@szelinsky.de>
+References: <20261212203813.2704048-1-github@szelinsky.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,16 +64,10 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 02:29:14 +0000 Octavian Purdila wrote:
-> tls_strp_skb_copy() and tls_strp_copyin_frag() wrap skb_copy_bits() in
-> WARN_ON_ONCE() and ignore its return value. When skb_copy_bits() fails
-> (for instance with -EFAULT on unreadable net_iov fragments in the
-> receive queue), tls_strp triggers kernel warnings and advances skb->len,
-> skb->data_len, and fragment sizes over uninitialized pages allocated by
-> alloc_page() or alloc_skb_with_frags().
+On Sat, 12 Dec 2026 21:38:09 +0100 Carlo Szelinsky wrote:
+> During a pd692x0 firmware update, a driver op can still send a command
+> to the controller and break the update. This can happen in three ways:
 
-TLS sockets obviously can't deal with unreadable memory.
-Could you try to find a way to fence them off more centrally
-instead of sprinkling fragile error handling all over the place?
+No longer applies, please respin 
 -- 
 pw-bot: cr
