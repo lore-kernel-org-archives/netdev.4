@@ -1,59 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952714;
-	b=Z7QfMZHbQU4XQ/eQOKbu2p8/8+oXUUytKXN8rwrwwytXMnuMsXtobFF3B7CWTIa5ShAd
-	 QC5TdtNFmBPFQqTXmQAn29BUIXxFhHrmswlKkrMiRx6y8V1x8lJIbG9Ffl/s+U+yeY3YI
-	 NO5zRdUDFOMEV3rUIIa/ncbW1AsQsX1B+fEoWpfmTqqT3j9IzszSQ1gVnWxQF5CIsWvGz
-	 FgPj0xTa2pKSa8H0yL9LLwTEU/mS7QzCYdFojDlCeds1qJuytGoj7eRqDP7+10gNd28re
-	 B50wtSxxXcvH1tk7VzrodH6PCPTzXb94q9x5mUeydPxpdy8w4mM02CFVpg76hrYedFQ==
+	t=1797952976;
+	b=EYLat+ZiFKuiZqv/pO99vyjS7+qBL4Mcy169InBV5ORmDgJu8ZtTe2rLE1XDM4D8efTz
+	 W/0k/4bURh2t8Z/lq+HcBqe/M+BjGGt58v15p7Uv0CzF8VSUYUnoyz1+0HOFClwNy0wTa
+	 DAzfTv2QD5KwGflxd2RmYRUVsMnUd7FrBX5adEcY5bmLyaF8LFPiEGGLZNtnE9IP1UEZX
+	 8dR9lq0nOWtez9mZZ26qLmDmTh5DH2bzPpFHOgxJniBOUD3JFSWu9bdrQKXLMRv/eX4YL
+	 JLOKKiAxr4pMaM2Fl+nEDLzf4DcfexNNpuV/KAPmAxXvkNjOpSEwlU2Cfm4RAve/c6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952714;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dUdA0LaFIewvy8CTiO5u8lREvjEsXkDI4YtjYJJ5seY=;
-	b=2mEoTxR5Q3c8A1nGJWTDE7R+L5fcZJLMt7mQvzISwoy/Rw6LD0M5H7QF2H3BQf9yY89X
-	 Pk2b4JBzEdRXcyBnZbON2WdzG2A7t7B3IztoVcBZKZsYZo4Vsl9S4QcgKuckjGPCkIwWE
-	 C82Nbq4pIrKQsBbEJcquWK3L9/ju6oaPSpYaA3Q5qnXEN2x0MCm6Tzms3IGkl60gFbZXN
-	 LgtfniG4EAzRhq26FpbNVkJQgfA7Q/wafC8T4n+OcPwY2iJP+T5L6oqmjAh/fsXcd1E69
-	 773T/OIZEguE3j005oJNRDbvZkxlHdONCfg98yP+ToB0Nd9wplhYCkYFO8luaPXSCoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952976;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bzMfJi9B+RuSDK4hIcIVWWwqiQmtPX9PC9H+lZlqAms=;
+	b=Bt5oV4aB73QZvuKwb113wQoO0Xh2yLzmKET2hzecSq/5Ig4yUsjWOuURnRHZHuB1Vw/r
+	 CWAz5MP2iUBz5AgpPz5yJE86D9vsdH9bo/2kIKwNDCDqAfLUtBFacgKUscOyUHBunLsrb
+	 2UBX1i3QLMYzbJcIdgzzN+GegNLiWSlDKizMVdOZcTHVgPvd7k59FxNPvoj3UGSMLaqj1
+	 eMEcF115JGKWyUDE/pl+ClPc30pz8R+imZVhIiax5e3wjTW+uTflbyiDu1q5mBvqKVGy2
+	 43tgiU+EztcgfK7OFyDEFjj4Xlv2v2t9N3TOR1GpqMhqDJKU+cWF51AZEcwLpNNHF5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+ZzhIg4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=91.218.175.251
+Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A762606A31A;
-	Tue, 22 Dec 2026 15:18:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+ZzhIg4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B5C1F000DA;
-	Tue, 22 Dec 2026 15:18:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952714;
-	bh=dUdA0LaFIewvy8CTiO5u8lREvjEsXkDI4YtjYJJ5seY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L+ZzhIg4xzDXw25IUURYx7dyfAKiKlboeTqmFQRVw5xb7sT6NtfBWB7WYHrtzo2iI
-	 0g4ORQPOf5W2g1dIgpuELy3CIn9cygFq5qzDwUhRRd4OFXkU+oMnOBfM0gEU1gE+Gg
-	 qlwhF2OgrTxtzvhpxMjMmwjn6fYg6FSHT/cbYwQSF7FBXGqBzeStu8m4ixgUUNqvBN
-	 T1Ylee45Pl9hnaOBgz1UiknKsjo/MqnpCTSNi43y1uSKNPTtV0zNWqFhXfQzB9lxk9
-	 Qi/JnC419xfV0WGenSu1sypEshoeWVKuMCo63L67G8sZExwdds4BVKar8deFwNQeNN
-	 JE9NwxzWFf2Yw==
-Subject: Re: [PATCH net v4] net/ncsi: keep the request alive through transmit
-From: netdev-bot+sashiko@kernel.org
-To: xuyuqiabc@gmail.com
-Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, gwshan@linux.vnet.ibm.com,
- joel@jms.id.au, lvsr1@lenovo.com, xuyq21@lenovo.com, stable@vger.kernel.org
-Date: Tue, 22 Dec 2026 15:18:32 +0000
-Message-ID: <179795271276.3133.9119162771811001073@kernel.org>
-In-Reply-To: <20261221031700.1017931-1-xuyuqiabc@gmail.com>
-References: <20261221031700.1017931-1-xuyuqiabc@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C3C606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29C3C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bzMfJi9B+RuSDK4hIcIVWWwqiQmtPX9PC9H+lZlqAms=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797952967; v=1; x=1798557767;
+ b=BSKBR7rwwDquLE2vkzfhT1uSMNIsrOjEQ8NcXw+2bFmJgVEzwz1Wq22/YYwIMjkDE9ts1QFo
+ OgxEj2AiBln30P2izHngLhTf8WUA/R1uDJlUzqcWzOuCwcXMaFvRh/o4H9LJBqEwz7NNPeV45Fw
+ ECdGbILAbqru0a2LxEWGYJ1w=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d5853b7984a4b4df;
+	Tue, 22 Dec 2026 15:22:47 +0000
+X-Mizu-Trace-ID: d5853b7984a4b4df
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
+Date: Tue, 22 Dec 2026 15:22:46 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,281 +55,125 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: Ivan Vecera <ivecera@redhat.com>,
+ "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+ <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+ <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+ <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 22.12.2026 10:29, Ivan Vecera wrote:
+> On 12/16/26 17:35, Ivan Vecera wrote:
+>> On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
+>>>> From: Ivan Vecera <ivecera@redhat.com>
+>>>> Sent: Friday, December 11, 2026 12:32 PM
+>>>>
+>>>> [...]
+>>  >>
+>>>> Fair enough. The zl3073x channels of one type differ only in the index
+>>>> the driver passes to dpll_device_get(), and netlink does not report
+>>>> it. And yes, I meant the mux devices. The series brings the same gap
+>>>> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
+>>>> simply get different clock-ids: a port pin is registered with both, so
+>>>> both must be of its owner.
+>>>>
+>>>> So I would rather close the gap in the core, for all drivers. Two
+>>>> options for discussion:
+>>>>
+>>>> 1. Device index: report the index the driver passes to
+>>>>     dpll_device_get() as a new attribute, and accept it as a key in
+>>>>     device-id-get. It is simple and needs no driver change, but the
+>>>>     number means something else in each driver.
+>>>>
+>>>> 2. Device label: an optional label set by the driver, like the board
+>>>>     label of a pin, reported by device-get and accepted as a key by
+>>>>     device-id-get. ice would name the muxes after their outputs (RCLK0,
+>>>>     RCLK1), zl3073x could read the names from a new property next to
+>>>>     dpll-types. It needs a small addition to the driver API, but the
+>>>>     name tells the user what the device is.
+>>>>
+>>>> Either would be a separate series, as it is not tied to the links.
+>>>> Any preference, or other ideas?
+>>>
+>>> We need input from Vadim and Jiri or others interested in this.
+>>
+>> Agreed.
+>>
+>>> For the idea '1' the user with id passed by a driver would still
+>>> need a way to determine which is which by looking into the driver
+>>> code?
+>>>
+>>> AFAIR label is not good way to go here, as this would tend to create
+>>> multiple labels for the same issue, where userspace would not be
+>>> deterministic on this.
+>>
+>> Fair points, both options have that weakness.
+>>
+>>> For the TX clk we use generic dpll type and user needs to find those
+>>> through the associated pf clock id and the links between pins, so
+>>> similar to your previous idea. After all, maybe a way to go here?
+>>> Nevertheless a kind of magic is still there for one pf which would
+>>> register 2 generic type dpll devices and they would differ in the pin
+>>> connections, where user needs to find out the purpose based on pin
+>>> connection.
+>>>
+>>> But if such is already netdev-approved, then not sure if we want to
+>>> look for a new one.
+>> I would go that way too. The muxes need no new key, they are found
+>> through their pins like TXC: the netdev gives its port pin, the port
+>> pin lists both muxes as parents, and each mux has one output pin,
+>> RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
+>> drives. A user tells the zl3073x inputs apart the same way, by their
+>> labels.
+>>
+>> Devices with the same module, clock-id and type are not new either:
+>> zl3073x registers all its channels as PPS when the firmware has no
+>> dpll-types.
+>>
+>> So I would keep the series as it is and leave a device-id-get key for
+>> later, when Vadim, Jiri or a user ask for one.
+>>
+>> Vadim, Jiri, is finding the muxes through their pins fine with you?
+>>
+>> Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
+>> to 'linked-pin'.
+> Vadim, Jiri, any comments?
+I haven't had enough time to look into all the details, but in general,
+'linked-pin' will express physical topology of the board - connection between
+ASIC and DPLLs through muxes, right? And user-space will be able to discover
+muxes through this *fixed* objects, right? How will this muxes limit the pins
+that is possible to connect with each other? I'm lost here actually...
 
-Critical: 0 · High: 0 (2) · Medium: 1 (1) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch claims that holding rcu_read_lock() in the sender
-  means stashed-response processing is covered by device-removal…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a high-
-  severity use-after-free.
-- [High] This problem wasn't introduced by this patch, but response
-  packets are parsed without any bounds check against skb->len or…
-- [Medium] ndp->pending_req_num is still reset with lockless plain stores
-  ('ndp->pending_req_num = 1;' / '= 8;') in ncsi_suspend_channel(),…
-
---
-
-net/ncsi: keep the request alive through transmit
-
-This patch adds a refcount to struct ncsi_request so that the request
-stays alive across dev_queue_xmit(). The response timer is now armed only
-after a successful transmit. An early response that arrives during the
-transmit is stashed in nr->rsp, and the sender processes it while holding
-an RCU read lock.
-
-Link: https://lore.kernel.org/r/20261216072303.2220069-1-xuyuqiabc@gmail.com/
-
-> diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
-> index b3ff37a181d73..a2ecbaded1fac 100644
-> --- a/net/ncsi/ncsi-cmd.c
-> +++ b/net/ncsi/ncsi-cmd.c
-
-[ ... ]
-
-> @@ -389,20 +393,41 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
->  	else
->  		eth_broadcast_addr(eh->h_source);
->  
-> -	/* Start the timer for the request that might not have
-> -	 * corresponding response. Given NCSI is an internal
-> -	 * connection a 1 second delay should be sufficient.
-> +	/* Hold the RCU read lock from before the transmit until any
-> +	 * deferred response processing is done. RX can stash one early
-> +	 * response in nr->rsp while the transmit result is not known
-> +	 * yet, and the lock keeps that handoff inside one read-side
-> +	 * critical section, so the network synchronization performed
-> +	 * at device removal still covers the processing. Arm the
-> +	 * response timer only after the packet has been queued.
->  	 */
-> -	nr->enabled = true;
-> -	mod_timer(&nr->timer, jiffies + 1 * HZ);
-> +	rcu_read_lock();
-> +	skb = skb_get(nr->cmd);
-> +	spin_lock_irqsave(&ndp->lock, flags);
-> +	nr->xmit = true;
-> +	spin_unlock_irqrestore(&ndp->lock, flags);
->  
-> -	/* Send NCSI packet */
-> -	skb_get(nr->cmd);
-> -	ret = dev_queue_xmit(nr->cmd);
-> +	ret = dev_queue_xmit(skb);
-> +
-> +	spin_lock_irqsave(&ndp->lock, flags);
-> +	nr->xmit = false;
->  	if (ret < 0) {
-> -		ncsi_free_request(nr);
-> +		spin_unlock_irqrestore(&ndp->lock, flags);
-> +		rcu_read_unlock();
-> +		ncsi_put_request(nr);
->  		return ret;
->  	}
-> +	if (nr->rsp) {
-> +		spin_unlock_irqrestore(&ndp->lock, flags);
-> +		ncsi_process_rsp(nr);
-> +		rcu_read_unlock();
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Is the RCU argument in this comment accurate? The commit message makes the
-same claim: "so deferred processing cannot outlive the network
-synchronization performed at device removal".
-
-The only grace period on the removal path is the synchronize_net() inside
-dev_remove_pack(), called from ncsi_unregister_dev(). That grace period
-waits only for read-side sections that already existed when it started.
-
-Consider this ordering:
-
-1. An RX softirq enters ncsi_rcv_rsp() before synchronize_net() starts. It
-   carries a late or duplicate response whose hdr->id matches a slot.
-
-2. A sender (the channel monitor, ncsi_dev_work, or netlink) calls
-   rcu_read_lock() in ncsi_xmit_cmd() after the grace period has started.
-   It gets that slot and sets nr->xmit = true.
-
-3. RX sees nr->xmit, takes this path, and leaves its read section:
-
-	if (nr->xmit) {
-		...
-		nr->rsp = skb;
-		spin_unlock_irqrestore(&ndp->lock, flags);
-		return 0;
-	}
-
-4. synchronize_net() returns without waiting for the sender.
-   ncsi_unregister_dev() then calls ncsi_remove_package(), which does
-   kfree(np) and kfree(nc) right after list_del_rcu().
-
-5. The sender runs ncsi_process_rsp(). The handlers walk ndp->packages
-   through ncsi_find_package_and_channel().
-
-Before this patch, response processing always ran inside the RX reader's
-section, so dev_remove_pack() did cover it. Senders can still run at this
-point because ftgmac100_remove() calls ncsi_unregister_dev() while the
-netdev is still registered.
-
-Can the deferred ncsi_process_rsp() call touch an ncsi_package or
-ncsi_channel that has already been freed?
-
-> +	refcount_inc(&nr->refs);
-> +	mod_timer(&nr->timer, jiffies + HZ);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but it is a pre-existing
-use-after-free that becomes more visible now that the timer owns a request
-reference. Only ncsi_request_timeout() or a successful timer_delete() in
-ncsi_rcv_rsp() can drop that reference.
-
-ncsi_unregister_dev() never cancels the per-request timers before freeing
-ndp, which embeds requests[256] and every timer_list:
-
-net/ncsi/ncsi-manage.c:ncsi_unregister_dev() {
-	dev_remove_pack(&ndp->ptype);
-	...
-	disable_work_sync(&ndp->work);
-
-	kfree(ndp);
-}
-
-ftgmac100_remove() unregisters NCSI before the netdev:
-
-	if (priv->ndev)
-		ncsi_unregister_dev(priv->ndev);
-	unregister_netdev(netdev);
-
-As a result, the channel monitor and ncsi_dev_work can still send commands
-during teardown. After dev_remove_pack(), no response can be delivered for
-them.
-
-If a request is still outstanding, ncsi_request_timeout() runs up to a
-second after kfree(ndp). It reads nr->flags. For netlink-driven requests
-it also dereferences nr->cmd and walks ndp->packages. Then
-ncsi_put_request() takes ndp->lock and may call schedule_work(&ndp->work),
-all on freed memory. The timer wheel also still links the freed timer_list.
-The nr->cmd and nr->rsp skbs are leaked as well.
-
-Should ncsi_unregister_dev() shut down each ndp->requests[i].timer, for
-example with timer_shutdown_sync(), and release the references those
-timers hold before kfree(ndp)?
-
-> +	spin_unlock_irqrestore(&ndp->lock, flags);
-> +	rcu_read_unlock();
->  
-> +	ncsi_put_request(nr);
->  	return 0;
->  }
-> diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
-> index c5cf2ca0385c1..5846cd52b5410 100644
-> --- a/net/ncsi/ncsi-manage.c
-> +++ b/net/ncsi/ncsi-manage.c
-
-[ ... ]
-
-> @@ -387,28 +389,28 @@ struct ncsi_request *ncsi_alloc_request(struct ncsi_dev_priv *ndp,
->  	return nr;
->  }
->  
-> -void ncsi_free_request(struct ncsi_request *nr)
-> +void ncsi_put_request(struct ncsi_request *nr)
->  {
-
-[ ... ]
-
-> -	nr->used = false;
-> +	nr->xmit = false;
->  	driven = !!(nr->flags & NCSI_REQ_FLAG_EVENT_DRIVEN);
-> +	if (driven && cmd && !--ndp->pending_req_num)
-> +		wake = true;
->  	spin_unlock_irqrestore(&ndp->lock, flags);
-
-[Severity: Medium]
-This is a pre-existing issue, but the decrement now happens under
-ndp->lock while every reset of the counter is still a plain store without
-the lock. ncsi_suspend_channel(), ncsi_configure_channel() and
-ncsi_probe_channel() all contain stores like these:
-
-	ndp->pending_req_num = 1;
-	...
-	ndp->pending_req_num = 8;
-
-ncsi_process_next_channel() calls ncsi_configure_channel() and
-ncsi_suspend_channel() directly. The AEN handlers call it from RX softirq.
-A store there can race with a locked decrement in ncsi_put_request() on
-another CPU, from a completion or timeout of an earlier request.
-
-Can the counter value and the resulting schedule_work() decision be wrong
-in that case? The commit message says "concurrent completions cannot lose
-an update". That covers two completions racing, but not a reset racing
-with a decrement. Taking the lock around the stores alone would also not
-help if a stray decrement lands after a reset.
-
-> -	if (driven && cmd && --ndp->pending_req_num == 0)
-> +	if (wake)
->  		schedule_work(&ndp->work);
-
-[ ... ]
-
-> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-> index 84cc8ac0ca2f8..77e20e27c4bc9 100644
-> --- a/net/ncsi/ncsi-rsp.c
-> +++ b/net/ncsi/ncsi-rsp.c
-> @@ -1165,67 +1165,38 @@ static struct ncsi_rsp_handler {
-
-[ ... ]
-
-> +int ncsi_process_rsp(struct ncsi_request *nr)
-> +{
-> +	struct ncsi_dev_priv *ndp = nr->ndp;
-> +	struct ncsi_rsp_handler *nrh;
-> +	struct ncsi_pkt_hdr *hdr;
-> +	int payload, ret;
->  
-> +	hdr = (struct ncsi_pkt_hdr *)skb_network_header(nr->rsp);
-> +	nrh = ncsi_find_rsp_handler(hdr->type);
-
-[ ... ]
-
->  	/* Validate the packet */
-> -	spin_unlock_irqrestore(&ndp->lock, flags);
->  	payload = nrh->payload;
->  	if (payload < 0)
->  		payload = ntohs(hdr->length);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the response is never
-bounds checked against the skb length. ncsi_rcv_rsp() reads hdr->type and
-hdr->id from skb_network_header(skb) without calling pskb_may_pull().
-
-The GP, OEM, PLDM, QPNPR, SNPR and GMCMA response types have payload -1.
-For those, payload comes from ntohs(hdr->length) and can be as large as
-65535.
-
-ncsi_validate_rsp_pkt() compares h->common.length only against that same
-value, and then does this:
-
-	pchecksum = (__be32 *)((void *)(h + 1) + ALIGN(payload, 4) - 4);
-	if (ntohl(*pchecksum) == 0)
-		return 0;
-
-	checksum = ncsi_calculate_checksum((unsigned char *)h,
-					   sizeof(*h) + payload - 4);
-
-Can a short ETH_P_NCSI frame that claims a large length make both reads
-run up to about 64KiB past the end of the skb data? This code moves into
-ncsi_process_rsp(), which can now also run in sender context, and no
-length check was added along the way.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221031700.1017931-1-xuyuqiabc%40gmail.com
+PS. I'm going to be with limit access to email till next year, may not respond
+quickly. We can continue discussion after holidays
