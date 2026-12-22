@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797916780;
-	b=Ov5lQ57cLomdOKoi2+O3n68AEO2oOlhPTVXViIyqu+9wyZBOjzg0HIb3ELj1Pa6e5BtL
-	 Qg4oNes5kt+BPUJjIrknDwlRnkYTPa1XRO27oxuCdTg6Hi11mewqUpSfdK78rSVeKBcaY
-	 xbbOERI/61JCkWtndp8CS/KYjXB3leWztq+4xY0N8PHD0T+oKqPDoJPNTr5Eew0f5tepC
-	 K5tWqQ9W2kLOVBE0AIv11zS2+iiyfHH74AczWPGLekj35cMcUCNCOTrxPMS1yFQIcSAad
-	 xLbbR1BMtFiRnrDBx89br2elIFzaZpTRoJmLViR99t1m2aMhP1E5/vBe3pWtNloiBjg==
+	t=1797916791;
+	b=WjYmsOt2kg4kGBiLXP9gF3oPhqF9qNC5d/jOZE2qx+DGHdSV3Mua4VqYoJesP2N7oPC1
+	 Cpbo0FSWfW3voRGGn8Sn/YUcEtaSXFGR/Vr81aUgZDU9OcI0HwRuXC+kjj97/2Md5wq2w
+	 DCYtR1g3sbXDnck+H6m1XHnI+NIkI2mRxCclEY9GWi+SqNzrSFZWimxvfc95R7wVXgjUh
+	 kmn6wcIPP3AV+e0PdGP6zRbyWyDFnCCtoxEh58mrMWBn3ZjXUnvTO9qT8kv41VZy2e7AJ
+	 SPP4ZjbyshC7kjjbw7MnPBgIYLIYPQ11R1n8HNSMhORtzK92khSFHgU4vHfuBU0Qatw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=WJfNuoc6gZR3GWElbhIGS0PQQPWPnBnTVHisxxUGx1EYlgIuCkUt7rrQ6giIvbBBmCjN
-	 jw8BjWp1WpDkcOC+BZT1oPV2NikOURrZO/5kSOQJuP4jvT5qhjtYB0L+Bhqk9OGV/2uLG
-	 dAiiCpLl9I9jbp79lqWJnTeQARZBNr1Jnz5ToeGgtu0gWC00pWBRrICj39PHtg3ue8tqO
-	 +4a8yUu4fffdOQfzD5qikycNfVC6zRO1Q+90MvsVX3mq99A0NK98v77zPBvUMviN2TSjs
-	 cio6piokR5bdyjwVi8k3ZnH2NXu8bFc1Cp5dfMPoIz60MpaGeHKnSeJ7SftCJavDnkA==
+	b=WLY6pvi6wPu/DLgGDF0IeMFKASa/ROJW6KFpgDwygDre2bBu8rXiSs7bF0PNju1HKvVT
+	 7INAaoweHbYVs3SgeFaUKR3+J/dUCO3md+bU9I4LLWyR7y2dapuBsL3D8UQXiYEtbt2+B
+	 ADtEosMjl/Xj84cGEjWAvROKW3lSl8G6C3BuVJpyB10W3zTHcE1kjAhcvvIEjVPRtC7z0
+	 7aPvpSEIlOPRk5cjqXETVt131oNfzLxUt7FfGvDOXQ2RTfBKnB1AdMapIyN0Lt866cP9y
+	 QVtwjmQnNnHe+R2fYJMucotkUnFfaTYjF3X6eWhQuAFLGcaJfhjQ47fnLbOdjcUQ71w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPi4j70R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVPip9CO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22148606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 05:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3129C606A336;
+	Tue, 22 Dec 2026 05:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPi4j70R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8CA1F000D9;
-	Tue, 22 Dec 2026 05:19:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVPip9CO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5992C1F000D9;
+	Tue, 22 Dec 2026 05:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797916780;
+	s=k20260515; t=1797916791;
 	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BPi4j70RKUtaYP7InheeJkJA/i4jxN9LoJ5wQqgmk90bQGHjPVuOaGTwXEf+XSCzv
-	 dnzYeEmRRQrDT626MXmpOuxm/c69HdsUEzXwnD0KHAUvIXfuOM0RnoRRhIWo2xERic
-	 OLx5m3JQmnxZu6Cv4+ld8e7aDs7VvjlgIKyyheoLmchTkAjx/kZZOh6y8PeknIJ7g/
-	 y2y7eSbqb1gWBSNiv7jF9k+DRceVVxRDK8WiMV92tMglvDbXHxwVrGi2tIzoIWvD4Q
-	 OAmOy7ZTX1tkDzQqyqMa4gT2Q7n9ysDaatlpUq6bWYG5mJ8uqYxvfd1fAFlPSPMVCj
-	 UfCnDHi5ELtWA==
+	b=jVPip9COfeJrYAuBLy7XdoZbm+0rrVhNYn2zbYR7K7mbjjCVzdelb7NTyt/K90UyS
+	 Jmfc3wSZ04KCHFdVCIfbP0oU1G+QdStpf/nIVuVLiHR6mebjZ9PPNZVNQ8frXGH8EJ
+	 2FHPf/fOpZcmxWI1/3UCmVlHdCkonCcBtykxscZ6hLiA/o10ZplZEjVYyZyr3ncCqA
+	 Up6JK/WWs6dEgmlOUAChlfE57l6+091puk6PdcycoMO92aiINg6oevTvQtUXF5oBz0
+	 v+SyxKcd/PZpKGIQOUWBpMIP/rqk39fD7iOtO/pQROtl0z8q5UEtudBjCmKD0fGJIn
+	 gaNOHBQgSYboA==
 From: netdev-bot+sinfo@kernel.org
-To: Yu Gao <evangao.dev@foxmail.com>
-Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Daniel Zahka <daniel.zahka@gmail.com>,
- Bhargava Marreddy <bhargava.marreddy@broadcom.com>,
- Kiran Kella <kiran.kella@broadcom.com>,
- Akhilesh Samineni <akhilesh.samineni@broadcom.com>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Wei Wang <weiwan@google.com>,
+To: evangao.dev@foxmail.com
+Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Christian Hopps <chopps@labn.net>, Willem de Bruijn <willemb@google.com>,
  Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net] psp: restore psd->generation when key_rotate() fails
-Date: Tue, 22 Dec 2026 05:19:38 +0000
-Message-ID: <179791677863.3287.17460863895060969728@kernel.org>
-In-Reply-To: <20261222-b4-wave1a-psp-v1-1-d4cc416fc89b@foxmail.com>
-References: <20261222-b4-wave1a-psp-v1-1-d4cc416fc89b@foxmail.com>
+Subject: Re: [PATCH ipsec 0/3] xfrm: iptfs: fix skb ownership and packet
+ reordering bugs
+Date: Tue, 22 Dec 2026 05:19:49 +0000
+Message-ID: <179791678989.3287.9788164993534613001@kernel.org>
+In-Reply-To: <20261222-b4-wave1b-iptfs-v1-0-f0ccb2f9f18c@foxmail.com>
+References: <20261222-b4-wave1b-iptfs-v1-0-f0ccb2f9f18c@foxmail.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
