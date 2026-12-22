@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911234;
-	b=4mwXMI8yh7+vT1f2ZANhHfvNYV9Cpja63n6ZS/90yyNOswDrc8GvPGvTrt6/R5Fi0Pbp
-	 BC1Wu66D6v6m4Kbwtxn1y0MzV9Mi+EvMAVZDrsjbrWB8+P2Lllj4ZqbbLPnsPru3HGrm6
-	 XD3FozBqLY36RZtZ+ZBtzmo2In4rGAmU8jSer5/wKMmtNBzXXXBrNdfTGw4WtO29hLSOh
-	 ZnCZhhorCg1U2ejOxAPSOHSQPvj9PARaMpmiepXpewFM9jvms7ZyrE7vwMV+kEIIujLiO
-	 Jo1X/FxEoSE9XdkZbe5fF7s7J+43/m2Yj0OP86AZgEkDx8xUumeciW2OEs6AlU4HRFw==
+	t=1797912448;
+	b=KLFI0XjtRfblkwxFXrpoGLs4qj24d8RDAcXieZPGtFa5kErC05tAGkzI9fM9fr9BFjrT
+	 tWyNfdCgiu3jHzixze4k87zROJIqBMZikA9hz9aMOfgHGAtp13CL32QNxAcjL6NqeCsd+
+	 6letgp2KCOY+Dsa+g1HQSy8JNvxPyqJfuDjW+JoXlY6CR2jZ8EQpfLKjypQZr8snRgJQB
+	 iwaUEyHMQi6/M3intRpQPmTXvMqDScFXi1sT7OV4dRgp8gfGYQBetFGhW41bEwnl22muj
+	 mljd+4GPHLed64kkheD0809m2OFyKuD2Vcs+JuDKwNgs3l03Pnq1I2Z+Dkpf866alrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911234;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797912448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8dddVFuYrquHjxTY0ehx2/lQT7uY3bIcfNS9j3lD5qs=;
-	b=hVzviN3gBRvpZ66W2wkTQhiVc6xOTrAO9PJSq9D3vnylFSByIhb+ceaQfQK3KzwAv1hI
-	 B3PJPH4evgpGUCxyRiFhHUfSwdddiDNqgErlJn1pY0shGf+Z1ZLd499qKPUHVb/uIDSEz
-	 SqxAhKjMVubGaKnFNYzUoUC70GJI5pNwx/uhKsqbyY+S1ccQ0byosDubcEcYIhIKAdWyH
-	 Hz/SMs/ymah0nA8zZxQ3Ojt1CY+RHs0NwI1tAP7auc6tNgWcWg482alMYZDBkLlscY0aD
-	 HXpPA5QHRqyKC1K8mWsWvXcDoFJOP0G2bwsBjAXLZG3RnZCWkn6NKPwHX6hESjHBSTw==
+	bh=pxbg2CHxyKrYGAfwuBfemxvHoKNcTXaRcGzZWcX3HLc=;
+	b=ycNhfQjG+JxGGUEOgGo4tzw3c+2Xj157Ql4dSFGkmeGeBn9Zhmv4tKRy+7p5Ty03iHjr
+	 WTfTk5LxT7Ef9UelsVgpyqAjx144z+4JLVj2NT4+PKnB26lsOIVV43FNxdKBkmZl7zQqY
+	 aCUf1f0i5hPYU1nf+S5+tCDrKeciZC6nnbjmiHAekMtYUnMooLMtIut5h6h24u203clzX
+	 4jcZ3ztIgKxbUlnfLtJfom+eaTTvecbwDnlUYuEy8PTp/Xuecj6GqquuxZOyMx2viPKqH
+	 BAOQ2ZCi06a85bCbqMwB5w2wCXXRYeAdaxTeTUfEOBh5G3qW3qfNjZzSDU5fiKjAtIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=A2zQb066;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GM6OObk+;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82393606A337;
-	Tue, 22 Dec 2026 03:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82393606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EB1606A6AB
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 04:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97EB1606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=A2zQb066
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797911230; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8dddVFuYrquHjxTY0ehx2/lQT7uY3bIcfNS9j3lD5qs=;
-	b=A2zQb066il4mMY2gf+0O8wL8q5vkTl+2/XZMvsSYoWfnt1s/YFG6ze7RdtUDV0w4FYv9dzpGXZ8uw+wMInhYa125rU+JZxeM1sCW/0TTCvM8SfuvGoKj/2HhidIj67+fsq1P6rbuhYuVnUqjap9z97Ro54RSuREg4eyO0VYERIA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0203124-0.000232882-0.979455;FP=16097662142993993450|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kTK1YXq_1797911229;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kTK1YXq_1797911229 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 11:47:09 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: slicoss: make the firmware size checks match what the loader reads
-Date: Tue, 22 Dec 2026 11:47:08 +0800
-Message-ID: <20261222034708.2095714-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GM6OObk+
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so432915eec.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 20:07:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797912447; x=1798517247; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pxbg2CHxyKrYGAfwuBfemxvHoKNcTXaRcGzZWcX3HLc=;
+        b=GM6OObk+PhTCYRD7T/LUEQ+cvYqkLi/coiNTl9MzKcIiTlaYdrxQgrHQmtW8o4Eab7
+         j0uvwloM9P5uUvY0FcYY9EUXtVhabsm3jcbGKeP8HCVPMKFVXDwZ4zT8EuHQuGqdEPtf
+         qefaDlIw96oWY1+gUkaD4LrI3VpvfuBTB3gQsYSRaxrHGsZkvXTR9WmDedlIlOZI45J0
+         D4UFgxg+11BLlX8mM3fNcj02n865uNAQ/12t0JMyigrYGZTAmDQv/1HAmZJfOe6wUZYQ
+         EQnCv6pXKsrnWluNs08dDXTN5ehuf2eDDVyO3x1zKBeQ70GQ8kVHldWxeDGXiMWiFopx
+         jdig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797912447; x=1798517247;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pxbg2CHxyKrYGAfwuBfemxvHoKNcTXaRcGzZWcX3HLc=;
+        b=X5ZvXIrJTYsD/cyvfp43wyfVvKtZEYjsm95z6Ut+AA9xQ7NuQxh/HF24yYnB9eccxT
+         SssokGhGZpjpQQWD+A4IWFLd0qlNNadDn5Yb7QWJvu+WvqZKPUiiAqdlFDOUttQ9SeSy
+         RiDwWLtWbL34ua3yyJuI8w4KdyTA35i5ZokQIpnGvIcS2Ff5vNZrKRhfQtVtItlt9QE4
+         XcuPxv/jLfXjtSBORD0S1okEZ3xdPZMenmHL0I8tWvyp2Q+mXiW5SY7Xv8YEIeKeTuTZ
+         +Lp5LXv+jovG90EqJPnAxAJVY4vnrHdZS4WWNY1E2VqBnG/zhD+EOxLEhGE5CGLB6tIj
+         uh5A==
+X-Forwarded-Encrypted: i=1; AL+hErFG3bi2QAmfOU8MBFAD6oTvo1cR3ow7DbqdKA+2CUtN3iGUkC7o0cPNyDKGw/fnuXhmJaSCgwk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfhNnqanVJblERneryYISuLQWzdqRj9IcVxtPKEXj7kzpGSGz+
+	M2VLxhHgddAy9c71GmmQxo1Fty+dOZvtznKAv3+UXMLHhHQ1osWXDn2g
+X-Gm-Gg: AZFdTZfp7ZYjCCIEX4GEu4uHwTQ5dkhZX8CxRaJQ1IgkDRQqEN9L9mkIDEoaoadnuDQ
+	27TxBo2BbzF+MDWNp/YseIl6JUMfp0yn5NrZP15Cv09FgqPhG2A+XaWax+m/abJbw2y92yHk1Cq
+	5J4a3/c3ioGJ+6shsutfhGw3LpE5YGqFoSGHDKq9smCImc+9TRsHiEqPsyphGprmzjehgbimfwV
+	ESsXmG8oUUwVYn2ymAznQoQbZ8NEgrAEwk+OHkyQ4qS6nahRsMUBoByLgDKz1eSfjBB5QL48nCN
+	h3mHKSdM98l8nYyIYq5UlsSI5b29jPPJoRDOu1wdqil7LOi1lLAUepy+qK6KBRhJvbN/WC8fT86
+	vaf22JM792I5eo6ywF3p/wU3tuZjaQhhRKHR9J69vOnRfaRRS9beKZUnm2/LONw/RildPGm6AWb
+	1Xrs+ApCzrFnHF90b3hnQM67DVqTNlch+i/H/E+hsGA4maFGHB4HcWqVpAIqjWbXU55nZrG1Cgx
+	wVNg7NDylbDaiT75tbI3LB+M1XTMg5DJd31wFRFXexBntYa012xfe3wNGZwlS1Rntlt0cBDqMJ1
+	LVpQrfTHTYTkrmSuMyTzWzOX2gibIF9HNqyFzxxHtuVO3VyyccWTg/rJC7/ObcnDrt0BeKss3ZG
+	c5j/0bxza46W6jkyuqAxTgcqWpaSWqEqcDBeSqP+iD8hQ9M05m9KJ3N2wwJ1mGWRjD3A70hCJYl
+	faqC85/UW0oF1pRbrtKst2BNAy08QZAsMsw8GihszY/m04P2Dl5pLWxw==
+X-Received: by 2002:a05:7301:2f9b:b0:38a:9f3c:3daf with SMTP id 5a478bee46e88-38b27894a29mr967452eec.16.1797912446578;
+        Mon, 21 Dec 2026 20:07:26 -0800 (PST)
+Received: from [192.168.1.16] (host-127-14.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38acc1ebbedsm8163844eec.2.2026.12.21.20.07.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 20:07:26 -0800 (PST)
+Message-ID: <0286fc71-fcb9-40df-a5e3-cd24a581b53e@gmail.com>
+Date: Mon, 21 Dec 2026 20:07:25 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,162 +94,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing from stable Re: [PATCH net-next v3] net: starfire: fix
+ ioaddr sign-extension causing ioremap() failure
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, Ivy Lopez <skunkolee@gmail.com>,
+ ionut@badula.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260908124119.GW40544@horms.kernel.org>
+ <20260909002829.224639-1-skunkolee@gmail.com>
+ <20260910094328.GR40544@horms.kernel.org>
+ <62aa534e-718f-49fc-a9ec-ebe7dd22cd5f@gmail.com>
+ <20261217160024.205fbc9a@kernel.org>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261217160024.205fbc9a@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Both firmware loaders read more bytes than the size check they perform
-allows.
+On 12/17/26 16:00, Jakub Kicinski wrote:
+> FTR the bugzilla report is from 10 years ago. I assumed Ivy just
+> pointed an LLM at bugzilla and doesn't actually care. Hence no stable@.
 
-slic_load_rcvseq_firmware() reads one 4-byte instruction word and one
-instruction data byte per sequencer instruction, that is five bytes per
-iteration, after having read the instruction count itself:
+Hi, Jakub,
 
-        4 + 5 * codelen
+Good point.
 
-but it only rejects firmware whose size is smaller than codelen + 4.
+I didn't notice that the error log was copied from the Bugzilla report 
+and assumed it was another report of the same problem (as we get 
+sometimes from people randomly deciding to see if old hardware still 
+works).
 
-slic_load_firmware() sums the section headers and the contents into
-datalen, and the loops that download the code then keep one dword
-pre-fetched: one instruction word is read before the first pass, the
-second pass reads one before each section, and the last read of the first
-pass is a dword that is never used.  The main firmware images shipped for
-these adapters are exactly datalen bytes long, so that last read is 4
-bytes past the end of the image.  The sum in datalen is also 32 bit wide,
-so section sizes taken from the image can wrap it and pass the check.
-
-Read the low and high instruction words directly in the inner loops
-instead of pre-fetching them, advance the read index by the section size
-when the second pass skips a section whose start address is below 0x8000,
-and sum the sizes in u64 so that the size check cannot wrap, 32 bit
-kernels included.
-
-A userspace copy of the two loaders, given a 64-byte sequencer image with
-codelen = 60 (the loader reads 304 bytes) and a 68-byte main image with
-one 56-byte section (the loader reads 72 bytes), is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  0 bytes to the right of 64-byte region
-
-With the corrected loaders both images are rejected, and the reads stay
-inside the two shipped main firmware images (gbdownload.sys, 98324 bytes,
-and oasisdownload.sys, 81940 bytes, both exactly datalen long) and the two
-sequencer images (2564 bytes each).
-
-Found by an internal static analysis scan and confirmed by manual review
-against torvalds master (db76e4b3b62c).  Not tested on real hardware; the
-loaders were reproduced in userspace and the size checks were run against
-the firmware images from linux-firmware.
-
-Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
-Cc: stable@vger.kernel.org
-Suggested-by: Lino Sanfilippo <LinoSanfilippo@gmx.de>
-Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
----
-v2: Read the instruction words inside the loops instead of pre-fetching
-    them, so the loaders no longer read past the end of the image; advance
-    the read index by the section size when the second pass skips a section
-    whose start address is below 0x8000; sum the firmware sizes in u64
-    instead of size_t so the size check cannot wrap on 32 bit kernels.
-    Drop the padding requirement from v1: the images shipped in
-    linux-firmware are exactly datalen bytes long (Lino Sanfilippo).
-v1: https://lore.kernel.org/netdev/20261218022405.136461-1-guozh23@xiaopeng.com/
-
- drivers/net/ethernet/alacritech/slicoss.c | 29 +++++++++++------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-index c1949ca060ca8..08881043a3c28 100644
---- a/drivers/net/ethernet/alacritech/slicoss.c
-+++ b/drivers/net/ethernet/alacritech/slicoss.c
-@@ -1070,7 +1070,7 @@ static int slic_load_rcvseq_firmware(struct slic_device *sdev)
- 	codelen = slic_read_dword_from_firmware(fw, &idx);
- 
- 	/* do another sanity check against firmware size */
--	if ((codelen + 4) > fw->size) {
-+	if (codelen > (fw->size - 4) / 5) {
- 		dev_err(&sdev->pdev->dev,
- 			"invalid rcv-sequencer firmware size %zu\n", fw->size);
- 		err = -EINVAL;
-@@ -1111,14 +1111,13 @@ static int slic_load_firmware(struct slic_device *sdev)
- 	u32 sectstart[SLIC_FIRMWARE_MAX_SECTIONS];
- 	u32 sectsize[SLIC_FIRMWARE_MAX_SECTIONS];
- 	const struct firmware *fw;
--	unsigned int datalen;
-+	u64 datalen;
- 	const char *file;
- 	int code_start;
- 	unsigned int i;
- 	u32 numsects;
- 	int idx = 0;
- 	u32 sect;
--	u32 instr;
- 	u32 addr;
- 	u32 base;
- 	int err;
-@@ -1158,7 +1157,7 @@ static int slic_load_firmware(struct slic_device *sdev)
- 	/* do another sanity check against firmware size */
- 	if (datalen > fw->size) {
- 		dev_err(&sdev->pdev->dev,
--			"invalid firmware size %zu (expected >= %u)\n",
-+			"invalid firmware size %zu (expected >= %llu)\n",
- 			fw->size, datalen);
- 		err = -EINVAL;
- 		goto release;
-@@ -1168,7 +1167,6 @@ static int slic_load_firmware(struct slic_device *sdev)
- 		sectstart[i] = slic_read_dword_from_firmware(fw, &idx);
- 
- 	code_start = idx;
--	instr = slic_read_dword_from_firmware(fw, &idx);
- 
- 	for (sect = 0; sect < numsects; sect++) {
- 		unsigned int ssize = sectsize[sect] >> 3;
-@@ -1179,11 +1177,11 @@ static int slic_load_firmware(struct slic_device *sdev)
- 			/* write out instruction address */
- 			slic_write(sdev, SLIC_REG_WCS, base + addr);
- 			/* write out instruction to low addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 			/* write out instruction to high addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 		}
- 	}
- 
-@@ -1192,21 +1190,22 @@ static int slic_load_firmware(struct slic_device *sdev)
- 	for (sect = 0; sect < numsects; sect++) {
- 		unsigned int ssize = sectsize[sect] >> 3;
- 
--		instr = slic_read_dword_from_firmware(fw, &idx);
- 		base = sectstart[sect];
--		if (base < 0x8000)
-+		if (base < 0x8000) {
-+			idx += sectsize[sect];
- 			continue;
-+		}
- 
- 		for (addr = 0; addr < ssize; addr++) {
- 			/* write out instruction address */
- 			slic_write(sdev, SLIC_REG_WCS,
- 				   SLIC_WCS_COMPARE | (base + addr));
- 			/* write out instruction to low addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 			/* write out instruction to high addr */
--			slic_write(sdev, SLIC_REG_WCS, instr);
--			instr = slic_read_dword_from_firmware(fw, &idx);
-+			slic_write(sdev, SLIC_REG_WCS,
-+				   slic_read_dword_from_firmware(fw, &idx));
- 		}
- 	}
- 	slic_flush_write(sdev);
--- 
-2.50.1
-
+Ethan
