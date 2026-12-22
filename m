@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983408;
-	b=3N7QdxxL/yyaV8Ox5Z/hjsAIQ7Eqb6nBjQE1GlyNvD/Mg7qc0C4rhdJ9SbU1D6wLkh0s
-	 TG0N7zq3816qTCeHa4ts5cHlsJpmcUnmanvy4iuWq7S9f7Kn7QC+r3PebZtBvd+1zr2LC
-	 WY7Vs6RJ9CGdfdE6+VShaH2SF3/5gYaZazozaKCreTuCjJfcPe89sN3sC572C8SstHvIH
-	 YO5XPBggUwluIJK4MNu0BkzllDqQvWJdGo60KlgzDrSzrVlV2mo0XH9NfjBTfbSCbLKD8
-	 ifHTNNpyqJLuUjcUDubjKSM9nSjZwXl8hCDVdO+yaTdFzvAAI0VrpTG8cCaPVzrQvaA==
+	t=1797983410;
+	b=TbviI1kbMlf+Np+bYyw5y9iv9+VFlY+0R+DEiUqFvPyy0+xeQcUxuso/fAbGOLyaHc9W
+	 ooNZDRRFb/RR+CkUYb4QN92ng1R6LoyaQBOleg9GwhNpKaipNL//5+su/JqswenzP8FeM
+	 sfG8qjqVe5IB9NqN9iejjDdSfU349stsSRahVWI24dxR2fO/J/cTfy+UGoYg4CA/5zz3X
+	 co1SITHnfLOpfU7kqYBzd5qkEST9E1f+6D9NEIH5DUpmLKJqVVxO/xWUa0KkSijp4aOkC
+	 8IRmB33OJ8l2nz0KnExpqg9zQ2on/e7IX1tsEo28KrU+NEcwanOwOwdGRrS2V0SHc/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983410;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=lhPf/dO2wOYUkw3UZvrN0ge7HMUeX4xFCwWqJWhwm1M=;
-	b=OWGU8RxO1Z6tGQDnF8YgvAIBrmsna269oDLyDjFirkLLb0uu6424To8+9p7TrVlAOMOU
-	 qBFrP9ORk2wWUAmx2LWkDb2wbbWLdwQqNCJYGLLSQ93ygSgPukWpeDSBirGVb41iDmfjj
-	 pril2VsxrhQYiG01VT5mcfKp6c9SrMgU5nZ08SsHS69cRmTRY8A/rAtmbl7gn0hJyQ3wM
-	 eJs8qBfvn/wlbzam5+WWZQf3nFkrGnGcrzKZuIg2g9UcYFcRuWe+tLap7Rs53q2gVPN48
-	 0fZMG42YQPjNm45UE5ouY5jTABWMWH2E26DcJliJwHINSC2gUz6u5FxaVwJyo7Mpe4Q==
+	bh=wkSS2n2luSVGHlfKXBHn4PCnfTcrsMf7wA7dRCdkd7M=;
+	b=Ro3lJXUtkl7fs0mG3z+SuCB0NzVbHGH2wPgTliLnSKDEO+qV5jPTazinouV1UBqz7dCx
+	 MK04mQqowXF5b9xvAwu03sOJHX9KJQ0/NE9FwY8VMM2EAJ+3rQRYNER5TbzBNlUgImSxM
+	 u+kjFqpDNbNoq8H2cxZV02Yqu+2aeQj9un0VzTjj7MUBVgDqwys34pBNnGw9cQNy98Wiv
+	 CtZ1WibIcOeHmYIjD4PjtHNxwrlVvplKb6j9OVlf7tyIk/tt5cgL32Mf5cl6UbgzHqC2D
+	 W+hj6XAibuBhZPvuzp6qstVnRRmV1fdkVRGVX08+teMPk4dkIeBbIVpg0JgOZnltT2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1xDP1ma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a0ODr/j/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F90C606A33B
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 23:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2499A606A338;
+	Tue, 22 Dec 2026 23:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1xDP1ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6771F000DA;
-	Tue, 22 Dec 2026 23:50:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0ODr/j/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D491F000D9;
+	Tue, 22 Dec 2026 23:50:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983408;
-	bh=lhPf/dO2wOYUkw3UZvrN0ge7HMUeX4xFCwWqJWhwm1M=;
+	s=k20260515; t=1797983410;
+	bh=wkSS2n2luSVGHlfKXBHn4PCnfTcrsMf7wA7dRCdkd7M=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=K1xDP1ma7oo5W+dbcrV7YkJzH3myRov1jAbGlf3V+RZIC8S9t7erJlrBEpJLJ8NjB
-	 j0jRSFTpDCiViqb3BSi+QXVdVG6eescF40HXxWsXqPHgo78VdtedbdrQIkg3GjOwIg
-	 oAxiSyf7JGg6pBpMn2uJtOMHQwm3hu2KQvJvSvgIcqHg9oHQ3c0QxMz8CCiE4woUdf
-	 LCvXjXTjMIDgx9Fzjy9QgAWfYxZ28KquQZdgDwd4pRPNw2+gOhzy3puxHonV3Fc5dA
-	 WR1vNK2lj85/JbCBuxrY7Qw0NYhTtSo2EIhrzwHO5DDotM8ZNoAjoklZl9b6mCjgk6
-	 dvD8fZvESwCZQ==
+	b=a0ODr/j/dhs5Mca7N6kUBedRiyvV87ml32rRriM/oonMteBjrodI7zS6QM0JF445X
+	 71LrYUMZy7408cBvnc2sFaagUGHpQv0j1c5z2jgVtKWLcwWeBcmwnvCm3lr2JlySzc
+	 2PIoezmVd14dylKWoOywJ9m73xd2UW++dK0+bqrMOjLjKu5yuOAeeTW87+9Wly+52P
+	 pV8xQ5xMCUoZ04syjihlBVtGRR7mJwPSdo/41df4Aru4m3+ZSooASbpmBD9JLOB1Fj
+	 sn8kqmM6va2/fXlYLzuXgl2pH27JkzJgGdngLu92+Xwf2y2RGeU2drlsdC77fftNyj
+	 5PMmRIb7lX3dw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB3C3808236;
-	Tue, 22 Dec 2026 23:50:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D4B3808236;
+	Tue, 22 Dec 2026 23:50:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] net: octeontx2: Unmap PF-AF mailbox when first init fails
+Subject: Re: [PATCH net] net/sched: sch_fq: avoid signed overflow in band
+ credit
+ refill
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179798340699.1351173.1004420656998324855.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 23:50:06 +0000
-References: 
- <bxuWygdYV7CttB94KQSbelm0T47aqk9igbRQv37V0auH9OgSVmy0oSs4FBzl0IwHpfNN1yNcCcVjQTRwfGesUADV9P1BThMdbHG65tnCyjQ=@proton.me>
-In-Reply-To: 
- <bxuWygdYV7CttB94KQSbelm0T47aqk9igbRQv37V0auH9OgSVmy0oSs4FBzl0IwHpfNN1yNcCcVjQTRwfGesUADV9P1BThMdbHG65tnCyjQ=@proton.me>
-To: Minwoo Choi <binast.c@proton.me>
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
- sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, amakarov@marvell.com, cjacob@marvell.com
+ <179798340849.1351173.12557704696227254261.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 23:50:08 +0000
+References: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
+In-Reply-To: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 16 Dec 2026 13:48:46 +0000 you wrote:
-> The PF-AF mailbox mapping is stored in mbox->mbox.hwbase only after
-> otx2_mbox_setup() succeeds. If the first otx2_mbox_init() fails,
-> otx2_pfaf_mbox_destroy() cannot see the local hwbase pointer and the
-> ioremap_wc() mapping leaks.
-> 
-> Unmap the local mapping on that error path. CN20K uses an offset within
-> pf->reg_base instead of a separate ioremap, so leave it alone.
+On Fri, 18 Dec 2026 01:13:38 +0800 you wrote:
+> Commit 29f834aa326e ("net_sched: sch_fq: add 3 bands and WRR
+> scheduling") refills int pband->credit in fq_dequeue() with
+> min(pband->credit + pband->quantum, pband->quantum) using fixed weights,
+> and commit 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS
+> attribute") exposes signed 32-bit weights in [FQ_MIN_WEIGHT, INT_MAX].
+> If pband->credit > 0 and the sum exceeds INT_MAX (e.g.
+> weight >= 0x40000000, or on the next refill after lowering a weight from
+> INT_MAX via fq_change()), the addition wraps negative and min() selects
+> that negative debt instead of pband->quantum, starving the band.
 > 
 > [...]
 
 Here is the summary with links:
-  - net: octeontx2: Unmap PF-AF mailbox when first init fails
-    https://git.kernel.org/netdev/net/c/1c8f63913019
+  - [net] net/sched: sch_fq: avoid signed overflow in band credit refill
+    https://git.kernel.org/netdev/net/c/e2f64e35adb3
 
 You are awesome, thank you!
 -- 
