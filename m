@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906707;
-	b=GEuCArL5nAtnTJFAQt/9zcPie8ce/h9AxcCloT3Y5M43HK8Tq93v8mpmzRnQTlfcl4Wr
-	 qB+3PLImEMYZyxAsO35EOGTe/MHN0CYAZSe5Q+SkGquYoRYSy4tR0KN5xvkKqGHTFW+Cb
-	 W3+r+gWYZtDIwQ8bkT0prI9ePvANVx3i5Q9gmv5coklBNUI9RaYqyARzkxIrqtlm2KvpN
-	 9r5nI9ELWMeakifyKYYzNq+v0Hsq1weKu99BPXjgUgguVk/eCKwtjhX2BW6afKledtmM4
-	 NDbO7Or8Xh09s6X6vofWQBhNJ3y0aZvxmF2/Pnn5UxSDwwiEhJ7TAeWxZHgThEwHtUg==
+	t=1797906800;
+	b=TbI10vtZKjY1RB4bbLXaRDUmzR4XsYrOqnK1pv3y7THP47E+yjwjv118ds6XooEU1mr7
+	 bmSBjtteTzRK9LJdHig2LBYTLoOP5ijcaq59c9FEAZua1qVDmlbWsQqN0sRUVYOlaytN2
+	 NB1kHGr/o0/8D9gYOlGBLf9zLsHVwHSODgirL+Mb1jQfxBIA4dw2I5VstM4IPQmsb3Cu+
+	 64KY26MF4uj5+8olVu4MyZaqa0WgDfDtAlCAWtPHENHTketii/indxHzqcaS5zPbN7zm3
+	 4eWeGlgCUQWeYsjbyqcuYUgkQ6/JSmik4roUB9NjEW4OKLjTpmsTkZvm4VsqIKrDTKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906707;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YnEkYtLDoou61MHDaODQPigUAFzwDg6Z4exy9ey8nLM=;
-	b=yH7xO9RMThr0yIH+/9LSKpxWQUmK+r+oZYwpOxuxE8AyDynBVd2nsDRdmeW9kSKllSbX
-	 0M6VWOq39sX/EydTySl5wQF+r6e8Xd0Jr/omsTv9RUorUdfAY8bGw8/A+pM4acwKF3k2w
-	 egwNH2VHz6+aPhGhoe4K/+UTEE9v4iNPnr/DmZGA9FrAPXlLpzk88KLX0bJQ2/bz8PEtD
-	 h1naAfME9RaGYYjSWPMJaFARQ0hJggTmcDumdJsywOU5JhDmy4+tkWmJoKiEmMi9roPSG
-	 Vw5jL1rIaV0acPI6aXsqQY/KhA/tSDZtI3sDRu9RBjVdd2qe9VMPXkpMUNEuA/2i3Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mGC1FntZSrLIWZ/sjUHQZsqciQZPTrK1rUHyyedRG4I=;
+	b=azjrfKok0HdApHFiMwd9NjELXnLUuE7kuI39SqavUQmO7cmOzAnDoJE+jYpkUgfSCKwb
+	 P3Eg2M7qYf/ABgtJpUCGLKUCVdlqeHMlQ2B5bAm/Y07o8TMEb0n+inchvIKvYhzQf5hqJ
+	 CZiMzLBIF03J0SbOLjc/s9cOoBKPPj7lFDhyOMY8eEKGzYMG2E29Iua+MTO3S1ZMK5F5b
+	 X6KuUA/jqlxk9ZJkHejWOEV4PhnN/vXeMiH4xKdmkNmhefMSMeoDlQPt/QBnSiLH25kP4
+	 tDkK7x55zLEep8hxfshg0qewqbloOcZ7/0pRN7Lavhu2AtK4a2japLVKKU05Nzx4eVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F095606A31A;
-	Tue, 22 Dec 2026 02:31:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F095606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IvwAsIkA;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2BD606A333
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2BD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IvwAsIkA
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9243be03094so2164456d6.1
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 18:33:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YnEkYtLDoo
-	u61MHDaODQPigUAFzwDg6Z4exy9ey8nLM=; b=fCWkeP0ehQQToY4D9RiYt6lgXZ
-	GPs9BzuFW3bAb3if/oQdIwFI32fI5fMlsfpTpQjxNebL2dUV/1djJS/M/KiTN+ms
-	w+k/KWmqyna7uJyXRNsxMdCSIjHjHgwvmQ7l7hAaRjClm/AeS0GNEHLmbG3drRWt
-	9FbAlyNMIFOM4N8RQ=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWnyL14ClrMhMYAA--.11401S2;
-	Tue, 22 Dec 2026 10:31:18 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+        d=gmail.com; s=20260707; t=1797906798; x=1798511598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mGC1FntZSrLIWZ/sjUHQZsqciQZPTrK1rUHyyedRG4I=;
+        b=IvwAsIkALZ+Zw0sZXqqoI3CqrdGku9op+8MMQ/zKLa2uE/2cyZ8q8QQ9/ocSIWyM7x
+         0lA0m9BOHX/qEPXcmXoASt3LxA/ZU0TvSDlQiUo7/AdMFZQtZ7inuXRAnMKvb7QCEwmS
+         SK3sM3N0Imo2Amd+qokfpnLupdSCiTOqMsw03pcEMJC9dGuOI8MGey3Ybin8Eil9ynXB
+         w80p4ZJ49Qldg7UWw5QdWoM8AYXyXNtN61K99ob2bOd8Af3eMnTByqUCHFEieCVo76vm
+         QR/lcZiW3voYEdnJWdn1kYbrhH3baeMrqJle3XE/tedo4ERZ/LB7vgXDCeFfnaig25F1
+         worA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797906798; x=1798511598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mGC1FntZSrLIWZ/sjUHQZsqciQZPTrK1rUHyyedRG4I=;
+        b=vNUW85iukrLUP/RHipvc4T+Hv7umXVt3SZg5QqL1bFKX/XJ26Z6fzuzEXRpYxEPjE+
+         nTku1CC+IphBnHIBnj9F2C7T1zCXdUCMkFMUazpWmGSB+jYqClJFpSDsXdl9ICIhjL2l
+         9BoE7e+tD2ZeK2nogOe2nUUpHYdsxI6LvWaDKia+1hkHlWxTs09AcJt082i92OgEaq2Y
+         bD7zNcmuiWPbGj6pkgbgFfrjBAwdhKDeqUIncwu+c73a5udVB9+BO+TjuOdxg3VdW3o1
+         b9t9VbVksCDwilRScEjKzENTAfSBIDtY5EKH2qeYmPMKfscjSnXyOFyGlxb9a8638F9e
+         cmeg==
+X-Forwarded-Encrypted: i=1; AL+hErFUbHILfCkXDlfSRGZWPlN0xAxMb3j/NB5LomsDowHTH1CDy33DEkQZNgKB4ZWk4hhGj0/vMR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVKEnl75mjiHnWupqRzd6UdX8tJmuns6dRzfoM1lKK5RS+Zv2j
+	wxHmOwELibmXgCZZjWZSxfft5YJXJeCt6FYM6BClwOs9ZHL5dVNUvysFJrHrDM3T
+X-Gm-Gg: AZFdTZem2y789X8H5yvn+k7cj74nl71rXT0MoS4YozuX5gGkpOnusNmMzNjYh8dVobJ
+	QO/CV5DnHlyJt/dsvpKuxS+Js5DY+ZlImzK4juv6PMsWsJJXz7mOSLVJm9zqYtLU3486Q7XqLAq
+	xzv+P3jzo+5kCsRrhTEE9GmZAMVoLWxpaqj95MVK975NAcChH8KkQweDtVjkV+ERxAZaTgrZ4nQ
+	fo0ZKIu+5cFe6YVwMhrguM5lOfba2pudqyen22SRqO37uSJb20cbgXfBeu0IYv4Z1EQLefteiHG
+	2sKiIipKEk7502YlKr3ckN5qlmzC4YscdWF+e2dLOj3u8lzW4tdNQXvnvZ2MKEhCTGelpVJUGqN
+	iL7x5/Bx8QD5EzBsVVO9LsK9zheV7F7M68s267eiKD7E6OXapM3hQntlCBRt1YlsNqc9nEni+IZ
+	QYTuOGti+6zWcgbcO8BvzQz1T+YQgfNbSdQ3tWQtaKAHb8nTo3Mr3vwR4zX133eC52K0tzMxYny
+	eKvVEIO6Qd6pEUW1FKppMWK5ggcdwfpb4vfD7QGMFRZ9X31xu8h7MphxTO7HSXQp7MjW2H2a5Z+
+	CmZuaslkVdz3RmfmoPpGtybke+XXLlMpamAG8jAeDIz7qjB3T4gGGVx53a2bhLX8d5VYQQ3Edhe
+	R2HC6jWGG/lcFn5/ErrPmi03N9RE0dOOVLovHHdW8DA39sbn13g/LjkJAR/gyBNbmWD8vQpFpp8
+	PYhkM=
+X-Received: by 2002:ad4:4ea5:0:b0:924:8be6:449c with SMTP id 6a1803df08f44-9249fb79747mr18274106d6.2.1797906798494;
+        Mon, 21 Dec 2026 18:33:18 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm62944686d6.9.2026.12.21.18.33.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 18:33:18 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Mahesh Bandewar <maheshb@google.com>,
+	Krister Johansen <kjlx@templeofstupid.com>,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH net v2] net: natsemi: remove broken dspcfg_workaround sysfs attribute
-Date: Tue, 22 Dec 2026 10:31:17 +0800
-Message-Id: <20261222023117.22587-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH net] ipvlan: use the local IPv4 address, not the peer address
+Date: Mon, 21 Dec 2026 18:33:12 -0800
+Message-Id: <20261222023312.49633-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,171 +108,147 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkBWnyL14ClrMhMYAA--.11401S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3JF4ktF13uryDXr4rZr18Xwb_yoW7ZF4xpa
-	9xXayqkrWxtr1vgw4DAw47Xa4a9rs3t3yfGFWfK3WS9rn0qr1kKa48CFy0kry3Gr95Cr13
-	Ja1kJry7Gr4kAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMxC20s026x
-	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
-	JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
-	1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_
-	Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr
-	UvcSsGvfC2KfnxnUUI43ZEXa7IU5gzV7UUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUPBWspPAJGNgAAsC
 
-The dspcfg_workaround sysfs attribute is attached to the PCI device via
-NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
-passed to natsemi_show_dspcfg_workaround() and
-natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
-Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
-struct pci_dev as a struct net_device and triggering KASAN
-slab-out-of-bounds accesses:
+ipvlan keeps the IPv4 addresses of its interfaces in a table and looks
+up there which interface a packet is for. The table is filled from
+ifa_address, which is the peer's address when an address has one.
+After
 
-  BUG: KASAN: slab-out-of-bounds in natsemi_show_dspcfg_workaround+0x86/0x90
-  Read of size 4 at addr ffff88800d32cdf8
-  Call Trace:
-   natsemi_show_dspcfg_workaround+0x86/0x90 [natsemi]
-   dev_attr_show+0x5b/0xe0
-   sysfs_kf_seq_show+0x1fa/0x410
+  ip addr add 10.4.0.11 peer 10.3.0.254 dev ipvl0
 
-  BUG: KASAN: slab-out-of-bounds in _raw_spin_lock_irqsave+0x4b/0x70
-  Read of size 1 at addr ffff88800d0f8e20
-  Call Trace:
-   _raw_spin_lock_irqsave+0x4b/0x70
-   natsemi_set_dspcfg_workaround+0x8d/0x150 [natsemi]
-   dev_attr_store+0x5c/0x90
+the table has 10.3.0.254 for ipvl0. Packets for 10.4.0.11 are not
+delivered to ipvl0. A second interface with the same peer is refused
+with "Address already assigned to an ipvlan device". In the l3 and l3s
+modes, packets that the other ipvlan interfaces send to 10.3.0.254 are
+delivered to ipvl0.
 
-Since this sysfs interface has been completely broken ever since it was
-introduced, remove the dspcfg_workaround sysfs attribute, its show/store
-callbacks, and the now-unused NATSEMI_ATTR/NATSEMI_CREATE_FILE/
-NATSEMI_REMOVE_FILE macros. Keep the working dspcfg_workaround module
-parameter and netdev_timer() logic intact.
+Use ifa_local in the address notifier, and pass it to the inetaddr
+validators.
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+An interface can have one local address in several entries, such as
+10.4.0.31/24 and 10.4.0.31 peer 10.3.0.254. Accept an address that the
+interface already has, and keep it in the table until the last entry
+with it is removed. When the whole in_device is destroyed, every
+address is removed and the other entries are not looked at.
 
-Fixes: 1a1478096088 ("Subject: natsemi: Allow users to disable workaround for DspCfg reset")
+Fixes: 2ad7bf363841 ("ipvlan: Initial check-in of the IPVLAN driver.")
+Fixes: 3ad7d2468f79 ("Ipvlan should return an error when an address is already in use.")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
-Changes in v2:
-- Remove the broken dspcfg_workaround sysfs attribute, its show/store
-  callbacks, and the unused NATSEMI_ATTR/NATSEMI_CREATE_FILE/
-  NATSEMI_REMOVE_FILE macros instead of trying to fix it, as requested
-  by Jakub Kicinski.
+On net (f998ab28f0c6). Tested in QEMU (arm64): two ipvlan interfaces on
+one veth in two network namespaces, a third namespace as the other
+host, in the modes l2, l3 and l3s. 39 steps per mode add, delete and
+change IPv4 addresses (with and without a peer, the same peer on both
+interfaces, one local address in two entries, secondaries with and
+without promotion, the address ioctls, a lifetime that runs out, link
+down, a move to another namespace, the interface removed) and check
+with ping which interface has an address and whether the other one may
+take it. Of the 117 steps the base is right in 57 and this patch in
+117; no step that is right on the base is wrong with it. KASAN,
+lockdep and kmemleak: no report.
+The 117 steps were also run on x86-64 (KVM) with linux-next 20261218:
+the same results; KASAN, lockdep and UBSAN: no report.
+With 20000 addresses on one interface, adding them takes 16.7 s on the
+base and 15.6 s with the patch, and the move to another namespace,
+which removes them all, 0.4 s on both. Deleting a primary address
+that takes 20000 secondaries with it takes 3.2 s on the base and 4.7 s
+with the patch: every removed secondary walks the address list once
+more, as fib_del_ifaddr() and ipvlan_del_addr() already do.
+What changes besides the example above:
+- ivi_addr is the local address for every validator. Besides ipvlan
+  only prestera reads it: it refuses a multicast address as the first
+  address of a device. That test now sees the local address and no
+  longer the peer. I have no such hardware.
+- An ipvlan interface accepts an address that it already has:
+  10.4.0.41/16 beside 10.4.0.41/24 was refused with EADDRINUSE. Without
+  this part, 10.4.0.31 peer 10.3.0.254 beside 10.4.0.31/24, which is
+  accepted today, would be refused (4 of the 117 steps).
+- A local address that another ipvlan interface has is refused also
+  when the peers differ. It was accepted and did not work.
+Found and written with the help of an AI coding assistant.
 
-v1: https://lore.kernel.org/netdev/20261214084320.519512-1-26031212453@stu.xidian.edu.cn/
+ drivers/net/ipvlan/ipvlan_main.c | 22 ++++++++++++++++------
+ net/ipv4/devinet.c               |  2 +-
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
- drivers/net/ethernet/natsemi/natsemi.c | 59 +-------------------------
- 1 file changed, 1 insertion(+), 58 deletions(-)
-
-diff --git a/drivers/net/ethernet/natsemi/natsemi.c b/drivers/net/ethernet/natsemi/natsemi.c
-index 35a63b788..21654e15e 100644
---- a/drivers/net/ethernet/natsemi/natsemi.c
-+++ b/drivers/net/ethernet/natsemi/natsemi.c
-@@ -650,56 +650,6 @@ static int netdev_get_regs(struct net_device *dev, u8 *buf);
- static int netdev_get_eeprom(struct net_device *dev, u8 *buf);
- static const struct ethtool_ops ethtool_ops;
+diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
+index 5732b167c5b3..1532e23ddb4d 100644
+--- a/drivers/net/ipvlan/ipvlan_main.c
++++ b/drivers/net/ipvlan/ipvlan_main.c
+@@ -1046,12 +1046,14 @@ static int ipvlan_add_addr4(struct ipvl_dev *ipvlan, struct in_addr *ip4_addr)
+ 	int ret = -EINVAL;
  
--#define NATSEMI_ATTR(_name) \
--static ssize_t natsemi_show_##_name(struct device *dev, \
--         struct device_attribute *attr, char *buf); \
--	 static ssize_t natsemi_set_##_name(struct device *dev, \
--		struct device_attribute *attr, \
--	        const char *buf, size_t count); \
--	 static DEVICE_ATTR(_name, 0644, natsemi_show_##_name, natsemi_set_##_name)
--
--#define NATSEMI_CREATE_FILE(_dev, _name) \
--         device_create_file(&_dev->dev, &dev_attr_##_name)
--#define NATSEMI_REMOVE_FILE(_dev, _name) \
--         device_remove_file(&_dev->dev, &dev_attr_##_name)
--
--NATSEMI_ATTR(dspcfg_workaround);
--
--static ssize_t natsemi_show_dspcfg_workaround(struct device *dev,
--				  	      struct device_attribute *attr,
--					      char *buf)
--{
--	struct netdev_private *np = netdev_priv(to_net_dev(dev));
--
--	return sprintf(buf, "%s\n", np->dspcfg_workaround ? "on" : "off");
--}
--
--static ssize_t natsemi_set_dspcfg_workaround(struct device *dev,
--					     struct device_attribute *attr,
--					     const char *buf, size_t count)
--{
--	struct netdev_private *np = netdev_priv(to_net_dev(dev));
--	int new_setting;
--	unsigned long flags;
--
--        /* Find out the new setting */
--        if (!strncmp("on", buf, count - 1) || !strncmp("1", buf, count - 1))
--                new_setting = 1;
--        else if (!strncmp("off", buf, count - 1) ||
--                 !strncmp("0", buf, count - 1))
--		new_setting = 0;
+ 	spin_lock_bh(&ipvlan->port->addrs_lock);
+-	if (ipvlan_addr_busy(ipvlan->port, ip4_addr, false))
++	if (!ipvlan_addr_busy(ipvlan->port, ip4_addr, false))
++		ret = ipvlan_add_addr(ipvlan, ip4_addr, false);
++	else if (ipvlan_find_addr(ipvlan, ip4_addr, false))
++		ret = 0;
++	else
+ 		netif_err(ipvlan, ifup, ipvlan->dev,
+ 			  "Failed to add IPv4=%pI4 on %s intf.\n",
+ 			  ip4_addr, ipvlan->dev->name);
 -	else
--                 return count;
--
--	spin_lock_irqsave(&np->lock, flags);
--
--	np->dspcfg_workaround = new_setting;
--
--	spin_unlock_irqrestore(&np->lock, flags);
--
--	return count;
--}
--
- static inline void __iomem *ns_ioaddr(struct net_device *dev)
- {
- 	struct netdev_private *np = netdev_priv(dev);
-@@ -951,9 +901,6 @@ static int natsemi_probe1(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	i = register_netdev(dev);
- 	if (i)
- 		goto err_register_netdev;
--	i = NATSEMI_CREATE_FILE(pdev, dspcfg_workaround);
--	if (i)
--		goto err_create_file;
+-		ret = ipvlan_add_addr(ipvlan, ip4_addr, false);
+ 	spin_unlock_bh(&ipvlan->port->addrs_lock);
+ 	return ret;
+ }
+@@ -1067,6 +1069,7 @@ static int ipvlan_addr4_event(struct notifier_block *unused,
+ 	struct in_ifaddr *if4 = (struct in_ifaddr *)ptr;
+ 	struct net_device *dev = (struct net_device *)if4->ifa_dev->dev;
+ 	struct ipvl_dev *ipvlan = netdev_priv(dev);
++	struct in_ifaddr *other;
+ 	struct in_addr ip4_addr;
  
- 	if (netif_msg_drv(np)) {
- 		printk(KERN_INFO "natsemi %s: %s at %#08llx "
-@@ -970,9 +917,6 @@ static int natsemi_probe1(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!ipvlan_is_valid_dev(dev))
+@@ -1074,13 +1077,19 @@ static int ipvlan_addr4_event(struct notifier_block *unused,
+ 
+ 	switch (event) {
+ 	case NETDEV_UP:
+-		ip4_addr.s_addr = if4->ifa_address;
++		ip4_addr.s_addr = if4->ifa_local;
+ 		if (ipvlan_add_addr4(ipvlan, &ip4_addr))
+ 			return NOTIFY_BAD;
+ 		break;
+ 
+ 	case NETDEV_DOWN:
+-		ip4_addr.s_addr = if4->ifa_address;
++		if (!if4->ifa_dev->dead) {
++			in_dev_for_each_ifa_rtnl(other, if4->ifa_dev) {
++				if (other->ifa_local == if4->ifa_local)
++					return NOTIFY_OK;
++			}
++		}
++		ip4_addr.s_addr = if4->ifa_local;
+ 		ipvlan_del_addr4(ipvlan, &ip4_addr);
+ 		break;
  	}
- 	return 0;
- 
-- err_create_file:
--	unregister_netdev(dev);
--
-  err_register_netdev:
- 	iounmap(ioaddr);
- 
-@@ -1781,7 +1725,7 @@ static void init_registers(struct net_device *dev)
-  *    and there exist boards that aren't quite right.  An unexpected voltage
-  *    drop can cause the PHY to get itself in a weird state (basically reset).
-  *    NOTE: this only seems to affect revC chips.  The user can disable
-- *    this check via dspcfg_workaround sysfs option.
-+ *    this check via dspcfg_workaround module parameter.
-  * 3) check of death of the RX path due to OOM
-  */
- static void netdev_timer(struct timer_list *t)
-@@ -3236,7 +3180,6 @@ static void natsemi_remove1(struct pci_dev *pdev)
- 	struct net_device *dev = pci_get_drvdata(pdev);
- 	void __iomem * ioaddr = ns_ioaddr(dev);
- 
--	NATSEMI_REMOVE_FILE(pdev, dspcfg_workaround);
- 	unregister_netdev (dev);
- 	iounmap(ioaddr);
- 	free_netdev (dev);
+@@ -1102,7 +1111,8 @@ static int ipvlan_addr4_validator_event(struct notifier_block *unused,
+ 	switch (event) {
+ 	case NETDEV_UP:
+ 		spin_lock_bh(&ipvlan->port->addrs_lock);
+-		if (ipvlan_addr_busy(ipvlan->port, &ivi->ivi_addr, false)) {
++		if (ipvlan_addr_busy(ipvlan->port, &ivi->ivi_addr, false) &&
++		    !ipvlan_find_addr(ipvlan, &ivi->ivi_addr, false)) {
+ 			NL_SET_ERR_MSG(ivi->extack,
+ 				       "Address already assigned to an ipvlan device");
+ 			ret = notifier_from_errno(-EADDRINUSE);
+diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
+index 1e9d988849c9..6a95d36f6660 100644
+--- a/net/ipv4/devinet.c
++++ b/net/ipv4/devinet.c
+@@ -527,7 +527,7 @@ static int __inet_insert_ifa(struct in_ifaddr *ifa, struct nlmsghdr *nlh,
+ 	 * the assumption that validators are checking the address itself, and
+ 	 * not the flags.
+ 	 */
+-	ivi.ivi_addr = ifa->ifa_address;
++	ivi.ivi_addr = ifa->ifa_local;
+ 	ivi.ivi_dev = ifa->ifa_dev;
+ 	ivi.extack = extack;
+ 	ret = blocking_notifier_call_chain(&inetaddr_validator_chain,
+
+base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
 -- 
-2.34.1
+2.39.3 (Apple Git-146)
 
