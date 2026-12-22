@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960623;
-	b=2hEDVFJWwwOOJWqdviqV+h46hT9CURLBcr279k6h4hUdVrG85Rz3J911KyASFRC5g8Y3
-	 M/N515J84/F3JJdG9lsQT1i5UZx+pwxu0fBucW0RXaQaeBxNlmCt5yoy9VMixbVgsSy6o
-	 wjsbErzovuyCLrYhfT2V3noPYzzt0R/1+x6yWum4jB1jqDzIVFtW+cFplkQuLEGMifXbr
-	 CylJbgM937YMr7lgLZLo9Oe0cJBrcH7XN880VbmF8XbWDyjXHm3W5iCCm58zxok6G9ZOI
-	 Yd334J9uzeHF//OGQrIw7eY0E83eG7d3FGLXylpnY/S3OHZF7vshPG77NadRNXjzT9g==
+	t=1797960954;
+	b=mZMIsItB1ESETjL1ZMuTXpVSAn2xiX99bkYxN0IgL2z4U9B4JDBpAQkr8Tf8KpcR2ejA
+	 YkeBRpLM+LV49JF4jY2onOThQEwvTIT4YsIDIvR7w9KVhGbtZ3I9q1soac/CCVRn+g8PF
+	 7fZtdNR1CCwMz3z5A4vAV0nBDU0fzSJwGRtjjJs0kRjKp0nFcRjNRV8qhdV4u2x5BicHb
+	 Ala5viKqm66boWbZBcqxv7mxmyN1FX9WffS4f+wvnmCAA13ofCgwAdRxeHNgSKr2aUWr0
+	 p+rQrSxGl98UFpkDz9U9QezofCseSQDOdIdq7CKPFdwdVRvTY3L37eneNcd8fYaivuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960623;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=R/2LtupVrHeCop1/5SSAcITlxosx3HBnP8G2/1YpQmU=;
-	b=Q7+EFOV2RSzRLWQlDRLTPq+QVn1LKojxtxPA5+TBsw6gYHVLIlmRsl8Afu6cj+KcWK5/
-	 mLIa6CoU9qzTB4rmnAxzyBrr0WvuC2MNUTKLUPR0FcXCuDJQWJxK2MffJEUO1vl+b4+y7
-	 5bDQC7ZOhTG7JkKW8vSgSutvGhBUl6/2NJ5aCRJGicL6O0RN/WT7gcoDHjntjnVJCgxv3
-	 /Pbm057YpJ8QlU3293ldMOknFabIrTEp4neMlviKGAIkskpxsFAJguDoQhfAMwp0maMXe
-	 fU55T38rbH3tjCyShnGyOSL5OFBl1TCpAmE3U1nyvxDWF83oTCqgAdvchtnMaUMjpwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960954;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=P5SxaB/u4zCaHu9Yqlg30QmiDNNla0K6tC1s2XbVQEY=;
+	b=5n0XBViGhWTupdV/3Zknc6ZIRylUQW51GQFVPxoYsOkeviAumFKPW+bFefw5iFrUO0N9
+	 qSZP9h6+rfpah6MuAj+PW9Qo7PYuKdKqT3tfxHNc8jUgX/jqkEdm9WAL6ClzMBlk7Lg0g
+	 npfgrCq/5ukqVU1GF2I33c6rr9ghDk5Mispum2jZVjDrWjpQu9NP7zzI2I8dFxDVPGxx3
+	 cKUpMlgqNsAMCqc4M9w7JUfdvHrpABLX8G9Y3XATJ7zlZl03xBMj/eCZwyv4ypLFpYEHF
+	 8rqiCVU/8EicCYIlpXfBHVKokLo05yKQPlMUPA6ew0gP14e41PhAYmlkmTPwuEASUTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9lo.re;
-	spf=pass smtp.mailfrom=9lo.re;
-	dkim=pass header.d=9lo.re header.i=@9lo.re header.a=rsa-sha256 header.s=protonmail3 header.b=GudlsuDW;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YXJwGFFb;
+	arc=none smtp.remote-ip=95.215.58.45
+Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC013606A334;
-	Tue, 22 Dec 2026 17:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC013606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9lo.re
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9lo.re
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414A4606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 414A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9lo.re header.i=@9lo.re header.a=rsa-sha256 header.s=protonmail3 header.b=GudlsuDW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=9lo.re;
-	s=protonmail3; t=1797960618; x=1798219818;
-	bh=R/2LtupVrHeCop1/5SSAcITlxosx3HBnP8G2/1YpQmU=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=GudlsuDWSPEyy4X8sXuX+d8iQyeJH6+hsqhPCbO7PaRVdvZ3ZTY6w44+jRcVSk2bR
-	 rJlkKOrMl5eJjUlspD+wUkzaT0jPKBRkrXOucWizHIPW/t8TSx6zoE6SJy8lTn1RLC
-	 wcgRytHM0mJ4JY7rnG4LbGTsUZurMhM3lw/SjLek/CQ8bGMc7H2E08vAM2tZ7K2idu
-	 BRWyyZaFmT5yTQso8+M4Z3jY4Gh6vUobu9b55Kg3oZLT7zbyfNUwVh7CUt3lrvJ8G+
-	 FUnDdHq6VdaMw0j2S5jlbLmG8qPc4FDcpbk+pBYngNFpt9MoCKkhnxuN5fp+YPvkOU
-	 eq3tPJYvODsJw==
-Date: Tue, 22 Dec 2026 17:30:12 +0000
-To: "oliver@neukum.org" <oliver@neukum.org>
-From: Ingo Reitz <ir@9lo.re>
-Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>
-Subject: [PATCH] net: usb: cdc_ether: receive frames after a MAC address change
-Message-ID: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
-Feedback-ID: 102649434:user:proton
-X-Pm-Message-ID: 6bc66ce146b8d19200d4eaf489712683d7e0b323
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YXJwGFFb
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PXDG2h3olK4QfMJPAq35U4vqvtLqPGN4u0JuCcHVxSk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797960950; v=1; x=1798565750;
+ b=YXJwGFFbVPxXCVhS/ISpoVs1Q7b2w+JttMB6I0N/WP8YaUeOBGEQDHn2zw1MJh5qbSGodJdv
+ E3sA63dhMjU+vc+1WZcpJnTLR6anqWgVSPP6KIlCpT0DtrtJJLYG8uVZhNG/3aoG1/G3JVPznBg
+ m756GsKhfV3Pv4y8hjz73WAk=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id c4ed4f6d2db51377;
+	Tue, 22 Dec 2026 17:35:47 +0000
+X-Mizu-Trace-ID: c4ed4f6d2db51377
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org
+Cc: eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	kees@kernel.org,
+	puranjay@kernel.org,
+	yatsenko@meta.com,
+	Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH bpf-next] bpf: keep only the header of JITed classic filters and subprograms
+Date: Tue, 22 Dec 2026 09:35:35 -0800
+Message-ID: <20261222173535.770611-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,78 +85,152 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------31f58ef45b29feaa665f33b9b3db6bea645f1d0fffa0c46c4520dfd5ac5032b6"; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------31f58ef45b29feaa665f33b9b3db6bea645f1d0fffa0c46c4520dfd5ac5032b6
-Content-Type: multipart/mixed;boundary=---------------------5f98a1aed20b7635e8b72935d67e337f
+Every program lives in its own vmalloc area, rounded up to PAGE_SIZE, so
+that bpf_prog_lock_ro() can make an interpreted program read-only. On 64K
+page kernels, each seccomp filter, classic socket filter and subprogram
+therefore takes 64K for a few KB of instructions.
 
------------------------5f98a1aed20b7635e8b72935d67e337f
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+Once JITed, these programs never read their instructions again. The
+original of a classic filter is kept in orig_prog, which is what
+SO_GET_FILTER, sock_diag and seccomp use, and the instructions of a
+subprogram are a copy of those of its main program, which is the one that
+gets dumped. So after the JIT, move their header to a slab cache of its
+own and free the vmalloc area, the way constant blinding already moves a
+program to its clone. If the header cannot be allocated, the program
+keeps its area.
 
-cdc_ether and cdc_ncm use eth_mac_addr() to change the MAC address, which
-only updates the netdev. The device is not told, so its directed packet
-filter keeps matching the permanent address and it drops unicast frames
-sent to the new one. The link is up and transmit works, but DHCP fails
-when the server replies with unicast.
+Loading does not change: the user copy, the cBPF conversion, the verifier
+rewrites, blinding and the JIT still work on the page-rounded area with
+its guard page. The cache only holds fixed-size headers that the kernel
+writes, so no object whose size or content a user picks goes to a slab.
+Main programs and interpreted programs keep their area. A trimmed program
+has no insns[] left, and its insnsi, which JITed code ignores, points past
+the end of the object.
 
-This was seen with an ASIX AX88179B (0b95:1790) bound to cdc_ncm on an
-arm64 system, using a MAC address different from the permanent one.
-Setting the interface to promiscuous mode by hand made it work.
+Memory of the BPF programs on two arm64 hosts with 64K pages, computed
+from the size of each program (about 3800 programs per host: 2100 seccomp
+filters, 1300 subprograms, 330 main programs), and memcg charge of 2000
+seccomp filters, 200 socket filters and 300 programs of 3 functions in an
+arm64 VM with 64K pages:
 
-Request promiscuous mode from the device in usbnet_cdc_update_filter()
-while a user-set address differs from the permanent one.
+                before      after
+  host A     235.4 MiB   20.9 MiB   -91.1%
+  host B     240.9 MiB   20.9 MiB   -91.3%
+  VM         238.2 MiB   45.3 MiB   -81.0%
 
-Fixes: c472ab68ad67 ("cdc-ether: clean packet filter upon probe")
-Fixes: e10dcb1b6ba7 ("net: cdc_ncm: hook into set_rx_mode to admit multica=
-st traffic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ingo Reitz <9l@9lo.re>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
- drivers/net/usb/cdc_ether.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ include/linux/filter.h |  6 ++++++
+ kernel/bpf/core.c      | 34 +++++++++++++++++++++++++++++++++-
+ kernel/bpf/fixups.c    |  3 +++
+ net/core/filter.c      |  2 +-
+ 4 files changed, 43 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/usb/cdc_ether.c b/drivers/net/usb/cdc_ether.c
-index b5e4b195b69a..ce75f1ec3c73 100644
---- a/drivers/net/usb/cdc_ether.c
-+++ b/drivers/net/usb/cdc_ether.c
-@@ -70,11 +70,14 @@ void usbnet_cdc_update_filter(struct usbnet *dev)
-        u16 cdc_filter =3D USB_CDC_PACKET_TYPE_DIRECTED
-                        | USB_CDC_PACKET_TYPE_BROADCAST;
-
-+       bool mac_changed =3D net->addr_assign_type =3D=3D NET_ADDR_SET &&
-+                          !ether_addr_equal(net->dev_addr, net->perm_addr=
-);
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index f98b21e904d925..457834d6dfc77d 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -1769,6 +1769,7 @@ const char *bpf_jit_get_prog_name(struct bpf_prog *prog);
+ 
+ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bpf_prog *prog);
+ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other);
++struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp);
+ 
+ static inline bool bpf_prog_need_blind(const struct bpf_prog *prog)
+ {
+@@ -1928,6 +1929,11 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
+ static inline void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
+ {
+ }
 +
-        /* filtering on the device is an optional feature and not worth
-         * the hassle so we just roughly care about snooping and if any
-         * multicast is requested, we take every multicast
-         */
--       if (net->flags & IFF_PROMISC)
-+       if ((net->flags & IFF_PROMISC) || mac_changed)
-                cdc_filter |=3D USB_CDC_PACKET_TYPE_PROMISCUOUS;
-        if (!netdev_mc_empty(net) || (net->flags & IFF_ALLMULTI))
-                cdc_filter |=3D USB_CDC_PACKET_TYPE_ALL_MULTICAST;
---
-2.56.1
------------------------5f98a1aed20b7635e8b72935d67e337f--
-
---------31f58ef45b29feaa665f33b9b3db6bea645f1d0fffa0c46c4520dfd5ac5032b6
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0Fgmsqs5QJEGs+7tXsQNkyRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmcRPYWDmEFeAKbHXVMPJTO3JHZRj7NFzXrIrQbA
-UA9C8xYhBMv0DY/EV21SJD+Wjms+7tXsQNkyAADcjgEAmvpaKtdS5/GbNwa5
-HCrFpH7k50JMBJ/ULb4+ojdzcyoBAP0Ojf6Fqnb3xuhgmn/YBsK23S/a+3jp
-Dus4p8EEwKwD
-=bvL1
------END PGP SIGNATURE-----
-
-
---------31f58ef45b29feaa665f33b9b3db6bea645f1d0fffa0c46c4520dfd5ac5032b6--
++static inline struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
++{
++	return fp;
++}
+ #endif /* CONFIG_BPF_JIT */
+ 
+ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp);
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index d7bebffbb9d28d..167b77b7528ba2 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -298,7 +298,7 @@ void __bpf_prog_free(struct bpf_prog *fp)
+ 		kfree(fp->aux);
+ 	}
+ 	free_percpu(fp->stats);
+-	vfree(fp);
++	kvfree(fp);
+ }
+ 
+ int bpf_prog_calc_tag(struct bpf_prog *fp)
+@@ -1928,6 +1928,38 @@ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
+ 	bpf_prog_clone_free(fp_other);
+ }
+ 
++static struct kmem_cache *bpf_prog_cachep __ro_after_init;
++
++/*
++ * Nothing reads the insns of a JITed classic filter or subprogram: classic
++ * getters use orig_prog, and dumps use the insns of the main prog. Keep only
++ * the header, in a cache of its own.
++ */
++struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
++{
++	struct bpf_prog *hdr;
++
++	if (!fp->jited)
++		return fp;
++
++	hdr = kmem_cache_alloc(bpf_prog_cachep, bpf_memcg_flags(GFP_KERNEL | BPF_GFP_MAYFAIL));
++	if (!hdr)
++		return fp;
++
++	memcpy(hdr, fp, sizeof(*hdr));
++	hdr->pages = 0;
++	hdr->aux->prog = hdr;
++	bpf_prog_clone_free(fp);
++	return hdr;
++}
++
++static int __init bpf_prog_cache_init(void)
++{
++	bpf_prog_cachep = KMEM_CACHE(bpf_prog, SLAB_NO_MERGE | SLAB_PANIC);
++	return 0;
++}
++early_initcall(bpf_prog_cache_init);
++
+ /*
+  * Apply the patches queued for 'prog' without a verifier env, which can't
+  * remove insns. Return the patched program, which may have moved.
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index e8bfd89b17d2a1..84d57edb24d55d 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -2477,6 +2477,9 @@ static int jit_subprogs(struct bpf_verifier_env *env)
+ 			goto out_free;
+ 	}
+ 
++	for (i = 0; i < env->subprog_cnt; i++)
++		func[i] = bpf_prog_trim(func[i]);
++
+ 	for (i = 1; i < env->subprog_cnt; i++)
+ 		bpf_prog_kallsyms_add(func[i]);
+ 
+diff --git a/net/core/filter.c b/net/core/filter.c
+index dd154bd92097d4..b5fcb2f985156f 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -1325,7 +1325,7 @@ static struct bpf_prog *bpf_migrate_filter(struct bpf_prog *fp)
+ 		goto out_err_free;
+ 
+ 	kfree(old_prog);
+-	return fp;
++	return bpf_prog_trim(fp);
+ 
+ out_err_free:
+ 	kfree(old_prog);
+-- 
+2.53.1-Meta
 
