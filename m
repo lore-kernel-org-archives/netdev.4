@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797951822;
-	b=YnjFGPhWfOgN7goc92cylqrXXXwoI7vTlcHtObbL42lWPRdFhDKwlbaERczNHYXRkXeG
-	 RDlqWeRdt2w41wsVKEW73ACR9z3veNPPc3tWycX6VxnqjvPHxl2CSuPvQrYNRkQ4fqfoS
-	 iaOWSgJcd86JxptsT7F6MstUcu18RpQnXdbCDY2Z8HnWEt1f+O7VDC7CQhOSapxscUZzG
-	 IWSJTcSnCSMMPFLgotbZO5EdNg2RWnbIwNAtJipid61Pgz+q5b/ckZ9/3FZy32ievAT3Z
-	 4vRLbSBQioPyvgk1BVODj0rlvDm15+pNJe1FMja1SZEYrZPI2OQ1zvfNtJFp9NMRJFA==
+	t=1797951942;
+	b=s8i1xIFVR0Tlp5vkoB7phcDPqUZe7jPoC75rGs4dECNEaCPgzg/LKDENBs5VmValaC+5
+	 x0ls/kRRZVIXumMp32AoPddGnocgjjVRkbiqAC5TfVGn/O2YTMO/K8annu2Am6ujHK7fs
+	 8VKKSjOTFDYGewrBzeBOeQzX/QSc5kPmQ5Ds/dHrpHodsrPlROEn2AYRu782zoQkjoOBh
+	 L6iGNbS9+U47EtktJ3IgWByx9IX6ozX2o6zvN+6Zxln2UvHJnB1HEXT7cLG/SCy+KTLWD
+	 OQr4UQ/0702Gg4Y4CFnJ9uDQ/1x6+QglfQ+t5uTZ/k+l1e1B8qoB5aYiTeznI6b0f/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951942;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fCaiSxQ57V+Bl/rUNKdjN6mkX1RmWcxz8pw40J2ZpG8=;
-	b=ELFpC5qCUymQiq3doRCCJcVGhD/F0yMeX/f9CcAMimORjvDDsAiNcCxLYCEq3W+Ag+R0
-	 HNeGR7DRAX/5jWrtGldgo0qXF1A8KA7mNbUahibcWC7IPGDIgeTigDpoDtV3I0PsJsGQ4
-	 hWzzRDFplzbI+ojd8hoTDz3t6e+OUTj6aCmU5NeNCRjT0u/mkl3VXlwi6ZrDimQTATIYE
-	 3t4VZ7MrCjqQnHpFRbLCwUQauw/3qdCi927YfuO5AncDJOpU6J0bdPaQe/mW2hrocedCS
-	 3NpnYl+f8bzdvQR2JJLI+NY6PSDPpl2opEkePvPSdiGrD/Z3fHi/oY8RN3q5pMt9QfQ==
+	bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
+	b=GMzC0OoOrVzWqTNCr2h83QlZcJi1uH3W3ctTNFdtTbBU3Up845dahENcYdEc4B4O3BGh
+	 o/9qMDQVkXeuJ0XnV6rRiSicKBX9i0DpW964zNvNdAXW8tlv54f8dAtNOm0/PjHm8qG0P
+	 AeCXsmXbSQdmu42R63TECh1MD12csCC2njh5huzj4/XcbwI9+IyyEqwpPBy8EJ/cwPUV6
+	 yBMOIjxEk1nKe7xBXAOiFZuiqx0iQyIsDkK2XvaEqJ8UsY4FTpItywVZE0X8qw1GQTLtB
+	 eZaFtc/XovVv0Rg312OfvM0cY5ZXV07dtyD3DUVduJojdBWf2FEUrAEriBke4LUKvFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hly5NPbh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.131
-Received: from mail-ej2-f3.google.com (mail-ej2-f3.google.com [74.125.228.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7bKYwiF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E70606A33E
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E70606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003E0606A684
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003E0606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hly5NPbh
-Received: by mail-ej2-f3.google.com with SMTP id a640c23a62f3a-c59ebf5c906so32788566b.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:03:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797951821; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7bKYwiF
+Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b8ff9ba035so3320727b3.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:05:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797951941; cv=none;
         d=google.com; s=arc-20260327;
-        b=bDdA/VZ19DZHxxDQr8VuXzTyfoKomapoEuk2CoWgq45BY2I9fQSunyzYfBQ0Z5g/ON
-         zc1GAcE/xtX9KfdZf5/wDy698rrK4B/ujFFHeeEkIMXcbJ62MZcUgGRHk6PN/6ShcNsk
-         j+uP2Vr4yOIXwzFzCkV8AoQ7CoAcRV5iHqEGQD1MiN1XHM0nxLyKFR7mdXPs1hotzwp6
-         tI4Kh7aPKCrv+64jf1CXJMfuMRnj9X7XuKU2tGTE0+75MvUTDQc+Xzl3GMckRprVFVsi
-         5nD+KppQoldXlSWMMtvFBuITCIHDEf8GNLU/5omlySW5F2uBsXbUrKl4f6HXbfCZjqcs
-         vUTQ==
+        b=Yp2Rt55BpKtE2wgbtIYEkpAb5X/s1Oe4RlKfr5KloO8BsG5IO8VxW86tFUgoZjPVii
+         WPBWsPJObvOdKGfy73kaZddRE3yFKdxtFh8PzTAQq8KcRc8tUHdnfb8CEQL3qtkZNjr7
+         yj17q7Q6ceRJhZd3wlvpASnJfK3HGJKVJ+bFED39rjBwZW1Gs5caLHz08eEQnOyVyryc
+         r6OXbwguJC3CDXe+X8jS09LKlf+AKWAuoXEabw+j5JS7tZVpRzWx0LYQz78TA8hr1PBH
+         LQm9zNFFN9pU9LZP9QAWOq+5UQCxfagTcfjAKmJt7jJcDLsmxrzCiFjWyUg6Hez6xEFZ
+         cxJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=fCaiSxQ57V+Bl/rUNKdjN6mkX1RmWcxz8pw40J2ZpG8=;
-        fh=tUeKLzM00zj2F4r0yWJqLfKQ56YJ5nUaUH+PM+OvQNM=;
-        b=TUjSqi2gMWJ9whyVxKZghH9GpaJU+NUP31FlFMlHGI5+XqVzfsXSu5TRTSn6SEf7zl
-         4fgb11gcPV2+tB7JoUPBeNxqStG8HX2rEkqXzc5//D3xTMe0XPMmErqPpMjl46elJF4P
-         iTeJofx04dgWN4oUvciKsONMkKDSEXbnJJrDK/HSFxTGecjZMjL4pXGbmLO8TJDN42OQ
-         8MZIEcf+dQEG7UrllpJTKu7Pks2g5JS397VkVceYB10Jmxd+oA1XqTfu2H67F5UlHgkg
-         s3UC602E7t1H9egoqXelA9fc7SrE5Ktl63r0aS7+NLTksmpWZaebzbkpWigq2Iqa62VT
-         K9kg==;
+        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
+        fh=+sfpC5MOE7QMNHpVN2G6UYdg9kjLAnJ12mnYLLKwjuQ=;
+        b=Y7bytqQjBc4+ZAlWpCHkveCErT8/m4YvNDvQE87xJeIE1l53MjijkfQs19bu4VlnJS
+         F3z+A9lOZztWrv4Y3F8evt0dVbO5eKetshgtKIU/dQsXif7IQ5GDwRak8X8RhKK3mZsn
+         Y3mdcWMRrFCyUGtv/V5hTsgriEa8lCugC5bxfd6l2c4zyaeZmrzfVMEuOFWrlXhY33Ht
+         P37f9tSosWzV5docCt2UoBbz0oKAgGV0YjlVAzh1HQ4e1d6ent9oH04+zLuHukYtMRhW
+         mSqIfk0iNvp5FSLXUMK8pRHwWrlCnBRMeD6Sk6t7ntmeTg3yfXrCuCHGL3CZqbz+GY9Z
+         lBCA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951821; x=1798556621; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797951941; x=1798556741; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fCaiSxQ57V+Bl/rUNKdjN6mkX1RmWcxz8pw40J2ZpG8=;
-        b=hly5NPbhhXkv10G2NNqozQqrS5gTvPDR8bacwLgR4NiymZyIfL40Hur6aYnmE3fVrj
-         8Jq//ZSdh+/9iaAlis0HDbYPb/uFJK+7lKhGxsljGuRNGn4V5VoHQBUt/p/PufnhPe1F
-         AAsJI83bzsE53N1L3c9NXEK9Dp1hIEY/wR/R+1+4Cs6EewN03k0uDnxjzXgF+HC9GVFb
-         6TeeeUibxj0MMH7czdHo+s+34oL080TiKAVEj8TtC6cdaHZIkqFvd52fFovkDJXeq309
-         jizcYvRFUMjYKsmfdf+pGwybYes9iDmDyklxbxkio7j2R/AR/IAZbzVPVWEAl3woOYPe
-         ZepQ==
+        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
+        b=D7bKYwiFRgEx0VawvOPfX1z26PPO83Uexa8rIGD8eG3V3AvvsCgNlEaavSToJWaHCo
+         6J0Q1Svt4pyCuVfhc3kxwdggssWfvnfAlXj6qgpfDt08v2FF2NnPY+mL0JVVdKx+B7bE
+         6G93k+uaL1pqF34mW17q7xq/RLZMoyhW2C/Jr50GzaceQtJq1L+C9e+5e4J2WrfyLUTn
+         6MwsSS7jAw3WtfqDqSXL0XDDR9cEdimRL8fp7ankhL/lQwqjo+Zxu8h4da7qCTOZno/E
+         8FR4Gf/DfiLlPozAu/GjEU/nu0h4zOsGwNrVep74NDhIMevlYrvmat4uHNQm/YTkJlze
+         UN0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951821; x=1798556621;
+        d=1e100.net; s=20260707; t=1797951941; x=1798556741;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fCaiSxQ57V+Bl/rUNKdjN6mkX1RmWcxz8pw40J2ZpG8=;
-        b=QgVTpFVOAiUh4DbxsxUiIc4l3Sn/NwCPR2zOVM6Ki3L4+twOFgt4NGIjJ9CQs1bNHo
-         8qTmbtpwnr+1VDFvdNdBjrEfnXiRgyNtde6VEkzRcCEB8NdRRezCzmKLG6xgRFnWl4FM
-         0vl97wLNcwxAwRBzOK+6GqSfyNjzqC7MBIPk6Mdib6QNx1uDpcltnz3eKExQnk4P62CS
-         NtIo3y3t5+tYn84MC+172R39igaipd8ZRD3cEcRi4tdTYcvJX8GQN32wfvwEAGl0Jmwm
-         hdiIWkgsrPS/Q+ocB4OtqQk840+Z62u7ES7f5J7K6LQyaUvgvulaJ0kIUaHObKoRilek
-         br7A==
-X-Forwarded-Encrypted: i=1; AL+hErGYpPTv4iJ+EAxNrxMXNhw+6FMXQ6b3N+ye3FZtrR8ruSNO/0bnOtytpDjMEI9I3jptCTOX5+Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtexdF/+AvVjnTB/wbvy0rW7TU9uHum94rRiNbClSAKy5RC95y
-	d3LnngL4FitPBTUUfh6ZNEVYMcMt0M5t9Bi6gGDfMz6p55/8fEO7DIk1xjXh2l88/DJYBtg1bET
-	Fmda3ZBErtmAr5b+d2u6MdrZmHQFYpRU=
-X-Gm-Gg: AZFdTZdf3IY8651m+dIJU5ahy+zSHMpsPApK0Anw5WNIwBCOQd2k4TZo7k+qOrbDHmd
-	IBlyh0irbHcrK+ZOMqtDN4cPxix0DlNRjKnHxB7DcfB0xEgMPF5Gb7YC0sEBLmACKukycbl73G3
-	T9LIMXQYMIPqKXBupy4qiWd3qvzZZFufk1c3ArogNXhrG21BGWKAikaJUQG76siP+pBafximxi3
-	74+NPHj03kPmyF1tiKqYy+7583+/+pV42laRN5ojZFokWzpN081LCBKBGQcJbI/J9Bk/nxr27u3
-	hGbcr9lYgZBdcQAFctA4tPiLzt3ZdYGyosNpR6ZT6U9F8cCNDKdYXhH+JN6l3KDuvvqtW6q2NTa
-	Nmo2hTLO5Vpt8sNPR+NrEmsVSHx9+pVqwL+wIq377cBURV201ypHWsjRoM8pzkW03qJkNuZ+Y6E
-	WilvEBZx+6xXsXeZaLTW7BH9cJqCeoU97k
-X-Received: by 2002:a17:907:3f83:b0:c52:5592:14c1 with SMTP id
- a640c23a62f3a-c59ea94be52mr165467266b.46.1797951820379; Tue, 22 Dec 2026
- 07:03:40 -0800 (PST)
+        bh=p82YXM5PsQLIyKwT+j3dPHErUNXyv1gXTpifcLCSHxg=;
+        b=x7vNoTdZVGDHokLmA0XyB+a7KeAUIvPH0cq5kyU1hAm4nxoZ6ruQEwdPAYJDiyUI81
+         YOW+rIVi8XrbxUz9BTfvTogLS0ycMX2tEJHyGfkzXVlTPsrYfLeOgsqXZ8i65Ot1NOba
+         78+lh8JffbXe0TBiobDmrH+Cx4oaL8vBqIf4o+83d1+U7jiOoo8oFp9HZIhErxfHk0be
+         hElFMKoRJrL9sEnRLTd2QNR+9mlop0KaUbpCDyGqFj0gXE5IX7d8As+UwYGA0LvF/3di
+         27sOgoOZVy/cg547oSCcsJfs+rmVSQJYIesXpiwWRCykqs/Uf7RdP+Rivlr2NRBiX9Yp
+         9byQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkKtz/VyPklfefF5i/YTc7bMXcF0IILDl5A9JHmqDvCm5EhtWa6mOJh8CA9cD07XuN/5PQkwI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvTVkvBCcKQwvcLYuFncIOobbTio31HoVYYiqDpsTRXPArPNEw
+	2veW0d5Zhb1SxzgjIo1e2CFEOa53ZuIa2rCGT5q5aVsgsMPYuiFv7AZT0WtPiq9XN3+jbhTaVQn
+	bk5+MCz1Ekl17XqmVgg2eH7wRDayl8MA=
+X-Gm-Gg: AZFdTZeBixI1TJ88Z5KrAntlz6MQZlL9JPvJGCK1umnAYfH7h4J08ZHQ9Ea2P6VHTEp
+	evs0pEpmhfKJp0Rocpu9xwylxdJE9J3r6Cc8PG8cLxI901g9rwdFwf8GFY0p9JJ8F37yX2Y6WZo
+	4uw+RlIU8Hg4878ViGj6TLpRHX489j+nJW7DP2Z1bOVuZQXLqKdcLooCQrXmKOM7pl0al2UF80B
+	m/eAceBJJRI8LbSc2BLd787VObhMEfi7Y4IjIG6fsuOEBACAD1tAIpLqTQem4vt//+XfHf6O5O+
+	2sxf6EKDn5xR5R2T0zK4X4Uf0u2RaVZKwzxIz1b8i7dzPldbdUVSz18Xd7eyni6HMoiw/P84yge
+	/4/d8KcvhqjJK/QoQviSrcMGHdKeu3IvsTg7rjYBTcPEY7RQhtYgSyt/yk23Pg044Vpib0k6xAT
+	/BJmxVKw==
+X-Received: by 2002:a05:690c:c112:b0:8b2:9c73:95aa with SMTP id
+ 00721157ae682-8b919324369mr5317827b3.68.1797951940637; Tue, 22 Dec 2026
+ 07:05:40 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,170 +105,461 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261017054406.1828061-1-coiaprant@gmail.com> <20261017054406.1828061-2-coiaprant@gmail.com>
- <DNRC2FBY4452.2BZXRJMCL6CTI@siemens.com> <CALj3r0ieOZKzinAb2KKyjy0E6Weg7wvsjMj=FExZk8hrGZVpTg@mail.gmail.com>
- <DNRCHEMA0XTF.3CNR7SUGPMSKK@siemens.com>
-In-Reply-To: <DNRCHEMA0XTF.3CNR7SUGPMSKK@siemens.com>
-From: Coia Prant <coiaprant@gmail.com>
-Date: Tue, 22 Dec 2026 23:03:29 +0800
-X-Gm-Features: Aa3M54oVocGVQC0cDBTpyKIlEYfC6-A4rAXfVPgm4_GpeZWklu0_WAaqNci1lbg
-Message-ID: <CALj3r0iXG=v8m=tg8pHKsEuJ9DrfhEcPBbh6RCM=oA7iChFZOA@mail.gmail.com>
-Subject: Re: [PATCH net-next v12 1/6] net: pcs: xpcs: add ANRESTART support
- for SGMII link recovery
-To: Florian Bezdeka <florian.bezdeka@siemens.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	David Wu <david.wu@rock-chips.com>, linux-rockchip@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Jiawen Wu <jiawenwu@trustnetic.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Andreas Ziegler <ziegler.andreas@siemens.com>, 
-	Felix Moessbauer <felix.moessbauer@siemens.com>
+References: <20261219044738.3926117-1-l1za0.sec@gmail.com> <179765572588.382735.10520326073756202851@kernel.org>
+ <CAAwbnpfQzH6Xt2M31xgR9D2fqYTUE4a9yrnUrpwoqj-VorW7+w@mail.gmail.com> <CAAwbnpeMNGC8B67=j4xaMrDmHxn1b0s-ja_XRnFrZzh5shtqEQ@mail.gmail.com>
+In-Reply-To: <CAAwbnpeMNGC8B67=j4xaMrDmHxn1b0s-ja_XRnFrZzh5shtqEQ@mail.gmail.com>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Tue, 22 Dec 2026 23:05:28 +0800
+X-Gm-Features: Aa3M54ozAJrEbiQIXdm6PgOsM3iapcAfK75a55R40xiQF3d9jUT8vmrD2gRSVco
+Message-ID: <CAAwbnpejydtZgYkKNpxHGv-YTJRKcYwrQCgQKNtU2UL+nsFAdg@mail.gmail.com>
+Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
+To: netdev-bot+sinfo@kernel.org
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Florian Bezdeka <florian.bezdeka@siemens.com> =E4=BA=8E2026=E5=B9=B412=E6=
-=9C=8822=E6=97=A5=E5=91=A8=E4=BA=8C 22:52=E5=86=99=E9=81=93=EF=BC=9A
+On Sun, Dec 20, 2026 at 3:25=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrote:
 >
-> On Tue Dec 22, 2026 at 3:44 PM CET, Coia Prant wrote:
-> > Florian Bezdeka <florian.bezdeka@siemens.com> =E4=BA=8E2026=E5=B9=B412=
-=E6=9C=8822=E6=97=A5=E5=91=A8=E4=BA=8C 22:32=E5=86=99=E9=81=93=EF=BC=9A
-> >>
-> >> On Sat Oct 17, 2026 at 7:43 AM CEST, Coia Prant wrote:
-> >> > On some hardware using the DesignWare XPCS IP (e.g., RK3568 MAC side
-> >> > SGMII), the PCS does not automatically restart auto-negotiation when=
- the
-> >> > link goes down and comes back up. Without an explicit ANRESTART, the=
- link
-> >> > stays down forever.
-> >> >
-> >> > Add BMCR_ANRESTART in two places:
-> >> > 1. In xpcs_config_aneg_c37_sgmii(), when starting AN, set ANRESTART
-> >> >    alongside ANENABLE to initiate a fresh negotiation.
-> >> > 2. In xpcs_get_state_c37_sgmii(), when link is down and AN completio=
-n is
-> >> >    detected, clear the interrupt and trigger ANRESTART to restart th=
-e
-> >> >    negotiation process. Propagate the return value of the restart so
-> >> >    errors are not silently ignored.
-> >> >
-> >> > The restart cannot go through the .pcs_an_restart op: phylink only
-> >> > calls it for 802.3z interfaces, and SGMII is not one. Changing hardw=
-are
-> >> > state from pcs_get_state() is already done elsewhere in this driver
-> >> > (xpcs_get_state_c73() calls xpcs_soft_reset() and xpcs_do_config()),
-> >> > so the same pattern is used here.
-> >> >
-> >> > The latch is cleared before issuing the restart, not after: clearing=
- it
-> >> > afterwards would discard a freshly latched ANCMPLT from the new
-> >> > negotiation. If an MDIO access fails at this point, it indicates an
-> >> > unrecoverable hardware condition until reset.
-> >> >
-> >> > Also clear DW_VR_MII_AN_INTR_STS in xpcs_config_aneg_c37_sgmii() bef=
-ore
-> >> > starting AN, matching what xpcs_config_aneg_c37_1000basex() already =
-does.
-> >> > On the non-inband path the function now returns the result of that w=
-rite
-> >> > instead of the DIG_CTRL1 modify.
-> >> >
-> >> > Update the comment in xpcs_config_aneg_c37_sgmii() to note that alth=
-ough
-> >> > the DesignWare databook says AN restart is not needed for MAC side S=
-GMII,
-> >> > some implementations (e.g. Rockchip RK3568) require it to recover th=
-e
-> >> > link after a disconnect.
-> >> >
-> >> > This is not a fix for an existing mainline platform: the affected
-> >> > platform (RK3568 XPCS) is introduced later in the same series.
-> >> >
-> >> > Tested-by: Jiawen Wu <jiawenwu@trustnetic.com>
-> >> > Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> >> > Signed-off-by: Coia Prant <coiaprant@gmail.com>
-> >> > ---
-> >>
-> >> Hi Coia,
-> >>
-> >> this patch, now commit e42329945d16 in v7.4, seems to break link
-> >> detection on Intel mGbE (dwmac-intel) with an SGMII PHY behind the
-> >> XPCS.
-> >>
-> >> My hardware reports the device with:
-> >>
-> >>   intel-eth-pci 0000:00:1e.4 eno3: configuring for inband/sgmii link m=
-ode
-> >>
-> >> Symptom: with the cable plugged in at boot, the interface never comes
-> >> up. The PHY reports link, but the XPCS doesn't, so phylink keeps the
-> >> link down. Unplugging and replugging the cable brings the link up.
-> >> v7.3 works fine, reverting e42329945d16 on top of v7.4 fixes it.
-> >>
-> >> My understanding of what happens:
-> >>
-> >> 1. xpcs_config_aneg_c37_sgmii() now clears DW_VR_MII_AN_INTR_STS and
-> >>    sets BMCR_ANRESTART when phylink_start() configures the PCS. Before=
+> On Sat, Dec 19, 2026 at 5:17=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrot=
+e:
+> >
+> > On Sat, Dec 19, 2026 at 12:48=E2=80=AFPM <netdev-bot+sinfo@kernel.org> =
+wrote:
+> > >
+> > > Hi!
+> > >
+> > > This is an automated message. This series looks like a fix, but its
+> > > commit messages seem to be missing some information:
+> > >
+> > >  - How the issue was discovered, e.g. hit in production, hit during
+> > >    development, syzbot report, manual code inspection, LLM or static
+> > >    analysis tool scan.
+> > >
+> > >  - Whether the issue was actually triggered, or is only theoretical
+> > >    (e.g. found by LLM and not proven at runtime). If it was triggered
+> > >    please include the symptoms, like the stack trace or kernel messag=
+es.
+> > >
+> > > Please do not repost the series just to address the above. Instead,
+> > > reply to this email with the missing information, so that reviewers
+> > > can take it into account.
+> > >
+> > > *IMPORTANT*: If you do repost (for other reasons) - please include
+> > > the relevant info in the cover letter or commit messages.
+> > > --
+> > > The evaluation is done by an LLM so it may be wrong, if you think
+> > > that is the case please reply and explain.
+> >
+> > Hi,
+> >
+> > The issue was identified by a tool developed by our research group.
+> > The tool combines static analysis with LLM-based analysis to identify
+> > potential bugs in Linux kernel drivers.
+> >
+> > These issues were identified through analysis only and have not been
+> > triggered or reproduced at runtime. Therefore, we do not have runtime
+> > symptoms or corresponding kernel logs to report.
+> >
+> > Best regards,
+> > Haocheng, Yihe
+>
+> Please hold off on applying this patch for now. I need to properly reprod=
+uce
+> and verify the issue before resending it.
+>
+> Sorry for the inconvenience.
+
+Hi,
+
+Since there are no code changes, I'm following up in this thread with
+the runtime
+validation results and a complete reproducer.
+
+Testing:
+
+Validated on Linux 7.4.0-rc7 at commit 9e74372f2d5d53703018ea93805f0f331539=
+9193
+in a fresh x86-64 QEMU TCG guest (q35, 512 MiB, 2 vCPUs, no NIC, disk or ho=
+st
+share). The kernel was built from x86-64 defconfig with CONFIG_IP_SCTP enab=
+led.
+
+The reproducer uses a static init that creates an AF_INET/SOCK_RAW/IPPROTO_=
+SCTP
+socket and sends hand-crafted SCTP packets over loopback with valid
+CRC32c checksums.
+No SCTP socket is bound to the destination port, so the packets reach
+sctp_sf_ootb()
+through the control-socket endpoint without an association (CLOSED state).
+
+A HEARTBEAT-only control packet received ABORT (chunk type 6) both
+before and after
+the patch. For a HEARTBEAT followed by a final four-byte SHUTDOWN ACK
+header, the
+unpatched kernel returned ABORT on five fresh boots, while the patched
+kernel returned
+SHUTDOWN COMPLETE (type 14), with the T bit set and the request's
+verification tag
+echoed, on ten fresh boots. For a HEARTBEAT followed by a final
+four-byte COOKIE ACK
+header, the unpatched kernel returned ABORT, while the patched kernel
+silently discarded
+the packet without replying within 500 ms.
+
+The reply chunk type, flags, length and verification tag were recorded
+from the raw socket.
+All fifteen boots completed with QEMU_EXIT=3D0, without any WARNING,
+BUG, Oops or panic.
+
+This exercises the actual guest SCTP receive path at packet level over
+loopback. It does not
+involve a remote peer or an established association.
+
+
+Reproduce:
+
+To reproduce, build Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193
+with CONFIG_IP_SCTP enabled, run bash build.sh to generate the
+initramfs, and then boot the
+kernel with bash run-qemu.sh build/arch/x86/boot/bzImage run.log.
+
+The expected result is SC_RESULT=3DABORT_ON_TRAILING_ACK without the patch =
+and
+SC_RESULT=3DSHUTDOWN_COMPLETE_AND_SILENT_COOKIE_ACK with the patch. The
+reproducer also verifies the actual reply chunk fields rather than
+relying on the result string alone.
+
+The full reproducer and the build/run helper scripts are attached below:
+
+=3D=3D=3D sctp_ootb_probe.c =3D=3D=3D
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <errno.h>
+#include <endian.h>
+#include <net/if.h>
+#include <netinet/in.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/reboot.h>
+#include <sys/socket.h>
+#include <sys/syscall.h>
+#include <sys/time.h>
+#include <unistd.h>
+
+#ifndef IPPROTO_SCTP
+#define IPPROTO_SCTP 132
+#endif
+
+#define DEST_PORT 40000
+#define SRC_PORT_CTRL 45000
+#define SRC_PORT_SA 45001
+#define SRC_PORT_CA 45002
+#define REQ_VTAG 0xa1b2c3d4U
+
+#define SCTP_CID_HEARTBEAT 4
+#define SCTP_CID_ABORT 6
+#define SCTP_CID_SHUTDOWN_ACK 8
+#define SCTP_CID_COOKIE_ACK 11
+#define SCTP_CID_SHUTDOWN_COMPLETE 14
+#define SCTP_CHUNK_HAS_BIT 0x01
+
+struct sctphdr_local {
+uint16_t source;
+uint16_t dest;
+uint32_t vtag;
+uint32_t checksum;
+} __attribute__((packed));
+
+struct chunkhdr_local {
+uint8_t type;
+uint8_t flags;
+uint16_t length;
+} __attribute__((packed));
+
+struct obs {
+int got;
+unsigned int type;
+unsigned int flags;
+unsigned int length;
+uint32_t vtag;
+};
+
+static int say(const char *fmt, ...)
+{
+char b[512];
+va_list ap;
+int n;
+
+va_start(ap, fmt);
+n =3D vsnprintf(b, sizeof(b), fmt, ap);
+va_end(ap);
+if (n > 0)
+(void)write(STDOUT_FILENO, b, n < (int)sizeof(b) ? n : (int)sizeof(b));
+return n;
+}
+
+static uint32_t crc32c(const void *data, size_t len)
+{
+const unsigned char *p =3D data;
+uint32_t crc =3D 0xffffffffU;
+size_t i;
+int j;
+
+for (i =3D 0; i < len; i++) {
+crc ^=3D p[i];
+for (j =3D 0; j < 8; j++)
+crc =3D (crc >> 1) ^
+     (0x82f63b78U & (0U - (crc & 1U)));
+}
+return ~crc;
+}
+
+static int lo_up(void)
+{
+int s =3D socket(AF_INET, SOCK_DGRAM, 0);
+struct ifreq ifr;
+int rc;
+
+if (s < 0)
+return -1;
+memset(&ifr, 0, sizeof(ifr));
+strncpy(ifr.ifr_name, "lo", IFNAMSIZ - 1);
+if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0) {
+close(s);
+return -1;
+}
+ifr.ifr_flags |=3D IFF_UP | IFF_RUNNING;
+rc =3D ioctl(s, SIOCSIFFLAGS, &ifr);
+close(s);
+return rc;
+}
+
+/* Build an SCTP packet. Each chunk is just a 4-byte header. */
+static size_t build_packet(unsigned char *buf, uint16_t sport, int second_t=
+ype)
+{
+struct sctphdr_local *sh =3D (struct sctphdr_local *)buf;
+struct chunkhdr_local *ch =3D (struct chunkhdr_local *)(buf + 12);
+size_t len =3D 12 + 4;
+
+memset(buf, 0, 64);
+sh->source =3D htons(sport);
+sh->dest =3D htons(DEST_PORT);
+sh->vtag =3D htonl(REQ_VTAG);
+sh->checksum =3D 0;
+
+ch[0].type =3D SCTP_CID_HEARTBEAT;
+ch[0].flags =3D 0;
+ch[0].length =3D htons(4);
+
+if (second_type !=3D 0) {
+ch[1].type =3D (uint8_t)second_type;
+ch[1].flags =3D 0;
+ch[1].length =3D htons(4);
+len +=3D 4;
+}
+sh->checksum =3D htole32(crc32c(buf, len));
+return len;
+}
+
+/* Wait for a reply to a particular request port pair; return 1 and fill o.=
+ */
+static int get_reply(int fd, uint16_t sport, int timeout_ms, struct obs *o)
+{
+unsigned char buf[2048];
+struct timeval tv;
+
+memset(o, 0, sizeof(*o));
+tv.tv_sec =3D timeout_ms / 1000;
+tv.tv_usec =3D (timeout_ms % 1000) * 1000;
+(void)setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
+for (;;) {
+ssize_t n =3D recv(fd, buf, sizeof(buf), 0);
+struct sctphdr_local *sh;
+struct chunkhdr_local *ch;
+int l4 =3D 0;
+
+if (n < 0) {
+if (errno =3D=3D EINTR)
+continue;
+return 0;
+}
+if (n >=3D 20 && (buf[0] >> 4) =3D=3D 4)
+l4 =3D (buf[0] & 0x0f) * 4;
+if (n < l4 + 16)
+continue;
+sh =3D (struct sctphdr_local *)(buf + l4);
+if (ntohs(sh->source) !=3D DEST_PORT ||
+   ntohs(sh->dest) !=3D sport)
+continue;
+ch =3D (struct chunkhdr_local *)(buf + l4 + 12);
+o->got =3D 1;
+o->type =3D ch->type;
+o->flags =3D ch->flags;
+o->length =3D ntohs(ch->length);
+o->vtag =3D ntohl(sh->vtag);
+return 1;
+}
+}
+
+int main(void)
+{
+int fd;
+int rc;
+struct sockaddr_in dst;
+unsigned char pkt[64];
+size_t plen;
+struct obs ctrl, sa, ca;
+int ctrl_ok, sa_abort, sa_complete, ca_abort, ca_silent;
+const char *result;
+
+say("SC_BEGIN reproducer=3Dsctp-ootb-last-chunk\n");
+rc =3D lo_up();
+say("SC_LOOPBACK rc=3D%d errno=3D%d\n", rc, rc < 0 ? errno : 0);
+if (rc < 0)
+goto out;
+
+fd =3D socket(AF_INET, SOCK_RAW, IPPROTO_SCTP);
+say("SC_RAW fd=3D%d errno=3D%d\n", fd, fd < 0 ? errno : 0);
+if (fd < 0)
+goto out;
+
+memset(&dst, 0, sizeof(dst));
+dst.sin_family =3D AF_INET;
+dst.sin_port =3D htons(DEST_PORT);
+dst.sin_addr.s_addr =3D htonl(INADDR_LOOPBACK);
+
+/* Control: a lone HEARTBEAT is a valid OOTB packet that should get an
+* ABORT regardless of the loop-bound fix. */
+plen =3D build_packet(pkt, SRC_PORT_CTRL, 0);
+rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
+say("SC_SEND kind=3Dheartbeat-only port=3D%u len=3D%zu rc=3D%d errno=3D%d\n=
+",
+   SRC_PORT_CTRL, plen, rc, rc < 0 ? errno : 0);
+(void)get_reply(fd, SRC_PORT_CTRL, 500, &ctrl);
+say("SC_CONTROL got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0x%08x\n"=
 ,
-> >>    if the PHY's copper link was already up (e.g. from firmware), the
-> >>    result of the last SGMII AN stayed in that register and the XPCS
-> >>    reported link up. Now it is cleared, and the PHY apparently doesn't
-> >>    send a new SGMII config word with link up unless its copper link
-> >>    changes. So the XPCS reports link down until the cable is replugged=
-.
-> >>
-> >> 2. xpcs_get_state_c37_sgmii() now restarts AN on every poll that sees
-> >>    link down with ANCMPLT latched. phylink_resolve() calls
-> >>    pcs_get_state() twice in a row when the link is down, and a link-up
-> >>    result can land between the read and the clear, so it can be
-> >>    cleared before it is ever seen.
-> >>
-> >> The commit message says the DesignWare databook doesn't require an AN
-> >> restart for MAC-side SGMII and that this is an RK3568 quirk. Since the
-> >> change applies to every XPCS user, would you be OK with making it
-> >> opt-in? For example, a flag set by xpcs_rk_create() (like
-> >> xpcs_config_eee_mult_fact()) that gates both the INTR_STS clear in
-> >> config_aneg and the ANRESTART calls.
-> >>
-> >> #regzbot introduced: e42329945d16
-> >>
-> >> Thanks,
-> >> Florian
-> >>
-> >
-> > Hi Florian,
-> >
-> > Agreed =E2=80=94 thanks for the report and the analysis.
-> >
-> > What's odd is that Rockchip's original vendor code configures the XPCS
-> > inside `dwmac-rk` without needing polling or an `ANRESTART` at all.
-> > Once it's wired through the PCS subsystem, though, link recovery after
-> > a disconnect seems to need it, so the root cause still needs more
-> > digging.
-> >
-> > In the meantime, gating this behind a quirk flag.
-> >
-> > Are you planning to send a patch for this? If not, I can put one
-> > together and submit it soon to fix the regression.
-> >
->
-> I think you are much deeper into the code than I am. I would highly
-> appreciate if you would take over. I can happily offer review and
-> testing on my setup.
->
-> Thanks for the super fast reply!
->
-> Florian
+   ctrl.got, ctrl.type, ctrl.flags, ctrl.length, ctrl.vtag);
 
-No problem =E2=80=94 you're being too modest!
+/* Target 1: last complete chunk is the 4-byte SHUTDOWN ACK.
+* Unfixed: it is skipped, so the OOTB fallback sends ABORT (6).
+* Fixed: the scan sees it and sends SHUTDOWN COMPLETE (14). */
+plen =3D build_packet(pkt, SRC_PORT_SA, SCTP_CID_SHUTDOWN_ACK);
+rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
+say("SC_SEND kind=3Dheartbeat-shutdown_ack port=3D%u len=3D%zu rc=3D%d errn=
+o=3D%d\n",
+   SRC_PORT_SA, plen, rc, rc < 0 ? errno : 0);
+(void)get_reply(fd, SRC_PORT_SA, 500, &sa);
+say("SC_TARGET_SHUTDOWN got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0=
+x%08x\n",
+   sa.got, sa.type, sa.flags, sa.length, sa.vtag);
 
-I'll first look into whether this can be resolved at the root level in
-`linux-next`. If there's no progress within a few days, I'll submit a
-workaround with quirk flag.
+/* Target 2: last complete chunk is the 4-byte COOKIE ACK.
+* Unfixed: OOTB fallback sends ABORT (6).
+* Fixed: it is recognized and the packet is silently discarded. */
+plen =3D build_packet(pkt, SRC_PORT_CA, SCTP_CID_COOKIE_ACK);
+rc =3D sendto(fd, pkt, plen, 0, (struct sockaddr *)&dst, sizeof(dst));
+say("SC_SEND kind=3Dheartbeat-cookie_ack port=3D%u len=3D%zu rc=3D%d errno=
+=3D%d\n",
+   SRC_PORT_CA, plen, rc, rc < 0 ? errno : 0);
+(void)get_reply(fd, SRC_PORT_CA, 500, &ca);
+say("SC_TARGET_COOKIE got=3D%d type=3D%u flags=3D0x%02x len=3D%u vtag=3D0x%=
+08x\n",
+   ca.got, ca.type, ca.flags, ca.length, ca.vtag);
 
-Thanks for offering to review and test,
-Coia
+ctrl_ok =3D ctrl.got && ctrl.type =3D=3D SCTP_CID_ABORT && ctrl.length =3D=
+=3D 4 &&
+         ctrl.vtag =3D=3D REQ_VTAG;
+sa_abort =3D sa.got && sa.type =3D=3D SCTP_CID_ABORT && sa.length =3D=3D 4 =
+&&
+  sa.vtag =3D=3D REQ_VTAG;
+sa_complete =3D sa.got && sa.type =3D=3D SCTP_CID_SHUTDOWN_COMPLETE &&
+     sa.length =3D=3D 4 && (sa.flags & SCTP_CHUNK_HAS_BIT) &&
+     sa.vtag =3D=3D REQ_VTAG;
+ca_abort =3D ca.got && ca.type =3D=3D SCTP_CID_ABORT && ca.length =3D=3D 4 =
+&&
+  ca.vtag =3D=3D REQ_VTAG;
+ca_silent =3D !ca.got;
+
+if (ctrl_ok && sa_abort && ca_abort)
+result =3D "ABORT_ON_TRAILING_ACK";
+else if (ctrl_ok && sa_complete && ca_silent)
+result =3D "SHUTDOWN_COMPLETE_AND_SILENT_COOKIE_ACK";
+else
+result =3D "UNEXPECTED";
+
+say("SC_RESULT=3D%s ctrl_abort=3D%d shutdown_ack_abort=3D%d "
+   "shutdown_ack_complete=3D%d cookie_ack_abort=3D%d cookie_ack_silent=3D%d=
+\n",
+   result, ctrl_ok, sa_abort, sa_complete, ca_abort, ca_silent);
+close(fd);
+out:
+say("SC_END\n");
+say("SC_EXIT\n");
+sleep(1);
+sync();
+(void)syscall(SYS_reboot, 0xfee1dead, 672274793, 0x4321fedc, NULL);
+for (;;)
+pause();
+return 0;
+}
+
+=3D=3D=3D build.sh =3D=3D=3D
+#!/usr/bin/env bash
+set -euo pipefail
+here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+out=3D"$here/artifacts"
+mkdir -p "$out"
+gcc -static -O2 -Wall -Wextra -Werror -o "$out/init" "$here/sctp_ootb_probe=
+.c"
+sha256sum "$out/init" "$here/sctp_ootb_probe.c"
+file "$out/init"
+root=3D"$out/initramfs-root"
+rm -rf "$root"
+mkdir -p "$root"
+cp "$out/init" "$root/init"
+chmod 0755 "$root/init"
+find "$root" -exec touch -h -d @0 {} +
+(
+cd "$root"
+find . -print0 | LC_ALL=3DC sort -z | cpio --null -o --format=3Dnewc --owne=
+r=3D0:0
+) | gzip -n -9 > "$out/initramfs.cpio.gz"
+sha256sum "$out/initramfs.cpio.gz"
+gzip -t "$out/initramfs.cpio.gz"
+find "$root" -type f -printf '%P %s\n' | LC_ALL=3DC sort >
+"$out/initramfs-files.txt"
+cat "$out/initramfs-files.txt"
+
+=3D=3D=3D run-qemu.sh =3D=3D=3D
+#!/usr/bin/env bash
+set -uo pipefail
+here=3D$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+kernel=3D${1:?missing bzImage}
+log=3D${2:?missing output log}
+extra=3D${3:-}
+limit=3D${QEMU_TIMEOUT_SECONDS:-60}
+mkdir -p "$(dirname -- "$log")"
+test -r "$kernel"
+test -r "$here/artifacts/initramfs.cpio.gz"
+set +e
+timeout --foreground --signal=3DTERM --kill-after=3D2s "${limit}s" \
+qemu-system-x86_64 \
+-machine q35 -accel tcg -cpu max -m 512M -smp 2 \
+-kernel "$kernel" -initrd "$here/artifacts/initramfs.cpio.gz" \
+-append "console=3DttyS0 rdinit=3D/init panic=3D1 loglevel=3D7 $extra" \
+-display none -serial stdio -monitor none -no-reboot -nic none \
+</dev/null >"$log" 2>&1
+rc=3D$?
+set -e
+printf 'QEMU_EXIT=3D%s\n' "$rc" | tee -a "$log"
+exit "$rc"
