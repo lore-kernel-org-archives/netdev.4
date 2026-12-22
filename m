@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953463;
-	b=N6kCWx0D//LA+p043xzAbqJBXES7ku9hjXbCIFGMu6BdSUCxn5BHkid2W8DTcHILg+At
-	 AfTS1imuQ5vwPL2MqR9KopqNvVLYxQSqCRDAA36FPho1IWwfZJhZscKewGnPPsAD15OOY
-	 NeNidGTHyLK/fQPxl8JgDlumBdHcL9fj9iIxQaWq/Q4a8eZPMun1/J1cBeeJhhF05K0GR
-	 xyt2ai4Zi0sebpVoa+RN8j+hI1n5+sJYrQBycsKG1HDaJiq01oknof+52+EmJVsQ/qMnL
-	 /Rh3wm3BlKs/xCjQfa0CIZOIfnrHa+pUowqwnlk4DvqQhp8bAOAaZJ0SNqgLOHOFn9A==
+	t=1797953596;
+	b=CzTF+NDrSCsEntuRcnU/UD+tmKkn6boqxQl7S8Nmf1+olJXR6uL8U/ORfwGH1N7yyXFu
+	 7OyQwgGfJDjpAjCz2zo6ms7ZJ7NOqjW8Uoo3X9U9yC0EMsYkWYLMXc7W6DtP+ymEUhmf5
+	 0MIY8ZZZNUo2ywL/lHqSl1frj5kW/jdSy9QdNtBzrEVe1HrTixtlQeljrlhW4gIw4yKF6
+	 VwfwToxJsiiWGMj8TlatHjWGe7M5TXrIXZ7q5WzmxqcGVH0wA5+UT5JOi4WgqbCkecnO8
+	 Xv9RTSoG45M3XoXC+Ph6PRtNYeb8ilPlZ8/MrYsioo7grrU6u49lLNfUO0Acq7caE5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953596;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=9Fa95siPp/FDfgxpR/PfEri95nJrarw5Aurz7T2DSuo=;
-	b=oSnHqmBIZOIDTSsSsGhcX/6S0p77Dcs675l3zWNQq3gsEa+lqQumWy7nzFqVFYFam4j+
-	 U97Mdytjxnauu/cUbsDkJ+CNZRWSdoFfvsKJtkAEkzmGxhsnmjrPkAn7qhqiaPlTxeH/7
-	 X2tMTq4JhaEdK0vtlfH/WeaoVWhejaHouwjJaYFBt0x7EVUSpq7KTmHIfMxQqb03toV31
-	 Exd93CN6UErQhZChJYI87vRsxtKFZTjJ4E/HIKRT1UDjb/hy8ctfG7uIiGNTNX4tXUUQI
-	 RR2KiY/egs7Uj8UrbsD92pRHfkeaKpR14qfTqtGx1wqIHJ4kdx3CuPxADjmRZqnC1eQ==
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GqJ0m6M3sE8csE7lAo7VDeKwQLyZrNqwQoeqMrcFiiM=;
+	b=hJpsgAZzK1X7y7cOahJks/vdBMBrZR4QNuYEc9gFyjuYArQ7TGdyw/b83pYFWvi5TSXc
+	 TNUXpSoymJvjpHqE8Ta8La/K0OQn0z8HEw37ieGhEUh6wssWP7HNDGehtKkOfw2yeXnht
+	 oAywe/mqfg2/dAqXFf5NM1o1bBwsvvdDaASqQEVVEi+k57TwV+35LtfB927F8w2zBNnm3
+	 9W5dq1TdoAC6MjWWpERC4gSlADBhHG+DIkL2W/83TMyjk8DWNSNBuPiQAZg/gA1p0ecBJ
+	 ODSGTf+uKwXJlQ45MkzDLH1zwUVobzOsu7gAB6RWnvrU4414ihnTR9O3ztGLVeT2ZpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTFSd6GB;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hwVFy5Mt;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEE5606A338
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEE5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AF8606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 15:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87AF8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTFSd6GB
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-56078cd1033so11618491cf.3
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:31:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hwVFy5Mt
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f738ca2b60so5108625ad.2
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:33:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797953462; x=1798558262; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9Fa95siPp/FDfgxpR/PfEri95nJrarw5Aurz7T2DSuo=;
-        b=WTFSd6GBh3aUGBtWfsxl+0NE0jgu1VqJ+5NhctQrf/MAlFJYXvbxxYgPuDw7ZawoFE
-         z44oCGydDqOdxjSbzQSgHivypG/dykQpZ85VAqyUFJwBJGJwaUOobAuGs2l6pagprQtQ
-         ujVxB9Z2jDjeIjblAdua11WpDtb0dOHH43JikIxzF6EMVkFKNjhFAdd79cwq2M1YqhUy
-         MWu6u8pRRApBu790vH6XPYmIHrFhG58DUnlF6YaWOQ6JPP06dCbI/4vetojV1sKdckAb
-         KFgVwYlwUaSxaEQHbkYzov5/VJDOwoyiby+NPzzKSY7w1jHMrbzWbLZhpy2dD/IadArG
-         fFYQ==
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797953595; x=1798558395; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GqJ0m6M3sE8csE7lAo7VDeKwQLyZrNqwQoeqMrcFiiM=;
+        b=hwVFy5Mt2lp976uXIH09dSG6WI2O2rkv1l++JE0aaefWtZd3z8JV6pdfD5k5P4BbcU
+         Dq3lUtaO5f2vojZGti5p6fG/bLm88DI73vLrIDlxUgLQ9xH3HcxTFlrKD7TdUrSoQlGb
+         CwqyJ5kpQ/RrSvWDWRZ42MKTQHlcC98iL4GQqsINEPydKbXKAmez63dd67PEyml3V979
+         gO1dQBGD+1C4FYViU1aPQG+v5PfwHqFM5EDlSuOFXTlQdw20NJCzpjsWlaWXKpq+jJyf
+         qwrJeTnTvmV6gnNK7Ax09I0P9+i6rtvRXfQuGcpiZ2idy5sw7qeDDR3Wd0G9SopedIMe
+         mV4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953462; x=1798558262;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Fa95siPp/FDfgxpR/PfEri95nJrarw5Aurz7T2DSuo=;
-        b=xQ/vWRVWzWph9Si/CwiNrUEKUP3yoCVA9dndyWSLkFSvRRpsJNHkSXFBL6wvxK5yWr
-         3F7dfV38xsLHIxVs5c7gVx3cOIAnLf9Sz92McMUywu27WCspczfOS7KsPdjB9r3uMnbW
-         ne2qtGZoBpLbJAGqnF+XL1ftXMSDvA/BNRbaUbX9kvvbsLJTfmiUpbRmbqt0wT8k+RN2
-         GIIcb6H7FAecbX8uFwH1VSM0ZF35LB6zuzjTDjJUAnnKiLVxpwl9MaF8WXcqRWLeh9rU
-         569WOFo8pJJWICHU1V2TDZb4i3lx8+39LJi1B/dQvrvxIHBZkjCMueEK5blcFioEviO6
-         zceQ==
-X-Forwarded-Encrypted: i=1; AL+hErH99Yn74/B/DkI0yXzzVtOC5BDPd8qRcDrR6dg8xH3wurQ9C1LrHyaJ9v4L2Wd7khXlvxfuiow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHLlSP5ZbrEUAMX5nvFRrrPp4oUPKiS1GjQ9fKej/LWBDAPiQc
-	PggQWHT4JDUf0MHxpQgg36jfKzKzAYvOphKtoMWqY7u6DJmM58xhlg74
-X-Gm-Gg: AZFdTZc/+Spu8OO3EKHzbcJDEkNtbBtC0gxzmVBLG5DhtxOkLlgeMctRzWlfztGrd2S
-	ggjqedmqA4H/1IMJuL4S3rfiGAerw4cDAXxXd0jArVRHTAXcb7RnVgKDMHsl3BMwK2pQTUatobC
-	vgmxSWRSfm/WuHYNRJo+1Ddu7urF4FGF9032fmqGV7kzOaYom8qlohkCQTI1itzlVoF1geAl3rT
-	/QrL90bEq24DwAZN3FZt8p3E/G13hwgLgK8zP7ASi6MkP2cPIOhXtwnBLnB26LKPbCx7a0wBFu+
-	IsWH/Io9FnN49mIFwtSDm8WOwG4pCwt63PFH6758UfxhUlwTbGmEr1HlU5+tXuLUBUK/wRthytw
-	Tw/IbvIqUQgKQp8RgcTTu/YkhiRQokp4r3F6CkK4NP3M/Pf2ZiElVR7ObO4EVLxwnua2OE+4JpP
-	wKI8DdO85rdh/3Y+OA8eSDxDu3NWWrQG3chR3+x3IjStXTfPq/cvrFRBs79zc/+Y3HogJkXzIyT
-	6NoiehbGxc9MI202AYdemR6F/fCnUzap7gv93z/JGbdX7hZs9j0WQAyU912DFqbyPtPpI/1OTPz
-	QMb+11tObeDCSMiFO6tQhJ7TZyZNxvIAEbRU0Q==
-X-Received: by 2002:a05:622a:9010:b0:560:8730:d175 with SMTP id d75a77b69052e-5608f479182mr33215271cf.39.1797953462005;
-        Tue, 22 Dec 2026 07:31:02 -0800 (PST)
-Received: from localhost ([2620:10d:c091:500::7:9241])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm8148491cf.16.2026.12.22.07.31.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 07:31:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797953595; x=1798558395;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GqJ0m6M3sE8csE7lAo7VDeKwQLyZrNqwQoeqMrcFiiM=;
+        b=PxilkdXNm4wVRgVu3Y9d2wpOa4uCNKzNn+Oug2/FjHbHjGoL41utkYetv21+0cShO0
+         +g8k+Jq26ukJL+r9mbuysYqPwZoePfTbNJNo9NO2Zv8ppyuIRxld4GJYCWw67nZwkW/t
+         Vpi+kUJ2c9Oc3kynTmdYu3aSM6u+IxLxc7WqKZlrstOkRjzS4UhaLpkQGJs6FKymRcj7
+         70I4RbRKAndOz2qG4RSM6uQfVK0oBUQ/XumokcuCHEADgdXR/icPeWD44le51slHrmIv
+         mWfFZPYyvDCigLoH04N80jDkvMZMTCC6ywJeeY9lh+cxbvkZG5uMacWY46zXNKwG92P8
+         +b7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHQcckzptFLdwGPtU7UefV10XFru6kNh4hCkLQbHhju2KgtFGJ34jN31kKG4ZF/KySgs5QPDX0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpH1fGr5U7IkKZzZbey3Iz3ZolbB9xayZkI+rFRzGd+m3uAP1k
+	MQ5hzRTe4lOkeXHJuaKKXy/963iIup5RtwYKJFWPObc6GZIBetsgND5s4uBrbb4+Cbs=
+X-Gm-Gg: AZFdTZcAZ1TyfInfhCqWOwxQt1ePA74QUFikRYklsOOPbAq+bOk+y85RNauliPPDpQG
+	4pkAlfeDhNYvpiyBnYfS2h4A2XSFuctEZ2lZmLZmWXWCCnhScAI/JIlE4M7tYJ+pSArNo4P8C3I
+	8ic4+QMtgRLzic+noo49+XrE8NbFLPlkndWwYMbI1X5oGaGGmRAfZEGspMgi5v9RDkDE1YwK5bR
+	hABGR6NEVGmtwVtkiUgoWtttNm0GLd4iAgHzxhoneoRlX/qOPpIZWZDJafSX3W1uKA/gbKH5lXZ
+	h6wU+h6XCyntT0BUkbrC75Mp0+N8vwrCv2FjlzwHDIG9PgE8Ary7y+5H35oYOECv0yATIJqUUCW
+	ahP/pa1rHbE64CYtcicVnLBKK479V1bRg+qBz6x2j2mifIJX39OQJtD5AMbuMkJgu2wkmMc+Pw0
+	+9W5BjbQPlrenE9d/qxvMC0rt4+Wcladx208bSKdeLNdtqYd209RtPDwXiL5RlGt+BQOq2uJLXh
+	ldJc+9W6Njzn1Mp6H7iH1fLuUnQ7LfTrAJKGxmmMKwiVnjOT2dpZnan7PayiRtftBpC9mqyFstC
+	jt7zxAV0exf5TKKpP4gfuq/UHP3PqZoxGxLwTqgjmKMfN0bHBHEUOp0nBD37
+X-Received: by 2002:a17:903:9cc:b0:2f5:323b:cb50 with SMTP id d9443c01a7336-2f7723a4f45mr21737045ad.42.1797953594696;
+        Tue, 22 Dec 2026 07:33:14 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f776db4c6bsm16429245ad.44.2026.12.22.07.33.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 07:33:14 -0800 (PST)
+Date: Tue, 22 Dec 2026 07:33:13 -0800
+From: Joe Damato <joe@dama.to>
+To: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+	andrew.gospodarek@broadcom.com, davem@davemloft.net,
+	edumazet@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com
+Subject: Re: [PATCH net v3 1/4] bnxt_en: Stop DMA if a ring free times out in
+ queue stop
+Message-ID: <ayqYOQlJvqvBmWA4@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>, michael.chan@broadcom.com,
+	kuba@kernel.org, andrew+netdev@lunn.ch,
+	andrew.gospodarek@broadcom.com, davem@davemloft.net,
+	edumazet@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com
+References: <20261222081921.2190218-1-pavan.chebbi@broadcom.com>
+ <20261222081921.2190218-2-pavan.chebbi@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,320 +103,29 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 10:31:00 -0500
-Message-Id: <DNRDB4ZDBND9.1PCQQYUW4MIOF@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, "Andrew Lunn"
- <andrew+netdev@lunn.ch>, =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?=
- <bjorn@kernel.org>, "Boris Pismenny" <borisp@nvidia.com>, "Cosmin Ratiu"
- <cratiu@nvidia.com>, "Daniel Zahka" <daniel.zahka@gmail.com>, "Donald
- Hunter" <donald.hunter@gmail.com>, "Dragos Tatulea" <dtatulea@nvidia.com>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Jamal Hadi Salim" <jhs@mojatatu.com>, "Jiri Pirko" <jiri@resnulli.us>,
- "Leon Romanovsky" <leon@kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-rdma@vger.kernel.org>, "Mark Bloch" <mbloch@nvidia.com>, "Paolo
- Abeni" <pabeni@redhat.com>, "Pedro Tammela" <pctammela@mojatatu.com>,
- "Saeed Mahameed" <saeedm@nvidia.com>, "Simon Horman" <horms@kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Wei Wang" <weiwan@google.com>, "Willem
- de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kuniyuki Iwashima"
- <kuniyu@google.com>, =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?=
- <ast@fiberby.net>, "Qingfang Deng" <qingfang.deng@linux.dev>,
- =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>, "Shuah
- Khan" <shuah@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Matthieu Baerts" <matttbe@kernel.org>, "David Ahern" <dsahern@kernel.org>,
- =?utf-8?q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>, "Hangbin Liu"
- <hangbin.liu@linux.dev>, "Alexandre Cassen" <acassen@corp.free.fr>
-Subject: Re: [PATCH net-next v5 02/12] psp: add support for socket-less psp
- associations
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: "Todd Freed" <toddfreed@meta.com>, <netdev@vger.kernel.org>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
- <20261217234735.3362754-2-toddfreed@meta.com>
-In-Reply-To: <20261217234735.3362754-2-toddfreed@meta.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222081921.2190218-2-pavan.chebbi@broadcom.com>
 
-On Thu Dec 17, 2026 at 6:47 PM EST, Todd Freed wrote:
-[...]
-> diff --git a/Documentation/netlink/specs/psp.yaml b/Documentation/netlink=
-/specs/psp.yaml
-> index f6af1a510d17..95af0ada4046 100644
-> --- a/Documentation/netlink/specs/psp.yaml
-> +++ b/Documentation/netlink/specs/psp.yaml
-> @@ -103,6 +103,21 @@ attribute-sets:
->          name: sock-fd
->          doc: Sockets which should be bound to the association immediatel=
-y.
->          type: u32
-> +      -
-> +        name: id
-> +        doc: |
-> +          ID of a Tx association which is not bound to a socket.
-> +          Such associations can be attached to packets with the tc psp a=
-ction.
-> +        type: u32
-> +        checks:
-> +          min: 1
-> +      -
-> +        name: key-rotations
-> +        doc: |
-> +          Number of key rotations of the device (key-rotations in get-st=
-ats)
-> +          when an Rx SPI was allocated. The device decrypts the SPI unti=
-l its
-> +          key has been rotated twice more.
+On Tue, Dec 22, 2026 at 01:49:18PM +0530, Pavan Chebbi wrote:
+> bnxt_queue_stop() frees the RX and AGG rings, and with TPH the TX ring,
+> but ignores the result. When HWRM_RING_FREE gets no response, the
+> helpers return -EBUSY and the firmware may still own the ring. The core
+> then releases the queue's ring memory and buffers, and with TPH
+> bnxt_tx_queue_stop() unmaps the TX buffers right away.
+> 
+> Stop DMA in that case before the memory is released, as
+> bnxt_hwrm_ring_free() does on close. Queue stop still returns 0, as the
+> core would otherwise skip restarting the queue. The device stays
+> unusable until the driver is rebound.
+> 
+> Fixes: 2d694c27d32e ("bnxt_en: implement netdev_queue_mgmt_ops")
+> Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
+> Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+> ---
+>  drivers/net/ethernet/broadcom/bnxt/bnxt.c | 13 +++++++++----
+>  1 file changed, 9 insertions(+), 4 deletions(-)
+>
 
-The device does not decrypt SPIs.
-
-> +        type: uint
->    -
->      name: keys
->      attributes:
-> @@ -354,6 +369,82 @@ operations:
->            attributes: []
->          pre: psp-device-get-locked
->          post: psp-device-unlock
-> +    -
-> +      name: rx-spi-alloc
-> +      doc: |
-> +        Allocate a new Rx key + SPI pair without binding it to a socket.
-> +        The key is derived by the device and must be passed to the peer
-> +        out of band, to be installed there with assoc-add. The kernel
-> +        keeps no state for it: a tc rule takes the packets the device
-> +        decrypted with the SPI with the flower psp_spi, psp_ver and
-> +        psp_dev keys. The SPI is decrypted until the device key has been
-
-Same comment as above.
-
-> +        rotated twice more, after which the device can allocate it again=
-:
-> +        user space must remove rules matching it by then.
-> +
-[...]
-> +
-> +/**
-> + * psp_assoc_unpublish() - remove an association from the ID registry
-> + * @pas: association
-> + *
-> + * Drops the registry's reference, unless a concurrent caller already di=
-d.
-> + */
-> +void psp_assoc_unpublish(struct psp_assoc *pas)
-> +{
-> +	if (xa_cmpxchg(&psp_assocs, pas->id, pas, NULL, 0) =3D=3D pas)
-> +		psp_assoc_put(pas);
-> +}
-> +
-> +static int psp_assoc_check_access(struct psp_assoc *pas, struct net *net=
-)
-> +{
-> +	struct psp_dev *psd =3D pas->psd;
-
-A bit strange to take pas as an argument just to lookup the psd on the
-first line and then not use it for anything else.
-
-> +	int err;
-> +
-> +	mutex_lock(&psd->lock);
-> +	if (psp_dev_is_registered(psd))
-> +		err =3D psp_dev_check_access(psd, net, true);
-> +	else
-> +		err =3D -ENODEV;
-> +	mutex_unlock(&psd->lock);
-> +
-> +	return err;
-> +}
-> +
-> +/**
-> + * psp_assoc_get_by_id() - look up a published association
-> + * @net: netns of the caller, must be the netns of the PSP device
-> + * @id:  association ID
-> + *
-> + * Context: process context, may sleep: takes the PSP device's lock.
-> + * Return: association with a reference taken, to release with
-> + * psp_assoc_put(), or NULL.
-> + */
-> +struct psp_assoc *psp_assoc_get_by_id(struct net *net, u32 id)
-> +{
-> +	struct psp_assoc *pas;
-> +
-> +	rcu_read_lock();
-> +	pas =3D xa_load(&psp_assocs, id);
-> +	if (pas && !refcount_inc_not_zero(&pas->refcnt))
-> +		pas =3D NULL;
-> +	rcu_read_unlock();
-> +
-> +	if (pas && psp_assoc_check_access(pas, net)) {
-> +		psp_assoc_put(pas);
-> +		pas =3D NULL;
-> +	}
-> +
-
-I think you could reduce a lot of this locking complexity if you make
-the assoc xarray a per psp_dev field, and then just work under the
-psp_dev lock.
-
-> +	return pas;
-> +}
-> +EXPORT_SYMBOL_GPL(psp_assoc_get_by_id);
-> =20
-[...]
-> +int psp_assoc_device_get_locked_admin(const struct genl_split_ops *ops,
-> +				      struct sk_buff *skb,
-> +				      struct genl_info *info)
-> +{
-
-I find it very confusing that this has the same naming prefix as
-psp_assoc_device_get_locked(), but the logic is completely different.
-
-> +	struct nlattr *dev_id =3D info->attrs[PSP_A_ASSOC_DEV_ID];
-> +
-> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_DEV_ID))
-> +		return -EINVAL;
-> +
-> +	info->user_ptr[0] =3D psp_device_get_and_lock(genl_info_net(info),
-> +						    dev_id, true);
-> +	return PTR_ERR_OR_ZERO(info->user_ptr[0]);
-> +}
-> +
->  static int
->  psp_nl_parse_key(struct genl_info *info, u32 attr, struct psp_key_parsed=
- *key,
->  		 unsigned int key_sz)
-> @@ -900,6 +914,236 @@ int psp_nl_tx_assoc_doit(struct sk_buff *skb, struc=
-t genl_info *info)
->  	return err;
->  }
-> =20
-> +int psp_nl_rx_spi_alloc_doit(struct sk_buff *skb, struct genl_info *info=
-)
-> +{
-> +	struct psp_dev *psd =3D info->user_ptr[0];
-> +	struct psp_key_parsed key;
-> +	struct sk_buff *rsp;
-> +	u32 version;
-> +	int err;
-> +
-> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_VERSION))
-> +		return -EINVAL;
-> +
-> +	version =3D nla_get_u32(info->attrs[PSP_A_ASSOC_VERSION]);
-> +	if (!(psd->caps->versions & (1 << version))) {
-> +		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_VERSION]);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	rsp =3D psp_nl_reply_new(info);
-> +	if (!rsp)
-> +		return -ENOMEM;
-> +
-> +	err =3D psd->ops->rx_spi_alloc(psd, version, &key, info->extack);
-> +	if (err)
-> +		goto err_free_rsp;
-> +
-> +	/* Nothing to keep: the SPI is only matched by value (flower) */
-> +	if (nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, psd->id) ||
-> +	    psp_nl_put_key(rsp, PSP_A_ASSOC_RX_KEY, version, &key) ||
-> +	    nla_put_uint(rsp, PSP_A_ASSOC_KEY_ROTATIONS,
-> +			 psd->stats.rotations)) {
-> +		err =3D -EMSGSIZE;
-> +		goto err_free_rsp;
-> +	}
-> +
-> +	memzero_explicit(&key, sizeof(key));
-> +
-> +	return psp_nl_reply_send(rsp, info);
-> +
-> +err_free_rsp:
-> +	memzero_explicit(&key, sizeof(key));
-> +	nlmsg_free(rsp);
-> +	return err;
-> +}
-> +
-> +int psp_nl_assoc_add_doit(struct sk_buff *skb, struct genl_info *info)
-> +{
-> +	struct psp_dev *psd =3D info->user_ptr[0];
-> +	struct psp_key_parsed key;
-> +	struct psp_assoc *pas;
-> +	struct sk_buff *rsp;
-> +	unsigned int key_sz;
-> +	u32 version;
-> +	int err;
-> +
-> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_VERSION) ||
-> +	    GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_TX_KEY))
-> +		return -EINVAL;
-> +
-> +	version =3D nla_get_u32(info->attrs[PSP_A_ASSOC_VERSION]);
-> +	if (!(psd->caps->versions & (1 << version))) {
-> +		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_VERSION]);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	key_sz =3D psp_key_size(version);
-> +	if (!key_sz)
-> +		return -EINVAL;
-> +
-> +	err =3D psp_nl_parse_key(info, PSP_A_ASSOC_TX_KEY, &key, key_sz);
-> +	if (err < 0)
-> +		return err;
-> +
-> +	rsp =3D psp_nl_reply_new(info);
-> +	if (!rsp) {
-> +		err =3D -ENOMEM;
-> +		goto err_clear_key;
-> +	}
-> +
-> +	pas =3D psp_assoc_create(psd);
-> +	if (!pas) {
-> +		err =3D -ENOMEM;
-> +		goto err_free_rsp;
-> +	}
-> +	pas->version =3D version;
-> +
-> +	err =3D psp_assoc_set_tx(psd, pas, &key, info->extack);
-> +	if (err)
-> +		goto err_put_pas;
-
-These new handlers have a lot of copy paste from the existing assoc
-ones. Not sure it is worth factoring out the parsing, but might be worth
-a look.
-
-> +	/* Off the lists of socket associations, which key rotation walks:
-> +	 * the peer's key isn't affected by the rotation of the device key
-> +	 */
-> +	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
-
-Probably makes more sense to move this up right after psp_assoc_create()
-returns. Might also make sense to not have psp_assoc_create() put it on
-a list just to move it off, but that will burn a refactor patch.
-
-> +
-> +	err =3D psp_assoc_publish(pas);
-> +	if (err)
-> +		goto err_put_pas;
-> +
-> +	if (nla_put_u32(rsp, PSP_A_ASSOC_ID, pas->id) ||
-> +	    nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, psd->id)) {
-> +		psp_assoc_unpublish(pas);
-> +		err =3D -EMSGSIZE;
-> +		goto err_put_pas;
-> +	}
-> +
-> +	psp_assoc_put(pas);
-> +	memzero_explicit(&key, sizeof(key));
-> +
-> +	return psp_nl_reply_send(rsp, info);
-> +
-> +err_put_pas:
-> +	psp_assoc_put(pas);
-> +err_free_rsp:
-> +	nlmsg_free(rsp);
-> +err_clear_key:
-> +	memzero_explicit(&key, sizeof(key));
-> +	return err;
-> +}
-> +
+Reviewed-by: Joe Damato <joe@dama.to>
