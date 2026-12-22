@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903966;
-	b=k9yPF+2C6B1yXlGI7Vhw2EDAnvUu13WNSdyR0Q02KOfuIT51eGaj/ONYyXBOoxNO5yvJ
-	 laU0dSLGFMk7aM59b2wiAOJT1Mvog1Toyw2IGPt2go6vaj2BUzlanOCunOa9knv4Inxzm
-	 Ce55Y7p8yqmDOWgwQP0XPmngnBUJZtuzTGgOAjb5mhYegmh0ckqUEsSIubUvakTuWMP6d
-	 bwOQN1oyxorFyBNqj91krT+XecyCWzvnL4sGDwWuN+eLMlhCvggn7jiEB+EXFkPA5ovul
-	 ct0ZIGEGLRRzgfu1sVh7WdkLDicDSistiB0muwIa25hv1bPPbfcyTzT92SyB3y9M1dg==
+	t=1797903967;
+	b=mdwqDYr/rekGFPZcwOhVt5yJXQ7udQ9Ggrpt70DqHhxCkLOuG+INCV8AHURPlbEtZSwf
+	 nKtkKk+8s2Pq9W43FfnWnEi1k/gxLGcVN0ziz1UaBkChB9KwEocc9e+zCvBKcijk5BTpI
+	 Kech+Y7Fq6ZSAUB6fIQiSo+IiUYPuBCAkF/AlwxN/pIhI5n0pmyrs8FyzVfnf/h2BEx8D
+	 mhcjsdXwGRnSILLORrva8Y1cKw7kpTQ4FwwaeD65vKc37lYAPqWECQWSGuorzQrfhCN6R
+	 DZy9uFAGEZbzFx9FTd+Gd6DEzC37eEgEmQo/OtVOF92V6ezEr++nWzy0yAl/jzHYntg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903967;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=eOmQnbbYZam7Wo7FCdVBWb+Li2kDojTiuM/WfxBf/do=;
-	b=jABzGJhWvqhv/bLGtZ5sh7CPuKMCzulRUolUG1Tj4fJ0WvdwAa4y8wSo72Gy/VSQTH7T
-	 sqdnJcFwFy1DcNRRluED/b7i9en2kDbHnXDyZ4afTBcckCmpWFPnDWUUo/+t82Ao8lwYR
-	 hJbERJnuy4rK/RBCC5LWeLSzLvy9lpHc82fhJo7l6eC05o+IdnraLSucSsTm0KlronNU3
-	 aPuQLo2PCNIojTnmgznphbjpxYKE7XBeiy5vOU5CSYuZ7g3cz5MgQKNdM9rpEMiN/c2H+
-	 Hgsj/SRDjNnufvGoerWhrAn7UY1UJ7VCoPhPw6Ev3JeKsVUySJ3PrBGPNL/jOdim9Zw==
+	bh=8AbP66iQFkwYyRyXPkS2Y3+ZMe96U9jt47OEcFGPbf8=;
+	b=nVXxhEubo1jSK/kqcIDe4BfQu5N9zkk70w2Pw8AZl51/ZB6aQoHNdQJIwREWXNmVgRIs
+	 4Q5wpiWZrZJICQKO0UYMv5nQIdlwZ/Y+HJlRP9hny0UC8iFPiHBdqKvo3qd1DDRkJYKeG
+	 FqOVBmwuaJfPgRS268osto2p7HCUZoEkGSZalkWQF2cKxMPNffnTESQkSuZzEQPNNK/Ns
+	 hUCBk4k9YEvUPn7L+RPgMZ2siNtdtopwjCGXBmjT9GiczW9l98vDWlLNRkkMcUf5J17NX
+	 WFwMZa3on4qlvSGBGA74omLVARcCiupfVSsOi13Ur4lX/wGGSdByL6vZ//Xn2JfmU3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZeU84sDF;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="0/sYPIST";
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0679A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5800606A680
 	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0679A606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5800606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZeU84sDF
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0/sYPIST
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=eOmQnbbYZam7Wo7FCdVBWb+Li2kDojTiuM/WfxBf/do=;
-	b=ZeU84sDFP5BAa0OU2N5s30+NQzMcy3RFRx1ZCXIVXi6cI51QTb3mOz764/tVtkzFPZvI0s0cb
-	eaM0bbkS7LlrgSCfcKwUPzTRzSw//OmFwxlMqF0Uosuqot/shmCWzg8+ZRGR/UhC2EPZq7h2tzi
-	DZmc2cV48ZJpbaDQIGA/IHs=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jtdG52Yr7zpTP2;
-	Tue, 22 Dec 2026 09:44:13 +0800 (CST)
+	bh=8AbP66iQFkwYyRyXPkS2Y3+ZMe96U9jt47OEcFGPbf8=;
+	b=0/sYPIST4fotqS7MAcqBOE9in0WBExtdjNdT5ozXiCFI/nIsmXqLP9kgZ7HNOxnNm+gar4QAb
+	UaZuVINk6LptXZOm1ClxGS+wxB4v0TP13JQpH0/bP/3kyr8NKrSrRYeS72cctX2U9iy2yKq9FFl
+	i/nt8OFeBlv9AD1T5GHWj+c=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jtdGV5NWyz1T4LW;
+	Tue, 22 Dec 2026 09:44:34 +0800 (CST)
 Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3BD3740575;
-	Tue, 22 Dec 2026 09:46:03 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id BA2C64058E;
+	Tue, 22 Dec 2026 09:46:02 +0800 (CST)
 Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
  (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
@@ -57,9 +57,9 @@ To: <dsahern@kernel.org>, <idosch@nvidia.com>, <davem@davemloft.net>,
 	<willemb@google.com>, <horms@kernel.org>, <shuah@kernel.org>,
 	<tom@herbertland.com>
 CC: <netdev@vger.kernel.org>, <kuniyu@google.com>
-Subject: [PATCH net v2 5/6] ip6_gre: apply encap after validating changelink
-Date: Tue, 22 Dec 2026 10:10:16 +0800
-Message-ID: <20261222021017.2722096-6-yuehaibing@huawei.com>
+Subject: [PATCH net v2 4/6] ip_gre: apply encap after validating changelink
+Date: Tue, 22 Dec 2026 10:10:15 +0800
+Message-ID: <20261222021017.2722096-5-yuehaibing@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261222021017.2722096-1-yuehaibing@huawei.com>
 References: <20261222021017.2722096-1-yuehaibing@huawei.com>
@@ -77,65 +77,94 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  kwepemk100014.china.huawei.com (7.202.194.62)
 
-ip6gre_changelink_common() installs the requested encapsulation before
-parsing the new parameters and before ip6gre_tunnel_find() checks for a
-conflicting tunnel and ip6gre_tunnel_unregistering() checks for a device
-being unregistered.  ip6_tnl_encap_setup() updates the live tunnel's
-encap, encap_hlen and hlen immediately, but if either check then fails,
-ip6gre_tnl_change() never runs and link_config() does not recompute the
-device MTU, headroom and flowi template.  A failed changelink therefore
-leaves the tunnel with a different encapsulation and inconsistent state.
+ipgre_changelink() and erspan_changelink() install the requested
+encapsulation before parsing the new parameters and before
+ip_tunnel_changelink() checks for conflicting parameters and an
+unregistering device. If any of those steps fails, the request is
+rejected but the live device is left with the new encapsulation and
+header length.
 
-Move the encap update after the parameter validation so that a failed
-changelink leaves the tunnel unchanged, as already done for ip6_tunnel,
-ipip, sit and IPv4 GRE.
+Parse and validate the encapsulation first, and pass it to
+ip_tunnel_changelink_encap() so it is installed only after all the
+existing checks passed.
 
-Fixes: 1faf3d9f7c06 ("ip6_gre: Add support for fou/gue encapsulation")
+Fixes: 4565e9919cda ("gre: Setup and TX path for gre/UDP foo-over-udp encapsulation")
 Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
 ---
- net/ipv6/ip6_gre.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ net/ipv4/ip_gre.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 3ed1adbcff34..218ab48e49b4 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -2061,16 +2061,12 @@ ip6gre_changelink_common(struct net_device *dev, struct nlattr *tb[],
- 	struct net *net = nt->net;
- 	struct ip6gre_net *ign = net_generic(net, ip6gre_net_id);
- 	struct ip_tunnel_encap ipencap;
-+	bool has_encap;
+diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+index dd2e84302d44..ea1da35828f7 100644
+--- a/net/ipv4/ip_gre.c
++++ b/net/ipv4/ip_gre.c
+@@ -1522,7 +1522,9 @@ static int ipgre_changelink(struct net_device *dev, struct nlattr *tb[],
+ 			    struct netlink_ext_ack *extack)
+ {
+ 	struct ip_tunnel *t = netdev_priv(dev);
++	struct ip_tunnel_encap ipencap;
+ 	struct ip_tunnel_parm_kern p;
++	bool have_encap;
+ 	__u32 fwmark = t->fwmark;
+ 	int err;
  
- 	if (dev == ign->fb_tunnel_dev)
- 		return ERR_PTR(-EINVAL);
+@@ -1535,15 +1537,19 @@ static int ipgre_changelink(struct net_device *dev, struct nlattr *tb[],
+ 		return -EOPNOTSUPP;
+ 	}
  
--	if (ip6gre_netlink_encap_parms(data, &ipencap)) {
--		int err = ip6_tnl_encap_setup(nt, &ipencap);
--
--		if (err < 0)
--			return ERR_PTR(err);
--	}
-+	has_encap = ip6gre_netlink_encap_parms(data, &ipencap);
- 
- 	ip6gre_netlink_parms(data, p_p);
- 
-@@ -2086,6 +2082,17 @@ ip6gre_changelink_common(struct net_device *dev, struct nlattr *tb[],
- 	if (ip6gre_tunnel_unregistering(t))
- 		return ERR_PTR(-ENODEV);
- 
-+	/* Apply the encapsulation only after the new parameters passed
-+	 * validation, so that a failed changelink leaves the tunnel
-+	 * unchanged.
-+	 */
-+	if (has_encap) {
-+		int err = ip6_tnl_encap_setup(nt, &ipencap);
-+
+-	err = ipgre_newlink_encap_setup(dev, data);
+-	if (err)
+-		return err;
++	have_encap = ipgre_netlink_encap_parms(data, &ipencap);
++	if (have_encap) {
++		err = ip_encap_hlen(&ipencap);
 +		if (err < 0)
-+			return ERR_PTR(err);
++			return err;
 +	}
-+
- 	return t;
- }
+ 
+ 	err = ipgre_netlink_parms(dev, data, tb, &p, &fwmark);
+ 	if (err < 0)
+ 		return err;
+ 
+-	err = ip_tunnel_changelink(dev, tb, &p, fwmark);
++	err = ip_tunnel_changelink_encap(dev, tb, &p, fwmark,
++					 have_encap ? &ipencap : NULL);
+ 	if (err < 0)
+ 		return err;
+ 
+@@ -1560,7 +1566,9 @@ static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
+ 			     struct netlink_ext_ack *extack)
+ {
+ 	struct ip_tunnel *t = netdev_priv(dev);
++	struct ip_tunnel_encap ipencap;
+ 	struct ip_tunnel_parm_kern p;
++	bool have_encap;
+ 	__u32 fwmark = t->fwmark;
+ 	int err;
+ 
+@@ -1573,15 +1581,19 @@ static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	err = ipgre_newlink_encap_setup(dev, data);
+-	if (err)
+-		return err;
++	have_encap = ipgre_netlink_encap_parms(data, &ipencap);
++	if (have_encap) {
++		err = ip_encap_hlen(&ipencap);
++		if (err < 0)
++			return err;
++	}
+ 
+ 	err = erspan_netlink_parms(dev, data, tb, &p, &fwmark);
+ 	if (err < 0)
+ 		return err;
+ 
+-	err = ip_tunnel_changelink(dev, tb, &p, fwmark);
++	err = ip_tunnel_changelink_encap(dev, tb, &p, fwmark,
++					 have_encap ? &ipencap : NULL);
+ 	if (err < 0)
+ 		return err;
  
 -- 
 2.43.0
