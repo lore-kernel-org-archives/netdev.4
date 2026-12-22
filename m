@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797963897;
-	b=k+naeeTodQeH/Ie317ZJqVnSDUrbKJ+9ZNQzwx0Y4rw3SjgIZ+x/nya/e8zibKhXl9H+
-	 IlJwQEhd5N5mW1n/qLO9t8T6PeDv6mDwJFooq/X5btQEz9xGYjeq8pUVaXTTvipTle6Q0
-	 eRwparIf/kYQHz5poktarTp6kNxlv3aUZ5jSFuDroiW2Ab/pKNgYEgMcZSjPWt3F5ZBdK
-	 ppJ961YvMru7REX9VtG/4YrM5Q2mUIQwLIjzveU+FxCqd4uND+EPmnis8v6o6u7zOQD3Q
-	 O1c/xMrohmEkTQlHag2d6HTtwJYnWKlehDX1sWe5rV8dEFwuAGwhX4d47VOTz0V+pcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963897;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GBt3sjTI+ZhTzzll+T5Gw0vxgVlXM3gfNqyNNO3uCF8=;
-	b=VshWqMBcPvj0FycpSOYsiP2mDoryZFd4ikanYz2k4eHOh8IjaJPtQf9vxN377SM0kl0i
-	 T3Hk7yIvEXEJEJ+Cl/LvEkkiPxLnROy0xwSmdywHDI1Ty7vcTr45ef1fWQoqmAam7Ny7o
-	 7I1G+rEM3apPBizFoOjqanplFx1pIeE0MA2PPYljpBiBa8lzoMlGPnZgf3fX96BIlgiAV
-	 qRfj0fu2vhOX1bcUopMr6Izu5ImRopiaPud2g4oVawSA0SaegWy+l5vfoxu0ZAICbBGe0
-	 TTAp2AkxISuYTSqs8HcNksLszZ19o/4+QvEPrtKo5Xsv+dV4B4GD3fgaEhy34TvJu4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKdll7xd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA46606A31A;
-	Tue, 22 Dec 2026 18:24:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKdll7xd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797963897;
-	b=VghqUUJHcDf3mkj9TvJ+DeUPgwKS+X0nL7umlHWoZUGaiLJAS0u4biIF/vjRafrlQPGN
-	 2rEeVt+LEtcEDgC49vAUsFv812ThQbWDSoz6764xp4E3DrQtR/zR0RAU1u2eXGBZQg+as
-	 PnRoiV4raw4VXzIHsf1xNJPg9o4qcG6u0dp3ydv8rKqZ0coyf3huIYks0WeC6/8VCr12j
-	 YBd5Eo8/WQWwaJQNOWaJj2KvFoWn4L0l1fuv6kD6F8TAqaNuyY+/ADwmH3RjWKoJKU88n
-	 mnEx9PE2lZvHS1Rmy3AtbOYAXwyRNxUIm3IVt679N01QE7PAfl/f+FH9N0osweb7TQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797963897;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GBt3sjTI+ZhTzzll+T5Gw0vxgVlXM3gfNqyNNO3uCF8=;
-	b=ux1IRIK9CRmd+yqeo0pUK2ctyal/zV1H1sbfDJfjSx5dkVI1em17H5LDlOwlXbXPz9ix
-	 9aOoFw7VSkNr1NMFuni/o3VBEHRvZiEwbhRBchY0qogIyzj8nEgdosKInAe7So/qSWXI2
-	 iFVWvLJ3aY/754q9ORXEw9TRohUw0oqtXMJR7IiClHV0qH++Pr7p0HHdllUd7uuI84KEi
-	 OqYPly1LjYhz/intRMm4eee8+YYJ+ixc6rRv2vaC0nPg7XmmtzAOFR2uB+kO5F0TRRPij
-	 5m+NpGyBFnLu22H+AEiqgJo7Q+lCjU+b+TDfzPYwn9pzqtPomwabj7VTQ0GQTJVQluQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797964400;
+	b=WbH9vMHuxdGKKXDSEUxnNG3Nuhid/pdI9heor3ejjEsRVnnkirAYtHKACitUpIRrhHPB
+	 o2frNTRVDS3brDDsis0oavW/ojTLKHAmKDlWIeR8FZMkcn7J4lOlzjX7ZwLqZSg+5Ls4U
+	 oYq/7Lvy9QissbMESqt0hcwcFwOJ379kRTJToc8H4hex3eCcWSH7p1qn2vUkz4YrsC3oI
+	 9trFi1kfn2e8Y089Fg6XduNuW8VwNPjzpNYH2d+GoRYW7T7hU8JkMTp583cyRSJxezt4s
+	 PNMLrTRXUJ9uR/QABu4wyUE4Knrl6mIeaMsuOsmzGM8Mftv8md3fjWRXxWwa7o93YEA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797964400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7alTAXbQha0v77aqXTPw18DWOWuB6y/2+DiydgcmplU=;
+	b=fu7QzXeXl+gsyn5o4/kZwU95AKYENnTxpawyDj9h573oYfWZmdwyABwefBfgwFDOc9ik
+	 /tKErh5O5j3jjzjw+0zgStfzV+sBo+stMx0BTk527X1wV0oOrSMTFDjkkjQB6VvtQlcGe
+	 h1neUjKyYIi872Mglixui/Zt4PKw49PVXi7h7EbcuTCx57CaHFxBwWkjxdsNKa2tacz7j
+	 gg5PWEpW5rWYKcYJcGobmkS7ZDSdNgodPlHIpaKzXEWs4qwjK47cKUHYiHzKUu1JO0QWf
+	 QAlvum0zbfmfHVNLWt7Mqevx8zJLfmxH7KjKf3W7WtyLXDDhNd6XqOmeJPgA9thR5wA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXTn7NK4;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B7FB81F000D9;
-	Tue, 22 Dec 2026 18:24:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797963897;
-	bh=GBt3sjTI+ZhTzzll+T5Gw0vxgVlXM3gfNqyNNO3uCF8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oKdll7xdJ8x5w3J0Pip23yjFCU2UthcRNVpWA/3bMY9bDd4K7U8Ppod/7DQT1KmNC
-	 2bzxO82Rmk/LjkQXDdALH3aK81BYTgEogRYx08h851U7971A6YlrGWLXsKBadpn3CL
-	 ORqIlxWdzbuul8OfvCY0bf8W/lQiFNwDZqyvvRHusebQX75H0z3eO+j1RhZ0AImoGR
-	 oBkQ7C2czsTkpyHvpaA8mgxu0AdNxUtDjM8RlBLyENlW0d97ybzDsJuchNj6D0mG/5
-	 x4qkg/P+Skcn9P2WTc5HcsKDIs/YLBtboscJxH5aS4V/PiNsqxet58xdO/vJBLALpt
-	 m92gGKpglIPgA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E019956A16;
-	Tue, 22 Dec 2026 18:24:55 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 22 Dec 2026 18:24:48 +0000
-Subject: [PATCH net] net: gro: do not inflate truesize of socket-owned skbs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A00606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A00606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXTn7NK4
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so384956eec.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 10:33:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797964399; x=1798569199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7alTAXbQha0v77aqXTPw18DWOWuB6y/2+DiydgcmplU=;
+        b=gXTn7NK4UyCwnddriaayWR2URFmRxkMlJaZi3cznZHlygUTPsQm2TlnXcnf5pH7PqE
+         EtmgLq0bbldH53VAFLQSyYLXWq1nkJXrZzx77ACN5PjR+YXazC0dJnIChKz1cBlxxOPu
+         Fy0wF27geSnCGW/1LJ99FJcmeuBKCUq/U40jNoQurCJDLdXoK1bRHq2TA3zV3J0Lgbyp
+         gd4qiVjpRa6cMzu5C3gWRlH5Sy/FJZU070O2zdODVDd1m7ENltEZfPwwZVY0GWYGTBRo
+         +Sq7r4TGpvF4TcFQDanjKofKxEdmG6GKjBeGX3cJjiDMbb45yJinU7UA2lQ0BZ6lV8W9
+         TMlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797964399; x=1798569199;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7alTAXbQha0v77aqXTPw18DWOWuB6y/2+DiydgcmplU=;
+        b=j/OXnUjQp+vrLTRzM41k2o9up9SrcBpwalqAG2HzIONyzW5bFGYnC3YTZQDFUTh8ke
+         XxnK1XqQ76ZrS0d5V9H1/9gYhJ/dnVX/GMg3mG6/Y2TsjPcN/7L+hnGPG471dziIf17T
+         85IIUOR5P2tLwn8Dn+bc+R4IAKsfY432zz8UKyEaO/H0vPGzHY+Us7LR+VNbLm8HTwgc
+         8ZIioJLtF/aZYYcbInQeJOAvOGwHONaXGdDv8uWebb9n0W70kfGkEjtg8yqf6+Qv8/zV
+         20MVXdpdDzdiupgpEDM5qYAUQYlPvThWgfEwOasddOKDW3M/DW2rtLu7rsKci3/amyu4
+         xqfA==
+X-Forwarded-Encrypted: i=1; AL+hErGVNVD/snqKNfUWn35ir8vp44q3V37UbxtltVypHg6NG2IIPVWwr1DyZ2Jq2b//YvyNXqL8VAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwRiu4vWi+gF3kOx+N8Y9w+dK9EoarKpNgCmFn26hxhQPslU2G
+	vtx/3tIYw6mu7eaBHtAOLUOv/fwpBD0splyZ10qVmPmyPYfvcP743gKhSOxheQgEFRI=
+X-Gm-Gg: AZFdTZeBrix5Oj7zp1eH54riPpNhYZTvufSj8E+/A7BgAjhhI7ROZGfkOTSaR75XwCE
+	Hu+xEq3gAgtDGo/AsDWNGqItS0PTDzLTxITWj+k3fK31yKS3sifbxlNip0A2IVRKzcRBbTRpXJV
+	t2+vOCSZXfqiV+d6O0wvAYK88/BugBvkMX4BMyl2oHn2V7GwaLNZYlgYG3x/ferEFNU3ZhhpGWv
+	m0wwk2ECJ8DdL7Sfh6CEOAweJjRWYUNdg6DAZiNqnPIa31AF/2YXFckedtCtWYw/uEw6TZ8GOcy
+	+4dWm9o3IdcUm0xTYh1QEt3D/G50CL3Qo3aNnggs6Ri9wp1vzYv/B2Z+Ri2JPt3j/Dvat1TR/es
+	+Y+piNUAPGQW6Xj2LHRp/tl+WDcBBX0mMRHy7c/W27Rkje1bsCZtWMWRGOYghcOVMSxxQ0zn719
+	forC4L9xtV3MEilqa+mU1GsYripPKvunFDZkqDuC3Pck3ud5aNTAN0XbfL5XQ2Yti6i4OaLk9r/
+	7a97GpSyrh4e6coYf/HVoDO2U3hrz/YjNn/uBpiVl7O1PoqZTEdSJjC0PUVB6ixXN1wLlZJCYy5
+	rLx92oVIzunv7d0xFBt9CY0UA4rGwjoJDgpvrXRK3zFIdSXr3NqnikNFBjNP3SU6qTRZtb7dzOf
+	T6A==
+X-Received: by 2002:a05:7300:181f:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38b2783ccdfmr4008921eec.9.1797964398988;
+        Tue, 22 Dec 2026 10:33:18 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337b35sm38020943eec.12.2026.12.22.10.33.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:33:18 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kai Aizen <kai.aizen.dev@gmail.com>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net
+Subject: [PATCH net] tipc: fix use-after-free of the neighbor monitor
+Date: Tue, 22 Dec 2026 18:33:07 +0000
+Message-ID: <20261222183307.698638-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,156 +104,438 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swGzVUF/RTzU+FrXQyq7aRFL/
- 92oxxmYWeA0pePULDDO6jrmCnHTIN27PDDorTJkK4coImGwMRSb6PpmYNvuuiP7FPcRNXkae33
- 9dmdkFlz+0qfrg6l8R1jXD+JeI4t1AAAA
-X-Change-ID: 20261222-gro-truesize-e334a9efc151
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797963895; l=4957;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=kd4HY8Mb3VfbSpZ9q1ABmk0y/AXBZdG+wLx0sHC9FaQ=;
- b=bkJF1rOAsVbn+dM+yihYm+E2UAG9vNukzzqJgUvnF2qpWq+1r8I4MGf0/Ff9kc/3+JyDomLgR
- ubEr52x4UGFCJhe4mUAjPe7mcKYzOdTx4dZgjhAULwfXO0Uxo5nWLED
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+bearer_disable() calls tipc_mon_delete() under RTNL, which clears
+tn->monitors[bearer_id] and frees the monitor at once. The packet
+receive path uses the same pointer without RTNL:
 
-Since commit 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring
-sock reference"), skbs that still carry a sock_wfree() owner can be
-aggregated by GRO, and the GRO engine is expected to leave the owner's
-sk_wmem_alloc unchanged. When skb_gro_receive() steals the frags of
-such an skb, it sets
+  softirq                          bearer_disable()
+  -------                          ----------------
+  tipc_rcv()
+    tipc_node_write_unlock()
+      tipc_mon_peer_up()
+        mon = tipc_monitor()
+                                   tipc_mon_delete()
+                                     monitors[bearer_id] = NULL
+                                     kfree(mon)
+        write_lock_bh(&mon->lock)
 
-	new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
+  BUG: KASAN: slab-use-after-free in _raw_write_lock_bh
+   tipc_mon_peer_up
+   tipc_node_write_unlock
+   tipc_rcv
+   tipc_udp_recv
 
-and moves skb->truesize - new_truesize onto the aggregate.
+For an Ethernet bearer tipc_disable_l2_media() calls synchronize_net()
+before the monitor is deleted, which waits for the normal receive path.
+For a UDP bearer nothing waits.
 
-That assumes skb->truesize covers the skb head. It does not when GRO
-had to pull headers into the head first: pskb_expand_head() only
-updates truesize when !skb->sk (or for sock_edemux), so for a
-socket-owned skb the head can grow well past what was charged to the
-socket. An IPv6 packet carrying a few KB of extension headers, sent
-from an AF_PACKET socket with a 14 byte linear part over a veth with
-GRO enabled and a jumbo MTU, gets its extension headers pulled by
-ipv6_gro_pull_exthdrs() and hits this. A debug print in this branch
-showed, at MTU 65535:
+Make monitors[] an RCU pointer. The functions that are called without RTNL
+look it up and use the monitor under rcu_read_lock(), and so does
+tipc_mon_remove_peer(). The others are called under RTNL and use
+rtnl_dereference(). tipc_mon_delete() frees the monitor with kfree_rcu().
+The rcu_head is the first member, because kfree_rcu() needs its offset to
+be below 4096, and the hash table that was first is already 4096 bytes long
+on 64-bit.
 
-	truesize=37760 new_truesize=65792 skb_end_offset=65216
+A reader can find no monitor at all. tipc_mon_peer_up(), tipc_mon_rcv(),
+tipc_mon_prep() and tipc_mon_get_state() did not check for that. A reader
+can also find a monitor that tipc_mon_delete() has already emptied, with
+mon->self set to NULL. Read mon->self under mon->lock and check it. This
+makes get_self() unused, so remove it.
 
-delta_truesize then wraps. The freed skb uncharges 65792 bytes from a
-socket that was charged 37760 for it, and the aggregate's truesize is
-reduced by the same amount. Whenever sk_wmem_alloc is small enough
-when the freed skb is released, the refcount underflows and
-saturates:
+tipc_mon_create() published the monitor before it was initialized. Do it
+last.
 
-  refcount_t: underflow; use-after-free.
-  WARNING: lib/refcount.c:37 at refcount_warn_saturate+0xad/0xe0, CPU#0: napi/vv-65/221
-  Call Trace:
-   sock_wfree+0x1cb/0x490
-   skb_release_head_state+0x13c/0x1a0
-   __napi_kfree_skb+0x1a/0x70
-   gro_receive_skb+0x7ba/0xaa0
-   veth_xdp_rcv+0x6d0/0xb20
-   veth_poll+0x201/0x7d0
-   __napi_poll+0x9d/0x4a0
-   napi_threaded_poll_loop+0x508/0x6d0
-   napi_threaded_poll+0x253/0x300
-   kthread+0x2cd/0x3a0
-   ret_from_fork+0x3b6/0x5e0
-   ret_from_fork_asm+0x1a/0x30
-  refcount_t: saturated; leaking memory.
+The __rcu annotation, tipc_monitor_rtnl() with its callers, the check for a
+missing monitor in tipc_mon_peer_up(), and the removal of get_self() are
+taken from v3 of a patch by Kai Aizen, see the link below.
 
-A saturated sk_wmem_alloc never reaches zero, so the socket is never
-freed and it pins its network namespace. User namespaces let an
-unprivileged user create the netns, veth pair and packet socket
-involved, so this can be triggered repeatedly by an unprivileged user
-where unprivileged user namespaces are allowed. In a test that created
-and deleted 20 network namespaces running the trigger, about 18 were
-never freed.
-
-When the head is larger than what was charged, fall back to the
-frag_list merge path. It hands the skb's whole truesize and its socket
-ownership to the aggregate, as it already does when the frags do not
-fit, so sk_wmem_alloc stays balanced and the aggregate's truesize stays
-accurate. Socket-owned skbs with a normal head are not affected.
-
-Reproduced on net-main (v7.4-rc7) and on v7.0.14 with KASAN, both as
-root and from an unprivileged user namespace, and on a stock Ubuntu
-7.0.0-48-generic kernel as root. With this patch the reproducer gives
-no refcount warning and no KASAN report, no namespaces leak, and a
-GRO fuzzer still sees TCP, UDP and tunnel aggregation with all stream
-data verified. A reproducer is available to the maintainers on
-request.
-
-The bug was found with a custom GRO/reassembly fuzzer. The analysis,
-fix and testing were done with an AI coding assistant (Claude); I
-reviewed and tested the change.
-
-Fixes: 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring sock reference")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
+Reported-by: Kai Aizen <kai.aizen.dev@gmail.com>
+Closes: https://lore.kernel.org/all/80ae67e96de2f702028e5bacc89db4575e1531ca.1777559945.git.kai.aizen.dev@gmail.com/
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-The reproducer (a short Python script using veth and AF_PACKET) will be
-sent off-list to the networking maintainers, per
-Documentation/process/security-bugs.rst.
----
- net/core/gro.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+v3 of Kai Aizen's patch is from 2026-04-30 and has no newer version:
+https://lore.kernel.org/all/80ae67e96de2f702028e5bacc89db4575e1531ca.1777559945.git.kai.aizen.dev@gmail.com/
+New here are the rcu_read_lock() sections, the check for a missing monitor
+in tipc_mon_rcv(), tipc_mon_prep() and tipc_mon_get_state(), the check of
+mon->self under mon->lock, kfree_rcu() in place of synchronize_rcu(), and
+the publication at the end of tipc_mon_create(). The last two were asked
+for in the comments on v3.
 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index c093fe388dfe..87aa28c47a9d 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
- 		if (nr_frags > MAX_SKB_FRAGS)
- 			goto merge;
+Tested on 7.4-rc6 with net/tipc of 9e74372f2d5d, with KASAN and lockdep, in
+QEMU: two namespaces with a UDP bearer, one of them disables and enables
+the bearer all the time. The test kernels had a test-only delay of 500 ms
+in tipc_mon_peer_up().
+  7.4-rc6 without this patch: the KASAN report above
+  with this patch:            90 times disabled and enabled, the link came
+                              up again, no report
+In a second test with this patch the monitor was active (threshold 1), so
+that the nodes exchange domain records, and another process dumped it
+through netlink: 25 times disabled and enabled, 126 dumps, no report.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ net/tipc/core.h    |    2 -
+ net/tipc/monitor.c |  122 ++++++++++++++++++++++++++++++++++------------------
+ 2 files changed, 80 insertions(+), 44 deletions(-)
+
+diff --git a/net/tipc/core.h b/net/tipc/core.h
+index 9ce5f9f..cd582f7 100644
+--- a/net/tipc/core.h
++++ b/net/tipc/core.h
+@@ -109,7 +109,7 @@ struct tipc_net {
+ 	u32 num_links;
  
-+		/* all fragments truesize : remove (head size + sk_buff) */
-+		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
+ 	/* Neighbor monitoring list */
+-	struct tipc_monitor *monitors[MAX_BEARERS];
++	struct tipc_monitor __rcu *monitors[MAX_BEARERS];
+ 	int mon_threshold;
+ 
+ 	/* Bearer list */
+diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
+index 1465ef1..b6f63fb 100644
+--- a/net/tipc/monitor.c
++++ b/net/tipc/monitor.c
+@@ -85,6 +85,7 @@ struct tipc_peer {
+ };
+ 
+ struct tipc_monitor {
++	struct rcu_head rcu;
+ 	struct hlist_head peers[NODE_HTABLE_SIZE];
+ 	int peer_cnt;
+ 	struct tipc_peer *self;
+@@ -99,7 +100,12 @@ struct tipc_monitor {
+ 
+ static struct tipc_monitor *tipc_monitor(struct net *net, int bearer_id)
+ {
+-	return tipc_net(net)->monitors[bearer_id];
++	return rcu_dereference(tipc_net(net)->monitors[bearer_id]);
++}
 +
-+		/* pskb_expand_head() does not grow the truesize of a socket-owned
-+		 * skb, so its head can be larger than what was charged for it.
-+		 * Stealing the frags would then uncharge more than was charged.
-+		 */
-+		if (unlikely(new_truesize > skb->truesize))
-+			goto merge;
++static struct tipc_monitor *tipc_monitor_rtnl(struct net *net, int bearer_id)
++{
++	return rtnl_dereference(tipc_net(net)->monitors[bearer_id]);
+ }
+ 
+ const int tipc_max_domain_size = sizeof(struct tipc_mon_domain);
+@@ -192,13 +198,6 @@ static struct tipc_peer *get_peer(struct tipc_monitor *mon, u32 addr)
+ 	return NULL;
+ }
+ 
+-static struct tipc_peer *get_self(struct net *net, int bearer_id)
+-{
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+-
+-	return mon->self;
+-}
+-
+ static inline bool tipc_mon_is_active(struct net *net, struct tipc_monitor *mon)
+ {
+ 	struct tipc_net *tn = tipc_net(net);
+@@ -351,15 +350,19 @@ static void mon_assign_roles(struct tipc_monitor *mon, struct tipc_peer *head)
+ 
+ void tipc_mon_remove_peer(struct net *net, u32 addr, int bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+-	struct tipc_peer *self;
+ 	struct tipc_peer *peer, *prev, *head;
++	struct tipc_monitor *mon;
++	struct tipc_peer *self;
+ 
++	rcu_read_lock();
++	mon = tipc_monitor(net, bearer_id);
+ 	if (!mon)
+-		return;
++		goto out;
+ 
+-	self = get_self(net, bearer_id);
+ 	write_lock_bh(&mon->lock);
++	self = mon->self;
++	if (!self)
++		goto exit;
+ 	peer = get_peer(mon, addr);
+ 	if (!peer)
+ 		goto exit;
+@@ -385,6 +388,8 @@ void tipc_mon_remove_peer(struct net *net, u32 addr, int bearer_id)
+ 	mon_assign_roles(mon, head);
+ exit:
+ 	write_unlock_bh(&mon->lock);
++out:
++	rcu_read_unlock();
+ }
+ 
+ static bool tipc_mon_add_peer(struct tipc_monitor *mon, u32 addr,
+@@ -421,11 +426,18 @@ static bool tipc_mon_add_peer(struct tipc_monitor *mon, u32 addr,
+ 
+ void tipc_mon_peer_up(struct net *net, u32 addr, int bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+-	struct tipc_peer *self = get_self(net, bearer_id);
+-	struct tipc_peer *peer, *head;
++	struct tipc_peer *self, *peer, *head;
++	struct tipc_monitor *mon;
 +
- 		offset -= headlen;
- 		pinfo->nr_frags = nr_frags;
- 		skbinfo->nr_frags = 0;
-@@ -148,8 +158,6 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
- 		skb_frag_off_add(frag, offset);
- 		skb_frag_size_sub(frag, offset);
++	rcu_read_lock();
++	mon = tipc_monitor(net, bearer_id);
++	if (!mon)
++		goto out;
  
--		/* all fragments truesize : remove (head size + sk_buff) */
--		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
- 		delta_truesize = skb->truesize - new_truesize;
+ 	write_lock_bh(&mon->lock);
++	self = mon->self;
++	if (!self)
++		goto exit;
+ 	peer = get_peer(mon, addr);
+ 	if (!peer && !tipc_mon_add_peer(mon, addr, &peer))
+ 		goto exit;
+@@ -436,21 +448,26 @@ void tipc_mon_peer_up(struct net *net, u32 addr, int bearer_id)
+ 	mon_assign_roles(mon, head);
+ exit:
+ 	write_unlock_bh(&mon->lock);
++out:
++	rcu_read_unlock();
+ }
  
- 		skb->truesize = new_truesize;
-
----
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-change-id: 20261222-gro-truesize-e334a9efc151
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+ void tipc_mon_peer_down(struct net *net, u32 addr, int bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+-	struct tipc_peer *self;
+-	struct tipc_peer *peer, *head;
++	struct tipc_peer *self, *peer, *head;
+ 	struct tipc_mon_domain *dom;
++	struct tipc_monitor *mon;
+ 	int applied;
+ 
++	rcu_read_lock();
++	mon = tipc_monitor(net, bearer_id);
+ 	if (!mon)
+-		return;
++		goto out;
+ 
+-	self = get_self(net, bearer_id);
+ 	write_lock_bh(&mon->lock);
++	self = mon->self;
++	if (!self)
++		goto exit;
+ 	peer = get_peer(mon, addr);
+ 	if (!peer) {
+ 		pr_warn("Mon: unknown link %x/%u DOWN\n", addr, bearer_id);
+@@ -473,6 +490,8 @@ void tipc_mon_peer_down(struct net *net, u32 addr, int bearer_id)
+ 	mon_assign_roles(mon, head);
+ exit:
+ 	write_unlock_bh(&mon->lock);
++out:
++	rcu_read_unlock();
+ }
+ 
+ /* tipc_mon_rcv - process monitor domain event message
+@@ -480,13 +499,13 @@ exit:
+ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
+ 		  struct tipc_mon_state *state, int bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+ 	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
+ 	struct tipc_mon_domain *arrv_dom = data;
+ 	struct tipc_mon_domain dom_bef;
+ 	bool probing = state->probing;
+ 	int i, applied_bef, new_dlen;
+ 	struct tipc_mon_domain *dom;
++	struct tipc_monitor *mon;
+ 	struct tipc_peer *peer;
+ 
+ 	state->probing = false;
+@@ -520,7 +539,14 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
+ 	if (!more(new_gen, state->peer_gen) && !probing)
+ 		return;
+ 
++	rcu_read_lock();
++	mon = tipc_monitor(net, bearer_id);
++	if (!mon)
++		goto out;
++
+ 	write_lock_bh(&mon->lock);
++	if (!mon->self)
++		goto exit;
+ 	peer = get_peer(mon, addr);
+ 	if (!peer || !peer->is_up)
+ 		goto exit;
+@@ -562,22 +588,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
+ 	mon_assign_roles(mon, peer_head(peer));
+ exit:
+ 	write_unlock_bh(&mon->lock);
++out:
++	rcu_read_unlock();
+ }
+ 
+ void tipc_mon_prep(struct net *net, void *data, int *dlen,
+ 		   struct tipc_mon_state *state, int bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+ 	struct tipc_mon_domain *dom = data;
+-	u16 gen = mon->dom_gen;
+-	u16 len;
++	struct tipc_monitor *mon;
++	u16 gen, len;
+ 
+-	/* Send invalid record if not active */
+-	if (!tipc_mon_is_active(net, mon)) {
++	rcu_read_lock();
++	mon = tipc_monitor(net, bearer_id);
++	if (!mon || !tipc_mon_is_active(net, mon)) {
++		/* Send invalid record if not active */
+ 		dom->len = 0;
+-		return;
++		goto out;
+ 	}
+ 
++	gen = mon->dom_gen;
+ 	/* Send only a dummy record with ack if peer has acked our last sent */
+ 	if (likely(state->acked_gen == gen)) {
+ 		len = dom_rec_len(dom, 0);
+@@ -586,7 +616,7 @@ void tipc_mon_prep(struct net *net, void *data, int *dlen,
+ 		dom->gen = mon_cpu_to_le16(gen);
+ 		dom->ack_gen = mon_cpu_to_le16(state->peer_gen);
+ 		dom->member_cnt = 0;
+-		return;
++		goto out;
+ 	}
+ 	/* Send the full record */
+ 	read_lock_bh(&mon->lock);
+@@ -595,26 +625,30 @@ void tipc_mon_prep(struct net *net, void *data, int *dlen,
+ 	memcpy(data, &mon->cache, len);
+ 	read_unlock_bh(&mon->lock);
+ 	dom->ack_gen = mon_cpu_to_le16(state->peer_gen);
++out:
++	rcu_read_unlock();
+ }
+ 
+ void tipc_mon_get_state(struct net *net, u32 addr,
+ 			struct tipc_mon_state *state,
+ 			int bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
++	struct tipc_monitor *mon;
+ 	struct tipc_peer *peer;
+ 
+-	if (!tipc_mon_is_active(net, mon)) {
++	rcu_read_lock();
++	mon = tipc_monitor(net, bearer_id);
++	if (!mon || !tipc_mon_is_active(net, mon)) {
+ 		state->probing = false;
+ 		state->monitoring = true;
+-		return;
++		goto out;
+ 	}
+ 
+ 	/* Used cached state if table has not changed */
+ 	if (!state->probing &&
+ 	    (state->list_gen == mon->list_gen) &&
+ 	    (state->acked_gen == mon->dom_gen))
+-		return;
++		goto out;
+ 
+ 	read_lock_bh(&mon->lock);
+ 	peer = get_peer(mon, addr);
+@@ -627,6 +661,8 @@ void tipc_mon_get_state(struct net *net, u32 addr,
+ 		state->list_gen = mon->list_gen;
+ 	}
+ 	read_unlock_bh(&mon->lock);
++out:
++	rcu_read_unlock();
+ }
+ 
+ static void mon_timeout(struct timer_list *t)
+@@ -649,11 +685,11 @@ static void mon_timeout(struct timer_list *t)
+ int tipc_mon_create(struct net *net, int bearer_id)
+ {
+ 	struct tipc_net *tn = tipc_net(net);
++	struct tipc_mon_domain *dom;
+ 	struct tipc_monitor *mon;
+ 	struct tipc_peer *self;
+-	struct tipc_mon_domain *dom;
+ 
+-	if (tn->monitors[bearer_id])
++	if (tipc_monitor_rtnl(net, bearer_id))
+ 		return 0;
+ 
+ 	mon = kzalloc_obj(*mon, GFP_ATOMIC);
+@@ -665,7 +701,6 @@ int tipc_mon_create(struct net *net, int bearer_id)
+ 		kfree(dom);
+ 		return -ENOMEM;
+ 	}
+-	tn->monitors[bearer_id] = mon;
+ 	rwlock_init(&mon->lock);
+ 	mon->net = net;
+ 	mon->peer_cnt = 1;
+@@ -678,22 +713,23 @@ int tipc_mon_create(struct net *net, int bearer_id)
+ 	timer_setup(&mon->timer, mon_timeout, 0);
+ 	mon->timer_intv = msecs_to_jiffies(MON_TIMEOUT + (tn->random & 0xffff));
+ 	mod_timer(&mon->timer, jiffies + mon->timer_intv);
++	rcu_assign_pointer(tn->monitors[bearer_id], mon);
+ 	return 0;
+ }
+ 
+ void tipc_mon_delete(struct net *net, int bearer_id)
+ {
++	struct tipc_monitor *mon = tipc_monitor_rtnl(net, bearer_id);
+ 	struct tipc_net *tn = tipc_net(net);
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
+-	struct tipc_peer *self;
+ 	struct tipc_peer *peer, *tmp;
++	struct tipc_peer *self;
+ 
+ 	if (!mon)
+ 		return;
+ 
+-	self = get_self(net, bearer_id);
+ 	write_lock_bh(&mon->lock);
+-	tn->monitors[bearer_id] = NULL;
++	RCU_INIT_POINTER(tn->monitors[bearer_id], NULL);
++	self = mon->self;
+ 	list_for_each_entry_safe(peer, tmp, &self->list, list) {
+ 		list_del(&peer->list);
+ 		hlist_del(&peer->hash);
+@@ -705,7 +741,7 @@ void tipc_mon_delete(struct net *net, int bearer_id)
+ 	timer_shutdown_sync(&mon->timer);
+ 	kfree(self->domain);
+ 	kfree(self);
+-	kfree(mon);
++	kfree_rcu(mon, rcu);
+ }
+ 
+ void tipc_mon_reinit_self(struct net *net)
+@@ -714,7 +750,7 @@ void tipc_mon_reinit_self(struct net *net)
+ 	int bearer_id;
+ 
+ 	for (bearer_id = 0; bearer_id < MAX_BEARERS; bearer_id++) {
+-		mon = tipc_monitor(net, bearer_id);
++		mon = tipc_monitor_rtnl(net, bearer_id);
+ 		if (!mon)
+ 			continue;
+ 		write_lock_bh(&mon->lock);
+@@ -800,7 +836,7 @@ msg_full:
+ int tipc_nl_add_monitor_peer(struct net *net, struct tipc_nl_msg *msg,
+ 			     u32 bearer_id, u32 *prev_node)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
++	struct tipc_monitor *mon = tipc_monitor_rtnl(net, bearer_id);
+ 	struct tipc_peer *peer;
+ 
+ 	if (!mon)
+@@ -829,7 +865,7 @@ int tipc_nl_add_monitor_peer(struct net *net, struct tipc_nl_msg *msg,
+ int __tipc_nl_add_monitor(struct net *net, struct tipc_nl_msg *msg,
+ 			  u32 bearer_id)
+ {
+-	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
++	struct tipc_monitor *mon = tipc_monitor_rtnl(net, bearer_id);
+ 	char bearer_name[TIPC_MAX_BEARER_NAME];
+ 	struct nlattr *attrs;
+ 	void *hdr;
+-- 
+2.53.0
 
