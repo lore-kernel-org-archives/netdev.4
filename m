@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979207;
-	b=MLdHVcDjnwgZjYZIDnU0/aq78t2LGu/EpCTgJAyZgLnc4/H2p0DeuDd1T9yJF1K3NR1d
-	 +eCvo8HjHlTX7SK0qCVQwtNicT00pf4ZhUjMFMUCOqoJrJ7ev8LmcuN8OW/Gbqkyo0hgd
-	 pWJPtcf+rJEkvHY+JEaSv40yYTYa0jdRFNSW+JM90fR4xG/Y9ERiaoPLtqT0uZ7HmnMex
-	 ZEYuQ+WSDdVGwgeIblO6o+NKJgFYK75vMvniOvzhVZro4o4o1zF+NGcQcIzIoCHxlGl0L
-	 Tnu1Oj4+muVI1QC0QO08NLotm6HuluYtFdP+Kh4GyekNLqDsyjiAPq3SYDm3SMW+fmA==
+	t=1797979209;
+	b=bZJQNx4Px7RquZ1M3n9pdmoLYwOTPoz9PB002+TolVzNXDiLKdqnAgsyBGK/3I6nFfOe
+	 3+TItUP/zwRXcA+LZCJMxQdAPLGU7W7uCRxVl5n4pG1gAwrU7s6cRwmo84rDb6beH2YM8
+	 NA6oODH797HIwUKtWmDcPUEdrfKL8at1LHAW2pdtbveyPzwFtcSUcLx/ya5YZcRn2YFJ+
+	 2wSzYCCM9dXb0eotSAEVslo7pj07pWPvPtFD7KxEKptQHTM9Orbz5AEn2P9zvUwH7Sr6Z
+	 OLh1F+FaNF2yzQlqt+6wnj/V7yLW+AW1l/KFX/Uy7o2OeFAUJEo++WPA3Ho2GWlkVsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=4Z2o6Dp99NWdaEuObebsiGLZd6Q2zgoN56iWcQIkIPg=;
-	b=maTzNrjK2RXDNib/5E2DWwUUEftem+Us2PVwmldcYdDGPfSMwNdVD2iHVltUk6h51YrZ
-	 17tdEUnZAPLpD8bvSIu3E3xdgQBH56NSQ8bfLWFvUpie+E5xmzAiyxW7Vazvn4IBkOLTd
-	 lTZC/JfRUPgxNoosi/BSzOA3blc62nQG0P8VXujt6YZ/mjdkpf+bLgPu6m++l5PwwGCdh
-	 37rTB6illSUshxILVSuXxBg/2EzP+rIg2HcxkFkWeq8iOmLzshCQ4AwT2dbcZAvK8WDe7
-	 NoB/bYysaCkLnq8okIQjgNldgLvUpnMVdvcHpMNP0oNOUO5v709fWjD7TkK0kyQXOuQ==
+	bh=Nk02FnzGaTFFf0EUwknUALynOv9wp2Nex0mNMovpsVw=;
+	b=F51ItBjh+6eFACDuIlZTq+2QZPEtTVfOf1cjTiQLD81xsIKHjtKNnjqOdeG0f2xz5yFw
+	 4b0BfJCCRdqeG2CrePC87RtPvXcSmmIsuW664Fouo+l+Lddijl7ZMdXfJYOYsSQOp1s/k
+	 buKutc78PDxC2ZzxGC9JFDC/7aE1VtfRhS6g3yR0A542AOd6y5F55E2l00hD6cupX1lx9
+	 VSmoIvFVrkMjzzau2Y5Fce6pBTpmJ4/rHzA3MKnkNKSmpIgJoerUGAohjLWDIOh2DQnWR
+	 izpIxw84kaEsh+IhkP+R4BcWGBZjo8bVvwza7zJfed2m4k2mqsYkMc2dveDzG+VIjQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgtM6CFP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZthlXzRm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF01606A33B;
-	Tue, 22 Dec 2026 22:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238FA606A689;
+	Tue, 22 Dec 2026 22:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgtM6CFP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4061F000DA;
-	Tue, 22 Dec 2026 22:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZthlXzRm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25EA1F000D9;
+	Tue, 22 Dec 2026 22:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797979207;
-	bh=4Z2o6Dp99NWdaEuObebsiGLZd6Q2zgoN56iWcQIkIPg=;
+	s=k20260515; t=1797979209;
+	bh=Nk02FnzGaTFFf0EUwknUALynOv9wp2Nex0mNMovpsVw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=EgtM6CFPLONEcUkS78cHwqrSgOXiYZd5OclLlxmminHCzaqOcBTNLp8yqTON3CIVH
-	 c/RDYd78oBmitCLbQh56B7BkPPXe0Wc/Zgyr9ac4H9e4FxQXl4KMH8NOTv0VUuCSML
-	 asoYhMPBYrmvq4RDuu6DwKc5BWcXRkknawNkKe95LZPxrFc7YPqaiAdoUByT92C9vg
-	 Ri7K72BGmqMbXz8te/vXsnwWE1jKhASjxIkysCAFjgvBcKarChIraagPe17HuHiJz/
-	 /hV7vL+YCV4iBhMeBSYqF8GzmKnraJUfqjknB7NsXwUkH3wO+uYRV8JlPRGU6wJ30M
-	 7GJ1eVrFXqcmw==
+	b=ZthlXzRmcum7IBn548fCJLHRJEkB5EvTzjALxWpmIxfmb1mHlGgX4tlmkfPyteO/R
+	 iCsJdkzOLkM+X8MUH95HJ1rA5vzvCi971aXh8bDRrxGSb8TZPz3+DNDAgApTPw9unb
+	 8umkHH/X1EMe6tgGFjvzRTHcdi926VixjoXCzXAi5nh1SSaqfFo3j1u3V5P6bexdJk
+	 OkkVFKXyqfvrSjyseK9UNZMCw4Mz/Zr+nAuEA+oVFOslMkQkTk0FyH/odiSqv9vBH+
+	 rHz97z1CONbzegBYw/X7byM1PuVx01PM/eDBDOiD4jk920o6OFuiodJWTDCnDRLBDX
+	 jToK44v9wB6Ew==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FA913808236;
-	Tue, 22 Dec 2026 22:40:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D5F3808236;
+	Tue, 22 Dec 2026 22:40:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] pfkey: fix kernel stack leak in pfkey_migrate()
+Subject: Re: [PATCH net] net: dsa: mt7530: refresh port isolation when joining
+ a bridge
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179797920599.1323545.13252342362740383099.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 22:40:05 +0000
-References: <20261217002257.1526923-1-kuba@kernel.org>
-In-Reply-To: <20261217002257.1526923-1-kuba@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@google.com,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- bsdhenrymartin@gmail.com, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, willemb@google.com,
- shinta.sugimoto@ericsson.com, nakam@linux-ipv6.org, yoshfuji@linux-ipv6.org,
- arno@natisbad.org, ipsec@lists.linux.dev
+ <179797920750.1323545.8970761003699350866.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 22:40:07 +0000
+References: <20261215-mt7530-isolation-v1-1-d7a116ad41fc@gmail.com>
+In-Reply-To: <20261215-mt7530-isolation-v1-1-d7a116ad41fc@gmail.com>
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, arinc.unal@arinc9.com,
+ wojciech.drewek@intel.com, mschiffer@universe-factory.net,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 16 Dec 2026 16:22:57 -0800 you wrote:
-> pfkey_migrate() fills the on-stack m[] and k from PF_KEY sockaddrs.
-> For AF_INET pfkey_sockaddr_extract() writes only the first 4 bytes of
-> each 16-byte xfrm_address_t, leaving the rest as stack garbage, while
-> xfrm_migrate() passes the addresses on whole. They reach user space
-> in the XFRM_MSG_MIGRATE multicast to XFRMNLGRP_MIGRATE listeners (the
-> kmaddress and every m[] entry), and in GETSA and GETPOLICY dumps of
-> the migrated SA and policy template.
+On Tue, 15 Dec 2026 13:20:57 +0000 you wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
+> 
+> After two isolated ports leave a bridge, their cached isolation
+> flags survive. Enslaving them again with default bridge port flags
+> still leaves each peer out of the other's forwarding matrix. DSA
+> does not include BR_ISOLATED in the flags it inherits or clears.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] pfkey: fix kernel stack leak in pfkey_migrate()
-    https://git.kernel.org/netdev/net/c/ae2e00d8debd
+  - [net] net: dsa: mt7530: refresh port isolation when joining a bridge
+    https://git.kernel.org/netdev/net/c/533fe0736cb2
 
 You are awesome, thank you!
 -- 
