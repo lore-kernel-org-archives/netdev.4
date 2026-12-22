@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966603;
-	b=3Bk/5LstemHiX8gbDokLBNflpCRnl58Y23lq7jLxIwDAqaR2Nh4osr92BVZIzDEhPGYV
-	 95Iure9mOgQddm02mh8G620fqalUWcsxSQIlCu0Uz5peDYV55ITIwhxlfCypg/Bqh+T6t
-	 yIQRoPRbVr3uN2F/8G9gS6gQzXi10Ee8dpCZM4FEqqDR3SVGWcJLndN6ri044idmKoTWT
-	 Um+Nx4wuoRgjM9Et2azXM0co0pbhflEBS4K3+J3Iiu0zvcgGbwQegJu/CYhtdJDEQJMCD
-	 6/E/jLQAbJFSMY48BWn6ldzTQkaZR2nl56hpnGL1MEJi9d70StQzbjlzjZDOsHF+Rdw==
+	t=1797966604;
+	b=s0TKDHFvP1E5daeJ6UyISMQMqx+n1z+Hi5gguP6TJ2ljMf82gGliskqFlrwt0NvkwMBA
+	 Guar9OpF1LomZMRoEFNPZ1ruvs30cQ1iS3f2a+Nsu3WHBJi1ss1Si4vKpZMqo4Cvx2BBQ
+	 UdThllHM4lZiRn6Vq4BLQip7wWleomFs2wi4eO9mEZ0Tn5E146gb9VwXf9ZfhXSQ7CaTY
+	 Nix/EICMTNvFYXV9kRglI9Oy67F9UTmD/7ezaGgsPwMDTdImEf0eUQku8P87KiKu/WIrn
+	 1TR89sv2gneqhyIgBTfCAuD4lVo2HPBgyikkMZkhBmqSmlnZFKvVLZeFON4SVM9+r5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966603;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966604;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+KA57Scy7JxC+OpVV7xjy9p/YpFa2dkrBShLLF9JlaY=;
-	b=AwHiF1NJKjGZFxoFA/IBWLjXF2ZeY2XVK7RYaMA0mQP6l7xnrFyM+6j33Lq7YX533Dw2
-	 HixZYGbuYZZP9TempsHQLx8wDTHJDGpdNS2TtRf19W4yJhlE93+w7Yw8CuYJzW626WM0T
-	 LpsiCS226dYAk4O/fD5+9ngR1TXRwSInVekEAO6WaaIa9/q2h7iAf1jboG6Y56iGTw7fp
-	 mwOzScC9Gvo5Hp66kasCfsIVwmG+iXG9FM73wL1ag8y5JM3d5D7JujfewZl2LeSyQtI6Z
-	 S15eynDd1xyzJlU/DIPiHS7ri93D0Dl8tDMWy+e3ZRDGB7X13aHojBeK0XKz4A33x2A==
+	bh=Bj05vwD5joXV82lDHU1olvDpBh6EdfupDPu8RcIYZWk=;
+	b=4KV46uRFlc7acHxk0YPN41ty/ym6W6cIvCZ45oyvHwfo9LuGdGUNPbdbOyJ0AHJ/dD7j
+	 WZdKF6TW/BOB1f0OnzXJ9zrnKUVeL8Ugn4eAT2ghn0jeezOxpW2g/uwyXlfpx9+hcue9p
+	 U9QQ2LLCsSSmhnMdnZrRb2Hr+qHWVH425nJVGKKn9eFMAVui43R7FQR3on1izINPeAVo7
+	 ia6h8lH8/ama3ZsD8ynySk+6fV7LElNXFVKHWnxk5277lXtM0IhZmGTSjXLbhCcMXlN6j
+	 6HeU07mAOREh5rKpnSPc/z8sQrJjr5y3pL4nSb5HvkOjStgABOF772zacCBIFjvtC8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EFgn1MI1;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="b/clEWLc";
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8A3606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF250606A697
 	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 19:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B8A3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF250606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EFgn1MI1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797966604; x=1829502604;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=+KA57Scy7JxC+OpVV7xjy9p/YpFa2dkrBShLLF9JlaY=;
-  b=EFgn1MI1lgCXK5Z53XjBmf1o25BnSV1THqYieYExUSOhrEQ9lJJUW9qO
-   56kYMNc9reYTpRnHkZzruWjghqq7xGELPZn9cI81aPa+KL2Ib7yOwcU+P
-   o9F7X0geXesW0TpUr/tT/vSE/LWc9AmpH8y9pliBQvxPaqU5a7UT66rrj
-   1gGhcJS9LAWDXGsk45G7M61uKle4R0V3YX1rmwI3weHIgCdn21z/lXIxC
-   GvxlnXrom1hlLgIMD3tm5y3KUMxgGpFTJXml4+klUg2bH0HhdFWSEGL4x
-   +B9olB8iFzAPz5JQN28sw1ncZELExLnYA1Y+1C3HJ7L7SdrYKpIfUJS1M
-   Q==;
-X-CSE-ConnectionGUID: y+k2WrzQQdu90d/G6DjVWw==
-X-CSE-MsgGUID: VObAuEoVT3CUK/+6CDijJw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7098754"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7098754"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:10:02 -0800
-X-CSE-ConnectionGUID: zX12lDNURUKk6UW9iCyRdg==
-X-CSE-MsgGUID: w6Ndc1CKTD+UsAlRZQpAxw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19000280"
-Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by orviesa003.jf.intel.com with ESMTP; 22 Dec 2026 11:10:01 -0800
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	willemb@google.com,
-	netdev@vger.kernel.org
-Cc: Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	anthony.l.nguyen@intel.com,
-	tactii@gmail.com,
-	andrebrait@gmail.com,
-	ivan.fedyunin@gmail.com
-Subject: [PATCH net 5/6] e1000e: introduce new board type for Nova Lake PCH
-Date: Tue, 22 Dec 2026 11:09:52 -0800
-Message-ID: <20261222190954.3459950-6-anthony.l.nguyen@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
-References: <20261222190954.3459950-1-anthony.l.nguyen@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=b/clEWLc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797966600; x=1798225800;
+	bh=Bj05vwD5joXV82lDHU1olvDpBh6EdfupDPu8RcIYZWk=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=b/clEWLcmhRN49joEnxrzIXHt01rJrd4NXUPOez4AD7aojWbHxCDskg/J6tmMBZmi
+	 CncjdRoja3sGpSbKIQoZM01rbdZzbrimwAh7vnO5lPycZ1bPR3Fjf8H/yyY6riwTCP
+	 bDc+CzEc8ONYZYD4AqznuasIf6HkiS0brN0ZReppbu1Fx/iCNoI36APfZVTkOf2JCl
+	 lgujDbAG7w23WNLG/KDbjOYxUZlMPxpcarIsKN0EaLSTxKi6dbKBNIJHJeyERnnWgx
+	 PZtxmXLd+DWMW6F9XFm2rRwL5aHj1G3Bx2RCdNPC/qzmRpX5uReexx+9oyykNYmBnm
+	 tBoid6uhmDxqw==
+Date: Tue, 22 Dec 2026 19:09:52 +0000
+To: netdev@vger.kernel.org
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: bpf@vger.kernel.org, andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me, stefano.salsano@uniroma2.it, hangbin.liu@linux.dev
+Subject: [PATCH net v2 1/2] seg6: fix IPv6 receive state after BPF End.DT6 decapsulation
+Message-ID: <20261222190943.162435-1-leegun25@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 6a5767a6ac6f2222ae6f888fa43fca288851d5a3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,152 +61,170 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Dima Ruinskiy <dima.ruinskiy@intel.com>
+The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
+headers but leaves IP6CB(skb) containing offsets and flags from the
+outer packet. It also leaves the transport header at the network header.
+As a result, upper-layer protocol handlers can interpret the inner IPv6
+header as a transport header.
 
-Commit 1fe4f45ea461 ("e1000e: Add support for the next LOM generation")
-introduced the e1000_pch_nvp MAC type and related device IDs. However,
-without a new board type, the device IDs were not associated with the
-correct MAC type.
+An outer packet with Hop-by-Hop, Destination Options and an SRH reaches
+a local End.BPF SID through ipv6_rthdr_rcv(), lwtunnel_input() and
+seg6_local_input(). The BPF program calls bpf_lwt_seg6_action() with
+SEG6_LOCAL_ACTION_END_DT6, which decapsulates the inner multicast
+packet. After End.BPF returns, dst_input() follows the non-loopback
+multicast route selected by seg6_lookup_nexthop() to ip6_mc_input();
+local delivery then calls ip6_input(), ip6_input_finish() and
+ip6_protocol_deliver_rcu(). The last function reads
+skb_network_header(skb)[nhoff] using the stale nhoff relative to the
+inner IPv6 header, beyond the skb head.
 
-Fix this by introducing a new board type, to distinguish between Nova Lake
-and previous generations of LAN devices. This allows limiting specific
-configuration flows to their respective device families. For example -
-the PHY access retry workaround, the PLL clock gate timeout change and the
-forced 38400KHz system clock (SYSCFI).
+KASAN reports on 7.4.0-rc7-g9e74372f2d5d:
 
-Additionally, remap device IDs 0x5510 and 0x5511 to the new board type.
-These IDs were originally reserved to Lunar Lake LAN, but never used in
-the field and reallocated to Nova Lake platforms.
+  BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu+0x123d/0x1270
+  Read of size 1 at addr ffff8880099210a0 by task poc/2069
+  Call Trace:
+   <IRQ>
+   ip6_protocol_deliver_rcu+0x123d/0x1270
+   ip6_input_finish+0x1db/0x3b0
+   ip6_input+0xd1/0x210
+   ip6_mc_input+0x355/0x990
+   input_action_end_bpf+0xc63/0xda0
+   seg6_local_input_core.isra.0+0xe3/0x1f0
+   seg6_local_input+0xc4/0x3c0
+   lwtunnel_input+0x258/0x360
+   ipv6_rthdr_rcv+0x4a6f/0x5aa0
 
-Fixes: 1fe4f45ea461 ("e1000e: Add support for the next LOM generation")
-Signed-off-by: Dima Ruinskiy <dima.ruinskiy@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
+fixed this issue in decap_and_validate(), but does not cover End.BPF.
+
+Record End.DT6 decapsulation in the per-CPU SEG6 BPF state and reset
+IP6CB after the BPF program returns, since bpf_prog_run_save_cb() can
+restore stale control block fields.
+
+Extract the IP6CB initialization from decap_and_validate() into
+seg6_reset_ip6cb() and reuse it in the End.BPF path, preserving iif and
+IP6SKB_L3SLAVE. Clear reset_ip6cb at each End.BPF entry.
+
+Set the transport header to sizeof(struct ipv6hdr) after decapsulation,
+as in the native End.DT6 path.
+
+Found during an LLM-assisted code review. Reproduced on v7.4-rc7
+and net/main (8092f60a2062) with KASAN and VRF enabled, without
+kernel modifications or fault injection.
+
+On patched net/main, local delivery completed without a KASAN
+report. Both lwt_seg6local subtests passed.
+
+Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper=
+")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
 ---
- drivers/net/ethernet/intel/e1000e/e1000.h   |  4 +++-
- drivers/net/ethernet/intel/e1000e/hw.h      |  4 ++--
- drivers/net/ethernet/intel/e1000e/ich8lan.c | 20 ++++++++++++++++++++
- drivers/net/ethernet/intel/e1000e/netdev.c  | 17 +++++++++--------
- 4 files changed, 34 insertions(+), 11 deletions(-)
+Changes in v2:
+- Fix the transport header offset.
+- Add a UDP local-delivery regression test.
+- Document the local delivery path and include the KASAN trace.
+- Rebase onto net/main (8092f60a2062).
+- Drop the v1 Reviewed-by tag due to code changes.
 
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 704284188f23..b662ff2b715f 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -118,7 +118,8 @@ enum e1000_boards {
- 	board_pch_tgp,
- 	board_pch_adp,
- 	board_pch_mtp,
--	board_pch_ptp
-+	board_pch_ptp,
-+	board_pch_nvp
+v1: https://lore.kernel.org/netdev/179755031766.264047.2738421551197204319@=
+proton.me/
+
+ include/net/seg6_local.h |  1 +
+ net/core/filter.c        |  3 ++-
+ net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
+ 3 files changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
+index 888c1ce6f..0431b2797 100644
+--- a/include/net/seg6_local.h
++++ b/include/net/seg6_local.h
+@@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
+ =09struct ipv6_sr_hdr *srh;
+ =09u16 hdrlen;
+ =09bool valid;
++=09bool reset_ip6cb;
  };
- 
- struct e1000_ps_page {
-@@ -530,6 +531,7 @@ extern const struct e1000_info e1000_pch_tgp_info;
- extern const struct e1000_info e1000_pch_adp_info;
- extern const struct e1000_info e1000_pch_mtp_info;
- extern const struct e1000_info e1000_pch_ptp_info;
-+extern const struct e1000_info e1000_pch_nvp_info;
- extern const struct e1000_info e1000_es2_info;
- 
- void e1000e_ptp_init(struct e1000_adapter *adapter);
-diff --git a/drivers/net/ethernet/intel/e1000e/hw.h b/drivers/net/ethernet/intel/e1000e/hw.h
-index c7ac599e5a7a..259b5fb8dda7 100644
---- a/drivers/net/ethernet/intel/e1000e/hw.h
-+++ b/drivers/net/ethernet/intel/e1000e/hw.h
-@@ -112,14 +112,14 @@ struct e1000_hw;
- #define E1000_DEV_ID_PCH_ADP_I219_V19		0x550D
- #define E1000_DEV_ID_PCH_LNP_I219_LM20		0x550E
- #define E1000_DEV_ID_PCH_LNP_I219_V20		0x550F
--#define E1000_DEV_ID_PCH_LNP_I219_LM21		0x5510
--#define E1000_DEV_ID_PCH_LNP_I219_V21		0x5511
- #define E1000_DEV_ID_PCH_ARL_I219_LM24		0x57A0
- #define E1000_DEV_ID_PCH_ARL_I219_V24		0x57A1
- #define E1000_DEV_ID_PCH_PTP_I219_LM25		0x57B3
- #define E1000_DEV_ID_PCH_PTP_I219_V25		0x57B4
- #define E1000_DEV_ID_PCH_PTP_I219_LM27		0x57B7
- #define E1000_DEV_ID_PCH_PTP_I219_V27		0x57B8
-+#define E1000_DEV_ID_PCH_NVL_I219_LM28		0x5510
-+#define E1000_DEV_ID_PCH_NVL_I219_V28		0x5511
- #define E1000_DEV_ID_PCH_NVL_I219_LM29		0x57B9
- #define E1000_DEV_ID_PCH_NVL_I219_V29		0x57BA
- 
-diff --git a/drivers/net/ethernet/intel/e1000e/ich8lan.c b/drivers/net/ethernet/intel/e1000e/ich8lan.c
-index aa90e0ce8aca..01201a3f49f8 100644
---- a/drivers/net/ethernet/intel/e1000e/ich8lan.c
-+++ b/drivers/net/ethernet/intel/e1000e/ich8lan.c
-@@ -6240,3 +6240,23 @@ const struct e1000_info e1000_pch_ptp_info = {
- 	.phy_ops		= &ich8_phy_ops,
- 	.nvm_ops		= &spt_nvm_ops,
- };
+=20
+ DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4e1e1b710..f8b8542dd 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -7176,8 +7176,9 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb=
+,
+ =09=09__skb_pull(skb, hdroff);
+ =09=09skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
+ =09=09skb_reset_network_header(skb);
+-=09=09skb_reset_transport_header(skb);
++=09=09skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+ =09=09skb->encapsulation =3D 0;
++=09=09srh_state->reset_ip6cb =3D true;
+=20
+ =09=09bpf_compute_data_pointers(skb);
+ =09=09bpf_update_srh_state(skb);
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index 27157a445..306a5a1d9 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct=
+ sk_buff *skb)
+ =09return srh;
+ }
+=20
++static void seg6_reset_ip6cb(struct sk_buff *skb)
++{
++=09bool l3slave =3D ipv6_l3mdev_skb(IP6CB(skb)->flags);
++=09int iif =3D IP6CB(skb)->iif;
 +
-+const struct e1000_info e1000_pch_nvp_info = {
-+	.mac			= e1000_pch_nvp,
-+	.flags			= FLAG_IS_ICH
-+				  | FLAG_HAS_WOL
-+				  | FLAG_HAS_HW_TIMESTAMP
-+				  | FLAG_HAS_CTRLEXT_ON_LOAD
-+				  | FLAG_HAS_AMT
-+				  | FLAG_HAS_FLASH
-+				  | FLAG_HAS_JUMBO_FRAMES
-+				  | FLAG_APME_IN_WUC,
-+	.flags2			= FLAG2_HAS_PHY_STATS
-+				  | FLAG2_HAS_EEE,
-+	.pba			= 26,
-+	.max_hw_frame_size	= 9022,
-+	.get_variants		= e1000_get_variants_ich8lan,
-+	.mac_ops		= &ich8_mac_ops,
-+	.phy_ops		= &ich8_phy_ops,
-+	.nvm_ops		= &spt_nvm_ops,
-+};
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 4bab059dff24..4a90caf624fc 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -57,6 +57,7 @@ static const struct e1000_info *e1000_info_tbl[] = {
- 	[board_pch_adp]		= &e1000_pch_adp_info,
- 	[board_pch_mtp]		= &e1000_pch_mtp_info,
- 	[board_pch_ptp]		= &e1000_pch_ptp_info,
-+	[board_pch_nvp]		= &e1000_pch_nvp_info,
- };
- 
- static const struct dmi_system_id disable_k1_list[] = {
-@@ -8195,12 +8196,6 @@ static const struct pci_device_id e1000_pci_tbl[] = {
- 	}, {
- 		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_LNP_I219_V20),
- 		.driver_data = board_pch_mtp,
--	}, {
--		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_LNP_I219_LM21),
--		.driver_data = board_pch_mtp,
--	}, {
--		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_LNP_I219_V21),
--		.driver_data = board_pch_mtp,
- 	}, {
- 		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_ARL_I219_LM24),
- 		.driver_data = board_pch_mtp,
-@@ -8219,12 +8214,18 @@ static const struct pci_device_id e1000_pci_tbl[] = {
- 	}, {
- 		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_PTP_I219_V27),
- 		.driver_data = board_pch_ptp,
-+	}, {
-+		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_NVL_I219_LM28),
-+		.driver_data = board_pch_nvp,
-+	}, {
-+		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_NVL_I219_V28),
-+		.driver_data = board_pch_nvp,
- 	}, {
- 		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_NVL_I219_LM29),
--		.driver_data = board_pch_ptp,
-+		.driver_data = board_pch_nvp,
- 	}, {
- 		PCI_VDEVICE(INTEL, E1000_DEV_ID_PCH_NVL_I219_V29),
--		.driver_data = board_pch_ptp
-+		.driver_data = board_pch_nvp
- 	},
- 
- 	{ }	/* terminate list */
--- 
-2.47.1
++=09memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
++=09IP6CB(skb)->iif =3D iif;
++=09IP6CB(skb)->nhoff =3D offsetof(struct ipv6hdr, nexthdr);
++=09if (l3slave)
++=09=09IP6CB(skb)->flags |=3D IP6SKB_L3SLAVE;
++}
++
+ static bool decap_and_validate(struct sk_buff *skb, int proto)
+ {
+ =09struct ipv6_sr_hdr *srh;
+@@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, in=
+t proto)
+ =09=09if (l3slave)
+ =09=09=09IPCB(skb)->flags |=3D IPSKB_L3SLAVE;
+ =09} else if (proto =3D=3D IPPROTO_IPV6) {
+-=09=09bool l3slave =3D ipv6_l3mdev_skb(IP6CB(skb)->flags);
+-=09=09int iif =3D IP6CB(skb)->iif;
+-
+-=09=09memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
+-=09=09IP6CB(skb)->iif =3D iif;
+-=09=09IP6CB(skb)->nhoff =3D offsetof(struct ipv6hdr, nexthdr);
+-=09=09if (l3slave)
+-=09=09=09IP6CB(skb)->flags |=3D IP6SKB_L3SLAVE;
++=09=09seg6_reset_ip6cb(skb);
+ =09}
+=20
+ =09return true;
+@@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
+ =09srh_state->srh =3D srh;
+ =09srh_state->hdrlen =3D srh->hdrlen << 3;
+ =09srh_state->valid =3D true;
++=09srh_state->reset_ip6cb =3D false;
+=20
+ =09rcu_read_lock();
+ =09bpf_compute_data_pointers(skb);
+@@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
+=20
+ =09if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
+ =09=09goto drop;
++=09if (srh_state->reset_ip6cb)
++=09=09seg6_reset_ip6cb(skb);
+ =09local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
+=20
+ =09if (ret !=3D BPF_REDIRECT)
+
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+--=20
+2.56.1
 
