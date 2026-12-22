@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939089;
-	b=ZHwV9KXY4tSXNaFnHtAfmHBf8JF47oAcTwX2m6n5cNzpOA7dfVhISpp4qgb/TIVez+/0
-	 0yz7TfSVpHTz3v7YrhDxUAUht+jaYfBrr2dmBPmUKav7IlJBAeJdIOWS3Ah4SNtHdeIjG
-	 ieDq7kwbm1h3JWtligLublh8Ryr53/5blbqv4zOPuRDQfS2QxU6Pk9rK+ILwGM/g5/Yfh
-	 fnnzLrhKtnld+61lVLqF0gPRnZjJqkQW9RpgOZSa+jyEZM69niQew7S4nruEDp9mMQg4c
-	 TJGJb1Y1FHSsTGTOJmYjHBwlYacnlEytfK1pNG0MsZkBvwWyHr+8oODUUYIHmXErjmw==
+	t=1797939210;
+	b=szYVVj5XVW1ZrAIhSGl/hi4GXHtiBOYKWTDplyb6u1q6i8AT5pcUqrO7yGo9L7CJC61H
+	 SmFlbdGcV915ecMQAMFPt0P84UD0us0wd0TNLmHOmnzoR9TRr9pjMK42Sa9hwdwwuurHb
+	 wDMKbD7wx0hshRweiu7lXt6VOC9gU5GSP6LAHE/8QShK+evB2NTI7b6gsz9Mu+swmfr+G
+	 6sBJB6fiP4rDMlt2RFkEaUdFLFDzc8C58QpnN7FFUql9GYhwSUbTNqgmZeVs/7I+XJKfo
+	 P2dFA2P/vkqvsLgj56z1xl3yZ8jhQDMxz13mje8DUEVvRYIZyyx1Pcs3MWKnc2mAgfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939089;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=MYQgtrZ6UfUVqXok5hqHWhcVm/JhkgwAIT5WFfRFzdE=;
-	b=hz8AnrIilAtxHPDrRg8Mv83nXuTT95MAS2vNUFBAftg2Jy+dPLQXm4fCZaF8dbgnlyX4
-	 VoiRWdCsQwfkrZ874SjdYjyAHLOkAPp/6qFDm/4nF70zgjZUCmnbNkyXnHjFR4RR5IR2Z
-	 oOu9/sS6ka1iWNpiTd6Ksuil2Rm32csoq4pI8Dy3Ipr4spS6nNk+1+bURl0T3kDYv9Jm0
-	 H8EbR2XitLFJcc8adaxKKe4xFUcKoLNAGVkV6ix7yZHUY6jgkD3TEDwHAegZTzGU8SQbb
-	 2GAZtiXeLpJN4jpE7MHkQoZC3Hup1Egisnb8UDiFASt88Xyz4Uhv+n0HjVENYPqfcfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939210;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MHfTMtK8iZlemNCKOgNdlISce8G6zhCcoohXdEty7B0=;
+	b=5pgqPlFR2dJ0p4i1MFJWU3jiKpmm5P4z0c4xsK6RPHIwZ20k2GAeHdrbH+Op9pLDMCU0
+	 d+B6fuK6LdniPxxL8xRVqf0fOspSZCAu2JSg8nUHDmixKDDTnpq5bykpJVDcHRfyThn2q
+	 jBCyAASpDjKJcj1b5/0k8wnGW3dj7OXHEr4QRuahSXoz5uRtRKOEVMrIDvUiM1ygXug3a
+	 TO49qzAQlrqeCPc2E8up3ZvIukB64kMZyZRjhZyaO9oyCtHmMSA8eBB+RI0vwcm7x9cru
+	 k9JDgqcD/PID4LXbsGSSJVLiIiFoiL/iZTurMxZnSv8QIfemRE5mFDFcWJcsvDiSAwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UH3zkgfa;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=gtnZBNn1;
+	arc=none smtp.remote-ip=93.77.172.86
+Received: from forward501e.mail.yandex.net (forward501e.mail.yandex.net [93.77.172.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3230606A334;
-	Tue, 22 Dec 2026 11:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3230606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE02F606A334;
+	Tue, 22 Dec 2026 11:33:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE02F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UH3zkgfa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MY
-	QgtrZ6UfUVqXok5hqHWhcVm/JhkgwAIT5WFfRFzdE=; b=UH3zkgfaVIl1Dl3BAy
-	7yNc1vggLcVhxc/X4x5ktLvl2pV0DkBc735+//F3Y5ujuySL98qriTn9tng165WU
-	aYq4YZqHs2CqjxNA2CtQg/THhujnMhiBOqEM+WzQDYB4GdmFb39tC9X2PrBmdP5N
-	fxWKIbfMHaXY7krrdolFJJUv0=
-Received: from GHT-5854251031.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnD0FeXypraFUZQw--.42683S4;
-	Tue, 22 Dec 2026 19:30:41 +0800 (CST)
-From: Wanquan Zhong <zwq2226404116@163.com>
-To: mhi@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org
-Cc: Wanquan Zhong <zwq2226404116@163.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH v11 2/2] net: wwan: mhi_wwan_ctrl: add ADB channel support
-Date: Tue, 22 Dec 2026 19:30:37 +0800
-Message-ID: <9e42a35667d41298ee4eeebaa2ece52c040070b2.1797938360.git.zwq2226404116@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797938360.git.zwq2226404116@163.com>
-References: <cover.1797938360.git.zwq2226404116@163.com>
+	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=gtnZBNn1
+Received: from mail-nwsmtp-smtp-production-main-78 (mail-nwsmtp-smtp-production-main-78.yp-c.yandex.net)
+	by forward501e.mail.yandex.net (postfix) with ESMTPS id D231AC00E6;
+	Tue, 22 Dec 2026 14:33:18 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-78 with ESMTPSA id CXdxq8weZqM0-t0RflXg7;
+	Tue, 22 Dec 2026 14:33:17 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1797939197; bh=MHfTMtK8iZlemNCKOgNdlISce8G6zhCcoohXdEty7B0=;
+	h=From:In-Reply-To:Cc:Date:References:To:Subject:Message-ID;
+	b=gtnZBNn1k7DSYDtcg+KQFpCodLlHaSNlz8by8voCAl1rlu+LLh1VApoBCqTFtIvIt
+	 tZK+kHTjj1Wac6zm4IaYj+JtT1mMm4/ybQvyDsGI1BxXB0HD9k4s5lkQ+EuaBhS/2W
+	 2i9ypJ0miy1lwKT+1FKpA2XJPVMzjWw9MhB53Sv0=
+Authentication-Results: mail-nwsmtp-smtp-production-main-78; dkim=pass header.i=@yandex.ru
+Message-ID: <dd66f5f6-8fd5-4615-b53e-d356b4b1ef74@yandex.ru>
+Date: Tue, 22 Dec 2026 14:33:11 +0300
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,35 +58,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RESEND PATCH v2] nfc: nfcmrvl: fix skb leak in
+ nfcmrvl_usb_nci_send()
+To: =?UTF-8?B?QmlsYWwgWWF6xLFjxLFvxJ9sdQ==?= <ahmetbilalyazicioglu@gmail.com>
+Cc: David Heidelberg <david@ixit.cz>,
+ Jinning Zhang <25031212117@stu.xidian.edu.cn>, Bin Yu <byu@xidian.edu.cn>,
+ Haoli Zhang <26031212468@stu.xidian.edu.cn>, oe-linux-nfc@lists.linux.dev,
+ lvc-project@linuxtesting.org, linux-usb@vger.kernel.org,
+ netdev@vger.kernel.org, syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
+References: <20261221135756.427301-1-dmantipov@yandex.ru>
+ <20261222102806.95399-1-ahmetbilalyazicioglu@gmail.com>
+Content-Language: en-US
+From: Dmitry Antipov <dmantipov@yandex.ru>
+In-Reply-To: <20261222102806.95399-1-ahmetbilalyazicioglu@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD0FeXypraFUZQw--.42683S4
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Jw1UJF1kWF47Xw48Cw48Zwb_yoWfZFbEg3
-	4kXF9rJrW3Ja48CrsruF43urWft3W0qF1kXFn3trZavry7XFy7W3WkZrs8tr90kr17uF9r
-	urnrWayFy34ftjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_2Nt7UUUUU==
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC8wFVrGsqX2EVSgAA3r
 
-Bind the MHI "ADB" channel to WWAN_PORT_ADB so userspace can access the
-ADB port through the wwan subsystem.
+On 12/22/26 1:28 PM, Bilal Yazıcıoğlu wrote:
 
-Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- drivers/net/wwan/mhi_wwan_ctrl.c | 1 +
- 1 file changed, 1 insertion(+)
+> Both issues have already been addressed by the following commits in
+> net-next:
+> 
+> bf93be237fda ("nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors")
+> 301cd3d24c24 ("nfc: nfcmrvl: drop tx_in_flight when URB submission fails")
+> 
+> Your patch therefore no longer applies on top of net-next.
+> 
+> Could you check whether these commits also fix the issue reported
+> by syzbot using its reproducer?
 
-diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
-index a31d8540fbb8..50a3a940357b 100644
---- a/drivers/net/wwan/mhi_wwan_ctrl.c
-+++ b/drivers/net/wwan/mhi_wwan_ctrl.c
-@@ -263,6 +263,7 @@ static const struct mhi_device_id mhi_wwan_ctrl_match_table[] = {
- 	{ .chan = "DIAG", .driver_data = WWAN_PORT_QCDM },
- 	{ .chan = "FIREHOSE", .driver_data = WWAN_PORT_FIREHOSE },
- 	{ .chan = "NMEA", .driver_data = WWAN_PORT_NMEA },
-+	{ .chan = "ADB", .driver_data = WWAN_PORT_ADB },
- 	{},
- };
- MODULE_DEVICE_TABLE(mhi, mhi_wwan_ctrl_match_table);
--- 
-2.53.0
+Yes, these two fixes this leak as well.
+
+BTW get_maintainer.pl seems says nothing about netdev while
+looking at patch that touches anything under drivers/nfc.
+
+Dmitry
 
