@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976432;
-	b=lqQ1MQ5UwqzoS6q++DuWGVU43Z3YsJQ+aRdjd9ohxlrzW6qhxHz/DqV2QXObPOhbfQ4x
-	 jfSeRNgEFYBJxiWt39d5pcQhFgAB/h+MGgG5hW1U9Sgyr7OWdTscKUt1SNQ4zvthQvCz1
-	 ny5p5xmVidQ2kreH5DLbTXxoBIAvBSa5GKxAJtJslHqB2BJ7FHXrqgfW67OaVkRWU8ewM
-	 MtYW9YXD0PaLBVBgr68NY6gNZnTprQagnhpFCTW5dtXmrpNj2EG7iZpwDY5/I1gyXyTwQ
-	 lxulYUk5XbxcV7GjTBmi1ufxWJPi2pv0Fem+/slKau9gmirt5lKfOnpWZPlva9plUPA==
+	t=1797976438;
+	b=Jw9oxRfc5mk4EVjF5I43lWfA2VMtBsiHeBWA10vQg/rKeiaH/J4CPyFCdxUH/SU9iCou
+	 xps1y5pHVZp/kcqhtxOnMh3KqzBLxBpxTsVWvsNRmjPzDIrCjNoHVKjYMtPGrwtOx0Zv/
+	 Gyi5vn+Djg7Pd7Lk87SkCMBNeEUi54TSS9i41MiQIXetcgJwGN1Y6VBElizzggSRdUtf5
+	 j3rYab6J3XXAe8J6JF9T7daz5+ixnKYJYDJY76EIK2G7q1I4mwxbzMJU+SRshwvfDaM3r
+	 e2lQOGdW9vT2Ga+atZw0rrEk/B+iG3CyQKwb5HkBmojemHR9CtstJbZHTU2w6Z2ukUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976432;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PhVw2KPl4fp5JfbSdqPLc4FiGwvoObFrfr/ovwl8ZtU=;
-	b=niQdD+SaTki0TjF5I6h3lJ7o5IMIAsc9EcqJycuTPaxrEq3Hr3VKraWO4SquVPG2nWr4
-	 fjdxPYduyUKiKVbERxnmx/L/VwIYdOMU1rn0kiRI7t+KE5k5777CtPz6UdnAgxJ0tC2Ut
-	 aX0RVrcHIMu2lSkU3N7ZuUlEwCwxGAhGA6CaD7E1DS692n1lIYBvWdy1z8D/JBMUzzaDB
-	 +SDsWqYtXB2l5h6v9cLvX+q2k5LKE26g7jtEHgWezBoH+BDKS7u1G4fEBh21XEvmikMN6
-	 5vip/Q8OVejN9Cca+0EiyUqEFSy2aHDxLCU+g5JHKZHn6lECBkLpbqKTvlAii94jeTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976438;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YRrNLmWXdSXDiA59qkWUAl4ThtYZ+K/7P2Ld3tcaYpk=;
+	b=n4SbdH1mm79BYUxJyL34hfy6LHT3gn7xFYtFnjewoUY2B7bzIHbgNr2BWSs+p3JsSN1S
+	 w2gdwQciYF5Ho9Vn9I7Q366FVSJKNV1S2+ZNiN3bDE1Z4oXtg2ReAFHoP+90OPfV0KT9/
+	 WLxcI9tpST9Qaan8NuikUxNTiF68fM5yb30JK0s+RgeDeD5NZt0ixn7BTjZjIJUWXz1aY
+	 2rlaGqlUcDy2VgHgqXpNmBnrBJuz/v5Yzra7MI606vvp2DQZwgdPDcTwCNL2btaKGhjIT
+	 NohIjYeAjUtab3pkv47xECJaCcwtcI9GLlaVmHc2RWWdTpfQAk9i+sKfdaSvmvdpBmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ULU3w3gD;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GoJfchcA;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E7606A336
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 718E7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB5BB606A338
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB5BB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ULU3w3gD
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efa69d4cc1so860661f8f.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 13:53:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797976431; x=1798581231; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PhVw2KPl4fp5JfbSdqPLc4FiGwvoObFrfr/ovwl8ZtU=;
-        b=ULU3w3gDHtTS3PFisAqAEJkauZf65pVQP1kjarSYf3bSHMhjhfDDbKztA+RPXU8DNh
-         +KLVISSMvxZKCY4AsRl+urmuPDJdGzUhUj8QTtpqH9E/GULHB/B1AEztLc72CnkUz6q0
-         D4PC6X7xft0mqNZ0ACo9Tp6aI1zcZnHnjCSenADmClUNR/0nhMIeWg6FIb1Zn6r7IZ1s
-         6yq3mvVjPDrY/L/H72y3DSQ2d8fh/V5YRg4O3W/1L7vfKON8pipKqa+TIbFFYaP7lrt6
-         Q7HRamEiyj5EieyXoRexS/Gh4WHNtyWNIWBOck7Vv6accIqx5aFDKXqLgbkiuBLfNpYD
-         j4Zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976431; x=1798581231;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PhVw2KPl4fp5JfbSdqPLc4FiGwvoObFrfr/ovwl8ZtU=;
-        b=KQX/g2VzKGcUV2l2/5U4Nn0SNdq8zkVswuKqmDQXlGgnw3xQT9pF6xgZpvCz/zYYjk
-         SozU8z2OIFLBoEAHvfyDwxEyRwN+VXjTuvvQdnSYtxztIFLzl3WAhok73k8MA5QYVwHY
-         AOuZxYfucT+lOR9UsEw3/9BVBLwcuq92BLugp9ZVZ1qwxfjcjpx6qFWoOsL/NXSgQQcX
-         /U2sfnYdeLl9VvdDbCwyhjyzAk33eT6u2y/gwCg20v87A7+gknnzaTCu1nYlxrDPVBH5
-         oaIL3kcbtS0H30xhgbAKS74siRlwk+6l06jkejxPtRM2uBPzsLU8WkfZI6Lu6FdR3IWQ
-         Ftng==
-X-Forwarded-Encrypted: i=1; AL+hErE7TdeBTNWyxkDaNS3nR02NAqyk6+CwnvqdfAYNHtuL+irBzyJlw4B5b/AtavXeMcIQ3MxniFA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiRa06WIULoFbqJfDBZ/kSZAjo2N2l31EKiSJY2ipPiPwMdfHS
-	XFl2yA0lqOwtX0O664gTSv3f1kkeTviwEcMkNIb51FQU+UJxbmIZju8M
-X-Gm-Gg: AZFdTZeVE4uf15nUB87r1MdMvM4vYTF5j+yMu4d89tBeBAWw7eJtJJHHgWLysCq/Iw5
-	dp52kdh6+P5vPhXPRxbeJZv1gAxhdYsEUM0Bku5FA1yZzODw9MCYDtFUbRzDXApadJ+sOm3CnJb
-	mP5m64dvRDWriAM/V5U5LpkwN0SYJTC1x5Q5Z8w6kt//Ug7EE3L2ijWrDhCltTD6FF5SpPQI86f
-	59hkDFfsfzHCNu0JcMPADZTcr37PKLiT6wrO8/EC8zFgxLeNwuBpUcn3AalSnRuydUXGDyuEEXo
-	AGyMNKsXXoIzCdGLhV+LLMn4b5zkR1L9adbfJON9K+Qh8WUYsEzeyhhopjjG9zAUHTR2bxZYRIr
-	z3+wZCoonc6u9hY5PqPtzl+/iOl/DBUidjeEZMIj8E8X7LACHhpMt63n9JXWfQRMb1NWWItD7XK
-	+ZHNRRbKjnRfnGbM5NmCso95Z+XHkOWSrkdEuSnw7AS3dy7KNyjclcHRJHOCN+ki/JG0TaIBnOo
-	iG8ykP4X9Zh3eZRy7i7pYK13u9u3Cqv23cFsHzlomDiTTu7RKCTrROGpujMvOefcKmbaDIaiC/I
-	ePSdHsXuHblvbC3ZHRretnvmqXjIGX5xrvvF914Phifh7GKlRvoY0VQK4CYqZ5NNe/hVPZfbfSx
-	EH/xb
-X-Received: by 2002:a05:6000:4702:b0:4e8:eba7:5058 with SMTP id ffacd0b85a97d-4eff7a218d2mr8772021f8f.9.1797976430585;
-        Tue, 22 Dec 2026 13:53:50 -0800 (PST)
-Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm19327475f8f.25.2026.12.22.13.53.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:53:50 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:53:48 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Jack Wang <163wangjack@gmail.com>, netdev@vger.kernel.org, Andy
- Shevchenko <andriy.shevchenko@linux.intel.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Elena
- Salomatkina <esalomatkina@ispras.ru>, Simon Horman <horms@kernel.org>,
- Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>, Jamal Hadi Salim
- <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Victor
- Nogueira <victor@mojatatu.com>, Vinicius Costa Gomes
- <vinicius.gomes@intel.com>
-Subject: Re: [PATCH net v6 0/2] net/sched: cbs: fix 32-bit rate conversions
- and slope tearing
-Message-ID: <20261222215348.740ffaed@pumpkin>
-In-Reply-To: <20261222125056.04d147c0@kernel.org>
-References: <20261209121301.66308-1-163wangjack@gmail.com>
-	<20261222125056.04d147c0@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GoJfchcA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797976435; x=1798235635;
+	bh=YRrNLmWXdSXDiA59qkWUAl4ThtYZ+K/7P2Ld3tcaYpk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=GoJfchcAcPnLlq9zBupggy9LdGaeTx5hjCOydVaOBJp0ENG9ES9VDrcq6Dk5pBgwt
+	 bXvpsTafTph76pCUQLKWPspDo682LNdYFJEVXr16y55uO6b5qSvuVOILzE/Yuc6InW
+	 0kN1hlmTowSyyi5H1vfk5Dw1tmoATnUSTrMPs42gyHI93sTg0caQ3sIaaXXVA4Pizl
+	 aPToeAus/45JR4T9sx8h8ITLggPo6vvTMFyFMOXfIosIbip5X2aPF9ZN/SiNTawrpE
+	 4NjRJ4FZWkUCYdBAAjv09IXiUAPVZekxJOKFAAhJ7uvpuusdDBLRMgXTydOfesLtp4
+	 41em5F09jNuZw==
+Date: Tue, 22 Dec 2026 21:53:49 +0000
+To: netdev@vger.kernel.org
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+Subject: [PATCH net v2 2/2] selftests: net: test ping flowlabel ownership
+Message-ID: <1797976411.203628.3302249869825763100-2@proton.me>
+In-Reply-To: <1797976411.203628.10527506025691342066-1@proton.me>
+References: <1797976411.203628.10527506025691342066-1@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 1f9f750a66f966931e873488682af794c76034b0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,29 +64,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 22 Dec 2026 12:50:56 -0800
-Jakub Kicinski <kuba@kernel.org> wrote:
+The existing ping flowlabel tests check sends from the socket that owns
+the label, but not from a second socket.
 
-> On Wed,  9 Dec 2026 20:12:59 +0800 Jack Wang wrote:
-> > This series fixes two 32-bit issues in sch_cbs, found by manual code
-> > inspection:
-> > 
-> > 1. Perform BYTES_PER_KBIT rate/slope conversions in signed 64-bit
-> >    arithmetic to restore software CBS shaping on ILP32 kernels.
-> > 2. Convert q->idleslope and q->sendslope to atomic64_t to prevent
-> >    64-bit tearing between cbs_change() and cbs_dequeue_soft() on
-> >    32-bit SMP kernels.  
-> 
-> Maybe others will disagree but the second patch does not feel
-> worth applying to me.
+Extend the tests to verify that a second ping socket is rejected with
+EINVAL for the exclusive label using either an IPV6_FLOWINFO cmsg or
+sin6_flowinfo in the sendmsg sockaddr. Verify that sends without an
+explicit flowlabel still succeed.
 
-Certainly using CAS for 64bit atomics is horridly expensive.
-(without considering sparc-32).
+Tested in QEMU on 7.4-rc7 and net/main. Both cases fail on the unpatched
+kernels and pass with the fix applied. The existing non-ping flowlabel
+tests pass as well.
 
-I do wonder whether there is just an excess of precision
-and there is no real requirement for 64bit values at all.
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+Changes in v2:
+- Rebase onto net/main (a229aea7c95a).
 
-David
+v1: https://lore.kernel.org/netdev/179752922044.186053.14700198201617141523=
+@proton.me/
+
+ tools/testing/selftests/net/ipv6_flowlabel.c | 52 +++++++++++++++++---
+ 1 file changed, 45 insertions(+), 7 deletions(-)
+
+diff --git a/tools/testing/selftests/net/ipv6_flowlabel.c b/tools/testing/s=
+elftests/net/ipv6_flowlabel.c
+index 708a98222..b2fc2908c 100644
+--- a/tools/testing/selftests/net/ipv6_flowlabel.c
++++ b/tools/testing/selftests/net/ipv6_flowlabel.c
+@@ -50,9 +50,11 @@ static struct sockaddr_in6 addr =3D {
+ =09.sin6_addr =3D IN6ADDR_LOOPBACK_INIT,
+ };
+=20
+-static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel)
++static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel,
++=09=09    int expected_errno)
+ {
+ =09char control[CMSG_SPACE(sizeof(flowlabel))] =3D {0};
++=09struct sockaddr_in6 dst =3D addr;
+ =09struct msghdr msg =3D {0};
+ =09struct iovec iov =3D {
+ =09=09.iov_base =3D (char *)cfg_data,
+@@ -69,8 +71,9 @@ static void do_send(int fd, bool with_flowlabel, uint32_t=
+ flowlabel)
+ =09msg.msg_iovlen =3D 1;
+=20
+ =09if (use_flowinfo_send) {
+-=09=09msg.msg_name =3D &addr;
+-=09=09msg.msg_namelen =3D sizeof(addr);
++=09=09dst.sin6_flowinfo =3D htonl(flowlabel);
++=09=09msg.msg_name =3D &dst;
++=09=09msg.msg_namelen =3D sizeof(dst);
+ =09} else if (with_flowlabel) {
+ =09=09struct cmsghdr *cm;
+=20
+@@ -84,9 +87,20 @@ static void do_send(int fd, bool with_flowlabel, uint32_=
+t flowlabel)
+ =09=09msg.msg_controllen =3D sizeof(control);
+ =09}
+=20
++=09errno =3D 0;
+ =09ret =3D sendmsg(fd, &msg, 0);
++=09if (expected_errno) {
++=09=09if (ret !=3D -1 || errno !=3D expected_errno)
++=09=09=09error(1, 0, "send label %u: ret=3D%d errno=3D%d, expected errno=
+=3D%d",
++=09=09=09      flowlabel, ret, errno, expected_errno);
++=09=09fprintf(stderr, "send with label %u rejected as expected\n",
++=09=09=09flowlabel);
++=09=09return;
++=09}
+ =09if (ret =3D=3D -1)
+ =09=09error(1, errno, "send");
++=09if (ret !=3D (int)iov.iov_len)
++=09=09error(1, 0, "send: length mismatch");
+=20
+ =09if (with_flowlabel)
+ =09=09fprintf(stderr, "sent with label %u\n", flowlabel);
+@@ -151,6 +165,28 @@ static void do_recv(int fd, bool with_flowlabel, uint3=
+2_t expect)
+ =09}
+ }
+=20
++static void test_ping_flowlabel_ownership(void)
++{
++=09const int one =3D 1;
++=09int fd;
++
++=09fd =3D socket(PF_INET6, SOCK_DGRAM, IPPROTO_ICMPV6);
++=09if (fd =3D=3D -1)
++=09=09error(1, errno, "socket ping");
++
++=09if (connect(fd, (void *)&addr, sizeof(addr)))
++=09=09error(1, errno, "connect ping");
++=09if (use_flowinfo_send &&
++=09    setsockopt(fd, SOL_IPV6, IPV6_FLOWINFO_SEND, &one, sizeof(one)))
++=09=09error(1, errno, "setsockopt flowinfo_send");
++
++=09do_send(fd, true, cfg_label, EINVAL);
++=09do_send(fd, false, 0, 0);
++
++=09if (close(fd))
++=09=09error(1, errno, "close ping");
++}
++
+ static bool get_autoflowlabel_enabled(void)
+ {
+ =09int fd, ret;
+@@ -245,26 +281,28 @@ int main(int argc, char **argv)
+=20
+ =09if (get_autoflowlabel_enabled()) {
+ =09=09fprintf(stderr, "send no label: recv auto flowlabel\n");
+-=09=09do_send(fdt, false, 0);
++=09=09do_send(fdt, false, 0, 0);
+ =09=09do_recv(fdr, true, FLOWLABEL_WILDCARD);
+ =09} else {
+ =09=09fprintf(stderr, "send no label: recv no label (auto off)\n");
+-=09=09do_send(fdt, false, 0);
++=09=09do_send(fdt, false, 0, 0);
+ =09=09do_recv(fdr, false, 0);
+ =09}
+=20
+ =09if (use_flowinfo_send) {
+ =09=09fprintf(stderr, "using IPV6_FLOWINFO_SEND to send label\n");
+-=09=09addr.sin6_flowinfo =3D htonl(cfg_label);
+ =09=09if (setsockopt(fdt, SOL_IPV6, IPV6_FLOWINFO_SEND, &one,
+ =09=09=09       sizeof(one)) =3D=3D -1)
+ =09=09=09error(1, errno, "setsockopt flowinfo_send");
+ =09}
+=20
+ =09fprintf(stderr, "send label\n");
+-=09do_send(fdt, true, cfg_label);
++=09do_send(fdt, true, cfg_label, 0);
+ =09do_recv(fdr, true, cfg_label);
+=20
++=09if (use_ping)
++=09=09test_ping_flowlabel_ownership();
++
+ =09if (close(fdr))
+ =09=09error(1, errno, "close r");
+ =09if (!use_ping && close(fdt))
+--=20
+2.56.1
+
+
+
