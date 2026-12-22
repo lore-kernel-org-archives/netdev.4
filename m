@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929929;
-	b=AmZIQ0vBhBt7z+GXkeDxQ55o3w0KhPyi2abofJaFTpAX1MrriBFXp0ApKZrkeMfo6rP8
-	 C33dNinrgQJoQR7M8sSFmTZSz+WA2ykv3PiRc/0MRkeliL8H2i2JFKhxuiLOQOEHYtwqh
-	 dvSKwihF2mf0Hv6NzvRUK16m987em7LjH8l2GJ6mGGF8+agX/qqP3Xl8OEeywpYirbqtx
-	 mXxVIVs1y6EZeMynCae7+9X6uArSX/8SV+Qv28B1UIpXcpdsHBg4C6NkvaR0x9FqOjhZ/
-	 nhAwFnLDTlDDg+6H44rbivQd+B2P7cjAJ3gZhwk/vp0DoqF8mNJ772+kZVRhxqtn45A==
+	t=1797930007;
+	b=xo6krd+wYxubN4ZPavyCa7fwwjxkS0YglVvUJXgw4iQoLkHufdlNNNyjo+G8uk8ykcP0
+	 NrTGMMU5XQ9oVRUjEmC8FZs17FrK5Mgx3v78QxUEtkZ5pbokXASfrgyZ9MIarliCybWGP
+	 3wur8ceCf2SQfHN2F1bBYnem411b9bsWwYmOrUVXsbvMw61ZGQHBlLxEqiqMJQmLBLqOi
+	 O6aXGBU2d76E1Ic2THEOSv831zos7i9XKHWzm2UwgSpamfqUP2SPGLcPqgwz6HvsWX87c
+	 aqxwpAFZgBUvWWODtl6+U8Lfb+SmDVaCbeMEfNk9fz6XzgFPJyp0wWu9ZGZpJihxyFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929929;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6DRxnZytpoUN+dQluvVoH1LPJ3TUJzxsHggeyad/mjk=;
-	b=h0cpiZGApBZ3eo5JQszbSp1jK0LJQwH9NIhv8LrPkb+LuPan+Cz1jY6YJC4t/L0Kq8c/
-	 9dikaHnLCPn4OeJ9HnbWf3SWynZEj7gCQGlP0huWONfw3U2GuvNm4GQ31jF+wrQy2RJPv
-	 EbS65jTXE9UdfKDW883h03eGlU9J6yFPldHO4yE7QZCgC0awUJk/J6jOZuSXHBHZE6NMA
-	 pVAb+ayQw2HNd+iReUfL8lEpqCsRXmk0kWTl2Slnw6C53UEIGu6Q0SVqzYfezZtKNPCT7
-	 xGaNB4ASpRYEpkwdbvk4w2S3MWGB742fLsb0z0jwzxbs0nD3uTuFP9TqD1kHDXiYSuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F7MyUB4rqwTWqSp431i4slDsXV4QmRzQx39sy0zFws4=;
+	b=4JHomA7I27l05Fpp0XR9s9wbYbwZU0CFurQlUve/e2UAgmzTtvfHRlGju4NP+SMdN31e
+	 qM4M7bFVhFcEjOInb6WXsrS/cH0cU46W7l4OVDSxlyQcNhXpz+zAntZBRm6dT0IrpxOIg
+	 u82zrJIDtYPhg1aYBcen2I7X+EGHXcjjVb+Q+KgW1xwcDn36gNSv7Bs/UKxOygAngAiaV
+	 7sqFvgRMuNGLQFenLGQBSro+X77NIPuvvr8XIJjWrUagD9lhkmwbxM11ygfYzixRT1Jvd
+	 eSzQ34b/2XqWlwNl366vxerU/zSAjIHqReAYjUkn6LZ8eBrA+Y3UDonozwsdR8TLdcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlQhBMMK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deJErF9R;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA51606A31A;
-	Tue, 22 Dec 2026 08:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE84606A333
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CE84606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlQhBMMK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A94771F000DA;
-	Tue, 22 Dec 2026 08:58:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797929929;
-	bh=6DRxnZytpoUN+dQluvVoH1LPJ3TUJzxsHggeyad/mjk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JlQhBMMKLTYHEgn9PZpH4rA8Cm1g9GqcQYUKeOWxs+S3A3q+MUiScrPt5X5eQYtX1
-	 /eYAKt5I6q+83srMsV+YwDwJXY8SQgHF0Fj51FEGzspxoLxYXoDRzlD+NYT3lBij8Z
-	 FcSlGulVzcnCinULAsjQ0+fqgp+j/1HqWyDmjmC9UFew/rWPX3+KxFpk9egEmgeDGG
-	 3FGuNqQ8ikWNrR3bkEeqdM4SeaOtr7fSMlRtELt1lLRgDbwEHJGfntufNYvmluxwRd
-	 mfxWTCRhkqrHfLlm0U/NsdhnmKXyGSOj8XxhnuQ/ndbSn1vm5r22aK0b9RlvT/gN9L
-	 d4TDVQtbq7qiw==
-Message-ID: <ae19b726-42cd-44b9-a44d-38e719d81342@kernel.org>
-Date: Tue, 22 Dec 2026 09:58:44 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deJErF9R
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38af265f23cso867751eec.1
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:00:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797930006; x=1798534806; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F7MyUB4rqwTWqSp431i4slDsXV4QmRzQx39sy0zFws4=;
+        b=deJErF9RDCgvtTcSm+4+rFQmNqq73YkFDshGaM2SPukIwgnMLqNAzxLSa9yrI9eMX9
+         JyHPDGQhIwrT7l0i8vkg2RfN2diJ7jofzaOVsc0aQJsT3B9og09xKdmVzny1p6yXc1vr
+         pSvrYncrP1a/Wpmj/2UvJkQMZPug9uF0aTj4uWfR745sxNyIYhTagdpCfDUXLyoh7Vy1
+         T572Eauf4rTpWLPnN3bHzGvRCp1d/BaLlWy90voGJnf6n7rvSNI/x0YVlT1xgyIZF5kI
+         3wePlWyvHanmImYv0+J7IRdHqoVnkquoXrf3HS9GzH43xsTGr6JSzE/EQ6fNopZOlDQB
+         URJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797930006; x=1798534806;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F7MyUB4rqwTWqSp431i4slDsXV4QmRzQx39sy0zFws4=;
+        b=OBKeH17XA9cl5Vdo+yXBkD6wGrX1POmw1d7b8E4FGMj/vvfWGQAwKrFTSvmVsutKyr
+         WwxuWXZ5XpvFIvvUXpneKzuW3loIoOuk2EktpOUviLkwLoCT+//isS78MGh+5RomrJOv
+         dNhRUJyoCncMvc5g2mlELruYsFkvwQWfFmxIPOKYlSxJ09uNRmfOJHsaHSJxk/HYOukX
+         jPhyrYOakSI+Ut0L7Cc1qzON3r1bKtYJ4bM8pQ1Bh72khi/aMmTOimvnVy5lgr/+8XyH
+         dXPqOCOulmm3SB1/g+nQhSDTmHWt2mUE0xPMqyVij/swjSnJENc2sb1/VUtI9idgzP+j
+         1stA==
+X-Forwarded-Encrypted: i=1; AL+hErGFlrhfQti+hUU2yy1UnAMljYjjtgO0202OewTmbjvwCeah1ckHR7IyXHgl+NXTUu5lzrCRnNA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxSY47TWQBLpZmoLXzAEDoiBOeCVv6+lPbWD25gegBkcs9QQTu
+	ozKzAgiPa90YzkdqZ1LgvqZIgBhs6wTBJIgvvJUlCt07FqFkooWJh9B0
+X-Gm-Gg: AZFdTZcEzkndHoKux3tbVrNEGf4wMUnVMdbN0ustmf4L2+3KQXHvOcLg8AosXdHSvyh
+	0n9XEoAG3L1aBCgotuGJjrhNo0vFGPX4/k9iMGh3hkTbJ2LE5ofj8+H/GTCniBqFg7YTrJCVmdv
+	GFNXzhUyB6DbFOOctiWbrZrbaYUnWUP2oYVtCqch5pOBlxVUixCugfyHcLeYSxNrmufpfAtOTUu
+	7r9BX2XZsYAN+aQ/qxUAXwZ9fT5Pv0pqlgfidB30b9BBz9b4Dw8RFVpbHSwB62eQk/zFqR+SVRv
+	ZwM5yUY1AsixAIQNadyHJaWzH+FYm3P5MZQ8iNQ1Giv3owTrnwUCgLh3tKM7kU+OCQ+t8NpiOHk
+	zMLuLhGT2bKX1yJU8CP7uKzKIqv5YVj/VGZ6UOAZ/Udmb1c8g1Xg918GCf7Ul6tOr+rBIobyIB5
+	qnECX+6RBsz8u5c6EwRT2euDYxIzf2rPnuPBNUBnv9HTRLb/C2FAA/xcvozBjP7oYMjmJ8WUQxJ
+	KIBdUVfIRcxomsJBA/LTpSdaGhbneE97RErOwmV5/+XhitcXWV6AQ7D5Q/9vKx2y5ipM2nqIZUx
+	gWK503XKJult4lUStbpB+NsYY9wj1fVWFokke1I=
+X-Received: by 2002:a05:7022:b151:20b0:1c1:56af:d37a with SMTP id a92af1059eb24-1c9b75ff024mr1211637c88.11.1797930006054;
+        Tue, 22 Dec 2026 01:00:06 -0800 (PST)
+Received: from debian.debian ([2601:204:cd00:243::489c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm30349878c88.9.2026.12.22.01.00.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 01:00:05 -0800 (PST)
+From: deebumg <d0b34y@gmail.com>
+To: elder@kernel.org,
+	netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	deebumg <d0b34y@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: ipa: Fix programming of QSB_MAX_READS
+Date: Tue, 22 Dec 2026 03:58:57 -0500
+Message-ID: <20261222085857.14297-1-d0b34y@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,88 +100,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: diag: fix use-after-free in subflow_get_info()
-Content-Language: fr
-To: whipsee@icloud.com
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, martineau@kernel.org,
- geliang@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, willemb@google.com, horms@kernel.org,
- Paolo Abeni <pabeni@redhat.com>
-References: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
- <342ed668-783d-4697-bb35-50611a5a2648@redhat.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <342ed668-783d-4697-bb35-50611a5a2648@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Mihalis,
+ipa_hardware_config_qsb() builds the QSB_MAX_READS value from the QMB 0
+and QMB 1 limits. When there are two QSB masters, the QMB 1 limit is
+assigned with = and overwrites the QMB 0 fields, so the QMB 0 limits are
+always programmed as 0.
 
-On 22/12/2026 09:20, Paolo Abeni wrote:
-> On 12/21/26 20:51, whipsee@icloud.com wrote:
->> tcp_diag_dump() collects the sockets of an ehash bucket under the bucket
->> lock, takes a reference on each of them, drops the lock and fills the
->> netlink reply afterwards. For a subflow, tcp_diag_get_aux() reads
->> icsk_ulp_ops and then calls subflow_get_info().
+Use |= to combine the fields, as was done before the commit below.
 
-(...)
+The bug was found while reviewing output of a static analysis tool.
+An AI assistant was used to verify the bug and format the report.
 
-> You sent the same patch 3 times in a few mins, every time with a different
-> formal error. Please read carefully the process documentation, experiment
-> locally till you are sure to get it right, and wait at least 48h more
-> before re-submitting.
+Fixes: 62b9c009a862 ("net: ipa: define some more IPA register fields")
+Cc: stable@vger.kernel.org
+Signed-off-by: deebumg <d0b34y@gmail.com>
+---
+ I go by deebumg publicly: https://github.com/deebumg
+ drivers/net/ipa/ipa_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thank you for the fix. Additionally, a fix for the same issue has
-already been shared earlier:
-
-https://lore.kernel.org/20261221210317.1610900-1-matthewmckeever767@gmail.com
-
-Cheers,
-Matt
+diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+index 14ac2d2faf7c..bf51f17bab86 100644
+--- a/drivers/net/ipa/ipa_main.c
++++ b/drivers/net/ipa/ipa_main.c
+@@ -317,7 +317,7 @@ ipa_hardware_config_qsb(struct ipa *ipa, const struct ipa_data *data)
+ 		val |= reg_encode(reg, GEN_QMB_0_MAX_READS_BEATS,
+ 				  data0->max_reads_beats);
+ 	if (data->qsb_count > 1) {
+-		val = reg_encode(reg, GEN_QMB_1_MAX_READS, data1->max_reads);
++		val |= reg_encode(reg, GEN_QMB_1_MAX_READS, data1->max_reads);
+ 		if (ipa->version >= IPA_VERSION_4_0)
+ 			val |= reg_encode(reg, GEN_QMB_1_MAX_READS_BEATS,
+ 					  data1->max_reads_beats);
 -- 
-Sponsored by the NGI0 Core fund.
+2.47.3
 
