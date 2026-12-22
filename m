@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949967;
-	b=WFqKiTcmPvtZft1WpEAXBPfGsB7pq9ABVw91xvRMYHQfX8iZ6LDu40rao9teB0+Flsfg
-	 HhVBHlMgmdwyseSUckr0b1HFPNQYA0CyradriUaTR9Tn1kb05/WKgiHbgwk3h8m0s6J3h
-	 2bqQ38wJ4oiwXyBebR86i7JCKYu0F4yc1oFAgHoGHiEa4sGHuIg2yxqpgTRr5McQBppJf
-	 nWD+VD+nvbXgkpt7iUvdWAFnx7VPtfuyxXiO4ZHyYRcECYiK0J6rtYCw5VyFRAFIfGm0h
-	 CkGn/OuuJq8/9wELHJb/jlxBFgufnYHwnlfPacvraZo6kRCHoINVzE9HoHSVWkRw8NQ==
+	t=1797950413;
+	b=qiSIiOOk9uUIUSKGgR1VgNifq3A8Af7kf9ex/HG6OIAR7zNy0MFyDqA03FgNLTM72jzb
+	 2fcW3oXDG4yXY7fkDiD1w02qTpJ0FsWe7ZqW24pPGbtW5Bfxba4dJNxuZ4kNwVb50SULL
+	 g9KOdMamjMpR+GWG/3EYN1OqK9t+EID5BSUJa4C0MIL6rS44P6YtyTsfPJ8LMuV9ak9vz
+	 qcH0wZYTlAH/oyYvG2/N6M9H5UpYYf9elO+GOzVzrDDQWRCnTxOYtIl7WqWD4AyFO90qz
+	 hWCZcVaYhRNYanurNi34tOYYc7E4zLx/YliK3JJxXIz1R7A1qkwb0GH+gPfd7srE/xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949967;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-Flowmailer-Platform:Feedback-ID;
-	bh=Y1JoCUoqQsrq9jJm0f1DmoMCWFFXObvk6drNEPmI6iM=;
-	b=yh9U9133EQv2Ue+WEjX2VMHQe0yw3jAuAkOFrCGhaKNv+cRfZ6xlxc8ZQc5vHrU8sKrl
-	 oO7dONQ96mlNUoOGnHqJmHqytcNnsVw2cBLQojCmRG6XpZoCFyl5m1HTy58RDdoLF5xYI
-	 3ua28nPQAuCIRYsQe0eUmkH4gwQKrF33b3N81QD1Gj4sY40SuuCzdv/JZ0ivzVR3duslR
-	 ZzYfPh99lwpSQDaEnzgidpq5OKd+vJXTz8FaE5z3XL4YWVPyocytn8dVMD8CwPWkhqB1X
-	 YIHlF0ptj/Gm7Ia7DhBDhwYGyXlTwYo/RmjSQZ9ZU8xSVO0TVYoDYfHDLrNOEJS9L3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=feH5dKl3iSo9E8V0Ikz0zW4nKxiGm9hOjGP4sCd4M2Q=;
+	b=W8BL/LiIqIi5JiiWX3i59A7+pESERsZrU8YcCciN596hmttBE4fVu1Eub/Jceu3RoU/5
+	 7MM58OB0RhpHKy+WDeyr7PUcqJ3wIx5KIupZ6OLURzHeS72faC1Cr8fgURcoSHJxziIMv
+	 KlRru3S+yWtq8Ah709Bd0kOsIlwOao/ooT8JdRmCF9cJP7G+9IuhVJQ6ayVQByjCnyIZ+
+	 SKQaodYy5jB6+GYVHzv5KPhvKubA6CgHPuZxaV2JHzeAVPLQDexEWzazWUP4WclVaZmIA
+	 oUeyhFqYFL/IillQN+dWI4oOk82As7srG2ZakZhK9RpMB+AGGSCrh2bzxJtoYvCFmWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=gUKffXXu;
-	arc=none smtp.remote-ip=185.136.65.226
-Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Lh/gniFi";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E04606A336
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 14:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E04606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E23F606A336
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 14:40:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E23F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=gUKffXXu
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 202612221432368047e9bf4e000207ac
-        for <netdev@vger.kernel.org>;
-        Tue, 22 Dec 2026 15:32:37 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=florian.bezdeka@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=Y1JoCUoqQsrq9jJm0f1DmoMCWFFXObvk6drNEPmI6iM=;
- b=gUKffXXuxvhxIQUcsD8T4ZibKGGtxG+d3yjZSf5OXld9qUe0HOZDcrJWm6goqOi+Z/kjp6
- VlKAtkxd2gLcwfMRictriCcJdo0mdKZ6mAuKV6saB1IT/cfIh9N2joWoRDCdQrX7z/hjMPYN
- aDT4mrP+fEBOGP2KsWBnI6I0GKMt521MCZANLt4G4BOuffQ1UJ6wH4b5Gs5vnvxNO4UdXvNC
- e+Rn61VAJHCfREYk8WgTSpI644TVieclF8acXF99p2faDxDxl0A7q/xtNQoo4RFxPjp6aNJb
- UgoAJzNZn44RxWzjSEYneDDfjAtCEr/laYj7iaR/U7gk6QMO6g8dNkzw==;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lh/gniFi
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso499575a91.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 06:40:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797950412; x=1798555212; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=feH5dKl3iSo9E8V0Ikz0zW4nKxiGm9hOjGP4sCd4M2Q=;
+        b=Lh/gniFij55z3F0ipN7QK+Q5VMCNy7LeRahdqdVkKBUxPLk0V4dWyZkNb1hGcRZsr6
+         nQZkabrMHCiU1NR6u+8icVNsaHxMhhuysPce2ZFOBQLk4W3lUjutGmAg1+voYhD3PLzK
+         xm7g5vAdIVAjn6XAupjRcXtcDp6NHgGmspPcW9yTQ9DM+zOMj2Wz0pSeoX3dbd/VI17S
+         FQ3PDK3YOXvZQRy1QZ/6amH8xT3i3vtfqWGAUJUEwIWxwUVsOYf5/oDmiHU7YQb+fWq/
+         Jk8uxuoO26mfNkBf4qvJRYhWecpkJmY0reKkJm1iXHSs+zZnUTfWEdcMiNqICh+f2eir
+         W/iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797950412; x=1798555212;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=feH5dKl3iSo9E8V0Ikz0zW4nKxiGm9hOjGP4sCd4M2Q=;
+        b=ZyMXnC+5ok2kt+a/MEFU7A7b2aKfSQ+6e1GxnpZBWfPgTYoYJoXVWCih7rS8kvzI3c
+         fkL5IHHlmo341YBjJJnm3BwYkkn/wIqytXWTExKoyuiaXgLl94oDNOmb87/Ss0R11Mnk
+         /d+XTuWOum4NywoLXbfMydGwBedZWOSfLwSoQSdZxHzOdHZwU8+fnH1kX0xBmuM0CQ1K
+         hFPgD3vzIf0mF6t+ZGAjXVO3OjuaSkFmdEN5t1Ngbzi1A387J6JJcf70Rmd8p/5X40HG
+         AAPJ4LPuDxWQUJBhisxgDLveuaacjha5ru2yBCrNYRSB2n7vWaGmnOppHmhej/+nIOyo
+         J1RA==
+X-Gm-Message-State: AB4q+uF+a1xOQ8zI/jrstEYU3s8N18dVdPhYEMqnUUtNAhzN90+TyaAP
+	M8b3Jb09YdDEIUidlhjS5pHMPCkeAM07YYvcBKH6lYCltJp//PbMPRzDLXCk0BfccxeB/eWE
+X-Gm-Gg: AZFdTZdniJyRh8EeQk4UPiqcYF2GPkpffFXaRLBsmZax8sFpxqPO3E1hGK3MtgmZhgV
+	6kz83+o2KKHTVWWJ4em1kfY2BrwRbIH6Mu8Rpf3fePtI6+Pk6ehJk9ubjvkTjbIliR226c64c35
+	hajWQ4vI1OD5swwY52xC8M66VNW/+EDRpCjEcagSnbERR8sP3URZyasKTkYmCtwzBPpq+E5PPtR
+	PhpGfTiW1326qcUeWAqoz/UV+SgNyll8nhcGWyZKK+iOUh5l+WVvjrwKzfZkesfVyLgaEtTuUK7
+	+r6ZyNTK/AzIoXoU29JzImjy2JJjffIiOFu6ytblJ99woN1tHDteLJTQLLPg1z31p3K+Z0p7NnD
+	sT2ecpOGRoXr5o6gLb4Cn8fTPM2Za4yrELLLKjeEv65A32gRSrtJNWlBlEqus1uTu9t9Oq27/dE
+	ic1wwrBNH4V1MaRCeO95oIjX/QXQ/stvWbuBixhMSuxikoKa8UonCBkwhTLHVD7RUc7VNPbg+t1
+	sYuqo7UdDA1S+KJ/dkYUmMvu6ytD6bl744oTYlZpOhf8o3m7b06AtD5ehWtuwNTucieUEX3gRo7
+	wRWjnqUiufwB45+wRfea0R2AFIF5fGYjg//jTQNvUR3df9O7Yn30aoOt6/GbkW5MCzE/KEHveCT
+	t+0gqKh8REGbMaG9pnnH56zyFyfHOJvsYJ+k=
+X-Received: by 2002:a17:90b:3846:b0:3b5:29e:11a8 with SMTP id 98e67ed59e1d1-3bbbaebb50amr2094345a91.8.1797950412310;
+        Tue, 22 Dec 2026 06:40:12 -0800 (PST)
+Received: from ssy-wujie15pro ([43.108.12.247])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm17406428a91.9.2026.12.22.06.39.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:40:11 -0800 (PST)
+From: SiyunaSun <a879650736@gmail.com>
+To: netdev@vger.kernel.org
+Cc: alexanderduyck@fb.com,
+	bpf@vger.kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	Siyuan Sun <a879650736@gmail.com>,
+	edumazet@kernel.org,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org,
+	steffen.klassert@secunet.com,
+	alice.kernel@fastmail.im
+Subject: [PATCH net v4] udp: gso: preserve outer pseudo-header checksum for non-partial GSO segments
+Date: Tue, 22 Dec 2026 22:39:44 +0800
+Message-ID: <20261222143944.586571-1-a879650736@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,120 +109,172 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 15:32:36 +0100
-Message-Id: <DNRC2FBY4452.2BZXRJMCL6CTI@siemens.com>
-Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni"
- <pabeni@redhat.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Heiko
- Stuebner" <heiko@sntech.de>, "Maxime Chevallier"
- <maxime.chevallier@bootlin.com>, "Maxime Coquelin"
- <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
- "Russell King" <linux@armlinux.org.uk>, "David Wu"
- <david.wu@rock-chips.com>, <linux-rockchip@lists.infradead.org>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, "Jiawen Wu" <jiawenwu@trustnetic.com>, "Jan
- Kiszka" <jan.kiszka@siemens.com>, "Andreas Ziegler"
- <ziegler.andreas@siemens.com>, "Felix Moessbauer"
- <felix.moessbauer@siemens.com>
-Subject: Re: [PATCH net-next v12 1/6] net: pcs: xpcs: add ANRESTART support
- for SGMII link recovery
-From: Florian Bezdeka <florian.bezdeka@siemens.com>
-To: "Coia Prant" <coiaprant@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>,
- <netdev@vger.kernel.org>
-References: <20261017054406.1828061-1-coiaprant@gmail.com>
- <20261017054406.1828061-2-coiaprant@gmail.com>
-In-Reply-To: <20261017054406.1828061-2-coiaprant@gmail.com>
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-68982:519-21489:flowmailer
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat Oct 17, 2026 at 7:43 AM CEST, Coia Prant wrote:
-> On some hardware using the DesignWare XPCS IP (e.g., RK3568 MAC side
-> SGMII), the PCS does not automatically restart auto-negotiation when the
-> link goes down and comes back up. Without an explicit ANRESTART, the link
-> stays down forever.
->
-> Add BMCR_ANRESTART in two places:
-> 1. In xpcs_config_aneg_c37_sgmii(), when starting AN, set ANRESTART
->    alongside ANENABLE to initiate a fresh negotiation.
-> 2. In xpcs_get_state_c37_sgmii(), when link is down and AN completion is
->    detected, clear the interrupt and trigger ANRESTART to restart the
->    negotiation process. Propagate the return value of the restart so
->    errors are not silently ignored.
->
-> The restart cannot go through the .pcs_an_restart op: phylink only
-> calls it for 802.3z interfaces, and SGMII is not one. Changing hardware
-> state from pcs_get_state() is already done elsewhere in this driver
-> (xpcs_get_state_c73() calls xpcs_soft_reset() and xpcs_do_config()),
-> so the same pattern is used here.
->
-> The latch is cleared before issuing the restart, not after: clearing it
-> afterwards would discard a freshly latched ANCMPLT from the new
-> negotiation. If an MDIO access fails at this point, it indicates an
-> unrecoverable hardware condition until reset.
->
-> Also clear DW_VR_MII_AN_INTR_STS in xpcs_config_aneg_c37_sgmii() before
-> starting AN, matching what xpcs_config_aneg_c37_1000basex() already does.
-> On the non-inband path the function now returns the result of that write
-> instead of the DIG_CTRL1 modify.
->
-> Update the comment in xpcs_config_aneg_c37_sgmii() to note that although
-> the DesignWare databook says AN restart is not needed for MAC side SGMII,
-> some implementations (e.g. Rockchip RK3568) require it to recover the
-> link after a disconnect.
->
-> This is not a fix for an existing mainline platform: the affected
-> platform (RK3568 XPCS) is introduced later in the same series.
->
-> Tested-by: Jiawen Wu <jiawenwu@trustnetic.com>
-> Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: Coia Prant <coiaprant@gmail.com>
-> ---
+From: Siyuan Sun <a879650736@gmail.com>
 
-Hi Coia,
+When forwarding TCP traffic over Geneve through a bond, a second round
+of software segmentation can produce packets with incorrect outer UDP
+checksums. The receiver drops these packets.
 
-this patch, now commit e42329945d16 in v7.4, seems to break link
-detection on Intel mGbE (dwmac-intel) with an SGMII PHY behind the
-XPCS.
+skb_segment() can return a UDP tunnel child that remains GSO without
+SKB_GSO_PARTIAL. If the inner checksum is CHECKSUM_PARTIAL,
+__skb_udp_tunnel_segment() calls gso_make_checksum() and overwrites
+uh->check. Non-partial GSO segments need the pseudo-header sum in this
+field for a later software segmentation pass or hardware UDP tunnel GSO.
 
-My hardware reports the device with:
+Keep the pseudo-header sum on such segments. Continue calculating the
+checksum for non-GSO and partial GSO segments.
 
-  intel-eth-pci 0000:00:1e.4 eno3: configuring for inband/sgmii link mode
+Add a veth/bond/Geneve forwarding selftest that exercises the two-pass
+software segmentation path for IPv4 and IPv6. Disable TX checksum
+offload on the bond slave so that the receiver checks the outer UDP
+checksum in both cases.
 
-Symptom: with the cable plugged in at boot, the interface never comes
-up. The PHY reports link, but the XPCS doesn't, so phylink keeps the
-link down. Unplugging and replugging the cable brings the link up.
-v7.3 works fine, reverting e42329945d16 on top of v7.4 fixes it.=20
+Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
+Cc: stable@vger.kernel.org
+Cc: steffen.klassert@secunet.com
+Cc: alice.kernel@fastmail.im
+Assisted-by: OpenAI Codex <noreply@openai.com>
+Signed-off-by: Siyuan Sun <a879650736@gmail.com>
 
-My understanding of what happens:
+---
+Changes in v4:
+- Add the veth/bond/Geneve regression test for IPv4 and IPv6.
+- Check for UDP checksum errors at the receiver.
+- Clarify that drivers and later software segmentation need the
+  pseudo-header sum.
+- Drop the inaccurate remcsum description.
+---
+ net/ipv4/udp_offload.c                    |  6 +-
+ tools/testing/selftests/net/udpgro_fwd.sh | 75 ++++++++++++++++++++++-
+ 2 files changed, 79 insertions(+), 2 deletions(-)
 
-1. xpcs_config_aneg_c37_sgmii() now clears DW_VR_MII_AN_INTR_STS and
-   sets BMCR_ANRESTART when phylink_start() configures the PCS. Before,
-   if the PHY's copper link was already up (e.g. from firmware), the
-   result of the last SGMII AN stayed in that register and the XPCS
-   reported link up. Now it is cleared, and the PHY apparently doesn't
-   send a new SGMII config word with link up unless its copper link
-   changes. So the XPCS reports link down until the cable is replugged.
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95f..83aba5be3e 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -295,7 +295,11 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
+ 				       (__force __wsum)htonl(len)));
+ 
+ 		if (skb->encapsulation || !offload_csum) {
+-			uh->check = gso_make_checksum(skb, ~uh->check);
++			/* Non-partial GSO segments must keep the pseudo-header sum,
++			 * as expected by drivers or a later software segmentation.
++			 */
++			if (!skb_is_gso(skb) || gso_partial)
++				uh->check = gso_make_checksum(skb, ~uh->check);
+ 			if (uh->check == 0)
+ 				uh->check = CSUM_MANGLED_0;
+ 		} else {
+diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
+index 9b722c1e4b..0f4f20e401 100755
+--- a/tools/testing/selftests/net/udpgro_fwd.sh
++++ b/tools/testing/selftests/net/udpgro_fwd.sh
+@@ -10,11 +10,16 @@ readonly DST=1
+ readonly DST_NAT=100
+ readonly NS_SRC=$BASE$SRC
+ readonly NS_DST=$BASE$DST
++readonly NS_GW=${BASE}3
+ 
+ # "baremetal" network used for raw UDP traffic
+ readonly BM_NET_V4=192.168.1.
+ readonly BM_NET_V6=2001:db8::
+ 
++# "gateway" client-side network used for forwarded Geneve tests
++readonly GW_NET_V4=192.168.2.
++readonly GW_NET_V6=2001:db8:2::
++
+ # "overlay" network used for UDP over UDP tunnel traffic
+ readonly OL_NET_V4=172.16.1.
+ readonly OL_NET_V6=2001:db8:1::
+@@ -25,7 +30,7 @@ cleanup() {
+ 	local -r jobs="$(jobs -p)"
+ 	[ -n "${jobs}" ] && kill -1 ${jobs} 2>/dev/null
+ 
+-	for ns in $NS_SRC $NS_DST; do
++	for ns in $NS_SRC $NS_DST $NS_GW; do
+ 		ip netns del $ns 2>/dev/null
+ 	done
+ }
+@@ -324,6 +329,74 @@ for family in 4 6; do
+ 
+ 	run_test_csum "GSO after GRO" "$OL_NET$DST"
+ 	cleanup
++
++	# two-pass software GSO over bonding + Geneve
++	GW_NET=$GW_NET_V4
++	GW_PREFIX="${GW_NET}0/24"
++	GENEVE_CSUM="udpcsum"
++	if [ $family = 6 ]; then
++		GW_NET=$GW_NET_V6
++		GW_PREFIX="${GW_NET}/64"
++		GENEVE_CSUM=""
++	fi
++
++	for ns in $NS_SRC $NS_GW $NS_DST; do
++		ip netns add $ns
++		ip -n $ns link set dev lo up
++		ip netns exec $ns sysctl -qw net.ipv6.conf.default.router_solicitations=0
++		ip netns exec $ns sysctl -qw net.ipv6.conf.all.router_solicitations=0
++	done
++
++	ip link add name veth$SRC type veth peer name veth_gw
++	ip link set dev veth$SRC netns $NS_SRC
++	ip link set dev veth_gw netns $NS_GW
++	ip -n $NS_SRC link set dev veth$SRC up
++	ip -n $NS_SRC addr add dev veth$SRC $GW_NET$SRC/$SUFFIX
++	ip netns exec $NS_SRC ethtool -K veth$SRC tso off gso off
++
++	ip -n $NS_GW link set dev veth_gw up
++	ip -n $NS_GW addr add dev veth_gw $GW_NET$DST/$SUFFIX
++	ip -n $NS_GW link set veth_gw xdp object ${BPF_FILE} section xdp 2>/dev/null
++	ip netns exec $NS_GW ethtool -K veth_gw generic-receive-offload on
++	ip netns exec $NS_GW bash -c 'echo 1 > /sys/class/net/veth_gw/threaded'
++
++	ip link add name veth_slave type veth peer name veth$DST
++	ip link set dev veth_slave netns $NS_GW
++	ip link set dev veth$DST netns $NS_DST
++
++	ip -n $NS_GW link add bond0 type bond mode active-backup
++	ip -n $NS_GW link set dev veth_slave down
++	ip -n $NS_GW link set dev veth_slave master bond0
++	ip -n $NS_GW link set dev veth_slave mtu 1600
++	ip -n $NS_GW link set dev bond0 mtu 1600 up
++	ip -n $NS_GW addr add dev bond0 $BM_NET$SRC/$SUFFIX
++	ip netns exec $NS_GW ethtool -K bond0 tx-gso-list off
++	ip netns exec $NS_GW ethtool -K veth_slave tx-gso-list off tx-udp_tnl-csum-segmentation off
++	# Complete checksums before crossing the veth so the receiver verifies them.
++	ip netns exec $NS_GW ethtool -K veth_slave tx-checksumming off
++
++	ip -n $NS_GW link add dev geneve0 type geneve id 100 remote $BM_NET$DST $GENEVE_CSUM
++	ip -n $NS_GW link set dev geneve0 mtu 1500 up
++	ip -n $NS_GW addr add dev geneve0 $OL_NET$SRC/$SUFFIX
++
++	ip -n $NS_DST link set dev veth$DST mtu 1600 up
++	ip -n $NS_DST addr add dev veth$DST $BM_NET$DST/$SUFFIX
++	ip -n $NS_DST link add dev geneve0 type geneve id 100 remote $BM_NET$SRC $GENEVE_CSUM
++	ip -n $NS_DST link set dev geneve0 mtu 1500 up
++	ip -n $NS_DST addr add dev geneve0 $OL_NET$DST/$SUFFIX
++
++	if [ $family = 4 ]; then
++		ip -n $NS_SRC route add default via $GW_NET$DST
++		ip netns exec $NS_GW sysctl -qw net.ipv4.ip_forward=1
++		ip -n $NS_DST route add $GW_PREFIX via $OL_NET$SRC
++	else
++		ip -6 -n $NS_SRC route add default via $GW_NET$DST
++		ip netns exec $NS_GW sysctl -qw net.ipv6.conf.all.forwarding=1
++		ip -6 -n $NS_DST route add $GW_PREFIX via $OL_NET$SRC
++	fi
++
++	run_test_csum "GSO after GRO over bonding Geneve" "$OL_NET$DST"
++	cleanup
+ done
+ 
+ exit $ret
 
-2. xpcs_get_state_c37_sgmii() now restarts AN on every poll that sees
-   link down with ANCMPLT latched. phylink_resolve() calls
-   pcs_get_state() twice in a row when the link is down, and a link-up
-   result can land between the read and the clear, so it can be
-   cleared before it is ever seen.
-
-The commit message says the DesignWare databook doesn't require an AN
-restart for MAC-side SGMII and that this is an RK3568 quirk. Since the
-change applies to every XPCS user, would you be OK with making it
-opt-in? For example, a flag set by xpcs_rk_create() (like
-xpcs_config_eee_mult_fact()) that gates both the INTR_STS clear in
-config_aneg and the ANRESTART calls.
-
-#regzbot introduced: e42329945d16
-
-Thanks,
-Florian
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+-- 
+2.53.0
 
