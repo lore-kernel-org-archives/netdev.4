@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897628;
-	b=K+48hFCgBbOsGIc2iEXM8C7Nx7E37I1YIH2M0LN6MWeNgO1iOVRQY1eZoWD88BNwFd6C
-	 BKHHfbAfCw+zu8EfeT21Ke5D2FE8KAl8awpmMGkJgRKm5d7a1xdxxlp7uUmPc1ypFL29P
-	 ha60Qqy1UwDYTmX4DRDwpTia2H+kQrs7GkkKfr5bnTqsDTSWfHDmLhILZsjeTf42VYRsG
-	 xJ3XPqpa+PHC4q8nYEDmmayUhrz77KDvPewiFHYd8DnoTXnCOJqb5Q/dY0JBmZAUZ+MBT
-	 OjEc6xDm/B95yUpW3Xzn+NbuWt6j0LrAfldKAYm0QKg+SxrwG20MjT36DQxjph/yshw==
+	t=1797897630;
+	b=5J94pEfrUGkJaGjvY61w6eZ3FR5hsO3//L15Ybly+en7XMk6Hf3nA+4liJ1rvtsNtuwX
+	 oNakcTE/xOXnrdXxpt9EIKr8FTRwGN8YGArm1wwGdmLKOopFZVwuU0W2GC0dbXiLadatG
+	 OAqAh1RIjIDAXPjFRRlor1e9rUkqtOMriNK5PKUaT923twuHgvAlykM3heFPiTuaXQuT7
+	 B+BRY3akKEopgb3Di6jEq91Tdcet06r9USugbtGxbhBp9TIsKqu1m5SZbgzUpZ0BjYsR8
+	 eJB50VbahPBP1xtj94jVZlvFEefQKDv0x6S9mxkdnK+j2NBPB8pYMI3bmGsuBVaEiTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897630;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HKUwjqGRitGsmPSVt6xDI3QIq3AFP46w6HmKju1X4Ao=;
-	b=pZf2woQTWTkUvbHAJYpkH9QefP2ZxzqYaHglVwAkSxUln4PHF7aotQJRypcujxpqariq
-	 K6oiYlRaGMNmBe7EDIYmwRpqYOTMRdhhlbWpNhe60my4SEqyshlO25Hvq33mB0wt16Lm+
-	 AV6dT79iWaArSYJLMYEtrRbZ3IAGmXtJE5gpxx4hvCEqFgQcHqq1jDagFtE4spf7601LO
-	 kCSLZM0+gRLqYxp3WtK0lNiZ3hAyxUTqZHVzzciuk2nKQRYZa1wWhKJl/cg5Ywu/Devfp
-	 i4hn+6NTItMIfX607peqQ7RhdvPZUr04fO7BPGOHn82MndbKAinpa/GLVbsIff2yjAA==
+	bh=xdij5b5WCRaATCv0RMfiuf+a/tNTlDrydwCIgLhFU6k=;
+	b=XuKpOEiP359jkxNZ8OKlSM/voFm7XPoCFJBsaWD52HskwMQTZy/wPM5fMFiWZl4v7JM6
+	 AN5g3Qg6EjNzdMhrjCQaWIWyK8zNFde6d/9KYedhyfER0t74MEWKq8RDZJX39kphCgFTR
+	 QYf/EvwNkkgu+90bIKwp/PdYi3Av2sapup8bW9EncC7Dl7RcOCCeV7grtNVNaSXY42K1C
+	 sIJgh2HMhI1liTnL4xpOXY4oE9/UmJQ71cgShJARgXWlk9G8zESym3PF5uttpZMPYSLRB
+	 yARXLAdpDroRhVM9WbUWJP6bFuZjb2PzgUMSJY0R0xXtXxHbOHG91+0mOrmuCZBvQ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIwOPuvC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYtR2zon;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1BE606A31A;
-	Tue, 22 Dec 2026 00:00:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F15606A684
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIwOPuvC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E711F000DB;
-	Tue, 22 Dec 2026 00:00:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYtR2zon
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BED81F000DB;
+	Tue, 22 Dec 2026 00:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897628;
-	bh=HKUwjqGRitGsmPSVt6xDI3QIq3AFP46w6HmKju1X4Ao=;
+	s=k20260515; t=1797897630;
+	bh=xdij5b5WCRaATCv0RMfiuf+a/tNTlDrydwCIgLhFU6k=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KIwOPuvC5blBY7xgOmFqpTwIg+VyG4WYDjmCbTrkMU8FOon0IZlP30U0PdcaFJ7IH
-	 1D3CwRSAhaZD3cEbRBITttSSmXT64CRlziHmh7uCm/MwdjzWJZrtK7/rcrWNqX20iK
-	 lPw863+juSEdI4TqSJdmXi+N6js5UX0j8Bph37dOKEVo8zBWogqMXxSdI7gQ1yZIe6
-	 jSdbAMzE8SRa0YOKMQPbTNCJ0vYCb1cYV3Rc0qu2H11WzsinEYmI+lxRtZUSiBiB9g
-	 gqa96PQ595dsnLlOL8YsHQk2CFmuQMGk88ekaluMBxOpgponMn+b6IdPjzdDH8KI/r
-	 n78bRFKL3lnCw==
-Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
+	b=FYtR2zonPR3xDXsY5Wv5QDaabfQgjGiP4YVdcjZ1dxhuYu2SoubkC4F42B+CbQATI
+	 JmIfQLhk3et/E7mEBBnE09qCaADdEm8rJAOVXn+yW/0rM6FgDrsUO7bMGiRYRsYNHU
+	 QiTK12P7F0nLpB7v6h3YppZYZ3gCsmphyNv3Wjf9hzpRM2Dk13B4xhUoBSg9u9WSZ/
+	 HUQHlTcIPWD7Gb/FNRF8G50EwvNGwt97MTMk1P2MrMmB6EU2ZNZcAuaiG10bTF+yhT
+	 As2llKHtHDB4nRWGPhbbfNvSe4ve6HzR42E/Pu26/7gHYeCExmRscvY1ABNutJFoP+
+	 5NFQ0TJ+pTIiQ==
+Subject:
+ Re: [PATCH net v2 1/2] ipv6: fix IPv6 route being linked to an IPv4 nexthop
 From: netdev-bot+sashiko@kernel.org
-To: leegun25@proton.me
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
+To: jiayuan.chen@linux.dev
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- john.fastabend@gmail.com, sdf@fomichev.me
-Date: Tue, 22 Dec 2026 00:00:26 +0000
-Message-ID: <179789762672.3133.8399021972368326013@kernel.org>
-In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
-References: <179755031766.264047.2738421551197204319@proton.me>
-X-sashiko-severity: High
+ willemb@google.com, horms@kernel.org, kuniyu@google.com
+Date: Tue, 22 Dec 2026 00:00:29 +0000
+Message-ID: <179789762902.3133.13660402241759745840@kernel.org>
+In-Reply-To: <20261220010018.162455-1-jiayuan.chen@linux.dev>
+References: <20261220010018.162455-1-jiayuan.chen@linux.dev>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,122 +64,103 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The BPF End.DT6 fix brings back only half of the header state
-  that native End.DT6 sets up.
-- [Low] No in-tree selftest exercises the path this patch fixes.
+- [Low] The comment this patch adds to inet6_rtm_newroute()
+  (net/ipv6/route.c, lines 5733-5736) gets the locking roles backwards…
 
 --
 
-seg6: reset IP6CB after BPF End.DT6 decapsulation
+ipv6: fix IPv6 route being linked to an IPv4 nexthop
 
-This patch makes bpf_lwt_seg6_action() record an End.DT6 decapsulation
-in the per-CPU seg6_bpf_srh_state. input_action_end_bpf() then resets
-IP6CB(skb) after the BPF program returns. The IP6CB setup code from
-decap_and_validate() moves into a new seg6_reset_ip6cb() helper that both
-paths use.
+RTM_NEWROUTE stopped holding RTNL, so a nexthop can be replaced with an
+IPv4 one after the route has checked it but before the route is linked
+into nh->f6i_list. This patch takes RTNL again in inet6_rtm_newroute()
+when the route uses a nexthop id. Adding the route is then serialized
+against replace_nexthop(). Routes without a nexthop id stay lockless.
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 4e1e1b71049cd..79952830f7294 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
->  		skb_reset_network_header(skb);
->  		skb_reset_transport_header(skb);
->  		skb->encapsulation = 0;
-> +		srh_state->reset_ip6cb = true;
-
-[Severity: High]
-Is this fix complete if the transport header is not moved as well?
-
-seg6_reset_ip6cb() sets IP6CB(skb)->nhoff to
-offsetof(struct ipv6hdr, nexthdr). That value assumes the ip6_rcv_core()
-layout, where the transport header is sizeof(struct ipv6hdr) past the
-network header.
-
-Here, though, skb_reset_transport_header() puts the transport header at
-the same offset as the network header. Nothing in input_action_end_bpf(),
-seg6_lookup_nexthop() or dst_input() moves it later.
-
-The native decap paths in net/ipv6/seg6_local.c set the transport header
-alongside the IP6CB reset:
-
-	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
-
-They include input_action_end_dt6() in legacy mode, end_dt_vrf_core()
-and End.DX6.
-
-The inner packet can be delivered locally, for example through a VRF
-table, or for a multicast inner destination via ip6_mc_input(). In that
-case ip6_input_finish()->ip6_protocol_deliver_rcu() does:
-
-	nhoff = IP6CB(skb)->nhoff;
-	if (!have_final) {
-		if (!pskb_pull(skb, skb_transport_offset(skb)))
-			goto discard;
-		nexthdr = skb_network_header(skb)[nhoff];
-	}
-
-With a transport offset of 0 the pskb_pull() removes nothing. Handlers
-such as udpv6_rcv(), tcp_v6_rcv(), icmpv6_rcv() or ipv6_destopt_rcv()
-would then get skb->data and the transport header pointing at the inner
-IPv6 header.
-
-Wouldn't udp_hdr(skb) then read the version and flow label bytes as
-ports, and payload_len as the UDP length?
-
-The skb_reset_transport_header() call itself comes from 486cdf21583e.
-However, this patch follows the native End.DT6 path, and the commit
-message says the inner packet was delivered.
-
-Should the transport header also be set to sizeof(struct ipv6hdr), the
-way input_action_end_dt6() does it?
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index 795a449f57b82..2c6a06968be3b 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
 
 [ ... ]
 
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 27157a4456b54..306a5a1d93ba9 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-
-[ ... ]
-
-> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
+> @@ -5725,8 +5726,19 @@ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
 >  
->  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
->  		goto drop;
-> +	if (srh_state->reset_ip6cb)
-> +		seg6_reset_ip6cb(skb);
->  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
+>  	if (cfg.fc_mp)
+>  		return ip6_route_multipath_add(&cfg, extack);
+> -	else
+> +
+> +	if (!cfg.fc_nh_id)
+>  		return ip6_route_add(&cfg, GFP_KERNEL, extack);
+> +
+> +	/* A nexthop can be replaced from IPv6 to IPv4 without RTNL. The
+> +	 * replace side takes RTNL, so take it here too to not link an IPv6
+> +	 * route to a nexthop that is becoming IPv4.
+> +	 */
 
 [Severity: Low]
-This isn't a bug, but does any selftest reach this branch? The commit
-message says:
+This isn't a bug, but the first sentence of this comment seems to get the
+locking backwards. Read literally, it says the nexthop replace runs
+without RTNL, and the next sentence contradicts that.
 
-    The existing lwt_seg6local BPF selftest also passed.
+Replace only runs through rtm_new_nexthop()->nexthop_add()->
+insert_nexthop()->replace_nexthop(), and rtm_new_nexthop() always takes
+the lock:
 
-The programs under tools/testing/selftests/bpf call bpf_lwt_seg6_action()
-only with SEG6_LOCAL_ACTION_END_X and SEG6_LOCAL_ACTION_END_T. None of
-them use SEG6_LOCAL_ACTION_END_DT6.
+net/ipv4/nexthop.c:rtm_new_nexthop() {
+    ...
+	rtnl_net_lock(net);
+    ...
+}
 
-As a result, that test never sets reset_ip6cb = true in
-bpf_lwt_seg6_action() and never calls seg6_reset_ip6cb() here.
+The side that ran without RTNL after 169fd62799e8 was the IPv6 route add.
+Could the comment say that instead?
 
-Could a test be added where an End.BPF program calls End.DT6 and the
-inner packet is delivered locally? That test would also cover the
-transport header problem above.
+The comment also only talks about a nexthop "becoming IPv4". This lock
+also orders the route add against other replacements that
+fib6_check_nexthop() rejects:
 
-[ ... ]
+net/ipv4/nexthop.c:fib6_check_nexthop() {
+    ...
+		if (nhg->has_v4)
+			goto no_v4_nh;
+		is_fdb_nh = nhg->fdb_nh;
+    ...
+	if (is_fdb_nh) {
+		NL_SET_ERR_MSG(extack, "Route cannot point to a fdb nexthop");
+    ...
+}
+
+The replace side rechecks these only when routes are already linked:
+
+net/ipv4/nexthop.c:fib6_check_nh_list() {
+    ...
+	if (list_empty(&old->f6i_list))
+		return 0;
+    ...
+}
+
+So a group replaced by one with has_v4 set has the same window. So does
+a standalone nexthop replaced by an fdb nexthop, because
+replace_nexthop_single() rejects an FDB status change only when
+old->grp_list is non-empty.
+
+This comment is the only in-code explanation for taking RTNL here again.
+Would it help to describe the race as the route add racing with any
+replacement that makes the nexthop invalid for IPv6, not only IPv4?
+
+> +	rtnl_net_lock(net);
+> +	err = ip6_route_add(&cfg, GFP_KERNEL, extack);
+> +	rtnl_net_unlock(net);
+> +
+> +	return err;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179755031766.264047.2738421551197204319%40proton.me
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220010018.162455-1-jiayuan.chen%40linux.dev
