@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969715;
-	b=Hw8qqrB3lWkvGsNK3QCOuSVKwNfbMWOFXZlCot+uGit1MFu3g0X/pKlw21AEeUm5DRM6
-	 0mba/9yZ2usvbK/uB0v/C6FOm7bsMN4Bjs+42Qj6biSpUKtGSYtNVRiv3xJNgeBspXSnw
-	 uwbf227DDF5KRMS0kWExcagD8p8ejsTFZafwfACdUYEzuV63g8AWD84Nfe5sijf+vWQ8G
-	 YEHYYBH/bOgktNZGZZz6cX2Yy7+onFf+A0FQ010oUEoja9vlfIituzgTuHFPynrkyl315
-	 AhcFW9iEn5tGS7KRvKYXkArOPILCVBq/9pTNbnpIs08oZM26/mkYKR7XQ55G30G99zA==
+	t=1797969712;
+	b=RAMDjQXxqn9fdI/KyzkuJfQb9gh/WDc/CaG/tlsqOMDi0Np+KLKw7iYs/99avsjy4hho
+	 HsASJtShJ1GL29XYvX6DlrfQoJk9rES0FfFKpC9AbEj7bJZC6X3q3t1TJZcj2SeElXTKv
+	 CdsHon+Ypg5AX/E8agU2hF44DRht3+oMAUO3UBqnZT+eOvnlFKo7rZit2bawL2MErh9Uf
+	 t/RxFmG33lq2mXYZ84OlImOnDYyS958bpY29RERaU6C79qay0uEWKaPOkGXqjoi8A6l8w
+	 +FHTVDP9RYQww0lFUhq3GEGcOSSWVCRpqkVtwfGGuWv5xP1RIXNv2rDrOCB8DUbd/3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=a0Y8YN2m0EGentE+5SzLWTzzXJph/cI8OQRoAsSXn/g=;
-	b=3As263j/XvvIMMwpB2QXvlpGoscZ9LYyUobB+okpXjQRmqe1EjYIiz4ZZkm4bC1BRZ0m
-	 Dw1P/fHMj4+CWOctAYVcR/7eyC9oo+K9vXMmzda/Q/1Z/v4PJInq2TdV4GfzERVpryumN
-	 JBf3bVQCx79nZcwz68KQVFEnA9hPFdHr56bDsfae6WqVCW7rWOv+iZh7ySfxgw7jMHZ9y
-	 IA4WekNtyHzrgWqFtYpff9tjQvGyjCOJn+MdP+GtGgVj0eNaG+VWkVlX8/MU2Ex2EtYgL
-	 uNF8SomsX9cF/cWQ7ABriEYr3WiF8Ihu/RoMy0s7ZzIijQj3h9Fyz2/SVWz/0ypHSDw==
+	bh=Lok1Aq7KlOS3mSwl4N+UJFXEhzBHBYmeiHRW/Yh9+LY=;
+	b=I44ITu6ASnBwU5BLz7Vz+WS5Jr5BVUTaJf8/zL5uwCnMTTS9fk4TaA0j50jJS5FajFBW
+	 cuvXMlbke5eaNQ3iFcTw4cquqKhj+3ssSKs71xAOKUqWrRTjXisQErI7v7iCEZLjxBoLe
+	 wFjfvHbLmbFCssa4cnvuDRz7GFasE7D4SwKUFEt4jiT5EcRTLOs+J2hNdovK8SZ3O07Uq
+	 vLU/VFJoGhpZFey9L3JC+8zXXfdq+42r20nJvyVB8f6sdnBI6jrxHH39ozUOvOpt3BAzV
+	 kDACIW1n6/qrD29KlPZY94L69BInsgnvPvfMKpGSYi3Gsj7Vks4q0PnfMpmyL4vljzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdBmtu+7;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDKnMIKA;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B5C60A2610
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 20:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B5C60A2610
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18888606A698
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 20:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18888606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdBmtu+7
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so939921c88.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 12:01:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDKnMIKA
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b589050416so1020389c88.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 12:01:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969714; x=1798574514; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797969711; x=1798574511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a0Y8YN2m0EGentE+5SzLWTzzXJph/cI8OQRoAsSXn/g=;
-        b=jdBmtu+7vOZ2XDpw5WGJkVjqvTnYrTpx9Cq/R74y8mZz4Pc2grKi9Jrmz5j6Za2B+q
-         uLRnut/kgHa2JJRvibbZFLMJuRkFfEOLfw7w7R41cNGWSny8kSZPNEMymWbGrE078AG6
-         MYyTP4ZdUo9LxGbb1oQSZAXXb7d0JCUcthi2qOqJderRPaOqLjCtFHNUMZ2VG2s6If+D
-         TtPd3pF5Cm9ABUVVKHVHXIbWqGlaq/7x4hcZK+kk9rMweNQky/ct5aQAkUmqn2MhiLQ+
-         5ZB+ds66/VxyGwZb1jswhaIbG2FoKe2AU3iOxxPUNGf24tsNYSHI5rIFGjnOpjK01iQy
-         LnXw==
+        bh=Lok1Aq7KlOS3mSwl4N+UJFXEhzBHBYmeiHRW/Yh9+LY=;
+        b=JDKnMIKAlfMOD+2GDpsWhGmGLcwfx4AywXuJP/hmCkptO7Ou6bQTXK3kUPd1VQSWr4
+         aDesGZlqB9+tryo/+P5MepLTFtfLOD6wsanbBs8pRchhpGfS0X21k8CC4GXW/7CzCMX2
+         cKVx/SK3Qp5dKh4SUa8JX1HShBHuhINZF25QADMGeKpofTR06eq4/djR/gucbJYkMU76
+         pm/Ei6iWkUPQMmBhWgrQLMxBT72p7AnCrdHEzCy5VfYE+hz9nmdbaFWmnfGDI9opBegB
+         Su+DiGUh7u4ARadtTSKPOI2LJ/uePMbdeJqSum62ysvZh9zHfFchrwdlVZbW0Il3PgmL
+         7AGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969714; x=1798574514;
+        d=1e100.net; s=20260707; t=1797969711; x=1798574511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a0Y8YN2m0EGentE+5SzLWTzzXJph/cI8OQRoAsSXn/g=;
-        b=nyJch79Cs0fllpryUfmM7t91mce3i3sqqq4nQv0ig8l5BEAqi360ZkSmgrMuXf8cXQ
-         IvC1EvxSxet4vDDbS9M8kboIjEIlrqiS8R7Vp0oszhR7KyyFmTZdtNQ9u5W9TfwH6hHe
-         8HWZQ/2BTPg6jMP6S0mtENs0rwwKCshKjM4Xga+f1GcgZUmAEOTS1NRur7OBn7WTpRtY
-         +E8KtI1QqHCAIJP3dvU3KmJHUvubUGhxdSjWh8nt4OSO9S29zbU11XLTVHmn8ZdITp72
-         49EapyTWx7Tarc3w5l1oMUObNsBnYbwgUxQI5spb8pMpjTIPCga/oYH+RLEPgz/+9Jeu
-         cnqQ==
-X-Gm-Message-State: AB4q+uE2/BmRitfmFQedFQATGmdU9N4hw5BS41umZIYuJX/pkFGE1Yk+
-	WxG//Py2ZBu739xzjDp7pvT3U5ADroFFIO5etNPn6Y7w3zqEjl3B8mGqwtLsbnvZ
-X-Gm-Gg: AZFdTZdpjAhoi94IXuxPoLyvLhRLW3TGGPvEdJnnLKx38fThpXq4SyvSWlx9+uZUw9A
-	UjqtIUkIxOlk3D9poNd9cGg+bOFajNc7QtH+OmiT7xa0+c1x56XFPadOYGKB5vvi8cn0784V3Ss
-	16JRktqVvIe469pMQl8HBSurcVU1HpktTBlq7vYx8znkP/grWmIf6Ep8TfuPe2y7rDH8O/jqeK6
-	Dyzn58/BwxTg1bC84wEEl9e8LDdYrLIwVyW2OOLFlkXyF9A2XgfB4BzSecAwGB6zyws2CGZlAAM
-	iA4kgxJyX44BpONyZutjXNdWTT5riJqVFTn992A/yxssH6I8dp6m9sdZFxOQn1I9mJKG+jR3TCJ
-	BJcOoYeYZYEJbL2712LaTbmWEO0JyaRh6w9oHMuHV5A+/2xoFJYwKU0CD7aUFP4PTh/pt8HPoTx
-	b6UsnNeWS4DrrcfADAEvQvHGlVZHLPip7mH84RHnUOFoFhaQVkRUXamWEgQdIzzrbQKpTtlIOJZ
-	nnN1WX6zZvn9q8gZ9AxSmX4FBHyxrvD6vs1nbQm70ZF3yRbK7moD6AiUD4sP+SvALvWyqetb2z7
-	BKD30AcuLIZxfXXrvUzJKi0xqu8vKYfd4f/Q6kQzWiKBtVjD+e7x67sXo1pgeIlqWHnMsT44sb5
-	TuNBxPCppNqfsZpXy2DZQb/Dc2MP54ma4TKdp6GZrOgUd4+//84COzmiDx8P/EWGT+Gg=
-X-Received: by 2002:a05:701a:699f:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c9b8b31eb3mr2817685c88.19.1797969714227;
-        Tue, 22 Dec 2026 12:01:54 -0800 (PST)
+        bh=Lok1Aq7KlOS3mSwl4N+UJFXEhzBHBYmeiHRW/Yh9+LY=;
+        b=Udfi1N6F5qy3MR0ek/DdT3uhLRWTgkNH/HRkkAiMEfiRRI6Zb9pODtcoS6NWV/W/OM
+         5ZQ7jfRNR2I/EzRbunvJFHRAtXF0JcVuMk91fRdtwoWtte6wfCPnHoSK6DsdkQc5Wfr2
+         3uuun/A2hgSeXp84rpHVClMa2czAYDbJ6R766m15DK2b6be7j9tgVWeI+L8270OIyJVg
+         41sc2h/YuVY2gZxqvi++iCHI3pDVF/R8s7aDtuabE2knko4zfd4J4fbZBe4HtENABBPY
+         n07jlp0zYKbqkKp5vM0iQPRpNbiap51RGWgf/1P+4QdnCuse7czkiuMVFAe58NGKNMJD
+         RUXg==
+X-Gm-Message-State: AB4q+uG+rHN1CMQAf1VkHOtd5LA3IDW2P4kVC9BKgoPrzH3l12gMJqNr
+	A7RLKNjo43esvGLXIoYoEIY61GHbJ2QGMvqwlDtcrA/b5KPqhQRkmwVNu5VMQuu/
+X-Gm-Gg: AZFdTZdCjyRwqC4XwpbE2k4IJ/EXQVegsvBxe5v5PJoMHUIKO78KOTVSJ8djtbSDxw5
+	UU5Pwz+OHk/Ij5qIUHQH99nQ//v3I8+7HfedVWKfLzrQ1IKgKeI2EtHGw0vV2og2SCi/vFdAjlk
+	d4Gf2jY4/SEiVmfH8hro2emQzg+9BNMXMXTFda+vb4mYDSVY0ShQmkgKKzYEalO9XgG4vypSV3k
+	8DK++m+2ESmA0upIJJVb3mokhLBc3Owh/jNo7rI6RSCMKO2TNIdvvQ1aG8GwEjWI/ZP7jsb5Oo9
+	sPRSXB+IEIpKxhvkUAWEiSmUgXC648gXaigIFuDvd9029nK1dW0cq83sXoFiCQ6sBtCy/g8ASPK
+	+b5W4/26arKu/H0LLgIK8unIFOXWeTXlBqzzy3BJkXpO1kUqdAuHWX7eIxR5wlY/+237CzF0GW0
+	ZUJvv13kr/ZzIi3GMjaMucaKfyqtsbkmtT12oZMCbEKPOAQb5f+1WDPTeGtjIqrLmx8xHZTFF/v
+	FpsF49fpo9xGjauhCg6qece/Xo15svcIOA2C36/aHzWKvQp8HERIJF6JzlwytRRolAmhAX+zCi4
+	Qu2jLQTrOnkQ1AMjf5oM3GHx4UXCmRAte04hcdoUe3XYc1oTtoqpxj+Oa4xzWvdp7XDrNK6RntB
+	scr4g1ecnmMbJI4eiogyPzg5jRAL8TTsBCptuLRjeM5ulpzPmusL9He7zjVXegZcbcwE=
+X-Received: by 2002:a05:701a:cbd5:10b0:199:e38c:29a0 with SMTP id a92af1059eb24-1c9b83721aamr2682045c88.31.1797969711133;
+        Tue, 22 Dec 2026 12:01:51 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:01:53 -0800 (PST)
+        Tue, 22 Dec 2026 12:01:50 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -100,9 +100,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dave.seddon.ca@gmail.com
-Subject: [RFC PATCH net-next 5/6] net: add a host sysctl for host-wide socket diagnostics
-Date: Tue, 22 Dec 2026 12:01:46 -0800
-Message-ID: <20261222200147.131735-6-dave.seddon.ca@gmail.com>
+Subject: [RFC PATCH net-next 2/6] tcp_diag: factor the hash table walk into tcp_diag_dump_table()
+Date: Tue, 22 Dec 2026 12:01:43 -0800
+Message-ID: <20261222200147.131735-3-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
 References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
@@ -117,107 +117,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Default host-wide TCP dumps to off. Check the host switch once at
-admission after the credential check. Disabling it blocks new requests
-and allows an admitted reader to finish. A kernel without CONFIG_SYSCTL
-keeps the switch off.
+Split the body of tcp_diag_dump() into a helper that takes the
+inet_hashinfo to walk and reports whether it reached the end of the
+table or stopped because the skb is full.
+
+A later patch walks more than one established hash table in a single
+dump and needs both. No functional change: a completed walk now records
+the end of the table in cb->args[1] on every path, which the next call
+already treated as "nothing left".
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- Documentation/admin-guide/sysctl/net.rst | 14 ++++++++++++++
- include/linux/sock_diag.h                |  2 ++
- net/core/sock_diag.c                     |  7 +++++++
- net/core/sysctl_net_core.c               | 10 ++++++++++
- 4 files changed, 33 insertions(+)
+ net/ipv4/tcp_diag.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index fe43e8595958..24156feb0984 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -46,6 +46,20 @@ Table : Subdirectories in /proc/sys/net
- 1. /proc/sys/net/core - Network core options
- ============================================
+diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
+index 67a21b3cf910..4aa2020b8262 100644
+--- a/net/ipv4/tcp_diag.c
++++ b/net/ipv4/tcp_diag.c
+@@ -317,20 +317,22 @@ static void twsk_build_assert(void)
+  */
+ #define SKARR_SZ 16
  
-+sock_diag_all_netns
-+-------------------
-+
-+Allow host-wide TCP socket dumps with SOCK_DIAG_BY_FAMILY_ALL_NETNS.
-+The switch exists only in the initial network namespace. A request also
-+needs a NETLINK_SOCK_DIAG socket in that namespace and CAP_NET_ADMIN in the
-+initial user namespace, so enabling the switch grants nothing to a
-+container's network administrator. Ordinary per-namespace dumps are not
-+affected.
-+
-+The switch is checked when a dump starts; a dump already running completes.
-+
-+Default: 0 (disabled)
-+
- bpf_jit_enable
- --------------
+-static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+-			  const struct inet_diag_req_v2 *r)
++/* Returns true when @hashinfo has been walked to the end, false when the
++ * skb filled up and the walk must resume from cb->args[].
++ */
++static bool tcp_diag_dump_table(struct sk_buff *skb, struct netlink_callback *cb,
++				const struct inet_diag_req_v2 *r,
++				struct inet_hashinfo *hashinfo)
+ {
+ 	bool net_admin = netlink_net_capable(cb->skb, CAP_NET_ADMIN);
+ 	struct inet_diag_dump_data *cb_data = cb->data;
+ 	struct net *net = sock_net(skb->sk);
+ 	u32 idiag_states = r->idiag_states;
+-	struct inet_hashinfo *hashinfo;
+ 	struct sock *sk_arr[SKARR_SZ];
+ 	int num_arr[SKARR_SZ];
+ 	int i, num, s_i, s_num;
+ 	struct sock *sk;
  
-diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
-index fcb6f43417bb..599057eda548 100644
---- a/include/linux/sock_diag.h
-+++ b/include/linux/sock_diag.h
-@@ -22,6 +22,8 @@ struct sock_diag_handler {
- 	int (*destroy)(struct sk_buff *skb, struct nlmsghdr *nlh);
- };
+-	hashinfo = net->ipv4.tcp_death_row.hashinfo;
+ 	if (idiag_states & TCPF_SYN_RECV)
+ 		idiag_states |= TCPF_NEW_SYN_RECV;
+ 	s_i = cb->args[1];
+@@ -542,7 +544,7 @@ static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 			sock_gen_put(sk_arr[idx]);
+ 		}
+ 		if (res < 0)
+-			break;
++			goto done;
  
-+extern u8 sysctl_sock_diag_all_netns;
-+
- int sock_diag_register(const struct sock_diag_handler *h);
- void sock_diag_unregister(const struct sock_diag_handler *h);
+ 		cond_resched();
  
-diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
-index 3ab0266daf11..a23ada99f9e7 100644
---- a/net/core/sock_diag.c
-+++ b/net/core/sock_diag.c
-@@ -21,6 +21,8 @@ static const struct sock_diag_inet_compat __rcu *inet_rcv_compat;
- 
- static struct workqueue_struct *broadcast_wq;
- 
-+u8 sysctl_sock_diag_all_netns __read_mostly;
-+
- DEFINE_COOKIE(sock_cookie);
- 
- u64 __sock_gen_cookie(struct sock *sk)
-@@ -271,6 +273,11 @@ static int sock_diag_all_netns_check(struct sk_buff *skb,
- 		return -EPERM;
+@@ -551,12 +553,22 @@ static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
+ 			goto next_chunk;
+ 		}
  	}
- 
-+	if (!READ_ONCE(sysctl_sock_diag_all_netns)) {
-+		NL_SET_ERR_MSG(extack, "Disabled by net.core.sock_diag_all_netns");
-+		return -EACCES;
-+	}
+-
++out:
++	cb->args[1] = hashinfo->ehash_mask + 1;
++	cb->args[2] = 0;
++	return true;
+ done:
+ 	cb->args[1] = i;
+ 	cb->args[2] = num;
+-out:
+-	;
++	return false;
++}
 +
- 	if (nlmsg_len(nlh) < sizeof(*req))
- 		return -EINVAL;
++static void tcp_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
++			  const struct inet_diag_req_v2 *r)
++{
++	struct net *net = sock_net(skb->sk);
++
++	tcp_diag_dump_table(skb, cb, r, net->ipv4.tcp_death_row.hashinfo);
+ }
  
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index 375af3bc208a..ead86fb273ec 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -11,6 +11,7 @@
- #include <linux/sysctl.h>
- #include <linux/module.h>
- #include <linux/socket.h>
-+#include <linux/sock_diag.h>
- #include <linux/netdevice.h>
- #include <linux/ratelimit.h>
- #include <linux/vmalloc.h>
-@@ -436,6 +437,15 @@ proc_dolongvec_minmax_bpf_restricted(const struct ctl_table *table, int write,
- #endif
- 
- static struct ctl_table net_core_table[] = {
-+	{
-+		.procname	= "sock_diag_all_netns",
-+		.data		= &sysctl_sock_diag_all_netns,
-+		.maxlen		= sizeof(sysctl_sock_diag_all_netns),
-+		.mode		= 0644,
-+		.proc_handler	= proc_dou8vec_minmax,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_ONE,
-+	},
- 	{
- 		.procname	= "mem_pcpu_rsv",
- 		.data		= &net_hotdata.sysctl_mem_pcpu_rsv,
+ static struct sock *tcp_diag_find_one_icsk(struct net *net,
