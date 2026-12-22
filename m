@@ -1,114 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927414;
-	b=Wh7nppxpX71FQd5tsmBaWJIlam38q05I/zcYEKunfksNcIFfyQcIRglStVDOe4vrI0AQ
-	 l8KaovaaT9faiLkeIznucmdzy5BHdSRj1bwemCieYjrDKlq88VRMXJgy9FRy+2VlhEKba
-	 SdJv79p0ndcUYSArTQ88pBrg6xbblT2x944c23i+NOOYLAM9f9cvh7VO+RSidkDTBHXl8
-	 iCr5D9PZhAR68NcomGWKU4hVlUk06Zxd8wnJiEJMKHkUsUDdU64Yqq64Y9fqkBDbCKVry
-	 EmPKU5Hg+oQW+iJaCgjAqoeyBFu0kaXhCofbKiFLmqCsEA1LkbCJJSfrNMmTSDZkWOw==
+	t=1797927605;
+	b=nXal4r4uw2eBK3uoskFWEXHIUt1A0+x7UUfN9aeR6V901DwkiJXmO3re+DML7M2ByzIP
+	 9wQY+vbde6l6x02ewpieVCSxCculB6Sh4V+vKBJaPISZIOSSf1sxZLgbXQO1kC1GrRB3C
+	 Z0uSvUhX1pep1HgS7w+xImXYar0LhOoQUAhVPoXIMqIXT1XZXzZC3GvEpCVObLMaAYq6o
+	 ec8hWW6i5vm0cuILwH5gB/zRqyoHVWFlimXUZy/i5TvfT9WJxDzm1QDyVDFGGfS6cQeE0
+	 Ue1WXjuqGk5mH3qToYq7hlEnQ3h+sAab6dUbyVa+Nwgq7fywqOvDeLy6HqZHd4zTVPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927414;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=XJx4J9N9gkqkhjvbpWrFUdEFxjHP7gVhLdz2bU4DOUQ=;
-	b=yAjwiz/1aNQcJ7Zs9JwcE3O0z5YnN+nueyH1ExKGrPsrVE1JHNADuEQip+Tr9H/jLw6P
-	 /sF9VihbmCznlWgJ+hjYX8246H3ULGf+XkuRXKEK0dAVLqLwoxECH+bb8lMaaZx69qSh3
-	 eOOxPWfUn2epbam0eO5cWtgQtIBW0Pc/ydVdewSuaxWd/P/rZ9agNWV0IXxkkcFGnk2ee
-	 Y59vcinyDe/LPSdGc9GCFoPqf8hSb2bvbh+Nyc2Nlrwr91XsAPOR0D717bOaObMiCO+RH
-	 MjdWuwZ0zMO5A06LJkELV87IC29i+/h71n+bWUGuAkyD5dGWrNd3ejOa+6GxRC04zTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927605;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=J8IyckZSVyRZL9cnj8ukrQMlKFdwG3rdhzQK1ZKuX54=;
+	b=SXJO9wGnCMeSE3It1ObNbaqYKZMonTvCOjdm42mriXCBHLEDBOFWVUDycWX6P2cSD/PV
+	 XDQ50NghCse1QUmySuVsu0kuGsevmTsBARRebVz6hMc2nzmmlIrSIFN/GDb2Cc17kq7Xw
+	 YTqYl9OP+GhUH/oWKcB71RUrh/EULjiRdwPkEYbdU6mHYwTFnwmS0eoj/2emgLAZEO62z
+	 kFVNe+gE9Fx094IsovSCasP4/Gp2+Ttcs88+pzF4W35aITaLySwmJ+gzLgBK9VfoTqotm
+	 kiVTtUc6wD1A0EESfMX+Mp96CHMrVlfyTor369WUs3j1BdDJV1REdiW/9WD/A3pkitg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TgBRoweA;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4yX21b6;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60A360A3835
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 08:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60A360A3835
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD15606A333
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 08:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD15606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TgBRoweA
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so294522a91.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:16:51 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797927411; x=1798532211;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XJx4J9N9gkqkhjvbpWrFUdEFxjHP7gVhLdz2bU4DOUQ=;
-        b=lIUO8b+tt6TF05LsAZT16f7kV7Fpw8qqW3/mTiGlfr9g1lmMpVtjDYHeIzX7kMJWbF
-         mMvCMOqETEgU/FrWglOxeSYrW1rR7foMSsPxVtLOkE6WOGdX8TepKM/huLn1jGlhUgBb
-         l2w3TdBYu035p3VEruRzcmtAEV/WMAlNhcno1CV+t+4xSeUcZzQ9siD/jCWagtbWAKrL
-         E0Bp9LxOGL5X1DvN4hzpD+8yUq+Zs2nme18RxHsATPw57RHLpZGXrjp133JT5vWS9Zqr
-         uk5Xo4OeW4dCIC+yeKMyqIM1GkWszwVo6J5U52MPlhl470rjPiF63VsNEskH6jvYiGCc
-         WX7g==
-X-Forwarded-Encrypted: i=1; AL+hErGFkp+VnLjOuhroZZ/M5g1uU2BIuxm8gh9ZDqurj6OQqD9TOUTDTjbXSJ7eYUK6pcXPrxkirwU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHv2qhRUbuZCrhA9LwfE3k/J4LafEcoe0nC4gk1qByN5OmP4Rrp
-	ucMrED4rtWPpTynQQsdhKyIsB0D6JNLSE5iGwOvLBBSjPk0WRXurmrmHf6xNWnWn5HMYuMR8r5P
-	68KjcBGIynGVttZZ2sMi09e9jMETOe5TUhd+MkH5/rOUHVHLOkm0q98R2DZyKnFM9Yq1uwoQQGO
-	bQafO74Jx+BgmShYRQGCyvtB+kDhrs3GzSHtUhpRBWAoxtqap0XQb8lVrVlwJ6CFOuVWmxDsO1W
-	PBkx49DtfXjFQ==
-X-Gm-Gg: AZFdTZeg9kZcYdJbrWFvJz5P/aCciLwbsjveoze2DRH6KYPodAbtmvHoKcjzYV0oQ+p
-	hwsZFL7qSqMYMeTfbtrnpIiYNaEgdF2ieqPmjFUYYf+APiiligmE++TiRLx5KuqbfAUsYfpCvYE
-	9/j1wkIz1A+BFu4f+5+h01pJlsfal9gO8MrWqoCwQAn5Cu/awrjzjG3JtOCGZC77lVU1ZaZGHyA
-	SIg5zj6gJjwnr6A3aU3f/HVEfUvthk4gdzRsMWJmJFT5XoQfz29Nibrn1Yoy+/4+xgjN0EVMiq0
-	CZHdzpK+Y9h7MVHv4nB2/+YMepn2YK9VvYTxV7sR2VU707jPGLcDy8sIYgsNqS3/OJGFDqO9+WD
-	eYwb5lE2iRZuXN8G+MBgaenfAWcTHgAUpn9jAwMhvvoyiPP1tCFr4zhEbpjOdOqFP/ssRA2gDps
-	hzNeU2VaZfjp+tgXhOhxwp5e4+r4UjWYngesUrB8trDZr1CaH+
-X-Received: by 2002:a17:90b:3c12:b0:3b9:b910:aee4 with SMTP id 98e67ed59e1d1-3bbbaeb583bmr1032124a91.7.1797927410791;
-        Tue, 22 Dec 2026 00:16:50 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b75826ddsm2206787a91.1.2026.12.22.00.16.50
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 22 Dec 2026 00:16:50 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38aac41160eso1279656eec.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:16:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4yX21b6
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3bbad9b8468so168510a91.1
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:20:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797927409; x=1798532209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797927605; x=1798532405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J8IyckZSVyRZL9cnj8ukrQMlKFdwG3rdhzQK1ZKuX54=;
+        b=m4yX21b6BBDYg/bfCzZHG/c9//u8VQISsXUIyNdMrXW9QBbP4IRN7I2NR2Jj+5GOd4
+         AVJOsd/kIks6VYC3I51KWZxvjyvYbVuAdGKvTJsVDL8m8LbXFRoUloNRkwA5fl31Bftt
+         lzuJm2b8yH9GQRmADKAESmzMWxDxnnnaO/rQ3Lb9h8s5AJ1QFuxmD61gQ2Ei2k6wHPPO
+         c+YAmWskraMLXTZH0KEMY92aIpfj2QDnnq8rAqfPVL36ukUKf9s9s9elVzTsdXIrvE8b
+         muO+sQ9V2sMvKWv6d9wWh6wOab0nf84g1z/9GpQXhfCSGo4N6OG/iZMjhQTNnrbQazfU
+         tKbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797927605; x=1798532405;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XJx4J9N9gkqkhjvbpWrFUdEFxjHP7gVhLdz2bU4DOUQ=;
-        b=TgBRoweA8QFgzuRoy3fCG52OSYqmciYOeNqhdMgQsMho6xAKrV8EMfJdC2iTr1xRlk
-         PuK5Sa94od/MhSnCKzJ/f7fm4xFILjsvg9ISGftb56GzLKQ5kquADxQkHbjSSSjR90YS
-         FJbHE4SAO3sxCKvj2wlmjEcV3gq81dbpggays=
-X-Forwarded-Encrypted: i=1; AL+hErEbbF/5d+dFDV0Xxic2MmHEhrVEnZIR5hpzLqkfaow/RlHlGK+GXzt1uuzxwlgHj+DwGRKmQPY=@vger.kernel.org
-X-Received: by 2002:a05:7301:9f04:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38b1829d674mr1826272eec.13.1797927409159;
-        Tue, 22 Dec 2026 00:16:49 -0800 (PST)
-X-Received: by 2002:a05:7301:9f04:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38b1829d674mr1826227eec.13.1797927408482;
-        Tue, 22 Dec 2026 00:16:48 -0800 (PST)
-Received: from pc-hpe-top-git-sendmail-server.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a392856sm30022379eec.23.2026.12.22.00.16.45
+        bh=J8IyckZSVyRZL9cnj8ukrQMlKFdwG3rdhzQK1ZKuX54=;
+        b=vdTZoQL85nI3m2XZQentraHOV8WHSfSvj6bTreL6e/6A28oyLhMTSvUZENNG63QnSc
+         pGZNm6zL1WhadGb0Kfrsd2cmzUvHCTYCSqkrasHdC1fdYvkWpFXeQrsdvL68chtS5YN8
+         p6Cn71mvj4n22oI048JrizclDwsFH0a/dERHslB5cK3Ewm9yH0uU83aDzE3qZSIwXtRS
+         FDp3PDZWhudwQT7LoMh4ZIrX+x002GYYKk+eLnWhX5ROz+tLk5KwEOVDLm3EQO8slfUL
+         T6R847Tgru92qZ8LlA2XLkwlivsBmUeJ0S/Rv0i4kaDil+c5z93CempeTyQtrvJsKU8Z
+         Zsgw==
+X-Forwarded-Encrypted: i=1; AL+hErGEAhEyYmYvteznYtkyMg8nNipNKGzomGPrpeGbLHpsRwPaNShwt64b/3G+FMQS3aPgfU8Z810=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm5fwY2OPHYxWRKeo0XzE4SMp4zi8yMEXgyFaE5/GQ/xVa31g0
+	k/xKIWIuf0sBKqybeN4seMeYHpGn3j7kxCK1OgNcl9LbcTWLIwyJJYzB
+X-Gm-Gg: AZFdTZfR6SHwd1rrKaBXKsG9AB8g490GCI2ODtSaYdi89iqQ6ARhXnGqKC0+TUn+KLA
+	v+N/sX6wAlK/ya3GYCeOV4qZD6ndLVaWctP6dErhBfAXtiqrX04wp0j3uB7ZavBax1FZSaDPufi
+	ru95XXS5Qm3pcVrUczauZdkgRBh7Ptz3mFf6+m92QzMvDpjT19g/JVV7AvZZNDGQF6P8W3badz7
+	LKeDNRJcSpv9WvsGCejSheauXpFQkJZM8RnnBuKUhNfIrLxtrOAkDuz1mW3Mp3Al3UDMOCD/2fu
+	2bJ0lTdrD/vSodhvBRWOVURhT9SVK5FLmiR49jAN/rFX1zAWWjTPsbbCRd9QUxg1dLWXtzMs1Ez
+	UzVkXotjPHCiRvCR0qOBCqR7hBtU5WYzL+swc2p8Fm0dY1iFKDAFpHPUuR7YHayjZwaAO0s8o+D
+	0SbgMIL9EOJJGdRolQ00CjEnLtQv06POp0As7bNXBA+OO5oG4tLDfXRcjrdSR3n1KXlW/qpmatH
+	qf6d44eHuL3N5ub1HO1lROXmvfFCKYsFjaM0gKCTc23zEyJxmoJPke0ztwaN/3ITsdFEgixhY6n
+	/Ke/PLO9Ewi6hW3KnDyUkrySuaS8gLm+aqItPlBz+0+BtKs1nlM496AiU4umyLIC1aNTrOTuPgN
+	KBS4LB8J7RT78Q82BhYuzqApOkgRgDMXAHW09Ea9MAGPLTyPauJLuY09ADoklm0pUow1rXiAk
+X-Received: by 2002:a17:90b:1b10:b0:3bb:7761:f250 with SMTP id 98e67ed59e1d1-3bbbb7b3d29mr1182707a91.28.1797927604148;
+        Tue, 22 Dec 2026 00:20:04 -0800 (PST)
+Received: from r2fuzz.b903.lab ([36.112.162.225])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm7702679b3a.52.2026.12.22.00.20.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 00:16:48 -0800 (PST)
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
-To: michael.chan@broadcom.com,
-	kuba@kernel.org
-Cc: andrew+netdev@lunn.ch,
-	andrew.gospodarek@broadcom.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
+        Tue, 22 Dec 2026 00:20:03 -0800 (PST)
+From: Yifan Deng <cucdylandeng@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Eric Dumazet <edumazet@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>
-Subject: [PATCH net v3 4/4] bnxt_en: Restart DIM after cancelling its work
-Date: Tue, 22 Dec 2026 13:49:21 +0530
-Message-ID: <20261222081921.2190218-5-pavan.chebbi@broadcom.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261222081921.2190218-1-pavan.chebbi@broadcom.com>
-References: <20261222081921.2190218-1-pavan.chebbi@broadcom.com>
+	linux-kernel@vger.kernel.org,
+	aisec@cuc.edu.cn
+Subject: [BUG] net/sched: act_mirred: skb_assert_len() warning on zero-length skb after MAC header pull to L3 device
+Date: Tue, 22 Dec 2026 16:19:56 +0800
+Message-Id: <20261222081956.832098-1-cucdylandeng@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,59 +105,133 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-net_dim() sets DIM_APPLY_NEW_PROFILE before it queues the DIM work, and
-does nothing while in that state. Only bnxt_dim_work() leaves it, by
-setting DIM_START_MEASURE once it has applied the new profile.
+Hi Jamal, Jiri, Victor, Eric, David, Jakub, Paolo, and netdev developers,
 
-bnxt_cancel_dim() and bnxt_queue_stop() cancel that work.
-cancel_work_sync() waits for a work that has started, but drops one that
-is only queued, so the state can stay at DIM_APPLY_NEW_PROFILE with
-nothing left to clear it. Neither bnxt_queue_start() nor
-bnxt_enable_napi() touches dim.state, and the ring keeps its NAPI
-structures, which bnxt_free_mem() frees only when irq_re_init is set.
-Adaptive RX moderation then stays frozen on that ring. A queue restart
-leaves it frozen until the device is closed, and a close that keeps the
-interrupts, as ethtool -G, a DCB change or a MAC address change does,
-leaves it frozen across the reopen.
+We found a reproducible skb_assert_len() warning in __dev_queue_xmit()
+(include/linux/skbuff.h:2746 via net/core/dev.c:5001) triggered by
+tcf_mirred_to_dev() when mirroring or redirecting an egress packet that
+contains only a MAC header to a non-MAC (L3) device such as ip6tnl0.
+This reproduces deterministically with a single 14-byte AF_PACKET frame
+on unmodified mainline 7.4.0-rc6-g07aa4b02beee (Not tainted, zero fault
+injection), and was also observed on 7.4.0-rc6-next-20261211.
 
-Set the state back once the work can no longer run. In
-bnxt_cancel_dim() the VNIC is already freed and synchronize_net() has
-run, so NAPI no longer calls net_dim(), and in bnxt_queue_stop() NAPI is
-disabled by then.
+Root Cause Analysis (Mainline 7.4.0-rc6-g07aa4b02beee)
+------------------------------------------------------
 
-A dropped work also leaves profile_ix one step ahead of the coalescing
-settings the ring is using, as only bnxt_dim_work() programs them. DIM
-applies the profile again the next time it moves the index.
+In tcf_mirred_to_dev() (net/sched/act_mirred.c:305-317):
 
-Fixes: 40452969a506 ("bnxt_en: Fix DIM shutdown")
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
----
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 2 ++
- 1 file changed, 2 insertions(+)
+    expects_nh = want_ingress || !m_mac_header_xmit;
+    at_nh = skb->data == skb_network_header(skb);
+    if (at_nh != expects_nh) {
+        mac_len = at_ingress ? skb->mac_len :
+                  skb_network_offset(skb);
+        if (expects_nh) {
+            /* target device/action expect data at nh */
+            skb_pull_rcsum(skb_to_send, mac_len);
+        } else {
+            /* target device/action expect data at mac */
+            skb_push_rcsum(skb_to_send, mac_len);
+        }
+    }
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 33622c924fa7..4139467d2ead 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -7674,6 +7674,7 @@ static void bnxt_cancel_dim(struct bnxt *bp)
- 		struct bnxt_napi *bnapi = rxr->bnapi;
- 
- 		cancel_work_sync(&bnapi->cp_ring.dim.work);
-+		bnapi->cp_ring.dim.state = DIM_START_MEASURE;
- 	}
- }
- 
-@@ -16935,6 +16936,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- 	 * scheduled the DIM work after the first cancel.
- 	 */
- 	cancel_work_sync(&cpr->dim.work);
-+	cpr->dim.state = DIM_START_MEASURE;
- 
- 	if (bp->tph_mode) {
- 		/* With the NAPI disabled, nothing else uses the TX rings
--- 
-2.52.0
+1. A 14-byte AF_PACKET SOCK_RAW frame transmitted on lo passes the first
+   __dev_queue_xmit(lo) call because skb->len == 14 (> 0) and
+   skb_network_offset(skb) == 14 (ETH_HLEN).
+2. When act_mirred mirrors or redirects that egress packet to an L3
+   tunnel device (e.g., ip6tnl0, where m_mac_header_xmit == false and
+   therefore expects_nh == true), skb_pull_rcsum(skb_to_send, mac_len)
+   strips all 14 bytes, leaving skb_to_send->len == 0.
+3. tcf_mirred_to_dev() does not check that skb_to_send->len remains
+   non-zero (or that mac_len < skb->len and within headlen) before
+   calling tcf_mirred_forward(), so the empty skb enters
+   __dev_queue_xmit(ip6tnl0) and triggers skb_assert_len().
 
+By contrast, BPF's equivalent __bpf_redirect_no_mac()
+(net/core/filter.c:2188-2196) already checks
+`if (unlikely(skb->len <= mlen))` and drops the packet with -ERANGE
+(following commit 07ec7b502800, "bpf: make sure skb->len != 0 when
+redirecting to a tunneling device").
+
+Note that in addition to triggering skb_assert_len() when mac_len ==
+skb->len, skb_pull_rcsum() (net/core/skbuff.c:4756) executes
+BUG_ON(len > skb->len) and __skb_pull() (include/linux/skbuff.h:2834)
+executes BUG() if skb->len < skb->data_len (non-linear skb).
+
+Reproduction (Mainline 7.4.0-rc6-g07aa4b02beee, Not tainted)
+----------------------------------------------------------
+
+With CONFIG_DEBUG_NET, CONFIG_PACKET, CONFIG_IPV6_TUNNEL,
+CONFIG_NET_SCH_DRR, CONFIG_NET_CLS_MATCHALL, and CONFIG_NET_ACT_MIRRED
+enabled:
+
+    ip netns add test_mirred_len
+    ip -n test_mirred_len link set lo up
+    ip -n test_mirred_len link set ip6tnl0 up
+    tc -n test_mirred_len qdisc add dev lo root handle 1: drr
+    tc -n test_mirred_len filter add dev lo parent 1: protocol all \
+        prio 1 matchall action mirred egress mirror dev ip6tnl0
+
+    # Inside netns test_mirred_len, send a 14-byte AF_PACKET SOCK_RAW
+    # frame on lo (ifindex 1):
+    ip netns exec test_mirred_len python3 -c \
+        'import socket as s; s.socket(s.AF_PACKET, s.SOCK_RAW, s.htons(3)).sendto(b"\x00"*14, ("lo", 3))'
+
+This triggers immediately on unmodified mainline 7.4.0-rc6-g07aa4b02beee
+(reproduced with our C reproducer calling sendto() with a 14-byte
+ETH_HLEN buffer):
+
+[   11.397192] skb_assert_len
+[   11.397196] WARNING: include/linux/skbuff.h:2746 at __dev_queue_xmit+0x908/0x3010, CPU#2: repro_case40/364
+[   11.403693] Modules linked in:
+[   11.404898] CPU: 2 UID: 0 PID: 364 Comm: repro_case40 Not tainted 7.4.0-rc6-g07aa4b02beee #2 PREEMPT(full)
+[   11.408313] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   11.411219] RIP: 0010:__dev_queue_xmit (include/linux/skbuff.h:2746 net/core/dev.c:5001)
+[   11.443546] Call Trace:
+[   11.444532]  <TASK>
+[   11.465074]  tcf_mirred_to_dev (net/sched/act_mirred.c:242 net/sched/act_mirred.c:237 net/sched/act_mirred.c:328)
+[   11.468487]  tcf_mirred_act (net/sched/act_mirred.c:489)
+[   11.483844]  tcf_action_exec (include/net/tc_wrapper.h:59 net/sched/act_api.c:1175 net/sched/act_api.c:1149)
+[   11.484996]  __tcf_classify.constprop.0 (include/net/tc_wrapper.h:198 net/sched/cls_api.c:1779)
+[   11.487251]  tcf_classify (net/sched/cls_api.c:1828)
+[   11.496727]  drr_enqueue (include/net/pkt_cls.h:164 net/sched/sch_drr.c:316 net/sched/sch_drr.c:345)
+[   11.502697]  dev_qdisc_enqueue (net/core/dev.c:4386)
+[   11.504339]  __dev_queue_xmit (net/core/dev.c:4501 net/core/dev.c:5060)
+[   11.521463]  packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
+[   11.543348]  __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
+[   11.553605]  __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284 net/socket.c:2284)
+[   11.559198]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+[   11.560795]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+[   11.589364]  </TASK>
+[   11.590348] ---[ end trace 0000000000000000 ]---
+[   11.592277] skb len=0 data_len=0 headroom=16 headlen=0 tailroom=304
+               end-tail=304 mac=(16,0) mac_len=0 net=(16,-1) trans=-1
+               shinfo(txflags=0 nr_frags=0 gso(size=0 type=0 segs=0))
+               csum(0x0 start=0 offset=0 ip_summed=0 complete_sw=0 valid=0 level=0)
+               hash(0x0 sw=0 l4=0) proto=0x0000 pkttype=0 iif=1
+               priority=0x0 mark=0x0 alloc_cpu=2 vlan_all=0x0
+               encapsulation=0 inner(proto=0x0000, mac=0, net=0, trans=0)
+[   11.592294] dev name=ip6tnl0 feat=0x0000000e401d4869
+
+(On 7.4.0-rc6-next-20261211 we hit the same warning through
+sch_frag_xmit_hook() at net/sched/sch_frag.c:156 before
+__dev_queue_xmit(ip6tnl0).)
+
+Fix Discussion
+--------------
+
+In tcf_mirred_to_dev(), before pulling mac_len in the
+`expects_nh && !at_nh` branch (mirroring __bpf_redirect_no_mac()),
+validate that `mac_len` is valid and that pulling it leaves non-zero
+data (e.g., reject with `err_cant_do` if `mac_len < 0 || skb->len <= mac_len`,
+or drop the cloned skb if checked after skb_clone() so no skb is leaked
+when `skb_to_send != skb`), and ensure the pull is safe on non-linear
+skbs via `pskb_may_pull()` before `skb_pull_rcsum()`.
+
+Note also that if a zero-length check is placed before skb_clone()
+(lines 292-298), it avoids allocating a clone only to drop it.
+
+Best regards,
+Yifan Deng <cucdylandeng@gmail.com>
+Research Center for AISecurity, CUC (CyberUniCorn Team)
+School of Computer and Cyber Sciences, Communication University of China
