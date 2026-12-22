@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976420;
-	b=xPvBxju3hMCSY4vo+0pv0VDaqkxP4ww6gni/Kagbs+u1tlGVQiSZcn0BN446aJ4UTCBm
-	 BkXNUok1K9YpK7KFBi65DixwCbjmuQCeIb1sUOorgtGdWyDnC8Qu9QqJiK6wRHBI80u08
-	 HHKs72uCAhogZQXp10UFNpcou6SnsTU2XyZR+oTMbQ2KJyeLN+v58nHrVUnDIaor4v7Dc
-	 mQfBZyZMI5ZTey07O+4BiEe9T87XBGf8CVFmvfeNVdr9IUeZ0tt3xcYEZPnSfe7V43W/6
-	 ZIOGgo5GiW0Fn6ZG3SW4kae/LdDVE4QJF1rnNzuCGZBIbxv5NI5iPHBVhOxS0PB9QfA==
+	t=1797976429;
+	b=JG9PRVGGLevsin2FULc6DkyAM9dT+QheuBZrJNyuIJGUNcKyQ+dzMA0Qv6bBP6ona9D0
+	 1pXWC8YysYHK1YYeCNY0peK2k8j4Xf9EWhGl7x884DbcBNnyPs1eKHrDNnQQ6Y7gGNpkK
+	 RnDQuTEf/x7NM1SFiZJOfREJwFlnotZqMRshOu4T+HjnjK39OA3I9uZe6q+BEX0rcPYwt
+	 8slXRztsJLQvAdJgc4IoC6gYi6N75HojqyXiHwTgAecw6HAkKjhKMuO6MxE17XJCFDGSW
+	 yCytoY3XL01VxmWX7t7JfQMaW1rnCgl6rn0/fEFv/QW6Su1gHdm3VZt73O75nN7NWCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976420;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=;
-	b=JZG3zghqWx9TVw9jjLBuuoJ9/iNbqQ/Dbfw36mFCqVFoVYOrMqIX9srZiz+AWsKea2OA
-	 yUR9A6SPd/YoLor8SBC7Ci1AJPclljMS95Kuqrigl7nSlvX7TGXax/4SbSad48nniMg+5
-	 ZlxXIkByxWjWRIxwLZWiUrNiszmOyJsjojA4WI8LP8p2vf9/rX1cVuXQj6MuIZupbQPMA
-	 ezfx3QR/4kxW1EgZNt4cUOXUt5nKxbkaHMKEr1rUD6OKf1ynKdLeweugN1N3wwF2hworM
-	 S3a2pLUT6sy0umhNvKmGcQJ6nHm0kkpaXfCZz+6IFlQeq8DK86sw+Rm7neVSd6p1Pkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976429;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mJ/io50svdbAVn3oORMT+4oFqaliGFh5zqEB/AEUixM=;
+	b=Yv5DQSMCOyd0moDqJ0XCUFI0ngiCpEdHBadX0/AZlzKMOLBWU8HmXWqcwHHR5vC1Y9Fn
+	 CuDN3jeNhcFVcUBWOHWIOluz8bO6w1sdPpbQcurJtxEkzgNx1sPtjzjoYK2VAljaqZn+u
+	 8eD9Ou0at+OiWHoNF9VwwRgikkNzf/dS3CGawc0BACGsY7LVqVqW0uNtyLKEHH5D7wvws
+	 VByosDJY9xCiLkNEStXg+LbM1WSofJCN7cLcGwQ37mefANuu8xNuDg8tytJBIYbih5QbM
+	 08ryH2t+pywbQc5aOoqV7ekIGf3RZzNxjrNU8MO681mSvMbA9n5Pz5oNWJR3ludgq3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=YezzMmlm;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A774F606A31A;
-	Tue, 22 Dec 2026 21:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A774F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46158606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:53:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46158606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1IGODViZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=jlpY1yx9E/Kx496Rt7a8qQifbb95clUgtS34Txt6ZTI=; b=1IGODViZcx22ehOgnTwTPi2A+w
-	y2iq30WxskvRtsMRzVzJ91jj2T8zgbU2GHMvhdW4gYrepnsA04Egp+lUCssVE9g/JgzueMrFnUrxe
-	N0fRsewqxco/p/5Wm2maVpDJKVFsl5StZcYZdK/S28ZE88Cnjv70N8jXorblaKU2vq+s=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xg7nY-006di2-Nt; Tue, 22 Dec 2026 22:53:32 +0100
-Date: Tue, 22 Dec 2026 22:53:32 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Ingo Reitz <ir@9lo.re>
-Cc: "oliver@neukum.org" <oliver@neukum.org>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>
-Subject: Re: [PATCH] net: usb: cdc_ether: receive frames after a MAC address
- change
-Message-ID: <6232bbe4-2a9f-4aaf-90ef-a19f18e9c09b@lunn.ch>
-References: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=YezzMmlm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797976426; x=1798235626;
+	bh=mJ/io50svdbAVn3oORMT+4oFqaliGFh5zqEB/AEUixM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=YezzMmlmI5TEz4j/pDSPASLucKuOKpOGdwbD8ayb1/865eAb9FvAiZCY9ZwBsKcWl
+	 uMJmyRTMoRSKKC2davjPtDs/Pe/m2g6IntT2s5ofEVuFOGmjVFtwzTg0bbyv4Zmgvg
+	 cEOp2oCr6K7UIKpp9BMHVSQrYiWqS21FGEKhvpgGSCU2QDmbl0X5X5IOx43C81kdC9
+	 PFaRzs3jrZ/4iWeSNdwQOGQeBuTGja5rXfKlwGdvCEyVXIWWo5RZtfn1NA/9rNilK4
+	 L9nYEX93yQTl+gr+opMxAEtGMHJEmRmG86MHh4F5TJ4g5dBqQw7911OlYG7v8PbC2P
+	 VXGaKLufYZxYA==
+Date: Tue, 22 Dec 2026 21:53:40 +0000
+To: netdev@vger.kernel.org
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+Subject: [PATCH net v2 1/2] ipv6: ping: validate flowlabel ownership
+Message-ID: <1797976411.203628.10527506025691342066-1@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 632191866c2beffb4a70126154e656c48ae161f3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,26 +61,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9Vog-gFoiyCRb-6dbxUABthcv6ntBDtKDcSCOd2RQ0moU1pPysK6rgyTZKWrSIWD-i6VAhYGbJJeR6RsOrbhq7KTe3QJ2K-TCp9jF5wTXI4=@9lo.re>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 05:30:12PM +0000, Ingo Reitz wrote:
-> cdc_ether and cdc_ncm use eth_mac_addr() to change the MAC address, which
-> only updates the netdev. The device is not told, so its directed packet
-> filter keeps matching the permanent address and it drops unicast frames
-> sent to the new one. The link is up and transmit works, but DHCP fails
-> when the server replies with unicast.
-> 
-> This was seen with an ASIX AX88179B (0b95:1790) bound to cdc_ncm on an
-> arm64 system, using a MAC address different from the permanent one.
-> Setting the interface to promiscuous mode by hand made it work.
-> 
-> Request promiscuous mode from the device in usbnet_cdc_update_filter()
-> while a user-set address differs from the permanent one.
+Unlike UDPv6, ping_v6_sendmsg() does not validate flowlabels supplied
+through sin6_flowinfo in the sendmsg sockaddr or an IPV6_FLOWINFO cmsg.
+A ping socket can therefore transmit packets carrying a flowlabel
+allocated exclusively to another socket.
 
-This feels like the wrong fix to me. If you cannot change the hardware
-filter, you probably should return EOPNOTSUPP to the request to change
-the MAC address.
+Validate flowlabels supplied through the sendmsg sockaddr or ancillary
+data with fl6_sock_lookup() after ip6_datagram_send_ctl(), returning
+-EINVAL on lookup errors. Leave connected sends without a sockaddr or
+ancillary data unchanged, relying on the connect-time validation in
+ip6_datagram_dst_update(), as UDPv6 does.
 
-    Andrew
+Keep the flowlabel reference for the duration of the send path and
+release it on both the normal and error paths. Dropping the reference
+before the payload copy completes allows ip6_fl_gc() to free the label
+and another socket to allocate it with IPV6_FL_S_EXCL while the send is
+blocked.
+
+Narrow the stale comment above ipc6.opt =3D NULL to txoptions, since flow
+information from the cmsg is applied through ip6_make_flowinfo().
+
+Found during an LLM-assisted code review. Reproduced on v7.4-rc7
+and net/main (a229aea7c95a) with one socket owning an exclusive
+flowlabel and a separate ping socket sending with both IPV6_FLOWINFO
+and sin6_flowinfo.
+
+On the unpatched kernels, AF_PACKET captured ICMPv6 echo requests
+carrying the unowned flowlabel. UDPv6 rejected both sends with EINVAL.
+
+With the fix applied, both ping sends failed with EINVAL. Sends
+without an explicit flowlabel and plain connected sends succeeded.
+The regression tests in the following patch also passed.
+
+Fixes: e6652a8ef3e6 ("net: ping6: Fix ping -6 with interface name")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+Changes in v2:
+- Keep the flowlabel reference for the duration of the send path and
+  release it on the normal and error paths.
+- Limit the ownership check to sockaddr/cmsg paths so connected sends
+  without a message-supplied flowlabel keep UDPv6 behavior.
+- Narrow the stale comment about flowinfo to txoptions.
+- Rebase onto net/main (a229aea7c95a).
+
+v1: https://lore.kernel.org/netdev/179752922044.186053.14700198201617141523=
+@proton.me/
+
+ net/ipv6/ping.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
+index 6e90d0bf9..44d07bc10 100644
+--- a/net/ipv6/ping.c
++++ b/net/ipv6/ping.c
+@@ -72,6 +72,7 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr=
+ *msg, size_t len)
+ =09struct rt6_info *rt;
+ =09struct pingfakehdr pfh;
+ =09struct ipcm6_cookie ipc6;
++=09struct ip6_flowlabel *flowlabel =3D NULL;
+=20
+ =09err =3D ping_common_sendmsg(AF_INET6, msg, len, &user_icmph,
+ =09=09=09=09  sizeof(user_icmph));
+@@ -131,12 +132,19 @@ static int ping_v6_sendmsg(struct sock *sk, struct ms=
+ghdr *msg, size_t len)
+ =09=09if (err < 0)
+ =09=09=09return err;
+=20
+-=09=09/* Changes to txoptions and flow info are not implemented, yet.
++=09=09/* Changes to txoptions are not implemented, yet.
+ =09=09 * Drop the options.
+ =09=09 */
+ =09=09ipc6.opt =3D NULL;
+ =09}
+=20
++=09if ((msg->msg_name || msg->msg_controllen) &&
++=09    (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
++=09=09flowlabel =3D fl6_sock_lookup(sk, fl6.flowlabel);
++=09=09if (IS_ERR(flowlabel))
++=09=09=09return -EINVAL;
++=09}
++
+ =09fl6.flowi6_proto =3D IPPROTO_ICMPV6;
+ =09fl6.saddr =3D np->saddr;
+ =09fl6.daddr =3D *daddr;
+@@ -149,8 +157,10 @@ static int ping_v6_sendmsg(struct sock *sk, struct msg=
+hdr *msg, size_t len)
+ =09fl6.flowlabel =3D ip6_make_flowinfo(ipc6.tclass, fl6.flowlabel);
+=20
+ =09dst =3D ip6_sk_dst_lookup_flow(sk, &fl6, daddr, false);
+-=09if (IS_ERR(dst))
+-=09=09return PTR_ERR(dst);
++=09if (IS_ERR(dst)) {
++=09=09err =3D PTR_ERR(dst);
++=09=09goto out;
++=09}
+ =09rt =3D dst_rt6_info(dst);
+=20
+ =09if (!fl6.flowi6_oif && ipv6_addr_is_multicast(&fl6.daddr))
+@@ -187,6 +197,8 @@ static int ping_v6_sendmsg(struct sock *sk, struct msgh=
+dr *msg, size_t len)
+=20
+ =09dst_release(dst);
+=20
++out:
++=09fl6_sock_release(flowlabel);
+ =09if (err)
+ =09=09return err;
+=20
+
+base-commit: a229aea7c95a285039e8eac09ef748077a67a9d0
+--=20
+2.56.1
+
+
+
