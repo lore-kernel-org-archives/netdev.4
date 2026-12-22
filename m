@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938417;
-	b=dt6nAhw69wjxhjYXV8tMalsENgixxX7f9q+FVsoyAjIQR0pIsQVzbAfT5Y+98yqv1kd1
-	 BIOp3+OyuHHH85bQ1kM+E/2xC6taR5fu7xL8oIP65fQ2LW+KeyhJHfmnCNolm/E+YZ/JK
-	 pqqVtRlEdhPYcQsYMVEM0Cxui4RAIY9mY+ww1SgiG4GWLU0EA2wBU9kXlABGcTE2qShKy
-	 JPUKZCg+zYWaaCvpFIGi62vkdoRc/Hd9h2lB/XpNU9YFegoLR9HxOmIgZdsJaX49UcNFL
-	 vi7gXSImaU1HGuYrmBcqYFjjB4j7gC86bkr1FzpjDS+4v3ivqzdt8PNGMqJQMw5n7LQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938417;
-	h=DMARC-Filter:DKIM-Signature:To:Content-Type:X-Lms-Return-Path:Cc:
-	 Date:In-Reply-To:Message-Id:Mime-Version:References:Received:
-	 X-Original-From:User-Agent:From:Subject:Content-Transfer-Encoding;
-	bh=QUE7rHbj8qXl9Qu+4r9I0SfH28KqIn6Igc43WL9PHIQ=;
-	b=M7bN1khdf8nkwZHaxlXgYJLz5cMTQMeKX56Z6BwKaZUVehBHH/qt5WYFHK2VjPRgKcOZ
-	 k43yJFlH73CaqVsgeUNKkWiGyiE9freTXxYMilZlE726u6MC/Eau710QbJP4Q4zANrBHy
-	 VCQr6DBkAjIvH90w4fHewlYJjY8AEHh7JcCABg4Xpf28+a3jB87CGPROPNjq1blTVewAO
-	 rPjNC8O8jBhNK6QgVOhOF4OMZZeN0Fo/06w8NUXMWhUvw7zZ7vEtPfzXQpfzVIjcJS/hS
-	 i17x2E2HajVhnvm+/I3JZJlWOu7ZHFKfMXx/wvHdCGlbY3aWdw8ZWwSpCZFEHi95Pag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=TutbFFZh;
-	arc=none smtp.remote-ip=209.127.231.18
-Received: from va-2-18.ptr.blmpb.com (va-2-18.ptr.blmpb.com [209.127.231.18])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797938700;
+	b=XTgI63fX7405lV+dJc5BkdXMNkrrum2YF4/oaNai0qN06RE3WUOsJ/3DtqDZqPi4xwvv
+	 bDv7Pqr0mMSk6xq5GkjA6QSrFdcyvbvtvuJ0fmfIpUl2bc9jwiqc4Vr4iXaV9UvpnUHku
+	 Uwt4BlIB+Y4QOGJS+12+DNUCACnPjWgTNBnF6BYOcE4IqK29cIHz73jDt0QuBvafIzwn7
+	 4twrUdY2lza+H5Y0gc1yBdT9bpCqX5EDPBmnBMrCImnp4b4nJbfDzZCo/aoHm5N5J1keE
+	 EtU7AAqi5X6EcabQikNlsd5ENtLbBfGAQdu1fAPzl52IKTIzBUXOXiFqfAAR3UIx5rQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938700;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+aFBHu35mP3Z1IIFQKztcs1tdvBDexvAITI2cA+bATY=;
+	b=Lu4puihT6NcFzKzGiXSMb+ewQFa8Nk1meW+c7BVJFAEIXg1kyRNv0OYS2tm1vjCUxC3n
+	 CdU2wtcfKNbi9cDF+eUEnUYiJwWTLSeQJc0xy3YHlLc9PHfSJFN2xu9GiZ+307XiHOY0M
+	 gK2XqFVrmDogbLlWqRdUEuKx2e+ZKrFTYJ5usPL/5hL0pmWoGRbWqFzHC1FFHWxml3hMq
+	 Z/0ImA0TCHk7LRKH6GUBrBMTpmKCTbIXbXG3OR7nHGe6A3WWpOSEWF55hxaRACyxR22UL
+	 m0XMGTZjVXryusq3lToqM6uqF9WoerDsn4lzvrbhbAQLOfCATFcF+OhCd0IKth8UtkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=P+pylFFe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.17
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011017.outbound.protection.outlook.com [52.101.62.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E020606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 11:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E020606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F27606A31A;
+	Tue, 22 Dec 2026 11:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=TutbFFZh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1797938411; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=QUE7rHbj8qXl9Qu+4r9I0SfH28KqIn6Igc43WL9PHIQ=;
- b=TutbFFZhUFLowVsJA+CLl7M8ajvdfRaRzNRw6mkh7CIzcOb0fQNeVvmFLWAST07qcYC1Uf
- /GU6z4ip9Xmlp91nukVf0FF2VSVxv+v2eN904i4VuMvL/hWhBluEt5am6pwJYyxC9Z9kjr
- aIyKhwsfEOUgFh9yhMoOnu2zYc3sZnvT+u+k9mNWKLDoLhu7irU6036SgSTzTxk188wJPW
- pCg9LPlc8cUr49vwEel6qcLXR8zmLvPnVhL9hgl8K1LWim3J77IoTrdsJyDw0stgOrx4kH
- lU63X4JsgJuAXQC2P37N4d/z43g17aOESUH6a5D6BJ2jmeeVZo0fH5kln+NIIg==
-To: <netdev-bot+sashiko@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b2a5ce8+5ddff2+vger.kernel.org+tianx@yunsilicon.com>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <leon@kernel.org>, 
-	<huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<netdev@vger.kernel.org>, <kerneljasonxing@gmail.com>
-Date: Tue, 22 Dec 2026 19:20:06 +0800
-In-Reply-To: <179708467383.3148.17346235885228432782@kernel.org>
-Message-Id: <6bf2480b-4b63-4993-a24b-5e78e9999fb6@yunsilicon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=P+pylFFe
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bxmGWRoZhoRVNpjVezgsMZd2NzFDjC4G5cFl+AIpzZPxyUb2SpaPgAfEzH4ztUHdDD9qJ32qjD3TpWzUlAk5eXREbsyPaF1Qc/NpYJ4Ujbn0O+ADY2qDgrRCKgzPt+zJWXkIyORUZEaflXYlNP6IK2yhHmkP/XU2i1Sm3MJwV8Qpwjj5abaniD39BlJHAPVO1CUlTXaqlW/T1uNnp8hWaTvhbz3BuQLA0iTH63yXNjIgDOw+Ug+krKv3eyahGFs+NsIiQhSX8j1nCNoUYENNjnhv6+Q+LXHAedgebwkkd3L5Dd1ZtnkmhwRk/lKH5FHbRJcRh95o3jS5jkprhm5/fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+aFBHu35mP3Z1IIFQKztcs1tdvBDexvAITI2cA+bATY=;
+ b=kti7TmOm9/tSQ5WyeSZPajNvU6f6/vMsI4wpPSKFXI6wp9l+7yDqVwczKWmeM7Ou2uysycLQ+GW4a1elwiUJmEyI6TftuhkdYEURTepLiKSynKSj3Hmo+u1FD/o1xSoz0K32yBnKsZ3fiQCKyBwpMfV2bzY2CYUa3irxbUNxl+UQcE89f8YaqofSBP3mo9os+UG5rSZsFtM2OedfHXa3e77TZiveibd03rx16dCdnl9xTmwZ70Ml1wbD9E2tX80g8Lq1FZ8d/b5csLrWNtr+nMGMqI45xKWnZUmtY68CfzcTvUSW1Mxf3cXl5EEgx0splHCumyFaQ0KDfEGXgY8mxQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+aFBHu35mP3Z1IIFQKztcs1tdvBDexvAITI2cA+bATY=;
+ b=P+pylFFeZYwLVB8yMD9EMYdmthJmmZALOTEEBN+yo+6mDo7Jxa7C9fU0zd6FvUrMi3QwpX5aS5CVQ0kE7ges47eKfQmZGxlIIGWrbuZijlpqSibDquUTKlAte5v+1MLi8L/vogbt1BZdhmrKzxyxPmj1Uy9PeEOlTpjdbT5lC3H9cMe7ecTalrbVn4+QmcIGyaJA/GUAqBL1OOV9I8ZjFKCkPEf5QtFuf8lkuau7hOOciLCVuqbWfkvTvsT+7Zj3nAqbaTpGOLhIle+yAoJLne0XztjbfJTnXu99hsA4qe/CON0ygO1/b7ppbA3w0CnB5tc8v6oRoN0ZVxMNtUlgCQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by CY3PR12MB9702.namprd12.prod.outlook.com
+ (2603:10b6:930:103::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
+ 2026 11:24:55 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 11:24:55 +0000
+Message-ID: <c48ef512-3804-41aa-a7c1-4b892d2bb61e@nvidia.com>
+Date: Tue, 22 Dec 2026 13:24:51 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5e: xsk: Don't call virt_to_page() on UMEM
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, bpf@vger.kernel.org
+Cc: Stanislav Fomichev <sdf@fomichev.me>, Dragos Tatulea
+ <dtatulea@nvidia.com>, linux-rdma@vger.kernel.org
+References: <20261218094821.965419-1-bjorn@kernel.org>
+Content-Language: en-US
+From: Tariq Toukan <tariqt@nvidia.com>
+In-Reply-To: <20261218094821.965419-1-bjorn@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0007.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::11) To IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,292 +103,125 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208120520.692010-11-tianx@yunsilicon.com> <179708467383.3148.17346235885228432782@kernel.org>
-Received: from [127.0.0.1] ([180.152.18.210]) by smtp.feishu.cn with ESMTPS; Tue, 22 Dec 2026 19:20:07 +0800
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-User-Agent: Mozilla Thunderbird
-From: "Xin Tian" <tianx@yunsilicon.com>
-Subject: Re: [PATCH v3 10/11] net/xsc: add the transmit path
-Content-Transfer-Encoding: quoted-printable
-
-On 12/12/2026 10:11 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] xsc_poll_tx_cq() (xsc_eth_txrx.c, added by this patch) passes
->    its own `budget` argument to napi_consume_skb(skb, budget) and also=E2=
-=80=A6
-> - [Medium] net/xsc: missing release-acquire ordering on sq->cc in
->    xsc_poll_tx_cq()
-> - [Low] xsc_eth_xmit() (xsc_eth_tx.c:23-24) starts with `if
->    (!READ_ONCE(adapter->opened)) return NETDEV_TX_BUSY;`.
-> - [Low] The software TX length guard in xsc_eth_xmit() (`skb->len >
->    sq->hw_mtu`, xsc_eth_tx.c:26-27) uses sq->hw_mtu =3D XSC_ETH_HW_MTU_SE=
-ND=E2=80=A6
->
-> --
->
-> net/xsc: add the transmit path
->
-> This commit replaces the xmit stub with xsc_eth_xmit(). The new function
-> maps a linear skb, posts a single-segment WQE to the send queue, rings th=
-e
-> doorbell and accounts the queue through BQL. It also adds xsc_poll_tx_cq(=
-)
-> to reap TX completions, and xsc_free_tx_wqe() to release in-flight skbs
-> when the SQ is closed.
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_tx.c b/driv=
-ers/net/ethernet/yunsilicon/xsc/net/xsc_eth_tx.c
->> new file mode 100644
->> index 0000000000000..deb5fef9640ed
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_tx.c
-> [ ... ]
->
->> +netdev_tx_t xsc_eth_xmit(struct sk_buff *skb, struct net_device *netdev=
-)
->> +{
->> +	struct xsc_adapter *adapter =3D netdev_priv(netdev);
->> +	struct xsc_core_device *xdev =3D adapter->xdev;
->> +	struct xsc_send_wqe_ctrl_seg *cseg;
->> +	struct xsc_tx_wqe_info *wi;
->> +	struct xsc_sq *sq =3D &adapter->channel.qp.sq;
->> +	struct xsc_tx_wqe *wqe;
->> +	u32 ds_num_log =3D ilog2(xdev->caps.send_ds_num);
->> +	dma_addr_t dma_addr;
->> +	u16 pi, pc;
->> +
->> +	if (!READ_ONCE(adapter->opened))
->> +		return NETDEV_TX_BUSY;
-> [Severity: Low]
-> Is adapter->opened safe to use as a lockless gate here?
->
-> xsc_eth_open() and xsc_eth_close() write it with plain stores under
-> adapter->state_lock. The xmit path never takes that lock, and nothing
-> gives release/acquire ordering against the SQ state used afterwards
-> (sq->wqe_info, sq->wq, sq->txq, sq->channel).
->
-> The flag also gets out of step with the TX queue state. On open,
-> xsc_eth_sw_init()->xsc_eth_activate_channel() starts the queue first:
->
->      netdev_tx_reset_queue(psq->txq);
->      netif_tx_start_queue(psq->txq);
->
-> and only afterwards does xsc_eth_open() do:
->
->      adapter->opened =3D true;
->
-> On close, xsc_eth_close() clears opened while the queue is still
-> started. netif_tx_disable() only runs later, from xsc_eth_sw_deinit().
->
-> Some callers bypass the qdisc, for example netpoll in the re-open window
-> between netif_tx_start_queue() and opened =3D true. For them this check i=
-s
-> the only guard. When it fires, NETDEV_TX_BUSY is returned without the
-> queue being stopped.
->
-> Could this check be dropped in favour of the txq start/stop state? If it
-> has to stay, should it use smp_store_release()/smp_load_acquire()? It
-> would also need to be set before netif_tx_start_queue(), and the queue
-> would need to be stopped before NETDEV_TX_BUSY is returned.
- =C2=A0 We will drop the opened check from the xmit path and rely on the TX=
- queue
- =C2=A0 start/stop state instead: the queue is stopped at init and started =
-after
- =C2=A0 enable_nic_hca. The link event handler will keep checking opened.
->> +
->> +	if (unlikely(skb_is_nonlinear(skb) || skb->len =3D=3D 0 ||
->> +		     skb->len > sq->hw_mtu))
->> +		goto err_drop;
-> [Severity: Low]
-> Does sq->hw_mtu match the MTU the device is actually programmed with?
->
-> xsc_eth_open_qp_sq() sets it to the fixed 9800-byte constant:
->
->      psq->hw_mtu =3D XSC_ETH_HW_MTU_SEND;
->
-> But xsc_eth_build_nic_netdev() fixes the netdev MTU at 1500:
->
->      netdev->max_mtu =3D ETH_DATA_LEN;
->
-> The device is then programmed through XSC_CMD_OP_SET_MTU with
-> XSC_SW2HW_MTU(1500), which is 1526 bytes:
->
->      return xsc_eth_set_hw_mtu(xdev, XSC_SW2HW_MTU(adapter->nic_param.mtu=
-),
->
-> A linear frame between 1527 and 9800 bytes would pass this check but be
-> larger than the hardware MTU. Such frames can come from paths that don't
-> enforce dev->mtu, such as tc mirred redirect or pktgen.
->
-> Should this limit come from the configured MTU instead, as mlx5 does for
-> sq->hw_mtu?
- =C2=A0 We will initialize sq->hw_mtu from XSC_SW2HW_MTU(adapter->nic_param=
-.mtu)
- =C2=A0 instead of the fixed XSC_ETH_HW_MTU_SEND value, and drop that const=
-ant.
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c b/dr=
-ivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c
->> new file mode 100644
->> index 0000000000000..4c34211f97b5a
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c
-> [ ... ]
->
->> +int xsc_poll_tx_cq(struct xsc_cq *cq, int budget)
->> +{
-> [ ... ]
->
->> +	while (i < budget) {
->> +		struct xsc_tx_wqe_info *wi;
->> +		struct sk_buff *skb;
->> +
->> +		cqe =3D xsc_cqwq_get_cqe(&cq->wq);
->> +		if (!cqe)
->> +			break;
->> +		/* ensure cqe content is read after cqe ownership bit */
->> +		dma_rmb();
->> +
->> +		xsc_cqwq_pop(&cq->wq);
->> +		wi =3D &sq->wqe_info[xsc_wq_cyc_ctr2ix(&sq->wq, sqcc)];
->> +
->> +		skb =3D wi->skb;
->> +		wi->skb =3D NULL;
->> +		if (skb) {
->> +			dma_unmap_single(dev, wi->dma_addr, skb->len,
->> +					 DMA_TO_DEVICE);
->> +			nbytes +=3D skb->len;
->> +			napi_consume_skb(skb, budget);
-> [Severity: Medium]
-> Is a plain WRITE_ONCE() enough to hand the reclaimed slots back to
-> xsc_eth_xmit()?
->
-> xsc_poll_tx_cq() runs from NAPI without the TX queue lock, once the
-> next patch wires it up through xsc_eth_napi_poll(). xsc_eth_xmit()
-> runs under the txq lock on another CPU.
->
-> The completion loop reads wi->skb and wi->dma_addr, clears wi->skb,
-> and only then publishes the new consumer index here. On the other
-> side, xsc_sq_free_desc() reads sq->cc with READ_ONCE(). xsc_eth_xmit()
-> then rewrites the WQE and sq->wqe_info[pi] straight away.
->
-> On weakly ordered CPUs, nothing in between orders those accesses
-> before the sq->cc store. The driver depends on 64BIT || COMPILE_TEST,
-> so arm64 and riscv are in scope:
->
-> - dma_unmap_single() emits no barrier for coherent direct DMA without
->    swiotlb.
->
-> - napi_consume_skb() for a same-CPU skb with no socket destructor
->    only goes through skb_unref() (an smp_rmb()) and
->    napi_skb_cache_put().
->
-> - The writel() in xsc_update_cq_ci() is dmb(oshst) on arm64, which
->    only orders stores. On riscv it is fence w,o, which orders neither
->    the earlier loads nor the wi->skb =3D NULL store against the later
->    plain store to sq->cc.
->
-> When the ring is full and wraps, xsc_eth_xmit() can see the new
-> sq->cc and reuse the slot before the completion side is done with it.
-> What goes wrong depends on which access is delayed:
->
-> - The wi->skb load returns the newly posted skb. That skb is then
->    unmapped and freed while the device is still reading it.
->
-> - The wi->dma_addr load returns the new mapping. The wrong buffer is
->    unmapped and the old mapping leaks.
->
-> - The wi->skb =3D NULL store lands after the new skb was stored, so
->    that skb and its mapping leak. Its bytes were already charged to BQL
->    by __netdev_tx_sent_queue() and are never completed. The accounting
->    drifts until the queue wedges.
->
-> Should sq->cc be published with smp_store_release() here and read
-> with smp_load_acquire() in xsc_sq_free_desc()? That is the pattern
-> described in Documentation/core-api/circular-buffers.rst.
-
- =C2=A0 We will publish sq->cc with smp_store_release() in xsc_poll_tx_cq()=
- and
- =C2=A0 read it with smp_load_acquire() in xsc_sq_free_desc().
-
-> [Severity: High]
-> Can napi_consume_skb() end up here with a non-zero budget outside NAPI
-> softirq context?
->
-> The budget argument of xsc_poll_tx_cq() is used both as the reclaim bound
-> (while (i < budget)) and as the value passed to napi_consume_skb(). The
-> only caller is xsc_eth_napi_poll(), added by the next patch in the
-> series ("net/xsc: add the receive path"). It ignores the NAPI budget the
-> core passes in:
->
->      int tx_budget =3D c->adapter->nic_param.sq_size >> 2;
->      ...
->      busy =3D xsc_poll_tx_cq(&c->qp.sq.cq, tx_budget);
->
-> netpoll calls the poll routine with budget 0, with IRQs disabled, to mean
-> "clean the Tx path only". With netconsole bound to this interface, a
-> printk while the TX queue is stopped or busy leads to:
->
-> netpoll_send_skb()
->    local_irq_save()
->    __netpoll_send_skb()
->      netpoll_poll_dev()
->        poll_napi()
->          poll_one_napi()
->            napi->poll(napi, 0)
->              xsc_eth_napi_poll(napi, 0)
->                xsc_poll_tx_cq(cq, sq_size >> 2)
->                  napi_consume_skb(skb, non-zero)
->
-> The non-zero branch of napi_consume_skb() assumes softirq context:
->
-> - It has DEBUG_NET_WARN_ON_ONCE(!in_softirq()).
-> - It runs skb destructors through skb_release_all().
-> - It then either calls skb_attempt_defer_free() or puts the skb in the
->    per-CPU napi_alloc_cache with napi_skb_cache_put().
->
-> If netpoll interrupts a softirq that is using that cache on the same CPU,
-> could the cache be corrupted, leading to lost or double-freed skbs?
->
-> The kerneldoc for napi_consume_skb() says:
->
->      Non-zero @budget must come from the @budget argument passed by the c=
-ore
->      to a NAPI poll function. Note that core may pass budget of 0 to NAPI=
- poll
->      for example when polling for netpoll / netconsole.
->
-> Should napi_consume_skb() get the NAPI budget, or 0 when the NAPI budget
-> is 0, separately from the TX reclaim bound?
- =C2=A0 Good catch. We will add a separate napi_budget parameter to=20
-xsc_poll_tx_cq() and pass
- =C2=A0 the real budget from the NAPI poll function to napi_consume_skb(),
-
- =C2=A0 independent of the TX reclaim bound.
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|CY3PR12MB9702:EE_
+X-MS-Office365-Filtering-Correlation-Id: f3adeda2-7de7-422f-fd86-08df601e346b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|7416014|6133799003|18002099003|22082099003|921020|10067099003|261009223027099003|261022105027099003|261028144727099003|261102123227099003|261026140227099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|56012099006|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	r/Eokx6+iCSRYgBp8EvEF6KQISAMcpvsGn1bYT7wsyRzgYKi6M6CU2UTtQy7e27B0t2UBBNAMo0YNABAc5i91X5g2Wuj/uYxuCzIWOYcYOwRij60hkhmFyDeE/Sbqrd7A4r0MxSkwAGKQ2Mv97JRiW0X2tvZfc22wzb2h+RgDhvGD5cZesvEqbHrvw5Gjsz5KUukAgpyEslrZv8tXAeIRbysbql0hvpc83qh94vO2/56xAOJIqV+MCfsV2YUzG1oCwRhGuANlE/6hmQxp8A1QuPGoQ4WB3jJWOOiMsxmTzUp4WEzh+BFyO6L6KmS/CoLZmkL8nWvn5Tupo7CPYG+FNFDysB7Lwc+qcVjdXGWrBa1xopbVBgJsQntP5DD+kqQz7sw6AUjiA5FYfh6KzmC5JELivvcwkgxd2Fq8wmEAEedYTwFFV9QbUk0XVpkzBG0PQnLdu/p3ZeNquI/XwjEcyN1XTx9GbWXASGR9MBdHRPxgI/+oZWJUbr42SlVyR8lGwr7H9GsBzDO562b7EaEDBJYB4X+6/AgQkJM7S9NMvMS95sk7K8tl6QHNU4C4Rf+x0HU/Kzt9GsUO2UfKz9dHYlQGeIeJRM/NQMH8Vsc/bYG949DGxZ7jmpV2TBz2u+R9/2yO4uKVCKgBIEyAtpiDHfcUqn4oz/zhBYfVV7HKSVUp4T64eT/puBtK9i9KiMUXwFOaIF0W/DJyZIyGH44tA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(7416014)(6133799003)(18002099003)(22082099003)(921020)(10067099003)(261009223027099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z2tNN2FKNEdsUTRQU2VoT2ZXd3ZqVTBPN0VjVEdoekU0WURqRzBteTRhNFpo?=
+ =?utf-8?B?YWM2aTRRRTFIN0dDOGJlVkxEM0hWYmxFNmNEbFlXUnlJM0hmRFVsWTN1ZDln?=
+ =?utf-8?B?WkpRMFBobEhCRUl0NDBUSEdjUG13azNzY1hlOG16Z0RnMDAwazVmZ1F3WGtz?=
+ =?utf-8?B?OTBEV21EdXJyMnNDZER5MEdTQVRGWUxtbGhRT2NFeS9YVCt0bWJlTi82Y1Nn?=
+ =?utf-8?B?RGRuSkF5WkdDUTB0d1UyRWl3L0FISG9pNHpkTFlOSUpBdWZsdzZRY09TMWQw?=
+ =?utf-8?B?elFXcG85cXowZTR6aGlFTlVCQW1JbUpFdDk3N2JQTFIybjJjMS9sV2NnRTMz?=
+ =?utf-8?B?ZDh2TEp6MGZSdVkramsxSzlYOFptc2hMb0lXbGRKaGFEejQzU3pnQWtJM2Vl?=
+ =?utf-8?B?dEtOQ3pXdW1zQm5EamxmMlp4SVJqT0lBeDV6VkZVYnIycmNIUm9tUFhSMDhX?=
+ =?utf-8?B?VDdlV1ZWTzBEbjhuUTRrLzhoRnhnTCtTRW45Nm9uSFZ6ajI2d3BrbEF6T0wr?=
+ =?utf-8?B?ODVBMTBYRkR6VzNjMHpjajZLZFR5LzVTR2Yrb0hHZG1mc1k3enBXV1VzM1N1?=
+ =?utf-8?B?YTB0UUJXK2IxQ2lkYWFNbldRVVFWeFNmUkxDVDhuanlFWHlXR1h6YW8xZGJ4?=
+ =?utf-8?B?dExFb01vak1YTVZrdUZkMGkyN25NZjlXNStqSDRCc05UWGpEekNoRVNVQ0dU?=
+ =?utf-8?B?b2hOQVdMQ21KNDFiWUtLdXJQOVBPYVlnd2Z1R0gxOEJBZFRsaE5HWGFPbVFw?=
+ =?utf-8?B?ei9Cdy9lb3pjTEw1MTIzbEF1dTJoRllhSGNSc3pHUUkrSm11WnZuVVE0MW1B?=
+ =?utf-8?B?SklUemtISWY2OFN2cXBZUnBNeVJwSC9MSEdRYklpRkZvdkNWc0hNS3J3eWN5?=
+ =?utf-8?B?cTFvMndiTlNKcVlSQVBsendHSDAwWGlMOG1tOGJzdCtmTVVoQUh2ek5iS21a?=
+ =?utf-8?B?VXcrY1RlZEhDaEhpUk8zaVloaVJzM1RvUXZVQS95ZUR0LzFmU2Y4QS9aTFZz?=
+ =?utf-8?B?VjdNbXZFTTliSW5IRXVMWmp5ZEI3aUpYSnBqdDFwcU5rMk1neTdkWFBDOG5P?=
+ =?utf-8?B?YlJJTC9WNkxnQ3R1MndYZDB0SEhid0t6RE8rYUhBZnlGMVVoQXB1bVhJbGht?=
+ =?utf-8?B?RW9WaUVHcTlnS2VPcWMzQytYd1RDVWFlTktEdUhJNUd2Wjg2QUIxRURqWllL?=
+ =?utf-8?B?STFpd0lYdzV3end2eEk2ZHIrMFZKUHpkb0ZrYnZnYWw4MGFtdXF2VzZIY2E1?=
+ =?utf-8?B?ditJbnFSMWNyWkFyOXRGaTdZbnVSN0RMTDhxcWk0N0NNeVMvSFFWRjBoWDVO?=
+ =?utf-8?B?QzJIcS9nWER5eWNwcVdIZStRSmtCTXpxVHFpYW1oQ1NLUXROc0VQYTVvd01r?=
+ =?utf-8?B?Tnc5T0xZZ2ZPLzlGTGJxN2dFUmV5UDhObXBuUHRxYkNqeUllNURlejZTR0Q5?=
+ =?utf-8?B?cTY5WGdCcGx6b1c2WndjS1RhSS8yTEFleUdyajB2Wjk2VWc5bVAxWnNpRVlZ?=
+ =?utf-8?B?ZjRhWnpMeVR2OHZhNU12dDExaVIvOGplMGtLcXZPOHZwdzlONTl4bnNWQWVn?=
+ =?utf-8?B?L0MrU2lwY01FbXBMMUVnRlRZb0JzbWgyU3Q1WXVnajBwNWxWMnVUNEVleUY1?=
+ =?utf-8?B?cmFEa1o3K29HSEk1QXMzODVoNWpwellJdlRiOGhXOUZvVkVQcVhUUTI0bTc3?=
+ =?utf-8?B?cW5xa1RkL0dDNWw3YWZObWVwS1Y3VXB6MlFSR2lQM1k4S09WQUR5akdEbFBC?=
+ =?utf-8?B?NG56dGI3TFNIb0ZvRm8zOTVaRDhVV0g3UitFdE5mUEZuTDhMUit2VXhqaDJk?=
+ =?utf-8?B?dEJINzR1eS9qUzNHVzQxOFpPMTc5VHRIUEJ2cnJkUjkzM09qelROTEhLUjha?=
+ =?utf-8?B?STc2ekN2TU9DaERmczRJNnM5WDdHZXZJZDNWek4yK1VhMUIzL1h1Y1ZPdTF6?=
+ =?utf-8?B?Y0FtcXJBK3hnSXBNUk94YXQ1eUh4MXFqcmFvcnpsTkRkNnRDQk8rY1RKMk9U?=
+ =?utf-8?B?VUMvcnpnVTRRS2V1SG10d1BvWFpIZEJHTDlvUWFmclQyWDIzL2xvTFNJSXZX?=
+ =?utf-8?B?RmFISW43eTFhSUcvWElvbWlham00WmJ3NE1TOVR3YVlIYlEwUEV2STIwYmZi?=
+ =?utf-8?B?VjVJRFlyMUNWbS8zemtDOE5TclU1ck1xSHdENUdheG0zM0ZkYVBiRno0V2RZ?=
+ =?utf-8?B?OXAzbUw5cDhBR0lFbVkwTlpHcEVPTThidkxsU1RUaDI3US9Cd1VGK3BZY0dD?=
+ =?utf-8?B?N3V0UUJqd2RoSFVxSGZuTHlmR0puR3pWSEViZVkrNW4vT09SdStCQ2NvdXVu?=
+ =?utf-8?B?L2xjYzZIR2NCWHNlTkEvM2YrY2M5dmVLd3Rjb0NWdm1nVFU0eXFmdz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f3adeda2-7de7-422f-fd86-08df601e346b
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:24:55.5556
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yBHF3sIpTpUkfc8SR8uOu+if2B2xUN8PVKwWe96OYMiT3mUz/ZRA6oPjqzS9aghTXUJtvt4gTRGKXyBnDKTW9Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9702
 
 
-Thanks,
 
-Xin
+On 18/12/2026 11:48, Björn Töpel wrote:
+> mlx5e_xmit_xdp_buff() calls virt_to_page(xdp->data) before it checks
+> the memory type. On an AF_XDP zero-copy queue, xdp->data points into
+> the UMEM vmap(), where virt_to_page() is invalid. The XSK path never
+> uses the page, but with CONFIG_DEBUG_VIRTUAL=y on x86-64, the
+> translation alone hits the VIRTUAL_BUG_ON() in __phys_addr(). Any XDP
+> program that returns XDP_TX on a zero-copy queue triggers it in NAPI
+> context.
+> 
+> Sashiko, an AI code review agent, found this while reviewing a similar
+> AF_XDP fix. The AF_XDP selftests have no XDP_TX case, so netdev CI
+> does not hit it.
+> 
+> Look up the page only on the page_pool path, its only user.
+> 
+> Fixes: bfc63c979690 ("net/mlx5e: Remove redundant page argument in mlx5e_xmit_xdp_buff()")
+> Signed-off-by: Björn Töpel <bjorn@kernel.org>
+> ---
+> Sashiko report:
+> https://lore.kernel.org/netdev/179754629455.3147.9179560257079764002@kernel.org/
+> 
+>   drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c
+> index c7995821a2f7..e6368feb6ca7 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c
+> @@ -62,11 +62,11 @@ static inline bool
+>   mlx5e_xmit_xdp_buff(struct mlx5e_xdpsq *sq, struct mlx5e_rq *rq,
+>   		    struct xdp_buff *xdp)
+>   {
+> -	struct page *page = virt_to_page(xdp->data);
+>   	struct mlx5e_xmit_data_frags xdptxdf = {};
+>   	struct mlx5e_xmit_data *xdptxd;
+>   	struct xdp_frame *xdpf;
+>   	dma_addr_t dma_addr;
+> +	struct page *page;
+>   	int i;
+>   
+>   	xdpf = xdp_convert_buff_to_frame(xdp);
+> @@ -129,6 +129,7 @@ mlx5e_xmit_xdp_buff(struct mlx5e_xdpsq *sq, struct mlx5e_rq *rq,
+>   	 * mode.
+>   	 */
+>   
+> +	page = virt_to_page(xdp->data);
+>   	dma_addr = page_pool_get_dma_addr(page) + offset_in_page(xdpf->data);
+>   	dma_sync_single_for_device(sq->pdev, dma_addr, xdptxd->len, DMA_BIDIRECTIONAL);
+>   
+> 
+> base-commit: 210f0db78707eca357ab77be475bb32593532aa6
 
->> +		}
->> +
->> +		sqcc++;
->> +		i++;
->> +	}
-> [ ... ]
->
+Thanks for the fix, Björn.
+
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
