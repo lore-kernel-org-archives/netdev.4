@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905359;
-	b=Tafrf6a8g44+o4B1Vzbs8A8+h8lHzbXUCRthQZ8vMBp+WyxcRpMZfJ2Jx5Z4GslrCl0W
-	 tl+bjp7Q3EFY2EQLth9p8jwa7XWa3+4HO6kwL1oz19AIG9y0SMng4gCIkjiv4EOR5FDmP
-	 cK8IkKCbIkwJvxrjweCkqAcXWvss7U3PUzdMsTATspxowj4Bhmtc+qz7FE0u3xUninyt9
-	 A0KLWelk+ORJFqbEJ4cpHloLKJ5H7KJ/nVBwjFj3qXo2y8+zzxX9nBIBn+c/6/zyRdvr9
-	 Xccb3s+pFYpzRebbTkftjVsR7UNcpqMyo8g+H6LwIniEUjrrP/Dcoj/t3OdIOsQRq9A==
+	t=1797905421;
+	b=TaeSdTH5ODXGYZcptYu0nsgHXgPpcHgwpeBJP/0F+pKgYs6ch+MsCiS59wR0KhZk9YyG
+	 itNKkkqnap+LG4WfqeGF42nbrX2yZCVaYujTejNI8UNqQZ3Cm049qS4c8db0LWu75ODk0
+	 fhJRDAuxoLZd822CmdMGDQPjoAvNAHqdFaf/cwlBQcJtz4L2wpNTlcLfTzaxbUwsb6ruj
+	 yEBeR4o3RMDm1Nu9toHSYFOUc0fZDNQUh8IhH+Ln0ptJjrVge7Em4sTizEjWlm+RY4EEd
+	 /PVhJejLd0qgcW/KXhmwa7weDCwZNsODPGfyMcMuxtFvRhJUlym45j39KKsHbDUyy1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905359;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KOVC4x/2+HHWFDJ7frwGorlnZAlXDuOLRGI3h5jQVhw=;
-	b=Exo5K6lL8yA9Lhep3rCQghk3h2D7w5oF2B8CoOiiJKwiXj3xKP8mwhHXQojgrFCtmUfo
-	 jIOQQztwTuV1URlD+8vgkwRDGmWzBV2WvpCuqS+qiO7ei3X1x6nOqeRxnCKfRLcKJssyD
-	 MwcbF1wGhIwSo1OXlq6NkKE23zS5hCD0yJAGmTaBiSAWZWc0Il9CXu96KsCglh8+5chje
-	 jLnbgPGQVm6ObT6WFbY1iYh2bIqXRMFaXh/PfC5cQ2JJn1HuRJKUx8f5EKMmK1NECiOCN
-	 WsdmI5JnSUPJigXOdJ4c3/OAkEUyoWf+7RfIOu0TwystmolBXLjJR7+9wVquRbDldxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905421;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=h87ExuKLjt0dKdttzzk6KFQOabFioS06dOrZmtStxUY=;
+	b=uZsbeB5d6/DhceFTQdjUq44hwwUdAeXcYg/PTcfuxVg8vTNcKp8Dj3VF/43hE7xDRw7E
+	 KjQU0GhlwPjP+iEOTgTs+Gl6z94NI5q4CP2DbDxKS7wBKIicW5kppjkTbssfRaMF50D4e
+	 tpqoo5lvSMo5UoRZBZ6C+k+Qqv4tNEuK/vID4XCu9f265zY/zGceUxdbEQeeI/e9WUyYj
+	 U9SLplkM3oWF+Fq3vorQ4+mz2n/gCtj6MwL28pcnwiG+L/k+1lkNGfYJ0819nsMaX48ES
+	 yVDECFBwmyZ0JZuDsNt6BOzpMdUHEq7+XSBlyIvwrD77gAExImIX99IYtqzo/Y9bmdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H62LTQTh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XSEjXohB;
+	arc=none smtp.remote-ip=91.218.175.39
+Received: from mta0.migadu.com (out-39.mta0.migadu.com [91.218.175.39])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BAA606A31A;
-	Tue, 22 Dec 2026 02:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3BF606A334
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E3BF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H62LTQTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124511F000D9;
-	Tue, 22 Dec 2026 02:09:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797905358;
-	bh=KOVC4x/2+HHWFDJ7frwGorlnZAlXDuOLRGI3h5jQVhw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H62LTQThQQt4di9xXAIUFaViQLxWLEuSwNpkYTBQHCj3MlkEbRyhDAvtjprfpJuro
-	 OxdUpHgnjVLrS/cCfIb2nBvXJNAHDc1zjvgTw/87T96X7UKAuWRiWZmIa+mKOe0Zse
-	 ug909bVtVwo29RNmfs49TKMi7rrEC8xz9Bcap/bZkvxvIKQv7CDbfVuyKJv/4wICvF
-	 OqYVH61b69ucESBI/GUU9e20sV2Hz8Y1eikVsVv3DO2RpfKO1/z8lsddjt/wglsq7N
-	 EJ6Lhz6/t6ghhj8uV9qGADmUG8ndIitIN/5JNuoE5POO0S2L2oiYaIacQUeAKl5lUS
-	 HwNmzOdVm010Q==
-Subject: Re: [PATCH net] net: usb: usbnet: preserve EVENT_UNPLUG and close
- disconnect teardown races
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 22 Dec 2026 02:09:17 +0000
-Message-ID: <179790535758.3133.534762785934964579@kernel.org>
-In-Reply-To: <20261218015742.2804569-1-shunsheng1218@gmail.com>
-References: <20261218015742.2804569-1-shunsheng1218@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XSEjXohB
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+YDtM9IJbv4Fhu+vuwex7A2rGOVaiUZe7NdcuNCExEk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797905418; v=1; x=1798510218;
+ b=XSEjXohBMY15inUBuErVa8xUvvonOxX8vXO3FBInRE/00GtEj5jOHAMzraFrqM870g8EAqmd
+ kVx7xMrB7sBmP9jDRFhuGLvqtEJwKFtsveB03p/VEr9u9M3dMlVFG8Qg+AMTigQGAU4EeHjme6b
+ BLNfaW3nnwXPgKCbxpE6wqmU=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b8ba666ef7c90117;
+	Tue, 22 Dec 2026 02:10:17 +0000
+X-Mizu-Trace-ID: b8ba666ef7c90117
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 21 Dec 2026 21:10:10 -0500
+Subject: [PATCH v2] vhost/net: drop the second grace period from
+ vhost_net_release()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,310 +60,120 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-feat-vhost-net-release-gp-v2-1-b0a6a33e4d3e@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAALcKWsC/42NQQ6CMBBFr2Jm7ZhOUQKuvIdhUekUJiGFtLXBE
+ O5u5QQu30v++xtEDsIR7qcNAmeJMvsC+nyCfjR+YBRbGLTSNWmt0LFJmMc5JvScMPDEJjIOC9K
+ NGkevil1/hbJfAjtZj/azKzxKTHP4HFeZfvafaiYkNG2tWqvaprLNYxL/Xi+WM3T7vn8BSt5i0
+ sIAAAA=
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Yaohan Li <shunsheng1218@gmail.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, 
+ netdev@vger.kernel.org, Jiaming Fan <fan.jiaming@hotmail.com>, 
+ Janis Edvarts Lacis <janislacis06@gmail.com>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+vhost_net_release() waits for an RCU grace period after putting the
+sockets, so that vhost_zerocopy_complete() is done touching the
+virtqueue before it is freed. vhost_net_open() initializes the device
+with use_worker set and vhost_dev_cleanup() is called with sync set,
+so vhost_workers_free() waits for a grace period of its own before
+freeing the workers, and that one already comes after vhost_net_flush()
+saw every zerocopy callback drop its ubufs reference.
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 5
+Since commit 803b45f83129 ("vhost: synchronize worker freeing on
+vhost-net teardown"), closing a vhost-net fd thus waits for two grace
+periods back to back. An off-CPU profile of VM lifecycle syscalls on a
+32-vCPU guest showed close() of /dev/vhost-net sleeping about 5 ms in
+vhost_dev_cleanup() and another 8 ms in vhost_net_release(). A VMM
+closes one such fd per queue pair, so tearing down a multiqueue NIC pays
+this per queue.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Drop the synchronize_rcu() in vhost_net_release(). A callback that
+can still be inside its RCU read-side section has already dropped
+its ubufs reference, so it started before the grace period in
+vhost_dev_cleanup() and has left the section when that returns. No
+new callback can start, as the backends are already detached. Note
+the dependency in vhost_workers_free(), so that its grace period is
+not dropped or deferred without another way to wait for those
+callbacks.
 
-- [High] New teardown hang with RTNL held.
-- [High] usbnet_disconnect() cancels deferred work in a single pass:
-  timer_delete_sync(&dev->delay), cancel_work_sync(&dev->bh_work),…
-- [Low] The patch changes FLAG_AVOID_UNLINK_URBS semantics but leaves its
-  documentation stale.
-- [Low] The commit message does not mention several behaviour changes in
-  usbnet_disconnect().
-- [Low] The commit message names 'drivers using soft_unbind' as a case
-  where ->status() can race with ->unbind(), justifying the move of…
-- [Low] The new bh_work/timer gating is partial, and the message
-  overstates it.
-- [Low] One Cc: stable commit bundles at least eight independent
-  behaviour changes across different paths.
+Closing owned vhost-net fds, with or without a tap backend, takes
+(median of three rounds of twenty runs each, range of the round
+medians in parentheses):
 
---
+  fds  backend  before (ms)            after (ms)           change
+    1  none      11.82 (11.75-11.83)     7.81 (7.78-7.83)    -33.9%
+    1  tap       11.63 (11.63-11.69)     7.70 (7.68-8.60)    -33.8%
+    8  tap      100.73 (99.75-100.79)   56.65 (56.51-57.91)  -43.8%
 
-net: usb: usbnet: preserve EVENT_UNPLUG and close disconnect teardown races
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+---
+V1 -> V2:
+- Say that vhost-net sets use_worker, which is what makes
+  vhost_dev_cleanup() wait for a grace period (Yaohan Li)
+- Note in vhost_workers_free() that vhost-net relies on its grace
+  period (Jiaming Fan)
+- Drop the Fixes tag, as this is an optimization, and cite
+  803b45f83129 in the message instead (Janis Edvarts Lacis)
 
-This patch preserves EVENT_UNPLUG across usbnet_stop(). It adds
-going-away checks to the open, xmit, interrupt completion and
-error-throttle paths, and terminates URBs for FLAG_AVOID_UNLINK_URBS
-drivers on unplug. It also reorders usbnet_disconnect() to unregister
-under rtnl_lock() and to kill the interrupt URB and drain the delay
-timer, bh_work and kevent before calling ->unbind().
+v1: https://lore.kernel.org/r/20261220-feat-vhost-net-release-gp-v1-1-a9609d0983d8@linux.dev
+---
+ drivers/vhost/net.c   | 7 +++++--
+ drivers/vhost/vhost.c | 5 +++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-> Preserve EVENT_UNPLUG atomically via set_mask_bits() in usbnet_stop(),
-> reject new opens and drop TX submissions under dev->txq.lock once
-> going away, bail out of intr_complete() before ->status() and before
-> resubmitting when going away, and gate error retries/throttling on
-> EVENT_DEV_OPEN and !usbnet_going_away(). On disconnect, terminate URBs in
-> usbnet_stop() when unplugging (or under rtnl_lock() before
-> unregister_netdevice() if already down), and kill dev->interrupt and
-> drain delay, bh_work, and kevent before invoking ->unbind().
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 4b325e771645e..d14b944905186 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -1452,14 +1452,17 @@ static int vhost_net_release(struct inode *inode, struct file *f)
+ 	vhost_net_stop(n, &tx_sock, &rx_sock);
+ 	vhost_net_flush(n);
+ 	vhost_dev_stop(&n->dev);
++	/*
++	 * Rely on the grace period in here to also cover the zerocopy
++	 * callbacks that dropped the last ubufs references in
++	 * vhost_net_flush().
++	 */
+ 	vhost_dev_cleanup(&n->dev, true);
+ 	vhost_net_vq_reset(n);
+ 	if (tx_sock)
+ 		sockfd_put(tx_sock);
+ 	if (rx_sock)
+ 		sockfd_put(rx_sock);
+-	/* Make sure no callbacks are outstanding */
+-	synchronize_rcu();
+ 	/* We do an extra flush before freeing memory,
+ 	 * since jobs can re-queue themselves. */
+ 	vhost_net_flush(n);
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 241a2e2a6e248..8b9dfae09432c 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -749,6 +749,11 @@ static void vhost_workers_free(struct vhost_dev *dev, bool sync)
+ 	 * then flush so any work they queued runs (clearing VHOST_WORK_QUEUED)
+ 	 * before the workers are freed.  Notably, that is the case for the
+ 	 * vsock RESET_OWNER path.
++	 *
++	 * vhost_net_release() also relies on this grace period to cover the
++	 * zerocopy callbacks that dropped their last ubufs reference in
++	 * vhost_net_flush(), so do not drop or defer it without another way
++	 * to wait for them.
+ 	 */
+ 	if (sync) {
+ 		synchronize_rcu();
 
-[Severity: Low]
-This isn't a bug, but could this be split into a series? One stable
-commit carries several independent changes:
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261220-feat-vhost-net-release-gp-1518f1b3efc4
 
-  - preserving EVENT_UNPLUG in usbnet_stop()
-  - rejecting opens in usbnet_open()
-  - dropping TX under txq.lock
-  - two early returns in intr_complete()
-  - EVENT_DEV_OPEN gating of the throttle and bh retries
-  - the FLAG_AVOID_UNLINK_URBS behavior change
-  - the usbnet_disconnect() reordering
-  - an extra kevent cancel after ->unbind()
-
-One of these may regress, for example usbnet_terminate_urbs() under
-rtnl_lock() (see below). Reverting it would also drop the clearly
-correct EVENT_UNPLUG fix, and bisection gets harder.
-
-> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index 5f39e54cca87a..6036e7973fd8c 100644
-> --- a/drivers/net/usb/usbnet.c
-> +++ b/drivers/net/usb/usbnet.c
-
-[ ... ]
-
-> @@ -553,7 +561,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
->  		default:
->  			netif_dbg(dev, rx_err, dev->net,
->  				  "rx submit, %d\n", retval);
-> -			queue_work(system_bh_wq, &dev->bh_work);
-> +			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-> +			    !usbnet_going_away(dev))
-> +				queue_work(system_bh_wq, &dev->bh_work);
-
-[Severity: Low]
-The commit message says that "rx_submit(), rx_complete(), and
-tx_complete() can schedule bh_work or arm dev->delay while the interface
-is closing or unplugging". How much does this new check cover? The
-enclosing condition in rx_submit() already requires both bits under
-rxq.lock:
-
-	if (netif_running(dev->net) &&
-	    netif_device_present(dev->net) &&
-	    test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-	    ...
-	    !usbnet_going_away(dev)) {
-		switch (retval = usb_submit_urb(urb, GFP_ATOMIC)) {
-
-That leaves only the small window around usb_submit_urb().
-
-Also, rx_complete() and tx_complete() still reach defer_bh(), which
-queues bh_work with no check:
-
-	__skb_queue_tail(&dev->done, skb);
-	if (dev->done.qlen == 1)
-		queue_work(system_bh_wq, &dev->bh_work);
-
-usbnet_resume_rx() and usbnet_tx_timeout() also queue bh_work without a
-going-away or EVENT_DEV_OPEN check.
-
-Teardown correctness seems to depend on the cancel ordering in
-usbnet_stop() and usbnet_disconnect(), not on this gating. Could the
-commit message say that, so readers don't assume bh_work can no longer
-be queued once teardown starts?
-
->  			break;
->  		case 0:
->  			__usbnet_queue_skb(&dev->rxq, skb, rx_start);
-
-[ ... ]
-
-> @@ -862,7 +874,7 @@ int usbnet_stop(struct net_device *net)
->  				   info->description);
->  	}
->  
-> -	if (!(info->flags & FLAG_AVOID_UNLINK_URBS))
-> +	if (!(info->flags & FLAG_AVOID_UNLINK_URBS) || usbnet_going_away(dev))
->  		usbnet_terminate_urbs(dev);
-
-[Severity: Low]
-With this change, usbnet_stop() unlinks URBs for FLAG_AVOID_UNLINK_URBS
-drivers whenever EVENT_UNPLUG is set. usbnet_disconnect() also unlinks
-and waits for their URBs when the interface is down. EVENT_UNPLUG is set
-at the start of every usbnet_disconnect(), including rmmod and sysfs
-unbind, where the hardware is still present.
-
-The definition in include/linux/usb/usbnet.h still says:
-
-#define FLAG_AVOID_UNLINK_URBS 0x0100	/* don't unlink urbs at usbnet_stop() */
-
-Should that comment be updated? aqc111, the only in-tree user, now runs
-under a different contract.
-
-[ ... ]
-
-> @@ -1696,8 +1717,18 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		   dev->driver_info->description);
->  
->  	net = dev->net;
-> -	unregister_netdev(net);
->  
-> +	rtnl_lock();
-> +	netif_device_detach(net);
-> +	if (!netif_running(net))
-> +		usbnet_terminate_urbs(dev);
-
-[Severity: High]
-Can this wait forever while holding RTNL?
-
-usbnet_terminate_urbs() ends in wait_skb_queue_empty(&dev->done). That
-loops in TASK_UNINTERRUPTIBLE, with no overall timeout, until dev->done
-is empty. Only usbnet_bh() drains dev->done, and defer_bh() queues
-bh_work only on the 0->1 transition:
-
-	if (dev->done.qlen == 1)
-		queue_work(system_bh_wq, &dev->bh_work);
-
-For aqc111 (FLAG_AVOID_UNLINK_URBS), a normal ifdown skips
-usbnet_terminate_urbs() in usbnet_stop() and leaves RX URBs in flight.
-__dev_close_many() has already cleared __LINK_STATE_START, so those URBs
-complete without being resubmitted. Consider:
-
-ifdown -> usbnet_stop()
-  RX URB completes -> defer_bh()
-    done.qlen 0->1, queue_work(bh_work)
-  cancel_work_sync(&dev->bh_work)   <- cancels it before it runs
-
-dev->done now holds an entry and no bh_work is pending. Later
-completions see qlen >= 1 and never queue bh_work again. The patch also
-gates mod_timer(&dev->delay) in rx_complete() and tx_complete() on
-EVENT_DEV_OPEN, so the timer is gone as a drain path too.
-
-Then, on unplug or unbind while the interface is still down:
-
-usbnet_disconnect()
-  rtnl_lock()
-  !netif_running(net)
-    usbnet_terminate_urbs()
-      wait_skb_queue_empty(&dev->done)   <- never empties
-
-With the interface down, nothing else seems to queue bh_work:
-usbnet_unlink_rx_urbs() and the usbnet_bh() self-requeue both need
-netif_running(), and usbnet_resume() needs EVENT_DEV_OPEN.
-
-Before this patch, those stale dev->done entries were just leaked at
-free_netdev(). Does this turn that leak into a hung hub_wq or unbind
-task holding rtnl_lock? The commit message explicitly covers
-FLAG_AVOID_UNLINK_URBS drivers that "may already be down when
-unplugged", so this case seems to be within the fix's scope.
-
-> +	unregister_netdevice(net);
-> +	rtnl_unlock();
-> +
-> +	usb_kill_urb(dev->interrupt);
-
-[Severity: Low]
-The commit message justifies moving usb_kill_urb(dev->interrupt) ahead
-of ->unbind() partly with "drivers using soft_unbind". I couldn't find
-any usbnet minidriver that sets soft_unbind; a grep of drivers/net/usb
-finds no matches. For in-tree usbnet drivers, usb_unbind_interface()
-calls usb_disable_interface() and flushes the endpoints before
-->disconnect().
-
-The note below the --- line says sierra_net does not set
-soft_unbind=1 and that this case was only tested synthetically. That
-note won't be part of the committed message, though.
-
-Since this is going to stable, could the soft_unbind case be dropped or
-marked as hypothetical? The two-interface CDC case may justify the
-reordering on its own.
-
-> +
-> +	timer_delete_sync(&dev->delay);
-> +	cancel_work_sync(&dev->bh_work);
->  	cancel_work_sync(&dev->kevent);
-
-[Severity: High]
-Is a second bh_work cancel needed after the kevent drain?
-
-usbnet_deferred_kevent() queues bh_work after an unlocked check, in both
-the EVENT_RX_HALT and EVENT_RX_MEMORY branches:
-
-		} else {
-			clear_bit(EVENT_RX_HALT, &dev->flags);
-			if (!usbnet_going_away(dev))
-				queue_work(system_bh_wq, &dev->bh_work);
-		}
-
-Suppose kevent passes the usbnet_going_away() check before
-usbnet_mark_going_away() and is preempted before queue_work():
-
-kevent worker                     usbnet_disconnect()
-usbnet_going_away() == false
-                                  usbnet_mark_going_away()
-                                  unregister_netdevice()
-                                  cancel_work_sync(&dev->bh_work)
-                                  cancel_work_sync(&dev->kevent) waits
-queue_work(bh_work)
-                                  ->unbind()
-                                  cancel_work_sync(&dev->kevent)
-                                  free_netdev(net)
-usbnet_bh_work() runs on freed dev
-
-For a running interface, usbnet_stop() makes a second pass for exactly
-this cycle ("We have cyclic dependencies"). If the interface is already
-down, usbnet_stop() ran earlier without EVENT_UNPLUG, and this sequence
-makes only one pass.
-
-On aqc111, in-flight RX URBs on a down interface can complete with
--EPIPE and call usbnet_defer_kevent(EVENT_RX_HALT). usb_clear_halt()
-succeeds on a logical unbind, and -ESHUTDOWN is also treated as success,
-so kevent can reach this branch.
-
-Would adding timer_delete_sync(&dev->delay) and
-cancel_work_sync(&dev->bh_work) after the last kevent cancel close this?
-
->  
->  	while ((urb = usb_get_from_anchor(&dev->deferred))) {
-> @@ -1706,10 +1737,13 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		usb_free_urb(urb);
->  	}
->  
-> +	usbnet_purge_paused_rxq(dev);
-> +
->  	if (dev->driver_info->unbind)
->  		dev->driver_info->unbind(dev, intf);
->  
-> -	usb_kill_urb(dev->interrupt);
-> +	cancel_work_sync(&dev->kevent);
-> +
-
-[Severity: Low]
-This isn't a bug, but the commit message doesn't describe three of the
-usbnet_disconnect() changes.
-
-The first is netif_device_detach(net) before unregister_netdevice().
-It clears __LINK_STATE_PRESENT, which has these effects:
-
-  - dev_open() returns -ENODEV
-  - rx_submit() and the usbnet_bh() refill stop submitting, since both
-    check netif_device_present()
-  - usbnet_stop() and info->stop() run with the device marked absent
-
-That may account for much of the race closing the message credits to
-other hunks.
-
-The second is the new usbnet_purge_paused_rxq() call. The third is this
-second cancel_work_sync(&dev->kevent) after ->unbind().
-
-The third looks like a no-op. kevent is only scheduled from
-usbnet_defer_kevent(), which is gated on !usbnet_going_away(), and no
-minidriver touches dev->kevent directly.
-
-Could the message explain which of these are required, so stable
-backporters can tell?
-
->  	usb_free_urb(dev->interrupt);
->  	kfree(dev->padding_pkt);
->
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218015742.2804569-1-shunsheng1218%40gmail.com
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
