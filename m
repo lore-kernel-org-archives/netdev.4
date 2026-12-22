@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797916876;
-	b=RKlVQh+fO90ZV6HxrpeXaZHG/ySbFcPUBPCFFulJ1wAsLqR9n8IcgeOxFOw9/02IwgG/
-	 iWyvpMknZyX+zK954UnGgfvZjsUnEM+fWOyVoJ/QZPH1bI+qA78Q84LJ3B8UN/ERxJQ/e
-	 CzclyI81HAudRLWyDVbP2ASYyk58HAz0599N/nKhGlGP844gInyZ8NlJ9m+2wr1sAU1iz
-	 ko3NYudaeZwklPBAlu7BF1vd5NEwGQfPVYUUMJdDwuGkdteg5cQCh5fz6FWVJ/8A2Yf2X
-	 UQeyElswiTzkrEGDBPERTd5QF/XMSBNb7Yd4NDVKXEMq7bzO9H3boG2Kbz2nAecJg0g==
+	t=1797917092;
+	b=B06GMKEL9TupgAJmPLaRzwCkUj2CtJvn4C4wearLSWAyiYHGA3m6ctODtH70DDS6RW3z
+	 Z3mofxluZOhTpU9R9XQJ9tvpEvUgNx00EVHHpCR47a3LLeWMbQZ8tBEdVBsW3xS9i9UXU
+	 dzUKqHl2a5GpuBIXAXA4lOtatUko790QrUhecXUvvUs6C2M7EIFJue81SjgpN9aoHHuGR
+	 HhTE6uRE1mxntIKUGmuNUDMDMdkfiPi8OdtUjY9Ab5WDjGXFWOc+F8SJts7MBjHmuaEUZ
+	 jDlgFRMHQMez2kmOQNszpRqxtM73h0bkhKB/8RXqRnK9Il544bYAtEv/pB2WMAwMbFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916876;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=I44LbYH5GdcnWeJju8aOKBK7hhhuG7tEE9h4lA8vvhM=;
-	b=CAGGhkSH2oC3MCFkag5HbFWZER6QamCDmCy0S+TfNpytEZRXqZoUc/l1wviLHZ92gWqK
-	 baqz+8cqfKVwtObMx+DNnEuwuisP/Zhh1RMQr+IrLzPtpZyipNtQAFf6LtZXlf0tcm1Mg
-	 nH+Xg6T3lKXNMlS1HTr/PNS14O6SoqjHUJxoATOXmudXyWGAsxJPUKs2bQzO3GbzPyDEc
-	 p2RqeDvIZfIr4YFjJUSy8bAZz9kEKXLvl4a3I/DtSetW554UchX+BWu3Tb1LvdOKy2219
-	 Qwn9Sa4q74nUWfOD5XvUbyDhTrx6eFAR9pB9BAModhsQlqzwQi918zQNnGgFi0C4H0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917092;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=6D5H9zp5v6YNCLE+wRGKsoKK0qyTV8xB7UVgCvVDy9w=;
+	b=L4p5fIB38BoGR4pPgJ/rgoTY5g74upLdqt+nlvGvSEXZWfqOfS8TvfVVjhAwEyfKwFam
+	 mXqYUc7lodb4s/4eQjY5ztO9YXTCLv9RJslNnzPRfNnBL+6CVtaWfdSNQvKaQXhYafkAk
+	 z4jXOb2JtKuDCqwxaAXnGASVNNPO4TQiLAfOIhyjqdho1tqJbQRZWW/gkKEfP61kjozv0
+	 SkJfU0sAl/D2tobV0poQuQ+0l9msCIODV5pcubmabEnimNUQibKR4sTWHJDuhUf5Mzj6q
+	 /kYfL6kmAFr/Z2bRkV4hSLP9RB5JXW+1paj8HthUfK9r9I8Rw44Ffq8yM8EUX+6iGZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bafsvCPN;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44F31606A31A;
-	Tue, 22 Dec 2026 05:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjn3YISc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D53606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 05:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bafsvCPN
-Received: from [192.168.1.200] (unknown [182.70.187.208])
-	by linux.microsoft.com (Postfix) with ESMTPSA id D69B720B7166;
-	Mon, 21 Dec 2026 21:21:10 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D69B720B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797916875;
-	bh=I44LbYH5GdcnWeJju8aOKBK7hhhuG7tEE9h4lA8vvhM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=bafsvCPNc0R44IqovFLAU1cJn9VsVyRtJ9Y0ARe51t+lRL9vs08+VXBHHlMfj2ZNH
-	 9ERAkZNf/TJZzP7HGuD7e08+4P1wNiKzkjcZ1BewWGVv7r/KdX43NoQFznbQEZkNlA
-	 h/EPa+9DX2Xfa7dLfs8ARIkIW+fmouLVbV3481GY=
-Message-ID: <d21778cb-f8ce-4686-842b-f112ef951c98@linux.microsoft.com>
-Date: Tue, 22 Dec 2026 10:51:09 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjn3YISc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E6F1F000D9;
+	Tue, 22 Dec 2026 05:24:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797917091;
+	bh=6D5H9zp5v6YNCLE+wRGKsoKK0qyTV8xB7UVgCvVDy9w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Yjn3YIScyybJfK7JelwRH4K8SmcVllXIpC6Eu32i23B3o08unrF5VXGRKkrA/u9zS
+	 Mc0SdAQQPN419aqH9SbFluiqFOe1RmZ5YKqng10TEIBgBa8qG9Uhrvg0AXftZAbRah
+	 asIqpDKuO58Pk8k46DVzNB4EbnCdBrqP4L9IVFSH7TD/WYus2Fo8996qS/z/t3Cq++
+	 7HMkVMxqg6B2fBzsKi2sW9f+rnUppK7Yv0p/IrtX89eRkxukhb+FIsKic4cDPtAAuP
+	 W+KvMi2YIuWEHBczrReYwQOIjdrsAEnv1WxueP/BHehyfk6P4Z7rC9ajxA5ibTUsBQ
+	 BXIhh0RqXhC9Q==
+Subject: Re: [PATCH net] net/sched: cls_api: erase block->ports using
+ insert-time ifindex
+From: netdev-bot+sashiko@kernel.org
+To: xy@heapracer.io
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org
+Date: Tue, 22 Dec 2026 05:24:50 +0000
+Message-ID: <179791709044.3133.12810552203870425210@kernel.org>
+In-Reply-To: <20261218052448.2344143-1-xy@heapracer.io>
+References: <20261218052448.2344143-1-xy@heapracer.io>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,231 +63,137 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: netdev-bot+sashiko@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com,
- sahilchandna@linux.microsoft.com
-References: <20261217062839.273246-1-gargaditya@linux.microsoft.com>
- <179784051104.3147.6106714091256836900@kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <179784051104.3147.6106714091256836900@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 21-12-2026 13:38, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] After a subchannel or RSS setup failure, the patch sets the
->    cached Toeplitz key to all zeros, and nothing stops that zero key from…
-> - [Medium] In netvsc_attach()
->    (drivers/net/hyperv/netvsc_drv.c:1062-1071), the `if (ret)` failure…
-> - [Medium] net: hv_netvsc: stale rss_key cache on 1-channel
->    netvsc_attach()
-> 
-> --
-> 
-> net: hv_netvsc: Preserve RSS indirection table across device recreation
-> 
-> The patch saves a user-configured RSS indirection table before the RNDIS
-> device is torn down. It restores the table after subchannel negotiation
-> when it is still valid, and keeps the cached RSS key across recreation.
-> On subchannel or RSS programming failure, it clears the cached table and
-> key and reports the custom table as lost.
-> 
-> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-> 
->> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
->> index 1d43c73fd73f1..4c80d03df2973 100644
->> --- a/drivers/net/hyperv/netvsc_drv.c
->> +++ b/drivers/net/hyperv/netvsc_drv.c
-> 
-> [ ... ]
-> 
->> @@ -1036,6 +1053,21 @@ static int netvsc_attach(struct net_device *ndev,
->>   		if (ret) {
->>   			nvdev->max_chn = 1;
->>   			nvdev->num_chn = 1;
->> +		} else {
->> +			ret = rndis_filter_set_rss_param(nvdev->extension,
->> +							 dev_info->rss_key);
->> +		}
->> +
->> +		if (ret) {
->> +			netdev_err(ndev,
->> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
->> +				   ret);
->> +			/* Do not report the saved parameters as restored. */
->> +			memset(ndev_ctx->rx_table, 0, ndev_ctx->rx_table_sz *
->> +			       sizeof(*ndev_ctx->rx_table));
-> 
-> [Severity: Medium]
-> Does this leave rndis_device->rss_key holding a key that the host never
-> received when the device is recreated with a single channel?
-> 
-> Suppose the host advertises RSS (rsscap.num_recv_que >= 2), but
-> device_info->num_chn is 1 or only one CPU is online. Then
-> rndis_filter_device_add() allocates rx_table with a non-zero
-> rx_table_sz, sets num_chn to 1, skips the subchannel loops and returns
-> normally. The out: label that clears the cached key is not reached, so
-> the key copied here stays.
-> 
-> netvsc_attach() then skips both rndis_set_subchannel() and
-> rndis_filter_set_rss_param(), since both sit under the num_chn > 1
-> check. The new RNDIS instance is never sent
-> OID_GEN_RECEIVE_SCALE_PARAMETERS.
-> 
-> This is easy to reach. One way is to set a key and then drop to one
-> channel with ethtool -L. Another is to change the MTU or ring sizes,
-> or suspend and resume, while the device runs with one channel.
-> 
-> After that, netvsc_get_rxfh() reports the old key as if it were
-> active. netvsc_set_rxfh() still accepts updates on this device,
-> because it only checks rx_table_sz. However, a netlink RSS_SET
-> carrying the same key is dropped by ethnl_rss_set(), because it
-> matches what get_rxfh returned, so ops->set_rxfh() is never called.
-> The user has to set a different key first before anything reaches the
-> host.
-> 
-> The commit message says the failure paths clear these caches so that
-> retries are not skipped for settings that were not restored. This
-> single-channel path is not a failure, but it ends up in that same
-> state.
-> 
-> Before this patch the cache stayed zero here. get_rndis_device()
-> zero-allocates it, and rndis_set_rss_param_msg() only copies the key
-> in once the host accepts it.
-> 
-> Should netvsc_attach() program RSS whenever ndev_ctx->rx_table_sz is
-> non-zero, regardless of num_chn? Or should this memcpy be dropped,
-> leaving rndis_filter_set_rss_param() to fill the cache on success?
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The key is cleared on the failure fallbacks. The single-channel case
-here is a requested configuration, not a failure: the configured key is
-kept so that it is programmed when subchannels are set up again.
-Without this copy, the cache would be all zeros and a later channel
-increase would program a zero key to the host, as happened before this
-patch. With a single channel there is nothing to steer, so skipping a
-same-key update in this state has no effect on traffic.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-> [Severity: Medium]
-> Should rx_table be zeroed when rndis_set_subchannel() succeeded and only
-> rndis_filter_set_rss_param() failed?
-> 
-> This if (ret) block handles two cases. If rndis_set_subchannel() failed,
-> num_chn is forced to 1, and an all-zero table is the same as the default.
-> 
-> If rndis_set_subchannel() succeeded, num_chn > 1 and
-> netif_set_real_num_rx_queues(ndev, nvdev->num_chn) has already run. The
-> all-zero table then points every bucket at queue 0 even though several RX
-> queues exist. This also happens when RSS was never user-configured.
-> 
-> When the table was user-configured, netvsc_attach() then calls
-> ethtool_rxfh_indir_lost(). That sets rss_indir_user_size = 0, so the
-> ethtool core assumes the default spread is active. Meanwhile
-> netvsc_get_rxfh() reports the all-zero table.
-> 
-> A later key-only update (ethtool -X ethX hkey ..., so rxfh->indir is NULL)
-> goes through netvsc_set_rxfh(). It skips the indirection block and sends
-> the stored all-zero rx_table to the host:
-> 
-> 	if (!key) {
-> 		if (!rxfh->indir)
-> 			return 0;
-> 
-> 		key = rndis_dev->rss_key;
-> 	}
-> 
-> 	return rndis_filter_set_rss_param(rndis_dev, key);
-> 
-> RSS is enabled again, but every bucket still steers to queue 0.
-> 
-> Before this patch, the table stayed at its defaults after this failure.
-> Would filling it with ethtool_rxfh_indir_default(i, nvdev->num_chn)
-> instead of zero match both what ethtool_rxfh_indir_lost() implies and the
-> real queue count?
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This is the same failure-path policy discussed for v3. When the RSS
-parameters cannot be restored, both cached values are cleared so they
-are not reported as restored and matching retries are not skipped.
-Substituting defaults would be no more accurate, because the host did
-not accept them either. Recovery requires explicitly reconfiguring both
-the key and the indirection table.
+- [High] The patch fixes the xa_erase() key, but it leaves the same bug
+  class it claims to close (walkers of block->ports dereferencing a…
 
->> +			memset(nvdev->extension->rss_key, 0,
->> +			       NETVSC_HASH_KEYLEN);
-> 
-> [Severity: Medium]
-> Can this zeroed key be programmed into the host later?
-> 
-> After this memset, rdev->rss_key is all zeros. The out: label of
-> rndis_filter_device_add() does the same thing with:
-> 
-> 	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
-> 
-> The next successful recreation through netvsc_change_mtu(),
-> netvsc_set_channels(), netvsc_set_ringparam() or suspend/resume carries
-> the zero key forward:
-> 
-> netvsc_devinfo_get()
->      memcpy(dev_info->rss_key, nvdev->extension->rss_key, ...);
-> rndis_filter_device_add()
->      memcpy(rndis_device->rss_key, device_info->rss_key, ...);
-> netvsc_attach()
->      rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
->          rndis_set_rss_param_msg()
->              memcpy(keyp, rss_key, NETVSC_HASH_KEYLEN);
-> 
-> An indirection-only update such as "ethtool -X ethX equal N" with no hkey
-> also uses it. In that case netvsc_set_rxfh() falls back to
-> key = rndis_dev->rss_key.
-> 
-> A similar path exists at probe time. If rndis_set_subchannel(rdev->ndev,
-> nvdev, NULL) fails in netvsc_subchan_work(), netvsc_hash_key is never
-> programmed. The cached key stays zero, and a later set_channels programs
-> it.
-> 
-> With an all-zero Toeplitz key, every packet hashes to 0 and lands in
-> rx_table[0], so all RX traffic goes to queue 0. That is the symptom this
-> patch is meant to fix.
-> 
-> If the host accepts the request, nothing is logged. A user who never set a
-> key cannot easily get back to netvsc_hash_key, because the driver does not
-> expose it.
-> 
-> A zero key was already possible on these failure paths before this patch,
-> since rndis_device is kzalloc'd. However, this patch now uses zero on
-> purpose as the key after a failure.
-> 
-> Would falling back to netvsc_hash_key when the cached or saved key is all
-> zeros avoid this?
-> 
+--
 
-As discussed for v3, a partial update or a later recreation can reuse
-the zeroed values; recovery under this policy requires explicitly
-reconfiguring both the key and the indirection table. The probe-time
-case is pre-existing and can be addressed in a separate patch.
+net/sched: cls_api: erase block->ports using insert-time ifindex
 
->> +			rss_failed = true;
->>   		}
->>   	}
->>
-> 
+The patch stores the ifindex used at xa_insert() time in struct
+tcf_block_ext_info. tcf_block_put_ext() then erases block->ports with that
+stored key instead of the current dev->ifindex. This keeps a stale
+net_device pointer from staying in a shared block's ports xarray when the
+device's ifindex changes during a netns move before the Qdisc is destroyed.
 
+> diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
+> index bd0d635fe3fed..87336583352f1 100644
+> --- a/net/sched/cls_api.c
+> +++ b/net/sched/cls_api.c
+
+[ ... ]
+
+> @@ -1565,12 +1566,10 @@ EXPORT_SYMBOL(tcf_block_get);
+>  void tcf_block_put_ext(struct tcf_block *block, struct Qdisc *q,
+>  		       struct tcf_block_ext_info *ei)
+>  {
+> -	struct net_device *dev = qdisc_dev(q);
+> -
+>  	if (!block)
+>  		return;
+>  	if (tcf_block_tracks_dev(block, ei))
+> -		xa_erase(&block->ports, dev->ifindex);
+> +		xa_erase(&block->ports, ei->dev_ifindex);
+
+[Severity: High]
+This fixes the erase key. Can the walkers of block->ports still touch a
+freed net_device on the delayed destroy path, though? Nothing seems to wait
+for an RCU grace period between this xa_erase() and the final netdev_put().
+
+The commit message says:
+
+  "Because the Qdisc retains a net_device reference until after
+   ops->destroy() completes in __qdisc_destroy(), the entry is erased
+   before netdev_wait_allrefs_any() can release the net_device."
+
+That ordering holds. However, it doesn't cover RCU readers that loaded the
+pointer just before the erase.
+
+Here is the delayed path, where an unlocked filter request holds the Qdisc
+reference taken in __tcf_qdisc_find():
+
+qdisc_put_unlocked()
+  __qdisc_destroy()
+    ops->destroy()  (clsact_destroy / ingress_destroy)
+      tcf_block_put_ext()
+        xa_erase(&block->ports, ei->dev_ifindex);
+    ...
+    netdev_put(dev, &qdisc->dev_tracker);
+
+The rest of the destroy doesn't block for a grace period.
+mini_qdisc_pair_swap() only does RCU_INIT_POINTER() plus
+start_poll_synchronize_rcu(). __tcf_block_put() runs on a shared block that
+is still referenced, and tcx_entry_free() uses kfree_rcu.
+
+If the device is being unregistered at the same time, the waiter in
+net/core/dev.c does this:
+
+netdev_wait_allrefs_any() {
+    ...
+		rcu_barrier();
+    ...
+			msleep(wait);
+    ...
+		list_for_each_entry(dev, list, todo_list)
+			if (netdev_refcnt_read(dev) == 1)
+				return dev;
+}
+
+A netdev_put() during the msleep() lets the next check return the device.
+netdev_run_todo() then reaches netdev_release(), which frees it
+synchronously:
+
+	/* no need to wait for rcu grace period:
+	 * device is dead and about to be freed.
+	 */
+	kfree(rcu_access_pointer(dev->ifalias));
+	kvfree(dev);
+
+Meanwhile, tcf_blockcast_redir() and tcf_blockcast_mirror() in
+net/sched/act_mirred.c walk block->ports under RCU. They dereference the raw
+pointers without taking a reference:
+
+	xa_for_each(&block->ports, index, dev) {
+		if (index == exception_ifindex)
+			continue;
+
+		if (!dev_prev)
+			goto assign_prev;
+
+		tcf_mirred_to_dev(skb, m, dev_prev,
+				  dev_is_mac_header_xmit(dev_prev),
+				  mirred_eaction, retval);
+
+tcf_blockcast_redir() also holds dev_prev across a full tcf_mirred_to_dev()
+call.
+
+The normal unregister path looks safe only because
+unregister_netdevice_many_notify() calls synchronize_net() after
+dev_shutdown() and before dropping dev_registered_tracker. The delayed
+qdisc_put_unlocked() path has no equivalent.
+
+Would this need a synchronize_net() between the erase and the final
+netdev_put() on this path? Another option would be a tracked reference for
+each block->ports entry.
+
+The same window also seems to exist for a plain device delete before this
+patch.
+
+>  	tcf_chain0_head_change_cb_del(block, ei);
+>  	tcf_block_owner_del(block, q, ei->binder_type);
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218052448.2344143-1-xy%40heapracer.io
