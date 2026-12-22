@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973025;
-	b=quqYK4/dJnvBeD1lIvh3b69Dc/AIvlsqLV+AUCyxlKtmdTOgejYdfmXxsD1U3Q8F0tR0
-	 RnoyKtHN0cS0Nv017eTYoXMFKTUlD8FYIRZ9u+LXpfyi9l5OovS5h3xjkEif3fqTkuwHC
-	 Rm7F+qv5Yx9HloEVxL87NksPUiE87VEf4TCUdexjDz7LYnYeyNgH96YgE8QHLerxrrs7h
-	 NCKrCEUeF/IviJK9QI/TtpmxrYt5D28N8ZCLug2++a8q4XXHCpQdwhGHZr5S9SdUPOdXB
-	 AzyrcMpPZCFcF9mO6rUyghC05s5XACSKPapng8cDBrqRnW1m9FpHdiW06TQ9bJE9CMw==
+	t=1797973062;
+	b=cjOkU/Mj/6McYvMLk7ETuy9L8kRaJgfntixemSpw5k/6fvuoMSJc8E/3Q2eQ84bemHUc
+	 P60UTuyp+2wlcryFS/1n1fHua/gazuFOfxQgufZd9oij+9A4v7/oxcQhPJGvZ9aepUjxP
+	 1xVD1Ylfd5MAlaodxEsUu9Ik3jS2IHEIzWIRKXpotNu5A4+VLa92JCCAWmm/sSwYbQDi/
+	 VqCB4zakhtbEYeUAg6apxq/Og6AL92Ccz8mUu568d/7i4YjRlVrr+KsVxIr4Upf0Z+yEt
+	 0wKUK9u7Y/ehLgVuEW16xV3PjhMUSlG6HXWv6xSGPvZ94f7HRtMY1gNLLv8Gk5gFxHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973025;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
-	b=r9WE3ju0upaU7GvV7hFAiysSbuO8OQsyLCgJt99uTknyw8n4ua2XLz92j0RfTze1n1ia
-	 mzWXVZwhVI/+YLmWBZTsqxFQUhPDGIVwGl86PulYl5Vw/1uGdHpKkd3agGKkpxtRsVNkM
-	 JKtDbHM1FHSLAuh8E4WIP9IQp12ZtusIwsRjA+HTUYTLrT1JJRHJzP7Gpbk8SKjWDCznN
-	 nvX0RRV7Q4rCP5+LOFw/yQ87t672k0Gj0OjabcuXPHiLh719UWNOpeJ+GEb/nRsbZQWnu
-	 000+n56utroAarZzsGVNnvcbARe94x1Li5qCPkY3LaZt41N4xy9lMaye3BVU7mFBh6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973062;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=B7f3uZ2AODU+w6+qOk7dEULuC2ladwVekGKSQkp/DCQ=;
+	b=tARoN9OawiGi+ppBvGMyPeR3vHjHHpXCBQeBTUREej+dlA3k5O6bfmJz5INLWe9yH2OD
+	 Ew88NrBpx2WrFXt/84q/XEuVr4OgYj7jmA5qgMwELChFO6oqPgYKMDpPihFQHMXah907Z
+	 uoascxHv66zVOpQXAQeRvWs+XFbqNW+/nyfYWMYkV0Bvu6vzKIsVjdUufwnIrTa4pn9x1
+	 TLu3LzNNdjSbnvBwbjn0qLCHQFsPLTLkZMXNtAaQ7sB4djHng6nw/NRabp56u+vj4Ze/s
+	 WkjZ/+iCdI8MkN0QL9gpAdZ2YLiFZRtOlHNHSKdyYFpApzJHmX3P0qzM3KOUP03wpTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSfuvm6U;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxcnsjLw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B269606A337
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 20:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B269606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7EA606A31A;
+	Tue, 22 Dec 2026 20:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSfuvm6U
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-952968a0784so113175285a.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 12:57:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797973024; x=1798577824; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
-        b=VSfuvm6U/R7AJ2yVfqDQ/DY84a8KgTQc9g7l40SrzNsP3E9roX/mHHvPEHg6/zzBuD
-         sm6KQV55EP+6TxZq5Aa8lA2306qnDN2VKArzqis9BnyrBM4t40bo3/GEegGppTShGJzG
-         d3dlgWInYRuhLgsbnau+6IYWBvStL3fvRkJ9/s8TfSbj+2W474EFRMtZZIMSQxWIruny
-         fm20FsXxil233WMfymyCeWOuN1MNs0c+wRmCp81D2AL4WksqtNTJ6BJ4Eal3CGXYOq6c
-         leMkgRHZMIbQWTISxrYVQDZdWdpmj7qdjdvtlHSIRAZLQNsOdN++iG5gaelY8eiD1VKJ
-         WUWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797973024; x=1798577824;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
-        b=CCBVjKIIDLe2B86hDd2/P7GOXe5jROkpHbk0GsznouV7abyI4DyQMYr8v2SLxbUWIf
-         ob+XgsLv2hUANmTDqjGG8lQ0yOHBh6rIok363Z/YcQNEf7dv2qFgbbyoMLuEKmUm0/kX
-         LxmJFq/C5ikLMs9aK6ZNFUIa7kL7asKBtjj1YbopUHEdlq+1GpaIodk/0Mgvjzzvfikt
-         zflZjLN78swGIT45YFm5wI0827W3s4yM7SjTSw4Xqb/6Rip13icsVxE+v3mXmRy+Pz6N
-         va+s+q+2wlZ5lWO5UO9/YvacZ5geY6IeFtECcHWW2zg2BXoXiEeJEv7oI2xYj/UeCtWl
-         GdAw==
-X-Gm-Message-State: AB4q+uEa4X/wffMKTsPCX1p1onXTg+yDlG3kDiDB6xk5R6EWEdkWM0tq
-	efZRNw/gbx2ZiGdX1316m7s4i7+P1trxNUjZYsPVftkLhkgO18VETQSu
-X-Gm-Gg: AZFdTZdz4AQJieKMTnw9GlZiGNGLd7uY2DuD6DQR3p4RFCFaDRv/dpWlwlPVckphWB5
-	rkjNJBG2/RsrSrgi+6lomB0j3gi8nGPUilfqxatObcgb6OVww5+7sBzwqHlN4DzVbpsvEI31ge/
-	2D4Ja73sywmywvgDcML18vSFgux+srzAoLZEedN+XxaitMnWsFK8bk76FWGtUytdxKR4UhCcssd
-	3efKHHaFANJASRTtcn8+ngdamGroERW/vx53YvdWBq4qgYFdU+10Alilnyhe0wcL3gzXrbPx2f+
-	2cpjbiw5z+vV3ovzqCT9ApU6dQmZ56StBgbAMNM98hPWS09Ixo5OP2z7ReHqZFfQ3Nt0qrDA83C
-	i3qfEib7TUtickPTU1zy1FqNBmQ+1SHKKNlGPaikYoFSS2aMHgBHMjzD1gRSlrxmYrFfIQbyg3d
-	6O9PezJ9v9ku+MNxqGpBIdBqfQ17QALde5oNBoRuU+E4GrppELp4L6xXakio7smX95TXuBW4tAf
-	8xLh9ZuzJcknba5cvqo3dI/p+VN4fPw25VgHTX09hOMyHtN9EuqWjhn+/uwqpAVlZCezbq4EpnN
-	l5rZGoTZjsFHkk8lomSgi+cud1nCJSFK+eh9
-X-Received: by 2002:a05:620a:2a0c:b0:94b:fe90:86aa with SMTP id af79cd13be357-9562c2ecd41mr646276185a.14.1797973023374;
-        Tue, 22 Dec 2026 12:57:03 -0800 (PST)
-Received: from localhost ([2620:10d:c091:500::5:ae6])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm831457185a.31.2026.12.22.12.57.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 12:57:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxcnsjLw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9CA1F000D9;
+	Tue, 22 Dec 2026 20:57:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797973062;
+	bh=B7f3uZ2AODU+w6+qOk7dEULuC2ladwVekGKSQkp/DCQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TxcnsjLwbQ6rD0caoZ+6C39+hQgZ1dd56BbJFcg4kOcQNQdy1hnsP0CgIKg3AP2ft
+	 PP6v6ZtvxMCeiJr7O0dsJFmioBuma27h+Y6MzsX7CVSz5Nf0L+UgXBOeG/A+kdLeXM
+	 0m4ibSDsXfwp7ZYVTW+1LnTqpAfp+h6bK8Jnpflixnr5vHT0adKJcC0AWKt0UPwbNY
+	 KSaYhRTGidJCLZndGNfUUMzyyW5VD4XI3nlmGz5Hla96m8LrfsZx2e7RxthVwriPmb
+	 qHK1J++PLcA5jlexxZ0QKXBaxPwdBcxI/x0TS7URXA9IEDzYsfxgdEmaQgaq3kmd5W
+	 IfHXSWrr6/OMA==
+Subject: Re: [PATCH net] net: usb: usbnet: clear EVENT_LINK_CHANGE before
+ reading carrier
+From: netdev-bot+sashiko@kernel.org
+To: william@wkennington.com
+Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org
+Date: Tue, 22 Dec 2026 20:57:41 +0000
+Message-ID: <179797306117.179043.4604309876936842692@kernel.org>
+In-Reply-To: <20261218085733.3906240-1-william@wkennington.com>
+References: <20261218085733.3906240-1-william@wkennington.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,78 +62,117 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 15:57:01 -0500
-Message-Id: <DNRK8RHB8NI5.3VJ0SYQYR1LCD@gmail.com>
-To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
- <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
- <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- <intel-wired-lan@lists.osuosl.org>
-Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
- Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
- "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
- <sridhar.samudrala@intel.com>, "Brian Vazquez" <brianvv@google.com>, "Li
- Li" <boolli@google.com>, "Alexander Lobakin"
- <aleksander.lobakin@intel.com>, "Daniel Zahka" <daniel.zahka@gmail.com>,
- "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
- <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- <linux-hardening@vger.kernel.org>
-Subject: Re: [PATCH iwl-next v2 08/14] idpf: psp: add support for psp key
- rotation
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261216102331.1525250-1-stani@google.com>
- <20261216102331.1525250-9-stani@google.com>
-In-Reply-To: <20261216102331.1525250-9-stani@google.com>
+MIME-Version: 1.0
 
-On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
-> Add support for PSP master key rotation:
-> - Introduce VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST (563),
->   struct virtchnl2_psp_rotate_keygen_request/_response,
->   VIRTCHNL2_EVENT_PSP_ROTATE_KEY (4) and
->   struct virtchnl2_psp_rotation_event/_data.
-> - Implement the key_rotate PSP device op with
->   idpf_psp_rotation_request(), which fails with -EOPNOTSUPP if
->   VIRTCHNL2_CAP_PSP_REQUEST_ROTATION was not granted.
-> - Make the PSP device generation follow the master key generation of
->   the CP. The CP owns the two master keys and also rotates them on its
->   own: a function may not even be allowed to request a rotation. It
->   reports the generation of the master key with each RX key and in its
->   reply to a rotation request. The PSP device generation advances when
->   that generation does, instead of only when the PSP core rotates, so
->   the generation of an association identifies the master key of its RX
->   key whoever rotated. It advances by one whatever the number of
->   rotations of the CP, as the PSP core only compares generations. The
->   RX path, in a later patch, reports for each packet the generation of
->   the master key that the key phase bit of its SPI selects: the
->   associations of a master key that the CP discarded stop matching.
-> - The PSP core gives the generation to an association before the RX key
->   is allocated. If the CP rotated on its own since the last RX key, that
->   generation isn't the one of the new RX key: the allocation fails with
->   -EAGAIN, once, as the generation is updated for the next one. An RX
->   key of an older master key than the one already known is refused.
-> - A rotation request that failed or timed out doesn't change the
->   generation, nor does one for which the CP doesn't report a newer
->   master key generation, which fails with -EIO. If the CP still rotated
->   after a timeout, the late reply is logged, and the rotation is handled
->   as one that the CP did on its own.
-> - Handle VIRTCHNL2_EVENT_PSP_ROTATE_KEY in idpf_recv_event_msg() with
->   idpf_psp_rotation_event(), which logs the new master key generation.
->   The PSP core isn't told about the rotations it didn't request, like
->   in mlx5: the associations aren't marked stale and no notification is
->   sent. Document the limitation.
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The lack of true support for external rotations in PSP core is a bit of
-a gap here. The gen sync machinery should harden against the most
-obvious exploits of getting bad data past the policy checks at the
-sockets layer, but things like notifications for key rotations are still
-needed for rekeying. Do you have any work planned to make this more
-supported?
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-> Signed-off-by: Stan Iliev <stani@google.com>
-> ---
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch does not fully close the race it describes.
+
+--
+
+net: usb: usbnet: clear EVENT_LINK_CHANGE before reading carrier
+
+This patch moves clear_bit(EVENT_LINK_CHANGE) in __handle_link_change()
+from the end of the function to the start. The goal is that a link change
+arriving during an active pass is not erased. It also adds an
+smp_mb__before_atomic() in usbnet_link_change() to pair with a new
+smp_mb__after_atomic() in __handle_link_change().
+
+> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
+> index 5f39e54cca87a..99dfbbe6f80a6 100644
+> --- a/drivers/net/usb/usbnet.c
+> +++ b/drivers/net/usb/usbnet.c
+> @@ -1150,6 +1150,12 @@ static void __handle_link_change(struct usbnet *dev)
+>  	if (!test_bit(EVENT_DEV_OPEN, &dev->flags))
+>  		return;
+>  
+> +	clear_bit(EVENT_LINK_CHANGE, &dev->flags);
+> +	/* Order clearing EVENT_LINK_CHANGE before reading carrier state;
+> +	 * pairs with smp_mb__before_atomic() in usbnet_link_change().
+> +	 */
+> +	smp_mb__after_atomic();
+> +
+>  	if (test_and_clear_bit(EVENT_LINK_CARRIER_ON, &dev->flags))
+>  		netif_carrier_on(dev->net);
+
+[Severity: High]
+Can a link-down still be lost here, even with this change?
+
+According to the commit message, the patch handles usbnet_link_change()
+running while a __handle_link_change() pass is active. The aim is that
+follow-up handling such as RX URB unlinking is not skipped.
+
+However, test_and_clear_bit() and netif_carrier_on() are two separate
+steps. Nothing serializes them against usbnet_link_change(), which applies
+link-down directly from the status URB completion:
+
+drivers/net/usb/usbnet.c:usbnet_link_change() {
+    ...
+	} else {
+		clear_bit(EVENT_LINK_CARRIER_ON, &dev->flags);
+		netif_carrier_off(dev->net);
+	}
+    ...
+}
+
+Consider this interleaving, starting after a link-up event has left
+EVENT_LINK_CARRIER_ON and EVENT_LINK_CHANGE set:
+
+kevent worker (pass 1)             status URB completion
+__handle_link_change()
+  clear_bit(EVENT_LINK_CHANGE)
+  test_and_clear_bit(
+    EVENT_LINK_CARRIER_ON) == 1
+                                   usbnet_link_change(dev, false, false)
+                                     clear_bit(EVENT_LINK_CARRIER_ON)
+                                     netif_carrier_off()
+                                     usbnet_defer_kevent(EVENT_LINK_CHANGE)
+  netif_carrier_on()
+  netif_carrier_ok() is true
+    queue_work(bh_work)
+
+kevent worker (pass 2)
+__handle_link_change()
+  EVENT_LINK_CARRIER_ON is clear
+  netif_carrier_ok() is true
+    queue_work(bh_work)
+
+In pass 1, netif_carrier_on() undoes the netif_carrier_off(). This patch
+now makes sure pass 2 runs, but pass 2 sees the carrier as up and takes
+the else branch. So unlink_urbs(dev, &dev->rxq) is never called.
+
+Wouldn't this leave the carrier reported up, with RX URBs still being
+submitted, after the device has reported link down? That state would last
+until the next link status event.
+
+The window opens in any of these cases:
+
+- The worker is preempted between test_and_clear_bit() and
+  netif_carrier_on().
+- The worker is interrupted on the same CPU in that gap.
+- Another CPU handles the status URB in that gap.
+
+The link-flap stress test in the notes didn't inject delays, so it would
+not reliably hit this window.
+
+The new smp_mb__before_atomic()/smp_mb__after_atomic() pair orders the
+carrier writes against the event bit. It does not stop this check-then-act
+sequence from overwriting a concurrent netif_carrier_off().
+
+Would closing this need either a lock shared by usbnet_link_change() and
+__handle_link_change(), or a single carrier state that only the worker
+applies?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218085733.3906240-1-william%40wkennington.com
