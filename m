@@ -1,73 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931273;
-	b=SrenHmZBN4s8YkM/rclKULx4orgm+GtyY7pfstjceedG30K4QFb2nJjgVZicPz2nINGL
-	 BUrAIl6xJwaQq3SQHHaajw6XTplpOua77b2EtNGJu3KLitDhZDQA6013ak6gGhQsCinbu
-	 Sl1EGjxkesCuBNF5Ca8xZGi661Io9sddTTde+shC7atwk4kR+VOrcHCKXBmnLu5EDqA6h
-	 8z4AQZjhzfK5q5MFdjofRgXs8H5uqOnt0ir23i+MPSAgN0gmuR9xjHa+f6sBruvEJ1Ltc
-	 om1t3NGc1ckZjGeaEsPyr0rih51OkdQ5jitoppL8av4oRVv5taxTSd5RCTSoxEpEfWQ==
+	t=1797931435;
+	b=bqJO22RzPB99UMgBm9zHArJ6RTf9pq10fCy94xpI//ah/4dT1EOvD9VVSeg55WficZmT
+	 ZXwa9XFTEf0uCyphu4GVnSokI6i/mwwCMNRyNfpb39h+VG+R7iiXkJUuKopj0b+r35nwf
+	 Vr+ExXqr3m5INF27Q+XmXJGGaB6+ok/Tq//VECkCRqS6lX1Pbif2VDKcLHIrQg14yG5jA
+	 bqB5J62K9dLK6eHKILSt7axCHIpsXh+2teKOs02NciizzB9jq8JK3j79S1G2paLT/151C
+	 VC2uCbCf4vI7n12SK7CLqGCayRZcUSoKFyty+/WjGjPNUGdur4JTeKzAN/6RczSGzuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931273;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=j9p0SA2wKcectNGHVdTWSF6vgFTqK4VhiMkQvIsxTEg=;
-	b=UJxDVC8z5gB/LZbg6mE1Le6kYHUAM0q8ibaUrAI3sDK/EduYzQQJ1WNWV3nnuZe9kXs4
-	 PcexmNr5JQtDS+LkONBQg3ZenBwzsP3utbFnOeRCTsh0WApqtOwFcNolXCN05ZJ326UKf
-	 if+vlsiDadpdch8yVuoMqfFl9C/7fWwTryHj0fbKOoRHHApHWoQxQ3MDKrQ9EuZPBObbw
-	 HvymNJGXBJVzBH5MS/I27cHMzkYBlhdqcE10H76nCLIuxNZQIrP7mlz/10/K8FK+Jb5/2
-	 CIvp7cw4Rsv8pnKAF9PloB5d3TPZlk+BGfu+NQNOm7oLEgF1X/nlhsZ8YZ9faxQcksA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931435;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=rRGrG1UaxfGzva+IF6/d9Nu5ZJHH1otqnIq9tSVfwwfCmn0MJLTNXQdFBgUnBcsPRpcE
+	 yAlWbquiiMSm+DO+D9l1LwyjxRfSRG3R2kRyOq/8ZJhMGH4T5gV0TWu+ZOLE57oKZgUjp
+	 Hf+li6LbCSyoSMZa4MkgKfyGiYqgxgGOyqP36lYi5GmZ7IEoV5G9OroiqM3K/XruzuuoL
+	 sin9nM+qJSzy6etRN+QAR8JilbA2v6kzLKEO6iX8lLS0HmoX/sQzrh827qzWDpQBqo+0i
+	 Q9+sJ7VD1ImRS5ECfVC4mTaSKiTY2rwQXOFffPiHXHMjZ12GA/+6U9fV+YTJqRVIllw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=dqTwkNxS;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58B18606A682;
-	Tue, 22 Dec 2026 09:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B18606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUK9PRi5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00496606A31A;
+	Tue, 22 Dec 2026 09:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=dqTwkNxS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=dqTwkNxSFuZotoOMRtwT7OKUWa1WL7/HRNDdypV04frycdyz7nOQwmuRVGaZIkmNh+PP0KKIucxGd
-	 DUu4lv0477Au/tdH8YGcUtvHLo5WYJRnjFbAqFS6Tx7bchdo0bl9+2fvUHShSWGPt0S3rDO5XFbm/O
-	 2bwrkA7saBPOJNfY=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b2a4100b86-825ca;
-	Tue, 22 Dec 2026 17:21:05 +0800 (CST)
-X-RM-TRANSID:2ee26b2a4100b86-825ca
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af07c;
-	Tue, 22 Dec 2026 17:21:04 +0800 (CST)
-X-RM-TRANSID:2ee26b2a40f3ae4-af07c
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	ralf@mandelbit.com,
-	horms@kernel.org,
-	pablo@netfilter.org,
-	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	lvjunyu@cmss.chinamobile.com
-Subject: [PATCH RFC net-next 2/5] docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
-Date: Tue, 22 Dec 2026 17:20:47 +0800
-Message-ID: <20261222092050.523576-3-lvjunyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUK9PRi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F190D1F000D9;
+	Tue, 22 Dec 2026 09:23:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797931434;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SUK9PRi54i8hzIdS1FdQN7NRCj0y02aBlyUdIc/8wp7KWR3Nn/mWn8vKhsjCvk2tl
+	 KPFBIRaD6rrJVjvWVz8KyC/hGtb/rBSaeJOzQpxUVEHZGVkHyrCOV7KhMl7E482EUF
+	 8uWVPBmnth+4Ae9tGMEeqD5JYH+9zunk3jhXLVfErlg32nWVdTr7GbQiUF0NeiPNFV
+	 peh6MIQpRpGksNUX9el7yGM6do8LU83yRwJ4+CZI9udfGiK5oMsTenVKsbSF412E8K
+	 CXVZq7lhROphPaZZjDQwtNBqcCNvVmG4Mi4RK8f2NDQgj5EruGPjA8IkdgLVslfC5W
+	 Xvh7eZnQn2pmg==
+From: netdev-bot+sinfo@kernel.org
+To: Liu Weibin <liuwb@xiaopeng.com>
+Cc: Sudarsana Kalluru <skalluru@marvell.com>,
+ Manish Chopra <manishc@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Yaniv Rosner <yanivr@broadcom.com>, Vladislav Zolotarov <vladz@broadcom.com>,
+ Eilon Greenstein <eilong@broadcom.com>, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: 
+ Re: [PATCH] net: bnx2x: split SFP eeprom reads at 16-byte block boundaries
+Date: Tue, 22 Dec 2026 09:23:53 +0000
+Message-ID: <179793143348.3287.2619105145348287401@kernel.org>
+In-Reply-To: <20261222091826.1279787-1-liuwb@xiaopeng.com>
+References: <20261222091826.1279787-1-liuwb@xiaopeng.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,55 +67,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Describe how the checksum rewriting helpers treat a field that is
-neither the CHECKSUM_PARTIAL offload target nor a GSO tunnel seed,
-and the nocheck zero-field convention the helpers handle on their
-own under CHECKSUM_PARTIAL, including what callers still have to
-take care of.
+Hi!
 
-Suggested-by: Ralf Lici <ralf@mandelbit.com>
-Cc: Ralf Lici <ralf@mandelbit.com>
-Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
----
- .../networking/checksum-offloads.rst          | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-diff --git a/Documentation/networking/checksum-offloads.rst b/Documentation/networking/checksum-offloads.rst
-index d4ded890011b..96e5580d3c2c 100644
---- a/Documentation/networking/checksum-offloads.rst
-+++ b/Documentation/networking/checksum-offloads.rst
-@@ -116,6 +116,27 @@ This does mean that the 'middle' header will get summed multiple times, but
- there doesn't seem to be a way to avoid that without incurring bigger costs
- (e.g. in SKB bloat).
- 
-+LCO and checksum rewriting helpers
-+----------------------------------
-+
-+When a header rewrite changes fields that are covered by a checksum field,
-+inet_proto_csum_replace4(), inet_proto_csum_replace16() and
-+inet_proto_csum_replace_by_diff() update that field.  Under
-+CHECKSUM_PARTIAL they keep updating the seed at the offload target
-+(csum_start + csum_offset) and the seed of a SKB_GSO_UDP_TUNNEL_CSUM
-+outer UDP header as before.  When the updated field is neither, it holds a
-+complete checksum (the LCO state of a locally generated encapsulated
-+packet, a fraglist GRO aggregation, or a transport header embedded in an
-+ICMP error) and is updated in place with the complete-checksum formula.
-+A zero field outside the offload target stays zero: under
-+CHECKSUM_PARTIAL it means the checksum is disabled (a nocheck tunnel,
-+e.g. GENEVE by default).
-+
-+This only holds under CHECKSUM_PARTIAL.  For the other ip_summed values
-+the helpers still rewrite a zero field, so callers rewriting a UDP field
-+keep their own zero check, and they must not turn a zero result into
-+CSUM_MANGLED_0 when the field was zero before the update.
-+
- 
- RCO: Remote Checksum Offload
- ============================
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
-
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
