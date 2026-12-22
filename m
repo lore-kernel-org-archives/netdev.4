@@ -1,81 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960954;
-	b=mZMIsItB1ESETjL1ZMuTXpVSAn2xiX99bkYxN0IgL2z4U9B4JDBpAQkr8Tf8KpcR2ejA
-	 YkeBRpLM+LV49JF4jY2onOThQEwvTIT4YsIDIvR7w9KVhGbtZ3I9q1soac/CCVRn+g8PF
-	 7fZtdNR1CCwMz3z5A4vAV0nBDU0fzSJwGRtjjJs0kRjKp0nFcRjNRV8qhdV4u2x5BicHb
-	 Ala5viKqm66boWbZBcqxv7mxmyN1FX9WffS4f+wvnmCAA13ofCgwAdRxeHNgSKr2aUWr0
-	 p+rQrSxGl98UFpkDz9U9QezofCseSQDOdIdq7CKPFdwdVRvTY3L37eneNcd8fYaivuA==
+	t=1797961536;
+	b=l36tDlaCkRK3Qlps4VO8kE5MSc+litYqqHZrgbhjlWjSzesdxYxvOIu/pSLyVcyr7OJi
+	 RqtalFNSnrmf94paGBRJPrW3c0ri8r0Rp3JsZA5MCm4EQsh8I8cng3EI+xw6KvleSUkEK
+	 Tt8SQYZ164WEpxBgOFK+Oc0lK1cfswbdFA5P00XgMvTxQp1qhrL+OYsfar+hdXIjiq9KA
+	 KZF8T1TdUY0CB4Oq9fkkxgysZ7zNfwYzgcXqAcLsMFG/MEIAecxgLZQOvF4CPVgOdq8sZ
+	 e0xca0IcxNdKogzgG+B9H4hkIa9fXQq+iJoocK3ZtzBi5bhqd+U0o1OMjGTvvKUZYLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960954;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=P5SxaB/u4zCaHu9Yqlg30QmiDNNla0K6tC1s2XbVQEY=;
-	b=5n0XBViGhWTupdV/3Zknc6ZIRylUQW51GQFVPxoYsOkeviAumFKPW+bFefw5iFrUO0N9
-	 qSZP9h6+rfpah6MuAj+PW9Qo7PYuKdKqT3tfxHNc8jUgX/jqkEdm9WAL6ClzMBlk7Lg0g
-	 npfgrCq/5ukqVU1GF2I33c6rr9ghDk5Mispum2jZVjDrWjpQu9NP7zzI2I8dFxDVPGxx3
-	 cKUpMlgqNsAMCqc4M9w7JUfdvHrpABLX8G9Y3XATJ7zlZl03xBMj/eCZwyv4ypLFpYEHF
-	 8rqiCVU/8EicCYIlpXfBHVKokLo05yKQPlMUPA6ew0gP14e41PhAYmlkmTPwuEASUTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uNBORuDiGSVGuUOIXn7BbAu7MHN3Q5Zp2XhkKw3PhSM=;
+	b=TurFc6J8XP3lHvXJz19308GftuSRVNtO7MIvvcnxOS5GA1++0vhfeVb3cKS38C3EOAB4
+	 YxbQ9uVVNEXERZHvG/NUDwEBtDAl0MR5+ToLEjF527O8ahvYnlu3IuEL0206/L0bxj5vK
+	 9Zc6KsodMr2ZQCTkNYAxJKxeVPirO1C+x2L2wgGx4qeCXGk6joahAmmTC/2BAd1xRZqUT
+	 maamLA4xzl3zLqLoexrvwKqgi8GjFkjK0Gn0LRmeOeIx6JUKJ6+iTIaS28debJTBlWAh7
+	 ZRQbAhMpxYxAtDfbFW4+t49w9CDPNke8C3OAOQrbwjNlztsh/gIpBcWyht6xt16Az7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YXJwGFFb;
-	arc=none smtp.remote-ip=95.215.58.45
-Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8gsobyu;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414A4606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 414A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E92606A333
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E92606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YXJwGFFb
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PXDG2h3olK4QfMJPAq35U4vqvtLqPGN4u0JuCcHVxSk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797960950; v=1; x=1798565750;
- b=YXJwGFFbVPxXCVhS/ISpoVs1Q7b2w+JttMB6I0N/WP8YaUeOBGEQDHn2zw1MJh5qbSGodJdv
- E3sA63dhMjU+vc+1WZcpJnTLR6anqWgVSPP6KIlCpT0DtrtJJLYG8uVZhNG/3aoG1/G3JVPznBg
- m756GsKhfV3Pv4y8hjz73WAk=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id c4ed4f6d2db51377;
-	Tue, 22 Dec 2026 17:35:47 +0000
-X-Mizu-Trace-ID: c4ed4f6d2db51377
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org
-Cc: eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	kees@kernel.org,
-	puranjay@kernel.org,
-	yatsenko@meta.com,
-	Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH bpf-next] bpf: keep only the header of JITed classic filters and subprograms
-Date: Tue, 22 Dec 2026 09:35:35 -0800
-Message-ID: <20261222173535.770611-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8gsobyu
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so1274629c88.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:45:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797961535; x=1798566335; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uNBORuDiGSVGuUOIXn7BbAu7MHN3Q5Zp2XhkKw3PhSM=;
+        b=F8gsobyumUcKcKls9xWHwqJoGnO/4Z1qkzb7aKPCNR6YNKWr8NRTIzzs5XBVem16Rl
+         uyzslgHMim47A5rAZB7UXzLfvNydRwyfsgTG2yLOuX/DCx7bjZRyYga+Z/CLgEBse6ga
+         t4gruToJ8T4sGk0yCKYFn/kMLwFmL1zwxtvx3kYA4nM1KOyswc+FX62eX+1G0sOrqXii
+         MnKOfpk/w8QqaEku4oO7tmTFkc65XWzq2zLf6aF8cvNWFUzvx8baBi+IQ27Ye1lqcYxH
+         wVB3NfE5CI5BIERQyaWZAQin0jCTW6QJ84I8m6A9f3l5nOttU2NYtNOZECLrawzT9VMl
+         pBFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797961535; x=1798566335;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uNBORuDiGSVGuUOIXn7BbAu7MHN3Q5Zp2XhkKw3PhSM=;
+        b=L16/4F0KQTTrKZwUFxM9lYTKORbD8a0BO94u83vqcgGeDMce1haWBrX4F2p58xenMo
+         z0cQtZ9/MSe5TuP5pHb3r6Nf5G+aMR3G3vcZQ0OKAxTcaL4rTRHG/nMR6+rN5orzbxcV
+         yWiwUBXd23x83F+ki7hfKpZBpz1g9W66TQAYK1vmPLUi+MqHpWdLR2uHzGMc33Arqofk
+         ejrtzWG4igwbEbHZYWv5koei7w+35eDQLkzY5yHqAZI1dJEntZat25sLSso5HPZNvD1j
+         NxpgiRmyva3idocS/kIrC/46g+rWBsDpNV3XcJZU8kugCPeqjgxTru8oO1kjtBExa5CF
+         aQFg==
+X-Gm-Message-State: AB4q+uGP0mntc051f54Dtm5xzDIlyPllKd+KBuiTt9u6MMDpGBv+lBC9
+	u5W8VFXQ3iuBpSd2TDB0IEoO5Z759pFPQWSUd5jO0OydXV3EUdcqMpk1US2yDw==
+X-Gm-Gg: AZFdTZdsj9lORChosGwwFGn8zBnSYQN0+YcBfPTCf1qy7rgDNqTPW2gYCJwegioEfH8
+	aY9grEWx3FEx5QPuXwTvPoQHlgi7pNEH09YIy/Db92AFia6wTV8Ee1pc4jn7ZZkhJ1rT8Vb/jo3
+	yg9DAEEWFU8ZjU01kbF0ZfmuLu6OzuPy+/11EiWDMJEVXNT3CKlnR0iVzKNpCeC3MaqqHw1kRXB
+	+LIDiqPcQoUwCBJtWSzzq+7ryCLqODrI8WwP9ekNpLORnB488k8KIl2bjS1LxouwhKHd1WnZqWF
+	jamY+O4JMjUocPeGDvBuHc8EYE5zJExH/r1XiYM0n3V4iC6YJBR1pwlW7X7gQqGe+sYOBYEY55v
+	hKFbs9jBJ0cILI/kphbbK1RMLmQfxIZ/1uqr28MO6V8gLlAxS+ixCqPguRgh3yL9RBJiyToNzCl
+	0u4pm1lh29cqrYhes84zQBwlkfCA1ulO0hJYOv19Bt+542kRtb6vVOqPSYIaGiGSZfibMFDnomT
+	+bECPaFCiBVOkJJL+mD9s4HlYFb7r3V7Vno2jYSjWpeRwS8q7zeKRvssiqUPybTUVaMPA8U2rtB
+	U1o56orkDjtjQwpUDewdX1PX4DpnzA==
+X-Received: by 2002:a05:701a:cc5d:20b0:191:a5b2:ef4a with SMTP id a92af1059eb24-1c9b7bc8203mr2455100c88.28.1797961534631;
+        Tue, 22 Dec 2026 09:45:34 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33569833c88.9.2026.12.22.09.45.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 09:45:34 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	David Yang <mmyangfl@gmail.com>,
+	Herbert Valerio Riedel <hvr@gnu.org>,
+	Danny Kukawka <danny.kukawka@bisect.de>,
+	Mugunthan V N <mugunthanvnm@ti.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	linux-kernel@vger.kernel.org (open list),
+	Manuel Lauss <manuel.lauss@gmail.com>
+Subject: [PATCH net v8 01/12] net: au1000: recycle RX descriptors on allocation failure
+Date: Tue, 22 Dec 2026 09:41:22 -0800
+Message-ID: <20261222174133.2885567-2-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222174133.2885567-1-f.fainelli@gmail.com>
+References: <20261222174133.2885567-1-f.fainelli@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,150 +114,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Every program lives in its own vmalloc area, rounded up to PAGE_SIZE, so
-that bpf_prog_lock_ro() can make an interpreted program read-only. On 64K
-page kernels, each seccomp filter, classic socket filter and subprogram
-therefore takes 64K for a few KB of instructions.
+An skb allocation failure retries the same completed descriptor forever
+in hard IRQ context. Return the buffer to DMA and advance the ring even
+when the packet must be dropped.
 
-Once JITed, these programs never read their instructions again. The
-original of a classic filter is kept in orig_prog, which is what
-SO_GET_FILTER, sock_diag and seccomp use, and the instructions of a
-subprogram are a copy of those of its main program, which is the one that
-gets dumped. So after the JIT, move their header to a slab cache of its
-own and free the vmalloc area, the way constant blinding already moves a
-program to its clone. If the header cannot be allocated, the program
-keeps its area.
-
-Loading does not change: the user copy, the cBPF conversion, the verifier
-rewrites, blinding and the JIT still work on the page-rounded area with
-its guard page. The cache only holds fixed-size headers that the kernel
-writes, so no object whose size or content a user picks goes to a slab.
-Main programs and interpreted programs keep their area. A trimmed program
-has no insns[] left, and its insnsi, which JITed code ignores, points past
-the end of the object.
-
-Memory of the BPF programs on two arm64 hosts with 64K pages, computed
-from the size of each program (about 3800 programs per host: 2100 seccomp
-filters, 1300 subprograms, 330 main programs), and memcg charge of 2000
-seccomp filters, 200 socket filters and 300 programs of 3 functions in an
-arm64 VM with 64K pages:
-
-                before      after
-  host A     235.4 MiB   20.9 MiB   -91.1%
-  host B     240.9 MiB   20.9 MiB   -91.3%
-  VM         238.2 MiB   45.3 MiB   -81.0%
-
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- include/linux/filter.h |  6 ++++++
- kernel/bpf/core.c      | 34 +++++++++++++++++++++++++++++++++-
- kernel/bpf/fixups.c    |  3 +++
- net/core/filter.c      |  2 +-
- 4 files changed, 43 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/amd/au1000_eth.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index f98b21e904d925..457834d6dfc77d 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1769,6 +1769,7 @@ const char *bpf_jit_get_prog_name(struct bpf_prog *prog);
- 
- struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bpf_prog *prog);
- void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other);
-+struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp);
- 
- static inline bool bpf_prog_need_blind(const struct bpf_prog *prog)
- {
-@@ -1928,6 +1929,11 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
- static inline void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
- {
- }
-+
-+static inline struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
-+{
-+	return fp;
-+}
- #endif /* CONFIG_BPF_JIT */
- 
- void bpf_prog_kallsyms_del_all(struct bpf_prog *fp);
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index d7bebffbb9d28d..167b77b7528ba2 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -298,7 +298,7 @@ void __bpf_prog_free(struct bpf_prog *fp)
- 		kfree(fp->aux);
- 	}
- 	free_percpu(fp->stats);
--	vfree(fp);
-+	kvfree(fp);
- }
- 
- int bpf_prog_calc_tag(struct bpf_prog *fp)
-@@ -1928,6 +1928,38 @@ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
- 	bpf_prog_clone_free(fp_other);
- }
- 
-+static struct kmem_cache *bpf_prog_cachep __ro_after_init;
-+
-+/*
-+ * Nothing reads the insns of a JITed classic filter or subprogram: classic
-+ * getters use orig_prog, and dumps use the insns of the main prog. Keep only
-+ * the header, in a cache of its own.
-+ */
-+struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
-+{
-+	struct bpf_prog *hdr;
-+
-+	if (!fp->jited)
-+		return fp;
-+
-+	hdr = kmem_cache_alloc(bpf_prog_cachep, bpf_memcg_flags(GFP_KERNEL | BPF_GFP_MAYFAIL));
-+	if (!hdr)
-+		return fp;
-+
-+	memcpy(hdr, fp, sizeof(*hdr));
-+	hdr->pages = 0;
-+	hdr->aux->prog = hdr;
-+	bpf_prog_clone_free(fp);
-+	return hdr;
-+}
-+
-+static int __init bpf_prog_cache_init(void)
-+{
-+	bpf_prog_cachep = KMEM_CACHE(bpf_prog, SLAB_NO_MERGE | SLAB_PANIC);
-+	return 0;
-+}
-+early_initcall(bpf_prog_cache_init);
-+
- /*
-  * Apply the patches queued for 'prog' without a verifier env, which can't
-  * remove insns. Return the patched program, which may have moved.
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index e8bfd89b17d2a1..84d57edb24d55d 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -2477,6 +2477,9 @@ static int jit_subprogs(struct bpf_verifier_env *env)
- 			goto out_free;
- 	}
- 
-+	for (i = 0; i < env->subprog_cnt; i++)
-+		func[i] = bpf_prog_trim(func[i]);
-+
- 	for (i = 1; i < env->subprog_cnt; i++)
- 		bpf_prog_kallsyms_add(func[i]);
- 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index dd154bd92097d4..b5fcb2f985156f 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -1325,7 +1325,7 @@ static struct bpf_prog *bpf_migrate_filter(struct bpf_prog *fp)
- 		goto out_err_free;
- 
- 	kfree(old_prog);
--	return fp;
-+	return bpf_prog_trim(fp);
- 
- out_err_free:
- 	kfree(old_prog);
+diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+index 8682323d693f..cd25248f4e3a 100644
+--- a/drivers/net/ethernet/amd/au1000_eth.c
++++ b/drivers/net/ethernet/amd/au1000_eth.c
+@@ -788,7 +788,7 @@ static int au1000_rx(struct net_device *dev)
+ 			skb = netdev_alloc_skb(dev, frmlen + 2);
+ 			if (!skb) {
+ 				dev->stats.rx_dropped++;
+-				continue;
++				goto next;
+ 			}
+ 			skb_reserve(skb, 2);	/* 16 byte IP header align */
+ 			skb_copy_to_linear_data(skb,
+@@ -820,6 +820,7 @@ static int au1000_rx(struct net_device *dev)
+ 				pr_cont("\n");
+ 			}
+ 		}
++next:
+ 		prxd->buff_stat = lower_32_bits(pDB->dma_addr) | RX_DMA_ENABLE;
+ 		aup->rx_head = (aup->rx_head + 1) & (NUM_RX_DMA - 1);
+ 		wmb(); /* drain writebuffer */
 -- 
-2.53.1-Meta
+2.53.0
 
