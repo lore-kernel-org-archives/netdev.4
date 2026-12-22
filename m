@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923592;
-	b=lmSKTq+yZkFB/WGv4fs1z/ucK7kh9Ez7gLOk5o+ofPVFOhN7kCfo+v3MbO6qTS+K0Zxp
-	 MirR7EUPpKl+59cElFjulnancLTFuLxDtG96qi2/KpcwczMZ6H3N9j32cu4DqSKFhf1CR
-	 +Ib84mNz7maVZMYZoaRLwI0c8DPp0hm2retgO3CZx26inR0Ya0/y1yZAxlM6UF8NrHPn7
-	 V/MiteEE39yvzt9xGhjDB1lzPDkLp4hdtdlqbaOynYz/xbZ6JA4uNGMlykkNGak4haZnG
-	 /w96vpx2IUji4vR3eLxFepuDO+DrljiN6y2YdZJoSSrvMbY93y8xB+kLoh/8bOTl2nA==
+	t=1797924464;
+	b=w02XWNn3VTod327X9qHv2bQLJ2LItA3rnoaS+p0a8bvVGWpRyEHOIhlOhhTLfoZlP/JT
+	 v5dX0OU4Eyt2gPFUzd84E9p1TTkn6IAEMlVDoOZwd1zMdh1fcmcVLhR6T2fYUt4kaz8iW
+	 ISR/7ThX+3D9C7hI3TPW+IIkgMSguKVxgtIyVwCiPWgTBWQ31MMruEmkt51z39lRWiO6m
+	 xRRPGGn5lk+AwM4cQikZdzWzsda61dG+phsxbsT3HmbsBs56vQlacz2Qf4IilQmFkZbWG
+	 JK5p9pdKNDE+VxXnrLGFPgNyIIkVQAP9hLHgqyTC46n5BHz766rZU7f9VJ6sNNYE7oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923592;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pCWabGSGtdAiUJr8NI/BkKDBPxWp4MbevfK+itTt1Cg=;
-	b=ShdXNOx3Ac47BcFzTlUGPVsn59bXbI1Mn+OECriW7bKLSUV7do1pt+vFNPmBlTwKmSJo
-	 d/QluEPDKn78qVvkQ+443ANaOyZoQrJOBck/txU0j/Kqrg3QhoNucNwxm6Fz8KlGi60/2
-	 Ddwa8T4gp52/qxsuTFvS9x2mU/AHg5+YZPDa+pH/4szzeh07Ocd9mz2PszgTiiA9dpxMs
-	 1cZRO9wFEPXDx7SGPQpZtfaB/NjSvCbEPycMKgVJLjAmTNqp7jqtaLtVWAlCcYs6i2Hay
-	 Zws1xmyZGorlWcBVvOXCaY2sI09qP8VIsjqerMryX+oOt0SJgo4/OVFmn1pgcm8befg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924464;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=5bEVXq5h9Jvy6rtCwtzW8uDcVl79jUgE1c8hhne/D04=;
+	b=LK3yflEVB/8JcJmsshNRT13oyCXxU6/S9MUqiXOARet7OcOgFagTJAoOQ7I6886RJdkK
+	 jxfLD58iD/nIwMj8P7bc5mPtjCDlOUMo7CwanP2L91JzF0DMDbEZ84vECuOwattHdHldm
+	 Ng2FDYSsZqVCeKAXt12nMTYhAJc2/zS3Qmji3O042pmEQY1N2S/wqUILwaopbUkCv42L9
+	 d8jlsNXnVVvI/puzQVfcrxtS3OyclIxl7Khm+WnIQ3Oj5xVuyEnjxSrZr8Ei58FieJTr3
+	 oRkqMHPgtInCjo9oitDaEmToX6QojbZ5/fUSN+d2lNKBmhGuYgedmpvEcl8gDv2ETuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.221
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB86606A33C;
-	Tue, 22 Dec 2026 07:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB86606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07538182|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.487037-0.00233875-0.510624;FP=14907364320935564433|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kTVD4DN_1797923579;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kTVD4DN_1797923579 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 15:12:59 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mmyangfl@gmail.com,
-	horms@kernel.org,
-	linux@armlinux.org.uk,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	david.laight.linux@gmail.com,
-	ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com,
-	wei.zhang@gl-inet.com,
-	sijia.huang@gl-inet.com,
-	robh@kernel.org,
-	willemb@google.com,
-	mail@tioan.org
-Subject: [PATCH v20 net-next 3/5] dt-bindings: net: dsa: motorcomm: merge yt9224 into yt921x schema
-Date: Tue, 22 Dec 2026 15:12:49 +0800
-Message-Id: <20261222071251.3430711-4-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nikjqy42;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88E28606A31A;
+	Tue, 22 Dec 2026 07:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nikjqy42
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=5bEVXq5h9Jvy6rtCwtzW8uDcVl79jUgE1c8hhne/D04=;
+	b=nikjqy42IS8ijpAG6PkigqGP13d0TMA2yBEFIjSAtrM7ai/iyrsivNMnlqV9b2
+	PahYqDod7Em3e/2GMNhH+tlX3UBuvpH8iZp2i1AT8aja+A/UOwOouL/GUCOC/d6F
+	BZppX37yUqzGhcQWyvMtny/ne0MvtpQPrMnDTIX/CmfwQ=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgCn3xplJipr9nOMAA--.48876S2;
+	Tue, 22 Dec 2026 15:27:33 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wCXflxiJipr1p4dAQ--.38624S2;
+	Tue, 22 Dec 2026 15:27:31 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] net/mlx5: SF, drain fw_reset before teardown
+Date: Tue, 22 Dec 2026 15:27:30 +0800
+Message-ID: <179792445089.243262.111644908968744070@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,192 +65,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bw4BCgCn3xplJipr9nOMAA--.48876S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxur48Xr1UuFyfGF4ftry3CFg_yoW5GF45pr
+	43Aas0krWUJ3WxWr17Zr4F9F18WayrKwsxCryS934fWrnrA34YyFs5tFZF9r15GrWqqry7
+	trsFvw1rZa98tw7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUjLvtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUh+gAAsv
 
-The Motorcomm YT9224 is a member of the YT922x Ethernet switch family,
-and its devicetree binding is structurally identical to the existing
-YT921x binding: both describe a DSA switch with internal PHYs on an
-internal MDIO bus, an optional external MDIO bus, and ethernet-ports
-with the same required properties.
+mlx5_sf_dev_remove() invokes mlx5_uninit_one(), which acquires
+devl_lock() and mdev->intf_state_mutex and then calls
+mlx5_cleanup_once() -> mlx5_fw_reset_cleanup() ->
+destroy_workqueue(fw_reset->wq). Unlike PCI remove_one() and shutdown(),
+mlx5_sf_dev_remove() and mlx5_sf_dev_shutdown() do not drain fw_reset
+work first. If a firmware reset work item such as
+mlx5_sync_reset_reload_work() is running or queued on fw_reset->wq, it
+attempts to acquire mdev->intf_state_mutex (via mlx5_enter_error_state())
+and devl_lock(), deadlocking with destroy_workqueue(fw_reset->wq).
 
-Merge the YT9224 binding into motorcomm,yt921x.yaml to avoid duplicated
-schema boilerplate:
+Call mlx5_drain_fw_reset(mdev) before mlx5_drain_health_wq(mdev) in both
+mlx5_sf_dev_remove() and mlx5_sf_dev_shutdown(), matching remove_one()
+and shutdown().
 
-- Extend the compatible enum with "motorcomm,yt9224".
-- Update the title and description to cover both the YT921x and YT922x
-  families, including the YT9224 port layout (4 internal 2.5GbE PHYs on
-  Port 4-7 and 2 SerDes ports on Port 0 and 8).
-- Keep the YT9224 example as a second example in the merged schema.
-
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+Fixes: 1958fc2f0712 ("net/mlx5: SF, Add auxiliary device driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
- .../bindings/net/dsa/motorcomm,yt921x.yaml    | 116 ++++++++++++++++--
- 1 file changed, 107 insertions(+), 9 deletions(-)
+Hi maintainers,
 
-diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-index 93ba5b181205..cb34983c514e 100644
---- a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-+++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-@@ -4,21 +4,25 @@
- $id: http://devicetree.org/schemas/net/dsa/motorcomm,yt921x.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
+index 4391ef0bab5d..59bb04f62739 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
+@@ -5,6 +5,7 @@
+ #include <linux/mlx5/device.h>
+ #include <linux/mlx5/eswitch.h>
+ #include "mlx5_core.h"
++#include "fw_reset.h"
+ #include "dev.h"
+ #include "devlink.h"
  
--title: Motorcomm YT921x Ethernet switch family
-+title: Motorcomm YT921x/YT922x Ethernet switch family
+@@ -96,6 +97,7 @@ static void mlx5_sf_dev_remove(struct auxiliary_device *adev)
  
- maintainers:
-   - David Yang <mmyangfl@gmail.com>
-+  - Kyle Switch <kyle.switch@motor-comm.com>
+ 	devlink = priv_to_devlink(mdev);
+ 	set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
++	mlx5_drain_fw_reset(mdev);
+ 	mlx5_drain_health_wq(mdev);
+ 	if (mlx5_dev_is_lightweight(mdev))
+ 		mlx5_uninit_one_light(mdev);
+@@ -112,6 +114,7 @@ static void mlx5_sf_dev_shutdown(struct auxiliary_device *adev)
+ 	struct mlx5_core_dev *mdev = sf_dev->mdev;
  
- description: |
--  The Motorcomm YT921x series is a family of Ethernet switches with up to 8
--  internal GbE PHYs and up to 2 GMACs, including:
-+  The Motorcomm YT921x/YT922x series is a family of Ethernet switches.
- 
-+  YT921x series (up to 8 internal GbE PHYs and up to 2 GMACs):
-     - YT9215S / YT9215RB / YT9215SC: 5 GbE PHYs (Port 0-4) + 2 GMACs (Port 8-9)
-     - YT9213NB: 2 GbE PHYs (Port 1/3) + 1 GMAC (Port 9)
-     - YT9214NB: 2 GbE PHYs (Port 1/3) + 2 GMACs (Port 8-9)
-     - YT9218N: 8 GbE PHYs (Port 0-7)
-     - YT9218MB: 8 GbE PHYs (Port 0-7) + 2 GMACs (Port 8-9)
- 
-+  YT922x series:
-+    - YT9224: 4 internal 2.5GbE PHYs (Port 4-7) + 2 SerDes ports (Port 0 and 8)
-+
-   Any port can be used as the CPU port.
- 
-   Each port has at most 3 LEDs connected and can be declared using the standard
-@@ -26,7 +30,9 @@ description: |
- 
- properties:
-   compatible:
--    const: motorcomm,yt9215
-+    enum:
-+      - motorcomm,yt9215
-+      - motorcomm,yt9224
- 
-   reg:
-     enum: [0x0, 0x1d]
-@@ -38,17 +44,18 @@ properties:
-     $ref: /schemas/net/mdio.yaml#
-     unevaluatedProperties: false
-     description:
--      Internal MDIO bus for the internal GbE PHYs. PHY 0-7 are used for Port
--      0-7 respectively.
-+      Internal MDIO bus for the internal PHYs. For YT921x, PHY 0-7 are used for
-+      Port 0-7 respectively. For YT9224, PHY 4-7 are used for Port 4-7
-+      respectively.
- 
-   mdio-external:
-     $ref: /schemas/net/mdio.yaml#
-     unevaluatedProperties: false
-     description:
-       External MDIO bus to access external components. External PHYs for GMACs
--      (Port 8-9) are expected to be connected to the external MDIO bus in
--      vendor's reference design, but that is not a hard limitation from the
--      chip.
-+      (Port 8-9 on YT921x) or SerDes ports (Port 0 and 8 on YT9224) are
-+      expected to be connected to the external MDIO bus in vendor's reference
-+      design, but that is not a hard limitation from the chip.
- 
- required:
-   - compatible
-@@ -188,3 +195,94 @@ examples:
-             };
-         };
-     };
-+
-+  - |
-+    mdio {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        switch@1d {
-+            compatible = "motorcomm,yt9224";
-+            /* default 0x1d, alternate 0x0 */
-+            reg = <0x1d>;
-+
-+            mdio {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                sw_phy4: phy@4 {
-+                    reg = <0x4>;
-+                };
-+
-+                sw_phy5: phy@5 {
-+                    reg = <0x5>;
-+                };
-+
-+                sw_phy6: phy@6 {
-+                    reg = <0x6>;
-+                };
-+
-+                sw_phy7: phy@7 {
-+                    reg = <0x7>;
-+                };
-+            };
-+
-+            ethernet-ports {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                /* SerDes port 0 */
-+                ethernet-port@0 {
-+                    reg = <0>;
-+                    label = "wan";
-+                    phy-mode = "2500base-x";
-+
-+                    fixed-link {
-+                        speed = <2500>;
-+                        full-duplex;
-+                    };
-+                };
-+
-+                /* Internal PHY ports 4-7 */
-+                ethernet-port@4 {
-+                    reg = <4>;
-+                    label = "lan1";
-+                    phy-mode = "internal";
-+                    phy-handle = <&sw_phy4>;
-+                };
-+
-+                ethernet-port@5 {
-+                    reg = <5>;
-+                    label = "lan2";
-+                    phy-mode = "internal";
-+                    phy-handle = <&sw_phy5>;
-+                };
-+
-+                ethernet-port@6 {
-+                    reg = <6>;
-+                    label = "lan3";
-+                    phy-mode = "internal";
-+                    phy-handle = <&sw_phy6>;
-+                };
-+
-+                ethernet-port@7 {
-+                    reg = <7>;
-+                    label = "lan4";
-+                    phy-mode = "internal";
-+                    phy-handle = <&sw_phy7>;
-+                };
-+
-+                /* SerDes port 8, CPU port */
-+                ethernet-port@8 {
-+                    reg = <8>;
-+                    phy-mode = "usxgmii";
-+                    ethernet = <&eth0>;
-+
-+                    fixed-link {
-+                        speed = <5000>;
-+                        full-duplex;
-+                    };
-+                };
-+            };
-+        };
-+    };
-\ No newline at end of file
+ 	set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
++	mlx5_drain_fw_reset(mdev);
+ 	mlx5_drain_health_wq(mdev);
+ 	mlx5_unload_one(mdev, false);
+ }
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.25.1
+2.43.0
 
