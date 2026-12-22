@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975028;
-	b=fTbTQ/VK6uZqsK1VmWThNlrRK9FaX2DfNgs5Ed21Vn/zu3rL9pVAB6FdUH+u5jzDqVJ0
-	 hOo7aKbAiawp0xMR5y5Ayeyj4IKA+RpZhqQdwAPUe3Ll4zPh/Lq5wlKfCfQyCy/tAKRl3
-	 TERFjY954Haj3oBoLfSTr9RvHCRRaPWP5OCX93h+VVfZBbeqrPc7IVGJxwBB98H35Phmp
-	 AtZYoyhCMECIvxWV8kCI8KvudVgiXJloEaLh7wVa3HabVl/51AQnHlYSJ0+W9qDMf81W2
-	 bk5b56xc5fKUOBXsbKvO0nxhMSdaoxiO4OFNOFsmkqIa/oKaPe6T1iwbQCGBcBmQi3Q==
+	t=1797975308;
+	b=zx/dDGgLKFW1ig80QEBjE3NQf0Lse8RPHuLdQMaZRcB30GjvbEzsZXFRWXZXMsJpkorU
+	 nU8DGqjVnwwpoX+typY/rtVD9k9rRdcbCNu3nTDiUOJ1xnKoyWlAUnmYESPh9+61tykBj
+	 XnYdb0FRVIthCVclUnc4P3um9WPcvsydKhEa00DzUmJV400fNQ3fATNS26GugqOp+76jA
+	 iaJjmLXF43Es2ZYvHxfDmFP9HFxzZK/e+Eaityjl1yzE1gsjEfMkZIpFEcoVyGB3q011+
+	 8ZqzqXMH61KmEF1NWR9JOa2y1M5wAfjvTxpRlQqWhrl198PePJZHvRe9EykDlfsSTZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975028;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hmF4baVociBPtNwd30gNRi6jEFBL3YVK5nC35eWYPLg=;
-	b=pSEIZ8OIxJiRX9F1CGbp0XmAhKQwXB1O5XEwIwseNSb03vgwsAJoKcZm9npDc5cw0Vq3
-	 gcSyz0uWHeGU/v1MyEb+o/xvPmIJlbkCC0Kw1xj4cphEw/psz+aMnmxPVT10fNknLdqwM
-	 rjkVe/r6BmjEOOwrWWcms2bZAbETmXleAK/m+e5snpDXs//wXNpBOcntcAmMw75wdjHTZ
-	 rmJ2Iz2fahfNZ4+/LECrRjRpx2HMUItqRMCJtBBC8l1wjJXyVVMPjkxqVZ8Foi/3MOHOy
-	 Bh7Pl+TYcDgEWnuzPLS+D2pjPGEsIpFGe9m746HI6FKuz2ASyY6GRv0ZUZyXo07ObTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975308;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=WcHXbCWb/IhN/zuw32RzonrFsaMVLZ2FovmOxVB3UKk=;
+	b=PNM2BPrtG+vPsdPzpLirDi9fvB1mHviNBbCXJJctLeR4uZhwGZA+lnNOVFTP8HpkB6VA
+	 eeCwh/ig/iUPdUNEZJ8ZYckJ1xfSlCiuNeucHWcCogvq1Nad6fOgkRE2A32cp9KGzZzCz
+	 sVMS4h1sjvkaKhR6cjbMXpCbMDOGOALTjgPkpJC1l2JQegXPfgTPa1ZTDRJKBzkhcptgW
+	 mify5LVJ3FrSaxfTZE1ClPL+UX15DUPNsPczQycoKmECGKQXhniVy9ivxH4Z50D7n9O6a
+	 vtyw9Ryc47aV+NNQpYifPLaLWUsGFikFIDhPo8H3+COpMQfL6p6yZZr2AEMGmZKltWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Vb5rdwe3;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=recursion.wtf;
+	spf=pass smtp.mailfrom=recursion.wtf;
+	dkim=pass header.d=recursion.wtf header.i=@recursion.wtf header.a=rsa-sha256 header.s=fm2 header.b=aa1I1imJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lwofLOSH;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8145A606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8145A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8738D606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8738D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=recursion.wtf
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=recursion.wtf
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Vb5rdwe3
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7470ce351so11914275ad.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 13:30:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797975028; x=1798579828; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hmF4baVociBPtNwd30gNRi6jEFBL3YVK5nC35eWYPLg=;
-        b=Vb5rdwe3wKOHYZf+IAUOS8sZCbli7FgWqcnDbiLagZ4YYPZ6sT3nzMtM2t9ECGwF81
-         iqDu/GY3s8lk53ucdgfpN14QPppjhmOgBF1bcB5wwAozOenTw6WLtro/Iq7UCEh/9Ck5
-         /9H4ujURiQfvMRdjyUKjw5clMPHfutrCWbXyi+cmcqVb7xWU69UnfwPFMw2mqyJPBhPo
-         Z/SKdQNo1+fd+iCA77abDkhcbcB/s1ewqVANIr/U0Y+LVC1azuOHFjmdk13vPD+tb9kO
-         T5vRvpXd4NUhJpBQbcGJem1/7mz5f93L7KWJw0D4DJK+cyIYTFmc9hQTGhvW1NKHVSfu
-         N9ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975028; x=1798579828;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hmF4baVociBPtNwd30gNRi6jEFBL3YVK5nC35eWYPLg=;
-        b=oRRP9bgJomZOR8vt3SV9PvRdrRbKaWKIs4t3b8Xp5OjC9W1ebv0/AkY/Sjp5LNXYiH
-         FTik1X2JBw8jwiRQJyx3jVlTFKoClC/fN+PRAMYsh8y7o0wMAgA6t6c6vaUTaVpKhJkJ
-         UhF8a69n9QoIVHzKuAbMR7Bh40VJVFKhCbLNfnZ5PbzUpTWmXqR+Q2Vs68lHkf8B0Yiu
-         6tNjEf46ZuAYgurVGG8bRPGZn6RdKxJ00FSAtnMkZ+cg/luDxkiiv7nsX8tte5TnGp1M
-         CgtZynRVekSNA5D/aq3kGJufQzldBRUVCyPouXF6r+lHPZ748l+H+NCQiMzABYWMvkkX
-         gvCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYbSrUS65h5cklooSeZD2d8nF/B7a0Vi8NVfpPCZRRlexXs3sUQ0zt5CoxwZu3kSDY/qrTBkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVFHp6xUqb4nuXol7GNsf2ko22jxUs2TmWUQKxbgkhVjoF/Ngu
-	tq5J4PrIrco4wPICzWc4phpm1/PanV3nPJN/ktcr/y/cLGg3OvNodF8v1OAC8YrkOCs=
-X-Gm-Gg: AZFdTZeE6OME8ywRzNPkH4xMDBqxD3coNenefAwuqBZBy7iQHPkTTplyRbwbfZUeYFn
-	Gkf1H/IdvIx3u7EV9t7+p0XwONZWGgTCPIK1jQgPMVkyrr93aw+pmi2oiz3M2CgvmM8/XLgkdUH
-	vr9n2ARtkCHxTJyVWTUvcirlfpHZJSR17PguNmq35aOO3KYbRzZF9zcyusMmrReksgKfRJlKjPG
-	I7SROqNt9IRCQbz8vpk/g81T9dEj67VMcknCBKYvfiGMghXn+h9hEVed0Bje9kDwCzdwiX6GsWZ
-	DQDiEDgM2o5AXEgGGrz5+QmFPVlT8H9hmohQyVH1j4al9PDq7I3RKNgYZGrKxIQOlg1dj0CIm2P
-	uLHbZ1m1KqZT5W8UvT+eMoCRx7bjptFioAGqi0iftQeUxSz3f6uUQvzrXkhTqUQERvWpg2cal+t
-	I8szCAQPngq1EFgZaiDA/KQFEUKFMQWJww7NFUYwjxsg8tVv+qteRaAKNqVycYvf2W7tN1qCc2K
-	WjAC+NlHyAPJWz1tJVHKeHYplxlE2Lc5LkUAxcpRykYX+BZ8Zan+ceTz8n7AQ8M/4bK3boTbbhb
-	Wubl9GVsPaquJAjD4vNoWe7uKy5MFY+v+4Uk+Ep99tDgJ8r4FrAAM3yjQVj5iKJaeLxSW490AQk
-	LhQTUgXRL1jCgvjUM
-X-Received: by 2002:a17:902:ce8b:b0:2ed:916:2a98 with SMTP id d9443c01a7336-2f7723893b7mr33270055ad.45.1797975027853;
-        Tue, 22 Dec 2026 13:30:27 -0800 (PST)
-Received: from [192.168.1.27] (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm22821415ad.18.2026.12.22.13.30.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:30:27 -0800 (PST)
-Message-ID: <63a2527b-5b7f-44d2-a400-2e07268cb947@t0.technology>
-Date: Tue, 22 Dec 2026 14:29:01 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=recursion.wtf header.i=@recursion.wtf header.a=rsa-sha256 header.s=fm2 header.b=aa1I1imJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lwofLOSH
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B37FC7A019F
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:35:06 -0500 (EST)
+Received: from phl-imap-10 ([10.202.2.85])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 16:35:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=recursion.wtf;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1797975305; x=1798061705; bh=WcHXbCWb/IhN/zuw32RzonrFsaMVLZ2F
+	ovmOxVB3UKk=; b=aa1I1imJmc8dbDJCagOR6/EozNjLYMtp4s+u04Vda1YUF3xJ
+	xyqVEkYTQHL6HKpLEPw9gi5bOYiIAS5bSZ9oEmI8BGLYCbbxlUxVN8BQEOU4VRv2
+	w06nYxoOgo5crJO1eeFjxqfiDFaq5zquxGN+NoUc9kBd3HQOMGKbrCkBCjKJvpnz
+	4pVCGdWxyI33LulccR5/Kgn4YhvTaM+31v9Z/r67yDjtnhJuauNWKsuHNqdmYavs
+	Gtpleq+Xtkohfs/armttYSYjrDTouKfJ/w9LBJhsFcmwr6JTn8c+HsKsM49NuvEp
+	UvcYKJCvpscTmcejrYuuWziqQyyBUv0lw2Cetg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797975305; x=
+	1798061705; bh=WcHXbCWb/IhN/zuw32RzonrFsaMVLZ2FovmOxVB3UKk=; b=l
+	wofLOSHpkdpMUGpDHi5YAgFGilEdSPbfjto/+cNVQsrZlKwn/AOVLSjXNr6oouGU
+	rjAMcjsJRAT5yfjgt701LzMe9TwrCIJr1OWb+uFJDTHcTCsCinzLlvCO/7z9Ab3o
+	JLoyQ7ZNyyQKifQdC7RDxKZbF4IlVOovNzI3MoMiAS1mxiu2+NYHEaK+i2l7dsvH
+	AbtvX/955v8gVIcOW4EmYGjGAiy24rLu+DYSsPFw4GeB3ahB3tqUfcVq6TRj66I7
+	ChcY9ju0ouW/CxtQhuVAqcBdjomHpGpCMwhMsDVzKKZPSofWoCIpBTHLaL5codYY
+	l4WhUxVeFIUxRhjRNLLdw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=recursion.wtf a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797975305; d=recursion.wtf;
+	mf=PGluYW5uYUByZWN1cnNpb24ud3RmPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:JMg9bWDUkXrWMKccKNtJgl6Hhs6vPxq492+8eV5FlSJbyr1
+	w5F6lLz3cZvnUbxuhUl6REQ8i+QX55rkpdfveiRcfZxq/52f+jit7sLdxhAZ3Zpx
+	qBWW1Gh/0lrBkapCTL5UWj4NQqgFPC+RTcXJKPRg+nzFz3RkY72M2G33KMBs6NZS
+	dkNsZgrVE1ELK1UTSDQ9q2WSLXUz9gq+aHOYULa0NBtCa1dksTJHbM65xzvK3EPA
+	aVr3TFtSceh2KcAKPgnRRZ67OHqsBydNHON02Yb9bd4mdvLGMbyIRF5Z2e/y8TdF
+	m+R4mZg5g6bQqObn2TDO9O0bjsxRKZdmQeFTcKQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SZrxAZM9isuqjPPji8ceQ6beUSWDdWClKiNZzvfab4M=:tAEUgxMqokjpRrW/2Z0vTpOlDFOWCxjyDzNu281MV9c=;
+X-ME-Sender: <xms:CO0qa0NuwVOpTr1j67lLvbM0q8k8ru4Ix7xQZVoiB-8Btbi-4P7yhA>
+    <xme:CO0qa1z4vg0X63gds5kLirPe5_nB58HJGhggAiRP8Heqfzxh1jmW-LANcppT_1AbS
+    J1XIqYsIm7R4IMVvxvDwyD8ZLBSXYjlHKlCgLacyAaITV_nHVWc_oxD>
+X-ME-Proxy-Cause: dmFkZTFNuWyD8xvyntFwTVotGwh7OAzJAM9e4Ci1bAE++8wINz5FXn4xcDbCxc7tj4OsrP
+    GF9fKnMvDaQUqid8yuZAc1+t156RxxJGre7hw1lsK8Ec3QQlVXYl9cTzpP/qp6B7xdwUk+
+    TmKw3WUCr9Vcv40wWXVz+wqOgx7+EcUsFxI3PgPH9ha37sOQj747VawwgtJafJsrTUVsP7
+    V3PXQA6bXQYWMRCEcT6s991QAF2eKpaOmegPIQU/TPbpR+cXYF67R1YIiOd5EOLFVjmFZZ
+    OPKLEVgzTDv9aVXpCWJtWhotNRqI7tUNGWqArku/IFkwlt3k8XYPJQ8HyXx0U6Ku+Lvtm5
+    tYY7dyw2evMxysxYeiaWiL57EGl9NH6F2m9ZGcDj0QtellCKCdIHVrfuxbtje5MtWKNz5r
+    mkS0LeCPjNTCx/cZBPYetsAa1g+j8UTcEZji4ZVen11E32/jRCxP4jFmJ7HseaTdyJejzY
+    iWoyQwUtS45HnN6jo7vcPnm3Jt8PVQ3ijxPHshKCBENt4E0OxKmZ5emFry2qZPPPzlbZAy
+    9ApW+fK3Sgq/AAZEaorUkXN2ZUD7YmaVH22L1PMDxlyH5GXY0fMmr7MJdVcOE4SIUZLZmo
+    F6Aye906aW7OCasm/YZp9WpJapPV9XOHwyKfCBbzyEWZt6QhkFv4ehe7Kbwg
+X-ME-Proxy: <xmx:CO0qa_sMW7iFgW3mRl1qT7feR_BcRhW-oErhdSSRgMvBpXefa52xoA>
+    <xmx:CO0qazgKRx7ZRO5EMhYXdu35zX4sM4E0Hk9tyCJ9nshzTyYl2xWvpg>
+    <xmx:CO0qa9aBKw8w8cCnC8OzPTffhvLJtz5mFdIQ5FoHWFatsA69zAt76Q>
+    <xmx:CO0qa6YDd6rzSg8Pej12RPqmbRz6WY1dWwTF0Ynl6hm0xg5iGngm3w>
+    <xmx:Ce0qa-iQqxZzpa0tGBpnSztLDYoNo9Wy30AjO0meZqsVG2G-K8CU6x-Q>
+Feedback-ID: i5cd146fc:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 54679216008A; Tue, 22 Dec 2026 16:35:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,55 +115,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net v2] ice: set the Rx buffer length of AF_XDP rings
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Michal Kubiak <michal.kubiak@intel.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-References: <20261218190250.53230-2-gsmecher@t0.technology>
- <ayrIr4DPByXTjzfl@boxer>
-Content-Language: en-US
-From: Graeme Smecher <gsmecher@t0.technology>
-In-Reply-To: <ayrIr4DPByXTjzfl@boxer>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AHWGN8wB66Vs
+Date: Tue, 22 Dec 2026 13:34:44 -0800
+From: "Inanna Malick" <inanna@recursion.wtf>
+To: "Davide Caratti" <dcaratti@redhat.com>
+Cc: "Jamal Hadi Salim" <jhs@mojatatu.com>, "Jiri Pirko" <jiri@resnulli.us>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
+ "Simon Horman" <horms@kernel.org>, netdev@vger.kernel.org
+Message-Id: <861214dc-3bf4-4430-a544-e99a0beb6fe3@slotpi10m24>
+In-Reply-To: <ayo3fXS_EqHYQf7Y@dcaratti-thinkpadx1nanogen2.milan.csb>
+References: <241af61c-b1cb-4748-8d4b-9a27cf4ec000@slotpi10m24>
+ <ayo3fXS_EqHYQf7Y@dcaratti-thinkpadx1nanogen2.milan.csb>
+Subject: Re: [PATCH net] net/sched: act_nat: release goto_ch chain reference on kzalloc
+ failure
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Maciej (Björn, Willem),
+Hi Davide,
 
-On 2026-12-22 11:59, Maciej Fijalkowski wrote:
-> On Fri, Dec 18, 2026 at 12:02:51PM -0700, Graeme Smecher wrote:
->> Since the commit below, rx_buf_len is not set for a ring with an XSK pool,
->> and the NIC uses the value left by the page pool: 3712 bytes instead of
->> 3456 for 4K chunks. Multi-buffer packets then use the tailroom reserved
->> for the shared info, where xsk_buff_add_frag() can overwrite packet data.
-> 
-> I think this description is out of date now as we merged Bjorn's set where
-> we move the skb_shared_info storage onto xdp_rxq_info.
-> 
-> https://lore.kernel.org/netdev/20261210075229.2611142-5-bjorn@kernel.org/
-> 
-> Can you update the commit message accordingly and send v3?
+Good catch, thank you! I checked both commits and agree: 1e45d043a8bb
+had no error path between tcf_action_check_ctrlact() and
+tcf_action_set_ctrlact(), whereas 7d12057b45fb ("net/sched: act_nat:
+transition to percpu stats and rcu") introduced the kzalloc failure
+jump to release_idr:.
 
-v3 sent (to net, as Tony asked).
+I will send a v2 in a new thread with the updated Fixes: tag (and
+Pedro Tammela on Cc).
 
-I noticed that Björn's set [1] doesn't seem to be in net. Patchwork 
-lists it as accepted, and the bot reported it as applied (4c75f44bd87d), 
-but it's not reachable in net/main or net-next. It may have been dropped 
-along the way.
+Thanks,
+Inanna
 
-thanks again,
-Graeme
-
-1: https://patch.msgid.link/20261210075229.2611142-5-bjorn@kernel.org
+On 2026-12-22T09:40:29+01:00, Davide Caratti wrote:
+> On Mon, Dec 21, 2026 at 10:42:58AM -0800, Inanna Malick wrote:
+>> In tcf_nat_init(), tcf_action_check_ctrlact() looks up or creates the
+>> target chain and acquires a goto_ch reference via tcf_chain_get_by_act()
+>> when parm->action specifies TC_ACT_GOTO_CHAIN.
+>> 
+>> If the subsequent kzalloc_obj(*nparm) allocation fails, tcf_nat_init()
+>> jumps directly to release_idr: and returns -ENOMEM without calling
+>> tcf_action_set_ctrlact() or dropping goto_ch, leaking the goto_ch chain
+>> reference (and keeping the chain pinned on block->chain_list).
+>> 
+>> Add a put_chain: error label before release_idr: that calls
+>> tcf_chain_put_by_act(goto_ch) when goto_ch is non-NULL, matching
+>> tcf_simp_init() and tcf_mirred_init().
+>> 
+>> Discovered during an AI-assisted code review (Gemini and DeepSeek) of
+>> TC action init error-unwind paths and confirmed by manual inspection
+>> against tcf_simp_init() and tcf_mirred_init(). The kzalloc failure path
+>> was not triggered at runtime; the fix was compile-tested only
+>> (net/sched/act_nat.o with W=1).
+>> 
+>> Fixes: 1e45d043a8bb ("net/sched: act_nat: validate the control action inside init()")
+>
+> hello, thanks for your patch!
+>
+> LGTM code-wise, but there was no error path after 
+> tcf_action_set_ctrlact(), before act_nat
+> configuration was moved to RCU. So I think the "Fixes:" tag should be
+>
+> 7d12057b45fb ("net/sched: act_nat: transition to percpu stats and rcu")
+>
+>
+> WDYT?
+>
+> -- 
+> davide
+>
+>
