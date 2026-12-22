@@ -1,66 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979447;
-	b=oHTw6cEBIEg3321GkESrzQVrQwfe9hoiDyy4cV4wmKD3HFdQ3z/cupx5Bng4qIk+CVzf
-	 P2puAXT3dqjBF3ra8zq8zvOxKbA3o/kGsqaEz7NIolsOuOFbVPMmIpBVLJhN6SqiEYN/A
-	 HPHes3NWU80L5uJS2x2elI+Uqg/1UlNWhLU8klyx3EcnR1gZOBoucVCtYxfVXiV8jpwE/
-	 VFnuLkPY9t0q568jIZcl/ixHP5jVs956p6Tj0vGLW9vFw1JPZrncwrJb5VR73t7/Ofngc
-	 ZQd7d9YTBTpYjBokfbBWgBzOMwlhiAtK6x0zVCEtRnIP4ENiBTQ/i06A6eIP5VZFNWw==
+	t=1797979604;
+	b=C/MBkqxl7OTczlXD9b/pwArmWPJuoLXPtZlXyLGinyJGeMTKUUoRIvKWjDkzEOHdbhsy
+	 XOgVgobZqT5uVW8t+yf9lKe08fpcGPb2iUKfQySlH80tkyT3wydGTE6VAHeYs+OpYhlZv
+	 ZSjer/hr21uSP/ew7eYfDqZmDTaN6kcRP/cmc2qz/FpwrUPEFYT/sQWqHLZ2bRY03Q4nB
+	 +CCv2QD623H55GvjCFQHnIT6zVU8HzuVOxE9gjgq10R7OARuHLbEt45bbyZxUDbHyjYwE
+	 GLjtQKY63ffeczc73IJc+Xt0m7tuNGdJUZxFgEeCptJjpD0HktKB8UuVr7D8X/ZGPfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979447;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TJsA/f6P9c4ZNnHzkX18KWOOcbrz8IODOpuc1utzDZg=;
-	b=IQhGNFBlkYj08eL2NDvXcxQLII2HAFmOk2oHY1fMKD1LAil8cu22n20s5N6xsnBt9dn+
-	 sFflJkFJP8Y+tJ3ZiwXUSwDsYV6Plpf4EbuJKx4K/BhxODx5SVeELx42eJRGNxP1uh0Fg
-	 +yfJ49JU9BDG5z8BXB05qdhjlQVHBrzdQdMCOGAK//EfHOcqsA7f2SmZLWG1tQtb3naM7
-	 gcir9+rvVGMy3qXMkrAJXJvpnXufcE3t5Od29ky5Ybwbag82Ivts9AM6VxSLHK4E1hTo2
-	 dyTPLIH5msdR/XafiWgm0ayZNFOHshcQ66fXnjjWRCgACY+NvXnhAS2Fu2Fn8FB9okg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lJ/S75uyQagNztW+1Oyg+B3e8iIDZlb/8yj+Mwe1h2Q=;
+	b=igpZNsgzfubNufgApK19rR57ZF+FpH5hr/EbipDfhZIhcmvPEEm3wX4lit/5MxU3u+z3
+	 ld6+V5Rg+q2RiYHXEQWdeUl0iQHVMnPxMtKHRh9JEkSfzyuQ8BfydSNotiY7fWsSEJbuU
+	 BuykDxhG4nLvnZrh2xFJx6DxjiSFCVnzkvaPQqmA9CgK/N/Mk2zeyd8A2rh7N5HLzgR9L
+	 UD/eegg4w85dBX9BTldIogGLe7Q+xw8a0hlNMKt7nCE6vIK+9n18sVEv9v0IATm6o+SgK
+	 esy3uCnSBdwKRMNwqurAb4vYHeTUre6A6LNPlTHxz4UqCBrOKpz0yMKAyhwFzCapqNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7m9EcJl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LP51SkOO;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EB9606A31A;
-	Tue, 22 Dec 2026 22:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F473606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 22:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F473606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7m9EcJl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163D81F000D9;
-	Tue, 22 Dec 2026 22:44:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797979447;
-	bh=TJsA/f6P9c4ZNnHzkX18KWOOcbrz8IODOpuc1utzDZg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E7m9EcJlyhQ+2j7c3dlx4MbYQcbdjQ3z9tSKm09/f1cE6WMDQfRgSQZlhiZYbiTNr
-	 VqmioiX3uL/NyhYGGT7DI02borCgHlp1aaMmkJ6Q1U3k5BHLdG3tBxIvGWfjLUvcxY
-	 OILy1GxbimCnx5JG1RYGrw+KLdjBGHk7iAmrbGRucjxsAHwDeQaMfV9Np0OSJ0K7Yc
-	 njb98Rz/e1aSLkRUBYo9+bRhZa4FtH39DDzCSPfbcvzT7h2jklPGI0i9xaIpCQRaEU
-	 pEimYdBR+sYant3MgNVCpLlXWjB6ppyujk46uTjQzaRWj8SY23D0/flSS9vsmnlHWO
-	 CDieBTeZ0CeRQ==
-Date: Tue, 22 Dec 2026 14:44:06 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: netdev-bot+sinfo@kernel.org, Maxime Chevallier
- <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
- <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Ong Boon Leong <boon.leong.ong@intel.com>,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- bpf@vger.kernel.org
-Subject: Re: [PATCH net v3] net: stmmac: bound XDP TX buffers to the
- descriptor length limits
-Message-ID: <20261222144406.278e8e8c@kernel.org>
-In-Reply-To: <ayEEX-6Dr-4Mw2F_@lore-desk>
-References: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
-	<179732471391.3294.17878501813801075374@kernel.org>
-	<ayEEX-6Dr-4Mw2F_@lore-desk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LP51SkOO
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55abbe80d3so201015066b.3
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 14:46:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797979602; x=1798584402; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lJ/S75uyQagNztW+1Oyg+B3e8iIDZlb/8yj+Mwe1h2Q=;
+        b=LP51SkOO2s/ljOrfaQ6xCMUT0KVuY34X5CdCUA9li+xN1hHJFcaOsAoRWQ/Aqgjroz
+         mvUyuWCDAhd01CA9e3Iz0JGPm6W4lzyc4rXrBqdM2+sKCUNZ09XTbHnIEyv4m4Hd6Jl8
+         kez4VXdtioVtlFZF+8qFAtdTdMrAXixIfGcAHbmgt5bP/cBV0VedHQ0zgAQ+CkIYJRke
+         +oomkPY5CcpijqvJPaXEfjwQsLxrQGRh0WKFm23A/YitHuq1PgwNhyMRRWGKDjJRLcQ5
+         5GOu8wo6EFF5iKJS6zRyIuYb6M075Czsn4dOn+JjEdjrHNy3/hZDoB699QA9QOuBM9L7
+         eXnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797979602; x=1798584402;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lJ/S75uyQagNztW+1Oyg+B3e8iIDZlb/8yj+Mwe1h2Q=;
+        b=NGbwp/drsy3zyG+uTTeFTEvslBEWdXiglMJYb42cQCts7TkHY2aU5Rak6J31AQc2Q5
+         T9O0/HuKPhKlAfvX0Zoj7e63e1uurCnxrIR3QK/nuboq2LUxP2TJ5pYQPM8tb9KhDYH3
+         xI7mkpN/CKJVpqEmO/v/53OqeYUmYYt800oiKBzbmVN7iTIMlP5MjiCn82ljcKvD18P3
+         01VH233sWXMrdpG3g1kLnI3lK06GdcBxvlAiXkOWKrK7R+zoN9B+nynL3pXrPE394hUT
+         x4tc3p8/hUH25yr2/tJSvBZBHigoF3SI26HoxUlOe2o3vwyh3bJUio5MXyMEtnCuikFP
+         bidA==
+X-Gm-Message-State: AB4q+uFZ0wc7NueRe8Xyzv6pXab3GlYyuG6OShmrf66DzWwd8udjpD5C
+	b0Fj+rDDGPhIJbz/T8GWK7AY5L5fasNbKQHfcN1zFc2MqLvOd9vx8R9HlwvloAwS
+X-Gm-Gg: AZFdTZc+AWxv2AVhC1lcavTH0uPVvWAOomfnqaUmkKfPsfdA2zz46gtekSAXtjXXkh8
+	uEgoGXX3MTccefO+0Xd6H+CpdevAm+xoQBW8Jpwil3JT766GJFIp4LpFJFWOgxz7gbpekKa6ZL7
+	AhJhLW0t4BPkn31A4LD/Kta2jQUmu8zg42VNEAGS+xEN93TEJFQLN6sAr1EnpjtoZGNoeHzWWlA
+	PhXx4JbS12nrsKmVLzxUmlZkRHzT8RJ1DgS3Y8aThsadYMFHBMZMJiWY2TKe/aOnYH1xb0VcMZo
+	f5cS7sleLsqVdtYu3hLvD/2CH/bacrPTL9PnOzdlBuyiISLdTgtsgeop+myue6tiLHfJrw4Qpcs
+	MZF9tXdRHuiLDXQmSryblCcoXd3KH2b0OFd1OFxB0CtcH4BDWLrm6zkT5hVcrh6uX3LMY9y53U/
+	Tw7HHB95q3m/chPRBq0cqaiGKHKdO0aogF+RmqicW/DUdptXVGUFXyL1nKlB8yvvx4FKzj/OVx3
+	Y2UAe1Xwb+evWktlqUkGL6b94tPifyZv5g8W/viKh078dQNzVcPbZMrir9cpI127auGV+Usz1ZV
+	l+1Vx3YZWp4j3PTCBFiUbbkiR3Wfyq2LWGge9I/9QlIFpIlPLdm5HZTmdWEN2r0GEsxDt0A+0tI
+	i+lx8tUpMQF4rzoSqnI0kV2DJcZYRcpKgFsxM44eo38VNeqQ=
+X-Received: by 2002:a17:907:940f:b0:c56:5714:9b79 with SMTP id a640c23a62f3a-c59ea82bfd7mr250749766b.29.1797979601695;
+        Tue, 22 Dec 2026 14:46:41 -0800 (PST)
+Received: from tempest2.110.lan ([2a0d:3344:481a:3115:2474:a46c:dab3:6596])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a637574sm269430666b.60.2026.12.22.14.46.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 14:46:40 -0800 (PST)
+From: Pawel Dembicki <paweldembicki@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	John Crispin <john@phrozen.org>,
+	=?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>,
+	Felix Fietkau <nbd@nbd.name>
+Subject: [PATCH net] net: fman: defer probe when the MAC address is not ready
+Date: Tue, 22 Dec 2026 23:46:34 +0100
+Message-ID: <20261222224637.1930690-1-paweldembicki@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,18 +101,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 10:11:59 +0100 Lorenzo Bianconi wrote:
-> >  - Whether the issue was actually triggered, or is only theoretical
-> >    (e.g. found by LLM and not proven at runtime). If it was triggered
-> >    please include the symptoms, like the stack trace or kernel messages.  
-> 
-> This is a real issue reported by sashiko
+of_get_mac_address() can return -EPROBE_DEFER if the NVMEM cell
+containing the MAC address is not yet available. mac_probe() treats
+this like a missing address and continues probing. DPAA then assigns
+a random MAC address and the driver core never retries the probe.
 
-You're not really answering the question.
+Commit b5be87951929 ("nvmem: layouts: Add fixed-layout driver") exposed
+this bug on the WatchGuard Firebox T20. The SPI NOR partition holding
+the factory addresses is registered before FMan probes, but the
+fixed-layout driver registers the cells afterwards.
 
-The patch no longer applies
+Propagate -EPROBE_DEFER so the driver core can retry the probe.
+Keep the existing fallback for other errors.
+
+The issue surfaced during OpenWrt bring-up on a Firebox T20 (LS1023A)
+with Linux 6.18.68. To reproduce, boot with FMan and the fixed-layout
+driver built in, the MAC addresses supplied by NVMEM and no valid MAC
+addresses supplied by U-Boot. No kernel instrumentation or fault
+injection was needed.
+
+Without the fix, all five ports received random addresses even though
+the NVMEM cells contained the factory addresses. With the fix, the
+address of each port matched its cell in the wg-cfg0 partition.
+Reverting the fixed-layout driver change alone gave the same result.
+Kernel selftests were not run.
+
+Fixes: d01f449c008a ("of_net: add NVMEM support to of_get_mac_address")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pawel Dembicki <paweldembicki@gmail.com>
+---
+
+Notes (netdev):
+    OpenAI Codex helped diagnose the probe order from boot logs and kernel
+    sources, drafted the fix and commit message, and helped build and test
+    the images. The hardware checks compared the interface addresses with
+    the NVMEM cells over SSH.
+    
+    Build-tested on net/main (dab06e925883) for arm64 with W=1, with
+    CONFIG_FSL_FMAN=m and CONFIG_FSL_FMAN=y.
+
+ drivers/net/ethernet/freescale/fman/mac.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/ethernet/freescale/fman/mac.c b/drivers/net/ethernet/freescale/fman/mac.c
+index 29c2fa2be837..eaf960697907 100644
+--- a/drivers/net/ethernet/freescale/fman/mac.c
++++ b/drivers/net/ethernet/freescale/fman/mac.c
+@@ -224,6 +224,8 @@ static int mac_probe(struct platform_device *_of_dev)
+ 
+ 	/* Get the MAC address */
+ 	err = of_get_mac_address(mac_node, mac_dev->addr);
++	if (err == -EPROBE_DEFER)
++		goto _return_dev_put;
+ 	if (err)
+ 		dev_warn(dev, "of_get_mac_address(%pOF) failed\n", mac_node);
+ 
 -- 
-pw-bot: cr
+2.53.0
+
