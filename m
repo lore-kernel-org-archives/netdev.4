@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797967716;
-	b=VQb6Ca7INGRhwkedal/BJIFzup4pJYQY7K4suRPX7f2DY0iVJrdSykHgFbhqJY7Ua0oG
-	 v0/qVUo2iqEL1i0wLY4AEHyVjlLeDipOpj6D2hl8j4PaAnerBMc5MimfWlPVoI1ayfK0e
-	 xuz55RdNeDBsQWgm85LRqgTl/Brqk+nu3CzLGgvZvooAwKiV0T2Yp5KIWhZbYCuBut4YG
-	 MQDynLypxA6qRG2mnD4yWTPTjEYC6qDHl1OT+SsRpR5JISy5CTP2Eqcw4q5DxJxn/DUUW
-	 6B8DqfUXN0LGIMy+x32T79P7ixwiWaA/XqKtK2GImqQwLPZT5bzdaKpYmA/pjV+xShw==
+	t=1797967757;
+	b=VsPFVvInnS4eDpfYQHc7hXdYH916jHrfQzz20X/3edSYKlWMLg2v7HAGZMMrIGAd1I/E
+	 J1/h6/1H59GuHr5kg9HLa9jYbEkzOSRA3RweanPWH5dLyGP2x6ZCyFSpghvm2b4iOV7K+
+	 OmPmOmBw3jmgU392TMSee/PnkF0+iZo4wH0TL8rybkElIpwfZgCQfu6Px5So1qfE0va2S
+	 MHRYDZOScKIlhscQvxvq9WVALhMNu670ynkRPbl1Fwovsk+npDYFj10LYfvPzaaldzVIW
+	 YVENaxf9IydcKIiYKVR2bQSg6wLkGXG9kXkd7qNHYlrah6ShE6hTww60pksdP/AJWvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797967716;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eVliK9CiACuk/8yVIdxkkf80rCFxc+QG8c6fTM/nDRk=;
-	b=IBmHtMB7+T2eU+EwbaKciSiJc1au9wL+grKWR77sL8ansKLxgNkJ+oDxsA1fEA8TSgrd
-	 +/IP4IQ4QGOf7QgGznErYsVWBojvFL1Rx8jcCHX+G5twpcK655hbMoKS8sjAmdQsvRPRr
-	 hw5IaJfsUMQIYZpxUdNWcxqlleaCnYpmFiSluIJnSFej6zFwVwiGcwIupaTLliCHt2Gxn
-	 w3b/L0mpPybsT1kggU4Ws7woBUf3sxqMT7LQGoXhGy7a/KHggVMMukaEsA84+KZvjWNin
-	 5H297bMWvno2EdaBP97glioFqHh3SDEdlIu1Zz8ykiIeabloeRIHCTYMZ6lnlC4aSTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967757;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To;
+	bh=wb7jDgSEo5HRDhL+T3Pqf/njjfWEKKyNW+3iDnj+PPc=;
+	b=wa6YtFzPC5swFOw5C0tO4gIRDT3cxsLYUnXqkO/7cfI7xMljRN9JrNvALp3oNzfKzE6+
+	 Bs9/M8Guhpd8Va2n6e5ZPfJVvIfjU1QSHmFPufgdJrYYD4Thpu8agq50AzBY8SuLWzLZN
+	 nEORRG4WHfbmV8Z8sTbyfe+uIwatThGClZLipVWusQfqi6T+9kOVBXenlGNMGSWdssaax
+	 tF2ZFF62WxpySR2UTvhLC2Xqnhuu0o0CmR6nl/w39SmOnaUJnC2NIzBafh/jfO19hdqiZ
+	 K8ivg30RFV5QUpGGVTkZePNie+xwYlVZuczkRzTrvPwj+MJlxLp7Xf7R23MRPuGlgGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=tBpmRZoo;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pEcY7cxt;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBCC606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 19:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFBCC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6295606A333
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 19:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6295606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=tBpmRZoo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797967713; x=1798226913;
-	bh=eVliK9CiACuk/8yVIdxkkf80rCFxc+QG8c6fTM/nDRk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=tBpmRZook0lj6to9yabpP6pkot063BKyNskGxfkOhNIX7l5x0ttGOK5hB3rs+kE2N
-	 hQfywYkPa44HTzmo6V5HzFsP9gcHx3i7PIZ99XMKaKP5SfdfcZin/rLUSrJ5hf0mjJ
-	 RUqLoeX7wzNrZtbhwlMO5uCxJ3bD3aMW8Rslav5qUZjWJqmYE7xThpSx9I626R2QxG
-	 WwjS2PpXaUuPieYgpyQTj1fQgtstozkAeN0+MqK6mGAUYdKiPr2yIHYXE9mVOJko+x
-	 3duNgmAcAn831uiszALz4tg3Iv7tZZj3WEWMSJe1tnMRHEZySA5oV1KGVurgyYsHwE
-	 N2mnDQQR4kpog==
-Date: Tue, 22 Dec 2026 19:28:30 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/2] ipv6: ping: validate flowlabel ownership
-Message-ID: <GK6UiISXDMXQ6mKmyPIuSoTLN1kFQ1RYEXptLL3G01fx-cJGOUFeWYj9tF-a7hOFauaWL6wNzzYH8z69p37uCDOIywMWFYP-BXZ79HLiyuM=@proton.me>
-In-Reply-To: <179787644381.3147.12786790409569041559@kernel.org>
-References: <179752922044.186053.14700198201617141523@proton.me> <179787644381.3147.12786790409569041559@kernel.org>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: d66e2a567fdfe8f03e092efa5491c29de2a6972c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pEcY7cxt
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94c649bfee7so82409685a.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 11:29:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797967756; x=1798572556; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wb7jDgSEo5HRDhL+T3Pqf/njjfWEKKyNW+3iDnj+PPc=;
+        b=pEcY7cxtie8rFd8vOuK6/mwgZqTLtAFFjRkmG3MK7d7Sn6ysInKoN5Wqi2j02vflvo
+         ohQjyXmd+qxI59OtVK9jG9Er3MGSSFziJzNlmD0QhOIZ8e7lfx3ZQ6pof855qp3hZzXd
+         yG+GXgiwoyC5omtgPqmIDjqL97oH6JQiL+u7uPZ2ZXQeOz1UEk5FqnyVYDFuts0i9SM5
+         /Hgu7ZZC15eFh45xHHb8Oib4MxBbaL3Qyng8f4wKDaYn2HmCy5N0bd/92hd+Dos3Bh/c
+         q2wZj03iEpVv/NOxtj69x10JtRy6d2HoXYyNizDWVIZr58SBzBskxl3p9m+y1ikOOTIA
+         GYWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797967756; x=1798572556;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wb7jDgSEo5HRDhL+T3Pqf/njjfWEKKyNW+3iDnj+PPc=;
+        b=012r1p+yBpDANDM2VxqQpZRxK7sLxcepn5L/zKCQrapAoJNTPD3A05RqrqW5k15bfC
+         Lr3ojjexMINA7kf4yEjFwn1akGtNUTJ45bQVBy0SCkCt5r384FMQPVzB4TCl2YSRcaPB
+         5apPeltazLTOz1ARCi3VA6W5jnZ1cy0zBz/aJ6kzowLvhPD/d9+mlsuO8y5UK8+vVlxQ
+         u2q/9609oe0vGFGSFSQT8he8vTykkpmW0xjiY3k1VzIYrwZImysxIPAy+lfA8tSnsyyA
+         QlbDNf6iV1kfSFW64FvAllpKiRRapC6uoKslOji7zSGDdltIUwi/SNAEjDpfWZxjiX0x
+         +VVw==
+X-Gm-Message-State: AB4q+uFgoi7odNhyTfvIQlnluFrsrXzY4BF8UtNE/NHjcfFxWx56FjJt
+	ZmLNEF8/LUqyazIzIBXRG9+Mq3v8zGVcn8cTMc46cQSVUQ4vdOeH8lQG
+X-Gm-Gg: AZFdTZfD884bKoxNMY4HVatYKdBMYu7Loq/MG7HzOSR5DoAiPf2bR5hFycYwnCkefjY
+	cYnRFv+NcxXr7ill42qEZtc4pPShnfZ9+4hbiLB9bru6KI52hXKdttfCvCIxzhURQyOp1c0EkwL
+	zEAHC+fTy3ppZYNch/sfiZr616etOXEGS7tZSmXYzSzPrYLAb32V7E0RVT40sKAf5mj0N0OWaQT
+	EK73DUx/xIf0kXTzqxDqR9pr875Q1hhUggJx8noDUdvIkePOp8CRRApPkjKYS/bPqRK3jhbpM/w
+	V+zyiTBQAIlonKS93nS3ak8JbA4s6zdENj1SyuAFwE2U/4EAsZ3/2f1InCeLD+gGPRgGBD0QriL
+	7kO2yZhrEP6IgpN0eiPRrdlbaFmzlG/eWPv33J55bJqxLOb/1B210y1UP0DsLzivBgktmI/r21N
+	jRUHbvhHmUVxvrOUgb3Do+C8YaiyL1IiXTs8Kubj+CljFOiTdgC8def44yJYg3KHqE5iMZvYW4o
+	C5oL3PZeOq0shq1RhSeI0UukAujp1A1BBp8JTfwIB4SZxogRGZ7l4wqoGbJ8CUR6KY9RsQiwm3x
+	xrpmlJ3GU6w7N4dFYp6aAR3rsLGQH+zSi+GV
+X-Received: by 2002:a05:620a:280d:b0:953:72f6:2be1 with SMTP id af79cd13be357-9562d93af82mr600679985a.42.1797967755561;
+        Tue, 22 Dec 2026 11:29:15 -0800 (PST)
+Received: from localhost ([2620:10d:c091:500::5:ae6])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95316516c2dsm698603385a.10.2026.12.22.11.29.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 11:29:15 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,178 +86,289 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 14:29:14 -0500
+Message-Id: <DNRIDJI4E1NJ.26D6SQ2JYT8F0@gmail.com>
+Subject: Re: [PATCH iwl-next v2 06/14] idpf: psp: add support for psp
+ capabilities
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
+ <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
+ <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ <intel-wired-lan@lists.osuosl.org>
+Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
+ Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
+ "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
+ <sridhar.samudrala@intel.com>, "Brian Vazquez" <brianvv@google.com>, "Li
+ Li" <boolli@google.com>, "Alexander Lobakin"
+ <aleksander.lobakin@intel.com>, "Daniel Zahka" <daniel.zahka@gmail.com>,
+ "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
+ <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ <linux-hardening@vger.kernel.org>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261216102331.1525250-1-stani@google.com>
+ <20261216102331.1525250-7-stani@google.com>
+In-Reply-To: <20261216102331.1525250-7-stani@google.com>
 
+On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
+> Add support for negotiating the PSP capabilities:
+> - Introduce VIRTCHNL2_OP_PSP_GET_CAPS (565), enum virtchnl2_psp_caps
+>   and struct virtchnl2_psp_get_caps (64 bytes, sent from the stack).
+> - Introduce the common PSP key definitions:
+>   enum virtchnl2_psp_key_type, VIRTCHNL2_PSP_KEY_SIZE_V0/V1,
+>   enum virtchnl2_psp_domain_type and struct virtchnl2_psp_key_domain.
+> - Implement idpf_send_get_psp_caps(), which requests all PSP
+>   capabilities, and call it from idpf_psp_negotiate_caps(). PSP stays
+>   disabled unless PSP version 0 keys are granted. The granted
+>   capabilities are stored in adapter->psp.psp_caps.
+>
+> Signed-off-by: Stan Iliev <stani@google.com>
 
+Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
 
+> ---
+>  drivers/net/ethernet/intel/idpf/idpf_psp.c    | 15 ++++-
+>  .../net/ethernet/intel/idpf/idpf_psp_def.h    |  3 +
+>  .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 66 +++++++++++++++++++
+>  .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
+>  include/linux/net/intel/virtchnl2.h           | 62 +++++++++++++++++
+>  5 files changed, 147 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/eth=
+ernet/intel/idpf/idpf_psp.c
+> index 8d371a3a446a..1164698a7060 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+> @@ -18,8 +18,9 @@
+>  static int idpf_psp_negotiate_caps(struct idpf_adapter *adapter)
+>  {
+>  	struct virtchnl2_crypto_get_caps crypto_caps =3D { };
+> +	struct virtchnl2_psp_get_caps psp_caps =3D { };
+>  	struct device *dev =3D &adapter->pdev->dev;
+> -	u32 sadb_entries;
+> +	u32 caps, sadb_entries;
+>  	int err;
+> =20
+>  	err =3D idpf_send_get_crypto_caps(adapter, &crypto_caps);
+> @@ -51,6 +52,18 @@ static int idpf_psp_negotiate_caps(struct idpf_adapter=
+ *adapter)
+>  		return -EOPNOTSUPP;
+>  	}
+> =20
+> +	err =3D idpf_send_get_psp_caps(adapter, &psp_caps);
+> +	if (err)
+> +		return err;
+> +
+> +	/* The driver only allocates and inserts PSP version 0 keys */
+> +	caps =3D le32_to_cpu(psp_caps.psp_caps);
+> +	if (!(caps & VIRTCHNL2_CAP_PSP_PROTO_V0)) {
+> +		dev_notice(dev, "PSP version 0 keys not granted by CP\n");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	adapter->psp.psp_caps =3D caps;
+>  	adapter->psp.sadb_entries =3D sadb_entries;
+>  	adapter->psp.saidx_width =3D crypto_caps.saidx_width;
+> =20
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net=
+/ethernet/intel/idpf/idpf_psp_def.h
+> index 3a9e40284106..0829d0bbd92b 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+> @@ -17,6 +17,8 @@
+>   *	     idpf_is_psp_ena()
+>   * @sadb_entries: SADB size granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
+>   * @saidx_width: SA index width granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
+> + * @psp_caps: PSP capabilities granted by VIRTCHNL2_OP_PSP_GET_CAPS, see
+> + *	      enum virtchnl2_psp_caps
+>   * @psp_dev: the PSP device, see idpf_psp_register()
+>   * @caps: capabilities of @psp_dev
+>   */
+> @@ -24,6 +26,7 @@ struct idpf_adapter_psp {
+>  	bool enabled;
+>  	u32 sadb_entries;
+>  	u8 saidx_width;
+> +	u32 psp_caps;
+>  	struct psp_dev *psp_dev;
+>  	struct psp_dev_caps caps;
+>  };
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/driver=
+s/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+> index 65f7a9f63f90..ba114324d818 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+> @@ -69,3 +69,69 @@ int idpf_send_get_crypto_caps(struct idpf_adapter *ada=
+pter,
+>  	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
+>  	return err;
+>  }
+> +
+> +/**
+> + * idpf_print_psp_caps - Print values inside virtchnl2_psp_get_caps
+> + * @adapter: Driver specific private structure
+> + * @caps: Pointer to virtchnl2_psp_get_caps structure
+> + */
+> +static void idpf_print_psp_caps(struct idpf_adapter *adapter,
+> +				const struct virtchnl2_psp_get_caps *caps)
+> +{
+> +	u32 psp_caps =3D le32_to_cpu(caps->psp_caps);
+> +
+> +	dev_dbg(&adapter->pdev->dev,
+> +		"virtchnl2_psp_get_caps: psp_caps=3D0x%08x (PROTO_V0=3D%u, PROTO_V1=3D=
+%u, REQUEST_ROTATION=3D%u, DOMAIN=3D%u)\n",
+> +		psp_caps,
+> +		!!(psp_caps & VIRTCHNL2_CAP_PSP_PROTO_V0),
+> +		!!(psp_caps & VIRTCHNL2_CAP_PSP_PROTO_V1),
+> +		!!(psp_caps & VIRTCHNL2_CAP_PSP_REQUEST_ROTATION),
+> +		!!(psp_caps & VIRTCHNL2_CAP_PSP_DOMAIN));
+> +}
+> +
+> +/**
+> + * idpf_send_get_psp_caps - Send VIRTCHNL2_OP_PSP_GET_CAPS request to CP
+> + * @adapter: Driver specific private structure
+> + * @caps: Output buffer for virtchnl2_psp_get_caps
+> + *
+> + * Request all PSP capabilities, PSP capabilities that are not requested=
+ are
+> + * not available.
+> + *
+> + * Return: 0 on success, negative on failure.
+> + */
+> +int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
+> +			   struct virtchnl2_psp_get_caps *caps)
+> +{
+> +	struct libie_ctlq_xn_send_params xn_params =3D {
+> +		.chnl_opcode	=3D VIRTCHNL2_OP_PSP_GET_CAPS,
+> +		.timeout_ms	=3D IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC,
+> +	};
+> +	struct virtchnl2_psp_get_caps send_caps =3D {
+> +		.psp_caps =3D cpu_to_le32(VIRTCHNL2_CAP_PSP_PROTO_V0 |
+> +					VIRTCHNL2_CAP_PSP_PROTO_V1 |
+> +					VIRTCHNL2_CAP_PSP_REQUEST_ROTATION |
+> +					VIRTCHNL2_CAP_PSP_DOMAIN),
+> +	};
+> +	int err;
+> +
+> +	err =3D idpf_send_mb_msg_stack(adapter, &xn_params, &send_caps);
+> +	if (err) {
+> +		dev_err(&adapter->pdev->dev, "Failed to get PSP caps: %d\n",
+> +			err);
+> +		return err;
+> +	}
+> +
+> +	if (xn_params.recv_mem.iov_len < sizeof(*caps)) {
+> +		dev_err(&adapter->pdev->dev, "Invalid PSP caps reply size: %zu\n",
+> +			xn_params.recv_mem.iov_len);
+> +		err =3D -EIO;
+> +		goto release_rx;
+> +	}
+> +
+> +	memcpy(caps, xn_params.recv_mem.iov_base, sizeof(*caps));
+> +	idpf_print_psp_caps(adapter, caps);
+> +
+> +release_rx:
+> +	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
+> +	return err;
+> +}
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h b/driver=
+s/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+> index cf82ac9182ef..b1c64575b417 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+> @@ -9,5 +9,7 @@
+> =20
+>  int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
+>  			      struct virtchnl2_crypto_get_caps *caps);
+> +int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
+> +			   struct virtchnl2_psp_get_caps *caps);
+> =20
+>  #endif /* !_IDPF_PSP_VIRTCHNL_H_ */
+> diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/inte=
+l/virtchnl2.h
+> index 9df7e417e2ce..98f6795ae534 100644
+> --- a/include/linux/net/intel/virtchnl2.h
+> +++ b/include/linux/net/intel/virtchnl2.h
+> @@ -86,6 +86,7 @@ enum virtchnl2_op {
+>  	VIRTCHNL2_OP_DEL_FLOW_RULE			=3D 553,
+>  	/* Crypto/PSP opcodes */
+>  	VIRTCHNL2_OP_CRYPTO_GET_CAPS			=3D 564,
+> +	VIRTCHNL2_OP_PSP_GET_CAPS			=3D 565,
+>  };
+> =20
+>  /**
+> @@ -1845,4 +1846,65 @@ struct virtchnl2_crypto_get_caps {
+>  };
+>  VIRTCHNL2_CHECK_STRUCT_LEN(256, virtchnl2_crypto_get_caps);
+> =20
+> +/* PSP capability flags */
+> +enum virtchnl2_psp_caps {
+> +	/* PSP capability 0 is reserved */
+> +	VIRTCHNL2_CAP_PSP_PROTO_V0			=3D BIT(1),
+> +	VIRTCHNL2_CAP_PSP_PROTO_V1			=3D BIT(2),
+> +	VIRTCHNL2_CAP_PSP_REQUEST_ROTATION		=3D BIT(3),
+> +	/* If not granted, the domain field of PSP requests is ignored */
+> +	VIRTCHNL2_CAP_PSP_DOMAIN			=3D BIT(4),
+> +};
+> +
+> +/**
+> + * struct virtchnl2_psp_get_caps - PSP global capabilities
+> + * @psp_caps: See enum virtchnl2_psp_caps
+> + * @padding: Padding to 64 bytes
+> + *
+> + * Request and response of VIRTCHNL2_OP_PSP_GET_CAPS. PSP capabilities a=
+re set
+> + * per function: a capability that is not requested is not available.
+> + */
+> +struct virtchnl2_psp_get_caps {
+> +	__le32 psp_caps;
+> +	u8 padding[60];
+> +};
+> +VIRTCHNL2_CHECK_STRUCT_LEN(64, virtchnl2_psp_get_caps);
+> +
+> +enum virtchnl2_psp_key_type {
+> +	VIRTCHNL2_PSP_KEY_TYPE_V0			=3D 1,
+> +	VIRTCHNL2_PSP_KEY_TYPE_V1			=3D 2,
+> +};
+> +
+> +#define VIRTCHNL2_PSP_KEY_SIZE_V0			16
+> +#define VIRTCHNL2_PSP_KEY_SIZE_V1			32
+> +
+> +/* PSP key domain types. Types VIRTCHNL2_PSP_DOMAIN_RESERVED_START to
+> + * VIRTCHNL2_PSP_DOMAIN_RESERVED_END are reserved for future versions of=
+ the
+> + * API.
+> + */
+> +enum virtchnl2_psp_domain_type {
+> +	VIRTCHNL2_PSP_DOMAIN_NONE			=3D 0,
+> +	VIRTCHNL2_PSP_DOMAIN_RESERVED_START		=3D 1,
+> +	VIRTCHNL2_PSP_DOMAIN_RESERVED_END		=3D 0x7fff,
+> +	/* 0x8000 to 0xFFFF are reserved */
+> +};
+> +
+> +/**
+> + * struct virtchnl2_psp_key_domain - PSP key domain
+> + * @type: See enum virtchnl2_psp_domain_type
+> + * @pad: Reserved/padding
+> + * @value: Security context used as part of the PSP SPI binding, must be=
+ 0
+> + *	   if @type is VIRTCHNL2_PSP_DOMAIN_NONE
+> + *
+> + * Key domains prevent steering attacks: PSP does not authenticate the I=
+P
+> + * header, so a compromised VM changing the destination IP address must =
+not
+> + * be able to decrypt the packets of another VM on the same host.
+> + */
+> +struct virtchnl2_psp_key_domain {
+> +	__le16 type;
+> +	u8 pad[6];
+> +	__le64 value;
+> +};
+> +VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_key_domain);
+> +
+>  #endif /* _VIRTCHNL_2_H_ */
 
-
-On Tuesday, December 22nd, 2026 at 3:07 AM, netdev-bot+sashiko@kernel.org <=
-netdev-bot+sashiko@kernel.org> wrote:
-
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1 (1)
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] ping_v6_sendmsg() checks ownership with fl6_sock_lookup() and
->   then immediately drops the reference with fl6_sock_release()=E2=80=
-=A6
-> - [Low] The new check in ping_v6_sendmsg() (net/ipv6/ping.c:140-147) is
->   not limited to the cmsg or sockaddr paths.
->=20
-> Pre-existing issues:
-> - [Low] The comment in ping_v6_sendmsg() (net/ipv6/ping.c:134-136) says
->   'Changes to txoptions and flow info are not implemented, yet.
->=20
-> --
->=20
-> ipv6: ping: validate flowlabel ownership
->=20
-> This patch adds a flowlabel ownership check to ping_v6_sendmsg(). It
-> calls fl6_sock_lookup() after ip6_datagram_send_ctl() and returns -EINVAL
-> on lookup errors. The reference is dropped right away because ping does
-> not use the flowlabel's transmit options.
->=20
-> > diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
-> > index 6e90d0bf9f3da..07f6f2e11af3c 100644
-> > --- a/net/ipv6/ping.c
-> > +++ b/net/ipv6/ping.c
-> > @@ -137,6 +137,15 @@ static int ping_v6_sendmsg(struct sock *sk, struct=
- msghdr *msg, size_t len)
-> >  =09=09ipc6.opt =3D NULL;
-> >  =09}
-> >
->=20
-> [Severity: Low]
-> This issue was already there before this patch. The comment just above
-> this point in ping_v6_sendmsg() reads:
->=20
-> =09/* Changes to txoptions and flow info are not implemented, yet.
-> =09 * Drop the options.
-> =09 */
-> =09ipc6.opt =3D NULL;
->=20
-> Only ipc6.opt is dropped. For an IPV6_FLOWINFO cmsg,
-> ip6_datagram_send_ctl() still writes fl6->flowlabel and sets ipc6.tclass:
->=20
-> =09fl6->flowlabel =3D IPV6_FLOWINFO_MASK & *(__be32 *)CMSG_DATA(cmsg);
->=20
-> Both values are applied later through ip6_make_flowinfo(). The new check
-> below only makes sense because of that.
->=20
-> Could the comment be narrowed to txoptions while this code is being
-> touched?
->=20
-> > +=09if (fl6.flowlabel & IPV6_FLOWLABEL_MASK) {
->=20
-> [Severity: Low]
-> This check is not limited to the sockaddr or cmsg paths. On a connected
-> send with no msg_name, fl6.flowlabel comes from np->flow_label:
->=20
-> =09} else {
-> =09=09...
-> =09=09daddr =3D &sk->sk_v6_daddr;
-> =09=09fl6.flowlabel =3D np->flow_label;
-> =09}
->=20
-> In that case udpv6_sendmsg() does not check np->flow_label again. It only
-> does the lookup inside the msg_controllen block:
->=20
-> =09if ((fl6->flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
-> =09=09flowlabel =3D fl6_sock_lookup(sk, fl6->flowlabel);
->=20
-> For connected sockets, the label is checked once at connect time in
-> ip6_datagram_dst_update(). That check passes when fl6_sock_lookup()
-> returns NULL, which happens while the netns flowlabel_has_excl is 0.
-> ipv6_flowlabel_get() sets that flag, and nothing clears it:
->=20
-> =09WRITE_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl, 1);
->=20
-> Take a ping socket with IPV6_FLOWINFO_SEND that connects with a label it
-> doesn't own while the netns has no exclusive labels. If another socket in
-> the netns later creates an exclusive label, will plain send() calls on
-> the connected ping socket start failing with EINVAL? A connected UDPv6
-> socket set up the same way keeps working.
->=20
-> The stricter behaviour may be intended. The commit message starts with
-> "Unlike UDPv6" and has a Fixes: tag, though. Should it mention this
-> change for connected sockets?
->=20
-> > +=09=09struct ip6_flowlabel *flowlabel;
-> > +
-> > +=09=09flowlabel =3D fl6_sock_lookup(sk, fl6.flowlabel);
-> > +=09=09if (IS_ERR(flowlabel))
-> > +=09=09=09return -EINVAL;
-> > +=09=09fl6_sock_release(flowlabel);
->=20
-> [Severity: Medium]
-> The reference is dropped here. That happens before
-> ip6_sk_dst_lookup_flow(), lock_sock(), ip6_append_data() and
-> icmpv6_push_pending_frames() use fl6.flowlabel. Can the label change
-> owner in that window?
->=20
-> ip6_append_data() calls ping_getfrag(), which copies the user payload:
->=20
-> =09if (!csum_and_copy_from_iter_full(to, fraglen, &pfh->wcheck,
-> =09=09=09=09=09  &pfh->msg->msg_iter))
->=20
-> That copy can fault and sleep for as long as the caller arranges, for
-> example on userfaultfd-backed memory. While the send is stalled, this
-> sequence looks possible:
->=20
-> ping_v6_sendmsg()
->   fl6_sock_lookup()     /* ownership check passes */
->   fl6_sock_release()    /* reference dropped */
->   ip6_append_data()
->     ping_getfrag()      /* blocks on the user copy */
->=20
->                         other thread: IPV6_FL_A_PUT -> fl_release()
->                         after linger: ip6_fl_gc() frees the label
->                         other socket: allocates it with IPV6_FL_S_EXCL
->=20
->   send resumes, packet carries the other socket's exclusive label
->=20
-> ip6_fl_gc() only frees labels that have no users:
->=20
-> =09if (atomic_read(&fl->users) =3D=3D 0) {
->=20
-> udpv6_sendmsg() holds its reference until after transmission:
->=20
-> out_no_dst:
-> =09fl6_sock_release(flowlabel);
->=20
-> rawv6_sendmsg() and l2tp_ip6_sendmsg() do the same.
->=20
-> Could the reference be kept in a local variable and released on each
-> return path after release_sock() and dst_release()?
->=20
-> The commit message says "Release the reference immediately since ping
-> does not use the flowlabel's transmit options". That holds for the
-> options, but the label value is used right up to transmission.
->=20
-> > +=09}
-> > +
->=20
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/179752922044.186053.14700198201617141523%40proton.me
->=20
-
-I'll address the flowlabel lifetime issue and review the connected socket b=
-ehavior in v2.
-
-Thanks,
-Lee
-
-pw-bot: cr
