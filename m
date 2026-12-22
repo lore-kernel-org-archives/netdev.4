@@ -1,52 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930916;
-	b=GD92F3SL7ry6pl6n3wbDGqlpwPqFanTKwo6NKJa5UwyOb2nY4aqX4tizOyRLZZrQswAe
-	 y/3M8BTu6LCXQWGGoc9gJDQEEpzosaAkkuIolsHTgX1lNRcD6qYVRSJpcR/quV8fuau4D
-	 XJ3sJvVKBv3bdFQfG48nutM5Wzu+K0CZP7Ne9hCmOg69l75Hht5Q4l10C7dTJkW31kDyM
-	 l2UO9tnnwxD7WVgOKSh/Mx6X+aV9K/X1mj0HxvQDqAr58v2UEk2sUmCRs2rKVYIhHLzxs
-	 BQKXpiqqYCHcjDRUYl0vK5psnyCU54mRHth44cJuBnWgTY/h522oyzuTzLVWBW3DBlA==
+	t=1797930957;
+	b=eWNMnFRvYYok1MA+XxN+VaFjn8HH2a/tgR9SZHyg3YEVzKYT69Uu7jnhlQquW9JvGQKC
+	 /svZhvuaWjrjOO5VlCgEkDuqaCWeeI+LWh+iMMB0Yt8bdmkPQLQoTKa/buH8m6bgRgYRN
+	 OZaLFhVgHH/Uc+WbYaJDqZoqEP/RaGgwFm7HmGcDGCw6jGJdqvG8oRjY+wGkA0qCoFyK7
+	 yoVDx3eSJfcqFBisLsXnH35IOghVrLHulR9nXyH920zF9IgRV+gP0VvXhUed9bbMInMfM
+	 UOUeSdVXOODndfElQ+mTRI2Z5I06xmd7EYEfee0ShZe2yjIkkDtCZ5tq5npTKarujqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930916;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:
-	 Content-Type:Content-Transfer-Encoding:Mime-Version:Subject:
-	 Message-Id:Date:Cc:To:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=br7EFhZ8t4a84fuazb4NRnKbqwXZvx3MeGJrykFC3Iw=;
-	b=I9lmJxNly8p6nolOWKgQX6QRchONjtZhHCaTufvYIhunW0ewN/t3yNHzymZFAqDHjhU/
-	 N5ffdVTIdTWx9eHSuFPQv+ipGPOcvXh8XhVttswSW0chhQMGPtIMIPeWrWvQbRZdQkkMo
-	 S9lHiPNFvehEKgRLlN1JCaa1nK9BHzUDQepUC7GTkN0plp0wjuUwkwwnaaBV7Dj6WgYs2
-	 tDpCLUYy108s0VjGnwKMmj0q2z4pTRbGi2otqx1ynnyUOmHiCxbuTGlg5b08YCd/EDayM
-	 RZ5Lsa65TAkj/DlU8zjUFbJNjq/x691m8dE30i0vt5GxoDHkg5JSwgXVWINNSGE+W+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
+	b=ueUvufh3PtGZHsshLsg2A8gmW9q9jbkEdpmrNBrB4ssMPP5lpT09yE5Aln/gVm6ujkZz
+	 9+ku5gS3Y7r8zbuzXtsDE9aejoBxHu2sbF5nnXtLswvUwz4mlNz9O0Vzg/JPX6DdNkYFP
+	 5qJjR6ti5eMX11CWDvc0P9PaGSQbgzQjRgUW+FMxoFgS28qoYxR0JHsIXLc1x0G6EG5OP
+	 zjx+Ydy6pt8nW9HrKPExPEyqmbTOq062ouyEPvbKH+rAsmSleHhg0FzBWaqkRiLlhzGcW
+	 g8qNCf0CewdrN5gWuJXNmjGAfex5UNpYbTmX1CPIlpHc3OGfDQpuPFpk4NiTpDbBkpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=liu9NFyj;
-	arc=none smtp.remote-ip=57.103.88.86
-Received: from outbound.ci.icloud.com (ci-2007i-snip4-3.eps.apple.com [57.103.88.86])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKHDD9Wj;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC15A606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC15A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D807606A334
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D807606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=liu9NFyj
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-5 (Postfix) with ESMTPS id 65AC418002D4;
-	Tue, 22 Dec 2026 09:15:12 +0000 (UTC)
-X-ICL-RepId: 01a29d08-8a4b-724d-86ab-fefebedc0c9a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797930914; x=1829466914; bh=br7EFhZ8t4a84fuazb4NRnKbqwXZvx3MeGJrykFC3Iw=; h=From:Content-Type:Mime-Version:Subject:Message-Id:Date:To:x-icloud-hme; b=liu9NFyjBALVoSqM1J6EBB+12SF8+igJ6t5+1tK2QhwjCHCDapG0lBmY07jhADFKsbrAcXy2DtNI3VkCV5sM+85gr3o3L3m80tvyw6ic+qhRrFryp8WfXZH7SXV4l+Lt8tqhfohZQf9wfNgS71qH3Fapv/vDODdFEctBO1Y2NoxYBkNOhf98CCdwDcsd8BeekrZ3m4/nR0qkJUbS+VjSd6zjlixFWnxZvqJtPfwNpxkG/WJJ7HqOlYWogYcKRx6frRmcgs+4W5yjvcs38edEUcfn6Qxot6cAe2stknh7J0dbF64QSGeyuhtKDuX4k+IXRO4yy69Dh+yMNkikgSuNlw==
-Received: from smtpclient.apple (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-5 (Postfix) with ESMTPSA id E425D18002DE;
-	Tue, 22 Dec 2026 09:15:09 +0000 (UTC)
-From: mihalis.haatainen@icloud.com
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKHDD9Wj
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b2d1eb484aso529321b6e.2
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:15:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797930956; x=1798535756; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
+        b=ZKHDD9Wj5yndgh+YANg7hhECplYBEBNSw0HwhcPAegvRdDukOdqVHWYqsSdSObsj9i
+         1+bqcjmy1IrwnXp0fX1/sABD4+qlft4nCnRH1BedERJEgsDzL3dfp8/QQR/bcduU83FI
+         jCUCcptcSthYpxGBPlaMJeuFwJlP+0crv8PTtvuFixyK1YSl9xBRFgfqmwb32Sw68QxQ
+         /kdojuwb3g3ZDHpdINWEIkN8rnsIK+9b+jN3ik0il8WbImhRUd5Sw5nB2MADb7xFVgQ0
+         SPV9myzhzt1uChhrPRdXWdjRcaqaKivPBPVJhTUOemVi6UcTkSFU01N3hn808zoY9C6y
+         lMXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797930956; x=1798535756;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
+        b=ua+I0UK9LmHPShh/67ULn9ZyJCwvVFfSDUGG5L+P94ieR9UMMZz/oHZKkxT6iBMd7O
+         FOSsEUKpHooY/+LdHWFNEKviB/RmLBE7fu9W8nuxEeOp5n0Y0zg0IifxTzAL/cnArPxp
+         xRpyMXtCS1j9RWfoMxXi6UZiNu1+mSoGrKx/0mlFoT+bfbRf7qx3+Ca1JE9RUDKu8XQU
+         gOmA7VlfK4eixS+7pUN8p6uOFjaI6RuEPOuaqzIv1dQnR+Kxc8iSl1M7ecBXHiyzw993
+         AhziY9Q+BXofAbuOo6Qv4dY75+6wKZoUhCvCk2gcII2eCnR4qGI45GUfZq2/+srI/9p5
+         S5+A==
+X-Gm-Message-State: AB4q+uH1U1CAiq3am6xBn4Z/imT7wWi2Dq6ysVlBVT8SrcvTcdwYFtog
+	ZauimXUb70zt+Bqdw4NQ5I2vg3SthOPJtOTfnnObPBChjacXnKsBsXKfL0QRnems+B7iXevu5k8
+	SjEf0bDtw5C2hUY745Q==
+X-Received: from jabay34.prod.google.com ([2002:a05:6638:4122:b0:624:e10c:c439])
+ (user=starchang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:2f18:b0:54f:c850:fa53 with SMTP id 5614622812f47-5899d7afa7emr1285781b6e.17.1797930955918;
+ Tue, 22 Dec 2026 01:15:55 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:15:51 +0000
+In-Reply-To: <179772738464.3147.14700195299737192752@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,76 +76,37 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.400.22\))
-Subject: Re: [PATCH mptcp-net v2] mptcp: diag: do not dump a released subflow
- context
-Message-Id: <F803A853-AA00-4280-B141-4CB2AF27AF87@icloud.com>
-Date: Tue, 22 Dec 2026 11:14:57 +0200
-Cc: davem@davemloft.net,
- dcaratti@redhat.com,
- edumazet@kernel.org,
- geliang@kernel.org,
- horms@kernel.org,
- kuba@kernel.org,
- martineau@kernel.org,
- matttbe@kernel.org,
- mptcp@lists.linux.dev,
- netdev@vger.kernel.org,
- pabeni@redhat.com,
- willemb@google.com
-To: matthewmckeever767@gmail.com
-X-Mailer: Apple Mail (2.3901.400.22)
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX2kDi3nXLR/D2
- 5/kP1MKrrKo80EGtHp+wz7y53qPPPLU6wNQw+5Xetc5NmnQzeDedMOBp7B3bdNJKcO0HDjSJosv
- pQzt3BHriwFePhlKsbUd87+uI5mEJ+iVa7VqtAMaIjO3211qQwwFBZVni/RuSAdSzUwGe2wvZDq
- y6lGaONFFB75eJ2BMQs8AsHteh9WD3oiC/aigVYnlVcubgZozZNCtG0A/FXh5YCtWiI28oV83fa
- q3tQ5uzZSk+YVtcrPSeOnaDr4jZA2HJ1o2KgXDSMNPzqZvkhq071jF9bI6i+yppF/iYm2sCra6q
- an2nfdpn/D2b5ZLlJ7FMzQMaerwjUHP/R3vq1dJzIO9YEker62U+whjM0ALZno=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX1K77mnSDO89j
- grj0Q9QdwInKH+KPzmOP/GSlZFrhfeW8bFAzSdPsh9YBCulfMmY4a4eunh+oXrz40P6QJOoooKj
- 59qbewxmTnr03oj2bS3xzHmJlrLx4zE=
-X-Authority-Info-Out: v=2.4 cv=F5vC5ahN c=1 sm=1 tr=0 ts=6b2a3fa1
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=DT-726ab62gA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=umCF9qffkTw3Y9rqVfUS:22 a=VwQbUJbxAAAA:8
- a=wL7yzdG4H_wRwnvkyM0A:9 a=CjuIK1q_8ugA:10 a=ZXulRonScM0A:10
-X-Proofpoint-ORIG-GUID: Is4QTdbl6_yWvG3x4JWF7QxmynWh8nOY
-X-Proofpoint-GUID: Is4QTdbl6_yWvG3x4JWF7QxmynWh8nOY
-X-JNJ: AAAAAAAB+MqkCKR316/r74zh1c4y03Llblglp6tl2rkwDIkDXKJP8hYnpTvmZn2Tvc4zte
- oCx40Iug3CUGTjkW2I6N6sv499VCDaGupX76zvWID6RvhusynJizsDKySs7NkvS75RqRd5
- +6MVSCEYLHXKN9JVQXhdakBENlAXIMxn3W5QhS4ScAqaLfzCfggNoIOZ9xV4ntLsDCw7hX
- JOsO8XJo0/PMWT2O4yjL8kPDDctYsQGdGO0TFOVEUxhxYmCHhIRBdC8x0MTV5hS6DrI6IY
- vGkqgte7IZXiiBReJbTRwyJffkWVcCE0RqHxwqfIbI1IZYOrP9badVBVfCagQcfXAkxhcg
- 9VcAbMcO+KXj+zwk3s9Hm/do8ZtYOGRM2igs0tjLWKOjPeLfP/JnvB87F1lHMj0GFqlkUE
- CWkK3gxDaj7PPPGNnz5a1rF7a7Y2B2UPb3K3uVHSpUTPGuWzAPGIECNlgZBIcN04YIzBJt
- J5dfTrh+yNLr+U/FdJjph7VJdpJ9hB6Qn4hMNR3moxxS6einC6UTq1lGN6n3Yv1WalT3n4
- NnTTNVvCzqQ3BSSYh3mSTbCPCc+D0E3TiIaeJ5wWl/xS2phWBbF5saHRvM2RYGd0G4gEno
- wvuyeH3NqlAQw5/M8aG6wDFFLQVAWO5ry4RQGcmRj8bGYB5AN/z+17xTykI7G4u9wuVBh2
- +XgBtY5KKPvY9aTTG4to6SzoOcnRiByaFb44caPoAt5xyp9OskuzE6da3aFi/ELk1lARZL
- a8ioYpOMR8lRgtsnjUzADCl//hrrry7mPoGRwYa0dv7jnQzMITS4ehsTphfdhUNmF7cJI7
- C/8g5w7vAZQkQlCMGHF+olim3ExRuxk35cBOIdbv8PAK9AAqJPz3UYUEVwgw2X2czoD5h5
- ZZRqm2gjz3+u+PsXiAPm3WL/RjoW8wqJDukcQ4EraYn+agmwQlQGOEyvxLvb8pqZ4FF0/k
- k4l820R438okWyVb4AO1MxLqCC6VvbSRmkFVZw8SUu+l3ZMbpgMqCAu5iEYYaj7hTsCtsB
- MdAYgoBQMdeTBKZ3hbp0rat2I2qCfh3hCJEu3S9cpZC0eTIRfJ8g9JO2yQdyrQN1sZEXVb
- BoMXFX1bgf/cfsjUGwLjOaiHX/snEQ02fUZ/1S6+cATSYjX81wK3cSmFlM5XOtRTRGN90O
- kMS3gh5Q63BBZG2sgVXa+7Qb1UhC9TneZecOUlUxCWi1+jn/yawbCru6lcDggdmIDxCgUj
- p1iazN3otwALayRn+3MdnkAPhdodExVP1LfefJYj5kDqc7hBZL5k5YRw+m5hbOVJGPvkEb
- V4alMF1fSnj+sZmZEMHb3o1Rd26f1qKyKGJvsXVg+3LhrNQ12b+bhZTNzPIJ94d5ESgvWz
- M0gpSPrruKvYiTk=
+Mime-Version: 1.0
+References: <20261217063105.1117356-3-starchang@google.com> <179772738464.3147.14700195299737192752@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222091552.3736021-1-starchang@google.com>
+Subject: Re: [PATCH net-next v9 2/2] selftests: net: Add arp_no_learn_l2_multicast
+ test
+From: Star Chang <starchang@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg, 
+	donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org, 
+	skhan@linuxfoundation.org, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	starchang@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Matthew,
+Thanks for the review. All three points are valid; v10 will address them
+once net-next reopens for v7.6:
 
-Thanks for the patch. I reported the same UAF in subflow_get_info()
-privately to Matthieu, Mat and security@kernel.org on 4 Nov 2026.
+2/2 [Medium]: Agreed. v10 drops the arping dependency and uses a small
+Python AF_PACKET helper instead, avoiding the iputils vs. Thomas Habets'
+arping incompatibilities and checking send failures directly.
 
-I sent my own patch yesterday before noticing yours. Please ignore
-mine. Yours was first on the list and v2 has the stricter check.
+2/2 [Low]: v10 extends the selftest to cover L2 multicast frames
+(PACKET_MULTICAST), conf/all (IN_DEV_ORCONF), IN_DEV_FORWARD + proxy_arp,
+and pending INCOMPLETE entry resolution by broadcast vs. unicast
+replies.
 
-If you respin, or if the maintainers are fine adding it when applying,
-could you include:
+1/2 [Low]: v10 clarifies in Documentation/networking/ip-sysctl.rst that
+the knob protects IPv4 (ARP) neighbour entries and does not cover IPv6
+neighbour discovery (such as multicast Neighbor Solicitation with SLLAO).
 
-Reported-by: Mihalis Haatainen <mihalis.haatainen@bountyy.fi>
-
-Thanks,
-Mihalis
+pw-bot: cr
