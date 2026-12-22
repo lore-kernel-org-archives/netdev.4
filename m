@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935337;
-	b=FcH1sMSyHoacAG4I6w0nfjpzjhphfq6yF+TUz1PImewJ3GVKwOhdDpZaewzIxqmSm+I2
-	 nfuGhYWzqT1tDD+3Y279zqjloozoOQUjXlRoBhD2WdFEYz8itw1NSSVTZZivpm9H9wyvn
-	 8fj4XqKiXgIWxLBAZ6VTBoiDnLx7lDkWMyNlQvvLf8Uh1c7ubg51o7sFoT84Bov0mUzzT
-	 5t01LVoUw+HIzG3mTCNkWQjCI4msNibSHYBMxNMRbMMUUzrAJB9B1k1FfxktTDkE5A4I8
-	 LaPqasKrfTGerRgDzudZ57LQyy5tJhA3j/A78nAqSDYRIV98/R/FP5d0yG65ex5PtSw==
+	t=1797935386;
+	b=zRG970JKdznMCvnBGATBhbFG0cWdBrUckGKbEgkMh4R9zmJaijyrYfKfdKdjv/qJK4LG
+	 s5xyz4UDzS83YLH140nv7HltGpnTPS8vqxIQ6/QdVJNyKnyUVmr6Xv34kZ4EsVDJOWWPV
+	 gcaIRRdVkX4tYqrZFWTqxHgnitzVhMmP/eJQ6jkqv+BdW2Oh5FW5NSkQtsUz0ERS7KgGn
+	 fp80VC/GfL17RjDyHNoV0Banb+ltIOn7ou5lsg32Z4at3uaKqrAJnYWniA0eRZX+S+t8A
+	 NO7h2U/jqCEc4ASOT7Mf72/9+u5lR4HMu8C8zyPwa27V4FqEM+wfNeyH6SM20DCz5Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935337;
-	h=DMARC-Filter:DKIM-Signature:Subject:Message-Id:X-Lms-Return-Path:
-	 Received:Cc:Date:Content-Transfer-Encoding:User-Agent:To:From:
-	 Mime-Version:References:X-Original-From:Content-Type:In-Reply-To;
-	bh=BPCwjORtj3vAyMLl2FxnSrNjXHB0JnEOxSWPQ5kkII0=;
-	b=m9BvuCXbcFeFgfU2lf5YdBBFL6Rh+ogrFMrbQSOXXRZ2zbStDgOX0DvTeY6DUgSv+2up
-	 +RRakREXsqp+y0F+IcLhVMeYWg+POZlYyiFb/TfjScD5wVioHNfRyzA3rKvyanTsDgBjL
-	 iOC4J7LRQ8HQXwh8F8U3buiSyvBENrn/5dAqdehGGf6kSfusVoLLm2PxefL+yHOGVLalM
-	 c4bLDzJXfstAngf0RRrT7aEZZ2eaDBIQ7YzNTGqTmdKGBpqqQFmnaKdKKP2jIHNoZQFjk
-	 q/7MEJeOfvaIEBHqR93UzGZ/XLCB9h/pG4kEWSJA4QDljaGCjcVdpvGDzbkNXxLrPYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935386;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=Bi9uhhW4MPQLCif7vYxMqu03hxhJeiXVyZcuG8+joG8=;
+	b=W8RGE29Kinlvw0DSafyYCuMSnUjgR4engLUuToYqd3HOwN+wyxiMkSRR4k0fnS19fyXE
+	 KdRZdMRX63UWBgu2NqJQPSR7IfcnpO0H4SFiopxVQBtj+uxaO3HNB2I5BKlx9zp86guA1
+	 e8xRVUcDXOa98Sypl0npg82Ya8KtfRCjiQuP9l1+juBH8/S5t/WDRGcRQz1XFQhMRxS1U
+	 LHKfS+nbF/cq0eRA23EKh44xR1ZYEdwt21QbLxn2rQCKezsfO1oy3HU3uXLVPH9GgVl4O
+	 3RivdXaeFoa60njQxMqfIbuqA/pl6EfNXy8hshfE92oIZb5Ljs9vnbgg+r4AIK+Jm/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=GqvA5Mvz;
-	arc=none smtp.remote-ip=209.127.231.44
-Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dju0cl2O;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8005A606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 10:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8005A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392DD606A339
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 10:29:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392DD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=GqvA5Mvz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1797935330; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=BPCwjORtj3vAyMLl2FxnSrNjXHB0JnEOxSWPQ5kkII0=;
- b=GqvA5MvzWMh3pbIy6rTY35frFZgE33AM3H4Q8UdrKvXq3rUlZ8dRmBoRcoPLZUezEEfALW
- FFomGfmfaUkjJ3mhR0VqZ6sD+jC2LAgiJq4BEeW0R0DBDjVqjpPoOnxJuG5XGDpkvYu6/8
- EBEWm9OkmtQqKr4eTiN6IyrJb03WCh4jhdx3x6H62ohOxq6ZUF0Sm9coPdxA/l/cbXPscH
- FeAaR0U9ybwSxJPlg40DFKTy9rhACraLBHdnrtlFWlSsgQEUIWKShPQvOm0Syg0JTW4BSf
- QF532bcOqiVf0mVxctzGpoQWELsJn6Tlm+5F/K5RRyUn26WaqXv7IpH3lAdFvw==
-Subject: Re: [PATCH v3 09/11] net/xsc: report link state changes
-Message-Id: <9d80bd9a-eb35-427b-be26-d4dc0a61b7bb@yunsilicon.com>
-X-Lms-Return-Path: <lba+26b2a50e0+4e16cf+vger.kernel.org+tianx@yunsilicon.com>
-Received: from [127.0.0.1] ([180.152.18.210]) by smtp.feishu.cn with ESMTPS; Tue, 22 Dec 2026 18:28:48 +0800
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <leon@kernel.org>, 
-	<huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<netdev@vger.kernel.org>, <kerneljasonxing@gmail.com>
-Date: Tue, 22 Dec 2026 18:28:47 +0800
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Mozilla Thunderbird
-To: <netdev-bot+sashiko@kernel.org>
-From: "Xin Tian" <tianx@yunsilicon.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dju0cl2O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797935385;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=Bi9uhhW4MPQLCif7vYxMqu03hxhJeiXVyZcuG8+joG8=;
+	b=dju0cl2OAKDp5KcL5flfDvVd4Dn5mZgXl5EirbjQtzPnmZzN1299vcNsy1qJ26i8BqFC5d
+	EauWs2PHHZ4nx0zlJiaOqopp902OZyXpP9+sT26bv4BUlbnjHy6yskd01Xp4vGh4K8lpbd
+	FZPvR0cPQlqfEu2cY528UJU/ME7vuOk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-212-3uwRthFVMkCDEvkYSWGVsQ-1; Tue,
+ 22 Dec 2026 10:29:38 +0000
+X-MC-Unique: 3uwRthFVMkCDEvkYSWGVsQ-1
+X-Mimecast-MFC-AGG-ID: 3uwRthFVMkCDEvkYSWGVsQ_1797935376
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2869F1800354;
+	Tue, 22 Dec 2026 10:29:35 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1C2F7180197E;
+	Tue, 22 Dec 2026 10:29:27 +0000 (UTC)
+Message-ID: <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
+Date: Tue, 22 Dec 2026 11:29:26 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,243 +70,163 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208120517.692010-10-tianx@yunsilicon.com> <179708467259.3148.5607369837117993607@kernel.org>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <179708467259.3148.5607369837117993607@kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+From: Ivan Vecera <ivecera@redhat.com>
+To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko <jiri@resnulli.us>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+ <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+ <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+Content-Language: en-US
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 12/12/2026 10:11 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] If the vport-state query fails, the carrier is left stale and
->    nothing re-queries it.
-> - [Low] The commit message says the carrier now tracks the link 'instead
->    of being set once at open'.
-> - [Low] The patch adds `struct mutex state_lock` to struct xsc_adapter
->    and initialises it with mutex_init() in xsc_eth_probe(), but never=E2=
-=80=A6
-> - [Low] net/xsc: missing release-acquire ordering on link_event_handler
->
-> --
->
-> net/xsc: report link state changes
->
-> This patch adds a vport state query to the PCI layer. xsc_eth_open() and =
-a
-> new link event handler registered with the PCI layer use it to set the
-> carrier. A state_lock mutex is added to serialize open and close against
-> the link event handler.
->
->> The interface's carrier has to follow the physical link, which the
->> firmware can change while the interface is up. Query the virtual port
->> state and re-query it on every port event, so the carrier tracks the
->> link instead of being set once at open.
-> [Severity: Low]
-> Is the "instead of being set once at open" part accurate?
->
-> In the parent commit ("net/xsc: add the single TX/RX channel"),
-> xsc_eth_open() never called netif_carrier_on(). The only carrier calls
-> were netif_carrier_off() in xsc_eth_netdev_init() and xsc_eth_close().
->
-> That parent commit also says the interface "must not be opened".
->
-> As far as I can tell, this patch is the first one that turns the carrier
-> on at all. Could the commit message say that, rather than describe it as =
-a
-> change to existing behaviour?
-You're right. We will reword the commit message
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/net/main.c
->> index e259d47213d0c..172fd8cbc9853 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/net/main.c
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
-> [ ... ]
->
->> @@ -839,24 +903,43 @@ static void xsc_set_port_admin_status(struct xsc_a=
-dapter *adapter,
->>   static int xsc_eth_open(struct net_device *netdev)
->>   {
->>   	struct xsc_adapter *adapter =3D netdev_priv(netdev);
->> +	bool link_up;
->>   	int ret;
->>  =20
-> [ ... ]
->
->>   	adapter->opened =3D true;
->> -
->>   	xsc_set_port_admin_status(adapter, XSC_PORT_UP);
->>  =20
->> -	return 0;
->> +	ret =3D xsc_eth_get_link_status(adapter, &link_up);
->> +	if (ret) {
->> +		netdev_warn(netdev, "failed to query link status, err=3D%d\n", ret);
->> +		ret =3D 0;
->> +	} else if (link_up) {
->> +		netdev_info(netdev, "Link up\n");
->> +		netif_carrier_on(adapter->netdev);
->> +	} else {
->> +		netdev_info(netdev, "Link down\n");
->> +	}
-> [Severity: Medium]
-> If xsc_eth_get_link_status() fails here, open still returns success. The
-> HCA is enabled and the port is admin up, but the carrier stays off.
->
-> The carrier is always off when we get here, because xsc_eth_netdev_init()
-> and xsc_eth_close() both call netif_carrier_off().
->
-> What queries the link again after this? The only other path is
-> xsc_event_work()->xsc_eth_link_event_handler(). That path runs only when
-> the firmware reports XSC_CMD_EVENT_RESP_CHANGE_LINK:
->
-> xsc_event_work() {
->      ...
-> 		if (event & XSC_CMD_EVENT_RESP_CHANGE_LINK) {
-> 			...
-> 			handler =3D READ_ONCE(xdev->link_event_handler);
-> 			if (handler)
-> 				handler(xdev);
->      ...
-> }
->
-> If the physical link is already up and stays up, can the interface show
-> no carrier indefinitely?
->
-> The link event handler has the same gap:
->
-> xsc_eth_link_event_handler() {
->      ...
-> 	err =3D xsc_eth_change_link_status(adapter);
-> 	if (err)
-> 		netdev_err(adapter->netdev, "failed to change linkstatus, err=3D%d\n",
-> 			   err);
->      ...
-> }
->
-> Say the query fails while handling a link-down event. The event is
-> consumed, and the carrier stays on over a dead link until the next event
-> or an admin down/up.
->
-> xsc_core_query_vport_state()->xsc_cmd_exec() can fail with -ETIMEDOUT. It
-> can also return an error that xsc_cmd_status_to_err() maps from a non-zer=
-o
-> firmware status.
->
-> Would it make sense to treat a failed query as link down, or to schedule =
-a
-> retry? In either failure case the carrier no longer tracks the link, whic=
-h
-> is what the commit message promises.
->
-> The same code is still present at the end of the series, in "net/xsc: add
-> the receive path".
- =C2=A0 We will unify open and the link event handler on=20
-xsc_eth_change_link_status()
- =C2=A0 and treat a failed query as link down, so the carrier does not hold=
- a=20
-stale
- =C2=A0 state.
+On 12/16/26 17:35, Ivan Vecera wrote:
+> On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
+>>> From: Ivan Vecera <ivecera@redhat.com>
+>>> Sent: Friday, December 11, 2026 12:32 PM
+>>>
+>>> [...]
+>  >>
+>>> Fair enough. The zl3073x channels of one type differ only in the index
+>>> the driver passes to dpll_device_get(), and netlink does not report
+>>> it. And yes, I meant the mux devices. The series brings the same gap
+>>> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
+>>> simply get different clock-ids: a port pin is registered with both, so
+>>> both must be of its owner.
+>>>
+>>> So I would rather close the gap in the core, for all drivers. Two
+>>> options for discussion:
+>>>
+>>> 1. Device index: report the index the driver passes to
+>>>     dpll_device_get() as a new attribute, and accept it as a key in
+>>>     device-id-get. It is simple and needs no driver change, but the
+>>>     number means something else in each driver.
+>>>
+>>> 2. Device label: an optional label set by the driver, like the board
+>>>     label of a pin, reported by device-get and accepted as a key by
+>>>     device-id-get. ice would name the muxes after their outputs (RCLK0,
+>>>     RCLK1), zl3073x could read the names from a new property next to
+>>>     dpll-types. It needs a small addition to the driver API, but the
+>>>     name tells the user what the device is.
+>>>
+>>> Either would be a separate series, as it is not tied to the links.
+>>> Any preference, or other ideas?
+>>
+>> We need input from Vadim and Jiri or others interested in this.
+> 
+> Agreed.
+> 
+>> For the idea '1' the user with id passed by a driver would still
+>> need a way to determine which is which by looking into the driver
+>> code?
+>>
+>> AFAIR label is not good way to go here, as this would tend to create
+>> multiple labels for the same issue, where userspace would not be
+>> deterministic on this.
+> 
+> Fair points, both options have that weakness.
+> 
+>> For the TX clk we use generic dpll type and user needs to find those
+>> through the associated pf clock id and the links between pins, so
+>> similar to your previous idea. After all, maybe a way to go here?
+>> Nevertheless a kind of magic is still there for one pf which would
+>> register 2 generic type dpll devices and they would differ in the pin
+>> connections, where user needs to find out the purpose based on pin
+>> connection.
+>>
+>> But if such is already netdev-approved, then not sure if we want to
+>> look for a new one.
+> I would go that way too. The muxes need no new key, they are found
+> through their pins like TXC: the netdev gives its port pin, the port
+> pin lists both muxes as parents, and each mux has one output pin,
+> RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
+> drives. A user tells the zl3073x inputs apart the same way, by their
+> labels.
+> 
+> Devices with the same module, clock-id and type are not new either:
+> zl3073x registers all its channels as PPS when the firmware has no
+> dpll-types.
+> 
+> So I would keep the series as it is and leave a device-id-get key for
+> later, when Vadim, Jiri or a user ask for one.
+> 
+> Vadim, Jiri, is finding the muxes through their pins fine with you?
+> 
+> Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
+> to 'linked-pin'.
+Vadim, Jiri, any comments?
 
- =C2=A0 A failed query indicates a serious firmware or link problem, and th=
-e=20
-driver
- =C2=A0 can only handle it on a best-effort basis.
->> +
->> +	goto out;
->>  =20
->>   err_sw_deinit:
->>   	xsc_eth_sw_deinit(adapter);
->> +out:
->> +	mutex_unlock(&adapter->state_lock);
->>   	return ret;
->>   }
-> [ ... ]
->
->> @@ -1027,6 +1114,8 @@ static int xsc_eth_probe(struct auxiliary_device *=
-adev,
->>   	adapter->xdev =3D xdev;
->>   	xdev->eth_priv =3D adapter;
->>  =20
->> +	mutex_init(&adapter->state_lock);
->> +
-> [Severity: Low]
-> Is anything ordering the adapter setup in xsc_eth_probe() against the
-> handler becoming visible to xsc_event_work()?
->
-> xsc_irq_event_register() stores xdev->link_event_handler with a plain
-> WRITE_ONCE(), and xsc_event_work() loads it with a plain READ_ONCE()
-> before calling handler(xdev). The event workqueue and the event IRQ
-> are already live when xsc_eth_probe() runs, since xsc_irq_eq_create()
-> is called before xsc_adev_init() in xsc_pci_init().
->
-> xsc_eth_link_event_handler() then reads xdev->eth_priv and passes
-> adapter->state_lock to mutex_lock(). Neither load has an address or
-> data dependency on the handler pointer, only a control dependency
-> through the call. On arm64, powerpc or riscv, can the worker observe
-> the new handler but stale contents of eth_priv or state_lock?
->
-> xsc_eth_probe() also sets xdev->eth_priv before calling mutex_init()
-> on state_lock, so a handler that sees the adapter can find a mutex
-> that was never initialized. With CONFIG_DEBUG_MUTEXES or lockdep
-> enabled, mutex_lock() would then warn on the lock magic or on the
-> zeroed dep_map.
->
-> On a non-debug build the mutex comes zeroed from alloc_etherdev() and
-> opened is still false, so the practical impact is small. The window in
-> this probe path is also narrow, since the firmware commands issued by
-> xsc_eth_nic_enable() sit between mutex_init() and the register call.
-> That only helps the writer side though; it does not order the loads on
-> the worker CPU.
->
-> Would it make sense to publish the handler with smp_store_release() in
-> xsc_irq_event_register() and read it with smp_load_acquire() in
-> xsc_event_work(), and to call mutex_init() before xdev->eth_priv is
-> set? xsc_irq_event_register() is exported, so any other caller would
-> depend on the same ordering.
->
-> This is still present at the end of the series.
+Thanks,
+Ivan
 
- =C2=A0 We will use smp_store_release()/smp_load_acquire() for
- =C2=A0 link_event_handler, and initialize state_lock before xdev->eth_priv=
- is
- =C2=A0 published.
-
->
-> [Severity: Low]
-> Is there a matching mutex_destroy() for state_lock?
->
-> The probe error paths (err_unregister_event and err_free_netdev) and
-> xsc_eth_remove() all call free_netdev(). free_netdev() frees the
-> netdev_priv memory that holds the mutex, and mutex_destroy() is never
-> called first.
->
-> Should mutex_destroy(&adapter->state_lock) be called before free_netdev()
-> on both paths? This is still missing at the end of the series.
->
->>   	err =3D xsc_eth_nic_init(adapter);
->>   	if (err) {
->>   		netdev_err(netdev, "xsc_eth_nic_init failed, err=3D%d\n", err);
- =C2=A0 We will add mutex_destroy(&adapter->state_lock) before free_netdev(=
-)=20
-on the
-
- =C2=A0 error paths and in xsc_eth_remove().
-
-
- =C2=A0 Thanks=EF=BC=8C
-
- =C2=A0 Xin
-
-> [ ... ]
->
