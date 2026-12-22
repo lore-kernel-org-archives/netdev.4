@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907208;
-	b=MRDrCkO+fgIgVPapx6uVyoQgfA9rqkV9n6BNGVuyNs0Bstqby1CP2I9mOTOqLOZO7Dae
-	 IqUqdCz69zDjzwd+5Irm2Kk2vqi47zaeV6lBBFQqAToA6jm89JwpjqVHIOa9wxocmUwAj
-	 tKg60dTYXlUiczmoPCnSi5Kk8cKxBfid1Hq16ZHPLccVDrdmjhDW+dMFJYJckV8Lo2CsR
-	 8Tq4AVWV+OXwiPTxIK+TpUs7MbDIg1F+qmO+faGFdMstrl2YPS0BBL4lm+RC+BdC+1H+u
-	 BFU19+zmvSsfSWjvvsvqVEkRBUviEhaHVnM9QzZHua4Zk0GjiNASqmXqZ0DBKDkD7og==
+	t=1797907450;
+	b=l9MEIlJ/QOgniEVCT7jMWrqFyLW2/9HFmwH9HREXn9fMGtBkEVvjsMhRhs88zdrbcUIm
+	 Y9c0byPjZHORICD5OFMXrovqgoeaiCGUPHsjEHPrYgREEXapbnZ460/DT3If6riw0sCqE
+	 f19M3vq+no+bPm5duFfYsScBw6/G7PJE96lUn4VO8C8KhZaks/eFgTRXREj7In2/kt7uT
+	 nGR6myzDEWw6nTRFqNTXelbNGylK/NzYSNZXI4AiMQxw4yketVldRp73Ad+NK+TYgtAmY
+	 mj0a7CXiwvdxi7PW9U7TyB/BR87yOdP5yAcchAgQ/bMsnU5Q3GmXhHUx8m/ZOoq78Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907208;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bgXNTvcBsz7UBXLzel55Ent4Vg8hwC7tLHrHUXFack8=;
-	b=46ABdXNGv4LyJUwPeukjOuZCuLq9ntZXhUC9uENGhdNJJWYY0y0IDhegYo6SS0TF0FU+
-	 orPZ9zpe/nH8OmTQEaVeaolY02/5GxIXdHkIyqnzW8VplJGA8du7/5HvsY3flfbAF7BOv
-	 JpBZgTAD0KprKa2XSeofJpOvB92TTWlKF3h+MF1ibhZZoqN7OMW75gn59I+eF+m+gfQMt
-	 iXRIY+kvXrr4HVRpl3y8lmPPuVYw36kvhY4yx7PJspMvSwWd7z+eAoIJ3PwWczpnivx5G
-	 Y8G1DbC+lXrH+LLh/BY5OtYg6hklRdH/O8Sawg0TY+YH8M9FxrK7ErF8NH5dS7SefzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907450;
+	h=DMARC-Filter:DKIM-Signature:To:X-Lms-Return-Path:User-Agent:
+	 X-Original-From:Cc:From:Subject:Message-Id:Mime-Version:Content-Type:
+	 Received:References:Date:Content-Transfer-Encoding:In-Reply-To;
+	bh=d/acxt8lqlheRK5UjKGSUUfVO0VlimWS1wPV14sbZqo=;
+	b=bKClD+tS31AGl61MGc5jrvAsLLGfiefa7+bfBRdXz2py/t6kv7In3Zp0z89f9/uhODFF
+	 g21nRTFC/fJ687hcE6EB8+IG17w5Dy/R8tpCRsiHF1mk9BFHg+D+TgvDo3zAQpoeP9H6n
+	 7ncoi3VlCL4OZpPRovdnSfxJIcxTD87qNH7BFLW+og+Le+8rga2CyM+itaiB8lp9Nb3yo
+	 2NXgDlDI3bwQ/3XWfXfuhvM+MS7a1NnuM3lOLNsbTK9yPlyLIBHJ3cxQHdZAP8/5ueRUJ
+	 5IkKP8qqeoGHc2aUv4WVJptE24Q7pasnrXXc13Nim6obJj2uwpCqLVcLA4fE7CXxqJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd8aHg+T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=YCTGhR5K;
+	arc=none smtp.remote-ip=209.127.231.28
+Received: from va-2-28.ptr.blmpb.com (va-2-28.ptr.blmpb.com [209.127.231.28])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16517606A684;
-	Tue, 22 Dec 2026 02:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A68606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0A68606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd8aHg+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A511F000D9;
-	Tue, 22 Dec 2026 02:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797907207;
-	bh=bgXNTvcBsz7UBXLzel55Ent4Vg8hwC7tLHrHUXFack8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nd8aHg+TwHZt1kYao/zrMGtQGrkOOg6MAPsQBZ9NNjrdSXPgxSlWFIukosdPSYqWo
-	 U0DgwD2aLG+9Zovy0KAhVS/8LFnNgmOC3INRI8GS949cFeQpmrwaEAMbqvmeos8B58
-	 0X/5AjYZCRjjsw4MtGLLOSlfPz3sQeG2+BgZ6clwXoRJkUDCB16ecq/peUckOQQPva
-	 6gGI6qXYJEpuLyIJVz5EXfZPXHfOeo+5itVYS5bQBJSGURLdOMScIa/pW30ExzOtWB
-	 FfKAsFeh6vaRIS8wzAz9Ln8ncvgbTaUM3QmMP5AG0SqQVJhPnv4hgEg13WvP5zPygU
-	 94ALQ8pYwR7uA==
-Subject: Re: [PATCH v6 2/2] netfilter: nf_flow_table: Fix stale outer UDP
- checksum in the fastpath
-From: netdev-bot+sashiko@kernel.org
-To: lvjunyu@cmss.chinamobile.com
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
- coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 22 Dec 2026 02:40:06 +0000
-Message-ID: <179790720681.3133.18163077065428019053@kernel.org>
-In-Reply-To: <20261217112931.303806-3-lvjunyu@cmss.chinamobile.com>
-References: <20261217112931.303806-3-lvjunyu@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=YCTGhR5K
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1797907444; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=d/acxt8lqlheRK5UjKGSUUfVO0VlimWS1wPV14sbZqo=;
+ b=YCTGhR5KmGUXZGbivj6FStuBOCV/8SD1KgmSjX30xLMq/aIX2w+TTGjmc/IWHPYusfcVVw
+ 0oYLFFFdjJjoTOgQXC9BoaN1dxbvGIBjLbcZpWHSy6bGkDN6voGL1eze0cloqLFxKUwErY
+ XlUf48r+C7Mc/k8hqaTg4NNxuP7YsVQP9b4pjbszu36M3OLbZYKY474ynoEDtZi5aK8XEH
+ 4jeOsHA4yp1T6ie6xncfYFiJWLOyYkbm4RgXbEVzdA+0FC2WXZgnRKWo5kj7yPnA+Tbf0s
+ iK0enAzT6d5tjSFUAueGDV1SOnfkv0+FgkFYkEqAnyYVeXXOz3sw/23T1Dc7IA==
+To: <netdev-bot+sashiko@kernel.org>
+X-Lms-Return-Path: <lba+26b29e3f1+b0d86f+vger.kernel.org+tianx@yunsilicon.com>
+User-Agent: Mozilla Thunderbird
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <leon@kernel.org>, 
+	<huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<netdev@vger.kernel.org>, <kerneljasonxing@gmail.com>
+From: "Xin Tian" <tianx@yunsilicon.com>
+Subject: Re: [PATCH v3 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver skeleton
+Message-Id: <96018f9d-a431-4c5c-aa40-29bdb8084b04@yunsilicon.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,67 +62,170 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Received: from [127.0.0.1] ([180.152.18.210]) by smtp.feishu.cn with ESMTPS; Tue, 22 Dec 2026 10:44:00 +0800
+References: <20261208120454.692010-2-tianx@yunsilicon.com> <179708466236.3148.12238239895784396353@kernel.org>
+Date: Tue, 22 Dec 2026 10:43:58 +0800
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179708466236.3148.12238239895784396353@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The applied commit "netfilter: nf_flow_table: Fix stale outer
-  UDP checksum in the fastpath" has no Signed-off-by line.
-
---
-
-netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
-
-This patch adds the LCO checksum fix, already applied to
-__udp_manip_pkt(), to the flowtable fastpath helpers
-nf_flow_nat_ip_udp(), nf_flow_nat_ipv6_udp() and nf_flow_nat_port_udp().
-A new nf_flow_skb_lco() predicate detects when the UDP check field is not
-the CHECKSUM_PARTIAL offload target, and ip_summed is then set to
-CHECKSUM_NONE while the checksum is updated. The update now runs only
-when uh->check is nonzero.
-
-> Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
-> Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
-> Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
-> Cc: stable@vger.kernel.org
+On 12/12/2026 10:11 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 >
-> ---
-> Changes in v6:
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] xsc_pci_init() in
+>    drivers/net/ethernet/yunsilicon/xsc/pci/main.c turns on PCI bus=E2=80=
+=A6
+>
+> --
+>
+> net/xsc: add Yunsilicon XSC ethernet PCI driver skeleton
+>
+> This commit adds a skeleton PCI driver for Yunsilicon XSC ethernet
+> devices. At probe it enables the PCI function, requests and maps BAR 0,
+> enables bus mastering and sets a 64-bit DMA mask. At remove it tears
+> that state back down.
+>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
+t/ethernet/yunsilicon/xsc/pci/main.c
+>> new file mode 100644
+>> index 0000000000000..5686fe595c035
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+>> @@ -0,0 +1,146 @@
+> [ ... ]
+>
+>> +static int xsc_pci_init(struct xsc_core_device *xdev)
+>> +{
+> [ ... ]
+>
+>> +	err =3D pci_request_region(pdev, bar_num, KBUILD_MODNAME);
+>> +	if (err) {
+>> +		pci_err(pdev, "failed to request %s pci_region=3D%d: err=3D%d\n",
+>> +			KBUILD_MODNAME, bar_num, err);
+>> +		goto err_disable;
+>> +	}
+>> +
+>> +	pci_set_master(pdev);
+> [Severity: Medium]
+> Is it safe to turn on bus mastering in xsc_pci_init() before the function
+> has been reset or its DMA ring registers have been reprogrammed? Nothing =
+in
+> this patch does DMA, but the device can bus-master as soon as
+> pci_request_region() returns.
+>
+> The device keeps ring base addresses and producer/consumer indices in BAR
+> registers. xsc_reg.h defines them as CMDQM_HOST_REQ_BUF_BASE_{H,L},
+> CMDQM_HOST_RSP_BUF_BASE_{H,L}, CMDQM_HOST_RSP_PID and CMDQM_HOST_RSP_CID.
+> Later patches in the series show that this state survives an unbind and
+> reload, or a kexec:
+>
+>    - xsc_cmd_init() reads the existing PID/CID back from hardware.
+>
+>    - xsc_cmd_handle_rsp_before_reload() handles a response PID that is
+>      already ahead of the CID at load time:
+>
+> 	rsp_pid =3D xsc_get_cmdq_rsp_pid(xdev) & XSC_CMDQ_INDEX_MASK;
+> 	rsp_cid =3D xsc_get_cmdq_rsp_cid(xdev) & XSC_CMDQ_INDEX_MASK;
+> 	if (rsp_pid =3D=3D rsp_cid)
+> 		return;
+>
+>    - A comment in xsc_cmd_cleanup() says firmware can still DMA a late
+>      response for a timed-out command.
+>
+> At the end of the series, xsc_pci_init() still runs in this order:
+>
+>    pci_set_master()
+>    pci_save_state()
+>    xsc_cmd_init()                 <- reprograms the cmdq ring addresses
+>    xsc_cmd_version_check()
+>    xsc_cmd_query_hca_cap()
+>    xsc_reset_function_resource()  <- firmware function reset
+>
+> The driver also has no .shutdown callback. On kexec,
+> pci_device_shutdown() only clears Bus Master Enable and leaves the old
+> ring addresses programmed.
+>
+> Suppose the device holds or retries a pending DMA write, such as a late
+> cmdq response or EQ/CQ/RX traffic from the previous instance. Could that
+> write reach the old physical addresses once the new probe sets bus
+> mastering again? The new kernel may already have reused that memory. The
+> source can't show whether this hardware actually holds or retries a
+> blocked write.
+>
+> Would it help to move pci_set_master() after the rings are reprogrammed
+> and the function is reset? Another option would be a .shutdown handler
+> that quiesces the device.
+>
+> Separately, the commit message says probe will:
+>
+>    "enable the device, reserve and map its BAR, and set the 64-bit DMA
+>    mask"
+>
+> It doesn't mention that probe also enables bus mastering. It also calls
+> pci_save_state(), which can fail probe, and xsc_set_dma_caps() caps the
+> DMA segment size at SZ_2G. Should the commit message mention these as
+> well?
 
-[ ... ]
 
-> v5: https://lore.kernel.org/netfilter-devel/20261214110255.103097-1-lvjunyu@cmss.chinamobile.com/
-> v4: https://lore.kernel.org/netfilter-devel/20261203090554.158077-1-lvjunyu@cmss.chinamobile.com/
-> Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
-> ---
+ =C2=A0 Hi,
 
-[Severity: Medium]
-The Signed-off-by is placed after the first '---' separator, below the
-version changelog. git am drops everything after that separator.
+ =C2=A0 Thanks for the review.
 
-Because of this, the applied commit has no Signed-off-by. Its stored
-message ends with:
+ =C2=A0 We would prefer to keep pci_set_master() where it is. The command q=
+ueue
 
-    Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
-    Cc: stable@vger.kernel.org
+ =C2=A0=C2=A0 is very reliable, and under normal operation it does not leav=
+e any=20
+residual DMA
+ =C2=A0 behind, so there is no case where the device reports new DMA after =
+bus
+ =C2=A0 mastering is enabled. QP, CQ and EQ resources are likewise cleaned =
+up
+ =C2=A0 properly during release. If the firmware has already failed, that i=
+s an
+ =C2=A0 abnormal condition that cannot be recovered by reloading the driver=
+; it
+ =C2=A0 requires a power cycle.
 
-The first patch in the series, "netfilter: nf_nat: Fix stale outer UDP
-checksum on VXLAN encapsulated packets", has the same layout. Its stored
-message also ends at the Cc: stable line with no sign-off.
+ =C2=A0 I will update the commit message to add the missing descriptions.
 
-Documentation/process/submitting-patches.rst requires the author's
-Signed-off-by. Could both patches be resent with the Signed-off-by moved
-into the trailer block above the first '---', and the changelog left
-below it?
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217112931.303806-1-lvjunyu%40cmss.chinamobile.com
+ =C2=A0 Thanks=EF=BC=8C
+
+ =C2=A0 Xin
+
+>> +
+>> +	err =3D xsc_set_dma_caps(pdev);
+>> +	if (err) {
+>> +		pci_err(pdev, "failed to set DMA capabilities mask: err=3D%d\n",
+>> +			err);
+>> +		goto err_release_region;
+>> +	}
+>> +
+>> +	bar_base =3D pci_ioremap_bar(pdev, bar_num);
+>> +	if (!bar_base) {
+>> +		pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODNAME,
+>> +			bar_num);
+>> +		err =3D -ENOMEM;
+>> +		goto err_release_region;
+>> +	}
+>> +
+>> +	err =3D pci_save_state(pdev);
+>> +	if (err) {
+>> +		pci_err(pdev, "pci_save_state failed: err=3D%d\n", err);
+>> +		goto err_io_unmap;
+>> +	}
+> [ ... ]
+>
