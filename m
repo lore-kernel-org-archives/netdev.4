@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963392;
-	b=c0R3JKyiHFhswzU0r4MJGpMNC5y8I6PxUvNjd/74ffGx8/P3byr+7Faot3gWKg6Ry+AE
-	 /WrZSrr86ygTPuedhk4WcEEIvTUqYb7WAdRud4md+0GH1sl3vw28CBlySRP5iRNHO3a8r
-	 AGFrDQRtr3w91DGo/s1KNfyt15vEJjlR8hW4/48Wg0iuiatiHVlaGm7kwNOyiXCqW/86F
-	 pGzUhvtgxvGRotgwgl1mIrX6OfVFNyCQMj0NElsncSjYwduXVp/O+GgbrsSvFJkuwG7VX
-	 DHB7ADMMQvHX5C1WA9rUvr8HOFxbiXBAFFVyNdGnMpwZ0ZMaFu+ywQONHzZExUCQi3A==
+	t=1797963399;
+	b=rgychG3FRb0PLdWZtMTxrcdBRmgPcdyzNRPELKiV0muGmND+J2dS7KDqm6Ht2p/0jN4d
+	 1XJLpoaRGAUNjSGOAFACzISVbVyv6T7ntOgaYWdLXpJrMYTnZO3P6ZgkeGpwk1pHaFfbB
+	 6IIRpoeh74tT7qmqppV12iOd2ANNTwyBXk8T32ELdc+VXfyw6QDM77SdFpcIIKjlsL/8f
+	 8whsuWWxjZB6990jkEPs+7aSSgJ4aHO4l3WFjC+U8fSRNToVfWES4+iXbHxiHvFyB1kgj
+	 OzC5N0h6FSZV8/qsIrteDIRSLS/GIwqPGXyU/qwXMRd5bEKgaBVy4mwFvqroCHqVdBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963392;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Virus-Scanned:X-Virus-Status;
-	bh=4v8mi4W3qb+CiENGBnSJfb43TAh4L05pE47Q5zMqR0M=;
-	b=eI/0w14mC/Z9Pyb3rh1KzL9471+1qjaY0FL1MAedZJoHP/d5KoNmfLcYEE84Efu0+08E
-	 VTrLk9DUpge6kRIGMMXeN2R2rQqWvzWLxUw2lvsUYDCpTjEDF2fy3+ew5dVwALeAeA5Po
-	 rV6ozaIqEiEP2/lOttcIrhSOgDTsKzyUdlzT6RhHhLYR7MVkWVzN/FdxmdGo/I2hTUB2X
-	 dDBiIMOIfWL9DqYBDNeoUd0QXqugcgyAtp/m7o6mgVa4Vn8aZQhPp3BL+2GNd6SsNRJo7
-	 11dZYcZ5cDBT/tNTaODWeDrajHDO/FGuyonTin0P+gO9gWWtLT7CUO68adOX5fq+myw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963399;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=plh+ekmHnMyD8YTAcvc0PuXNG7WlI8hVIpSSuyM0sEw=;
+	b=uXRRU9blj7EgTg/qFwEd9Gd8aUmVRLWcDLX/D5EyBNQWThDWl3EiikJRhGCkdEsrNrkB
+	 ePXp/D5283BIK7g36hCmmXKCIOmvVlvSPpxGdd2V47eVyL+1UExqYgVMJ0qR+MUZMR+lO
+	 ZlrIskqIHNRkwLpMPxePtW8Lv3YFL2oiarzMxI/z1pv4QxHID1QmuuORqkv8IpSSNOUAD
+	 BfXHeTIcf/LTJx/89pGaWR3XUfRCuvUKzk2KPXfX1NCDbJGzilVVRguvVPH3W+nbb2ZwP
+	 UitQxaiNayVKgY+3UdH4mH1o32wAqD8bxZNN0mMz9JmA1E5vykGQ7xBSv4WpX6lUVEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=DpPvJifj;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=msCDbomu;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBD48606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBD48606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcRCBzVf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8291C606A333;
+	Tue, 22 Dec 2026 18:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=DpPvJifj;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=msCDbomu
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BMIFdMZ017689;
-	Tue, 22 Dec 2026 19:15:45 +0100
-Received: from [192.168.50.174] (unknown [160.80.96.8])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id D172C1202ED;
-	Tue, 22 Dec 2026 19:15:34 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1797963335; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4v8mi4W3qb+CiENGBnSJfb43TAh4L05pE47Q5zMqR0M=;
-	b=DpPvJifjdll8sYUdCzU4pM0HkLgQFCb25/QTWQWPopyJpZ4jOdU88AGRD0AndVXAhELV2c
-	GGyt2ZrXJvmtzQAQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1797963335; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4v8mi4W3qb+CiENGBnSJfb43TAh4L05pE47Q5zMqR0M=;
-	b=msCDbomu7sl44+hNQuAKea+IhH++nueew6HNek8KN5NcGqj9FYC5x+lUlxialS+TAgUs/w
-	s2JLHvWwXcy5mQ7452H/C+jXMsRqKw7fJ/O/viwYFOTfyNGUKt/qWlSgxe0gxoBz37tBId
-	lj5Hl18/O5s5CzB6YVu36AN/ZW2Jas3OwkXeHmt69gjxVL9oenJn1VpnULDRNOy/rBGYeY
-	A8Z0WE2R8S5WB4NAiMtx/zRPjuCPkdfZymOIHHgwydv75C2D2kbmzmUakwy6eXTaT9pgD8
-	gEVGcfVepacfx/k008gQbjpvWZT+zhNOg0cq/fMcRvis+nHcP/VyN+AIIhi8tw==
-Message-ID: <28320abf-cd89-41bf-b9f9-86a4c213a1dc@uniroma2.it>
-Date: Tue, 22 Dec 2026 19:15:34 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcRCBzVf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7CC51F000DA;
+	Tue, 22 Dec 2026 18:16:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797963398;
+	bh=plh+ekmHnMyD8YTAcvc0PuXNG7WlI8hVIpSSuyM0sEw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=VcRCBzVf4SXmUIGRl30sLAOgYDZzokOitDil94eGtGV2sWgegipi9A+yJ3ZRs/Szc
+	 +K2bEXIbV+ZU5f1ZMoEYKDDZIbYjMYdDvgTPDkAH28dSqJiBgOavMfeWJE2Okz1lyW
+	 8TT067t64XU6W235/2fpK7bjtJRVgEtTIQFSIV4ejovSLwqqF77KQA7QhudzvtCalZ
+	 YBzjEw5lOK3lyka5DiB6iE5LIdJ3pnyBoUuE/SAouWRt5gpKSXXGm6MV7744r7m5U6
+	 G7J8fElHiDnLvKAp3io0Q6x0cdeEUqn4zKJsTkGB5R3Slwlrcr9/XhBUdABAizvvty
+	 FRJgyiQgVIyrQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB9F3808236;
+	Tue, 22 Dec 2026 18:16:38 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,178 +53,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 2/2] ipv6: sr: check destination address during SRv6
- HMAC verification
-Content-Language: en-US, it
-To: Yunzhi Ke <1578597627@qq.com>, Andrea Mayer <andrea.mayer@uniroma2.it>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
-        Ido Schimmel <idosch@nvidia.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>
-References: <tencent_DADFAA718BBD8FC3999352E0425323411505@qq.com>
- <20261221035653.c1a4f50297b167de355f0de6@uniroma2.it>
- <tencent_D00567AD8090267C8205BE52E3197B0F4706@qq.com>
-From: Stefano Salsano <stefano.salsano@uniroma2.it>
-In-Reply-To: <tencent_D00567AD8090267C8205BE52E3197B0F4706@qq.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: ipa: Fix programming of QSB_MAX_READS
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179796339724.1050289.3659687903056901566.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 18:16:37 +0000
+References: <20261222085857.14297-1-d0b34y@gmail.com>
+In-Reply-To: <20261222085857.14297-1-d0b34y@gmail.com>
+To: DeeBumG <d0b34y@gmail.com>
+Cc: elder@kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stable@vger.kernel.org
 
-On 2026-12-21 09:27, Yunzhi Ke wrote:
-> Hi Andrea,
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Tue, 22 Dec 2026 03:58:57 -0500 you wrote:
+> ipa_hardware_config_qsb() builds the QSB_MAX_READS value from the QMB 0
+> and QMB 1 limits. When there are two QSB masters, the QMB 1 limit is
+> assigned with = and overwrites the QMB 0 fields, so the QMB 0 limits are
+> always programmed as 0.
 > 
-> Thank you very much for testing encap.red, l2encap.red, and NEXT-C-SID
-> on net and pointing out these regressions. I agree this patch is not
-> ready as-is, so I will drop it from v2 and follow up separately once we
-> agree on a design that preserves existing working configurations.
+> Use |= to combine the fields, as was done before the commit below.
 > 
-> Regarding your specific questions:
-> 
-> 1. "or at a different segment" in the commit message:
->     No, that wording was imprecise on my part -- thank you for catching
->     it. Since RFC 8754 section 2.1.2.1 intentionally excludes Segments
->     Left from the HMAC text, HMAC verification cannot prevent skipping an
->     earlier segment in the same authorized segment list. What I meant was
->     replaying a captured signed SRH with an arbitrary destination address
->     that does not match Segment List[Segments Left] (for example,
->     diverting it to an unauthorized End.DT6 SID or local address not in
->     the segment list). I will fix that wording.
-> 
-> 2. Wire compatibility of adding D/RESERVED to seg6_hmac_compute():
->     You are right that changing seg6_hmac_compute() unconditionally would
->     break interoperability with existing kernels using the draft-05 HMAC
->     text. Any change to include the D/RESERVED bytes would need to be
->     explicitly opt-in (for example, a per-key flag/attribute configured
->     via netlink, keeping the current draft-05 layout as the default for
->     existing keys).
-> 
-> 3. Preserving encap.red / l2encap.red and NEXT-C-SID:
->     Your testing highlights two constraints that make an unconditional
->     daddr == srh->segments[SL] check in seg6_hmac_validate_skb() too
->     strict for current Linux deployments:
-> 
->     - For reduced SRHs (encap.red / l2encap.red) with the draft-05 HMAC
->       layout, the first SID is omitted from the segment list and the D
->       bit is neither set by iproute2 nor covered by the HMAC. At the
->       first hop (SL == Last Entry + 1), a receiver using draft-05 HMAC
->       therefore cannot cryptographically distinguish a legitimate reduced
->       SRH from a replayed packet with SL raised to Last Entry + 1 and a
->       forged DA.
->     - For NEXT-C-SID (RFC 9800), once an intermediate node shifts the
->       argument into daddr without decrementing SL, daddr no longer equals
->       srh->segments[SL]; and as you noted, at the terminal SID (End.DT*,
->       End.DX*, or a local address) the receiving route may not even carry
->       NEXT-C-SID flavor metadata.
-> 
->     Also noted on the ordering in ipv6_srh_rcv(): a future check should
->     not silently preempt the ICMPv6 Parameter Problem returned for
->     SL > Last Entry + 1.
-> 
-> Before writing another version of this patch, what direction would you
-> prefer? For instance, would an opt-in mechanism (such as a per-key
-> RFC 8754 HMAC format flag that authenticates the D bit and enables the
-> RFC 8754 section 2.1.2.1 DA check, or an explicit strict verification
-> mode for non-reduced / non-NEXT-C-SID deployments) be acceptable, or do
-> you see a cleaner way to protect the DA while keeping mixed old/new
-> nodes working?
+> [...]
 
-Hi Yunzhi, hi all,
+Here is the summary with links:
+  - [net] net: ipa: Fix programming of QSB_MAX_READS
+    https://git.kernel.org/netdev/net/c/28180aece46c
 
-one comment on this point, on the specification side.
-
-For NEXT-C-SID, I think that the open issue is in the IETF documents
-before being in the code. As far as I can see, no RFC says how the HMAC
-destination address check works with the NEXT-C-SID flavor:
-
-- RFC 8754, section 2.1.2.1, compares the destination address with
-   Segment List[Segments Left].
-
-- RFC 9800 defines NEXT-C-SID: inside a C-SID container the destination
-   address changes at each C-SID, while Segments Left and the Segment
-   List do not. It does not say how the HMAC TLV verification works
-   with this flavor.
-
-- RFC 10094 (November 2026) updates that sentence of RFC 8754: the
-   destination address is compared with "the address created by mapping
-   from Segment List[Segments Left]". It does not define the mapping
-   for NEXT-C-SID.
-
-So an implementation has no text that says which destination address
-to expect after one or more NEXT-C-SID shifts.
-
-I plan to bring this to the IETF (6man and SPRING), so that the
-expected behavior is specified.
-
-About the direction for another version of this patch:
-
-1) The replay with a modified destination address is real: Andrea
-reproduced it. The question is how and when to address it.
-
-2) For NEXT-C-SID, I think that we should wait: the first step is to
-see how the IETF decides to update or extend the RFCs, so that what is
-not specified today gets specified.
-
-Until then, I think that the handling of HMAC traffic that uses
-NEXT-C-SID should stay as it is today.
-
-3) The above is only about NEXT-C-SID. Without the NEXT-C-SID flavor,
-the expected behavior is specified in RFC 8754, and I agree that, in
-principle, Linux should get there.
-
-Personally, I do not see this as urgent, because I am not aware of
-any production network that uses the SRH HMAC.
-
-Within a single SR domain, the HMAC is not used in practice. The
-domain is protected at its boundary (RFC 8754, section 5.1), and an
-attacker who can inject packets inside the domain can do much more
-than replay an SRH: the HMAC would be the least of the problems.
-
-That leaves the inter-domain case, and I am not aware of any real
-deployment of SRv6 across domains over the Internet.
-
-But I am genuinely interested to know if I am missing something. Do
-you have a use case or a deployment that uses the SRH HMAC? And if
-anyone else here is using it in production, please let us know.
-
-Any change in this code has a cost, so my opinion is that the
-community should first discuss whether it is worth merging.
-
-Assuming that it is, the open point is how to do it without breaking
-the configurations that work today, however few they are. I think
-that this is what you should focus on.
-
-FWIW, given how many configurations are affected, my suggestion is not 
-to send it as a fix for net. My personal preference is an RFC series for
-net-next (subject prefix "RFC net-next") that describes the design
-with its pros and cons, so that it can be discussed and tested before
-anything is applied.
-
-The RFC series should include the detailed results of tests with good
-coverage of the configurations that work today, also with nodes with
-and without the change mixed.
-
-Thanks,
-Stefano
-
-
-> 
-> Thanks again for the detailed review and measurements,
-> Yunzhi
-
+You are awesome, thank you!
 -- 
-*******************************************************************
-Prof. Stefano Salsano
-Dipartimento Ingegneria Elettronica
-Universita' di Roma Tor Vergata
-Viale Politecnico, 1 - 00133 Roma - ITALY
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-http://netgroup.uniroma2.it/Stefano_Salsano/
-
-E-mail  : stefano.salsano@uniroma2.it
-Office  : (Tel.) +39 06 72597770 (Fax.) +39 06 72597435
-*******************************************************************
 
