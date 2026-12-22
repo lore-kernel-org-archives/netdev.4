@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908081;
-	b=3jznyOLkICym9tWi+gCVDxXxwv1nX9O//2YKE3XNwyN1rtHuaVsoVHjdEXDpz8juPX6d
-	 7O3mbmvFgCpbZcX3uhMJP25JAkrp1abeeSe18kSHMPLcFCbXnNeqypoWswm6VvHdiemL5
-	 Ixwrl74tWYq1J8gF7nmqj2KZxhIeZmLL8L0w7yF0CJDvMb40uKBSWE9s4hy2NyWLP79uR
-	 E8mooYLDzJjY9QqWNjsEJ+sB8iDamoBBSBDyKDbfrVWXj2Eygr2uIA1F3vqpO3xS7nRe9
-	 /+EDW17L4EX0HiqYAfRxHPzgpWbBAjLE5h1Y6JAnPaLGNyOKqQI/DLbeMSQsB0PA+ZA==
+	t=1797908149;
+	b=lK8D7dyWBoslKbZgyJ24HMGXv/0X0o/cnmPY2HsMXoqUk9lkQEOVClDLh2bw8RQupII9
+	 EF8rteEqQu2dPYFh/3Iz5VHUd+ieSubjcTdZ1WyPCUcdRNR2cFLpAunoPwpZPaczhdPRU
+	 SesUozrp9Jpl1QcihqvEZp8j0kit6g4lVcHb4kbXZBtEWdT5q/M/rS8DPNCQewxyXeaqo
+	 Lydr/XyduIVM2jFqOjM8TpJ6apOj26J5a9lJKZUV8JMw1StQyxf8C/VGsN0iBY1XWVslA
+	 oXbgPV1rBy06CKtXsEMLIiSQp3xPt5DrY9RIT9VuPC0ljcG+EeFd7N2drp9Td0wPUqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908081;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2WndcXDS5cNflez5kRyE7cmXRGAnDqa14FnUB5ul9bg=;
-	b=WY+6KGeklTkptzTGkFvGXPhMCD/DEpqTXccw1OJBBbGlO+Gv/kGkNgoniAPQfNTlBeLK
-	 a1gsrISxdCkYkkvW2i6XfRHrbrPxRnu8+/4aBT9NfJBFjHj2NY71hPb4CanC32l/2TGi+
-	 DIfYaYUfRjPeEJY+sRNUOU1Qq75vMW8wIkdqCLutE+S76EQg1a7x4gKQSUHsB9UV9dvXh
-	 ekOrumuIO9oHGvZInL7zdz3DmDB75YZ40ez55li8VMHeOQpYg38/PU/RgIp0dTIUAPRrM
-	 B/8UeAGWotXqJEDLTAv8C5EYMp+JFfDd2jE4w/JIucCRfvKXFSV132JsMR0S1wsQ0qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908149;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8hGAgfoXs+Dm+nRVewXOzINuJRpNhtFkFGhb4XnA/2A=;
+	b=C1Bgo8wt9G7TO3za86s7tND67F2Ajkbz2q8SCUgordrYbZ3rk9DSDPxe7ubYKtOx407M
+	 vX+VcCt1spJomwtnmuikpBhkj4BwuH1JmLKCwg0ZAZvAKsRKwJUfYPnDi8eRP6/PyR3wk
+	 dZvvm5QZ5gpSyIBkNYzIaWiOhhivO1N+W3gKr3sdqme1kMb0opHUo0oqqvUEGv5qElxLb
+	 m5T32ZLAK0R+DoINCdCB5YUGHlcz/ATmo+nk0qoVhq3/HboIhqkjB2KVTAkJABjzmvbSj
+	 BQmrlFUzbFaNw7nhlpj6dDVAcC1uLAp6JwDLEh8xRugdOcU45MS7OT4odDfbcfp8IAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ovGZzIdQ;
-	arc=none smtp.remote-ip=95.215.58.7
-Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDdGqNhH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19741606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19741606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85887606A31A;
+	Tue, 22 Dec 2026 02:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ovGZzIdQ
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YoigthE9mhnK/i0bgrVQHNdB17KfwMCZRX4TVa4MnlE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797908079; v=1; x=1798512879;
- b=ovGZzIdQxLamJsNWhYiiecgxXFmuo/qtnsqdplrO+t3SNdjCC41bTHaKtgqTA/tAgHh9scQg
- AMcQJfmU1eCVKprCptUEGT56VCZHjEx+GEwjF9zGFsjG40EbXkPQgb1aCQSxUBRw/ZfRVPatJPz
- UwYM0bQd/jLLe3csQU32ShAs=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 641d157f446b365f;
-	Tue, 22 Dec 2026 02:54:38 +0000
-X-Mizu-Trace-ID: 641d157f446b365f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f294e08c-b290-41b8-a920-3962e45159bc@linux.dev>
-Date: Mon, 21 Dec 2026 18:54:34 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDdGqNhH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784291F000D9;
+	Tue, 22 Dec 2026 02:55:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797908149;
+	bh=8hGAgfoXs+Dm+nRVewXOzINuJRpNhtFkFGhb4XnA/2A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kDdGqNhHU30FEtuIE6vQ7jcdCC5LmkiOEGlcfRJMTGEbW+VOcz+ymn9DEj2s6ozZx
+	 tiHViUcJUxmDk3uqLtlBcfcCVozl/856SAdKGkgc2lCIJErog2xDDL3Uai6ofzfApy
+	 S5YYbD56FHlYgLseruCfTXw4LsIMMHACxuin+iGr1TqTKBi4qm790pOPPtyXjOpy2f
+	 nxmLiEQMXLXiKjg4RLmd3DuYHNWGuCZTNPotowk8xLX7lv0JOteffcUA43kXXhxkGI
+	 ltBCoqwhzfAzAlC2xlGZwtyw6F+dYtXgnyG/4Q0ydoWSxHq1+K9znTMOuoVnvOuKI9
+	 5Zp5Oe0kHyaSA==
+Subject:
+ Re: [PATCH net] net: ax88796c: validate the packet length from the RX header
+From: netdev-bot+sashiko@kernel.org
+To: guozh23@xiaopeng.com
+Cc: l.stelmach@samsung.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 22 Dec 2026 02:55:47 +0000
+Message-ID: <179790814795.3133.5017321889003442342@kernel.org>
+In-Reply-To: <20261218022406.136649-1-guozh23@xiaopeng.com>
+References: <20261218022406.136649-1-guozh23@xiaopeng.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,108 +63,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] forcedeth: call nv_disable_irq() outside np->lock in
- nv_set_loopback()
-To: Keqin Zhang <2024302183046@whu.edu.cn>,
- Rain River <rain.1986.08.12@gmail.com>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <179790171360.243262.2506138150114285040@whu.edu.cn>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <179790171360.243262.2506138150114285040@whu.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-在 2026/12/21 17:08, Keqin Zhang 写道:
-> nv_set_loopback() acquires np->lock with spin_lock_irqsave() and then
-> calls nv_disable_irq(), which calls disable_irq() -> synchronize_irq()
-> in atomic context with np->lock held. Meanwhile, the device interrupt
-> handlers (such as nv_nic_irq_rx()) acquire np->lock, causing a deadlock
-> if an interrupt is running concurrently on another CPU (as well as
-> sleeping in atomic context).
-> 
-> Move nv_disable_irq() before spin_lock_irqsave(&np->lock, flags) and
-> move nv_enable_irq() outside np->lock (including on the early-return
-> paths when loopback is already in the requested state), matching the
-> other configuration paths in this driver.
-> 
-> Fixes: e19df76a1113 ("net-forcedeth: Add internal loopback support for forcedeth NICs.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The direction looks good to me. Calling nv_disable_irq() while holding 
-np->lock is a real deadlock and sleeping-in-atomic issue, and moving 
-both nv_disable_irq() and nv_enable_irq() outside np->lock is a clean, 
-minimal fix.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Thanks a lot.
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Yanjun Zhu
+- [Medium] In drivers/net/ethernet/asix/ax88796c_main.c,
+  ax88796c_rx_fixup() gets a new drop path for frames whose header…
 
-> ---
-> Hi maintainers,
-> 
-> I noticed this potential deadlock while reviewing the code paths on
-> v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-> let me know if you prefer a different locking order or any adjustments
-> to the commit message or Fixes tag.
-> 
-> Thank you very much for your time and review.
-> 
-> Best regards,
-> Keqin Zhang
-> 
->   drivers/net/ethernet/nvidia/forcedeth.c | 7 +++----
->   1 file changed, 3 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/nvidia/forcedeth.c b/drivers/net/ethernet/nvidia/forcedeth.c
-> index f0218a0eab5c..e8e2aa34ddc4 100644
-> --- a/drivers/net/ethernet/nvidia/forcedeth.c
-> +++ b/drivers/net/ethernet/nvidia/forcedeth.c
-> @@ -4864,15 +4864,16 @@ static int nv_set_loopback(struct net_device *dev, netdev_features_t features)
->   	u32 miicontrol;
->   	int err, retval = 0;
->   
-> +	nv_disable_irq(dev);
->   	spin_lock_irqsave(&np->lock, flags);
->   	miicontrol = mii_rw(dev, np->phyaddr, MII_BMCR, MII_READ);
->   	if (features & NETIF_F_LOOPBACK) {
->   		if (miicontrol & BMCR_LOOPBACK) {
->   			spin_unlock_irqrestore(&np->lock, flags);
-> +			nv_enable_irq(dev);
->   			netdev_info(dev, "Loopback already enabled\n");
->   			return 0;
->   		}
-> -		nv_disable_irq(dev);
->   		/* Turn on loopback mode */
->   		miicontrol |= BMCR_LOOPBACK | BMCR_FULLDPLX | BMCR_SPEED1000;
->   		err = mii_rw(dev, np->phyaddr, MII_BMCR, miicontrol);
-> @@ -4895,19 +4896,17 @@ static int nv_set_loopback(struct net_device *dev, netdev_features_t features)
->   	} else {
->   		if (!(miicontrol & BMCR_LOOPBACK)) {
->   			spin_unlock_irqrestore(&np->lock, flags);
-> +			nv_enable_irq(dev);
->   			netdev_info(dev, "Loopback already disabled\n");
->   			return 0;
->   		}
-> -		nv_disable_irq(dev);
->   		/* Turn off loopback */
->   		spin_unlock_irqrestore(&np->lock, flags);
->   		netdev_info(dev, "Internal PHY loopback mode disabled.\n");
->   		phy_init(dev);
->   	}
->   	msleep(500);
-> -	spin_lock_irqsave(&np->lock, flags);
->   	nv_enable_irq(dev);
-> -	spin_unlock_irqrestore(&np->lock, flags);
->   
->   	return retval;
->   }
-> 
-> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+--
 
+net: ax88796c: validate the packet length from the RX header
+
+This commit adds a check in ax88796c_rx_fixup() that drops a frame when
+the packet length in the RX header doesn't fit into the received skb.
+This keeps print_hex_dump(), skb_pull() and pskb_trim() inside the
+buffer.
+
+> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/ethernet/asix/ax88796c_main.c
+> index 11e8996b33d77..5f7c1902152a9 100644
+> --- a/drivers/net/ethernet/asix/ax88796c_main.c
+> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
+> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local, struct sk_buff *rx_skb)
+>  	}
+>  
+>  	len = rxhdr->flags_len & RX_HDR1_PKT_LEN;
+> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
+> +		netif_err(ax_local, rx_err, ndev,
+> +			  "Invalid packet length %d\n", len);
+> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
+                                                 ^^^^
+
+[Severity: Medium]
+Should this drop be counted as rx_length_errors rather than
+rx_frame_errors?
+
+The uAPI kernel-doc for struct rtnl_link_stats64 in
+include/uapi/linux/if_link.h defines the two counters differently:
+
+  @rx_length_errors: Number of packets dropped due to invalid length.
+  ...
+  @rx_frame_errors: Receiver frame alignment errors.
+
+ax88796c_get_stats64() copies the per-CPU counter straight into the
+alignment error field:
+
+	stats->rx_frame_errors = rx_frame_errors;
+	stats->rx_crc_errors = rx_crc_errors;
+
+As a result, ip -s -s link would list these invalid length drops as
+frame errors, and its length column would stay at 0.
+
+struct ax88796c_pcpu_stats in ax88796c_main.h has no rx_length_errors
+field, so the fix would need to add one, increment it here, and set
+stats->rx_length_errors in ax88796c_get_stats64().
+
+A related gap predates this patch: ax88796c_get_stats64() never sets
+stats->rx_errors. The uAPI says rx_errors should include length, CRC
+and frame errors, so this new drop path is also missing from
+rx_errors.
+
+> +		kfree_skb(rx_skb);
+> +		return;
+> +	}
+> +
+>  	if (netif_msg_pktdata(ax_local)) {
+>  		char pfx[IFNAMSIZ + 7];
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218022406.136649-1-guozh23%40xiaopeng.com
