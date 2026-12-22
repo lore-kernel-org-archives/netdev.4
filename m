@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962395;
-	b=OqUtWMMCBHtK7a5VBRvbzxAcUWoVq6y1iYReVRHMCP5PJajVv71gUzjFH2uP1b8+OO4x
-	 KupWiIYZHb0m+SbSrVVYmoXQ+uP/PP5q4Wmpl17jfAhPeZp2FN6CBQpsT8Gbmdm8+dCuy
-	 QXPjnrKYvhMOMFoO1iAPYEXHeFU6TXX7d1Aa7OVAbgvII24y3CRcbYhwIrWOIJLhnkjLK
-	 4RyvEKPaYacLVSTGx+pwns3OqnSzH8+Kc9V03pajT/5CeZtnkzfBkR+FxPfyVIQgxb+xf
-	 RXbg3JP1sey4pRmcX7vKKzfncPlxxTV1aDUE4yrs/BPQe/BA2N704Drn3Elir8KKeTQ==
+	t=1797962411;
+	b=ElS6y7edKjrQ1N1TdXDi4exQdEJKwGpGEqco6F+CoD1VfVzqijGLp3DIyupyRzDzZGyT
+	 ZOYoJKzUAdBVJowV5O25vXFH6d8cufbLumlXugeXwDIV1F61mmfXiL7UCYzfzyFScyZ5U
+	 oIMj6BDNqF2qpUt6xrRzPOhary9auweLhEvWsmhR117X/2m1PEYC98D9bU7te4WJTDXG5
+	 vU5TX8JXPfYtyIaW2dlV7q6nAUa5WsMheiR/xfrLeL9lBVXDxbaUGG/MFKklaiRk6l50R
+	 F2s39F7CZNzJuDnhVkwuRmyNgDG1gP9kbi6R4/kPTIyKaT/yrPeiC9w/5m3U6G+1VFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=v/5VkNox4rw7JbqyUbj4INi/RlKJpiIBHayLB6yot7o=;
-	b=j7fLhEt6kSjMugQxCWHvOy2NRBTNEY2JYGMJD3AZ1KhsYdSbj8rprc8gHYpw2ysPGZou
-	 kIUDcQMrN7dscB1tY9wcS9rQbsZROlFZmVJKhnaAU2uAbU4DrCGztNzNj7T1R5DhVg3Yz
-	 1HR/munRtmcipjsTuPS+QybH4ICZE4S8pB21HdK7SxQ89JB2I0z9crxN1YamsMHkmMZBY
-	 jMrV89wMdV4UXwAMIdkZ7ZnYS75XDTpGpJ1B2ci3QGPCbJNm44Jw9cePeI+vCJyRm5wdU
-	 TQgR6RX3UX3ufGf082B9169TZKysfwid3z5+GOIDBGSZJGEWZwchM0rRRLnz23kZzCg==
+	bh=21Yvqigxh+D6KViMfF4jdik6Y6YHz7bdamrUq/nx2aA=;
+	b=lHsaJ9pDV8gUZXVDMxC+Eg18CWPLQnQCDO9UwnrMPFmczW7gBblzD7XngXbldXHJc2Sv
+	 qYlcKwbYB+D5zoEFw0uvYp2CeSTSEcahjXcR9M3rgDhm32eBqvzI8rTRJsq6qxqCiGEDX
+	 wLwtx5z/y3f9XamIoWAQUvmbDvQkpmqQlcqUMZ4wuiuXhYMQUB8pM3xAKoJHxgIwDNsw2
+	 LgeqkzpL2ZIuS25VqVciQ7tz+EHICGrjw5UJj0lwiBJwSdxSczCzuKBht6Y+zPYFqL/Hl
+	 BeLj79mr+67KhF1A1XPjjFd3Sv9XTdNf316/DHzSVe+JdDzN5b0PjQG4+8de5w7/EAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR8uY1hS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdTHQUh6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17368606A31A;
-	Tue, 22 Dec 2026 17:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D443E606A33C;
+	Tue, 22 Dec 2026 18:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR8uY1hS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BECB1F000DB;
-	Tue, 22 Dec 2026 17:59:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdTHQUh6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698741F00AE9;
+	Tue, 22 Dec 2026 18:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962394;
-	bh=v/5VkNox4rw7JbqyUbj4INi/RlKJpiIBHayLB6yot7o=;
+	s=k20260515; t=1797962411;
+	bh=21Yvqigxh+D6KViMfF4jdik6Y6YHz7bdamrUq/nx2aA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JR8uY1hSqlg0c2yGT7A1pfD9VfsEBIEfyQarFQTIEwKLHLhFfMZRquLO6DpA/yPmI
-	 Fg+AKTaIj6iqjpyBK9IHeN2ReiztJ14Ad9+zVmPA6kzIHUpB5px5v6jwvgJp7u10fJ
-	 d1wNadDcf4eabbFnnXs/ujOPjfTGUjdrC5p8JqtwCZLSMYIuRBjBAmI+6YBDSo/6Cy
-	 w6SMUNHR0KeHHzP/gyDBE96cyIq7+cp/dzHu3RCdq9j1un7STPFNGWa1NNH738BWlh
-	 E3DG0YhIN2pfQRWSstl74MIog6rbLDJ3QGWXUzdGJ9O+OAkq6V8oMlyKK82tK4xF/M
-	 RLp2a/P7DcetA==
+	b=GdTHQUh6T7tMi4wj/0bgWfmOigyXmfl7aY2wggpHho9Ld3seGdVL3QD5S5+TyDL65
+	 WLE5C+Bm3nVKknhI/wfN6ZrDrjXgH5Q8zzA38ZkyzJIqM8pm9Y+hlp6p1xXuH6YdEZ
+	 Kr9N496kjXVVAdYn6kuYm7A5tdqjvUOXljKMsDNgoMTdQW8LMFNXWBvJyB8uRQkWuf
+	 m9bqcO5bI/zr80x5pVpNf1rMji6G/2cFWDZOtr7wagAlSacEshZalOs6vM+tWA1Omp
+	 X/NHXnZ9E7CnXo4hOUamqDvAT/ad/86Hlr9vVHOe/65xlqrPPK/QWGH0i4H5D+Pind
+	 /RnRVOyFyufeQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
-	stable@vger.kernel.org
+To: James Sawyer <jamessawyer@outlook.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	netdev@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Daniel Suchy <danny@danysek.cz>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: Re: [PATCH 6.18.y] net: always set reason in sk_filter_trim_cap()
-Date: Tue, 22 Dec 2026 12:59:38 -0500
-Message-ID: <2026-12-22-1-daily-reply-0001@kernel.org>
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
+Date: Tue, 22 Dec 2026 12:59:52 -0500
+Message-ID: <2026-12-22-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220144814.1154-1-ndokutovich@gmail.com>
-References: <20261220144814.1154-1-ndokutovich@gmail.com>
+In-Reply-To: <DU4P194MB29710A8A79BF1334E5C887FFA7592@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <DU4P194MB29710A8A79BF1334E5C887FFA7592@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,17 +69,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 02:48:14PM +0000, Nikolai Dokutovich wrote:
-> [ 6.18.69 backported c78bcbd51976 as aef506d0978d ("net: change
->   sk_filter_reason() to return the reason by value") without this
->   prerequisite.  sk_filter_reason() then returns an uninitialized
->   drop_reason on success; sock_queue_rcv_skb_reason() can drop accepted
->   packets, breaking RAW ICMP/ICMPv6 receive.
+On Mon, Dec 21, 2026 at 10:12:01AM +0000, James Sawyer wrote:
+> Thanks. Could 5.15 and 5.10 take it too? Both have the bool
+> tcp_add_backlog() with the same skb_dst_drop(), so the same adjusted
+> backport should apply.
 
-Queued for 6.18, thanks.
-
-c78bcbd51976 ("net: change sk_filter_reason() to return the reason by
-value") is queued for 6.18 again, and this patch now goes in ahead of it.
+5.15 and 5.10 are end of life, so nothing is queued for them anymore.
 
 -- 
 Thanks,
