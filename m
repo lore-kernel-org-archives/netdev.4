@@ -1,66 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935284;
-	b=qh/067rIcJKw0I0lgxlCpyYfGHNy3n1OykibsBTZ55Ka9tqF7H7iL/U51AFEht8XzUXI
-	 653XvRc9pkb5m0G9eKRTLbPxxpn0UL+s0kXnviRPj5o09OAXrMO6eTX8ODJqC31GO+JkJ
-	 2BPM7fsLRF/zuaKxpEZ14bCJpHXgrgEgdMTdTIY8Gj3+HCK1TJfGWBNPxtFR+sO9+pUZl
-	 WfQHm+CyWVanGl7TbShDYBmbA4S9yWnws7XtyPycGLnWLxiy6BXFE1Ws3+TSLcG7kIeni
-	 brlep2G9pa8f6GXK7ZBV/EYb+JuLTbVV0Z+sc85ykJjBPdYqxG/OrIk/kXE+6BepYfA==
+	t=1797935293;
+	b=Rd05UtYsUnIe8RoA9rhoYbGPbKNvgXo0qpjLk3l/fjzVoR4xoyutDUaL0Wf7B5tzVLeY
+	 PHYih9JRvCaE36DvFyLInc33Dn12XWn+zytZpd0/dZE/NlAMEvtNe5E/2oXskAuJPEtLa
+	 n/Kfdp9ozqT+kBpj+745JyKAmuyicSlf31NwCoXLDDv9ANfb/93ehY2D38e/nNVrokola
+	 qlhRxHCaBbjACIJWg/6uMiTG4Mt/MgxKdXsZVlmzuslqW+nfGrmqYo61uVjzniel8oHM4
+	 3iZIKVfTDrqSpEraFd0ZvwBZfT5h+G9a6EypuS97w2SinVQzm78L3q4EBuOALDWYmwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935284;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Ynw7MMxBp6Ku1k5OUU+CqR1oEuDFjrpg04ZZDqCCXqo=;
-	b=CMjy3TIA9aICOBdab0EyVmH7Sj2f2hB5pBC48VP+rMZ30bsqxDGkIuLhxxkQVDH6+eIJ
-	 9jPUGTBNHbzke3IRLbkK+PesLsi0WnalvUZHrzRGIND73ea2nV2BAWMmp5kQUrTU+w3n1
-	 482MKeFTeVj5yJnj6iY7MWqOS1zjE65Xkp5VpvtEVhcKMAyTqHh/QIbjcXzls33Dx79cT
-	 Gb/MlglEKN++oc7JwWFCt8LLDgK8k6pzSGQac7Ic3/9KY+ftZoLET1WJE3p5CiQpPJbg8
-	 6Cdc6J9RayzPQzkpugDeXdf8Pa9u48guBk1vljqg1Oq+dGlQ7lf/6SJp1ps4Y7AeZAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ePJ9X9ClcHgZA7kbVdpI9IYArjIvaAprSuzz2MmxDHk=;
+	b=fenZUKVlVnOYughINuPNBtVVv+DJDuTI+s5D2F2VQB+bPHcsBKEoh/zJEQOiBlrLeLEs
+	 fP+F59rj4J02WHusgrUx6hMZYcy7fX6UbcO1wapLn/tnvv6CSeDJZfLOmMPxrmQHP7kzd
+	 tWBs8qaRzWzO20C3BiZ5VDa1z6WwDjAz1QnlQpnMKH/TseDiFyCC/QBYIqZ9l5ZtS2Iyv
+	 JsvucblfX2NhU7vHf4KdZOLV9OaJceouL+prVngt7SoBt/PBCQY8dld6EegWou+ZJRFH7
+	 q4aopy5LfZfuf/ctqZ+hOuRVNm7JvHTcUeJzEjOHw736AcaW0+/sK9Wi2B7/pGBfcHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LrbuLk+n;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTO1phQI;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E688D606A31A;
-	Tue, 22 Dec 2026 10:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E688D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F947606A334
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 10:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F947606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LrbuLk+n
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=Ynw7MMxBp6Ku1k5OUU+CqR1oEuDFjrpg04ZZDqCCXqo=; b=LrbuLk+n0XiyKanX222K2bh2DM
-	dW7uGUyw9FsFr9lK/7RpPI+mgHBubV4o/vvTZFQPzXtuj/PxWJ8vaNticiwgJLZeHjXSSVa39hba9
-	+A81lJkzB9285GUw3n0KD2aDT2ofQBFBlCsgVs5zDP3pkYymvIhOAfbDQLDmsFM1mWyQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfx60-006XxV-4o; Tue, 22 Dec 2026 11:27:52 +0100
-Date: Tue, 22 Dec 2026 11:27:52 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
-	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	hkallweit1@gmail.com, ratbert@faraday-tech.com,
-	marcello.bauer@9elements.com, linux@armlinux.org.uk,
-	tan.siewert@9elements.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	georg.hackel@9elements.com
-Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
-Message-ID: <51e8987c-a0a8-48ae-a938-044446d2270e@lunn.ch>
-References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
- <179787964766.3147.16663954144813611385@kernel.org>
- <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTO1phQI
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef4e8f1678so70739f8f.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 02:28:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797935291; x=1798540091; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ePJ9X9ClcHgZA7kbVdpI9IYArjIvaAprSuzz2MmxDHk=;
+        b=UTO1phQIOGrx5MK/KvdhQnTQRAjpJjj72icKwjCl/8uSCXKxUf9bGq5Fzaw+OMFqNF
+         Mp5P6wcQFDWCWOzj3i+f3uG0xmQKhcVx39f4uYWf4/D4bc4bKjCTcb9OeDqxD1nbwmhl
+         /ckygrve1caI5HMIbKXxCqzEBFGGVYygmfVTliiCdocA3augK1RKghe9IXa94PauVieD
+         wh9+GWrcwjSySaKpCtoOFZFFogu+r/PCCxIMQ+k6b0JDURPS/ioGXg3TTDFetkp+qUR0
+         1YbsMyUeFnVzypHnQC/0ZtQAG88xYeuJG7jKAd5OcVw0+fQq6AJpNtxnBpDrBFfOWLWW
+         H2GQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797935291; x=1798540091;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ePJ9X9ClcHgZA7kbVdpI9IYArjIvaAprSuzz2MmxDHk=;
+        b=KSBBkTPEJ6Xbmrl3eCwxXDJbXr2yCMwt7HWoEktKaJOCmrBP+KzyWL8lnyKa4+4uDE
+         MgqdlMQWCLLVbc90fBNvgHIM6eISgv0y5lKDYYY4DIge+yCKfdk9ZuOhNFwcDyj+4Atg
+         vCImKq5Iy191ZSUIcW0fNknBFV1RE3QSIcej9IiubSTxa01Yvzm9Xpn0XOa8sjPRbW2r
+         GepDhZxgfKTQS7E4Ia0eNvT38m9PZMTugtxLzjIsU6IniRLYOXG1bM+BRL49kH3ScwQI
+         QelZHop+wxQAAA4x0Uxh41v4n/DtUQIraQNCx1LIOOwJ5EJclfDlF5Uqy5w0y6Mk0ofn
+         Bwyw==
+X-Forwarded-Encrypted: i=1; AL+hErHdVIB8RGLfcuB0tKsVs9cATKTlCfDqAwpmb4sJHQuYTCWFFipUXCBM5D3z2TkTqYVbKDyFABY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElC7KpZN7uDcAHnvkIHU8gTMbyu4UwrmBX5IBvDoqb8X8ITI48
+	+0vJqWaW8rVTj4yfz7Pdld9FoEmMkheemh6OIU0v2hbN4iF9yMD54EUE
+X-Gm-Gg: AZFdTZd4mYDxPCEtS4lX8d7jyTpsoL68SNU07rRXvN2VfEBYgpRp/VI3BvZroD7x7AG
+	qEdkBY7A9s70/qbsuBfYYinZGjTqARPgXCu2amCdkc1Zr03FvTnGGV8nOCaJnS66r0CSqLZUOTj
+	sl1a/9krqqPa2t9LmoVdbGeFIDZtxoDU/P9IYDu9P0Guxx8jbL84EHnjpTQ0PotFnRSYQgL6uRx
+	mDeiHUP2nKPOLmOW3jYzNNULziF7386MTiZHARaxpv7qJedFLwY1aCzlkCbARpeYcNxHVkWn3/l
+	ol33RVIiQojU9HwPqU9ddsgvkxzWvFGWpsNoUdW28KyTw30sJgYpReBzgeVHsQQVtmzq4zh2EyZ
+	evHPQmB8uxrXerjM2kt+2udQZnCDH1DyZRLefA4Z1Q22mvd62+35b+2GmJqdLAAYQ7/YRjONhp2
+	f0AQKukUWjoU0PNVuqPnJpOyz28Hd5xRB7dEt/uOWYonjcreCZffD/bIZdyslhyJnY8h4Tpj8na
+	KkYc0EA1XfM9ixn9//4balB2k/MuaJMAt3C/CHgjVHuvE1FScaaLAyiV4tnZcKBEVhNqEAtiZ20
+	7ZvHF2i+jJi9pBpKleth+tN9XgszbCoDjhUyESxyDNiNxXj894UBNAh/u+HLwtUfuEXRFM3vPak
+	EDK64MD70QckX
+X-Received: by 2002:a05:6000:98f:b0:4ef:e29:397a with SMTP id ffacd0b85a97d-4effb76bb9cmr2856294f8f.1.1797935291187;
+        Tue, 22 Dec 2026 02:28:11 -0800 (PST)
+Received: from localhost.localdomain ([193.255.169.14])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm23036276f8f.59.2026.12.22.02.28.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 02:28:10 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: Dmitry Antipov <dmantipov@yandex.ru>
+Cc: David Heidelberg <david@ixit.cz>,
+	Jinning Zhang <25031212117@stu.xidian.edu.cn>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Haoli Zhang <26031212468@stu.xidian.edu.cn>,
+	oe-linux-nfc@lists.linux.dev,
+	lvc-project@linuxtesting.org,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org,
+	syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
+Subject: Re: [RESEND PATCH v2] nfc: nfcmrvl: fix skb leak in nfcmrvl_usb_nci_send()
+Date: Tue, 22 Dec 2026 13:28:06 +0300
+Message-ID: <20261222102806.95399-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261221135756.427301-1-dmantipov@yandex.ru>
+References: <20261221135756.427301-1-dmantipov@yandex.ru>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,27 +106,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> > If the reset also clears the PCS registers, would the management port
-> > keep reporting carrier at the old speed? Its PCS would stay at reset
-> > defaults until the external PHY link flaps.
-> 
-> It does not clear PCS regs. In the previous revision there was the same remark,
-> and I have checked that case on the board.
+Hi Dmitry,
 
-Maybe add a comment to the code, if there is not one already. Knowing
-the scope of a reset is something a human would also like to know when
-debugging issues.
+Both issues have already been addressed by the following commits in
+net-next:
 
-> Again, all boards "in the wild" are having two UMAC's (phy and ncsi).
+bf93be237fda ("nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors")
+301cd3d24c24 ("nfc: nfcmrvl: drop tx_in_flight when URB submission fails")
 
-That is not too strong an argument. Can you at least make a single
-instance design fail in an obvious way, an error message and return
--EINVAL?  That should keep the LLM happy, if you care about that, but
-also make it clear to whoever designs such a board that they have some
-work to do to get it working correctly.
+Your patch therefore no longer applies on top of net-next.
 
-	Andrew
+Could you check whether these commits also fix the issue reported
+by syzbot using its reproducer?
+
+Thanks,
+Bilal
