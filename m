@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917092;
-	b=B06GMKEL9TupgAJmPLaRzwCkUj2CtJvn4C4wearLSWAyiYHGA3m6ctODtH70DDS6RW3z
-	 Z3mofxluZOhTpU9R9XQJ9tvpEvUgNx00EVHHpCR47a3LLeWMbQZ8tBEdVBsW3xS9i9UXU
-	 dzUKqHl2a5GpuBIXAXA4lOtatUko790QrUhecXUvvUs6C2M7EIFJue81SjgpN9aoHHuGR
-	 HhTE6uRE1mxntIKUGmuNUDMDMdkfiPi8OdtUjY9Ab5WDjGXFWOc+F8SJts7MBjHmuaEUZ
-	 jDlgFRMHQMez2kmOQNszpRqxtM73h0bkhKB/8RXqRnK9Il544bYAtEv/pB2WMAwMbFQ==
+	t=1797917254;
+	b=Jm7lpQDZiuO1cdGbODXhP6HNyyQZYFpj4jLuprocqdTz4TXe2PriQQHj8Q6XF4yEhG6L
+	 irtFjmbLeNGsfBzh0BTALyi178xV1PKI/QBzGv9g7vn1rqXYfKMo9/P3OCeQStJeZ2sDN
+	 Nrxn0Yht0LDeWxtkYejElO91uDJfvrBD+fFlEiaAvLmFovGXaOrPwmkIpKZb30AkDMMdt
+	 2EE8HcMqZmTTHjQO8vdy9xD+9tpcvB5JuOgASPf5lZTVYpvkMaUXdM9YpaBz0pUh7qzE9
+	 xla5YckxGcHJetb61WXiI7A4X85cxu5yDzGuLEWicibxoSb+unRH6uckSFdluQuEHLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917092;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6D5H9zp5v6YNCLE+wRGKsoKK0qyTV8xB7UVgCvVDy9w=;
-	b=L4p5fIB38BoGR4pPgJ/rgoTY5g74upLdqt+nlvGvSEXZWfqOfS8TvfVVjhAwEyfKwFam
-	 mXqYUc7lodb4s/4eQjY5ztO9YXTCLv9RJslNnzPRfNnBL+6CVtaWfdSNQvKaQXhYafkAk
-	 z4jXOb2JtKuDCqwxaAXnGASVNNPO4TQiLAfOIhyjqdho1tqJbQRZWW/gkKEfP61kjozv0
-	 SkJfU0sAl/D2tobV0poQuQ+0l9msCIODV5pcubmabEnimNUQibKR4sTWHJDuhUf5Mzj6q
-	 /kYfL6kmAFr/Z2bRkV4hSLP9RB5JXW+1paj8HthUfK9r9I8Rw44Ffq8yM8EUX+6iGZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917254;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3LIBcAzvM6gGAmnbuJwYrwj/z19DmWo7vORwFw1QC7E=;
+	b=sLzWiwrs4p5To3DXLqJhdTCUVepxS+QJ9jum778MCQhjA6ORG//SpqGfIxhbzYXfAk/G
+	 B7uERZp/IeIOi2MzhvFC5bCvYYN2qfW3RCGnq8ITwvXG5AlmyBN0KEvlWkfAQkcR6Xhv4
+	 wm7DC5j5/ziQ65requljzzRqjCLP6jGNy7yEJItwqx/ap3at7aPdf6iUYlnaBLY9tl3Y9
+	 Wj7fQtfh/Z3U3z7sFcGfBtl+hzjw36+BTJJ0jvGdUgIhyh0tHCINk3Iwf1yqF2grd9qXv
+	 872m1FXbAra9/yxA77mC7kxf9XxK72jSyNZWfnAysyL0Lre7nJzsAUnBh2cJZPrYKcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjn3YISc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D53606A31A
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 05:24:51 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="S+7V4bA/";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85530606A31A;
+	Tue, 22 Dec 2026 05:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85530606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjn3YISc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E6F1F000D9;
-	Tue, 22 Dec 2026 05:24:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797917091;
-	bh=6D5H9zp5v6YNCLE+wRGKsoKK0qyTV8xB7UVgCvVDy9w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Yjn3YIScyybJfK7JelwRH4K8SmcVllXIpC6Eu32i23B3o08unrF5VXGRKkrA/u9zS
-	 Mc0SdAQQPN419aqH9SbFluiqFOe1RmZ5YKqng10TEIBgBa8qG9Uhrvg0AXftZAbRah
-	 asIqpDKuO58Pk8k46DVzNB4EbnCdBrqP4L9IVFSH7TD/WYus2Fo8996qS/z/t3Cq++
-	 7HMkVMxqg6B2fBzsKi2sW9f+rnUppK7Yv0p/IrtX89eRkxukhb+FIsKic4cDPtAAuP
-	 W+KvMi2YIuWEHBczrReYwQOIjdrsAEnv1WxueP/BHehyfk6P4Z7rC9ajxA5ibTUsBQ
-	 BXIhh0RqXhC9Q==
-Subject: Re: [PATCH net] net/sched: cls_api: erase block->ports using
- insert-time ifindex
-From: netdev-bot+sashiko@kernel.org
-To: xy@heapracer.io
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org
-Date: Tue, 22 Dec 2026 05:24:50 +0000
-Message-ID: <179791709044.3133.12810552203870425210@kernel.org>
-In-Reply-To: <20261218052448.2344143-1-xy@heapracer.io>
-References: <20261218052448.2344143-1-xy@heapracer.io>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=S+7V4bA/
+Received: by linux.microsoft.com (Postfix, from userid 1173)
+	id 0314A20B7166; Mon, 21 Dec 2026 21:27:33 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0314A20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797917254;
+	bh=3LIBcAzvM6gGAmnbuJwYrwj/z19DmWo7vORwFw1QC7E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=S+7V4bA/NYyGWT+6X74QW6gWA9nnoFZJ3m95lle7nIi0LCZBY3oSOIn6nlEW90gcL
+	 ftFIbyOPgLBBzLVtL9m+LOnrLdXLiOVBw4rb/ozacn3uLBCtgDC1J4fWcW2SEzR9Kv
+	 1NOj7P5SgG5vgMapoFUvIydWQXuRVVe/5onYmY/w=
+Date: Mon, 21 Dec 2026 21:27:33 -0800
+From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+To: Fan Wu <fanwu01@zju.edu.cn>
+Cc: netdev@vger.kernel.org, kys@microsoft.com, haiyangz@microsoft.com,
+	wei.liu@kernel.org, decui@microsoft.com, longli@microsoft.com,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+	kuba@kernel.org, pabeni@redhat.com, linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Song Li <songl@zju.edu.cn>
+Subject: Re: [PATCH net v5] net: mana: fix reset work race with device removal
+Message-ID: <ayoKRTQfejKzRunB@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20260927105243.592348-1-fanwu01@zju.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,137 +61,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260927105243.592348-1-fanwu01@zju.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sun, Sep 27, 2026 at 10:52:43AM +0000, Fan Wu wrote:
+> The reset service work is queued on the system workqueue and can
+> outlive mana_gd_remove(), which frees the GDMA context. It may then
+> dereference gc through the stale service work.
+> 
+We hit this race in testing on Azure MANA Direct VMs. An HWC timeout
+queued the reset work, and while mana_serv_reset() was in its
+suspend/resume window the host ejected the VF. Both paths tore down the
+HWC, and the eject path crashed:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+  BUG: kernel NULL pointer dereference, address: 000000000000002c
+  RIP: mana_gd_destroy_queue+0x58
+  Call Trace:
+   mana_hwc_destroy_cq
+   mana_hwc_destroy_channel
+   mana_gd_cleanup_device
+   mana_gd_remove
+   pci_device_remove
+   ...
+   hv_eject_device_work
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+So this is reachable in practice, not only by static analysis.
 
-- [High] The patch fixes the xa_erase() key, but it leaves the same bug
-  class it claims to close (walkers of block->ports dereferencing a…
+Do you plan to send a v6?
 
---
-
-net/sched: cls_api: erase block->ports using insert-time ifindex
-
-The patch stores the ifindex used at xa_insert() time in struct
-tcf_block_ext_info. tcf_block_put_ext() then erases block->ports with that
-stored key instead of the current dev->ifindex. This keeps a stale
-net_device pointer from staying in a shared block's ports xarray when the
-device's ifindex changes during a netns move before the Qdisc is destroyed.
-
-> diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
-> index bd0d635fe3fed..87336583352f1 100644
-> --- a/net/sched/cls_api.c
-> +++ b/net/sched/cls_api.c
-
-[ ... ]
-
-> @@ -1565,12 +1566,10 @@ EXPORT_SYMBOL(tcf_block_get);
->  void tcf_block_put_ext(struct tcf_block *block, struct Qdisc *q,
->  		       struct tcf_block_ext_info *ei)
->  {
-> -	struct net_device *dev = qdisc_dev(q);
-> -
->  	if (!block)
->  		return;
->  	if (tcf_block_tracks_dev(block, ei))
-> -		xa_erase(&block->ports, dev->ifindex);
-> +		xa_erase(&block->ports, ei->dev_ifindex);
-
-[Severity: High]
-This fixes the erase key. Can the walkers of block->ports still touch a
-freed net_device on the delayed destroy path, though? Nothing seems to wait
-for an RCU grace period between this xa_erase() and the final netdev_put().
-
-The commit message says:
-
-  "Because the Qdisc retains a net_device reference until after
-   ops->destroy() completes in __qdisc_destroy(), the entry is erased
-   before netdev_wait_allrefs_any() can release the net_device."
-
-That ordering holds. However, it doesn't cover RCU readers that loaded the
-pointer just before the erase.
-
-Here is the delayed path, where an unlocked filter request holds the Qdisc
-reference taken in __tcf_qdisc_find():
-
-qdisc_put_unlocked()
-  __qdisc_destroy()
-    ops->destroy()  (clsact_destroy / ingress_destroy)
-      tcf_block_put_ext()
-        xa_erase(&block->ports, ei->dev_ifindex);
-    ...
-    netdev_put(dev, &qdisc->dev_tracker);
-
-The rest of the destroy doesn't block for a grace period.
-mini_qdisc_pair_swap() only does RCU_INIT_POINTER() plus
-start_poll_synchronize_rcu(). __tcf_block_put() runs on a shared block that
-is still referenced, and tcx_entry_free() uses kfree_rcu.
-
-If the device is being unregistered at the same time, the waiter in
-net/core/dev.c does this:
-
-netdev_wait_allrefs_any() {
-    ...
-		rcu_barrier();
-    ...
-			msleep(wait);
-    ...
-		list_for_each_entry(dev, list, todo_list)
-			if (netdev_refcnt_read(dev) == 1)
-				return dev;
-}
-
-A netdev_put() during the msleep() lets the next check return the device.
-netdev_run_todo() then reaches netdev_release(), which frees it
-synchronously:
-
-	/* no need to wait for rcu grace period:
-	 * device is dead and about to be freed.
-	 */
-	kfree(rcu_access_pointer(dev->ifalias));
-	kvfree(dev);
-
-Meanwhile, tcf_blockcast_redir() and tcf_blockcast_mirror() in
-net/sched/act_mirred.c walk block->ports under RCU. They dereference the raw
-pointers without taking a reference:
-
-	xa_for_each(&block->ports, index, dev) {
-		if (index == exception_ifindex)
-			continue;
-
-		if (!dev_prev)
-			goto assign_prev;
-
-		tcf_mirred_to_dev(skb, m, dev_prev,
-				  dev_is_mac_header_xmit(dev_prev),
-				  mirred_eaction, retval);
-
-tcf_blockcast_redir() also holds dev_prev across a full tcf_mirred_to_dev()
-call.
-
-The normal unregister path looks safe only because
-unregister_netdevice_many_notify() calls synchronize_net() after
-dev_shutdown() and before dropping dev_registered_tracker. The delayed
-qdisc_put_unlocked() path has no equivalent.
-
-Would this need a synchronize_net() between the erase and the final
-netdev_put() on this path? Another option would be a tracked reference for
-each block->ports entry.
-
-The same window also seems to exist for a plain device delete before this
-patch.
-
->  	tcf_chain0_head_change_cb_del(block, ei);
->  	tcf_block_owner_del(block, q, ei->binder_type);
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218052448.2344143-1-xy%40heapracer.io
+Thanks,
+Vennela
+ 
