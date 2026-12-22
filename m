@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.134
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797950727;
-	b=HiT47Oau1qLSqRVPYHquXYKXmDO5M7sZZX1f7N3qKj1+1ABaHxVFcGHqxOXeyQtSKsvA
-	 wXWiK3OdIenkwvd/pnQJfR/arUwYPKyhswXwgXiBFnuq1sHKiJXLTGgi17j/pmo8UrqUV
-	 fhfo70HRxsa+1SZDcsLwPq2xuAlMeqeW3RgDqHH2rb/A3z+f33im6pCHUzySNiqnsQZQh
-	 DZjakZTSr37gLq+jj81ZSdSc9uMAwW80X270dzFD8oWJxsGD4EPd1CsPZ400JbjYtLE1t
-	 0vWzWcLZzQug3K+0mIGg0dh3jQNcsi77bR8FdWD2Vygt32UgJdzSZuUXZVr5w1pjovg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797950974;
+	b=1AbIcjTmGSbFldU+qHbhev4Ygl2dOFvFI2bIYEpuMJt6gBJKTPaOX4tPOpJTk3cvvr7s
+	 qVr3BZb2fs/B+8R86wicjg6EWXYJ4NSxq7bvSzGYlCHd4FUFLv1XNNK9e/vkwZZChPsLL
+	 MCTbzO12h6sOZ/2jOoaeqm7nOwpvOxg1wF0I4PIVJtGIoPu3PckiCXhjtIbn3HUkr7SXs
+	 a9Bnl9XUSKd/J55PXIJH3z/j+zZQkroSQAIhH2H1eZ+Q8AOwO09ykesCKeatFMlNGAUDZ
+	 BgUjzIWhWmWpr98nVN95mS0FEsbEhggQTW3KX6YmEbEquXr1FmgrQNwZbkehc2MpK9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950974;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
-	b=2xga2V+JBOiAzWGVWMrLSr/jP2MsV5tUuAHdB+fXBWrDtnoe/+nbsl/QFeCFbl8rxr5A
-	 1chBRJuaFQDp06DrjZb+9/vr68AZ9U6yoMXcdBj3JZlZif+e66UPs5ScpQTcvE545munr
-	 I9u6BFHctvKhGwM9nRZ/3pw8XLBZV+dUcYoxbgEgOr6Fw2St1oXnH6dhSar93UCkkoN2C
-	 5SGAY5x3IZVcKFwfDe6Q0pRlB0d4kFd/3P9sKfeYj/ZL7IbhTbpKPJn4OUkZMurS1P3L9
-	 70LNAMG8TyDZlJRqj/6arGsHJHpdQUlzblQJui9cZe8hGv4PURO+m6qniu1H728eFOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=suPl98Rz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.134
-Received: from mail-yx2-f6.google.com (mail-yx2-f6.google.com [74.125.224.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+	b=hhkcUIMMe/q5t6qQk8fkFeLkkuLBxHYmbs5ejVo35aBVkK2zUcZcSRKddDnnWG5L8gnn
+	 dBfYOv+8fWPUtEtnd5fhZkRif7FQZDMO7Bqs1AyjssV0a36yl3RfAyiop0sooEuh7ItlX
+	 r48ufgu9tcor61kW/wkZiXokk9NkdgT4Jjd4vW/aNvM0wxXRQWpdlw131mvvCdI/pFP+M
+	 DulI7GI2k3g0dDNLhQAonAaJuXclG5lgx3A8trFOgpMlT4ngyM1jMgnMC0FCai8YQySJ0
+	 WwhfYP15xxfqESmDDoKja9mzK3V2l8+0cXZUPU6VMPP3wWY2cULli8LvIs/YpESREjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ev1kkSVZ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=svBAuyRO;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B561606A695
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 14:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B561606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F365606A336
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 14:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F365606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=suPl98Rz
-Received: by mail-yx2-f6.google.com with SMTP id 00721157ae682-8b8e5ebfc0bso2329147b3.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 06:45:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797950725; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dJCdtq9AgLkZ9G0E7gu/PpuDwaB24UMtH8S3a/WRaWFlU3agtbxc6jwRxHgBboPk59
-         APgbuwq9y6bJLJM5CJ96wcv28Vsstz9eS1JiUbkbD8wT1Ski/kYBJEMeSlKzRq8cBcG4
-         Rv5Y+aq3i0qUUNV0I2lufhOSdAk7AMnSYJjYx3bd3E4XCoBaU80/XcpPA4l2Zr658OA5
-         HeZRp4f7YMKKSLUG3PlDzRn/wiH8G1h0I2uLyXReeUUGDxdWsqxdEvDRBLUgDv3WahvV
-         iVhwT0X/E8bMOCbMSXhJzvhTs10gnQevsdchaPjf9ktMrSVqOAm+fBS4ku7gPbimp8Aw
-         eBIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
-        fh=9q4uYVmealn7z4zSRRnLSvrfjHSfz5MmQTx/He5g6CQ=;
-        b=gzsVwxnb2gmY73EmIaTJzEmnY8fobS2JUHUo8gMBsjxvM8iow+YtBq/Mx5SgZ/eX7T
-         q3sskMSXBvzQxeTG+SKaURrM3zv/xWj7JvAI3YX0v4DksP/tt9FeeYMl4T1n80SKF+19
-         nsErmxoLvx9+BqPokhwpyw2x/jY5pg5Z6qY4pqECeCQljAiqQkxbDTYdzCEtEOoyFWxD
-         hO0Mr4e7rxsHTwlwJUVAhiPmylcz+DYEAHb4wLUc8CBBdWVpgwBD6sjGmslfyOiEbVTf
-         SRkV/S6zP2BmmvDWxGvtsFIbqh/EgoBWiMHXjQhNL4xFajFPUijSe0DpkNnjao/qDOtQ
-         vw7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ev1kkSVZ;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=svBAuyRO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797950972;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+	b=Ev1kkSVZTqcV1RhE2XbWvPLnrtFSGupnYZb644gZjKCMhqH+7LsPtbUVDrOSkBvVfcVFAP
+	3fnuipSJVOOUlKBDbMlmH+EoZWqFQWjJXHfpSzWwPkZPy4784S7Ytgq3gk8YrrRC/WiPJu
+	tTjJVr5grkWktyekldVdPqO5s3dyH00=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-447-3eUeaHdaO06Z3E_mcqPwAA-1; Tue, 22 Dec 2026 14:49:30 +0000
+X-MC-Unique: 3eUeaHdaO06Z3E_mcqPwAA-1
+X-Mimecast-MFC-AGG-ID: 3eUeaHdaO06Z3E_mcqPwAA_1797950969
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4effafc7e82so594775f8f.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 06:49:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797950725; x=1798555525; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
-        b=suPl98RzEKVkvWk1kvQYuXWqZdY0R1vdREVVRHdEZrUlVLjMi2Mc2KeGORS6QBbhqg
-         wR1+8qtkMdvyIA2aHFApox0Gzb4tee9icMtIk0Em/ZOr6jJhof+TjEqy3dgbj069+zy1
-         YcxeqkwV30crDqF/gbV4jVjH7XMMAp5Xsgyf7v3KxBkgzQHdsBf8EG5maBNZiitx2drV
-         /pSRbzPTEwgjLIwF2deSeCUDkLfYuEVage3NUtvuHYTmjd4KbqdlAh7RPcNzzyNnOLlE
-         3dCElTkGO2nwdtZNZVgjAbkJBSCm1XJA8XamyUZdIMp61viHnsErsMW9g93FF+RTivrD
-         hbJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797950725; x=1798555525;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1797950969; x=1798555769; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v9eFGjQf4Rz4m7IT9XJeA3Td7PT8UF76vVVwNuxeFiA=;
-        b=XmBZG+OduALBF8BfLAOr1gadg+1vGxm7tTbRL6Dzmhu9ZJd/Dwkwd0K02qS5GxTK6j
-         mdk1hjuoSBtdB0Y6Oh5TsMPM/vnSR3pM7dQ84sl4doinJFDIY7oULajJ2nHa/OoKZ4at
-         88jkBhf5dmiEIbLTrnkKseWGl/XqoulIDg4o7laJ8QkANk3lVBVuidkqYcoEmlJWu1j3
-         RSzOVjsS9zTnW4Q/8EIeuwtUg7IBcRm3aUI+OMFnpDYuSiwlcPSjhvHezj2Twmnp+3vY
-         tTEnV5BFP8kXZlx24ftH41a6WQf7wRaXNWTZguYVqmfGazeJe5Bs0SM4R9UcmPYXyB32
-         8HFw==
-X-Forwarded-Encrypted: i=1; AL+hErGD6l0reyE7Hs9kC1TDPp0STr0iZfScwn/vWx8qJ6m45fZPwLACjcVTOpL7WOyRiWg6d6csDwE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXNMoTSXjPMVfS8lknrkUReyOmYqeTZ8iujsCFpkFfMEqgT14L
-	4AGEjhAnlEed7DqfqiG+z66Wp66f+qMypR21O1lTNvXkDeLfZLjajMJE7ERBg6uESGahuGXgc24
-	NyhGqgrFTQqpD577l0CQ37D8IglhFMgU=
-X-Gm-Gg: AZFdTZfOar2dMzyhAo431ukvXCbAdu4hFY5Y7CA88olPY7pZLgZ3VGK5/BloWWmcrkf
-	NInuwEv9wOlbL0qODCA8VqIYsGpbXbQvfmtl4nravjnYQVOE5HVlJ6jczUJKCNN79XVPqh22nnZ
-	/SwsLE+qUpSgb47MBPPc/ZbTBpKippGvRz5hRE8PS4zhpb9daAia0sUrVYC3NSS6RlqEbSGXtm/
-	XNTYXLLS4+4ggAc/DKYSaifwn+gBcyOB9DvxOiI120PaaSjat5Etuwp8UCJLFPDQB79Ku55T09F
-	QCRW79odaXCnTpGJk+Aa3TzIuuMRCQdY6avf4nqJh6Xq96/SOKyWHcdTucxJ47aEJAqzHsAGRdY
-	ULO48HI7UsNf0iDmWxTXCKdZCzVcGFgRkuDl9EtkedI9O7W3qBy12YFzwS2k=
-X-Received: by 2002:a05:690c:3481:b0:8b9:228f:15d9 with SMTP id
- 00721157ae682-8b9228f1829mr1990277b3.13.1797950724905; Tue, 22 Dec 2026
- 06:45:24 -0800 (PST)
+        bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+        b=svBAuyROtLyGDGi47SDlGbYvEoLK+m5L+nCTo6PzEwoeB5O59MWcwVGxEl3vCYOdLn
+         7EvlbHuOdt1vD6goCYGXsgcXZyelcqblNji3snxnLFX9vFbBMb+b3O3LrrVGTqr1vot6
+         52tVIZv5wTH7crd6S5raCTiJGYC2MZpW01Td9LOZpPUFPRmOIWmVnJcVMPSIzMH17WX+
+         AK41HwTy2KAabyjGzzKkAgn4UAqAPM3VEiPRWjz7grJ24C7SmGpyyQhykZ82WqTu4+Fu
+         7yBRW6LJcx5d1Ejffq1Y/Vbhf85hVbW90o+L9ONBHqSVbX2zmd8LlRva0+ZTNVM2888W
+         3rDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797950969; x=1798555769;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+        b=DyFzLkY2ZX5Yg5ZB0tLhfErY6h6Keq4iQJY78/v2pt5fq7epIRZmUa6O5Voovfz8nC
+         guYd279O+w+WL3CgrOEWqWzM6Rxt2C7Mw1XH3D9KQQKgdDjJbQIpWBH8b/TsFHOEmGTN
+         00QyuOd475DYmWv86Kg9KVzzEoz0zFmSxlS90wYl57Tfa1OCKarB3QpfFLZP/jvEHn3l
+         vQ0/L4v5LVCOGg8Pe6S/zjIVWeBatXqLJK9tNJxTd2ZTBpp97p8ZYNp+hYSGhYxkC+Ti
+         opV2vU2M4NHkLkiYEHbCdXUivVTFZqv+kgHetthXVj+hEmIgo11I3uM4UifaKokiqPTn
+         3bpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpDXwCkUszQJtjyPFGJMjZ3CO7uNSqhzI0auLheDeYNHNzMorKK/OJWgwMfNBKc1dgIsWR3gw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHdVSqCUlwqbsJZeSYTnHQhibD1iBMMh3J7nnAv5m8QGpFSXMf
+	I1lt+KBZj6D31nnyWs0QgPOyVEF+9VEHmz8TOocMdnpedKAOJJLvCOksC4M7JzRRq0gVXUqFu+o
+	TK/r2CH6NW/GrqHq0v0I/mdiPdD5QSv5GNXttTcWbuLKn1r19cHhTCA4wTw==
+X-Gm-Gg: AZFdTZckF13+1ubwnV5cwxlATTtR9KdPgVcUfW8lDvYGsmwiXLMrevYAHka+cw5fK/O
+	oP7hxhhlZXr19eSTOwMpZA4IVbO4kMf8mSf/S2RP33SAu3C8P7jHBVB+0B3y/w4TVI/TU0BKP1+
+	A3AVKNixqW9FJIzjr+SULDk/3na7Cve0KlOL0EXEPLtaG7BQ2SjjX8rWDLVO/yt3DsoJc6pkvVM
+	RCjuR2ZPdshmLhOjoiyIwVTOQWKPKord+V/xHsWSniFZWSRLq+rvqnKUgYobZVd3atl4r4ZXkaA
+	uDd3FTJH7kGZDb/BdSLQwIPCYsBh5iP6Ih9lUHRMtFvNJsz9u6t2Drgwm684jyqnga3ubQgzoqM
+	CvBrVzjASGBWgDIEjDEP48+R3QJ/zFJhL4hSbaZMhLB/VWZFa34rIk6iM6x1kmIY/XsNMPn3Ri0
+	K5L8mxbgBriVhxHwrEf8V1ePen+BHlvafCqNsVQ9xzKioKOp+5Dppc244=
+X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr3883691f8f.26.1797950969323;
+        Tue, 22 Dec 2026 06:49:29 -0800 (PST)
+X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr3883650f8f.26.1797950968806;
+        Tue, 22 Dec 2026 06:49:28 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm24897172f8f.23.2026.12.22.06.49.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 06:49:28 -0800 (PST)
+Message-ID: <34e774c2-9807-4922-a569-286858575413@redhat.com>
+Date: Tue, 22 Dec 2026 15:49:27 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,100 +112,154 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044056.3893997-1-l1za0.sec@gmail.com> <179792726131.28453.10068065467947831204.b4-review@b4>
-In-Reply-To: <179792726131.28453.10068065467947831204.b4-review@b4>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 22:45:13 +0800
-X-Gm-Features: Aa3M54qJ5yvoALA16kXVSbKlO3keV7amwfMu23qjof6aQXrRtEtccZCnB56SYpw
-Message-ID: <CAAwbnpfhoL-grZtE+zy1CDPj2J7sduSutBhPC5kJwzqK+X3QbA@mail.gmail.com>
-Subject: Re: [PATCH] net: ena: report a generic reason for unencodable resets
-To: Gilad Ben Yakov <giladben@amazon.com>
-Cc: akiyano@amazon.com, darinzon@amazon.com, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	vadim.fedorenko@linux.dev, horms@kernel.org, itzko@amazon.com, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/3] vlan: fix MTU propagation over macsec
+To: xiaolinkui@126.com, sd@queasysnail.net
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ willemb@google.com, shuah@kernel.org, netdev@vger.kernel.org,
+ horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn,
+ netdev-bot+sashiko@kernel.org
+References: <20261214100406.2291385-3-xiaolinkui@126.com>
+ <179752346228.3147.2240246137327129296@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179752346228.3147.2240246137327129296@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 4:14=E2=80=AFPM Gilad Ben Yakov <giladben@amazon.co=
-m> wrote:
->
-> > The device control register has only four bits for a reset reason, but
-> > RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports =
-a
-> > normal reset to the device instead of an error.
-> >
-> > Map reasons that do not fit the device field to the existing generic
-> > reset reason. This retains a distinct driver-side reason while avoiding
-> > an incorrect normal reset report, without inventing a device protocol
-> > value.
-> >
-> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descripto=
-rs consistency")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> >
-> > diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/et=
-hernet/amazon/ena/ena_com.c
-> > index 9b14cddf4432..9f644f29fe66 100644
-> > --- a/drivers/net/ethernet/amazon/ena/ena_com.c
-> > +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-> > @@ -2381,6 +2381,11 @@ int ena_com_dev_reset(struct ena_com_dev *ena_de=
-v,
-> >               return -EINVAL;
-> >       }
-> >
-> > +     /* The device reset reason field is only four bits wide. */
-> > +     if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
-> > +                         ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
-> > +             reset_reason =3D ENA_REGS_RESET_GENERIC;
-> > +
-> >       /* start reset */
-> >       reset_val =3D ENA_REGS_DEV_CTL_DEV_RESET_MASK;
-> >       reset_val |=3D (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHI=
-FT) &
->
-> Hi Haocheng, Yihe,
->
-> Thanks for the report and the patch.
->
-> Agreed, this is a real issue. Reason 16 is shifted out of the mask, so
-> the device receives 0 (normal reset).
->
-> The device does have a way to carry reasons above 15: an extended reason
-> field, advertised through a device capability. We already handle this in
-> our out-of-tree driver. The driver splits the reason into two parts and
-> writes the upper part to the extended field when the device advertises
-> the capability. Only when the device does not advertise it does the
-> driver fall back to ENA_REGS_RESET_GENERIC. The change is in our public
-> amzn-drivers repository:
->
->   https://github.com/amzn/amzn-drivers/commit/7975b2ed3235b243d6d012c3ee4=
-9ce28f1a18381
->
-> With this patch, reason 16 is always reported as GENERIC, so the device
-> never learns the real reason, even on devices that could carry it.
->
-> Thank you for catching this and for sending a patch. We would prefer to
-> fix it with the complete encoding instead of the GENERIC fallback, so
-> that the device receives the real reason when it supports it. We are
-> preparing that change for upstream and will send it soon
->
-> Gilad
->
+On 12/17/26 17:04, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The new guard in vlan_dev_work()
+>    (net/8021q/vlan_dev.c:1099-1101), `if (vlandev->mtu > max_mtu &&…
+> - [Low] The updated VLAN_WORK_MTU comment in net/8021q/vlan.h:139 reads
+>    "clamp mtu to vlan_max_mtu(real_dev)".
+> 
 > --
-> Gilad Ben Yakov <giladben@amazon.com>
+> 
+> vlan: fix MTU propagation over macsec
+> 
+> This patch makes vlan_device_event() (NETDEV_CHANGEMTU) and vlan_dev_work()
+> (VLAN_WORK_MTU) use vlan_max_mtu(). As a result, a VLAN over macsec is
+> clamped to real_dev->mtu - VLAN_HLEN when the lower device shrinks. The
+> clamp is skipped when the lower device is macsec and the saturated limit
+> is 0.
+> 
+>> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+>> index c23704e2a04b9..a8eae98e11078 100644
+>> --- a/net/8021q/vlan.h
+>> +++ b/net/8021q/vlan.h
+>> @@ -136,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
+>>   /* netdev_work events propagated from the real device, see vlan_dev_work(). */
+>>   enum {
+>>   	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
+>> -	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
+>> +	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
+> 
+> [Severity: Low]
+> This isn't a bug, but the commit message says the comment was updated "to
+> match the new behavior". The new comment describes a clamp that always
+> happens.
+> 
+> vlan_dev_work() skips the clamp when vlan_max_mtu(real_dev) is 0 and
+> real_dev is a netif_reduces_vlan_mtu() device:
+> 
+>      (max_mtu || !netif_reduces_vlan_mtu(real_dev))
+> 
+> Should the comment mention that exception?
+> 
+>>   	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
+>>   };
+>>   
+>> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+>> index c51a6b9b12560..369aa3cf84e69 100644
+>> --- a/net/8021q/vlan_dev.c
+>> +++ b/net/8021q/vlan_dev.c
+>> @@ -1093,8 +1093,13 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
+>>   		}
+>>   	}
+>>   
+>> -	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+>> -		netif_set_mtu(vlandev, real_dev->mtu);
+>> +	if (events & VLAN_WORK_MTU) {
+>> +		unsigned int max_mtu = vlan_max_mtu(real_dev);
+>> +
+>> +		if (vlandev->mtu > max_mtu &&
+>> +		    (max_mtu || !netif_reduces_vlan_mtu(real_dev)))
+>> +			netif_set_mtu(vlandev, max_mtu);
+> 
+> [Severity: Medium]
+> Does this still leave the state the commit message says it fixes, "the
+> VLAN device keeps an MTU that the lower device can no longer carry", when
+> the macsec lower device is set to an MTU between 0 and VLAN_HLEN?
+> 
+> macsec_setup() sets min_mtu = 0, so something like
+> "ip link set macsec0 mtu 2" is accepted. vlan_max_mtu() then saturates to
+> 0 and netif_reduces_vlan_mtu() returns true. netif_set_mtu() is skipped,
+> so a VLAN at 1464 stays at 1464.
+> 
+> The commit message says there is "no meaningful clamp target" in this
+> case. But 0 looks like a valid target. vlan_setup() sets min_mtu = 0, and
+> vlan_dev_change_mtu() accepts new_mtu == 0 when vlan_max_mtu() is 0:
+> 
+> net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
+>      ...
+> 	if (vlan_max_mtu(real_dev) < new_mtu)
+> 		return -ERANGE;
+>      ...
+> }
+> 
+> vlan_newlink() already uses 0 for a VLAN created over the same macsec
+> device:
+> 
+> net/8021q/vlan_netlink.c:vlan_newlink() {
+>      ...
+> 	max_mtu = vlan_max_mtu(real_dev);
+> 	if (!tb[IFLA_MTU])
+> 		dev->mtu = max_mtu;
+>      ...
+> }
+> 
+> The mtu_limit_no_wrap selftest that goes with "vlan: saturate VLAN_HLEN
+> subtraction in the MTU limit" expects that.
+> 
+> So a VLAN created over macsec at MTU 2 gets MTU 0. An existing VLAN whose
+> macsec lower device shrinks to MTU 2 keeps 1464, and
+> vlan_dev_change_mtu() would reject that value with -ERANGE. Is this
+> difference intended?
+> 
+> Does this also change behavior when the macsec MTU is exactly 0? Before
+> this patch, vlan_dev_work() called netif_set_mtu(vlandev, 0) and
+> vlan_dev_change_mtu() accepted it, so the VLAN went to 0. With this patch
+> the VLAN keeps its old MTU.
+> 
+> The VLAN MTU never drops below the IPv4/IPv6 minimum, so the IP
+> configuration on the VLAN is not torn down. Routes keep pointing at a link
+> that silently drops full-size frames.
+> 
+> vlan_device_event() also has no matching exemption. Every
+> NETDEV_CHANGEMTU on the macsec device still schedules VLAN_WORK_MTU, and
+> vlan_dev_work() then does nothing with it.
+> 
+> The later patch "selftests: net: add VLAN over macsec MTU test" does not
+> change this. Its mtu_shrink_below_vlan_hlen case asserts that the VLAN MTU
+> stays unchanged.
+> 
+> Would it be simpler to drop the max_mtu/netif_reduces_vlan_mtu() guard and
+> always clamp to vlan_max_mtu(real_dev)?
+I think the above suggestion makes sense, even just to simplify the code.
 
-That makes sense. Using the extended reason field when supported is
-definitely a better
-solution than falling back to GENERIC, as it preserves the actual reset rea=
-son.
+Also I'm wondering if it would be simpler/cleaner just raise macvlan min_mtu?!?
 
-We'll leave this to your upcoming upstream change.
+/P
 
-Thanks for the clarification and for working on the complete fix.
-
-Best,
-Haocheng, Yihe
