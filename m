@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897631;
-	b=qbu0kwAWo0/lcHI/XX5wGQ9tsVpY87TGNY5Hwiy1NPpwMSgnOm+PGtxedUdbQxEaKXYY
-	 wSXfZbr8wVJHWwSn9VHT8IrFKKHgYi3HnoXQupDCgVJEYEWMhMqjvfPTFEDY6CkgAIzya
-	 eB0KgPuoekwjI1xRofSaHiytAUTXzv9XYes+2trfYmVuDYieNW4eLUF2pRzwI1o3AwJhO
-	 4klzW67iNn1QgQ4ahNUzoyET/RhYrNvRjCyxS3LrQhsS/qPLX0Bg7fskGMb6KCnDJL4Jl
-	 E9U3y7XW8azDya1r7t4aA2xIRtBr75yJ8fuf1sWFUJ2UmxeWHVFNonJKSn5pce/rVUg==
+	t=1797898532;
+	b=AGlQnr3bwgXjWD+h7mZdmbhlxDZUvIJaYrZwzin3qhXT/YHD5lA/l0mSpqHZ7TUDVLFs
+	 hF/8VpA72n3Rq9d9foiEl9w8NKXRjkl63SQd8hm4WhROxn0yWTm6Za+g0epaxmMN2xw0C
+	 O1+CgCUy/0GhZGcZf0as2wcVhNt3DZj+rGZ9T+9ROT75iPXjgB9U9UCi4Y7LrdfzjFssW
+	 qFNcbY+WHqr89tz6zTKbRAF0VoBHSlEDDRYxWWcYbveDflm1cv2zvdC8GS/spOzTYLZeg
+	 QbQAPEjtsgon3u7mBotoC4tGBY4w12Wf00frb5oWmaf0HcoRd8fIZfJyhF6/GdEGYWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897631;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ikn8B/j4dK/xNOY5sPtae5OeJVlkDe23k4ygMkx2YNo=;
-	b=V/s5AY8zzQCy+cItjiAaBbyQakBQN/tox6+yM1JctcsIX6cd1EadZVWAPIlENVzJDjIg
-	 06xYXeVRXQgpHK3y1vvihLAta/PH+pPsUwunJBKNpxX9y7vYcr8EXd+gVI+r9U1jZof+Z
-	 ZeVTiiRPXNDbFcTiySjLL3aIXCdXpSLfFoqKzscVrQTQUmkEibmjTSyr1zQ/dJsgj6wcC
-	 xkSdAHC22YajgnWFzsmpdVfUfIwBrc3ajIJ25LZyEcWcniQnKrEMJgqzGlkhcZHxaJANn
-	 DHnxrAv6dZ9Hd5XBpdMj8fmLawji4Morfcnb1/01QE77S4GSsK8tqdlpXwzmoEjuUkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898532;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BGsNzXG4mGeRR4LFUbMSyr3JMuFn8Hviz1KQIugumgk=;
+	b=HImRcojMy8HF+t0ZkeJNmCmTMtb2JkHKIhdWEKQfIHs/qr3LSFCP9wq/vqqlJL8JZhbU
+	 VBS1kMOE03NDECkrzh2jozBN0yLFITYMFi47yMdD1Do0qtAOM/VxmSeytm+WZHmtKb8SQ
+	 OIji4/yHWED/fOCMai5f3Cf6iA9HX+gyox4WWdKsPmVGTmioU0tDvbnSLy/ni39wYZlSc
+	 f7Mfx8+Tk9moCIY9+fAB1rs4KtlsHQVUdidgRTjOBvP5ApyK5sBvqKYZHcVoB13JNIGMA
+	 lUMgIpY1fDRHQCjgGD4ep+B0XElCRJroj7oSVb6WjpTdWxNQNXHBaE820F6bthqPWtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGJhiSkC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=OeCc8tlH;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB75606A68C
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0989F606A337
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0989F606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGJhiSkC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F7331F000DA;
-	Tue, 22 Dec 2026 00:00:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897631;
-	bh=ikn8B/j4dK/xNOY5sPtae5OeJVlkDe23k4ygMkx2YNo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jGJhiSkC0vcr8MYq8Yn20ake2FjNZYgD4b9IKHuxlagCp+Z7X2baWKlT4qPm5AvnW
-	 xYUXhd5WH1Zq3kZOaVgTBEBmvmFYsVnIQU7TXYhtlSq3cUSvvc1LkYo+AIuBfGtsXT
-	 HR0QocfgtA58FdEfT3FmzfBhPLfm1O6sv4q9CYHHfnbkZko4hZ0BWY/4AwldfEpTUW
-	 Dmb26BDycNQ3j837a7GBTv1/OdphHMKHYyAheu4WpkvVEBYv4QLGyLctorN9L7G1sx
-	 ni5Sa61qMeRX0MtZ4+jmSmzaPgd1rzTbDDJ9Uiz/d4YT7UY3Dq1tZ8+/AkBnkrYtCJ
-	 DZB8iBJ1vV2Xw==
-Subject:
- Re: [PATCH net v2 2/2] nexthop: fix NULL deref during IPv6 nexthop replace
-From: netdev-bot+sashiko@kernel.org
-To: jiayuan.chen@linux.dev
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, kuniyu@google.com
-Date: Tue, 22 Dec 2026 00:00:30 +0000
-Message-ID: <179789763015.3133.7315477285536405280@kernel.org>
-In-Reply-To: <20261220010018.162455-2-jiayuan.chen@linux.dev>
-References: <20261220010018.162455-2-jiayuan.chen@linux.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=OeCc8tlH
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so284113c88.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 16:15:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1797898531; x=1798503331; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BGsNzXG4mGeRR4LFUbMSyr3JMuFn8Hviz1KQIugumgk=;
+        b=OeCc8tlHMmmDA32t6sedvsd0qwJjJM8oOaGquHTyZLIKauF48wDsZqP98/HKNSeGgf
+         j7h+TRmkyJLz2izE6943L/ZUDp+K7BynrtTbI8aGW84MXqNchv2FBGUgo++PGoeyLDzz
+         tcbb+oyo/yYhrl/HUcDUs+jZfF7WuxXk0qePWi+i7Fj5VcovmGWUVw0WYZsUMe/xlu9G
+         3vOWZY1JhrzWRlFl2CFSvoQ9BFLJsYaVguYEifEgCkbGFTHmKtRIjKBmI5JNUi8h2v8l
+         f2g7wTy7Nv15yyuD4/ETV83ATQ6Lp5EMLQfyI5i8Lq7ucpy51u5xzyzdg3+WQBnh3bRu
+         x/+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797898531; x=1798503331;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BGsNzXG4mGeRR4LFUbMSyr3JMuFn8Hviz1KQIugumgk=;
+        b=r9zmFQ7/GPPnGDG+pY/UBBE9sTAt7XjBEmZCPcDv2gmBPFqews7HeBqE2SwDJkb7Yc
+         H6KmXADuCcGz1jwKfXgZBsbUYxy8VJ9fpdg3ve+maImZXNFPBmHdII51jZZOkpGF7v6z
+         OVKRDiDl3AOy8FSGnbBtbNBuH8y3FmJmbKoQrXphdU+qqd8b/81s0nNCk27f5dpgqwAB
+         UiGKN2SlJwMCX5kXl8z5sd7oViG3ZuP7jSbpE1RJsHlawknWY2omZFYA8nzYzkSY3hRC
+         fvE6oy+C6UzwNckMC3WrYO9W6bRcJZCoV3zVpWODX97tygLrmc/u6EgyvqudYn4O9bjo
+         tyuA==
+X-Gm-Message-State: AB4q+uELfGQAyCtSSBPIlXm56G0WfM3sXy9wKREQGqa2HqQHR9Y+VJst
+	nfCa7N1SoI2V4AyqGz2eXWBwyeaTvUUbIKxpvYFLeWj6wEdCMB6fjM/nVH1T3KpV8A==
+X-Gm-Gg: AZFdTZdfWkNn+SSH375uKtzw4DE94q6FDYOjKyKYxV0aO7DtWGe5iLbRqYxm8JmxaOI
+	LNSKj5bOM+H4PbRYSKoPkUNA4/SPY71qhHj9gXRYjgu0CcSz86VZ0nwMQNg1mi+LARiMJcF4w2X
+	sD/OPLMCtxVxwQKWOXLgCi2xx5GTNNuCMqKrpXfvv0Nv5vLCwkKkxWdoDD6ovJ7CWYJc+HBcqRy
+	bsEFEAMSARjv+Pdjt/CnlBpQkwIN7jUPbZMwEADj7kMdJ62b5QzA8tptm9pjajN5zMoHRu08A4a
+	bEG6k9VWCpiVLUb14Frc2FYGy8Rv0NEA74TlNJ5AdX64NzaOrIzLOBINwcK6fSW4zx03ifzZW0R
+	dH+Yk4sFTs+N4rvyAD0Ho7XCeDS6GHB/c+OuZYSPHgzjIsm1Q+TeOOlfasN2H04ECVCXUZLj/iP
+	/l0lshYOdVXa2oHeAlfmMLkGPzK8DeN0jx98TOqp6G6Ik9hT91Z10DVzt6F1J9DF6bCwcfEVtKb
+	wJG7FN6l+s0mkVAFAEVN8eSKa/4uUy9SBRny94VTSRU4c1/fIoLVEAdUqjdVHJwdvmz+/uElHXd
+	DBkWCedZIaSlQEyAFNnrggYFf3tlDbLLNN6D55Uia3ufEW1wKPB71vdVGA9pMQRY1xYb5AaiF9Q
+	ZRIaLzzW7Oya5
+X-Received: by 2002:a05:7022:b151:20b0:1b6:2c3a:ad25 with SMTP id a92af1059eb24-1c9b5de405fmr273876c88.8.1797898530951;
+        Mon, 21 Dec 2026 16:15:30 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm27741781c88.14.2026.12.21.16.15.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 16:15:30 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+f777b57e052ecd7e@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] vxlan: cap the headroom inherited from the lower device
+Date: Mon, 21 Dec 2026 17:15:22 -0700
+Message-ID: <20261222001522.2075833-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,158 +100,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+vxlan_config_apply() inherits the lower device's headroom without a bound.
+Stacking vxlan on vxlan is limited by MAX_NEST_DEV, but a bridge moves the
+value sideways: it pushes the largest port headroom onto every port, and
+veth mirrors it onto both ends of the pair.  A vxlan created on an enslaved
+veth and then enslaved to the same bridge therefore feeds its own lower
+device, so needed_headroom grows a fixed step per round with no nesting.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Once it approaches 65535 the 16-bit skb header offsets can no longer hold
+the reserve it asks for.  skb_reset_mac_header() and
+skb_reset_network_header() then truncate silently: packet_rcv() pushes
+64 KiB of unwritten skb headroom to an AF_PACKET reader, and
+neigh_resolve_output() passes a negative skb_network_offset() to
+__skb_pull(), whose unsigned int length advances skb->data ~4 GiB before
+eth_header() dereferences it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Cap the inherited value with ip_tunnel_limit_headroom(), which already
+guards the same computation in ip_tunnel_bind_dev(),
+ipip6_tunnel_bind_dev() and ip6_tnl_link_config(), and widen the
+accumulator so the sum cannot wrap before the cap applies.  The hint need
+not be exact: vxlan_build_skb() already calls skb_cow_head() with the
+headroom each packet requires.
 
-- [Medium] nexthop: premature and redundant synchronize_net() in
-  replace_nexthop()
-- [Low] The new guard in replace_nexthop() (net/ipv4/nexthop.c:2624-2625)
-  calls fib6_check_nexthop(old, NULL, NULL) and fib6_check_nexthop(new,…
+  BUG: unable to handle page fault for address: ffffed102543c001
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc6+ #32
+  RIP: 0010:eth_header (net/ethernet/eth.c:86)
+  Call Trace:
+   <IRQ>
+   neigh_resolve_output (net/core/neighbour.c:1632)
+   ip_finish_output2 (net/ipv4/ip_output.c:236)
+   __ip_finish_output (net/ipv4/ip_output.c:296)
+   ip_finish_output (net/ipv4/ip_output.c:324)
+   ip_output (net/ipv4/ip_output.c:437)
+   ip_local_out (net/ipv4/ip_output.c:131)
+   igmp_ifc_timer_expire (net/ipv4/igmp.c:870)
+   call_timer_fn (kernel/time/timer.c:1749)
+   __run_timers (kernel/time/timer.c:2375)
+   run_timer_softirq (kernel/time/timer.c:2406)
+   handle_softirqs (kernel/softirq.c:669)
+   __irq_exit_rcu (kernel/softirq.c:786)
+   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
---
+Cc: stable@vger.kernel.org
+Fixes: 0a35dc41fea6 ("vxlan: Add needed_headroom for lower device")
+Reported-by: co+f777b57e052ecd7e@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ drivers/net/vxlan/vxlan_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-nexthop: fix NULL deref during IPv6 nexthop replace
-
-This commit adds a synchronize_net() call to replace_nexthop(). It runs
-when the old nexthop can be used by IPv6 and the new one cannot. This
-waits for an in-flight IPv6 route delete that has already unlinked the
-route from f6i_list but still reads the nexthop for the delete
-notification.
-
-> diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-> index 42e55b5a755ee..829f5b4f7951f 100644
-> --- a/net/ipv4/nexthop.c
-> +++ b/net/ipv4/nexthop.c
-> @@ -2617,6 +2617,14 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
->  			return err;
->  	}
->  
-> +	/* An IPv6 route unlinked from f6i_list may still be in use, e.g. for
-> +	 * the delete notification. Wait for it before 'old' can no longer be
-> +	 * used by IPv6.
-> +	 */
-> +	if (!fib6_check_nexthop(old, NULL, NULL) &&
-> +	    fib6_check_nexthop(new, NULL, NULL))
-> +		synchronize_net();
-
-[Severity: Medium]
-Does this synchronize_net() run too early, and sometimes once too
-often?
-
-It runs before replace_nexthop_grp() and replace_nexthop_single() do
-their own validation. Those functions can still reject a replace with
--EINVAL in several cases:
-
-- old->is_group and new->is_group differ
-- the group types differ
-- the number of resilient buckets differs
-- the FDB status changes while the nexthop is in a group
-
-The replace notifiers can also veto it. In all of these cases 'old' is
-left untouched, but the caller has already waited for a grace period.
-
-That wait is not cheap here. rtm_new_nexthop() holds rtnl_net_lock(),
-which takes rtnl_lock(), so synchronize_net() always picks
-synchronize_rcu_expedited():
-
-net/core/dev.c:synchronize_net() {
-	might_sleep();
-	if (from_cleanup_net() || rtnl_is_locked())
-		synchronize_rcu_expedited();
-	else
-		synchronize_rcu();
-}
-
-So every rejected request of this kind sends IPIs to all CPUs while
-holding RTNL. RTM_NEWNEXTHOP only needs CAP_NET_ADMIN in the netns. A
-user inside a user namespace can therefore repeat an invalid replace in
-a loop and cause host-wide expedited grace periods and RTNL contention.
-One example is replacing an IPv6 nexthop with a group that has an IPv4
-member.
-
-For groups, replace_nexthop_grp() already waits after it publishes the
-new group:
-
-net/ipv4/nexthop.c:replace_nexthop_grp() {
-    ...
-	rcu_assign_pointer(old->nh_grp, newg);
-
-	/* Make sure concurrent readers are not using 'oldg' anymore. */
-	synchronize_net();
-    ...
-}
-
-So replacing an IPv6-only group with one that has an IPv4 or fdb member
-now waits twice under RTNL.
-
-For a single nexthop, replace_nexthop_single() used to swap
-old->nh_info with rcu_assign_pointer() and free the old info through
-call_rcu(). There was no synchronous wait at all. Now every IPv6 to
-IPv4 or fdb replace blocks on an expedited grace period, even if 'old'
-was never used by an IPv6 route. Batched replaces pay this once per
-nexthop.
-
-Could the wait be moved into replace_nexthop_single() and
-replace_nexthop_grp()? It could go after the checks and notifiers, just
-before the new nh_info or nh_grp is published. For groups, is there a
-way to avoid two back-to-back grace periods on the same replace?
-
-[Severity: Low]
-Will this emit false netlink_extack trace events on replaces that
-succeed?
-
-fib6_check_nexthop() reports its failures through NL_SET_ERR_MSG():
-
-net/ipv4/nexthop.c:fib6_check_nexthop() {
-    ...
-	if (is_fdb_nh) {
-		NL_SET_ERR_MSG(extack, "Route cannot point to a fdb nexthop");
-		return -EINVAL;
-	}
-    ...
-no_v4_nh:
-	NL_SET_ERR_MSG(extack, "IPv6 routes can not use an IPv4 nexthop");
-	return -EINVAL;
-}
-
-NL_SET_ERR_MSG() calls the tracepoint before it checks for a NULL extack:
-
-include/linux/netlink.h:
-#define NL_SET_ERR_MSG(extack, msg) do {		\
-	...
-	do_trace_netlink_extack(__msg);			\
-							\
-	if (__extack)					\
-		__extack->_msg = __msg;			\
-} while (0)
-
-The first call fails whenever 'old' is IPv4. The second call fails
-whenever a replace goes from IPv6 to IPv4 or to an fdb nexthop. In both
-cases the replace can still succeed, yet anyone tracing
-netlink:netlink_extack sees "IPv6 routes can not use an IPv4 nexthop"
-or "Route cannot point to a fdb nexthop".
-
-Before this patch, fib6_check_nexthop() was only reached through
-fib6_check_nh_list() when old->f6i_list was non-empty. So plain IPv4
-nexthop replaces never hit this tracepoint.
-
-Would it be better to test nhi->family, nhg->has_v4 and fdb_nh
-directly, or to use a helper that does not go through
-NL_SET_ERR_MSG(), so these false error events are avoided?
-
-> +
->  	if (old->is_group)
->  		err = replace_nexthop_grp(net, old, new, cfg, extack);
->  	else
-
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index d11028b37472..d3e219d8104e 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -4020,7 +4020,7 @@ static void vxlan_config_apply(struct net_device *dev,
+ 			       bool changelink, bool lowerdev_changed)
+ {
+ 	struct vxlan_dev *vxlan = netdev_priv(dev);
+-	unsigned short needed_headroom = ETH_HLEN;
++	unsigned int needed_headroom = ETH_HLEN;
+ 	struct vxlan_config *old_cfg;
+ 	int max_mtu = ETH_MAX_MTU;
+ 	u32 flags = new_cfg->flags;
+@@ -4061,7 +4061,7 @@ static void vxlan_config_apply(struct net_device *dev,
+ 	if (flags & VXLAN_F_COLLECT_METADATA)
+ 		flags |= VXLAN_F_IPV6;
+ 	needed_headroom += vxlan_headroom(flags);
+-	dev->needed_headroom = needed_headroom;
++	dev->needed_headroom = ip_tunnel_limit_headroom(needed_headroom);
+ 
+ 	old_cfg = rtnl_dereference(vxlan->cfg);
+ 	rcu_assign_pointer(vxlan->cfg, new_cfg);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220010018.162455-1-jiayuan.chen%40linux.dev
+2.43.0
+
