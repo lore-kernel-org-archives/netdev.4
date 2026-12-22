@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904512;
-	b=QGUaMLwl0g7s3QE1f68f4F5F7SLa2JjvRu+/oW149zrJNBN/PTvmkFVhKLiezJ/wIa/G
-	 kbxytEhC+EkSoWrl1L7YXfUm4JYLCNRnECecAD+gnAJaawQ/Nd+enuCleHNR1nO0LJ5Nu
-	 fLgEcqYYO1VY8q2sC89w+jtGofCA2YanPakvt3SYvJ4M/3ngDJ+KReQYeR2IVzJhHRfl7
-	 8GFgBj6XWm1jhi+r0EHHEKksRJ4OsXlr3kqr4jAXu/d76E0b8cojJKuUriU6SVnsRf2+o
-	 wVDNbI6ZeXMFXB7tAS9DnrYX+W9mO0sn/Fjkoh0Hky72jMPzKTqr1Mz9xsoccYOJ3vw==
+	t=1797904592;
+	b=CWgs8IYgV8UXWRDASZVDyJ8mXlsmexw2d7ysWtxwqNO4ZeoxD8Gi30gek+EfJ1V9jwHJ
+	 LKHGUtIzcY5SpQCPuhXMVIpD3DWYe9obhRjvQiWjGRgyJeHnUuYtctrN/9jqcUBgyKLbJ
+	 JmfrkEEzjYZUJ8m5RMWJg2Qr2AU+AFfF0xsIwGzOmuwVN2WtLexiAm2fgg1OQq2gAibmL
+	 rtTbAWjSpLamUoL8f5xKtgF/XxYOfk0p5OtlIkvMGtP+JsGAvNeWMv+uFN8Fu2fDdRLJ0
+	 1eGy44LcHMOS6Al1e+gBAcx076RmgchWfxNNO3zbFxYiI+PcdsvkN7Eh+iDtFArw9MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L9aIpqJX/Wlcse2hCL5Q4MXOz9SiuiPHDOWVn1GsmkM=;
-	b=NM17JgE6ofw3MxwD9GBotkdxNDjfNpcyFMm3qyK9DmNQSrKcw6lYWzYR7yCkuC2LZX8m
-	 ZpEVMG5jL8K5J7Nn3HvARp6rPm/pZmhr1RKmwT9ZdpDWkPT+JMdcqAI+hZy2MoJ8f90JX
-	 M9+4DA0vtAbKnwiDjGv/s+WhZZ/Jnjxx4mxozEvUuy9yGYTJ0FIezH1fUqa9JQcja7Eb9
-	 Z37KkTSAu7y/UN1bvlg/OWaWtQ9mvn6uoCP/s6wpl0jl2Y4JWrVXj/WChnfZkG5s2uwm3
-	 zlbyAeews9jLib91Hd3tTJ92vKS5k0WYmryq6UJmIxHuO2Ux61yEFrAxHffqzzNAZKA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GE5qzsPeIN8XhptqeJY/MN5CaJPnfr3tG9FbXGVQKN8=;
+	b=s+FO4Md5bkgZFwzkrsPQMSU2GyCFHm/IVOuLmppg/96hbNv/XYY/pxklhqyFitwdabKc
+	 poFlg663TWVdp8kne/MLN2VEVqEQnIBobK4JzzkpLdy7O6eZWX2CZf8veUb5pPhdbOcnY
+	 mioO2/0N2e8qxjQr0MVss2spPZ6J0rS2q9OMnSIgkw59EShpHqzVDFhkDQlX5qiY1ngne
+	 t9ZICDVDa4b0OHaLw1Gwjzj6n+jb5i+qx5Zuj6fxcZXWQvfVj10fiDQjbDIJ55qHAzL6C
+	 MBhICX0Mhfb7AFCG7+eWatFCb/0Qn9ROfwAdxvk32GOr44JReAnQCvDyxTgkAtK0T1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m/QlHCkN";
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPISDx9X;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28263606A68C
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28263606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7999A606A31A
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7999A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m/QlHCkN
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f554371927so4391055ad.1
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 17:55:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPISDx9X
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38adaf3b69aso248983eec.0
+        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 17:56:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797904512; x=1798509312; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L9aIpqJX/Wlcse2hCL5Q4MXOz9SiuiPHDOWVn1GsmkM=;
-        b=m/QlHCkN1dq5Vrz7sQTMD2Oim+avdxVMivSv+qtJUmoX869cHm1t6rcf2RPDLiS9/X
-         AJnvutBdcXBDYOC5gudptLNcz+C5Lx6k8tPjETrZ9w9B9gs05Of3dsUlkjmVNHaAed/R
-         Jv20ae78/AMA1MRmImFftDNZFXoZrL2Briqwo9ztq8qdlcbhqfpiQNki5rhVpKzLb7wE
-         SYedBdkATTJfbahdctzrNCtWVpyYlrlzJ6TmQAFIFKBEMcqwvDzJVB9qCZVMzHid9ciD
-         WnolWLl9R/USnD6iv31UIdHn6D1rCUQ/D4A14LpznlY43ajfLy6BE9SwSEHBKpCLDiaO
-         3JFg==
+        d=gmail.com; s=20260707; t=1797904590; x=1798509390; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GE5qzsPeIN8XhptqeJY/MN5CaJPnfr3tG9FbXGVQKN8=;
+        b=vPISDx9XW/7l8QrpRZFq6K4V2VE+UJf7/W3qHpaQ2eZO2RDUBKwfuXaxat9TeoIS3q
+         cF8HiB219yQHIDK/BrumZRRggZNEr99kUORmrxxrUNvlRm5cMXl3+YONGpvmkImBdBHh
+         MHgosmqCbj6x5+2MuOdaQXHB0zCxnGj3gMt8cABgKBPK5d3JAV1vX503I+W0eCSVMCm2
+         8M7lAX3HvkbDnoxhn9DHyzNRDaTayRRgPNlFYD9EC22qGhZ764T08YUnt5m6/IVsVdD/
+         t6aRaL/XlU47BkOyrgPP0ERY6UjAgo9jxabPZgDa64ZeeHN+rTHqNikcmeYZKruc6OvQ
+         4j2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904512; x=1798509312;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L9aIpqJX/Wlcse2hCL5Q4MXOz9SiuiPHDOWVn1GsmkM=;
-        b=NdKMibcE7tzuE1jaIPjgEsC3lpdwubZAhZhoc418eT+6z63B0V6El4OPfOwTN2YU9z
-         zZFWMPcwahWu3imBDKSn1TsWS9gQ+ZfCptXtIToKGZTAwEvqpJyT6Yr0bCC651AWdQdE
-         SiRH4JM3hFJoCiF2SfRSDMMnhhPzxMiDHLpiXFtDBI6r2r4Y5gRrZlqG/pi1N582O01L
-         qcpdEoyek2mf2KDlfB6S9aJ33oVeENnszOBQo5yeC0n6/e97EZcCzhB9AcFK/k95KkxY
-         84WcT1Av7el/vDEEUWsbgB8LxJVTli8dUxe8qHlzSwqvDW/3CEoGaVHnk4HsfT3S1Sdt
-         4IZg==
-X-Forwarded-Encrypted: i=1; AL+hErGDi3pz9w0hT8u/M2elcvKl/2utUkyQJOKEICqvVznA2QKakatDuK2mMQI28lmbEz/Q//UMWj4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHH346ZaDWR68WgMT+m2JfQlIrQaFxTJvQYvElMbIIJEg1t22yU
-	NO+9qO8HtU3V6F5d5R8Kjxa1PJM+TC8ZvkdZc5Hzn5SQg1a0Po3gOup+
-X-Gm-Gg: AZFdTZcG42m9ygnC0mfrSoGpJ6tBNONIv6Klz+Zyqk8E3DdtiVpR5G0Z4uEKb5Ckpl8
-	J5zrSKuIWpTUj2he/RyQSJXAD7/hnwyqPUWx08+rmN8SEzJmMhjG/J0lBjL92xafmep1MD1+Ixt
-	Hz/KK0NydYPQSEuwfFu4ysTGBv9htP66YWWqTv+L7z7qrPd7DE286o6Uz32BcZdBJvJhtmCOzxm
-	oqY6lIb5OSQxlwB63SVw6nBg3RkUeAtXMxCEhxYE8dZw+LI+ad1duULOIY/NX53oKOmtuHme3x1
-	W5ryJJwRqpO8p0a06pBi8LqvYdNJBIAihrozazAXqB1v4K/BSyPh3aMMcnGA974Ro+cnxe1jIJq
-	sFlMXcX93Plz6MCODOhgSu7XN17tnQ13y/24M5UAngz7yQ4/D0RD4hKuXAcJLY5qTJBd4oJS+0n
-	pF011k48B3EIjiBokH4eiR8tX9luY4JMqKacc3Li+N1NZJDhv8J7r+0hovUtDJwCuooJ9XPbDh8
-	xYNGmK6yV4FOgMkwkkBzbXbVk9BWAgxVyPWJJU+tRtLGyl2BMIi1WvUhtFNiahhRcoPKlZ0sgvV
-	TzuAqJUwucY/ish8gwOISuwL9ZdzDx60KCD4JKL/E9skikjzcWEZWFbBadDD5gK8ghj6Qe+EglJ
-	l5UH3ztw9/yvD6Vh+mLu07v8VfQlgb3cSR4lw3YMuVci1uKEPkVGCjuedfe2AGmVwVkz7E34yXy
-	vcfTY=
-X-Received: by 2002:a17:902:e811:b0:2f5:33bf:1f0e with SMTP id d9443c01a7336-2f77213c462mr2627495ad.13.1797904511584;
-        Mon, 21 Dec 2026 17:55:11 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm34880445ad.12.2026.12.21.17.55.10
+        d=1e100.net; s=20260707; t=1797904590; x=1798509390;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GE5qzsPeIN8XhptqeJY/MN5CaJPnfr3tG9FbXGVQKN8=;
+        b=D/By2qnkYBRGShaMqQYMXhYNlrGpH6Q4j5728S5Yre8fzAmDj3W2uG03XHdQRgvolk
+         /XpYaVF1DUU8fwUCTMaeN6805o7sR24G0oKzB3ojQSnwsAgeAA3/NeP+0sN10+IBN8aC
+         27GWXlf9RM7sktetptfe5b9evHduqgiR4A7u7cJTE9GeuqYVPh/gZ8rRhxEuel1/LiVd
+         lVrLrNhYSF/Y2LVjCNVVueLCzWplQf1bRvdPTHcefRC0rXZnvt/mrbpGyxtGE7EcmzoC
+         RzeBwY7ZQk6tBR32bWiEZL8E5bzmq1rg0KmNeh4HkjbLVw2DBiQlEsfF3Vuo4y+b+loS
+         gp/w==
+X-Forwarded-Encrypted: i=1; AL+hErHzKvEllDa74F0gAhofIJxhg+hF3jbmG8NmkvTkU96aARiHYBPlNCvHst+gSnuPff2c1U85n+o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdTIRZ4fTWsWojQgCR+5iczS1iU+pEqhsz8Ftc9Fodtoq7YDWw
+	9H69yEgSUN+/pniDWvwrvIgolksNov5LwJGSTdaq4p3T8fCQP4rOiUBu
+X-Gm-Gg: AZFdTZd/kN6rNGNFSKjdGw9raXWGBU6Mbg+6Cu9Jf2TT0F/obCjWEyIX3Si13OlAhfi
+	kyQXkQ1JIBpou66PGp1nHA8TnHXp0tMtWNVTTH/mUzwuhl0EvwskcSB+Ivot//YrfBZP0grsI/x
+	iT0iHB/ggTr3N5FqSyqMYsVG6dQYNPxNMzRs71qNOaS+lvUBzYfY+6Ys5uHb0SnPFA2NA+wAj6k
+	4B3v1QW8m+zKwqv32rcMoNRLc28u7IQn1/tTQTrJuwbEYb1N/sxqP2uwwRv4nwZFqLdD74Rbxb/
+	p02xzuNmLHPszlCXl5Lm5diEZD8rZcwtIzuu9T5kolFuVMpSriVx5zhCYUAX8JgZ83kD5BzRu7C
+	gETzwF3AthFKj8hn6d9Oqtx26qdw9neNm71zhweAam58ItuxdX0Cpy+lzlSQKpT+Cvw9Z+xIT4S
+	EnOYnZ/IlueQHIa8jhDyJVLqyr69hIQn3vOeUwqmMPZLwu18/SauPH2ZEPz6uezQLQPCF/vLSh7
+	Fr6iyTRVxbT2Aib0Hz4jiR3rRaK3sXiJkceVs1j1kJuVoiKhj3rCWsPzgL88zA0P2aEg94ozMZo
+	kmEofYrfafZwA3dgKIaItZyffFNmsu9CjG86/Cwl0NqDJXYRkhuioJ6uE4C6OnGh4vQPGMC2A/F
+	CIo0agwrDTb9qxoa0vsOrKBkx3XWtioIuzBzgvTDjIHRP+pR/qMSCH2JrPI0zv+iwx33h
+X-Received: by 2002:a05:7300:1481:b0:38a:42e6:fa9 with SMTP id 5a478bee46e88-38b23e5c3dfmr648036eec.27.1797904590287;
+        Mon, 21 Dec 2026 17:56:30 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm30703302eec.9.2026.12.21.17.56.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:55:11 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
+        Mon, 21 Dec 2026 17:56:29 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Wei Fang <wei.fang@nxp.com>,
+	Frank Li <frank.li@nxp.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: imx@lists.linux.dev,
 	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next v2 6/6] selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
-Date: Mon, 21 Dec 2026 17:54:17 -0800
-Message-ID: <20261222015417.4167978-7-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222015417.4167978-1-priya13swarn@gmail.com>
-References: <20261222015417.4167978-1-priya13swarn@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v5 0/3] net: fec: ptp: guard disabled PTP clock with tmreg_lock and preserve reload_period
+Date: Tue, 22 Dec 2026 09:56:21 +0800
+Message-Id: <20261222015624.1526804-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -121,355 +106,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For each of the previous patches, a program that reads a table at an
-index that is in bounds, and a near program whose index can be one past
-the end and that must stay rejected. Each table that is indexed is in
-its own .data.* section, so that the map is exactly the table and the
-rejected programs do not depend on the order of the variables.
+This series replaces fep->ptp_clk_mutex with fep->tmreg_lock, guards the
+remaining PTP register accesses when clk_ptp is disabled, disarms
+FEC_TCSR before gating clk_ptp, and avoids overwriting an active PEROUT
+reload_period when a PPS request fails.
 
-One accepted program of each of patches 1-4 is a socket program that
-also runs with CAP_BPF and without CAP_PERFMON, where it must be
-rejected for the same reason as without the series (Spectre v1). The
-stack one needs bypass_spec_v1 for its variable offset anyway.
+The initial clock-off register access and reload_period issues were
+found by source inspection with AI-assisted analysis.  During review,
+Wei Fang pointed out the atomic IRQ and hrtimer paths and clarified the
+i.MX WoL stop-mode and FEC_TCSR hardware behavior, and Sashiko flagged
+the shared-clk_ptp level-IRQ, delayed perout_timer, clock-off PPS
+disable, driver-removal PEROUT cleanup, and TCSR readback cases.
 
-- verifier_iterating_callbacks.c: the bpf_loop() index with nr_loops 64
-  and 65; the key of an array map with 64 and 65 entries, of a per-CPU
-  array, and of an inner array map without BPF_F_INNER_MAP; the key
-  loaded into the register that points to it; the key of an inner array
-  map with BPF_F_INNER_MAP, which must stay rejected.
-- verifier_ctx_rewritten.c: pkt_type (at most 7), vlan_present (0 or 1);
-  mark has no range, pkt_type may be above 1.
-- verifier_const.c: a .rodata table whose entries are all below 64, and
-  one whose last entry is 64.
-- verifier_var_off.c: four spilled scalars below 64, and one below 128.
+Changes in v5:
+- Patch 1/3: Document the prior 2022 spinlock conversion (b353b241f1eb)
+  and revert (01b825f997ac) in the commit message and carry Wei Fang's
+  Reviewed-by; no code changes from v4.
+- Patch 2/3:
+  * Poll only FEC_T_TMODE_MASK in fec_ptp_disarm_tcsr(), as TIE takes
+    effect immediately and only TMODE requires synchronization across
+    the 1588 clock domain (per Wei Fang).
+  * Add a comment on the !fep->perout_enable cancellation check in
+    fec_ptp_pps_perout() (confirmed with Wei Fang).
+  * Remove the unnecessary spinlock around the initial pre-publication
+    fep->ptp_present = true assignment in fec_ptp_init(), clarify in
+    comments and commit message that fep->ptp_present tracks local
+    channel/cleanup state (not PHC object lifetime), and keep the
+    existing fep->ptp_clock pointer handling.
+  * Consolidate teardown into a single-stage fec_ptp_stop_outputs()
+    helper (close admission, clear PPS/PEROUT state, disarm FEC_TCSR
+    under tmreg_lock, then cancel perout_timer) called both before
+    ptp_clock_unregister() in fec_ptp_stop() and on the
+    ptp_clock_register() error rollback path in fec_ptp_init(),
+    removing the duplicate pre-/post-unregister cleanup stages.
+- Patch 3/3: No code changes from v4; carry Wei Fang's Reviewed-by.
+- Link to v4: https://lore.kernel.org/all/20261215050030.1809001-1-shunsheng1218@gmail.com/
+- Link to v3: https://lore.kernel.org/all/20261210060936.3482778-1-shunsheng1218@gmail.com/
+- Link to v2: https://lore.kernel.org/all/20261207114906.2893788-1-shunsheng1218@gmail.com/
+- Link to v1: https://lore.kernel.org/all/20261207070110.2593457-1-shunsheng1218@gmail.com/
 
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
----
- .../selftests/bpf/progs/verifier_const.c      |  28 +++
- .../bpf/progs/verifier_ctx_rewritten.c        |  37 ++++
- .../bpf/progs/verifier_iterating_callbacks.c  | 180 ++++++++++++++++++
- .../selftests/bpf/progs/verifier_var_off.c    |  36 ++++
- 4 files changed, 281 insertions(+)
+Notes on scope and testing:
+Pre-existing PHC/IRQ/ethtool object-lifetime ordering in
+fec_drv_remove() remains out of scope for this series (to be handled
+separately, as agreed with Wei Fang).
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_const.c b/tools/testing/selftests/bpf/progs/verifier_const.c
-index e118dbb768b..6a54a2ef573 100644
---- a/tools/testing/selftests/bpf/progs/verifier_const.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_const.c
-@@ -95,4 +95,32 @@ int BPF_PROG(bprm, struct linux_binprm *bprm)
- 	return 0;
- }
- 
-+const volatile __u8 entries_below_64[16] = {
-+	3, 61, 4, 1, 59, 9, 2, 6, 53, 5, 8, 47, 7, 0, 33, 12
-+};
-+
-+const volatile __u8 entry_64[16] = {
-+	3, 61, 4, 1, 59, 9, 2, 6, 53, 5, 8, 47, 7, 0, 33, 64
-+};
-+
-+__u8 table_64[64] SEC(".data.table_64");
-+
-+SEC("socket")
-+__description("rodata: read at a variable offset gets the range of the entries")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv
-+__msg_unpriv("invalid access to map value, value_size=64 off=255 size=1")
-+int rodata_var_off_range(struct __sk_buff *skb)
-+{
-+	return table_64[entries_below_64[skb->len & 15]];
-+}
-+
-+SEC("tc/ingress")
-+__description("rodata: read at a variable offset, one entry too large")
-+__failure __msg("invalid access to map value, value_size=64 off=64 size=1")
-+int rodata_var_off_large_entry(struct __sk_buff *skb)
-+{
-+	return table_64[entry_64[skb->len & 15]];
-+}
-+
- char LICENSE[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c b/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
-index 5feba7e1af7..55f72d73f0c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
-@@ -57,4 +57,41 @@ int skb_merge_loads(struct __sk_buff *skb)
- }
- #endif
- 
-+__u8 ctx_table_8[8] SEC(".data.ctx_table_8");
-+__u8 ctx_table_2[2] SEC(".data.ctx_table_2");
-+
-+SEC("socket")
-+__description("ctx: pkt_type is at most 7")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv __msg_unpriv("unbounded memory access")
-+int ctx_pkt_type_range(struct __sk_buff *skb)
-+{
-+	return ctx_table_8[skb->pkt_type];
-+}
-+
-+SEC("socket")
-+__description("ctx: vlan_present is 0 or 1")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv __msg_unpriv("unbounded memory access")
-+int ctx_vlan_present_range(struct __sk_buff *skb)
-+{
-+	return ctx_table_2[skb->vlan_present];
-+}
-+
-+SEC("tc")
-+__description("ctx: mark has no range")
-+__failure __msg("unbounded memory access")
-+int ctx_mark_no_range(struct __sk_buff *skb)
-+{
-+	return ctx_table_8[skb->mark];
-+}
-+
-+SEC("tc")
-+__description("ctx: pkt_type may be above 1")
-+__failure __msg("invalid access to map value, value_size=2 off=7 size=1")
-+int ctx_pkt_type_past_table(struct __sk_buff *skb)
-+{
-+	return ctx_table_2[skb->pkt_type];
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c b/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c
-index 45ed4487ca7..973842a787c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c
-@@ -956,4 +956,184 @@ int array_park_map_value(void *ctx)
- 	return 0;
- }
- 
-+__u8 loop_table[64] SEC(".data.loop_table");
-+
-+static int loop_table_cb(__u64 idx, __u64 *sum)
-+{
-+	*sum += loop_table[idx];
-+	return 0;
-+}
-+
-+SEC("socket")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv
-+__msg_unpriv("math between map_value pointer and register with unbounded min value")
-+int loop_index_below_nr_loops(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* bpf_loop() calls loop_table_cb() with idx 0 .. 63 */
-+	bpf_loop(64, loop_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+SEC("?raw_tp")
-+__failure __msg("invalid access to map value, value_size=64 off=64 size=1")
-+int loop_index_past_table(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* idx 64 is past the end of loop_table */
-+	bpf_loop(65, loop_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} array_64 SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 65);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} array_65 SEC(".maps");
-+
-+static int key_table_cb(struct bpf_map *map, __u32 *key, __u64 *val, __u64 *sum)
-+{
-+	*sum += loop_table[*key];
-+	return 0;
-+}
-+
-+SEC("socket")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv __msg_unpriv("unbounded memory access")
-+int array_key_below_max_entries(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* the key of an array map with 64 entries is below 64 */
-+	bpf_for_each_map_elem(&array_64, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+SEC("?raw_tp")
-+__failure __msg("invalid access to map value, value_size=64 off=64 size=1")
-+int array_key_past_table(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* key 64 is past the end of loop_table */
-+	bpf_for_each_map_elem(&array_65, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+/* The key is loaded into the register that points to it */
-+static __naked __noinline __used void key_same_reg_cb(void)
-+{
-+	asm volatile (
-+	"w2 = *(u32 *)(r2 + 0);"
-+	"r1 = %[loop_table] ll;"
-+	"r1 += r2;"
-+	"r0 = *(u8 *)(r1 + 0);"
-+	"r0 = 0;"
-+	"exit;"
-+	:: __imm_addr(loop_table)
-+	: __clobber_all
-+	);
-+}
-+
-+SEC("?raw_tp")
-+__success
-+int array_key_same_reg(void *unused)
-+{
-+	bpf_for_each_map_elem(&array_64, key_same_reg_cb, NULL, 0);
-+	return 0;
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} percpu_array_64 SEC(".maps");
-+
-+SEC("?raw_tp")
-+__success
-+int percpu_array_key_below_max_entries(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	bpf_for_each_map_elem(&percpu_array_64, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+struct fixed_inner_array_64 {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} fixed_inner_array SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY_OF_MAPS);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__array(values, struct fixed_inner_array_64);
-+} fixed_outer_array SEC(".maps") = {
-+	.values = { [0] = &fixed_inner_array },
-+};
-+
-+SEC("?raw_tp")
-+__success
-+int fixed_inner_array_key(void *unused)
-+{
-+	__u32 zero = 0;
-+	__u64 sum = 0;
-+	void *inner;
-+
-+	/* without BPF_F_INNER_MAP every inner array has 64 entries */
-+	inner = bpf_map_lookup_elem(&fixed_outer_array, &zero);
-+	if (!inner)
-+		return 0;
-+	bpf_for_each_map_elem(inner, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+struct inner_array_64 {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(map_flags, BPF_F_INNER_MAP);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} inner_array SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY_OF_MAPS);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__array(values, struct inner_array_64);
-+} outer_array SEC(".maps") = {
-+	.values = { [0] = &inner_array },
-+};
-+
-+SEC("?raw_tp")
-+__failure __msg("unbounded memory access")
-+int inner_array_key_unbounded(void *unused)
-+{
-+	__u32 zero = 0;
-+	__u64 sum = 0;
-+	void *inner;
-+
-+	/* BPF_F_INNER_MAP: the array at run time may have more entries */
-+	inner = bpf_map_lookup_elem(&outer_array, &zero);
-+	if (!inner)
-+		return 0;
-+	bpf_for_each_map_elem(inner, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_var_off.c b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-index bc45adafca3..c9032a0787d 100644
---- a/tools/testing/selftests/bpf/progs/verifier_var_off.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-@@ -19,6 +19,42 @@ struct {
- 	__type(value, long long);
- } map_array_8b SEC(".maps");
- 
-+__u8 var_off_table[64] SEC(".data.var_off_table");
-+
-+SEC("socket")
-+__description("stack read at a variable offset gets the union of the spilled scalars")
-+__success
-+int stack_var_off_spilled_union(void *ctx)
-+{
-+	volatile __u64 v[4];
-+	__u64 x = bpf_get_prandom_u32();
-+	__u32 i;
-+
-+	v[0] = x & 63;
-+	v[1] = (x >> 6) & 63;
-+	v[2] = (x >> 12) & 63;
-+	v[3] = (x >> 18) & 63;
-+	i = bpf_get_prandom_u32() & 3;
-+	return var_off_table[v[i]];
-+}
-+
-+SEC("socket")
-+__description("stack read at a variable offset, one spilled scalar too large")
-+__failure __msg("invalid access to map value, value_size=64 off=127 size=1")
-+int stack_var_off_spilled_large(void *ctx)
-+{
-+	volatile __u64 v[4];
-+	__u64 x = bpf_get_prandom_u32();
-+	__u32 i;
-+
-+	v[0] = x & 63;
-+	v[1] = (x >> 6) & 63;
-+	v[2] = (x >> 12) & 127;
-+	v[3] = (x >> 18) & 63;
-+	i = bpf_get_prandom_u32() & 3;
-+	return var_off_table[v[i]];
-+}
-+
- SEC("lwt_in")
- __description("variable-offset ctx access")
- __failure __msg("variable ctx access var_off=(0x0; 0x4)")
+Build-tested after each commit on x86_64 and arm64 with W=1 and
+KCFLAGS="-Werror".  fec_ptp.c was verified in QEMU x86_64 (KASAN +
+PROVE_LOCKING) using a simulated MMIO, clock-gating, shared-clk_ptp,
+and level-IRQ harness covering PPS/PEROUT clock-off/reopen, WoL
+suspend/resume, delayed/immediate PEROUT during fec_ptp_stop()
+(rejected with -EOPNOTSUPP), failing ptp_clock_register() rollback with
+a concurrent delayed PEROUT callback, and TMODE-only disarm polling;
+fec_main.c was compile-tested and reviewed by inspection, and the series
+has not been tested on physical i.MX hardware.
+
+Assisted by AI (Claude/Gemini); reviewed by the author.
+
+Yaohan Li (3):
+  net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+  net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+  net: fec: ptp: do not overwrite reload_period when PEROUT is active
+
+ drivers/net/ethernet/freescale/fec.h      |   4 +-
+ drivers/net/ethernet/freescale/fec_main.c |  29 ++--
+ drivers/net/ethernet/freescale/fec_ptp.c  | 174 +++++++++++++++-------
+ 3 files changed, 137 insertions(+), 70 deletions(-)
+
+
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
 -- 
-2.53.0
+2.43.0
 
