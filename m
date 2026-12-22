@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924821;
-	b=hoHjSECwGiq057vcOu+UD7sZ0H3rRewZ/8kM/gl2zgL+2uyj1z513fiS7wo8zWL6lJsH
-	 w9rqiO8GSP7bMZBLwygsN1kplVX0uLiK4qqxpD5r1vJP6FMvjXB8x3YczwSVjt/Pe42GY
-	 YEC/r/hlW5TflaFUpJpcgzmne7lh8IXCTWkK1Tp2Nh+qcIlHIVEH13Ju7NDoUg2NkB4ZB
-	 T+SFvlhBtCNkkRRgjCj8NfS0RVw+CsrKK9yD0kYAqxWHMO4VqpBAFDiY60D9v45dwSQ9o
-	 fXCQ38mXJy/680tTOqHTLve+fP+/S0AJLAlzyF9d8yDp40i/kWx0SuKQ4nISOJ0TFDA==
+	t=1797925657;
+	b=KExtem+vc5UOwZBRgga8qG7YTgkklrvFLVVbOF6edzq1pAbYEig/xXipbfcSURimqNJz
+	 mKOTdMpGOWtJnJ9IuaVbmbtG5X/jWfvxuAKD9Dk83DTmqlf74L0oLjtlwUqFg3L/e0drx
+	 5EJEDA2vjGouj5D7R7d3+ijX64xsI4LXL7ibxMqjCqWeWD7yaoDA5ekhYFWPTN0N5Cncs
+	 qtgVMBbUQl/LqwKL/e5wiIuHgxlSl3zDvTNwhYvxJ+k29oq+vmp6lOgolGti+VUFMY787
+	 sBxF9xjyse7m4Ng8qBfHzNQ2CyG0dKVCWDd0FeLLI1uSvGe3wrPJZqwXY9b5/VhvEEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924821;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mzf0pkc6XBadaQOxwsFx+jerKsd7asPRKHTwkANP91o=;
-	b=nC8OPkTSu116mLhPWwypyYTIZMP43tufldJPFsADwKsETSiNeKeQlaJRjzKPUYNQSUBM
-	 dxeAE+1s4iT2vihGq3LB9O581bPyXJG+aSmocA/LzAijxbKAtlL4SQVgRvk1oB5JFbgHe
-	 xAjt5NEOlt4Z6lx0afKV8yRYr2l4lCxA/HLdt0MHio1/GDMPwB4pz//MW+Qi+qyod0vzC
-	 9SQQiCAeqqxmFKieSafDG6+SYSq5yosTJqqPzMrwzQv/Qt8iAPo8gorjgVMiuMraTxMsQ
-	 Z2TBIV9WT8tVRckag4gDhp/jfKjnDlMAtM666Wxs1cmBPuNQNVXnVskiOzoirPsKlNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797925657;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EDDIqPE8Nzm1LgxTloGhIYMYxslIM0OcYIhAmV2qhzs=;
+	b=lC7kedoe/UmwGckqb/gF1lWvdx9iYSjZG99szc9uhTtm9sPin8WfJmax/RcB9iQu9FzW
+	 TaROgdx/Q8FRwmQgTAHH4e0hsjELja5jRX+eEnvUer1VxXTgN5Uf/mxmpxrKfxEm0B7KA
+	 53hLYHAy1sN0zreAfMFQvNh3FsyUz9W22C/PkMCVkcoHZyZ2L2PT8GGWtc5UDvi2RyGwR
+	 KflfJvBPqzJ4GliB3bhJ84+Z6yl/HBOFilunNC1/OLjI310MDiTFtWoG1NrjMeNAU51pY
+	 bH2HI3m+57rB5IyrIbb7jUOC3VOqmI/tnsyDXdOV5EP/8C+DyGwZ7gO/kH71bt+0udQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX7bOHoE;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SVUZ3gW4;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6810606A333
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6810606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E86606A684
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 07:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5E86606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX7bOHoE
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so191036a12.0
-        for <netdev@vger.kernel.org>; Mon, 21 Dec 2026 23:33:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797924820; x=1798529620; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mzf0pkc6XBadaQOxwsFx+jerKsd7asPRKHTwkANP91o=;
-        b=ZX7bOHoEm03I7vpjrMpozuDpvvmln/VtA8RmEVRINzjpsD5+gR2Qauwxt5wfCDWOqe
-         xFW1AbAzE3+oRwRfKSzbYdbIKJuI0nZ0jio2fx1nqEzbh+gS92WtoyBCSxuhQ00VvIJP
-         gBC7P4+/TLwyTFbnxZpukOkm2w2sOxiTKOerkurwk8R1iZDo89jWF8KaP9/IfhXNCfDt
-         HkZTX+YAzWy4D02FQxirEoOP9Erc503UNiY1BykpD5FyYTOmnWHCXOdfu1zYSG3vAHdc
-         EDLyCpS/4Kge1W2oitvBajweWVMsqUn5ROr/+/uJ1+iFZ33WC7Z2KnH3teDTqBesJTdY
-         rtew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797924820; x=1798529620;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mzf0pkc6XBadaQOxwsFx+jerKsd7asPRKHTwkANP91o=;
-        b=MVpf5mFSDpCYn/7QLKe5snVfkpL/lIPKn3J7e9JzLI0JfIEtavTSiO2StNwEpSYmh+
-         L3T0+U3DD874lXyg7hyXN7cmfcRqFweCq/QeAbWVxaogNS2CpHSfP5cr0emALuzHnDQZ
-         EWWwII/eIR5os4h3CV9+TA+8niV1t5ATdG+nqBakhVZzmB3e/t+1x8JRIINsBMAXswx5
-         Zs+YYL1LDxN3EHGc+s31unDqrI7uB6quXdkR2RUhuafE1RSPWJkiITQCLPKAqQdkbPG+
-         qlPcjIu3VfXhwmUUw730hmijyR4lh0Ur0SknTXAaJ+WhT5t1SY54YIMPIIi7GxoMzECj
-         y6iA==
-X-Forwarded-Encrypted: i=1; AL+hErHC/o5G5BL8wu0GyGn/mkkIYDp0iF9+bNozKBWBjR1NsM7XWqJTJU3d9icfHLn2DTFoGPtU4Kw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjRe8rb/6ztdli5AmSACq5cmwSqfq9ukRmAIukIJcsAASuKuAU
-	mN9+giXKEChDv11Bf/Qp4TVsuRx6BOXsUAW/Y/JzGrIyQdw/8SwCFJWg
-X-Gm-Gg: AZFdTZeWmFiuVSRtmGHXvTN2CCroaKvCG0bHcO4NQy0DWBamdlj6YIXjJVsk/NrsS1v
-	5nRGeFMi7/vtl84TKTEp9TAPVfrZ4S5I8vdXWpH2NAgESjIYv2+w5womLH/ikXE9lifWcqgptiP
-	B39ySv04ItinNBu24XigVIcoufwX8SNhfVtzn0IHkOTeKjAQMiFYeiVoGX1iHLqGyR52iWaMTca
-	Xzfx3octuKqk65W2yMKWZDMhTkNWUA5tK2T3OYqIEdauduYPHixfMIvDD3upycnKzwJ009zjcfo
-	4sngZ8cg5WfbO2FRo59DPbUL4yLW+mT56dixF/Ei9SYqju7KhhwlIO2HGDK/8T2BJHjOs98YIOD
-	dI/MlG5+L1BW9pTVu6FHkvjnLd5ULRwUYy6nL7PzwgWRIIRksva3AqJl+fOpyHSYUAEBNobGcMs
-	NlEz52slcJxo90yzPQh0k6+PwRvNL+Wvverw/V9WWdODowS8K0XMSsOgPkq82BhITGfwy+04WlX
-	xUwtD9FvM/eTrTaG8hkGihJh/4Ob8x3yvhewn0FT7TiH0t2J8Xt8CXief1CrQ3z5DCWEqWlrMpt
-	dZ3ADmOA2mPAEVVT9xPn2r0jxSNAUemx9n1KXOXwTWTrWPsc2KzKiy1SADwtgHiEDtafOm8IQHd
-	0LYd97FetPJXsHaYfwh2yfLb9iewuoVnp054eqJ0j0+aanAQ9iHbmowk=
-X-Received: by 2002:a17:90b:1c08:b0:3b9:70bb:e858 with SMTP id 98e67ed59e1d1-3bbbb7bdd27mr1004971a91.33.1797924820098;
-        Mon, 21 Dec 2026 23:33:40 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm16259260a91.16.2026.12.21.23.33.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:33:39 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: 3chas3@gmail.com,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SVUZ3gW4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797925646; bh=EDDIqPE8Nzm1LgxTloGhIYMYxslIM0OcYIhAmV2qhzs=;
+	h=From:To:Cc:Subject:Date;
+	b=SVUZ3gW4zIOimeUrrvgiqAjE/r8ithQZf+aZZtmzgyABCc2K9loNdRSrXqrKZcMqF
+	 S3qZNHG6cm2SrmfQXTvUq7uLTLAITwIdor4d8lijU/qbj+tsn9wTMxnDNsQYl00dWh
+	 rZWMSvO1BdRR6cQGejB9Nm4+4rDvPadDOIfYxe3s=
+Received: from server36.. ([2001:da8:b000:6213:5e7c:5217:a5c:3fbf])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id BD7BFE0B; Tue, 22 Dec 2026 15:47:23 +0800
+X-QQ-mid: xmsmtpt1797925643tvdcs1im0
+Message-ID: <tencent_2F39F671005799059C7E934F21B79F927007@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJcREJkrvuUFDhmtScNiEV11ngTZdgsQmacYKSCucrJEgaacT7TY
+	 gdUXvxC5wSjM9CPeBmcPJv6KMnWVI4+eSjkzcLj/MYL7BgylpJYup2jWTH5DYbewrW0E8AFmegIT
+	 5zp6MPeeTYt5fO+QgBN6ndEFdbuiiAGf9IWQPUoeJwUgCATMGChbctpLEEHzRaDQfxTQTnM9X5a+
+	 tdiWAhEbOWwbC+B1IzGuG+GzO8KJGkO7gq2mFHNRD6VAiXKHgn7kve19Zc0I2h7aKKuIm/sKkSmM
+	 Qc4aZOFBLktG7NDTAGI4zBlaL/rd5ULlfx7F0Rf3cW2Jyj/nGFijVznPnlQxq7qPf8Ujg5ap1Dlh
+	 Z0K6kRNMym1yHDXkCGX6Y122/eH5yxLoQ6ulRclVsRm9F25y7UlAufk0UviKgCce7624EAOBPeIW
+	 M50QidM31DuXm6UrCL8JgHrXnc2fx6f6d3vEdiPpaIe2S99Ds9ipFb2RD5RJb1Ql4hhjYJ5xWZLK
+	 goFrTuYSkDegUP0vk0H5bm0DG4361oYhlovWuFunXPhcyxx37plhInoqO7axjuWjp0bvQv9Dvl3n
+	 M5dEE5sU5HeOKf6jiOOMRtXSWNhSK7lXmPFefI3EQ6q2Y+zhm3iRPSxRPpqGHmgb7dE8FnOB/m7O
+	 j/sQaU6CUzlFnFe37V0WCexheDTerhb5fPXT800Y0IcFiUvH6P5/Ge2qp2Y2xhpOTXJGrcgx8sPG
+	 gTlmOEAxRgcjqW40PB/cKq7FrGwtu0nQL50XE79sB2oDFWN4/hr1JDAFWvyuDnPLImhmPRRfE4nj
+	 f/LkWO+RQ+p2zG5g45nwfnN9SU43hZ1EDsRk1EkerlMZd3AuRb5fdrv4MGiw61Dhp8VeuKOPVyco
+	 4/QkW8L+7YTLwK2SuGfuPxaA4IE5DduAqj27iACsdUDXUfGysCxSyLLlW1i3pS+1fJ7bSSlbveCo
+	 VpYv7Fh9YrKDA4rl/BFmlG2TKV0NO6WRsNZKUVx3OB2bFWWEocKiiccAJn4JDXweSKXA2KY8v0OG
+	 JSYEmXkSu+JQa2nTHwvrIFrd48S3FOm/0cKelJr0gOJOQeGoBSPfz1iOy79Lay+flkAXAqSQxFOx
+	 ur9DYC9l/xx0PofK63F+z6jzmz/A==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Syh-Xiong <1850029304@qq.com>
+To: ap420073@gmail.com,
+	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	linux-atm-general@lists.sourceforge.net,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH net] atm: add sock_orphan() in vcc_destroy_socket() to prevent UAF
-Date: Tue, 22 Dec 2026 16:32:41 +0900
-Message-ID: <20261222073241.492-1-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] amt: fix TOCTOU use-after-free in amt_err_lookup()
+Date: Tue, 22 Dec 2026 15:47:21 +0800
+X-OQ-MSGID: <20261222074721.900833-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,61 +84,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vcc_destroy_socket() never calls sock_orphan(), so sk->sk_wq and
-sk->sk_socket remain pointing into the socket inode after close()
-has freed it.  When an ATM device completes a transmit after the
-socket is closed, atm_pop_raw() calls sk->sk_write_space() which
-reaches vcc_write_space(), triggering rcu_dereference(sk->sk_wq) on
-already-freed memory -- a slab-use-after-free in sock_inode_cache.
+amt_err_lookup() validates amt under rcu_read_lock_bh(), but the drop
+path calls rcu_read_unlock_bh() before accessing
+amt->dev->stats.rx_dropped. After the unlock, a concurrent
+amt_dev_stop() can unregister the net_device and free amt,
+so the stats update can access freed memory.
 
-The race window is:
+Move the stats update before rcu_read_unlock_bh(), matching amt_rcv().
 
-  1. vcc_sendmsg() charges skb to sk_wmem_alloc via atm_account_tx()
-  2. dev->ops->send() hands skb to the hardware
-  3. vcc_release() -> vcc_destroy_socket() runs WITHOUT sock_orphan()
-  4. The socket inode (containing the wait queue) is freed
-  5. Hardware TX completes -> driver calls vcc->pop() = atm_pop_raw()
-  6. atm_pop_raw() -> sk->sk_write_space(sk) -> vcc_write_space()
-  7. rcu_dereference(sk->sk_wq) dereferences freed memory
-
-This is the same bug class as the X.25/LAPB UAF recently fixed
-in x25_release() where sock_orphan() was missing for some states.
-
-Add sock_orphan(sk) in vcc_destroy_socket() to clear sk->sk_wq
-and sk->sk_socket before the socket inode is freed, so that any
-later skb destructor or write-space callback finds a NULL wait
-queue and skips the wakeup safely.
-
-Reproduced on v7.4.0+ with KASAN using a fake ATM device that
-delays TX completion:
-
-  BUG: KASAN: slab-use-after-free in vcc_write_space+0x97/0x110
-  Read of size 8 at addr ffff888002ca37c8 by task kworker/0:0/9
-  Call Trace:
-   vcc_write_space+0x97/0x110
-   atm_pop_raw+0x73/0xa0
-
-This was found with AI assistance.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Fixes: cbc21dc1cfe9 ("amt: add data plane of amt interface")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
- net/atm/common.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/amt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/atm/common.c b/net/atm/common.c
-index 81195727fa1..488d309b481 100644
---- a/net/atm/common.c
-+++ b/net/atm/common.c
-@@ -190,6 +190,7 @@ static void vcc_destroy_socket(struct sock *sk)
- 	}
- 
- 	vcc_remove_socket(sk);
-+	sock_orphan(sk);
+diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+index b145ed3ca6ed..05fbf196430c 100644
+--- a/drivers/net/amt.c
++++ b/drivers/net/amt.c
+@@ -3305,8 +3305,8 @@ static int amt_err_lookup(struct sock *sk, struct sk_buff *skb)
+ 	rcu_read_unlock_bh();
+ 	return 0;
+ drop:
+-	rcu_read_unlock_bh();
+ 	amt->dev->stats.rx_dropped++;
++	rcu_read_unlock_bh();
+ 	return 0;
  }
  
- int vcc_release(struct socket *sock)
 -- 
-2.53.0
+2.34.1
 
