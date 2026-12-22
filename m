@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930957;
-	b=eWNMnFRvYYok1MA+XxN+VaFjn8HH2a/tgR9SZHyg3YEVzKYT69Uu7jnhlQquW9JvGQKC
-	 /svZhvuaWjrjOO5VlCgEkDuqaCWeeI+LWh+iMMB0Yt8bdmkPQLQoTKa/buH8m6bgRgYRN
-	 OZaLFhVgHH/Uc+WbYaJDqZoqEP/RaGgwFm7HmGcDGCw6jGJdqvG8oRjY+wGkA0qCoFyK7
-	 yoVDx3eSJfcqFBisLsXnH35IOghVrLHulR9nXyH920zF9IgRV+gP0VvXhUed9bbMInMfM
-	 UOUeSdVXOODndfElQ+mTRI2Z5I06xmd7EYEfee0ShZe2yjIkkDtCZ5tq5npTKarujqg==
+	t=1797931118;
+	b=pxw5wGYOkSHXaVUCzYZi6NQQW400czOu93awsj1CPYIlNzAUWH5/mUh6ROREYeaz2WLg
+	 u6ECatgsInAIVYq2yo6SINmp1lLy99vTcLtNapw/TF7l9TdHPk9sRDGfSS5tVLgdf8XTR
+	 aUhqb7CmspodqxvlPcjwjxQTVd9+C0CVjWoIAAEpQKClEFKEuwxWVvyB0eWJdhnaHoASq
+	 5ETjZyxCeheq5GQwGVh10zY23RZ2QpVU4WSECsEdc5wk23Nh79tpKuRVhclULxxaplCJ6
+	 k+tJKj6/ueo/AeA0kIqIh3K06qgFmLPNB+TtSMYWeQcJY5ebrx0V2/aXLzRDIwln2NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
-	b=ueUvufh3PtGZHsshLsg2A8gmW9q9jbkEdpmrNBrB4ssMPP5lpT09yE5Aln/gVm6ujkZz
-	 9+ku5gS3Y7r8zbuzXtsDE9aejoBxHu2sbF5nnXtLswvUwz4mlNz9O0Vzg/JPX6DdNkYFP
-	 5qJjR6ti5eMX11CWDvc0P9PaGSQbgzQjRgUW+FMxoFgS28qoYxR0JHsIXLc1x0G6EG5OP
-	 zjx+Ydy6pt8nW9HrKPExPEyqmbTOq062ouyEPvbKH+rAsmSleHhg0FzBWaqkRiLlhzGcW
-	 g8qNCf0CewdrN5gWuJXNmjGAfex5UNpYbTmX1CPIlpHc3OGfDQpuPFpk4NiTpDbBkpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931118;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yLmUN2LKh6Z0U21ApQI5Rq59SgYkCBkFKVcpfd37Y3g=;
+	b=3RwVXYc8rCdtfEk0r0R3+jcaoXf8aSlJ7beSZJfP6pZpOe3yEweYNAhp1T5INIyyXSyV
+	 /LK+jqI/edyuDkNVWDH+gaalML32v/6jPxji+SSViLcqqz/9YCjcAWQHqJeW48Gi2duna
+	 d9l0CIhiQ3auLs6jLR/64UzlOJrwgH+D3a0QMD+BiBIwy1Ap1yel0MZZSvzBIoasm7Kfa
+	 7HA1kq11IhfMw6Rnbw7ZAqfMllWth0CF1GO/4E3PsGji87tFSCeWu84ed/UKsXOiTERIG
+	 pXpdRWMC87y4hp3as6N/yFM520XRPmEMzx58FA4ExybN864i4G4pTVTBbxdWekdNs4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKHDD9Wj;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=hKtIdaKb;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D807606A334
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 09:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D807606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166F9606A31A;
+	Tue, 22 Dec 2026 09:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKHDD9Wj
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b2d1eb484aso529321b6e.2
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 01:15:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797930956; x=1798535756; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
-        b=ZKHDD9Wj5yndgh+YANg7hhECplYBEBNSw0HwhcPAegvRdDukOdqVHWYqsSdSObsj9i
-         1+bqcjmy1IrwnXp0fX1/sABD4+qlft4nCnRH1BedERJEgsDzL3dfp8/QQR/bcduU83FI
-         jCUCcptcSthYpxGBPlaMJeuFwJlP+0crv8PTtvuFixyK1YSl9xBRFgfqmwb32Sw68QxQ
-         /kdojuwb3g3ZDHpdINWEIkN8rnsIK+9b+jN3ik0il8WbImhRUd5Sw5nB2MADb7xFVgQ0
-         SPV9myzhzt1uChhrPRdXWdjRcaqaKivPBPVJhTUOemVi6UcTkSFU01N3hn808zoY9C6y
-         lMXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930956; x=1798535756;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
-        b=ua+I0UK9LmHPShh/67ULn9ZyJCwvVFfSDUGG5L+P94ieR9UMMZz/oHZKkxT6iBMd7O
-         FOSsEUKpHooY/+LdHWFNEKviB/RmLBE7fu9W8nuxEeOp5n0Y0zg0IifxTzAL/cnArPxp
-         xRpyMXtCS1j9RWfoMxXi6UZiNu1+mSoGrKx/0mlFoT+bfbRf7qx3+Ca1JE9RUDKu8XQU
-         gOmA7VlfK4eixS+7pUN8p6uOFjaI6RuEPOuaqzIv1dQnR+Kxc8iSl1M7ecBXHiyzw993
-         AhziY9Q+BXofAbuOo6Qv4dY75+6wKZoUhCvCk2gcII2eCnR4qGI45GUfZq2/+srI/9p5
-         S5+A==
-X-Gm-Message-State: AB4q+uH1U1CAiq3am6xBn4Z/imT7wWi2Dq6ysVlBVT8SrcvTcdwYFtog
-	ZauimXUb70zt+Bqdw4NQ5I2vg3SthOPJtOTfnnObPBChjacXnKsBsXKfL0QRnems+B7iXevu5k8
-	SjEf0bDtw5C2hUY745Q==
-X-Received: from jabay34.prod.google.com ([2002:a05:6638:4122:b0:624:e10c:c439])
- (user=starchang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2f18:b0:54f:c850:fa53 with SMTP id 5614622812f47-5899d7afa7emr1285781b6e.17.1797930955918;
- Tue, 22 Dec 2026 01:15:55 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:15:51 +0000
-In-Reply-To: <179772738464.3147.14700195299737192752@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=hKtIdaKb
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797931108; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=yLmUN2LKh6Z0U21ApQI5Rq59SgYkCBkFKVcpfd37Y3g=;
+	b=hKtIdaKbvtAWLdPw8QJ0cRFgWfskdZGSC8jFzac0ynefmbMSyRgTlJo4cuAdleCZiKzuYJIo2XHc1JqICLJMKY22BzNDjLx94NDZEZIb7/6xCRyZkfWY+So8e6hp7jUN6W4VDj2VkYmwrDJvRJb868ie3nSqmO5pk1hsMtyH4eM=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07485886|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0040952-0.000830322-0.995075;FP=17255218742771724145|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kTVWbHK_1797931106;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTVWbHK_1797931106 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 17:18:27 +0800
+From: Liu Weibin <liuwb@xiaopeng.com>
+To: Sudarsana Kalluru <skalluru@marvell.com>,
+	Manish Chopra <manishc@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Yaniv Rosner <yanivr@broadcom.com>,
+	Vladislav Zolotarov <vladz@broadcom.com>,
+	Eilon Greenstein <eilong@broadcom.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] net: bnx2x: split SFP eeprom reads at 16-byte block boundaries
+Date: Tue, 22 Dec 2026 17:18:26 +0800
+Message-ID: <20261222091826.1279787-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,37 +67,59 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217063105.1117356-3-starchang@google.com> <179772738464.3147.14700195299737192752@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222091552.3736021-1-starchang@google.com>
-Subject: Re: [PATCH net-next v9 2/2] selftests: net: Add arp_no_learn_l2_multicast
- test
-From: Star Chang <starchang@google.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg, 
-	donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org, 
-	skhan@linuxfoundation.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	starchang@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thanks for the review. All three points are valid; v10 will address them
-once net-next reopens for v7.6:
+bnx2x_warpcore_read_sfp_module_eeprom() fetches a 4-byte aligned block
+into local u32 data_array[4] (16 bytes) and copies from it starting at
+the block offset.
 
-2/2 [Medium]: Agreed. v10 drops the arping dependency and uses a small
-Python AF_PACKET helper instead, avoiding the iputils vs. Thomas Habets'
-arping incompatibilities and checking send failures directly.
+The length check only validates byte_cnt, so a read of up to
+SFP_EEPROM_PAGE_SIZE bytes at an unaligned address can copy up to 3
+bytes past the end of data_array.
 
-2/2 [Low]: v10 extends the selftest to cover L2 multicast frames
-(PACKET_MULTICAST), conf/all (IN_DEV_ORCONF), IN_DEV_FORWARD + proxy_arp,
-and pending INCOMPLETE entry resolution by broadcast vs. unicast
-replies.
+Through the ethtool module EEPROM read, these stack bytes are returned
+to userspace.
 
-1/2 [Low]: v10 clarifies in Documentation/networking/ip-sysctl.rst that
-the knob protects IPv4 (ARP) neighbour entries and does not cover IPv6
-neighbour discovery (such as multicast Neighbor Solicitation with SLLAO).
+Limit each transfer in bnx2x_read_sfp_module_eeprom() to the bytes
+remaining in the current 4-byte-aligned 16-byte block, and keep the
+length check in the lower-level helper as a guard.
 
-pw-bot: cr
+No hardware testing was possible; verified with a userspace replica of
+the affected code path in QEMU.
+
+Fixes: 3c9ada227c56c ("bnx2x: Add Warpcore support for 578xx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c
+index 84d002b31920..4dd17582abfd 100644
+--- a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c
++++ b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_link.c
+@@ -7950,7 +7950,7 @@ static int bnx2x_warpcore_read_sfp_module_eeprom(struct bnx2x_phy *phy,
+ 	u16 addr32;
+ 	struct bnx2x *bp = params->bp;
+ 
+-	if (byte_cnt > SFP_EEPROM_PAGE_SIZE) {
++	if (byte_cnt > SFP_EEPROM_PAGE_SIZE - (addr & 0x3)) {
+ 		DP(NETIF_MSG_LINK,
+ 		   "Reading from eeprom is limited to 16 bytes\n");
+ 		return -EINVAL;
+@@ -8105,8 +8105,8 @@ int bnx2x_read_sfp_module_eeprom(struct bnx2x_phy *phy,
+ 	}
+ 
+ 	while (!rc && (byte_cnt > 0)) {
+-		xfer_size = (byte_cnt > SFP_EEPROM_PAGE_SIZE) ?
+-			SFP_EEPROM_PAGE_SIZE : byte_cnt;
++		xfer_size = min_t(u16, byte_cnt,
++				  SFP_EEPROM_PAGE_SIZE - (addr & 0x3));
+ 		rc = read_func(phy, params, dev_addr, addr, xfer_size,
+ 			       user_data, 0);
+ 		byte_cnt -= xfer_size;
+-- 
+2.50.1
+
