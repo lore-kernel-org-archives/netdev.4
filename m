@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897630;
-	b=5J94pEfrUGkJaGjvY61w6eZ3FR5hsO3//L15Ybly+en7XMk6Hf3nA+4liJ1rvtsNtuwX
-	 oNakcTE/xOXnrdXxpt9EIKr8FTRwGN8YGArm1wwGdmLKOopFZVwuU0W2GC0dbXiLadatG
-	 OAqAh1RIjIDAXPjFRRlor1e9rUkqtOMriNK5PKUaT923twuHgvAlykM3heFPiTuaXQuT7
-	 B+BRY3akKEopgb3Di6jEq91Tdcet06r9USugbtGxbhBp9TIsKqu1m5SZbgzUpZ0BjYsR8
-	 eJB50VbahPBP1xtj94jVZlvFEefQKDv0x6S9mxkdnK+j2NBPB8pYMI3bmGsuBVaEiTQ==
+	t=1797897631;
+	b=qbu0kwAWo0/lcHI/XX5wGQ9tsVpY87TGNY5Hwiy1NPpwMSgnOm+PGtxedUdbQxEaKXYY
+	 wSXfZbr8wVJHWwSn9VHT8IrFKKHgYi3HnoXQupDCgVJEYEWMhMqjvfPTFEDY6CkgAIzya
+	 eB0KgPuoekwjI1xRofSaHiytAUTXzv9XYes+2trfYmVuDYieNW4eLUF2pRzwI1o3AwJhO
+	 4klzW67iNn1QgQ4ahNUzoyET/RhYrNvRjCyxS3LrQhsS/qPLX0Bg7fskGMb6KCnDJL4Jl
+	 E9U3y7XW8azDya1r7t4aA2xIRtBr75yJ8fuf1sWFUJ2UmxeWHVFNonJKSn5pce/rVUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897631;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=xdij5b5WCRaATCv0RMfiuf+a/tNTlDrydwCIgLhFU6k=;
-	b=XuKpOEiP359jkxNZ8OKlSM/voFm7XPoCFJBsaWD52HskwMQTZy/wPM5fMFiWZl4v7JM6
-	 AN5g3Qg6EjNzdMhrjCQaWIWyK8zNFde6d/9KYedhyfER0t74MEWKq8RDZJX39kphCgFTR
-	 QYf/EvwNkkgu+90bIKwp/PdYi3Av2sapup8bW9EncC7Dl7RcOCCeV7grtNVNaSXY42K1C
-	 sIJgh2HMhI1liTnL4xpOXY4oE9/UmJQ71cgShJARgXWlk9G8zESym3PF5uttpZMPYSLRB
-	 yARXLAdpDroRhVM9WbUWJP6bFuZjb2PzgUMSJY0R0xXtXxHbOHG91+0mOrmuCZBvQ1g==
+	bh=ikn8B/j4dK/xNOY5sPtae5OeJVlkDe23k4ygMkx2YNo=;
+	b=V/s5AY8zzQCy+cItjiAaBbyQakBQN/tox6+yM1JctcsIX6cd1EadZVWAPIlENVzJDjIg
+	 06xYXeVRXQgpHK3y1vvihLAta/PH+pPsUwunJBKNpxX9y7vYcr8EXd+gVI+r9U1jZof+Z
+	 ZeVTiiRPXNDbFcTiySjLL3aIXCdXpSLfFoqKzscVrQTQUmkEibmjTSyr1zQ/dJsgj6wcC
+	 xkSdAHC22YajgnWFzsmpdVfUfIwBrc3ajIJ25LZyEcWcniQnKrEMJgqzGlkhcZHxaJANn
+	 DHnxrAv6dZ9Hd5XBpdMj8fmLawji4Morfcnb1/01QE77S4GSsK8tqdlpXwzmoEjuUkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYtR2zon;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGJhiSkC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F15606A684
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB75606A68C
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYtR2zon
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BED81F000DB;
-	Tue, 22 Dec 2026 00:00:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGJhiSkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F7331F000DA;
+	Tue, 22 Dec 2026 00:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897630;
-	bh=xdij5b5WCRaATCv0RMfiuf+a/tNTlDrydwCIgLhFU6k=;
+	s=k20260515; t=1797897631;
+	bh=ikn8B/j4dK/xNOY5sPtae5OeJVlkDe23k4ygMkx2YNo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FYtR2zonPR3xDXsY5Wv5QDaabfQgjGiP4YVdcjZ1dxhuYu2SoubkC4F42B+CbQATI
-	 JmIfQLhk3et/E7mEBBnE09qCaADdEm8rJAOVXn+yW/0rM6FgDrsUO7bMGiRYRsYNHU
-	 QiTK12P7F0nLpB7v6h3YppZYZ3gCsmphyNv3Wjf9hzpRM2Dk13B4xhUoBSg9u9WSZ/
-	 HUQHlTcIPWD7Gb/FNRF8G50EwvNGwt97MTMk1P2MrMmB6EU2ZNZcAuaiG10bTF+yhT
-	 As2llKHtHDB4nRWGPhbbfNvSe4ve6HzR42E/Pu26/7gHYeCExmRscvY1ABNutJFoP+
-	 5NFQ0TJ+pTIiQ==
+	b=jGJhiSkC0vcr8MYq8Yn20ake2FjNZYgD4b9IKHuxlagCp+Z7X2baWKlT4qPm5AvnW
+	 xYUXhd5WH1Zq3kZOaVgTBEBmvmFYsVnIQU7TXYhtlSq3cUSvvc1LkYo+AIuBfGtsXT
+	 HR0QocfgtA58FdEfT3FmzfBhPLfm1O6sv4q9CYHHfnbkZko4hZ0BWY/4AwldfEpTUW
+	 Dmb26BDycNQ3j837a7GBTv1/OdphHMKHYyAheu4WpkvVEBYv4QLGyLctorN9L7G1sx
+	 ni5Sa61qMeRX0MtZ4+jmSmzaPgd1rzTbDDJ9Uiz/d4YT7UY3Dq1tZ8+/AkBnkrYtCJ
+	 DZB8iBJ1vV2Xw==
 Subject:
- Re: [PATCH net v2 1/2] ipv6: fix IPv6 route being linked to an IPv4 nexthop
+ Re: [PATCH net v2 2/2] nexthop: fix NULL deref during IPv6 nexthop replace
 From: netdev-bot+sashiko@kernel.org
 To: jiayuan.chen@linux.dev
 Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, kuniyu@google.com
-Date: Tue, 22 Dec 2026 00:00:29 +0000
-Message-ID: <179789762902.3133.13660402241759745840@kernel.org>
-In-Reply-To: <20261220010018.162455-1-jiayuan.chen@linux.dev>
-References: <20261220010018.162455-1-jiayuan.chen@linux.dev>
-X-sashiko-severity: Low
+Date: Tue, 22 Dec 2026 00:00:30 +0000
+Message-ID: <179789763015.3133.7315477285536405280@kernel.org>
+In-Reply-To: <20261220010018.162455-2-jiayuan.chen@linux.dev>
+References: <20261220010018.162455-2-jiayuan.chen@linux.dev>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,103 +64,157 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The comment this patch adds to inet6_rtm_newroute()
-  (net/ipv6/route.c, lines 5733-5736) gets the locking roles backwards…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] nexthop: premature and redundant synchronize_net() in
+  replace_nexthop()
+- [Low] The new guard in replace_nexthop() (net/ipv4/nexthop.c:2624-2625)
+  calls fib6_check_nexthop(old, NULL, NULL) and fib6_check_nexthop(new,…
 
 --
 
-ipv6: fix IPv6 route being linked to an IPv4 nexthop
+nexthop: fix NULL deref during IPv6 nexthop replace
 
-RTM_NEWROUTE stopped holding RTNL, so a nexthop can be replaced with an
-IPv4 one after the route has checked it but before the route is linked
-into nh->f6i_list. This patch takes RTNL again in inet6_rtm_newroute()
-when the route uses a nexthop id. Adding the route is then serialized
-against replace_nexthop(). Routes without a nexthop id stay lockless.
+This commit adds a synchronize_net() call to replace_nexthop(). It runs
+when the old nexthop can be used by IPv6 and the new one cannot. This
+waits for an in-flight IPv6 route delete that has already unlinked the
+route from f6i_list but still reads the nexthop for the delete
+notification.
 
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 795a449f57b82..2c6a06968be3b 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-
-[ ... ]
-
-> @@ -5725,8 +5726,19 @@ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+> diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
+> index 42e55b5a755ee..829f5b4f7951f 100644
+> --- a/net/ipv4/nexthop.c
+> +++ b/net/ipv4/nexthop.c
+> @@ -2617,6 +2617,14 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
+>  			return err;
+>  	}
 >  
->  	if (cfg.fc_mp)
->  		return ip6_route_multipath_add(&cfg, extack);
-> -	else
-> +
-> +	if (!cfg.fc_nh_id)
->  		return ip6_route_add(&cfg, GFP_KERNEL, extack);
-> +
-> +	/* A nexthop can be replaced from IPv6 to IPv4 without RTNL. The
-> +	 * replace side takes RTNL, so take it here too to not link an IPv6
-> +	 * route to a nexthop that is becoming IPv4.
+> +	/* An IPv6 route unlinked from f6i_list may still be in use, e.g. for
+> +	 * the delete notification. Wait for it before 'old' can no longer be
+> +	 * used by IPv6.
 > +	 */
+> +	if (!fib6_check_nexthop(old, NULL, NULL) &&
+> +	    fib6_check_nexthop(new, NULL, NULL))
+> +		synchronize_net();
 
-[Severity: Low]
-This isn't a bug, but the first sentence of this comment seems to get the
-locking backwards. Read literally, it says the nexthop replace runs
-without RTNL, and the next sentence contradicts that.
+[Severity: Medium]
+Does this synchronize_net() run too early, and sometimes once too
+often?
 
-Replace only runs through rtm_new_nexthop()->nexthop_add()->
-insert_nexthop()->replace_nexthop(), and rtm_new_nexthop() always takes
-the lock:
+It runs before replace_nexthop_grp() and replace_nexthop_single() do
+their own validation. Those functions can still reject a replace with
+-EINVAL in several cases:
 
-net/ipv4/nexthop.c:rtm_new_nexthop() {
+- old->is_group and new->is_group differ
+- the group types differ
+- the number of resilient buckets differs
+- the FDB status changes while the nexthop is in a group
+
+The replace notifiers can also veto it. In all of these cases 'old' is
+left untouched, but the caller has already waited for a grace period.
+
+That wait is not cheap here. rtm_new_nexthop() holds rtnl_net_lock(),
+which takes rtnl_lock(), so synchronize_net() always picks
+synchronize_rcu_expedited():
+
+net/core/dev.c:synchronize_net() {
+	might_sleep();
+	if (from_cleanup_net() || rtnl_is_locked())
+		synchronize_rcu_expedited();
+	else
+		synchronize_rcu();
+}
+
+So every rejected request of this kind sends IPIs to all CPUs while
+holding RTNL. RTM_NEWNEXTHOP only needs CAP_NET_ADMIN in the netns. A
+user inside a user namespace can therefore repeat an invalid replace in
+a loop and cause host-wide expedited grace periods and RTNL contention.
+One example is replacing an IPv6 nexthop with a group that has an IPv4
+member.
+
+For groups, replace_nexthop_grp() already waits after it publishes the
+new group:
+
+net/ipv4/nexthop.c:replace_nexthop_grp() {
     ...
-	rtnl_net_lock(net);
+	rcu_assign_pointer(old->nh_grp, newg);
+
+	/* Make sure concurrent readers are not using 'oldg' anymore. */
+	synchronize_net();
     ...
 }
 
-The side that ran without RTNL after 169fd62799e8 was the IPv6 route add.
-Could the comment say that instead?
+So replacing an IPv6-only group with one that has an IPv4 or fdb member
+now waits twice under RTNL.
 
-The comment also only talks about a nexthop "becoming IPv4". This lock
-also orders the route add against other replacements that
-fib6_check_nexthop() rejects:
+For a single nexthop, replace_nexthop_single() used to swap
+old->nh_info with rcu_assign_pointer() and free the old info through
+call_rcu(). There was no synchronous wait at all. Now every IPv6 to
+IPv4 or fdb replace blocks on an expedited grace period, even if 'old'
+was never used by an IPv6 route. Batched replaces pay this once per
+nexthop.
+
+Could the wait be moved into replace_nexthop_single() and
+replace_nexthop_grp()? It could go after the checks and notifiers, just
+before the new nh_info or nh_grp is published. For groups, is there a
+way to avoid two back-to-back grace periods on the same replace?
+
+[Severity: Low]
+Will this emit false netlink_extack trace events on replaces that
+succeed?
+
+fib6_check_nexthop() reports its failures through NL_SET_ERR_MSG():
 
 net/ipv4/nexthop.c:fib6_check_nexthop() {
     ...
-		if (nhg->has_v4)
-			goto no_v4_nh;
-		is_fdb_nh = nhg->fdb_nh;
-    ...
 	if (is_fdb_nh) {
 		NL_SET_ERR_MSG(extack, "Route cannot point to a fdb nexthop");
+		return -EINVAL;
+	}
     ...
+no_v4_nh:
+	NL_SET_ERR_MSG(extack, "IPv6 routes can not use an IPv4 nexthop");
+	return -EINVAL;
 }
 
-The replace side rechecks these only when routes are already linked:
+NL_SET_ERR_MSG() calls the tracepoint before it checks for a NULL extack:
 
-net/ipv4/nexthop.c:fib6_check_nh_list() {
-    ...
-	if (list_empty(&old->f6i_list))
-		return 0;
-    ...
-}
+include/linux/netlink.h:
+#define NL_SET_ERR_MSG(extack, msg) do {		\
+	...
+	do_trace_netlink_extack(__msg);			\
+							\
+	if (__extack)					\
+		__extack->_msg = __msg;			\
+} while (0)
 
-So a group replaced by one with has_v4 set has the same window. So does
-a standalone nexthop replaced by an fdb nexthop, because
-replace_nexthop_single() rejects an FDB status change only when
-old->grp_list is non-empty.
+The first call fails whenever 'old' is IPv4. The second call fails
+whenever a replace goes from IPv6 to IPv4 or to an fdb nexthop. In both
+cases the replace can still succeed, yet anyone tracing
+netlink:netlink_extack sees "IPv6 routes can not use an IPv4 nexthop"
+or "Route cannot point to a fdb nexthop".
 
-This comment is the only in-code explanation for taking RTNL here again.
-Would it help to describe the race as the route add racing with any
-replacement that makes the nexthop invalid for IPv6, not only IPv4?
+Before this patch, fib6_check_nexthop() was only reached through
+fib6_check_nh_list() when old->f6i_list was non-empty. So plain IPv4
+nexthop replaces never hit this tracepoint.
 
-> +	rtnl_net_lock(net);
-> +	err = ip6_route_add(&cfg, GFP_KERNEL, extack);
-> +	rtnl_net_unlock(net);
+Would it be better to test nhi->family, nhg->has_v4 and fdb_nh
+directly, or to use a helper that does not go through
+NL_SET_ERR_MSG(), so these false error events are avoided?
+
 > +
-> +	return err;
->  }
+>  	if (old->is_group)
+>  		err = replace_nexthop_grp(net, old, new, cfg, extack);
+>  	else
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220010018.162455-1-jiayuan.chen%40linux.dev
