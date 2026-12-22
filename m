@@ -1,70 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927273;
-	b=GEoVhpJeKN/R63qQ2rMYnPAh2yKAlE6qsCi3/X0LptuMANI9BXMfKGS/ICJ9SBPCZkyW
-	 u42EdlSOLb5Zi7UjR9kvJAw3CZonBUmY5i+JHKLM74JC6lQY2CmhDNjthd+WHFibK2+07
-	 +Y/l/oXUuUP8K90eKxRyo290xgMV1yBVLHkoDvGdpRS4ERZpBUZeYDJoMBI8oHmsS6yCg
-	 RJ3lFxjupvUX+2y8fqyusC+Gv+AC3Xo/MEC/7d79iaxGQg1Ie5CoKg6DfvwvdrDiEKBzY
-	 53ml+1pABO4L8wLHWwuXhy+uZVvNKmwX2aGFZyejEs+uCfvuI/qA35aXICw4GustUgA==
+	t=1797927398;
+	b=nuZwarwoZn3m3l/VWjDjCYD6icYHVPuBk7YQ9NWtrEr4EGxxlIa/jG/7eLbCHNYYDvK5
+	 nRbNmcrTgUbXUJ6WbMdRgI4Yvq0JDbwE4B0YvrPPbtaKkOZKmwOrHYMAtIVj+UKHeGSL5
+	 kYGcNA0wM+roOIi8+XposA66Kwilfx9s/zwO070wF4/jNzhua2XKzwnJh2rj12jLkH1qN
+	 htdVsWv0+FR7Iljre3i8bMAzoFIN97vXrioDtBQGzWrkTgp8tWxViHY4mbNh3TuI97cjg
+	 0pY7exw5dS0QhCX+gxur1cMYU6ARRvGi7Ojwxe0Kkeyr5GjoWtm+KAbjGBPIFj+UkxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927273;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 CC:In-Reply-To:References:Date:Message-ID:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
-	b=XUly46FBXnck20AXi0TBUBxV4tDNBdk6Mp7PiM1N3XmfARVem/YxDqLD8RcpEBnmFeNi
-	 DV7epph1Z0ngOdtWDdXEtA1qP3wdCkD7GCEMkyRM9S2gLQXCl2JeVLnoUp0HOF27Y2WPy
-	 +5Q17OIj4iE4SefKXTXkjG2TvnL+UxtalCSrEFCHmVYVY/VWNEl8HZfhsrU6M5IR9Q8FD
-	 JAOaRUgjixyksIUq/VOTW3sqLUK2yVJAcqytYru5+MGI60oB+EGPkITOtWXFTcOp5rDbW
-	 x3qqLJA0lWZ022OmH3ccrdxKopSr65PXH2SOBShIwanAm5DP4axVModPzea97MSBH/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927398;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=wkKLcFctOAM+2GPikirXCcjZKHEmUcac3cVR1BNiMV8=;
+	b=U7v4laSu6Z5h3jw3K/srJidKs5DPg4MMoVBSWMYIiCWpsNVnsPNsqRj9hkbqzJ8XnQhT
+	 X0185UyQecr+Q7kmCu4MW3DWxBScxAmy/P5nGg5FaEY+DBuhzaydzJ5aCNCeedaick5Vk
+	 FgMFfvPKDCkHCcjnN+bINwmkOdQDoRdWFlD95+H22twIPYVGAbhWxuVSMMR+0hi+l2Y8o
+	 mBpRXQKzvHrRrvuHYKOJ3/bGoBAJBA8/ZaBmTSH5iHnSaQwZcl6oxtyTMUkunlLbzqpuR
+	 P7CMO2HmZXEXa4fg0UulCHeqy5Vpo9mEE40uZ/HtzRe0qNl1g6uKtleYZ0Fd1LKyW4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="IQ6/+BLW";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=PhnPAKuX;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9981A606A689;
-	Tue, 22 Dec 2026 08:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9981A606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9E6606A687
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 08:16:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA9E6606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=IQ6/+BLW
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=PhnPAKuX
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so516622a91.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:16:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797927396; x=1798532196;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wkKLcFctOAM+2GPikirXCcjZKHEmUcac3cVR1BNiMV8=;
+        b=bqHjjVxDCE1LMt/Q9mZUaKA4NsCPO6JV7uTWVdS5pnaaXDALaZxsdnBan0eoX+B+YC
+         FZDwBiJDJPxa94lWpojcRXmPcE1Trq0WALpkOHK+4eREnN6W6LwUCFZmKhUStvr5JVTI
+         f1nqOyxa8NOQNGideCX3hxNaxEqJZHYFC9qNi/deK4jnshqk+gILjPh4KxrVnswVI+Gy
+         59UY8Vk/RLKwqVRSqb5DNeLt++hX5TGoMfgdHQy/YHrRmk7hu4TOWsaFMm87LrKr/CxR
+         z/AdJZ3lEqKAoaPzWEvcshMxcMnjUXt9I+fzznOezoR2Y66GshyAwPQmX3lHAFvrE2SE
+         Y4nQ==
+X-Forwarded-Encrypted: i=1; AL+hErEi8dvVVtE2ADly7JROKZSxJfuGzyOSj0bwrUbRzN5rOAyAJIJuJMGBEIPHoiX2AmhwSFMiVwI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbaKpnfa8HZMvJulw9U4ezgvOVvO9wcBqweIvFsQSX+RDOs3IY
+	0yCi1Et8s8sG6dZWeVecQxrHw0RyRPwScf3BfkO2uaLaqME2Wh9O5J9yUt3bfrWhUDWH2pa31gl
+	F5hsjPSbvNPN4CmuoM9nJOQWXdDO0j3SkQwu5obCrJQwGCI3Hj0qCpFHUAqVz1cRdlbBpMNi5d7
+	03pLfxB7OQrraYzCOrwab6tbfYaeGYP742aA9AkazxQQC5o4meTrn5S5ObSUgcQb/R327EUaSUJ
+	IQFgZAI+rG+Iw==
+X-Gm-Gg: AZFdTZduknmP6aiCs6oEDFFozMgtCoC4TTU4t+8ZcthM42fcZFrmdAAQFbGk5utdqFj
+	+elLNEchuFCoaziJhmD0C18RJdhj8cULPCS85UF6fJCTZvac5sJ+aKNsSpETkCCW6SCJlC9dman
+	5PZxUXEW3D4/hITpASjm+LDOw+nF4MjuQyW+4rZgqErdhFwmJVEAK0MIVEJRLJghMZLhaErgK0a
+	Ao5sKUqJj6guearBHJvOucMg5yB4xvtAufe9s2s5/CZeSYRtBFZh5ksi/JQt2D158/9oDCLKI76
+	rPFPDL4Xo10aXquNFHCAvaRyfhkSgN9/2I1Jir+B7jilTP0Z0Q/lKEZyoh//51AfPtcdP1UDXf8
+	T+cTUWuF+bb0MXMiatevGtX3SihtSucIiQTyct1ON/q5Ooca4z9sVfa+bpUWTHJPks+RpOQlhJb
+	ltSEkhR40cdDfeLx4wPK2RrDKSYKSUGUcySb4eafR9QUzQ4TGd
+X-Received: by 2002:a17:90b:3e82:b0:3a0:d82b:237b with SMTP id 98e67ed59e1d1-3bbbb4ba86fmr725969a91.25.1797927395858;
+        Tue, 22 Dec 2026 00:16:35 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b75826ddsm2206701a91.1.2026.12.22.00.16.35
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 22 Dec 2026 00:16:35 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so617625eec.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 00:16:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797927268; x=1829463268;
-  h=mime-version:content-transfer-encoding:subject:from:to:
-   cc:in-reply-to:references:date:message-id;
-  bh=dq2EmepDDRSFrgIPNVpUZCdMtrfPPYVxmMF799T+o1U=;
-  b=IQ6/+BLW3G9OAc0/097Ui8nv2OoZq3GyLWon5GDv1pJ0If2i2NRvqAdd
-   dPR3iahFjIrRQ6H87tUt3Xh2qSEAPr93cnmzZB9uR/0By9sQK072/i62u
-   PWfiLXdblklsm6BezU5ZD2GIl8x+8VV5foI0jVTTigHlarhSbF8R20JFE
-   ja5kHr7HwcnUdUkbLM1RqyMwwC0gjY+AlfAozlXv2nvpxY85//qC0xrp5
-   GOPQmRWU6cUolE7GJ+ysvbb7/1Oq3C2WI7xcuoyIDkkrjDv7gDwpYDm+J
-   KIkHJYqDd6+0qMBxrRXQMXh+35i1EhjD5rfo5dbQ6ViPWGHJlEKAG6CCq
-   A==;
-X-CSE-ConnectionGUID: qTVpkM77R/qgdsuwMAjGDA==
-X-CSE-MsgGUID: dTwC/nuvS92S2RT3MZ16Tw==
-X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
-   d="scan'208";a="37730423"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:14:26 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28247]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 96ece614-bd92-4fcd-ba04-040c78e3d473; Tue, 22 Dec 2026 08:14:26 +0000 (UTC)
-X-Farcaster-Flow-ID: 96ece614-bd92-4fcd-ba04-040c78e3d473
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 08:14:25 +0000
-Received: from dev-dsk-giladben-1b-8ae09a52.eu-west-1.amazon.com (10.13.227.3)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 08:14:23 +0000
+        d=broadcom.com; s=google; t=1797927394; x=1798532194; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wkKLcFctOAM+2GPikirXCcjZKHEmUcac3cVR1BNiMV8=;
+        b=PhnPAKuXaoAXt1ogtMHqkEKjrdRSVHWo/HfAuZz55uS/ekaaCDYrGdgi72zdktSAux
+         C3KlFdx66hInfbvYKHf3CCGOif7i7am8Gv8UsR7hWXlPEJsjiO1iSJwFAuVVO5gFbWVe
+         50ZOQ2eXaAy3GtVZZJKRJ81hJNK70AM2S4RuA=
+X-Forwarded-Encrypted: i=1; AL+hErHIIijhjB64tIT7KrLLO9ZBM62ZaNIYxWJ7O3IDP/Hv78Bw/Wft7PPryY2o+bEBOzFKTrDsq0Q=@vger.kernel.org
+X-Received: by 2002:a05:7300:56a8:b0:38a:a7b2:5ee5 with SMTP id 5a478bee46e88-38ad4a6ed1dmr2982550eec.6.1797927393851;
+        Tue, 22 Dec 2026 00:16:33 -0800 (PST)
+X-Received: by 2002:a05:7300:56a8:b0:38a:a7b2:5ee5 with SMTP id 5a478bee46e88-38ad4a6ed1dmr2982512eec.6.1797927393034;
+        Tue, 22 Dec 2026 00:16:33 -0800 (PST)
+Received: from pc-hpe-top-git-sendmail-server.dhcp.broadcom.net ([192.19.234.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a392856sm30022379eec.23.2026.12.22.00.16.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 00:16:32 -0800 (PST)
+From: Pavan Chebbi <pavan.chebbi@broadcom.com>
+To: michael.chan@broadcom.com,
+	kuba@kernel.org
+Cc: andrew+netdev@lunn.ch,
+	andrew.gospodarek@broadcom.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>
+Subject: [PATCH net v3 0/4] bnxt_en: Bug fixes
+Date: Tue, 22 Dec 2026 13:49:17 +0530
+Message-ID: <20261222081921.2190218-1-pavan.chebbi@broadcom.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,82 +114,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] net: ena: report a generic reason for unencodable
- resets
-From: Gilad Ben Yakov <giladben@amazon.com>
-To: <l1za0.sec@gmail.com>
-CC: <akiyano@amazon.com>, <darinzon@amazon.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <vadim.fedorenko@linux.dev>, <horms@kernel.org>,
-	<itzko@amazon.com>, <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	Yihe Zhang <l1zao@zju.edu.cn>, <stable@vger.kernel.org>
-In-Reply-To: <20261219044056.3893997-1-l1za0.sec@gmail.com>
-References: <20261219044056.3893997-1-l1za0.sec@gmail.com>
-Date: Tue, 22 Dec 2026 08:14:21 +0000
-Message-ID: <179792726131.28453.10068065467947831204.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-> The device control register has only four bits for a reset reason, but
-> RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports a
-> normal reset to the device instead of an error.
-> 
-> Map reasons that do not fit the device field to the existing generic
-> reset reason. This retains a distinct driver-side reason while avoiding
-> an incorrect normal reset report, without inventing a device protocol
-> value.
-> 
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
->
-> diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-> index 9b14cddf4432..9f644f29fe66 100644
-> --- a/drivers/net/ethernet/amazon/ena/ena_com.c
-> +++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-> @@ -2381,6 +2381,11 @@ int ena_com_dev_reset(struct ena_com_dev *ena_dev,
->  		return -EINVAL;
->  	}
->  
-> +	/* The device reset reason field is only four bits wide. */
-> +	if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
-> +			    ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
-> +		reset_reason = ENA_REGS_RESET_GENERIC;
-> +
->  	/* start reset */
->  	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
->  	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
+This series fixes error handling in bnxt's ndo_queue_stop/start
+path.  The bugs were found by code inspection while preparing RSS
+re-flush support for net-next, which will follow once these fixes
+are merged.  With RSS re-flush, a queue restart updates the RSS
+table instead of clamping the VNIC's MRU, so traffic on the other
+queues is not paused.
 
-Hi Haocheng, Yihe,
+Patch #1 stops DMA when a ring free times out in queue stop.  Patch #2
+unwinds a failed queue start instead of closing the device without RTNL
+held, which also covers bnxt_tph_update().  Patch #3 propagates MRU
+update errors that were silently ignored.  Patch #4 restarts DIM after
+its work is cancelled.
 
-Thanks for the report and the patch.
+An AI coding assistant was used for help in preparing the patches.
 
-Agreed, this is a real issue. Reason 16 is shifted out of the mask, so
-the device receives 0 (normal reset).
+Changes in v3:
+- New patch #1.  Stop DMA when a ring free in bnxt_queue_stop()
+  returns -EBUSY to match the improved logic of bnxt_hwrm_ring_free()
+  since commit a21be382802e, as the path is reachable on start failures.
+- New patch #4.  Set the DIM state back to DIM_START_MEASURE after
+  cancelling the DIM work in bnxt_cancel_dim() and bnxt_queue_stop(),
+  as the cancel can drop the work before it ran and leave DIM frozen
+  in DIM_APPLY_NEW_PROFILE.
+- In patch #2, release the buffers and discard the pending
+  completions when the saved queue also fails to start, as a memory
+  provider unmaps them as soon as ndo_queue_start() returns.
+- In patch #2, stop bnxt_tph_update() at the first failed restart, so
+  that restarting another queue does not program a ring without a
+  hardware ring into the VNICs.
+- Patches #1 and #2 of v2 are now #2 and #3.
+- The series was tested on BCM575xx under traffic, with injected
+  firmware command failures, RX ring allocation failures and an
+  injected ring free timeout.
 
-The device does have a way to carry reasons above 15: an extended reason
-field, advertised through a device capability. We already handle this in
-our out-of-tree driver. The driver splits the reason into two parts and
-writes the upper part to the extended field when the device advertises
-the capability. Only when the device does not advertise it does the
-driver fall back to ENA_REGS_RESET_GENERIC. The change is in our public
-amzn-drivers repository:
+Changes in v2:
+- Drop the RTNL patch. Callers such as devmem bind and io_uring zcrx
+  already hold the instance lock and cannot take RTNL.
+- In patch #1 (previously #2), unwind queue start instead of calling
+  netif_close(), and schedule a reset only if the saved queue also
+  fails to restart.
+- In patch #2, (previously #3) mark the cached MRU accesses and cancel
+  the DIM work again after NAPI is disabled.
+- Both patches were tested on BCM575xx with injected firmware command
+  failures and RX ring allocation failures, under traffic.
 
-  https://github.com/amzn/amzn-drivers/commit/7975b2ed3235b243d6d012c3ee49ce28f1a18381
+v1: https://lore.kernel.org/all/20261207093307.1598229-1-pavan.chebbi@broadcom.com/
 
-With this patch, reason 16 is always reported as GENERIC, so the device
-never learns the real reason, even on devices that could carry it.
+Pavan Chebbi (4):
+  bnxt_en: Stop DMA if a ring free times out in queue stop
+  bnxt_en: Unwind queue start instead of closing the device
+  bnxt_en: Propagate MRU update errors in queue stop and start
+  bnxt_en: Restart DIM after cancelling its work
 
-Thank you for catching this and for sending a patch. We would prefer to
-fix it with the complete encoding instead of the GENERIC fallback, so
-that the device receives the real reason when it supports it. We are
-preparing that change for upstream and will send it soon
-
-Gilad
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 160 ++++++++++++++++------
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h |   2 +
+ 2 files changed, 122 insertions(+), 40 deletions(-)
 
 -- 
-Gilad Ben Yakov <giladben@amazon.com>
+2.52.0
+
