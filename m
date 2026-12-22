@@ -1,67 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938232;
-	b=ajz+g0h6Q+YQVki9uoiguBXaemKthdoxcNFmguuMeYMzE04fait23o/PA/VEUJjOsFH4
-	 frRi+3tyYUKjYNACvdJqKAexpvm/ZEfyJzQN26NiZtf6AxRXbRh/7Jb3ng8ZuQXlEzjn1
-	 sGb7P8hWF3Wi5k/wongm1Z5SpW3EpXToZ3xJwds8+/MJfm9LqN+UwJ9621jHsEbVGOFwt
-	 7wgUrkpiCcM+jFOTNzxVmLsJPN31UfetvcdMHeE1Rms0+t6JWmR5YUcgt3HvJWGzQumSR
-	 8Wh4nhwhjIb3PpMoWiAzwLssfmgJjzKGzOU8uTyyM+3mjQniOMydkK/R448Xo2LVNWg==
+	t=1797938402;
+	b=HllJOryw7Jfzs5VJOr6iM5c/2HGzjoGslcxxsBi3POF+lefZ2IFWHPLecpKdsuAyyVFe
+	 Dg+F+/HbOpWWreY8uDMH/Yt0CC6Hsn5xa6MXJtzcGjqwxbSH3UHqjtOSf9/o6IQdFEDgE
+	 VgWud9YExjKjHV3wvs8UI733YEVkpHL+kmBVtlrN1VdFUgHcMvCnz/5qhFFKQXYIncf6z
+	 NhG711e5CRIt0fTPjyiaz75fkO2AynbRf3Uito8JsMWV8oa3oh9JaorXK0/u18jLBTNF1
+	 TFzoQf8Jfs0pTGN2Q2R47AXHgTfWbp/Kq5Fnw33tsoD0EcLiH7QjRig7YzWQm40+AZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938232;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=4oLjHfXM1n0kXA3OTkGx2JS2PDOB3u5fUmptzZuv/Ak=;
-	b=3xLZz5QcZYNkA0Gqeg/633wFzvMnR+g1zOxKeUvyQiSewe8oxksnPMmv+1pJCv4UeUKi
-	 IG8gvaB9y78fcwFaHVIr0lVpmXBfGmbjHxIJHTS1cPdD+y3FhtMd/qCScFH/u3ecFKsJp
-	 8OTOU5IxHwR5gqHxEf8l2D1rYxG9yvX2/jZrK2VKSupv9T6bWyIiJc3Q45vl5wpj1hiv3
-	 m1x9p9rfG2YtPt46PYDJcR7WWzuxs1B0jsu2GwqNPdqc2SqzfN23EI9A8oIHzzVX27fri
-	 K3Rx+JzDlT/Y5JI5+0zaLGIRjsR0UXDlSN9NE+VqLDidGrVU6pyRhRI1G+bTJinFltQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938402;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=gWGBXI2aCjOQQaDdb0zsp0m574OpzD8L0ksYV67Gr/o=;
+	b=mrnCZgE3wXVQZKYrgjCt5juYRiFDdRyZTyLjPADmlrS0X3F8XNspAsiIZ4YUBeCxKoqn
+	 8GxRERo354Muvyl/0ZCfeGxO4qQMThT4lgC9OJ8MFOm3ZJATb8ybIEHTx9+ts4hlUOARA
+	 JciJLG9a1Gm81nOy/H0jDalfceMQTGSXg+9yfrCNINKadmGLLwPiNCc1HqqU4wPu+AicV
+	 xyoTIqnUtDOwXGOwXdfGzSruhCi7YNAKm83muTLhu2DNbGxmV0+pprKCCfs8mKppbiExQ
+	 J/Dw8RGPZ8oz4OXTXyhNWcCiX1ERGwIoED2+35GIu1YOjnDiVUS11utVk28yNYHJWzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bO+d57bI;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hXtm4hsb;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1461C606A334
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 11:17:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1461C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8572F606A333;
+	Tue, 22 Dec 2026 11:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8572F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bO+d57bI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=4o
-	LjHfXM1n0kXA3OTkGx2JS2PDOB3u5fUmptzZuv/Ak=; b=bO+d57bIrOKXYh5ec0
-	ixYHFFjkTupG6utT3vCPZZMSK6Xbwb3R6Fzj1h9NfVTCIq2KqujeAU64YFA4NvEO
-	w+OpEfXXvEjGY/Iw67mq2C9kR9hzCyVMGVLJHoGNgApDnl7Phh14DWYFYh+9C/bC
-	zRkrugQR9DvtNAe/UZkrGavvU=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgD391L4WyprG_jPNQ--.180S2;
-	Tue, 22 Dec 2026 19:16:09 +0800 (CST)
-From: shaos <shawnq1@163.com>
-To: netdev@vger.kernel.org
-Cc: Shawn Shao <shawnq1@163.com>,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Wei Liu <wei.liu@kernel.org>,
-	Paul Durrant <paul@xen.org>,
-	xen-devel@lists.xenproject.org,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hXtm4hsb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797938402; x=1829474402;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=gWGBXI2aCjOQQaDdb0zsp0m574OpzD8L0ksYV67Gr/o=;
+  b=hXtm4hsbbMKKfXnDwi/QqUt3Ry+7Da+8zdPhHNLAcLwJAoNNjpIN4sTN
+   Cflshy1KxjkfbGmHeWTOKLfnyHWRL9WveT7KynhYvJbZ9KPRH65182eje
+   u2qQpkx6fRqggrFP0TVjPF0RbTMTkSt7myMTasjdFMWxWINInO5Iv5uVT
+   FQjC38M9+uUK9ZWGcTa4I22B+rsNWjwSYKv1I3EdU4tDe4uqgnjDNhxGG
+   sJ2FgvIGWwGrHbQ4LYZSiuPwEvi5zlXKxjCWK0OpHXrm3NAj2ETNpn6GF
+   wZVi06gJyfvppjDK49IYln/iClfMZpkLxrPYuRVJhpg+w2mZ+vqFm5X2x
+   g==;
+X-CSE-ConnectionGUID: vpTbvy9WQ6qQ//2mnKC/cA==
+X-CSE-MsgGUID: RFcuWckQQNuV6q2q7guXEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7067389"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7067389"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 03:20:01 -0800
+X-CSE-ConnectionGUID: /az+qi34QgW7TyWDqfHQ9g==
+X-CSE-MsgGUID: Q213ZF9KRv6WAshPfozpdA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="18955829"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 22 Dec 2026 03:19:56 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfxuM-000000000np-3NPC;
+	Tue, 22 Dec 2026 11:19:54 +0000
+Date: Tue, 22 Dec 2026 12:18:59 +0100
+From: kernel test robot <lkp@intel.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net v2 2/2] net: add KUnit tests for IPv6 checksum header limit
-Date: Tue, 22 Dec 2026 11:16:08 +0000
-Message-Id: <20261222111608.216721-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222111553.216693-1-shawnq1@163.com>
-References: <20261222111553.216693-1-shawnq1@163.com>
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	bpf@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>,
+	Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: Re: [PATCH bpf-next] bpf: Use synchronize_net() for XDP dispatcher
+ updates
+Message-ID: <20261222121621.g0l2jJgZ-lkp@intel.com>
+References: <20261221-feat-xdp-dispatcher-sync-net-v1-1-e0ba1265669f@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,168 +99,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgD391L4WyprG_jPNQ--.180S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuryxWFW7CrWkJF4DZF47urg_yoWrKw4DpF
-	4UCFyYgr45JFs2vryfJFs5AF43Kw4kGFs3u3yagwsYy3Z3Xrn5tF9FyrWUtan5t395u3ya
-	9F95tF15Wr1kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU0ii-UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Rl6iGsqW-lWiwAA3k
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221-feat-xdp-dispatcher-sync-net-v1-1-e0ba1265669f@linux.dev>
 
-From: Shawn Shao <shawnq1@163.com>
+Hi Qiliang,
 
-Add KUnit coverage for skb_checksum_setup() with IPv6 extension-header
-chains. Cover the configured limit, a chain one header over the limit,
-and a long nonlinear skb with 8,184 Destination Options headers.
+kernel test robot noticed the following build errors:
 
-The longest IPv6 packet is 65,520 bytes before its Ethernet header and
-65,534 bytes as an Ethernet frame, within Xen's 65,535-byte TX limit.
+[auto build test ERROR on 6eb627effe3d01088c29ad34b9d9434141efd8a3]
 
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: UML net_core KUnit passed all 22 cases, including both new tests.
+url:    https://github.com/intel-lab-lkp/linux/commits/Qiliang-Yuan/bpf-Use-synchronize_net-for-XDP-dispatcher-updates/20261221-045725
+base:   6eb627effe3d01088c29ad34b9d9434141efd8a3
+patch link:    https://lore.kernel.org/r/20261221-feat-xdp-dispatcher-sync-net-v1-1-e0ba1265669f%40linux.dev
+patch subject: [PATCH bpf-next] bpf: Use synchronize_net() for XDP dispatcher updates
+config: sparc64-randconfig-r2308-20261222 (https://download.01.org/0day-ci/archive/20261222/20261222121621.g0l2jJgZ-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222121621.g0l2jJgZ-lkp@intel.com/reproduce)
 
- net/core/net_test.c |  119 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 119 insertions(+)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222121621.g0l2jJgZ-lkp@intel.com/
 
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index 47f5dc0fa5cf6..ee9bfc25ce78d 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -4,9 +4,124 @@
- 
- /* GSO */
- 
-+#include <linux/ipv6.h>
- #include <linux/skbuff.h>
-+#include <linux/udp.h>
-+#include <linux/vmalloc.h>
-+#include <net/ipv6.h>
- #include <net/gso.h>
- 
-+#if IS_ENABLED(CONFIG_IPV6)
-+#define NET_TEST_IPV6_EXT_HDR_LEN 8
-+
-+static struct sk_buff *net_test_ipv6_checksum_skb(unsigned int nr_ext,
-+						  unsigned int linear_len)
-+{
-+	struct ipv6_opt_hdr *exthdr;
-+	struct ipv6hdr *ip6h;
-+	struct sk_buff *skb;
-+	struct udphdr *uh;
-+	unsigned int len, off, frag_nr = 0;
-+	u8 *packet;
-+
-+	len = sizeof(*ip6h) + nr_ext * NET_TEST_IPV6_EXT_HDR_LEN + sizeof(*uh);
-+	if (linear_len > len)
-+		return NULL;
-+
-+	packet = kvzalloc(len, GFP_KERNEL);
-+	if (!packet)
-+		return NULL;
-+
-+	ip6h = (struct ipv6hdr *)packet;
-+	ip6h->version = 6;
-+	ip6h->payload_len = htons(len - sizeof(*ip6h));
-+	ip6h->nexthdr = nr_ext ? NEXTHDR_DEST : IPPROTO_UDP;
-+	for (off = 0; off < nr_ext; off++) {
-+		exthdr = (struct ipv6_opt_hdr *)(packet + sizeof(*ip6h) +
-+						 off * NET_TEST_IPV6_EXT_HDR_LEN);
-+		exthdr->nexthdr = off + 1 == nr_ext ? IPPROTO_UDP : NEXTHDR_DEST;
-+	}
-+
-+	uh = (struct udphdr *)(packet + len - sizeof(*uh));
-+	uh->len = htons(sizeof(*uh));
-+
-+	skb = alloc_skb(linear_len, GFP_KERNEL);
-+	if (!skb)
-+		goto out_free_packet;
-+
-+	skb_put_data(skb, packet, linear_len);
-+	for (off = linear_len; off < len; ) {
-+		unsigned int frag_len = min_t(unsigned int, PAGE_SIZE, len - off);
-+		struct page *page = alloc_page(GFP_KERNEL);
-+		void *addr;
-+
-+		if (!page)
-+			goto out_free_skb;
-+		addr = kmap_local_page(page);
-+		memcpy(addr, packet + off, frag_len);
-+		kunmap_local(addr);
-+		skb_add_rx_frag(skb, frag_nr++, page, 0, frag_len, PAGE_SIZE);
-+		off += frag_len;
-+	}
-+
-+	skb_reset_network_header(skb);
-+	skb->protocol = htons(ETH_P_IPV6);
-+	kvfree(packet);
-+	return skb;
-+
-+out_free_skb:
-+	kfree_skb(skb);
-+out_free_packet:
-+	kvfree(packet);
-+	return NULL;
-+}
-+
-+static void skb_checksum_setup_ipv6_ext_hdr_limit_test(struct kunit *test)
-+{
-+	struct sk_buff *skb;
-+	unsigned int len;
-+	int err;
-+
-+	len = sizeof(struct ipv6hdr) +
-+	      IP6_MAX_EXT_HDRS_CNT * NET_TEST_IPV6_EXT_HDR_LEN +
-+	      sizeof(struct udphdr);
-+	skb = net_test_ipv6_checksum_skb(IP6_MAX_EXT_HDRS_CNT, len);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	err = skb_checksum_setup(skb, false);
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	KUNIT_EXPECT_EQ(test, skb_transport_offset(skb),
-+			(unsigned int)(sizeof(struct ipv6hdr) +
-+			IP6_MAX_EXT_HDRS_CNT * NET_TEST_IPV6_EXT_HDR_LEN));
-+	kfree_skb(skb);
-+
-+	skb = net_test_ipv6_checksum_skb(IP6_MAX_EXT_HDRS_CNT + 1,
-+					 sizeof(struct ipv6hdr) +
-+					 (IP6_MAX_EXT_HDRS_CNT + 1) *
-+					 NET_TEST_IPV6_EXT_HDR_LEN +
-+					 sizeof(struct udphdr));
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	err = skb_checksum_setup(skb, false);
-+	KUNIT_EXPECT_EQ(test, err, -EPROTO);
-+	kfree_skb(skb);
-+}
-+
-+static void skb_checksum_setup_ipv6_long_nonlinear_test(struct kunit *test)
-+{
-+	const unsigned int nr_ext = 8184;
-+	unsigned int len;
-+	struct sk_buff *skb;
-+
-+	len = sizeof(struct ipv6hdr) + nr_ext * NET_TEST_IPV6_EXT_HDR_LEN +
-+	      sizeof(struct udphdr);
-+	skb = net_test_ipv6_checksum_skb(nr_ext, 128);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	KUNIT_EXPECT_EQ(test, skb->len, len);
-+	KUNIT_EXPECT_TRUE(test, skb_is_nonlinear(skb));
-+	KUNIT_EXPECT_EQ(test, skb_checksum_setup(skb, false), -EPROTO);
-+	kfree_skb(skb);
-+}
-+#endif
-+
- static const char hdr[] = "abcdefgh";
- #define GSO_TEST_SIZE 1000
- 
-@@ -1775,6 +1890,10 @@ static void alloc_skb_with_frags_test_tail(struct kunit *test)
- 
- static struct kunit_case net_test_cases[] = {
- 	KUNIT_CASE(alloc_skb_with_frags_test_tail),
-+#if IS_ENABLED(CONFIG_IPV6)
-+	KUNIT_CASE(skb_checksum_setup_ipv6_ext_hdr_limit_test),
-+	KUNIT_CASE(skb_checksum_setup_ipv6_long_nonlinear_test),
-+#endif
- 	KUNIT_CASE_PARAM(gso_test_func, gso_test_gen_params),
- 	KUNIT_CASE_PARAM(ip_tunnel_flags_test_run,
- 			 ip_tunnel_flags_test_gen_params),
+All errors (new ones prefixed by >>):
 
+   sparc64-linux-ld: sparc64-linux-ld: DWARF error: could not find abbrev number 99
+   kernel/bpf/dispatcher.o: in function `bpf_dispatcher_change_prog':
+   dispatcher.c:(.text+0x3e4): undefined reference to `synchronize_net'
+>> sparc64-linux-ld: dispatcher.c:(.text+0x3f4): undefined reference to `synchronize_net'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
