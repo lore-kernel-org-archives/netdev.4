@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797975562;
-	b=4fcm1mJfsrMQdXEzhb6qCB6W1Tzw8Hpg+0QOao9bbYBw/yvGRR4pjNNgX5zeBQuNKrSO
-	 x2Zrn5aTYNcP5lkA7CE+I3UVYSOGS4iUkFcK6ziFepyKj7zqdYT0A9g/4/1/I8DS18gXU
-	 OmP7pIYnrRWfhEzUjnzd5j0jtkGxeeH9rQkRllqdzU0Gq26GyPPpBYqSiEAG+VdI9yL0s
-	 dEv1DqgShyrKoLiHpoI+BAZXJGDt0OCc03GqvlmKPtU/j1airiqJJPzpSGSkk3rBnYNrV
-	 UqxA06u++jjXuBFLWM0TBpW5R9DXQCCZ9dRaYZvO/nKPK7YDWuPj+afHPe80VNTtEqw==
+	b=d7VUj9bPkSyEh6cntK97TDY+sBHjvHJAOkQVO/W+7AJeWWwp0icfBZ6T9uCParM2H9E8
+	 d92Ux98LOOwjy+E8xCl3iiWaKwwVdXr87PzjmxcGDdCvtgmI0u/9VUYxcC9erCQszrrLU
+	 sRNcXdAOZpUfw1skWJACexFvP5NtcgDiSdV6lImVMDf7h0WboZ0gloaiFAE0pFahu9+Iz
+	 PihTByiWHmyppJmSdV8iy12OwCAXNBiLMdJDL6LSrR70J/jUwCiySrl+dEYECYtkswx9q
+	 Ss14cRc6E6UEKs4vfjGf96GGBI1J+Ft/NH2jO+yWLccnbNx4KNb5OwE5ZihAHPAQQ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797975562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6NwSWNnsykWXeFYSkZgtpDaVYsF49bUsXVhLfPtGroQ=;
-	b=yLRY+L1P+eDMALu3KOSngJJdGe0bdnN5pQRCG/AYo6Y+pNbb0jmQfgzDOZsyOwhNi3l9
-	 Wy730uDD5SohiML5hA2RQDe/l4JScqGo+cwGgZjg1k4BUV00TRkwipz1DfHKPUxiPlRU8
-	 Qa7Px8vF9BgFE2kng3I6eQl4vPZ3/hbF0I3KnjZGA+Lvcaff79tWNhG2Jd8ZwlH030fRs
-	 XZLY5DyQ+97BZOH30fOdOqRIERfNnfxIG7mMK+xuBWTwA5vRFlyYTqjm9oE2ZC/3fqH5N
-	 UaZj7rJbvvTUh4QN6HsKNlHEWrFeNAwIcD6JFf5Juoq5VzlJuiacAUNWN34VVkUEWlw==
+	bh=9+qMW+J2/iBZz6vXemIoiY5WLue/6qYw/AcKv+mUiyk=;
+	b=3Kwz+enU6E+uHIFebBTbp6gd6MNh7GzHRA0elVjEJ++h8GlLW7OlO2f7TCikhkFhvU+1
+	 93OlnfOxruIEh5wIC77OKp4TcVERBNXsw8dE3rrS0crd6vkQjEBQWfhAs9zAl3NFZb/ox
+	 6iq2zWlH4TwivuUpJdouUvlJbZJXIf+reHdv9VcDa6OGhwZ2NAPymBncwcbf1vybalA6M
+	 egUBJTDlvKEOGdtnwQ354uAP0i+CmAO0rAjuh2ToScGzZtcpVYYhCINyPe2IDDH8Htlk8
+	 biKgRLW8bscRgr7YDn87GBa9jiwrk+oc103DaAkAKb2Q5blwqvbNkYydRbZMQgz1/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KrS0XZvt;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JGH+AggE;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E121606A680
-	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:39:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E121606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9DB606A336
+	for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 21:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F9DB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KrS0XZvt
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2761c69fbso2182452c88.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 13:39:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JGH+AggE
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so979811c88.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 13:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=kernel.dk; s=google; t=1797975561; x=1798580361; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6NwSWNnsykWXeFYSkZgtpDaVYsF49bUsXVhLfPtGroQ=;
-        b=KrS0XZvtLye1x5MUydoI9BSSO2rsZBHizrTk5W6IATFPzQzzzC1K8U3uH7rj2/ENgh
-         RhFGKbd+yILLMGDxebG81LCjNNdRTeljynshmcbnvU4bJhJFxrTZiziqJ6uiU05GnFTd
-         yoT/MHUxAcPNVX30RSsolNnJHhu7uu4zDJWwUlIemyPyDWKxMBG/PdNxS5TcxX2ohwbF
-         JIvQG7UPoTdhLBaNiHh7l5g34IoSKDT1+KGpszAagzgBnjRqO1MRCdkKS9mM4GTfK60F
-         Ytn0F4rdUYRKqaEHXG9QTfRdMbQnHbw7gsr/Wr8aIgTURLDmFgh/NNGFoz5ju9L5+4T1
-         q8hg==
+        bh=9+qMW+J2/iBZz6vXemIoiY5WLue/6qYw/AcKv+mUiyk=;
+        b=JGH+AggEjF/l7tHpfSFROCPsPABAPS4FZW9TB4fP04TSGP8HTN6nNToeagpj7IaoRt
+         cIcAQtxFGNzc2IzTHlxsj8Of864kJJunFa/i0vZrbvunwM/U46iymid1c+8/1RIbqNO0
+         BvfsNZSgoDGju6FsiVhaM7ohPp9uEmdIRgUL/vK6yRNglt3ukQ8LLimQ4R0ZFmzJIvGi
+         zY0USNpegtIOKhAajqhnO/6vmQdFd0JOCaHM0YmqVaLU7qiRqlbeQm77V6z78Fk/eOUG
+         pwffXLQqze+L96nORMUEf2GvLPD60kZHwua3UTLZYAKE3/vCsnns6VO5cPu7BKqy4kTc
+         o0kQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797975561; x=1798580361;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6NwSWNnsykWXeFYSkZgtpDaVYsF49bUsXVhLfPtGroQ=;
-        b=Rna5MNXBwq1IK3KZxIaUBh3BDWMr5uYd+nMuXzvXKV/EpsHPJR9b6ugFMzKzF/YJyj
-         SjTtTqgs5jaSHaG7vnkOJWTgHEv3jcv+Ne+07lbC3mLP5dzXZNeS+8yGkaFtPuDElTxL
-         aGOExWzyjf8VVHhQEcJM43dI5i5Yh5AeLeSm2Pttr1hkFuGB3q8MU99xnnjosAk3TLBf
-         UXtbL/eD/zHmZU+R30GBEas6Kz5doPIUYWvwErL1Z22MJx70ntWLSLrgYppDO4fSjNFL
-         mrQiTrt3dHLtavDESWkQzHfbYMSQWEtK1iFCnIrwyyBOkspcVghEKcweqAgyVNOOAugd
-         dmAw==
-X-Gm-Message-State: AB4q+uGsuGgCh076dPc9fsR8l3IjkKJU6L6zQo8YrvI/ZztdwcI15g9p
-	4vlTOb7Pr3TnfNUOPeokQhurELFMeoVLnc/G4w7h7zEqaOu6TknelLgc30zyEoGTcpt+Q1zYBj4
-	o+LPsXws=
-X-Gm-Gg: AZFdTZc7EP/7D4tYuzXzigPkmGQRTuZ6tKQ0ONwG8D/6GH7o2yF7QaNzCg0tUpn9ujU
-	wRaxNoPnsbk/mA+SCN/4BRBGavPmlQBZloxWoQKKaDkgmxwtnVNWrt65ZL1Hjt/vYEUBVwy4Ovs
-	kel6DR3fpG3dElbxaBmv4Q7ec55OaN0rWNKppq+AKWbRQEeGd0GhiaVOP3mb1HKFz+Z126jz1AD
-	KjfLGF0So4h3hC03ue7F8b3KVC+AzhVk5XiAoBIjypP+JN3Dnif571ruYMnMpKpbHkKsvkLatqf
-	x9RAVpmc7ZsNJegu6EPY9RdGti4dr8R/Z6FQ0pAZcNF0kYnTqSKO3ZjcryUkq/5YGBlPoWLO+6U
-	SoQ2Tm9gWbYbiYoFBQSwFuJGDf9Ux+8T/83MB+K1GOlcwUNszRxKOxjYEE9WmHKK5RzViI7UGQ7
-	Z4CEEQ7uTw0i7Dxx3WhgeCF+gXyW69x0lgAhirDV3LqO6qceirzJp855QwqfgjxWybSLy6EJRwM
-	eLQ3QiCnPu1kl8kLZchsXdrqdFV/KV5LR4614zuxQuALGAs85Zay5Uu0BSbMV5agiFOe4xrH55g
-	hK6VuUR9bZTq+QHqtvbsmOu3tvy32/BXbuIF5zI17p1VwPTj9Q8Q3BsWuEt1BcYbDsGDA3ISOfo
-	y7MQ8kLCfotE8BtBZu7X2th6raCpI/fUuAkQcgCxDF7WPpZecSfjFgv3OGluNIVBA+bzPs+3Z02
-	YBae9xQ/TGlA0NaOvevZs=
-X-Received: by 2002:a05:701a:cc01:10b0:1b7:7f2d:b84f with SMTP id a92af1059eb24-1c9b6883c9dmr3496977c88.8.1797975561547;
-        Tue, 22 Dec 2026 13:39:21 -0800 (PST)
+        bh=9+qMW+J2/iBZz6vXemIoiY5WLue/6qYw/AcKv+mUiyk=;
+        b=NgSwVV2TXaYuLUQk3eKPC7ZOqPRYlCwgMGJkNC3aVVnNfW3+xxIL+G+HgDBFmiiBZ6
+         R++55gOusbKlS57uHU2Gdhd75vIHMVwfinKBowHBZnnNnBRt20bQo6cU6jA4mBta0Y2L
+         GJtyDRcDKsBNkAqpY8YD3VsZigYmf+UWqlLWOdihRu36JpmmyFb0UenwjIuBqdcKBe6U
+         ZUSJ3KpPbZ305eQUxrKnt8DQk08GSAC5NnsfTbOLQELhXAdpyb6qivnx7wxYaw+3WT0q
+         /8PP9H/SCgopp26loXii8faZUgTna4Pp1KT/NYcvPIq1i+B1Zr/olrH/4ppdqrIcagPo
+         jqXQ==
+X-Gm-Message-State: AB4q+uGQO04ugK62nmRVQqDxtMCfZtp5rOIRUlNHvzoXKkk0NYTRy45R
+	Z3AoLEAnDoBCAl2cHAXdtFGrI9RsGZOBYrVZ5IAallHLpoTHWySQzjAwW44MWuVj0c0gsagCMf+
+	kwx9sPlA=
+X-Gm-Gg: AZFdTZdKh+jV4VzQyg77SJhEz7ij2D7cJaNKAwUimebML6ygFK76q81msi1S9zGiIHB
+	ON+zn8ojHkgTpOW7qCS7VGYIyXFVmyiZylsaej8rGD/yo++6bVAIM3EiYy0Zf5Kv0mAkZE8omXe
+	4pdUmretuDitVW+6rY+V0RrL48sTY0r5XNcxQGRB9sD0moB7owfWupMEKM74o09hlgEP9h3lNxM
+	3helRdUU1ncYt9zesL9vmPkODJh3BW7W3NgZG1eJgzd29kQK1k2iuYQcCbNthym0kJSer5TGHWa
+	kIVehrpaPdfNcljfQ/Yg7k3JgEO/LVPzmbQfdqrCFibQBbItqajU4YgE3JOjLUBf3eQRa5yaKH+
+	L4KWvV89XgmtdYfMgWGHcMn2ug+9YyCFwDWrWsbsLP+wXDPMjHTrwteqfD9GEOwDi1TzZ59JNK4
+	R3wELb/wu2bhqZyWWB8NQ6YIiqGYRCOUfGU6QTNQJtCDcI5oqfkQ1c6w3zMPvfuHgqpOUlIRURK
+	oeR5Fhiw4dwDP+gtoCKxDo6CcTVCk8mGOcwvObIVKOzUnvrt3ibrjht0v/i8c2Ic9sc+4kseyf9
+	8QDstUsgP0epS2tTh2yMBiS4kwYqGUkrLMXDI58ioCfXTbmVUGyQW9JXiaF64ZwNsqLexNfewZO
+	QDT4ae5n8cwTO5ZcUFlCXFDjb47VlZAmX1/sCv97vsog6ofgZGzYxCV+r6CgtzVQRUR5MurTPQt
+	ocGLOUh9TYwpCBlY5OV+U=
+X-Received: by 2002:a05:701a:814c:20b0:1b7:89dd:56da with SMTP id a92af1059eb24-1c9b8b32aafmr3013489c88.24.1797975560737;
+        Tue, 22 Dec 2026 13:39:20 -0800 (PST)
 Received: from m5pro.uguest.utah.edu ([155.98.132.6])
         by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm35718921c88.1.2026.12.22.13.39.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:39:21 -0800 (PST)
+        Tue, 22 Dec 2026 13:39:20 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -89,9 +89,9 @@ Cc: davem@davemloft.net,
 	willemb@google.com,
 	kuniyu@google.com,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 2/2] netlink: rewind msg_iter when a send fails
-Date: Tue, 22 Dec 2026 14:38:16 -0700
-Message-ID: <20261222213917.288217-3-axboe@kernel.dk>
+Subject: [PATCH 1/2] af_unix: rewind msg_iter when a datagram send fails
+Date: Tue, 22 Dec 2026 14:38:15 -0700
+Message-ID: <20261222213917.288217-2-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222213917.288217-1-axboe@kernel.dk>
 References: <20261222213917.288217-1-axboe@kernel.dk>
@@ -106,54 +106,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-netlink_sendmsg() copies the message into the skb with
-memcpy_from_msg() and then hands it to netlink_unicast(). If that
-fails, most notably with -EAGAIN from netlink_attachskb() when the
-receive buffer of the destination is full and the send is nonblocking,
-the error is returned with msg->msg_iter fully consumed.
+unix_dgram_sendmsg() copies the data into the skb first, and only then
+looks up the receiver and checks whether its receive queue has room.
+If it doesn't and the send is nonblocking, -EAGAIN is returned with
+msg->msg_iter fully consumed. Most other protocols fail with -EAGAIN
+before they touch the iterator.
 
-A caller that keeps the msghdr around for a retry then has nothing
-left to send. io_uring does that: a SEND or SENDMSG that gets -EAGAIN
-is retried with the same msghdr. As netlink refuses a zero length
-message, the retry fails and the request completes with -ENODATA
-rather than waiting for room and sending the message.
+A caller that keeps the msghdr around for a retry then sends nothing.
+io_uring does that: a SEND or SENDMSG that gets -EAGAIN is retried
+from poll with the same msghdr once the socket is writable. On a
+SOCK_DGRAM socket whose receiver is full, the retry queues an empty
+datagram and the request completes with 0. The data is lost and
+nothing tells the application.
 
-Rewind the iterator when netlink_sendmsg() fails after the copy, which
-is a failing security_netlink_send() or netlink_unicast(), so that a
-failed send leaves it as it was passed in. All successful returns of
-netlink_unicast() are positive, including the one for an skb dropped
-by the receiver's socket filter, and are left alone.
+Rewind the iterator on the error exits taken after the copy, so that
+a failed send leaves it as it was passed in. This is what
+skb_copy_datagram_from_iter_full() does for a failed copy, and what
+vsock and sctp do on their own error paths. The exit taken when the
+receiver's socket filter drops the skb returns len, the datagram
+counts as sent, and is left alone.
+
+SOCK_SEQPACKET goes through here too, but its two ends are always each
+other's peer, so it never gets to the queue full check. It gets the
+rewind for the other errors.
 
 Link: https://github.com/axboe/liburing/issues/1707
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- net/netlink/af_netlink.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ net/unix/af_unix.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-index ee573ba6396d..1b518d42665d 100644
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -1917,7 +1917,7 @@ static int netlink_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	err = security_netlink_send(sk, skb);
- 	if (err) {
- 		kfree_skb(skb);
--		goto out;
-+		goto out_revert;
+diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+index 53a5553bfb66..00f4ab63fb5a 100644
+--- a/net/unix/af_unix.c
++++ b/net/unix/af_unix.c
+@@ -2174,13 +2174,13 @@ static int unix_dgram_sendmsg(struct socket *sock, struct msghdr *msg,
+ 					msg->msg_namelen, sk->sk_type, 0);
+ 		if (IS_ERR(other)) {
+ 			err = PTR_ERR(other);
+-			goto out_free;
++			goto out_revert;
+ 		}
+ 	} else {
+ 		other = unix_peer_get(sk);
+ 		if (!other) {
+ 			err = -ENOTCONN;
+-			goto out_free;
++			goto out_revert;
+ 		}
  	}
  
- 	if (dst_group) {
-@@ -1926,6 +1926,10 @@ static int netlink_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	}
- 	err = netlink_unicast(sk, skb, dst_portid, msg->msg_flags & MSG_DONTWAIT);
- 
+@@ -2316,6 +2316,10 @@ static int unix_dgram_sendmsg(struct socket *sock, struct msghdr *msg,
+ 	unix_state_unlock(other);
+ out_sock_put:
+ 	sock_put(other);
 +out_revert:
 +	/* Nothing was sent, don't leave the iterator consumed for a retry */
 +	if (err < 0)
 +		iov_iter_revert(&msg->msg_iter, len);
+ out_free:
+ 	consume_skb(skb);
  out:
- 	scm_destroy(&scm);
- 	return err;
 -- 
 2.55.0
 
