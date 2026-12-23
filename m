@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036175;
-	b=WsB3LVSxaGt6DLEHfHPbbb59KIwBtrP/Tcqd/Hd1iRkjlx1gyL5aLRhd4y5gx9AzmueS
-	 6c46ndFLSLLI9MDtWc/9643M9eC7j4R/j3rsmjj3EFWZBq80Q8b613eTaJctwBxSCBA7H
-	 8qPj7cWOn136D5PrXDzgCf5l3zI4wAwqA+plwg90+r4TUWrx+5ZG48FWkj9FBq8bO7Cbi
-	 xa3/TkqaOrTJS6t7cWQHhMXRnjgIO2KLrZnNAWnTIg1o6Q4ql3oZQMKYHXWXuvNq+Xnm7
-	 fIgdE6/LyXMRvuK3OmmZN+Vnq/eC6ibzOEamuS804V4D2emN+K2vtEph4jrZr97YWOg==
+	t=1798036743;
+	b=X55famE4wL36b1BuEWp2qI7lY/SVtT29SlixHt1MthGI0sNnsLOk8ZkXNwwJYSBQPTCD
+	 Iza6NFBQmdatyyyg/ekovqC7WZya9TIIDW+fpZ3HigTYIznKFjAXqkNVxQ4EYThncSDRC
+	 7ZS8x8YDBIlhx3518yPBnURoTattRB++RuhlHU+WtV4TSIFNbV03Jhd/MeMtYTG2UaeTw
+	 pfrZd874SMXFgUeLXC6Yc8VoSPnzc6Nnn5AW7A0yhesG+psRPPdIcbpmPuIe1Sk2J1v/V
+	 wjQ6Cu8NopzHYbkppEFy9Xsw9+0ezdf1ULM9AfiSFaSiZW0yRZMq/ZJF4TD8kUE0W1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036175;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=gZKGjucbIbmcxc+b/0PlDl7fX26/l/PDu+BiKrBzcTul/PK70kR2NLqmqA+8GhiaVfgZ
-	 3NpThMALmKdDXNkpFyeX6K9OKg8E1vpR2N4CXPXdWJq2IW4X4Sj2zXTFaKKTb7hnKP/QY
-	 xt1jh2j7+axnpgQ/kK89uSicbQl38wqU8OTeTipj7KMvZulTAVrpDu4QJt50ShzxUXaTq
-	 s8OR6KHjBKaUETfNZXYtHa006DICaMBNpKZSsUK7l7dRUMzt1fRN90PZBhKYDyKsC3aZ6
-	 veUNMMAWLnbCI9lhi9+QEmIWJVwGE4UKp+hzYGeFNHWpaQchOO+y9G8P3FpNGjv3YpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036743;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=aaGRmAJ9yvzYTWJ2+1ngyhA5aHxfyf3d6uDxH5muVGI=;
+	b=YDeQ28LmHhWKe6fKkaYDDByuxCE2aQlSj7C/XpHygu0KtOePYNUQepum37eVgyzwQMVm
+	 Yhajo5gaPdLrDhbca0vUoIBu4Rn1Is2oyNjzsFT4oUNk/XNUG/LN1QH3dqbWYFXxiBGFG
+	 bx1Z12BUXgXMR1lXkzjw9EWvj2IHGnz4FF1VgVFdISCMY0J8hHThqaKBtxc5W59rqHbpP
+	 dYOlyFWClpDSyL+EXAGHks0Wa8xfFHkILuZ+0nv6y+hEm7/ju6HkkdNEyoPeKgFkwvTJY
+	 B9ZhyHew8oiqsQRIb6DqGZ3RqkKEy9Su/e+nQPZv4zZC015zkkAfrl9hivmXiFb3YHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPp7r631;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924FB606A31A;
-	Wed, 23 Dec 2026 14:29:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPp7r631
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 852F31F000D9;
-	Wed, 23 Dec 2026 14:29:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036175;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RPp7r631KI98GofWAcaIqRU/u9NkuoWIxyj8uXkNuXYeeJKKWaZjqK1Lc7n5YV1iG
-	 Ly49uZrqJs+lxJvWPRnUlixS0oXDNUgHy73E62wItodWJ8IPxkW+7WmM5pfilkdDWg
-	 6nJ7QUkl7zua32YuSXAetVJVNvkc3VK9brQucVV/fVmU0Todch2ED3n1/vgTuAnJ3b
-	 KsmmYhvogEYm0BktHck35gKrm+lJ9oGoAsCe0F8xh6RJI/qdYx2w65zP2tSPJrP/df
-	 4VDYoKSVJzmRsroMQR/rVQGlwANI22qRN7ynYQICCzjkQ4S0ylENpiiLLa7Hq3rATP
-	 +r/NbArfGKGcw==
-From: netdev-bot+sinfo@kernel.org
-To: Zizhen Liu <pointerliu@126.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Xin Long <lucien.xin@gmail.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, MingXuan <omeux327@gmail.com>,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net] sctp: pass af->sockaddr_len to sctp_add_bind_addr()
- for stack addresses
-Date: Wed, 23 Dec 2026 14:29:34 +0000
-Message-ID: <179803617406.3287.10923824246069071641@kernel.org>
-In-Reply-To: <20261223142343.974201-1-pointerliu@126.com>
-References: <20261223142343.974201-1-pointerliu@126.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dmarc=pass header.from=buaa.edu.cn;
+	spf=pass smtp.mailfrom=buaa.edu.cn;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E09AD606A31F;
+	Wed, 23 Dec 2026 14:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E09AD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=buaa.edu.cn; s=buaa; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=aaGRmAJ9yv
+	zYTWJ2+1ngyhA5aHxfyf3d6uDxH5muVGI=; b=tYAD50myfwKhPfv04YvaQBtAdk
+	likH12guPMCjlBEGtFGuL8pvSQtlOXb5lA6ryJG6mf/M1UbInjqVofHU+SEFcd2t
+	T2vaZQEJS15xJVIkilpyKQrWFql9Mt9x4Tdqagx9jeiX2egOt+WyMuhsiSV3WBCh
+	AaPLz+/G1iT+pRAak=
+Received: from avagnes-System-Product-Name.tail61c097.ts.net (unknown [10.134.99.1])
+	by coremail-app1 (Coremail) with SMTP id OCz+CgBH08f03CtrL2kZAA--.17175S2;
+	Wed, 23 Dec 2026 22:38:44 +0800 (CST)
+From: Weibin Lin <linwb@buaa.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Qingfang Deng <qingfang.deng@linux.dev>,
+	linux-ppp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Weibin Lin <linwb@buaa.edu.cn>
+Subject: [PATCH net 0/2] ppp: fix PPPIOCSMRU OOB write and SIOCGPPPCSTATS UAF
+Date: Wed, 23 Dec 2026 22:38:29 +0800
+Message-ID: <20261223143831.1180197-1-linwb@buaa.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +60,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:OCz+CgBH08f03CtrL2kZAA--.17175S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrur1fAFy3Gr1UGrWrXrW5ZFb_yoWkJrg_uw
+	s7ur9rJw45KF4ayF1qkr48ZFW3GF48WF1Dt3ZFvFy3AF1rJryfXrWvyr13CF1fWF4aqws3
+	CF1Sv34fC3WjyjkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbr8FIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK
+	67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I
+	0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x02
+	67AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I
+	80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCj
+	c4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwCY02Avz4
+	vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW7tr1UJr1l4I8I3I0E4IkC
+	6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWw
+	C2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_
+	Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJV
+	WUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIY
+	CTnIWIevJa73UjIFyTuYvjfUouWlDUUUU
+X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/
 
-Hi!
+This series fixes two independent memory-safety bugs in drivers/net/ppp/:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+1. PPPIOCSMRU in ppp_ioctl() accepts unchecked negative or oversized MRU
+   values. A negative MRU underflows avail_out in z_decompress(), causing
+   a deterministic slab-out-of-bounds write past the skb head buffer.
+2. SIOCGPPPCSTATS in ppp_net_siocdevprivate() invokes comp_stat() and
+   decomp_stat() without ppp_xmit_lock() / ppp_recv_lock(), racing with
+   PPPIOCSCOMPRESS (ppp_set_compress()) or ppp_ccp_closed() and causing a
+   slab-use-after-free.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Both fixes were verified against net/main (c7e9456f54e0) in QEMU/KVM
+with KASAN, lockdep, and DEBUG_ATOMIC_SLEEP enabled. Tested C reproducers
+for both bugs are available privately upon maintainer request.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Weibin Lin (2):
+  ppp: validate MRU value in PPPIOCSMRU
+  ppp: protect SIOCGPPPCSTATS against concurrent compressor changes
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+ drivers/net/ppp/ppp_deflate.c | 3 +++
+ drivers/net/ppp/ppp_generic.c | 8 ++++++++
+ 2 files changed, 11 insertions(+)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
