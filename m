@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064484;
-	b=RCwSosR2V/spyuOmz0806R4oKASL2Fh1H9m5omGpD0Mm0lwM2ftMrqs6z3PT/Q4VFrdl
-	 5kFp3ZFwLghj0Rdl8xZ2G+iQH5hcJB94rUg7tXf2RVu5unqeKeOWpSJ1ibG765UVcQLew
-	 ozXbWVOS/lBmDpSAjgjovTT7g7wpq0d1RefT2YmBtG+3R3h2POHT1ht4A5fHpHVkKMlJC
-	 4cqSWb6AvmEc73n0WIqPkRXG0axRz2LfcF+FqKi5CH+upSHeqN0GW/aa1x1cr+l7GV80d
-	 I0goP0YYzUWQoCWFCh5dDUUV8bt/Y40p0zt5+zbh8G5OGEmeVIx/Rm7avDKc+c1wD7A==
+	t=1798064548;
+	b=zxwZ4PdROoeiFBx4kLx7yISe/l+iWjtZhWoYj71IRazZug4Fx2d8zehjzejJaa9id6wL
+	 ZyYfv7RFYUIdKnCOu0cI70W/MeDFzw6kxdhaiGuNgSskXv5GijaEe1ywJZ7El/VFQY7w+
+	 Gfc92qgN4kC3LQ3CjBYvamJPwvHmckd/IJc2ZMellBfIcf7gFinx8sJt/J9ACR0M6C2FD
+	 hgsrL2EtjyPQN4ysBNvBwBCuZe2lD5G4HvCOK+c6Ye8xLFaMwSfPbor5J5+XPsiDmDO+J
+	 7W+PiKTCnCNliA2kW/6Sp25iUhx5oPkn9dYaDPKhlB+yBA75tgCkW23Fs7EtHMFxftw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064484;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qW1+SV113N01gNDwOKGr2r2vVj+6J7EvqxmM8IlcTgs=;
-	b=lHKIiPv96NokClk3AWEfbRf/xmlY2ZNJBQWXsHaHDO0QExb60atl/RZd3NqJCSDenQZU
-	 uxqqhV1Dj51zHB5gSzedtmkSfwf6FpnIeftQKO3TuQXlflPnyR8BhiMfsEeUS1sE1jN0M
-	 A5dQA3hzgxcf0Hn8Hdt4UwjNrMWTsWKZhzsQAtFcvAmEvYq5J/CN53jf88ZIYWXpYmfX8
-	 6wCT3/7xB4SzsKOzchRZjUnSPHyOEBJYyIemzanwd8OPB95MJjq5Q4y4qptu4AXj6mBBv
-	 9atmDOOttQ+/bJ/QWMx9ZAdYnTjxfiqW9RbTVZeKXdWta8XLoNm7MFcgzrZz2cWMqXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064548;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=Q2jQzlNNzz30NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=;
+	b=DXgvk1JsCUuD43mFw9BuApalVASE2DNiiB5dZHSaegP0cEVSP4tyHRTivrqDF6/2jee+
+	 erTCciylsrMlyTpo7gcB1TwxIysExWHeDBrtBDBELIuknjFtSD9EtYfpXdGwilKuQyOt2
+	 ZCEDMHFQiYvEsy7/wXhhXk0Dsv2Bm+3YkS1tmgbLJzVmDqdq6az5ifnozN9gY/I2kHbvD
+	 YHkKYc/4taNSIuJF1gZpUxZaf6jdMk+bJ/nSK9Kgv/ejg/2V9ak04HeRWKWDIu3CdgSBD
+	 zUnDwlaDBLeyg/af1FHqlKAK3Q79E6Ri5iZ+2eQAuJfKJLICFSt4EJSaJaADmeXAazA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=FV2FsKQX;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B42606A33B
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:21:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B42606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A10F606A31A;
+	Wed, 23 Dec 2026 22:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A10F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=FV2FsKQX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798064480; x=1798323680;
-	bh=qW1+SV113N01gNDwOKGr2r2vVj+6J7EvqxmM8IlcTgs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FV2FsKQX2zTT29BThi5v9iOF2ofmgFd6goAibAsXzzR8YENeAcIvGs5rhlUH94CSr
-	 MxiFSfYBg0qVYn6auMY8HQxXUQRtvtZZU+gmoNjiB2qJgjPLeFPcvfm+Ot/QCoY3OA
-	 G9FPt7z2c0KxrsYICjobw1d8JrdbvdpGlNtTWn2/pOZExphacgIs0CopGTEZHmIkUt
-	 m+dVTxSuK9/lFTZO9oAcpVgbpzCB6mJTrH7/Lkals/qb0ysg+gQCD8RzgK/3KmtZA9
-	 2NoCL0rY+mU5jo0ZITah2WhTamAVPGbkp2tADLVdDn4Luw2JwAqbVKlzI1aj9Nq62i
-	 wUXeCHcHtYyyg==
-Date: Wed, 23 Dec 2026 22:21:16 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: miquel.raynal@bootlin.com, alex.aring@gmail.com, stefan@datenfreihafen.org, linux-wpan@vger.kernel.org, netdev@vger.kernel.org, kuba@kernel.org
-Subject: Re: [PATCH net v2 2/2] mac802154: fix locking for association response TX
-Message-ID: <3JZgftUj9Mg4fV3FA3wq_n1OYVeVbPpVM19obstcotTku6wYXIfJDVy4DLD1Vj3ve3iMyYCSDndiRDOj42DEj5luQ_mXTf2hN51XsHdvej0=@proton.me>
-In-Reply-To: <179604744132.3146.2594446005888432082@kernel.org>
-References: <179595738440.2351517.4063708511885871057@proton.me> <179604744132.3146.2594446005888432082@kernel.org>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: c6704822e83fa7c2aa100a5d61e53d0505dbfc03
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNM9G1752539;
+	Wed, 23 Dec 2026 14:19:59 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Q2jQzlNNzz3
+	0NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=; b=Qg3mcnJhXXUGzR4uZ7hu7gG1aHR
+	B7dX8JoAbvzgD12wBz0FAklmGC1v3O9Ek/9/CPmDVclEFo62y5usoohxTYT7Aiyq
+	TOQYXHF2xB5IJtZ9UHiQMUmO9aIrUnrGmUBEK+HBfTmlnD2JAgldelJ6wP5Bnqaf
+	kUQczRMEkLfPnt8T5n/5FE5yvC7Ln7HjKg4kCggKr4ogxb5XJDzw3mgomukUsh8h
+	EeOsxb7rLrK25JcelzUNEsndh6lpZSRmpoFk2QdIu4HRH2UW1ITT7F1UFAro6KSB
+	gHAtWQf4XEbivzrS9Amd9edtmEbZk+YGwP4tN/DYGeMvn3I5To57gs3hZTg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jr0sh6f3y-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 23 Dec 2026 14:19:59 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::3696) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
+ 2026 22:19:47 +0000
+Date: Wed, 23 Dec 2026 14:19:46 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <ayxJAmcVYg3itwEs@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+ <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,277 +104,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfX+IQ8+COvFRES
+ tAVlvr0598cs9VG2mhLyg8tUZiuj6OaDcOYpgMbAQWOinKk2J0o9VTpg1hg6AHHyrGA/EQZ+Kyj
+ TU3oG+rLl9rwjpC3lKYI4drAnaF2sC/eMqM+uv9WK99UkEHVtjV/iUeBum898Ys9fnV0yJpZbUs
+ 4+H0HE26HlZsGWtOt3iPHmoqTIcAn8jlP82fitLOT6WoH8nQ31oDcb/mLERTUfdtZr8tvBCMo7K
+ 02HOzzAtIrzo0Tcp7VGr0j1KU+n0DUNHK+9yz6qLP99KIHqsMdlTv3tOnYKSBmukik6TSGuRsIu
+ zZ/0zJPqzw/14jXQOqtxLzNhfaCDiMwpqQwk8ej69idvhUVqVpmHcqcNR5D8DyjlGuijtNzDzpo
+ ZM3r0p4xoVqNsA9INMAgV2WemEabbSOkNbgXUlaog+UQyzyFma6CidYkCL3HnaoZ197/NKx+rSN
+ V6tJDQVkChis1i3LOFQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfXzsV90VR5Vs5x
+ XQ2ADNckUCtFtu2HZfWPhvW6e9OxfHipb4JogADSj3In5nGIvwfBham2CJokFfB4wBPtHyJDrT8
+ R80XRvoZcjj+sefnGB2l7ZsM8HXFYms=
+X-Authority-Analysis: v=2.4 cv=fcI4WEQF c=1 sm=1 tr=0 ts=6b2c490f cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=Wf_MI_uXo9WJ8zO1AckA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+X-Proofpoint-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
 
-On Monday, November 30th, 2026 at 11:04 PM, netdev-bot+sashiko@kernel.org <=
-netdev-bot+sashiko@kernel.org> wrote:
-
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 2
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [High] mac802154: unsynchronized TX and stop paths in
->   ieee802154_mlme_tx_hw()
-> - [Medium] The new local->hw_mutex replaces the RTNL requirement that
->   ieee802154_mlme_tx_locked() used to assert.
-> - [Low] The patch makes several behaviour and naming changes that the
->   commit message does not mention: - In ieee802154_mlme_tx_hw() it drops=
-=E2=80=A6
-> - [Low] The commit was created from a mangled mbox.
->=20
-> --
->=20
-> mac802154: fix locking for association response TX
->=20
-> This patch adds a per-PHY hw_mutex that serializes MLME TX with interface
-> open and close, so the association response worker no longer needs RTNL.
-> ieee802154_mlme_tx_locked() is renamed to ieee802154_mlme_tx_hw(). The ne=
-w
-> function holds hw_mutex from the interface state check until TX completes=
-.
->=20
-> > mac802154: fix locking for association response TX
-> >
-> > >>From c5f32daa0f9e2322ad7ff5f098946d4364e8bb65 Mon Sep 17 00:00:00 200=
-1
-> > From: Lee Keon-Hyeong <leegun25@proton.me>
-> > Date: Fri, 27 Nov 2026 11:42:51 +0900
-> > Subject: [PATCH net v2 2/2] mac802154: fix locking for association resp=
-onse TX
->=20
-> [Severity: Low]
-> This isn't a bug, but it looks like the patch was applied from a mangled
-> mbox. The format-patch headers ended up in the commit message body. Becau=
-se
-> the ">>From" line comes first, the in-body From: was not picked up.
->=20
-> As a result, the git author is "leegun25@proton.me <leegun25@proton.me>"
-> with no real name, which doesn't match the Signed-off-by name "Lee
-> Keon-Hyeong". The author date is also the apply time rather than the date
-> of the patch.
->=20
-> The sibling commit "mac802154: free the skb when MLME TX is rejected" see=
-ms
-> to have the same problem. Could these be resubmitted with git send-email,
-> or fixed up when applied?
->=20
-> > diff --git a/net/mac802154/tx.c b/net/mac802154/tx.c
-> > index af5003b931bb0..baff40bac4427 100644
-> > --- a/net/mac802154/tx.c
-> > +++ b/net/mac802154/tx.c
-> > @@ -137,31 +137,26 @@ int ieee802154_mlme_op_pre(struct ieee802154_loca=
-l *local)
-> >  =09return ieee802154_sync_and_hold_queue(local);
-> >  }
-> >
-> > -int ieee802154_mlme_tx_locked(struct ieee802154_local *local,
-> > -=09=09=09      struct ieee802154_sub_if_data *sdata,
-> > -=09=09=09      struct sk_buff *skb)
-> > +int ieee802154_mlme_tx_hw(struct ieee802154_local *local,
-> > +=09=09=09  struct ieee802154_sub_if_data *sdata,
-> > +=09=09=09  struct sk_buff *skb)
-> >  {
-> > -=09/* Avoid possible calls to ->ndo_stop() when we asynchronously perf=
-orm
-> > -=09 * MLME transmissions.
-> > -=09 */
-> > -=09ASSERT_RTNL();
-> > +=09int ret;
-> >
-> > -=09/* Ensure the device was not stopped, otherwise error out */
-> > -=09if (!local->open_count) {
-> > -=09=09kfree_skb(skb);
-> > -=09=09return -ENETDOWN;
-> > -=09}
-> > +=09mutex_lock(&local->hw_mutex);
-> >
-> > -=09/* Warn if the ieee802154 core thinks MLME frames can be sent while=
- the
-> > -=09 * net interface expects this cannot happen.
-> > -=09 */
-> > -=09if (WARN_ON_ONCE(!netif_running(sdata->dev))) {
-> > +=09if (!local->open_count || !ieee802154_sdata_running(sdata)) {
->=20
-> [Severity: High]
-> Does hw_mutex serialize this transmission against normal data TX?
->=20
-> mac802154_send_association_resp_locked() calls ieee802154_mlme_tx_hw()
-> directly. It does not use the ieee802154_mlme_op_pre() and
-> ieee802154_mlme_op_post() pair that ieee802154_mlme_tx_one_locked()
-> uses. Inside ieee802154_mlme_tx_hw(), ieee802154_tx() runs first.
-> ieee802154_sync_queue() only waits for ongoing_txs afterwards.
->=20
-> Data frames reach the driver without taking hw_mutex:
->=20
-> ieee802154_subif_start_xmit()
->   ieee802154_hot_tx()
->     ieee802154_tx()
->=20
-> ieee802154_tx() stops the netdev queues while a frame is in flight.
-> The MLME path calls ieee802154_tx() directly and ignores the queue
-> state. If a data frame is still in flight when an ASSOC REQ arrives,
-> the rx_mac_cmd worker hands a second frame to the driver. The core and
-> the transceiver drivers only expect one in-flight frame per PHY.
->=20
-> With xmit_sync drivers such as adf7242 or cc2520, the second call
-> overwrites local->tx_skb and leaks the first skb. It also raises
-> phy->ongoing_txs to 2. If sync_tx_work is still pending, queue_work()
-> is a no-op and only one completion follows. With xmit_async drivers
-> such as atusb, drv_xmit_async() overwrites atusb->tx_skb and resubmits
-> tx_urb while it is still active.
->=20
-> Once ongoing_txs is stuck above zero, the worker sleeps forever in the
-> wait_event() in ieee802154_sync_queue(). It does so while holding
-> hw_mutex and wpan_dev->association_lock. The next
-> mac802154_slave_close() would then block on hw_mutex with RTNL held.
->=20
-> The direct call without op_pre predates this patch. However, the
-> commit message says hw_mutex serializes MLME TX, and this path now
-> runs without RTNL by design. Should the response path also drain and
-> hold the queue? One option is to call ieee802154_mlme_op_pre() and
-> ieee802154_mlme_op_post() from mac802154_send_association_resp_locked().
-> Another is to do it inside ieee802154_mlme_tx_hw() under hw_mutex.
->=20
-> ieee802154_mlme_tx_one_locked() and mac802154_trigger_scan_locked()
-> also run ieee802154_mlme_op_pre() outside hw_mutex. The suspend and
-> scan cleanup paths also stop the device without taking it. Given that,
-> it isn't clear which TX and device state hw_mutex is meant to protect.
-> Could the commit message spell that out?
->=20
-> [Severity: Low]
-> This isn't a bug, but the commit message doesn't mention several of the
-> changes here:
->=20
-> - the WARN_ON_ONCE(!netif_running(sdata->dev)) diagnostic is dropped, so
->   the function now returns -ENETDOWN silently
-> - the netif_running() check is replaced with SDATA_STATE_RUNNING
-> - ieee802154_mlme_tx_locked() is renamed to ieee802154_mlme_tx_hw()
-> - ieee802154_mlme_tx_one_locked() gains a new ASSERT_RTNL()
->=20
-> Dropping the WARN looks justified. __dev_close_many() clears
-> __LINK_STATE_START before ndo_stop, and the worker can now race with clos=
-e.
-> Could the commit message say so?
->=20
-> Also, mac802154_send_association_resp_locked() keeps its _locked suffix. =
-In
-> scan.c and tx.c that suffix means RTNL is held, but this function now run=
-s
-> without RTNL by design. Would renaming it avoid misleading future readers=
-?
->=20
-> >  =09=09kfree_skb(skb);
-> > -=09=09return -ENETDOWN;
-> > +=09=09ret =3D -ENETDOWN;
-> > +=09=09goto out;
-> >  =09}
-> >
-> >  =09ieee802154_tx(local, skb);
-> > -=09return ieee802154_sync_queue(local);
-> > +=09ret =3D ieee802154_sync_queue(local);
->=20
-> [Severity: Medium]
-> Does hw_mutex cover every path that ASSERT_RTNL() used to exclude here?
->=20
-> Only mac802154_slave_open() and mac802154_slave_close() take hw_mutex.
-> Other paths stop and restart the transceiver with only RTNL held.
-> wpan_phy_suspend() takes rtnl_lock() and then calls ieee802154_suspend():
->=20
-> net/mac802154/cfg.c:ieee802154_suspend() {
->     ...
-> =09ieee802154_sync_and_hold_queue(local);
-> =09synchronize_net();
->=20
-> =09/* stop hardware - this must stop RX */
-> =09ieee802154_stop_device(local);
->=20
-> suspend:
-> =09local->suspended =3D true;
->     ...
-> }
->=20
-> ieee802154_resume() also calls drv_start() with only RTNL held. So does
-> mac802154_scan_cleanup_locked(), which is reached from
-> mac802154_abort_scan_locked() via the abort-scan op or via slave_close:
->=20
-> net/mac802154/scan.c:mac802154_scan_cleanup_locked() {
->     ...
-> =09drv_stop(local);
-> =09synchronize_net();
-> =09sdata->required_filtering =3D sdata->iface_default_filtering;
-> =09drv_start(local, sdata->required_filtering, &local->addr_filt);
->     ...
-> }
->=20
-> Suspend leaves open_count and SDATA_STATE_RUNNING unchanged. The new chec=
-k
-> also doesn't look at local->suspended, although mac802154_beacon_worker()
-> and mac802154_scan_worker() both check it. local->mac_wq is not freezable=
-.
->=20
-> Could an ASSOC REQ from a remote peer, handled by the rx_mac_cmd worker,
-> then reach the driver while the transceiver is stopped?
->=20
-> mac802154_rx_mac_cmd_worker()
->   mac802154_process_association_req()
->     mac802154_send_association_resp_locked()
->       ieee802154_mlme_tx_hw()
->         ieee802154_tx()
->           drv_xmit_async()
->=20
-> On mac802154_hwsim this would hit WARN_ON(current_phy->suspended) in
-> hwsim_hw_xmit(), because hwsim_hw_stop() sets suspended to true.
->=20
-> Some drivers drop the completion once stopped. With those, ongoing_txs
-> never returns to zero. The worker would then sleep forever in the
-> wait_event() in ieee802154_sync_queue() while holding hw_mutex and
-> wpan_dev->association_lock.
->=20
-> Would the next mac802154_slave_close() then block in
-> mutex_lock(&local->hw_mutex) with RTNL held?
->=20
-> The header comment above mac802154_scan_cleanup_locked() states:
->=20
->     Concurrent modifications to the PHY, the interfaces or the hardware i=
-s in
->     general prevented by the rtnl.
->=20
-> The commit message doesn't mention suspend/resume or scan abort. RTNL
-> excluded the scan cleanup window and a suspend in progress. Sending after=
- a
-> completed suspend without checking local->suspended was already possible
-> before this patch.
->=20
+On Mon, 21 Dec 2026 01:19:37 +0100, Michal Luczaj wrote:
+> On 12/15/26 04:20, Bobby Eshleman wrote:
+>
+> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> > +				struct genl_info *info)
+> > +{
+> > ...
+> > +	ret = -ENODEV;
+> > +	if (!transport_g2h) {
+> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> > +		goto unlock;
+> > +	}
 > > +
-> > +out:
-> > +=09mutex_unlock(&local->hw_mutex);
-> > +=09return ret;
-> >  }
->=20
-> [ ... ]
->=20
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/179595738440.2351517.6900122072700162037%40proton.me
->=20
+> > +	ret = -EOPNOTSUPP;
+> > +	if (!vsock_net_assignable(transport_g2h)) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded guest-to-host transport does not support namespace assignment");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded host-to-guest transport cannot check the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EADDRINUSE;
+> > +	if (transport_h2g &&
+> > +	    transport_h2g->has_remote_cid(net,
+> > +					  transport_g2h->get_local_cid())) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "a guest in the target namespace already uses the device's CID");
+> > +		goto unlock;
+> > +	}
+>
+> I know this is stylistic, but I have to ask: is it worth pre-assigning ret
+> to -ERR before the actual check like that?
 
-The locking changes need further work to address TX serialization and hardw=
-are state transitions. I'll address the skb leak separately and defer the l=
-ocking changes for now.
+Nah thats a good point. Assigning within the block is definitely more
+standard. I'll change this in the next rev.
 
-I'll also correct the patch formatting.
-
-Thanks,
-Lee
-
-pw-bot: cr
+Best,
+Bobby
