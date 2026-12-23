@@ -1,82 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065949;
-	b=ThARYrDMkn0A9rDOARfjwhKLSDxvUZS4D7sloo9udvhRPmNSzjxubkjozxA9GwF2Ks7h
-	 GAB71iU92mrcMZjdXoLxjnnSD8JDCkLrwVLxJX2i5XFv6er6/0TfhFdXnXCMNzNmZUz25
-	 oI2bcHmbkT2lPtn325SnOUJRAO88NOK4zS7jShzEvlqY4V6gYjl/O95EgzoJnmq4u5n3u
-	 JLwfsewiBmfI7W6JkU7SJIRfzUwa/0+fqDL0kf5IQrAisE4/tIUQpYTP/do2Upx6sy7P5
-	 7CehqcfP9dtVeiy1p8/GorQHuHjxjrPtHWfZuAoP4Usc1wtnmKUpa8iCG8ghcugoWjA==
+	t=1798066160;
+	b=2ZDVtgDkWJKfJx0XrW1wGm0ypB5IikXJ3PtnE//MaHu0fJ9l3rFFIwAJDSZNaebjNg8j
+	 KUmqOJmFTpM60IcqJFMTaQg60jrwBmZLnvKS5D/0CYEzhlyMtk8hAECgkXd6AxRjqMiTo
+	 NjVxByYZWdRB+F8+MZFlKsw6R0SqSa/7XKCEdYHzWH8fA+KBh7YJ2qkNtiJpp97Hnfdx5
+	 9si3X5W7BF7odL+8QUCJsBjkdLXdc1buX5lPkYDtB4z+nkW+qespfuAxj+u+Ttb5TzDFa
+	 CZBILeSiOAczIBnGisA4iB1CmUOSpLIOYeaOSp/AArrPav47DSFZR5R/weeVbCXDcow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065949;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=38YVsJA33jtIuGdYM12XOwfyTiKJmkEz3m0rKDnaMxQ=;
-	b=AMKaCdlY36wKL0S1ETKSLwgkuBsc1knIlG99vJmc1v+4R6AmxBvu0huN0HxjYRVde1dW
-	 XKEGDBbG2cdKKu0hBHycJDodHEoYaAV5Ao2epBRknSnG24i5utxvmKJn0uX7UABjj66uD
-	 Ep1yjXxOMJd2We5q2QK8cWf2KxTkS+vL6dwHsgskAxhy0CL7XKC0bIjeVRspBk6neao8A
-	 uPanBPs7+AAEWEdjektRw6TMV7/V5jJ6yphBY2AhoTD89OdtF1axx/EK3RaERN3ic2pO5
-	 bElZ59wcGJJCWsb+Mxu4YqHOLFz6xXHHCBKNaugJs6KCLuNGEaZ5moak1ThmV2ft+6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066160;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gUKQY6U5zKgq2iOhzJn9xQ2Ls/IaoLPNQIiFgrMGZWk=;
+	b=hHWeVlfjd8rhEkx2TBdnI+rN1r3x/3hbWcvOsBhJu4lkCRUh5uW/7hoiFQr6Iy0/KDcC
+	 xBR5IVpFPkuOVubnvaK41uHGewI20eByGBlfP3ASJL/v8Cvh5Ts70SRPH5CviOkdLAXyH
+	 mvjmNbl1tq0Pt21hmLKJqETJVHT/epJRaGG5SNsshW2pDCyW5lD7KsJ/YdC5UHq4VnGpg
+	 dP6bDP2CP+NN4JkcHCt5l95aB2al5caoCbVKtUdfHXPS0oQuutvaiPiA6Gs0KTam02RPj
+	 z7hsnz7Z0vtVwV5WusNNhqNueiRa5JneyQ60JC35O51JSGDrkdygQ1OP10ET6oWJbMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TokWhAg1;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=h2SGaVDP;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83CE606A334;
-	Wed, 23 Dec 2026 22:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83CE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D366606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D366606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TokWhAg1
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNasj1704800;
-	Wed, 23 Dec 2026 14:45:39 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=38YVsJA33jt
-	IuGdYM12XOwfyTiKJmkEz3m0rKDnaMxQ=; b=TokWhAg1bf2/gJ7mjjvvQnpSIqe
-	8jJx3RpshybD/fgFf7FSww52+dLtMPw/fVNGbXMhh1Rn49d4HWQiQ6bOx8Q2cGYp
-	fCkMH0wwxK2LvSTohffImIASa768tSs4NQvj0ikgHWs3sgE317T+5yUIMvxdlK1S
-	8R/Ld0wATC1cXb9zQ5+e2cqBqyX+KmZPw7ldOcFsKEk3yWKByUQTFRBFaMjtQ0ES
-	DLQB/SI00KYGe/FY4tPvISj6M2kzF+L68O2k7l2WEAAxlQB0yrIiczNnDCmSIIDf
-	QU6BpYfDoyvZ8hcOOtDoPCZus7v8QcVeqMHMJq+N7dQEn952sLaf+MBn48A==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jqxchyjfc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 23 Dec 2026 14:45:38 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::847a) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
- 2026 22:45:37 +0000
-Date: Wed, 23 Dec 2026 14:45:36 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net v2 3/5] selftests/vsock: parametrize
- __test_loopback_two_netns()
-Message-ID: <ayxPECv8/NoHuucB@devvm29614.prn0.facebook.com>
-References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
- <20261217-vsock-ns-loopback-seqpack-v2-3-27b740ab40e6@rbox.co>
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=h2SGaVDP
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33fb4680717so1239722eec.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 14:49:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1798066159; x=1798670959; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gUKQY6U5zKgq2iOhzJn9xQ2Ls/IaoLPNQIiFgrMGZWk=;
+        b=h2SGaVDPriX5cE+AVf9bpeiHppIGm1gV2PuZlSjV7YmAe7VpJGGrrUZ81faDd8yWxJ
+         9gGy5AZlhkP3ZB0akLmDChletMntADxSEGDsKjMuOZL4oCRxgkAzfyezabzZybWCZFPr
+         2gYFtv7PuznLAxVA6/K54LuRTod7+6xcnt/Eg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798066159; x=1798670959;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gUKQY6U5zKgq2iOhzJn9xQ2Ls/IaoLPNQIiFgrMGZWk=;
+        b=YWqw18M2sKj5tJdbiWpZaGc8Q2pYF11f2F2bt4HubWmF6deR6eYtbmgRBwNQ8ioGzL
+         ub53606+b3Ouq0bSI4JMmBjdAlNkeU/BLoaUFcLEgykz+hrtFdKhuU9W6v3hp/qrzlP3
+         sobfqAWxpgU87vz4wQhyld8PoY22ZJ/3hwU3mNwMk3M683lpLqMn2hHuoxIv+nykMTWg
+         R5T3oUqH+gyPT6GhrEKFBPDFTDTMwqCTyu/ZP+RondxybWLtLo0UbofvTUTTSan7jDHc
+         aYxKMPGuHZJmwigOnV94gH2QoDvg2mZmt2H1ofXQMOgu4uWX3GQq/EA82mBrpxy10B1T
+         ywZg==
+X-Forwarded-Encrypted: i=1; AL+hErHu5zeG7TKqCoa9cOjPCXcKnNU9Kz9Klxx4zfMRLhGdrRstxSuOubnZp6zVnxNUj8CWQzUjvi4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEP/ToxWo42zYs72Qm7XaK/m90xFkll+9gdwD/HA1m3v4ttw12x
+	sVFEh2IxiRIcUaEisM+fVubZ26tU67XMhGEBF5O9c31z7qlxbUQmO35tcSGZhrWb7Q==
+X-Gm-Gg: AZFdTZevlmHGQD4pipwCM1KrFKbR2BGHFVR1D5ar6fcj1EwDhpn1nqbTcAElttHrve7
+	RLRXrgD/7ooALxi5mCNO8EX262Bb1k+ogKx51H37MMQ7PkLysEvf9DtTGZmg9OIbHV8ef8Uks1J
+	k0/m94QD8VMmwKgzL09TJcYQJGVHlE3zqbpMNpWEAyWX44LqSe6863zjyR9SdYP+VdzqMVBk88u
+	cGugYG3EIjiJRgB6DMXKeMxL/v9SYJ4uA0jM6pC5m+svShYy867FXhVwPMBudmtp9RgTgoVNP5i
+	X71EKIkbY2bhZjiUaJANm/uSmIkdY9NjkZGDKPeUI/9WeYivJaRK8Mz+sWuWRs33DmQtJbJ7/FB
+	cIpLAIaTLdwqbyoh0lhUEM4ddO/9jxJXEm6I0KmTcDqhPh6kKi5Bdsj/tcf2gyOmXlHrmP3LSr/
+	qpObTqRHS2s1MNgvNjoa14MzRKqrjOIt4ooQhpOI5mXjxhaMXTS0k4ww+ZciCjphSfELhb/5s8L
+	f5eQDdj8Vepe7hQzu92rmGZJK861AGh1wXMwqgAifqx7/LdN2f2FG45K5dK7Ma+KMAejN99fgk0
+	3dbtGyNo+kvi4BiOoiSRwIbiZkuPJG/8BjZ3l6QqxfzhQoYf3PIIZUMIQJT2
+X-Received: by 2002:a05:693c:a79e:20b0:38a:a045:c45f with SMTP id 5a478bee46e88-38b27967f3dmr7043797eec.22.1798066158886;
+        Wed, 23 Dec 2026 14:49:18 -0800 (PST)
+Received: from ?IPV6:2804:14d:5c54:4d67::1c9d? ([2804:14d:5c54:4d67::1c9d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm15040680eec.0.2026.12.23.14.49.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 14:49:18 -0800 (PST)
+Message-ID: <f05bfebd-ebe7-43e0-bdaf-e41e939e476f@mojatatu.com>
+Date: Wed, 23 Dec 2026 19:49:14 -0300
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,101 +89,119 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261217-vsock-ns-loopback-seqpack-v2-3-27b740ab40e6@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4OCBTYWx0ZWRfX3MEl1haZWCag
- Fmr6RqL2VV60cTCYS+7ihyeOPfjuPiaZ7nwVzJXRuSomVs+4rAeEjhGJFOGrqqUdJVsQTfxRx1o
- p75PLYvnlmr3aHBJeq5dMn0QkBgGTOU=
-X-Proofpoint-ORIG-GUID: kKioVj5NsO4_XWly42Xpvcz4RrbVlXmD
-X-Authority-Analysis: v=2.4 cv=IOOXmQvG c=1 sm=1 tr=0 ts=6b2c4f12 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VabnemYjAAAA:8
- a=YcBzFf2PrrcuxUjc3EsA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: kKioVj5NsO4_XWly42Xpvcz4RrbVlXmD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4OCBTYWx0ZWRfX84sFLv2gOtCM
- 4kcUZc6OkgJbpTZndD9CfUWf821O5jTFDdhAeFs5rr0Mrj8IEpyWT0NX7v4bZVMMdBWgK6TJOup
- +MQDDj2mN/+OLVQnXFQ2alj4NaeUdWneiaXk2biefnlW+r1803slE02IzIed5f7/ZyNp5oQY4GA
- i96o/AniAsgHi5/HXn2jX0jo3ZFBIccZOkPFRSV5yOvCPNrInhM/Oj6sF6U4DqBfTUDjQl+46gF
- 9yob/vbDcsiMbRB2oJkW47QYXImuu2imY12jjQQpUa1xeKLauNrxH2zK5fEPWdyjHYj4hWBgOVi
- oQQo+tdZ2cQd1Q3IoX5HhIUEwb1Xvz5/6JJ9Cg30NY+6p4TSmBVc5vI9Sgf9SfsvEZgFfv1D3ZQ
- saPgD3CMyMfPu4NdICNvUEie2DTBtZqucYHXLuw0PbrCjzd0Ks6Lq2p4nTbAlYU9BNpBD1avuX3
- vxCzo0YFKFEwM/vHI1g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/sched: cbs: update all instances on link changes
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>,
+ Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+References: <20261223044948.5912-1-zhiqizhangg@gmail.com>
+Content-Language: en-US
+From: Victor Nogueira <victor@mojatatu.com>
+In-Reply-To: <20261223044948.5912-1-zhiqizhangg@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:33:47PM +0100, Michal Luczaj wrote:
-> Let socat run with a caller-supplied socket type specifier.
+On 23/12/2026 01:49, Zhiqi Zhang wrote:
+> cbs_dev_notifier() stops at the first CBS instance attached to the
+> notified device. Since new instances are added at the head of cbs_list,
+> only the most recently created instance refreshes its port_rate on
+> NETDEV_UP or NETDEV_CHANGE. Older instances continue to calculate
+> credits and packet transmission times using the previous link speed.
 > 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 23 ++++++++++++++++++++---
->  1 file changed, 20 insertions(+), 3 deletions(-)
+> I reproduced this with two software CBS qdiscs below PRIO on a TAP
+> device. Both were configured for 50 Mbit/s on a 100 Mbit/s link while
+> the device reported 10 Mbit/s. After setting the link speed to
+> 100 Mbit/s and bringing the device up, the older instance delivered
+> about 8.6 Mbit/s while the newer one delivered 50 Mbit/s. Reapplying
+> the same CBS parameters restored both to 50 Mbit/s.
 > 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index 48440ca32e9e..656cba242414 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1118,9 +1118,10 @@ test_ns_diff_local_vm_connect_to_local_host_fails() {
->  	return "${KSFT_FAIL}"
->  }
->  
-> -__test_loopback_two_netns() {
-> +__test_loopback_two_netns_sotype() {
->  	local ns0=$1
->  	local ns1=$2
-> +	local socktype_arg=$3
->  	local port=12345
->  	local result
->  	local pid
-> @@ -1130,12 +1131,16 @@ __test_loopback_two_netns() {
->  	log_host "Launching socat in ns ${ns1}"
->  	outfile=$(mktemp)
->  
-> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-> +	ip netns exec "${ns1}" \
-> +		socat VSOCK-LISTEN:"${port},${socktype_arg}" STDOUT \
-> +		> "${outfile}" 2>/dev/null &
->  	pid=$!
->  	host_wait_for_listener "${ns1}" "${port}" "vsock"
->  
->  	log_host "Launching socat in ns ${ns0}"
-> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
-> +	echo TEST | ip netns exec "${ns0}" \
-> +		socat STDIN VSOCK-CONNECT:1:"${port},${socktype_arg}" \
-> +		2>/dev/null
+> Read the port rate once outside cbs_list_lock, then update every
+> matching instance while holding the lock. [...]
 
-I'm surprised to learn socat will accept the trailing comma.
+I agree with Xuanqiang here, I don't think you need the lock at all.
+If you drop it in v2, please update this paragraph accordingly.
 
->  	terminate_pids "${pid}"
->  
->  	result=$(cat "${outfile}")
-> @@ -1148,6 +1153,18 @@ __test_loopback_two_netns() {
->  	return 1
->  }
->  
-> +__test_loopback_two_netns() {
-> +	local rc0
-> +
-> +	# SOCK_STREAM
-> +	# socat takes socktype as an integer, but its value for STREAM varies by
-> +	# arch (1 on most, 2 on MIPS). Omit it: that's socat's default anyway.
-> +	__test_loopback_two_netns_sotype "$@" ""
-> +	rc0=$?
-> +
-> +	return "$rc0"
-> +}
-> +
->  test_ns_diff_global_to_local_loopback_local_fails() {
->  	init_namespaces
->  
+> [...]
+>   net/sched/sch_cbs.c | 24 +++++++++++++++++-------
+>   1 file changed, 17 insertions(+), 7 deletions(-)
 > 
-> -- 
-> 2.56.1
-> 
+> diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
+> index 9ef31ecdaa..3dc4c1b4b6 100644
+> --- a/net/sched/sch_cbs.c
+> +++ b/net/sched/sch_cbs.c
+> @@ -320,7 +320,7 @@ static int cbs_enable_offload(struct net_device *dev, struct cbs_sched_data *q,
+>   	return 0;
+>   }
+>   
+> -static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
+> +static s64 cbs_get_port_rate(struct net_device *dev)
+>   {
+>   	struct ethtool_link_ksettings ecmd;
+>   	int speed = SPEED_10;
+> @@ -337,10 +337,10 @@ static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
+>   skip:
+>   	port_rate = (s64)speed * 1000 * BYTES_PER_KBIT;
+>   
+> -	atomic64_set(&q->port_rate, port_rate);
+>   	netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: %d\n",
+> -		   dev->name, (long long)atomic64_read(&q->port_rate),
+> -		   speed);
+> +		   dev->name, (long long)port_rate, speed);
 
-Thanks!
+The function no longer sets anything, but the debug message still says 
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+"set". Could you keep cbs_set_port_rate() as it is and add a getter it 
+
+calls? That way cbs_change() doesn't need to change, and the message still
+prints where the rate is actually stored, along with the link speed.
+Something like:
+
+static s64 cbs_get_port_rate(struct net_device *dev, int *speed)
+{
+         struct ethtool_link_ksettings ecmd;
+         int err;
+
+         *speed = SPEED_10;
+
+         err = netif_get_link_ksettings(dev, &ecmd);
+         if (err < 0)
+                 goto skip;
+
+         if (ecmd.base.speed && ecmd.base.speed != SPEED_UNKNOWN)
+                 *speed = ecmd.base.speed;
+
+skip:
+         return (s64)*speed * 1000 * BYTES_PER_KBIT;
+}
+
+static void cbs_set_port_rate(struct net_device *dev, struct 
+cbs_sched_data *q)
+{
+         s64 port_rate;
+         int speed;
+
+         port_rate = cbs_get_port_rate(dev, &speed);
+
+         atomic64_set(&q->port_rate, port_rate);
+         netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: 
+%d\n",
+                    dev->name, port_rate, speed);
+}
+
+The notifier can then call cbs_get_port_rate() once, on the first
+matching instance, and atomic64_set() the result on every match.
+
+> [...]
+> @@ -394,7 +404,7 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
+>   	qopt = nla_data(tb[TCA_CBS_PARMS]);
+>   
+>   	if (!qopt->offload) {
+> -		cbs_set_port_rate(dev, q);
+> +		atomic64_set(&q->port_rate, cbs_get_port_rate(dev));
+
+By keeping cbs_set_port_rate, this hunk goes away.
+
+cheers,
+Victor
