@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039762;
-	b=xutWKVYHpFEN5PT06t4UB00iGI7fv7zaw6Pt7iS7pyL4rBBADWgoA4dqTq6FRSR4nkHX
-	 Vq2iK1lHW2+ObeV5NroIbVmjFYA6AgwKwxi+v5xS3w8qzqHluDa2azrjhQyGaQ6016TTz
-	 ssh9E19t+RPyL7NVpmJ5THDqVSAo3YgumlTWK9TMLm0s2OuYZ5ewP2CcVho5mDf75hWwS
-	 G0lq6wZ0kN1TXpepN8N7KI35Fe8igbGz3njHm+Hr+OwrydOmKNOE3iaX/1vkN8aHRfOdl
-	 yTP3mOI33vreVcnFX2Xhva6vzWGHBipr/sgDTPWfVtb6kpFklXf9gRPR6m6rPNwV60Q==
+	t=1798039829;
+	b=VHHQpzitNgm660ZTyUI901yutUsl5Kyq/r2114nHWHPfQDoV91rTEEL6BVVw/2IzxnFe
+	 5rpYEUJ5oRSIAGdki9bN4wkwh/ANgA4b5IER/irV1QnAlf4PoX44yB02CgaOPyPGirxvU
+	 9U6EwkpRNsz6BKTuk/hhCN3X2u2bOv7BbdBpIk7OsJc1tJmu1IcMGYOBOihz58jsTkYuo
+	 dj3N6T4T9Z7KykKE+mEKfqaa+WywsgzsLRV1NhgbIf1ryG2UtxJtgmjNL5icOFmn/i+tM
+	 NaRIGUNU8kkixjqRLpc3aNmlxhQPao4RRRRZye7167gxqqVqtDGi8StRY0YXUbRh+yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039762;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rhkdln22oK5i5nZR5ydUeo8ehXdDPTim76VtRwGJK1A=;
-	b=QaZMEv0o6K3qcwHrBp5g3Fc7RCoKGnV9RRP3i46wj0Cw22SFZ0YTk3kOERnEfUIhGz01
-	 9R2sXQ2ihq4yIDIli8THsrx1hYLCyn6j2+AM7hxw9c7T6AOkPDFkuBuXC8YIc6mA052Ka
-	 93luGmvoKKlA37zLtfr7YSgqfmJNWqlO+EYG+rkEx/OVjk7UjRcJUkNRHFox3PnkIgG1p
-	 MXhm2IUnWUIgbSrvtikDb/63tMmQEcwg41sSJntCnBtVaVDVXUTPbED2m9o3kRpjaHnMC
-	 UckkHmZ6fiPpvz+cmVorgtTp1xFuXW3zdUOdo+mAvLqTmR7NL8fQ+nBJJ+1cXE6VgAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=QqcgmQQu4FXKKr7oyAg6QPLWaTJfi8GZdKdoLsUhclA=;
+	b=eyCYX+yd6X7zVxLOnKZ2VWxdhavkcncrVRX0pmwDTRvCtIda+z7i1NU/krQLFBkiATbU
+	 zIJQsUu6FxYTB43RPCpkm4OU3fAXZlUeByJSAaDVu5EuDJJI35fhvZCS9DTW4i8EnQt/W
+	 UoNPE7EHbcsVLqKqXUzmdpvaNM7w/9gOxa8lCnAPUb5hvWkoHR3q3/C6Zd2YshL1tXOTl
+	 XeyEM/U9qorp03ku0mCaFjO8Tdnm9IZlmDMnqEs6VMqJdAwtS8QGR655soDQrtHI8b82l
+	 eWbCIYeWOHuH+FGjBnxNvVk5fdtSqeGi/u9gY704jhvRhcwhlznK5XPCFiJ9TPur/Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeNUmq6O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaQxN0zU;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E4F606A684;
-	Wed, 23 Dec 2026 15:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831A5606A333
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 831A5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeNUmq6O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E771F000DA;
-	Wed, 23 Dec 2026 15:29:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039761;
-	bh=rhkdln22oK5i5nZR5ydUeo8ehXdDPTim76VtRwGJK1A=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CeNUmq6O0dDiUxLGHhkLFHy92ypFn1dNgz6gxvjFlluGQ7S4fR44nwWdT5IujAI2Y
-	 Tp+NSf4389b6VXgaaos/kDEUaDjLQm8N2XlaCL5naplh1ypi9ywAMlgaVKdDRbT63/
-	 Q32U3lS3ggHlcz7ladOz7aFs+IVy40RFNDr3cXQ7eDCqiytecC9PoQVkBkjpawuxtv
-	 JUoqkpxeALs2uRuIGb5U0ARwde9N73hTSQMGjTkUsz9i4PGh3j9BpJL1iGWAIjGkuf
-	 d8KU38jGcWkz+2rHMaApD8miGFoJntxyotiMkP2VjVi0pxxmnPhHv0MkV+IbTXkld5
-	 NVsE/35QsPzqA==
-Subject:
- Re: [PATCH net v2] net: hns3: fix copper link down on skipped MAC config
-From: netdev-bot+sashiko@kernel.org
-To: jinxiaobo25@foxmail.com
-Cc: shenjian15@huawei.com, shaojijie@huawei.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, yanghuaisong@h-partners.com, kuba@kernel.org,
- pabeni@redhat.com, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 15:29:20 +0000
-Message-ID: <179803976084.179043.16678829978282948406@kernel.org>
-In-Reply-To: <tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309@qq.com>
-References: <tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309@qq.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaQxN0zU
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso14653465e9.3
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 07:30:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798039828; x=1798644628; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QqcgmQQu4FXKKr7oyAg6QPLWaTJfi8GZdKdoLsUhclA=;
+        b=TaQxN0zUHJShaMFdQs71wZM2j6DJlMdlOtI6asr/MDdBfds6w+4xCYJKHii26XuW2e
+         KIFy+RfhYoDqtHz0s9qnq1bPTssn/nOGf2BZtAZXiIcnKjF3bfCggiOsxLzXFvKsZcFh
+         c5BsiO7bD6PyZMdSFXagTyzg/ZKkj6z6FDBFRiqnbA7muR5Fs83lArf8LRUqZLbIij7o
+         3sCtBPImzpVum4wQxsqXn2cqrDtlcJYZwTpNZS2zGQzxNiqNf1ZeQqiYsAYx0q8SRwzG
+         jXzpqRU1O9qCXLcvlI07cWI89aLQ1EgiVaFw28YniOff8joQD5nUsyjG4x1YveoEyqo7
+         mXVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798039828; x=1798644628;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QqcgmQQu4FXKKr7oyAg6QPLWaTJfi8GZdKdoLsUhclA=;
+        b=QtLc0XzQv0/B7zMrjyhZQ0/2icOU27lhxj22+PZwe60vDAX08OBb5I9zUIsO34LujM
+         cBtWn1jBsb2kEddaPHMm89GUTZPmqvFau9P4Pkgcw01YiHPXH8mJSuPbMOX0AwkB9XUy
+         hpXsjD10QlR2nXHGW0dvjhtEafee178/7gc7QXqoyTNXNR4bvwlOBaUTsGmXa1pT5Ydb
+         uwBN7hHQI+KB0QH8d+W/LofnZHB8RZTbKSXIcuy35LHAh6TNduyu0E7JqdXlLicuGSq5
+         uMtZP3tVPZVLVxgApJ09I8HcjTF1tZxLGhdUAmto5g0CDXnmS6vJ0ZuETq9CVjVk8mLu
+         IpPw==
+X-Gm-Message-State: AB4q+uGVFYmu11ES783oF1s1VyzQWMytSYIOAd8o3jbLAPxHR8Fv6RsO
+	dWQgylOJ8EYMCaRs3C0GREm5UML5xk3elHEJBnf7VrOSlyiFl5FWf0XsPMv+ztqX
+X-Gm-Gg: AZFdTZd+YX0Tf3YoMSETTQRdVgtgTPtcAtCuU1NJpr9lq65d3o+2qlu8cTWAUQKwh17
+	VtLwEh4D3BcO5izu8Vdgjde1+CzT8rg1dI3IoLmdmvW6SgIAMAeJHmMp34DTV8fzIL+4883XMR5
+	Iq9yTYJobIbpBgHDapeLE5r3AVEuRVZ4uuLcqBVO8TfqSjM1kdbnGSKE4nGNJL4ZKW1OxPAtDxD
+	8jnTBM3fJ1nQ4IREcTEaUP/QEUx5ndWRfG1Q25d2+dUTYWrVVwDoKJvIxjWLdHBXjznIDt0Ev6m
+	E6vlw3YqoJ7pMa4/LL2PvKcpOuA+yRXtY3U5JHYT3axS37ATjaU4sXq1L5mo6KyLe+O9RFFPUY5
+	ce0Yv+JjsELEQQB4zrpC6qCz33DEhEzKJZ6Td1QCEQft8mFoGFPIqPmYng0bHoKVnjl5r9oNZi7
+	78XUB/lgh8EBRu5E8li0JNSruaUccFz8w18RfAQf5x38NEkn+35wlrHW2O8JaX+aZ4IvLfUbAla
+	F4Bi4fpL3QX1PcoTME6VBQ9f7CVUVdH94i518UTs2ybmHPZVSA/8o1QSEDtYUUHtwXPO5YEPcXg
+	9TxIqYIifvjCUEh2bBduDsYsIEavj0BZmCv7w459+taqlMmNWK+D59INkX7MA/ntEOuW2hmq0yT
+	etZrHwP12NQLWwtYT4pQGl7WFK9yMFiS8rxGo321UBr2SY4vBC/A+FG0Qf8aK/49ynIqxN9ewKn
+	ZaMUfmutsc1hFAqjaKN9OGbSAGJyaKIr0=
+X-Received: by 2002:a05:600c:4e89:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdcf8cc990mr112222485e9.20.1798039827620;
+        Wed, 23 Dec 2026 07:30:27 -0800 (PST)
+Received: from localhost (79.103.16.154.dsl.dyn.forthnet.gr. [79.103.16.154])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm381346125e9.6.2026.12.23.07.30.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:30:26 -0800 (PST)
+From: Asterios Panoras <asteriosp98721@gmail.com>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ ncardwell@google.com
+Subject: [PATCH net] sock_diag: add missing netlink_ns_capable() check for
+ SOCK_DESTROY
+Date: Wed, 23 Dec 2026 17:30:02 +0200
+Message-ID: <179803980243.2731582.16893190841696331558@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,319 +99,129 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 4 (1) · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new skip path in hclge_set_autoneg_speed_dup()
-  (drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c:9495-9500)…
-- [Medium] The new trigger in hclge_set_autoneg_speed_dup()
-  (hclge_main.c:9493-9494), `!mac->support_autoneg &&…
-- [Medium] net: hns3: mac->speed update skips TM port shaper config on
-  reload
-- [Medium] net: hns3: unvalidated autoneg speed/duplex breaks reset or
-  caches bad duplex
-- [Low] The commit message understates what the v2 changes affect.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but in the V2
-  QUERY_SFP_SPEED path (old firmware with resp->speed_ability == 0),…
-
---
-
-net: hns3: fix copper link down on skipped MAC config
-
-This patch changes hclge_set_autoneg_speed_dup() to program the MAC
-speed/duplex explicitly in one more case: the port reports no MAC autoneg
-support and the PHY is not IMP-managed. That fixes copper ports that stayed
-link down after c711f6d1cee9. It also normalizes the duplex, syncs
-mac->speed/mac->duplex after programming, and skips the configuration with
-a warning when req_speed is invalid.
-
-Link: https://lore.kernel.org/netdev/tencent_BF18E02D69DDCAFEA56A8228BC99FA366D09@qq.com/
-
-> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> index 67327ae6cd3cd..84b0e4323ebb3 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> @@ -9472,20 +9472,46 @@ static int hclge_set_wol(struct hnae3_handle *handle,
-
-[ ... ]
-
-> -	if (!hdev->hw.mac.req_autoneg) {
-> -		ret = hclge_cfg_mac_speed_dup_hw(hdev, hdev->hw.mac.req_speed,
-> -						 hdev->hw.mac.req_duplex,
-> -						 hdev->hw.mac.req_lane_num);
-> +	/* A kernel-managed PHY does the autoneg on copper, so
-> +	 * support_autoneg stays 0 while req_autoneg remains
-> +	 * AUTONEG_ENABLE. The MAC speed/duplex must then be programmed
-> +	 * explicitly, otherwise the firmware reports the port link down
-> +	 * and tx_timeout storms follow. Ports with an IMP-managed PHY are
-> +	 * left to the firmware.
-> +	 */
-> +	if (!mac->req_autoneg ||
-> +	    (!mac->support_autoneg && !hnae3_dev_phy_imp_supported(hdev))) {
-
-[Severity: Medium]
-Should this condition also check the media type?
-
-The comment above and the commit message both describe this as the
-copper / kernel PHY case. The commit message also says:
-
-  "Fiber behavior is unchanged, as support_autoneg is set for those ports."
-
-However, mac->support_autoneg is only written in hclge_get_sfp_info():
-
-	mac->support_autoneg = resp->autoneg_ability;
-
-So it reflects the module that is currently plugged in, and the service
-task refreshes it through hclge_update_port_info().
-
-Take a fiber port on a device without the PHY_IMP capability.
-hclge_init_ae_dev() syncs req_autoneg from mac.autoneg only at probe, so
-an autoneg-capable module leaves req_autoneg = 1.
-
-If that module is swapped for one with autoneg_ability = 0,
-support_autoneg drops to 0 but nothing clears req_autoneg.
-hclge_set_autoneg() returns early without touching it:
-
-	if (!hdev->hw.mac.support_autoneg) {
-		if (enable) {
-			...
-			return -EOPNOTSUPP;
-		} else {
-			return 0;
-		}
-	}
-
-hclge_reset_ae_dev() also calls hclge_set_autoneg_speed_dup() without
-re-syncing it.
-
-On the next reset this fiber port takes the new forced branch. It sends
-HCLGE_OPC_CONFIG_SPEED_DUP with req_speed and overwrites mac->speed. On
-fiber, req_speed is never refreshed from the SFP query, so it still holds
-cfg.default_speed or an old user value.
-
-For QUERY_ACTIVE_SPEED ports, hclge_update_port_info() returns before it
-reprograms the MAC, so the wrong speed is not corrected later. Before this
-patch, this state did not force the MAC speed.
-
-Would limiting the new case to mac->media_type == HNAE3_MEDIA_TYPE_COPPER
-(or to ports with a phydev) better match the intended topology?
-
-> +		if (hclge_convert_to_fw_speed(mac->req_speed, &speed_fw)) {
-> +			dev_warn(&hdev->pdev->dev,
-> +				 "invalid MAC speed %u, skipping config\n",
-> +				 mac->req_speed);
-> +			return 0;
-> +		}
-
-[Severity: Medium]
-Is req_speed/req_duplex validated enough for the new autoneg-on case?
-
-Before this patch, req_speed and req_duplex were only used here when
-req_autoneg was 0. With the new condition, they are also used on
-copper ports with a kernel PHY while autoneg is on. In that mode,
-nothing validates them.
-
-ethtool_set_link_ksettings() and ethnl_set_linkmodes() pass speed and
-duplex through, and phy_ethtool_ksettings_set() only checks them
-when autoneg is AUTONEG_DISABLE. hclge_set_phy_link_ksettings() then
-stores them unconditionally:
-
-	if (cmd->base.speed != SPEED_UNKNOWN)
-		hdev->hw.mac.req_speed = cmd->base.speed;
-	if (cmd->base.duplex != DUPLEX_UNKNOWN)
-		hdev->hw.mac.req_duplex = cmd->base.duplex;
-
-The guard here, hclge_convert_to_fw_speed(), only checks the global
-hclge_mac_speed_map_to_fw[] table, which covers 10M to 200G. So
-"ethtool -s ethX autoneg on speed 10000" on a 1G copper port passes
-the guard, and HCLGE_OPC_CONFIG_SPEED_DUP is sent with 10G during
-hclge_reset_ae_dev(). If the firmware rejects it, hclge_reset_stack()
-returns after HNAE3_UNINIT_CLIENT without reinitializing the client.
-Each retry fails the same way, and the PF is left in
-HCLGE_STATE_RST_FAIL until the driver is reloaded.
-
-The duplex has a similar gap. For 10M and 100M,
-hclge_check_speed_dup() returns req_duplex unchanged. A value such
-as 2 is then programmed as full duplex by
-hclge_cfg_mac_speed_dup_hw(), which sets HCLGE_CFG_DUPLEX_B for any
-non-zero value. The raw value is still cached in mac->duplex. From
-there it is reported by hclge_get_ksettings_an_result() and pushed
-to VFs by hclge_push_vf_link_status().
-
-Would it be better to check req_speed against mac->speed_ability here
-and map req_duplex to HCLGE_MAC_HALF or HCLGE_MAC_FULL? Or should
-hclge_set_phy_link_ksettings() stop storing speed and duplex when
-autoneg is enabled?
-
-[Severity: Medium]
-Can this skip path bring back the copper link down that this patch is
-fixing?
-
-When req_speed is not in the firmware speed map, no
-HCLGE_OPC_CONFIG_SPEED_DUP is sent. mac->speed/mac->duplex keep their
-pre-reset values. hdev is not reallocated on reset, and hclge_mac_init()
-does not reset mac->speed. The cache therefore still looks valid for a
-MAC that has not been programmed since the reset.
-
-Later the kernel PHY links up at the cached rate.
-hclge_mac_adjust_link()->hclge_cfg_mac_speed_dup() hits the cache check
-and returns:
-
-	if (!mac->support_autoneg && mac->speed == (u32)speed &&
-	    mac->duplex == duplex && (mac->lane_num == lane_num || lane_num == 0))
-		return 0;
-
-So the MAC is never programmed after the reset.
-
-An invalid req_speed looks reachable. On copper with a kernel PHY,
-hclge_set_phy_link_ksettings() only rejects 1000/half before calling
-phy_ethtool_ksettings_set(). That function does not check the speed when
-autoneg is enabled. The driver then stores:
-
-	if (cmd->base.speed != SPEED_UNKNOWN)
-		hdev->hw.mac.req_speed = cmd->base.speed;
-
-For example, "ethtool -s ethX autoneg on speed 2500 advertise 0x3f" would
-store req_speed = 2500.
-
-hclge_mac_adjust_link() also writes req_speed = phydev->speed even when
-hclge_cfg_mac_speed_dup() failed:
-
-	ret = hclge_cfg_mac_speed_dup(hdev, speed, duplex, 0);
-	if (ret)
-		netdev_err(netdev, "failed to adjust link.\n");
-
-	hdev->hw.mac.req_speed = (u32)speed;
-
-If a reset runs while the link is down, before adjust_link has replaced
-req_speed, the sequence above happens.
-
-Would invalidating the cache in this path (for example setting mac->speed
-to SPEED_UNKNOWN) let the next adjust_link program the MAC?
-
-> +
-> +		duplex = hclge_check_speed_dup(mac->req_duplex,
-> +					       mac->req_speed);
-> +		ret = hclge_cfg_mac_speed_dup_hw(hdev, mac->req_speed,
-> +						 duplex, mac->req_lane_num);
->  		if (ret)
->  			return ret;
-> +
-> +		/* Keep the cache in sync, otherwise a later
-> +		 * hclge_cfg_mac_speed_dup() may skip the command and leave
-> +		 * the MAC at the wrong rate.
-> +		 */
-> +		mac->speed = mac->req_speed;
-> +		mac->duplex = duplex;
-
-[Severity: Medium]
-Does this cache update hide a speed change from the TM port shaper?
-
-hclge_tm_port_shaper_cfg() programs the port shaper from
-hdev->hw.mac.speed. After init, its only caller is
-hclge_update_port_info(), which only calls it when the cached speed
-changed:
-
-	if (mac->speed != speed)
-		(void)hclge_tm_port_shaper_cfg(hdev);
-
-Take a V2+ fiber port that was forced to a lower speed (say 40G
-with autoneg off), then the driver is unloaded and reloaded. In
-hclge_init_ae_dev(), hclge_configure() sets mac->speed and
-mac->req_speed to cfg.default_speed (say 100G), and
-hclge_tm_schd_init() programs the shaper for 100G.
-
-hclge_update_port_info() then reads the stale 40G from the firmware,
-sees the change and lowers the shaper to 40G. Next, req_autoneg is
-synced to 0, and hclge_set_autoneg_speed_dup() programs the MAC
-back to req_speed, 100G.
-
-Before this patch, mac->speed was left at 40G. The next
-hclge_update_port_info() from the service task read 100G, saw the
-mismatch and raised the shaper back to 100G.
-
-With this patch, mac->speed is set to 100G here, but the shaper is
-not reprogrammed. Every later hclge_update_port_info() sees 100G on
-both sides and never calls hclge_tm_port_shaper_cfg() again. The
-port TX rate stays capped at 40G until the next reset, DCB change or
-speed change.
-
-Should this path also call hclge_tm_port_shaper_cfg() when it
-changes mac->speed? Or should the cache update be left to
-hclge_update_port_info() for ports that report their speed through
-the SFP query?
-
-[Severity: Low]
-This isn't a bug, but is the commit message accurate about what the v2
-changes affect? It says:
-
-  "The v2 changes only add guards on the error paths and leave this path
-  unchanged"
-
-and:
-
-  "Fiber behavior is unchanged"
-
-The duplex normalization, this cache update and the invalid speed
-return 0 are all inside the combined if block. That block also runs the
-existing !req_autoneg forced-mode branch for fiber/backplane ports and for
-IMP-PHY ports with autoneg off. The cache update is also on the success
-path, not an error path.
-
-On V1 fiber, mac.autoneg is never set, so req_autoneg = 0 and this branch
-is always taken. Before the patch, mac->speed held the SFP speed, since
-hclge_update_port_info() runs first. The service task's
-hclge_cfg_mac_speed_dup(sfp_speed) then hit the cache and skipped.
-
-With this patch mac->speed = req_speed, so the service task now
-reprograms the MAC to the SFP speed.
-
-The invalid speed check also turns what used to be an -EINVAL from
-hclge_init_ae_dev()/hclge_reset_ae_dev() into a warning and success for
-every forced-mode port.
-
-Since this is tagged for stable and the v2 changes were not tested on
-hardware, could the commit message describe these effects on fiber and
-IMP-PHY ports?
-
->  	}
->  
->  	return 0;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but the
-new cache sync does not seem to help the V2 QUERY_SFP_SPEED case (old
-firmware with resp->speed_ability == 0).
-
-In hclge_update_port_info(), hclge_get_sfp_info() overwrites the cache
-first:
-
-	mac->speed = le32_to_cpu(resp->speed);
-
-and then the caller does:
-
-		return hclge_cfg_mac_speed_dup(hdev, mac->speed,
-					       HCLGE_MAC_FULL, mac->lane_num);
-
-So the cache check in hclge_cfg_mac_speed_dup() compares mac->speed and
-mac->lane_num with themselves. mac->duplex is already full, and
-support_autoneg is never set for this firmware, so the command is never
-sent.
-
-On these ports mac.autoneg is never set, so req_autoneg is 0 and
-hclge_set_autoneg_speed_dup() forces req_speed (cfg.default_speed).
-
-If the SFP reports a different speed, does the MAC stay at default_speed?
-
+SOCK_DESTROY lets a process with CAP_NET_ADMIN close sockets that belong
+to other processes. The request is sent over a netlink socket, and this
+is what "ss -K" uses.
+
+The permission check is in sock_diag_destroy(). It uses ns_capable(),
+which only looks at the process that sends the request. The netlink
+socket may have been opened by a different process with fewer
+privileges, and that one is not checked.
+
+The same problem was fixed for other netlink code in 2014, in commit
+90f62cf30a78 ("net: Use netlink_ns_capable to verify the permisions of
+netlink messages"), which also explains why both processes have to be
+checked. SOCK_DESTROY was added in 2015 with the old kind of check, so I
+think it was just missed.
+
+Fix it by using netlink_ns_capable(), which looks at both. It needs the
+request skb, so pass it to sock_diag_destroy() from the TCP, UDP and RAW
+code.
+
+"ss -K" works as before. It sets a destination address when it sends the
+request, and in that case only the sender is checked, see commit
+2d7a85f4b06e ("netlink: Only check file credentials for implicit
+destinations").
+
+I tested this on the current net tree with User Mode Linux. The test
+opens a netlink socket without CAP_NET_ADMIN and then sends the request
+with CAP_NET_ADMIN:
+
+  before: the request is accepted and the target socket is closed
+  after:  the request fails with EPERM and the target socket stays open
+
+The result is the same for TCP, UDP and RAW sockets. When both have
+CAP_NET_ADMIN, the request still works. I can share the test program
+privately.
+
+I also ran "ss -K" on TCP (IPv4 and IPv6) and UDP sockets. As root it
+closes them, and without CAP_NET_ADMIN it fails, same as before.
+
+I did not find a selftest for SOCK_DESTROY. I ran two that use sock_diag,
+net/af_unix/diag_uid and net/mptcp/diag.sh. The results are the same with
+and without the patch: no failures, and 3 checks of diag.sh are skipped.
+
+An AI assistant (Claude) was used to help find and fix this. I reviewed
+the patch myself.
+
+Fixes: 64be0aed59ad ("net: diag: Add the ability to destroy a socket.")
+Signed-off-by: Asterios Panoras <asteriosp98721@gmail.com>
+---
+ include/linux/sock_diag.h | 2 +-
+ net/core/sock_diag.c      | 4 ++--
+ net/ipv4/raw_diag.c       | 2 +-
+ net/ipv4/tcp_diag.c       | 2 +-
+ net/ipv4/udp_diag.c       | 2 +-
+ 5 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
+index 110978dc9..76d3b9bf6 100644
+--- a/include/linux/sock_diag.h
++++ b/include/linux/sock_diag.h
+@@ -95,5 +95,5 @@ bool sock_diag_has_destroy_listeners(const struct sock *sk)
+ }
+ void sock_diag_broadcast_destroy(struct sock *sk);
+ 
+-int sock_diag_destroy(struct sock *sk, int err);
++int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err);
+ #endif
+diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
+index f67accd60..0308b1df0 100644
+--- a/net/core/sock_diag.c
++++ b/net/core/sock_diag.c
+@@ -309,9 +309,9 @@ static int sock_diag_bind(struct net *net, int group)
+ 	return 0;
+ }
+ 
+-int sock_diag_destroy(struct sock *sk, int err)
++int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err)
+ {
+-	if (!ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
++	if (!netlink_ns_capable(in_skb, sock_net(sk)->user_ns, CAP_NET_ADMIN))
+ 		return -EPERM;
+ 
+ 	if (!sk->sk_prot->diag_destroy)
+diff --git a/net/ipv4/raw_diag.c b/net/ipv4/raw_diag.c
+index 943e5998e..fe4e4a890 100644
+--- a/net/ipv4/raw_diag.c
++++ b/net/ipv4/raw_diag.c
+@@ -202,7 +202,7 @@ static int raw_diag_destroy(struct sk_buff *in_skb,
+ 	sk = raw_sock_get(net, r);
+ 	if (IS_ERR(sk))
+ 		return PTR_ERR(sk);
+-	err = sock_diag_destroy(sk, ECONNABORTED);
++	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
+ 	sock_put(sk);
+ 	return err;
+ }
+diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
+index 67a21b3cf..6c64822a0 100644
+--- a/net/ipv4/tcp_diag.c
++++ b/net/ipv4/tcp_diag.c
+@@ -649,7 +649,7 @@ static int tcp_diag_destroy(struct sk_buff *in_skb,
+ 	if (IS_ERR(sk))
+ 		return PTR_ERR(sk);
+ 
+-	err = sock_diag_destroy(sk, ECONNABORTED);
++	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
+ 
+ 	sock_gen_put(sk);
+ 
+diff --git a/net/ipv4/udp_diag.c b/net/ipv4/udp_diag.c
+index f4b24e628..93d566e90 100644
+--- a/net/ipv4/udp_diag.c
++++ b/net/ipv4/udp_diag.c
+@@ -198,7 +198,7 @@ static int udp_diag_destroy(struct sk_buff *in_skb,
+ 		return -ENOENT;
+ 	}
+ 
+-	err = sock_diag_destroy(sk, ECONNABORTED);
++	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
+ 
+ 	sock_put(sk);
+ 
+
+base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309%40qq.com
+2.43.0
+
