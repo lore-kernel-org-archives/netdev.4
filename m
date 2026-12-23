@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028426;
-	b=uyKHZIYKWNykBaQaGqo+2HnERG0bqWmkPrKejG5r4a9dafU6jQLluVd0wQ4IPGSmFMFf
-	 GRQG1Zsvm5SIW9xsTPKK7522EUzKSHTJLy5RciWYDCS8d30cBgkPXtP1GYLn4kMApT8B8
-	 H80RXfZl6JkXxf/zXwEfCgF7sdYJpy7Rm9B1Ky3EFHnhy19fbKH3ayeS0U68nQgf1sxIq
-	 mbzCOwRXVseeS1klxXlltC987jPFTjPNgdLIS8l+MKFnN3Jt95xz4s3agVg2tTONt+Au+
-	 yE/+2q1U32Grv7KwpLi5ETAwXa2Hp00BTEnApOGX2oShTx4VQ+TY3sb9jbguGS+XXKw==
+	t=1798028446;
+	b=RtZz13O4Be3pI0iRnH/Ah/rGNM+GVCUtAr+ejo60OcU0Nvx83Wjzol/UYEoxB7UNPMAD
+	 8zKQc88CxLVqV0/qV8eobN2wnyUbtXEyg3n2iwJZlvm7Tr4dtofmJBjOXnA7S0AZ8RbKF
+	 Kxk1E1uyLJcY0tDrx9L62KlpJrVK4EnKejnGwEJm85gDxXh4BqdreJU7QwfHX/WceDzRO
+	 hT2CYcHgOoWsrOo7OrifzDyno8tKVOIYknKI5e68ckT6q1e7e+PdTZQUOWRfRGWwCuw9y
+	 7B5eESxuqvH2a8Q9yROw7KUXovomTvTCtbVRUywNVGoPmGCmntRbSpmM84WbmABAtzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028446;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=QSpS04dyMjGCsZI9+etUCaV0Z1dw+39jCfuObnGzYBA=;
-	b=wGCibNTwyWJtmDEQK0eDXrW7Lo55T9w50G3h4UTkZ0HeROuI1DiVVnuLJVVsg+WDHMoX
-	 Y2V6Ublj/iKrE7MQ022WBVsRXqPoiRCAI1CgcQ04WFF2WeyzKUNaQdW1u8TrShf7CYDyN
-	 8tSi47lINn89GQL5I0vtBx68V2fikfWX4cqHHgZ0ra8lUwoOFV3MpWIBICzjz0VJWU+Bo
-	 g/yVo0AeAhGpHKJSuZVWAp0ZeiKLY6GbzOEKf+lGCa+p0CO1t8LCioWMJGEebyqs7oHLg
-	 N7ya1l8lxKdbmez3g/XEhabjPUWQdQAqkweRyOuAbBBB3noiDviniuOo8p2pUoaKlgg==
+	bh=qrUZ3Je87x32GCuX5PsXO7zFMQ5ug4g15V4oyIGPv8U=;
+	b=JaUzHB5ff11C6RmnCS36zjdZOYZP6Y0jSbZ3qWJPxaPHEavCEQkEqPGc+NQcgDj0ne8y
+	 LDbaeiV4F9p9Oh+juFs4sOTsmQtEIJdCelDga2cDlS+vT7LZlDzdg+0T7WoKpzz4KTHJG
+	 zsdHoBlINCw7AXI4Gh/6fzneIdASy7//2w5mhZG4Q0rrboRSKJxdL5DfgaldOvsH8ID6/
+	 dgDMSzvbe1uj14a6/eJJYvHlcddGRqk2f9wPXoUYchimNDlY+8ZJQu+e8TOrX4tyWfp1U
+	 SA37L8znQxgBHEDpGHArVdtLkV2TFaUbIeZ1yQx1QEWsc+dxnPbJxLy6jVwDub+qEmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvgtsG4k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuMmuzJ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011C4606A31A;
-	Wed, 23 Dec 2026 12:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E697606A333;
+	Wed, 23 Dec 2026 12:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvgtsG4k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D001F000D9;
-	Wed, 23 Dec 2026 12:20:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuMmuzJ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C28C31F000D9;
+	Wed, 23 Dec 2026 12:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028425;
-	bh=QSpS04dyMjGCsZI9+etUCaV0Z1dw+39jCfuObnGzYBA=;
+	s=k20260515; t=1798028446;
+	bh=qrUZ3Je87x32GCuX5PsXO7zFMQ5ug4g15V4oyIGPv8U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TvgtsG4k33w2mAcjKX/Ylyf065u+XKdauKFNjfz1rYShm+9R1gucsdBdivPiGPAOl
-	 alHh+di0AGNDjj5D699rt93deMCVapbRPUTp46WEIzEM5xYvtTt7nRWb820W5kmncp
-	 mzAtCretX+0YzZICZyteZ/ScB/NgeUrEJB79AaF1brncuVZ3mn1nQXw9KUSn8rlyFi
-	 Jy36RLBweEv4J02Z7CBI+2GtuyUIa38VHigtadrP/kFYqocfRStVSjz0C099zsgVVB
-	 GHb7Y6ZqnB+Mm67LcPRlUqU/CTZxGijnkMN2oSRKcxbd939l4WbGBKekHIAbdGjb+Q
-	 h22HbEwBWIMtQ==
-Subject: Re: [PATCH net] ipv6: mcast: fix UAF in mld_query_work() and
- mld_report_work()
+	b=SuMmuzJ7e3RY6om4GUt3nMaA1JHQNAixTZQXIvXXs4tIWrmB5l8RWabpWlP68JlK/
+	 eKX7TY0MGxqbA/F7WGS87rZqiNo9+swd1Z7T2tP3ex7WzoBbNpbdLgEnGjC1Cs0XE+
+	 St0NE4rnkLImwY6tvYpWsRx5FQJZZxDP86AcJYifpxca8jYRBlr4YdXtK9uXQLS8Vp
+	 81PojPTusqBAf3Cbr5OkMY0LneEpT8+Xic+5qhYtrzivNhNM9yTqMm9Z5C/G9jQktV
+	 DhEAtJcWrH2YFEQB543lwGggQ/+025fn3g1yQkbuOQJp9JUl/JXC6NOx6qmM5IUJYt
+	 dkO1I3VOxWGyQ==
+Subject: Re: [PATCH net v3 1/3] hv_netvsc: delete the NAPIs of the channels a
+ lower count drops
 From: netdev-bot+sashiko@kernel.org
-To: xy@heapracer.io
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, ap420073@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 12:20:24 +0000
-Message-ID: <179802842463.179043.16954908226779661596@kernel.org>
-In-Reply-To: <20261219191612.148848-1-xy@heapracer.io>
-References: <20261219191612.148848-1-xy@heapracer.io>
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, bpf@vger.kernel.org, gargaditya@linux.microsoft.com,
+ mhklinux@outlook.com, mikelley@microsoft.com, sashal@kernel.org,
+ sashiko-reviews@lists.linux.dev, ernis@linux.microsoft.com,
+ stephen@networkplumber.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 12:20:44 +0000
+Message-ID: <179802844435.179043.724087211789140505@kernel.org>
+In-Reply-To: <20261219201701.1672758-2-julius@bairaktaris.de>
+References: <20261219201701.1672758-2-julius@bairaktaris.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +70,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,98 +81,255 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] If ipv6_mc_down() runs on a non-unregister path (idev->dead ==
-  0), mc_query_queue or mc_report_queue can be left holding up to…
+- [Medium] A user-configured RSS indirection table can still name queues
+  that do not exist after num_chn is lowered.
+- [Medium] netvsc_drop_channels() lowers num_chn with WRITE_ONCE() and
+  then calls __netif_napi_del() and synchronize_net().
+
+Pre-existing issues:
+- [High] This was not introduced by this patch, but it sits in
+  rndis_filter_device_add(), which the patch edits: the recv-completion-…
 
 --
 
-ipv6: mcast: fix UAF in mld_query_work() and mld_report_work()
+hv_netvsc: delete the NAPIs of the channels a lower count drops
 
-This patch passes the work-owning inet6_dev into __mld_query_work() and
-__mld_report_work() instead of re-resolving it from skb->dev, and checks
-idev->dead under the queue locks and mc_lock. It also switches
-mld_query_stop_work() to cancel_delayed_work_sync(), replaces
-mod_delayed_work() with queue_delayed_work() in the RX handlers, and purges
-the query and report queues before ipv6_mc_down() in ipv6_mc_destroy_dev().
+This patch adds netvsc_drop_channels(). It lowers num_chn, deletes the
+NAPIs of the dropped channels and puts their XDP program references, and
+it is now used wherever num_chn is lowered. netvsc_detach() now drops to
+one channel when open_chn is below num_chn, and the RSS indirection table
+is filled in rndis_set_subchannel() once the count is final.
 
-> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-> index 4e86bfb51202b..4c1c801ee1c0c 100644
-> --- a/net/ipv6/mcast.c
-> +++ b/net/ipv6/mcast.c
-> @@ -1166,10 +1166,8 @@ static void mld_dad_stop_work(struct inet6_dev *idev)
->  
->  static void mld_query_stop_work(struct inet6_dev *idev)
->  {
-> -	spin_lock_bh(&idev->mc_query_lock);
-> -	if (cancel_delayed_work(&idev->mc_query_work))
-> +	if (cancel_delayed_work_sync(&idev->mc_query_work))
->  		__in6_dev_put(idev);
-> -	spin_unlock_bh(&idev->mc_query_lock);
+Closes: https://lore.kernel.org/netdev/93b9f942-2d5b-414b-82ed-973cbebce681@linux.microsoft.com/
+
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..2e247c505d73b 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -93,6 +93,40 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  	return 0;
 >  }
+>  
+> +/**
+> + * netvsc_drop_channels - lower the channel count of a netvsc device
+> + * @nvdev: the netvsc device
+> + * @num_chn: the new channel count, at most @nvdev->num_chn
+> + *
+> + * Deletes the NAPIs of the dropped channels, which must not be enabled, and
+> + * puts their XDP program references.
+> + *
+> + * Context: RTNL held.
+> + */
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +{
+> +	u32 i, old_num_chn = nvdev->num_chn;
+> +	struct bpf_prog *prog;
+> +
+> +	if (num_chn >= old_num_chn)
+> +		return;
+> +
+> +	/* netvsc_sc_open() checks the channel index against it */
+> +	WRITE_ONCE(nvdev->num_chn, num_chn);
+> +
+> +	for (i = num_chn; i < old_num_chn; i++) {
+> +		prog = rtnl_dereference(nvdev->chan_table[i].bpf_prog);
+> +		if (prog) {
+> +			RCU_INIT_POINTER(nvdev->chan_table[i].bpf_prog, NULL);
+> +			bpf_prog_put(prog);
+> +		}
+> +
+> +		__netif_napi_del(&nvdev->chan_table[i].napi);
+> +	}
+> +
+> +	synchronize_net();
+> +}
 
 [Severity: Medium]
-Can this leave mc_query_queue full with no work scheduled? If so, every
-later MLD query on the interface would be dropped.
+Does anything here exclude a netvsc_sc_open() that is still running, or
+has already finished, on one of the channels being dropped?
 
-cancel_delayed_work_sync() disables the work while it flushes it. On the
-non-unregister addrconf_ifdown() path, idev->dead stays 0. Examples are
-NETDEV_DOWN, VRF enslave/unenslave and a disable_ipv6 toggle. Two things
-can happen during that window.
+netvsc_sc_open() is the sc_creation_callback. vmbus_add_channel_work()
+calls it without RTNL and outside any RCU read-side section, and it can
+sleep. It checks num_chn once and then enables the NAPI:
 
-First, a running mld_query_work() may have pulled MLD_MAX_QUEUE skbs and
-set rework = true. It then tries to re-queue itself:
+    if (!nvscdev || chn_index >= READ_ONCE(nvscdev->num_chn))
+        return;
+    ...
+    napi_enable(&nvchan->napi);
+    netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
+                         &nvchan->napi);
+    ...
+    ret = vmbus_open(new_sc, ...);
 
-	if (rework && queue_delayed_work(mld_wq, &idev->mc_query_work, 0))
-		return;
+synchronize_net() does not wait for that code. Nothing enforces the
+"must not be enabled" rule from the kerneldoc either.
 
-	in6_dev_put(idev);
+The host picks sub_channel_index, and it decides when to send offers
+relative to the NVSP_MSG5 completion. Say it offers index j and then
+completes with one of these:
 
-The re-queue fails because the work is disabled. The worker exits and
-leaves the rest of mc_query_queue behind.
+  - num_subchannels < j
+  - a failure status
+  - a count above the request (the -EINVAL branch)
 
-Second, igmp6_event_query() still enqueues skbs because dead is 0. Its
-queue_delayed_work() also fails, so it only drops the temporary reference.
+NAPI j may then already be enabled, or about to be. Next,
+rndis_set_subchannel() or the fallbacks in netvsc_subchan_work() and
+netvsc_attach() call __netif_napi_del() on an enabled NAPI. That hits the
+WARN_ON(!test_bit(NAPI_STATE_SCHED, ...)) in __netif_napi_del_locked(). If
+the offer is still in flight, napi_enable() runs on a NAPI that has
+already been deleted.
 
-With the old non-sync cancel_delayed_work(), the running worker re-armed
-itself and drained the queue.
+Later, netvsc_device_remove() only disables NAPIs below the lowered count:
 
-After this, the work is armed only when an skb is enqueued. An skb is
-enqueued only while the queue is below MLD_MAX_SKBS:
+    for (i = 0; i < net_device->num_chn; i++) {
+        ...
+            napi_disable(&net_device->chan_table[i].napi);
 
-	if (!READ_ONCE(idev->dead) &&
-	    skb_queue_len(&idev->mc_query_queue) < MLD_MAX_SKBS &&
-	    in6_dev_hold_safe(idev)) {
-		__skb_queue_tail(&idev->mc_query_queue, skb);
-		if (!queue_delayed_work(mld_wq, &idev->mc_query_work, 0))
+So NAPI j is never disabled, and its queue's napi pointer is never
+cleared. After vmbus_close() of the primary and free_netvsc_device_rcu(),
+a still-scheduled NAPI or the netdev queue napi back-pointer could point
+into the freed netvsc_device. Is that reachable?
 
-An on-link flood of MLD queries can keep the queue near MLD_MAX_SKBS while
-the worker runs in batches. Once the queue reaches MLD_MAX_SKBS with idle
-work, every later query goes to kfree_skb().
+The stray offer also increments open_chn, which can then go past the
+lowered num_chn. wait_event(open_chn == num_chn) would then block forever
+under RTNL. That part predates this patch.
 
-ipv6_mc_up() does not purge the queue or re-arm mc_query_work. Only
-ipv6_mc_destroy_dev() calls mld_clear_query(). So the stall would last
-until the inet6_dev is destroyed.
-
-igmp6_event_report() uses the same arming condition for mc_report_queue.
-Two related cases predate this patch:
-
-  - the report side already used the sync cancel;
-  - the query side could already stall if the work was cancelled while
-    pending with a full queue.
-
-The running-worker case on the query side looks new.
-
-The commit message says that a skb queued during the cancel:
-
-    stays bounded by MLD_MAX_SKBS
-    until a subsequent event (while below MLD_MAX_SKBS) or eventual
-    destruction (matching existing mc_report_queue behavior).
-
-When the queue is exactly at MLD_MAX_SKBS, can any later event drain it?
-Would it make sense for ipv6_mc_up() or ipv6_mc_down() to purge or re-arm
-the query and report queues?
+The problem is still there at the end of the series. The later patch
+"fall back to one queue when a sub channel fails to open" disables the
+opened NAPIs only on its new partial-open -EIO path. The status-failure
+-EIO and -EINVAL returns still leave opened sub-channel NAPIs enabled,
+and netvsc_drop_channels(nvdev, 1) then deletes them.
 
 [ ... ]
 
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index 9622513275069..dc0ec780b068c 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+
+[ ... ]
+
+> @@ -1318,12 +1320,12 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  	}
+>  
+>  	/* Check that number of allocated sub channel is within the expected range */
+> -	if (init_packet->msg.v5_msg.subchn_comp.num_subchannels > nvdev->num_chn - 1) {
+> +	num_subchn = init_packet->msg.v5_msg.subchn_comp.num_subchannels;
+> +	if (num_subchn > nvdev->num_chn - 1) {
+>  		netdev_err(ndev, "invalid number of allocated sub channel\n");
+>  		return -EINVAL;
+>  	}
+> -	nvdev->num_chn = 1 +
+> -		init_packet->msg.v5_msg.subchn_comp.num_subchannels;
+> +	netvsc_drop_channels(nvdev, 1 + num_subchn);
+>  
+>  	/* wait for all sub channels to open */
+>  	wait_event(nvdev->subchan_open,
+> @@ -1332,6 +1334,12 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+>  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+>  
+> +	if (!netif_is_rxfh_configured(ndev)) {
+> +		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
+> +			ndev_ctx->rx_table[i] =
+> +				ethtool_rxfh_indir_default(i, nvdev->num_chn);
+> +	}
+> +
+
+[Severity: Medium]
+After num_chn is lowered, can a user-configured indirection table still
+point at queues that do not exist?
+
+The refill only runs when !netif_is_rxfh_configured(ndev).
+netvsc_probe() registers the netdev and schedules subchan_work, and
+netvsc_subchan_work() only uses rtnl_trylock(). So ethtool -X can run
+first, while nvdev->num_chn is still the requested count.
+netvsc_set_rxfh() checks entries against that count:
+
+    if (rxfh->indir[i] >= ndev->num_chn)
+        return -EINVAL;
+
+It then sends the table to the host through rndis_filter_set_rss_param().
+
+Suppose subchan_work then runs and the host grants fewer sub channels.
+netvsc_drop_channels(nvdev, 1 + num_subchn) lowers num_chn and the refill
+is skipped. rndis_filter_set_rss_param() then sends the host the table
+again, with entries >= num_chn.
+
+If setup fails instead, the fallback in netvsc_subchan_work() does:
+
+    netvsc_drop_channels(nvdev, 1);
+    nvdev->max_chn = 1;
+
+This does not touch rx_table or reprogram RSS. The host keeps a table
+that points at sub channels that were never allocated.
+
+The ethtool core normally refuses to lower the channel count below the
+largest configured indirection entry, but this host-driven lowering skips
+that check. Should ethtool_rxfh_indir_lost() be called here when num_chn
+drops below a configured entry?
+
+As it stands, get_rxfh can report queue indices >= num_chn, and later
+ethtool -L checks run against the stale table. The commit message says
+the table "keeps entries for queues that do not exist", but this case is
+not covered.
+
+It is also still open after the later patch in the series, "fall back to
+one queue when a sub channel fails to open". That patch's no-reopen
+fallback does not touch rx_table either.
+
+>  	/* ignore failures from setting rss parameters, still have channels */
+>  	if (dev_info)
+>  		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
+> @@ -1570,12 +1578,6 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+>  	/* We will use the given number of channels if available. */
+>  	net_device->num_chn = min(net_device->max_chn, device_info->num_chn);
+>  
+> -	if (!netif_is_rxfh_configured(net)) {
+> -		for (i = 0; i < ndc->rx_table_sz; i++)
+> -			ndc->rx_table[i] = ethtool_rxfh_indir_default(
+> -						i, net_device->num_chn);
+> -	}
+> -
+>  	atomic_set(&net_device->open_chn, 1);
+>  	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
+>  
+
+[Severity: High]
+This isn't a bug introduced by this patch, but since the patch touches
+rndis_filter_device_add(): does the recv completion ring error path free
+the per-channel rings twice?
+
+rndis_filter_device_add() {
+    ...
+	for (i = 1; i < net_device->num_chn; i++) {
+		ret = netvsc_alloc_recv_comp_ring(net_device, i);
+		if (ret) {
+			while (--i != 0)
+				vfree(net_device->chan_table[i].mrc.slots);
+			goto out;
+		}
+	}
+    ...
+}
+
+The pointers are not cleared, and out: returns the still-live net_device
+with num_chn = 1. When that device is torn down later,
+__free_netvsc_device() does:
+
+	for (i = 0; i < VRSS_CHANNEL_MAX; i++) {
+		...
+		vfree(nvdev->chan_table[i].mrc.slots);
+	}
+
+so chan_table[1..i-1].mrc.slots are vfree()d a second time. If the vmap
+area has been reused by then, this frees another user's allocation.
+Otherwise it triggers the "Trying to vfree() nonexistent vm area" warning.
+
+The error path dates back to commit 7426b1a51803 ("netvsc: optimize
+receive completions"). Would it be enough to set mrc.slots to NULL after
+each vfree() in the error loop, or to leave the freeing to
+__free_netvsc_device()?
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219191612.148848-1-xy%40heapracer.io
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219201701.1672758-1-julius%40bairaktaris.de
