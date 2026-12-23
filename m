@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798049242;
-	b=ehGCBSHWjPhbiHHDW7ek1ENmFvd7yNwRmcp2WLX/mnllKaDOQACNkOpzKiVer/weuCYA
-	 DyUFlqdaL+dtahoZAPQZ5XP2AodWJE1DFhRsksV96T0hykPrgC0/O3EsSxzIE3BqNZ5yL
-	 HC6GT9cPOTcWxJMM3+cmIqybIJmOIq/en8/vIEkmE3l7iv+GZiXlS7TTawfwwInkdjQV7
-	 /VAmlZ5J+cmMf5nYfrLpyyH82M4KWGWWF5zC4Lf+Q+O5xfAq46vOA45VyXSHcSE8n/9fa
-	 qbQACHMjn9Q3chjSFx9SaaxGu0DAdbIdGzysLpLTgwEnpoA5yVeH+0eERog3JzTmm7w==
+	t=1798049610;
+	b=wX0NP3D81clCbLTbO7rXyPf0sZEBozxHncUcDTI2fqUBku6y97M1hnAqDNTYYmz1vvc7
+	 jYnoSIf5vggTxEphZeTtTJnooqz3WwPMvG1r89/gKI009WnC3L8X08DQJGnzsXXPdxc3O
+	 /l2shwRpIZDfi58u8l4Vjx7yWkhAjXQtNERa4uvz6SqzQkOONMQuWRPPmzpnvR45FQxEK
+	 GKhZhqRMJCu/NQI1S1q9n9CGFs4XEljPy/QF3hPcaB+O2oE3Jd/WTdUA07IklvrxkeYeV
+	 ojWvoTNvxySaARE88SFXHoqPM1Riq8w46vJyrHAr2EWr3343jRT3tIBgotZzk/Pv4Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049242;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MQqvRXZ53mFpHopbJt73j2uDdTeLzT9L4lbWvkp2p2E=;
-	b=A0NkYzldpqDdzMsUIde5ZoaibiSaoalr8LzieXwKdExlWuFFZW1fl375mwaY3DotUteS
-	 BcTSMBdgsE+Tf9WuENQYTtVFABTcaKLqCKzPoBmrRhlR5N/bmy4uI1l+w702SAsE+hW0e
-	 CHphUmacPiadUiTBEIetdrZm3AzaMG1Taly419vmtTtS8IgFFXLI+dEJbd93ovrSAZRKv
-	 HpzF+fjlTkFWTfq5o7eQqlqgkRQjQr6aiI69SF1diBesmgCYWaFXTWwRwintlVushXzf8
-	 fR28Uk14mENU0QouDg/gT/8m4G4ymTPR6fO11hFqrJl28rul06R88fAMQupK0XJ32ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798049610;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yZ1xTuvYst6gRy1XQElgaNShfuF2yzSXYz1tKTWmJgA=;
+	b=zKJM/JnVuHoCnPXY004WwgxIH8v1E6x+qygJ3+gTXGK86r+tc5zVI7nMbH9oCiXFTB+c
+	 vty6my8Qwtm5gdHXMcG2ex8sYzW9CR2j3hZPDqOuFx0SgKfW/MPSXyYvN6ewb1RM7MyUc
+	 jvqJigHlJx11ean0m17UxbXjpkH9XPSlyxx/9zgl18x6s37rguPNx7++DNcuQ68jExfrP
+	 ueF11ObrvTfW1Vg8AxBZi1X21dry2kBKHKc4iNwpSUuD2RH7kOIkg+3RALWmtv0xAgxqo
+	 h3h+uiD9ipmu+LDciIq8PKGbpBlvmT9AXsJj6+grkUxC7ZjyJ0/4zVW2TSy44P1Go/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oH66NFuL;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6FA606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 18:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6FA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gWOlUqDv;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B73A606A31A;
+	Wed, 23 Dec 2026 18:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B73A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oH66NFuL
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f47a869962so9754065ad.3
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 10:07:21 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gWOlUqDv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1798049241; x=1798654041; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MQqvRXZ53mFpHopbJt73j2uDdTeLzT9L4lbWvkp2p2E=;
-        b=oH66NFuLUt6i+TrkSks/8ThjQR1dVRQf6uyrgbX8cL0VNAqTNRhSmOBDizt6zHz0pG
-         ZiYEKK7cXelcYXE26Xtu3RNlXeXSYnv6E7HHFdR57GN49lfr4Fjb+pYoC5xHgE5zoxbn
-         M5PphOYUnjJmrX8wQQP0kz2/GLcWx+9ZreGTB5EGQeOZQIH+K1hP0WB+wYm482TWMrHU
-         0Z8R0MCc2EsBn8jBxBx1CXBhQRJPkBXkYGuX51HKserCKbN7OBFkzLN1TjpGF9eH5Cw2
-         BgmWZqzMtsOilhCX4+Ren7vomOFs22rMz7MttaQ8UTKGziZYhZilwlyZKeZ7CAvUDVGZ
-         p7zQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798049241; x=1798654041;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MQqvRXZ53mFpHopbJt73j2uDdTeLzT9L4lbWvkp2p2E=;
-        b=D5UC8aOGHyN85E7XlUZrXyHkWHr1AF2Drbzz+UHc/xPhLcP8jiEhxyQ3QUyfra7YOI
-         KAkdQOiXYKtLhlBn8EykGYKue2mFSEFNQ5hPiMtcr+Rg0cnn/O1l0uCzib+Zwf6PsNfM
-         1Ih9xX8Z3LL17ObHcfvlg9xUDLbftI4+gcubZ8KIWA3hA7tFodXvfOI5MEA2F8ZtgM81
-         hysVt2tO63gk5M2FCKrBYjevNEk6sJsm9ro3thbAu7q5DGWuwzdxLrbJiML8vWxivL9L
-         yXwDDdnNyjMOuQb0REs62gvte6YONCdWxqLbFrJl0RwC34DBnN7oz67DZ7Q4zLbWyLjA
-         7LDw==
-X-Forwarded-Encrypted: i=1; AL+hErHtmPvjXekkaF7RYPUD2dhwTprnIsvpawrVruno7oXzVdW4VWHmmpqbvLu4aqHcVNua/4gboS8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZEd858rRa7bc5D4BNJg0/8PUjNlV4t8Q1dMRmVHVokENPefeV
-	nLSB9NfGqR+G+0NEwUrVVKl/TXg+yfnHhqNBNxZEOk54DQ9HKIoEBbouBSQpQUXkUoo=
-X-Gm-Gg: AZFdTZem/oAnWiHl2tDWj98ebfzwMRngsvQog300UBdLd1VM9aSH9h2EBS9kCrzZSFp
-	ZonjUm0NFu00Dsjoad4l6vtMiO4Md2Xd0f2YH6mh34szh+DLKlcqwCeQvP54IU9OaQD42+lIUaZ
-	MCdGTab4xv3H+UVNNF8cf2HGsR4Ja8LlFTG1Hfg+G1H0rBvW2KpiWA8Rd9yPyeO1ivxh5pp3rUi
-	cOkONDmbtgZOiYrZRwPN9m3RRSxx0ReV9KAiabglEVWkg0l5IpE102H7VlWNpfkUi8p39O/2Pyv
-	6QRUn/RUSIlZRvgt1+3T2oACQUZ60C7+mvEW2S4VghGXXoniN2S+r4ph+PxgU3kSTPXn58QL3mP
-	/8xVsiWQ5waguI609+gFyBdsnfQ8ATai/3vaXmvoGcMXLCBE83HZR5BNkQURx9H7NaEgGPxkDpe
-	HbQno4vVMflnPgm6AJurR7uhFyxdhEjAiHS89WKMF9M4rMHZKco4r6a07bLIlxDE0CCMXwi+XV5
-	fSprWsJ6JXQwPqbk1sXy85Qr4el+El6kqr526s2v86NS5RE8gdh777UkR+muzpBmYi4MdoCp51L
-	4gvnI4AZtij/u+bMM9bMBNHd1b0Zwy+voDM86c1hrwmo3vjrNkKoty4Y9Rn4vVaF
-X-Received: by 2002:a17:903:1d1:b0:2f7:5c3d:f409 with SMTP id d9443c01a7336-2f772370cdcmr61055995ad.49.1798049241425;
-        Wed, 23 Dec 2026 10:07:21 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:4a::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm70326745ad.76.2026.12.23.10.07.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 10:07:20 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:07:20 -0800
-From: Joe Damato <joe@dama.to>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@google.com,
-	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
-	willemb@google.com, kuniyu@google.com, ajit.khaparde@emulex.com
-Subject: Re: [PATCH net 4/4] rtnetlink: check netif_device_present() for
- bridge SELF ops
-Message-ID: <aywN2P4XpJJihKpU@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
-	netdev@vger.kernel.org, edumazet@google.com, pabeni@redhat.com,
-	andrew+netdev@lunn.ch, horms@kernel.org, willemb@google.com,
-	kuniyu@google.com, ajit.khaparde@emulex.com
-References: <20261222163753.84577-1-kuba@kernel.org>
- <20261222163753.84577-5-kuba@kernel.org>
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=yZ1xT
+	uvYst6gRy1XQElgaNShfuF2yzSXYz1tKTWmJgA=; b=gWOlUqDv9YsfLuOGnzBV6
+	uzmgwjv0GPnLYKwrE8kIurhmX5Li074OgNSOZVG7w3JlH3p9Q8tXmByDVzelrM/W
+	5fYVwvXMsXWI9BHGfevLKHaR5DA01nAxPRm8F8pPesTaQo1+MCcHeWMk+7RalzQ0
+	1oF8eynSbZXHRThCnnRqJk=
+Received: from jbt.. (unknown [59.66.220.228])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQCneT0iDyxrukceAA--.33146S2;
+	Thu, 24 Dec 2026 02:13:01 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	cake@lists.bufferbloat.net,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH net] net/sched: sch_cake: only update tin_deficit in unlimited mode
+Date: Thu, 24 Dec 2026 02:12:49 +0800
+Message-ID: <20261223181249.372508-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,69 +67,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222163753.84577-5-kuba@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQCneT0iDyxrukceAA--.33146S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCry5KF17GrW5KF4DuF4rXwb_yoWrCw13pF
+	WDW345Kr48KFWIyas2qw13AFW5uFs5Ca43Jwn5Z340vr1qgryFqF1F9w4j9ayjkrsxG3ya
+	yrnIk3s2yr4rCFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPY14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4
+	vE14v_XwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUsF4iU
+	UUUU=
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgYKDGsrqQtn7gABso
 
-On Tue, Dec 22, 2026 at 08:37:53AM -0800, Jakub Kicinski wrote:
-> Switching the mlx5 eswitch mode re-inits the registered uplink netdev.
-> The netdev is detached while the driver frees and re-allocates its
-> private state, but rtnl is not held the entire time, so bridge requests
-> can call into the half-initialized device.
-> 
-> mlx5e_bridge_getlink() and mlx5e_bridge_setlink() dereference
-> priv->mdev, which is NULL for part of the profile change. be2net's
-> bridge ops can race with the MCC queue being freed after the device
-> is detached for error recovery.
-> 
-> Skip detached devices in the dump and return -ENODEV from setlink
-> and dellink.
-> 
-> Discovered by searching for instances of missing netif_device_present()
-> checks, not able to trigger without kernel modifications.
-> Window where priv->mdev is NULL is very short.
-> Tested on CX7 HW: bridge link show run during eswitch mode changes
-> now skips the device instead of calling into the driver.
-> 
-> Fixes: a77dcb8c8ff0 ("be2net: set and query VEB/VEPA mode of the PF interface")
-> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-> ---
-> CC: willemb@google.com
-> CC: kuniyu@google.com
-> CC: ajit.khaparde@emulex.com
-> ---
->  net/core/rtnetlink.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-> index 9ce85498763f..f80345216719 100644
-> --- a/net/core/rtnetlink.c
-> +++ b/net/core/rtnetlink.c
-> @@ -5657,7 +5657,7 @@ static int rtnl_bridge_getlink(struct sk_buff *skb, struct netlink_callback *cb)
+cake_dequeue() only checks and refills s32 b->tin_deficit in
+unlimited mode (!q->rate_ns). In shaped mode, b->tin_deficit is
+neither used nor refilled.
 
-[...]
+However, without checking the mode, cake_dequeue() subtracts the packet
+length from b->tin_deficit on both the normal dequeue and the
+CAKE_FLAG_INGRESS AQM drop path. In shaped mode, b->tin_deficit
+decreases monotonically on every packet and underflows INT_MIN
+after ~2 GiB of traffic on a tin.
 
-> @@ -5791,6 +5791,8 @@ static int rtnl_bridge_setlink(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	if ((flags & BRIDGE_FLAGS_SELF)) {
->  		if (!dev->netdev_ops->ndo_bridge_setlink)
->  			err = -EOPNOTSUPP;
-> +		else if (!netif_device_present(dev))
-> +			err = -ENODEV;
->  		else
->  			err = dev->netdev_ops->ndo_bridge_setlink(dev, nlh,
->  								  flags,
-> @@ -5866,6 +5868,8 @@ static int rtnl_bridge_dellink(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	if ((flags & BRIDGE_FLAGS_SELF)) {
->  		if (!dev->netdev_ops->ndo_bridge_dellink)
->  			err = -EOPNOTSUPP;
-> +		else if (!netif_device_present(dev))
-> +			err = -ENODEV;
+If the qdisc is later switched to unlimited mode, the stale tin_deficit
+causes scheduling regressions:
 
-the above two hunks got me wondering if there is a "rule" about whether
-EOPNOTSUPP or ENODEV should be reported first (because i feel like an argument
-could be made either way), but i guess it's context dependent. it seems like
-net/core/dev.c usually (or maybe always?) follows the same pattern as above.
+1. When tin_deficit is deeply negative, the DRR loop refills it by
+   b->tin_quantum per pass. For the Bulk tin in
+   diffserv3/diffserv4, each time only adds 64. This leads to tens of
+   millions of iterations under qdisc_lock with BH disabled on a
+   single dequeue.
+2. When tin_deficit underflows INT_MIN and wraps to a large positive
+   value, the tin gains ~2 GiB of DRR credit and starves other tins.
 
-anyway the code looks right to me, so:
+Guard both b->tin_deficit -= len updates with if (!q->rate_ns) so
+tin_deficit is only debited in unlimited mode.
 
-Reviewed-by: Joe Damato <joe@dama.to>
+Found by a formal verification tool under development and reproduced in
+a QEMU/KVM guest without kernel changes or error injection:
+
+1. Before wraparound (~1.97 GiB shaped Bulk -> unlimited):
+
+  ip netns add t
+  ip -n t link add d0 type dummy
+  ip -n t link set d0 mtu 65535 up
+  ip -n t addr add 10.78.0.1/24 dev d0
+  tc -n t qdisc add dev d0 root cake bandwidth 1000gbit diffserv3 \
+    no-split-gso
+  ip netns exec t ping -q -Q 0x20 -l 33000 -c 33000 -w 3 -s 64000 \
+    10.78.0.2
+  tc -n t qdisc change dev d0 root cake unlimited diffserv3
+  time ip netns exec t ping -q -Q 0x20 -c 1 -W 0.01 -s 64 10.78.0.2
+  ip netns del t
+
+Before the fix, the final single-packet ping stalls while
+cake_dequeue() spins to refill b->tin_deficit. In a QEMU/KVM test,
+it dropped from ~290 ms before the fix to ~50 ms,
+matching a fresh unlimited qdisc.
+
+2. After wraparound (~2.03 GiB shaped Bulk -> unlimited):
+
+  ip netns add t
+  ip -n t link add d0 type dummy
+  ip -n t link set d0 mtu 65535 up
+  ip -n t addr add 10.78.0.1/24 dev d0
+  tc -n t qdisc add dev d0 root handle 1: htb default 1
+  tc -n t class add dev d0 parent 1: classid 1:1 htb rate 1000gbit \
+    ceil 1000gbit
+  tc -n t qdisc add dev d0 parent 1:1 handle 10: cake \
+    bandwidth 1000gbit diffserv3 no-split-gso
+  ip netns exec t ping -q -Q 0x20 -l 34000 -c 34000 -w 3 -s 64000 \
+    10.78.0.2
+  tc -n t qdisc change dev d0 parent 1:1 handle 10: cake unlimited \
+    diffserv3
+  tc -n t class change dev d0 parent 1: classid 1:1 htb rate 500kbit \
+    ceil 500kbit burst 1600 cburst 1600
+  ip netns exec t ping -q -Q 0x20 -f -w 1 -s 1000 10.78.0.2 &
+  ip netns exec t ping -q -Q 0x00 -f -w 1 -s 1000 10.78.0.2 &
+  wait
+  tc -n t -s qdisc show dev d0
+  ip netns del t
+
+Before the fix, Bulk dominates the 1-second window and starves Best
+Effort. In a QEMU/KVM test, Bulk sent ~90 new packets and drained its
+backlog, while Best Effort only sent ~6 packets with backlog still
+queued. After the fix, Best Effort takes its normal share, sending ~88
+packets and draining its backlog while Bulk sends ~16 new packets.
+
+Fixes: 046f6fd5daef ("sched: Add Common Applications Kept Enhanced (cake) qdisc")
+Fixes: 7298de9cd725 ("sch_cake: Add ingress mode")
+Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+---
+AI tools assisted with the reproducer and polishing English
+changelog. I reviewed the fix and verified the reproducer above.
+
+ net/sched/sch_cake.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index c1652c0506..32a1683ccc 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -2247,7 +2247,8 @@ static struct sk_buff *cake_dequeue(struct Qdisc *sch)
+ 			len = cake_advance_shaper(q, b, skb,
+ 						  now, true);
+ 			WRITE_ONCE(flow->deficit, flow->deficit - len);
+-			b->tin_deficit -= len;
++			if (!q->rate_ns)
++				b->tin_deficit -= len;
+ 		}
+ 		WRITE_ONCE(flow->dropped, flow->dropped + 1);
+ 		WRITE_ONCE(b->tin_dropped, b->tin_dropped + 1);
+@@ -2274,7 +2275,8 @@ static struct sk_buff *cake_dequeue(struct Qdisc *sch)
+ 
+ 	len = cake_advance_shaper(q, b, skb, now, false);
+ 	WRITE_ONCE(flow->deficit, flow->deficit - len);
+-	b->tin_deficit -= len;
++	if (!q->rate_ns)
++		b->tin_deficit -= len;
+ 
+ 	if (ktime_after(q->time_next_packet, now) && sch->q.qlen) {
+ 		u64 next = min(ktime_to_ns(q->time_next_packet),
+-- 
+2.43.0
+
