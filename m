@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033040;
-	b=1MnQcOUh0ja75Sm9XgCM7aeA0SFnZLvW4SiWgQJJpwsnMTqUBBUZWk93wPWtHLu5EA++
-	 yRcMQ5fjvu3hUemXD0jIv1I7LPnTyzXidQoJJ9t92UcLabPJV8tG4ZHpyJ52fCZkag08K
-	 YVjsS5JW01m/pM7b64RbHcPk88jGFLTyhRJcRZ5IREvMShCkQVtm1G+u4nrAMjkDNpki+
-	 +fKgVButNxOQWVgOB5N0K3FdUyAJkWqVjcXRzsnvhZhLGqZg+so+yeIUzetOp4Kfj0S8K
-	 pIp+83OVJVt+R/K2VChHGNwUdGcSPxGuNONXjzOQ2VGO76Ymdqz+iXqKYp4VFallykg==
+	t=1798034228;
+	b=RMA02M8tryDT7i3fcekWzHrFYqVgKHvho9B4XrO4PRhP/bMrmUGnhp2remMqbQ9sDkwV
+	 ApESnYHijeoTN3FexEn1xYRtqgdCI93ckpVmAMGYLB48NYoQTa/a9YNuufIxTce10SdaR
+	 +8fCD4jLf+/vZZ9h85/zhZ42cWN29TMoedCScSXfFFZZnQFDv7vZTJWKB1VKCu5I1/vV9
+	 tHLm+AUcPpebk3t/H9d2b7A6V4Lcs3W94al4W2Nnofikj8ZzW5NBkOYQpZtlAJLcGkxm/
+	 0XENgDe4Z8kKQENbUkJ3d2s48WJpLtf6FBd2tuLEcoNqOFL2cqtJvPiihqCyflff+yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SD51VfQA7tE+QqloGlTEVOweqCXrZKIFQdNL0vY7rUw=;
-	b=OnlT/SawuA5NTwtsQMXysX8k8lRDGUVMmEng7kt/7HbL1bPPhTNsKhMFvQ6OX8RsG0J6
-	 dEHK6fNF0Nx2gLGvQsRO/7HAjogCT66TiARTfFft5ssb96UlmepsmZqNS7FB145EMa0sS
-	 TjSHas3Zz+LxMgMMupdD16wCLgmElfP/Onsd7w5ZNmp5dW+2fb0Hj0WL4MJqrwwW+Au91
-	 ItS5fCy0MfTzlLtE8Pyl9dHXmnhpVN2o7eNAnNIAj2wPEAkfZW/jpybt+1df9v9V+eE9q
-	 IK+hizjfBDtdTl+3fMkQ31C9pDjopOGmX3sexur9W4m4QANnLHJDgxcIPUfXZyow+iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034228;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=+2ls7gvNKGpZVVKcVqeYzn+dn2Dm+OcUAx+QDHMnUEg=;
+	b=ALhc7rowOJz8OAoO8QZBE6jeU8qfmPV1+soBGMAAMFpJc8w4cO2S1QYYqJwWqAlX1Rnv
+	 bQJPc7E1CyELOGN870dhrBni/OchTVlApelvV1EWZu/IugH/0qkdBAQ8b7+p9xzmikyA/
+	 fSsHmYmIL5mTfaGBsWyceH4Jq/D8biL0nlOE4EPEzjVPmI+1yzP7GbXL/e417QUfWK/Al
+	 RZa3D1itYAdVFAv9W2MwCaNiAOB8YriEHl+w/oc9aKt3Y14x9/MfUndKfucTb+9ICdLhx
+	 DEsPiNlxsK5s4zEQahOPwEhuNCQLtBwmj3l1++FBqfrnQmWyBsNJTphiFTOjQJE8GRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=cSzNTp6d;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y6FWdMKC;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FE0606A336
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:37:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FE0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC65606A31F
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC65606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=cSzNTp6d
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7763c26e0so7395555ad.0
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 05:37:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1798033039; x=1798637839; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SD51VfQA7tE+QqloGlTEVOweqCXrZKIFQdNL0vY7rUw=;
-        b=cSzNTp6d2erDx0s2bftvPc09J+F386QWrJyhoC9i7RL6bRy8huWUu6rWSRiwUyI+ah
-         f0YCUbVEAJXyVuvFc70R849+MGXYKUfHM3C5v1IPMbAtTgEzd3jK4C01M5GP29k/U6yU
-         SBYp0oH7ub8rF8HYBys0Z+5YovIUxvXX4rQVbdcrO7NKDWEflUQAf8C52LYgtBGzePGC
-         Nrs5fKnjfUykSTJKMsee/sqVcTHH+P/LoNZopm/u1/BouaVrXAVnnDp56HRQ66vKf8DQ
-         aEj/blIXdr40w0aDlgSMjTgJ/RID7ms4OXEXuVil/OeHYxzm4web8eIv9DP+4d9yXcA8
-         /6BQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798033039; x=1798637839;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SD51VfQA7tE+QqloGlTEVOweqCXrZKIFQdNL0vY7rUw=;
-        b=QdEu9rLQtiDDMN3qeqpOVYDvzUoV+fc2nemr5zVFDDDPP1niT3Yn9HmUYmC2WUTpZR
-         VgE8CuNWctnuDtw48YDMChB7VV8T8Q7XPkbhbfGkoEwPHE/3RjLeZqn0U6W6ukBcS+GG
-         2eaHnk5Kmys4sV3EkTdpIL22BFpmw9dLk5NM92kj0DHfZjzS2O/yAQ48C5Vt1kVYTEJK
-         Tp+UCWSssaz9ZWBXb3KxwypuI3bL4+w7v2ay2NDSfApJc1jQGV40LItQMj27Fz7LnfFQ
-         n/7247LGemvdbogSGMUk6JVx2SQZVo7bushFaNWgvUo+aJrUIAFdQBaij+OJab7IPo5z
-         EYoA==
-X-Forwarded-Encrypted: i=1; AL+hErErkGXhXaFNOmwy/lMVY57snhJsRQ6OSYg1hM7GLDPlyANZcP7p8g9JHvO/awwi8t/PSXVD2pw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7xhJ3eI9iThkP9LYlI4euJ55dI1ex8TkMjD8M3g8ClsBRrA6A
-	TzGEkS3w6aqIbW0Qf5QJWdyIPolsVYRM/9iaiI/zKEGSpeKMDvR6rqRHshPHLjPwRqsA
-X-Gm-Gg: AZFdTZeT/QcVmrwNe7jnzFVXuymWqjdEYatK5nKsZlTN+ihYuUPlB7uPEv/vSAVTPwW
-	Rbc1yf2fBRVPyzgKukm4Bq9AOAs3HnfpxFiJbhadRbXwJYAAeZwuGbVc8+2p7D4lXt6tSP+pbVO
-	VfvUY/NvGFuPNUbUTdLWka/6zJmLv41t51WvPpn1VGMSr/ElQ7SUGAh3H2lJaWen+PxAZ8wG9w1
-	WLFhNOYEYipqX2kObKFICp9Al49DzV7qrh3B2RWyXnvOlHuxCvzWcb/DeyDCac0MP7xZ8cNVwib
-	45KaOSAQ4TIsjbloKdpIKBqiyExHUQTdrWBTMLkIf1599pm9Fi57gHPv4PyCCSq8xJMarkA438m
-	4nyJPNyWYlqSnyYooC4EMGB7f/aKUjLVYmcpQtQNdzHrCqVqkj/VYVQKqiejvUTqUhR/A8OKrkn
-	iSWdSukQx+NLivK/s1QbKqhQXb85gOrRSZIuRcJyk3wIm23oj2+HOZ6PJ32MhQSqv2k9fsH21Ur
-	yh31rbAOKDKotahT1qaZcWoG2SH0z9F13MdPB89xdF4Vd7JDaUx/aTZS2c2tFMOXWOk1n7FjcN1
-	L2MRndQvGPfmeIGbh1Arvf8NUrU/hWw0XcCZDB+LDkIZcw==
-X-Received: by 2002:a17:90b:4b89:b0:3bb:aac9:f8ad with SMTP id 98e67ed59e1d1-3bbbaf8e6admr4846972a91.7.1798033039214;
-        Wed, 23 Dec 2026 05:37:19 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm22531035a91.15.2026.12.23.05.37.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:37:18 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev
-Cc: Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Martin Willi <martin@strongswan.org>
-Subject: [PATCH ipsec] esp: fix KMSAN: kernel-infoleak in XFRM_MSG_MAPPING
-Date: Wed, 23 Dec 2026 13:37:12 +0000
-Message-ID: <20261223133712.1709824-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y6FWdMKC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 7F203C0D608;
+	Wed, 23 Dec 2026 13:57:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F39F6088F;
+	Wed, 23 Dec 2026 13:57:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 423F3103C1210;
+	Wed, 23 Dec 2026 14:56:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798034223; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=+2ls7gvNKGpZVVKcVqeYzn+dn2Dm+OcUAx+QDHMnUEg=;
+	b=y6FWdMKCGU5quKYDUschaYlhYvZ7lxJEJtLcn9OIZpj6mzVzKbBzoS12fSznZ0HS6o5ylr
+	qI3gWuhSu88kSwfNN6ziqV531pTiRV7t2NCju2GxMokdV3xanvBY3dYZnWO/iuXhs8rWKT
+	YHqEYIa94Bms32+jManl8uWVcopZRfoA7w1Sz2JasnLLd+jNu4DTcTIUP/AQJQFuVcYa0i
+	YUWVPFOQFswPundGT2V0/axY9xV9h+73aT0DocXDXWCDt91XYRwemrdBX1Ypr3DqxYqWfg
+	R8QXX7iPO+02tKMMjO3nDQiIkKupAU1kFSzV9iKpyWSOQzm3NJZwfzcpHU3Rkg==
+Message-ID: <b06dbb2f-d0f1-418b-88a6-4c1554b94c26@bootlin.com>
+Date: Wed, 23 Dec 2026 14:56:57 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,64 +62,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net RESEND] net: stmmac: fix TX ring use-after-free during
+ XDP reload
+To: wen.yang@linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Ong Boon Leong <boon.leong.ong@intel.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Kurt Kanzenbach <kurt@linutronix.de>,
+ Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+References: <20261222053801.145181-1-wen.yang@linux.dev>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261222053801.145181-1-wen.yang@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-When the source address or port of a UDP-encapsulated ESP packet
-changes, esp_input_done2() reports the new address with
-km_new_mapping(). It passes a stack xfrm_address_t with only the
-4-byte a4 member set. build_mapping() copies all 16 bytes of it into
-the XFRM_MSG_MAPPING message, so 12 bytes of uninitialized stack go to
-every XFRMNLGRP_MAPPING listener.
+Hi,
 
-  BUG: KMSAN: kernel-infoleak in _copy_to_iter
-   skb_copy_datagram_iter (net/core/datagram.c:535)
-   netlink_recvmsg (net/netlink/af_netlink.c:1984)
-  Uninit was stored to memory at:
-   build_mapping (net/xfrm/xfrm_user.c:4631)
-   xfrm_send_mapping (net/xfrm/xfrm_user.c:4658)
-   km_new_mapping (net/xfrm/xfrm_state.c:3038)
-   esp_input_done2 (net/ipv4/esp4.c:771)
-  Local variable ipaddr created at:
-   esp_input_done2 (net/ipv4/esp4.c:768)
-  Bytes 64-75 of 80 are uninitialized
+On 12/22/26 06:38, wen.yang@linux.dev wrote:
+> From: Wen Yang <wen.yang@linux.dev>
+> 
+> stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
+> still up. It calls netif_tx_disable before stmmac_disable_all_queues,
+> hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
+> or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
+> stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
+> dwmac4_setr_addr()/dwxgmac2_set_addr().
+> 
+> Move netif_tx_disable() after NAPI, tx timers and IRQs are stopped,
+> and wait for in-flignt XDP redirects before freeing the rings.
+> 
+> Fixes: ac746c8520d9 ("net: stmmac: enhance XDP ZC driver level switching performance")
+> Signed-off-by: Wen Yang <wen.yang@linux.dev>
+> Cc: Kurt Kanzenbach <kurt@linutronix.de>
+> Cc: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-A user who can create user and network namespaces can set this up and
-read the bytes: one ESP-in-UDP SA, a listener, and a packet sent from
-another port. In one of our runs 8 of the 12 bytes were a kernel heap
-address.
+I was able to reproduce the issue, this works :)
 
-Clear the address before setting a4. esp6_input_done2() copies all 16
-bytes and is not affected.
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+Maxime
 
-Fixes: 3a2dfbe8acb1 ("xfrm: Notify changes in UDP encapsulation via netlink")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
----
-Tested with KMSAN on ipsec/master 40f7f1195869, 3 runs per kernel, two
-of them as uid 65534 in unshare -Ur -n.  Before the fix each of the 12
-mapping messages carried stack bytes and got a report; after it those
-bytes were zero and nothing was reported.  Reproducer available on
-request.
-
- net/ipv4/esp4.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index 1bb7c4b24cc6..9f7d63b22d19 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -767,6 +767,7 @@ int esp_input_done2(struct sk_buff *skb, int err)
- 		    source != encap->encap_sport) {
- 			xfrm_address_t ipaddr;
- 
-+			memset(&ipaddr, 0, sizeof(ipaddr));
- 			ipaddr.a4 = iph->saddr;
- 			km_new_mapping(x, &ipaddr, source);
- 
--- 
-2.53.0
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 889e3975fe1c..e4d243ada248 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -7354,9 +7354,6 @@ void stmmac_xdp_release(struct net_device *dev)
+>  	struct stmmac_priv *priv = netdev_priv(dev);
+>  	u8 chan;
+>  
+> -	/* Ensure tx function is not running */
+> -	netif_tx_disable(dev);
+> -
+>  	/* Disable NAPI process */
+>  	stmmac_disable_all_queues(priv);
+>  
+> @@ -7366,6 +7363,12 @@ void stmmac_xdp_release(struct net_device *dev)
+>  	/* Free the IRQ lines */
+>  	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
+>  
+> +	/* Ensure tx function is not running */
+> +	netif_tx_disable(dev);
+> +
+> +	/* Wait for in-flight XDP redirects */
+> +	synchronize_net();
+> +
+>  	/* Stop TX/RX DMA channels */
+>  	stmmac_stop_all_dma(priv);
+>  
 
