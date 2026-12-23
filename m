@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034323;
-	b=p0z7AEaa0uT/3ZwSykYLWEobeiV2I4nIyVndKavie1R4DJHkHNRiYY12M/6NIE1QfEfD
-	 PpX8SmG5GOPg1daCESJ+oMU7tUPi/TCNsA7rQ/xAtWecs4rLedJM5+XFBnk2RGmmnDyhF
-	 wxYZq0GiKIPMUdZjtuvLapK+JMNS9w0YjuWGyLj8PQHXauGSXb1Op/LO0SA2avg3XAWR1
-	 5WrHDP3h3CS7Fhp+lDFju+qvBfzg6bJYxqo0mKeC0WNeFge/6tlFz13HRM+C0F+WgM2kH
-	 81z2ZQBS1PW9qCYne/JhFpNXlVeFVcvZeVyV5dsdW4Snc7TemSuhweGXYzKuN8911FQ==
+	t=1798034854;
+	b=P3mmi1B5ypuxfYHBKGKwCSnMWZl6J8DzUYmk2ni+dlyug2Uy35WTypcn7GKcHr52JlSi
+	 MAQYu9CUJnvtzQPhCOX6GoOkGJjfW6h+J5Jwc7KOLwRVtRgY7GmbOnkQm3gpiwVdvsa+h
+	 d2RWlYqAusUjKhDl7DEF8dM+H2MkQ2l86dVpptAdoxnfg8uYWcYnB0yOROVHy1oYeTr+W
+	 mDeq8sjTindp+8KgAR2U90O/ZnmW5yLA4o7kPVnXt5hu6iypeKvOHeNK4kRHR9dbHIz5u
+	 O4+uTRE/YlywX1gZ7zeuzejZdXs8vKdz6WGD22F8vHx0r6y/skOZquzzC6BhRLHP4sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034323;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=7Ed97L4zLWB7WqwF2h0V83ps2ZJkDMOp5419jtyg0GM=;
-	b=HxA0i/1DFsH+zwRJ0WbCBIJk/we+23ToUICzfLxmqRxZZvilLbW+ocZfSWDw2Pg3gx2Z
-	 G5fwZvy3kVvRIdR4ayusafHsLNy0cNmeWbzQvGcreH7D3L5vr9E3v9oc1wmrJVdNg2XSR
-	 qiilC1zIH9+vGuPy2VoqCPr0DXzqp9mBmFooJHVM4saWkBQztdoCSp3mxLvkOi3wIzPm9
-	 q+UdlrJqbc5x83FouoUtmanpvvYa/YD8U6lEUHcptqAMR//9uEpxY0GU1InBVbMCn/crq
-	 dGy03h7AXHaVi6ctNlKONmKOeaZG404wX0hwWZchkfpOJsirygTXqmENb4JJD70sYvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034854;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
+	b=3yXGDdCSEUmx8VgFVuZx6T8JauhTfe24eDl0wBM+/+CSNZidYz541pls1enyUjIWHXso
+	 5LSaB3k4Xc7dIulPhA94EmF7/894giBFvRzTTqk5HhJRV5I9pWISgl3YCAnYjJs1sfbQC
+	 TsEjL/BIrdC6XmebiOD478oMlaxbRhteedDLQiwdBjrG2PkdoGiMLOTcc1fgp+9vpzuo6
+	 CBTwwd/u+1QJeDSNrRBBUOnVpxNRllmnEgU3CmzvAWTSsNLJNL3yLYD0zqJWRD2yESOyI
+	 fhY3WG57pE5YbgnTge/aZ08i9e7J0oP7ZCkxXCskjdbjS6pd/MYST4bzE8fWkUYzoVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zTcerhXd;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FQ5dFxvO;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FA0606A31A;
-	Wed, 23 Dec 2026 13:58:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FA0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B8B606A334
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 14:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B8B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zTcerhXd
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 412971A1BC6;
-	Wed, 23 Dec 2026 13:58:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 090F46088F;
-	Wed, 23 Dec 2026 13:58:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 99CB0103C1210;
-	Wed, 23 Dec 2026 14:58:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798034319; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=7Ed97L4zLWB7WqwF2h0V83ps2ZJkDMOp5419jtyg0GM=;
-	b=zTcerhXdw1Sd+wLnZ0IW9TOSVZwbdAWcNQTQy39g8tjgl54C3UXQtNdKP+FtOqSmZV37RT
-	Hdd1GuCRjYtB3l17VeLGLRwClsJYRVDSAxlhRgHXTHJ2VAGo0MOqIGDm/0gNIIK8xQEmHV
-	sfs1J4bqSrDSgkMjbq1Br1Biw64eLmjs6S57b4XtySp/ji9pLCkm1GS4rnPe6ffz8B4qsL
-	BATmZ2ziQlxD5Meobb9zY2Uk46JMZZ3XEbwCaQX06vGcDeBH/mf6iqsLk65BQBVuymj8wd
-	lLVQZZf+0Myt1Ze7mVRsFSHvEvyF9VgnjKC2P8BHs3rogtPyFQG21TXo3fZ2nA==
-Message-ID: <03a6c55e-1447-4a3b-8cce-f676958c4720@bootlin.com>
-Date: Wed, 23 Dec 2026 14:58:31 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FQ5dFxvO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798034852;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
+	b=FQ5dFxvO+d3MO166OzcOBHvZVWINf+sYQgXC5j738n6BX4kYqTrEKLsAglY2i8PqQHwAsG
+	Ep1XMF3lw8JFKnuiMYn5zvwGlULim8qBHjdtR5wDhBF5uIlX4O1jQ30oGFYcy7VeQ6f6zo
+	u0Af8/CsSN0yPsblM/upGY4KPSYIINs=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-290-3NSdVPXRNgiQdnoFAmyAAA-1; Wed,
+ 23 Dec 2026 14:07:29 +0000
+X-MC-Unique: 3NSdVPXRNgiQdnoFAmyAAA-1
+X-Mimecast-MFC-AGG-ID: 3NSdVPXRNgiQdnoFAmyAAA_1798034846
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 618EC1956050;
+	Wed, 23 Dec 2026 14:07:25 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9374830002D3;
+	Wed, 23 Dec 2026 14:07:18 +0000 (UTC)
+Message-ID: <9705c314-cb72-4ec2-97a9-b72b13adf889@redhat.com>
+Date: Wed, 23 Dec 2026 15:07:17 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,149 +72,140 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 2/2] net: stmmac: Stop Tx queue when
- (en|dis)abling XSK pools
-To: Kurt Kanzenbach <kurt@linutronix.de>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Eric Dumazet <edumazet@kernel.org>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Song Yoong Siang <yoong.siang.song@intel.com>,
- Mohd Faizal Abdul Rahim <faizal.abdul.rahim@intel.com>,
- Ong Boon Leong <boon.leong.ong@intel.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Nicolai Buchwitz <nb@tipi-net.de>, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
-References: <20261022-stmmac_xsk_crashes-v4-0-15c0c750bb96@linutronix.de>
- <20261022-stmmac_xsk_crashes-v4-2-15c0c750bb96@linutronix.de>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+ Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+ <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+ <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+ <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
+ <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
 Content-Language: en-US
-In-Reply-To: <20261022-stmmac_xsk_crashes-v4-2-15c0c750bb96@linutronix.de>
-Content-Type: text/plain; charset=UTF-8
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Hi Kurt,
+On 12/22/26 16:22, Vadim Fedorenko wrote:
+> I haven't had enough time to look into all the details, but in general,
+> 'linked-pin' will express physical topology of the board - connection between
+> ASIC and DPLLs through muxes, right?
 
-On 10/22/26 09:01, Kurt Kanzenbach wrote:
-> When enabling or disabling XSK pools in parallel to Tx traffic, kernel
-> crashes occur. For VLAN tagged frames that happens in stmmac_xmit() ->
-> dwmac4_set_vlan_tag() and for normal frames in stmmac_xmit() ->
-> dwmac4_set_addr(). Both of these functions access the Tx DMA descriptors.
-> 
-> The XDP pool (en|dis)ablement frees and reallocates the Tx DMA resources:
-> 
->  stmmac_disable_tx_queue:
->    __free_dma_tx_desc_resources
-> 
->  stmmac_enable_tx_queue:
->    __alloc_dma_tx_desc_resources
->    __init_dma_tx_desc_rings
-> 
-> NAPI is disabled during that allocation window, but the Tx queue is not
-> stopped. Therefore, add the stopping of the Tx queue during the enabling
-> and disabling of XSK pools.
-> 
-> The issue can be easily reproduced by:
-> 
->  1. Run iperf
->  2. Run application which opens an AF_XDP/ZC socket
-> 
-> Also add a dedicated queue check for the XDP Tx paths.
+Right, with one detail: the muxes are not on the board, they are in
+the ASIC. A linked pin is a wire on the board between pins of two
+devices, for example the RCLK0 output of the E825 and the REF1P input
+of the zl3073x, or the OUT3 output of the zl3073x and the SyncE TX
+reference input of each E825 PF. The driver takes the wire from its
+firmware node, so user space cannot add, change or remove a link, and
+a link has no state.
 
-I've been able to reproduce the issue.
+ > And user-space will be able to discover> muxes through this *fixed* objects, 
+right?
 
-Patch 1/2 of this series has been re-sent by Wen Yang, do you plan to
-resping this one with the sashiko issues addressed ?
+Yes, from both ends. From the netdev: rtnetlink reports the port pin
+of the netdev, and the port pin lists both muxes as its parent
+devices. From the zl3073x: REF1P reports RCLK0 as its linked pin, and
+RCLK0 is the output pin of the mux that drives it. A link is reported
+while both of its pins are registered. The muxes and their pins exist
+while ice drives the adapter, also without zl3073x.
+
+On the GNR-D it looks like this ([..] is a DPLL device, the rest are
+pins, === is a link):
+
+                ice                    |    zl3073x
+                                       |
+    eno1np0 --+--> [mux 0] --> RCLK0 ===== REF1P --+--> [EEC]
+    eno1np1 --+                        |           |
+    ...       |                        |           |
+    eno2np3 --+--> [mux 1] --> RCLK1 ===== REF1N --+--> [PPS]
+
+ > How will this muxes limit the pins> that is possible to connect with each 
+other? I'm lost here actually...
+
+A mux does not connect pins with each other, it selects one of its
+inputs, like a DPLL device in manual mode. Its inputs are the port
+pins of the adapter, as the hardware can route any port to either
+output, and its only output pin is RCLK0 or RCLK1. Setting the state
+of a port pin on mux 0 to connected routes that port to RCLK0 and
+disconnects the port routed there before. User space can set the state
+of a pin only on the devices the pin is registered with, so the choice
+is limited to what ice registered: the ports of the adapter, on mux 0
+or mux 1. Which pins are linked is given by the firmware, not by the
+muxes.
+
+> PS. I'm going to be with limit access to email till next year, may not respond
+> quickly. We can continue discussion after holidays
+
+No hurry, enjoy the holidays. ;-)
 
 Thanks,
-
-Maxime
-
-> 
-> Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
-> Suggested-by: Nicolai Buchwitz <nb@tipi-net.de> # XDP Tx checks
-> Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-> Tested-by: Nicolai Buchwitz <nb@tipi-net.de> # stm32mp215
-> Signed-off-by: Kurt Kanzenbach <kurt@linutronix.de>
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c |  4 ++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 13 +++++++++++++
->  2 files changed, 17 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 27c4a249e560..2083520179a6 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -5270,6 +5270,10 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
->  	if (unlikely(xdp_frame_has_frags(xdpf)))
->  		num_frames += sinfo->nr_frags;
->  
-> +	/* Ring may be torn down for an XSK pool switch */
-> +	if (netif_tx_queue_stopped(netdev_get_tx_queue(priv->dev, queue)))
-> +		return STMMAC_XDP_CONSUMED;
-> +
->  	if (stmmac_tx_avail(priv, queue) < max(num_frames, txq_thr))
->  		return STMMAC_XDP_CONSUMED;
->  
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
-> index 9af9e0cb366c..14445683a5c3 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
-> @@ -6,6 +6,15 @@
->  #include "stmmac.h"
->  #include "stmmac_xdp.h"
->  
-> +static void stmmac_xdp_stop_tx_queue(struct stmmac_priv *priv, u16 queue)
-> +{
-> +	struct netdev_queue *nq = netdev_get_tx_queue(priv->dev, queue);
-> +
-> +	__netif_tx_lock_bh(nq);
-> +	netif_tx_stop_queue(nq);
-> +	__netif_tx_unlock_bh(nq);
-> +}
-> +
->  static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
->  				  struct xsk_buff_pool *pool, u16 queue)
->  {
-> @@ -36,6 +45,7 @@ static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
->  	if (need_update) {
->  		napi_disable(&ch->rx_napi);
->  		napi_disable(&ch->tx_napi);
-> +		stmmac_xdp_stop_tx_queue(priv, queue);
->  		stmmac_disable_rx_queue(priv, queue);
->  		stmmac_disable_tx_queue(priv, queue);
->  	}
-> @@ -46,6 +56,7 @@ static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
->  		stmmac_enable_rx_queue(priv, queue);
->  		stmmac_enable_tx_queue(priv, queue);
->  		napi_enable(&ch->rxtx_napi);
-> +		netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, queue));
->  
->  		err = stmmac_xsk_wakeup(priv->dev, queue, XDP_WAKEUP_RX);
->  		if (err)
-> @@ -73,6 +84,7 @@ static int stmmac_xdp_disable_pool(struct stmmac_priv *priv, u16 queue)
->  
->  	if (need_update) {
->  		napi_disable(&ch->rxtx_napi);
-> +		stmmac_xdp_stop_tx_queue(priv, queue);
->  		stmmac_disable_rx_queue(priv, queue);
->  		stmmac_disable_tx_queue(priv, queue);
->  		synchronize_rcu();
-> @@ -87,6 +99,7 @@ static int stmmac_xdp_disable_pool(struct stmmac_priv *priv, u16 queue)
->  		stmmac_enable_tx_queue(priv, queue);
->  		napi_enable(&ch->rx_napi);
->  		napi_enable(&ch->tx_napi);
-> +		netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, queue));
->  	}
->  
->  	return 0;
-> 
+Ivan
 
