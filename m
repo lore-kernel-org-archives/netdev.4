@@ -1,89 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031103;
-	b=vsI4++jPS46NoT04jyXNPeX+oviO3Qy8MEwfLyFd324sY96dZHQNEnW5eOX1QzmLiiQv
-	 SJJrkJdotEmQ+CubayHog/2IeoLLlm/sqIaIPKQYBYs4R9CQS2FwU8ThwBVz9uM6w1FR2
-	 h8JjzKX4+DlYYWsOW4EUJ4tsb8yoG/upXEjh6EBp2Y10VtgFIAU6Qip399TXjobLihwoy
-	 iAMYMdB+2bQFPyTfHUf7ZhDbNOCjLzRAZx2aCjFedI/vVoqmtNXF0E3uRey5Dukkfs3pW
-	 UWODD5OIcQ+xSyUdaykC6Hn3JtWFNMd6huOmRai0aotsl8C/hWJ87bUYWbVBywRiGZA==
+	t=1798031250;
+	b=QL4PMso9R+PMCPHYbn/Pm+RRpa37CMMcdMRqXvZ/Y6pQPDfhGL4/GqgQ0qxuNhmItsXq
+	 Kh/JZsETQHr7wirp0JGCGluhFEwFCbXfDi/9DiuLf35r6q/YDSRVT2grJi5FVnRc8FFDe
+	 yynQwplunurbPyDuMgUrj/ETD6CkhJF4wmCV9MqqlAsPYYbiBe0OUKc9KE3dSloOM2AoY
+	 rSBF+x9pzTgujWvUDM5AAh8gENbpU2exrqE8xja2YqfrMBAc5TaOumBqHAdhYDaiclJEp
+	 8Put/ypDAX3mCIZKKsEqUWj76cFK+RiFMcln9sCAWMsq72CJ/v50Ue6uSq6Va+tWTTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
-	b=ZBFUM9caH2xfX3k5/6AWSQNkCn2blecfgPokdpyGqQ5Ll/u9qHkSiYj3F33dRrxnwj2l
-	 ALG041OjDrZL2nfakrfs2QiD9kJJtVCNqbvACtm76FW0Vym1MppH+DTxq2Rq6ysxA1VaR
-	 I/3D7yPqjv2ZE0v8EJk8h+zjW8EIwoDOFG4r3z+msRTx7ixLAuxEUX8oT8cc40riGpjkF
-	 UbamtsKa/vA0l/MwvPjfhQLzdgHEU6n1E0nz5sh5vzGBQG3U0LDlgtNMElJcSbxvATGaI
-	 BGsuewBVeAwApQsQiRTcaGL2LmTxrcoM7sNZNMuQYDTSj+jQ7XzEt9A0An2EFbiypbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031250;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=pePoSscqRhmboeU7E9UywT47IVxAQGmrusxaaqQAlTi8nG3tYyvSxtwANNs61uDXQ7yj
+	 gcbU1RSQGmSduYyH3nYrNHH+HFr2OZOgKtutBaInQ3VAko2rZto3Z7MwcTlHGuH6/G50J
+	 ixcGHt58jCPoZxvuB1uK0kelex2ut1Vh7GVqkNqXom49N8ZHAKUDHe7+4CG5fyfCqpro8
+	 vvx2NRjVYJAEXktK8jPBwtUhZ2mZ05fi/t3xQ29ED6v01xFUSHxOZJZvhma6D79KBmsQs
+	 UgiUVeIb0oNBV3oYfJ2NZkGRjUIkaZndaeKZWC91And3eZhjl5rmbSo4t90wbRKRXoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=za9Euj8Z;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DeOXOtp/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8374606A68C
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8374606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D4C606A31A;
+	Wed, 23 Dec 2026 13:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=za9Euj8Z
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso869751f8f.2
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 05:05:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031101; x=1798635901; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
-        b=za9Euj8ZM5A4x44cQbBqaeQqgfct7/KbJCP/U3MMXaDgz77SI8Ve/333TpxwZEhFeQ
-         5fA2uTdm5bIV93PZ7k+ZgefzD71Ryjk22IxKTdPrrenTFS+tbhUqTqIq4wt+cjYR9SW7
-         atlUau18ThEtK9s4OK3PqoEsKK4le21lOJjNw1HTyRHL5G5FtjzKSHy92GviysmbwBVm
-         mcgODEq59mghYZkbpED7HImHSu8rsBcAe8JIopzbXv5/1vFMOQNluyoBdwBSfEGDNldw
-         sj/ro12gI5hjJpde8EirkAA4a/dZjVh6GuAutwIQKpHYQ8dPbPM6Ns82aNQ750aoYgWx
-         ITEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031101; x=1798635901;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
-        b=Eq1zdVS+V6R5WqTKOlEBCTaKmk5usxDVGwC35Z4a582s8Ok5K8EaUTTuBMQ4eBMJhN
-         C2GBgzQduO33Amu5JfY7C73GpZ+zR8ob2AnifE8Q5NGK6cS4l39ytO2D8zmSEz1NGVpp
-         qsNMIfihO+ZTNjQYtBhgdkuL+ek+as04hb1mjRssMa0dVzryEpEWdxDRya2CsziOL25K
-         VnbVaRgpnoz1kB3ZTSslLlgXKSwwkogPxOQ9u0RKu5v/vn9uHmu7A4Y2KEKuqT/yguP3
-         cOfcf8YAODWbw8N3NXM5YRXa3DN/b9Y37v/f1HjbJE4UdD757nN9AwCGuOXWvo7sbZgL
-         lasQ==
-X-Gm-Message-State: AB4q+uGA0vZ4rdKTbiRX3J6XDKgJKufx8IclqTsIe7DsMMwfx8EfGxo5
-	ABABdFUUJ7jM3R+FdfDMJ0kUHVo0oNx+13vrg+7P4QVImk3cU3wROBx1vNW2dg==
-X-Gm-Gg: AZFdTZdgoIhhR3dI2uZiemzwBtiPB9jL1mmVs6V8EeUC8y+n5K9/K4fyn34prHSkzPZ
-	nQmivK0LW25AXn3es4LCuybSkpW1v9WNu3y/d3Dj4pPmL4jR39aWDbpmy6X/F6GIYUt2l6Eubmd
-	rGL50tiCEIi4QARfN9VC7mDdZKm9S0eqn4AFcOOQ14LjqQL3nE8fh1Y+SQ+LkMfhDcIiySZrHJy
-	X4iXvcvocCL6OdJVqUk6ITnDxG++kA6nAFpmQ0KnEUKzvhgvWYFtc7Se5EEBVEXirO8VXG7EyYW
-	wKVq2yeyEe3ncXHGTC2vWB9nsR12bnYsMTqOmPrG352VqCLQFqikpulBBR/RTMqQi0pqfZEm91C
-	v+ZL1TRD+SC7EqlMOQliESK7sPOr/pmxpmohLa25ufn9Wna/mvuez/j2Mh1OBj57qQfQBW1lqlo
-	GGSbAbkmG6SYlHXsSaPxhe61qswgSOEK2G4oE1TN2DZqLHAaDcgczluW7oxRIRMCZt3e4Glu3hc
-	rEGyEm32Yqf4LWXTjKKmBqXrIjHP52+r2EkFcxkWkY8FKrLy8qs/SUl8MqS4HwPa1oDATVGl7Gx
-	FwkjK3rGNvS+cxyKwGBWoiGSHrmlZk0qpk4kne2DCP3yIXNnMSA7i9B5XVB6myp5AUEfQHGGunw
-	GJNMe4p+3T9s=
-X-Received: by 2002:a05:6000:420a:b0:4f1:4b0c:a2d8 with SMTP id ffacd0b85a97d-4f14b0ca57emr1447100f8f.24.1798031101182;
-        Wed, 23 Dec 2026 05:05:01 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ef87:d8d0:a09f:89b5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm13885302f8f.48.2026.12.23.05.05.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:05:00 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Wed, 23 Dec 2026 13:04:25 +0000
-Subject: [PATCH v2 4/4] arm64: dts: renesas: rzt2n-evk: Enable GMAC1
- Ethernet
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeOXOtp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093B91F000D9;
+	Wed, 23 Dec 2026 13:07:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798031250;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DeOXOtp/2kd6+idG8Ik3u5XqFFqvnR94OBHpOV/+GzCNQfDjG5vfhUNOeRxrGt6/Y
+	 A319eQhyUwf+Da3gZEgIi69NK0K8/MoCZWgqM6Znw19repJVDC25ABRV0Fw+zL1lI8
+	 r0u2YZi2LihGrDqlURXTzwcoZkHXCJJZZhUMlu7UocwjpJ0BuLnsAgj0RL8/NbIQU7
+	 7AbcORwAn7QLj1ctX3MNsqlYUP2gaIYG2z77at2FMErpmlbvX9QQwsdFfoHi8NZZTz
+	 rh+PNQMpwzK53mF7WhnItjJFY1EGPjowrSKe3lsTSzrBG+kXmg82JosEkcisN+NMI6
+	 R4VLxOz21R84w==
+From: netdev-bot+sinfo@kernel.org
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Ong Boon Leong <boon.leong.ong@intel.com>, Chen-Yu Tsai <wens@kernel.org>,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ bpf@vger.kernel.org
+Subject: Re: [PATCH net v4] net: stmmac: bound XDP TX buffers to the
+ descriptor length limits
+Date: Wed, 23 Dec 2026 13:07:28 +0000
+Message-ID: <179803124857.3287.1220194533431381083@kernel.org>
+In-Reply-To: <20261223-stmmac_xdp_tx_unmap_fix-v4-1-b0358259cbd8@oss.qualcomm.com>
+References: <20261223-stmmac_xdp_tx_unmap_fix-v4-1-b0358259cbd8@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,72 +72,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-eth_t2n-v2-4-be26813350cd@bp.renesas.com>
-References: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
-In-Reply-To: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>
-Cc: netdev@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798031095; l=1158;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=mfHH5jImr+MM94LA12aVh/w05REvKhnZVaynvqu4PpY=;
- b=l6BJsvfS9urrw0ADy+sp4AuAGFYavoW2nBHdGelQNUMLwHKL3t8uH3wl62Q4aOL+CPBjG+jCS
- e3TeS+7WNGFD8ddYBL8UVV+twQvPD5n02mwAuD8NRCOq49AlkPce3PH
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+Hi!
 
-Enable Ethernet (GMAC1) on the RZ/T2N EVK, with the PHY connected over
-RGMII (phy-mode "rgmii-id"), using the bootloader pin control settings.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-The bootloader is expected to:
- - configure the MIIC converter in mode 0x0, and
- - set up the pin control settings for the GMAC1 port.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
-v2
-- No change
----
- arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-index 387de5034b4b..15017d800aef 100644
---- a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-@@ -37,6 +37,20 @@ &extal_clk {
- 	clock-frequency = <25000000>;
- };
- 
-+&gmac1 {
-+	phy-handle = <&mdio1_phy>;
-+	phy-mode = "rgmii-id";
-+	status = "okay";
-+};
-+
-+&mdio1 {
-+	status = "okay";
-+	mdio1_phy: ethernet-phy@0 {
-+		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+	};
-+};
-+
- &sci1 {
- 	status = "okay";
- };
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
