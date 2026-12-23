@@ -1,99 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046388;
-	b=BckHM/kD9yDTBXBkrmBLW8y9/HIrIXlINRhKVcqq41KHAl7rXVEh+loQuyZcJnAWNQJj
-	 GA4z6gAnN4B6QcXdrdVd+7mhzGgRmyHKTH4VAFeub/rPJmcUKP2yDEvxwROl7gmnYCZrg
-	 WEKREnoH8VTPlB2fOfijj7HhrnVbdcZ7v6wWUhkBBGDkPCs6lo4HfRJGakXEt4ZzPb57W
-	 82nz1TDt/ObmnvvZ0WXY94LeYQvKDIX8wS2lv0kQtzL1staWk4uGzRTbU1g44Hgr1HgwM
-	 auOBmdglM5K2+6xc+cXtzVo5Rw8Tj2dVpHX07333PsPWvVXyif9eZtIrD/qB+jxMAvQ==
+	t=1798046548;
+	b=OkkALE6Xs6Xe0LeFKZtGJBN+7plZ/txgpsw3uuFphSldz/RyiwwPPRHrIaWo37Hs0tsa
+	 D5qER5800/H2+cFMtp0/RH/1FwYvTueE6MP0F7oTukbXggfjuXB20SJOelz9oSSq83oOJ
+	 bHYUBA4NkO8uplY3CRQAf0c7fbg5m7VLzRL6LIzcQZR6F8qbpByZ2VqOFSIWZ868kjx/S
+	 ymKEMmeHzUbA633ATTip9XVAp6xSTMHC5Gwt6nnWPfHBInRx4Eu+P8sPPGLBGeyYoRXGx
+	 NVX0pEs+xnzRKZhT7MtKUg0LDxHHNPpM9HE7spCIcCWsh6gGMN/RhZemhXIXP3fmSUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046388;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I/8QoxRh7IjS9xp4zl4pCRSHn/eOgZ6+0W1q9+T8ewk=;
-	b=JqWY99yZ0IpsQ97YF1trURsMro5IqEjyk++j6jkz2Du4LyHGYhWPcpRhWGJwu4JP0u0G
-	 945ElJwsqm0kQBAChUlsBIQPpHUslqRqtbQBpd0pJz7z5xH7a/f201LTbPU514uJbHyqi
-	 17NQDxYb8Gu4gHfei8lJW1aqsdqA2j+fSFSS9HBde0xyotWYbe0tVURlqmHvg/UieRkW5
-	 SveTXzaSAWIn62iiMACC0UeMJ8xgfdEK5fjzmcf0KzNou/dXYo3JyzkTjF7TVvSbwU5kj
-	 l2vGRV+IgkvVmRbUdnEzzA9BK7EjaCHQZxhdnabgByiWtV6ea1J/E/WjLpkLl7aXNWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046548;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+	b=fofzHHV+kKfLiqGNN+EU0hMXSmyJK7pKT5ldWJD0ctqWC+RNw3F4J2CComvrGR9xEVUO
+	 smfIXwzHEIg3rPPA4dyA+HbUyPxC+Z8p+kHS3k7mYLo8vsjSTuJEtFB63eBPmWDWrk9uk
+	 3aw1sJg4JR2CiWSwZxSEo72b4aARjE66fEcqydHm/Cfq2/DBhEbB0Ekl4ppA8T3xT+Svm
+	 9uE+xHQvbpTyNcszToNakZWje16wp9Zy/Ghr9/d/pM6ByTvpmotkJTaTqOQp3DUHZO2gl
+	 HyNnrtYluqRuGPXdJG7oWEdN2RI3sNNmKbHAmW5MqNu5i14ho+ZVKhhv+olxTJnEwkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUPKvDwe;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50023606A33C
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:19:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50023606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C87B3606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C87B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUPKvDwe
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so20275305e9.2
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:19:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpfNJ2701374
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:22:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=lJ9/+hlAN3Le6oMPCPOhMhYH
+	Z7Fj2+WM3ZWBavVnAIA=; b=TOcVUKkzZw9/nrDj1Wq6BpNQ0IA4CDMVwDgGY8bt
+	xxe+Jja3q8xT8VHwWzLfErXPEqSxk6GV+GEhR1ckgPNKG1YpyPWQ9TJOxbYxiCfU
+	YQt1976DXBQ34s5oDbm6+RBJ7BWtk3aoiKZ1av+StPYhGA8EpeJTiHUYikOCKbD2
+	kzdhhyB7zG8KvHlqmZoIsUR3pBzsJkr/d6KTLuGOYL88Hj3DaVuJrl1qWBZ14VBq
+	nVTyDDS6h/YQTKNd6BkU9QayTiingnXK5xB0MRfhbKHV2/UsDrl8Os+Y+zK4YXRO
+	i2xE8sHHum01X0UZwAT3oScJ7g3EB01GH6Rk3vlvhwTaLw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbax9kfk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:22:26 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94e82c0d587so303041685a.3
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:22:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798046387; x=1798651187; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I/8QoxRh7IjS9xp4zl4pCRSHn/eOgZ6+0W1q9+T8ewk=;
-        b=CUPKvDweHRhfGOpG8f6qEi9T0VfRl+1ZNtoJfOpDH3Tr9S3kDQRspi8sTh891a7LUT
-         De1aV4iR5JojP+mQ50BFWPdzKpaT6SYbF8xnUyL+xD/TmqGZ/Iu7K3/0EOB7kvzrVvHP
-         v7d+ZlWudEkZByOE9BhPYaUgKgalljwogmgc4SDPX34OZQBLVBxzHwVkUcK9wpWfnReD
-         fffosT5VzE3nkSiwNzjKaOx41yL/MF1fH9yv8BVce0lSIANzUVrxHISWfo6EjFrU196W
-         H7H+FabqfSjzYrsyHr7BpvDgvRyw0/Uy6Zy5/8PifAzW7601MtAX8f5Lm5ljj+MY2pp8
-         F6mw==
+        d=oss.qualcomm.com; s=google; t=1798046546; x=1798651346; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+        b=B5u2DCHMoGB1rWQnS1JUTZPIQa5Ov10q3uEqeNNlTmS73hgX9ozXtGo8Qc5EY1W9rk
+         sS2xzGrousKm/PYf99aL3HAs8eKl8Bo2X1bw7PgxQp5z6xXcwAmWklZ1AzeQMUs2WflR
+         mxr+Ow5EGavTyHy3blIjIjjFEWHnQaxECdJhBO9gVFPw/vyKKonrOW3Wjr8UCUZ8DADT
+         qW6FaDlywkMCZHPBlqLLbkSW6rmm2ynuDvMnJtmnkt4COIc/fjIqMIJv0P2ozYst83GN
+         ga/Yz+LGinVThIaUI9EH0aEkAuseVKZ9voNaIQKEpsILnU7DBobru7unIdwZAjDEXwA8
+         kchw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046387; x=1798651187;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I/8QoxRh7IjS9xp4zl4pCRSHn/eOgZ6+0W1q9+T8ewk=;
-        b=mCCNC/ZGJhm4gopjJ0fMKeOSCDn/RpjBNgESCMC9S8BrSZD9GqQY3bHFoDTpWXqyer
-         +6Vitpb/nXOUL1WzAQPE+7MNLDD8W0w4mWHacqNIZhvdeP2jHUvl4hpJEhYSZm0rjOrx
-         w7RbLeS3OUYZjBpIhoxB+P/KMXlv+tLCtUUSzOiN2xFRZ9vIiU3o0+u2vSXb/KfnaMMq
-         W9U0ea3bpAWiko5+dBpC+hj56ax20koUgS+OLZUnslaTYqCpSyrJxkkATHglZ/4Ew9fL
-         pvcrPLpZ3F/gi3Nj/VzklwTVmJAaoxUoWm1m5AzoLhUO0seR70+QvbgDj/YaLLGNWS3h
-         F1IQ==
-X-Gm-Message-State: AB4q+uGM6M0ni1OBr2YozZ0ZwQDGhGtiex+8VsH4+ZcUtsXihoQ/sEew
-	vjsgyJNS0358hFa5TINnfnMOrRaNQ/aiDl7XzOAGqXaaWBA8vSCaR7zzK73ddA==
-X-Gm-Gg: AZFdTZey8dBTXqjJRn57m1dOdtyZuS4GfH8EWtedlKDvEP2poiMdz4PDgpF4qOkezOo
-	VGfkDH17ug/nEtPt7FQet1shEjUbDho+Xuj8S9LbXmsqhZ0gYXOxBWUgTFethrhxrrWR5aY8omt
-	MnuYAp4G80kxK5/Q3sWcLxhOBctQxLu58WREdk17qSgdVlsIiNbH68LiZywU+lR+X8kytEBIaW9
-	NkvwYHCC2oLkWD/C2PYLSA+Sol9Ccc+vUtzcnf7nbPg4rg/knl+sRtN9XyAFvmlrhRdqbfY7EfY
-	UoBAvnU0UO/f+DO4ffwpM2PPWyLujpPeWhYSO2/JBF5q9jSBCMlSeexxieytOQFjiHp8yMCb+DV
-	BuZ7OT1JouKcPeIxHQF86awGUoQIZcVJDMUpy+vw583MCaH4KU8eh8tzWTZcU2Lhy/ijaVfzyq3
-	C8mxWRMQ11H7xShsCx0F879dpo+qBkz+2K1l1aIE1DpRG1B8N80wQgeCozPRcaHg4dBuz4JikCt
-	eQ0jHBdk9wP//pobDwY8smQPVdsbfVTex2QqY1pUTotYiAdFmnl6H/Cpn1XuzBHBxjtoDaDBGbS
-	/Gm4vRJutRcH2KDD9u+z+OEeAHYaI8jUhAtbS9Avbr7D/A3JvRdjfKMM
-X-Received: by 2002:a05:600c:4ed2:b0:4bd:acdd:b37e with SMTP id 5b1f17b1804b1-4bdcf8c6ademr113584695e9.35.1798046386715;
-        Wed, 23 Dec 2026 09:19:46 -0800 (PST)
-Received: from ubuntu.home ([2a02:a03f:a75e:9a00:698a:72fd:a24:cdd2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm356277315e9.14.2026.12.23.09.19.46
+        d=1e100.net; s=20260707; t=1798046546; x=1798651346;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+        b=XNzE+FRKPxMOMztipNWQLc+I3J5BfbaU5IAhCXo455YewbjBTYza1Pf0MWDqpTJ9rT
+         BTKUl7jAl3WmQntWYoJjyNh9z4abq/HkhqA5fh3qVzrcb14YR/19KFiA0FfWC9wg4PGf
+         yZ4UT93CSvid0TT+nz+qpd28JObiAeHwosukUjdvZZfUHVxg6hf9MkGxh4jsuBOK+AkL
+         jw+mxm9LBnQi6kPzNELemZkOWfSnv+fh+DUxOFKIij0cEcYCNiyax0ydGYYUk1IXIRvn
+         Su5Scn7/Y4ceAR4pXomS7+GtCUJU6yA1DOmvGkMZ4PuIFNKeJzv1VGb81fUBUABu1RWd
+         nN9g==
+X-Forwarded-Encrypted: i=1; AL+hErFhiI+gJT+t/pKlIjuysy/gIp9mR2uWCBFNLQ4wVL+kXyPEsgF/qWbQmLXxiDuwPVBjucxDnVA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6qwtdribpRWUURlHY20YzcQS5qmXkSrJyz9U6DqaiI3fpGAj0
+	tExUjq0CwyJcnAhNbvUej6HEUK8L7wgJzyTRJNS3eJ2oi42yvEjk15Ph3E3SxLsPJpDoheDjtBF
+	P708xPpOCIZ4t9bamVI4y7vZDnGPBsrwaT/vIIzObNo/ATEfKBUAQf8jniew=
+X-Gm-Gg: AZFdTZcJksbah4yryu6fgZMlC8QiR/bHEj2xXJ2kXpZfBpZtek5FhkqB81d2x2gjRdk
+	2Vp1SekZuQkLwn7GUQZSV0hpR8Jb6EXasZ5xNtOPwjz5QNF2x/2FpJpJYpVEI4ULl3/IgqhiZN7
+	yQ83NL0B3rrjf9XbjJrPcHn3Zk1O2EMqb0ZI+YFPC62Bl/lmXhaiN6wJeS40YbR/sevpdKi0pav
+	Ldf/TOtsJXZJ+4lqy1SLRA1sK4TNfaEXHZwIIT/mtuDQDfpfmY2VBDC3pWiKlcBi+FEU22iRUKC
+	mmd1LgS16ooZ0l7pFzWecuOEgI74xW8jS6AXNda4zxgnwdwezVL5O9Bf30bjjSSTAEXwGclymAR
+	gfo+S4V99gW7qyy1x6d7xFMiNReqdvKrwwJ5oByPSSCzANFZok53lOGgW/z9OhTRxE5Wi+NoAmq
+	0=
+X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1077002685a.47.1798046545896;
+        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
+X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1076995285a.47.1798046545287;
+        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm7271440f8f.43.2026.12.23.09.22.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:19:46 -0800 (PST)
-From: Justin Iurman <justin.iurman@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	andrea.mayer@uniroma2.it,
-	justin.iurman@gmail.com,
-	liuhangbin@kylinos.cn
-Subject: [PATCH net v4 2/2] seg6: drop the packet if no outer source address is available
-Date: Wed, 23 Dec 2026 18:19:30 +0100
-Message-Id: <20261223171930.7695-3-justin.iurman@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223171930.7695-1-justin.iurman@gmail.com>
-References: <20261223171930.7695-1-justin.iurman@gmail.com>
+        Wed, 23 Dec 2026 09:22:24 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:22:23 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
+        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
+        linux-rockchip@lists.infradead.org,
+        bcm-kernel-feedback-list@broadcom.com
+Subject: Re: [PATCH RFC net-next v2 09/11] net: stmmac: qcom-ethqos: Support
+ external XPCS
+Message-ID: <aywDTwRkzwSJcCsS@lore-desk>
+References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,144 +147,158 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="NieVKY1vO2kAtWpx"
+Content-Disposition: inline
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
+X-Proofpoint-GUID: eR_t-ukJf9iCCfRlPJA9YJIEingz6br8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX8LQcAdLlwl9S
+ /NcMUPVDTvd7k9gKnc5m24j7ArkVViglBhahwUxCw5RzZfGxidv0X5eRlqveLxYMNKq2YjvTSvB
+ GoXYYwON7B/EWwR//2r3KCLX8P+yG8M=
+X-Authority-Analysis: v=2.4 cv=Q+NHcI2a c=1 sm=1 tr=0 ts=6b2c0352 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=jV6hWrzWnG3n0aLDe54A:9 a=CjuIK1q_8ugA:10 a=w9IuGzZL_JzChWB9GSEA:9
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-ORIG-GUID: eR_t-ukJf9iCCfRlPJA9YJIEingz6br8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX8/QraC4/D4tU
+ zqpSvOSNLTXxiWQ2js5WEyoXWC82e3+O1OW7FIuS/JbJDGblklLjZ/mxV9qfrwL2Zi3vOu9p7Qy
+ KTNjrWBeCx8ijZAVyT5T2mvZtze/9HZotzTr3StAsNCRuDT3dxtAzU+YLrM0kd74cr1F9eK6wpX
+ 5JnK/x/TnYOXOJaoTYKvMy3Wt1QuLUWPXduMXokKejYMnF1D2xhJZDO36RwWnbxd4vKnXWdhsSg
+ dcb3qjUZildrQ2nEUbpNvhTpihLaW2VobUfZJHtiTRWuEXISw/8ftRtUviO0hNETFV0hgS0bFat
+ 36T5Ms0kSSCL14ORS6HlhMq83ZW5cCuKFfFEiY0OYlWotyf167xB4OBxbzrHZTAEQlHuF81gOIq
+ FOZcF/0OrjVeELmsk1a0cokQGQPLDDKW9CiNcOr+dHh0LZSlqW8JnAbNHtTjAJj+r75ciK2D7lp
+ 7prf7RW7JRI8zr9AxpA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 adultscore=0
+ priorityscore=1501 phishscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
 
-When no tunnel source is configured, set_tun_src() ignores the return
-value of ipv6_dev_get_saddr(). On failure, the source address of the
-freshly pushed outer header is never written, so the packet is sent
-with whatever stale bytes were in the skb headroom.
+--NieVKY1vO2kAtWpx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Select the source address before skb_cow_head() and skb_push(), and
-return the error before pushing the outer headers. The lwtunnel and
-seg6local callers then drop the packet, while the BPF callers
-(bpf_lwt_push_encap() with BPF_LWT_ENCAP_SEG6, and bpf_lwt_seg6_action()
-with End.B6.Encaps) return the error to the program.
+> Add support for an external XPCS, following the Intel stmmac glue
+> driver.
+>=20
+> Resolve pcs-handle in the PCS initialization callback and create the
+> XPCS with xpcs_create_fwnode(). Destroy it through the matching exit
+> callback and return the phylink PCS from select_pcs().
+>=20
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-As a result, a local sender now gets -EADDRNOTAVAIL from sendmsg() in
-that case, where the send used to succeed.
+just a nit inline, fixing it
 
-Fixes: 6c8702c60b88 ("ipv6: sr: add support for SRH encapsulation and injection with lwtunnels")
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Signed-off-by: Justin Iurman <justin.iurman@gmail.com>
----
- net/ipv6/seg6_iptunnel.c | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
-index 76a0d8515d7b..f5002a26495f 100644
---- a/net/ipv6/seg6_iptunnel.c
-+++ b/net/ipv6/seg6_iptunnel.c
-@@ -107,12 +107,13 @@ static int nla_put_srh(struct sk_buff *skb, int attrtype,
- 	return 0;
- }
- 
--static void set_tun_src(struct net *net, struct net_device *dev,
--			struct in6_addr *daddr, struct in6_addr *saddr,
--			struct in6_addr *route_tunsrc)
-+static int set_tun_src(struct net *net, struct net_device *dev,
-+		       struct in6_addr *daddr, struct in6_addr *saddr,
-+		       struct in6_addr *route_tunsrc)
- {
- 	struct seg6_pernet_data *sdata = seg6_pernet(net);
- 	struct in6_addr *tun_src;
-+	int err = 0;
- 
- 	/* Priority order to select tunnel source address:
- 	 *  1. per route source address (if configured)
-@@ -128,12 +129,14 @@ static void set_tun_src(struct net *net, struct net_device *dev,
- 		if (!ipv6_addr_any(tun_src)) {
- 			memcpy(saddr, tun_src, sizeof(struct in6_addr));
- 		} else {
--			ipv6_dev_get_saddr(net, dev, daddr,
--					   IPV6_PREFER_SRC_PUBLIC, saddr);
-+			err = ipv6_dev_get_saddr(net, dev, daddr,
-+						 IPV6_PREFER_SRC_PUBLIC, saddr);
- 		}
- 
- 		rcu_read_unlock();
- 	}
-+
-+	return err;
- }
- 
- /* Compute flowlabel for outer IPv6 header */
-@@ -164,8 +167,14 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
- 	struct ipv6hdr *hdr, *inner_hdr;
- 	struct ipv6_sr_hdr *isrh;
- 	int hdrlen, tot_len, err;
-+	struct in6_addr saddr;
- 	__be32 flowlabel;
- 
-+	err = set_tun_src(net, dev, &osrh->segments[osrh->first_segment],
-+			  &saddr, route_tunsrc);
-+	if (unlikely(err))
-+		return err;
-+
- 	hdrlen = (osrh->hdrlen + 1) << 3;
- 	tot_len = hdrlen + sizeof(*hdr);
- 
-@@ -213,7 +222,7 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
- 	isrh->nexthdr = proto;
- 
- 	hdr->daddr = isrh->segments[isrh->first_segment];
--	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
-+	hdr->saddr = saddr;
- 
- #ifdef CONFIG_IPV6_SEG6_HMAC
- 	if (sr_has_hmac(isrh)) {
-@@ -251,12 +260,18 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 	int hdrlen = ipv6_optlen(osrh);
- 	int red_tlv_offset, tlv_offset;
- 	struct ipv6_sr_hdr *isrh;
-+	struct in6_addr saddr;
- 	bool skip_srh = false;
- 	__be32 flowlabel;
- 	int tot_len, err;
- 	int red_hdrlen;
- 	int tlvs_len;
- 
-+	err = set_tun_src(net, dev, &osrh->segments[first_seg], &saddr,
-+			  route_tunsrc);
-+	if (unlikely(err))
-+		return err;
-+
- 	if (first_seg > 0) {
- 		red_hdrlen = hdrlen - sizeof(struct in6_addr);
- 	} else {
-@@ -300,11 +315,10 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 	 * always comes in the pushed IPv6 header.
- 	 */
- 	hdr->daddr = osrh->segments[first_seg];
-+	hdr->saddr = saddr;
- 
- 	if (skip_srh) {
- 		hdr->nexthdr = proto;
--
--		set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
- 		goto out;
- 	}
- 
-@@ -319,7 +333,7 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 		 * other info.
- 		 */
- 		memcpy(isrh, osrh, hdrlen);
--		goto srcaddr;
-+		goto set_nexthdr;
- 	}
- 
- 	tlv_offset = sizeof(*osrh) + (first_seg + 1) * sizeof(struct in6_addr);
-@@ -338,9 +352,8 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 	--isrh->first_segment;
- 	isrh->hdrlen -= 2;
- 
--srcaddr:
-+set_nexthdr:
- 	isrh->nexthdr = proto;
--	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
- 
- #ifdef CONFIG_IPV6_SEG6_HMAC
- 	if (unlikely(!skip_srh && sr_has_hmac(isrh))) {
--- 
-2.34.1
+Regards,
+Lorenzo
 
+> ---
+>  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 45 ++++++++++++++++=
+++++++
+>  1 file changed, 45 insertions(+)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7..a5f0be3dbfd1 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -5,9 +5,11 @@
+>  #include <linux/of.h>
+>  #include <linux/of_net.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/pcs/pcs-xpcs.h>
+>  #include <linux/pm_domain.h>
+>  #include <linux/phy.h>
+>  #include <linux/phy/phy.h>
+> +#include <linux/property.h>
+> =20
+>  #include "stmmac.h"
+>  #include "stmmac_platform.h"
+> @@ -869,6 +871,43 @@ static int ethqos_scmi_setup(struct qcom_ethqos *eth=
+qos,
+>  	return 0;
+>  }
+> =20
+> +static int qcom_ethqos_pcs_init(struct stmmac_priv *priv)
+> +{
+> +	struct fwnode_handle *pcsnode;
+> +	struct dw_xpcs *xpcs;
+> +
+> +	pcsnode =3D fwnode_find_reference(dev_fwnode(priv->device),
+> +					"pcs-handle", 0);
+> +	if (IS_ERR(pcsnode))
+> +		return PTR_ERR(pcsnode);
+
+I do not think we need the check above, right?
+
+> +
+> +	xpcs =3D xpcs_create_fwnode(pcsnode);
+> +	fwnode_handle_put(pcsnode);
+> +	if (IS_ERR(xpcs))
+> +		return PTR_ERR(xpcs);
+> +
+> +	priv->hw->xpcs =3D xpcs;
+> +	return 0;
+> +}
+> +
+> +static void qcom_ethqos_pcs_exit(struct stmmac_priv *priv)
+> +{
+> +	if (!priv->hw->xpcs)
+> +		return;
+> +
+> +	xpcs_destroy(priv->hw->xpcs);
+> +	priv->hw->xpcs =3D NULL;
+> +}
+> +
+> +static struct phylink_pcs *
+> +qcom_ethqos_select_pcs(struct stmmac_priv *priv, phy_interface_t interfa=
+ce)
+> +{
+> +	if (!priv->hw->xpcs)
+> +		return NULL;
+> +
+> +	return xpcs_to_phylink_pcs(priv->hw->xpcs);
+> +}
+> +
+>  static int qcom_ethqos_probe(struct platform_device *pdev)
+>  {
+>  	struct device_node *np =3D pdev->dev.of_node;
+> @@ -956,6 +995,12 @@ static int qcom_ethqos_probe(struct platform_device =
+*pdev)
+>  	for (i =3D 1; i < plat_dat->tx_queues_to_use; i++)
+>  		plat_dat->tx_queues_cfg[i].tbs_en =3D 1;
+> =20
+> +	if (fwnode_property_present(dev_fwnode(dev), "pcs-handle")) {
+> +		plat_dat->pcs_init =3D qcom_ethqos_pcs_init;
+> +		plat_dat->pcs_exit =3D qcom_ethqos_pcs_exit;
+> +		plat_dat->select_pcs =3D qcom_ethqos_select_pcs;
+> +	}
+> +
+>  	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
+>  }
+> =20
+>=20
+> --=20
+> 2.34.1
+>=20
+
+--NieVKY1vO2kAtWpx
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywDTwAKCRA6cBh0uS2t
+rP77AP9m5gjsd9Z1z2W0WfmUDhPqXCq5+fuH+YoIHOhS91U0VgEA5wukiZzSiYxP
+9icBzmIAGwFz6ZVjD0oHhwL8bGcDuw4=
+=3//p
+-----END PGP SIGNATURE-----
+
+--NieVKY1vO2kAtWpx--
