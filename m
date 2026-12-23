@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009118;
-	b=3zTjz+5B/L7aEUgLGHigbzDu6HgKcSxCnYCmgqMyNNc1DSCnsbBlwoKyoSC724hGjWBY
-	 z20ftUrxryG493X2zIFOpy8il6MBcZANiyLWnwr3TL8JC9zYoSwh7qcpNSi5JdXr+peq2
-	 a0tmJP/bHil1wZRZ8QvYKZu2BspoM32LpRtyI6gv6pGQiuBNMnbgcj3+QB2WAysx5CM+W
-	 yIP06F097FPqQPuSqjDrsLFnjc1X8gSVGHfI6XPIT+ERHVv2Wey9lZvcYfyibBozRMywZ
-	 tTD2DDIQyv3PGY41hGoVrJNfAFxMoDNPPN0VckVsSknwwP4fASfhkxmQSo0U4FiCIQg==
+	t=1798009403;
+	b=pdNhg2IYNJOLargoWt64n3zpQrx6Uy6GdRD5kwZ58n6ioLrxSs1pej7LtvI2lON3KNsv
+	 7X0uxQo6r6xUgP9bCZcXPxAc4BCweW6TdRciE76oidzVzMDrbqxN6Zg1CuegCY5EKtw5e
+	 KrkpWBz3xLABZahDwHePtn7/5KR/jR9yHrCVN/nJX7vxhD8u88GkZVjtelsgxPWNeOLYI
+	 MzA8nqJEput//Ncur30lMQrYLXeDEsjn0C8Q+Tj5bCfAcY9KVLBj56KE2Etn+VtfXfDWq
+	 EYVJeEMTVdjBaGhKEnphHRvy5B5A8Otr0SQxKU0s9TTN3gg4Pq/SXr+sNx/WwivzMnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NNMdEqSZPcKhB3MPhAEOUNJuPvw4Szyy1uheXINcz/s=;
-	b=t6yIIYwZHibORCl6XVYlW7Zcnn5YjnsbZciHQNvOkfXxoADDpZvOSzaRuE9LWtscem26
-	 oDaNImra5tnF1U/VGI90nMMvNshFXwaaCVYz4Q0FFzf+HtsJHYaUFsaiUxjyhzBPQG27/
-	 mC8ylMqkOqrntPbmIrHaaWFk9b/q9rwOEpbddUo8QGJBuHFet1kz26Ec79juRFEOVkHNs
-	 p78a98soJydweq0z1kuuOsELGbFV4kuUs2Ot/x3T6rgs6rpy9D6rQxIb/e2ByZ047EhF2
-	 El8hj0oXwE2TvnPmzn8EVC/asvc0j/tLgP/fr/mYKQULGvatg+/zDHylNHEOnpUz3tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009403;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2H19ILuanDtg5TJ6KgiikOpfPkiTFwAd3w5VNtkPItM=;
+	b=SuDahAnRNxMUUUYs+96h1W17dvS3gGB/CKFf1chBqdtY0FkUGr6S2lcm8vaGl0oRt8CB
+	 9gPtpQbZ7dmo6Hvw7KKi6PGMCmFxehOsdCf+cvuOPKN7SlDh09AiSiJq06z9zl4ftCxkZ
+	 al3+mgo8vbfJRfi3rwCHuTEU/TTvB9RfQUZgOh7JU7FZBOUzsVb3yLEqbWBNxHs1Yqk57
+	 TDRZRKfd6CjI9J53dDPcI6RNDVQWV03kNzRfUD5Kl0USVsVrfJqdMdNdqAgBhkABSI/i4
+	 pF/l0SOCJebRvJGmO5Rehhk1/wPF89cldjRKOERdbSPKLQKMzn0zMT0e2ijLk+3+C6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cP9NZF9w;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oyyBbkav;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56C360A2601
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 06:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56C360A2601
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19090606A68C
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 07:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19090606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cP9NZF9w
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ec860521d9so1244654f8f.3
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 22:58:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798009116; x=1798613916; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NNMdEqSZPcKhB3MPhAEOUNJuPvw4Szyy1uheXINcz/s=;
-        b=cP9NZF9wbfpLuRjT2n/drEA2JwstOOVWSXMR9drhuYnGJkSj9Oz7Oo8DB6tk4vwP1c
-         UF6djWY/f5NPy1Mvulf65U1z3aX51W2MJnU0dc51tBV51lPooGzr0oZVc48FKD1ecWaK
-         DqBe80kRKZ/uKlRm6SAkel8rkshw4z+9nLAUuxctpFkAWTajoUM6RPIxVhMYvQVNBaJW
-         4NGalIGDwlWqxCrH87/KfKOL49ifPTq4cefhVLWcG4IJrA8nx9CvRxGlhfGknSRtwtVo
-         EoXqxWG9zO8x6NNtFl0WTWu8/5Jh6c0LUhX59GyqhG/XjL0esI0Ayv00rIuTI1TcuA+E
-         YtXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009116; x=1798613916;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NNMdEqSZPcKhB3MPhAEOUNJuPvw4Szyy1uheXINcz/s=;
-        b=JTCy7kHYmPAkSTnY6rrPnJj58ZpQiY4VzV43OlVpmFRUTc7RnGLxmwY6zVsR5KCXPV
-         /scO1yrJbLLZejWvAf19WBk6cCJP2mk57E1lKl50y/DxbH4O794OJAf+UpeLE7k9YYXb
-         xuws6EkqDl8SR5q/Fl4BXQi03NGzQBbaw5Q6+yIA0GD7DF02+fAgK0eXFHrprpbwOZf1
-         2Mfp+eaJ7bCLHaWsAaOnvzkzwAbTG0VyB5izVj2HWFy3E+E++nc2CmB1DXMvkZlJXfvs
-         04Y94/7m9kVSV6YSSh2WrKovH1mquxGHRJCc17Tw8mQ8hUCQtCi6Wp9KcCA9KuHa80PI
-         2oMQ==
-X-Gm-Message-State: AB4q+uGLekFcDZsxcbtWg4jMvYi8g2G0XzIJMB27RgVPRJ29SCLpCUJf
-	vM2w7arbr7U5LkqSIinTCD78mmBUev+DA2oCsDJjsABxK58R5dGdaDNum4383rTC
-X-Gm-Gg: AZFdTZffNGQH3aib7amLGaMewzcrIgoPlw/uZppF+tqSoK16fmvFjEDFY2sgN+9szgJ
-	BnuKJplWIWwhEo8N8upTbVVxB+yhUzaUZSJZCqSNXmzhspGHW8ygS6WMT+jyMd0maLgR/yWzpZ0
-	Nsh8eGJIHjC+3KzkX+8QKLZduu/qa3BhOxpQzAfZOFMD1TK0a3G3Vb264oPYJhJWdvLxt+uqbxx
-	7m/NaypsFE4xWU8ccyrUsmaIuN9cdJzVkAI/35FbD6qpFAP/kZwIlAzQQqQkeMb95e5UcmFIilS
-	qfegXRkoESALZ+rflcABD+V3Y3xtLzmdTzag495ozikPe3MFUKV6piBRl5dU4ERhSiO8njMb9A1
-	AlVd785m9NcEKfgEsA8tOXKSEb2KO8fdQCR+LLru0LBFyeZX7WnLUWHFWlx3f912wd9GSBiDVal
-	0dXgWBKdqVRZM47BX0qSCquUUJhKbedKPHFBhCWnLKoOMQbk2OzlzfAZUUund8WEYhFf4aq3KSR
-	Sw90NsPSozfuHV5EeeDz5wSxw4jALR1lFeVH2Hjc5O4mEPWPEfkBl/gNqI1jWBs6/m6/k0fI+JF
-	aFmtDR35dezD88OKLivpdpnYJB/IOhwIGUI1P2P1w5+2ifyd4ypyaPEJ+xBpdkMVQwMsCS2U1ht
-	Oyo/m/wwsTqYilv1k88E/e+13MKteImWJy6AajYM9+XBmZFQ=
-X-Received: by 2002:a05:6000:4905:b0:4ef:fa23:1529 with SMTP id ffacd0b85a97d-4effe8bf817mr8532125f8f.20.1798009116049;
-        Tue, 22 Dec 2026 22:58:36 -0800 (PST)
-Received: from PWS-DIONISIO-SW.powersoft.it (host-5-99-65-66.business.telecomitalia.it. [5.99.65.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm24504339f8f.12.2026.12.22.22.58.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:58:35 -0800 (PST)
-From: Michele Dionisio <michele.dionisio@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Michele Dionisio <michele.dionisio@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/2] selftests: net: test which ARP replies confirm reachability
-Date: Wed, 23 Dec 2026 07:58:07 +0100
-Message-ID: <20261223065811.94575-3-michele.dionisio@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223065811.94575-1-michele.dionisio@gmail.com>
-References: <20261223065811.94575-1-michele.dionisio@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oyyBbkav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=2H
+	19ILuanDtg5TJ6KgiikOpfPkiTFwAd3w5VNtkPItM=; b=oyyBbkavTSej9EpXFv
+	nAi7p5qRwldkOXPhLbbsNfrb1l2NuxEHA77DXRk8tErMOvryu1srpY3Ygp6Gnt9r
+	2hb257g7fI0ws3StTVjLpeUgTKTfoUzRMoOzbnWWVwdFKIEjaXV69E/I496/jwsm
+	un/6SLbc1UeKRovTk9dDOROkw=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDHtjj5cStrdTXnQw--.37037S2;
+	Wed, 23 Dec 2026 15:02:18 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: aconole@ovn.org,
+	echaudro@ovn.org,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org
+Cc: pabeni@redhat.com,
+	i.maximets@ovn.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net v2 0/2] openvswitch: reject over-limit IPv6 header chains
+Date: Wed, 23 Dec 2026 07:02:17 +0000
+Message-Id: <20261223070217.727849-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,191 +68,24 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHtjj5cStrdTXnQw--.37037S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtFy8Xr47AF43tF17tF1rCrg_yoW3XFb_uF
+	y7tws5J3yxCrWfWw48Jr1fXrW7GryYyFy5Zr18XFZrtFyrtw4kZF4v9ryIka4kG39akFy3
+	GF95u39Iyr4UXjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1ItC3UUUUU==
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hpATmsrcfrwugAA3n
 
-Add a test for the neighbour state set by an ARP reply.  The host under
-test is a namespace; the test answers its ARP requests through a packet
-socket on the other end of a veth pair, so it can choose the link-layer
-destination and the target hardware address of the reply.
+An over-limit IPv6 extension-header chain can leave key->ipv6.exthdrs
+partially populated while flow-key extraction continues. OVS uses that field
+for flow matching and upcalls, so a late Routing header can be missed.
 
-The test checks that:
- - a reply to the request that resolves a new entry makes it REACHABLE,
-   both when the reply is unicast and when it is broadcast;
- - the same for a reply to the unicast probe of an existing entry;
- - a broadcast reply to the request of another host still does not
-   confirm reachability.
+Patch 1 makes the extension-header walk report an over-limit chain and
+propagates -E2BIG before the partial key is used. Patch 2 adds an in-tree
+KUnit test for the exact limit and one header beyond it.
 
-Without "net: arp: let broadcast replies to our requests confirm
-reachability" the two broadcast cases fail and the others pass.
+A code review identified the mismatch between the OVS walk and the IPv6
+parser limit. The KUnit test exercises ovs_flow_key_update() directly. The
+over-limit error is propagated by the key extractor to its callers.
 
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../testing/selftests/net/arp_bcast_reply.py  | 146 ++++++++++++++++++
- 2 files changed, 147 insertions(+)
- create mode 100755 tools/testing/selftests/net/arp_bcast_reply.py
+Tested: UML KUnit openvswitch-flow passed, including the 12-header control and 13-header rejection.
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 5c9bec88f8cd..30abc1c0dac1 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -9,6 +9,7 @@ CFLAGS += -I../
- TEST_PROGS := \
- 	altnames.sh \
- 	amt.sh \
-+	arp_bcast_reply.py \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
- 	bareudp.sh \
-diff --git a/tools/testing/selftests/net/arp_bcast_reply.py b/tools/testing/selftests/net/arp_bcast_reply.py
-new file mode 100755
-index 000000000000..03ce0e401e73
---- /dev/null
-+++ b/tools/testing/selftests/net/arp_bcast_reply.py
-@@ -0,0 +1,146 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+Test which ARP replies confirm the reachability of a neighbour.
-+
-+The host under test is a namespace with one end of a veth pair.  The other
-+end has no IP address: the test itself answers the ARP requests from there
-+with a packet socket, so that it controls the destination of the reply (link
-+layer unicast or broadcast) and its target hardware address.
-+"""
-+
-+import socket
-+import struct
-+import time
-+
-+from lib.py import KsftNamedVariant, NetNS, NetNSEnter
-+from lib.py import ip, ksft_eq, ksft_exit, ksft_not_in, ksft_run, \
-+    ksft_variants
-+
-+HOST_IF = "veth-host"
-+PEER_IF = "veth-peer"
-+HOST_IP = "192.0.2.1"
-+PEER_IP = "192.0.2.2"
-+HOST_MAC = "02:00:00:00:00:01"
-+PEER_MAC = "02:00:00:00:00:02"
-+OTHER_MAC = "02:00:00:00:00:03"
-+BCAST_MAC = "ff:ff:ff:ff:ff:ff"
-+
-+ETH_P_ARP = 0x0806
-+ARPOP_REQUEST = 1
-+ARPOP_REPLY = 2
-+ARP_FMT = "!HHBBH6s4s6s4s"
-+TIMEOUT = 5
-+
-+
-+def mac(addr):
-+    """Convert a MAC address to bytes."""
-+    return bytes.fromhex(addr.replace(":", ""))
-+
-+
-+class Link:
-+    """The host under test, and the packet socket on the other end."""
-+
-+    def __init__(self):
-+        self.host = NetNS()
-+        self.peer = NetNS()
-+
-+        ip(f"link add {HOST_IF} address {HOST_MAC} netns {self.host} "
-+           f"type veth peer name {PEER_IF} address {PEER_MAC} "
-+           f"netns {self.peer}")
-+        ip(f"addr add {HOST_IP}/24 dev {HOST_IF}", ns=self.host)
-+        ip(f"link set {HOST_IF} up", ns=self.host)
-+        ip(f"link set {PEER_IF} up", ns=self.peer)
-+
-+        with NetNSEnter(self.peer):
-+            self.sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW,
-+                                      socket.htons(ETH_P_ARP))
-+        self.sock.bind((PEER_IF, ETH_P_ARP))
-+
-+    def __enter__(self):
-+        return self
-+
-+    def __exit__(self, ex_type, ex_value, ex_tb):
-+        self.sock.close()
-+        del self.peer
-+        del self.host
-+
-+    def wait_request(self):
-+        """Wait for a request for PEER_IP, return its destination MAC."""
-+        end = time.monotonic() + TIMEOUT
-+        while (left := end - time.monotonic()) > 0:
-+            self.sock.settimeout(left)
-+            frame = self.sock.recv(2048)
-+            arp = struct.unpack_from(ARP_FMT, frame, 14)
-+            if arp[4] == ARPOP_REQUEST and arp[8] == socket.inet_aton(PEER_IP):
-+                return frame[:6]
-+        raise TimeoutError("no ARP request received")
-+
-+    def send_reply(self, dst, tha):
-+        """Send the reply for PEER_IP to dst, with target MAC tha."""
-+        eth = mac(dst) + mac(PEER_MAC) + struct.pack("!H", ETH_P_ARP)
-+        arp = struct.pack(ARP_FMT, 1, 0x0800, 6, 4, ARPOP_REPLY,
-+                          mac(PEER_MAC), socket.inet_aton(PEER_IP),
-+                          mac(tha), socket.inet_aton(HOST_IP))
-+        self.sock.send(eth + arp)
-+
-+    def resolve(self, dst, tha):
-+        """Make the host resolve PEER_IP and answer its request."""
-+        with NetNSEnter(self.host):
-+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
-+                udp.sendto(b"x", (PEER_IP, 9))
-+        ksft_eq(self.wait_request(), mac(BCAST_MAC),
-+                "the first request is broadcast")
-+        self.send_reply(dst, tha)
-+
-+    def wait_state(self, done):
-+        """Wait until done(state) is true, return the last state seen."""
-+        end = time.monotonic() + TIMEOUT
-+        while True:
-+            neigh = ip(f"neigh show {PEER_IP} dev {HOST_IF}", json=True,
-+                       ns=self.host)
-+            state = neigh[0]["state"][0] if neigh else "NONE"
-+            if done(state) or time.monotonic() > end:
-+                return state
-+            time.sleep(0.01)
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("unicast", HOST_MAC),
-+    KsftNamedVariant("broadcast", BCAST_MAC),
-+])
-+def resolve_confirms(dst):
-+    """A reply to our own request makes a new entry REACHABLE."""
-+    with Link() as link:
-+        link.resolve(dst, HOST_MAC)
-+        state = link.wait_state(lambda s: s not in ("NONE", "INCOMPLETE"))
-+        ksft_eq(state, "REACHABLE")
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("unicast", HOST_MAC),
-+    KsftNamedVariant("broadcast", BCAST_MAC),
-+])
-+def probe_confirms(dst):
-+    """A reply to our own unicast probe makes the entry REACHABLE again."""
-+    with Link() as link:
-+        ip(f"neigh add {PEER_IP} lladdr {PEER_MAC} dev {HOST_IF} nud probe",
-+           ns=link.host)
-+        ksft_eq(link.wait_request(), mac(PEER_MAC), "the probe is unicast")
-+        link.send_reply(dst, HOST_MAC)
-+        state = link.wait_state(lambda s: s != "PROBE")
-+        ksft_eq(state, "REACHABLE")
-+
-+
-+def other_host_does_not_confirm():
-+    """A broadcast reply to the request of another host does not confirm."""
-+    with Link() as link:
-+        link.resolve(BCAST_MAC, OTHER_MAC)
-+        state = link.wait_state(lambda s: s not in ("NONE", "INCOMPLETE"))
-+        ksft_not_in(state, ("NONE", "INCOMPLETE", "FAILED", "REACHABLE"))
-+
-+
-+if __name__ == "__main__":
-+    ksft_run([resolve_confirms, probe_confirms, other_host_does_not_confirm])
-+    ksft_exit()
