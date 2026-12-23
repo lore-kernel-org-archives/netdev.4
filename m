@@ -1,196 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798041851;
-	b=kOfYWq9+SSidOuO0pCcKOrLlyqgY+sx5fZbjWj4o/gutkGiogStmVx2gzG5S3sguqdW0
-	 9An0dM3HZnvs3qsH8eRHzkTjEm9KTZBDrq8RUk8MPfWCooD5sWRyb7wf6Qla1Itw/28wu
-	 y0fqYjEZ/fD9aYAbbeafB9iRhqVGw77kV26KuGQvsQSit1YUnE+Nt9gvidW9a/Bdmvg/T
-	 uokJdfhKDGUDCJyZFbOYcAkk9JXO8giAT3YV79WM1+5pPQ0XDQ4h0XvtWJMC1ZD9pyqaU
-	 haKdUTqlfrHQvyaHXxZc8nQYpw53rjyXOe+GKqnQGcBpD7ttQNSivM5uQz7o7DidAGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041851;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=WwzSAybe4CHrirYiOUiio0W+UkSlzDgILllqIBJFOk4=;
-	b=CzfqePzAVLCBwq5mp5qzcoxBag/r0qqD1UImKXFd25F3eNXhZXYV5ocOPUNaVMgQAIe0
-	 NHrS8bBAr/mCHHQtcQFSGXT51q9Q46t/FDe5IpAqiyx/QGmZ6AbFLezYgt011ZaGF2XRS
-	 07NHk5lOzCXk2e6Eyv0Be5bkcdXAu3tGhphiyw4zGobYa5OAFJA/tTo9IUxRWH3lvxaKM
-	 I9L6RteJBTLpJW17ALF4rqUROugDkjbzyWB15acTIyx+1lLAm8oFebaMFWdE9JAdLZKCx
-	 p0Us+3vQzhumqevr5CdN08dCLFRjNJw6fgn++2hXWANHjxJ84hg0n04EpFrcQs4dvmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ecBVDJo0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798041880;
+	b=HXs6cUp4pUPuZpJmBO10L57a6fORS4TMwP5Jwui/iQKqkCB66XVBxzQq1IaStn4m4iPh
+	 mKlL52U1ETwAu77hVRgJvWr38Tk4dCY3yzkpSYI8g8IrPY8pXf6XFDAiohVDPdfwnwAey
+	 P04Jkhy9uA1M4SwDzOH9ts/idcpQc/0VFQVnppIa3TNkgpIYffbid/YduKakLtSdiZSH0
+	 JSqsmm0sCemYNQWc7XtJM4AhBTWgoN9Ohumt9tG0qMuK7tVAFqhvjW47p89YxmNJSY1U7
+	 Ohwo+mRQ7FzirCQMwI1QKN67DEqGJ29cqSQnfmoGrfQVBLXQiV57KH0QPmCxovGZGpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041880;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8EX1y9KfqcyWrfgmf6CVqBF5JdTXaUGw/UTGEMk5xZU=;
+	b=AQTtE+t94ajE6qM8lGNyM9mk1p5D7b7VoH1YkFADNdeWpMwYcRYV2UimpqWGgn9WDjnC
+	 4Eb9hThQkIkG72Zd/O1p1KDtHkGw9EmVDX8Iu+7zsMIcqGcm/NqPUvpqiLDxS9u5sDMRz
+	 +f/Vw6UpsfkmgfaD2R88zRawfau2PYgs3ypvDNVArVYHHOkJq7nfIxelWCH2G7EaXp25C
+	 NiW6WyWHBtRNx9G1/RvZMFONMo8tKq11foNtULHGgXy+tuOum8JXHjBy/tZ1XFaTxZb2g
+	 R6tbmfSzlBQAOWqEK6bNrUPWl9mifLaV+PlEF4Mvwksc6Vl2Qubri2y8R7JCUYdPQ0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfgkjUu+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B323606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B323606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C16A606A33D;
+	Wed, 23 Dec 2026 16:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ecBVDJo0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798041850; x=1829577850;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=WwzSAybe4CHrirYiOUiio0W+UkSlzDgILllqIBJFOk4=;
-  b=ecBVDJo03ca7+yTHcDb5Z5sAjPwblpj4/ew0EZ5076Q6CzA8wGUSE/pk
-   s7yAE9GnJxw/91aAXL7449mLxnk6qQNkMpBbANXzodjHHUX0bllo5hdHv
-   uV8kmTDppGvTGzZwyFDzMogPcOQh3OdpubLbKTC2rpwlJ5/+cmGD7cyw3
-   pevJjXzE0qSXznpDLnzE5wXMi3FtvmIZwvTcc2Zy6E0KgJfpWPpn4FB7U
-   K6gW8s20W40kVL47QjJr2+ox2n2zFQfGjnkLKv2u3UEshT4BMOrE5hwlt
-   gp0AUbTA8X9+A13XUZe3SytO5c14mNLUFn7PsNKk3RSJXICIuB/m4YpcN
-   g==;
-X-CSE-ConnectionGUID: P3wMG/axSwqvhqexaFUGbg==
-X-CSE-MsgGUID: ujbnVa4CQluX6ZtKyzn5VQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7075184"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7075184"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:04:10 -0800
-X-CSE-ConnectionGUID: TaloNBkdQ2i15n1dc6DIyA==
-X-CSE-MsgGUID: Pd0Yg6o8RUuLXdQLv/Kh4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19272271"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:04:10 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 08:04:07 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 08:04:07 -0800
-Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.57) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 08:03:55 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AE1/K1yPMMpYE2qaCbuXHaexRnHjFEDTzvR/dldhP0vlCDfjJQDiIxfKW7SwedchSxuN3TRwnMTR0W+GPRR0UbjHv3uiqNgohvAYMtu7PIJERw61nTMHuNw7PZwV9BDC8taGPvkU+iEa2Y5kChtpGkTmYtYTdmAlQ6kPU/+nbKlk+DMwtQDGRYAR2tAB8M9v6CNO30aWsyPjgPysRaVE16lZyIm0E0NF/F1gf7CuqnP03in3LKdMGR5f1yz/6mch6XSuZ19xResTQUutSO23EIQsrXj2zKOJcKSVZQeBgbOhUPSTUWTFMVLy3SCRPtUtTfJIHcaj6Jnsqby0bBpBhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WwzSAybe4CHrirYiOUiio0W+UkSlzDgILllqIBJFOk4=;
- b=Qv34Am/BZ4G1x5g8oQGRdghfX/d/9R1XMIoAiK8tBVp2ggBAQ1T3zPTLrecZoWXIHmHSbxcDsoZ8Os29vC8brZEVrpKKRF7M7b1GXSWB5gUHZd1UTd59MW993Sc4cAi/0p9XkNu2pIAsYr/y7t7q7CL03g4pJpAZH1oJT6QyyMpFLGy3d+0Ro8ErNu5u3iaSap73mTywDuylZF8Ye9tFQPuCVFM56SdxjbaY9cnKmEIlOR3gzkK9WePLcuaBm2cUQ89yyW45KC8rhpghzNfNa1/KfjcvoE7R217N60p3jvUq/eSAD++aJbT1N7f47k8TmZD2awC83Lr4Rej2AqN1UA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com (2603:10b6:303:22e::22)
- by DS6PR11MB704522.namprd11.prod.outlook.com (2603:10b6:8:412::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 16:03:50 +0000
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2]) by MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2%5]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 16:03:50 +0000
-From: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>
-To: James Widner <jameswidner2@gmail.com>
-CC: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, "Keller, Jacob E" <jacob.e.keller@intel.com>,
-	"Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>, "Lobakin, Aleksander"
-	<aleksander.lobakin@intel.com>, "Fijalkowski, Maciej"
-	<maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Jesse
- Brandeburg" <jbrandeb@kernel.org>, "intel-wired-lan@lists.osuosl.org"
-	<intel-wired-lan@lists.osuosl.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>
-Subject: RE: [PATCH iwl-net v2] i40e: restore DCB state when port Tx suspend
- fails
-Thread-Topic: [PATCH iwl-net v2] i40e: restore DCB state when port Tx suspend
- fails
-Thread-Index: AQHdkWNSQyBbbWzjoUuMA1UlfKoKvrdo4BaAgACaMoCAAVEvAA==
-Date: Wed, 23 Dec 2026 16:03:50 +0000
-Message-ID: <MW4PR11MB6984A227690B391733ED71BE9B27A@MW4PR11MB6984.namprd11.prod.outlook.com>
-References: <20261221030835.2626358-1-jameswidner2@gmail.com>
- <20261221030835.2626358-2-jameswidner2@gmail.com>
- <PH0PR11MB5902FF582523042D9569E343F0592@PH0PR11MB5902.namprd11.prod.outlook.com>
- <CANY+HFeOn9f3ihaC2PZJX8ycvBWOSU17ENH77=fM2DqNvp+0pA@mail.gmail.com>
- <MW4PR11MB698422F21178E41B23C95CEE9B58A@MW4PR11MB6984.namprd11.prod.outlook.com>
- <CANY+HFe-G726pdF-v3n-YH7cbvFDnQ9xARu3Vneen84i2i1Erg@mail.gmail.com>
-In-Reply-To: <CANY+HFe-G726pdF-v3n-YH7cbvFDnQ9xARu3Vneen84i2i1Erg@mail.gmail.com>
-Accept-Language: en-US, pl-PL
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4PR11MB6984:EE_|DS6PR11MB704522:EE_
-x-ms-office365-filtering-correlation-id: 3561cfc9-b3a2-42fa-4573-08df610e5594
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|6133799003|22082099003|38070700021|18002099003|10067099003|261009223027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|4143699003|5023799004|56012099006|11063799006;
-x-microsoft-antispam-message-info: UkJjC15Z7u2kWkG3kXs6Ey+UzN4VwAauVKkV3hfifUu7sKh9wT/x1kBnqruTPmwGi5ipm/GMuNq3yPcYpneje+9LQbYGy4Nt6+Lv1S5ygp46gDBib3OW48aUC1VxwUNSlWAd1qmw3mNedLEEE2TMyTkrdmTh4ZaO0H/04M54IB2Mc5s7dhXyo0msW/T16kQxXPZQLFQEYLcV35Q7q55yO2XN6RuOuyV54fQmT6v0P9sgsu1X6BMMZ/hdi8mtn4VQskgHM4+TZTsfhnJLgcUGfqoOrpjJq/2WQC1QKIcAN/v/RsSdvu1yy9eq4+g4NrqhWqIK0QwF6ezGiwHVubnQG5aY/JycIG+GJD5PS0Y5u2bkekZxE9hu9AOT4OPNwkinYNT6kRR/vbqRaiY0BGYeyITgMC1LeIWjHgK58Mytb4Yk9DhCIrNKDVwV7bEd0PcBhrgcX/CwlhS3mjIYOcZDgH63To5SXCmXUe9vL+B7IKRzOQYIBXkk5OkxhzaeT08oscaugach2BwisUQCE3Bnac+Ozr5bHAONNEOVUY9EzL3cXytu1jsKOe7J/zrFDTXQhysd6JqIVG7dPGN9HfGxY3DjA7ndxpMVYPFGOOpa1nAWsrE8mBLYMuti1i/b6McTFqi5VEa0v3mHFcL33iaPcQQs2pGE8FS1DevOXz6IqxYCXpX3aReNBa93+yCkZKFYJRqu9a79HPtli4J35l+kgd9K//WucvkbQEsu6vsUKQM=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR11MB6984.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(6133799003)(22082099003)(38070700021)(18002099003)(10067099003)(261009223027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(4143699003)(5023799004)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MTZTUEtPM2RGbHg5THZYSkRTTEh5aWx6MlJobjJSdUFoQ0hjN1ZJcm9JejNE?=
- =?utf-8?B?TVpMU2h0YlRCQ3ROUTVsQTNJUmMvMFA3eUtQNzNYdVY5clJrcTVVTGpWQWJh?=
- =?utf-8?B?SDl5aDU4MDF3ZnczaWFZSU9UaXVJTVJLclp6RmVEcENkM0E3T2txa25GZUhY?=
- =?utf-8?B?Y0pKQzB6S2NVSmxzZXdmbUNOa0xrVTB3RnJEZlRac0NaYis2QVQ3SVR5MTcz?=
- =?utf-8?B?amdwcVV4Yk1TSHdkeVlob3RyWnNuTjZiZHVlalduQTA5R1JwWGJGb2Nsa1Qx?=
- =?utf-8?B?T0tHWm1iTU1Qb2ZuaUF1M2pRdTkxZkU5OGFNQ0N4V0c5RVpoZUdRZDVMRWFk?=
- =?utf-8?B?WW5hZ3FzYW9Bd3E5TVZZUllHTGNWd3M1NTVvL0pOYzlPdmxzdXVxRjgzMDk5?=
- =?utf-8?B?STVWakt6TlQ5emQ0NzIzRXY1NnIyUm4yaG9VKzBZbVBJT1VwazRvOG5WS3ps?=
- =?utf-8?B?bDVRWHI5WVdxWWtCV09hdlRJR3d1TWdkSFB1L0FrTXNNMVc2MFhlYzFZZFRO?=
- =?utf-8?B?NkYvcnNBbWNUdExHVElGYmx2L3ZsWWdjTnJjczNZaU5tWFhYSyt6UkNMUHk5?=
- =?utf-8?B?S2N0T3ZabDNvVmh3ZHVVdm95NytranFCMFNmelJyY2ZEZWsyNFJZVGNPK1Mv?=
- =?utf-8?B?WjhBWHBCTnRSdE1IMldmZmRDMmk4dGhaNGxtSk9nbUJrNStoMndGZkt1V0xi?=
- =?utf-8?B?ajcybnR4RDlPRWxWM24yVmo4R1B3b3pkS1pNUVp6UzY2dkFQZzl4MjFUR1gw?=
- =?utf-8?B?Sk9hRE5waDZnMy93cUpQVnBYanVLRlFsb3lHUEI2alpRTWdPdlNBUTRlWFpI?=
- =?utf-8?B?UnhRSFJQUkd4Vk9TZ1pMWjM0cjVpZ1dVa1djQ3Fpdm4wZ3hFTWtDOGZtc0ZL?=
- =?utf-8?B?dVh2cjdzTU0zUm1nR1dzbTA0VEloQURIQUZMYnVXQyttWVZPWHJpMHEyTi9i?=
- =?utf-8?B?VjlVU3RxY01xa3hIWi96V0hBZzRTNjg4SzJvWnVjSDBoSDBCeHRjdEp5c2Ni?=
- =?utf-8?B?Qm8zbndWMGVwZEVxUWRFWDY0QlFEV09QanF1SDdLY1NURHFEMjc1Unlhb3Ir?=
- =?utf-8?B?dmRkSVJGME5XeGp4NnpQN1ZRRkd6dU5CMFdrVkdlWHNKeXBBcmRYdEdYQjF0?=
- =?utf-8?B?ajF2ckI2VlpMdVlNaFRWdW9nWEhWMFV6UWV4SExFbnNnTUlRM1BnS1QreTdq?=
- =?utf-8?B?aWxPSEJoVFZCMHhmb1pnbTJodUtBbWZvcFBZcG1QdTdQYTBCcTVtNHhiMzVl?=
- =?utf-8?B?ZjJ1S2kwbzFkM2tpT2ppOEpqZElxM3NNT2UxNk9IYnBpQUcweS8xdVA2bHpT?=
- =?utf-8?B?Z091Y2FHZWJGSUlFN2o3bkFMQ29xSXR1THM5MmwzbUlyaXBxNnF2R211UHB2?=
- =?utf-8?B?enZmQkJiZFhKVk9rak5HUjVTZjJxQWJjRHRYZC80L1cycG9tRHVHZU15WktX?=
- =?utf-8?B?ejhqTW5mSlYxM2VwTjVOWWNrUStsWGtLbUxsNnNIQXBjUjViVGo5TjhYY3Rp?=
- =?utf-8?B?eWpTSG1pVXFVUVJKcFVtU3JqQ3psT2xMYUJhWWdDNTMxdmVvN3RaV1IxelZ3?=
- =?utf-8?B?MDVXaml4RlpZR1RFdTRyN0RhY2lEbjNuS09ya0N2S25GU3VHN0h2WTFydFFI?=
- =?utf-8?B?ZjZ2RzhZTkFpMitNazk4OXViV09oVjVLU1VoanY0U3BJWDk2SWR6aGFWY1BW?=
- =?utf-8?B?V1JiUVVGOEREbmxTM1J3TTZTdms3OUtXdWlVc0FSSytIaUdvaCtlWHZVYmZk?=
- =?utf-8?B?M0h6VEZwYW1qRko3UjNVUlQwSm9mZzR4enJhOUY3Wmp1M3pRRjBJVVVxbFJi?=
- =?utf-8?B?OG5xRlk4WUtwWFJHSXEwVU9oS3BMbk9XdnpLcDF5SCtkZ2YramhKbkVhRmZ1?=
- =?utf-8?B?RmZ3YVhkeXhpeDY2YmhEaGdzK3VBTjR6elJTcUx2eU1GblFUdzdnWk9BMEhK?=
- =?utf-8?B?NU0ycUhpMmpPb2xoQ0lxb3FmbDZadWFyWDMxelFtUllta2ZUMTYxekx0NThS?=
- =?utf-8?B?YWdrUUZqWCtkSzVjaU5IWXV6OHJOVi9MWkFkbUg1dFQxZU50TVRGMTFkUm9D?=
- =?utf-8?B?dlB6NUcwanpyeGMzNndLdXAyVS9reWZoMUZGZXNGY2tZd0hzdHZJSnV4ZFE1?=
- =?utf-8?B?RG5JNm41cjgxOXpLcXFXNktCY3JwNmcxcDBQbVMzQ0g1Rlg1TGxuV0hQZVB4?=
- =?utf-8?B?Um5uOEd2OTRmU0ZUQTQxdHozY2xKWDFxQUJaQjBLRkNGdEhFVTZGKy9mZTdX?=
- =?utf-8?B?bk4wNy9LaUJoYWxFYkZjZ0VRS2QrTHEvN2U0MUVtRGEwaDRsOThWbXFsRXdN?=
- =?utf-8?B?eW1XNmtMNE5hVE5CSlh6czlSUjJPaUt3UWlWbUNuSUl6UldMSEs1dz09?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfgkjUu+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7911F000D9;
+	Wed, 23 Dec 2026 16:04:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798041880;
+	bh=8EX1y9KfqcyWrfgmf6CVqBF5JdTXaUGw/UTGEMk5xZU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hfgkjUu+uZphv69x9VPN9lzRv4Ozi6m81LWzb+M+8fgalut3loCCMhMxV/A1QY41D
+	 ancxTzrghs4zsATmaRSGvHdSOMzF3SnplCdnJFzdgxN7VehXfAHKu57P8IHGJGLj/s
+	 fblxRyWLwmx6awTOpN4sdtU1GOY0L4CCuzUo6orYDU19WdU7IkxjPRN/kkJfPWfXcY
+	 wlJRyDeY2YumG/Q8tRqDEO1JrKB7nyplClIgKAMc1xwTVp+KGEI7g3Dv6g4mv6yukl
+	 v7VwLTj0vqCvzx0rjIDRRb9zaZstINKnMM36Xnf7uaEN5CqfJVXLhBZXjrBeWhM23q
+	 aYdNi8XxZl9Ag==
+Subject: Re: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: clear the PPE
+ cache only while the PPE is idle
+From: netdev-bot+sashiko@kernel.org
+To: coderbri@gmail.com
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ pablo@netfilter.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Wed, 23 Dec 2026 16:04:38 +0000
+Message-ID: <179804187898.179043.7676076727844618812@kernel.org>
+In-Reply-To: <20261220-mtk-ppe-cache-flush-v1-2-a5451d7e5269@gmail.com>
+References: <20261220-mtk-ppe-cache-flush-v1-2-a5451d7e5269@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -200,61 +65,344 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: PPuthpfw7faOlsQKCiMnFrZMJXttMChD0hWxU3//br2BymQvmi7TM6zEHi704zGiGl+oVzkBsb+AhqWaN25Jt4vy6ktjnivZQs+L0N/O8hFpvcfJy9nDExRa4aFMgAkmbi15a+KkGrU8QOUyrZ0DDZynZtcXtRwzEVwSaMpDFEFxXbYep5eMtFtorxeCYS4HUByXJ4YdE2p8oKUF9u9tNNrk+GHp2n3P4SML3l99UBF2D5Y1jZ8qTwnWnI9u+Ofc16kwdFebeDrdYehYgXWPfmOHmntSt3ye5rUxB+RnaV5UeiVMONyguMtIbDX4MWDkRqLk3mEke1wY9j2wFvX43g==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR11MB6984.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3561cfc9-b3a2-42fa-4573-08df610e5594
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 16:03:50.2750
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: wk3iZk9ec8tae87KNC18k0qAwXW3HP7U9C9MOH543Su42RDaX00HJ3LIJjX20evH24r19lABzrOhvTK1qBZPXIvZkqjXgedRfj9GXozLlJc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB704522
-X-OriginatorOrg: intel.com
 
-PkZyb206IEphbWVzIFdpZG5lciA8amFtZXN3aWRuZXIyQGdtYWlsLmNvbT4NCj5TZW50OiBUdWVz
-ZGF5LCBEZWNlbWJlciAyMiwgMjAyNiA4OjU2IFBNDQo+DQo+SGkgQXJrYWRpdXN6LA0KPg0KPlRo
-YW5rIHlvdSBmb3IgdGhlIGNsb3NlIHJldmlldy4gWW91ciBxdWVzdGlvbnMgc2VudCBtZSBiYWNr
-IHRocm91Z2gNCj50aGUgd2hvbGUgZnVuY3Rpb24uIEkgYW0gZ2xhZCB0aGV5IGRpZC4NCj4NCj4+
-IFdoaWNoIGNhc2VzIGRvIHlvdSBleHBlY3QgdGhlIHJlc3RvcmVkIHZhbHVlIHRvIHN1cnZpdmU/
-DQo+DQo+VmVyeSBmZXcuIE9ubHkgd2hlbiB0aGUgcmVidWlsZCBkb2VzIG5vdCByZWFjaCB0aGF0
-IGNsZWFyOg0KPg0KPiAgLSBtcXByaW8gaXMgZW5hYmxlZDsNCj4gIC0gdGhlIGNhcmQgaXMgYW4g
-WDcxMC1UKkwgYXQgMi41RyBvciA1RzsNCj4gIC0gaTQwZV9kY2Jfc3dfZGVmYXVsdF9jb25maWco
-KSBmYWlsczsNCj4gIC0gdGhlIHJlYnVpbGQgc3RvcHMgYmVmb3JlIGk0MGVfaW5pdF9wZl9kY2Io
-KS4NCj4NCj5JbiB0aGUgbm9ybWFsIGNhc2UgdGhlIHJlc3RvcmUgZG9lcyBub3RoaW5nLiBZb3Ug
-YXJlIHJpZ2h0IHRoYXQgaXQNCj53YXMgbm90IHdvcnRoIHRoZSBleHRyYSBwYXJhbWV0ZXIuDQo+
-DQo+PiBBbHNvLCBkb2VzIHRoZSBmbGFnIG5lZWQgdG8gY2hhbmdlIGJlZm9yZSB0aGUgc3VzcGVu
-ZCBhdCBhbGw/DQo+DQo+Tm8uIEkgbGlrZSB5b3VyIHZlcnNpb24gYmV0dGVyIHRoYW4gbWluZS4g
-Tm90aGluZyBvbiB0aGlzIHBhdGggcmVhZHMNCj50aGUgZmxhZyBiZXR3ZWVuIHRoZSBvbGQgcGxh
-Y2UgYW5kIHRoZSBuZXcgb25lLiBUaGUgdHJhbnNtaXQgcGF0aCBjYW4NCj5zdGlsbCByZWFkIGl0
-IHVudGlsIHRoZSBWU0lzIHN0b3AuIEl0IG5vdyByZWFkcyB0aGUgb2xkIHZhbHVlIHRoZXJlLA0K
-PndoaWNoIG1hdGNoZXMgdGhlIGNvbmZpZ3VyYXRpb24gaW4gdXNlLg0KPg0KPnYzIGRvZXMgaXQg
-eW91ciB3YXkuIFRoZSBmbGFnIGNoYW5nZXMgYWZ0ZXIgYSBzdWNjZXNzZnVsIHN1c3BlbmQsIHRo
-ZQ0KPmhlbHBlciBrZWVwcyBpdHMgb2xkIHNpZ25hdHVyZSwgYW5kIHRoZSBjYWxsZXIgY2xlYXJz
-DQo+X19JNDBFX1BPUlRfU1VTUEVOREVELg0KPg0KPj4gVGhlIHNhbWUgcHJvYmxlbSBleGlzdHMg
-ZnVydGhlciBkb3duIGluIGk0MGVfaHdfZGNiX2NvbmZpZygpLiBXaGF0DQo+PiBoYXBwZW5zIHRv
-IEk0MEVfRkxBR19EQ0JfRU5BLCBhbmQgdG8gdGhlIHZhbHVlIHJldHVybmVkIHRvIGRjYm5sLCB3
-aGVuDQo+PiAiTW9kaWZ5IFBvcnQgRVRTIiBvciAiRENCIFVwZGF0ZWQiIGZhaWxzIGFmdGVyIGEg
-c3VjY2Vzc2Z1bCBzdXNwZW5kPw0KPg0KPlRoZSByZXN1bHQgb2YgdGhlIHJlc3VtZSByZXBsYWNl
-cyB0aGUgZXJyb3IsIHNvIGRjYm5sIHJlcG9ydHMgc3VjY2Vzcy4NCj5UaGUgZmxhZyBrZWVwcyB0
-aGUgbmV3IHZhbHVlLg0KPg0KPlRoaXMgaGFwcGVucyBvbiByZWFsIGhhcmR3YXJlLiBYNzEwLVQ0
-TCwgTlZNIDkuNTMsIGxpbmsgYXQgMSBHYnBzLA0KPmZpcm13YXJlIExMRFAgZGlzYWJsZWQsIHVu
-cGF0Y2hlZCBkcml2ZXI6DQo+DQo+ICAjIGRjYiBldHMgc2V0IGRldiBldGgwIHRjLXRzYSAwOmV0
-cyAxOmV0cyB0Yy1idyAwOjAgMToxMDAgXA0KPiAgICAgICAgcHJpby10YyAwOjAgMTowIDI6MCAz
-OjAgNDoxIDU6MSA2OjEgNzoxDQo+DQo+VGhlIGRyaXZlciBsb2dzICJNb2RpZnkgUG9ydCBFVFMg
-ZmFpbGVkIi4gImRjYiBldHMgc2hvdyIgdGhlbiByZXBvcnRzDQo+dGhlIHJlamVjdGVkIGNvbmZp
-Z3VyYXRpb24gYXMgdGhlIGN1cnJlbnQgb25lLiBUaGUgY29uc29sZSBsb2cgaXMNCj5hdHRhY2hl
-ZCAoeDcxMC16ZXJvLXNoYXJlLXVucGF0Y2hlZC5sb2cpLg0KPg0KPk15IHByb3Bvc2VkIHNlY29u
-ZCBmaXg6DQo+DQo+ICAtIFJldHVybiB0aGUgZmlyc3QgZXJyb3IgdG8gZGNibmwuDQo+ICAtIEtl
-ZXAgdGhlIG9sZCBmbGFnIGFuZCB0aGUgb2xkIGNvbmZpZ3VyYXRpb24uDQo+ICAtIFNraXAgdGhl
-IFNldCBMTERQIE1JQiBzdGVwIGFmdGVyIGEgZmFpbHVyZS4NCj4gIC0gUmVxdWVzdCBhIFBGIHJl
-c2V0IGlmIHRoZSByZWdpc3RlcnMgd2VyZSBhbHJlYWR5IHdyaXR0ZW4sIGFzIHRoZQ0KPiAgICBv
-dGhlciBmYWlsdXJlIHBhdGhzIGluIHRoaXMgZnVuY3Rpb24gZG8uDQo+DQo+V2l0aCBpdCwgdGhl
-IHNhbWUgcmVxdWVzdCBvbiB0aGUgc2FtZSBjYXJkIGxlYXZlcyB0aGUgb2xkDQo+Y29uZmlndXJh
-dGlvbiBpbiBwbGFjZS4NCj4NCj4NCj52MyB3aWxsIGhhdmUgYm90aDogeW91ciB2ZXJzaW9uIG9m
-IHRoZSBzdXNwZW5kIGZpeCwgYW5kIHRoaXMgZml4Lg0KDQpIaSBKYW1lcywNCg0KVGhhbmtzIGZv
-ciBkaWdnaW5nIHRocm91Z2ggdGhlIHdob2xlIGZ1bmN0aW9uIGFuZCBmb3IgcmVwcm9kdWNpbmcg
-aXQNCm9uIHJlYWwgSFcsIHRoZSBkY2IgZXRzIGV4YW1wbGUgaXMgdmVyeSB1c2VmdWwuIEkgc2Vl
-IHYzIGlzIGFscmVhZHkNCm91dCwgc28gSSdsbCBjb250aW51ZSB0aGVyZS4NCg0KVGhhbmtzLA0K
-QXJrYWRpdXN6DQo=
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 6 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] mtk_ppe_cache_clear() now always calls
+  mtk_ppe_cache_lock_reserved_line().
+- [Medium] In mtk_ppe_cache_clear(), if mtk_ppe_cache_wait_idle() fails
+  (CACHE_DBG bits 3:0 still busy after udelay(100) plus 10 retries), the…
+- [Medium] Each mtk_ppe_cache_clear() call now busy-waits at least 100 us
+  (udelay(100)), plus up to about 100 us in mtk_ppe_cache_wait_idle()…
+- [Medium] MTK_PPE_FLOW_CFG_TYPES is commented as 'the enables of every
+  flow type the PPE handles' and defined as GENMASK(15, 6) | GENMASK(24,…
+- [Medium] mtk_ppe_cache_clear() now saves MTK_PPE_FLOW_CFG,
+  MTK_PPE_TB_CFG and MTK_PPE_CACHE_CTL, writes reduced values, waits at…
+- [Medium] The new idle-wait and line-lock handshake runs on every SoC
+  with no netsys version gate; only the tag differs (0x3fff before v2).
+- [Medium] net: mtk_eth_soc: reserved cache line tag 0x3fff collides with
+  FOE entry on v1
+- [Low] When the CACHE_CTL_REQ poll in mtk_ppe_cache_lock_reserved_line()
+  times out, the function only logs and returns void.
+
+--
+
+net: ethernet: mtk_eth_soc: clear the PPE cache only while the PPE is idle
+
+This commit changes mtk_ppe_cache_clear() to follow MediaTek's SDK
+driver. It stops the PPE handling flows, waits for the cache to go idle,
+disables the cache and the table scan, clears the cache, locks the
+reserved cache line 0 again and then restores the saved state. It also
+moves mtk_ppe_cache_enable() in mtk_ppe_start() so it runs after the PPE
+is enabled.
+
+> diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+> index 73dd42d47ebb7..e5bb918c84935 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_ppe.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+> @@ -127,10 +127,84 @@ static int mtk_mib_entry_read(struct mtk_ppe *ppe, u16 index, u64 *bytes, u64 *p
+
+[ ... ]
+
+> +/* Line 0 of the cache is reserved and must not hold an entry: give it a tag
+> + * no entry has, in the locked state. Clearing the cache releases it.
+> + */
+> +static void mtk_ppe_cache_lock_reserved_line(struct mtk_ppe *ppe)
+> +{
+> +	u32 tag = mtk_is_netsys_v2_or_greater(ppe->eth) ? 0x7fff : 0x3fff;
+
+[Severity: Medium]
+On netsys v1 (mt7621_data, mt7622_data and mt7623_data) this locks
+line 0 with tag 0x3fff. Isn't 0x3fff a live FOE index on those SoCs?
+
+MTK_PPE_ENTRIES is 1024 << MTK_PPE_ENTRIES_SHIFT, which is 16384.
+mtk_ppe_start() programs MTK_PPE_TB_CFG_ENTRY_NUM with the same shift
+on every SoC. Valid indices run from 0 to 0x3fff, and
+MTK_PPE_HASH_MASK is 0x3fff.
+
+mtk_ppe_init_foe_table() does not mark entry 0x3fff static. On MT7621
+it only skips offsets 12, 25, 38, 51, 76, 89 and 102 of each
+128-entry block, and 0x3fff is offset 127. On MT7622 and MT7623 it
+skips nothing. A flow that hashes into the last bucket can be placed
+in slot 0x3fff. mtk_ppe_check_skb() only rejects hashes above
+MTK_PPE_HASH_MASK, so it accepts 0x3fff.
+
+The comment above the function says line 0 gets "a tag no entry has".
+If the cache tags lines by FOE index, would a lookup for slot 0x3fff
+hit the locked line 0 instead of fetching the DRAM entry? This
+function never writes line 0's data words. The PPE could then act on
+whatever they hold, and the driver's view of that slot would no
+longer match the hardware.
+
+Only one slot out of 16384 is affected, and the commit message says
+v1 is untested. Is 0x3fff really outside the v1 tag space? If the v1
+tag field is only 14 bits wide, should mtk_ppe_init_foe_table()
+reserve entry 0x3fff on v1 so that nothing is ever committed there?
+
+[Severity: Medium]
+The idle wait and the line lock handshake now run on every SoC. Only
+the tag depends on the netsys version. They use CACHE_DBG (0x390),
+CACHE_LINE_RW (0x328), CACHE_WDATA (0x32c) and CACHE_CTL_DATA_SEL. The
+driver never touched any of these before this patch.
+
+mt7621_data, mt7622_data and mt7623_data are netsys v1 with a non-zero
+offload_version. The commit message says "Untested on SoCs before netsys
+v2".
+
+Suppose CACHE_DBG bits 3:0 read non-zero on v1. Would every teardown
+then skip the cache clear and leave stale bound entries in the cache?
+
+Suppose instead the LINE_RW/WDATA/REQ handshake works differently on v1.
+Would every teardown then hit the one second atomic poll below while
+holding ppe_lock?
+
+Could this be gated on the netsys version until it has been verified on
+v1 hardware?
+
+> +	u32 val;
+> +
+> +	ppe_m32(ppe, MTK_PPE_CACHE_LINE_RW,
+> +		MTK_PPE_CACHE_LINE_RW_LINE | MTK_PPE_CACHE_LINE_RW_OFFSET,
+> +		FIELD_PREP(MTK_PPE_CACHE_LINE_RW_LINE, 0) |
+> +		FIELD_PREP(MTK_PPE_CACHE_LINE_RW_OFFSET,
+> +			   MTK_PPE_CACHE_LINE_OFFSET_TAG));
+> +	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_DATA_SEL);
+> +	ppe_w32(ppe, MTK_PPE_CACHE_WDATA,
+> +		FIELD_PREP(MTK_PPE_CACHE_WDATA_TAG, tag) |
+> +		FIELD_PREP(MTK_PPE_CACHE_WDATA_STATE, MTK_PPE_CACHE_STATE_LOCK));
+> +	ppe_m32(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CMD,
+> +		FIELD_PREP(MTK_PPE_CACHE_CTL_CMD, MTK_PPE_CACHE_CMD_WRITE));
+> +	ppe_set(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_REQ);
+> +
+> +	if (readl_poll_timeout_atomic(ppe->base + MTK_PPE_CACHE_CTL, val,
+> +				      !(val & MTK_PPE_CACHE_CTL_REQ),
+> +				      10, MTK_PPE_WAIT_TIMEOUT_US))
+> +		dev_err(ppe->dev, "PPE cache line write timed out");
+
+[Severity: High]
+Can this poll spin for a full second with BH disabled and ppe_lock held?
+
+MTK_PPE_WAIT_TIMEOUT_US is 1000000. Until now it was only used with
+sleeping polls (mtk_ppe_wait_busy() and mtk_ppe_mib_wait_busy()).
+
+The commit message says this line write does not complete while the PPE
+is disabled after mtk_ppe_stop(). mtk_ppe_stop() clears
+MTK_PPE_GLO_CFG_EN and writes 0 to FLOW_CFG. It only invalidates the
+hardware FOE entries, so the software mtk_flow_entry objects keep
+entry->hash != 0xffff.
+
+Consider a later teardown of such a flow, for example:
+
+- a tc filter delete on a downed device
+- nf_flowtable cleanup for an upper VLAN device whose NETDEV_DOWN comes
+  after the real device's ndo_stop
+- unregister
+
+The call chain would be:
+
+mtk_flow_offload_destroy()
+  mtk_foe_entry_clear()
+    spin_lock_bh(&ppe_lock)
+    __mtk_foe_entry_clear()
+      mtk_ppe_cache_clear()
+        mtk_ppe_cache_lock_reserved_line()
+          readl_poll_timeout_atomic(..., 10, MTK_PPE_WAIT_TIMEOUT_US)
+
+mtk_eth_setup_tc_block_cb() only checks tc_can_offload(). It does not
+check whether the device is running, so these destroys still go through.
+
+For an L2 flow, __mtk_foe_entry_clear() recurses over every bound
+subflow within the same lock hold:
+
+	if (entry->type == MTK_FLOW_TYPE_L2) {
+		...
+		hlist_for_each_entry_safe(entry, tmp, head, l2_data.list)
+			__mtk_foe_entry_clear(ppe, entry);
+		return;
+	}
+
+With N subflows that becomes N seconds of atomic busy-wait, plus an
+unratelimited dev_err() for each one. Could this trigger soft lockup and
+RCU stall reports?
+
+The comment this patch adds in mtk_ppe_start() states the same
+precondition ("the cache may not complete the lock of its reserved line
+until the PPE is enabled"). The teardown path does not check it. Before
+this patch, mtk_ppe_cache_clear() was just two register writes.
+
+> +}
+> +
+> +/* Drop every entry the PPE holds in its cache. The PPE must not be using the
+> + * cache meanwhile: it stops handling flows, and the cache must go idle first.
+> + */
+>  static void mtk_ppe_cache_clear(struct mtk_ppe *ppe)
+>  {
+> +	u32 flow_cfg, tb_cfg, cache_ctl;
+> +
+> +	flow_cfg = ppe_r32(ppe, MTK_PPE_FLOW_CFG);
+> +	ppe_w32(ppe, MTK_PPE_FLOW_CFG, flow_cfg & ~MTK_PPE_FLOW_CFG_TYPES);
+> +	udelay(100);
+
+[Severity: Medium]
+Each call now busy-waits at least 100us here. It can wait up to about
+another 100us in mtk_ppe_cache_wait_idle() and the line write poll. All
+of that time every flow type is disabled in FLOW_CFG. On the teardown
+path, every call holds the global ppe_lock taken with spin_lock_bh().
+
+When an L2 flow is torn down, __mtk_foe_entry_clear() runs a full
+quiesce and clear for each subflow that still has a valid hash, all
+within one lock hold. Received traffic creates these subflows in
+__mtk_ppe_check_skb():
+
+	mtk_foe_entry_commit_subflow(ppe, entry, hash);
+
+It creates one per unbound hash that matches the L2 flow, up to
+MTK_PPE_ENTRIES (16384).
+
+A sender on the bridged segment could vary its L3/L4 fields to create
+many subflows. One L2 teardown might then hold ppe_lock with BH disabled
+for about 1.6s. RX NAPI on other CPUs would spin on the same lock in
+__mtk_ppe_check_skb() for that time.
+
+__mtk_ppe_check_skb() and mtk_flow_entry_update_l2() set hash = 0xffff
+before clearing, so only the teardown recursion multiplies the cost.
+
+Would it be enough to invalidate all the subflows first and then clear
+the cache once?
+
+> +
+> +	if (mtk_ppe_cache_wait_idle(ppe)) {
+> +		dev_err_ratelimited(ppe->dev, "PPE cache busy, not cleared");
+> +		goto out;
+> +	}
+
+[Severity: Medium]
+If mtk_ppe_cache_wait_idle() fails, the CACHE_CTL_CLEAR pulse is skipped.
+mtk_ppe_cache_clear() returns void, so the caller can't tell. By this
+point __mtk_foe_entry_clear() has already invalidated the DRAM entry,
+and it goes on to free the slot:
+
+		hwe->ib1 |= FIELD_PREP(MTK_FOE_IB1_STATE, MTK_FOE_STATE_INVALID);
+		dma_wmb();
+		mtk_ppe_cache_clear(ppe);
+		...
+	entry->hash = 0xffff;
+
+The cache may still hold the bound copy of this entry. Could the hardware
+then keep forwarding the torn-down flow with stale rewrite and
+destination info, while the driver treats the slot as free?
+
+Nothing retries the clear. __mtk_foe_entry_commit() also does no cache
+flush when it reuses an unbound slot. Before this patch the clear pulse
+was unconditional.
+
+The 9,600 teardown run in the commit message never hit this path, so
+how often it happens is unclear.
+
+> +
+> +	tb_cfg = ppe_r32(ppe, MTK_PPE_TB_CFG);
+> +	ppe_clear(ppe, MTK_PPE_TB_CFG, MTK_PPE_TB_CFG_SCAN_MODE);
+> +	cache_ctl = ppe_r32(ppe, MTK_PPE_CACHE_CTL);
+> +	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_EN);
+> +
+>  	ppe_set(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CLEAR);
+>  	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CLEAR);
+> +	mtk_ppe_cache_lock_reserved_line(ppe);
+> +
+> +	ppe_m32(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_EN,
+> +		cache_ctl & MTK_PPE_CACHE_CTL_EN);
+> +	ppe_m32(ppe, MTK_PPE_TB_CFG, MTK_PPE_TB_CFG_SCAN_MODE,
+> +		tb_cfg & MTK_PPE_TB_CFG_SCAN_MODE);
+
+[Severity: Low]
+When the REQ poll in mtk_ppe_cache_lock_reserved_line() times out, this
+code still restores CACHE_CTL_EN and TB_CFG SCAN_MODE. Line 0 is left
+unlocked, because the clear pulse just above released it. Isn't that the
+state the commit message says the PPE must not run in?
+
+REQ is also left set with CMD=WRITE. Every later read-modify-write of
+CACHE_CTL writes REQ=1 back: this EN restore, the next CLEAR pulse and
+the EN write in mtk_ppe_cache_enable(). If REQ is write-1-to-start,
+could that re-issue the stale line write?
+
+Should mtk_ppe_cache_lock_reserved_line() return an error so the caller
+can handle the timeout?
+
+> +out:
+> +	ppe_w32(ppe, MTK_PPE_FLOW_CFG, flow_cfg);
+>  }
+
+[Severity: Medium]
+Can two callers run this save and restore of FLOW_CFG, TB_CFG and
+CACHE_CTL at the same time?
+
+The two callers are:
+
+- __mtk_foe_entry_clear(), which holds ppe_lock. It is reached from
+  mtk_flow_offload_cmd() under mtk_flow_offload_mutex but without RTNL,
+  for example from the nf_flowtable offload work, including WED flows.
+- mtk_ppe_start() and mtk_ppe_stop(), which call mtk_ppe_cache_enable()
+  from mtk_open() and mtk_stop(). They hold RTNL but not ppe_lock.
+
+No lock is held on both paths. One possible interleaving:
+
+mtk_ppe_start()                     destroy path
+  FLOW_CFG = X
+                                    flow_cfg = X
+                                    FLOW_CFG = X & ~TYPES
+  mtk_ppe_cache_clear()
+    flow_cfg = X & ~TYPES
+                                    FLOW_CFG = X
+    FLOW_CFG = X & ~TYPES
+
+The PPE would then run with every flow type disabled until the next stop
+and start.
+
+A second interleaving: a destroy is inside
+mtk_ppe_cache_lock_reserved_line() when mtk_ppe_stop() clears
+GLO_CFG_EN. The poll then runs its full second, after which the destroy
+restores CACHE_CTL_EN, TB_CFG SCAN_MODE and FLOW_CFG = X on top of the
+stopped PPE.
+
+Before this patch the overlap was two MMIO writes, and only to
+CACHE_CTL.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_regs.h b/drivers/net/ethernet/mediatek/mtk_ppe_regs.h
+> index 3ce088eef0efd..8665d91d4d24e 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_ppe_regs.h
+> +++ b/drivers/net/ethernet/mediatek/mtk_ppe_regs.h
+> @@ -38,6 +38,9 @@
+>  #define MTK_PPE_FLOW_CFG_IP4_HASH_FLOW_LABEL	BIT(18)
+>  #define MTK_PPE_FLOW_CFG_IP4_HASH_GRE_KEY	BIT(19)
+>  #define MTK_PPE_FLOW_CFG_IP6_HASH_GRE_KEY	BIT(20)
+> +/* the enables of every flow type the PPE handles */
+> +#define MTK_PPE_FLOW_CFG_TYPES			(GENMASK(15, 6) | \
+> +						 GENMASK(24, 21) | BIT(31))
+
+[Severity: Medium]
+The comment says this mask covers every flow type enable. However,
+MTK_PPE_FLOW_CFG_IP4_NAT_FRAG is BIT(17), which is outside the mask.
+
+mtk_ppe_start() sets that bit in the same FLOW_CFG write as the other
+flow types. The similar IP4_TCP_FRAG (bit 6) and IP4_UDP_FRAG (bit 7)
+enables are inside the mask.
+
+Does mtk_ppe_cache_clear() leave IPv4 NAT fragment handling enabled
+while the cache is being cleared? Should BIT(17) be part of
+MTK_PPE_FLOW_CFG_TYPES, or is the comment inaccurate?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220-mtk-ppe-cache-flush-v1-1-a5451d7e5269%40gmail.com
