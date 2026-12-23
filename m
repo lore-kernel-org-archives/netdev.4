@@ -1,54 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060897;
-	b=zIAzQZ71y81ZidtdZFk5nOkCcPNkQSPbH0KlVMzyUAl1qaeMZK5aPwdmV/jlRU32vMyb
-	 ALIEnPa5h8WO/c7UN7rqGdA6LZ5hRm2qwLFmcBCRu9UecF4/oQMyKXqFqbv6NA7w5NkPb
-	 PT3fe+yA8SW1ytvcpktw29z/pIUfEN+KZ9pMHAksjTOWHWTNxJsLz//YrRZgz+99pS++X
-	 MCOXocvtP3oIzS1T+y7CNAIhXuBxU8q4QCY7eu8gcIGJvWbkzUKqeLKbSbWzQq9+iKEy1
-	 7U41acFt4NhAExPp0vJPzX9WmmqGoEciCA5NMsJ7XEq/HOD6hOZ9nRFJOm9Pv1SHTBw==
+	t=1798060958;
+	b=s3Xy6jjH/8XcKVsi0gs0uafb+nEqpVjmhWqiZSgUIedlgBwoZBzP9bEHQwTZjyjEr5ZG
+	 qz2GxbbnAS95tBxkEI2cLsjgXh04K0cuXBR9IsHcHKyYQA974vfU6iomKBUXii9grSIzQ
+	 eTgC0JV+bBSyor3rWnPDndTMu8WkJfOWvJCIZ9Rri+2Y40gEeQErNqq92q7gTBslmIPfz
+	 xMbSIMZNIE6fCLHza8fkqHTbtmW4BkkXlb7RDLWHe8fGMy15PL7og+1g2Aj9yBeLzAMfs
+	 amtR39Ey3Aw62CGgTqOaVMIAtU+6rKQRmn7wbBRQuF6NgX0YWCPbpRrx/v1BijYQgJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060897;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7jBboBhxdPk7bnCOl5FCI3eAE03Rg8A37D9I1oEyMY0=;
-	b=I2OvffXyp1aLiDl8b/3S2cjsjC5qIBXjGJXz/s50gEUrEEJnaNkcECxHujO5U/FWddXf
-	 k/uJ5z7cw3Lj/GvBM5YdbAqdDo7IBPf9ym+9ZbmcF8DXfEUq6k9t8OLzdmg9nlFN68dma
-	 IpxyS5z5DiZ4AGpjRSDFuXRyVVlKx8x0erSopPzi5TZxxwTvy1lgME4NYQJ3IHVEk1pnC
-	 1B4aKlKSYHeVyBhzj2zNcJvfHBLwi5XQVLtjXiLLSor5NmtJRuLS/cbSX/LZ/1o5QGq2A
-	 FHcbX68WqQqTZzADkTOcMBeNlDPepmouSrMaWgmg76/0qLsCZT3aXW+7rPEWJ3NLuFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FhmolnkEJYGVta0Rs5wUE2pthL9a2Eq60V4+fyA1mvw=;
+	b=f8tsdJfg99vlbX08I41jKSHVpH1Tn3fKKobxsf4WXhzwiaGbvIAHVd2jq/txiQMiULIa
+	 LZQFm/q+eBlu6zBNv9H2+1AOycXHdRzf8mxZNcsURS/U5Gg24WYtdVbOhoHS9hXZmDc1c
+	 lds1LuNhjc+BrjfXUBoItz8x9Y5aIEJyVSgU897M9rGJgYLzfk/k3cTNWH2r5/28XMHe4
+	 1WdjkgfXdCUxDRqo/D/KGplgjU+oSjhLrk19zhifihNEscRqzU0OWsW5h4+9hrHUweW1+
+	 IJXozfIWkAVa3+ieg0ylpCnMRFgz0jOXKn16GDzLtsnAA48EvV5SErXfrzsNTfltQ/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ucn9iJo7;
-	arc=none smtp.remote-ip=91.218.175.138
-Received: from out-138.mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SbYcR17m;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F2B606A31F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 21:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F2B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB2A606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 21:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BB2A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ucn9iJo7
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=WVuEm010yQhLfQxwAmN02tYkWljyvTh9taduHTWUcKw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798060893; v=1; x=1798665693;
- b=ucn9iJo7GwnXCzL71TglL5XQU+MgLDRf56dtUtuaH6b5WdEia+5oelW5NPY0eQ8KPaZ4uSJO
- v+HfBD2hsUEVPiOGAjxU38+KWWMDGT49dvZ49vrK7WoQSBH946F5UTVNewPJ052bsNRtoKBeBha
- TNJ22hHZJPeDkpWuFX+m3PWc=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4174706870f6423a;
-	Wed, 23 Dec 2026 21:21:33 +0000
-X-Mizu-Trace-ID: 4174706870f6423a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <30ba10f4-a732-44e2-adc1-7e4ab97a3c15@linux.dev>
-Date: Wed, 23 Dec 2026 21:21:28 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SbYcR17m
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b8f73b7093so21892207b3.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:22:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798060956; x=1798665756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FhmolnkEJYGVta0Rs5wUE2pthL9a2Eq60V4+fyA1mvw=;
+        b=SbYcR17m+dphCJYfBR8BsgjDlFQC9ygyuu5oVgjmYLNxos/U4KuUHAQSM1vt+leQTy
+         8Z7R4LvT7Gs+xY7yNf9X6vJLgz4cyS/PdraR3grBqrkbEd7aQ9fPYhdy1BKuGH5AHmb5
+         9iZFvAMI2gyU2ND4opuRov7v5o7IA5eoOzMhX9EId/3u6dZMO7gxR82/esV3QyLffsW1
+         6X8O5rWDYncDgSGAnqZLLyOoSiSG2e2x8ElfRZiGvzK8osj1cs+aqTyU1MBfcnPWc9r7
+         XeACBAAafRTqJC27DFoHtandY1lyrglGnodkrHW1HCE1fv47szOuQ49Z1CgmiBFT8r64
+         9xGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798060956; x=1798665756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FhmolnkEJYGVta0Rs5wUE2pthL9a2Eq60V4+fyA1mvw=;
+        b=TP41z2A15BOZV9BreQdjNBeC4EBiaIS/IlvKx+/zSAIt+dWgR2Kdhl/Aj9K7qrrHwk
+         GLNL7CU9rz1N8RtLYczCLcQdvAT72bqEfZDMwV8o/Fvs3VvkjdTq7IhJP0hv9MuvvMe3
+         fm2Mg8WcB/J6xy58eTALMWTz0nRFKEeMt/BvGa5JAughc5NICv9hqqr6uTrQ0HsgZmrM
+         tHmgtNEnV1HigAnskD3jLxENPFsmekBx4tln53NbjiL55LaKZkFye7N5zX63dprcS5b9
+         6MtTcMusAlvsGsW262mZiKIZpzb91e3VIorroNhPtm2rFg6+5+8AtfeaDu0fadgSj/iG
+         D6lg==
+X-Forwarded-Encrypted: i=1; AL+hErEP+ZACC4D/OR32T9PZZAM9DI5GYq4rm4m0eKej16fabb8rMu0JOOJvXPlWlVuQ9M71HEL7KW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgpiDgpBzO+LGofIzg7tejC1ZEvxUxdP5H4KvsL/UyceKgXAm8
+	fExKSs340iF+VNTV3wThQlaBBq49jEypTi/mIJdztl6XGcEOnGRBQXSU
+X-Gm-Gg: AZFdTZchO2SW8uDtLxqSwLP3AZx3OhIT9sZEzqiQgWABDkmt666AImYuw2uJmsJ0gPf
+	3aEx0QttUazi2UcruYFAy05+ToWXKmMVNJF2gKpNZ9mVa0JpNeJS3ccYtNPcGzgQRSbbJIa/LCL
+	VcUeznJu11oRYy05PY7usc3VtKV17UEtbutGUZ53CiN78sr9JxZFLks4v/llCaAIDJXqiUQgdIG
+	FAsmQJwn3CcYK/mFSNNecnytv4YSRvi88jGp7bponCwN2se/6CcqdhGHGZzWuzJ7MSQhFUOr6XX
+	bImXbKfE7jA3UOe2q5UguyZ49cbIsSi7kkl0XfmerI5F3XFdV9t9M9Z+ARMhK6g+0bGVgSRJLEf
+	pNeDHaBZC0kPCDe0ELwzTYLdDqv+oJgI9NSQGiVPGSy3DlXD/7OSjECwq2CNUDFExvnrlu6oxqO
+	bXwiM7YzXppxQYSkqBXP5kqVtBPGurNuGz2oodV80+JitrMHrxvsseDLvARknjwufzX8hD8pB6L
+	DePzSua8q1fhmUDGPrFhsPgDZY/hoSX+aIACmpQUGqd93C+TEHayHjLSgzG17jQjphf2O7J6k1k
+	PA+OthkyNuz9O5tuzcHAphldTclrRePDyRBLUSXg7CVeLAI+pgPCE5aKa6iItO0zj0bd8eqmXg1
+	oZPINDgWONHqi
+X-Received: by 2002:a05:690c:7107:b0:8b9:335:6202 with SMTP id 00721157ae682-8b9192b9d9dmr20845927b3.83.1798060956371;
+        Wed, 23 Dec 2026 13:22:36 -0800 (PST)
+Received: from VPN-156-211.vpn.usf.edu ([131.247.244.156])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c50csm67470347b3.10.2026.12.23.13.22.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 13:22:35 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Simon Horman <horms@kernel.org>,
+	Phil Sutter <phil@nwl.cc>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	bridge@lists.linux.dev,
+	bpf@vger.kernel.org,
+	dev@openvswitch.org,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Subject: [PATCH net] net: drop wrong family routes to fix 43 type confusions in 14 subsystems
+Date: Wed, 23 Dec 2026 16:22:09 -0500
+Message-ID: <20261223212209.39051-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,74 +132,301 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in
- generic_ocp_read()
-To: weidongw@illinois.edu, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
- netdev@vger.kernel.org
-References: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 21/12/2026 17:18, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> generic_ocp_read() returns without writing the caller's buffer when
-> the device is inaccessible, the arguments are invalid or kmalloc()
-> fails, and get_registers() copies uninitialized memory after a short
-> transfer. Callers such as ocp_read_word() and
-> rtl8152_get_ethtool_stats() ignore the result, so stack or heap
-> contents reach user space, for example via ethtool -S.
-> 
-> Zero the buffer before reading and allocate the bounce buffer with
-> kzalloc(). Zero is what kernels with INIT_STACK_ALL_ZERO see today.
-> The 0xff used for failed transfers since commit f53a7ad18959 ("r8152:
-> Set memory to all 0xFFs on failed reg reads") would make busy-bit
-> polls time out on an inaccessible device.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: ac718b69301c ("net/usb: new driver for RTL8152")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> Changes in v2:
-> - Zero the buffer in generic_ocp_read() and use kzalloc() for the
->    bounce buffer in get_registers(), instead of initializing only the
->    ethtool stats buffer, so every caller is covered (Sashiko review)
-> - v1: https://lore.kernel.org/all/20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu/
-> 
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1): drivers/net/usb/r8152.o;
->    no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->   drivers/net/usb/r8152.c | 6 +++++-
->   1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index d3bb7ee9c9bf..c2892b33b482 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-> @@ -1372,7 +1372,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
->   	int ret;
->   	void *tmp;
->   
-> -	tmp = kmalloc(size, GFP_KERNEL);
-> +	tmp = kzalloc(size, GFP_KERNEL);
->   	if (!tmp)
->   		return -ENOMEM;
+A packet can carry a route of the other IP family, because code that sets
+the packet's type does not drop the route it already has.
 
-This change covers the case when the amount of transferred data is less
-than size of allocated buffer. Maybe better copy the real transferred
-amount of data (ret value of r8152_control_msg())?
+14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
+HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
+and ovpn.
 
-[...]
+I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
+kernel BUG [1]. An unprivileged user can reach 36 of them through a
+user namespace. There are both reads and writes.
+
+Fix this by dropping a route whose family does not match the packet's
+type. Do it once for every received packet, in __netif_receive_skb_core(),
+and wherever the type changes on a path that can send the packet without
+going through there.
+
+Link: https://github.com/agusnicco/very-confused [1]
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+---
+The reproducers are in reproducers.zip in the github above.
+Maintainers can find the password in a reply to this email.
+
+Tested on net c7e9456f54e0 with KASAN and KMSAN, using the 43 reproducers:
+all 43 reports reproduce without the patch, and none do with it.
+Path MTU updates through ipip, ip6tnl and gretap tunnels and ARP
+with a route's tunnel key behave the same.
+
+I measured the cost of the check in __netif_receive_skb_core() on x86_64
+with gcc 13, by single-stepping packets in QEMU: 4 extra instructions for a
+packet without a route (average case), and 17 in the worst case:
+an IPv6 packet that keeps its route, for example over loopback.
+
+There are more bugs of this class that need special logic to
+fix and this does not address. I was planning to make this a
+small series fixing all but it grew more than I wanted. This
+fixes the 43 cases that the new function can address. I know of
+8 more that need about 6 patches.
+
+I found this during an LLM-assisted code audit.
+
+ include/net/dst_metadata.h       | 23 +++++++++++++++++++++++
+ net/bridge/br_netfilter_hooks.c  |  1 +
+ net/bridge/br_netfilter_ipv6.c   |  2 ++
+ net/core/dev.c                   |  4 ++++
+ net/core/filter.c                |  3 +++
+ net/core/skbuff.c                |  4 ++++
+ net/hsr/hsr_forward.c            |  3 +++
+ net/netfilter/nf_flow_table_ip.c |  2 ++
+ net/nsh/nsh.c                    |  2 ++
+ net/openvswitch/flow.c           |  1 +
+ net/sched/act_ife.c              |  2 ++
+ 11 files changed, 47 insertions(+)
+
+diff --git a/include/net/dst_metadata.h b/include/net/dst_metadata.h
+index 02fffbb85099..8c223b1f7eb6 100644
+--- a/include/net/dst_metadata.h
++++ b/include/net/dst_metadata.h
+@@ -97,6 +97,29 @@ static inline bool skb_valid_dst(const struct sk_buff *skb)
+ 	return dst && !(dst->flags & DST_METADATA);
+ }
+ 
++/* Drops a route of the other IP family, which the packet got before its type
++ * changed. Call this after setting skb->protocol.
++ */
++static inline void skb_dst_drop_wrong_family(struct sk_buff *skb)
++{
++	const struct dst_entry *dst = skb_dst(skb);
++	unsigned short family;
++
++	/* The bridge gives IPv6 packets a fake IPv4 route on purpose */
++	if (!dst || dst->flags & (DST_METADATA | DST_FAKE_RTABLE))
++		return;
++
++	if (skb->protocol == htons(ETH_P_IP))
++		family = AF_INET;
++	else if (skb->protocol == htons(ETH_P_IPV6))
++		family = AF_INET6;
++	else
++		return;
++
++	if (unlikely(dst->ops->family != family))
++		skb_dst_drop(skb);
++}
++
+ static inline int skb_metadata_dst_cmp(const struct sk_buff *skb_a,
+ 				       const struct sk_buff *skb_b)
+ {
+diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
+index e15355ff215a..30fa7b5c3e63 100644
+--- a/net/bridge/br_netfilter_hooks.c
++++ b/net/bridge/br_netfilter_hooks.c
+@@ -535,6 +535,7 @@ static unsigned int br_nf_pre_routing(void *priv,
+ 	nf_bridge->ipv4_daddr = ip_hdr(skb)->daddr;
+ 
+ 	skb->protocol = htons(ETH_P_IP);
++	skb_dst_drop_wrong_family(skb);
+ 	skb->transport_header = skb->network_header + ip_hdr(skb)->ihl * 4;
+ 
+ 	NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING, state->net, state->sk, skb,
+diff --git a/net/bridge/br_netfilter_ipv6.c b/net/bridge/br_netfilter_ipv6.c
+index d8548428929e..8fc9fa361462 100644
+--- a/net/bridge/br_netfilter_ipv6.c
++++ b/net/bridge/br_netfilter_ipv6.c
+@@ -28,6 +28,7 @@
+ #include <linux/in_route.h>
+ #include <linux/inetdevice.h>
+ 
++#include <net/dst_metadata.h>
+ #include <net/ip.h>
+ #include <net/ipv6.h>
+ #include <net/ip6_route.h>
+@@ -178,6 +179,7 @@ unsigned int br_nf_pre_routing_ipv6(void *priv,
+ 	nf_bridge->ipv6_daddr = ipv6_hdr(skb)->daddr;
+ 
+ 	skb->protocol = htons(ETH_P_IPV6);
++	skb_dst_drop_wrong_family(skb);
+ 	skb->transport_header = skb->network_header + sizeof(struct ipv6hdr);
+ 
+ 	NF_HOOK(NFPROTO_IPV6, NF_INET_PRE_ROUTING, state->net, state->sk, skb,
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415ed..1da38baaa92b 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5787,6 +5787,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 		__skb_push(skb, ETH_HLEN);
+ 		skb->pkt_type = PACKET_HOST;
+ 		skb->protocol = eth_type_trans(skb, skb->dev);
++		skb_dst_drop_wrong_family(skb);
+ 	}
+ 
+ 	/* Redirect/Tx gives L2 packet, code that will reuse skb must __skb_pull
+@@ -6299,6 +6300,9 @@ another_round:
+ 
+ 	__this_cpu_inc(softnet_data.processed);
+ 
++	/* A device may have changed the type of a packet that has a route */
++	skb_dst_drop_wrong_family(skb);
++
+ 	if (static_branch_unlikely(&generic_xdp_needed_key)) {
+ 		int ret2;
+ 
+diff --git a/net/core/filter.c b/net/core/filter.c
+index a89c777a3da6..4c5593175226 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2228,6 +2228,9 @@ static int __bpf_redirect_common(struct sk_buff *skb, struct net_device *dev,
+ static int __bpf_redirect(struct sk_buff *skb, struct net_device *dev,
+ 			  u32 flags)
+ {
++	/* An lwt_xmit program may have pushed a header of the other family */
++	skb_dst_drop_wrong_family(skb);
++
+ 	if (dev_is_mac_header_xmit(dev))
+ 		return __bpf_redirect_common(skb, dev, flags);
+ 	else
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 5562950060c8..af2a361a4b2e 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -69,6 +69,7 @@
+ 
+ #include <net/protocol.h>
+ #include <net/dst.h>
++#include <net/dst_metadata.h>
+ #include <net/sock.h>
+ #include <net/checksum.h>
+ #include <net/gro.h>
+@@ -6855,6 +6856,7 @@ struct sk_buff *skb_vlan_untag(struct sk_buff *skb)
+ 
+ 	skb_pull_rcsum(skb, VLAN_HLEN);
+ 	vlan_set_encap_proto(skb, vhdr);
++	skb_dst_drop_wrong_family(skb);
+ 
+ 	skb = skb_reorder_vlan_header(skb);
+ 	if (unlikely(!skb))
+@@ -6931,6 +6933,7 @@ int __skb_vlan_pop(struct sk_buff *skb, u16 *vlan_tci)
+ 	skb_postpull_rcsum(skb, skb->data + (2 * ETH_ALEN), VLAN_HLEN);
+ 
+ 	vlan_remove_tag(skb, vlan_tci);
++	skb_dst_drop_wrong_family(skb);
+ 
+ 	skb->mac_header += VLAN_HLEN;
+ 
+@@ -7182,6 +7185,7 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+ 		skb_mod_eth_type(skb, hdr, next_proto);
+ 	}
+ 	skb->protocol = next_proto;
++	skb_dst_drop_wrong_family(skb);
+ 
+ 	/* Clear the inner state when the last label is gone or the recorded
+ 	 * inner header precedes the current network header. Point it at the
+diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+index bcb0246cab51..734abf59a90c 100644
+--- a/net/hsr/hsr_forward.c
++++ b/net/hsr/hsr_forward.c
+@@ -12,6 +12,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/etherdevice.h>
+ #include <linux/if_vlan.h>
++#include <net/dst_metadata.h>
+ #include "hsr_main.h"
+ #include "hsr_framereg.h"
+ 
+@@ -172,6 +173,7 @@ static struct sk_buff *create_stripped_skb_hsr(struct sk_buff *skb_in,
+ 	memcpy(dst, src, copylen);
+ 
+ 	skb->protocol = eth_hdr(skb)->h_proto;
++	skb_dst_drop_wrong_family(skb);
+ 	return skb;
+ }
+ 
+@@ -260,6 +262,7 @@ static struct sk_buff *prp_fill_rct(struct sk_buff *skb,
+ 	trailer->sequence_nr = htons(frame->sequence_nr);
+ 	trailer->PRP_suffix = htons(ETH_P_PRP);
+ 	skb->protocol = eth_hdr(skb)->h_proto;
++	skb_dst_drop_wrong_family(skb);
+ 
+ 	return skb;
+ }
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index f120de02e6f5..3b3a36dbdb51 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -11,6 +11,7 @@
+ #include <linux/if_vlan.h>
+ #include <net/gre.h>
+ #include <net/gso.h>
++#include <net/dst_metadata.h>
+ #include <net/ip.h>
+ #include <net/ipv6.h>
+ #include <net/ip6_route.h>
+@@ -454,6 +455,7 @@ static void nf_flow_encap_pop(struct nf_flowtable_ctx *ctx,
+ 			break;
+ 		}
+ 	}
++	skb_dst_drop_wrong_family(skb);
+ 
+ 	if (skb->protocol == htons(ETH_P_IP) ||
+ 	    skb->protocol == htons(ETH_P_IPV6))
+diff --git a/net/nsh/nsh.c b/net/nsh/nsh.c
+index dd4de50fc38c..c7b6b2cc329c 100644
+--- a/net/nsh/nsh.c
++++ b/net/nsh/nsh.c
+@@ -8,6 +8,7 @@
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
+ #include <linux/skbuff.h>
++#include <net/dst_metadata.h>
+ #include <net/gso.h>
+ #include <net/ip_tunnels.h>
+ #include <net/nsh.h>
+@@ -70,6 +71,7 @@ int nsh_pop(struct sk_buff *skb)
+ 	skb_reset_network_header(skb);
+ 	skb_reset_mac_len(skb);
+ 	skb->protocol = inner_proto;
++	skb_dst_drop_wrong_family(skb);
+ 
+ 	return 0;
+ }
+diff --git a/net/openvswitch/flow.c b/net/openvswitch/flow.c
+index 5fbeb0cca9dc..b2763f402ea9 100644
+--- a/net/openvswitch/flow.c
++++ b/net/openvswitch/flow.c
+@@ -970,6 +970,7 @@ static int key_extract(struct sk_buff *skb, struct sw_flow_key *key)
+ 			skb->protocol = key->eth.cvlan.tpid;
+ 		else
+ 			skb->protocol = key->eth.type;
++		skb_dst_drop_wrong_family(skb);
+ 
+ 		skb_reset_network_header(skb);
+ 		__skb_push(skb, skb->data - skb_mac_header(skb));
+diff --git a/net/sched/act_ife.c b/net/sched/act_ife.c
+index e04c59291b3a..97972de3c989 100644
+--- a/net/sched/act_ife.c
++++ b/net/sched/act_ife.c
+@@ -21,6 +21,7 @@
+ #include <linux/rtnetlink.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
++#include <net/dst_metadata.h>
+ #include <net/net_namespace.h>
+ #include <net/netlink.h>
+ #include <net/pkt_sched.h>
+@@ -770,6 +771,7 @@ static int tcf_ife_decode(struct sk_buff *skb, const struct tc_action *a,
+ 	}
+ 
+ 	skb->protocol = eth_type_trans(skb, skb->dev);
++	skb_dst_drop_wrong_family(skb);
+ 	skb_reset_network_header(skb);
+ 	if (!skb_at_tc_ingress(skb)) {
+ 		skb_push(skb, ETH_HLEN);
+-- 
+2.53.0
+
