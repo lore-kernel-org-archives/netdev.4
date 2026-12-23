@@ -1,60 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043187;
-	b=HYocIEx+L6P3H2m2ftGk8BcoQ8FHWJwBzqAI0cs9KECqOBgRuJT6fcCxt6ATuLUNPFvZ
-	 4Dwdq7Tnlyb4OuN2VreRDVxxjMZD7Vn0AKbw7nfru7jBJ0I9Q2hRBSh3I1h0+dadR8F0i
-	 /aQtmSriTBlidpSgNIlEEipTi87kkmTWA88FhebaItrPGTBXEHNXV4m2bMCPysL8y3TqG
-	 tlU3J/NdLfJ8vF6P3tGnFQsql2h8jFdIfA/p3MaCtkNAF/CjfOKRQymL8yLylRpa22OY5
-	 nMvDcnjddwL2jVSbkBNsU+bcLtILUrkUPiZL5gbZSvByAGdIeW03munv6I8jyL4fujA==
+	t=1798043403;
+	b=Nkxa3vFC1ukv8uABtjUahSavggcnitJDiS3lZShUC3foJmmzseuqudJmRTnJbuZArHeV
+	 YTGZdbYVfPVmGVrmIGW7PYcxITYuJdcDsBEekI/r3Y5FHzPxbMtAWd+PvGXaDBSeudO7L
+	 vmTOW6JDczeVsSoDFAbkkcN0OPKCkVmvHmvYR3H6KWNcTGpdG1jHITI4fE2zpw5Wf+mBR
+	 +HD8IRPBZ1NQdAYJF/pqML7zdxa1ldtbusMaV7naWCMPf8OYn5moers6Ygm/zAJsSgyzG
+	 HLyTBtvRkfeqBVcNIyYF7Eh+WRMX1sXGrOpPPm3V3/MWn3JGbBZRY1577GyOTJvW7Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043187;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tK4iQlAKbC/x1sz/i0jXmjhJvO6vSjxDj3lNB0cbEbM=;
-	b=OvAeKeRLH5xEoIaaUOBNtKpXnWbCPnUyK1WlB0xgpt11ECWbCEL0NGEAvmoiV9Gt8sQj
-	 HklxXuXL7yu/iFPaenSuDx4JrW8rH8iMl+lbnSS0N2KCoI1Fk56F93NszvowJDp+4Tb6t
-	 +y6EZGk8dEDJKoiuncAc4/y+pavxsty9OG1kZr1fbzK4eIc+qU6AjAblQ3I6eSa9VowSg
-	 oGEiOoz1sOEC9b7KWTXW4q3vKXUt4WNXK/2Zy4e6Edv0Hi9kQXvCGuvsiXKcr6hXl6GTC
-	 KQg6H/iFy+0d5NTO8ikCNqxSnw32JGSYgJrjkC/HkNNHeZ6M6tBOYTGwrY8a30Ly4yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043403;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Q6PLdxrYehLTX6uT2V9fJ8eckdNmmwwornuGtju0aFc=;
+	b=JrfugJzC5IsTn7rcdxb/NcQWQfogNVlH7j28t029jbzqbd1e2CTW/Goy1uhqYkBTNqJY
+	 MiwaZYj1vuBq4ZSYEyrUiYJ/j39kDEkb7loDbFl8uOk0Kdt7p6GbGbwuS+0LKOHry+UQP
+	 L9bHap+BTRIPnVboqh7YfMEPFsFrcsKyqT6QJ+wuVIysflQPLFW/IvmI4k5T4FftcGtzb
+	 QWffQkS+GluIrjS0HhuFkde27uvo4mS3XJSLmtElDqM70wis9XYm9YaljIBf00qI9GBUW
+	 7EOkxuqAg69K5jLjKl0wS2vc9eQkqMnHB6DyCjeGSygdHuz0EYCoe2KYRBL1cEXppMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLqmtLaO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYO4A+MK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ADB606A31A;
-	Wed, 23 Dec 2026 16:26:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1D2606A336;
+	Wed, 23 Dec 2026 16:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLqmtLaO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C3D1F000D9;
-	Wed, 23 Dec 2026 16:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYO4A+MK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D121F000DB;
+	Wed, 23 Dec 2026 16:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043186;
-	bh=tK4iQlAKbC/x1sz/i0jXmjhJvO6vSjxDj3lNB0cbEbM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XLqmtLaONnmva80zQr3ZlgSF3tSfJyApANycUStAIwrj3gdenLscNzwK6gLrIC3It
-	 3YWG2sZvMI1UKh9c/VkoZ/Peljlgr5ysTrx0RqZ4/DlJ/DjXRW9YvIfyrpnbMQ6u39
-	 2/uLDhjMdSj9LM/NxCjsB3J7Zy67gL5LJIRfbX+Lp7XQsSOY1OMjqbptSKnNP/osv+
-	 TJ0FmAMmLGF81XPlTdKmwUylhZ/yhKq4fW35DxuLX8FfF2LoZa8grZkPkjtvNVSQPs
-	 OLd9GC29E6lC4kVfhAht0MARLgydJ4RAA2EftSQLcSrAn4XR/pBoODQn6M6h84DHlQ
-	 DvjIBBD5Jh2eA==
-Subject:
- Re: [PATCH net v4] nfc: nci: stop queuing cmd_work when unregistering device
-From: netdev-bot+sashiko@kernel.org
-To: naveh.me123@gmail.com
-Cc: krzk@kernel.org, kuba@kernel.org, davem@davemloft.net, edumazet@google.com,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, lkp@intel.com,
- syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
-Date: Wed, 23 Dec 2026 16:26:25 +0000
-Message-ID: <179804318551.179043.771393742769963136@kernel.org>
-In-Reply-To: <20261219160440.10945-1-naveh.me123@gmail.com>
-References: <20261219160440.10945-1-naveh.me123@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798043403;
+	bh=Q6PLdxrYehLTX6uT2V9fJ8eckdNmmwwornuGtju0aFc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=VYO4A+MKXPfvCSvNce8rmtZY0L3LH3ycqKaCRbAW42+tkJ8nzzGx80KN+D2viofrN
+	 XmeZXMc9tLElTbgGsZPgjEomiTnS4qOQNuj/ezhNHyDQQsNRT4jSD6NQ/t/muQV6/8
+	 UC/4oaP6rf6RHo1N4gVIGdriyAoi52TTzjePfsKrKErV/N4bMZNuCBVMozaEXbGB0x
+	 C3j/o1SSacBCthaUU8PGQocj80oG3yZe4WeKmbmGeJiPQzNMTQ2FoSFTKACPzI/iLs
+	 cuUE4CSaMfKcr5iZZZSvM9z4ijqPEy+bRkTITerkqyu8DoCjxDzkOpxQ2UNy8RXOsf
+	 Sbg6eQNZrBx+w==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 4B848F40066;
+	Wed, 23 Dec 2026 11:30:02 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 11:30:02 -0500
+X-ME-Sender: <xms:Cvcra473QTX1K8d2L1Sij6hUQd6d9XVEe_MGwYkT4OQ_HCXW33MyZg>
+    <xme:Cvcra0vP9iee2auMf_AR-C0OWForrvIQJoYd1dTCP8N28ndsocNV_hCzTtmwprKiD
+    pFPHBi4e509QTsJ-XgigT4EanHDvwizHbKuu7OOPmsoQ0BCsZwG>
+X-ME-Proxy-Cause: dmFkZTGhrfCI+zaF8aqsc8nu5oJnA0L/H7TF5Mya19ZaOt1imrtMUqtLrgRuoIm1AiJHzC
+    2mCystn2IZM7xUaCHQHwb4Ll+dSFRKCd/3+5i6apAp/wytQLwYq7ouGBPSCXQ7Nuf5NOya
+    gL8ytdrBdO93aj9hMTd1NDhxV3+nqB1vQhgNzuJm6FVXbgob5T31DF/A78psVCHyhf+aW/
+    ViYEbXvsUfwg65DyH8HXrv7YKCT8im9RsZHvSpCuO3brSyfh6iaEMW4wylh9m9wbsqxtQG
+    coHqkQNtHGPRvHSyLGAKG+EuI3c6E8NFrYxf6hALxodquGWOpOyl38bXglT9X+va/DbsPX
+    SH7nBdrF9dxWEjBHxoutjafeffKhJtMQEZw9T3ScJJ9IreK+lFNtySrMM1CYhl9nesmQYA
+    Cy0Hq+eXoBE1C0JDI0oT8+t6v/oqIQKiAukeR5QhRupH32eBUY/tOWRzPX3/CHnfjPY9BC
+    UEEKvpqIpYngBYBsj7OcZLlj1WMtleJJmhTv7ExHhqcaAc9kjRKvXfF7FJdt/1k3dEg6Ga
+    XEfrGZFs26eCN+p81gOm8I41UU6cXS81mpU1fUinQSsnw1UU9tLWM3sWKe3zsJ+HOE5Hho
+    oJWUcEZsaq8kHYyVzUNajnVX19p8b7hBnVGPPvKANP7E+RUJx3P9u3cllfoQ
+X-ME-Proxy: <xmx:Cvcra3cDmTa0Ws1l1QM1CShv_YT_TWOflgqsrrmu__7ijUcyjH_T6Q>
+    <xmx:Cvcra2mvXe2wdiQGCGf0yRIIolqdH2KUEVF0db7VvnEpYqh8Te5AMw>
+    <xmx:Cvcra5BDR8_SwISzdDGHA34Bp8kS2EbYhXL3FUMSlXvqefU6tSyYTQ>
+    <xmx:Cvcra4eiA62nRDyNlY68inmgcRhM6vGKt4vLwxN7z3J85gIF4WWhFg>
+    <xmx:Cvcra06DsrPeFa3YTYix9KRJe9VJGuX955gVj8Wj4zKqsvvcvEwnFVgk>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1BBA4780070; Wed, 23 Dec 2026 11:30:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,176 +77,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: AJfTloPUX3G7
+Date: Wed, 23 Dec 2026 11:29:41 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: james@jamessawyer.co.uk, "Trond Myklebust" <trondmy@kernel.org>,
+ "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
+Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <cdf8fb24-db3d-41e8-ac2e-6f62f8b53f84@app.fastmail.com>
+In-Reply-To: 
+ <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
+References: 
+ <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
+Subject: Re: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of the whole
+ address
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 3
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete.
-- [Low] The commit's 'Closes:' trailer is a placeholder, 'Closes:
-  https://appspot.com', not the syzbot report URL…
-- [Low] Submission hygiene.
-- [Low] The v4 notes say they fix indentation of nci_send_frame() in
-  nci_cmd_work(), but the diff adds new whitespace problems: -…
-
---
-
-nfc: nci: stop queuing cmd_work when unregistering device
-
-This patch adds an NCI_DESTROYING flag. nci_unregister_device() sets it
-under ndev->cmd_q.lock after nci_close_device(), and it stops cmd_work
-from being queued and cmd_timer from being re-armed during teardown. The
-patch also synchronously cancels cmd_timer and cmd_work and purges cmd_q
-before destroy_workqueue(ndev->cmd_wq), to address a syzbot "pwq busy"
-warning.
-
-> Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
-> Closes: https://appspot.com
-
-[Severity: Low]
-This isn't a bug, but the Closes: tag is a placeholder rather than the
-syzbot report.
-
-Should it be the following?
-
-  https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
-
-The commit message lists several paths that could queue cmd_work late.
-It does not say which workqueue the report showed as busy. Could it say
-whether the busy pwq was on cmd_wq or on rx_wq/tx_wq?
-
-> Signed-off-by: Naveh Medalion <naveh.me123@gmail.com>
-
-[Severity: Low]
-This isn't a bug, but the author is "Nave <naveh.me123@gmail.com>" while
-the sign-off is "Naveh Medalion <naveh.me123@gmail.com>". checkpatch
-reports this as a From:/Signed-off-by: name mismatch.
-
-The version notes below the --- line also repeat this block twice:
-
-> Changes in v4:
-> - Fix indentation of nci_send_frame() in nci_cmd_work().
-
-> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-> index 73e3a96470ace..c1a9d393c9c4b 100644
-> --- a/net/nfc/nci/core.c
-> +++ b/net/nfc/nci/core.c
-
-[ ... ]
-
-> @@ -1329,6 +1333,14 @@ void nci_unregister_device(struct nci_dev *ndev)
->  
->  	nci_close_device(ndev);
->  
-> +	spin_lock_irq(&ndev->cmd_q.lock);
-> +	set_bit(NCI_DESTROYING, &ndev->flags);
-> +	spin_unlock_irq(&ndev->cmd_q.lock);
+On Wed, Dec 23, 2026, at 9:10 AM, James Sawyer via B4 Relay wrote:
+> From: James Sawyer <james@jamessawyer.co.uk>
+>
+> hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
+> XOR-folds the four words of the address and hash_32() has no key, so a
+> client that owns a /64 can pick source addresses with the same fold and
+> put every one of them in the same one of the 256 buckets.
+>
+> Entries are created for any client address that sends an RPC with a
+> non-zero procedure, before export permission is known: rpc.mountd
+> answers "no domain" and the negative entry stays for its ttl, 30
+> minutes by default. Every lookup of a new address walks the bucket,
+> and insertion walks it again under the cache-wide hash_lock.
+>
+> On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
+> 20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
+> for a new address took on average 14 us when the addresses were random
+> and 689 us when they shared a fold.
+>
+> Hash the whole address with siphash and a random key.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+> ---
+> Found by reading the source with LLM assistance. The timings above are
+> from a stock Ubuntu 7.0 kernel; the patched kernel was built from
+> v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
+> timing comparison between patched and unpatched kernels.
+> ---
+>  net/sunrpc/svcauth_unix.c | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
+>
+> diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
+> index a68fe44d1f62..2bd206c3165b 100644
+> --- a/net/sunrpc/svcauth_unix.c
+> +++ b/net/sunrpc/svcauth_unix.c
+> @@ -11,6 +11,8 @@
+>  #include <linux/err.h>
+>  #include <linux/seq_file.h>
+>  #include <linux/hash.h>
+> +#include <linux/net.h>
+> +#include <linux/siphash.h>
+>  #include <linux/string.h>
+>  #include <linux/slab.h>
+>  #include <net/sock.h>
+> @@ -117,9 +119,17 @@ static void ip_map_put(struct kref *kref)
+>  	kfree_rcu(im, m_rcu);
+>  }
+> 
+> +static siphash_key_t ip_map_hash_key __read_mostly;
 > +
-> +	timer_delete_sync(&ndev->cmd_timer);
-> +	cancel_work_sync(&ndev->cmd_work);
-> +	skb_queue_purge(&ndev->cmd_q);
-> +
->  	destroy_workqueue(ndev->cmd_wq);
->  	destroy_workqueue(ndev->rx_wq);
->  	destroy_workqueue(ndev->tx_wq);
+> +/*
+> + * The address comes from whoever connects, so hash all of it with a secret
+> + * key: ipv6_addr_hash() XOR-folds the address and hash_32() has no key, which
+> + * let a client that owns a /64 put all of its addresses in one bucket.
+> + */
+>  static inline int hash_ip6(const struct in6_addr *ip)
+>  {
+> -	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
+> +	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
+> +	return siphash(ip, sizeof(*ip), &ip_map_hash_key) & (IP_HASHMAX - 1);
+>  }
+>  static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
+>  {
 
-[Severity: High]
-Does the data path have the same teardown window? Only cmd_timer and
-cmd_work get a final synchronous cancel here, and only cmd_q is purged.
-data_timer, tx_work and tx_q get neither.
+I'm inclined to take this as a simple mitigation that can be applied to
+LTS kernels. However...
 
-nci_close_device() does its last data_timer cancel under req_lock. It
-then drops the lock and flushes rx_wq:
+The patch's own metrics show the limit to this approach. 20,000 well-
+distributed entries is about 78 per chain at 14 us. 20,000 in one chain
+is 689 us. siphash therefore buys a factor of only 256. The same peer
+sending about 5M addresses instead of 20K gets the same chain length
+in every bucket. A /64 has plenty of addresses to spare for that!
 
-	timer_delete_sync(&ndev->cmd_timer);
-	timer_delete_sync(&ndev->data_timer);
-	...
-	mutex_unlock(&ndev->req_lock);
+There's nothing in the current cache implementation to stop such an
+attack. cache.c only counts detail->entries and never caps it, hash_size
+is fixed at IP_HASHMAX, and svcauth_unix_set_client() still creates an
+entry for any source address with a non-zero procedure.
 
-	/* rx_work may take req_lock via nci_deactivate_target */
-	flush_workqueue(ndev->rx_wq);
+Perhaps the real defect is the unbounded negative-entry population. A
+more comprehensive fix might be one or more of these:
 
-Frames received while NCI_INIT was set during the reset request are
-still handled in that final rx flush. If one of them is an HCI command,
-rx_work queues tx_work with no state check:
+- a cap or eviction policy on entries,
+- a resizable table (rhashtable, as the NFSD filecache uses), or
+- not instantiating an entry until mountd responds.
 
-nci_rx_work()
-  nci_hci_cmd_received()
-    nci_hci_send_data()
-      nci_send_data()
-        queue_work(ndev->tx_wq, &ndev->tx_work);
-
-A CORE_CONN_CREDITS_NTF does the same in
-nci_core_conn_credits_ntf_packet():
-
-	if (!skb_queue_empty(&ndev->tx_q))
-		queue_work(ndev->tx_wq, &ndev->tx_work);
-
-nci_tx_work() then re-arms data_timer unconditionally after each frame.
-This is the pattern the patch gates for cmd_timer in nci_cmd_work():
-
-		nci_send_frame(ndev, skb);
-
-		mod_timer(&ndev->data_timer,
-			  jiffies + msecs_to_jiffies(NCI_DATA_TIMEOUT));
-
-tx_wq is destroyed last, so tx_work can re-arm data_timer while tx_wq is
-being drained, after rx_wq has already been destroyed. When data_timer
-fires, nci_data_timer() has no teardown guard:
-
-	set_bit(NCI_DATA_EXCHANGE_TO, &ndev->flags);
-	queue_work(ndev->rx_wq, &ndev->rx_work);
-
-nci_free_device() then frees ndev without cancelling data_timer:
-
-	nfc_free_device(ndev->nfc_dev);
-	nci_hci_deallocate(ndev);
-	...
-	kfree(ndev);
-
-Can data_timer then fire on the freed ndev and queue rx_work onto the
-destroyed rx_wq? Skbs left in tx_q (for example when credits_cnt is 0)
-are also never purged. Does this leak them?
-
-Userspace nfc_data_exchange() is already blocked by shutting_down, which
-nfc_unregister_rfkill() sets. The trigger therefore needs frames from the
-device during the reset window. The commit message names "nci_cmd_work()
-can restart cmd_timer after teardown has started" as part of the fix.
-Should data_timer, tx_work and tx_q get the same handling?
-
-[ ... ]
-
-> @@ -1630,10 +1649,15 @@ static void nci_cmd_work(struct work_struct *work)
->  			 nci_opcode_oid(nci_opcode(skb->data)),
->  			 nci_plen(skb->data));
->  
-> +
->  		nci_send_frame(ndev, skb);
-
-[Severity: Low]
-This isn't a bug, but this adds a second blank line before
-nci_send_frame(), which checkpatch flags.
-
-The patch also removes the blank line after nci_cmd_timer():
-
-	spin_unlock_irqrestore(&ndev->cmd_q.lock, flags);
-}
-/* NCI data exchange timer function */
-
-It also adds a blank line before the closing brace of nci_rsp_packet()
-in net/nfc/nci/rsp.c:
-
-		queue_work(ndev->cmd_wq, &ndev->cmd_work);
-	spin_unlock_irq(&ndev->cmd_q.lock);
-
-}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219160440.10945-1-naveh.me123%40gmail.com
+Chuck Lever
