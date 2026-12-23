@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797986060;
-	b=hd5gySGaq8d5sFNmeHipvlDFxjsajG57E12NB2mMkGdHKCW6QCY7SYEX1JKbmikiVsOy
-	 ZXCNGUTia7sJ8gWTSiUouF4X6Fqukjf1t9MEabs9nSVzAhCK17tvqDn39A4tILOCq61ac
-	 InpQHcSRQfCX8MUsoHm3TOqCZpbevMobTj3CfhWNFYLWF2tHnb0+XrET2ekhY6PUSqx53
-	 xLNSXF0q829s7G7YAV01JHKcefs3KHtULw8HYV4XBSwzKxRbrlRsXGHAe0krerQAUx8oQ
-	 XuxMrM5QabRlAZKqSaFWj4nDORd5FYCiDBKEzSNxTrRFK+l8ChMSScyR/r9nJs+i/eg==
+	b=nvwkl3eBigLUCSEvkFceRbkafX3Dx60RLV/Pb6igc6KsM+pkZVStJYtpJTDARJf5SVNQ
+	 HwGYFqrlITb8ZiUvcwnOO8ojv5iXKcVqw2zLAoWrkjc6KwkJdQp/FXdf3DSk1prqWOOXf
+	 lkB72hqnzbD9Lj2fWfWZQ0h8H2cbE7Fxil2FvxW1BC1csirzCUAfmGnqQ3yJ8I0xP1alC
+	 rKsI775ylOnKww5eByBnwwOrr4en0APpuvC4YfLnzUZXm7XZzSMKf5Hmxd7hhQFnzpjky
+	 11LrDKyJY3jMRNkAGWKqg3hV1MmNqzx27HgO133NJTVw3LmCL6WrOPV3woVBpOK2AaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797986060;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DIksOxsds/UZo6ixliIbqaGVW7byAO0JwMG4qnyfnGo=;
-	b=iIOaO6nBwzBzj3E0QhtS/lq4lBH3Y1AZXUVStkijK1T2nq02KMYeQ1pD4VnVcbcgQJ0H
-	 rLtUh9867rSGzhtJFkp2MbOT3N7b/Lfs8YW2bze3G9zb2C8T0UBen8V3+6Ix3Vy4T5Tbx
-	 qZMVXfxJK/q8A5nX1qMmBFRI1bMhwh7xJW3Fc7gZWib2KGmdIzrliCuVcGYzT7nYeKgLa
-	 gUAD8SjnBTeqbScKIt1EHLYhKtuGGUqcQj6nns9TdDXVYwYWxap2pz7I2rWHcPYYflf7H
-	 E+bX6sRFXAbDUWTCg2CNc9gYgu40Z3HoxKTB22l4jMe/o/9ISNnspoy/5bkB/v0CfZg==
+	bh=yRY3e+WeSbDBrlYdxowa9MWBecqlnb2gXYgDt+eQvv0=;
+	b=wFTYehg9tHissUccdvuOhIdmBgTfdUB6auYcmBlj+E2T5mO2dP5oFRhNUSSRXPBoA/Az
+	 5MyajhmPQcOKuuxkhrPolINx+rEu3VtYvZTZab8xfS3TdESryAb0mUPxAlTCBAjILFgtw
+	 HhaRk/q8neVW+AHqeANwzbEoa4o8yJqfmCxY2REznoPG9Phi/yI7AUEhMW+vPkPZ3jYn4
+	 nP1IwHGSCcDzTVeTDs3tTr0sBFpjDrbARgQP5+fxElZ93FaCkf7oZGoSJLn7di48n8hs/
+	 LdLZ7tFrRGQgifzk6POqXbEZnVh+OGnPG6qlKzJN9j2yNoHHJUJH0K+cEFFzElOUuUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EULxL0r3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+V7SKm8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FA360A2603;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3579660A2609;
 	Wed, 23 Dec 2026 00:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EULxL0r3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+V7SKm8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797986059;
-	b=W5YltajDX6pYg/7rLTQWN5fs/wtlPzn2+wjOvpYpzeckNIWR7HO7X5EFEQOoH6BplcOa
-	 4Z/5rdsy6vglr4TFD449cxW3KjZL+p+ef4QM0dGTJaeFB1IyFC64zXuEb2CQaLZR9ZS5D
-	 i/XYdNJxXiDRy97lRGIIdd++edUSSksooeVSh5uUzyz29um4mxDGMEZuJkUg5T+fK2b2+
-	 WGHk+9TCwF9pvyGmp23sS/Fgs0SNTiKX1X2EDszC7Ts8kE3bn+83omhL8RR+BHJ9yI0PC
-	 2jhBXkXu7jV8whHPpCn0Bc2D5rhsbKQoLYM8UQxVMwYhIOFCMkeFaA4PpycBkoyM1Gg==
+	t=1797986060;
+	b=T1TvGm3JhME5EjfzTogItrRyScwYs9MnNQ/vnoR0XXC0RmumcACnWN6WZ7KhJS6E7DTb
+	 OyI8BtOv+XBqHOJd7lvQQPgIl22jRz0ukX9HDxWuuZeeF3g2Yw3c2TDc5r+Vx0SCTHzxg
+	 Y2KFvBRwHnvCsDip+KzT219l0nCZsTyFPRlPkZMET8fZ6MKHSCwJEeoyWDvRZZ8Veak/+
+	 Mw/AcMZBd0Q3TE616djuWJQEHKDl2XOp6++rvbFCCCdcDAEqVHO3QOWIkKUxHjdLHyzy/
+	 JM1i82leRRyoqMnx0IbdJCLxgQ1hrMXJhm3FF6CNkAZ1RrP7XDqeuMclD/+vB47j38A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797986059;
+	c=relaxed/relaxed; t=1797986060;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DIksOxsds/UZo6ixliIbqaGVW7byAO0JwMG4qnyfnGo=;
-	b=b9hrzvHKcNlf5ROVUYQPujZPVrEfLGRRQmFOB6K6CEjSu6i1Guc576LxN03WbQJSs4Db
-	 9h96avfB5uN20WszjHh0LFnwkKt9b+4zrxieLcTE9XFHGrCC4EJxo8sCbFm0ZP9girUB3
-	 mortAB1aj1TTR8BrXM7tmqTFUY+zXdNea2uSNkdP7tQaxFPBxpAzq/XAJSHXBq0qVobrL
-	 9kDEzgCc6H/8Y3+nyWUOUsRajyly6SQcWc+LsRfixjqPP4ZfWaLfFwHEItWaKZHJMAcXt
-	 r8xv03T7V3YPyMdmfev8h2mcPPm9ppDi/XKS0YjgqPSksIkpLDW6Kt0Za0GnHbEkcjg==
+	bh=yRY3e+WeSbDBrlYdxowa9MWBecqlnb2gXYgDt+eQvv0=;
+	b=AXlfEVFf9EM3bAr/xvH5SvKs9pSM+xZ+baK3rU5i+KVDAXqbk1ef99DlxffLhqN+5C+r
+	 Fur47UJZl6eBl7zme3HadvI4iyEKMlfRR1ufn628DwnhEJ7rFuhULN+8MTO0O3FEWbD/A
+	 y4W0weATBAkzL0IMII+Xg+vesewaPPeVqeR0bJcqQ44PA1JCtI2wUNv4xssF9Rs6Nzjr4
+	 Fv5jbwa9We1zJphTRnSbck9JEiLTtqZLIsvHHMD9ES6qUQcgS3v8VOGP9Kp4fDSeq7ipu
+	 EOyOiDzgfOiqWBH8kLXM7J0OjqQDvwtqYoUOk/A/bGayYQcv3+iDio325oG2hem8SCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06A911F000E7;
-	Wed, 23 Dec 2026 00:34:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986059;
-	bh=DIksOxsds/UZo6ixliIbqaGVW7byAO0JwMG4qnyfnGo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EULxL0r3PbSWLzqSTvD6qph+RvWLgWW6NkDeN5kgAmkesUzgKuVbu+BnwUyat71iE
-	 iQmp+CRvGdfaA9c7u+tdzUn+dkwUWxsRzyFxLybniG3t2kGM1z+4PMT4eP4Vpg+I9X
-	 dIAbBH0sqhD6jOYFiK/MkY2dZKN3PE9K+b5XrZfjaLxBv9mlSi2KYasorilBl0A8Qt
-	 +oxRXI9qYYnh8DBV7L50JZm9ewDk4phQkqJA1x0+R+xZ1DPtNGM2eVQr/fxsIf4jFF
-	 gjsBFL7e+gNgXoIeKZAAkbzQR3tBJDvFX6mmjaKb1uqLADeZ/TV1NAIMSjn3CGIIen
-	 GjFjIblCmCLQA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 57E8F56C92;
+	by smtp.kernel.org (Postfix) with ESMTPS id 636D41F000DA;
 	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986060;
+	bh=yRY3e+WeSbDBrlYdxowa9MWBecqlnb2gXYgDt+eQvv0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=e+V7SKm85pltsuzoOQaQIJHl13oQ+dtBWTkgReXoaGN1V/YOgNMnClKnunWcG9SCS
+	 lMMA/DlrodAfX3LiK0j1MqOkCUAglroF9GrEGrVhfem4c7K4o5dLKkfgqq3tmqYM7L
+	 HEAOfrK+kJwFC2L3qM5n7lcr6kVORUYVDS7DNEUZgs2HXoL6Y5dGqTEAVjQaS+6S3E
+	 m2imdpW9aUaP4glkrvP6hagKsv/H2MQ6VUV98WiaZVSEvgAj5wvZcF0ViJJ0GotjSo
+	 apQWUXYHEsDBn+aiClKhPiat50tsThqc8YBWfs70sUuIi1FmMhRvkmcJp1ANzQpYWG
+	 T2nzajz9TXr/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A75EB56C87;
+	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 00:34:17 +0000
-Subject: [PATCH net v3 8/8] net: ethernet: mtk_eth_soc: gate TX on per-MAC
- DMA ownership
+Date: Wed, 23 Dec 2026 00:34:14 +0000
+Subject: [PATCH net v3 5/8] net: ethernet: mtk_eth_soc: unregister MACs
+ together on removal
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mtk-eth-resource-fixes-v3-8-1d01af3e6104@gmail.com>
+Message-Id: <20261223-mtk-eth-resource-fixes-v3-5-1d01af3e6104@gmail.com>
 References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
 In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
@@ -106,11 +106,11 @@ Cc: Frank Wunderlich <frank-w@public-files.de>,
  Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
  Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=6030;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=3609;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=WUFugzGSU5BafqyLvZrGLhmHzi4gtPvTskE9TtrvzHg=;
- b=c8YYZuG8zrUu9Wer2HeVZxIP+LRbT62sLfOfjoRsCmQt3z+N6/0KwJGTRXUK0m1RtIpz4oZsJ
- /+O3ZOC4Nl0AbReW7RZEaMhrn/mdIRkm3gRAJ+ghvbPAq0D7W+CKU/u
+ bh=IMOi5qmG7V7nkViNfPqHz3TuHDhHOMo9p0yQFcqIbmY=;
+ b=3zanSq4mj/+OPdgYXRoLUazKiVvW9xsGd/e9VqIXHRL+tCOEk+KmaswKJn607qB9fylKH8Aec
+ r9Y/Ba8FtfUBm/VX8ygAKH1pCcx5mb6JBJRdH5N3GWXUT62ExrTV7uv
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -121,178 +121,115 @@ Content-Transfer-Encoding: 7bit
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-A reset can stop one MAC while another still owns the shared DMA
-rings. If the stopped MAC fails to reopen, mtk_poll_tx() can wake
-its queue from a completion on the other MAC. The core closes the
-failed MAC shortly afterwards, but TX and XDP redirect can run
-before that close. The failed MAC must not submit through its
-former ring ownership.
+mtk_remove() directly calls mtk_stop() and
+phylink_disconnect_phy() without RTNL, then unregisters each MAC.
+The first unregister runs ndo_uninit() while a sibling may still
+be using shared DMA and IRQs. A concurrent reset or userspace
+link change can also overlap the direct stop.
 
-Set and clear dma_user under the page lock used by both TX paths.
-Check ownership after taking that lock, before touching TX ring
-descriptors. Wake only queues belonging to MACs that still own
-DMA, under the same lock. This also keeps a stopped sibling from
-making mtk_queue_stopped() report a full active ring.
+Drain reset work before teardown. Collect the registered MACs
+and unregister them under RTNL in one batch. The netdev core
+closes every MAC before running ndo_uninit() on the first one.
 
-An AI code review agent identified the half-open TX risk.
-OpenAI Codex (GPT-6) assisted with the implementation and tests.
+An AI code review agent found the race. OpenAI Codex (GPT-6)
+assisted with the fix and tests. A KUnit test registered one
+to three synthetic MACs with every combination of active ports
+and checked that all were stopped under RTNL before the first
+ndo_uninit. The test ran in QEMU and used mock MAC operations.
+A ZBT WE826-T2 test exercised unbind and rebind with a RAM
+kernel, but this board has only one frame-engine MAC. No
+NETSYS v2/v3 board or active WED client was tested.
 
-Reject a busy XDP ring before taking the lock, then check again
-under the lock. Avoid taking the lock on completions unless an
-active queue is stopped. Pair the stop and completion barriers so
-a concurrent completion cannot strand a queue.
-
-Fixes: 656e705243fd ("net-next: mediatek: add support for MT7623 ethernet")
+Fixes: 79e9a4143852 ("net: ethernet: mediatek: fix issue of driver removal with interface is up")
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 64 +++++++++++++++++++++--------
- 1 file changed, 48 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 46 ++++++++---------------------
+ 1 file changed, 13 insertions(+), 33 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 503651209071..191791221789 100644
+index a9926a29e062..5fb4631b2a4d 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1773,7 +1773,7 @@ static int mtk_queue_stopped(struct mtk_eth *eth)
+@@ -4563,21 +4563,21 @@ static void mtk_stop_reset_work(struct mtk_eth *eth)
+ 	disable_work_sync(&eth->pending_work);
+ }
+ 
+-static int mtk_unreg_dev(struct mtk_eth *eth)
++static void mtk_unreg_dev(struct mtk_eth *eth)
+ {
++	LIST_HEAD(unreg_list);
  	int i;
  
++	/* All MACs must stop before ndo_uninit masks shared IRQs. */
++	rtnl_lock();
  	for (i = 0; i < MTK_MAX_DEVS; i++) {
 -		if (!eth->netdev[i])
-+		if (!eth->netdev[i] || !READ_ONCE(eth->mac[i]->dma_user))
- 			continue;
- 		if (netif_queue_stopped(eth->netdev[i]))
- 			return 1;
-@@ -1787,12 +1787,23 @@ static void mtk_wake_queue(struct mtk_eth *eth)
- 	int i;
+-			continue;
+-
+-		if (eth->netdev[i]->reg_state != NETREG_REGISTERED)
+-			continue;
++		struct net_device *dev = eth->netdev[i];
  
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
+-		unregister_netdev(eth->netdev[i]);
++		if (dev && dev->reg_state == NETREG_REGISTERED)
++			unregister_netdevice_queue(dev, &unreg_list);
+ 	}
+-
+-	return 0;
++	unregister_netdevice_many(&unreg_list);
++	rtnl_unlock();
+ }
+ 
+ static void mtk_sgmii_destroy(struct mtk_eth *eth)
+@@ -4588,15 +4588,6 @@ static void mtk_sgmii_destroy(struct mtk_eth *eth)
+ 		mtk_pcs_lynxi_destroy(eth->sgmii_pcs[i]);
+ }
+ 
+-static int mtk_cleanup(struct mtk_eth *eth)
+-{
+-	mtk_sgmii_destroy(eth);
+-	mtk_unreg_dev(eth);
+-	mtk_free_dev(eth);
+-
+-	return 0;
+-}
+-
+ static int mtk_get_link_ksettings(struct net_device *ndev,
+ 				  struct ethtool_link_ksettings *cmd)
+ {
+@@ -5461,28 +5452,17 @@ static int mtk_probe(struct platform_device *pdev)
+ static void mtk_remove(struct platform_device *pdev)
+ {
+ 	struct mtk_eth *eth = platform_get_drvdata(pdev);
+-	struct mtk_mac *mac;
+-	int i;
+ 
+ 	mtk_stop_reset_work(eth);
+-
+-	/* stop all devices to make sure that dma is properly shut down */
+-	for (i = 0; i < MTK_MAX_DEVS; i++) {
 -		if (!eth->netdev[i])
-+		if (!eth->netdev[i] || !READ_ONCE(eth->mac[i]->dma_user))
- 			continue;
- 		netif_tx_wake_all_queues(eth->netdev[i]);
- 	}
- }
- 
-+static void mtk_tx_stop(struct net_device *dev, struct mtk_tx_ring *ring)
-+{
-+	netif_tx_stop_all_queues(dev);
-+	/* Pair with mtk_poll_tx() so a concurrent completion cannot
-+	 * miss the stop while we miss the newly freed descriptors.
-+	 */
-+	smp_mb();
-+	if (atomic_read(&ring->free_count) > ring->thresh)
-+		netif_tx_wake_all_queues(dev);
-+}
-+
- static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
- {
- 	struct mtk_mac *mac = netdev_priv(dev);
-@@ -1815,12 +1826,13 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 	 */
- 	spin_lock(&eth->page_lock);
- 
--	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
-+	if (unlikely(!mac->dma_user ||
-+		     test_bit(MTK_RESETTING, &eth->state)))
- 		goto drop;
- 
- 	tx_num = mtk_cal_txd_req(eth, skb);
- 	if (unlikely(atomic_read(&ring->free_count) <= tx_num)) {
--		netif_tx_stop_all_queues(dev);
-+		mtk_tx_stop(dev, ring);
- 		netif_err(eth, tx_queued, dev,
- 			  "Tx Ring full when queue awake!\n");
- 		spin_unlock(&eth->page_lock);
-@@ -1846,7 +1858,7 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 		goto drop;
- 
- 	if (unlikely(atomic_read(&ring->free_count) <= ring->thresh))
--		netif_tx_stop_all_queues(dev);
-+		mtk_tx_stop(dev, ring);
- 
- 	spin_unlock(&eth->page_lock);
- 
-@@ -2008,6 +2020,14 @@ static int mtk_xdp_frame_map(struct mtk_eth *eth, struct net_device *dev,
- 	return 0;
- }
- 
-+static bool mtk_xdp_tx_busy(struct mtk_mac *mac, struct mtk_tx_ring *ring,
-+			    unsigned int nr_frags)
-+{
-+	return !READ_ONCE(mac->dma_user) ||
-+	       test_bit(MTK_RESETTING, &mac->hw->state) ||
-+	       atomic_read(&ring->free_count) <= 1 + nr_frags;
-+}
-+
- static int mtk_xdp_submit_frame(struct mtk_eth *eth, struct xdp_frame *xdpf,
- 				struct net_device *dev, bool dma_map)
- {
-@@ -2026,14 +2046,16 @@ static int mtk_xdp_submit_frame(struct mtk_eth *eth, struct xdp_frame *xdpf,
- 	struct mtk_tx_dma *htxd, *txd;
- 	void *data = xdpf->data;
- 
--	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
--		return -EBUSY;
+-			continue;
+-		mtk_stop(eth->netdev[i]);
+-		mac = netdev_priv(eth->netdev[i]);
+-		phylink_disconnect_phy(mac->phylink);
+-	}
 -
- 	nr_frags = unlikely(xdp_frame_has_frags(xdpf)) ? sinfo->nr_frags : 0;
--	if (unlikely(atomic_read(&ring->free_count) <= 1 + nr_frags))
-+
-+	if (unlikely(mtk_xdp_tx_busy(mac, ring, nr_frags)))
- 		return -EBUSY;
- 
- 	spin_lock(&eth->page_lock);
-+	if (unlikely(mtk_xdp_tx_busy(mac, ring, nr_frags))) {
-+		spin_unlock(&eth->page_lock);
-+		return -EBUSY;
-+	}
- 
- 	txd = ring->next_free;
- 	if (txd == ring->last_free) {
-@@ -2597,9 +2619,14 @@ static int mtk_poll_tx(struct mtk_eth *eth, int budget)
- 			  &dim_sample);
- 	net_dim(&eth->tx_dim, &dim_sample);
- 
--	if (mtk_queue_stopped(eth) &&
--	    (atomic_read(&ring->free_count) > ring->thresh))
--		mtk_wake_queue(eth);
-+	/* Pair with mtk_tx_stop() after returning descriptors. */
-+	smp_mb();
-+	if (mtk_queue_stopped(eth)) {
-+		spin_lock(&eth->page_lock);
-+		if (atomic_read(&ring->free_count) > ring->thresh)
-+			mtk_wake_queue(eth);
-+		spin_unlock(&eth->page_lock);
-+	}
- 
- 	return state.total;
- }
-@@ -3718,7 +3745,9 @@ static int mtk_open(struct net_device *dev)
- 		refcount_inc(&eth->dma_refcnt);
- 	}
- 
--	mac->dma_user = true;
-+	spin_lock_bh(&eth->page_lock);
-+	WRITE_ONCE(mac->dma_user, true);
-+	spin_unlock_bh(&eth->page_lock);
- 	phylink_start(mac->phylink);
- 	netif_tx_start_all_queues(dev);
- 
-@@ -3772,10 +3801,13 @@ static int mtk_stop(struct net_device *dev)
- 	/* Recovery can close a MAC after a failed reopen. Removal
- 	 * can also stop a MAC that is already down.
- 	 */
--	if (!mac->dma_user)
-+	spin_lock_bh(&eth->page_lock);
-+	if (!mac->dma_user) {
-+		spin_unlock_bh(&eth->page_lock);
- 		return 0;
++	mtk_unreg_dev(eth);
+ 	mtk_wed_exit();
+-	mtk_hw_deinit(eth);
 -
--	mac->dma_user = false;
-+	}
-+	WRITE_ONCE(mac->dma_user, false);
-+	spin_unlock_bh(&eth->page_lock);
- 	phylink_stop(mac->phylink);
+ 	netif_napi_del(&eth->tx_napi);
+ 	netif_napi_del(&eth->rx_napi);
+-	mtk_cleanup(eth);
++	mtk_free_dev(eth);
++	mtk_sgmii_destroy(eth);
+ 	free_netdev(eth->dummy_dev);
+ 	mtk_mdio_cleanup(eth);
++	mtk_hw_deinit(eth);
+ }
  
- 	netif_tx_disable(dev);
+ static const struct mtk_soc_data mt2701_data = {
 
 -- 
 2.53.0
