@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798048762;
-	b=pqk5pCoqweLuMluV5dNnDn0kMAwm5KCWhJhRT1fcYBG+nstCuHGGqxtRzhKuqmR+WBlr
-	 fja3HoumsNceNrLoFlD2cgdqoR/y1JW64GkmcWnCsTm7pzfLXPJoej68lfcS7ywN1xVoW
-	 AtPvYuGQjdSTBe1jRW0e9bk1JN58FIVt+mXHAwJGp6oyRBSaGv5f76GebzCKJKZgm6Ddb
-	 Kg5ooC29u8fXt/IEP4QqCaWTioHHDzWMSl/sHdk1pJkiObf22/bu3eabO10bFdFOBWr4H
-	 MD9alxKq9cUpAzOmi9CA5V5eX2zg/PBxY/2ZbSiwieyvx/arCYy3awceqKExfxht4pA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048762;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KFoC7LLvLEofXG6nffrm+ajDhOWOS307J2wMyWkCTmw=;
-	b=0Cpr6aG6R3ohOYsXJl83S1n6o3zFxq3cBeN171/mYY5YdIt38Ern6CmlAOYfVR7m49oM
-	 iAiNPrXjxYXt5FQ734GDUgN+NTVtz9H7pr4Uvz/4IWy7lGOSNIZPs5dNBvzJznWzlDLhV
-	 qVVe9ua2jf0KjKSK0CnV3UxL2BKhyfpPLOasU3cdhnmXASr94RZzQhic5CkIRpJ7/+U95
-	 lFKLZF6ISgjWUGmSUlFhmJbndXCNQJw9ssv0OUROw7+sKfqwAybt+RaKJNQfGeiRDVj/u
-	 KOUd1h+XKr40oKbFmYukLPo+VVZEuit4X4q2Wczp3gJ2dFK4BQfMA871GvP1HVh0ksw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niAkK4Dt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA44606A687;
-	Wed, 23 Dec 2026 17:59:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niAkK4Dt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798048761;
-	b=VhfmioFqzytQnUXwbYqKR4UFeBKXv2W6Xbn+rxl04nv/k8RtgJsvY2Q81US/Dj/96sUo
-	 4/EOhKMinMqE3Mkt2NP2wluSphq24wwLVBHxn5sZW4fURLF4m7RsYRZR4MbDUW15sVmsN
-	 W+rOoXJg4G4aDj4Nfyt/MBDxwfcT3IE8eHdUH+UNQidoTPZz935kZOzyqS2AsrsHdh0iE
-	 xcJdra4Kg5s1sTYM0MXZylrCWA+dyh7UZ6Fk5Mk2yS35r+ypm2xkHOV8d2N8+C9aeb9hP
-	 G8GRcxGDPRsReCqYn45izBODtlHvtB9KQBIN2od7af+Me2gdPJclct/hSRvk3oAD7kg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798048761;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KFoC7LLvLEofXG6nffrm+ajDhOWOS307J2wMyWkCTmw=;
-	b=EKjolQHRjKFuOFEb0EcQO0flNOUhVLb+eCVTOYeEcTseJMOiHs/snAXxK/uvUAWNI+TO
-	 yNsDDMVutHzCuProVfLcMbbKOvUg2akpRpHmOiybGW8nAsFXX50Z0ukYYBaUBJTFtZmV+
-	 bLmTDDVU/Ep9qwtnLIIJAwdaeApWfKG3qRjBF403ZF+fU5Kg7LOczMbVeK4o/ruFp5pJN
-	 jR4JeTdg6G5FNwimLeX40PxaMcgz30dT4klDrelI189w5mWGT8yrjxN5wh+J5DOEXg572
-	 yliFp3cZzu5d3cKjo1w52lHxoloUHaZ2XZoczBI498M8UvcBQxjXd2WysnwK2/xfomQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.234
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798048830;
+	b=3sp1V/cZ+eAv/HRuhImyZSIAX6u80IdGXPyRUL54ni0r5F7Wd6cuEEfvvKgfRpL6ZSux
+	 aAZ/U0zPchtQc8BrJ2LUd5F+MA6IkRl6OOzMTBxNLKg704eYoFHroaQoALkFdIFMJr88w
+	 iBiwRqm1/t+BbzS9ZQzrdtQr6HBRHjzKYNDFDSx9bAGl+SlQUWPmaoOdB1+E5j1sURBge
+	 5zrdzokgWXVBiFzc3Ddz4fGZeRRf31oMmMM6BlUtby8yTWz0BJJofB4fivsV0Ab5n4j1p
+	 6Wd9fgQ4drqSz2OqWp3lF/7qmFl9k24yB+g2RjdlKomjRYPpQDZg2W5AGzrsY1vvaLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048830;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
+	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
+	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
+	bh=k+6zlbCkZmp/7C4PG4lel1JxrGMZJUvx9V5fSzl4LTA=;
+	b=RFlDzCl5GP0a+3v37mDGzaQD/82PuznIgL+CvPXcXP0vPftWupQ8F1n8Slq5nYwzEHC0
+	 1gLrMzVLae2v+BF8rtbHP8innWX3P1me4y64UIV9hrARtscwaYTyDToeyhGOhy3MxtzYZ
+	 E6tDpyRXMcfvXmSIRlJZOb8y3bFVWA7ipgfmFk2qasN7gtVBsSp1/Jv+ZfBznzqEqdI5n
+	 U/sUzd/ZezPsbUpQH1XvclfOKQjyhQi9ZNBYBXJqZQcZ6dLevjOGuavLdd7Bk7ZoMOVLD
+	 C1QvgvU9JC485wOfJUMw1e0u4dha1gFf53vEg2pElwaNy5bKv3ZZZQx+aPAzhv0q7pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=morkel.me;
+	spf=pass smtp.mailfrom=mail.morkel.me;
+	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=zuzuqRi1;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A8tpBhdm;
+	arc=none smtp.remote-ip=54.240.27.234
+Received: from a27-234.smtp-out.us-west-2.amazonses.com (a27-234.smtp-out.us-west-2.amazonses.com [54.240.27.234])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0F6351F000DA;
-	Wed, 23 Dec 2026 17:59:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798048761;
-	bh=KFoC7LLvLEofXG6nffrm+ajDhOWOS307J2wMyWkCTmw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=niAkK4DtaDkdNZY4MlQfwo9eIZGqO0pm5Acbxlbvf1Kdic+APbqBQ9HdPCr4BrJ3s
-	 mdT1U1FOup5fdrPe1HFtHfN9SLv9f0zmkcVt+Yrj9/hd82ImNJinnarQxH34XB4O9e
-	 LU/zpbEluyfpU2d/0Z+BfsK0k2bS9+W8uYQqYy8ahFAS2ePp5m4aSuraHiq5ubxDPQ
-	 AMDPrW6w1ca53v7HK/GkL6UCfASHfD4cq80VX1KjmgosuosFBCGrLl2JZauiBaWOeG
-	 Ukh874UpPEjfVp4NFoUJ64HGvw50S+E7JwvFNm8FfvJMnY3ByWTXeDnW2Len1r4mGx
-	 S7mJ5Xa/2czGg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 63FA7570B3;
-	Wed, 23 Dec 2026 17:59:20 +0000 (UTC)
-From: Joshua Warren via B4 Relay <devnull+joshua.s.warren.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 11:59:19 -0600
-Subject: [PATCH net v4] net: atlantic: drop redundant PCI state restore in
- atl_resume_common
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E27606A333;
+	Wed, 23 Dec 2026 18:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E27606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=zuzuqRi1;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A8tpBhdm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798041897;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
+	bh=m+rGCAVOz5WrwgwipFneag4Vf2Qbdga5mqb/dOVtf98=;
+	b=zuzuqRi1MIeYV+vT8/uhVW9uqzxXgNzM9ikok90K8INa/yJpa0X4aNSk6yNOyh9W
+	7WpZ5j0pinb5zpUc/5X3pKNk4RS5Ahy/XqhvSoW3Ca3WQahQR1ThLBX3pJisdOBN3YR
+	ZnfDUAqIksI/0tY3SGPbMB1ptcQVmrVM2HQy6VEk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798041897;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
+	bh=m+rGCAVOz5WrwgwipFneag4Vf2Qbdga5mqb/dOVtf98=;
+	b=A8tpBhdmz5aace28zAIq0/gmg0ss6MebKrzBbTN/3pO3AF6cB3O6SMhL52yZ2cQY
+	GhUGaKyoR/ChxdrADfO8+ZlFhUNMb8MsNWfz5/NBP/CNmCm0ceTEJt/IAfQVsTiaqIn
+	6UyJOrYDKi61JUAbwEjTIDHd34w8voValjH0sGTQ=
+Subject: Re: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
+To: =?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo.bianconi@oss.qualcomm.com>
+Cc: =?UTF-8?Q?Pablo_Neira_Ayuso?= <pablo@netfilter.org>, 
+	=?UTF-8?Q?Florian_Westphal?= <fw@strlen.de>, 
+	=?UTF-8?Q?Phil_Sutter?= <phil@nwl.cc>, 
+	=?UTF-8?Q?JohnsonRan?= <johnsonrano@gmail.com>, 
+	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
+	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
+	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
+	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
+	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
+	=?UTF-8?Q?David_Ahern?= <dsahern@kernel.org>, 
+	=?UTF-8?Q?Ido_Schimmel?= <idosch@nvidia.com>, 
+	=?UTF-8?Q?Shuah_Khan?= <shuah@kernel.org>, 
+	=?UTF-8?Q?netfilter-devel=40vg?= =?UTF-8?Q?er=2Ekernel=2Eorg?= <netfilter-devel@vger.kernel.org>, 
+	=?UTF-8?Q?coreteam=40netfilter=2Eorg?= <coreteam@netfilter.org>, 
+	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
+	=?UTF-8?Q?linux-kselftest=40vger=2Ekernel=2Eorg?= <linux-kselftest@vger.kernel.org>
+Date: Wed, 23 Dec 2026 16:04:57 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,138 +79,62 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-atlantic-net-v4-v4-1-ede15a635648@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPcLLGsC/yWM2wrCMBBEf6XMswt1exH8FfEhjdN2i0RJYhFK/
- 92oj2eYczYkRmPCudoQuVqyRyjQHir42YWJYrfC0Fr7o2ojLt9dyOYlMMvaSj3SD0677tQQxXp
- Gjvb+FS8oH1z/Y3oNC33+trDvH7W8qrx4AAAA
-X-Change-ID: 20261223-atlantic-net-v4-0fecba25573e
-To: Sukhdeep Singh <sukhdeeps@marvell.com>
-Cc: Igor Russkikh <irusskikh@marvell.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Lukas Wunner <lukas@wunner.de>, Bjorn Helgaas <bhelgaas@google.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, linux-pci@vger.kernel.org, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Joshua Warren <joshua.s.warren@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798048760; l=4747;
- i=joshua.s.warren@gmail.com; s=20261219; h=from:subject:message-id;
- bh=aNqTHOEkXhed2OIYdZ5llnrP47edCXuqcNSiHBDqjLI=;
- b=FEML+6f7YscU2/ZMCw7rw54RScp6aA4mAA2G4SbQFx3o7d+gOuHGJAiKfFyWmn/u1zhXWQ+eE
- YrTN9jTzU6WB3WQP5hQlpT9r8zEiNdmzDoEzMVuX3rvUTLv/vLOnC7M
-X-Developer-Key: i=joshua.s.warren@gmail.com; a=ed25519;
- pk=gWXk6dgJENx57crDiv+dwLFKB9yZU9q6+oi/N54jOuo=
-X-Endpoint-Received: by B4 Relay for joshua.s.warren@gmail.com/20261219
- with auth_id=1933
-X-Original-From: Joshua Warren <joshua.s.warren@gmail.com>
-Reply-To: joshua.s.warren@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: 
+ <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
+References: 
+ <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com> 
+ <20261223160438.24867-1-john@morkel.me>
+X-Mailer: Amazon WorkMail
+Thread-Index: AQHdkvdZP80XY0QMQGqk/Lk9Gfkh8Q==
+Thread-Topic: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+X-Original-Mailer: git-send-email 2.54.0
+X-Wm-Sent-Timestamp: 1798041895
+Message-ID: <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
+Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
+X-SES-Outgoing: 2026.12.23-54.240.27.234
 
-From: Joshua Warren <joshua.s.warren@gmail.com>
-
-aq_pm_ops uses generic dev_pm_ops callbacks and relies on the PCI PM core
-to save and restore PCI configuration space and power state across sleep.
-aq_suspend_common() never calls pci_save_state(), yet atl_resume_common()
-unconditionally calls pci_set_power_state(pdev, PCI_D0) and
-pci_restore_state(pdev), originally added by commit 8aaa112a57c1 ("net:
-atlantic: refactoring pm logic").
-
-Before commit a2f1e22390ac ("PCI/ERR: Ensure error recoverability at all
-times"), those redundant calls were harmless: pci_pm_suspend() cleared
-pci_dev->state_saved before calling aq_suspend_common(), and
-pci_restore_state() returned early whenever !dev->state_saved. That commit
-removed the early return from pci_restore_state() and added
-pci_save_state(dev) in pci_bus_add_device() at enumeration time, before
-aq_pci_probe() enables the device and bus mastering (pci_enable_device()
-and pci_set_master()).
-
-Now, if system suspend aborts after dpm_suspend_start() and before
-dpm_suspend_noirq() (for example on an early wakeup event, another device
-failing suspend, or pm_test=devices) without an earlier suspend cycle
-having reached pci_pm_suspend_noirq(), atl_resume_common() calls
-pci_restore_state() and restores that stale pre-probe snapshot. While
-already-assigned BARs are left untouched by pci_restore_config_space()
-(force=false), PCI_COMMAND reverts to its pre-enable value (clearing
-PCI_COMMAND_MEMORY and PCI_COMMAND_MASTER) before pci_restore_msi_state()
-sets DisINTx+, leaving PCI_COMMAND at 0x0400.
-
-The immediately following aq_nic_init() -> hw_atl2_utils_soft_reset() then
-writes HW_ATL2_MCP_HOST_REQ_INT_CLR_ADR (BAR0 + 0x0f08) to a
-memory-disabled endpoint, triggering an AER Unsupported Request, 0xffffffff
-MMIO reads, "atlantic: Boot code hanged", a WARN in aq_a2_fw_deinit(), and
-a -ETIMEDOUT (-110) resume failure that leaves the NIC unusable until
-driver reload and PCI reset.
-
-On normal resume, thaw, and restore, the PCI PM core already restores D0
-and saved config space in pci_pm_resume_noirq(), pci_pm_thaw_noirq(), and
-pci_pm_restore_noirq() (and guards the error path in pci_pm_resume() and
-pci_pm_restore() with pci_dev->state_saved). Drop the redundant calls from
-atl_resume_common().
-
-This issue was observed in production on an Apple M5 Max MacBook Pro
-running Linux with a CalDigit Connect 10G Thunderbolt-to-10GbE adapter
-driven by atlantic, where it reproduced on every sleep cycle. The fix
-was tested on the same hardware and resolves the resume failure.
-
-Fixes: a2f1e22390ac ("PCI/ERR: Ensure error recoverability at all times")
-Signed-off-by: Joshua Warren <joshua.s.warren@gmail.com>
----
-Changes in v4:
-  - Update Fixes tag to a2f1e22390ac ("PCI/ERR: Ensure error recoverability
-    at all times") and reference 8aaa112a57c1 in the commit message.
-  - Clarify that pci_restore_state() restores the stale pre-probe snapshot
-    saved by pci_bus_add_device() (reverting PCI_COMMAND to 0x0400 rather
-    than zeroing already-assigned BARs).
-  - CC linux-pci, blamed authors of a2f1e22390ac, and Igor Russkikh.
-  - Rebase onto latest net.
-  - Link to v3: https://lore.kernel.org/netdev/20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com/
-
-Changes in v3:
-  - Rebase onto latest net and resend without mail-client line wrapping.
-  - Link to v2: https://lore.kernel.org/netdev/CADjP6_BWD0opw9QBK3hANUUzkTG+cvOMJW-LA_FTGGZZiSyRfQ@mail.gmail.com/
-
-Changes in v2:
-  - Rebase cleanly onto latest net tree.
-  - Document production discovery and hardware testing in commit message.
-  - Link to v1: https://lore.kernel.org/netdev/CADjP6_DcFfzn3MvzurrSkXAoA=ybCQeGkV-_7JqCYXHj1fPjrQ@mail.gmail.com/
----
- drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-index 8b54fce96844..3b7eb2ad7117 100644
---- a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
-@@ -400,17 +400,11 @@ static int aq_suspend_common(struct device *dev)
- 
- static int atl_resume_common(struct device *dev)
- {
--	struct pci_dev *pdev = to_pci_dev(dev);
--	struct aq_nic_s *nic;
-+	struct aq_nic_s *nic = pci_get_drvdata(to_pci_dev(dev));
- 	int ret = 0;
- 
--	nic = pci_get_drvdata(pdev);
--
- 	rtnl_lock();
- 
--	pci_set_power_state(pdev, PCI_D0);
--	pci_restore_state(pdev);
--
- 	if (netif_running(nic->ndev)) {
- 		ret = aq_nic_init(nic);
- 		if (ret)
-
----
-base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
-change-id: 20261223-atlantic-net-v4-0fecba25573e
-
-Best regards,
---  
-Joshua Warren <joshua.s.warren@gmail.com>
-
-
+Hi Lorenzo,=0D=0A=0D=0AThanks for working on this. My ISP provides IPv6 o=
+nly through 6rd, and=0D=0AI'm working on tunnel offload for the Airoha AN=
+7581, so I'm keen to see=0D=0ASIT support go in. I tested v4 in QEMU (arm=
+64, KASAN and lockdep), as=0D=0Aposted and rebased onto Pablo's v15 [1]. =
+nft_flowtable.sh passes on v4=0D=0Aas posted.=0D=0A=0D=0AI ran into two p=
+roblems.=0D=0A=0D=0A1) SIT and 4in6 lose data with "flags offload".=0D=0A=
+=0D=0AI tried a 20 MB TCP transfer over each tunnel. With v4 as posted,=0D=
+=0Athe receiver got no data over SIT and only 2,816 bytes over 4in6.=0D=0A=
+Without v4 both transfers completed.=0D=0A=0D=0AJohnsonRan reported the s=
+ame data loss on 4in6 [2]. With v4, h_dest=0D=0Astays zero for both tunne=
+ls.=0D=0A=0D=0APablo's v15 3/4 fixes this for 4in6. SIT still fails becau=
+se 7/8=0D=0Anever fills in h_dest. With 3/4 applied, SIT loses data witho=
+ut the=0D=0Aflag too.=0D=0A=0D=0AThere's another problem when the flag is=
+ off. The gc check in 3/4=0D=0Atakes the address family from the inner pa=
+cket, but the cached dst=0D=0Ais the outer route. As JohnsonRan reported =
+[3], 4in6 flows get torn=0D=0Adown every 30 s. On SIT, KASAN reports an o=
+ut-of-bounds read in=0D=0Anf_flow_dst_check_neigh().=0D=0A=0D=0AI applied=
+ JohnsonRan's gc fix [3] and copied the next hop lookup from=0D=0Aipip_fi=
+ll_forward_path() into ipip6_tunnel_fill_forward_path().=0D=0AWith both c=
+hanges on top of 3/4, all these tests passed.=0D=0A=0D=0AIf 3/4 goes in f=
+irst, could you include both changes in v5=3F=0D=0A=0D=0A2) 7/8 breaks so=
+ftware offload for some sit devices.=0D=0A=0D=0AOn nf-next, a flow into a=
+ sit device listed in the flowtable is=0D=0Aoffloaded, and the device bui=
+lds the outer header. 7/8 returns=0D=0A-EOPNOTSUPP for "tos inherit", 6rd=
+, 6to4 and ISATAP, so those flows go=0D=0Aback to the slow path. OpenWrt'=
+s firewall lists these devices, so its=0D=0A6rd users would lose offload.=
+=0D=0A=0D=0ACould ipip6_tunnel_fill_forward_path() just end the path on t=
+he sit=0D=0Adevice in these cases=3F=0D=0A=0D=0A        path->type =3D DE=
+V_PATH_ETHERNET;=0D=0A        path->dev =3D ctx->dev;=0D=0A        ctx->d=
+ev =3D NULL;=0D=0A        return 0;=0D=0A=0D=0AI tried this on top of the=
+ changes in 1) without "flags offload".=0D=0AAll four were offloaded agai=
+n and nft_flowtable.sh passed.=0D=0A=0D=0AI can send patches for both iss=
+ues. I'm happy to test v5 too.=0D=0A=0D=0AI'd also like to add 6rd and 6t=
+o4 support to the tunnel path once=0D=0Ayour series is in.=0D=0A=0D=0ADis=
+claimer: An AI coding assistant wrote and ran the tests and helped=0D=0Aw=
+ith drafting this mail, but I reviewed all the output.=0D=0A=0D=0AThanks=0D=
+=0AJohn=0D=0A=0D=0A[1] https://lore.kernel.org/netfilter-devel/2026121700=
+4214.3393410-1-pablo@netfilter.org/=0D=0A[2] https://lore.kernel.org/netf=
+ilter-devel/179751081706.6107.14132563313416466562@gmail.com/=0D=0A[3] ht=
+tps://lore.kernel.org/netfilter-devel/CAJobxikNqyuP36uH3BbmY_984JTURwxO6S=
+3255q3j_QQ2he-8w@mail.gmail.com/=0D=0A
