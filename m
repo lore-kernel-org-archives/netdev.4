@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017011;
-	b=lzb6xlMdL8U3OclDPJQyYpijTiUHWkW0DYMjN9kEKATSuXb9itSccaeDF/wZIg99Koqp
-	 cLS5kfEfoH/k78T0lvIabKnxyPAYCu8fYrRgiwUeoTHSDcAIlQQdpcaG0zYztDyBo1AtY
-	 DsjjCKjfxqLV08tcyhl77hY+IjG5sIzKdy6+jnzC2GxL9sgHiAVGVtkYRhAJF0kcWDlxS
-	 ADhqV/k/ndhUFR3ciPBUpag7WFKRcP7soLV9S3XCqfEsC5yglAoZE+JYcK1YFwXAhvysd
-	 JdD3ZxlJIDKQv6GUIvqlzVtC2V/DhfT0mzm8Som0esEPO4aeFhkECbr0Jx9/Pmt6Xeg==
+	t=1798017008;
+	b=q+n9+6TfPd/bz1/bm8izO52Z87c0G8q0HEY8FAEkJFku4Pu1vuP1xIkk7Z8GqboflKeY
+	 5ynjLlNrWsfG5pmkWAbkyVRa859yECMldO6tPfFpyWU943NVjJTxtPaopmtGy1dAtHFE5
+	 yBNBKWHE6sTUP0MVHjQLzN+iJpdYwfXCQUoIYzVSXzHU2txtYdRk7SsN16esYnxxs8GZE
+	 5cy20BvZSyvkpxmF4My1Jr6EoElx7SkiUzY332vg8D7yHk5qWucDVSCdqUxEqpbC/jlPf
+	 xBEHU2ZIwSEaZGMSEkMltTCzRVXwlWanrEoRvCcrXpl8SlbtS8WYT15XWpLJRXq4n8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017008;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ytCsYbxwBvfgcCps4K0wMNMiiiTn7+SlBVWjd5055a0=;
-	b=VvbPjGgE3dEA0DhE1ey5BlzjsbRndOwgGlUyjAdMbG9PVQELJw5SzMgsDzB7sHYo0kP5
-	 u8AUW/WzUiiHyzcyshyzCmroGK015QfrICB47WK6jJxxjsVd81kV1jDjfqCl1CRnjWMc4
-	 wBgJyG1vfAbk7JUiW+AduyVqT7zTYKnhHwMAMbpRNQTFgXCjczMy452v9Ah1bOw+ETEEW
-	 4QBVMkRPKzOZo/78bqCihALJ4mnY8nVBL28TT8RmhtuSBVE7blkHeyUX6SZmE8Qnz3OgX
-	 85MTL+jTne1JXLf5gZiPBeAUzYgsp9Mt/1TLNvrHxiqZ+u5EhpJz1iQEfiGQrSQEiEA==
+	bh=i7Tp45DsYPhRQ5QxONG168NSojXVZP0r5gkJgehTO7o=;
+	b=e2IFZqfWMNLjledJ1oNLb/qP683TGGXkPSSQ87YuGG4CU8C6TvQ8+d1my4BNKvCtDMfR
+	 RYqSQzCFcjCP36adzmI0IZKFMmBD3T0MfTOKVIa4A7CfvsIumAQ93mJAu3khAvfk10NGX
+	 cLIyQiaPtgG1zHfS4rVnw8Jz54qcZyj66izzMOTTV1hiDOovwzXTL4s/RjZV4at8PRCS1
+	 xXWxe8QneqIPuAArJXhocWpBsyZvWvsZeI7O/VglRBsyWAu5qLviHN0aVX1axTAUP8DPK
+	 WRrte6g7PZ5rbhHMLiWy4d+4oBLRqOwwL05YBoaDsQxIJIcg0OcXtt0tdm3oBsFakeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIjUYi4u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8oep4A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB75606A31A;
-	Wed, 23 Dec 2026 09:10:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF94606A681;
+	Wed, 23 Dec 2026 09:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIjUYi4u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74071F000DC;
-	Wed, 23 Dec 2026 09:10:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8oep4A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B581F000DD;
+	Wed, 23 Dec 2026 09:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017010;
-	bh=ytCsYbxwBvfgcCps4K0wMNMiiiTn7+SlBVWjd5055a0=;
+	s=k20260515; t=1798017007;
+	bh=i7Tp45DsYPhRQ5QxONG168NSojXVZP0r5gkJgehTO7o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lIjUYi4unrzKb9vg0cHKN48w47L1+4AMNos17K6/tqybTt3hAVYeySuWx6zKjPd3F
-	 PFj/oGsaKeeI7vWsTShaR1wzVBB4AUIIkdbGcR+WWP3vR5RTOyrJxTM8agR/NlBfZM
-	 Fl2id8LYcOh2C59vXf+VJKJNV+YXIcCUbI1KQK3jeyVhfioVrt1ZHA1/Sc5Vl6MSgd
-	 hQAGFN8Rz7WPHPvh5dsmLJGn/HNwjtPt+THJLOY/e34MGiLa+g3miRpLElMD+4wmjV
-	 3MCS5OgFOnmrMTJR/rlGqVu1/ZzAb1qDsg1xC9IaAjIYEtO3JKAoouuKi98jrVTiIu
-	 2l3ZgfropOH0g==
+	b=jf8oep4AawcZsPwIFY9hrsJU7v28NrUiLdCph1NAnhI5MS7l5Gc9gHNSEsXLxfKU3
+	 5TjlNcY869Hb39gWl/TVcig3iFX8nqzNRvANRjE84ANO0InvVrQ/0MiwExpp9ccL5l
+	 NKIhpZzKQDA8tf+W7KNpXSmqApA0EZPYSogoXH4DcHHjgrvmfI32dJxju8t68kw4hK
+	 u9oOkP7tQPM7crBw6eDU6qJmyvVTQqmXD/1d3fkn32Y6ZhOZq2K4k3+Cv03I0YL/XA
+	 zd+ZI6lrGr+3H5gc9sya6lqYqUBtnFXOHdALpqJzbjgyx90rmRYdPBtqAFpNbFpDIa
+	 cGU7KVwM0tG5w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACF1C3808236;
-	Wed, 23 Dec 2026 09:10:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBCE3808236;
+	Wed, 23 Dec 2026 09:10:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,56 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH ipsec v3] xfrm: iptfs: keep the sequence number's upper
- half
- for the mode input
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
+ big
+ checks
 From: patchwork-bot+ipsec@kernel.org
 Message-Id: 
- <179801700924.1594347.12745861950715232502.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 09:10:09 +0000
-References: <20261215232516.3878841-1-da@citrus-it.co.uk>
-In-Reply-To: <20261215232516.3878841-1-da@citrus-it.co.uk>
-To: Duncan Austin <da@citrus-it.co.uk>
+ <179801700651.1594347.11432746502906400769.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 09:10:06 +0000
+References: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
+In-Reply-To: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
+To: Rustam Mustafin <rmustafin@cloudlinux.com>
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shuah@kernel.org,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 
 Hello:
 
-This patch was applied to klassert/ipsec.git (master)
+This series was applied to klassert/ipsec.git (master)
 by Steffen Klassert <steffen.klassert@secunet.com>:
 
-On Tue, 15 Dec 2026 23:25:16 +0000 you wrote:
-> __esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
-> reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
-> ->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
-> longer holds what xfrm_input() stored there: in skb->cb it overlaps
-> XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
-> ->protocol to the ESP next header just before calling the mode input.
+On Tue, 15 Dec 2026 20:42:55 +0700 you wrote:
+> When a frame is too big for an IPv6 tunnel mode bundle, __xfrm6_output()
+> checks sk, but xfrm_local_error() then dereferences skb->sk. A UDP tunnel
+> such as vxlan passes its own socket as sk, while a frame it forwards has
+> no skb->sk:
+> 
+>   Oops: general protection fault, probably for non-canonical address
+>   0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+>   KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+>   RIP: 0010:xfrm_local_error+0x92/0x190
+>   Call Trace:
+>    <IRQ>
+>    xfrm6_output+0x599/0xae0
+>    udp_tunnel6_xmit_skb+0x713/0xd90
+>    vxlan_xmit_one+0x1ebc/0x3490
+>    vxlan_xmit+0x1369/0x6540
+>    dev_hard_start_xmit+0xe3/0x5b0
+>    __dev_queue_xmit+0x18e7/0x3550
+>    ip6_output+0x360/0xec0
+>    ip6_forward+0x1573/0x35c0
 > 
 > [...]
 
 Here is the summary with links:
-  - [v3] xfrm: iptfs: keep the sequence number's upper half for the mode input
-    https://git.kernel.org/klassert/ipsec/c/40f7f1195869
+  - [v4,1/2] xfrm: use the frame's own socket in the too big checks
+    https://git.kernel.org/klassert/ipsec/c/455207216aba
+  - [v4,2/2] selftests: net: add vxlan over xfrm tunnel MTU exceeded test
+    https://git.kernel.org/klassert/ipsec/c/e17f3082156d
 
 You are awesome, thank you!
 -- 
