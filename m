@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068772;
-	b=d6oOvdZLb4+2sxKefMyBAgtYGMfZKGoPZ08FDcBoO2r+4NaFDsFRDXhtGAXobYaFtkaQ
-	 9+bwwhlFss172Wv2AhL0wvHjnOkkkGB3SQxgmBzV1L0IQk78gaYEwFcGz0CK+w3S5DCmv
-	 a/5T4Axv2dLdqnRPndA+KHggM08DsSOIDa8wfMjOZ5BXiC91Wzfjwo1zAJWjG8Ktn2Qfp
-	 gnhBEPrb2maC6EwNqYfQzQVn5hQu0WW/YyYpcDLkM97mqDxjyJmUa/8jh1xJebXu4xI40
-	 cOssZy3kXJ89JzV+qDRmBxFEWhcvqiTwFglexEYpFmHm7oqTlz2bSA/sXIoSC3ivZzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068772;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5OF65oYFM3WNvUbkXOf8hMs8P5I35CwdciZuoO9mg3I=;
-	b=uEQpJjRh5k4PIU8CIBo6lZzbet2WuxL89hGE5vYtJ7vG0zM3PYZCugBkGD/umB0lYDI3
-	 Xs2D9WxJqhjTDEjixh8AcRwGov/sElwR2smwSllybAR0egdQ6WGaCSgFlId2vAxsmth7m
-	 UT7LPHOyLcDiqykDJu/2eexFAMrMZguD4PReduQaiJXoGEdpowYuiHMH8p7aWwxXJVtDl
-	 kK8PJkDxImN5BTyUX+98kn6B+vKS78DLg/IjF/w4Wke0ZNcNF2+Fl5MGhSp/pV5NcAWGf
-	 JR0JNZxCb7O71jMaQuxykNS/GnnXPIH+QkpFTnFuon8htqXiBi7Ts9Kt0lg2kJICTZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AT1qRO/S";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798069276;
+	b=Av2AEZOl/vbNXy9cVjMQx6qPYZ/7QDKeVLDn8OgIQ1X40Hav+7IdQDUlryqyR/xgQNpS
+	 8UOCNeVXp4oNO5H+0HRHtWOFWXlV3IHS5q1kNxKRUmwPNIFnry/sRHfrZ/OoHluBGQqZF
+	 tqKEYw9g84wYXhrpbBz5PIETIqsiCxheJmOzyrBKylFwxMBwC/hFv/b1lr6GXmIXKYTSJ
+	 sbBqB6O9dyO3MOjYizjUHRGuUjbtmz26U+72KeEjqdh5iIocXjS1aKEmeGbxdkOKMdXWn
+	 sjgcXzF2QX8yRMn3ErsnN3AY7jGBXAnSZdnVy9hBcVClijFgZGHpJ6veUnoKoPWVvgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798069276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+QrfasquiXDcp5/SBXQoC2P0zva509xYvzqq01Zez+8=;
+	b=thNhyXROD1NtPeRaH9RY3raaXazNsJJAzWogskfyeiSMvefmEjHCYLia9vlJQPpgoQPp
+	 BlMtso2uNu7AQUh6l8Zv+14LrCVxKgI6K9dxPQ6ZFi6c7sl16iugzrIr+bdV3xznNyEUQ
+	 MxTelDh7TTyMwv8WLQbyPY/Bzt6d0iVJl+oKCnBcL1bCsy+D5yxkB1DQEYZjGgXUsr86F
+	 RvU2MpjfUxCXVYOez7achqmmDLNHTHtoX3kjq4zrPqKYGnujmHvXfiKixWtEvDz7ibxuW
+	 qcexKDo10kOMcOHM6VO7M2DBhdmHHSSNFXbAwHZJOUN3UP5aswbsXimFs6Aj0yOqxSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HXNXKzW3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D18606A33E
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845F3606A337
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 845F3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1qRO/S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 176491F000D9;
-	Wed, 23 Dec 2026 23:32:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798068771;
-	bh=5OF65oYFM3WNvUbkXOf8hMs8P5I35CwdciZuoO9mg3I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AT1qRO/So5WIBYojI4wCb4wmfKamCIVyC4bioIrqGyUp5MIWv2tYLN9aTdgMlDz1h
-	 GA4kDY2AuFc686kuBNGOBPUE3c7DsUQa9WvUB1UgF2UJsV0kLXuMqcJpPvpMQMdUU3
-	 1Y9f28fBYWLbC3tLaCBy0Iebny+ekuIFtkR1ZCionaIo51Z3oNy8UKTL7IyGiTipQa
-	 QQ8Frmx83/lEppIjRHGRWlzGQ3Hs1YEVcnoSzwJR/fcsg3tqalHYX+LAjf9vpeMzbA
-	 G5dCJ5DIuo0zRvxiejOchHi9glH6L5fHobktQbqWBaaK0LYRghkcwuXHlNjAx9K3ED
-	 6vFAgy4yJ2W3A==
-Subject:
- Re: [PATCH] net: ftgmac100: Fix use-after-free of NC-SI device on remove
-From: netdev-bot+sashiko@kernel.org
-To: jacky_chou@aspeedtech.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, joel@jms.id.au, netdev@vger.kernel.org
-Date: Wed, 23 Dec 2026 23:32:50 +0000
-Message-ID: <179806877056.179043.16700979778074024525@kernel.org>
-In-Reply-To: <20261221-b4-fix-ftgmac100-ncsi-remove-uaf-v1-1-a69b2dd513b0@aspeedtech.com>
-References: <20261221-b4-fix-ftgmac100-ncsi-remove-uaf-v1-1-a69b2dd513b0@aspeedtech.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HXNXKzW3
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so841729b3a.2
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:41:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798069275; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SGMk0Mi+Jl7HrB8iMY6mRdJU4r3CwB6N078C/qxVpaGBCEIGE8+MATRQiOTki2KEFc
+         mMwu8dGt7mBLsQsL3payvMxJ1/kES+w3fb4INBsMkZNC9g4b0PjgSh0cEa8P3gdTzlR+
+         OltBP2lkR+xuUR/EUFZcHIda/apwyqft419dsmWpIxoHL7FdxOIQr7f5LVL9/JHhnL5z
+         V0BbyI/kXScas+hrPCmkAf7jCHn0PvNJBioyIA0LwuNETNUfrDVgdDeSK5OPjBQ6VsW7
+         bYAUTWO/5QMLrGBxjWGvuAAViMLeNwjR7QIi/gbJ7neHpBWgveSqgvNTUYobAOVKL9W4
+         5lsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+QrfasquiXDcp5/SBXQoC2P0zva509xYvzqq01Zez+8=;
+        fh=FPraDf12G7WQ5Vz0t/6DN6zN2XVg0Ixe9JE6gpR+B4k=;
+        b=GlzBtCiG+xJsWgvIHwdtVHkg9SqZz+OUAlo6KJxz8Z/XlxN7b6tHQ2I0LS1HvE54pX
+         +LIt35ZmcJg1LIN3+Ca59Tp2y5wRC9iN5+z3B42MXFQ6apggxDd4qlpRdbV3nrB7h2wU
+         GIt1v5K9KjRQUZlQ70CqGOO8hTgf2IVzdF39QQtXIfkZa/f1NkICjXUiMM5AtjrzUndp
+         rkN0gCggLAPxGzP8kfLDldohC3uQMhkR7iU00FHP4gK9a0G3nYaAj93E4WNmuknSObHA
+         mDgzWx0/+uASLD8wnWd3VAwaHpyNLfFJ5kEHVNg5QbXFxfTbxts+NXtelaD09+KIaQ02
+         M/Sg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798069275; x=1798674075; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+QrfasquiXDcp5/SBXQoC2P0zva509xYvzqq01Zez+8=;
+        b=HXNXKzW3jwCW3vqYQ6GLBQaf1o+tAzo/IgTe7OgGfPYK8ea8RjLsn8xNhRQjRuRVah
+         7b6DlfNIkCDFsNsRCMozI1YYQsCNAbmt/KuNR3El7hKPHitFecbWa+fEuA7GFomH4buN
+         UNYlqFBCmw051CORtORMdSoFUi7ULoGQ+Dm8HLHTSYuJ5LgIFLm2f0zHVIZ36WkfOV7s
+         lCQKVH6EgX6nE3ufYMAbllDBtKfi4y8d/kkHmwG+GuWqcxW8CraeLq0HNt9DTgfw2eYI
+         rYSplMPtpxnt+EGPkFvZwkzA0mc5FX2qHxw22pRJ9fqSCsqWMx8hDKktOXKnZ8cj9yKf
+         cEGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798069275; x=1798674075;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+QrfasquiXDcp5/SBXQoC2P0zva509xYvzqq01Zez+8=;
+        b=YF3SyXeCTt/yR4H8/KWtakoCoIgv5AUG02mAmWP57if+YVLqPWPmqh/ExsxFfRSk9+
+         gABuxLNoneT5BblYqe1/L//2guaOJASX0XiozTmAe+MaCCqK0moetPjirSiZ5QP4cR3v
+         TY/b9SvGnM3WFSWt+gwkDhdzua4f576pJ4I4DkAHEEEPVdz7/6ynviEiiV/SJ5Fpu+IX
+         6gtkkb5iaPhrRlohAhNcOVccFapsldM9A7goLJhPv8NHK+iYjNPWRHT0ac6Phx0uCdhl
+         qaMWaw341GmwD06ZpVPIsSdhPpsEHM6eQnMpCIDSA51R5KyqSRky2k8dBq/SlSdzi7qP
+         1GOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdaOWwSE4o9pfGFR0S0sIVp+yh3XRlSw3dU4MZO6uhfFiWKRLGf4QtkGezqwFZw7nzAo4Ap/w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9ICFKWgQtbe0KUa7LnbIYWbRCQbYdann4CL3923zQHlqnCwdQ
+	kksMpDbjiv2/M+N717ZvY6OXZwwf6xL6ACiIK7n/mDYQMAEuZTLPmB91WYcCh1rNUqSebquDYFl
+	/qTGnKJm0sF7l9UU3z8Wmm48TdckLZjA=
+X-Gm-Gg: AZFdTZew/hIrTaF1yzQ0CJAYAbxwVN4yJUv/yfcsSe5XICCpONfuX6uMNDzjXe2yrBE
+	rZgXIObf4+Wp6bDv35r0oTOS6Mv/IssUivy5hb6Q2/R3fXbr+edUEb/Os2v+6W2U2L/02jzhqk+
+	v1jtVtdjZ92Y6feqMLyss4+tjEFSSMI8Ktvz0+dolHxb6L+heNr5fowu7x3eivrKOOwum0vHy+/
+	MUV3Zch7mdOp5Vu0faqISAAijxK6vRbWnKYVWD/hf+hvRHEjHGm7/CT9vsABMtQDBmFnfDxhZND
+	M84eD7tcn6tfknB1JjISjYcZb1Dxi+qrFA41IZs5WQiBp0WZ9nkQ/6FXG2elDsuHfkW1aTcEs98
+	4PHad6XxPFAWwbnWqsYQF76ypsy9NYpCpwnyE1fuxt4XBO3eWC7pPM5mZG1x9rRO8A9fuIHHiMa
+	pOB33vW7sEDNGH1ePQH7o4EpEacwVgtx6tMAMtFxElrUkVELSTgOvk/A==
+X-Received: by 2002:a05:6a00:9504:b0:8f2:37db:3b78 with SMTP id
+ d2e1a72fcca58-8f274ddc687mr5795573b3a.21.1798069274702; Wed, 23 Dec 2026
+ 15:41:14 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,215 +105,249 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr> <179738044167.3136.17815725644617485927@kernel.org>
+In-Reply-To: <179738044167.3136.17815725644617485927@kernel.org>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Wed, 23 Dec 2026 18:41:02 -0500
+X-Gm-Features: Aa3M54rTTuMgW6SC1hJ3zaukZrmWbnn0VKPXCFhcF1bW1s-tbcSnfge-VSEWjQI
+Message-ID: <CADvbK_fLGCnELSzgt30FqH7N=iyos9yEkA-EJxeYw-uDfTKN0g@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: auth: discard packet after delayed AUTH failure
+To: netdev-bot+sashiko@kernel.org
+Cc: Jeremy.Jean@oss.cyber.gouv.fr, marcelo.leitner@gmail.com, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Tue, Dec 15, 2026 at 7:20=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 2
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The fix leaves collision case 'C' unprotected.
+> - [Medium] sctp: sctp_auth_chunk_verify() checks ep->auth_enable instead
+>   of auth_capable
+> - [Low] The first hunk switches the AUTH-capability test in
+>   sctp_auth_chunk_verify() from net->sctp.auth_enable to=E2=80=A6
+> - [Low] After this patch, sctp_auth_chunk_verify()
+>   (net/sctp/sm_statefuns.c:640) no longer reads its `struct net *net`=E2=
+=80=A6
+>
+> --
+>
+> sctp: auth: discard packet after delayed AUTH failure
+>
+> With this patch, the duplicate COOKIE ECHO handlers for actions A, B and
+> D call sctp_sf_pdiscard() when the delayed AUTH check fails, so the rest
+> of the packet is dropped. sctp_auth_chunk_verify() now checks
+> asoc->ep->auth_enable instead of net->sctp.auth_enable.
+>
+> > diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> > index 6a4205de0aa69..1d992be397550 100644
+> > --- a/net/sctp/sm_statefuns.c
+> > +++ b/net/sctp/sm_statefuns.c
+> > @@ -653,7 +653,7 @@ static bool sctp_auth_chunk_verify(struct net *net,=
+ struct sctp_chunk *chunk,
+> >        */
+> >
+> >       /* Make sure that we and the peer are AUTH capable */
+> > -     if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+> > +     if (!asoc->ep->auth_enable || !asoc->peer.auth_capable)
+> >               return false;
+>
+> [Severity: Medium]
+> Can asoc->ep->auth_enable disagree with what was negotiated for an
+> association that already exists?
+>
+> asoc->peer.auth_capable is only set in sctp_process_ext_param() when
+> asoc->ep->auth_enable was set while the INIT or INIT ACK was processed.
+> sctp_process_init() clears it again if the peer did not send RANDOM and
+> HMAC-ALGO. So the endpoint test does not seem to add anything over the
+> auth_capable test. There are, however, at least two ways for the
+> endpoint bit to change after the association is up.
+>
+> On accept() and peeloff, sctp_clone_sock() gets a fresh endpoint from
+> sctp_endpoint_new(), and sctp_endpoint_init() takes auth_enable from
+> net->sctp.auth_enable. As far as I can see, neither sctp_clone_sock()
+> nor sctp_sock_migrate() copies oldsp->ep->auth_enable. Then
+> sctp_assoc_migrate() points asoc->ep at the new endpoint. A socket that
+> enabled AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0 ends up
+> with peer.auth_capable set but asoc->ep->auth_enable clear.
+>
+> On a one-to-many socket, setsockopt(SCTP_AUTH_SUPPORTED) with
+> SCTP_FUTURE_ASSOC and a value of 0 clears ep->auth_enable in
+> sctp_setsockopt_auth_supported(). Associations that already negotiated
+> AUTH keep using it.
+>
+> In both cases, a correctly authenticated duplicate COOKIE ECHO handled
+> by sctp_sf_do_dupcook_d() fails sctp_auth_chunk_verify(), because that
+> path checks the existing asoc. With the new sctp_sf_pdiscard() call,
+> any DATA or control chunks bundled after it are dropped as well. The
+> second case worked before this patch, because net->sctp.auth_enable
+> stayed at 1.
+>
+> sctp_sf_eat_auth() only checks asoc->peer.auth_capable for ordinary
+> AUTH chunks. Would it be enough to do the same here and drop the
+> auth_enable test, rather than switching it to the endpoint bit?
+>
+Yes, you can drop it and check asoc->peer.auth_capable only here.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
+> [Severity: Low]
+> The commit message says "Use the endpoint AUTH setting for the delayed
+> check". However, sctp_auth_chunk_verify() is also called from the
+> first-time COOKIE ECHO path:
+>
+> net/sctp/sm_statefuns.c:sctp_sf_do_5_1D_ce() {
+>     ...
+>         if (!sctp_auth_chunk_verify(net, chunk, new_asoc)) {
+>                 sctp_association_free(new_asoc);
+>                 return sctp_sf_pdiscard(net, ep, asoc, type, arg, command=
+s);
+>         }
+>     ...
+> }
+>
+> Before this patch, this check always failed for a socket that turned on
+> AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0, or whose sysctl
+> was cleared later. The packet was then dropped. Now the HMAC is actually
+> verified, both in the initial handshake and for duplicate cookies.
+>
+> The change itself looks correct. Could the commit message explain why it
+> is needed? Is the reason that, without it, the new whole-packet discard
+> would drop legitimate restart or collision packets in that setup?
+>
+> Since this is going to stable, could the message also say that
+> sctp_sf_do_5_1D_ce() behaves differently now?
+>
+> [Severity: Low]
+> This isn't a bug, but after this change sctp_auth_chunk_verify() no
+> longer uses its net argument. Its four callers still pass it:
+> sctp_sf_do_5_1D_ce(), sctp_sf_do_dupcook_a(), sctp_sf_do_dupcook_b() and
+> sctp_sf_do_dupcook_d().
+>
+> Could the parameter be dropped, maybe in a follow-up cleanup so that the
+> stable fix stays small?
+>
+> [ ... ]
+>
+> > @@ -2130,7 +2134,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_d=
+(
+> >        */
+> >
+> >       if (!sctp_auth_chunk_verify(net, chunk, asoc))
+> > -             return SCTP_DISPOSITION_DISCARD;
+> > +             return sctp_sf_pdiscard(net, ep, asoc,
+> > +                                     SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECH=
+O),
+> > +                                     chunk, commands);
+>
+> [Severity: Medium]
+> With A, B and D fixed, does collision case C still leave the packet
+> marked as authenticated?
+>
+> When AUTH is followed by COOKIE ECHO, sctp_assoc_bh_rcv() sets
+> chunk->auth before the HMAC is checked:
+>
+> net/sctp/associola.c:sctp_assoc_bh_rcv() {
+>     ...
+>                         if (next_hdr->type =3D=3D SCTP_CID_COOKIE_ECHO) {
+>                                 chunk->auth_chunk =3D skb_clone(chunk->sk=
+b,
+>                                                               GFP_ATOMIC)=
+;
+>                                 ...
+>                                 chunk->auth =3D 1;
+>                                 continue;
+>                         }
+>     ...
+> }
+>
+> sctp_inq_pop() clears chunk->auth only when a new packet starts. The flag
+> therefore stays set for the rest of the packet unless pdiscard is set.
+>
+> sctp_sf_do_dupcook_c() never calls sctp_auth_chunk_verify() and never
+> queues SCTP_CMD_DISCARD_PACKET:
+>
+> net/sctp/sm_statefuns.c:sctp_sf_do_dupcook_c() {
+>         /* The cookie should be silently discarded.
+>          * The endpoint SHOULD NOT change states and should leave
+>          * any timers running.
+>          */
+>         return SCTP_DISPOSITION_DISCARD;
+> }
+>
+> Deleting the temporary new_asoc at the end of sctp_sf_do_5_2_4_dupcook()
+> doesn't set pdiscard either. At that point the interpreter's asoc is
+> new_asoc, not chunk->asoc:
+>
+> net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
+>     ...
+>                 case SCTP_CMD_DELETE_TCB:
+>                         ...
+>                         if (event_type =3D=3D SCTP_EVENT_T_CHUNK &&
+>                             chunk->asoc =3D=3D asoc)
+>                                 chunk->pdiscard =3D 1;
+>     ...
+> }
+>
+> So chunks bundled after a case C COOKIE ECHO would get past this check
+> in sctp_assoc_bh_rcv() without a verified HMAC:
+>
+>                 if (sctp_auth_recv_cid(subtype.chunk, asoc) && !chunk->au=
+th)
+>                         continue;
+>
+> sctp_unpack_cookie() requires the packet vtag to match the cookie's
+> my_vtag, and case C requires that value to differ from asoc->c.my_vtag.
+> Because of this, the per-chunk sctp_vtag_verify() checks in the handlers
+> for protected chunks seem to drop these chunks today.
+>
+> That vtag check would be the only protection left, though, and the
+> commit message says this kind of hole is closed.
+>
+> Could the delayed check be done once in sctp_sf_do_5_2_4_dupcook()
+> before the switch on action? Alternatively, sctp_sf_do_dupcook_c() could
+> call sctp_sf_pdiscard() when chunk->auth_chunk is set.
+>
+You can move sctp_sf_pdiscard() into sctp_sf_do_5_2_4_dupcook() for
+all A, B, C, D cases, something like:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 4755bd69d9da..f9e262beee37 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -2365,7 +2365,7 @@ enum sctp_disposition sctp_sf_do_5_2_4_dupcook(
+                break;
 
-- [High] The patch does not fully close the use-after-free its commit
-  message says it fixes.
-- [Medium] After ncsi_unregister_dev() frees the structure,
-  ftgmac100_remove() leaves priv->ndev pointing at freed memory and…
-- [Low] The commit message gives the wrong reason why simply swapping
-  ncsi_unregister_dev() and unregister_netdev() would fail.
+        default: /* Discard packet for all others. */
+-               retval =3D sctp_sf_pdiscard(net, ep, asoc, type, arg, comma=
+nds);
++               retval =3D SCTP_DISPOSITION_DISCARD;
+                break;
+        }
 
-Pre-existing issues:
-- [High] ncsi_unregister_dev() (net/ncsi/ncsi-manage.c:1955-1973)
-  kfree()s ndp, which embeds ndp->requests[] and each request's…
+@@ -2379,6 +2379,9 @@ enum sctp_disposition sctp_sf_do_5_2_4_dupcook(
+        sctp_add_cmd_sf(commands, SCTP_CMD_SET_ASOC,
+                         SCTP_ASOC((struct sctp_association *)asoc));
 
---
++       if (retval =3D=3D SCTP_DISPOSITION_DISCARD)
++               retval =3D sctp_sf_pdiscard(net, ep, asoc, type, arg, comma=
+nds);
++
+        return retval;
 
-net: ftgmac100: Fix use-after-free of NC-SI device on remove
+Thanks.
 
-This patch adds a dev_close() call under RTNL at the start of
-ftgmac100_remove(). The interface is brought down and NC-SI is stopped
-before ncsi_unregister_dev() frees the NC-SI device. The aim is to stop
-unregister_netdev() from calling ftgmac100_stop() on the freed priv->ndev.
-
-> Simply swapping the two calls isn't enough: ncsi_unregister_dev() also
-> does dev_remove_pack() to drop the NC-SI packet type handler, and
-> unregister_netdev() while the interface is still up would then run
-> ndo_stop (closing it, dropping the packet handler reference) only
-> *after* netdev_run_todo() has already checked dev->ptype_specific is
-> empty, reintroducing the BUG_ON(!list_empty(&dev->ptype_specific))
-> crash that commit 3d5179458d22 ("net: ftgmac100: Fix crash when
-> removing driver") fixed by putting ncsi_unregister_dev() first.
-
-[Severity: Low]
-Is this description of the mechanism accurate?
-
-ftgmac100_stop() only calls ncsi_stop_dev(). Neither of them adds or
-removes a packet handler. The NC-SI ptype is added only by dev_add_pack()
-in ncsi_register_dev() and removed only by dev_remove_pack() in
-ncsi_unregister_dev().
-
-Also, unregister_netdevice_many_notify() closes the device (ndo_stop)
-well before rtnl_unlock()->netdev_run_todo() runs.
-
-With a plain swap, dev_remove_pack() would only run after
-unregister_netdev() returns. The NC-SI ptype would then still be on
-dev->ptype_specific when netdev_run_todo() reaches:
-
-    BUG_ON(!list_empty(&dev->ptype_specific));
-
-Commit 3d5179458d22 also blames the BUG_ON on the NC-SI packet handler
-still being registered.
-
-The conclusion is right. Could the explanation of the mechanism be
-corrected?
-
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 6d2fe5c2f3903..7cfd9fb9a57e5 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-> @@ -2107,6 +2107,18 @@ static void ftgmac100_remove(struct platform_device *pdev)
->  	netdev = platform_get_drvdata(pdev);
->  	priv = netdev_priv(netdev);
->  
-> +	/*
-> +	 * Bring the interface down (stopping NC-SI) while priv->ndev is
-> +	 * still valid. ncsi_unregister_dev() frees it, and unregistering
-> +	 * the netdev while it's still up would otherwise call ndo_stop,
-> +	 * which touches priv->ndev, after it has already been freed.
-> +	 * dev_close() is a no-op if the interface is already down, so
-> +	 * unregister_netdev() won't try to close it a second time.
-> +	 */
-> +	rtnl_lock();
-> +	dev_close(netdev);
-> +	rtnl_unlock();
-
-[Severity: High]
-Can the interface be brought back up between this rtnl_unlock() and
-unregister_netdev()?
-
-RTNL is dropped here, but the netdev is still registered and still
-marked present. The driver never calls netif_device_detach(), and
-priv->use_ncsi stays true. __dev_open() only checks
-netif_device_present().
-
-Any RTNL holder can reopen the interface in this window. Examples are
-"ip link set up", a network manager reacting to the NETDEV_DOWN event
-that dev_close() sends, or a bond or bridge master. The sequence would
-be:
-
-ftgmac100_remove()
-  rtnl_lock(); dev_close(netdev); rtnl_unlock();
-                                     __dev_open()
-                                       ftgmac100_open()
-                                         ncsi_start_dev(priv->ndev)
-  ncsi_unregister_dev(priv->ndev)
-    kfree(ndp)
-  unregister_netdev(netdev)
-    ftgmac100_stop()
-      ncsi_stop_dev(priv->ndev)   <-- ndp already freed
-
-ncsi_stop_dev() leaves nd->state as ncsi_dev_state_functional through
-ncsi_report_link(). So the ncsi_start_dev() call inside the window is
-accepted, and it schedules ndp->work.
-
-ncsi_unregister_dev() then frees ndp while the interface is up.
-unregister_netdevice() sees IFF_UP and calls ftgmac100_stop(). That walks
-the freed package list, writes nd->state and nd->link_up, and calls
-nd->handler(). This is the same use-after-free the commit message
-describes.
-
-The reopen can also land after ncsi_unregister_dev() but before
-unregister_netdev() takes RTNL. In that case ftgmac100_open() calls
-ncsi_start_dev() on the freed ndp and does schedule_work() on a
-work_struct inside the freed allocation.
-
-Holding RTNL across ncsi_unregister_dev() would deadlock instead. That
-function calls disable_work_sync(&ndp->work), and ncsi_configure_channel()
-takes rtnl_lock() in the ncsi_dev_state_config_apply_mac state.
-
-Would it work to latch the teardown state in the same RTNL section as
-dev_close()? One option is netif_device_detach(), so that __dev_open()
-returns -ENODEV. Another is to clear use_ncsi/ndev and check it in
-ndo_open and ndo_stop.
-
-> +
->  	if (priv->ndev)
->  		ncsi_unregister_dev(priv->ndev);
-
-[Severity: Medium]
-After ncsi_unregister_dev() frees the NC-SI device, priv->ndev still
-points at the freed memory and priv->use_ncsi is still true. Should
-priv->ndev be cleared here, as the error path in ftgmac100_probe_ncsi()
-does?
-
-ftgmac100_probe_ncsi() {
-    ...
-	if (priv->ndev)
-		ncsi_unregister_dev(priv->ndev);
-	priv->ndev = NULL;
-    ...
-}
-
-The commit message lists "priv->ndev is never cleared afterwards" as part
-of the bug, but the patch still doesn't clear it.
-
-Clearing the pointer alone wouldn't be enough, though.
-ftgmac100_open() and ftgmac100_stop() only check priv->use_ncsi:
-
-	if (priv->use_ncsi)
-		ncsi_stop_dev(priv->ndev);
-
-ncsi_dev is the first member of ncsi_dev_priv, so ncsi_stop_dev(NULL) or
-ncsi_start_dev(NULL) would oops on a NULL dereference. Those call sites
-would need to check priv->ndev, or use_ncsi would need to be cleared
-too.
-
-The only path to the dangling pointer I found is the reopen window
-described above. This is the pointer-invalidation side of the same
-problem.
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. Can
-NC-SI request timers fire on freed memory after ncsi_unregister_dev()?
-
-ncsi_xmit_cmd() arms a one second timer for every command it sends:
-
-	nr->enabled = true;
-	mod_timer(&nr->timer, jiffies + 1 * HZ);
-
-That covers channel monitor GLS commands, configuration steps from
-ndp->work and netlink-driven commands. ncsi_unregister_dev() then does:
-
-	dev_remove_pack(&ndp->ptype);
-
-	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
-		ncsi_remove_package(np);
-	...
-	disable_work_sync(&ndp->work);
-
-	kfree(ndp);
-
-ndp embeds ndp->requests[] and the timer_list of each request.
-
-None of ncsi_stop_dev(), ncsi_remove_package()/ncsi_remove_channel() or
-ncsi_unregister_dev() cancels these timers. Only nc->monitor.timer is
-deleted, in ncsi_stop_channel_monitor(). Because dev_remove_pack() runs
-first, no response can arrive to release a pending request.
-
-Suppose a command was sent less than a second before unbind and has had
-no response. ncsi_request_timeout() would then read nr->ndp and take
-ndp->lock from freed memory. ncsi_free_request() would write to the
-freed request and call consume_skb() on nr->cmd. If the memory is reused,
-the armed timer_list inside the freed slab object could also corrupt the
-timer wheel.
-
-The new dev_close() before ncsi_unregister_dev() in ftgmac100_remove()
-doesn't prevent this. Would ncsi_unregister_dev() need to shut down the
-outstanding request timers before kfree(ndp)?
-
->  	unregister_netdev(netdev);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-b4-fix-ftgmac100-ncsi-remove-uaf-v1-1-a69b2dd513b0%40aspeedtech.com
+pw-bot: cr
