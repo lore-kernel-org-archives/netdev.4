@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986657;
-	b=Bwd47m+N1nmzV9nKYBgppHKW2RIryZAkPM5D5rgBpYiXLXQkAu1RRuUGQ+uan9/bAotv
-	 7beiX8DICUk+JfkjwoLb1PMv98z3EGQ3G+A4d1kfZ4zzT3u8CKKKKUV/Sf1kRB/9WMTQ9
-	 nGfsvQqLMa5fV81V7DN100x6A3RriF1E0Ji/jYWTgQ6wNc7NxDcdiVLnnyG/qesF4geR8
-	 g6lsLpPwWNv7N4GeKpdJ1HV5FDUUiIo5rDvQec0q/Qh6f6xZb4ceEX3ZgfjUvZzFA4s9d
-	 fCVPqOtiObcdVLolkH0OGOmYqi4bb/JPhxqjdS5zqIzfr/Uodzc/G8HQ5eqUU8B5Ohg==
+	t=1797986767;
+	b=fvWETqd1bmd40xGYDS0v0k6fO7jAcRRZMw3AGcKqIOL1OyqIcLrLbnJAGV/J0ORBbC0P
+	 ZuYX2qzfeUV0gsxl1ouZywNHWyWkv/OelQpbCgTh8VTPlgHuXbBuSNhBaIkTchNauF/Wk
+	 eAJJBKrloParFNxGE87rxmrkLNjo3Wxf0rvF5a6hlE994GBMsIzkI2gO2oQPkGBveqSnq
+	 6zTcOxXymrjBe7A/5AsSb5FdDP2Xuc0uulybKP7fnqLQv0c+kjbTfepHFyhHPYZp/UlM8
+	 7qJ6BlgMCUF4+S9U+4i/hCA28HIIwy2xMgRjjSacPbzzo7Z/912lokaXOVzm4WtyxJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986657;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Wu7CSVmx6nek3u2W4/1Uqf8yHM2lBJhxxbg2VoyUdzM=;
-	b=hQsABEyJpqpaA7T4rDvBWLlmZ8Go1zveXXv2A9xTvDk12pUgBWCS3ODs4D45H7E/+eqd
-	 Wxn90irvb5I49BE4zQoY7ETdamwfdxZ79+NK4G3vJ3dOGQxSqCcbp1tUdKJyWzJLForKZ
-	 7ngcKwo6vtD7apY4kh17Ra2v2Yz4z/CsTrz3WxUGvr0HmKgTOPi2MLZYXiLlfAr4lTDbk
-	 58gcwk/WRxdBPWUnrmM2yXuYQH+3fSd4fNynaSjRpq+iIzJRU7h+lqFjLEjF8vXoDgjmk
-	 +3hDzbc/KtmuXAoXOPOTtxRY4+FaooJWYs23Fk0Forh6qZAWlgbp379kXzwK24HYHyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EtES4yeVHa5g7HJM85yfaDJUqWs3muMgNSku7WpdTXg=;
+	b=N5PqvMgbrD+8GrFlQDcCZ71RM/rR3tJ9ltnW14W2CzkgcisCZiwih6HnMSYVYkLxO4Xq
+	 U0ACgvdIFuMmqLxeAHZT1NYVS9vzLheh0nj13bMgjwo4plCs8BUwzbljn/tQboEK5CQzo
+	 V/HhRARAX5zSt8sKoV5YBnfDLYBpnjEOUzyeZkzku1dpbEOLIj8HdkKE7NjQ7g7gmIHlu
+	 pA6zQHKVum+T9LVx2cgPhUfuG1ocyqH9fETDtauFMTWReN+f02P8WYFeNmrbrbLJyKUSB
+	 BJKJKwmV2EsyQoly6aBwjT+CQjdrWurAMUiQo50v5FuvKgBwpJwNKo3L/xXh8Rp72FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=CrTi50EH;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPbXX943;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261AA606A31A;
-	Wed, 23 Dec 2026 00:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 261AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF82606A336;
+	Wed, 23 Dec 2026 00:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=CrTi50EH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=Wu7CSVmx6nek3u2W4/1Uqf8yHM2lBJhxxbg2VoyUdzM=; 
-	b=CrTi50EHxLTuKhAepDACVCHwWqYSay2MbMFxMCykxE9VRkbEpolTzDeXFD9AaFTGDIl0bROtNqB
-	soRJ8bFJFbDM3FYp2I2TmR+KuGVu4Hy/ZxLEPk+b/joNzW79tMJ33n2DftH08XRNdjAwX7mIOs9pN
-	RJJRaqp11hMJUd7TmV3Kmg0hvBbM+sARUNRzVHJRHTS1alFep2NstYNFVXGWl531n1UGfDN7BWFwy
-	OxrBzsugGxSL85uWjbuzSqDVZAwAf9qOIfdrrIx6BXWe3clUF64ADv+ibKtvLjyBJX8lf6Cx3xA4a
-	QXf6FZNIweqRMrHwOVw2oU8oAS3TF6a7TrxQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xgASa-0000000CJCE-0eog;
-	Wed, 23 Dec 2026 08:44:05 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 23 Dec 2026 08:44:04 +0800
-Date: Wed, 23 Dec 2026 08:44:04 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Jingbo Fan <fanjingbo1@gmail.com>
-Cc: Thomas Graf <tgraf@suug.ch>, Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rhashtable: Serialize table publication with walker
- registration
-Message-ID: <aysZVA7maNccGdum@gondor.apana.org.au>
-References: <20261218023826.81764-1-fanjingbo1@gmail.com>
- <ayiG4nNKIp_tp8yn@gondor.apana.org.au>
- <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPbXX943
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7079E1F000D9;
+	Wed, 23 Dec 2026 00:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986767;
+	bh=EtES4yeVHa5g7HJM85yfaDJUqWs3muMgNSku7WpdTXg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=HPbXX943jczOrp+Stmqeb/GCf78420nfynfQvhq1E4Bwhq+65KKGpzzOFkVVzWlgm
+	 ZJj71NWXw76DI+x8K5Xmr0Iy1GEmPtB4FXu9bNc7JktMMXns41qyVZ1iHukV/9YttY
+	 xn7sdUKI2oejOm4pV5mu5Uk2PQ9FL7sIch+/B7pZJOZCw9E4C3fWiZ7Ykn59uq6Zx3
+	 ZUan7/rybanVyhZhQc3S4NnMkG1+HCJHIxqbQm8lbsf3JgNxXaliaLz15jmsobK6ay
+	 VYZJYk3oF4cWidGhKXgjYNx40XrhR4N8escDxyFSIJAK2KP0LcGLSGwsWce58VVf4Z
+	 WWwkOWF6ubqHQ==
+Date: Tue, 22 Dec 2026 16:46:05 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Slawomir Stepien <sst@poczta.fm>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov
+ <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard
+ Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>, Dudu Lu
+ <phx0fer@gmail.com>, Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Tianyi Gao <tianyi@cloudflare.com>, Matt Fleming <mfleming@cloudflare.com>,
+ Octavian Purdila <tavip@google.com>, Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdl?=
+ =?UTF-8?B?bnNlbg==?= <toke@redhat.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, Andrew Lunn <andrew+netdev@lunn.ch>, Willem de
+ Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Andrii
+ Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, Yonghong
+ Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Kumar
+ Kartikeya Dwivedi <memxor@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v10 0/6] xdp: fix page_pool leaks
+Message-ID: <20261222164605.2ef81c31@kernel.org>
+In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
+References: <20261215125616.908046-1-sst@poczta.fm>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,28 +76,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 06:46:05PM -0800, Jingbo Fan wrote:
->
-> On SMP Alpha, even if we load ht->tbl just once and get new_tbl,
-> list_add() can read a value of new_tbl->walkers.next that predates
-> INIT_LIST_HEAD().  It uses that pointer to update next->prev.
-> The mb() in spin_lock() precedes both loads.
-> rcu_dereference_protected() omits READ_ONCE(), which would put
-> an mb() between them.
+On Tue, 15 Dec 2026 13:56:10 +0100 Slawomir Stepien wrote:
+> when an XDP program shrinks a frag away with bpf_xdp_adjust_tail(),
+> bpf_xdp_shrink_data() frees it according to xdp->rxq->mem.type. Generic
+> XDP and veth copy skbs into page_pool memory with skb_pp_cow_data(), but
+> run the program with an rxq info that says MEM_TYPE_PAGE_SHARED, so a
+> page_pool page is freed with page_frag_free(). syzbot reports it as
+> "BUG: Bad page state ... page_pool leak", and it can end in a
+> use-after-free.
 
-OK so this is specific to data-dependent barriers.  That's what
-your patch description should say.
-
-Please also include the rhashtable_flush_and_free fixes together
-with this as a single patch against mainline once that hits the
-tree.
-
-Thanks,
+No longer applies after the merge window convergence.
+Please rebase and repost.
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+pw-bot: cr
