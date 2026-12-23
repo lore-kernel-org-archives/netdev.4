@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064654;
-	b=K+3peMP873ty/lfoi8PTxpo/qIKrM6/BQRqaoWHBiZvQMxfmQ7PZ6OuPhdYhFWJ73bmw
-	 eBDexU1R+TiI7Xh0nREo2pCzc+sdnQaC/TZpsuhFhWp3i9I1DWBjKPHlL2raJ4YeDyj69
-	 MqWh3a6/dLMjH13/1MNw2hVqJx0MqObJPhH0A/mnofmKtkuQbSA04v9+Ky35Qh2dKAnnS
-	 0pvTOUxA78exSXTedInq5e8vGUtzVzBh8iyC29x3/5IkTj8GdlrfQsunajW7agHmZLB16
-	 J9eDc9o6mKnq1DohYt3bAGx3mds/RcWmvqrmP93MzWCWSSEiRDFTq0BJleq/H026FEg==
+	t=1798064695;
+	b=d8NRjJnj6q79s0LlKtJfGlysmuhPHbHSfNySKOWVKdkxXbldxKSwNf2Eo+y0Yrczhq+g
+	 LY+90XDboxFCgZM3Ppwv3tWQYAzWMGbPiITNo18a4FPlTtfmVOisAQj02C8Cq3UOrPMCh
+	 uQ/KQPW1mcUudmXJQXJ7NEGm5hHjsiWMHyHrDDt7LGRJfTHDWnbb+gAwmuex0OU72m3PU
+	 nwFIH6KgfS/qQu5u99DGwtEHpLQNLnNraStBqzLQne2jbHD+UNXDLCaFTT6Dui71iqdlT
+	 RqcAamyg6mzHnSA4Z8z2GMoFqXnEbK5ujgcKhOrvSecT3NRLXbQGPj71kMY3rntDQlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064654;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=RCOIsKF8uM/4P2M+KftLqJfBECPTxjTLBFt+NCdajds=;
-	b=Mm6d2971IPewt5ouQw6oLb2+4w73hxJE3UTZ7XlPDeDbKA45O4Wg78/HHIbX9m7s8Lsz
-	 uiXWPbzoYyB31zlLav4OKlj1Y5Nb5Cu93moQHg/h2qf9Nbd75LErH5mVFNp6/Z2gJWBkn
-	 w1CMFAgB7ap5r1ULBchOKQyUtgbAQO2LlZDxcra+piyNjn8ZvxS0gqVIYHoCUen4cxkSg
-	 gX8BT6rvPlHEm4E2W0r3qkcM4u2o5C0pM9iJ5mpxdBPQODtY6Q3dumME4/rN+L8Yc3urN
-	 kOOEpLUdxXzHUiux/hbj8I5pIjJDbtXSprGTiGlIkmy8NijrHEpOzcDlSK0ZuA82akA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064695;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=G5mp5eZRtYirk8WcIhUhorkUgvXCvp3kI3b930217Yo=;
+	b=R7DGaM6jQWo8rpD5QxqH3Gy7I17uDOFdVCH+HjnhIX7u2SEr//4+o8jEM9GwFToSxrue
+	 jw7VMsgYorIhfk7vy8OiBAoFq76lyYJGxH1K5ZfH5SE1W5AWJDP/958fL/luJNqh1b5B7
+	 rYTQGgdK2Wyig9h+KnnquVf8RuAZCI2UQV37LDJ81syULeNFWsP/5rWXkeyW6RZpdou3l
+	 8JZf8Oa5O/rLMERad7K0mf9kDps7qAW5gg98elsG/YgeW+CHsKnwgdxLQH+O4vDnyF+E1
+	 1/iCAwtFajZY/fQf4bUETpz7rlmMD+fc9DXM15Byq3go9q0opvBuFu7RyIijJEbVxTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="GP/F/LCK";
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADFF606A31A;
-	Wed, 23 Dec 2026 22:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AADFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GP/F/LCK
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJOC712010719;
-	Wed, 23 Dec 2026 14:23:37 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=RCOIsKF8uM/
-	4P2M+KftLqJfBECPTxjTLBFt+NCdajds=; b=GP/F/LCKksSPWuQFCAzpfUGxOI8
-	vladJgcozq+4PCfmjuAKRGWE5av2UxnpBSFi3D5Kd6LQ0A5HyYhjikjdYCCx7F9r
-	otnrT0OORN+Ywdb1ZPmDKt2sm8Z9Y1kJ6NoxDf/HeWMx5gcX0IpS7n7566q4TNTN
-	dp15WwB74hJVOCMUxSzt9xySv3cYR4rcORh4jcNNfgHTDPlxFtsL1KiGcBX7EWAT
-	Sza0+LDWmmiDM4Sv2AIb96kAmBkp7V8yJBTGLilwLPqHeOreR6Y5TsU+3PkuBT4w
-	BBuWVhVCO2RDg4juVcpW5NSAUyE86wKFo99BelF7jmraSkQtkB9lEJ8WMBQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jqr3e22gp-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 23 Dec 2026 14:23:36 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::487c) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
- 2026 22:23:35 +0000
-Date: Wed, 23 Dec 2026 14:23:35 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <ayxJ50FHne8kPTCI@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
- <8876b2ff-29c8-4d92-aa84-50b3cbed3b3e@rbox.co>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE7D606A31F
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FE7D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-8667f7cff71so800076a34.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 14:24:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798064694; x=1798669494;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G5mp5eZRtYirk8WcIhUhorkUgvXCvp3kI3b930217Yo=;
+        b=VmrTzm/xRgaJM74hJGoU5rIR8YpSxQwIy4A0Ksjcx7rgHzrC7ON1Iz21kPBTD0ZFLs
+         jG7Bve7vdNiTV5KPDQDHgkyiYgCFAF2J5Q3MLwpNSzaTNo9jQwLY9Y9gsGqMpJf/H8lo
+         gmx0oc7Z+o1I+OzeTpYmcIZi2vIYyEVlRPXvJ/kPD+OU/6QNm71lTgdJ+TG1yDO/s8v5
+         Bq0USfqpqeYzUnsrwm+wFYlINw9n+B8HzcveXGdqm/IdkEt0B00lT7e2m5QiGqESne8t
+         0C6uOD8oU78nU1Tb0xKmlpxdY7g8mvFiRv6SpaGYmscoBVVCN9idfvIMZHDMpxQR8cW8
+         XCeA==
+X-Forwarded-Encrypted: i=1; AL+hErHFQeGSWUYQLkNgpNjPsKBnGtUMs8d+9xSZd9hjqUcF8byOwXljuSCoatCmYGIOcJgrIPH8kmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1RumRitlmJel1zmiZusD9VV03iDAETuDsVCKw3jI2IYuYo9bt
+	oqsNUx+i31zrI7KdSTr3PR/MvP+guz9FQRr6pgkE9F85uFRfr6y49PR5pP2CUlZA7gU=
+X-Gm-Gg: AZFdTZf5IS833SSI4CSjJULnNMcmv6vhZqCkUz34/djOcjM8xM0V3kJcEcGvmRpcXlI
+	eAWdcvxZLv027Fv+MWW3F3OX8U9PWtbC5o4Az49u41aGVhXhfqLOrPp9f6js3Pr8HFj28ZnCy3S
+	om/G3fomTjcjX9RndYgc1VIiphwDVByGXTGCs30374aVmCa11UXEIZQyABWdZYpUUjat2a5Rm/G
+	MHaOyissfvkXf25o4HjIGZ/gHM79J/f3aXnIZMi1dm3rdd1egvq4yVpc0fqiG43rkLZSyAUY8Tq
+	9xvk43kWzUZAYkTOiWbzDWPN9hHcgqPqsgC4/WXJYp8s/0V6NDXTG947saSKcWDaJ1FpqbLfCp7
+	r+b+gXeqKYil+U0Vt2Wpm2Y+EjldUEH+YsxOQv+K0lDivd+ronDFFRJcYKvcEIqzTn5kXT0k5eU
+	p1hF66/uXwI4tRPel7u3lLRn8kWCP+qRsgXaGNGLsJ8BGbg2kgFMaukj3iwP7THxymN0ebhIieB
+	T4cs5jlKnoIY+AvKUKlHsRAAxfSCX2istvgjfRHzbQxghy4wqrKxNQdzrLWMgKgsZsXM86CBJ/C
+	tmeJhPJiCuCBFRwecVPA09VlWAbJE99X35pCWFJDDc49llk=
+X-Received: by 2002:a05:6830:410a:b0:866:6ec4:db8f with SMTP id 46e09a7af769-86684002f29mr5775125a34.12.1798064694537;
+        Wed, 23 Dec 2026 14:24:54 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:7c69:4983:8f75:9322])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm12999621a34.9.2026.12.23.14.24.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 14:24:54 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	hayeswang <hayeswang@realtek.com>,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in generic_ocp_read()
+Date: Wed, 23 Dec 2026 16:24:48 -0600
+Message-ID: <20261223222448.2860298-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <30ba10f4-a732-44e2-adc1-7e4ab97a3c15@linux.dev>
+References: <30ba10f4-a732-44e2-adc1-7e4ab97a3c15@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,62 +89,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <8876b2ff-29c8-4d92-aa84-50b3cbed3b3e@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NyBTYWx0ZWRfXx3TeWGBoS5oR
- Nq9tCLOI2xEbrLYCvCb3LzFISsThC7loaGY7cnowcNb1fqyFdQxvlXHSnxNwKN9ZqO/kMhtoIJL
- xe3wHmyfYrsFN2Nnw61Cw/mDhzdNd20=
-X-Proofpoint-ORIG-GUID: he-G-3xszpfpwIKBHOXNROQaNMHDZD4Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NyBTYWx0ZWRfX7tgP+oYZRkvu
- h0o/ENmakYdkXn36IOQYq+EsbgfSi/4+fp6CKswPat24cPG1WbmeU9G8nJaGlaILPEAQRWfHWq1
- wS9kEfAnJXTlVk7txANGGZcPtz/sa8cEpw1H1AGkY/tJlBg5L/c8Xfrbl1lrGMq4VdIa+pWVjUZ
- sC0B9U1EYEIAxTM+3BuaXaaWsmvopgYmG3MDgm3HV/v35AQmU7wOnn4dB5TNiG2fJv07pAFvWQh
- v75uC3Tj86Uf5PZyqxKkTDEhr+5rvZiNLXSoV+LEadJqYR26WZSjsf91THJ0sEyrFhtjSibZazG
- +32bBuVUGBSUdjPP3DYes/cyZ83ozEP+Cs88ayNdWhWSGr30hpSDu2EMdqQ10POPdEEiFf/IHpQ
- fGRd/E/yA3Gw/M0OrsL2gOrtQdU/WkJ/LSsvAW2nYs346m/9DrVnWSUnDXvSVwejEt/FeVUxVpJ
- m6D+oX5iR/joP4pGmoQ==
-X-Proofpoint-GUID: he-G-3xszpfpwIKBHOXNROQaNMHDZD4Y
-X-Authority-Analysis: v=2.4 cv=CL6/zhrD c=1 sm=1 tr=0 ts=6b2c49e8 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22 a=nE8eMjEBk_veTH5TOAUA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 01:19:41 +0100, Michal Luczaj wrote:
-> On 12/15/26 04:20, Bobby Eshleman wrote:
->
-> > @@ -1736,8 +1752,6 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
-> >  
-> >  	lock_sock_nested(child, SINGLE_DEPTH_NESTING);
-> >  
-> > -	child->sk_state = TCP_ESTABLISHED;
-> > -
-> >  	vchild = vsock_sk(child);
-> >  	vsock_addr_init(&vchild->local_addr, le64_to_cpu(hdr->dst_cid),
-> >  			le32_to_cpu(hdr->dst_port));
-> > @@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
-> >  	if (virtio_transport_space_update(child, skb))
-> >  		child->sk_write_space(child);
-> >  
-> > -	vsock_insert_connected(vchild);
-> > +	if (!vsock_maybe_set_connected(vchild)) {
-> > +		release_sock(child);
-> > +		/* Only reached for g2h, whose send_pkt() ignores the netns. */
-> > +		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-> > +		sock_put(child);
-> > +		return -ENETUNREACH;
-> > +	}
-> > +
->
-> This pretty much duplicates the error handling of 'if (ret ||
-> vchild->transport != &t->transport)' above (outside of this diff). Maybe
-> it's worth merging those somehow?
+On Wed, Dec 23, 2026 at 09:21:28PM +0000, Vadim Fedorenko wrote:
+> This change covers the case when the amount of transferred data is less
+> than size of allocated buffer. Maybe better copy the real transferred
+> amount of data (ret value of r8152_control_msg())?
 
-Done in v10, both now go through one early exit path.
+That works too. get_registers() is only called from generic_ocp_read(),
+which with this patch zeroes the caller's buffer first, so copying only
+ret bytes leaves zeros in the tail, the same result as kzalloc().
 
-Best,
-Bobby
+I used kzalloc() so that get_registers() does not depend on its caller
+for that. I can switch to memcpy(data, tmp, ret) in v3 if you prefer.
+
+Thanks,
+Weidong
