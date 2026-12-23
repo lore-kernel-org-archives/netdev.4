@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012096;
-	b=YlGMVf7cv/+sh0x9ggbg8hW+hugS3+W2SabGJTaqQ2IBvVRydOe3VvXgQ57uZ2C7KP4D
-	 p6NABnAL7GPeaQict8iWDSW5ghufuIp83FKRJZ4w5wAVFTXtKXEqT0+3mSjQNlT/LgGVt
-	 haNVSV5PhGzqhUcuC+KrakYIVZfNfSjOX1t6oaiZvUgkkTWG1qBIzNz+ACvq8dPIPlMpQ
-	 w3+kC7zw6qZq9dFWRdNlv5n525y/m3kILL5tIslBczludaz6fp463z8u+KuO6nvc9kV6t
-	 BKpdbApWZM3CzrfZRjhhjly+9oswpdGUt91Zsp6f2pfSOleOGf5FtankFTuqTnyNE9g==
+	t=1798012092;
+	b=YnrxLSpEMXCRo6bvrJitkDllAfQXXfbQryEdEkn5vq6ZyvKBmlioDGYw1yt3dOtuUzL2
+	 Z4TvniYXYVkSXrmEJlSJXHv29WDHVb7vEbKPVc/ng8QQtAQIx6uKEe7VW3k/mBfMDCvak
+	 p/rQgmDOvyNWufkzqrsy6z+CCm3ziDFz19Il5FziVsGzj8Q+wKkHoij6tGZkzAy1rwnxL
+	 NBkRzOw3/rLhwwY2pUB3+XboKG2oJyBy447Rc6f5xl05SuaLN9zWG/XFDECA5KFOfGhO8
+	 pnrUoU0y2to50J8LZVPyCysv4fvazgitKvX1V7jj2BqZ01c9QLOTwqjJm3dm03U6pUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012092;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=M7gujQbmJu3H3JHiuzlYXOl9cLzn3tkvFQx9SCtffUo=;
-	b=NzkEmm3/aDNlUrHbBpmVfou60lxKJEyiQvEl86q8Pfbz7C+jw6rSAXmjgXXgOTQbUHgb
-	 Nl7bxK0jv6SiTA9iN18/JCiVWAiO7CqYhTj/GBDX7jLuq4vXFsqP6QoDIv9/pSca9aMZN
-	 mTozjTawyBwPbB9/x9OR4NeNVMZ9XC3qQcudQHxReAsTiUU6BKDSKuekxqeQUdpkqWUZB
-	 bBuJvmE7nfBktVjZzTVlUUMfjjSCb2pbqRcPYtkAAZmSaSF8VoRFIuMlxljYExTmcZiwU
-	 GFRdHRCQvV+EHa89WSdq0vhTb6f8MAE8db9S5Y4y/26ILokIVeWwGhROx22EjmSSFyw==
+	bh=hC6r2X+5K9piE+5ORY8u1PonXC7nslSDdvknpkwShHM=;
+	b=OOZviSfqVtc3V77ANxJPb6JebfqV4zjAQPHNIpGum+MMM61mTd3C8AFWr7w6f5K9wti0
+	 EzQVUy5Ul3x5zA9kOmk2bV89FcsWxkVhAFOYBOy4TiD+rgmnk0IkXn4Ol4xfF+jRYSfy9
+	 Mkdra6ij/4hoVudw34IcGHGKbPelViA/zCN9j/FrQ+x586phSS9jKrpFoLKhuZ4HPVZOr
+	 Siqw9PZXN33D+5aVLqJvzhSvdGJPq5x3ALVumMsvAuC//syWQI0aPDgQAaJ5F6PAveIgL
+	 sW3cZqOFJm2yYAsZJkawTZ66RQZQKR1uaUprjeqf5JTkEdZlEXwFNTPqbIIRZTwBrXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWjgD9h2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIo9fRQV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80275606A68B;
-	Wed, 23 Dec 2026 07:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DE5606A31A;
+	Wed, 23 Dec 2026 07:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWjgD9h2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5B91F000DD;
-	Wed, 23 Dec 2026 07:48:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIo9fRQV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25DBA1F000D9;
+	Wed, 23 Dec 2026 07:48:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012096;
-	bh=M7gujQbmJu3H3JHiuzlYXOl9cLzn3tkvFQx9SCtffUo=;
+	s=k20260515; t=1798012092;
+	bh=hC6r2X+5K9piE+5ORY8u1PonXC7nslSDdvknpkwShHM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YWjgD9h22g2n0uknTRylFFQewySmI0QHUJE2Dsa8YGGhElSZU4GXXRgkvTIyVfHe5
-	 iTmlEagy3/mQl2ntnFgUJxbToQCbC7G6pwgerRUr+4y+37IGuk8gGOaOTGijpOQJ6e
-	 vBWNFNts1EV61dIDekUjJ5AKTh5aK+2CBuDfopnJt3qzVH2lTosPxpmi+ItU7tZhng
-	 gnbrBTfMMdHw+5r0BRexBF/dip76kzUoDf/Frij3SkTqPEfJlKPbyxaXGORS3DOoIk
-	 MYCIaHOIUTyT+YN4rJDa4fn/BXYeOch5bBnOmwYY0NlwbVmgr0Fz0F2wpKnKQys2Xb
-	 Gkakz1DKWT88A==
-Subject: Re: [PATCH net v2 09/13] net: ftgmac100: Serialize reset against
- interrupts and NAPI
+	b=GIo9fRQVexSxb3Rfcui5bmNtb7xZSsHfzGdtAxwrEl4bVCtvl7IYaFzIwoKGylbTQ
+	 H9uND50zbRexQUOTDUq4FezNUtHiv6iftAPZODdaCg1IPRqjkyVSfOvMJ3DEP2JKG5
+	 ZPLnXGkUxJrrw4aOeeazxOKlllh8+wn0Z65nEyRIL77+ftijmKL8mCs4HqKAB/18c8
+	 LY3KZj1bf9/cU6skqlBWP+CanI8Ui8/CqrcfRDOP+EnyMsj0peTSdXFQ5MbqQ0tIji
+	 zj4L4qwcdbxMS7CE1n8KBxFBAb4dgaqDGxWBFZoKaAVD3vz27SYYNcArB0nRM0RZru
+	 wLYgk3OsH2QYQ==
+Subject: Re: [PATCH net v2 01/13] net: ftgmac100: Program AST2600 TM register
+ in ftgmac100_init_hw()
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -50,11 +50,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:48:14 +0000
-Message-ID: <179801209485.179043.5944304146386427424@kernel.org>
-In-Reply-To: <20261219070147.2228631-10-william@wkennington.com>
-References: <20261219070147.2228631-10-william@wkennington.com>
-X-sashiko-severity: High
+Date: Wed, 23 Dec 2026 07:48:10 +0000
+Message-ID: <179801209067.179043.7696626707497671758@kernel.org>
+In-Reply-To: <20261219070147.2228631-2-william@wkennington.com>
+References: <20261219070147.2228631-2-william@wkennington.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -70,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,153 +78,73 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] At this commit, ftgmac100_reset() still does not exclude
-  ftgmac100_set_rx_mode()…
-
-Pre-existing issues:
-- [High] Deadlock between ftgmac100_stop() and the phylib state machine.
+- [Medium] The commit message and the Fixes: tag point to different
+  causes, and that affects which stable kernels get the fix.
 
 --
 
-net: ftgmac100: Serialize reset against interrupts and NAPI
+net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
 
-This patch reorders the quiesce sequence in ftgmac100_reset(),
-ftgmac100_stop() and the ftgmac100_open() err_ncsi unwind. The IRQ, NAPI,
-TX and MAC DMA are now shut down in a fixed order before rings and buffers
-are torn down. It also switches ftgmac100_poll() to napi_complete_done()
-and drops several unlocked IER writes.
+This patch moves the AST2600 FTGMAC100_TM_DEFAULT write from
+ftgmac100_probe() into ftgmac100_init_hw(). With that change the TM
+register (MAC58) gets programmed again after the SCU reset that
+ftgmac100_reset_and_config_mac() does on Aspeed RMII interfaces.
 
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 41b6a5e5e4dc6..8922dda169a25 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> When
+> ftgmac100_reset_and_config_mac() pulses the SCU reset line on Aspeed
+> RMII interfaces, the entire MAC IP block resets and FTGMAC100_OFFSET_TM
+> reverts to 0.
 
 [ ... ]
 
-> @@ -1421,11 +1421,18 @@ static void ftgmac100_reset(struct ftgmac100 *priv)
->  	if (!netif_running(netdev))
->  		goto bail;
->  
-> -	/* Stop the network stack */
-> +	/* Quiesce hardirqs first, then NAPI and TX */
-> +	disable_irq(netdev->irq);
->  	netif_trans_update(netdev);
->  	napi_disable(&priv->napi);
-> +	synchronize_net();
->  	netif_tx_disable(netdev);
->  
-> +	/* Mask and flush IER and clear any latched restart */
-> +	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
-> +	ioread32(priv->base + FTGMAC100_OFFSET_IER);
-> +	priv->need_mac_restart = false;
-> +
->  	/* Stop and reset the MAC */
->  	ftgmac100_stop_hw(priv);
->  	err = ftgmac100_reset_and_config_mac(priv);
+> it is programmed once on open and reliably restored after every SCU or
+> MAC reset.
+>
+> Fixes: af350ee72e9d ("net: ftgmac100: Add optional reset control for RMII mode on Aspeed SoCs")
 
-[Severity: High]
-Can MAC DMA still be turned back on between ftgmac100_stop_hw() and
-ftgmac100_init_all() here?
+[Severity: Medium]
 
-ftgmac100_set_rx_mode() only checks netif_running(), which stays true for
-the whole reset, and then rewrites MACCR:
+Is af350ee72e9d the right Fixes: target here?
 
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_set_rx_mode() {
+The commit message says the SCU reset is what clears TM. However, a
+comment in ftgmac100_reset_mac() says the MAC soft reset clears all
+registers:
+
+drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_reset_mac() {
+	/* NOTE: reset clears all registers */
+	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
+	iowrite32(maccr | FTGMAC100_MACCR_SW_RST,
+		  priv->base + FTGMAC100_OFFSET_MACCR);
     ...
-	/* Interface down ? that's all there is to do */
-	if (!netif_running(netdev))
-		return;
-    ...
-	/* Reconfigure MACCR */
-	ftgmac100_start_hw(priv);
 }
 
-ftgmac100_start_hw() sets FTGMAC100_MACCR_TXDMA_EN, FTGMAC100_MACCR_RXDMA_EN,
-FTGMAC100_MACCR_TXMAC_EN and FTGMAC100_MACCR_RXMAC_EN.
+In ftgmac100_reset_and_config_mac(), only the SCU reset is limited to
+is_aspeed with PHY_INTERFACE_MODE_RMII. The SW_RST is issued twice on
+every call, whatever the interface mode:
 
-ndo_set_rx_mode can be reached without RTNL. For example, an unprivileged
-setsockopt(IPV6_ADD_MEMBERSHIP) goes through:
+	/* The doc says reset twice with 10us interval */
+	if (ftgmac100_reset_mac(priv, maccr))
+		return -EIO;
+	usleep_range(10, 1000);
+	return ftgmac100_reset_mac(priv, maccr);
 
-ipv6_sock_mc_join()
-  __ipv6_sock_mc_join()
-    __ipv6_dev_mc_inc()
-      dev_mc_add()
-        __dev_set_rx_mode()
-          ftgmac100_set_rx_mode()
-            ftgmac100_start_hw()
+This runs from ftgmac100_open() and from ftgmac100_reset(), before
+ftgmac100_init_hw() is called.
 
-For legacy drivers that are not ops-locked, __dev_set_rx_mode() calls
-ndo_set_rx_mode while holding only addr_list_lock. That means the
-rtnl_lock() taken in ftgmac100_reset() does not exclude it.
+Suppose SW_RST also clears MAC58. Then the probe-time TM write has been
+lost on the first open of every AST2600 port, RGMII as well as RMII.
+That would be true since commit 137d23cea1c0 ("net: ftgmac100: Fix
+Aspeed ast2600 TX hang issue") added the write.
 
-If this runs after ftgmac100_stop_hw(), DMA could be re-enabled in any of
-these cases:
+In that case, should the Fixes: tag point at 137d23cea1c0 instead? As
+it stands, stable kernels that have 137d23cea1c0 but not af350ee72e9d
+would not get this fix.
 
-- the block is held in SCU reset
-- the SW reset has cleared the ring base registers
-- ftgmac100_free_buffers() is unmapping and freeing the RX skbs
+If SW_RST leaves MAC58 alone, the Fixes: tag is right. The "or MAC
+reset" wording would then claim more than the patch actually fixes.
 
-ftgmac100_stop() and the new err_ncsi unwind in ftgmac100_open() have the
-same window. It runs from ftgmac100_stop_hw()/ftgmac100_reset_mac() to
-ftgmac100_free_buffers()/ftgmac100_free_rings().
-
-The commit message says the patch will "Quiesce hardirqs, NAPI, TX, and MAC
-DMA in strict order". Should ftgmac100_set_rx_mode() be excluded during
-these windows as well?
-
-A later commit in the series, "net: ftgmac100: Fix rtnl_lock deadlock and
-serialize reset paths", appears to close this gap. It adds priv->resetting
-under netif_addr_lock_bh() and makes ftgmac100_set_rx_mode() return early
-while that flag is set.
-
-[ ... ]
-
-> @@ -1673,19 +1696,30 @@ static int ftgmac100_stop(struct net_device *netdev)
-
-[ ... ]
-
-> +	if (priv->mii_bus)
-> +		mutex_lock(&priv->mii_bus->mdio_lock);
-> +	ftgmac100_stop_hw(priv);
-> +	ftgmac100_reset_mac(priv, 0);
-> +	if (netdev->addr_assign_type != NET_ADDR_RANDOM)
-> +		ftgmac100_write_mac_addr(priv, netdev->dev_addr);
-> +	if (priv->mii_bus)
-> +		mutex_unlock(&priv->mii_bus->mdio_lock);
-> +
->  	if (netdev->phydev)
->  		phy_stop(netdev->phydev);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this phy_stop() deadlock against ftgmac100_adjust_link()?
-
-ftgmac100_stop() runs with RTNL held. phy_stop() takes phydev->lock. Then
-phy_stop_machine() waits for the state machine work with
-cancel_delayed_work_sync(&phydev->state_queue).
-
-That work can be inside ftgmac100_adjust_link() handling a link-up change.
-If so, it drops phydev->lock and calls ftgmac100_reset(), which begins with
-rtnl_lock():
-
-CPU1 (ip link set down)            CPU2 (phylib state_queue work)
-ftgmac100_stop()  [RTNL held]      phy_state_machine()
-                                     ftgmac100_adjust_link()
-                                       mutex_unlock(&phydev->lock)
-                                       ftgmac100_reset()
-                                         rtnl_lock()  <- blocks
-  phy_stop()
-    mutex_lock(&phydev->lock)
-    phy_stop_machine()
-      cancel_delayed_work_sync()  <- waits for CPU2
-
-The err_ncsi unwind in ftgmac100_open() also calls phy_stop() under RTNL
-after phy_start(), so it seems to have the same problem.
-
-The same later commit, "net: ftgmac100: Fix rtnl_lock deadlock and
-serialize reset paths", appears to fix this. There, adjust_link takes
-priv->reset_lock and calls __ftgmac100_reset(), which no longer takes
-rtnl_lock() or phydev->lock.
+The code change looks correct either way. Could the commit message say
+which reset actually clears TM, with the Fixes: tag set to match?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219070147.2228631-1-william%40wkennington.com
