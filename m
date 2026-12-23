@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986777;
-	b=TsLvNBkhbA5lTIx1SOImP1lYqZqtA44sIbD4+WqFWsY6B7Nw4PeSeF/1qCO2yoHdHasf
-	 IKcHc9Qlyj+ckPcjSXCcboJWk77TjXyDmNKE4rcfBSASvITPea43acsfEclvWxYFoGMWE
-	 LtyQOgZsiQuyim2+f4nhDZSyL2Txa94mEREfXnzQtYvQHcKBX19tRNxu8kghqONJYo27w
-	 7LS7KBHcZaROXjlwJs4O7Lci0JCOx3nsZFH/Lg8mRCcbOp1DRQdWhfhcIyAYn4GoP588h
-	 xHdI+wm8693lmvNmbW+RYYo1f89aCuqewzJj/ZvQSuElm26ZXI3hnlRKKNySG2Z2yzg==
+	t=1797986794;
+	b=bj7F5uKFJhGdUqFxcXDmvsGsB0kE6Q0OSq5U0GPMSmD4A3KVYxh1OLFgWNdKJ/Q3vO9X
+	 QxTZpTNEMp+4K33sfKseYRTHcHuPH7CzS5Y2zaGqzGGrJLcA5YRweSC63LQnxOovI6wIv
+	 9moRlteZ0Dw2xz/Tjk0Ut1LokJcdCD4jsPL4IfQgPdcMZOK82C+gFZOS7/FiXy2U6lFzW
+	 SR9LfARTvbI7RwycSl3VjEi39e1HppI+ej6nDjGzZOTDsgNBY1Z4rrs+eN6D9Hv5DNEmS
+	 jrcoelTavFbwWt3ErjPSBFJ2joD3eJSf1nvQNgzQkay16WWxV2W3m+gqCv9yX9C2wkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986777;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DmQStH3N8GiE6MX/s9ZddsOo/KdKfDY1XpVwzEh46xY=;
-	b=ECMtWfLQ0+ZBlQ6Zgpj66Sg+dR84kphdOJvDVDjIv952XIOXxRuDWYIkz6OeVmcDfJR/
-	 PlLRpA5YdHFEVcAexQStIvFwySMINyaKzskQvEtdkPciCDXYIbJIkfamCzpIP3/dPN0ex
-	 Ar7utgMVf7zA1vz02zxLJFaxaw64LuDfZzzfPJR/IYnA1WtuvMAZ6e+OKOI6n98de8Jrm
-	 oQ8moMUKUIIJfOS7YDZ15OtVUCD4j1HBOh4L6les5fCe6lhOPJBzzhGXmWJUg86YJNEO4
-	 lb0DhAUurmZ5/lcf7wWxJHl1xlcLg5ziIhhder3ndMuLnRQreaDciMQva4CQJ1Ci+BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986794;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dT7wrHKBFsq+T7W+OEWul/MMZS89Zyx1LpmMnEV9rTk=;
+	b=x6ouuiWl6O84LC9krvieDdVvr1z8p80h8xG0YP856LGYnVxbG4WAJvkkEosJkf2jF0Nu
+	 WDjWlbjVeq88vkfMBrTWVrBGeeMTmeOMC3IP8/mAQDdpdAfA4KCEE8ZHj/xqsa7Y//YDO
+	 rwBtdVl5qwJkoqc+Z6VTPuR/KjmxjAKrfxr7CaM965tv/XWFuzGq6+I2scMC0F9Z3WR+P
+	 NceCdLfR33w4aP5u2aVv6St6aVBVQekoLQqoFzrwiOvC+Neb2I0uQ/5EkIyt0tD/chn/o
+	 vD0oC4ieRNgEHTLKx3/pLParR8RBe9lv3RucHv1e2sOaX0zXGUXDB01z8pO13g88ANg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZPFKK9s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T;
+	arc=none smtp.remote-ip=95.215.58.196
+Received: from mta1.migadu.com (out-196.mta1.migadu.com [95.215.58.196])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F00606A338
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A93606A336
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13A93606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZPFKK9s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66FA11F000DA;
-	Wed, 23 Dec 2026 00:46:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986777;
-	bh=DmQStH3N8GiE6MX/s9ZddsOo/KdKfDY1XpVwzEh46xY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eZPFKK9sj/sBYAdG0vu8b5GjaIA1mXKSNvw6RZMebJoW9QGpAwiMX/0JU/kpLmLFt
-	 KMQeiDPAdyVGZRRsIH3E7T3ToPsABxtHnAICPL3VxRol8BqUT4I/4k6ELZgQCvUwpL
-	 qlKbsvQLFWeZddtGQP5p3On0UPHwZIZpGvjmhaFAsCVsmNs0XuMCfrf5wZrhMld0ZT
-	 jH+90tWmtiGqcADROQi8JVHIPo1JtAoy2POU4gr0AWMk6Ym6IzzuDuCQAGjsZodG9v
-	 bBRcpGN9W9oG2xrEvFb/BFo8+l5MbvME1exYUDEtI3eGIcfendbU2esv6LA6MSpo68
-	 bjeO6M7l794VA==
-Subject:
- Re: [PATCH net v5 4/4] ipv6: route: protect neighbour lookup device access
-From: netdev-bot+sashiko@kernel.org
-To: n0ps1edzz@gmail.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, dsahern@kernel.org,
- edumazet@kernel.org, hangbin.liu@linux.dev, idosch@nvidia.com,
- kuba@kernel.org, kuniyu@google.com, kafai@fb.com, pabeni@redhat.com,
- horms@kernel.org, weiwan@google.com, willemb@google.com
-Date: Wed, 23 Dec 2026 00:46:15 +0000
-Message-ID: <179798677597.179043.15061873893370789797@kernel.org>
-In-Reply-To: <1797609006134.2d25b849f1ae.4.n0ps1edzz@gmail.com>
-References: <1797609006134.2d25b849f1ae.4.n0ps1edzz@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FFCUYXyA97Dh096PHEY6+cWFWiL5Xm+ITL54fbZUGd8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797986791; v=1; x=1798591591;
+ b=T9BNuU7T0kufO+5PlzcsoqGQ7cLL9CKWVanHAZbf30VZZf0bXHmC9W1hBX97b93zXOxp4GHX
+ qlAOUCOcKJ6Ygr8R07bzvCcPT44S8/me/DVB8iRndsrumkOYimCcyqDByacftufOjjZ0saDhHu7
+ OqbseIY/Nwe1q2Qehs6G8c8c=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 107376a78212845c;
+	Wed, 23 Dec 2026 00:46:30 +0000
+X-Mizu-Trace-ID: 107376a78212845c
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 08:46:14 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
+	netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
+	Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
+Message-ID: <aysZ1hBbZlQWSDtg@fedora>
+References: <20261222190014.1231546-2-bestswngs@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,126 +72,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] net: stack OOB crash in netdev_run_todo() on transient
-  netdev_hold()
-- [Medium] net: dst: missing smp_wmb() before netdev_ref_replace() in
-  dst_dev_put()
-
---
-
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -249,9 +249,16 @@ static struct neighbour *ip6_dst_neigh_lookup(const struct dst_entry *dst,
->  					      const void *daddr)
->  {
->  	const struct rt6_info *rt = dst_rt6_info(dst);
-> +	struct net_device *dev;
-> +	struct neighbour *n;
-> +
-> +	rcu_read_lock();
-> +	dev = dst_dev_rcu(dst);
-> +	n = __ip6_dst_neigh_lookup(rt6_nexthop(rt, &in6addr_any),
-> +				   dev, skb, daddr);
-> +	rcu_read_unlock();
+On Tue, Dec 22, 2026 at 11:00:15AM -0800, Weiming Shi wrote:
+> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
+> building its error queue entry.  skb_clone() preserves the complete control
+> buffer, while the IP receive paths initialize only the portion aliased by
+> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
+> port, but leave the final byte containing opt_stats and unused untouched.
+> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
+> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
+> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
+> its linear head.
+> 
+> Use memset_after(serr, 0, header) in both functions to zero everything
+> after the saved IP control-buffer header, and drop the now-redundant
+> zeroing of ee_pad and ee_data.
+> 
+>   usercopy: Kernel memory exposure attempt detected from SLUB object
+>             'skbuff_small_head' (offset 72, size 59964)!
+>   kernel BUG at mm/usercopy.c:102!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: usercopy_abort (mm/usercopy.c:102)
+>   Call Trace:
+>    __check_heap_object (mm/slub.c:8146)
+>    __check_object_size (mm/usercopy.c:258)
+>    put_cmsg (net/core/scm.c:276)
+>    __sock_recv_timestamp (net/socket.c:1061)
+>    ip_recv_error (net/ipv4/ip_sockglue.c:550)
+>    udp_recvmsg (net/ipv4/udp.c:2034)
+>    inet_recvmsg (net/ipv4/af_inet.c:896)
+>    sock_recvmsg (net/socket.c:1159)
+>    ____sys_recvmsg (net/socket.c:2918)
+>    ___sys_recvmsg (net/socket.c:2961)
+>    __sys_recvmsg (net/socket.c:2993)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
+>   Kernel panic - not syncing: Fatal exception
+> 
+> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
+> on its first packet.  With runtime usercopy checks disabled and KASAN left
+> in report mode, the same recvmsg() returned 59,964 control-message data
+> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
+> differed from the prefilled userspace marker, including 6,288 nonzero
+> bytes.  The patched build completed 2,000 packets under both configurations
+> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
+> Networking selftests were not run.
+> 
+> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
+> Suggested-by: Ido Schimmel <idosch@idosch.org>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
+> v2:
+>   - Use memset_after(serr, 0, header) and drop the redundant ee_pad and
+>     ee_data zeroing (Ido Schimmel).
+> v1: https://lore.kernel.org/bpf/20261111170528.495116-3-bestswngs@gmail.com/
+> 
+>  net/ipv4/ip_sockglue.c | 3 +--
+>  net/ipv6/datagram.c    | 3 +--
+>  2 files changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
+> index 90d0b5bee68b..baf90e063ae0 100644
+> --- a/net/ipv4/ip_sockglue.c
+> +++ b/net/ipv4/ip_sockglue.c
+> @@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
+>  		return;
 >  
-> -	return __ip6_dst_neigh_lookup(rt6_nexthop(rt, &in6addr_any),
-> -				      dst_dev(dst), skb, daddr);
-> +	return n;
->  }
+>  	serr = SKB_EXT_ERR(skb);
+> +	memset_after(serr, 0, header);
+>  	serr->ee.ee_errno = err;
+>  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP;
+>  	serr->ee.ee_type = icmp_hdr(skb)->type;
+>  	serr->ee.ee_code = icmp_hdr(skb)->code;
+> -	serr->ee.ee_pad = 0;
+>  	serr->ee.ee_info = info;
+> -	serr->ee.ee_data = 0;
+>  	serr->addr_offset = (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1))->daddr) -
+>  				   skb_network_header(skb);
+>  	serr->port = port;
+> diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
+> index a6fd6bafe9dc..524e8da31db4 100644
+> --- a/net/ipv6/datagram.c
+> +++ b/net/ipv6/datagram.c
+> @@ -330,13 +330,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
+>  	skb->protocol = htons(ETH_P_IPV6);
 >  
->  static void ip6_confirm_neigh(const struct dst_entry *dst, const void *daddr)
->
->
->
+>  	serr = SKB_EXT_ERR(skb);
+> +	memset_after(serr, 0, header);
+>  	serr->ee.ee_errno = err;
+>  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP6;
+>  	serr->ee.ee_type = icmph->icmp6_type;
+>  	serr->ee.ee_code = icmph->icmp6_code;
+> -	serr->ee.ee_pad = 0;
+>  	serr->ee.ee_info = info;
+> -	serr->ee.ee_data = 0;
+>  	serr->addr_offset = (u8 *)&(((struct ipv6hdr *)(icmph + 1))->daddr) -
+>  				  skb_network_header(skb);
+>  	serr->port = port;
+> -- 
+> 2.56.1
+> 
 
-[Severity: High]
-With this change, ip6_dst_neigh_lookup() can pass a device that is
-already down to its last reference into __ip6_dst_neigh_lookup().
-The only thing keeping that device alive is the synchronize_net()
-added to netdev_run_todo() in patch 1. I think that interaction can
-crash netdev_run_todo().
-
-neigh_ifdown() has already flushed the neighbours of a device being
-unregistered. So __ipv6_neigh_lookup() misses and we fall into
-ipv6_neigh_create() -> ___neigh_create(). That calls
-netdev_hold(dev, &n->dev_tracker, GFP_ATOMIC) before
-ndisc_constructor() notices that in6_dev_get(dev) is NULL and fails.
-neigh_release() then drops the reference again. So the refcount goes
-1 -> 2 -> 1 inside the RCU section.
-
-In netdev_run_todo(), netdev_wait_allrefs_any() returns once it sees
-the refcount at 1. The returned dev is thrown away, though, and the
-list_for_each_entry_safe() loop re-reads netdev_refcnt_read(dev).
-Suppose the transient netdev_hold() lands between those two reads and
-no other device on the list is at 1. Then nothing is moved to done.
-After synchronize_net(), list_first_entry(&done, ...) runs on an
-empty list. That yields a bogus net_device pointer computed from the
-stack-allocated list head, and list_del(), dev_net() and
-netdev_refcnt_read() then operate on stack memory.
-
-This is reachable from ordinary interface or namespace teardown
-racing with neighbour lookups. ipv4_dst_neigh_lookup() can produce
-the same transient bump through ___neigh_create(), so it is not
-specific to IPv6. But this patch is what makes the IPv6 reader rely
-on that loop.
-
-Which fix did you intend?
-
-- netdev_run_todo() could go back to waiting when done is still
-  empty.
-- It could move the device returned by netdev_wait_allrefs_any()
-  directly.
-- Neighbour creation could be refused for a device in unregister
-  before the reference is taken.
-
-[Severity: Medium]
-This hunk relies on the synchronize_net() that patch 1 of the series
-added to netdev_run_todo(). A reader that loaded the old device via
-dst_dev_rcu() is expected to have left its RCU section before the
-device is freed. I don't think the writer side in dst_dev_put()
-actually guarantees that.
-
-dst_dev_put() does rcu_assign_pointer(dst->dev_rcu, blackhole_netdev)
-and then netdev_ref_replace(). With CONFIG_PCPU_DEV_REFCNT=y and no
-refcount tracker, that ends up as a relaxed this_cpu_dec() on
-dev->pcpu_refcnt via __dev_put(). The release in rcu_assign_pointer()
-only orders accesses that come before the store. It does not stop the
-later decrement from becoming visible to other CPUs first. On arm64,
-this_cpu_dec() is a plain ldadd or ldxr/stxr, so that reordering is
-permitted.
-
-That leaves a window:
-
-- netdev_run_todo() observes netdev_refcnt_read(dev) == 1, moves dev
-  to done and starts synchronize_net().
-- Meanwhile, a CPU that enters rcu_read_lock() in
-  ip6_dst_neigh_lookup() after the grace period began can still load
-  the old dev from dst->dev_rcu.
-
-The grace period is not required to wait for that reader. So dev can
-be freed, or the refcount BUG_ON in netdev_run_todo() can fire, while
-__ip6_dst_neigh_lookup() is still using it.
-
-The window is very narrow, but this series is what makes
-ip6_dst_neigh_lookup() depend on that protocol. Would an smp_wmb()
-between the rcu_assign_pointer() and netdev_ref_replace() in
-dst_dev_put() be the right fix? rt6_uncached_list_flush_dev() seems
-to follow the same replace-then-put sequence, so it would presumably
-need the same treatment. Or is there ordering elsewhere that I'm
-missing?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/1797609006134.2d25b849f1ae.0.n0ps1edzz%40gmail.com
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
