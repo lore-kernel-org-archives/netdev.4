@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985630;
-	b=y4n4qOh1NoTwmZNasBdpsCkd3ekJLuED+VDmMuL0ddN0SpSQGCVeVMdcRrDpvQpvhNzY
-	 eGfGmCPQVsJOflePVOT/ZzJ5fdRKWXA6qxDTewvuD/nq6P3UpiM/yQIVmBJpCg+ZJVMZU
-	 8YmZe86XPnyPCd1LAoIKOV4oo2sPtYJgL1BVfKTUesp50NCfDCLKRnRt7ndVEXMXRHfK1
-	 TkLUYmJ4RtSKW9tsfqfhfQfQgm3ZBR5zfMwt7B6fFuxwaPPwJOIkLwmOfeankel3LR+Oh
-	 in8pJe8YJXs7fdUBm5n7Tund0bxe6tMuqrlK+ZEqG//r1rlbq/YsJnBL033fEbG7FeA==
+	t=1797985809;
+	b=M2sLMED1mQJovr/o3MiMo+HjlNOUUa/rcBj/hUnW/IGCs7xA7mes5TaU+ww+tcTLsXZW
+	 VMCHlN8JHU25tEydXlURY5IFow0A9job+XPCcs4pxiVmEgIpIAj1F9mzhWrX5DOaRyOdI
+	 +httbDlmluLZ/2lpFBdOchgJPDsA2Kt4+T3WXsWrLKNeq7X8yAGjJ7Pef+jhx2seYaFJh
+	 dvVEYvntNyDzuLYfAEs3bTtRuq3pVjrappUMdCgf+Z1NgJTFEFXJZZv1J6yepsLumQ0wJ
+	 8jAxo5KJ33FTT8RR3iXw4WnQjeTPSLwaIh3cS/GEpq64+YqOvL4STzeg/LowXY46lZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985630;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=48/1M+oo2kBqn/+MhJ0Y2GQXCOUhIrBwmEuL4lhkzTk=;
-	b=4LndhJwuf4kcNGHBpXGCLrD3xxefslTek5n1G/hknGxMsHolIGpU11pAQoQhqe1K6wxO
-	 CP8OqJWqWz5K9NkYFkL8ixqzUtBAlZgTs+EiC8chBTsBIdryBoI9jYCATTHJ8UTmsLDFe
-	 G6Hvk4tUqa+DUkw6tCZD/oGjCIhr1KADalYlQkdA5idSak0hdVjBFylAQilRVkwdIxExL
-	 nBdK+57AgRLB4LsP01HUMPEv3xIwk7yyj11J5D/xMl9remn4Z03BIgusARH1mOk/Y6kzh
-	 zQYStXDGQEH3khVElsBnuIwBYQ4V7gbVssoMZ5CswsuXe21CHBaG4EhY0XlLO3VkF1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985809;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=F1IOJWq9Xrumh/+9BazFgOmA/7Ssrfd3R/UnfVRNNag=;
+	b=1yMM6o0G1JDy2O9foju8iEGiyYieSETUNJLVx50RZjeBlizrF2XOZDDeEWzgxDN+ksil
+	 d9EAN3Iw1nMVl8SfgYR7VfH9d7ae7WP5iHkoMJaThT3b1FoblK7lsKsxHisiOPWLsMvWV
+	 9YcL/A2ottHoy7QocBTEJAtA5xfgEiJMpPieD2tXT4byb7e/mpb5VN7dcK8adNCMRS+/M
+	 ITPoc8rMOHb0sCDngiAQoRAkDHieKZUCSfL6DWOQ2S4Sn1LhWhJD+oS+zriwlIlVPPKXx
+	 IRRjhWA6YLmNFss86tlALkx5imhaGCgg7pbi1UOcleXNyVBQ/OrfcQ2D+nvrYR0RaVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/L+ppDf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3Y9RFww;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3856606A31A;
-	Wed, 23 Dec 2026 00:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77389606A333;
+	Wed, 23 Dec 2026 00:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/L+ppDf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235791F000D9;
-	Wed, 23 Dec 2026 00:27:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3Y9RFww
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 004B11F000D9;
+	Wed, 23 Dec 2026 00:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985629;
-	bh=48/1M+oo2kBqn/+MhJ0Y2GQXCOUhIrBwmEuL4lhkzTk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=O/L+ppDf3HSaaD2y8LxaiUXN/KmLlCGV1acx3wAsxTVznjVxzGeFvq5BQovPBlmse
-	 ROf1Xn+njaxEae6WMpiqAZW3TkUQUexEIuNtL7YQW36o+lDL4MN3k6OV4iq7aF/Oc3
-	 f0q7GJYQnaNiSaUVmN7nCYuTSswfoiwmkG0bBjxSivxr7omeDRpLql+1xDuxZAIVwp
-	 pvBsMnhhg0g/sM6In4yUHHIuiY5RJZWwXnALDp/UfSk23cldCN5eQ9gxtWVAFNx1aM
-	 OMcWErmWI8qjIwZMRmHMeJUdLW13C9iY1vhGGxwQaaHUxAvpRBW8O7qdAuia8r74Zv
-	 YRD6sNmSY30Bw==
-Date: Tue, 22 Dec 2026 16:27:08 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Ioana Ciornei <ioana.ciornei@nxp.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Richard
- Cochran <richardcochran@gmail.com>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven
- Rostedt <rostedt@goodmis.org>, netdev@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH net 0/3] dpaa2-eth: fix the one-step PTP Sync Tx path
-Message-ID: <20261222162708.545af641@kernel.org>
-In-Reply-To: <20261218164739.3543969-1-sashal@kernel.org>
-References: <20261218164739.3543969-1-sashal@kernel.org>
+	s=k20260515; t=1797985809;
+	bh=F1IOJWq9Xrumh/+9BazFgOmA/7Ssrfd3R/UnfVRNNag=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=U3Y9RFwwkmg23CN+r7MBA1u5/a9gqyEVzeN1KLNMije7kx2Ex7fO7jKid6ifLvgCO
+	 tmKs6oukhFyc1IZ/9GHTPEd5n3NP3M9w88i3rplFSkQr+rVrOC80Ztv+0Qw076gXY0
+	 CS2sYCtvrjdFZeaxKOtHESVAdCa6ZwG1gTVP+gfkE8xlBca5TcPhOzT7X/dwP9TvFd
+	 +OGm9z6t7SxOYKZO9ktolR+GUWpgjLhU/IjzA+rwaz5FmGwXIvSHiNOjgvm0tFzqJI
+	 HdX/WwUMNsJkpTXyQSxP0rRrS7ew75+MbmGM6ZIZDM40JxMKAJws8OppCsrjKAIgGC
+	 nnJglhzBjtTbQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D933808236;
+	Wed, 23 Dec 2026 00:30:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,13 +53,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/mlx5e: kTLS,
+ Count decrypted packets merged by HW GRO
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179798580775.1371170.2496267072975667895.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:30:07 +0000
+References: <20261221063812.2993330-1-tariqt@nvidia.com>
+In-Reply-To: <20261221063812.2993330-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, benishay@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
+ khalidm@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, saeedm@nvidia.com
 
-On Fri, 18 Dec 2026 11:47:35 -0500 Sasha Levin wrote:
-> The one-step PTP Sync Tx path added by commit c55211892f46 ("dpaa2-eth:
-> support PTP Sync packet one-step timestamping") has three problems.
+Hello:
 
-does not apply please rebase & repost
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Mon, 21 Dec 2026 08:38:12 +0200 you wrote:
+> With HW GRO (SHAMPO), mlx5e_build_rx_skb() runs only for the first CQE
+> of a session, so mlx5e_ktls_handle_rx_skb() accounts the whole skb as
+> one decrypted packet with the bytes of its first packet. The
+> rx_tls_decrypted_packets and rx_tls_decrypted_bytes counters then report
+> HW-GRO sessions and a small part of the decrypted bytes.
+> 
+> Call mlx5e_ktls_handle_rx_skb() for the CQEs merged into a session as
+> well. A merged CQE has the decrypted state of the session and carries
+> no resync request or TLS error, so only the counters are updated.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] net/mlx5e: kTLS, Count decrypted packets merged by HW GRO
+    https://git.kernel.org/netdev/net/c/10a4ec1fdaac
+
+You are awesome, thank you!
 -- 
-pw-bot: cr
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
