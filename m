@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.135.153.162
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018603;
-	b=vKfFAjl9aKBjNKQ3Hj6L7Bp2j0MPl9xM6JmYqmYT8uIhmXK5mBM8TISyMBAZfoLvtXfy
-	 Am5WwX1qd9SBIV25QeycAWk49Ge/vdf/siBsdXSZ93hKx9+OkpDuHs4pjJfMNm4+eGhbG
-	 jFnr9xnPN9Z6Nw/qtreXe5OmxBKkUec6ZUjgcwO/HcWiTyf0u1mMJtCBhLbRa43rrwNOF
-	 v/t0+laucKLYqVQNBUyesPmPlgzGsGeRYzYu0ZFQvuLM9l+Nwiff4DL/yAI8UefYtSEcy
-	 0dr0N/nxDDSKElP4bGVz3bYZzp8QtM08EgpQyuZF366kZFmXcBAD7A1XGnmsDbUezWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018603;
-	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:X-Auth-ID:
-	 X-SMAIL-MID:X-SMAIL-UIID:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D7yB4uK+pFpdYpEP7dnIogYRiumvdsPBxdPyh48MtkQ=;
-	b=FofUK7Iuf38kKDy5Wol6modu8c/SFV8jV63SUeJrH8qTl0VqF0qhLUbfCdSWU4NOg+HH
-	 jYvi1ysnGWXcrRhJQFwM+8znTdf/IelQzWbygCkHGEkzktRKh9qPQNMGCbCwMFCCGkRbL
-	 dlJWUWGkvm1IW0/mX6e8/uNo4ypi7KyDDj6nXDjn+93tkLadC0ufpahI0a5f+jKvUqghB
-	 1I7PV6CQmZknFLAU6U85f1E7NeFA7pZ129ztHIpB3E3x7F7bnPTBXvZceehW70MsYBYhh
-	 J7nnXhuB6GShKkiWEAtxEQRM5QCxv1TP7FWf8v8Wf4cXnS1SypOg8bykJQ1y1dZlRyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sina.com;
-	spf=pass smtp.mailfrom=sina.com;
-	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=SJoYXbOL;
-	arc=none smtp.remote-ip=61.135.153.162
-Received: from smtp153-162.sina.com.cn (smtp153-162.sina.com.cn [61.135.153.162])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798018672;
+	b=j6P0xgBGXZscMBW9ZHqUf0hKo5aaxILoU45oLUO0JebesT6OQxcwwVjxNeXprWKQkX6x
+	 BVE2yt9/Q0obpGlJ5x4B1Ch5QM5ocai8jkL+0h6b3oVnOlyVVy9JcebYGDZS8SI9uOfv3
+	 tXz9AkPuLju2Z3TuBy1PbLU4Q0MtUYBzdkfCTlAEEH8NaBl18wXFqc5gCh3OPEjrBU1qi
+	 8/s73Lne5hW1Oflf09wVpkXZzYAwoSUKC1DBbtLZPtOjHJaezwUc5W2DlV0NdYt7E8ssi
+	 tILr+T7jEAY8lIskuDYTGGOQqPAX5IEBZ7Fqi4Z//9LSINsFPO0yopgj2aIT8EMUxJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018672;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=2VJLnStQOfrpunkD29XWeQa8Rv7evjyALC12bLsgp+A=;
+	b=NbnMUclEzYTkVOYnFdUhucxTeBqZui6rsXg096MR+8SMPQbtuFqkyKLzXtPoXqzFG+AW
+	 QInNkcZ1rvkFgLnq1B9Vo1CRYT0pw0Kr1ceB/lGNQCAblGXopgOWEZm2yTHMvSqkcDKsX
+	 kJCs0N2lPT+NeRS/FmYt9S4+kyzOD7idYyyYSxeGZ9KwdSvmZ42ww36CvVqKmv6f06QDO
+	 AMBpFNo4JBX1Dyso5ju7dqpVuDQFR75ECcUOXPkdjBNwwVY2wFZO6N+548ilZntSSNd5/
+	 1e7zfhyDacAXJeirTOSmcmEo4OLuPBc2GyFfxJH6Y9eCrQC7dgzm3EdU4K6CkTUdizA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=fQJ19BSx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFA5606A680
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFA5606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2C7606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=SJoYXbOL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1798018599;
-	bh=D7yB4uK+pFpdYpEP7dnIogYRiumvdsPBxdPyh48MtkQ=;
-	h=From:Subject:Date:Message-ID;
-	b=SJoYXbOLbywPoa1l0d1mUuI3AqKAJdnOgsPx+qnHNNyg2U0U/CLv4GL39SumqLUzG
-	 vF/RRXhFMn2o3zCaMYEfddBYv2B7TQM2B8tcXkTeIFY+l+IapKh8jLjKIToT5t25km
-	 OX6VKFnsHOyc45qL+JN5PnT/TQ2GhqDkmYm3Xhp4=
-X-SMAIL-HELO: localhost.localdomain
-Received: from unknown (HELO localhost.localdomain)([124.64.22.164])
-	by sina.com (10.54.253.31) with ESMTP
-	id 6B2B961B0000330A; Wed, 23 Dec 2026 17:36:30 +0800 (CST)
-X-Sender: hdanton@sina.com
-X-Auth-ID: hdanton@sina.com
-Authentication-Results: sina.com;
-	 spf=none smtp.mailfrom=hdanton@sina.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=hdanton@sina.com
-X-SMAIL-MID: 5135066816127
-X-SMAIL-UIID: 3320B24B7BCE4A74910CD62CF2E57B3A-20261223-173630-1
-From: Hillf Danton <hdanton@sina.com>
-To: Francois Romieu <romieu@fr.zoreil.com>
-Cc: Yang Wang <wangyang25@otcaix.iscas.ac.cn>,
-	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: sis190: replace smp_rmb() with smp_mb__after_atomic()
-Date: Wed, 23 Dec 2026 17:36:17 +0800
-Message-ID: <20261223093617.666-1-hdanton@sina.com>
-In-Reply-To: <20261222220132.GA762178@electric-eye.fr.zoreil.com>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=fQJ19BSx
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681ead3b7d8so1557769d50.3
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:37:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798018671; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bmlq7VsCPhRLjNUuAjVof96LwDaCN5OSlMLvE8Jw7b9Tmo+gDbKTEZpp2D/y6VsBAx
+         mo6XHQwQg2Fl4Or5UnCFxUbu4nmeTOqLJHe0pnuF141zd0hKdIyG+dl53jnaITHLi1ha
+         HlWjoRosOIitOQpSftjaBUx+rA/1gZ3AMjpr4Lhh5PdAs/de7JGNLlw5CsyFzYzgAVOb
+         LOP9mURJPlW7H2366ZvhSwdASB8Q5GXdScYPNQRhtTnQp5wCvCLNiIByRJSnBpMCtgbW
+         aYqyMcLD9Kg4vS73BBqZDDnS7fnq+xfKphS+R6yCewnp82i+IJWFhQPl8iOUNgHuY4Su
+         YFzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=2VJLnStQOfrpunkD29XWeQa8Rv7evjyALC12bLsgp+A=;
+        fh=jAYb5m/PXa71aR9s1DF2jR7z+C5qOF3N5kw4g61SeLY=;
+        b=p0sgwNM5oA0V1VvVdeXAXUg+mI9QftphRT1NEh2zkQMplvPgSNKyjCqywQWHpyJagh
+         RIY2kgXofkjXYG0ZZuoAF6K4nYcUcWJNxFKqtXsVSnef3zKJJCGtqNtsavmwf0vCTxJb
+         5/u98iPhaMMwwec9LZbuCLT0lroIzgPnVZtvwSeLref9UZjDXVAda4mSk8X8mm435aEQ
+         Q8sNDEO6dCoZXj5VCVxwTOG9YSgKcnzEJf0D2NgVA9xmUW0P6FWtwZYUCPjQf6g+Qom/
+         3cGR1qy4WUTqBX+QEw2ERxUzrCwf3xPdEHXOYPqb9IScPdsgGQD/t2UgfZ1xgMbHagwg
+         B4jQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1798018671; x=1798623471; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2VJLnStQOfrpunkD29XWeQa8Rv7evjyALC12bLsgp+A=;
+        b=fQJ19BSxWDzcvgUxv4zjipdS4cAXr6VPBjH7/0kkGPUJVB0jdqRw5RUzPtHn96OW9P
+         Du5bsOUdmUmfQve7nahka3aG8i/WVyIZw11dRcPZIwewe9Sk3uZs4Rel7fCzn6tC2GOl
+         J+oQ9CdxRng2aS4UzcsohTNF9fZu6o+mnxY0U=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798018671; x=1798623471;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2VJLnStQOfrpunkD29XWeQa8Rv7evjyALC12bLsgp+A=;
+        b=ciWY2sf8F5f/jLSgetFT05ZEBCO13+OSGGPDhoD7veWX+0zL2kym4VjLADIbMCG78t
+         yIKrFhQ2iDT5q5mUztNgRcx8a5BVahzF9gopZBcLFKzWbYdRe8qiXDlatnwyhWfbObId
+         +ocSao4/QnsHRhc+dBLins31jBFAb5QQbnLzWYbZ5KEc3ZmNW1o3U/As8t3lSaScMus2
+         tLlnW1KuPkqqjRnvG3nAim5Bn4aWITybXEIRo3kJVxr0Qz/vk/QmIui+4o76Fd6DexcD
+         5XydjWxc5Y9KOd864bhYAjjZtE9y4RhsFhTKZRja2yCQ9q3Js0lhe34jRz6acQxld5NL
+         j7pw==
+X-Gm-Message-State: AB4q+uGytYH/5WNGoOhRE1n6CwGNnOLEAeucBTplMb1nP+QkmfehO4Ob
+	ySS7gADciI4orEfOyXW8UwMYrNnvjqsN5BSX3tV95TytXQuf0FbuXcI0a9bArj30dZlaHRCZ4En
+	B5Sg4gEvboY0ENSFLH6a74xw+Yr32zWtfGMmrrjoMjg==
+X-Gm-Gg: AZFdTZdTU+ItiStzKxqWWHWgHxRCkFiLjsSUqCGcSVqJMtgYNcazVsyuzSktsPklCF/
+	PJVumI3YCA1XIZjOprWAm2+5GROyvbnkrCqVkIyWpj+X2jyux+YhGHeRbed7QsYDJEE17pB4R65
+	xWDUMPPw/SZz1nWlnKk030Ghgu60d6KLvcO2L5QtR00jnDNve0QxYXik031pQMA3Sgwy3BuxIPr
+	mGTyIG2sLQcvOE1ltttHp6fg8Iu7cn1LQkOsXHlbLbuK6VhdAKIgPlLLeEU9zyfdtFs1kBXPujS
+	FCRq8mqH64zjvgZEvLI/J6nRS4ihYYcOlGhm7zfo7Y4Z/bNnJMTMHK3yZieLzuHIvWFdH0J/1Js
+	yVUSrMk6981yPCXYQFjyeQ51K/nhlq+DTrVsGVnoaTsdzLRnzeqyiyX3y17cHopadA8eIX5q3Db
+	xF5Hs0lvp77qIyTB+Lyu2xmCACz3teIsYFtpEaYWeOH8hKEXJaTEW7AsYhrrBP3DKvzL+HfpTH+
+	9TmeacI9jn//K4qXjGu4YtuwZHsGtQ02lMTTskbvucumU2FdykMmsIWag==
+X-Received: by 2002:a05:690e:1202:b0:682:634:6371 with SMTP id
+ 956f58d0204a3-6820eb72887mr1704540d50.102.1798018671012; Wed, 23 Dec 2026
+ 01:37:51 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 23 Dec 2026 01:37:50 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 23 Dec 2026 01:37:41 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,35 +105,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Wed, 23 Dec 2026 01:37:10 -0800
+In-Reply-To: <179799189637.179043.339179860443463578@kernel.org>
+References: <20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d@certik.com> <179799189637.179043.339179860443463578@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Wed, 23 Dec 2026 01:37:49 -0800
+X-Gm-Features: Aa3M54qDi90U13PGYSRg2Cw1Tohzh33HT38Sfcw3maZXbAv1s7EjoYLcLAJJihE
+Message-ID: <CAFaZ9eofVM6jBvrnVTn+A=oZiwJzkic76s_E1jSPnV9F7aY+Pg@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/sched: taprio: check the usable txtime window
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com, 
+	jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	vedang.patel@intel.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 22 Dec 2026 23:01:32 +0100 Francois Romieu wrote:
-> Yang Wang <wangyang25@otcaix.iscas.ac.cn> :
-> > In sis190_start_xmit(), the queue-stop check executes netif_stop_queue()
-> > followed by smp_rmb() and a re-read of tp->dirty_tx. Because
-> > netif_stop_queue() sets the stop bit via an atomic RMW while the
-> > following read is ordinary memory, a store-load ordering barrier is
-> > needed rather than smp_rmb().
-> > 
-> > Replace smp_rmb() with smp_mb__after_atomic() to match the standard
-> > Dekker queue-stop protocol.
-> > 
-> > Found by static analysis and manual code review. Not triggered at
-> > runtime and not tested on sis190 hardware.
-> 
-> I am not completely convinced.
-> 
-> Can one of your analysis tools send a sample of real world generated
-> machine code exhibiting a plausible inversion of netif_stop_queue and
-> netif_wake_queue ?
-> 
-> The barriers are here to sync the indexes read/write between different
-> contexts.
-> 
-> smp_mb_after_atomic may be needed if some queue operation could be
-> missed between different cpus but it would be a different problem.
-> 
-See NeilBrown's comment [11].
+On Wed, 23 Dec 2026 02:11:36 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [Critical] net/sched: taprio: s64 overflow in get_interval_end_time()
+>   causes BH lockup
 
-[11] Subject: Re: [PATCH] sunrpc: fix lost wakeups when stopping service threads
-https://lore.kernel.org/lkml/179348338213.447095.12525891242476966502@noble.neil.brown.name/
+The sum can wrap as described: your base plus a U32_MAX interval is past
+S64_MAX. I checked that by reading, since taprio rejects the 48 ns cycle
+on my test device. What feeds such a time into the retry loop is the
+admin fallback added in v3, and v4 removes it. v4 also rejects a window
+whose end is not after its start. The unchecked additions in
+get_interval_end_time() are the same without this patch, so I left them
+alone here.
+
+> - [High] The new extended-oper-cycle probe in get_packet_txtime()
+>   (net/sched/sch_taprio.c, lines 533-570) has no limit on how far ahead...
+
+Agreed. In my test v3 queued a packet about a second ahead, where net
+and v4 drop it. I did not measure the delay to later packets. v4 removes
+the probe.
+
+> - [Medium] net/sched: taprio: get_packet_txtime() drops extended window
+>   for unfit entry
+
+v4 removes the probe this is about. The order in which projected
+candidates are considered is unchanged from net. I checked that by
+reading, my test did not reproduce the exact skip.
+
+v3 had one more problem that isn't listed: it dropped the
+entry->interval limit, so a packet longer than its entry was accepted
+when a cycle extension made the window longer. v4 keeps both limits.
+
+pw-bot: cr
+
+Thanks,
+Dickson
