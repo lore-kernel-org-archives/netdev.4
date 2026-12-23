@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000756;
-	b=DamUDbmD23DCVCpOrCDd6PoPCqYlsGP4QW6W2FtYNR1ptfRvSWT7O9H+Ht2k34Wu209N
-	 LowB7Cub8LzwygRocoU5rSklxoPEEqEXQD1aNwt6wU6PZcguBWcBdTnk56Es8qruW01rW
-	 5aw2zmQcLiJc6p3n9j5f39Gl7A07HJ3CLGqdOh/5NdbY4HT2XQzYBtxc5I66tTyXTjngu
-	 y51DKTCaVbQ7A+XP53OzVkn+TFihQ94XvZTn2HVBY4I6Da5OcusEkSZASPReC3huOKFhC
-	 MG0A3Q6l/UwvilxDmpkHhTNxIuuOpVjZSraDC/X/cKoqCStvoO/qCyof0k8hws9IKvA==
+	t=1798000781;
+	b=SCqic2IVo9K6fNm74DfmevWOAzTSxHospdKbx0xJGAhlWwV075X6z1X4ZwxeOJIPcAZI
+	 oE0kRqzSxxtLACUbSAHtzAaW5+rVAaqWnZTOarXaYSqJS4Fpo20jHvExHYHPohMEnGT9x
+	 RojD3SoGThXTgFYkBzi2XrCcqNkyv8f+1PoVTPW0PNKmcf4yVzIr+OWFB/Uq+sujD+HAT
+	 lFGhpSBu3ZqbABzRd1w/hXofdUjhg4Z+6ORYxn3zFWwSgI47Wu8x1e3h6xFxJpBdKNG5B
+	 2w6SSsey1353pyMxQaxr302k1iRLySRIdzNgbvi14aXtXYIznFjgZIoVmb8ReY423FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000756;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qjr76GsFirsEb07T9w/0qZNVyDw6pkcKDf/um6L4hTc=;
-	b=S42tinupinw68Qzy2qy98bTuYcAa9v6JhIuOSPp4W0sFfISw3tsmx7gJZHqcpiNiWR0e
-	 F3RbwPyZeZmjI6sF/dHzZdUBaNmxAk3I3OoxMThToCC2qBt/kEjbT49gRvuMmQ7FQ1eqv
-	 mp1H74bqqpE4REGW8W9NjMb+Z3jxEVc9j0HEWDHqo4fJ6fVL365QXyPoViNfmwd+wwvKF
-	 l35HunnyxQ9mDlyaTg+LO6Z3i8u8LBct2Y0IETmxxqkmU1MkhC8BjBK1F2tLxAGQxj0BZ
-	 RYT1RA5Eq0pvKvsMH0P1lveELRegEyq6MIQDEWkelS7WBwFXEjjGwXcxLgxV6GIEMsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000781;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7XTJeG3MohZqFFIq0C/Ub9L2H/upXBki3SRae3TMbzg=;
+	b=cVeiGZPgy71ZULPRONYrnudAUw+qift4acbDQALdS7G9OMLx7Dk8qzA5bZVshwUpof8m
+	 w7SpNHWm21rb8byoI2nTS0WelZ3MdXtnEDemv/L1ZTlpZCnNWXjLOEcdVQrgDlLyC6yF0
+	 mTiPWbmi6qvo6CKy3mGQavC0bLXAxJBdKzHXQAXqBBq+Wu1az2Vi5WbvLM1Qlfu0NJgGm
+	 8I776JJCPTgYoCkru9VD5VoxhVBcNhYUK/soFJuLkmF6WnQT6hL0DM47ohBYz7TnOGQHp
+	 IM/Al02ezmQjtSQ2swLRjHnH3QoDL0HtR/TO8Xi5tvFfkqfN7qSCUYxlPmVSlrRlmSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICxKPs59;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgeGelOn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61BF2606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29250606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICxKPs59
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DEE11F000DC
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:39:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgeGelOn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 226361F000D9;
+	Wed, 23 Dec 2026 04:39:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000756;
-	bh=qjr76GsFirsEb07T9w/0qZNVyDw6pkcKDf/um6L4hTc=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=ICxKPs59FHBxEm+Hf8J+yQKb3UONJ04zNaAsDWnf9pbcorlL6HBqbcSYv8wrwb/0H
-	 B6vUY7HB1hR2RH90aftXkeEjZx3JmDU9BBhvJ0HN6BJLz25biJNZaI7e+d6Zmi9SfK
-	 yPVE2iBHX10tHqN3l3Tk2m2fu0SmYh3UWj9vykOEOemz6zxsIh0A93dOGp7UZ1VcvA
-	 UC2G1tohnfsvYZPlbiLzy4Ca3sX6iYRVj/0DggBS2No2GVRYKhzddwUvfiDA/zXQ0e
-	 mqUucp9RCK8a0vfdtOz+1aB6jprIkcgBjGe0O6dYIpU/UeKoXbMB+n3zwOG28VOCC8
-	 aYLvZhcZ0mQiQ==
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f1ccf9eb00so468656e0c.2
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 20:39:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGgZd1GIChF50uZ6Nvy7pEb4rbETENNQlxCypsHisPD4VD3iXnW+WAmlEksLKIdSh5MNk1TSdA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGs5qd3+iVLH0/YEmxktbHlPtz3FE/JEp65IBEzpcG7lzUWJQxv
-	b7vCJBGEtF/9lZeSli4Y+mRKZkeYwpg2sa+2ol1N27HARSXMHI++uu9rDlfNpVo8hlvVj5aFJol
-	kctOZjm/21KddBOhvyWXwRiCVN+J+sYk=
-X-Received: by 2002:a05:6122:6603:b0:5f0:3a4c:dc1f with SMTP id
- 71dfb90a1353d-5f1f4b9df86mr1653852e0c.17.1798000755356; Tue, 22 Dec 2026
- 20:39:15 -0800 (PST)
+	s=k20260515; t=1798000780;
+	bh=7XTJeG3MohZqFFIq0C/Ub9L2H/upXBki3SRae3TMbzg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TgeGelOnGsjbkYOnGF7TE6DQ7Mf71TFuKlyj6J+rbjLcq1zJXbBqJLKNjiObOQWvX
+	 vHU6WaoorjpEkKHzLijYboiux5/iRSXyJgfFFybySus5XrLY0hfAppIn+O3V92p0vs
+	 22dzSmwJx+V6+ooe6M/X/sCgsf714nO7+KHEQq0vx1NxgWezWOlx0ZWgKsErklG/Uf
+	 VH+zgbH4IsoPDu/C9NBfmP+FNuY6Y6cJHUq5rU9HANazmQ7QErcrvpRWNCH4Np78UZ
+	 Q3/WIjRr6rSGz8tTzVb6+vSJRKSxoqDFq4xHUTKOW7lkPzNEgrQzIzHxcBWuqmVQNi
+	 oveBeyzpLETOw==
+Subject: Re: [PATCH net v2] net: phy: air_en8811h: keep CKO state per PHY
+ across MCU restart
+From: netdev-bot+sashiko@kernel.org
+To: czaja52@gmail.com
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, lucienzx159@gmail.com, bjorn@mork.no
+Date: Wed, 23 Dec 2026 04:39:39 +0000
+Message-ID: <179800077964.179043.4856325321946133731@kernel.org>
+In-Reply-To: <20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com>
+References: <20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,231 +63,237 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
-In-Reply-To: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Wed, 23 Dec 2026 12:39:04 +0800
-X-Gmail-Original-Message-ID: <CAGb2v648qsuppFFTapSTN5hdx0g6BN8ZLGkzfoh6yoz+86Ebxw@mail.gmail.com>
-X-Gm-Features: Aa3M54odIZ3ZS1lF-j0O69QEHSXkDQdq4VLdkKhKSagsdj_YVCJyujLF-FUkJzU
-Message-ID: <CAGb2v648qsuppFFTapSTN5hdx0g6BN8ZLGkzfoh6yoz+86Ebxw@mail.gmail.com>
-Subject: Re: [PATCH net v3] net: stmmac: bound XDP TX buffers to the
- descriptor length limits
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Ong Boon Leong <boon.leong.ong@intel.com>, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 4:47=E2=80=AFPM Lorenzo Bianconi
-<lorenzo.bianconi@oss.qualcomm.com> wrote:
->
-> The XDP TX path programs each buffer into a single TX descriptor and
-> stores its length in the buffer1 length field. The width of that field,
-> and whether a second buffer is usable, depends on the descriptor type and
-> DMA mode:
->
->  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
->  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
->    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is spli=
-t
->    into buffer1/buffer2, but the XDP path never programs des3 (the buffer=
-2
->    DMA address), so the DMA would read buffer2 from a stale or zero
->    address.
->  - Legacy normal descriptors only have 11 bits (TDES1_BUFFER1_SIZE_MASK),
->    and ring mode has the same buffer2 problem.
->
-> stmmac_xdp_xmit_xdpf() does not enforce these limits, so lengths that are
-> too large are silently truncated (chain mode, GMAC4/XGMAC) or
-> misprogrammed (ring mode). An XDP_TX program can grow a frame with
-> bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
-> normal-descriptor limit with 4K pages and every limit with 64K pages.
-> A devmap egress program can grow the head of a redirected frame the same
-> way, up to the source device's frame size, after the MTU check in
-> xdp_ok_fwd_dev() has already run.
->
-> Check the head and every fragment against the maximum buffer length for
-> the current descriptor setup. If one does not fit, drop the frame and
-> roll back the descriptors already programmed. For normal descriptors, cap
-> the length at min(BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK), so the limit
-> stays within the field and the ring-mode buffer1 split threshold whether
-> or not BUF_SIZE_2KiB is aligned to the bus width. On GMAC4/XGMAC, also
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-AFAIK the TX buffer size does not need to be aligned? So just use
-TDES1_BUFFER1_SIZE_MASK. And please use FIELD_MAX(TDES1_BUFFER1_SIZE_MASK).
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3
 
-> reject frames whose total length does not fit in the 15-bit TDES3
-> packet-size field, as a defensive check.
->
-> This patch only fixes the XDP_TX and ndo_xdp_xmit paths handled by
-> stmmac_xdp_xmit_xdpf() (page_pool backed XDP_TX and redirected
-> xdp_frames). The AF_XDP zero-copy TX path, stmmac_xdp_xmit_zc(), is not
-> covered and will be addressed separately.
->
-> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-> Fixes: 8b278a5b69a2 ("net: stmmac: Add support for XDP_REDIRECT action")
-> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side=
-")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> ---
-> Changes in v3:
-> - Drop XSK fix for the moment.
-> - Link to v2: https://lore.kernel.org/r/20261210-stmmac_xdp_tx_unmap_fix-=
-v2-1-d0f3cd5d5ebe@oss.qualcomm.com
->
-> Changes in v2:
-> - Add missing TX max buffer length check in AF_XDP path.
-> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-=
-v1-1-061724dd4624@oss.qualcomm.com
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 36 +++++++++++++++++=
-++++--
->  1 file changed, 33 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab..150be5492e39 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -82,6 +82,9 @@ MODULE_PARM_DESC(phyaddr, "Physical device address");
->
->  #define STMMAC_TX_THRESH(x)    ((x)->dma_conf.dma_tx_size / 4)
->
-> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XG=
-MAC) */
-> +#define STMMAC_TX_MAX_FRAME_LEN        GENMASK(14, 0)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Just use FIELD_MAX(TDES3_PACKET_SIZE_MASK). Adding a new generic (not
-specific to a type of descriptor or hardware core) ends up being confusing
-down the road.
+- [Medium] A concurrent clk_enable() on the CKO clock can be lost because
+  of a check-then-act race in the new config_init code.
+- [Low] The new comment "Start from the state the bootloader left CKO
+  in." in an8811hb_clk_provider_setup() and en8811h_clk_provider_setup()…
+- [Low] In an8811hb_clk_provider_setup() (line 961) and
+  en8811h_clk_provider_setup() (line 1054), the new assignment…
+- [Low] In en8811h_config_init() (line 1348) and an8811hb_config_init()
+  (line 1308), CKO is gated again after the MCU restart by calling the…
 
-> +
->  /* Limit to make sure XDP TX and slow path can coexist */
->  #define STMMAC_XSK_TX_BUDGET_MAX       256
->  #define STMMAC_TX_XSK_AVAIL            16
-> @@ -5294,19 +5297,31 @@ static unsigned int stmmac_rx_buf2_len(struct stm=
-mac_priv *priv,
->         return plen > len ? plen - len : 0;
->  }
->
-> +static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
-> +{
-> +       if (dwmac_is_xmac(priv->plat->core_type))
-> +               return BUF_SIZE_16KiB;
-> +
-> +       if (!priv->plat->enh_desc)
-> +               return min_t(int, BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK)=
-;
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch now
+  makes these callbacks the only place CKO state is tracked.
 
-As mentioned above the TX path has no size alignment requirement. So
-this can simply be "return FIELD_MAX(TDES1_BUFFER1_SIZE_MASK)"
+--
 
-> +
-> +       return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4=
-KiB
-> +                                                        : BUF_SIZE_8KiB;
+net: phy: air_en8811h: keep CKO state per PHY across MCU restart
 
-And this
-          return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4=
-KiB
-                                                           :
-FIELD_MAX(ETDES1_BUFFER1_SIZE_MASK);
+This commit removes the system-wide clk_save_context() and
+clk_restore_context() calls from the PHY suspend and resume callbacks. It
+also drops the save_context and restore_context clk ops. The driver now
+records the CKO state in the .enable and .disable ops, reads the initial
+value from the hardware when the clock is registered, and gates CKO again
+in .config_init() after the MCU restart when it should be off.
 
-Preferably with a comment saying the BUF_SIZE_4KiB limit comes from the
-(broken) ring mode buffer split (which should just be removed).
+> diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
+> index 81aa9df08deec..84d5612490983 100644
+> --- a/drivers/net/phy/air_en8811h.c
+> +++ b/drivers/net/phy/air_en8811h.c
 
-> +}
-> +
->  static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
->                                 struct xdp_frame *xdpf, bool dma_map)
+[ ... ]
+
+> @@ -894,10 +893,17 @@ static int an8811hb_clk_enable(struct clk_hw *hw)
 >  {
->         struct skb_shared_info *sinfo =3D xdp_get_shared_info_from_frame(=
-xdpf);
->         struct stmmac_tx_queue *tx_q =3D &priv->dma_conf.tx_queue[queue];
->         bool csum =3D !priv->plat->tx_queues_cfg[queue].coe_unsupported;
-> +       int i =3D 0, max_buf_len =3D stmmac_xdp_max_buf_len(priv);
->         unsigned int txq_thr =3D STMMAC_TX_THRESH(priv);
->         unsigned int first_entry =3D tx_q->cur_tx;
->         unsigned int entry =3D tx_q->cur_tx;
->         unsigned int num_frames =3D 1;
->         struct dma_desc *desc;
->         u32 tx_coal;
-> -       int i =3D 0;
->
->         if (unlikely(xdp_frame_has_frags(xdpf)))
->                 num_frames +=3D sinfo->nr_frags;
-> @@ -5321,6 +5336,18 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv=
- *priv, int queue,
->                 return STMMAC_XDP_CONSUMED;
->         }
->
-> +       /* On GMAC4/XGMAC the total frame length is stored in the 15-bit
-> +        * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL=
-).
-> +        * This cannot overflow today: XDP_TX frames are linear and the f=
-rags
-> +        * of redirected frames are bounded by the MTU in xdp_ok_fwd_dev(=
-),
-> +        * so with the head capped by the per-buffer check below the tota=
-l
-> +        * always fits. Keep it as a defensive check in case larger
-> +        * multi-buffer frames become possible.
-> +        */
-> +       if (dwmac_is_xmac(priv->plat->core_type) &&
-> +           xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
-> +               return STMMAC_XDP_CONSUMED;
+>  	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
+>  	struct phy_device *phydev = priv->phydev;
+> +	int ret;
 > +
->         /* Disable TX checksum offload for jumbo frames on cores where
->          * checksum insertion is broken for oversized frames, matching th=
-e
->          * stmmac_fix_features() workaround used by the skb path.
-> @@ -5336,6 +5363,9 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
-*priv, int queue,
->                 enum stmmac_txbuf_type buf_type;
->                 dma_addr_t dma_addr;
->
-> +               if (len > max_buf_len)
-> +                       goto error_drop;
+> +	ret = air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
+> +					  AN8811HB_CLK_DRV_CKO_MASK,
+> +					  AN8811HB_CLK_DRV_CKO_MASK);
+> +	if (ret < 0)
+> +		return ret;
+>  
+> -	return air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
+> -					   AN8811HB_CLK_DRV_CKO_MASK,
+> -					   AN8811HB_CLK_DRV_CKO_MASK);
+> +	WRITE_ONCE(priv->cko_is_enabled, 1);
 > +
->                 desc =3D stmmac_get_tx_desc(priv, tx_q, entry);
->                 if (dma_map) {
->                         if (frag)
-> @@ -5347,7 +5377,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
-*priv, int queue,
->                                                           xdpf->data, len=
-,
->                                                           DMA_TO_DEVICE);
->                         if (dma_mapping_error(priv->device, dma_addr))
-> -                               goto error_dma_unmap;
-> +                               goto error_drop;
->
->                         buf_type =3D STMMAC_TXBUF_T_XDP_NDO;
->                 } else {
-> @@ -5407,7 +5437,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
-*priv, int queue,
->
->         return STMMAC_XDP_TX;
->
-> -error_dma_unmap:
-> +error_drop:
->         while (first_entry !=3D entry) {
->                 desc =3D stmmac_get_tx_desc(priv, tx_q, first_entry);
->                 stmmac_release_tx_desc(priv, desc, priv->descriptor_mode)=
-;
->
-> ---
-> base-commit: 4f5fcf28ef40d1da0e6d7fd8334500a1d96b9165
-> change-id: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
->
-> Best regards,
-> --
-> Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
->
->
+> +	return 0;
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but this patch makes these
+callbacks the only place the CKO state is tracked. Can they sleep in the
+context they are called from?
+
+an8811hb_clk_enable() and en8811h_clk_enable() both reach the MDIO bus
+mutex. So do the matching .disable and .is_enabled ops:
+
+air_phy_buckpbus_reg_modify()
+  phy_select_page()
+    phy_save_page()
+      phy_lock_mdio_bus()    <- mutex, then MDIO I/O
+
+The clock framework calls these ops with enable_lock held, which is a
+spinlock taken with IRQs disabled:
+
+drivers/clk/clk.c:clk_core_enable() {
+    lockdep_assert_held(&enable_lock);
+    ...
+    if (core->ops->enable)
+        ret = core->ops->enable(core->hw);
+    ...
+}
+
+clk_core_disable() runs under the same lock. clk_disable_unused_subtree()
+also calls .is_enabled and then .disable between clk_enable_lock() and
+clk_enable_unlock().
+
+include/linux/clk-provider.h documents .enable, .disable and .is_enabled
+as callbacks that must not sleep. Should these MDIO-backed gates be
+implemented as .prepare, .unprepare and .is_prepared instead? Those run
+under the prepare_lock mutex.
+
+[ ... ]
+
+> @@ -967,6 +957,9 @@ static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
+>  	init.num_parents = 0;
+>  	hw->init = &init;
+>  
+> +	/* Start from the state the bootloader left CKO in. */
+> +	priv->cko_is_enabled = an8811hb_clk_is_enabled(hw) != 0;
+> +
+
+[Severity: Low]
+Is this comment accurate? By the time an8811hb_clk_provider_setup() runs,
+an8811hb_probe() has already loaded the firmware and started the MCU:
+
+an8811hb_probe() {
+    ...
+    ret = an8811hb_load_firmware(phydev);
+    ...
+    /* mcu has just restarted after firmware load */
+    priv->mcu_needs_restart = false;
+    ...
+    ret = an8811hb_clk_provider_setup(&phydev->mdio.dev, &priv->hw);
+    ...
+}
+
+an8811hb_load_firmware() runs an8811hb_mcu_assert(),
+an8811hb_mcu_deassert(), EN8811H_FW_CTRL_1_START, the firmware download
+and en8811h_wait_mcu_ready(). en8811h_probe() follows the same order:
+en8811h_load_firmware() runs before en8811h_clk_provider_setup().
+
+The new comment in .config_init() says that restarting the MCU turns CKO
+back on. If that is true, this reads the firmware default after the
+restart, not the bootloader state. In practice cko_is_enabled will almost
+always start at 1, and a bootloader that left CKO gated is not honoured.
+
+Leaving CKO on by default seems fine, and it matches the behaviour before
+6b9c9def95cb. Could the comment in both provider setup functions be
+changed to describe what is actually read?
+
+[Severity: Low]
+Should a failed read be handled here? When air_phy_buckpbus_reg_read()
+fails, an8811hb_clk_is_enabled() returns its negative errno. The != 0
+conversion turns that into cko_is_enabled = 1, and probe continues.
+
+Other pbus accesses on the probe path propagate their errors and abort
+probe, for example the AN8811HB_HWTRAP2 read in an8811hb_probe().
+en8811h_clk_provider_setup() has the same conversion.
+
+>  	ret = devm_clk_hw_register(dev, hw);
+>  	if (ret)
+>  		return ret;
+
+[ ... ]
+
+> @@ -1314,6 +1301,12 @@ static int an8811hb_config_init(struct phy_device *phydev)
+>  		priv->mcu_needs_restart = true;
+>  	}
+>  
+> +	/* Restarting the MCU turns CKO back on. Keep it off if the clock
+> +	 * framework has disabled it.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
+> +		an8811hb_clk_disable(&priv->hw);
+> +
+
+[Severity: Medium]
+Could a clk_enable() on the CKO clock that runs at the same time as
+this check be lost?
+
+an8811hb_config_init() and en8811h_config_init() are called from
+phy_init_hw(). Neither holds a lock that the clock framework also takes.
+The framework serialises .enable and .disable only with enable_lock. The
+MDIO bus mutex covers each read-modify-write on its own, not the
+check-then-disable sequence.
+
+Here is one interleaving, starting with CKO disabled
+(cko_is_enabled == 0):
+
+CPU0: an8811hb_config_init()
+        READ_ONCE(priv->cko_is_enabled) returns 0
+
+CPU1: clk_prepare_enable(), enable_count 0 -> 1
+        an8811hb_clk_enable()
+          sets AN8811HB_CLK_DRV_CKO_MASK
+          WRITE_ONCE(priv->cko_is_enabled, 1)
+
+CPU0: an8811hb_clk_disable()
+        WRITE_ONCE(priv->cko_is_enabled, 0)
+        clears AN8811HB_CLK_DRV_CKO_MASK
+
+The framework now has enable_count == 1, but CKO is gated in hardware.
+Since cko_is_enabled is now 0, every later config_init keeps it gated.
+
+This matches the setup the patch is meant to fix: a second chip is
+clocked by CKO, and its driver can enable the clock while a port is
+being brought up. Is there anything that serialises these two paths?
+en8811h_config_init() has the same sequence.
+
+[ ... ]
+
+> @@ -1348,6 +1341,12 @@ static int en8811h_config_init(struct phy_device *phydev)
+>  		priv->mcu_needs_restart = true;
+>  	}
+>  
+> +	/* Restarting the MCU turns CKO back on. Keep it off if the clock
+> +	 * framework has disabled it.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
+> +		en8811h_clk_disable(&priv->hw);
+> +
+
+[Severity: Low]
+What happens if this register write fails? en8811h_clk_disable() is a
+void clk op, and it drops the return value of
+air_phy_buckpbus_reg_modify():
+
+static void en8811h_clk_disable(struct clk_hw *hw)
+{
+    ...
+    WRITE_ONCE(priv->cko_is_enabled, 0);
+
+    air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
+                                EN8811H_CLK_CGM_CKO, 0);
+}
+
+The MCU restart has just turned CKO on, so if the write fails, CKO keeps
+running. config_init can still return 0, and both cko_is_enabled and the
+framework's enable_count say the clock is gated.
+
+The other buckpbus accesses in config_init check and return their errors.
+Could this path call air_phy_buckpbus_reg_modify() directly, or use a
+helper that returns int, instead of reusing the void clk callback?
+an8811hb_config_init() has the same pattern.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-en8811h-cko-v2-1-0f43d974d4d8%40gmail.com
