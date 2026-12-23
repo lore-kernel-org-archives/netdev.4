@@ -1,175 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.84
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798027460;
-	b=u2no2UFMEGYex9zvK+b9WuSrMgDy9I482Bqe5pAqNYXpP76ciaeVpk4MtpGtyeMM2grE
-	 Pkv+mVo8/0bwHIFWkqyBuKvm1mPvgSwKlDsa9Myph4597PULyvjN4aaZEzEG6bqCpekkC
-	 c2PE8jjEvgKxel8hdbQYPSww6b6XlUMRkBGh5BY6YaKeK55FRRI97wdIAD56zteLgdAfB
-	 kOkAUg439PsTUeIhUs9VDmxcOOaEtOjx+mPc0JQHGtMxfwhSPnOCgxX/0p6/ZH9ythUFC
-	 zRQxxmo+OmDtgPa/zY+ZVI7DLyJKOQchtBBuB7LJunSA4R10gi9spQhMQNtsrqZvWOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027460;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-traffictypediagnostic:
-	 x-ms-publictraffictype:client-request-id:request-id:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=S8cvSk1Wot2IbdAgjPsXrzgaSk3k7dubHVWgmf15FmA=;
-	b=HwL68+G7uRGSMT+qmvKQJCOpfwRORTVYuEK+OCc4kY6HZ2jruoUq2iWeZcfHc12vs5m6
-	 c0OtFiJK6/BJWxOESAz5OzjwF9d3COKbxR4G6G4N28ub9E+PqcqkIQf1igg3UVO3Eotbz
-	 w2ku28GMkGeIHQ4gDEhLy3IJMUd+wVQUFS8wLAciUPLb1lN4nb+c+4VJ9WUEgsD8i4pT6
-	 xsBwWZKsUayUbOaeF58TyauhTg+JFD5viRAMo6RECpRcvfvRkL9jkFRGud+4sg1C9qZe6
-	 S7smki3rkjUJkgogEcKbrA3Z9d9xYBX6JD2wVZBQB60XYb+Int68vWwI+O35ugtRIzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=t62ye5aR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.84
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazolkn19013084.outbound.protection.outlook.com [52.103.46.84])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.194
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798027686;
+	b=EGwpdf2oiM+OHeT24XcghrdmA+WiNj+/Mlen9OTwz5U+iOz87kfYjdjRIIGSlfggn8GN
+	 r/HvPA9ZJk91vKa7dRdS669NilDxM0zpVWlZH1HkajvXbbEeVi5WPZq77/NZOgjExjfhW
+	 k4kepvQeJqc1XgFvMKYxwKAXgvlfU8vk39QTiWcDlKdY08IKFh/vywyGPb/bflFwwwNSx
+	 wKeqgAG4GTcct9q6OO2IvS4NAJsVyDL5GW7KOcvCBpZOyRoPuWCOacptO2tKpwfFOi9Ma
+	 GK6Ca7yN0IBYJY07dOk0nY5X3dMdY1ugdt8Ys1g2NZW2KGBQCa8+rHaQ0/RHDhEuNmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027686;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=uoO/kHiiHY7ewAEigRer5S0yqBVHKcUPoMB9HMCm0cw=;
+	b=IUu8Zp7PTamW8GrG1pf23hicmA1OR4VxmNPLwKgoZ9n6XZNKMyZGegleHqZOV3KxGaKf
+	 7CbSTZVDe2a8LqM2+u1uTpdyNNxScLonRb88JtBFyG54VdI2zkgJVKcFjFBCdtFE8sgMT
+	 hROLWwWu2Zfeef4EhT2qIFkup5b1FyJcYGuQVuxZ1a6jSOkq7PNgXLFyTt5uAhhuQ59q4
+	 XvKX1Z6PRug/KNKJmUj+SMEuFx9bcRav+qvYhjvgAjPmvZNZ0g4Ie0W18Z47o5A1OKVfW
+	 FwltUsuNYp4mZNhHqIwIJ5tc7NgrAZkClYOtUWXouSu8L54CjBp89OGinPKjGBK4h8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ilyasm.dev;
+	spf=pass smtp.mailfrom=ilyasm.dev;
+	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=VL6tQUjv;
+	arc=none smtp.remote-ip=198.177.127.194
+Received: from out-utut-a194.jellyfish.systems (out-utut-a194.jellyfish.systems [198.177.127.194])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E01D606A31F;
-	Wed, 23 Dec 2026 12:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E01D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2E7606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC2E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ilyasm.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=t62ye5aR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qNK3k3oWb8xGIKIUo99Rqrtshl1Rt7s1Jfpp9Q6lxuI98m4cJvqCDE6z9WVm//jADoxwSlxS4aL7q40vZ8FWNdSLduC8NqRvoJiJBIjpBVhiRiEEBeTu2xbj3qlQuVUCvA8xDTJUQLet1J/kjW19aTslGkEHGGMhIM2HL3qkMvAk/yzjaGLNntrh0T2tBHfg2QlXWaOWwzhDZ+mLrcKaWFtyxPQWE2TKXhLYUadezs+e/BAKTFcHnHHYNAWVEYEETWJI+V9iInrgecxphVnJ4lCdaaIFRIsh/yD/eagmvswkoBmjZDRvE8PLBGvAA1bXY3ZHqKjq8lpP9nxuDcJS1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=S8cvSk1Wot2IbdAgjPsXrzgaSk3k7dubHVWgmf15FmA=;
- b=Kf9N/qybgxl6ArhhqE+VUDfJsIRT2cm5Cf1H3lW4S7Eti8E+l7UodkwLycBdOuRbukNSJt3xdptCDtbNxg3/Wg64lZd1H4yKEm1+HBwctiW1Q0gd5c605D6F2j+QjuFo/67X++R509qsJR9qA3/0qorY95ttXl2+F7mPJWFVgc+zuIZ+F9oz0HLMMdlCW/6tazr0wXmUAbJZ384UstWKoRCRzdynz1YdMOSTgAlBZYbmQhcqt73i4Nc/VJlged1mumHFlm/r+F/ti7zIdY1HxfCVdgT/MIhdDplL1bb4tq6HOvLpp8JkiDUVoeWFYK3fLYHBjMtRaRXHLfjmXESMbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=S8cvSk1Wot2IbdAgjPsXrzgaSk3k7dubHVWgmf15FmA=;
- b=t62ye5aRwdOUQAXI/zAZ+sLfsx1LqyHiMNLd6305doS1UlSXgNBtDDoww99RQMxBGEcCTTLrqdaXGjOy/HE2A4uFC48Hcl97G4zy4tVnd4QX56cu7CEkTvPq9jYVFKecaYdchgIaAR5T7PkO8Qpd8jl+4t37yuil1rjtwGRuCxSsmKW9af+YUUZD1ACu1erAlUTg9hlZSb6kg97Efut/kGzY4VQS5MyIUiz0h61y3Mv5Bx+8AqqNC79zqFs7DWnS7w30ODPOxsb7lSxD9bPS0a5Xl44gC/C5YIElyWPjpN4nIyEOgrvRKUIRP1F3BWmTkcAd6UI947Ygb7I/Vrw0Wg==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by PA1P194MB2223.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 23 Dec 2026
- 12:04:15 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 12:04:15 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: "netdev-bot+sinfo@kernel.org" <netdev-bot+sinfo@kernel.org>
-CC: Simon Horman <horms@verge.net.au>, Julian Anastasov <ja@ssi.bg>, Pablo
- Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil
- Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"lvs-devel@vger.kernel.org" <lvs-devel@vger.kernel.org>,
-	"netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
-	"coreteam@netfilter.org" <coreteam@netfilter.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, James Sawyer
-	<james@jamessawyer.co.uk>
-Subject: Re: [PATCH nf] ipvs: use a keyed hash for the LBLC and LBLCR caches
-Thread-Topic: [PATCH nf] ipvs: use a keyed hash for the LBLC and LBLCR caches
-Thread-Index: AQHdktW6w6yPcpN9S0CXhnf/ncu97A==
-Date: Wed, 23 Dec 2026 12:04:14 +0000
-Message-ID:
- <DU4P194MB2971AD0021E0E456ACF95532A727A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
- <179802487275.3287.11064556551615609623@kernel.org>
-In-Reply-To: <179802487275.3287.11064556551615609623@kernel.org>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|PA1P194MB2223:EE_
-x-ms-publictraffictype: Email
-client-request-id: c46f47e9-01f9-4f98-acb3-c7fbd78b22fb
-request-id: ddfbcf4d-8c7a-4015-a034-08df60ecdd39
-x-ms-office365-filtering-correlation-id: ddfbcf4d-8c7a-4015-a034-08df60ecdd39
-x-ms-exchange-slblob-mailprops:
- ScCmN3RHayHq8QFbWW6Ra03gxaeZK6u4fAjuOrYteh3+Tv9Ib80a7VMM+sOR/+LyJ5BPdshRBtumgh9NG+T//6IOu5iUrztyhcK0Dl48Dcuw5bTdux+z4Ss8ctkQykDwpzDrcpZ9EOUbTPxJwreV4FMKJzHifwk9mc5K+PCf+5ACgyEREmVckTWpmOD0+nrAT2ZmthUia64PjV9vPc12r2v+DH4+mmQHdadlCuIRDHfYqQz4ugxL7mW5Ou9KtnydIJuLgMbhmDA1TWDfmX2jMBX0ez9/TqcV2BwREwh4zjsdNON3Iani/BKmUiPPOsg+H0eQmqvwYK+6ZLQbWs87amOKvG1omnukEYiIizj4lKoruTdWGi//tAKY0jnSMyouoC91QrdRWKyeUOs1iT70IW2yc7THxu6mQAgt/XP/4pm57IuBKkD47oAIHYDQFBMJWuyYG3lIrHi9ZsUKjQ9U8H4X93B8KxN6JL90E9YctqAXoVKVq1zByX7KGIOhl8Q6kXW+IEca7cygCWCXgLSmaHxoO+bR1h5R8u1A6zWJgGcFzsu5x7T0iE/lUr0FpvivplZ8VxW8oIugMZkp6VFWLtpkR+M5BZjMstpJByFbizS4LmBs0+N3qWObtLTSOUR0p6/MIxtTCoXfh3Cn9sZUfCKGkiq0ZisMAHfFfoYpRJapT8PLiEaSlDro7wOfcX9RaTVxBlylhnZ3PTz6up5HmIicQODM2UhOtKZaQHODyLI=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|15080799012|4140399003|24121999003|22091999003|55001999006|37011999003|24021099003|25031999004|25010399006|8060799015|38102599003|31061999003|8062599012|19110799012|440099028|3412199025|102099032|53005399003|40105399003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?Z281a2pTdWxFUTh1SFJ0L2ROZFRVbFFGWnc5N0ZmTVJ5cThjUE5HUmdXeGd2?=
- =?utf-8?B?V0N5Wlg2cng2TTQ5M2FRMC8wZFFVdk1ZckRiNGhqM3RtaytYaEl2Z21SbGhy?=
- =?utf-8?B?bVNpd2N4bzlJc1QwcHhweVIrY1F5OUNvblhBdkl0VkFaRlBYL0ljYU52SFl0?=
- =?utf-8?B?aTBBQkRQOGVTQnU3NlQwejA2YzgrdmxUWGtVbnRWRHVkTlRYK1RHUGFsTEpp?=
- =?utf-8?B?QjFwcUxJL0NqLzBKR2lsVGFrQS9Rb0o0UnF0SHFnSGNpQWtKWjZIaWRTT25a?=
- =?utf-8?B?RGVjT2VlY3hJbWZIVFFWSlNHVkZGY3p3bTBYdGhKbzBqbDJpR2Fpdm5ibEV0?=
- =?utf-8?B?VE91bkNFTUU2ZkRIem1PU0hHWWZ6LzZYWFQ5cGdxUm1IcURpcWJLNWh0d1lW?=
- =?utf-8?B?SW1CUkRLVVFINllPczlKWjJRQ1MvUlBhTE1YQzlDQUJqc2dZVDhnZ3pkanp1?=
- =?utf-8?B?aDhSYTVsSlZCdjVpTjFpbEdtcFY0NXhQWWZDOWlTTkFxVXRHdFlRV0lUTm12?=
- =?utf-8?B?VWsxSWdLb3pVWWhpMkRIZW9wbjVDbTlKdWlsUkhFTW1DUmNvaS83djdOMjJ1?=
- =?utf-8?B?cGdMTVV5Tm9sdkVjc01Ba1c3UWZ5M05yTEUxcFpBOTk3emxBMURpTEVUOTJN?=
- =?utf-8?B?NWhHY2FMZUZkUjVFK2tDbjY1dnErZDNOY0lreW1CSTFhRzNucVZ5UittWUM3?=
- =?utf-8?B?S09jK05vYW1MYmRNU1cyTzVuNDdqOXJ4Wk9ETzJESXBad3ZmaXdvd2pKTmxt?=
- =?utf-8?B?WFhSTlFDUUE3UjJjNEFJNVNlTWphMGdyZGtOb1FzbHRLRjg0VlZoMWl2RG00?=
- =?utf-8?B?T1hsMCsrdXRaQzh1bXZFSmxtcStyVGtrTzF2SUdMQzNjaUgxUS9SV2Q0ZWVm?=
- =?utf-8?B?WDNwN3dlMnlrVEl2b29vUUM0aktkUnpESGkxTXlweXR5cjREcVBwVlRUTEFV?=
- =?utf-8?B?emo1OUx0akRlY1FncXQvL2VEalFJOTVEQVFCbHh5dkNPSGV1RW5ERVBBODRC?=
- =?utf-8?B?R1ZFdGMxVSs5VG1tQlJoYXAzYThiVmlBemhZTFZrRE1oQ0pUZ1hPY0RiSFBw?=
- =?utf-8?B?a1NSMW80ci9VY1YvNndONUllSXY0aEIzdzVKN3NneVBmMVVZTVdtVDhuaW0v?=
- =?utf-8?B?K3BpUXprYlFLbUpzTE96NmxsQnk3MXBXQXlsOFhUdFBLbVBpWlAvRVBBZUxp?=
- =?utf-8?B?dEZXRmxRQW5Qem40Vy8rdkFxd2FRWE82dlE3Y2JBdGovV0x3QlhJcnhUMWo2?=
- =?utf-8?B?TzBXbW9sTStlZW9lL2NpZU0xckovQnhISEtCb0d4NjlzdWlVWmFMeUVDMlZM?=
- =?utf-8?B?NFhEdlRPSHJHZDh2MjRVSzJYQU1sdFRDN2NDQk1Ha2tIS0FNVTFkY1ZqbWZJ?=
- =?utf-8?B?YlJPK1BxeTlwcUFXMHkwWmk2RkZGMGdVUzl3eENJd20wTlFENW1nTUUybHcv?=
- =?utf-8?B?bGY0c3J1WW1aN1dCeHZHZEZOVTlQcUM1ZCtZeVllb0FqK1JuNUFJMVJhVkFx?=
- =?utf-8?Q?dtaS3JLXBrV/UpnvGZp9Y8bftWo?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?QS9xR0xvSUhTSGxzbnNSNmV3KzJadDFtWVhUMERNWGs5ZlphcG43Z0lGeSt4?=
- =?utf-8?B?L3NuQUFEcXJzaTl0bVlYWmFwN1FubHRWRUE2MFRYRHMyOEVUTUdlZUU3dFRl?=
- =?utf-8?B?TUo4OEgvMlpNaVREbHBxU2dRc25uaU5kenpUZ1VqbmMwK1RieUVESXlKNCtB?=
- =?utf-8?B?SHZlQzBHTjdjdE8ycm5VQkFkL3Z1QXZFb2ZzZG9lQXZjUmE2bjZOVWJIQmFH?=
- =?utf-8?B?RWJVekpyZzBuTHZUSGNRSWhWMkZSUnVnQUl3RCtRdHpJQ0ZoL1VlRW96ejBo?=
- =?utf-8?B?NmNRTHdRaUtLaEFGLytSMnl0d0xJWVMzK2hZQmViYVd1S05XSzNUUTVldkZw?=
- =?utf-8?B?cWxvOG9FNXJqbDE0WW40OGRIdlcxcWpzYnBuSXJWS0tFeTVzc0s4VVR4SU0z?=
- =?utf-8?B?ZE15Yzl1R2ZycDYyT0VJbmFZaUllUXRETVMzT0kzMWUyTjkyTU8xcGFPb294?=
- =?utf-8?B?QkNmNkR3bTNvSWFpdmtjQU1TRFlCYmhnM2xWT1IxNG83MWtZMHphKytTT2pm?=
- =?utf-8?B?NWRzODFWL1dPRWJsNHQybU00NG9jQTBiVVRwWUI5RVhpZDlmN3BBckFrTkRU?=
- =?utf-8?B?cGk3M1F5UXZrMHYrdGh2L0JWOTZWRjdnUkxZdHJzYVoxS1czb2R4SVdpeDN1?=
- =?utf-8?B?VEdOK1kyNFNtMjFsVE5qUFRUYkZLeHlidUpIK2p5M3oxdVpsV3VGYjBud3JM?=
- =?utf-8?B?aVB4ZGpTeFlCdEhWalVyNnIzT2plMUVhVjJIcTFxRjJxMkwySm5uZkhJQTF4?=
- =?utf-8?B?MTJyNVNkbDRZSmRIbndZa3ZaSW5xaG9JajhNYTdCNG5BdGkvMzNIaE1zbzhv?=
- =?utf-8?B?OUowZGk1WVo0QVAwTmQ4UTJUVWNMenhrcEx0ekMyWVduYTQwNk1kNlBYR3Iy?=
- =?utf-8?B?TDg0SlRYdGovQXl3VnY0KzBxZzNTZnVSUWhpN29UNG8yakJkYzZCTE94U0hM?=
- =?utf-8?B?d09FRng4VUthYjZNUkZLaDVVNm9QWmZWQ1NjUm82cDV4aWVRaWh5Z1I3bGRi?=
- =?utf-8?B?VmlHSUFmOTR1dEJTOTBiWEVlZGVrQ2p1dXphbnh3YkhXeTVYVEtEdVkvMW4v?=
- =?utf-8?B?MkNvM3R3UW4wR09yZldNYkhLdUdQQkVyeVhhZkR1R2hZT1hUekg1TkpjZW5i?=
- =?utf-8?B?VjE4MDh0dmhjeTBBUmd5WklHclptSVNjQ3NTekt2V3Z0bVE5RnUxMjhBTlBh?=
- =?utf-8?B?cDhKeVRCY2JoZnRBOGszL2RIaURMS0ZlektZc0ZQUm9Cd0VmTExCcGlFMlNS?=
- =?utf-8?B?UUhZRlBNbXAyYVZrdGxoQlQ5MWsrYWFxbi84MVpmcVlFSkFiVnJMUWY1eUVi?=
- =?utf-8?B?Ry9TeEVpWEFrdlJSMXBnb29JekQ4YVJoa3RjeEEzRDlHN3ZDVUcrSm1ac2ho?=
- =?utf-8?B?d01HdHpnaDlmL1ZsWklOVEFHK0piUnJMampoblo3YWlYUTdJL1BGUHBBYWNS?=
- =?utf-8?B?RDNRWHVDUnhwOTJIWWVhVjZNZUhieDNWNDh2TCtqVEpTWUwwT2twQlBMRkRE?=
- =?utf-8?B?ZDl2c284UEJDdjQ5SFlPNFFEUWJtaDQ4OEpCWEVtU1IxL2xkaDRHc25DeXQ2?=
- =?utf-8?B?Nmx5dVRhL1lhN1g1ZEM4cHhLOWJmdjVGODFJOUNLWTZqSG9tNFVReGpvYlV0?=
- =?utf-8?B?S1BhVENaWWtlWnBmNzhVcWZhM1U1MWpQT2NkaDhZSFpSWlBEZzlPeEQwT3Mw?=
- =?utf-8?B?MzFUN0diT0hDaHMxNC9TUUw3SDlpZWxQMVJEdlZ6Q1Vqd2U4UURKQXZIY1Yw?=
- =?utf-8?B?MU1SV0hxTzZPdXFUVlFMa2ZUcGZ6NjNKQ2R4TWhVMVRXTVNZSXpzZHhVTlJn?=
- =?utf-8?B?N0FTVE9oeWp3anRDQjdocmZBRWRXZ3d4RXBtQmxzc0dHY2haN2UxanppaG13?=
- =?utf-8?Q?+Em+n+qiJwwuK?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <2F8B225894CB6C42824903159636B6FF@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=VL6tQUjv
+Received: from localhost.localdomain (unknown [178.226.34.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW390ZVZz8sWN;
+	Wed, 23 Dec 2026 12:07:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
+	s=spacemail; t=1798027671;
+	bh=uoO/kHiiHY7ewAEigRer5S0yqBVHKcUPoMB9HMCm0cw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=VL6tQUjvP1qM+JOHOBBLQ1bM7gBxFfg10CeNE58QGdzuUrcv3ARhHKHMDhDBzevOp
+	 ryhoDX6zT5OsIJD7ET6B/95C0oH6U7iP+etKDjvmC4+rC00QI8TtfyPgvWFWhgRc1R
+	 3BRejeM6JVJtCunL9pskF67TciCFNzU1C41fSM0n7z3XmkWDrdeybulaDJ9QkxKeNj
+	 L8PfA+L3UD+xjSdddr5tgECyLOwU1jmTE8X1NJH+rxOe7zURlDR+HiCrEkBkUwMJOv
+	 2XELD2FE4ZHp+hZRkXHHVy4j/7UjWVh1ipAfbnLJ04piisDPAwcjc1oeNUdfQzyg16
+	 xQDvr3cDJiFcg==
+From: Ilyas Mallah <github@ilyasm.dev>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Subject: [PATCH ipsec] esp: don't decrypt in page fragments that another skb still uses
+Date: Wed, 23 Dec 2026 13:07:36 +0100
+Message-ID: <20261223130705.171452892.public@ilyasm.dev>
+X-Mailer: git-send-email 2.46.0.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -179,24 +75,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: ddfbcf4d-8c7a-4015-a034-08df60ecdd39
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 12:04:14.9383
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1P194MB2223
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: github@ilyasm.dev
 
-T24gV2VkLCBEZWMgMjMsIDIwMjYgYXQgMTE6MjE6MTJBTSArMDAwMCwgbmV0ZGV2LWJvdCtzaW5m
-b0BrZXJuZWwub3JnIHdyb3RlOg0KPiAgLSBIb3cgdGhlIGlzc3VlIHdhcyBkaXNjb3ZlcmVkDQoN
-CkZvdW5kIGJ5IGNvZGUgaW5zcGVjdGlvbiwgd2l0aCBMTE0gYXNzaXN0YW5jZSwgZHVyaW5nIGFu
-IGF1ZGl0IG9mDQprZXJuZWwgaGFzaCB0YWJsZXMgd2hvc2Uga2V5cyBhIHJlbW90ZSBwZWVyIGNv
-bnRyb2xzIGFuZCB3aG9zZSBoYXNoDQppcyB1bmtleWVkLiBJdCB3YXMgbm90IGhpdCBpbiBwcm9k
-dWN0aW9uLiBUaGUgbnVtYmVycyBpbiB0aGUgY29tbWl0DQptZXNzYWdlIGNvbWUgZnJvbSBhIGxh
-YiBWTTogdGhlIHN0b2NrIFVidW50dSA3LjAga2VybmVsIGFuZCBhIHJlYnVpbHQNCm1vZHVsZSwg
-d2l0aCB0aGUgY2FjaGUgZmlsbGVkIHRvIGl0cyBsaW1pdCBieSBjb2xsaWRpbmcgYW5kDQpub24t
-Y29sbGlkaW5nIGRlc3RpbmF0aW9uIGFkZHJlc3Nlcy4NCg==
+ESP input decrypts an uncloned skb in place, page fragments included.
+But skb_cloned() only tells about the head. After pskb_expand_head() on
+a clone, or after pskb_copy(), an skb has a head of its own while its
+page fragments are still used by the other skb. No flag says so.
+
+That happens on ordinary paths. ESP in UDP calls skb_unclone() before
+ESP input, pskb_may_pull() replaces a cloned head when it has to pull
+headers out of the fragments, and nft dup copies with pskb_copy(). ESP
+input then overwrites the payload of the other skb, which may be on its
+way somewhere else.
+
+Never decrypt in page fragments. Up to a page, skb_cow_data() copies the
+packet to the linear area. Larger packets first get page fragments of
+their own from skb_copy_ubufs(), which needs no high order allocation,
+and use skb_cow_data() if that fails. Linear skbs are still decrypted
+without a copy. SKBFL_SHARED_FRAG doesn't matter here any more.
+
+The copy can make jumbo frames slower to decrypt. A follow-up can speed
+that up with larger blocks.
+
+Discovered by an AI code review agent. Written with Claude Code.
+
+The bug was confirmed on an unmodified kernel in a virtual machine.
+Copies made by a tc mirror and by nft dup held the plaintext once the
+original had been received. With the fix they stay encrypted, on mainline
+and on 6.12. Eight ciphers, synchronous and asynchronous, decrypt packets
+of 5 bytes to 60 KB correctly under KASAN.
+
+This is close to what Hyunwoo Kim proposed before that flag was used,
+which was to call skb_cow_data() for all of these packets.
+
+Link: https://lore.kernel.org/all/afLDKSvAvMwGh7Fy@v4bel/
+Fixes: cac2661c53f3 ("esp4: Avoid skb_cow_data whenever possible")
+Fixes: 03e2a30f6a27 ("esp6: Avoid skb_cow_data whenever possible")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilyas Mallah <github@ilyasm.dev>
+---
+ net/ipv4/esp4.c | 11 +++++++++--
+ net/ipv6/esp6.c | 11 +++++++++--
+ 2 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
+index 111bea0bd2..4a37c4c3a5 100644
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -884,8 +884,15 @@ static int esp_input(struct xfrm_state *x, struct sk_buff *skb)
+ 			nfrags = 1;
+ 
+ 			goto skip_cow;
+-		} else if (!skb_has_frag_list(skb) &&
+-			   !skb_has_shared_frag(skb)) {
++		}
++
++		/* An uncloned skb can still share its page fragments, so never
++		 * decrypt in them. Large packets get single pages, to not
++		 * depend on a high order allocation.
++		 */
++		if (!skb_has_frag_list(skb) &&
++		    skb->len > SKB_WITH_OVERHEAD(PAGE_SIZE) &&
++		    !skb_copy_ubufs(skb, GFP_ATOMIC)) {
+ 			nfrags = skb_shinfo(skb)->nr_frags;
+ 			nfrags++;
+ 
+diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
+index b287c807b0..bde376fae6 100644
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -927,8 +927,15 @@ static int esp6_input(struct xfrm_state *x, struct sk_buff *skb)
+ 			nfrags = 1;
+ 
+ 			goto skip_cow;
+-		} else if (!skb_has_frag_list(skb) &&
+-			   !skb_has_shared_frag(skb)) {
++		}
++
++		/* An uncloned skb can still share its page fragments, so never
++		 * decrypt in them. Large packets get single pages, to not
++		 * depend on a high order allocation.
++		 */
++		if (!skb_has_frag_list(skb) &&
++		    skb->len > SKB_WITH_OVERHEAD(PAGE_SIZE) &&
++		    !skb_copy_ubufs(skb, GFP_ATOMIC)) {
+ 			nfrags = skb_shinfo(skb)->nr_frags;
+ 			nfrags++;
+ 
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.53.0
+
