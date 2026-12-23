@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055482;
-	b=MSxuGQROCnaIphZUQ7M0Erf0mT6Qnib4tNePkqQeoX+eJhCk5tvp9L7c6yqQyIWzhVYP
-	 MfsMsSuJ6E6mJnERbKZ9D0sVT25+neaiL1Abg+mnLf/sbS9Z2ygaZAWL0L+Qbl8yrU8/C
-	 ujn/3mZYXpK4meTyI3w4aMGcZMennjh7H8PsN0SqKT7vJmbQzcx+1VBF8jlHLir9BectB
-	 ayMv4eGIM9hpDvE6pO30JAwirg6Rjuxlga/1xLl8OYiDdVrl4Z2q4BuTiJR4NxEFXdRhX
-	 6QrQHkiTXh5zHv00a9SmRtaddoVcH6cpljE80JDvRdVv+R6doNaaWLQd9cwGEKj93Kw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055482;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798057667;
+	b=IuwgoHFD9/Tqi/T2M8IcR1DBYK+TunZsngJqToKfQxMga8IIE7WhTIr6n0ik3NLwwYUx
+	 Uu/DTfjbBwTm33qQHtbllOqNSEA6Y7tgf1x2LRRfeyGoCmevHR6QVy8sakEjn7M80uqJA
+	 I5UbxnLfqrC0HGZQVMQlXCQwR07zSzPiVoJVSK2h3Z6piYZCohPGyUh3YiVlDeTk/Pjcz
+	 XJLhGWAK89zjrSkplQAbsjT5HMXwBZiE4NvWti3gaBgVPr1jyQweeR6wzoWSV/U5Zm7k0
+	 FfyEtrj+X0G1EWZIhfj22t2AaJ2vZWA6ZGPzW1gKxT4TIx+C2wpYVKCHSj7+Oz7ZZcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057667;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=PLQZqObBlfVz3jyZplaahmDsUQDcsVlhxSFOaYhVubI=;
-	b=PTbmJzTw334UQ45SLtWQsApTVg9i8vX4BHgrgFj65UCj+vFqpIUAhvxHwW6XP4+1rvxc
-	 MeF02C9hKY/jx5cfC1aSRAuoULutQxYpjx9kRJyKsCyD0C3Mk7zokgcZ+zHdyuTSTa25s
-	 /PiH385abYvnS0I7rEUOodwysHg/M8Iw17YPaLEfjChsJ4FT3Su5P02ZrjsPaV7pGekv2
-	 MPldedcShL5gdRd3nOqRa7ZOpRsnD0h61Oz3Y4tHPqpWcmTS62vYT45p3rbtJRJRLs223
-	 B33mtdfaWe99RgJuGlBuSkRAHSNCZ39NCYA2LzpMuBrDIZQF2VUFPe3xhxJRWdC/M8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGj7ggcx;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+	b=HuJ9Z5m3/5Nxkc2OxWkzZjZjNcY/VG85POTp2FBqgCZORpBLvenpYW5VDJaHRqmZNWD+
+	 fs7w7TL0LMOmJBY6SqNwZXr5MWLZFaNAO088Fuah8pAyd8Ikha8urZ/RgSD2jGx8MlTK5
+	 Pozn38fG9eRVV1F6TQOQ0jPlVhEtL06hqmqJ4cfJvNjxMkbhYzchFWAb1wCBgG2+3nrzi
+	 mCuSVlG3E+J6lImPVfLveJiQ4FmHjn+vQFUjW7YKva2voYeYHJN4p1SBDCEtbysQWS5NA
+	 n7Dk4KsvW3ckIZSIavL8E0a+1llAHoDmrVhF1ub471dpb35cRka2vNTK/Rd/mfo7vxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC4C606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 19:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC4C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A343606A334
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 20:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A343606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGj7ggcx
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bbb2d6174aso2929873a91.0
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 11:51:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso1223731b3a.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:27:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798057666; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BzmeRphgvpoRid0Cua1kA0IhOA+5i/2Ss3kd+D9yOz/YvPwH9zUnuP8BAI+q99mF3t
+         Y2uKMM4fP3L+gL0NVVq2Aubb3qv8nzrCpXaHN48ys8ASb5pw3n2rQ4a+wfdV5YjmuSnX
+         ukTClwTqD0I5JEQ/Y4O2khHUOC8lH8PAt3DG/YoglPTQU5lJ7G/EvnSwgT3NbFq6szKc
+         +UFW/+3ns0nR96aW0ffi4TSA04gYlOpHpnzeQSdaPqnBf+wR8Wa+lwfNvXnjQvDF+f5f
+         ViouTvYDobJ1XVg6oXQQY31F83e5PNQoYcJeJw/vYPUI3SUFTVWhfaZwbZqZgJmCCZwy
+         buow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+        fh=oSHohTa4/nOeCg9yUGwo5jREbLJU7aHUQf5/Bu0B+qE=;
+        b=LxgLlbpYwHf2HnIp+6Fsq+mn4bCAYR7ZkoN9I5OU5oGbkUIkaF/q1DbrfkWzz1igK1
+         joeLvlDBdQp8+nWQQ5odlSLCE7qXsZz5S5byk7tG/+N+rbryzZ5uhKmg4WjqmrxKbkXb
+         j/M1Ku3J4ks13T2hkuimFhl+bYrkunPLygAXDMANi5IYys1KFWM5eEBkCJKiprQ/rVqp
+         VhkOlXfLJAWDW4DncMhvPqlnPFyFNJvFocap5kvn6WiWYWneG+RXbjq0tm9pM8Q1opNO
+         dab5eO4kD7s25WApY9/SnCoZeWNkEmcYzUwyvAqa7/D17vdpytW/AFEOEyuzmmsV6mtX
+         Ulgg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798055481; x=1798660281; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PLQZqObBlfVz3jyZplaahmDsUQDcsVlhxSFOaYhVubI=;
-        b=pGj7ggcxWz1OL7cBR4KArhFaQ648nJ5CRZLhQT7oWcgoBBBlSbvPhRJvvhgPdGoTno
-         Ca5lr++Ib7mY0p78svRf0T83hiVWDdU6dWo9IQzCeFonk0F/95wSErmzMvX1J2nSIt7+
-         2XRQxCbUfb1e7wfpS5Gd/0mukprXLSW4XZnyur5MbE10rvQqCqeo7Z6nG2tsrrK/ViBr
-         zJ3cYiAtGMH3p3mX17sMvuu807AFHZYtaiS8jS+Mnueth0YasFES6UwlFez8JggOvPGK
-         H2Y3Pb2nN3583qQIVUN7jPQKWrcV3A5O8XbXlk9r0IG2y/g0ejpP2R9ChJ8qrzeYKJ41
-         cYcA==
+        d=gmail.com; s=20260707; t=1798057666; x=1798662466; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+        b=p2mYBgRjuEwgBx4A8+WgmsX6HHTx5PlTPrJss8oh+wsYn27TztzRcB8o47QDioGO/j
+         3Ahhxm6258EnwTHpyYtUs2HyOn9eTOHZsAPyeapYHudhmGxVgJZpA9d/R7aN8td7pZ5m
+         RXF/LAyAh24JuNq/tYZFOuz/ZT5iAh5skPK78ETBixbqzzBryegA2i63iYjzLhTcbvFC
+         lusb/F25FNo6+qlBugAG8OL2DWbBe87/FiJ+gQu3/CGSmUsu55Q64tUsjYN1Wh6tOlfK
+         6z6pqoTmc/R1TagYdUD5p5ZHb9XHob9Ife5c/hxP12I5s3d09cVT3+PYkalfTtW8DLzh
+         toxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798055481; x=1798660281;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1798057666; x=1798662466;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PLQZqObBlfVz3jyZplaahmDsUQDcsVlhxSFOaYhVubI=;
-        b=R/FXMKnnB32MD48ni8d/E73bsYcwGPf0XnO4OwVmvAq/yJymWH6q9neSxOSwVbLztC
-         /x/UrzCsmmBWXR3OE4glnm+tvCsByTGjrmz8bKHDOCpc9ILtF7Fl/ZrysZP3/2jWuXRI
-         FStbEM+A2x/v8fqNVwnkQYSeHuLTKH76FJUF6oZsQSZ0DMJcxfBQ9LfUW7SYK9dFt0aO
-         CgAcpFG3tlWpXB64OtfpqXB8LlH9VhfaI+tiXi3ZYArHu5Y0OKBlx3t3p96+K+Zs4l7C
-         JbKwT3LFXhKvhx7sKgbagMCRPS0tNKbaUDpZu3L3l+k/0oRCiMNgHgRisfGblugluyv6
-         Dg4g==
-X-Forwarded-Encrypted: i=1; AL+hErEk8/ePkbwjAke/ZPtb4nciZ6esQjKJO0yHEVJd95FXg/t+tDmfk2Zkoh/ZSYC0wOFnw5YTdE4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVLddy9MJqUAClZj9dUJaeiin/GphgWOAqt/+Fqe6Qood/E1va
-	kpLYqRm7PdO98oGvBZp86utjkti+r19cqDPWHVCZ473fmm7mwbctTbNG2ddJ1+DBmrz+e1qVfO/
-	4ZNS7zbspYO+U/DGjm5+e0kcdWPrbD51WSw==
-X-Received: from pjbhj4.prod.google.com ([2002:a17:90b:40c4:b0:3b9:13bf:2e87])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:4403:b0:3b9:c279:8b64 with SMTP id 98e67ed59e1d1-3bbbb7c79cbmr5744233a91.50.1798055481070;
- Wed, 23 Dec 2026 11:51:21 -0800 (PST)
-Date: Wed, 23 Dec 2026 19:51:20 +0000
+        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+        b=M5I4NLMgJDBL272jHjEoTY0CkBIp5ox1IQf1KRHwB72vyTB0LvCjZiiLbticUafsGx
+         7SVgiAg510r1cuzJ3U9hjU66YXhLQ8H/SbCSi8TEcpD6oj4/82ifghD8/w3M84SyFfD/
+         YxRWiYXjeVfQ2UlebsBrhHvOJZOqoo+hRVVeoJDCNZJAjCbR+I0Skloz2YNVT9/XROfJ
+         qZQt3XAp6QRVvdbOA2vU8agIi2nb5q+N3osKQfsQba8n+5xkMDOCyT83WM4IQqIg1UeO
+         WwJYeQ1YsaaTr7vh4GClkRQLO4wyfbJFqJF9fxqWP5MFNgkLeEDRVWzR9s6xvcVDrErG
+         N4oA==
+X-Forwarded-Encrypted: i=1; AL+hErFqXRGz/jP9QSzRJPUNbMaxuqfOD9tR2bh1ux+iiCOD3Cc/RtjbtV/5nF5YxDvaKZM3wyOe+Lk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEW15KY/pMmYDi78HgGWj+Hb7ojnsYLDdLOMXu/LeU/5oZNn1Zd
+	widMddzt9TdOTgIaLSd8/wzgJvt4SpsWG9vOMgbzTcGVGQ0BpBP06nUUH9uHe5H7S2q2CIxJHJE
+	byJKtW4fwfL8ZQNwMwBKB11VhR8YJUv4=
+X-Gm-Gg: AZFdTZdGu2kaCzUHNoIoa3Q6LUs3Un55AHI0e49q2gy+btAUtOzVeOceNqJeKO/6Wgy
+	Ker+Vonc7sGzi5nwD9nDuqm/TbMcwsGXiPQulAeznQcXfvhYw4khVnQQD2tQUA3yfQ3tsBjUWt4
+	T6uXMOqIOSBYW959HN5Z+/L/RrH1IW31ShazW1PEkko+/b1e/Voj96JSyLQUoRnDoHUUQwIKXIF
+	WxrGhEwW6IBvd5pQZtXrMM3pyjFTg1x8UooFWmrEV331wbJfofDuejyRIsQGNaMeaWaYkIx3ewu
+	4zvE3DmNX3UsPI2RQNrdvm3fZ3H8ynGIqIbr9LQxvfoJkk6W86tJ1iUQocXj2pl8H8wC9a/v38g
+	BW+dhu9/dodpgIIWoa3d+mCRbJiG30uNZoVbb2HXeRDIhDx7oTiZrC5nqCyRCNsMFbbzkWp9J7v
+	AVgNrbrRnKZKRyqUOqd0B17l7+DnPN/5XM9O6JRDQNVVcaTGiV4x9l7NvqfrC8g3ClehlO4GPny
+	KwHbO0=
+X-Received: by 2002:a05:6a00:2e98:b0:8f2:280c:6b6e with SMTP id
+ d2e1a72fcca58-8f274e38675mr6130824b3a.57.1798057666377; Wed, 23 Dec 2026
+ 12:27:46 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,106 +105,58 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223195119.2710925-2-rathodpriyank@google.com>
-Subject: [PATCH iwl-net] idpf: do not use WQ_MEM_RECLAIM for vc_event_wq
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Jacob Keller <jacob.e.keller@intel.com>, 
-	intel-wired-lan@lists.osuosl.org
-Cc: Emil Tantilov <emil.s.tantilov@intel.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
-	Pavan Kumar Linga <pavan.kumar.linga@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Marco Leogrande <leogrande@google.com>, Manoj Vishwanathan <manojvishy@google.com>, 
-	Brian Vazquez <brianvv@google.com>, netdev@vger.kernel.org
+MIME-Version: 1.0
+References: <20261219044738.3926117-1-l1za0.sec@gmail.com>
+In-Reply-To: <20261219044738.3926117-1-l1za0.sec@gmail.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Wed, 23 Dec 2026 15:27:34 -0500
+X-Gm-Features: Aa3M54p2Y0bI0Wkz3nn-bR7Byh9yf3LNQlskXsIf03mouN2Uot6UTNNslI97JQ8
+Message-ID: <CADvbK_eg5StGe5ryu=42Wx62orfsjvdzySxK-30hpGHjCvFgtg@mail.gmail.com>
+Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
+To: l1za0.sec@gmail.com
+Cc: marcelo.leitner@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-During a hard reset on adapter->vc_event_wq, idpf_vc_event_task()
-unregisters the irdma auxiliary device, which flushes ib_wq
-(!WQ_MEM_RECLAIM) and triggers a check_flush_dependency() warning
-because vc_event_wq carries WQ_MEM_RECLAIM.
+On Fri, Dec 18, 2026 at 11:47=E2=80=AFPM <l1za0.sec@gmail.com> wrote:
+>
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+>
+> The out-of-the-blue chunk scan stops when exactly one chunk header
+> remains. A final four-byte COOKIE ACK or SHUTDOWN ACK is consequently
+> missed and the packet may receive the wrong response.
+>
+> Continue when a complete header remains, while still excluding a
+> truncated header.
+>
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: 0ead60804b64 ("sctp: properly validate chunk size in sctp_sf_ootb(=
+)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> ---
+>  net/sctp/sm_statefuns.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205d..c319a6e 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -3799,7 +3799,7 @@ enum sctp_disposition sctp_sf_ootb(struct net *net,
+>                 }
+>
+>                 ch =3D (struct sctp_chunkhdr *)ch_end;
+> -       } while (ch_end + sizeof(*ch) < skb_tail_pointer(skb));
+> +       } while (ch_end + sizeof(*ch) <=3D skb_tail_pointer(skb));
+>
+>         if (ootb_shut_ack)
+>                 return sctp_sf_shut_8_4_5(net, ep, asoc, type, arg, comma=
+nds);
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> --
+> 2.43.0
 
-vc_event_wq handles device initialization and hard resets, not memory
-reclaim. Drop WQ_MEM_RECLAIM while keeping WQ_UNBOUND, matching commit
-4d159f7884f7 ("ice: Do not use WQ_MEM_RECLAIM flag for workqueue") and
-commit 2cc7d150550c ("i40e: Do not use WQ_MEM_RECLAIM flag for
-workqueue").
-
-Fixes: 9a5b021cb818 ("idpf: convert workqueues to unbound")
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-Details:
-
-Commit 9a5b021cb818 ("idpf: convert workqueues to unbound") added
-WQ_MEM_RECLAIM alongside WQ_UNBOUND, although vc_event_wq originally
-used flags 0 and is not on any memory reclaim path (per
-Documentation/core-api/workqueue.rst, only workqueues used in memory
-reclaim paths should set WQ_MEM_RECLAIM).
-
-Call chain hitting check_flush_dependency():
-  idpf_vc_event_task() [on adapter->vc_event_wq]
-    -> idpf_init_hard_reset()
-    -> idpf_vc_core_deinit()
-    -> idpf_deinit_task()
-    -> idpf_vport_dealloc()
-    -> idpf_idc_deinit_vport_aux_device()
-    -> ig3rdma_vport_remove()
-    -> ib_unregister_device()
-    -> ib_cache_cleanup_one()
-    -> flush_workqueue(ib_wq) [!WQ_MEM_RECLAIM]
-
-Caller audit: I checked all callers of vc_event_wq and vc_event_task;
-none call flush_workqueue() or flush_delayed_work(), and only
-idpf_remove() and idpf_shutdown() call cancel_delayed_work_sync() in
-process context.
-
-Steps to reproduce (reproduced on bare-metal x86_64 and arm64 hosts
-running a 6.18-based kernel with idpf and irdma bound):
-1. Bind an idpf PCI function and bring up its vport so irdma attaches
-   to the RDMA auxiliary device.
-2. Trigger a hard reset handled by idpf_vc_event_task() (e.g., via a
-   device reset detected by idpf_service_task(), a TX timeout, an
-   RDMA-requested reset, or PCIe DPC recovery).
-3. Observe the warning in dmesg:
-
-     workqueue: WQ_MEM_RECLAIM idpf-<bdf>-vc_event:idpf_vc_event_task is flushing !WQ_MEM_RECLAIM infiniband:0x0
-
-Testing: I verified the equivalent change on bare-metal x86_64 and
-arm64 hosts running a 6.18-based kernel (including hosts that
-reproduced the warning without this change, tested alongside other
-PCIe error-handling patches), observing 0 occurrences of the warning.
-I have not booted this patch standalone on mainline iwl-net, and
-verified it with checkpatch.pl --strict and W=1 C=2 builds of
-drivers/net/ethernet/intel/idpf/idpf_main.o on x86_64 for both
-CONFIG_IDPF=m and CONFIG_IDPF=y (0 warnings, 0 errors).
-
-Scope note: I left init_wq, serv_wq, and stats_wq untouched to keep
-this fix scoped to the observed warning; I can drop WQ_MEM_RECLAIM
-from those in a follow-up or v2 if preferred.
-
- drivers/net/ethernet/intel/idpf/idpf_main.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
-index 21be83dc82b1..e90f5b2350f5 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_main.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
-@@ -332,8 +332,7 @@ static int idpf_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 		goto err_stats_wq_alloc;
- 	}
- 
--	adapter->vc_event_wq = alloc_workqueue("%s-%s-vc_event",
--					       WQ_UNBOUND | WQ_MEM_RECLAIM, 0,
-+	adapter->vc_event_wq = alloc_workqueue("%s-%s-vc_event", WQ_UNBOUND, 0,
- 					       dev_driver_string(dev),
- 					       dev_name(dev));
- 	if (!adapter->vc_event_wq) {
-
-base-commit: f9a8dc781b306222ea9e46d9128d067befdded7b
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Acked-by: Xin Long <lucien.xin@gmail.com>
