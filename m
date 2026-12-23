@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.93
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798038236;
-	b=Wvago+XByFOXL/ju/VTNAoIoSc0B4WQTHyUMoxXY5qW0BgXMVoGrCgd1IDmsgM1DLYcV
-	 TjF0fQpvsIgtCRCNkQyjscxQAr6CJimibU3yZMQeCqd1dAbYpBZl2z2cLpvcbOmgO6/tZ
-	 naOZdqetujLjWBjDKS7s/1/lLAO+8evHIyIueF/zdmjxUMItX33PvvN5MjsTG5pN9HD0G
-	 CAoR/MpKT4qg4Nfb1I0bmTCIzYVUxoH/bCPMkrRsD7tfMQypck8elw2qZknu/gKHvBdg5
-	 BpJP96U/VNNzctMlbBJVc/o9UEuWW5NQJ3Zpt39tSFkGFy15B7Jt1MAWhQLViwkbyMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038236;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yUdd9uUaoHodNQBzAOiIMg1N+dENTTgT4jvuOjiTmG0=;
-	b=ilWgQkEMBqug6mEW5TuI0TdE0gUSxKubqVL+BtbKtxG7eBnNAiSytK2EfaUJ50Bu+nFP
-	 ysCllrHhhQ0zTSVNdL/yTUha74FJI7QqSBL/BBRN96k+JJtwJHk+58diB8qrqS2xKEeQj
-	 h8gzUWJsZzTPOfZkGYb6xzHH8awI1kajKcg1OHUyowBKI4hM9sNJ3cph+FtanGI8273LI
-	 2v44xMKVel+Oxc6cosWRCVvDooslb0hK3y4f93JgWrCeOxGesLlXr/zuGIXXUoK4b0IZV
-	 3t4/npL3M2+EarXVMwos0W9cA6fIqRSFfYW35RRUfBRWtUOKPfBVotY/J2OLraxWA3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=DXER2383;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.93
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazolkn19013093.outbound.protection.outlook.com [52.103.20.93])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798038447;
+	b=DlNA58JSFupV2UDNIC+vuDJZLCKdsMm73bq3te+J9mZFY3l7e0Ltg9JOzDxp+sJSyTPt
+	 e1zHYxmaHRoSH+xRvLahyRu7yIEy9NPV/yWv3utpP+wU0oYAsUXJmAvXfwFWuVM36Na84
+	 DQwK0P911nKY+v2TQN6t1r9oUZjuXOCgJ6yeSbgd/nleT81KoFbVOn8k5893Y4UkdQzOp
+	 5HbWzyhTQZ1IIAG6uiP57l02fud9eEGGpK3ChvEUqWA66Mw8rzuH2DD86CkOQdn/htKBD
+	 AM4ma9IIDcumRHoUs4YkMK47lMOXEEEPrjqSuSidNcYCYSLVGsgpvpPeCd5CF8KmP4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038447;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jFLNgRPEFFnQvqjCGrLei3vN6lTxOZ9y9O0axdKDPSs=;
+	b=D4hLOZ6NFyixNHjjB8CRasxJJgMMLWJtbOOduzmudV2cWD+kEDYw7TKUcsIeS5AULOlG
+	 ATOk4xwRKgtA2ti2E+M7GB01IEii5K+OSZFjAaAhOXShGMNbwKqqkkINL5ZV/u4tXkjii
+	 ZJlNKx9ycBYHlO1B+uSk3I8YGH5ilsrcKIHjRaMQa8DjpGL+Zir2YDIWxhvKvW8cjlpZw
+	 xlPmEhDSiIxu7BlI3/EtQDaSkpTP77VCGfEIR1CmBEJwi4B4/dMKLnf++l6Akvug276tz
+	 2nvroheRqv/MCBBTGjH1OilfB7MD72czyhdk5XeywPfYKII/XyELyIxwX+qgCuLkcgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZ8YLrWq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8261606A31F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8261606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F82F606A31A;
+	Wed, 23 Dec 2026 15:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=DXER2383
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wC+R2+hHbXCyft1Ivvx99CRZJHP6nk+GAjFMSY7FesFN7NK8qvG/pQulSYuluXDsl3a/chlXUHG0VVGALOJMVR0G4ieerLTUoh7VfqZX9KL9bNpq55PEQzx822t1cvGZfXgLc7Yb2HLLAVOXwrn4qF1X/jMZRaj4KI7eermgkZvlWr8qb2M9up6+R/mq9A/p9mS9Dnq3EPnrtD7iDtATen7cTdFC1iw82ydfcWzb8SJWrSGQ3n8YYVG1aO8riu/efl5Uuvl40TPw4Mrkovsh4uXwXoWY7zC8pR4WYjQ3DAvaaqob5UKVTVVX37R2LvlwMRnUJF/POoUIfQy6qy+gMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=yUdd9uUaoHodNQBzAOiIMg1N+dENTTgT4jvuOjiTmG0=;
- b=ah2Bob+ijT9YXE3I4v74jyx3czXOWlz7AIWUMVC4JbYn3nONNUubGX0Wy/LhkKp9TkTJw7WAFCK3ZedjTbpApm+3iUHFJbcZOIiVW6/Yor4/nLf5oZAuMSsV7P8jBDInBGvP1IZQ+HNd86nEE3NVG5qOc8pGjkhwjEYMDS3oT9Tii1gy+pOdSexr3jauo0DJK07MSwbGl1wwiv0Xe5AsasST3O7YmNYFGlfpgYpS57tl5zzz5ETXUIoTqc9Ai3C3IP3ug3O13QS9CJA6XtJ+Q1JonUEE3GlpAqWEw3lTYSUJn16zIF/uKECPe7w6+/clpo7FHOiZFigL2SDLzdQiJA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yUdd9uUaoHodNQBzAOiIMg1N+dENTTgT4jvuOjiTmG0=;
- b=DXER2383xFBLYltTf3qITdB/wvvNw/Y8odoAjxA+dp8qllyXBksBhdMsRxfivvaUVHJI9fbAT2Oa98ONBdVd1prLcGF7T7+JcbYLmBQ8VnOfWfCVxGoei3ErPfz80+ZaFgr66qfWKdPsXROrSpekODzYwV+cH5HBUYVvGmPaxvdMrd9dJpapp8hFIAuYL+V92ZRHE6Shs4UxcttVntLCFjGQ2Y9zr6Io51/U3bn84RS4V7Qski2/TzAdJyyu7yAXxDpqQuvVz+4M4N0QsolDXMYgvOTVl0RNeDn7LZQ3i/xCYKkt2aLV2ah9ZAf2KGTtxHjytf4CoBC37mWnnfz9Dw==
-Received: from LV4PPF63A47B47A.namprd05.prod.outlook.com
- (2603:10b6:40f:fc02::846) by LV2PR05MB369144.namprd05.prod.outlook.com
- (2603:10b6:408:412::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 15:03:54 +0000
-Received: from LV4PPF63A47B47A.namprd05.prod.outlook.com
- ([fe80::4fde:af7:eb75:8cfb]) by LV4PPF63A47B47A.namprd05.prod.outlook.com
- ([fe80::4fde:af7:eb75:8cfb%8]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 15:03:53 +0000
-From: Roi Levi <roeilev321_@outlook.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	roeilev321_@outlook.com
-Subject: Re: [PATCH net] ethernet: enc28j60: fix overwrite of ETXND before retransmit during late collision
-Date: Wed, 23 Dec 2026 17:03:44 +0200
-Message-ID:
- <LV4PPF63A47B47A58250F8520CE6EDBD981DD27A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179803737421.3287.1674440283626406870@kernel.org>
-References: <179803737421.3287.1674440283626406870@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZ8YLrWq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A311F000D9;
+	Wed, 23 Dec 2026 15:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798038446;
+	bh=jFLNgRPEFFnQvqjCGrLei3vN6lTxOZ9y9O0axdKDPSs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HZ8YLrWqNhSfd1aEONIHiGzFeZvwJSZNDZaSG+kFrnHgiJgVBmAYcA8Pkqna1jg1F
+	 QRIjbjCete3FdSam1mbB1qzH2Ib1aNC5jLxDWDTHUw/1tvyycZcznaa8R/f0xPGoR4
+	 acJKC/MZKRVahxUBf+nVRmf6dMpZ+7aHLQMXt8VJ8qHrzqHR8LseBEFpT9MBswcJVw
+	 KZL+i8f4Ixxi5G/00MVFmmH8SUQ4DyuhO8IkO1thgJMZhcDR4lmEtwGwgeQFBWzp2e
+	 HaK6aRnO0ldO913AccICjRp4oBrJ7ElzMFwisFoilXpyWThkyLnrgiDZA4KJL+vcVE
+	 TbF1nZsXaVmCw==
+Subject:
+ Re: [PATCH net v3] r8169: use new Tx descriptor format for TSO on RTL8127A
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:07:25 +0000
+Message-ID: <179803844566.179043.7182457489084788332@kernel.org>
+In-Reply-To: <20261218033916.588-1-javen_xu@realsil.com.cn>
+References: <20261218033916.588-1-javen_xu@realsil.com.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AS4P250CA0019.EURP250.PROD.OUTLOOK.COM
- (2603:10a6:20b:5e3::10) To LV4PPF63A47B47A.namprd05.prod.outlook.com
- (2603:10b6:40f:fc02::846)
-X-Microsoft-Original-Message-ID:
- <20261223150344.36855-1-roeilev321_@outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,72 +63,132 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV4PPF63A47B47A:EE_|LV2PR05MB369144:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2c0d0d94-406b-4764-3df1-08df6105f5ba
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|24021099003|23021999003|51005399006|25010399006|260925184616899003|4140399003|8060799015|15080799012|5072599009|40105399003|26104999009|440099028|3412199025|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?G8tq/4MUp1f+UaJrGj6j4h0A00rYlhuDapTV61xVJdo7dVbGf11TFP3lD1D2?=
- =?us-ascii?Q?cfq05uCKOsGAoCZ8FkdJha421v1eD5Omj1vBWhsnDmKf1yU8XCJ+KaIMU053?=
- =?us-ascii?Q?ro/zdjorlwCJNIWJnYQYDW4B7BT8Z3IICLk8cZdkHnVwB+SMaYCo0pUQzLdC?=
- =?us-ascii?Q?BMlrLvfzd9KeZnGFBEe4o2z+mqnclK0QUdtkGmzpKlOnD99J6M0t8b2mBLis?=
- =?us-ascii?Q?qorqLyssM8wtwuUtkru70Q0ywte2wuCD37TJ5V/HVnU8VvrG6vzV8yAzVK45?=
- =?us-ascii?Q?lvrgQN4YgkX0aWESfRAwJMa3P1GgIQ+Km5duAtUqf2GLxb4NzaGFHK5gobgT?=
- =?us-ascii?Q?x2egYhdY3+wJ8uLMasNf5I/uQhgGuAGKO6SqN3LJdYdmg24erHRGUM/31qwe?=
- =?us-ascii?Q?us0BOC8fFo2aGApFMtH1pU1sQsUTRdsc+AsrVaW94auTdFmEVcM2hRUA1/+X?=
- =?us-ascii?Q?+rHuQ5FQp3Dk2v9ZozxoQdHDXYl6Jc5O0IbNrStvT/WHSEVPxMNbtpOg3CJy?=
- =?us-ascii?Q?jWfZk5lV/rM0o/CcpFTyPfxvZ4eA1bFHXDKhSk8OG6nQZO/ZniGI9SL6cPwg?=
- =?us-ascii?Q?4hbZqQCYgVKOKGHvQW9afoL2jhtfTZcBisFKkz/21uLRMvWyuogR0LuBlFZU?=
- =?us-ascii?Q?yWlLvaOb9sqD7bAfwa0jipF4/l2XisuHHxr7uvXEyUgOqnkdmUiFqieH1QKe?=
- =?us-ascii?Q?0a6FCW1H0XSU0FLAe913D6g/k699iJmRRMawZzUKA5gjumOg6u4OsuZx3oAh?=
- =?us-ascii?Q?5uN13ZxFSCEEie0Ur261cI82rQVPFqskhb51jpAqPSwhkQG2qSkolf6o3Vrm?=
- =?us-ascii?Q?vdx2JUUAgLh9BgugyamWrvMMCH/ZPjF29qluGmulVPqcW3e0e0PXVw0ctJH6?=
- =?us-ascii?Q?12ubrk6Zpo+B8hSE/c/xA/9BFSIbAbE53BDRq5AfWGtKbDRh4rkmpnFYlRXJ?=
- =?us-ascii?Q?N144nCJ2oP3+yXvrjXR9Ag=3D=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rYy3YaSz75TKuhHKmTgDi2+WBZCxgGLZSnwNLDJybWRk6V5RYncV7uNXbdSA?=
- =?us-ascii?Q?A2SWPUX/8fpLybXUPOHiJ+LU+KigxfgXgzjYFL6sLUXrZu2DmzbYUvb9mDrn?=
- =?us-ascii?Q?tOHcrfFlf7tUztMxqD1PRZRyv82VpalDVBir0VpgRWGEBDDmKwWe6r0jww+/?=
- =?us-ascii?Q?agX+imOSAwf5Gy1Fk5s9+YjpoM15uUaFvsO28tXP24WTVNd91necusrTCj3T?=
- =?us-ascii?Q?xmw6/xg151PiANM3eUA94rkkP6s8qEevzRN9kO9qNieuyF6eP6Eb8bNRGmwq?=
- =?us-ascii?Q?8Nidsc3+PWcPg/P60aztcLax+2eLyTxz4gXBimLB+93bqRXKdPh7Q/c5voNI?=
- =?us-ascii?Q?OhttSLi8GosfhEwDiBgp5uhvUk5IbdOUh60qMpGc0U6B2cmayNQFVu7y2A0p?=
- =?us-ascii?Q?pu8eVKeVUSPaa1BY2nUhuzljgTMxgQgK6qbA89mePv/fEqog5jEEbdYVKRsH?=
- =?us-ascii?Q?2S5mEVHqTPB5eyIHvH6jFMszFsHc/DBCmU4fH1nfTk6y5f4rshH0/zg6EHOk?=
- =?us-ascii?Q?/oSzvgj25+pIYroCmepN9SSO9g69mmLnA375q1n2tjVhAH9JB4b+ZOUPNGBx?=
- =?us-ascii?Q?jScE+wGQGE5Wos2nTtFQNDDL73Gflo2OS3M1SZx4Y0Co85zfL5K6v7QSOcue?=
- =?us-ascii?Q?3AA1dMDhxhuGUezI7YrQbzAd6s8rlnQiRNh0dgXeABXxMqbCKEgAW3n+JUoq?=
- =?us-ascii?Q?zijP+J/zL7ZPpmBbct2RWSgr5WbEBS4Zfrufn3a7aL4UOTQF5O/JD/zQz7TG?=
- =?us-ascii?Q?7ZDXBpzi3oDLSvI0/A7oGK03d7vqAmg/ZCIDiczrsUfxpdotq3Nvm8g7pOu3?=
- =?us-ascii?Q?04ZNHu9xxQ8dTd1d17poec+TXLdGtgGWQALq59KMctvee3r9nWVwCHj7c8sa?=
- =?us-ascii?Q?1tRmAQwjC/jqXMfSx0hvSy5J35KEN8zMdfSPPlD8tTd3cogohSeejGLa4rKQ?=
- =?us-ascii?Q?btH6BjPXa4DOhJP1JrbTPLMO7cqa9/BotdF9eXoRT0ByCc0WNWsycKsnq7pt?=
- =?us-ascii?Q?wPuvCYPeAwJnH6+JKiFx/KwxIJeecvZK/inDmPiokHE2amUF1YLmEzYHHNRV?=
- =?us-ascii?Q?QESeaPjKC2HMSMbjKwO45P17NggEj9xqiMF/TMCf0qtVqze/vVntdyeaQXWz?=
- =?us-ascii?Q?Ql34iO6Ftz2sapQpWtcKdD9y9FVP/tqHFerHUaCeoqNFNCVI6TlXWwCpTZuI?=
- =?us-ascii?Q?oHsK/rkqIbKN2pKEmQ+0xbqB2gaZFvKLxW49QEPuBEhyi+cfatW7GOwpi4pb?=
- =?us-ascii?Q?EXTx2hVwdv3ddaWtW4ZkegIfGk05IMgLmIVrJ9BlmCC/7Haze0F9FGFgYHvy?=
- =?us-ascii?Q?Y47x2oKVg8Vy1qW2HRSRSu7WWo1ts7D0cJqEFzeS544gOl5KGmS++UD7H6G6?=
- =?us-ascii?Q?1FIcLT9v3XPoGZFam6N5mV4yK0nY?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c0d0d94-406b-4764-3df1-08df6105f5ba
-X-MS-Exchange-CrossTenant-AuthSource: LV4PPF63A47B47A.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 15:03:53.8737
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR05MB369144
 
-> How the issue was discovered
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Manual code inspection, I work on a similar driver myself.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-> What hardware the change was tested on
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This patch was compile tested only, no hardware test was performed.
+- [Medium] The new check in rtl8169_features_check() (`if
+  (skb_shinfo(skb)->gso_size > TD_MSS_MAX) features &=…
+- [Low] The tree now describes register 0xeb58 in two inconsistent ways.
+
+--
+
+r8169: use new Tx descriptor format for TSO on RTL8127A
+
+This commit switches RTL8127A to the new Tx descriptor format by setting
+MAC OCP register 0xeb58[1:0] to 0x02. It also adds rtl8169_tso_csum_v3()
+to build TSO descriptors in that layout. Finally, it disables TSO in
+rtl8169_features_check() when gso_size exceeds TD_MSS_MAX.
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..daf4dc4504a68 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+
+[ ... ]
+
+> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
+>  {
+>  	rtl_set_def_aspm_entry_latency(tp);
+>  	rtl_hw_start_8125_common(tp);
+> +
+> +	/* select RTL8127a new TX desc format */
+> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
+>  }
+
+[Severity: Low]
+This isn't a bug, but the two places that write 0xeb58 now describe the
+register differently. rtl_hw_start_8125_common() is shared by VER_61
+through VER_80, and it still has:
+
+rtl_hw_start_8125_common() {
+    ...
+	/* disable new tx descriptor format */
+	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
+    ...
+}
+
+That code treats bit 0 as the only control for the new format. This
+patch treats 0xeb58[1:0] as a 2-bit format selector, with 0x02 meaning
+the new format.
+
+For VER_80, the "disable" comment in the common helper is now wrong,
+because rtl_hw_start_8127a() overrides that step right after the call.
+
+For the other chips, suppose 0xeb58[1:0] really is a 2-bit selector.
+Then clearing only bit 0 would not guarantee the legacy format if
+firmware or PXE had left bit 1 set. The driver code doesn't show whether
+bit 1 means anything on 8125/8126, or whether it survives reset there.
+
+Would it be clearer to write the full field (mask 0x0003) for each chip,
+and update the comment in rtl_hw_start_8125_common() to match?
+
+[ ... ]
+
+> @@ -5187,6 +5234,9 @@ static netdev_features_t rtl8169_features_check(struct sk_buff *skb,
+>  		if (tp->mac_version == RTL_GIGA_MAC_VER_34)
+>  			features = rtl8168evl_fix_tso(skb, features);
+>  
+> +		if (skb_shinfo(skb)->gso_size > TD_MSS_MAX)
+> +			features &= ~NETIF_F_ALL_TSO;
+> +
+
+[Severity: Medium]
+This check isn't gated on mac_version, so it changes TSO behaviour on
+every TSO-capable chip, not only RTL8127A. Is that meant to be part of
+this patch?
+
+It also seems to fix an older overflow in the v1 and v2 paths. Commit
+4abc3c04810b ("r8169: improve handling of TD_MSS_MAX") removed the
+min(mss, TD_MSS_MAX) clamp. Its reasoning was that rtl8169_fix_features()
+limits the mtu, so mss can never exceed TD_MSS_MAX.
+
+That reasoning doesn't hold for forwarded GSO skbs, because
+__is_skb_forwardable() skips the MTU check for them:
+
+	if (skb_is_gso(skb))
+		return true;
+
+So a GRO-aggregated skb that is bridged or mirred-redirected from a
+jumbo-MTU port can reach rtl8169_start_xmit() with gso_size > 0x7ff.
+
+In that case rtl8169_tso_csum_v2() does:
+
+	opts[1] |= mss << TD1_MSS_SHIFT;
+
+and the value spills into TD1_IPv4_CS, TD1_TCP_CS and TD1_UDP_CS.
+
+rtl8169_tso_csum_v1() does:
+
+	opts[0] |= mss << TD0_MSS_SHIFT;
+
+and the value spills into opts1 bits 27-31 (TD_LSO, LastFrag, FirstFrag,
+RingEnd, DescOwn).
+
+The commit message only says:
+
+    Also disable TSO in rtl8169_features_check() when gso_size exceeds
+    TD_MSS_MAX so the 11-bit MSS field cannot overflow into the opts2 TSO
+    flags.
+
+and the only tag is:
+
+    Fixes: f24f7b2f3af9 ("r8169: add support for RTL8127A")
+
+The subject says "on RTL8127A" and the Fixes: tag points at the RTL8127A
+enablement. Stable kernels that have 4abc3c04810b but not RTL8127A
+support would therefore miss this fix.
+
+Could this check go in its own patch that explains the v1/v2 overflow
+and carries a Fixes: tag for 4abc3c04810b?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218033916.588-1-javen_xu%40realsil.com.cn
