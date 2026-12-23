@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.251.162.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026774;
-	b=jlA1FxyKmp0Lhot9GMNTxWD/qMA6KckX00TyV6Jny1yQPA8L7wA9qdeOQ4p02Rzvl0IP
-	 yJ0mUeIr9iT8M0JkAcdJD9DGWwEswOxU0mcKqyy4GB9FDNCJMp1hwTzsTEeFmYdv5jKUq
-	 e/A/oYRHj1gzi7Gcb5tmd1NeqTFXcshmf3WN+mQD2+zYO1siz1HhaP43QsOE8erzmIuxe
-	 xjWG2ITXLO8LWi/PGHai6qLtNqpn733dxc7kYE4v5h/Y0w7bU5Aet4KjcfTjOPOx2+7vP
-	 6ZXKJnZ3xbVr0E+HtM1fS+ZWwqmzZv1v/A7i798jUCK9ZMXhDWss7eROfQXHVrSslUA==
+	t=1798027422;
+	b=OGMdSIrt1aAVHYFTOeWYj5IpmqXjPEjqMQtmjDxahrrx8pM4GvfjrT5l/qFl2Rlw3D3N
+	 PdeBBEPvFe/mxpFHl+xDfHKmc2FpQe4H2572FYhHQLorXyt4iMvqTFnHu74lVIZYcUZbl
+	 QxK/lnB6hR8XrFTqSq9Nx1BJ5dwIpMdu2RU8L93eUSmHMsmr3/gNkfrLbVafJ3QB1dk7x
+	 IPaan1IvZnoJ3rSdNIkQyd82/RLiLGISKscC6MnNl/wknmpijRdEdqtwSzjEUj+Rqc+16
+	 zj9iZPYR/xzoTo6Uz7KlPZvIjqQJ3rKVl0MRmivFsdzUsCw9Mm5Do9X74WTXu26E9JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026774;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oPOOg+G5/UUlZj9v7KQV+Eos3X208mISYKo551e5kys=;
-	b=Wnpb9ERSG9R5Gep97Fe7kiyPjvOzgKeOkbTy6qHGq7KmBGZnHuOObEvoKd2Z9QyvrV1V
-	 J5WAaCgyZu6mUOuW54vCzc7mM4Z8j657GPJR7kgR6VlqSKG1m/C95YtHsroWB7F8CAVxV
-	 Nq1ka6IWJCHa+olGJm/A/Z8E6IyBBOhGEJg0GeiZ6KhtnpYr77M7YdWu4lhtu4eorbJ0a
-	 TNUGcDFY5ypy+vPDJ08GCz2XQCzghUSVfpTt89xle8F8i3I07BA7tS0mZ3tLeHDtFbhcd
-	 mJ6PBGKmgT6+1YvwPjvwL36vxUon5EFO1o42HJf/cEXmdlU+sGPJk21QZDykVf7MXkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027422;
+	h=DMARC-Filter:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy:DKIM-Signature:x-ovh-tracer-id:
+	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE;
+	bh=yvlxMeH+u0Wv1f++GQsbgVfntc+p6z38EMi7EFTMQQ8=;
+	b=NTYNwMPxRvTXj2NhbtcCVwmokvxH+5Sc4ZZ5Z16t5zsNjyB9uyXtEQQAMMgw1dQQKYL4
+	 DmvvP03ZkgNoViWIyY64vNH2eJExNrNrbGbvBxM1e0KOI7lG6HSP9HAt7x8Pe2h2yqH2c
+	 NvZwWgLjzbPj9s1GW5gh+gjbhVGP3pSzmf/yJMdQmu8CiolibM6bKkt5G097Y3uMn6BNO
+	 jhE4qYoawhvaF6UnoVuRHPFAp4+jDZ8rdpxwNf1mTXgL//cdveZSVFbmf6vG5AEMQertW
+	 Ft6xFs8RipIutdkLsR7L/squrM5bQtXksiQ2/cL9t2dm2EwdXbi57XL0xLWUCmtuddw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l63H4jLv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=buffet.re;
+	spf=pass smtp.mailfrom=buffet.re;
+	dkim=pass header.d=buffet.re header.i=@buffet.re header.a=rsa-sha256 header.s=ovhemp1250268-selector1 header.b=nEM6c07V;
+	arc=none smtp.remote-ip=213.251.162.51
+Received: from 10.mo17.mail-out.ovh.net (10.mo17.mail-out.ovh.net [213.251.162.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B423606A333;
-	Wed, 23 Dec 2026 11:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C991C606A336
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C991C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buffet.re
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buffet.re
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l63H4jLv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D206C1F000DA;
-	Wed, 23 Dec 2026 11:52:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798026774;
-	bh=oPOOg+G5/UUlZj9v7KQV+Eos3X208mISYKo551e5kys=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l63H4jLvLhKHXVMAzMp/ASDap+bVSv3YbbOYkcPhNhfeMLbAFbvo1Td7KnuGPzk5k
-	 tDVfnSjFazF9JsFKXFvDZhbH7G2tK4p24rRbc34eIoH5W3ApA3fji8wQocRyK7PKtB
-	 IXps4BGKmx8YaJ/d48L+0eSBh4al2Ne1YmP/StvIvPZc9DdrKyom2myzPB/eSKnM/7
-	 1ZyYcCJOvWyjqFu9MfR2TE3gQgJxrpcRDPgupDjo5zhkKSKjmuMy0wXSLV/AXXinqs
-	 RClOGplzuq5KHn8LSy2OckgYBZC5GG5F3h7DH3Z5MZxuwPAb8cNvymImhYF2k8dm1l
-	 /HAnDJKO35fjQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Richard Cochran <richardcochran@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	netdev@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH net v2 3/3] dpaa2-eth: disable BH around the one-step Sync frame Tx
-Date: Wed, 23 Dec 2026 06:52:47 -0500
-Message-ID: <20261223115247.1345122-4-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223115247.1345122-1-sashal@kernel.org>
-References: <20261223115247.1345122-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=buffet.re header.i=@buffet.re header.a=rsa-sha256 header.s=ovhemp1250268-selector1 header.b=nEM6c07V
+Received: from director4.derp.mail-out.ovh.net (director4.derp.mail-out.ovh.net [79.137.60.37])
+	by mo17.mail-out.ovh.net (Postfix) with ESMTPS id 4jvVyC1M2zz81nx;
+	Wed, 23 Dec 2026 12:03:30 +0000 (UTC)
+Received: from director4.derp.mail-out.ovh.net (director4.derp.mail-out.ovh.net. [127.0.0.1])
+        by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <davem@davemloft.net>; Wed, 23 Dec 2026 12:03:30 +0000 (UTC)
+Received: from DAG5EX1.emp3.local (unknown [10.108.54.89])
+	by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvVyB2TCcz1xyd;
+	Wed, 23 Dec 2026 12:03:30 +0000 (UTC)
+Received: from [10.0.1.3] (88.142.38.18) by DAG5EX1.emp3.local (172.16.2.51)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 23 Dec
+ 2026 13:03:29 +0100
+Message-ID: <93a30b4b-b0d0-405c-9e73-2c52e8d140df@buffet.re>
+Date: Wed, 23 Dec 2026 13:03:28 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,44 +59,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 2/2] selftests/landlock: Add UDP autobind race
+ regression test
+To: Beomseok Kim <dilddream31@gmail.com>, <mic@digikod.net>,
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
+CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "David S. Miller" <davem@davemloft.net>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	<linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<edumazet@kernel.org>
+References: <20261213014811.637568-1-dilddream31@gmail.com>
+ <20261213014811.637568-3-dilddream31@gmail.com>
+ <CAGC3ukT8POOEXwMASE4+Ld6fjksK2cTUSw6GUU28vC2NouZVdg@mail.gmail.com>
+Content-Language: en-US
+From: Matthieu Buffet <matthieu@buffet.re>
+In-Reply-To: <CAGC3ukT8POOEXwMASE4+Ld6fjksK2cTUSw6GUU28vC2NouZVdg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CAS3.emp3.local (172.16.1.3) To DAG5EX1.emp3.local
+ (172.16.2.51)
+DKIM-Signature: v=1; a=rsa-sha256; d=buffet.re; s=ovhemp1250268-selector1;
+ c=relaxed/relaxed; t=1798027410; h=from:to:subject:date;
+ bh=yvlxMeH+u0Wv1f++GQsbgVfntc+p6z38EMi7EFTMQQ8=;
+ b=nEM6c07VVpnAQi/KS/MgQr07LKMPt/PqCD07sqNUDGR+fjJslqY3kThMjaAjvIqH7IP0rb1G4u6TjlYxqPd4tsoHK/sepzr7Lv/LdnEdZLmU3w1zB+jGe9lM+Ndgn8kxYQnJbd/jUxpc3nsgjLXvmEjffRHCmdbxR+tJonB6IWFsr8GFPjEP/1nVwOH0WtDDNK2xzxkTMqeH9arL9jf3HmX9BMLyNQIm4k+U02aALx3hT6I2wTRQM2KSWEpZozzMZfo4HDx3k/0yFr7N7Fpwy2QuG8KO7jTqkDOLsqW2zl+8F2i4pf0wfNpSuKPxwArE2GOym8ud4PVn/SkIW1v2QQ==
+x-ovh-tracer-id: 13299692650068992702
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTF9SGJjxmphrF2voVa28ZM/uXXrqHD4KtEHewnnuGkSEvtmy4QXX9LME9NkWmKEBw+iMJr2p+jV2wniUWPQJG4Dw40yziJyBqurAm3AMSnOaZYtm7G/UW/6/7Ke6USeCPeWwtUJNfweg0KNPEIewoBEQAUuPpeyqjQDt3urB5sw52ZLggFYbus49wBN172oRWZ8jqVADiifyXt1vr08TWvvoI8Oo9MYi/qKDvR7Mo/IrK7d3OP0EUuJnT7gVIrObx9XDd28HqX40GmipMhZ98JoIGpsM80uAnLvI8uK8zkzvKEcxXA/kCY3wlqw6BKpeZvn1kO50tlMg1sObaDxaYBnSDIuX7Fru7GyfiHuhAXJ42fiHnsJAAR4ctEgW4BS0bsprSsqRXWINen0PI67Qs5mtq3RPZT+Yyomv3x3tBc32234vuJkq3UesQveLV7p5h+O44P2gTZxC5FmySf/RgNdA732cYu10ubNrgNNx5thVTcKKKjfpAJUM3BgvaQUvCZWw7aEZ2tKtdkawbdCVKtuX2JD6T6xHFcJBZtUfTzGcYasLyNloR/Uz+fKlHYC+d8LzIKE1l6JYu8ISYfE26vvq3C1zirs/CJmSmugvysLcjbPzjqQ1fe5J1Dg/tNKebaPxWylmmAohHGSJTikQfCa/PG8uhdDRhsKpOOF0ElEWQ
 
-dpaa2_eth_tx_onestep_tstamp() calls __dpaa2_eth_tx() from a workqueue
-worker with BH enabled, while ndo_start_xmit() runs with BH disabled. A
-Tx from softirq on the same CPU can interrupt it, overwrite the per-CPU
-frame descriptor array and SGT cache, or deadlock on the software
-portal's spinlock with QMan before 5.0. The worker also calls
-napi_alloc_frag_align() outside softirq and ptp_classify_raw() with
-migration enabled, which lockdep and cant_migrate() report.
+Hi,
 
-Disable BH around the call, after the lock is taken.
+On 12/13/26 3:44 AM, Beomseok Kim wrote:
+> The fix in 1/2 is unchanged, so review of 1/2 is still welcome; v2, with
+> both changes and a changelog, to follow.
 
-Found with slockdep, a static lock-order checker, while analysing its
-report on this function. The lockdep and cant_migrate() reports came
-from a test module that runs the driver's Tx code in an x86_64 VM
-without DPAA2 hardware. The fix was tested only with that module, not
-on DPAA2 hardware or with selftests.
+Thanks for this patch! Indeed, trying to use only the pre-existing hooks 
+made the check complicated and racy, and I don't see any way to fix it 
+without adding another hook.
 
-Fixes: c55211892f46 ("dpaa2-eth: support PTP Sync packet one-step timestamping")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 2 ++
- 1 file changed, 2 insertions(+)
+Another angle could be to "downgrade" the guarantees offered by 
+LANDLOCK_ACCESS_NET_BIND_UDP, to only restrict binding to non-ephemeral 
+ports (and always allow binding to ephemeral ones). But the best outcome 
+is if we can get a proper hook added.
 
-diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-index a0d644365c7f6..440a1541730a1 100644
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-@@ -1546,7 +1546,9 @@ static void dpaa2_eth_tx_onestep_tstamp(struct work_struct *work)
- 		 * when clean up during transmit failure.
- 		 */
- 		down(&priv->onestep_tstamp_lock);
-+		local_bh_disable();
- 		__dpaa2_eth_tx(skb, priv->net_dev);
-+		local_bh_enable();
- 	}
- }
- 
--- 
-2.53.0
+I just found a small issue: you updated the IPv4 call site of 
+inet_send_prepare() but not the IPv6 one, so it still propagates a 
+EAGAIN instead of EACCES (an errno consistency check in selftests would 
+be useful) :
 
+--- a/net/ipv6/af_inet6.c
++++ b/net/ipv6/af_inet6.c
+@@ -629,10 +629,12 @@ EXPORT_SYMBOL_GPL(inet6_compat_ioctl);
+  int inet6_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+  {
+         struct sock *sk = sock->sk;
++       int err;
+         const struct proto *prot;
+
+-       if (unlikely(inet_send_prepare(sk)))
+-               return -EAGAIN;
++       err = inet_send_prepare(sk);
++       if (unlikely(err))
++               return err;
+
+         prot = READ_ONCE(sk->sk_prot);
+         return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udpv6_sendmsg,
+
+Side note: given the two pre-existing (data_race(!inet->inet_num) && 
+inet_autobind(sk)) optimisations, it looks like it's accepted that 
+processes can send datagrams with a 0 source port (I had to try it to 
+convince myself it works[1]). So even with your patch and 
+LANDLOCK_ACCESS_NET_BIND_UDP denying port 0, processes will still be 
+able to send datagrams with source port 0 (and never getting a reply, of 
+course). Looks like a pre-existing implementation quirk well outside the 
+scope of what the access right is meant to enforce.
+
+Thanks again and happy holidays!
+
+Matthieu
+
+[1]
+Link: https://gist.github.com/mtth-bfft/1827a3ec7a4dd1e5082ad7b4777229b1
