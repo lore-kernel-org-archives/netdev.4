@@ -1,96 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798024218;
-	b=WN8SzgEttrV+NGM7sti//5vKLqQZCiD+hDcDawJv8MIIaDmLMcjGbuGoekoM5sI1dYVc
-	 1Fn5Fjs4trv7dfYRWFppR5hSUcODrcZsmTkogZH19ya02UHK753Mt7p50eqtkPAoymlPk
-	 QwMx/8NGgnH21SrbtuScy1QaPOEhIVZOljh7FpV9efM9vwAdSGbSdKTtoOlX8NH9F3YsE
-	 JcVHxiqOGEdcb8Byni+OGB1jLzvaYTuyIv5ewiTRrbALaILuOdxGrLU9zvlyiexNQz/BU
-	 1ysSrZt/Ci67s48ZDBpWuyDWRTLVNBcu2MmXrc2bD2FizSXyrD0qdgSliHVLiOZAHhw==
+	t=1798024461;
+	b=B/POR3zaU1ha//gamih3n0oZ27tlNUNof31/QdylYOTLfqE5vPUUQ7J1ZwN8HxiIRkEb
+	 qNj67XN+iVLfNUQQDY2utW+4meAOkTLfUpKmSCro5aFQ47gOjI6z0PuLntxuZd4CUaMTB
+	 FSydOtl9BvIh1+28G6JT2ceLTx/s4AopgOlieqiBLoriu0mhmzK1nOdbxlKuowieFEBiJ
+	 pJeUXbAKZ4EhJYXHuTPlfBGmijXAzm9OXKlxiK92CEr5X+J8I6jsT7Bd6Eqiw6rivsDAC
+	 xu63Y9AenFOFQGZk7NodY9u02AuzN7tmIe8zWvF6tfOW+U2vdt53BRlIV/UEQBTrQOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sjYrbz+dk/+N0WqvxLkbwahlsNBg2Bawh4GDJld1f1k=;
-	b=Qt9IXS7ly3f7kgCvF/ghmYZsFiKrpxVELD/UgiPCFxVODcsnJ4wSKnfqV6D1nUTs4Xt2
-	 sI3qW1xeEgVQOZOb7Z0Q/whEa3gTpOead0UXdyYdt286V/rCfrHaLfq3YN8iCDqI+CNMV
-	 M0I0CTYgJeu3qsoOTW74VKDgnWd3b0RRQfXuLjBQ9F7VHoVlQo8iIb/273m+MSGZDs/17
-	 STk8C3Rnrd0xF6A2B78as5XNjzc16xV/y4wJc+5EzrPvALZHNXL0Tf90Kq6cPGCK7lbw7
-	 a8gipy/xly+0au2JX4piYiwcYDizohplMTAxnWizpKRw1O0iNOxobzOntgjgL3TgPvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024461;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FnTbxCYt96ajLwttJOI7o30Q6EegOmYDkrwO8q1gw5g=;
+	b=MUv/Z6FxbCLi1Bzzlcpc94YnaNldOcIBox3L940nwSFE43DMnZZQctHXCkh+0BX7vfZ1
+	 7J/gp0WvCkUB94IG7SCBHf9nkA6jQrIHZIj2GLchO5fdIgKWFTZwOr3S09V8gvOzsbXeV
+	 cIcYPIJ16P7UR3dM4vyPMGOOWLo45+NrTx3wpHRZSptcsz2DrVjmCdkhHatv4w6YfJmAd
+	 yiHXGFXVOZFKPvJcY+uI8R2fze8Pzlhis/mobGUQy3whazAZO3mk9M4gnlxPDl3e7kZvX
+	 /TtoUvGUdHiSuYLlMQZIM/fMlspmjx83JX6yTM9FCg9XrIjlWVXUyOfA/ctLc3yJZGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1HDk4bPS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.19
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010019.outbound.protection.outlook.com [52.101.46.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3Pt3qrH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9651606A31A;
-	Wed, 23 Dec 2026 11:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9651606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6933B606A31A;
+	Wed, 23 Dec 2026 11:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1HDk4bPS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eFy3OBwJpYoA2v8Y9udPyh7LU4h0VIghTNplm5SwO4FxyAd2RO4G1NdkwKmDGX+p2F64/JweAQcINqu7DGvM2bWQqTxyJf0LS+0aWssMLFjP8S48D01w39a8VmWBlhh8114E7C3ovTiJrFmkrR3z/4HB3yPo5iEoaM4E8iSZ1bYvd+HqvzAyOZIXqtd2RgUD7x9OCh0SOyHtdGMPZW0MSDHlgLv+y4J0leI7kPgcNMFVHam5Rrzs4/paZPmYAe8URDRNAaUrKV5U7s2H9iTN0sW/uHKF81GfOFMOjhKAo4N4ZC8fHy6NQNNy4Sp6B8OvOSA9+YROhLMqfiYehVqsqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sjYrbz+dk/+N0WqvxLkbwahlsNBg2Bawh4GDJld1f1k=;
- b=C8+nyB5CqnEfYhybVx8cOL5K3LjstVoI/gp5DcEAAbH71IIqzj4lxhaBu0VxrtSb4/81ExiNWJIlw6Oeb69pMDvfi9UZ5+UbuQbnuIK4iOi+NpCDW2SrbwhhizsBJKXqDwmeMJBGeTw3t9aHwz0rc3CoIFujqqIx4jqHaTuus3bvHtBQRxPl2iUhzoNkgBZs7KIHv8Q/iyjo3GINsWFeZiXIYz6L/sXQmttkeskxuycOeeBlQUPKOh8THHEMFsaVCcf2iJPmnWpD+yLmBaNDZ3PlGF0rz6FM9fHzaAEQ6N6Fcn6JpGeGhhbwFzMPB/6ttT6qvfranorNQhZpZ/kpPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sjYrbz+dk/+N0WqvxLkbwahlsNBg2Bawh4GDJld1f1k=;
- b=1HDk4bPSJemn5MXVUmGibIn8sKO7R0CdODwPeMd4SKoZXicipGGpf43iDwpziHMkWEHcW2raGK14pexjjTSyxj2/yNhTJPlBDJOek1LnZysAEqOKdhYPyUNI2aNBhBv2WzFmLumqa9LvSj4rZNFe55nSy4tMRKBkJTWtExzU1aE=
-Received: from CH01EPF000C6C30.namprd02.prod.outlook.com
- (2603:10b6:61f:fc00::b5a) by CY8PR12MB7611.namprd12.prod.outlook.com
- (2603:10b6:930:9b::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 11:10:13 +0000
-Received: from DS8PEPF000000E0.namprd05.prod.outlook.com
- (2603:10b6:f:fc00::2db) by CH01EPF000C6C30.outlook.office365.com
- (2603:10b6:61f:fc00::b5a) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Wed,
- 23 Dec 2026 11:10:13 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DS8PEPF000000E0.mail.protection.outlook.com (10.167.23.203) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 11:10:13 +0000
-Received: from [10.11.96.223] (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
- 2026 05:10:12 -0600
-From: "Nikhil P. Rao" <nikhil.rao@amd.com>
-Date: Wed, 23 Dec 2026 11:09:26 +0000
-Subject: [PATCH net v4 2/4] ionic: fix device info register reads racing
- the BAR unmap on PCI reset
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3Pt3qrH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798024461;
+	b=GC7SaniihGTTSzoN6QRpFz+eB2ozqNkmGDznXZbylZLw6EtgIXb/if2x5NeSR+vDcgxi
+	 QgnkRI3Wa9Oo2ai1aUCfwGwARrgvQUk69u04Mir1qQIukCd/+i2BS4OEAcA/T3QxfyGg7
+	 HLXvRJuyr8nht5HYgDKcC9WAZ4GQ2c1P18lgLtjB94cq205MgvXgv5m8MMWm+En4auEA5
+	 0i9IfPIC8JNz25IEpX3ryPp3RzKS18uNymjzK0qqg1y7LYeUYhgPvioxWZGjE4nPYkH6r
+	 8LX8adtFQPUZB/phygTnj9ELtJsEHMbTB1zEAM/E9dVWDiY+5EB0rkCcTjaOIH6LN6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798024461;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FnTbxCYt96ajLwttJOI7o30Q6EegOmYDkrwO8q1gw5g=;
+	b=xSk1klp1G47ANbOgKZf+bHWtdCzU/xQWPLiFn/mtDXJZiViU5fz43uKoW3uRElR5uXGP
+	 V3OHD7/bHdcvUMcHv5IDogowUh9L8AzTeYbhzuR7wwDxAvZRMgHzA9Tz26aTUrVlmI2s0
+	 h+cKFIGbuO/KMC4Ul+NNv2jiucfUN4gJrKWQqCJzLokCrUtM4X6SHCZa2QxhI8pwaEkMt
+	 3pPrA4zMjrup3xMTj69l3JBNYb60s3ZN4EAcayXr2QlsFcs1b0m7cOX+T6UKzkQUCV3ax
+	 XZSQtzZ0wxcv3oN2Ed2z8JI5n4VunaepPf8uKwYGpJ9HJqlBL7iO3i87+YWlcJwf58Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E73FA1F000DA;
+	Wed, 23 Dec 2026 11:14:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798024460;
+	bh=FnTbxCYt96ajLwttJOI7o30Q6EegOmYDkrwO8q1gw5g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Q3Pt3qrHZfUaRCgvYHzIJoPwrsilJrBMdlbuHZVadCrXuosXC99eQUhPGQG4RLOAJ
+	 f2ctv4+rYrFG4Y2q2JICQnwoUD9Te9RKdXbTGrdhUk4M67Q9QHKSpLdCCTjGnvzbh2
+	 sHT7bfjgk/NMg4RE/TzNlyOiA0o5j1x0/EFVCgJ3jevqCT/nN4P9nOg7rzhTgQhNiu
+	 +uwbRXgcYnkT52nN+PUp9ud0+3T5c5w1Jl9qnv00my4N4lznJyH9dbV4yqs3jq79KZ
+	 jORzFjhdFIS8BLoObImjo1Bt7nuJWx6GJugkHPONxCFwuGPQ9Htg7oXObA+EHClhDm
+	 8YU53eUo1E/Dg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4902F56F2E;
+	Wed, 23 Dec 2026 11:14:19 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Wed, 23 Dec 2026 11:14:19 +0000
+Subject: [PATCH nf] ipvs: use a keyed hash for the LBLC and LBLCR caches
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,206 +83,225 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swvpFhX9FfGQpluzUmLI1iKU/
+ nujHmdgZoVJUTFcmxVFFjV9pQrtoUGIPj2EdKgMdnxqmTvSvBhN/RTINEdvkdzx4s7Oh45ZULt
+ cZNTP73lDGnH/O3v3Twnzd4Zt2wHjKsYjeQAAAA==
+X-Change-ID: 20261223-ipvs-lblc-siphash-059070ac322e
+To: Simon Horman <horms@verge.net.au>, Julian Anastasov <ja@ssi.bg>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
+ Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+ coreteam@netfilter.org, linux-kernel@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024458; l=7350;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=mgdkBgESiyTOIrxRzoPMW940RA4FocA2ImOiH1DtNcs=;
+ b=7xfgiLizjx/WfXtFgc3npj/DM22x6/FL67+azY+EoNbYVsHypaF2lfDND91aDzsu/eJx0sOrO
+ CgHKxNgkDD1BkkuO3KyqdYydztTrsz88FeWy5A+cn++hdkcIjU9p9l1
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261223-b4-pr60-v4-2-63aac19e6326@amd.com>
-References: <20261223-b4-pr60-v4-0-63aac19e6326@amd.com>
-In-Reply-To: <20261223-b4-pr60-v4-0-63aac19e6326@amd.com>
-To: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eric Joyner
-	<eric.joyner@amd.com>, Abhijit Gangurde <abhijit.gangurde@amd.com>, "Allen
- Hubbe" <allen.hubbe@amd.com>, Breno Leitao <leitao@debian.org>, "Nikhil P.
- Rao" <nikhil.rao@amd.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000E0:EE_|CY8PR12MB7611:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2a687a87-05e3-4766-5fed-08df60e55148
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|82310400026|36860700016|376014|18002099003|22082099003|10067099003|261028144727099003|261021130227099003|261022105027099003|261026130827099003|261022115727099003|261026135527099003|261021135927099003|261021133027099003|261009223027099003|261022113327099003|261026121527099003|261021123027099003|261022075727099003|261026140227099003|261021121427099003|261102123227099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	bZRKw5o1RNYNnXSAxG0gOlP1ZMIRpqHZdalvr1w47b8KVXhsNk+tmh0v4fq3jS14CoxQjA2rfRkZqsfOlyCqacBiUY08Zrai1Oa3PwOl3cnGVpBB4G7aVllbU7R/1kE2wtuYqqOx9McdgouylVF5VQtJ/vH5lhTxE/Xj/6Jzy1GAuI2tFvYSlrs4vTAlDPWMIXBUopKgr3YAGuJGqSNJTqTpPSF2YOM23Ivmznj+F1Z5ZqBH05/mLSosz2MlmLh8S8Sv/P9wi02r0FwX7PZGnpf/xPCs9rEuey2z/Gljxw61xK9Hg8sldNrlmI3INGpz2GyiN1tUQ9O0YupnlLz4V/P4b3kUVrt4OFhSbqFhMdZcjcbZwW47cNXg3Nz8SM4aRx7JZLT0tdA8wiR1VE/3A1g90eovgukiNfouce5n5DzNN0v87G99+nNqGfj2B5lLrFHHzQZhyhhb3UDBJqO/pUxihlZ8PSPqE30Vt989ZCYyoHh/IliXIjUBXFqw7k3VzqdIdxAbCdcz0WKN8J/fGM0syFYIiYCRCyVUdNqVZOc0cWyWQ4KVk0+iVZEZLPGkj+laHySXDrUj5VfDp6crnAh+K+2TM0xSPnjtUtWKzW0NwSOgctyRmwYKuTcCkIAu2itbaCnDtdE67PiswhG+JKGs/RHSahzMaJXBjcOKBhPeh3Z0K1Zr5XXtSV5metFcx+UubFdKeDDL0ztiudcsuA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(82310400026)(36860700016)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261021130227099003)(261022105027099003)(261026130827099003)(261022115727099003)(261026135527099003)(261021135927099003)(261021133027099003)(261009223027099003)(261022113327099003)(261026121527099003)(261021123027099003)(261022075727099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	9YrDcL/jTHRAfwwociab3shbGGRGL8H7JIX2+WGVbPZ4w3UUDiYgsRrNVzikcb8naMtLh9ZFIwIqM9Pg0Y0ooQqHIYcOKhQZ/y101ESx+9yim/haRECsuj9cd9glgI6OV/6ebV6xS0us6jNyHdkFJ4IJODxkh1BBbo2DVZcP1ZcJR6W7VXmkJYIyZrnMVuNNHTvTfk54SBi9TfJs6diwmDyCdr/jhdifD5/C1jci2HOwwxTLPkFwrSEqsG7uq04AWdO70GBb3UUt28ii7Q663LnhilOoa0hlWEZ3oswE+ENGYROghtYP78YCIkHTOtRjumJWgn7AUZDY2Gc6D2FbN5fRqOEcZG5MHrScllZxMvQKRrqTwI6I3bdN9oXe/ofJtcGNe3H/Hhyr5hAAPuN7vJ4lzvhF6tmKHiFZFj78FcaIYOp7h6QAYTPblk7XW2GO
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 11:10:13.6968
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2a687a87-05e3-4766-5fed-08df60e55148
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS8PEPF000000E0.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7611
 
-ionic_clear_pci() clears idev.dev_info_regs and unmaps BAR0 while
-lockless readers that only NULL-check it can still be running: the
-firmware status and heartbeat checks and the ethtool register dump. A
-PCI reset can unmap the BAR between their check and their read.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-The readers run in atomic context (the watchdog timer, and
-ionic_adminq_post() under adminq_lock), so protect the pointer with RCU
-rather than a lock. The pointer is __iomem and sparse allows only one
-address space, so the RCU accessors are open-coded.
+ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
+with hash_32() of the packet's destination address. hash_32() has no
+key, and an IPv6 address is first folded by XOR-ing its four words, so
+anyone who can send traffic through a fwmark LBLC/LBLCR service can
+choose destinations that all land in one of the 1024 buckets. Commit
+2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
+at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
+them.
 
-Reproduced on an AMD Pensando NIC, on a kernel with KASAN and lockdep,
-by holding ethtool -d between the dev_info_regs check and its read with
-a test-only kprobe module while a PCI reset ran, flushing the local TLB
-so the stale mapping faults: without this patch the read faults, with
-it the reset waits for the reader.
+A packet for an uncached destination walks its bucket twice: in
+ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
+svc->sched_lock. Once the cache is full no entry is added, so the same
+uncached destinations can be sent again and again.
 
-Fixes: a79b559e99be ("ionic: add FLR recovery support")
-Fixes: 219e183272b4 ("ionic: no fw read when PCI reset failed")
-Reported-by: sashiko-bot@kernel.org # Running on a local machine
-Reviewed-by: Brett Creeley <brett.creeley@amd.com>
-Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
+Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
+cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
+this patch for the "patched" rows). The service is fwmark-based with the
+usual "local 0/0" policy route, the cache is pre-filled with 24576
+entries, and each figure is the mean ip_vs_*_schedule() time over 2000
+new destinations:
+
+                   spread over buckets   all in one bucket
+  LBLC                     4.2 us              970 us
+  LBLC, patched            5.2 us              5.4 us
+  LBLCR                    6.1 us             1028 us
+  LBLCR, patched           6.3 us              6.6 us
+
+Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
+in softirq.
+
+Hash the whole address with siphash and a random per-table key, as the
+connection table already does.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- .../net/ethernet/pensando/ionic/ionic_bus_pci.c    |  3 ++-
- drivers/net/ethernet/pensando/ionic/ionic_dev.c    | 28 +++++++++++++---------
- drivers/net/ethernet/pensando/ionic/ionic_dev.h    |  1 +
- .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 10 ++++++--
- 4 files changed, 28 insertions(+), 14 deletions(-)
+ net/netfilter/ipvs/ip_vs_lblc.c  | 21 ++++++++++++---------
+ net/netfilter/ipvs/ip_vs_lblcr.c | 21 ++++++++++++---------
+ 2 files changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-index 5a73db2da64d..4a313e902fa0 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-@@ -220,12 +220,13 @@ static int ionic_sriov_configure(struct pci_dev *pdev, int num_vfs)
- static void ionic_clear_pci(struct ionic *ionic)
+diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
+index e1111c3b2721..949cb270664f 100644
+--- a/net/netfilter/ipvs/ip_vs_lblc.c
++++ b/net/netfilter/ipvs/ip_vs_lblc.c
+@@ -42,7 +42,8 @@
+ #include <linux/kernel.h>
+ #include <linux/skbuff.h>
+ #include <linux/jiffies.h>
+-#include <linux/hash.h>
++#include <linux/random.h>
++#include <linux/siphash.h>
+ 
+ /* for sysctl */
+ #include <linux/fs.h>
+@@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
+  */
+ struct ip_vs_lblc_table {
+ 	struct rcu_head		rcu_head;
++	siphash_key_t		hash_key;	/* hash key for bucket */
+ 	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
+ 	struct timer_list       periodic_timer; /* collect stale entries */
+ 	struct ip_vs_service	*svc;		/* pointer back to service */
+@@ -145,16 +147,16 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
+  *	Returns hash value for IPVS LBLC entry
+  */
+ static inline unsigned int
+-ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
++ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
++		   const union nf_inet_addr *addr)
  {
- 	if (ionic->num_bars) {
--		ionic->idev.dev_info_regs = NULL;
-+		WRITE_ONCE(ionic->idev.dev_info_regs, NULL);
- 		mutex_lock(&ionic->dev_cmd_lock);
- 		ionic->idev.dev_cmd_regs = NULL;
- 		mutex_unlock(&ionic->dev_cmd_lock);
- 		ionic->idev.intr_status = NULL;
- 		ionic->idev.intr_ctrl = NULL;
-+		synchronize_rcu();
- 
- 		ionic_unmap_bars(ionic);
- 		pci_release_regions(ionic->pdev);
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.c b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-index 90543c61c75e..2f0012bfcb30 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-@@ -410,7 +410,9 @@ int ionic_dev_setup(struct ionic *ionic)
- 	}
- 
- 	mutex_lock(&ionic->dev_cmd_lock);
--	idev->dev_info_regs = bar->vaddr + IONIC_BAR0_DEV_INFO_REGS_OFFSET;
-+	/* Pairs with READ_ONCE() in the RCU readers of dev_info_regs */
-+	smp_store_release(&idev->dev_info_regs,
-+			  bar->vaddr + IONIC_BAR0_DEV_INFO_REGS_OFFSET);
- 	idev->dev_cmd_regs = bar->vaddr + IONIC_BAR0_DEV_CMD_REGS_OFFSET;
- 	mutex_unlock(&ionic->dev_cmd_lock);
- 	idev->intr_status = bar->vaddr + IONIC_BAR0_INTR_STATUS_OFFSET;
-@@ -477,21 +479,17 @@ void ionic_dev_teardown(struct ionic *ionic)
- /* Devcmd Interface */
- static bool __ionic_is_fw_running(struct ionic_dev *idev, u8 *status_ptr)
- {
-+	union ionic_dev_info_regs __iomem *info_regs;
- 	u8 fw_status;
- 
--	if (!idev->dev_info_regs) {
--		if (status_ptr)
--			*status_ptr = 0xff;
--		return false;
--	}
-+	rcu_read_lock();
-+	info_regs = READ_ONCE(idev->dev_info_regs);
-+	fw_status = info_regs ? ioread8(&info_regs->fw_status) : 0xff;
-+	rcu_read_unlock();
- 
--	fw_status = ioread8(&idev->dev_info_regs->fw_status);
- 	if (status_ptr)
- 		*status_ptr = fw_status;
- 
--	/* firmware is useful only if the running bit is set and
--	 * fw_status != 0xff (bad PCI read)
--	 */
- 	return (fw_status != 0xff) && (fw_status & IONIC_FW_STS_F_RUNNING);
+-	__be32 addr_fold = addr->ip;
+-
+ #ifdef CONFIG_IP_VS_IPV6
+ 	if (af == AF_INET6)
+-		addr_fold = addr->ip6[0]^addr->ip6[1]^
+-			    addr->ip6[2]^addr->ip6[3];
++		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
++		       IP_VS_LBLC_TAB_MASK;
+ #endif
+-	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
++	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
++	       IP_VS_LBLC_TAB_MASK;
  }
  
-@@ -502,6 +500,7 @@ bool ionic_is_fw_running(struct ionic_dev *idev)
  
- int ionic_heartbeat_check(struct ionic *ionic)
+@@ -165,7 +167,7 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
+ static void
+ ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
  {
-+	union ionic_dev_info_regs __iomem *info_regs;
- 	unsigned long check_time, last_check_time;
- 	struct ionic_dev *idev = &ionic->idev;
- 	struct ionic_lif *lif = ionic->lif;
-@@ -600,7 +599,14 @@ int ionic_heartbeat_check(struct ionic *ionic)
- 			READ_ONCE(ionic->cmd_timeout) * 2 * HZ))
- 		return 0;
+-	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
++	unsigned int hash = ip_vs_lblc_hashkey(tbl, en->af, &en->addr);
  
--	fw_hb = ioread32(&idev->dev_info_regs->fw_heartbeat);
-+	rcu_read_lock();
-+	info_regs = READ_ONCE(idev->dev_info_regs);
-+	if (!info_regs) {
-+		rcu_read_unlock();
-+		return -ENXIO;
-+	}
-+	fw_hb = ioread32(&info_regs->fw_heartbeat);
-+	rcu_read_unlock();
- 	fw_hb_ready = fw_hb != idev->last_fw_hb;
- 
- 	/* early FW version had no heartbeat, so fake it */
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.h b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-index fc0bdacf04cf..644b5752f457 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-@@ -162,6 +162,7 @@ struct ionic_devinfo {
- };
- 
- struct ionic_dev {
-+	/* RCU: cleared before BAR0 unmap */
- 	union ionic_dev_info_regs __iomem *dev_info_regs;
- 	union ionic_dev_cmd_regs __iomem *dev_cmd_regs;
- 	struct ionic_hwstamp_regs __iomem *hwstamp_regs;
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-index 0cbe2f437a61..2e14343df52b 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-@@ -91,6 +91,7 @@ static int ionic_get_regs_len(struct net_device *netdev)
- static void ionic_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
- 			   void *p)
+ 	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
+ 	atomic_inc(&tbl->entries);
+@@ -177,7 +179,7 @@ static inline struct ip_vs_lblc_entry *
+ ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
+ 	       const union nf_inet_addr *addr)
  {
-+	union ionic_dev_info_regs __iomem *info_regs;
- 	struct ionic_lif *lif = netdev_priv(netdev);
- 	struct ionic_dev *idev;
- 	unsigned int offset;
-@@ -99,12 +100,17 @@ static void ionic_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
- 	regs->version = IONIC_DEV_CMD_REG_VERSION;
+-	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
++	unsigned int hash = ip_vs_lblc_hashkey(tbl, af, addr);
+ 	struct ip_vs_lblc_entry *en;
  
- 	idev = &lif->ionic->idev;
--	if (!idev->dev_info_regs)
-+	rcu_read_lock();
-+	info_regs = READ_ONCE(idev->dev_info_regs);
-+	if (!info_regs) {
-+		rcu_read_unlock();
- 		return;
-+	}
+ 	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
+@@ -356,6 +358,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
+ 		return -ENOMEM;
  
- 	offset = 0;
- 	size = IONIC_DEV_INFO_REG_COUNT * sizeof(u32);
--	memcpy_fromio(p + offset, lif->ionic->idev.dev_info_regs->words, size);
-+	memcpy_fromio(p + offset, info_regs->words, size);
-+	rcu_read_unlock();
+ 	svc->sched_data = tbl;
++	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
+ 	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
+ 		  "current service\n", sizeof(*tbl));
  
- 	offset += size;
- 	size = IONIC_DEV_CMD_REG_COUNT * sizeof(u32);
+diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
+index dfb5bf83750d..61df7b323c3f 100644
+--- a/net/netfilter/ipvs/ip_vs_lblcr.c
++++ b/net/netfilter/ipvs/ip_vs_lblcr.c
+@@ -41,7 +41,8 @@
+ #include <linux/jiffies.h>
+ #include <linux/list.h>
+ #include <linux/slab.h>
+-#include <linux/hash.h>
++#include <linux/random.h>
++#include <linux/siphash.h>
+ 
+ /* for sysctl */
+ #include <linux/fs.h>
+@@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
+  */
+ struct ip_vs_lblcr_table {
+ 	struct rcu_head		rcu_head;
++	siphash_key_t		hash_key;	/* hash key for bucket */
+ 	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
+ 	atomic_t                entries;        /* number of entries */
+ 	int                     max_size;       /* maximum size of entries */
+@@ -308,16 +310,16 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
+  *	Returns hash value for IPVS LBLCR entry
+  */
+ static inline unsigned int
+-ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
++ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
++		    const union nf_inet_addr *addr)
+ {
+-	__be32 addr_fold = addr->ip;
+-
+ #ifdef CONFIG_IP_VS_IPV6
+ 	if (af == AF_INET6)
+-		addr_fold = addr->ip6[0]^addr->ip6[1]^
+-			    addr->ip6[2]^addr->ip6[3];
++		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
++		       IP_VS_LBLCR_TAB_MASK;
+ #endif
+-	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
++	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
++	       IP_VS_LBLCR_TAB_MASK;
+ }
+ 
+ 
+@@ -328,7 +330,7 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
+ static void
+ ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
+ {
+-	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
++	unsigned int hash = ip_vs_lblcr_hashkey(tbl, en->af, &en->addr);
+ 
+ 	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
+ 	atomic_inc(&tbl->entries);
+@@ -340,7 +342,7 @@ static inline struct ip_vs_lblcr_entry *
+ ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
+ 		const union nf_inet_addr *addr)
+ {
+-	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
++	unsigned int hash = ip_vs_lblcr_hashkey(tbl, af, addr);
+ 	struct ip_vs_lblcr_entry *en;
+ 
+ 	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
+@@ -518,6 +520,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
+ 		return -ENOMEM;
+ 
+ 	svc->sched_data = tbl;
++	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
+ 	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
+ 		  "current service\n", sizeof(*tbl));
+ 
 
--- 
-2.43.0
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261223-ipvs-lblc-siphash-059070ac322e
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
 
