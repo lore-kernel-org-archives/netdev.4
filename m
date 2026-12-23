@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000781;
-	b=SCqic2IVo9K6fNm74DfmevWOAzTSxHospdKbx0xJGAhlWwV075X6z1X4ZwxeOJIPcAZI
-	 oE0kRqzSxxtLACUbSAHtzAaW5+rVAaqWnZTOarXaYSqJS4Fpo20jHvExHYHPohMEnGT9x
-	 RojD3SoGThXTgFYkBzi2XrCcqNkyv8f+1PoVTPW0PNKmcf4yVzIr+OWFB/Uq+sujD+HAT
-	 lFGhpSBu3ZqbABzRd1w/hXofdUjhg4Z+6ORYxn3zFWwSgI47Wu8x1e3h6xFxJpBdKNG5B
-	 2w6SSsey1353pyMxQaxr302k1iRLySRIdzNgbvi14aXtXYIznFjgZIoVmb8ReY423FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000781;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7XTJeG3MohZqFFIq0C/Ub9L2H/upXBki3SRae3TMbzg=;
-	b=cVeiGZPgy71ZULPRONYrnudAUw+qift4acbDQALdS7G9OMLx7Dk8qzA5bZVshwUpof8m
-	 w7SpNHWm21rb8byoI2nTS0WelZ3MdXtnEDemv/L1ZTlpZCnNWXjLOEcdVQrgDlLyC6yF0
-	 mTiPWbmi6qvo6CKy3mGQavC0bLXAxJBdKzHXQAXqBBq+Wu1az2Vi5WbvLM1Qlfu0NJgGm
-	 8I776JJCPTgYoCkru9VD5VoxhVBcNhYUK/soFJuLkmF6WnQT6hL0DM47ohBYz7TnOGQHp
-	 IM/Al02ezmQjtSQ2swLRjHnH3QoDL0HtR/TO8Xi5tvFfkqfN7qSCUYxlPmVSlrRlmSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgeGelOn;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798001256;
+	b=hGklmwC8UGlmviIoyCtGKOogqfyRoh5rTKSNPwRiDCMW9s1cE9INV2DU7VMtCP6guSHQ
+	 w0a+3w9M7mgtsIgumRArU80R8nJTW22eDgIaepl5xZNMSlb/K75EbuxTC+lNdM3dZkg0k
+	 +OJk9mYl0oLtl2CR5SiNjwNUjA5vvuluwY0MV97b06x2A8xyxqUHVSJonxmy+m8zxdrS4
+	 x7HVPaefYuEQeJJGyXKPiFoT+IgtROh+1T8kq4R2QRSSguuekw3ZEgYyS8Oc6MNqLA5Kp
+	 DptRBZznLHR2m8iXuyjfOhuJ5WGb1P84Rc02TG63d8/thsXsDwAC3orNz8UvFwpRl0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001256;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9esVMmO+RluE5Y8KegsatoqUYp/YRC83QPdwSCqAP6s=;
+	b=o1QZW0izMQLtxrs82a4YlCORDykmHwfzOpCP9VLv2DX3/3n/H9b+66W31fEU/2LXgs3m
+	 qmFz2+wkWGJWcCpjG5+mcaEn/51NLvV+mLpxyUDSxV0AbH7wOyyQNlV0TqtKhnd0Dh1PC
+	 Tv239Jh8WGU5125X3REaVfkq/gJ/M1TT/BKt3VGavzzj3CpJJwSh+CbWY5jBPRaGsqMd6
+	 ykdgxDbEduXZfqCzPWr+SrLKDi5G2u9X+FTv0oML+zilnWg05Il0HV4agBJiQWyttvrDs
+	 byIXdvpv3lY+p63tTCtqx3kXbRt74WIRAwSbS25os/wipIPBublwdqmuFtUE11KIreg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7A923bc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29250606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8CF606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgeGelOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 226361F000D9;
-	Wed, 23 Dec 2026 04:39:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7A923bc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798001256;
+	b=EBGwyNaSBY3iMmD6bp/g0/qUKLWOr4yXMd6Mmin0ze9v9RzjK3xEnmRDT53BKhIM4fBJ
+	 aDbIp6Nz45wPWOwR35jp3It3fU66l5MeA6wMiHrne3qA9CStFmqibbhzNgnOsR3wByH8S
+	 7K7LdPlIOw1N7eN+nLcguDD2d0eNVgO9vnhmuTJJAvocWJYwmQQWQSOvVs1sU/a3FUqOA
+	 Y4I7duXeyyVr7nP1TVBqzuFfB5huf6GdktM8hT4+KUpj4vmnSK+TRZuniarv/LKHvbTxs
+	 leCKoGAYrxbO0DACsPE6Gejkkpb4DDGIKwSYc1J/MKMTj5m4lpJVvgwxEzdLwt04O7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798001256;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9esVMmO+RluE5Y8KegsatoqUYp/YRC83QPdwSCqAP6s=;
+	b=ArhE9z0madN2kb7Y5hxJvpQKwkNtwZKV6g0GjSgymREzvAVja3ge0Eu/NY/kkXvi2vBm
+	 zuMrbOymfiTLwqUw5UZMT+6wyaDZkhmQRggwzfscLvF5LjxWu0EAq0MAw6eaRUsf6hudb
+	 wKlfOQlxrV+pUqKns2mV+0etkVSobeXtFSndGlPm0nbbWGZCpOrfuqaHXw40T5t/tfneR
+	 sVhZdagnamoegpiyOzB+LirhSsfi+dD1d2zX1hX49nYjqQKXQf14uxMwSyVHl28A6wp4T
+	 XrpBPpcJ0RJsf2PNWPnnG48vr5VNo9W5qqbdTxIToCsOtqhUmXJtb2aNaXD69Wu4c0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6CBD01F000D9;
+	Wed, 23 Dec 2026 04:47:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000780;
-	bh=7XTJeG3MohZqFFIq0C/Ub9L2H/upXBki3SRae3TMbzg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TgeGelOnGsjbkYOnGF7TE6DQ7Mf71TFuKlyj6J+rbjLcq1zJXbBqJLKNjiObOQWvX
-	 vHU6WaoorjpEkKHzLijYboiux5/iRSXyJgfFFybySus5XrLY0hfAppIn+O3V92p0vs
-	 22dzSmwJx+V6+ooe6M/X/sCgsf714nO7+KHEQq0vx1NxgWezWOlx0ZWgKsErklG/Uf
-	 VH+zgbH4IsoPDu/C9NBfmP+FNuY6Y6cJHUq5rU9HANazmQ7QErcrvpRWNCH4Np78UZ
-	 Q3/WIjRr6rSGz8tTzVb6+vSJRKSxoqDFq4xHUTKOW7lkPzNEgrQzIzHxcBWuqmVQNi
-	 oveBeyzpLETOw==
-Subject: Re: [PATCH net v2] net: phy: air_en8811h: keep CKO state per PHY
- across MCU restart
-From: netdev-bot+sashiko@kernel.org
-To: czaja52@gmail.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, lucienzx159@gmail.com, bjorn@mork.no
-Date: Wed, 23 Dec 2026 04:39:39 +0000
-Message-ID: <179800077964.179043.4856325321946133731@kernel.org>
-In-Reply-To: <20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com>
-References: <20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798001256;
+	bh=9esVMmO+RluE5Y8KegsatoqUYp/YRC83QPdwSCqAP6s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=F7A923bc3zRtOMayNCFkORTbHS7YoSYXm540b7uige4S4p8wA6m1C6V/QtecaKU3P
+	 MW7s6NWWbCgitxtRYB0YM4oYQsS2j7MTg2vwklXp3cEZs8TCiA1Ww1nCnHQFnH8E8n
+	 ahqJ2Bmu/QSdIVHA1XW2Aa1w2AGN6a5tu9SZR9AB7MTLEI7xZ9Bn0ydeK2WkkRFiYt
+	 VUfW0egyRNdKd/MKJbUcoivcpBHG8mLXzUuebUhscLjdgXImq7tdk50ngPuPiHuoI5
+	 EZJ9UF44UGkeC76SiGqT5tz41cmAoGe+Be8x32l2CunjXmt1CE5P4DYuqCKyYp+wrb
+	 rpKbCn8nQhCkg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C619B56DBA;
+	Wed, 23 Dec 2026 04:47:34 +0000 (UTC)
+From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
+Date: Tue, 22 Dec 2026 20:47:18 -0800
+Subject: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer is
+ pending
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,237 +83,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
+X-B4-Tracking: v=1; b=H4sIAFVSK2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyND3eKS3NzE5Pik0qLiEt2UVCOLJHOzNMsUc0MloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loA6W5dh3AAAAA=
+X-Change-ID: 20261221-stmmac_burst-de28b76f9d71
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Sasha Levin <sashal@kernel.org>, Johan Alvarado <contact@c127.dev>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Charlie Jenkins <charjenkins@tesla.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798001254; l=3778;
+ i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
+ bh=PM/qFV2uidaNdi7GyVj8d9xnfZ6K57x6p1Db4fNU288=;
+ b=mWDThlkgc3h8eAVQSJy6j156cxI5uQ6E8VkZFhQkMrLgIyn0C3DZp7OfmzLWMnNbnaodK9fHX
+ 6Aiogqz3/q7CY0Z4jpyg2y3rEyK07NM0i+Lg7aJ0OQq7GF5nVUneouq
+X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
+ pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
+X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
+ auth_id=1484
+X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
+Reply-To: charjenkins@tesla.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+From: Charlie Jenkins <charjenkins@tesla.com>
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3
+Commit d21a374995df ("net: stmmac: raise TX completion interrupt at the end
+of an xmit burst") sets the IC bit on the last frame of every xmit burst.
+Traffic that is sent one frame per xmit then gets an IC on every frame and
+tx-frames coalescing no longer has any effect. Without coalescing, these
+extra interrupts can start starving other processes.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+If the TX coalescing timer is already pending, a TX clean is guaranteed
+within tx-usecs, so the end-of-burst IC is not needed. Only set it when the
+timer is idle. A frame sent after an idle period will complete immediately.
 
-- [Medium] A concurrent clk_enable() on the CKO clock can be lost because
-  of a check-then-act race in the new config_init code.
-- [Low] The new comment "Start from the state the bootloader left CKO
-  in." in an8811hb_clk_provider_setup() and en8811h_clk_provider_setup()…
-- [Low] In an8811hb_clk_provider_setup() (line 961) and
-  en8811h_clk_provider_setup() (line 1054), the new assignment…
-- [Low] In en8811h_config_init() (line 1348) and an8811hb_config_init()
-  (line 1308), CKO is gated again after the MCU restart by calling the…
+Fixes: d21a374995df ("net: stmmac: raise TX completion interrupt at the end of an xmit burst")
+Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+---
+On my hardware with a udp/tcp mixed workload:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch now
-  makes these callbacks the only place CKO state is tracked.
+                               pkts/irq   pkts/ic
+  Before d21a374995df           24.20      24.41
+  After d21a374995df            2.22       2.11
+  After this series             8.23       6.18
 
---
+Before commit d21a374995df ("net: stmmac: skip end-of-burst TX IC while the
+TX timer is pending"), the IC rate was close to the default tx-frames
+setting of 25. After it, every burst raises its own interrupt, one for
+every ~2 packets here, and one per packet for traffic that is never
+batched.
 
-net: phy: air_en8811h: keep CKO state per PHY across MCU restart
+This series is a middle ground. Packets sent while the TX coalescing timer
+is already pending are coalesced, while a packet sent after an idle period
+still raises an interrupt and completes promptly.
+---
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-This commit removes the system-wide clk_save_context() and
-clk_restore_context() calls from the PHY suspend and resume callbacks. It
-also drops the save_context and restore_context clk ops. The driver now
-records the CKO state in the .enable and .disable ops, reads the initial
-value from the hardware when the clock is registered, and gates CKO again
-in .config_init() after the MCU restart when it should be off.
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 296ada1990f90..2b6c91dae3b71 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
+ 	return ret;
+ }
+ 
++static struct napi_struct *stmmac_tx_napi(struct stmmac_priv *priv,
++					  struct stmmac_tx_queue *tx_q)
++{
++	struct stmmac_channel *ch = &priv->channel[tx_q->queue_index];
++
++	return tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
++}
++
+ static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
+ {
+ 	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
+ 	u32 tx_coal_timer = priv->tx_coal_timer[queue];
+-	struct stmmac_channel *ch;
+ 	struct napi_struct *napi;
+ 
+ 	if (!tx_coal_timer)
+ 		return;
+ 
+-	ch = &priv->channel[queue];
+-	napi = tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
++	napi = stmmac_tx_napi(priv, tx_q);
+ 
+ 	/* Arm timer only if napi is not already scheduled.
+ 	 * Try to cancel any timer if napi is scheduled, timer will be armed
+@@ -4707,7 +4713,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		set_ic = true;
+ 	else if (!tx_coal)
+ 		set_ic = false;
+-	else if (!netdev_xmit_more())
++	else if (!netdev_xmit_more() &&
++		 (!hrtimer_active(&tx_q->txtimer) ||
++		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
+ 		set_ic = true;
+ 	else if (tx_packets > tx_coal)
+ 		set_ic = true;
+@@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		set_ic = true;
+ 	else if (!tx_coal)
+ 		set_ic = false;
+-	else if (!netdev_xmit_more())
++	else if (!netdev_xmit_more() &&
++		 (!hrtimer_active(&tx_q->txtimer) ||
++		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
+ 		set_ic = true;
+ 	else if (tx_packets > tx_coal)
+ 		set_ic = true;
 
-> diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
-> index 81aa9df08deec..84d5612490983 100644
-> --- a/drivers/net/phy/air_en8811h.c
-> +++ b/drivers/net/phy/air_en8811h.c
+---
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+change-id: 20261221-stmmac_burst-de28b76f9d71
 
-[ ... ]
+Best regards,
+--  
+Charlie Jenkins <charjenkins@tesla.com>
 
-> @@ -894,10 +893,17 @@ static int an8811hb_clk_enable(struct clk_hw *hw)
->  {
->  	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
->  	struct phy_device *phydev = priv->phydev;
-> +	int ret;
-> +
-> +	ret = air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
-> +					  AN8811HB_CLK_DRV_CKO_MASK,
-> +					  AN8811HB_CLK_DRV_CKO_MASK);
-> +	if (ret < 0)
-> +		return ret;
->  
-> -	return air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
-> -					   AN8811HB_CLK_DRV_CKO_MASK,
-> -					   AN8811HB_CLK_DRV_CKO_MASK);
-> +	WRITE_ONCE(priv->cko_is_enabled, 1);
-> +
-> +	return 0;
->  }
 
-[Severity: High]
-This isn't a bug introduced by this patch, but this patch makes these
-callbacks the only place the CKO state is tracked. Can they sleep in the
-context they are called from?
-
-an8811hb_clk_enable() and en8811h_clk_enable() both reach the MDIO bus
-mutex. So do the matching .disable and .is_enabled ops:
-
-air_phy_buckpbus_reg_modify()
-  phy_select_page()
-    phy_save_page()
-      phy_lock_mdio_bus()    <- mutex, then MDIO I/O
-
-The clock framework calls these ops with enable_lock held, which is a
-spinlock taken with IRQs disabled:
-
-drivers/clk/clk.c:clk_core_enable() {
-    lockdep_assert_held(&enable_lock);
-    ...
-    if (core->ops->enable)
-        ret = core->ops->enable(core->hw);
-    ...
-}
-
-clk_core_disable() runs under the same lock. clk_disable_unused_subtree()
-also calls .is_enabled and then .disable between clk_enable_lock() and
-clk_enable_unlock().
-
-include/linux/clk-provider.h documents .enable, .disable and .is_enabled
-as callbacks that must not sleep. Should these MDIO-backed gates be
-implemented as .prepare, .unprepare and .is_prepared instead? Those run
-under the prepare_lock mutex.
-
-[ ... ]
-
-> @@ -967,6 +957,9 @@ static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
->  	init.num_parents = 0;
->  	hw->init = &init;
->  
-> +	/* Start from the state the bootloader left CKO in. */
-> +	priv->cko_is_enabled = an8811hb_clk_is_enabled(hw) != 0;
-> +
-
-[Severity: Low]
-Is this comment accurate? By the time an8811hb_clk_provider_setup() runs,
-an8811hb_probe() has already loaded the firmware and started the MCU:
-
-an8811hb_probe() {
-    ...
-    ret = an8811hb_load_firmware(phydev);
-    ...
-    /* mcu has just restarted after firmware load */
-    priv->mcu_needs_restart = false;
-    ...
-    ret = an8811hb_clk_provider_setup(&phydev->mdio.dev, &priv->hw);
-    ...
-}
-
-an8811hb_load_firmware() runs an8811hb_mcu_assert(),
-an8811hb_mcu_deassert(), EN8811H_FW_CTRL_1_START, the firmware download
-and en8811h_wait_mcu_ready(). en8811h_probe() follows the same order:
-en8811h_load_firmware() runs before en8811h_clk_provider_setup().
-
-The new comment in .config_init() says that restarting the MCU turns CKO
-back on. If that is true, this reads the firmware default after the
-restart, not the bootloader state. In practice cko_is_enabled will almost
-always start at 1, and a bootloader that left CKO gated is not honoured.
-
-Leaving CKO on by default seems fine, and it matches the behaviour before
-6b9c9def95cb. Could the comment in both provider setup functions be
-changed to describe what is actually read?
-
-[Severity: Low]
-Should a failed read be handled here? When air_phy_buckpbus_reg_read()
-fails, an8811hb_clk_is_enabled() returns its negative errno. The != 0
-conversion turns that into cko_is_enabled = 1, and probe continues.
-
-Other pbus accesses on the probe path propagate their errors and abort
-probe, for example the AN8811HB_HWTRAP2 read in an8811hb_probe().
-en8811h_clk_provider_setup() has the same conversion.
-
->  	ret = devm_clk_hw_register(dev, hw);
->  	if (ret)
->  		return ret;
-
-[ ... ]
-
-> @@ -1314,6 +1301,12 @@ static int an8811hb_config_init(struct phy_device *phydev)
->  		priv->mcu_needs_restart = true;
->  	}
->  
-> +	/* Restarting the MCU turns CKO back on. Keep it off if the clock
-> +	 * framework has disabled it.
-> +	 */
-> +	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
-> +		an8811hb_clk_disable(&priv->hw);
-> +
-
-[Severity: Medium]
-Could a clk_enable() on the CKO clock that runs at the same time as
-this check be lost?
-
-an8811hb_config_init() and en8811h_config_init() are called from
-phy_init_hw(). Neither holds a lock that the clock framework also takes.
-The framework serialises .enable and .disable only with enable_lock. The
-MDIO bus mutex covers each read-modify-write on its own, not the
-check-then-disable sequence.
-
-Here is one interleaving, starting with CKO disabled
-(cko_is_enabled == 0):
-
-CPU0: an8811hb_config_init()
-        READ_ONCE(priv->cko_is_enabled) returns 0
-
-CPU1: clk_prepare_enable(), enable_count 0 -> 1
-        an8811hb_clk_enable()
-          sets AN8811HB_CLK_DRV_CKO_MASK
-          WRITE_ONCE(priv->cko_is_enabled, 1)
-
-CPU0: an8811hb_clk_disable()
-        WRITE_ONCE(priv->cko_is_enabled, 0)
-        clears AN8811HB_CLK_DRV_CKO_MASK
-
-The framework now has enable_count == 1, but CKO is gated in hardware.
-Since cko_is_enabled is now 0, every later config_init keeps it gated.
-
-This matches the setup the patch is meant to fix: a second chip is
-clocked by CKO, and its driver can enable the clock while a port is
-being brought up. Is there anything that serialises these two paths?
-en8811h_config_init() has the same sequence.
-
-[ ... ]
-
-> @@ -1348,6 +1341,12 @@ static int en8811h_config_init(struct phy_device *phydev)
->  		priv->mcu_needs_restart = true;
->  	}
->  
-> +	/* Restarting the MCU turns CKO back on. Keep it off if the clock
-> +	 * framework has disabled it.
-> +	 */
-> +	if (IS_ENABLED(CONFIG_COMMON_CLK) && !READ_ONCE(priv->cko_is_enabled))
-> +		en8811h_clk_disable(&priv->hw);
-> +
-
-[Severity: Low]
-What happens if this register write fails? en8811h_clk_disable() is a
-void clk op, and it drops the return value of
-air_phy_buckpbus_reg_modify():
-
-static void en8811h_clk_disable(struct clk_hw *hw)
-{
-    ...
-    WRITE_ONCE(priv->cko_is_enabled, 0);
-
-    air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
-                                EN8811H_CLK_CGM_CKO, 0);
-}
-
-The MCU restart has just turned CKO on, so if the write fails, CKO keeps
-running. config_init can still return 0, and both cko_is_enabled and the
-framework's enable_count say the clock is gated.
-
-The other buckpbus accesses in config_init check and return their errors.
-Could this path call air_phy_buckpbus_reg_modify() directly, or use a
-helper that returns int, instead of reusing the void clk callback?
-an8811hb_config_init() has the same pattern.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-en8811h-cko-v2-1-0f43d974d4d8%40gmail.com
