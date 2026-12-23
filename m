@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991484;
-	b=pU+35rvupJlupmpzZGaTfrHICvexxrTmLpY+jsjeT9P6BRduWJrlDZuSB5ojujhcLZMT
-	 TzyiCIqZ1kTqx6EVrPrI3gHUdUgEcVM1K1825JmBalAQcUipF1gbIWaC9Gv4+kfbl7xgO
-	 WAl40vmV/hMmwdpZYtatXpFx7HsfT5FPuJPRh2g8/Voh91QXzpHMDjDmAZ4/mBZOCHezy
-	 wPV85mLgXgRnHKU7qSy3/AbS+Z6Cf0kWabxWQ5eY4H19nYmZP13TKdvIxS26frhY9F0Tv
-	 PVB8XuuxCudohJJlrkqQUGUFAtpwt2lpUGzMx7TjYPc3Nkzvu1454tdUl2GZV4veKKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JF1LT508giwg9QClthOSEVI533dTWwY7m9yq4tWLHdg=;
-	b=GJCTVjLzy27u0+K9M+CT/qF0L2Cv/he6DmaJyRFU95Rk70nMiP2GRZab57Kebvf9H3S8
-	 2YarPmRkCrxKsCTmBGBjeHkWKoqT+p6R3PyLMNEc4psGeDZiMoZOnU5NpidkV94A9NbHa
-	 bWtUlEQACy3IdVw7F+gKwcS6o+qYjNZVGtbya/XwrGvg3z5zqUs0vwTzltrF5nfJmoklq
-	 cRrFgk0iK8QvOwUZrZhNguQrkuTqCTnca7NbROnF2jlnZ/uq+wEYrOk55h5ct/qfnz3Un
-	 YqK6cfdRC6LodzpZS142MQta+/xz5ZCSi+rCvHaoWDsvv9EmXHwQ7XejbXQG4fAJ22g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MEl+0R4i;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797991612;
+	b=IK6Sz/ncqQQ7eoo1QpyGN2SsX5KK4g09f1VeURxyXR6y8n1J6uNPQhe3y9wcwCege2VX
+	 amHHY+5BpXdRDcGSX/JDfyTh/TiA3EjDoyd1t/rmHTBTsdCOTDELHVROOUCAkFLRZJW69
+	 0k+Cy1mj13HSFaaFZL5NYsD1DbhMokdxVkxkSEWgHv548efUptg87Og05KCIhqFDApCXS
+	 OAiNSaMg+uxcDaH8iDbZAbJ/f14scrAbiIjVtuRh8jD4zhbbaBXjw74lmUStGrtZsD3YM
+	 n3RDHDSLyxfnoYQRicEx4HM2MR/nC33doqQoAAxqnE0mldKz/CohbBQDLF+WzB+g0VQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991612;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tHUQWYY2D2mo0N8CWyUxjLN43OZT0EjJc7xJXRRqSjA=;
+	b=LcZ9Ks+6pACZuCjtDxVN4Nnc6GOXH4A5HqKptxPc168jypZsK5Pt14bm96CBahFDB9ix
+	 CQHa0Dy62snVwPxAwiwkszLJoWYuFK9CBC8r4MYOk/Xvepj0zNghpzIpiLvwlvRYEJMKd
+	 KSkto600pKgCTYc83ANMxi8sZxcTrOgu22y6J+Nvtnz8VBu4IwIGy0/16YCmrYpi5vJcz
+	 yzxH6JyrQv+bY6dbgA/Ik8ulDrEltRgCjFrbkRFp21UqeLtxSUDoYNQKSx4L1cL23SRKL
+	 4Hmdy4aByjaQfuTMxY9v1Rz4zPaNIITYwiaRBpdBuv+cZITWZ2F24BwA45cvUyuOmsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=D8eaIR13;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.14
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012014.outbound.protection.outlook.com [52.101.53.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC672606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC672606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BED606A339;
+	Wed, 23 Dec 2026 02:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BED606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MEl+0R4i
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f72cbf9d45so10671035ad.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:04:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797991483; x=1798596283; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JF1LT508giwg9QClthOSEVI533dTWwY7m9yq4tWLHdg=;
-        b=MEl+0R4iE+k558r6DmtaUWP7ax8yXelZIgTUB94TofoPb7kZF17v9ETwa0Ug3KA/Vk
-         YzJXUGnpDhb/DAS/ZQcr7as95YDCIiwY+HfxgEP4f1JJ0M5nh0r+JwzG43sf3Kq1Urhh
-         mC2z+4pixd43BdPkDaWU8PqozLP6g3y03T82EczyfntRXny+FCyePUDJSLDxaMOnuriD
-         o7qJ1qnQkRVyGvMoX4hwKr73W/du6SN1OXSpKYmO8LZtTW11W5Wq6wCxWrRQuZAMuosN
-         hD+AjYjNcdcPFdR0aU5VoMU845RXezpMm7yFDlgMjVD3utQjIYFX/47QQ3lWGvLfAPEK
-         +/oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991483; x=1798596283;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JF1LT508giwg9QClthOSEVI533dTWwY7m9yq4tWLHdg=;
-        b=SZskwQRDbr7CCk7WSwS4Jz+ntVDFbk4e9CDRLpVwiafv5srX9vSdBALRslQV/kWBth
-         yOGN+QCUduEc/UAy3ecKqNhT1ZADVVOAHY7kNFGZxabtponfcrz4KPxAtXui1/DegzKO
-         ZSJBh+lozGp/ZXUzWwPk3XCS0Xnq8hqapRNDPu0/yyDcrm9nn+w/vpCMFk3/ZaMNUDwz
-         SfoP60eTrhqwlKXUumXltEJCIRd4CGN8rXAbXpNiRnKfiRisZcqczHRwBNqB9Vf8rEar
-         Y5SV/sbW17zdmAKCL+URS3YbWZAhlND/qzYu9NGDkOB9fbh4hBDEursy+7rfG7G2Y26L
-         i41g==
-X-Gm-Message-State: AB4q+uHhNdy9phADFf87Qn57DooL3vq1D+7vuQy32BOPQW6TxGrwq2UD
-	2SXeNg/F0/eyRXBSD490v+aE2lxFV21VxrB+G2qVDHc7TdNoILp9ocReqlXpDfgK14WMI0ys
-X-Gm-Gg: AZFdTZda7zb6Asluo8kS0Q56zwqbcROkuc4/o1LdLIJsvqiGDKrs9bQfTT6Lk91Opcb
-	7osb8hC9OoTJhM42eNKW7h6NS0pTyC3VOOYp7NjpDBOIwFXSgf4WWNKqQu4Reb6UcqEmF8G6smD
-	5DK6wXIRHSKyhb+KRx/2+RA7AUXByWJOP449063Kk9PBClCGMkOsn+01HjFRB0O0+DUcm5Rc5sn
-	p5f2yjv/ECObzniRYP9uUK0KfeeiVyUB9LHXHSPRojPrLCC/ubAZKUcga+YT/cBWnKSv24z90/w
-	29nBoUZ9XDqetQxV1v66plVyXd98anAA6DmOnQvFr/3JG8C+pEcHDPu9/rYA5gCc/+/pCIZK4CR
-	TnEdl+3ILdxb4o40E4El3X18ZFcfJCOrje3Y/tqlwMb04mTQ2afWd6YvOhWQO2I36DATm6jXynH
-	k3i+vLkiqBdd6g9Zdjl3uwCtyJxcDXhK8filFFQQcKWJbT1Uw1WuN84wphQ3cXgC0UmWHjQLO8/
-	8JDP5lisrg1erKaHnwRAJBCg5gSx0m3u04TcfjBcYLNpG1J6kBoaVSWuxnkZ6pSUgjMHEiI2SCK
-	5FGZkY03ZszqlsNdW267W2bjySjpcRBdap7LPSzwMEMtdsFZlOSiN4gElzuTMOIowMgmSXVhMnZ
-	4+iszHOAFGqmmaq5IUR5VRkdRbvXFP0aHtm8lI/9cPNCF9PHOgUsosyDrC52CyOEhahWJ2iOk0w
-	IcjYlMcX4=
-X-Received: by 2002:a17:903:1a4e:b0:2f5:4756:5aa8 with SMTP id d9443c01a7336-2f77210f67bmr30588145ad.23.1797991482964;
-        Tue, 22 Dec 2026 18:04:42 -0800 (PST)
-Received: from DESKTOP-4GB49L2 ([124.70.231.58])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f752673088sm47426125ad.8.2026.12.22.18.04.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:04:42 -0800 (PST)
-From: Qipeng Ding <goodmandqp@gmail.com>
-To: netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shuah@kernel.org
-Subject: [PATCH net] selftests: net: propagate arp/ndisc test failures
-Date: Wed, 23 Dec 2026 10:03:56 +0800
-Message-ID: <20261223020359.543-1-goodmandqp@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=D8eaIR13
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aZJlZwiui+HkDZ3nXYW2aoQAR77WEO5JTi8ZZS+GJPf4LY4JyaeBtmUrQRbDTzOCfbIZtNTZNhaBI6gH0sHf7k3QrH9Fua73ZNpTZhp206R7X2KQbs1mdDSFw0TmLakpTjShEe4Pr2Ms2Xe+s3X60VGfO6VAgTk9itEoEmvt9ZIoAk4vDwpPAdJnx1leLNSm3oU7eWL0Dxl2WxFyUIhVoeYrSlYNyEWPLaLulWUQFpAVxj9y0vxPz3tADpse9u16Q8h2Vq3tWDIqFTtr3M3CnklO+FclOql+eNOgW9GKmXqNRrc/WzEXcaeWXI0W7F9FPiM84wYyzYHhwpykE+Xwog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tHUQWYY2D2mo0N8CWyUxjLN43OZT0EjJc7xJXRRqSjA=;
+ b=On00zK+5WV1WpCGg7hOjIfD95dbHPvoa7KiRzle8tVUhc32m/vU5ldPXeKC/grCYlvhkMwEVI8GFF7TFm/xhzFF4svUs0kAC9FGD4rGJL9HW5O8K/4YY5jzDEZIawwJ1xb88V63B3SV/mddaMATU0eY26qYxUQUKE8Lkyhpdwp0HS4XtwD7r7HXRY57wzY74UtJYMcAzGlW8wyfpMFn8Re1J39jtcwS7/dPTGobkGROr/iwE/DuBvEJjWlQpiDG+m92b34M1DEOCZLOvX8+YjcoyZemyZ5nASHtrMs4V+P8SHltdGekabzpWZGpRoQeCbN8WSarRWt3xK3Far4TEYA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tHUQWYY2D2mo0N8CWyUxjLN43OZT0EjJc7xJXRRqSjA=;
+ b=D8eaIR13xLugfqfGkDv+n+8D2ykHrbn9wo05eEHz/PYw99WgkKj5EWintq1zfklTk956ofWWFQukDZ/yxh8A7fv6KYzYFrll5i/MQKYzXet6RCglI3rsZoM1iiio+IPXNOUeP/NFjts9GwR3mnANN+x7gihyF0KhfxGENBp9Kzo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6) by LV4PR03MB8282.namprd03.prod.outlook.com
+ (2603:10b6:408:2d8::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Wed, 23 Dec
+ 2026 02:06:49 +0000
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 02:06:49 +0000
+From: chunjie.zhu@citrix.com
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chunjie Zhu <chunjie.zhu@citrix.com>,
+	xen-devel@lists.xenproject.org,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Wei Liu <wei.liu@kernel.org>,
+	Paul Durrant <paul@xen.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu and Paul Durrant to CREDITS
+Date: Wed, 23 Dec 2026 10:06:40 +0800
+Message-Id: <20261223020640.119272-1-chunjie.zhu@citrix.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TP0P295CA0054.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:3::18) To LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,78 +104,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|LV4PR03MB8282:EE_
+X-MS-Office365-Filtering-Correlation-Id: 50bd20b7-7b90-4f62-cf2a-08df60996738
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|10067099003|261026140227099003|261009223027099003|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261021123027099003|261022075727099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	l5STdjapyZ6oUt5HW/I/RJ6HyZ2d89URnBxjW/F+v+opXQp7Hb6DhKAb3IGstsOejfkm/c/JM3cO/3YKxmvhlJjN+TaAuodp1Hs9uu9+q8hL36HPN76klQ6iIiN2fXeIg6mZT6nO3qdXKPkZL2l8sQ4aeHkWEuI0RLzXD7UL0YEgMTr58S+IYCAiA3MRT1Ryn0deL+R0sFxYyUdoKpvxqaaOjQvZoawBsIA0+5mo/XvOC99RlsKfvR6dNdPCX6h5PjZx7A8weggPZU1YhHwkj1w0gSKg8vvsKIwGRsCKg/NSx43SPkJVRJImDhen1rltL0UVUrUDTQprM5U+L7GCLddQFWrIb1CAijsv0gU+0+TGwcIt7DaFqsY/meMWA3Si7xG0ddPDHeHFfjkCRTqKLfzy9qLav7C3B58W9B1FlSDhUvPrsvGopG35T3GwFLi+3VEriJIwK4nhdFGHRxibCvikD9dLvSWfxbkZhkld7h3LMwdLC3kg6ojihQp7ynD+ZRpv5FPD2NadwTThHywNiJYtXelcJJkfWurPJjmX1H5W+4um3WjploNuF/BDDt4Y0eqfh6Z8aJjOGfTAd47b5Uiv/YHCccz3OG0h6Bi+hXwDQrHHS1VStjbXbEV1kTuL
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(261026140227099003)(261009223027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?mmhI+BWDfaK3N/3sFYmPgyabOlG/zqgh1CoxcXO9ucD3elI2SLBjmlMAWwyL?=
+ =?us-ascii?Q?VVaXZ/Qq1kSVv7q9qvkpTAv1NjcpM7pfxIHaoyFkm/hTD/0T0Hwp/iZDo/0s?=
+ =?us-ascii?Q?Eh9jzBUzeyjnWYLXYd7LbMBjiDKjXuq8Dl3/mEAhw6Ymndm1Vi6ag7d64eT6?=
+ =?us-ascii?Q?2Fdev1NcljI0kZQHsvhvznXp8iOfq9ZBubJvnbjwOw59/QTyLRY6O/XqTYvz?=
+ =?us-ascii?Q?7ILaQ+bOOmH1WtrqFX0IDn3LgfM3tSCWXknQk91Lo3vs4RH1svuJsydfGZZ2?=
+ =?us-ascii?Q?O682j1ZC2iErNREQQ2KshQ1xIxpZFVaipn8W6/OpPhJdJdm+YZiGET6Zp6bg?=
+ =?us-ascii?Q?FL+NbWnWMbMOstD3hRhn7K17aheOJ/E5hTan46imQw8s5noEj4I4P2PnHA9K?=
+ =?us-ascii?Q?naIc7AvJcs+m/BmwmWNcKtDHWFO5lYI/gOpoefGUxhCIM2ZHct2Of6wfuFZo?=
+ =?us-ascii?Q?KWHsuNEMciLgwVh96hq/ad0eoX7Mk8b6Dikbd/X152YqS5gZXQJgGxzH0smd?=
+ =?us-ascii?Q?fgYYNJ7H+1r3dWJYRnLj1hnS+RtOVTRTDGiAoARiOTxvkAv/OuuD0nDPjJD3?=
+ =?us-ascii?Q?Lf91IAwnKo+WFp8W0OxptEoUFQE4X5XnNWp9cv8BRxSBJDXaDUXKUAexU5Qu?=
+ =?us-ascii?Q?s1j+s59yzUjMujYeGjlP/SqJJFkp3TvqQdCuFegBkxAtphZtD4uv733t9w9j?=
+ =?us-ascii?Q?2BtekISYm+3nlGrGh32XIy5NeTArWAHCDeo44I1moJAok6kAiPbx1keQgb8O?=
+ =?us-ascii?Q?YedJacKQzC3kows+vdnqMwiEoT3CZ/THb3k8s1lqny+PLanAfWibe7CBPxH8?=
+ =?us-ascii?Q?fRhjzTdPyhf5qeCnApB6ecyd7aGk61Pou7RAbH2uWPR3s/BW01xOOP3ly0u7?=
+ =?us-ascii?Q?ppXnv5LlM0CWjsCvjj3lNGLJhqY9ps77/WNz5Twp+RKbw6dORQ3SwM7UWp93?=
+ =?us-ascii?Q?9786faY3ZZq2wqx28PCdmicV28nYOWI4EZCJDJnwL6xnTRbvXEyIDM1s7AXR?=
+ =?us-ascii?Q?vtxaLvU35WwpBho/NtgWhwSZh/2t73ZvMPRSoMGRDfgl8dMo/E2hi67ItcDQ?=
+ =?us-ascii?Q?l6VuB+SfAiAkDQ4f157ZMR2AhfoFelnnnkebsx44OFsz4VcFVdnRCprvnfy4?=
+ =?us-ascii?Q?pZIrvQnltedWtktpk5mvBsUuPV2/bFl2HPraCjSAoY+tVxq9MsaFaSw3YbN/?=
+ =?us-ascii?Q?f2tibHkNlgM0mLUjD/rSEf51/CFSc+R36KvAPvhC2LMmWhs+Dgo2lnys/jls?=
+ =?us-ascii?Q?Px1PKsmx16OsLJGZV4xy8uzsApqv9G7YI/DD13BP84+2yPM8emnirk1NxISB?=
+ =?us-ascii?Q?7yeW1BFdKCfCmR4gDvopGu7pmogrvAEh3iW5Q1zXqdq2NjWQuV7fQPmswsPR?=
+ =?us-ascii?Q?Fu2oRU3KE+Aamyyydh8mtcGwuFuYqvyFZUd+CCHPQRaxUz6r231DaSHt0KBw?=
+ =?us-ascii?Q?3OpxF6aJHS3Ba6X16TXObFzr/k0oTyDPliBHnlyqxaxDdn2pwXsWy5s0Izyh?=
+ =?us-ascii?Q?QHlLVEq/SvcCAn11YtFN02iDj793bKfuMzknyjyImkHEqT0nyCBMkVcU1HrB?=
+ =?us-ascii?Q?kuGqXXGuNkfRTaUeKCHwFwtX/3Bs6A4/HqzKu2yCdGc/LRSkfZkTyp2rwYfq?=
+ =?us-ascii?Q?KEsJbW8SozmbpK7b2hvqLHAyd6Ikjbl8zA4WYJRkC7Olr3+RYsPStuF0YfSn?=
+ =?us-ascii?Q?WValwN83au29/tU+yKhzuKEre8s0r64V6ZOeieGKf4XxRfhmD4v2ySNKrpY0?=
+ =?us-ascii?Q?wPp7HDL9eg=3D=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 50bd20b7-7b90-4f62-cf2a-08df60996738
+X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 02:06:49.0921
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: z1mjMTaHhr6C6f7TE0J9Y3yfAm1RN2NKwqIPbj6K5lhjfO0ZgaBoY4sEOaFPNaJ97ykfpR1oX/h4QZMpNgSfew==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR03MB8282
 
-arp_test_gratuitous() and ndisc_test_untracked_advertisements()
-print [FAIL] when their verifier rejects a result. Neither records
-the failure in EXIT_STATUS. Both functions then clean up and return
-success, so the script may return zero despite failed tests. The
-kselftest runner consequently reports the script as passing.
+From: Chunjie Zhu <chunjie.zhu@citrix.com>
 
-Set EXIT_STATUS to ksft_fail on either failure path and return the
-aggregate exit status after running all requested tests. A later
-successful case must not erase an earlier failure.
+Wei Liu and Paul Durrant are listed as maintainers of the Xen network
+backend driver, but neither of them is active on it any more:
 
-An offline Bash fixture replacing network operations with controlled
-test doubles exercised the eight cases individually with an injected
-failure, all-pass, all-fail, ARP-only, NDISC-only, and non-root skip.
-The original script returned 0 on every verifier-failure scenario;
-the patched script returned 1, retaining all expected case results.
-Both scripts passed bash -n. Live network namespace tests were not
-performed.
+- Wei Liu confirmed by private email that he no longer works on
+  xen-netback and agreed to be removed.
 
-The issue was discovered by AI-assisted source review. The following
-offline reproducer uses an isolated temporary directory and replaces
-all network commands and namespace helpers with test doubles. Run it
-from tools/testing/selftests/net/ once before and once after applying
-the patch (no real network operations or kernel changes):
+- Paul Durrant stated in his QEMU MAINTAINERS patch that he is no
+  longer actively involved in the Xen Project:
+  https://patchew.org/QEMU/20260224112215.83355-1-paul@xen.org/
 
-d=$(mktemp -d) || exit 1
-cp arp_ndisc_untracked_subnets.sh "$d/test.sh" || exit 1
-cd "$d" || exit 1
-printf '%s\n' 'ksft_skip=4' 'ksft_fail=1' 'EXIT_STATUS=0' \
-    'setup_ns(){ :; }' 'cleanup_ns(){ :; }' \
-    'slowwait_for_counter(){ :; }' >lib.sh
-printf '#!/bin/bash\n[ "${0##*/}" = id ] && echo 0; exit 0\n' >mock
-chmod +x mock
-for cmd in id ip arping tcpdump tc; do ln -s mock "$cmd"; done
-PATH="$PWD" /bin/bash test.sh; echo "rc=$?"
+Remove both from the XEN NETWORK BACKEND DRIVER entry and add them to
+CREDITS for their work on the driver. With no maintainer left, mark the
+entry as Orphan. Patches will still reach xen-devel and netdev through
+the L: lines.
 
-Both versions print four FAIL results; the original exits 0 and the
-patched script exits 1. Running both under the unmodified kselftest
-runner with the same doubles also yielded `ok` before the fix and
-`not ok` after it. ChatGPT Dot assisted in preparing the fix, test
-fixtures and changelog. Live network namespace tests were not run.
+Thank you both for maintaining xen-netback for so many years.
 
-Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
-Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+Link: https://lore.kernel.org/qemu-devel/20260224112215.83355-1-paul@xen.org/
+Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
 ---
- tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 4 ++++
- 1 file changed, 4 insertions(+)
+ CREDITS     | 8 ++++++++
+ MAINTAINERS | 4 +---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-index eef5cbf..f8f0202 100755
---- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-+++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-@@ -151,6 +151,7 @@ arp_test_gratuitous() {
- 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
- 	else
- 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-+		EXIT_STATUS=$ksft_fail
- 	fi
- 	cleanup
- 	set +e
-@@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
- 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
- 	else
- 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-+		EXIT_STATUS=$ksft_fail
- 	fi
+diff --git a/CREDITS b/CREDITS
+index 226a71e45edc..e7b4a740c0f2 100644
+--- a/CREDITS
++++ b/CREDITS
+@@ -1116,6 +1116,10 @@ E: cider@speakeasy.org
+ W: http://www.speakeasy.org/~cider/
+ D: implemented kmod
  
- 	cleanup_v6
-@@ -281,3 +283,5 @@ do
- 	help) echo "Test names: $TESTS"; exit 0;;
- esac
- done
++N: Paul Durrant
++E: paul@xen.org
++D: Xen network backend driver (xen-netback) maintainer
 +
-+exit $EXIT_STATUS
+ N: Torsten Duwe
+ E: Torsten.Duwe@informatik.uni-erlangen.de
+ D: Part-time kernel hacker
+@@ -2496,6 +2500,10 @@ D: PCILynx patch to work with 1394a PHY and without local RAM
+ S: (ask for current address)
+ S: Germany
+ 
++N: Wei Liu
++E: wei.liu@kernel.org
++D: Xen network backend driver (xen-netback) maintainer
++
+ N: Christophe Lizzi
+ E: lizzi@cnam.fr
+ W: http://cedric.cnam.fr/personne/lizzi
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 479a7247f94b..4ccac617e2e5 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30636,11 +30636,9 @@ F:	arch/x86/platform/pvh/
+ F:	arch/x86/xen/
+ 
+ XEN NETWORK BACKEND DRIVER
+-M:	Wei Liu <wei.liu@kernel.org>
+-M:	Paul Durrant <paul@xen.org>
+ L:	xen-devel@lists.xenproject.org (moderated for non-subscribers)
+ L:	netdev@vger.kernel.org
+-S:	Supported
++S:	Orphan
+ F:	drivers/net/xen-netback/*
+ 
+ XEN PCI SUBSYSTEM
+-- 
+2.34.1
+
