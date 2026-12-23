@@ -1,184 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798042297;
-	b=q+Ynwy75w9vt5cZ7GZnE08+fKxcwcOLjZpjn3HQ38vyO2rSIbZSmVenqdL12eN/XRQgf
-	 QY+N/78/I2ICgPcWZZu7yCFGh7NRDDVhp9BGf/ZcBNIwdyGZmbga2A98FHrBzOni8QkeL
-	 gC73+hpsLqowQCUy67cZV82TRYIizP1nHis12wPg4LgnbBoXMLYfWAWsVVNX8rQgbdUH1
-	 rZPCIJdW7K9K066m/XHQXga+7EfyrE6/o7mybfLAa2w4+ZoJUoUz8/Qv+YShcCFibmFhh
-	 uftG1Hub+3YNzPNUzhsv/NXhqMY6EEulerxtAkcJA7cj1Xkc2D/UeTEi9i20xMYsuaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042297;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=y6AGQY+ahoxHtlyq8f1P7Gfv56Yc2XRkSxJ4l0qFL3s=;
-	b=iFNHzVcigjh8SxlwoV4zXmPa9CE8S03bF/8OHwhay9jrXLfidXLFqxPLqwMW+0l0kjqb
-	 VkcwtlvoT/qmgmgHPr6pA522G2gnFMb5uo8ZcyoU6kBubE3lJFyITiCcD3VM10ZsCW/2v
-	 CiNnSInTh0yXpgtHon8JFCdosw8b6LD77582L0tU3ZRgavqEYTYjnvy8W/F0kJHOhUfEa
-	 UcEZxdah48wYjpJqsJ9S23I8Q2giePxXuZpPNcYSCcGs5B8k0W3dK1bQjMojBryjYwtJZ
-	 FChg/Rwnhj1djnwIoMSdmgDDhbqau3QGX0Nulgvg0SgLmkpN7q3G9juOoFfCEgJlLyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fkwM24C1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.242.11.194
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798042377;
+	b=SzssSk2ypcr6KEoRTF6jt8hHnqLQUsrPqzxHmJFxUYDuwR196KlfO91bq54xM+NOzwvF
+	 sC1srX691Dm+CGV6acD0sXTkNUL2OPnxApCemt15rV8rzPdQNZtkUoJjSrjDGRgEOEq3o
+	 Lt80T/BPMvduOG+Bv3BLAMniUk5g1i1iVSaDsfrswpotL8X+1qW7WZOWeAxA7DM+oIS6x
+	 wil42/oSmgdw6hR19fn+28IkeiyABU/CeEhnKg7sH9BzzHwrPMTCLnMu8hjllcuZUo/xV
+	 ub44w8fFc8iZDp6/iz4Jz+DJnO3z/7m9FEXJNfofGkM/CA2qavl9hHRjES9vGt1uOgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042377;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:DKIM-Filter:DKIM-Signature:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-FEAS-BEC-Info;
+	bh=I/LdJQudVDamI/8V7X1M/2vsE7nWSe6UaSZ0u9p7U14=;
+	b=E/eGTGEPILn0mBIfdAxmgPpkx/u2ENbRjAPrcy35eUZgT4XXKo90UPrPHgNHaW6aQsP0
+	 Hmr6r9znDIrDxcA3ZFDWahbD/f8BTbKqYbZ1pySXeqh2zKI6IqxAhYTFF3MXJhHryCdcG
+	 EOc0i/rGg+hXf9MKqI0856mM//JKHFnHn3V4GDAzz4ROtJ4lQ/mDibNL5u+1RvTYy8WcA
+	 uMrVjoVKZvK/yfnGohUe6C7LlXO8dv533U+KeMKOaFvB43Mq2qlEp8tiYToUQPNjxgCsC
+	 /g8NzHI6tE5vxGcCrJ9PtDzfX8sTAXTQeZP9shNWm9yVSaVBxSFck7W5dR6d/pCdc7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dgfip.finances.gouv.fr;
+	spf=pass smtp.mailfrom=dgfip.finances.gouv.fr;
+	dkim=pass header.d=dgfip.finances.gouv.fr header.i=@dgfip.finances.gouv.fr header.a=rsa-sha256 header.s=pf3 header.b=HAlTML6f;
+	dkim=pass header.d=dgfip.finances.gouv.fr header.i=@dgfip.finances.gouv.fr header.a=rsa-sha256 header.s=mes-appli header.b=bJj81wIn;
+	arc=none smtp.remote-ip=145.242.11.194
+Received: from mail.dgfip.finances.gouv.fr (bdmprod002-2.dgfip.finances.gouv.fr [145.242.11.194])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411A5606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 411A5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CAAA606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CAAA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=dgfip.finances.gouv.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dgfip.finances.gouv.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fkwM24C1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798042297; x=1829578297;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=y6AGQY+ahoxHtlyq8f1P7Gfv56Yc2XRkSxJ4l0qFL3s=;
-  b=fkwM24C1luE/99EO5mBrQD12U5SbxoHG+DFcphbtaEj13vfCQsohpr35
-   lkYFGM1DNg7bkIXN2yfVP3lE4jX2mbiMpmWutkiNZ7f9qt+SPlsySOCmU
-   yGBlU52Rf03/uDcBk1LnKBCaFTsqo4MJtfvqJ6N7ALb83qt1uhcpHm2W8
-   FisLRr5exCh1Lmy38oh9H1Oj6lv3KCoM33lPH+dfwHZxxuE/eXp4jUXK9
-   vTkACEJKO+OOHhJZmX1iyTeggh/J5mIobVe1B+KeBlPBmXPibXa6Zmfp6
-   A7Qdw+j2Z89vLn/AoGFumihxanf+VD0xYevcAlTczAMqngapYRMslpQEN
-   w==;
-X-CSE-ConnectionGUID: z5K064bNR3+9b4F22h3RnA==
-X-CSE-MsgGUID: PP/pgGmTTRSQvtZ8QXQ8nA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7024544"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7024544"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:11:37 -0800
-X-CSE-ConnectionGUID: +GVNZS+EREuzh+SaKsaQzg==
-X-CSE-MsgGUID: mSl6krU9SW+ZXSebiQWcHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="21261247"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:11:36 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 08:11:35 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 08:11:35 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.58)
- by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 08:11:35 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CI+m5nuVmFu2YXg8OGQIrPo+juINgyHwmA6UpXwFL34FUQwDHGvo7pf5YbfluAdFTxjV2kyQ0JYxt7o+0VD1u8FQDxtTfeQ95a6eKeDAn4h78NtY5Trs63dfX2thjPlHk9+RRPAgXnEA/wVv2IUdX6rRQFu/CWwYE4t2uq8wjy+ZER3ZlBRmGpHhKVQQ8ykpJXeyYVrSq+AXf93obTRrOaGMxj6uruBhwZHyBDVqaovhS9Cnz7NWJwDFfZYHhEdE/UNCtjCnZh4j25FSLiNUZpLKpzXlkLssyYj9bXbzdBIiS8cPY+yMuILGqGVM6g151k1NhfD6rLiOEX8rt9zIRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y6AGQY+ahoxHtlyq8f1P7Gfv56Yc2XRkSxJ4l0qFL3s=;
- b=kAkI2LNKYn+xoTlAVTjz/CyKC7DzGbYOZKYX7D5ctZ3tWWlAh3t1zCKJt8RvSDuGM6aqxd5NEwZ0QNYP3sdDvXoSoQPEL3c4jjISLqPy0omp8LNSinI/BChIqAYm3VFr86q2oDotw5vKf8pixkkrNGUpXWbXFCJ0atQ+B0RdnKBB5eRfUGbTWtftzVlPQyicm3OMHl3Wuc3z9VbvLpnpJaVd5KLbZIauHosCqAnAcAtLp+PxGapZqxl1ZemchnX0eLqhdZjUBgLzZz1OsNRDig6dVfwPlpF0CiPeYB/s2xm3wuWRozQP0bzfssXO0J1ljoJvJ+tONfUl+bQ8xM7xqA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com (2603:10b6:303:22e::22)
- by DS0PR11MB7578.namprd11.prod.outlook.com (2603:10b6:8:141::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 16:11:29 +0000
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2]) by MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2%5]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 16:11:29 +0000
-From: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>
-To: James Widner <jameswidner2@gmail.com>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>
-CC: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>, "Keller, Jacob E"
-	<jacob.e.keller@intel.com>, "Loktionov, Aleksandr"
-	<aleksandr.loktionov@intel.com>, "Lobakin, Aleksander"
-	<aleksander.lobakin@intel.com>, "Fijalkowski, Maciej"
-	<maciej.fijalkowski@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Jesse
- Brandeburg" <jbrandeb@kernel.org>, "intel-wired-lan@lists.osuosl.org"
-	<intel-wired-lan@lists.osuosl.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>
-Subject: RE: [PATCH iwl-net v3 1/2] i40e: leave DCB state unchanged when port
- Tx suspend fails
-Thread-Topic: [PATCH iwl-net v3 1/2] i40e: leave DCB state unchanged when port
- Tx suspend fails
-Thread-Index: AQHdkmECJQZt4reWfk6i9wvKsPipErdqytUg
-Date: Wed, 23 Dec 2026 16:11:29 +0000
-Message-ID: <MW4PR11MB698458F9B6DC0C06023944439B27A@MW4PR11MB6984.namprd11.prod.outlook.com>
-References: <20261222220820.1792330-1-jameswidner2@gmail.com>
- <20261222220820.1792330-2-jameswidner2@gmail.com>
-In-Reply-To: <20261222220820.1792330-2-jameswidner2@gmail.com>
-Accept-Language: en-US, pl-PL
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4PR11MB6984:EE_|DS0PR11MB7578:EE_
-x-ms-office365-filtering-correlation-id: ec1c1610-758a-4471-4656-08df610f6782
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|38070700021|261102123227099003|261021121427099003|10067099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261009223027099003|6133799003|56012099006|11063799006|5023799004|4143699003|4133799003;
-x-microsoft-antispam-message-info: 6Wi+BPqAaNGCLjp6C8V6jnuKpEfyc4oDYEPS5fzRD7WqB64un6msANK52Vj2JPx/wkMN6Tc0KHpfxs8ywxtlhzbR3RSuJOas6QoNvpOWxnzaDWQ4ZHKc+eFKHZOkYn/p0uj7c7BT+uKGmaioAwh2s/2Le0quV75P0m+fQ9u1JfkzXdQtMTSSgs9O1EY5IoeW8w7aWbIelCdwDXWHS3f7u4dSRqRbMVzBgMf4BdwPj6e+QtTlQW91JCsZn7WAkk+hH2zKrv1aYVDSC2/hpFaU4ij8YqNQ68W0P3hYiPeJIWteP3J/MYCPobTGFiNV4MjUBMPPSAraquM0Vpvb/fwBvwzvNrnMx6VER5dLIbtAflpiPgE3jorLQq5oXVELGzN9a6MD6U4+yZzFYS2c9j0wMoFZ6e+Ex2HCOG2g+RdXVoCB8f/ItogB8Sux2VtPR6j1C2rGaoYAv724fxY3COAbkD9iI15Z2GQtONJHPNjpFb4nP2DmaVAbY8WlNYuxqKvvuid8RujZr0/Ucro73p7fx4ixu7ElAZYt1zlfodzIdeQKYXahvDwWVeN8fdFPdrdO+jwpCRNINMCz0v17HjFAqh6lb6qaplQeOMmQ0JZMSvJR4LCDYeK2djnj2CEC3Ad4XvNQhOmrBt9ELVSplMdLxhaCpHyoW7g4zD6APjeFSi0=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR11MB6984.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(38070700021)(261102123227099003)(261021121427099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(4133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?P8jlekbXH5YXAQA8+FG0SI0Nci2pqJQXatBJY2pogtOisk2UFKRbQm2yIAiB?=
- =?us-ascii?Q?EmfIKBzOdTIA/5shvq8kqZXJ+eC4cnNXcfUgTbDFMqEFvtu+MfA9+8bltPln?=
- =?us-ascii?Q?QDLWOK+giQdvEuX3xL6Njc6NbTHM8dGBtA+oqLOh0pSSw/aNAhgfr3xfFIWo?=
- =?us-ascii?Q?kzYkZoQOlGcxtg4mybKViqRnAtleASQBDK73kHZ3u4o855qpyCXvf9ez5Vyi?=
- =?us-ascii?Q?oSvbrHkCNl+fmJyNSTW9aMHMCQ4ouqZsDFzmsPAAiGI7oqW0hj+mtmYisIhL?=
- =?us-ascii?Q?quKG1t4UpWUpHM2fJZUHQFTDApCnQa2Mcb0hwzPkAVGBmZYSW8s3zaRowpNq?=
- =?us-ascii?Q?3tyLnmCx+0wN+ORGtS4Qdljnd/lGIHjs7gtVY2fWiwQ5IQH69o6716wkMum6?=
- =?us-ascii?Q?HBvE+k67xd2yaK3J9UFIZMH+F4MUOULH3LC6Fe9Q8w6h8NhE9e3eIyMqMxGl?=
- =?us-ascii?Q?HVLvTmWaBwc2GIDgn4leWNL+sUMU603b7FI+YF6DNpR8G0amCs5EtqkwjT+d?=
- =?us-ascii?Q?4QMY3lcPEj3rTsO2BKqB1XlsDByq+AvIpI6fxioC6HtR6dP/qaKNMDiovX8B?=
- =?us-ascii?Q?2ZA3DCcytH1JJn6mB8f+LvVog6EgNOIAd8EhL6DqiAdcg/+4gN2VwmPweZtn?=
- =?us-ascii?Q?CnPlgL2s4HWGkdp2SoIvD/bNO1Vrh3yUNOzNmQg5VbrqSt2SihxrIsafEl1S?=
- =?us-ascii?Q?ZY60i5NhyHsrjJXBaPO+k8yKvBYS9AKFFbjpOEQoYGlm9+Q0bbrO5r6b1DIM?=
- =?us-ascii?Q?eDEKpBi2KpJHuLGFH+NQEW/hMW0USYtaDuZ2HO/9b5zrh1odMNldJ5G5ukGl?=
- =?us-ascii?Q?LHpRouPfFAk7akCalKoVSjFeK4rX7J7ZcANpArn5ykeHUNh5VlmRsFI8Tcsw?=
- =?us-ascii?Q?c6ExaDxmR7f1lcroctmKdHzBKxRFhHXjDzeqwsJN/JumxR7OYEEV+QfpfSGL?=
- =?us-ascii?Q?vdbgo2Dv7R7YOKa+Ta8jSHP1yZeP/Dw1JJxdxlGxehW6jCjfkspnx9Nz4EpL?=
- =?us-ascii?Q?HXMrLq6Zq2T2j+cJ++ntABj6XlZil+Ylsswmq+saE3wBR+u4mRXoDCdHgIOp?=
- =?us-ascii?Q?q3qFrYFm/C3/V+kirAdtD/NL5AgYNLiw7CaOkKgaM3bEGluAfXGAbTKpYqqU?=
- =?us-ascii?Q?4ZDEMSUi0Ka5iC7X16PTQfr6aziBgyi5OH1/OoEtXGj3CyfopVmPyj2tR37I?=
- =?us-ascii?Q?umk5dC8PSMhgEE3kNgsp23n8Ovs2PnkJprKxs01dC1OfOFm30uxnJ+pu4rLh?=
- =?us-ascii?Q?QZ/8pcROmhoTPKXaRZN/duU99g9ffS1dg/SMBVCEG44cIaHImEWiPDR933Fb?=
- =?us-ascii?Q?0RV4QRhWGKqQBFvoSHuHSs4Aswl4rQ8pLBjGHk3YNPh1yAbosNurYKLthHMk?=
- =?us-ascii?Q?9jepbllN0hxlyMDyLscTX3efS1k024sk0vt9uwXv63gSijCcTvu4AsQOuZ+3?=
- =?us-ascii?Q?BSN4cfGZycnAD7W/ScqrP77QMukp+6i+jI3rN5onxCAfkuk3kgg0gziNnq/T?=
- =?us-ascii?Q?tu8O/UzLzj8pLwHhDvm5y4HeMVZzNSUY7KD5Wg1z/nGsPvSHtIi6j9oRyZ2h?=
- =?us-ascii?Q?X2SBlL7cngsHjpQFfZCmp8ZUw6w/VUKavH4JzZGSItMMJa3cz1qRqA2tFQ27?=
- =?us-ascii?Q?kGUainCItpbXFlTW/LNIexAd/8qlzjfQm+D3cfUcgzuf3H5y9/x85FebjzCd?=
- =?us-ascii?Q?kYLzbueYwYKyYvh5xMhQLrichbHtP0Y7IrsToz7OMUKhXoqEmW5+n1al4zys?=
- =?us-ascii?Q?Wv3KNwgvNw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dgfip.finances.gouv.fr header.i=@dgfip.finances.gouv.fr header.a=rsa-sha256 header.s=pf3 header.b=HAlTML6f;
+	dkim=pass (2048-bit key, unprotected) header.d=dgfip.finances.gouv.fr header.i=@dgfip.finances.gouv.fr header.a=rsa-sha256 header.s=mes-appli header.b=bJj81wIn
+DKIM-Filter: OpenDKIM Filter v2.11.0 pf3pgsi002-a.pfz3 4jvcTQ6dlYzMygpc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=dgfip.finances.gouv.fr; s=pf3; t=1798042346;
+	bh=2vNh5bfxJf+3sl+897cWaSfoTdjam09GSVy5/h8BuzQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=HAlTML6f40x3NBjU7N6Rci5ab1StaHhxPlMnTVRsV+PEQBvhjxZX+DTrK8SO+PD/D
+	 2h87Mp047csbm9G9sJNzx7PmmR+LH1TOrSbxMBMzn4m0VQ5OoT5UAnm2V0iKLg09cy
+	 hdgHCO3PuppThdgVCCY2sVx6/+6I5P8TiamyVBNLnKS0XVWxSpNnFY7/i6sZC9mz6f
+	 VCmVEN5sEWlZYbBKkOeC5nuxtex1EF/enF1RpZObtDcwtN5FWeihXkUaYPJSxV7M++
+	 Tz852aYm3NawSl0671v3XXNX4y0m7Vu1gnh5fjqs/MdEhPQH2FsKINSotDOyrjgK4o
+	 +OozvBoEmzBQw==
+DKIM-Filter: OpenDKIM Filter v2.11.0 mespgsa034.dgfip.finances.gouv.fr 3B8F91404301A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=dgfip.finances.gouv.fr; s=mes-appli; t=1798042346;
+	bh=2vNh5bfxJf+3sl+897cWaSfoTdjam09GSVy5/h8BuzQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=bJj81wIniB+W9vWrF+f76r1JrQ/4O8lnc5koV/WwYQVLCzkMcINlEwaMalU6U+zRE
+	 QNebLpO7Aole01hmN78gzGiMNCZBdPwjQsPZn8akuqxH8Q5x5Q1/bu5Nb+T3KHcveb
+	 n3hiiEaGqeujRqb1d2UKqIMaBw3WXcqop92mF5T5zhetVor8czEIuWPWWnbNaIBH7V
+	 EwPyLawqfbjxwh1cKxnLuiBd+7NgHtiANfkh7+5mUKmUDt5bmZYee0Lm1bQNW9CT2g
+	 WSoymu++X75Q0JX+89s+dzZ5GAAHdZCGD/TIgnjN7arraAYkj0XrrFtPHx7rJy5vPo
+	 BBlI+qMmDpkeQ==
+From: Erwan MALIK <erwan.malik@dgfip.finances.gouv.fr>
+To: netdev@vger.kernel.org
+Cc: zakinko@snowrabbit.org,
+	habte.yibelo@gmail.com,
+	willemdebruijn.kernel@gmail.com,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	carges@cloudflare.com
+Subject: Re: [PATCH RFC net v14 00/15] more virtio-net csum hardening
+Date: Wed, 23 Dec 2026 17:11:42 +0100
+Message-ID: <20261223161151.1083319-1-erwan.malik@dgfip.finances.gouv.fr>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
+References: <20261217165415.20980-1-zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -188,154 +84,281 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: NPtqLrWYwGI52I0VItvGsWbOWCVz1UxHv5Q/E+O2LXHkp46f0m0jfr6cF0uQvXJsNNXdU33POufWrOqN/6/Fs0tJvxXbJQKCrrt7WOSU9yzPvfV2W5+KUJZ787IGQK2qA+UbNc1hWSbVY3YlmLFPPOZ99Y13w1pclpClGuXcTemOIDAXEmzxfYVXzdNRLPqlvseZG3jUqfzMCk0Skd0PPUnGu3Zi5aBmRJmQ7QOyO0QNmJWt7zfS7ETMgn1DEDD0EBmHBBd1eYTv7F/EN8hdiCimIFZmjDHV9+tu+yjGdBTaTp3sYsa42wbpY65r/MZaT2f81n3rmLA22CSyILvKjg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR11MB6984.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec1c1610-758a-4471-4656-08df610f6782
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 16:11:29.8737
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 4VFPtOvzGpe4X1of9RGgRXOVqXGpJIMil+c8WYBJtHSRKBsK8eXRfPHAik7TKfhnFQ5R+tTetiZIIdHuJ+q4oa6KMBTS0dewHzLxqd6yQaM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7578
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-FEAS-BEC-Info: WlpIGw0aAQkEARIJHAEHBlJSCRoLAAEeDUhZUEhYSFhIWUhZXkguLVFYWC48UVpaWFhYWFldSFtcSA0aHwkGRgUJBAEDKAwPDgEYRg4BBgkGCw0bRg8HHR5GDhpIWUha
+ WUgLCRoPDRsoCwQHHQwOBAkaDUYLBwVIWEhaSFlZSFlYRlldXEZfWUZaSFBIWEhYSF5IWEhYSFhIWllICwkaDw0bKAsEBx0MDgQJGg1GCwcFSFhIWVFIDQwdBQkSDRwo
+ Aw0aBg0ERgcaD0hYSFpaSAAJChwNRhEBCg0EBygPBQkBBEYLBwVIWEhZXEgFGxwoGg0MAAkcRgsHBUhYSFpaSAYNHAwNHigeDw0aRgMNGgYNBEYHGg9IWEhaWkgSCQMB
+ BgMHKBsGBx8aCQoKARxGBxoPSFg=
 
->From: James Widner <jameswidner2@gmail.com>
->Sent: Tuesday, December 22, 2026 11:08 PM
->
->During a DCB change, the firmware can reject the Suspend Port Tx
->command. Before this command, i40e_hw_dcb_config() changes
->I40E_FLAG_DCB_ENA and sets __I40E_PORT_SUSPENDED. If the command
->fails, the driver requests a PF reset but leaves both changes in
->place.
->
->A dcbnl request can reach this path when firmware LLDP is disabled.
->Nothing in the PF reset or the rebuild clears __I40E_PORT_SUSPENDED.
->As a result, i40e_vsi_stop_rings() skips the wait for disabled queues
->until a later DCB change clears the bit.
->
->Clear the bit when the command fails. Change I40E_FLAG_DCB_ENA only
->after the port is suspended, so that a failed suspend has nothing to
->undo. The code between the old place and the new one, which stops the
->VSIs and sends the suspend command, does not read the flag. The
->transmit path can read it until the VSIs are stopped. It now sees the
->old value there, which matches the configuration still in use.
->
->I found this by reading the code with the help of AI tools. It was not
->seen in normal use.
->
->I tested the failure with KUnit in a QEMU guest. A stub made the
->firmware reject the suspend command. Without this patch, the bit
->stayed set and the flag had the new value. With this patch, the bit
->is clear and the flag has its old value.
->
->I tested the normal path on an X710-T4L (NVM 9.53, firmware 9.153)
->passed through to a KVM guest, with the link at 1 Gbps and firmware
->LLDP disabled. I booted each kernel, without and with this patch,
->twice. In each boot I changed ETS with dcbnl from one traffic class
->to two and back, three times. Every request succeeded, and the
->reported ETS settings and transmit queue classes were the same in
->both kernels. The queue classes did not return to one class in either
->kernel. The firmware did not reject the suspend command in these
->runs.
->
->Codex Daybreak, DeepSeek 4.1 Heretic, Claude Mythos 5.2, and Claude
->Opus 5.5 helped with research and tests. I reviewed this patch and
->take responsibility for it.
+Hi,
 
-Shouldn't we use Assisted-by: tags instead of prose? see e.g.
-96f01b53c2d0 ("net: xfrm: reject unrepresentable espintcp transport headers=
-").
+Commit 6785011f8b16 ("ipv4: validate checksum_start before completing
+checksum", CVE-2026-99999) leaves the input layer unvalidated, allowing
+its defence to be bypassed in production. I am writing to provide a
+standalone OVS/VXLAN reproducer that confirms the attack surface extends
+beyond the original fix.
 
->
->Suggested-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
->Fixes: 4b208eaa8078 ("i40e: Add init and default config of software based
->DCB")
->Signed-off-by: James Widner <jameswidner2@gmail.com>
->---
->Changes in v3:
->- Do not change I40E_FLAG_DCB_ENA before the suspend, as Arkadiusz
->  Kubalewski suggested in his review of v2. Nothing has to be
->  restored now. The helper keeps its old signature and the caller
->  clears __I40E_PORT_SUSPENDED.
->- The bit is now cleared after the reset request. This is safe: all
->  VSIs are already down, so the reset does not stop their rings again,
->  and the rebuild takes RTNL, which the dcbnl caller holds, before it
->  restarts them. The race noted under v2 was about
->  I40E_FLAG_DCB_ENA, which this path no longer writes.
->- Dropped the Suggested-by for Jedrzej Jagielski, because the change
->  to i40e_suspend_port_tx() that he suggested is no longer needed.
->- New subject. v1 and v2 were "i40e: restore DCB state when port Tx
->  suspend fails".
->- Tested the normal path on hardware.
->- v2 went out through a mail client that replaced the tabs and
->  wrapped long lines, so it did not apply. This one is sent with git
->  send-email.
->- A failure of Modify Port ETS or DCB Updated after a successful
->  suspend, which Arkadiusz also asked about, is fixed in patch 2.
->
->Changes in v2:
->- Move the failure handling into i40e_suspend_port_tx(), as Jedrzej
->  Jagielski suggested. The caller only saves and passes the old flag.
->- Restore the state before the reset request to avoid a rebuild race.
->
->v2:
->https://lore.kernel.org/all/CANY+HFeOn9f3ihaC2PZJX8ycvBWOSU17ENH77=3DfM2Dq=
-Nv
->p+0pA@mail.gmail.com/
->v1: https://lore.kernel.org/all/20261221030835.2626358-2-
->jameswidner2@gmail.com/
->
-> drivers/net/ethernet/intel/i40e/i40e_main.c | 17 ++++++++++-------
-> 1 file changed, 10 insertions(+), 7 deletions(-)
->
->diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c
->b/drivers/net/ethernet/intel/i40e/i40e_main.c
->index abbc71e81..937d95360 100644
->--- a/drivers/net/ethernet/intel/i40e/i40e_main.c
->+++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
->@@ -7013,18 +7013,21 @@ int i40e_hw_dcb_config(struct i40e_pf *pf, struct
->i40e_dcbx_config *new_cfg)
-> 	 * and suspend port tx
-> 	 */
-> 	if (need_reconfig) {
->-		/* Enable DCB tagging only when more than one TC */
->-		if (new_numtc > 1)
->-			set_bit(I40E_FLAG_DCB_ENA, pf->flags);
->-		else
->-			clear_bit(I40E_FLAG_DCB_ENA, pf->flags);
->-
-> 		set_bit(__I40E_PORT_SUSPENDED, pf->state);
-> 		/* Reconfiguration needed quiesce all VSIs */
-> 		i40e_pf_quiesce_all_vsi(pf);
-> 		ret =3D i40e_suspend_port_tx(pf);
->-		if (ret)
->+		if (ret) {
->+			/* The scheduled PF reset recovers the port */
->+			clear_bit(__I40E_PORT_SUSPENDED, pf->state);
+I am not asking for an urgent merge. What I would like is for a complete
+fix to land at some point, and for the remaining gap to stay visible to
+the community in the meantime, especially for 6.1.y.
 
-Nit: the line below the comment is there because the reset does *not*
-clear this bit, so the comment reads a bit backwards. Maybe say that
-rebuild does not clear it, or drop the comment.
+I run Debian 12 (6.1.y), so I cannot test v14 myself. What follows is what
+I observed on existing kernels, and what I read in patch 08/15.
 
-With that:
-Reviewed-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
+A standalone reproducer is available, no VM required.
 
-Thanks,
-Arkadiusz
+CONTEXT
+=======
 
-> 			goto err;
->+		}
->+
->+		/* Enable DCB tagging only when more than one TC */
->+		if (new_numtc > 1)
->+			set_bit(I40E_FLAG_DCB_ENA, pf->flags);
->+		else
->+			clear_bit(I40E_FLAG_DCB_ENA, pf->flags);
-> 	}
->
-> 	/* Configure Port ETS Tx Scheduler */
->--
->2.43.0
+6785011f8b16 was merged adding a check in ip_do_fragment before checksum
+completion. It closes Paulos Yibelo's report:
+https://lore.kernel.org/netdev/20260922030310.8684-2-habte.yibelo@gmail.com/
 
+However the input layer validation was deferred at that time.
+This series addresses that gap: patch 8/15 ("net: resolve uncommon partial
+checksums at ingress", authored by Tsirkin and carried by Ishizaki)
+validates csum_start and csum_offset against the parsed TCP/UDP header
+immediately in virtio_net_hdr_to_skb(), before any protocol processing
+runs, and completes the checksum in software if they do not match.
+
+The traces below confirm this ingress fix is needed: both problems should
+disappear once CHECKSUM_PARTIAL is resolved before the packet reaches OVS.
+
+The traces are independent confirmation in a production environment based on
+OVS/VXLAN, complementing Ishizaki's tap-based reproduction described in
+his initial posts.
+
+ISSUES CONFIRMED IN PRODUCTION
+===============================
+
+debian 12 / linux 6.1.195-1, KVM hypervisor, OVS 3.1.0.
+A guest VM sends 2 IP fragments with VIRTIO_NET_HDR_F_NEEDS_CSUM,
+csum_start=14, csum_offset=0, through an OVS/VXLAN bridge (also reproduced
+on a standalone single machine + OVS setup - no VM required).
+
+Packet structure (identical for both fragments):
+  Virtio net header: 10 bytes
+
+  Ethernet header:   14 bytes
+  IP header:         20 bytes
+  L4 (protocol 253):  8 bytes
+  Total on wire:     42 bytes
+
+
+Problem 1 - header overwrite on first send (OVS slow path):
+  Each fragment reaches queue_userspace_packet marked CHECKSUM_PARTIAL.
+  Checksum completion runs per-fragment and writes a guest-controlled value
+  at IPv4 header (version/IHL/ToS) location, changing 0x4500 to 0x4502
+  in my test. The check in ip_do_fragment happens too late: the write
+  already happened in queue_userspace_packet.
+
+  OVS processes both fragments, installs a flow entry and presents the
+  reassembled packet (summed=0, CHECKSUM_PARTIAL cleared) to ip_do_fragment,
+  which then refragments the packet at MTU=28 (IP + L4 = 28).
+  Two modified fragments exit on the wire and reach their target.
+
+  Observed traces (Problem 1 / slow path, kernel 6.1.195-1, kretprobe on
+  queue_userspace_packet, kpatch on ip_do_fragment):
+
+
+    Note: csum_start shows (142) at the tracepoint, not 14 as supplied by
+    the guest. The discrepancy is expected due to OVS/VXLAN encapsulation.
+
+    # frag 1, IP ver,ihl,tos 0x4500 overwriten 0x4502, CHECKSUM_PARTIAL set
+    #         vnet csum_start=14, csum_offset=0
+    #         b0: IP ver,ihl b1: IP ToS
+    qup ENTRY id=0x0100 len=42 summed=3 csum_start=142 net_hdr=142 b0=45 b1=00
+    qup RETURN ret=0 id=0x0100 len=42 summed=0 b0=45 b1=02
+
+    # frag 2, IP ver,ihl,tos 0x4500 overwriten 0x4502, CHECKSUM_PARTIAL set
+    qup ENTRY id=0x0100 len=42 summed=3 csum_start=142 net_hdr=142 b0=45 b1=00
+    qup RETURN ret=0 id=0x0100 len=42 summed=0 b0=45 b1=02
+
+    # reassembled packet, checksum_partial cleared,
+    #  IP ver,ihl,tos already set to 0x4502 at the entry point, no change
+    qup ENTRY id=0x0100 len=50 summed=0 csum_start=0 net_hdr=78 b0=45 b1=02
+    qup RETURN ret=0 id=0x0100 len=50 summed=0 b0=45 b1=02
+
+    # packet reaches ip_do_fragment with checksum_partial cleared and
+    # IP ver,ihl,tos already overwriten
+    kpatch ip_do_fragment RAWBYTES: id=0x0100 len=36 bytes=45 02 00 (...)
+    kpatch ip_do_fragment LAYOUT: id=0x0100 nonlinear=0 nr_frags=0 frag_list=0
+    # CVE-2026-99999 defence bypassed due to summed=0
+    kpatch ip_do_fragment: id=0x0100 orig_summed=0 cur_summed=0 csum_helped=0
+      csum_start=0 net_hdr=78 ip_hdrlen=20 ihl=5 mtu=28 headroom=78 len=36
+      skb=ffff8a868d8ccb00
+
+
+
+Problem 2 - CVE-2026-99999 defence bypassed,
+            different checksum write on resend (OVS fast path)
+
+  On resend while the OVS flow entry is cached (within ~10s), OVS takes
+  the fast path: fragments are reassembled before the upcall, producing a
+  single 36-byte IP datagram (20+8+8). The full frame including the
+  Ethernet header is 50 bytes (14+20+8+8). This reassembled skb preserves
+  CHECKSUM_PARTIAL, csum_start and csum_offset from the first fragment's
+  virtio net header.
+
+  The reassembled skb (len=50, summed=3, csum pointing at byte 0 of the IP
+  header) reaches queue_userspace_packet. This time checksum completion
+  computes the IP checksum over the complete 36-byte datagram, yielding
+  0x8a04 instead of the per-fragment 0x4502 — leading to IHL=10 (40-byte
+  header).
+
+  The packet exits queue_userspace_packet with CHECKSUM_PARTIAL *cleared*
+  (summed=0) and reaches ip_do_fragment as a normal (non-CHECKSUM_PARTIAL)
+  packet.
+
+  CVE-2026-99999's ip_do_fragment csum_start defence is bypassed since the
+  check only fires on CHECKSUM_PARTIAL.
+  The only remaining defence is the check "if (mtu < hlen + 8)" added by
+  commit c0726f0caf8c ("ipv4: reject undersized MTUs in ip_do_fragment()").
+  With hlen=40 and mtu=28, ip_do_fragment returns -EMSGSIZE.
+
+  On a kernel without c0726f0caf8c, this path reaches a skb_copy_bits crash
+  and freezes the underlying hypervisor. I reproduced this on Debian 12 /
+  6.1.176-1. Debian 12 / 6.1.187-1 added c0726f0caf8c and no longer crashes
+  on this input — but that commit was written against undersized MTUs, not
+  against this bypass. I have not reproduced a crash on any kernel
+  carrying c0726f0caf8c. The CHECKSUM_PARTIAL bypass itself is unaffected by
+  c0726f0caf8c and still reproduces on 6.1.195-1 (see traces below and the
+  stable branch status further down).
+
+  Observed traces (Problem 2 / fast path, kretprobe on
+  queue_userspace_packet, kpatch on ip_do_fragment):
+
+    Note: csum_start shows (142) at the tracepoint, not 14 as supplied by
+    the guest. The discrepancy is expected due to OVS/VXLAN encapsulation.
+
+    # fast path, only the complete packet reaches queue_userspace_packet
+    #         IP ver,ihl,tos 0x4500 overwriten 0x8a04,
+    #         vnet csum_start=14, csum_offset=0
+    #         CHECKSUM_PARTIAL set
+    #         b0: IP ver,ihl b1: IP ToS
+    qup ENTRY id=0x0100 len=50 summed=3 csum_start=142 net_hdr=142 b0=45 b1=00
+    # IP checksum on the 36 bytes of the datagram leading to 0x8a04
+    qup RETURN ret=0 id=0x0100 len=50 summed=0 b0=8a b1=04
+
+    kpatch ip_do_fragment RAWBYTES: id=0x0100 len=36 bytes=8a 04 00 (...)
+    kpatch ip_do_fragment LAYOUT: id=0x0100 nonlinear=0 nr_frags=0 frag_list=0
+    kpatch ip_do_fragment: id=0x0100 orig_summed=0 cur_summed=0 csum_helped=0
+      csum_start=0 net_hdr=78 ip_hdrlen=40 ihl=10 mtu=28 headroom=78 len=36
+      skb=ffff8a8760cc8a00
+    (...)
+    # the mtu < hlen + 8 check finally kills the packet
+    kpatch ip_do_fragment EMSGSIZE: mtu=28 hlen=40
+
+
+The timing aspect matters: someone who sends packets within the OVS flow
+cache window (~10s) targets the OVS fast path and bypasses CVE-2026-99999's
+defence on CHECKSUM_PARTIAL.
+
+Problem 3 - discrepancies due to an IP.IHL rewrite
+
+ With a different pair of fragments producing checksum 0x4600, the write
+ changes 0x45 to 0x46 (IP.IHL) instead of the ToS byte above. I ran the
+ same cold/hot path test with this checksum.
+
+ Cold path: both fragments are rewritten to 0x4600 in queue_userspace_packet,
+ same as before, but this time neither reaches ip_do_fragment and nothing
+ is sent:
+
+  qup ENTRY id=0x0100 len=42 summed=3 csum_start=142 net_hdr=142 b0=45 b1=00
+  qup RETURN ret=0 id=0x0100 len=42 summed=0 b0=46 b1=00
+  (same for fragment 2, no further trace)
+
+ I'm only reporting this issue, I did not investigate the reason for this
+ drop.
+
+ Hot path: a single skb reaches queue_userspace_packet already with
+ summed=0 and len=46, a length that does not correspond to either one
+ fragment (42) or a full reassembly (50):
+
+  qup ENTRY id=0x0100 len=46 summed=0 csum_start=142 net_hdr=142 b0=45 b1=00
+  qup RETURN ret=0 id=0x0100 len=46 summed=0 b0=45 b1=00
+  kpatch ip_do_fragment RAWBYTES: id=0x0100 len=32 bytes=45 00 (...)
+  kpatch ip_do_fragment LAYOUT: id=0x0100 nonlinear=0 nr_frags=0 frag_list=0
+  kpatch ip_do_fragment: id=0x0100 orig_summed=0 cur_summed=0 csum_helped=0
+    csum_start=0 net_hdr=78 ip_hdrlen=20 ihl=5 mtu=28 headroom=78 len=32
+    skb=ffff8cdc56edbe00
+
+ Here ip_do_fragment parses the header as ihl=5 (unmodified), but the
+ datagram's own total-length field and its actual content are already
+ short by 4 bytes, the amount an IHL of 6 would have consumed as header
+ instead of data. On the target, the listening application reports 12
+ bytes of payload instead of the 8+8=16 bytes sent.
+
+ I do not have a full explanation for this path. I mostly want to flag
+ that there is more than one such case.
+
+STABLE BRANCH STATUS
+====================
+
+Debian 12 / 6.1.176-1:
+  - csum_start=14: sendto() succeeds, the skb_copy_bits crash above
+    reproduces.
+  - Commit c0726f0caf8c absent from changelog.
+
+Debian 12 / 6.1.187-1 onward, including 6.1.195-1:
+  - csum_start=14: sendto() succeeds, Problems 1-3 above reproduce.
+  - Commit c0726f0caf8c present (EMSGSIZE trace above; no crash).
+  - Commit 49d14b54a527 ("net: test for not too small csum_start in
+    virtio_net_hdr_to_skb()") absent from changelog.
+  - RFC net v14 absent.
+
+Debian 13 / 6.12.118-1:
+  - csum_start=14: sendto() returns EINVAL immediately.
+  - csum_start=20-23 (still inside the IP header after the 14-byte
+    Ethernet header): succeeds — the corruption above did not reproduce
+    with these values, but the check in 49d14b54a527 does not cover them.
+  - Commit 49d14b54a527 present in changelog.
+  - RFC net v14 not yet present.
+
+REQUEST / OPEN QUESTIONS
+========================
+
+I have not reproduced a crash on any kernel that already carries
+c0726f0caf8c, only the CHECKSUM_PARTIAL bypass described above (Problems
+1-3), so I don't want to overstate the urgency. But c0726f0caf8c was
+written for undersized MTUs, not for this bypass, so as far as I can
+tell the gap CVE-2026-99999 was meant to close is still open on every
+6.1.y kernel, and is only not crashing today because of an unrelated
+check. I am not a vulnerability researcher, and I may be misjudging how
+exposed this leaves production environments like mine, but it looks to
+me like enough enough of an opening that I'd prefer to keep it visible
+and ideally get it fixed properly rather than relying on an unrelated 
+check to block it.
+
+1. Is a stable backport of the ingress validation (patch 8/15) planned?
+   v14 is much larger than the original, smaller series Michael S. Tsirkin
+   wrote, and touches code that may not exist in 6.1.y. I would be glad
+   to see just the ingress validation land there ahead of the rest of v14
+   (if that's possible).
+
+2. Commit 49d14b54a527 ("net: test for not too small csum_start in
+   virtio_net_hdr_to_skb()") is also absent from 6.1.y and may be worth
+   backporting on its own, regardless of this series' timeline.
+
+STANDALONE REPRODUCER
+=====================
+
+No VM required. Single machine, Debian 12 or 13, OVS installed:
+
+Setup:
+  - veth pair as guest interface (veth-guest-a in OVS br-int with
+    conntrack to force fragment reassembly, veth-guest-b written to
+    by a C program)
+  - Two OVS bridges (br-int + br-tun) connected via patch ports
+  - Loopback VXLAN tunnel via a second veth pair with one end in a
+    network namespace
+
+The conntrack action on br-int forces OVS to reassemble fragments before
+forwarding, mirroring the effect of security group rules in a typical
+cloud deployment.
+
+I can send the script, the C program, or more traces if useful.
+
+Thank you
+Erwan MALIK
