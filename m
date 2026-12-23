@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028737;
-	b=VeAg4DKRAlKKFmNYyQBvXxJB83R/5KHZHupt1fEEeTHNrXqvZFT9Ny+8vbv+VE5ffzBr
-	 5bM8MrqdNZBVV69qUncnLdipUT6oy3ruOlI7ee8poy5IhZMpujJNqU5yn2PSwkq/U34Ws
-	 rBWZh4APlaEWdgqIP0PxAMR12BCUaJR6KOYb3y2Xw1UTyXzfLef9VYPcAKu9DcCH7Cu23
-	 FHZJNDDWDrIfMWbz3iY6b1cF99m5+2mvQqqvmUMb+q7tds6GjrccnKbZafOXFihaejJMV
-	 opSUuD49iUrvOW7FK0HHsP3dPUqhtKjRwjMc/6D75XyxBlkyfJul9WiSAQYn0qkjemA==
+	t=1798028741;
+	b=jldvmJSDoFrAUBnPWE1eFKFVEafp/cX5Bk6puzMe7b/7h4rlW54/StGBq57YXcD9Zf9G
+	 risOXXvmQqoBvPFawYSXGGOKvaCrQW+5TLhrh3D4vk9nQkJYP8w2QOZemWdTSiumizID5
+	 8sOjH1uARkLO/D1IioDyZAcoy7XiUiXRVpRV3lcuzLDXXay/fNi9js6YR9k/j7Tno1i8v
+	 RzkoNqtqjqwfNU2YFH/sSUtcpfqtSrjReyaYru4rLYjCpzEhNoAcje30x03qCoWOJv+kH
+	 DAu1ZtUPPPJ94Z0AcHlKrzG/yFt2K0uD2vfcA8+v9rxZTe3PbsG3Vit8T0b8vV7dRiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028741;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LNKhiAPb2QbhAZXUPQ+GwVWGg4XKNmYUskjFyenyvKc=;
-	b=VHz5IgNr1O2cyIR10JQV5/2EoADCyQ2PhUGcIqG5CQSDrrGSaEUfK43fUmPpi3XZhtAl
-	 W30q9H+BHLvmwobPWFGjz6X4KT64deZFUD9790PqbQ3iHvy3LfHQforlvZMyuaasLfimA
-	 S+NfJShum6ksIESq7z0g2CcdZdopxNgzoUMAGDesjp9f2IVZEE0vwNXsHYl7p/vX3U5v3
-	 WnTYFB0K6TVRDOrX4ThGVgK2jdl/GvVLlJ12xNOdogHv40CjspxyvTHzHhF4j2qlnxYtJ
-	 lTOlYxJoaluurSleqXcqpcyIppeyyefmveZSyba6EpuS4rw/doVLgmK1grGdD4vHHHQ==
+	bh=mznWHo8yCCSQcdwrqhbxmdozOVDQWtqk0m3BeP79ACE=;
+	b=L5hdCkoDh/wq9mfKTSpfOZNk6Pr7wiVqLxbiicx9v6lAh4Mt2BAKhxYwNTFznc0ZymrG
+	 KUMnDNNvRrtpjm/NM6RdPoZnpPP5OMgIbQqhXO4KkLt9xUj5tem6XpjsCv7KutNLRebuG
+	 AZMRWR+I/8itnNQMIW0RKeHCrbrGMaBcmkqo9kWGYR08F+nLIG1Et+FiBS5MT6Tm3Zlmt
+	 Bv8A0xjXINBsT8Q/MzdPYYkLhHQxmSeMtRwRUw41NinhB1qXBituza5uVSnoInQwExUgy
+	 FvUrXmGpBx+SX/gPnpj6pRGrk81vCNSzMw9sfP75SW5D1wrq8WXJZi7/frXG/Xf4uAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HN58FyOG;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rgumaetq;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4EC606A33E
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4EC606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4CA606A338
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4CA606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HN58FyOG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rgumaetq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798028737; x=1829564737;
+  t=1798028740; x=1829564740;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=LNKhiAPb2QbhAZXUPQ+GwVWGg4XKNmYUskjFyenyvKc=;
-  b=HN58FyOG2k8q2I9Fs1UmDc4IkKJNDWBy2zYDS7odoH3HnibviRCjI3qC
-   ZgCV4FViLfbwIwHcjTE8Q4Ca6m72x0yfI4OkHURnfGh/wlZKdviz6xjex
-   jLG/9x6yWwVmOCCdw+cSnbuUKkoeYIznqeDZdAQ/khF50ggF8qYmfCw9u
-   8vQVC+5dJD4EfIvKJUM0HPRpfeBLuFpPLFSExblx/q+4P2vPrdNE606Kb
-   mpOLNVZsjzrdFDIJ54NW+YozAsD1LaJupia5F9Fx7jkEprdX9ISXZvSp7
-   9gKzsWK6R0VKa6dpJNI5uxxyTtn//OFkiu7xW4/79TlvnxRLxzg/jbHhJ
+  bh=mznWHo8yCCSQcdwrqhbxmdozOVDQWtqk0m3BeP79ACE=;
+  b=RgumaetqVj8SdA6in15dhSCB8JGExZDkc535dKO6BiRjR+/LGIvSBq/W
+   azgSbeuWt5j4aRhRJq0sfcXtogIZrfUR1E4oMqFJNuxIMS+/nXK5kQqpR
+   h2v3KPw0zsAKKdr2NQvDDVW6xPA1IzPe43iEBrtfcIXAyX67y/UxXndjt
+   KORGY7eFu7necFbmU2MszhhaRo/GvyGl7TjCcgAGT71etxoXfJnAF/pGi
+   cFNLHDhixJZ2W4w1nNKqIbx9MYSgZCYVtIFWgKknPHcT6+OD7FS22LhPU
+   zYZpHzbANgX5bNA+tsmMB56XNQFB7NPVZlpcOudLFPcWnul54ygHYtBkm
    Q==;
-X-CSE-ConnectionGUID: NPbjm19sTqq64A195wcnbQ==
-X-CSE-MsgGUID: VQicQjQOT0CIsH3IL57qpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161869"
+X-CSE-ConnectionGUID: a3xVkaSmT+CGz7HexuFSQQ==
+X-CSE-MsgGUID: TZRD/v8IT4CJc8vUXQX2gw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161886"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7161869"
+   d="scan'208";a="7161886"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:36 -0800
-X-CSE-ConnectionGUID: 4RuIDOi2RyyujrsG9jrycA==
-X-CSE-MsgGUID: 3cr1Ukl4RFmqanwORsTuEg==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:39 -0800
+X-CSE-ConnectionGUID: dehgJA15RtiVnYNEXM0qHA==
+X-CSE-MsgGUID: Y7SloYykSCm9WPQdXRuVEA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19303501"
+   d="scan'208";a="19303507"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:29 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:32 -0800
 Received: from pkitszel-desk.tendawifi.com (unknown [10.245.244.158])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id 25C8D2FC46;
-	Wed, 23 Dec 2026 12:25:27 +0000 (GMT)
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id 9AFA02FC47;
+	Wed, 23 Dec 2026 12:25:30 +0000 (GMT)
 From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -86,11 +86,10 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	brett.creeley@amd.com,
 	Petr Oros <poros@redhat.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Aaron Ma <aaron.ma@canonical.com>
-Subject: [RFC net-next v9 11/13] ice: represent RSS LUTs as devlink resources
-Date: Wed, 23 Dec 2026 13:14:40 +0100
-Message-ID: <20261223122453.121382-12-przemyslaw.kitszel@intel.com>
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Subject: [RFC net-next v9 13/13] ice: support up to 256 VF queues
+Date: Wed, 23 Dec 2026 13:14:42 +0100
+Message-ID: <20261223122453.121382-14-przemyslaw.kitszel@intel.com>
 X-Mailer: git-send-email 2.51.1
 In-Reply-To: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
 References: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
@@ -105,1462 +104,1498 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-E800 family offers three kinds of RSS LUTs: VSI LUT (sized 64), GLOBAL LUT
-(sized 512), and PF LUT (sized 2048). Until now the GLOBAL kind was not
-used at all. There are two possible usages for it, subsequent commit will
-give VF option to acquire it, and this one enables PF to switch between PF
-LUT and GLOBAL LUT - switching to smaller one is, again, to make it
-possible for VF to then acquire the former one.
+Add support for up to 256 VF queues. To enable more than usual 16, user
+needs to give the VF a bigger RSS LUT, via devlink resource "rss_lut" of
+the VF port: size 512 (one of GLOBAL LUTs) for 64 queues, or size 2048
+(the PF LUT of its PF) for maximum of 256 queues. The PF LUT is initially
+used by the PF, so the PF has to switch to a GLOBAL LUT first, see
+examples further below. iavf asks for one queue pair per CPU when it
+initializes on a VF with a bigger RSS LUT. A VF that is already up keeps
+its queue count, until more queues are requested by usual ethtool -L
+command.
 
-Devlink resources are used to let user show current usage and change the
-allocation, see examples below.
+Hook up the VIRTCHNL_OP_ENABLE_QUEUES_V2, VIRTCHNL_OP_DISABLE_QUEUES_V2
+and VIRTCHNL_OP_MAP_QUEUE_VECTOR handlers, with the get_q_vector
+callback of SR-IOV VFs, add the VIRTCHNL_OP_GET_MAX_RSS_QREGION handler,
+and grant VIRTCHNL_VF_LARGE_NUM_QPAIRS to VFs with a GLOBAL or PF LUT.
 
-Each PF has a "rss_lut" resource, the size of its RSS LUT in entries.
-It is a runtime resource, a new size applies immediately. The whole
-device devlink instance reports how many LUTs of each kind the device has,
-and how many of them are in use (occ), those are read-only.
+Register the devlink port of each VF also in the legacy eswitch mode,
+with no netdev and no port function ops there, and put the VF resources
+on it. The port lives as long as the VF, a representor only binds its
+netdev to it.
 
-Default state on a card with 8 PFs, asking the "whole device" instance,
-note that there are as many PF LUTs as there are PFs, and, for e810, there
-are 16 GLOBAL LUTs:
-$ devlink resource show devlink_index/11
-devlink_index/11:
-  name rss_lut_512 size 16 occ 0 unit entry dpipe_tables none
-  name rss_lut_2048 size 8 occ 8 unit entry dpipe_tables none
+A PF reset keeps the RSS LUT size of a VF set by the user, as for the PF.
+If it can't be restored, the VF gets its VSI LUT and at most 16 queues.
 
-Now let's switch a PF to a GLOBAL LUT:
-$ sudo devlink resource set pci/0000:18:00.0 path rss_lut size 512
-And show its resources after that:
-$ devlink resource show pci/0000:18:00.0
-pci/0000:18:00.0:
-  name rss_lut size 512 unit entry size_min 512 size_max 2048 size_gran 512 dpipe_tables none
-now `ethtool -x $ifacename` will report smaller RSS table.
+Number of MSI-X vectors assigned to VF is orthogonal to this.
 
-Changing the LUT of a PF keeps the RSS indirection table set by the user,
-ethtool_rxfh_indir_resize() repeats it to fill a bigger LUT, and folds it
-into a smaller one. A change to a smaller LUT that the table can't be
-folded into is rejected. Without a user table the new LUT spreads traffic
-over as many Rx queues as it can hold. The PF LUT change is done under
-rtnl, as the ethtool core sizes its RSS buffers by the table size, and
-records the size of the user table, under rtnl.
+Note that VF reset is deferred to service task. A message from the VF
+while that reset is pending does the reset instead, without a reply, so
+the VF never sees a half-applied change.
 
-FW drops RSS LUT assignments on reset, so the driver gives the PF its PF
-LUT back after each reset, with the user table repeated to fill it, then
-restores the size set by the user. If that fails, e.g. another PF took
-the last free GLOBAL LUT meanwhile, the driver warns and keeps the PF LUT.
-Changes are rejected with -EBUSY
-while a reset is in progress.
+Raise the VIRTCHNL_OP_REQUEST_QUEUES limit of 16 queues to what the RSS
+LUT of the VF can address. A VF request for more queues is granted only
+when the VF fits in one free range of PF queues (its own queues count as
+free), as scattered queue mapping is not implemented for VFs. A write
+to sriov_vf_msix_count fails with -ENOSPC when the VF would not fit,
+and with -EBUSY while a reset is in progress or the VF is not ready; it
+sets no more queues than the RSS LUT of the VF can address. When the
+MSI-X allocation for a VF fails, its vectors are skipped later on, so
+the registers of PF vectors are not touched. A VF without
+VIRTCHNL_VF_LARGE_NUM_QPAIRS can still request at most 16 queues, and
+its RSS LUT of 64 entries is repeated to fill the bigger LUT of its VSI.
 
-RSS LUTs can't be changed while ADQ is configured, or with RSS disabled,
-e.g. in safe mode. ADQ can't be configured while the RSS LUTs of the PF
-are reassigned.
-ADQ is not intended to work with XLVF.
+Mark VFs disabled when preparing for a PF reset, until
+ice_reset_all_vfs() rebuilds them, so devlink does not change the RSS
+LUT of a VF in between. If the VSI rebuild of a VF fails, clear that
+mark anyway, so a VFLR can still reset the VF.
 
-Keep the NAC topology in the safe mode caps, otherwise the PFs of the
-secondary NAC collide with the primary ones in the table of LUT owners.
-ice_is_dual() and ice_is_primary() now answer the same in safe mode as
-in the normal mode.
+How to use:
+0. find the devlink port of the VF, pci/0000:18:00.0/3 below:
+   devlink port show | grep 'pfnum 0 vfnum 0'
 
+1. Up to 64 queues
+   a. give the VF one of 16 GLOBAL LUTs:
+      sudo devlink resource set pci/0000:18:00.0/3 path rss_lut size 512
+   b. if more queues are wanted:
+      sudo ethtool -L $vfiface combined $more
+
+2. Up to 256 queues
+   a. switch the PF to a GLOBAL LUT, that frees its PF LUT:
+      sudo devlink resource set pci/0000:18:00.0 path rss_lut size 512
+   b. give the PF LUT to the VF:
+      sudo devlink resource set pci/0000:18:00.0/3 path rss_lut size 2048
+   c. if more queues are wanted:
+      sudo ethtool -L $vfiface combined $more
+
+3. display current RSS LUT or RSS table:
+   a. see if RSS is mapped correctly (e.g. for size 512 there are 512
+      entries expected):
+      ethtool -x $vfiface
+   b. see what devlink devices are present:
+      devlink dev show # note the "whole dev aggregate" device over your pci netdevs
+   c. see PF, VF, and "whole device aggregate" resources:
+      devlink resource show pci/0000:18:00.0 # PF
+      devlink resource show pci/0000:18:00.0/3 # VF port
+      devlink resource show devlink_index/3 # whole dev
+
+output will look like below, for a VF with a GLOBAL LUT:
+pci/0000:18:00.0/3:
+  name rss_lut size 512 unit entry size_min 64 size_max 2048 size_gran 64 dpipe_tables none
+
+Big thanks to Mateusz for working together on the whole story for long
+time! Big thanks to Alex Loktionov for pointing the reason of one nasty
+bug with the message size!
+
+Co-developed-by: Mateusz Polchlopek <mateusz.polchlopek@intel.com>
+Signed-off-by: Mateusz Polchlopek <mateusz.polchlopek@intel.com>
+Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
-CC: Aaron Ma <aaron.ma@canonical.com>
 v9:
- * restore the RSS LUT size set by the user after a reset, and warn if
-   that fails, instead of logging that the reset discarded it (Jakub)
- * register the resource with struct devlink_resource_ops
+ * the "rss_lut" resource of a VF is on its devlink port, registered
+   also in legacy mode, instead of on a VF devlink instance nested in
+   the PF one (Jakub)
+ * keep the RSS LUT size of a VF set by the user across a PF reset,
+   instead of going back to the VSI LUT (Jakub)
 
 v8:
- * reject RSS LUT updates after a failed devlink reload
- * a Global LUT ID handed out by FW is taken even if the table still
-   has an owner for it, CORER frees LUTs of all PFs (me)
- * commit message: without a user table the new LUT covers as many Rx
-   queues as it can hold, not the default spread (me)
+ * a VF with a granted queue count that does not fit at the reset keeps
+   its previous count, instead of being left without a VSI (me)
+ * ice_vf_max_contig_qs(): skip the queue maps of a VF whose VSI rebuild
+   failed and freed them (me)
+ * move ice_vf_max_contig_qs() to ice_vf_lib.c, return -ENOMEM when it
+   can't allocate its bitmaps, instead of 0 that looked like no free
+   range; handle that in both callers (Sashiko)
+ * drop the sriov_vf_msix_count check against all free PF queues, it
+   didn't count the VF's own queues as free and failed with -EINVAL
+   where the one free range check passes; that check covers it (Sashiko)
+ * sriov_vf_msix_count: fail with -EBUSY while a reset is in progress or
+   the VF is not ready, and cap the queue count at what the RSS LUT of
+   the VF can address (me)
+ * rebase on "ice: lock VF config while changing its MSI-X vector
+   count": release vf->cfg_lock on the -ENOSPC path of
+   sriov_vf_msix_count
+ * skip the vectors of a VF whose MSI-X allocation failed, instead of
+   clearing bits before the IRQ tracker bitmap and writing the
+   registers of PF vectors (me)
+ * mark VFs disabled before a PF reset under their cfg_lock, so a VF
+   reset in progress can't clear the mark (me)
+ * take the VF's cfg_lock in ice_rebuild_rss_luts() when it switches
+   the VF back to its VSI LUT and caps num_req_qs (me)
+ * warn when the VF devlink instance can't be created (Sashiko)
+ * doc: a VF request that doesn't fit is answered with how many queues
+   the VF can get, the driver doesn't always log it (me)
 
 v7:
- * keep the user RSS indirection table when the PF LUT changes, also on
-   reset, instead of resetting it to the default spread: it is repeated
-   to fill a bigger LUT, and folded into a smaller one, with
-   ethtool_rxfh_indir_resize(); a change to a smaller LUT that the table
-   can't be folded into is rejected (Jakub)
- * reject a PF LUT change when the user RSS indirection table uses
-   queues that the new LUT can't spread traffic to (me)
- * one runtime "rss_lut" resource per PF, the size of its LUT in entries,
-   no more two-step switch via lut_512/lut_2048 counts, no "rss" parent
-   resource (Jakub); a small deviation: a new size applies right away,
-   it is the LUT in use, not a cap for the next LUT allocation
- * whole device rss_lut_512 and rss_lut_2048: size is the number of LUTs
-   of the device, occ is how many of them are in use, read-only (Jakub)
- * move rss_lut_lock, setting the default RSS LUT type only on VSI
-   init, and the Q_OPT source of the RDMA filter toggle to a new patch,
+ * one runtime "rss_lut" resource per VF, like for the PF, the size of
+   its RSS LUT in entries (Jakub); a VF switches between LUTs in one
+   step, and goes back to its VSI LUT with size 64
+ * move capping the RSS queue count by the RSS LUT type to a new patch,
    "ice: prepare RSS LUT config for runtime LUT changes" (Jakub)
- * move the PF rss_size limit on a LUT change here from "ice: support
-   up to 256 VF queues", along with its changelog entries; with this
-   patch alone a PF with more than 64 queues put queue ids above 63 into
-   a GLOBAL LUT (me)
- * reject RSS LUT changes with RSS disabled, e.g. in safe mode (me)
- * ice.rst: say how many queues each kind of RSS LUT spreads traffic
-   to (Sashiko)
- * check the global LUT ID from FW against the size of the table, it is
-   used as an index (Sashiko)
- * one owner table for PF LUTs and one per NAC for global LUTs, instead
-   of a table per devlink resource ID plus one for global LUTs of the
-   secondary NAC (me)
- * clear ICE_FLAG_TC_MQPRIO when the ADQ setup fails, it blocked RSS
-   LUT changes until mqprio was reconfigured (Sashiko)
- * commit message: describe the ADQ and safe mode handling (Sashiko)
+ * move the PF rss_size limit on a LUT change, with its changelog
+   entries, to "ice: represent RSS LUTs as devlink resources", which
+   needs it already (me)
+ * raise the VIRTCHNL_OP_REQUEST_QUEUES limit here, not in "ice: bump to
+   256qs for VF", which lacked the check that the queues fit in one free
+   range (me)
+ * don't join the ret and len declarations in ice_vc_get_vf_res_msg(),
+   this patch doesn't touch them otherwise (me)
+ * unregister the VF devlink instances before pci_disable_sriov(), not
+   after the VF PCI devices they belong to are gone (me)
+ * clear the disabled state of a VF whose VSI rebuild failed on a PF
+   reset, it blocked the VFLR that can recover the VF (me)
+ * check that the VF queues fit in one free range of PF queues also when
+   sriov_vf_msix_count changes their count, and return -ENOSPC before
+   anything is torn down (me)
+ * commit message: describe the deferred VF reset done by the next VF
+   message, the queue range check, the 16 queue limit without
+   VIRTCHNL_VF_LARGE_NUM_QPAIRS, and VFs marked disabled on PF reset
+   (Sashiko)
+ * commit message: a VF that is already up keeps its queue count when it
+   gets a bigger RSS LUT, until ethtool -L asks for more; list the LARGE
+   VF opcodes hooked up here (me)
+
+v6:
+ * document in ice.rst that VF queues must fit in one free range of PF
+   queues, so with many VFs only a few get 64 queues, and 256 may not be
+   available even with a PF LUT (Petr)
 
 v5:
- * keep the NAC topology in safe mode caps, secondary NAC PFs collided
-   with primary ones in the devlink RSS LUT table (Sashiko)
- * fix the kernel-doc opener of ice_rss_lut_resource_state(), the whole
-   comment was ignored (me)
- * assert rss_lut_lock in ice_vsi_update_rss_lut() (me)
- * don't set rss_size of the PF VSI when restoring its PF LUT after
-   reset, the PF VSI rebuild right after sets the default anyway
-   (Sashiko)
+ * keep reporting the 64 entry RSS LUT to VFs without
+   VIRTCHNL_VF_LARGE_NUM_QPAIRS, and repeat their LUT over the bigger
+   LUT of the VSI; iavf before this series allocates its LUT buffer
+   only once, and overflowed it after a bigger LUT was assigned (Petr)
+ * grant REQUEST_QUEUES only when the VF fits in one free range of Tx
+   and Rx queues, counting its own queues as free; scattered mapping
+   is not implemented for VFs, and requests of 64 or 256 queues
+   fragmented the PF queue space, so VFs came up with unprogrammed
+   queues (Petr)
+ * offer no more queues than that in the reply to a too big request,
+   not just the RSS LUT limit (Sashiko)
+ * drop the check against ICE_MAX_QS_PER_VF, the RSS LUT limit is never
+   bigger (me)
+ * mark VFs disabled when preparing for PF reset, until
+   ice_reset_all_vfs() rebuilds them; devlink could change the RSS LUT
+   of a VF just after the PF rebuild, and the VF VSI rebuild then went
+   back to the VSI LUT, with the LUT still taken in the table (Sashiko)
+ * register VF devlink resources before devl_register(), and unregister
+   them after devl_unregister(), under one devl lock section, so the
+   VF devlink instance is never visible without them (Sashiko)
+ * drop the second ice_get_vf_vsi() call in ice_vc_config_rss_lut(),
+   the VSI is now looked up before the LUT size check (Sashiko)
 
 v4:
- * take rtnl when devlink changes the RSS LUT of the PF, the new LUT is
-   filled based on NETIF_F_RXHASH, which raced with ndo_set_features
+ * after a PF reset, lower the queue count only of VFs that lost a bigger
+   RSS LUT, and only to 16; ice_vsi_decfg() set every VF back to the
+   default count, dropping queues granted by REQUEST_QUEUES or set via
+   sriov_vf_msix_count, and took the PF from vsi->back, which is not the
+   VF's PF for the SR-IOV LAG placeholder VSIs (Sashiko)
+ * cap REQUEST_QUEUES at 16 for VFs without VIRTCHNL_VF_LARGE_NUM_QPAIRS,
+   also when they use a bigger RSS LUT (Sashiko)
+ * report ICE_VF_VSI_ID as vport_id in GET_MAX_RSS_QREGION reply, not the
+   HW VSI number (Sashiko)
+ * clear ICE_VF_STATE_NEEDS_RESET on every VF reset, so a VF is not reset
+   again for a change that was already applied (Sashiko)
+ * don't create VF devlink instance without VF pci_dev, e.g. on s390
    (Sashiko)
- * drop the -EAGAIN checks from get/set_rxfh, they broke ethtool -L after
-   ethtool -X, and were hit after the hash function and key were already
-   written (Sashiko); the PF RSS LUT size now changes only under rtnl,
-   also on reset (me)
- * tell the ethtool core when the user RSS LUT is dropped, on devlink LUT
-   change and on reset (Sashiko)
- * reject devlink RSS LUT changes while a reset is in progress, they
-   could leak a global LUT (Sashiko)
- * log when a reset discards a devlink RSS LUT assignment (Sashiko)
- * drop global RSS LUTs of the PF from the table already in
-   ice_prepare_for_reset(), FW frees them on reset and could give them
-   to other PFs before our rebuild cleaned the table, that hit the WARN
-   in ice_devl_res_take() when LUT changes raced resets of other PFs (me)
- * taking adapter devl there also waits for devlink RSS LUT changes that
-   checked for a reset just before it was requested, they could still
-   leak a global LUT (Sashiko)
- * keep the specific extack message and the real errno when a LUT change
-   fails (Sashiko)
- * declare rel_err at function scope, a declaration right after a label
-   does not build with GCC < 11 and breaks sparse (Jakub)
- * document the devlink resources in ice.rst (Sashiko)
+ * document the VF devlink instance and its RSS LUT resources in ice.rst
+   (Sashiko)
+ * do a pending deferred VF reset before handling the next message from
+   that VF, instead of answering it from a half-applied RSS LUT change
+   (GET_VF_RESOURCES offered 64 queues without LARGE_NUM_QPAIRS)
+ * re-run service task at once if a deferred VF reset was scheduled
+   during its pass, after ice_handle_deferred_vf_reset(); the wake-up
+   from ice_schedule_vf_reset() is a no-op while the task runs, so the
+   reset waited for the service timer, up to 1 s (me)
+ * report the VF queue allocation in num_queue_pairs also with
+   VIRTCHNL_VF_LARGE_NUM_QPAIRS, as in legacy mode and as the
+   out-of-tree ice does, instead of the RSS LUT queue limit; VF learns
+   the limit from GET_MAX_RSS_QREGION or from a REQUEST_QUEUES denial
+   (Sashiko)
+ * declare ret and len in one line in ice_vc_get_vf_res_msg()
 
 v3:
- * don't free the user RSS LUT in ice_vsi_decfg(), it was done outside
-   of pf->rss_lut_lock, and is redundant anyway: ice_vsi_cfg_def() frees
-   it under the lock when the LUT size changes (Sashiko)
- * fill the new RSS LUT under rss_lut_lock (me)
- * keep PF RSS LUT zeroed on change when RXHASH is disabled (me)
- * restore default RSS LUT assignment of PF after reset, FW drops it
- * dual-NAC: each NAC numbers its PFs from 0, offset secondary NAC PFs by
-   ICE_PORTS_PER_QUAD in the devlink resource table, reserve
-   2 * ICE_PORTS_PER_QUAD PF LUT slots
- * dual-NAC: FW of each NAC numbers its global LUTs from 0, keep a separate
-   global LUT table for the secondary NAC
- * register PF devlink resources only in the regular probe path, not in
-   FW recovery mode, where pf->adapter is NULL
- * restore VF aggregator node accounting in ice_vsi_decfg(), removed by
-   mistake (me)
- * drop PF RSS LUT ownership also in ice_deinit_pf(), ice_vsi_decfg()
-   skips it after a NO_INIT VSI rebuild (me)
- * drop a stray debug change of the error message in ice_get_rss_lut()
+ * allocate VF devlink with ice as the owning driver, via new
+   devlink_alloc_drv(); VF device could be unbound or bound to iavf at
+   that point (me)
+ * create VF devlinks only after all VFs are started, not while
+   ice_start_vfs() can still fail and release their VSIs (me)
+ * check VF VSI for NULL in ice_vc_request_qs_msg() (me)
+ * restore default RSS LUT assignment of VFs after PF reset, FW drops it
+ * wake up service task when scheduling a deferred VF reset (Sashiko)
+ * lower VF queue count to the capacity of its new RSS LUT when the LUT
+   shrinks, instead of keeping the queues allocated and offering them
+   to iavf without VIRTCHNL_VF_LARGE_NUM_QPAIRS (me)
 
 v2:
- * replace -ENOANO with proper WARN_ON for "assumption error" (Alex)
- * fix goto label (Sashiko)
- * avoid queues being 0 in ADQ mode (Sashiko)
- * undo ice_take_rss_lut_pf() on error path (Sashiko)
- * program the PF VSI context with the new LUT type and global LUT ID
-   after writing the LUT, so the PF really switches to the new table;
-   publish the global LUT ID to the VSI only after a successful switch
- * limit PF rss_size to the queue capacity of its current RSS LUT
-   (64 for GLOBAL) on devlink LUT switch; restore it from num_rxq when
-   switching back to the PF LUT
- * drop the cached user RSS LUT when the RSS table size changes, on
-   devlink LUT switch and on reset
- * use logical_pf_id for all PF bookkeeping of devlink resources, as the
-   PF LUT resource is sized by the number of functions
- * warn when FW fails to free a global RSS LUT
- * return -EAGAIN from get/set_rxfh when the LUT was resized after
-   the core sized the indirection table
- * reject ADQ when RSS LUTs are reassigned via devlink, and reject
-   devlink RSS LUT changes when ADQ is configured (-EOPNOTSUPP)
- * remove trailing whitespace
- * commit message: GLOBAL LUT is sized 512, not 256
+ * drop getting VF ref around vf->needs_deferred_reset, it only opened
+   a window for resource leak and was not needed anyway (Sashiko)
+ * replace needs_deferred_reset bitfield with ICE_VF_STATE_NEEDS_RESET
+   bit, consumed by test_and_clear_bit() before the reset, so a request
+   coming in during the reset is not lost
+ * take vfs.table_lock in service task only when a deferred VF reset
+   is pending, so freshly enabled VFs do not time out on
+   VIRTCHNL_OP_VERSION
+ * add !CONFIG_PCI_IOV stub for ice_schedule_vf_reset()
+ * create VF devlink in ice_start_vfs() under vfs.table_lock instead
+   of lazily from the virtchnl handler; take PF devlink lock around
+   devl_nested_devlink_set(); handle VF without devlink on teardown
+ * take cfg_lock before the adapter devlink lock in VF resource setters,
+   and reject changes while the VF is not ready (ice_vf_is_ready())
+ * switch VF VSI context to the new LUT synchronously, so HW no longer
+   uses the old LUT when it is released
+ * use logical_pf_id for VF allocation of PF LUT slots
+ * report the RSS qregion width from LUT capacity, and reject VF queue
+   requests above it
+ * drop ICE_VSI_FLAG_RELOAD, it was set but never tested (and
+   overwritten on VF reset anyway)
+ * use ice_get_vf_vsi() instead of open coding it (Sashiko)
+ * commit message: the whole device aggregate is a shared devlink
+   instance (devlink_index/N), not a faux device
+ * check devl_nested_devlink_set() return value (Sashiko)
 ---
- Documentation/networking/devlink/ice.rst      |  61 ++
- drivers/net/ethernet/intel/ice/Makefile       |   1 +
- .../net/ethernet/intel/ice/devlink/resource.h |  26 +
- drivers/net/ethernet/intel/ice/ice.h          |   4 +-
- drivers/net/ethernet/intel/ice/ice_adapter.h  |  29 +
- drivers/net/ethernet/intel/ice/ice_common.h   |   1 +
- drivers/net/ethernet/intel/ice/ice_lib.h      |   3 +
- .../net/ethernet/intel/ice/devlink/devlink.c  |   2 +
- .../net/ethernet/intel/ice/devlink/resource.c | 671 ++++++++++++++++++
- drivers/net/ethernet/intel/ice/ice_adapter.c  |  19 +-
- drivers/net/ethernet/intel/ice/ice_common.c   |   5 +-
- drivers/net/ethernet/intel/ice/ice_lib.c      |  57 +-
- drivers/net/ethernet/intel/ice/ice_main.c     |  30 +-
- 13 files changed, 902 insertions(+), 7 deletions(-)
- create mode 100644 drivers/net/ethernet/intel/ice/devlink/resource.h
- create mode 100644 drivers/net/ethernet/intel/ice/devlink/resource.c
+ Documentation/networking/devlink/ice.rst      |  31 +++-
+ .../net/ethernet/intel/ice/devlink/resource.h |   4 +
+ drivers/net/ethernet/intel/ice/ice.h          |   1 +
+ drivers/net/ethernet/intel/ice/ice_irq.h      |   2 +-
+ drivers/net/ethernet/intel/ice/ice_vf_lib.h   |  13 ++
+ .../ethernet/intel/ice/ice_vf_lib_private.h   |   1 +
+ drivers/net/ethernet/intel/ice/virt/rss.h     |   1 +
+ .../net/ethernet/intel/ice/virt/virtchnl.h    |   4 +
+ drivers/net/ethernet/intel/ice/devlink/port.c |  22 ++-
+ .../net/ethernet/intel/ice/devlink/resource.c | 151 +++++++++++++++++-
+ drivers/net/ethernet/intel/ice/ice_irq.c      |   6 +-
+ drivers/net/ethernet/intel/ice/ice_main.c     |  29 +++-
+ drivers/net/ethernet/intel/ice/ice_repr.c     |  10 +-
+ drivers/net/ethernet/intel/ice/ice_sriov.c    |  58 ++++++-
+ drivers/net/ethernet/intel/ice/ice_vf_lib.c   |  83 +++++++++-
+ drivers/net/ethernet/intel/ice/virt/queues.c  |  47 ++++--
+ drivers/net/ethernet/intel/ice/virt/rss.c     |  54 ++++++-
+ .../net/ethernet/intel/ice/virt/virtchnl.c    |  36 +++++
+ 18 files changed, 502 insertions(+), 51 deletions(-)
 
 diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
-index 792e9f8c846a..9c343f4a1186 100644
+index 9c343f4a1186..f6024d5dd830 100644
 --- a/Documentation/networking/devlink/ice.rst
 +++ b/Documentation/networking/devlink/ice.rst
-@@ -485,3 +485,64 @@ and arbitration among them is based on assigned weights.
+@@ -503,8 +503,9 @@ a global LUT, and 256 with a PF LUT.
+       - Instance
+       - Description
+     * - ``rss_lut``
+-      - PF
+-      - The size of the RSS LUT of the function, 512 or 2048 for a PF.
++      - PF, VF port
++      - The size of the RSS LUT of the function, 512 or 2048 for a PF, and
++        64, 512 or 2048 for a VF.
+         Only these sizes are accepted, not every multiple of ``size_gran``.
+         A new size applies immediately (``runtime`` configuration mode).
+     * - ``rss_lut_512``
+@@ -517,6 +518,25 @@ a global LUT, and 256 with a PF LUT.
+         in use. Read-only.
  
-     # assign tx_share to the VF
-     $ devlink port function rate set pci/0000:4b:00.0/2 tx_share 500Mbps
+ The whole device devlink instance is shared by all PFs of the device.
++The resource of a VF is on its devlink port (``pci/<PF BDF>/<port index>``,
++flavour ``pcivf``), which the PF registers in both eswitch modes. A VF can
++use a global LUT, or the PF LUT of its PF, once the PF switched to a global
++LUT.
 +
-+Resources
-+=========
++A VF uses its VSI LUT by default, which spreads traffic over up to 16
++queues. With a global LUT the VF can use up to 64 queues, and up to 256 with
++a PF LUT. Changing the LUT of a VF resets the VF, and lowers its queue count
++if the new LUT can't spread traffic over all of them. The VF driver picks
++the queue count as usual, more queues are requested with ``ethtool -L``.
++More than 16 queues need a VF driver that supports
++``VIRTCHNL_VF_LARGE_NUM_QPAIRS``, like ``iavf``.
 +
-+The ``ice`` driver exposes the RSS lookup tables (LUTs) of the device as
-+devlink resources. E800 devices have three kinds of RSS LUTs: a VSI LUT
-+(64 entries) for each VSI, 16 global LUTs (512 entries) for each NAC of the
-+device, and a PF LUT (2048 entries) for each PF. By default each PF uses its
-+PF LUT. RSS spreads traffic over up to 16 queues with a VSI LUT, 64 with
-+a global LUT, and 256 with a PF LUT.
++The queues of a VF must be one contiguous range of the PF Tx and Rx queues,
++so a request is granted only when the VF fits in one free range (its own
++queues count as free), otherwise the VF is told how many queues it can get.
++The queues of other VFs fragment that space, so with many VFs only a few
++of them can get 64 queues, and a VF may not get 256 queues even with a PF
++LUT.
+ 
+ Changing the LUT of a PF keeps the RSS indirection table set with
+ ``ethtool -X``, also across a reset. The table is repeated to fill a bigger
+@@ -546,3 +566,10 @@ progress.
+     pci/0000:18:00.0:
+       name rss_lut size 512 unit entry size_min 512 size_max 2048 size_gran 512
+         dpipe_tables none
 +
-+.. list-table:: Resources implemented
-+    :widths: 15 15 70
-+
-+    * - Name
-+      - Instance
-+      - Description
-+    * - ``rss_lut``
-+      - PF
-+      - The size of the RSS LUT of the function, 512 or 2048 for a PF.
-+        Only these sizes are accepted, not every multiple of ``size_gran``.
-+        A new size applies immediately (``runtime`` configuration mode).
-+    * - ``rss_lut_512``
-+      - whole device
-+      - The number of global LUTs of the device, ``occ`` is how many of them
-+        are in use. Read-only.
-+    * - ``rss_lut_2048``
-+      - whole device
-+      - The number of PF LUTs of the device, ``occ`` is how many of them are
-+        in use. Read-only.
-+
-+The whole device devlink instance is shared by all PFs of the device.
-+
-+Changing the LUT of a PF keeps the RSS indirection table set with
-+``ethtool -X``, also across a reset. The table is repeated to fill a bigger
-+LUT. A change to a smaller LUT is rejected if the table doesn't fit it, reset
-+the table with ``ethtool -X <dev> default`` first.
-+
-+RSS LUTs can't be changed while ADQ is configured, and ADQ can't be
-+configured while the RSS LUTs of the PF are reassigned.
-+
-+Firmware drops the LUT assignments on reset (PFR, CORER or GLOBR). The
-+driver then restores the sizes set by the user. If it can't, e.g. another
-+PF took the last free global LUT meanwhile, it logs a warning and keeps
-+the default size. Changes are rejected with ``EBUSY`` while a reset is in
-+progress.
-+
-+.. code:: shell
-+
-+    # whole device on a card with 8 PFs
-+    $ devlink resource show devlink_index/11
-+    devlink_index/11:
-+      name rss_lut_512 size 16 occ 0 unit entry dpipe_tables none
-+      name rss_lut_2048 size 8 occ 8 unit entry dpipe_tables none
-+
-+    # switch a PF to a global LUT
-+    $ devlink resource set pci/0000:18:00.0 path rss_lut size 512
-+    $ devlink resource show pci/0000:18:00.0
-+    pci/0000:18:00.0:
-+      name rss_lut size 512 unit entry size_min 512 size_max 2048 size_gran 512
-+        dpipe_tables none
-diff --git a/drivers/net/ethernet/intel/ice/Makefile b/drivers/net/ethernet/intel/ice/Makefile
-index a952bacb7ec7..e50e02efbf7a 100644
---- a/drivers/net/ethernet/intel/ice/Makefile
-+++ b/drivers/net/ethernet/intel/ice/Makefile
-@@ -34,6 +34,7 @@ ice-y := ice_main.o	\
- 	 devlink/devlink.o	\
- 	 devlink/health.o \
- 	 devlink/port.o \
-+	 devlink/resource.o \
- 	 ice_sf_eth.o	\
- 	 ice_sf_vsi_vlan_ops.o \
- 	 ice_ddp.o	\
++    # give the freed PF LUT to the first VF of that PF, and use 256 queues there
++    $ devlink port show pci/0000:18:00.0/3
++    pci/0000:18:00.0/3: type notset flavour pcivf controller 0 pfnum 0 vfnum 0
++      external false splittable false
++    $ devlink resource set pci/0000:18:00.0/3 path rss_lut size 2048
++    $ ethtool -L $VF_NETDEV combined 256
 diff --git a/drivers/net/ethernet/intel/ice/devlink/resource.h b/drivers/net/ethernet/intel/ice/devlink/resource.h
-new file mode 100644
-index 000000000000..18f73fadb4c0
---- /dev/null
+index 18f73fadb4c0..e310fe886e7e 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/resource.h
 +++ b/drivers/net/ethernet/intel/ice/devlink/resource.h
-@@ -0,0 +1,26 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Copyright (c) 2026, Intel Corporation. */
-+
-+#ifndef _ICE_DEVL_RESOURCE_H_
-+#define _ICE_DEVL_RESOURCE_H_
-+
-+#include <linux/types.h>
-+
-+struct devlink;
-+struct ice_adapter;
-+struct ice_hw;
-+struct ice_pf;
-+
-+void ice_devl_pf_resources_register(struct ice_pf *pf);
-+void ice_devl_whole_dev_resources_register(const struct ice_hw *hw,
-+					   struct ice_adapter *adapter);
-+
-+bool ice_rss_lut_is_reassigned(struct ice_pf *pf);
-+int ice_take_rss_lut_pf(struct ice_pf *pf);
-+void ice_release_rss_lut_pf(struct ice_pf *pf);
-+void ice_prepare_rss_luts_for_reset(struct ice_pf *pf);
-+int ice_rebuild_rss_luts(struct ice_pf *pf);
-+void ice_restore_rss_lut_pf(struct ice_pf *pf);
-+void ice_free_rss_lut_flr(struct ice_pf *pf);
-+
-+#endif /* _ICE_DEVL_RESOURCE_H_ */
+@@ -10,7 +10,9 @@ struct devlink;
+ struct ice_adapter;
+ struct ice_hw;
+ struct ice_pf;
++struct ice_vf;
+ 
++void ice_devl_vf_resources_register(struct ice_vf *vf);
+ void ice_devl_pf_resources_register(struct ice_pf *pf);
+ void ice_devl_whole_dev_resources_register(const struct ice_hw *hw,
+ 					   struct ice_adapter *adapter);
+@@ -21,6 +23,8 @@ void ice_release_rss_lut_pf(struct ice_pf *pf);
+ void ice_prepare_rss_luts_for_reset(struct ice_pf *pf);
+ int ice_rebuild_rss_luts(struct ice_pf *pf);
+ void ice_restore_rss_lut_pf(struct ice_pf *pf);
++void ice_restore_rss_lut_vf(struct ice_vf *vf);
+ void ice_free_rss_lut_flr(struct ice_pf *pf);
++void ice_free_rss_lut_vf(struct ice_vf *vf);
+ 
+ #endif /* _ICE_DEVL_RESOURCE_H_ */
 diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index bc1c57f861c8..8563f10c5348 100644
+index 8563f10c5348..1f55c62b0645 100644
 --- a/drivers/net/ethernet/intel/ice/ice.h
 +++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -529,6 +529,7 @@ enum ice_pf_flags {
- 	ICE_FLAG_GNSS,			/* GNSS successfully initialized */
- 	ICE_FLAG_DPLL,			/* SyncE/PTP dplls initialized */
- 	ICE_FLAG_LLDP_AQ_FLTR,
-+	ICE_FLAG_DEVLINK_RELOAD_INCOMPLETE,
- 	ICE_PF_FLAGS_NBITS		/* must be last */
+@@ -298,6 +298,7 @@ enum ice_pf_state {
+ 	ICE_SIDEBANDQ_EVENT_PENDING,
+ 	ICE_MDD_EVENT_PENDING,
+ 	ICE_VFLR_EVENT_PENDING,
++	ICE_VF_RESET_PENDING,
+ 	ICE_FLTR_OVERFLOW_PROMISC,
+ 	ICE_VF_DIS,
+ 	ICE_CFG_BUSY,
+diff --git a/drivers/net/ethernet/intel/ice/ice_irq.h b/drivers/net/ethernet/intel/ice/ice_irq.h
+index b2f9dbafd57e..f59791a4e80b 100644
+--- a/drivers/net/ethernet/intel/ice/ice_irq.h
++++ b/drivers/net/ethernet/intel/ice/ice_irq.h
+@@ -32,5 +32,5 @@ struct msi_map ice_alloc_irq(struct ice_pf *pf, bool dyn_only);
+ void ice_free_irq(struct ice_pf *pf, struct msi_map map);
+ 
+ int ice_virt_get_irqs(struct ice_pf *pf, u32 needed);
+-void ice_virt_free_irqs(struct ice_pf *pf, u32 index, u32 irqs);
++void ice_virt_free_irqs(struct ice_pf *pf, int index, u32 irqs);
+ #endif
+diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib.h b/drivers/net/ethernet/intel/ice/ice_vf_lib.h
+index 396dfb2b2d97..d31226ea8da6 100644
+--- a/drivers/net/ethernet/intel/ice/ice_vf_lib.h
++++ b/drivers/net/ethernet/intel/ice/ice_vf_lib.h
+@@ -40,6 +40,7 @@ enum ice_vf_states {
+ 	ICE_VF_STATE_DIS,
+ 	ICE_VF_STATE_MC_PROMISC,
+ 	ICE_VF_STATE_UC_PROMISC,
++	ICE_VF_STATE_NEEDS_RESET,	/* reset deferred to service task */
+ 	ICE_VF_STATES_NBITS
  };
  
-@@ -599,6 +600,7 @@ struct ice_pf {
- 	struct mutex adev_mutex;	/* lock to protect aux device access */
- 	struct mutex lag_mutex;		/* protect ice_lag struct in PF */
- 	struct mutex rss_lut_lock;	/* protect VSI RSS LUT config */
+@@ -191,6 +192,7 @@ struct ice_vf {
+ 	u16 num_mac;
+ 	u16 num_mac_lldp;
+ 	u16 num_vf_qs;			/* num of queue configured per VF */
 +	u32 rss_lut_user_size;		/* set via devlink, 0 for default */
- 	u32 msg_enable;
- 	struct ice_ptp ptp;
- 	struct gnss_serial *gnss_serial;
-@@ -1116,7 +1118,7 @@ extern const struct xdp_metadata_ops ice_xdp_md_ops;
-  * Acceleration Complex) configuration variant, false otherwise
-  * (always false for non-E825 devices).
-  */
--static inline bool ice_is_dual(struct ice_hw *hw)
-+static inline bool ice_is_dual(const struct ice_hw *hw)
- {
- 	return hw->mac_type == ICE_MAC_GENERIC_3K_E825 &&
- 	       (hw->dev_caps.nac_topo.mode & ICE_NAC_TOPO_DUAL_M);
-diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.h b/drivers/net/ethernet/intel/ice/ice_adapter.h
-index 698a5b9af82f..f031b0596032 100644
---- a/drivers/net/ethernet/intel/ice/ice_adapter.h
-+++ b/drivers/net/ethernet/intel/ice/ice_adapter.h
-@@ -16,6 +16,26 @@
- struct pci_dev;
- struct ice_pf;
+ 	u8 vlan_strip_ena;		/* Outer and Inner VLAN strip enable */
+ #define ICE_INNER_VLAN_STRIP_ENA	BIT(0)
+ #define ICE_OUTER_VLAN_STRIP_ENA	BIT(1)
+@@ -243,6 +245,12 @@ static inline bool ice_vf_is_lldp_ena(struct ice_vf *vf)
+ 	return vf->num_mac_lldp && vf->trusted;
+ }
  
-+enum ice_devl_resource_id {
-+	ICE_TOP_RESOURCE = DEVLINK_RESOURCE_ID_PARENT_TOP,
-+	ICE_RSS_LUT,		/* RSS LUT size of a PF or VF */
-+	ICE_RSS_LUT_GLOBAL,	/* global RSS LUTs of the device */
-+	ICE_RSS_LUT_PF,		/* PF RSS LUTs of the device */
-+};
++static inline bool ice_vf_is_ready(struct ice_vf *vf)
++{
++	return test_bit(ICE_VF_STATE_INIT, vf->vf_states) &&
++	       !test_bit(ICE_VF_STATE_DIS, vf->vf_states);
++}
 +
-+#define ICE_MAX_DEVL_RESOURCE_UNITS 16
+ /* VF Hash Table access functions
+  *
+  * These functions provide abstraction for interacting with the VF hash table.
+@@ -319,6 +327,7 @@ int
+ ice_vf_clear_vsi_promisc(struct ice_vf *vf, struct ice_vsi *vsi, u8 promisc_m);
+ int ice_reset_vf(struct ice_vf *vf, u32 flags);
+ void ice_reset_all_vfs(struct ice_pf *pf);
++void ice_schedule_vf_reset(struct ice_vf *vf);
+ struct ice_vsi *ice_get_vf_ctrl_vsi(struct ice_pf *pf, struct ice_vsi *vsi);
+ void ice_vf_update_mac_lldp_num(struct ice_vf *vf, struct ice_vsi *vsi,
+ 				bool incr);
+@@ -393,6 +402,10 @@ static inline void ice_reset_all_vfs(struct ice_pf *pf)
+ {
+ }
+ 
++static inline void ice_schedule_vf_reset(struct ice_vf *vf)
++{
++}
 +
-+/**
-+ * struct ice_devl_resource - owners of the RSS LUTs of one type
-+ *
-+ * @owner: entity that owns given resource (like ptr to ice_pf or ice_vf)
-+ * @pf_id: on which PF the VF is (or just PF id when PF is the owner)
-+ */
-+struct ice_devl_resource {
-+	void *owner[ICE_MAX_DEVL_RESOURCE_UNITS];
-+	u8 pf_id[ICE_MAX_DEVL_RESOURCE_UNITS];
-+};
+ static inline struct ice_vsi *
+ ice_get_vf_ctrl_vsi(struct ice_pf *pf, struct ice_vsi *vsi)
+ {
+diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib_private.h b/drivers/net/ethernet/intel/ice/ice_vf_lib_private.h
+index 321d29c25b7c..125eb13176a7 100644
+--- a/drivers/net/ethernet/intel/ice/ice_vf_lib_private.h
++++ b/drivers/net/ethernet/intel/ice/ice_vf_lib_private.h
+@@ -26,6 +26,7 @@
+ void ice_initialize_vf_entry(struct ice_vf *vf);
+ void ice_deinitialize_vf_entry(struct ice_vf *vf);
+ void ice_dis_vf_qs(struct ice_vf *vf);
++int ice_vf_max_contig_qs(struct ice_vf *vf, struct ice_vsi *vsi);
+ void ice_reset_interrupts(struct ice_vsi *vsi);
+ int ice_check_vf_init(struct ice_vf *vf);
+ enum virtchnl_status_code ice_err_to_virt_err(int err);
+diff --git a/drivers/net/ethernet/intel/ice/virt/rss.h b/drivers/net/ethernet/intel/ice/virt/rss.h
+index 784d4c43ce8b..388f980b4cdf 100644
+--- a/drivers/net/ethernet/intel/ice/virt/rss.h
++++ b/drivers/net/ethernet/intel/ice/virt/rss.h
+@@ -14,5 +14,6 @@ int ice_vc_config_rss_lut(struct ice_vf *vf, u8 *msg);
+ int ice_vc_config_rss_hfunc(struct ice_vf *vf, u8 *msg);
+ int ice_vc_get_rss_hashcfg(struct ice_vf *vf);
+ int ice_vc_set_rss_hashcfg(struct ice_vf *vf, u8 *msg);
++int ice_vc_get_max_rss_qregion(struct ice_vf *vf);
+ 
+ #endif /* _ICE_VIRT_RSS_H_ */
+diff --git a/drivers/net/ethernet/intel/ice/virt/virtchnl.h b/drivers/net/ethernet/intel/ice/virt/virtchnl.h
+index d11789b3ae1f..18024f13fb5d 100644
+--- a/drivers/net/ethernet/intel/ice/virt/virtchnl.h
++++ b/drivers/net/ethernet/intel/ice/virt/virtchnl.h
+@@ -78,6 +78,10 @@ struct ice_virtchnl_ops {
+ 	int (*get_ptp_cap)(struct ice_vf *vf,
+ 			   const struct virtchnl_ptp_caps *msg);
+ 	int (*get_phc_time)(struct ice_vf *vf);
++	int (*get_max_rss_qregion)(struct ice_vf *vf);
++	int (*ena_qs_v2_msg)(struct ice_vf *vf, u8 *msg, u16 msglen);
++	int (*dis_qs_v2_msg)(struct ice_vf *vf, u8 *msg, u16 msglen);
++	int (*map_q_vector_msg)(struct ice_vf *vf, u8 *msg, u16 msglen);
+ };
+ 
+ #ifdef CONFIG_PCI_IOV
+diff --git a/drivers/net/ethernet/intel/ice/devlink/port.c b/drivers/net/ethernet/intel/ice/devlink/port.c
+index 3ede24649002..e53c853b3743 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/port.c
++++ b/drivers/net/ethernet/intel/ice/devlink/port.c
+@@ -6,6 +6,7 @@
+ #include "ice.h"
+ #include "devlink.h"
+ #include "port.h"
++#include "resource.h"
+ #include "ice_lib.h"
+ #include "ice_fltr.h"
+ 
+@@ -437,12 +438,14 @@ static const struct devlink_port_ops ice_devlink_vf_port_ops = {
+  * ice_devlink_create_vf_port - Create a devlink port for this VF
+  * @vf: the VF to create a port for
+  *
+- * Create and register a devlink_port for this VF.
++ * Create and register a devlink_port for this VF, with the VF resources.
++ * Takes the devlink instance lock of the PF.
+  *
+  * Return: zero on success or an error code on failure.
+  */
+ int ice_devlink_create_vf_port(struct ice_vf *vf)
+ {
++	const struct devlink_port_ops *ops = NULL;
+ 	struct devlink_port_attrs attrs = {};
+ 	struct devlink_port *devlink_port;
+ 	struct devlink *devlink;
+@@ -462,14 +465,21 @@ int ice_devlink_create_vf_port(struct ice_vf *vf)
+ 	attrs.flavour = DEVLINK_PORT_FLAVOUR_PCI_VF;
+ 	attrs.pci_vf.pf = pf->hw.pf_id;
+ 	attrs.pci_vf.vf = vf->vf_id;
++	if (ice_is_eswitch_mode_switchdev(pf))
++		ops = &ice_devlink_vf_port_ops;
++	else
++		attrs.type_optional = 1;
+ 
+ 	ice_devlink_set_switch_id(pf, &attrs.switch_id);
+ 
+ 	devlink_port_attrs_set(devlink_port, &attrs);
+ 	devlink = priv_to_devlink(pf);
+ 
+-	err = devl_port_register_with_ops(devlink, devlink_port, vsi->idx,
+-					  &ice_devlink_vf_port_ops);
++	devl_lock(devlink);
++	err = devl_port_register_with_ops(devlink, devlink_port, vsi->idx, ops);
++	if (!err)
++		ice_devl_vf_resources_register(vf);
++	devl_unlock(devlink);
+ 	if (err) {
+ 		dev_err(dev, "Failed to create devlink port for VF %d, error %d\n",
+ 			vf->vf_id, err);
+@@ -484,11 +494,17 @@ int ice_devlink_create_vf_port(struct ice_vf *vf)
+  * @vf: the VF to cleanup
+  *
+  * Unregisters the devlink_port structure associated with this VF.
++ * Takes the devlink instance lock of the PF.
+  */
+ void ice_devlink_destroy_vf_port(struct ice_vf *vf)
+ {
++	struct devlink *devlink = priv_to_devlink(vf->pf);
++
++	devl_lock(devlink);
+ 	devl_rate_leaf_destroy(&vf->devlink_port);
++	devl_port_resources_unregister(&vf->devlink_port);
+ 	devl_port_unregister(&vf->devlink_port);
++	devl_unlock(devlink);
+ }
+ 
+ /**
+diff --git a/drivers/net/ethernet/intel/ice/devlink/resource.c b/drivers/net/ethernet/intel/ice/devlink/resource.c
+index 1fee7abcdf4a..6e560e2404d8 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/resource.c
++++ b/drivers/net/ethernet/intel/ice/devlink/resource.c
+@@ -132,6 +132,16 @@ void ice_free_rss_lut_flr(struct ice_pf *pf)
+ 		ice_free_rss_lut_flr_locked(pf);
+ }
+ 
++void ice_free_rss_lut_vf(struct ice_vf *vf)
++{
++	struct ice_pf *pf = vf->pf;
++
++	scoped_guard(ice_adapter_devl, pf->adapter) {
++		ice_devl_res_free(pf, ICE_RSS_LUT_GLOBAL, vf);
++		ice_devl_res_free(pf, ICE_RSS_LUT_PF, vf);
++	}
++}
++
+ static int ice_devl_res_owned_idx(struct ice_pf *pf,
+ 				  enum ice_devl_resource_id res_id, void *owner)
+ {
+@@ -191,6 +201,20 @@ static u64 ice_rss_lut_pf_size_get(void *priv)
+ 	}
+ }
+ 
++static u64 ice_rss_lut_vf_size_get(void *priv)
++{
++	struct ice_vf *vf = priv;
++	struct ice_pf *pf;
++
++	pf = vf->pf;
++	scoped_guard(ice_adapter_devl, pf->adapter) {
++		/* a reset restores it */
++		if (vf->rss_lut_user_size)
++			return vf->rss_lut_user_size;
++		return ice_lut_type_to_size(ice_rss_lut_type(pf, vf));
++	}
++}
++
+ static int ice_rss_lut_user_resize(struct ice_vsi *vsi,
+ 				   enum ice_lut_type lut_type, u8 **user_lut,
+ 				   struct netlink_ext_ack *extack)
+@@ -245,13 +269,25 @@ static int ice_rss_lut_user_resize(struct ice_vsi *vsi,
+ 	return err;
+ }
+ 
++static bool ice_vf_trim_req_qs(struct ice_vf *vf, enum ice_lut_type lut_type)
++{
++	u16 max_qs = ice_lut_type_to_qs_num(lut_type);
++
++	if ((vf->num_req_qs ?: vf->num_vf_qs) <= max_qs)
++		return false;
++
++	vf->num_req_qs = max_qs;
++	return true;
++}
++
+ static int ice_change_rss_lut(struct ice_pf *pf, void *owner,
+ 			      enum ice_lut_type lut_type,
+ 			      struct netlink_ext_ack *extack)
+ {
+ 	struct ice_aq_get_set_rss_lut_params params = {};
+ 	struct ice_hw *hw = &pf->hw;
+ 	int err, lut_size, lut_id;
++	struct ice_vf *vf = NULL;
+ 	struct ice_vsi *vsi;
+ 	u8 *user_lut = NULL;
+ 	u16 rss_size;
+@@ -268,7 +304,8 @@ static int ice_change_rss_lut(struct ice_pf *pf, void *owner,
+ 	if (pf == owner) {
+ 		vsi = ice_get_main_vsi(pf);
+ 	} else {
+-		return -EOPNOTSUPP;
++		vf = owner;
++		vsi = ice_get_vf_vsi(vf);
+ 	}
+ 
+ 	lut_size = ice_lut_type_to_size(lut_type);
+@@ -285,7 +322,7 @@ static int ice_change_rss_lut(struct ice_pf *pf, void *owner,
+ 	if (err)
+ 		goto out;
+ 	/* PF with RXHASH disabled keeps its LUT zeroed */
+-	if (!vsi->netdev || vsi->netdev->features & NETIF_F_RXHASH) {
++	if (vf || !vsi->netdev || vsi->netdev->features & NETIF_F_RXHASH) {
+ 		if (user_lut)
+ 			memcpy(lut, user_lut, lut_size);
+ 		else
+@@ -309,6 +346,10 @@ static int ice_change_rss_lut(struct ice_pf *pf, void *owner,
+ 	vsi->rss_table_size = lut_size;
+ 	vsi->rss_lut_type = lut_type;
+ 	vsi->rss_size = rss_size;
++	if (vf) {
++		ice_vf_trim_req_qs(vf, lut_type);
++		ice_schedule_vf_reset(vf);
++	}
+ out:
+ 	mutex_unlock(&pf->rss_lut_lock);
+ 	devm_kfree(ice_pf_to_dev(pf), user_lut);
+@@ -343,7 +384,12 @@ static int ice_rss_lut_set(struct ice_pf *pf, void *owner, u64 size,
+ 		new_type = ICE_LUT_PF;
+ 		break;
+ 	default:
+-		NL_SET_ERR_MSG_MOD(extack, "RSS LUT size must be 512 or 2048");
++		if (owner == pf)
++			NL_SET_ERR_MSG_MOD(extack,
++					   "RSS LUT size must be 512 or 2048");
++		else
++			NL_SET_ERR_MSG_MOD(extack,
++					   "RSS LUT size must be 64, 512 or 2048");
+ 		return -EINVAL;
+ 	}
+ 
+@@ -430,6 +476,24 @@ static int ice_rss_lut_pf_size_set(void *priv, u64 size,
+ 	return err;
+ }
+ 
++static int ice_rss_lut_vf_size_set(void *priv, u64 size,
++				   struct netlink_ext_ack *extack)
++{
++	struct ice_vf *vf = priv;
++	struct ice_pf *pf;
++
++	pf = vf->pf;
++	scoped_guard(mutex, &vf->cfg_lock) {
++		if (!ice_vf_is_ready(vf))
++			return -EBUSY;
++
++		scoped_guard(ice_adapter_devl, pf->adapter)
++			return ice_rss_lut_user_set(pf, vf, size,
++						    &vf->rss_lut_user_size,
++						    extack);
++	}
++}
 +
  /**
-  * struct ice_port_list - data used to store the list of adapter ports
+  * ice_rss_lut_is_reassigned - check if RSS LUTs of PF are in non-default state
+  * @pf: the PF to check
+@@ -556,24 +620,43 @@ static int ice_rebuild_rss_lut_pf(struct ice_pf *pf)
+  * @pf: the PF that was reset
   *
-@@ -46,6 +66,9 @@ struct ice_port_list {
-  *                  which all PFs reach. Used on E825C devices.
-  * @ctrl_pf: Control PF of the adapter
-  * @ports: Ports list
-+ * @pf_luts: owners of the PF RSS LUTs of the device
-+ * @global_luts: owners of the global RSS LUTs of the primary and the
-+ *		 secondary NAC, FW of each NAC numbers them from 0
+  * Wrapper of ice_rebuild_rss_lut_pf() that also tells the ethtool core when
+- * the user RSS LUT was dropped. Must be called without rtnl held.
++ * the user RSS LUT was dropped, and makes the VF VSIs use their default LUTs.
++ * Must be called without rtnl held.
+  *
+  * Return: 0 on success, negative on error.
   */
- struct ice_adapter {
- 	struct devlink *devlink;
-@@ -61,9 +84,15 @@ struct ice_adapter {
- 
- 	struct ice_pf *ctrl_pf;
- 	struct ice_port_list ports;
-+
-+	struct ice_devl_resource pf_luts;
-+	struct ice_devl_resource global_luts[2];
- };
- 
- struct ice_adapter *ice_adapter_get(struct pci_dev *pdev);
- void ice_adapter_put(struct ice_adapter *adapter);
- 
-+DEFINE_GUARD(ice_adapter_devl, struct ice_adapter *,
-+	     devl_lock((_T)->devlink), devl_unlock((_T)->devlink))
-+
- #endif /* _ICE_ADAPTER_H */
-diff --git a/drivers/net/ethernet/intel/ice/ice_common.h b/drivers/net/ethernet/intel/ice/ice_common.h
-index d1d674ca644f..d019ec759eda 100644
---- a/drivers/net/ethernet/intel/ice/ice_common.h
-+++ b/drivers/net/ethernet/intel/ice/ice_common.h
-@@ -125,6 +125,7 @@ int ice_read_txq_ctx(struct ice_hw *hw, struct ice_tlan_ctx *tlan_ctx,
- int ice_write_txq_ctx(struct ice_hw *hw, struct ice_tlan_ctx *tlan_ctx,
- 		      u32 txq_index);
- 
-+enum ice_lut_size ice_lut_type_to_size(enum ice_lut_type type);
- int
- ice_aq_get_rss_lut(struct ice_hw *hw, struct ice_aq_get_set_rss_lut_params *get_params);
- int
-diff --git a/drivers/net/ethernet/intel/ice/ice_lib.h b/drivers/net/ethernet/intel/ice/ice_lib.h
-index e0d3ae067f35..320edbdece3d 100644
---- a/drivers/net/ethernet/intel/ice/ice_lib.h
-+++ b/drivers/net/ethernet/intel/ice/ice_lib.h
-@@ -49,6 +49,9 @@ int ice_vsi_cfg_tc(struct ice_vsi *vsi, u8 ena_tc);
- 
- int ice_vsi_cfg_rss_lut_key(struct ice_vsi *vsi);
- 
-+int ice_vsi_update_rss_lut(struct ice_vsi *vsi, enum ice_lut_type lut_type,
-+			   u8 global_lut_id);
-+
- void ice_vsi_cfg_netdev_tc(struct ice_vsi *vsi, u8 ena_tc);
- 
- struct ice_vsi *
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 5a69f0f8a7bc..cd2325890d98 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -455,6 +455,7 @@ ice_devlink_reload_empr_start(struct ice_pf *pf,
- static void ice_devlink_reinit_down(struct ice_pf *pf)
+ int ice_rebuild_rss_luts(struct ice_pf *pf)
  {
- 	/* No need to take devl_lock, it's already taken by devlink API */
-+	set_bit(ICE_FLAG_DEVLINK_RELOAD_INCOMPLETE, pf->flags);
- 	ice_unload(pf);
+ 	struct ice_vsi *vsi = ice_get_main_vsi(pf);
++	struct ice_vf *vf;
++	unsigned int bkt;
+ 	int err;
+ 
+ 	/* ethtool core sizes RSS buffers by rss_table_size under rtnl */
  	rtnl_lock();
- 	ice_vsi_decfg(ice_get_main_vsi(pf));
-@@ -1273,6 +1274,7 @@ static int ice_devlink_reinit_up(struct ice_pf *pf)
- 	if (err)
- 		goto err_load;
- 
-+	clear_bit(ICE_FLAG_DEVLINK_RELOAD_INCOMPLETE, pf->flags);
- 	return 0;
- 
- err_load:
-diff --git a/drivers/net/ethernet/intel/ice/devlink/resource.c b/drivers/net/ethernet/intel/ice/devlink/resource.c
-new file mode 100644
-index 000000000000..1fee7abcdf4a
---- /dev/null
-+++ b/drivers/net/ethernet/intel/ice/devlink/resource.c
-@@ -0,0 +1,671 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026, Intel Corporation. */
-+
-+#include "resource.h"
-+#include "ice_adapter.h"
-+#include "ice.h"
-+#include "ice_lib.h"
-+
-+#define ICE_NUM_GLOBAL_LUTS	16
-+#define ICE_ANY_SLOT		-1
-+
-+/* each NAC numbers its PFs from 0, secondary NAC ones go after primary ones */
-+static int ice_devl_pf_id(struct ice_pf *pf)
-+{
-+	struct ice_hw *hw = &pf->hw;
-+
-+	if (ice_is_primary(hw))
-+		return hw->logical_pf_id;
-+
-+	return hw->logical_pf_id + ICE_PORTS_PER_QUAD;
-+}
-+
-+/* each NAC has its own global LUTs, with IDs given by its FW */
-+static struct ice_devl_resource *
-+ice_devl_res_tbl(struct ice_pf *pf, enum ice_devl_resource_id res_id)
-+{
-+	if (res_id == ICE_RSS_LUT_GLOBAL)
-+		return &pf->adapter->global_luts[!ice_is_primary(&pf->hw)];
-+
-+	return &pf->adapter->pf_luts;
-+}
-+
-+static u32 ice_devl_res_cnt(const struct ice_devl_resource *res)
-+{
-+	u32 sum = 0;
-+
-+	for (int i = 0; i < ARRAY_SIZE(res->owner); i++)
-+		sum += res->owner[i] != NULL;
-+
-+	return sum;
-+}
-+
-+static int ice_devl_res_take(struct ice_pf *pf,
-+			     enum ice_devl_resource_id res_id, int slot,
-+			     void *owner)
-+{
-+	struct ice_devl_resource *res = ice_devl_res_tbl(pf, res_id);
-+	int beg, end, new_id = ICE_ANY_SLOT;
-+	u16 lut_id;
-+
-+	if (res_id == ICE_RSS_LUT_GLOBAL) {
-+		int err;
-+
-+		WARN_ON_ONCE(slot != ICE_ANY_SLOT);
-+
-+		err = ice_alloc_rss_global_lut(&pf->hw, &lut_id);
-+		if (err)
-+			return err;
-+		if (lut_id >= ARRAY_SIZE(res->owner)) {
-+			ice_free_rss_global_lut(&pf->hw, lut_id);
-+			return -EIO;
-+		}
-+
-+		res->owner[lut_id] = NULL; /* CORER does not clear that */
-+		slot = lut_id;
-+	}
-+
-+	end = slot == ICE_ANY_SLOT ? ARRAY_SIZE(res->owner) : slot + 1;
-+	beg = slot == ICE_ANY_SLOT ? 0 : slot;
-+	for (int id = beg; id < end; id++) {
-+		if (!res->owner[id]) {
-+			new_id = id;
-+			break;
-+		}
-+	}
-+	if (new_id == ICE_ANY_SLOT)
-+		return -ENOSPC;
-+
-+	res->owner[new_id] = owner;
-+	res->pf_id[new_id] = ice_devl_pf_id(pf);
-+	return new_id;
-+}
-+
-+static int ice_devl_res_free(struct ice_pf *pf,
-+			     enum ice_devl_resource_id res_id, void *owner)
-+{
-+	struct ice_devl_resource *res = ice_devl_res_tbl(pf, res_id);
-+	int err = 0, id_to_free = ICE_ANY_SLOT;
-+
-+	for (int i = 0; i < ARRAY_SIZE(res->owner); i++) {
-+		if (res->owner[i] == owner) {
-+			id_to_free = i;
-+			break;
-+		}
-+	}
-+	if (id_to_free == ICE_ANY_SLOT)
-+		return 0;
-+
-+	if (res_id == ICE_RSS_LUT_GLOBAL) {
-+		err = ice_free_rss_global_lut(&pf->hw, id_to_free);
-+		if (err)
-+			dev_warn(ice_pf_to_dev(pf), "failed to free global RSS LUT %d, leaked until PF reset: %d\n",
-+				 id_to_free, err);
-+	}
-+
-+	res->owner[id_to_free] = NULL;
-+	return err;
-+}
-+
-+static void ice_free_rss_lut_flr_locked(struct ice_pf *pf)
-+{
-+	int pf_id = ice_devl_pf_id(pf);
-+	struct ice_devl_resource *res;
-+
-+	devl_assert_locked(pf->adapter->devlink);
-+	pf->adapter->pf_luts.owner[pf_id] = NULL;
-+
-+	res = ice_devl_res_tbl(pf, ICE_RSS_LUT_GLOBAL);
-+	for (int i = 0; i < ARRAY_SIZE(res->owner); i++) {
-+		/* On FLR/PFR resources assigned to PF are cleared by FW,
-+		 * reflect that in the SW table.
-+		 * VFs on given PF must be de-programmed too.
-+		 */
-+		if (res->pf_id[i] == pf_id)
-+			res->owner[i] = NULL;
-+	}
-+}
-+
-+void ice_free_rss_lut_flr(struct ice_pf *pf)
-+{
-+	scoped_guard(ice_adapter_devl, pf->adapter)
-+		ice_free_rss_lut_flr_locked(pf);
-+}
-+
-+static int ice_devl_res_owned_idx(struct ice_pf *pf,
-+				  enum ice_devl_resource_id res_id, void *owner)
-+{
-+	const struct ice_devl_resource *res = ice_devl_res_tbl(pf, res_id);
-+
-+	for (int i = 0; i < ARRAY_SIZE(res->owner); i++) {
-+		if (res->owner[i] == owner)
-+			return i;
-+	}
-+
-+	return -ENXIO;
-+}
-+
-+static bool ice_is_devl_res_owned_by(struct ice_pf *pf,
-+				     enum ice_devl_resource_id res_id,
-+				     void *owner)
-+{
-+	return ice_devl_res_owned_idx(pf, res_id, owner) >= 0;
-+}
-+
-+static u64 ice_rss_lut_whole_dev_occ_get_global(void *priv)
-+{
-+	struct ice_adapter *adapter = priv;
-+
-+	return ice_devl_res_cnt(&adapter->global_luts[0]) +
-+	       ice_devl_res_cnt(&adapter->global_luts[1]);
-+}
-+
-+static u64 ice_rss_lut_whole_dev_occ_get_pf(void *priv)
-+{
-+	struct ice_adapter *adapter = priv;
-+
-+	return ice_devl_res_cnt(&adapter->pf_luts);
-+}
-+
-+static enum ice_lut_type ice_rss_lut_type(struct ice_pf *pf, void *owner)
-+{
-+	if (ice_is_devl_res_owned_by(pf, ICE_RSS_LUT_PF, owner))
-+		return ICE_LUT_PF;
-+	if (ice_is_devl_res_owned_by(pf, ICE_RSS_LUT_GLOBAL, owner))
-+		return ICE_LUT_GLOBAL;
-+
-+	return ICE_LUT_VSI;
-+}
-+
-+static u64 ice_rss_lut_pf_size_get(void *priv)
-+{
-+	struct ice_pf *pf = priv;
-+
-+	scoped_guard(ice_adapter_devl, pf->adapter) {
-+		enum ice_lut_type type = ice_rss_lut_type(pf, pf);
-+
-+		/* reset in progress, it restores the size */
-+		if (type == ICE_LUT_VSI)
-+			return pf->rss_lut_user_size ?: ICE_LUT_PF_SIZE;
-+		return ice_lut_type_to_size(type);
-+	}
-+}
-+
-+static int ice_rss_lut_user_resize(struct ice_vsi *vsi,
-+				   enum ice_lut_type lut_type, u8 **user_lut,
-+				   struct netlink_ext_ack *extack)
-+{
-+	int qs_num = ice_lut_type_to_qs_num(lut_type);
-+	int size = ice_lut_type_to_size(lut_type);
-+	struct net_device *netdev = vsi->netdev;
-+	int old_size = vsi->rss_table_size;
-+	u32 max_q = 0;
-+	int err = 0;
-+	u32 *indir;
-+	u8 *lut;
-+
-+	if (!netdev || !vsi->rss_lut_user || !netif_is_rxfh_configured(netdev))
-+		return 0;
-+
-+	indir = kmalloc_objs(*indir, max(old_size, size));
-+	if (!indir)
-+		return -ENOMEM;
-+
-+	for (int i = 0; i < old_size; i++) {
-+		indir[i] = vsi->rss_lut_user[i];
-+		max_q = max(max_q, indir[i]);
-+	}
-+	if (!ethtool_rxfh_indir_can_resize(netdev, indir, old_size, size)) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "can't fold the RSS indirection table to %d entries, reset it first",
-+				       size);
-+		err = -EINVAL;
-+		goto out;
-+	}
-+	if (max_q >= qs_num) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "RSS indirection table uses queue %u, the new LUT is limited to %d queues",
-+				       max_q, qs_num);
-+		err = -EINVAL;
-+		goto out;
-+	}
-+
-+	lut = devm_kmalloc(ice_pf_to_dev(vsi->back), size, GFP_KERNEL);
-+	if (!lut) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+
-+	ethtool_rxfh_indir_resize(netdev, indir, old_size, size);
-+	for (int i = 0; i < size; i++)
-+		lut[i] = indir[i];
-+	*user_lut = lut;
-+out:
-+	kfree(indir);
-+	return err;
-+}
-+
-+static int ice_change_rss_lut(struct ice_pf *pf, void *owner,
-+			      enum ice_lut_type lut_type,
-+			      struct netlink_ext_ack *extack)
-+{
-+	struct ice_aq_get_set_rss_lut_params params = {};
-+	struct ice_hw *hw = &pf->hw;
-+	int err, lut_size, lut_id;
-+	struct ice_vsi *vsi;
-+	u8 *user_lut = NULL;
-+	u16 rss_size;
-+	u8 *lut;
-+
-+	if (lut_type == ICE_LUT_GLOBAL) {
-+		lut_id = ice_devl_res_owned_idx(pf, ICE_RSS_LUT_GLOBAL, owner);
-+		if (lut_id < 0)
-+			return lut_id;
-+
-+		params.global_lut_id = lut_id;
-+	}
-+
-+	if (pf == owner) {
-+		vsi = ice_get_main_vsi(pf);
-+	} else {
-+		return -EOPNOTSUPP;
-+	}
-+
-+	lut_size = ice_lut_type_to_size(lut_type);
-+	lut = kzalloc(lut_size, GFP_KERNEL);
-+	if (!lut)
-+		return -ENOMEM;
-+	params.lut = lut;
-+	params.lut_size = lut_size;
-+	params.lut_type = lut_type;
-+	params.vsi_handle = vsi->idx;
-+	mutex_lock(&pf->rss_lut_lock);
-+	rss_size = min(vsi->num_rxq, ice_lut_type_to_qs_num(lut_type));
-+	err = ice_rss_lut_user_resize(vsi, lut_type, &user_lut, extack);
+ 	err = ice_rebuild_rss_lut_pf(pf);
+ 	if (vsi && vsi->netdev && !vsi->rss_lut_user &&
+ 	    netif_is_rxfh_configured(vsi->netdev))
+ 		ethtool_rxfh_indir_lost(vsi->netdev);
+ 	rtnl_unlock();
 +	if (err)
-+		goto out;
-+	/* PF with RXHASH disabled keeps its LUT zeroed */
-+	if (!vsi->netdev || vsi->netdev->features & NETIF_F_RXHASH) {
-+		if (user_lut)
-+			memcpy(lut, user_lut, lut_size);
-+		else
-+			ice_fill_rss_lut(lut, lut_size, rss_size);
-+	}
-+	err = ice_aq_set_rss_lut(hw, &params);
-+	if (err) {
-+		NL_SET_ERR_MSG_FMT(extack, "AQ failed: %s", libie_aq_str(hw->adminq.sq_last_status));
-+		goto out;
-+	}
-+
-+	err = ice_vsi_update_rss_lut(vsi, lut_type, params.global_lut_id);
-+	if (err)
-+		goto out;
-+
-+	devm_kfree(ice_pf_to_dev(pf), vsi->rss_lut_user);
-+	vsi->rss_lut_user = user_lut;
-+	user_lut = NULL;
-+	if (lut_type == ICE_LUT_GLOBAL)
-+		vsi->global_lut_id = params.global_lut_id;
-+	vsi->rss_table_size = lut_size;
-+	vsi->rss_lut_type = lut_type;
-+	vsi->rss_size = rss_size;
-+out:
-+	mutex_unlock(&pf->rss_lut_lock);
-+	devm_kfree(ice_pf_to_dev(pf), user_lut);
-+	kfree(lut);
-+	return err;
-+}
-+
-+static enum ice_devl_resource_id ice_rss_lut_res_id(enum ice_lut_type type)
-+{
-+	return type == ICE_LUT_PF ? ICE_RSS_LUT_PF : ICE_RSS_LUT_GLOBAL;
-+}
-+
-+static int ice_rss_lut_set(struct ice_pf *pf, void *owner, u64 size,
-+			   struct netlink_ext_ack *extack)
-+{
-+	enum ice_lut_type old_type, new_type;
-+	int err, slot;
-+
-+	if (!test_bit(ICE_FLAG_RSS_ENA, pf->flags)) {
-+		NL_SET_ERR_MSG_MOD(extack, "RSS is not supported");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	switch (size) {
-+	case ICE_LUT_VSI_SIZE:
-+		new_type = ICE_LUT_VSI;
-+		break;
-+	case ICE_LUT_GLOBAL_SIZE:
-+		new_type = ICE_LUT_GLOBAL;
-+		break;
-+	case ICE_LUT_PF_SIZE:
-+		new_type = ICE_LUT_PF;
-+		break;
-+	default:
-+		NL_SET_ERR_MSG_MOD(extack, "RSS LUT size must be 512 or 2048");
-+		return -EINVAL;
-+	}
-+
-+	old_type = ice_rss_lut_type(pf, owner);
-+	if (new_type == old_type)
-+		return 0;
-+
-+	/* pairs with set_bit() under adapter devl in ice_setup_tc_mqprio_qdisc() */
-+	if (test_bit(ICE_FLAG_TC_MQPRIO, pf->flags)) {
-+		NL_SET_ERR_MSG_MOD(extack, "ADQ configured, can't change RSS LUTs");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (new_type != ICE_LUT_VSI) {
-+		slot = ICE_ANY_SLOT;
-+		if (new_type == ICE_LUT_PF)
-+			slot = ice_devl_pf_id(pf);
-+		err = ice_devl_res_take(pf, ice_rss_lut_res_id(new_type), slot,
-+					owner);
-+		if (err < 0) {
-+			if (new_type == ICE_LUT_PF)
-+				NL_SET_ERR_MSG_MOD(extack,
-+						   "PF LUT is used by another function");
-+			else
-+				NL_SET_ERR_MSG_MOD(extack,
-+						   "failed to get a global RSS LUT");
-+			return err;
-+		}
-+	}
-+
-+	err = ice_change_rss_lut(pf, owner, new_type, extack);
-+	if (err) {
-+		NL_SET_ERR_MSG_WEAK_MOD(extack, "failed to change RSS LUT");
-+		if (new_type != ICE_LUT_VSI)
-+			ice_devl_res_free(pf, ice_rss_lut_res_id(new_type),
-+					  owner);
 +		return err;
+ 
+-	return err;
++	mutex_lock(&pf->vfs.table_lock);
++	ice_for_each_vf(pf, bkt, vf) {
++		mutex_lock(&vf->cfg_lock);
++		mutex_lock(&pf->rss_lut_lock);
++		vsi = ice_get_vf_vsi(vf);
++		if (vsi && vsi->rss_lut_type != ICE_LUT_VSI) {
++			vsi->rss_table_size = ice_lut_type_to_size(ICE_LUT_VSI);
++			vsi->rss_lut_type = ICE_LUT_VSI;
++		}
++		mutex_unlock(&pf->rss_lut_lock);
++		mutex_unlock(&vf->cfg_lock);
 +	}
-+
-+	if (old_type != ICE_LUT_VSI)
-+		ice_devl_res_free(pf, ice_rss_lut_res_id(old_type), owner);
++	mutex_unlock(&pf->vfs.table_lock);
 +
 +	return 0;
-+}
-+
-+/* reset rebuilds the table and the VSIs, then restores @user_size */
-+static int ice_rss_lut_user_set(struct ice_pf *pf, void *owner, u64 size,
-+				u32 *user_size, struct netlink_ext_ack *extack)
+ }
+ 
+ /**
+@@ -602,6 +685,39 @@ void ice_restore_rss_lut_pf(struct ice_pf *pf)
+ 	rtnl_unlock();
+ }
+ 
++/**
++ * ice_restore_rss_lut_vf - restore the RSS LUT size set by the user
++ * @vf: the VF that was reset with its PF
++ *
++ * Must be called with cfg_lock of @vf held, after the VF VSI is rebuilt.
++ */
++void ice_restore_rss_lut_vf(struct ice_vf *vf)
 +{
++	struct ice_pf *pf = vf->pf;
 +	int err;
 +
-+	/* pairs with adapter devl taken in ice_prepare_rss_luts_for_reset() */
-+	if (ice_is_reset_in_progress(pf->state)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "reset in progress, try again later");
-+		return -EBUSY;
-+	}
-+
-+	err = ice_rss_lut_set(pf, owner, size, extack);
-+	if (!err)
-+		*user_size = size;
-+
-+	return err;
-+}
-+
-+/* ethtool core sizes RSS buffers by rss_table_size under rtnl, and the new
-+ * LUT is filled based on NETIF_F_RXHASH, which is also changed under rtnl
-+ */
-+static int ice_rss_lut_pf_size_set(void *priv, u64 size,
-+				   struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = priv;
-+	int err;
-+
-+	if (test_bit(ICE_FLAG_DEVLINK_RELOAD_INCOMPLETE, pf->flags))
-+		return -EBUSY;
-+
-+	rtnl_lock();
-+	scoped_guard(ice_adapter_devl, pf->adapter)
-+		err = ice_rss_lut_user_set(pf, pf, size,
-+					   &pf->rss_lut_user_size, extack);
-+	rtnl_unlock();
-+
-+	return err;
-+}
-+
-+/**
-+ * ice_rss_lut_is_reassigned - check if RSS LUTs of PF are in non-default state
-+ * @pf: the PF to check
-+ *
-+ * Return: true if @pf lost its PF LUT, or @pf or any of its VFs owns a
-+ * global LUT. Caller must hold the adapter devlink lock.
-+ */
-+bool ice_rss_lut_is_reassigned(struct ice_pf *pf)
-+{
-+	int pf_id = ice_devl_pf_id(pf);
-+	struct ice_devl_resource *res;
-+
-+	devl_assert_locked(pf->adapter->devlink);
-+	if (pf->adapter->pf_luts.owner[pf_id] != pf)
-+		return true;
-+
-+	res = ice_devl_res_tbl(pf, ICE_RSS_LUT_GLOBAL);
-+	for (int i = 0; i < ARRAY_SIZE(res->owner); i++)
-+		if (res->owner[i] && res->pf_id[i] == pf_id)
-+			return true;
-+
-+	return false;
-+}
-+
-+/**
-+ * ice_take_rss_lut_pf - allocate PF RSS LUT for PF
-+ * @pf: the PF device that PF LUT is physically on, and to allocate it for
-+ *
-+ * Acquire PF RSS LUT for the caller.
-+ *
-+ * Return: 0 on success, negative on error.
-+ */
-+int ice_take_rss_lut_pf(struct ice_pf *pf)
-+{
-+	int ret, pf_id = ice_devl_pf_id(pf);
-+
-+	scoped_guard(ice_adapter_devl, pf->adapter) {
-+		ret = ice_devl_res_take(pf, ICE_RSS_LUT_PF, pf_id, pf);
-+		if (ret >= 0)
-+			return 0;
-+
-+		return ret;
-+	}
-+}
-+
-+/**
-+ * ice_release_rss_lut_pf - release PF RSS LUT of PF
-+ * @pf: the PF device that PF LUT is physically on, and to release it from
-+ *
-+ * Release PF RSS LUT for the caller.
-+ *
-+ * No need to call this function in normal operation, provided for error path.
-+ */
-+void ice_release_rss_lut_pf(struct ice_pf *pf)
-+{
-+	scoped_guard(ice_adapter_devl, pf->adapter)
-+		ice_devl_res_free(pf, ICE_RSS_LUT_PF, pf);
-+}
-+
-+/**
-+ * ice_prepare_rss_luts_for_reset - drop global RSS LUTs of PF from the table
-+ * @pf: the PF that is about to be reset
-+ *
-+ * FW frees global RSS LUTs of the PF and its VFs on reset, and other PFs may
-+ * get them from FW before ice_rebuild_rss_luts() of @pf, so drop them from
-+ * the table now. Taking the lock also waits for RSS LUT changes that checked
-+ * for reset just before it was requested.
-+ */
-+void ice_prepare_rss_luts_for_reset(struct ice_pf *pf)
-+{
-+	int pf_id = ice_devl_pf_id(pf);
-+	struct ice_devl_resource *res;
-+
-+	scoped_guard(ice_adapter_devl, pf->adapter) {
-+		res = ice_devl_res_tbl(pf, ICE_RSS_LUT_GLOBAL);
-+		for (int i = 0; i < ARRAY_SIZE(res->owner); i++)
-+			if (res->pf_id[i] == pf_id)
-+				res->owner[i] = NULL;
-+	}
-+}
-+
-+/**
-+ * ice_rebuild_rss_lut_pf - restore default RSS LUT assignment after reset
-+ * @pf: the PF that was reset
-+ *
-+ * FW drops RSS LUT assignments of the PF on reset, so give the PF LUT back to
-+ * the PF, and make the PF VSI use it.
-+ * Must be called before the VSIs are rebuilt.
-+ *
-+ * Return: 0 on success, negative on error.
-+ */
-+static int ice_rebuild_rss_lut_pf(struct ice_pf *pf)
-+{
-+	struct ice_vsi *vsi = ice_get_main_vsi(pf);
-+	struct ice_adapter *adapter = pf->adapter;
-+	u8 *user_lut = NULL;
-+	int err;
-+
-+	devl_lock(adapter->devlink);
-+	ice_free_rss_lut_flr_locked(pf);
-+	err = ice_devl_res_take(pf, ICE_RSS_LUT_PF, ice_devl_pf_id(pf), pf);
-+	if (err < 0)
-+		goto unlock;
-+
-+	mutex_lock(&pf->rss_lut_lock);
-+	if (vsi && vsi->rss_lut_type != ICE_LUT_PF) {
-+		/* growing fails only on ENOMEM, losing the user RSS LUT */
-+		ice_rss_lut_user_resize(vsi, ICE_LUT_PF, &user_lut, NULL);
-+		devm_kfree(ice_pf_to_dev(pf), vsi->rss_lut_user);
-+		vsi->rss_lut_user = user_lut;
-+		vsi->rss_table_size = ice_lut_type_to_size(ICE_LUT_PF);
-+		vsi->rss_lut_type = ICE_LUT_PF;
-+	}
-+	mutex_unlock(&pf->rss_lut_lock);
-+	err = 0;
-+unlock:
-+	devl_unlock(adapter->devlink);
-+
-+	return err;
-+}
-+
-+/**
-+ * ice_rebuild_rss_luts - restore default RSS LUT assignment after reset
-+ * @pf: the PF that was reset
-+ *
-+ * Wrapper of ice_rebuild_rss_lut_pf() that also tells the ethtool core when
-+ * the user RSS LUT was dropped. Must be called without rtnl held.
-+ *
-+ * Return: 0 on success, negative on error.
-+ */
-+int ice_rebuild_rss_luts(struct ice_pf *pf)
-+{
-+	struct ice_vsi *vsi = ice_get_main_vsi(pf);
-+	int err;
-+
-+	/* ethtool core sizes RSS buffers by rss_table_size under rtnl */
-+	rtnl_lock();
-+	err = ice_rebuild_rss_lut_pf(pf);
-+	if (vsi && vsi->netdev && !vsi->rss_lut_user &&
-+	    netif_is_rxfh_configured(vsi->netdev))
-+		ethtool_rxfh_indir_lost(vsi->netdev);
-+	rtnl_unlock();
-+
-+	return err;
-+}
-+
-+/**
-+ * ice_restore_rss_lut_pf - restore the RSS LUT size set by the user
-+ * @pf: the PF that was reset
-+ *
-+ * Must be called after the PF VSI is rebuilt, without rtnl held.
-+ */
-+void ice_restore_rss_lut_pf(struct ice_pf *pf)
-+{
-+	int err;
-+
-+	if (!pf->rss_lut_user_size)
++	lockdep_assert_held(&vf->cfg_lock);
++	if (!vf->rss_lut_user_size)
 +		return;
 +
-+	rtnl_lock();
 +	scoped_guard(ice_adapter_devl, pf->adapter) {
-+		err = ice_rss_lut_set(pf, pf, pf->rss_lut_user_size, NULL);
-+		if (err) {
-+			dev_warn(ice_pf_to_dev(pf),
-+				 "failed to restore RSS LUT size %u, using the default: %d\n",
-+				 pf->rss_lut_user_size, err);
-+			pf->rss_lut_user_size = 0;
++		err = ice_rss_lut_set(pf, vf, vf->rss_lut_user_size, NULL);
++		if (!err) {
++			/* the ongoing reset tells the VF about the new LUT */
++			clear_bit(ICE_VF_STATE_NEEDS_RESET, vf->vf_states);
++			return;
 +		}
-+	}
-+	rtnl_unlock();
-+}
 +
-+static void ice_devl_hw_res_register(struct devlink *devlink, const char *name,
-+				     enum ice_devl_resource_id res_id, u64 cnt,
-+				     devlink_resource_occ_get_t *occ_get,
-+				     struct ice_adapter *adapter)
-+{
-+	struct devlink_resource_size_params size_params;
-+	int err;
-+
-+	devlink_resource_size_params_init(&size_params, cnt, cnt, 1,
-+					  DEVLINK_RESOURCE_UNIT_ENTRY);
-+	err = devl_resource_register(devlink, name, cnt, res_id,
-+				     ICE_TOP_RESOURCE, &size_params);
-+	if (WARN_ONCE(err, "failed to register devlink resource %s: %d\n",
-+		      name, err))
-+		return;
-+
-+	devl_resource_occ_get_register(devlink, res_id, occ_get, adapter);
-+}
-+
-+void ice_devl_whole_dev_resources_register(const struct ice_hw *hw,
-+					   struct ice_adapter *adapter)
-+{
-+	struct devlink *devlink = adapter->devlink;
-+	int global_lut_cnt = ICE_NUM_GLOBAL_LUTS;
-+	int pf_lut_cnt = hw->dev_caps.num_funcs;
-+
-+	devl_assert_locked(devlink);
-+	/* see ice_devl_pf_id() and ice_devl_res_tbl() */
-+	if (ice_is_dual(hw)) {
-+		global_lut_cnt = 2 * ICE_NUM_GLOBAL_LUTS;
-+		pf_lut_cnt = 2 * ICE_PORTS_PER_QUAD;
++		dev_warn(ice_pf_to_dev(pf),
++			 "failed to restore RSS LUT size %u of VF %u, using the default: %d\n",
++			 vf->rss_lut_user_size, vf->vf_id, err);
++		vf->rss_lut_user_size = 0;
 +	}
 +
-+	ice_devl_hw_res_register(devlink, "rss_lut_512", ICE_RSS_LUT_GLOBAL,
-+				 global_lut_cnt,
-+				 ice_rss_lut_whole_dev_occ_get_global, adapter);
-+	ice_devl_hw_res_register(devlink, "rss_lut_2048", ICE_RSS_LUT_PF,
-+				 pf_lut_cnt, ice_rss_lut_whole_dev_occ_get_pf,
-+				 adapter);
++	if (ice_vf_trim_req_qs(vf, ICE_LUT_VSI))
++		ice_schedule_vf_reset(vf);
 +}
 +
-+static const struct devlink_resource_ops ice_rss_lut_pf_ops = {
-+	.size_get = ice_rss_lut_pf_size_get,
-+	.size_set = ice_rss_lut_pf_size_set,
+ static void ice_devl_hw_res_register(struct devlink *devlink, const char *name,
+ 				     enum ice_devl_resource_id res_id, u64 cnt,
+ 				     devlink_resource_occ_get_t *occ_get,
+@@ -669,3 +785,28 @@ void ice_devl_pf_resources_register(struct ice_pf *pf)
+ 	devl_resource_runtime_register(devlink, ICE_RSS_LUT,
+ 				       &ice_rss_lut_pf_ops, pf);
+ }
++
++static const struct devlink_resource_ops ice_rss_lut_vf_ops = {
++	.size_get = ice_rss_lut_vf_size_get,
++	.size_set = ice_rss_lut_vf_size_set,
 +};
 +
-+void ice_devl_pf_resources_register(struct ice_pf *pf)
++void ice_devl_vf_resources_register(struct ice_vf *vf)
 +{
++	struct devlink_port *devlink_port = &vf->devlink_port;
 +	struct devlink_resource_size_params size_params;
-+	struct devlink *devlink = priv_to_devlink(pf);
 +	int err;
 +
-+	devl_assert_locked(devlink);
-+	/* PF can't use a VSI LUT */
-+	devlink_resource_size_params_init(&size_params, ICE_LUT_GLOBAL_SIZE,
-+					  ICE_LUT_PF_SIZE, ICE_LUT_GLOBAL_SIZE,
++	devlink_resource_size_params_init(&size_params, ICE_LUT_VSI_SIZE,
++					  ICE_LUT_PF_SIZE, ICE_LUT_VSI_SIZE,
 +					  DEVLINK_RESOURCE_UNIT_ENTRY);
-+	err = devl_resource_register(devlink, "rss_lut",
-+				     ice_rss_lut_pf_size_get(pf), ICE_RSS_LUT,
-+				     ICE_TOP_RESOURCE, &size_params);
++	err = devl_port_resource_register(devlink_port, "rss_lut",
++					  ICE_LUT_VSI_SIZE, ICE_RSS_LUT,
++					  ICE_TOP_RESOURCE, &size_params);
 +	if (WARN_ONCE(err, "failed to register devlink resource rss_lut: %d\n",
 +		      err))
 +		return;
 +
-+	devl_resource_runtime_register(devlink, ICE_RSS_LUT,
-+				       &ice_rss_lut_pf_ops, pf);
++	devl_port_resource_runtime_register(devlink_port, ICE_RSS_LUT,
++					    &ice_rss_lut_vf_ops, vf);
 +}
-diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.c b/drivers/net/ethernet/intel/ice/ice_adapter.c
-index 8cb61f145d27..1d12af48f065 100644
---- a/drivers/net/ethernet/intel/ice/ice_adapter.c
-+++ b/drivers/net/ethernet/intel/ice/ice_adapter.c
-@@ -9,6 +9,8 @@
- #include "ice_adapter.h"
- #include "ice.h"
- 
-+#include "devlink/resource.h"
-+
- #define ICE_ADAPTER_FIXED_INDEX	BIT_ULL(63)
- 
- #define ICE_ADAPTER_INDEX_E825C	\
-@@ -38,8 +40,10 @@ static u64 ice_adapter_index(struct pci_dev *pdev)
- 
- static int ice_adapter_init(void *priv, void *init_param)
- {
-+	const struct ice_hw *hw = init_param;
- 	struct ice_adapter *adapter = priv;
- 	struct devlink *devlink;
-+	int err;
- 
- 	devlink = shd_priv_to_devlink(adapter);
- 	adapter->devlink = devlink;
-@@ -53,12 +57,22 @@ static int ice_adapter_init(void *priv, void *init_param)
- 	spin_lock_init(&adapter->ports.lock);
- 	INIT_LIST_HEAD(&adapter->ports.list);
- 
--	return init_srcu_struct(&adapter->ports.srcu);
-+	err = init_srcu_struct(&adapter->ports.srcu);
-+	if (err)
-+		return err;
-+
-+	ice_devl_whole_dev_resources_register(hw, adapter);
-+
-+	return 0;
- }
- 
- static void ice_adapter_fini(void *priv)
- {
- 	struct ice_adapter *adapter = priv;
-+	struct devlink *devlink;
-+
-+	devlink = shd_priv_to_devlink(adapter);
-+	devl_resources_unregister(devlink);
- 
- 	WARN_ON(!list_empty(&adapter->ports.list));
- 	for (int i = 0; i < ARRAY_SIZE(adapter->cpi_phy_lock); i++)
-@@ -88,15 +102,16 @@ static const struct devlink_ops ice_adapter_devlink_ops = {
+diff --git a/drivers/net/ethernet/intel/ice/ice_irq.c b/drivers/net/ethernet/intel/ice/ice_irq.c
+index cd59579568b7..b2f5807f266f 100644
+--- a/drivers/net/ethernet/intel/ice/ice_irq.c
++++ b/drivers/net/ethernet/intel/ice/ice_irq.c
+@@ -269,8 +269,12 @@ int ice_virt_get_irqs(struct ice_pf *pf, u32 needed)
+  * @index: first index to be free
+  * @irqs: number of irqs to free
   */
- struct ice_adapter *ice_adapter_get(struct pci_dev *pdev)
+-void ice_virt_free_irqs(struct ice_pf *pf, u32 index, u32 irqs)
++void ice_virt_free_irqs(struct ice_pf *pf, int index, u32 irqs)
  {
-+	struct ice_pf *pf = pci_get_drvdata(pdev);
- 	struct ice_adapter *adapter;
- 	struct devlink *devlink;
- 	char devlink_id[32];
- 	u64 index;
- 
- 	index = ice_adapter_index(pdev);
- 	snprintf(devlink_id, sizeof(devlink_id), "ice:%llx", index);
- 	devlink = devlink_shd_get(devlink_id, &ice_adapter_devlink_ops,
--				  sizeof(*adapter), NULL, pdev->dev.driver);
-+				  sizeof(*adapter), &pf->hw, pdev->dev.driver);
- 	if (IS_ERR(devlink))
- 		return ERR_CAST(devlink);
- 
-diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
-index 90e01eb49ea2..48c3449a2434 100644
---- a/drivers/net/ethernet/intel/ice/ice_common.c
-+++ b/drivers/net/ethernet/intel/ice/ice_common.c
-@@ -3184,6 +3184,7 @@ void ice_set_safe_mode_caps(struct ice_hw *hw)
- 	struct ice_hw_func_caps *func_caps = &hw->func_caps;
- 	struct ice_hw_dev_caps *dev_caps = &hw->dev_caps;
- 	struct ice_hw_common_caps cached_caps;
-+	struct ice_nac_topology nac_topo;
- 	u32 num_funcs;
- 
- 	/* cache some func_caps values that should be restored after memset */
-@@ -3217,6 +3218,7 @@ void ice_set_safe_mode_caps(struct ice_hw *hw)
- 	/* cache some dev_caps values that should be restored after memset */
- 	cached_caps = dev_caps->common_cap;
- 	num_funcs = dev_caps->num_funcs;
-+	nac_topo = dev_caps->nac_topo;
- 
- 	/* unset dev capabilities */
- 	memset(dev_caps, 0, sizeof(*dev_caps));
-@@ -3235,6 +3237,7 @@ void ice_set_safe_mode_caps(struct ice_hw *hw)
- 	ICE_RESTORE_DEV_CAP(nvm_update_pending_orom);
- 	ICE_RESTORE_DEV_CAP(nvm_update_pending_netlist);
- 	dev_caps->num_funcs = num_funcs;
-+	dev_caps->nac_topo = nac_topo;
- 
- 	/* one Tx and one Rx queue per function in safe mode */
- 	dev_caps->common_cap.num_rxq = num_funcs;
-@@ -4450,7 +4453,7 @@ ice_aq_sff_eeprom(struct ice_hw *hw, u16 lport, u8 bus_addr,
- 	return status;
- }
- 
--static enum ice_lut_size ice_lut_type_to_size(enum ice_lut_type type)
-+enum ice_lut_size ice_lut_type_to_size(enum ice_lut_type type)
- {
- 	switch (type) {
- 	case ICE_LUT_VSI:
-diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
-index b9c480699b05..14f7e6ec3293 100644
---- a/drivers/net/ethernet/intel/ice/ice_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_lib.c
-@@ -10,6 +10,8 @@
- #include "ice_type.h"
- #include "ice_vsi_vlan_ops.h"
- 
-+#include "devlink/resource.h"
++	/* nothing to free after a failed ice_virt_get_irqs() */
++	if (index < 0)
++		return;
 +
- #define ICE_LUT_VSI_MAX_QS	16
- #define ICE_LUT_GLOBAL_MAX_QS	64
- #define ICE_LUT_PF_MAX_QS	256
-@@ -1346,6 +1348,34 @@ static void ice_set_rss_vsi_ctx(struct ice_vsi_ctx *ctxt, struct ice_vsi *vsi)
- 		FIELD_PREP(ICE_AQ_VSI_Q_OPT_RSS_HASH_M, hash_type);
+ 	bitmap_clear(pf->virt_irq_tracker.bm, index - pf->virt_irq_tracker.base,
+ 		     irqs);
+ }
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index 9755f2cc874f..0bcfe9c1e06c 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -554,7 +554,8 @@ ice_prepare_for_reset(struct ice_pf *pf, enum ice_reset_req reset_type)
+ 	/* Disable VFs until reset is completed */
+ 	mutex_lock(&pf->vfs.table_lock);
+ 	ice_for_each_vf(pf, bkt, vf)
+-		ice_set_vf_state_dis(vf);
++		scoped_guard(mutex, &vf->cfg_lock)
++			ice_set_vf_state_dis(vf);
+ 	mutex_unlock(&pf->vfs.table_lock);
+ 
+ 	if (ice_is_eswitch_mode_switchdev(pf)) {
+@@ -2286,6 +2287,30 @@ static void ice_check_media_subtask(struct ice_pf *pf)
+ 	}
  }
  
-+int ice_vsi_update_rss_lut(struct ice_vsi *vsi, enum ice_lut_type lut_type,
-+			   u8 global_lut_id)
++static void ice_handle_deferred_vf_reset(struct ice_pf *pf)
 +{
-+	struct ice_vsi_ctx *ctx;
++	struct ice_vf *vf;
++	unsigned int bkt;
 +	int err;
 +
-+	lockdep_assert_held(&vsi->back->rss_lut_lock);
++	if (!test_and_clear_bit(ICE_VF_RESET_PENDING, pf->state))
++		return;
 +
-+	ctx = kzalloc_obj(*ctx);
-+	if (!ctx)
-+		return -ENOMEM;
++	mutex_lock(&pf->vfs.table_lock);
++	ice_for_each_vf(pf, bkt, vf) {
++		if (!test_and_clear_bit(ICE_VF_STATE_NEEDS_RESET, vf->vf_states))
++			continue;
 +
-+	ctx->info.valid_sections = cpu_to_le16(ICE_AQ_VSI_PROP_Q_OPT_VALID);
-+	ctx->info.q_opt_rss = vsi->info.q_opt_rss &
-+		~(ICE_AQ_VSI_Q_OPT_RSS_LUT_M | ICE_AQ_VSI_Q_OPT_RSS_GBL_LUT_M);
-+	ctx->info.q_opt_rss |= FIELD_PREP(ICE_AQ_VSI_Q_OPT_RSS_LUT_M,
-+				ice_lut_type_to_aq_qopt_rss_val(lut_type)) |
-+		FIELD_PREP(ICE_AQ_VSI_Q_OPT_RSS_GBL_LUT_M, global_lut_id);
-+	ctx->info.q_opt_tc = vsi->info.q_opt_tc;
-+	ctx->info.q_opt_flags = vsi->info.q_opt_flags;
-+
-+	err = ice_update_vsi(&vsi->back->hw, vsi->idx, ctx, NULL);
-+	if (!err)
-+		vsi->info.q_opt_rss = ctx->info.q_opt_rss;
-+	kfree(ctx);
-+	return err;
++		dev_info(ice_pf_to_dev(pf), "doing deferred reset of VF %d\n",
++			 vf->vf_id);
++		err = ice_reset_vf(vf, ICE_VF_RESET_NOTIFY | ICE_VF_RESET_LOCK);
++		if (err)
++			dev_warn(ice_pf_to_dev(pf), "deferred reset of VF %d failed: %d\n",
++				 vf->vf_id, err);
++	}
++	mutex_unlock(&pf->vfs.table_lock);
 +}
 +
- static void
- ice_chnl_vsi_setup_q_map(struct ice_vsi *vsi, struct ice_vsi_ctx *ctxt)
+ static void ice_service_task_recovery_mode(struct work_struct *work)
  {
-@@ -2476,8 +2506,15 @@ static int ice_vsi_cfg_def(struct ice_vsi *vsi)
- 	vsi->vsw = pf->first_sw;
- 
- 	if (vsi->flags & ICE_VSI_FLAG_INIT) {
--		scoped_guard(mutex, &pf->rss_lut_lock)
-+		scoped_guard(mutex, &pf->rss_lut_lock) {
-+			u16 lut_size = vsi->rss_table_size;
-+
- 			ice_vsi_set_dflt_rss_lut_type(vsi);
-+			if (vsi->rss_table_size != lut_size) {
-+				devm_kfree(dev, vsi->rss_lut_user);
-+				vsi->rss_lut_user = NULL;
-+			}
-+		}
+ 	struct ice_pf *pf = container_of(work, struct ice_pf, serv_task);
+@@ -2368,6 +2393,7 @@ static void ice_service_task(struct work_struct *work)
+ 		return;
  	}
  
- 	ret = ice_vsi_alloc_def(vsi, vsi->ch);
-@@ -2500,15 +2537,23 @@ static int ice_vsi_cfg_def(struct ice_vsi *vsi)
++	ice_handle_deferred_vf_reset(pf);
+ 	ice_process_vflr_event(pf);
+ 	ice_clean_mailboxq_subtask(pf);
+ 	ice_clean_sbq_subtask(pf);
+@@ -2384,6 +2410,7 @@ static void ice_service_task(struct work_struct *work)
+ 	if (time_after(jiffies, (start_time + pf->serv_tmr_period)) ||
+ 	    test_bit(ICE_MDD_EVENT_PENDING, pf->state) ||
+ 	    test_bit(ICE_VFLR_EVENT_PENDING, pf->state) ||
++	    test_bit(ICE_VF_RESET_PENDING, pf->state) ||
+ 	    test_bit(ICE_MAILBOXQ_EVENT_PENDING, pf->state) ||
+ 	    test_bit(ICE_FD_VF_FLUSH_CTX, pf->state) ||
+ 	    test_bit(ICE_SIDEBANDQ_EVENT_PENDING, pf->state) ||
+diff --git a/drivers/net/ethernet/intel/ice/ice_repr.c b/drivers/net/ethernet/intel/ice/ice_repr.c
+index 096566c697f4..e378b5ba729a 100644
+--- a/drivers/net/ethernet/intel/ice/ice_repr.c
++++ b/drivers/net/ethernet/intel/ice/ice_repr.c
+@@ -340,7 +340,7 @@ static void ice_repr_rem_vf(struct ice_repr *repr)
+ 	ice_eswitch_decfg_vsi(repr->src_vsi, repr->parent_mac);
+ 	ice_pass_vf_tx_lldp(repr->src_vsi, true);
+ 	unregister_netdev(repr->netdev);
+-	ice_devlink_destroy_vf_port(repr->vf);
++	devl_rate_leaf_destroy(&repr->vf->devlink_port);
+ 	ice_virtchnl_set_dflt_ops(repr->vf);
+ }
  
- 	/* set RSS capabilities */
- 	ice_vsi_set_rss_params(vsi);
-+	if ((vsi->flags & ICE_VSI_FLAG_INIT) && vsi->type == ICE_VSI_PF) {
-+		ret = ice_take_rss_lut_pf(pf);
-+		if (ret) {
-+			dev_err(dev, "Failed to allocate RSS LUT for PF: %d\n",
-+				ret);
-+			goto unroll_get_qs;
-+		}
-+	}
+@@ -411,14 +411,10 @@ static int ice_repr_add_vf(struct ice_repr *repr)
+ 	struct devlink *devlink;
+ 	int err;
  
- 	/* set TC configuration */
- 	ice_vsi_set_tc_cfg(vsi);
+-	err = ice_devlink_create_vf_port(vf);
+-	if (err)
+-		return err;
+-
+ 	SET_NETDEV_DEVLINK_PORT(repr->netdev, &vf->devlink_port);
+ 	err = ice_repr_reg_netdev(repr->netdev, &ice_repr_vf_netdev_ops);
+ 	if (err)
+-		goto err_netdev;
++		return err;
  
- 	/* create the VSI */
- 	scoped_guard(mutex, &pf->rss_lut_lock)
- 		ret = ice_vsi_init(vsi, vsi->flags);
- 	if (ret)
--		goto unroll_get_qs;
-+		goto unroll_pf_rss_lut;
+ 	err = ice_drop_vf_tx_lldp(repr->src_vsi, true);
+ 	if (err)
+@@ -439,8 +435,6 @@ static int ice_repr_add_vf(struct ice_repr *repr)
+ 	ice_pass_vf_tx_lldp(repr->src_vsi, true);
+ err_drop_lldp:
+ 	unregister_netdev(repr->netdev);
+-err_netdev:
+-	ice_devlink_destroy_vf_port(vf);
+ 	return err;
+ }
  
- 	ice_vsi_init_vlan_ops(vsi);
+diff --git a/drivers/net/ethernet/intel/ice/ice_sriov.c b/drivers/net/ethernet/intel/ice/ice_sriov.c
+index 044cd585690c..3d2924565906 100644
+--- a/drivers/net/ethernet/intel/ice/ice_sriov.c
++++ b/drivers/net/ethernet/intel/ice/ice_sriov.c
+@@ -13,6 +13,7 @@
+ #include "ice_flex_pipe.h"
+ #include "ice_vf_vsi_vlan_ops.h"
+ #include "ice_vlan.h"
++#include "devlink/port.h"
  
-@@ -2620,6 +2665,9 @@ static int ice_vsi_cfg_def(struct ice_vsi *vsi)
- 	ice_vsi_free_q_vectors(vsi);
- unroll_vsi_init:
- 	ice_vsi_delete_from_hw(vsi);
-+unroll_pf_rss_lut:
-+	if ((vsi->flags & ICE_VSI_FLAG_INIT) && vsi->type == ICE_VSI_PF)
-+		ice_release_rss_lut_pf(pf);
- unroll_get_qs:
- 	ice_vsi_put_qs(vsi);
- unroll_vsi_alloc_stat:
-@@ -2697,6 +2745,11 @@ void ice_vsi_decfg(struct ice_vsi *vsi)
- 	if (vsi->type == ICE_VSI_VF &&
- 	    vsi->agg_node && vsi->agg_node->valid)
- 		vsi->agg_node->num_vsis--;
+ /**
+  * ice_free_vf_entries - Free all VF entries from the hash table
+@@ -73,7 +74,7 @@ static void ice_free_vf_res(struct ice_vf *vf)
+ 	memset(&vf->mdd_rx_events, 0, sizeof(vf->mdd_rx_events));
+ 
+ 	/* Disable interrupts so that VF starts in a known state */
+-	for (i = vf->first_vector_idx; i <= last_vector_idx; i++) {
++	for (i = vf->first_vector_idx; i >= 0 && i <= last_vector_idx; i++) {
+ 		wr32(&pf->hw, GLINT_DYN_CTL(i), GLINT_DYN_CTL_CLEARPBA_M);
+ 		ice_flush(&pf->hw);
+ 	}
+@@ -105,7 +106,7 @@ static void ice_dis_vf_mappings(struct ice_vf *vf)
+ 
+ 	first = vf->first_vector_idx;
+ 	last = first + vf->num_msix - 1;
+-	for (v = first; v <= last; v++) {
++	for (v = first; v >= 0 && v <= last; v++) {
+ 		u32 reg;
+ 
+ 		reg = FIELD_PREP(GLINT_VECT2FUNC_IS_PF_M, 1) |
+@@ -166,6 +167,7 @@ void ice_free_vfs(struct ice_pf *pf)
+ 		mutex_unlock(&vf->cfg_lock);
+ 
+ 		ice_eswitch_detach_vf(pf, vf);
++		ice_devlink_destroy_vf_port(vf);
+ 
+ 		mutex_lock(&vf->cfg_lock);
+ 
+@@ -248,6 +250,9 @@ static void ice_ena_vf_msix_mappings(struct ice_vf *vf)
+ 	struct ice_hw *hw;
+ 	u32 reg;
+ 
++	if (vf->first_vector_idx < 0)
++		return;
 +
-+	if (vsi->flags & ICE_VSI_FLAG_INIT) {
-+		if (vsi->type == ICE_VSI_PF)
-+			ice_free_rss_lut_flr(pf);
-+	}
+ 	hw = &pf->hw;
+ 	pf_based_first_msix = vf->first_vector_idx;
+ 	pf_based_last_msix = (pf_based_first_msix + vf->num_msix) - 1;
+@@ -498,11 +503,18 @@ static int ice_start_vfs(struct ice_pf *pf)
+ 			goto teardown;
+ 		}
+ 
++		retval = ice_devlink_create_vf_port(vf);
++		if (retval) {
++			ice_vf_vsi_release(vf);
++			goto teardown;
++		}
++
+ 		if (ice_is_eswitch_mode_switchdev(pf)) {
+ 			retval = ice_eswitch_attach_vf(pf, vf);
+ 			if (retval) {
+ 				dev_err(ice_pf_to_dev(pf), "Failed to attach VF %d to eswitch, error %d",
+ 					vf->vf_id, retval);
++				ice_devlink_destroy_vf_port(vf);
+ 				ice_vf_vsi_release(vf);
+ 				goto teardown;
+ 			}
+@@ -537,6 +549,7 @@ static int ice_start_vfs(struct ice_pf *pf)
+ 
+ 		/* detach outside of cfg_lock, see ice_free_vfs() */
+ 		ice_eswitch_detach_vf(pf, vf);
++		ice_devlink_destroy_vf_port(vf);
+ 
+ 		mutex_lock(&vf->cfg_lock);
+ 		ice_dis_vf_mappings(vf);
+@@ -690,6 +703,15 @@ static void ice_sriov_post_vsi_rebuild(struct ice_vf *vf)
+ 	wr32(&vf->pf->hw, VFGEN_RSTAT(vf->vf_id), VIRTCHNL_VFR_VFACTIVE);
+ }
+ 
++static struct ice_q_vector *ice_sriov_get_q_vector(struct ice_vsi *vsi,
++						   u16 vector_id)
++{
++	/* Subtract non queue vector from vector_id passed by VF
++	 * to get actual number of VSI queue vector array index
++	 */
++	return vsi->q_vectors[vector_id - ICE_NONQ_VECS_VF];
++}
++
+ static const struct ice_vf_ops ice_sriov_vf_ops = {
+ 	.reset_type = ICE_VF_RESET,
+ 	.free = ice_sriov_free_vf,
+@@ -700,6 +722,7 @@ static const struct ice_vf_ops ice_sriov_vf_ops = {
+ 	.clear_reset_trigger = ice_sriov_clear_reset_trigger,
+ 	.irq_close = NULL,
+ 	.post_vsi_rebuild = ice_sriov_post_vsi_rebuild,
++	.get_q_vector = ice_sriov_get_q_vector,
+ };
+ 
+ /**
+@@ -947,7 +970,7 @@ static void ice_sriov_remap_vectors(struct ice_pf *pf, u16 restricted_id)
  }
  
  /**
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 4124a18e979b..9755f2cc874f 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -15,6 +15,7 @@
- #include "ice_dcb_nl.h"
- #include "devlink/devlink.h"
- #include "devlink/port.h"
-+#include "devlink/resource.h"
- #include "ice_sf_eth.h"
- #include "ice_hwmon.h"
- /* Including ice_trace.h with CREATE_TRACE_POINTS defined will generate the
-@@ -540,6 +541,8 @@ ice_prepare_for_reset(struct ice_pf *pf, enum ice_reset_req reset_type)
- 	if (test_bit(ICE_PREPARED_FOR_RESET, pf->state))
- 		return;
+- * ice_sriov_set_msix_vec_count
++ * ice_sriov_set_msix_vec_count - set the MSI-X vector count of a VF
+  * @vf_dev: pointer to pci_dev struct of VF device
+  * @msix_vec_count: new value for MSI-X amount on this VF
+  *
+@@ -968,6 +991,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
+ 	bool needs_rebuild = false;
+ 	struct ice_vsi *vsi;
+ 	struct ice_vf *vf;
++	int need_qs, max_qs;
  
-+	ice_prepare_rss_luts_for_reset(pf);
-+
- 	synchronize_irq(pf->oicr_irq.virq);
+ 	if (!ice_get_num_vfs(pf))
+ 		return -ENOENT;
+@@ -981,33 +1005,53 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
+ 	/* add 1 MSI-X for OICR */
+ 	msix_vec_count += 1;
  
- 	ice_unplug_aux_dev(pf);
-@@ -3824,6 +3827,9 @@ void ice_deinit_pf(struct ice_pf *pf)
- {
- 	/* note that we unroll also on ice_init_pf() failure here */
+-	if (queues > min(ice_get_avail_txq_count(pf),
+-			 ice_get_avail_rxq_count(pf)))
+-		return -EINVAL;
+-
+ 	if (msix_vec_count < ICE_MIN_INTR_PER_VF)
+ 		return -EINVAL;
  
-+	/* ice_vsi_decfg() skips it if the last VSI rebuild was NO_INIT */
-+	ice_free_rss_lut_flr(pf);
-+	pf->rss_lut_user_size = 0;
- 	mutex_destroy(&pf->rss_lut_lock);
- 	mutex_destroy(&pf->lag_mutex);
- 	mutex_destroy(&pf->adev_mutex);
-@@ -4915,6 +4921,7 @@ static void ice_deinit_devlink(struct ice_pf *pf)
- 	ice_devlink_unregister(pf);
- 	ice_devlink_destroy_regions(pf);
- 	ice_devlink_unregister_params(pf);
-+	devl_resources_unregister(priv_to_devlink(pf));
- }
+ 	vf = ice_get_vf_by_dev(pf, vf_dev);
+ 	if (!vf)
+ 		return -ENOENT;
  
- static int ice_init(struct ice_pf *pf)
-@@ -5236,6 +5243,7 @@ ice_probe(struct pci_dev *pdev, const struct pci_device_id __always_unused *ent)
- 	err = ice_init_devlink(pf);
- 	if (err)
- 		goto unroll_load;
-+	ice_devl_pf_resources_register(pf);
- 	devl_unlock(priv_to_devlink(pf));
+ 	mutex_lock(&vf->cfg_lock);
  
- 	return 0;
-@@ -7725,13 +7733,21 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
- 	if (ice_is_feature_supported(pf, ICE_F_GNSS))
- 		ice_gnss_init(pf);
- 
-+	err = ice_rebuild_rss_luts(pf);
-+	if (err) {
-+		dev_err(dev, "RSS LUT rebuild failed: %d\n", err);
-+		goto err_vsi_rebuild;
++	if (!ice_vf_is_ready(vf) || ice_is_reset_in_progress(pf->state)) {
++		mutex_unlock(&vf->cfg_lock);
++		ice_put_vf(vf);
++		return -EBUSY;
 +	}
 +
- 	/* rebuild PF VSI */
- 	err = ice_vsi_rebuild_by_type(pf, ICE_VSI_PF);
- 	if (err) {
- 		dev_err(dev, "PF VSI rebuild failed: %d\n", err);
- 		goto err_vsi_rebuild;
+ 	vsi = ice_get_vf_vsi(vf);
+ 	if (!vsi) {
+ 		mutex_unlock(&vf->cfg_lock);
+ 		ice_put_vf(vf);
+ 		return -ENOENT;
+ 	}
++	queues = min(queues, ice_lut_type_to_qs_num(vsi->rss_lut_type));
+ 
+ 	/* No need to rebuild if we're setting to the same value */
+ 	if (msix_vec_count == vf->num_msix) {
+ 		mutex_unlock(&vf->cfg_lock);
+ 		ice_put_vf(vf);
+ 		return 0;
  	}
  
-+	ice_restore_rss_lut_pf(pf);
++	max_qs = ice_vf_max_contig_qs(vf, vsi);
++	if (max_qs < 0) {
++		mutex_unlock(&vf->cfg_lock);
++		ice_put_vf(vf);
++		return max_qs;
++	}
 +
- 	if (reset_type == ICE_RESET_PFR) {
- 		err = ice_rebuild_channels(pf);
- 		if (err) {
-@@ -7882,6 +7898,8 @@ int ice_set_rss_lut(struct ice_vsi *vsi, u8 *lut, u16 lut_size)
- 	params.lut_size = lut_size;
- 	params.lut_type = vsi->rss_lut_type;
- 	params.lut = lut;
-+	if (params.lut_type == ICE_LUT_GLOBAL)
-+		params.global_lut_id = vsi->global_lut_id;
++	need_qs = queues;
++	if (vf->num_req_qs)
++		need_qs = vf->num_req_qs;
++	/* VSI rebuild takes one free range for all queues of the VF */
++	if (need_qs > max_qs) {
++		mutex_unlock(&vf->cfg_lock);
++		ice_put_vf(vf);
++		return -ENOSPC;
++	}
++
+ 	prev_msix = vf->num_msix;
+ 	prev_queues = vf->num_vf_qs;
  
- 	status = ice_aq_set_rss_lut(hw, &params);
- 	if (status)
-@@ -7935,6 +7953,8 @@ int ice_get_rss_lut(struct ice_vsi *vsi, u8 *lut, u16 lut_size)
- 	params.lut_size = lut_size;
- 	params.lut_type = vsi->rss_lut_type;
- 	params.lut = lut;
-+	if (params.lut_type == ICE_LUT_GLOBAL)
-+		params.global_lut_id = vsi->global_lut_id;
+diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib.c b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
+index 4a3ee0279506..82a3d6b8e869 100644
+--- a/drivers/net/ethernet/intel/ice/ice_vf_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_vf_lib.c
+@@ -6,6 +6,7 @@
+ #include "ice_lib.h"
+ #include "ice_fltr.h"
+ #include "virt/allowlist.h"
++#include "devlink/resource.h"
  
- 	status = ice_aq_get_rss_lut(hw, &params);
- 	if (status)
-@@ -9149,8 +9169,14 @@ static int ice_setup_tc_mqprio_qdisc(struct net_device *netdev, void *type_data)
- 				   ret);
- 			return ret;
+ /* Public functions which may be accessed by all driver files */
+ 
+@@ -261,17 +262,25 @@ static int ice_vf_reconfig_vsi(struct ice_vf *vf)
+ {
+ 	struct ice_vsi *vsi = ice_get_vf_vsi(vf);
+ 	struct ice_pf *pf = vf->pf;
+-	int err;
++	int prev_qs, err;
+ 
+ 	if (WARN_ON(!vsi))
+ 		return -EINVAL;
+ 
+ 	vsi->flags = ICE_VSI_FLAG_NO_INIT;
+ 
+ 	ice_vsi_decfg(vsi);
+ 	ice_fltr_remove_all(vsi);
+ 
++	prev_qs = vf->num_vf_qs;
+ 	err = ice_vsi_cfg(vsi);
++	if (err && vf->num_req_qs && vf->num_req_qs != prev_qs) {
++		dev_warn(ice_pf_to_dev(pf), "VF %u got no room for %u queues, keeping %u\n",
++			 vf->vf_id, vf->num_req_qs, prev_qs);
++		vf->num_req_qs = 0;
++		vf->num_vf_qs = prev_qs;
++		err = ice_vsi_cfg(vsi);
++	}
+ 	if (err) {
+ 		dev_err(ice_pf_to_dev(pf),
+ 			"Failed to reconfigure the VF%u's VSI, error %d\n",
+@@ -806,6 +815,8 @@ void ice_reset_all_vfs(struct ice_pf *pf)
+ 
+ 		vf->driver_caps = 0;
+ 		ice_vc_set_default_allowlist(vf);
++		/* the VSI rebuild applies what a deferred reset was for */
++		clear_bit(ICE_VF_STATE_NEEDS_RESET, vf->vf_states);
+ 
+ 		ice_vf_fdir_exit(vf);
+ 		ice_vf_fdir_init(vf);
+@@ -819,9 +830,12 @@ void ice_reset_all_vfs(struct ice_pf *pf)
+ 		if (ice_vf_rebuild_vsi(vf)) {
+ 			dev_err(dev, "VF %u VSI rebuild failed, leaving VF disabled\n",
+ 				vf->vf_id);
++			/* INIT stays clear, but let a VFLR reset the VF */
++			clear_bit(ICE_VF_STATE_DIS, vf->vf_states);
+ 			mutex_unlock(&vf->cfg_lock);
+ 			continue;
  		}
-+		scoped_guard(ice_adapter_devl, pf->adapter) {
-+			if (ice_rss_lut_is_reassigned(pf)) {
-+				dev_err(dev, "RSS LUTs reassigned via devlink, can't configure ADQ\n");
-+				return -EOPNOTSUPP;
-+			}
-+			set_bit(ICE_FLAG_TC_MQPRIO, pf->flags);
-+		}
- 		memcpy(&vsi->mqprio_qopt, mqprio_qopt, sizeof(*mqprio_qopt));
--		set_bit(ICE_FLAG_TC_MQPRIO, pf->flags);
- 		/* don't assume state of hw_tc_offload during driver load
- 		 * and set the flag for TC flower filter if hw_tc_offload
- 		 * already ON
-@@ -9218,6 +9244,7 @@ static int ice_setup_tc_mqprio_qdisc(struct net_device *netdev, void *type_data)
- 		clear_bit(ICE_RESET_FAILED, pf->state);
- 		if (ice_vsi_rebuild(vsi, ICE_VSI_FLAG_NO_INIT)) {
- 			dev_err(dev, "Rebuild of main VSI failed again\n");
-+			clear_bit(ICE_FLAG_TC_MQPRIO, pf->flags);
- 			return ret;
- 		}
++		ice_restore_rss_lut_vf(vf);
+ 		ice_vf_post_vsi_rebuild(vf);
+ 
+ 		mutex_unlock(&vf->cfg_lock);
+@@ -948,6 +962,8 @@ int ice_reset_vf(struct ice_vf *vf, u32 flags)
+ 
+ 	/* Set VF disable bit state here, before triggering reset */
+ 	set_bit(ICE_VF_STATE_DIS, vf->vf_states);
++	/* this reset applies what a deferred reset was requested for */
++	clear_bit(ICE_VF_STATE_NEEDS_RESET, vf->vf_states);
+ 	ice_trigger_vf_reset(vf, flags & ICE_VF_RESET_VFLR, false);
+ 
+ 	vsi = ice_get_vf_vsi(vf);
+@@ -1025,14 +1041,29 @@ int ice_reset_vf(struct ice_vf *vf, u32 flags)
+ 	return err;
+ }
+ 
++/**
++ * ice_schedule_vf_reset - reset VF, deferred to next service_task context
++ * @vf: VF to reset
++ */
++void ice_schedule_vf_reset(struct ice_vf *vf)
++{
++	set_bit(ICE_VF_STATE_NEEDS_RESET, vf->vf_states);
++	/* pairs with test_and_clear_bit() in ice_handle_deferred_vf_reset() */
++	smp_mb__after_atomic();
++	set_bit(ICE_VF_RESET_PENDING, vf->pf->state);
++	ice_service_task_schedule(vf->pf);
++}
++
+ /**
+  * ice_set_vf_state_dis - Set VF state to disabled
+  * @vf: pointer to the VF structure
+  */
+ void ice_set_vf_state_dis(struct ice_vf *vf)
+ {
+ 	ice_set_vf_state_qs_dis(vf);
+ 	vf->vf_ops->clear_reset_state(vf);
++	/* until ice_reset_all_vfs() rebuilds the VF */
++	set_bit(ICE_VF_STATE_DIS, vf->vf_states);
+ }
+ 
+ /* Private functions only accessed from other virtualization files */
+@@ -1079,6 +1110,8 @@ void ice_deinitialize_vf_entry(struct ice_vf *vf)
+ {
+ 	struct ice_pf *pf = vf->pf;
+ 
++	ice_free_rss_lut_vf(vf);
++
+ 	if (!ice_is_feature_supported(pf, ICE_F_MBX_LIMIT))
+ 		list_del(&vf->mbx_info.list_entry);
+ }
+@@ -1100,6 +1133,54 @@ void ice_dis_vf_qs(struct ice_vf *vf)
+ 	ice_set_vf_state_qs_dis(vf);
+ }
+ 
++/**
++ * ice_vf_max_contig_qs - get the most queues VF could get in one range
++ * @vf: pointer to the VF info
++ * @vsi: VSI of the VF
++ *
++ * Scattered queue mapping is not implemented for VFs. Queues of the VF count
++ * as free, as VSI rebuild releases them before it takes the new range.
++ *
++ * Return: length of the longest range of free Tx queues and Rx queues,
++ * or -ENOMEM.
++ */
++int ice_vf_max_contig_qs(struct ice_vf *vf, struct ice_vsi *vsi)
++{
++	struct ice_pf *pf = vf->pf;
++	unsigned long *txqs, *rxqs;
++	int max_tx = 0, max_rx = 0;
++	int b, e;
++
++	txqs = bitmap_alloc(pf->max_pf_txqs, GFP_KERNEL);
++	rxqs = bitmap_alloc(pf->max_pf_rxqs, GFP_KERNEL);
++	if (!txqs || !rxqs) {
++		bitmap_free(txqs);
++		bitmap_free(rxqs);
++		return -ENOMEM;
++	}
++
++	scoped_guard(mutex, &pf->avail_q_mutex) {
++		bitmap_copy(txqs, pf->avail_txqs, pf->max_pf_txqs);
++		bitmap_copy(rxqs, pf->avail_rxqs, pf->max_pf_rxqs);
++	}
++	if (vsi->txq_map && vsi->rxq_map) {
++		for (int i = 0; i < vsi->alloc_txq; i++)
++			clear_bit(vsi->txq_map[i], txqs);
++		for (int i = 0; i < vsi->alloc_rxq; i++)
++			clear_bit(vsi->rxq_map[i], rxqs);
++	}
++
++	for_each_clear_bitrange(b, e, txqs, pf->max_pf_txqs)
++		max_tx = max(max_tx, e - b);
++	for_each_clear_bitrange(b, e, rxqs, pf->max_pf_rxqs)
++		max_rx = max(max_rx, e - b);
++
++	bitmap_free(txqs);
++	bitmap_free(rxqs);
++
++	return min(max_tx, max_rx);
++}
++
+ /**
+  * ice_err_to_virt_err - translate errors for VF return code
+  * @err: error return code
+diff --git a/drivers/net/ethernet/intel/ice/virt/queues.c b/drivers/net/ethernet/intel/ice/virt/queues.c
+index e8635236cb6c..3836cdefcefb 100644
+--- a/drivers/net/ethernet/intel/ice/virt/queues.c
++++ b/drivers/net/ethernet/intel/ice/virt/queues.c
+@@ -987,7 +987,7 @@ int ice_vc_cfg_qs_msg(struct ice_vf *vf, u8 *msg)
+ }
+ 
+ /**
+- * ice_vc_request_qs_msg
++ * ice_vc_request_qs_msg - handle a VF request for a new number of queues
+  * @vf: pointer to the VF info
+  * @msg: pointer to the msg buffer
+  *
+@@ -1004,33 +1004,46 @@ int ice_vc_request_qs_msg(struct ice_vf *vf, u8 *msg)
+ 	u16 req_queues = vfres->num_queue_pairs;
+ 	struct ice_pf *pf = vf->pf;
+ 	u16 max_allowed_vf_queues;
+-	u16 tx_rx_queue_left;
++	struct ice_vsi *vsi;
+ 	struct device *dev;
+-	u16 cur_queues;
++	u16 max_lut_queues;
++	int max_contig_qs;
+ 
+ 	dev = ice_pf_to_dev(pf);
+ 	if (!test_bit(ICE_VF_STATE_ACTIVE, vf->vf_states)) {
+ 		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
+ 		goto error_param;
  	}
-@@ -9270,6 +9297,7 @@ static int ice_setup_tc_mqprio_qdisc(struct net_device *netdev, void *type_data)
- 	if (ret) {
- 		vsi->all_numtc = 0;
- 		vsi->all_enatc = 0;
-+		clear_bit(ICE_FLAG_TC_MQPRIO, pf->flags);
+ 
+-	cur_queues = vf->num_vf_qs;
+-	tx_rx_queue_left = min_t(u16, ice_get_avail_txq_count(pf),
+-				 ice_get_avail_rxq_count(pf));
+-	max_allowed_vf_queues = tx_rx_queue_left + cur_queues;
++	vsi = ice_get_vf_vsi(vf);
++	if (!vsi) {
++		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
++		goto error_param;
++	}
++
++	/* without LARGE_NUM_QPAIRS, VF can only use the v1 queue opcodes */
++	if (vf->driver_caps & VIRTCHNL_VF_LARGE_NUM_QPAIRS)
++		max_lut_queues = ice_lut_type_to_qs_num(vsi->rss_lut_type);
++	else
++		max_lut_queues = ICE_MAX_QS_PER_VF_VCV1;
++	max_contig_qs = ice_vf_max_contig_qs(vf, vsi);
++	if (max_contig_qs < 0) {
++		v_ret = VIRTCHNL_STATUS_ERR_NO_MEMORY;
++		goto error_param;
++	}
++	max_allowed_vf_queues = min(max_contig_qs, max_lut_queues);
++	if (req_queues > max_lut_queues) {
++		vfres->num_queue_pairs = max_allowed_vf_queues;
++		goto error_param;
++	}
++
+ 	if (!req_queues) {
+ 		dev_err(dev, "VF %d tried to request 0 queues. Ignoring.\n",
+ 			vf->vf_id);
+-	} else if (req_queues > ICE_MAX_QS_PER_VF_VCV1) {
+-		dev_err(dev, "VF %d tried to request more than %d queues.\n",
+-			vf->vf_id, ICE_MAX_QS_PER_VF_VCV1);
+-		vfres->num_queue_pairs = ICE_MAX_QS_PER_VF_VCV1;
+-	} else if (req_queues > cur_queues &&
+-		   req_queues - cur_queues > tx_rx_queue_left) {
+-		dev_warn(dev, "VF %d requested %u more queues, but only %u left.\n",
+-			 vf->vf_id, req_queues - cur_queues, tx_rx_queue_left);
+-		vfres->num_queue_pairs = min_t(u16, max_allowed_vf_queues,
+-					       ICE_MAX_QS_PER_VF_VCV1);
++	} else if (req_queues > max_allowed_vf_queues) {
++		dev_warn(dev, "VF %d requested %u queues, but only %u are free in one range.\n",
++			 vf->vf_id, req_queues, max_allowed_vf_queues);
++		vfres->num_queue_pairs = max_allowed_vf_queues;
+ 	} else {
+ 		/* request is successful, then reset VF */
+ 		vf->num_req_qs = req_queues;
+diff --git a/drivers/net/ethernet/intel/ice/virt/rss.c b/drivers/net/ethernet/intel/ice/virt/rss.c
+index 960012ca91b5..99d9295af79c 100644
+--- a/drivers/net/ethernet/intel/ice/virt/rss.c
++++ b/drivers/net/ethernet/intel/ice/virt/rss.c
+@@ -3,6 +3,7 @@
+ 
+ #include "rss.h"
+ #include "ice_vf_lib_private.h"
++#include "ice_lib.h"
+ #include "ice.h"
+ 
+ #define FIELD_SELECTOR(proto_hdr_field) \
+@@ -1734,7 +1735,9 @@ int ice_vc_config_rss_lut(struct ice_vf *vf, u8 *msg)
+ {
+ 	struct virtchnl_rss_lut *vrl = (struct virtchnl_rss_lut *)msg;
+ 	enum virtchnl_status_code v_ret = VIRTCHNL_STATUS_SUCCESS;
++	int lut_size = ICE_LUT_VSI_SIZE;
+ 	struct ice_vsi *vsi;
++	u8 *lut;
+ 
+ 	if (!test_bit(ICE_VF_STATE_ACTIVE, vf->vf_states)) {
+ 		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
+@@ -1746,24 +1749,38 @@ int ice_vc_config_rss_lut(struct ice_vf *vf, u8 *msg)
+ 		goto error_param;
  	}
- 	/* resume VSI */
- 	ice_ena_vsi(vsi, true);
+ 
+-	if (vrl->lut_entries != ICE_LUT_VSI_SIZE) {
++	vsi = ice_get_vf_vsi(vf);
++	if (!vsi) {
+ 		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
+ 		goto error_param;
+ 	}
+ 
+-	if (!test_bit(ICE_FLAG_RSS_ENA, vf->pf->flags)) {
++	/* the LUT size reported in the GET_VF_RESOURCES reply */
++	if (vf->driver_caps & VIRTCHNL_VF_LARGE_NUM_QPAIRS)
++		lut_size = vsi->rss_table_size;
++	if (vrl->lut_entries != lut_size) {
+ 		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
+ 		goto error_param;
+ 	}
+ 
+-	vsi = ice_get_vf_vsi(vf);
+-	if (!vsi) {
++	if (!test_bit(ICE_FLAG_RSS_ENA, vf->pf->flags)) {
+ 		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
+ 		goto error_param;
+ 	}
+ 
+-	if (ice_set_rss_lut(vsi, vrl->lut, ICE_LUT_VSI_SIZE))
++	lut = kmalloc(vsi->rss_table_size, GFP_KERNEL);
++	if (!lut) {
++		v_ret = VIRTCHNL_STATUS_ERR_NO_MEMORY;
++		goto error_param;
++	}
++
++	/* repeat the LUT of the VF over the whole RSS LUT of its VSI */
++	for (int i = 0; i < vsi->rss_table_size; i++)
++		lut[i] = vrl->lut[i % lut_size];
++
++	if (ice_set_rss_lut(vsi, lut, vsi->rss_table_size))
+ 		v_ret = VIRTCHNL_STATUS_ERR_ADMIN_QUEUE_ERROR;
++	kfree(lut);
+ error_param:
+ 	return ice_vc_send_msg_to_vf(vf, VIRTCHNL_OP_CONFIG_RSS_LUT, v_ret,
+ 				     NULL, 0);
+@@ -1920,3 +1937,30 @@ int ice_vc_set_rss_hashcfg(struct ice_vf *vf, u8 *msg)
+ 				     NULL, 0);
+ }
+ 
++int ice_vc_get_max_rss_qregion(struct ice_vf *vf)
++{
++	enum virtchnl_status_code v_ret = VIRTCHNL_STATUS_SUCCESS;
++	struct virtchnl_max_rss_qregion max_rss_qregion = {};
++	struct ice_vsi *vsi;
++	int err, len = 0;
++
++	if (!test_bit(ICE_VF_STATE_ACTIVE, vf->vf_states)) {
++		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
++		goto reply;
++	}
++
++	vsi = ice_get_vf_vsi(vf);
++	if (!vsi) {
++		v_ret = VIRTCHNL_STATUS_ERR_PARAM;
++		goto reply;
++	}
++
++	len = sizeof(max_rss_qregion);
++	max_rss_qregion.vport_id = ICE_VF_VSI_ID;
++	max_rss_qregion.qregion_width =
++		ilog2(ice_lut_type_to_qs_num(vsi->rss_lut_type));
++reply:
++	err = ice_vc_send_msg_to_vf(vf, VIRTCHNL_OP_GET_MAX_RSS_QREGION, v_ret,
++				    (u8 *)&max_rss_qregion, len);
++	return err;
++}
+diff --git a/drivers/net/ethernet/intel/ice/virt/virtchnl.c b/drivers/net/ethernet/intel/ice/virt/virtchnl.c
+index ca8018e3dd42..8ea68c95f13c 100644
+--- a/drivers/net/ethernet/intel/ice/virt/virtchnl.c
++++ b/drivers/net/ethernet/intel/ice/virt/virtchnl.c
+@@ -329,12 +329,19 @@ static int ice_vc_get_vf_res_msg(struct ice_vf *vf, u8 *msg)
+ 	if (vf->driver_caps & VIRTCHNL_VF_CAP_PTP)
+ 		vfres->vf_cap_flags |= VIRTCHNL_VF_CAP_PTP;
+ 
++	if (vf->driver_caps & VIRTCHNL_VF_LARGE_NUM_QPAIRS &&
++	    vsi->rss_lut_type != ICE_LUT_VSI)
++		vfres->vf_cap_flags |= VIRTCHNL_VF_LARGE_NUM_QPAIRS;
++
+ 	vfres->num_vsis = 1;
+ 	/* Tx and Rx queue are equal for VF */
+ 	vfres->num_queue_pairs = vsi->num_txq;
+ 	vfres->max_vectors = vf->num_msix;
+ 	vfres->rss_key_size = ICE_VSIQF_HKEY_ARRAY_SIZE;
+ 	vfres->rss_lut_size = ICE_LUT_VSI_SIZE;
++	/* older VF drivers allocate their RSS LUT only once, at init */
++	if (vfres->vf_cap_flags & VIRTCHNL_VF_LARGE_NUM_QPAIRS)
++		vfres->rss_lut_size = vsi->rss_table_size;
+ 	vfres->max_mtu = ice_vc_get_max_frame_size(vf);
+ 
+ 	vfres->vsi_res[0].vsi_id = ICE_VF_VSI_ID;
+@@ -2533,6 +2540,10 @@ static const struct ice_virtchnl_ops ice_virtchnl_dflt_ops = {
+ 	.cfg_q_quanta = ice_vc_cfg_q_quanta,
+ 	.get_ptp_cap = ice_vc_get_ptp_cap,
+ 	.get_phc_time = ice_vc_get_phc_time,
++	.get_max_rss_qregion = ice_vc_get_max_rss_qregion,
++	.ena_qs_v2_msg = ice_vc_ena_qs_v2_msg,
++	.dis_qs_v2_msg = ice_vc_dis_qs_v2_msg,
++	.map_q_vector_msg = ice_vc_map_q_vector_msg,
+ 	/* If you add a new op here please make sure to add it to
+ 	 * ice_virtchnl_repr_ops as well.
+ 	 */
+@@ -2670,6 +2681,10 @@ static const struct ice_virtchnl_ops ice_virtchnl_repr_ops = {
+ 	.cfg_q_quanta = ice_vc_cfg_q_quanta,
+ 	.get_ptp_cap = ice_vc_get_ptp_cap,
+ 	.get_phc_time = ice_vc_get_phc_time,
++	.get_max_rss_qregion = ice_vc_get_max_rss_qregion,
++	.ena_qs_v2_msg = ice_vc_ena_qs_v2_msg,
++	.dis_qs_v2_msg = ice_vc_dis_qs_v2_msg,
++	.map_q_vector_msg = ice_vc_map_q_vector_msg,
+ };
+ 
+ /**
+@@ -2766,6 +2781,13 @@ void ice_vc_process_vf_msg(struct ice_pf *pf, struct ice_rq_event_info *event,
+ 		goto error_handler;
+ 	}
+ 
++	/* VF must not see a config change before the reset that applies it */
++	if (test_and_clear_bit(ICE_VF_STATE_NEEDS_RESET, vf->vf_states)) {
++		dev_info(dev, "doing deferred reset of VF %d\n", vf_id);
++		ice_reset_vf(vf, ICE_VF_RESET_NOTIFY);
++		goto finish;
++	}
++
+ 	ops = vf->virtchnl_ops;
+ 
+ 	/* Perform basic checks on the msg */
+@@ -2901,6 +2923,20 @@ void ice_vc_process_vf_msg(struct ice_pf *pf, struct ice_rq_event_info *event,
+ 	case VIRTCHNL_OP_GET_QOS_CAPS:
+ 		err = ops->get_qos_caps(vf);
+ 		break;
++	case VIRTCHNL_OP_GET_MAX_RSS_QREGION:
++		err = ops->get_max_rss_qregion(vf);
++		break;
++	case VIRTCHNL_OP_ENABLE_QUEUES_V2:
++		err = ops->ena_qs_v2_msg(vf, msg, msglen);
++		if (!err)
++			ice_vc_notify_vf_link_state(vf);
++		break;
++	case VIRTCHNL_OP_DISABLE_QUEUES_V2:
++		err = ops->dis_qs_v2_msg(vf, msg, msglen);
++		break;
++	case VIRTCHNL_OP_MAP_QUEUE_VECTOR:
++		err = ops->map_q_vector_msg(vf, msg, msglen);
++		break;
+ 	case VIRTCHNL_OP_CONFIG_QUEUE_BW:
+ 		err = ops->cfg_q_bw(vf, msg);
+ 		break;
 -- 
 2.51.1
 
