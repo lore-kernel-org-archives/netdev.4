@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045736;
-	b=llol5RU9iWGeSWvkRWEglFWUC2tKQsArnuHzGUCqty07zr8RDaOq0eDwFOZQxsTSYt7N
-	 uNM90sQwY9asSeIgJ4zE9tyNk4Up3Hwvncb9DIa0IMPoJdVB6GjCjHbhdy0RMGj/54hXb
-	 uBu7gUhU1BK4fP21BJpG144RxNsVKI28jLDKTs2pM1FmVHJ9/CrJJhmk+oDb7QaG/zZ9n
-	 9JqQnFt5+xV8JQ90lLhSermhsJaxthEr+Zj/uVuqQMdMSTPZCyC9K60Ptg0fcHw5E/XOc
-	 PLDBJtosVcCAA2TeFAKm/sksBn2xXr+B0urppmaYrujKn2894oAsP1t4aiDW+czpeJw==
+	t=1798045987;
+	b=vhkTNW/qwhEGwJPlrDkBHJuh0SXEa/DhrVBxUlWA0H2y9ODPIRAC4SdYpfQfYMK7R26T
+	 +YG60EWArXYB0cYEDVZeycIVCYQLrrbxPTM2DoCDL1wXw8RfLTEgJe2SMBntgvYLZrZGF
+	 PcXVCXa7srLpEdwGL4Pk4h3vC8jowEjOmKntq4DhHkwM4diAGPAyN6l95MK2OfdNHxrsv
+	 my+ACykEpGx1Fa1qwgE4PgTv3Re3iam9TTE56WjSFRTYxDw1Zu9gQs/DqqYb3xFL3vuyt
+	 xF5Hddz0N5IF53+JeK9niDqkgzx83oA8qL7zV0hd8hCboxR43dNF0kaaAIFV4Nr//gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045736;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sby4pklCp6CWDy7lIIfcUwBK95O7CWSd7YvNNQuJOvA=;
-	b=Z56WtL+0C4ITIWDj3x2eK3c65H2qzeGGAycmzn0DbBRCDTY6ojIc+xaNxomKhTMPNLgm
-	 stciOdWR/61/hoGZo3ciSWqu04nX/+NzcZAoX4OCH1l9hHRmgbFTeDNX3boY1Lv0Z9M1m
-	 jsyJH7CJQuUZg+Y0eW1sgE3gUQf8wbI9Qjgwb0C1H/pI/tx02AyvPif30f5/TIHmnWZ2c
-	 VJ94DlQR4RrOTgJ/DcdPi+agcPyTk2qI/VIUvTVaVeWd8tHv/pmG2SNwNagrk9xIh8ptD
-	 4/6uRM6J+insG8I4L4y06UuOlaG3PnQ4k8CWJppfaRlcuXpxxpzdt0GjIJe5PdstAxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045987;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=FdnTxKHtmjhgTEdyKarbMFhom7Ly9Ja/TqPC98KyZTM=;
+	b=goW/rS8SGIvPOrRNI3y5VkbswITci98MCbwvHstqvzioPyZ3bzSKenrbOAnVmQJ3P8N2
+	 4sSHiQ56mAD6wDXscu722R2iWZSfqcBeIVbfdWxFWw58o2SY/lRzwlRON7NcU9Nn4OnMc
+	 e1uSLVXxXU1FdZOx7QD5enGFbKe5WTiJ2BrHsLJawoHpL6qqIN72ChOnN8q8rOLuvWHpc
+	 k1hPS9UJorv8uv0JdL/pPWYUNfQwjs/ynFbivWxfFtJUjjH261tE9Ad39psQk9uvKbYvM
+	 M7f+oqQ2d/s2ncxcPQlHV86UvfUr0lFd1jQX3g39QyMx+fPQYQexLzelOUI9HUM2e9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSuIxaxi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIF7zGdx;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E5A606A31A;
-	Wed, 23 Dec 2026 17:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3675A606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3675A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSuIxaxi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDF91F000DA;
-	Wed, 23 Dec 2026 17:08:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798045735;
-	bh=sby4pklCp6CWDy7lIIfcUwBK95O7CWSd7YvNNQuJOvA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KSuIxaxiVdOF0/iBCwkXI7v/Xy8g0er/Gz2xGSkJzqF0Mc1kzsr4kcnpyZYEecDA9
-	 WsGiwoOnnQreFVNpEdpLXSVEAmHEEG8bp7hgxCFHWJQRS7BByAy72vdBTvpMCZfVQC
-	 ZH7pwRKmS/WwDDJusVUi0Nef+muD1gZX/Utolve2DBb8qIeAxON8UVZJmmN/+KBPs+
-	 0nfT/kAW9YrNWDuMhCAKJhjOGtX6ZlnqnGy+stKvuzxm0gsS0J1RFzMmqwp4JIu86G
-	 bQvGI5wRpeqY+rl0bNbBcv4E1fqT7Gihy4vzWI25k7iRqWvIucR0819JPtLo+cf+b3
-	 PIyWrB86Al2Qg==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	netdev@vger.kernel.org,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	LABBE Corentin <clabbe.montjoie@gmail.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>
-Subject: [PATCH net v2 4/4] net: stmmac: Resume TX DMA after underflow in stmmac_bump_dma_threshold()
-Date: Thu, 24 Dec 2026 01:08:34 +0800
-Message-ID: <20261223170835.89622-5-wens@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223170835.89622-1-wens@kernel.org>
-References: <20261223170835.89622-1-wens@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIF7zGdx
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so2380749c88.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:13:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798045986; x=1798650786; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FdnTxKHtmjhgTEdyKarbMFhom7Ly9Ja/TqPC98KyZTM=;
+        b=QIF7zGdxt2tQbCPNkxO67Zl+Q5YXv5py74+fb76yYfSl5UiqqofHCOrmWkHUSg/hNN
+         Nx04k3JRJ+HEuq7s6WelMKccCP0aSGYiDe0U2kZ2y1fjEt+3yz69xEDZG6/o7UaujCO4
+         SXaOLu9c7So92F8RmiKq4ulKq/NXRfS8FnbqojJ7HCfKFsRfgPxa5wU7GaMCtMxoY539
+         U61RHjEi2DUJkr+t0qHFsMvKesW+/I0BYo5MECjbRcDMCs9zoRMBoERbeEe4bfqX0Ooc
+         Myglzp7j8+Ud9jDD8LgDSdksB2Xa/u3K1epLr6eaQLqtWvpB+ZcSQbiEWiSaAchkHtUo
+         vPKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798045986; x=1798650786;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FdnTxKHtmjhgTEdyKarbMFhom7Ly9Ja/TqPC98KyZTM=;
+        b=skv4TpbJhlOUuspkTb83zMOEBhiVHuifdmjMfCwFbBpuZl28hXsjqJKcjYfd+tNnGb
+         RK4WjZqKutJAG3X09GE71n+6rbIN8mZLaTBCSBMxZtzWnRwPofKxD03VVE+Fgi04jxdG
+         c1gCtwwEXB4vfEPhkJWzW4ZxOvbBcQ07UjsNOlti7HWWL0mHvFgSw6HGr7sAv7qUWKCb
+         UVuyLV+4JLYpT99oopOX/0Nsz5RYIZ57fQK0yBOojxbu9QxZKnYMkhKtqQvp31qHl9fG
+         /xn4n3dr44Z5lcDKYqExX2piqB0xkiN8zvbZRTsvjdxR/GR93+YgVteg2AThb/0XFZ28
+         4Jew==
+X-Forwarded-Encrypted: i=1; AL+hErHFXVoi8NeF3XNTm08zmeyC8Fj284fbuptDL5XPutXfitqAymqWAWAYBvxOIoiXJHzOrybPgus=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHqMNh/3yyxIaZn5ZuIYQOhEyxe2faZPdEksmSMEm/J4LEL30q
+	K/VSdIj2uxiS0eQ3JEUipaSRv/NlE+nkmdV6Vth1a1G38B+S/KKJLMz9
+X-Gm-Gg: AZFdTZceZPCY7iXKZ5Z9nppqkScl79yAnq36poY6nRrthLVyehMoCPlRKY9z0Xbuion
+	asJaxYL3fok4BDTTJVy7VPOy85TXrlkvJsA9AJtpTBN+K29Ms4g3h/QxEz0R7oywxk9OYshnXFk
+	kqxgkrorSiqc55pH7lcE4wSwcP0+FvwwZGfRZcJK35Iu/HxrXRliMTLcDR8JRzlQMbgbmuPs4+w
+	gYLjyTwIO//KJCm2y0UPwIVa0fVmxGM6VmFkaFGQHjGwy1GyioGNmMypi1OTFYaC4LMwpbHSDa8
+	8fMzF9WhAe9Li0NjJzYKbrchrIfJ//yqzwY53T/I3EoiaRXm7sQ7eF/CtHWS5Ep2SMbja0lz0WI
+	pZX649tVuxOkGfFpZhI9C5czvFVtDNFa1e8lRcW8Hnnn3Ds9EONXCkxUEyLp7xbZhv9Ji8e2XKn
+	/WD4LExNDmh6bn0VSxGAWWMJDJbXud91XbIWn4L5vLYaOy/bId1TJ8nfY6/4uIQBtU/n5kMw0ot
+	X3OAoAJKdQi7nx/v54mgDJegThlNqvh2usZTqAWbiJY+LH3NvJWPFKQR3mNQ3Li11U8xttLjtWu
+	h7VEiXJKiNbJhVZU1dDUsXjdyu0YZuoWE5j5L6S69zo9zYe1Pao4GU+KBTJ0w4QN4aZeLk4xATO
+	Fc27oacMvlJ+AtHMpFxrO6KsBmUPEkt2558kie9lcy0/ZWSNCkKV1eZLrWh2oWPlbTpu1pKB7ZK
+	I=
+X-Received: by 2002:a05:701b:53:10b0:1b6:2eff:951 with SMTP id a92af1059eb24-1c9b71329c7mr5853145c88.19.1798045986076;
+        Wed, 23 Dec 2026 09:13:06 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm41582125c88.12.2026.12.23.09.13.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:13:05 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: D. Wythe <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>,
+ linux-rdma <linux-rdma@vger.kernel.org>,
+ linux-s390 <linux-s390@vger.kernel.org>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, netdev <netdev@vger.kernel.org>,
+ linux-kernel <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
+Date: Thu, 24 Dec 2026 01:13:02 +0800
+Message-ID: <179804598243.14107.13184745656134319779@mail.gmail.com>
+In-Reply-To: <179804542085.3287.8006338285816503365@kernel.org>
+References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+ <179804542085.3287.8006338285816503365@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,176 +104,157 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="===============1394697210443315069=="
 
-Per the Synopsys DWMAC manuals (STM32F4 RM0090, Arria 10 TRM) and the
-Allwinner H616 User Manual (v1.0, EMAC_TX_DMA_STA bits 2:0), a TX FIFO
-underflow transitions the TX DMA engine into the SUSPEND state. After
-clearing the underflow status bit, DMA remains suspended until software
-issues a transmit poll demand (DMA_XMT_POLL_DEMAND / EMAC_TX_DMA_START).
+--===============1394697210443315069==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-When a DMA interrupt handler reports tx_hard_error_bump_tc,
-stmmac_dma_interrupt() (and stmmac_msi_intr_tx()) only calls
-stmmac_bump_dma_threshold(), which updates the TX threshold register
-without issuing a poll demand (and returns early without touching
-hardware once priv->tx_threshold exceeds 256). Already-queued TX
-descriptors can therefore stay stalled until a new packet is
-transmitted or the TX watchdog fires.
+Hi,
 
-Call stmmac_enable_dma_transmission() at the end of
-stmmac_bump_dma_threshold() (including when the threshold is already at
-its maximum) so TX DMA exits SUSPEND. On enhanced-descriptor cores,
-enh_desc_get_tx_status() flushes the TX FIFO from NAPI when cleaning
-ETDES0_UNDERFLOW_ERROR, so instead of waking TX DMA in hard IRQ context,
-mark tx_q->tx_resume and schedule TX NAPI after updating the threshold,
-then issue the poll demand from stmmac_tx_clean() once descriptor
-cleaning (and any TX FIFO flush) has completed.
+Thanks for the note. The missing information:
 
-Discovered by an AI code review agent inspecting the hardware manuals
-and driver code, and reproduced at runtime on Rockchip RK3328 with
-snps,force_thresh_dma_mode (where a TX underflow during a finite 32 KiB
-TCP burst stalled TX DMA in SUSPEND for 208.5 ms until a TCP RTO fired;
-with this fix, TX underflows resumed immediately with zero RTO stalls).
-Hardware-tested on Allwinner A20/H3/H616/H618 and Rockchip RK3328
-(normal descriptors); the enhanced-descriptor deferred-resume path was
-compile-tested only.
+- How it was discovered: found during a source-code audit of net/smc
+  (static review of smc_cdc_msg_validate() and link lifetime handling),
+  not from a production report or syzbot.
 
-Fixes: a08070acd43a ("stmmac: fix Transmit Underflow error")
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
----
-Changes since v1:
-- On enhanced-descriptor cores, defer stmmac_enable_dma_transmission()
-  via a per-queue tx_q->tx_resume flag and schedule TX NAPI after
-  updating the threshold so enh_desc_get_tx_status()'s TX FIFO flush
-  runs before TX DMA is resumed and after DMA_STATUS_UNF is cleared.
-- Drop Maxime's Reviewed-by tag due to the code changes.
+- Triggered or theoretical: triggered in a local QEMU/KVM guest on Linux
+  7.4.0-rc7 with KASAN enabled. A custom AF_SMC PoC establishes an SMC-R
+  connection with two links, uses a userspace tap relay to rewrite a
+  link1 TEST_LINK_V2 RoCEv2 packet into a CDC SEND with
+  failover_validation=1/seqno=1/token=2, and closes the victim socket.
+  smc_cdc_msg_validate() then sets conn->lnk = link1 without proper
+  refcounting, link1 is torn down while its QP/receive path is still
+  active, and a subsequent SEND causes:
 
-Testing details (with snps,force_thresh_dma_mode):
-- Live A/B reproduction on Rockchip RK3328 (ROC-RK3328-CC, DWMAC1000,
-  1 Gbps) sending finite 32 KiB TCP bursts to Orange Pi 5 Plus (non-
-  stmmac peer) with tcp_early_retrans=0 and DRAM contention:
-  - Before this fix: 1 hardware TX underflow (mmc_tx_underflow_error
-    10 -> 11 at q0_tx_threshold = 320) froze TX DMA in SUSPEND, causing
-    a 208.5 ms stall on burst 212 (total 253.9 ms, TcpExtTCPTimeouts
-    0 -> 1, TcpRetransSegs 26 -> 33).
-  - With this fix: 3 hardware TX underflows (mmc_tx_underflow_error
-    1 -> 4, q0_tx_threshold 128 -> 320) across 1200 x 32 KiB bursts
-    produced 0 stalls (>50 ms), TcpExtTCPTimeouts = 0, and clean fast
-    retransmits (TcpExtTCPFastRetrans 1 -> 4).
-- Allwinner A20 (Banana Pi M1+, sun7i-dwmac / DWMAC1000 without HW DMA
-  feature register, arm32 ring mode, 1 Gbps): verified tx-checksumming
-  disabled (Patch 1), 32 MiB SHA-256-verified TCP transfer, idle iperf3
-  (314.0 Mbps TX / 852.1 Mbps RX), and 300 x 32 KiB DRAM-stressed TCP
-  bursts across 2,422 live TX underflows stepping q0_tx_threshold up to
-  320 with zero stmmac_tx_err() calls or adapter resets.
-- Allwinner H3 (Banana Pi M2+, dwmac-sun8i, arm32, 1 Gbps) and H616/H618
-  (Orange Pi Zero 2 / Zero 3, dwmac-sun8i): tested with the follow-up
-  net-next sun8i underflow series across 32 MiB SHA-256 TCP transfers
-  and DRAM-stressed bursts with zero stmmac_tx_err() calls or stalls.
-- Rockchip RK3328 (ROCK Pi E, DWMAC1000): 32 MiB SHA-256-verified TCP
-  transfer triggered a hardware TX underflow (mmc_tx_underflow_error =
-  1, q0_tx_threshold 64 -> 128, DMA CSR6 0x00002902 -> 0x00006902) with
-  zero stalls or errors.
----
- drivers/net/ethernet/stmicro/stmmac/stmmac.h  |  1 +
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 39 ++++++++++++++++++-
- 2 files changed, 39 insertions(+), 1 deletion(-)
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:smc_wr_rx_tasklet_fn+0x326/0x9c0
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index a3701a803460..c88c7d774778 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -81,6 +81,7 @@ struct stmmac_tx_queue {
- 	unsigned int dirty_tx;
- 	dma_addr_t dma_tx_phy;
- 	u32 mss;
-+	atomic_t tx_resume;
- };
- 
- struct stmmac_rx_buffer {
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 7389fb581273..9501d5810251 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2887,7 +2887,7 @@ static void stmmac_bump_dma_threshold(struct stmmac_priv *priv, u32 chan)
- 	u32 thresh = priv->tx_threshold[chan];
- 
- 	if (unlikely(thresh == SF_DMA_MODE) || thresh > 256)
--		return;
-+		goto resume;
- 
- 	thresh += 64;
- 
-@@ -2897,6 +2897,34 @@ static void stmmac_bump_dma_threshold(struct stmmac_priv *priv, u32 chan)
- 		stmmac_set_dma_operation_mode(priv, thresh, SF_DMA_MODE, chan);
- 
- 	priv->tx_threshold[chan] = thresh;
-+
-+resume:
-+	/* TX FIFO underflow suspends the TX DMA engine on legacy DWMAC and
-+	 * sun8i EMAC until a transmit poll demand is issued after clearing
-+	 * the underflow status bit. For enhanced descriptors, defer the
-+	 * poll demand until stmmac_tx_clean() finishes flushing the TX FIFO
-+	 * in enh_desc_get_tx_status().
-+	 */
-+	if (!priv->plat->enh_desc) {
-+		stmmac_enable_dma_transmission(priv, priv->ioaddr, chan);
-+	} else {
-+		struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[chan];
-+		struct stmmac_channel *ch = &priv->channel[chan];
-+		struct napi_struct *tx_napi;
-+
-+		atomic_set(&tx_q->tx_resume, 1);
-+		/* Order flag visibility before scheduling TX NAPI */
-+		smp_mb();
-+		tx_napi = tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-+		if (napi_schedule_prep(tx_napi)) {
-+			unsigned long flags;
-+
-+			spin_lock_irqsave(&ch->lock, flags);
-+			stmmac_disable_dma_irq(priv, priv->ioaddr, chan, 0, 1);
-+			spin_unlock_irqrestore(&ch->lock, flags);
-+			__napi_schedule(tx_napi);
-+		}
-+	}
- }
- 
- /**
-@@ -2917,11 +2945,16 @@ static int stmmac_tx_clean(struct stmmac_priv *priv, int budget, u32 queue,
- 	unsigned int bytes_compl = 0, pkts_compl = 0;
- 	unsigned int entry, xmits = 0, count = 0;
- 	u32 tx_packets = 0, tx_errors = 0;
-+	bool tx_resume;
- 
- 	__netif_tx_lock_bh(netdev_get_tx_queue(priv->dev, queue));
- 
- 	tx_q->xsk_frames_done = 0;
- 
-+	/* Sample before cleaning; avoid an atomic RMW in the common case. */
-+	tx_resume = unlikely(atomic_read(&tx_q->tx_resume)) &&
-+		    atomic_xchg(&tx_q->tx_resume, 0);
-+
- 	entry = tx_q->dirty_tx;
- 
- 	/* Try to clean all TX complete frame in 1 shot */
-@@ -3039,6 +3072,9 @@ static int stmmac_tx_clean(struct stmmac_priv *priv, int budget, u32 queue,
- 	}
- 	tx_q->dirty_tx = entry;
- 
-+	if (unlikely(tx_resume) && tx_q->dirty_tx != tx_q->cur_tx)
-+		stmmac_enable_dma_transmission(priv, priv->ioaddr, queue);
-+
- 	netdev_tx_completed_queue(netdev_get_tx_queue(priv->dev, queue),
- 				  pkts_compl, bytes_compl);
- 
-@@ -8552,6 +8588,7 @@ static void stmmac_reset_tx_queue(struct stmmac_priv *priv, u32 queue)
- 	tx_q->cur_tx = 0;
- 	tx_q->dirty_tx = 0;
- 	tx_q->mss = 0;
-+	atomic_set(&tx_q->tx_resume, 0);
- 
- 	netdev_tx_reset_queue(netdev_get_tx_queue(priv->dev, queue));
- }
--- 
-2.53.0
+  With the patch applied, the same PoC completes without the divide
+  error/panic.
 
+The trimmed reproduction log with the crash trace is attached
+(smc1-repro.log).
+
+Thanks,
+Ruofan
+
+--===============1394697210443315069==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smc1-repro.log"
+MIME-Version: 1.0
+
+WyAgICAwLjAwMDAwMF0gTGludXggdmVyc2lvbiA3LjQuMC1yYzcgKHpodXJ1b2Zhbi56cmZAY29k
+ZXNjYW5uZXItY29tbW9uMDExMTYxMTIwMDM5LmVhMTM0KSAoZ2NjIChHQ0MpIDEwLjIuMSAyMDIw
+MDgyNSAoQWxpYmFiYSAxMC4yLjEtMy45IDIuMzIpLCBHTlUgbGQgdmVyc2lvbiAyLjM1LTEyLjMu
+YWw4KSAjNyBTTVAgUFJFRU1QVF9EWU5BTUlDIFdlZCBEZWMgMjMgMTc6NTY6NDIgQ1NUIDIwMjYK
+WyAgICAwLjAwMDAwMF0gQ29tbWFuZCBsaW5lOiBjb25zb2xlPXR0eVMwIHBhbmljPTEgbm9rYXNs
+ciBvb3BzPXBhbmljIAouLi4KVEFSR0VUX0JfUzJDX1RFU1RMSU5LIHBzbj0xNjc1MjY0MSBsZW49
+MTAyIGljcmM9T0sgY2FsYz0zZTkyMDM0NyBhY3Q9M2U5MjAzNDcKTVVUQVRFRF9URVNUTElOS19U
+T19DREMgdG9rZW49MiBzZXFubz0xIGZhaWxvdmVyX3ZhbGlkYXRpb249MSBwc249MTY3NTI2NDEg
+ZHFwbj0weDExClBLVCBCX0MyUyBsZW49MTAyIG9wPTB4MDQgZHFwbj0weDExIHBzbj0xMjQ3OTM0
+MyBzbWN0eXBlPTB4Mjcgc21jbGVuPTQ0IGljcmM9T0sgY2FsYz04OTFlZGY1OCBhY3Q9ODkxZWRm
+NTgKUEtUIEJfUzJDIGxlbj02MiBvcD0weDExIGRxcG49MHgxMSBwc249MTI0NzkzNDMgc21jdHlw
+ZT0weDFmIHNtY2xlbj00IGljcmM9T0sgY2FsYz1hZTExZWQ2MSBhY3Q9YWUxMWVkNjEKUEtUIEJf
+QzJTIGxlbj02MiBvcD0weDExIGRxcG49MHgxMSBwc249MTY3NTI2NDEgc21jdHlwZT0weDFmIHNt
+Y2xlbj00IGljcmM9T0sgY2FsYz0wNzI4MzZmNSBhY3Q9MDcyODM2ZjUKUEtUIEJfUzJDIGxlbj0x
+MDIgb3A9MHgwNCBkcXBuPTB4MTEgcHNuPTE2NzUyNjQyIHNtY3R5cGU9MHgyNyBzbWNsZW49NDQg
+aWNyYz1PSyBjYWxjPTkzZGNmNTI3IGFjdD05M2RjZjUyNwpQS1QgQl9DMlMgbGVuPTEwMiBvcD0w
+eDA0IGRxcG49MHgxMSBwc249MTI0NzkzNDQgc21jdHlwZT0weGZlIHNtY2xlbj00NCBpY3JjPU9L
+IGNhbGM9ODIzY2QxNWMgYWN0PTgyM2NkMTVjClBLVCBCX1MyQyBsZW49NjIgb3A9MHgxMSBkcXBu
+PTB4MTEgcHNuPTEyNDc5MzQ0IHNtY3R5cGU9MHgxZiBzbWNsZW49NCBpY3JjPU9LIGNhbGM9YTZi
+NGNhZjYgYWN0PWE2YjRjYWY2ClBLVCBCX0MyUyBsZW49NjIgb3A9MHgxMSBkcXBuPTB4MTEgcHNu
+PTE2NzUyNjQyIHNtY3R5cGU9MHgxZiBzbWNsZW49NCBpY3JjPU9LIGNhbGM9ZDZkYTU0NTYgYWN0
+PWQ2ZGE1NDU2ClNFTkRJTkdfQ0xPU0VfQ01EX1ZJQ1RJTQpbQ0xJXSBjbG9zZSBjbWQgcnI9MSBj
+bWQ9QwpbQ0xJXSBjbG9zZWQgdmljdGltIHNvY2tldApDVEwgdHlwZT0yIGE9MCBiPTAKWyAgICA0
+LjI3ODkwN10gT29wczogZGl2aWRlIGVycm9yOiAwMDAwIFsjMV0gU01QIEtBU0FOIE5PUFRJClsg
+ICAgNC4yNzkyOTldIENQVTogMCBVSUQ6IDAgUElEOiAzNyBDb21tOiBrd29ya2VyL3U5OjEgTm90
+IHRhaW50ZWQgNy40LjAtcmM3ICM3IFBSRUVNUFQobGF6eSkgClsgICAgNC4yNzk4MjNdIEhhcmR3
+YXJlIG5hbWU6IFJlZCBIYXQgS1ZNLCBCSU9TIDEuMTYuMC00LmFsOCAwNC8wMS8yMDE0ClsgICAg
+NC4yODAyMjNdIFdvcmtxdWV1ZTogcnhlX3dxIGRvX3dvcmsKWyAgICA0LjI4MDUwN10gUklQOiAw
+MDEwOnNtY193cl9yeF90YXNrbGV0X2ZuKzB4MzI2LzB4OWMwClsgICAgNC4yODA4NjFdIENvZGU6
+IDAyIDAwIDAwIDQ4IDg5IGZhIDQ4IGMxIGVhIDAzIDBmIGI2IDE0IDFhIDg0IGQyIDc0IDA5IDgw
+IGZhIDAzIDBmIDhlIGVlIDA0IDAwIDAwIDhiIDhkIDYwIDAyIDAwIDAwIDMxIGQyIDQ4IDhkIGJk
+IDIwIDAyIDAwIDAwIDw0OD4gZjcgZjEgNDggODkgZjggNDggYzEgZTggMDMgODAgM2MgMTggMDAg
+MGYgODUgYjcgMDQgMDAgMDAgNDggOGQKWyAgICA0LjI4MjAxM10gUlNQOiAwMDE4OmZmMTEwMDAw
+NmM4MDhhZDAgRUZMQUdTOiAwMDAxMDI0NgpbICAgIDQuMjgyMzUxXSBSQVg6IDAwMDAwMDAwMDAw
+MDAwMDQgUkJYOiBkZmZmZmMwMDAwMDAwMDAwIFJDWDogMDAwMDAwMDAwMDAwMDAwMApbICAgIDQu
+MjgyODA5XSBSRFg6IDAwMDAwMDAwMDAwMDAwMDAgUlNJOiAwMDAwMDAwMDAwMDAwMjQ2IFJESTog
+ZmYxMTAwMDAxMTIzOGFhMApbICAgIDQuMjgzMjY0XSBSQlA6IGZmMTEwMDAwMTEyMzg4ODAgUjA4
+OiAwMDAwMDAwMDAwMDAwMDAxIFIwOTogZmZlMjFjMDAwZDkwMTE0NwpbICAgIDQuMjgzNzE2XSBS
+MTA6IDAwMDAwMDAwMDAwMDAwMDMgUjExOiBmZjExMDAwMDZjODA4ZmY4IFIxMjogZmYxMTAwMDAx
+MTIzODg4MApbICAgIDQuMjg0MTY4XSBSMTM6IDAwMDAwMDAwMDAwMDAwMDQgUjE0OiBmZjExMDAw
+MDExMGU5MTA4IFIxNTogZmYxMTAwMDA2YzgwOGI2OApbICAgIDQuMjg0NjU2XSBGUzogIDAwMDAw
+MDAwMDAwMDAwMDAoMDAwMCkgR1M6ZmYxMTAwMDBlMmEyZTAwMCgwMDAwKSBrbmxHUzowMDAwMDAw
+MDAwMDAwMDAwClsgICAgNC4yODUyMTldIENTOiAgMDAxMCBEUzogMDAwMCBFUzogMDAwMCBDUjA6
+IDAwMDAwMDAwODAwNTAwMzMKWyAgICA0LjI4NTYxOV0gQ1IyOiAwMDAwMDAwMDAwNGMzMzk0IENS
+MzogMDAwMDAwMDAwZmM0NjAwMSBDUjQ6IDAwMDAwMDAwMDA3NzFlZjAKWyAgICA0LjI4NjA3M10g
+UEtSVTogNTU1NTU1NTQKWyAgICA0LjI4NjI1OF0gQ2FsbCBUcmFjZToKWyAgICA0LjI4NjQyNl0g
+IDxJUlE+ClsgICAgNC4yODY1NjhdICA/IF9fcGZ4X3NtY193cl9yeF90YXNrbGV0X2ZuKzB4MTAv
+MHgxMApbICAgIDQuMjg2ODg3XSAgPyB0cnlpbmNfbm9kZV9ucl9hY3RpdmUrMHhkZS8weDE1MApb
+ICAgIDQuMjg3MjA0XSAgPyBfX3BmeF90cnlfdG9fd2FrZV91cCsweDEwLzB4MTAKWyAgICA0LjI4
+NzUwMl0gID8gX19wZnhfd2FrZV91cF9iaXQrMHgxMC8weDEwClsgICAgNC4yODc3NjhdICA/IHNl
+cmlhbDgyNTBfZGVmYXVsdF9oYW5kbGVfaXJxKzB4N2IvMHgxNDAKWyAgICA0LjI4ODEyMF0gID8g
+c2VyaWFsODI1MF9pbnRlcnJ1cHQrMHgxMDIvMHgxNjAKWyAgICA0LjI4ODQxN10gIHRhc2tsZXRf
+YWN0aW9uX2NvbW1vbisweDFmZS8weDdhMApbICAgIDQuMjg4NzA3XSAgPyBoYW5kbGVfaXJxX2V2
+ZW50KzB4MTBkLzB4MWMwClsgICAgNC4yODg5NzldICBoYW5kbGVfc29mdGlycXMrMHgxY2EvMHg2
+MjAKWyAgICA0LjI4OTI0NF0gIGRvX3NvZnRpcnErMHgzZi8weDYwClsgICAgNC4yODk0NjJdICA8
+L0lSUT4KWyAgICA0LjI4OTYwNl0gIDxUQVNLPgpbICAgIDQuMjg5NzUwXSAgX19sb2NhbF9iaF9l
+bmFibGVfaXArMHg2Ni8weDgwClsgICAgNC4yOTAwMTddICBfX2FsbG9jX3NrYisweDc0ZC8weDhi
+MApbICAgIDQuMjkwMjY4XSAgPyBfcmF3X3NwaW5fbG9ja19pcnFzYXZlKzB4ODYvMHhlMApbICAg
+IDQuMjkwNTY3XSAgPyBfX3BmeF9fX2FsbG9jX3NrYisweDEwLzB4MTAKWyAgICA0LjI5MDgzMF0g
+ID8gX3Jhd19yZWFkX3VubG9ja19pcnFyZXN0b3JlKzB4MTYvMHg1MApbICAgIDQuMjkxMTQ1XSAg
+cnhlX2luaXRfcGFja2V0KzB4MTY1LzB4NjcwClsgICAgNC4yOTE0MDRdICBwcmVwYXJlX2Fja19w
+YWNrZXQrMHhiZC8weDg5MApbICAgIDQuMjkxNjcyXSAgcnhlX3JlY2VpdmVyKzB4Mjc3My8weDg4
+ODAKWyAgICA0LjI5MTkyMF0gID8gdXBkYXRlX2Nmc19ycV9sb2FkX2F2ZysweDVhLzB4NTcwClsg
+ICAgNC4yOTIyMjFdICA/IF9fcGZ4X3J4ZV9yZWNlaXZlcisweDEwLzB4MTAKWyAgICA0LjI5MjQ4
+OF0gID8gX3Jhd19zcGluX2xvY2srMHg4MC8weGUwClsgICAgNC4yOTI3MzZdICA/IF9fcGZ4X19y
+YXdfc3Bpbl9sb2NrKzB4MTAvMHgxMApbICAgIDQuMjkzMDE2XSAgPyBfX3BmeF91cGRhdGVfc2Ur
+MHgxMC8weDEwClsgICAgNC4yOTMyNzVdICA/IHJhd19zcGluX3JxX2xvY2tfbmVzdGVkKzB4MTUv
+MHgzMApbICAgIDQuMjkzNTc1XSAgPyBwaWNrX3Rhc2tfZmFpcisweGNlMy8weDE5YjAKWyAgICA0
+LjI5MzgzOF0gID8gX19wZnhfX3Jhd19zcGluX2xvY2tfaXJxc2F2ZSsweDEwLzB4MTAKWyAgICA0
+LjI5NDE1N10gID8gX19wZnhfX3Jhd19zcGluX2xvY2tfaXJxc2F2ZSsweDEwLzB4MTAKWyAgICA0
+LjI5NDQ3OV0gID8gaHJ0aW1lcl9zdGFydF9yYW5nZV9ucysweGE3LzB4MjYwClsgICAgNC4yOTQ3
+ODddICA/IF9fcGZ4X3J4ZV9yZWNlaXZlcisweDEwLzB4MTAKWyAgICA0LjI5NTA1NV0gIGRvX3dv
+cmsrMHgxNDMvMHg0NzAKWyAgICA0LjI5NTI3MV0gIHByb2Nlc3Nfb25lX3dvcmsrMHg3MDMvMHgx
+MTEwClsgICAgNC4yOTU1MzldICA/IG1vdmVfbGlua2VkX3dvcmtzKzB4MTI1LzB4MmEwClsgICAg
+NC4yOTU4MTVdICA/IF9fcGZ4X3Byb2Nlc3Nfb25lX3dvcmsrMHgxMC8weDEwClsgICAgNC4yOTYx
+MDVdICA/IF9yYXdfc3Bpbl9sb2NrX2lycSsweDgxLzB4ZTAKWyAgICA0LjI5NjM3Nl0gID8gX19w
+ZnhfZG9fd29yaysweDEwLzB4MTAKWyAgICA0LjI5NjYyM10gID8gYXNzaWduX3dvcmsrMHgxMWQv
+MHgzZTAKWyAgICA0LjI5Njg2Nl0gIHdvcmtlcl90aHJlYWQrMHg0YjcvMHhiMzAKWyAgICA0LjI5
+NzExMF0gID8gX19rdGhyZWFkX3BhcmttZSsweDk1LzB4MTgwClsgICAgNC4yOTczODJdICA/IF9f
+cGZ4X3dvcmtlcl90aHJlYWQrMHgxMC8weDEwClsgICAgNC4yOTc2NjNdICBrdGhyZWFkKzB4MmU4
+LzB4M2MwClsgICAgNC4yOTc4ODNdICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwClsgICAgNC4y
+OTgxMzFdICByZXRfZnJvbV9mb3JrKzB4M2IzLzB4NjMwClsgICAgNC4yOTgzODldICA/IF9fcGZ4
+X3JldF9mcm9tX2ZvcmsrMHgxMC8weDEwClsgICAgNC4yOTg2NzBdICA/IF9fcGZ4X2t0aHJlYWQr
+MHgxMC8weDEwClsgICAgNC4yOTg5MTZdICA/IF9fc3dpdGNoX3RvKzB4NTNjLzB4ZGMwClsgICAg
+NC4yOTkxNjldICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwClsgICAgNC4yOTk0MTldICByZXRf
+ZnJvbV9mb3JrX2FzbSsweDFhLzB4MzAKWyAgICA0LjI5OTY4MV0gIDwvVEFTSz4KWyAgICA0LjI5
+OTgzMl0gTW9kdWxlcyBsaW5rZWQgaW46CklOSkVDVDJfTElOSzFfU0VORCBkcXBuPTB4MTEgbGFz
+dF9mb3J3YXJkZWRfcHNuPTE2NzUyNjQyIG5leHRfcHNuPTE2NzUyNjQzIGxlbj0xMDIgd3JpdGU9
+MTAyIGVycm5vPTAKWyAgICA0LjMwMDY2OV0gLS0tWyBlbmQgdHJhY2UgMDAwMDAwMDAwMDAwMDAw
+MCBdLS0tClsgICAgNC4zMDA5NjldIFJJUDogMDAxMDpzbWNfd3JfcnhfdGFza2xldF9mbisweDMy
+Ni8weDljMApbICAgIDQuMzAwOTcyXSBDb2RlOiAwMiAwMCAwMCA0OCA4OSBmYSA0OCBjMSBlYSAw
+MyAwZiBiNiAxNCAxYSA4NCBkMiA3NCAwOSA4MCBmYSAwMyAwZiA4ZSBlZSAwNCAwMCAwMCA4YiA4
+ZCA2MCAwMiAwMCAwMCAzMSBkMiA0OCA4ZCBiZCAyMCAwMiAwMCAwMCA8NDg+IGY3IGYxIDQ4IDg5
+IGY4IDQ4IGMxIGU4IDAzIDgwIDNjIDE4IDAwIDBmIDg1IGI3IDA0IDAwIDAwIDQ4IDhkClsgICAg
+NC4zMDA5NzRdIFJTUDogMDAxODpmZjExMDAwMDZjODA4YWQwIEVGTEFHUzogMDAwMTAyNDYKWyAg
+ICA0LjMwMDk3NV0gUkFYOiAwMDAwMDAwMDAwMDAwMDA0IFJCWDogZGZmZmZjMDAwMDAwMDAwMCBS
+Q1g6IDAwMDAwMDAwMDAwMDAwMDAKWyAgICA0LjMwMDk4M10gUkRYOiAwMDAwMDAwMDAwMDAwMDAw
+IFJTSTogMDAwMDAwMDAwMDAwMDI0NiBSREk6IGZmMTEwMDAwMTEyMzhhYTAKWyAgICA0LjMwMDk4
+NF0gUkJQOiBmZjExMDAwMDExMjM4ODgwIFIwODogMDAwMDAwMDAwMDAwMDAwMSBSMDk6IGZmZTIx
+YzAwMGQ5MDExNDcKWyAgICA0LjMwMDk4NV0gUjEwOiAwMDAwMDAwMDAwMDAwMDAzIFIxMTogZmYx
+MTAwMDA2YzgwOGZmOCBSMTI6IGZmMTEwMDAwMTEyMzg4ODAKWyAgICA0LjMwMDk5Ml0gUjEzOiAw
+MDAwMDAwMDAwMDAwMDA0IFIxNDogZmYxMTAwMDAxMTBlOTEwOCBSMTU6IGZmMTEwMDAwNmM4MDhi
+NjgKWyAgICA0LjMwMDk5M10gRlM6ICAwMDAwMDAwMDAwMDAwMDAwKDAwMDApIEdTOmZmMTEwMDAw
+ZTJhMmUwMDAoMDAwMCkga25sR1M6MDAwMDAwMDAwMDAwMDAwMApbICAgIDQuMzAwOTk2XSBDUzog
+IDAwMTAgRFM6IDAwMDAgRVM6IDAwMDAgQ1IwOiAwMDAwMDAwMDgwMDUwMDMzClsgICAgNC4zMDA5
+OTddIENSMjogMDAwMDAwMDAwMDRjMzM5NCBDUjM6IDAwMDAwMDAwMGZjNDYwMDEgQ1I0OiAwMDAw
+MDAwMDAwNzcxZWYwClsgICAgNC4zMDA5OThdIFBLUlU6IDU1NTU1NTU0ClsgICAgNC4zMDEwMDBd
+IEtlcm5lbCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBGYXRhbCBleGNlcHRpb24gaW4gaW50ZXJydXB0
+ClsgICAgNC4zMDY5ODNdIEtlcm5lbCBPZmZzZXQ6IGRpc2FibGVkClsgICAgNC4zMDcyMTRdIFJl
+Ym9vdGluZyBpbiAxIHNlY29uZHMuLgo=
+
+--===============1394697210443315069==--
