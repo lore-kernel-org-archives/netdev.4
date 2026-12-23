@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986794;
-	b=bj7F5uKFJhGdUqFxcXDmvsGsB0kE6Q0OSq5U0GPMSmD4A3KVYxh1OLFgWNdKJ/Q3vO9X
-	 QxTZpTNEMp+4K33sfKseYRTHcHuPH7CzS5Y2zaGqzGGrJLcA5YRweSC63LQnxOovI6wIv
-	 9moRlteZ0Dw2xz/Tjk0Ut1LokJcdCD4jsPL4IfQgPdcMZOK82C+gFZOS7/FiXy2U6lFzW
-	 SR9LfARTvbI7RwycSl3VjEi39e1HppI+ej6nDjGzZOTDsgNBY1Z4rrs+eN6D9Hv5DNEmS
-	 jrcoelTavFbwWt3ErjPSBFJ2joD3eJSf1nvQNgzQkay16WWxV2W3m+gqCv9yX9C2wkg==
+	t=1797986965;
+	b=mVaaKqrncFtu0I0pFiKgVh/JYYFSogH5Ll2ypzuNQLEssosIJK6/28L5wszRD5exx/ZK
+	 4NIeAbknnxPK6Kbx7/ZusJQpaxN/+EwEQjev+jMAtHck/pURwM/NBYYpat0nfKR1dhuIb
+	 Fq8MVwD6kW6tIUuW5ew+Erx/z0SpScJVmNfcENPSKc//vfzdpoJXXqhhpiCBK1+s9Ob4I
+	 /zZYN5Jy6IHPtutt/lDqldZVfa88nCcwfoTvA0o6ixdspERxiuWpDiR913y5M0j8ulNNi
+	 APWwD/xPRPX02IGc6O+X4i3tIS7pUHa/7A39DUyKWt6HP0onTmMFmnVaG6cwPSkjeaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986794;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dT7wrHKBFsq+T7W+OEWul/MMZS89Zyx1LpmMnEV9rTk=;
-	b=x6ouuiWl6O84LC9krvieDdVvr1z8p80h8xG0YP856LGYnVxbG4WAJvkkEosJkf2jF0Nu
-	 WDjWlbjVeq88vkfMBrTWVrBGeeMTmeOMC3IP8/mAQDdpdAfA4KCEE8ZHj/xqsa7Y//YDO
-	 rwBtdVl5qwJkoqc+Z6VTPuR/KjmxjAKrfxr7CaM965tv/XWFuzGq6+I2scMC0F9Z3WR+P
-	 NceCdLfR33w4aP5u2aVv6St6aVBVQekoLQqoFzrwiOvC+Neb2I0uQ/5EkIyt0tD/chn/o
-	 vD0oC4ieRNgEHTLKx3/pLParR8RBe9lv3RucHv1e2sOaX0zXGUXDB01z8pO13g88ANg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986965;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZwOXBGS+vBDWa8zFmzXSqQU/ShinfLZ2ldfSDQKlVkc=;
+	b=U2xIc3mFmlTCnMUmjEWDhPvLS+kU3LQMLsCZmw4XKPDnjRPuzCWzcXbCvbI0McsO9079
+	 j6ZwPckDFrgXtO9WJ7zJF5tavohvzINPYiDfAy+kk4/fUQTH4AvuwgH7yCOT+D3SFPbQx
+	 uWmTDFPbduyUPkIvCtJSIsvHelNqu6wwyec9dHNa3HZ3pyBmYAwKgGs0se7I14CqzwJTP
+	 zWA1SzVO8/uGAo2JsLhxmh/1klYc3+bFNb4k9X5s8MKSkk11Nkm92LVvpGsmVauPOprff
+	 oa9UtnojVKX9ZihPdEP7zbg8YV5wOLftFuDuT1SR6ly03ouaix6YXonqrTWIpUTCx3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T;
-	arc=none smtp.remote-ip=95.215.58.196
-Received: from mta1.migadu.com (out-196.mta1.migadu.com [95.215.58.196])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A93606A336
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13A93606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6AC606A31A;
+	Wed, 23 Dec 2026 00:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FFCUYXyA97Dh096PHEY6+cWFWiL5Xm+ITL54fbZUGd8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797986791; v=1; x=1798591591;
- b=T9BNuU7T0kufO+5PlzcsoqGQ7cLL9CKWVanHAZbf30VZZf0bXHmC9W1hBX97b93zXOxp4GHX
- qlAOUCOcKJ6Ygr8R07bzvCcPT44S8/me/DVB8iRndsrumkOYimCcyqDByacftufOjjZ0saDhHu7
- OqbseIY/Nwe1q2Qehs6G8c8c=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 107376a78212845c;
-	Wed, 23 Dec 2026 00:46:30 +0000
-X-Mizu-Trace-ID: 107376a78212845c
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 08:46:14 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
-	netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
-	co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
-	Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
-Message-ID: <aysZ1hBbZlQWSDtg@fedora>
-References: <20261222190014.1231546-2-bestswngs@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DB6F1F000D9;
+	Wed, 23 Dec 2026 00:49:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986965;
+	bh=ZwOXBGS+vBDWa8zFmzXSqQU/ShinfLZ2ldfSDQKlVkc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JXhnF29ESAIlwVIMIHvDILcFDdCGlTcwJ4qOIhCSmRLk3jrOwdRZnDgELVxb5V9gh
+	 60+MvpTpcvqePcYn6j297X+nzJgExyrrdHeSoKg6eckC14EfjEbwXSh6lFBQJREdJQ
+	 D7W/gNWDB2bVSoLqOGeTYdb3TsD+J82IkczaweWiqWeU6yk7Wn6cXJNWnsKu8k/6ld
+	 NAEJL/qgysSE/GZSn0zAdtGVSFm6pr/7q254/B246EP/qbz6OT2s56XfYUZDUTekU6
+	 NYRsmUWiOTlU7FMzYvyaKSG/vhQOZvRSrEshLr82qQPK0ZQt6EzGUEqM4Dkyh84p3F
+	 p3Y8+URembveQ==
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated pause
+From: netdev-bot+sashiko@kernel.org
+To: william@wkennington.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ joel@jms.id.au, andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
+ billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
+ benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 00:49:24 +0000
+Message-ID: <179798696414.179043.4309114362920804744@kernel.org>
+In-Reply-To: <20261220104733.891104-1-william@wkennington.com>
+References: <20261220104733.891104-1-william@wkennington.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,110 +66,161 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
 
-On Tue, Dec 22, 2026 at 11:00:15AM -0800, Weiming Shi wrote:
-> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
-> building its error queue entry.  skb_clone() preserves the complete control
-> buffer, while the IP receive paths initialize only the portion aliased by
-> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
-> port, but leave the final byte containing opt_stats and unused untouched.
-> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
-> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
-> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
-> its linear head.
-> 
-> Use memset_after(serr, 0, header) in both functions to zero everything
-> after the saved IP control-buffer header, and drop the now-redundant
-> zeroing of ee_pad and ee_data.
-> 
->   usercopy: Kernel memory exposure attempt detected from SLUB object
->             'skbuff_small_head' (offset 72, size 59964)!
->   kernel BUG at mm/usercopy.c:102!
->   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
->   RIP: usercopy_abort (mm/usercopy.c:102)
->   Call Trace:
->    __check_heap_object (mm/slub.c:8146)
->    __check_object_size (mm/usercopy.c:258)
->    put_cmsg (net/core/scm.c:276)
->    __sock_recv_timestamp (net/socket.c:1061)
->    ip_recv_error (net/ipv4/ip_sockglue.c:550)
->    udp_recvmsg (net/ipv4/udp.c:2034)
->    inet_recvmsg (net/ipv4/af_inet.c:896)
->    sock_recvmsg (net/socket.c:1159)
->    ____sys_recvmsg (net/socket.c:2918)
->    ___sys_recvmsg (net/socket.c:2961)
->    __sys_recvmsg (net/socket.c:2993)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
->   Kernel panic - not syncing: Fatal exception
-> 
-> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
-> on its first packet.  With runtime usercopy checks disabled and KASAN left
-> in report mode, the same recvmsg() returned 59,964 control-message data
-> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
-> differed from the prefilled userspace marker, including 6,288 nonzero
-> bytes.  The patched build completed 2,000 packets under both configurations
-> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
-> Networking selftests were not run.
-> 
-> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
-> Cc: stable@vger.kernel.org
-> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
-> Suggested-by: Ido Schimmel <idosch@idosch.org>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> ---
-> v2:
->   - Use memset_after(serr, 0, header) and drop the redundant ee_pad and
->     ee_data zeroing (Ido Schimmel).
-> v1: https://lore.kernel.org/bpf/20261111170528.495116-3-bestswngs@gmail.com/
-> 
->  net/ipv4/ip_sockglue.c | 3 +--
->  net/ipv6/datagram.c    | 3 +--
->  2 files changed, 2 insertions(+), 4 deletions(-)
-> 
-> diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-> index 90d0b5bee68b..baf90e063ae0 100644
-> --- a/net/ipv4/ip_sockglue.c
-> +++ b/net/ipv4/ip_sockglue.c
-> @@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
->  		return;
->  
->  	serr = SKB_EXT_ERR(skb);
-> +	memset_after(serr, 0, header);
->  	serr->ee.ee_errno = err;
->  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP;
->  	serr->ee.ee_type = icmp_hdr(skb)->type;
->  	serr->ee.ee_code = icmp_hdr(skb)->code;
-> -	serr->ee.ee_pad = 0;
->  	serr->ee.ee_info = info;
-> -	serr->ee.ee_data = 0;
->  	serr->addr_offset = (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1))->daddr) -
->  				   skb_network_header(skb);
->  	serr->port = port;
-> diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-> index a6fd6bafe9dc..524e8da31db4 100644
-> --- a/net/ipv6/datagram.c
-> +++ b/net/ipv6/datagram.c
-> @@ -330,13 +330,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
->  	skb->protocol = htons(ETH_P_IPV6);
->  
->  	serr = SKB_EXT_ERR(skb);
-> +	memset_after(serr, 0, header);
->  	serr->ee.ee_errno = err;
->  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP6;
->  	serr->ee.ee_type = icmph->icmp6_type;
->  	serr->ee.ee_code = icmph->icmp6_code;
-> -	serr->ee.ee_pad = 0;
->  	serr->ee.ee_info = info;
-> -	serr->ee.ee_data = 0;
->  	serr->addr_offset = (u8 *)&(((struct ipv6hdr *)(icmph + 1))->daddr) -
->  				  skb_network_header(skb);
->  	serr->port = port;
-> -- 
-> 2.56.1
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message gives a reason for the new `&& new_speed`
+  guard in ftgmac100_adjust_link() that does not hold for this tree.
+
+Pre-existing issues:
+- [Medium] ftgmac100 uses priv->rx_pause/tx_pause both for the user's
+  ethtool pause configuration and for the negotiated MAC state.
+- [Low] ftgmac100_set_pauseparam() runs under RTNL only.
+
+--
+
+net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
+
+This patch changes ftgmac100_adjust_link() to resolve rx/tx pause with
+phy_get_pause(). The local advertisement is now taken into account
+alongside the link partner's, per IEEE 802.3. It also updates the
+negotiated pause state only when the link is up, to avoid a spurious MAC
+reset on NC-SI reopen.
+
+> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+> index 6d2fe5c2f3903..85e7ca356022e 100644
+> --- a/drivers/net/ethernet/faraday/ftgmac100.c
+> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> @@ -1447,10 +1447,8 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
+>  		new_speed = phydev->speed;
+>  
+>  	/* Grab pause settings from PHY if configured to do so */
+> -	if (priv->aneg_pause) {
+> -		rx_pause = tx_pause = phydev->pause;
+> -		if (phydev->asym_pause)
+> -			tx_pause = !rx_pause;
+> +	if (priv->aneg_pause && new_speed) {
+
+[Severity: Medium]
+The commit message says:
+
+    Only update negotiated pause when the link is up (new_speed != 0) so
+    link-down/phy_stop() does not clear priv->rx_pause/tx_pause to false
+    and trigger a spurious MAC reset on NC-SI reopen.
+
+Can that reset happen with the current code?
+
+The NC-SI fixed PHY is registered from ncsi_phy_status:
+
+static struct fixed_phy_status ncsi_phy_status = {
+	...
+	.pause = 0,
+	.asym_pause = 0
+};
+
+The partner never advertises Pause or Asym_Pause. So in NC-SI mode the
+resolved pause is false both before this patch (phydev->pause) and after
+it (phy_get_pause()). Once the first link-up has stored false, a later
+link-down has nothing to clear.
+
+Without the guard, phy_get_pause() on link-down would also return false.
+The PHY_HALTED handling in _phy_state_machine() sets duplex to
+DUPLEX_UNKNOWN and zeroes lp_advertising, which matches the old
+behaviour.
+
+In NC-SI mode, the one sequence where the guard changes anything seems
+to cause the reset it is meant to prevent:
+
+1. The NC-SI interface is up.
+
+2. The user runs "ethtool -A ethX autoneg on rx on tx on".
+   ftgmac100_set_pauseparam() sets priv->rx_pause/tx_pause = true. It
+   skips ftgmac100_config_pause() because phydev && priv->aneg_pause is
+   true. The fixed link does not bounce, so adjust_link is not called
+   again.
+
+3. On ifdown, the guarded else branch copies priv (true) and keeps it.
+
+4. On ifup, ftgmac100_open() sets cur_speed = SPEED_100 and the MAC is
+   programmed with pause enabled from priv. Link-up then resolves to
+   false, the comparison fails, and ftgmac100_reset() runs.
+
+Before this patch, and with this patch minus the guard, link-down stored
+false, so reopen did not reset.
+
+For real PHYs, ftgmac100_open() and link-down both set cur_speed to 0,
+so every link-up already fails the speed comparison and resets. The
+visible change there is different: while the link is down,
+ftgmac100_get_pauseparam() now reports the last negotiated tx/rx pause
+instead of off.
+
+Should the guard be dropped, or should the rationale in the commit
+message be corrected?
+
+> +		phy_get_pause(phydev, &tx_pause, &rx_pause);
+
+[Severity: Medium]
+This is a pre-existing issue, but it now affects the local resolution
+because that depends on phydev->advertising. priv->rx_pause and
+priv->tx_pause hold both the ethtool pause configuration and the
+negotiated MAC state.
+
+ftgmac100_adjust_link() stores the phy_get_pause() result there:
+
+	priv->rx_pause = rx_pause;
+	priv->tx_pause = tx_pause;
+
+ftgmac100_get_pauseparam() reports those values as the configuration.
+ethnl_set_pause() calls get_pauseparam(), updates only the attributes
+the user passed, then calls set_pauseparam(). ftgmac100_set_pauseparam()
+passes the values to phy_set_asym_pause(), which rewrites
+phydev->advertising.
+
+Can a partial ethtool -A turn a negotiated "no pause" into the local
+advertisement?
+
+For example, after linking to a partner without pause, false/false is
+stored. "ethtool -A eth0 autoneg off" then clears Pause and Asym_Pause
+from advertising, and they stay cleared after "autoneg on". With this
+patch, a later pause-capable partner then resolves to no pause.
+
+The same feedback loop cleared the advertisement before this patch too,
+and the commit message does not claim to address it.
+
+>  	} else {
+>  		rx_pause = priv->rx_pause;
+>  		tx_pause = priv->tx_pause;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but is anything serializing
+ftgmac100_set_pauseparam() and ftgmac100_adjust_link() for these fields?
+
+ftgmac100_set_pauseparam() runs under RTNL only. It writes
+priv->aneg_pause, tx_pause and rx_pause, then calls
+phy_set_asym_pause(), which modifies phydev->advertising without
+phydev->lock.
+
+ftgmac100_adjust_link() runs from the PHY state machine under
+phydev->lock and without RTNL. It reads priv->aneg_pause, now also reads
+phydev->advertising through phy_get_pause(), and writes
+priv->rx_pause/tx_pause.
+
+Could adjust_link resolve against a half-updated advertisement, or
+overwrite priv between the user's write and the renegotiation? That
+could briefly reset the MAC with pause settings that match neither the
+user's request nor the final negotiated result.
+
+The old code had the same race on the priv fields and phydev->pause.
+This patch adds phydev->advertising as one more unsynchronized read.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220104733.891104-1-william%40wkennington.com
