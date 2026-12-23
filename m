@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027735;
-	b=g6CSIXCIYLHRHlw9xt/q8sZ2O9o0VJJIYj+F5+qoLbtiZR87ThthYnLNWJ7lnfsAJhku
-	 4S8YJX1mWhNql4rPZ+dD2NPdOY30cnEK2Ih2vRW5uHviVAMal0ff8fkP2OR7Zu3aMLLHw
-	 KAHTRg/wRsySMTNFsUnuD2Lvo2eJYnVmAfhYFKjoQjTKksuU9LoJKfGG1C083xsS9EAdF
-	 8aUDxjtZIlsw8II6S9WSmVBnX7b4FK3CsgCMMx4AGZDCXGobnHgn+U9zNgtY4V4yOoPFq
-	 y9NlrBpaiH52Tlvk36oe/dOIgR4vRAwsIZS7UvId6QbPV9i98Flg7/n6iEXPYcsPf6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027735;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=z+eY7JxwUtpUveFvU8jsZyVBZpkf4ak3Wh4upoU/YMg=;
-	b=HEo+sV45xCyPiwKTXKhc5khrVKGXeUgaJcrmXu6fsJZItXkDbGz0ntrdGdz1s0YB9IuX
-	 HxPbqHIHu6XLwsVF2PCm7b5hCBTGocFe9bgGYujJA9TR3bxCqRHkYgTH+zvy7QQPwzYp7
-	 mASUo7XOsZYwoslgFY9HC3UZ3aoSC0ob0w4yVZnW2skgiXZBdimnqcJO2KXlvG1iNdbLE
-	 G5Nlzfir/v7uxPZzZUh76VglXl9g67rPJzIG2c779Do27k3oBJ1c+x7bOJCINCUsb5vzh
-	 EoPl7WUaoPdOERASClKQZhIXNxVrEtNVa0zctBY7TUj4t7xv0L4XAAwOGw7bixoffzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ilyasm.dev;
-	spf=pass smtp.mailfrom=ilyasm.dev;
-	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=Eq6FN2bL;
-	arc=none smtp.remote-ip=198.54.127.133
-Received: from out-2z4y-a133.jellyfish.systems (out-2z4y-a133.jellyfish.systems [198.54.127.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798027748;
+	b=zvHZOGgWeEsHObr6soOFaWg7g986Na25kLWZU2OWuyf81dwd5S0zWGWUpIyBV1+WkyTu
+	 JKFSRA4x/q+HlIKXEV6tNbj98kb5pKry65Ak1iPPECd+nR+ZUQ7k2M9qESKd1OD964cop
+	 eMiuk9+YjEIfDrXJze6B3orgNeKEuUQNQZI//xnewK+CJx0RJoYdL8TqArNYl9C/GUxw3
+	 pekndZCzFdFvfIxh31DGsgvVrVBeYxiVBUF5frq6xzafoWTjWjyLr0SJ6mdgpeh/tyNun
+	 naVRREzbUpoYxhYKjp+xQuwKXZ++2iio1SBapFWv4ibKu2mcoi4j7x6X8T5IOjETx7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=MUR945eKD0EIna0rQqa4Qs6kATYyct21iTCAmNDvU3k=;
+	b=kNagD6mLW/m8TMuktDEV7PXWQ/v5IcVY/9ppQjf1XQ7SaR5IdHTy9EUAa6K6562Is101
+	 l8omJrd1gu2hHffqzZ+AGZXOsH0sZD2GLLvDDb5Vx0TLZ5cNautrtqC5j9SykWPywnWdk
+	 k4dqVtNEs3MpmCrkMl+QSdRCs6w/gQQCDDDiMajV5kIuWi4sYJEMDHLomTiCz/4mQa+Ka
+	 gTUqNcm7WPbgjNtC17SDQ87L1v0GBirvpXHeJzK6It6+Coj5oFrMvBp3jxSeEWebPLewU
+	 MYpIAtTn/0cpNd7hYFstBDzjYOR9ryfWAbu2JA7K7d73Po8mV9YiS7mLrqzysI0IkWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvKzwvhL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE27606A337
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:08:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE27606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ilyasm.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilyasm.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35FD606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D35FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=Eq6FN2bL
-Received: from localhost.localdomain (unknown [178.226.34.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW402l6Mz2x99;
-	Wed, 23 Dec 2026 12:08:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
-	s=spacemail; t=1798027714;
-	bh=z+eY7JxwUtpUveFvU8jsZyVBZpkf4ak3Wh4upoU/YMg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Eq6FN2bLoHUMyQ17wn6jsnyRPz5GLbGf1zZ6b8GH0AtLh00MWFCfL5+C5A6YoLstf
-	 ccx+lLboMgEZ9YR1ErNGDT9y0U1fL5UTIwmyKtmXzPawJRJeMGqd8YBJCEUsx+xLc5
-	 Fnw7++mlQwoypJyFIgtr8UeazveWB14csQxvVhJxYaq8BPebqT7nQ8rAxhVDL4uRk8
-	 Ft4tDbN1HEb+UwEF5sU/5qs8jdStMxkvfrx2Tz/KEGF7Vmcxlv62qkDP+EIbVT3mRd
-	 lEg/xA9LnejbqmUUyBnq4dcK/C1zgQ8rwcqYO3kvFSelNQZDBfdHfHvWF051FILSmc
-	 stgt6MYpWhuOg==
-From: Ilyas Mallah <github@ilyasm.dev>
-To: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev
-Cc: christophe.ricard@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	kuba@kernel.org,
-	michael.bommarito@gmail.com,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	poeschel@lemonage.de,
-	willemb@google.com
-Subject: [PATCH 0/5] nfc: check received lengths before reading packets
-Date: Wed, 23 Dec 2026 13:08:13 +0100
-Message-ID: <20261223120820.41792-1-github@ilyasm.dev>
-X-Mailer: git-send-email 2.46.0.windows.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvKzwvhL
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce150734d53so879293a12.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:09:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798027747; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LLqwn5sUTEikDRPq9pxmGcA6+XyC+2JW3P1i4+MiHymKCr4XY0PSepQIgKG+8AkVf/
+         kVVmHuUuEJbLWIHNHyfyYMebGuk7feXxDzFZDGRMowOG7+7ylVWhLLiDrsgbYK9gFlCQ
+         O1EYysA0LNkvrahoL4DrDfETPnmHkY/07hRcyfqBj+EEa+rZOZCug1G+mVs7u9ZPjfKT
+         Gasi0gZpHkic6tTi4faUTCAiAVyaSOlFbkphY/BvdTh9SbxgvAib2rI4YmLkF3nBR8uJ
+         FLnu3wZ9dDBOIbVh5zAcV6D+yZGVmeOVpi0LjcnxICl+2fa8farlvqJEIkaLSd/BUDXp
+         8+jQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=MUR945eKD0EIna0rQqa4Qs6kATYyct21iTCAmNDvU3k=;
+        fh=sLQDS/wuPZttjk1qGpWXoR+E4dn6rqQ0P2gEKk2oLdU=;
+        b=UHt93o9iQfkbeYs/swxDTXOT3pw7HBAihPLd2br4CFBSTps+OQHVG2MgYIv1XAJ0uV
+         6oYckeDX0MweSnIz5QHU0q9zT3XLumPLNc2ZIeYgn2gxBnkAIhvfLTlytQcC9MpjKEFZ
+         /7q+fuk0mxij8z/wp1yYYeExEcxheUkEBAOVCSVTF4MHQo3i5XM0ziPfNPb+6veYTYfR
+         c2lNw2PhT7Gce1TptSqBr/el/MPrPUc1YIzNVPlKOcu8uOmtEWPE+qt7oqoHrdYBuGhp
+         s59tunIXDgVOKKIOxZXH5VEPDjdm0sYjtIyEvWDNvkl2CRWXHyaNSgALd6OLlme5d7D3
+         pOYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798027747; x=1798632547; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MUR945eKD0EIna0rQqa4Qs6kATYyct21iTCAmNDvU3k=;
+        b=EvKzwvhLfdjHwe1apU376CQ+ezsUoLJ4me+LazlvShRubhVbkvbEUaVgZwX4F85Bdy
+         DKA1Fgha+7PPlV42UiuQIUqTaIAwqeeDxSfaPQbgHmqvFTSLVaxbg+fwZy8F3137iwHp
+         ufm6QMkdVE7g80zWzHJ5hlTLK1e8q1+O4WmUycJS5ROV87tB6alGycE5ab3pw2PdE5ca
+         k7/emSDtu7i8hOYoZQ3MxYDopVMtuT0Z+bDU0vv0fUfdWTNwFiJmy6zEmmJEvFwdTeiu
+         keT90EWfW+b/GjIyGJnxpI3DLo4mdcPtxKbJSosSf3a/nS0hdecKi0UQzneV1cd0H5xr
+         cSog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798027747; x=1798632547;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MUR945eKD0EIna0rQqa4Qs6kATYyct21iTCAmNDvU3k=;
+        b=e5rjoATEVmq6hOvs6IKDlbmwpuWT058BH8OqczMNHD2jyPYPiwpa1TSIFG4E3L+adM
+         eUjMlcU9Y0GllGpgbz+a75+xVMbwPWvfI1IP2Ajt7a+CclYc35gEB3f0nixDn6DjAVmt
+         Kb13/vDtn+muoFxLhkt3aF4VMZhI3kQ07QVLJ4Q9rdHtkpWBfdkG4xmq+WW7OLLPOUsC
+         rn/1cljn1PndY9oO/N/Ko99V2XCLaby89WsWR+j9IGGB0IxBdNmt/6MyFSmnPLJfBMYR
+         kaeFwrYBLLKRjEhdNuhDuIWs+reTFkXIVK42Tq/EaJF1N+whLxkfimA8H+nvz5tIWDjI
+         yeGg==
+X-Gm-Message-State: AB4q+uHleWQxBOAcgdc4qU4ViM9w2jp4kpiS6gUf0SZgEsWHIy15lKQR
+	6imD59tmUePpnh/37uP3NhTvEvMu9qNF1gn0qXcsxx6VBP4Z2Xfz+dxDboj+2PRmHdiwnkRTdxM
+	6rNfZYn/YFOKVUrjbNA6lkw7zzYZZPPmcu26I
+X-Gm-Gg: AZFdTZccpRkm7c0NGoAEz7yKP2cgooGagFaqNETKXGSsktl7cSf1FXddHpZCb0SvyWi
+	vKQjYOk2T7ieQ0zSG2u62JCMm3eYTsmkTi10HSrUZ6oygGNZ97oxkFvcb4IVjENq1kAgODlFSFk
+	8HlJkFqGxIbBAKBvfw3sVAPZegJgbTXkP08zMJDIb/QXEJyAJ+W2VpODBH5rbHMcn7phouPCBTY
+	O6GCShxVvH5VofrvKufKF0RrKcVfET92UWtMpJDZRBOSVgCmO8+x6hHZb4h24WumiUyrFny0hkd
+	opTVkNW5lSqEZkdw0eH4q3UCO0K03l+a5yqzea6pa8b+3cqRNvPy5PQQoGtVCGB3jqfsHPBrzCe
+	uNFZE2Oa18so8MSmEPA7SWUXqfxV/tzD7h6ohK4RtkZ6eDOliRowHOSANjc3xV+egYhz2TJn7Ng
+	wleb2xgHAWNkqFhWXOptaX4MwGgGTsmY7/z26jpgk=
+X-Received: by 2002:a17:90b:3c49:b0:3bb:f5c6:24e1 with SMTP id
+ 98e67ed59e1d1-3bbf5c6251fmr588467a91.8.1798027747133; Wed, 23 Dec 2026
+ 04:09:07 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,43 +103,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: github@ilyasm.dev
+References: <20261223085511.72263-1-soovwv@gmail.com> <77985c5d-e6af-45c0-bf49-b485b2dfe90f@linux.dev>
+In-Reply-To: <77985c5d-e6af-45c0-bf49-b485b2dfe90f@linux.dev>
+From: soovwv <soovwv@gmail.com>
+Date: Wed, 23 Dec 2026 21:08:56 +0900
+X-Gm-Features: Aa3M54rVypeU50nCt28ZHT6Xg0SnmF5WuWtD0My1XKSEP46ZEbVZ4jA1bcviBN0
+Message-ID: <CAHt6fQP_=JfxgY6Q7teuLkPkmBCLfaF_6Rq4yXTqSsyrUMpqPw@mail.gmail.com>
+Subject: Re: [PATCH net] pptp: make the call id table per network namespace
+To: Qingfang Deng <qingfang.deng@linux.dev>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-ppp@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Five places in the NFC drivers and in NCI HCI read a header or a record
-from a received packet without checking that the packet holds it. Each
-patch adds the missing length check.
+Hi Qingfang,
 
-The checks were exercised with KUnit under KASAN, with the skb tailroom
-poisoned so that a read past skb->len is reported. Nothing was tested on
-NFC hardware.
+Thank you for the review and the suggestion.
 
-Michael Bommarito posted bounds for the pn533 autopoll record walk and
-for the Type A nfcid_len in June [1]. They are not in the tree, and that
-patch's usb.c hunk no longer applies. Patch 2 here covers the autopoll
-walk, fails a bad record with -EPROTO and frees the response. The
-nfcid_len bound is not part of this series.
+> Instead of allocating a full 64K pppox_sock array, why not use a smaller
+> hash table, like PPPoE does?
 
-[1] https://lore.kernel.org/r/20260618025953.1878757-2-michael.bommarito@gmail.com
+I agree the full array should go. I tried your suggestion with a
+256-bucket hash table per namespace, and it also fixes the bug. One
+difference from PPPoE is that PPTP also has to pick a free call id when
+bind() is given 0, and in my tests that got much slower as the table
+filled up.
 
-Based on linux-nfc for-next, commit 5899836fd02. The series also applies
-beside Bin Luo's skb ownership series and Joas Antonio dos Santos' HCI
-response series, in either order.
+I also tried a per-namespace xarray. Its speed stayed close to the
+unpatched driver, and the change was smaller than with the hash table.
+What do you think about using an xarray for v2? If you prefer the hash
+table, I am happy to go with that.
 
-Found and written with Claude Code.
+> Please use your real name for your patch's author name and signed off:
 
-Ilyas Mallah (5):
-  nfc: st21nfca: check NFC-DEP frame length before reading it
-  nfc: pn533: check autopoll records against the response length
-  nfc: port100: check the length of TgCommRF responses
-  nfc: nci: hci: check the length of the create pipe response
-  nfc: fdp: bound the parsing of the CORE_GET_CONFIG response
+I will do that in v2.
 
- drivers/nfc/st21nfca/dep.c |   11 +++++++++--
- drivers/nfc/pn533/pn533.c  |   15 +++++++++++++++
- drivers/nfc/port100.c      |    6 ++++++
- net/nfc/nci/hci.c          |    6 ++++++
- drivers/nfc/fdp/fdp.c      |   11 +++++++++++
- 5 files changed, 47 insertions(+), 2 deletions(-)
-
-base-commit: 5899836fd02784ca8a42e80c40f371c18aa60194
+Best regards,
+GeunSoo Son
