@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989652;
-	b=2GywllOJiDkngBsuOFjjYWLkxrJk5ahywDz6VcmyZw888PpN2c5JpWkvCWcZxAMlYlPz
-	 UHtuFhcOqGC6lM3TEGBVJp/2ptKWATxcOj5BEI3DFchwZA00h6b0hlz3V8t6vIld23Nan
-	 4W8KdqjPL0BL35plSRtBSP5bP6UUlauMHUKwkAJMV4fwn+FIxxqGFu/iUPSE4lclzrCe2
-	 kXTEiyBE6cTsGDSrGC+nur6Bw1ISGF6+VUJvyGSC1pXX0tM9qCdF9wxecKM0fpwfTB6nI
-	 +Dsa66r/UvURvn6vKdwhQEgA+lo5dJw4x8p7nnJCQZeNymVmUeIBMmEyrvjMaM/Mlbw==
+	t=1797990399;
+	b=2RK/WjKLQvHCJLYYY1ehiYM3aUu6B1YjG6dn8MhXOZzU8YAcBjZEGrpIX81V1SVoMpht
+	 nVXYTPR+N5/c3tMa2OatTDRNs4M5dp/L0tZlLfoHkINFLgwTNGK9JOfIEsFVoKEgAFXoK
+	 XY+i/Nqru9ooKFhE7tK483LewpVOy4+sJUshD7VU9iZxNoQFmZKE1g65CLCjvwxkSqSSx
+	 dpMdFhgkYg9kiAhJMlePaNZKx01ba/Yi4TIVYj3YUJKiR3t0HM+BiGzi9b9lzo+F1AE8t
+	 9Vn5NmgSjoAt1y/QLUADq8vYpkmxDl11NIuiP1hPJurQ020sndc0xXlWByqbEN/FRhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989652;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IgU9jiQzQbSbPnmcH5nlxBkm60exLTlCTD/8L5/b7DU=;
-	b=RPRqDMd2DSRj+inYGDWcnSpfYu2MDEIsaVN8aFySw9strNXJcC1oXW8G0L+pQ1ErJ8mS
-	 x53VGB5f308HLNpaGFCUvuszJzTlAzDm4yMYRtaR4G3mfZ39OgJvOcPkuWJyxPgscy0iL
-	 wRFgmO/HG+sg87H33FkwkVwdXRv3sE8uN///KOChgfVU/7Q5hGv/kNz8CRetG/xX7Pl8e
-	 PFVEbpkIOrMrbGFuiniOBYjacL+7eaH2BZ5q74D+ByrweMKfC3YdcTfG+F2dBGAtrGTUF
-	 g+H5FqY/AMud/FTW7aCqUh6Lc+KzyUtOVoGxU7bz6cgAxcmTy529AR/vmZQVS0XW8NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990399;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HYwTLTWUCS7To1TpUiqo+NOEzVJ/QgY/v6evX4IyicA=;
+	b=qDvQo8rRP0LJjImYdeJm/971vB7giEAIJlRjMPrGZiEW8VqqDW+Mw5Fo7Jlu5822TT8c
+	 wrJ3Sjd+Rc2b1bOtEScGX/eoVPetrmL2s6WlDJfrdeucU41t8Eb2D1bJ8CwP6hd/nBTGa
+	 pBGrX7kGrN/5mPl7tZOVvQrFWhU4wYZA0cRUiFWDmKNakcs9aCqs8pa4Da1GML1KT+ewx
+	 OcWeRj1Hfe4kSe9lqpGj0dNv8XqtmpTN29Hqg7cdQh6U40XaikcguNJMIxkhKYqMkVL23
+	 CUOFQXKGIKHN0Ah8d3GRhvltmxlxWlQEIjtedhCPuI34EFb+uV8pe01yC0b+ecfjdSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b="eO//n9Nl";
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1gmEqPv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FFF606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96FFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBF8606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:46:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eO//n9Nl
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c566eb60272so228956366b.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:34:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1797989650; x=1798594450; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IgU9jiQzQbSbPnmcH5nlxBkm60exLTlCTD/8L5/b7DU=;
-        b=eO//n9NliA0SIp6a7+HvTzOXxIPLnf6zlLU7fwbTiKi0MvPnGmzYO9U/HWlJmzCIHn
-         gUTV/bqG7zkVCUviGFwWst5svZJmidMpqUGe/mmrsHssqGo3/0nFtVuXi4PCP5+vaEtz
-         BPBYw3oMHruSl6Ew2a2i0mMMXQZw8q3fNLDyw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797989650; x=1798594450;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IgU9jiQzQbSbPnmcH5nlxBkm60exLTlCTD/8L5/b7DU=;
-        b=CHgRm8z8JC9cBrAWDhXGZhCg3ocO1U+KNjrmmDisGfrUyelElBS93HwYDI0JHGHzmg
-         s+IOcjQbTopNG+ehdr0gQsuR+go18gLeFLahBluKxNO2fzVVQqUeXTplwH4lc0I+3U4p
-         af/0IA/O3/NWsN6qHneLa+LFP7manhtNXK9BZ8pFQmhtOWvXpHtT/kK5Yt5LHSB0V7MW
-         um+BTH69V8lCuZYZWhIlPmcevIcKjbHUriWK4ps4Yvq6hk9ue3nTGmq9PO2dmDlRmnjn
-         sMs9QxYiRwXB0FPAUNRzfaxjuAHeQOsF/3+iN7yTO9kbBHRT+XRuQ1a2w7qjbM7asHo5
-         TW4g==
-X-Forwarded-Encrypted: i=1; AL+hErEWl7elviJ0xijh1kh1Sevo9MQgF3iX+qgkMQ7p/c92o/8Gk1gVTkPupaRxock7BB6hGOhGtyo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwhh8e1SA/rGVCUHkCoOGopleG8x/vHazDZCumhECPbiHeqZO/
-	AMoSYnW96ds0dWzL581OBdpRzj/aZ6BvVtzoIC4tzj5i5gCfoFQsAK79fmp5EktdwA==
-X-Gm-Gg: AZFdTZfeQQRSfEYVzX/hXP+1NkRxzeswT2DAxrUvqBExPBDakIhuRfKUSZQAw1EUX6p
-	3hue0YzbNnOyLckZgr1NfCHfc6qtRx+kTXEo+8pnqe+V+VmmcwriNHvMfkZBST/xL9VpwNzj5NN
-	W9oTJ+DEWVtEDAhKRHh6KOBXaS9WJd9q06vnwORjNZ5BX5fcZkswsadXQ4OmSHrjWmm27sqSGWV
-	agJl3mzuejLLdp2TSu0j62SGphZdA/HfxX9x8eIwdzziU413xqdO11DuZPqNudJJKyi+WYqId0S
-	keKBgNjCBr8krxOmOCTouCmcksqqdavnjWbnpPogJx/OxB9K9LOfOctRPbpdWHW3/+qmakD4qKg
-	m09Ava8fjVGVF9Pr6H2OZcdIpfzTjVMcuVgcovrBXWcVRlb0YkSGgyE4FDPjWRYX1HlRgwycaL4
-	DWCouxTVydqFgNwBLnZV9KDIgrNE3Ur8KG3z8ITMrZHwMoe+rBVNrz053pKvq9CnnSPONIN7ScC
-	uqIyLjJMqd0ANPu/jg9SLX+XJIIB6Z7NSCB/Wg2DEx5xUiJ647MX99sxjR3qzyCyIY6x/u3FYJG
-	7LrTQPNR3VOln/ARlHph3x0E3YJkxwgFCCtEyDQKM0fmvNZIiOprDuY0TZOVb9Atxb0L+2Jlizn
-	RVJ4DOHzezntKlMD0iUSUgzFa0hliadFpZQwQvi6GXAGRdYvrZYketqO0P12ODBhsL7kCCXKYwV
-	AXcQrLqLs/Ck77hrJAzHDakJgUApBMp3HrJcllMI3Y+exqKhkoLlROA4B1cDVz22tqVqyhmvPoV
-	VoASVUk+nKhS3+zV6ERpBI77orR0uE=
-X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr281233366b.0.1797989649986;
-        Tue, 22 Dec 2026 17:34:09 -0800 (PST)
-Received: from localhost.localdomain ([89.174.254.11])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3368sm291633466b.38.2026.12.22.17.34.09
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 17:34:09 -0800 (PST)
-From: Marcin Kowalczyk <m.kowalczyk@ieee.org>
-To: intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org
-Cc: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jacob.e.keller@intel.com,
-	aleksander.lobakin@intel.com,
-	maciej.fijalkowski@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Subject: [PATCH iwl-net] e1000: avoid counting linear payload multiple times in TSO
-Date: Wed, 23 Dec 2026 02:33:41 +0100
-Message-ID: <20261223013341.12978-1-m.kowalczyk@ieee.org>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1gmEqPv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114FB1F000D9;
+	Wed, 23 Dec 2026 01:46:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797990398;
+	bh=HYwTLTWUCS7To1TpUiqo+NOEzVJ/QgY/v6evX4IyicA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=e1gmEqPvCR6Ef5gv3kUDaRyUKoWxm7SY+zwnup5iwgXjaX3CI+7OU6aEKgYBYhUR/
+	 KOx+vPBLiW8o4TmdHoIGn7BR9ZjQmnrXMPBpwg0sI4bVKgbbWE22ajn+GIGgPXDQHq
+	 P0fv/ILQw27EiDw9WPg+AF8wUjgWJ4Sai4YJC+M2Nf4H0D6dVe8HWBKmNhfOJmEnIW
+	 dxdjro9V9m5OSf4oMi2BwmuBbLXhi50aLnLejfc/kNp0l+REQCLls8l0pp0EKT1T1P
+	 u/GyNu2zAINl5dxdY/G9gZy/6WA3vAUwe7xtTCpm5xkmr4ea6AyupFIhBgPCQ3d83v
+	 1dqKpSvbB1gXg==
+Subject:
+ Re: [PATCH net] qlcnic: don't sleep under RCU in qlcnic_restore_indev_addr()
+From: netdev-bot+sashiko@kernel.org
+To: sashal@kernel.org
+Cc: shshaikh@marvell.com, manishc@marvell.com, GR-Linux-NIC-Dev@marvell.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org
+Date: Wed, 23 Dec 2026 01:46:37 +0000
+Message-ID: <179799039758.179043.12464490910363574127@kernel.org>
+In-Reply-To: <20261218164757.3544212-1-sashal@kernel.org>
+References: <20261218164757.3544212-1-sashal@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,102 +63,183 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-e1000_tx_map() accounts for each extra TSO segment by adding
-skb_headlen(skb). When a forwarded GRO skb carries payload in its
-linear head, those payload bytes get counted once per segment instead
-of once per skb, inflating tx_bytes and the byte count used for
-dynamic interrupt moderation.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-skb->len already includes all payload and one set of headers. Pass the
-header length already computed via skb_tcp_all_headers() in
-e1000_xmit_frame() to e1000_tx_map() so each extra segment adds only
-its headers. Leave DMA mappings, offload setup, and packet counts
-unchanged.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
 
-This discrepancy showed up during a TCP download through a MIPS router
-guest. To reproduce it, forward TCP/IPv4 bursts between lwIP peers
-with GRO, GSO, and TSO enabled on both e1000 ports, then compare the
-egress tx_bytes delta with the sum of ingress Ethernet frame lengths
-(including padding and excluding the FCS). No driver instrumentation or
-fault injection was needed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-On Linux 6.1.195 under QEMU 6.2.0 (MIPS Malta, emulated e1000), one
-batch of 480 segments carrying 1440 bytes each plus 16 SYN-ACKs (140
-skbs at the FORWARD hook for 496 frames) counted 1230720 bytes
-instead of 718080, an excess of (496 - 140) * 1440 = 512640 bytes.
-With the fix, tx_bytes matched the reference across all 15 batches on
-four egress ports, accounting separately for QEMU's extra empty TCP
-frames.
+- [High] This patch adds a use-after-free race on the IPv4 address lists
+  of VLAN devices.
+- [Low] The commit message presents the sleep-under-RCU bug as specific
+  to SR-IOV VFs ("On an SR-IOV VF this ends up in…
 
-The overcount was also reproduced on the net tree under x86-64 QEMU.
-With the fix, tx_bytes matched the reference for TCP bursts ending in
-full or short segments as well as small TCP and UDP packets. The
-net_core KUnit suite and stats.py procfs_hammer kselftest passed, and
-x86-64 W=1 builds (allyesconfig and allmodconfig) completed without
-e1000 warnings. All testing used emulated NICs; no physical hardware
-was tested.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the AER slot-
+  reset path for 82xx adapters deadlocks on RTNL.
 
-Codex helped diagnose the counter discrepancy and cross-check the
-patch and test harness.
+--
 
-Fixes: 7753b171c4e7 ("e1000: tune our dynamic itr transmit packet accounting")
-Cc: stable@vger.kernel.org
-Signed-off-by: Marcin Kowalczyk <m.kowalczyk@ieee.org>
----
- drivers/net/ethernet/intel/e1000/e1000_main.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+qlcnic: don't sleep under RCU in qlcnic_restore_indev_addr()
 
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index d7e279b739b8..e2f8de8b0db2 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -2824,7 +2824,7 @@ static int e1000_tx_map(struct e1000_adapter *adapter,
- 			struct e1000_tx_ring *tx_ring,
- 			struct sk_buff *skb, unsigned int first,
- 			unsigned int max_per_txd, unsigned int nr_frags,
--			unsigned int mss)
-+			unsigned int mss, u8 hdr_len)
- {
- 	struct e1000_hw *hw = &adapter->hw;
- 	struct pci_dev *pdev = adapter->pdev;
-@@ -2940,8 +2940,8 @@ static int e1000_tx_map(struct e1000_adapter *adapter,
- 	}
- 
- 	segs = skb_shinfo(skb)->gso_segs ?: 1;
--	/* multiply data chunks by size of headers */
--	bytecount = ((segs - 1) * skb_headlen(skb)) + skb->len;
-+	/* TSO repeats only the headers. The linear head can include data. */
-+	bytecount = skb->len + (segs - 1) * hdr_len;
- 
- 	tx_ring->buffer_info[i].skb = skb;
- 	tx_ring->buffer_info[i].segs = segs;
-@@ -3107,6 +3107,7 @@ static netdev_tx_t e1000_xmit_frame(struct sk_buff *skb,
- 	unsigned int len = skb_headlen(skb);
- 	unsigned int nr_frags;
- 	unsigned int mss;
-+	u8 hdr_len = 0;
- 	int count = 0;
- 	int tso;
- 	unsigned int f;
-@@ -3135,7 +3136,6 @@ static netdev_tx_t e1000_xmit_frame(struct sk_buff *skb,
- 	 * drops.
- 	 */
- 	if (mss) {
--		u8 hdr_len;
- 		max_per_txd = min(mss << 2, max_per_txd);
- 		max_txd_pwr = fls(max_per_txd) - 1;
- 
-@@ -3242,7 +3242,7 @@ static netdev_tx_t e1000_xmit_frame(struct sk_buff *skb,
- 		tx_flags |= E1000_TX_FLAGS_NO_FCS;
- 
- 	count = e1000_tx_map(adapter, tx_ring, skb, first, max_per_txd,
--			     nr_frags, mss);
-+			     nr_frags, mss, hdr_len);
- 
- 	if (count) {
- 		/* The descriptors needed is higher than other Intel drivers
+This commit shrinks the RCU read-side section in
+qlcnic_restore_indev_addr() so that it covers only the VLAN device lookup.
+It takes a netdev reference to keep the VLAN device alive while
+qlcnic_config_indev_addr() programs its addresses. The goal is to stop the
+SR-IOV VF mailbox path from sleeping under rcu_read_lock().
+
+> qlcnic_restore_indev_addr() holds rcu_read_lock() while it configures
+> the IPv4 addresses of the VLAN devices. On an SR-IOV VF this ends up in
+> qlcnic_sriov_send_bc_cmd(), which takes a mutex and waits for the PF to
+> reply, so the task sleeps inside an RCU read-side critical section, for
+> example on "ip link set <vf> down" with an addressed VLAN on top.
+
+[Severity: Low]
+Is the sleep really limited to VFs?
+
+The 83xx PF ops and the VF ops both use qlcnic_83xx_config_ipaddr() as
+their config_ipaddr. It calls qlcnic_issue_cmd() with cmd.type still zero
+from the memset in qlcnic_83xx_alloc_mbx_args(). Zero is
+QLC_83XX_MBX_CMD_WAIT, so on a PF qlcnic_83xx_issue_cmd() sleeps as well:
+
+	case QLC_83XX_MBX_CMD_WAIT:
+		if (!wait_for_completion_timeout(&cmd->completion, timeout)) {
+
+That means any 83xx/84xx physical function with an addressed VLAN also
+slept under rcu_read_lock() on down, up, reset or resume. The code change
+covers PFs too, because it modifies the shared function.
+
+Could the commit message also mention the PF case? The testing only
+exercised the stand-in VF harness, so the PF path was not run.
+
+> diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+> index 23ae76ca81dbe..b455459226d08 100644
+> --- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+> +++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+> @@ -4082,19 +4082,22 @@ qlcnic_config_indev_addr(struct qlcnic_adapter *adapter,
+>  void qlcnic_restore_indev_addr(struct net_device *netdev, unsigned long event)
+>  {
+>  	struct qlcnic_adapter *adapter = netdev_priv(netdev);
+> +	netdevice_tracker tracker;
+>  	struct net_device *dev;
+>  	u16 vid;
+>  
+>  	qlcnic_config_indev_addr(adapter, netdev, event);
+>  
+> -	rcu_read_lock();
+>  	for_each_set_bit(vid, adapter->vlans, VLAN_N_VID) {
+> +		rcu_read_lock();
+>  		dev = __vlan_find_dev_deep_rcu(netdev, htons(ETH_P_8021Q), vid);
+> +		netdev_hold(dev, &tracker, GFP_ATOMIC);
+> +		rcu_read_unlock();
+>  		if (!dev)
+>  			continue;
+>  		qlcnic_config_indev_addr(adapter, dev, event);
+
+[Severity: High]
+With rcu_read_unlock() moved up, is the walk of the VLAN device's ifa_list
+in qlcnic_config_indev_addr() still protected for callers that don't hold
+RTNL?
+
+qlcnic_config_indev_addr() walks the list with an RTNL-only accessor:
+
+#define in_dev_for_each_ifa_rtnl(ifa, in_dev)			\
+	for (ifa = rtnl_dereference((in_dev)->ifa_list); ifa;	\
+	     ifa = rtnl_dereference(ifa->ifa_next))
+
+inet_free_ifa() frees in_ifaddr entries through call_rcu_hurry().
+netdev_hold() keeps the VLAN net_device alive and in_dev_get() pins the
+in_device, but neither one pins the individual in_ifaddr entries.
+
+Several callers run qlcnic_restore_indev_addr() after qlcnic_up() has
+already dropped RTNL:
+
+qlcnic_up() {
+	rtnl_lock();
+	if (netif_running(netdev))
+		err = __qlcnic_up(adapter, netdev);
+	rtnl_unlock();
+	...
+}
+
+These callers are qlcnic_attach_work(), qlcnic_83xx_idc_attach_driver(),
+qlcnic_sriov_vf_attach(), qlcnic_sriov_vf_resume() and
+qlcnic_82xx_resume().
+
+Can this sequence happen?
+
+recovery worker (no RTNL, no RCU)      ip addr del on the VLAN
+qlcnic_config_indev_addr(vlan_dev)
+  ifa = A
+  qlcnic_config_ipaddr()
+    sleeps waiting for mailbox reply
+                                       __inet_del_ifa() (under RTNL)
+                                         inet_free_ifa(A)
+                                           call_rcu_hurry()
+                                       grace period ends, A is freed
+  reads A->ifa_next / A->ifa_address
+
+Before this patch, the outer rcu_read_lock() was the only thing keeping
+the VLAN ifa entries alive on these paths. The mailbox sleep the patch is
+working around is what makes the window wide here.
+
+On 82xx, config_ipaddr doesn't sleep, so the old RCU section fully
+protected the walk. For those adapters this looks like a plain
+regression.
+
+The walk of the main netdev's ifa list on these paths was already
+unprotected before this patch.
+
+Would it work better to take RTNL around qlcnic_restore_indev_addr() in
+the non-RTNL callers? Another option is to copy the addresses under RCU
+and program them after rcu_read_unlock().
+
+> +		netdev_put(dev, &tracker);
+>  	}
+> -	rcu_read_unlock();
+>  }
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. While
+checking the RTNL context of the callers of qlcnic_restore_indev_addr(),
+it looked like the 82xx AER slot-reset path can deadlock on RTNL:
+
+qlcnic_82xx_io_slot_reset() {
+	...
+	rtnl_lock();
+	res = qlcnic_attach_func(pdev) ? PCI_ERS_RESULT_DISCONNECT :
+					 PCI_ERS_RESULT_RECOVERED;
+	rtnl_unlock();
+	...
+}
+
+qlcnic_attach_func() {
+	...
+		err = qlcnic_up(adapter, netdev);
+		if (err)
+			goto done;
+
+		qlcnic_restore_indev_addr(netdev, NETDEV_UP);
+	...
+}
+
+qlcnic_up() then calls rtnl_lock() again.
+
+If the netdev is running and qlcnic_attach() succeeds, does the AER
+recovery thread block on itself while holding RTNL? That would leave
+every other rtnl_lock() user stuck as well.
+
+The rtnl_lock() around qlcnic_attach_func() in io_slot_reset appears to
+have come in with commit 50d65d78897ff9. qlcnic_up() has always taken
+RTNL itself.
+
+[ ... ]
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218164757.3544212-1-sashal%40kernel.org
