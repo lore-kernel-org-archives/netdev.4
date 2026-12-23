@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040727;
-	b=tFKEszn0jXpsDtGWbEc2gJ6pk0GjN4iGM32G5uSIYGyaly7sRfArXm2JeiUxWpvU5Dld
-	 S2VBRfQSQ9T6n51VyUMyNDuX9NS6lQcK9t/k4+zdFYsCRH8DMLXl407nJKA3i69YmgouP
-	 Eid78HgkY0DJCNBWlwPneqP2DFtKnPza9lkwiO7K8WDfweQxUzEE5HVnZQb2Q9cJV2Mpb
-	 la8/TEqknCxf7y6emYNTHmEQAL7JGvQ4yCEM+gd1s9+rIw9TPX9y+HWhBAMeVK9PsFYv7
-	 Bkp6Lilne5MfYkGZMS4A4TIfXQbJ16ugbxc0ioqgY/NVMXLnluxUNSV0gWw0HW9ZLLw==
+	t=1798040915;
+	b=b2upj7X2xYkp9KObAFnJObVgkKFf7b/y2AmjSDSuY57brGm+0QKk5sn7Z+yUzh477Teo
+	 1mvnjQ2sH5Okxfo6QqSiL1Bq5dLOmMldwtYCfCuGoG0yWVu8zYXAeqG51lEawgXBvcI4j
+	 Qe3YhvnkMsokOpRVokO1ggpn/6B9wBkbrT1qzogK5SJreMbSoMRPN5Ut0298aGCeJNMpo
+	 c7Rd6zUxRmv1Q1Z2m0i/xoT9JRRJWJV2nvHU6i4N0kxp1rILiiq03HoygJhHL59NFymFV
+	 q2/so3BMOfak+fCh85M6lGAUpm6uDkl3fRSOOzlbjR01mFrRT4LcWmDGf3GQ8Kmeazg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040915;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Jb33/ncRKBnOBAWVD28+qSRG0f/QaWImwR9b26ahb0U=;
-	b=tNudk5j/TTkccoAFI7fOdmeHk9EqdEDjyCM95V673Gbk3WlDvbbP3qZ/fiESO0uHAfQ2
-	 +E61/93sc9SAX3c3RCTcDpia/FWbq5OH0pCs/IIH0yaXnEr6GLj3aLRygAheleq1asaVj
-	 yRjtZ18jDKGlY6L/DpG9vJ5KtVskwkCDoRi32I0Jc3zTcAvB4t0wXc5BhAzFXGc7KG6A4
-	 UrlWOraSUMEm1EzjmkqGIyWF9vwAqtG+8IC5cT5+LXMQ5sKyw7eIU4hbZ1tQE2BOqsDn1
-	 jNQcsfY5cOQVQ/8tQ9nyzn7wKG8t7tRXb+5q/Z3rev4L5vfYic5btomnwymyOrbBBvQ==
+	bh=5hslJ9Ydu4N/ohoyk0TkafneoNe2RaRvFkcVX9qMjG0=;
+	b=UtQH2GuHXAAg2oebgzZ6QLJwD4tNBlgf9UM0qLA5IUkkPHc0tBaWWpPAzVjdAELNE8um
+	 VGYPkBPak6qya0WF+xIURux/x82iDpZHYfV0+foBh2dZcRiCD7YirowPOycIY+X9+ivkf
+	 6i8BT4QlqofJgKTxM5Lc4BGZ34/9ZivLiKDm2FGWLgqI43QGpHR55IVEzvC+WG5v4o7b3
+	 oETsv4OC8bKbnAjN45tef+dSvfAgrBmwciGEiv07JcIkbxC95wnmuqJGj7rstrkjkoLcE
+	 xK3p42v16tZeZgfUIa+Ozxd9Gm/W2n2km+cokzpZl2QOES++PbfidD17YkuGFbOqFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+C970Vw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjMZVinn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CEF606A31A;
-	Wed, 23 Dec 2026 15:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402A8606A31A;
+	Wed, 23 Dec 2026 15:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+C970Vw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E470F1F000D9;
-	Wed, 23 Dec 2026 15:45:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjMZVinn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE381F000D9;
+	Wed, 23 Dec 2026 15:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798040726;
-	bh=Jb33/ncRKBnOBAWVD28+qSRG0f/QaWImwR9b26ahb0U=;
+	s=k20260515; t=1798040914;
+	bh=5hslJ9Ydu4N/ohoyk0TkafneoNe2RaRvFkcVX9qMjG0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e+C970VwpwBPkjx9e5FcgW87wwHf0ETNGFs/0AmE/p4lDSf0XS4cQGeS1yl1FQZi6
-	 OavJGehzJ1mDE580Z+BRUy195g6Qu8qGs1sMXGP+d+TRmqzzpdntsTEZP+Fuc9x+Pw
-	 iAtt4WzWZ4ZhgH0eck+FxDjqFW/sqpmOHSqFVOcSKb1mGTVeMl3xPna+mFd9Cx9R6z
-	 p1JINRX1i0YSTH9fEASBI4Ru+K5LOtxhCcNDjo/95O+yavqfSoiPtffJV4gMDYWh4w
-	 8kevm87ICWa9p/uqGpM8F+VprjYpKk+Nq1PqoHHzFJLAF3BXDrqpuw034QW7bcI7mO
-	 AUYkz50IHOeTw==
-Subject: Re: [PATCH] rtase: serialize deferred transmit timeout reset
+	b=DjMZVinnAfPF62Vvn+DHGKtz/faLbr0ga1Dulm9PTE/evbFLhQQahis2CkcrPzZSU
+	 dq4ft9NYfYuXsbwJG/OZDeTg7r/xIuf+olIdnkJPY1C0CbA4jV0Kn0HBpq94jEd2ZB
+	 KrEKh82/S6iNPnS0SHrLE5A55YZkRCK0y8IoGJPFCcywv4xYEjdNeNKKMAtdpdPUHd
+	 xQt5xh1j/Ij2H94Z0ug4zAhrhISuH9rnhIJ3mhlsMancpnHbLO1fZyCECLvm+dNGmd
+	 yvHb2sbHnQ/j/QBmIe/xYkmFWbogtlv1OCxUiZzskyWI1i0xUy+UujsEsEIe4Qz9EJ
+	 YJpSy0tjG+Kow==
+Subject: Re: [PATCH net v2] e1000e: close interface if reopen fails after
+ offline self-test
 From: netdev-bot+sashiko@kernel.org
-To: jq.zou@outlook.com
-Cc: justinlai0215@realtek.com, larry.chiu@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- byu@xidian.edu.cn, 25181214217@stu.xidian.edu.cn,
- 26031212449@stu.xidian.edu.cn, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 15:45:25 +0000
-Message-ID: <179804072545.179043.8881255784968086809@kernel.org>
-In-Reply-To: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-References: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-X-sashiko-severity: High
+To: zihengw03@163.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:48:33 +0000
+Message-ID: <179804091342.179043.97271594620538072@kernel.org>
+In-Reply-To: <20261220084649.83189-1-zihengw03@163.com>
+References: <20261220084649.83189-1-zihengw03@163.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 (2) · Medium: 2 · Low: 2
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,341 +76,219 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The TX queue stop in rtase_reset_work() can be undone before the
-  rings are torn down, so the patch's main claim does not hold.
-- [High] rtase_close() cancels the reset work before it shuts off the TX-
-  timeout source, so the work can be queued again on the PCI shutdown…
-- [Medium] rtase_reset_work() runs the whole reset without RTNL or any
-  lock shared with the control paths.
-- [Medium] The commit message misdescribes the change and leaves out the
-  bug it fixes.
-- [Low] There is no Fixes: tag, although the patch fixes a real bug:
-  sleeping in atomic context in rtase_tx_timeout() -> rtase_sw_reset()…
-- [Low] rtase: homebrew atomic tx_timeout_pending guard violates netdev
-  policy
+- [Medium] When e1000e_open() fails after an offline self-test, the new
+  recovery path leaves the PHY powered and the link possibly up, even…
+- [Low] The patch has `Cc: stable@vger.kernel.org` and `Fixes:
+  d5ea45da1f04`, a 2016 commit, so every maintained stable tree is a…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but this patch
-  makes it reachable at runtime.
-- [High] This problem wasn't introduced by this patch, but this patch
-  makes it reachable at runtime.
+- [High] This problem wasn't introduced by this patch, but three sibling
+  Intel drivers share the hang this patch fixes in e1000e: e1000…
+- [High] This problem wasn't introduced by this patch, but the
+  e1000e_open() err_req_irq unwind frees RX DMA memory while the receive…
 
 --
 
-rtase: serialize deferred transmit timeout reset
+e1000e: close interface if reopen fails after offline self-test
 
-This patch moves the rtase TX timeout reset out of ndo_tx_timeout into a
-work item, and disables TX before the worker calls rtase_sw_reset(). It
-also cancels the work in rtase_close() and rtase_suspend(), and adds an
-atomic flag so a second reset is not queued while one is in flight.
+This patch checks the return value of e1000e_open() in the offline
+self-test path of e1000_diag_test(). On failure it calls netif_close().
+It also adds an __E1000_OPEN state bit so that e1000e_close() does nothing
+when the adapter was never reopened, and it clears ring buffer_info
+pointers when ring setup fails.
 
-> rtase: serialize deferred transmit timeout reset
->
-> Moving the timeout reset to a work item makes the operation sleepable, but
-> the work no longer runs under dev_watchdog()'s TX serialization. Stop and
-> synchronize all TX queues before rtase_sw_reset() tears down the rings.
-
-[Severity: Medium]
-Does this description match what the patch does? The subject and the first
-sentence read as if the reset was already deferred to a work item. In the
-baseline, rtase_tx_timeout() still calls the reset directly:
-
-static void rtase_tx_timeout(struct net_device *dev, unsigned int txqueue)
-{
-	rtase_dump_state(dev);
-	rtase_sw_reset(dev);
-}
-
-This patch is the one that adds tx_timeout_work, rtase_reset_work() and
-the schedule_work() call.
-
-The message also doesn't name the bug being fixed. dev_watchdog() calls
-ndo_tx_timeout from timer context with tx_global_lock held, and
-rtase_sw_reset() sleeps there. It calls read_poll_timeout() in
-rtase_nic_reset(), and synchronize_irq() and napi_disable() in
-rtase_wait_for_quiescence().
-
-Could the message say that the old code slept in atomic context, and that
-the reset now runs asynchronously to the timeout callback?
-
-[ ... ]
-
-> Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
-
-[Severity: Low]
-This fixes sleeping in atomic context in rtase_tx_timeout(), so should it
-carry a tag like this one, and maybe Cc: stable?
-
-Fixes: 0796004899601 ("rtase: Implement net_device_ops")
-
-rtase_tx_timeout() has called rtase_sw_reset() directly since that commit.
-
-> diff --git a/drivers/net/ethernet/realtek/rtase/rtase_main.c b/drivers/net/ethernet/realtek/rtase/rtase_main.c
-> index e3cd4f7c13804..5c01dd2d3753e 100644
-> --- a/drivers/net/ethernet/realtek/rtase/rtase_main.c
-> +++ b/drivers/net/ethernet/realtek/rtase/rtase_main.c
-> @@ -1199,6 +1199,8 @@ static int rtase_close(struct net_device *dev)
->  	const struct pci_dev *pdev = tp->pdev;
->  	u32 i;
+> diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
+> index 6f45a37b17d4c..28634b036ec90 100644
+> --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
+> +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
+> @@ -1854,8 +1854,18 @@ static void e1000_diag_test(struct net_device *netdev,
+>  		e1000e_reset(adapter);
 >  
-> +	cancel_work_sync(&tp->tx_timeout_work);
-> +	atomic_set(&tp->tx_timeout_pending, 0);
->  	rtase_down(dev);
+>  		clear_bit(__E1000_TESTING, &adapter->state);
+> -		if (if_running)
+> -			e1000e_open(netdev);
 
 [Severity: High]
-Can the reset work be queued again after this cancel?
+This isn't a bug introduced by this patch, but do e1000, igb and igc have
+the same hang that this patch fixes for e1000e?
 
-rtase_suspend() fences the watchdog with netif_device_detach() and
-netif_tx_disable() before it calls cancel_work_sync(). rtase_close()
-cancels first and clears tx_timeout_pending. TX and carrier are only
-stopped later, in rtase_down():
+Three functions do this: e1000_diag_test() in e1000_ethtool.c,
+igb_diag_test() and igc_ethtool_diag_test(). Each one calls its ndo_stop
+helper directly, so IFF_UP stays set. Each one then ignores the return
+value of the reopen:
 
-rtase_down()
-    napi_disable() for each vector    <- may sleep
-    netif_tx_disable(dev);
-    netif_carrier_off(dev);
-
-On the PCI shutdown path, rtase_shutdown() calls rtase_close() directly
-rather than going through dev_close(). The netdev watchdog timer stays
-armed, and the device stays present and running:
-
-rtase_shutdown()
-    if (netif_running(dev))
-        rtase_close(dev);
-
-    rtase_reset_interrupt(pdev, tp);
-
-Suppose a TX hang is in progress and dev_watchdog() fires before
-netif_carrier_off(). It calls rtase_tx_timeout(), and the
-atomic_cmpxchg() on tx_timeout_pending succeeds because the flag was just
-reset to 0. schedule_work() then queues the work again.
-
-rtase_reset_work() only checks netif_device_present(), and shutdown never
-clears that. The worker can then run rtase_sw_reset() in one of two ways:
-
-- Alongside the rest of rtase_close(), which means double
-  rtase_tx_clear()/rtase_rx_clear() calls and list_del() on rings that
-  are being torn down.
-
-- After rtase_free_desc() and rtase_reset_interrupt() have run. In that
-  case napi_disable() in rtase_wait_for_quiescence() waits forever on an
-  already disabled NAPI. If it got past that, rtase_init_ring() would use
-  a NULL page_pool and NULL ring->desc.
-
-The commit message says "it cannot queue work after cancellation", but
-only rtase_suspend() uses that ordering. Should rtase_close() also stop the
-timeout source before it cancels the work?
-
-[ ... ]
-
-> @@ -1757,6 +1759,21 @@ static void rtase_sw_reset(struct net_device *dev)
->  	netif_wake_queue(dev);
->  }
->  
-> +static void rtase_reset_work(struct work_struct *work)
-> +{
-> +	struct rtase_private *tp =
-> +		container_of(work, struct rtase_private, tx_timeout_work);
-> +
-> +	if (!netif_device_present(tp->dev)) {
-> +		atomic_set(&tp->tx_timeout_pending, 0);
-> +		return;
-> +	}
-> +
-> +	netif_tx_disable(tp->dev);
-
-[Severity: Low]
-The tx_timeout_pending flag is set with atomic_cmpxchg() on entry to
-rtase_tx_timeout() and cleared with atomic_set() at the end of
-rtase_reset_work(). It guards a code region rather than describing
-state, and netdev asks drivers not to do that.
-
-Lockdep can't see it, and it doesn't order anything against
-rtase_close(), rtase_shutdown(), rtase_suspend(), rtase_resume() or the
-ndo and ethtool callbacks that touch the same rings and registers.
-
-What does it add over the workqueue itself? schedule_work() already
-returns false while tx_timeout_work is pending. The workqueue core also
-won't run the same work_struct concurrently. The only extra effect is
-skipping rtase_dump_state() and a requeue while the worker is running.
-
-The atomic_set() in rtase_close(), and so on the rtase_shutdown() path,
-doesn't stop a new reset being queued either. Here is the sequence:
-
-- rtase_tx_timeout() on another CPU has already done the cmpxchg and
-  is still in rtase_dump_state().
-- cancel_work_sync() returns because nothing is queued yet.
-- atomic_set() clears the flag.
-- The timeout callback then reaches schedule_work().
-
-The work ends up queued while the flag reads 0. That means the flag
-doesn't reliably track whether a reset is in flight.
-
-Would it be cleaner to drop the flag? rtase_close() and rtase_suspend()
-could use disable_work_sync(), with enable_work() in rtase_open() and
-rtase_resume(), so a late schedule_work() becomes a no-op after
-teardown.
-
-If skipping the second dump while a reset runs really matters, could
-that decision be made under a real lock instead? For example, the worker
-could take rtnl_lock() and recheck netif_running().
-
-[Severity: High]
-Does this keep rtase_start_xmit() out for the whole reset?
-
-netif_tx_disable() only sets __QUEUE_STATE_DRV_XOFF. Before this patch,
-the reset ran inside dev_watchdog() between netif_freeze_queues() and
-netif_unfreeze_queues(). netif_tx_wake_queue() cannot clear
-__QUEUE_STATE_FROZEN.
-
-In the worker, interrupts stay enabled and NAPI can keep running until
-rtase_hw_reset() and the napi_disable() in rtase_wait_for_quiescence().
-A NAPI poll on another CPU can wake the queue again:
-
-rtase_poll()
-  tx_handler()
-    netif_subqueue_completed_wake(dev, ring->index, pkts_compl,
-                                  bytes_compl,
-                                  rtase_tx_avail(ring),
-                                  RTASE_TX_START_THRS);
-      netif_tx_wake_queue()    <- clears DRV_XOFF
-
-netif_carrier_off() doesn't block xmit either, because linkwatch defers
-dev_deactivate() for a non-urgent carrier down.
-
-rtase_wait_for_quiescence() also re-enables NAPI before rtase_tx_clear()
-runs. That means busy-poll or netpoll can reach tx_handler() during the
-teardown as well.
-
-rtase_start_xmit() could then write ring->skbuff[], cur_idx and the
-descriptors while the worker runs rtase_tx_clear() and
-rtase_init_ring()->rtase_tx_desc_init(). Can that lead to an skb double
-free or use-after-free, or a double DMA unmap?
-
-Would it work to keep NAPI disabled and the queues blocked or frozen for
-the whole teardown and rebuild?
-
-> +	rtase_sw_reset(tp->dev);
-
-[Severity: Medium]
-This worker calls rtase_sw_reset() without holding RTNL. rtase_sw_reset()
-calls netif_queue_set_napi() on a registered device:
-
-rtase_sw_reset()
-    netif_queue_set_napi(tp->dev, ring->index,
-                         ring->type, NULL);
-
-It calls it again through rtase_init_ring()->rtase_tx_desc_init() and
-rtase_rx_desc_init(). netif_queue_set_napi() requires the ops lock or
-RTNL:
-
-include/net/netdev_lock.h:netdev_assert_locked_ops_compat() {
-	if (netdev_need_ops_lock(dev))
-		lockdep_assert_held(&dev->lock);
-	else
-		ASSERT_RTNL();
-}
-
-Won't every TX timeout reset trigger the ASSERT_RTNL() warning?
-
-The reset also does read-modify-write on registers that ndo callbacks
-write under RTNL. rtase_nic_reset() reads RX_CONFIG_0, sleeps in the FIFO
-polls, and then writes the old value back:
-
-	rx_config = rtase_r16(tp, RTASE_RX_CONFIG_0);
-	...
-	rtase_poll_timeout(tp, RTASE_TX_FIFO_EMPTY, 100, 100000,
-			   RTASE_FIFOR);
-	...
-	rtase_w16(tp, RTASE_RX_CONFIG_0, rx_config);
-
-rtase_hw_config() also calls rtase_hw_set_features(dev, dev->features).
-If ndo_set_features, ndo_set_rx_mode, ndo_set_mac_address or ndo_setup_tc
-runs at the same time, can the hardware's RX checksum, RXALL or VLAN
-offload state end up different from what dev->features reports?
-
-The old softirq reset didn't hold RTNL either. Now that the reset is a
-sleepable worker, could it take rtnl_lock() and recheck netif_running()?
-That would also mean reworking the cancel_work_sync() calls in
-rtase_close() and rtase_suspend(), which run under RTNL.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the patch makes it easier
-to hit. rtase_sw_reset() re-enables NAPI before it tears down the rings:
-
-rtase_wait_for_quiescence()
-    for each vector:
-        synchronize_irq(ivec->irq);
-        napi_disable(&ivec->napi);
-    rtase_irq_dis_and_clear(tp);
-    for each vector:
-        napi_enable(&ivec->napi);
-
-rtase_sw_reset()
-    rtase_tx_clear(tp);
-    rtase_rx_clear(tp);       <- destroys tp->page_pool, sets it to NULL
+drivers/net/ethernet/intel/igb/igb_ethtool.c:igb_diag_test() {
     ...
-    list_del(&ring->ring_entry);
+		if (if_running)
+			igb_open(netdev);
+    ...
+}
 
-rtase_poll() walks ivec->ring_list without any lock:
+In __igb_open(), __igc_open() and e1000_open(), napi_enable() only runs
+after request_irq succeeds. None of the err_req_irq, err_setup_rx or
+err_setup_tx unwinds re-enable NAPI.
 
-	list_for_each_entry(ring, &ivec->ring_list, ring_entry)
-		total_workdone += ring->ring_handler(ring, budget);
+If the reopen fails, a later ifdown or unregister_netdev() would run this
+on an already disabled NAPI:
 
-The NAPI has a napi_id and RX goes through napi_gro_receive(). So busy
-polling (the sysctls or epoll busy poll) or netpoll on another CPU can
-pick up the re-enabled NAPI during the reset.
+__igb_close()
+  igb_down()
+    napi_disable()
+      napi_disable_locked()
+        while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC))
+                usleep_range(20, 200);
 
-Could that follow LIST_POISON pointers, run rtase_rx_ring_fill() against
-a destroyed or NULL page_pool, or run tx_handler() on skbs that are being
-freed?
+That loop spins forever with RTNL held, and igb_free_irq() frees the IRQ
+a second time. igc_down() and e1000_down() also call napi_disable() with
+no guard.
 
-rtase_resume() has the same ordering. The reset now runs in a preemptible
-worker with sleeping polls, so the window is much longer than before.
+ixgbe_diag_test() and i40e_diag_test() also ignore the reopen return
+value. They are less exposed:
 
-[Severity: High]
-This isn't a bug introduced by this patch either, but rtase_sw_reset()
-now runs to completion in a worker. What happens if rtase_init_ring()
-fails here?
+- ixgbe_down() returns early on test_and_set_bit(__IXGBE_DOWN).
+- i40e_vsi_close() only calls i40e_down() when __I40E_VSI_DOWN is clear.
 
-rtase_sw_reset()
-    ret = rtase_init_ring(dev);
-    if (ret) {
-        netdev_err(dev, "unable to init ring\n");
-        rtase_free_desc(tp);
-        return;
-    }
+A failed reopen there leaves a dead interface that still has IFF_UP set,
+but no NAPI hang.
 
-rtase_init_ring() can fail in page_pool_create(), or in a partial
-rtase_rx_ring_fill() under memory pressure. Its err_out path calls
-rtase_rx_clear(). That puts the pages without clearing ring->data_buf[],
-destroys the page_pool and sets tp->page_pool to NULL. rtase_free_desc()
-then sets every ring->desc to NULL.
+Should the sibling drivers get the same fix, or at least be mentioned in
+the commit message?
 
-The interface stays up with NAPI enabled. On the next close,
-rtase_down()->rtase_rx_clear()->rtase_rx_ring_clear() runs with a NULL
-ring->desc and a NULL page_pool:
+> +		if (if_running) {
+> +			int err = e1000e_open(netdev);
+> +
+> +			if (err) {
+> +				e_err("Failed to reopen interface after offline test: %d\n",
+> +				      err);
+> +				eth_test->flags |= ETH_TEST_FL_FAILED;
+> +				if (adapter->flags & FLAG_HAS_AMT)
+> +					e1000e_release_hw_control(adapter);
+> +				netif_close(netdev);
 
-	for (i = 0; i < RTASE_NUM_DESC; i++) {
-		desc = ring->desc + sizeof(union rtase_rx_desc) * i;
-		page = virt_to_head_page(ring->data_buf[i]);
+[Severity: Medium]
+Does this failure path leave the PHY powered and the link up after the
+interface has been closed?
 
-		if (ring->data_buf[i])
-			page_pool_put_full_page(page_pool, page, true);
+e1000e_reset() only powers down the PHY here:
 
-		rtase_make_unusable_by_asic(desc);
+drivers/net/ethernet/intel/e1000e/netdev.c:e1000e_reset() {
+    ...
+	if (!netif_running(adapter->netdev) &&
+	    !test_bit(__E1000_TESTING, &adapter->state))
+		e1000_power_down_phy(adapter);
+    ...
+}
+
+On a normal ifdown, __dev_close_many() clears __LINK_STATE_START before
+it calls ndo_stop. So e1000e_close()->e1000e_down()->e1000e_reset() runs
+with netif_running() false and powers down the PHY.
+
+On this path, every e1000e_reset() runs with netif_running() still true.
+That covers the calls during the self-test and the one in the
+err_setup_tx unwind of e1000e_open(). The err_setup_tx and err_setup_rx
+unwinds also never call e1000_power_down_phy().
+
+netif_close() then clears __LINK_STATE_START. But ndo_stop now returns
+right away because of the new check in e1000e_close():
+
+	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
+		return 0;
+
+The local if_running is still true, so the tail of e1000_diag_test() is
+skipped as well:
+
+	if (!if_running) {
+		e1000e_reset(adapter);
+
+		if (adapter->flags & FLAG_HAS_AMT)
+			e1000e_release_hw_control(adapter);
 	}
 
-Can this oops on the next ifdown? rtase_resume() would also memset the
-NULL ring->desc in rtase_tx_desc_init().
+After the link test, the link partner would keep seeing carrier from a
+host whose interface is down.
 
-Before this patch, rtase_sw_reset() ran in atomic context and hit the
-sleeping calls first. Now this path can actually be reached.
+Would setting if_running = false after netif_close() let that tail block
+power down the PHY and hand AMT control back to firmware?
 
-> +	atomic_set(&tp->tx_timeout_pending, 0);
-> +}
+[Severity: Low]
+This patch has Cc: stable and Fixes: d5ea45da1f04, which is a 2016
+commit. Will it build on the older stable trees?
+
+netif_close() came in with the 2025 netdev instance locking rework.
+Trees such as 6.12 and older don't have it, so the patch won't build
+there.
+
+The commit message explains the use of netif_close() by pointing to
+netdev_lock_ops() in dev_ethtool(), which those trees also lack.
+
+Could a backport note say that dev_close() under RTNL is the equivalent
+call on older kernels?
+
+> +			}
+> +		}
+>  	} else {
+>  		/* Online tests */
+>  
+> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+> index 6f85dab5c55c5..c4955da298303 100644
+> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
+> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
 
 [ ... ]
 
+> @@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
+>  
+>  	e1000e_trigger_lsc(adapter);
+>  
+> +	set_bit(__E1000_OPEN, &adapter->state);
+> +
+>  	return 0;
+>  
+>  err_req_irq:
+
+[Severity: High]
+This is a pre-existing issue, but can the NIC DMA into freed RX memory
+during the err_req_irq unwind?
+
+e1000_configure() runs before e1000_request_irq(). It leaves the receive
+unit enabled with buffers posted:
+
+e1000e_open()
+  e1000_configure()
+    e1000_setup_rctl()
+      rctl |= E1000_RCTL_EN | E1000_RCTL_BAM | ...
+    e1000_configure_rx()
+      ew32(RCTL, rctl);    /* Enable Receives */
+    adapter->alloc_rx_buf(rx_ring, e1000_desc_unused(rx_ring), GFP_KERNEL);
+  e1000_request_irq()      /* or e1000_test_msi() fails */
+
+The unwind then does:
+
+err_req_irq:
+	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
+	e1000e_release_hw_control(adapter);
+	e1000_power_down_phy(adapter);
+	e1000e_free_rx_resources(adapter->rx_ring);
+err_setup_rx:
+	e1000e_free_tx_resources(adapter->tx_ring);
+err_setup_tx:
+	e1000e_reset(adapter);
+
+e1000e_free_rx_resources() unmaps and frees the RX buffers and calls
+dma_free_coherent() on the descriptor ring. RCTL.EN is still set at that
+point. The MAC is only stopped later, by e1000e_reset().
+
+e1000_power_down_phy() doesn't close this window when management mode is
+active or the PHY reset is blocked. In that case
+e1000_power_down_phy_copper_ich8lan() skips the power down. Even with the
+PHY down, frames already in the RX FIFO can still be written out.
+
+The changelog says this ordering is left for a separate patch. With this
+change, though, the failure becomes a recovery path after ethtool -t
+offline, where the link test has usually just brought the link up.
+
+Should the receive and transmit units be stopped before the rings are
+freed here?
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/TYCPR01MB11607E75C24C9F2058A1D0E01895A2%40TYCPR01MB11607.jpnprd01.prod.outlook.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220084649.83189-1-zihengw03%40163.com
