@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048731;
-	b=mnAi+liQIqTDFmhhGE8nw6MWhRteu6huucaBzyL46Sfmg6VVvncr2oqJ9QOdDsNS+Fo2
-	 Wg3nXqxIeIU3/dUK15OBpTRzKEXsjXLL9VIQZSzRQNV9KXUiSN6ynN6PR+/J4rBDUXzhA
-	 XlxKiXckuQwX9PjUax+2o6oZnS28eMa+PwcE1FCEku/gQz3MTB5xoaY7vJwct2MI3OQex
-	 87OtblJlTYsdlRA9KYrz7juOZsB+HjQfrlp9sIBTGbQQnbT2zezuJ1/HT5eSRGPKVVmbK
-	 Tux/fpD2JtFf017+TIgtYei3BxWQhuDU3pxNb3JB7S4dsqbGpYc+kZhiYAEcY44Ol2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048731;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LYbEjJtMNh6H1Vxh5gKX7KEUK4Mqg8f1JC3r2GX1oHA=;
-	b=sJ38hcnVvP6d/tWuGLVLEot+Y+V8rXhu2h8lMaZj/nG6cTPdo/9du3Pd5kmLEKbP6axD
-	 5HZvNCQ3XV+Xs/WQMQIA7vDPqZk7eUarJtLzooPvSkBcr+IOJL9EmuZT4wQ/Xytlki3IA
-	 rBYRdoHZlHIuVOhWWjBRFCqDYyV/aEbbXSiy7GEVU30Ae4IyLSiK6rAfCjJNraSAqFQty
-	 D6SzpwQyx4mSvB5TyCSC5kA8Zg5k5x6hK/AZmQ7FvdFjuRZPzYHL/CUp5BWivwz5Atdde
-	 OnIpvbkNzh/dpQzD/81iGeA5Gt3TCDR3l8rGpNjpylFS4Z3LTbvt62g2mE8PqEVXN6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kAoRNVcE;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798048762;
+	b=pqk5pCoqweLuMluV5dNnDn0kMAwm5KCWhJhRT1fcYBG+nstCuHGGqxtRzhKuqmR+WBlr
+	 fja3HoumsNceNrLoFlD2cgdqoR/y1JW64GkmcWnCsTm7pzfLXPJoej68lfcS7ywN1xVoW
+	 AtPvYuGQjdSTBe1jRW0e9bk1JN58FIVt+mXHAwJGp6oyRBSaGv5f76GebzCKJKZgm6Ddb
+	 Kg5ooC29u8fXt/IEP4QqCaWTioHHDzWMSl/sHdk1pJkiObf22/bu3eabO10bFdFOBWr4H
+	 MD9alxKq9cUpAzOmi9CA5V5eX2zg/PBxY/2ZbSiwieyvx/arCYy3awceqKExfxht4pA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048762;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KFoC7LLvLEofXG6nffrm+ajDhOWOS307J2wMyWkCTmw=;
+	b=0Cpr6aG6R3ohOYsXJl83S1n6o3zFxq3cBeN171/mYY5YdIt38Ern6CmlAOYfVR7m49oM
+	 iAiNPrXjxYXt5FQ734GDUgN+NTVtz9H7pr4Uvz/4IWy7lGOSNIZPs5dNBvzJznWzlDLhV
+	 qVVe9ua2jf0KjKSK0CnV3UxL2BKhyfpPLOasU3cdhnmXASr94RZzQhic5CkIRpJ7/+U95
+	 lFKLZF6ISgjWUGmSUlFhmJbndXCNQJw9ssv0OUROw7+sKfqwAybt+RaKJNQfGeiRDVj/u
+	 KOUd1h+XKr40oKbFmYukLPo+VVZEuit4X4q2Wczp3gJ2dFK4BQfMA871GvP1HVh0ksw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niAkK4Dt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA44606A687;
+	Wed, 23 Dec 2026 17:59:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niAkK4Dt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798048761;
+	b=VhfmioFqzytQnUXwbYqKR4UFeBKXv2W6Xbn+rxl04nv/k8RtgJsvY2Q81US/Dj/96sUo
+	 4/EOhKMinMqE3Mkt2NP2wluSphq24wwLVBHxn5sZW4fURLF4m7RsYRZR4MbDUW15sVmsN
+	 W+rOoXJg4G4aDj4Nfyt/MBDxwfcT3IE8eHdUH+UNQidoTPZz935kZOzyqS2AsrsHdh0iE
+	 xcJdra4Kg5s1sTYM0MXZylrCWA+dyh7UZ6Fk5Mk2yS35r+ypm2xkHOV8d2N8+C9aeb9hP
+	 G8GRcxGDPRsReCqYn45izBODtlHvtB9KQBIN2od7af+Me2gdPJclct/hSRvk3oAD7kg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798048761;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KFoC7LLvLEofXG6nffrm+ajDhOWOS307J2wMyWkCTmw=;
+	b=EKjolQHRjKFuOFEb0EcQO0flNOUhVLb+eCVTOYeEcTseJMOiHs/snAXxK/uvUAWNI+TO
+	 yNsDDMVutHzCuProVfLcMbbKOvUg2akpRpHmOiybGW8nAsFXX50Z0ukYYBaUBJTFtZmV+
+	 bLmTDDVU/Ep9qwtnLIIJAwdaeApWfKG3qRjBF403ZF+fU5Kg7LOczMbVeK4o/ruFp5pJN
+	 jR4JeTdg6G5FNwimLeX40PxaMcgz30dT4klDrelI189w5mWGT8yrjxN5wh+J5DOEXg572
+	 yliFp3cZzu5d3cKjo1w52lHxoloUHaZ2XZoczBI498M8UvcBQxjXd2WysnwK2/xfomQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C33B606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C33B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kAoRNVcE
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f5a03b2257so15355735ad.2
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:58:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1798048730; x=1798653530; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LYbEjJtMNh6H1Vxh5gKX7KEUK4Mqg8f1JC3r2GX1oHA=;
-        b=kAoRNVcEN1CdgzYh718vw0odL/tJyLQkxC2voNSDnzGAJVADpFwRC0hz89E/EYzHRN
-         eElbFUz3RCbtURi0L/Nmz4NyC/FwOsEI8OGQ3wPyjYEI5EiB3bMtbtUg+sSDyAuCQtKe
-         MHIF1hNJ7sea97n4STVylMRLwiq1NoPeXYoT26loh8qxGcds1MH6wZ++Jg50esultb37
-         i64WKWL0necxYaFHaR54narVnGljDQMfIMCojRKQp1NoQ+dcK8mfCz69hpL9PsrazIlG
-         zXuf9DpXxId8Qj6cBSRMPDTQAeQnU0HfSlQ6GIBvCBLmcVVRmLAwlEFzQO59uaeEPb+R
-         lDrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798048730; x=1798653530;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LYbEjJtMNh6H1Vxh5gKX7KEUK4Mqg8f1JC3r2GX1oHA=;
-        b=pBxzhLpnp8f8O9KZM+E2vgPoH6688vL1bT+jG4gUV1pXHNigZk2wIS6kHfFb3JmXHE
-         mcMe/Az4XbcbGJTfw9MiE26VKHGTKLVbImbN6ReFxq57D8wtrMcFVCfPGYSzzLl3A2cx
-         uUPlg9bP51K31O1Gl07Ta7R69HsFvElPZROgSE+ECwPyRpLA2WCMo3nHMj9To37lkg0p
-         wIsSpcP3pMUr0A2K8Ehq1y+iriiM5i07zJQM1krDzglE7aXylKDOaNkPkHwet5eX4fCH
-         09eJgk1B9ggkja3aEGrRxYFD5KfCmHWX2UTPjkaNpCWRM8c5pnzs3ZuhVRt57+PX+O0A
-         sU3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEvlJW8LDh0FpeYMHgbqhXgfqnvYSA5KclOwhT8BDRm/4S77Z9jolZGA9X9qkP+s5ivoJfIHUs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8YfdXeM2KQgca9U7qRaYTTuZYuAmrY6BnV+Tph62krEz1/W84
-	/ZE3bN6M7auUfDJv+m/Gf8Iirti+c15mbrJHDktOkp2zA0L0kG3fnAEOmsqI80QADRk=
-X-Gm-Gg: AZFdTZclWqXjpiJ8wYrbsJtSc4AOj7Ay0IvmVtA5h+F7YQH2Wouh616iDphBl/U50no
-	0V//niejogGHBuigKaSOMKrixXoTsj4L6nALWax+rnqUIkCPvL2ajDmFe+M0fWimebUusy6QT8G
-	9++MQC27G7w5Mg+O168k4Czv8jXWU2sUKpYFAsRhNqB/f1hf8jGOOLMoMBM/V77hk0raHJZGgcK
-	93vYELMVGXxnGPOKN6AqyCAhYE0WeFIuJ3nv+/Oh/TXY//EXWzcHY95ZDWfRfxAwssKHdgnynWQ
-	LKKcfCjaUQTul+y7ZhNZ73fyRUueXikpoOYQ7ju6FEHdpee9wNjRVewWcM1gc7YyoE7eFE1Tmdc
-	HFNw666I3a4ETu0A1OQIrZ5HD/62HzLHynWHb4HJVMp8oqqMpXECSqpO/EHZI1MHDqQlBds9Acp
-	EZLJVEfHC52emi/zRWHqKFX4bQYzGK7VzR/b87gPjnxqZARG3RqAI1WTwicGonvw3fD1MKZE2km
-	ctbCqjGv138VNMfygvyxP3CrJHsNraIOYelEkSTCtoCP6U31rb9g6Y6xsYKiBZ+c4dlhm4qBoOv
-	nEVGxFHNC80y9DvvL5QdaRy/1cxiFLZrOjnbTsyB+7SLkc4g1gL93AtagRmGl/3j
-X-Received: by 2002:a17:903:948:b0:2f7:70f3:5a0b with SMTP id d9443c01a7336-2f7723766d1mr53329105ad.41.1798048730327;
-        Wed, 23 Dec 2026 09:58:50 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:52::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f756f6f561sm64632575ad.20.2026.12.23.09.58.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:58:49 -0800 (PST)
-Date: Wed, 23 Dec 2026 09:58:47 -0800
-From: Joe Damato <joe@dama.to>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@google.com,
-	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
-	willemb@google.com, alazar@nvidia.com,
-	sunwenbo@cmss.chinamobile.com, eric.w.multanen@intel.com,
-	donald.c.skidmore@intel.com
-Subject: Re: [PATCH net 3/4] dcbnl: check netif_device_present()
-Message-ID: <aywL1x1jx08QLIbx@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
-	netdev@vger.kernel.org, edumazet@google.com, pabeni@redhat.com,
-	andrew+netdev@lunn.ch, horms@kernel.org, willemb@google.com,
-	alazar@nvidia.com, sunwenbo@cmss.chinamobile.com,
-	eric.w.multanen@intel.com, donald.c.skidmore@intel.com
-References: <20261222163753.84577-1-kuba@kernel.org>
- <20261222163753.84577-4-kuba@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F6351F000DA;
+	Wed, 23 Dec 2026 17:59:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798048761;
+	bh=KFoC7LLvLEofXG6nffrm+ajDhOWOS307J2wMyWkCTmw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=niAkK4DtaDkdNZY4MlQfwo9eIZGqO0pm5Acbxlbvf1Kdic+APbqBQ9HdPCr4BrJ3s
+	 mdT1U1FOup5fdrPe1HFtHfN9SLv9f0zmkcVt+Yrj9/hd82ImNJinnarQxH34XB4O9e
+	 LU/zpbEluyfpU2d/0Z+BfsK0k2bS9+W8uYQqYy8ahFAS2ePp5m4aSuraHiq5ubxDPQ
+	 AMDPrW6w1ca53v7HK/GkL6UCfASHfD4cq80VX1KjmgosuosFBCGrLl2JZauiBaWOeG
+	 Ukh874UpPEjfVp4NFoUJ64HGvw50S+E7JwvFNm8FfvJMnY3ByWTXeDnW2Len1r4mGx
+	 S7mJ5Xa/2czGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 63FA7570B3;
+	Wed, 23 Dec 2026 17:59:20 +0000 (UTC)
+From: Joshua Warren via B4 Relay <devnull+joshua.s.warren.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 11:59:19 -0600
+Subject: [PATCH net v4] net: atlantic: drop redundant PCI state restore in
+ atl_resume_common
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,42 +83,137 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222163753.84577-4-kuba@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-atlantic-net-v4-v4-1-ede15a635648@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPcLLGsC/yWM2wrCMBBEf6XMswt1exH8FfEhjdN2i0RJYhFK/
+ 92oj2eYczYkRmPCudoQuVqyRyjQHir42YWJYrfC0Fr7o2ojLt9dyOYlMMvaSj3SD0677tQQxXp
+ Gjvb+FS8oH1z/Y3oNC33+trDvH7W8qrx4AAAA
+X-Change-ID: 20261223-atlantic-net-v4-0fecba25573e
+To: Sukhdeep Singh <sukhdeeps@marvell.com>
+Cc: Igor Russkikh <irusskikh@marvell.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Lukas Wunner <lukas@wunner.de>, Bjorn Helgaas <bhelgaas@google.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, linux-pci@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Joshua Warren <joshua.s.warren@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798048760; l=4747;
+ i=joshua.s.warren@gmail.com; s=20261219; h=from:subject:message-id;
+ bh=aNqTHOEkXhed2OIYdZ5llnrP47edCXuqcNSiHBDqjLI=;
+ b=FEML+6f7YscU2/ZMCw7rw54RScp6aA4mAA2G4SbQFx3o7d+gOuHGJAiKfFyWmn/u1zhXWQ+eE
+ YrTN9jTzU6WB3WQP5hQlpT9r8zEiNdmzDoEzMVuX3rvUTLv/vLOnC7M
+X-Developer-Key: i=joshua.s.warren@gmail.com; a=ed25519;
+ pk=gWXk6dgJENx57crDiv+dwLFKB9yZU9q6+oi/N54jOuo=
+X-Endpoint-Received: by B4 Relay for joshua.s.warren@gmail.com/20261219
+ with auth_id=1933
+X-Original-From: Joshua Warren <joshua.s.warren@gmail.com>
+Reply-To: joshua.s.warren@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 08:37:52AM -0800, Jakub Kicinski wrote:
-> Switching the mlx5 eswitch mode re-inits the registered uplink netdev.
-> The netdev is detached while the driver frees and re-allocates its
-> private state, but rtnl is not held the entire time, so dcbnl requests
-> can call into the half-initialized device.
-> 
-> The mlx5e dcbnl ops dereference priv->mdev, which is NULL for part
-> of the profile change. qede has the same problem after a failed error
-> recovery, which leaves the netdev registered and detached with
-> edev->cdev NULL. ixgbe's DCB set ops re-open the device even while
-> it is detached for PCI error recovery, on older kernels this crashed
-> once the recovery completed.
-> 
-> Check netif_device_present(), like rtnl and ethtool do.
-> 
-> Discovered by searching for instances of missing netif_device_present()
-> checks, not able to trigger without kernel modifications.
-> Window where priv->mdev is NULL is very short.
-> Tested on CX7 HW: dcb ets show run during eswitch mode changes now
-> gets -ENODEV instead of calling into the driver.
-> 
-> Fixes: 1486a61ebcd2 ("net: fix DCB setstate to return success/failure")
-> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-> ---
-> CC: willemb@google.com
-> CC: alazar@nvidia.com
-> CC: sunwenbo@cmss.chinamobile.com
-> CC: eric.w.multanen@intel.com
-> CC: donald.c.skidmore@intel.com
-> ---
->  net/dcb/dcbnl.c | 3 +++
->  1 file changed, 3 insertions(+)
->
+From: Joshua Warren <joshua.s.warren@gmail.com>
 
-Reviewed-by: Joe Damato <joe@dama.to>
+aq_pm_ops uses generic dev_pm_ops callbacks and relies on the PCI PM core
+to save and restore PCI configuration space and power state across sleep.
+aq_suspend_common() never calls pci_save_state(), yet atl_resume_common()
+unconditionally calls pci_set_power_state(pdev, PCI_D0) and
+pci_restore_state(pdev), originally added by commit 8aaa112a57c1 ("net:
+atlantic: refactoring pm logic").
+
+Before commit a2f1e22390ac ("PCI/ERR: Ensure error recoverability at all
+times"), those redundant calls were harmless: pci_pm_suspend() cleared
+pci_dev->state_saved before calling aq_suspend_common(), and
+pci_restore_state() returned early whenever !dev->state_saved. That commit
+removed the early return from pci_restore_state() and added
+pci_save_state(dev) in pci_bus_add_device() at enumeration time, before
+aq_pci_probe() enables the device and bus mastering (pci_enable_device()
+and pci_set_master()).
+
+Now, if system suspend aborts after dpm_suspend_start() and before
+dpm_suspend_noirq() (for example on an early wakeup event, another device
+failing suspend, or pm_test=devices) without an earlier suspend cycle
+having reached pci_pm_suspend_noirq(), atl_resume_common() calls
+pci_restore_state() and restores that stale pre-probe snapshot. While
+already-assigned BARs are left untouched by pci_restore_config_space()
+(force=false), PCI_COMMAND reverts to its pre-enable value (clearing
+PCI_COMMAND_MEMORY and PCI_COMMAND_MASTER) before pci_restore_msi_state()
+sets DisINTx+, leaving PCI_COMMAND at 0x0400.
+
+The immediately following aq_nic_init() -> hw_atl2_utils_soft_reset() then
+writes HW_ATL2_MCP_HOST_REQ_INT_CLR_ADR (BAR0 + 0x0f08) to a
+memory-disabled endpoint, triggering an AER Unsupported Request, 0xffffffff
+MMIO reads, "atlantic: Boot code hanged", a WARN in aq_a2_fw_deinit(), and
+a -ETIMEDOUT (-110) resume failure that leaves the NIC unusable until
+driver reload and PCI reset.
+
+On normal resume, thaw, and restore, the PCI PM core already restores D0
+and saved config space in pci_pm_resume_noirq(), pci_pm_thaw_noirq(), and
+pci_pm_restore_noirq() (and guards the error path in pci_pm_resume() and
+pci_pm_restore() with pci_dev->state_saved). Drop the redundant calls from
+atl_resume_common().
+
+This issue was observed in production on an Apple M5 Max MacBook Pro
+running Linux with a CalDigit Connect 10G Thunderbolt-to-10GbE adapter
+driven by atlantic, where it reproduced on every sleep cycle. The fix
+was tested on the same hardware and resolves the resume failure.
+
+Fixes: a2f1e22390ac ("PCI/ERR: Ensure error recoverability at all times")
+Signed-off-by: Joshua Warren <joshua.s.warren@gmail.com>
+---
+Changes in v4:
+  - Update Fixes tag to a2f1e22390ac ("PCI/ERR: Ensure error recoverability
+    at all times") and reference 8aaa112a57c1 in the commit message.
+  - Clarify that pci_restore_state() restores the stale pre-probe snapshot
+    saved by pci_bus_add_device() (reverting PCI_COMMAND to 0x0400 rather
+    than zeroing already-assigned BARs).
+  - CC linux-pci, blamed authors of a2f1e22390ac, and Igor Russkikh.
+  - Rebase onto latest net.
+  - Link to v3: https://lore.kernel.org/netdev/20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com/
+
+Changes in v3:
+  - Rebase onto latest net and resend without mail-client line wrapping.
+  - Link to v2: https://lore.kernel.org/netdev/CADjP6_BWD0opw9QBK3hANUUzkTG+cvOMJW-LA_FTGGZZiSyRfQ@mail.gmail.com/
+
+Changes in v2:
+  - Rebase cleanly onto latest net tree.
+  - Document production discovery and hardware testing in commit message.
+  - Link to v1: https://lore.kernel.org/netdev/CADjP6_DcFfzn3MvzurrSkXAoA=ybCQeGkV-_7JqCYXHj1fPjrQ@mail.gmail.com/
+---
+ drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
+index 8b54fce96844..3b7eb2ad7117 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
+@@ -400,17 +400,11 @@ static int aq_suspend_common(struct device *dev)
+ 
+ static int atl_resume_common(struct device *dev)
+ {
+-	struct pci_dev *pdev = to_pci_dev(dev);
+-	struct aq_nic_s *nic;
++	struct aq_nic_s *nic = pci_get_drvdata(to_pci_dev(dev));
+ 	int ret = 0;
+ 
+-	nic = pci_get_drvdata(pdev);
+-
+ 	rtnl_lock();
+ 
+-	pci_set_power_state(pdev, PCI_D0);
+-	pci_restore_state(pdev);
+-
+ 	if (netif_running(nic->ndev)) {
+ 		ret = aq_nic_init(nic);
+ 		if (ret)
+
+---
+base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+change-id: 20261223-atlantic-net-v4-0fecba25573e
+
+Best regards,
+--  
+Joshua Warren <joshua.s.warren@gmail.com>
+
+
