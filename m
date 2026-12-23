@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021666;
-	b=JfdVRgqZQ2uiqJlKi1L1PZRjvyeVWpQ+6bPc00Rrgcjf9xcNp8YEdX0NRF6+7HSnQoOi
-	 vGN0msJIBty3+jotGFJOWg6F6jzOQTFVDWWZDcrLq+clnqLVherxsycyY9ljoGmwWqCON
-	 jS0wZKl/5+6PK77GrVa6JxeYbYn5I9ECTy+SfHK81PJd930ZwhDhD3ngUeDmvhiOP1eBN
-	 0l5b5YWBOV8GAimHJQ6ejbpgEDs/c4Mj7FD1FS9q3KaEnoaBg/8Wd2oNM3TbOAftsU/eY
-	 21jOAETzc74COBJv/prF1nH3yNbldFmQ3JC256Cr2yRYCNXk2hjYZkm+eAGNPudoREQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021666;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798022042;
+	b=hRCOxBGQnpzUsd+BcnJZ0j9OcdJslg9dKQQAdC0ORELo3hFnVW5GhGT5t5AhrasVsVcd
+	 7IMTXcbJcqvT7pBK8bnNIvIHymjfy5NmSlMRsYeChtq0J6dZ5bNMeLbbSqhASKQQVIumk
+	 fKZQ3Ixczc2pBcSyAiZkA0psnQOM6qk3+nOG5gbacBQjZUu9qo49rWCHJT1YF+PGMHLLG
+	 0ChC7tJtV3Z1iupmwe5kqs3DigbnxMpZoJ+h48oQcudnUbLh2ldrSlgGhMhSGwbrDip6E
+	 F/ygDSb09ih5b25QpSs9hcCpAQ3xF+Apj4ypPfaVVdXlPbeloN+qdXPqGX51c6eeXTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022042;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hRcQFrJz3UNguGFFD3z4DIWSoxhtGqt/m13cJgAN6LA=;
-	b=b3Scy4mN2ffjmGKcTCwIuDjLD8ykS6VlwxOEIJjrGflX6BPtEEf1h7eBiURoQ5W75/P5
-	 jLVQxkjeDZ/80OSQVq9TKxMw7OeyYzBHvDaoudaPN8vX9nD3Pt209qtYbMXZM0C/g75UN
-	 VC3c8eZlgusHKOEfaT9Knjs/Z9XRxSRdTNgHVMn5IKyzoDxrk3RvWgakesn5bPMmk1zJ4
-	 WIuBjP7ShxoRLrwubyajffRZRuai/NMQ6l35EpaVypdbFGuaaxvFnO9I4edowXAAPpnGv
-	 UcmeHVZ/pCQFx6jS05X3e1lI6Nm6vGzACh8K0Qup3n7spAJFzjGVExv85YLiO+1mBuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
+	b=LfdwkL0wd5BuGy/VUW//G022kpOMykvPzZ7wB9F6MdXQ1OzoPYusnH0yvshNt3PpkgxN
+	 InqT9J5txhiq3SqxSdVUwu1lC5hERzYXMhzPDoOZjlm22sPDK0VzKcpbmO7S4ANeooLeO
+	 PUdenBSrfFZooHUosvaTnpUY/0yPGjRswvOI+PgZgzENmclM4TBy2gcz7uE8MYEmN8cq5
+	 vyPYmVvQoB2btnGPhq8/qhNVXYQq2c5H78bV3RK/z5s9RLA0rY9XyE8gEzlP18n25KpBI
+	 grohixh82kgm3JQm+tEhJn2VdP40gG1c8lIQfziCaDrZjEH9DqDtBV+nXUQVQs4Dutw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxsINT53;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRpk8CGT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DAD606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 10:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29DAD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B83B606A336
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 10:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B83B606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxsINT53
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1961708a12.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:27:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRpk8CGT
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1c00498b961so2799301c88.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:34:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798022041; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Uqcw7aCcylqv2WOq2uWUzNKhRRo5bDbt/LwatgBJMf9ZjcSAcpKu80cKm2Qq/dIYCb
+         Ip7O8EtUghNM7th/LoQwBzSZPqVluZStUAk+shHR8z8S27qR3COoji8AUs93T4UAfCSy
+         w/Rtz7x5ImXRtaLO3h5vu+qpFyxZU1Qn3mFHPI5q4q3oFp3joTLyTzMmbk/M9w9XYzD/
+         7/b8J/43ITPEl6G/vCj1V0ybT8649+vmolGyDTRfCAXif6iIyvYwjHHiuPQRHKt51ajn
+         vdNi1dc1DQWzR1BjAmLhzDxfBGwL53o7GfJIXRCddl/7QvQhJjyxWle5reyZZ3cJkIJJ
+         BDXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
+        fh=SG3rzaV2uBA0YhZnmxpnb9l6pqjhjsT43QL806qQOQ0=;
+        b=lnA0nBTwnl0rpdgy3pAtTkF/z5lFDrgNzrJJyhIweWuYKczsEUeOWi7pICuivBSWWB
+         JZgubQ4jnk6Fq+bR/CGNG1OWGEjo7uzbKDw9Br6eWDIiNb1GNJg+Gwfe/FceNu5Mr0/b
+         RRvlDUF83upR06rvodQvKrcKxfoQIFQ3jsFCRXHO6RXvTBTkDnu6CBlm10kvjQFZ85cH
+         7J0duKp9sXxuUnJRcGNOgk0dIDjIcedqXgZJxuKvOUO68Y69N2L1OissI3XMTVyAri/e
+         smOJPd3rLLFdth1SmOshkyDRFbenYcsL1OVADWBsyAvKp/2ujTZ7o2HMfw5XHmqI35fA
+         Tpcg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798021664; x=1798626464; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hRcQFrJz3UNguGFFD3z4DIWSoxhtGqt/m13cJgAN6LA=;
-        b=MxsINT53rp4uAx5aLL1sgKkGGD/D0rRZZjBxuQs+OdIv0SARoMx0Ej0A6gBOLIKtNQ
-         NTrvBeq2Y0XcuIRnmf4Whm1xkvlvcN73B4N1TE3CxW+VCN+M9gQX6bS4bkLVN5M9L/Cc
-         CrIOIOEBPeBb4lvAD3WrbExAEwp9TrDBYzskzyABX/JDt6SVNee67cMAjQtqZNahHC/Y
-         aKTrNkVPaEE1xa2L1bNHprouvWS3BdD1o5pq4SuVNnpw+SYipgQwVCK+MtYpjKYgttd1
-         ch00GtxcnZX5cHoHXX6OnbODI1j9P5LuFqtaP8kQH5t3o9ZfJNQ/HznOvHGTec9+HIlG
-         M+QQ==
+        d=gmail.com; s=20260707; t=1798022041; x=1798626841; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
+        b=GRpk8CGT7ITqghcMW7xgjRy6pU2FhxLCX1XMBnv1XpaFvjs/PvKrgLx21a+AXroUpp
+         zMV3tJ+/n4HdJnls4PaClrFrX1f8pfO1Vyui/zwH0ngw7mQGnJqc0nT2TF9DfZapKcA/
+         hU1z5lGRdw1sbmjdYQJQRNAbzM6D47TrayKdxKvu8VXrUXovFRC/+O//epXRoxd8dIsw
+         QEw1Pe6Le5ejNHw9JQX66CZJsEFrpU7Wvt+rRu0XcDEtxsL/3poa658+ju5/llzX38wr
+         iNxf+cvix88zmwhgdoQvejxUx5C4nkWfHiNHczjuDreKQTIcdXjihiIjjrA/Wq8WjfhW
+         LjNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021664; x=1798626464;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hRcQFrJz3UNguGFFD3z4DIWSoxhtGqt/m13cJgAN6LA=;
-        b=tEZMPknSJGzQfvicdBrQfXnrRQKQHHEcuo0D3lHMO3kscXqClqs5ggfJ123ALsa8fR
-         8jXH+hDDjkMwdm6D2VSp92wPSikliCcHC+OpJsoPu9eFHL23i0ML7Vn4iQ33VYkJOoqy
-         9nRkvrh32YrxL6OtYienXIXD7QAkrl2ufaqu0frsSTnn3z7y2Jt7CuJN4Hk4LeXeahyh
-         zT6+NyG8CNpudD7mjhjv8rdZsBPon3Xxm24HRlQUT1aS1EVj+rwblXG//qpf15kmCS43
-         Vwt+e+LONOmgpzJen4YWNo3+8FQtYWlcChTIcMH+93jGO/1KrW+b3u+JknWM9zGwkM6o
-         hFuw==
-X-Forwarded-Encrypted: i=1; AL+hErF73vmvMiy/+i26pY9r0LeFJePCWl9phJKBMiYfNuiLrFwYRPV3OoEznRuAB2PEwEvRWwWtI2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu/ufB+6wXmgbYP9oL3NXESzI2Uq2ppCzSZ85pD/3TnbqNqshW
-	ss88LttppwNCq6SJH+aFjqFgDCwrnYm//4lK+X6ftuNN9TFKFOJYtsYa
-X-Gm-Gg: AZFdTZchkZ7aAwHyz/dp0jMSUoEu4RynPl014nWirZwKMomku9MM0bJXPMcAGKlvRm/
-	pgwucEhXlaJerbIOhpVO+vqdTbKVCEsXE0Jl4JW6N3C6VbikmGQZrpWvnXaNwJpL7XlBbR/f3uD
-	Hwp4ZMLMQ0piuLXjqwlwetkGxAGZlHTB58YfsyY15Yv/D/ezdwxH1hdRF/HMtcgGvhVOLoezj6s
-	tsz71UXnY103KbzfnrN6d3PYAtQw8MdUE+x6cFb7FJfol2+3in7l51RZFUUe5gqE0g/8lcBdO4V
-	19MSV4Bz1xluxK9gn0paScVnQ6nvLRD8ihnC6cxC9u3dn3RZX60Glxa5cXMVEQIja58wpNuUUxG
-	88JHGSCs743WLrLLLlruA6cDFOmNzzvLI0QUce/OlAjCLmzxxXWVxStAs6r8H2sAyTr1dyOnq0b
-	qDWNWxnDOHR/2FDvJ6HOkDuM4wZmwUO75j6JFqB7dGZi6zEryWFSVf30XcFg0ABL5U8RhRhoC9F
-	50Lmmn9BNj5vvFK9gq3MulObyhzHfRWc7fFfd7Zm6NZY3JKgL8weO1nHBP9VTWHq++fQBIWlqSx
-	l2UGsRAyCAMR6VO+dkmUgYTt4fTDyo3KDOeZjskxX+5mrXGKshrBAf4S1fF0zQ==
-X-Received: by 2002:a05:6402:4145:b0:6ba:4ca9:86b7 with SMTP id 4fb4d7f45d1cf-6d2ffabd41cmr3154721a12.21.1798021664440;
-        Wed, 23 Dec 2026 02:27:44 -0800 (PST)
-Received: from theodors-laptop.. ([5.255.118.7])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce44824a0csm3474125a12.20.2026.12.23.02.27.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:27:43 -0800 (PST)
-From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	wireguard@lists.zx2c4.com,
-	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-Subject: [PATCH net v3] net: free core-allocated per-cpu stats after priv_destructor()
-Date: Wed, 23 Dec 2026 13:27:25 +0300
-Message-Id: <20261223102725.383490-1-theodorlarionov@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1798022041; x=1798626841;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
+        b=S49wuJJf/kWka55eN2cm1/BDL+SMIFyB4kSENlSFFrqw4Dm+6wm06fWrPL2rnzDJgA
+         9ib486FLiw7Gexf3gqg84WbOEi497j4BZy+nn6DnXP1bMhu0IIiKv4hH1qtRd+RWxqWT
+         4IYKS4FLCbFzaKK8FpESfuTL1iazopVOwoEtMAc1B+YcYJ5HbtSvzLtBS+zV34xoGBpu
+         ndLbXr9ITBpY7RJy9ihGm8fUKVFUvPezsjCGiILYLJV/G8UxoSqmAxzgL+udpMm5pC+p
+         Ozh4J4uRiFpdz6UsMWycS8C0B5Pa2VEJKZEDMKkvnBd2IUN4m5wncrnfPdiQTU7ElJd9
+         +fAg==
+X-Gm-Message-State: AB4q+uGJAcIZyeWqi1b2ci6ATe06noVERuKw2n1Kb9TQooPt2mr7Xytw
+	bDqUyhObwOeusub1CyyIqlMw63Ly81AWmswfjskvjbJkEvfyQewLiB4qimUz2ZumdHAyUu08GqP
+	X8EPyQbGa9nLrsD8C7XqnTY+PNY4UHhLu7mz69IU=
+X-Gm-Gg: AZFdTZfpFceo1jkHejtBuuUi32HEqwiG9cMlULmXpawWgacIQMokakBcnOXJH/XBlrp
+	GHzbpcAkwlmyAoAkvARvZb8O658RPQQXMDzblovsI9vC10ExEMme6Uw1QxJ7CMscGhbXMTYJ0In
+	G4t/k01OXWqEHQ15xDAdc238tYZZKgW8nRp3I/lNYmjjHZ+flhSs/Rqqxs4+DQapkPaQivoLsIX
+	LZWCbfDtm8F2o6XzF9Za93KHVpA99KEof9RNtjoOqpvAqFWyGOIUTXI1xOVPMwzANti9nIDHrhC
+	v+pZW/R/EE9GbrEHm7vaOKKBDttgXwLEIwDSWRSJ+/q/I1mQzISu2oYgSqWRDuBEKfZJ846ew4X
+	1mYFiSTSmMSsTolaw1YzI6OynchYMpwluUPjRItwaQIvN80pAGp7Vg/rGegyASoay7A94leWMqz
+	vXPAPB8UrHwS/ukIMXmgxObYN5TQ==
+X-Received: by 2002:a05:701a:cc81:20b0:1b6:1ed4:a11 with SMTP id
+ a92af1059eb24-1c9b94db820mr4544483c88.28.1798022041110; Wed, 23 Dec 2026
+ 02:34:01 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 23 Dec 2026 04:34:00 -0600
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,82 +103,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 04:34:00 -0600
+X-Gm-Features: Aa3M54plsVQd93UBdPCEcRrAQdATgtrwFAzmzADvdB-fZMTeWpHYM9j3IoJLySI
+Message-ID: <CA+TLk-7m307apoFun8-3W6y0zs=wkstf5fSDLymD_JR6rm7pjQ@mail.gmail.com>
+Subject: [PATCH net v4] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+To: netdev@vger.kernel.org
+Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-netdev_run_todo() frees the core-allocated per-cpu stats before calling
-dev->priv_destructor(). A driver that only quiesces its datapath in the
-destructor can still update the stats in between.
+cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-WireGuard does that since commit db2952dfbdf1 ("wireguard: device:
-leverage core stats allocator"): the handshake workers and the peer
-NAPI instances are only stopped in wg_destruct(), so update_rx_stats()
-can write to the freed per-cpu area. This use-after-free corrupts
-whatever gets allocated there next, e.g. a fib6 route cache:
+get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
+locations until the caller's array is full.  rule_cnt is the array
+capacity on entry, not the number of filters installed on the port.
 
-  KASAN: null-ptr-deref in range [0x0000000000000118-0x000000000000011f]
-  RIP: 0010:__fib6_drop_pcpu_from.part.0+0x103/0x310
+The old loop incremented index unconditionally and ignored every error
+from cxgb4_ntuple_get_filter().  Past the end of the filter table the
+helper returns -ERANGE, count never grows, and the loop keeps running
+with RTNL held.  The command is available to unprivileged users, so a
+caller that passes a rule_cnt larger than the port's filter count can
+stall the kernel on a cxgb4 port.
 
-Free the stats after priv_destructor(). The device is still pinned by
-the kobject reference dropped at the end of the loop, so this is fine
-even when the destructor calls free_netdev(). No destructor frees these
-stats itself.
+adap->ethtool_filters is also dereferenced without a check.  It stays
+NULL when init_one() takes the fw_attach_fail path, when tid_init()
+fails, or when cxgb4_init_ethtool_filters() fails, while the port
+netdevs remain registered.  A plain "ethtool -n ethX" from an
+unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
+ETHTOOL_GRXCLSRLALL.
 
-Fixes: 34d21de99cea ("net: Move {l,t,d}stats allocation to core and convert veth & vrf")
-Fixes: db2952dfbdf1 ("wireguard: device: leverage core stats allocator")
-Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Walk the filter table once, bounded by nentries.  Skip empty slots
+(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
+CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
+so a device that is going down does not report an empty list as
+complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
+truncated list is not reported as complete either.  Do not dereference
+a filter table that failed to initialize.
+
+Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
 Cc: stable@vger.kernel.org
-Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+
 ---
-Found with a custom syzkaller-based fuzzer.
+v4:
+ - resend; no code change.  v3 could not be parsed because one
+   changelog line started with the word "diff", which a patch splitter
+   took for the beginning of the patch
 
 v3:
-  - free the stats in the core; the wg_stop() quiesce in v2 left
-    packets on peer->rx_queue after napi_disable()
-  - v2: https://lore.kernel.org/netdev/20261215075220.973519-1-theodorlarionov@gmail.com/
+ - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
+   device that is going down cannot report an empty list as complete
+ - describe the unprivileged NULL pointer dereference in the message
+ - correct the testing note; the subject now covers both fixes
+
 v2:
-  - cancel the handshake workers; v1 flushed the freezable workqueue
-    under RTNL
-  - napi_disable()/napi_enable(); napi_synchronize() is a no-op on !SMP
-  - v1: https://lore.kernel.org/netdev/20261209100126.123746-1-theodorlarionov@gmail.com/
+ - propagate errors other than -ENOENT instead of ignoring them
+ - return -EMSGSIZE when the caller's buffer is too small
+ - align From and Signed-off-by on the sending identity
 
-Possibly related syzbot reports:
-  general protection fault in __fib6_drop_pcpu_from (6)
-  https://syzkaller.appspot.com/bug?extid=1e7754bbf472315fa1e2
-  general protection fault in __fib6_drop_pcpu_from (7)
-  https://syzkaller.appspot.com/bug?id=2faf8b62933cd4c2221c6e1babc5cc0a2f3c00b5
-  general protection fault in __fib6_drop_pcpu_from (8)
-  https://syzkaller.appspot.com/bug?id=720b4a284d4d0cd43e38c0b918c21038cf8b5b70
-  general protection fault in dst_dev_put (7)
-  https://syzkaller.appspot.com/bug?id=780f554e4d489bd0205400f9fcfcd4f3d7b4e5ea
-  general protection fault in dst_dev_put (8)
-  https://syzkaller.appspot.com/bug?id=ac1d140e92ae45461c3d66eae7bb4df980be0d7b
-  general protection fault in wg_packet_receive
-  https://syzkaller.appspot.com/bug?id=508816a33dbf17dd721533884e51359373912e81
-  general protection fault in wg_packet_send_staged_packets
-  https://syzkaller.appspot.com/bug?extid=74b619ee17a93629f02c
-  general protection fault in get_work_pool (2)
-  https://syzkaller.appspot.com/bug?id=de35c5142a1ab96aa894e0e461a74cff9ea38c5a
-  general protection fault in get_work_pool (3)
-  https://syzkaller.appspot.com/bug?extid=4e0017337d722bcb26a9
+Correction to the v1 note: the hunk context only exists after
+8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
+ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so the
+change does not apply to v5.15; stable backports will need a rebased
+version.  v3 was checked with patch --dry-run against the
+cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
+built here.  No cxgb4 hardware is available, so the hang and the oops
+are verified by code inspection only.
 
- net/core/dev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c28fc8e415ed..2b56dfa5170b 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -12183,9 +12183,9 @@ void netdev_run_todo(void)
- 
- 		netdev_name_node_alt_flush(dev);
- 		netdev_name_node_free(dev->name_node);
--		netdev_do_free_pcpu_stats(dev);
- 		if (dev->priv_destructor)
- 			dev->priv_destructor(dev);
-+		netdev_do_free_pcpu_stats(dev);
- 		if (dev->needs_free_netdev)
- 			free_netdev(dev);
- 
--- 
-2.34.1
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index c72c0bcd45c80..320f791292534 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -1801,19 +1801,31 @@
 
+ 	switch (info->cmd) {
+ 	case ETHTOOL_GRXCLSRLCNT:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->rule_cnt =
+ 		       adap->ethtool_filters->port[pi->port_id].in_use;
+ 		return 0;
+ 	case ETHTOOL_GRXCLSRULE:
+ 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+ 	case ETHTOOL_GRXCLSRLALL:
++		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
++			return -EAGAIN;
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->data = adap->ethtool_filters->nentries;
+-		while (count < info->rule_cnt) {
++		if (adap->ethtool_filters->port[pi->port_id].in_use >
++		    info->rule_cnt)
++			return -EMSGSIZE;
++		for (index = 0; index < adap->ethtool_filters->nentries &&
++		     count < info->rule_cnt; index++) {
+ 			ret = cxgb4_ntuple_get_filter(dev, info, index);
+ 			if (!ret)
+ 				rules[count++] = index;
+-			index++;
++			else if (ret != -ENOENT)
++				return ret;
+ 		}
++		info->rule_cnt = count;
+ 		return 0;
+ 	}
