@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797990400;
-	b=qIV2noxtrGTM+56XGT4uwCHf6WtwUcrHgr6kFFhIPlH7DmUIL2JfMPkTh7xDGZcOsNRq
-	 yEf6yuGUPLydPdeYOVlbpm2eaPC8lM1MPtcZ9xolOtAo9/iMpk5cF/63+ztY5UwSFSDcF
-	 TkA8DuqJQEMW7zNkAt+2IiNVzsAPDmK3me0gmwRta6BBaQC7CScfngk64YhxXsJF62CvB
-	 /L1sBCNtnoLaqi/AdEiosYfxfLyxcTgqKMY2Zu0MfiDySQR3B4TBcF6zVsfrjBy5hF4ED
-	 FAgDltHQok5AmkLZ+kq6OOFysjYSnapBhf5eCLSTVEpmInWhRkdpwwZCoH/BHKxjwFg==
+	t=1797990693;
+	b=2D/rwgMLnxxmiBjn8L+QEbqpvXJNugA3PPzMOtCSqM7E40mMhtypyMqlqZVN5FY9Kg8n
+	 Bzm7g+/yHAB+J9bacbsYeFe8dDyBrueEqc/AuaY0cbuiHdO5oocJxBaJ0CyicB+YlCU9y
+	 gniTLzwBk8Vb9J65kfM9fj/sC32e5mh6Tr6whq+zEzT3+TaIHeYReEUs1UHELyCVwNcVr
+	 YwIC77pGNMECu6ihJjpJsWWgH2bQKE1T30K5RPOBA68Y2+krl+CxJ0vM/LyNl/X0L6BaB
+	 vsCAp9X7+yhv45BypuxuP72RPdb+o6tydIB5w1ZOIxOWIWyTEsS7RtpUd4Bd8vpJCpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797990400;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zbJ2aNjHECK6YLAD+wKqlu+JNBZQwHqjY4zwS9LfCys=;
-	b=XxwbsyIRZXb0/SLADiiefaUp7hnnxOcTqtq86vCXNujx+P2yYAVG3t4x2d857LmeWQhT
-	 qXNl949WtEZG6jY77XQYOD0BP1e+KcduBl5C4KlWV/nYeG5S4+en8/+2mLFq0WwwKYLA2
-	 NLuGC5wquWe/a2vaoGhWt+LEzlqW4e63nspoZZNmEJ/J1eozSywqlUgdKxtvI3xZp0fGr
-	 fPYV1nxVlqRFL7T9W9BD9Wms79EyOZevyHddm2bnF9KJphxz6BT5YMOHR+zJZEzJNg5Ga
-	 qA9xYIStJ7vUhtTcM3opNX4mqMYuEbdN385qcSRw8OQPwp2dsJBRWaB5P73PaJwKSMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990693;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LnyAUkMpqVdFWhvc6zfla1MCmxUROi/qhAOJlxsPVHA=;
+	b=DhB/AFTEa4mswKYdh2bgLVf+JhXh/Kjcm6Vo+DViOgm8aqFAx9j6yAocttgWhZCUaW2u
+	 stkwPaD1ymnM7WcF0fWsbq0MXYhpYnsAjh4qdJIW3HC9B/hyH/ZDPxXw06hwVzM0vSB8E
+	 2nOq3kXRw79X5VC3nmAXp8s+yTRxns7zKSaArr66uB/WDpyQX5vvJYHoWVscyUWiKFp++
+	 yzPF/01kVZlgnL5TqfoL6oDeytJDPyrNAuAyPoBRc4klpwv9NCc+fTw4zA6rREqvqDBaF
+	 CIuiJSLhWdiDVRBhY8tu79VRMsnqab+BP7/7913C3eJxRcH2FzAAv2ZGlN4g03I9VjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQFaKQQs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F1Rv5FPM;
+	arc=none smtp.remote-ip=91.218.175.189
+Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771AC606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18B9606A334
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18B9606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQFaKQQs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0061F000D9;
-	Wed, 23 Dec 2026 01:46:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797990400;
-	bh=zbJ2aNjHECK6YLAD+wKqlu+JNBZQwHqjY4zwS9LfCys=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LQFaKQQsYCgIPoWrkA2eXube6/gHkotrbcM3Hf8ANxnWz/MQgIowqkc6sO+FUyaNz
-	 l1JET6rzwPrUygiNOT8CeT7Fss2ZEwZqKDAz5Oixzci35n7JhsCpnSYKhIk2GNG930
-	 k1ICoiACQH0YkBmHs554pR97onvuI0cQp1h65jo5KSmzZTYOCmbidWIwpzjenPnyBZ
-	 Xxasqi3MwLpqhWCq9p4Wv5Ip/S5dSor3M8ERUI4wHrAYjmrvdTgtlLFchjYB8dT1G7
-	 +NcjiUm22wWPuqqLe3Uglxt1IdUHqaHglmLyOy/ViRuKLD7XMNiyG6VkKM7+FqdLwn
-	 ne8qk9BLXbcuw==
-Subject: Re: [PATCH net] octeontx2-af: npc: Fix lock order in the read base
- steer rule handlers
-From: netdev-bot+sashiko@kernel.org
-To: sashal@kernel.org
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hkelam@marvell.com,
- netdev@vger.kernel.org
-Date: Wed, 23 Dec 2026 01:46:39 +0000
-Message-ID: <179799039908.179043.11110292113084576246@kernel.org>
-In-Reply-To: <20261218164823.3544575-1-sashal@kernel.org>
-References: <20261218164823.3544575-1-sashal@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F1Rv5FPM
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vyF0vrfCUImQ/q11XsIimHKtjStpyBFUb5yz8zaw45E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797990689; v=1; x=1798595489;
+ b=F1Rv5FPMO7OMy4/a5OpPlSgR0M29sfZF9czQRXtedjw0IKGXACXQCrNRQbwxQtzZ6olj7nYR
+ MfaJ0s/3k/vxuo4aUEPTeGhFeBh1x4JHyPkb4/eCA1ZrQI+5bVp2snkF+/B4ShaQPZomzTM+Nmw
+ 8RVy6OBG70PEpjxagJs6me5U=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 7db4f925f04a0103;
+	Wed, 23 Dec 2026 01:51:29 +0000
+X-Mizu-Trace-ID: 7db4f925f04a0103
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 09:51:16 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	co+f777b57e052ecd7e@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH net] vxlan: cap the headroom inherited from the lower
+ device
+Message-ID: <aysoyyisTZm50a0n@fedora>
+References: <20261222001522.2075833-1-xmei5@asu.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,157 +68,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222001522.2075833-1-xmei5@asu.edu>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 (1) · Low: 0 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but in
-  rvu_mbox_handler_npc_cn20k_read_base_steer_rule() (cn20k/npc.c:1551)…
-- [Low] This problem wasn't introduced by this patch, but both
-  read_base_steer_rule handlers use a nixlf value from nix_get_nixlf()…
-
---
-
-octeontx2-af: npc: Fix lock order in the read base steer rule handlers
-
-This patch moves the nix_get_nixlf() lookup ahead of mutex_lock(&mcam->lock)
-in rvu_mbox_handler_npc_read_base_steer_rule() and its cn20k twin. The aim
-is to avoid an AB-BA deadlock with rvu_detach_rsrcs(), which holds rsrc_lock
-while taking mcam->lock. A lookup error is now returned only when no steering
-rule targets the VF.
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-> index 6cd17ab68ee69..a7db97a3c428f 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-
-[ ... ]
-
-> @@ -1535,9 +1538,9 @@ int rvu_mbox_handler_npc_cn20k_read_base_steer_rule(struct rvu *rvu,
->  			goto read_entry;
->  	}
+Hi Xiang,
+On Mon, Dec 21, 2026 at 05:15:22PM -0700, Xiang Mei wrote:
+> vxlan_config_apply() inherits the lower device's headroom without a bound.
+> Stacking vxlan on vxlan is limited by MAX_NEST_DEV, but a bridge moves the
+> value sideways: it pushes the largest port headroom onto every port, and
+> veth mirrors it onto both ends of the pair.  A vxlan created on an enslaved
+> veth and then enslaved to the same bridge therefore feeds its own lower
+> device, so needed_headroom grows a fixed step per round with no nesting.
+> 
+> Once it approaches 65535 the 16-bit skb header offsets can no longer hold
+> the reserve it asks for.  skb_reset_mac_header() and
+> skb_reset_network_header() then truncate silently: packet_rcv() pushes
+> 64 KiB of unwritten skb headroom to an AF_PACKET reader, and
+> neigh_resolve_output() passes a negative skb_network_offset() to
+> __skb_pull(), whose unsigned int length advances skb->data ~4 GiB before
+> eth_header() dereferences it.
+> 
+> Cap the inherited value with ip_tunnel_limit_headroom(), which already
+> guards the same computation in ip_tunnel_bind_dev(),
+> ipip6_tunnel_bind_dev() and ip6_tnl_link_config(), and widen the
+> accumulator so the sum cannot wrap before the cap applies.  The hint need
+> not be exact: vxlan_build_skb() already calls skb_cow_head() with the
+> headroom each packet requires.
+> 
+>   BUG: unable to handle page fault for address: ffffed102543c001
+>   #PF: supervisor read access in kernel mode
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc6+ #32
+>   RIP: 0010:eth_header (net/ethernet/eth.c:86)
+>   Call Trace:
+>    <IRQ>
+>    neigh_resolve_output (net/core/neighbour.c:1632)
+>    ip_finish_output2 (net/ipv4/ip_output.c:236)
+>    __ip_finish_output (net/ipv4/ip_output.c:296)
+>    ip_finish_output (net/ipv4/ip_output.c:324)
+>    ip_output (net/ipv4/ip_output.c:437)
+>    ip_local_out (net/ipv4/ip_output.c:131)
+>    igmp_ifc_timer_expire (net/ipv4/igmp.c:870)
+>    call_timer_fn (kernel/time/timer.c:1749)
+>    __run_timers (kernel/time/timer.c:2375)
+>    run_timer_softirq (kernel/time/timer.c:2406)
+>    handle_softirqs (kernel/softirq.c:669)
+>    __irq_exit_rcu (kernel/softirq.c:786)
+>    sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+>    </IRQ>
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 0a35dc41fea6 ("vxlan: Add needed_headroom for lower device")
+> Reported-by: co+f777b57e052ecd7e@bugs.sh
+> Signed-off-by: Xiang Mei <xmei5@asu.edu>
+> ---
+>  drivers/net/vxlan/vxlan_core.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+> index d11028b37472..d3e219d8104e 100644
+> --- a/drivers/net/vxlan/vxlan_core.c
+> +++ b/drivers/net/vxlan/vxlan_core.c
+> @@ -4020,7 +4020,7 @@ static void vxlan_config_apply(struct net_device *dev,
+>  			       bool changelink, bool lowerdev_changed)
+>  {
+>  	struct vxlan_dev *vxlan = netdev_priv(dev);
+> -	unsigned short needed_headroom = ETH_HLEN;
+> +	unsigned int needed_headroom = ETH_HLEN;
+>  	struct vxlan_config *old_cfg;
+>  	int max_mtu = ETH_MAX_MTU;
+>  	u32 flags = new_cfg->flags;
+> @@ -4061,7 +4061,7 @@ static void vxlan_config_apply(struct net_device *dev,
+>  	if (flags & VXLAN_F_COLLECT_METADATA)
+>  		flags |= VXLAN_F_IPV6;
+>  	needed_headroom += vxlan_headroom(flags);
+> -	dev->needed_headroom = needed_headroom;
+> +	dev->needed_headroom = ip_tunnel_limit_headroom(needed_headroom);
 >  
-> -	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
-> -	if (rc < 0) {
-> +	if (lf_rc < 0) {
->  		mutex_unlock(&mcam->lock);
-> +		rc = lf_rc;
->  		goto out;
->  	}
->  
+>  	old_cfg = rtnl_dereference(vxlan->cfg);
+>  	rcu_assign_pointer(vxlan->cfg, new_cfg);
+> -- 
+> 2.43.0
+> 
 
-[Severity: Medium]
-This is a pre-existing issue, but a little further down in
-rvu_mbox_handler_npc_cn20k_read_base_steer_rule(), the index < 0 path
-returns with rc still 0:
-
-	index = npc_get_nixlf_mcam_index(mcam, pcifunc, nixlf, rl_type);
-	if (index < 0) {
-		mutex_unlock(&mcam->lock);
-		goto out;
-	}
-
-Would the VF then treat an rsp->entry that was never filled in as a valid
-base rule?
-
-The non-cn20k rvu_mbox_handler_npc_read_base_steer_rule() sets
-rc = NIX_AF_ERR_AF_LF_INVALID for the same condition. On cn20k this path
-seems reachable when npc_cn20k_dft_rules_idx_get() finds no default rule
-registered for the VF.
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-> index 7fadd0e1329cb..1285928ec96e4 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-
-[ ... ]
-
-> @@ -4352,6 +4353,9 @@ int rvu_mbox_handler_npc_read_base_steer_rule(struct rvu *rvu,
->  		goto out;
->  	}
->  
-> +	/* nix_get_nixlf() takes rsrc_lock, which nests outside mcam->lock */
-
-[Severity: High]
-Does the rest of the driver follow this ordering? The NPC MCAM write path
-still seems to take rsrc_lock while it holds mcam->lock:
-
-rvu_mbox_handler_npc_mcam_write_entry()
-  mutex_lock(&mcam->lock)
-  npc_config_mcam_entry()
-    npc_fixup_vf_rule()
-      npc_get_default_entry_action()
-        nix_get_nixlf()
-          rvu_get_lf()
-            mutex_lock(&rvu->rsrc_lock)
-
-rvu_mbox_handler_npc_mcam_alloc_and_write_entry() reaches the same chain
-through npc_config_mcam_entry().
-
-npc_fixup_vf_rule() calls npc_get_default_entry_action() when the owner is
-a PF, the target is a non-LBK VF, the entry is not a user ntuple rule, and
-the action op is NIX_RX_ACTION_DEFAULT:
-
-	/* AF modifies given action iff PF/VF has requested for it */
-	if ((entry->action & 0xFULL) != NIX_RX_ACTION_DEFAULT)
-		return;
-
-	/* copy VF default entry action to the VF mcam entry */
-	rx_action = npc_get_default_entry_action(rvu, mcam, blkaddr,
-						 target_func);
-
-rvu_detach_rsrcs() takes the locks in the opposite order. It holds rsrc_lock
-while rvu_detach_block()->rvu_npc_clear_ucast_entry() or
-npc_cn20k_dft_rules_free() takes mcam->lock.
-
-Suppose a PF sends NPC_MCAM_WRITE_ENTRY with a DEFAULT action for one of its
-VFs while any function is being detached or FLR'd. Can that still deadlock
-the AF in the way the commit message describes? The mbox work and the FLR
-work run on separate workqueues, so the two can run at the same time.
-
-Would a complete fix also need to cover
-npc_fixup_vf_rule()->npc_get_default_entry_action(), or remove the
-rsrc_lock -> mcam->lock edge from the detach path?
-
-> +	lf_rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but nixlf comes from
-rvu_get_lf(), and rvu_get_lf() drops rsrc_lock before it returns:
-
-	mutex_lock(&rvu->rsrc_lock);
-	for (lf = 0; lf < block->lf.max; lf++) {
-		if (block->fn_map[lf] == pcifunc) {
-			if (slot == match) {
-				mutex_unlock(&rvu->rsrc_lock);
-				return lf;
-
-nixlf is then used under mcam->lock to compute the reserved ucast index
-through npc_get_nixlf_mcam_index(). mcam->lock does not stop the NIX LF
-from being detached and given to another function.
-
-If the requesting VF's LF is detached (for example by FLR) and another
-function attaches it in that window, could the VF read back the other
-function's default unicast entry?
-
-The cn20k handler and rvu_mbox_handler_npc_read_default_rule() use the same
-lookup-then-use pattern.
-
->  	/* Find the pkt steering rule installed by PF to this VF */
->  	mutex_lock(&mcam->lock);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218164823.3544575-1-sashal%40kernel.org
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
