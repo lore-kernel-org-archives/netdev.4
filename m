@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983695;
-	b=pDcHRZNuJpEL0G/XWGtXZhkk3qHdx0J0k4Y+/r6uqZyeG7YMHz7RN3HlkYK86MqhRxDV
-	 2gc45WWAoYH1at6xzDrwGe6+Yp1zpiYV20ZPJB6CA6GOalsodyIILSW7i2eEk3uDZrQ3G
-	 vxr65L15cGtFVS99YMsbnHjq36ex0XX8mg+Uf/aX/n4b+ko+qAZQZEE/2X3dmTdhdJwqv
-	 bZKwYRfP8kWNv8Fc9v/NgpC8j1Ey4jH9HeFNMfjm4ejWyPEyX6DtTRrs6AdhHqp3j8VSA
-	 3QtYdLAkPpwOfm1ebm+0+vhHPbDhCjNda2lkOFJfaYicWqNLzOc00pA/TZbaECehzCg==
+	t=1797984007;
+	b=nJ9gDtrrtekyuI2G+lR1Jz+kysNNasE91aa13SbHKntSv+THLlO1cMfCIEAErQUyBth+
+	 HniUHZ5+3argQTn0zwknzXRzksET442MINy3Ib5PjovQuSAnFXuwR4v3pIliYqOqx7oR2
+	 r9RhJcvRiMNSdy45QNjkHPEVtupEQi+GwHxuPtygvEDtA74IR7VDopFht8USB60/X4ljO
+	 M3npOOz761xbfJXvxQPE3+vux9gp2ZkHMODee899INwjwv8hFTwNWqJ3iEkVVYZBYj663
+	 /B3NdOsUtAdFRsfkk7hM/FbCXlSRXJLmxVWpjKfpnB9JacvM/zQjBywD02d44L/g/mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983695;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4C43DACcSRcB0y3IC/8Jg065PsXSpa81jsi9atVlS60=;
-	b=5nEyHGGsAuLATSxg1l+yddd0Z5/YplCWp3FZn48gRyI6ecQ0KlXIyfM8dCuRq4wLvRyO
-	 Tk4iASBSWPFh1ijuAWjJkoKoluJ28eDcU3gBgARkV7v4T5Z8z4WPBSp0A07dFeFY4+v7x
-	 EhgqDguG4tMA4tn3i+mzuFBn5XXOMyumbwxqf1X2IyNrcqaOYGt0/LqsnzwihTyge5S18
-	 Q1drzE7Xc1hZ+p1ljKQFif60hnYz5gqh3R0WIv3WnVpNtwXuvWyPb+GXSBmYGz7ODV/VM
-	 sH7gu4QB7LiOrsLsR9jvSKtfSSUP8Awuuq5OQbrm+h7ifTQIom6tPkMgWC9ab+Jl8TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=DVGby3zJsyq6FfegogYBphyOAd2OZsWE6W8gActaDh8=;
+	b=G3TsER+wy74W6MWpDjcgSO2J9YT4Jqxo0Jh1YbsWycL4BsioSHTEOpVoujwpGA4s+Ht8
+	 epa0EUDgXnhsa3V6JuGUYQb3octAN9iIre+aIwfks27Z6VxPBcZlVFf5uhXlQYYIzC6QM
+	 36v1LbLqbODyHJZGdyrtmHcSERLb7OwsN4mFXGw59bYHztHMvcvGtcIpuWp6rb4gseHxV
+	 SyFeVaStdE2pGSdpYhz01EQKlC+FAofdDSLj/4PDrATY4jqOOh/qPlmJ3OvkONZASELUJ
+	 Ush/PssUvakXA/gB+L9LEeizqYoUZ1wE+AXJPz8FpUgCRkxvsRuK3CxocWXAPsVAefg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aygiaje3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn7Uxdcj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C53D606A31A;
-	Tue, 22 Dec 2026 23:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6455606A33C;
+	Wed, 23 Dec 2026 00:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aygiaje3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFFF01F000D9;
-	Tue, 22 Dec 2026 23:54:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn7Uxdcj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475B71F000D9;
+	Wed, 23 Dec 2026 00:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983694;
-	bh=4C43DACcSRcB0y3IC/8Jg065PsXSpa81jsi9atVlS60=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Aygiaje3NO7rzs0sBOTAlaUhiT0LLYgLI5oHbUosXZoyyD6PTFwtqwl3lLucdlxIz
-	 ucKJLy0/q0wP4Db7Us7EtyN6Y7SiFWI/trICbYaDiEYnRIq0/OOKdLrazrGj8Pk++6
-	 mNSmkG8nNcIAnzdcQuaPKfmfaCe1E68fSnhchYwuwq6AY2qyQZRLkjy35vhGGy04k1
-	 Gn06bKoLIg+a0QHKxSRxLQI7t7zcBkjO38FfYmO1VYGjYZ8Mwrwv+tzh7LczLx8Jhf
-	 TukpkmDVK1dWxAmlC4Jt0WndZJ254V+46fz/2NrIGbMW3Pz72i89najgSRXs4KHWL3
-	 Wpqj8xFBMhw0Q==
-Date: Tue, 22 Dec 2026 15:54:53 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Hanyang Zhou <justiceupholdyqm@gmail.com>
-Cc: netdev@vger.kernel.org, Potnuri Bharat Teja <bharat@chelsio.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v3] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk
- and NULL deref
-Message-ID: <20261222155453.4a022126@kernel.org>
-In-Reply-To: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
-References: <CA+TLk-6xLtn=O2+pTAEgXi4sgYFfnamd0YNdZ4sfHpjO_CgZ6w@mail.gmail.com>
+	s=k20260515; t=1797984007;
+	bh=DVGby3zJsyq6FfegogYBphyOAd2OZsWE6W8gActaDh8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=bn7UxdcjcTVFitFUTIpZ/zi9x36BOv+9FsLpTRsp6iTF1ZH6JbWp0KkKzPo81RCy6
+	 lN+0sucT7ApItzP8J+Pq3VySjEvnhXJ4q6GktAA7A99TYatVRfZj62cniUuvV/qPaK
+	 S/LxU9m33wf5jc0M+f/gXhz2BcT7XCdHsJBTb8k+aW4tcT9EQC4IBCq9eSPALXw0qh
+	 lkBwZdRmke6pYXaR/d3Kc3eB3bkZKc5mkoBn1C8BV4nZniuwVXzUqZkCpuTgpJhLzC
+	 jTh1uTpCOQ6xsV4k2UIIVCgc60c+2X1LdQwgHVHFif3+GXA5BiAJb7j3mtc9KygrGm
+	 GNcJJJlzVVg2Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32ACF3808236;
+	Wed, 23 Dec 2026 00:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,13 +53,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] docs: networking: ethtool: Fix the C33 PSE
+ substate
+ list
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179798400576.1355307.12558121205583076993.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:00:05 +0000
+References: <20261219100114.532-1-carsonwhite060@gmail.com>
+In-Reply-To: <20261219100114.532-1-carsonwhite060@gmail.com>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, kuba@kernel.org,
+ willemb@google.com, kory.maincent@bootlin.com, corbet@lwn.net,
+ linux-doc@vger.kernel.org
 
-On Mon, 21 Dec 2026 18:08:13 -0800 Hanyang Zhou wrote:
-> cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+Hello:
 
-Patch is damaged, please try sending with git send-email
-or b4.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Sat, 19 Dec 2026 19:01:14 +0900 you wrote:
+> The kernel-doc directive for ETHTOOL_A_C33_PSE_EXT_SUBSTATE names
+> two substate enums that do not exist, class_num_events and
+> pd_dll_power_type. It omits mr_mps_valid, so the generated page
+> does not document the underload and open connection values.
+> 
+> List the eight substate enums in header order and remove the repeated
+> introduction. Leave the PD_DLL_POWER_TYPE state unchanged.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v2] docs: networking: ethtool: Fix the C33 PSE substate list
+    https://git.kernel.org/netdev/net/c/5a448d46a7cc
+
+You are awesome, thank you!
 -- 
-pw-bot: cr
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
