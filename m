@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993743;
-	b=ZTO+0ucWHyfnqBDkdJyMtf14SzOn8lI9FSnLAXjEtgyszcpqd/+I8RvAOmiBAEy85GF2
-	 2Hc3UJzBToINJXro+HJK7KVkwpy7pHcX3Vyz4f39Z37zNj9lE5GSDAwGeGPDQIPUyrq9r
-	 HLUSzChh2UY2s+mooSspyPNdQDu6AJb92Sr8h3b9k+cREyFjVNlZQ022ctpaQdb9Y1roL
-	 39KGxFrMoaavYI1fLyV6wGLrg9IK5dktbmI+4e+VMdZjk6umlWIIi7p0ZXmd59Ax2sCWh
-	 e+XaFUScguYvAdRZLHRAKHroUL5PszlwTe26RvdCzI7HKMEKHqBCjLTypBO4DuquUlA==
+	t=1797993905;
+	b=HXvX4XO4qVnJHTgEax3X5A0Yg6HfDhuv8ETbyaMy/YyjcGaOkcXcZTWCvQZdAjrhR+Qm
+	 bl3zt1ZjMArgIIH3+qLoGi4rAPnSb3VgEHeEM6eeNlPZRahZ2a6H8pY7JSlBdSLfUoaMF
+	 y83U/5cwOEQpK/t60nXVERVQ1sag18FEIByFDVhyS0YFGQBbKO2XCNOV5bIcdAdPpM0b0
+	 Lf/vYpUgv7xGh8P34Ui2Xe29ojqc58i02x//G3JRA1Fv3G0VuzLIRALbLwNLUlLYS9uhi
+	 UZ5buxC4jzby8WpQWWtNSDB1blyxy17rGp8rSts35HorrPBYDawMm6D+iE8EGOpL+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-	b=nFsqCEKgqJpAN5IWsq8sG0dD8arY+hU7fdkp0ClxdyczcjH74QJ1pwnctC3PvFe8Guv4
-	 wrLlRhThQU4Cofr5STWUWm9lo3QGh1W5rVohmOjLyLZTgXcx/lyPNLAWtZ9PupDDhXar4
-	 JE41dtAsOE3QcoaC8zFjXvi4Gt7afUXnDkDH+jX9FwNbQrzp4z2Ikvqrg9gQ/BN4AnS/4
-	 irRfq7s6rfRvJkf3DvhBiC8MgWgOc8f/UTE+LdwRZu4LNPHgQarIls4pmFolU8yi4ZUoe
-	 2ZxTsTF5jMeEz8RwwnbHJOWppAyRN756Hpbr6ItfsnUur/uKxlX2YAOVWoxdQfbcmYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993905;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=yyOfhtsDmMiLdq2i+IwRis3lA1jItJ33izO0goYOxXQ=;
+	b=yoNglwNTn/3g17Zxgrvu9yFwEqSbSyvMR/46YpQ2E1SfSbhhh7/qCJIHP/DMPIiGigxh
+	 tC3ZF43+mMh13Fo9M5qZ9eZMPKJ+gkB7TkaeWhO9rOA6T6tCY09LAwRgWTFqsKFuFhUvo
+	 e+M8Rvjhe3d4wI4qxg8EH+DWRRKdFg+ARGXQSKzY+dBdLWu1qECRcTYKm6e5A5hgyBuA3
+	 ojrj8QBlyLQc+ukzZIO7t4v3V2EM14MC7JSSd2ajRp7Ez+7eiJGsWZ8lAbDCJHWV73paR
+	 vQJzPbDFO9Lvr6PcA0zXlb32KHbAeu0W53yQisOtfH5uj6YGsnHLc1hTWN9gugXWtog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY9Y98Zc;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023EA606A33B
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023EA606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=fyffe.ca;
+	spf=pass smtp.mailfrom=fyffe.ca;
+	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=Oq9XgXyO;
+	arc=none smtp.remote-ip=192.99.251.43
+Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EDEA606A31A;
+	Wed, 23 Dec 2026 02:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EDEA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY9Y98Zc
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5607935b21cso20838961cf.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:42:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993742; x=1798598542; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-        b=NY9Y98ZcT1nS65ILe+NTF6Sd0tERzWXzF76LEI6VZZpIpwf/NE7doqdcJeHj9Lkv9z
-         FQ0vvoqFqj6asPX37cwmP2ALNwhJJFK6bDpaw2atxSJeKn8x77Dzp+1Y/I9fn/dlQ11I
-         E/SlfeREZxrnNGaB2uYeiWxLBtIpM9xlceGVUkvQ0XNBflmUeBQUAVoyCInAsvYEs3dI
-         2ikVxZkokjPeSsaT2lmjLY54cU/8GvV4ty1gphl02CgMj7894rh0QPu1y7yMIJkWZ4UQ
-         sm6IcKn1xt6nQdwZUgv/U//PtQDPb/xC1HWDBHgzctmURPoyxhJEOvFPzHPj0LJhOeVW
-         59Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993742; x=1798598542;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-        b=YJOf7CUUvYGqBScelY+xlU4cTsCLWx6s5heEtJ09fvU9laAd+J6HK85pjdn3bUAQz8
-         KKb+gIkprUPmFMSM4xp+1/jdxcUXepVaoCxQVdQrdKXgKZdaTW005/1DMZesV+BZWZMS
-         1Jig7xqExxh6ZSgqLhJBF+buOq09bFrFRdJvgAlB9KOR74UP50iObtY+d0M3bLuGngmz
-         jOy8xSfauMLJTZiD6PHXWBUnUe4tWQ8AOr5vhVqOfUJlArDZIVB945fLQ/CGYd4IEHTn
-         N8vCHPvtCOkxOqDU2RYhLD1F5qJXMqRWSurdY1gtAcNBpW92FOJQGC558ZIsYa5mbVQX
-         bMfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFD+5v5Ll5H/j2pgGv0Qau4TyeGBeURigSXh2KhgICWmjmqmBGfmvg1hcZwqe4I1FGWewAk/3w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXw1Mmm/nzdWA2LqbIDQNoCItv+QE1x99G+l6axfgNxfYZ4DuF
-	iTWKuB2AOuR31Jh9gA44OTrOeIKJJn8XGvuSHEk2IlpvG+Q7x+UQ8V4v
-X-Gm-Gg: AZFdTZdIruacmncGBx/UhXzKbNj4qLo1skikNoWXScFJaRgCXCBw7W6AVMgXWseo0Pr
-	uXPdT+TAYpnY+VL+LfMmSLNctDfAwrsPnrgB1rGpoLL++PsvHvBCUmfKq/KD55qYb2uqCKkTUjj
-	iasO2T9PBaB+dG46kB9LStqU4cGJMqQCuO7e6eo312d5nqxEf/8Xawin1WMUhlT7VszIWKO0YiA
-	4KivzOHMFUIpA1tMutWZHQymL4PL2dnh00Uq068X957f5jhofTLWjcRmivROlkYgJrKASTbdIky
-	KWx+v5PHx1HRWp7+9MDun5LUjZ3aBHbwU5zMnKp5lNimytTMJipiRS30z9rJ7QQVLwPM3fmK/JL
-	JC3ec3J252xGJOctOgmOdqL58QRVf7RPyYdePiKH3D3IjYYzVMXQ81i5jbH8lH0DvddyhFmdSxC
-	lABU3AmTBepKo7yzRdsgOJfm4J+ihLGqegr1XnOCbEGtKc9pGASCO6r2HUZXCSe6aRMpLwwvQzB
-	ZFLq6A/KG2c5Q4fxJ+vMibZ3eriEE+2g0Vx7C54fiYcM7/o+8hGQziFV1sXBeSUxyE93D9UOUER
-	eFUMF6gixTM5bbjpWvXsmMPiiF7tXV9QygQGIxL/1d6L67Ra7ncW6O9SGJYiINXvIjIwaen5Hhg
-	+VaIqV7Ryx9F0EiNun1wjv3VlBAE=
-X-Received: by 2002:ac8:598b:0:b0:560:7e79:4c62 with SMTP id d75a77b69052e-5608f3bc9bfmr76878221cf.3.1797993741799;
-        Tue, 22 Dec 2026 18:42:21 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm47327271cf.3.2026.12.22.18.42.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 18:42:21 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Thomas Graf <tgraf@suug.ch>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rhashtable: Serialize table publication with walker registration
-Date: Wed, 23 Dec 2026 10:42:08 +0800
-Message-Id: <20261223024208.87850-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=Oq9XgXyO
+Received: from gentoosaurus.woody.pithed.org (bras-base-toroon0569w-grc-50-184-147-187-18.dsl.bell.ca [184.147.187.18])
+	by mail.itperspective.ca (Postfix) with ESMTPSA id 300AD80060;
+	Tue, 22 Dec 2026 21:45:03 -0500 (EST)
+From: Ian Fyffe <kernel@fyffe.ca>
+To: netdev@vger.kernel.org,
+	regressions@lists.linux.dev
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	nic_swsd@realtek.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Javen Xu <javen_xu@realsil.com.cn>,
+	Brian Norris <briannorris@chromium.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Ian Fyffe <kernel@fyffe.ca>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] r8169: suspend and resume phylink during system sleep
+Date: Tue, 22 Dec 2026 21:44:27 -0500
+Message-ID: <20261223024427.8663-1-kernel@fyffe.ca>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,101 +62,170 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1797993903; bh=yyOfhtsDmMiLdq2i+IwRis3lA1jItJ33izO0goYOxXQ=; h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding; b=Oq9XgXyOJjvr//cO1aKpBQ1Cy2m7Zp4yEm1OGDwuCl147Dq3YApG7oE1QiBO9Y+BoSuyC9zPsLhv+6/FZ+N9OlYNHHdZeR1EwmMl/ssEGzRrwQX3rnLi1RR2aeQ27HKZySPiOYQoIRH3yTgUHrc+ULUCAxiRyQ15z20bBhAmcZ0=
 
-rhashtable_walk_enter() reads ht->tbl with rcu_dereference_protected()
-under ht->lock.  The lock keeps the old table alive because the rehasher
-must take it to invalidate walkers and queue the RCU callback.  However,
-rhashtable_rehash_table() publishes the new table before taking the lock.
+I noticed SMB transfers topping out at about 12 MB/s after resume on an
+RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
+before suspend to RAM comes back at 100Mbps, and no link change is
+logged across the resume. A 1Gbps link drops to 100Mbps the same way. I
+reproduced this on v7.4, net and net-next, and on a second machine
+running Ubuntu's 7.0 kernel, which has the phylink conversion
+backported.
 
-A walker that sees the new table in this window has no lock handoff
-from the publisher.  On SMP Alpha it needs a data dependency barrier
-between the load of ht->tbl and the load of walkers.next in list_add().
-The barrier in spin_lock() precedes both loads.  The protected
-dereference omits READ_ONCE() and hence its trailing mb() on Alpha.
-Even if ht->tbl is loaded only once, list_add() can read a value of
-walkers.next that predates INIT_LIST_HEAD() and use it to update
-next->prev.
+After resume, mii-tool shows that the PHY only advertises 10Mbps and
+100Mbps modes, although the link partner still offers 1000baseT-FD.
+mii-tool can't show 2.5Gbps, but that mode appears to be lost too, as
+the link doesn't come up at that speed. ethtool still lists the faster
+modes because it reports phylib's copy. Setting the advertisement again
+with ethtool restores 2.5Gbps without taking the interface down.
 
-rhashtable_flush_and_free() also changes ht->tbl outside ht->lock,
-first clearing it and then installing a new table.  Either change
-can race with the plain load.  A compiler refetch could make the NULL
-test and the saved table pointer disagree.
+Before commit 8a3c76523e44 ("r8169: add support for phylink"),
+rtl8169_down() called phy_stop() and rtl8169_up() called phy_start(),
+which makes phylib write the advertisement back to the PHY. These
+functions run during system suspend and resume also. The phylink
+conversion moved the stop and start calls to the close and open paths,
+so with WoL disabled, nothing restores the advertisement on resume. And
+since r8169 sets mac_managed_pm, phylib doesn't do it either.
 
-Take ht->lock before publishing the new table in both paths and
-also hold it while clearing ht->tbl in the flush path.  This keeps
-ht->tbl stable during registration and orders initialization of the
-new table before a walker can register on it.  Keep the RCU stores
-for lockless readers.
+Call phylink_suspend() and phylink_resume() during system sleep if the
+interface is running. As in v7.3, this stops the PHY before shutting
+down the MAC.
 
-KCSAN reported the resize race during concurrent nf_tables set dumps
-and resizes on x86-64; no list corruption was observed.  The flush
-case was found by inspection.
+Stopping the PHY clears the link partner's advertisement, which
+phylink_speed_down() needs to reduce the link speed for WoL. Move that
+call out of rtl_prepare_power_down() so that it runs before phylink is
+stopped. Runtime suspend and shutdown still reduce the speed. Closing
+the interface no longer tries to, because phylink was already stopped
+there and the call had no effect.
 
-Tested with KCSAN, lockdep, and PROVE_RCU using test_rhashtable,
-concurrent nf_tables set resize/dump loops (which no longer trigger
-the KCSAN report), and concurrent ipset hash:ip flush/list loops.
+Pass false for mac_wol even with WoL armed. The PHY is reset on resume,
+so it needs the full restart. With mac_wol set, phylink restored the old
+link state instead, and the carrier stayed up after the cable was pulled
+during sleep. The PHY stays powered for WoL because phy_suspend() leaves
+it alone while wol_enabled is set.
 
-Fixes: c6ff5268293e ("rhashtable: Fix walker list corruption")
-Fixes: 4a8e2951642b ("rhashtable: Add rhashtable_flush_and_free helper")
-Cc: <stable@vger.kernel.org> # Rehash only if flush helper is absent
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+With this patch, the RTL8125B comes back at 2.5Gbps with WoL disabled
+and enabled, and a 1Gbps link comes back at 1Gbps. With WoL enabled, the
+link drops to 10Mbps during sleep and a magic packet still wakes the
+machine, both from sleep and from poweroff. If the cable is pulled
+before or during sleep, the link returns at 2.5Gbps once it is plugged
+back in. I also checked suspending with the interface down and bringing
+it up afterwards. A kernel with CONFIG_PROVE_LOCKING and
+CONFIG_DEBUG_ATOMIC_SLEEP enabled showed no warnings from this code. I
+did not run the networking selftests, as they don't appear to cover
+suspend.
+
+Claude Code analyzed the source, wrote the patch and ran the build
+checks. Codex and Claude also reviewed it and drafted parts of this
+description. I reproduced the bug, ran the hardware tests, reviewed the
+change and edited the description.
+
+Fixes: 8a3c76523e44 ("r8169: add support for phylink")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
 ---
-Changes in v2:
-- Describe the missing data dependency barrier on SMP Alpha.
-- Include the rhashtable_flush_and_free() fixes in the same patch
-  now that commit 4a8e2951642b is in mainline.
+v2:
+ - Do the WoL speed-down before stopping phylink. In v1 it ran after,
+   so the link stayed at full speed during sleep (Sashiko).
+ - Explain why the link drops to 100Mbps. v1 said both ends still
+   advertise 2.5Gbps, but that came from ethtool, which doesn't read
+   the PHY.
+ - Explain why mac_wol is false.
 
-v1: https://lore.kernel.org/r/20261218023826.81764-1-fanjingbo1@gmail.com/
+I couldn't reproduce the slow link after a runtime resume, so v2 doesn't
+restart the PHY there.
 
- lib/rhashtable.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+v1: https://lore.kernel.org/netdev/20261218010636.260827-1-kernel@fyffe.ca/
 
-diff --git a/lib/rhashtable.c b/lib/rhashtable.c
-index 7b33dd046..89a2fe9f0 100644
---- a/lib/rhashtable.c
-+++ b/lib/rhashtable.c
-@@ -346,10 +346,10 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
- 		cond_resched();
- 	}
+ drivers/net/ethernet/realtek/r8169_main.c | 30 ++++++++++++++++++++---
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+index 0d51ac9123..4aa5075765 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -3001,10 +3001,8 @@ static void rtl_prepare_power_down(struct rtl8169_private *tp)
+ 	    tp->mac_version == RTL_GIGA_MAC_VER_33)
+ 		rtl_ephy_write(tp, 0x19, 0xff64);
  
--	/* Publish the new table pointer. */
--	rcu_assign_pointer(ht->tbl, new_tbl);
--
- 	spin_lock(&ht->lock);
+-	if (device_may_wakeup(tp_to_dev(tp))) {
+-		phylink_speed_down(tp->phylink, false);
++	if (device_may_wakeup(tp_to_dev(tp)))
+ 		rtl_wol_enable_rx(tp);
+-	}
+ }
+ 
+ static void rtl_set_tx_config_registers(struct rtl8169_private *tp)
+@@ -5923,6 +5921,16 @@ rtl8169_get_stats64(struct net_device *dev, struct rtnl_link_stats64 *stats)
+ 	pm_runtime_put_noidle(&pdev->dev);
+ }
+ 
++/*
++ * Reduce the link speed for WoL. Must run before phy_stop(), which clears
++ * the link partner's advertisement that phy_speed_down() needs.
++ */
++static void rtl_wol_speed_down(struct rtl8169_private *tp)
++{
++	if (netif_running(tp->dev) && device_may_wakeup(tp_to_dev(tp)))
++		phylink_speed_down(tp->phylink, false);
++}
 +
-+	/* Serialize publication with rhashtable_walk_enter(). */
-+	rcu_assign_pointer(ht->tbl, new_tbl);
- 	old_tbl->dying = true;
+ static void rtl8169_net_suspend(struct rtl8169_private *tp)
+ {
+ 	netif_device_detach(tp->dev);
+@@ -5951,6 +5959,10 @@ static int rtl8169_suspend(struct device *device)
+ 	struct rtl8169_private *tp = dev_get_drvdata(device);
  
- 	list_for_each_entry(walker, &old_tbl->walkers, list)
-@@ -1405,7 +1405,9 @@ void rhashtable_flush_and_free(struct rhashtable *ht,
+ 	rtnl_lock();
++	rtl_wol_speed_down(tp);
++	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
++	if (netif_running(tp->dev))
++		phylink_suspend(tp->phylink, false);
+ 	rtl8169_net_suspend(tp);
+ 	if (!device_may_wakeup(tp_to_dev(tp)))
+ 		clk_disable_unprepare(tp->clk);
+@@ -5962,6 +5974,7 @@ static int rtl8169_suspend(struct device *device)
+ static int rtl8169_resume(struct device *device)
+ {
+ 	struct rtl8169_private *tp = dev_get_drvdata(device);
++	int ret;
  
- 	mutex_lock(&ht->mutex);
- 	old_tbl = rht_dereference(ht->tbl, ht);
-+	spin_lock(&ht->lock);
- 	RCU_INIT_POINTER(ht->tbl, NULL);
-+	spin_unlock(&ht->lock);
- 	mutex_unlock(&ht->mutex);
+ 	if (!device_may_wakeup(tp_to_dev(tp)))
+ 		clk_prepare_enable(tp->clk);
+@@ -5972,7 +5985,14 @@ static int rtl8169_resume(struct device *device)
+ 	if (rtl_is_8116af(tp))
+ 		rtl_lowpower_hidden_functions(tp->pci_dev);
  
- 	/* Wait for insertions/removals on the old ht->tbl to complete. */
-@@ -1417,12 +1419,13 @@ void rhashtable_flush_and_free(struct rhashtable *ht,
- 
- 	atomic_set(&ht->nelems, 0);
- 
-+	tbl = old_tbl;
-+	spin_lock(&ht->lock);
+-	return rtl8169_runtime_resume(device);
++	ret = rtl8169_runtime_resume(device);
 +
- 	/* No need for mutex as rehashes have all stopped. */
- 	rcu_assign_pointer(ht->tbl, new_tbl);
++	rtnl_lock();
++	if (netif_running(tp->dev))
++		phylink_resume(tp->phylink);
++	rtnl_unlock();
++
++	return ret;
+ }
  
- 	/* Detach walkers from the old hash table. */
--	tbl = old_tbl;
--	spin_lock(&ht->lock);
- 	do {
- 		tbl->dying = true;
- 		list_for_each_entry(walker, &tbl->walkers, list) {
+ static int rtl8169_runtime_suspend(struct device *device)
+@@ -5986,6 +6006,7 @@ static int rtl8169_runtime_suspend(struct device *device)
+ 
+ 	rtnl_lock();
+ 	__rtl8169_set_wol(tp, WAKE_PHY);
++	rtl_wol_speed_down(tp);
+ 	rtl8169_net_suspend(tp);
+ 	rtnl_unlock();
+ 
+@@ -6002,6 +6023,7 @@ static void rtl_shutdown(struct pci_dev *pdev)
+ 	struct rtl8169_private *tp = pci_get_drvdata(pdev);
+ 
+ 	rtnl_lock();
++	rtl_wol_speed_down(tp);
+ 	rtl8169_net_suspend(tp);
+ 	rtnl_unlock();
+ 
 
-base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
+base-commit: 3c6ab409dff7480e596f2d1e1e5e29bd583e2d26
 -- 
-2.53.0
+2.56.1
 
