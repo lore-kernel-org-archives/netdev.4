@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798028733;
-	b=Pys7xKvdjfuaBQZjZAAAkn8CQu/yFhztsdYEmnuVLiDtOW5DpVckP4fca/cq5GJ6eG3c
-	 iV/tv315B+jm8raYHEn9fJzPJVhOrefdW4oqcP46waKs6PI7VsjNVwCVIfEyHGdslMTt7
-	 htEgx/pRXjyTlG0BpCAvGU/rUYL9EQ8Cx8yxZrEh5P02lR4R0zxlcd5iVo5hMFpfbAZfg
-	 tlb/Q56K0fkOJcFD0xoHKMGy1/vXuZhwoYEsopiCQNvL9+G6sCxUrwP7HLbiK1AhUAhW7
-	 uq10v7tpd7D8EiY7dtX8f38uN/MGXkakF+jRQWzWfHFG1hWf0CoqzrE2g4k89MOiVNg==
+	b=lQZVel9p6gG7T613v5UmFGSvwfKnmXPMBjGjYPgUtFFWsP/5/Xpmm9r4ph9vZagDO15v
+	 hmRTeKhH2MzKtedHN1CMQ+6ZaXhY7UrFTQa0jLkNgEwH2X2/tT1H/HJpF59F021m8+mtf
+	 xDZK8BnRXjJR7nAzvqGpYU2QbUIHAQrkcGl4vjR+bN19gO+x9geuNg9BpXdrRSqcWevEh
+	 T67MttJn2y+tPD0+uucIKR3sp/FTZAK4HNuuPZhRPQD/tNwrYcsz8PghDhwGxQ907fK+p
+	 NWc7QNr581Sist289xDSEodliTEJoZca0ALllm8D687yU0D3EpJP5p0b2R0dmdrdhMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798028733;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,57 +13,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L9zcqUqlwesoI/jg2iyNMqeIrZMtf2w02eJCv4wJCHk=;
-	b=5eOkrjlClve2xnl6Og4UVxJy4VQL9YHWa3pllrUZUClpVJF32lk8CHBrqreUL43DGxjF
-	 ZFrY7GyY9jsO+Uka5u7g7lHXwEt6oUHI3APksRw3QDDMjBoeyNe+PVJJcN8FjauKFo3+N
-	 iDbwsttG5R2gr99eGwWb36Rf3eJZsbV0///SROB2uQaK3O6hhZTWjge/zaz3CoXHt6ifN
-	 wr8/+OX/GNWMoV5PsOzyeNDAdwU6eGBWn4iQfbDc7mNvdA4C9UyDCw9QOgUF3jSV/UEpp
-	 qJNsFfli+aRPMWbE8VM3cJykyML4LJ/ISUYkbtEWmns/cGtAhlN+HsIPcfmISwle77g==
+	bh=SAJ37a2ECmif19SE+2tPyCYYq0gFFcbfZ7QgI4uOH/c=;
+	b=ryzz/t1ko3xMr4+9bI/4zOFUmu+FeGsEAkUnZ2ve2Ms2ilPyiKr7iDf05keXrHzkaOs/
+	 Z0tccCoOOgNYXBIRK6hGlAc8+5adLWwwck0fci3hIpcOB8ilqOMHDAD4D9NKj4D3dB/ey
+	 ZndONAnl5hf7q/WY0/JS5nRgQqP2AJXOTcr7r0Kv1ZBLH9iR4NADu8i394tGlMJ62g2aW
+	 Lw1oIcdzECV5JjycUzuJ4wkJ9FpG3OyvsF+PJS/pW3LEioAXOxTfiXIiLaEJrAqdFOAyA
+	 7v+wsYxf35ee7W77BqVqlMhpXRg5OfDfyz7YWHpR4+5ATWj5o6YvMasJRw2oguDgk4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kvbgzw+f;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RakRrX6L;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA06B606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA06B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C26D606A338
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C26D606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kvbgzw+f
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RakRrX6L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798028732; x=1829564732;
+  t=1798028734; x=1829564734;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=L9zcqUqlwesoI/jg2iyNMqeIrZMtf2w02eJCv4wJCHk=;
-  b=Kvbgzw+ftchp85DU1yxDf7+qIYCm5sKezsuGcTH+yrEUKN95cNOg9LI8
-   BRZpVnjsI0PbrAmGpPm/VnFWfAc+K3j/lUZm+rS+IIL+2vpXyRoEofGpI
-   noZKzLK6lBxmkPhcmVSOFJLaY7mIhy/8uQaQ8C1BbBYInROOnvJZs3K46
-   DFNU0dcorH5ZUiHugKqWHM8S5cSeN80b/p1ixUks8k6qXyUAQhITUIeG+
-   dJ+pjeEKsOQNP5dKWGpfKhtBUUcC4BfUgddh5Ju4VOofqztbXoBcZcY0a
-   8eW3WqHthR+4g1tiWud4hzQq5yx7J/FbzQJvdwrEJy3IGweNbP1EpMU19
-   A==;
-X-CSE-ConnectionGUID: JasLCmOoQFeg945Wu0aHAA==
-X-CSE-MsgGUID: RSpLSrxgTzaxqsfyiM7Xpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161829"
+  bh=SAJ37a2ECmif19SE+2tPyCYYq0gFFcbfZ7QgI4uOH/c=;
+  b=RakRrX6LG1qgPCvF4fwEYa5jF/YGgv9Uuu/opEJHRl3VLgQReD9tgnQs
+   6IvMY2jiOVFADtiVC4/wHNTFIwYZ4wvtWBzHrLTEd8g/zheWAELBdJESL
+   CXlOgMkn2eetZdwGN1ydTAlwrvAqOa7mNygHvg3rYK1gPegnxL/ivVT7M
+   HKcShSyf0lP+l32xGh2LOjYRF64evTKGbn1MMWAWIEsNa2Em98e0Pat8X
+   PhjdRpgYQCOOH6RQdBigKLH/POrYkyJhah4xXfjjidkR782yZJnJnSH9Z
+   3LV+tpznXYz6G/hYN30OVYuiqpcvJA1h6QYyu+47D3iHCnsz6/jowEAJK
+   w==;
+X-CSE-ConnectionGUID: enqS5l80RXmBFr9KhU9SEg==
+X-CSE-MsgGUID: xwSWyWNDRjGjibHqj5VRcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161845"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7161829"
+   d="scan'208";a="7161845"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:31 -0800
-X-CSE-ConnectionGUID: quvoJvCeRRWRkv6TsSgRKQ==
-X-CSE-MsgGUID: 8O79iZRoSGaJl4oNZTxjIw==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:33 -0800
+X-CSE-ConnectionGUID: wrADyvvYSCuZmWm3zqZo8A==
+X-CSE-MsgGUID: vgJ4Fl+tQ4OngtsbKLTeHg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19303487"
+   d="scan'208";a="19303491"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:24 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:27 -0800
 Received: from pkitszel-desk.tendawifi.com (unknown [10.245.244.158])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id 013E92FC43;
-	Wed, 23 Dec 2026 12:25:21 +0000 (GMT)
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id 67AD22FC45;
+	Wed, 23 Dec 2026 12:25:25 +0000 (GMT)
 From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -87,9 +87,9 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Petr Oros <poros@redhat.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [RFC net-next v9 08/13] iavf: use new opcodes to request more than 16 queues
-Date: Wed, 23 Dec 2026 13:14:37 +0100
-Message-ID: <20261223122453.121382-9-przemyslaw.kitszel@intel.com>
+Subject: [RFC net-next v9 10/13] devlink: add cmode to resources
+Date: Wed, 23 Dec 2026 13:14:39 +0100
+Message-ID: <20261223122453.121382-11-przemyslaw.kitszel@intel.com>
 X-Mailer: git-send-email 2.51.1
 In-Reply-To: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
 References: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
@@ -104,1343 +104,480 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ahmed Zaki <ahmed.zaki@intel.com>
+The size of a devlink resource set by the user takes effect only on
+the next reload, until then it is reported as size_new. That does not
+fit resources that the driver could change right away, like the RSS
+lookup tables, which ice hands out to its PFs and VFs.
 
-Legacy virtchnl opcodes select queues by fixed width bitmaps: u32 for
-VIRTCHNL_OP_ENABLE_QUEUES and VIRTCHNL_OP_DISABLE_QUEUES, u16 for
-VIRTCHNL_OP_CONFIG_IRQ_MAP. Define new OP codes in order to enable
-the VF to use a variable number of queues.
+Add a configuration mode (cmode) to resources, reusing the values of
+enum devlink_param_cmode. Existing resources are "driverinit". A driver
+may make a resource "runtime" with devl_resource_runtime_register() and
+struct devlink_resource_ops, then DEVLINK_CMD_RESOURCE_SET calls its
+.size_set() callback with the validated size, which applies the change
+synchronously, or fails it with nothing changed. As for runtime params,
+the driver owns the value: .size_get() reports the size. The size is
+user config, the driver keeps it across device resets.
+There is no size_new for runtime resources, and occ is still the
+current use. A runtime resource must have no parent and no children,
+as the sizes in a resource tree are validated with size_new.
 
-First the new capability VIRTCHNL_VF_LARGE_NUM_QPAIRS is defined. Only
-if this cap is negotiated, the VF is allowed to use the new OP codes.
-Without it, the VF still takes at most 16 queue pairs from PF.
+A port resource can be made runtime too, with
+devl_port_resource_runtime_register(), DEVLINK_CMD_RESOURCE_SET takes
+DEVLINK_ATTR_PORT_INDEX to set it. Other port resources can't be set.
 
-The VIRTCHNL_OP_GET_MAX_RSS_QREGION is exchanged with the other extended
-caps, like PTP, after the VF resource message is received.
+Report the new DEVLINK_ATTR_RESOURCE_CMODE for every device resource,
+like params report the cmode of each value, and for runtime port
+resources.
 
-With VIRTCHNL_VF_OFFLOAD_REQ_QUEUES negotiated too, iavf asks PF at init
-for one queue pair per CPU, up to 256, when PF gave fewer. PF resets the
-VF to grant it, so init takes one more VF reset then.
-
-Enabling and disabling queues, and mapping queues to vectors is done
-through the new VIRTCHNL_OP_ENABLE_QUEUES_V2,
-VIRTCHNL_OP_DISABLE_QUEUES_V2, and VIRTCHNL_OP_MAP_QUEUE_VECTOR messages.
-The queue to vector map may not fit into one message, so it is sent in
-parts, one per watchdog run, as done for VIRTCHNL_OP_CONFIG_VSI_QUEUES.
-
-Use the new iavf_request_queues() for ethtool -L.
-It's not only for elegance, but it enables our brittle handcoded state
-machine to go through requesting the queues before PF driver reallocates
-queue-related arrays. This is done only with VIRTCHNL_VF_LARGE_NUM_QPAIRS,
-and ethtool -L returns right after queuing the request, the watchdog
-sends it once no other op is in flight: PF resets the VF to grant it,
-a denial is only logged. ethtool -L fails with -EBUSY while PF has not
-answered the previous request. A request is forgotten when init starts
-over after PF stopped responding, and on a reset that does not reinit
-the queues, as the previous reset has set them up already.
-
-Clear IAVF_FLAG_REINIT_MSIX_NEEDED also on resets while the VF is down,
-so a channel-count change made while down is preserved.
-
-Signed-off-by: Ahmed Zaki <ahmed.zaki@intel.com>
-Co-developed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
+RFC, Feb '25
+https://lore.kernel.org/intel-wired-lan/20250219164410.35665-3-przemyslaw.kitszel@intel.com
+
+v9:
+ * struct devlink_resource_ops instead of two callbacks passed
+   separately, with priv as the first argument (Jakub)
+ * runtime port resources: devl_port_resource_runtime_register(), set
+   with DEVLINK_CMD_RESOURCE_SET and DEVLINK_ATTR_PORT_INDEX, reported
+   with their cmode; for the VF resources of ice (Jakub)
+ * the driver keeps the size of a runtime resource across device
+   resets, instead of going back to the default (Jakub)
+
 v8:
- * send the Tx chunk first in ENABLE/DISABLE_QUEUES_V2: PF stops at the
-   first failed Rx queue, which left Tx queues enabled on disable, or
-   without interrupts on enable (me)
- * clamp the queue count of each VSI resource on its own, not only when
-   the total count is too big (me)
- * init: check the length of the PF reply to a queue request, and after
-   a denial ask only for fewer queues than before, so a PF that offers
-   no fewer can't keep us asking forever (me)
- * ethtool -l: keep max_combined at least as large as the VF allocation
- * return the error from sending GET_MAX_RSS_QREGION
- * commit message: mention clearing IAVF_FLAG_REINIT_MSIX_NEEDED on a
-   reset while down
+ * DEVLINK_CMD_RESOURCE_SET doesn't take the cmode anymore, a resource
+   has only one
+ * don't report the cmode of port resources, DEVLINK_CMD_RESOURCE_SET
+   can't set them (Sashiko)
 
 v7:
- * move the changes that apply to every PF to a new patch before this
-   one, "iavf: keep RSS config across resets" (Jakub)
- * check the length of the VIRTCHNL_OP_GET_MAX_RSS_QREGION reply, and
-   cap qregion_width at ilog2(IAVF_MAX_REQ_QUEUES), as BIT(width) is
-   used as a queue count (Sashiko)
- * clear IAVF_FLAG_REINIT_MSIX_NEEDED also on a reset while down, it
-   stayed set, and a later reset lost the channel count set while down
-   (Sashiko)
- * ethtool -l: report the requested count also after the request is
-   sent, until PF answers it (Sashiko)
- * commit message: describe the queue request at init, the 16 queue
-   limit without VIRTCHNL_VF_LARGE_NUM_QPAIRS, when ethtool -L fails
-   with -EBUSY, and when a queue request is forgotten (Sashiko)
-
-v6:
- * ethtool -L: report the requested count until the watchdog sends the
-   queue request, and drop the request on ethtool -L back to the active
-   count; ethtool core skipped that as no change, and the stale request
-   went out (Sashiko)
- * ethtool -L: request queues from PF only if
-   VIRTCHNL_VF_OFFLOAD_REQ_QUEUES is negotiated too, as done at init;
-   without it set channels locally, up to num_queue_pairs (Sashiko)
-
-v5:
- * ethtool -L: validate rx, tx and other counts before returning early
-   for an unchanged combined count; drop the cancel of a not yet sent
-   queue request there, ethtool core doesn't call us without a change
-   (Sashiko)
- * ethtool -L: keep the queue request pending until it is sent, it was
-   dropped when sending failed, or on a VF reset that came first (me)
- * report the RX ring count limited to the PF RSS region, as
-   iavf_fill_rss_lut() does, the default LUT made by ethtool core for
-   ethtool -X was rejected by iavf_set_rxfh() (me)
-
-v4:
- * iavf_map_queue_vector(): send one message per watchdog run, as
-   iavf_configure_queues() does now, instead of polling for each reply
-   with a 1s timeout (Sashiko)
- * stop sending the queue to vector map on a PF NACK, reported by
-   iavf_virtchnl_completion()
- * refill the RSS LUT when the RSS region changes across a reset, as the
-   LUT is filled before the VIRTCHNL_OP_GET_MAX_RSS_QREGION reply
-   (Sashiko)
- * ethtool -L: let the watchdog send the queue request, instead of
-   failing with -EBUSY whenever another op is in flight (e.g. GET_STATS);
-   return -EBUSY only while PF has not answered the previous request
-   (Sashiko)
- * init: check IAVF_VF_ARQLEN1 while waiting for the queue request
-   outcome, as the event of the PF reset that grants it can be lost
-   (Sashiko)
- * forget the queue request when init starts over after the PF stopped
-   responding (Sashiko)
- * treat an error reply to a runtime queue request as a denial (Sashiko)
- * ethtool -X: reject LUT entries outside of the PF RSS region, as
-   iavf_fill_rss_lut() does; comment that qregion_width 0 means the
-   region is not known yet (Sashiko)
- * commit message: describe the iavf_parse_vf_resource_msg() changes
-   that apply to every PF, the aq_wait_count reset, and the async
-   ethtool -L (Sashiko)
- * drop num_req_queues on a reset that does not reinit queues, as the
-   previous reset has set them up already; when PF lowers the limit
-   right after granting the request (VF RSS LUT taken away just after
-   ethtool -L), reinit quietly instead of reporting "Requested 64
-   queues, but PF only gave us 16."
- * wait for the outcome of the queue request sent at init before other
-   extended caps, as their polling dropped a PF denial and VF went on
-   with the denied queue count; on denial ask for as many queues as PF
-   can give, and allocate the granted count after the PF reset (Sashiko)
- * num_queue_pairs is the VF allocation also with
-   VIRTCHNL_VF_LARGE_NUM_QPAIRS, as in legacy mode and with the
-   out-of-tree drivers; ethtool -L max is the PF RSS region (Sashiko)
- * init: ask for more queues, up to one per CPU, and take the request as
-   granted only when PF gives us that many, so an unrelated reset before
-   the answer is not taken for a grant; on a denial that offers no more
-   than we have, or on an error reply, go on with what we have (Sashiko)
-
-v3:
- * auto-request queues in LARGE mode only at init, not on every reset,
-   so ethtool -L setting is kept; do that after VSI and RSS fields are
-   initialized, instead of returning early (Sashiko)
-
-v2:
- * use proper IAVF_EXTENDED_CAP_SEND_RSS_QREGION flag when handling
-   iavf_init_recv_max_rss_qregion() error (Sashiko)
- * update adapter->rss_{key,lut}_size and adapter->current_op only after
-   successful allocation (Sashiko)
- * use the v2 opcodes to enable queues whenever
-   VIRTCHNL_VF_LARGE_NUM_QPAIRS is negotiated, as for disabling (it was
-   based on the queue count) (Sashiko)
- * set adapter->current_op in iavf_send_max_rss_qregion() (Sashiko)
- * iavf_set_channels(): stop clearing adapter->current_op before
-   iavf_request_queues(), it was a debugging leftover (Sashiko)
- * iavf_request_queues(): undo current_op, num_req_queues and
-   IAVF_FLAG_REINIT_ITR_NEEDED when sending the request fails (Sashiko)
- * iavf_map_queue_vector(): stop at the first send or poll error, and
-   report it with dev_err()
- * request RSS qregion again after reset, together with other extended
-   caps: send it from iavf_process_aq_command() and handle the reply in
-   iavf_virtchnl_completion()
- * auto-request queues at init only once, and only with
-   VIRTCHNL_VF_LARGE_NUM_QPAIRS (and VIRTCHNL_VF_OFFLOAD_REQ_QUEUES),
-   where num_queue_pairs is the PF limit rather than the allocation;
-   without it keep the previous behavior, with no extra VF reset
- * set channels locally (as before this series) unless
-   VIRTCHNL_VF_LARGE_NUM_QPAIRS, so ethtool -L down no longer lowers
-   max_combined for good
- * rebase over iavf_poll_virtchnl_response() changes
- * commit message: explain the limits of the legacy opcodes
- * iavf_map_queue_vector(): stop at PF NACK; on timeout keep current_op
-   and IAVF_FLAG_AQ_MAP_VECTORS set until the late reply arrives, clear
-   both on other errors (no retry), as in iavf_configure_queues()
-   (Sashiko)
-
-Sashiko suggestions I don't want to apply:
- S: non-atomic adapter->flags update in iavf_request_queues() races with
-    lockless contexts like iavf_tx_timeout()
- me: pre-existing pattern in the whole iavf driver (iavf_set_channels()
-     did the same before this series), out of scope here
+ * rework: resource cmode instead of .occ_set(), occ is the current use
+   again (Jakub); was "devlink: give user option to allocate resources",
+   Alex's Reviewed-by dropped due to the rewrite
+ * new DEVLINK_ATTR_RESOURCE_CMODE, reported for every resource, and
+   checked when passed to DEVLINK_CMD_RESOURCE_SET
+ * document runtime resources in devlink-resource.rst
 ---
- drivers/net/ethernet/intel/iavf/iavf.h        |  20 ++
- include/linux/net/intel/virtchnl.h            | 129 ++++++++-
- .../net/ethernet/intel/iavf/iavf_ethtool.c    |  61 +++-
- drivers/net/ethernet/intel/iavf/iavf_main.c   | 194 ++++++++++++-
- .../net/ethernet/intel/iavf/iavf_virtchnl.c   | 269 +++++++++++++++++-
- 5 files changed, 640 insertions(+), 33 deletions(-)
+ Documentation/netlink/specs/devlink.yaml      |  14 +-
+ .../networking/devlink/devlink-resource.rst   |  18 +++
+ include/net/devlink.h                         |  19 +++
+ include/uapi/linux/devlink.h                  |   2 +
+ net/devlink/netlink_gen.c                     |   3 +-
+ net/devlink/resource.c                        | 138 ++++++++++++++++--
+ 6 files changed, 183 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/iavf/iavf.h b/drivers/net/ethernet/intel/iavf/iavf.h
-index c8ef153e405b..c86571971080 100644
---- a/drivers/net/ethernet/intel/iavf/iavf.h
-+++ b/drivers/net/ethernet/intel/iavf/iavf.h
-@@ -274,8 +274,11 @@ struct iavf_adapter {
- 	u8 rxdid;
- 	int num_active_queues;
- 	int num_req_queues;
-+	/* count for IAVF_FLAG_AQ_REQUEST_QUEUES */
-+	int num_req_queues_next;
- 	/* queue pairs sent so far, for ops that take more than one message */
- 	int cfg_qps_sent;
-+	int map_qps_sent;
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 5ff809eb6d44..53b08130c679 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -917,6 +917,15 @@ attribute-sets:
+           Used with rate-set and rate-new to parent a rate object to a node on
+           a different devlink instance, enabling cross-device rate scheduling.
+           When absent, the parent node is resolved on the same instance.
++      -
++        name: resource-cmode
++        type: u8
++        enum: param-cmode
++        doc: |
++          Configuration mode of the resource, when a new size takes effect.
++          Runtime resources apply it immediately, others on driver reload.
++          Port resources report it only if they are runtime, others can't
++          be set.
  
- 	/* TX */
- 	struct iavf_ring *tx_rings;
-@@ -350,13 +353,16 @@ struct iavf_adapter {
- #define IAVF_FLAG_AQ_GET_SUPPORTED_RXDIDS		BIT_ULL(42)
- #define IAVF_FLAG_AQ_GET_PTP_CAPS			BIT_ULL(43)
- #define IAVF_FLAG_AQ_SEND_PTP_CMD			BIT_ULL(44)
-+#define IAVF_FLAG_AQ_GET_MAX_RSS_QREGION		BIT_ULL(45)
-+#define IAVF_FLAG_AQ_REQUEST_QUEUES			BIT_ULL(46)
+   -
+     name: dl-dev-stats
+@@ -1240,6 +1249,8 @@ attribute-sets:
+         name: resource-unit
+       -
+         name: resource-occ
++      -
++        name: resource-cmode
+       -
+         name: pad
  
- 	/* AQ messages that must be sent after IAVF_FLAG_AQ_GET_CONFIG, in
- 	 * order to negotiated extended capabilities.
- 	 */
- #define IAVF_FLAG_AQ_EXTENDED_CAPS			\
- 	(IAVF_FLAG_AQ_GET_OFFLOAD_VLAN_V2_CAPS |	\
- 	 IAVF_FLAG_AQ_GET_SUPPORTED_RXDIDS |		\
-+	 IAVF_FLAG_AQ_GET_MAX_RSS_QREGION |		\
- 	 IAVF_FLAG_AQ_GET_PTP_CAPS)
+@@ -1905,13 +1916,14 @@ operations:
+       dont-validate: [strict]
+       flags: [admin-perm]
+       do:
+-        pre: devlink-nl-pre-doit
++        pre: devlink-nl-pre-doit-port-optional
+         post: devlink-nl-post-doit
+         request:
+           attributes:
+             - bus-name
+             - dev-name
+             - index
++            - port-index
+             - resource-id
+             - resource-size
  
- 	/* flags for processing extended capability messages during
-@@ -373,12 +379,18 @@ struct iavf_adapter {
- #define IAVF_EXTENDED_CAP_RECV_RXDID			BIT_ULL(3)
- #define IAVF_EXTENDED_CAP_SEND_PTP			BIT_ULL(4)
- #define IAVF_EXTENDED_CAP_RECV_PTP			BIT_ULL(5)
-+#define IAVF_EXTENDED_CAP_SEND_RSS_QREGION		BIT_ULL(6)
-+#define IAVF_EXTENDED_CAP_RECV_RSS_QREGION		BIT_ULL(7)
-+/* set only when iavf_parse_vf_resource_msg() requests queues */
-+#define IAVF_EXTENDED_CAP_RECV_REQ_QUEUES		BIT_ULL(8)
+diff --git a/Documentation/networking/devlink/devlink-resource.rst b/Documentation/networking/devlink/devlink-resource.rst
+index b7172d94b2c6..948aa95afe34 100644
+--- a/Documentation/networking/devlink/devlink-resource.rst
++++ b/Documentation/networking/devlink/devlink-resource.rst
+@@ -75,6 +75,24 @@ attribute, which represents the pending change in size. For example:
+ Note that changes in resource size may require a device reload to properly
+ take effect.
  
- #define IAVF_EXTENDED_CAPS				\
- 	(IAVF_EXTENDED_CAP_SEND_VLAN_V2 |		\
- 	 IAVF_EXTENDED_CAP_RECV_VLAN_V2 |		\
- 	 IAVF_EXTENDED_CAP_SEND_RXDID |			\
- 	 IAVF_EXTENDED_CAP_RECV_RXDID |			\
-+	 IAVF_EXTENDED_CAP_SEND_RSS_QREGION |		\
-+	 IAVF_EXTENDED_CAP_RECV_RSS_QREGION |		\
- 	 IAVF_EXTENDED_CAP_SEND_PTP |			\
- 	 IAVF_EXTENDED_CAP_RECV_PTP)
++Runtime Resources
++=================
++
++The configuration mode (``cmode``) of a resource tells when a new size takes
++effect. The default, ``driverinit``, is described above. A driver may register
++a resource as ``runtime`` with ``devl_resource_runtime_register()``, then
++a new size takes effect immediately: the driver applies it right away, or
++fails the request with nothing changed.
++
++The driver owns the size of a ``runtime`` resource. There is no ``size_new``,
++``size`` is the current size reported by the driver, which keeps it across
++device resets. ``occ`` stays the current usage, if the driver reports it.
++
++Every device-level resource reports its cmode in
++``DEVLINK_ATTR_RESOURCE_CMODE``, like params report the cmode of each value.
++A port-level resource can be set only if it is ``runtime``
++(``devl_port_resource_runtime_register()``), others report no cmode.
++
+ Port-level Resources and Full Dump
+ ==================================
  
-@@ -418,6 +430,8 @@ struct iavf_adapter {
- #define RSS_REG(_a) (!((_a)->vf_res->vf_cap_flags & \
- 		       (VIRTCHNL_VF_OFFLOAD_RSS_AQ | \
- 			VIRTCHNL_VF_OFFLOAD_RSS_PF)))
-+#define LARGE_NUM_QPAIRS_SUPPORT(_a) \
-+	((_a)->vf_res->vf_cap_flags & VIRTCHNL_VF_LARGE_NUM_QPAIRS)
- #define VLAN_ALLOWED(_a) ((_a)->vf_res->vf_cap_flags & \
- 			  VIRTCHNL_VF_OFFLOAD_VLAN)
- #define VLAN_V2_ALLOWED(_a) ((_a)->vf_res->vf_cap_flags & \
-@@ -452,6 +466,7 @@ struct iavf_adapter {
- 	struct virtchnl_vlan_caps vlan_v2_caps;
- 	u64 supp_rxdids;
- 	struct iavf_ptp ptp;
-+	struct virtchnl_max_rss_qregion max_rss_qregion;
- 	u16 msg_enable;
- 	struct iavf_eth_stats current_stats;
- 	struct virtchnl_qos_cap_list *qos_caps;
-@@ -588,6 +603,9 @@ int iavf_send_vf_supported_rxdids_msg(struct iavf_adapter *adapter);
- int iavf_get_vf_supported_rxdids(struct iavf_adapter *adapter);
- int iavf_send_vf_ptp_caps_msg(struct iavf_adapter *adapter);
- int iavf_get_vf_ptp_caps(struct iavf_adapter *adapter);
-+int iavf_send_max_rss_qregion(struct iavf_adapter *adapter);
-+int iavf_get_max_rss_qregion(struct iavf_adapter *adapter);
-+int iavf_get_req_queues_reply(struct iavf_adapter *adapter);
- void iavf_set_queue_vlan_tag_loc(struct iavf_adapter *adapter);
- u16 iavf_get_num_vlans_added(struct iavf_adapter *adapter);
- void iavf_irq_enable(struct iavf_adapter *adapter, bool flush);
-@@ -602,6 +620,7 @@ void iavf_add_vlans(struct iavf_adapter *adapter);
- void iavf_del_vlans(struct iavf_adapter *adapter);
- void iavf_set_promiscuous(struct iavf_adapter *adapter);
- bool iavf_promiscuous_mode_changed(struct iavf_adapter *adapter);
-+int iavf_request_queues(struct iavf_adapter *adapter, int num);
- void iavf_request_stats(struct iavf_adapter *adapter);
- int iavf_request_reset(struct iavf_adapter *adapter);
- void iavf_get_rss_hashcfg(struct iavf_adapter *adapter);
-@@ -622,6 +641,7 @@ int iavf_poll_virtchnl_response(struct iavf_adapter *adapter,
- 				const void *cond_data,
- 				unsigned int timeout_ms);
- int iavf_config_rss(struct iavf_adapter *adapter);
-+void iavf_fill_rss_lut(struct iavf_adapter *adapter);
- void iavf_cfg_queues_bw(struct iavf_adapter *adapter);
- void iavf_cfg_queues_quanta_size(struct iavf_adapter *adapter);
- void iavf_get_qos_caps(struct iavf_adapter *adapter);
-diff --git a/include/linux/net/intel/virtchnl.h b/include/linux/net/intel/virtchnl.h
-index 11bdab5522fd..90c5371c151b 100644
---- a/include/linux/net/intel/virtchnl.h
-+++ b/include/linux/net/intel/virtchnl.h
-@@ -1,5 +1,5 @@
- /* SPDX-License-Identifier: GPL-2.0-only */
--/* Copyright (c) 2013-2022, Intel Corporation. */
-+/* Copyright (c) 2013-2026, Intel Corporation. */
+diff --git a/include/net/devlink.h b/include/net/devlink.h
+index 98bdde4f72ca..5c3589839e08 100644
+--- a/include/net/devlink.h
++++ b/include/net/devlink.h
+@@ -421,6 +421,17 @@ devlink_resource_size_params_init(struct devlink_resource_size_params *size_para
  
- #ifndef _VIRTCHNL_H_
- #define _VIRTCHNL_H_
-@@ -22,8 +22,7 @@
-  * we must send all messages as "indirect", i.e. using an external buffer.
-  *
-  * All the VSI indexes are relative to the VF. Each VF can have maximum of
-- * three VSIs. All the queue indexes are relative to the VSI.  Each VF can
-- * have a maximum of sixteen queues for all of its VSIs.
-+ * three VSIs. All the queue indexes are relative to the VSI.
-  *
-  * The PF is required to return a status code in v_retval for all messages
-  * except RESET_VF, which does not require any response. The returned value
-@@ -147,6 +146,7 @@ enum virtchnl_ops {
- 	VIRTCHNL_OP_DEL_RSS_CFG = 46,
- 	VIRTCHNL_OP_ADD_FDIR_FILTER = 47,
- 	VIRTCHNL_OP_DEL_FDIR_FILTER = 48,
-+	VIRTCHNL_OP_GET_MAX_RSS_QREGION = 50,
- 	VIRTCHNL_OP_GET_OFFLOAD_VLAN_V2_CAPS = 51,
- 	VIRTCHNL_OP_ADD_VLAN_V2 = 52,
- 	VIRTCHNL_OP_DEL_VLAN_V2 = 53,
-@@ -159,7 +159,11 @@ enum virtchnl_ops {
- 	VIRTCHNL_OP_1588_PTP_GET_TIME = 61,
- 	/* opcode 62 - 65 are reserved */
- 	VIRTCHNL_OP_GET_QOS_CAPS = 66,
--	/* opcode 68 through 111 are reserved */
-+	/* opcodes 67 through 106 are reserved */
-+	VIRTCHNL_OP_ENABLE_QUEUES_V2 = 107,
-+	VIRTCHNL_OP_DISABLE_QUEUES_V2 = 108,
-+	/* opcodes 109 and 110 are reserved */
-+	VIRTCHNL_OP_MAP_QUEUE_VECTOR = 111,
- 	VIRTCHNL_OP_CONFIG_QUEUE_BW = 112,
- 	VIRTCHNL_OP_CONFIG_QUANTA = 113,
- 	VIRTCHNL_OP_MAX,
-@@ -257,6 +261,7 @@ VIRTCHNL_CHECK_STRUCT_LEN(16, virtchnl_vsi_resource);
- #define VIRTCHNL_VF_OFFLOAD_REQ_QUEUES		BIT(6)
- /* used to negotiate communicating link speeds in Mbps */
- #define VIRTCHNL_VF_CAP_ADV_LINK_SPEED		BIT(7)
-+#define VIRTCHNL_VF_LARGE_NUM_QPAIRS		BIT(9)
- #define  VIRTCHNL_VF_OFFLOAD_CRC		BIT(10)
- #define VIRTCHNL_VF_OFFLOAD_TC_U32		BIT(11)
- #define VIRTCHNL_VF_OFFLOAD_VLAN_V2		BIT(15)
-@@ -500,6 +505,27 @@ struct virtchnl_queue_select {
+ typedef u64 devlink_resource_occ_get_t(void *priv);
  
- VIRTCHNL_CHECK_STRUCT_LEN(12, virtchnl_queue_select);
- 
-+/* VIRTCHNL_OP_GET_MAX_RSS_QREGION
-+ *
-+ * if VIRTCHNL_VF_LARGE_NUM_QPAIRS was negotiated in
-+ * VIRTCHNL_OP_GET_VF_RESOURCES then this op must be supported.
-+ *
-+ * VF sends this message in order to query the max RSS queue region
-+ * size supported by PF, when VIRTCHNL_VF_LARGE_NUM_QPAIRS is enabled.
-+ * This information should be used when configuring the RSS LUT and/or
-+ * configuring queue region based filters.
-+ *
-+ * The maximum RSS queue region is 2^qregion_width. So, a qregion_width of 6
-+ * would inform the VF that the PF supports a maximum RSS queue region of 64.
++/**
++ * struct devlink_resource_ops - callbacks of a runtime resource
++ * @size_get: report the current size
++ * @size_set: apply a new size, which fits the size parameters of
++ *	      the resource, or fail with nothing changed
 + */
-+struct virtchnl_max_rss_qregion {
-+	u16 vport_id;
-+	u16 qregion_width;
-+	u8 pad[4];
++struct devlink_resource_ops {
++	u64 (*size_get)(void *priv);
++	int (*size_set)(void *priv, u64 size, struct netlink_ext_ack *extack);
 +};
 +
-+VIRTCHNL_CHECK_STRUCT_LEN(8, virtchnl_max_rss_qregion);
-+
- /* VIRTCHNL_OP_ADD_ETH_ADDR
-  * VF sends this message in order to add one or more unicast or multicast
-  * address filters for the specified VSI.
-@@ -1663,6 +1689,70 @@ struct virtchnl_queue_chunk {
+ #define DEVLINK_RESOURCE_ID_PARENT_TOP 0
  
- VIRTCHNL_CHECK_STRUCT_LEN(8, virtchnl_queue_chunk);
+ #define DEVLINK_RESOURCE_GENERIC_NAME_PORTS "physical_ports"
+@@ -1959,6 +1970,14 @@ void devl_resource_occ_get_register(struct devlink *devlink,
+ 				    void *occ_get_priv);
+ void devl_resource_occ_get_unregister(struct devlink *devlink,
+ 				      u64 resource_id);
++void devl_resource_runtime_register(struct devlink *devlink, u64 resource_id,
++				    const struct devlink_resource_ops *ops,
++				    void *priv);
++void
++devl_port_resource_runtime_register(struct devlink_port *devlink_port,
++				    u64 resource_id,
++				    const struct devlink_resource_ops *ops,
++				    void *priv);
+ int devl_params_register(struct devlink *devlink,
+ 			 const struct devlink_param *params,
+ 			 size_t params_count);
+diff --git a/include/uapi/linux/devlink.h b/include/uapi/linux/devlink.h
+index a6801feb7744..599fe8ecf512 100644
+--- a/include/uapi/linux/devlink.h
++++ b/include/uapi/linux/devlink.h
+@@ -650,6 +650,8 @@ enum devlink_attr {
  
-+/* VIRTCHNL_OP_ENABLE_QUEUES_V2
-+ * VIRTCHNL_OP_DISABLE_QUEUES_V2
-+ *
-+ * These opcodes can be used if VIRTCHNL_VF_LARGE_NUM_QPAIRS was negotiated in
-+ * VIRTCHNL_OP_GET_VF_RESOURCES
-+ *
-+ * VF sends virtchnl_del_ena_dis_queues struct to specify the queues to be
-+ * enabled/disabled in chunks. Also applicable to single queue RX or
-+ * TX. PF performs requested action and returns status.
-+ */
-+struct virtchnl_del_ena_dis_queues {
-+	u16 vport_id;
-+	u16 pad;
-+	u16 num_chunks;
-+	u16 rsvd;
-+	struct virtchnl_queue_chunk chunks[];
-+};
-+
-+VIRTCHNL_CHECK_STRUCT_LEN(8, virtchnl_del_ena_dis_queues);
-+#define virtchnl_del_ena_dis_queues_LEGACY_SIZEOF	16
-+
-+/* Virtchannel interrupt throttling rate index */
-+enum virtchnl_itr_idx {
-+	VIRTCHNL_ITR_IDX_0	= 0,
-+	VIRTCHNL_ITR_IDX_1	= 1,
-+	VIRTCHNL_ITR_IDX_NO_ITR	= 3,
-+};
-+
-+/* Queue to vector mapping */
-+struct virtchnl_queue_vector {
-+	u16 queue_id;
-+	u16 vector_id;
-+	u8 pad[4];
-+
-+	/* see enum virtchnl_itr_idx */
-+	s32 itr_idx;
-+
-+	/* see enum virtchnl_queue_type */
-+	s32 queue_type;
-+};
-+
-+VIRTCHNL_CHECK_STRUCT_LEN(16, virtchnl_queue_vector);
-+
-+/* VIRTCHNL_OP_MAP_QUEUE_VECTOR
-+ *
-+ * This opcode can be used only if VIRTCHNL_VF_LARGE_NUM_QPAIRS was negotiated
-+ * in VIRTCHNL_OP_GET_VF_RESOURCES
-+ *
-+ * VF sends this message to map queues to vectors and ITR index registers.
-+ * External data buffer contains virtchnl_queue_vector_maps structure
-+ * that contains num_qv_maps of virtchnl_queue_vector structures.
-+ * PF maps the requested queue vector maps after validating the queue and vector
-+ * ids and returns a status code.
-+ */
-+struct virtchnl_queue_vector_maps {
-+	u16 vport_id;
-+	u16 num_qv_maps;
-+	u8 pad[4];
-+	struct virtchnl_queue_vector qv_maps[];
-+};
-+
-+VIRTCHNL_CHECK_STRUCT_LEN(8, virtchnl_queue_vector_maps);
-+#define virtchnl_queue_vector_maps_LEGACY_SIZEOF	24
-+
- struct virtchnl_quanta_cfg {
- 	u16 quanta_size;
- 	u16 pad;
-@@ -1695,6 +1785,8 @@ VIRTCHNL_CHECK_STRUCT_LEN(12, virtchnl_quanta_cfg);
- 		 __vss(virtchnl_rdma_qvlist_info, __vss_byelem, p, m, c),     \
- 		 __vss(virtchnl_qos_cap_list, __vss_byelem, p, m, c),	      \
- 		 __vss(virtchnl_queues_bw_cfg, __vss_byelem, p, m, c),	      \
-+		 __vss(virtchnl_del_ena_dis_queues, __vss_byelem, p, m, c),   \
-+		 __vss(virtchnl_queue_vector_maps, __vss_byelem, p, m, c),    \
- 		 __vss(virtchnl_rss_key, __vss_byone, p, m, c),		      \
- 		 __vss(virtchnl_rss_lut, __vss_byone, p, m, c))
+ 	DEVLINK_ATTR_PARENT_DEV,		/* nested */
  
-@@ -1757,6 +1849,8 @@ virtchnl_vc_validate_vf_msg(struct virtchnl_version_info *ver, u32 v_opcode,
- 	case VIRTCHNL_OP_DISABLE_QUEUES:
- 		valid_len = sizeof(struct virtchnl_queue_select);
- 		break;
-+	case VIRTCHNL_OP_GET_MAX_RSS_QREGION:
-+		break;
- 	case VIRTCHNL_OP_ADD_ETH_ADDR:
- 	case VIRTCHNL_OP_DEL_ETH_ADDR:
- 		valid_len = virtchnl_ether_addr_list_LEGACY_SIZEOF;
-@@ -1929,7 +2023,32 @@ virtchnl_vc_validate_vf_msg(struct virtchnl_version_info *ver, u32 v_opcode,
- 	case VIRTCHNL_OP_1588_PTP_GET_TIME:
- 		valid_len = sizeof(struct virtchnl_phc_time);
- 		break;
--	/* These are always errors coming from the VF. */
-+	case VIRTCHNL_OP_ENABLE_QUEUES_V2:
-+	case VIRTCHNL_OP_DISABLE_QUEUES_V2:
-+		valid_len = sizeof(struct virtchnl_del_ena_dis_queues);
-+		if (msglen >= valid_len) {
-+			struct virtchnl_del_ena_dis_queues *qs =
-+				(struct virtchnl_del_ena_dis_queues *)msg;
++	DEVLINK_ATTR_RESOURCE_CMODE,		/* u8 */
 +
-+			if (!qs->num_chunks) {
-+				err_msg_format = true;
-+				break;
-+			}
-+			valid_len = virtchnl_struct_size(qs, chunks,
-+							 qs->num_chunks);
-+		}
-+		break;
-+	case VIRTCHNL_OP_MAP_QUEUE_VECTOR:
-+		valid_len = virtchnl_queue_vector_maps_LEGACY_SIZEOF;
-+		if (msglen >= valid_len) {
-+			struct virtchnl_queue_vector_maps *v_qp = (void *)msg;
-+
-+			err_msg_format = !v_qp->num_qv_maps;
-+			valid_len = virtchnl_struct_size(v_qp, qv_maps,
-+							 v_qp->num_qv_maps);
-+		}
-+		break;
-+	/* These are always errors when coming from the VF. */
- 	case VIRTCHNL_OP_EVENT:
- 	case VIRTCHNL_OP_UNKNOWN:
- 	default:
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-index 888ea006c850..2887227ee392 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-@@ -1643,6 +1643,11 @@ static int iavf_set_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd)
- static u32 iavf_get_rx_ring_count(struct net_device *netdev)
- {
- 	struct iavf_adapter *adapter = netdev_priv(netdev);
-+	u16 width = adapter->max_rss_qregion.qregion_width;
-+
-+	/* RSS can use only the PF RSS region, see iavf_fill_rss_lut() */
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter) && width)
-+		return min_t(u32, adapter->num_active_queues, BIT(width));
- 
- 	return adapter->num_active_queues;
- }
-@@ -1683,6 +1688,20 @@ static int iavf_get_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd,
- 
- 	return ret;
- }
-+
-+/* in LARGE mode PF gives us up to its RSS region once it has told us that */
-+static u32 iavf_max_channels(struct iavf_adapter *adapter)
-+{
-+	u16 width = adapter->max_rss_qregion.qregion_width;
-+
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter) && width &&
-+	    adapter->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_REQ_QUEUES)
-+		return max_t(u32, BIT(width),
-+			     adapter->vsi_res->num_queue_pairs);
-+
-+	return adapter->vsi_res->num_queue_pairs;
-+}
-+
- /**
-  * iavf_get_channels - get the number of channels supported by the device
-  * @netdev: network interface device structure
-@@ -1697,12 +1716,17 @@ static void iavf_get_channels(struct net_device *netdev,
- 	struct iavf_adapter *adapter = netdev_priv(netdev);
- 
- 	/* Report maximum channels */
--	ch->max_combined = adapter->vsi_res->num_queue_pairs;
-+	ch->max_combined = iavf_max_channels(adapter);
- 
- 	ch->max_other = NONQ_VECS;
- 	ch->other_count = NONQ_VECS;
- 
- 	ch->combined_count = adapter->num_active_queues;
-+	/* the requested count, until the PF grants or denies it */
-+	if (adapter->aq_required & IAVF_FLAG_AQ_REQUEST_QUEUES)
-+		ch->combined_count = adapter->num_req_queues_next;
-+	else if (adapter->num_req_queues)
-+		ch->combined_count = adapter->num_req_queues;
- }
- 
- /**
-@@ -1730,15 +1754,29 @@ static int iavf_set_channels(struct net_device *netdev,
- 	/* All of these should have already been checked by ethtool before this
- 	 * even gets to us, but just to be sure.
- 	 */
--	if (num_req == 0 || num_req > adapter->vsi_res->num_queue_pairs)
-+	if (num_req == 0 || num_req > iavf_max_channels(adapter))
- 		return -EINVAL;
- 
--	if (num_req == adapter->num_active_queues)
--		return 0;
--
- 	if (ch->rx_count || ch->tx_count || ch->other_count != NONQ_VECS)
- 		return -EINVAL;
- 
-+	/* PF has not answered our previous request yet */
-+	if (adapter->current_op == VIRTCHNL_OP_REQUEST_QUEUES)
-+		return -EBUSY;
-+
-+	if (num_req == adapter->num_active_queues) {
-+		adapter->aq_required &= ~IAVF_FLAG_AQ_REQUEST_QUEUES;
-+		return 0;
-+	}
-+
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter) &&
-+	    adapter->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_REQ_QUEUES) {
-+		/* the watchdog sends it once no other op is in flight */
-+		adapter->num_req_queues_next = num_req;
-+		iavf_schedule_aq_request(adapter, IAVF_FLAG_AQ_REQUEST_QUEUES);
-+		return 0;
-+	}
-+
- 	adapter->num_req_queues = num_req;
- 	adapter->flags |= IAVF_FLAG_REINIT_ITR_NEEDED;
- 	adapter->flags |= IAVF_FLAG_RESET_NEEDED;
-@@ -1818,6 +1856,7 @@ static int iavf_set_rxfh(struct net_device *netdev,
- 			 struct netlink_ext_ack *extack)
- {
- 	struct iavf_adapter *adapter = netdev_priv(netdev);
-+	u16 width = adapter->max_rss_qregion.qregion_width;
- 	u16 i;
- 
- 	/* zeroed vf_res would make iavf_config_rss() write VF registers */
-@@ -1830,6 +1869,18 @@ static int iavf_set_rxfh(struct net_device *netdev,
- 	    rxfh->hfunc != ETH_RSS_HASH_TOP)
- 		return -EOPNOTSUPP;
- 
-+	/* PF takes only queues from its RSS region, see iavf_fill_rss_lut() */
-+	if (rxfh->indir && LARGE_NUM_QPAIRS_SUPPORT(adapter) && width) {
-+		for (i = 0; i < adapter->rss_lut_size; i++) {
-+			if (rxfh->indir[i] < BIT(width))
-+				continue;
-+			NL_SET_ERR_MSG_FMT_MOD(extack,
-+					       "RSS can use only the first %lu queues",
-+					       BIT(width));
-+			return -EINVAL;
-+		}
-+	}
-+
- 	if (rxfh->input_xfrm != RXH_XFRM_NO_CHANGE &&
- 	    (rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
- 	    adapter->hfunc != VIRTCHNL_RSS_ALG_TOEPLITZ_SYMMETRIC) {
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-index beccfabff200..c47cead348e9 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-@@ -512,6 +512,7 @@ static void iavf_map_rings_to_vectors(struct iavf_adapter *adapter)
- 			vidx = 0;
- 	}
- 
-+	adapter->map_qps_sent = 0;
- 	adapter->aq_required |= IAVF_FLAG_AQ_MAP_VECTORS;
- }
- 
-@@ -1827,10 +1828,15 @@ static int iavf_rss_lut_resize(struct iavf_adapter *adapter, u8 *lut, u16 size)
-  *
-  * Keep the lut set by the user, unless it uses a queue out of range.
-  **/
--static void iavf_fill_rss_lut(struct iavf_adapter *adapter)
-+void iavf_fill_rss_lut(struct iavf_adapter *adapter)
- {
-+	struct virtchnl_max_rss_qregion *qregion = &adapter->max_rss_qregion;
- 	int max = adapter->num_active_queues;
- 
-+	/* width == 0: PF has not told us the region yet */
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter) && qregion->qregion_width)
-+		max = min(max, (int)BIT(qregion->qregion_width));
-+
- 	if (iavf_rss_lut_is_user(adapter)) {
- 		int max_q = 0;
- 
-@@ -2160,6 +2166,8 @@ static int iavf_process_aq_command(struct iavf_adapter *adapter)
- {
- 	if (adapter->aq_required & IAVF_FLAG_AQ_GET_CONFIG)
- 		return iavf_send_vf_config_msg(adapter);
-+	if (adapter->aq_required & IAVF_FLAG_AQ_GET_MAX_RSS_QREGION)
-+		return iavf_send_max_rss_qregion(adapter);
- 	if (adapter->aq_required & IAVF_FLAG_AQ_GET_OFFLOAD_VLAN_V2_CAPS)
- 		return iavf_send_vf_offload_vlan_v2_msg(adapter);
- 	if (adapter->aq_required & IAVF_FLAG_AQ_GET_SUPPORTED_RXDIDS)
-@@ -2334,6 +2342,12 @@ static int iavf_process_aq_command(struct iavf_adapter *adapter)
- 		iavf_virtchnl_send_ptp_cmd(adapter);
- 		return IAVF_SUCCESS;
- 	}
-+	if (adapter->aq_required & IAVF_FLAG_AQ_REQUEST_QUEUES) {
-+		/* ethtool -L has already reported success, retry until sent */
-+		if (!iavf_request_queues(adapter, adapter->num_req_queues_next))
-+			adapter->aq_required &= ~IAVF_FLAG_AQ_REQUEST_QUEUES;
-+		return 0;
-+	}
- 	if (adapter->aq_required & IAVF_FLAG_AQ_REQUEST_STATS) {
- 		iavf_request_stats(adapter);
- 		return 0;
-@@ -2529,10 +2543,11 @@ static void iavf_init_version_check(struct iavf_adapter *adapter)
+ 	/* Add new attributes above here, update the spec in
+ 	 * Documentation/netlink/specs/devlink.yaml and re-generate
+ 	 * net/devlink/netlink_gen.c.
+diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
+index 37f9ea65e1b5..34a2dcc26fa3 100644
+--- a/net/devlink/netlink_gen.c
++++ b/net/devlink/netlink_gen.c
+@@ -219,6 +219,7 @@ static const struct nla_policy devlink_resource_set_nl_policy[DEVLINK_ATTR_INDEX
+ 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
++	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_RESOURCE_ID] = { .type = NLA_U64, },
+ 	[DEVLINK_ATTR_RESOURCE_SIZE] = { .type = NLA_U64, },
+ };
+@@ -719,7 +720,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
+ 	{
+ 		.cmd		= DEVLINK_CMD_RESOURCE_SET,
+ 		.validate	= GENL_DONT_VALIDATE_STRICT,
+-		.pre_doit	= devlink_nl_pre_doit,
++		.pre_doit	= devlink_nl_pre_doit_port_optional,
+ 		.doit		= devlink_nl_resource_set_doit,
+ 		.post_doit	= devlink_nl_post_doit,
+ 		.policy		= devlink_resource_set_nl_policy,
+diff --git a/net/devlink/resource.c b/net/devlink/resource.c
+index c3cfda7ea070..85f3355f40c6 100644
+--- a/net/devlink/resource.c
++++ b/net/devlink/resource.c
+@@ -20,6 +20,9 @@
+  * @resource_list: list of child resources
+  * @occ_get: occupancy getter callback
+  * @occ_get_priv: occupancy getter callback priv
++ * @cmode: configuration mode, when a new size takes effect
++ * @ops: callbacks of a runtime resource
++ * @priv: priv of @ops
   */
- int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
+ struct devlink_resource {
+ 	const char *name;
+@@ -33,6 +36,9 @@ struct devlink_resource {
+ 	struct list_head resource_list;
+ 	devlink_resource_occ_get_t *occ_get;
+ 	void *occ_get_priv;
++	enum devlink_param_cmode cmode;
++	const struct devlink_resource_ops *ops;
++	void *priv;
+ };
+ 
+ static struct devlink_resource *
+@@ -117,26 +123,45 @@ devlink_resource_validate_size(struct devlink_resource *resource, u64 size,
+ 
+ int devlink_nl_resource_set_doit(struct sk_buff *skb, struct genl_info *info)
  {
--	int i, num_req_queues = adapter->num_req_queues;
-+	int i, qnum, num_req_queues = adapter->num_req_queues;
- 	struct virtchnl_vsi_resource *vsi_res = NULL;
- 	struct iavf_vsi *vsi = &adapter->vsi;
- 	u32 key_size, lut_size;
-+	bool init_req = false;
+-	struct devlink *devlink = devlink_nl_ctx(info)->devlink;
++	struct devlink_nl_ctx *ctx = devlink_nl_ctx(info);
++	struct devlink *devlink = ctx->devlink;
++	struct devlink_port *devlink_port;
+ 	struct devlink_resource *resource;
++	struct list_head *resource_list;
+ 	u64 resource_id;
+ 	u64 size;
+ 	int err;
  
- 	for (i = 0; i < adapter->vf_res->num_vsis; i++) {
- 		if (adapter->vf_res->vsi_res[i].vsi_type == VIRTCHNL_VSI_SRIOV)
-@@ -2544,6 +2559,18 @@ int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
- 	}
- 	adapter->vsi_res = vsi_res;
+ 	if (GENL_REQ_ATTR_CHECK(info, DEVLINK_ATTR_RESOURCE_ID) ||
+ 	    GENL_REQ_ATTR_CHECK(info, DEVLINK_ATTR_RESOURCE_SIZE))
+ 		return -EINVAL;
+ 	resource_id = nla_get_u64(info->attrs[DEVLINK_ATTR_RESOURCE_ID]);
  
-+	/* in LARGE mode we ask PF at init for more queues, up to one per CPU */
-+	if (adapter->state == __IAVF_INIT_GET_RESOURCES &&
-+	    LARGE_NUM_QPAIRS_SUPPORT(adapter) &&
-+	    adapter->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_REQ_QUEUES)
-+		init_req = true;
+-	resource = devlink_resource_find(devlink, NULL, resource_id);
++	devlink_port = ctx->devlink_port;
++	if (info->attrs[DEVLINK_ATTR_PORT_INDEX] && !devlink_port)
++		return -ENODEV;
 +
-+	/* PF resets us to grant the request, but other resets could come
-+	 * first, then we have a different count and need to ask again
-+	 */
-+	if (init_req && num_req_queues != adapter->vsi_res->num_queue_pairs)
-+		num_req_queues = 0;
-+
- 	if (num_req_queues &&
- 	    num_req_queues > adapter->vsi_res->num_queue_pairs) {
- 		/* Problem.  The PF gave us fewer queues than what we had
-@@ -2620,6 +2647,18 @@ int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
- 		adapter->rss_lut_size = lut_size;
- 	}
++	resource_list = devlink_port ?
++		&devlink_port->resource_list : &devlink->resource_list;
++	resource = __devlink_resource_find(resource_list, NULL, resource_id);
+ 	if (!resource)
+ 		return -EINVAL;
  
-+	if (init_req) {
-+		qnum = min_t(int, num_online_cpus(), IAVF_MAX_REQ_QUEUES);
-+		/* granted, or we have enough */
-+		if (num_req_queues || qnum <= adapter->vsi_res->num_queue_pairs)
-+			return 0;
-+
-+		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-+		adapter->extended_caps |= IAVF_EXTENDED_CAP_RECV_REQ_QUEUES;
-+
-+		return iavf_request_queues(adapter, qnum);
-+	}
-+
- 	return 0;
- }
- 
-@@ -2666,17 +2705,18 @@ static void iavf_init_get_resources(struct iavf_adapter *adapter)
- 		goto err_alloc;
- 	}
- 
-+	/* Some features require additional messages to negotiate extended
-+	 * capabilities. These are processed in sequence by the
-+	 * __IAVF_INIT_EXTENDED_CAPS driver state.
-+	 */
-+	adapter->extended_caps = IAVF_EXTENDED_CAPS;
-+
- 	err = iavf_parse_vf_resource_msg(adapter);
- 	if (err) {
- 		dev_err(&pdev->dev, "Failed to parse VF resource message from PF (%d)\n",
- 			err);
- 		goto err_alloc;
- 	}
--	/* Some features require additional messages to negotiate extended
--	 * capabilities. These are processed in sequence by the
--	 * __IAVF_INIT_EXTENDED_CAPS driver state.
--	 */
--	adapter->extended_caps = IAVF_EXTENDED_CAPS;
- 
- 	iavf_change_state(adapter, __IAVF_INIT_EXTENDED_CAPS);
- 	return;
-@@ -2688,6 +2728,48 @@ static void iavf_init_get_resources(struct iavf_adapter *adapter)
- 	iavf_change_state(adapter, __IAVF_INIT_FAILED);
- }
- 
-+/**
-+ * iavf_init_recv_req_queues - part of requesting queues in LARGE mode
-+ * @adapter: board private structure
-+ *
-+ * Function waits for the outcome of the queue request sent by
-+ * iavf_parse_vf_resource_msg(). PF resets us when it grants the request and
-+ * replies only to deny it, then we ask for as many queues as PF can give,
-+ * unless we have that many already.
-+ */
-+static void iavf_init_recv_req_queues(struct iavf_adapter *adapter)
-+{
-+	int num = -EALREADY;
-+
-+	/* PF grants by resetting us, the event may be lost with the ARQ */
-+	if (rd32(&adapter->hw, IAVF_VF_ARQLEN1) &
-+	    IAVF_VF_ARQLEN1_ARQENABLE_MASK)
-+		num = iavf_get_req_queues_reply(adapter);
-+	else
-+		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_PENDING);
-+
-+	if (num == -EALREADY || adapter->flags & IAVF_FLAG_RESET_PENDING) {
-+		/* no reply yet, or PF reset us after granting */
-+		iavf_change_state(adapter, __IAVF_INIT_FAILED);
-+		return;
-+	}
-+
-+	adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-+	if (num > 0) {
-+		dev_info(&adapter->pdev->dev,
-+			 "Requested %d queues, PF can support %d\n",
-+			 adapter->num_req_queues, num);
-+		num = min(num, adapter->num_req_queues - 1);
-+		if (num > adapter->vsi_res->num_queue_pairs &&
-+		    !iavf_request_queues(adapter, num))
-+			return;
-+	}
-+
-+	/* go on with the queues PF has given us */
-+	adapter->num_req_queues = 0;
-+	adapter->extended_caps &= ~IAVF_EXTENDED_CAP_RECV_REQ_QUEUES;
-+}
-+
- /**
-  * iavf_init_send_offload_vlan_v2_caps - part of initializing VLAN V2 caps
-  * @adapter: board private structure
-@@ -2745,6 +2827,65 @@ static void iavf_init_recv_offload_vlan_v2_caps(struct iavf_adapter *adapter)
- 	iavf_change_state(adapter, __IAVF_INIT_FAILED);
- }
- 
-+/*
-+ * iavf_init_send_max_rss_qregion - part of querying for RSS max queue region
-+ * @adapter: board private structure
-+ *
-+ * Function processes send of the VIRTCHNL_OP_GET_MAX_RSS_QREGION to the PF.
-+ * Must clear IAVF_EXTENDED_CAP_RECV_RSS_QREGION if the message is not sent, e.g.
-+ * due to the PF not negotiating VIRTCHNL_VF_LARGE_NUM_QPAIRS.
-+ */
-+static void iavf_init_send_max_rss_qregion(struct iavf_adapter *adapter)
-+{
-+	int ret;
-+
-+	WARN_ON(!(adapter->extended_caps & IAVF_EXTENDED_CAP_SEND_RSS_QREGION));
-+
-+	ret = iavf_send_max_rss_qregion(adapter);
-+	if (ret == -EOPNOTSUPP) {
-+		/* PF does not support VIRTCHNL_VF_LARGE_NUM_QPAIRS. In this
-+		 * case, we did not send the capability exchange message and do
-+		 * not expect a response.
-+		 */
-+		adapter->extended_caps &= ~IAVF_EXTENDED_CAP_RECV_RSS_QREGION;
-+	}
-+
-+	/* We sent the message, so move on to the next step */
-+	adapter->extended_caps &= ~IAVF_EXTENDED_CAP_SEND_RSS_QREGION;
-+}
-+
-+/**
-+ * iavf_init_recv_max_rss_qregion - part of querying for RSS max queue region
-+ * @adapter: board private structure
-+ *
-+ * Function processes receipt of the RSS max qregion to be used for the LUT.
-+ */
-+static void iavf_init_recv_max_rss_qregion(struct iavf_adapter *adapter)
-+{
-+	int ret;
-+
-+	WARN_ON(!(adapter->extended_caps & IAVF_EXTENDED_CAP_RECV_RSS_QREGION));
-+
-+	memset(&adapter->max_rss_qregion, 0, sizeof(adapter->max_rss_qregion));
-+
-+	ret = iavf_get_max_rss_qregion(adapter);
-+	if (ret)
-+		goto err;
-+
-+	/* We've processed the PF response to the VIRTCHNL_OP_GET_MAX_RSS_QREGION
-+	 * message we sent previously.
-+	 */
-+	adapter->extended_caps &= ~IAVF_EXTENDED_CAP_RECV_RSS_QREGION;
-+	return;
-+
-+err:
-+	/* We didn't receive a reply. Make sure we try sending again when
-+	 * __IAVF_INIT_FAILED attempts to recover.
-+	 */
-+	adapter->extended_caps |= IAVF_EXTENDED_CAP_SEND_RSS_QREGION;
-+	iavf_change_state(adapter, __IAVF_INIT_FAILED);
-+}
-+
- /**
-  * iavf_init_send_supported_rxdids - part of querying for supported RXDID
-  * formats
-@@ -2866,6 +3007,12 @@ static void iavf_init_process_extended_caps(struct iavf_adapter *adapter)
- {
- 	WARN_ON(adapter->state != __IAVF_INIT_EXTENDED_CAPS);
- 
-+	/* Must be first, other steps would drop the reply while polling */
-+	if (adapter->extended_caps & IAVF_EXTENDED_CAP_RECV_REQ_QUEUES) {
-+		iavf_init_recv_req_queues(adapter);
-+		return;
-+	}
-+
- 	/* Process capability exchange for VLAN V2 */
- 	if (adapter->extended_caps & IAVF_EXTENDED_CAP_SEND_VLAN_V2) {
- 		iavf_init_send_offload_vlan_v2_caps(adapter);
-@@ -2893,6 +3040,16 @@ static void iavf_init_process_extended_caps(struct iavf_adapter *adapter)
- 		return;
- 	}
- 
-+	/* Process capability exchange for RSS max qregion */
-+	if (adapter->extended_caps & IAVF_EXTENDED_CAP_SEND_RSS_QREGION) {
-+		iavf_init_send_max_rss_qregion(adapter);
-+		return;
-+	}
-+	if (adapter->extended_caps & IAVF_EXTENDED_CAP_RECV_RSS_QREGION) {
-+		iavf_init_recv_max_rss_qregion(adapter);
-+		return;
-+	}
-+
- 	/* When we reach here, no further extended capabilities exchanges are
- 	 * necessary, so we finally transition into __IAVF_INIT_CONFIG_ADAPTER
- 	 */
-@@ -3006,6 +3163,10 @@ static void iavf_init_config_adapter(struct iavf_adapter *adapter)
- 	/* Setup initial PTP configuration */
- 	iavf_ptp_init(adapter);
- 
-+	/* queues requested at init are set up now */
-+	adapter->num_req_queues = 0;
-+	adapter->flags &= ~IAVF_FLAG_REINIT_ITR_NEEDED;
-+
- 	iavf_schedule_finish_config(adapter);
- 	return;
- 
-@@ -3090,7 +3251,9 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
- 			 */
- 			iavf_change_state(adapter, __IAVF_STARTUP);
- 			adapter->flags &= ~IAVF_FLAG_PF_COMMS_FAILED;
-+			/* fresh retry budget, and init asks for queues again */
- 			adapter->aq_wait_count = 0;
-+			adapter->num_req_queues = 0;
- 		}
- 		adapter->aq_required = 0;
- 		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-@@ -3129,7 +3292,8 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
- 	/* check for hw reset */
- 	reg_val = rd32(hw, IAVF_VF_ARQLEN1) & IAVF_VF_ARQLEN1_ARQENABLE_MASK;
- 	if (!reg_val) {
--		adapter->aq_required = 0;
-+		/* keep a queue request of ethtool -L that is not sent yet */
-+		adapter->aq_required &= IAVF_FLAG_AQ_REQUEST_QUEUES;
- 		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
- 		dev_err(&adapter->pdev->dev, "Hardware reset detected\n");
- 		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_PENDING);
-@@ -3365,13 +3529,19 @@ void iavf_reset_step(struct iavf_adapter *adapter)
- 			 status);
- 		goto reset_err;
- 	}
--	adapter->aq_required = 0;
-+	/* keep a queue request of ethtool -L that is not sent yet */
-+	adapter->aq_required &= IAVF_FLAG_AQ_REQUEST_QUEUES;
- 
- 	if ((adapter->flags & IAVF_FLAG_REINIT_MSIX_NEEDED) ||
- 	    (adapter->flags & IAVF_FLAG_REINIT_ITR_NEEDED)) {
- 		err = iavf_reinit_interrupt_scheme(adapter, running);
- 		if (err)
- 			goto reset_err;
-+	} else {
-+		/* queues we requested were set up by the previous reset, fewer
-+		 * of them now is a config change, not a denial
-+		 */
-+		adapter->num_req_queues = 0;
- 	}
- 
- 	if (RSS_AQ(adapter)) {
-@@ -3383,6 +3553,7 @@ void iavf_reset_step(struct iavf_adapter *adapter)
- 	}
- 
- 	adapter->aq_required |= IAVF_FLAG_AQ_GET_CONFIG;
-+	adapter->map_qps_sent = 0;
- 	adapter->aq_required |= IAVF_FLAG_AQ_MAP_VECTORS;
- 
- 	/* Certain capabilities require an extended negotiation process using
-@@ -3448,8 +3619,6 @@ void iavf_reset_step(struct iavf_adapter *adapter)
- 			err = iavf_request_traffic_irqs(adapter, netdev->name);
- 			if (err)
- 				goto reset_err;
--
--			adapter->flags &= ~IAVF_FLAG_REINIT_MSIX_NEEDED;
- 		}
- 
- 		iavf_configure(adapter);
-@@ -3467,7 +3636,8 @@ void iavf_reset_step(struct iavf_adapter *adapter)
- 		wake_up(&adapter->down_waitqueue);
- 	}
- 
--	adapter->flags &= ~IAVF_FLAG_REINIT_ITR_NEEDED;
-+	adapter->flags &= ~(IAVF_FLAG_REINIT_MSIX_NEEDED |
-+			    IAVF_FLAG_REINIT_ITR_NEEDED);
- 
- 	return;
- reset_err:
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-index fcfeca6b3f00..e9b6f10f08bd 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-@@ -170,6 +170,7 @@ int iavf_send_vf_config_msg(struct iavf_adapter *adapter)
- 	       VIRTCHNL_VF_OFFLOAD_VLAN_V2 |
- 	       VIRTCHNL_VF_OFFLOAD_RX_FLEX_DESC |
- 	       VIRTCHNL_VF_OFFLOAD_CRC |
-+	       VIRTCHNL_VF_LARGE_NUM_QPAIRS |
- 	       VIRTCHNL_VF_OFFLOAD_ENCAP_CSUM |
- 	       VIRTCHNL_VF_OFFLOAD_REQ_QUEUES |
- 	       VIRTCHNL_VF_CAP_PTP |
-@@ -251,29 +252,46 @@ int iavf_send_vf_ptp_caps_msg(struct iavf_adapter *adapter)
- 				(u8 *)&hw_caps, sizeof(hw_caps));
- }
- 
-+int iavf_send_max_rss_qregion(struct iavf_adapter *adapter)
-+{
-+	adapter->aq_required &= ~IAVF_FLAG_AQ_GET_MAX_RSS_QREGION;
-+
-+	if (!LARGE_NUM_QPAIRS_SUPPORT(adapter))
++	if (devlink_port && resource->cmode != DEVLINK_PARAM_CMODE_RUNTIME) {
++		NL_SET_ERR_MSG(info->extack,
++			       "Only runtime port resources can be set");
 +		return -EOPNOTSUPP;
++	}
 +
-+	adapter->current_op = VIRTCHNL_OP_GET_MAX_RSS_QREGION;
-+	return iavf_send_pf_msg(adapter, VIRTCHNL_OP_GET_MAX_RSS_QREGION,
-+				NULL, 0);
+ 	size = nla_get_u64(info->attrs[DEVLINK_ATTR_RESOURCE_SIZE]);
+ 	err = devlink_resource_validate_size(resource, size, info->extack);
+ 	if (err)
+ 		return err;
+ 
++	if (resource->cmode == DEVLINK_PARAM_CMODE_RUNTIME)
++		return resource->ops->size_set(resource->priv, size,
++					       info->extack);
++
+ 	resource->size_new = size;
+ 	devlink_resource_validate_children(resource);
+ 	if (resource->parent)
+@@ -171,8 +196,15 @@ static int devlink_resource_occ_put(struct devlink_resource *resource,
+ 				  resource->occ_get(resource->occ_get_priv));
+ }
+ 
++static u64 devlink_resource_size(struct devlink_resource *resource)
++{
++	if (resource->cmode == DEVLINK_PARAM_CMODE_RUNTIME)
++		return resource->ops->size_get(resource->priv);
++	return resource->size;
 +}
 +
- /**
-  * iavf_validate_num_queues
-  * @adapter: adapter structure
-  *
-  * Validate that the number of queues the PF has sent in
-  * VIRTCHNL_OP_GET_VF_RESOURCES is not larger than the VF can handle.
-  **/
- static void iavf_validate_num_queues(struct iavf_adapter *adapter)
+ static int devlink_resource_put(struct devlink *devlink, struct sk_buff *skb,
+-				struct devlink_resource *resource)
++				struct devlink_resource *resource, bool port)
  {
--	if (adapter->vf_res->num_queue_pairs > IAVF_MAX_REQ_QUEUES_VCV1) {
--		struct virtchnl_vsi_resource *vsi_res;
--		int i;
-+	u32 max_req_queues = IAVF_MAX_REQ_QUEUES;
-+
-+	if (!LARGE_NUM_QPAIRS_SUPPORT(adapter))
-+		max_req_queues = IAVF_MAX_VSI_QP;
+ 	struct devlink_resource *child_resource;
+ 	struct nlattr *child_resource_attr;
+@@ -183,9 +215,14 @@ static int devlink_resource_put(struct devlink *devlink, struct sk_buff *skb,
+ 		return -EMSGSIZE;
  
-+	if (adapter->vf_res->num_queue_pairs > max_req_queues) {
- 		dev_info(&adapter->pdev->dev, "Received %d queues, but can only have a max of %d\n",
- 			 adapter->vf_res->num_queue_pairs,
--			 IAVF_MAX_REQ_QUEUES_VCV1);
-+			 max_req_queues);
- 		dev_info(&adapter->pdev->dev, "Fixing by reducing queues to %d\n",
--			 IAVF_MAX_REQ_QUEUES_VCV1);
--		adapter->vf_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES_VCV1;
--		for (i = 0; i < adapter->vf_res->num_vsis; i++) {
--			vsi_res = &adapter->vf_res->vsi_res[i];
--			vsi_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES_VCV1;
--		}
-+			 max_req_queues);
-+		adapter->vf_res->num_queue_pairs = max_req_queues;
-+	}
-+	for (int i = 0; i < adapter->vf_res->num_vsis; i++) {
-+		struct virtchnl_vsi_resource *vsi_res;
-+
-+		vsi_res = &adapter->vf_res->vsi_res[i];
-+		if (vsi_res->num_queue_pairs > max_req_queues)
-+			vsi_res->num_queue_pairs = max_req_queues;
+ 	if (nla_put_string(skb, DEVLINK_ATTR_RESOURCE_NAME, resource->name) ||
+-	    devlink_nl_put_u64(skb, DEVLINK_ATTR_RESOURCE_SIZE, resource->size) ||
++	    devlink_nl_put_u64(skb, DEVLINK_ATTR_RESOURCE_SIZE,
++			       devlink_resource_size(resource)) ||
+ 	    devlink_nl_put_u64(skb, DEVLINK_ATTR_RESOURCE_ID, resource->id))
+ 		goto nla_put_failure;
++	/* only runtime port resources can be set */
++	if ((!port || resource->cmode == DEVLINK_PARAM_CMODE_RUNTIME) &&
++	    nla_put_u8(skb, DEVLINK_ATTR_RESOURCE_CMODE, resource->cmode))
++		goto nla_put_failure;
+ 	if (resource->size != resource->size_new &&
+ 	    devlink_nl_put_u64(skb, DEVLINK_ATTR_RESOURCE_SIZE_NEW,
+ 			       resource->size_new))
+@@ -207,7 +244,7 @@ static int devlink_resource_put(struct devlink *devlink, struct sk_buff *skb,
+ 		goto nla_put_failure;
+ 
+ 	list_for_each_entry(child_resource, &resource->resource_list, list) {
+-		if (devlink_resource_put(devlink, skb, child_resource))
++		if (devlink_resource_put(devlink, skb, child_resource, port))
+ 			goto resource_put_failure;
  	}
- }
  
-@@ -371,6 +389,62 @@ int iavf_get_vf_ptp_caps(struct iavf_adapter *adapter)
- 	return err;
- }
- 
-+int iavf_get_max_rss_qregion(struct iavf_adapter *adapter)
-+{
-+	struct iavf_arq_event_info event;
-+	int err;
-+	u16 len;
-+
-+	len = sizeof(struct virtchnl_max_rss_qregion);
-+	event.buf_len = len;
-+	event.msg_buf = kzalloc(len, GFP_KERNEL);
-+	if (!event.msg_buf)
-+		return -ENOMEM;
-+
-+	err = iavf_poll_virtchnl_msg(&adapter->hw, &event,
-+				     VIRTCHNL_OP_GET_MAX_RSS_QREGION);
-+	if (!err && event.msg_len == len) {
-+		memcpy(&adapter->max_rss_qregion, event.msg_buf, len);
-+		adapter->max_rss_qregion.qregion_width =
-+			min(adapter->max_rss_qregion.qregion_width,
-+			    ilog2(IAVF_MAX_REQ_QUEUES));
-+	}
-+
-+	adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-+
-+	kfree(event.msg_buf);
-+	return err;
-+}
-+
-+/**
-+ * iavf_get_req_queues_reply - poll for PF reply to our queue request
-+ * @adapter: private adapter structure
-+ *
-+ * PF resets us when it grants the request, so a reply means a denial.
-+ *
-+ * Return: number of queues PF can give us, or negative error code.
-+ */
-+int iavf_get_req_queues_reply(struct iavf_adapter *adapter)
-+{
-+	/* poll looks for the reset event in the same buffer */
-+	union {
-+		struct virtchnl_vf_res_request vfres;
-+		struct virtchnl_pf_event vpe;
-+	} msg = {};
-+	struct iavf_arq_event_info event = {
-+		.buf_len = sizeof(msg),
-+		.msg_buf = (u8 *)&msg,
-+	};
-+	int err;
-+
-+	err = iavf_poll_virtchnl_msg(&adapter->hw, &event,
-+				     VIRTCHNL_OP_REQUEST_QUEUES);
-+	if (!err && event.msg_len != sizeof(msg.vfres))
-+		err = -EIO;
-+
-+	return err ?: msg.vfres.num_queue_pairs;
-+}
-+
- /**
-  * iavf_configure_queues
-  * @adapter: adapter structure
-@@ -438,6 +512,51 @@ void iavf_configure_queues(struct iavf_adapter *adapter)
- 	kfree(vqci);
- }
- 
-+/**
-+ * iavf_enable_disable_queues_v2 - send V2 messages of ENABLE/DISABLE queues ops
-+ * @adapter: private adapter structure
-+ * @enable: true to enable and false to disable the queues
-+ */
-+static void iavf_enable_disable_queues_v2(struct iavf_adapter *adapter, bool enable)
-+{
-+	enum virtchnl_ops op = VIRTCHNL_OP_ENABLE_QUEUES_V2;
-+	struct virtchnl_del_ena_dis_queues *msg;
-+	u64 flag = IAVF_FLAG_AQ_ENABLE_QUEUES;
-+	struct virtchnl_queue_chunk *chunk;
-+	int len;
-+
-+	if (!enable) {
-+		op = VIRTCHNL_OP_DISABLE_QUEUES_V2;
-+		flag = IAVF_FLAG_AQ_DISABLE_QUEUES;
-+	}
-+
-+	/* We need 2 chunks (one Tx and one Rx). */
-+	len = virtchnl_struct_size(msg, chunks, 2);
-+	msg = kzalloc(len, GFP_KERNEL);
-+	if (!msg)
-+		return;
-+
-+	adapter->current_op = op;
-+
-+	msg->vport_id = adapter->vsi_res->vsi_id;
-+	msg->num_chunks = 2;
-+
-+	/* Tx first: PF stops at the first queue it fails to enable/disable */
-+	chunk = &msg->chunks[0];
-+	chunk->type = VIRTCHNL_QUEUE_TYPE_TX;
-+	chunk->start_queue_id = 0;
-+	chunk->num_queues = adapter->num_active_queues;
-+
-+	chunk++;
-+	chunk->type = VIRTCHNL_QUEUE_TYPE_RX;
-+	chunk->start_queue_id = 0;
-+	chunk->num_queues = adapter->num_active_queues;
-+
-+	adapter->aq_required &= ~flag;
-+	iavf_send_pf_msg(adapter, op, (u8 *)msg, len);
-+	kfree(msg);
-+}
-+
- /**
-  * iavf_enable_queues
-  * @adapter: adapter structure
-@@ -454,6 +573,12 @@ void iavf_enable_queues(struct iavf_adapter *adapter)
- 			adapter->current_op);
- 		return;
- 	}
-+
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter)) {
-+		iavf_enable_disable_queues_v2(adapter, true);
-+		return;
-+	}
-+
- 	adapter->current_op = VIRTCHNL_OP_ENABLE_QUEUES;
- 	vqs.vsi_id = adapter->vsi_res->vsi_id;
- 	vqs.tx_queues = BIT(min(adapter->num_active_queues,
-@@ -480,6 +605,12 @@ void iavf_disable_queues(struct iavf_adapter *adapter)
- 			adapter->current_op);
- 		return;
- 	}
-+
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter)) {
-+		iavf_enable_disable_queues_v2(adapter, false);
-+		return;
-+	}
-+
- 	adapter->current_op = VIRTCHNL_OP_DISABLE_QUEUES;
- 	vqs.vsi_id = adapter->vsi_res->vsi_id;
- 	vqs.tx_queues = BIT(min(adapter->num_active_queues,
-@@ -490,6 +621,50 @@ void iavf_disable_queues(struct iavf_adapter *adapter)
- 			 (u8 *)&vqs, sizeof(vqs));
- }
- 
-+static void iavf_map_queue_vector(struct iavf_adapter *adapter)
-+{
-+	struct virtchnl_queue_vector_maps *qvmaps;
-+	int first = adapter->map_qps_sent;
-+	struct virtchnl_queue_vector *qv;
-+	int len, qnum;
-+
-+	qnum = min_t(int, adapter->num_active_queues - first,
-+		     iavf_max_vc_entries(qvmaps, qv_maps) / 2);
-+	len = virtchnl_struct_size(qvmaps, qv_maps, 2 * qnum);
-+	qvmaps = kzalloc(len, GFP_KERNEL);
-+	if (!qvmaps)
-+		return;
-+
-+	qvmaps->vport_id = adapter->vsi_res->vsi_id;
-+	qvmaps->num_qv_maps = 2 * qnum;
-+	qv = qvmaps->qv_maps;
-+	for (int qid = first; qid < first + qnum; qid++) {
-+		struct iavf_q_vector *q_vector;
-+
-+		q_vector = adapter->tx_rings[qid].q_vector;
-+		qv->queue_id = qid;
-+		qv->vector_id = NONQ_VECS + q_vector->v_idx;
-+		qv->itr_idx = IAVF_TX_ITR;
-+		qv->queue_type = VIRTCHNL_QUEUE_TYPE_TX;
-+		qv++;
-+
-+		q_vector = adapter->rx_rings[qid].q_vector;
-+		qv->queue_id = qid;
-+		qv->vector_id = NONQ_VECS + q_vector->v_idx;
-+		qv->itr_idx = IAVF_RX_ITR;
-+		qv->queue_type = VIRTCHNL_QUEUE_TYPE_RX;
-+		qv++;
-+	}
-+
-+	adapter->current_op = VIRTCHNL_OP_MAP_QUEUE_VECTOR;
-+	adapter->map_qps_sent += qnum;
-+	if (adapter->map_qps_sent == adapter->num_active_queues)
-+		adapter->aq_required &= ~IAVF_FLAG_AQ_MAP_VECTORS;
-+	iavf_send_pf_msg(adapter, VIRTCHNL_OP_MAP_QUEUE_VECTOR,
-+			 (u8 *)qvmaps, len);
-+	kfree(qvmaps);
-+}
-+
- /**
-  * iavf_map_queues
-  * @adapter: adapter structure
-@@ -511,6 +686,12 @@ void iavf_map_queues(struct iavf_adapter *adapter)
- 			adapter->current_op);
- 		return;
- 	}
-+
-+	if (LARGE_NUM_QPAIRS_SUPPORT(adapter)) {
-+		iavf_map_queue_vector(adapter);
-+		return;
-+	}
-+
- 	adapter->current_op = VIRTCHNL_OP_CONFIG_IRQ_MAP;
- 
- 	q_vectors = adapter->num_msix_vectors - NONQ_VECS;
-@@ -547,6 +728,40 @@ void iavf_map_queues(struct iavf_adapter *adapter)
- 	kfree(vimi);
- }
- 
-+/**
-+ * iavf_request_queues - request queues via virtchnl
-+ * @adapter: adapter structure
-+ * @num: number of requested queues
-+ *
-+ * Return: 0 on success, negative on failure.
-+ */
-+int iavf_request_queues(struct iavf_adapter *adapter, int num)
-+{
-+	struct virtchnl_vf_res_request vfres = { num };
-+	int err;
-+
-+	if (adapter->current_op != VIRTCHNL_OP_UNKNOWN) {
-+		/* bail because we already have a command pending */
-+		dev_err(&adapter->pdev->dev, "Cannot request queues, command %d pending\n",
-+			adapter->current_op);
-+		return -EBUSY;
-+	}
-+
-+	adapter->current_op = VIRTCHNL_OP_REQUEST_QUEUES;
-+	adapter->flags |= IAVF_FLAG_REINIT_ITR_NEEDED;
-+	adapter->num_req_queues = num;
-+
-+	err = iavf_send_pf_msg(adapter, VIRTCHNL_OP_REQUEST_QUEUES,
-+			       (u8 *)&vfres, sizeof(vfres));
-+	if (err) {
-+		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-+		adapter->flags &= ~IAVF_FLAG_REINIT_ITR_NEEDED;
-+		adapter->num_req_queues = 0;
-+	}
-+
-+	return err;
-+}
-+
- /**
-  * iavf_set_mac_addr_type - Set the correct request type from the filter type
-  * @virtchnl_ether_addr: pointer to requested list element
-@@ -2570,6 +2785,18 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
- 			adapter->aq_required &= ~(IAVF_FLAG_AQ_CONFIGURE_QUEUES |
- 						   IAVF_FLAG_AQ_ENABLE_QUEUES);
- 			break;
-+		case VIRTCHNL_OP_MAP_QUEUE_VECTOR:
-+			dev_err(&adapter->pdev->dev, "Failed to map queues to vectors, error %s\n",
-+				iavf_stat_str(&adapter->hw, v_retval));
-+			/* don't send the remaining queues */
-+			adapter->aq_required &= ~IAVF_FLAG_AQ_MAP_VECTORS;
-+			break;
-+		case VIRTCHNL_OP_REQUEST_QUEUES:
-+			dev_err(&adapter->pdev->dev, "Failed to request queues, error %s\n",
-+				iavf_stat_str(&adapter->hw, v_retval));
-+			adapter->num_req_queues = 0;
-+			adapter->flags &= ~IAVF_FLAG_REINIT_ITR_NEEDED;
-+			break;
- 		default:
- 			dev_err(&adapter->pdev->dev, "PF returned error %d (%s) to our request %d\n",
- 				v_retval, iavf_stat_str(&adapter->hw, v_retval),
-@@ -2713,6 +2940,22 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
- 			aq_required;
+@@ -226,7 +263,7 @@ static int devlink_resource_put(struct devlink *devlink, struct sk_buff *skb,
+ static int devlink_resource_list_fill(struct sk_buff *skb,
+ 				      struct devlink *devlink,
+ 				      struct list_head *resource_list_head,
+-				      int *idx)
++				      int *idx, bool port)
+ {
+ 	struct devlink_resource *resource;
+ 	int i = 0;
+@@ -237,7 +274,7 @@ static int devlink_resource_list_fill(struct sk_buff *skb,
+ 			i++;
+ 			continue;
  		}
- 		break;
-+	case VIRTCHNL_OP_GET_MAX_RSS_QREGION: {
-+		u16 width = adapter->max_rss_qregion.qregion_width;
-+
-+		if (v_retval || msglen != sizeof(adapter->max_rss_qregion))
-+			break;
-+		memcpy(&adapter->max_rss_qregion, msg, msglen);
-+		adapter->max_rss_qregion.qregion_width =
-+			min(adapter->max_rss_qregion.qregion_width,
-+			    ilog2(IAVF_MAX_REQ_QUEUES));
-+		/* LUT was filled before this reply, for the old region */
-+		if (adapter->max_rss_qregion.qregion_width != width) {
-+			iavf_fill_rss_lut(adapter);
-+			iavf_config_rss(adapter);
-+		}
-+		break;
-+	}
- 	case VIRTCHNL_OP_GET_SUPPORTED_RXDIDS:
- 		if (msglen != sizeof(u64))
- 			return;
-@@ -2733,20 +2976,23 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
- 		iavf_virtchnl_ptp_get_time(adapter, msg, msglen);
- 		break;
- 	case VIRTCHNL_OP_ENABLE_QUEUES:
-+	case VIRTCHNL_OP_ENABLE_QUEUES_V2:
- 		/* enable transmits */
- 		iavf_irq_enable(adapter, true);
- 		adapter->flags &= ~IAVF_FLAG_QUEUES_DISABLED;
- 		break;
- 	case VIRTCHNL_OP_DISABLE_QUEUES:
-+	case VIRTCHNL_OP_DISABLE_QUEUES_V2:
- 		iavf_free_all_tx_resources(adapter);
- 		iavf_free_all_rx_resources(adapter);
- 		if (adapter->state == __IAVF_DOWN_PENDING) {
- 			iavf_change_state(adapter, __IAVF_DOWN);
- 			wake_up(&adapter->down_waitqueue);
- 		}
- 		break;
- 	case VIRTCHNL_OP_VERSION:
- 	case VIRTCHNL_OP_CONFIG_IRQ_MAP:
-+	case VIRTCHNL_OP_MAP_QUEUE_VECTOR:
- 		/* Don't display an error if we get these out of sequence.
- 		 * If the firmware needed to get kicked, we'll get these and
- 		 * it's no problem.
-@@ -2769,7 +3015,8 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
- 		struct virtchnl_vf_res_request *vfres =
- 			(struct virtchnl_vf_res_request *)msg;
+-		err = devlink_resource_put(devlink, skb, resource);
++		err = devlink_resource_put(devlink, skb, resource, port);
+ 		if (err) {
+ 			*idx = i;
+ 			return err;
+@@ -295,7 +332,8 @@ static int devlink_resource_fill(struct genl_info *info,
+ 	incomplete = false;
+ 	i = 0;
+ 	list_for_each_entry_from(resource, resource_list, list) {
+-		err = devlink_resource_put(devlink, skb, resource);
++		err = devlink_resource_put(devlink, skb, resource,
++					   devlink_port);
+ 		if (err) {
+ 			if (!i)
+ 				goto err_resource_put;
+@@ -378,7 +416,8 @@ devlink_resource_dump_fill_one(struct sk_buff *skb, struct devlink *devlink,
+ 	if (!resources_attr)
+ 		goto nla_put_failure;
  
--		if (vfres->num_queue_pairs != adapter->num_req_queues) {
-+		if (!v_retval &&
-+		    vfres->num_queue_pairs != adapter->num_req_queues) {
- 			dev_info(&adapter->pdev->dev,
- 				 "Requested %d queues, PF can support %d\n",
- 				 adapter->num_req_queues,
+-	err = devlink_resource_list_fill(skb, devlink, resource_list, idx);
++	err = devlink_resource_list_fill(skb, devlink, resource_list, idx,
++					 devlink_port);
+ 	if (err) {
+ 		if (*idx == start_idx)
+ 			goto resource_list_cancel;
+@@ -514,6 +553,11 @@ __devl_resource_register(struct devlink *devlink,
+ 							  NULL,
+ 							  parent_resource_id);
+ 		if (parent_resource) {
++			if (WARN_ON(parent_resource->cmode ==
++				    DEVLINK_PARAM_CMODE_RUNTIME)) {
++				kfree(resource);
++				return -EINVAL;
++			}
+ 			resource_list = &parent_resource->resource_list;
+ 			resource->parent = parent_resource;
+ 		} else {
+@@ -527,6 +571,7 @@ __devl_resource_register(struct devlink *devlink,
+ 	resource->size_new = resource_size;
+ 	resource->id = resource_id;
+ 	resource->size_valid = true;
++	resource->cmode = DEVLINK_PARAM_CMODE_DRIVERINIT;
+ 	memcpy(&resource->size_params, params, sizeof(resource->size_params));
+ 	INIT_LIST_HEAD(&resource->resource_list);
+ 	list_add_tail(&resource->list, resource_list);
+@@ -622,6 +667,8 @@ EXPORT_SYMBOL_GPL(devlink_resources_unregister);
+  * @devlink: devlink
+  * @resource_id: the requested resource id
+  * @p_resource_size: ptr to update
++ *
++ * For a runtime resource, just get the size from its size_get() callback.
+  */
+ int devl_resource_size_get(struct devlink *devlink,
+ 			   u64 resource_id,
+@@ -634,6 +681,10 @@ int devl_resource_size_get(struct devlink *devlink,
+ 	resource = devlink_resource_find(devlink, NULL, resource_id);
+ 	if (!resource)
+ 		return -EINVAL;
++	if (resource->cmode == DEVLINK_PARAM_CMODE_RUNTIME) {
++		*p_resource_size = resource->ops->size_get(resource->priv);
++		return 0;
++	}
+ 	*p_resource_size = resource->size_new;
+ 	resource->size = resource->size_new;
+ 	return 0;
+@@ -690,6 +741,75 @@ void devl_resource_occ_get_unregister(struct devlink *devlink,
+ }
+ EXPORT_SYMBOL_GPL(devl_resource_occ_get_unregister);
+ 
++static void
++__devl_resource_runtime_register(struct devlink *devlink,
++				 struct list_head *resource_list_head,
++				 u64 resource_id,
++				 const struct devlink_resource_ops *ops,
++				 void *priv)
++{
++	struct devlink_resource *resource;
++
++	lockdep_assert_held(&devlink->lock);
++
++	resource = __devlink_resource_find(resource_list_head, NULL, resource_id);
++	if (WARN_ON(!resource || !ops || !ops->size_get || !ops->size_set))
++		return;
++	if (WARN_ON(resource->parent || !list_empty(&resource->resource_list)))
++		return;
++	WARN_ON(resource->cmode == DEVLINK_PARAM_CMODE_RUNTIME);
++
++	resource->cmode = DEVLINK_PARAM_CMODE_RUNTIME;
++	resource->ops = ops;
++	resource->priv = priv;
++}
++
++/**
++ * devl_resource_runtime_register - make the resource size runtime configurable
++ *
++ * @devlink: devlink
++ * @resource_id: resource id
++ * @ops: size callbacks
++ * @priv: priv of @ops
++ *
++ * A new size of a runtime resource takes effect immediately: @ops->size_set
++ * is called with a size that fits the size parameters of the resource, and
++ * must either apply it, or fail with nothing changed. The driver owns the
++ * size, @ops->size_get reports it. Both callbacks are called with the instance
++ * lock held. The resource must have no parent and no children.
++ */
++void devl_resource_runtime_register(struct devlink *devlink, u64 resource_id,
++				    const struct devlink_resource_ops *ops,
++				    void *priv)
++{
++	__devl_resource_runtime_register(devlink, &devlink->resource_list,
++					 resource_id, ops, priv);
++}
++EXPORT_SYMBOL_GPL(devl_resource_runtime_register);
++
++/**
++ * devl_port_resource_runtime_register - make the port resource size runtime
++ *					 configurable
++ *
++ * @devlink_port: devlink port
++ * @resource_id: resource id
++ * @ops: size callbacks
++ * @priv: priv of @ops
++ *
++ * Like devl_resource_runtime_register(), but for a port resource.
++ */
++void
++devl_port_resource_runtime_register(struct devlink_port *devlink_port,
++				    u64 resource_id,
++				    const struct devlink_resource_ops *ops,
++				    void *priv)
++{
++	__devl_resource_runtime_register(devlink_port->devlink,
++					 &devlink_port->resource_list,
++					 resource_id, ops, priv);
++}
++EXPORT_SYMBOL_GPL(devl_port_resource_runtime_register);
++
+ /**
+  * devl_port_resource_register - devlink port resource register
+  *
 -- 
 2.51.1
 
