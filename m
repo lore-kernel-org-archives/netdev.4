@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028717;
-	b=p2aR+CIpCfHpHls8QLv3or2od53wz9tmTHKRmyabTvS561y/oMFfa3x3+bH1s85iJ2hT
-	 cLi3rsWMDd9Mcs/WoXmcUIIkbkE+yVH7QX5YEjRsNonmCie6U+/+Wff+dm5jpXP0BTi/f
-	 BaTS5aPqiKV6Hb3I8S6RtHq/QMcoDMDaCh9wfTN+v9zsuHqai788dO4NEyG/9AmC9lQSU
-	 O8ldt/sKcEERYZo7s3OdWJoA1dMUHDltGMNM3akprDhz5fYUA4zUeGqemUas/mRAImlx9
-	 N4lajxQZrTDdKt6Zz/FU40aJJbUTjSHAtvBPZPYnMd0oIqrE7tLGsE/Yc9/c0GWOH0w==
+	t=1798028719;
+	b=4H7atfit5TTS4Sl0sDx6m0K420cbtp5iGBIQmfKc/7ijpsdM0KOHBvC2RSKMdZy/J3E3
+	 892sv8QxG8ohFRy1Do5oFvynBTdQVtIaTQWKgVPjPCPcEnvHYpBzLm4VvafzUvUbjc/Pg
+	 TxJgKTYM5QM441kp7hUXJQws1+LGjNA0YOfk9LeLROGX+VNQ+bwiA8A3jCIEdrT/Z7gEQ
+	 eU+/7dFi5dPbujiR0Mj9PfBB4PEf07bRO2z9f9Rc/RmRRmkNWh/g0eyOS2Z2lQpUKKTsP
+	 B+ZPBxmdX48ZuvLHyumvqXiOruGVSGFIk9IB35+DTtYDh7r01ljTRnVQIWvdomeTp2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028719;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5zVt7rrB1uviniXKKSkVJ3DEzuOLvTJKrHa/b3iGhbs=;
-	b=wxqaapeEMza8UqBfQP7aMBeKWAcz8LkOV9MrQzCRPV82eYobOb5KVrpguHOA28y21yqU
-	 0JU6Ru54DoKHMA8J35qPcE9HnbUJsxrcdQlfVoZSUeLRQnnY2ahqBJesSKJZ92tCcHDJj
-	 5KzNEcNWbbM4XZxql837bgl6S2qSfJERTihOTHE1mSEOx6TW5r2d/tDgEKEcpS/J8uZk3
-	 shs6va6wNUIwkbnwttMa2OI1js98464DV30luc5RIU1D2FZMYCRREJzQkVcad8P5HQJeV
-	 3Skz2oCdU/QAyszPAayY0g9wIV2cA9zEhL7Lk9XHseCaEFPMU7e+YpVUtJmG4KBEZ9Q==
+	bh=RMU+DzYeuKAYPNkjPeGn9FTHw9FVXdzPLiPw93vAWu8=;
+	b=Ic16NnpTqtgQjpsq8HNauiJbJvNBW0+Y0G2qz1AeHOYCKo/lX36FzTnNvr6MqSidB+ps
+	 rPVyT4uRhCsIWZWmXTnwry6hytUmxKW0eddwhte4uDBchl3bSr7+kJM3smHfozTpQyMs/
+	 xh54lSPRwvUap/w5qLLvCkbEB/BTUOx+Jphv38DkdUJO3CfrOJqhD/ajNcCji3K9Tr/ja
+	 1orciTmeMBjEKz/Xjv0UGrx1HWsQmb58whug0+C7uLcfNjh2zK5CC6FB7duowBONraNc7
+	 vWK09k/n2L/EcL2KXz6QIMkTPOnYCLrusBs5Iw+N6AelNoWP6ntfRWJ0cok9QCMiEDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTJW3HRF;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fhB6Rq8R;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA76606A33A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA76606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E63C606A33B
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E63C606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTJW3HRF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fhB6Rq8R
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798028718; x=1829564718;
+  t=1798028719; x=1829564719;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=5zVt7rrB1uviniXKKSkVJ3DEzuOLvTJKrHa/b3iGhbs=;
-  b=dTJW3HRFlBXTmn6gSvArhqBdf+Tok2Wr6xvpt+CS/6ASSbUawPifcQm0
-   M0/u8X0tAbHoXem/iKr3inejO88LN8KdnNUhOzsAVHiwH4t7M7/+VfdDw
-   4+eswa3dLiYSDTJfM/j21cU0n0fWmizGdR/tZyj/Z1y98ItHfWGladok+
-   ZFqjf4xoos8TrFDZuIh6n2yVpIvih+/xZ2Q60y2MOJDxQBr+9ysLXluil
-   zrFShssMci5nkrmgyxC1kDLVC62i283SeYqEzSKtbxblJ8HQEKxmCFxb0
-   ev9bE9pbMqZzUlRB/tw4zaZHzyvLFI6NsaVAd8qLCCPUTrURjVwc1amSl
-   A==;
-X-CSE-ConnectionGUID: mxfpe7f8SPyTPSOJpXBzxQ==
-X-CSE-MsgGUID: TgiRx54QRpKF8IZnn5jXmw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161718"
+  bh=RMU+DzYeuKAYPNkjPeGn9FTHw9FVXdzPLiPw93vAWu8=;
+  b=fhB6Rq8R+cQh+g8d0pRGi2twXwdAlVuNtT2yJ4hy1Zst8lyhA9Kts7Bs
+   kNOqmc/zAbLL/CGo9V+1zf2x/WuhZnpti52XpcOm2v/lC+cXYpf1M8t9q
+   0Z0oL2Pu8oP5Svbpoye76l3mVpC3yfcxSvjeZM3smQP9FmQf9bcdTiwXN
+   sFFp6Fafn6RQhW3ENReLjm0xdnJKopuNKTcf+sgDfzsLqfAohGh4se4Nn
+   9NdSQAt5wz95FMNg2NTI5cwT4v2WHCqcoChFwViucTcr2XFsvxY0A51+v
+   9GvjoJZSrOPjsjRUxOJw0/lR1o/pa+RKkDJgiLVQ56Je2QDR7iDva4dnp
+   w==;
+X-CSE-ConnectionGUID: 3qWq/rT4TMSlJct12yOhtQ==
+X-CSE-MsgGUID: P0QvLQTOR3iuRpvd8nS7XQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161730"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7161718"
+   d="scan'208";a="7161730"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:18 -0800
-X-CSE-ConnectionGUID: iG7w014YQfeOp3low8OTTQ==
-X-CSE-MsgGUID: 07xUiXw7R5iNr51uRfyjfg==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:19 -0800
+X-CSE-ConnectionGUID: cweYygosQ6qHYNShD+J0EA==
+X-CSE-MsgGUID: oLlXpNhDRFudzkE0qpCPLQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19303455"
+   d="scan'208";a="19303460"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:12 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:14 -0800
 Received: from pkitszel-desk.tendawifi.com (unknown [10.245.244.158])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id F32FE2FC45;
-	Wed, 23 Dec 2026 12:25:09 +0000 (GMT)
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id B61A92FC46;
+	Wed, 23 Dec 2026 12:25:11 +0000 (GMT)
 From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -86,11 +86,10 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	brett.creeley@amd.com,
 	Petr Oros <poros@redhat.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Wojciech Drewek <wojciech.drewek@intel.com>
-Subject: [RFC net-next v9 01/13] ice: add VF queue ena/dis helper functions
-Date: Wed, 23 Dec 2026 13:14:30 +0100
-Message-ID: <20261223122453.121382-2-przemyslaw.kitszel@intel.com>
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Subject: [RFC net-next v9 02/13] ice: add Global RSS LUT alloc and free, set LUT type in VSI ctx
+Date: Wed, 23 Dec 2026 13:14:31 +0100
+Message-ID: <20261223122453.121382-3-przemyslaw.kitszel@intel.com>
 X-Mailer: git-send-email 2.51.1
 In-Reply-To: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
 References: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
@@ -105,202 +104,187 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Brett Creeley <brett.creeley@intel.com>
+Add AQ commands for RSS Global LUT allocation and free operations.
+The new functions are used by subsequent commits.
 
-Add three new functions:
-- ice_vf_vsi_dis_single_rxq()
-- ice_vf_vsi_ena_single_rxq()
-- ice_vf_vsi_ena_single_txq()
- (ice_vf_vsi_dis_single_txq() was introduced earlier).
+Fill the RSS LUT type and the GLOBAL LUT ID of the VSI context from the
+VSI, for VSI ADD and UPDATE AQ.
 
-Those functions wrap operations needed in the processes of enabling
-and disabling single Tx/Rx VF queue, which are:
-- check if the queue is not already in desired state
-- perform the dis/ena operations
-- bookkeeping of the queue's state.
-
-Future commit will use them from another callsite.
-
+Co-developed-by: Brett Creeley <brett.creeley@intel.com>
 Signed-off-by: Brett Creeley <brett.creeley@intel.com>
-Signed-off-by: Wojciech Drewek <wojciech.drewek@intel.com>
-Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
-v2:
- * convert one comment to kdoc (Alex)
- * fix typos (Sashiko)
- * rebase: move ice_vf_dis_rxq_interrupt(), added to ice_vc_dis_qs_msg()
-   by commit fb096882095e ("ice: fix VF interrupts cleanup"), into
-   ice_vf_vsi_dis_single_rxq()
----
- drivers/net/ethernet/intel/ice/virt/queues.c | 117 ++++++++++++++-----
- 1 file changed, 89 insertions(+), 28 deletions(-)
+v8:
+ * commit message: the subject promised a vsi_update helper, which is
+   not added (me)
 
-diff --git a/drivers/net/ethernet/intel/ice/virt/queues.c b/drivers/net/ethernet/intel/ice/virt/queues.c
-index ac7f98479b13..a22780575086 100644
---- a/drivers/net/ethernet/intel/ice/virt/queues.c
-+++ b/drivers/net/ethernet/intel/ice/virt/queues.c
-@@ -242,6 +242,57 @@ static void ice_vf_dis_rxq_interrupt(struct ice_vsi *vsi, u32 q_idx)
- 	ice_flush(hw);
+v2: fix whitespace (Sashiko)
+---
+ drivers/net/ethernet/intel/ice/ice.h          |  1 +
+ .../net/ethernet/intel/ice/ice_adminq_cmd.h   |  1 +
+ drivers/net/ethernet/intel/ice/ice_switch.h   |  2 +
+ drivers/net/ethernet/intel/ice/ice_lib.c      | 28 +++++++++++--
+ drivers/net/ethernet/intel/ice/ice_switch.c   | 41 +++++++++++++++++++
+ 5 files changed, 69 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+index 743463235348..caf2c8f26cd5 100644
+--- a/drivers/net/ethernet/intel/ice/ice.h
++++ b/drivers/net/ethernet/intel/ice/ice.h
+@@ -368,6 +368,7 @@ struct ice_vsi {
+ 	u8 *rss_hkey_user;	/* User configured hash keys */
+ 	u8 *rss_lut_user;	/* User configured lookup table entries */
+ 	u8 rss_lut_type;	/* used to configure Get/Set RSS LUT AQ call */
++	u8 global_lut_id;       /* valid when lut_type == GLOBAL_LUT */
+ 
+ 	/* aRFS members only allocated for the PF VSI */
+ #define ICE_MAX_ARFS_LIST	1024
+diff --git a/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h b/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
+index 42878abac9eb..90c5587642d0 100644
+--- a/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
++++ b/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
+@@ -169,6 +169,7 @@ struct ice_aqc_set_port_params {
+ #define ICE_AQC_RES_TYPE_VSI_LIST_PRUNE			0x04
+ #define ICE_AQC_RES_TYPE_RECIPE				0x05
+ #define ICE_AQC_RES_TYPE_SWID				0x07
++#define ICE_AQC_RES_TYPE_GLOBAL_RSS_HASH		0x20
+ #define ICE_AQC_RES_TYPE_FDIR_COUNTER_BLOCK		0x21
+ #define ICE_AQC_RES_TYPE_FDIR_GUARANTEED_ENTRIES	0x22
+ #define ICE_AQC_RES_TYPE_FDIR_SHARED_ENTRIES		0x23
+diff --git a/drivers/net/ethernet/intel/ice/ice_switch.h b/drivers/net/ethernet/intel/ice/ice_switch.h
+index 0d1ef9cd0535..991b61b0d26a 100644
+--- a/drivers/net/ethernet/intel/ice/ice_switch.h
++++ b/drivers/net/ethernet/intel/ice/ice_switch.h
+@@ -388,6 +388,8 @@ ice_rem_adv_rule_by_id(struct ice_hw *hw,
+ 		       struct ice_rule_query_data *remove_entry);
+ 
+ int ice_init_def_sw_recp(struct ice_hw *hw);
++int ice_alloc_rss_global_lut(struct ice_hw *hw, u16 *global_lut_id);
++int ice_free_rss_global_lut(struct ice_hw *hw, u16 global_lut_id);
+ u16 ice_get_hw_vsi_num(struct ice_hw *hw, u16 vsi_handle);
+ 
+ int ice_replay_vsi_all_fltr(struct ice_hw *hw, u16 vsi_handle);
+diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
+index d44566890ce1..907b6497cd40 100644
+--- a/drivers/net/ethernet/intel/ice/ice_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_lib.c
+@@ -1282,30 +1282,46 @@ static void ice_set_fd_vsi_ctx(struct ice_vsi_ctx *ctxt, struct ice_vsi *vsi)
+ 	ctxt->info.fd_report_opt = cpu_to_le16(val);
  }
  
-+/**
-+ * ice_vf_vsi_ena_single_rxq - enable single Rx queue based on relative q_id
-+ * @vf: VF to enable queue for
-+ * @vsi: VSI for the VF
-+ * @q_id: VSI relative (0-based) queue ID
-+ *
-+ * Enable the Rx queue passed in.
-+ *
-+ * Return: 0 on success or negative on error.
++/* Translate @lut_type used in most of the places to the Admin Queue
++ * Q_OPT value for RSS.
++ * Used with VSI ADD and VSI UPDATE AQs (opcodes 0x0210, 0x0211).
 + */
-+static int ice_vf_vsi_ena_single_rxq(struct ice_vf *vf, struct ice_vsi *vsi,
-+				     u16 q_id)
++static u8 ice_lut_type_to_aq_qopt_rss_val(enum ice_lut_type lut_type)
 +{
-+	int err;
-+
-+	if (test_bit(q_id, vf->rxq_ena))
-+		return 0;
-+
-+	err = ice_vsi_ctrl_one_rx_ring(vsi, true, q_id, true);
-+	if (err) {
-+		dev_err(ice_pf_to_dev(vsi->back), "Failed to enable Rx ring %d on VSI %d\n",
-+			q_id, vsi->vsi_num);
-+		return err;
++	switch (lut_type) {
++	case ICE_LUT_PF:
++		return ICE_AQ_VSI_Q_OPT_RSS_LUT_PF;
++	case ICE_LUT_GLOBAL:
++		return ICE_AQ_VSI_Q_OPT_RSS_LUT_GBL;
++	case ICE_LUT_VSI:
++	default:
++		return ICE_AQ_VSI_Q_OPT_RSS_LUT_VSI;
 +	}
-+
-+	ice_vf_ena_rxq_interrupt(vsi, q_id);
-+	set_bit(q_id, vf->rxq_ena);
-+
-+	return 0;
-+}
-+
-+/**
-+ * ice_vf_vsi_ena_single_txq - enable single Tx queue based on relative q_id
-+ * @vf: VF to enable queue for
-+ * @vsi: VSI for the VF
-+ * @q_id: VSI relative (0-based) queue ID
-+ *
-+ * Enable the Tx queue's interrupt. Note that the Tx queue(s) should have
-+ * already been configured/enabled in VIRTCHNL_OP_CONFIG_VSI_QUEUES so this
-+ * function only enables the interrupt associated with the q_id.
-+ */
-+static void ice_vf_vsi_ena_single_txq(struct ice_vf *vf, struct ice_vsi *vsi,
-+				      u16 q_id)
-+{
-+	if (test_bit(q_id, vf->txq_ena))
-+		return;
-+
-+	ice_vf_ena_txq_interrupt(vsi, q_id);
-+	set_bit(q_id, vf->txq_ena);
 +}
 +
  /**
-  * ice_vc_ena_qs_msg
-  * @vf: pointer to the VF info
-@@ -290,34 +341,20 @@ int ice_vc_ena_qs_msg(struct ice_vf *vf, u8 *msg)
- 			goto error_param;
- 		}
+  * ice_set_rss_vsi_ctx - Set RSS VSI context before adding a VSI
+  * @ctxt: the VSI context being set
+  * @vsi: the VSI being configured
+  */
+ static void ice_set_rss_vsi_ctx(struct ice_vsi_ctx *ctxt, struct ice_vsi *vsi)
+ {
+ 	u8 lut_type, hash_type;
++	u8 global_lut_id = 0;
+ 	struct device *dev;
+ 	struct ice_pf *pf;
  
--		/* Skip queue if enabled */
--		if (test_bit(vf_q_id, vf->rxq_ena))
--			continue;
--
--		if (ice_vsi_ctrl_one_rx_ring(vsi, true, vf_q_id, true)) {
--			dev_err(ice_pf_to_dev(vsi->back), "Failed to enable Rx ring %d on VSI %d\n",
--				vf_q_id, vsi->vsi_num);
-+		if (ice_vf_vsi_ena_single_rxq(vf, vsi, vf_q_id)) {
- 			v_ret = VIRTCHNL_STATUS_ERR_PARAM;
- 			goto error_param;
- 		}
--
--		ice_vf_ena_rxq_interrupt(vsi, vf_q_id);
--		set_bit(vf_q_id, vf->rxq_ena);
- 	}
+ 	pf = vsi->back;
+ 	dev = ice_pf_to_dev(pf);
  
- 	q_map = vqs->tx_queues;
- 	for_each_set_bit(vf_q_id, &q_map, ICE_MAX_RSS_QS_PER_VF) {
- 		if (!ice_vc_isvalid_q_id(vsi, vf_q_id)) {
- 			v_ret = VIRTCHNL_STATUS_ERR_PARAM;
- 			goto error_param;
- 		}
+ 	switch (vsi->type) {
+ 	case ICE_VSI_CHNL:
+-	case ICE_VSI_PF:
+-		/* PF VSI will inherit RSS instance of PF */
+ 		lut_type = ICE_AQ_VSI_Q_OPT_RSS_LUT_PF;
+ 		break;
++	case ICE_VSI_PF:
+ 	case ICE_VSI_VF:
+ 	case ICE_VSI_SF:
+-		/* VF VSI will gets a small RSS table which is a VSI LUT type */
+-		lut_type = ICE_AQ_VSI_Q_OPT_RSS_LUT_VSI;
++		lut_type = ice_lut_type_to_aq_qopt_rss_val(vsi->rss_lut_type);
+ 		break;
+ 	default:
+ 		dev_dbg(dev, "Unsupported VSI type %s\n",
+@@ -1316,8 +1332,12 @@ static void ice_set_rss_vsi_ctx(struct ice_vsi_ctx *ctxt, struct ice_vsi *vsi)
+ 	hash_type = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
+ 	vsi->rss_hfunc = hash_type;
  
--		/* Skip queue if enabled */
--		if (test_bit(vf_q_id, vf->txq_ena))
--			continue;
--
--		ice_vf_ena_txq_interrupt(vsi, vf_q_id);
--		set_bit(vf_q_id, vf->txq_ena);
-+		ice_vf_vsi_ena_single_txq(vf, vsi, vf_q_id);
- 	}
- 
- 	/* Set flag to indicate that queues are enabled */
-@@ -369,6 +406,41 @@ int ice_vf_vsi_dis_single_txq(struct ice_vf *vf, struct ice_vsi *vsi, u16 q_id)
- 	return 0;
++	if (vsi->rss_lut_type == ICE_LUT_GLOBAL)
++		global_lut_id = vsi->global_lut_id;
++
+ 	ctxt->info.q_opt_rss =
+ 		FIELD_PREP(ICE_AQ_VSI_Q_OPT_RSS_LUT_M, lut_type) |
++		FIELD_PREP(ICE_AQ_VSI_Q_OPT_RSS_GBL_LUT_M, global_lut_id) |
+ 		FIELD_PREP(ICE_AQ_VSI_Q_OPT_RSS_HASH_M, hash_type);
  }
  
-+/**
-+ * ice_vf_vsi_dis_single_rxq - disable a Rx queue for VF on relative queue ID
-+ * @vf: VF to disable queue for
-+ * @vsi: VSI for the VF
-+ * @q_id: VSI relative (0-based) queue ID
-+ *
-+ * Attempt to disable the Rx queue passed in. If the Rx queue was successfully
-+ * disabled then clear q_id bit in the enabled queues bitmap.
-+ *
-+ * Return: 0 when queue was already disabled or disabling succeeded, otherwise
-+ *         negative error code.
+diff --git a/drivers/net/ethernet/intel/ice/ice_switch.c b/drivers/net/ethernet/intel/ice/ice_switch.c
+index 70eed3bcc404..2a07a8881ecc 100644
+--- a/drivers/net/ethernet/intel/ice/ice_switch.c
++++ b/drivers/net/ethernet/intel/ice/ice_switch.c
+@@ -1527,6 +1527,47 @@ ice_aq_get_sw_cfg(struct ice_hw *hw, struct ice_aqc_get_sw_cfg_resp_elem *buf,
+ 	return status;
+ }
+ 
++/* Allocate a new Global LUT for the caller.
++ * LUT ID is returned via @global_lut_id.
 + */
-+static int ice_vf_vsi_dis_single_rxq(struct ice_vf *vf, struct ice_vsi *vsi,
-+				     u16 q_id)
++int ice_alloc_rss_global_lut(struct ice_hw *hw, u16 *global_lut_id)
 +{
++	DEFINE_RAW_FLEX(struct ice_aqc_alloc_free_res_elem, buf, elem, 1);
++	u16 buf_len = __struct_size(buf);
 +	int err;
 +
-+	if (!test_bit(q_id, vf->rxq_ena))
-+		return 0;
++	buf->num_elems = cpu_to_le16(1);
++	buf->res_type = cpu_to_le16(ICE_AQC_RES_TYPE_GLOBAL_RSS_HASH);
 +
-+	err = ice_vsi_ctrl_one_rx_ring(vsi, false, q_id, true);
-+	if (err) {
-+		dev_err(ice_pf_to_dev(vsi->back), "Failed to stop Rx ring %d on VSI %d\n",
-+			q_id, vsi->vsi_num);
-+		return err;
-+	}
++	err = ice_aq_alloc_free_res(hw, buf, buf_len, ice_aqc_opc_alloc_res);
++	if (err)
++		ice_debug(hw, ICE_DBG_RES, "Failed to allocate RSS global LUT, err %d\n",
++			  err);
++	else
++		*global_lut_id = le16_to_cpu(buf->elem[0].e.sw_resp);
 +
-+	ice_vf_dis_rxq_interrupt(vsi, q_id);
++	return err;
++}
 +
-+	/* Clear enabled queues flag */
-+	clear_bit(q_id, vf->rxq_ena);
++/* Free Global LUT at @global_lut_id. */
++int ice_free_rss_global_lut(struct ice_hw *hw, u16 global_lut_id)
++{
++	DEFINE_RAW_FLEX(struct ice_aqc_alloc_free_res_elem, buf, elem, 1);
++	u16 buf_len = __struct_size(buf);
++	int err;
 +
-+	return 0;
++	buf->num_elems = cpu_to_le16(1);
++	buf->res_type = cpu_to_le16(ICE_AQC_RES_TYPE_GLOBAL_RSS_HASH);
++	buf->elem[0].e.sw_resp = cpu_to_le16(global_lut_id);
++
++	err = ice_aq_alloc_free_res(hw, buf, buf_len, ice_aqc_opc_free_res);
++	if (err)
++		ice_debug(hw, ICE_DBG_RES, "Failed to free RSS global LUT %d, err %d\n",
++			  global_lut_id, err);
++
++	return err;
 +}
 +
  /**
-  * ice_vc_dis_qs_msg
-  * @vf: pointer to the VF info
-@@ -433,21 +505,10 @@ int ice_vc_dis_qs_msg(struct ice_vf *vf, u8 *msg)
- 				goto error_param;
- 			}
- 
--			/* Skip queue if not enabled */
--			if (!test_bit(vf_q_id, vf->rxq_ena))
--				continue;
--
--			if (ice_vsi_ctrl_one_rx_ring(vsi, false, vf_q_id,
--						     true)) {
--				dev_err(ice_pf_to_dev(vsi->back), "Failed to stop Rx ring %d on VSI %d\n",
--					vf_q_id, vsi->vsi_num);
-+			if (ice_vf_vsi_dis_single_rxq(vf, vsi, vf_q_id)) {
- 				v_ret = VIRTCHNL_STATUS_ERR_PARAM;
- 				goto error_param;
- 			}
--
--			ice_vf_dis_rxq_interrupt(vsi, vf_q_id);
--			/* Clear enabled queues flag */
--			clear_bit(vf_q_id, vf->rxq_ena);
- 		}
- 	}
- 
+  * ice_aq_add_vsi
+  * @hw: pointer to the HW struct
 -- 
 2.51.1
 
