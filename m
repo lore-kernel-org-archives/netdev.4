@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984009;
-	b=DmMxLmwFKhd+bON+nzsCXOYHQrsLWh0DN+XOazIC/iwUkj0UpZfx69E0akzK61h58L/C
-	 4YRUxqjTDOBZ1lMMFcuxmjDLUrMfesAIG0tx1QUlnZ7QnxlCYS8u8SsLzbzFYiu6WYZ72
-	 ABHEMVvYAvrzlLqmpTVAsygwJJ1Hbh7wskFIJ47u4oHsESS2ynwDbgaH1SVgu9Ac1UeMy
-	 bViniTbb6ynmsCzEjaY4FZcXoylu5JRxE2UvgISiN8fRZNTGfI/siABOfWBjaR7wD5rpQ
-	 IIbJgKI2TPdWjRDXi2Kkth2H8WyL7rHz0l6HUsWzHd22wlr8YCyVCKJoiqGBK+gA0TQ==
+	t=1797984010;
+	b=MOUGO0NAhCoAd3B22+eHfYsgxa+mRAtTG+TXzYKaS/kKo8s3GkKuSHGKLktes+zRlXVV
+	 UTIwFL9xdEwzyhifPft7dfZotA1Xl7fpD7FTo5BU7PokbRF0NN9SR4t97zxeeO6FQidFH
+	 IOuJM3p/jucr9kB1s5g1EMr02ZPC1rCDF1QQq4T27IYixsFtnRR2LxbOxxhrQtFFmTo/H
+	 Vub7ZZqO9rwmUsbqxWAm10xsYSommtmdIoF08yx9yDxRJF5VJ33zQ1Ln8qAw39yI0kS3B
+	 ryGHYirKkuGCGJgLPCj8x+zFJP2TaHoAPchKBpcIXyIXx2ZkbWWH0K47ZsVG8dD7HWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984010;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=r9ZAgyjvrB1Xqebcp58mXAcUZww1bOTKBIqeGdrpC6Y=;
-	b=Q4V2Q6vQZBzvRi2ZthJrVfp2dZNbOPfo6liHKJwueHD2djMGIWBX82WM3KHgN9MBdQts
-	 92zbJoKyXTMxvvKlzdmHXPOIodqLDfUzaXms3VT5DURosjCpF9uDeemycAiVzCC3b0DPQ
-	 0kWux7LlM/JkIeynTJXm2VH4C1eqvWNzLx6VVIlwVnAsyTJ9RImJZ6XyvYJqE2ybsFSzz
-	 2Ou4L554BpYIbJ0r+DiMYbvM2vmDtUq0rgOHGV3FGQZZTs8Fs+DH3tTS/Ia4/6lGnO552
-	 4A3vcajj2/rmFOM6tjcvuo4vQwUZBSigffuyu/m+xaaVVQ+Lc+UDS0ndmaJg1MAtfDw==
+	bh=uv1XZ+MBv6JRvNS9N4lYdfIOXbsVJLKKfj+l3pOneBk=;
+	b=PsYmxawSxRT/0HXWCGJGCHq7jqBT3SmGuZvVSK7yGb3nW+Ef6hhYWQwFZe7k0RMBZ91k
+	 G5QU7JLXCSjeueUe8tEX3t/7vZ7W+NEd4tkvckZ1cKt1Y5Z2uleeDGkWmOtkx0bz9TqsG
+	 wl4nhGzWQJMug4d47SkCz5uz0m26X3VKIPgLU0HfMvdV/UvqhymZIh7/pnFyHyEbNgurj
+	 9E4oH0Ce3hZXCKVMjH7u+QOvFQ79WoodZASmZNskI7H3BFAUD1dNk2HFb8LqwT4CSpQeU
+	 hvFKga+PgmJeJuACcxCsDS/3DvvVrSBFZj6gcSViPV0UfXv3jsP0QGnyCBaR7m9cPAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gz/Dq16d";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2Y97SKO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D269606A33B
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B49F606A33D
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz/Dq16d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6BE1F000DA;
-	Wed, 23 Dec 2026 00:00:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2Y97SKO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCAA1F000DA;
+	Wed, 23 Dec 2026 00:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797984008;
-	bh=r9ZAgyjvrB1Xqebcp58mXAcUZww1bOTKBIqeGdrpC6Y=;
+	s=k20260515; t=1797984010;
+	bh=uv1XZ+MBv6JRvNS9N4lYdfIOXbsVJLKKfj+l3pOneBk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gz/Dq16dCJePItLq5swTeaVZgFXdKmYke7qNusdB6yMk+LMpG1wF/TePomB/avAxP
-	 1nYe10pDS4zP+2JG92W8tw9w+E1prGZVR/kCEvf/NoYtI8dyJ4BzfmzJFN4Re89lGM
-	 DAlXhxJviK4g4TxF4c+C+gr3xbPQUukNGUKGI5Gl3kPrR6WyDNTEkGNCiERkdneT96
-	 4kNyZI9mOavSI7salQ7bCWMnJ1GBuZ0tTadI3JbLjtC54arXDOS2AxITEU+tZPG1p3
-	 3YkWtrK2m+LTo8UYJeHt+r8qNcasbuRcYZVoSWjLmoO623FmRU8lojauzVTMU41EKT
-	 oLTPcfhBGA8nA==
+	b=g2Y97SKOq9j1Wp4KJIijj4Q1oo9t3j4ZOL/9sZhhhUUy8vFEULYcxJWZ2Ti3Qdhal
+	 sHPYJdIFBSkncLolb7oCsbIQ8Dy6Wt2ohYG2p9BHXXDz+jYXFUalUg57Oz8APWYKii
+	 Rj+F93AibTZCa0MCidWqE+rqIsqaAcixc0bN2uoA3T/EqkJTzJL/usapPiOfm86CeV
+	 x6FNsd2bIjWS2Uxt0hbC2nseoMk0ZiZKH0iEzJVS/UtH2gUI5daGy4koH7VabtiuMB
+	 DefEnLs2B/B9WmHfRtZfzGRviTePJtXzNBJ3731BLdY5dCAxyQLhlJ5xyhwZV+ZyeY
+	 LxlUgMzpqvvuA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC483808236;
-	Wed, 23 Dec 2026 00:00:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32D983808236;
+	Wed, 23 Dec 2026 00:00:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,51 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] tcp_metrics: replace reclaimed entries under RCU
+Subject: Re: [PATCH net v2] i40e: free the armed xdp_buff when cleaning the Rx
+ ring
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179798400728.1355307.7188772349225417453.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 00:00:07 +0000
-References: <20261219002655.12016-1-parri.andrea@gmail.com>
-In-Reply-To: <20261219002655.12016-1-parri.andrea@gmail.com>
-To: Andrea Parri <parri.andrea@gmail.com>
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, kuniyu@google.com,
- horms@kernel.org, jakub@cloudflare.com, netdev@vger.kernel.org
+ <179798400874.1355307.16271719463890118226.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:00:08 +0000
+References: <20261219172829.153772-1-mschmidt@redhat.com>
+In-Reply-To: <20261219172829.153772-1-mschmidt@redhat.com>
+To: Michal Schmidt <mschmidt@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tirthendu.sarkar@intel.com, aleksandr.loktionov@intel.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sat, 19 Dec 2026 01:26:54 +0100 you wrote:
-> tcp_metrics_hash is shared by all network namespaces, and its readers
-> hold only rcu_read_lock().  When a chain grows past
-> TCP_METRICS_RECLAIM_DEPTH, tcpm_new() reuses the oldest entry in place:
-> it stores the new tcpm_net, then the addresses and the metrics, and
-> clears the TCP Fast Open state last.
+On Sat, 19 Dec 2026 18:28:29 +0100 you wrote:
+> i40e_clean_rx_irq() legitimately exits mid-packet with the ring's
+> xdp_buff armed ("if (!size) break"): the remaining descriptors of a
+> chained frame are processed in the next poll, so an armed
+> rx_ring->xdp_ctx.xdp across polls is by design.
 > 
-> A lookup running meanwhile can match the entry on its new namespace and
-> addresses, and a TCP_METRICS_CMD_GET dump on its new namespace, while
-> reading fields of the old entry, which may be in another namespace.
-> READ_ONCE()/WRITE_ONCE() on tcpm_net cannot make the whole record change
-> at once.
+> If the ring is torn down while a packet is pending (ifdown/ifup,
+> ethtool -G, MTU change, PF reset), the drain in i40e_clean_rx_ring()
+> drops the pagecnt_bias references of every Rx buffer slot, but the
+> reference that i40e_get_rx_buffer() lent to the pending packet's
+> head (and to each registered frag) is not accounted for by the
+> drain: the head page is left with one leaked reference. Nothing
+> clears the armed xdp_buff's data pointers either:
+> xdp_init_buff() at reconfiguration only resets frame_sz/rxq/flags.
+> The first frame received after the rebuild is therefore misprocessed
+> as a continuation of the phantom packet: i40e_add_xdp_frag() writes
+> skb_shared_info state into the stale page and i40e_build_skb()
+> constructs an skb over it.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] tcp_metrics: replace reclaimed entries under RCU
-    https://git.kernel.org/netdev/net/c/c2db7ff6d88e
+  - [net,v2] i40e: free the armed xdp_buff when cleaning the Rx ring
+    https://git.kernel.org/netdev/net/c/1f1e9f64baa9
 
 You are awesome, thank you!
 -- 
