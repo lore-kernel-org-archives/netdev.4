@@ -1,76 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044500;
-	b=XSiFypRPhNJeAGRzg5T2EbyBKlIJBUV7+BKImvSBBBF2Rin+94otmXeI5s+ZTv5h6ek6
-	 APUkWdNuLowxenmrpgtuaDb9Y+INq7agrN2E1dPYk09OuTxgYgx6ut296f2nodmoomTFY
-	 +ZW2M01ZNLbZA2oJiLUZB0LtHCVua+KkzZs7uxkB1ZxcFTouXATZSuZctPWztpaONHVJ9
-	 nhOhR9p2mz2iiioB+obeZ7COhpsXL9jDe1AnQf42URpuO4XRnDF6VGu8RjLTGq1tVuMBz
-	 WjSYsvGVjFvu85DgXOYibig0t25yCqcvM9TtKK2SxrWfWMYjDo5Qjjzt1kqtAvJJfEw==
+	t=1798044539;
+	b=mjwAD6LsABMBuwlEYCZ+ATivYl1PZ3975UTt0ZJMnMqhi6/z3n6BNjovfZ+y6HgzfCG3
+	 EcNibiecxuCvyrKUfYxTRlQneL5WbsIAq7AikBBvmbz2jbz+WXkAX8+4NEmR3l1VJY+NW
+	 rkIUi6VxqUJC/uEL20tYAqxQFjKkROSrV8UQsXtglUUqfWjKfDvJtNqNDL/tvNBa61DWW
+	 34kmfWVz4pTMghqGEvIyhAcU9ZPROLUlc09Uywyo7XQNC9+G1EUFszq7YbKqy5w/xfZSr
+	 D/G/qYVdTt3pS4R2rFjTlxZ5/Xfrajj1p1AGu9blkUxVLjVF2wiwpahVxpDJxgKsbUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044539;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7dhmVsXDNzsO5ClJoNa4Orxzlw5G4hVgksYSuOEc/mA=;
-	b=iHKE97dWL+4p4ozynymOCwRTYFMUnYd4b1Kxv7XW/apM/M/+cHFTqzTDl+Gq7fIruKo2
-	 7uE3YaKNvNV6dnfmeEaKFCaQOjfatuu1/l5y+ylJjP24cKloTEfnlkAUTG61Q/8Mvs2YL
-	 lLpPViRrAgNtOPnQO5DSRyaXxwnnbXLMt9I8xaA7t2oBdtOrJOBYbr0aYCySWowwDMuT4
-	 i9Gax4al19Jy8gL2I8rYJMcqMKRXHY+WW0wLBjilnzf1/2eHMLZfRpXFSTCYoHT/WRowL
-	 Hq3FuoYkrQ/tBWns8tqWdFNp/9lv7AsDitG3047o+CCcMD2idlyhx6NCTrXbladxghg==
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CTYTuhbthoOaSVenvXX0aRT/u15hAhsR1v4tRN0+IGc=;
+	b=OVam/L6zJMrwuKw0dS290opLzjmNnBcjYoRQlnxLQQ9lC0+N8uPyl7X3YG88M5HNWZLY
+	 N60jz3W77qUra4Plw2CZs0Y720guh9hdNKqJYGbbBIgAonfM06eagIG+jAr8DTRCvHfMl
+	 LqN4qXajBW6D5NvABTOvMUe3gnrA+Oq4/CLqyTwl0hf+d0HZiNe9yJUOQ82Dm6+TRs66k
+	 KXqxY8QZ/ZRBjAL/UkCmN3QifehVt5foegmpiV1aswl6R2uP7HC50mMo6Sl5J2GYEXtH8
+	 l7MESPTA7gmec7OzRaZXYLV7xnRnBrPu6uTZY/h2gVMysCbuEz2feqP3KrfCZbxDCVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EUJfAMpe;
-	arc=none smtp.remote-ip=203.205.221.209
-Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Ya52H/8+";
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B215606A33B
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B215606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F334606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F334606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EUJfAMpe
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ya52H/8+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798044497; bh=7dhmVsXDNzsO5ClJoNa4Orxzlw5G4hVgksYSuOEc/mA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EUJfAMpeXbZvpt5TUd3o5UU1bICMBS73Yp3xO+f8odOkHiMc6AfbzY2oCTGB7OvUn
-	 VFt3Ws4YtIPqtc0+nhyr670SfHBMS6hbUWNWreRmgm426F0dt5ML97/CXLmGn8GDNs
-	 3IlOskLdwxcS2jQNL3NuPCFFBkxYIw2t5f4E5A2A=
-Received: from localhost.localdomain ([111.55.9.132])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C0B8F824; Thu, 24 Dec 2026 00:48:11 +0800
-X-QQ-mid: xmsmtpt1798044494tocu00l5n
-Message-ID: <tencent_CE0569FA8B2EDDA9CCF922D5FE91B8EB8905@qq.com>
-X-QQ-XMAILINFO: NQGwiM8jnhn4EBDCDiG8Is5TRUM9F3yMy1yhRx7I2woiSpXCyIL6Ml+CTqQltS
-	 yieXpXFa+7V/v7sgWsBJn/j6st/CVeGu36UXzEejSeF3TMar/DIfCU9oQCZxOqzIvJEj+a14n/q4
-	 wQQ1gygHlzCOX1022KS5n79HORKCNcclZJKyzOtNHjzgdRxvHsZDfbDPjNIFtWj4AMOKt8nmL/kG
-	 z2OJzutOEyUbbqucQ58kyfroSxfdbSSVLQ5eD9T9EePYMIyMKbatG5cUg1H9hzvwLid7rw79lSDj
-	 UTYfODlyB1SajaBEy1n/yXhWGDOIA1QzchhGxkkWogPJV6rcelJPh43hJ1W4FFR95LNeXw5eb3r2
-	 o7VVB+yLwlPwOkUVPCbcWnx4evLNaS9e65UXTVnXG90bG/+GfbXWRJymrGYKspyIRqYMoPouMQJd
-	 tENd9iVKYYUrwmopw90LjjtR7ssxUU+k6E6eQnbg6Jl0tkMbv2WZgnnKL4gqeYpksRsyuJDLJ4Rd
-	 n2wfIbDJq0nA9lRFaPh/jObg9RPh++T1gwuYLJHlPEiTWUxJTQU6H/lXBzora46gF/MQxxhgyfm0
-	 v5xBHf9nFMk/XGeRJzPke+btPbEny+TZ4fRXf4K2j4qhGtUEihwctLbAiBUJQL7Zipa7svFEe093
-	 tcoDUsIccvJTlySKAaZ2Im6BmgGLVlDN2itnUAtYOsSECaDjx1jjs1ftVopzmVzg4vaBua+FNkcF
-	 wNZlnOgRB1wJUKRQgvn6dkaTCI9tX0yoYpH4BkFOg1nQc7Q3R2GudvaR0987veTllAt1SniYuOCj
-	 B9pYw8pXKoMvDo+lE/eounQrHzbn7gPMjUgrrasg/oxFiuaWeb+Iv6HPFbR2Uu0na744dXiHsm81
-	 BLu2pidEGQVqakp6EoLwqL7vcU8DX3NUkiGoTHPpWFWqZ1hln2Cluk8/oSbi4Rb9sdUbdBS76lep
-	 7a3/PjVqq+XikcWfP6u4nSmazEJBlSPjTqfFw9Obx5W7A440jyFa38xGy5uaPMZPXFk4p4qKHG+5
-	 hfuZ/y4vSCZO09Q2cVVTebC/4eIWJ60KyFuYwx41N1Kuk02EPHMTkT8zj8lbo=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+	t=1798044533; bh=CTYTuhbthoOaSVenvXX0aRT/u15hAhsR1v4tRN0+IGc=;
+	h=From:To:Cc:Subject;
+	b=Ya52H/8+kGhZ5DF/knnmqm3Ra78XNtdVXXJ4H6RL3anr+Qiz7LVPeD3u4dTMhMiK0
+	 4XKvlHQCDvJktYlAQ6yzvdVdSwCea9xoggYUOEst7XoVoK/Y6pC4u1U5KzazejorLd
+	 fAfhjyCYIXo2z3/Cv6pLmdKSQ/ig7MHxeQnyLOvc=
+Received: from [127.0.0.1] ([111.55.9.132])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id C333D2AB; Thu, 24 Dec 2026 00:48:51 +0800
+X-QQ-mid: xmsmtpt1798044531t0lj6ie70
+Message-ID: <tencent_E65E1766F612C4264F03489E5FCFE9466508@qq.com>
+X-QQ-XMAILINFO: M9IkCq5LT1vIplbhY8HVfdIDRwhy+kHicBqXASErFPSp1eNsdLkIAmbe2xHCSx
+	 RYcKTIAoy13IKuVXyZ4tgYorbCgpb9RwG9ADnC+000+KUPflf3Xm+bDGyqRjzdxd5EAx55VgQAlc
+	 /alqYXWRIlrtuGhVm/0McQkB8G8XBcMvRes73y0ympsP0x68c8nIkGvRe4M2GDJwGA35beQnxPYx
+	 G/1MQpAVxahGDzNxtGOziCKNt0aRlvjNekzri6rUrdmX7Yldz1XE8aW13FMbinmRrNdYXjSBtkEi
+	 Xt8aqs5H/3hrEJ0tlM3owKRdpB9+k3iAtjriIZxELovjqE1p0soKwfXzchDRs3YVkeW2ewYUW6oS
+	 vjSkBdCCuDZl89tnK3uxabp/H+n0Y66zmDzBEB1R97D1nzxmvHTJZmbJXvNXyx1PcB4CXk+U+9Rk
+	 y/XmxaEKKgF+qAiizUdWsAC95dRb5qSs/6dmvQfXPV0zbRjMEw//ePBQbkcOcZqyvaTB5twPuxzU
+	 /6tTVnp6yC21a0BPW78BYFuZqvc7BOatWwRbVzDkub3g8lMQKixzOpo5cet9qjcY6fo/PmT26kzC
+	 6gNrg77uWhpuNTWuDudT/roqoFCQE226ljWxhIdbMzIuREHoV0NN+YflPks6COn6pUGOC5VNkStp
+	 +RCo5f9BvZEiO79ayfAX8JmR68p2OTOQu5tl8QH6lgM73zy8/63r4sZZQgaFXS9PvxtgDy4g1E6l
+	 rQqXRSMlEMZOSBWGofjjmpwAIpkV0Lqn6ZEn8zlcPfgt3xUCLaAoX/dFvRSoBRd1YeSgXGriK44s
+	 RlC8WDLEEbUIjypM+tfsgJwARMr+XLQE6vWDk+B1teqsuE/bQLvadRioT1dD0o7afEvtfnSUxdLf
+	 YWrRdk/W8fU0BkNijec9+2LizzzwF+EMZgE1MHx7OKHdG9nSMl6Jm3U86AhgOpexCY3au0ft0moU
+	 nrvD3nuOdX/p0uLVFVaAJ9Fjm78fQR+0mBwL86FLqGouiICyFfiUQZZeJ7yXq+7GOcodXmdj9um6
+	 K6r+fIKqOQ8b99zs7GSpynGilRjAtwkNeCTQWMRsISA6xJRSirDvxXqsX6lVvcrSPiqMvbvk/cbm
+	 6aFfWNBzpWWY/4OwEtNHf6Vj6u/3vPVzR0F4giml+nL+MlWAg=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Hang Nan <2122295973@qq.com>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	mptcp@lists.linux.dev
-Cc: netdev@vger.kernel.org,
-	Mat Martineau <martineau@kernel.org>
-Subject: [PATCH net v6 2/4] mptcp: drop sockets that are not on the token chain after the reference
-Date: Thu, 24 Dec 2026 00:48:09 +0800
-X-OQ-MSGID: <20261223164811.81548-3-2122295973@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223164811.81548-1-2122295973@qq.com>
-References: <20261223164811.81548-1-2122295973@qq.com>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org
+Subject: Re: [PATCH net v5 0/3] mptcp token hash ordering and token 0 lookups
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,63 +75,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Both lookups take a reference on an object found on a token chain and then
-decide whether it is the socket they want.  The object can be freed and its
-memory reused by a new msk before the increment, and on the passive-open
-path the new msk publishes its refcount in sk_clone() before
-mptcp_sk_clone_init() stores the MPTCP identity, including the token:
+Hi Matt,
 
-	sk_clone()
-		smp_wmb();
-		refcount_set(&newsk->sk_refcnt, 2);
+Yes, v6 is still needed and I have just sent it.  It is 4 patches now (v5
+was 3): besides the "mptcp: " prefix and the dropped KUnit case, I added a
+patch for the passive-open clone window, where the socket is not on any
+token chain when the reference is taken.
 
-	mptcp_sk_clone_init()
-		WRITE_ONCE(msk->token, subflow_req->token);
-		...
-		mptcp_token_accept(...)  /* hashes the msk */
+Sorry for the delay.  I waited for Sashiko as discussed and then sat on it
+longer than I should have.
 
-A reader that took a stale pointer to that memory therefore increments the
-refcount of a socket that is not hashed yet and may already carry the token
-it compares against.  This is a timing window, not a reordering one, so
-acquire ordering does not close it.
-
-Reject the socket after the increment when it is not on a chain anymore,
-the way __inet_lookup_established() does, so a socket that is still being
-built is never handed out.
-
-Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
-Fixes: 96d890daad05 ("mptcp: add msk interations helper")
-Signed-off-by: Hang Nan <2122295973@qq.com>
----
- net/mptcp/token.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/net/mptcp/token.c b/net/mptcp/token.c
-index 3429b43a9f7c..88f0833e92c0 100644
---- a/net/mptcp/token.c
-+++ b/net/mptcp/token.c
-@@ -312,7 +312,8 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
- 		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 			goto not_found;
- 
--		if (READ_ONCE(msk->token) != token ||
-+		if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-+		    READ_ONCE(msk->token) != token ||
- 		    !net_eq(sock_net(sk), net)) {
- 			sock_put(sk);
- 			goto again;
-@@ -373,7 +374,8 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
- 			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 				continue;
- 
--			if (!net_eq(sock_net(sk), net)) {
-+			if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-+			    !net_eq(sock_net(sk), net)) {
- 				sock_put(sk);
- 				continue;
- 			}
--- 
-2.47.3
+Thanks,
+Hang
 
