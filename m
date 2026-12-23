@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798035055;
-	b=naNAT33e9HEg1HCEmENhbxJMJ8BHPCDExi0PzvqFOfKbp+MDb3j5eZPQSwvQpaNRYGG1
-	 UyO8xrAbEbISHoxZi6B7wQA7XbS+mZ7kDvxXg1gMdxF3PNvzY83Zym53OfCdaLDUXAlM0
-	 +Ph8XGzAPXJECT9M1sgFcg6lTAzSP8EIbWo/CLcMBvfLWwKvGFS3aW+eJrAkodvjjPN3h
-	 NEJ3LR+Eo490I+sulyqQL6jjjPMJLA6vt+P3VKtL/nlGBUom8vwm92ti7pjrXF4rYdC7K
-	 fNzJPC743IfniTxBVwn5vEM+6BvLg+mqvn5YW+ehhOBJU7uEXB10tjbygi0lQQoK00A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035055;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=edE4wdx9/QL1Udb3zUbixZFhONIaLc/rQVlpE4qHEVY=;
-	b=mMWY5z/MsYDRKDbfJY1NmclWO55jDO9vc592pcOQti3h5HBiLhznwEd7KZApMxqfYEZI
-	 qoFnpYMyIG7nmMfpoq5xerltYCDf15Yx9WgqLYFcz75yYz9bUhHW9SUS5uqrcgL5cvvJD
-	 vDbZjUKs8dEW1I5K/9wxsbSUjbkPu8/1xWRrkSCvNo9trabTiscgYR2+lZLgIOrD1hJGy
-	 sNH3c8Nm/wyTPl0XhOcnOLIUt80yu54lvchCCLWthSWtvnP9V/4u7JxbOvhdR+elDpUWd
-	 7mj/adkFGBmj4ZdqPHwVPF7VyuGy9ISjCQPYO7NGyCjLeJkHo5rjEU7UTpdQ2XvnQ4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDejJLJK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E482606A31F;
-	Wed, 23 Dec 2026 14:10:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDejJLJK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798035055;
-	b=RX2NnbDUUVUASvVQ9zvZT0REIiUqOwsNinG9FDmdSExyTZ1LMuN0lrEK5yIia365/XPP
-	 fClTWd79hD8zNWaHKtwfFxgEAn4EdCveudii7BI007FqyljI4afftoP+bCMVdqQhFwNbZ
-	 k2jkIOoN/v8v+SmJAHZ1h3PJXQo2+s4SvPqHFdc+tsHTPGFKMrJ1RiPjH8l5fj6Hk8C8T
-	 f56vqX6VWPjZjf1mpBgKodJ5pff/jDbQDf0Sb4lb5iJlGfiYY5/AZvrw0VmXRqZPSh3b/
-	 OfwteqjoGcqF+4wywbIZ0/El66f3dpeakfYuQZTbr2xh68QU+X/ANuvCVOXFGCojmSw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798035055;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=edE4wdx9/QL1Udb3zUbixZFhONIaLc/rQVlpE4qHEVY=;
-	b=Y8LK30bkKedA9gsVfBlv9tLeFJoYwGfXj/RRMt9N/195cxO/YgaLsDkuYCYMmo/SAqnT
-	 tz7eZNb6002+68EuB+4WxK7rSygyj6mS1kFpL3keAj3f/ZQehD59eM+sYqGBNVft96E16
-	 Kd1Bz7DK778LENZJ6D4KFG1r7/Gs9V6yAKCqDystx8dD+BHFNH8JA7peRKdJdxYBRs2aL
-	 qsX7Q/XAWMVJI4Hi/i6CsH+KihRJWipqCd1lGuKq53W6kkyXMfpRSIYzuQnFJ3MLCKY+U
-	 tKfHN/ZHUB07RUwkihg7yVdspVZigACPsqjvkbGGgrSxXt3AKipTxBNj2l4SGjyu7cw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798035385;
+	b=cEjAJp1/vXsWwzJ/1jIlSO6/wWLZzRMjoWZzjJQ8fRwaqQGg6S5ICKiAgtEWPeOPWJT2
+	 5y1DhSVSxnSHeYeCV6tB/W1yGm2v9I8/obNetu7RBHMABb26wgzfy7Sum7dfVCEfwMfwK
+	 p4YUj4ndX+DriU8FdazjFd1gIjh7qLYZw70xm5CdRQLkNgcthsRux+s9B9sfTYdrIlofe
+	 OL0ikzyDTE8qhttUE1HoHNexMXK2HLISrPH7fd2jFaN/jqRCAHcnU52ja/NIRE16AJbrn
+	 TsNWSHpshp98vlX7tPRNkJUQ4r7BFebIn8ki0bDqPrEu5lkBC+PaZaKiaglQpDBV/1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035385;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=hwFHgU9H71o0JO5+CH8sSba9V3AKZeHQkhoD5uwdOlQ=;
+	b=xeQmwc5u78QMjDXqPgCP83LMFa+74UW6mmflAPh+Omp3H3UBbQJallDEDtYzvi+3Rin3
+	 /OvoW8O6J8HB20WLcSGaq3wvRrhwSzCCbg5Shyvaaic2YW+15WISAfquURZMQEhUw0qoe
+	 ODo3tMHzHGuhUpvaVjAenXsMJ2x2gp5v52HdJeIUiVHV55CUlMhKLaQzH/jyqlyAM1UKK
+	 3GSdQbPLVbVUDXu0ompHcqM0ZiQaD7Ahg+JJh8NeWLvU2Xy2ewf6cm5ykQJ7qMs1mSm8J
+	 nFVEwsICT8Kgj06JmZEqLogkbOO3d3BqEU5XKyzEsddFsK+Ws+kGNIz6LIT8/34fxlw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=b7pnWFKx;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 656711F000DA;
-	Wed, 23 Dec 2026 14:10:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798035055;
-	bh=edE4wdx9/QL1Udb3zUbixZFhONIaLc/rQVlpE4qHEVY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mDejJLJKYiom9MSlktc+zawMWpUGt3uTWklLRQtTgx1flXJY/Qy+RSKdxZcC8mDOd
-	 RRxkoBmJFGUwCJ7ioGRZWFTxvM+e2e1Ea5dNj7GZfxkDuK7+oLKxjbl2FedqhCX/Ts
-	 UHAL1AzqQOwLYYKlisc1LGbhhMrBkE0BexkApPhpl8qmcpXfb5ubLZC9gCfZ8Z0nuT
-	 hEm9+pJf7k8HLdOmLoteD/4TU2PCVUDGqmg6/PwQy8bh1WJ/pahV+IUjZKWs+3CyIK
-	 ppfTyAXZMa03JF/7ODjFHB6k6QGFjcJydI+32wyPhz5VRa7yIgb8TN4Vq9x8q5XzOb
-	 P7Nqytjjh+YNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B54CC56FEE;
-	Wed, 23 Dec 2026 14:10:53 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 23 Dec 2026 14:10:53 +0000
-Subject: [PATCH] SUNRPC: hash auth.unix.ip entries with a keyed hash of the
- whole address
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF9B606A31F;
+	Wed, 23 Dec 2026 14:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF9B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=b7pnWFKx
+Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCZkEB2983205;
+	Wed, 23 Dec 2026 06:16:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=hwFHgU9H71o0JO5+CH8sSba
+	9V3AKZeHQkhoD5uwdOlQ=; b=b7pnWFKxki77SZrS0IzQvOvcOlKgjGNFrIB7dR8
+	C2fva13qWN7+lie+WaXx46j2pBvSr6JBQhAZvfKqdEIvQcED065SNFDT5fYSCMNC
+	yguGNSyR6xCOHFapvBv8R3rNL9QdR+YqxmScNa3Qbq/GGJ3aAck2TduQtdk1E63k
+	Sy1wJAeWFR/qmU045WAQeABXUdjCUnxIUA3y1dcptiiuGEho9fYUn9l1J3tE9+xQ
+	NWA4tSCukCwmAVWeZdLf8nWCbhddg9rWu3Ld0WmCveYJTyS+N+JHbGq8GKuqjrBN
+	d4SeLPNtwJMD4hTfiuMxLhAnDEnZQDTrhMZwD2rzvGRdquw==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jqpcdvsfd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:16:16 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Wed, 23 Dec 2026 06:16:15 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Wed, 23 Dec 2026 06:16:15 -0800
+Received: from hyd11181.caveonetworks.com (unknown [10.29.36.134])
+	by maili.marvell.com (Postfix) with ESMTP id 9CEEE5E686C;
+	Wed, 23 Dec 2026 06:16:11 -0800 (PST)
+From: Nishok A <na@marvell.com>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+        <kuba@kernel.org>, <pabeni@redhat.com>, <sgoutham@marvell.com>,
+        <rkannoth@marvell.com>, <gakula@marvell.com>, <bbhushan2@marvell.com>
+CC: Nishok A <na@marvell.com>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>,
+        Subbaraya Sundeep <sbhatta@marvell.com>
+Subject: [net-next PATCH v7 0/4] octeontx2: CN20K NPA Halo context support
+Date: Wed, 23 Dec 2026 19:45:57 +0530
+Message-ID: <20261223141607.2146054-1-na@marvell.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,105 +81,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAyA4VeRnBdoK+vBV5EdsprZCHahmWMgv
- vu6efwO/7+DcRU2GLodKr/F5Fka/KWDlKnMjDI1Q3Ah+hB6tK1UTSi6kqKJZrKM5K89uzi56Al
- aqpUf8vlvx9tp2+4Lp9fvBcfxBVNVZRR4AAAA
-X-Change-ID: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798035053; l=2722;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=ri/sohsY2Qszsvnpq7F8FCizvoR6A8YV0a7cZXPG8wA=;
- b=vTQhLLCGzji+C0xx3wOoAUiy3jIHUCqWzk3NrGfL4w0f40nxjk886dFVUWCGspufp4zsmDahz
- qnN3AV65S9DDgS1KokAAxh9AdC2to8QNy7pzvjnb8VcAhVZhYagYYpk
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX8e1DPaevXBnB
+ uK/MYrdZo1crhcDxn+nG8sJTBONI9+ly0nmAtLRgEZzL9mDKQ/1YT8qEDRcLz/GJV/JLw1JVTAT
+ R0TrtUmF53NbkLbFrkXHzATA6TNxRIPYbuDfF80Kqc+OmLGqOSQj6IVo0KHCfBsNU0yZKLDNjkV
+ I+LHlIgrAWk4cszdIySpDRKifCmqpmlPWlHZGWNkyIX0W3JkHQqBB1HSBnVb2D1H1LBbzayIlMK
+ LlONLuU6e+4EvPJyT9Xhy4NnJiqd+kICX2XBhJVAfYFIW/y7S2vfAdFa8D5wYPsL5fe2/NHcO4f
+ Ry3tDaM8Y5IHu1uXtTsWxgjxxEe2l8sNkQrW5dKwnSwn0HhtsYNp5CfrcXokpiw2i97DXKWocwf
+ fWYcc9XI8jFq8kPMtykBGNlkfJtuJxsJXXLFoNIP2GOKPY6io8B1uryeVJp7RHUzz4XhG8QbgYH
+ Ybjx6kNS0/oV/8/ZD6A==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b2bd7b0 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=QXcCYyLzdtTjyudCfB6f:22 a=VwQbUJbxAAAA:8 a=M5GUcnROAAAA:8
+ a=NpmGLKcmrR6cRFjrAQgA:9 a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-ORIG-GUID: UKr2YI4J1qUsnlBmMlXxIGAEhd5i25iX
+X-Proofpoint-GUID: UKr2YI4J1qUsnlBmMlXxIGAEhd5i25iX
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfXyIb5X51BtDyR
+ s9VCnNepOXNdoJtAS015vjaHwmtX9uRK80gXsi8lHGj/IZEJFlarMcZ9zOTgjOYxwlUTqsfTkv3
+ nTZxkSCWpVsIlYJCS9DzaS3/ciiDrao=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
 
-From: James Sawyer <james@jamessawyer.co.uk>
+This series adds NPA Halo support for CN20K in the octeontx2 AF and
+PF drivers. On CN20K, NPA supports a unified "Halo" context that combines
+aura and pool contexts in a single structure. This is a simplification
+in hardware so that there is no need to initialize both Aura and Pool
+contexts for queues. Separate Aura and Pool contexts are needed say if
+we have to point many Auras to a single pool but we always use 1:1 Aura
+and Pool map in Octeontx2 netdev driver. Hence for CN20K use Halo
+context for netdevs.
 
-hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-XOR-folds the four words of the address and hash_32() has no key, so a
-client that owns a /64 can pick source addresses with the same fold and
-put every one of them in the same one of the 256 buckets.
+The series:
 
-Entries are created for any client address that sends an RPC with a
-non-zero procedure, before export permission is known: rpc.mountd
-answers "no domain" and the negative entry stays for its ttl, 30
-minutes by default. Every lookup of a new address walks the bucket,
-and insertion walks it again under the cache-wide hash_lock.
+  1) Simplifies NPA context reading and writing by using the hardware
+     maximum context size for all context types.
+  2) Adds Halo context type, mbox handling, and halo_bmap tracking in AF.
+  3) Adds debugfs for Halo (halo_ctx file and NPA context display/write
+     for HALO ctype).
+  4) Switches the CN20K PF driver to use the unified Halo context.
 
-On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-for a new address took on average 14 us when the addresses were random
-and 689 us when they shared a fold.
+Previous version (v6):
+https://lore.kernel.org/lkml/1779792447-5593-1-git-send-email-sbhatta@marvell.com/
 
-Hash the whole address with siphash and a random key.
+This series was previously posted by Subbaraya Sundeep. I am taking it
+over from v7 onwards, with his agreement.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Found by reading the source with LLM assistance. The timings above are
-from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-timing comparison between patched and unpatched kernels.
----
- net/sunrpc/svcauth_unix.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Changes for v7:
+ Dropped the NPA DPC (diagnostic/performance counters) patches. The
+ Halo context is now initialized without a DPC counter.
+ Fixed issues found in Sashiko reviews:
+  - Halo enable tracking uses the typed Halo fields, with layout
+    asserts for the request structures
+  - Disabling a Halo context also clears its bp_ena bits
+  - Context lock and disable failure messages report Halo correctly,
+    and one helper updates the aura, pool and Halo enable bitmaps
+  - debugfs keeps the upper case AURA and POOL banners and the Halo
+    print function takes the cn20k response like its siblings
+  - PF frees pool->stack on the error paths of cn20k_halo_aq_init()
+  - The PFC BPID update no longer writes an Aura layout context to a
+    Halo on CN20K
+  - Updated the commit messages of patches 1, 2 and 3
+Changes for v6:
+ Fixed possibility of stack corruption and double free
+ errors as per Sashiko reviews.
+Changes for v5:
+ Fixed double free of DPC counter in error path as per AI review
+ Modified commit message to state that backpressure
+ is not supported currently
+Changes for v4:
+ Fixed DPC counter leak as per AI review
+Changes for v3:
+ Fixed all AI reviews
+ Removed inline for npa_ctype_invalid(as per Simon)
 
-diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-index a68fe44d1f62..2bd206c3165b 100644
---- a/net/sunrpc/svcauth_unix.c
-+++ b/net/sunrpc/svcauth_unix.c
-@@ -11,6 +11,8 @@
- #include <linux/err.h>
- #include <linux/seq_file.h>
- #include <linux/hash.h>
-+#include <linux/net.h>
-+#include <linux/siphash.h>
- #include <linux/string.h>
- #include <linux/slab.h>
- #include <net/sock.h>
-@@ -117,9 +119,17 @@ static void ip_map_put(struct kref *kref)
- 	kfree_rcu(im, m_rcu);
- }
- 
-+static siphash_key_t ip_map_hash_key __read_mostly;
-+
-+/*
-+ * The address comes from whoever connects, so hash all of it with a secret
-+ * key: ipv6_addr_hash() XOR-folds the address and hash_32() has no key, which
-+ * let a client that owns a /64 put all of its addresses in one bucket.
-+ */
- static inline int hash_ip6(const struct in6_addr *ip)
- {
--	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-+	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-+	return siphash(ip, sizeof(*ip), &ip_map_hash_key) & (IP_HASHMAX - 1);
- }
- static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
- {
+Changes for v2:
+ Fixed all AI reviews
+ Removed inline and added const for npa_ctype_str(as per Simon)
+ Fixed build warning flagged with W=1
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-sunrpc-ipmap-siphash-a153e06d061a
+Linu Cherian (2):
+  octeontx2-af: npa: cn20k: Add NPA Halo support
+  octeontx2-af: npa: cn20k: Add debugfs for Halo
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+Subbaraya Sundeep (2):
+  octeontx2-af: Simplify NPA context writing and reading
+  octeontx2-pf: cn20k: Use unified Halo context
 
+ .../marvell/octeontx2/af/cn20k/debugfs.c      |  57 +++++++
+ .../marvell/octeontx2/af/cn20k/debugfs.h      |   2 +
+ .../marvell/octeontx2/af/cn20k/struct.h       |  81 +++++++++
+ .../net/ethernet/marvell/octeontx2/af/mbox.h  |   6 +
+ .../net/ethernet/marvell/octeontx2/af/rvu.h   |   2 +
+ .../marvell/octeontx2/af/rvu_debugfs.c        |  83 ++++++++-
+ .../ethernet/marvell/octeontx2/af/rvu_npa.c   | 142 +++++++++++-----
+ .../marvell/octeontx2/af/rvu_struct.h         |   7 +
+ .../ethernet/marvell/octeontx2/nic/cn20k.c    | 157 ++++++------------
+ .../marvell/octeontx2/nic/otx2_common.c       |  12 ++
+ .../marvell/octeontx2/nic/otx2_dcbnl.c        |   6 +
+ .../ethernet/marvell/octeontx2/nic/otx2_pf.c  |   6 +
+ .../ethernet/marvell/octeontx2/nic/otx2_xsk.c |  18 ++
+ .../ethernet/marvell/octeontx2/nic/qos_sq.c   |  20 +++
+ 14 files changed, 446 insertions(+), 153 deletions(-)
+
+-- 
+2.43.0
 
