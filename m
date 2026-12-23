@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051792;
-	b=uLPqRpVfWAyNgNYU6wEslZIjKOXx05X9yOEygIB3lOQT9TDvNRPsii/ZKilU9Fj3yIn8
-	 fSIzIlklkIJzkplKQkPAti5KV37vOgdN7b5EPhoQpWpEHS8Dr/3Bqf0yjBgwPC73Z08Us
-	 x2AcEvDeeaU+QX9Oz7oew1W19Jio5fjJXDftawr/Fqb/IlrPqGQ4QiNDKamKHjlj5nYiM
-	 0AVKDBnIQuF3iuBGtHTNNW1s3XAF6UciobA6sufaLLQxI2Xl7xMtfgKyKmf00a7LsHhVf
-	 UpyVccLsR2HLtKQSR4HNreFkWTw+41LCF7KT1W2UD0KYAwu0L/mwawzlRtYlLg5yu0g==
+	t=1798051794;
+	b=hEwPoj5sTkiGh3Bv0l/006YV4/zGurR3I9qIlmjthLyNkxQS+FwE7prh2wa4BuT5/UdQ
+	 O65IXked0yB/+Gh8qPGX0MsIBS4NK4PGkGeYzLjEBY8USqx2PBIsQWqfmzWWpBkP5+Iwz
+	 AMwXWJ9Lt3j6NcMANd7hvBLYlsMsuZ1RseA2aPS4DnhVDbaYaY/jykrBo4ynlBkTMejbD
+	 QXKLr2Kr7GbM/e2k/oMvD39a2G7ukfoITsUzgMIdMH9tfbuO5jHT7TbL5AjKfFWDeU4S+
+	 TZw/kN397ku2raJ8kfkMvDbyCRzyZluiyaSyj6iEcTs9QkhPv5Rug1iXvp6UPquY2Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051794;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=;
-	b=kPb5kUXV0j6sx1Egp3KXCSA0PLhKugshWZctBQuKH+p1eo5ntI1BO9TuAYiD8Wav/52W
-	 Y7pY3WE+YVvvZBWWu8rdh0y9xTaRfjeX7v/f1AniuP39DBQGVYX3FU5l5it/OaN389R0p
-	 hwDzy/Q/HNI0ufAbM4kDzpLo7hwkDRqgpojMKfp/z4ZAM5xg+7Vbam5uBFzyfDvbBYO/i
-	 HmfGbEreOJY740aNjf1PhLaRqldHyyJYaIZ5PO6tT33RDHVitZX+0P9aF+9vIhWnsk1uY
-	 xtd1uA7E5C/hB31VwpLwXHri9jXnTpBVwFObghfs7UFHIO1ga1bPg5qjhqKuC59AycQ==
+	bh=Q4zZiHJSj5YzOAsBWjP3tBRFYHXnTRcHtGNJsLobYYI=;
+	b=c4hBkor/6tn59fg9lzDtHGxzd1Ih1mAYuciDer7cGp07/QNbDQso14lbMkQMolh0zNX0
+	 /PxKPQwmah1JKGXTQ2m2jc0bnzZAazRdfdtSWIMQPqJHRygtT1oVXkE+YLib3HRCtt6Ve
+	 4f9zDhR61Vk6uzDSpTHDk2od9Jv3+hyyhywt8/ODDrpLA7sUEZGoVQUx7nrtiA0PJdhR7
+	 yLBO1dJmgU2R8WWn4xqFtAcTg16tuAeswzKv8X7oNZjnA0b9vqTaFgYNbBGRXQ94pdwHY
+	 gncK+iKpvr2F1ON24DbgQNuo+fi4q8XRbBNT04DSlIFHVjnnQWpUOqNSGvtTsLJDTOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UV+WdFqX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SxsWmW1h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2B5606A31A;
-	Wed, 23 Dec 2026 18:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45648606A31A;
+	Wed, 23 Dec 2026 18:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UV+WdFqX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D9D1F000DA;
-	Wed, 23 Dec 2026 18:49:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SxsWmW1h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 109BB1F000DB;
+	Wed, 23 Dec 2026 18:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798051792;
-	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=;
+	s=k20260515; t=1798051793;
+	bh=Q4zZiHJSj5YzOAsBWjP3tBRFYHXnTRcHtGNJsLobYYI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UV+WdFqX3Ndlg4qer4J9Is1lJ3wyHZWZkDptBeUCMXXhcQQ9QpPjRoUxMfvUBBPdr
-	 2shI+kZSufcdt7PInQJYI70/+Kqt7JMNcf+2YiRKGEKodNx7EdY3OqYIQKAtNSAioY
-	 IJvg/SuvgcVST3YGUo3ZiSm4wTDbqqerOsS1FsAcMHWQR91cdkVCfAJwXr9vO/eipV
-	 uaHuHT+A2IpPcPq9gc177qxKhNK0JqgGnq+/uX3hnHRagcMd2KYI8LXqyN2DEgB+Rr
-	 HQa0DSxJIZtQYBlXBihbxKevlvEgPnTHKHcTYyzr7vLtZp+07rrLJ9R52n+IdHbIpd
-	 yNp0aJkOdtJ7g==
-Subject: Re: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal
- descriptor buffer sizes
+	b=SxsWmW1hGWFPKeg7eEeNxsoxHKvSoPIu9Btn1b9kfNcdovsQ/7PK8FghY018NcBQb
+	 VwZNRhUNUzD/qGIrLLSqZVBpjYV41ul2s5qUSyJsIQdKy2Qx2vHVecM8r3RpZjqWpb
+	 OpPW/uHGruKbGWIraMmOzUOjSnEXuL4rdp7FZWPB78HoXwBfQyg0+0yVDcxLbreghk
+	 fxQLhB1lFfWtM1OrYNUTC+FgH/80BAqFkAZhy1Ohlt6bJ39GRc4k1b+QljUp7jlmkC
+	 yKeMNfr41Mo8YAZ3cnv2w92hyd5OSi5fsRw9PsLh1zhWNa+dZ5W270iTRcojN+Pcup
+	 bU1tQurMym69g==
+Subject:
+ Re: [PATCH net] net: gro: do not inflate truesize of socket-owned skbs
 From: netdev-bot+sashiko@kernel.org
-To: wens@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- aiyengar1990@gmail.com, david.laight.linux@gmail.com,
- james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
- stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 18:49:50 +0000
-Message-ID: <179805179088.179043.10855891034718382255@kernel.org>
-In-Reply-To: <20261221184837.3003136-2-wens@kernel.org>
-References: <20261221184837.3003136-2-wens@kernel.org>
-X-sashiko-severity: High
+To: james@jamessawyer.co.uk
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, bpf@vger.kernel.org
+Date: Wed, 23 Dec 2026 18:49:52 +0000
+Message-ID: <179805179263.179043.13742712197042838189@kernel.org>
+In-Reply-To: <20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk>
+References: <20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -70,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,119 +76,64 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch fixes only the RX half of the normal-descriptor
-  problem.
+- [Medium] net: gro: skb_gro_receive() guard still allows delta_truesize
+  < len
 
 --
 
-net: stmmac: Explicitly limit normal descriptor buffer sizes
-
-The patch caps normal-descriptor RX buffers at a 16-byte-aligned 11-bit
-limit (NDESC_RX_BUF_MAX, 2032 bytes). It also removes the RBS2
-programming from ndesc_rx_set_on_ring(), since no RDES3 buffer 2
-address is ever set. On the TX side it only replaces BUF_SIZE_2KiB - 1
-with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) in
-norm_set_tx_desc_len_on_ring().
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> index 9d1a94a4fa49c..9ac37f53d556f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> @@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  }
+> diff --git a/net/core/gro.c b/net/core/gro.c
+> --- a/net/core/gro.c
+> +++ b/net/core/gro.c
+> @@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+>  		if (nr_frags > MAX_SKB_FRAGS)
+>  			goto merge;
 >  
->  /* Normal descriptors */
-> -static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
-> +static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
->  {
-> -	if (bfsize >= BUF_SIZE_2KiB) {
-> -		int bfsize2;
-> -
-> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
-> -		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
-> -						  bfsize2));
-> -	}
-> -
->  	if (end)
->  		p->des1 |= cpu_to_le32(RDES1_END_RING);
->  }
-> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
->  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
->  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  {
-> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
-> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
->  
->  	if (unlikely(len > buffer1_max_length)) {
->  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+> +		/* all fragments truesize : remove (head size + sk_buff) */
+> +		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
+> +
+> +		/* pskb_expand_head() does not grow the truesize of a socket-owned
+> +		 * skb, so its head can be larger than what was charged for it.
+> +		 * Stealing the frags would then uncharge more than was charged.
+> +		 */
+> +		if (unlikely(new_truesize > skb->truesize))
+> +			goto merge;
+> +
+>  		offset -= headlen;
+>  		pinfo->nr_frags = nr_frags;
+>  		skbinfo->nr_frags = 0;
 
-[Severity: High]
+[Severity: Medium]
+Is this check strict enough? It stops delta_truesize from wrapping, but
+it still lets through the case where the expanded head only just fits
+in skb->truesize, so that delta_truesize ends up smaller than len.
 
-The RBS2 programming is removed from ndesc_rx_set_on_ring() above
-because the buffer 2 address is never programmed for normal
-descriptors. Does the same problem remain on the TX side here?
+For example, take a sock_wfree() owned skb from AF_PACKET with a 14 byte
+linear part and 32768 bytes of frags, so skb->truesize is 33536. If it
+carries about 16 KB of IPv6 extension headers, ipv6_gro_pull_exthdrs()
+makes pskb_expand_head() allocate a 32768 byte head without touching
+skb->truesize. new_truesize is then 33024, the check does not fire, and
+skb_gro_receive() moves about 16 KB of payload frags to the aggregate
+while adding only 512 bytes to p->truesize. With a slightly different
+linear/frag split the delta can be 0.
 
-FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) and BUF_SIZE_2KiB - 1 are both 2047,
-so this hunk doesn't change behavior. For len > 2047,
-norm_set_tx_desc_len_on_ring() still writes a non-zero TBS2.
+sk_wmem_alloc stays balanced in that case, but the aggregate's truesize
+does not stay accurate as the commit message says. After a few segments
+p->truesize can be smaller than p->len, so the receiving socket is
+undercharged and sk_rcvbuf no longer bounds the memory really pinned.
 
-In stmmac_xmit(), the jumbo path is only taken for enhanced
-descriptors:
+If such an aggregate reaches a local TCP socket, tcp_try_coalesce() can
+also pass it to skb_try_coalesce() as from, which does:
 
-	if (enh_desc)
-		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
+	if (WARN_ON_ONCE(delta < 0 || delta < len))
+		return false;
 
-This means every normal-descriptor frame goes through
-stmmac_set_desc_addr()->ndesc_set_addr(), which only writes des2.
-stmmac_prepare_tx_desc() is then called with the full nopaged_len, or
-with frag_size for each frag.
+That looks reachable from the same unprivileged userns + veth +
+AF_PACKET setup described in the commit message, and it is fatal with
+panic_on_warn=1.
 
-Nothing on this path writes TDES3. It is either 0 (zeroed memory, or
-reset by clean_desc3()) or a timestamp value written back by the
-hardware.
-
-In ring mode, would the DMA fetch TBS2 bytes from that TDES3 bus
-address? If so, those bytes go on the wire in place of skb bytes
-2047..len-1. Without an IOMMU this reads memory near physical address
-0. With an IOMMU it would fault.
-
-In chain mode, for example dwmac-sun8i, norm_set_tx_desc_len_on_chain()
-only masks the length:
-
-	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
-
-A 2048-byte buffer becomes 0 and a 3000-byte buffer becomes 952. Is
-the frame silently truncated there?
-
-This looks reachable. For normal descriptors, max_mtu is
-SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7KiB.
-stmmac_change_mtu() only checks the TX FIFO size, which is 2048 on
-dwmac-rk and 4096 on dwmac-sun8i.
-
-With an MTU above roughly 2033, any local UDP or ICMP sender can
-produce a linear skb with headlen > 2047. The listed tests only cover
-RX frames of 2032..2047 bytes at MTU 2022/2030 on RK3328. None of them
-put more than 2047 bytes into a single TX buffer.
-
-The mode-specific jumbo_frm() helpers in chain_mode.c and ring_mode.c
-would not help even if they were reached. They use bmax =
-BUF_SIZE_2KiB, which also does not fit the 11-bit TBS1 field.
-
-The commit message says the patch will:
-
-  explicitly limit normal descriptor buffer sizes from their 11-bit
-  descriptor masks
-
-It also says the TX buffer 1 limit "is likewise derived directly from
-the 11-bit mask".
-
-Could normal-descriptor TX buffers be limited to 2047 bytes and split
-across descriptors, each with its own des2? Alternatively, could
-max_mtu be capped for normal descriptors? Either way, TBS2 would no
-longer be programmed without a TDES3 address.
-
-This matters because the patch is tagged for stable, and the TX
-corruption would go there with it.
+Would it make sense to also take the merge path when
+skb->truesize - new_truesize is less than len, in line with what
+skb_try_coalesce() expects?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221184837.3003136-1-wens%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-gro-truesize-v1-1-614dfc9f072e%40jamessawyer.co.uk
