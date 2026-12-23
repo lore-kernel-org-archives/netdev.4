@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014843;
-	b=oDaQeNGXI7k6XHQfXuO5UXtJB3RC8x8cZyXvqu1yiODTz2l8XUdr+VKsbZslGYIY6/nY
-	 O1uihWev3/dM2igXp9A8jzobwlkXqnvmb9qhkb/9Bg0Ibbh6e7kYpLdI7KCmHxnMffsXJ
-	 v7ngU5mBuNya2wLyHiKw7lpxEuduR2w6KRCSavPhAraAiKqxJSjvF0iJ2Ah5CSsmzCIjF
-	 YyGiD9UVLirlQW+IEITzKiePUh9HBUe+XfyNRgCvabwJr8Sl/FswXmRNg9t15CzJBmK7s
-	 SLDSK6ZgLdF0P4fX7L33qrTsEYWaQ2LJYEFlqGMVb8EtzYhlSTgVFkBe2KcFfwxRkAQ==
+	t=1798014957;
+	b=uL9leRaIrTlQ8vuxxP33jzgXOuQUN7OFaHQSjfpe7vvNG81RMyIIhte15Jl6M9DuvJs0
+	 8GOwUtqb1i1DJKs6icYktFTCeoanth/qX9IMoA34lpW8VeQKfDY6gOrFOg4n7PUb0gt2V
+	 +LPdtuZdcNUuBDzN5vSTvjvD8luqMnm2Q5+0i/yKoxjbh7813EV0LwZ74kiQkXkv3K131
+	 vDyIKlE82yGcrT7vA2eKhYnhQKfsQKgoQTAHBiGL9dLXupl2N/7BlFA4hrlblgJJFXI4F
+	 A4VBaoz85L7+nfa6WmPsp+WyduVe180nO/aCKyvK4X4cEVpw+3/nITem3pUD8wgQTqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014843;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
-	b=J+uXVp388PA9LcotlEUpLLKn4dZ8n56g0FDb2oLU2XrJykpncMRHEMU9S4kcPfl1SP3R
-	 ZcZVKysU3IQ3Op7MpIob7tFyoiYyaed1ocy3Ze49i04s0581vkk7NnVEgVOo9Bc/JFqFl
-	 CeUIVQmWyFgpWB05YtfkuX9w//IgW2korf8MKbpq+0E/1QchkZQUkivIAQnZzLk0coOc7
-	 4oPlZNAvqHYzb843UBpuyMrS/sCaT6V1TAhMbji4jP912B0uNqYObekJk/KdayJiMGtlk
-	 g0BxoRRWiPdMSO+k0SBTAXL59XKD+Ila8pUPIz33TjkPRYTw640rSi1bCTKQvBD+EaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1yBfKIDrnKzNkOFJ6r6/izlo+griBo9pm5d+9URCWHI=;
+	b=lv3y6yV9tq7S7+lsP6Fq9JiEErx7GzaDpESmMBopy9a/9DYMwSEGtu9t6kUJ/mSd5Bwv
+	 3Z2YxTPS6yuS6YWV8/SGP/CUDo8Jvhie4pXBu78WfVqltQKcUZPvYqI+NIuVSIp/gevo2
+	 K+2D+g9ajzga6YO8v/PtnoXyGItr9FnlfTg3ZRhG0awiOlXJGV0J4VbX4c4a59Ovy3nj/
+	 k2+hwx7+SXbvnKZCkm5VIxnLY0jNU8xYQ1e+CPZw13eKf2fufRj6xGLzKM7KEcxQqxeaC
+	 /2CbVXKVqHM0nZeZDOKs4x9wqPL9Lx85pgCm2nxi0vzc7TdsKhNRP+2llczsrOyHtdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X89UiUNY;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B43606A31A;
-	Wed, 23 Dec 2026 08:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC210606A333
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 08:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC210606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C51F000DE;
-	Wed, 23 Dec 2026 08:34:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014843;
-	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=epTgXJ1naPMrcHiQm1X52mA4Q0xE1b13itMCQ0mlYvjF2WNAZLGIWFIIv5k1B22XB
-	 5y7VK+sIDjTTLm96yFBUqk2TqzzVo5smyaDrJUQO/lGQ4UA5ND5bX1p+XqUhmDGO7i
-	 46oeEF7+8yTYhRo5FrapMIqNnamKV0K8vpmKE1+DIri/dHZFvudChskPJ2De8ei4mf
-	 4yVgLEWgnl89S3h9dx5CIDyYs75hpgnwV9pLKRXp8p/3JVpd1DRM/rU6vF9NF1poi+
-	 BR3St0UYDajNA1/6Thw1ynXdZkVY1hiF/dF+c3eC8nk15e8toPgjS013qapZJlMeSV
-	 Mm/N5tyPVx2GA==
-Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
-From: netdev-bot+sashiko@kernel.org
-To: l1za0.sec@gmail.com
-Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
- nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
- maolson@google.com, jeroendb@google.com, willemb@google.com,
- pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:34:01 +0000
-Message-ID: <179801484151.179043.13385521005262785384@kernel.org>
-In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
-References: <20261219082030.725312-1-l1za0.sec@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X89UiUNY
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38d01d7e090so984021eec.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:35:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798014956; x=1798619756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1yBfKIDrnKzNkOFJ6r6/izlo+griBo9pm5d+9URCWHI=;
+        b=X89UiUNYe5TtvxQ7a3VeE91hMQukTpEqMCd7qMWkufkTl4vhoYul8NP9ZC5NmAQ7o3
+         H2DmR0DW+YULwALGrLKsFMlhxyAczeepwDEGpzu4rMma5JIQmIZQ+aDTYlkWJxEG4zQ3
+         VAw9P0TADmA/Y946GNi3LNUQ1kj7xNMsxqVKpSgFk7AAhMNQlleS6tq3jEsZOeiM7AK0
+         9DjOPQxewGzHC5n/5oD9A0Lbr87tKRvRduAnnlE7VbS+4cjJP9T8EkdSDmPqbhtHcuXX
+         k+qek2VRtNsxRDgBEAEJAmAkUdDPIdbq+ruS53DrMltxydSQIq/yf2/ZS3z1DU5u3Xad
+         IBWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798014956; x=1798619756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1yBfKIDrnKzNkOFJ6r6/izlo+griBo9pm5d+9URCWHI=;
+        b=eTZk1r2bXR/YiYFRgV44C6TaD2ov8cIAnqAvM2Wu/2VXYywlMZvDNkekd0DGJd9u/d
+         bDO1Tu9bm0M+7Zqyk2eRJnhcMNxz/I+IdJtR1kuXJlI5P0Uh0C2mGtxycb0UVe9qnyTK
+         /rsEBmZFLVAr/D+sbQBv/l1PSq8nPd462/cqBVT51O1fsf15s9y9nQgEBQDB/4QMqLOd
+         LGLfqjYqsHWRTSz2PqeHlkPd8I36jylm2nVym3bJW2h70cKMmNQL064QGOi0D51OcyeL
+         4K/qw0qmF3r4QYL9+NL2BBxsO3K8Ysnufhy2KwyrOSdqBuOc8e6qY23U8Vi+GNjVXDyt
+         3LuQ==
+X-Gm-Message-State: AB4q+uHc8CbqUcyZaB6RvlA8loxb0JL7ZBOychKSUdRptdgReZf4WcIk
+	rD4+gKdYq25y6quAx17GEt8oH2eo2IRdGO6F0R8+J0+uv4ebuSqLmP2b
+X-Gm-Gg: AZFdTZcIPwGdbF0Icax0kEfOx4ojz2YV+6oNYEDEDVMvAiC2rQCm3sSBHdbEjHjm7Ds
+	T6/qGcob0uT5lDruXr1xjKaPjIZuzrbH+o3wnFPIUupiI2fepVWhRPP7nsH2K5PaQMB/P1u6vqh
+	Yjn2JwbE8e0UzKwMrgIJW8s3oJv1Zp/rJoHfQGY5roGJyl2Ea5SKR3WYecfaCEg5b3pevVeduoC
+	ehWScX+eiEW4hJ0GQvEMxWmiwtXraRmSFwfnN+CdttJPS4LeGdFz7tXH+fEvvCe9jGWf7BdE4sf
+	isIUS+oRzjHWqhgfrR8D9tu8bqW3XeebKrG4ocJ0L52FWbig48nR1Dx/Zy718MMoPkyUTWTJvin
+	/MHMPR2vxfxn/PeJe2z/GNYRAG3lxKxcKTdpBK8SAKJgQ2dEn3EkHTjAtqZet0UHk0F+ScZrtXJ
+	VgZR5MGp1+fduXPWpCICmdTKjV/nJSjFJO+Hf8OMMPFejj9FLBxGHlocXZe3bxARpDQJvv6PJd3
+	P4xb+r4YeRliKvQqxE7eWaMqK0BdtwdM179uGyRNS0SYhWX8AJ2dwTM659hn2V+vzkjWBmASLCH
+	a2Y9opd/EijLK7d2CyuIbpvdsMsC62qqME9uT49mBuU9+oe0JaSLjaxFgGpgkqFlP/WY8CeyK/K
+	q7f3PlOGr
+X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr7363647eec.1.1798014955752;
+        Wed, 23 Dec 2026 00:35:55 -0800 (PST)
+Received: from vps-3062.localdomain ([103.72.56.236])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm41987128eec.19.2026.12.23.00.35.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:35:55 -0800 (PST)
+From: Quynh Anh <quynhanhhh75@gmail.com>
+To: mst@redhat.com,
+	jasowang@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	eperezma@redhat.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] virtio_net: validate device-stats reply record stride
+Date: Wed, 23 Dec 2026 15:35:46 +0700
+Message-Id: <20261223083546.248970-1-quynhanhhh75@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,161 +102,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+The device-stats reply records come straight from the virtio backend
+(QEMU, a vhost-user application, a VDUSE daemon, ...): a malicious or
+compromised device controls every byte of the reply buffer, and the
+driver parses it without any validation:
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete, and its commit message gives a wrong
-  reason for leaving XDP_TX unchanged.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch's
-  premise, "A failed redirect leaves ownership of the XSK buffer with…
-
---
-
-gve: free XSK buffer when DQO redirect fails
-
-This patch frees the XSK buffer in gve_xsk_done_dqo() when
-xdp_do_redirect() fails on a DQO AF_XDP zero-copy queue. The goal is to
-stop leaking the UMEM frame. The XDP_TX error path is left as it is.
-
-> Keep XDP_TX error handling unchanged because it has separate ownership
-> and conversion failure cleanup.
-
-[Severity: High]
-Is the XDP_TX path really fine here? The conversion failure cleanup in
-gve_xdp_tx_dqo() only runs when xdp_convert_buff_to_frame() returns NULL:
-
-drivers/net/ethernet/google/gve/gve_rx_dqo.c:gve_xdp_tx_dqo() {
-	xdpf = xdp_convert_buff_to_frame(xdp);
-	if (unlikely(!xdpf)) {
-		if (rx->xsk_pool)
-			xsk_buff_free(xdp);
-		return -ENOSPC;
+	for (p = reply; p - reply < res_size; p += le16_to_cpu(hdr->size)) {
+		hdr = p;
+		qid = le16_to_cpu(hdr->vq_index);
+		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
 	}
-	...
-	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
-	spin_unlock(&tx->dqo_tx.xdp_lock);
 
-	return err;
-}
+hdr->size is used as the loop stride. A backend returning a record with
+size == 0 makes p never advance, so an unprivileged user running
+`ethtool -S` (or reading queue stats) spins the CPU inside this loop
+forever (soft lockup; no lock is held, the damage is one burned CPU per
+call). A stride smaller than the record header desynchronizes the
+parse: later iterations then misinterpret arbitrary reply bytes as a
+record header, and the header fields themselves can be read past the
+end of the reply buffer (p may sit anywhere in
+[reply, reply + res_size)).
 
-In zero-copy mode the rxq memory model is MEM_TYPE_XSK_BUFF_POOL, so the
-conversion goes through xdp_convert_zc_to_xdp_frame(). That function:
+Validate every record before it is used: the header must fit inside the
+reply buffer, the stride must cover at least the header, and the record
+must end inside the reply buffer. Any violation ends the parse - the
+statistics are simply incomplete, which is how a short reply is already
+treated elsewhere.
 
-  - allocates a new page with dev_alloc_page()
-  - copies the packet into it
-  - sets mem_type to MEM_TYPE_PAGE_ORDER0
-  - calls xsk_buff_free(xdp) and returns the new xdpf
+This patch fixes the DoS and the out-of-bounds read. The out-of-bounds
+WRITE reached through an unvalidated vq_index is fixed by the next
+patch.
 
-After that, the caller owns the page.
+Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
+---
+ drivers/net/virtio_net.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-gve_xdp_xmit_one_dqo() can then fail without taking ownership of xdpf:
-
-drivers/net/ethernet/google/gve/gve_tx_dqo.c:gve_xdp_xmit_one_dqo() {
-	if (unlikely(!gve_has_tx_slots_available(tx, num_descs)))
-		return -EBUSY;
-
-	pkt = gve_alloc_pending_packet(tx);
-	if (unlikely(!pkt))
-		return -EBUSY;
-	...
-err:
-	pkt->xdpf = NULL;
-	pkt->num_bufs = 0;
-	gve_free_pending_packet(tx, pkt);
-	return err;
-}
-
-On that error, gve_xsk_done_dqo() only increments xdp_tx_errors, and
-gve_rx_xsk_dqo() only calls gve_free_buf_state(). Nothing else keeps the
-xdpf pointer.
-
-Does this leak the page allocated by xdp_convert_zc_to_xdp_frame() on every
-failed XDP_TX in zero-copy mode? One example is the XDP TX ring being full
-under load.
-
-The non-XSK path doesn't have this problem. There the xdpf lives inside
-the RX buffer, and gve_xdp_done_dqo() calls gve_free_buffer() on error.
-
-Could gve_xdp_tx_dqo() call xdp_return_frame(xdpf) when
-gve_xdp_xmit_one_dqo() fails and rx->xsk_pool is set? The commit message's
-statement about XDP_TX would then need updating too.
-
-> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> index b4dbfb1ba39b0..349b42d60fc2d 100644
-> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> @@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
->  			goto err;
->  		break;
->  	case XDP_REDIRECT:
-> -		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
-> +		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
-> +			xsk_buff_free(xdp);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-commit message says "A failed redirect leaves ownership of the XSK buffer
-with the driver". Is that true for every redirect target?
-
-It is true for XSKMAP redirects and for conversion failure (-EOVERFLOW).
-For DEVMAP, DEVMAP_HASH and ifindex redirects, xdp_do_redirect() converts
-the buffer first:
-
-net/core/filter.c:xdp_do_redirect() {
-	...
-	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
-				       xdp_prog);
-}
-
-For a ZC buffer, this conversion allocates a new page and already calls
-xsk_buff_free(xdp).
-
-__xdp_do_redirect_frame() can still fail after that, with -ENOENT, -EINVAL
-for a missing ifindex, or -EBADRQC. __xdp_enqueue() can also fail:
-
-  - -EOPNOTSUPP when the target lacks NETDEV_XDP_ACT_NDO_XMIT
-  - -ENETDOWN or -EMSGSIZE from xdp_ok_fwd_dev()
-
-The error label only traces and returns:
-
-net/core/filter.c:__xdp_do_redirect_frame() {
-	...
-err:
-	_trace_xdp_redirect_map_err(dev, xdp_prog, fwd, map_type, map_id, ri->tgt_index, err);
-	return err;
-}
-
-Can this leak the copied page on each failed non-XSKMAP redirect from a
-zero-copy queue? The driver never sees xdpf, so it has no way to free it.
-
-In that case, the new xsk_buff_free(xdp) here frees an xskb that was
-already freed. It does no harm only because xp_free() returns early:
-
-net/xdp/xsk_buff_pool.c:xp_free() {
-	if (!list_empty(&xskb->list_node))
-		return;
-	...
-}
-
-The core redirect error path seems to have been written for drivers whose
-xdpf lives inside their own RX buffer. It doesn't handle frames that the
-core allocated during ZC conversion.
-
->  			goto err;
-> +		}
->  		break;
->  	}
-
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9..322d7fa 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -5015,7 +5015,27 @@ static int __virtnet_get_hw_stats(struct virtnet_info *vi,
+ 		return ok;
+ 
+ 	for (p = reply; p - reply < res_size; p += le16_to_cpu(hdr->size)) {
++		unsigned int size;
++
+ 		hdr = p;
++
++		/* The reply records come straight from the (untrusted)
++		 * device. A record must contain at least the header and
++		 * must end inside the reply buffer: hdr->size is the loop
++		 * stride, so a stride of zero (or a truncated header)
++		 * never advances p and spins the loop forever, and a
++		 * desynchronized stride makes later iterations read a
++		 * record header from arbitrary reply bytes, possibly past
++		 * the end of the buffer.
++		 */
++		if ((size_t)(res_size - (p - reply)) < sizeof(*hdr))
++			break;
++
++		size = le16_to_cpu(hdr->size);
++		if (size < sizeof(*hdr) ||
++		    (size_t)(p - reply) + size > (size_t)res_size)
++			break;
++
+ 		qid = le16_to_cpu(hdr->vq_index);
+ 		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
+ 	}
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219082030.725312-1-l1za0.sec%40gmail.com
+2.47.3
+
+
+From d3bd5e4e6809d64e28a5d59fdbe4aedf7e7d8d81 Mon Sep 17 00:00:00 2001
+From: Quynh Anh <quynhanhhh75@gmail.com>
+Date: Wed, 23 Dec 2026 07:22:00 +0000
+Subject: [PATCH 2/2] virtio_net: whitelist the vq index in device-stats reply
+ records
+
+hdr->vq_index of a device-stats reply record is not checked against the
+set of vqs the driver asked statistics for. vq_type() maps every even
+qid to an RX queue and every odd qid to a TX queue, without any bound by
+curr_queue_pairs, and virtnet_fill_stats() then uses qid / 2 as the
+queue slot in the output buffer:
+
+	offset += num_cq + num_rx * vi->curr_queue_pairs +
+		  num_tx * (qid / 2);
+	...
+	ctx->data[offset + i] = le64_to_cpu(*v);
+
+The output buffer is sized from the requested statistics
+(get_sset_count()), so a backend returning a record with a large
+vq_index makes the driver write the 64-bit values read back from the
+reply far past the end of the ethtool stats buffer. With all device
+stat classes negotiated and curr_queue_pairs = 2, the first write lands
+up to ~3.0 MB beyond a 568-byte allocation; both the offset (vq_index
+up to 0xffff) and the value are fully device-controlled. An
+unprivileged guest user triggers it with `ethtool -S`.
+
+Only accept records for vqs the driver actually requested: 0 ..
+2 * curr_queue_pairs - 1, plus the control vq (max_queue_pairs * 2)
+when control-queue statistics were requested. Records for anything else
+end the parse, the same way a malformed record is handled by the
+previous patch.
+
+Since the introduction of VIRTIO_NET_F_DEVICE_STATS support (v6.10) the
+device reply has been parsed without cross-checking it against the
+request, while the same driver carefully validates other device
+supplied data (rx buffer length, num_buffers, ...).
+
+Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
+---
+ drivers/net/virtio_net.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 322d7fa..065359d 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -5037,6 +5037,21 @@ static int __virtnet_get_hw_stats(struct virtnet_info *vi,
+ 			break;
+ 
+ 		qid = le16_to_cpu(hdr->vq_index);
++
++		/* Ignore records for vqs we did not ask statistics for.
++		 * vq_type() maps every even qid to an RX queue and every
++		 * odd qid to a TX queue without any bound by
++		 * curr_queue_pairs, and virtnet_fill_stats() then uses
++		 * qid / 2 as the queue slot, so an unvalidated vq_index
++		 * writes device-controlled values past the end of the
++		 * output buffer (which is sized from the requested
++		 * statistics).
++		 */
++		if (qid >= vi->curr_queue_pairs * 2 &&
++		    !(ctx->bitmap[VIRTNET_Q_TYPE_CQ] &&
++		      qid == vi->max_queue_pairs * 2))
++			break;
++
+ 		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
+ 	}
+ 
+-- 
+2.47.3
+
