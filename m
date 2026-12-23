@@ -1,63 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.43.8.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032342;
-	b=IDwAwY78bSrnfJCIahi/naBFzoHMD6xHJXm9QerfNiO6tqY3jssG1E/SpBIUoexGDYuf
-	 6XW/6L8czA1FxYsuR1tHEOYUtZISdWd2cz7+gPY3KBJ/Vv/lYnbReQT0cNF0MHCAUewEB
-	 5ysB84o2Xu36TTvQ1+6lT621vl5Fy2RXn5+ewEFb/SyAVlFIGZJX1Ayj834U/xjkDUise
-	 atexxVKAPgqcCYmteQObTebQ0omAgE1+VzxFJ0OffFPsWvRW0tYTZ/I8y1XIVGkM1MWSS
-	 xNvyfRD8XS3+Ryrig3894pzBmBaMD+bHeUVDHHq77XVsblzPkkA8A0GB60AyJJLrHkw==
+	t=1798032410;
+	b=HyoRCZWj6YClTGBZ05IyaWFQIAYdHkJOWMhL4Q4cLiovs60sjnHeBzzBmRh/lcU9/wL8
+	 vWJdTRv7xWhto2j04d4Bc3k0AhfMhirm5CIHKJkDB9h+MnMfP7ytFno6UW/4WI9aps4dg
+	 NuYbAxzLb2SFbs2xgE1fE4vA/+Obwznkff46AiDCg/oO9oPqpNQNB4ettS8/kCq6MgunZ
+	 GqLotF5kWHhBpMXanBUXwIlJwHFPN597aKdbSLYnbcphEKeRB5ZWm+y2LrbPDPyRTg1qa
+	 z+BaZWBu4nIFqjrHJBJLC67YKMHxWlianxHWrfzJcRHfYlyoEDmVgshmZOClIYW4qNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032342;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=w2unxkhBvtiZVBeyCeIRorQyfe39t910sSCJOiCwES1+81gtDSTg1IYKRmSS9SP75uo+
-	 +6QZWCxlKGLcEo46jwmnwn602kXB5qkcgjES9DAcawWvFE+KFa/LqWx/NMo/gY6Vp3dn2
-	 iAh1v80uKts4iRVnpjMtZNXh4GBbG5S0SYeaXxzz8vtfjMZ7koJlF0rnKS9a4VW2AvxAj
-	 R2NqoAb3GtVfBjD6IY/IRFYdNAh3WQ+iTWivcXKL2XbYo803lnhACcXhKEWcX+K3X1kcl
-	 DCGASeZ7cSbjtade/xO2w0rVHI3VQ9uT+vLOTceDSnAUjPJvVVmQFBgQ6wuw3EVOHAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032410;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/ywReddggXP3uZcoNIpcoIQHzYgss9gxf3n/iyx+zDM=;
+	b=qi1Ckx37k+P4vq7McK04hi2ZtiL2xuwuqMJIcm0LKvHtuQ7hmWW9NuE/5JGhCeFZoXV2
+	 aZlMII46g8JEBqhMhi8f5FAvPvzF48ipgxGnjPN7u3DHoPWrbicHFLCY0EcFpSV1b8VjG
+	 Hp+vuYBo+XvFAsoBoCeyLqpd2ZMbYY8aXxV/1oCmq3b5X8qHjptfCviUAZLP7IVPcxeLA
+	 kCN8TO5KuqHN3+wX4b6d+KhYJl/c4nve+HkhMZhq5L9qMLcP+qSXdgsxnP8pQ0+O0uyKP
+	 K8HgvzCXYxQLbPp83MUUxxfTN1myfEyAY/+7xoak8+BcQ5qTe47holaXGh2AXSQWZrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmw3aQgD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=altlinux.org;
+	spf=pass smtp.mailfrom=altlinux.org;
+	arc=none smtp.remote-ip=193.43.8.18
+Received: from air.basealt.ru (air.basealt.ru [193.43.8.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1042C606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:25:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmw3aQgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF551F000DB;
-	Wed, 23 Dec 2026 13:25:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798032341;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bmw3aQgDoNfzF7VcHKZXBddx1lX2V651DiZq8DhiK5Cqwdpgdb2uOYT7J2ALkJyB9
-	 Oj0MOyKOFgmzAVgq0+o2LAU2QAxEB7UZcEDBQsruj6/vwB35eMXscxSCVOPQiyAkal
-	 9ggmlngpjNaDbiqv7UKotzEta6/Dk09VHN80bBAM7nQfUQV0oYcXQKHpAh+P48BcR/
-	 DTogDWiLNZAL2Ax5tJDH2721iG37t2Rh9Mw1W6ZYC/jw7F+7tr4MnDCwWDAzM50kCJ
-	 BZK70WV1VNSdtv624ZrzFmHxlhK030t9stHiGrvohu1JqUnp9laPfryNBF5lpQC679
-	 o1xAzKSz7RgTw==
-From: netdev-bot+sinfo@kernel.org
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Peilin He <he.peilin@zte.com.cn>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net] net: stmmac: restore xmac RX checksum depth limit for
- DWXLGMAC
-Date: Wed, 23 Dec 2026 13:25:40 +0000
-Message-ID: <179803234069.3287.10655544732108432756@kernel.org>
-In-Reply-To: <20261223-stmmac-fix-vlan-coe-dwxlgmac-v1-1-f02b13b92346@oss.qualcomm.com>
-References: <20261223-stmmac-fix-vlan-coe-dwxlgmac-v1-1-f02b13b92346@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04872606A6AE;
+	Wed, 23 Dec 2026 13:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04872606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=altlinux.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altlinux.org
+Received: from workstation.malta.altlinux.ru (obninsk.basealt.ru [217.15.195.17])
+	(Authenticated sender: petrykinpa)
+	by air.basealt.ru (Postfix) with ESMTPSA id 940AC2336E;
+	Wed, 23 Dec 2026 16:26:39 +0300 (MSK)
+From: silverducks@altlinux.org
+To: stable@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	nic_swsd@realtek.com,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Subject: Request backport of commit 3dc2a17efc5f to 6.12.x and 6.18.x
+Date: Wed, 23 Dec 2026 16:24:57 +0300
+Message-ID: <20261223132456.331290-2-silverducks@altlinux.org>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,30 +56,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+Greetings!
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Please consider backporting the following mainline commit to the 6.12.x
+and 6.18.x stable trees:
+"r8169: reconfigure rx unconditionally before chip reset when resuming"
+Upstream commit hash: 3dc2a17efc5f9d0a51caa9f63600e6f02e0feba4
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+This commit was merged into mainline (present in version 6.19 and higher).
+It was not yet considered for stable.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+I've hit a bug that this commit fixes on kernel 6.12.123:
+On a Realtek RTL8168G/8111G RX is corrupted after waking from S4 sleep,
+which causes the ethernet connection to fail.
+Link restart clears the error state.
+The host in question is Gigabyte A320M.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Bug reproduces with vanilla 6.12.x and 6.18.x kernels and does not
+reproduce with 6.19+ - matching where 3dc2a17efc5f is absent/present
+respectively.
+Applying the commit fixes the bug on both affected stable versions.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Narrower version of commit 3dc2a17efc5f for specific devices is already in
+6.12.x (commits ef9da46ddef0 and 70f92ab97042) but RTL8168G/8111G is not
+covered by them.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks.
+
