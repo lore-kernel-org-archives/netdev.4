@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013905;
-	b=xZlFX/JtRNEbfG3ixkn+FPGX7e3P5wiDs1m4ccdci9bOOmmMcsXBuY4vk7afnxERC2xJ
-	 2akEyZucNpMKYhwzED7rY5GsA24mmWS7xD/AhYytJo8M+qHXhzDr/JpBNcDizwtVk6qEZ
-	 NCFa2Spr1CoQCjgpRQikK9PNA+p3wf5AwbjtILUPW/IKioYJt7xF8ShUd6uuK7YlFyziS
-	 88dolBVSzrR9P26UKgFsDROtmVpUmNPJlr2ei4Ay+drURD60fI8WxG926jU83KHVRpH+X
-	 V+dXJTPwVtT788K/5DkoHcWd0FsCdqp1tkiZQLDRNQ3jc5NrCxyX/D+9N+6TAQUSnuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013905;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2Cp08EF8eOlLXJ9lgiphDJXY9PFEiDSXzH5wAIhzO8k=;
-	b=zLSXBRgfF2YcbHVc/tyIMpUtNECM9fqbnyHa6SqwP6tmSGp4/jD7rMiirIFDEbzh/XmW
-	 D/FO/NFZwX5nCPLXGoxQs+iIejJb2zMcv+3zPqI9+NvbzJYXBmjgvi6jy32mmCQZ7bAO6
-	 lJlchokPLfdpvBd+HpNaOUiLgmm+Qeu12RGWXDdZLV7sCXhDImJ9ZOcAgKQ416Ag1i9TO
-	 IWzo0q7RcIVn6TCt4XD42xIK0iwqNJJQ2OxdZri971sioSPGCXoqSmknmW5vOC39e4kqK
-	 FnujzAhqrzQDRRb8z1dUVXLIiLgZ9fQX6dMURzyCiGHaP/dnT66eCsJLUnwCjBiIIxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejjUxmPT;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798014561;
+	b=PaBwo/a1qXg7Gvf1+e6Mw/yK8n3UvvQnJTbEHAYG9J6jjLIX5qAq8jR/IqnK5CWEf19x
+	 SXQMSRPkieagxzIye00BwsfdyWKjQbJC6H6WwXaIAP8S2YqHXHi/LePC464vM2BC9GhsG
+	 9baOdISLzgumhORuwqEk0ePA/kYif7lziM0rlB87t9LQOhw3OT98hMWq9fdoUqmJIqBFx
+	 hbOf5NOx5crnzyvCcbQiOQFX71Hlegr2dx5awxGaayZCfvxu422a56DQNZAffFRe0bAUn
+	 OnVkheTKAUrwaaSA+eyJmHeStDG5/pL/sh991zg1DXXjF9V9T4Zwu9yPsY+2TbS4rdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014561;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5gYoqD2/Bq3BmUxCazKQ7YYwdIA9pAYto6usO3+RiVY=;
+	b=OezOi8gNj22j3xL6xr8R1IGFz+ONFzvH+QIKNlCsKGO1ftyVLfqoIcPL4hc+AL6kEfyT
+	 pvt8Zjy6+MqeyTscaGjRxNDTLTVaSBSCOqFFjjuAEOg8goWtrnmOWwly88I3EPNYJT0iE
+	 6OZikOEy8Bns+IiFgQ3m5WGumI7hgZ95+LNZQ95cWV41LmuEGwIiBHWm2HQWAdJQ5+QRT
+	 bEFYU3pfhsms6PKheL8ClK1U9ctgAYGsEhzKivxOXKfxnZfZL95Xlk31bgvl9Bvhthbi+
+	 0tzBf+x8wG6LJt9sagqcs9MqmQBr4PYGRrdgdIyRCLTYqO1PoFj/e9pPRKBX4xsm7JA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7p2ihEq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFDD606A337;
+	Wed, 23 Dec 2026 08:29:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7p2ihEq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798014560;
+	b=g7bA7nGropfDOc/VbPdRcVFCbSLvkPNgOy82uKJHVjnVNe9WSxXyAYNnvW06A0y8gc+x
+	 UmaricaA7/WtmFvPs4zNX8F69GKpRTjQ61ifdMs8YGbUnr5PQjmRxg3UnQLk2O53KASMe
+	 a9yKULoPNJjg0Y5Utm3v0zxNO7TpE9mQZheDTswtsfku0qtvIDctFB2vn4EosWLcO5XDV
+	 iju/lrSu/w9b0Ny4nQH/c2nikQy2ww9xMjd0BEIY5MYZ1NuL8PKzi6U6rU8VOGiRwRcvx
+	 T/mv+h/Vow+aeWZGqAdzHzLWGAlfq4PmePUcppvrXzq2t0/HtCPKEx6xL+uUGC1QYzw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798014560;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5gYoqD2/Bq3BmUxCazKQ7YYwdIA9pAYto6usO3+RiVY=;
+	b=iFAkerWizUh0DpweG8vC/4zJCgHL09MXTtDZyqH4PWDg6GpMxlf7w9meYFYZ5yBI07NS
+	 LW4WpUPJp84the1wgnKYdz0RGpGifqYmcp7H03iOPlXgAsj+zkyZw2CegLa/AwyKzk9/9
+	 WGQSgVpYpFZ9JESGUMmI656AwtZ/JEkhrJ0KtGqxIF/r/5T7KgZXccA3l+D1Nooei9WCh
+	 DQSEYkMPs7AI1fk6VK355iAbqzGDOB3GoBm4pJVY6xWJz+9rUSlOB4K/3xTX0t8jDZkJY
+	 rBO9C0/qAW6MwruJE0KpCJ2dl7L2ndtLCOTzYN/r4/5MFtIfJi7t1/grYxUKqBIiBjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E7F606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 08:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejjUxmPT
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso1179768b3a.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:18:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013904; x=1798618704; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Cp08EF8eOlLXJ9lgiphDJXY9PFEiDSXzH5wAIhzO8k=;
-        b=ejjUxmPTHyfsU1a8KUn71Wghh58OFBGfdbaChPT9YVDJfdQ22s8zDYXYpdsVQANPoY
-         m4UNeXlLPQ8IRXJceXC4vylXOtfzbfhb91vYfueSzmIr43AcpAVGaTWXo4o7HZeQkNLS
-         Bxvlg4UANa/nb2t1kcnZyUmyrgZwlWTNLmMAOdji4Gfn39AHAyq340hj59JIkhc+WD3A
-         n5KedMokgQ1N4AbCWQ8aesFtqY4+eZbn9piPXaJ+ykhxnGQeCZagvjsIUZyyWd7gQMjY
-         7VLRK2tIkrM9ZrjQsvoy750cCMUl7lTbTa6n/2OV0s0OV7aFp9BXTKJrxj/42ixnrP+/
-         FSDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013904; x=1798618704;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2Cp08EF8eOlLXJ9lgiphDJXY9PFEiDSXzH5wAIhzO8k=;
-        b=CwX0nu+EQqAM/rA+NuF4tkWWt743QI+8ivtBX4vDhRP6rA7CwWTZb/JIox4Sbzg1Ss
-         KuT858oKi4icFArISxebkZNaPf/9RjI6HQE1OSjyMX/WBnsqZtBZQbMR0aDazXWIO/Zx
-         cv8iXLaZeuAXM7+lnipJnM6OuEXgSwaPcnI9x9pxTFp9zMO/gavrYWdJj44tIbBADw+g
-         k7qjkCtJBjOHai6WujoxJFbDlXajrNxDIJY6DCngaAj69+ZofuBL1H4MK2T1bdkc2EiX
-         iSmYdemxWZREJl1PeDfh/ZuiaH2kMjrzkFf3rVYG7+FOuvgyAAvdTckyXnIaBItwqNrE
-         nXXg==
-X-Gm-Message-State: AB4q+uG8GLhhmFfWalqWJV6iunXrQ5kDTtTKhsyJDJEpE6d2PJDy1fID
-	szJO26eWvFIMxCEvGM2rsNbgyzVX4gi+jDIAdqFBMYGKUtflpfCaJ31sw5Wnn03uyUg=
-X-Gm-Gg: AZFdTZcFi7WGclKOEIyZpQs80vmWhuv7i5LcsA3vNp8B0Ux/YoBtYfuIaTaXMGZz/kq
-	IhpTF6tFAC2frksOqgX9ffK2Okka7U0WhIEFif+CB3mZRKun1kDy4s9InTth6mvKlopBeuUeGSI
-	Fp49b855Im7GGRmxhC5vPgvb6ki8JYrOz6eyGM0T4yew5Uizubiy6vGKKdR4RNJP864t7LiYW+3
-	MTa2IooFiz1fpFLLYrUx5HIlPJgp6OXmDbWKZrG7h4m6DkemjhWBJLV2TexizV55QbXxPNVO47I
-	ZXktNOYgIqGIEWa9SiVrmLM/di78nv9mz7CKwLx+S8ZImC88nfas4NlBvLIVgA/Gll3/8SCq0T8
-	tcygjuC1cqtIK6N0gJNYsf08/BKh9EdpsSFZndeGhEw/K+wwGYV0PwrAN94VsXB9KicqtbYD4nD
-	EWeUJb/kk53GVoYdCVrnfj+ACTth/JqvHt3SbbCV8EPKJKhTBENWKfhQIND4aHO/9W4SJXgJJgI
-	NN0+/oIL+HU8IB2EdY6vUhysuzJXu5zKAnKhle8AR5hglSScX10UX7qs+WMO6CWL2JKb74+dW4k
-	jlHFtFEK9yK/oGLQsIIOsR/H0va7dBNpRBoQThvuYWD9xDgzoG3oF9rGRrmNk9hsBgBfpHz8L23
-	mmj5vso/SiUKJDkAHJAl2I+LgmfkzTlTjjkY=
-X-Received: by 2002:a17:90b:2250:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3bbbaeacbd8mr2723066a91.6.1798013903637;
-        Wed, 23 Dec 2026 00:18:23 -0800 (PST)
-Received: from JUNVYYANG-MC1.tencent.com ([43.132.141.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm17381615a91.17.2026.12.23.00.18.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 00:18:23 -0800 (PST)
-From: Jun Yang <juny24602@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Jun Yang <junvyyang@tencent.com>,
-	stable@kernel.org,
-	TencentOS Corvus AI <corvus@tencent.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Eyal Birger <eyal.birger@gmail.com>,
-	Benedict Wong <benedictwong@google.com>,
-	Shannon Nelson <sln@onemain.com>,
-	Lorenzo Colitti <lorenzo@google.com>,
-	ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: do not keep a route of another netns in tunnel device bundles
-Date: Wed, 23 Dec 2026 16:18:10 +0800
-Message-ID: <20261223081813.93584-1-juny24602@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 19D631F000DC;
+	Wed, 23 Dec 2026 08:29:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798014560;
+	bh=5gYoqD2/Bq3BmUxCazKQ7YYwdIA9pAYto6usO3+RiVY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=W7p2ihEqzixkHG/X027jdbdjMkmHFBzetEPLibya/7m/Bkhm+cbfoB5DDKBVOdiZ7
+	 9i702XxaWSPDqKF7CieISdLDafUgXSdiS5+Ox4KFOT91uT3VunUYs1tOXlBUvPCyKC
+	 7heufhMMdluq5fvsrycwNZ8eq9hSkqoVtPtv/8pwvJ548oe3blM0wlylzssgHcr3YU
+	 oL9+B8gFsDrRdyALWN81j+4QK4l+koM4SwuuC3Kr/YCf70g4UZAuniVPAQ1RrzyN2h
+	 8oK82yAfUAi3L2aFQVveS5bBNAYIntVFJco9qgYUWWh5vb959JtKRz10bOGpgWqrKc
+	 p1Az/LxPJH/DA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9F85356E96;
+	Wed, 23 Dec 2026 08:29:19 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 08:29:16 +0000
+Subject: [PATCH RFC nf-next v5 2/2] selftests: netfilter: check source MAC
+ changes on a bridged flow
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,121 +83,224 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-2-e66747d525dc@gmail.com>
+References: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-0-e66747d525dc@gmail.com>
+In-Reply-To: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-0-e66747d525dc@gmail.com>
+To: netfilter-devel@vger.kernel.org, 
+ Pablo Neira Ayuso <pablo@netfilter.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+ coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+ netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Julius Bairaktaris <julius@bairaktaris.de>, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014558; l=5978;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=sGxbb72SpMd1ncu9pySTbdyga7C6GtwuTBVYLcKxh88=;
+ b=kZkR/W0jsVt4lrSrGIJWdjgWnnr6CWyOaHKlNAqr88+nUxqwoDxZJSiiLqQR4YGAkzTBnPJPi
+ AnfP2t//2m1COtwIGdhZ8yBMCHBlvtGlr0qReiAW4iWrFwVuHInuMGJ
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Jun Yang <junvyyang@tencent.com>
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-xfrmi_xmit2(), vti6_xmit() and vti_xmit() do the xfrm lookup in the
-netns the device was created in, but hand it the route of the skb, which
-belongs to the netns the device was moved to. xfrm_bundle_create() keeps
-that route in xdst->route.
+Add the bridged source address regression to nft_flowtable.sh. Route a
+TCP stream through two bridges and change one bridge address while the
+connection is offloaded. Update the peer neighbour entry, then check
+the Ethernet source address at the receiver and the forwarding counter
+on the router. Both directions use direct transmit so a cached dst in
+the opposite direction cannot conceal the bug.
 
-A packet queued below the device holds the bundle, and so the route. If
-the netns of the device is dismantled in the meantime, releasing the
-packet makes dst_destroy() read the IPv6 dst_ops of a freed struct net:
+Repeat the test with a VLAN upper on the bridge. The VLAN device
+supplies the source address in this case.
 
-  BUG: KASAN: slab-use-after-free in dst_destroy (net/core/dst.c:113)
-  Read of size 8 at addr ffff8881068ea130 by task swapper/2/0
-  Call Trace:
-   dst_destroy (net/core/dst.c:113)
-   rcu_core (kernel/rcu/tree.c:2650 kernel/rcu/tree.c:2919)
-   handle_softirqs (kernel/softirq.c:669)
+The old source address counter continues growing on the unpatched
+kernel. It stops with the fix, while the new address counter grows.
+Use the existing test script and avoid a conntrack userspace dependency.
+Record skip and failure status and let the remaining subtests run.
+OpenAI Codex (GPT-6) assisted with the test and QEMU runs.
 
-The trace is from v7.4 (87b69755cfd3).
-
-xdst->route is only used to compute and revalidate the mtu of the
-bundle. When the device is in another netns, replace it with the path of
-the bundle once the mtu checks of the device are done.
-
-Fixes: 895de9a3488a ("vti4: Enable namespace changing")
-Fixes: 61220ab34948 ("vti6: Enable namespace changing")
-Fixes: f203b76d7809 ("xfrm: Add virtual xfrm interfaces")
-Cc: stable@kernel.org
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Signed-off-by: Jun Yang <junvyyang@tencent.com>
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-A KASAN reproducer for this issue is available if requested. This bug was found using hy4 and corvus ai.
+ .../selftests/net/netfilter/nft_flowtable.sh       | 152 +++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
 
- include/net/xfrm.h             | 22 ++++++++++++++++++++++
- net/ipv4/ip_vti.c              |  2 ++
- net/ipv6/ip6_vti.c             |  2 ++
- net/xfrm/xfrm_interface_core.c |  2 ++
- 4 files changed, 28 insertions(+)
-
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 47aae21ea1cb..698d27f38e2d 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1133,6 +1133,28 @@ static inline void xfrm_dst_destroy(struct xfrm_dst *xdst)
- 	if (likely(xdst->u.dst.xfrm))
- 		xfrm_state_put(xdst->u.dst.xfrm);
- }
+diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable.sh b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
+index 449c518bd947..9378254f4fd5 100755
+--- a/tools/testing/selftests/net/netfilter/nft_flowtable.sh
++++ b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
+@@ -29,6 +29,158 @@ log_netns=$(sysctl -n net.netfilter.nf_log_all_netns)
+ checktool "nft --version" "run test without nft tool"
+ checktool "socat -h" "run test without socat"
+ 
++# Both paths must use direct transmit. A cached dst in the opposite
++# direction could otherwise invalidate the flow on a route change.
++test_bridge_source_mac()
++(
++	set -e
++	local client_dev=eth0 router_dev=br1
++	local vlan=$1
++	local old=02:00:00:10:00:01
++	local new=02:00:00:10:00:02
 +
-+/* Replace the route of another netns in a new, unshared bundle by its path. */
-+static inline void xfrm_dst_drop_foreign_route(struct dst_entry *dst,
-+					       struct dst_entry *orig)
-+{
-+	struct xfrm_dst *first = (struct xfrm_dst *)dst;
++	if [ "$vlan" = vlan ]; then
++		client_dev=vlan10
++		router_dev=br1.10
++	fi
 +
-+	if (!orig || first->path == orig)
-+		return;
++	local client="" server="" router=""
++	setup_ns client server router || exit $?
++	trap cleanup_all_ns EXIT
 +
-+	for (; dst && dst->xfrm; dst = ((struct xfrm_dst *)dst)->child) {
-+		struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
-+
-+		if (xdst->route != orig)
-+			continue;
-+
-+		dst_hold(first->path);
-+		xdst->route = first->path;
-+		xdst->route_cookie = first->path_cookie;
-+		dst_release(orig);
++	skip()
++	{
++		echo "SKIP: $*"
++		exit "$ksft_skip"
 +	}
-+}
- #endif
++
++	setup_link()
++	{
++		local ns=$1 i=$2 mac=$3
++		local upper=br$i bridge_mac=$3
++
++		ip link add "port$i" netns "$router" type veth peer name eth0 \
++			netns "$ns" || skip "cannot create veth pair"
++		ip -n "$ns" link set eth0 up
++		if [ "$vlan" = vlan ]; then
++			ip -n "$ns" link add link eth0 name vlan10 type vlan id 10 ||
++				skip "cannot create VLAN"
++			ip -n "$ns" link set vlan10 up
++			bridge_mac=02:00:00:30:00:0$i
++			upper=br$i.10
++		fi
++		ip -n "$ns" addr add "10.0.$i.2/24" dev "$client_dev"
++		ip -n "$ns" route add default via "10.0.$i.1"
++		ip -n "$router" link add "br$i" address "$bridge_mac" type bridge ||
++			skip "cannot create bridge"
++		ip -n "$router" link set "port$i" master "br$i"
++		ip -n "$router" link set "port$i" up
++		ip -n "$router" link set "br$i" up
++		if [ "$vlan" = vlan ]; then
++			ip -n "$router" link add link "br$i" name "$upper" \
++				address "$mac" type vlan id 10
++			ip -n "$router" link set "$upper" up
++		fi
++		ip -n "$router" addr add "10.0.$i.1/24" dev "$upper"
++	}
++
++	packets()
++	{
++		ip netns exec "$client" nft list counter ip test "$1" |
++			awk '/packets/ { print $2 }'
++	}
++
++	setup_link "$client" 1 "$old"
++	setup_link "$server" 2 02:00:00:20:00:01
++	ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
++	ip netns exec "$client" ping -c 1 -W 2 10.0.2.2 >/dev/null
++
++	ip netns exec "$router" nft -f - <<-RULES || skip "cannot set up flowtable"
++	table ip test {
++		counter slow {}
++		flowtable ft {
++			hook ingress priority 0
++			devices = { port1, port2 }
++		}
++		chain transit {
++			type filter hook forward priority 0
++			meta l4proto tcp counter name slow flow add @ft
++		}
++	}
++	RULES
++
++	ip netns exec "$client" nft -f - <<-RULES || skip "cannot set up MAC counters"
++	table ip test {
++		counter before {}
++		counter after {}
++		chain input {
++			type filter hook input priority 0
++			tcp dport 12345 ether saddr $old counter name before
++			tcp dport 12345 ether saddr $new counter name after
++		}
++	}
++	RULES
++
++	ip netns exec "$client" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
++	wait_local_port_listen "$client" 12345 tcp
++	ip netns exec "$server" sh -c '
++		while printf "%4096s" x; do sleep 0.05; done
++	' | ip netns exec "$server" socat -u STDIN TCP4:10.0.1.2:12345 &
++
++	# shellcheck disable=SC2329 # called by the wait helper
++	slow_packets()
++	{
++		ip netns exec "$router" nft list counter ip test slow |
++			awk '/packets/ { print $2 }'
++	}
++
++	# A growing receiver counter with no new forwarded packets in the
++	# slow path demonstrates offload without relying on conntrack-tools.
++	# shellcheck disable=SC2329 # called by the wait helper
++	offloaded()
++	{
++		local start
++
++		start=$(slow_packets) || return 1
++		[ -n "$start" ] &&
++			slowwait_for_counter 2 5 packets "$1" >/dev/null &&
++			[ "$(slow_packets)" = "$start" ]
++	}
++
++	if ! slowwait 10 offloaded before; then
++		echo "FAIL: no offloaded traffic with the initial source MAC"
++		exit 1
++	fi
++
++	ip -n "$router" link set "$router_dev" address "$new"
++	ip -n "$client" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev "$client_dev"
++
++	if ! slowwait 10 offloaded after; then
++		echo "FAIL: no offloaded traffic with the new source MAC"
++		exit 1
++	fi
++
++	last=$(packets before)
++	if ! slowwait_for_counter 5 5 packets after >/dev/null ||
++	   [ "$(packets before)" != "$last" ]; then
++		echo "FAIL: stale source MAC after flow replacement"
++		exit 1
++	fi
++	echo "PASS: offloaded TCP flow uses the new $router_dev source MAC"
++)
++
++if [ "$#" -eq 0 ]; then
++	for mode in bridge vlan; do
++		test_bridge_source_mac "$mode"
++		rc=$?
++		if [ "$rc" -eq "$ksft_skip" ]; then
++			[ "$ret" -eq 0 ] && ret=$rc
++		elif [ "$rc" -ne 0 ]; then
++			ret=$rc
++		fi
++	done
++fi
++
+ setup_ns ns1 ns2 nsr1 nsr2
  
- void xfrm_dst_ifdown(struct dst_entry *dst, struct net_device *dev);
-diff --git a/net/ipv4/ip_vti.c b/net/ipv4/ip_vti.c
-index c4f14d42df24..800f95cac545 100644
---- a/net/ipv4/ip_vti.c
-+++ b/net/ipv4/ip_vti.c
-@@ -257,6 +257,8 @@ static netdev_tx_t vti_xmit(struct sk_buff *skb, struct net_device *dev,
- 	}
- 
- xmit:
-+	if (!net_eq(tunnel->net, dev_net(dev)))
-+		xfrm_dst_drop_foreign_route(dst, skb_dst(skb));
- 	skb_scrub_packet(skb, !net_eq(tunnel->net, dev_net(dev)));
- 	skb_dst_set(skb, dst);
- 	skb->dev = skb_dst_dev(skb);
-diff --git a/net/ipv6/ip6_vti.c b/net/ipv6/ip6_vti.c
-index c79027839151..10bc0d8eed1d 100644
---- a/net/ipv6/ip6_vti.c
-+++ b/net/ipv6/ip6_vti.c
-@@ -529,6 +529,8 @@ vti6_xmit(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
- 	}
- 
- xmit:
-+	if (!net_eq(t->net, dev_net(dev)))
-+		xfrm_dst_drop_foreign_route(dst, skb_dst(skb));
- 	skb_scrub_packet(skb, !net_eq(t->net, dev_net(dev)));
- 	skb_dst_set(skb, dst);
- 	skb->dev = dst_dev(dst);
-diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
-index 52c0dc28ea74..c6c025bd2199 100644
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -503,6 +503,8 @@ xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
- 	}
- 
- xmit:
-+	if (!net_eq(xi->net, dev_net(dev)))
-+		xfrm_dst_drop_foreign_route(dst, skb_dst(skb));
- 	xfrmi_scrub_packet(skb, !net_eq(xi->net, dev_net(dev)));
- 	skb_dst_set(skb, dst);
- 	skb->dev = tdev;
+ cleanup() {
 
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
 -- 
-2.43.7
+2.53.0
+
 
