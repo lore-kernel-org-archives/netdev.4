@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797991612;
-	b=IK6Sz/ncqQQ7eoo1QpyGN2SsX5KK4g09f1VeURxyXR6y8n1J6uNPQhe3y9wcwCege2VX
-	 amHHY+5BpXdRDcGSX/JDfyTh/TiA3EjDoyd1t/rmHTBTsdCOTDELHVROOUCAkFLRZJW69
-	 0k+Cy1mj13HSFaaFZL5NYsD1DbhMokdxVkxkSEWgHv548efUptg87Og05KCIhqFDApCXS
-	 OAiNSaMg+uxcDaH8iDbZAbJ/f14scrAbiIjVtuRh8jD4zhbbaBXjw74lmUStGrtZsD3YM
-	 n3RDHDSLyxfnoYQRicEx4HM2MR/nC33doqQoAAxqnE0mldKz/CohbBQDLF+WzB+g0VQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991612;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tHUQWYY2D2mo0N8CWyUxjLN43OZT0EjJc7xJXRRqSjA=;
-	b=LcZ9Ks+6pACZuCjtDxVN4Nnc6GOXH4A5HqKptxPc168jypZsK5Pt14bm96CBahFDB9ix
-	 CQHa0Dy62snVwPxAwiwkszLJoWYuFK9CBC8r4MYOk/Xvepj0zNghpzIpiLvwlvRYEJMKd
-	 KSkto600pKgCTYc83ANMxi8sZxcTrOgu22y6J+Nvtnz8VBu4IwIGy0/16YCmrYpi5vJcz
-	 yzxH6JyrQv+bY6dbgA/Ik8ulDrEltRgCjFrbkRFp21UqeLtxSUDoYNQKSx4L1cL23SRKL
-	 4Hmdy4aByjaQfuTMxY9v1Rz4zPaNIITYwiaRBpdBuv+cZITWZ2F24BwA45cvUyuOmsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=D8eaIR13;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.14
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012014.outbound.protection.outlook.com [52.101.53.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797991898;
+	b=gxkUK3AdHf9n57vAefxZSu8bqKXGkQWxGCvC9McyNbewkGYJJ4q4frgmD+t4H2FELr3Q
+	 HHB3Ul3jnnfC981eq7IED/iTceUB7wstkahAzLb5Ni7aDMKlVcB09gr7pq6UxK6yfK44I
+	 j4Y2LVryJvCxM1IiNGw4yzerc6oVApS6wPvRCgwJEnUD8ea5YwBS8SADaNdDISAZftxAA
+	 qGpbE/nq81/MfbTonbZ2nl0tBQ1Xi4IWtk4Zpfc/Jyn+b0n14RxKW+JcLbfrYn5wiTxDK
+	 mxIQc7a/IvZok/wEP5Ca66AIt3KZgnXriYaoAgnceXGNuTDMxlL3E5YpP3qig7QJGwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991898;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zh07dHHsy+HZlX7i7jGK1RSwkj01i8yxr7puxpgTDJc=;
+	b=HdJEgMI99XPdFfdYve+z0FaDAItn7Mh7ZYmNfs1bNlaiswIJlzubn9jNxJOtSccflEd6
+	 t+pgG8zAUcnnnO0lJdBcRVIy8++A7SGyRk1iTzJqknEvnd5RZVPpGjgWP5G276sShx0A/
+	 SSywwzQGBBU2Nf+yaz6As98RX9kA46faUEVpF3Bo3mcmZdxN1U1cGtaHymwzXTWPB4l5w
+	 qOJU2WTDkxZGsUUjyaTztORzT5RytlMx0rUihZLguoFYZypyGs0++NI000m+pbH6utg72
+	 0tmfuDkbaorT3z1OTBLvxlwiB2lYioDSAInyzPDI1PE89K1KgR+aqftjxRG6V8lNjTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fruSiQ+z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BED606A339;
-	Wed, 23 Dec 2026 02:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BED606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEB0606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=D8eaIR13
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aZJlZwiui+HkDZ3nXYW2aoQAR77WEO5JTi8ZZS+GJPf4LY4JyaeBtmUrQRbDTzOCfbIZtNTZNhaBI6gH0sHf7k3QrH9Fua73ZNpTZhp206R7X2KQbs1mdDSFw0TmLakpTjShEe4Pr2Ms2Xe+s3X60VGfO6VAgTk9itEoEmvt9ZIoAk4vDwpPAdJnx1leLNSm3oU7eWL0Dxl2WxFyUIhVoeYrSlYNyEWPLaLulWUQFpAVxj9y0vxPz3tADpse9u16Q8h2Vq3tWDIqFTtr3M3CnklO+FclOql+eNOgW9GKmXqNRrc/WzEXcaeWXI0W7F9FPiM84wYyzYHhwpykE+Xwog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tHUQWYY2D2mo0N8CWyUxjLN43OZT0EjJc7xJXRRqSjA=;
- b=On00zK+5WV1WpCGg7hOjIfD95dbHPvoa7KiRzle8tVUhc32m/vU5ldPXeKC/grCYlvhkMwEVI8GFF7TFm/xhzFF4svUs0kAC9FGD4rGJL9HW5O8K/4YY5jzDEZIawwJ1xb88V63B3SV/mddaMATU0eY26qYxUQUKE8Lkyhpdwp0HS4XtwD7r7HXRY57wzY74UtJYMcAzGlW8wyfpMFn8Re1J39jtcwS7/dPTGobkGROr/iwE/DuBvEJjWlQpiDG+m92b34M1DEOCZLOvX8+YjcoyZemyZ5nASHtrMs4V+P8SHltdGekabzpWZGpRoQeCbN8WSarRWt3xK3Far4TEYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tHUQWYY2D2mo0N8CWyUxjLN43OZT0EjJc7xJXRRqSjA=;
- b=D8eaIR13xLugfqfGkDv+n+8D2ykHrbn9wo05eEHz/PYw99WgkKj5EWintq1zfklTk956ofWWFQukDZ/yxh8A7fv6KYzYFrll5i/MQKYzXet6RCglI3rsZoM1iiio+IPXNOUeP/NFjts9GwR3mnANN+x7gihyF0KhfxGENBp9Kzo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6) by LV4PR03MB8282.namprd03.prod.outlook.com
- (2603:10b6:408:2d8::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Wed, 23 Dec
- 2026 02:06:49 +0000
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 02:06:49 +0000
-From: chunjie.zhu@citrix.com
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Chunjie Zhu <chunjie.zhu@citrix.com>,
-	xen-devel@lists.xenproject.org,
-	Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Wei Liu <wei.liu@kernel.org>,
-	Paul Durrant <paul@xen.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu and Paul Durrant to CREDITS
-Date: Wed, 23 Dec 2026 10:06:40 +0800
-Message-Id: <20261223020640.119272-1-chunjie.zhu@citrix.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fruSiQ+z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D91871F000D9;
+	Wed, 23 Dec 2026 02:11:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797991897;
+	bh=zh07dHHsy+HZlX7i7jGK1RSwkj01i8yxr7puxpgTDJc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fruSiQ+zOpj3jxott1ejf4Vlc8o7ehefcMAShqZzsa4wK7CiNYeDYpb/UTVsuSzFd
+	 oKmJIQxHvrMndjsebX8q9VAoIKWat094va9uArTJr/93Ib2zVZvzTRz8SSlZeOF1D1
+	 TjxVJY1GYcbr7u3CrMTkg7GE59HstC91EPE35vDmOLfT3zrd0yP78B45O+BahhR3Lg
+	 6/RZQVRjf6+AN+MGPwOI0Vt+NEbpib4rGlxH4goGK/2Jj8nHPTLuzWaG/CEr8ezmR5
+	 7kWS7jFiOy7a5v4GPcUvyOXPbggnGCRpjjs5WV7QnOHYEMofCVo6jr90z3Xt67v5ir
+	 ty/8SKs4BQvcg==
+Subject: Re: [PATCH net v3] net/sched: taprio: check the usable txtime window
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com,
+ jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ vedang.patel@intel.com
+Date: Wed, 23 Dec 2026 02:11:36 +0000
+Message-ID: <179799189637.179043.339179860443463578@kernel.org>
+In-Reply-To: <20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d@certik.com>
+References: <20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d@certik.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TP0P295CA0054.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:3::18) To LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,130 +63,248 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|LV4PR03MB8282:EE_
-X-MS-Office365-Filtering-Correlation-Id: 50bd20b7-7b90-4f62-cf2a-08df60996738
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|10067099003|261026140227099003|261009223027099003|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261021123027099003|261022075727099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	l5STdjapyZ6oUt5HW/I/RJ6HyZ2d89URnBxjW/F+v+opXQp7Hb6DhKAb3IGstsOejfkm/c/JM3cO/3YKxmvhlJjN+TaAuodp1Hs9uu9+q8hL36HPN76klQ6iIiN2fXeIg6mZT6nO3qdXKPkZL2l8sQ4aeHkWEuI0RLzXD7UL0YEgMTr58S+IYCAiA3MRT1Ryn0deL+R0sFxYyUdoKpvxqaaOjQvZoawBsIA0+5mo/XvOC99RlsKfvR6dNdPCX6h5PjZx7A8weggPZU1YhHwkj1w0gSKg8vvsKIwGRsCKg/NSx43SPkJVRJImDhen1rltL0UVUrUDTQprM5U+L7GCLddQFWrIb1CAijsv0gU+0+TGwcIt7DaFqsY/meMWA3Si7xG0ddPDHeHFfjkCRTqKLfzy9qLav7C3B58W9B1FlSDhUvPrsvGopG35T3GwFLi+3VEriJIwK4nhdFGHRxibCvikD9dLvSWfxbkZhkld7h3LMwdLC3kg6ojihQp7ynD+ZRpv5FPD2NadwTThHywNiJYtXelcJJkfWurPJjmX1H5W+4um3WjploNuF/BDDt4Y0eqfh6Z8aJjOGfTAd47b5Uiv/YHCccz3OG0h6Bi+hXwDQrHHS1VStjbXbEV1kTuL
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(261026140227099003)(261009223027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?mmhI+BWDfaK3N/3sFYmPgyabOlG/zqgh1CoxcXO9ucD3elI2SLBjmlMAWwyL?=
- =?us-ascii?Q?VVaXZ/Qq1kSVv7q9qvkpTAv1NjcpM7pfxIHaoyFkm/hTD/0T0Hwp/iZDo/0s?=
- =?us-ascii?Q?Eh9jzBUzeyjnWYLXYd7LbMBjiDKjXuq8Dl3/mEAhw6Ymndm1Vi6ag7d64eT6?=
- =?us-ascii?Q?2Fdev1NcljI0kZQHsvhvznXp8iOfq9ZBubJvnbjwOw59/QTyLRY6O/XqTYvz?=
- =?us-ascii?Q?7ILaQ+bOOmH1WtrqFX0IDn3LgfM3tSCWXknQk91Lo3vs4RH1svuJsydfGZZ2?=
- =?us-ascii?Q?O682j1ZC2iErNREQQ2KshQ1xIxpZFVaipn8W6/OpPhJdJdm+YZiGET6Zp6bg?=
- =?us-ascii?Q?FL+NbWnWMbMOstD3hRhn7K17aheOJ/E5hTan46imQw8s5noEj4I4P2PnHA9K?=
- =?us-ascii?Q?naIc7AvJcs+m/BmwmWNcKtDHWFO5lYI/gOpoefGUxhCIM2ZHct2Of6wfuFZo?=
- =?us-ascii?Q?KWHsuNEMciLgwVh96hq/ad0eoX7Mk8b6Dikbd/X152YqS5gZXQJgGxzH0smd?=
- =?us-ascii?Q?fgYYNJ7H+1r3dWJYRnLj1hnS+RtOVTRTDGiAoARiOTxvkAv/OuuD0nDPjJD3?=
- =?us-ascii?Q?Lf91IAwnKo+WFp8W0OxptEoUFQE4X5XnNWp9cv8BRxSBJDXaDUXKUAexU5Qu?=
- =?us-ascii?Q?s1j+s59yzUjMujYeGjlP/SqJJFkp3TvqQdCuFegBkxAtphZtD4uv733t9w9j?=
- =?us-ascii?Q?2BtekISYm+3nlGrGh32XIy5NeTArWAHCDeo44I1moJAok6kAiPbx1keQgb8O?=
- =?us-ascii?Q?YedJacKQzC3kows+vdnqMwiEoT3CZ/THb3k8s1lqny+PLanAfWibe7CBPxH8?=
- =?us-ascii?Q?fRhjzTdPyhf5qeCnApB6ecyd7aGk61Pou7RAbH2uWPR3s/BW01xOOP3ly0u7?=
- =?us-ascii?Q?ppXnv5LlM0CWjsCvjj3lNGLJhqY9ps77/WNz5Twp+RKbw6dORQ3SwM7UWp93?=
- =?us-ascii?Q?9786faY3ZZq2wqx28PCdmicV28nYOWI4EZCJDJnwL6xnTRbvXEyIDM1s7AXR?=
- =?us-ascii?Q?vtxaLvU35WwpBho/NtgWhwSZh/2t73ZvMPRSoMGRDfgl8dMo/E2hi67ItcDQ?=
- =?us-ascii?Q?l6VuB+SfAiAkDQ4f157ZMR2AhfoFelnnnkebsx44OFsz4VcFVdnRCprvnfy4?=
- =?us-ascii?Q?pZIrvQnltedWtktpk5mvBsUuPV2/bFl2HPraCjSAoY+tVxq9MsaFaSw3YbN/?=
- =?us-ascii?Q?f2tibHkNlgM0mLUjD/rSEf51/CFSc+R36KvAPvhC2LMmWhs+Dgo2lnys/jls?=
- =?us-ascii?Q?Px1PKsmx16OsLJGZV4xy8uzsApqv9G7YI/DD13BP84+2yPM8emnirk1NxISB?=
- =?us-ascii?Q?7yeW1BFdKCfCmR4gDvopGu7pmogrvAEh3iW5Q1zXqdq2NjWQuV7fQPmswsPR?=
- =?us-ascii?Q?Fu2oRU3KE+Aamyyydh8mtcGwuFuYqvyFZUd+CCHPQRaxUz6r231DaSHt0KBw?=
- =?us-ascii?Q?3OpxF6aJHS3Ba6X16TXObFzr/k0oTyDPliBHnlyqxaxDdn2pwXsWy5s0Izyh?=
- =?us-ascii?Q?QHlLVEq/SvcCAn11YtFN02iDj793bKfuMzknyjyImkHEqT0nyCBMkVcU1HrB?=
- =?us-ascii?Q?kuGqXXGuNkfRTaUeKCHwFwtX/3Bs6A4/HqzKu2yCdGc/LRSkfZkTyp2rwYfq?=
- =?us-ascii?Q?KEsJbW8SozmbpK7b2hvqLHAyd6Ikjbl8zA4WYJRkC7Olr3+RYsPStuF0YfSn?=
- =?us-ascii?Q?WValwN83au29/tU+yKhzuKEre8s0r64V6ZOeieGKf4XxRfhmD4v2ySNKrpY0?=
- =?us-ascii?Q?wPp7HDL9eg=3D=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 50bd20b7-7b90-4f62-cf2a-08df60996738
-X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 02:06:49.0921
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: z1mjMTaHhr6C6f7TE0J9Y3yfAm1RN2NKwqIPbj6K5lhjfO0ZgaBoY4sEOaFPNaJ97ykfpR1oX/h4QZMpNgSfew==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR03MB8282
 
-From: Chunjie Zhu <chunjie.zhu@citrix.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Wei Liu and Paul Durrant are listed as maintainers of the Xen network
-backend driver, but neither of them is active on it any more:
+Critical: 1 · High: 1 · Medium: 1 · Low: 0
 
-- Wei Liu confirmed by private email that he no longer works on
-  xen-netback and agreed to be removed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- Paul Durrant stated in his QEMU MAINTAINERS patch that he is no
-  longer actively involved in the Xen Project:
-  https://patchew.org/QEMU/20260224112215.83355-1-paul@xen.org/
+- [Critical] net/sched: taprio: s64 overflow in get_interval_end_time()
+  causes BH lockup
+- [High] The new extended-oper-cycle probe in get_packet_txtime()
+  (net/sched/sch_taprio.c, lines 533-570) has no limit on how far ahead…
+- [Medium] net/sched: taprio: get_packet_txtime() drops extended window
+  for unfit entry
 
-Remove both from the XEN NETWORK BACKEND DRIVER entry and add them to
-CREDITS for their work on the driver. With no maintainer left, mark the
-entry as Orphan. Patches will still reach xen-devel and netdev through
-the L: lines.
+--
 
-Thank you both for maintaining xen-netback for so many years.
+net/sched: taprio: check the usable txtime window
 
-Link: https://lore.kernel.org/qemu-devel/20260224112215.83355-1-paul@xen.org/
-Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
----
- CREDITS     | 8 ++++++++
- MAINTAINERS | 4 +---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+This patch changes the txtime-assist search in find_entry_to_transmit()
+so that packets are compared against the usable window (truncated or
+extended by the cycle) instead of entry->interval. It also passes a
+single precomputed packet duration to both the search and the retry
+loop. It adds a probe in get_packet_txtime() for the extended oper cycle
+just before a pending admin schedule's base time, and tightens SO_TXTIME
+validation in is_valid_interval().
 
-diff --git a/CREDITS b/CREDITS
-index 226a71e45edc..e7b4a740c0f2 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -1116,6 +1116,10 @@ E: cider@speakeasy.org
- W: http://www.speakeasy.org/~cider/
- D: implemented kmod
- 
-+N: Paul Durrant
-+E: paul@xen.org
-+D: Xen network backend driver (xen-netback) maintainer
-+
- N: Torsten Duwe
- E: Torsten.Duwe@informatik.uni-erlangen.de
- D: Part-time kernel hacker
-@@ -2496,6 +2500,10 @@ D: PCILynx patch to work with 1394a PHY and without local RAM
- S: (ask for current address)
- S: Germany
- 
-+N: Wei Liu
-+E: wei.liu@kernel.org
-+D: Xen network backend driver (xen-netback) maintainer
-+
- N: Christophe Lizzi
- E: lizzi@cnam.fr
- W: http://cedric.cnam.fr/personne/lizzi
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 479a7247f94b..4ccac617e2e5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30636,11 +30636,9 @@ F:	arch/x86/platform/pvh/
- F:	arch/x86/xen/
- 
- XEN NETWORK BACKEND DRIVER
--M:	Wei Liu <wei.liu@kernel.org>
--M:	Paul Durrant <paul@xen.org>
- L:	xen-devel@lists.xenproject.org (moderated for non-subscribers)
- L:	netdev@vger.kernel.org
--S:	Supported
-+S:	Orphan
- F:	drivers/net/xen-netback/*
- 
- XEN PCI SUBSYSTEM
+> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+> index 79c00be6358be..eb6ade717ddf6 100644
+> --- a/net/sched/sch_taprio.c
+> +++ b/net/sched/sch_taprio.c
+
+[ ... ]
+
+> @@ -504,12 +517,63 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+>  	packet_transmit_time = length_to_duration(q, len);
+>  
+>  	do {
+> +		struct sched_entry *extended_entry;
+> +		ktime_t extended_start, extended_end, extended_txtime;
+> +		ktime_t extended_cycle, next_cycle, candidate_txtime;
+> +
+>  		sched_changed = false;
+> +		if (admin && admin != sched &&
+> +		    !ktime_before(minimum_time, admin->base_time))
+> +			sched = admin;
+
+[Severity: Critical]
+Can get_interval_end_time() overflow ktime_t here and defeat the new
+usable-window check?
+
+TCA_TAPRIO_ATTR_SCHED_BASE_TIME is only checked as NLA_S64, so a
+pending admin schedule can have a base_time close to S64_MAX. When
+TCA_TAPRIO_ATTR_SCHED_CYCLE_TIME is given explicitly,
+parse_taprio_schedule() also does not check entry->interval against
+cycle_time, so an entry can have an interval of U32_MAX in a
+48ns cycle.
+
+For such an entry, get_interval_end_time() computes
+ktime_add_ns(intv_start, entry->interval), which wraps to a large
+negative value once intv_start is within U32_MAX of S64_MAX.
+ktime_before(intv_end, cycle_end) is then true, and the wrapped value
+comes back as curr_intv_end. The new check subtracts curr_intv_start
+from it, wraps a second time, and gets entry->interval back. The entry
+passes and is returned with a negative interval_end.
+
+The new fallback in get_packet_txtime() is what makes this reachable
+with one packet. If the oper search returns NULL, for example
+because the oper gate for the TC is closed, minimum_time jumps straight
+to admin->base_time. Before this patch minimum_time always came from
+the current clock or the TCP timestamp, so it could not get near
+S64_MAX.
+
+>From there txtime is never before interval_end. Each pass of the loop
+moves entry->next_txtime and minimum_time forward by one cycle_time and
+retries, with the qdisc root lock held and BH disabled. On a 10Gbps
+veth with cycle_time 48 and admin->base_time S64_MAX - 4294967200, that
+is about 89 million iterations before cycle_end itself overflows and
+the search returns NULL. entry->next_txtime is left wrapped, so the
+next packet does it again. This is the same unbounded retry the patch
+sets out to remove, and it is reachable from an unprivileged user and
+network namespace.
+
+Should get_interval_end_time() limit the interval to what is left of
+the cycle before adding it, so intv_end can never pass cycle_end? Or
+should taprio reject base_time and interval values at configuration
+time that can overflow ktime_t during the search? The cycle_end and
+cycle_ext_end additions look like they have the same problem near
+KTIME_MAX.
+
+>  
+>  		entry = find_entry_to_transmit(skb, sch, sched, admin,
+>  					       minimum_time,
+>  					       &interval_start, &interval_end,
+> -					       false);
+> +					       packet_transmit_time, false);
+> +		if (admin && admin != sched && sched->cycle_time_extension > 0) {
+> +			extended_cycle = admin->base_time - sched->cycle_time_extension;
+> +			extended_cycle -= get_cycle_time_elapsed(sched, extended_cycle);
+> +			next_cycle = minimum_time;
+> +			next_cycle -= get_cycle_time_elapsed(sched, minimum_time);
+> +			next_cycle += sched->cycle_time;
+> +			extended_cycle = max_t(ktime_t, extended_cycle, next_cycle);
+> +			if (ktime_before(extended_cycle, admin->base_time)) {
+> +				extended_entry = find_entry_to_transmit(skb, sch, sched,
+> +									admin, extended_cycle,
+> +									&extended_start,
+> +									&extended_end,
+> +									packet_transmit_time,
+> +									false);
+> +				if (extended_entry) {
+> +					extended_txtime = max3(extended_entry->next_txtime,
+> +							       extended_cycle, extended_start);
+> +					candidate_txtime = KTIME_MAX;
+> +					if (entry) {
+> +						candidate_txtime = max3(entry->next_txtime,
+> +									minimum_time,
+> +									interval_start);
+> +					}
+> +					if (ktime_before(extended_txtime, admin->base_time) &&
+> +					    ktime_before(extended_txtime, extended_end) &&
+> +					    !ktime_after(ktime_add(extended_txtime,
+> +								   packet_transmit_time),
+> +							  extended_end) &&
+> +					    (!entry || ktime_before(extended_txtime,
+> +								      candidate_txtime))) {
+> +						entry = extended_entry;
+> +						interval_start = extended_start;
+> +						interval_end = extended_end;
+> +						minimum_time = extended_cycle;
+> +					}
+
+[Severity: Medium]
+Does this comparison need to know whether the normal candidate fits?
+
+candidate_txtime is where the normal entry would start, but nothing
+checks that it is before interval_end, or that candidate_txtime plus
+packet_transmit_time stays within interval_end. When the normal entry
+is a projected one that cannot hold the packet, the probe still
+rejects a fitting extended window whenever extended_txtime is not
+before candidate_txtime.
+
+As an example, take an oper schedule with base_time 0, cycle_time
+1000ns and cycle_time_extension 500ns, where E0=[0,600) and
+E1=[600,1000) are both open for TC0. The pending admin schedule has
+base_time 2100 and has TC0 closed, so E1 in oper cycle 1 is extended
+to [1600,2100).
+
+  - Earlier 500ns TC0 packets leave E0->next_txtime at 1600.
+
+  - A new 500ns TC0 packet arrives with minimum_time 100. E1 in cycle
+    0 is only 400ns long, so the normal search projects E0 to
+    [1000,1600) and candidate_txtime is 1600. That candidate cannot
+    fit.
+
+  - The probe from extended_cycle 1000 finds E1 at [1600,2100), where
+    the packet fits. extended_txtime is 1600, which is not before
+    candidate_txtime, so the probe result is thrown away.
+
+  - The ordinary path then fails on E0 and moves minimum_time to 2100.
+    The next pass switches to admin, finds TC0 closed and returns 0,
+    so the packet is dropped although E1 had room for it.
+
+If E0->next_txtime is 1500 instead, the unfit candidate wins outright.
+The retry moves minimum_time to 2000, and the packet gets txtime 2000
+in an oper cycle that admin replaces at 2100, where TC0 is closed.
+
+Should a normal candidate that cannot fit in [interval_start,
+interval_end) be treated as KTIME_MAX here, or compared by the time its
+retry would actually succeed?
+
+[Severity: High]
+Is there a limit on how far past minimum_time this probe can look in
+get_packet_txtime()?
+
+The only bound is extended_cycle < admin->base_time. The user who
+configures the pending schedule can set admin->base_time arbitrarily far
+in the future.
+
+Suppose the packet fits no ordinary window for its TC, so the normal
+find_entry_to_transmit() call returns NULL. The probe then accepts the
+far-future extended window, and minimum_time becomes extended_cycle.
+After the loop, the result is stored in the shared oper entry:
+
+	entry->next_txtime = transmit_end_time;
+
+next_txtime is one cursor shared by every TC in the entry's gate_mask.
+For later packets on that entry, find_entry_to_transmit() sees
+next_txtime >= time and takes the projection branch:
+
+		} else if (ktime_before(txtime, earliest_txtime) &&
+			   !entry_available) {
+			earliest_txtime = txtime;
+			entry_found = entry;
+			n = div_s64(ktime_sub(txtime, curr_intv_start), cycle);
+			*interval_start = ktime_add(curr_intv_start, n * cycle);
+
+That branch moves those packets into the far-future extended cycle. It
+skips every window in between, including ones they would fit.
+
+As an example, let C be a cycle_time of 1000us. E0=[0,500) is for TC0,
+E1=[500,1000) is for TC1, cycle_time_extension is 300us, and
+admin->base_time is K*C + 200us with K large. The extended E1 window is
+then [(K-1)C+500, KC+200), which is 700us long.
+
+  - A TC1 packet needing 600us does not fit the 500us normal window, so
+    the normal search returns NULL. The probe accepts it at
+    (K-1)C+500, ending at KC+100, and E1->next_txtime becomes KC+100.
+
+  - The next TC1 packet, needing 100us, is projected into
+    [(K-1)C+500, KC+200). The probe does not replace it because
+    extended_txtime == candidate_txtime. It is scheduled at KC+100
+    instead of in the current E1 window.
+
+  - Later packets get txtime >= admin->base_time and move to admin.
+
+Before this patch, the 600us packet failed the
+packet_transmit_time > entry->interval check and was dropped, and
+next_txtime was left alone.
+
+Can one packet sent without SO_TXTIME now stall all traffic on that oper
+entry until admin->base_time?
+
+The per-TC max_frm_len limit does not seem to prevent this. It comes
+from max_open_gate_duration, which can span several consecutive entries.
+It is also U32_MAX when the derived frame length exceeds dev->max_mtu or
+when the gate never closes.
+
+Separately, n in find_entry_to_transmit() is an int. With a small
+cycle_time and a distant admin->base_time, could
+(next_txtime - curr_intv_start) / cycle exceed INT_MAX? If so, it would
+be truncated and the projected interval would be wrong.
+
+> +				}
+> +			}
+> +		}
+
+[ ... ]
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d%40certik.com
