@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999063;
-	b=DUT1GT/KelAVmiMJo63dPvjAilMnkXhFti2uphc28qs7fIRbxhYIMX3zFC22V0qTxkgz
-	 EuonfiXfT0CrN0bWiggrhdrs+m4Q3FxHt79BEdxonNh5dBitrE4DyIXBBqnbV3P2ZezQU
-	 wjkg73+S1zLH8wL2kdEeCVGNruKaZ3tf3pcF7IgYlqJqr8g9iOt+j5eMS5pzzYA6bzjzI
-	 odYO8B/j+jBnODDmfHIH9ESSJUknYGewaQ95fts+hDnAZ/KfzIlFxfp1IbKyr60UWUQxO
-	 KNit30PR0PcpVf8kwhXNoCynJC3Dprmv37y9+5Iv6AwRAWqGbzD4RE6Ozme6XMJMC6w==
+	t=1797999057;
+	b=NFORU/mC66+mX3SzsqM6budWsO1irjpHAc4wwxJbQnIzhJWjwJ2xPLw5BOn4YEJ6Vlb9
+	 ntQyhy88xmCO+Tv7tRBIrJygAZ+4AR1s3H6owLRn7zKL/R/ZCr4oQoHA2Rx6eH/E7GJ0t
+	 fh4EYdXRf+3Ril4dMAuNvt/FJOD9zbPqkl3iGTqzXzq8UwYZbxybMc1W/kRMUWTWV5SjD
+	 +F3JsqXEO8+PvL0IL58LerIZJdEJ+5BED4WoTWreriNDPDV3sRNadfaAfPdQsHd2RkPkV
+	 xD8hzgFL9B9EMvjEZPOVdHN97Lrf65oNZ8VG69EAfI2BePhANorh/L0D2Sm7Z2pO1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999057;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=L+sNuhINen7wwxC89Wana018k3dz/sBuYcQ1fBOKl3M=;
-	b=kBnL6wgQPLZvezTRuWoEEG6AzSYKI0jMWgwu1ehvABq5xqEsDwHJLV8rWMjKUdJM84Qq
-	 op7hqXIHvrvzwcZkFLCChWoOpP+h28D2KlNOaUnQrbwAT0kbltPDykMGI+NxnTyjaMR1G
-	 u3SWa4S0vLzJgQwD+dVBakU4gVaDL2d4sO/cOuVLPOmHjs2s66PfrJR5fcxlFDQoXK6ya
-	 UrlJN3aJuk1oGHBs1qN3SYExrW+5FQD7UukLA1I0hTjqIGLOzm1j1rnuMeXeSJVpC8SB/
-	 6jyWjETZDuJw4/YY9B3CZ46gCTnHZ+/7nXkm2p4pCVvcpX7wcouxDQmiS114ora9Lug==
+	bh=HuDQLdRw7Y87wYqh7n6XpQ/udLcTXf8e/oXAKOMRDDY=;
+	b=1UET7Z1lkezmJFeKXRBh040aEuTTuPJzWIY+RS2NhvvUtk4MlKOujX2ondp0uNJt/yay
+	 bO9WOOXQoEYqqGLsGbgt6/WbWVdpPVnZ4f/4TNB/LnYfL+kO1AgFE3OsIP9/nznlEnFHE
+	 maw7WRWPh9rGIl46079+hwsHMcsSEVBPaKL5/6A0Q0kLLM0GIw6rm3AwiwNaporfISqXo
+	 i4mybUF8Eghv9ZK26P4zAxhazqk6r0vZfeAs31bHm0+FicyFp4UgaOl/JGj5EOcq+nU8V
+	 o99Bmqnw6bzUX+vjKM7N00epLbc2PqUwLnr/BDpkpSeboBm653K4ANEXJZMNKrhKE5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkVJlmlE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqUfVT0I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7BC606A685;
-	Wed, 23 Dec 2026 04:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CF606A31A;
+	Wed, 23 Dec 2026 04:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkVJlmlE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D204F1F000DB;
-	Wed, 23 Dec 2026 04:11:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqUfVT0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A510F1F000D9;
+	Wed, 23 Dec 2026 04:10:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999063;
-	bh=L+sNuhINen7wwxC89Wana018k3dz/sBuYcQ1fBOKl3M=;
+	s=k20260515; t=1797999057;
+	bh=HuDQLdRw7Y87wYqh7n6XpQ/udLcTXf8e/oXAKOMRDDY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hkVJlmlE1lVStCXrMxistucceaVLBLfypolt7l5TkGz6R0feOEMh0kpJCQj6ZVubI
-	 QSZOOlpDiBn8VMVntNhq2TD124QyiSSOPzY9+xg8nok+HhzVIJ+HFtngx6oQZH/Bk0
-	 yuW6AoN6AT5WFdGumA09DLBIRKUx7bgPgfXN939u8FUk3o1/3d8pOt5HJecCwMQcc9
-	 7f0ItqmlEkS0D+0Zx37Fnd+n2JpV5bvh4yM5sVg34uox+ukZTcw28daFUFfy2c27ed
-	 Bpyqf0maGMYhnO6o8cfcg4G/lcJ5rRaG6B1QVdHKNc+9N6HuAoyJDRm+Qmq5dXHESS
-	 wrQPy0XlO49+A==
+	b=RqUfVT0ImOTzWQBSCl4jx8C9j428LwWShxtM0w0QtC4Bin/ADe+T1fFiZ3YEo2p03
+	 /cudaPjh+NzOQyWib1r8LlUI1K7YD2AWf+LpIfrG5Nyd4Kyf82sPZYHFu7sTSC35QB
+	 7yI1NUFoQdcMIZu8jFwYgEgt55y7hHHDTHcTmTqj0vgkNVennDLAXSJoSk/x+mWzWF
+	 wwbWkJWrxNNUu0ws9KziXKRdzRZmzfN8/qEbhUKkKzLUdoJvmyMMUuSIl5iVi+KCGY
+	 yt0RM1ATAbZQRZ5UGIQp5LG8x61fMLYxAYcS8QbXyyHJ0MKSm7TNamCyJ8Rtfrxing
+	 B2HY2Z2U52Wlg==
 Subject:
- Re: [PATCH net-next v19 06/13] dpll: sit9531x: register DPLL devices and pins
+ Re: [PATCH net-next v19 04/13] dpll: add basic SiTime SiT9531x support
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -54,11 +54,11 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 04:11:01 +0000
-Message-ID: <179799906142.179043.9952901105084991069@kernel.org>
-In-Reply-To: <20261218225925.63198-7-arouhi@sitime.com>
-References: <20261218225925.63198-7-arouhi@sitime.com>
-X-sashiko-severity: Medium
+Date: Wed, 23 Dec 2026 04:10:55 +0000
+Message-ID: <179799905525.179043.15849161379027432968@kernel.org>
+In-Reply-To: <20261218225925.63198-5-arouhi@sitime.com>
+References: <20261218225925.63198-5-arouhi@sitime.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -71,246 +71,128 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In sit9531x_resume() (drivers/dpll/sit9531x/core.c), a failed
-  read of CLKINx_INPUT_MODE (sit9531x_input_mode_fetch(), line 1958) or…
-- [Medium] sit9531x_suspend() (drivers/dpll/sit9531x/core.c, line 1905)
-  only disables the IRQ and cancels the poll.
-- [Medium] Every INTRB interrupt that finds a set latch makes
-  sit9531x_irq_thread_fn() (drivers/dpll/sit9531x/core.c) do up to…
-- [Medium] dpll: sit9531x: unbalanced disable_irq_nosync() in
-  sit9531x_irq_thread_fn()
+- [Low] Comments in drivers/dpll/sit9531x/core.c say the part can be
+  bound by name through new_device.
+- [Low] The kernel-doc of struct sit9531x_dev in
+  drivers/dpll/sit9531x/core.h:45 describes @dev as "parent device".
+- [Low] In Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+  (added by the series patch "dt-bindings: dpll: add SiTime SiT95316…
 
 --
 
-dpll: sit9531x: register DPLL devices and pins
+dpll: add basic SiTime SiT9531x support
 
-This registers each SiT9531x PLL as a DPLL device with lock status and
-mode callbacks. It also registers the XO, or the PLLA/PLLD feed, as an
-input pin. A kthread worker polls the status registers twice a second
-into a cache the callbacks read from, and INTRB schedules an early tick.
-The sleep PM ops stop and restart the poll, and resume re-reads the
-configuration.
+This adds the I2C probe for the SiTime SiT9531x family (SiT95316 and
+SiT95317). Registers are accessed through page selection over an uncached
+256-byte regmap window. Probe gets the reset line, XO clock and supplies
+before it enables any of them, releases reset without a pulse, waits
+TSTART and checks the variant ID against the named part.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 5d19d9746ac46..2ff5a927788a1 100644
-> --- a/drivers/dpll/sit9531x/core.c
+> new file mode 100644
+> index 0000000000000..5d19d9746ac46
+> --- /dev/null
 > +++ b/drivers/dpll/sit9531x/core.c
+> @@ -0,0 +1,397 @@
 
 [ ... ]
 
-> +/* Queue an immediate poll tick; polling continues as a fallback. */
-> +static irqreturn_t sit9531x_irq_thread_fn(int irq, void *data)
+> +static int sit9531x_dev_probe(struct sit9531x_dev *sitdev)
 > +{
-> +	struct sit9531x_dev *sitdev = data;
-> +	bool latched, again;
-> +	int rc;
-> +	u8 pass;
-> +
-> +	/*
-> +	 * Acknowledge here: IRQF_ONESHOT unmasks the line on return, and a
-> +	 * still-asserted INTRB would fire again at once. A latch set during a
-> +	 * pass keeps INTRB low, which an edge-triggered line does not report.
-> +	 */
-> +	mutex_lock(&sitdev->multiop_lock);
-> +	rc = sit9531x_clear_notifications(sitdev, &latched);
-> +	again = latched;
-> +	for (pass = 1; !rc && again && pass < SIT9531X_IRQ_CLEAR_PASSES; pass++)
-> +		if (sit9531x_clear_notifications(sitdev, &again))
-> +			break;
-> +	mutex_unlock(&sitdev->multiop_lock);
 
 [ ... ]
 
-> +	sitdev->irq_ack_fails = 0;
-> +	/* No latch set: the core counts the interrupt as unhandled */
-> +	if (!latched)
-> +		return IRQ_NONE;
+> +	sitdev->xtal_freq = clk_get_rate(xtal_clk);
+> +	if (!sitdev->xtal_freq) {
+> +		u32 freq;
 > +
-> +	kthread_mod_delayed_work(sitdev->kworker, &sitdev->work, 0);
-> +	return IRQ_HANDLED;
-> +}
+> +		if (!device_property_read_u32(sitdev->dev, "clock-frequency",
+> +					      &freq))
+> +			sitdev->xtal_freq = freq;
 
-[Severity: Medium]
-Can this path call disable_irq_nosync() twice for a single
-enable_irq()? sit9531x_irq_thread_fn() disables the line whenever
-++sitdev->irq_ack_fails reaches SIT9531X_IRQ_ACK_TRIES. It does not
-check whether sitdev->irq_off is already set.
+[Severity: Low]
+Should the binding restrict clock-frequency to a 32-bit value so it matches
+this read?
 
-The line is not always kept masked while the thread sleeps on I2C or
-multiop_lock:
+The binding sitime,sit95316.yaml comes from an earlier patch in this
+series, "dt-bindings: dpll: add SiTime SiT95316 clock generator". In it,
+clock-frequency has only a description and no $ref to uint32. Its type
+then comes from the generic dt-schema definition. As far as I can tell,
+that definition also allows a 64-bit (two-cell) encoding. I couldn't check
+the definition in-tree, so I may be wrong here.
 
-- On an edge-triggered line, handle_edge_irq() only acks.
-- On an IRQCHIP_ONESHOT_SAFE controller, __setup_irq() drops
-  IRQF_ONESHOT.
+Suppose a DT uses clock-frequency = /bits/ 64 <...>. On an OF node,
+of_property_read_u32_array() accepts the 8-byte property and returns the
+first big-endian cell. That cell holds the upper 32 bits, which are 0 for
+any XO below 4 GHz. xtal_freq would stay 0, and probe would fail with "no
+xtal rate" on a DT that passes schema validation.
 
-So a second interrupt during the eighth failed acknowledgement sets
-IRQTF_RUNTHREAD. irq_wait_for_interrupt() then runs the handler again
-as soon as it returns. If the bus is still failing, irq_ack_fails is
-nine, the test passes again, and disable_irq_nosync() runs a second
-time. That leaves desc->depth at two.
+The same binding requires 32-bit cells for supported-frequencies-hz, but
+it sets no such rule for clock-frequency. Could the binding limit it to
+uint32, or could the driver accept both widths?
 
-When the bus recovers, sit9531x_dev_periodic_work() clears irq_off and
-calls enable_irq() once. That only brings the depth back to one, so
-INTRB stays disabled for good. The driver silently stays on the 500 ms
-poll, even though it logs that the IRQ was enabled again.
+> +	}
+> +	if (!sitdev->xtal_freq)
+> +		return dev_err_probe(sitdev->dev, -EINVAL,
+> +				     "no xtal rate: provide clocks=<&xo> + clock-names=\"xtal\", or a clock-frequency property\n");
 
-There is also a data race on irq_ack_fails itself. The handler
-increments it, and resets it on success, outside multiop_lock. The poll
-resets it under the lock. A reset from the poll can be lost between the
-handler's read and its write.
+[Severity: Low]
+Can a device created through new_device ever get past this check?
 
-Would it work to do the increment, the irq_off test and the disable
-all under multiop_lock? disable_irq_nosync() would then only be called
-when irq_off is not yet set and sitdev->irq is still non-zero, the same
-condition sit9531x_irq_keep_off() relies on at unbind. The end of the
-series behaves the same way.
+The comment above sit9531x_i2c_id says "A board file or new_device names
+the part". The comment on sit9531x_named_95317() says "the name a board
+file or new_device bound it with". The name versus variant ID check later
+in sit9531x_dev_probe() also assumes this path.
 
-[Severity: Medium]
-Does anything limit how often this path can run? The driver never
-programs INTR_MASK_1..9, so the loaded profile decides which latches
-assert INTRB. That includes the CLKMON_P/N latches for every input lane.
+new_device_store() in drivers/i2c/i2c-core-base.c memsets the
+i2c_board_info and fills in only the type and the address. The client then
+has no fwnode or software node, so:
 
-A latch can keep setting, for example with a flapping input, or a latch
-that sets again while its condition persists. In that case each interrupt
-in sit9531x_irq_thread_fn() does up to SIT9531X_IRQ_CLEAR_PASSES sweeps of
-the ten notification registers. It then pulls the full poll forward with
-a zero delay.
+  devm_clk_get_optional(dev, "xtal")  -> NULL (clkdev lookup gives -ENOENT)
+  clk_get_rate(NULL)                  -> 0
+  device_property_read_u32(...)       -> fails, there is no fwnode
 
-The poll would then run back to back instead of at 2 Hz. Each tick is
-roughly a hundred paged I2C transfers.
+As a result, probe always returns -EINVAL here, after the supplies have
+already been enabled. Only DT, ACPI, or a board file that attaches a
+software node with clock-frequency (or registers a clkdev lookup) can bind
+the part.
 
-Every such interrupt returns IRQ_HANDLED, so the spurious IRQ detection
-never disables the line either. Could this keep the adapter busy enough
-to starve other devices on the same I2C bus?
-
-This is still the case later in the series: the handler still calls
-kthread_mod_delayed_work(..., 0) unconditionally, and the poll_fails
-back-off only applies to the periodic re-queue. Would a rate limit or
-debounce on the early tick make sense here?
+Should the new_device mentions be removed from these comments? The other
+option would be a default or a parameter for the XO rate.
 
 [ ... ]
 
-> @@ -381,10 +1898,130 @@ static const struct i2c_device_id sit9531x_i2c_id[] = {
->  };
->  MODULE_DEVICE_TABLE(i2c, sit9531x_i2c_id);
->  
+> diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h
+> new file mode 100644
+> index 0000000000000..8ebda010ed085
+> --- /dev/null
+> +++ b/drivers/dpll/sit9531x/core.h
+> @@ -0,0 +1,74 @@
+
+[ ... ]
+
 > +/*
-> + * Stop the poll and the IRQ across suspend so no paged I2C sequence reaches a
-> + * suspended adapter; the poll worker is not freezable.
-> + */
-> +static int sit9531x_suspend(struct device *dev)
-> +{
-> +	struct sit9531x_dev *sitdev = dev_get_drvdata(dev);
-> +
-> +	if (sitdev->irq > 0)
-> +		disable_irq(sitdev->irq);
-> +	kthread_cancel_delayed_work_sync(&sitdev->work);
-> +
-> +	return 0;
-> +}
+> + * struct sit9531x_dev - SiT9531x device instance
+> + * @dev: parent device
 
-[Severity: Medium]
-Should the reset line also be given back here? sit9531x_dev_probe() drives
-it with gpiod_direction_output(sitdev->reset_gpio, 0), and the comment
-there says:
+[Severity: Low]
+This isn't a bug, but is "parent device" the right description here?
+sit9531x_i2c_probe() sets the field to the client's own device:
 
-	 * Keep reset deasserted, never pulse it: a reset discards the efuse or
-	 * pre-probe blob configuration. Drive it before the first access and
-	 * give it back before the rails go off: RSTB has an internal pull-up,
-	 * and a driven line could feed an unpowered part.
+	sitdev->dev = &client->dev;
 
-Only sit9531x_reset_release() follows this, and it runs at removal:
-
-	if (gpiod_direction_input(sitdev->reset_gpio))
-		dev_warn(sitdev->dev, "reset line left driven at removal\n");
-
-sit9531x_resume() assumes the part may have lost power over suspend.
-Some boards cut the part's rails in suspend while the GPIO bank keeps
-driving its output. On such a board, can the driven RSTB back-power the
-unpowered part?
-
-The line would then need to be driven again in resume before the first
-access. The end of the series behaves the same way.
+The devm, supply, clock and property lookups all rely on this being the
+client device and its firmware node, not client->dev.parent (the adapter).
+zl3073x/core.h describes the same field as "pointer to device". The wording
+is unchanged at the end of the series.
 
 [ ... ]
-
-> +static int sit9531x_resume(struct device *dev)
-> +{
-
-[ ... ]
-
-> +	/* Read again the configuration probe read */
-> +	for (i = 0; i < sitdev->info->num_inputs / 2; i++) {
-> +		enum sit9531x_signal_mode mode = sitdev->ref[i * 2].sig_mode;
-> +
-> +		rc = sit9531x_input_mode_fetch(sitdev, i);
-> +		if (rc)
-> +			dev_warn(sitdev->dev,
-> +				 "CLKIN%u: mode not read on resume: %d\n",
-> +				 i, rc);
-> +		else if (sitdev->ref[i * 2].sig_mode != mode)
-> +			dev_warn(sitdev->dev,
-> +				 "CLKIN%u: signal mode changed over suspend\n",
-> +				 i);
-> +	}
-> +	for (i = 0; i < SIT9531X_NUM_PLLS; i++) {
-> +		struct sit9531x_chan *chan = &sitdev->chan[i];
-> +		bool manual = chan->manual_input;
-> +
-> +		rc = sit9531x_chan_select_fetch(sitdev, i);
-> +		if (!rc && chan->manual_input != manual) {
-> +			dev_warn(sitdev->dev,
-> +				 "PLL%c: select mode changed over suspend\n",
-> +				 'A' + i);
-> +			modes_moved |= BIT(i);
-> +		}
-> +		if (!rc)
-> +			rc = sit9531x_chan_state_fetch(sitdev, i);
-> +		if (rc) {
-> +			dev_warn(sitdev->dev,
-> +				 "PLL%c: state not read on resume: %d\n",
-> +				 'A' + i, rc);
-> +			chan->stale = true;
-> +		}
-> +	}
-
-[Severity: Medium]
-What happens when one of these reads fails? The pre-suspend
-ref[].sig_mode and chan->manual_input stay cached, and nothing reads them
-again. sit9531x_input_mode_fetch() and sit9531x_chan_select_fetch() are
-only called from sit9531x_dev_state_fetch() at probe and from here.
-
-The next poll tick runs:
-
-sit9531x_dev_periodic_work()
-  sit9531x_dev_chan_states_update()
-    sit9531x_chan_state_fetch()
-      chan->stale = false;
-
-This clears the stale marker without re-reading the select mode.
-
-Suppose the reloaded profile differs from the pre-suspend one. Could
-mode_get and supported_modes_get then keep reporting the old AUTOMATIC or
-MANUAL value with no change notification? modes_moved is only set when
-the read succeeds.
-
-The stale sig_mode also keeps sit9531x_input_get_regs() choosing the
-DE or SE force/state registers of the old mode. That affects every later
-receiver read.
-
-The end of the series behaves the same way. Could a pending flag let the
-poll retry these reads?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218225925.63198-1-arouhi%40sitime.com
