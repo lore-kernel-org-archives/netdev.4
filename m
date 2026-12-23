@@ -1,98 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014957;
-	b=uL9leRaIrTlQ8vuxxP33jzgXOuQUN7OFaHQSjfpe7vvNG81RMyIIhte15Jl6M9DuvJs0
-	 8GOwUtqb1i1DJKs6icYktFTCeoanth/qX9IMoA34lpW8VeQKfDY6gOrFOg4n7PUb0gt2V
-	 +LPdtuZdcNUuBDzN5vSTvjvD8luqMnm2Q5+0i/yKoxjbh7813EV0LwZ74kiQkXkv3K131
-	 vDyIKlE82yGcrT7vA2eKhYnhQKfsQKgoQTAHBiGL9dLXupl2N/7BlFA4hrlblgJJFXI4F
-	 A4VBaoz85L7+nfa6WmPsp+WyduVe180nO/aCKyvK4X4cEVpw+3/nITem3pUD8wgQTqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1yBfKIDrnKzNkOFJ6r6/izlo+griBo9pm5d+9URCWHI=;
-	b=lv3y6yV9tq7S7+lsP6Fq9JiEErx7GzaDpESmMBopy9a/9DYMwSEGtu9t6kUJ/mSd5Bwv
-	 3Z2YxTPS6yuS6YWV8/SGP/CUDo8Jvhie4pXBu78WfVqltQKcUZPvYqI+NIuVSIp/gevo2
-	 K+2D+g9ajzga6YO8v/PtnoXyGItr9FnlfTg3ZRhG0awiOlXJGV0J4VbX4c4a59Ovy3nj/
-	 k2+hwx7+SXbvnKZCkm5VIxnLY0jNU8xYQ1e+CPZw13eKf2fufRj6xGLzKM7KEcxQqxeaC
-	 /2CbVXKVqHM0nZeZDOKs4x9wqPL9Lx85pgCm2nxi0vzc7TdsKhNRP+2llczsrOyHtdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X89UiUNY;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798015437;
+	b=ec/1xY7sr2NcHOoibsdqP+zU+hJwgtpE2U4FP81GqR+ssFLRuuVCOfutJYtJR/WV7xlZ
+	 GH+rdWGPL3eRGj5A5aADAfeS4TK83APlVOkEwvD4fqo0RBV6OkOOvzIXADa3kTI+J3TAL
+	 lLGh3Z2f/lciKiZ3nwKTslSPZWXQ7Dj0En4b0lCYHPECll27wc7nhM0EY/nQiFP1gvTrb
+	 zIwT+zO+ORgoi5zSJ7wGwz9LgNWlfXYJlty5UFVfl/r6ULzpA0tHWRL5jxL2cw4QmTOWs
+	 kCpwCze2/ndrgb9Fn13UmNk2YjQtocfpR5zE1qGNE0nBzzBs0TuQVbP6fnxVHv3eomA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015437;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KDjkSe4J2allH5rmAhMwTnoWT1BJNnfMId9vAbMdPts=;
+	b=j7lJdL/iahRo/13TA4zYcwzpRo6y7YpgOXOi8OE+xw8zVTxf7vy/AMsvnCgVdoNcNkQN
+	 i+iZyuzzV0sO0iSBIZrunCU7+NC0jDmQ7QGoPi1rPty0U+VvQ4bZXRT/tNdivJhuoYH+0
+	 J8AlcoW/lo9Ca6aiNvjRJf5hGNyRFa/iqcCe55VkBbov5GkrrlyMyc+Xv230vzha6t89F
+	 Y9oAotiBEa6CeTbp4+jHZMRdexnOfMmWOlQxQVKyrXUzk1OSb46HtRmc6c4Yelxsr58Z1
+	 iKidOVmEF5M6N8YJaN78emrPOWW+gy6sOxvU0pVpHb3AVHNrDD+gzakr1fJxt1MuTcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FxSy1PkI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.42
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010042.outbound.protection.outlook.com [52.101.228.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC210606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 08:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC210606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B3606A31A;
+	Wed, 23 Dec 2026 08:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 674B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X89UiUNY
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38d01d7e090so984021eec.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:35:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798014956; x=1798619756; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1yBfKIDrnKzNkOFJ6r6/izlo+griBo9pm5d+9URCWHI=;
-        b=X89UiUNYe5TtvxQ7a3VeE91hMQukTpEqMCd7qMWkufkTl4vhoYul8NP9ZC5NmAQ7o3
-         H2DmR0DW+YULwALGrLKsFMlhxyAczeepwDEGpzu4rMma5JIQmIZQ+aDTYlkWJxEG4zQ3
-         VAw9P0TADmA/Y946GNi3LNUQ1kj7xNMsxqVKpSgFk7AAhMNQlleS6tq3jEsZOeiM7AK0
-         9DjOPQxewGzHC5n/5oD9A0Lbr87tKRvRduAnnlE7VbS+4cjJP9T8EkdSDmPqbhtHcuXX
-         k+qek2VRtNsxRDgBEAEJAmAkUdDPIdbq+ruS53DrMltxydSQIq/yf2/ZS3z1DU5u3Xad
-         IBWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014956; x=1798619756;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1yBfKIDrnKzNkOFJ6r6/izlo+griBo9pm5d+9URCWHI=;
-        b=eTZk1r2bXR/YiYFRgV44C6TaD2ov8cIAnqAvM2Wu/2VXYywlMZvDNkekd0DGJd9u/d
-         bDO1Tu9bm0M+7Zqyk2eRJnhcMNxz/I+IdJtR1kuXJlI5P0Uh0C2mGtxycb0UVe9qnyTK
-         /rsEBmZFLVAr/D+sbQBv/l1PSq8nPd462/cqBVT51O1fsf15s9y9nQgEBQDB/4QMqLOd
-         LGLfqjYqsHWRTSz2PqeHlkPd8I36jylm2nVym3bJW2h70cKMmNQL064QGOi0D51OcyeL
-         4K/qw0qmF3r4QYL9+NL2BBxsO3K8Ysnufhy2KwyrOSdqBuOc8e6qY23U8Vi+GNjVXDyt
-         3LuQ==
-X-Gm-Message-State: AB4q+uHc8CbqUcyZaB6RvlA8loxb0JL7ZBOychKSUdRptdgReZf4WcIk
-	rD4+gKdYq25y6quAx17GEt8oH2eo2IRdGO6F0R8+J0+uv4ebuSqLmP2b
-X-Gm-Gg: AZFdTZcIPwGdbF0Icax0kEfOx4ojz2YV+6oNYEDEDVMvAiC2rQCm3sSBHdbEjHjm7Ds
-	T6/qGcob0uT5lDruXr1xjKaPjIZuzrbH+o3wnFPIUupiI2fepVWhRPP7nsH2K5PaQMB/P1u6vqh
-	Yjn2JwbE8e0UzKwMrgIJW8s3oJv1Zp/rJoHfQGY5roGJyl2Ea5SKR3WYecfaCEg5b3pevVeduoC
-	ehWScX+eiEW4hJ0GQvEMxWmiwtXraRmSFwfnN+CdttJPS4LeGdFz7tXH+fEvvCe9jGWf7BdE4sf
-	isIUS+oRzjHWqhgfrR8D9tu8bqW3XeebKrG4ocJ0L52FWbig48nR1Dx/Zy718MMoPkyUTWTJvin
-	/MHMPR2vxfxn/PeJe2z/GNYRAG3lxKxcKTdpBK8SAKJgQ2dEn3EkHTjAtqZet0UHk0F+ScZrtXJ
-	VgZR5MGp1+fduXPWpCICmdTKjV/nJSjFJO+Hf8OMMPFejj9FLBxGHlocXZe3bxARpDQJvv6PJd3
-	P4xb+r4YeRliKvQqxE7eWaMqK0BdtwdM179uGyRNS0SYhWX8AJ2dwTM659hn2V+vzkjWBmASLCH
-	a2Y9opd/EijLK7d2CyuIbpvdsMsC62qqME9uT49mBuU9+oe0JaSLjaxFgGpgkqFlP/WY8CeyK/K
-	q7f3PlOGr
-X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr7363647eec.1.1798014955752;
-        Wed, 23 Dec 2026 00:35:55 -0800 (PST)
-Received: from vps-3062.localdomain ([103.72.56.236])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm41987128eec.19.2026.12.23.00.35.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:35:55 -0800 (PST)
-From: Quynh Anh <quynhanhhh75@gmail.com>
-To: mst@redhat.com,
-	jasowang@redhat.com,
-	xuanzhuo@linux.alibaba.com,
-	eperezma@redhat.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] virtio_net: validate device-stats reply record stride
-Date: Wed, 23 Dec 2026 15:35:46 +0700
-Message-Id: <20261223083546.248970-1-quynhanhhh75@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FxSy1PkI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=L32wfy7CiHXpHEspBK5Soztu+gjNgYEVBaa7/Hmtn/TbPGn4Xf8ohuKLAmgOgAn3xdj5tsIqprtakxDfttdnlq6xTZ0/dQWH3gmHxE+5ksnT5GEtveM/ufa8dfJEZ0j1E6VWE2PC0Ik9e3fFBn3c+5V3sTzBS5viLoZWBbKf8LoCc2kZdjX0sK5t8sq4r14QNlPSTxTkyTXdQnWgxTY/jPQYDzVX42CnmjbEyULs8MseIDbltyY8SonK0el4UJaO41COkA8HtjnzNmNZucDp4LolZZnTXvzvZaEuLMSCQZg/ZUCitKbgO8+IwZZ1GUjuN6C3NvX3+C4I7Jo07FL9vA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KDjkSe4J2allH5rmAhMwTnoWT1BJNnfMId9vAbMdPts=;
+ b=UVLiAlSqy44rvmOTRJjtIO8RPORu3+TFpGPWISB/sC7SmpMKD1teyShlL9v7sqVRT9c2fuVbuI4rBNN7+z8Kqq8BmA8GfgVs/cPTMUFSDodz6wLOK6jcpPY5Zl+jC0E2ZgmsJ6iR7BNJodpwQ5IHS9H1oz19b33DL4FX2aLJwp1RD7fMffUc4qklmVCQTTqTiqweHuo5AzNQyQkgSSZufdJ9tv5ciMZzJziUw4nXCBxsjYN2LfKAIlgE6NTFvxWle8PXN12Seft7XDO4YqiLmpUt4jSTuCAiQhs77WVh4pAfNc3QLQ/G8/smuohNj4kNOqqvtylaziGZf/f7Ei5nww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KDjkSe4J2allH5rmAhMwTnoWT1BJNnfMId9vAbMdPts=;
+ b=FxSy1PkI6YRVuh6pYEosQSSb26bBj9qrsJFLe8V+kH5Cp9wrnqaO7HrcTlm5u4HW7s3bYAg3Y9G906B9CbM2U7OEWZbBTS8/Xj88W0VK41/DkSueOiaHebH0uvWoMv/oRS+2r4z8P1rBtfU2aLLxn1GFGbCZDhYjg2ps/PVfa68=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OSOPR01MB766795.jpnprd01.prod.outlook.com (2603:1096:604:51c::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 08:43:54 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 08:43:54 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: Igor Velkov <iav@iav.lv>, Willem de Bruijn <willemb@google.com>,
+	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>,
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
+	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, "f.fainelli@gmail.com"
+	<f.fainelli@gmail.com>, "kmehltretter@gmail.com" <kmehltretter@gmail.com>,
+	"xiaoning.wang@nxp.com" <xiaoning.wang@nxp.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+Thread-Topic: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+Thread-Index: AQHdkXK+EJ6x8M7QJEa+aSLa0aPOy7dnw3SAgAHPBICAALzkcA==
+Date: Wed, 23 Dec 2026 08:43:54 +0000
+Message-ID:
+ <TYYPR01MB66032190E7B8C4CE3E4899698627A@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+ <179734835269.3136.6403872952382996258@kernel.org>
+ <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
+ <20261221-010353-re-willem-rtl8211f@iav.lv>
+ <5ba57380-ee4e-4b15-86a2-02d687d060a6@lunn.ch>
+ <20261221-194200-re-andrew-rtl8211f@iav.lv>
+ <TYYPR01MB6603073A9B6F8BFC57EA972E86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+ <a0dfa889-09de-4b78-aa34-af7ab981d303@lunn.ch>
+In-Reply-To: <a0dfa889-09de-4b78-aa34-af7ab981d303@lunn.ch>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSOPR01MB766795:EE_
+x-ms-office365-filtering-correlation-id: 064801e8-c008-4ef4-885d-08df60d0e038
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|1800799024|366016|23010399003|376014|22082099003|18002099003|38070700021|261022075727099003|261026121527099003|10067099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|6133799003|56012099006|4143699003|11063799006|3023799007;
+x-microsoft-antispam-message-info:
+ 7ajiX7X3qDPfp5zX+Hie9JF38ApAI64AK0ijEMu2d55j7966OueDYSmoAAvLW8hvSMa4gO1zndpFGx/iwkGd2+dVQaLwntP0SVD8n5VK6aYDI3fIxWM2U7DCgYeMcbG8rV3m/3AFLPWpK4mLXjtlpTzyw4tPVLm909E3XMzDq3NltY2c+HUeSBWM9puJWi4aEetHzU45EciYrBTNDXtIT6i7GKF75pVbldzZ8pScxYvigLeSMLqfRwrzM+/paiAR0s4JChHAOx9299KDsuHkeZmeNs8iWNvYnnNrvfWn9p+0GR0bKYqeWtzja88B8ofgF7fj1aqusN5ubB54hXnFnuOVPG+f8K99W+ysz7a6etLOvE/7sy2L5LFXRdLcZ/P85HQU6ZFz5AVrstXY16ZDc8pvsjmXiEldTcL2KSJhI+iBzBr7RLQgRNbveRORrZFC4YMVraX/9xAWxYZX5CJzTam7UnPPgcJ+9m6wU/Wqlqx7Hp2H9rTaYVanNWEkaF/z1Amk2MEttF98bThPOLFN5njOZ8OIYriGeaHs3HfBpQg8aEv4fD+/ewny/lnhYHUR68dirKlzBB7DpUlUU5scANnh5uulzhSv9azlWTUZKEUVZw2vMR4lsUean6VzsjP//WBFT8T0rsTDs1w8cbYQzAfQmNO43hv5kjgtXDM73WB3HyfA3MQ9Qhb1e3ffGfuBzGscveANb5XZH01b6jh/zFbwbSV5uhlgtE/sJhICY94=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(38070700021)(261022075727099003)(261026121527099003)(10067099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?wbZuTf0Rh0J8MKz017dE6YqqxyQWhgXCs1G6hCMo5911NJlqAlcvJveMdpp6?=
+ =?us-ascii?Q?Ko4lzqiqyjhHA81OKQaPbBzlAn+a+Ag2mUgI73xe5RwK4eMpu1wzjqsJYC9g?=
+ =?us-ascii?Q?ENhLJGmuNOiWBr1a9vKq8+M91mhZ1zbIfwXvdMnQiEWCZhjqXoRv2DYUdBmE?=
+ =?us-ascii?Q?oUplgqjZFBWnbCpiD7doxYNNi0A8Bvy01t4xNhhPLmN+W77mx79pL8IPbjWx?=
+ =?us-ascii?Q?xMtllv6WiDMGGU9e4gNyj4Rlop+UiXrDoZyTEL5aKkUOM4hwOrbQ2XurYevT?=
+ =?us-ascii?Q?M3fILpF2BJNLeGS2Kqf7XEsb7qtTyw0i+0oO+dEr5sKBYyTb5Rxf3In7wuiL?=
+ =?us-ascii?Q?CPi8lwjyXf70UyYKCPMyX8U/UDhcATW4asaEIeZ7ZabLQhB8/n5rk997PrEB?=
+ =?us-ascii?Q?qJDmSBb2haS+AziROSK3+BLeKxtrahXjx0gumtRYz8XspPGH8Bs8/GZP7srV?=
+ =?us-ascii?Q?iRRisrsRC8Y1DJBhhJPxi/5XPzCic7YsWRWTYvwfDib3O3y2HCS9Tpjiwgd2?=
+ =?us-ascii?Q?VmUO4pP2qRHfeTcRpT0mRnK4jo1i7EaCZFb8wPYxynFtew7XqMuxP81z10cx?=
+ =?us-ascii?Q?at0SPabClc7NaQtZHirfioDp0hS4ss3AMEQbhF4HpszedcfSW2zIAU7Pl8jb?=
+ =?us-ascii?Q?asu9VJsCCycNf7n2X/Lgy/5BTBtM1yKdHXoZN5lxTtSROH/LcBCFfsgGKzm2?=
+ =?us-ascii?Q?b/U0TLbViMLkVlnusAjS6prJZFzC19/4jfc0cmvAffvAgwu09y4EwrAlVEFY?=
+ =?us-ascii?Q?ANcEdYPSsckKt7l2QKFStkQZrwFop/zbCw5BAebW+ul3wAUsdy2ffhsNVZtO?=
+ =?us-ascii?Q?KXEm7MseBkLBMZxNQo0XIhDXq5qhC7oivtI0nXza2OOFXgiTgO+B2IlYtM75?=
+ =?us-ascii?Q?grriRENIiR/1iE+PVFfVTRHGQ5jRYO1TCmE+mqdJ2bnZ0ZjizJu6yg0NUMCC?=
+ =?us-ascii?Q?lOwnNvwTyyfb0ZRYUKFR+8DSkzaiX27kzvpF3vpKECx9IdF8C6uP4zsmG0R8?=
+ =?us-ascii?Q?oX0VFhuU0dcR4XfpCY2x6nIZM46ytC25qkkij21pdc60RtCSB4paQKwBfLik?=
+ =?us-ascii?Q?TiWLpRap0x4AIzesGkFgJTzB8WI7JEsPU5+yekuvouBj+MOFWMSv5VAeajyC?=
+ =?us-ascii?Q?ejoTdMZkHOp7BkuzntL7HNqs023n93+SV95Hjmb9vbXzhJ3kRNBHtRS6jWxF?=
+ =?us-ascii?Q?9eptmPei+dbWEGpqSf0x26LuGt3GFZ9PQ7RDGiPDwOm20Jo3xToS/zz96r5f?=
+ =?us-ascii?Q?oyTnu5jlb07N0Hcr0I4mhPZMSgWrFfSZDgzAe9u06KFrxoRHOvtJCquQwbvg?=
+ =?us-ascii?Q?qfAcrK/hMdIQ4pgcU/PO7GLt76xqF1zNUMyU7XIHqsQCY4b3gUbXV2nmTtvm?=
+ =?us-ascii?Q?kyPzgoRw7g5NskWKF8kIFCOYxwJgnHWM/63GbUKU0O+7/NEer7LmloPDysKD?=
+ =?us-ascii?Q?JpIBo1M9JBedFJogGQ3KfONbIcGF2Wk+6DjBhcS8YPSKNHwFx4QShFB6tE+9?=
+ =?us-ascii?Q?inIVV/GKVVFle2r5XEDqVWhebVwMP3bGiWh4eLgM012iRljkd/L4KiMOD3ls?=
+ =?us-ascii?Q?8qDCzlYf5B++E0mLgt4BRqF2UTKWVvEapV6uK45YBdQrpTU9NsGq1M9PggOx?=
+ =?us-ascii?Q?WR0jiWYI12b9WpH1VgZtU1yCrvgpL7Fbvmus2KqZvvn73DJmmZhZSFjvPHfK?=
+ =?us-ascii?Q?IiJXrzBJygYyU79hlQ/BKi/Ooa6Qc9KWIlDQcav6r7LRXCMBLbRG8aI9bYpS?=
+ =?us-ascii?Q?O4Sd05azBA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,148 +160,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 064801e8-c008-4ef4-885d-08df60d0e038
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 08:43:54.0943
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: IC+rqfHUTP6LmuvAG52lc6cZnybd5yUzXnhg8IM2mBKcM3wMBhBbioIRVYlVn7sk8QuxyV4t1MA2Mah39S0atDTf+ajm//f1vBoBSmwfeFI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB766795
 
-The device-stats reply records come straight from the virtio backend
-(QEMU, a vhost-user application, a VDUSE daemon, ...): a malicious or
-compromised device controls every byte of the reply buffer, and the
-driver parses it without any validation:
+Hi Andrew,
 
-	for (p = reply; p - reply < res_size; p += le16_to_cpu(hdr->size)) {
-		hdr = p;
-		qid = le16_to_cpu(hdr->vq_index);
-		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
-	}
+Thanks for the feedback.
 
-hdr->size is used as the loop stride. A backend returning a record with
-size == 0 makes p never advance, so an unprivileged user running
-`ethtool -S` (or reading queue stats) spins the CPU inside this loop
-forever (soft lockup; no lock is held, the damage is one burned CPU per
-call). A stride smaller than the record header desynchronizes the
-parse: later iterations then misinterpret arbitrary reply bytes as a
-record header, and the header fields themselves can be read past the
-end of the reply buffer (p may sit anywhere in
-[reply, reply + res_size)).
+> -----Original Message-----
+> From: Andrew Lunn <andrew@lunn.ch>
+> Sent: 22 December 2026 21:23
+> Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrup=
+t enable on resume
+>=20
+> On Mon, Dec 21, 2026 at 05:47:17PM +0000, Biju Das wrote:
+> > Hi Andrew,
+> >
+> > > -----Original Message-----
+> > > From: Igor Velkov <iav@iav.lv>
+> > > Sent: 21 December 2026 17:43
+> > > To: Andrew Lunn <andrew@lunn.ch>
+> > > Cc: Biju Das <biju.das.jz@bp.renesas.com>; Willem de Bruijn
+> > > <willemb@google.com>; netdev-
+> > > bot+sashiko@kernel.org; hkallweit1@gmail.com; linux@armlinux.org.uk;
+> > > bot+davem@davemloft.net;
+> > > edumazet@kernel.org; kuba@kernel.org; pabeni@redhat.com;
+> > > shenwei.wang@nxp.com; f.fainelli@gmail.com; kmehltretter@gmail.com;
+> > > xiaoning.wang@nxp.com; netdev@vger.kernel.org;
+> > > stable@vger.kernel.org
+> > > Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F
+> > > interrupt enable on resume
+> > >
+> > > On Mon, Dec 21, 2026 at 11:02 +0100, Andrew Lunn wrote:
+> > > > Please remind us about the whole issue and specifically about mv643=
+xx.
+> > >
+> > > It was Biju who asked Marvell, added to Cc. Biju, could you send the =
+reminder?
+> >
+> > As per the analysis,
+> >
+> > " mv643xx does a phy_init_hw(), resetting the PHY, it applies some
+> > ethtool settings and then it calls phy_start(). Since we are calling
+> > phy_init_hw() again during phy_start(),we might be undoing the ethtool =
+settings"
+>=20
+> You will not be getting any answers from Marvell Engineers. Platforms usi=
+ng mv643xx have been EOL
+> for a long time.
+>=20
+> So it does a ksetting_get, calls phy_init_hw() and then does a ksetting_s=
+et, in the middle of the
+> MAC driver open call.  This pair of ksetting calls obviously only preserv=
+es ksetting.
+>=20
+> Typically, an mv643xx is paired with a Marvell PHY, although it could be =
+paired with anything. If
+> phy_init_hw() triggers a hardware reset via GPIOs, looking at the Marvell=
+ PHY driver, ethtool
+> tunables downshift gets lost, and fast link down. LED blink patterns will=
+ get lost. Interrupt
+> configuration will get lost. It is a deprecated DT property, but still us=
+ed, all values set by
+> marvell,reg-init will be lost. WoL settings will be lost.
+>=20
+> So it is not great to call phy_init_hw() here in open, since the PHY was =
+connected in probe.
+> Once connected, it is possible to access it via ethtool. LEDs can be acce=
+ss much earlier, after
+> probe.
+>=20
+> Basically, phy_init_hw() should not be called other than soon after probe=
+, and definitely not
+> once the PHY has been connected and thus exposed via ethtool.
 
-Validate every record before it is used: the header must fit inside the
-reply buffer, the stride must cover at least the header, and the record
-must end inside the reply buffer. Any violation ends the parse - the
-statistics are simply incomplete, which is how a short reply is already
-treated elsewhere.
+OK.
 
-This patch fixes the DoS and the out-of-bounds read. The out-of-bounds
-WRITE reached through an unvalidated vq_index is fixed by the next
-patch.
+What about the below changes?
 
-Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
----
- drivers/net/virtio_net.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+It makes two changes:
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 1cd64f9..322d7fa 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -5015,7 +5015,27 @@ static int __virtnet_get_hw_stats(struct virtnet_info *vi,
- 		return ok;
- 
- 	for (p = reply; p - reply < res_size; p += le16_to_cpu(hdr->size)) {
-+		unsigned int size;
-+
- 		hdr = p;
-+
-+		/* The reply records come straight from the (untrusted)
-+		 * device. A record must contain at least the header and
-+		 * must end inside the reply buffer: hdr->size is the loop
-+		 * stride, so a stride of zero (or a truncated header)
-+		 * never advances p and spins the loop forever, and a
-+		 * desynchronized stride makes later iterations read a
-+		 * record header from arbitrary reply bytes, possibly past
-+		 * the end of the buffer.
-+		 */
-+		if ((size_t)(res_size - (p - reply)) < sizeof(*hdr))
-+			break;
-+
-+		size = le16_to_cpu(hdr->size);
-+		if (size < sizeof(*hdr) ||
-+		    (size_t)(p - reply) + size > (size_t)res_size)
-+			break;
-+
- 		qid = le16_to_cpu(hdr->vq_index);
- 		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
- 	}
--- 
-2.47.3
+Removes the reinit: phy_init_hw() and the ksettings get/set around it are g=
+one from port_start().
+The PHY is still initialised when it's connected.
+Moves phy_start() into mv643xx_eth_open(): tx_timeout_task() also calls por=
+t_start(), with no phy_stop()
+first, so calling phy_start() from there would trigger the "called from sta=
+te" warning.
 
-
-From d3bd5e4e6809d64e28a5d59fdbe4aedf7e7d8d81 Mon Sep 17 00:00:00 2001
-From: Quynh Anh <quynhanhhh75@gmail.com>
-Date: Wed, 23 Dec 2026 07:22:00 +0000
-Subject: [PATCH 2/2] virtio_net: whitelist the vq index in device-stats reply
- records
-
-hdr->vq_index of a device-stats reply record is not checked against the
-set of vqs the driver asked statistics for. vq_type() maps every even
-qid to an RX queue and every odd qid to a TX queue, without any bound by
-curr_queue_pairs, and virtnet_fill_stats() then uses qid / 2 as the
-queue slot in the output buffer:
-
-	offset += num_cq + num_rx * vi->curr_queue_pairs +
-		  num_tx * (qid / 2);
-	...
-	ctx->data[offset + i] = le64_to_cpu(*v);
-
-The output buffer is sized from the requested statistics
-(get_sset_count()), so a backend returning a record with a large
-vq_index makes the driver write the 64-bit values read back from the
-reply far past the end of the ethtool stats buffer. With all device
-stat classes negotiated and curr_queue_pairs = 2, the first write lands
-up to ~3.0 MB beyond a 568-byte allocation; both the offset (vq_index
-up to 0xffff) and the value are fully device-controlled. An
-unprivileged guest user triggers it with `ethtool -S`.
-
-Only accept records for vqs the driver actually requested: 0 ..
-2 * curr_queue_pairs - 1, plus the control vq (max_queue_pairs * 2)
-when control-queue statistics were requested. Records for anything else
-end the parse, the same way a malformed record is handled by the
-previous patch.
-
-Since the introduction of VIRTIO_NET_F_DEVICE_STATS support (v6.10) the
-device reply has been parsed without cross-checking it against the
-request, while the same driver carefully validates other device
-supplied data (rx buffer length, num_buffers, ...).
-
-Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
----
- drivers/net/virtio_net.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 322d7fa..065359d 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -5037,6 +5037,21 @@ static int __virtnet_get_hw_stats(struct virtnet_info *vi,
- 			break;
- 
- 		qid = le16_to_cpu(hdr->vq_index);
-+
-+		/* Ignore records for vqs we did not ask statistics for.
-+		 * vq_type() maps every even qid to an RX queue and every
-+		 * odd qid to a TX queue without any bound by
-+		 * curr_queue_pairs, and virtnet_fill_stats() then uses
-+		 * qid / 2 as the queue slot, so an unvalidated vq_index
-+		 * writes device-controlled values past the end of the
-+		 * output buffer (which is sized from the requested
-+		 * statistics).
-+		 */
-+		if (qid >= vi->curr_queue_pairs * 2 &&
-+		    !(ctx->bitmap[VIRTNET_Q_TYPE_CQ] &&
-+		      qid == vi->max_queue_pairs * 2))
-+			break;
-+
- 		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
- 	}
- 
--- 
-2.47.3
-
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c	2026-12-23 08:37:41.981935=
+371 +0000
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c	2026-12-23 08:37:50.837749=
+914 +0000
+@@ -2318,19 +2318,6 @@
+ 	int i;
+=20
+ 	/*
+-	 * Perform PHY reset, if there is a PHY.
+-	 */
+-	if (dev->phydev) {
+-		struct ethtool_link_ksettings cmd;
+-
+-		mv643xx_eth_get_link_ksettings(dev, &cmd);
+-		phy_init_hw(dev->phydev);
+-		mv643xx_eth_set_link_ksettings(
+-			dev, (const struct ethtool_link_ksettings *)&cmd);
+-		phy_start(dev->phydev);
+-	}
+-
+-	/*
+ 	 * Configure basic link parameters.
+ 	 */
+ 	pscr =3D rdlp(mp, PORT_SERIAL_CONTROL);
+@@ -2467,6 +2454,8 @@
+=20
+ 	add_timer(&mp->mib_counters_timer);
+ 	port_start(mp);
++	if (dev->phydev)
++		phy_start(dev->phydev);
+=20
+ 	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | INT_EXT_TX);
+ 	wrlp(mp, INT_MASK, mp->int_mask);
