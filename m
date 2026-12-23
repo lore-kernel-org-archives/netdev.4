@@ -1,100 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798062434;
-	b=jp0R76FrpYVAgzubm0NZLRZ4alXaumZQohwBv+fO4kcDFyg2yAm5LjRxc38Ipot5/KQQ
-	 +35PvfRWrjG+EiFTDMHVRwUGES1PcAjQ6ug4cMBn9exnacr9Xp4IrsqklndJm/549rYut
-	 NIHWzsdSFWMJg3rm1v1w43lmBok8f1Stbu3m1iwinRnBpkG7luQAop/7/eW8BddY9lrxs
-	 4jnowgsPscFrKENnpezMUSbfaC2eG8ZzriwM0mUtZXI2SHNIsK9n+jkBCe/RNj6WTkqIZ
-	 TAitA3VsKRXWdl1zxsz+YIK+AistOjyDIdMkibwGYbngJuAE1GUBgvytvMtRWk9fffg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798062434;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798062987;
+	b=SzWnO4r8Eev9T74eLHykPicBeq1hR4H/zWPNcYSi5B/97YMyYdhZX/yHcrclsy54s+Ln
+	 ltjXxWvmMUbZjXP8eDrIQG3shDmqE9HXxvNwAYzlQ0yEent2BTvCzixDPgZG6a/XoXvTH
+	 KOspgyaNrflS/q7bNRtedqxVAHObegRJcLzpnrE49R1csgYRAU1vU2TJ0WYb+u3DfF1pK
+	 RZ3Cc7u03K4mV9I8bZHJqVx3pTiReUEZnODDbZPp+opC2eWG3LelJYHivMj1wVfS5k5g3
+	 mszU9ZV9m1Te3bO0lr/bKobiBVssgrQZdqXfAqJ3cukQDQYV7944FxdXhC53OUVbbrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798062987;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jvX9kQnDq9Jg99eNxEoKZQCzeRGmwDfaut9aH7sIvCM=;
-	b=ikTAQdv0n0Gz+T/pQ8Y1XqpXz/S/rzh93AZw2MVyBU5yS8Kp6i9NM9I86ByayVx8OCSL
-	 AOIT/7yl6PE1yfj8h5T+zObKELWVAgBk+fcVg17rzu4SZA+cYnwvE0/pS6CqlUkiuJ9Rz
-	 x850KPympTAuwYEKS9LNHyfJdxNs+XErjIR5MRlOMZQW2xSYkDybKb6LsjYX5RYVuqDzW
-	 MkRvxqrXJHzbi9II+hKKB/SwvDPGNRMjek9WXDh4GExX2JciXq63axE3xeFYzvNoT0y4n
-	 5Z2G8mxuVjg5H/CqDWqLCG6zssSZ8UT1GuI5ze4AuLeF9UF3s8cDuBV/ojZ8rO+GB5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
+	b=mn9hjEr+s9GARxFElsF8nHj3u+yqfsKeCKVnFcSzJZu0XDAGktCY4h7N1zV6eCxGYJ01
+	 EeSFRofiVVymFaCjq8JKjEm/1VWBIfMBM1+JLMEco/IwR1Ra6cnsuKj0ZXfL0gHqRo9MW
+	 eHlLceAK8VIDaUY3oO3f1viggworA8tHoQo0NP+bUXj6n0WfnXh+5sBBsSoRN+7+Kbm2D
+	 tUbbxudbO24qwSEAn1Lzadm58SLpqCUCT4MmZjYl5dj985KpDZcLwChzHQfyk0jhUP2HK
+	 Ts3Hn2cvhTW2+nCt+2bWVXvMRA30YkyqiYxLphnP7yRn21DW3lrjNv61+mzcMbaSBMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pK/Bq5dM";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q/g23oaG";
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223A7606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 21:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 223A7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12E5606A31F
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 21:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E12E5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pK/Bq5dM
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso2299912a12.2
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:47:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798062432; cv=none;
-        d=google.com; s=arc-20260327;
-        b=irR51OJW7BJeMeOxdEr9uGmQ/9dAVtJ+zoGeTIPo2nM52j7ywZDg+NmThHG/krZZXb
-         wLmiDX567gmNnqWyqOSRbAq0xX24tLRsJGTR3aZhFETzdaFRTaOUoka5boHgc0QxspCq
-         W1ymJhxuU0tYCl4ts61/uuNe5KhGgQCXQi6aNOgKqCUci4DcAQTCG6Ulxka78ixD0xGf
-         Ut11y7qKUE9X5VLljbdmKu5ktG71dRG7CIrDtA9FIY5gCk4cXb/mhzeZQ8+HDJ5ebuth
-         e0lGSxI+c0w/Hh8aEL4qVhdze/LoHPXQURLcQ1WQsF1SvQkYomdWmD8mBw07e/CSvQdv
-         BzOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jvX9kQnDq9Jg99eNxEoKZQCzeRGmwDfaut9aH7sIvCM=;
-        fh=Hes85NPIWUNeto4K7433QDRCBH+tqlx6CRVhyXP2Kok=;
-        b=nlzLU5NwqBZh6j1H2kJIkZPH5/pM2xGrUnz7QggxHyj+6P1fX+UZzbs4eI67DlqCMJ
-         P/qrpZgomflaDaqG2Yxiq287lxc9pMkmcfqvZ3k+YcN7pt68cQI0UTyJjeH593NPQOJO
-         WF13cERrZv3Sjg9liPsqcOx3eeIm2vC4dHPY9tKLMBtfgOah/0abng43UsL/P4MZL/e6
-         eHU6ExwnzZLJDeAdoKo2ReXWHdGCADVbXmn8P1afxF4KzzDGijpA0E6uT9vAsoqnAr5j
-         FdtrUwXKP64mHqNhh7LDqs9V6Yhb62I4Z5Jz1yWp8sKaZzrKyYJ+abBPHSzIJY5Ztu/c
-         Recw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/g23oaG
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55eba406428so25325131cf.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:56:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798062432; x=1798667232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798062986; x=1798667786; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jvX9kQnDq9Jg99eNxEoKZQCzeRGmwDfaut9aH7sIvCM=;
-        b=pK/Bq5dMvttXpSgaNL4p/5Iu9DcnbThb06QRLhjLQwQUfTeRBD3Qn6nuDjySUb48XW
-         liOlczRms3nreboYbfo0Yt1yLfRwI9mtYO+o/bJOD6jaeE22ot9D7C84U1k2/pFXD6Xt
-         MaRkMr+D9tMwUSingWES3pVDbdShLcIBFhNIyFc7QxBosTMXxZNhREbjSoBwX5YbBkJp
-         eB1wIQTkmylpy5C2HYsf8wS3FP6SOc73wqRYQ/Vl1B9XLLSilN7+S9ZXDrARXg9CD1+d
-         aylhT1YfJ1K2hQJXUiMALoBMJGC/pZf/PkafM1x+WOEwTLBDQlzbtjC3mVum68xczkHI
-         QJ2Q==
+        bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
+        b=q/g23oaGFgJkQFNEBjTHV1DB34vpRAds/DjP3sj4u5AIIhFZX/qNWY5rS/vgkCzfE7
+         ZxyXcdFB+7SFdet+xDfgPE6UkKoeQ9z0MG0IephepRxEpFvRcZnCfmDu3phPOyjedCvh
+         w/jTRglW3kyQUuuebl1zCl8FoDimHWkKUK13HGHr2vzWRV0veMQjZUcxkBnXyZi1azeU
+         7VOKpC0QOw9jeNU36JN/p4hyi/nLO+qWjqRZUqS6zxsCMUe0jwOGarp5RYZX3/AuVGq6
+         gWivuPmAE/GzGBvZwDDcX95ZPQ6ONmOthTTZ1VSjGSJeispOlZ27wz8QDmceVbnxEUIC
+         IS/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798062432; x=1798667232;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798062986; x=1798667786;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jvX9kQnDq9Jg99eNxEoKZQCzeRGmwDfaut9aH7sIvCM=;
-        b=likiDKyxRT5xyg4JUIAcUUvr26yX9olN9MtwA/CkaaoUF8FFeCVT8+umbWUjuTi6m7
-         GoqP69NoV26Mfv8kxS3CEDURJ9axZcouKQBUfi8qUeEz01toeJlka9BJMobptSPQJkax
-         eILRpUgCIYmaMyTtkYtWO5R1jXeF4xx7C/j3lonjB3cruc5LNCCTgPHvyIwiSA1tK7v7
-         TnZAPldk5kfzifMBHw2t0FbjGBawZVG5A73HH3mxHSYwfeM9mxyVpmgwsbULcMvcChxD
-         N4FN0Q88tOsgReBDNeA/0CKRC7poU90aKeShbfGEN4LSZSUw5xSWZ5zeyKQIUVzbyKqR
-         cGiQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5Im2zSvUthbnYecaZC49SXTpD8r02lSSDW5lCjfKMWM0myb6fi4vB1tjMCVLsLMyyZNFwDdU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1LVjDx5rF19EhWcXEEgPKiM/EuHveY0Y3WAxsikiq+DYRtlTz
-	fgQTTbcfHr8balJCCy/Ux34zqcLKIrA6s5XEXYrn+IAo0zywazOsUsEOcEY2K7T2364pLpyfRRe
-	0HyFY5CU6aDup38/aQQfVlhCiw/xsd/I=
-X-Gm-Gg: AZFdTZcv2cbK0ieyy0JoiOlUKJAFkiwEBvI84fMsOSHmdGE5pwHaaEx1ra3mJCUK1kl
-	0wr7K/PvoaeM0wxt1c1rEtX/L9jaOHyAoafyvy6swcXwPscEhLzAmLFfhpRsJgYcH6E97d0hMOQ
-	WeFzkK3hYMXsxotP9uUnaaj0krm9cmiyr/gbcnORs6fXYTLvDQzXiO0721vQN28RHkr6Nmtv3Gg
-	/fRUcKn5UzdaQ62W9x7edgx1jlEPNnPV0G8sAptDi+FJoFQzVzB7w1xd8al+iscz4K28RdtR2Rw
-	MhPt7oixUakNaSAKdjVMubvPHBle083nPl6C6xROHl4L0cCY7p4B5JkOsp635b5dWXEDZB0u1bs
-	isU6TgNJxmb83iNHvfhcDXJaTuCTlONqzlaKAxaiVJSCykxGF+cOJKnmJd6zJa6B1PiJzKA==
-X-Received: by 2002:a05:6402:1e96:b0:6d6:38e:ba6a with SMTP id
- 4fb4d7f45d1cf-6d6038ebe37mr123182a12.10.1798062432265; Wed, 23 Dec 2026
- 13:47:12 -0800 (PST)
+        bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
+        b=XzvC/P/2/kSWC/PsnuOZ835ceujNZq36h+wWhQ/gSXLtFyADifIq4unnaczioN8NV2
+         9p+258BhAALRpe0/kCTZnvJLXyMDWIsEcM2qMKot2US0WA5JR70uJpyaJLC32s+wH0/J
+         Tp5HiLfzNThQX9I4Hg2QYSXYf85YlHvr1RJkHMiCrN2HC75K2hvkO/ck/VVSu+t3ertY
+         5ORZZhqlcQvHXr84iyM++U+L86SLnZwPLVfsv3tTe/Pn8osvcrSlvrhnCwjt88moMrs/
+         U6lDUGNWlGsZc8jjDC/1zNMV0qHZ8sfvKZ1bvEmSW7u1nAf2vSbEFejdD/Za44IB8xJz
+         RAuw==
+X-Forwarded-Encrypted: i=1; AL+hErHZpHMgU2eqTNrndX5Qx0J0HjAoOXW2e3E5QxPBCz7fdQFKT+ZMW6nnozQnHwsw8jQvOt4TPbw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxG42YvaMi7VZvYveYGefvM/MDDzobAXjPk+vjuBVdkYgGytso
+	teLbOMlFMhAa+FVcDlD3wvcF7zl3RXV6ijiZgxX8s9JF9NJhp1JgfUgW
+X-Gm-Gg: AZFdTZcpwRD+mWdElybAXHMBKfiOpeyVZ8faQKGb27wAsBciAZ0Xq9xnO7Zd/xhzvIc
+	hwPAjJ6SaJDbtvB647u2AbzYCLa3zCuD9a9HoBAWgPpJD0vjW/tm8gTyMKFSdlsY3mOHcyK+r13
+	x4e3Nbg/w+5usrmCdyz3xnqkMdATa9CG2Ng61eKOZ7YkR16ufQBWlfsqaXZsBnzusQl/lUmQmqf
+	T2FA7JqaQpK1qBP2MW2tHqN3YfxAuoLeVdI+aTKQDz8+SYQ52ZH5A+pBVzSAw/FJupw1vDlA0Mh
+	kUNAAGG6EWbeHDRhKEk4NCiN8jJDFwquSNNUqsrT2Q4u2dlXniPQ0z2/wKrFAK6YArdX/uceHoS
+	9JsWozPRADX5rHGyx10fwV/L2rV9w80j+mTg1asmg2Dpa2IjMwFwOsBuV3WetQPjGGzoVfb2NuH
+	/EWs+nPumGeqrCQJGY0JgEzNcGyZoJ4pQrIvssMn8MJIfiCXcob9hLM96ntnwWFfTNHbHnEEwx5
+	9xj6dl6hLLzODr7mhkvurQFv14PwDcOwG2CQ9oYPGdAlqoZOYGyFr97g0wmMyoKuBqC8dvYVMsb
+	gyNvniSF5Y5F2H7Eeov7UTiJMHsoAsOk+biwdWzx/Pd8DaF0
+X-Received: by 2002:a05:622a:1794:b0:560:856a:6bd6 with SMTP id d75a77b69052e-5608f4d7fc3mr109157391cf.46.1798062985730;
+        Wed, 23 Dec 2026 13:56:25 -0800 (PST)
+Received: from localhost ([2a03:2880:ff:46::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm127942411cf.2.2026.12.23.13.56.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 13:56:25 -0800 (PST)
+Date: Wed, 23 Dec 2026 13:56:24 -0800
+From: Bobby Eshleman <bobbyeshleman@gmail.com>
+To: Stefano Garzarella <sgarzare@osdev.it>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	George Zhang <georgezhang@vmware.com>,
+	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>,
+	Willem de Bruijn <willemb@google.com>,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	sargun@sargun.me, jlinbox@meta.com
+Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <ayxDiGC89y9PwsTo@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+ <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
+ <ayjsifAxj3psIYX8@sgarzare-osdev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,118 +118,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219162112.25733-1-juanagusnicco@gmail.com> <179802882815.179043.10484280577660925498@kernel.org>
-In-Reply-To: <179802882815.179043.10484280577660925498@kernel.org>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Wed, 23 Dec 2026 16:47:01 -0500
-X-Gm-Features: Aa3M54qdg1W29TnrxFC3WRivUI7DddAKmJSSOCyYTT2Cc4weNuRDLcU0xZVYSy0
-Message-ID: <CACQ4AciNsrj39T+7jaS=nnDa+KbqWXWre7Y2YhAXJuTZpR48tg@mail.gmail.com>
-Subject: Re: [PATCH net] tcp: fix nasty UAF when listen() fails on a
- previously connected socket
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, ncardwell@google.com, kuniyu@google.com, 
-	willemb@google.com, horms@kernel.org, dtatulea@nvidia.com, 
-	netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayjsifAxj3psIYX8@sgarzare-osdev>
 
-<netdev-bot+sashiko@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The stable annotation and commit message leave out a
->   prerequisite that the fix depends on.
->
-> --
->
-> tcp: fix nasty UAF when listen() fails on a previously connected socket
->
-> This patch adds a check to inet_csk_listen_start(). If unhashed_state
-> shows the socket was previously in ehash as a non-listener, listen() now
-> fails before TCP_LISTEN is set. This closes the window where tcp_v4_rcv()
-> and tcp_v6_rcv() could treat a formerly connected socket as a listener.
-> The patch also records unhashed_state in __inet_hash_connect() when the
-> bind2 bucket allocation fails.
->
-> > The check relies on unhashed_state, which inet_unhash() records when a
-> > socket leaves ehash. __inet_hash_connect() also takes a socket out of
-> > ehash, when it cannot allocate a bind2 bucket, without recording it, so
-> > record it there too.
-> >
-> > Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets"=
-)
-> > Cc: <stable@vger.kernel.org> # 8cc3aef0cb19: tcp: Do not allow buggy tr=
-ansitions between ehash and lhash2.
->
-> [Severity: Medium]
-> Should the stable prerequisite list also include commit 404381b4f105
-> ("tcp: Set unhashed_state in inet_twsk_hashdance_schedule().")?
->
-> In this tree, the new check depends on a third place that writes
-> unhashed_state:
->
-> net/ipv4/inet_timewait_sock.c:inet_twsk_hashdance_schedule() {
->     ...
->         icsk->unhashed_state =3D sk->sk_state;
->     ...
-> }
->
-> That line was added by 404381b4f105. That commit has Fixes: 8cc3aef0cb19
-> but no Cc: stable tag, and it is not part of 8cc3aef0cb19.
->
-> Without that line, inet_twsk_hashdance_schedule() takes the socket out of
-> ehash when it goes through tcp_time_wait(). The later call chain
-> tcp_done()->tcp_set_state(TCP_CLOSE)->inet_unhash() then returns early,
-> before unhashed_state is recorded:
->
-> net/ipv4/inet_hashtables.c:inet_unhash() {
->     ...
->         if (sk_unhashed(sk))
->                 return;
->
->         sock_rps_delete_flow(sk);
->
->         inet_csk(sk)->unhashed_state =3D sk->sk_state;
->     ...
-> }
->
-> Take a stable tree that has only 8cc3aef0cb19 plus this patch. A socket
-> the user still holds after FIN_WAIT2/TIME_WAIT keeps unhashed_state =3D=
-=3D 0.
-> One way to get there is shutdown(SHUT_WR) followed by the peer's FIN.
->
-> Would listen() then pass the new check in inet_csk_listen_start()? It
-> would set TCP_LISTEN before get_port() and hash() run, which reopens the
-> lockless TCP_LISTEN window in tcp_v4_rcv() and tcp_v6_rcv().
->
-> With SOCK_BINDPORT_LOCK and no SO_REUSEADDR, get_port() can still fail
-> with EADDRINUSE, because the timewait socket owns the port. A later
-> connect() is still allowed, since __inet_hash_connect() only rejects
-> unhashed_state =3D=3D TCP_LISTEN. This matches the failed listen() follow=
-ed
-> by reconnect that the commit message describes for the UAF.
->
-> The text after the --- line says the patch applies to 7.3, 6.18, 6.12,
-> 6.6 and 6.1 with a 3-way merge. Unless stable also picks up 404381b4f105
-> from its Fixes: tag, a backport that follows only the listed
-> prerequisite could ship an incomplete fix.
->
-> Could the Cc: stable line also name 404381b4f105? Could the commit
-> message list inet_twsk_hashdance_schedule() as one of the places that
-> record unhashed_state?
+On Mon, Dec 21, 2026 at 10:13:47AM +0100, Stefano Garzarella wrote:
+> On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
+> > On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
+> > > On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
+> > > > vsock network namespaces let a host put each VM in a namespace of its
+> > > > own. A guest has no equivalent yet. It has a single G2H device that
+> > > > cannot be assigned to a network namespace.
+> > > >
+> > > > This series lets a guest move that device into a network namespace. A
+> > > > new generic netlink family, "vsock", supports the command
+> > > > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+> > > > by fd or PID, or else to the namespace the request was sent from. The
+> > > > namespace's existing ns_mode then decides who may use it: a "global"
+> > > > namespace shares the device with every other global namespace, and a
+> > > > "local" namespace keeps the host connection to itself. The device starts
+> > > > out in the initial namespace, so until the command is issued global
+> > > > namespaces see no change, and local namespaces still cannot use it.
+> > > > There is no explicit unassign as assigning the device back to the
+> > > > initial namespace is equivalent.
+> > > >
+> > > > The command requires CAP_NET_ADMIN in the initial user namespace, so
+> > > > that an unprivileged user namespace cannot claim the device.
+> > > >
+> > > > Connections that can no longer reach the device after a move are reset,
+> > > > so that a namespace which has lost access cannot keep using a socket it
+> > > > opened while it still had access. They are reset the same way as when
+> > > > the device is removed, so to the old namespace a move looks like an
+> > > > unplug. The assignment holds a reference on the namespace, so deleting
+> > > > that namespace does not move the device; only another assignment does.
+> > > >
+> > > > Because a move looks like an unplug, swept sockets share two known
+> > > > issues with unplug and replug: connect() can fail with ECONNRESET and
+> > > > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+> > > > still be sent once the device is reachable again. These will be
+> > > > addressed in a separate series.
+> > > >
+> > > > A socket swept while connect() sleeps hits the same connect() vs reset
+> > > > race as on unplug, which is fixed separately in net. This series builds
+> > > > and applies without it:
+> > > > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+> > > >
+> > > > Transports opt in through a new netns_assign_allow flag. Only
+> > > > virtio-vsock sets it here, because it is the only guest transport
+> > > > that I am able to test against.
+> > > >
+> > > > Based off of Stefano's original series:
+> > > > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+> > > >
+> > > > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+> > > > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> > > > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> > > > ---
+> > > 
+> > > [...]
+> > > 
+> > > @Stefano, @Michal: do you want to give this version a look or do you
+> > > want me to send out v10 with the Sashiko changes?
+> 
+> Really up to you. I'm off this week, but I'll try to provide some feedbacks
+> if I can. That said, it's top priority for me next week to review this or
+> v10.
 
-I listed 8cc3aef0cb19 because the patch won't compile without it. All
-supported stable branches already have 404381b4f105 anyway. I would
-not respin for this.
+Sounds like a plan. Looks like it'll be this one since I missed the
+window.
+
+I'll be off next week, so talk to you after the new year!
+
+Happy holidays!
+
+-Bobby
