@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048530;
-	b=R+q4sod6YX/MnE5v7rQqD8jjOvZnaUO583heDIvMCWvmmW2/rNaBSnapfEBFM3lTP5io
-	 /b04m9alAHe/r4KiAcA7omjBafNveE1lWMZelpk+YPX0aPgB2U/pUUs3dj0MGisykOlXQ
-	 zZ4Dqtmjk2vjAHreiTjaRBKoJsw9nVFTg5ylN4rL3oOXQ7xDpGn+EozD1ZezTdSX457Cs
-	 nUeY2dwIlYiV/LRPgy0BeOEmZ85aHhAG4VTQ0HlrvuLAauWQNf1ftUT7ERlDgC3YhWHJ8
-	 Tn0fTtevXTbwunqqNajOQbWq/KEUzzBI14shqxtAxHsYZHEefYqQJMg8FbkCDP7CH0g==
+	t=1798048636;
+	b=InX0nmM1wdwNnNWCBEiJmr9OXvDbTy9PSbAHyGDdoh+Kl3TysTkh5G4IAps0d6iHTXGl
+	 62/g7IQqKnBX5c30h7i4Y/0lr9UZ3wUKWxXytTt9iH5ZXgXwsnG7yGfv+DGaUaU5OB/xN
+	 1W3ypiwb51w1zCJwHlyXG/XZdj7y1ftbV7OWlBUy5d4WZX4aCANmTa1AAFiTqfp8H2YTZ
+	 wQyXWq1skMS5QFDea1fpIj1S+Qd9XZ3BY6FPjRhpKSYQPYjaP17NtKM8bpXdN8cRkulqs
+	 fKBhG/v7JHU5lkpq99Q5/XC00nkfl8e/7AExgJ1tDup+P80a7Bgjz+5qxP+bdcDMKHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048636;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=06gOyjQbwudqzO25EldDWjYuS5NhJE5uPfpuCXGQh3A=;
-	b=en9bI+x/Dw/yvWvhm/s0ECVH7IpzyrW3AGad+a9Y05nxqAIsrA9XNFCQNJZ8D2voqek5
-	 lwFip+HHzwH8OEx6Vh+HEJh7QK9SqLj0oCFNSHNq5d8X3IFqw18kyMj9TDlcKTrEggMSR
-	 zEf8GpEOKOYNG1HB2h1v+gC+O0bDFJQR9LjUKfeiekFikhCz4QjrJ/am8WSVrQB5pA01S
-	 DVVJe8nsRZP9TyPO3kwHaODsC/XsouMZssfotTsE7N39SYvQVpOhXBHoRBPmhIzBvyPCY
-	 XGw4SOiF2PtEf4bClEK7CwzGJyIINOcPaVyTGY6ENgsVIPbikG6S3BfTQ//KQrvOVAQ==
+	bh=wMwUl89TQPImpUklH7BDEWtVAJhWussssJfi61/iu4Q=;
+	b=cf9Iq83LgRQtRb8fhPzwx5ADm8mQI0/rbYdLCw8qZd6USnaX7OQq0DaXzr/eMmXCbsgd
+	 taTP1+Agh6Ud9T16Is72iVWqDQuzuh52XgkMJnGo+mKB3ELpaiBNz/xBIelXdvGeMYMRi
+	 bCbxl8fhn7wOT56hF4fgyJSCjWw2w/xcYsTu+44FIjovytZIzfGZr2tVWuJ6iunZeaibH
+	 TM6biin3d1N6EmT/HhFGtDTs4fLCwBc2/Q0p9+YpAkfzibiDzXxDYrmRwYG99hL9yTSEk
+	 9ynQEakWhIowtmOeF6bqxu64QGH13/nd7ZiSM8y8Tk6anSLaUN7RkOalIP142xDxc3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dama.to;
 	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E1VILKim;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Eoxt5DGB;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47075606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:55:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47075606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B905A606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 17:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B905A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E1VILKim
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1228411b3a.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:55:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Eoxt5DGB
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1326528b3a.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:57:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1798048529; x=1798653329; darn=vger.kernel.org;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1798048635; x=1798653435; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=06gOyjQbwudqzO25EldDWjYuS5NhJE5uPfpuCXGQh3A=;
-        b=E1VILKim8bRNnnpmCvOOT6AsLpifhlCs9QRFYxoeHmXBVym7J4P/h1RN6CYBr9pnQK
-         7QHLWiIHm+WQBsFa4ZU5jUcibqOy08Xa45Y0BEdYSbkv2J9BwTU9HgFYTKt2aC5Ogo8K
-         y44APXhxyVxZtz29rkYxpm+I92sBPvPGlq8n+fq/UoLGzZ9LawI6EFnUBLbLmcxcnopa
-         66sM5x1AvmGnFu4Yf02WqseloZ9xHX5fUkgN5yhYDYZgncXseoE1f+6EOXE6oGphaP1c
-         YVOvX3j86bWN0TYzHw+VVDMfqzMrcO4+h7Ic4LWAFb//Y4qEQj3J56S7GlLMIkGAzrqD
-         vhCg==
+        bh=wMwUl89TQPImpUklH7BDEWtVAJhWussssJfi61/iu4Q=;
+        b=Eoxt5DGBQYdYKwgnm/RZePa3UTd0IHJeszhvmizNgq/AYQyXMplJMc4MMCwrlZMHWo
+         9q770P4H3yMy3vxQ0LQkFaYM/tBj0tICSRhEUckk61AdBmvp0pyDAbHegwCKvTOxovZl
+         4lcAsgsvN3ErFnwXhVt6L4DWzrbFkIjtGUnqwjUpE7uTsZ+xt6t65mrFWyjgjjlrEOpx
+         1vMgqrsHRWudFeIY0tJ72ah6DiXU1pfzZAyNqqJZw/6q5sXTo2ZnYgiBgm+rgmuB82BO
+         Yj6jNR7p8HN5eUiRoP80frOvvkwyD1dUIiPJihQLUZdSuQAtgvCFzIlRwKUxP/XtnRAZ
+         h7bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798048529; x=1798653329;
+        d=1e100.net; s=20260707; t=1798048635; x=1798653435;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=06gOyjQbwudqzO25EldDWjYuS5NhJE5uPfpuCXGQh3A=;
-        b=i7D9ZZSj9SOUlzRzc256f/XbFh0rK43I7DqriaUwILg451zGiCvyL341jKSJtSo0nl
-         vMab6x5LxxE40SYFo33xyjTMDq5Z3j2ZrFvLs2ZR8QkAykLiyWgZ+/4hWwhL3lzgKPSJ
-         8StbiJLQNlwiMAQtxuZ4aL06HcraI1ZBK6Zj1gAk88NYeGpP1aQMo53K52AKA5TkaRDw
-         Qu0UDMBeGZ4eI4B//0eixlVzg+r75K0HwxXPkwnCZd7bjiLPMRiAT+i+YKgkPLoaOUfu
-         xQx9u55ZwaWtkG3IiGbZJSMd5CFCGJhdvj9823kF5d2sYk2R3zx/hWDc1RaGeIbLEj7K
-         Tbyw==
-X-Forwarded-Encrypted: i=1; AL+hErHgy6qPzM9Dak9PZrOi1TK7UfkgXw5ErRYhjD7ESIfs9Mz1yRIPs0/zZWXZB6FZdRo3mIdsnNI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFKnPis7k0l+Kx9bFfj1FihBz7ucTbpTzEExkALJzijO2kb7hJ
-	T/vGq4TR47pycfZe+64V+ewJIBpAJJoy+5FQopFJXk6nwhjGEk9mCI/1J5BS3P8YufQ=
-X-Gm-Gg: AZFdTZfYG8bLQAz0rDRt+ecLzzEyikph6a/L9+58E5vV/dUQP5Lv4i1DkoeytBwl11h
-	13oRXg7ybS4KrF5Rd+8u5hzKZkAqXutTedLvYJd789obKG8b8AF/TVa8+BdddyInSJYRI6eCPFc
-	cwoYmeE3ouyFrNUIlVvXg+xg2DaH6v7ep/DOe2h1miSfuLV74Vr1obBXulG6nV8D+xWi6kQK6Uq
-	Ob45GhazREWH1Ag/0HbaD2eiIfScGSqVGyaryutBE1PC+j9SZGBQ+0nV3TkBTW3wh3UfX7juLmq
-	vb1xyFHFkHv3zdtNZmL8l8Baumyw6pCcLJqexa3GFO2dEoWYMEPBM1hMWX14haPw2ObNoSevGzJ
-	EqOIYp7D4yrf6IPl/FqPcxOnXBIksg1/2/qoLkE/yE5PibLILz0T0KdfiHkqE34bWrqToZhulBy
-	hXiiMWkyoqjJ7M39f1RN6E+nV3b6trb/qs2rqOE4ECNk/X5XO9KopPQy8Qig+7y/e5afjtWVB0H
-	2Qz7XrXzlFMvBaaIYB+M7eBIIw3m2GnsNARLPv/UrCnzssXcuc0QEh4ynjex3FGnjcPcAs68zA8
-	ALW128pQusTB5l5+cxWXrtk+ZZJv6yA2qcR6q9+XbyB32+aLwvahSlbtdIsM+5Wa
-X-Received: by 2002:a17:90b:2809:b0:3b4:fcba:8f7d with SMTP id 98e67ed59e1d1-3bbbb485b25mr5480505a91.29.1798048529454;
-        Wed, 23 Dec 2026 09:55:29 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:56::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm11328471b3a.7.2026.12.23.09.55.28
+        bh=wMwUl89TQPImpUklH7BDEWtVAJhWussssJfi61/iu4Q=;
+        b=ec4lIV5Y11D9JHwFBVmymP0trnUH3HfhOobuenFbrxbl7rkFzGeMBUrOOj0ACO1TMb
+         xQCA7CHSINBoV/z4nXGR5fccDtbGC1xY0KPvPK7s4yjruTJM7YcdMGC0lnTMynuauwxQ
+         ff0tKXAyMnAwBTUqnAUxz4f5yf41AIs4y68jKh8Jpoec4YJ+baHVbl6Cj5JtscGUQAsa
+         cB06MocH/77KOXIcPe5OXc/5meoQM3fBftwAEDW8KugkIMFeik8vPmfDsyuk4/QlquDO
+         hUOVJJ3cC81avjrOQclDW4EajcHmF+uY2+5Msp8ICrESc57odhcEFEuGWOKQsutA2L+w
+         nQdw==
+X-Forwarded-Encrypted: i=1; AL+hErFWvx25wXjRjVUgd0JT5qj2Ddmkl3iLzTOuFabN5iZyTMYGTGRCwSmch1c1Cav39slD/tGvdes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKl0VsSCJDjwpc1RW1+bVjwDR6P6g3NU8vJ3e7PxCwUQeT0wFe
+	GmMKGMqnM4F/y8sFn5cCmBcmZVAMGpqilRVuNWXVt3GMaBPxJv22MfbRqCTNFOFhWPU=
+X-Gm-Gg: AZFdTZcR88k0Rk9YQxWKWYIsIhN1sHgFD4pdSL+4JvAjn0rfsVu/IyL9aCRQ0kM9uEt
+	EZmGpMmhekxjpSHpdJyyBQbIDMk6JKK6ju/UMywsCGy7qwhDcsQxjR7xyyiV/VAM9LXD09Ud5H4
+	J2t/PnPOc2KKime08QcsWXC29KAXE4aBA6p7wnmNe7h4PFFptAMBoDr4o2Z9PS5NPOuAMKbMQzw
+	PoxjEE6y9TjJya3LkSwNcVCuzCFEzs8DwAfnGYGkL/VwVV+QUpdKl3c+LN435kkX40pS6q5Gfu2
+	h9M/rVkKTQ5lTi9GBN/iZ796JiHqagyzlQ2mg+tAc6tT1zyzYpTSkFDtaLIeBpOV8hMMZVa5xmg
+	XdiMRtBktTw92Y2neKFNU8qCBLAui9gRok8XgIkl374t3YPS5WJikKC5AZ9rQvLAqaa+NVjBt6y
+	/9hNkBesZo//w2biCHWquaP5b1VxfuBw4BxX9FK2+OyUTYw5s5wsZGAQtjemfDSykQzGWBxfser
+	B/aDbsnJvNnrJqt6C7mBO/dXTx1Ein/i81nddZtd01HWMcf9UpQj7n15c39C2F9HbGhEesNNkpj
+	H0sNx4vj0OKQBZgN0Gm9/8Q+TdeXfjtNKYmPKEXe72UpS9iIMib7S2PkmsfIoGml
+X-Received: by 2002:a05:6a00:2e98:b0:8f2:2b85:27fb with SMTP id d2e1a72fcca58-8f274e38fa8mr6158784b3a.51.1798048635029;
+        Wed, 23 Dec 2026 09:57:15 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:4a::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24625346fsm11536143b3a.27.2026.12.23.09.57.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:55:28 -0800 (PST)
-Date: Wed, 23 Dec 2026 09:55:27 -0800
+        Wed, 23 Dec 2026 09:57:14 -0800 (PST)
+Date: Wed, 23 Dec 2026 09:57:13 -0800
 From: Joe Damato <joe@dama.to>
 To: Jakub Kicinski <kuba@kernel.org>
 Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@google.com,
 	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
-	willemb@google.com, razor@blackwall.org, daniel@iogearbox.net,
-	sdf.kernel@gmail.com, bobbyeshleman@meta.com,
-	xuanzhuo@linux.alibaba.com, amritha.nambiar@intel.com,
-	michael.chan@broadcom.com
-Subject: Re: [PATCH net 1/4] netdev: qstats: check netif_device_present()
-Message-ID: <aywLD4SQpqraxi00@devvm20253.cco0.facebook.com>
+	willemb@google.com, wang.zhan@smartx.com, ogerlitz@mellanox.com,
+	idos@mellanox.com
+Subject: Re: [PATCH net 2/4] net-sysfs: check netif_device_present() in
+ tx_maxrate_store()
+Message-ID: <aywLeWxY3j6GCBEz@devvm20253.cco0.facebook.com>
 Mail-Followup-To: Joe Damato <joe@dama.to>,
 	Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
 	netdev@vger.kernel.org, edumazet@google.com, pabeni@redhat.com,
 	andrew+netdev@lunn.ch, horms@kernel.org, willemb@google.com,
-	razor@blackwall.org, daniel@iogearbox.net, sdf.kernel@gmail.com,
-	bobbyeshleman@meta.com, xuanzhuo@linux.alibaba.com,
-	amritha.nambiar@intel.com, michael.chan@broadcom.com
+	wang.zhan@smartx.com, ogerlitz@mellanox.com, idos@mellanox.com
 References: <20261222163753.84577-1-kuba@kernel.org>
- <20261222163753.84577-2-kuba@kernel.org>
+ <20261222163753.84577-3-kuba@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,59 +107,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222163753.84577-2-kuba@kernel.org>
+In-Reply-To: <20261222163753.84577-3-kuba@kernel.org>
 
-On Tue, Dec 22, 2026 at 08:37:50AM -0800, Jakub Kicinski wrote:
+On Tue, Dec 22, 2026 at 08:37:51AM -0800, Jakub Kicinski wrote:
 > Switching the mlx5 eswitch mode re-inits the registered uplink netdev.
-> Neither rtnl nor the instance lock are held the entire time, so
-> a user request may hit a half-initialized device. The expectation
-> appears to be that detaching the netdev blocks any user request.
-> Check netif_device_present() in qstats.
+> The netdev is detached while the driver frees and re-allocates its
+> private state, but rtnl is not held the entire time, so writes to
+> tx_maxrate can call into the half-initialized device.
 > 
-> We've seen the following crash during development when monitoring
-> system tried to poll qstats while something else was changing eswitch
-> mode:
+> mlx5e_set_tx_maxrate() accesses priv->txq2sq[] and priv->tx_rates[],
+> which mlx5e_priv_cleanup() frees and then clears:
 > 
->   BUG: kernel NULL pointer dereference, address: 0000000000000368
->   RIP: 0010:mlx5e_is_uplink_rep+0xc/0x40
+>   BUG: KASAN: slab-use-after-free in mlx5e_set_tx_maxrate+0x94/0x210
+>   Read of size 8 at addr ff110002ab2dc000 by task sh/152749
 >   Call Trace:
->    mlx5e_get_queue_stats_rx+0x1d/0xb0
->    netdev_nl_stats_queue+0x248/0x2c0
->    netdev_nl_qstats_get_dump_one+0x2cb/0x360
->    netdev_nl_qstats_get_dumpit+0xae/0x220
->    genl_dumpit+0x3e/0x60
->    netlink_dump+0x24e/0x510
->    __netlink_dump_start+0x27d/0x340
->    genl_family_rcv_msg_dumpit+0x9c/0xc0
->    genl_rcv_msg+0x156/0x200
->    netlink_rcv_skb+0x129/0x170
->    genl_rcv+0x24/0x40
->    netlink_unicast+0x291/0x3c0
->    netlink_sendmsg+0x308/0x3a0
->    __sys_sendto+0x143/0x1b0
+>    mlx5e_set_tx_maxrate+0x94/0x210
+>    tx_maxrate_store+0x2cf/0x430
+>    kernfs_fop_write_iter+0x2ed/0x480
+>    vfs_write+0x4dc/0x9d0
+>    ksys_write+0x108/0x1e0
+>    do_syscall_64+0xf9/0x470
+>   [...]
+>   Freed by task 152631:
+>    kfree+0x1d6/0x5f0
+>    mlx5e_priv_cleanup+0x222/0x490
+>    mlx5e_netdev_change_profile+0x130/0x3f0
+>    mlx5e_vport_rep_load+0x95a/0xd70
+>    mlx5_esw_offloads_rep_load+0x1dc/0x460
+>    esw_offloads_enable+0x993/0x1330
+>    mlx5_eswitch_enable_locked+0x8ce/0x12f0
+>    esw_offloads_start+0xc3/0x560
 > 
-> Same crash was reproduced on net-next. Let's block requests to detached
-> devices like most of rtnl, ethtool etc already do.
+> and a little later, once priv got cleared:
 > 
-> A small refactor is needed because we want to make sure the user requests
-> which ask for a specific ifindex get a -ENODEV, while full dump quietly
-> skips over such devices.
+>   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP DEBUG_PAGEALLOC KASAN
+>   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>   RIP: 0010:mlx5e_set_tx_maxrate+0x17e/0x210
+>   Call Trace:
+>    tx_maxrate_store+0x2cf/0x430
+>    kernfs_fop_write_iter+0x2ed/0x480
+>    vfs_write+0x4dc/0x9d0
+>    ksys_write+0x108/0x1e0
+>    do_syscall_64+0xf9/0x470
 > 
-> Tested on CX7 HW.
+> Discovered by searching for instances of missing netif_device_present()
+> checks, not hit in production. Triggered and tested on CX7 HW, with
+> this change writes to tx_maxrate fail with -ENODEV during the profile
+> change.
 > 
-> Fixes: af7b3b4adda5 ("eth: bnxt: support per-queue statistics")
+> Unclear where the Fixes tag should point, AI says mlx4 had the same
+> problem until v4.7, if allocating new rings failed during ethtool ring
+> or channel reconfiguration.
+> 
+> Fixes: c10e4fc6c456 ("net/mlx4_en: Add tx queue maxrate support")
 > Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 > ---
 > CC: willemb@google.com
-> CC: razor@blackwall.org
-> CC: daniel@iogearbox.net
-> CC: sdf.kernel@gmail.com
-> CC: bobbyeshleman@meta.com
-> CC: xuanzhuo@linux.alibaba.com
-> CC: amritha.nambiar@intel.com
-> CC: michael.chan@broadcom.com
+> CC: wang.zhan@smartx.com
+> CC: ogerlitz@mellanox.com
+> CC: idos@mellanox.com
 > ---
->  net/core/netdev-genl.c | 30 +++++++++++++++++-------------
->  1 file changed, 17 insertions(+), 13 deletions(-)
+>  net/core/net-sysfs.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 
 Reviewed-by: Joe Damato <joe@dama.to>
