@@ -1,103 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798018576;
-	b=aH8ZlGDSPMiGcg4VjFUcIhBbvqCq7+tnEP2iEp9W9X/+Olqztt+sr3EnvJ1ZWz2JTImW
-	 opUl9vlanN3aAmVHz9ownJz57zcVp4W4MpSQ9GbBz0vLoSNarftvft5DHj1t9wfIIMGdl
-	 uej03r+TUklcO9b/ncw+zohlbTdwdE5HsZybHZh3onojKHgGnmmjd3teIvv0pKYZtCFjT
-	 yau3nN8Ju/zf/JlL2uyOKc9WwaskIkpmNYfhzFUkduumrNZrEz0TrGpbTeJoFDEB4UWpD
-	 tl6Ns+MpE/GAPGXbqJQHOPxdDbocVG3n/mC0AiomGXqb7OSrRejtK/dRnp8POl6p/yA==
+	t=1798018595;
+	b=rjmzIKrpzIXA51rGxi1q/ovLbNvjAPleBYUg2eTh2U8bg9jn3pX8X03pQEr2BlLDGv6N
+	 8UxXvUGZ5AB1/X0HVBKzLayqc700+LqqRb9QM8/tbe9sqIZM+2X7P1ZW9B2mZE9jnpNvf
+	 3aM7QXzf/ymIDSkcsaLZIlinAREM3lhRH1dNNFin70icMM+yMQ4ft8hthPhjtuqwhTzlV
+	 51WW5i89J0F3YAtbDt7w/2YxqXOne61nfkmUf6kJGfq9F6qmzYZM4KGCele3AgXNUl/Yc
+	 jj+avjur6J9vxCzXBur4zIKfY47g4QgQzH340hCHvoiW/TVhst/EQiNXbHHHtawQb2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=70R5j2VNBSxDOpr8uexIzrirSlISwB7LUaWdXrsOILo=;
-	b=qyQUZQYHAh+okTfzgxWIJP9lxliWg9r3aTRPnOOO6NKykLxQGzuqCbPcmX+LiP1RJrCV
-	 sKUjGX1I7Q/+COs1hLsllA8Js/6ueijNvUr8XW69uASpvzRe4asMl0pBhPIxlypcz+HnQ
-	 yj6FWrjlIjcHwRtJMtZfgYYesLffT1elF+t+aP8R1Q7nZWf/L/JQIUvasZiEL3kBrSCqb
-	 nWpXn6NThwv83vWWhk8L27JmkohhrA/LrfoFaUTqFAbufw4J+Jbt24XAHtOs+cUFTKLZa
-	 l0L/BorKaAj4eyUC4i29QA4SxakeTmxhA/7iYNbVu1qeZzZJa576EA6MUmbB7rXemag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018595;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IvnLtyAm3v+GGHb17/dan14Ef+yMlr+zt2cUx8tNOcE=;
+	b=vzHcV1aShY9Hu3qf9SqhBJOXVf3z23kkmvxEIJyheymsVu5JO5ejSTSaupW0SQ77lGiA
+	 k15vMG8EZqJ7PfIZjANMeox2fZSE0F+Av1ynrR/t3RbnPN3gfcx3FfT7v+NlM3W+xxya7
+	 n2ncJgUvGqXcJmVDvcF7N4WBd3MCqVaLw+xQTEqPs0/n/qX/oEm8hL8Vq7TKGhfuotCQV
+	 yVxyzZCocPUGFiGQt9TM6PSM/DuLI//Mpeolj3E4+bHK7XmEl9mbgH+og05XfY2G8O3F0
+	 dqs5xwatBZcSziyL5Z9JPAGukSwkLI3QdZvoRW5zm6cTPAoOMsADvgQ84xwqUGSq29A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkHcIPqo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1C1iOms;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EBC606A334
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:36:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1C1iOms
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798018595;
+	b=AMgcsIvOJj4rYyaUWW41L2f/+vFLnG0S4hjZOcbtWkLcoobBLpLBTPw0sa3yBatGZzBx
+	 B3JY9WSQ9qOrVXssJc6HNLH21ZluHnQWsGksBhJPDNM/jumAZiVAMlWiJl6jk35+OkCmp
+	 ac3Mtpjzf5NCLaGsLFNExuakb5kw19lQN7yIsSXupgCysLh78Fz9h9AehLVLyCVwx+Who
+	 peUFUJiQFpTFoG6Int96VGlQdNUMagyQpDRgzcCcL0ux7Uzw2aeTeVVDhv6A+/SIKwRm6
+	 33VVLxO6m8Amv6YRbuTRbmrnWM2V64+gDUFlo8WHeTpYKppIaOTyB56JJgKj+oxvuTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798018595;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IvnLtyAm3v+GGHb17/dan14Ef+yMlr+zt2cUx8tNOcE=;
+	b=qurfvjvb51EPPJt8Php5yUJW92DeZU4Xw9uqBGXynpT7VMstx1GDyl5iPpZGjZr4Zk2T
+	 4UirSiD+HQHqGSrUDQ/dy6Z6O29pnQWhXq1girBabmCs/3WEd6zZFZeo0rog8vjG3Wnpi
+	 bb+fUWUCxTNw1Bn8APWPHQ47H73cVq6bVhlnxPl+LcjCupqnhzHy0B51qY8lj0L4V7Gsd
+	 2tCfx5sx2gUlnSpKQZYzzXLLgvdsTOXppLFQ+RVmL7f4J6H3Raodob6mYfmoRGXyk+7WK
+	 uM4vudRHv+A9mbiDp5i1j1AoQDGWYHcfBhKmQALZQ8Qoha1oFjny7pxTFARYLlPZmkA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13A7606A33B
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 09:36:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C13A7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkHcIPqo
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-681efff3512so1456952d50.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:36:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798018575; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HUV6aqKqpJH7vfXPI31/PnLQ7v5Cyi6MiS97MYDpBsOD7UzeY8GAoZ7Ln4f21/QAjk
-         nISX76ke8BsLqC61nVStul5jJ7VfXOIt5VFW3mJdK4Fv4x0CJ5qi5CiPT63qwDvYTdZA
-         n45aYr6LwD+CgS7nllo06eaj2TTj89CJDb3wmqJZRO1IaTLO939JXDr3vXOb/M4h623z
-         5RMRCjiPzb8p7i/54MtGtr4yCc7a7lDVfpL+eEDJhKz3uAs6j30EwqIPVI0yspX9aFh7
-         ytXivoZwRGcc4zkDCGc9gnP7HsSiULHruK4UK8QNuHCzdUKhFsTt89aEgn7OkHRzZAwc
-         I+8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=70R5j2VNBSxDOpr8uexIzrirSlISwB7LUaWdXrsOILo=;
-        fh=4HUiEqvuL5oA93Rhtm3dpg09tiLKwlEUrRyIuEmC6gs=;
-        b=jlYI5K7BQcUEgYbx72YBq5/Y4/czTgs+MXogXzdvZQGnaQwKWWEPnR4wFCtaNemyWN
-         ELqy1hou4wKJM/w83UI7e+CMp/U9MeANOGji1o97twD+fyUpxgOCPhkfhHXMWDon0FXx
-         O0ASspeEaQFBtDUeQBfOv8rPKVffzJ8HLfk8RZprm9dBTZwmGdsSgaH8drNn/VTSpRBa
-         WZlfB+F7VRxCwJgMQgs6igGU5VdEQuJWEbeQCVEJpmEb9uyeOT310h4GdLyb+mrtJb9L
-         p3BnMDhy5yZU6GQaK9BSa9meSLZr+a+IGQ9ZOoVtwev1FlOqpS4q/94ky4n54VokXNLj
-         LXIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798018575; x=1798623375; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=70R5j2VNBSxDOpr8uexIzrirSlISwB7LUaWdXrsOILo=;
-        b=jkHcIPqoBu4b9uDZdp54x40SkM1EUiUZwYKwFY6OaOJAqqb2fwC+knEasJTeHRrk7B
-         Y/vgxvNDaRCVAs1tAHqceSfMvZ2J6smDKeD+n0qPRaXbF2vNapLiwpUDO+kUXj6NTEb3
-         cqhETLWr0bF5Hd6DXd3B9pd+NOuUitJb/gcdyYL98f95D3aD04bbucPoXzL3OlT8tis0
-         RMZ1ZqKgFOiFG8VYratrdPmd+IzsH7vDFuW2/fNEuM0sUU2Bso3ad8mG4UALRBPWOYah
-         0r3aIo8v9EwghPH2DbHSrizXm6b7crQLIEmUdDqN2BN/rd88ClrnPm/54LYtFttOdSm7
-         zX0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018575; x=1798623375;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=70R5j2VNBSxDOpr8uexIzrirSlISwB7LUaWdXrsOILo=;
-        b=1DlTVM2fNyVGsb46IO3zD1Mo5B++HBtDvUNFzRstZ9BGf7rfQuSATCqzWYLzizXlU7
-         /UKGazpWDwX4kZ+6IKsa2VZ6TTXoVcjq3A8gTfDx+6j5S6vLzlY9lvFU7aQMhOPxNFsd
-         ts4fmZNyXzb9LA3D9xngJtpzhmJU5pBgSllRgBdbSqW/uK+T75hPYZbgaajAnr+1AGth
-         D3BzsaUP97pn682X1DZUelQBlNZKp0pR23K9UWkB3eQKwY68bJuYciCg1DHpdw+NRRPd
-         lOVW4a9/RmqFZuJa1g/WQR7j82CZURm+N3QaalWANIFpQSICejukVjtcWM0xQG/t+Kbr
-         b2+g==
-X-Forwarded-Encrypted: i=1; AL+hErHk71xspuxd2Yjo0REgG9nEEDhza3jtUuZYUFCaPrP1QF0OseJaE54R3m019qUzLTtodq5CIKk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlHNVzKolBW/fMWYuInBr17w+NiHsphxmlePMsRr7varNbiqGu
-	5Lc5LwxpRTcf5zv0cjZSbIvJsU/i8I/RgYXuAlK2WDPxdIcXQEdmEBPXiNcjdhFau5K2UqpivXi
-	11PpVoyXFpz5kFvJ1GXPpqgkVrN0P6Z4=
-X-Gm-Gg: AZFdTZer1xaWiqV6P/hc2pzbw2xGQnBGkX/6SQIAyctgaUqIOnjc+WNdP23d8vkcbpP
-	NnUW070MzC7F6TyvmnkyxZno3RuNk7JinoQ+Ci1+7Qi1PJNXGh9b25GwbYBd80pF7JB5EgDFTLU
-	RsVTJt+kyzvKRhQUw84VGYxWAftJnYR2O9XRPL2qCadkyNn38qqXNRxaQ78/jH4oDGhiHYZM3nk
-	6HWRETMcgz7UH7IiypkQZwnofHG+TJrMfC/E9LjyzO0QtOw8rz4a7xNf7/zwbEujX3XwnOyGM/a
-	FpDW0MR9sY8ZR4MsNiXndTqZQ99ZGMspCq+x/rcl658f/JthvYtoHpktE2gR/K6khm+iR90dn1U
-	l7z5HN5GgYm3+6se6V7WrApGwTXvO60/OVqoJ1wh887IAYJ3HHdIpb3WSpVjl9z6esnnKBpeT2t
-	6R8ejWVCvxVCLIm6M5BhEutid4oCpomuiwggCr8ToPojXMf+qCwAe9KBSe2poJL5FoP5+0lh44P
-	XUV/kQ9TYwdiNRFRXAmcP4N5nz9cUKzXdUyM3r1JA==
-X-Received: by 2002:a05:690e:1408:b0:681:ef45:b312 with SMTP id
- 956f58d0204a3-6820eb5ee8emr1589971d50.38.1798018574594; Wed, 23 Dec 2026
- 01:36:14 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 23 Dec 2026 04:36:14 -0500
+	by smtp.kernel.org (Postfix) with ESMTPS id 8390B1F000D9;
+	Wed, 23 Dec 2026 09:36:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798018595;
+	bh=IvnLtyAm3v+GGHb17/dan14Ef+yMlr+zt2cUx8tNOcE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=S1C1iOms37UgEMRpvriNywoz8d8dZ1BPh8OvGGR6UTC8Pc5ktT34pwsudL+Jd9jcR
+	 SD5YoTKlLFMuR1LyyLvM9QZfcIqzgh1kdLYtZApBZ2uKylxvmzjfukTWpmoxcxJUVJ
+	 twsnKLnjxXy/1PVFgnNfKLwYiryuHdfSB6FxCqTh47DU4I4tYSdPVqU0pjdYB59Vpu
+	 me2s/YnI0c7nQtYpW8xu9BAd4SQ3zguc8NmWKlpg2OcBAvpUK3o4pllKEAU9DPBRTw
+	 FBC+1DCNs9I9iGNZvSNBVoaSCtTDZ+Nvu8kU6JoLiUiD0qiIJN2mCcRqVRdv/M8PvY
+	 f6kiGUbTQpsFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F22356F09;
+	Wed, 23 Dec 2026 09:36:34 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,68 +79,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <179801612757.3287.5526043399293969789@kernel.org>
-References: <20261223-mtk-ppe-fixes-v1-0-a77496249fd8@gmail.com> <179801612757.3287.5526043399293969789@kernel.org>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Wed, 23 Dec 2026 04:36:14 -0500
-X-Gm-Features: Aa3M54pIDPJP4o0qTNH2vaWbX0o7qSp9z7a61t3CdYqXg6h3wsB40frI50RwKN4
-Message-ID: <CAKb52USZtcRc-BPcrcpgWA2FFJCMGnjmv56fcq_QLu8dQt0AMg@mail.gmail.com>
-Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: balance PPE resource lifetimes
-To: netdev-bot+sinfo@kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Elad Yifee <eladwf@gmail.com>, netdev@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-sched-taprio-v4-v4-1-9bd59cd70801@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFKVK2sC/yWMywrCMBBFf6XM2gFNYyH+irjIY2pGJCmZtAil/
+ 26iy3O49+wgVJgEbsMOhTYWzqmBPg3go01PQg6NQZ3VdFFqRPGRAla7FM64aSRtHM3maiY9Qns
+ thWb+/Ip3SFTh8Zeyuhf52lt95qwQumKTj10JpVBzfmP3cBxfHaeYW5gAAAA=
+X-Change-ID: 20261223-sched-taprio-v4-e49bef959643
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Wed, 23 Dec 2026 09:35:44 +0000
+Subject: [PATCH net v4] net/sched: taprio: check the usable txtime window
+To: netdev@vger.kernel.org
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us, 
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+ vedang.patel@intel.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798018386; l=4873;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=6LuDypM48xJ2po2plulxhyouzyLR7EYsez3DQ+RdbQg=;
+ b=jWOCyYzyGkH3KzzCFcPDCcw+W1GKxA2C+SpfqPKYa1nr1RhRhdJYG/exAfpdgK6I0V3IMWow+
+ JithAUvMIsFDmYtWL7Kog2jreSi0Jte7bO4dGIALAqA4wIMVOECifAR
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Dickson Wu <dickson.wu@certik.com>
 
-These findings came from LLM-assisted source-code review while preparing
-the MT7620 PPE work. I have now compared two WE826-T2 RAM kernels with
-the same test-only trace points for hash bucket allocation and release,
-first with the three resource fixes reverted, then with them restored.
+In txtime-assist mode, find_entry_to_transmit() compares a packet's
+transmission time with the configured entry interval. A cycle can end
+an entry earlier, leaving a window shorter than the packet. The
+function still selects that entry, and get_packet_txtime() retries
+one cycle at a time while holding the qdisc lock. It never finds a
+window that fits.
 
-Without the fixes, both driver removal/rebind cycles left ppe0 in
-debugfs and logged a duplicate directory on rebind. In each cycle
-neither the old L2 bucket nor the cookie bucket was freed. With the
-fixes, each was freed once during removal, ppe0 disappeared, and both
-rebinds succeeded without the debugfs error. Network traffic resumed
-in both kernels. This tests single-PPE cleanup, not multiple PPEs or
-the total amount of leaked memory.
+The search also considers an entry starting exactly at the cycle end,
+even though the schedule restarts at its first entry there. Stop the
+search at the cycle boundary and compare the packet duration against
+the positive usable window. Keep the configured interval as a second
+limit: a cycle extension can make the computed window longer than the
+entry, and accepting a longer packet can cross an admin handover. A
+packet that fits no active entry takes the existing drop path.
 
-I also found that the allocation-failure rationale for patch 1/3 is
-incorrect on the current kernel. Since 2d22ecf6db1c
-("lib/rhashtable: guarantee initial hashtable allocation"),
-rhashtable_init() retries initial allocation with __GFP_NOFAIL.
-Its parameter checks cannot fail for mtk_flow_l2_ht_params as defined.
-I will drop patch 1 from the next revision.
+A link speed change can make the search and retry loop disagree if
+they compute the packet duration separately. Pass one duration from
+the caller so both checks use the same value.
 
-I will include the discovery method and the test scope in that revision.
+An unprivileged user can trigger the lockup in a user and network
+namespace with one packet.
 
-Best regards,
-Gleb
+A reproducer is available on request.
 
+This bug was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude).
 
-On Wed, 23 Dec 2026 08:55:27 +0000, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+Fixes: 4cfd5779bd6e ("taprio: Add support for txtime-assist mode")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v4:
+- Keep the original bounded usable-window fix and one-duration check.
+- Reject a nonpositive computed window before subtracting its endpoints.
+- Retain the configured entry interval as an upper bound when an extension
+  makes the computed window longer than the interval.
+- Remove the admin fallback and extended-oper-cycle probe. Their far-future
+  searches could run a very long retry loop and delay later packets sharing an
+  entry. The unpatched net tip already drops packets which fit only those
+  extended windows.
+- Leave the projected-candidate limitation in the review's third example as
+  it is on the unpatched tip; this patch does not add that path.
+- v3: https://lore.kernel.org/r/20261218-sched-taprio-txtime-v3-1-ab3d6f3adc4d@certik.com
+- v2: https://lore.kernel.org/r/20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com
+- v1: https://lore.kernel.org/r/20261205-sched-taprio2-v1-1-09c11317bcad@certik.com
+
+ net/sched/sch_taprio.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+index 9902a87c28fa..50788289e4c2 100644
+--- a/net/sched/sch_taprio.c
++++ b/net/sched/sch_taprio.c
+@@ -355,19 +355,18 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+ 						  ktime_t time,
+ 						  ktime_t *interval_start,
+ 						  ktime_t *interval_end,
++						  ktime_t packet_transmit_time,
+ 						  bool validate_interval)
+ {
+-	ktime_t curr_intv_start, curr_intv_end, cycle_end, packet_transmit_time;
++	ktime_t curr_intv_start, curr_intv_end, cycle_end;
+ 	ktime_t earliest_txtime = KTIME_MAX, txtime, cycle, transmit_end_time;
+ 	struct sched_entry *entry = NULL, *entry_found = NULL;
+-	struct taprio_sched *q = qdisc_priv(sch);
+ 	struct net_device *dev = qdisc_dev(sch);
+ 	bool entry_available = false;
+ 	s32 cycle_elapsed;
+ 	int tc, n;
+ 
+ 	tc = netdev_get_prio_tc_map(dev, skb->priority);
+-	packet_transmit_time = length_to_duration(q, qdisc_pkt_len(skb));
+ 
+ 	*interval_start = 0;
+ 	*interval_end = 0;
+@@ -385,11 +384,13 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+ 		curr_intv_end = get_interval_end_time(sched, admin, entry,
+ 						      curr_intv_start);
+ 
+-		if (ktime_after(curr_intv_start, cycle_end))
++		if (!ktime_before(curr_intv_start, cycle_end))
+ 			break;
+ 
+ 		if (!(entry->gate_mask & BIT(tc)) ||
+-		    packet_transmit_time > entry->interval)
++		    packet_transmit_time > entry->interval ||
++		    !ktime_after(curr_intv_end, curr_intv_start) ||
++		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
+ 			continue;
+ 
+ 		txtime = entry->next_txtime;
+@@ -437,7 +438,8 @@ static bool is_valid_interval(struct sk_buff *skb, struct Qdisc *sch)
+ 	admin = rcu_dereference(q->admin_sched);
+ 
+ 	entry = find_entry_to_transmit(skb, sch, sched, admin, skb->tstamp,
+-				       &interval_start, &interval_end, true);
++				       &interval_start, &interval_end,
++				       length_to_duration(q, qdisc_pkt_len(skb)), true);
+ 	rcu_read_unlock();
+ 
+ 	return entry;
+@@ -530,7 +532,7 @@ static long get_packet_txtime(struct sk_buff *skb, struct Qdisc *sch)
+ 		entry = find_entry_to_transmit(skb, sch, sched, admin,
+ 					       minimum_time,
+ 					       &interval_start, &interval_end,
+-					       false);
++					       packet_transmit_time, false);
+ 		if (!entry) {
+ 			txtime = 0;
+ 			goto done;
+-- 
+2.43.0
+
