@@ -1,125 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032046;
-	b=5RD5WSTjxaSAy8jy2WonStqEHouCbeDixNmoSNkY/aWfLH64a5Q6QRaQPxUiYeCdl2rg
-	 SvR3pdocBc38DpguCYyKu4mpJ+o+cKTzkPyPGyKpTR057WqPWsja5tQiPJHEwpS3P0pPA
-	 eaBljYfshJUag9b2yb0RHTamWBut5F4ct7Zu2pV++he5ED/K1dk9ZpfLjKPJ3YtgPofdy
-	 WnCC0lM5UugmIJQFnmaFDB0u6hOZOV90zz/7oNYR2V44o7BbRWVzjHxHv5wQWivAdZYiz
-	 8wHzWcFJHPcSVNpvxepLkcL2nkRNDWEBnyxSIVPwSyIHtUakVPxIf7R70SgLIOMosZA==
+	t=1798032093;
+	b=alKZlV+dXsih3g+wjfaHcnZN4XBks9+LaykWIkuzc6uZnPdoim3nFbfBUc4mkqi5Sxoe
+	 xI/CCfej0mQGt9fkcyllI2CSUcKkjuMhsSycar+NzBUaLHTBG8nDaGfyFG9bM76eW4Mu6
+	 Wd5pBzYY1WxY8mpH3Hw8rbXn7H/YA+2wmD4CifwYNp5+KKQfeJpaz7MMeiuWOHMR1KnHv
+	 KdZ8F51GIDXT1Tsi25wXudFG0erXcrFyaAzSyD99CxsCo31+Hcy+6vnU2OS0/uDYt59kg
+	 ENmZozARlcQcpWhHrRhUD4b9/1O2j9N0Z8sL1Xd9dJYvNIFvwRWLmT+YATUohYzQwdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032046;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qJhlDBE+DlLMhDG8for2ZV4dB3FycUNYtOceTML5Wx4=;
-	b=AcczCy6sc62BhiZqEsWtghEJeOJdUGi5OSZ5rE3Bss6+KMK6Dd3D6FI76BN3yWBAGe+R
-	 mPO3+Bv1xyc6mXVEmt9AqFBVQJs0ejEBqL4Bob6MEcZLKavGdGZnwnI3VkD2QQGHbj0gd
-	 ivSWhmBGdzBjTfHHpT6991XbhUeNndbHvqr3JCp+FFhvrRYJLZwY0AIpP7BgL11YxRFCF
-	 5KfSTWQYv80kAWDBDiX/RjpFSsHvIUHlD2h805SyO74dG6btuqW6VICTPYX54GfW1f6QY
-	 RBYdkwVzvXaP5P+m3gGb0deeaVgmLCzCIIkgUqx/6HMZbq+CWI8GulIQGW331EgXKsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032093;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uV30Z5jnStKIW5Qd22lXn8DB6zKIVatOzphUJeg+jto=;
+	b=SDv6NjDDJ9zg9l9vFjNkC90MVQ3FP1tX0m4vvgZTqlA26Tixy1fX5RqzuI+UUFoWN4w/
+	 leXlvtP5tYOYrekMBjaLR048czxfyY6uyv6jxOGqs9epyyDmADUeC/IO050m2oCg7dsDF
+	 5VbHU+RG8K4hOLyO8h8RGF8rqNUhuRYjBgfdt7T+qR2ICkU5GpH9gH4kb71DBa5aF/O2H
+	 mE0e95WyGUpGFQ6zRQQYizsVXAtLEG9Ou3q1NX7k6oiV+8z8FXR5RIhcZwKKtS+dRyYR2
+	 4zvNir4iTpYvxqU7lb0SZyAcqaEE19ubRn+LbX266gMdVxk3upb/qEopQzKV3NwVZCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EswosDDv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KVX2tMT9;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCrD6NIv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C94606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C94606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AE4606A31A;
+	Wed, 23 Dec 2026 13:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EswosDDv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KVX2tMT9
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCaSXx1459507
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:20:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=qJhlDBE+DlLMhDG8for2ZV4d
-	B3FycUNYtOceTML5Wx4=; b=EswosDDvkFOAvZx1owcettoQ16dDJeP3huQAZae1
-	xvV6L4RdyBkyctDqCf8nWkxrb0vSKQSeGDsgaAVNbP+5tvWubSo8RaU/Z7rPhZC4
-	Gti4pEd2s05Ml2Wy5vSFXc0S7HPVoAag3fpU17lXKDFGiP/5hvj6hRza2vXDjY5z
-	4ib/0RdqNH2w8cgKkc87EPLV6RcE46piW8Bvxsz8zXvirsC7xqtVHJZZqHmaj+r5
-	ctMqH5hpZSFEEZfMP2U1B1tdaXKy5F9PsOJWh72LL8fBn6ftYi7dEQHYpzbA2rJX
-	AC3zsDWlS5sLXb03KhYpfBNXT6sbFLLc2W9cH4iqXI1ajQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbceguy1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 13:20:45 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b075c37beso433235385a.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 05:20:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798032044; x=1798636844; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qJhlDBE+DlLMhDG8for2ZV4dB3FycUNYtOceTML5Wx4=;
-        b=KVX2tMT9JZwgNaAsMLeNSVtTGFopP7Z4W4jeOQmBBEj+bTLRKTciP8rXB7ezvOlVfJ
-         sgGiYTmVEj2p54U3S4VRg8t6aTFvU9st/bSgyLFgJQVlVrhKy8GwV7umj9ENqLqn0v/B
-         sA1W9nDa12ZBHscV3g5xvV12VxZlG2OjIZpG2eW4Q9eepk/5uxMOQo7WT6a5tAkpNr8F
-         Vr7OFVWVsmh+qcjmuv9cfspBHkV24DCFyq+cTkIFCH0bdtDappVdftHf7Ke9geiYvhUj
-         2IeYZtjFJy1wfzxFv8Qn2YbkaG1PT6srT8YZdaq+Acw5aPWtVkMUASlWXxWKB/9fqdp4
-         xLpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032044; x=1798636844;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qJhlDBE+DlLMhDG8for2ZV4dB3FycUNYtOceTML5Wx4=;
-        b=CUaBnnCoTSqRnwsRKkUQXiMgtyR0VKYufTZaJcg/WLTTp3uxnPVce7KkV109ovfJVW
-         kU2DIKqzRtEYKKdpaU4svFk7615K7+gCVtP/n+jw7rWWxs4V2W5V3a+jOtYsPsVTKDv7
-         ObvD3lD191D5mR2bIzVCOfw7u680C8CyFR9oKs+SkwkBp5uDuL9O6ELIW44DFsYs1ypl
-         TlUrZT+oAhfGy4uUEVQOb20D+Bcb9ofd+rP59SUIvMQXj/5f38N45PzPZH7WsJtJ/FUM
-         B8afEtqA5HnlWzbmGySExOkhsUEOe+v7q17gqxjskvZZIycHMye9NHTVpu1/Pg7ZNsr/
-         rL/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGNlXbieIOqaT2ayoRIN42mslRisWRMvYTRJYGLV9qsUGZenmrdjVxfLPcYCqwg/OfCFekdhCM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2jdLob2lcgH5fxOHhYyGGGTF2nNCpeJ8X1nXxatK2hsFEy7Ym
-	/SL4HasyoZjP8PkxG7IGYIs5ldom3oLR3XOUTyRvUee5XEeJpVuwJU4frfoOOVBgpKwrg42yrna
-	DmGRjnwYVOhdIiUi8PjCV2+09DrSE4WIACj5nheKHm2ZurBcDIRGYcHjy0eC7pHQasZQ=
-X-Gm-Gg: AZFdTZccT1Z6Kc8zsQKtf3+tL+I/5CuAWMN6zY2c6/o27/KYMVGLWg3VdAN7IME59SQ
-	VlkDEiEyOt+BTj/Vhb7V0Oaee7MRhCqclLHUXzFdK9rTq58sCGcxIiZczk1dN3EiVQ/p5v5Bx5p
-	iizpywy1yN3uS8VFcM9Xl4Utm+MBalHmk9rmW1x/meXuqYhTNa45WMIgMTEEzO0pOsINmjOYB+r
-	dNfyZr2/3ZZLAxcMa7/B4HGJs4kIAdwAeq/IgPWt0BElOo8+am+fkAgnaYKSrHPD/8HahbyYr9x
-	kAngVKUw50sfsFw/0KfGkSTMQHBfZKRhrx7pPtA2aYBpdHTjzspkUC/uNfm/mhcO63mH4UzJhDO
-	v6hH5RJsVafzRNLqJO2puq1iiAhjP/xb4aIMhE8sVHhBdM7GCEsWFJY8cBy6jWz4UPNcmsdjQeH
-	8=
-X-Received: by 2002:a05:620a:430b:b0:94e:54ca:2d4d with SMTP id af79cd13be357-9562d36e0b7mr762509885a.76.1798032043824;
-        Wed, 23 Dec 2026 05:20:43 -0800 (PST)
-X-Received: by 2002:a05:620a:430b:b0:94e:54ca:2d4d with SMTP id af79cd13be357-9562d36e0b7mr762504685a.76.1798032043208;
-        Wed, 23 Dec 2026 05:20:43 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm191325105e9.13.2026.12.23.05.20.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:20:42 -0800 (PST)
-Date: Wed, 23 Dec 2026 14:20:41 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-Cc: "maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-        "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-        "davem@davemloft.net" <davem@davemloft.net>,
-        "edumazet@kernel.org" <edumazet@kernel.org>,
-        Jakub Kicinski <kuba@kernel.org>,
-        "pabeni@redhat.com" <pabeni@redhat.com>,
-        "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-        Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
-        Rohan G Thomas <rohan.g.thomas@altera.com>,
-        Jakub Raczynski <j.raczynski@samsung.com>,
-        "mcoquelin.stm32@gmail.com" <mcoquelin.stm32@gmail.com>,
-        "alexandre.torgue@foss.st.com" <alexandre.torgue@foss.st.com>
-Subject: Re: [PATCH net] net: stmmac: reset the flow action before parsing it
-Message-ID: <ayvKqYklJFWbMaWs@lore-desk>
-References: <MA0PR01MB9217AA53B80DEE7EFAA09B3DFD27A@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCrD6NIv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84FE51F000D9;
+	Wed, 23 Dec 2026 13:21:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798032093;
+	bh=uV30Z5jnStKIW5Qd22lXn8DB6zKIVatOzphUJeg+jto=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mCrD6NIv3WLl6qi32k9JIuZzZwq1iEOl24fykqlQtWbNqagplARW7JndriZuEI/8A
+	 yypj6yJkGmoNbZn+LBoLDLdTgCAiwn3I3v2moSiYt54uHEkKv3RlJr+CjRKm+1ddlf
+	 c6wBd7ROFWDGLhmdSg4MJ3RtSNomwjRRB+5XFpT1a0w1mOlo5E4V7PgL+HSieSLWxt
+	 TseYkwyOZ1lFNPVLOz3/grQWs1ZPSoT7vo8p2f074u72vx35/X98TegkfY6Qe8jkDd
+	 Uqb8lWXbUWUK+JNmsDmS5F21SC1PyN9K47CQDu+X/etAqJ90ZiHWnQWnK1sDObIeQC
+	 ioP4/BtkJaHmQ==
+Subject:
+ Re: [PATCH net 2/2] selftests: forwarding: add a fraglist GRO forwarding test
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ willemdebruijn.kernel@gmail.com, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ steffen.klassert@secunet.com, nbd@nbd.name, kuniyu@google.com,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 13:21:32 +0000
+Message-ID: <179803209205.179043.7912706551817374718@kernel.org>
+In-Reply-To: <c538ba8ee13bd17404fa735a66f109bf7c5f3f40.1797599766.git.julius@bairaktaris.de>
+References: <c538ba8ee13bd17404fa735a66f109bf7c5f3f40.1797599766.git.julius@bairaktaris.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -129,110 +66,372 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="1ov/CL4M8AtqW/pB"
-Content-Disposition: inline
-In-Reply-To: <MA0PR01MB9217AA53B80DEE7EFAA09B3DFD27A@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-X-Authority-Analysis: v=2.4 cv=Jb0pPkKV c=1 sm=1 tr=0 ts=6b2bcaad cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=XLvKn1FcAAAA:8
- a=EUspDBNiAAAA:8 a=Vm7TwTYnXN1wSjx7t1IA:9 a=CjuIK1q_8ugA:10
- a=Tf4lLEZhkH9YqKtwH9wA:9 a=IoWCM6iH3mJn3m4BftBB:22 a=dHlOxnuW44bjfRMq0w86:22
-X-Proofpoint-ORIG-GUID: r7153FUXXPuJqLc8nYowq2dlvioZx8Rp
-X-Proofpoint-GUID: r7153FUXXPuJqLc8nYowq2dlvioZx8Rp
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1MCBTYWx0ZWRfX3syuCidfeark
- Pj7T1rKyRr04W2oAMLB6qzyQGYLUlRGMwpPbh637EKBwUMarx6JR3XwsJIe5gsnZ4TY2BfJAJW4
- JeJtKPRvlhkwv8/dd2QHoI9QY3IFwq4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1MCBTYWx0ZWRfX5W3kAVYoFlfT
- dRk+7XvdB/+/HXOxLGQBGP5W+UXfihZbFcfl2bEtaWtnNlsuAKEjxdlUqKdaiaRYwuVSTN7xc3h
- ozt1eeUjS77iFsUqUdgp/1CBTwv41uXq2TeVLXH+Jeop+mZOi7mN98eg4W/DcZ0iPfoSqcGpQZ0
- nRy1zUulENW88VuOEs11LIc73l3rtnGIkydTjAaar7A+lJLF8IZvshT3xH923yEHfIYa4c7wZXw
- By2CoKtGqpoxmYtFOgKy5klMvyzuIxSUrF8DfgGFfk6y//p0PHUVuzt7hsI2TZCMdWFhznJmgrF
- sl3uR8ymq0CcT3KXWpRp+N7rxeKZVe6VoC6n/7lmEq82547SCL7gy/pvItRerlifK/JAztLjJ+l
- cTfHUngXzvFUrlEponZAjKcqG9I5FhK5YtZo5qnZLlNdLYimbas0PQQAYZSkpRsU92l0z3v3gFO
- ilYI+dHlyTSYb1LVt5A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 phishscore=0 spamscore=0 priorityscore=1501
- suspectscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230050
 
---1ov/CL4M8AtqW/pB
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
 
-> tc_parse_flow_actions() only sets STMMAC_FLOW_ACTION_DROP in
-> entry->action and never clears it. Since commit 5536d7c84363 ("net:
-> stmmac: fix l3l4 filter rejecting unsupported offload requests"),
-> tc_add_flow() returns early when tc_add_basic_flow() rejects a drop
-> rule, e.g. ICMP or IPv6, leaving the parsed DROP on the free entry. The
-> next L3/L4 rule in that entry then gets the inverse match bits, even
-> with "action pass". Without skip_sw the rejection is not reported.
->=20
-> Reset entry->action before parsing the actions.
->=20
-> Found by an AI code review agent. Reproduced without instrumentation
-> on an ADSP-SC598 EZ-KIT (snps,dwmac-5.20), with eth0 up, hw-tc-offload
-> on and an ingress qdisc:
->=20
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->           ip_proto icmp action drop              # rejected
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->           ip_proto udp dst_port 5001 action pass
->=20
-> devmem then shows GMAC_L3L4_CTRL(0) =3D 0x00310000 (L4DPIM0 set, as for a
-> drop rule), and 0x00110000 with this patch. "ethtool -t" passes as before.
-> Kernel selftests were not run.
->=20
-> Fixes: 5536d7c84363 ("net: stmmac: fix l3l4 filter rejecting unsupported =
-offload requests")
-> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+Critical: 0 · High: 0 · Medium: 2 · Low: 7
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> ---
-> Also checked with an IPv6 rule, without skip_sw, with an L3 rule and on
-> the second filter entry. Traffic through a pass rule and XGMAC were not
-> tested.
->=20
->  drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c | 2 ++
->  1 file changed, 2 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c b/drivers/ne=
-t/ethernet/stmicro/stmmac/stmmac_tc.c
-> index 5df6ef1dd438..b1124fad3939 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-> @@ -424,6 +424,8 @@ static int tc_parse_flow_actions(struct stmmac_priv *=
-priv,
->  	struct flow_action_entry *act;
->  	int i;
-> =20
-> +	entry->action =3D 0;
+- [Medium] For the TCP subtests, the check that the router forwarded
+  fraglist GRO packets cannot tell fraglist GRO from ordinary TCP GRO.
+- [Medium] selftests/net/forwarding: ignored sender exit status in
+  fraglist_ttl_check()
+- [Low] The TCP subtests depend on the system's default TTL and hop limit
+  being 64, but the test never sets or checks them.
+- [Low] The test silently assumes veth offload defaults.
+- [Low] feature_set() saves and restores the legacy aggregate flag `tcp-
+  segmentation-offload`, which does not return $h1 to its exact original…
+- [Low] tcp_stream() starts the socat listener in the background (`ip vrf
+  exec "v$h2" socat -u "$listen:$PORT,reuseaddr" OPEN:/dev/null &`).
+- [Low] fraglist_ttl_check() computes the router's forwarded-skb count
+  from namespace-wide SNMP counters: IPv4 ForwDatagrams (column 7 of…
+- [Low] The readiness check in tcp_stream() is not specific to the
+  listener it just started.
+- [Low] The test passes vacuously when the router ports route in
+  hardware.
+
+--
+
+selftests: forwarding: add a fraglist GRO forwarding test
+
+This adds a forwarding selftest for UDP and TCP over IPv4 and IPv6,
+unicast and multicast. Traffic goes through a router with rx-gro-list on
+the ingress port and software segmentation on the egress port. The test
+checks the TTL or hop limit of every segment that reaches the receiver.
+It also compares the router's forwarded datagram counter with the
+packets received, to confirm that fraglist GRO packets were forwarded.
+
+> diff --git a/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh b/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
+> new file mode 100755
+> index 0000000000000..5b9173f4d932c
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
+> @@ -0,0 +1,334 @@
+
+[ ... ]
+
+> +router_create()
+> +{
+
+[ ... ]
+
+> +	# Chain the packets of a flow into one fraglist GRO packet. The flush
+> +	# timeout keeps GRO from flushing after each NAPI poll, so packets
+> +	# sent one at a time are chained as well.
+> +	feature_set "$rp1" generic-receive-offload on
+> +	feature_set "$rp1" rx-gro-list on
+> +	flush_timeout_set "$rp1" 1000000
 > +
->  	if (!flow_action_has_entries(action))
->  		return -EINVAL;
-> =20
->=20
-> base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
-> --=20
-> 2.53.0
->=20
+> +	# Segment the fraglist GRO packet in software on the way out.
+> +	feature_set "$rp2" tx-gso-list off
+> +}
 
---1ov/CL4M8AtqW/pB
-Content-Type: application/pgp-signature; name=signature.asc
+[Severity: Low]
 
------BEGIN PGP SIGNATURE-----
+This setup relies on veth defaults: veth_newlink() calls
+veth_disable_gro() on both peers. rx-gro-hw on $rp1 and GRO on $h2 stay
+at the driver defaults.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayvKqQAKCRA6cBh0uS2t
-rFr5AP9o0E0OgqOS/Nq7Omp7jGwMRWb3FGzmujaqhsyRytjk/AEAgTLgrHuL0SmB
-3D5G0MBqOK58PVeM31XbG3ntXqULyQI=
-=cI+2
------END PGP SIGNATURE-----
+With physical loopback NICs in NETIFS, two things can go wrong.
 
---1ov/CL4M8AtqW/pB--
+If $rp1 has hardware GRO on, the NIC delivers GSO skbs. Enabling
+forwarding only disables LRO, not GRO_HW. In that case
+tcp4_check_fraglist_gro() and tcp6_check_fraglist_gro() set this to
+false:
+
+    NAPI_GRO_CB(skb)->is_flist = !sk && !skb_is_gso(skb);
+
+Regular TCP GRO is then used. The forwarded counter still drops below
+the segment count, so wouldn't the TCP subtests pass without exercising
+fraglist?
+
+If $h2 has GRO on, the flower filters on $h2 ingress run after GRO has
+aggregated the locally terminated TCP flow. good and bad then count
+aggregates, not the segments that left the router. Can that make
+((fwd - rev < good + bad)) fail spuriously?
+
+Could feature_set also be called for rx-gro-hw off on $rp1 and
+generic-receive-offload off on $h2?
+
+[ ... ]
+
+> +fwd_datagrams()
+> +{
+> +	local family=$1
+> +
+> +	if [[ $family == 4 ]]; then
+> +		awk '/^Ip: [0-9]/ { print $7 }' /proc/net/snmp
+> +	else
+> +		awk '$1 == "Ip6OutForwDatagrams" { print $2 }' /proc/net/snmp6
+> +	fi
+> +}
+
+[Severity: Low]
+
+These are namespace-wide SNMP counters. Forwarding selftests usually run
+in init_net, and forwarding_enable() turns on forwarding for the whole
+namespace.
+
+Can unrelated forwarded traffic during the snapshot window in
+fraglist_ttl_check() push fwd above good + bad? The window is the sender
+runtime plus sleep 1.
+
+For UDP, good + bad is about 1000. With working fraglist GRO, the test
+itself adds only a few dozen skbs. Roughly 1k packets/s of other
+forwarded traffic would make the check fail with "No fraglist GRO packet
+was forwarded" even though the kernel behaved correctly.
+
+The tc counters are flow-scoped by flower, so this counter is the only
+input that is not isolated. Counting forwarded skbs with a flow-scoped
+filter on $rp2 egress would remove the dependency.
+
+> +
+> +# fraglist_ttl_check <4|6> <udp|tcp> <destination> <description> <sender...>
+> +fraglist_ttl_check()
+> +{
+
+[ ... ]
+
+> +	fwd=$(fwd_datagrams "$family")
+> +	"$@"
+> +	sleep 1
+> +	fwd=$(($(fwd_datagrams "$family") - fwd))
+> +
+> +	good=$(tc_rule_handle_stats_get "dev $h2 ingress" 101)
+> +	bad=$(tc_rule_handle_stats_get "dev $h2 ingress" 102)
+> +	rev=$(tc_rule_handle_stats_get "dev $h1 ingress" 103)
+> +
+> +	((good + bad > 0))
+> +	check_err $? "No packet was forwarded"
+> +	((fwd - rev < good + bad))
+> +	check_err $? "No fraglist GRO packet was forwarded"
+
+[Severity: Medium]
+Is the exit status of the sender meant to be dropped here?
+
+tcp_stream() returns 1 when busywait never sees the listener and when
+the client socat fails. Otherwise it returns the status of wait "$pid"
+for the server socat. mz_udp() returns the status of mausezahn.
+
+fraglist_ttl_check() runs the sender and then calls sleep 1 right
+away. That status is lost before anything passes it to check_err.
+
+This matters most for the TCP subtests. Suppose the connection is reset
+or the client socat exits partway through the 4000000 byte transfer.
+That could happen because of a bug in the fraglist GRO or segmentation
+path that this test is meant to catch.
+
+The segments that crossed the router before the failure can still
+satisfy all three checks: good + bad is non-zero, fwd - rev is below
+good + bad, and bad is 0. The subtest then reports [OK] for a transfer
+that never completed.
+
+When the sender fails before anything is sent, the subtest does fail.
+It fails only with "No packet was forwarded", after an extra second of
+sleep. The real cause is not reported, for example a listener that
+never came up or a client that could not connect.
+
+Could the status be saved right after the sender runs and checked
+with check_err, with a message that points at the sender?
+
+[Severity: Medium]
+
+For the TCP subtests, can this check tell fraglist GRO apart from
+ordinary TCP GRO?
+
+ip_forward(), ip6_forward(), ipmr and ip6mr each bump
+IPSTATS_MIB_OUTFORWDATAGRAMS once per skb. So this only shows that some
+multi-segment skb was forwarded, whatever its GSO type.
+
+For UDP that is enough. udp_gro_receive() aggregates forwarded flows only
+when is_flist is set or NETIF_F_GRO_UDP_FWD is on, and the test does not
+enable the latter.
+
+For TCP, GRO aggregates forwarded flows as soon as
+generic-receive-offload is on, and router_create() turns it on.
+tcp4_check_fraglist_gro() and tcp6_check_fraglist_gro() fall back to
+regular GRO whenever this is false, for example when the arriving skb is
+already GSO:
+
+    NAPI_GRO_CB(skb)->is_flist = !sk && !skb_is_gso(skb);
+
+A plain SKB_GSO_TCPV4/6 packet is then segmented by skb_segment(), which
+copies the head's decremented TTL into every segment. So ((bad == 0))
+holds even without the inet_gso_segment()/ipv6_gso_segment() fix this
+test is meant to cover.
+
+Also, feature_set() ignores the exit status of this command and never
+reads the feature back:
+
+    ethtool -K "$dev" "$feature" "$val"
+
+Nothing confirms that rx-gro-list was enabled on $rp1 or that
+tx-gso-list was disabled on $rp2.
+
+On the default veth topology the TCP cases do take the fraglist path.
+The socket lookup fails because the listener is bound to v$h2 and iif is
+$rp1, and the segments arrive non-GSO. If that stops being true, though,
+the TCP subtests would still print "fraglist GRO forwarding: ... [OK]".
+
+The commit message says:
+
+  "The test also checks that the router forwarded fraglist GRO packets"
+
+Could the test use a signal that only fraglist produces? Two options are
+verifying the features after setting them, or comparing against a
+baseline run with rx-gro-list off.
+
+[Severity: Low]
+
+What happens here when the router ports are switch ASIC ports with L3
+offload, which forwarding.config supports?
+
+The ASIC routes the traffic and decrements the TTL itself, for both the
+unicast routes and the mroutes installed via mc_cli. napi_gro_receive()
+and fraglist chaining never run. That leaves fwd and rev near 0, good
+near PKTS and bad at 0.
+
+All three checks then hold (0 < PKTS), and each subtest reports [OK]
+without exercising fraglist GRO or segmentation.
+
+Should this also require fwd - rev > 0? Right now "the kernel forwarded
+nothing" is treated the same as "the kernel aggregated".
+
+> +	((bad == 0))
+> +	check_err $? "$bad of $((good + bad)) segments kept their TTL"
+
+[ ... ]
+
+> +tcp_listening()
+> +{
+> +	ss -Hltn "sport = :$PORT" | grep -q LISTEN
+> +}
+
+[Severity: Low]
+
+Does this readiness check match only the listener that tcp_stream() just
+started?
+
+It matches any TCP listener on port 5000 in the namespace. Suppose a
+listener bound to another device or VRF already exists, for example an
+orphaned socat from an interrupted earlier run that is still bound to a
+deleted VRF ifindex. busywait then returns immediately, and the client
+can connect before the new server has called listen().
+
+With the default tcp_l3mdev_accept=0, H2 answers the SYN with a RST, the
+client fails, and tcp_stream() returns 1.
+
+fraglist_ttl_check() ignores the return status of the sender:
+
+    "$@"
+
+So the subtest fails in the counter checks, typically with "No fraglist
+GRO packet was forwarded", with no hint of the real cause. If the stale
+listener is unbound, the VRF socat bind fails with EADDRINUSE, and that
+cause is hidden the same way.
+
+Could ss be filtered by the VRF device (for example dev v$h2), and could
+the sender's exit status be propagated?
+
+> +
+> +tcp_stream()
+> +{
+
+[ ... ]
+
+> +	ip vrf exec "v$h2" socat -u "$listen:$PORT,reuseaddr" OPEN:/dev/null &
+> +	pid=$!
+
+[Severity: Low]
+
+Should this background listener be registered with defer, for example
+defer kill_process "$pid"?
+
+tcp_stream() only kills or reaps it on its own paths: busywait failure,
+client failure, or wait "$pid". In non-interactive shells, bash ignores
+SIGINT and SIGQUIT for asynchronous commands. The run can be interrupted
+while tcp_stream() is active, for example by Ctrl-C, a kselftest timeout
+SIGTERM, or a hung client being killed. In that case
+cleanup()->defer_scopes_cleanup() tears down the VRFs but leaves socat
+listening on port 5000.
+
+Other daemons in this framework, such as the one started by
+adf_mcd_start, are tied to defer cleanup. A leftover listener would also
+satisfy tcp_listening() in later runs.
+
+> +	if ! busywait "$BUSYWAIT_TIMEOUT" tcp_listening; then
+> +		kill_process "$pid"
+> +		return 1
+> +	fi
+> +	# The segments of H1's GSO packets reach the router back to back.
+> +	if ! head -c 4000000 /dev/zero | \
+> +	     ip vrf exec "v$h1" socat -u STDIN "$connect"; then
+
+[Severity: Low]
+
+Do the TCP subtests depend on the system default TTL and hop limit being
+64?
+
+The UDP sender passes ttl=$TTL or hop=$TTL to mausezahn. This socat
+client instead uses net.ipv4.ip_default_ttl and the IPv6 hop_limit of
+the egress device, and the script sets neither. The good counter in
+fraglist_ttl_check() matches only:
+
+    ip_ttl $((TTL - 1)) action pass
+
+On a host with, say, ip_default_ttl=128, every TCP segment would hit
+filter 102. The subtest would then fail with "N of N segments kept their
+TTL", which blames the kernel rather than the environment.
+
+Would pinning the sysctls with sysctl_set and defer, or passing socat's
+ttl and ipv6-unicast-hops options, avoid this?
+
+> +		kill_process "$pid"
+> +		return 1
+> +	fi
+> +	wait "$pid"
+> +}
+> +
+> +tcp4_unicast()
+> +{
+> +	feature_set "$h1" tcp-segmentation-offload off
+
+[Severity: Low]
+
+Does the deferred restore put $h1 back in its original state? The same
+question applies to tcp6_unicast().
+
+tcp-segmentation-offload is the legacy aggregate flag. For
+ETHTOOL_GTSO/ETHTOOL_STSO, ethtool_get_feature_mask() returns
+NETIF_F_ALL_TSO. The flag reads "on" if any TSO bit is set, and setting
+it "on" enables every changeable TSO sub-feature.
+
+register_netdevice() makes NETIF_F_TSO_MANGLEID changeable but leaves it
+off:
+
+    if (dev->hw_features & NETIF_F_TSO)
+        dev->hw_features |= NETIF_F_TSO_MANGLEID;
+
+Take a physical NIC that starts with TSO on and
+tx-tcp-mangleid-segmentation off. The deferred "ethtool -K $h1
+tcp-segmentation-offload on" would also turn on
+tx-tcp-mangleid-segmentation. veth enables all of NETIF_F_GSO_SOFTWARE
+by default, so it is not affected.
+
+Could the individual tx-tcp*-segmentation features be saved and restored
+instead?
+
+> +	fraglist_ttl_check 4 tcp 198.51.100.2 "TCP IPv4 unicast" \
+> +		tcp_stream 4 198.51.100.2
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797599766.git.julius%40bairaktaris.de
