@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028050;
-	b=IFqVcpXX1a2aFFoeag/0OxWCzPyBjYdBTGlDlGs+5YrXOn8WWltyY088q4JLVB88rYLw
-	 RiUTmKmFi6EiYMUgbmJNu+m8HKiN83Rn1ZQb/MPyx0aJ17oNe5FGphsrtQVPyoYcogjj0
-	 dDAkvcQSbG2CWFW92CFE3uAfh94wwzbf12BOk1M/XCkRe+jNdngfx/wTMwDe6VLNa2ieP
-	 z2ST161eb5PIWenHoXdr8w+hK7SJYKPzCmQGB3ZUcx8drQwbRZ+ofeERB0gy0juRYw2FK
-	 KeZ0XOS7XSqGTJfaj8dKQ61tK7ckrRcfXyZcZllcep4ta+eAx843FfhtwOgsVbG/M2Q==
+	t=1798028120;
+	b=KcktqCfLbp/50zouNqlqvBkkPLnWobyygLjzVEYF0gTmbVYFHTiGdiwSPLxFO5d+G3dx
+	 anbXRKjsC7GIy4EzD7+cfLQ1y/mKpKpQ0t8sUJZS4SPYvFl7SHYHm5clkFrTHrHshm6lk
+	 5gOmUu/KqUJRCjvtGGY8CE4MrIC3D15DpCtgMJCbIHFSjhefkeThWcr7rBSuv2LaaDCdJ
+	 5eaFrBfWsa61XRIpoNhHlGEIL+Aw9K6TE1kdO2AjG5exIAN00ED5ZAjO7f5BLPl8llRV6
+	 MT/aRv5aur4Kg3dX+df28lVzDCmt3khWLTwfRyN3LUXPmCcEO72omPj8C/KsaX0O5Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028050;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KEnVhlMhRr93qdW+Fjdj6OX1klf+oGqufstpPct76t8=;
-	b=zV2MoWVkgkpJ8vI7kZpUwrpgH63OHBzZm9Ac3iBiS8ikZOsDNZM8KxkWnu0Hfyoj8fF+
-	 /1crdwoBoS+273+lGTMwmle0Tu1L8ZzYynS5qeFvkpePyAcNIrCSMCVjwcMsT/lT/1ltt
-	 l0XipAcoxlgs/sAQBvmWJ7W6t5W1W7DZuhT7XnBPasV7dakXqapp5yJl/EgFzjV1821PQ
-	 wguhIZM5qrzpKt0fQiVgFik9u8vrCqJKQYBVZ6CGihJv/MwaW5F+o+PuXPcUjRYKqvk38
-	 13ILQ3QmlFnZCzOBmiIVrz53DA3Fjuj8vsLfPcVfFyNh8cOxqXNI3H/0S2B+1HIAxXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028120;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WMxxprr6Z9VWLeJtMynZED75fvPnf7uv1COjgiQwidc=;
+	b=fcksPdz3TjYOK0/ZRH7Myx8Z4pE51s1MK0eXv6SwbC0FCObsTheKw1w5JaI27vtaoH9F
+	 mlEQPJTB6lqxhIG0kfXJVRT9G3g3/KPVsglV/G6ttQmUuIfWiV928sl/dBm9biXLOMVQ+
+	 O7GbqqLcgDJQXLyRjEmiKzHJFPsba1NeZKtN615pz5EU2RLhsijV3OdISW6WL5yvbMXfB
+	 h4wHZ3Ily03JUcFqC24dSD6GSLG+owfyzYcZCMGDBQBBumVz49X+YHH0vNb1D400RzXLK
+	 yvq1Ss4HWlLLqcwh7K3vjCyGk8laYy1CBMy0o6cgD6ohGfmWGalEpMKugczV/xMqlGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nebusec.ai;
-	spf=pass smtp.mailfrom=nebusec.ai;
-	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b="t/9n7sB3";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SknZ3JgN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E6B606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E6B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BEC606A31F;
+	Wed, 23 Dec 2026 12:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=t/9n7sB3
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab58f2d41so4078207eec.0
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:14:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nebusec.ai; s=google; t=1798028049; x=1798632849; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KEnVhlMhRr93qdW+Fjdj6OX1klf+oGqufstpPct76t8=;
-        b=t/9n7sB3QSQjOORa3Azw1fqrggDWVaJeQIl+CTDRts4ZMObkzH14VzYRO3T0Vh+dIe
-         xpJ0xdv13uuhFE9QfIPvpiAHMzriiGTrrFt1y9fKHiYWydOVAK8rbP44LW68/G7pfLw9
-         NkBPjf1ootfGEYrbf21CSR1Tlzfg2Eal4BIXquaMz9H5wuJVITvLEZ3RzngC6KKUOzxC
-         8PgkW+PhNFIvNvkr2DJX04EtoXhrZk8zwaJfwaPClGUTskr698pg+nrNdh7O8fB8dvUf
-         TTBvcbWLcFe9C5SUcGuzkWa9EEuwNhxVAGJL3D4yrwcWoNZql06YIC/mSTRVU4WiXIwM
-         cOHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028049; x=1798632849;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KEnVhlMhRr93qdW+Fjdj6OX1klf+oGqufstpPct76t8=;
-        b=1PlVXYd6xk41KgPFonHOVxBGYw3Z7VtocXVknckZsWNi4L5kOAls8JRUzVbXHxfdhY
-         KjycbQFTa/yjI8JooCOvF5Zs98ybHGAby0+BTufJmNsz29jwA2ga5GYqE4lOpeyhEU1U
-         L7MdeKKO4pZB8Nn66XRv4YiplBfuTtQWWFPgRkg/hq5Mm5sVnuoT421RA5gQrJZSq9t6
-         IsIGX89G7XKTIVC/JXlq+VY3E+I2m0MUvkhLrNlPPKnCtenUil+Q6zB4Rtdi1Fly5IxG
-         5e5bIbDr4Kj9WqRNEAr3s1dNmHF7gdVsmWb86u0cQ7V7Sx9BE4ciB+bebGCiFPEreRw4
-         Hucw==
-X-Gm-Message-State: AB4q+uEsi6fhSl9Aa8F/x7ewC4W7469YXeEA1cB7GUl6IWprz8sQT/TE
-	wIN7692CIS1CsGQvpcBsnc7CFY4BUnUkLVWzRNEJXHOOV1p2w0EKvXVJFMdwxR10diY4zrmqxNi
-	ih+xr6Q==
-X-Gm-Gg: AZFdTZdBin2pi2I0Q//dmCwujowGoboKLl9u8mS6A4aq5/dofd7ljg8Gjokefib2NZg
-	eCHCxMv/WagxsC3JrcvJEveuZ3G7xxH7iJqr5/XZyhOXe+Ga+1dIq5hdhdmR+rzWhTGbvJaZOKl
-	Z8m+mhQGuTJAxLH1uLVQG6fgQn094yUQZWpqnTjqImSfZcxATG5BYrlOcoRzpJugPYZ8rEdB4t2
-	mlY/QFFp05/zGFv5Fa0QtZb5TxLWUobZ8jKysGtEKffAfL3DkEjlIZW/9SXQGRhIVzrisXAUhIQ
-	WDlwnGAOd1MMOVRpBbDXAdTFOM8qzkKKaqmVS9pxI288Nve5AG3qnBorKWTD5cK8isAl+otzun+
-	5GN1TMZW9YiZnYtpWxaJqbiJhrLX7+VORoUC9yNpuE3vJ/RqzFTvj4Vcg/13jzvca7YVIUsQapB
-	RZ+bVdVybCU6EFpMlS+FBIg+YRfPnGu/ajrujhpzTeiwwTDjJlKeyE8XXr2i8nzTS2Fn6WhYD1x
-	CTCX8ELq5KeXiew71KVGdtQ15RtMgj/n83EJNx/KslLuBbbevZol1hlB2ulIVvJE0x9j5rkUFco
-	CQMRQLkDDYk7oRdOIGutXGtPOxdnGJYNFg17UAS2urgEuqhXlF0MX/R/SQg=
-X-Received: by 2002:a05:693c:2211:10b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-38b2790ab01mr5128236eec.20.1798028048954;
-        Wed, 23 Dec 2026 04:14:08 -0800 (PST)
-Received: from enjou-Legion-Y7000P-2019 ([155.94.157.51])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm6419950eec.16.2026.12.23.04.14.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:14:08 -0800 (PST)
-From: Ren Wei <weir@nebusec.ai>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	code@timstallard.me.uk,
-	vega@nebusec.ai,
-	zzyy19904204639@163.com,
-	weir@nebusec.ai
-Subject: [PATCH net 1/1] ipv6: icmp: set selectors before preferred source lookup
-Date: Wed, 23 Dec 2026 20:13:57 +0800
-Message-ID: <3399b09dad4771fa705c6b8488e78dfe7bcfb990.1797827831.git.zzyy19904204639@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797827831.git.zzyy19904204639@163.com>
-References: <cover.1797827831.git.zzyy19904204639@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SknZ3JgN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AA481F000D9;
+	Wed, 23 Dec 2026 12:15:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798028120;
+	bh=WMxxprr6Z9VWLeJtMynZED75fvPnf7uv1COjgiQwidc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SknZ3JgNMxW6V2YEtmw5GWEINEP7XzwvCuyqg0TH8ti1w4E/qmlVgv8WM95Wrq02j
+	 C8pAukxDTslqA6gLOdQtbTfyBJ0NX6rXlVZefJAzlemve7VMSakQVggP0TmhtwYwkY
+	 tcnD0+Tkm1zQqgKYe81aO4SCkx8O6/tdalQJMOoH5O6nV4O2zHaLABN05HQrQ7KB8W
+	 r/hdXKDRxZPsoRE0n7TS/fWtOUrHEpN00J9/79920lX/WJw2y+mOIaItYQHWRAm+Nt
+	 5kxlucEucObeY/r0AUt2ljvREWYHmRRjqPzlqQ/6KiEsz08AY01cBtYL0LbVdTb01j
+	 d49paz1FYOIDg==
+Subject: Re: [PATCH net v6] net/rds: fix FRMR use-after-free of the QP and
+ cm_id at shutdown
+From: netdev-bot+sashiko@kernel.org
+To: piyus@presceralabs.ai
+Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
+ rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
+ linux-kernel@vger.kernel.org, kapil@presceralabs.ai, jgg@ziepe.ca,
+ leon@kernel.org
+Date: Wed, 23 Dec 2026 12:15:18 +0000
+Message-ID: <179802811866.179043.3761136736127896438@kernel.org>
+In-Reply-To: <20261220091249.1574794-1-piyus@presceralabs.ai>
+References: <20261220091249.1574794-1-piyus@presceralabs.ai>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,140 +66,253 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Darong Lu <zzyy19904204639@163.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-To: dsahern@kernel.org
-Cc: idosch@nvidia.com,
-    davem@davemloft.net,
-    edumazet@kernel.org,
-    kuba@kernel.org,
-    pabeni@redhat.com,
-    horms@kernel.org,
-    netdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org
+Critical: 0 · High: 0 (2) · Medium: 1 (1) · Low: 0
 
-icmp6_send() probes for a route preferred source before it has populated
-the flow with the reply mark, output interface, UID, flow label, ICMP type,
-and ICMP code. In an L3 master setup this can inspect the wrong routing
-table and then pin an ingress-domain source in fl6.saddr. The later lookup
-cannot replace that explicit address, so ICMPv6 errors can be sent with a
-source from the wrong routing domain.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Populate all routing selectors before probing for a preferred source. Compute
-the multipath hash from the original skb before source fallback, and mark it
-valid even when it is zero. This prevents fib6_select_path() from recomputing
-a zero skb hash using saddr=:: during the probe and reusing that different
-hash after source fallback. Both lookups therefore use the original skb hash,
-including its zero-hash ECMP bucket. Other callers retain the existing
-zero-hash recalculation behavior.
+- [Medium] rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1103-1104) adds a
+  wait_event(cp->cp_waitq, !atomic_read(&cp->cp_rdma_map_pending)) that…
 
-Fixes: b93cfb9cd3af ("net: icmp6: do not select saddr from iif when route has prefsrc set")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Darong Lu <zzyy19904204639@163.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
----
- include/net/flow.h |  1 +
- net/ipv6/icmp.c    | 33 ++++++++++++++++++---------------
- net/ipv6/route.c   |  8 +++++---
- 3 files changed, 24 insertions(+), 18 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a use-
+  after-free of struct rds_ib_mr on the same FRMR shutdown path.
+- [High] This problem wasn't introduced by this patch, but
+  rds_ib_conn_info_visitor() (net/rds/ib.c:292-327) and…
+- [Medium] rds_ib_post_reg_frmr() (net/rds/ib_frmr.c:182-184) returns ret
+  (0 from ib_post_send) after wait_event(frmr->fr_reg_done,…
 
-diff --git a/include/net/flow.h b/include/net/flow.h
-index ae9481c40063..2178c4ba7d38 100644
---- a/include/net/flow.h
-+++ b/include/net/flow.h
-@@ -41,6 +41,7 @@ struct flowi_common {
- #define FLOWI_FLAG_KNOWN_NH		0x02
- #define FLOWI_FLAG_L3MDEV_OIF		0x04
- #define FLOWI_FLAG_ANY_SPORT		0x08
-+#define FLOWI_FLAG_MP_HASH_VALID	0x10
- 	__u32	flowic_secid;
- 	kuid_t  flowic_uid;
- 	__u32		flowic_multipath_hash;
-diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index 9fe95a4774fc..2dbe44d8cf0a 100644
---- a/net/ipv6/icmp.c
-+++ b/net/ipv6/icmp.c
-@@ -752,6 +752,24 @@ void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
- 	memset(&fl6, 0, sizeof(fl6));
- 	fl6.flowi6_proto = IPPROTO_ICMPV6;
- 	fl6.daddr = hdr->saddr;
-+	/* Set routing selectors before looking up a preferred source. */
-+	np = inet6_sk(sk);
-+	fl6.flowlabel = ip6_make_flowinfo(np->tclass, fl6.flowlabel);
-+	fl6.flowi6_mark = mark;
-+	fl6.flowi6_oif = iif;
-+	fl6.flowi6_uid = sock_net_uid(net, NULL);
-+	fl6.fl6_icmp_type = type;
-+	fl6.fl6_icmp_code = code;
-+
-+	if (!fl6.flowi6_oif && ipv6_addr_is_multicast(&fl6.daddr))
-+		fl6.flowi6_oif = READ_ONCE(np->mcast_oif);
-+	else if (!fl6.flowi6_oif)
-+		fl6.flowi6_oif = READ_ONCE(np->ucast_oif);
-+	/* Keep the preferred-source probe on the same ECMP path
-+	 * as the final lookup.
-+	 */
-+	fl6.mp_hash = rt6_multipath_hash(net, &fl6, skb, NULL);
-+	fl6.flowi6_flags |= FLOWI_FLAG_MP_HASH_VALID;
- 	if (force_saddr)
- 		saddr = force_saddr;
- 	if (saddr) {
-@@ -768,16 +786,8 @@ void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
- 			dev_put(in_netdev);
- 		}
- 	}
--	fl6.flowi6_mark = mark;
--	fl6.flowi6_oif = iif;
--	fl6.fl6_icmp_type = type;
--	fl6.fl6_icmp_code = code;
--	fl6.flowi6_uid = sock_net_uid(net, NULL);
--	fl6.mp_hash = rt6_multipath_hash(net, &fl6, skb, NULL);
- 	security_skb_classify_flow(skb, flowi6_to_flowi_common(&fl6));
- 
--	np = inet6_sk(sk);
--
- 	/* Don't send parts of a decrypted skb onto the network, see
- 	 * __icmp_send(): no error about a received skb. Before the rate
- 	 * limit, so that such an error costs no credit. The check of a
-@@ -797,15 +807,8 @@ void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
- 	tmp_hdr.icmp6_code = code;
- 	tmp_hdr.icmp6_cksum = 0;
- 	tmp_hdr.icmp6_pointer = htonl(info);
--
--	if (!fl6.flowi6_oif && ipv6_addr_is_multicast(&fl6.daddr))
--		fl6.flowi6_oif = READ_ONCE(np->mcast_oif);
--	else if (!fl6.flowi6_oif)
--		fl6.flowi6_oif = READ_ONCE(np->ucast_oif);
--
- 	ipcm6_init_sk(&ipc6, sk);
- 	ipc6.sockc.mark = mark;
--	fl6.flowlabel = ip6_make_flowinfo(ipc6.tclass, fl6.flowlabel);
- 
- 	dst = icmpv6_route_lookup(net, skb, sk, &fl6);
- 	if (IS_ERR(dst))
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 824f73ef4525..5eb078146cb9 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -475,10 +475,12 @@ void fib6_select_path(const struct net *net, struct fib6_result *res,
- 	if (skb)
- 		IP6CB(skb)->flags |= IP6SKB_MULTIPATH;
- 
--	/* We might have already computed the hash for ICMPv6 errors. In such
--	 * case it will always be non-zero. Otherwise now is the time to do it.
-+	/* We might have already computed the hash for ICMPv6 errors. In that
-+	 * case FLOWI_FLAG_MP_HASH_VALID is set, even if the hash is zero.
-+	 * Otherwise now is the time to do it.
- 	 */
--	if (!fl6->mp_hash &&
-+	if (!(fl6->flowi6_flags & FLOWI_FLAG_MP_HASH_VALID) &&
-+	    !fl6->mp_hash &&
- 	    (!match->nh || nexthop_is_multipath(match->nh)))
- 		fl6->mp_hash = rt6_multipath_hash(net, fl6, skb, NULL);
- 
+--
+
+net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
+
+This commit gates FRMR registrations in __rds_rdma_map() with a per-path
+cp_rdma_map_pending counter. rds_ib_conn_path_shutdown() waits on that
+counter after rdma_disconnect(). It also makes rds_ib_post_inv() check that
+the MR is in use before reading the cm_id, and holds an extra
+i_fastreg_inuse_count across ib_post_send().
+
+Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
+
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b974..ae7846910664f 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+> @@ -1094,6 +1094,15 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+>  				ic->i_cm_id, err);
+>  		}
+>  
+> +		/* The path is not up now, so no new RDMA map request will
+> +		 * use the QP.  Wait for the ones still using it; see
+> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
+> +		 * moves the QP to the error state, so their work requests
+> +		 * complete even if the send queue was stuck.
+> +		 */
+> +		wait_event(cp->cp_waitq,
+> +			   !atomic_read(&cp->cp_rdma_map_pending));
+
+[Severity: Medium]
+Can this wait_event() hang the shutdown worker if a send-CQ completion is
+never reaped?
+
+The count only drops once every gated __rds_rdma_map() caller has returned
+from get_mr(). Such a caller can be sleeping in rds_ib_post_reg_frmr():
+
+	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+
+It can also be in a pool flush, waiting on fr_inv_done in rds_ib_post_inv().
+Both depend on ic->i_send_work reaping the send CQ.
+
+This wait has no timeout. It also runs before the loop further down in
+rds_ib_conn_path_shutdown() that re-kicks completion processing:
+
+	while (!wait_event_timeout(rds_ib_ring_empty_wait,
+				   rds_ib_conn_path_shutdown_check_wait(cp) == 0,
+				   msecs_to_jiffies(1000))) {
+		queue_work(system_bh_wq, &ic->i_send_work);
+		queue_work(system_bh_wq, &ic->i_recv_work);
+	}
+
+So that loop can't help it.
+
+With compliant providers this is probably fine. rds_ib_send_worker()
+re-arms the send CQ with IB_CQ_NEXT_COMP, and rdma_disconnect() moves the QP
+to ERR through cma_modify_qp_err().
+
+If a provider misses an event, or the modify to ERR fails on a dead device,
+the worker would sleep uninterruptibly. It would also keep holding the
+RDS_IN_XMIT and RDS_RECV_REFILL bits taken in rds_conn_shutdown().
+
+Would it be more robust to fold the cp_rdma_map_pending check into
+rds_ib_conn_path_shutdown_check_wait(), or to use the same timeout and
+re-kick loop here?
+
+> +
+>  		/* kick off "flush_worker" for all pools in order to reap
+>  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
+>  		 */
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac8..71f608bf16760 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+
+[ ... ]
+
+> @@ -293,7 +299,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+>  	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
+>  	s_wr->send_flags = IB_SEND_SIGNALED;
+>  
+> +	/* The invalidation can complete and release the MR before
+> +	 * ib_post_send() returns, and the shutdown could then free the QP
+> +	 * that ib_post_send() is still using.  Count one more MR in use
+> +	 * until it returns, so the shutdown keeps waiting.
+> +	 */
+> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
+>  	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
+> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
+> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
+> +		wake_up(&rds_ib_ring_empty_wait);
+
+[Severity: High]
+This is a pre-existing issue, but this patch protects the QP across
+ib_post_send() here. Is the ibmr itself still safe once the completion
+arrives?
+
+rds_ib_mr_cqe_handler() marks the MR as no longer FRMR_IS_INUSE and then
+keeps using the ibmr:
+
+rds_ib_mr_cqe_handler()
+    rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+        cmpxchg(&ibmr->u.frmr.fr_state, ...)
+        atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
+    rds_ib_conn_error()           /* if the conn is still up */
+    if (frmr->fr_inv) {
+        rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_FREE);
+        frmr->fr_inv = false;
+        wake_up(&frmr->fr_inv_done);
+    }
+    if (frmr->fr_reg) ...
+
+Meanwhile the flusher waits only for the state to change:
+
+rds_ib_unreg_frmr()
+    rds_ib_post_inv()
+        wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
+    __rds_ib_teardown_mr(ibmr);
+    if (freed < goal || frmr->fr_state == FRMR_IS_STALE) {
+        ...
+        ib_dereg_mr(frmr->mr);
+        kfree(ibmr);
+
+wait_event() checks the condition before it sleeps. So it can return as
+soon as STALE is visible, without waiting for the handler's wake_up().
+
+STALE is the normal case during the teardown this patch targets.
+rds_ib_flush_mrs() posts LOCAL_INV to a QP that is already in ERR, and the
+flush completion marks the MR STALE. The rds_ib_conn_error() call widens the
+window.
+
+Can the handler then write fr_inv and take the fr_inv_done waitqueue lock
+inside an ibmr that has been freed?
+
+One option is to publish the final state only after the handler is done
+with the ibmr. For example, it could clear fr_inv and wake first, or the
+waiter could also wait for !fr_inv. Another is to have the flusher
+synchronize with the handler before freeing. Would either of those work?
+
+>  	if (unlikely(ret)) {
+>  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+>  		frmr->fr_inv = false;
+> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
+> index 71b57abb96c42..14d2cd6d1e6e8 100644
+> --- a/net/rds/rdma.c
+> +++ b/net/rds/rdma.c
+
+[ ... ]
+
+> @@ -296,6 +317,11 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
+>  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
+>  		args->vec.addr, args->vec.bytes,
+>  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
+> +get_mr_done:
+> +	if (cp && !need_odp &&
+> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
+> +	    wq_has_sleeper(&cp->cp_waitq))
+> +		wake_up_all(&cp->cp_waitq);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what does get_mr() return
+for a registration that rdma_disconnect() flushed?
+
+The shutdown wait relies on in-flight REG_MRs completing by flush. In
+rds_ib_post_reg_frmr(), the waiter returns ret (0 from ib_post_send())
+without checking the final state:
+
+	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+
+	return ret;
+
+By then rds_ib_mr_cqe_handler() has already marked the MR STALE on the
+flush completion:
+
+	if (wc->status != IB_WC_SUCCESS) {
+		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+
+rds_ib_reg_frmr() then exports *key = frmr->mr->rkey. __rds_rdma_map()
+passes userspace a cookie for a registration the HCA discarded. A later
+remote RDMA with that key would get a remote access error and drop the
+connection again.
+
+The behaviour was the same before this patch, and the patch doesn't make
+it more frequent.
+
+Should rds_ib_post_reg_frmr() check for FRMR_IS_STALE after the wait and
+fail the mapping?
+
+>  
+>  	if (IS_ERR(trans_private)) {
+>  		/* In ODP case, we don't GUP pages, so don't need
+
+[Severity: High]
+This is a pre-existing issue in net/rds/ib.c, outside this diff. It looks
+like the same cm_id lifetime problem that this commit fixes for FRMR.
+
+rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor() check the state
+and then use the cm_id and the device:
+
+	if (rds_conn_state(conn) == RDS_CONN_UP) {
+		struct rds_ib_device *rds_ibdev;
+
+		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
+			       (union ib_gid *)&iinfo->dst_gid);
+
+		rds_ibdev = ic->rds_ibdev;
+		...
+		iinfo->max_send_sge = rds_ibdev->max_sge;
+		rds_ib_get_mr_info(rds_ibdev, iinfo);
+
+The only protection is rcu_read_lock() in rds_for_each_conn_info() and
+srcu_read_lock() in rds_info_getsockopt(). Neither stops a concurrent
+rds_conn_shutdown()->rds_ib_conn_path_shutdown(). That path does three
+things:
+
+- calls rdma_destroy_id(ic->i_cm_id), which frees it immediately
+- clears ic->rds_ibdev in rds_ib_remove_conn()
+- sets ic->i_cm_id = NULL
+
+Suppose the visitor passes the RDS_CONN_UP check and is then preempted
+(PREEMPT_RCU or PREEMPT_RT) until the teardown finishes. Can rdma_read_gids()
+then read a freed cm_id, or rds_ibdev->max_sge dereference NULL?
+
+Any local user can reach this through getsockopt(RDS_INFO_IB_CONNECTIONS) or
+getsockopt(RDS6_INFO_IB_CONNECTIONS).
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220091249.1574794-1-piyus%40presceralabs.ai
