@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065305;
-	b=seRtHyM324i2XLHt4SayRhNQetC0GKsYY0FpYQL0CBy6brf4zbSxp94ZwG/9ztfgu5zH
-	 ugPWtVlbOlIoiidWrT9Rmm+malRpPpPCb/YR4T0TOnujEuzhBB5R2yJplXN6S0EXkORIn
-	 AkvgA12GCMOG8NCq5EKzGAq/03R1vYnyI/r3T+R9HjCJTJktgqekXjCyKp0OjMkIR0RS0
-	 kwR4VWeXBw+l8VGGotBcmOVPFnM3zHe+AtMqkVFegUzp9hfK6/hvIg4+YdlVQbX+EruWQ
-	 M/R+3aMHJ2Jjfi4zOca49293qW5p3cDuWj0YHZw3gIfEO0cFhozUpOOGhX+RR3GOfyw==
+	t=1798065540;
+	b=qZJUJ1gF1UH8sVJrMAqmWowThGkeJFv4LGvtoegX76w54yzVjh2UQ4x+JxIImZATQHbm
+	 4xDGIuZxU7dnIcbRtXH0o5AjEpNXI739VJFKhleKDDhJiFY1z4nq06WG4NJrAoDnRBCn7
+	 Ztfya0NWxxSwMEhatSQq+1WYDM5GUgqvGzxpf3whFbNgTJiIalidDnrC8UFyuvSNrjsbV
+	 +AF7GTs3DRXpRCLpbbdfODsotv5+/NrNyQDSmPNS0Yw3nWdPw5C4YKCvraUteBdw2waxZ
+	 ycFbESMNzIy+YfRAVf7R+HeqVRvvLb9a9PANmZ9VYDJujm+i3hiAl4OIyl6tgVPOYvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065305;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=/4Y6TnU55eacqDidvn3mesQVtKSWARObD/m4SG7OnK8=;
-	b=QqSr8xeATei1W6s+MyqldNX8VcyIM4+iSWTOvXYVxGAb8huEmNCajDbVi+NAZuKtnR5e
-	 Lw9mXAzo3vhAYF3wGG+jlsSNt2+XKQLzSh4JvjpHAPVK9Qq9ibbaszijRF5NmDq9sEIAk
-	 eCAj/7Inh5xJKfeE2iFf/T6sG9q3vPP9yw5NziwTg5EjhUvnv55OE1WVdKw+He3DKmyu8
-	 uATB//Zy3GBRYPW0P4qbTFxQZ9290sWijZ9T0jqVSWt9PC2NDgnBBcmUTAe4eTDGUArCw
-	 FUZxLiEMYfPdeOkBFWOHFUUuJ++kDL/8GAykRE1aXVWW9qeEWHUojr89wfc7iXkr8rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798065540;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=W4IPMxwnMYuL8bLb3icb24QgNwAX4+M9Zo9K41MiKpM=;
+	b=IbPriteboH1j6gXF/7ulMjWEbVJ+zvyMH35eDWPIn8moonrGYhZAoWcGu/CNPPCzz7HG
+	 eCibn+oyIqGEOQa9iOapXHxlF02TYSSutcCB+Asy+O+Lg6oFY5QmuR7oMGXtkgP8WYFwH
+	 LKNOvzrAHuhypffaJZa1Tck1/OLyi+aqTeeP6bt+JpMzPZi3gdDvvAfUWI+cY4K8Olo6z
+	 MRdIbkaLCjT3SMMdsQQTfbu8gqRHhXocZw2C7R0NfGgclJ5fG2llex2fPhk2ZjMtMu+2P
+	 ma5MFtz6NExL0jFFbouBjrO7pat6kYfYL4+8S0V+LEzkNfi44zfvdL2fe+x/eT4mdPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="kM1cr/0L";
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mhXgnsRG;
+	arc=none smtp.remote-ip=91.218.175.200
+Received: from out-200.mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E45A606A31A;
-	Wed, 23 Dec 2026 22:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E45A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7FF606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB7FF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kM1cr/0L
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJOIfm1706061;
-	Wed, 23 Dec 2026 14:34:54 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=/4Y6TnU55ea
-	cqDidvn3mesQVtKSWARObD/m4SG7OnK8=; b=kM1cr/0Ls3JUoK1nR2efffrdL3U
-	u2HlzLBeJPjJ+ZQG/hagxpia/T2G9pFNYkoSLGIxWIGAkSEz3PyFOE1kDhb33swt
-	9hoMbB67NsVoTAL4ObmfbcEekRmb4cAnjcCe+pFjUUZ9z+ob6njB/4ANxNTORfo5
-	ns59uXLxY5XjUB4T0jteHspJUG+TTdbW6WYisZs5ytzlbTsgD0e6G7wpQUZrvkjE
-	6fQAlGkNz/HO4yy8xd5/23Fdz9zIjBfO6qKrcQ2z7PKqZPr2Fy0/zs7D/FsOXRG4
-	sl02QyA9FCPRfFdQkA5l1kkygxFKuRfgU8pBW4j8USVtWXV6ITKJxfldjyg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jqxchyh75-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 23 Dec 2026 14:34:54 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::3696) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
- 2026 22:34:53 +0000
-Date: Wed, 23 Dec 2026 14:34:53 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net v2 2/5] selftests/vsock: make terminate_pids()
- synchronous
-Message-ID: <ayxMjdPpS8euv88v@devvm29614.prn0.facebook.com>
-References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
- <20261217-vsock-ns-loopback-seqpack-v2-2-27b740ab40e6@rbox.co>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mhXgnsRG
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QhS3CpJPQijTnCTHjX26tSAsqQXfnDYhInxGWHNCL5w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798065536; v=1; x=1798670336;
+ b=mhXgnsRGkee6haN9qu8HH0+4n9feDxDT54zzMp2/FDJyAFLRBOlMuR0nOWOHUXNOC6ACnQzV
+ AduxQoBJ7Ri4sonhUTTfQ0GQrYeBPjJW35T8YYF+tUoW6P0dvZXWuSrSXeT0ZrXzHBAMi5gedTb
+ 81xxhcMZcpUo/YgHyd/mO7wY=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 206415ae6791c2fd;
+	Wed, 23 Dec 2026 22:38:56 +0000
+X-Mizu-Trace-ID: 206415ae6791c2fd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9b55fa2e-2ce1-45e0-993a-81d8d820df9a@linux.dev>
+Date: Wed, 23 Dec 2026 22:38:54 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,72 +58,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261217-vsock-ns-loopback-seqpack-v2-2-27b740ab40e6@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NyBTYWx0ZWRfX8OkWmNFiJUj/
- P6JdAYIBBVvR/AzoyPf/2qKPG9+c94qZhYmeeTo2W9DmVCJx0Qdr6Nu9zN/Vi6Iykkcbez/UYTe
- Yd3AOdcyUcLsVo0lkPY6f4Nb6KlL/FI=
-X-Proofpoint-ORIG-GUID: BGSlgkWjcaPKW9ZgmfrT_WQxPxXCzzP8
-X-Authority-Analysis: v=2.4 cv=IOOXmQvG c=1 sm=1 tr=0 ts=6b2c4c8e cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VabnemYjAAAA:8
- a=fecDvMlkzqMtkBKgXKYA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: BGSlgkWjcaPKW9ZgmfrT_WQxPxXCzzP8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NyBTYWx0ZWRfX+jRzhNayo0kB
- yXx/HDdaAH/ErFZM6yd9CxNGNLibhdVYoMmNU2T0IW8A0NLn7ceHbpXf8UzVtEb0BiDq4/HeUMx
- ufsne5wZz395juwC+pvcPYAdiEQgSGHorbuLIZmIzaiC9fW/QsDRlPKU973yRg7xeiC3TUl3uuO
- S4jq0n4uR3lHFvW+f/7UZdZq8y9wYubk/PvNJETTqZqxLLEoiSRLe/k/hekltpnQgK3j03MR2JO
- Pp+ocn7Lq8bQbaZsrD7U9fpYys8ECSQ4lK1uklk1eDbWmnYr2zQf9usfH4J5ilq66kVP7gQjyBE
- ZtI1RwaSZ85AzcO8xQnkbrGjGIDouEiqofkzSMYA2vm0xYe/H7yGzgFwaymo3UFSJAGVg0EVqT8
- 7SUygC0gu5YbdsDB1Ydd0/1WSrRs/H0e1F/v6izFBrNJ9+fBQY65y1GQjuyHqpV34bnmWSAywRr
- 5WJ0LvVnxXQ1p+aJvTQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: dsa: sja1105: unregister the PTP clock if the
+ PTP reset fails
+To: Alex Guo <alexguo1023@gmail.com>, Vladimir Oltean <olteanv@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>
+Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Paolo Abeni <pabeni@redhat.com>
+References: <179801222589.3130495.14977763803577291865@gmail.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <179801222589.3130495.14977763803577291865@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:33:46PM +0100, Michal Luczaj wrote:
-> Cleanup kill()s socat and returns immediately, without reaping it. Between
-> the signal and the actual exit, socat may still hold some shared resources
-> (e.g. port number), so the next iteration can fail. Fix that theoretical
-> flakiness: wait for the process to exit.
+On 23/12/2026 07:50, Alex Guo wrote:
+> sja1105_ptp_clock_register() registers the PHC with ptp_clock_register()
+> and then returns the result of sja1105_ptp_reset(), which writes to the
+> switch over SPI and can fail. In that case the clock stays registered, but
+> sja1105_setup() treats the failure as 'not registered' and unwinds from
+> out_flower_teardown, skipping sja1105_ptp_clock_unregister().
 > 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
-> Note: one unusual user of terminate_pids() is `vm_ssh ...` cleanup in
-> check_ns_delete_doesnt_break_connection(). Should it be handled solely by
-> terminate_pidfiles()?
-
-I can't remember exactly anymore, but I vaguely recall there being a
-reason for its usage of terminate_pids(). Very possible
-terminate_pidfiles() would handle whatever issue was being solved too,
-but not sure.
-
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 4 ++++
->  1 file changed, 4 insertions(+)
+> The PHC and its aux worker are then left live while the driver's private
+> data is torn down, and the ptp_clock object is leaked.
 > 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index e92a5a81539a..48440ca32e9e 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -461,6 +461,10 @@ terminate_pids() {
->  	for pid in "$@"; do
->  		kill -SIGTERM "${pid}" &>/dev/null || :
->  	done
-> +
-> +	for pid in "$@"; do
-> +		wait "${pid}" &>/dev/null || :
-> +	done
->  }
->  
->  vng_dry_run() {
-> 
-> -- 
-> 2.56.1
-> 
+> Unregister the clock in sja1105_ptp_clock_register() when
+> sja1105_ptp_reset() fails. sja1105_ptp_clock_unregister() is a no-op once
+> ptp_data->clock is NULL, so the later unwind remains safe.
+Well, if the PHC is not usable until sja1105_ptp_reset() completes 
+successfully, then it has to be run before ptp_clock_register(). The
+better fix would be proper init/publish ordering.
 
-Thanks!
-
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+qq for Vladimir:
+Can we get rid of extts_timer in this driver? AFAIU, it's only meaning
+is to kick off ptp worker to check extts status when there is no packet
+timestamping work scheduled. It can keep the same (((jiffies / 
+SJA1105_EXTTS_INTERVAL) + 1) * SJA1105_EXTTS_INTERVAL) pace by return
+value, and extts status will be polled more frequent with RX timestamp
+request kicking the same worker per packet.
