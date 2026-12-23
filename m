@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051603;
-	b=Uy/DC0puSYRbPdJPDPOhD1UxrzFIlAw3ABguYZ4QDmQaHXERObpbv4N0UYg18JPhhWpA
-	 u5l+UvL1sEwxH9dgD7ahi+3CcPNnK74Ntr3P4c+H0sw2odct5Xo4AGOOrNj1lr3J+5bvZ
-	 ActFBQj2XBeUHWVBbxDWS2WGJOcEzDxHu3qM2xx5+Bh4SOyPPAKoG1w7znZMlyGaL7vy7
-	 Ow4NbeHx2n5GDszz4orVF3jAryMJ4VkrcVlGz8mRyoquI62/SSwkfJQAkUgE4lleV1Jc9
-	 g68OomHkcpg93RiPj9IA6MVjxeYj8HlHSM3YTDveMMkoXDgd4ZHE1jEoZxDnelmCkYw==
+	t=1798051792;
+	b=uLPqRpVfWAyNgNYU6wEslZIjKOXx05X9yOEygIB3lOQT9TDvNRPsii/ZKilU9Fj3yIn8
+	 fSIzIlklkIJzkplKQkPAti5KV37vOgdN7b5EPhoQpWpEHS8Dr/3Bqf0yjBgwPC73Z08Us
+	 x2AcEvDeeaU+QX9Oz7oew1W19Jio5fjJXDftawr/Fqb/IlrPqGQ4QiNDKamKHjlj5nYiM
+	 0AVKDBnIQuF3iuBGtHTNNW1s3XAF6UciobA6sufaLLQxI2Xl7xMtfgKyKmf00a7LsHhVf
+	 UpyVccLsR2HLtKQSR4HNreFkWTw+41LCF7KT1W2UD0KYAwu0L/mwawzlRtYlLg5yu0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051792;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=GXVAOYoXPDVU3iaO+phzxpLFYTkWxQY9GEHT+4nLy5w=;
-	b=Yq53kLbqboKNIX8Fy44gaqNoxDVkc6c46Ww2dYNT0P4MVpExli7xyzMbROG5t+jWbQSW
-	 qKrywBPBEnRrOEIm2rWtBwr8wl7OxG70Xp/N0YCLUT4LHbay7yqaPpJKh/NWNxOMVY5gu
-	 /DiOBiOwYRK3tQviCcIGOFlGVcpS74fxQ0E9ZntbCnZkb6yxq+w3mykNkQND5aOTDteUf
-	 glbB/VwApKWXKm2aRLHfp4b1rZoBA59FEMrB6qREp0f3nAs1vNZrEaWKkGg2FpPTMkR06
-	 XF7BDN8gEaiJRO4MHqHGHGDkl6Ntzl5qUx9jHQIT21Wnj7DFF6+swd/6XQjLchpExeg==
+	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=;
+	b=kPb5kUXV0j6sx1Egp3KXCSA0PLhKugshWZctBQuKH+p1eo5ntI1BO9TuAYiD8Wav/52W
+	 Y7pY3WE+YVvvZBWWu8rdh0y9xTaRfjeX7v/f1AniuP39DBQGVYX3FU5l5it/OaN389R0p
+	 hwDzy/Q/HNI0ufAbM4kDzpLo7hwkDRqgpojMKfp/z4ZAM5xg+7Vbam5uBFzyfDvbBYO/i
+	 HmfGbEreOJY740aNjf1PhLaRqldHyyJYaIZ5PO6tT33RDHVitZX+0P9aF+9vIhWnsk1uY
+	 xtd1uA7E5C/hB31VwpLwXHri9jXnTpBVwFObghfs7UFHIO1ga1bPg5qjhqKuC59AycQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4msGbsD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UV+WdFqX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635BC606A31A;
-	Wed, 23 Dec 2026 18:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2B5606A31A;
+	Wed, 23 Dec 2026 18:49:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4msGbsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB701F000D9;
-	Wed, 23 Dec 2026 18:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UV+WdFqX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D9D1F000DA;
+	Wed, 23 Dec 2026 18:49:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798051603;
-	bh=GXVAOYoXPDVU3iaO+phzxpLFYTkWxQY9GEHT+4nLy5w=;
+	s=k20260515; t=1798051792;
+	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W4msGbsDRitFUUmQjqPdwBzvrcelRXhblyLAQhIk7g+lPhNimC4pwDeDfuEasnqgx
-	 WMq83leadPlBzlSKkh8hVQteWie+SNfqSe8zRzKDCq9eXAPIeaohp8alSzW4H1PlWP
-	 7/Si/WReF4EAxG2XG/58B4bXmBqPTgBUE2dTaxbG7RKD0JOFf9BKwm/N0FZuW3XKyK
-	 1Kmm+AxA0Oyle4WN9jGwlL9wtrFEXjMZ7e8+xLZO7UPe/K0XnOEd5vJXyRZ8oOE/+h
-	 Nnq/Mh8ioZ9jp0BDCgD/e2pKWlfvQe0N+roek9nhEX0ne96pZegnTjbqGpdXkZW5yu
-	 5lHKUeIojnAxg==
-Subject: Re: [PATCH] net: stmmac: fix TX ring use-after-free during XDP reload
+	b=UV+WdFqX3Ndlg4qer4J9Is1lJ3wyHZWZkDptBeUCMXXhcQQ9QpPjRoUxMfvUBBPdr
+	 2shI+kZSufcdt7PInQJYI70/+Kqt7JMNcf+2YiRKGEKodNx7EdY3OqYIQKAtNSAioY
+	 IJvg/SuvgcVST3YGUo3ZiSm4wTDbqqerOsS1FsAcMHWQR91cdkVCfAJwXr9vO/eipV
+	 uaHuHT+A2IpPcPq9gc177qxKhNK0JqgGnq+/uX3hnHRagcMd2KYI8LXqyN2DEgB+Rr
+	 HQa0DSxJIZtQYBlXBihbxKevlvEgPnTHKHcTYyzr7vLtZp+07rrLJ9R52n+IdHbIpd
+	 yNp0aJkOdtJ7g==
+Subject: Re: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal
+ descriptor buffer sizes
 From: netdev-bot+sashiko@kernel.org
-To: wen.yang@linux.dev
+To: wens@kernel.org
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- boon.leong.ong@intel.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 18:46:41 +0000
-Message-ID: <179805160193.179043.2164931129194150252@kernel.org>
-In-Reply-To: <20261220194515.141565-1-wen.yang@linux.dev>
-References: <20261220194515.141565-1-wen.yang@linux.dev>
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ aiyengar1990@gmail.com, david.laight.linux@gmail.com,
+ james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+ stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 18:49:50 +0000
+Message-ID: <179805179088.179043.10855891034718382255@kernel.org>
+In-Reply-To: <20261221184837.3003136-2-wens@kernel.org>
+References: <20261221184837.3003136-2-wens@kernel.org>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,241 +78,119 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Before this patch, netif_tx_disable() was the first step in
-  stmmac_xdp_release().
-- [Low] The commit message has typos ('whiile', 'in-flignt') and stray
-  double spaces ('rings whiile', 'the queue').
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same TX-
-  ring use-after-free that the patch fixes in stmmac_xdp_release() is…
-- [High] This problem wasn't introduced by this patch, but
-  stmmac_xdp_set_prog()…
+- [High] The patch fixes only the RX half of the normal-descriptor
+  problem.
 
 --
 
-net: stmmac: fix TX ring use-after-free during XDP reload
+net: stmmac: Explicitly limit normal descriptor buffer sizes
 
-This patch changes the order in stmmac_xdp_release(). netif_tx_disable()
-now runs after NAPI is disabled, the TX hrtimers are cancelled and the IRQs
-are freed. It also adds a synchronize_net() so that in-flight XDP redirects
-finish before the descriptor rings are freed.
+The patch caps normal-descriptor RX buffers at a 16-byte-aligned 11-bit
+limit (NDESC_RX_BUF_MAX, 2032 bytes). It also removes the RBS2
+programming from ndesc_rx_set_on_ring(), since no RDES3 buffer 2
+address is ever set. On the TX side it only replaces BUF_SIZE_2KiB - 1
+with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) in
+norm_set_tx_desc_len_on_ring().
 
-> stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
-> still up. It calls netif_tx_disable before stmmac_disable_all_queues,
-> hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
-> or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
-> stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
-> dwmac4_setr_addr()/dwxgmac2_set_addr().
->
-> Move netif_tx_disable() after NAPI, tx timers and IRQs are stopped,
-> and wait for in-flignt XDP redirects before freeing the rings.
-
-[Severity: Low]
-This isn't a bug, but the commit message has typos ("whiile",
-"in-flignt") and double spaces ("rings  whiile", "the  queue").
-
-stmmac_xdp_xmit() also ignores the TX queue stopped state, so
-netif_tx_disable() does not gate it. The added synchronize_net() only stops
-new redirects for two reasons. First, the only caller,
-stmmac_xdp_set_prog(), clears the redirect target before calling
-stmmac_xdp_release() when the program is removed:
-
-	if (!prog)
-		xdp_features_clear_redirect_target(dev);
-
-Second, the redirect target is not advertised before a program is
-attached.
-
-Could the commit message or a comment mention that this depends on the
-caller?
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 296ada1990f90..e538c8ae9de73 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -7268,9 +7268,6 @@ void stmmac_xdp_release(struct net_device *dev)
->  	struct stmmac_priv *priv = netdev_priv(dev);
->  	u8 chan;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> index 9d1a94a4fa49c..9ac37f53d556f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> @@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  }
 >  
-> -	/* Ensure tx function is not running */
-> -	netif_tx_disable(dev);
+>  /* Normal descriptors */
+> -static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
+> +static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
+>  {
+> -	if (bfsize >= BUF_SIZE_2KiB) {
+> -		int bfsize2;
 > -
->  	/* Disable NAPI process */
->  	stmmac_disable_all_queues(priv);
+> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
+> -		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
+> -						  bfsize2));
+> -	}
+> -
+>  	if (end)
+>  		p->des1 |= cpu_to_le32(RDES1_END_RING);
+>  }
+> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+>  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  {
+> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
+> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
 >  
-> @@ -7280,6 +7277,12 @@ void stmmac_xdp_release(struct net_device *dev)
->  	/* Free the IRQ lines */
->  	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
->  
-> +	/* Ensure tx function is not running */
-> +	netif_tx_disable(dev);
+>  	if (unlikely(len > buffer1_max_length)) {
+>  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
 
 [Severity: High]
-netif_tx_disable() now runs after stmmac_disable_all_queues() and the
-hrtimer_cancel() loop. Can stmmac_xmit() arm txtimer again after it has
-been cancelled?
 
-stmmac_xmit() always ends with stmmac_tx_timer_arm(), which checks a
-condition and then acts on it:
+The RBS2 programming is removed from ndesc_rx_set_on_ring() above
+because the buffer 2 address is never programmed for normal
+descriptors. Does the same problem remain on the TX side here?
 
-stmmac_tx_timer_arm() {
-	...
-	if (unlikely(!napi_is_scheduled(napi))) {
-		if (unlikely(!(hrtimer_active(&tx_q->txtimer))))
-			hrtimer_start(&tx_q->txtimer,
-				      STMMAC_COAL_TIMER(tx_coal_timer),
-				      HRTIMER_MODE_REL);
-	...
-}
+FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) and BUF_SIZE_2KiB - 1 are both 2047,
+so this hunk doesn't change behavior. For len > 2047,
+norm_set_tx_desc_len_on_ring() still writes a non-zero TBS2.
 
-One possible interleaving:
+In stmmac_xmit(), the jumbo path is only taken for enhanced
+descriptors:
 
-CPU1: stmmac_xmit() -> stmmac_tx_timer_arm(), txq lock held
-  napi_is_scheduled(napi) == false
+	if (enh_desc)
+		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
 
-CPU0: stmmac_xdp_release()
-  stmmac_disable_all_queues() -> napi_disable() completes
-  hrtimer_cancel(&tx_q->txtimer) returns, timer not armed yet
+This means every normal-descriptor frame goes through
+stmmac_set_desc_addr()->ndesc_set_addr(), which only writes des2.
+stmmac_prepare_tx_desc() is then called with the full nopaged_len, or
+with frag_size for each frag.
 
-CPU1:
-  hrtimer_active(&tx_q->txtimer) == false
-  hrtimer_start(&tx_q->txtimer, ...)
+Nothing on this path writes TDES3. It is either 0 (zeroed memory, or
+reset by clean_desc3()) or a timestamp value written back by the
+hardware.
 
-CPU0:
-  netif_tx_disable(dev)
-  synchronize_net()
+In ring mode, would the DMA fetch TBS2 bytes from that TDES3 bus
+address? If so, those bytes go on the wire in place of skb bytes
+2047..len-1. Without an IOMMU this reads memory near physical address
+0. With an IOMMU it would fault.
 
-After this, nothing cancels the timer again. stmmac_xdp_open() then calls
-hrtimer_setup(&tx_q->txtimer, ...) without cancelling it first.
-__hrtimer_setup() memsets the hrtimer while it is still queued in the
-per-CPU hrtimer base.
+In chain mode, for example dwmac-sun8i, norm_set_tx_desc_len_on_chain()
+only masks the length:
 
-Could that corrupt the hrtimer rbtree, or trigger "ODEBUG: init active"
-when debugobjects is enabled?
+	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
 
-In-flight ndo_xdp_xmit calls can do the same thing. synchronize_net() only
-waits for them after the cancel:
+A 2048-byte buffer becomes 0 and a 3000-byte buffer becomes 952. Is
+the frame silently truncated there?
 
-stmmac_xdp_xmit() {
-	...
-	if (flags & XDP_XMIT_FLUSH) {
-		stmmac_flush_tx_descriptors(priv, queue);
-		stmmac_tx_timer_arm(priv, queue);
-	}
-	...
-}
+This looks reachable. For normal descriptors, max_mtu is
+SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7KiB.
+stmmac_change_mtu() only checks the TX FIFO size, which is 2048 on
+dwmac-rk and 4096 on dwmac-sun8i.
 
-tx_coal_timer defaults to 5000 us and can be as high as 100 ms, so the
-timer can easily still be pending when the reopen runs. On PREEMPT_RT the
-txq lock region is preemptible, which makes the window wider.
+With an MTU above roughly 2033, any local UDP or ICMP sender can
+produce a linear skb with headlen > 2047. The listed tests only cover
+RX frames of 2032..2047 bytes at MTU 2022/2030 on RK3328. None of them
+put more than 2047 bytes into a single TX buffer.
 
-The commit message says netif_tx_disable() is moved "after NAPI, tx timers
-and IRQs are stopped". With this race, are the tx timers really stopped at
-that point? Would cancelling the hrtimers after netif_tx_disable() and
-synchronize_net() close the window?
+The mode-specific jumbo_frm() helpers in chain_mode.c and ring_mode.c
+would not help even if they were reached. They use bmax =
+BUF_SIZE_2KiB, which also does not fit the 11-bit TBS1 field.
 
-> +
-> +	/* Wait for in-flight XDP redirects */
-> +	synchronize_net();
+The commit message says the patch will:
 
-[Severity: High]
-This isn't a bug introduced by this patch, but does __stmmac_release()
-still use the ordering that this patch fixes here?
+  explicitly limit normal descriptor buffer sizes from their 11-bit
+  descriptor masks
 
-__stmmac_release() {
-	...
-	stmmac_disable_all_queues(priv);
+It also says the TX buffer 1 limit "is likewise derived directly from
+the 11-bit mask".
 
-	for (chan = 0; chan < priv->plat->tx_queues_to_use; chan++)
-		hrtimer_cancel(&priv->dma_conf.tx_queue[chan].txtimer);
+Could normal-descriptor TX buffers be limited to 2047 bytes and split
+across descriptors, each with its own des2? Alternatively, could
+max_mtu be capped for normal descriptors? Either way, TBS2 would no
+longer be programmed without a TDES3 address.
 
-	netif_tx_disable(dev);
-
-	/* Free the IRQ lines */
-	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
-
-	/* Stop TX/RX DMA and clear the descriptors */
-	stmmac_stop_all_dma(priv);
-
-	/* Release and free the Rx/Tx resources */
-	free_dma_desc_resources(priv, &priv->dma_conf);
-	...
-}
-
-It is also called while the netdev stays up, from stmmac_change_mtu(),
-stmmac_reinit_ringparam() (ethtool -G) and stmmac_reinit_queues()
-(ethtool -L).
-
-A TX hard-error IRQ can arrive between netif_tx_disable() and
-stmmac_free_irq(). It runs stmmac_dma_interrupt() or stmmac_msi_intr_tx()
--> stmmac_tx_err(), which ends with:
-
-	netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, chan));
-
-In stmmac_change_mtu() the real qdisc is still attached and
-dev_deactivate() has not run. Could stmmac_xmit() then write into
-tx_q->dma_tx while it is being freed?
-
-These paths also don't call synchronize_net() or set STMMAC_RESETING. With
-an XDP program attached, the device stays IFF_UP and is still advertised as
-a redirect target. stmmac_xdp_xmit() only checks:
-
-	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
-		return -ENETDOWN;
-
-Can a devmap redirect from a peer device reach stmmac_xdp_xmit_xdpf() on
-priv->dma_conf.tx_queue[].dma_tx after free_dma_desc_resources()? The ring
-pointers are only replaced when __stmmac_open() copies in the new
-dma_conf, so the window would span the whole release/open sequence.
-
-> +
->  	/* Stop TX/RX DMA channels */
->  	stmmac_stop_all_dma(priv);
->  
-
-[Severity: High]
-This is a pre-existing issue, but what happens if the stmmac_xdp_open()
-after this release fails? stmmac_xdp_set_prog() ignores its return value:
-
-stmmac_xdp_set_prog() {
-	...
-	if (if_running && need_update)
-		stmmac_xdp_open(dev);
-
-	if (prog)
-		xdp_features_set_redirect_target(dev, true);
-
-	return 0;
-}
-
-alloc_dma_desc_resources(), init_dma_desc_rings() or stmmac_request_irq()
-can fail. When they do, the error paths in stmmac_xdp_open() either free
-the rings again or never reallocate them, and then return.
-
-__free_dma_tx_desc_resources() does not clear tx_q->dma_tx or
-tx_q->tx_skbuff_dma. NAPI and the IRQs stay torn down, and the device stays
-IFF_UP.
-
-If prog != NULL, the redirect target is then advertised and 0 is returned.
-stmmac_xdp_xmit() only checks STMMAC_RESETING. Can a peer devmap redirect
-then reach stmmac_xdp_xmit() -> stmmac_xdp_xmit_xdpf() and write into the
-freed TX ring?
-
-There is a separate problem on the next teardown. A later dev_close(),
-ethtool -G or ethtool -L goes through __stmmac_release() ->
-stmmac_disable_all_queues() -> napi_disable() on NAPIs that are already
-disabled. Wouldn't napi_disable_locked() then loop forever here while rtnl
-is held?
-
-net/core/dev.c:napi_disable_locked() {
-	...
-		while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-			usleep_range(20, 200);
-			val = READ_ONCE(n->state);
-		}
-	...
-}
+This matters because the patch is tagged for stable, and the TX
+corruption would go there with it.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220194515.141565-1-wen.yang%40linux.dev
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221184837.3003136-1-wens%40kernel.org
