@@ -1,107 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039590;
-	b=O8TNi+UvDu2ac5zjSlJbuI48T1+fHs2wnUa4lnYS/hgClPvM0JWjCAVb0AU/pBoCFJj1
-	 bdbDXZaYp47zHQ8eaDJnrxWFMNPMFfnTmrImeeSpW+mOGSr+68ii/jdX5n2FWHK4PMqbI
-	 6BnhHCEBnj5LNwLuiVkbic18eBI/TOCuJHZC6OEegrt5huTRYDKoEaDvZbgZUExeFbvai
-	 1wYmTRlG57AOkY9IwPJxK3w3ovOlsh2GYSHbXoxxj8XDpm4zsAr9996jRx5pj2inKvM1e
-	 ew1VPNTmi+uxY0XydUpZ1aWfqTNnrHprsMSAFEsGxQzg5z1n3sbx7PqC6QMD5cmq90g==
+	t=1798039760;
+	b=v2+hahQJJoAHxMabrqEXGvW2Pin+W85DSxlHc7U4W2yVwTHoDamvw5mRyLM1xBRGpXaA
+	 crkODmMQSHZpucDZxIT7GJCsa5+784S06AvTTa4j7cfSsLjBTgKeVrNyvNFs4N//d9J34
+	 WDgt6/Y8N2ZwitMyWNz2ETw4UGprQTTScP8mI72GvkCPNzwyXMwqBuutHB70sMDxPSKjn
+	 szdFydq+0i4Uq/OGcRwZZ8oJIJ5yoEkaASVK0P3TrDk9q2XHz5k5jZ8V+VqkQ8jB/ohN5
+	 BHVT5EF6IWKn7FTxTm0TEV04/ya1XiT2RtmusP2vo5JLWC6IiXyjdi4xgxyDbyN/2Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rl8nkyeZCfF77BfpsDttv+gvyoIRq47EziOLYyJXz0w=;
-	b=oq7ndphqM91KElgx4MFUxpzfjfjVEt+bW+swhKuvQS9Z+cI2qeWaKPjoHJ6HHdYgI1Z5
-	 mQdCiQ02Ah3ziyrlLOZQZnWFStjDwsbtPeqNebky07zdyqUvPfiFMqXmrcxb+M2029amb
-	 ja6lUwuAZI166zWGHsaazk6LqH4Q9OBBQ2ifD8/iAp4bfgmJ7yn/BtRj8D2v6cw9kSk+q
-	 b0QaX3y50EDhcmNe1G/h2z7FPcUhMjOd7NDbK1dra8jv2PpbecALUffakmnVEYsAJKPuL
-	 R7YpRPwLWpSlHvKQu2HrgMkK9yAcA8KkjqEmQWop7AAEwmz0Rqfypap4B+zPVDA+FRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039760;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sg7zJorEvi8aFnQnhmAct9B+8yr061JYBJ9h/ALEs2k=;
+	b=t47bR0KH3fyDxHe7UdLvZSSfo5L7/ZVFgyQX5CEAQRoweBhWL4u+W51bsRpCcY5IvCCc
+	 TGdOIROGAFneramRwB/55U68jx2fS6TN1kfkfHBrvu2mzBS7fWRyYL5S5S8DPhaWE0W1n
+	 jHSe/1xO2onnd547iXVeNgEDEnPKukoMHiIVsHaa2iHiA5VOycW5tV8y4PryIPAXrTZAu
+	 IuwlifahjJTIJNX+ND7WqxT68VVlurzLuX11bKw2mqbio8kl8p/xVm53pLFn8TfmE1BwZ
+	 rBjIov0/dfImRrBInIHsQYhle/Q9+HfWSHqYihGfXk6bOtUCF0wQYDCJi6PIW3dyPNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=EbrWRgRF;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlaUT76N;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BAA606A68F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BAA606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E510606A31F
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=EbrWRgRF
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so1195415a91.3
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 07:26:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1798039589; x=1798644389; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rl8nkyeZCfF77BfpsDttv+gvyoIRq47EziOLYyJXz0w=;
-        b=EbrWRgRFSUIXZUi0g1QSs3dAyA2+gdwTe+xg7Ob6KJ1JrLwwvI+yaH33FaEiRytGjx
-         J83Z+PkqFpiiJho+n9og05rbnXziGRvrskNagT6C5WuSpxolX8lG6fZf/r+dNP5+Xol/
-         85fQszFF7JO3h7YiLqD4uX+V2upj9SVuDhVuB+wDz0I94XwgDrnXYKyq1hs1yYP3aXqB
-         eMQeStzK1IJKcfSqz7gL1oVktVg0/gVhVZ+lQZMEV/+FCXDVWypwK6gefhhLAd/UgZl9
-         jS7Qvko/BZJOWDR0fSUC5XExhzhRBZwaEAzky8jHrFHsorWwlYByrJi+U0CLPHt7myow
-         g/YA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798039589; x=1798644389;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rl8nkyeZCfF77BfpsDttv+gvyoIRq47EziOLYyJXz0w=;
-        b=wyroLKGRujWB0CKTwfgdQAdMVpu9s+hDv/tMEVemov9f5RTEDhzDczb/B2CvZWOlpa
-         TDwt+3dCcqLEW3FQFf7H51SqCT5U1QzRm4IW9GqeNC95W9zBXO8QARQdmWWR9qQDksZo
-         qmYyH/LGg7LRhMdeBEQLlUFfW/MqA5HXf5Pt4yA7RoVnnBpOoi0bKfWfydos09C9F1iy
-         yNCHa+WfgmmGW89nAy0kxy2y4WPqSEBqxPTzPIZmkWlUO/bH1ynTA313gnUHYg20XINs
-         JygdizolqtQtxnywMImTvVwwbkfRR2KJE780hwlEVgqLT/w34EX+8u7dgHa8MXs3qF5e
-         ChBA==
-X-Forwarded-Encrypted: i=1; AL+hErEyCIMTXTLYMmUoKQpp3G+tJdHdV5u2UWEF5AcYCM4O6qZF5unT3XSkiOiZClZ7rjHIm+8/rAg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFw/YRexTXIzZkfddy9YfRmzPYiqWX0fULuA1ySD2/v49P3qnlz
-	+hijOohuQUnkfQHSJULCGzT7tkyMo1+Bctp2s7r58dG9WJovybo73DCLFC1yVJil1bv4
-X-Gm-Gg: AZFdTZdwtTAsCDXBYyiKIBXOGhNISdl4iYQUyx/NG5awIXMCOkmC7oP86OHCJh2DgqZ
-	HVZpwjpt1fYe7fewInloJ8DzpBKsjSqDhVR1S9WR7xwSIT4E7CXyFRga+jvbCRKT3BDTE6AxH7/
-	E6aYklJY93ciCnQ/oOy0dxCSrE5yEnwsUnLypzoMxC9RyBpeIqPpMCcAqDFDAbMXMCCqHynbNkV
-	YVPcmfuIuoXFNf9MHfPlEF4GmFxjXtIW9cDiGJZSw89tnv2YLgt7kvnsyABsj4GnW5kXqYhz9Fx
-	Iwjf92N6arpnMqEuuPBrXYkdSqtPY9vRrMC0auR8GVL0sJOvq64+tyIgk26rCEAZwsDEz8bq1nW
-	QJT9ebOv8uzfF1Q+LatG1oLzD31abyJnMUamx7boVussO5PJecrXREwYnk8AdA2ztTNwMhkDIVR
-	bCSLEsZQWtPn6zid2h0KKpYwcfRx81Oz4u3k0YBEXL5u7Ieo/kfOp4Xx6cmDuJ+GFvqw/p1jy3G
-	s65ZTyLN03DOk98UqK+wOQAA2sf61LiMcCRuBM26pYkUXnGt7tNQTAsFNO1LpF4xD/Cgx7H9Woz
-	+4Xnf14bOKh65oNT+nLdOtJtdkV+Ff/wDbpTIbRXvmi5dQ==
-X-Received: by 2002:a17:90a:16cf:b0:3bb:d76b:6795 with SMTP id 98e67ed59e1d1-3bbd76b693bmr2728682a91.10.1798039588947;
-        Wed, 23 Dec 2026 07:26:28 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm23151409a91.9.2026.12.23.07.26.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:26:28 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: sashiko-reviews@lists.linux.dev,
-	Allison Henderson <achender@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	rds-devel@oss.oracle.com,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Avinash Repaka <avinash.repaka@oracle.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH net v6] net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
-Date: Wed, 23 Dec 2026 15:26:21 +0000
-Message-ID: <20261223152621.3044821-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179802811866.179043.3761136736127896438@kernel.org>
-References: <20261220091249.1574794-1-piyus@presceralabs.ai> <179802811866.179043.3761136736127896438@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlaUT76N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF071F000D9;
+	Wed, 23 Dec 2026 15:29:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039759;
+	bh=sg7zJorEvi8aFnQnhmAct9B+8yr061JYBJ9h/ALEs2k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QlaUT76Nmlq/Vv2IfrIiTIoRAUks6f1N4G1ijwKJ7hy7T65DhXUMs/3b7eCKWeWh7
+	 nCenwTYrT+CW5j/vxeLmLTL1Hg/9Xm9obsjs019wqQDI6ZaAVU0sL0ge+qYea8hFQj
+	 wG2WFoFJF6VAWHBhe5i1R+KC586rjM4WNPWlLAr9dCKug4Le9KwdIFVfdBfuM5VcqZ
+	 Yg+uRBE3gC8DzFbaD82SnxFNeFfLeVz98rAJwuIyfrOhQ09cMmbxDfKQLENfwGpjoi
+	 ui2sqDypBXixLyLfCim8NSQv87Q/issDJIFdd9tqoZKA6EWAJN7QFOk4mkqf+inRl2
+	 8ALiZzh/8FWyQ==
+Subject: Re: [PATCH] gtp: unclone received skbs before building echo responses
+From: netdev-bot+sashiko@kernel.org
+To: foresthhys@163.com
+Cc: pablo@netfilter.org, laforge@gnumonks.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ osmocom-net-gprs@lists.osmocom.org, netdev@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:29:18 +0000
+Message-ID: <179803975888.179043.8040969195890215036@kernel.org>
+In-Reply-To: <20261218142944.157934-1-foresthhys@163.com>
+References: <20261218142944.157934-1-foresthhys@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,51 +62,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 12:15:18PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can this wait_event() hang the shutdown worker if a send-CQ completion is
-> never reaped?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Yes.  On rxe, with a debug knob that drops the send CQ events while the
-path is disconnecting and a connection drop right after a REG_MR is
-posted, v6 hangs in this wait.  v7 waits with the same one-second
-timeout as the ring wait below and kicks i_send_work, which reaps the
-REG_MR and LOCAL_INV completions.  With the same knob the map returns
-after about a second and the connection comes back.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-I kept the wait ahead of rds_ib_flush_mrs() rather than folding it into
-rds_ib_conn_path_shutdown_check_wait(), so the flush and the ring wait
-still see whatever the last registrations left.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The same test also hangs the kernel without this patch, in
-rds_ib_flush_mrs(): the flush waits for its LOCAL_INV completion before
-the re-kick loop too.  v7 leaves that alone.  If the QP cannot be moved
-to the error state, the REG_MR keeps its i_fastreg_wrs slot and the ring
-wait waits for it just the same, with or without this patch.
+- [Medium] The commit message only covers AF_PACKET taps and cloned skbs.
 
-> Can the handler then write fr_inv and take the fr_inv_done waitqueue lock
-> inside an ibmr that has been freed?
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  edits the affected function and leaves it in place.
 
-Yes.  With a delay forced in rds_ib_mr_cqe_handler() after the state
-change, KASAN reports a slab-use-after-free write there.  The code is
-older than this patch and needs its own fix, which we plan to send
-separately.
+--
 
-> Should rds_ib_post_reg_frmr() check for FRMR_IS_STALE after the wait and
-> fail the mapping?
+gtp: unclone received skbs before building echo responses
 
-I think so.  Our stall test shows the map succeeding with the MR stale,
-with and without this patch.  Failing it changes what the map returns,
-so I would rather do that separately too.
+This patch makes the GTP0 and GTP1-U echo response handlers call skb_cow()
+before they rewrite the received Echo Request in place. This keeps a clone
+queued by an AF_PACKET tap from being modified. It also adds a
+pskb_may_pull() check in gtp1u_send_echo_resp() and a return value check
+on skb_pull_data() in gtp0_send_echo_resp().
 
-> Can rdma_read_gids() then read a freed cm_id, or rds_ibdev->max_sge
-> dereference NULL?
+> diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+> index f84a4f37e849a..c576a6cd3673d 100644
+> --- a/drivers/net/gtp.c
+> +++ b/drivers/net/gtp.c
 
-It looks that way.  This was raised on v2 as well, and Allison noted
-then that the info visitors are outside this fix; v7 does not touch
-them.
+[ ... ]
 
-v7: https://lore.kernel.org/all/20261223152349.2630576-1-piyus@presceralabs.ai/
+> @@ -675,6 +683,10 @@ static int gtp1u_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+>  	struct flowi4 fl4;
+>  	struct iphdr *iph;
+>  
+> +	if (!pskb_may_pull(skb, sizeof(struct udphdr) +
+> +				sizeof(struct gtp1_header_long)))
+> +		return -1;
+> +
 
-pw-bot: cr
+[Severity: Medium]
+The commit message only describes the AF_PACKET clone problem. Doesn't this
+hunk also fix a separate crash that a remote peer can trigger?
+
+Before this patch, gtp1u_udp_encap_recv() only made udphdr + gtp1_header
+(16 bytes) linear before it called the echo handler:
+
+drivers/net/gtp.c:gtp1u_udp_encap_recv() {
+    ...
+	if (!pskb_may_pull(skb, hdrlen))
+		return -1;
+    ...
+	if (gtp1->type == GTP_ECHO_REQ && gtp->sk_created)
+		return gtp1u_send_echo_resp(gtp, skb);
+    ...
+}
+
+Suppose skb_headlen() is exactly 16 and the rest of the request is in
+frags. gtp1u_send_echo_resp() then called skb_pull_data(skb, 20).
+skb_pull_data() only checks skb->len, so the call chain is:
+
+skb_pull_data()->skb_pull()->skb_pull_inline()->__skb_pull()
+
+In __skb_pull(), skb->len drops below skb->data_len and BUG() fires.
+
+One GTP-U Echo Request with data in frags could trigger this on a device
+created with IFLA_GTP_CREATE_SOCKETS. No packet tap is needed. skb_cow()
+alone would not prevent it, because it never pulls frag data.
+
+Could the commit message describe this fix, or could the fix go in its own
+patch?
+
+The new return check on skb_pull_data() in gtp0_send_echo_resp() is also
+not mentioned. That check looks purely defensive, because
+gtp0_udp_encap_recv() has already pulled udphdr + gtp0_header (28 bytes).
+
+Also, the subject line is repeated as the first line of the body.
+
+>  	gtp1u = (struct gtp1_header_long *)(skb->data + sizeof(struct udphdr));
+>  
+>  	/* 3GPP TS 29.281 5.1 - For the Echo Request, Echo Response,
+> @@ -684,6 +696,12 @@ static int gtp1u_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+>  	if (!(gtp1u->flags & GTP1_F_SEQ) || gtp1u->tid)
+>  		return -1;
+>  
+> +	/* Make sure we have a private writable head and enough headroom for
+> +	 * the new IPv4 and UDP headers as well as the larger echo response.
+> +	 */
+> +	if (skb_cow(skb, sizeof(struct iphdr) + sizeof(struct gtp_ie)))
+> +		return -1;
+> +
+
+[Severity: High]
+This is a pre-existing issue, but this comment and the headroom calculation
+both assume IPv4. What happens when the kernel-created sockets are
+AF_INET6?
+
+gtp_newlink() can create IPv6 sockets with sk_created set:
+
+	if (data[IFLA_GTP_CREATE_SOCKETS]) {
+		if (data[IFLA_GTP_LOCAL6])
+			err = gtp_create_sockets(gtp, data[IFLA_GTP_LOCAL6], AF_INET6);
+
+An Echo Request received over IPv6 then follows
+gtp_encap_recv()->gtp1u_udp_encap_recv()->gtp1u_send_echo_resp().
+gtp1u_send_echo_resp() has no sk_family check and does:
+
+	iph = ip_hdr(skb);
+	...
+	rt = ip4_route_output_gtp(&fl4, gtp->sk1u, iph->saddr, iph->daddr);
+
+This reads the IPv6 header as a struct iphdr. So iph->saddr is bytes 4-7
+of the IPv6 source address and iph->daddr is bytes 8-11, and the sender
+chooses both.
+
+If bytes 8-11 match a local IPv4 address, can udp_tunnel_xmit_skb() send
+an IPv4 UDP packet from port 2152 to port 2152 at an IPv4 address taken
+from bytes 4-7? That packet would also carry any trailing bytes from the
+request, since the skb is never trimmed.
+
+If they don't match, the response is dropped. Either way, the IPv6 peer
+never gets an Echo Response.
+
+gtp0_send_echo_resp() already rejects this case:
+
+	switch (gtp->sk0->sk_family) {
+	case AF_INET:
+	...
+	case AF_INET6:
+		return -1;
+	}
+
+Should gtp1u_send_echo_resp() have a similar check?
+gtp1u_handle_echo_resp() appears to read ip_hdr() the same way.
+
+>  	/* pull GTP and UDP headers */
+>  	if (!skb_pull_data(skb, sizeof(struct gtp1_header_long) +
+>  				sizeof(struct udphdr)))
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218142944.157934-1-foresthhys%40163.com
