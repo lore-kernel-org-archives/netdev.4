@@ -1,84 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031910;
-	b=vq5ZwnS9RFdVyyVFbClcdbXLUmfxfm981l83+feNc4o/vxSrsJQ3lX+6eBMZ8qduoVdt
-	 a5M5hsIXb7a3xwvkHFAoWtmLwtJm3Y6MNPa1W2b4p0Ock9Mv4VmYDQvEzpwHsE8y7rwgp
-	 MORpIpJy/xoBjfOIjtsXt1qVBS9fTFGViVPkE0TsG8VeCV/A6WjcPRh7dVxxotdYR2ehm
-	 P9VbjqorTYqU/nE8fowJ9QRtMucWCR5BWZGPy0gNlQmlO7jwcB40fS//uGIwoYO1biKX4
-	 PAUpLebqPa5xTZytIX5WNfXCCi51v8qqBkh7lX24gbiWhM3ixx2NA1Hef9JSPGLzA0A==
+	t=1798031920;
+	b=inuk8sQ2yZwJdVjM+2yX92Y9xiPDyeVvi6dy3TC7tZKSRgpF88YgRJh/U4lQAqojDLsu
+	 c9SOjRInLIMIVrmuHVRBp5ubcMuYZs2RwJZaxtpnFlswA3BqXEMzrpOr8jx2246aGo9R7
+	 0tiVKQig9PV5kQSvWaaXpGQdpkS9sxPPd/UycVla0CUI6ClMnQroaFi6P0wEjiIEGGMGh
+	 5SSi1hylD8g5ctsOwtCkRCkOqvEJ13b/MqM9eFz7PClG1Kp61vQOEB/uD9F8yOCiy9jba
+	 saabrSwKJ3/dRjVRlA4Br6qu00iC4uApbm+yctbOjys+jIHpjbZrQuQHEi25bW/4zhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031910;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rcZ0XmeqsmR7AOM+9YK4w9OiBELKxVu+OQUQIg3qVBw=;
-	b=4qi1iK4gdrki+obC+cBRqTcmQfSevp07KVF/UC0+BPXZoUmEHKX/VBsbR3qQcLEMl3+2
-	 djox14j4uTIMnxDE/BCz3OM0DeZ+vZs5HAg370kUBLZv19NWQ1t+1M7HWcBGqFs7Rshbe
-	 T2kKmgMCAIci83P9a5c/nGQkPhcw3NHQjLgdrhB0U0I+Rhu7VQtc+arImao64zCmco3Cp
-	 dNt1gsQydFZHFEQ8ON6ZuKNU5dc74r4YLlZrl6dWQ1N18l1abrAgqJefS4AxiofFZ3Lkq
-	 QfPkbbiKTR3FDodqfagUeDR1f/Zkd9fn5VTt5fBl0sPg4Lo81Xrox0S195C67oct8TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031920;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=JA6abHd1pvtY0qDWnqwZvrEgkg95SUrH4QumilbRp10=;
+	b=i1fukqbFqN4dZ5hpwUmNAXNNB9uZWN3nYnNBee7it1dAdqyEOVgv9yJtwFT3cizv06mA
+	 atN0yXDHysGoRqVUQiedN+UNp0uE5ifgXqdHccMy3f2ORqrOhpgvfCdPOUVKtK0ZIqhXn
+	 GXxESrEg4xtqN9hhTwTQXgD0cVJctN2E/no8LQxF3dJzWvmySCUHexfmMV/Rq34tRFytE
+	 LDUQ1yuVAENwqhxWuNX8PGkVW36AJHwQLxJoLi9fFwBCmQdQc0ICT+pM+QxmIevEJ5nFx
+	 /mCvuttq8fZiEPgxfJPwrwAZSfUz7nrwHaxJEHCv4khZ4oXsmUO1wLfYCFLcUZeSGHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=A7qw6IaD;
-	arc=none smtp.remote-ip=203.205.221.249
-Received: from out203-205-221-249.mail.qq.com (out203-205-221-249.mail.qq.com [203.205.221.249])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+gzpTSq;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649C8606A31A;
-	Wed, 23 Dec 2026 13:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED03E606A31A;
+	Wed, 23 Dec 2026 13:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED03E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=A7qw6IaD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798031906;
-	bh=rcZ0XmeqsmR7AOM+9YK4w9OiBELKxVu+OQUQIg3qVBw=;
-	h=From:To:Cc:Subject:Date;
-	b=A7qw6IaDZx3meh7rFX//KdriMH8gVBxHmVPYZGSvmmu9lpqLbCULGe+tJHW35lAj7
-	 /OtO8+d6LW6+96PA6Y2yctwKMFQW/Ts0E0qx9bY2CW3tMhS/5a/4fdzpGXzmBnWVeA
-	 ViDHDqzkFRhfUSiIQG5EXuiv8V+sWD9PelDLrXbU=
-Received: from [192.168.3.119] ([2406:280:1003:bf72::a7f])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 49785E9A; Wed, 23 Dec 2026 21:18:23 +0800
-X-QQ-mid: xmsmtpt1798031903t0ocnhire
-Message-ID: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
-X-QQ-XMAILINFO: NWz9UcDegcjfZmHUtCQc67RTc9OE39zmjACqZdJS3DWJXVIOMHfwzrcp45TYTx
-	 F6IwXwxag2NsQ1KD9j2cRADpijiUA1esFxiW+HKjcDucPy7f1Ph56gQzSVRQtz5HuHrlTB7BQ1vT
-	 qwjh1nKZw1p9cPKf4erxn9dSXeonYIbmeFd6WilSeF6YmmwZctyTanEZzs+MMlmCU25Frm8eMz7I
-	 1E8edc0B1O3CGMAF1l+o4Oq/Y4opwAxzdAAzJkuThvpMmU/WjlrPhUBbmXcg3bptRV2751hmQ62U
-	 Vtrh9vscBjkickxlE56nXts2TmaFAAafhqqaAcsGZZkb72E2BU+iqxyRtfBZoXT9r9s83dSIubiX
-	 nxzZEZYCiZsY8FwIclEoIRdYHtIBJcopfvMS3mwOlaDOnkhwsMITpeuUJZMLYrqLSVNHP1xnnqKr
-	 /kk5kUs9lmXworaXZ6rV6eZJSC+uBWPe14bSOcIZJx/lfGhLE5c81s7LAvg681tR4659JkYBKCDG
-	 v8+EXzb6f/t9y8HEvkriAH0bUH1J5BhT62pAqKa4aAL9LZ0Slbmjpq9Pa4vW/ovjI4pxAmKKnhJb
-	 18TLClKxeslcLU7ncNBDdhI4vfhQ1Ek+1Kec6vPRAZQhO14tfLBqVlfzXTxTj/C8J7FgwAzksit1
-	 eEh3oglHaxd9jqupnRNe8EOUe12KtDSkl/GAHglHTg5AznrXt8dEk5nmAr05pFx0GMwUsl+uVFF7
-	 l5Npn0JbKgDXe+AX/KVK+vZ89nqIw5o0+IcoOjae+4VzInmm0st6jm3bkmtNBoZV0NS/uJ3ncsq0
-	 lWqkUoA+68d/MOazsNa+05Ki/5nB6IbbCPlFlIf30V6OyLdsbXaJeyTpbP+Z5Wq+SspyYx7+OaNK
-	 6tReNH7ftCF8Z7w0503A9DyNwy5bkziXWfdNKATNFE8DkKBR0vR7bChaRAuAhjxfaOuSy+d2cwm0
-	 L/FZtFMxQDsjDWX57grG5a69OC0Blm0uYIQc3ud6zuk9PTg8ZVFyB01WvWbbCbneFWXFncpg95oB
-	 cs/Vqiv5iXiSVW4tPur6DGKOqzZaIicoWShENYzWGoRoobPsi5ZWqxRoKXoJH3cPLoD/2nQXMZeP
-	 QDuJK52ij8LDgp/yQPV9ZZW0yyQHihFdtujNFW0zGX9IYyf0dwlXmYwIKcZMT30pt8OOXRSCAxWJ
-	 oRd/WyCgW5oHuKCOWmf8SJL7al2hjAnmACklj/cQh0a1eZxw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-USESPAMBG: true
-From: pikaball <pikaball@foxmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
-	pikaball <pikaball@foxmail.com>
-Subject: [PATCH net] net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
-Date: Wed, 23 Dec 2026 21:17:32 +0800
-X-OQ-MSGID: <20261223131732.b251d18a-1-pikaball@foxmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+gzpTSq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798031920; x=1829567920;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=JA6abHd1pvtY0qDWnqwZvrEgkg95SUrH4QumilbRp10=;
+  b=j+gzpTSqa/2lWevqfpfyJbGaGfCDI4+lhNpLl2uCQbkURSVrOIlwiKGO
+   0O9TCCGCxcdQC1uRA2YabQsMHJ3hS9OQqZpexLMssNAxKn5h+HfdKfru+
+   DtWXG8l1cxTr/vqfyJ4Rj01iTHdDoQ17OjeQ32P/I/jreQk270uu/NTZH
+   T6qbF7DOGkCO7yk61wQJX3w3/iuJx61MX00WLcmQyxH/yj0s73LK2OXms
+   l61EdK5fpNWfpQx8JSSNtb4eD5Unod6eyvhXG39SddnP2yTFcV6A40A4a
+   +YBC1R+VgKR2yBS328v16x1HTaLih/WyN9p87K+UieJt62WVwp7D7L481
+   w==;
+X-CSE-ConnectionGUID: 7XStWNFpSoiJ7zkamnQ6pg==
+X-CSE-MsgGUID: +2IlQ8l4RW6b8T8QprimdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7008525"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7008525"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:18:39 -0800
+X-CSE-ConnectionGUID: +PPAA+CqRHiFaS1ea1LFgA==
+X-CSE-MsgGUID: l/M3EpeHR5Sq4478qvoA0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19023814"
+Received: from mev-dev.igk.intel.com ([10.237.112.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 05:18:36 -0800
+Date: Wed, 23 Dec 2026 14:12:05 +0100
+From: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
+To: Damien Claisse <d.claisse@criteo.com>
+Cc: "konstantin.ilichev@intel.com" <konstantin.ilichev@intel.com>,
+	"michal.swiatkowski@linux.intel.com" <michal.swiatkowski@linux.intel.com>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
+	"przemyslaw.kitszel@intel.com" <przemyslaw.kitszel@intel.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
+	"jacob.e.keller@intel.com" <jacob.e.keller@intel.com>,
+	"aleksander.lobakin@intel.com" <aleksander.lobakin@intel.com>,
+	"maciej.fijalkowski@intel.com" <maciej.fijalkowski@intel.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH iwl-net v2] ice: fix MSI-X max capped by the default
+ queue count
+Message-ID: <ayvIpcAUnOzc/VrF@mev-dev.igk.intel.com>
+References: <20261223114740.1528885-1-d.claisse@criteo.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,124 +94,126 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <20261223114740.1528885-1-d.claisse@criteo.com>
 
-qfq_dequeue() caches q->in_serv_agg in a local pointer before calling
-qfq_peek_skb(), which invokes the active child qdisc's ->peek()
-callback. A child qdisc may drop its last queued packet during ->peek()
-(for instance sch_netem feeding a zero-limit child qdisc) and call
-qdisc_tree_reduce_backlog(), synchronously re-entering
-qfq_qlen_notify() -> qfq_deactivate_class() -> qfq_deactivate_agg().
+On Wed, Dec 23, 2026 at 11:47:54AM +0000, Damien Claisse wrote:
+> Commit ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()")
+> lowered the default number of queues, and stated that ethtool can still
+> raise it up to num_online_cpus(). But it also lowered pf->msix.max, the
+> maximum number of vectors of the PF, to what this default needs. On a
+> 32-core/64-thread host, "ethtool -L <dev> combined 28" is accepted, but
+> only 16 queue vectors are allocated and queue pairs share interrupts:
+> 
+>   ice 0000:45:00.0: Failed to allocate 28 q_vectors for VSI 6, new value 16
+> 
+> Although it is possible to work around this issue with the devlink
+> parameter msix_vec_per_pf_max and a reload, it looks preferable to have
+> sane defaults for most use cases.
+> 
+> The vectors above pf->msix.max are reserved for VFs. Size it from
+> num_online_cpus() as long as this leaves at least half of the vectors to
+> VFs, and from the default number of queues otherwise. This way, systems
+> with fewer cores can have one vector per queue, up to one queue per CPU,
+> and SR-IOV still works on high-core systems, where nothing changes.
+> 
+> All VFs that could be enabled before still can. But depending on the
+> number of CPUs and VFs, each VF can get fewer vectors, and so fewer
+> queues, especially when the number of CPUs is just below the limit, as
+> in the second line:
+> 
+>                            PF max       vectors per VF
+>                        before  after    before  after
+>    64 CPUs, 2 ports        36    132         5      5
+>   200 CPUs, 2 ports       104    404         5      3
+>   512 CPUs, 2 ports       260    260         5      5
+>   512 CPUs, 4 ports       260    260         3      3
+> 
+> (computed, with RDMA and Flow Director enabled, and 2048 vectors and 256
+> VFs per device split between ports, all of them enabled)
+> 
+> The issue was found on a machine in real use. The fix has been tested on
+> this host, with a 2-port E810 NIC and RDMA disabled: with 64 channels,
+> 64 queue vectors are allocated, and all 128 supported VFs can still be
+> enabled, with 5 vectors each as without this patch.
+> 
+> Fixes: ee13aa1a2c5a ("ice: use netif_get_num_default_rss_queues()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Damien Claisse <d.claisse@criteo.com>
+> ---
+> v2:
+>  - keep the default number of queues if the PF would otherwise use more
+>    than half of the vectors, to preserve SR-IOV on high-core systems
+>  - mention the impact on vectors per VF and the devlink workaround in the
+>    commit message
+> v1: https://lore.kernel.org/netdev/20261221170052.1434785-1-d.claisse@criteo.com/
+> 
+>  drivers/net/ethernet/intel/ice/ice_irq.c | 20 +++++++++++++-------
+>  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/intel/ice/ice_irq.c b/drivers/net/ethernet/intel/ice/ice_irq.c
+> index cd59579568b7..15e7cdef969d 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_irq.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_irq.c
+> @@ -104,12 +104,19 @@ static struct ice_irq_entry *ice_get_irq_res(struct ice_pf *pf,
+>  }
+>  
+>  #define ICE_RDMA_AEQ_MSIX 1
+> -static int ice_get_default_msix_amount(struct ice_pf *pf)
+> +static int ice_get_default_msix_amount(struct ice_pf *pf, int total_vectors)
+>  {
+> -	return ICE_MIN_LAN_OICR_MSIX + netif_get_num_default_rss_queues() +
+> -	       (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0) +
+> -	       (ice_is_rdma_ena(pf) ? netif_get_num_default_rss_queues() +
+> -				      ICE_RDMA_AEQ_MSIX : 0);
+> +	int target_vectors, others, rdma;
+> +
+> +	rdma = ice_is_rdma_ena(pf);
+> +	others = ICE_MIN_LAN_OICR_MSIX + rdma * ICE_RDMA_AEQ_MSIX +
+> +		 (test_bit(ICE_FLAG_FD_ENA, pf->flags) ? ICE_FDIR_MSIX : 0);
+> +	target_vectors = others + num_online_cpus() * (1 + rdma);
+> +
+> +	if (target_vectors > total_vectors / 2)
+> +		target_vectors = others + netif_get_num_default_rss_queues() * (1 + rdma);
+> +
+> +	return min(total_vectors, target_vectors);
+>  }
+>  
+>  /**
+> @@ -137,8 +144,7 @@ int ice_init_interrupt_scheme(struct ice_pf *pf)
+>  		pf->msix.min = ICE_MIN_MSIX;
+>  
+>  	if (!pf->msix.max)
+> -		pf->msix.max = min(total_vectors,
+> -				   ice_get_default_msix_amount(pf));
+> +		pf->msix.max = ice_get_default_msix_amount(pf, total_vectors);
+>  
+>  	pf->msix.total = total_vectors;
+>  	pf->msix.rest = total_vectors - pf->msix.max;
+> -- 
+> 2.53.0
+> 
 
-When that occurs for the last active class of the current in-service
-aggregate, qfq_deactivate_agg() already charges it and selects a new
-q->in_serv_agg via qfq_choose_next_agg(), unlinking that newly chosen
-aggregate from its group slot with hlist_del() (setting pprev to
-LIST_POISON2) and advancing grp->S.
+Don't you think after the changes someone can come up with the same
+issue from the other side (previously I have X MSI-X on VFs, now I have
+less) and publish a fix?
 
-Once qfq_peek_skb() returns NULL (len == 0), qfq_dequeue() continues
-with its stale local in_serv_agg pointer and invokes
-qfq_choose_next_agg() a second time:
+Anyway code looks fine, I am not strongly opposite, just don't want
+everyone to tweak this in code when devlink + ethtool allow any changes
+to MSI-X.
 
-1. If another aggregate is eligible, the second qfq_choose_next_agg()
-   overwrites q->in_serv_agg and strands the previously chosen
-   aggregate: it still holds active queued packets, is no longer
-   q->in_serv_agg, and has already been unlinked with LIST_POISON1/2.
-   Subsequent class deletion, qdisc reset, or netns teardown enters
-   qfq_slot_remove() and faults in hlist_del() on LIST_POISON2:
+Reviewed-by: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
 
-  [    5.827915] Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
-  [    5.830230] KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
-  [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
-  [    5.842289]  <TASK>
-  [    5.842538]  qfq_qlen_notify+0x1b8/0x260
-  [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
-  [    5.844013]  qfq_delete_class+0x24a/0x530
-  [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
-  [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+Just curious, do you really have better performance with this number of
+queues? I remember mailing thread when the
+netif_get_num_default_rss_queues() was introduced and most comments
+around that was that it is wasting of resources to set queues to number
+of CPUs. For example [1] or [2].
 
-2. If no further aggregate is eligible on the second call,
-   qfq_choose_next_agg() returns NULL and qfq_peek_skb(NULL, ...)
-   dereferences a NULL pointer.
+I understand that devlink reload is less handy to use than ethtool (as
+you said, you have to remove VFs etc), but can't you just set default
+you want after probing?
 
-Reload q->in_serv_agg and retry whenever q->in_serv_agg changes or the
-peeked class becomes inactive across qfq_peek_skb() (bounded because
-each deactivation removes an active class and reduces sch->q.qlen), and
-return NULL when qfq_choose_next_agg() finds no eligible aggregate.
-
-Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
-an unmodified kernel without error injection: attach a root qfq qdisc
-with two classes on lo, place sch_netem (delay) feeding a zero-limit
-child pfifo under the first class and a normal pfifo under the second,
-enqueue one packet into each class, let the delayed packet expire on
-peek, and delete the second class.
-
-Before this patch, deleting the second class faults on LIST_POISON2 in
-qfq_deactivate_agg(). Tested against the reproducer in QEMU after this
-patch, confirming clean packet delivery from the second class and clean
-class deletion and qdisc teardown; tc-testing selftests were not run.
-
-Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
-Cc: stable@vger.kernel.org
-Signed-off-by: pikaball <pikaball@foxmail.com>
----
-Note: A separate stalled series on netdev from Nov 2026
-(https://lore.kernel.org/r/20261112164954.2786444-2-Jeremy.Jean@oss.cyber.gouv.fr,
-currently in changes-requested due to issues in its deferred_enqueues
-replay logic for duplicating netem) also touched qfq_dequeue() peek
-revalidation. The crash fixed here does not involve netem duplication
-or recursive qfq_enqueue(); it triggers via ordinary drop-on-peek ->
-qdisc_tree_reduce_backlog() -> qfq_qlen_notify() and needs only the
-minimal qfq_dequeue() recheck above.
-
- net/sched/sch_qfq.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
-index 3e2b40b..bdade13 100644
---- a/net/sched/sch_qfq.c
-+++ b/net/sched/sch_qfq.c
-@@ -1104,17 +1104,24 @@ static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg);
- static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
- {
- 	struct qfq_sched *q = qdisc_priv(sch);
--	struct qfq_aggregate *in_serv_agg = q->in_serv_agg;
-+	struct qfq_aggregate *in_serv_agg;
- 	struct qfq_class *cl;
--	struct sk_buff *skb = NULL;
-+	struct sk_buff *skb;
- 	/* next-packet len, 0 means no more active classes in in-service agg */
--	unsigned int len = 0;
-+	unsigned int len;
- 
-+retry:
-+	in_serv_agg = q->in_serv_agg;
- 	if (in_serv_agg == NULL)
- 		return NULL;
- 
--	if (!list_empty(&in_serv_agg->active))
-+	len = 0;
-+	skb = NULL;
-+	if (!list_empty(&in_serv_agg->active)) {
- 		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
-+		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
-+			goto retry;
-+	}
- 
- 	/*
- 	 * If there are no active classes in the in-service aggregate,
-@@ -1151,7 +1158,11 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
- 		 * choose the new aggregate to serve.
- 		 */
- 		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
-+		if (!in_serv_agg)
-+			return NULL;
- 		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
-+		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
-+			goto retry;
- 	}
- 	if (!skb)
- 		return NULL;
--- 
-2.56.1
+[1] https://lore.kernel.org/all/20220128142728.0df3707e@kicinski-fedora-pc1c0hjn.dhcp.thefacebook.com/
+[2] https://lore.kernel.org/all/1339595955.22704.352.camel@edumazet-glaptop/
 
