@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992296;
-	b=b3AOSjufJXALdfl5RkIZRbZOy5i/T0X67GoU6kP3Jiy9I4AlwvaueqNzS/4Rk7NrHbMw
-	 ovPwo3mgqfe16m8zaQDGec9krxaIvGwDRYcPeHo1cnepcQE9j4tF96zvYjqPXeYehiLJl
-	 p09E732Woh2qvMLW9n9N2FgaivDxU0L6/ojT8mKY405PkfToYitoe+qlWYio0rm+drPAM
-	 mo+r9r/hlaw//tL+0SrLn6c9W2dEt22ZF/Qpp7VtyCXqL2srygEdqvp5fJqfxQPbhhEkC
-	 JR52KuGcrTmLkGlf2Xa8IwDfhD9NAD84o22K58xR7XOgMVJEA3zcy5lCJ/EmPN8xx5w==
+	t=1797992473;
+	b=lCZ6+a525si6Bc52VLG6Fd36ZzucJyo9w1Pe5XerfLsr5Rbiyp0Z85Vh9wbxElbFRfZC
+	 F/QV24pDuEAgN6i2bHIYweSUkWib60mF+ztoj0S9Ej902ERIQaaD5+XC97ewb/AapMbBt
+	 ZdAgltWWxyI3XgwTD+4D52Oq/KUZh4D71xLyAB6ZQCqxHR7Vtd+hhXjBEEgFTEMnFbKcK
+	 RtjtRqP+6H9XPmqu9X6js8ii8dVy0D3kI4twGjFwpFyaeudvL3Yn5/irGwCEU1Ml+HV9/
+	 hGMbOAtkzEAlp4C52ivrcrBA07laWn4ZjD1aQAc/iiNtr3jUoJgV+lHK0KQ/l6vb1Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SeetXjcFcM/RE5kOLpzi5QAIeBSFAQ6TdOKx6ZRDT1Y=;
-	b=1XU70ODuS9niVC6QglCIrTwt1Uxp7rJLD0HhPLKhOvVUEkP64Fbs2PXY+FJJFZORDdiW
-	 KYuUcrdE9tZ4FtAPvdyAi0a6MjUh0IiDFKG/h/S6sMRjLOTw+A82lVJk/60usaD8mmQiQ
-	 7C0FtCqfu/lmwkRx1O1I0jeCD7ay+MLaeTCiWRE73qi0tcoA9ubGKJNLwAQTIa/X3aKes
-	 arXg8ZU4v4W5AamTmKL6sMAs3sf29rTKLIiB/eTtCHfxy8IkwGmDnK4mj7xmAou+JOX0Z
-	 4ffCwSb1jDDp/Gjg3EFRDagvw8PArWCZWydc/JtmU1BKIfyLN/c2czIXcmoIPSh0CmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992473;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3YPoLtWvgCRTWzF028o5TwBvsQjwf7ga5xe8wKc3HOI=;
+	b=Bdb7pr2gaJvg7vcPHbhoL/kcW7Y4USIzMZD8kAptK3rvLK5F7TGTy3aw3hOJFDcCIrEE
+	 V/JDFHQRY8mD8AyxT+3fGMXYPj82hCnn5x40LGcpUX5npNnmZkcL3OBPZaAJ2jRzm7fX4
+	 TQzXuG2bfhFmy2RDrbG2dUze+MOLsv9Uv627S5XseIu4gP8jFogSL89ekEHhJ+eCJJTwd
+	 PU55JmMSVyb1626WtvKg/2uAIJr7Sd2eE0m9cNFgmic/hubRO4FeAeeIHpq3q/NtsODOs
+	 KoKcFFL3n3xApHfOtqSbt6K3etO7goznEFuOAGRlFvEPlvPE8pAAnHKIRtF0R/nnQEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4tnBBEz;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fK8L+1a+;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85263606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85263606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CA0606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CA0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4tnBBEz
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce4444892a7so627396a12.2
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:18:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797992295; x=1798597095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SeetXjcFcM/RE5kOLpzi5QAIeBSFAQ6TdOKx6ZRDT1Y=;
-        b=i4tnBBEz3Z5+t4W3M5bQXPoo3mTjoxmIVcYuHT1EuevF6kdV/rd9CAzRFglE9V3Chc
-         u5PbPMcZ7tth2dvqu/M5pEmgXv6wxVQdCRqYPb1wXqg1enmqaQVw8MWA8fk3mR2q4fhd
-         /9zh4OKYeCYffXK7xJjQO3FxmVihi2Lwcn1h1gGhHmc4qeeiwzcHGCxgHyaRR0Q11BMK
-         Tog15AZLC3QCfnNIUvWgHpRFmPSFik0/O5d6Q4Z3/e6VPegKAhIB6BA/Xommw8FhJVd2
-         fJry1cRHp+3QZkeiAvfGI3F3SJmc1oX1UtPWQlrakjFbbfANECH7SsoM5Bi91up63fHS
-         uxEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797992295; x=1798597095;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SeetXjcFcM/RE5kOLpzi5QAIeBSFAQ6TdOKx6ZRDT1Y=;
-        b=KDNgpcsKUUCUNBVXMgITP14hkWFfpVzR8VNrNOtpo+DxFZu0Kdvj5eODX/FYsZ3u5A
-         +s+1H1u5n9jYMgOhsd45V3M8mvt1Dc1F7Z7VaMVk5piignxxX8AXbkakhRxDl8YodHZb
-         P/Cscsfsgef++2Ssczg+7jQve8uJnjzjvEFZ4BUu2sltUUGQbkh1lJeTb7eHtt8Ffg44
-         aj7DrW9966qVRi2WMWPv9g4Rdzt1MgmuX1TKsZH46bHxY2NhqdYUXVsbgQb/7+cjeesc
-         Q0uDz8qr01gNdR2+WRyi4P+5LsSf10o1ff7RocDin413LuidPVFMkYIlqtdn9CKPVAEM
-         OWJw==
-X-Gm-Message-State: AB4q+uFi4QwuBYEFbc7Odr7afxVa81OHjrssesv70Q3ushkV18iEobfr
-	Edbex6fD79YmeRIoXsfVk2tJWKvo4vmRWyOiUQC6Td581gIJ2psHOtupUDgwoiBr/zw=
-X-Gm-Gg: AZFdTZdkzS3MxQ2LeU6t5DHoeaqWVredDBK+g57jbLxqJqwdhYCiCUo98iTgK6/zfgG
-	kRO/PG+zae5vdT5schVqFzvI6PJLRL0ZaDFvH4jqZx7I+zJc1b9xDbNjYrH4PBaZtxN6qPslTIL
-	PMLUxEtXU+6kn66GQSGfVSjgXfuhjRmPuujjYcFZwRSpU1+i4ymmG5nw+eI7YhDE9cA+qGMGf6H
-	8pfKIbimyR7iAVKKKS1oGk0sQNMHulnQO80CFD+meDscz+uHHBxjnOc/el5QcKtV7ufCXKzXpcd
-	DxYMODttdnvbzr72/g3bbk9SUkh13OJYztKzDk9BzcXgX1BZXV0I7lPaSECtCvRYYkEnEDtiEZK
-	0WNXz1qJwzrKZdHtmyFE3EBRuHDiyR/LH6RLFRR9Uld8bJpBXh9r4nIzh1U+fvUKh/EDeVPUOLw
-	BoYzR7UvsNKK65Q6j735xWIi7QNf44BoF0p/AV26d/m8nIZqNDR5G3mPNAN7G1UBqtNfBpuUBGW
-	G5PC+O/GjoM/XQiAKe+zqb5r9rUOftrOh7aaAOUNO05KfmuUYwN8fcsH9sDuTVw4Rde6oawNc8b
-	99DZVGzm/XR/wPqH/g6d37An3bMZCXxxDjmdmhI+J78QfGk2xuqEvvDmXtgGs4SCV3PYrPOIICr
-	R7JX3yq40KncJfYQx3fn/02JGZguiXgAvdduFDvgrhvtO2JKQxSpS6ztexg==
-X-Received: by 2002:a05:6a20:94ca:b0:42d:d386:b0ec with SMTP id adf61e73a8af0-430dd41bbe9mr4517466637.47.1797992294477;
-        Tue, 22 Dec 2026 18:18:14 -0800 (PST)
-Received: from WR5220G5-Peking-BMC.labs.lenovo.com ([103.244.59.5])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a10bsm10106351a12.9.2026.12.22.18.18.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:18:14 -0800 (PST)
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>,
-	Paul Fertser <fercerpav@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fK8L+1a+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797992460; bh=3YPoLtWvgCRTWzF028o5TwBvsQjwf7ga5xe8wKc3HOI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fK8L+1a+vw6apvkV0EVC5BWdnkIXyny4AkCZuIcB8dLgyvuHZ2oSLUF9zjtdGQat1
+	 uRbzEXsVg8cYUx6LPPeGAwWyLkhBvu34kR/gjYjkXXovtiaP4+DNo1PfCCoIrsZDFq
+	 m7wxlzAJdwKl4Xvh820qwKrehCsiEcwou0T9LB1U=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 53420866; Wed, 23 Dec 2026 10:20:52 +0800
+X-QQ-mid: xmsmtpt1797992452tid6xyd7s
+Message-ID: <tencent_90137828B4F416EAD300F71C5DD40A45A107@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499ufVX7+RfST3mVGrPEABh5whYVJ7yfC0Z7sdNg9FRGVZnMTTbz20
+	 Mh4sOmDWnETkyt3ON2O1x6Ipal6MbphQ50bEl8YEdFNlZcMXB9hZANJfS8ifi5LIOufu9Jqm+edw
+	 Y7GIImNJgThYhgvEvgPoLaGAimXV+bggWIzTEBzG2AZ0+7tGZRLJQ/eNr+8lYOEX02fLnB2i1Qdu
+	 8XR9YrZ7M2+1vVV2ChlVcMJdubDidCdJMzdBruicKPbGekLnFr8FA+VpE5uNFh9pWFX+bIQ3AA1l
+	 8t0VuqmZb5yj1HnHCmmUd9rIqBQwCP/BTJ3bHDhZS/XPm2LEi64sBXg0TFFuabatd7/EWaDWcOrP
+	 hOXeTcvNM5pc/yJt6QH0cZfU5tLaf7jcHb1lsZyKYHmsFB6+LJE5xc1hWIJWwyjA+ycFKAlJ5W0Y
+	 n7R6BVuHU45ReJkVXduj/aGaBAPHgtJ708H7bvCQlIz+e/s2RD3Fu0TT1ZbWyTb44ZlqvR+omr2n
+	 KvzRbs9orwmcDSxu7D+f+Hy+xRgQCP1405PqROFIrowe52CmUm2l24cbdMVKJ2iaa+VhC/MtMDtG
+	 qSQBfL6z8XjUgj1XEKNQBcP3/KLdMrwl1wuDBqLdc9NNFgSoEuFVAQitfU7nncoWhkZYti/zonXq
+	 3yt3LyKbzUsif139RjqmSIiNV711pkksM+a3Ivzn/q3BVP1QfbSwhRcTT8dstRdYTu1nQk4lO6cZ
+	 La/6sRHNV5/mYMxLwLS3CY/EYgdnmT9BAxs7npou6NhjduSZHoYUy3c2uj978GUPQVYCDGTV96Pv
+	 RYtJ9gq5uJHU+qtWHtj3zbO5bEszyUdVxHAirCpKqsJLQhVLPH/y8KSR54KTZwqetrSHEYoOIPpJ
+	 /YmFNEbraxK0/8/Ag31if8kES3JBQjezsF5s82WXfCk2LE4bWJOTgt/7yV2RvJ4Jl/k7xGJQ+Gqz
+	 Rz92aANBtEVmqbrVXlUdix5Weuwkk+l2fs7muVoO0KJdykzj/FXx2o3x69xLP1QYPUuZ7WMKVhmv
+	 3ZszO4DCoh93tS9gCAHrftDv7U6EFCNc8v9l0a6amqv7AGoBMin/f84oUngCjb639EarayTU3NTb
+	 f13fHHdoAiVRC1mVo=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Paolo Abeni <pabeni@redhat.com>,
+	netdev-bot+sashiko@kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Gavin Shan <gwshan@linux.vnet.ibm.com>,
-	Joel Stanley <joel@jms.id.au>,
-	lvsr1@lenovo.com,
-	Yuqi Xu <xuyq21@lenovo.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v5] net/ncsi: keep the request alive through transmit
-Date: Wed, 23 Dec 2026 10:18:06 +0800
-Message-ID: <20261223021806.1409057-1-xuyuqiabc@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: Re: [PATCH net] net: avoid 32-bit overflow in cstamp_delta() and inet_fill_ifmcaddr()
+Date: Wed, 23 Dec 2026 10:20:50 +0800
+X-OQ-MSGID: <20261223022050.4602-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <012a67a2-9fb5-457b-a0b1-9ea3bd865199@redhat.com>
+References: <012a67a2-9fb5-457b-a0b1-9ea3bd865199@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,535 +91,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yuqi Xu <xuyq21@lenovo.com>
+Hi Paolo,
 
-A NULL pointer dereference in __dev_queue_xmit() was reported on a
-shared NCSI port in the field. ncsi_xmit_cmd() arms the response timer
-before passing nr->cmd to dev_queue_xmit(). If the timer expires first,
-the timeout handler can clear nr->cmd. Taking a local skb reference
-alone would still leave the transmit error path using a request slot
-that may already have been recycled.
+Thanks for the review and for confirming the Sashiko AI finding.
 
-Keep a reference to the request across dev_queue_xmit(). While the
-transmit result is unknown, ncsi_rcv_rsp() may stash one early response
-in nr->rsp without processing it. On a negative return, release the
-request and any stashed response synchronously and return the error to
-the caller. On a nonnegative return, process a stashed response or take
-a second reference and arm the response timer. RX can claim the timer
-reference only if timer_delete() succeeds. If the timer expires, the
-timeout callback drops that reference.
+Both points are completely valid:
+1. struct ifa_cacheinfo documents cstamp/tstamp in hundredths of seconds
+   (100 Hz), whereas jiffies_to_clock_t() converts using USER_HZ (which
+   is 1024 on Alpha), so v1 would have changed the uAPI unit on Alpha.
+   In v2 I will switch to div_u64((u64)(... - INITIAL_JIFFIES) * 100, HZ)
+   to prevent the 32-bit intermediate overflow while preserving the fixed
+   100 Hz uAPI unit across all architectures.
+2. I will split the fix into a 3-patch v2 series (devinet, igmp, and
+   addrconf), with one Fixes tag per patch.
 
-The sender holds an RCU read lock from before the transmit until a
-stashed response has been processed, so the package and channel lookup
-in the response path runs in a read-side critical section. Free
-packages and channels with kfree_rcu() after unlinking them with
-list_del_rcu(), so a lookup that started before removal finishes before
-the memory is released.
+Best regards,
+Jingyi Sun
 
-Detach the skbs only on the last put. For event-driven requests with
-a command skb, decrement pending_req_num and test for zero under
-ndp->lock. Request allocation takes the same lock, so a new sender
-cannot reuse the slot before both skbs are detached and concurrent
-completions cannot lose an update.
-
-Built net/ncsi/ with W=1 for x86-64 allyesconfig and allmodconfig.
-A local QEMU/KVM harness ran with four vCPUs, four sender threads per
-port, KASAN, lockdep and debug objects enabled. One port completed 32768
-command/response round trips. A packet capture matched each of those
-commands to its response. All 384 requests on the other port timed out
-and were reclaimed. On each port, pending_req_num fell by the number of
-completed requests. A local UML KUnit suite covered transmit failure,
-processing an early response after transmit success, discarding it on
-transmit failure, duplicate early responses, a response after the timer
-was armed, and timeout. It also verified that transmit failure, early
-response processing and timeout each took pending_req_num from one to
-zero. The reported crash was not reproduced on hardware and no hardware
-retest was run.
-
-Fixes: 6389eaa7fa9c ("net/ncsi: NCSI command packet handler")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261221031700.1017931-1-xuyuqiabc@gmail.com/
-Signed-off-by: Yuqi Xu <xuyq21@lenovo.com>
----
-Changes in v5:
-- Free packages and channels with kfree_rcu() after unlinking them
-  with list_del_rcu() so a lookup under rcu_read_lock() that started
-  before removal completes before the memory is released.
-- Add an rcu_head member to struct ncsi_package and struct ncsi_channel
-  for the deferred free.
-
- net/ncsi/internal.h    |  11 +++-
- net/ncsi/ncsi-cmd.c    |  47 +++++++++++----
- net/ncsi/ncsi-manage.c |  65 ++++++++------------
- net/ncsi/ncsi-rsp.c    | 133 ++++++++++++++++++++++++++---------------
- 4 files changed, 153 insertions(+), 103 deletions(-)
-
-diff --git a/net/ncsi/internal.h b/net/ncsi/internal.h
-index 2c9d1f22c16..817ab42149b 100644
---- a/net/ncsi/internal.h
-+++ b/net/ncsi/internal.h
-@@ -6,6 +6,8 @@
- #ifndef __NCSI_INTERNAL_H__
- #define __NCSI_INTERNAL_H__
- 
-+#include <linux/refcount.h>
-+
- enum {
- 	NCSI_CAP_BASE		= 0,
- 	NCSI_CAP_GENERIC	= 0,
-@@ -239,6 +241,7 @@ struct ncsi_channel {
- 	} monitor;
- 	struct list_head            node;
- 	struct list_head            link;
-+	struct rcu_head             rcu;
- };
- 
- struct ncsi_package {
-@@ -249,6 +252,7 @@ struct ncsi_package {
- 	unsigned int         channel_num; /* Number of channels     */
- 	struct list_head     channels;    /* List of channels        */
- 	struct list_head     node;        /* Form list of packages  */
-+	struct rcu_head      rcu;         /* Deferred free          */
- 
- 	bool                 multi_channel; /* Enable multiple channels  */
- 	u32                  channel_whitelist; /* Channels to configure */
-@@ -257,15 +261,15 @@ struct ncsi_package {
- 
- struct ncsi_request {
- 	unsigned char        id;      /* Request ID - 0 to 255           */
--	bool                 used;    /* Request that has been assigned  */
-+	refcount_t           refs;    /* Sender and pending completion   */
- 	unsigned int         flags;   /* NCSI request property           */
- #define NCSI_REQ_FLAG_EVENT_DRIVEN	1
- #define NCSI_REQ_FLAG_NETLINK_DRIVEN	2
-+	bool                 xmit;    /* Transmit is in progress         */
- 	struct ncsi_dev_priv *ndp;    /* Associated NCSI device          */
- 	struct sk_buff       *cmd;    /* Associated NCSI command packet  */
- 	struct sk_buff       *rsp;    /* Associated NCSI response packet */
- 	struct timer_list    timer;   /* Timer on waiting for response   */
--	bool                 enabled; /* Time has been enabled or not    */
- 	u32                  snd_seq;     /* netlink sending sequence number */
- 	u32                  snd_portid;  /* netlink portid of sender        */
- 	struct nlmsghdr      nlhdr;       /* netlink message header          */
-@@ -397,7 +401,7 @@ void ncsi_find_package_and_channel(struct ncsi_dev_priv *ndp,
- 				   struct ncsi_channel **nc);
- struct ncsi_request *ncsi_alloc_request(struct ncsi_dev_priv *ndp,
- 					unsigned int req_flags);
--void ncsi_free_request(struct ncsi_request *nr);
-+void ncsi_put_request(struct ncsi_request *nr);
- struct ncsi_dev *ncsi_find_dev(struct net_device *dev);
- int ncsi_process_next_channel(struct ncsi_dev_priv *ndp);
- bool ncsi_channel_has_link(struct ncsi_channel *channel);
-@@ -413,6 +417,7 @@ u32 ncsi_calculate_checksum(unsigned char *data, int len);
- int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca);
- int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
- 		 struct packet_type *pt, struct net_device *orig_dev);
-+int ncsi_process_rsp(struct ncsi_request *nr);
- int ncsi_aen_handler(struct ncsi_dev_priv *ndp, struct sk_buff *skb);
- 
- #endif /* __NCSI_INTERNAL_H__ */
-diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
-index b3ff37a181d..a2ecbaded1f 100644
---- a/net/ncsi/ncsi-cmd.c
-+++ b/net/ncsi/ncsi-cmd.c
-@@ -8,6 +8,7 @@
- #include <linux/init.h>
- #include <linux/etherdevice.h>
- #include <linux/netdevice.h>
-+#include <linux/rcupdate.h>
- #include <linux/skbuff.h>
- 
- #include <net/ncsi.h>
-@@ -303,7 +304,7 @@ static struct ncsi_request *ncsi_alloc_command(struct ncsi_cmd_arg *nca)
- 	/* Allocate skb */
- 	skb = alloc_skb(len, GFP_ATOMIC);
- 	if (!skb) {
--		ncsi_free_request(nr);
-+		ncsi_put_request(nr);
- 		return NULL;
- 	}
- 
-@@ -320,7 +321,10 @@ static struct ncsi_request *ncsi_alloc_command(struct ncsi_cmd_arg *nca)
- int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
- {
- 	struct ncsi_cmd_handler *nch = NULL;
-+	struct ncsi_dev_priv *ndp = nca->ndp;
- 	struct ncsi_request *nr;
-+	unsigned long flags;
-+	struct sk_buff *skb;
- 	unsigned char type;
- 	struct ethhdr *eh;
- 	int i, ret;
-@@ -371,7 +375,7 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
- 	nca->id = nr->id;
- 	ret = nch->handler(nr->cmd, nca);
- 	if (ret) {
--		ncsi_free_request(nr);
-+		ncsi_put_request(nr);
- 		return ret;
- 	}
- 
-@@ -389,20 +393,41 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
- 	else
- 		eth_broadcast_addr(eh->h_source);
- 
--	/* Start the timer for the request that might not have
--	 * corresponding response. Given NCSI is an internal
--	 * connection a 1 second delay should be sufficient.
-+	/* Hold the RCU read lock from before the transmit until any
-+	 * deferred response processing is done. RX can stash one early
-+	 * response in nr->rsp while the transmit result is not known
-+	 * yet, and the lock keeps that handoff inside one read-side
-+	 * critical section, so the network synchronization performed
-+	 * at device removal still covers the processing. Arm the
-+	 * response timer only after the packet has been queued.
- 	 */
--	nr->enabled = true;
--	mod_timer(&nr->timer, jiffies + 1 * HZ);
-+	rcu_read_lock();
-+	skb = skb_get(nr->cmd);
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	nr->xmit = true;
-+	spin_unlock_irqrestore(&ndp->lock, flags);
- 
--	/* Send NCSI packet */
--	skb_get(nr->cmd);
--	ret = dev_queue_xmit(nr->cmd);
-+	ret = dev_queue_xmit(skb);
-+
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	nr->xmit = false;
- 	if (ret < 0) {
--		ncsi_free_request(nr);
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		rcu_read_unlock();
-+		ncsi_put_request(nr);
- 		return ret;
- 	}
-+	if (nr->rsp) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		ncsi_process_rsp(nr);
-+		rcu_read_unlock();
-+		return 0;
-+	}
-+	refcount_inc(&nr->refs);
-+	mod_timer(&nr->timer, jiffies + HZ);
-+	spin_unlock_irqrestore(&ndp->lock, flags);
-+	rcu_read_unlock();
- 
-+	ncsi_put_request(nr);
- 	return 0;
- }
-diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
-index c5cf2ca0385..df812b933cd 100644
---- a/net/ncsi/ncsi-manage.c
-+++ b/net/ncsi/ncsi-manage.c
-@@ -257,13 +257,13 @@ static void ncsi_remove_channel(struct ncsi_channel *nc)
- 	spin_unlock_irqrestore(&nc->lock, flags);
- 	ncsi_stop_channel_monitor(nc);
- 
--	/* Remove and free channel */
-+	/* Remove and free channel after an RCU grace period */
- 	spin_lock_irqsave(&np->lock, flags);
- 	list_del_rcu(&nc->node);
- 	np->channel_num--;
- 	spin_unlock_irqrestore(&np->lock, flags);
- 
--	kfree(nc);
-+	kfree_rcu(nc, rcu);
- }
- 
- struct ncsi_package *ncsi_find_package(struct ncsi_dev_priv *ndp,
-@@ -320,13 +320,13 @@ void ncsi_remove_package(struct ncsi_package *np)
- 	list_for_each_entry_safe(nc, tmp, &np->channels, node)
- 		ncsi_remove_channel(nc);
- 
--	/* Remove and free package */
-+	/* Remove and free package after an RCU grace period */
- 	spin_lock_irqsave(&ndp->lock, flags);
- 	list_del_rcu(&np->node);
- 	ndp->package_num--;
- 	spin_unlock_irqrestore(&ndp->lock, flags);
- 
--	kfree(np);
-+	kfree_rcu(np, rcu);
- }
- 
- void ncsi_find_package_and_channel(struct ncsi_dev_priv *ndp,
-@@ -360,24 +360,26 @@ struct ncsi_request *ncsi_alloc_request(struct ncsi_dev_priv *ndp,
- 	/* Check if there is one available request until the ceiling */
- 	spin_lock_irqsave(&ndp->lock, flags);
- 	for (i = ndp->request_id; i < limit; i++) {
--		if (ndp->requests[i].used)
-+		if (refcount_read(&ndp->requests[i].refs))
- 			continue;
- 
- 		nr = &ndp->requests[i];
--		nr->used = true;
-+		refcount_set(&nr->refs, 1);
- 		nr->flags = req_flags;
-+		nr->xmit = false;
- 		ndp->request_id = i + 1;
- 		goto found;
- 	}
- 
- 	/* Fail back to check from the starting cursor */
- 	for (i = NCSI_REQ_START_IDX; i < ndp->request_id; i++) {
--		if (ndp->requests[i].used)
-+		if (refcount_read(&ndp->requests[i].refs))
- 			continue;
- 
- 		nr = &ndp->requests[i];
--		nr->used = true;
-+		refcount_set(&nr->refs, 1);
- 		nr->flags = req_flags;
-+		nr->xmit = false;
- 		ndp->request_id = i + 1;
- 		goto found;
- 	}
-@@ -387,28 +389,28 @@ struct ncsi_request *ncsi_alloc_request(struct ncsi_dev_priv *ndp,
- 	return nr;
- }
- 
--void ncsi_free_request(struct ncsi_request *nr)
-+void ncsi_put_request(struct ncsi_request *nr)
- {
- 	struct ncsi_dev_priv *ndp = nr->ndp;
- 	struct sk_buff *cmd, *rsp;
- 	unsigned long flags;
--	bool driven;
-+	bool driven, wake = false;
- 
--	if (nr->enabled) {
--		nr->enabled = false;
--		timer_delete_sync(&nr->timer);
--	}
-+	/* Keep the slot unavailable until the last user detaches both skbs. */
-+	if (!refcount_dec_and_lock_irqsave(&nr->refs, &ndp->lock, &flags))
-+		return;
- 
--	spin_lock_irqsave(&ndp->lock, flags);
- 	cmd = nr->cmd;
- 	rsp = nr->rsp;
- 	nr->cmd = NULL;
- 	nr->rsp = NULL;
--	nr->used = false;
-+	nr->xmit = false;
- 	driven = !!(nr->flags & NCSI_REQ_FLAG_EVENT_DRIVEN);
-+	if (driven && cmd && !--ndp->pending_req_num)
-+		wake = true;
- 	spin_unlock_irqrestore(&ndp->lock, flags);
- 
--	if (driven && cmd && --ndp->pending_req_num == 0)
-+	if (wake)
- 		schedule_work(&ndp->work);
- 
- 	/* Release command and response */
-@@ -435,33 +437,16 @@ static void ncsi_request_timeout(struct timer_list *t)
- 	struct ncsi_cmd_pkt *cmd;
- 	struct ncsi_package *np;
- 	struct ncsi_channel *nc;
--	unsigned long flags;
--
--	/* If the request already had associated response,
--	 * let the response handler to release it.
--	 */
--	spin_lock_irqsave(&ndp->lock, flags);
--	nr->enabled = false;
--	if (nr->rsp || !nr->cmd) {
--		spin_unlock_irqrestore(&ndp->lock, flags);
--		return;
--	}
--	spin_unlock_irqrestore(&ndp->lock, flags);
- 
-+	/* The timer expired, so neither RX nor TX cancelled it. */
- 	if (nr->flags == NCSI_REQ_FLAG_NETLINK_DRIVEN) {
--		if (nr->cmd) {
--			/* Find the package */
--			cmd = (struct ncsi_cmd_pkt *)
--			      skb_network_header(nr->cmd);
--			ncsi_find_package_and_channel(ndp,
--						      cmd->cmd.common.channel,
--						      &np, &nc);
--			ncsi_send_netlink_timeout(nr, np, nc);
--		}
-+		cmd = (struct ncsi_cmd_pkt *)skb_network_header(nr->cmd);
-+		ncsi_find_package_and_channel(ndp, cmd->cmd.common.channel,
-+					      &np, &nc);
-+		ncsi_send_netlink_timeout(nr, np, nc);
- 	}
- 
--	/* Release the request */
--	ncsi_free_request(nr);
-+	ncsi_put_request(nr);
- }
- 
- static void ncsi_suspend_channel(struct ncsi_dev_priv *ndp)
-diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-index 84cc8ac0ca2..77e20e27c4b 100644
---- a/net/ncsi/ncsi-rsp.c
-+++ b/net/ncsi/ncsi-rsp.c
-@@ -1165,67 +1165,38 @@ static struct ncsi_rsp_handler {
- 	{ NCSI_PKT_RSP_GMCMA,  -1, ncsi_rsp_handler_gmcma   },
- };
- 
--int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
--		 struct packet_type *pt, struct net_device *orig_dev)
-+static struct ncsi_rsp_handler *ncsi_find_rsp_handler(unsigned char type)
- {
--	struct ncsi_rsp_handler *nrh = NULL;
--	struct ncsi_dev *nd;
--	struct ncsi_dev_priv *ndp;
--	struct ncsi_request *nr;
--	struct ncsi_pkt_hdr *hdr;
--	unsigned long flags;
--	int payload, i, ret;
-+	int i;
- 
--	/* Find the NCSI device */
--	nd = ncsi_find_dev(orig_dev);
--	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
--	if (!ndp) {
--		ret = -ENODEV;
--		goto err_free_skb;
-+	for (i = 0; i < ARRAY_SIZE(ncsi_rsp_handlers); i++) {
-+		if (ncsi_rsp_handlers[i].type != type)
-+			continue;
-+		return ncsi_rsp_handlers[i].handler ?
-+		       &ncsi_rsp_handlers[i] : NULL;
- 	}
- 
--	/* Check if it is AEN packet */
--	hdr = (struct ncsi_pkt_hdr *)skb_network_header(skb);
--	if (hdr->type == NCSI_PKT_AEN)
--		return ncsi_aen_handler(ndp, skb);
--
--	/* Find the handler */
--	for (i = 0; i < ARRAY_SIZE(ncsi_rsp_handlers); i++) {
--		if (ncsi_rsp_handlers[i].type == hdr->type) {
--			if (ncsi_rsp_handlers[i].handler)
--				nrh = &ncsi_rsp_handlers[i];
--			else
--				nrh = NULL;
-+	return NULL;
-+}
- 
--			break;
--		}
--	}
-+int ncsi_process_rsp(struct ncsi_request *nr)
-+{
-+	struct ncsi_dev_priv *ndp = nr->ndp;
-+	struct ncsi_rsp_handler *nrh;
-+	struct ncsi_pkt_hdr *hdr;
-+	int payload, ret;
- 
-+	hdr = (struct ncsi_pkt_hdr *)skb_network_header(nr->rsp);
-+	nrh = ncsi_find_rsp_handler(hdr->type);
- 	if (!nrh) {
--		netdev_err(nd->dev, "Received unrecognized packet (0x%x)\n",
-+		netdev_err(ndp->ndev.dev,
-+			   "Received unrecognized packet (0x%x)\n",
- 			   hdr->type);
- 		ret = -ENOENT;
--		goto err_free_skb;
--	}
--
--	/* Associate with the request */
--	spin_lock_irqsave(&ndp->lock, flags);
--	nr = &ndp->requests[hdr->id];
--	if (!nr->used) {
--		spin_unlock_irqrestore(&ndp->lock, flags);
--		ret = -ENODEV;
--		goto err_free_skb;
--	}
--
--	nr->rsp = skb;
--	if (!nr->enabled) {
--		spin_unlock_irqrestore(&ndp->lock, flags);
--		ret = -ENOENT;
- 		goto out;
- 	}
- 
- 	/* Validate the packet */
--	spin_unlock_irqrestore(&ndp->lock, flags);
- 	payload = nrh->payload;
- 	if (payload < 0)
- 		payload = ntohs(hdr->length);
-@@ -1266,8 +1237,72 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
- 	}
- 
- out:
--	ncsi_free_request(nr);
-+	ncsi_put_request(nr);
- 	return ret;
-+}
-+
-+int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
-+		 struct packet_type *pt, struct net_device *orig_dev)
-+{
-+	struct ncsi_dev *nd;
-+	struct ncsi_dev_priv *ndp;
-+	struct ncsi_request *nr;
-+	struct ncsi_pkt_hdr *hdr;
-+	unsigned long flags;
-+	int ret;
-+
-+	/* Find the NCSI device */
-+	nd = ncsi_find_dev(orig_dev);
-+	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-+	if (!ndp) {
-+		ret = -ENODEV;
-+		goto err_free_skb;
-+	}
-+
-+	/* Check if it is AEN packet */
-+	hdr = (struct ncsi_pkt_hdr *)skb_network_header(skb);
-+	if (hdr->type == NCSI_PKT_AEN)
-+		return ncsi_aen_handler(ndp, skb);
-+
-+	if (!ncsi_find_rsp_handler(hdr->type)) {
-+		netdev_err(nd->dev, "Received unrecognized packet (0x%x)\n",
-+			   hdr->type);
-+		ret = -ENOENT;
-+		goto err_free_skb;
-+	}
-+
-+	/* Associate with the request */
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	nr = &ndp->requests[hdr->id];
-+	if (!refcount_read(&nr->refs)) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		ret = -ENODEV;
-+		goto err_free_skb;
-+	}
-+
-+	/* While the transmit result is unknown, keep one early
-+	 * response for the sender to process after a successful send.
-+	 */
-+	if (nr->xmit) {
-+		if (nr->rsp) {
-+			spin_unlock_irqrestore(&ndp->lock, flags);
-+			ret = -ENOENT;
-+			goto err_free_skb;
-+		}
-+		nr->rsp = skb;
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		return 0;
-+	}
-+
-+	/* Only the caller that stops the timer owns its reference. */
-+	if (!timer_delete(&nr->timer)) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		ret = -ENOENT;
-+		goto err_free_skb;
-+	}
-+	nr->rsp = skb;
-+	spin_unlock_irqrestore(&ndp->lock, flags);
-+	return ncsi_process_rsp(nr);
- 
- err_free_skb:
- 	kfree_skb(skb);
--- 
-2.56.1
+pw-bot: cr
 
