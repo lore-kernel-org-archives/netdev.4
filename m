@@ -1,58 +1,177 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023215;
-	b=CY6VZZEwq8GLupaU/5oO+C3yEi5bMyJRoHaMxMrCeKFoNIWMB6HbFENqsJvlwaY1BDKU
-	 k2XnHj0pb4wNT30yw2kDchWk66K4pGBxHSjK3GgtMpSztrBfArj4802rydD6ubAAKavpc
-	 afJtccMg6cnHL/49G13IzzxVgsm2q9R7eM4nTQipQWLWs30HYhj04MR4cCStj2sfm2LZC
-	 2AWHH0R1OTR/fVLbCBeDN2Ed4nxu18BjuPJ5cnwNk1dbjR5p0Hqqkx/q9ED+KJHPEg/hk
-	 uhwoJoB0nrpB38JnhbuVDuy07ekqPi6P4ngTDdEW4DrlIBVr2y5YcNXHFG0URJnUNhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023215;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=384pkbUqKbBGjEGDKTBbW2xWswS+/HZRUd6BaPoS/eU=;
-	b=QRuruQdsFkY0Cg28YrRveGPJ1Erifwak4T6yOUttuTcF+eNL/TrCZ2gnaCIg443wRI2o
-	 gZUs8Y+02LuHk+6eD6SNni8kayfJ7W8oJaqqLe8w4UE5YXSRV1Y/4xZXtbdMe6+2o1fIC
-	 owZqI1TIzgc3iFlvnP2Jn3oDL8jaAH3WfXPI+gOEpPy6WZ5TZ/DdBeMTr0t1sUZghwWb8
-	 ch9jg+6oSgdXi0XECwh+v9zXP6uClobhVZybJXCJGAzZ5FSNFlxVD6mCqaXM70hoEoCLi
-	 QzYPtWPibR90RhpTOHJMIyOLJ5DMowsrvZdYqMLRF5E2Utd5cs9/K2tW2jA+NKc8xww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="PaWgKxJ/";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798023581;
+	b=glFv40qGZhvJ0RX0w8XvF1Okx8i3xtrCCln6n2CwUYjbnxyZyTo2VUjAqnp2ygAvOQ6H
+	 YaUgZC054Qp2uFUOLKzRr7VAJSjv24Rb+9gvkMJ7C3ZMNBNZDUn1tKvmpBMTJI+p/JjX+
+	 7Xxx0jOp/vh5udL9kPYE2Zv76LoHWDkHAeEIf599Kt7JnbxhQt6apu5DJabD3qBXUKpgI
+	 4o5K7LySVuNqyi2/Ihf0AeINd48/PWh6WzO7IfTRc4FBvfUjiCMZyahmNu4cWltntrk9R
+	 dWNc4VPhX82p7Btku+XenjsoLDKbsxI14v8FUbduABXyhmO4QIs9/Y2jdKyVnf8VZVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023581;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=nxgDjLTU+eWHT8jUgfpdX4sYSad/YZC/T67cuQiVl9s=;
+	b=Cdqu3kg7KO7ifCCgR9/nK1CbSvP0bC/I74MoyDbgNRfSTPvnAi5DYS2uajX3G6N1vHmE
+	 XSXbyCYRsT+76brwAexApbnYRbQgC6aOKErOv3Ofr+cwQsbPmVVLwJZrSY9FhaBszobtZ
+	 jk7MINMxT5R+m4Y/kXuzef62q1b0bryOqinV0tkLeeDx24Ig8xhnBOVwRQZ/s0Loyf2A4
+	 FRzTILv7Up6TdturJ/R7OXFx1iIk+Dwy70YvsRiDOPxA9PY/xUz+2LqqBzuPpv0FcRTKW
+	 w8LEWT3EavdsXdfdHNjeCToyZgGuHOT3DRvpvODD6JHy44fMjz3+HSBDsxF7wmLEIUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="b7/DOWmz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E26F606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 10:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E26F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF257606A31A;
+	Wed, 23 Dec 2026 10:59:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF257606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PaWgKxJ/
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 68C3E1A1BBE;
-	Wed, 23 Dec 2026 10:53:32 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2B9C46088F;
-	Wed, 23 Dec 2026 10:53:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 66DB7103C100A;
-	Wed, 23 Dec 2026 11:53:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798023210; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=384pkbUqKbBGjEGDKTBbW2xWswS+/HZRUd6BaPoS/eU=;
-	b=PaWgKxJ/Ihx6amMHWZoFkd6FpcKgmckxGuoAlv6BP4pVnMyXram5iIDZwUTpHgb+LG4sYo
-	jAT0d+OQC7bLj53eq4iX2GRJNkBUX2n8L+ryq6P2BUopMMT+SQveQ57vcTpve332S8fj6A
-	kPlkg/IyzuLqc6YObmGaCaWsNo/EnBEWMvpX5dqKUFpmKfhhceP8y4n4fc59Hl5RS5zAWQ
-	yo7SRA4HPk3HDLWBk4QxGhS//I1BOi+jMnn7O5FChLopa3v4Mmz/Cs6WNy3cIozwWWQzJJ
-	X+1QFfmaO+rZygC2A5Ro8IjnaghZ65u9QjdXRurMMAnDKVww1iBf1qjSBcYuVA==
-Message-ID: <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com>
-Date: Wed, 23 Dec 2026 11:53:20 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b7/DOWmz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798023580; x=1829559580;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=nxgDjLTU+eWHT8jUgfpdX4sYSad/YZC/T67cuQiVl9s=;
+  b=b7/DOWmzY5Dky2v8qExMzTNCmo6c/tuqQvqG/kKCOZO410cz8CzojyHd
+   sLQu3ykcK97MpfjP/0iV/vvTfYl/O1uyLyjJOp26qYrI1s+uB+uprYT5D
+   FWAp8TOoN877mUs8uj4Y00AJMbSZJT27eWYW2qTyMFXh4MtD8vD/o+7Kw
+   rSusp+fH8lQ49V5ITpcoXibKAGuEDTlWH+nHhXajsLIxW7IzELkWsOSdw
+   pCSKvnE4KEo35EsnpeouuY9z8m3PKNUYyrQE7CAe4ZhyqBvj7KkbslmYv
+   jNGlG2y0J4BG64aT94GJGJIZhMbTnbiN5IfOApZqXb9ty/0YHNSLV+Tqe
+   w==;
+X-CSE-ConnectionGUID: 1QJtwwHoTICVTNTyp3wcBw==
+X-CSE-MsgGUID: l0oa5n0fQuSC5lHfkH6gKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7075647"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7075647"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:59:40 -0800
+X-CSE-ConnectionGUID: Fg4fuhlESYy5CeDB+RbIoQ==
+X-CSE-MsgGUID: iiXnbdPiTNa46uzCI4o30w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19968619"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:59:40 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 02:59:39 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 02:59:39 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.26) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 02:59:39 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AMMOyWtCdxamiFqZQXEqH1DCb4PixCMG+x0unhRQyIYZaY/rVGdnQhm3Ixmm3Dy9A/Vlk36verOlkI2FL7FeJs2lYKLt6mZd63NhAaCP1zrMfIxl98U7dhAURyPbpKNRtDp2/CEvLi0Xp2hq4F1RT6OE3SzaHzL5pFYUcxibrQHAzRQjdCQv3+iRPRw4lPLIQD062agyjjHnhh+pUmQBDdjmBYshNWT/VSDTg6h3i72MrBo0cmNtHhe0aIrdumyM7LaV3naEsno44OT3+IIy/ZwUWK3ShcHbIzqXz/a4wr4urblKWBNyq0hy9Q/oWyW6GrU16CS9pZmjL9YBNmvl3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nxgDjLTU+eWHT8jUgfpdX4sYSad/YZC/T67cuQiVl9s=;
+ b=wOcDDHGQfKQTRmEJnl/nBaOPXLlzxUlTts/rVf0QAaQo+lILVSoqBQnk+k7xkIgyOqK7FjpNizwTCsjfqggENrqL6qFP+nlshCe6JtcTMVSq1foKPUBW89Tk9fQzQIti/zcQLnAeQ9lsmf01cSd1dmVfswO/xkvHrMO5YDhgySuOGXIsZpC5gmIETGRlD+lB5VoVB5C5Gk5hJhcc78fBRe0HYMiffDDFQgx3RH4wTgyp4NdfKLMLG0TRCwaM5zX2zYDdOS7e6YQING8RmGvNANVo8runPPTBW+oZcyJQJ8hP2VzD2A0Pcu4A52uFgjU+vHazONCwt/6lh+WinmUR/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
+ by DM3PR11MB8733.namprd11.prod.outlook.com (2603:10b6:0:40::5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13; Wed, 23 Dec 2026 10:59:35 +0000
+Received: from PH0PR11MB5902.namprd11.prod.outlook.com
+ ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
+ ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0731.005; Wed, 23 Dec 2026
+ 10:59:34 +0000
+From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
+To: Alex Guo <alexguo1023@gmail.com>, "Nguyen, Anthony L"
+	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+CC: "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH iwl-net] ixgbe: release PCI resources when devlink
+ allocation fails in probe
+Thread-Topic: [PATCH iwl-net] ixgbe: release PCI resources when devlink
+ allocation fails in probe
+Thread-Index: AQHdkrMBlHpIjkz2FEyAWrf06LHb2LdqcQmA
+Date: Wed, 23 Dec 2026 10:59:34 +0000
+Message-ID: <PH0PR11MB59025F6040B04BAC7553035EF027A@PH0PR11MB5902.namprd11.prod.outlook.com>
+References: <179801251857.3138179.5550762032080124813@gmail.com>
+In-Reply-To: <179801251857.3138179.5550762032080124813@gmail.com>
+Accept-Language: en-US, pl-PL
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|DM3PR11MB8733:EE_
+x-ms-office365-filtering-correlation-id: ff67a5e0-d055-4595-6ff5-08df60e3d473
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|10067099003|261028144727099003|261022105027099003|261026140227099003|921020|11063799006|38070700021|56012099006|22082099003|18002099003;
+x-microsoft-antispam-message-info: rBZLt8Np0Pa02ouVaLqBaEUl8dSAljFkzRvoF33SWORkb0wXABgpiXIdPmmckbit8OHAwW45KoYn1YORBII2Jcx9kv6V940p1I2+akqT1v8VCWK11JC1W3oQkhhvOjHMC4/mIUMDWdsKdwMETP8u8zlhHRlMe2Z29Rz06igu6MO9wnCch9GKbGiQ2zmr0Aihb+yWbuesKvcLW6/IZBjpBPfJ738dTTMUcychNAZSldhRMjs1a+izzB3ciIQL/k6fzr20YycSEK5PlLkFdoKgvPQZl+xfpirdIGi58Nx9EZ3U19mBPWMALjnVNG5gjQ+Sz2960UGnCuMkaBI6toxlLWXW/1ciagBpcNkCIuLM6li3x7FCb1z+LT+PU3fAmB1P8pVZdWYIhRXVwTnOl6+co3zQLh+gvB2L6Vc5GQv+MA1VO1Rsfr3BnkPUzG9f+tFtQUms/Y9mHxX5jyxd/aTgy8stsktih+ltkvAr3yO8d/u/KU3TCL1qDqKOdNJmI/OyYm81b6pItoB47xv1SVdCChBabv25mtuIfYlHykm2YjiK8u8HiQ9ethyzW4X9qHomPfsgfL6RjEuc+A7RpeSlFILHwtc03jFd/tqFxTg++QsY5pkOr+PaeOk30Bx7kTJcLNQUDQ6ddksTXzzAhRXYZjWQH6W0X6aswrcJxeFKlw+gjZ1gJYyECMXTRb8VyAG0l+OkxFMmmA2/lphwhjYQYQYlT+/3y/Ljhuv0zQ51BvqvgrXJ082L/DiNj85iItY/
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB5902.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(921020)(11063799006)(38070700021)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?PXOzQvMPvAOLIPsqLb0CNWgP24mBkOiVj3fWnuIo/OwNeDqqiCbFwHuOA+pq?=
+ =?us-ascii?Q?u7MNysrVI3qBsmtPDgrW77utss/i60wjw+W0JK+X30KhR1lJt7/WKuGZgfgT?=
+ =?us-ascii?Q?83J7UejL/ATd2AMJqq+TIHDX2XCqzgmXPp3hed1EKN12MT1YO6heZI6uZ366?=
+ =?us-ascii?Q?h+2A+MHUq5ooiSTqylGd/6RJ8pcwbTNGUjPLHMHriqfBXUBvRXkTwYt09qKq?=
+ =?us-ascii?Q?LIRfz+q2iKpfA4qoZhOEDYjyS59Meog7GHTGO2H95nGM1KWDm2yge7mFgJkh?=
+ =?us-ascii?Q?i/Zsed81cYobhrRn8h0G5yf/GPfk2AAvGZyDmuM3INdr2DimW6zkwUIwRwiC?=
+ =?us-ascii?Q?B7cXa7LUn1vDojbQNU5N+nhk+ZhGqD/cXIvT7CDhRrKURjuo6UqOd4ujYVfG?=
+ =?us-ascii?Q?4FjOWlvX0DBNolxn7LUpROYPV21Se4nEdStElKb/Nn2GpCqGRv2ollEhccF+?=
+ =?us-ascii?Q?ueSADL0I84C/JD6wcvZbOHyJc77HtdQWLRe2E2RH3KbfdOYa7RK8igiDxXWQ?=
+ =?us-ascii?Q?ZArcGnsCgqQgr4huHwuBX/N9VCPjBZcp34U/OH8WYOjMx3iYqAtmZ+J8+xXy?=
+ =?us-ascii?Q?9xDkkp5kR+oqzSx9KM5Y4paN2OPikQ9hF9Hipq7vF3GtPppLGes8V4x6lHfH?=
+ =?us-ascii?Q?74InC6G7uU+0HCIq/j1seQ8BZvbfUd4tKWmKIGvM4VZ1s1c7bZs0eLcLS3ra?=
+ =?us-ascii?Q?Oxv40vqSJgrQLwqx5i3LBowvphzATqJMXUxsK7cA/SMEdRIY7ctP/Y14Y4SD?=
+ =?us-ascii?Q?BvaasXaNukW8sRHUWPSCWOn/Pl+12JnBdZsvF8T0WqNV0E3HnwikgzT5GzNL?=
+ =?us-ascii?Q?yUivIHoNyGkAlPtZOo8Lj0IwazO57QrYIt5CU+LA3jaHE1lOV46Rf/HxuH2f?=
+ =?us-ascii?Q?RqP/rbkWZVioRXDz2iFzIOnBTe0pVFkE94k2qZmvE5cGc7yYsbulcHx/Xry4?=
+ =?us-ascii?Q?kIOh55G2R3xmHt93PzIgueblwIoeAO93cJaRTbx9VD3L7Io8FDliBAI8y24I?=
+ =?us-ascii?Q?uQtZvGs9NUGJbsF9a6E0tCjkGzbM+XCl6paHyPSDnStk63c8QUeCi3gSeLlc?=
+ =?us-ascii?Q?mNEtChAGQx+q0M2xlx2xrRz0FcgFOTgxuc+w8qXJvNaRDCkSwdvuYmXTS3Z4?=
+ =?us-ascii?Q?6cv4kRhsC5FsF9UbUFhmnM2VKDbXlDzFjeOAi2idawpT0P3sEiIhRVPulTAG?=
+ =?us-ascii?Q?J+Ah8sothab7wSb6v46SG2+RXdt4U/75TAFedxsgGpELXE6JkCXjGx28x281?=
+ =?us-ascii?Q?BQuVCQVLMM/JFLCM0ktdWxKlso16FpRgdyiY63yOiD4T3/WKK4+6PQPAg+ns?=
+ =?us-ascii?Q?6oo1g1sLtOQcjlP1U50Z6pQKtui3IHDI6AJ+sYGI0njLAyMmhQ2NpKdVDkKp?=
+ =?us-ascii?Q?2DnCyixwSyrMnEkh/xNjYBiNwmdole40+v3K8HE02TXKRWxxSKYc9iN3DUUk?=
+ =?us-ascii?Q?29DH0T1/NmDLZrpusWY8HxGdZJaVxwQXSkM2/IpRlVasd4jaOC9cwBY5zIuO?=
+ =?us-ascii?Q?OMt/Gwo7lYNKYEdUxJ7jbf99HxBZRn6d9IOXvZgrwkNsD3DVm09jp3tk1Hwj?=
+ =?us-ascii?Q?C1gWHOAZv6Brfv9QP3wBh0hOIMBoYKEj0wYgEOgTCDWSPW2JExyak4WcdlG5?=
+ =?us-ascii?Q?3LUXj9ydrIZsmmEg3Z3sCx/3l0nvXkp8upCbMW02e5LOVuZGGSX5//0Jiirv?=
+ =?us-ascii?Q?w4qfP9HLAz25OSw6XgXCeGsoBDC9H3mIH0H7Pu4ZoVwOPKpX2FjGkcqUijhk?=
+ =?us-ascii?Q?fKecgTHWRw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,156 +181,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
- is pending
-To: charjenkins@tesla.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Sasha Levin <sashal@kernel.org>, Johan Alvarado <contact@c127.dev>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
- Christian Marangi <ansuelsmth@gmail.com>,
- "Nazle Asmade, Muhammad Nazim Amirul"
- <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Exchange-RoutingPolicyChecked: U7kGXntJOSaNgwwlTKAmt1jMadvcE0p1XLwd/+Mcm3dilt36vWj6GgogmIdvkspbmzR005XFbV7zO255vzayYwtNgMwwQXYXrr3Zd+2b2nGvjcaqXdBpKaXRS6NVGfYg1CpoxG1T9zeM5co6hD1iQTMn32Kc2dPedm33r9HDol4Iq3fNaYWWBeUckO55rVOEN9+On4gRNp9bDCUmragT/uMLw79IkKm2/jCMw06nuwzS0DQpaZWPyuqFMScHIBTGPkqAAcY3SV1DNnP31jDCO53noUJEO5WTz85ouiwJWRNDg49RpFVreHfgPgle9sp00MFDHABNthHeaICynGao0A==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ff67a5e0-d055-4595-6ff5-08df60e3d473
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 10:59:34.7389
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: X6qhL4j5gmTexrOL+P2/O+bUoBkpRnYBKilO1o08N/J+0S/ZPwaeCXlJKUnF9ml12zdozcYxsMa/Hz5bX1+uCQu/XWnuOVOu7erGxRJWijY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR11MB8733
+X-OriginatorOrg: intel.com
 
-Hi Charlie,
+From: Alex Guo <alexguo1023@gmail.com>=20
+Sent: Wednesday, December 23, 2026 8:55 AM
 
-On 12/23/26 05:47, Charlie Jenkins via B4 Relay wrote:
-> From: Charlie Jenkins <charjenkins@tesla.com>
-> 
-> Commit d21a374995df ("net: stmmac: raise TX completion interrupt at the end
-> of an xmit burst") sets the IC bit on the last frame of every xmit burst.
-> Traffic that is sent one frame per xmit then gets an IC on every frame and
-> tx-frames coalescing no longer has any effect. Without coalescing, these
-> extra interrupts can start starving other processes.
-> 
-> If the TX coalescing timer is already pending, a TX clean is guaranteed
-> within tx-usecs, so the end-of-burst IC is not needed. Only set it when the
-> timer is idle. A frame sent after an idle period will complete immediately.
-> 
-> Fixes: d21a374995df ("net: stmmac: raise TX completion interrupt at the end of an xmit burst")
-> Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
-> ---
-> On my hardware with a udp/tcp mixed workload:
-> 
->                                pkts/irq   pkts/ic
->   Before d21a374995df           24.20      24.41
->   After d21a374995df            2.22       2.11
->   After this series             8.23       6.18
-> 
-> Before commit d21a374995df ("net: stmmac: skip end-of-burst TX IC while the
-> TX timer is pending"), the IC rate was close to the default tx-frames
-> setting of 25. After it, every burst raises its own interrupt, one for
-> every ~2 packets here, and one per packet for traffic that is never
-> batched.
-> 
-> This series is a middle ground. Packets sent while the TX coalescing timer
-> is already pending are coalesced, while a packet sent after an idle period
-> still raises an interrupt and completes promptly.
+>If ixgbe_allocate_devlink() fails in ixgbe_probe(), the device has already
+>been enabled with pci_enable_device_mem() and its regions requested with
+>pci_request_mem_regions(). The error path jumps to err_devlink, which sits
+>below pci_release_mem_regions() in the unwind ladder, so the regions stay
+>claimed. In addition, 'adapter' holds an ERR_PTR at this point, so the 'if
+>(!adapter || disable_dev)' check before pci_disable_device() is false and
+>the device stays enabled.
+>
+>A later probe or rebind of the same device then fails in
+>pci_request_mem_regions() with -EBUSY.
+>
+>Clear 'adapter' on the failure and move the err_devlink label above
+>pci_release_mem_regions(), so that both the regions are released and the
+>device is disabled. The err_pci_reg and err_dma paths still land below it,
+>as before.
+>
+>Fixes: a0285236ab93 ("ixgbe: add initial devlink support")
+>Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 
-There's still the possibility that this regresses the BBR use-case that
-d21a374995df fixed though ?
+Hi Alex,
 
-If we want to even things out even further, I think we could lower the default
-value for the tx coalescing to something like 1ms now.
+thanks for finding and addressing that!
 
-The value of 5ms that was problematic for Johan came from another performance
-regression on ipq806x, reported by Christian [1]. However, this problem has
-been solved since then by Nazim [2], I tested on ipq806x and indeed the perf
-regression is gone on ipq806x even with a 1ms coalescing timer.
-
-I haven't tested BBR with this series though, but it'd make sense to lower
-the default timer to 1ms alongside this change.
-
-[1]: https://lore.kernel.org/netdev/20231018123550.27110-1-ansuelsmth@gmail.com/
-[2]: https://lore.kernel.org/netdev/20260529064659.32287-1-muhammad.nazim
-
-
-Side note, you're missing the tree name in the patch, please follow this :
-
-https://docs.kernel.org/process/maintainer-netdev.html
-
-net-next is closed for now, it'll re-open in 2 weeks, please re-send at that moment.
-
-Thanks,
-
-Maxime
-
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 20 +++++++++++++++-----
->  1 file changed, 15 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 296ada1990f90..2b6c91dae3b71 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
->  	return ret;
->  }
->  
-> +static struct napi_struct *stmmac_tx_napi(struct stmmac_priv *priv,
-> +					  struct stmmac_tx_queue *tx_q)
-> +{
-> +	struct stmmac_channel *ch = &priv->channel[tx_q->queue_index];
-> +
-> +	return tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-> +}
-> +
->  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
->  {
->  	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
->  	u32 tx_coal_timer = priv->tx_coal_timer[queue];
-> -	struct stmmac_channel *ch;
->  	struct napi_struct *napi;
->  
->  	if (!tx_coal_timer)
->  		return;
->  
-> -	ch = &priv->channel[queue];
-> -	napi = tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-> +	napi = stmmac_tx_napi(priv, tx_q);
->  
->  	/* Arm timer only if napi is not already scheduled.
->  	 * Try to cancel any timer if napi is scheduled, timer will be armed
-> @@ -4707,7 +4713,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
->  		set_ic = true;
->  	else if (!tx_coal)
->  		set_ic = false;
-> -	else if (!netdev_xmit_more())
-> +	else if (!netdev_xmit_more() &&
-> +		 (!hrtimer_active(&tx_q->txtimer) ||
-> +		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
->  		set_ic = true;
->  	else if (tx_packets > tx_coal)
->  		set_ic = true;
-> @@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
->  		set_ic = true;
->  	else if (!tx_coal)
->  		set_ic = false;
-> -	else if (!netdev_xmit_more())
-> +	else if (!netdev_xmit_more() &&
-> +		 (!hrtimer_active(&tx_q->txtimer) ||
-> +		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
->  		set_ic = true;
->  	else if (tx_packets > tx_coal)
->  		set_ic = true;
-> 
-> ---
-> base-commit: 8092f60a2062c617212ef365fc78259a89286a02
-> change-id: 20261221-stmmac_burst-de28b76f9d71
-> 
-> Best regards,
-> --  
-> Charlie Jenkins <charjenkins@tesla.com>
-
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
