@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007077;
-	b=bBwaR3rRYTaum6zMhOnxH/5j4QKKY0bIpF6TwPxGCVNtOQzTdYtZksmLn/zR8EXFZuvF
-	 wPOlHsD1g05RkwUqbg9Ie3YQQEhWOI8OcPreK+qHq8u3gA9yG2tlN/1vp27B340OstKE4
-	 Zjhp6dWtxIQh/9jY4xE5fStDtGqmLPMiwbDhxEasUhYXgCpkAUh5jmyAPsv9WLuKGepHW
-	 jIDyFLZ0qNZuGWsYGC0luKQ5Aq4RAISsMai4mhRtdhr4bQhXptgktGLrT1kdyMpAarHK/
-	 3h7u1kAmrnDqwl/KqtSYaDeTpT+nOCN8exHpFvYr+D26J6lHj0wG/gUCQRtZL0EObsw==
+	t=1798007970;
+	b=wdNUeUkX2ZfmPrrnrk0PbdAQUL3SYy36IA9Z8AAHbMVwi2BPoenPgPjHFgAs2gbd0Mrs
+	 bDySekitk0Zp9kmTDh/dBAozWIb/h0an3JUhMkreVO30zg6CZwXRVMurzZNmDg2PKUur9
+	 ZFVGXePvfizgYvNGvvrxV4s4doFyEq1k7NlFQ9C+SQIIhrsyqI2tQIQ+C2c/26N+UCW+j
+	 0TEPZFBjfTSG6e6Lrkh1WFFD+XZ6UTNrNbGw7GX3Yrm4DvlcIB5ogusQ5Yjf55JzymMmQ
+	 a4MIYg62Ahj7997w+6/ZJdAr9SXGvZvdEoh56OKkXVMS/OapcexeylD0+t6C88JLQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007077;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qAwkkRU1G8MvWQPEtisjNRZxdxdQrrtHhsI0zLV4X5g=;
-	b=TD3YzEu8PYdkYhicb/Lx6IZoUuNOB+vV0vpt5j96Iba2FO90oTZ0chMXDj0Cd5lmP1BT
-	 y5sINlFQPyeASorDg+KuMQZbucFlIob7KzN1Q3lcovBWC0Ov6PL95aJ1PFkC9dwaQLMuw
-	 WEp9X0Fnau1AY6jGIb66EAk4ET3p2bCLX7867n64fTq/2buSLdFdBAIGlHOKAI5qNjn1W
-	 IQH4g4TmPaj38cx1R/olcz4wEXpt3IoDghJHCdnp+ZNTiiiFqWJEej7BCoXZ+s6Eejpp6
-	 wUDZs5ZH4AmiuidWsrcO4JzWmqiEaAW7rYgPMoTrq69PrqpqEIo8zZWc/VJGE8UeGdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007970;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Dp/PV9eB62EoDC7sx/JhNpeHDEfeKqHTy6kqAw01EQU=;
+	b=LtyJ2mDcP/yBfjg7mJCyXbkvE7N77jwAPy1VNiqmpNSB8G1F9NB9hNS9o/+4xu9Kl9Qy
+	 DtJoVugTT6l07hZqrmMp8eyxUS4GARgbXho5ovPoxfEXXJHPJLR8Kjx2sqaHcMoRLpPNl
+	 BpTigrbAQ3wlaeZhrkPvyvd+5DICjo99n1W7TlFOS+nfYGeSJHTFMFZhkLjxjr4FvTfsG
+	 eiKqrqK+hsGWulgz4OwVbp+laKZ6WlN/KTqGQF+/j2KUNk3cKMfpngUKFFMV6qASCSNoo
+	 lYIdcnMTdrKHeV5FDAJ/ekINWILDtHLn7/O/WJQMMPN0KX+E0ouqbO3UPwbQ00c5svw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYAZZLK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A5rjCJn1;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E485606A31A;
-	Wed, 23 Dec 2026 06:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818B6606A333
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 06:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818B6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYAZZLK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5A91F000DA;
-	Wed, 23 Dec 2026 06:24:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007076;
-	bh=qAwkkRU1G8MvWQPEtisjNRZxdxdQrrtHhsI0zLV4X5g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FYAZZLK4YgRLFY+lAwijTNeTOUSgCUFKzsuAOJY0dixvro1BCZpKztZuQ4Z2TlBag
-	 Ca98x6Eyp5pWU44JO7P4tqNuSXo/MWEZGyG/L0u+H2RTV5oElKU2q7J3ABkJWhzWys
-	 tJaBbgYMLBpUjdYyYikdPXQQ9qB6rIPWXGQ4NW5f/iO1crTAsj1gyI3rPO2yuXX++I
-	 2h39aUXeOuo1I3DjocGHBUuvVPJhxEZ079Akzq1BkZr+z4p6oRliGbNo9t/hccAfT6
-	 y9iSjmXMhYyrhATM7zyMr8xqUxpUzIGUbqpf8y+DEy8oPApP0H0Y7LLkRkR8tjTDwZ
-	 kJwgBIr5WP96Q==
-Message-ID: <315e191e-b45f-4827-b879-de67f12d13a8@kernel.org>
-Date: Wed, 23 Dec 2026 07:24:29 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A5rjCJn1
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f242854902so1069594b3a.1
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 22:39:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798007970; x=1798612770; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Dp/PV9eB62EoDC7sx/JhNpeHDEfeKqHTy6kqAw01EQU=;
+        b=A5rjCJn1fHhlsNREmeXcS5+ePxoGCo4YtmC3UqQ8JPGTWJEMKK4g05EQ57Z23pdi+t
+         2EmfD+IZyDLogLEfGUdHTkNt2xh6TjdHzyygxT+jg0IAlZuI8IVBOSCTUAUB9YPUCr5q
+         VE6z64UydpYGojRJQMI2sijWsKZT2xaNvLfNigjoLeG9v3AZyiBwSygArTv5QCDkK+5w
+         gkHQkTtQUAEadkJDjTumgKv+B2LfOu3fjDcR469cAvJ27UGzSH2CLK5yN320DhPYrpZk
+         /Vyl/jkoib3uDSkmuCLdKq/YKmdTELkHvARxR/Uxooxx82gTxzgdf2h4hxEi34iJZIm/
+         FTyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798007970; x=1798612770;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Dp/PV9eB62EoDC7sx/JhNpeHDEfeKqHTy6kqAw01EQU=;
+        b=Y5pOgW0kUFk41jWGExGsSfUX6NZZIFHiv+KqfaASYWCv+lcwZwYP6r9GYDOOgUUqW4
+         QwreMRgxDeje/cPT85SLqqs3aZ/QwQ33IZKF7eB8oYcpqwhvHoxsMfJvH4EKck1r17zH
+         0jIjApVrwHUvpHWkgIPf7hHwCFmcNGipH99di3B/Y9oUzt4rBYVqpfJ1qNRK3TcKzwwy
+         mXGwCOFyXWFZXMMOZTYcppzhTSv4YXiEAZhJ45WNnz+xOLTl53Iz9lUSsfdygOZWtUi7
+         JKwQTh/zUEUwWSPRqpFRP0y91Ucmbz0u5Z685+keFKqXhY8jpIN2VF58m0tVO+1sys3z
+         Nw9Q==
+X-Gm-Message-State: AB4q+uF539nGsdI0YoJkVDd/FUEp7gBwO+KE9EJwnJrXG5BK2gyAprkM
+	Z4gbyAfUIEmOXmJsfw7jod8zIsKBesoPEAjVS1SerEFVArN3ItbKqZHD
+X-Gm-Gg: AZFdTZdfREH53bV4fGdkLxlTcqFP2thW59zUoO5Vnz7MUxLKg/JgActh16t0P72bQ84
+	Od1F/QsR1f8/XFAJ6W/hKP2w9vSia0t2iyaB7JOY4Dy25S58NIPu6EjHmJnX9TjVc3QLixb9UWm
+	NStaLhgUvvukHljeViVZP0hg1+bbwTlFnOfRakfmULwJdS70ksIcbTRQM3XHPn6MvjCZ0+L7IpI
+	nftMBIYKPSaKKHQ4T0LJ+vi7TknXFMIW+XonHKdkQeOVGTKMZWdUjc9ARuNNKRslWUUAIOJzp8i
+	Kro2YES9zde7QkOFEV9dhXl/rf0nCsqQ0fCJrHGYTSLZA/EnkOnNnGZVEhvg51rr64l21juLWzZ
+	HrovZgIHoT+pZ43cMZ4zZdyJE/CpGk71g47cfmH902lC+ZKRyMnGxHQw++aJzyyXOrX6TUWXDKw
+	NKhaudxXPjTlbY++s9EHhfMq2R37Ey60rw2gHYXVNCEamtne0tMnuOCjlao62eLrMsK17GJm6oU
+	vV+UYykZsLRXsIis6OP+PFYLiZbGQVqezGoJpUk439eE+vlmwOLovkJ5jkDj9BjEoSGX3vGGYvU
+	yOIUI2r5MgsuE5Ksp2IIRwrVnta9UF7JsudEkHzopw5eFJRp+0U=
+X-Received: by 2002:a05:6a00:1790:b0:8e2:5976:3e47 with SMTP id d2e1a72fcca58-8f274c6bbeemr3892175b3a.11.1798007969725;
+        Tue, 22 Dec 2026 22:39:29 -0800 (PST)
+Received: from server227.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462533ccsm10037022b3a.28.2026.12.22.22.39.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 22:39:29 -0800 (PST)
+From: Zxyan Zhu <zxyan0222@gmail.com>
+To: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Zxyan Zhu <zxyan0222@gmail.com>
+Subject: [PATCH net-next] net: stmmac: enable hardware VLAN insertion for TSO on newer cores
+Date: Wed, 23 Dec 2026 14:39:20 +0800
+Message-Id: <20261223063920.378313-1-zxyan0222@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,87 +101,220 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1.y 0/7] Backport of the pagecache folio refcount limit
- series to 6.1.y
-To: Bjoern Doebel <doebel@amazon.de>, stable@vger.kernel.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Chris Mason <mason@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Christoph Hellwig <hch@lst.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sasha Levin <sashal@kernel.org>, linux-mm@kvack.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222132225.1175764-1-doebel@amazon.de>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261222132225.1175764-1-doebel@amazon.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/22/26 14:22, Bjoern Doebel wrote:
-> Hi,
-> 
-> this backports the remaining pieces of the pagecache folio/page refcount
-> limit series (David Hildenbrand) to linux-6.1.y, completing the series
-> for this tree. 6.1.y already carries commit 317bd7d28b24 ("mm/mmu_gather:
-> flush pending references early before the folio limit", released in
-> 6.1.195) and commit c818150bf00b ("mm/huge_memory: flush dirty file PMDs
-> before removing rmap", released in 6.1.196), and 6.1.196 also released
-> commit 1024f1207161 ("net: splice: Drop unused @pipe") and commit
-> ee511454c59ba ("net: skbuff: limit folio refcount when splicing from
-> sockets").
+Since commit 3f6a6eb9ef21 ("net: stmmac: move TSO VLAN tag insertion to
+core code") the driver always falls back to software VLAN tag insertion
+for TSO skbs: with the tag left to hardware, segments produced from
+non-first transmit descriptors lose the tag.
 
-Thanks for taking care of this!
+This limitation no longer exists on DWMAC 5.50 onwards and DWXGMAC 3.40
+onwards (confirmed by Synopsys), so keep the software fallback limited
+to earlier cores and let the newer ones insert the tag in hardware: in
+stmmac_tso_xmit() prepare a VLAN context descriptor carrying the tag and
+set VTIR on the first descriptor, so the MAC adds the tag to every TSO
+segment.
 
-I'm too swamped to take all of these stable backports, so it is highly appreciated!
+Non-TSO VLAN tag insertion is unaffected: it never suffered from the
+TSO limitation and keeps using the existing per-descriptor path.
 
+Tested locally on DWMAC 5.50 (Synopsys ID 0x55) and DWXGMAC 3.40
+(Synopsys ID 0x34) cores: with TSO traffic over a VLAN subinterface,
+every captured segment carries the 802.1Q tag (900/900 and 811/811
+segments respectively), and the MMC transmit VLAN frame counter
+increments accordingly.
+
+Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
+---
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  2 +
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 80 +++++++++++++++----
+ 2 files changed, 66 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index ca66248b2e41..f0211a921555 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -39,8 +39,10 @@
+ #define DWMAC_CORE_5_00		0x50
+ #define DWMAC_CORE_5_10		0x51
+ #define DWMAC_CORE_5_20		0x52
++#define DWMAC_CORE_5_50		0x55
+ #define DWXGMAC_CORE_2_10	0x21
+ #define DWXGMAC_CORE_2_20	0x22
++#define DWXGMAC_CORE_3_40	0x34
+ #define DWXLGMAC_CORE_2_00	0x20
+ 
+ /* Device ID */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index c311f4e5d2d5..a64551fde526 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -4559,6 +4559,17 @@ static size_t stmmac_tso_header_size(struct sk_buff *skb)
+ 	return size;
+ }
+ 
++static bool stmmac_tso_vlan_insertion_supported(struct stmmac_priv *priv)
++{
++	/* Hardware VLAN tag insertion for TSO segments is only supported
++	 * on GMAC 5.50 onwards and XGMAC 3.40 onwards.
++	 */
++	if (priv->plat->core_type == DWMAC_CORE_XGMAC)
++		return priv->synopsys_id >= DWXGMAC_CORE_3_40;
++
++	return priv->synopsys_id >= DWMAC_CORE_5_50;
++}
++
+ /* STM32MP151 (dwmac v4.2) and STM32MP25xx (dwmac v5.3) states for TDES2 normal
+  * (read format) descriptor that the maximum header length supported for the
+  * TSO feature is 1023 bytes.
+@@ -4571,16 +4582,25 @@ static size_t stmmac_tso_header_size(struct sk_buff *skb)
+  * and that a the header plus MSS is not larger than 16383 (documented in
+  * "Building the Descriptor and the packet for the TSO feature").
+  */
+-static bool stmmac_tso_valid_packet(struct sk_buff *skb)
++static bool stmmac_tso_valid_packet(struct stmmac_priv *priv,
++				    struct sk_buff *skb)
+ {
+ 	size_t header_len = stmmac_tso_header_size(skb);
+ 	unsigned int gso_size = skb_shinfo(skb)->gso_size;
+ 
++	/* When the MAC inserts the VLAN tag itself, the header the TSO
++	 * engine sees is VLAN_HLEN bytes longer than the skb one.
++	 */
++	if (skb_vlan_tag_present(skb) &&
++	    stmmac_tso_vlan_insertion_supported(priv))
++		header_len += VLAN_HLEN;
++
+ 	return header_len <= 1023 && gso_size >= 64 &&
+ 	       header_len + gso_size < 16383;
+ }
+ 
+-static int stmmac_tso_get_num_desc(struct stmmac_tx_queue *tx_q,
++static int stmmac_tso_get_num_desc(struct stmmac_priv *priv,
++				   struct stmmac_tx_queue *tx_q,
+ 				   struct sk_buff *skb, u32 pay_len)
+ {
+ 	int i, ndesc = 1;
+@@ -4596,6 +4616,8 @@ static int stmmac_tso_get_num_desc(struct stmmac_tx_queue *tx_q,
+ 	}
+ 	/* MSS update requires a new descriptor */
+ 	ndesc += !!(skb_shinfo(skb)->gso_size != tx_q->mss);
++	/* VLAN tag insertion requires a context descriptor */
++	ndesc += !!(priv->dma_cap.vlins && skb_vlan_tag_present(skb));
+ 
+ 	return ndesc;
+ }
+@@ -4641,17 +4663,20 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	unsigned int first_entry, entry, tx_packets, proto_hdr_len;
+ 	struct dma_desc *desc, *first, *mss_desc = NULL;
++	struct dma_desc *vlan_desc = NULL;
+ 	struct stmmac_priv *priv = netdev_priv(dev);
+ 	struct stmmac_txq_stats *txq_stats;
+ 	u32 tx_coal, pay_len, mss, queue;
+ 	int i, first_tx, nfrags, ndesc;
+ 	struct stmmac_tx_queue *tx_q;
+ 	bool set_ic, is_last_segment;
++	bool has_vlan;
+ 	dma_addr_t des;
+ 	u8 hdr;
+ 
+ 	nfrags = skb_shinfo(skb)->nr_frags;
+ 	queue = skb_get_queue_mapping(skb);
++	has_vlan = priv->dma_cap.vlins && skb_vlan_tag_present(skb);
+ 
+ 	tx_q = &priv->dma_conf.tx_queue[queue];
+ 	txq_stats = &priv->xstats.txq_stats[queue];
+@@ -4666,7 +4691,7 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	else
+ 		hdr = tcp_hdrlen(skb);
+ 
+-	ndesc = stmmac_tso_get_num_desc(tx_q, skb, pay_len);
++	ndesc = stmmac_tso_get_num_desc(priv, tx_q, skb, pay_len);
+ 	if (unlikely(stmmac_tx_avail(priv, queue) < ndesc)) {
+ 		if (!netif_tx_queue_stopped(netdev_get_tx_queue(dev, queue))) {
+ 			netif_tx_stop_queue(netdev_get_tx_queue(priv->dev,
+@@ -4703,6 +4728,23 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	if (mss_desc)
+ 		first_entry = STMMAC_NEXT_ENTRY(first_entry,
+ 						priv->dma_conf.dma_tx_size);
++
++	/* Reserve a context descriptor slot for the VLAN tag. It sits
++	 * between the MSS context descriptor (if any) and the first
++	 * transmit descriptor; it is only filled in below, once the DMA
++	 * mappings succeeded, so the error paths never leave a stale
++	 * descriptor behind.
++	 */
++	if (has_vlan) {
++		if (tx_q->tbs & STMMAC_TBS_AVAIL)
++			vlan_desc = &tx_q->dma_entx[first_entry].basic;
++		else
++			vlan_desc = &tx_q->dma_tx[first_entry];
++
++		first_entry = STMMAC_NEXT_ENTRY(first_entry,
++						priv->dma_conf.dma_tx_size);
++	}
++
+ 	entry = first_entry;
+ 
+ 	WARN_ON(tx_q->tx_skbuff[entry]);
+@@ -4720,6 +4762,11 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto error;
+ 
+ 	stmmac_set_desc_addr(priv, first, des);
++
++	/* Request hardware VLAN insertion for every TSO segment */
++	if (has_vlan)
++		stmmac_set_desc_vlan(priv, first, STMMAC_VLAN_INSERT);
++
+ 	stmmac_tso_allocator(priv, &entry, des + proto_hdr_len, pay_len,
+ 			     (nfrags == 0), queue);
+ 
+@@ -4831,13 +4878,16 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+ 				   is_last_segment, hdr / 4,
+ 				   skb->len - proto_hdr_len);
+ 
+-	/* If context desc is used to change MSS */
++	/* Grant the context descriptors' ownership only after the first
++	 * descriptor has been completely written, including its own bit.
++	 */
++	if (vlan_desc) {
++		stmmac_set_desc_vlan_tag(priv, vlan_desc,
++					 skb_vlan_tag_get(skb), 0x0, 0x0);
++		dma_wmb();
++		stmmac_set_tx_owner(priv, vlan_desc);
++	}
+ 	if (mss_desc) {
+-		/* Make sure that first descriptor has been completely
+-		 * written, including its own bit. This is because MSS is
+-		 * actually before first descriptor, so we need to make
+-		 * sure that MSS's own bit is the last thing written.
+-		 */
+ 		dma_wmb();
+ 		stmmac_set_tx_owner(priv, mss_desc);
+ 	}
+@@ -5180,16 +5230,14 @@ static netdev_features_t stmmac_features_check(struct sk_buff *skb,
+ 
+ 	if (skb_is_gso(skb)) {
+ 		if (!stmmac_tso_channel_permitted(priv, queue) ||
+-		    !stmmac_tso_valid_packet(skb))
++		    !stmmac_tso_valid_packet(priv, skb))
+ 			features &= ~NETIF_F_GSO_MASK;
+ 
+-		/* If we are going to be using hardware TSO, always insert
+-		 * VLAN tag to SKB payload for TSO frames.
+-		 *
+-		 * Never insert VLAN tag by HW, since segments split by
+-		 * TSO engine will be un-tagged by mistake.
++		/* Fall back to software VLAN tag insertion on cores
++		 * without hardware support for it.
+ 		 */
+-		if (features & NETIF_F_GSO_MASK)
++		if ((features & NETIF_F_GSO_MASK) &&
++		    !stmmac_tso_vlan_insertion_supported(priv))
+ 			features &= ~(NETIF_F_HW_VLAN_STAG_TX |
+ 				      NETIF_F_HW_VLAN_CTAG_TX);
+ 	}
 -- 
-Cheers,
+2.34.1
 
-David
