@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798067652;
-	b=O5UbQHke1/Hh7CxAU8NJuAi/3jVLuaHTr2VXB6Xp8d8y6gaxsB5La6/jW26vga6wr3g1
-	 7QSAZIqZsQhFCtn+oh8R+COa++jKkhpm7XAcVTbrMurey5vlnAB6SR1cSC+o2vh30k0AA
-	 dICixWsCr5bjY6aLf/ff4ylOLXAl1UC2fiGn7w/55z94GWIM70dOkNHrR60tyeA/J5vWW
-	 Gm7aT/vboGR9W0ff5VahH8vvDAGXajLzr8UJbP0o3ps6/PVb3y/w+I/VI5Kvc3qGs9OgV
-	 fAhcNiy+oSiRuBYSt5u2yPncpAzekjuhVkwZmxAb2/WwAfEWx/yxZzjfxN+mBQKhotg==
+	t=1798068245;
+	b=qzJcSEv0mwpYbPlDCGq160JapasTzufer9g8O/AZN+ojz3FmDIPgrb414xLe9kpqmFG1
+	 MJHabYVY8U294Gf+gqHwOTnsjfoCjPP11+1lmzCNwvCUY75n1Um+slOV/14Ukv2IceMLI
+	 iwv289VqO3cpH9AflLhVpZ1dGF8jlG+ZRb5MRxdI8zWVZxMRRrQ/WMMsN+WMjvP4oOwED
+	 QrDG4g66wUyZSLdaDOVRo086OYWFMmFajO4QSGA3vqcyoTtEYh3W+oFOAyKha1uBNYhL/
+	 qB6QxhfJX2M4Y1mVUq4hNBj5WWj9BuooYa19Q3cwzkmcTqVzEp9bCplsRUfdcaHgN0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798067652;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1Q+ycKJiK2kztjOkmXQv56vvZHf3WPjmlSIdV7PtPi4=;
-	b=HglSXLpmveL0dKtSjRihwNZHXHovpH48Z941nwW/R5D1inJiRIww1R9Mc7ugS07NcGtJ
-	 7BOfPAWVNUxfImndwNXt8Z0B5vt39Gnj2/3r0FpPZBTBBpe5a5DuHLGnUpssei/Ph+SV2
-	 tmoT4EnU8OcX2gNGUNaptQZJmt12p5gO0YWUA6A1Zy/OCEf8lZTcfPBzM2fv4/ZxI06Rk
-	 ZMs6GVns+IJiMJ8J8VTHxOHGrpHvgCnSLU7Wd/8pPnabdg6bP1lMS2BkqXgYDwEYWp3Yx
-	 qn659GYzohIKup/JR1+lFKuma8k1gqseTryZMuHsXSZRopnvBwy6k/KZaWyO4CSsfkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QLRZRj9qrpg2zBsllVsmo1aClQS5aLEHgI9wiierlFo=;
+	b=uvTX97DVTlhup9sOe/o52oAOTvSGbzK1b9yhIxkMMzpzbkLBpCfu/8Q1hzeYkQYVoERj
+	 FkpQVgAtVdt1RtAsTR/2Vv9ataGsXPWDkT3iKSFtM0joL5XPXZ+es+evTB9xucZSG8aYS
+	 OclkfFm2GhNV3H3blgJS0as1g6s0ZBNAvGbgb+79iRlkpD9KQSeErr5smFEie6IRK182c
+	 vhWe2eFy9fywipaPnMu2boRiGFwq7KfB8QozxClWYSTLvhGG6OImsRtgVIQ3pubRdGYA5
+	 x+fCiCOz+f/FwGImnKfk+MaywdN03hhj9wy7CbgtP8Vhgfy9ltjqP3dY/HSjHSOgnLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgO2uvfD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=SJXQGM0H;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7F8606A339
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48531606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48531606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgO2uvfD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192651F000D9;
-	Wed, 23 Dec 2026 23:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798067652;
-	bh=1Q+ycKJiK2kztjOkmXQv56vvZHf3WPjmlSIdV7PtPi4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YgO2uvfDY5+mzXOr1Nbw/OwzmrWhdNITa3uCZV20HkgW1AOOe2dyvmowlWp5i5zMX
-	 6z0py1whTM+h4AanhDm+jMs78rUbR7J9Qz7zXAiRbygFcXCf+VwHHHCLc1Ld+Cdt4p
-	 HKhPAAIXXnDcgU0sGI65c+oVa7graRiH+gt+pkh5t3+HrqmXbUMnAtm5aF3RTxnEyu
-	 8jSugMtLDRbYGGTZ/MIX7fBekjoFB2TyOMX+tQaaBkkLjHSMJ19UL4JJXEhgZ7kGo6
-	 Z4FNH8v1mcq0neagWCJYXFL69u6SLLfCHAMmM18RwR14Oc/hqnqpb1W7Fl2VWXxqhq
-	 Lkq5l0QhW5DHQ==
-Subject: Re: [PATCH] net: ti: cpts: use ordered writel()/readl() inside PTP
- timestamp bracket
-From: netdev-bot+sashiko@kernel.org
-To: wangyang25@otcaix.iscas.ac.cn
-Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
- edumazet@kernel.org, kuba@kernel.org
-Date: Wed, 23 Dec 2026 23:14:11 +0000
-Message-ID: <179806765159.179043.14123306612685962459@kernel.org>
-In-Reply-To: <179782992659.3852368.2268221009196513587@otcaix.iscas.ac.cn>
-References: <179782992659.3852368.2268221009196513587@otcaix.iscas.ac.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=SJXQGM0H
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso3748695eec.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:24:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1798068244; x=1798673044; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QLRZRj9qrpg2zBsllVsmo1aClQS5aLEHgI9wiierlFo=;
+        b=SJXQGM0HzWeoRu1uiB1nKwXt9x9gPvSWc1LscFEeVsq3JizNGwOOSI/V/EH4JUWxGP
+         Gq4qBNIJ0WTqPQILRS5V20AxbM5Bu0kumLmgg55nUr3uQW0elCVLYyIivQYTiXUyFr6s
+         eJOIAOn2g0BReQf0a22MQw7YOOm7aZ0V27IWM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798068244; x=1798673044;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QLRZRj9qrpg2zBsllVsmo1aClQS5aLEHgI9wiierlFo=;
+        b=s6yxuXSycwJY4i1zYKG3SMJmhsHkb/0fk50k2lU2Hc7Y4UjWOobSfM4x/cvScIq6Kw
+         KWgOnAW0de8mTi5SnmE60v+gQ8D4H4Nhh8ZA/HhCC4YhJS5anzL8k7KzUK9Qr12se7Ez
+         uHkIBKYZ85+toliJGJeczid/n94NeWqyGdVYvOzKzNQ9dzz3cyHQq+pAJf7mbHfVaBsX
+         ASkIB9cc7WgnA/jSl8O4Urew51uWNr2dAJT5xzBNeansgntLcFpYdkdXOVH6ueX0QbxT
+         84+h6C8akPpK3fMq6EhdSWHDAsbgTSW9uMxLKcF5d/cL1Ze08VYFkvoRkPSggcBwGmJo
+         HPtw==
+X-Forwarded-Encrypted: i=1; AL+hErF/iWdKTB9I53SHG18VRSf3JpVa1mBherNeon8qJqYXW78EMK5vxM1vtG+KBqKehWRdNrlSgrw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVe4WKPqgmUDoy/FfgdUzWE9jmO/JO4OOQyV+2TiUJLyoqI+wC
+	tLrC78sLYTgtlJM7dHKiwpQzQQku+MVnu3wGeB1XAiw7h5FCdjCgMKpxu/wqh4/JPw==
+X-Gm-Gg: AZFdTZdV2BE8+iRwPws0PU5GDWR8PbM6w/P3gZ57GtMAyIKE08ZQqIoQsxCr7f3x1TD
+	QErSshPiFehPyyKHUnHLTat/eRzZebP1t5KIb3/NOXJ7cQBRak8dmN0PUyYSFxFGMR9IPkZUUGo
+	Uq3ydM863unz9ZvBNjSapPR1W3W/mjEVPESPpsafhQ+eYy6edi9vK9bMjY0fkR6l4bIk/MV7Zf5
+	BvSmD8CWsKejIfiTEDcwKOR3BrVHkRR9pkf9/1Ksl/1hnOJ/yBYzGN9U07dLcLo9IewobWeEO0w
+	9Ce3LlRjMpx5+3vI/Tmuuf9UWZjld/fn1vnOOpgdnE3aSh19cCRXmLSBX5eAJOa6DcREJHMdPSL
+	A4rwTGsBhK7uUNzla55LDU3nG7GLRi2LYMxHM+6qnHt6xyQxDHHK0bYhZMUJfi6kZcXrEBaTfQL
+	G1frlYn6NJLqllvB7oYn0wT2TOn8QD/By8GrzZTUX7rTDk4YfKcEf7XDntZp3yO/Xd18LfAOzQB
+	MHRzRnhU7dZ/oQ+0HLnSXxJ8wRakfUEkyE86imSfCDzr3QBb3H6DUkF+F1ac3DjNKELnNAUx1LO
+	Pj7JG8BNL5tVmxXby2fRzCR//NbphWKd6luhAYTYw0IAn9kqSxhqqSxsiAaO
+X-Received: by 2002:a05:7301:5f07:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38b2783ca19mr9231465eec.30.1798068244273;
+        Wed, 23 Dec 2026 15:24:04 -0800 (PST)
+Received: from ?IPV6:2804:14d:5c54:4d67::1c9d? ([2804:14d:5c54:4d67::1c9d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm45142623eec.27.2026.12.23.15.24.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 15:24:03 -0800 (PST)
+Message-ID: <94da4943-d87a-4170-99a4-3d25a5a79da8@mojatatu.com>
+Date: Wed, 23 Dec 2026 20:23:59 -0300
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,191 +89,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/sched: sch_qfq: handle reentrant qlen_notify in
+ qfq_dequeue()
+To: pikaball <pikaball@foxmail.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+References: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+Content-Language: en-US
+From: Victor Nogueira <victor@mojatatu.com>
+In-Reply-To: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+On 23/12/2026 10:17, pikaball wrote:
+> qfq_dequeue() caches q->in_serv_agg in a local pointer before calling
+> qfq_peek_skb(), which invokes the active child qdisc's ->peek()
+> callback. A child qdisc may drop its last queued packet during ->peek()
+> (for instance sch_netem feeding a zero-limit child qdisc) and call
+> qdisc_tree_reduce_backlog(), synchronously re-entering
+> qfq_qlen_notify() -> qfq_deactivate_class() -> qfq_deactivate_agg().
+> 
+> When that occurs for the last active class of the current in-service
+> aggregate, qfq_deactivate_agg() already charges it and selects a new
+> q->in_serv_agg via qfq_choose_next_agg(), unlinking that newly chosen
+> aggregate from its group slot with hlist_del() (setting pprev to
+> LIST_POISON2) and advancing grp->S.
+> 
+> Once qfq_peek_skb() returns NULL (len == 0), qfq_dequeue() continues
+> with its stale local in_serv_agg pointer and invokes
+> qfq_choose_next_agg() a second time:
+> 
+> 1. If another aggregate is eligible, the second qfq_choose_next_agg()
+>     overwrites q->in_serv_agg and strands the previously chosen
+>     aggregate: it still holds active queued packets, is no longer
+>     q->in_serv_agg, and has already been unlinked with LIST_POISON1/2.
+>     Subsequent class deletion, qdisc reset, or netns teardown enters
+>     qfq_slot_remove() and faults in hlist_del() on LIST_POISON2:
+> 
+>    [    5.827915] Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+>    [    5.830230] KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
+>    [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+>    [    5.842289]  <TASK>
+>    [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+>    [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+>    [    5.844013]  qfq_delete_class+0x24a/0x530
+>    [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+>    [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+> 
+> 2. If no further aggregate is eligible on the second call,
+>     qfq_choose_next_agg() returns NULL and qfq_peek_skb(NULL, ...)
+>     dereferences a NULL pointer.
+> 
+> Reload q->in_serv_agg and retry whenever q->in_serv_agg changes or the
+> peeked class becomes inactive across qfq_peek_skb() (bounded because
+> each deactivation removes an active class and reduces sch->q.qlen), and
+> return NULL when qfq_choose_next_agg() finds no eligible aggregate.
+> 
+> Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
+> an unmodified kernel without error injection: attach a root qfq qdisc
+> with two classes on lo, place sch_netem (delay) feeding a zero-limit
+> child pfifo under the first class and a normal pfifo under the second,
+> enqueue one packet into each class, let the delayed packet expire on
+> peek, and delete the second class.
+> 
+> Before this patch, deleting the second class faults on LIST_POISON2 in
+> qfq_deactivate_agg(). Tested against the reproducer in QEMU after this
+> patch, confirming clean packet delivery from the second class and clean
+> class deletion and qdisc teardown; tc-testing selftests were not run.
+> 
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: pikaball <pikaball@foxmail.com>
+> [...]
+>   net/sched/sch_qfq.c | 19 +++++++++++++++----
+>   1 file changed, 15 insertions(+), 4 deletions(-)
+> 
+> diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
+> index 3e2b40b..bdade13 100644
+> --- a/net/sched/sch_qfq.c
+> +++ b/net/sched/sch_qfq.c
+> [...]
+> @@ -1151,7 +1158,11 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
+>   		 * choose the new aggregate to serve.
+>   		 */
+>   		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
+> +		if (!in_serv_agg)
+> +			return NULL;
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Nit: can you add a DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) before the return?
+Hitting it with packets still queued means a child notified that it was
+empty while still holding packets, which means qfq will stall until that
+class gets another enqueue.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Also please add a tdc test for this one.
 
-- [Medium] Switching the TS_PUSH write in cpts_update_cur_time() from
-  writel_relaxed() to writel() puts a heavy write barrier inside the…
-- [Low] The commit message does not say what goes wrong.
-- [Low] The commit message contains text that does not belong in a kernel
-  commit: markdown code fences, an 'Affected Location: Repository:…
-- [Low] The patch presents itself as fixing a defect in the gettimex64
-  timestamp bracket of cpts_update_cur_time() but has no Fixes: tag.
-- [Low] cpts.c defines its own register accessors, '#define
-  cpts_read32(c, r) readl_relaxed(&c->reg->r)' and '#define…
-
---
-
-net: ti: cpts: use ordered writel()/readl() inside PTP timestamp bracket
-
-This patch changes the TS_PUSH write and readback in cpts_update_cur_time()
-to use writel()/readl() instead of the relaxed cpts_write32()/cpts_read32()
-helpers. Both accesses sit between ptp_read_system_prets() and
-ptp_read_system_postts(), so the system timestamps for gettimex64 are now
-ordered against them.
-
-> Analysis:
-> relaxed-MMIO bracketing defect in `drivers/net/ethernet/ti/cpts.c:200-203` (`cpts_update_cur_time`).
-
-[Severity: Low]
-Could the changelog explain what actually goes wrong here? This line
-describes the change, not a problem.
-
-It doesn't name a memory ordering rule, an architecture, or a symptom users
-would see. One example would be PTP_SYS_OFFSET_EXTENDED returning a PHC
-sample outside the [pre_sts, post_sts] window.
-
-It also doesn't say which of the two accessor changes matters. The readl()
-change has a plausible reason: its trailing read barrier makes the TS_PUSH
-readback complete before ptp_read_system_postts() samples the system clock.
-
-The writel() change only adds a leading write barrier between
-ptp_read_system_prets() and the TS_PUSH store. Nothing in the message
-explains why that is needed.
-
-> Verification:
-> Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
-
-The message also says that neither a build nor a hardware test was done.
-Has the problem been seen on any CPSW/CPTS platform (AM335x, AM437x, DRA7,
-Keystone)? Has this patch been shown to improve anything there?
-
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `drivers/net/ethernet/ti/cpts.c:200`
-
-[Severity: Low]
-This isn't a bug, but several parts of this changelog don't belong in a
-kernel commit:
-
-- the markdown code fences
-- the Affected Location block
-- the copy of the unpatched code
-- the Verification disclaimer
-
-The quoted version also looks wrong. At this revision the top level
-Makefile has:
-
-VERSION = 7
-PATCHLEVEL = 4
-EXTRAVERSION = -rc7
-
-That is 7.4-rc7, not v7.3-rc7.
-
-The subject also has no target tree prefix (net or net-next).
-
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
-
-[Severity: Low]
-Should this have a Fixes: tag? The prets/postts bracket around the TS_PUSH
-readback was added by:
-
-commit 856e59ab7e6d3c ("net: ethernet: ti: cpts: switch to use new .gettimex64() interface")
-
-The relaxed TS_PUSH write is older (e66dccced0cfd5). The bracket whose
-ordering this patch changes has only existed since 856e59ab7e6d3c. Without
-the tag, stable maintainers can't tell which kernels are affected.
-
-> diff --git a/drivers/net/ethernet/ti/cpts.c b/drivers/net/ethernet/ti/cpts.c
-> index bf4d6654daa1b..1517667108559 100644
-> --- a/drivers/net/ethernet/ti/cpts.c
-> +++ b/drivers/net/ethernet/ti/cpts.c
-> @@ -198,8 +198,8 @@ static void cpts_update_cur_time(struct cpts *cpts, int match,
->  	/* use spin_lock_irqsave() here as it has to run very fast */
->  	spin_lock_irqsave(&cpts->lock, flags);
->  	ptp_read_system_prets(sts);
-> -	cpts_write32(cpts, TS_PUSH, ts_push);
-> -	cpts_read32(cpts, ts_push);
-> +	writel(TS_PUSH, &cpts->reg->ts_push);
-
-[Severity: Medium]
-Does this writel() widen and bias the gettimex64 window on the SoCs this
-driver runs on?
-
-On ARM32, writel() issues its barrier before the store:
-
-arch/arm/include/asm/io.h:
-#define writel(v,c)		({ __iowmb(); writel_relaxed(v,c); })
-
-__iowmb() is wmb(). With CONFIG_ARM_HEAVY_MB, wmb() is dsb(st) followed by
-arm_heavy_mb():
-
-arch/arm/mm/flush.c:arm_heavy_mb() {
-	...
-	if (outer_cache.sync)
-		outer_cache.sync();
-#endif
-	if (soc_mb)
-		soc_mb();
-}
-
-OMAP4, OMAP5 and DRA7 select OMAP_INTERCONNECT_BARRIER, which selects
-ARM_HEAVY_MB. On those parts, omap_barriers_init() installs omap4_mb as
-soc_mb:
-
-arch/arm/mach-omap2/omap4-common.c:
-static void omap4_mb(void)
-{
-	if (dram_sync)
-		writel_relaxed(0, dram_sync);
-}
-
-On parts with a PL310 L2, such as AM437x, outer_cache.sync() runs as well.
-
-So each PTP_SYS_OFFSET_EXTENDED sample now goes through:
-
-cpts_ptp_gettimeex()
-  cpts_update_cur_time(cpts, CPTS_EV_PUSH, sts)
-    ptp_read_system_prets()
-    writel()
-      wmb() -> dsb(st) + arm_heavy_mb()
-        outer_cache.sync() / omap4_mb()
-      TS_PUSH store (latches the PHC)
-
-All of that runs after the pre timestamp and before the store that latches
-the PHC.
-
-Commit 856e59ab7e6d3c says the window should cover only the time the TS_PUSH
-write takes to reach the hardware. With the extra delay before the latch,
-wouldn't the (pre + post) / 2 midpoint that phc2sys style consumers use be
-off by about half the barrier latency? Nobody has measured the added
-latency on hardware.
-
-wmb() orders stores only. The L2 sync and the DRAM sync write add no
-ordering this bracket needs. The readl() change alone already makes the
-readback complete before ptp_read_system_postts().
-
-Would it be enough to keep the relaxed write and only switch the readback to
-readl()?
-
-> +	(void)readl(&cpts->reg->ts_push);
-
-[Severity: Low]
-This isn't a bug, but this is now the only register access in cpts.c that
-doesn't use the file's helpers:
-
-#define cpts_read32(c, r)	readl_relaxed(&c->reg->r)
-#define cpts_write32(c, v, r)	writel_relaxed(v, &c->reg->r)
-
-There is no ordered helper and no comment explaining why this site needs
-ordered accessors. A later cleanup that routes all register access back
-through cpts_read32()/cpts_write32() could quietly make it relaxed again.
-
-For comparison, am65-cpts.c defines am65_cpts_write32() and
-am65_cpts_read32() as wrappers around writel() and readl().
-
->  	ptp_read_system_postts(sts);
->  	spin_unlock_irqrestore(&cpts->lock, flags);
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179782992659.3852368.2268221009196513587%40otcaix.iscas.ac.cn
+cheers,
+Victor
