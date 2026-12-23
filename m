@@ -1,80 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998281;
-	b=H7ShrtAx4us0p0RDHtpVcyapyDNlp2x+K5LX2gaZVOwyYUoWKAXdyYz3UyPAREXzWVU3
-	 5ZHNSQUhfq+k9qAg8wCD2vWCUbsQqpDs/nEAnlUXnmORjHeFhhXTOwWaKJnwAPU66YO+t
-	 W/KW1W5jwe5JdmB2ui6JME0ITgcjuyvftIY5xAqcGhjoM1cOCg1XTX4/LGxUTGlyF/UV7
-	 J6z/4B504jpafKvmhMMdugnF00lEqbIT2JkthzsKkYbFAJPyUrm1h1KVYBFy4bTPRoNNH
-	 IEu5KCZBLgY5od1GwV/DJi/tvfTp6iVJB76MkvA9OdUzXLGFmiZIJwJ0kuUp2DnTr2w==
+	t=1797998718;
+	b=OTdwblW3DBoPz8BI3/M0kWfc8eNMXpU6cHLExfGlGt46nM0I4DmrniPjmrZmrvr6zQIO
+	 8dK/qGtxmdWe+LSlBwsL9hZiXlLLRo+zfyKyyGDQ9LoFtZDTeLW+N7DbPfwwjgS5qw5V6
+	 u0DgvzJZq4zKG6CJNUq7gGhxBiJGVcvy0EYUwv9dIJMeQv/JLFKrlobVdSCmgG0KBzWl1
+	 YyyRKGypvBh2yVA+ML43oQcLiHN+b3AJHuTLmU90hhMg+u3TMOsVXewiGAsLH5ICB5q+1
+	 hayJXcK95vh4VZ1NQJES3hh8wHQ7A6lln2LzDJ8p/5si4/S3ATbKGJmLrSXOYJCCykg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998281;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=guEGsAzRr5q+e1XQU1564kIY8l7Wp+g+LkMGh2p1wEg=;
-	b=3fDYcYQ9stC6mfrwtAQ1BV1MiQ5Y/aqT7fGEMrf4gPlko+rb8mRHdqyjHZk+PyC2uRxU
-	 iTmB2qeeogbfyY3/Yg/LnFd7dQ1MzsZZs66ukGhdEoQSdbPwxyiIaM+/HRDhZ6tI3WGQh
-	 fdIlflbPDcViy8D7ZwqHHZHHQ0MoG5RBsDvSuV/UdsoicoQy1xFqE7HHYfhTwsuvmBXjT
-	 /uiXOdF9MAQ4sk6dE20UhzLwgTBMGBUpjxayGWYqjQVkr8BeDJ84EjYpUWCkyWzayUage
-	 GEeZPwoyni+ZXAhbZpEy8aWEReE5xRBOpH2A9r0FZmoTEvz661fCvYHeifoltbQg82g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OJuJbNthxCZcqt+VAVKgZZkcmnlzfvYBnn4A7N26MnU=;
+	b=rggoXrsdoQfJPqROS5s2GfwlHVaf6To941L7qH2nFQ/nIVrLCpe8K4StCeH+tvXO1Nz0
+	 Jy9UyZK7Ijm91Q1Q74OvwKBnCRcQWfkQTc4NyIB+LJXyYJ4xroiFuDvoI+0ktFYlu8/Yy
+	 cY4w+cJknFCkdAUPzd41h6c4Ya70dJAwR3ecoYBd79UhXASkE8AmcJSPk3HWm348CYYkc
+	 qOhKD4RSQFY/VQymIH62AREylEwMbbeGjeFfImYYZmhQoT1EA1xvticxpRYZ0Kv06I0pi
+	 6VRGdEo/RZnE7ChJgn3cgMnCQ+gGdjHAy0TwjSd46GaEbZJRGhdzM7COJ4NMLAj4LcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=SoRa2u6M;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=ktZS2J7u;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A64A3606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 03:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64A3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qX/Q55c6";
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FF8606A333
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 04:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28FF8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=SoRa2u6M;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=ktZS2J7u
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BN3vT2p026278;
-	Wed, 23 Dec 2026 04:57:35 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id A2CDF1200AF;
-	Wed, 23 Dec 2026 04:57:23 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1797998244; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=guEGsAzRr5q+e1XQU1564kIY8l7Wp+g+LkMGh2p1wEg=;
-	b=SoRa2u6MRDKuIMpyJNqbuXJrikZAo4QV350NLgKXcC3OukweQqorPqIqtjBOL36PSJcDtX
-	jDBFKt8Cs057I0Cw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1797998244; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=guEGsAzRr5q+e1XQU1564kIY8l7Wp+g+LkMGh2p1wEg=;
-	b=ktZS2J7u4MxPjWxNBi3/BM3P3A1DkDYi4Y4WqAhylsq0QdLhudUqNF3Puy0fpS4DYSeDSg
-	zIZ0vcyvq97mKa77ub8PabrdOpHOCgXy/Gbns1ILQ+rDihiAWXRDsZiRjRhymUp6CXLcVa
-	g+bDHgYKpgvMQVhcRsvnq5EAyUzYyiMNWuGaztDXzfPgL4YwWCOJV6jcMZ/WN0nCoZuM6T
-	mHIp9/UfNTTzq2NvR5xVEngrbdQFazfwJHGb4gYGt4wW80dg5fULlt8o9zJdO1lytnQY8Q
-	ufM73bXennj7BqPPAN/CiQbGhcmPVljGmFZjPyWbPiiKerEXS/9HAVbSNsUXVA==
-Date: Wed, 23 Dec 2026 04:57:23 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Justin Iurman <justin.iurman@gmail.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, liuhangbin@kylinos.cn,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net v3 1/2] ioam6: drop the packet if no outer source
- address is available
-Message-Id: <20261223045723.aafd2541857dacaa68d9a9c3@uniroma2.it>
-In-Reply-To: <20261218160850.12793-2-justin.iurman@gmail.com>
-References: <20261218160850.12793-1-justin.iurman@gmail.com>
- <20261218160850.12793-2-justin.iurman@gmail.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qX/Q55c6
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b589050416so1395485c88.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 20:05:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797998717; x=1798603517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OJuJbNthxCZcqt+VAVKgZZkcmnlzfvYBnn4A7N26MnU=;
+        b=qX/Q55c65TsZQaVI5npxBnOQv934L9jWJbXWaVNkBoFKNxFEBME5JXDbqCMghXWhhH
+         YOQXT9gFQLqui/5mrdtIa0uY96io0YPuztlQJZiPTmK7anB+/Apz93trUhPMFYgzxRpa
+         3zdDO20UmDlD7Q2OMFba7zjEkZ6+/T/DBnqSpQNAzHISYcthVI+qR01VMyo4xtEwLiIL
+         eo5oB/+gM9B1z4KONYroSAX4t///MGJvu2r8wvFujws3wopc1Ej4g/sDC1PqnidvtSw1
+         kt3X28nK0mdK+2uxpIqlNBU5VaRTElg0pm8HjeXMQUaR6+D9+cIFpCzuRU1g4Rb7ou+q
+         Yi+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797998717; x=1798603517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OJuJbNthxCZcqt+VAVKgZZkcmnlzfvYBnn4A7N26MnU=;
+        b=vTAUUm3Nu63htg1HVExK9Dx86LiuMYMSrlC19PBAS4PNWGkYjvoPrpv0RavA9hgj3M
+         VLFiFOOOjVb669j3ej2G/9clEQRWOm3zRENWu3aLpzn1OVzs4z1fUVseCejGa/81y/tE
+         A7h/avgCUILiFGuRdk+1dKbT9BSYI2NjzrITFZMUdhH5Hofd+uOtds0henvPqdGx8Fs9
+         CGp5ghBfuh+kByMa1eixp+STF/taGKiYkpYsgIEgp6wFEUnRgwCLcnq+kOtCev00PTUg
+         S1v2RffFDznI2Lx5qgqp3pH5JqXDssqABpU8Lrxrr9A2vU8T4jNT3HLQZ6KK6MLRRtyI
+         uU5g==
+X-Forwarded-Encrypted: i=1; AL+hErHIV7kkHSeMXNeRNRsJ8C9vSKb6Zfo9rUhEzg9ovcGRFnWVvF+G/F0dMhntdfTD2trUQPn+y7w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+k/AGZsTjATeCNdTxp2ee0+V9Y9rvB9KSF9GxXaiiBLNoHBRQ
+	PBwEm7I55eut7ywp86u/dHClPBdOvhUWslhg1XqGxqfkFxnyUjk1uhCa
+X-Gm-Gg: AZFdTZeqqwNwVvJ1JYAKhfxmngcw+zZuH9UdpxoDSPoKut5+Ty2Wr61t8xMIiIuVXAf
+	I0uXQuEkSuME/A+7mgkAxAPiqHijNqRB72+zjYwPXBGPCAJwDQR7B3VcGQX6feZd+mMYiJ4x8PK
+	pThV+8pNvGEn2dENaN76Ta+uAJxCJo/Ds3/j4tN6jN5EIiE/qQmNGjKmEdwVqYCeIddc+zI/sbG
+	O3qVxELVZVvqtQge16/e8KVb68fppkk+5zMyaBJB95PtqnaANIgItwZGEust/60lYNPRAr6NCTc
+	/VP0CHIDiN/Mg6UZPShl8wPzG7LuUFT0PMKluTCRac8u0vcy6ReM5iUAgEGDwwPsQnEJrxXSqWe
+	mLQ1RqjyJOl2Jcl6mPSqrYe0KX7SVw6F48qg7jZeIp1QF5IastsOk0aUphD3qHF4/vwhOnpaEfO
+	k8j2Gv0aeINOUsz0VGrwNJVj7bvu9woWyfIp09FBpftf3SKBzAvlFJBFboN8IqJoQ0gjwJ73Lgc
+	uyIAGlVIFJq7+g5ez+vGTjUz8fLazmlgbFlUJ06aFThdyWoUPRQ4SSWQT47qJ7sCNXTVfgfwmQn
+	QgcsWdDsPBR6Q+066dvQXwTWufLwXZ7ADSFo6ueuJBnmZoOiE+bkl9LdPhcCOhrHubC5/UVnc3Z
+	KafmyY/CCVcdevTwRAZsdsgVKJzjfyHmDBg==
+X-Received: by 2002:a05:7022:b053:10b0:1b7:8073:c15e with SMTP id a92af1059eb24-1c9b6d54b05mr4309579c88.17.1797998716981;
+        Tue, 22 Dec 2026 20:05:16 -0800 (PST)
+Received: from Mac.turtle-clownfish.ts.net ([117.20.155.86])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm36826228c88.13.2026.12.22.20.05.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 20:05:16 -0800 (PST)
+From: Zhefu Peng <ilskdw@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	kuniyu@google.com,
+	mschiffer@universe-factory.net,
+	nicolas.dichtel@6wind.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v8 1/2] vxlan: reset the remote's dst cache when snooping moves a MAC
+Date: Wed, 23 Dec 2026 12:05:01 +0800
+Message-ID: <20261223040501.28275-1-ilskdw@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179799675387.179043.13856401828662504212@kernel.org>
+References: <20261218032832.26394-2-ilskdw@gmail.com> <179799675387.179043.13856401828662504212@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,50 +108,36 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 05:08:49PM +0100, Justin Iurman wrote:
-> When no tunnel source is configured, ioam6_do_encap() ignores the
-> return value of ipv6_dev_get_saddr(). On failure, the outer header
-> keeps the source address copied from the inner header, so the packet
-> is sent with an address that may not belong to this node.
->
-> Drop the packet instead. As a result, a local sender now gets
-> -EADDRNOTAVAIL from sendmsg() in that case, where the send used to
-> succeed.
->
-> Fixes: 8cb3bf8bff3c ("ipv6: ioam: Add support for the ip6ip6 encapsulation")
-> Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> Signed-off-by: Justin Iurman <justin.iurman@gmail.com>
-> [snip]
-> @@ -328,11 +328,14 @@ static int ioam6_do_encap(struct net *net, struct sk_buff *skb,
->  	hdr->payload_len = cpu_to_be16(skb->len - sizeof(*hdr));
->  	hdr->daddr = *tundst;
->  
-> -	if (has_tunsrc)
-> +	if (has_tunsrc) {
->  		memcpy(&hdr->saddr, tunsrc, sizeof(*tunsrc));
-> -	else
-> -		ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr,
-> -				   IPV6_PREFER_SRC_PUBLIC, &hdr->saddr);
-> +	} else {
-> +		err = ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr,
-> +					 IPV6_PREFER_SRC_PUBLIC, &hdr->saddr);
-> +		if (unlikely(err))
-> +			return err;
-> +	}
->  
->  	skb_postpush_rcsum(skb, hdr, len);
->  
+> [Severity: Low]
+> Could the changelog mention that static via entries were dropping all RX
+> traffic from their remote, and that this patch fixes it? The selftest
+> described in the changelog also doesn't seem to cover this case.
 
-Hi Justin,
-thanks, LGTM.
+Yes. The v9 changelog says so, and the selftest has a case for it.
 
-Ciao,
-Andrea
+> [Severity: Medium]
+> Can a TX path running at the same time still cache a route for the old
+> remote after this reset?
 
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Yes, and the mixed remote_ifindex and remote_ip read is part of the same
+window. It is the one answered for the earlier versions:
+
+https://lore.kernel.org/netdev/20261127184010.74433-1-ilskdw@gmail.com/
+
+vxlan_fdb_replace() has it too. Closing it needs a different
+invalidation scheme, which I would rather propose separately for
+net-next.
+
+> [Severity: Medium]
+> Can a switchdev veto here leave the hardware entry stranded?
+
+Yes. When vxlan_fdb_notify() fails, v9 puts remote_ip, remote_ifindex
+and offloaded back and logs no migration. It restores these fields one
+by one and resets the dst cache again, because "*rd = oldrd" would also
+bring back the old reset_ts, and a route cached for the rejected remote
+could then stay valid.
+
+pw-bot: cr
