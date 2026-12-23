@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012098;
-	b=n+DNUjsRsEsnamDtt7CzHJdOmpZUcpmbYzfXxgmAzJD2MufvPHab6IpbQ4Nndce1qCon
-	 n2L+I97BKuMvlwXbTcZPREzSivWoOfUN+XN1QZLHIZuUJd/QhKt9curE1+xwvPK4bPmed
-	 rX7O86iHMIOtLlV8tWOHB7wrWMQBKIDRWvP+4NPxuYEaeMEsSoqLfvasBsFxlbXKguh5h
-	 vKbDmwNd0H3M2pXsLKLrgGcwEdG1IIkVXhx+TBaZLTdCSEQnCfAsIny3I+ZqfLqWJqpIW
-	 VbLwUZPKxOtTYPd+JiTht9gJs9N7CNLUBX4eDrxFMZMj5LP+qr5YUmugmYkR7fAGVgQ==
+	t=1798012097;
+	b=xcSmNShbl0ZckSTDklo/YrRSUb6PCP7y68TJWzqZLvoCHiu/INWnFMhU5lMA0nffRh/k
+	 uh+8dkHmkgt10/ZgRZ6V3/VKuF+HuLF/T6Kdo0A+lCI8rzkgFOXbp7rAeevrpf0Ae9eqP
+	 HMXKR5Tr+VJplxtPbuvZaC+cdzSOYTXLFmzX717bDRlZhoL72rCR2KpZSfI3U3uqgRXY9
+	 c8jroATARcxC3T6wQdqIpXb4WhLDkaZu8Agsl8NaG6JGI4ExR4tjXLPiANVV8l4gmDZWI
+	 voPkI0lOGhHv2ebzect74UfOTQtxs/GuEjTwh/mKTjp25p7c19jekl1AItoNseEI0PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012097;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=13VgoCZs0JWHRiagF3GRke3oZB5sjRW1SlHTOUstuX8=;
-	b=xtfiqmawKcuxPE/NwRHs0j37PwcoBPBYHtPd06JUdJgkRIqfTU8t/gWilnC2sSCUvn6B
-	 eKDxVG6P2OnkM4jG18jdmI+UxDLF9i9yDjuel2QUUma+AWSawQCRQ9fCnoqO93CcD5SV6
-	 xz7h6WeJ3CqLNMAlWsYz/5q5HqWZWSijgnV4YDhVE+e5KS7XOfASo48G6X413jPCnZ6+D
-	 hNQw3moI+BExzpensodDchotemd+UoxRa/M4OZkkiW8WeUbpUjse5Mv2FGa18Oivsncs1
-	 VnzbDdfwS4ncjlI3ereJGmrLOfx7mwOUYJLmGkrykW7pVaDAWLVoNCRlSMwpLaxOa/Q==
+	bh=tOvFmLT9101LKtCm802xIk6wg+bjLRDLL+MFKEn4iHM=;
+	b=OmxqwT6oa7xJtQiHTVyrZcpVQE9iBd2sw9ZIJh2rLC4cd9T7j+ujZ03YtAQREaR9k8e1
+	 Wjm0aSvqw8Z80yejGLHHdMeKD3mZcRw1aJ0jJnVhKrLlE1JOdl+lszjUh37OKEiCxuxMr
+	 hmN/gHMEd3HyJZ5rLJwAEOyArblSzDzJ3PTAzPuCR+FechUH2v4ranGbosEu3OPky/lV6
+	 hN+ihLx6sTXqauWsnEKvM7pgVJ3iG+A0c7PbtohEtcjA1waCzSnJhmfOUzfzEWP8/ZVoK
+	 Sb6fPAMbFvqmHiF4Ilit9vPs/Qj8cStL38OjFotQTZPg/SPzRrNOSb1OY8y5+94NRKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2eDMcHB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGTZkCLx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20C9606A69D;
-	Wed, 23 Dec 2026 07:48:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2eDMcHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24E11F008B4;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931B3606A68A;
 	Wed, 23 Dec 2026 07:48:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGTZkCLx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8EEE1F000DD;
+	Wed, 23 Dec 2026 07:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012098;
-	bh=13VgoCZs0JWHRiagF3GRke3oZB5sjRW1SlHTOUstuX8=;
+	s=k20260515; t=1798012097;
+	bh=tOvFmLT9101LKtCm802xIk6wg+bjLRDLL+MFKEn4iHM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=R2eDMcHBwBboVPnsUqUDLaoRZmzPYjIxOLKFZ8/Js/l/P7guIYQuwU1yU0tN9YuN/
-	 G9yVM9J/ZWxQe/0M6d2w8jxyHzC6L0qw/aHcpFp+O9yUxLYcW0fvw9IqEGAqbrdAxb
-	 uiqsBKhFPSav1/dAPytm/lD/tXQs5GGABi1wiPfgEBlN776gb1iev3LEw8M7iLySUL
-	 Bb94uf/fLB9GBlEykQnq36BCs3MDKT6E9Ie22cjEwgCrUZKrNrAmZ2RHl4/aj6iPDz
-	 qMrBLeXwksxTY1bdHgU6y4twYeWd+YZ+W5wXWVbcSslTJGhsS+CZdkZ1l+iHapGfxu
-	 PKc4TXjb2tmCg==
-Subject: Re: [PATCH net v2 11/13] net: ftgmac100: Preserve pause frames on
- NC-SI fixed PHY
+	b=mGTZkCLxZXt4WEXa9VuYWm1EAGOn/9I4Iw6r7qOepioIGCyqX36l/5ci+xRvZwOUb
+	 89tytHwP/j0k0etmCS2HQH+UgC0vxp+NHJu75rXTFilxmca2m0S3yitknwcgMWxwWZ
+	 pROb4MEg7jUO694n570J0X/9sYoZzugx4/3dlQ1txqk7L0uLM6LTIjEy7O0Zu99OGI
+	 MS82UPlceNqmw62wJshkmSGLc+4ipY1UAEQmSLSsKgQXgGOuZuxkR4XdvusUQ4qhlj
+	 nEvdZGuSS15eFrINV5qukouJ3FUVj/GH8jORT4f6ulF4bsS3klD7adOY0XUlJAiIrv
+	 iHZ5/Kgl0lAXQ==
+Subject: Re: [PATCH net v2 10/13] net: ftgmac100: Fix rtnl_lock deadlock and
+ serialize reset paths
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -50,11 +50,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:48:17 +0000
-Message-ID: <179801209756.179043.5349488878099380353@kernel.org>
-In-Reply-To: <20261219070147.2228631-12-william@wkennington.com>
-References: <20261219070147.2228631-12-william@wkennington.com>
-X-sashiko-severity: Medium
+Date: Wed, 23 Dec 2026 07:48:16 +0000
+Message-ID: <179801209627.179043.13553039818302921128@kernel.org>
+In-Reply-To: <20261219070147.2228631-11-william@wkennington.com>
+References: <20261219070147.2228631-11-william@wkennington.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,162 +67,227 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] On a running interface, ftgmac100_set_features() now handles a
+  NETIF_F_HW_VLAN_CTAG_RX toggle (`ethtool -K <dev> rxvlan on|off`) with…
+- [Low] The commit message says the old ftgmac100_reset() took
+  netdev->phydev->lock "even though it never touches phydev".
+- [Low] Two comments no longer match the reset model this patch
+  introduces, and both are still unchanged at the end of the series.
 
-- [Medium] The commit message gets the cause and the fix wrong, and the
-  extra call it adds narrows the PHY's pause capabilities without saying…
-- [Medium] The fix works only for the default pause settings.
-- [Low] The NC-SI fixed PHY is now declared symmetric-pause-only, but
-  ftgmac100_set_pauseparam() was not changed to match.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a use-
+  after-free on driver removal.
 
 --
 
-net: ftgmac100: Preserve pause frames on NC-SI fixed PHY
+net: ftgmac100: Fix rtnl_lock deadlock and serialize reset paths
 
-This patch sets .pause = 1 in the NC-SI fixed PHY status and calls
-phy_support_sym_pause() on the NC-SI fixed PHY. The goal is for the
-resolved pause state to match the driver defaults, so that NC-SI startup
-no longer triggers a spurious MAC/SCU reset.
+This patch replaces the rtnl_lock()/phydev->lock "Lock the world" scheme in
+the ftgmac100 reset path with a driver mutex, priv->reset_lock. It runs
+set_ringparam() and set_features() resets synchronously, adds a shared
+ftgmac100_teardown() used by stop() and the open() unwind path, and uses
+netif_addr_lock_bh() to serialize rx_mode, VLAN and MAC restart state
+against resets.
+
+> Historically, commit 855944ce1cc4 ("ftgmac100: Add a reset task and use
+> it for link changes") made ftgmac100_reset() acquire rtnl_lock() and
+> netdev->phydev->lock ("Lock the world") even though it never touches
+> phydev.
+
+[Severity: Low]
+Is "never touches phydev" accurate? The reset path goes through
+ftgmac100_reset_and_config_mac(), which dereferences phydev:
+
+ftgmac100_reset_and_config_mac() {
+	/* Aspeed RMII needs SCU reset to clear status */
+	if (priv->is_aspeed && priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
+	...
+}
+
+The old phydev->lock also serialized the reset's reads of priv->cur_speed,
+cur_duplex, rx_pause and tx_pause against ftgmac100_adjust_link(). That
+function writes them while phylib holds phydev->lock.
+
+The code keeps that protection, because priv->reset_lock is taken in
+ftgmac100_adjust_link() and in every __ftgmac100_reset() caller. Could the
+commit message say this instead, so it is clear why the new lock is
+equivalent?
 
 > diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index a11839fde1b7e..6e2ba3dc637ce 100644
+> index 8922dda169a25..a11839fde1b7e 100644
 > --- a/drivers/net/ethernet/faraday/ftgmac100.c
 > +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-> @@ -68,7 +68,7 @@ static struct fixed_phy_status ncsi_phy_status = {
->  	.link = 1,
->  	.speed = SPEED_100,
->  	.duplex = DUPLEX_FULL,
-> -	.pause = 0,
-> +	.pause = 1,
->  	.asym_pause = 0
->  };
-
-[Severity: Medium]
-
-When priv->aneg_pause is set, ftgmac100_adjust_link() takes the result
-only from the fake link partner:
-
-	if (priv->aneg_pause) {
-		rx_pause = tx_pause = phydev->pause;
-		if (phydev->asym_pause)
-			tx_pause = !rx_pause;
-
-phy_resolve_aneg_pause() fills phydev->pause and phydev->asym_pause only
-from lp_advertising, and swphy builds that from ncsi_phy_status. On
-NC-SI the resolved result is therefore always rx=tx=1, whatever was
-configured.
-
-Does this move the mismatch to the non-default configuration instead of
-removing it? Consider a user turning flow control off with autoneg left
-on:
-
-ethtool -A ethX rx off tx off
-ftgmac100_set_pauseparam()
-    priv->rx_pause = priv->tx_pause = 0
-    phy_set_asym_pause()
-    ftgmac100_config_pause() is skipped (phydev && priv->aneg_pause)
-
-The fixed PHY stays in PHY_RUNNING with the link up, so adjust_link is
-not called again. FCR keeps flow control enabled while get_pauseparam
-reports it as off.
-
-On the next ifdown/ifup:
-
-ftgmac100_open()
-    ftgmac100_init_all()
-        ftgmac100_config_pause()    FCR programmed with pause off
-    phy_start()
-        ftgmac100_adjust_link()
-            rx_pause = tx_pause = 1 (mismatch with priv)
-            priv->rx_pause = priv->tx_pause = 1
-            __ftgmac100_reset()
-
-Isn't this the same spurious full MAC/SCU reset at NC-SI startup that
-the patch is meant to remove? The user's pause setting is also silently
-overwritten. Before this patch, the resolved value (0) matched in this
-case and no reset happened.
-
-The commit message only mentions autoneg off for asymmetric pause. With
-this change, can pause be turned off on NC-SI at all unless autoneg off
-is also passed?
 
 [ ... ]
 
-> @@ -1947,6 +1947,8 @@ static int ftgmac100_probe_ncsi(struct net_device *netdev,
->  		goto err_register_phy;
->  	}
+> @@ -1200,10 +1209,12 @@ ftgmac100_set_ringparam(struct net_device *netdev,
+>  	    !is_power_of_2(ering->tx_pending))
+>  		return -EINVAL;
 >  
-> +	phy_support_sym_pause(phydev);
-> +
-
-[Severity: Medium]
-
-Is the commit message accurate about what this call does? It says the
-fixed PHY was attached:
-
-  "with .pause = 0 and .asym_pause = 0 without calling
-  phy_support_sym_pause()"
-
-and that adding the call makes:
-
-  "fixed-link fake autoneg resolves symmetric pause matching the driver
-  defaults"
-
-Looking at genphy_read_status()->phy_resolve_aneg_linkmode()->
-phy_resolve_aneg_pause(), phydev->pause and phydev->asym_pause come only
-from the link partner:
-
-	phydev->pause = linkmode_test_bit(ETHTOOL_LINK_MODE_Pause_BIT, phydev->lp_advertising);
-	phydev->asym_pause = linkmode_test_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT, phydev->lp_advertising);
-
-phydev->supported and phydev->advertising are not read there. That
-suggests the .pause = 1 change alone is the fix.
-
-phy_probe() also sets both Pause and Asym_Pause in supported when the
-driver sets neither. So the missing call was not what prevented pause.
-
-The only effect of phy_support_sym_pause() here appears to be clearing
-Asym_Pause from supported and advertising. ethtool then reports
-"Symmetric" instead of "Symmetric Receive-only".
-
-That also disagrees with the other two attach paths in this driver.
-ftgmac100_mii_probe() and the fixed-link/phy-handle path in
-ftgmac100_probe_dt() both call:
-
-	phy_support_asym_pause(phydev);
-
-Should this call be dropped or changed to phy_support_asym_pause()? And
-should the commit message describe .pause = 1 as the actual fix?
+> +	mutex_lock(&priv->reset_lock);
+>  	priv->new_rx_q_entries = ering->rx_pending;
+>  	priv->new_tx_q_entries = ering->tx_pending;
+> -	if (netif_running(netdev))
+> -		schedule_work(&priv->reset_task);
+> +	if (priv->opened)
+> +		__ftgmac100_reset(priv);
+> +	mutex_unlock(&priv->reset_lock);
 
 [Severity: Low]
+This isn't a bug, but two comments look stale after this change.
 
-With Asym_Pause now cleared from phydev->supported, does
-ftgmac100_set_pauseparam() need to reject rx != tx? It does not call
-phy_validate_pause(), and it passes any combination through:
+In struct ftgmac100, the comment above new_rx_q_entries/new_tx_q_entries
+still says:
 
-	if (phydev)
-		phy_set_asym_pause(phydev, pause->rx_pause, pause->tx_pause);
+	/* Used to signal the reset task of ring change request */
 
-phy_set_asym_pause()->linkmode_set_pause() sets Asym_Pause in
-phydev->advertising whenever rx ^ tx, without checking supported.
+set_ringparam no longer schedules reset_task. These fields now just hold
+pending sizes that ftgmac100_init_rings() picks up on the next open or
+reset.
 
-The commit message suggests "ethtool -A <dev> autoneg off rx <on|off>
-tx <on|off>". With rx on tx off, the NC-SI PHY ends up advertising a
-mode outside its own supported mask. ethtool then shows advertised
-asymmetric pause while supported lists only "Symmetric".
+ftgmac100_remove() also still says:
 
->  	return 0;
->  err_register_phy:
->  	fixed_phy_unregister(phydev);
+	/* There's a small chance the reset task will have been re-queued,
+	 * during stop, make sure it's gone before we free the structure.
+	 */
+
+Now ftgmac100_stop()->ftgmac100_teardown() clears priv->opened, frees the
+IRQ and calls cancel_work_sync(&priv->reset_task). That makes the cancel in
+remove() a redundant safety net only.
+
+Could both comments be updated? Neither one changes later in the series.
+
+[ ... ]
+
+> @@ -1688,40 +1744,15 @@ static int ftgmac100_stop(struct net_device *netdev)
+>  {
+>  	struct ftgmac100 *priv = netdev_priv(netdev);
+>  
+
+[ ... ]
+
+>  	if (netdev->phydev)
+>  		phy_stop(netdev->phydev);
+> -	if (priv->use_ncsi) {
+> +
+> +	ftgmac100_teardown(priv);
+> +
+> +	if (!netdev->phydev || priv->use_ncsi)
+>  		netif_carrier_off(netdev);
+> +	if (priv->use_ncsi)
+>  		ncsi_stop_dev(priv->ndev);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Can
+ncsi_stop_dev() here run on a freed ncsi_dev during driver removal?
+
+ftgmac100_remove() unregisters NC-SI before it unregisters the netdev:
+
+ftgmac100_remove() {
+	...
+	if (priv->ndev)
+		ncsi_unregister_dev(priv->ndev);
+	unregister_netdev(netdev);
+	...
+}
+
+ncsi_unregister_dev() ends with kfree(ndp). That frees the struct ncsi_dev
+that priv->ndev points to, and priv->ndev is not cleared.
+
+Suppose the NC-SI interface is still up, which is normal on a BMC. Then a
+sysfs unbind or rmmod runs this sequence:
+
+ftgmac100_remove()
+  ncsi_unregister_dev()            /* kfree(ndp) */
+  unregister_netdev()
+    ftgmac100_stop()
+      ncsi_stop_dev(priv->ndev)
+        ncsi_report_link(ndp, true)
+          nd->state = ncsi_dev_state_functional;
+          nd->link_up = 0;
+          nd->handler(nd);
+
+This writes to freed memory and calls through a function pointer loaded
+from freed memory.
+
+This patch already reworks the stop/teardown ordering for NC-SI. Could
+ftgmac100_remove() call unregister_netdev() before ncsi_unregister_dev()?
+Clearing priv->ndev so that ncsi_stop_dev() is skipped would also work.
+The ordering is unchanged at the end of the series.
+
+[ ... ]
+
+> @@ -1740,19 +1771,17 @@ static int ftgmac100_set_features(struct net_device *netdev,
+>  	struct ftgmac100 *priv = netdev_priv(netdev);
+>  	netdev_features_t changed = netdev->features ^ features;
+>  
+> -	if (!netif_running(netdev))
+> -		return 0;
+> -
+> -	/* Update the vlan filtering bit */
+>  	if (changed & NETIF_F_HW_VLAN_CTAG_RX) {
+> -		u32 maccr;
+> -
+> -		maccr = ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
+> -		if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
+> -			maccr |= FTGMAC100_MACCR_RM_VLAN;
+> -		else
+> -			maccr &= ~FTGMAC100_MACCR_RM_VLAN;
+> -		iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
+> +		mutex_lock(&priv->reset_lock);
+> +		priv->new_rx_vlan = !!(features & NETIF_F_HW_VLAN_CTAG_RX);
+> +		if (priv->opened) {
+> +			__ftgmac100_reset(priv);
+
+[Severity: Low]
+Does an rxvlan toggle need a full __ftgmac100_reset()? Before this patch,
+"ethtool -K <dev> rxvlan on|off" was a single read-modify-write of the
+MACCR RM_VLAN bit.
+
+Now, whenever priv->opened is set, even with no link, it:
+
+- quiesces IRQ, NAPI and TX
+- stops the MAC and runs two MACCR SW_RST cycles
+- frees all RX/TX buffers and rebuilds the rings
+
+Any frames in flight are dropped.
+
+On Aspeed RMII it also pulses the SCU reset line:
+
+ftgmac100_reset_and_config_mac() {
+	...
+		err = reset_control_assert(priv->rst);
+		...
+		usleep_range(10000, 20000);
+		err = reset_control_deassert(priv->rst);
+	...
+}
+
+NC-SI configurations always take this path, because ftgmac100_probe_ncsi()
+attaches the fixed PHY with PHY_INTERFACE_MODE_RMII. The NC-SI sideband to
+the host NIC is down for the length of the pulse, so responses or AENs
+that arrive in that window can be lost.
+
+Fixing the stale features read seems to need only the features argument,
+plus quiescing RX around a MACCR update through ftgmac100_start_hw() with
+the new priv->rx_vlan.
+
+The commit body only says these paths now run "synchronously under
+rtnl_lock() + priv->reset_lock". The fact that a feature toggle now resets
+the whole MAC is mentioned only in the v2 changelog below the "---", which
+is dropped when the patch is applied.
+
+The later commit "net: ftgmac100: Guard optional SCU reset and handle reset
+failure safely" skips the SCU pulse only when priv->rst is NULL or an
+embedded mii_bus exists (AST2400/2500). AST2600 RMII/NC-SI with a reset
+line still pulses it, and every variant still does the full ring/MAC
+re-init.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219070147.2228631-1-william%40wkennington.com
