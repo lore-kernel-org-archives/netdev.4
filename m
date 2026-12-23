@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028725;
-	b=jsWQP7TRhzF8cCvnI7uGr4rHCEKlr0RGbGKDzXPwkn4ChuYZXiRV4Oew17cBVaQ4Rmfo
-	 yAqKPdkzNyquulIMSO/ZIKZF1c8GOyLoW4hMUAu3nfkWXO/aFLLGOBhdAZZ8ZESFGJh6p
-	 zXryTMz22R7zEpmf5JfjZsKuMySJkKsglNoUXcSrVBhj7OaEkw5CtJ/T9Cliq6wLdZQVt
-	 ebrnvLlBBrvlH6oniXbrndddTECUX5jAzZkjtV4b2Xx30bfuqS02+9YvBacsy3Lrq2Nqn
-	 GXxtrzN+flMWBouVHYCERsSM8Apg5HEWVCAjqRUUoe4w8V0dlKg5aC6vu1OGD2jq78w==
+	t=1798028727;
+	b=UJEcBNOfJxDAR8btb0EIbUR7I1a7ttCHgrlutBa3zPKoPfL9/u2SIVuoAXm0cCC9LtU8
+	 l5GASBmfIAZ27biqZJfAoO9kh48vykp4xwj353k5BlMkgQL53vGNGsZWKCAxajgD7F6bt
+	 lKBL27pDJEn7M79ktOwcdC1dijgnDH20IomTckVt9GrJDA0TSJm7XvViP9iM0QW6xOrtx
+	 ce9VaJ6pWNGfcqvGZ6Wl8OIx2WfV8F0GZi/MkcHqnrtNYsNPSYvq1QcBayt0D6E0yiI82
+	 47T2j0/YX2UewL1KZuIO171tKnDeUSBeNboNM8adJwxLQ24pNYJo4JRtU7SKhPXEPTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028727;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NjjqZHvCVrlrXWyCvgl6XgxU1y34fFvqBJrMNQ2S3jI=;
-	b=HYs26FvqNBuB6xZWkfHCHaXR1tRVb4WHKYmaheynTNufYledePY7H+OIfAArCV56+s72
-	 ubaJV0b/lRm9RCb6MuPgnz3SF159oeCFnRdrwodyMIEW4KjOs7vrkXiMKG3tnlz9xWKkz
-	 ze72JpzKjAtXf7IJyWeYsDumxTrIoRD0Tn6Q3OT6ZXskat5KNcgnqwT0bV2S9mqvrfkGH
-	 FjHYK0K1Am3sdYO4arWrHEkkV73VtTnhFNyQJthaqbkGuMP5wctqUjo0weuaZowyJNuWg
-	 1g99HawbY+aZ9K91H52+MZvPMmJuPcArlKzIAayELJIGefVFDmiabiDrlxj/33OOLKw==
+	bh=U2THNvvSMiCrtFh5bKPG18Vi7HOtySVb3B0s6kSXR7c=;
+	b=4Y8W5DyMgx5UgJNGSmptG1IEqv+gGpajGCMzACwJHRWarcpUKITZqDg8Qjc2CF3m83sv
+	 UfmYyGXg3Plz8zrLrhQR2pPv/rg4N8O1lJWR5rBnNBGy2gOsSUABkKdUZyVE06v58BmOu
+	 xyLaGSapOxP+t+vjDef5iT6hej7v9hBT4oqpOuCjBLB1L0LufZ/wMT33I+TZBIygszEzc
+	 Ng9ITO4lpMRIw5nZIfrUAnYeBzktc/sM2RqJJkwHaZKgKRny+9kHW7PuU3tVrTOgJC6ni
+	 uvSmtJAQoS0WKUreCUMSOiJqXPBJ9hnLvXKZs25faoSa6Zi40sUlGhV4CWE0EWrN58A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LxliS77B;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gfkRyXGo;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D977A606A33F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D977A606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0F0606A687
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:25:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0F0606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LxliS77B
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gfkRyXGo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798028725; x=1829564725;
+  t=1798028728; x=1829564728;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=NjjqZHvCVrlrXWyCvgl6XgxU1y34fFvqBJrMNQ2S3jI=;
-  b=LxliS77BtN5wc6CzgnXaHgTsxGA4LoN9P5FRuxNxWegQuPxreJw345F6
-   ATzzmICzeH3Zjz8ys9lI+B64HU+J3wtYEAdDtXkgjPzTn/6nMqFiDMSc2
-   nTXgdXEnVMh6PEpZMCb34T45fW/3zm3ORnUaHMzVEEwfjE9hsfBaPAeQf
-   fU/T9uLfQ/qGoZnqSCekp+r+DLkKr2ce3YC42OhNxKtbSgxlc17Op5LxW
-   Z+xXlGLfvuSRfv8nR5J4hDm2OZrpXm1wIpiqB2nAXXZkI8MnlCSk9N2Cv
-   dzQC3jrFCynwDtALspetgAAK5EhAIHFRJGNp6AFVtB4j+wgQxJU6pEK4D
-   w==;
-X-CSE-ConnectionGUID: zcr4pibMTo6fQqCVHzZjTA==
-X-CSE-MsgGUID: Al35k7fmTY6JgxwLH2Va7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161790"
+  bh=U2THNvvSMiCrtFh5bKPG18Vi7HOtySVb3B0s6kSXR7c=;
+  b=gfkRyXGon4ZYyRH8Qt8iExBK7kipFE1f8TBoAsr7QH9TbSLqXpgSUmlL
+   Yp9AXSJO5S79qEfp/d+295wmSR1wMiWcCOA9jzkoMTMUqPPrlrAHQSbza
+   c4wVY0wBmoohSvrygHETkYlXXmeNoSiuXXbNuYPokPkaxjjQdzar4GGib
+   yxwn98m7cmjbiYvSH1tKHguEBkdKpakJUwJQ/36Thsj7pbV0Ua/wi6DHZ
+   MaDaUfp2snuvbfAOq7dNGJHs0KpJ2Sr9VYdMudpsxbLPfM/8yvjK8J2hc
+   XXmso7ju7035U8tH+jD8Tu7PJkv6hATvXJXyCewyqS6kGLpntc9R/CVdJ
+   g==;
+X-CSE-ConnectionGUID: alplPmkZRmu07G08s0x2PQ==
+X-CSE-MsgGUID: Iqaw2l/3Qp2J1HkO8oVojw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7161802"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7161790"
+   d="scan'208";a="7161802"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:25 -0800
-X-CSE-ConnectionGUID: GRQ8oUzQTJKjwa0g+TOcfg==
-X-CSE-MsgGUID: necBRpPzQ+OqipCx7jxghQ==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:25:27 -0800
+X-CSE-ConnectionGUID: 9TgYdCDhSb6C9YkZ09t7hw==
+X-CSE-MsgGUID: 3y/XIV6HSwy+Vxzi3ikOUA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19303475"
+   d="scan'208";a="19303480"
 Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:20 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 23 Dec 2026 04:25:22 -0800
 Received: from pkitszel-desk.tendawifi.com (unknown [10.245.244.158])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id 94E7D2FC45;
-	Wed, 23 Dec 2026 12:25:18 +0000 (GMT)
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id 484F22FC46;
+	Wed, 23 Dec 2026 12:25:20 +0000 (GMT)
 From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -87,9 +87,9 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Petr Oros <poros@redhat.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [RFC net-next v9 06/13] iavf: temporary rename of IAVF_MAX_REQ_QUEUES to IAVF_MAX_REQ_QUEUES_VCV1
-Date: Wed, 23 Dec 2026 13:14:35 +0100
-Message-ID: <20261223122453.121382-7-przemyslaw.kitszel@intel.com>
+Subject: [RFC net-next v9 07/13] iavf: increase max number of queues to 256
+Date: Wed, 23 Dec 2026 13:14:36 +0100
+Message-ID: <20261223122453.121382-8-przemyslaw.kitszel@intel.com>
 X-Mailer: git-send-email 2.51.1
 In-Reply-To: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
 References: <20261223122453.121382-1-przemyslaw.kitszel@intel.com>
@@ -104,76 +104,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rename IAVF_MAX_REQ_QUEUES to IAVF_MAX_REQ_QUEUES_VCV1, in preparation for
-the next patch that will extend the max to 256, using old value of 16 for
-the "v1" variant of virtchnl opcodes.
+Increase the max number of queues that driver will handle to 256.
+Use old legacy limit of 16 queues in the queue bitmaps of the legacy
+virtchnl opcodes, in iavf_map_queues(), iavf_enable_queues() and
+iavf_disable_queues(), as PF rejects wider ENABLE/DISABLE_QUEUES masks,
+and BIT(256) would be undefined.
+Still accept at most 16 queue pairs from PF, as only the new opcodes,
+added later in the series, can use more.
+Limit the number of queue vectors to 64, as VF interrupt registers
+cover no more. With more than 16 queue vectors, set their ITR through
+VFINT_ITRN_64, as VFINT_ITRN1 covers only 16.
 
-Suggested-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-Suggested-by: Jacob Keller <jacob.e.keller@intel.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+The netdev is allocated at probe, before the PF tells the VF how many
+queues it may use, so it now always has 256 Tx and Rx queues. Whatever
+is sized by num_tx_queues grows 16 times: the default qdisc of an up VF
+has a child per Tx queue (about 6 MB with pfifo_fast, 17 MB with
+fq_codel), and ethtool -S lists 256 queue pairs, unused ones as zeros.
+
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
- drivers/net/ethernet/intel/iavf/iavf.h          |  3 ++-
- drivers/net/ethernet/intel/iavf/iavf_main.c     |  2 +-
- drivers/net/ethernet/intel/iavf/iavf_virtchnl.c | 10 +++++-----
- 3 files changed, 8 insertions(+), 7 deletions(-)
+v8:
+ * commit message: describe the 16-queue limit of legacy ENABLE/DISABLE
+   queue masks, not only the IRQ map (Sashiko); mention VFINT_ITRN_64
+   (me)
+
+v7:
+ * program ITR of all vectors via VFINT_ITRN_64 when the VF has more
+   than 16 of them, not just of vectors 16..63, so a VF uses one
+   register layout; XL710/X722 VFs have no VFINT_ITRN_64, but neither
+   more than 16 vectors (Sashiko)
+ * still accept at most 16 queue pairs from PF, as only the opcodes of
+   "iavf: use new opcodes to request more than 16 queues" can use more
+   (me)
+
+v5:
+ * cap the legacy VIRTCHNL_OP_{EN,DIS}ABLE_QUEUES bitmaps at 16 queues,
+   as done for the IRQ map: PF rejects a wider mask, and BIT() above 63
+   queues is undefined (me)
+
+v4:
+ * limit MSI-X budget to 64 queue vectors, VFINT_ITRN_64 and
+   VFINT_DYN_CTLN1 have no room for more (Sashiko)
+ * change ADQ total_qps to u16, a sum of 256 queues wrapped to 0 in u8
+   (Sashiko)
+ * commit message: mention the cost of the netdev sized for 256 queues
+   (Sashiko)
+ * program ITR of vectors 16..63 via VFINT_ITRN_64, VFINT_ITRN1 has room
+   for 16 vectors only (Sashiko)
+ * revert dropping of "_i=0...15" from IAVF_Q{R,T}X_TAIL1() comments
+
+v2:
+ * change iavf_q_vector::num_ringpairs to u16 (Sashiko)
+ * drop the stale "_i=0...15" range from IAVF_Q{R,T}X_TAIL1()
+---
+ drivers/net/ethernet/intel/iavf/iavf.h        | 10 ++++---
+ .../net/ethernet/intel/iavf/iavf_register.h   |  2 ++
+ drivers/net/ethernet/intel/iavf/iavf_main.c   | 27 ++++++++++++++-----
+ .../net/ethernet/intel/iavf/iavf_virtchnl.c   | 11 +++++---
+ 4 files changed, 36 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/iavf/iavf.h b/drivers/net/ethernet/intel/iavf/iavf.h
-index aac942ffae43..6af196467c5d 100644
+index 6af196467c5d..c8ef153e405b 100644
 --- a/drivers/net/ethernet/intel/iavf/iavf.h
 +++ b/drivers/net/ethernet/intel/iavf/iavf.h
-@@ -87,7 +87,8 @@ struct iavf_vsi {
+@@ -87,8 +87,10 @@ struct iavf_vsi {
  #define IAVF_TX_DESC(R, i) (&(((struct iavf_tx_desc *)((R)->desc))[i]))
  #define IAVF_TX_CTXTDESC(R, i) \
  	(&(((struct iavf_tx_context_desc *)((R)->desc))[i]))
--#define IAVF_MAX_REQ_QUEUES 16
-+/* for "old" virtchnl opcodes that accept up to 16 queues */
-+#define IAVF_MAX_REQ_QUEUES_VCV1	16
++
+ /* for "old" virtchnl opcodes that accept up to 16 queues */
+ #define IAVF_MAX_REQ_QUEUES_VCV1	16
++#define IAVF_MAX_REQ_QUEUES		256
  
  #define IAVF_HKEY_ARRAY_SIZE ((IAVF_VFQF_HKEY_MAX_INDEX + 1) * 4)
  #define IAVF_HLUT_ARRAY_SIZE ((IAVF_VFQF_HLUT_MAX_INDEX + 1) * 4)
+@@ -108,9 +110,9 @@ struct iavf_q_vector {
+ 	struct napi_struct napi;
+ 	struct iavf_ring_container rx;
+ 	struct iavf_ring_container tx;
+-	u32 ring_mask;
++	DECLARE_BITMAP(ring_mask, IAVF_MAX_REQ_QUEUES);
+ 	u8 itr_countdown;	/* when 0 should adjust adaptive ITR */
+-	u8 num_ringpairs;	/* total number of ring pairs in vector */
++	u16 num_ringpairs;	/* total number of ring pairs in vector */
+ 	u16 v_idx;		/* index in the vsi->q_vector array. */
+ 	u16 reg_idx;		/* register index of the interrupt */
+ 	char name[IFNAMSIZ + 15];
+@@ -134,6 +136,8 @@ struct iavf_q_vector {
+ 
+ #define MIN_MSIX_Q_VECTORS 1
+ #define MIN_MSIX_COUNT (MIN_MSIX_Q_VECTORS + NONQ_VECS)
++/* VF interrupt registers cover 64 queue vectors */
++#define MAX_MSIX_Q_VECTORS 64
+ 
+ #define IAVF_QUEUE_END_OF_LIST 0x7FF
+ #define IAVF_FREE_VECTOR 0x7FFF
+@@ -182,7 +186,7 @@ enum iavf_tc_state_t {
+ struct iavf_channel_config {
+ 	struct virtchnl_channel_info ch_info[IAVF_MAX_TRAFFIC_CLASS];
+ 	enum iavf_tc_state_t state;
+-	u8 total_qps;
++	u16 total_qps;
+ };
+ 
+ /* State of cloud filter */
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_register.h b/drivers/net/ethernet/intel/iavf/iavf_register.h
+index a19e88898a0b..47fd2d3f5e4b 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_register.h
++++ b/drivers/net/ethernet/intel/iavf/iavf_register.h
+@@ -56,6 +56,8 @@
+ #define IAVF_VFINT_ICR0_ENA1_RSVD_SHIFT 31
+ #define IAVF_VFINT_ICR01 0x00004800 /* Reset: CORER */
+ #define IAVF_VFINT_ITRN1(_i, _INTVF) (0x00002800 + ((_i) * 64 + (_INTVF) * 4)) /* _i=0...2, _INTVF=0...15 */ /* Reset: VFR */
++#define IAVF_VFINT_ITRN_64(_i, _INTVF) \
++	(0x00002C00 + ((_i) * 256 + (_INTVF) * 4)) /* _i=0...2, _INTVF=0...63 */
+ #define IAVF_QRX_TAIL1(_Q) (0x00002000 + ((_Q) * 4)) /* _i=0...15 */ /* Reset: CORER */
+ #define IAVF_QTX_TAIL1(_Q) (0x00000000 + ((_Q) * 4)) /* _i=0...15 */ /* Reset: PFR */
+ #define IAVF_VFQF_HENA(_i) (0x0000C400 + ((_i) * 4)) /* _i=0...1 */ /* Reset: CORER */
 diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-index eb0c6922e24a..1722c5052628 100644
+index 1722c5052628..beccfabff200 100644
 --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
 +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-@@ -5482,7 +5482,7 @@ static int iavf_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -419,6 +419,18 @@ static irqreturn_t iavf_msix_clean_rings(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++/* VFINT_ITRN1 fits 16 vectors only, VFINT_ITRN_64 aliases it for up to 64,
++ * but exists only on VFs that can have more than 16 vectors
++ */
++static u32 iavf_itrn_reg(struct iavf_adapter *adapter,
++			 enum iavf_dyn_idx_t itr_idx, u16 reg_idx)
++{
++	if (adapter->num_msix_vectors - NONQ_VECS <= 16)
++		return IAVF_VFINT_ITRN1(itr_idx, reg_idx);
++
++	return IAVF_VFINT_ITRN_64(itr_idx, reg_idx);
++}
++
+ /**
+  * iavf_map_vector_to_rxq - associate irqs with rx queues
+  * @adapter: board private structure
+@@ -439,8 +451,8 @@ iavf_map_vector_to_rxq(struct iavf_adapter *adapter, int v_idx, int r_idx)
+ 	q_vector->rx.count++;
+ 	q_vector->rx.next_update = jiffies + 1;
+ 	q_vector->rx.target_itr = ITR_TO_REG(rx_ring->itr_setting);
+-	q_vector->ring_mask |= BIT(r_idx);
+-	wr32(hw, IAVF_VFINT_ITRN1(IAVF_RX_ITR, q_vector->reg_idx),
++	set_bit(r_idx, q_vector->ring_mask);
++	wr32(hw, iavf_itrn_reg(adapter, IAVF_RX_ITR, q_vector->reg_idx),
+ 	     q_vector->rx.current_itr >> 1);
+ 	q_vector->rx.current_itr = q_vector->rx.target_itr;
+ }
+@@ -466,7 +478,7 @@ iavf_map_vector_to_txq(struct iavf_adapter *adapter, int v_idx, int t_idx)
+ 	q_vector->tx.next_update = jiffies + 1;
+ 	q_vector->tx.target_itr = ITR_TO_REG(tx_ring->itr_setting);
+ 	q_vector->num_ringpairs++;
+-	wr32(hw, IAVF_VFINT_ITRN1(IAVF_TX_ITR, q_vector->reg_idx),
++	wr32(hw, iavf_itrn_reg(adapter, IAVF_TX_ITR, q_vector->reg_idx),
+ 	     q_vector->tx.target_itr >> 1);
+ 	q_vector->tx.current_itr = q_vector->tx.target_itr;
+ }
+@@ -1661,9 +1673,9 @@ static int iavf_set_interrupt_capability(struct iavf_adapter *adapter)
+ 	/* It's easy to be greedy for MSI-X vectors, but it really doesn't do
+ 	 * us much good if we have more vectors than CPUs. However, we already
+ 	 * limit the total number of queues by the number of CPUs so we do not
+-	 * need any further limiting here.
++	 * need any further limiting here, except for the VF registers.
+ 	 */
+-	v_budget = min_t(int, pairs + NONQ_VECS,
++	v_budget = min_t(int, min(pairs, MAX_MSIX_Q_VECTORS) + NONQ_VECS,
+ 			 (int)adapter->vf_res->max_vectors);
+ 
+ 	adapter->msix_entries = kzalloc_objs(struct msix_entry, v_budget);
+@@ -3845,9 +3857,10 @@ static int __iavf_setup_tc(struct net_device *netdev, void *type_data)
+ 	struct tc_mqprio_qopt_offload *mqprio_qopt = type_data;
+ 	struct iavf_adapter *adapter = netdev_priv(netdev);
+ 	struct virtchnl_vf_resource *vfres = adapter->vf_res;
+-	u8 num_tc = 0, total_qps = 0;
+ 	int ret = 0, netdev_tc = 0;
++	u16 total_qps = 0;
+ 	u64 max_tx_rate;
++	u8 num_tc = 0;
+ 	u16 mode;
+ 	int i;
+ 
+@@ -5482,7 +5495,7 @@ static int iavf_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  	pci_set_master(pdev);
  
  	netdev = alloc_etherdev_mq(sizeof(struct iavf_adapter),
--				   IAVF_MAX_REQ_QUEUES);
-+				   IAVF_MAX_REQ_QUEUES_VCV1);
+-				   IAVF_MAX_REQ_QUEUES_VCV1);
++				   IAVF_MAX_REQ_QUEUES);
  	if (!netdev) {
  		err = -ENOMEM;
  		goto err_alloc_etherdev;
 diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-index 78fde97a39c6..5e94ec652b05 100644
+index 5e94ec652b05..fcfeca6b3f00 100644
 --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
 +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-@@ -260,19 +260,19 @@ int iavf_send_vf_ptp_caps_msg(struct iavf_adapter *adapter)
-  **/
- static void iavf_validate_num_queues(struct iavf_adapter *adapter)
- {
--	if (adapter->vf_res->num_queue_pairs > IAVF_MAX_REQ_QUEUES) {
-+	if (adapter->vf_res->num_queue_pairs > IAVF_MAX_REQ_QUEUES_VCV1) {
- 		struct virtchnl_vsi_resource *vsi_res;
- 		int i;
- 
- 		dev_info(&adapter->pdev->dev, "Received %d queues, but can only have a max of %d\n",
- 			 adapter->vf_res->num_queue_pairs,
--			 IAVF_MAX_REQ_QUEUES);
-+			 IAVF_MAX_REQ_QUEUES_VCV1);
- 		dev_info(&adapter->pdev->dev, "Fixing by reducing queues to %d\n",
--			 IAVF_MAX_REQ_QUEUES);
--		adapter->vf_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES;
-+			 IAVF_MAX_REQ_QUEUES_VCV1);
-+		adapter->vf_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES_VCV1;
- 		for (i = 0; i < adapter->vf_res->num_vsis; i++) {
- 			vsi_res = &adapter->vf_res->vsi_res[i];
--			vsi_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES;
-+			vsi_res->num_queue_pairs = IAVF_MAX_REQ_QUEUES_VCV1;
- 		}
+@@ -456,7 +456,8 @@ void iavf_enable_queues(struct iavf_adapter *adapter)
  	}
- }
+ 	adapter->current_op = VIRTCHNL_OP_ENABLE_QUEUES;
+ 	vqs.vsi_id = adapter->vsi_res->vsi_id;
+-	vqs.tx_queues = BIT(adapter->num_active_queues) - 1;
++	vqs.tx_queues = BIT(min(adapter->num_active_queues,
++				IAVF_MAX_REQ_QUEUES_VCV1)) - 1;
+ 	vqs.rx_queues = vqs.tx_queues;
+ 	adapter->aq_required &= ~IAVF_FLAG_AQ_ENABLE_QUEUES;
+ 	iavf_send_pf_msg(adapter, VIRTCHNL_OP_ENABLE_QUEUES,
+@@ -481,7 +482,8 @@ void iavf_disable_queues(struct iavf_adapter *adapter)
+ 	}
+ 	adapter->current_op = VIRTCHNL_OP_DISABLE_QUEUES;
+ 	vqs.vsi_id = adapter->vsi_res->vsi_id;
+-	vqs.tx_queues = BIT(adapter->num_active_queues) - 1;
++	vqs.tx_queues = BIT(min(adapter->num_active_queues,
++				IAVF_MAX_REQ_QUEUES_VCV1)) - 1;
+ 	vqs.rx_queues = vqs.tx_queues;
+ 	adapter->aq_required &= ~IAVF_FLAG_AQ_DISABLE_QUEUES;
+ 	iavf_send_pf_msg(adapter, VIRTCHNL_OP_DISABLE_QUEUES,
+@@ -526,8 +528,9 @@ void iavf_map_queues(struct iavf_adapter *adapter)
+ 
+ 		vecmap->vsi_id = adapter->vsi_res->vsi_id;
+ 		vecmap->vector_id = v_idx + NONQ_VECS;
+-		vecmap->txq_map = q_vector->ring_mask;
+-		vecmap->rxq_map = q_vector->ring_mask;
++		vecmap->txq_map = bitmap_read(q_vector->ring_mask, 0,
++					      IAVF_MAX_REQ_QUEUES_VCV1);
++		vecmap->rxq_map = vecmap->txq_map;
+ 		vecmap->rxitr_idx = IAVF_RX_ITR;
+ 		vecmap->txitr_idx = IAVF_TX_ITR;
+ 	}
 -- 
 2.51.1
 
