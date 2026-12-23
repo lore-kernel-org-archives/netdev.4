@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039829;
-	b=VHHQpzitNgm660ZTyUI901yutUsl5Kyq/r2114nHWHPfQDoV91rTEEL6BVVw/2IzxnFe
-	 5rpYEUJ5oRSIAGdki9bN4wkwh/ANgA4b5IER/irV1QnAlf4PoX44yB02CgaOPyPGirxvU
-	 9U6EwkpRNsz6BKTuk/hhCN3X2u2bOv7BbdBpIk7OsJc1tJmu1IcMGYOBOihz58jsTkYuo
-	 dj3N6T4T9Z7KykKE+mEKfqaa+WywsgzsLRV1NhgbIf1ryG2UtxJtgmjNL5icOFmn/i+tM
-	 NaRIGUNU8kkixjqRLpc3aNmlxhQPao4RRRRZye7167gxqqVqtDGi8StRY0YXUbRh+yg==
+	t=1798040163;
+	b=gmMesW/K/6VlLlYZXL4t5BRp6SPbeEw4rHjqh0Nut5RBWH2+ZfS5IgeD0IohkMIs9GM0
+	 KSoHAQMyQKiVuc0Fm5Wfcu/wMZR1gDQNsUYzmQYQ+XsSv+nhDtuAnxb/jC+p8eoUFsASE
+	 lCrh0tbuUO93o0okZx04gkBoEVRTpuzeukvaCqdbWaec1/movWfYYylZdfeaGGAoQVKpa
+	 FKsiSWtO2jI9wo1GL16aMrnnnTkreITBWQbIrxZuEUk6cGeRE6rcx5pGnSgKgyeglG04z
+	 s9S1xB4djqrI9bhXMxfkPxEEa3/kRPkyZQw98QGTlGfXAwK5zbOG2ECROm1rtr1jlQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039829;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=QqcgmQQu4FXKKr7oyAg6QPLWaTJfi8GZdKdoLsUhclA=;
-	b=eyCYX+yd6X7zVxLOnKZ2VWxdhavkcncrVRX0pmwDTRvCtIda+z7i1NU/krQLFBkiATbU
-	 zIJQsUu6FxYTB43RPCpkm4OU3fAXZlUeByJSAaDVu5EuDJJI35fhvZCS9DTW4i8EnQt/W
-	 UoNPE7EHbcsVLqKqXUzmdpvaNM7w/9gOxa8lCnAPUb5hvWkoHR3q3/C6Zd2YshL1tXOTl
-	 XeyEM/U9qorp03ku0mCaFjO8Tdnm9IZlmDMnqEs6VMqJdAwtS8QGR655soDQrtHI8b82l
-	 eWbCIYeWOHuH+FGjBnxNvVk5fdtSqeGi/u9gY704jhvRhcwhlznK5XPCFiJ9TPur/Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040163;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zMwtFK+0vzHRrkGccaw1bJ8RA773Qcyg51GBbOfY2pA=;
+	b=gM32tchDY+Wj1F5m9RUHDE873z0TIakSU8wxtrbkJ4XpTSaiRISpPjfejmznh5mpzfpo
+	 0+ikuDw6oZj6w0toPD8dd6ulS8m03+T2Hfl7q1K0b88s/SCluO+fowxoJxzr1OSsXn7kF
+	 K+fGSNxLbxiFaJAW6feu4DYZEv1/a50wvu+vrkj01rYxQ8B4h4LMq3nAIdTjn/YMGsQFt
+	 FljWoyUV2/0ROqsORbSOraNrkovQ+9ungdjtm7vnoAEtNA/wvployJCn7CHAkVphMW/ku
+	 ldkw6IlDGdxF+VYzn/e3GQal5jWSxZgPg1TUNhHlNw3U8diHdRfGwQBvTs+1g+/GEDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaQxN0zU;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEgMcyJZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831A5606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 15:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 831A5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474EF606A31A;
+	Wed, 23 Dec 2026 15:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaQxN0zU
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso14653465e9.3
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 07:30:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798039828; x=1798644628; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QqcgmQQu4FXKKr7oyAg6QPLWaTJfi8GZdKdoLsUhclA=;
-        b=TaQxN0zUHJShaMFdQs71wZM2j6DJlMdlOtI6asr/MDdBfds6w+4xCYJKHii26XuW2e
-         KIFy+RfhYoDqtHz0s9qnq1bPTssn/nOGf2BZtAZXiIcnKjF3bfCggiOsxLzXFvKsZcFh
-         c5BsiO7bD6PyZMdSFXagTyzg/ZKkj6z6FDBFRiqnbA7muR5Fs83lArf8LRUqZLbIij7o
-         3sCtBPImzpVum4wQxsqXn2cqrDtlcJYZwTpNZS2zGQzxNiqNf1ZeQqiYsAYx0q8SRwzG
-         jXzpqRU1O9qCXLcvlI07cWI89aLQ1EgiVaFw28YniOff8joQD5nUsyjG4x1YveoEyqo7
-         mXVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798039828; x=1798644628;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QqcgmQQu4FXKKr7oyAg6QPLWaTJfi8GZdKdoLsUhclA=;
-        b=QtLc0XzQv0/B7zMrjyhZQ0/2icOU27lhxj22+PZwe60vDAX08OBb5I9zUIsO34LujM
-         cBtWn1jBsb2kEddaPHMm89GUTZPmqvFau9P4Pkgcw01YiHPXH8mJSuPbMOX0AwkB9XUy
-         hpXsjD10QlR2nXHGW0dvjhtEafee178/7gc7QXqoyTNXNR4bvwlOBaUTsGmXa1pT5Ydb
-         uwBN7hHQI+KB0QH8d+W/LofnZHB8RZTbKSXIcuy35LHAh6TNduyu0E7JqdXlLicuGSq5
-         uMtZP3tVPZVLVxgApJ09I8HcjTF1tZxLGhdUAmto5g0CDXnmS6vJ0ZuETq9CVjVk8mLu
-         IpPw==
-X-Gm-Message-State: AB4q+uGVFYmu11ES783oF1s1VyzQWMytSYIOAd8o3jbLAPxHR8Fv6RsO
-	dWQgylOJ8EYMCaRs3C0GREm5UML5xk3elHEJBnf7VrOSlyiFl5FWf0XsPMv+ztqX
-X-Gm-Gg: AZFdTZd+YX0Tf3YoMSETTQRdVgtgTPtcAtCuU1NJpr9lq65d3o+2qlu8cTWAUQKwh17
-	VtLwEh4D3BcO5izu8Vdgjde1+CzT8rg1dI3IoLmdmvW6SgIAMAeJHmMp34DTV8fzIL+4883XMR5
-	Iq9yTYJobIbpBgHDapeLE5r3AVEuRVZ4uuLcqBVO8TfqSjM1kdbnGSKE4nGNJL4ZKW1OxPAtDxD
-	8jnTBM3fJ1nQ4IREcTEaUP/QEUx5ndWRfG1Q25d2+dUTYWrVVwDoKJvIxjWLdHBXjznIDt0Ev6m
-	E6vlw3YqoJ7pMa4/LL2PvKcpOuA+yRXtY3U5JHYT3axS37ATjaU4sXq1L5mo6KyLe+O9RFFPUY5
-	ce0Yv+JjsELEQQB4zrpC6qCz33DEhEzKJZ6Td1QCEQft8mFoGFPIqPmYng0bHoKVnjl5r9oNZi7
-	78XUB/lgh8EBRu5E8li0JNSruaUccFz8w18RfAQf5x38NEkn+35wlrHW2O8JaX+aZ4IvLfUbAla
-	F4Bi4fpL3QX1PcoTME6VBQ9f7CVUVdH94i518UTs2ybmHPZVSA/8o1QSEDtYUUHtwXPO5YEPcXg
-	9TxIqYIifvjCUEh2bBduDsYsIEavj0BZmCv7w459+taqlMmNWK+D59INkX7MA/ntEOuW2hmq0yT
-	etZrHwP12NQLWwtYT4pQGl7WFK9yMFiS8rxGo321UBr2SY4vBC/A+FG0Qf8aK/49ynIqxN9ewKn
-	ZaMUfmutsc1hFAqjaKN9OGbSAGJyaKIr0=
-X-Received: by 2002:a05:600c:4e89:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdcf8cc990mr112222485e9.20.1798039827620;
-        Wed, 23 Dec 2026 07:30:27 -0800 (PST)
-Received: from localhost (79.103.16.154.dsl.dyn.forthnet.gr. [79.103.16.154])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm381346125e9.6.2026.12.23.07.30.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:30:26 -0800 (PST)
-From: Asterios Panoras <asteriosp98721@gmail.com>
-To: netdev@vger.kernel.org
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- ncardwell@google.com
-Subject: [PATCH net] sock_diag: add missing netlink_ns_capable() check for
- SOCK_DESTROY
-Date: Wed, 23 Dec 2026 17:30:02 +0200
-Message-ID: <179803980243.2731582.16893190841696331558@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEgMcyJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29E21F000D9;
+	Wed, 23 Dec 2026 15:36:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798040162;
+	bh=zMwtFK+0vzHRrkGccaw1bJ8RA773Qcyg51GBbOfY2pA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gEgMcyJZGx1ym1LHl+1iHwX1runithRyfPUEXwEelxVurXO1pPjY9eHv9Luyzr1f6
+	 1ThgrxH3Xsueorg4hRV1xlJ/dw/tHTVIzqio9wQrxL2wlYZfg70NmvBGNVPOqO9Esg
+	 5+ml58uO3oylkhR/nl/pBZk6nTugLM+Aq+lohg6iRZlNgitU0x3Uumim4K0lFQrr2c
+	 7nUoHfNjr5nGdxsAqava2MmiaDQK3KhnWVjnRZziapH8oXsXHQYQV0/tovljcVduDH
+	 +1S/ewWEY9lsXjJH0FiyN3W/OJA3u/tHUeje99YJy5dzPTPnex83Mf0LdqvceTPP5W
+	 9h0smD2S6loyg==
+Subject: Re: [PATCH net v2 1/2] udp_tunnel: bypass dst_cache when outbound
+ XFRM policies match sport
+From: netdev-bot+sashiko@kernel.org
+To: enno@nerdworks.de
+Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev, pabeni@redhat.com,
+ kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
+ andrew+netdev@lunn.ch, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, horms@kernel.org, dsahern@kernel.org,
+ idosch@nvidia.com, willemb@google.com, kuniyu@google.com,
+ antony.antony@secunet.com, mark.d.gray@redhat.com, qiuyu.xiao.qyx@gmail.com,
+ b.galvani@gmail.com, linville@tuxdriver.com
+Date: Wed, 23 Dec 2026 15:36:01 +0000
+Message-ID: <179804016134.179043.17349624725245498232@kernel.org>
+In-Reply-To: <20261220053559.16002-2-enno@nerdworks.de>
+References: <20261220053559.16002-2-enno@nerdworks.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,129 +68,298 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-SOCK_DESTROY lets a process with CAP_NET_ADMIN close sockets that belong
-to other processes. The request is sent over a netlink socket, and this
-is what "ss -K" uses.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-The permission check is in sock_diag_destroy(). It uses ns_capable(),
-which only looks at the process that sends the request. The netlink
-socket may have been opened by a different process with fewer
-privileges, and that one is not checked.
+Critical: 0 · High: 2 · Medium: 2 (1) · Low: 0
 
-The same problem was fixed for other netlink code in 2014, in commit
-90f62cf30a78 ("net: Use netlink_ns_capable to verify the permisions of
-netlink messages"), which also explains why both processes have to be
-checked. SOCK_DESTROY was added in 2015 with the old kind of check, so I
-think it was just missed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fix it by using netlink_ns_capable(), which looks at both. It needs the
-request skb, so pass it to sock_diag_destroy() from the TCP, UDP and RAW
-code.
+- [High] Publish-before-count race in xfrm_policy_insert() lets a plain
+  route chosen by a new sport-selective bypass policy into the port-…
+- [High] The patch has a check-then-cache gap: a sport-selective bypass
+  policy can be inserted and deleted while a single tunnel lookup is in…
+- [Medium] The dst_cache bypass is netns-wide and very broad, and the
+  commit message understates what it costs.
+- [Medium] When no outbound policy has a sport selector, the only
+  remaining guard is xfrm_dst_has_sport_selector()…
 
-"ss -K" works as before. It sets a destination address when it sends the
-request, and in that case only the sender is checked, see commit
-2d7a85f4b06e ("netlink: Only check file credentials for implicit
-destinations").
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the same
+  root cause the commit names ("dst_cache is not keyed by source port")…
 
-I tested this on the current net tree with User Mode Linux. The test
-opens a netlink socket without CAP_NET_ADMIN and then sends the request
-with CAP_NET_ADMIN:
+--
 
-  before: the request is accepted and the target socket is closed
-  after:  the request fails with EPERM and the target socket stays open
+udp_tunnel: bypass dst_cache when outbound XFRM policies match sport
 
-The result is the same for TCP, UDP and RAW sockets. When both have
-CAP_NET_ADMIN, the request still works. I can share the test program
-privately.
+This commit adds a per-netns count of outbound SPD and socket XFRM
+policies whose selector has a non-zero sport_mask. While that count is
+non-zero, udp_tunnel_dst_lookup() and udp_tunnel6_dst_lookup() skip the
+dst_cache. Caching is also skipped when an xfrm_state in the returned
+bundle has a sport_mask in its selector.
 
-I also ran "ss -K" on TCP (IPv4 and IPv6) and UDP sockets. As root it
-closes them, and without CAP_NET_ADMIN it fails, same as before.
+> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+> index 47aae21ea1cb1..2cbbc77f1ea61 100644
+> --- a/include/net/xfrm.h
+> +++ b/include/net/xfrm.h
+> @@ -1120,6 +1120,28 @@ static inline struct dst_entry *xfrm_dst_child(const struct dst_entry *dst)
+>  	return NULL;
+>  }
+>  
+> +static inline bool xfrm_has_out_sport_policy(const struct net *net)
+> +{
+> +#ifdef CONFIG_XFRM
+> +	return READ_ONCE(net->xfrm.policy_out_sport_count) > 0;
+> +#else
+> +	return false;
+> +#endif
+> +}
 
-I did not find a selftest for SOCK_DESTROY. I ran two that use sock_diag,
-net/af_unix/diag_uid and net/mptcp/diag.sh. The results are the same with
-and without the patch: no failures, and 3 checks of diag.sh are skipped.
+[Severity: Medium]
+Is this check broader than intended? __xfrm_policy_link() counts any
+outbound SPD or socket policy with selector.sport_mask set. It does not
+look at protocol, family or addresses. For example:
 
-An AI assistant (Claude) was used to help find and fix this. I reviewed
-the patch myself.
+  - an unrelated 'proto tcp sport 179' policy turns off caching for every
+    vxlan/geneve/bareudp device in the netns
+  - an IPv6-only policy turns off IPv4 tunnel caching
+  - a sport-selective IP_XFRM_POLICY on any user socket turns it off too.
+    udp_tunnel_dst_lookup() calls ip_route_output_key() with no socket,
+    so it can never use socket policies. The IPv6 helper only passes the
+    tunnel's own kernel socket.
 
-Fixes: 64be0aed59ad ("net: diag: Add the ability to destroy a socket.")
-Signed-off-by: Asterios Panoras <asteriosp98721@gmail.com>
----
- include/linux/sock_diag.h | 2 +-
- net/core/sock_diag.c      | 4 ++--
- net/ipv4/raw_diag.c       | 2 +-
- net/ipv4/tcp_diag.c       | 2 +-
- net/ipv4/udp_diag.c       | 2 +-
- 5 files changed, 6 insertions(+), 6 deletions(-)
+The commit message says:
 
-diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
-index 110978dc9..76d3b9bf6 100644
---- a/include/linux/sock_diag.h
-+++ b/include/linux/sock_diag.h
-@@ -95,5 +95,5 @@ bool sock_diag_has_destroy_listeners(const struct sock *sk)
- }
- void sock_diag_broadcast_destroy(struct sock *sk);
- 
--int sock_diag_destroy(struct sock *sk, int err);
-+int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err);
- #endif
-diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
-index f67accd60..0308b1df0 100644
---- a/net/core/sock_diag.c
-+++ b/net/core/sock_diag.c
-@@ -309,9 +309,9 @@ static int sock_diag_bind(struct net *net, int group)
- 	return 0;
- }
- 
--int sock_diag_destroy(struct sock *sk, int err)
-+int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err)
- {
--	if (!ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
-+	if (!netlink_ns_capable(in_skb, sock_net(sk)->user_ns, CAP_NET_ADMIN))
- 		return -EPERM;
- 
- 	if (!sk->sk_prot->diag_destroy)
-diff --git a/net/ipv4/raw_diag.c b/net/ipv4/raw_diag.c
-index 943e5998e..fe4e4a890 100644
---- a/net/ipv4/raw_diag.c
-+++ b/net/ipv4/raw_diag.c
-@@ -202,7 +202,7 @@ static int raw_diag_destroy(struct sk_buff *in_skb,
- 	sk = raw_sock_get(net, r);
- 	if (IS_ERR(sk))
- 		return PTR_ERR(sk);
--	err = sock_diag_destroy(sk, ECONNABORTED);
-+	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
- 	sock_put(sk);
- 	return err;
- }
-diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
-index 67a21b3cf..6c64822a0 100644
---- a/net/ipv4/tcp_diag.c
-+++ b/net/ipv4/tcp_diag.c
-@@ -649,7 +649,7 @@ static int tcp_diag_destroy(struct sk_buff *in_skb,
- 	if (IS_ERR(sk))
- 		return PTR_ERR(sk);
- 
--	err = sock_diag_destroy(sk, ECONNABORTED);
-+	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
- 
- 	sock_gen_put(sk);
- 
-diff --git a/net/ipv4/udp_diag.c b/net/ipv4/udp_diag.c
-index f4b24e628..93d566e90 100644
---- a/net/ipv4/udp_diag.c
-+++ b/net/ipv4/udp_diag.c
-@@ -198,7 +198,7 @@ static int udp_diag_destroy(struct sk_buff *in_skb,
- 		return -ENOENT;
- 	}
- 
--	err = sock_diag_destroy(sk, ECONNABORTED);
-+	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
- 
- 	sock_put(sk);
- 
+    Normal deployments without sport-selective outbound XFRM policies stay on
+    the cached fast path with a single READ_ONCE() check.
 
-base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+The OVS ovs-monitor-ipsec + Libreswan setup named in the commit message
+installs an outbound 'sport 6081' policy, so the count never drops to
+zero there. Doesn't every encapsulated packet on that setup then take the
+slow path for good? That means a full FIB lookup plus xfrm_lookup() per
+packet. When a policy with templates matches, it also means a new bundle
+from xfrm_resolve_and_create_bundle() per packet.
+
+The follow-up commit "geneve: avoid emitting outer source port equal to
+destination port" does not seem to change this bypass.
+
+Could the commit message describe this cost? Alternatively, could the
+gate be narrowed, for example to UDP, to the matching family, or to SPD
+policies only for the IPv4 path?
+
+> +
+> +static inline bool xfrm_dst_has_sport_selector(const struct dst_entry *dst)
+> +{
+> +#ifdef CONFIG_XFRM
+> +	const struct dst_entry *iter;
+> +
+> +	for (iter = dst; iter && iter->xfrm; iter = xfrm_dst_child(iter)) {
+> +		if (iter->xfrm->sel.sport_mask)
+> +			return true;
+> +	}
+
+[Severity: Medium]
+Can this walk see sport-constrained SAs that simply were not picked for
+this flow? It only looks at the states in the bundle returned for the
+current sport.
+
+xfrm_state_look_at() matches x->sel against the flow, including
+fl4_sport/fl6_sport. Among the matching states it prefers the newest:
+
+net/xfrm/xfrm_state.c:xfrm_state_look_at() {
+    ...
+		if ((x->sel.family &&
+		     (x->sel.family != family ||
+		      !xfrm_selector_match(&x->sel, fl, family))) ||
+		    !security_xfrm_state_pol_flow_match(x, pol,
+							&fl->u.__fl_common))
+			return;
+    ...
+		     (*best)->curlft.add_time < x->curlft.add_time))
+			*best = x;
+    ...
+}
+
+Take a policy without a sport selector whose template matches two SAs:
+
+  SA1: newer, selector limited to sport X
+  SA2: older, any-port selector
+
+A flow with sport Y resolves to SA2. That bundle has no sport_mask, so it
+gets cached. A later flow with sport X then gets the cached SA2 bundle,
+while an uncached lookup would pick SA1.
+
+The SA used then depends on which flow filled the cache first. The SPI,
+output mark (and so the outer routing), encapsulation and algorithms can
+all differ. Traffic stays encrypted, because SA2 still satisfies the
+template.
+
+Is that the intended behaviour of the new state check?
+
+> +#endif
+> +	return false;
+> +}
+
+[ ... ]
+
+> diff --git a/net/ipv4/udp_tunnel_core.c b/net/ipv4/udp_tunnel_core.c
+> index 29581c94fdcf8..56f1002265221 100644
+> --- a/net/ipv4/udp_tunnel_core.c
+> +++ b/net/ipv4/udp_tunnel_core.c
+
+[ ... ]
+
+> @@ -234,6 +235,8 @@ struct rtable *udp_tunnel_dst_lookup(struct sk_buff *skb,
+>  	struct flowi4 fl4;
+>  
+>  #ifdef CONFIG_DST_CACHE
+> +	if (dst_cache && xfrm_has_out_sport_policy(net))
+> +		dst_cache = NULL;
+>  	if (dst_cache) {
+>  		rt = dst_cache_get_ip4(dst_cache, saddr);
+>  		if (rt)
+> @@ -263,7 +266,8 @@ struct rtable *udp_tunnel_dst_lookup(struct sk_buff *skb,
+>  		return ERR_PTR(-ELOOP);
+>  	}
+>  #ifdef CONFIG_DST_CACHE
+> -	if (dst_cache)
+> +	if (dst_cache && !xfrm_has_out_sport_policy(net) &&
+> +	    !xfrm_dst_has_sport_selector(&rt->dst))
+>  		dst_cache_set_ip4(dst_cache, &rt->dst, fl4.saddr);
+
+[Severity: High]
+What happens if a sport-selective policy is both inserted and deleted
+while this lookup is in flight? Neither xfrm_has_out_sport_policy()
+sample in udp_tunnel_dst_lookup() is tied to the policy set the route
+lookup actually used:
+
+  1. The first check reads 0 and the cache misses.
+  2. A higher-priority 'sport P allow' policy is fully inserted:
+     published, count++, rt_genid_bump_ipv4().
+  3. ip_route_output_key() runs after the bump, so the rtable carries
+     the current genid. xfrm_lookup() matches the allow policy and
+     returns the plain dst_orig.
+  4. The policy is fully deleted, through xfrm_policy_delete(), a flush,
+     a delete by index or selector, or hard lifetime expiry.
+     __xfrm_policy_unlink() drops the count back to 0.
+  5. The second check reads 0, and xfrm_dst_has_sport_selector() returns
+     false because the plain route has no ->xfrm. dst_cache_set_ip4()
+     caches the plain route.
+
+Neither __xfrm_policy_unlink() nor xfrm_policy_kill() bumps rt_genid.
+Would the cached plain route then be used for flows that should match a
+remaining dport-only ESP policy, sending them in cleartext? The same
+sequence applies to udp_tunnel6_dst_lookup().
+
+On non-RT kernels this needs a long interrupt or vCPU preemption on the
+transmitting CPU. On PREEMPT_RT the BH section is preemptible, so the
+window can be long.
+
+Would bumping rt_genid in __xfrm_policy_unlink() for sport_mask policies,
+or checking a generation counter before dst_cache_set_*(), close this?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the same root cause
+("dst_cache is not keyed by source port") also seems to affect
+sport-selective policy routing. This check does not cover it.
+
+fib4_rule_match() matches on the flow's sport:
+
+net/ipv4/fib_rules.c:fib4_rule_match() {
+    ...
+	if (!fib_rule_port_match(&rule->sport_range, rule->sport_mask,
+				 fl4->fl4_sport))
+		return 0;
+    ...
+}
+
+IPv6 fib rules behave the same way. With no sport-selective XFRM policy
+installed, the route chosen for the first flow is still cached here and
+reused for every later sport. A rule such as 'ip rule add ipproto udp
+sport 6081 table X' can then be bypassed. The same applies to
+udp_tunnel6_dst_lookup().
+
+A per-netns counter already exists: net->ipv4.fib_rules_require_fldissect,
+incremented in fib4_rule_configure(), with an IPv6 counterpart. Could the
+same gate check it as well?
+
+>  #endif
+>  	*saddr = fl4.saddr;
+
+[ ... ]
+
+> diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+> index d2e938d4db9aa..06d706189fd07 100644
+> --- a/net/xfrm/xfrm_policy.c
+> +++ b/net/xfrm/xfrm_policy.c
+> @@ -2326,6 +2326,11 @@ static void __xfrm_policy_link(struct xfrm_policy *pol, int dir)
+>  
+>  	list_add(&pol->walk.all, &net->xfrm.policy_all);
+>  	WRITE_ONCE(net->xfrm.policy_count[dir], net->xfrm.policy_count[dir] + 1);
+> +	if ((dir == XFRM_POLICY_OUT ||
+> +	     dir == XFRM_POLICY_MAX + XFRM_POLICY_OUT) &&
+> +	    pol->selector.sport_mask)
+> +		WRITE_ONCE(net->xfrm.policy_out_sport_count,
+> +			   net->xfrm.policy_out_sport_count + 1);
+
+[Severity: High]
+Can a tunnel lookup see the new policy before it sees this increment?
+xfrm_policy_insert() makes the policy visible to RCU readers first. Only
+after that does it update the count and bump the route genid:
+
+xfrm_policy_insert()
+    xfrm_policy_insert_list()   /* hlist_add_*_rcu() */
+      or xfrm_policy_inexact_insert()
+    __xfrm_policy_link()        /* policy_out_sport_count + 1 */
+    rt_genid_bump_ipv4() / rt_genid_bump_ipv6()
+
+udp_tunnel_dst_lookup() and udp_tunnel6_dst_lookup() read the count with
+a plain READ_ONCE(), with no lock and no barrier. Take a dport-only ESP
+policy, a higher-priority 'sport P allow' policy being inserted, and a
+cold per-CPU cache:
+
+CPU1 (udp_tunnel6_dst_lookup)          CPU2 (xfrm_policy_insert)
+xfrm_has_out_sport_policy() == false
+                                       hlist_add_head_rcu()
+ip6_dst_lookup_flow()
+  xfrm_lookup() matches 'sport P allow'
+  and returns the plain dst_orig
+xfrm_has_out_sport_policy() == false
+                                       __xfrm_policy_link()
+                                         policy_out_sport_count++
+                                       rt_genid_bump_ipv6()
+dst_cache_set_ip6()
+  rt6_get_cookie() reads the new sernum
+
+The cookie is read when the entry is set, after the flush, so the entry
+keeps passing ip6_dst_check() on any architecture. For IPv4 the same
+window exists on weakly ordered CPUs, where the reader can see the new
+rt_genid but still read a count of 0.
+
+While the count is non-zero, the bad entry is never used. When the sport
+policy is later removed, __xfrm_policy_unlink() drops the count to 0, but
+nothing bumps rt_genid. Only xfrm_policy_insert() and xfrm_set_default()
+do that, and xfrm_policy_kill() only bumps policy->genid.
+dst_cache_get_ip4()/dst_cache_get_ip6() then return the cached plain
+route for every flow on the tunnel. Flows that match the remaining
+dport-only ESP policy go out in cleartext.
+
+Isn't that case 3 from the commit message again? Would any of these
+close the window:
+
+  - raising the count before the policy is published, with paired
+    barriers
+  - bumping rt_genid when a sport policy is unlinked
+  - sampling a generation counter before the lookup
+
+>  	xfrm_pol_hold(pol);
+>  }
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220053559.16002-1-enno%40nerdworks.de
