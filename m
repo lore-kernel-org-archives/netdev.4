@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030563;
-	b=hiCECBVevHZcxlPdPMm5GGVx9gdmc1aSJ8NaXrRgqBswNz+GnoHQV4UTX7zq5S6rRfNv
-	 M/t/pybTNy27z2peniKCgq+xt3aCpbh3DqBFMP2WySo1FqQM7yjmtgadp+EovrIG1npE2
-	 6Gj4ZBSksA8tcgHCVDN7Npn5RH0ZgaM5o4CCVtnIolf/MIXrzF2FS69TFQf9I0lpVpzmn
-	 b9b0r5Yfm5XRyYr3w5P8gffVO7dPXYUP2YdZE0Bg2DjneeH5yWsf3Lb9KFthsroH++J73
-	 8djzb90dBd5RS0D0E4eHctOyYbH8bnnWTtAtpdkj8Yrrx9RFX+wGAhb20ZJ+xLfRQOQ==
+	t=1798030567;
+	b=EjV9/fE+Cq3OlBcBLehAbKYyuI2DjvWC5phjZtRgL+9vBMJGBn+ik34qWMlT3wgaRr5h
+	 VJYHAypNRc5Cew33oj0VEy2MnPjwtgRIx4EIuh3lSL2qNAjF23jI06KMfkVRtpw/aXu7o
+	 Kxf6fMRVQD16c9y+ZfktnxjncU/ncl/x0qeIaYZGjhqMgNn3IrFQZTfPJx3O3uKccMh2k
+	 BF165raJ8NEXD+y32YhzSL2CoQMT1k3SJ0DACYRL3Jt6SPWdQpbVT/GyhU9LRtJ7Jn5wd
+	 tT2r+lLraJKTX8ls5VnYZr2qbCIEZw2olS9GeAZxj+coyEjB9lUoQs3buau71oZb6TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030567;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/GK9O/qu0ECOQSlZBWKXZR7auPQb2mm9SdpV9AShCiQ=;
-	b=sdFgopwF3hrABn0FWGn0V/r3WDzYBDmD+wYN4ESLplSu2Iqhb5TIJU+kpS+tQQSXawZV
-	 bSSFcT9/u9GxoD27A7qvnSYHDC73eM+xNTiqxq8OeZArZEPhLe9hHaWex24afgpGHj9qS
-	 x+LiKIyLX1CN8wEiqBYnEwW5F7HK4wZMTEbfoJOgCS9VX+URgKTJfuYVjH9TUp7NyN18J
-	 TCAEXdyMvSLo2lQZgd4JJqjREQ8AXJpeBazHE47JAxLREiirdAhCF9zpIZI3/BTu7EFkO
-	 IrE1h1HN9kPlDaG06KBWNIc3FUM1wjRZIIGYYsAYbwwzVy7bdF+gGbdKQFzJNcoPGtQ==
+	bh=+wy7tc0z+ygGr0RhPcATAuJ2FKffCAhx2FXNTV1NkbM=;
+	b=yNNgFby9PEV4dPTkI68khOHgLIuBYJYQyg/W3i1ekKmJq2M5A/LnFifMbzTWFCWTjH4w
+	 iKwOEpJ7XcbxqrbcKZYJaRo6rSw0MaCM5D9+wxen5S8o7gYzKxXtW8te7Z4fQHix8Dzh6
+	 yE9rJNYlrHP7gQKiV0VJCyKJH79RB5KTpijWP9vQ41BtUcKbT2lKcTg1KLfdIJ4JrznUk
+	 atpVA5Wsh0xVqzGzim+NPRHx2QHbCmau4Sz/r93M4OEFxG3KgDQNuzws/lYi9uoTYbl9x
+	 PB3b1NAEt0n3Sp/asGQ36zXkqFKOSXThHewqiBjs95gcXXiJd+Fm74ibrGp+unGAb+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8pKtMPr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWGLlMYr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DD1606A33A;
-	Wed, 23 Dec 2026 12:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA303606A69C;
+	Wed, 23 Dec 2026 12:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8pKtMPr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6F31F000D9;
-	Wed, 23 Dec 2026 12:56:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWGLlMYr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12BE71F000DE;
+	Wed, 23 Dec 2026 12:56:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030563;
-	bh=/GK9O/qu0ECOQSlZBWKXZR7auPQb2mm9SdpV9AShCiQ=;
+	s=k20260515; t=1798030567;
+	bh=+wy7tc0z+ygGr0RhPcATAuJ2FKffCAhx2FXNTV1NkbM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e8pKtMPrv95yzhLg4PIyIHKIDgmGKWp1Zn59PkQbR7sXutl+ZU2UANUnjZ9m/CjpQ
-	 GDxx987YOM2ejq3kNFfIOXdkcPwNGqcjBRVyqzLWM2ZcgkwrE0tDbQfDiPEXK7TVbx
-	 lDL1MUAftM8RtKhVeWbXHP7gIuvRg1FuZE4R2DfpNpI18yk3PLFUQnhxaj/8E4f/uo
-	 3B2lYcsClVZrFsau7Rf1rb24Qfzgsdso34itomei/nCav4A9oChXVp6YKm4elUAtd/
-	 m8pdKUr/zxpLRTGU6+lSsqxxaVLkw7F21XaEJIvYhJkywLPbUsX01eYzKCoWmFcWtz
-	 BJgOzbgaORl8Q==
-Subject: Re: [PATCH net v2 4/8] net: ethernet: mtk_eth_soc: drain reset work
- before teardown
+	b=VWGLlMYrWsR/LhVOUeeffFTjiduaMySDPfT5BzRH2yUXajwb8NS2uRQBnUakbk8Dk
+	 AV9mMCk0KnihcQ+cjGbsdjtBu7sDAoU9ZTDCxFLzXY4L7b0RWIlBAMHdL504uvf/zN
+	 FnZvJ3esLtgt587cPRLCfG6PAVkTNv+FXR46jYOidwMFbEQOW8ckSNg5266N74ABst
+	 KS/4I3fco1KXgpob51FEHVec3eG7hW+Lfx/bCWTRnc8hmrinZad1x6ZcxWUpL8r62y
+	 dQ7m3SG3fxKL8mWwNH3kLfMx/sIjkI3uoWlZFeYPRW6OAmTvoPRzjHpFZvtfWwLW/f
+	 mq6aKvKl7+4Rw==
+Subject: Re: [PATCH net v2 6/8] net: ethernet: mtk_eth_soc: update XDP without
+ reopening the MAC
 From: netdev-bot+sashiko@kernel.org
 To: dormancygrace@gmail.com
 Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
@@ -52,10 +52,10 @@ Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
  arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
  igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
-Date: Wed, 23 Dec 2026 12:56:01 +0000
-Message-ID: <179803056163.179043.4269114486611088120@kernel.org>
-In-Reply-To: <20261219-mtk-eth-resource-fixes-v2-4-0723d5df86db@gmail.com>
-References: <20261219-mtk-eth-resource-fixes-v2-4-0723d5df86db@gmail.com>
+Date: Wed, 23 Dec 2026 12:56:05 +0000
+Message-ID: <179803056565.179043.10772779027859206088@kernel.org>
+In-Reply-To: <20261219-mtk-eth-resource-fixes-v2-6-0723d5df86db@gmail.com>
+References: <20261219-mtk-eth-resource-fixes-v2-6-0723d5df86db@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,140 +75,153 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The fix depends on the permanent-disable semantics of
-  disable_delayed_work_sync() and disable_work_sync(), called in the new…
+- [Low] The commit message says "Detach succeeds even if the device has
+  subsequently changed MTU or HWLRO state." That cannot happen in this…
+- [Low] Concern: rejecting native XDP on NETSYS v1 is an undisclosed
+  behaviour change, and it leaves dead `eth->prog` checks in mtk_open().
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a use-
-  after-free on probe failure.
+- [Medium] Concern: all MACs share one XDP program slot (eth->prog),
+  while the netdev core tracks XDP state per net_device.
 
 --
 
-net: ethernet: mtk_eth_soc: drain reset work before teardown
+net: ethernet: mtk_eth_soc: update XDP without reopening the MAC
 
-This patch adds mtk_stop_reset_work(), which disables and drains the DMA
-monitor delayed work and the pending_work reset worker. The helper is
-called before mtk_unreg_dev() in mtk_remove() and in the mtk_probe()
-failure path. The old cancel calls are removed from mtk_cleanup().
+On NETSYS v2/v3, this patch creates the shared page pools with
+DMA_BIDIRECTIONAL from the start. mtk_xdp_setup() can then swap XDP
+programs with rcu_replace_pointer() instead of stopping and reopening the
+MAC. It also rejects native XDP on devices without a page pool, and applies
+the HWLRO and MTU checks only when a program is being attached.
 
 > diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 71d1e05d4bc55..455235ce3c83e 100644
+> index 5c3b3f0d776aa..fc8ac7c73cbcd 100644
 > --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 > +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -4529,6 +4529,15 @@ static int mtk_free_dev(struct mtk_eth *eth)
->  	return 0;
->  }
->  
-> +static void mtk_stop_reset_work(struct mtk_eth *eth)
-> +{
-> +	/* The monitor rearms itself and the TX watchdog can still queue
-> +	 * a reset. Drain both before taking RTNL, which the reset needs.
-> +	 */
-> +	disable_delayed_work_sync(&eth->reset.monitor_work);
-> +	disable_work_sync(&eth->pending_work);
-
-[Severity: Low]
-This isn't a bug in this tree, but should the commit message say that the
-fix depends on disable_delayed_work_sync() and disable_work_sync()
-disabling the work permanently?
-
-These helpers first appeared in v6.10. The Fixes: tag points at
-7c78b4ad9bbd from 2016, so stable will try to apply this to 5.10, 5.15,
-6.1 and 6.6. None of those trees have these APIs.
-
-Replacing them with cancel_*_sync() in a backport would not be
-equivalent. In mtk_remove() the netdevs stay registered and running
-between mtk_stop_reset_work() and the mtk_stop() loop. In that window the
-TX watchdog can still queue the worker again:
-
-mtk_tx_timeout() {
-    ...
-	schedule_work(&eth->pending_work);
-}
-
-Only the disabled state turns that call into a no-op. After a plain
-cancel_work_sync(), mtk_pending_work() could be queued again. It could
-then run after mtk_hw_deinit() has gated the clocks, or after
-mtk_free_dev() has freed the netdevs.
-
-Patch 2 of the series ("net: ethernet: mtk_eth_soc: track DMA ownership
-per MAC") has explicit stable backport notes, and this patch has none.
-Could a similar note be added here? Without one, a stable or OpenWrt
-backporter has no way to tell that a cancel-based backport leaves the
-race open.
-
-> +}
-> +
->  static int mtk_unreg_dev(struct mtk_eth *eth)
->  {
->  	int i;
 
 [ ... ]
 
-> @@ -5407,13 +5414,9 @@ static int mtk_probe(struct platform_device *pdev)
->  	return 0;
+> @@ -3796,35 +3796,18 @@ static int mtk_xdp_setup(struct net_device *dev, struct bpf_prog *prog,
+>  	struct mtk_mac *mac = netdev_priv(dev);
+>  	struct mtk_eth *eth = mac->hw;
+>  	struct bpf_prog *old_prog;
+> -	bool need_update;
 >  
->  err_unreg_netdev:
-> +	mtk_stop_reset_work(eth);
->  	mtk_unreg_dev(eth);
->  err_deinit_ppe:
-> -	/* A netdev opened while probe was still registering can have queued
-> -	 * the frame-engine reset worker, which takes rtnl and drives the
-> -	 * hardware; cancel it before anything below is torn down.
-> -	 */
-> -	cancel_work_sync(&eth->pending_work);
->  	if (eth->dummy_dev) {
->  		netif_napi_del(&eth->tx_napi);
->  		netif_napi_del(&eth->rx_napi);
+> -	if (eth->hwlro) {
+> -		NL_SET_ERR_MSG_MOD(extack, "XDP not supported with HWLRO");
+> +	if (prog && (eth->hwlro || !mtk_page_pool_enabled(eth))) {
+> +		NL_SET_ERR_MSG_MOD(extack, "XDP unavailable on this device");
+>  		return -EOPNOTSUPP;
+>  	}
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Can
-the probe error paths that skip err_unreg_netdev leave a freed
-notifier_block linked on the global netdev notifier chain?
+[Severity: Low]
+Native XDP is now rejected when !mtk_page_pool_enabled(eth), so eth->prog
+can no longer be set on NETSYS v1. Doesn't that make the eth->prog tests in
+mtk_open() dead code?
 
-On QDMA SoCs (MT7621/7622/7623/7981/7986/7988), mtk_add_mac() registers a
-notifier that lives inside netdev_priv():
-
-mtk_add_mac() {
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_open() {
     ...
-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA)) {
-		mac->device_notifier.notifier_call = mtk_device_event;
-		register_netdevice_notifier(&mac->device_notifier);
-	}
+	if (!mtk_is_netsys_v2_or_greater(eth) &&
+	    mtk_uses_dsa(dev) && !eth->prog) {
+    ...
+	if (mtk_is_netsys_v2_or_greater(eth))
+		return 0;
+
+	if (!mtk_uses_dsa(dev) || eth->prog) {
     ...
 }
 
-The only matching unregister_netdevice_notifier() call is in
-mtk_unreg_dev(). mtk_probe() reaches mtk_unreg_dev() only through the
-err_unreg_netdev label.
+The commit message does describe the rejection: "Reject native XDP on
+devices without a page pool". It also matches mtk_add_mac(), which sets
+xdp_features only when mtk_page_pool_enabled(eth) is true. In addition,
+mtk_poll_rx() calls mtk_xdp_run() only when ring->page_pool is set, so a
+program attached on v1 never ran.
 
-Several failures after the mtk_add_mac() loop jump past that label:
+The later commit "net: ethernet: mtk_eth_soc: keep XDP programs per MAC" in
+this series removes both eth->prog tests from mtk_open(). Could that cleanup
+move into this patch, or at least be mentioned in this commit message?
 
-  - devm_request_irq() failures go to err_free_dev.
-  - mtk_mdio_init() failure goes to err_free_dev. This includes
-    -EPROBE_DEFER from of_mdiobus_register().
-  - mtk_ppe_init() and mtk_eth_offload_init() failures go to
-    err_deinit_ppe.
+>  
+> -	if (dev->mtu > MTK_PP_MAX_BUF_SIZE) {
+> +	if (prog && dev->mtu > MTK_PP_MAX_BUF_SIZE) {
+>  		NL_SET_ERR_MSG_MOD(extack, "MTU too large for XDP");
+>  		return -EOPNOTSUPP;
+>  	}
 
-All of these end in:
+[Severity: Low]
+The commit message says:
 
-mtk_probe()->mtk_free_dev()->free_netdev(eth->netdev[i])
+    Detach succeeds even if the device has subsequently changed MTU or
+    HWLRO state.
 
-The netdevs were never registered, so their private area is freed right
-away while mac->device_notifier is still on the chain.
+Can either of those changes actually happen in this driver?
 
-The next call_netdevice_notifiers() anywhere in the system would then
-read nb->priority, nb->next and nb->notifier_call from freed memory. The
-same applies to the register_netdevice_notifier() walk when the device
-is probed again after a deferral.
+For the MTU, mtk_add_mac() caps max_mtu below MTK_PP_MAX_BUF_SIZE:
 
-There is a related case when mtk_add_mac() fails for a later MAC. That
-path does goto err_deinit_hw and skips mtk_free_dev(). Would the netdevs
-of the earlier MACs then leak, with their notifiers still registered and
-mac->hw pointing at the devm-freed eth?
+	eth->netdev[id]->max_mtu = MTK_MAX_RX_LENGTH_2K - MTK_RX_ETH_HLEN;
 
-These probe error labels are unchanged at the end of the series, so the
-problem is still there after the whole series is applied.
+That is 2048 - 18 = 2030, or 1518 on MT7628. MTK_PP_MAX_BUF_SIZE is
+PAGE_SIZE - MTK_PP_PAD, which is roughly 3520 with 4K pages. So
+dev->mtu > MTK_PP_MAX_BUF_SIZE could never be true, before or after this
+patch, and it could not have made a detach fail.
+
+For HWLRO, mtk_probe() is the only place that assigns eth->hwlro:
+
+	eth->hwlro = MTK_HAS_CAPS(eth->soc->caps, MTK_HWLRO);
+
+An attach never succeeds while hwlro is set, so no installed program can
+exist for a detach to fail on.
+
+The prog && guards are harmless. Would it be more accurate to drop that
+sentence from the commit message?
+
+The new comment in mtk_create_page_pool() has a similar problem:
+
+	/* A sibling MAC can enable XDP_TX while this pool is live. */
+	.dma_dir = DMA_BIDIRECTIONAL,
+
+The RX rings and page pools belong to the shared struct mtk_eth, so any MAC
+can attach a program while the pool is live, including the one being
+configured. The actual reason for DMA_BIDIRECTIONAL is that programs are now
+swapped without recreating the pool. Could the comment say that instead?
+
+>  
+> -	need_update = !!eth->prog != !!prog;
+> -	if (netif_running(dev) && need_update)
+> -		mtk_stop(dev);
+> -
+>  	old_prog = rcu_replace_pointer(eth->prog, prog, lockdep_rtnl_is_held());
+
+[Severity: Medium]
+This is a pre-existing issue that this patch did not introduce. All MACs
+share the single eth->prog slot, while the netdev core tracks XDP state per
+net_device.
+
+Attaching or detaching a program on one MAC changes what mtk_xdp_run() runs
+for every sibling MAC:
+
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_xdp_run() {
+    ...
+	prog = rcu_dereference(eth->prog);
+    ...
+}
+
+mtk_xdp_setup() checks only the MTU of the calling device, and
+mtk_change_mtu() tests rcu_access_pointer(eth->prog) globally as well.
+
+Couldn't a program attached on one port then run on a sibling port, or be
+removed from it, even when that port is in another netns? The core's record
+of which program is attached to that sibling would then be wrong.
+
+Since dev_xdp_install() holds its own reference on the program, this is not
+a memory-safety problem. The MTU part is also moot because max_mtu is always
+below MTK_PP_MAX_BUF_SIZE.
+
+The behaviour dates back to 7c26c20da5d4 ("net: ethernet: mtk_eth_soc: add
+basic XDP support"). The later commit "net: ethernet: mtk_eth_soc: keep XDP
+programs per MAC" in this series fixes it. That commit moves the program
+into struct mtk_mac and switches mtk_xdp_run(), mtk_xdp_setup() and
+mtk_change_mtu() to mac->prog.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-mtk-eth-resource-fixes-v2-0-0723d5df86db%40gmail.com
