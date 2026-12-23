@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053565;
-	b=gHUSNC+TPvTRgXH7yoPh5Wn5sieoChdt3tA6jJrS3v8klCnJ4iAy88A/NZnDVAyCzbL0
-	 CcKSUZO2MeEqKBBqllRCvQZHODYQyLGRf9bbw/wXtQVl0/1N5DfW5xpJCOiT6K3tNgvsO
-	 Fb3EbMGYYoio+cd+cvS4QJJQaxpuGjo40UMcsWuVnR9rib3BoXV1mca93c9Z8siOs3ko5
-	 C2nlOXNLEpjsn2TLcRjAfBnzXnGuY4WHSV//r+eB+QDEac4/xMFsrOAsxdXlKPTH2YZu9
-	 bYH9Vz2aT1yhrfsQByTYwmXaCNfW37OHjAIrZu1bsGQzWWvxz1fYvVjkMFoQ8lW+G9w==
+	t=1798053705;
+	b=aTKTujw2FOFTe/ZaOYSIa308hy4tDbTGmwqNkmyEt310JHGD7vKt4BiCMQXe+SjCcAeq
+	 cdfNDZU9ku1/kbEJsf8y9ZjKltD7BZ3AEyrho9pZ0kqVUt+HrLA0jgJEyy5URB5JZjblh
+	 8k7v+D2iQeGzNRRbk3/OySh1TZqboHWU12FGPK/AOnjFrwsmatMTfHLBJa0bs/tDcXrHU
+	 jCROyKRssGWCR+I7eaYdi/yap/dJAZ3x9UV1hBfq2DDNt+v6TJQCjNvL5v/vRvEbwfxvO
+	 0PfEx3OAzh2kCK+zVMSZ1mHD/Wb58R42BLN8f1phfsvLC+5Qvbbg0rc+Tyrq5N+ooyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZQoH16w/7VGAok+tYxkRabFMqui2zLT6wj6ULA8FhDM=;
-	b=3p3mJvMED3Cdmw9rqZX4vKwr7++azOFFGbENqj9P5K6xBcFHOZg2QY3CtENPrAaW8CuN
-	 cOElZjRsLaTG4RdBp9HHeZsG924HccY5aU+5gk+AAexalC3fLDq0BGIaCHO94ZUHNIH0Y
-	 vudHXmMpOAgRkil4co8+yS+tVooMWoQaEiczK2r5RrJ9ZJIyMknmQOI/mTBwvmNW3clSd
-	 ORF6jWDIDu8qEEY/vrhXyDquw2dtSk6KzbFriuPn3GZN0dn00m+/Tdmfhq0fmU5LJ5yEy
-	 Lj4kOGh0CzJFJvJBh4eZjW/Kw9U2hCiteB8ud/+BJx53megYecnvpgWjebH01uhIuyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053705;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VKqFFpxcXjgVgQotvlFEYTgNQhegoqnWIWSVuG9e9Mw=;
+	b=KG69x/DII4IW20FJHgbpViW0LwEoDZQ3Atb+xwz8p1KFdj4kzgpIs9orNMDw2AJwm9Oa
+	 WtdQooD8DUpMBrBglxDDBfBahFbi8HIi0Xw7UAKNmHbR6wHrPMTFkcBEjrQ7SRRPaDVyp
+	 Db3/4q9+iq77D4VHvhcwVbCA6rbw6RvodVwKlwoRzqNsdFbsayl1EkJ1JlD7iMDhl6QLf
+	 notzj+QRgWWpkhtTeO/XaI0cdNfHT+l2FTreA8vy0kloR3G2tdKk6X23on+23+BYlbVa6
+	 24jVu3UyjQBJDawhJexW7ew4QQGhuGmmrrdP7srbTQagSxmg350VWLqXH+EhnLrXnpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dy0ZGEM9;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTitJbi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC62606A33B
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 19:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC62606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38170606A31A;
+	Wed, 23 Dec 2026 19:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dy0ZGEM9
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b7839816d1so681681c88.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 11:19:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798053564; x=1798658364; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZQoH16w/7VGAok+tYxkRabFMqui2zLT6wj6ULA8FhDM=;
-        b=Dy0ZGEM9qQVncyoCyL2YiWmIWvWtkjzb018u43fdExg9kxc9vWs3ZDJ2a9MbWvy2je
-         7Rxiiu0MWbShjyfK/oCTkYIPbYdy5bN2JX4wfsVxKjn7zD1CYW+FxYkbdon3eFi/qIoM
-         H9EVXNfqLLqoM9thTU5b7w8mKmHCCPEH5ibw6Ube522PMnwrNTJmh8tuZjKjhrRBAO1s
-         c/ccNSwlwdOPkKv+R8OXHk6ba9pQnf7xxAB0znXdbcd01Q5AifH26o/0JHG7v9cdEZRI
-         6vqsKM1qOmLri5OLXovOMA16iDPQ/RsUcAyV/rhSML5UKAlxe7mwEw5Y5bNYKWFeBiAv
-         cHtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798053564; x=1798658364;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZQoH16w/7VGAok+tYxkRabFMqui2zLT6wj6ULA8FhDM=;
-        b=eFjE/sSzSgCzbs6js2Tji55PC9asIuW3AZmeGG3uXGya26V5r9vWyDCFdc1cVFp6Zd
-         WueKXZrVsKpNiwHahzzaxzOEFKZkmytNrg8PVUb5J4MN+8ahJnarsg9FekNH2KXuYsi+
-         xXWI3vPitnJMWlNQ324wBuVAQwrJgg5W59CzHMCNrHdCn6waSHZDZlOJOyE1hMWZhwVs
-         QC529C5akklN8kPVDvQa7WBPDDkgC97J6FcnFuehZRnW/Q2R9wcCxDJ3RtrBrh62R0B0
-         S930p7kxmQF1SEQ643/zr20E6WkZy1xzB9wW+MRkVJ6oZzEW7H4rCw9kGQKhp7y35d/5
-         izeg==
-X-Gm-Message-State: AB4q+uHQOd2Q52/KocLji4QJD922A2ElB2GJ6zXxfqUltQm0Djqq58ym
-	qjvdjtohyA9VAJZmkgpevQBM2WqW9VTIcuXKfbEYnJCeZC4Dh0tsUvuA
-X-Gm-Gg: AZFdTZdJtgpd5IiZqxb0tX4DSTHFNuKPwxN3o/vSW7W36kf10yCDX4vjsAn0H8dkxLN
-	G898fto2h9QBNN4WgJVyp4zVaPldntN9fiIaVk/sQmJG5kmj9BG+L6TuqF2k0Ci0Ouc7EsQ3ThS
-	26EFAIXERKJbhzESGLy1cm5cURwskReTr+e5f4bnTlEJ6qp/82bANDXdNgRn9VjE1raQu6q7nRO
-	d2KxH8tCDORJIOtwOEe4yiQu5+q86B2raTQDwEgoQxbeLCFJW4uvLfOnWEY8T43VLSB2t9U6+xJ
-	28qwqXDwKm0tQXaY6MN4Uxk3QpCPnezMgUym5qLLfgPS9NRF0dciaSoMlwVLMVu9xORoM95pguU
-	iN96Szz1qBtlu0JIlq0wfK4ClhYl2ldla1lfiJinB5aYVUrXD06ta4i4JElYM8j2dv7tqJQ1cKo
-	ZQy9zAcAlziZ/8H6tMg6nX/aQf54bhB8TmsMIORaRm3G/1Vy1XhUOKDnfRHLryn01BSeAK7Tmux
-	ZMj0jVzSv9kfsiBZbKWtFnURj2FTDFd7vg/6SYK6wd8gs8OAR6na+UQQ2B1y2iPRi7h8uxtV2yY
-	PdcpdYvb/RFhR2S2iS7uFn7aapF6KvdUB4oBdnd4T7DMT8EknqgJrZ5n7WPs2TnfCJfsEr3MFKK
-	9KsdicPGUDj6pawR8zNLiUDFU
-X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr8689178eec.12.1798053564109;
-        Wed, 23 Dec 2026 11:19:24 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm13712366eec.0.2026.12.23.11.19.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 11:19:23 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+b3e1928dd33a1bd6@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: mpls: keep transport offsets valid across label changes
-Date: Wed, 23 Dec 2026 11:19:05 -0800
-Message-ID: <20261223191903.2113888-3-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTitJbi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898F31F000D9;
+	Wed, 23 Dec 2026 19:21:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798053704;
+	bh=VKqFFpxcXjgVgQotvlFEYTgNQhegoqnWIWSVuG9e9Mw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FZTitJbiR2LganW/7fZO24hpVECs0T98LpXWKhsNNC9EnZNwbYY7cgBLIiztGiHOT
+	 KOsx9S713PyTyNQCR06l0uJvP8GZdNseGIZJHc4WXTKA2DH/cUbVZpaoj3I1QTdTmW
+	 MkrOsD7Be0QZO9RB5yKhwm+wItBiOHs1Gv3Q2tOw1caLWly8AM5HlSEHEjXqUhUzFP
+	 +3IqkrEgbT2BRL/8uo3goOOHESPNT2paN2hKyRxYRGpiSqe9qECxKtebxn3ws7Vbzk
+	 3QcJLyVcdcbCjjDhUqNWde5N9fR5IdWO/YGCIACcl7Mi8dBqLz7/DRBvcqNfj4WpIF
+	 3W8dGTHuBXwGg==
+Date: Wed, 23 Dec 2026 14:21:42 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, juvazq@linux.microsoft.com,
+	linmq006@gmail.com, gregkh@linuxfoundation.org, kys@microsoft.com,
+	stephen@networkplumber.org, mikelley@microsoft.com,
+	shradhagupta@linux.microsoft.com, parri.andrea@gmail.com,
+	julius@bairaktaris.de
+Subject: Re: [PATCH v2 8/9] net: hv_netvsc: abort primary channel NVSP waits
+ on rescind
+Message-ID: <21e11de1-850e-4fde-aa8c-75d24f51e029-hamza@kernel.org>
+References: <20261222125904.95118-1-ernis@linux.microsoft.com>
+ <20261222125904.95118-9-ernis@linux.microsoft.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,138 +64,222 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222125904.95118-9-ernis@linux.microsoft.com>
 
-skb_mpls_push(), skb_mpls_pop() and mpls_forward() move
-skb->network_header across MPLS label changes without updating a
-transport_header that sat at or before the affected network header.
-Commit 35d2d6e5ac0d ("net: reject a negative TCP header offset in
-qdisc_pkt_len_segs_init()") stopped the negative-offset TCP read there,
-but stale transport offsets still fall behind network_header or
-skb->data and underflow unsigned header-length calculations in non-TCP
-qdisc_pkt_len_segs_init() and skb_gso_network_seglen(). In addition,
-skb_mpls_pop() and mpls_forward() accepted encapsulated GSO skbs even
-though simultaneous tunnel and MPLS GSO is unsupported.
+On Tue, Dec 22, 2026 at 04:58:59AM -0800, Erni Sri Satya Vennela wrote:
+> NVSP negotiation, buffer setup and datapath switching can wait forever
+> if the primary channel is rescinded before the host responds. A waiter
+> holding RTNL can block device removal.
+> 
 
-Align outer transport headers at or before the affected network header
-with its new position while preserving valid later L4 offsets, refresh
-mac_len in skb_mpls_pop(), and reject encapsulated GSO skbs in
-skb_mpls_pop() and mpls_forward() without dropping non-GSO encapsulated
-MPLS packets.
+There is one more wait like this, in netvsc_vf_changed(), right before
+it calls netvsc_switch_datapath():
 
-Fixes: 0189197f4416 ("mpls: Basic routing support")
-Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO")
-Fixes: 8822e270d697 ("net: core: move push MPLS functionality from OvS to core helper")
-Fixes: ed246cee09b9 ("net: core: move pop MPLS functionality from OvS to core helper")
-Cc: stable@vger.kernel.org
-Reported-by: <co+b3e1928dd33a1bd6@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
-v2:
-  - Apply the same transport_header and encapsulated-GSO adjustments in
-    mpls_forward() (Sashiko).
-  - Narrow the encapsulation check in skb_mpls_pop() and mpls_forward()
-    to skb->encapsulation && skb_is_gso(skb) so non-GSO encapsulated MPLS
-    packets are not dropped (Sashiko).
-  - Rebase onto net/main and update the commit message after commit
-    35d2d6e5ac0d ("net: reject a negative TCP header offset in
-    qdisc_pkt_len_segs_init()").
-  - v1: https://lore.kernel.org/netdev/20261011041436.1424222-2-bestswngs@gmail.com/
- net/core/skbuff.c  | 13 +++++++++++++
- net/mpls/af_mpls.c | 12 ++++++++++++
- 2 files changed, 25 insertions(+)
+	if (vf_is_up && !net_device_ctx->vf_alloc) {
+		netdev_info(ndev, "Waiting for the VF association from host\n");
+		wait_for_completion(&net_device_ctx->vf_add);
+	}
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 5562950060c8..82f861f064cb 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -7105,6 +7105,7 @@ int skb_mpls_push(struct sk_buff *skb, __be32 mpls_lse, __be16 mpls_proto,
- 		  int mac_len, bool ethernet)
- {
- 	struct mpls_shim_hdr *lse;
-+	bool trans_update;
- 	int err;
- 
- 	if (unlikely(!eth_p_mpls(mpls_proto)))
-@@ -7123,11 +7124,15 @@ int skb_mpls_push(struct sk_buff *skb, __be32 mpls_lse, __be16 mpls_proto,
- 		skb_set_inner_protocol(skb, skb->protocol);
- 	}
- 
-+	trans_update = skb_transport_header_was_set(skb) &&
-+		       skb->transport_header <= skb->network_header;
- 	skb_push(skb, MPLS_HLEN);
- 	memmove(skb_mac_header(skb) - MPLS_HLEN, skb_mac_header(skb),
- 		mac_len);
- 	skb_reset_mac_header(skb);
- 	skb_set_network_header(skb, mac_len);
-+	if (trans_update)
-+		skb->transport_header = skb->network_header;
- 	skb_reset_mac_len(skb);
- 
- 	lse = mpls_hdr(skb);
-@@ -7162,6 +7167,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
- 	if (unlikely(!eth_p_mpls(skb->protocol)))
- 		return 0;
- 
-+	/* Networking stack does not allow simultaneous Tunnel and MPLS GSO. */
-+	if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-+		return -EINVAL;
-+
- 	err = skb_ensure_writable(skb, mac_len + MPLS_HLEN);
- 	if (unlikely(err))
- 		return err;
-@@ -7173,6 +7182,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
- 	__skb_pull(skb, MPLS_HLEN);
- 	skb_reset_mac_header(skb);
- 	skb_set_network_header(skb, mac_len);
-+	if (skb_transport_header_was_set(skb) &&
-+	    skb->transport_header <= skb->network_header)
-+		skb->transport_header = skb->network_header;
-+	skb_reset_mac_len(skb);
- 
- 	if (ethernet && mac_len >= ETH_HLEN) {
- 		struct ethhdr *hdr;
-diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-index e2e5da8d757b..24f500e4f86b 100644
---- a/net/mpls/af_mpls.c
-+++ b/net/mpls/af_mpls.c
-@@ -400,6 +400,9 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
- 	if (skb->pkt_type != PACKET_HOST)
- 		goto err;
- 
-+	if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-+		goto err;
-+
- 	if ((skb = skb_share_check(skb, GFP_ATOMIC)) == NULL)
- 		goto err;
- 
-@@ -425,6 +428,9 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
- 	/* Pop the label */
- 	skb_pull(skb, sizeof(*hdr));
- 	skb_reset_network_header(skb);
-+	if (skb_transport_header_was_set(skb) &&
-+	    skb->transport_header <= skb->network_header)
-+		skb->transport_header = skb->network_header;
- 
- 	skb_orphan(skb);
- 
-@@ -465,10 +471,16 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
- 		if (!mpls_egress(net, rt, skb, dec))
- 			goto err;
- 	} else {
-+		bool trans_update;
- 		bool bos;
- 		int i;
-+
-+		trans_update = skb_transport_header_was_set(skb) &&
-+			       skb->transport_header <= skb->network_header;
- 		skb_push(skb, new_header_size);
- 		skb_reset_network_header(skb);
-+		if (trans_update)
-+			skb->transport_header = skb->network_header;
- 		/* Push the new labels */
- 		hdr = mpls_hdr(skb);
- 		bos = dec.bos;
--- 
-2.56.1
+A rescind check alone wouldn't be enough here, though. Since, vf_alloc
+is also 0 after the host has taken the VF away, and then the wait only
+ends once the host offers a VF again. So, I would suggest a timeout.
 
+Hamza
+
+> Check for rescind at one-second intervals while waiting for a response.
+> Return -ENODEV on rescind and pass it back from version negotiation.
+> Log the message type without reading the shared packet on abort, and
+> check for rescind before reusing the packet.
+> 
+> On initialization failure, stop callbacks and disable and delete
+> primary NAPI before closing a channel that opened successfully.
+> Export the callback reset helper for modular builds.
+> 
+> Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+> ---
+> Changes in v2:
+> - Stop NVSP version negotiation on -ENODEV and pass the error back.
+> - Pass the message type by value for abort logging.
+> - Check for rescind before reusing the shared NVSP packet for datapath
+>   switching or subchannel setup.
+> ---
+>  drivers/hv/channel.c              |  1 +
+>  drivers/net/hyperv/netvsc.c       | 63 +++++++++++++++++++++++++------
+>  drivers/net/hyperv/rndis_filter.c |  3 ++
+>  3 files changed, 56 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
+> index d7c7aef03..484064014 100644
+> --- a/drivers/hv/channel.c
+> +++ b/drivers/hv/channel.c
+> @@ -1103,6 +1103,7 @@ void vmbus_reset_channel_cb(struct vmbus_channel *channel)
+>  	/* Re-enable tasklet for use on re-open */
+>  	tasklet_enable(&channel->callback_event);
+>  }
+> +EXPORT_SYMBOL_GPL(vmbus_reset_channel_cb);
+>  
+>  static int vmbus_close_internal(struct vmbus_channel *channel)
+>  {
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index d1534a16c..d4f645132 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -31,6 +31,24 @@
+>  
+>  static struct workqueue_struct *netvsc_wq;
+>  
+> +static int netvsc_wait_for_nvsp_response(struct hv_device *device,
+> +					 struct netvsc_device *net_device,
+> +					 u32 msg_type)
+> +{
+> +	struct net_device *ndev = hv_get_drvdata(device);
+> +
+> +	while (!wait_for_completion_timeout(&net_device->channel_init_wait, HZ)) {
+> +		if (READ_ONCE(device->channel->rescind)) {
+> +			netdev_err(ndev,
+> +				   "NVSP message 0x%x aborted, channel rescinded\n",
+> +				   msg_type);
+> +			return -ENODEV;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  /*
+>   * Switch the data path from the synthetic interface to the VF
+>   * interface.
+> @@ -47,6 +65,9 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  	if (!vf)
+>  		net_device_ctx->data_path_is_vf = vf;
+>  
+> +	if (READ_ONCE(dev->channel->rescind))
+> +		return -ENODEV;
+> +
+>  	memset(init_pkt, 0, sizeof(struct nvsp_message));
+>  	init_pkt->hdr.msg_type = NVSP_MSG4_TYPE_SWITCH_DATA_PATH;
+>  	if (vf)
+> @@ -87,7 +108,11 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  		}
+>  	}
+>  
+> -	wait_for_completion(&nv_dev->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(dev, nv_dev,
+> +					    NVSP_MSG4_TYPE_SWITCH_DATA_PATH);
+> +	if (ret)
+> +		return ret;
+> +
+>  	net_device_ctx->data_path_is_vf = vf;
+>  
+>  	return 0;
+> @@ -443,7 +468,10 @@ static int netvsc_init_buf(struct hv_device *device,
+>  		goto cleanup;
+>  	}
+>  
+> -	wait_for_completion(&net_device->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(device, net_device,
+> +					    NVSP_MSG1_TYPE_SEND_RECV_BUF);
+> +	if (ret)
+> +		goto cleanup;
+>  
+>  	/* Check the response */
+>  	resp = &init_packet->msg.v1_msg.send_recv_buf_complete;
+> @@ -549,7 +577,10 @@ static int netvsc_init_buf(struct hv_device *device,
+>  		goto cleanup;
+>  	}
+>  
+> -	wait_for_completion(&net_device->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(device, net_device,
+> +					    NVSP_MSG1_TYPE_SEND_SEND_BUF);
+> +	if (ret)
+> +		goto cleanup;
+>  
+>  	/* Check the response */
+>  	if (init_packet->msg.v1_msg.
+> @@ -623,7 +654,10 @@ static int negotiate_nvsp_ver(struct hv_device *device,
+>  	if (ret != 0)
+>  		return ret;
+>  
+> -	wait_for_completion(&net_device->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(device, net_device,
+> +					    NVSP_MSG_TYPE_INIT);
+> +	if (ret)
+> +		return ret;
+>  
+>  	if (init_packet->msg.init_msg.init_complete.status !=
+>  	    NVSP_STAT_SUCCESS)
+> @@ -674,12 +708,16 @@ static int netvsc_connect_vsp(struct hv_device *device,
+>  	init_packet = &net_device->channel_init_pkt;
+>  
+>  	/* Negotiate the latest NVSP protocol supported */
+> -	for (i = ARRAY_SIZE(ver_list) - 1; i >= 0; i--)
+> -		if (negotiate_nvsp_ver(device, net_device, init_packet,
+> -				       ver_list[i])  == 0) {
+> +	for (i = ARRAY_SIZE(ver_list) - 1; i >= 0; i--) {
+> +		ret = negotiate_nvsp_ver(device, net_device, init_packet,
+> +					 ver_list[i]);
+> +		if (ret == -ENODEV)
+> +			goto cleanup;
+> +		if (!ret) {
+>  			net_device->nvsp_version = ver_list[i];
+>  			break;
+>  		}
+> +	}
+>  
+>  	if (i < 0) {
+>  		ret = -EPROTO;
+> @@ -1799,6 +1837,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>  	struct netvsc_device *net_device;
+>  	struct net_device *ndev = hv_get_drvdata(device);
+>  	struct net_device_context *net_device_ctx = netdev_priv(ndev);
+> +	bool channel_open = false;
+>  
+>  	net_device = alloc_net_device();
+>  	if (!net_device)
+> @@ -1868,6 +1907,8 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>  		goto cleanup;
+>  	}
+>  
+> +	channel_open = true;
+> +
+>  	/* Channel is opened */
+>  	netdev_dbg(ndev, "hv_netvsc channel opened successfully\n");
+>  
+> @@ -1889,14 +1930,14 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>  close:
+>  	RCU_INIT_POINTER(net_device_ctx->nvdev, NULL);
+>  
+> -	/* Now, we can close the channel safely */
+> -	vmbus_close(device->channel);
+> -
+>  cleanup:
+> +	vmbus_reset_channel_cb(device->channel);
+> +	netvsc_napi_disable(&net_device->chan_table[0]);
+>  	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+>  	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+> -	netvsc_napi_disable(&net_device->chan_table[0]);
+>  	netif_napi_del(&net_device->chan_table[0].napi);
+> +	if (channel_open)
+> +		vmbus_close(device->channel);
+>  
+>  cleanup2:
+>  	/*
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index ecd33ccc5..64123b8ec 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+> @@ -1289,6 +1289,9 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  
+>  	ASSERT_RTNL();
+>  
+> +	if (READ_ONCE(hv_dev->channel->rescind))
+> +		return -ENODEV;
+> +
+>  	memset(init_packet, 0, sizeof(struct nvsp_message));
+>  	init_packet->hdr.msg_type = NVSP_MSG5_TYPE_SUBCHANNEL;
+>  	init_packet->msg.v5_msg.subchn_req.op = NVSP_SUBCHANNEL_ALLOCATE;
+> -- 
+> 2.34.1
+> 
