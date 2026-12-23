@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984767;
-	b=od7ofPMLFN3O3zp5TCfes5kHmeTkkDPL4Hksg98dp8PAEXl/IKopf6+HiJplRG8NnyVw
-	 n/MiHTNNItmPBnKNxmu1gl6kNQuWQKQOkgFPYyD3txw0tc81TzY/yJebas81gAIZ+VXlT
-	 731qS1WfQxEShDdDv0Ek/l+/CEFV4wWYucShkN6sfhvN9q/onmOUlCtHJsxm5QakCy6XM
-	 phZlvDKz1ZI/08Lfm6KF71MuE8s+fxLJoUMYfa0GOS/agvUUmlYGXRygVFpTdggodwACB
-	 OMbOjdzaf9KS04Wt3iCwOIDIFrAHavj4lo0j48QZzRW69PLlu5vCC8rOxUJJhcQJe7Q==
+	t=1797984830;
+	b=b4HYgNYRRFjl5+XpBnReO8r40FCDIPMkExc/3y2Kbne8V9irASdVOPW7HxcSbslyd3a0
+	 poNB8jL5tuMPvqUuXdB8bfOSXLJqNUTlkXAuLMZpAixKuj+22sx+8Yx7WI159C84I4o9/
+	 WOmk6cyd787GP+Ef67siVbBLYF5PngEzgQN2Guong1PdP6/8zx7EOmLVIKdUkswhUZvt3
+	 +d67EFGxVcvaUQei9fZ1PhHLHj4rQdPt2PxGxGFED/iZqaUvNPl2v286bs8xG6HTdoO/B
+	 psQcvUQyFkO5lirvxs/FBZhwU2n/562rp8imDUZJhQ6Q6AoG8Jaltz7n1UUZqtzcMRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984767;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uyBdlEDTGn9ZSCcVXXURcOF+vRXIHB9tbVmQyUJNUqE=;
-	b=c0KlWTmvkxy8Q3Y7BnvjKsTVpJ2nTCAKyvfllcnQjxWpW4bkDkdteZy2mhuhfH3a9LM4
-	 G5kIPT8QmAZYqlPhIECo88kO1rEefTaX2Zf/kErWNfjT8mpRX670HQraaiV4PKl4kF1sY
-	 3btwoCo4z8h+ttJHEHfaIho2zzaCDqoKudSYlfK154GXw2pBpStHNOiQI2bqNcIVfmuuS
-	 Im5fskYL3xfzOi4yit2FXIWuFjRKGvEVKtX4b4MV+XFjMH0jgl3cUq5XL6IBg/NDbiq1z
-	 IVg/SH6mCSVGeIVDb8Q4tXcbo+1zHenXvMxXMttgrXywkMphp+d1vMNxFQeqWh7CoWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984830;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=3Rt5NrVgYjjD/1+fQc5U1oBhxHJ5k1tGKe1TSpfx6yU=;
+	b=GlRVSAbZsVre7dH7PGsa9sqmxqzJ1myQza5/a/XABJfIzyKa2BnHSpMtgoxhBRyeClow
+	 1y8HsBCIuennN1s/JhwPVMIznUZA/NchtcYZFyodI8l9YrjC/WWKf8gwPBHbbQx+QJ+kH
+	 nxOoyhFOwyfQKCogiki0200bTZTRcJOW+dchxCTKJTkZolPG9UiTB3oeSYskf69VFfefT
+	 KTUf9aItffnfdzTVbGAfmKIQ+9NWaktl3E3Ga0weykxpNXhNqs6mZ7ue8jAzM0zvO39DL
+	 W0dxPxQiqIN9jxb7fUVqBz/hAlaoOmAdTONLRQQVrFvQf04sLUh4ZoH4+tZUic/wNpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=AC2sO8eW;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="VJtkrD/z";
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DE606A31A;
-	Wed, 23 Dec 2026 00:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0DE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7042606A333
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:13:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7042606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=AC2sO8eW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797984764; bh=ZjmlZNXDiGOysFz3IeQ/l/fSplYbNwFSpC+fgtEr15M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AC2sO8eWLQPpYForbM6h08i/PUnhkhVoG2DtRK+iQ/q79zTBstexv3gzfh4yOzlrB
-	 8zIR7MBQ50CWpePOj6vX8Y9zEfb36PhB3zxVi0dt5+uDS4bDgI5l/6axMAtIUcIndK
-	 UqzJaJJSefucWKr1xFVLTB0V+p8z/SKYLuNS0ro8uEOxyJbkTjfk8CoYf6D6Epgauy
-	 +mI49u6G2VcOW5AEoIR7bmPb95tBLlB3ZU7shAURGWbmLpqAvLVxBCrmmeKfimeXVI
-	 nZNjGT5cuTeyQy9tIYsBHZr1I/fMBS4pkKHjJlcfIxKmB8PsDeUGE9cRdtUYk+8i1V
-	 kkRK50Zxm2bDQ==
-Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id C26A144C0236;
-	Wed, 23 Dec 2026 01:12:43 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jarod Wilson <jarod@redhat.com>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net v2 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
-Date: Wed, 23 Dec 2026 01:12:34 +0100
-Message-ID: <20261223001236.2696968-2-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223001236.2696968-1-acassen@corp.free.fr>
-References: <20261223001236.2696968-1-acassen@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VJtkrD/z
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1899548eec.0
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:13:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797984829; x=1798589629; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3Rt5NrVgYjjD/1+fQc5U1oBhxHJ5k1tGKe1TSpfx6yU=;
+        b=VJtkrD/zZWHME+vgCD/eQYZsOuhJHgowpi7rBIWM/AyKo1ilLnbFVLoKxjmqfK7Mdi
+         7EhcJHOtJmGAjkSDEa9vD0HWwCMfieST+i2bWYIL3Is6gGQI4IZzdlqxAH0icEWznfqI
+         FJTtdrWIVO/YZSoeWEj3V9WOlfcdSWeWqGpX0AkO35nca7R32O7sy92O+qxyPxu88s0R
+         Su2bBEW/tqsSfZ+UJ5iNisRReWPT5IAG/LiaB+V1nZ31tYMJfHZBqPNKIPG+ypM6Owzl
+         J/bumcDSeyA9E2tlXSVF3tmCMDmdwP3czmNqD/he0lj9NyfVrrJyO6zOa24gO4kP/LYn
+         5mvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797984829; x=1798589629;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Rt5NrVgYjjD/1+fQc5U1oBhxHJ5k1tGKe1TSpfx6yU=;
+        b=DCvR/AXK0LOXBduJWO5mUcs4rSFS7HghOsldbf1iZsnYMw1efEJnHqzkXnLgS42XzS
+         haa7vQe9DF/NR5uNuGXLhGpFSB6PXs0l0qHIcILUBxc43dg2Eg1ekJYlZVyOM3Cf/QMF
+         Ot/XKwv5ANBA9TDpUoVExPZ4Y63Q0gHOhpMacMmS1tP6HaQEx+KBwjxbm9dg+uIUWiiS
+         eFoQv21NolBa5Y/KoF54qx2I2GW99UJKJ2W+WXeAPDMMHT25UngixqpyjMu8H+xW4yUy
+         WF6GELVVlUSgKVy5nEM4CbHIhNE8dB37+uTEZGylpYi+A7SZQh3s9A1MC+wFnsRZxgHE
+         38oA==
+X-Gm-Message-State: AB4q+uH8rhm+CBzHI2mRhVXzw1c8/n2VyrgRXy8mRHt13ANDVjvZYOXR
+	Nnwuh9xEBT4Nhyit3QDOvJmTsNJLvX83IFdQx3FEacWXhmaHUbA8ilbDxCuGTl6qUl2Owgqg1g4
+	4hziI0YxG4hctrbbcRdcZ5uptynChcApryxk3jzGZ7C6MN91Y22924sc0AKCrRuX3G9vmNIgYvO
+	ARmBHZkSaN980rMJMI2fYQSgNhPu5ZS8zCyvoyOHuImvah+M5t3CNSL5IGoI2QWq4=
+X-Received: from dybpi9.prod.google.com ([2002:a05:7301:4209:b0:387:c8d:1ab6])
+ (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:3210:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-38b2787ba02mr5379084eec.27.1797984828459;
+ Tue, 22 Dec 2026 16:13:48 -0800 (PST)
+Date: Wed, 23 Dec 2026 00:13:47 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,142 +75,123 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223001347.691421-1-almasrymina@google.com>
+Subject: [PATCH net v2] net: fix skb->unreadable propagation in skb_split()
+ and skb_shift()
+From: Mina Almasry <almasrymina@google.com>
+To: netdev@vger.kernel.org
+Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Josef Bacik <josef@toxicpanda.com>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>
+Content-Type: text/plain; charset="UTF-8"
 
-found while running non-regression tests for TC offload with IPsec
-packet offload. A TC ingress filter that redirects an IPsec decrypted
-packet in software passes it to xmit with the secpath of its RX SA.
-The TX data-path takes any secpath for a crypto offload request. It
-calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
+skb_split() and skb_shift() do not accurately maintain skb->unreadable
+when moving fragments between skbs:
 
-validate_xmit_xfrm() returns a packet that carries an RX SA as it is.
-Skip the IPsec TX handlers for such a packet in the same way. The
-driver then sends the redirected packet without IPsec offload.
+- skb_split_inside_header() moves all fragments out of skb into skb1
+  (leaving skb with nr_frags == 0 and only host-readable linear memory),
+  but leaves skb->unreadable set on skb.
+- skb_split_no_header() unconditionally copies skb->unreadable to skb1
+  even if 0 fragments were moved to skb1 (k == 0), and leaves
+  skb->unreadable set on skb when splitting at skb_headlen(skb) moves
+  all fragments into skb1 (!skb_shinfo(skb)->nr_frags).
+- skb_shift() neither guards against mixing readable and unreadable
+  fragments nor propagates skb->unreadable to a fragmentless tgt, and
+  does not clear skb->unreadable after all fragments are shifted out
+  of skb.
 
-Reproduce with a 2 nodes setup:
-[node1]
-  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
-      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128 \
-      offload packet dev p0 dir in
-  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir in \
-      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel \
-      offload packet dev p0
-  tc qdisc add dev p0 ingress
-  tc filter add dev p0 ingress protocol ip flower skip_hw \
-      dst_ip 198.51.100.50 action mirred egress redirect dev p1
+Leaving skb->unreadable set on a fragmentless skb causes readable linear
+skbs to be erroneously rejected or dropped by paths checking
+skb_frags_readable() (such as validate_xmit_unreadable_skb(), skb_copy(),
+or coalescing), while leaving tgt->unreadable clear or mixing readable
+and unreadable fragments in tgt causes CPU accesses to unreadable
+net_iov fragments or violates the single-source netmem invariant.
 
-[node2]
-  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
-      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128
-  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir out \
-      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel
-  ping -c1 -I 203.0.113.1 198.51.100.50
+Fix all three paths so skb->unreadable accurately tracks whether each
+skb holds unreadable fragments and skb_shift() refuses shifting across
+mismatched readability when tgt is already unreadable or holds existing
+fragments.
 
-On node1, following kernel panic is observed (same result with crypto
-offload with GRO off and a filter that matches the outer ESP packet):
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  #PF: supervisor instruction fetch in kernel mode
-  #PF: error_code(0x0010) - not-present page
-  PGD 0
-  Oops: Oops: 0010 [#1] SMP
-  CPU: 9 UID: 0 PID: 0 Comm: swapper/9 Tainted: G        W           7.4.0-rc6+ #1 PREEMPT(full)
-  Tainted: [W]=WARN
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-  RIP: 0010:0x0
-  Code: Unable to access opcode bytes at 0xffffffffffffffd6.
-  RSP: 0018:ff50426100348460 EFLAGS: 00010206
-  RAX: ff3950b6c9aacc00 RBX: ff3950b6c28c1300 RCX: 00000000ffff74c0
-  RDX: ff3950b71522a038 RSI: ff3950b6c7b8a300 RDI: ff3950b6c28c1300
-  RBP: ff504261003484b0 R08: ff3950b71449d04e R09: 0000000000000010
-  R10: 0000000000000000 R11: ff3950b6c53e7e28 R12: ff3950b6c7b8a300
-  R13: ff50426100348500 R14: ff3950b71522a038 R15: ff3950b6e7288000
-  FS:  0000000000000000(0000) GS:ff3950be618a4000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffffffffffffffd6 CR3: 00000002e723b005 CR4: 0000000000771ef0
-  PKRU: 55555554
-  Call Trace:
-   <IRQ>
-   mlx5e_ipsec_handle_tx_skb+0xe9/0x2e0 [mlx5_core]
-   mlx5e_xmit+0x6d0/0xd80 [mlx5_core]
-   ? mlx5e_tx_skb_update_ts_flags+0x2b/0x60 [mlx5_core]
-   ? validate_xmit_skb+0x284/0x680
-   ? netdev_pick_tx+0x101/0x2e0
-   dev_hard_start_xmit+0x5e/0x1c0
-   sch_direct_xmit+0x157/0x400
-   __dev_queue_xmit+0xf7f/0x1100
-   ? fl_mask_lookup+0x8b/0x1d0
-   ? fib_table_lookup+0x283/0x720
-   dev_queue_xmit+0xb/0x10
-   tcf_dev_queue_xmit+0xd/0x20
-   tcf_mirred_to_dev+0x29b/0x540
-   tcf_mirred_act+0x150/0x740
-   ? __xfrm4_dst_lookup+0x73/0xb0
-   tcf_action_exec+0x7f/0x160
-   fl_classify+0x1e8/0x1f0
-   ? rcu_do_enqueue+0xbe/0x760
-   ? kfree_skbmem+0x69/0x80
-   ? kmem_cache_free+0x2fe/0x3a0
-   ? skb_free_head+0x4d/0x80
-   ? kfree_skbmem+0x69/0x80
-   ? sk_skb_reason_drop+0x59/0x130
-   ? xfrm_output+0x537/0x5a0
-   ? nf_hook_slow+0x40/0xe0
-   ? xfrm4_output+0x52/0x110
-   ? xfrm4_rcv_encap_finish+0x44/0x70
-   tcf_classify+0x161/0x440
-   tc_run+0x95/0xf0
+This issue is theoretical and was found by manual code inspection and
+LLM review; it was not triggered in production. Compile-tested and
+boot-tested with the net_core KUnit test suite; not tested on real
+hardware.
 
-Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+Cc: Stanislav Fomichev <sdf@fomichev.me>
+Signed-off-by: Mina Almasry <almasrymina@google.com>
 ---
- .../net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h    | 5 +++--
- .../net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h  | 7 +++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+v1 -> v2:
+- Propagate skb->unreadable to tgt in skb_shift() when shifting into a
+  fragmentless tgt, and refuse shifting across mismatched readability
+  when tgt is already unreadable or has existing fragments/frag_list
+  (per Sashiko and Paolo Abeni).
+- Drop Stanislav's Acked-by due to the skb_shift() change (keep on Cc).
+- Rebase onto latest net/main.
+- Link to v1: https://lore.kernel.org/netdev/20261211202342.2015074-1-almasrymina@google.com/
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-index 799e67d746a3..19f3304f5611 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-@@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
- #endif
+---
+ net/core/skbuff.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 5562950060c80..5fccbf071dcc1 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4543,6 +4543,7 @@ static inline void skb_split_inside_header(struct sk_buff *skb,
  
- #ifdef CONFIG_MLX5_EN_IPSEC
--	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
-+	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
-+	    mlx5e_ipsec_skb_is_offload(skb)) {
- 		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
- 			return false;
+ 	skb_shinfo(skb1)->nr_frags = skb_shinfo(skb)->nr_frags;
+ 	skb1->unreadable	   = skb->unreadable;
++	skb->unreadable		   = 0;
+ 	skb_shinfo(skb)->nr_frags  = 0;
+ 	skb1->data_len		   = skb->data_len;
+ 	skb1->len		   += skb1->data_len;
+@@ -4591,7 +4592,10 @@ static inline void skb_split_no_header(struct sk_buff *skb,
  	}
-@@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
- #endif
+ 	skb_shinfo(skb1)->nr_frags = k;
  
- #ifdef CONFIG_MLX5_EN_IPSEC
--	if (xfrm_offload(skb))
-+	if (mlx5e_ipsec_skb_is_offload(skb))
- 		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
- #endif
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-index 57aabd5e61ec..abdd67f5191d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-@@ -82,6 +82,13 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
- 	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
+-	skb1->unreadable = skb->unreadable;
++	if (k)
++		skb1->unreadable = skb->unreadable;
++	if (!skb_shinfo(skb)->nr_frags)
++		skb->unreadable = 0;
  }
  
-+/* An IPsec decrypted packet can reach xmit with the secpath of its RX SA */
-+static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
-+{
-+	return xfrm_offload(skb) &&
-+	       xfrm_input_state(skb)->xso.dir != XFRM_DEV_OFFLOAD_IN;
-+}
-+
- void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
- 			       struct mlx5_wqe_eth_seg *eseg);
+ /**
+@@ -4666,6 +4670,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+ 	todo = shiftlen;
+ 	from = 0;
+ 	to = skb_shinfo(tgt)->nr_frags;
++	if (unlikely(tgt->unreadable != skb->unreadable) &&
++	    (tgt->unreadable || to || skb_has_frag_list(tgt)))
++		return 0;
+ 	fragfrom = &skb_shinfo(skb)->frags[from];
  
+ 	/* Actual merge is delayed until the point when we know we can
+@@ -4745,6 +4752,8 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+ 
+ 	/* Ready to "commit" this state change to tgt */
+ 	skb_shinfo(tgt)->nr_frags = to;
++	if (to && skb->unreadable)
++		tgt->unreadable = 1;
+ 
+ 	if (merge >= 0) {
+ 		fragfrom = &skb_shinfo(skb)->frags[0];
+@@ -4759,6 +4768,8 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+ 	while (from < skb_shinfo(skb)->nr_frags)
+ 		skb_shinfo(skb)->frags[to++] = skb_shinfo(skb)->frags[from++];
+ 	skb_shinfo(skb)->nr_frags = to;
++	if (!to && !skb_has_frag_list(skb))
++		skb->unreadable = 0;
+ 
+ onlymerged:
+ 	/* Most likely the tgt won't ever need its checksum anymore, skb on
+
+base-commit: 5a448d46a7ccedc553b3fc549eca75f12437d0a7
 -- 
-2.43.0
+2.98.0.rc2.307.g244b56dba8-goog
 
