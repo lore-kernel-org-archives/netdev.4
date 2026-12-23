@@ -1,85 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064695;
-	b=d8NRjJnj6q79s0LlKtJfGlysmuhPHbHSfNySKOWVKdkxXbldxKSwNf2Eo+y0Yrczhq+g
-	 LY+90XDboxFCgZM3Ppwv3tWQYAzWMGbPiITNo18a4FPlTtfmVOisAQj02C8Cq3UOrPMCh
-	 uQ/KQPW1mcUudmXJQXJ7NEGm5hHjsiWMHyHrDDt7LGRJfTHDWnbb+gAwmuex0OU72m3PU
-	 nwFIH6KgfS/qQu5u99DGwtEHpLQNLnNraStBqzLQne2jbHD+UNXDLCaFTT6Dui71iqdlT
-	 RqcAamyg6mzHnSA4Z8z2GMoFqXnEbK5ujgcKhOrvSecT3NRLXbQGPj71kMY3rntDQlQ==
+	t=1798064934;
+	b=eeRvzrsCWHuFhSlOM6bi2Cf4xd5YcANqskEr376HVaxPEIm/CXt7Qto47rAc87GFRwY8
+	 re/HZsC+WPj3ndtdy43SGFH59CLzyFRGbEOt3PxEgTS9LYsDvMWtvp7zR1f9moY8jZFvS
+	 MZn3DBrQUw7kkfrAXqd2Ry/zSxDZD1nEaudFCeaKNBxN7DWqgIzT9tfzpu7TIC+WKARwa
+	 0X09ntK/P9GKgBqqPkGuE6+kKpVVynwMtpgJR+/7SskqS4LjdYZKdTWC/IRABx43g22+t
+	 7S8RUNQmoxwpAtDwKi0zT4a1lQgHeDPnJSC8ELR6D0f4KkDnDX6qXXJXyqrr/DJTLhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064695;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=G5mp5eZRtYirk8WcIhUhorkUgvXCvp3kI3b930217Yo=;
-	b=R7DGaM6jQWo8rpD5QxqH3Gy7I17uDOFdVCH+HjnhIX7u2SEr//4+o8jEM9GwFToSxrue
-	 jw7VMsgYorIhfk7vy8OiBAoFq76lyYJGxH1K5ZfH5SE1W5AWJDP/958fL/luJNqh1b5B7
-	 rYTQGgdK2Wyig9h+KnnquVf8RuAZCI2UQV37LDJ81syULeNFWsP/5rWXkeyW6RZpdou3l
-	 8JZf8Oa5O/rLMERad7K0mf9kDps7qAW5gg98elsG/YgeW+CHsKnwgdxLQH+O4vDnyF+E1
-	 1/iCAwtFajZY/fQf4bUETpz7rlmMD+fc9DXM15Byq3go9q0opvBuFu7RyIijJEbVxTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064934;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=2+SzcFYzNtLwc2g6RBec5bzXBChrF4Yf7hxfHPqR7Hs=;
+	b=1y/tBpvEhFckifIlqCOfW8osPicJWODabxrKkTvRDb0NNaDp0KfdJ1ROb+EcOyTXt2js
+	 7Hn8QcKPB9R/fAI7S9DU/xZeKMDHU0CW5+9dFt4Lp5ikUPVmDCxw1Ey3HbZRn7wMzcnaG
+	 JvGAp8wtODF+uMGeYh8LlG0jZREY97TFAWVxglBkz28FwAtATfwOXf93NV7+GAg9hUzxJ
+	 +4rgc0R4NzQOmAgCXb7GpOkzUiSkzhvk03Ze9KF3eEur1d9pczrd7yqFYLkdEgxfCDZ/Q
+	 xdG+bXXg19FYXDLgHm8tdPn6Hz+W+NQFxpLsh92oeo+MU74Agl6knHP+mmthSjU2P3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=illinois.edu;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=TaUZvon8;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE7D606A31F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FE7D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-8667f7cff71so800076a34.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 14:24:55 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798064694; x=1798669494;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G5mp5eZRtYirk8WcIhUhorkUgvXCvp3kI3b930217Yo=;
-        b=VmrTzm/xRgaJM74hJGoU5rIR8YpSxQwIy4A0Ksjcx7rgHzrC7ON1Iz21kPBTD0ZFLs
-         jG7Bve7vdNiTV5KPDQDHgkyiYgCFAF2J5Q3MLwpNSzaTNo9jQwLY9Y9gsGqMpJf/H8lo
-         gmx0oc7Z+o1I+OzeTpYmcIZi2vIYyEVlRPXvJ/kPD+OU/6QNm71lTgdJ+TG1yDO/s8v5
-         Bq0USfqpqeYzUnsrwm+wFYlINw9n+B8HzcveXGdqm/IdkEt0B00lT7e2m5QiGqESne8t
-         0C6uOD8oU78nU1Tb0xKmlpxdY7g8mvFiRv6SpaGYmscoBVVCN9idfvIMZHDMpxQR8cW8
-         XCeA==
-X-Forwarded-Encrypted: i=1; AL+hErHFQeGSWUYQLkNgpNjPsKBnGtUMs8d+9xSZd9hjqUcF8byOwXljuSCoatCmYGIOcJgrIPH8kmQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1RumRitlmJel1zmiZusD9VV03iDAETuDsVCKw3jI2IYuYo9bt
-	oqsNUx+i31zrI7KdSTr3PR/MvP+guz9FQRr6pgkE9F85uFRfr6y49PR5pP2CUlZA7gU=
-X-Gm-Gg: AZFdTZf5IS833SSI4CSjJULnNMcmv6vhZqCkUz34/djOcjM8xM0V3kJcEcGvmRpcXlI
-	eAWdcvxZLv027Fv+MWW3F3OX8U9PWtbC5o4Az49u41aGVhXhfqLOrPp9f6js3Pr8HFj28ZnCy3S
-	om/G3fomTjcjX9RndYgc1VIiphwDVByGXTGCs30374aVmCa11UXEIZQyABWdZYpUUjat2a5Rm/G
-	MHaOyissfvkXf25o4HjIGZ/gHM79J/f3aXnIZMi1dm3rdd1egvq4yVpc0fqiG43rkLZSyAUY8Tq
-	9xvk43kWzUZAYkTOiWbzDWPN9hHcgqPqsgC4/WXJYp8s/0V6NDXTG947saSKcWDaJ1FpqbLfCp7
-	r+b+gXeqKYil+U0Vt2Wpm2Y+EjldUEH+YsxOQv+K0lDivd+ronDFFRJcYKvcEIqzTn5kXT0k5eU
-	p1hF66/uXwI4tRPel7u3lLRn8kWCP+qRsgXaGNGLsJ8BGbg2kgFMaukj3iwP7THxymN0ebhIieB
-	T4cs5jlKnoIY+AvKUKlHsRAAxfSCX2istvgjfRHzbQxghy4wqrKxNQdzrLWMgKgsZsXM86CBJ/C
-	tmeJhPJiCuCBFRwecVPA09VlWAbJE99X35pCWFJDDc49llk=
-X-Received: by 2002:a05:6830:410a:b0:866:6ec4:db8f with SMTP id 46e09a7af769-86684002f29mr5775125a34.12.1798064694537;
-        Wed, 23 Dec 2026 14:24:54 -0800 (PST)
-Received: from ise-boba ([2620:0:e00:550a:7c69:4983:8f75:9322])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm12999621a34.9.2026.12.23.14.24.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:24:54 -0800 (PST)
-From: Weidong Wang <weidongw@illinois.edu>
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	hayeswang <hayeswang@realtek.com>,
-	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in generic_ocp_read()
-Date: Wed, 23 Dec 2026 16:24:48 -0600
-Message-ID: <20261223222448.2860298-1-weidongw@illinois.edu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <30ba10f4-a732-44e2-adc1-7e4ab97a3c15@linux.dev>
-References: <30ba10f4-a732-44e2-adc1-7e4ab97a3c15@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1698C606A31A;
+	Wed, 23 Dec 2026 22:28:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1698C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=TaUZvon8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=2+SzcFYzNtLwc2g6RBec5bzXBChrF4Yf7hxfHPqR7Hs=; b=TaUZvon8RNAEEuc9fgXHmGHH6E
+	jCwyCt9bkHL/Yt0txuGseOXM/WYJSvp+WzgvZ0JIaBgtama/p5d6l3FaB3eaqkjbNLrwqMa/Q/hL5
+	DEik2aKfCrBlYvT5Zz5xbWT8np5CowH0+6dG8WaUNbQKI2f1MCxAiTsk1SFQBOR1+sMo=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xgUow-006q0S-BZ; Wed, 23 Dec 2026 23:28:30 +0100
+Date: Wed, 23 Dec 2026 23:28:30 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
+Message-ID: <2ea51831-0b14-477f-a00e-d67efa3c6828@lunn.ch>
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <a73af348-88c4-4943-a1f1-e7e0907d674b@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,20 +73,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a73af348-88c4-4943-a1f1-e7e0907d674b@bootlin.com>
 
-On Wed, Dec 23, 2026 at 09:21:28PM +0000, Vadim Fedorenko wrote:
-> This change covers the case when the amount of transferred data is less
-> than size of allocated buffer. Maybe better copy the real transferred
-> amount of data (ret value of r8152_control_msg())?
+> V2 will be sent when net-next re-opens, in the meantime I was wondering if
+> we should also add a simple test that does :
+> 
+> set values -> down-up -> re-read the values
+> 
+> We've had lots of such issues especially with stmmac, it loses the lpi timer
+> value for example.
+> 
+> Same goes for Pause, overall flipping the admin state of a device seems
+> to be a consistent error cause.
+> 
+> It may very well be acceptable, but that should be documented properly then.
+> 
+> WDYT ?
 
-That works too. get_registers() is only called from generic_ocp_read(),
-which with this patch zeroes the caller's buffer first, so copying only
-ret bytes leaves zeros in the tail, the same result as kzalloc().
 
-I used kzalloc() so that get_registers() does not depend on its caller
-for that. I can switch to memcpy(data, tmp, ret) in v3 if you prefer.
+I don't think i have seen it written down anywhere that down/up should
+retain settings, but it is what i would expect.
 
-Thanks,
-Weidong
+In the past i've done bug driven testing. Whenever a bug is reported,
+i first write a test to demonstrate it, and then fix the bug, and have
+the test show it is fixed.
+
+If you have found issues in stmmac, feel free to write a test to
+demonstrate it.
+
+	Andrew
