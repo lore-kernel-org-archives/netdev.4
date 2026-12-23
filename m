@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044499;
-	b=41pXvhJnYaVaDkVqYKLgnnXjr9s+n3OtzlvhLLxdykGHFxXQ1j8WEsz0xGAmb9rJw4xN
-	 BSNEsrB/qh8VC0aur0l9/c4wBLCXp/JwvkSFo/kJpmsK88xaEZcjTGu+aGK9osf8eQFsi
-	 XpOZGtjUoZqVSwXN52PLsE9anubZabf0tviCshUyYnEDxXOjow98pGpBp+Gs0GOXzEd3V
-	 PF8wdewQFWja9hLCj3rTMNsIP2qMsFz510Iey9V+ZBCqM4TShB8jMHKDBV1ljcoHRnofP
-	 mq0LZoZV0Y0Miqe7p7/+BrSpbyMk6hJsUvVyCXfuxUMzogHxSja7TCo0Nxj1uH9ielw==
+	t=1798044500;
+	b=UPZc+AWrQQ64qfuKWpDRWQ2sn6L5r7Dwikg7HTGT0Y2klUHrjS8jzrEbZyvf3vIRTW6B
+	 QNVRYzZT1jTnsxpKf0NN/S+6w/pDRsVcLnd/jvHom0qTJouDtfZuOc/IJcn/Xt9QBknVB
+	 jlEjhHzZA/DJ5qNRFjfQVDwlcg3+C9hOMRhDfn//njLOGmVcaIvlapcgpBQwnIN25XFOv
+	 BkYLHiUJQ/EEIQkpNaiPsGVahT2+/25/QPghFRhw+9j10lK+JUJmPSNzcy0OOCRjUDUH6
+	 Js8Ev6+6+ArqfG4ndU4J3iTlJsW9CQLazqIRGr4T1Y65tk4XterXikmF0QmxFO/YI4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044500;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+S/sIUYxxde4OmXxynBaHvZzAUNDMsxUR/7w5Z0w7gk=;
-	b=eV7RxmIONXSTvp2IGBIg0PBCwxS3aXqG07NYzJGMtejlrqqFLfuJpuN+4NMmUFYv8JKy
-	 DWIci9Pt6ZZ6wpEXWSvWuHMnsYTmT4WMPft/HnzdXa378qtYVXXrFurBX+MK/2YsXZ2fi
-	 i++OqoqVZgFyRt4z2aIDOWEJb0TETquRev6KSynJD1C+Yb82PCZrdGIf9UzUcglpJX+5a
-	 J3PcIQ3ekG8SsfDz7Zrk5cU8uY7GJSZ/TGD2hb3b6842yzBsdJMOzGAImm06igMMJIUi4
-	 eqkr0SMDGteNK00h9ulBIxAMO1yOjcmyo1tZKXFsE9nB9sjo/puxHFZ8k7aXOyxtFpA==
+	bh=pl/FoGlGAjTIzP7Pmqna6Aa+C2777KBvDt68coYzphw=;
+	b=YnkYX0kujVGEqFD87hDEaEoAGNuqO4+4bsRcAILvxkeatjVwCAcYEtyObRL7AFb5dmVW
+	 8BAmSCf66GUnYHg0D0Ov0Q7OWZOiiAupNnq7JIt5zQfxgl+W5+VZZeJkoBF1vRqChKI3d
+	 h5+msGHY+zp+uW7Ll4QcH37GAcKe34M7J+50l/irjVocO6mJreCjHdJ3noC12hjRuNhkh
+	 b4jauxtZBLGfUmKNW+fO3meDQp+HLXDMLcSs4EHz2+1PJq9SlmJIoZvbSIAAGeY7EDeaq
+	 RAECOSdO/ESeg4QsdOWC85oWilRdIpaRMLGGY/qAnG2r/Xur/eThfxtFRejtjM04B/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v9BuLgsT;
-	arc=none smtp.remote-ip=203.205.221.202
-Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PREc3NUs;
+	arc=none smtp.remote-ip=203.205.221.231
+Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBD8606A333;
-	Wed, 23 Dec 2026 16:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBD8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69641606A33D
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69641606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v9BuLgsT
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PREc3NUs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798044495; bh=+S/sIUYxxde4OmXxynBaHvZzAUNDMsxUR/7w5Z0w7gk=;
+	t=1798044497; bh=pl/FoGlGAjTIzP7Pmqna6Aa+C2777KBvDt68coYzphw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v9BuLgsTxWpXOFK03uT25joMOXtaio7kMeh7XKSOIwbkqMueDsx2p5FOdt8rojwa3
-	 aHuKjfTq2gjXmPLSgxygoQgv/EtFiWUW1MDzrJTf7da47hhd3QHrFGA1FT8M409XjA
-	 CyucRUvZfVnUk7XnizJVOdRIND5DWhtVcI2aXTzk=
+	b=PREc3NUs6fdr7WhJZRJZ98CcG93TEtE/OCSpNQHoaY91yDEbdvl7oB2BnvxV7KG4Z
+	 ykXR4kmgPWZT0JpeTzbMW8zrcEITH5m7LgSm3CXV2vPn+gIjHnA8uAIOKwm6HYZzMT
+	 I5af53RNeMjv3uA/Hd7wjgkkAvhyYw0rUpjZ9TSY=
 Received: from localhost.localdomain ([111.55.9.132])
 	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
 	id C0B8F824; Thu, 24 Dec 2026 00:48:11 +0800
-X-QQ-mid: xmsmtpt1798044493trppkkmcz
-Message-ID: <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
-X-QQ-XMAILINFO: MuagZN7e4fMyJzfvzMO/QinpBfYIYPvuR1a6Y+dmu5a3ifkJd00PvPYNTFvFZu
-	 BHUhXG9St48aQOSisLGTQj0i2yFOJwWOYaoBwS07wGdRaQ7tjBw18PD60VpeKEtp7CEOGnwPlqT3
-	 54w2iCqqhl6pKk1bEw7F9NAUiCBT8soynvVQVD/3D8Q3NNTesbklpo5dEv5kEekKZkTuCFDA+xbY
-	 sdZBeU6NDV1SH+ljFq4Q+XXbAM82C9W/vPXFUT0w9TDknPq8hWPdqDySMta2RtOxfOQZbzaLKPjn
-	 qV1CmiQO80e9/bHS/AroO7LR1x2PNN6Ej0mh9jOFXStZiR6hxx742MHIm6OSL683gFaGdiwf7iEC
-	 HmFhGPn5OSGfUa5ewRftH98qMOnz5isA4NjN3MbOpz82zBYPlBKqB0fdnB+kkPSem5/r9ddq8bI2
-	 6HON3URPTfU4y/uoN0/WRZ1T4ck71K+Z1TJPpiG5b4jzVguO5urHSNBTarwbIzPl9axodc6gHh3N
-	 Sr0GTML9iwpzQjArqPqD75FsWJ5T2PRWQjxEjMD58JVhjkCbqsLXk/giB2yevrGbxb3Hhb/Aahxg
-	 j0WXhW8nKc3mmZsmG1M2yDNRHbvTrbRuK6/egpWDyXwsLOqOiKhUNsbfYKsUmfJqzWo9ElYsWPBH
-	 k4wFjfvUl8vCSdlX/qn9HKZJ8q7I/eEZIVSnEnlzV0oHWRh4QYLp32VRWLippP8UbflV/Qzwx3Fh
-	 H1aja46zlVKIiioebZKT5tR68jpWyCEPhcls9Y692R2CWxUdXanhTDX14L9W2Id4CD+nFMLrKmo/
-	 WV1HYjNcu/AY8rq5jKcDERdBwi8Gq/hMeTQMijKv048CO1NVh1AVwIB2GTiEKf35WNAjPJ2mWYr8
-	 GaiwSzWPANx+BUzDYL8ZmDkp+IAfSPrAthImc7zM1QI6e5bUad4X7USuiOJFFRvJoas6RFBHIRRX
-	 6Ik7i5crGi+0L4r8GCmsoBNKzNNAa+esUrRRTLnUR2R2ARf5Qos2Aa/BQc2NsU9H8kC84bUYR9dO
-	 1J/W9KxGrCgiSOVZq+do6gdr1uZKsYMHfN16SJYcpp0VzFMJFLVpgXkI42PGLAaJmv9OS5lw==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-mid: xmsmtpt1798044495t6ly4ajzb
+Message-ID: <tencent_8C614F1B48675FECE94C65D21742F6C8C408@qq.com>
+X-QQ-XMAILINFO: NwU6Bou9okj/XGqdY7m93omI3enzEhoohYj7v6DepGEFveQiuEN+6jdfK0fM/o
+	 ZgXv9wdEHO6nor6W3t12o8u8+onmu+QSo29CLQFRs3xjgxWKbBP74CTV4eoTE6KW8cp1LgDWafzc
+	 oCdvCIJQsrepK+Jg9rZjiXetGIrPU/BJhrFL2VekAWHKkofRDdKnK09XhupQoAHJ4vuDWFLKhnz6
+	 AXXVNd/wjOVYaxoqqPp0k8UZAP2e0QYrMOCkRzMsGD3xHQCwBP7oS0ZtXyyKcf4KeVNwoRLpHc/2
+	 kiePdtqv9i0knJvc7qwDWuQDNeNQ16h67hsfTHmuHgwn4AzT9h6OY465xAu2Zsd7PRj9KrXd3erf
+	 k7+tlWfwqEWHCFpts2lQouLgwoc05gg8w+u3FGKuN851A59uOwNCr2SItcC0S7ojz8IghD4cuPtC
+	 lN8uQo7yWegZ14SRapfBFUp7AHkn+iiQV38Ql7bddGLZiLO1jw1dUQk4S/CqxbggAQzfzRSOqFKW
+	 LoPMppwVrPeWS/2uNEgIWGFarwoW13Ub8zZxnQi/8PvqK4WhahfGEJE0TXgDnwTguSoXrbPmlahU
+	 jjrLg0ybRu9EhJcnnMBk0iYPmfXg7+E2CbcaJ+4Zpsj5ge+qe0GbbJ2PjvcuuTxGZPlGZy+UxPZU
+	 Wm9S+urbT8UiWVXCZfdx1TswdSk1ixIvh9vtFSCX76XuP3AdMR95V5MQu9GtUDcTdy3O+O7BGkc4
+	 S1XAo2jLvpL1ydMB0HhUXwdSURXEUKitObUryf8NUT1/ujsK0u8pKwUlToAWOSEQ/0SuChR6gFBo
+	 REONXJwbPohq3fkiT8lQueTSF+4J7VswYPNBH0J/hOI+6zUicAscWFvMp8GEaZ7MugpDTvOTxMv7
+	 b3Zz6j1CIZ2vCLEz3rLHpj0BB6Koq4qlu24QNTO1u8sJiibMB9MQKMYLbVfOYS3u2/Up4jtKKZdr
+	 8+BPKZ+py9j3bkob//C7IOC4o6/EtHZkS6ZMxi5sNlS1FzUMfoC4MP/3b1WvXK5gDaAH1VC1tTDR
+	 96c8aLWPUL/RO6if6Z+F//+76pOC9jJ5VE86wQZQ==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
 From: Hang Nan <2122295973@qq.com>
 To: Matthieu Baerts <matttbe@kernel.org>,
 	mptcp@lists.linux.dev
 Cc: netdev@vger.kernel.org,
-	Mat Martineau <martineau@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH net v6 1/4] mptcp: take token lookup references with acquire ordering
-Date: Thu, 24 Dec 2026 00:48:08 +0800
-X-OQ-MSGID: <20261223164811.81548-2-2122295973@qq.com>
+	Mat Martineau <martineau@kernel.org>
+Subject: [PATCH net v6 3/4] mptcp: verify the token slot in mptcp_token_iter_next()
+Date: Thu, 24 Dec 2026 00:48:10 +0800
+X-OQ-MSGID: <20261223164811.81548-4-2122295973@qq.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223164811.81548-1-2122295973@qq.com>
 References: <20261223164811.81548-1-2122295973@qq.com>
@@ -83,73 +82,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mptcp_token_get_sock() and mptcp_token_iter_next() take a reference on a
-socket found on an RCU-protected hash chain and then re-read state to
-decide whether that socket is the one they were looking for.  The
-re-validation is only meaningful if it is ordered after the reference
-acquisition.
+The iterator takes a reference on a socket found on the chain of the slot
+it is walking and then only re-checks net_eq().  A socket that was freed
+and whose memory has been reused by a new msk in the same network
+namespace can pass that check, and the callers in pm_kernel.c and
+mptcp_diag then use mptcp_pm state that has not been initialised yet.
 
-The sockets come from mptcp_prot.slab, which is SLAB_TYPESAFE_BY_RCU, so
-the memory a reader still points at can be freed and reallocated as a new
-mptcp socket while the reader is between the chain walk and the
-increment.  The new owner publishes itself in sk_clone() and
-sock_init_data_uid() with
+The token of a socket on a chain always hashes to the slot being walked,
+and token 0 is never assigned, so re-read the token after the acquisition
+and drop the socket unless it is non-zero and still maps to this slot.
 
-	smp_wmb();
-	refcount_set(&sk->sk_refcnt, ...);
-
-and sets the rest of the socket up only afterwards.  A reader whose
-increment does not carry acquire ordering can have the re-read of
-msk->token and sock_net(sk) satisfied before the increment, that is
-against the old object's contents, while the increment itself succeeds on
-the new one.
-
-refcount_inc_not_zero() has not provided that ordering since
-commit fb041bb7c0a9 ("locking/refcount: Consolidate implementations of
-refcount_t"), which removed the ordering the previous atomic_add_unless()
-based implementation gave; refcount.h names this exact case as the reason
-the acquire variants exist.
-
-commit 5b5d8f351dd9 ("net: restore refcount ordering for lockless socket
-access") restored the ordering for the IPv4/IPv6 established lookups,
-inet_twsk_purge() and bpf_sk_assign().  These two mptcp sites have the
-same shape and are converted as well.  There is no behaviour change on
-strongly ordered CPUs.
-
-Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
 Fixes: 96d890daad05 ("mptcp: add msk interations helper")
-refcount_inc_not_zero_acquire() was added by commit 7f8ceea0c580
-("refcount: provide ops for cases when object's memory can be reused"),
-so stable branches that do not have it cannot take this change.
-
-Cc: stable@vger.kernel.org
 Signed-off-by: Hang Nan <2122295973@qq.com>
 ---
- net/mptcp/token.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/mptcp/token.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/net/mptcp/token.c b/net/mptcp/token.c
-index e0f2823f92ef..3429b43a9f7c 100644
+index 88f0833e92c0..0c19a9301505 100644
 --- a/net/mptcp/token.c
 +++ b/net/mptcp/token.c
-@@ -309,7 +309,7 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
- 		    !net_eq(sock_net(sk), net))
- 			continue;
+@@ -352,6 +352,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+ 	struct mptcp_sock *ret = NULL;
+ 	struct hlist_nulls_node *pos;
+ 	int slot, num = 0;
++	u32 token;
  
--		if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
- 			goto not_found;
- 
- 		if (READ_ONCE(msk->token) != token ||
-@@ -370,7 +370,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
- 			if (num <= *s_num)
+ 	for (slot = *s_slot; slot <= token_mask; *s_num = 0, slot++) {
+ 		struct token_bucket *bucket = &token_hash[slot];
+@@ -374,7 +375,9 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+ 			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
  				continue;
  
--			if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+-			if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
++			token = READ_ONCE(mptcp_sk(sk)->token);
++			if (!token || (token & token_mask) != slot ||
++			    hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
+ 			    !net_eq(sock_net(sk), net)) {
+ 				sock_put(sk);
  				continue;
- 
- 			if (!net_eq(sock_net(sk), net)) {
 -- 
 2.47.3
 
