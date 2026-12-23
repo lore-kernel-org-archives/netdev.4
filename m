@@ -1,107 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052485;
-	b=lyDcBBUIbAiY3ERLcX0mnp+H4GSOuokwBoAk1rrwPAY0JNm081ksHqa0g0tMM6JELUa5
-	 dddb0ZDep/WWHM1VQMnZAwP7wFucXBnfjA6uR0SlFCMiXeoHZeFrWB23PLJajeBA487MR
-	 k1hUm1YAaKsPnB5P5rJ3dy2onmpw13hKDKCpa5dZQbWIRdVKC2bt0EGOJE+9VPNkX77eZ
-	 D3Fu/xJusD7spceZM3pWo60U0uGGWhsGpKo6uUABm2grW8vaPwa3m9rlQDX+yeBVZLXOp
-	 lYcx6o5eldzR0PA5Vzz7y0WVBeC1esedPxy5dSXc9omNiZe9O54grO6of2PTv4DbPwg==
+	t=1798052492;
+	b=h7xp+RAPNhIGc0gLHCkaoQBoyZTsWrCg0cJMOdICO6NXq29zXscUEsk3KZJOc6L0AVkL
+	 XmrSQt2XJivZGSRnpTLUlgB3ih/T6NFmYymQY7QDnA0HIRa72ISAs879WsFZ/PdvuIqaD
+	 H9wVuUe9Aba1OAoN2Rk+Ewln57LljBqKI1/EcDjoOPbbzZ6Aeex7w3X5bO8rloXGEfMP8
+	 8VeXQ8qWzqGR7UmgnUWIisridf1AhW/vF+5/oL7prtziS7hwSdahMLx8lEvpNlrYkoTGF
+	 khM+rJd5r+xskLFtqm9ldxwACcBtmrhySO/7NO9B21AAJZx8cnee/DFFS+tTSD16RUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YN2+PM11DjXdCIo2OYtGtafibZFcPtUHBp2c8waKBh4=;
-	b=oz5NoEMFTEMQvD/qm/oyOdbaMxQLidt+fde53hOQE80gxIxlhTsfd0yZnYlrTKRvapG1
-	 KqK4voij8dbZMtiQq/kVirrdwXGq5t2t94BcEhJyfLBFuZJs7R7x7abWp+WH5kJy6R/46
-	 ih8UKS/pNN8pOOahJc9xQfQ3RvU1tyny68bmlfPFi8Z+OaY+u8HNZQHmMB2thKsCYN2Bj
-	 ZOKLP+rlK8bEXnjU1QWRBxVtozbRNC0lu83m4vmHYeLRzDIKJSHkYSYBRp0F2boNF5cVI
-	 hKlYEI7C2IvX9f/U+Dz8qxYbbiq7I823oken2rq4xZrU4IJjeNe+qbLsftSm4COPTog==
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qnhxg02SmEa2hlBs5YZTVxDmutzqDBtzBQ1JXO9/zB8=;
+	b=iPuUrSV0TWDgVlpaDjt25TeJh7CThWEEf/6GViXmcdgwFidSXAay3aXG0m1WwvEzMOWr
+	 6K9R8Im6QCE2pMs3UAyxp4+TRtDjjcHMipidZcS2T62lGVCD4bUYL0koFvcAGAqN0Hlr7
+	 l9eT31HTt7UDLLm3zaGV8EFGX41xVdYgNy53+QTpsfTxWQrT6uNI2k6gq5cB/6VSvLNY1
+	 kLXvsbxCb2hlOR4CLc5OvzgfrNH9QxuYsjx1mVoMcfJwEu8T33W3S8yw0xpaus3iXcxnn
+	 QaLJuyWxE+xUHGIwS0n8Tfm8fPhgnMCYZ80AgWMXbgacFSUD7Kcd+6KazX86a9Ym8MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=niHGVKJQ;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lMqn2Jp+;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F89606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 19:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F89606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656CC606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 19:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=niHGVKJQ
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso3849659eec.0
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 11:01:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lMqn2Jp+
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f23caebb97so1390380b3a.3
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 11:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798052484; x=1798657284; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YN2+PM11DjXdCIo2OYtGtafibZFcPtUHBp2c8waKBh4=;
-        b=niHGVKJQ7J14h65ni4UKVFq/w+HBVL/tFxKxXG4skGz1JDvJmSqFW0lsS/Z4SopnFV
-         muTiJROxk00dOEYypX3t60QOf4hcMN5nHUAiuHKtVpsRxPa+sxMT5j8glBV617HeNgzQ
-         Szx/ljLfL94hTOAvOlkr56dHst24CFuVB++ujezylVLwq0phElu3W8INnunsrZwMsHo9
-         BkAtPTrYCS+jtaOCz/nvKXpwFzKEUp12PCyCf/O/yQh9vTr2/ogVihE+JllJ08MGIN1i
-         h1EQfguEVEysWcsA75RRUYrcQIJbLvLw3UTDHN42Bh/pUgwpl7Tyd+mtdWEVGyo+e1y5
-         CjRg==
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1798052491; x=1798657291; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qnhxg02SmEa2hlBs5YZTVxDmutzqDBtzBQ1JXO9/zB8=;
+        b=lMqn2Jp+87YlSxlMlp4sVtoN6o0bGGIrMwfLzZ8/vaPuTi0IsrJk5jEJihDsxh9Gwx
+         st3mH1LNgi6oI+9hEwEXXtIxRlYH89DuBpEF27MNoipw7I2EQGmuaqNYtwKwfMXZsL/l
+         3sFsTB8BolH8lY8uc6NrA20XgwlxAXRExMrdehhk7vffR8DvlUColwRkX88d6IQI30ZJ
+         esrpZkatzhb9/J2lHG2TVzfX27CzImIGtULA23u2CJ9sRff2PCwF6h4e06cce4kPbfr0
+         UJwSvme9scU960mwfO2CHieU0xpibZmOHTdGiOKSETXh5Y8dN9bdLfvXcqrnSGOVQVWB
+         QowA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798052484; x=1798657284;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YN2+PM11DjXdCIo2OYtGtafibZFcPtUHBp2c8waKBh4=;
-        b=WnBBbnJrEgRMMyWXUp5O4uivGms6alpD9bjqsRM4y9YhYE6xyemHIKnUcOxwTsm2PU
-         FSBxpNiOOaCPeky8DuAp/fxnXwimuvJ3r5iDBo8R3ahVioS0GvXw7oblYPth8+vVlk3X
-         SJ95oZXZ6eURdc+n2BLsDHsUowLL4dGYYzux0x2gk3tZBF6pc1jz6S0ubcZQgXj6ntHP
-         eUcjInKhDO4EpQnnbzS8xdnw8mtBmLl/8AuXmssfrszbdHTfzTYkDd12Vvqv3dCcJhrR
-         Q+Fi6p3YW21PN7dp9bF/L+o5INfnC+RQ1bnKxlUOZ4pdBfxuQjb7Jd/dBrPql4x2ukCk
-         ZppQ==
-X-Forwarded-Encrypted: i=1; AL+hErEsBBta7pxavEQT3tg+hmg/dQHLqFJSptvA2RVxKwENqlLyguUJ8gsVbr1BX8aQ+mByquCb0/c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsd8ZvXmdU1/Iod+nmaC6DK4F0lBZDFOWjFTK0ZIf4Q9YT9nmK
-	yUqRj8gFe1YqHGvi/WdF8Q+tsxeM/SS1idk0h9EnyXBKHHSHDmkqvfq0
-X-Gm-Gg: AZFdTZdeJmshs+O0xK060BXBujB51zR8IGOButD6uy00xwVAmCcSSErUjqUn87dBzEj
-	Vq/Kjh3xuPmioQ0CP3rbeRbXONQhG3MPJvcNoc84TkcE0l16WnGns7vQvmPVTt/DEOaZahKGNFj
-	u6MiyTo+xWNOlCwK71DPETTthbQJQxJXZKPteYKxm8Hx+6lyBxPgMZIKq4vEID5wn0sHMfua2xv
-	4NvVRT8tLyuEm47zcC1Kb5sn5pwSm+69+C3d36Lcoao1kl9SGa55Xf7ePxT2LkC49jNuyBu+NZM
-	MxyHK0BOUzT6AGrFu7NGJpLEEmRoqaEgEUdfTqsknjlTXtri4BDXpI7dnKUHjXatYN7LwdiP4te
-	dNLLFHoxtLs+AfdBLioRyOQ5qTocidQEt586AMY/U6mfwtXoueBB/Xr5/CLEpHedNdOTJ7xkhy9
-	CBEfagW4zEaf3SsiYalve6MYWx5gM1xqe0usvMmxVYb94U68vKEo/8eB5CCzQ4dng6b2KiLMA2N
-	UytECV34+eeAtvqx+ECEr2RZTydc+SceC+ahoc9yVuP+cDEMSKwh7tl6w40tCh+WIRhHbNbxvKG
-	g1zKgf9KEgQKRKFkjoaCQHUqQcp2PhkfmpOmuRclXxraig8sBt7V5Z95iNv06VC2MZ3wPFeVrVS
-	oEyVvNLZno9URsHwnBMnCSng=
-X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr7978023eec.28.1798052483544;
-        Wed, 23 Dec 2026 11:01:23 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm46015385eec.19.2026.12.23.11.01.18
+        d=1e100.net; s=20260707; t=1798052491; x=1798657291;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qnhxg02SmEa2hlBs5YZTVxDmutzqDBtzBQ1JXO9/zB8=;
+        b=p4KRs+gS44LzRz3gXVVQlpf5kAoteo8gs0dO/X2DMk2rYMQQt4K/4lRCW96pvSuvlk
+         zmCBi/JWXQLzkYSysKCYIfOBLjbiapjnhC/KzJzi5ePA8su9DeXZq2fvnhXDq1g6rctV
+         hiG62OuV17dOa9fHeVNi9T91UOUFRlgHM4ZhsC9LlO20jJk69l7zYdXbKFrti/zOQHLn
+         xRUgAa8mi10Pj3FdvZdptIVv6137dprLrFaRb3rtsEVHICx8S1K+1qzxHBhtoSEE2cm4
+         e0JPvaF/XECEm3NXFIddw5++fRnYOuvaTYnJC7bdQySHo/gtOTb9G+sdiaPFaiXhTV6O
+         Tx1w==
+X-Forwarded-Encrypted: i=1; AL+hErHWa2G3wceEkifbi+ah2ZiT1uvf18kmXs0EJ/nVg16zp18pmAEY2XI359h4wecF+MopMH5hQPc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6Z9Cg0jFaTprZL8RzDsbiBlB/I5EzRkmFuUcFpNQj9gBAiotF
+	+qhLlUyz4Jf/UPvgaKixLONXJSyxa1HHkP89xZEkI9TG/3pAiHdKi72+ytJLeZm4vME=
+X-Gm-Gg: AZFdTZfGl+f2XdrCwfmoP+mW9aPxyhmFTqodeWFKKQ6ibZcH6m8kkMItHoO56TSvETD
+	ZWvIWyKy60ZAzPlnDeZylNHjSnDuX4ST5EaecRTgSHluzhVL3DuwJKhRrPuMN6Vt2PPXWycNRo8
+	jwYBKo6x4uprh/apMX20lALvU9RrQ6y3ULkMAX1IP4Mgbo9nudKQWuNLOIInUceTQiBMUcgmXFK
+	LS1WLuMaE/N0Px0mC5wsvaHXbyJCcv3ZkiJCuoJNnvcmlV53fBblxzNseazESNtW18n591PKKqY
+	AnKK4oVrBXYyfGP/3hSlWTNuBIPkxOANu+BgSWfrhHQhyvy+lDSbU3ZFMBxQwc9sFBp0Cv8RO5A
+	nEaLWvXxaysioEryxZJTf1+bjnz2RyZj/+Sqc0Tk4wPm6CodOSDH2ZaWQ04ru22sg0r0dGTnnuA
+	hV933v3PHsCdQwh9crbAwSLk0WQvqnWxZjj2MprCfJBO/z3tizsSHSi/qr0W/yTF/mt0Ve4cZ0j
+	YCZPjE20gLmvKbR8wWzmgQUKpKBxwd6FXb13go/cfub696/fxrksGp5Hhv3yUehhCq5uqO38ASe
+	mLYWjsL7G2egOzTIYckBA5ILudlWvJureE9IHxiNTdMhBc15DYInwXOtzG7p/AKT
+X-Received: by 2002:a17:90b:39cf:b0:3b9:b4a2:3cb4 with SMTP id 98e67ed59e1d1-3bbbb6b5678mr5702926a91.27.1798052490363;
+        Wed, 23 Dec 2026 11:01:30 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:74::])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm23965906a91.9.2026.12.23.11.01.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 11:01:23 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-Date: Wed, 23 Dec 2026 11:00:51 -0800
-Message-ID: <20261223190050.2063989-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 23 Dec 2026 11:01:29 -0800 (PST)
+Date: Wed, 23 Dec 2026 11:01:28 -0800
+From: Joe Damato <joe@dama.to>
+To: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+	andrew.gospodarek@broadcom.com, davem@davemloft.net,
+	edumazet@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com
+Subject: Re: [PATCH net v3 3/4] bnxt_en: Propagate MRU update errors in queue
+ stop and start
+Message-ID: <aywaiDvG3CNFRVt8@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>, michael.chan@broadcom.com,
+	kuba@kernel.org, andrew+netdev@lunn.ch,
+	andrew.gospodarek@broadcom.com, davem@davemloft.net,
+	edumazet@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com
+References: <20261222081921.2190218-1-pavan.chebbi@broadcom.com>
+ <20261222081921.2190218-4-pavan.chebbi@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,77 +104,137 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222081921.2190218-4-pavan.chebbi@broadcom.com>
 
-smc_cdc_rx_handler() drops lgr->conns_lock after looking up a
-connection, while smc_conn_free() calls smc_buf_unuse() before removing
-the connection from lgr->conns_all. Because smc_conn_free() only holds
-lock_sock() (sk_lock.owned) and smc_cdc_msg_recv() only takes
-sk_lock.slock via bh_lock_sock(), smc_cdc_msg_recv_action() can
-dereference conn->rmb_desc after smc_buf_unuse() returned or freed it.
+On Tue, Dec 22, 2026 at 01:49:20PM +0530, Pavan Chebbi wrote:
+> bnxt_set_vnic_mru_p5() discards the firmware status from VNIC_UPDATE.
+> A failed clamp during queue stop therefore goes unnoticed and the queue
+> is released while firmware may still steer packets to it. A failed
+> restore during queue start brings the queue up with a stale MRU. Both
+> were found by code inspection.
+> 
+> Return the VNIC_UPDATE error and restore the cached MRU if an update
+> fails. Skip VNICs that have no firmware VNIC, and replace
+> bnxt_set_rss_ctx_vnic_mru() with bnxt_set_queue_vnics_mru(), which also
+> covers the driver's VNIC array.
+> 
+> Queue stop still releases the queue when clamping fails, because a
+> caller that is tearing down a memory provider unmaps its buffers as
+> soon as ndo_queue_stop() returns and does not check the result. Log the
+> failure and schedule a reset, which recovers the steering that firmware
+> still has for the released ring.
+> 
+> If an MRU update fails during queue start, use the unwind added by the
+> previous patch.
+> 
+> The cached MRU of the first VNIC can stay non-zero, either because its
+> clamp failed or because the queue is not in its RSS table and the clamp
+> skips it. NAPI then still sees the VNIC as active and may schedule the
+> DIM work after queue stop has cancelled it. Cancel the work again once
+> NAPI is disabled, and mark the accesses to the cached MRU, which NAPI
+> reads without a lock, including the store in bnxt_hwrm_vnic_cfg().
 
-Update conn->freed under sk_lock.slock in smc_conn_free() and
-smc_conn_create(), and skip smc_cdc_msg_recv_action() in
-smc_cdc_msg_recv() when conn->freed is set. Found with LLM-assisted
-review, reproduced over Soft-RoCE (rxe) with a test delay before
-smc_lgr_unregister_conn(), and tested in QEMU with KASAN and lockdep.
+i feel like it would be helpful (for me at least) for the commit message to
+explain what's up the data race annotations included in the patch. seems like
+an important piece of this patch and (unless i missed something) i don't feel
+like it's mentioned in the commit message.
 
-Fixes: a6920d1d130c ("net/smc: handle unregistered buffers")
-Fixes: 69cb7dc0218b ("net/smc: add common buffer size in send and receive buffer descriptors")
-Cc: stable@vger.kernel.org
-Reported-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
-v2:
-  - serialize conn->freed updates under sk_lock.slock and clarify the
-    socket locking and guard scope (Sashiko)
-  - add Fixes: 69cb7dc0218b and rebase onto net
-v1: https://lore.kernel.org/linux-rdma/20261021171256.166870-2-bestswngs@gmail.com/
+> Fixes: b9d2956e869c ("bnxt_en: stop packet flow during bnxt_queue_stop/start")
+> Fixes: 5dacc94c6fe6 ("bnxt_en: Update MRU and RSS table of RSS contexts on queue reset")
+> Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+> ---
+>  drivers/net/ethernet/broadcom/bnxt/bnxt.c | 88 ++++++++++++++---------
+>  1 file changed, 55 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 239db05c169c..33622c924fa7 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -3058,7 +3058,8 @@ static bool bnxt_vnic_is_active(struct bnxt *bp)
+>  {
+>  	struct bnxt_vnic_info *vnic = &bp->vnic_info[0];
+>  
+> -	return vnic->fw_vnic_id != INVALID_HW_RING_ID && vnic->mru > 0;
+> +	return vnic->fw_vnic_id != INVALID_HW_RING_ID &&
+> +	       READ_ONCE(vnic->mru) > 0;
+>  }
+>  
+>  static irqreturn_t bnxt_msix(int irq, void *dev_instance)
+> @@ -7076,7 +7077,7 @@ int bnxt_hwrm_vnic_cfg(struct bnxt *bp, struct bnxt_vnic_info *vnic)
+>  	req->dflt_ring_grp = cpu_to_le16(bp->grp_info[grp_idx].fw_grp_id);
+>  	req->lb_rule = cpu_to_le16(0xffff);
+>  vnic_mru:
+> -	vnic->mru = bp->dev->mtu + VLAN_ETH_HLEN;
+> +	WRITE_ONCE(vnic->mru, bp->dev->mtu + VLAN_ETH_HLEN);
+>  	req->mru = cpu_to_le16(vnic->mru);
+>  
+>  	req->vnic_id = cpu_to_le16(vnic->fw_vnic_id);
+> @@ -11260,9 +11261,11 @@ static bool bnxt_vnic_has_rx_ring(struct bnxt *bp, struct bnxt_vnic_info *vnic,
+>  static int bnxt_set_vnic_mru_p5(struct bnxt *bp, struct bnxt_vnic_info *vnic,
+>  				u16 mru, int rxr_id)
+>  {
+> +	u16 old_mru = vnic->mru;
+>  	int rc;
+>  
+> -	if (!bnxt_vnic_has_rx_ring(bp, vnic, rxr_id))
+> +	if (vnic->fw_vnic_id == INVALID_HW_RING_ID ||
+> +	    !bnxt_vnic_has_rx_ring(bp, vnic, rxr_id))
+>  		return 0;
+>  
+>  	if (mru) {
+> @@ -11274,33 +11277,53 @@ static int bnxt_set_vnic_mru_p5(struct bnxt *bp, struct bnxt_vnic_info *vnic,
+>  		}
+>  		if (rxr_id == vnic->default_rx_ring) {
+>  			rc = bnxt_hwrm_vnic_cfg(bp, vnic);
+> -			if (rc)
+> -				return rc;
+> +			if (rc) {
+> +				netdev_err(bp->dev, "hwrm vnic %u cfg failure rc: %d\n",
+> +					   vnic->vnic_id, rc);
+> +				goto err_mru;
+> +			}
+>  		}
+>  	}
+> -	vnic->mru = mru;
+> -	bnxt_hwrm_vnic_update(bp, vnic,
+> -			      VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
+> +	WRITE_ONCE(vnic->mru, mru);
+> +	rc = bnxt_hwrm_vnic_update(bp, vnic, VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
+> +	if (!rc)
+> +		return 0;
+>  
+> -	return 0;
+> +	netdev_err(bp->dev, "hwrm vnic %u set mru failure rc: %d\n",
+> +		   vnic->vnic_id, rc);
+> +err_mru:
+> +	WRITE_ONCE(vnic->mru, old_mru);
+> +	return rc;
+>  }
+>  
+> -static int bnxt_set_rss_ctx_vnic_mru(struct bnxt *bp, u16 mru, int rxr_id)
+> +static int bnxt_set_queue_vnics_mru(struct bnxt *bp, u16 mru, int rxr_id)
+>  {
+>  	struct ethtool_rxfh_context *ctx;
+>  	unsigned long context;
+> -	int rc;
+> +	int i, rc, err = 0;
+> +
+> +	for (i = 0; i < bp->nr_vnics; i++) {
+> +		rc = bnxt_set_vnic_mru_p5(bp, &bp->vnic_info[i], mru, rxr_id);
+> +		err = err ?: rc;
+> +		/* Stop at the first error when programming, as the caller
+> +		 * unwinds the queue. Keep clamping after an error, as the
+> +		 * queue is released either way.
+> +		 */
 
- net/smc/smc_cdc.c  | 3 ++-
- net/smc/smc_core.c | 4 ++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+if the fw times out (idk if the timeout is propagated up through
+bnxt_set_vnic_mru_p5's return?) does it make sense to keep attempting to
+clamp?
 
-diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-index 32d6d03df321..499a2473b79b 100644
---- a/net/smc/smc_cdc.c
-+++ b/net/smc/smc_cdc.c
-@@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
- {
- 	sock_hold(&smc->sk);
- 	bh_lock_sock(&smc->sk);
--	smc_cdc_msg_recv_action(smc, cdc);
-+	if (!smc->conn.freed)
-+		smc_cdc_msg_recv_action(smc, cdc);
- 	bh_unlock_sock(&smc->sk);
- 	sock_put(&smc->sk); /* no free sk in softirq-context */
- }
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index 747d13adcb7b..b204c5e1ff70 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1285,7 +1285,9 @@ void smc_conn_free(struct smc_connection *conn)
- 		 */
- 		return;
- 
-+	spin_lock_bh(&smc->sk.sk_lock.slock);
- 	conn->freed = 1;
-+	spin_unlock_bh(&smc->sk.sk_lock.slock);
- 	if (!smc_conn_lgr_valid(conn))
- 		/* Connection has already unregistered from
- 		 * link group.
-@@ -2092,7 +2094,9 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
- 	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
- 	if (!conn->lgr->is_smcd)
- 		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
-+	spin_lock_bh(&smc->sk.sk_lock.slock);
- 	conn->freed = 0;
-+	spin_unlock_bh(&smc->sk.sk_lock.slock);
- 	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
- 	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
- 	conn->urg_state = SMC_URG_READ;
+i guess the case i am asking about is: if the FW is hung and a clamp times
+out, then all of the following clamps will each hang one by one.
 
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
--- 
-2.56.1
-
+not sure if the logic should check for the specific error codes (if they are
+even available?) before continuing to clamp.
