@@ -1,72 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989046;
-	b=yyKJz/rfbcV+B9AJijoAXK7X1zIpm7T/KMWVOBNVp3OqFcyxb6VGmBlMk82CS6yeYUoD
-	 wIYVm95Eqo67Ja3b2xaRiKRZB0wQuy6cOiRNkXhpZgX/4LZa2Rx3E1PumY5SHl81JgX27
-	 YeCZs0p2nL0hVxoFWOsrrEzTiH0asLfHDo3m+d8TKjxzGQRoO+amlQGX9ILqAx6bxEOWE
-	 LPntBy6WqDeS7JkwJlFhuFkWq/LEejKDCAQ6NvPmGFqZfzx2hqTRitxv2xreMUFw/WCGa
-	 aqmPp/5UFhPNN/3ZBQWs+96DTFXmoVbk41cev/A6jOvVF2yUJlArBiBQ+FKRvyZT/5w==
+	t=1797989180;
+	b=mPMvnnQlOJUvXV6/b+96TEDF8Ok9+o+j1LKQwIDQp1+Y2agcOozmxG6G9dVaBblvYwwk
+	 f1BNcEf+y+2bNm2skf1OIeQFM6kwgxZs98iCJNA+hjqhjGD7ziPRvctoYdx4+e9JygVFF
+	 wPSLbB197RB8VkXOa1X4EPCd7YWhA0+A5raFAeZVD8QJp4BxLoteef8xJB5rOQP3B3Jis
+	 1Vml8fZlnwU2VtVhf8udzMxC555m3rK8xzUHOze8cW3QY5Zos3boDx9cblYhkgYCAhupE
+	 5nJ+EsXoJ8DcafH9OOXctSCi7yzeunyi/8u0cUvARcrcYAGzc74Sbtvz2UTuHSRhsPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=uuXHcs9xecesG8qjN8nL4uRi+OHBXCA+12s11S3lcXo=;
-	b=Fo8b/5BL6PNAmy4aco9hHFYPZL0l9rSz4yN5/sfgmHcv7bEiZhDaAHwxO6HAtbzwLDlR
-	 0WX394GXfb2gGdj41iyWzyea90j/D9E8YDvkpigd1QCIBl8unZBjpLg4Uqu/ToqUsD/sm
-	 GVZHLuU2UqYNZ4ZNbYCcsBBUwTeB6RCg1/fvnNnH3KO9chPtxlvyTfHMjnnkw0FRPdMtT
-	 Kxh4NbcbwBD/p69lXKuLtMXcoSVetAd2ENAEx7/X/S1kmZB4sOQXk5Nd28lOBabFvW6t6
-	 ZTjhQ9RGOTbJIp1tEXl30S8BmB25cJh+zl66WPKRp5FctxDnsNNDWaQ826CoOaobTlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989180;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KNvj2c0VYn/ZE8ikyya5Ow+0Dqo1u6u3pQcr1bNfDnk=;
+	b=FshFO/lupEFOYdZUyYXOKCDY55I/Ux9sxTHRGOaSiUwcbguE+H+wcTPoAUXu++DbuiLv
+	 cXVAaGidrAlOULEbTUEloYDiXy/u2SiEknQXvivsWnolPamxuuynk1t5TEfzZlOKSamRm
+	 lk7R7lGj2expugJoH2zsHUR7Ye1B2jih41pp+1h6xMHbVwbCXRZLz/ak2rdovc7e3HEez
+	 hsPNB3HndeUJ262+KaQPNOyx4A18EEvppDwqCCtr/M4LOez9FOQNEc5KGR2wz1/yPJWgG
+	 iQ8D8mInRM1rTZJBktrurTNr67h9pOYxKti2iZpmQA3D8VxPEkSA7qkw+mrtaE2ys7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MFadk+Ri;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SOlBto+C;
+	arc=none smtp.remote-ip=95.215.58.231
+Received: from mta1.migadu.com (out-231.mta1.migadu.com [95.215.58.231])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B235C606A31A
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B235C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DDE606A333
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 01:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DDE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MFadk+Ri
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b37620eb73so1456144b6e.1
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 17:24:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797989044; x=1798593844; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uuXHcs9xecesG8qjN8nL4uRi+OHBXCA+12s11S3lcXo=;
-        b=MFadk+Ri7hYlaeLcUcf37egWFCik8I3rvzjeoL8KPvfl+0vht1zEd04RWDUK1XKEgs
-         j/JQkDkpvdoIznwMNf9rDr+Flet5iNK+kON36SzshrKXXM2uKVXGUYI+plBBjTloP28x
-         5JMxrGQwzTM/oCFhNRK3RTBsvOJhfEnEWAOZSOzXoeXzpo5D7uhd0rIr0xSz8utfYVxt
-         mIDu4X4gE4+ga05gzKSaIQjiCyt6Ey7ZtZ7g+s+O0/eff5cpJvBJ/NsIqIGM+rUzbaVq
-         ZVEWB/9LSdAUYr0G4+xXlT1LeHZFEPuccdY3q0/C2xfFowSydQvwE1PN1G1gML39lEk0
-         ue7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797989044; x=1798593844;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uuXHcs9xecesG8qjN8nL4uRi+OHBXCA+12s11S3lcXo=;
-        b=S4GmUzsbSiSp7rdPpX2mi5sxjiwo1jpEMWw+iS7kynHTYJsx4Q6B44zTI+zJ0Jw9b9
-         e+7Ew3F8fB6EAxRX5GY6iYtEyLfCbETdBfJsQtJo2EwbcU1SSvePuuplWSULd2XwlGmT
-         ez0/isD+k1Ldd7ztwwEnf4qF6kHkhLdeHAHkmf3iV2hYKRQCGGz5IE58554jJ04z4vr6
-         1hrTtGlVq8te4ZlYLySGt9KSs/U/01b8cPpexW04+KKXjgpxqoR38B54YBwPYx/t+Z2r
-         gmKDrQlXZrkPXCmIwadh6LuxFXJktnJ3Xodw7I0VuV/QVF9PMLBkWs91tPmrLD0mj5uI
-         MDAg==
-X-Forwarded-Encrypted: i=1; AL+hErGEbF30TGnwIX9wfqI1e2Q8FPAX1hjue8L1Jw5Hza4spd8fTBSfhMulebcAGfrzl+pqbZuEo1c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9h+/YPDs9CumRBFDOFlLaBkovZm90LxyWLOao/Vnf94TzvoO1
-	N2JrgYgB41W3w2M/nZFtWn2oPJhx8nu72YFAXg4qo8pXbnO2/EzME4H6sZTVt/5+6x8pbkeeP2H
-	Ge9x5KVsMtu0rQmMcIrBlkZvROc5Y4A==
-X-Received: from iowa11.prod.google.com ([2002:a05:6602:148b:b0:9ee:3fdf:1dc])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:5195:b0:573:f2e:2c17 with SMTP id 5614622812f47-589a376b30fmr3466981b6e.45.1797989044463;
- Tue, 22 Dec 2026 17:24:04 -0800 (PST)
-Date: Wed, 23 Dec 2026 01:24:03 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SOlBto+C
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JHZAn21W63dvBUV4hLRybDQlIOgc/Q0/Vanug5oGOAc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797989177; v=1; x=1798593977;
+ b=SOlBto+Cd/KhLcCSVhxGVFsBxtYKGaoktJ9NUXLxpZ3IClLwsO6jgF1aqjiDKBOR60Zm5lfB
+ lUODt34XyMcA6iRIMLPZ49Q7SSnbPrFxurUzk3QDe5eh6iO6ikcyFsymhIi65MdqMWb7ilao/PU
+ ZijZRBJ7Q7uAfdE2vWxR4mbw=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id cd39aae00566a2ce;
+	Wed, 23 Dec 2026 01:26:17 +0000
+X-Mizu-Trace-ID: cd39aae00566a2ce
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 23 Dec 2026 09:25:50 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Justin Iurman <justin.iurman@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, andrea.mayer@uniroma2.it, liuhangbin@kylinos.cn
+Subject: Re: [PATCH net v3 2/2] seg6: drop the packet if no outer source
+ address is available
+Message-ID: <aysjHkHR42bmDnR1@fedora>
+References: <20261218160850.12793-1-justin.iurman@gmail.com>
+ <20261218160850.12793-3-justin.iurman@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,58 +65,140 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223012403.3843534-1-zhenwenliang@google.com>
-Subject: [PATCH net] sctp: wake all asoc waiters when the association is freed
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218160850.12793-3-justin.iurman@gmail.com>
 
-Senders blocked in sctp_wait_for_sndbuf() sleep exclusively on
-asoc->wait. When the peer aborts, sctp_cmd_new_state() wakes only one of
-them, and sctp_association_free() then removes the asoc from ep->asocs,
-so the write space wakeups from sctp_wfree() no longer reach it. The
-other senders sleep until a signal arrives.
+Hi Justin,
+On Fri, Dec 18, 2026 at 05:08:50PM +0100, Justin Iurman wrote:
+> When no tunnel source is configured, set_tun_src() ignores the return
+> value of ipv6_dev_get_saddr(). On failure, the source address of the
+> freshly pushed outer header is never written, so the packet is sent
+> with whatever stale bytes were in the skb headroom.
+> 
+> Select the source address before skb_cow_head() and skb_push(), and
+> return the error before pushing the outer headers. The lwtunnel and
+> seg6local callers then drop the packet, while the BPF callers
+> (bpf_lwt_push_encap() with BPF_LWT_ENCAP_SEG6, and bpf_lwt_seg6_action()
+> with End.B6.Encaps) return the error to the program.
+> 
+> As a result, a local sender now gets -EADDRNOTAVAIL from sendmsg() in
+> that case, where the send used to succeed.
+> 
+> Fixes: 6c8702c60b88 ("ipv6: sr: add support for SRH encapsulation and injection with lwtunnels")
+> Signed-off-by: Justin Iurman <justin.iurman@gmail.com>
+> ---
+>  net/ipv6/seg6_iptunnel.c | 31 ++++++++++++++++++++++---------
+>  1 file changed, 22 insertions(+), 9 deletions(-)
+> 
+> diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
+> index 3bc47c5614ff..b00e99c8457a 100644
+> --- a/net/ipv6/seg6_iptunnel.c
+> +++ b/net/ipv6/seg6_iptunnel.c
+> @@ -107,12 +107,13 @@ static int nla_put_srh(struct sk_buff *skb, int attrtype,
+>  	return 0;
+>  }
+>  
+> -static void set_tun_src(struct net *net, struct net_device *dev,
+> -			struct in6_addr *daddr, struct in6_addr *saddr,
+> -			struct in6_addr *route_tunsrc)
+> +static int set_tun_src(struct net *net, struct net_device *dev,
+> +		       struct in6_addr *daddr, struct in6_addr *saddr,
+> +		       struct in6_addr *route_tunsrc)
+>  {
+>  	struct seg6_pernet_data *sdata = seg6_pernet(net);
+>  	struct in6_addr *tun_src;
+> +	int err = 0;
+>  
+>  	/* Priority order to select tunnel source address:
+>  	 *  1. per route source address (if configured)
+> @@ -128,12 +129,14 @@ static void set_tun_src(struct net *net, struct net_device *dev,
+>  		if (!ipv6_addr_any(tun_src)) {
+>  			memcpy(saddr, tun_src, sizeof(struct in6_addr));
+>  		} else {
+> -			ipv6_dev_get_saddr(net, dev, daddr,
+> -					   IPV6_PREFER_SRC_PUBLIC, saddr);
+> +			err = ipv6_dev_get_saddr(net, dev, daddr,
+> +						 IPV6_PREFER_SRC_PUBLIC, saddr);
+>  		}
+>  
+>  		rcu_read_unlock();
+>  	}
+> +
+> +	return err;
+>  }
+>  
+>  /* Compute flowlabel for outer IPv6 header */
+> @@ -164,8 +167,14 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
+>  	struct ipv6hdr *hdr, *inner_hdr;
+>  	struct ipv6_sr_hdr *isrh;
+>  	int hdrlen, tot_len, err;
+> +	struct in6_addr saddr;
+>  	__be32 flowlabel;
+>  
+> +	err = set_tun_src(net, dev, &osrh->segments[osrh->first_segment],
+> +			  &saddr, route_tunsrc);
+> +	if (unlikely(err))
+> +		return err;
+> +
+>  	hdrlen = (osrh->hdrlen + 1) << 3;
+>  	tot_len = hdrlen + sizeof(*hdr);
+>  
+> @@ -213,7 +222,7 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
+>  	isrh->nexthdr = proto;
+>  
+>  	hdr->daddr = isrh->segments[isrh->first_segment];
+> -	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
+> +	hdr->saddr = saddr;
+>  
+>  #ifdef CONFIG_IPV6_SEG6_HMAC
+>  	if (sr_has_hmac(isrh)) {
+> @@ -251,12 +260,18 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
+>  	int hdrlen = ipv6_optlen(osrh);
+>  	int red_tlv_offset, tlv_offset;
+>  	struct ipv6_sr_hdr *isrh;
+> +	struct in6_addr saddr;
+>  	bool skip_srh = false;
+>  	__be32 flowlabel;
+>  	int tot_len, err;
+>  	int red_hdrlen;
+>  	int tlvs_len;
+>  
+> +	err = set_tun_src(net, dev, &osrh->segments[first_seg], &saddr,
+> +			  route_tunsrc);
+> +	if (unlikely(err))
+> +		return err;
+> +
+>  	if (first_seg > 0) {
+>  		red_hdrlen = hdrlen - sizeof(struct in6_addr);
+>  	} else {
+> @@ -300,11 +315,10 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
+>  	 * always comes in the pushed IPv6 header.
+>  	 */
+>  	hdr->daddr = osrh->segments[first_seg];
+> +	hdr->saddr = saddr;
+>  
+>  	if (skip_srh) {
+>  		hdr->nexthdr = proto;
+> -
+> -		set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
+>  		goto out;
+>  	}
+>  
+> @@ -340,7 +354,6 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
+>  
+>  srcaddr:
+>  	isrh->nexthdr = proto;
+> -	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
 
-Wake all waiters in sctp_association_free(), once base.dead is set.
+Nit: The label could be renamed since we have set src addr.
 
-Reproduced on next-20261217 as an unprivileged user: two threads send on
-one association until the send buffer is full, then the peer aborts. One
-send() returns -ESRCH and the other stays blocked (9 of 9 runs). With
-this patch both return (0 of 9).
+>  
+>  #ifdef CONFIG_IPV6_SEG6_HMAC
+>  	if (unlikely(!skip_srh && sr_has_hmac(isrh))) {
+> -- 
+> 2.34.1
+> 
 
-This problem was found with AI-assisted search for siblings of recent
-fixes; I have reviewed the analysis and the patch.
-
-Fixes: 52c35befb69b ("net: sctp: wake up all assocs if sndbuf policy is per socket")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-sctp_wait_for_connect() sleeps on the same queue and gets the same
-wakeup; the reproducer only exercises sctp_wait_for_sndbuf().
-
- net/sctp/associola.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/net/sctp/associola.c b/net/sctp/associola.c
---- a/net/sctp/associola.c
-+++ b/net/sctp/associola.c
-@@ -336,6 +336,13 @@ void sctp_association_free(struct sctp_association *asoc)
- 	 */
- 	asoc->base.dead = true;
- 
-+	/* Waiters in sctp_wait_for_sndbuf() and sctp_wait_for_connect()
-+	 * sleep exclusively on asoc->wait.  The asoc is no longer on
-+	 * ep->asocs, so sctp_write_space() will never reach them: wake
-+	 * them all so they see base.dead.
-+	 */
-+	wake_up_interruptible_all(&asoc->wait);
-+
- 	/* Dispose of any data lying around in the outqueue. */
- 	sctp_outq_free(&asoc->outqueue);
- 
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
