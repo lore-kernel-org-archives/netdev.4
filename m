@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992038;
-	b=md6kBFxcCqJ8H2wYq02UtGMTIQaAD6JT41blY8JdmE6CzuB66MZkzD4ayMv/k+9nU6yM
-	 jIz9dXwQyuy5EZmrXzW1IVMyMEn/3Zk5U4G+f91nn4JltjmJmKndRlViflKPKssWyGpFL
-	 vWC49gANYH48/ELsFPATsr2gKt+sfH9BV1Ikgm6UMnMT+lFtfjsAeEpkLwlpJqCOjZ+7P
-	 8ODwAlAd3sWc/+by5VGGG0O7skrP+Wme7GG0Qzp2YRGM1GXO62xWXrjEiNPfizKhbmYtw
-	 dyqGgpJZZPa8XKvFUGCQCxyhOHxaF3i7vkL8T7B3hB4hxbG87qov1xdmIXDxz633GEQ==
+	t=1797992085;
+	b=tI8rBIguQJ/XMNyHbJSDurOdVnrN+jPA9hrJTjIQ8DNSZbThO3X76cc1dxjp2oOgubpV
+	 1H8tE1NSoViOs40bBxWE10bgqr8resCVDz3QbNMk1BQUXc8OKiF2e9sWx6Krwf/i1qJVB
+	 JpFCX1e09iWaR6w85POK+U26X6Ystj1pqmkjxzrWLpTQyJfSOCu/g4DRry6Gpl297Xwgy
+	 cwL17ACPz/CQKlkiEdE2ALs6N5k/nFgRRK4DW9Rz402a1hVFWZ43CQNNOSu1ElBcz+oDa
+	 KFnFUxEL4e8T+UWiHfL9gfzvrUGOrusIwnNVpDKH9D7TOYB/rv7s3ngpB1kP5AcKxTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=m/vJI8BiHjQEPhCL6G7MXoLeHdt6HfX47RsJiIdAaXc=;
-	b=Jf8CuSaOAEsuT32HpS3AvbN4PdBthozHtGZEertGCh0pnPBXtQR1n5ZBZJINt6cQKX2H
-	 QAY1i8qstJAK1ijMQek8gTbI9BeLFE7qwqoRqd51LIZJzVcz0xowneZhQ+ILGhi3xUYwn
-	 QUC/NVPUdfilq6seHVU5bBTrtR6+de/4JpP208VwGIEldGN4oRnI9py8EcGjdI8LE7sOg
-	 xM5rDhWQMNaxx3GS0Mk7np6ylzG3psRO11iuygYmUdWFJsjDhIAUc683LQ46adJlqskgn
-	 /gJv2NRRHgIiC/XifYEyrydPL+rw6r4BybxWQPMfwR7X1XhPLnYw62i3kWNE9w9/Egw==
+	bh=3tKpYRSOQiq6e7T5I0uTB6QY6gsLTE7AJBwAqi1gXg8=;
+	b=FJ7gPavzNbkaW/0yE/N6oHx62SKDnPizGnjr6f8NWmmeiVDNxsRszC+qGOSVk/cafkir
+	 jE1MzxV/fO5KnrD98gpeuil/bDzQZXgo2Bz4TrBwd0FePsnepptin3OYvPR1JpMHDbzva
+	 vvi0j7rFX4N8v+G9AdrnITQS1GofFZWZNQxMcrsRlrUMeE9qTO/qFTLV/vQvWlnzS5PLI
+	 x7VvSa82sx5aFy+GwzBKsdy70L5iTDiu/W0WCm42mDXccJP5r2qxsJ5mTG7CghdF2NeM5
+	 HRWk/HPhqgUVqgXQLxJfZtZe7cyfsAvZbjHGSgjajlSdPJHFGIYe3nxgt6MapoIRjCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=PUKJrCdx;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+E1TzJE;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0A1606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0A1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F03606A339
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F03606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=PUKJrCdx
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so629563a91.2
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:13:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+E1TzJE
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8d1aec63541so596127b3a.3
+        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 18:14:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797992033; x=1798596833; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m/vJI8BiHjQEPhCL6G7MXoLeHdt6HfX47RsJiIdAaXc=;
-        b=PUKJrCdxJTjHB3dLlZSy1yXhPZd5Nh1JBOejXLpQu2BxO6ZZKfSOcRfVuOcosTd7cJ
-         FuhsY2zN2ht9bucKs5/Raa+luURRRk0uTqp73dmvf+Ly2vFxetcCTxjHqznWLReiFg7w
-         OgAIZUvP5jIUxpUPGQeYGbvZaKLMiIX2vUs8ffE2ZQlxKAmdDdMj2OYO8tZ6xbfqy0sK
-         CnwG20oA2ZeX65Zqn/xvxT8V9JQCuXM3/wzvRjdtq2fltAUjTnMuT3L4fDsrGzHYO4et
-         L3+MIHsbZ26CdmBPTXPvEXJjPvPZTSvPpsxuBlKVyK/4xpVpsy+OT3Z67McPw0f2iuSe
-         s5ng==
+        d=gmail.com; s=20260707; t=1797992085; x=1798596885; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3tKpYRSOQiq6e7T5I0uTB6QY6gsLTE7AJBwAqi1gXg8=;
+        b=i+E1TzJE0JPl5tbxVmgDKjxsuAe7oWw2qOZT2IL7DaPcvolt88NB8pkXRUxTQ6AuYV
+         V8QQTuRx29pzUYar8d8UlI3NNVo5lBaXf5pw+CKDf2vx1xqbCOPIiZj1B3H5oh9++M5M
+         y6HjrRXj84Hkufnqhf4Hi857uoE4/N4hRg7xv3F+rPRlK5CV9b97nBuBez1edQbEvWGJ
+         ydvfk1MCUw4cfaaHjML3QgqW33pyQNBbdQrAFrKvpyFQpu+bFhMfBVvDrG6jmrqMUDWV
+         o/GYXciOwwcRymYObXDlcdWbC9Sdp3WrEMsABk234aC67846Pq3mztIQU2fCuwMIwCWT
+         LQlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797992033; x=1798596833;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797992085; x=1798596885;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=m/vJI8BiHjQEPhCL6G7MXoLeHdt6HfX47RsJiIdAaXc=;
-        b=dHNYVkmzV7RcCrZiN0Ypg+1usz0HHMR6loxcxujjCwbCAXXisEcwnlfWrUxXAAcrR3
-         hr2WnyI6P7mspfF2bjnM638I8LIctn87W3hB6EkGqzTC33bB5rMAUCA0PVIGhJGBmcOF
-         7qqSwdOeJKAU+DD45LSol92T97U8z3pDCPHzyUgESTXzPTPb7Rrrm70d8gjrMP/ipAE5
-         uhd6WaVzGRVgXTGvbVna4h52lDYTizXj6w5Sznuh/8hkBJkvZYXL7lv3W+QvX/AKmYpJ
-         jQYOeim/BT7L8PCvSatKSEAEKnnA6Xllqdzabr/N5VODXQD5gTctEMSntwui9vjDJ/iC
-         ibIg==
-X-Forwarded-Encrypted: i=1; AL+hErGQJeDARPhM5OjC/1dI8SASRt89/zZMcRK+R9kvQP5mgCrTYiAU+Cy7NZUNvoA1bVrFaKUgIyM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnfsyhC+eooj3N0ms3vK67Q6gAkESssQ0rlAaB6NFrFVLURXcf
-	YpPEvlCrQlzQHknifaS3fJ1XEUD8BRuXVeRK8bd+L927IeJM/iANSJYA6YIzlCysiao=
-X-Gm-Gg: AZFdTZeESbhQkSJNOy0ChO/8yntqyXQuAx3n+qVlnLSBGt0LXyGQSSZvczbXKvYAjAT
-	q9dhb6TlzMYTmLmfhGGOVH7grz4zw4oSqKIfco3rd5Y6cNWFerSMaUK3yaiQ70l/6fphm2aQahT
-	W5EVReY7lCAVhC0IWQCA4cvrvXhwWNhhn1Smgtu0rTliL/xbICwrvngjLM1I/Tz23mvzkEBgyCJ
-	bodY6/K6W4YHgHQSu+T948hqySGVEJdiSTTcpZ5+0qEZjJHbAzcLnCskLhnHjdQdnGcIamTF6Dy
-	8LcNe+z+XSgza8MTcIRH3Hd5Wp6H6RSd1zb/Skj/w43WP/UEyG4eDLXMDzuL/qqF82LrQkjFLqB
-	kNwzuNinS+fJbIlI8omLg8OP8ydBlBL5OikQGefUdAVSMAApJUYcMnGZ/1rm1V/uUQiP5ntFeTr
-	yk+a+S2/f9tbApABuSg1zKMg78Ue7H4cafBYoUvyRca7C5kicDlmvA3Ng9fHAyqOM10UuZiILsN
-	aK4Bd7burKN+xoir/4gvlWKjBEXIBlEni8WC72W8yuYp3cjVtLbRokt67O43w841Ul7V8/jkoc9
-	xTmdIi7YNlG/Jsf9lQBjIk2VABRBYB80NPTuH92l6Q6pyN0B7HkHQkSt/eERDw==
-X-Received: by 2002:a17:90b:3c46:b0:3bb:bda3:b33 with SMTP id 98e67ed59e1d1-3bbc4060688mr2781811a91.46.1797992032725;
-        Tue, 22 Dec 2026 18:13:52 -0800 (PST)
-Received: from [192.168.0.226] ([142.179.127.166])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe762eb75sm267633a91.3.2026.12.22.18.13.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 18:13:52 -0800 (PST)
-Message-ID: <155824e5-b740-4fe2-8c5c-bfbfad970405@t0.technology>
-Date: Tue, 22 Dec 2026 19:12:26 -0700
+        bh=3tKpYRSOQiq6e7T5I0uTB6QY6gsLTE7AJBwAqi1gXg8=;
+        b=jj9CWxbu7v6ADnU/CT4hGKvfquNts2GJ41WaVutmBqZG58u6K0nt1fo9msOgjdkhxv
+         AGIosWpQ3YHOocmlNffqR4VnmhH+EC8cJ+2A+mF+ameSLwC8Bo2LrqkqW/H4hN7rWoDA
+         gtKaLqHXt90Pr3BfHarbTTM6vxWf/vM0u8p+zad/qCWfrpbKeBPTkfT/fQ5N0w4y6YW8
+         rstvPJkpMxV/MjfUkB5zS8nDO++gxY4+pzyC64O+mTwvPALAKTIK+KhEFXDoUbo3K/c2
+         QQL3b+CxNkUbw+5vipgxkxVQtco5FDaz7HA/bHfGtz2YJHhL+GKTM3kxLomA+xKjSIIn
+         M6Qw==
+X-Forwarded-Encrypted: i=1; AL+hErFRNv2Y+fQwSP8daRBLjryWEeMf4erg+fsHSl2Zgk29wJA5WY+CsZXtN40SpHTU1Eo/Njdz3JU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7JeRP39tB8Srrn3Yi4J3tyMqHbcEx9d2kIjIERRzXJ9ymYlVw
+	UjRo+wmpLhcoWieNPIHkfPGB5P/KH43Z1ofOta1lL2Yg9rAEXFxySB3a
+X-Gm-Gg: AZFdTZeYiWUsNg5lT7+zHbusDk3iVXcI/uqNer2CchV3pe5BqUeT61GKkN101ANzAPk
+	ir3X8TEYG1OMO6gJtpSIkWNAnSBROVM7RpvC6fTq8ElmcqK9BU7r22mMfjXTxmhBXfP1A4+uP8o
+	oFr+v/mL813F7xfk7gjwuuA/qIrx2HPCZYFloMy5YxlJqx6k6nyA6Or3MpmT7dz6OGCBqOUxAMI
+	lkjQFsK08YxBDWelUpncmpia+I1KWtztQl2A8x/BEpU98t5fCZfPCGeTgwYxHZWCNvXSgopiSPr
+	ppUOtN3WQ6UvaCRrYst3K9IhIUzW3zypOVLFkIktlOGUc6ksDzLlI9CAJ9EGw0WbhiFB1hz2j8c
+	sHO3uDJan3OFdfKa7MZDL3hwJ3isNM0+6aDSw2F6cghNqx3Lubc5aWEzeisktiHwjd7N63zpxpN
+	aUYtij2GGKJ7dLyL8DdCAbFVNtI00j9vzjGHeODUrCTJ/cxWZWNGtVsmNKTvPpbUfCPleEEoJBh
+	hSDcEYbg5LtA4sUu/k6VIDCo6HcTjD7L2Ah07xm3JemSZtAaHqlA61CDDq7ntNnHF0ZFXdMKe6d
+	SOlHecoAEAzFmTZ39w+gsDG8D0ByaMhypnVfVj3ggxr+yQa9zKO7+CppBHtuXlKZX9F9PqB1r70
+	J
+X-Received: by 2002:a17:90b:41:b0:3b9:c48c:d8b8 with SMTP id 98e67ed59e1d1-3bbbadf559dmr3111637a91.0.1797992084580;
+        Tue, 22 Dec 2026 18:14:44 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm9486923b3a.12.2026.12.22.18.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:14:44 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	David Lee <david.lee@trailofbits.com>,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH net] tipc: prevent re-arming node timer after node deletion
+Date: Wed, 23 Dec 2026 10:14:37 +0800
+Message-ID: <20261223021437.1864601-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,60 +104,149 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ice: xsk: fix leak of the Rx buffer array
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Michal Kubiak <michal.kubiak@intel.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>
-References: <20261216231711.8020-2-gsmecher@t0.technology>
- <ayr8goQim7bviVN8@boxer>
-Content-Language: en-US
-From: Graeme Smecher <gsmecher@t0.technology>
-In-Reply-To: <ayr8goQim7bviVN8@boxer>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Maciej,
+tipc_node_check_dest() gets its node from tipc_node_create(), which
+returns an existing or a newly created node with a reference held,
+after tn->node_list_lock has been released.  Before
+tipc_node_check_dest() takes tipc_node_write_lock(n), the node can be
+unlinked from tn->node_list and tn->node_htable by a concurrent
+TIPC_NL_PEER_REMOVE (tipc_nl_peer_rm(), via tipc_node_delete()) or, for
+a node that has been down for longer than NODE_CLEANUP_AFTER, by
+tipc_node_cleanup() from the node timer.
 
-On 2026-12-22 15:41, Maciej Fijalkowski wrote:
-> On Wed, Dec 16, 2026 at 04:17:12PM -0700, Graeme Smecher wrote:
-> Thanks for catching this. The fix is correct, but I would rather remove
-> ice_realloc_rx_xdp_bufs() than fixing it. We have a good clean-up
-> opportunity here.
-> 
-> It is a leftover from before the page pool conversion. Back then,
-> ice_setup_rx_ring() allocated the rx_buf array and ice_free_rx_ring()
-> freed it, so the zero-copy array had to be swapped in and out when a pool
-> was attached or detached; see:
-> 
-> 617f3e1b588c ("ice: xsk: allocate separate memory for XDP SW ring") and
-> 7e753eb675f0 ("ice: Fix DMA mappings leak").
-> 
-> Since 93f53db9f9dc, rx_fqes, which shares a union with xdp_buf, is created
-> in ice_vsi_cfg_rxq() and destroyed in ice_clean_rx_ring(), so there is
-> nothing left to swap with. xdp_buf can simply have the same lifetime:
-> allocate it in the XSK branch of ice_vsi_cfg_rxq() and free it in
-> ice_xsk_clean_rx_ring(). When the queue pair is running,
-> ice_xsk_pool_setup() reconfigures it through ice_qp_dis()/ice_qp_ena()
-> anyway, so it does not need to touch the array at all.
-> 
-> Something like below.
+When tipc_node_check_dest() subsequently acquires tipc_node_write_lock(n),
+it does not verify whether the node was already deleted.  It installs a
+new link (incrementing n->link_cnt from 0 to 1) and calls
+mod_timer(&n->timer, intv) + tipc_node_get(n), leaving an unlisted node
+with an active keepalive timer.  Because the node is no longer on
+tn->node_list, tipc_node_stop() misses it during network namespace
+teardown; after cleanup_net() frees the namespace's net_generic array,
+the orphaned timer fires in tipc_node_timeout() and triggers a
+use-after-free in net_generic().
 
-I agree this is cleaner - it worked on my e810 (including kmemleak). I 
-can send out a v2 tomorrow, but really, this is your code and it seems 
-more accurate for you to take it over (with a Tested-By or Reported-By 
-if you like).
+The race was found by automated analysis of the node deletion paths
+and then reproduced with KASAN on v7.4-rc5+ (d14d00a5fea1).  The test
+kernel carried out-of-tree tracing hooks that were built in but
+disabled at runtime and do not touch net/tipc; reproducing the bug did
+not need delay injection, a helper module, or fault injection.  The
+reproducer sends peer discovery frames over a veth L2 bearer while
+TIPC_NL_PEER_REMOVE runs, in a network namespace that is then torn
+down:
 
-thanks,
-Graeme
+  BUG: KASAN: slab-use-after-free in net_generic+0x13a/0x240
+  Read of size 8 at addr ff110000109408e8 by task swapper/0/0
+  Call Trace:
+   <IRQ>
+   net_generic+0x13a/0x240
+   tipc_node_timeout+0x20a/0xd90
+   call_timer_fn+0x18f/0x550
+   __run_timer_base+0x657/0x920
+   </IRQ>
+  Freed by task 53:
+   kfree+0x13c/0x500
+   net_passive_dec+0xcc/0x2a0
+   cleanup_net+0x9dd/0xa80
+
+Add a deleted flag to struct tipc_node.  It is set under the node write
+lock by tipc_nl_peer_rm() (before the links are cleared), by
+tipc_node_cleanup(), and by tipc_node_delete(), which also covers
+tipc_node_stop().  tipc_node_check_dest() bails out when the flag is
+set, so it neither installs a link on nor re-arms the timer of a node
+that has already been unlinked.
+
+Also use timer_shutdown_sync() instead of timer_delete_sync() in
+tipc_node_delete(), so nothing can re-arm n->timer once the node is
+deleted.  On its own this would leak a node reference: mod_timer() on
+a shut-down timer returns 0, and tipc_node_check_dest() would then take
+a timer reference that is never dropped.  The deleted check runs
+before that mod_timer() call, under the same node lock that
+tipc_node_delete() holds when it sets the flag, which rules this out.
+
+Compile-tested on v7.4-rc5+ (d14d00a5fea1) with CONFIG_TIPC=y, KASAN,
+and W=1 -Werror; the fix itself was not runtime-tested against the
+reproducer or kernel selftests.
+
+Fixes: b34040227be7 ("tipc: add peer removal functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+An earlier patch for the same re-arm, which only switched to
+timer_shutdown_sync(), stalled on the reference leak described above:
+https://lore.kernel.org/netdev/20260714070611.1700456-1-david.lee@trailofbits.com/
+This version adds the deleted flag so tipc_node_check_dest() never
+reaches mod_timer() on a deleted node.
+
+The reproducer (a small C program using a veth pair and raw L2 frames)
+is available on request.
+
+ net/tipc/node.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/net/tipc/node.c b/net/tipc/node.c
+index d066fd95c..11f36781b 100644
+--- a/net/tipc/node.c
++++ b/net/tipc/node.c
+@@ -92,6 +92,7 @@ struct tipc_bclink_entry {
+  * @action_flags: bit mask of different types of node actions
+  * @state: connectivity state vs peer node
+  * @preliminary: a preliminary node or not
++ * @deleted: node has been deleted from node list
+  * @failover_sent: failover sent or not
+  * @sync_point: sequence number where synch/failover is finished
+  * @list: links to adjacent nodes in sorted list of cluster's nodes
+@@ -125,6 +126,7 @@ struct tipc_node {
+ 	struct list_head list;
+ 	int state;
+ 	bool preliminary;
++	bool deleted;
+ 	bool failover_sent;
+ 	u16 sync_point;
+ 	int link_cnt;
+@@ -636,9 +638,12 @@ static void tipc_node_delete_from_list(struct tipc_node *node)
+ static void tipc_node_delete(struct tipc_node *node)
+ {
+ 	trace_tipc_node_delete(node, true, " ");
++	tipc_node_write_lock(node);
++	node->deleted = true;
++	tipc_node_write_unlock_fast(node);
+ 	tipc_node_delete_from_list(node);
+ 
+-	timer_delete_sync(&node->timer);
++	timer_shutdown_sync(&node->timer);
+ 	tipc_node_put(node);
+ }
+ 
+@@ -773,7 +778,9 @@ static bool tipc_node_cleanup(struct tipc_node *peer)
+ 
+ 	tipc_node_write_lock(peer);
+ 
+-	if (!node_is_up(peer) && time_after(jiffies, peer->delete_at)) {
++	if (!peer->deleted && !node_is_up(peer) &&
++	    time_after(jiffies, peer->delete_at)) {
++		peer->deleted = true;
+ 		tipc_node_clear_links(peer);
+ 		tipc_node_delete_from_list(peer);
+ 		deleted = true;
+@@ -1198,6 +1205,8 @@ void tipc_node_check_dest(struct net *net, u32 addr,
+ 		return;
+ 
+ 	tipc_node_write_lock(n);
++	if (unlikely(n->deleted))
++		goto exit;
+ 
+ 	le = &n->links[b->identity];
+ 
+@@ -2315,6 +2324,7 @@ int tipc_nl_peer_rm(struct sk_buff *skb, struct genl_info *info)
+ 		goto err_out;
+ 	}
+ 
++	peer->deleted = true;
+ 	tipc_node_clear_links(peer);
+ 	tipc_node_write_unlock(peer);
+ 	tipc_node_delete(peer);
+
+base-commit: 3c6ab409dff7480e596f2d1e1e5e29bd583e2d26
+-- 
+2.49.0
+
