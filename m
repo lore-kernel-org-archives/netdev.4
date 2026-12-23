@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051529;
-	b=AVqSRwuKHFAhxGEDey2GbOVsT89nZ5GoIlcMiTANObRZAB3hqBr66PkZe3slASbPhTK/
-	 7f+FD0AMZ0u0pAdbOTL86Rcz0tfIZ0z/OPRlPLbM2wOXudSpXgdNsfhtO1UwkVvgILKxM
-	 UKIBJ6h5V55rDa/1eEQZ+/b7uyIh7UKa1DVo9HUH+H0T1uyJERye41q4OVhpOFfgAhNo2
-	 q4Peq//i4ow5q06x10icqjMErHIANpR9jGJLPoIPtJdn5oHPGdrpCJNodLhcH3GatJA/R
-	 52M17JHV6zrQh8krPkG/w6e4Vezm6bkT/Wh6fPZjgK0CoPOSrqHAS2dL83BVcVkzubw==
+	t=1798051603;
+	b=Uy/DC0puSYRbPdJPDPOhD1UxrzFIlAw3ABguYZ4QDmQaHXERObpbv4N0UYg18JPhhWpA
+	 u5l+UvL1sEwxH9dgD7ahi+3CcPNnK74Ntr3P4c+H0sw2odct5Xo4AGOOrNj1lr3J+5bvZ
+	 ActFBQj2XBeUHWVBbxDWS2WGJOcEzDxHu3qM2xx5+Bh4SOyPPAKoG1w7znZMlyGaL7vy7
+	 Ow4NbeHx2n5GDszz4orVF3jAryMJ4VkrcVlGz8mRyoquI62/SSwkfJQAkUgE4lleV1Jc9
+	 g68OomHkcpg93RiPj9IA6MVjxeYj8HlHSM3YTDveMMkoXDgd4ZHE1jEoZxDnelmCkYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051529;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QJuIM4ocqabfgekqzkZEeRijbLuxHahDuBe6GxDOe/I=;
-	b=VG4pcB6vZh3QrARZ4SRGCK4QrW8xd9dydWiRbPMF7emZMfqRJP1jCCSF9H0nXiKH95Ca
-	 HxOmhGIkMibJ1Tf+/UB8CmyX0IwqNM8LWh5nuYHo246GocRjHdjrIwEBORWOsxvTUQL2/
-	 LK945HfosRx8U7NtlwrN8C6fFtID1nNuhRzKY0YvIHD3aZBBxt0WiS4k3BRF2WGxV+LWZ
-	 bhEeU7FxKeSu6H+wWaMoD3hUNnO2/XVVHiovT+HWwGsHyAeR6JzrrR4i10FAHltXUazxK
-	 TjiTQ9Fie0HVKISjQ2J9wWmnUKbeB6DYoYJ1C8AdZIBQD/Irh9FFnZ9dCRfTVjTqmzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051603;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GXVAOYoXPDVU3iaO+phzxpLFYTkWxQY9GEHT+4nLy5w=;
+	b=Yq53kLbqboKNIX8Fy44gaqNoxDVkc6c46Ww2dYNT0P4MVpExli7xyzMbROG5t+jWbQSW
+	 qKrywBPBEnRrOEIm2rWtBwr8wl7OxG70Xp/N0YCLUT4LHbay7yqaPpJKh/NWNxOMVY5gu
+	 /DiOBiOwYRK3tQviCcIGOFlGVcpS74fxQ0E9ZntbCnZkb6yxq+w3mykNkQND5aOTDteUf
+	 glbB/VwApKWXKm2aRLHfp4b1rZoBA59FEMrB6qREp0f3nAs1vNZrEaWKkGg2FpPTMkR06
+	 XF7BDN8gEaiJRO4MHqHGHGDkl6Ntzl5qUx9jHQIT21Wnj7DFF6+swd/6XQjLchpExeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EEkm8pi3;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4msGbsD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB087606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 18:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB087606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635BC606A31A;
+	Wed, 23 Dec 2026 18:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EEkm8pi3
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b970c6b56eso1147912a91.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 10:45:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1798051528; x=1798656328; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QJuIM4ocqabfgekqzkZEeRijbLuxHahDuBe6GxDOe/I=;
-        b=EEkm8pi3WoNMIehFj6pHSn6H0hUokQVIXHvD4MkkiZdMjkKPQMnmaZWw+RuP+ZnAnp
-         KtKlskuN5qbD2uxWEzrOM6QTwLh+T66Uhd7JY6vAS2dOfo8kTs3c+Abms8GZSpEk7aOn
-         unM8QzUwTMH7VREm3Zj0htlVPYRd/V3G/tSnXppGX1kwh+y58fnTBkLxNpCc/BozuAOr
-         JfdMjQxuTUVp1TX2+o5Uo72xXTi/cAEM2wtOOShKGpjiM+mzfWoNid/ZXdfyCndCBSqD
-         eIzzozIg6xbm0XF5/mGzUITzLscGjpnWE5ruD2um/Eo2tSR3sAFwsho5frUriQeWcHoK
-         0yiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798051528; x=1798656328;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=QJuIM4ocqabfgekqzkZEeRijbLuxHahDuBe6GxDOe/I=;
-        b=jAqoNvAqfgCR4F4/92rnxQHi1r8tqEQytKn2ML9k5aDXEFNgLPpJGT27Rx4qDvrGhs
-         FLYOwMh1ZxTs0WgcQ4jZkGIsF3MtfxW9hx0kF8XKG78Zu1l5JQZ5KZF+ovY0AvC15707
-         3qnT3xM0tlQlD1I7ovLI3+CTa5PldpIkdjPba2ukwJQFlWz/gMVEjuO8nBqZ2jPOy6OR
-         pNW/WRewcosGo7dqpv3s634GGkEvBIp6hmcdRwnN/Qoxl8e92Wk5fjuu78DopLi9o3Gu
-         JngXyEZDWQi93M5QOF6hsP1ICJlXA4OM8omcVTM5vg8BfYqRJz5LUXxO6Y44imGua65/
-         MjJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHT2ogalkkfGuIzCe4mg0vPxEwYGa62Eegp/MxMS4opFYMb3CQ5fYpcvKWxHGnL3+H4KxlZSBE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4idjbAmZQF4wOby4cd11bnqX//OQpi0Shcw/tdA0tkqyIUYV6
-	t1Z/H6rftKjsxWgJBRVzziB+1wpWjFAUQcY1p88DiPmTFA5IiMXTQtXQYvHvH2l429c=
-X-Gm-Gg: AZFdTZdx5x7IB+WY7g0VyE6LfISL9DegHH4Mz81l7GjcPb3oXGEmKZnUJuT0wyzQT+7
-	oz9udHHOcdHrU/zfEqQ4uyEH8OeyZAdQQm2R86UjGz1GIIQK7rQFUvxuCRwvivPzC59iphiDE6h
-	/dGy8TO1TlYQu8uxea2QTz+zZInNDiKBFG2BQsVjhY/nIP+6ndsF82NWPmkHSLZw6GxyAO4mW+8
-	oba+/4sAsEw+mX1sZI+3CSFLqIEGknrLflIicr7ZVOeo61SAjq7Ho1JvGkfv0ioM0JvpyTnSghU
-	rfgQ2XM8DNbfRn4yaRhmb9PugsXgUdyzarg3wnBABb9HXViwSuCqaeSxAXNssZYvRI18yaufyw9
-	eDqiB7s7mAEsuGHSNDaVqL9w9wCqKNQxPGCFI+r+mRn+UPSJpdY7RrjPY2UWQTdkLbrUaYJW0ic
-	7A1q4UFrrzbFUl0iV7ITOR8TLS8NyjCH0ROrUoQDuPxGIJ6FDRbkBqRTmayf0B38Ife8RdZ5s9k
-	+V61pGFTlJP/fjKoNDJML1jm+JnhgFaUWx4wbo7AkFv76bRV7PnMUdR4rsWYAG1MelxFXFNESNj
-	yHl+q+yqlTZw+2guQuTpeiZqrqXDd/k9JJpaXLPCFdmLFhzzDNl6t38X5zFD9CZX
-X-Received: by 2002:a17:90b:5110:b0:3b9:9dff:b5e8 with SMTP id 98e67ed59e1d1-3bbbb6b8c81mr5117132a91.48.1798051528140;
-        Wed, 23 Dec 2026 10:45:28 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:5f::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4264993fcsm10322050a12.28.2026.12.23.10.45.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 10:45:27 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:45:26 -0800
-From: Joe Damato <joe@dama.to>
-To: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
-	andrew.gospodarek@broadcom.com, davem@davemloft.net,
-	edumazet@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH net v3 2/4] bnxt_en: Unwind queue start instead of
- closing the device
-Message-ID: <aywWxlLo+WJ+ZyYa@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>, michael.chan@broadcom.com,
-	kuba@kernel.org, andrew+netdev@lunn.ch,
-	andrew.gospodarek@broadcom.com, davem@davemloft.net,
-	edumazet@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com
-References: <20261222081921.2190218-1-pavan.chebbi@broadcom.com>
- <20261222081921.2190218-3-pavan.chebbi@broadcom.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4msGbsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB701F000D9;
+	Wed, 23 Dec 2026 18:46:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798051603;
+	bh=GXVAOYoXPDVU3iaO+phzxpLFYTkWxQY9GEHT+4nLy5w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=W4msGbsDRitFUUmQjqPdwBzvrcelRXhblyLAQhIk7g+lPhNimC4pwDeDfuEasnqgx
+	 WMq83leadPlBzlSKkh8hVQteWie+SNfqSe8zRzKDCq9eXAPIeaohp8alSzW4H1PlWP
+	 7/Si/WReF4EAxG2XG/58B4bXmBqPTgBUE2dTaxbG7RKD0JOFf9BKwm/N0FZuW3XKyK
+	 1Kmm+AxA0Oyle4WN9jGwlL9wtrFEXjMZ7e8+xLZO7UPe/K0XnOEd5vJXyRZ8oOE/+h
+	 Nnq/Mh8ioZ9jp0BDCgD/e2pKWlfvQe0N+roek9nhEX0ne96pZegnTjbqGpdXkZW5yu
+	 5lHKUeIojnAxg==
+Subject: Re: [PATCH] net: stmmac: fix TX ring use-after-free during XDP reload
+From: netdev-bot+sashiko@kernel.org
+To: wen.yang@linux.dev
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ boon.leong.ong@intel.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 18:46:41 +0000
+Message-ID: <179805160193.179043.2164931129194150252@kernel.org>
+In-Reply-To: <20261220194515.141565-1-wen.yang@linux.dev>
+References: <20261220194515.141565-1-wen.yang@linux.dev>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,196 +63,253 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222081921.2190218-3-pavan.chebbi@broadcom.com>
 
-On Tue, Dec 22, 2026 at 01:49:19PM +0530, Pavan Chebbi wrote:
-> If a VNIC update fails at the end of bnxt_queue_start(), the function
-> returns with the new RX ring allocated, NAPI enabled and the doorbell
-> armed. The core then calls ndo_queue_start() again with the old queue
-> memory, without a ndo_queue_stop() in between. The ring is allocated a
-> second time, and napi_enable_locked() hits its BUG_ON() because NAPI is
-> already enabled.
-> 
-> An earlier HWRM failure calls netif_close(), which needs RTNL.
-> netdev_rx_queue_reconfig() holds only the netdev instance lock, so a
-> caller that binds a memory provider, such as devmem bind or io_uring
-> zcrx, hits the RTNL assertion in __dev_close_many().
-> 
-> Release the queue with bnxt_queue_stop() on any failure and return the
-> error, so that the core restarts the saved queue. If the saved queue
-> itself fails to start there is nothing left to restart. Keep the ring
-> memory with the driver, clear the core's copy so that it is freed once,
-> and schedule a reset. The reset closes and reopens the whole device.
-> Until it runs, RX stays clamped on every VNIC that steers to the queue,
-> and with shared rings its TX queue stays stopped.
-> 
-> Post the buffers of the saved queue again before restarting it. It was
-> stopped with its ring partly consumed, while the new hardware ring
-> starts at index 0, so the first completion would not match the
-> expected index.
-> 
-> Enable direct page pool recycling only after the last VNIC update has
-> succeeded, so that releasing a failed new queue does not disable
-> recycling on a pool whose NAPI is running.
-> 
-> Stop the TPH update at the first failed restart. The queue may have no
-> rings until the scheduled reset runs, and restarting another queue would
-> program them into the VNICs.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-a lot going on in one patch
- 
-> Fixes: 5ac066b7b062 ("bnxt_en: Fix queue start to update vnic RSS table")
-> Fixes: 5dacc94c6fe6 ("bnxt_en: Update MRU and RSS table of RSS contexts on queue reset")
-> Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-> Fixes: 325eb217e41f ("bnxt_en: bring back rtnl_lock() in the bnxt_open() path")
-> Fixes: b6197b386677 ("Reapply "bnxt_en: bring back rtnl_lock() in the bnxt_open() path"")
-> Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-> ---
->  drivers/net/ethernet/broadcom/bnxt/bnxt.c | 65 ++++++++++++++++++++---
->  drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 +
->  2 files changed, 60 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 3bc9e9f778c8..239db05c169c 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -14768,7 +14768,7 @@ static void bnxt_tph_update(struct bnxt *bp)
->  		if (err) {
->  			netdev_err(dev, "RX queue restart failed: err=%d\n",
->  				   err);
-> -			continue;
-> +			break;
->  		}
+Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] Before this patch, netif_tx_disable() was the first step in
+  stmmac_xdp_release().
+- [Low] The commit message has typos ('whiile', 'in-flignt') and stray
+  double spaces ('rings whiile', 'the queue').
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same TX-
+  ring use-after-free that the patch fixes in stmmac_xdp_release() is…
+- [High] This problem wasn't introduced by this patch, but
+  stmmac_xdp_set_prog()…
+
+--
+
+net: stmmac: fix TX ring use-after-free during XDP reload
+
+This patch changes the order in stmmac_xdp_release(). netif_tx_disable()
+now runs after NAPI is disabled, the TX hrtimers are cancelled and the IRQs
+are freed. It also adds a synchronize_net() so that in-flight XDP redirects
+finish before the descriptor rings are freed.
+
+> stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
+> still up. It calls netif_tx_disable before stmmac_disable_all_queues,
+> hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
+> or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
+> stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
+> dwmac4_setr_addr()/dwxgmac2_set_addr().
+>
+> Move netif_tx_disable() after NAPI, tx timers and IRQs are stopped,
+> and wait for in-flignt XDP redirects before freeing the rings.
+
+[Severity: Low]
+This isn't a bug, but the commit message has typos ("whiile",
+"in-flignt") and double spaces ("rings  whiile", "the  queue").
+
+stmmac_xdp_xmit() also ignores the TX queue stopped state, so
+netif_tx_disable() does not gate it. The added synchronize_net() only stops
+new redirects for two reasons. First, the only caller,
+stmmac_xdp_set_prog(), clears the redirect target before calling
+stmmac_xdp_release() when the program is removed:
+
+	if (!prog)
+		xdp_features_clear_redirect_target(dev);
+
+Second, the redirect target is not advertised before a program is
+attached.
+
+Could the commit message or a comment mention that this depends on the
+caller?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 296ada1990f90..e538c8ae9de73 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -7268,9 +7268,6 @@ void stmmac_xdp_release(struct net_device *dev)
+>  	struct stmmac_priv *priv = netdev_priv(dev);
+>  	u8 chan;
 >  
->  		irq->tag = tag;
-> @@ -16577,6 +16577,7 @@ static int bnxt_queue_mem_alloc(struct net_device *dev,
->  	clone->rx_sw_agg_prod = 0;
->  	clone->rx_next_cons = 0;
->  	clone->need_head_pool = false;
-> +	clone->saved_queue = false;
->  	clone->rx_page_size = qcfg->rx_page_size;
->  	clone->rx_agg_bmap = NULL;
->  	clone->rx_tpa = NULL;
-> @@ -16658,6 +16659,12 @@ static void bnxt_queue_mem_free(struct net_device *dev, void *qmem)
->  	struct bnxt *bp = netdev_priv(dev);
->  	struct bnxt_ring_struct *ring;
+> -	/* Ensure tx function is not running */
+> -	netif_tx_disable(dev);
+> -
+>  	/* Disable NAPI process */
+>  	stmmac_disable_all_queues(priv);
 >  
-> +	/* A failed start zeroes the clone. Driver has kept that ring
-> +	 * memory and the reset will free it.
-> +	 */
-> +	if (!rxr->page_pool)
-> +		return;
+> @@ -7280,6 +7277,12 @@ void stmmac_xdp_release(struct net_device *dev)
+>  	/* Free the IRQ lines */
+>  	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
+>  
+> +	/* Ensure tx function is not running */
+> +	netif_tx_disable(dev);
+
+[Severity: High]
+netif_tx_disable() now runs after stmmac_disable_all_queues() and the
+hrtimer_cancel() loop. Can stmmac_xmit() arm txtimer again after it has
+been cancelled?
+
+stmmac_xmit() always ends with stmmac_tx_timer_arm(), which checks a
+condition and then acts on it:
+
+stmmac_tx_timer_arm() {
+	...
+	if (unlikely(!napi_is_scheduled(napi))) {
+		if (unlikely(!(hrtimer_active(&tx_q->txtimer))))
+			hrtimer_start(&tx_q->txtimer,
+				      STMMAC_COAL_TIMER(tx_coal_timer),
+				      HRTIMER_MODE_REL);
+	...
+}
+
+One possible interleaving:
+
+CPU1: stmmac_xmit() -> stmmac_tx_timer_arm(), txq lock held
+  napi_is_scheduled(napi) == false
+
+CPU0: stmmac_xdp_release()
+  stmmac_disable_all_queues() -> napi_disable() completes
+  hrtimer_cancel(&tx_q->txtimer) returns, timer not armed yet
+
+CPU1:
+  hrtimer_active(&tx_q->txtimer) == false
+  hrtimer_start(&tx_q->txtimer, ...)
+
+CPU0:
+  netif_tx_disable(dev)
+  synchronize_net()
+
+After this, nothing cancels the timer again. stmmac_xdp_open() then calls
+hrtimer_setup(&tx_q->txtimer, ...) without cancelling it first.
+__hrtimer_setup() memsets the hrtimer while it is still queued in the
+per-CPU hrtimer base.
+
+Could that corrupt the hrtimer rbtree, or trigger "ODEBUG: init active"
+when debugobjects is enabled?
+
+In-flight ndo_xdp_xmit calls can do the same thing. synchronize_net() only
+waits for them after the cancel:
+
+stmmac_xdp_xmit() {
+	...
+	if (flags & XDP_XMIT_FLUSH) {
+		stmmac_flush_tx_descriptors(priv, queue);
+		stmmac_tx_timer_arm(priv, queue);
+	}
+	...
+}
+
+tx_coal_timer defaults to 5000 us and can be as high as 100 ms, so the
+timer can easily still be pending when the reopen runs. On PREEMPT_RT the
+txq lock region is preemptible, which makes the window wider.
+
+The commit message says netif_tx_disable() is moved "after NAPI, tx timers
+and IRQs are stopped". With this race, are the tx timers really stopped at
+that point? Would cancelling the hrtimers after netif_tx_disable() and
+synchronize_net() close the window?
+
 > +
->  	bnxt_free_one_rx_ring_skbs(bp, rxr);
->  	bnxt_free_one_tpa_info(bp, rxr);
->  
-> @@ -16735,6 +16742,8 @@ static void bnxt_copy_rx_ring(struct bnxt *bp,
->  	dst->rx_agg_bmap = src->rx_agg_bmap;
->  }
->  
-> +static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx);
+> +	/* Wait for in-flight XDP redirects */
+> +	synchronize_net();
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does __stmmac_release()
+still use the ordering that this patch fixes here?
+
+__stmmac_release() {
+	...
+	stmmac_disable_all_queues(priv);
+
+	for (chan = 0; chan < priv->plat->tx_queues_to_use; chan++)
+		hrtimer_cancel(&priv->dma_conf.tx_queue[chan].txtimer);
+
+	netif_tx_disable(dev);
+
+	/* Free the IRQ lines */
+	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
+
+	/* Stop TX/RX DMA and clear the descriptors */
+	stmmac_stop_all_dma(priv);
+
+	/* Release and free the Rx/Tx resources */
+	free_dma_desc_resources(priv, &priv->dma_conf);
+	...
+}
+
+It is also called while the netdev stays up, from stmmac_change_mtu(),
+stmmac_reinit_ringparam() (ethtool -G) and stmmac_reinit_queues()
+(ethtool -L).
+
+A TX hard-error IRQ can arrive between netif_tx_disable() and
+stmmac_free_irq(). It runs stmmac_dma_interrupt() or stmmac_msi_intr_tx()
+-> stmmac_tx_err(), which ends with:
+
+	netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, chan));
+
+In stmmac_change_mtu() the real qdisc is still attached and
+dev_deactivate() has not run. Could stmmac_xmit() then write into
+tx_q->dma_tx while it is being freed?
+
+These paths also don't call synchronize_net() or set STMMAC_RESETING. With
+an XDP program attached, the device stays IFF_UP and is still advertised as
+a redirect target. stmmac_xdp_xmit() only checks:
+
+	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
+		return -ENETDOWN;
+
+Can a devmap redirect from a peer device reach stmmac_xdp_xmit_xdpf() on
+priv->dma_conf.tx_queue[].dma_tx after free_dma_desc_resources()? The ring
+pointers are only replaced when __stmmac_open() copies in the new
+dma_conf, so the window would span the whole release/open sequence.
+
 > +
->  static int bnxt_queue_start(struct net_device *dev,
->  			    struct netdev_queue_config *qcfg,
->  			    void *qmem, int idx)
-> @@ -16744,6 +16753,7 @@ static int bnxt_queue_start(struct net_device *dev,
->  	struct bnxt_cp_ring_info *cpr;
->  	struct bnxt_vnic_info *vnic;
->  	struct bnxt_napi *bnapi;
-> +	bool saved;
->  	int i, rc;
->  	u16 mru;
+>  	/* Stop TX/RX DMA channels */
+>  	stmmac_stop_all_dma(priv);
 >  
-> @@ -16766,6 +16776,21 @@ static int bnxt_queue_start(struct net_device *dev,
->  	bnapi = rxr->bnapi;
->  	cpr = &bnapi->cp_ring;
->  
-> +	/* The saved queue was stopped with its ring partly consumed, but the
-> +	 * new hardware ring starts at index 0. Post its buffers again from
-> +	 * index 0, as bnxt_rx_ring_reset() does.
-> +	 */
-> +	if (clone->saved_queue) {
-> +		bnxt_free_one_rx_ring_skbs(bp, rxr);
-> +		rxr->rx_prod = 0;
-> +		rxr->rx_agg_prod = 0;
-> +		rxr->rx_sw_agg_prod = 0;
-> +		rxr->rx_next_cons = 0;
-> +		rc = bnxt_alloc_one_rx_ring(bp, idx);
-> +		if (rc)
-> +			goto err_reset;
-> +	}
 
-i looked at bnxt_rx_ring_reset (as the comment above mentioned it). got me
-wondering if it's worth refactoring the repeated logic above and in
-bnxt_rx_ring_reset into its own helper instead of repeating it?
+[Severity: High]
+This is a pre-existing issue, but what happens if the stmmac_xdp_open()
+after this release fails? stmmac_xdp_set_prog() ignores its return value:
 
->  	/* All rings have been reserved and previously allocated.
->  	 * Reallocating with the same parameters should never fail.
->  	 */
-> @@ -16800,7 +16825,6 @@ static int bnxt_queue_start(struct net_device *dev,
->  			goto err_reset;
->  	}
->  
-> -	bnxt_enable_rx_page_pool(rxr);
->  	napi_enable_locked(&bnapi->napi);
->  	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
->  
-> @@ -16810,21 +16834,47 @@ static int bnxt_queue_start(struct net_device *dev,
->  
->  		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
->  		if (rc)
-> -			return rc;
-> +			goto err_release;
->  	}
-> -	return bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-> +	rc = bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-> +	if (!rc) {
-> +		bnxt_enable_rx_page_pool(rxr);
-> +		return 0;
-> +	}
-> +	goto err_release;
->  
->  err_reset:
-> -	netdev_err(bp->dev, "Unexpected HWRM error during queue start rc: %d\n",
-> -		   rc);
->  	napi_enable_locked(&bnapi->napi);
->  	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
-> -	netif_close(dev);
-> +err_release:
-> +	saved = clone->saved_queue;
-> +	bnxt_queue_stop(dev, qmem, idx);
-> +	if (!saved) {
-> +		netdev_err(bp->dev, "queue %d: start failed rc: %d, released the new queue\n",
-> +			   idx, rc);
-> +		return rc;
-> +	}
-> +	/* The core has no queue left to restart. The ring memory stays with
-> +	 * the driver, so clear the core's copy to have the reset free it
-> +	 * once. Release the buffers now, as a memory provider may unmap them
-> +	 * as soon as this returns, and discard any completion still pending
-> +	 * for them. Enable NAPI again, as the reset disables it.
-> +	 */
-> +	memset(clone, 0, sizeof(*clone));
+stmmac_xdp_set_prog() {
+	...
+	if (if_running && need_update)
+		stmmac_xdp_open(dev);
 
-seems like bnxt_queue_mem_alloc also zeros out the clone. idk. maybe it
-doesn't matter, but it feels like reducing the duplicated code might be good.
+	if (prog)
+		xdp_features_set_redirect_target(dev, true);
 
-> +	bnxt_free_one_rx_ring_skbs(bp, rxr);
-> +	bnapi->in_reset = true;
-> +	rxr->rx_next_cons = 0xffff;
-> +	napi_enable_locked(&bnapi->napi);
-> +	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
-> +	netdev_err(bp->dev, "queue %d: start failed rc: %d, scheduling reset\n",
-> +		   idx, rc);
-> +	bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
->  	return rc;
->  }
+	return 0;
+}
 
-[...]
+alloc_dma_desc_resources(), init_dma_desc_rings() or stmmac_request_irq()
+can fail. When they do, the error paths in stmmac_xdp_open() either free
+the rings again or never reallocate them, and then return.
 
-spent a bunch of time reading this. it's fairly dense (for me) so i probably
-missed something (other than the repeated code nits above), so i suppose:
+__free_dma_tx_desc_resources() does not clear tx_q->dma_tx or
+tx_q->tx_skbuff_dma. NAPI and the IRQs stay torn down, and the device stays
+IFF_UP.
 
-Acked-by: Joe Damato <joe@dama.to>
+If prog != NULL, the redirect target is then advertised and 0 is returned.
+stmmac_xdp_xmit() only checks STMMAC_RESETING. Can a peer devmap redirect
+then reach stmmac_xdp_xmit() -> stmmac_xdp_xmit_xdpf() and write into the
+freed TX ring?
+
+There is a separate problem on the next teardown. A later dev_close(),
+ethtool -G or ethtool -L goes through __stmmac_release() ->
+stmmac_disable_all_queues() -> napi_disable() on NAPIs that are already
+disabled. Wouldn't napi_disable_locked() then loop forever here while rtnl
+is held?
+
+net/core/dev.c:napi_disable_locked() {
+	...
+		while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
+			usleep_range(20, 200);
+			val = READ_ONCE(n->state);
+		}
+	...
+}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220194515.141565-1-wen.yang%40linux.dev
