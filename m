@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029690;
-	b=zdbT6sDb0Y6uQXxQ28nKyEmVdT2EM9oyDHerdq0lC+q3FVI2OtSNVJh1f6f5mDEQqiwE
-	 SsRjzjbiigzZn3KQ20j8xJQVDNHqz2HpHsCaUX4DPwhYmKQg1C3UkNx3qv03M67XYwj5w
-	 5Qnx2wXETO0hWmPZZeDqtwtBCah4GLHxv0bkaEo8bp1iFs2olENkRxuDB8m9Ypl4uHayM
-	 xO9Rz+YvOFUj7Wh7BVE2o5pqlbuzgQJUp2opLzi36fnM++uTBR5rpE0JtarVtQgl25grx
-	 peLQPeIoEDeIZrwGWRqRKHoIpHApA6hZW0MagCr/bl9R0vRvUpOxbeFH9YxAW7oWr1A==
+	t=1798030562;
+	b=YwiI+3HHKaHOnzl7tGN/vr6ifx8gOFToBU6IipsIycN3dsKPiB6+tk+Iai4HbwKcSutI
+	 uWl+QCKVs2UPC/D5cAZLKpuy5FxBZm24SB8yNOCoRLg9J+E1M8UyApEhUvpWIX7pIzTnn
+	 qyPowePbYOj6T0aZh7/LXj7L6TIKmF4sa+RXcRXJPAEb2gCMRFnv+gunRYZEoPWN2Bqmg
+	 CNURD7SI0efRqSCXUJ0vvAbRik6Ax0AswFaVj9YzfJhvgiL1jCJ/3YaYQB8iMXZ2jTlcA
+	 pHbeFaytypYvr11PNzHMr119YhXopqmAZciyPIyWfhyJzjyx4YAHIrUbO0IQKlJiPEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029690;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=GqarOOOsGLfxoDe9zO9lUHp4RsN1XxF7zj1T6keA3sU=;
-	b=5YryPXPWUirB9wcPS/75z7fp9crsZHpRMSW4PoCBOWh7InVP3BCJYBsoVEMI/bdsRox0
-	 rJtApjL5DpXTSbzgQrNmP2MLia/2vDxN2K05Gl44sUCqNggJ/v732pyNfAx5MnyV1f5EP
-	 a6feLdHYwKjCVxMbM2lWVcZOY5uZS2vKJD367gGyqKDEvXkp4DaitSBv08S9i6Icpknju
-	 Ot6NTQeHXGtKuW7On2XciYn4kwbqgIDsnNJt0ph5X51F4QYiqT7ghEhx/qMP7uAz7lxjM
-	 xKOIloFFZ4P81KMZiIm8ijRscYVB5nw55xdWEFpomWwcbNzml/A9m43oo4IdJE/rU6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030562;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/cMQxeyy/DQRMzaJpjqTL/+4bgPSqWSNxA2vh7/F6wk=;
+	b=myJjw95Jmy9s1ta0oI77K1Nr82R9G+78NYVZpjB6EEm+kVcFCkCh4jMH8GOZX7+hAL6Y
+	 3cCGIanDbYZzifk/lfwW6k8c3FSE6oW9KbafLDg0FZYNqfsxg4XC13Vn9X3BDolhioz/9
+	 8/acae3rP6cslIGGxTb0LJcZSE9osrzPlRSaXuMbwMGCMXpcChWDSzvdUbCcsf0zz7FSq
+	 ruWUADj7755/tRICvdFAqhozrTGiXLuZVKKIH0DiNyTCkLHKjKWMGbB7S6ZjR//lPgluf
+	 Y4N9N2ajlIlYXnBJD81pXyrcgKSeUqOcSrvmG7jAJ98F52fgFxSRxvg2xA6/846keGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TVK3VLuK;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU2oPaGd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C6A606A31F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C6A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEA1606A31F;
+	Wed, 23 Dec 2026 12:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TVK3VLuK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D82B84E41A87;
-	Wed, 23 Dec 2026 12:41:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A20156088F;
-	Wed, 23 Dec 2026 12:41:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 80CDF103C1278;
-	Wed, 23 Dec 2026 13:41:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798029685; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=GqarOOOsGLfxoDe9zO9lUHp4RsN1XxF7zj1T6keA3sU=;
-	b=TVK3VLuK5SECuxVAjxJijii+5EACNDs1cinRkJRZJjwNiPmJSF8uwVE1Tm8BOANW0dtzdl
-	uv9lt3DXOHKmYqRC9ZiPp0xP92Fp5HlkGLsVjT52gfBOo8yfXlnUO11gYMX2aUdLdkjYng
-	cpql0M7HaznwZCCc72fg0WcQOyqrWmpNoTCkRyOLUfRCy7xyu/ed3FuWsV8le8ctSmp9qq
-	7T0VqAsU+NKPqsMtyas46gt1HJxFX6tD8/VMKMn1TzxiU8eeBgR8mhOIFSoSvSqFKQPP0J
-	dRd9192eECDoIX7wg9cMP/U1cToc/dTz9VjdFzEE/eyVBE3hGRR4RyADK7Dg/g==
-Message-ID: <35a16751-1b98-4924-a0fc-f8c1d13abc20@bootlin.com>
-Date: Wed, 23 Dec 2026 13:41:17 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU2oPaGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E581F000D9;
+	Wed, 23 Dec 2026 12:56:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798030561;
+	bh=/cMQxeyy/DQRMzaJpjqTL/+4bgPSqWSNxA2vh7/F6wk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gU2oPaGdQJxAElgFLOuRiESyBp6A48SzmHrWnX+GjxwvKi53jQ89q8Mr/9Te2MSi+
+	 frWRvURX7u0rDCYAa7TrAArEU6qpV2uOztogYZNTqUpP/hzjGY8WNwtZkzgKc4wrlK
+	 zVzRFx0rCi2cid7B+8Duo6/KgEOkg14n0yT4EUq8sy4GlNsQUWOSNKcWd1NIR9TVeJ
+	 PAXEiaRiK1lsTSTcPRcNBCDIRkJK5MiNapqW0R6ZFqzmM4vINd/9bBW99mv2gpsFpR
+	 yn3SW0LB3/ur/XuXDXQknD5hHLZzKR2xuuZkYikKf2YIf9ixZu4CAe36ASDSIgMLrQ
+	 a+spCBrc9pamQ==
+Subject: Re: [PATCH net v2 2/8] net: ethernet: mtk_eth_soc: track DMA
+ ownership per MAC
+From: netdev-bot+sashiko@kernel.org
+To: dormancygrace@gmail.com
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sean.wang@mediatek.com, sr@denx.de,
+ arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
+ igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
+Date: Wed, 23 Dec 2026 12:55:59 +0000
+Message-ID: <179803055963.179043.6939714528666827607@kernel.org>
+In-Reply-To: <20261219-mtk-eth-resource-fixes-v2-2-0723d5df86db@gmail.com>
+References: <20261219-mtk-eth-resource-fixes-v2-2-0723d5df86db@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,85 +68,167 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: reset the flow action before parsing it
-To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>,
- "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
- "davem@davemloft.net" <davem@davemloft.net>,
- "edumazet@kernel.org" <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>
-Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
- Rohan G Thomas <rohan.g.thomas@altera.com>,
- Jakub Raczynski <j.raczynski@samsung.com>,
- "mcoquelin.stm32@gmail.com" <mcoquelin.stm32@gmail.com>,
- "alexandre.torgue@foss.st.com" <alexandre.torgue@foss.st.com>
-References: <MA0PR01MB9217AA53B80DEE7EFAA09B3DFD27A@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <MA0PR01MB9217AA53B80DEE7EFAA09B3DFD27A@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On 12/23/26 11:52, Anandu Padinhare wrote:
-> tc_parse_flow_actions() only sets STMMAC_FLOW_ACTION_DROP in
-> entry->action and never clears it. Since commit 5536d7c84363 ("net:
-> stmmac: fix l3l4 filter rejecting unsupported offload requests"),
-> tc_add_flow() returns early when tc_add_basic_flow() rejects a drop
-> rule, e.g. ICMP or IPv6, leaving the parsed DROP on the free entry. The
-> next L3/L4 rule in that entry then gets the inverse match bits, even
-> with "action pass". Without skip_sw the rejection is not reported.
-> 
-> Reset entry->action before parsing the actions.
-> 
-> Found by an AI code review agent. Reproduced without instrumentation
-> on an ADSP-SC598 EZ-KIT (snps,dwmac-5.20), with eth0 up, hw-tc-offload
-> on and an ingress qdisc:
-> 
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->           ip_proto icmp action drop              # rejected
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->           ip_proto udp dst_port 5001 action pass
-> 
-> devmem then shows GMAC_L3L4_CTRL(0) = 0x00310000 (L4DPIM0 set, as for a
-> drop rule), and 0x00110000 with this patch. "ethtool -t" passes as before.
-> Kernel selftests were not run.
-> 
-> Fixes: 5536d7c84363 ("net: stmmac: fix l3l4 filter rejecting unsupported offload requests")
-> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-> ---
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 1
 
-Good find, this is a real regression. I was able to reproduce it on
-dwmac5 (stm32mp1) and xgmac, and your patch fixes it.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+- [High] At this commit, mtk_stop() checks and then clears mac->dma_user
+  using plain loads and stores (lines 3756-3759), with no lock.
+- [Low] The permanent changelog of "net: ethernet: mtk_eth_soc: track DMA
+  ownership per MAC" refers to its stable prerequisite by series…
 
-Maxime
+Pre-existing issues:
+- [Medium] In mtk_xdp_setup()
+  (drivers/net/ethernet/mediatek/mtk_eth_soc.c), attaching or detaching…
 
-> Also checked with an IPv6 rule, without skip_sw, with an L3 rule and on
-> the second filter entry. Traffic through a pass rule and XGMAC were not
-> tested.
-> 
->  drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-> index 5df6ef1dd438..b1124fad3939 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
-> @@ -424,6 +424,8 @@ static int tc_parse_flow_actions(struct stmmac_priv *priv,
->  	struct flow_action_entry *act;
+--
+
+net: ethernet: mtk_eth_soc: track DMA ownership per MAC
+
+This adds a per-MAC dma_user flag. mtk_open() sets it once the MAC holds
+a reference on the shared DMA engine. mtk_stop() checks and clears the
+flag before it stops phylink and drops dma_refcnt, so a repeated stop
+after a failed reopen does nothing.
+
+> For stable backports, this patch requires patch 1/7,
+> "net: ethernet: mtk_eth_soc: allocate DSA metadata before
+> starting DMA", on trees containing c6d96df9fa2c.
+
+[Severity: Low]
+This isn't a bug, but the series position will mean nothing once this is
+merged. The series also seems to have 8 patches, not 7. Could the note
+name the prerequisite by its commit title only, or move below the ---
+line?
+
+The paragraph about the AI tools and the host harness might also fit
+better below the --- line.
+
+> I did not
+> test the failure on multi-MAC hardware or run kernel selftests.
+>
+> Tested-by: Piotr Kubik <piotr@kubik.pl>
+
+The message says the failure was not tested on multi-MAC hardware or with
+selftests. The Tested-by tag has no note on what was tested. Could a short
+note say what was checked on hardware, so stable backporters know what
+was validated?
+
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index cb8cc2f33be6d..0c4446d249d06 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+[ ... ]
+
+> @@ -3749,6 +3750,13 @@ static int mtk_stop(struct net_device *dev)
+>  	struct mtk_eth *eth = mac->hw;
 >  	int i;
 >  
-> +	entry->action = 0;
+> +	/* Recovery can close a MAC after a failed reopen. Removal
+> +	 * can also stop a MAC that is already down.
+> +	 */
+> +	if (!mac->dma_user)
+> +		return 0;
 > +
->  	if (!flow_action_has_entries(action))
->  		return -EINVAL;
->  
-> 
-> base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+> +	mac->dma_user = false;
 
+[Severity: High]
+Is this check-then-clear safe against callers that RTNL does not
+serialize? ndo_stop, mtk_xdp_setup() and mtk_pending_work() all hold
+RTNL. mtk_remove() calls mtk_stop() without it, while the netdevs are
+still registered:
+
+mtk_remove() {
+    ...
+	for (i = 0; i < MTK_MAX_DEVS; i++) {
+		if (!eth->netdev[i])
+			continue;
+		mtk_stop(eth->netdev[i]);
+    ...
+}
+
+mtk_cleanup() unregisters the netdevs and cancels pending_work only
+later:
+
+mtk_cleanup() {
+    ...
+	mtk_unreg_dev(eth);
+	mtk_free_dev(eth);
+	cancel_work_sync(&eth->pending_work);
+	cancel_delayed_work_sync(&eth->reset.monitor_work);
+    ...
+}
+
+Say an "ip link set down", or a reset worker in mtk_pending_work(), runs
+at the same time as mtk_remove(). Can both callers see dma_user == true
+and both drop eth->dma_refcnt?
+
+If so, the final teardown (napi_disable(), mtk_dma_free(), mtk_ppe_stop())
+could run while a sibling MAC is still open. napi_disable() could also be
+called twice.
+
+A different interleaving might let the device be reopened after the
+removal path has skipped its stop.
+
+The unserialized mtk_stop() in mtk_remove() was already there before this
+patch, when the stop was unconditional. Later patches in the series seem
+to close the window:
+
+- "net: ethernet: mtk_eth_soc: drain reset work before teardown" adds
+  mtk_stop_reset_work().
+- "net: ethernet: mtk_eth_soc: unregister MACs together on removal"
+  removes the direct mtk_stop() from mtk_remove() and unregisters all
+  MACs under rtnl_lock().
+- "net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership" moves
+  the dma_user test-and-clear under spin_lock_bh(&eth->page_lock).
+
+[Severity: Medium]
+This is a pre-existing issue, not one introduced by this patch. The
+commit message says the guard "also covers a close after a failed XDP
+reopen". In mtk_xdp_setup(), though, a failed reopen returns without
+calling dev_close():
+
+mtk_xdp_setup() {
+    ...
+	if (netif_running(dev) && need_update)
+		mtk_stop(dev);
+
+	old_prog = rcu_replace_pointer(eth->prog, prog, lockdep_rtnl_is_held());
+
+	if (netif_running(dev) && need_update) {
+		int err;
+
+		err = mtk_open(dev);
+		if (err) {
+			rcu_assign_pointer(eth->prog, old_prog);
+    ...
+}
+
+mtk_pending_work() handles the same failure by calling dev_close():
+
+		if (mtk_open(eth->netdev[i])) {
+			netif_alert(eth, ifup, eth->netdev[i],
+				    "Driver up/down cycle failed\n");
+			dev_close(eth->netdev[i]);
+		}
+
+Suppose mtk_open() fails here, in phylink_of_phy_connect() or
+mtk_start_dma(). With this patch a later close does nothing.
+
+Does the device then stay IFF_UP with no PHY, stopped TX queues and no
+DMA reference, until the user takes it down and up again?
+
+A later patch in the series, "net: ethernet: mtk_eth_soc: update XDP
+without reopening the MAC", appears to fix this. It removes the
+stop/reopen pair from mtk_xdp_setup().
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-mtk-eth-resource-fixes-v2-0-0723d5df86db%40gmail.com
