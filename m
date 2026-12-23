@@ -1,72 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984830;
-	b=b4HYgNYRRFjl5+XpBnReO8r40FCDIPMkExc/3y2Kbne8V9irASdVOPW7HxcSbslyd3a0
-	 poNB8jL5tuMPvqUuXdB8bfOSXLJqNUTlkXAuLMZpAixKuj+22sx+8Yx7WI159C84I4o9/
-	 WOmk6cyd787GP+Ef67siVbBLYF5PngEzgQN2Guong1PdP6/8zx7EOmLVIKdUkswhUZvt3
-	 +d67EFGxVcvaUQei9fZ1PhHLHj4rQdPt2PxGxGFED/iZqaUvNPl2v286bs8xG6HTdoO/B
-	 psQcvUQyFkO5lirvxs/FBZhwU2n/562rp8imDUZJhQ6Q6AoG8Jaltz7n1UUZqtzcMRA==
+	t=1797984885;
+	b=s6TIaXMrCtjkWVPsGThhUmETsRCPJ6BV3YpLmeKelBl9YL804utFy4s6hL2ERqNSIsSf
+	 E/rdEiUtnJvVf0nJmXtOgP7FHRST7d86o6+8uBNcrW7hZozj6l8UnOylqaAVDrGvs3ECa
+	 IUrCA/hLK+vP/HbWuGyMVkfljo5bas/DnuL0frkB3l0Al1neyAmtea1Kx3EGHlFbzSz+y
+	 ILyGir89l8ENe+7aA9nzAME3mVf8ykH9yhUMiflTVEDGRWkcVf5f7r3dltKKkguUNPLy+
+	 p9uIUtONFHwszJ/zDopXqzpl5qeGfZ2rqHwsRihzwYf/3PqMb6owc2BU7x0/ASlftgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=3Rt5NrVgYjjD/1+fQc5U1oBhxHJ5k1tGKe1TSpfx6yU=;
-	b=GlRVSAbZsVre7dH7PGsa9sqmxqzJ1myQza5/a/XABJfIzyKa2BnHSpMtgoxhBRyeClow
-	 1y8HsBCIuennN1s/JhwPVMIznUZA/NchtcYZFyodI8l9YrjC/WWKf8gwPBHbbQx+QJ+kH
-	 nxOoyhFOwyfQKCogiki0200bTZTRcJOW+dchxCTKJTkZolPG9UiTB3oeSYskf69VFfefT
-	 KTUf9aItffnfdzTVbGAfmKIQ+9NWaktl3E3Ga0weykxpNXhNqs6mZ7ue8jAzM0zvO39DL
-	 W0dxPxQiqIN9jxb7fUVqBz/hAlaoOmAdTONLRQQVrFvQf04sLUh4ZoH4+tZUic/wNpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984885;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jHD8whpThS1lVhJJnPTj06IOnrBLgMgQ0D1OJm9ZG4w=;
+	b=OlJjbVthldsKpjI38uKAKISEiQ5qclHASGgcB5Z7AXG5hRTtR4RUcoFmqhBEaxNm9Reu
+	 wnmBANtp5Oh0ajrC7Katc8r6pmtH0utd0Pl5sJw5ARADSi7ij17E1d1LReylrQtUwLFBi
+	 KZlrLux6b9C0lmkjYO6qIQw3Gz0FGgpZsiQPMpFQs1q9LqbrHvN6NmATtaQf35+2/oIfd
+	 wVO9esWYY74zA2yoDYxpHxMRi74f9cg0v2WpDb9gZ6gGN/tN1H/5Xb/nW8my713KIF0/L
+	 JVo3fShYcKaAV1GLsb16rYE/hmp7LXhA3sE702aYY38LbkPqxkx8Ziujjna7b/DiQIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="VJtkrD/z";
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBJCeqT2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7042606A333
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 00:13:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7042606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F97F606A333;
+	Wed, 23 Dec 2026 00:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VJtkrD/z
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1899548eec.0
-        for <netdev@vger.kernel.org>; Tue, 22 Dec 2026 16:13:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797984829; x=1798589629; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Rt5NrVgYjjD/1+fQc5U1oBhxHJ5k1tGKe1TSpfx6yU=;
-        b=VJtkrD/zZWHME+vgCD/eQYZsOuhJHgowpi7rBIWM/AyKo1ilLnbFVLoKxjmqfK7Mdi
-         7EhcJHOtJmGAjkSDEa9vD0HWwCMfieST+i2bWYIL3Is6gGQI4IZzdlqxAH0icEWznfqI
-         FJTtdrWIVO/YZSoeWEj3V9WOlfcdSWeWqGpX0AkO35nca7R32O7sy92O+qxyPxu88s0R
-         Su2bBEW/tqsSfZ+UJ5iNisRReWPT5IAG/LiaB+V1nZ31tYMJfHZBqPNKIPG+ypM6Owzl
-         J/bumcDSeyA9E2tlXSVF3tmCMDmdwP3czmNqD/he0lj9NyfVrrJyO6zOa24gO4kP/LYn
-         5mvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797984829; x=1798589629;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Rt5NrVgYjjD/1+fQc5U1oBhxHJ5k1tGKe1TSpfx6yU=;
-        b=DCvR/AXK0LOXBduJWO5mUcs4rSFS7HghOsldbf1iZsnYMw1efEJnHqzkXnLgS42XzS
-         haa7vQe9DF/NR5uNuGXLhGpFSB6PXs0l0qHIcILUBxc43dg2Eg1ekJYlZVyOM3Cf/QMF
-         Ot/XKwv5ANBA9TDpUoVExPZ4Y63Q0gHOhpMacMmS1tP6HaQEx+KBwjxbm9dg+uIUWiiS
-         eFoQv21NolBa5Y/KoF54qx2I2GW99UJKJ2W+WXeAPDMMHT25UngixqpyjMu8H+xW4yUy
-         WF6GELVVlUSgKVy5nEM4CbHIhNE8dB37+uTEZGylpYi+A7SZQh3s9A1MC+wFnsRZxgHE
-         38oA==
-X-Gm-Message-State: AB4q+uH8rhm+CBzHI2mRhVXzw1c8/n2VyrgRXy8mRHt13ANDVjvZYOXR
-	Nnwuh9xEBT4Nhyit3QDOvJmTsNJLvX83IFdQx3FEacWXhmaHUbA8ilbDxCuGTl6qUl2Owgqg1g4
-	4hziI0YxG4hctrbbcRdcZ5uptynChcApryxk3jzGZ7C6MN91Y22924sc0AKCrRuX3G9vmNIgYvO
-	ARmBHZkSaN980rMJMI2fYQSgNhPu5ZS8zCyvoyOHuImvah+M5t3CNSL5IGoI2QWq4=
-X-Received: from dybpi9.prod.google.com ([2002:a05:7301:4209:b0:387:c8d:1ab6])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:3210:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-38b2787ba02mr5379084eec.27.1797984828459;
- Tue, 22 Dec 2026 16:13:48 -0800 (PST)
-Date: Wed, 23 Dec 2026 00:13:47 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBJCeqT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4802F1F000D9;
+	Wed, 23 Dec 2026 00:14:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797984885;
+	bh=jHD8whpThS1lVhJJnPTj06IOnrBLgMgQ0D1OJm9ZG4w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JBJCeqT2wsejzN2ZPJ4yTCN+U7hmoFW/MEbNH8A/l38UkU6W3GVF0o5o+Vb08gz/e
+	 JvhrImVAokSqj1Bd+FObnEPUaKdq2a5SD5Ep1nB5uZTchEbmX8e4dO/EnU/3H1mTlC
+	 sSMLp4HSdSt3VDYkBXK1RHNtBDv2G+FxYaUzQcf+mw+9gUm5MFhq3OragAF4eoWcFn
+	 L56Zs5PcnaINLzCky625hDXFlpOp4ALTFD8zFWJTbe8o71KqmkEmP0QmFzZ5uxsEvq
+	 VVMbyt32dWAXSH8xcKpGlZ1Z1elxPb1nrUTa+cPNovdAZiLpbWA7VQoec0Z+M+oPUw
+	 Ofp1Rc30howyw==
+Subject: Re: [PATCH net v2 1/2] hv_netvsc: delete the NAPIs of the channels a
+ lower count drops
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ ernis@linux.microsoft.com, stephen@networkplumber.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 00:14:43 +0000
+Message-ID: <179798488375.179043.8167827225087427418@kernel.org>
+In-Reply-To: <20261218155018.993217-2-julius@bairaktaris.de>
+References: <20261218155018.993217-2-julius@bairaktaris.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,123 +65,201 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223001347.691421-1-almasrymina@google.com>
-Subject: [PATCH net v2] net: fix skb->unreadable propagation in skb_split()
- and skb_shift()
-From: Mina Almasry <almasrymina@google.com>
-To: netdev@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, Kaiyuan Zhang <kaiyuanz@google.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-skb_split() and skb_shift() do not accurately maintain skb->unreadable
-when moving fragments between skbs:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-- skb_split_inside_header() moves all fragments out of skb into skb1
-  (leaving skb with nr_frags == 0 and only host-readable linear memory),
-  but leaves skb->unreadable set on skb.
-- skb_split_no_header() unconditionally copies skb->unreadable to skb1
-  even if 0 fragments were moved to skb1 (k == 0), and leaves
-  skb->unreadable set on skb when splitting at skb_headlen(skb) moves
-  all fragments into skb1 (!skb_shinfo(skb)->nr_frags).
-- skb_shift() neither guards against mixing readable and unreadable
-  fragments nor propagates skb->unreadable to a fragmentless tgt, and
-  does not clear skb->unreadable after all fragments are shifted out
-  of skb.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-Leaving skb->unreadable set on a fragmentless skb causes readable linear
-skbs to be erroneously rejected or dropped by paths checking
-skb_frags_readable() (such as validate_xmit_unreadable_skb(), skb_copy(),
-or coalescing), while leaving tgt->unreadable clear or mixing readable
-and unreadable fragments in tgt causes CPU accesses to unreadable
-net_iov fragments or violates the single-source netmem invariant.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fix all three paths so skb->unreadable accurately tracks whether each
-skb holds unreadable fragments and skb_shift() refuses shifting across
-mismatched readability when tgt is already unreadable or holds existing
-fragments.
+- [Medium] netvsc_drop_channels() (drivers/net/hyperv/netvsc.c:105-113)
+  calls netif_napi_del() on chan_table[i].napi for every i from the new…
+- [Medium] The commit says it fixes this: "When the host grants fewer sub
+  channels, the indirection table also keeps entries for queues that do…
 
-This issue is theoretical and was found by manual code inspection and
-LLM review; it was not triggered in production. Compile-tested and
-boot-tested with the net_core KUnit test suite; not tested on real
-hardware.
+--
 
-Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-Cc: Stanislav Fomichev <sdf@fomichev.me>
-Signed-off-by: Mina Almasry <almasrymina@google.com>
----
-v1 -> v2:
-- Propagate skb->unreadable to tgt in skb_shift() when shifting into a
-  fragmentless tgt, and refuse shifting across mismatched readability
-  when tgt is already unreadable or has existing fragments/frag_list
-  (per Sashiko and Paolo Abeni).
-- Drop Stanislav's Acked-by due to the skb_shift() change (keep on Cc).
-- Rebase onto latest net/main.
-- Link to v1: https://lore.kernel.org/netdev/20261211202342.2015074-1-almasrymina@google.com/
+hv_netvsc: delete the NAPIs of the channels a lower count drops
 
----
- net/core/skbuff.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+This patch adds netvsc_drop_channels(). The helper lowers nvdev->num_chn
+and deletes the NAPIs of the channels above the new count, and the patch
+uses it everywhere num_chn is lowered. It also moves the default RSS
+indirection table fill from rndis_filter_device_add() to
+rndis_set_subchannel(), so the fill happens after the host has granted the
+sub channel count.
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 5562950060c80..5fccbf071dcc1 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4543,6 +4543,7 @@ static inline void skb_split_inside_header(struct sk_buff *skb,
- 
- 	skb_shinfo(skb1)->nr_frags = skb_shinfo(skb)->nr_frags;
- 	skb1->unreadable	   = skb->unreadable;
-+	skb->unreadable		   = 0;
- 	skb_shinfo(skb)->nr_frags  = 0;
- 	skb1->data_len		   = skb->data_len;
- 	skb1->len		   += skb1->data_len;
-@@ -4591,7 +4592,10 @@ static inline void skb_split_no_header(struct sk_buff *skb,
- 	}
- 	skb_shinfo(skb1)->nr_frags = k;
- 
--	skb1->unreadable = skb->unreadable;
-+	if (k)
-+		skb1->unreadable = skb->unreadable;
-+	if (!skb_shinfo(skb)->nr_frags)
-+		skb->unreadable = 0;
- }
- 
- /**
-@@ -4666,6 +4670,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 	todo = shiftlen;
- 	from = 0;
- 	to = skb_shinfo(tgt)->nr_frags;
-+	if (unlikely(tgt->unreadable != skb->unreadable) &&
-+	    (tgt->unreadable || to || skb_has_frag_list(tgt)))
-+		return 0;
- 	fragfrom = &skb_shinfo(skb)->frags[from];
- 
- 	/* Actual merge is delayed until the point when we know we can
-@@ -4745,6 +4752,8 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 
- 	/* Ready to "commit" this state change to tgt */
- 	skb_shinfo(tgt)->nr_frags = to;
-+	if (to && skb->unreadable)
-+		tgt->unreadable = 1;
- 
- 	if (merge >= 0) {
- 		fragfrom = &skb_shinfo(skb)->frags[0];
-@@ -4759,6 +4768,8 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 	while (from < skb_shinfo(skb)->nr_frags)
- 		skb_shinfo(skb)->frags[to++] = skb_shinfo(skb)->frags[from++];
- 	skb_shinfo(skb)->nr_frags = to;
-+	if (!to && !skb_has_frag_list(skb))
-+		skb->unreadable = 0;
- 
- onlymerged:
- 	/* Most likely the tgt won't ever need its checksum anymore, skb on
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..a9d7afce4a753 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -93,6 +93,25 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  	return 0;
+>  }
+>  
+> +/**
+> + * netvsc_drop_channels - lower the channel count of a netvsc device
+> + * @nvdev: the netvsc device
+> + * @num_chn: the new channel count, at most @nvdev->num_chn
+> + *
+> + * rndis_filter_device_add() added a NAPI for every channel it asked the host
+> + * for, and netvsc_device_remove() deletes only num_chn of them, so delete the
+> + * NAPIs of the channels dropped here. They must not be enabled.
+> + */
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +{
+> +	u32 i;
+> +
+> +	for (i = num_chn; i < nvdev->num_chn; i++)
+> +		netif_napi_del(&nvdev->chan_table[i].napi);
 
-base-commit: 5a448d46a7ccedc553b3fc549eca75f12437d0a7
+[Severity: Medium]
+Can the new call sites guarantee the "They must not be enabled" rule?
+
+rndis_filter_device_add() registers netvsc_sc_open() as the sub channel
+create callback. It runs from the vmbus offer work without RTNL. It checks
+the index against whatever num_chn it sees at that moment, then enables
+the NAPI and opens the channel:
+
+drivers/net/hyperv/rndis_filter.c:netvsc_sc_open() {
+    ...
+	if (!nvscdev || chn_index >= nvscdev->num_chn)
+		return;
+    ...
+	napi_enable(&nvchan->napi);
+	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
+			     &nvchan->napi);
+	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_TX,
+			     &nvchan->napi);
+
+	ret = vmbus_open(new_sc, netvsc_ring_bytes,
+    ...
+}
+
+Its own comment says it fires while the driver waits on channel_init_wait.
+So offers can be handled before the allocate completion arrives. That
+seems to leave three paths where netvsc_drop_channels() deletes the
+enabled NAPI of an open sub channel:
+
+- rndis_set_subchannel() calls netvsc_drop_channels(nvdev, 1 + num_subchn)
+  after the host may already have offered an index at or above the count
+  it then grants. The num_chn check in netvsc_sc_open() is also not
+  synchronized with this lowering.
+
+- netvsc_attach() calls netvsc_drop_channels(nvdev, 1) after
+  rndis_set_subchannel() returns early with -EIO (bad completion status)
+  or -EINVAL (num_subchannels out of range). Sub channels may already be
+  open at that point, and neither path disables their NAPIs.
+
+- netvsc_detach() drops to one channel when cancel_work_sync() cancels
+  subchan_work. netvsc_sc_open() is still registered then, so NAPIs of
+  sub channels the host offered on its own may already be enabled.
+
+In each case, wouldn't __netif_napi_del_locked() hit its
+WARN_ON(!test_bit(NAPI_STATE_SCHED, &napi->state))?
+
+After that, the NAPI is off dev->napi_list but still enabled. The rx/tx
+queue napi pointers still point at it.
+
+netvsc_device_remove() only disables and unlinks NAPIs below the lowered
+num_chn. vmbus_close() then frees the sub channel ring, and
+free_netvsc_device_rcu() frees the nvdev that embeds the NAPI. Can a
+pending poll or a reader of queue->napi then touch freed memory?
+
+Should netvsc_drop_channels() call napi_disable() and clear the queue
+napi links for channels that were opened before it deletes them?
+
+A well-behaved host shouldn't send these replies. The existing "invalid
+number of allocated sub channel" check suggests they are treated as
+untrusted, though.
+
+Before this patch, the same host behavior left the enabled NAPI on
+napi_list. So the patch changes the symptom more than it adds a new
+trigger, but the WARN comes from the new call sites.
+
+The issue still seems to be there at the end of the series. "hv_netvsc:
+fall back to one queue when a sub channel fails to open" disables opened
+NAPIs only on the path after wait_event(), when not all sub channels
+opened. Both netvsc_attach() and netvsc_subchan_setup() still call
+netvsc_drop_channels(nvdev, 1) after the early -EIO/-EINVAL returns.
+
+> +
+> +	nvdev->num_chn = num_chn;
+> +}
+
+[ ... ]
+
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index 9622513275069..b42eaf44188c8 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+
+[ ... ]
+
+> @@ -1332,6 +1333,12 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+>  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+>  
+> +	if (!netif_is_rxfh_configured(ndev)) {
+> +		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
+> +			ndev_ctx->rx_table[i] =
+> +				ethtool_rxfh_indir_default(i, nvdev->num_chn);
+> +	}
+> +
+>  	/* ignore failures from setting rss parameters, still have channels */
+>  	if (dev_info)
+>  		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
+
+[Severity: Medium]
+The commit message says:
+
+    When the host grants fewer sub channels, the indirection table also
+    keeps entries for queues that do not exist, and rndis_set_subchannel()
+    sends it to the host.
+
+Can this still happen when the user has configured the table? The refill
+is skipped when netif_is_rxfh_configured() is true. Nothing checks the
+configured entries against the count the host granted.
+
+The sequence I have in mind:
+
+netvsc_probe() schedules subchan_work while nvdev->num_chn is still the
+requested count N. It then registers the netdev and releases RTNL.
+
+netvsc_subchan_work() only calls rtnl_trylock() and reschedules itself on
+failure. So an ethtool -X from a user, udev or a network manager can run
+first. netvsc_get_rx_ring_count() reports N, and netvsc_set_rxfh()
+accepts entries up to N - 1:
+
+drivers/net/hyperv/netvsc_drv.c:netvsc_set_rxfh() {
+    ...
+	if (rxfh->indir) {
+		for (i = 0; i < ndc->rx_table_sz; i++)
+			if (rxfh->indir[i] >= ndev->num_chn)
+				return -EINVAL;
+    ...
+}
+
+The table is stored in ndc->rx_table, and the ethtool core sets
+IFF_RXFH_CONFIGURED.
+
+Then subchan_work runs rndis_set_subchannel(). The host grants M - 1 sub
+channels with M < N, and netvsc_drop_channels() lowers num_chn to M. The
+refill above is skipped, so rndis_filter_set_rss_param() sends entries
+that point at queues M..N-1 to the host.
+
+The ethtool core only checks a configured table against channel
+reductions made through set_channels. This host-driven reduction is not
+covered by that check.
+
+On reattach, rndis_filter_device_add() reallocates rx_table zeroed, so
+this looks limited to the window between probe and subchan_work. The
+final state of the series has the same logic.
+
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218155018.993217-1-julius%40bairaktaris.de
