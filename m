@@ -1,62 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012100;
-	b=am1UuaZp9Y5OH77LibpzqmUZPWpCSb+lWcP2LCrE9UoxTqsMLnp9EEHACwPwG/tnawaY
-	 qR11eAwqkvW9YBGLxXafbJk/rJD6CXlmX5siMWENjWdwwfGBmppdF0oSCfb/ks75isuDh
-	 fuxLZZyizt7vDt4llaiu0xZfXSZRqpCGzc+M0GS37wBqkxsFL7qqXEpgwr/3StCm9mLnm
-	 EuAKQhfw6j+Oi8hTuYPmC4sIw9xdpHT0MvP9JGN9u5/Uwd1jS1IE3hUV03diwKiDg9a+v
-	 JjwS/wOap3s/72U9gjFImpTtvukjZATKFFD/NmaBrAaN1KmTmKpzM5YnnANI46sSfuw==
+	t=1798012216;
+	b=3PoCK2yTdcb0HPEhXJoMhep+sjvjScEMUeKNzQFU9UjXbDzNoCCXl8ZlK4sbwLUzqX4T
+	 42xa5NOfrVeaXGFOc0V8WUQe1i1oBMXDHAIENDHA/Yb4UnHeZ58AJCGCTicb0mlezxO4C
+	 BZvSeoQ1AvVzSI28DBEINxoQ6j/YtO2AWE75CJRuFZOOGv6i4HOegrwlPabsa1Stj/Fi9
+	 CStT+tC+dQmY31bQHKCYPSryHIdjrrruxPbOFgIGe4Fk9rJDXMt2WZgZ/VXLyg+g4v9em
+	 ee3QMLLRSKhL2OGXogKadPOPpwRif1Oia0NK3RKIiVzyjcYnKMClluL4PEM2T0DP0uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012100;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bLn0n2xkwOo2CA0ovZaMUPLOJiFq0pfuCidwE9BwoRo=;
-	b=q1CU7TiEHrIvC5I096LGgcvXyGxTCSuVt3YUZqh6ohTyFCOPsb80FBXR8CXQlwcW78Jw
-	 3S9NuQq272L3ptdxyjHeDuNuecmRASj//tt9dqNCZCXCn9m94OSsi+6uBp1TSSiPMPsbp
-	 4mMYkGa9qwPrdJ8Yk76jU45D3a4YRSyVJi/xKsc0PCbEw8nXulxOnJJIL5CZPghq3sWUP
-	 +gFY8+QpCsdj2MnqkQgiDvno5V3W5sBGkZtHInLQurJBUdba1nby71ECAiFQCPzn26ap0
-	 YYC5x2RunbLL/fWJ/WHuJWGplRuB5W1fdpOi5riclMIfTJKNTK6mSJ3/wCJno8bWE1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012216;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xjypd9j+NYEh0gZAojxU/xxVFttTTB1Du8siBo3tLTQ=;
+	b=ou785XqToKrjY9kzJ12/swNG9n592bEleZ97ZkqC8ECd3oZFVCQOqlKDEvhJQnEhL/Uu
+	 diDdyv2X0/UnCy64tgIGprgY8j9dAWE8dKamENBVUl0lMBVUwYSYs0x62rXkR2iaOw7jv
+	 WMUPp0QApGnfkXqHEJmXTZaUawMtSE/3vy0+aBJ2JAPEUaNNC2sc3elRKSre0a5vrE1dy
+	 3Tu4nuwilSGr8xdyGIQoyCmZcU7QaDrvl/MTEHKmnT8rKa1yoAYlHYSahr/+f5wa0l8yQ
+	 7J6z1m0YTOMnYdFESdtJoS89HQW2RyqrpLrAvxHrYvefyjsRjtjysR8oZuwbAZ8TIow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaGgnEN4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cpKJ8/Vs";
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C21606A68C;
-	Wed, 23 Dec 2026 07:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E10D606A31A;
+	Wed, 23 Dec 2026 07:50:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E10D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaGgnEN4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 578861F00AE7;
-	Wed, 23 Dec 2026 07:48:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012100;
-	bh=bLn0n2xkwOo2CA0ovZaMUPLOJiFq0pfuCidwE9BwoRo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QaGgnEN4QAqNZhrPYxVnbVFJzJqyWceqsQL00OR6HUq3yn9QScAiegzAUKrjShUqr
-	 13sDqt/ArxZz8zHFMw2qHhq9qvMwhTExcNBM6A/XogGOp2JT43aBsoYsJy2rXotwRZ
-	 vMw5Ee8u3st7Kv6Fja0XMYIrNKB2PpBeodgGOps4q9Zy9ZPsJG+uoqI1R6pvtO96X4
-	 QaRdQ/KlWnBSrRm6nQG+EqU02suNqITx9+wQWoEg76OkurciOirD5qzItTmlOl5BHm
-	 6a5Qz2JkK8zMHUBMy7dwLpqZgS5rs5nWhPJOc3NP9yh40Btcv3eLyNUyMSGcroHtM7
-	 BlalZn4cii/GA==
-Subject: Re: [PATCH net v2 12/13] net: ftgmac100: Guard optional SCU reset and
- handle reset failure safely
-From: netdev-bot+sashiko@kernel.org
-To: william@wkennington.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, joel@jms.id.au,
- andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
- billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
- benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:48:18 +0000
-Message-ID: <179801209888.179043.5797603132644172782@kernel.org>
-In-Reply-To: <20261219070147.2228631-13-william@wkennington.com>
-References: <20261219070147.2228631-13-william@wkennington.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpKJ8/Vs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798012216; x=1829548216;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=xjypd9j+NYEh0gZAojxU/xxVFttTTB1Du8siBo3tLTQ=;
+  b=cpKJ8/VspKFZqnTXJWL88a9jU8f7kQoul+nHE9XXGit4FR3cVd16pQWe
+   180DPZ/yS5ZAlCduznJqlWWjBVS7Rfbwy4F3wzaS0PvRUPiotI+oGgIst
+   jRvbATMAVR83gdUc3cA2wNTumkHeWYoeza/95exZWZsKh+yPGyzT/C/TW
+   Et5bLgGE47hZWRTnOX+B2YidYMrlr9+abUYrMRzNn0C2tK0uKosfoD3UI
+   6fOwP61XQl8OzO6FDWb+GCTqIp5WlVqn4OkFvNJ0QPIB+F6ey2srrcnhT
+   y60oV/h7K6pf7UEUDNskvs2uz11xgP+PTi5AGLrGFMkgPH4rtjgGiuc1m
+   w==;
+X-CSE-ConnectionGUID: yzGppgkzQc2Fv+A3HO0fcg==
+X-CSE-MsgGUID: zY5E1ocqTpq8sSI1mFDKIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7185048"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7185048"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:50:15 -0800
+X-CSE-ConnectionGUID: /j2lMv1lQjK8NDQSyD6XTA==
+X-CSE-MsgGUID: skg5GPXoREKybfjMREfAGA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19939265"
+Received: from mev-dev.igk.intel.com ([10.237.112.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:50:12 -0800
+Date: Wed, 23 Dec 2026 08:43:34 +0100
+From: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
+To: "Ilichev, Konstantin" <konstantin.ilichev@intel.com>
+Cc: Damien Claisse <d.claisse@criteo.com>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+	"Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"michal.swiatkowski@linux.intel.com" <michal.swiatkowski@linux.intel.com>,
+	"Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>,
+	"Keller, Jacob E" <jacob.e.keller@intel.com>,
+	"Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+	"Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH iwl-net] ice: fix MSI-X max capped by the default queue
+ count
+Message-ID: <ayt7nMN6IZgKHyor@mev-dev.igk.intel.com>
+References: <SA1PR11MB6613C7CF9D8C33B96A8003478458A@SA1PR11MB6613.namprd11.prod.outlook.com>
+ <20261222163425.1504735-1-d.claisse@criteo.com>
+ <SA1PR11MB6613F2B971761C19F5F966838458A@SA1PR11MB6613.namprd11.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,194 +95,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <SA1PR11MB6613F2B971761C19F5F966838458A@SA1PR11MB6613.namprd11.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Dec 22, 2026 at 08:28:00PM +0000, Ilichev, Konstantin wrote:
+> 
+> > > On a system where the new PF maximum reaches total_vectors, no vectors
+> > > remain for VFs, and enabling SR-IOV fails with -ENOSPC. The original
+> > > commit specifically aimed to preserve resources for SR-IOV on
+> > > high-core systems.
+> > 
+> > You're right, v1 reintroduces this issue on systems with a few hundred CPUs,
+> > please drop it.
+> > 
+> > For context, our hosts mostly do networking, so we'd like as many cores as
+> > possible to process packets. With the current limit, at most 16 of our 32 cores can
+> > handle the queue interrupts of a port, even if more channels are requested with
+> > ethtool.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+This isn't a limit, it is just default config. You can change pf max
+msix using devlink.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> > 
+> > For v2, I'd like to suggest a new behavior: size the PF max from
+> > num_online_cpus() only if this leaves at least half of the vectors to VFs, and keep
+> > the current default otherwise. So nothing would change on high-core systems:
+> > 
+> >                                  PF max        vectors per VF
+> >                               today    v2       today    v2
+> >    64 CPUs, 2 ports              36   132           5     5
+> >   200 CPUs, 2 ports             104   404           5     3
+> >   512 CPUs, 2 ports             260   260           5     5
+> >   512 CPUs, 4 ports             260   260           3     3
+> > 
+> > (computed, with RDMA and Flow Director enabled, and 2048 vectors and 256 VFs
+> > per device split between ports, so 128 VFs per PF with 2 ports, all of them
+> > enabled)
+> > 
+> > All VFs that can be enabled today still could. The drawback is that just below the
+> > limit, as in the second line, each VF can get fewer vectors.
+> > 
+> > > Could you test SR-IOV with this change and explain how the fix avoids
+> > > reintroducing that regression?
+> > 
+> > I tested it on a host with 32 cores (64 CPUs) and a 2-port E810 NIC
+> > (1024 vectors and 128 VFs per PF, RDMA disabled):
+> > 
+> >                                        without patch    v2
+> >   queue vectors after ethtool -L       16 (of 28)       64 (of 64)
+> >   vectors per VF, with 128 VFs         5                5
+> > 
+> > VFs were enabled with 64 channels on the PF for v2, and with the default
+> > 16 channels without the patch. I don't have a high-core system to test the other
+> > case.
+> > 
+> > What do you think of this approach? If it looks good to you, I'll send
+> > v2 as a separate thread.
+> 
+> Thanks for the explanation and for testing this with SR-IOV enabled.
+> 
+> The proposed approach looks like a reasonable compromise to me. It addresses your queue-vector issue while retaining the current default on the high-core configurations you listed. The possible reduction in vectors per VF is worth mentioning in the v2 commit message, as you have done here.
+> 
+> Please go ahead and send v2 as a separate thread. I can review the implementation there.
+> 
+> Sincerely,
+> Konstantin
+> 
 
-- [Medium] In NC-SI mode, the new carrier handling in __ftgmac100_reset()
-  leaves carrier up while the device is quiesced and dropping all…
-- [Medium] ftgmac100_teardown() now skips the final MMIO cleanup whenever
-  priv->hw_quiesced is set: IER mask, ftgmac100_stop_hw(),…
+Why not to use:
+devlink dev param set pci/0000:16:00.0 name msix_vec_per_pf_max value 64 cmode driverinit
+and reload after that:
+devlink dev reload pci/0000:16:00.0
 
---
+to increase pf->msix.max?
 
-net: ftgmac100: Guard optional SCU reset and handle reset failure safely
-
-This patch moves the Aspeed SCU reset into ftgmac100_pulse_scu_reset(),
-guards the phydev dereference, and makes __ftgmac100_reset() propagate
-failures. When a reset fails, the device stays quiesced (IRQ and NAPI off,
-TX dropped) and the reset is retried from a delayed_work with exponential
-backoff. Teardown, set_mac_addr and set_pauseparam skip MMIO while the
-device is quiesced or the SCU reset is held.
-
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 6e2ba3dc637ce..eea399d79048b 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-
-[ ... ]
-
-> @@ -1433,66 +1479,113 @@ static int ftgmac100_init_all(struct ftgmac100 *priv, bool ignore_alloc_err)
-
-[ ... ]
-
->  	err = ftgmac100_reset_and_config_mac(priv);
-> +
-> +	/* Free all rx and tx buffers (host memory only) */
-> +	ftgmac100_free_buffers(priv);
-> +
->  	if (err) {
-> -		/* Not much we can do ... it might come back... */
-> -		netdev_err(netdev, "attempting to continue...\n");
-> +		unsigned long delay = HZ << min_t(unsigned int,
-> +						  priv->reset_retries, 5);
-
-[ ... ]
-
-> +		__netif_tx_lock_bh(txq);
-> +		priv->hw_quiesced = true;
-> +		netif_wake_queue(netdev);
-> +		__netif_tx_unlock_bh(txq);
-> +		/* Only driver-owned (PHY-less) links mutate carrier here;
-> +		 * phylib owns carrier whenever netdev->phydev is attached.
-> +		 */
-> +		if (!netdev->phydev)
-> +			netif_carrier_off(netdev);
-
-[Severity: Medium]
-Does this leave carrier up in NC-SI mode while the device is quiesced?
-
-ftgmac100_probe_ncsi() always registers a fixed PHY and attaches it:
-
-    err = phy_connect_direct(netdev, phydev, ftgmac100_adjust_link,
-                             PHY_INTERFACE_MODE_RMII);
-
-So netdev->phydev is never NULL with NC-SI. Even so, ftgmac100_open() and
-ftgmac100_stop() treat carrier as driver-owned in NC-SI mode:
-
-    if (!netdev->phydev || priv->use_ncsi)
-        netif_carrier_on(netdev);
-    ...
-    if (!netdev->phydev || priv->use_ncsi)
-        netif_carrier_off(netdev);
-
-Also, the SCU reset branch in ftgmac100_reset_and_config_mac() requires
-priv->netdev->phydev to be set the first time it is entered. So
-scu_reset_failed can first be set only when phydev is non-NULL. For the
-SCU reset failure this patch targets, the !netdev->phydev check here can
-never lower carrier.
-
-Take an AST2600 NC-SI port with a resets property where the reset fails:
-
-- hw_quiesced is set.
-- ftgmac100_hard_start_xmit() drops every packet.
-- RX, IRQ and NAPI stay disabled, and dev_watchdog is silenced.
-- Carrier stays up.
-
-Would bonding, teamd or userspace link monitors be able to see this outage?
-
-net/ncsi/ never calls netif_carrier_on() or netif_carrier_off(). The fixed
-PHY's link never changes, so phylib does not touch carrier again after the
-first link-up.
-
-The recovery path further down has the same check:
-
-    if (was_quiesced && !netdev->phydev) {
-        netif_tx_lock_bh(netdev);
-        netif_carrier_on(netdev);
-        netif_tx_unlock_bh(netdev);
-    }
-
-Should both sites use !netdev->phydev || priv->use_ncsi to match open and
-stop?
-
-The commit message says carrier is changed:
-
-    "only when !netdev->phydev ... never racing phylib on external,
-    fixed-link, or NC-SI PHYs"
-
-Is that accurate for NC-SI, given that open and stop already manage carrier
-directly in that mode?
-
-[ ... ]
-
-> @@ -1627,27 +1728,33 @@ static void ftgmac100_teardown(struct ftgmac100 *priv)
->  	netif_addr_unlock_bh(netdev);
->  
->  	free_irq(netdev->irq, netdev);
-> -	napi_disable(&priv->napi);
-> +	if (!priv->hw_quiesced)
-> +		napi_disable(&priv->napi);
->  	netif_napi_del(&priv->napi);
->  	netif_tx_disable(netdev);
->  	priv->need_mac_restart = false;
->  
->  	/* disable and flush all interrupts before stopping MAC */
-> -	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
-> -	ioread32(priv->base + FTGMAC100_OFFSET_IER);
-> -	if (priv->mii_bus)
-> -		mutex_lock(&priv->mii_bus->mdio_lock);
-> -	ftgmac100_stop_hw(priv);
-> -	ftgmac100_reset_mac(priv, 0);
-> -	if (netdev->addr_assign_type != NET_ADDR_RANDOM)
-> -		ftgmac100_write_mac_addr(priv, netdev->dev_addr);
-> -	if (priv->mii_bus)
-> -		mutex_unlock(&priv->mii_bus->mdio_lock);
-> +	if (!priv->hw_quiesced && !priv->scu_reset_failed) {
-> +		iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
-> +		ioread32(priv->base + FTGMAC100_OFFSET_IER);
-> +		if (priv->mii_bus)
-> +			mutex_lock(&priv->mii_bus->mdio_lock);
-> +		ftgmac100_stop_hw(priv);
-> +		ftgmac100_reset_mac(priv, 0);
-> +		if (netdev->addr_assign_type != NET_ADDR_RANDOM)
-> +			ftgmac100_write_mac_addr(priv, netdev->dev_addr);
-> +		if (priv->mii_bus)
-> +			mutex_unlock(&priv->mii_bus->mdio_lock);
-> +	}
-
-[Severity: Medium]
-Is hw_quiesced the right condition for skipping this block?
-
-__ftgmac100_reset() sets hw_quiesced on any error from
-ftgmac100_reset_and_config_mac(). That includes -EIO from
-ftgmac100_reset_mac() when MACCR SW_RST does not self-clear within the
-polling loop. In that case scu_reset_failed stays false and the register
-block is still reachable.
-
-ftgmac100_reset_mac() notes:
-
-    /* NOTE: reset clears all registers */
-
-So MADR/LADR may be zero after the failed reset sequence. Before this
-patch, teardown always retried the MAC reset and wrote the non-random
-address back.
-
-Now, if the interface is closed while quiesced after a SW_RST timeout, the
-address is not restored. On the next probe (unbind/rebind or module
-reload), ftgmac100_initial_mac() reads the cleared registers. If DT does not
-supply a MAC, it falls back to:
-
-    eth_hw_addr_random(priv->netdev);
-
-Can the chip-provided MAC address be lost this way? The MAC also misses its
-final stop and reset on close in this case.
-
-The later patch in the series, "net: ftgmac100: Restore MAC address after
-probe clock enable", does not seem to cover this. Its write in
-ftgmac100_setup_clk() only runs when addr_assign_type != NET_ADDR_RANDOM.
-That check happens after ftgmac100_initial_mac() has already read the
-registers.
-
-Would gating this block only on scu_reset_failed be enough here?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219070147.2228631-1-william%40wkennington.com
+The idea was that user can tweak this parameters. 
