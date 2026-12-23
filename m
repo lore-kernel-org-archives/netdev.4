@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027734;
-	b=GmXXVhe7CcbWYr9NGca1faS195ZjkzTKhyVX3IuNy8fRozW/Jg+q9YyU6tCouUZ6OEXn
-	 vxpChVIZZIyR5z9VMjyXZSzjYoFuYWPyy1yJrXIKY+reOlZAWifMN0KDpebtOf0yfF/CD
-	 LrIoinH+Zz4L78epXRa9fLZN7DLOLkSSQH573qYzb/RP8p8aLxENvI8d0/ysvWle2tQoS
-	 WI0Ze8MLMqx4pgdYXg6AryfEDdXse9eB4gKgOV5cgmzPiqnTOzIQJpIOinUxeNmZYno/d
-	 ipf4cDpqyBHh2guz/Kkj6+6v4hkum2aYZ0auAvac39xvywuv0uXlfyUOKiJrzJk2K4w==
+	t=1798027735;
+	b=g6CSIXCIYLHRHlw9xt/q8sZ2O9o0VJJIYj+F5+qoLbtiZR87ThthYnLNWJ7lnfsAJhku
+	 4S8YJX1mWhNql4rPZ+dD2NPdOY30cnEK2Ih2vRW5uHviVAMal0ff8fkP2OR7Zu3aMLLHw
+	 KAHTRg/wRsySMTNFsUnuD2Lvo2eJYnVmAfhYFKjoQjTKksuU9LoJKfGG1C083xsS9EAdF
+	 8aUDxjtZIlsw8II6S9WSmVBnX7b4FK3CsgCMMx4AGZDCXGobnHgn+U9zNgtY4V4yOoPFq
+	 y9NlrBpaiH52Tlvk36oe/dOIgR4vRAwsIZS7UvId6QbPV9i98Flg7/n6iEXPYcsPf6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027735;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=b/Tryie4LeQAFltvxuqC+fnWhEWJnB6Ozz3DHt2opbc=;
-	b=PLZJEfixXE1B4QUB+G7CiRgI6EQWJ6G1WDWmBypVmkqTn9M7I17yyJkXpmtIYWgx8BuZ
-	 jNzC9ehSvjrPM/c3y9v07NE1Dr0/PRyFVjydu+6xeYdAcWrdEc28ESQ3xIilkOis9prhs
-	 fAKL5tXJ7ZoiNQ/2pYZlDqPOn9Ub/N2NMscZR6E2fCjwOGZt93VXHbgGqPXbPQeU5wsjZ
-	 hQvEVGOUDZsyv7aM8bLUZTGy5BuJ6GsEnfgGiPteHdha/ZDah9MBhgVn8RiHpJMuFEgad
-	 TNyncLIWwNZFtL57TxpGGdzYTb2JsMyQtjyWEn7Vpq7yO+13lnEC/AquEkXwAs2vK3w==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=z+eY7JxwUtpUveFvU8jsZyVBZpkf4ak3Wh4upoU/YMg=;
+	b=HEo+sV45xCyPiwKTXKhc5khrVKGXeUgaJcrmXu6fsJZItXkDbGz0ntrdGdz1s0YB9IuX
+	 HxPbqHIHu6XLwsVF2PCm7b5hCBTGocFe9bgGYujJA9TR3bxCqRHkYgTH+zvy7QQPwzYp7
+	 mASUo7XOsZYwoslgFY9HC3UZ3aoSC0ob0w4yVZnW2skgiXZBdimnqcJO2KXlvG1iNdbLE
+	 G5Nlzfir/v7uxPZzZUh76VglXl9g67rPJzIG2c779Do27k3oBJ1c+x7bOJCINCUsb5vzh
+	 EoPl7WUaoPdOERASClKQZhIXNxVrEtNVa0zctBY7TUj4t7xv0L4XAAwOGw7bixoffzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ilyasm.dev;
 	spf=pass smtp.mailfrom=ilyasm.dev;
-	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=CR+90XeN;
-	arc=none smtp.remote-ip=104.207.68.10
-Received: from out-93wp-a10.jellyfish.systems (out-93wp-a10.jellyfish.systems [104.207.68.10])
+	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=Eq6FN2bL;
+	arc=none smtp.remote-ip=198.54.127.133
+Received: from out-2z4y-a133.jellyfish.systems (out-2z4y-a133.jellyfish.systems [198.54.127.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69423606A31F
-	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69423606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE27606A337
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 12:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE27606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=CR+90XeN
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=Eq6FN2bL
 Received: from localhost.localdomain (unknown [178.226.34.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW4B6fV1z2x99;
-	Wed, 23 Dec 2026 12:08:42 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW402l6Mz2x99;
+	Wed, 23 Dec 2026 12:08:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
-	s=spacemail; t=1798027725;
-	bh=b/Tryie4LeQAFltvxuqC+fnWhEWJnB6Ozz3DHt2opbc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CR+90XeNKW9Xxb0L6HjKFC82ML7T1eJEMvEHk3c3pZjBbSi8bOMob5nRRRO90B0ZP
-	 1fxwGfZZFUeMyl0NVS1ELWn8nJd4NBYqro1KZ0+hDrnHaD2HzQlpsmQHoIA9yFjhwT
-	 witBfOodfO5gZV+22+OFf8uWFyp4AwxCpG2e1BegyaPVNbhpkrNCUAe2dYJP2tSi+v
-	 s1XeVNaCma/4ZCDekzN/IuuZNF8pZS3LPvEUAP0C4//iqwlT654LvNCoyyQQOcIWgK
-	 bBKAgn8dpNnkdYlsOKU03ZxFvYYnRfnv9StwIRTAov8cCtbl3idI+rh3tJ71O2/pqb
-	 tKjnUlNfwk/DA==
+	s=spacemail; t=1798027714;
+	bh=z+eY7JxwUtpUveFvU8jsZyVBZpkf4ak3Wh4upoU/YMg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Eq6FN2bLoHUMyQ17wn6jsnyRPz5GLbGf1zZ6b8GH0AtLh00MWFCfL5+C5A6YoLstf
+	 ccx+lLboMgEZ9YR1ErNGDT9y0U1fL5UTIwmyKtmXzPawJRJeMGqd8YBJCEUsx+xLc5
+	 Fnw7++mlQwoypJyFIgtr8UeazveWB14csQxvVhJxYaq8BPebqT7nQ8rAxhVDL4uRk8
+	 Ft4tDbN1HEb+UwEF5sU/5qs8jdStMxkvfrx2Tz/KEGF7Vmcxlv62qkDP+EIbVT3mRd
+	 lEg/xA9LnejbqmUUyBnq4dcK/C1zgQ8rwcqYO3kvFSelNQZDBfdHfHvWF051FILSmc
+	 stgt6MYpWhuOg==
 From: Ilyas Mallah <github@ilyasm.dev>
 To: David Heidelberg <david@ixit.cz>,
 	oe-linux-nfc@lists.linux.dev
-Cc: netdev@vger.kernel.org,
+Cc: christophe.ricard@gmail.com,
 	davem@davemloft.net,
 	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
 	horms@kernel.org,
-	christophe.ricard@gmail.com
-Subject: [PATCH 4/5] nfc: nci: hci: check the length of the create pipe response
-Date: Wed, 23 Dec 2026 13:08:17 +0100
-Message-ID: <20261223120820.41792-5-github@ilyasm.dev>
+	kuba@kernel.org,
+	michael.bommarito@gmail.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	poeschel@lemonage.de,
+	willemb@google.com
+Subject: [PATCH 0/5] nfc: check received lengths before reading packets
+Date: Wed, 23 Dec 2026 13:08:13 +0100
+Message-ID: <20261223120820.41792-1-github@ilyasm.dev>
 X-Mailer: git-send-email 2.46.0.windows.1
-In-Reply-To: <20261223120820.41792-1-github@ilyasm.dev>
-References: <20261223120820.41792-1-github@ilyasm.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,38 +78,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: github@ilyasm.dev
 
-nci_hci_create_pipe() takes the pipe identifier from the fifth byte of
-the response without checking that the response has it. When a
-controller or secure element answers with fewer parameters, whatever
-follows the data is used as the pipe identifier.
+Five places in the NFC drivers and in NCI HCI read a header or a record
+from a received packet without checking that the packet holds it. Each
+patch adds the missing length check.
 
-Return -EPROTO for a short response.
+The checks were exercised with KUnit under KASAN, with the skb tailroom
+poisoned so that a read past skb->len is reported. Nothing was tested on
+NFC hardware.
 
-Discovered by an AI code review agent.
+Michael Bommarito posted bounds for the pn533 autopoll record walk and
+for the Type A nfcid_len in June [1]. They are not in the tree, and that
+patch's usb.c hunk no longer applies. Patch 2 here covers the autopoll
+walk, fails a bad record with -EPROTO and frees the response. The
+nfcid_len bound is not part of this series.
 
-Fixes: a1b0b9415817 ("NFC: nci: Create pipe on specific gate in nci_hci_connect_gate")
-Signed-off-by: Ilyas Mallah <github@ilyasm.dev>
----
- net/nfc/nci/hci.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+[1] https://lore.kernel.org/r/20260618025953.1878757-2-michael.bommarito@gmail.com
 
-diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
-index c03e8a0bd3b..8826f7e324d 100644
---- a/net/nfc/nci/hci.c
-+++ b/net/nfc/nci/hci.c
-@@ -546,6 +546,12 @@ static u8 nci_hci_create_pipe(struct nci_dev *ndev, u8 dest_host,
- 	if (*result < 0)
- 		return NCI_HCI_INVALID_PIPE;
- 
-+	if (skb->len < sizeof(*resp)) {
-+		kfree_skb(skb);
-+		*result = -EPROTO;
-+		return NCI_HCI_INVALID_PIPE;
-+	}
-+
- 	resp = (struct nci_hci_create_pipe_resp *)skb->data;
- 	pipe = resp->pipe;
- 	kfree_skb(skb);
--- 
-2.53.0
+Based on linux-nfc for-next, commit 5899836fd02. The series also applies
+beside Bin Luo's skb ownership series and Joas Antonio dos Santos' HCI
+response series, in either order.
 
+Found and written with Claude Code.
+
+Ilyas Mallah (5):
+  nfc: st21nfca: check NFC-DEP frame length before reading it
+  nfc: pn533: check autopoll records against the response length
+  nfc: port100: check the length of TgCommRF responses
+  nfc: nci: hci: check the length of the create pipe response
+  nfc: fdp: bound the parsing of the CORE_GET_CONFIG response
+
+ drivers/nfc/st21nfca/dep.c |   11 +++++++++--
+ drivers/nfc/pn533/pn533.c  |   15 +++++++++++++++
+ drivers/nfc/port100.c      |    6 ++++++
+ net/nfc/nci/hci.c          |    6 ++++++
+ drivers/nfc/fdp/fdp.c      |   11 +++++++++++
+ 5 files changed, 47 insertions(+), 2 deletions(-)
+
+base-commit: 5899836fd02784ca8a42e80c40f371c18aa60194
