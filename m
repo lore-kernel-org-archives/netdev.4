@@ -1,178 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798020364;
-	b=v6ajqr2lPA862ihEOb8z3T4aMwJfLHECJRJKgCyD9TTQ9DPpVC1gp221/E/JneSnQkmu
-	 ma/042wskdQHqSDivEEuO4Zi9B7LQJiVZWvcT4bj379C4z/owvcFLS4n3OMYa1SWOehRp
-	 xpN7nNeQYzA1vk6CQi8pir68tAIfAo4XIeR2WDiU87UUgRA4sw1nbx2bBqqGSVJAcGGct
-	 haj+3Z/UszHCMGdlepZAJ6ZOCCd9azBQrjgDNtpvdB8u8a3oR7BssgZe7S+oTO91rJ/lH
-	 KA7kb9+eIfN3XAodSr3/exuMAW3I+RWUy3xDK2VlbUbytfJf9ioeseWbprHegngTViQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020364;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=L3S3fZgv/Px3ySZ621o3wiMUxenka8hbRBxv7IBOh9c=;
-	b=YzeUbjXaLGfmfezPhnuLbSrb+YzTRgTLzH8JKV24XK2gpYDXF3q2IlU5K5EQTDrNxrOs
-	 0Cp8EULjlKdNa3hyQpJqYQXLNoulRd02crF7YBa3Hb53UMUw1InZ/y+ZWUp1If6NTx/TZ
-	 4DYBKOMnDdVnsVCEfx+ibYXgY+5D+a6VQnWUDKfdJPTWKZeSo9rQ4we878xC+z21l5nFo
-	 UsqjtxgDgpNpzwk3Og6ayyjq1ucsFfIROE6csuONqtXPp/fCBjAhZT2k/+ivYQLBxm9kN
-	 slPRjuES7GVvyuTC8tNkME6AplgDKcWKXmFYM2d4XTOMKS610dHGEhjvnuqVFdbi3xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ0usgAr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798021666;
+	b=JfdVRgqZQ2uiqJlKi1L1PZRjvyeVWpQ+6bPc00Rrgcjf9xcNp8YEdX0NRF6+7HSnQoOi
+	 vGN0msJIBty3+jotGFJOWg6F6jzOQTFVDWWZDcrLq+clnqLVherxsycyY9ljoGmwWqCON
+	 jS0wZKl/5+6PK77GrVa6JxeYbYn5I9ECTy+SfHK81PJd930ZwhDhD3ngUeDmvhiOP1eBN
+	 0l5b5YWBOV8GAimHJQ6ejbpgEDs/c4Mj7FD1FS9q3KaEnoaBg/8Wd2oNM3TbOAftsU/eY
+	 21jOAETzc74COBJv/prF1nH3yNbldFmQ3JC256Cr2yRYCNXk2hjYZkm+eAGNPudoREQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021666;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hRcQFrJz3UNguGFFD3z4DIWSoxhtGqt/m13cJgAN6LA=;
+	b=b3Scy4mN2ffjmGKcTCwIuDjLD8ykS6VlwxOEIJjrGflX6BPtEEf1h7eBiURoQ5W75/P5
+	 jLVQxkjeDZ/80OSQVq9TKxMw7OeyYzBHvDaoudaPN8vX9nD3Pt209qtYbMXZM0C/g75UN
+	 VC3c8eZlgusHKOEfaT9Knjs/Z9XRxSRdTNgHVMn5IKyzoDxrk3RvWgakesn5bPMmk1zJ4
+	 WIuBjP7ShxoRLrwubyajffRZRuai/NMQ6l35EpaVypdbFGuaaxvFnO9I4edowXAAPpnGv
+	 UcmeHVZ/pCQFx6jS05X3e1lI6Nm6vGzACh8K0Qup3n7spAJFzjGVExv85YLiO+1mBuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxsINT53;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997FD606A31A;
-	Wed, 23 Dec 2026 10:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 997FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DAD606A31A
+	for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 10:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29DAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ0usgAr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxsINT53
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1961708a12.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 02:27:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798020364; x=1829556364;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=L3S3fZgv/Px3ySZ621o3wiMUxenka8hbRBxv7IBOh9c=;
-  b=bJ0usgArwYKWta3wx5K9OjVLDaHzWcmGDjeYzJKbYn1A//PakXgcfIuu
-   xjhQB7eDSTsuEybph5ZqYWv1GRvi+vV6d4KRA48BOg+lZ8qztL2sTUOJ3
-   gvVp1H/3QEyv0Q2w5N6anBMZ4+DAF40H8LdbdO2CmOxOV0f7W2YINpUR2
-   RRMFXtxzYXBlHzCSF7Hp3ym1PLnN7t8HLcDUX28lQPp7tkZCv8PSPu1fR
-   12ZIPzJG+ML2TzNYQzp50OqTC8PVSSSgW7O/H++x99AJ/IheScJOi4ioy
-   iqFzDky7SZtWepDDd1kqKKKyf8WInAd0wRe1bBc4qOHe+HjZc8iQ5mlop
-   g==;
-X-CSE-ConnectionGUID: 6/Rb0/OGRUOqEFdUcDkszg==
-X-CSE-MsgGUID: N0kcEimyS2GMZPQmVgkbbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7198911"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7198911"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:06:03 -0800
-X-CSE-ConnectionGUID: OV/Kg5rwQSmWevIPt9mO4w==
-X-CSE-MsgGUID: Iqy7wwaTQxSN/Ns/urxTRA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19564070"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:06:03 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 02:06:02 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 02:06:02 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.38) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 02:06:02 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tjab45FPCJSA4NPp8bas5B+ftEtY7VqHi9gUDh+GxqcGqcZKvG15uWqJqFRLzSzZE24U/169L0gLAFNX9Yns3Np1/8Ajr/9BfrJpGJWS2wzHRZkB8OYjKRnF80GHm5c3bXsXiToGiGB/4A2CnsM5ACiF55CVvDyyEUqaxXMF+R3AKaK8GefgEQLSuNt8R0Ji/tvdG5wWA+r8ctVYtkeDaN1GkIYXQbNeFnSDDHHOJdSuPjXnc1vwSuapwWSp2wV8etrgqaSP41m06Li7wgjbypdUe7gmNE1imZ6Ss3WFsNt+52RtYArsnTh/+7yG96bKQi0Urz6Zv4FjjTo5sMnMAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=L3S3fZgv/Px3ySZ621o3wiMUxenka8hbRBxv7IBOh9c=;
- b=bWbUFqigBwmarvDZzsT0+cVfQjtvRTQUN13xKayGgZWPE2JpfrQAA+N1WljI2ow2cgyHqZunUsWg5vUFZEw1N5Nadnty05ldvQv/FmdBA0yv1/Nmy/Kuzb5WHZFRZuVrOgshBEknZv53oNPWT5drrXXMZUgmCERtThv7slpKcD2+3OIpL6u6fZlAlKcUbEmqlTXgNCoJaXeuJUhhg0UAOElypGhfosUXONbOFUb2gx5T+YbpdsRBATF+iAqHioG532hLbntVlwXyj00N3sAU90FYE8ezeGpUAB4sbm6LsXN4CmX8OjL6UUpRgmcha/q7UKG325OkShkugtjN4UTBUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com (2603:10b6:303:22e::22)
- by SN6PR11MB179726.namprd11.prod.outlook.com (2603:10b6:805:1c::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 10:05:58 +0000
-Received: from MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2]) by MW4PR11MB6984.namprd11.prod.outlook.com
- ([fe80::924e:9c6d:73ec:27f2%5]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 10:05:58 +0000
-From: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>
-To: Alex Guo <alexguo1023@gmail.com>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH iwl-net] ice: dpll: keep a valid lock status if the
- initial CGU read fails
-Thread-Topic: [PATCH iwl-net] ice: dpll: keep a valid lock status if the
- initial CGU read fails
-Thread-Index: AQHdkrMWbnLLjieBm0GfdboLg7JMO7dqX3ng
-Date: Wed, 23 Dec 2026 10:05:58 +0000
-Message-ID: <MW4PR11MB69847FC1D87ABCEED12FD3339B27A@MW4PR11MB6984.namprd11.prod.outlook.com>
-References: <179801254853.3139202.17831772822205131968@gmail.com>
-In-Reply-To: <179801254853.3139202.17831772822205131968@gmail.com>
-Accept-Language: en-US, pl-PL
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4PR11MB6984:EE_|SN6PR11MB179726:EE_
-x-ms-office365-filtering-correlation-id: 215ecaf5-7bf7-4430-c4c9-08df60dc577e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|18002099003|6133799003|38070700021|921020|22082099003|10067099003|261009223027099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|261021123027099003|11063799006|56012099006;
-x-microsoft-antispam-message-info: YXw42kR6jAdcj1kL0slKXvcAh0qo2pRqRtiEtTRhqcoF/kqWHg1ZE9bKTFYvnr4H8bm+TuqnDeQ/mja+7mY8wafGVa1hYztnKzOMgsjlPhUaEtcaesI7eYRwKXJ7th6z5dy6iFMrHhTqBSxKgt+qe+SjgmadiCgLOK0v19/wR0j5RH4AawJgDIRtU4+XeIUpL6Qz4Xf7vMURHOzO4moSrN/fBM25LRZjB29AO5jrYeY3AUT4S7kbqxaSRyOApBru6oKX9c26K/uWvQHcYk364VQHkGUJ00QvXjRr4SNacDrRuwOZeqM6lmqAIbEdaxmhzaxHcBu2YQPPnEKAi9Yv9nt1HQetHOY/fPWZD8VwX6G4xfBk2yNrAVf/pGThvzX/8W6j4KHseSISvkD6nLz+mew6L7i5+5kqY1Dz5UTRCUIjE7Egzkvk9QpAZYbnCNetzsv1xGmurpgLw+3TfAt9Y1yGqyNHveL9EcOqvDDJleYXBedGeXAqtpFak1+LZsPvi3hh59RInChJGlMFV9AD/j26UPkMMteJg9mVnARZxNWuWcb1IyORfZV1BwiMGKgrz3lu7O4B9UcvaZviu5yfTOaSSSkzt5jPSHQr6+Ef8qwhuuRi30bCRK6G+GCooNmxBbhTxIiFLswAkCtf5/UxpLgZLiv8YldzosTsN1/hBJ+AjAwY5NmRGqCQ8620Z4x4pHjgT0VC3iu+z0VSL/8O8xJQ5ClJ5e8HMVHBRBslljHouoehnmlSxITq6fplEM4p
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR11MB6984.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(18002099003)(6133799003)(38070700021)(921020)(22082099003)(10067099003)(261009223027099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?mCGM64e0D6uYSFl9pdJjv/1OgMzGfng5yM1MsYKOq+Rro+y6U3+sWCeGWIbt?=
- =?us-ascii?Q?5CYWwMchDfQwcUZ1eTH2RH+6M8dQpjUY00lW2L70A9qpJNRZQMqJpZfaoD1j?=
- =?us-ascii?Q?FR+AFUPG6H0VRM0OrjBO7qlHSI+0hpp2OOR/LHhG0Q0XnkTY1L3+4SoSXSMi?=
- =?us-ascii?Q?4gooTHuuHVb8MkOHtYnfXatKFDlBu92TLCnm7Fs2RNn/ZWD0DMhQLvcgWFN4?=
- =?us-ascii?Q?Tfqd+hUO3FjYra5XRQO8ohR3hJLU8wPVQGv71xXzzM7bkwFeSPf1TRGLh48G?=
- =?us-ascii?Q?URgj5pa7pqxemAKvG806m9rd8PmQZHdIM3DsAhVv3XC5aUe8moDEu0ppAqrZ?=
- =?us-ascii?Q?4qX0v990fWnMuK26ZQzS+6QZGL0ugYG97tz9+oI3puXYthsUrxNsJU0UiKqM?=
- =?us-ascii?Q?yCsN+2CNLUbXTpY1SwwDMF5oSgH3WfRnDMUwVsVewrqFGYECeMikwuC8kCyX?=
- =?us-ascii?Q?zzrS8xe6nOPD7kd+BdorpDvSzqyjqb/L8Kg7f0VuY66uHniJrKNOn6BHZa/3?=
- =?us-ascii?Q?BIDd53MP+dUaryPbeV58hx1XpsZY08XXUUowo5ETKFMTsGdYWLpdvcQAKlLL?=
- =?us-ascii?Q?dGEWQwGOosp8X8hM4vLVHSc5w7RO3pvaXynk7G4I9c2H3PaN6stIdrA4+fu4?=
- =?us-ascii?Q?cxaOKkprGuBYyVzqv9YIbOcVJytxsa2TRNhiOPJBHLG7s9HybqaEPZDT9mQX?=
- =?us-ascii?Q?YAulxCEVtluE/f7ebRVlcOEB1pBLriO0O2Ti4u8thE0JimkCK9DBVyIoP3h4?=
- =?us-ascii?Q?X3bjspVyI4KZb4zIyurNEsg4+rno9aC+V/7M6/BbqxH+86UEMzYoDfuX52l2?=
- =?us-ascii?Q?QrJlfIRR6cbDApu9iPL5AO/wxdXL0TndzDwPgkD8JVTa3MH8VhpebOcygB5/?=
- =?us-ascii?Q?I5av0UfF7yNHMqp24mqGqijcgqm+wqhcWFl41MwjUrNIRfjV0ziRMpH/Emjm?=
- =?us-ascii?Q?ekAi+aBtc60jVVRNxSEi+W93ZI0B9GHtTgyE7cmoCO2mHUgnfq0PYhVaWq33?=
- =?us-ascii?Q?R34WaUiDdaj3rC8R1st+lnDT6Co/nwIpKsQc2nvTPyxSSQBT536b1lt+BxR+?=
- =?us-ascii?Q?9LBMTxCUytEIdBwGSjh3D0KPj9HfWdiYp+KyeV7H/ikUGAAgQqX+GNY9Y2jS?=
- =?us-ascii?Q?MLt+1NgAxAy0iLjS+w99gY2wpgaO/ip6Jh9EKAVuKq2CH9SaK2ngzxhPDdni?=
- =?us-ascii?Q?CRkIiHz/vezOSurYU9arIFN7hz93tSp3F3pjxa87lyCMFWLnYlDf1QGvG20Z?=
- =?us-ascii?Q?qsva86wjhtxa0/820eSlBm/ckyRjndP23YTUulxOAj0HWonkYc8DtJzkIoDq?=
- =?us-ascii?Q?iaGLL47RrcPcIStcVXrkn/CLzhqOLbGvvCXrYRAxDX4kN80SMMc0CkUNIPbC?=
- =?us-ascii?Q?xyEoBE53EJ3Ig8ZqLFIUK04SaJqxWUN6CWxWIzfjiU69Sds/04oLotMacQtt?=
- =?us-ascii?Q?FxowzHQrJ0DzobrkcoYetYS1Vw94fxngXsqjhTJ5LFoq+i1MHD9WC/ssedWh?=
- =?us-ascii?Q?olPHou9+52AdR3bs8uc5NQlFQgRlyAcFeDFPMRnj4Qn8ltApYnbthtqrIG1O?=
- =?us-ascii?Q?VUz5Ya7zameZOpVd/E6IUEN2A9cw95baQkvIwOn+EjZLHIZgjAALsMFFVRf1?=
- =?us-ascii?Q?CR2H9NqyCu3oWxcl39tagfoxUw0j9zQf7TZaAJ/zbFoQxN5DsaOpQv1SuKl0?=
- =?us-ascii?Q?ZV+370QFQCYJlIcf4Wnp06unHcoTAIu5fqHEaX4gm8CXclsASGL4dcp/XDlP?=
- =?us-ascii?Q?y5dyXTy2zQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+        d=gmail.com; s=20260707; t=1798021664; x=1798626464; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hRcQFrJz3UNguGFFD3z4DIWSoxhtGqt/m13cJgAN6LA=;
+        b=MxsINT53rp4uAx5aLL1sgKkGGD/D0rRZZjBxuQs+OdIv0SARoMx0Ej0A6gBOLIKtNQ
+         NTrvBeq2Y0XcuIRnmf4Whm1xkvlvcN73B4N1TE3CxW+VCN+M9gQX6bS4bkLVN5M9L/Cc
+         CrIOIOEBPeBb4lvAD3WrbExAEwp9TrDBYzskzyABX/JDt6SVNee67cMAjQtqZNahHC/Y
+         aKTrNkVPaEE1xa2L1bNHprouvWS3BdD1o5pq4SuVNnpw+SYipgQwVCK+MtYpjKYgttd1
+         ch00GtxcnZX5cHoHXX6OnbODI1j9P5LuFqtaP8kQH5t3o9ZfJNQ/HznOvHGTec9+HIlG
+         M+QQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798021664; x=1798626464;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hRcQFrJz3UNguGFFD3z4DIWSoxhtGqt/m13cJgAN6LA=;
+        b=tEZMPknSJGzQfvicdBrQfXnrRQKQHHEcuo0D3lHMO3kscXqClqs5ggfJ123ALsa8fR
+         8jXH+hDDjkMwdm6D2VSp92wPSikliCcHC+OpJsoPu9eFHL23i0ML7Vn4iQ33VYkJOoqy
+         9nRkvrh32YrxL6OtYienXIXD7QAkrl2ufaqu0frsSTnn3z7y2Jt7CuJN4Hk4LeXeahyh
+         zT6+NyG8CNpudD7mjhjv8rdZsBPon3Xxm24HRlQUT1aS1EVj+rwblXG//qpf15kmCS43
+         Vwt+e+LONOmgpzJen4YWNo3+8FQtYWlcChTIcMH+93jGO/1KrW+b3u+JknWM9zGwkM6o
+         hFuw==
+X-Forwarded-Encrypted: i=1; AL+hErF73vmvMiy/+i26pY9r0LeFJePCWl9phJKBMiYfNuiLrFwYRPV3OoEznRuAB2PEwEvRWwWtI2Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFu/ufB+6wXmgbYP9oL3NXESzI2Uq2ppCzSZ85pD/3TnbqNqshW
+	ss88LttppwNCq6SJH+aFjqFgDCwrnYm//4lK+X6ftuNN9TFKFOJYtsYa
+X-Gm-Gg: AZFdTZchkZ7aAwHyz/dp0jMSUoEu4RynPl014nWirZwKMomku9MM0bJXPMcAGKlvRm/
+	pgwucEhXlaJerbIOhpVO+vqdTbKVCEsXE0Jl4JW6N3C6VbikmGQZrpWvnXaNwJpL7XlBbR/f3uD
+	Hwp4ZMLMQ0piuLXjqwlwetkGxAGZlHTB58YfsyY15Yv/D/ezdwxH1hdRF/HMtcgGvhVOLoezj6s
+	tsz71UXnY103KbzfnrN6d3PYAtQw8MdUE+x6cFb7FJfol2+3in7l51RZFUUe5gqE0g/8lcBdO4V
+	19MSV4Bz1xluxK9gn0paScVnQ6nvLRD8ihnC6cxC9u3dn3RZX60Glxa5cXMVEQIja58wpNuUUxG
+	88JHGSCs743WLrLLLlruA6cDFOmNzzvLI0QUce/OlAjCLmzxxXWVxStAs6r8H2sAyTr1dyOnq0b
+	qDWNWxnDOHR/2FDvJ6HOkDuM4wZmwUO75j6JFqB7dGZi6zEryWFSVf30XcFg0ABL5U8RhRhoC9F
+	50Lmmn9BNj5vvFK9gq3MulObyhzHfRWc7fFfd7Zm6NZY3JKgL8weO1nHBP9VTWHq++fQBIWlqSx
+	l2UGsRAyCAMR6VO+dkmUgYTt4fTDyo3KDOeZjskxX+5mrXGKshrBAf4S1fF0zQ==
+X-Received: by 2002:a05:6402:4145:b0:6ba:4ca9:86b7 with SMTP id 4fb4d7f45d1cf-6d2ffabd41cmr3154721a12.21.1798021664440;
+        Wed, 23 Dec 2026 02:27:44 -0800 (PST)
+Received: from theodors-laptop.. ([5.255.118.7])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce44824a0csm3474125a12.20.2026.12.23.02.27.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 02:27:43 -0800 (PST)
+From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	wireguard@lists.zx2c4.com,
+	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+Subject: [PATCH net v3] net: free core-allocated per-cpu stats after priv_destructor()
+Date: Wed, 23 Dec 2026 13:27:25 +0300
+Message-Id: <20261223102725.383490-1-theodorlarionov@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -182,103 +101,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: U2D/NtvQt7Jz0rmajGY1gvanCxJx3YtILq1zHigDQbUJGGWDhKQzNFgxh6JijIT9NaaZY0hUyLUjjztYP0lsBHZW7xOsBeNyfVVUAwy7rF1gOELB37X5B6Mu4S4A8VsvtVqBE0XfwRO0hqsA9oRWtam5y8ODPmB8x7Eu64JMUGRzq+339Q8zw0Z6lJTzqOX9vFTQkknGjK7Ao2o+UHJmfCILrnwViusmy4/ndHiCCU543rJmKxaEEjjnwoXdCD1+4NAsFPq2uVCPa2Gd73OAZYzSjI6vyARVplZuI3RI4o5Q/MoPu7AuKWJaQ7qhFno7Hsz96zLKYT7au6iKg4ESYQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR11MB6984.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 215ecaf5-7bf7-4430-c4c9-08df60dc577e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 10:05:58.5944
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: X+6YUEYJv/Lid7EaMeIAy/NAt7RlCY6DHzzsgLlU1/XZfjT+mfzbSMmIuqhy7QN+6ivvXx/f76x+oa1yJJoSO99/NSyXrxyC7pDS6XtfDlg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN6PR11MB179726
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
->From: Alex Guo <alexguo1023@gmail.com>
->Sent: Wednesday, December 23, 2026 8:56 AM
->
->ice_dpll_init_dpll() reads the initial lock status of the DPLL from
->firmware with ice_dpll_update_state() before registering the dpll
->device, so that the creation notification carries a valid value. The
->return value is ignored. If the admin queue read fails,
->ice_get_cgu_state() returns without writing the status, d->dpll_state
->stays 0, which is not a value of enum dpll_lock_status, and the dpll
->core reports it in the notification and in lock_status_get() until the
->periodic worker succeeds in updating it.
->
->Set the status to DPLL_LOCK_STATUS_UNLOCKED before the read, so that a
->failed read leaves a valid value that the worker later replaces. The
->failure is already logged by ice_dpll_update_state() and registration
->is not made to fail, since the error can be transient (for example
->during reset recovery).
->
->Fixes: 7a1aba89ac54 ("ice: dpll: fix initial lock status of dpll")
->Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+netdev_run_todo() frees the core-allocated per-cpu stats before calling
+dev->priv_destructor(). A driver that only quiesces its datapath in the
+destructor can still update the stats in between.
 
-Thanks Alex!
+WireGuard does that since commit db2952dfbdf1 ("wireguard: device:
+leverage core stats allocator"): the handshake workers and the peer
+NAPI instances are only stopped in wg_destruct(), so update_rx_stats()
+can write to the freed per-cpu area. This use-after-free corrupts
+whatever gets allocated there next, e.g. a fib6 route cache:
 
-The fix seems fine, although rather low prio, as cgu Admin Queue for
-DPLL would fail anyway, the device would not register at all.
+  KASAN: null-ptr-deref in range [0x0000000000000118-0x000000000000011f]
+  RIP: 0010:__fib6_drop_pcpu_from.part.0+0x103/0x310
 
-Reviewed-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
-=20
->---
->
->    Evidence that the bug can trigger:
->    ice_dpll_init_dpll() ice_dpll.c:4577-4578: ice_dpll_update_state(pf,
->d, true) result ignored; on AQ failure ice_get_cgu_state()
->(ice_ptp_hw.c:6117) returns before writing *dpll_state, so d->dpll_state
->stays 0 (enum dpll_lock_status starts at 1, include/uapi/linux/dpll.h:42).
->dpll_device_register() then notifies and ice_dpll_lock_status_get() (860-
->873) returns 0 until the periodic worker refreshes it. Needs a failing CGU
->admin queue command at probe (rare).
->
->    Similar fixes:
->    7a1aba89ac54: the same problem (state 0 reported at registration),
->fixed for the success path only.
->
->    Not done: no reproducer; not run on hardware or with the affected
->device.
->
->    Threat model: regular bug (a wrong status value reported for a short
->time after a rare firmware error).
->
->    Build: Compile-tested with x86_64 allmodconfig:
->drivers/net/ethernet/intel/ice/ice_dpll.c.
->
->    How it was found: by an LLM-based static analysis tool that starts
->from
->    existing bug fixes and looks for other code with a similar bug
->pattern,
->    then confirmed by reading the code. It has not been reproduced at
->    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
->    hardware.
->
-> drivers/net/ethernet/intel/ice/ice_dpll.c | 5 ++++-
-> 1 file changed, 4 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c
->b/drivers/net/ethernet/intel/ice/ice_dpll.c
->index 5148e419f49a..58f38f5f9ff4 100644
->--- a/drivers/net/ethernet/intel/ice/ice_dpll.c
->+++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
->@@ -4573,8 +4573,11 @@ ice_dpll_init_dpll(struct ice_pf *pf, struct
->ice_dpll *d, bool cgu,
->
-> 		if (type =3D=3D DPLL_TYPE_PPS &&
->ice_dpll_is_pps_phase_monitor(pf))
-> 			ops =3D  &ice_dpll_pom_ops;
->-		if (cgu)
->+		if (cgu) {
->+			/* keep a valid status if the first read from FW fails
->*/
->+			d->dpll_state =3D DPLL_LOCK_STATUS_UNLOCKED;
-> 			ice_dpll_update_state(pf, d, true);
->+		}
-> 		ret =3D dpll_device_register(d->dpll, type, ops, d);
-> 		if (ret) {
-> 			dpll_device_put(d->dpll, &d->tracker);
->--
->2.43.0
+Free the stats after priv_destructor(). The device is still pinned by
+the kobject reference dropped at the end of the loop, so this is fine
+even when the destructor calls free_netdev(). No destructor frees these
+stats itself.
+
+Fixes: 34d21de99cea ("net: Move {l,t,d}stats allocation to core and convert veth & vrf")
+Fixes: db2952dfbdf1 ("wireguard: device: leverage core stats allocator")
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+---
+Found with a custom syzkaller-based fuzzer.
+
+v3:
+  - free the stats in the core; the wg_stop() quiesce in v2 left
+    packets on peer->rx_queue after napi_disable()
+  - v2: https://lore.kernel.org/netdev/20261215075220.973519-1-theodorlarionov@gmail.com/
+v2:
+  - cancel the handshake workers; v1 flushed the freezable workqueue
+    under RTNL
+  - napi_disable()/napi_enable(); napi_synchronize() is a no-op on !SMP
+  - v1: https://lore.kernel.org/netdev/20261209100126.123746-1-theodorlarionov@gmail.com/
+
+Possibly related syzbot reports:
+  general protection fault in __fib6_drop_pcpu_from (6)
+  https://syzkaller.appspot.com/bug?extid=1e7754bbf472315fa1e2
+  general protection fault in __fib6_drop_pcpu_from (7)
+  https://syzkaller.appspot.com/bug?id=2faf8b62933cd4c2221c6e1babc5cc0a2f3c00b5
+  general protection fault in __fib6_drop_pcpu_from (8)
+  https://syzkaller.appspot.com/bug?id=720b4a284d4d0cd43e38c0b918c21038cf8b5b70
+  general protection fault in dst_dev_put (7)
+  https://syzkaller.appspot.com/bug?id=780f554e4d489bd0205400f9fcfcd4f3d7b4e5ea
+  general protection fault in dst_dev_put (8)
+  https://syzkaller.appspot.com/bug?id=ac1d140e92ae45461c3d66eae7bb4df980be0d7b
+  general protection fault in wg_packet_receive
+  https://syzkaller.appspot.com/bug?id=508816a33dbf17dd721533884e51359373912e81
+  general protection fault in wg_packet_send_staged_packets
+  https://syzkaller.appspot.com/bug?extid=74b619ee17a93629f02c
+  general protection fault in get_work_pool (2)
+  https://syzkaller.appspot.com/bug?id=de35c5142a1ab96aa894e0e461a74cff9ea38c5a
+  general protection fault in get_work_pool (3)
+  https://syzkaller.appspot.com/bug?extid=4e0017337d722bcb26a9
+
+ net/core/dev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415ed..2b56dfa5170b 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -12183,9 +12183,9 @@ void netdev_run_todo(void)
+ 
+ 		netdev_name_node_alt_flush(dev);
+ 		netdev_name_node_free(dev->name_node);
+-		netdev_do_free_pcpu_stats(dev);
+ 		if (dev->priv_destructor)
+ 			dev->priv_destructor(dev);
++		netdev_do_free_pcpu_stats(dev);
+ 		if (dev->needs_free_netdev)
+ 			free_netdev(dev);
+ 
+-- 
+2.34.1
 
