@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985816;
-	b=u56dcuF4FkYW96MVvDg57fGh6o1PH0tPxEm0aT4zwTKqFJ9j0xDjniJJRHTjLnC8wjw2
-	 NBPuMoyawXb0hqXFjrdrRvstoRPcvKSlFyyAJwT9S9qJcE0SaYbnSJ6CEH19YKJgzcyOO
-	 XCl/X025T7FTD+mg4T5d2ONqUjMi4raJbCkI7AoIvUmhDZDVWKKvJHkSkPu1MXx9BYrFt
-	 YpWyq3PTje5mcs7d/H0sEavsVmtDfLha8SICplo669ni/lZJ2toOV4tbGx9cmNhnyLIWO
-	 O+1Irn0z/hytOaj1vRJt2Mjum/2G5Ju/Fc6D5E8QBensx/u/jHUk1IHWUCrB21MGN6A==
+	t=1797985818;
+	b=N7XqrqqCg+ZqAblJFM7AnSmKA1R8hxAaa/4eSSw4afOL5Nik7bRFMYgaUxxtDJpX7SY5
+	 wRLXIl6Gf/Fh7Rn6KcmnVhQUyLxMBhE2LZ7sFt0VNxPL5VpPXsLnrN3GK4Y1zdYdhLpSW
+	 w/kE+O/uvU90gtzZSzx2E+/XPTyyty19KyWYnR/c/2nu1Tqc9NVRvVhoEfpw/ETqrWt+l
+	 r5zzD5AT6gS/S5Nsa94iMOZZstLMkReetbUAG6JzI8eXhmMVIRsFGkcos5EZ2ARzIWif0
+	 zAW/zQ9x0mrnIvVSIf5oVYwx8+KiZXbr3SdJNckzgHZ2dhfRYtgr1YJFErvvUerGfog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985818;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=y4/DHAGcD/ILYD78+ou6Qiyz3HiAolD3ap4jcVOeioE=;
-	b=qw69DqC8o5msiHF3OxKR3twun2LmCmW9trhF9T28drRhgZ8FD5HkWqHdzxOL1dk2EBBT
-	 0oeUNihUtqAUoVWnm7XZi0zTzVSTuH35HBE79/kQNnsAGWFuTtBlIxrlDqa4nXKpUSU2+
-	 cVpblktoIo92/GlelZYQhy0+I+i+Be5hAhKxWb0Z6TnItUiDf2QjVh3kf92yyZYXU2SMN
-	 JJj6eVZ3FI9oJvxqRbZYGih4M3P9gKIG83Oj4SM2pyxPVMfN3z1bWyVaJEH6TvvzetmX5
-	 M0KuJefGljaCiqxMiRAwcrNLqYCUVRiAIsZkKNmr/u577gDvz7Qu+W/5KYfsO+gS7vw==
+	bh=NhDG8FxTYy/K+C/DHGSamIRG7ijkgxCHmmkUbz+SNFE=;
+	b=zoZ7OEpgtWALqrvA3G6rGKiARWh7/ivdlkXKGiff1JtLbVTnoaMOMVYvYem/vvaE7+Fu
+	 3P9xXBAJMSdUCk/78BP8XojQZzCS9OcbBwaTquFRG2TPAhHiOEA+fZr49j+0KhryHEgo+
+	 QPgjUUmewiV+Or0Ig0uY+AmoYTWsrxG3MliUt3AHateCtFVzkiPA9wkYbbVu1jQJMseTi
+	 xQGLWAdmbWBDrxcRx6wjpWs5/QTppyxPcg2gY4rmjoXoIfhJ9diNsoUs1ZkmBAgS6H6Qt
+	 t/jSnkLFe/Oow+YWcg4/sr+nPk4H2Y9Tm2XVlFIuBOyI8HeqvbMmgtMIPC6XngDC/Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/jwBrMC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0pp6Npm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01C6606A334;
-	Wed, 23 Dec 2026 00:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269BA606A33E;
+	Wed, 23 Dec 2026 00:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/jwBrMC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4891F000DC;
-	Wed, 23 Dec 2026 00:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0pp6Npm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007891F000DB;
+	Wed, 23 Dec 2026 00:30:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985816;
-	bh=y4/DHAGcD/ILYD78+ou6Qiyz3HiAolD3ap4jcVOeioE=;
+	s=k20260515; t=1797985818;
+	bh=NhDG8FxTYy/K+C/DHGSamIRG7ijkgxCHmmkUbz+SNFE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=K/jwBrMCTAGKO0z+3mo69dS51xJfv+lX81wVJ8fKH27JdD8cl0tNkHYZ1HDz88Dab
-	 uh21vFoAzBU/NjRmn4+qo3WtyYwao9xUrt6649JP3t6b2g7VKOb4Dap6Fy3MIDFJKs
-	 7bjFMeXpnYzT20GT0LlMk1nACjEC/JlkbXkygPGI/03cvc5XuQlRblCePhCXmLT7EC
-	 y/1mGFKSlK129U0zcyu/4OCZsPCRurLBikuBEhjfYOfNAugiFK7VDwaQEznuEsmNBr
-	 cb3fFVjQ90bHCJNMyow8GxkGstVuzdpwVij2pikFllqVfI9aiKH1mHG5BK8JHmUK/o
-	 /y5EgtvNWEVVA==
+	b=g0pp6NpmiQAkD5XUJiflHDee5bX5EklpeOUZLfGwdo480ISLgWed5Fl0rcqhu1ChM
+	 Oj9N3a6hLJjTKovweGy6rM93SyH20SbK9K3ZwN/+mtJJU5X2+V/Xa4ti3T1A2vlPMs
+	 30cM96bAMjO4JtCrK0f57o8V0PbzjIc+fD03XSzMtI8ylVHaBxrQQ5oHmTqd8AIKn8
+	 W/yVEwSXa9b8zH7HwST7Iuk1Ud8LIFpi5conTDS53Jd9l35070ip7znzS0MQMAun1w
+	 PkwKEVL4/iWP0zdq0Xqj5oBN+jlqcjWAcNc1CTARvc7HbAzlWAnsX8tl05gGJ4+Scn
+	 2nbRRC+gEiN8Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB493808236;
-	Wed, 23 Dec 2026 00:30:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D9B3808236;
+	Wed, 23 Dec 2026 00:30:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: Fix promisc state when the promisc table
- creation fails
+Subject: Re: [PATCH net] net/mlx5: LAG,
+ flush the LAG workqueue before freeing a member's devcom
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179798581499.1371170.6619200225372149793.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 00:30:14 +0000
-References: <20261221074249.3076978-1-tariqt@nvidia.com>
-In-Reply-To: <20261221074249.3076978-1-tariqt@nvidia.com>
+ <179798581649.1371170.8894082581547764260.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:30:16 +0000
+References: <20261221100106.3190051-1-tariqt@nvidia.com>
+In-Reply-To: <20261221100106.3190051-1-tariqt@nvidia.com>
 To: Tariq Toukan <tariqt@nvidia.com>
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, ayal@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
- leon@kernel.org, linux-rdma@vger.kernel.org, maorg@nvidia.com,
- mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
+ willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, ohartoov@nvidia.com,
+ saeedm@nvidia.com, shayd@nvidia.com, horms@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 21 Dec 2026 09:42:49 +0200 you wrote:
-> When mlx5e_create_promisc_table() fails, mlx5e_fs_set_rx_mode_work()
-> clears enable_promisc, which is not used after that point, instead of
-> promisc_enabled. ea->promisc_enabled is then set although there is no
-> promisc table and rule, and the NIC vport context is updated to
-> promiscuous. As the promisc state is considered enabled, the table
-> creation is not retried on later RX mode updates.
+On Mon, 21 Dec 2026 12:01:06 +0200 you wrote:
+> From: Shay Drory <shayd@nvidia.com>
+> 
+> mlx5_do_bond_work() and mlx5_mpesw_work() get the HCA devcom handle of
+> the first LAG member from mlx5_lag_get_devcom_comp(), drop ldev->lock
+> and then lock the handle. Since the handle is registered by the LAG
+> layer, a member unregisters it right after it leaves the ldev, while the
+> ldev and its workqueue live on for the remaining members. A work that
+> looked up the handle of the member being removed can then lock a freed
+> handle.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5e: Fix promisc state when the promisc table creation fails
-    https://git.kernel.org/netdev/net/c/4bac3f0b62b2
+  - [net] net/mlx5: LAG, flush the LAG workqueue before freeing a member's devcom
+    https://git.kernel.org/netdev/net/c/da2d50955d10
 
 You are awesome, thank you!
 -- 
