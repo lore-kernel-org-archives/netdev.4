@@ -1,114 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102155;
-	b=479YrL+RZYVsIlgfPRbIctqgZuIPYmY55S1GALEKDLl4kpJuva1D9Z9QlmJhKdc5c/vO
-	 VSIHJEu3TtoHZii4I+92DUJF6KWQ/qPZH/HENE/8jOnxMIWuXWhfj7nCJnpVq0AMCO0B2
-	 r9MXdpEC6ha9yiOp170aeLvWaYH1+84Q8q2StiBfQD5/2C9L63XG/bA7o2WD5Ejd6ZomJ
-	 XMnpM15i/olV9qES8p9sQaGpIbxrf8yvqq3XOXgNtTJ4OI/xegCzEEKDmb1Cpxh3ugl8c
-	 xjv4q1nr61UJ/RmP88g4pU5WxcGmTUl/W+xF0Ru+1uAFGk9sGyqX63UPhcZhGZSyMbQ==
+	t=1798102172;
+	b=EO1Rk3wy5hMb4P9DpGg7ar89AvFUeDntXyGdbdHxLaKqkfTwqBXhNMYyelIkmrWl5sax
+	 bD6rv0dysk/TkGNyQ3Zp/qxce1L3+XhxFxl9hBZNq8bwaxS7zuegQOjN+p6xzI3hLaL00
+	 yQT5dGUMRpcPWuGpexQIaJQN+f7Vid+CzuDv+EuJ1F5ifSqbvk4a/jMVst1Tr7aIqgmNm
+	 bRAmc5ACrduhY6TtC6KF2/XVPceDE08yibMkVLpY0CcrdrQ6FrCFrPgG5n10iAe+FMkxs
+	 izi8UoYZvI2TAhEg0McL5QV5oAaB4UqjW0xu2Zp/O+AVEmVe3JIcGwyZ4xh2nswHwXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102155;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-	b=rs4Zxx6HDOGXQGJp0FHRLA5HwMVlcKFV0DmSz+wo2nhgNQPa0BS35FG2Hh/rU0FAL3MT
-	 TNlXmVWMO+WI/Kz4hgYD3sz1SIRIIX+JAY2OEAf3VrkED3WQBQ5Z4D30x7JxNhJq/VDXx
-	 pReCubdd0YboRXGXV8fSyNT0ggKvne1j0NVUnQQAP1WPO28Yh2FHHCtxIs8MCWoitFItK
-	 gdD1LWsfn44tCLiJQtl8wBnC1b9NTYqtEQooHHZD71zg5vrpGqfDV5fb4y7J3DHC58yaF
-	 AoIylbKlOZjRaFom9aPJw7x6AgF6EQloOXiCF3TABCgATzWGRyCwy9TerBpCtZ5omLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102172;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Iig7l2lKJy8q1GZLnEQ67P4m1k0N0l05ak3A4dLPIec=;
+	b=4D2LB1oJSd0mAqi9kEgXswqaXn02TbCcIq0f+sb+SVoUmQNhG/D6xuoMwT2IeAtLM0hn
+	 wA2E1jTqb0ynznjdxscN2NHtyH9ksE64kWcrndgQy0+uEVvz5Xq7csOyZ3lzIb3fNS4ho
+	 4TCPVFy46DbUl6OTmmnJAAcw6CpW1FdCA/7w0RqCLJOM/rpDdoQf41ftVDFQt590bwcyz
+	 SwoDdbQ0cQK4d+JeST5Jx97JSD3l46GNIYEYYbBhXKOLvOzppVbPALu+Ko/Gt9HmAthzq
+	 94D4lI+IgnexpjUgZTgXlJpSAbpbBatXdhXNeb3X8okHeYhkROSbLDRUy+B1b7KvKKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ezzUkkWa;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XkNJoGvF;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IKUbxtru;
+	arc=none smtp.remote-ip=95.215.58.201
+Received: from out-201.mta1.migadu.com (out-201.mta1.migadu.com [95.215.58.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB79606A320
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 08:49:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB79606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03112606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 08:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03112606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ezzUkkWa;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XkNJoGvF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798102153;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-	b=ezzUkkWajwOwcV8cLsJZxL3SISuyVpJQ5VS0GhziQaZNO6BYgK+1eMYC09iD6pZOATQKd3
-	ybCu7t895yLPj1FqidyZNe5ix5IHf8PV24xWQkJyW376qNPWUwH7wtMp+VDwV8TfPmmELM
-	6A9OX87WbmD1uOCRz6wegD/PcahUm6Y=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-382-9xvwog30MMydxKwPZuxb1Q-1; Thu, 24 Dec 2026 08:49:11 +0000
-X-MC-Unique: 9xvwog30MMydxKwPZuxb1Q-1
-X-Mimecast-MFC-AGG-ID: 9xvwog30MMydxKwPZuxb1Q_1798102150
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4f13c7a5a3bso1404681f8f.3
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:49:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798102150; x=1798706950; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-        b=XkNJoGvFjeh5o/2PbiGKFPy/GQ2kz+QLX8tDAwtcU6KkkTvGsdgbF3tkILJ+UK3Hpg
-         q6G8/9U9G1UPSlyUpKNHEBzwdvd1miqwC7WTmQppxe+YjSo4dP1ahTNuHXXVVQBrUDUc
-         19O2n6k0BCoX+/w24SGSHUZCTqr2SmnUVPjJKQQSMf7TET2TKXnB9BeHRSG01CXYd8C8
-         AgAiV9LpD8woZYe5y+6eixGiAjl4gbkrkVlGq7er32medDM7MKPGrE86ftfOkmDENinV
-         kyd6um6aIYAAq/F5NhpUEov+Z2gNZyGS0uevTdyW//Yio3BawDp4wQnbIz15z4LqCGXu
-         Jz4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102150; x=1798706950;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-        b=ZwijZYcK8Ia6OlQ06lH3Qm82h8wXk1fOGtZcqk/X+8K0BoI/sSHk3SV4gK8PjVeHbL
-         sA4+1RB1mTIBMFmyQhD7etGIUMf9aG6EhKgcUGqUalQn9NP9wIKS8vmAMmnpTImVINLI
-         ZbROKRTkB1gu4rqNMphDo7+fCbyPG3a/Ea8M9+hvVhPOt6KnDrIz/tKByAD7u12jXOqJ
-         37PbAr2RpdAzdTVTxjL11XiGlN/1ErfBFIBxwKW+N7AJdjSdNhsB8lw1ywZLDVZICAC2
-         dJ5vZOfTO+kHJCp/YlcEqMLc2U5haw6T1D51fxCbzRs8RDHugxU0u6kvcBFbw0qQbKhY
-         I/3w==
-X-Forwarded-Encrypted: i=1; AL+hErHqn17JX51R8fH0f6IV8NlJm5lv3yjlqYdXprUv5ZNeMV4zL36KkgW6RAuNv22uhJb2P8LFvVI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLUlJn+9lbHXZZx2gnamdBLvb1vudNYFvADlp76fzvDhyGD8Rg
-	XU/eBhMcdMwg7YFg55zAR+sgOH8Sx2OPtl51HNuY64vSfVCCCbxxVf4lSRu8fSmSjVJHEB1fLw4
-	q4NZ9knTAS7LDIZsOqkQBChAY/ryVrz+hP1RR+0X1Y2CwPA1yLJcZLmkcFA==
-X-Gm-Gg: AZFdTZfftdKqr+N2eexjUJ3bnwD4EUf8MCaOp5vf4qiHfOL3GTOOnZ+vMxBzWCEW7A5
-	nxzgklMcuqN1rnwxsfoy8pekiZ6nj4S/FtN1n5bXX21xN9H0r1F9yJAB+FjCpmn+7cc7OtGUIfb
-	y5XbxlTbVkWTIO8CoszNnnPQIfaxyQ+yEzzWxO9BTzzOzOmtsXiX/7+rMO6CweukbnqgDv2uFQM
-	fW8BE43z6707ZvgIw7ff6kj0UkSxXSAMUaUGCxSRt5ZUrH+H6ZKebUOsU/90BgGWZr9Lo1kHuxn
-	rtQpB7CDoT/tviIDCSGUXuDdVJL+a+UNff7jErvjL3fVTsWUsSyZPebOC8uhwwzU8xBmjSgt6cT
-	UkR4ou8d/mjXp2l3i6mXI5Xgw61w+m5dMteDbjq/kWUV/JUpKNByo2Q==
-X-Received: by 2002:adf:e012:0:10b0:4ef:7165:3d52 with SMTP id ffacd0b85a97d-4effb7a703emr10152794f8f.2.1798102150180;
-        Thu, 24 Dec 2026 00:49:10 -0800 (PST)
-X-Received: by 2002:adf:e012:0:10b0:4ef:7165:3d52 with SMTP id ffacd0b85a97d-4effb7a703emr10152760f8f.2.1798102149623;
-        Thu, 24 Dec 2026 00:49:09 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm9937266f8f.35.2026.12.24.00.49.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:49:09 -0800 (PST)
-Date: Thu, 24 Dec 2026 03:49:06 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: xmei5@asu.edu, jasowangio@gmail.com, eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	co%2Bf9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
- virtio_net_hdr_tnl_to_skb()
-Message-ID: <20261224034811-mutt-send-email-mst@kernel.org>
-References: <20261223190548.3010183-1-xmei5@asu.edu>
- <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IKUbxtru
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ix0yb5Q6n84aHxbLL+tkm5p6xLqpm8mk40cCOqOmIN4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798102169; v=1; x=1798706969;
+ b=IKUbxtrureozU3+sBxPwXwdNWHX/5dqTnu5dYC1QmVemZVBhXzCYH9wASr15tRMexVeJWnFC
+ XrVGnFyQVTtcbY8CaL4sYUfS7zC6OIE01TLHG6CO5/xBQlWc0N0ZHsMkYHatigp2QIKfKoYMLPP
+ KoXY4kvF/MKNqLeYyLp6WyeA=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b4498fa2c12570e6;
+	Thu, 24 Dec 2026 08:49:29 +0000
+X-Mizu-Trace-ID: b4498fa2c12570e6
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <76b0cf92-6764-479c-8fd1-22973b79ba0a@linux.dev>
+Date: Thu, 24 Dec 2026 17:49:22 +0900
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,79 +58,173 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] selftests: net: add CBS link change notifier
+ test
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: victor@mojatatu.com, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org
+References: <20261223044948.5912-1-zhiqizhangg@gmail.com>
+ <cover.1798096720.git.zhiqizhangg@gmail.com>
+ <1810d3d60b992729abf0821fc8163ca4552658ac.1798096720.git.zhiqizhangg@gmail.com>
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+In-Reply-To: <1810d3d60b992729abf0821fc8163ca4552658ac.1798096720.git.zhiqizhangg@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 24, 2026 at 07:05:49AM +0000, Jiaming Fan wrote:
-> dup MST's patch:
+On 2026/12/24 at 16:29 Zhiqi Zhang wrote:
+> Add a CBS regression test that creates two software CBS qdiscs below
+> a prio root on a TAP device, changes the advertised link speed, and
+> measures the shaped throughput after NETDEV_UP and NETDEV_CHANGE.
 > 
-> https://lore.kernel.org/all/dfcede18b8d54519bf586b8e5099e89ec63bf014%2E1792668082%2Egit%2Emst%40redhat%2Ecom/
+> The test compares the notified rates against the rates after reapplying
+> the same CBS parameters, which refreshes the cached port rate through the
+> normal change path. It also keeps an unrelated CBS instance on a second
+> TAP device to verify that notifier traversal skips other devices without
+> changing their cached speed.
+> 
+> This covers the bug fixed by the previous patch, where only the newest
+> CBS instance attached to a device was refreshed on link changes.
+> 
+> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+> ---
+>  tools/testing/selftests/net/Makefile       |   2 +
+>  tools/testing/selftests/net/cbs_notifier.c | 414 +++++++++++++++++++++
+>  tools/testing/selftests/net/config         |   1 +
+>  3 files changed, 417 insertions(+)
+>  create mode 100644 tools/testing/selftests/net/cbs_notifier.c
+> 
+> diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+> index 5c9bec88f8..ac2e712999 100644
+> --- a/tools/testing/selftests/net/Makefile
+> +++ b/tools/testing/selftests/net/Makefile
+> @@ -150,6 +150,7 @@ TEST_PROGS_EXTENDED := \
+>  
+>  TEST_GEN_FILES := \
+>  	bind_bhash \
+> +	cbs_notifier \
+>  	cmsg_sender \
 
+This is a standalone test binary, not a helper invoked by a script.
+Please move it to TEST_GEN_PROGS so kselftest / CI actually runs it,
+and add cbs_notifier to tools/testing/selftests/net/.gitignore.
 
-Hmm good point. Patches 4 / 5 in that series got stuck but I think I should
-just repost this one separately.
+> +static int run_scenario(bool change, bool unrelated)
 
+nit: this is only ever called with unrelated=true, so the parameter can
+be dropped.
 
+> +{
+> +	double notified[2], refreshed[2], control_before = 0, control_after = 0;
+> +	int tap, band, monitor = -1, control = -1;
+> +	const char *phase;
+> +	struct utsname uts;
+> +	bool pass;
+> +
+> +	uname(&uts);
+> +	ksft_print_msg("kernel=%s machine=%s event=%s unrelated=%d\n",
+> +		       uts.release, uts.machine,
+> +		       change ? "NETDEV_CHANGE" : "NETDEV_UP", unrelated);
+> +	if (unshare(CLONE_NEWNET))
+> +		fail("unshare");
+> +	tap = open_tap(DEV);
+> +	CMD("ip", "link", "set", "dev", DEV, "txqueuelen", "1000");
+> +	CMD("ethtool", "-s", DEV, "speed", "10", "duplex", "full", "autoneg", "off");
+> +	/* The CHANGE case never changes IFF_UP once CBS instances exist. */
+> +	if (change)
+> +		CMD("ip", "link", "set", "dev", DEV, "up");
+> +	CMD("tc", "qdisc", "add", "dev", DEV, "root", "handle", "1:",
+> +	    "prio", "bands", "3");
+> +	configure_cbs("add", 1);
+> +	configure_cbs("add", 2);
+> +	if (unrelated) {
+> +		control = open_tap(CONTROL_DEV);
+> +		CMD("ip", "link", "set", "dev", CONTROL_DEV, "txqueuelen", "1000");
+> +		CMD("ethtool", "-s", CONTROL_DEV, "speed", "10",
+> +		    "duplex", "full", "autoneg", "off");
+> +		CMD("ip", "link", "set", "dev", CONTROL_DEV, "up");
+> +		CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "root", "handle", "1:",
+> +		    "prio", "bands", "3");
+> +		CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "parent", "1:1",
+> +		    "handle", "10:", "cbs", "idleslope", "5000",
+> +		    "sendslope", "-5000", "hicredit", "750",
+> +		    "locredit", "-750", "offload", "0");
+> +		control_before = measure(CONTROL_DEV, control, 1, "unrelated_before");
+> +	}
+> +	if (change) {
+> +		monitor = link_monitor();
+> +		set_carrier(tap, monitor, false);
+> +	}
+> +	CMD("ethtool", "-s", DEV, "speed", "100", "duplex", "full", "autoneg", "off");
+> +	if (change) {
+> +		set_carrier(tap, monitor, true);
+> +		close(monitor);
+> +	} else {
+> +		CMD("ip", "link", "set", "dev", DEV, "up");
+> +	}
+> +	phase = change ? "after_NETDEV_CHANGE" : "after_NETDEV_UP";
+> +	for (band = 1; band <= 2; band++)
+> +		notified[band - 1] = measure(DEV, tap, band, phase);
+> +	if (unrelated)
+> +		control_after = measure(CONTROL_DEV, control, 1, "unrelated_after");
+> +	configure_cbs("change", 1);
+> +	configure_cbs("change", 2);
+> +	for (band = 1; band <= 2; band++)
+> +		refreshed[band - 1] = measure(DEV, tap, band, "after_identical_tc_change");
+> +	pass = notified[0] > refreshed[0] * .6 &&
+> +	       notified[1] > refreshed[1] * .6;
 
-> > inner_nh is never bounded against the frame directly.  It is bounded
-> > through inner_th, which it must not exceed, and inner_th is csum_start,
-> > which __virtio_net_hdr_to_skb() -> skb_partial_csum_set() checks against
-> > skb_headlen().
-> >
-> > That chain breaks because the two ends read csum_start in different byte
-> > orders: here with the caller's @little_endian, but the parsing below is
-> > called with a hard-coded little_endian = true.  On a big-endian tun
-> > device the two differ, nothing constrains inner_nh, and
-> >
-> > 	iphdr = (struct iphdr *)(skb->data + inner_nh);
-> >
-> > reads up to ~64K past skb->data.
-> >
-> > The tunnel offsets beside csum_start in the same header are __le16, and
-> > the UDP tunnel GSO features are above bit 63, so a legacy mixed-endian
-> > virtio device cannot negotiate them in the first place.  Little endian is
-> > the only consistent reading here.
-> >
-> >   BUG: KASAN: slab-out-of-bounds in virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
-> >   Read of size 1 at addr ffff8880218a3ec0 by task exploit/198
-> >   CPU: 1 UID: 1000 PID: 198 Comm: exploit Not tainted 7.4.0-rc5 #32
-> >   Call Trace:
-> >    dump_stack_lvl (lib/dump_stack.c:94)
-> >    print_report (mm/kasan/report.c:378)
-> >    kasan_report (mm/kasan/report.c:595)
-> >    virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
-> >    tun_get_user (drivers/net/tun_vnet.h:203 drivers/net/tun.c:1972)
-> >    tun_chr_write_iter (drivers/net/tun.c:2143)
-> >    vfs_write (fs/read_write.c:667)
-> >    ksys_write (fs/read_write.c:719)
-> >    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> >   The buggy address is located 7872 bytes to the right of
-> >    allocated 8192-byte region [ffff8880218a0000, ffff8880218a2000)
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-> > Reported-by: co+f9eeccae9ffdde11@bugs.sh
-> > Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> > ---
-> >  include/linux/virtio_net.h | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-> > index fc9667176f23..3135dae031a4 100644
-> > --- a/include/linux/virtio_net.h
-> > +++ b/include/linux/virtio_net.h
-> > @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
-> >  	inner_l3min = virtio_l3min(inner_isv6);
-> >  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
-> > 
-> > -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
-> > +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
-> >  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
-> >  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
-> >  	if (outer_th < outer_l3min ||
-> > --
-> > 2.43.0
-> >
-> >
+This only compares against the rate after an identical "tc change". If
+the new link speed never takes effect, both stay at the old rate and the
+test still passes. Please also check that the refreshed rate is close to
+the 50Mbit/s idleslope.
+
+> +	ksft_print_msg("%s: both CBS instances track the new link speed\n",
+> +		       pass ? "PASS" : "FAIL");
+> +	if (unrelated) {
+> +		bool control_pass = control_after > control_before * .6 &&
+> +				    control_after < control_before / .6;
+> +
+> +		ksft_print_msg("%s: unrelated CBS instance keeps its own link speed\n",
+> +			       control_pass ? "PASS" : "FAIL");
+> +		pass &= control_pass;
+> +		close(control);
+> +	}
+> +	close(tap);
+> +	return pass ? 0 : 1;
+> +}
+> +
+> +static int run_case(bool change)
+> +{
+> +	int status;
+> +	pid_t pid;
+> +
+> +	pid = fork();
+> +	if (pid < 0)
+> +		ksft_exit_fail_perror("fork");
+> +	if (!pid)
+> +		exit(run_scenario(change, true));
+> +	if (waitpid(pid, &status, 0) != pid)
+> +		ksft_exit_fail_perror("waitpid");
+> +	if (!WIFEXITED(status))
+> +		return KSFT_FAIL;
+> +
+> +	switch (WEXITSTATUS(status)) {
+> +	case 0:
+> +		return KSFT_PASS;
+> +	case 1:
+> +		return KSFT_FAIL;
+> +	default:
+> +		return KSFT_SKIP;
+> +	}
+> +}
+
+fail(), failed ip/tc/ethtool commands, TAP timeouts, send/read errors
+and the unexpected link-down case all exit(2), which this turns into
+KSFT_SKIP instead of KSFT_FAIL. Only missing prerequisites (e.g.
+sch_cbs or /dev/net/tun) should skip; runtime errors and timeouts
+should fail the test.
+
+Thanks!
