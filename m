@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109207;
-	b=Xq9w4UR/VImgwPR86W7xO7bYzB3KOrdl9s3GhBKJozfadK+KopeqkYsIXNt1U9EHrTLT
-	 5es4yORonXPhMqyM7EXf3gVbr1JRMBfXuwu0pbamE6IKCYiPi72jOzY9zkkqLrZKCUBJS
-	 vwCHtwV/eJ2uZT1hsBaGDNLshNy59+9PbhRHT28aiyY11vRN+yok4gjL25sXoU+gj5hXF
-	 KtXBPcjCPgb1ahOUxWDm0Y0GWxwIreZxdNQG8Lblfln/RgbFjaVy3pS36+V4PmdcU+Wu4
-	 tIwtZkzZz2wn06E8ooVKlmQ0uwLNzgs0Fo3xpirbdxDeWyiS87uKlFTGA+sLCmu+vyg==
+	t=1798109451;
+	b=RCVvZh+EcKqy+qCmvMalRbGH2eZGEcSdRkrdv2BBGG6dEIf6r5eno92+q/u1edeX94Op
+	 cQnz5A1T79TBJCWhpin93E0VmGGtgVc9mB46v5kWP8q00OFkyzmRxZZOqRWNp37DRS2Jg
+	 E1rwujSQKPTjLWy9tZfWE0lWFCZ+3bAQd1BS3yj3dhCOtn/k2YU+OgT8zJ3wyRf8YJYip
+	 Qt5huUFTUm6+xjqXcczkroSrSVmuJed6S+FkqSrIepB4Y26ZvxOmCs+2OjizZ/Bedn3AJ
+	 lAmLx53rfa+dztvuTzorZGPnaqSjddLbEg2hFnc3osWIv+C38LgTO2q0XUDtZIIvUaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109207;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=aAwLDPrG8Ns9b1gwhX7DQSraTHO2RDC0kj8x8RplDtQ=;
-	b=WnVnsHL16W0N2vPEfLa2cwYnCbMuf5p8h5pDi5FaiOaz+6QRO8DInBuSBvSD4BU6U+Yi
-	 IcCzSTIELr5+NSnX/4RUN5CFYLte2Vj4FFi/WTiOU1bWmunBei9i19crPaWN/3wruKtOL
-	 q0w6Ux7XFc5+VsowW10aS8USLj5W0wZQu/CdFcLLDvWNmaxAfgdqoS9V51h9HQZWsNm2F
-	 egjPBUvWVZMbmV0ONYhur63ZZnpY3W88E7DW7gywwnpCK6X0IrCCZ/GTJiFCdYHQIyAns
-	 ZXQf5KqcgzUB8kx0KBll5zQIZfbHT+OpH8LmqK0fJcGjf59mKDF+W8O9orj1r0dOLOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109451;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=picMzPi/QFSr+Quy+ALKvD377cDScLt3dlGZL+4xL0MPzz2nNKiK4CtDtaDGt0elo0Gc
+	 kK/CKbUfIuLQy11hB+oM3K0dm1FmkAEIbmQ9G8tq0KacEIOMOzUhC/BHnH4g2d0Zv6eAM
+	 maNAVakZiTlk2OqUkXmoZRtJbGiYVUQ21WSErOfRE9Uk32aO9HsmQF/lyk1Tb0ffhflq/
+	 iE/6bR29cPYMVXfJEzb+3vu8htmIYUe/N6Ag+JhspiLqKpbYHUNO1ThnLd54SBLamX3qy
+	 qUEM5B9y6YCMkUZH2IfE1n3/1G7s1Vu7udzKOAQsw5PJP5Vvcq+7peWVTvL9FYofkPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aDwps047;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haYu43KR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF21C606A31A;
-	Thu, 24 Dec 2026 10:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF21C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD84606A31A;
+	Thu, 24 Dec 2026 10:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aDwps047
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=aAwLDPrG8Ns9b1gwhX7DQSraTHO2RDC0kj8x8RplDtQ=; b=aDwps047a/tRVhZwZT9h98R+HW
-	rQs0lSfB8FiYAMYbNCFbCeGnUlgKampPcY4La53ss9zuxNjlgeKz0toKzBrPxaUb3LKVK1I6qZ+ul
-	oDJt4aakGmorbx9PKj9B+ht0dG6zK6X5Qzvby9l5dp2FVcT9gV28Q3yC7aRUk368Dhic=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xggLF-006tZa-Pf; Thu, 24 Dec 2026 11:46:37 +0100
-Date: Thu, 24 Dec 2026 11:46:37 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] net: dsa: sja1105: reset the PTP clock before
- registering it
-Message-ID: <f108f758-e243-4eb8-8bd2-4005c0f25ef4@lunn.ch>
-References: <179809854756.3833856.14245160008834113727@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haYu43KR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766641F000D9;
+	Thu, 24 Dec 2026 10:50:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109450;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=haYu43KRTwvtUrCJO2DMRPsBz95QL9CgFIWgU6f/kZNB5Spisk+3OCgDfFHf7Czg+
+	 skBntSuBe8GzdlZb8Zyc64u2raXb97xnMF3n9X8ktm9d78qf8ExmgYNMXcrVJ3sTE0
+	 TVYNlNUpVMvxoiC1naxH3513LIYqled2ZKbZSy7i+XkS0XGVWeFsLljP/pFtGD5W5L
+	 p/AQ0gk+4p3Yiqx4L7YPpMGwx3mYj99nPxuimJQV6DXeuPTitD2EHQGOjegVAL1W9S
+	 eolNq74EYXnzdhKfiumwyQ9zGefkqCArKI1t9KILzsKbU0JTwY8WNL/tsUXFwfAsVW
+	 jKGrwOxO30JTA==
+From: netdev-bot+sinfo@kernel.org
+To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>, netdev@vger.kernel.org,
+ Herbert Xu <herbert@gondor.apana.org.au>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH] xfrm: interface: make the skb head writable before transforming
+Date: Thu, 24 Dec 2026 10:50:50 +0000
+Message-ID: <179810945002.3287.4290002179086425141@kernel.org>
+In-Reply-To: <20261224104519.868666-1-malhyuk97@gmail.com>
+References: <20261224104519.868666-1-malhyuk97@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,33 +64,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179809854756.3833856.14245160008834113727@gmail.com>
 
-On Thu, Dec 24, 2026 at 07:49:07AM +0000, Alex Guo wrote:
-> sja1105_ptp_clock_register() registers the PHC with ptp_clock_register()
-> and then returns the result of sja1105_ptp_reset(), which writes to the
-> switch over SPI and can fail.
+Hi!
 
-Is there a real world reason this one SPI transaction would fail, when
-everything else so far has been successful? I assume this is not the
-first SPI transaction?
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-In practise this never happens? Correct?
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-> Fixes: bb77f36ac21d ("net: dsa: sja1105: Add support for the PTP clock")
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Does this bother anybody?
-
-https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
-
-Please drop the fixed tag, and submit for net-next during the next
-cycle.
-
-Please think about this and learn from it with all your following
-patches. Anything which is theoretical but never actually happens
-should go to net-next. If somebody has actually reported it has
-happening to them, then net.
-
-	Andrew
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
