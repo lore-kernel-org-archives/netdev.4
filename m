@@ -1,91 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138640;
-	b=r+bc6d4GVRLkz7YDKhMSdTRLqdxo4obPYIrWsw0TQF3MgpUn3kIOxndn9Z9LV90M/M+u
-	 Z81tiB7o7EqV9/Um4rZngBjr3mrY+i5gjOJMvcfEE5my07Jk5UAo9EP1U3XwBFo3FO2di
-	 ioUJ9rrgQIrMMCl97mwAhvayEqCDvX4tykBDnhF3nVFNJSmVF7gTI74Pr9Zb6/Q68UHmd
-	 ssEvQ74ltofiYIeoM9c7c/WNXjqDmCsrNKGrFgXXAV+N0Iev8bXAM6KY/ZR3/oFGhHz8m
-	 HfblRZKiEAbZ6MA5RMadgAkvrVboqqXPt+PoXD4efcZuzPXZX6SOve65n9p3fAeAotw==
+	t=1798138889;
+	b=HXNTbeNcggFGXy/HIsz6qlYfDNsyOpPZ2XTgknJF9jb12TVn1A9UuX8yURBNs5ajm+ue
+	 1MUXetshHcrHezM5QctKj2W4SmN5NEXfVIcfNJTyYHoYdRtkYWu0lg5KH78AS0GQh0Lj7
+	 ttq6vjmbAS/snc66oHHKN39gXA1Gxy3GKzsS2vlOTUE9H4/poLzf9+OGoM7CSlRkio2EH
+	 kUHYA587GB7NsTp1NmTE/jysEK1MGoQj9RZl0gLcYyCAmSmIU+gWGv7pbA9yRLWwHfl+f
+	 azsoQXvh3zY8NojznNzOpd3xZOBCJ3qN2Nmo2VTEydVn6ZkgL5kbrJqfsqa5J9OSexA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138640;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Date:From:To:CC:Subject:User-Agent:
-	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=g0kgsq0p5XBJOF50ox6mDUi+yYy4rN62p4Dp++GCWOU=;
-	b=Oa5HTx7y6T/MGrUaRvmmmgq3mUv1gDzeP9fcEFeVrxbtTPb26ifaF6tqUuggwtu21ZAA
-	 AAcja7nw4TYt2elxcUEOgKWrgUboE5spsLsJNl3hBMzMkJc5DCWoFPfFcGWFa6RVsebOu
-	 BzR81eITopbxBn6IHzK+k1tvoWnBxdTDuMuo1LHw7BgS7It5eagrLm1PfGMBW5ElxcX0A
-	 vJHcwzW5k5A06ss0XLeaQ6ZLhniZ4kF9NQ78Saw82aQ9viUMqfVTjtdavbh3bIMcjg5wu
-	 5sv/EVC1cyIHJCoU8GrdcWxN7PfkinJHh3wT063v55k6lXplTTxkYvdSJyYZTI88qMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RTtOin+RG3Jp+ahvJe2NNusRGLjkCBMoU8/etHzShvY=;
+	b=v0mJZxuRx3V83RNZWfy9SLThbQOL4Yg+mzKVkPjlMPVKvTO6V5XL2/aMxaceKYKsTVSw
+	 C6b153/4CutSqLlWKYSf6hr9ZXaqig1xSgXrndUC0axh3M6ErzwDftfgXFPukKuT9oIXi
+	 c8vTyOIyfMW3PamanpMWSvIOwQFpJ49GdILiKiJINTCwYIj9mmA1NAls0eMaF2FrNTIq8
+	 gxu7IxDla8iRmxZfMUUdsq2xjUVOruowy9rmEz7+Qsqpy0DbMmzvA3hYiZ6ewCk99Mwq8
+	 h/r/VcEdPHSpwFimnt+Sb1gEgCwiVhDFPCkDVDq0gP/718BNcmchInmYqB0X3XKFszw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=public-files.de;
-	spf=pass smtp.mailfrom=public-files.de;
-	dkim=pass header.d=public-files.de header.i=frank-w@public-files.de header.a=rsa-sha256 header.s=s31663417 header.b=i3uY1DeE;
-	arc=none smtp.remote-ip=212.227.15.18
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B57ue4Xx;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA53F606A333
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 18:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA53F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=public-files.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=public-files.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23B6606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 19:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E23B6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=public-files.de header.i=frank-w@public-files.de header.a=rsa-sha256 header.s=s31663417 header.b=i3uY1DeE
-DKIM2-Signature:  i=1; m=1; t=1798138637;
- mf=PGZyYW5rLXdAcHVibGljLWZpbGVzLmRlPg==;
- rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
- d=public-files.de;
- s=s31663417:rsa-sha256:fa6WS3dDvw/s+rTvr7edPVHBJJ8b
-   XVlFfqPr2u0V20r2+CjWzAN1pKmka4OiMt/kQ+1XIN6Te4whhuYQfqC2kBoAW6TzYp8+2OVUolJ
-   M5XIlAkpNGFjZCZHW3OeM/rO3gd9VYrttYEaTzX7nYO1/OpnFT1MABKby+iV8cXE7Omcteko0Bs
-   L98Pw4+MvV0U0YVnet9PBp/VC910C2YJd/6hiVAShn7kTkryWUi3VJuUKKlC3G6WzyshC+WOtv1
-   Kdeg4U+wA2SnLpV0ON1L0I9naJ7yW7/9fqMuFtOZWmOTwyW9ViI+nG3jG+tSKMPEt8rVLIeyhj2
-   GE1Nzcsho5ICJA==;
-Message-Instance:  m=1;
- h=sha256:
-   1gI0Y4yFTc5u6ZH41KoSs2qJ8GtjJA+lZEe2V0yseiA=:
-   NbOiUo7330UMJeIUBk7PjuX50OdZ451bfH1zEDjHVXI=,
-  sha512:
-   99ki3qe7fNE7iVKMao1/wTesR14c4Fdd9UYH0LfprTWKp2jfDGtOKuDF8Ds7fF8OLQe+g7ekztSEYvx2O88SpQ==:
-   GmeO14z7JyBIbyKqU+M6xdA1o9YhVXiJZRAi612IcFJjwDguJ+l7elHj7cSqJ1Dw/gE8Yn/oX/bjeA13HSWUow==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=public-files.de;
-	s=s31663417; t=1798138617; x=1798743417; i=frank-w@public-files.de;
-	bh=g0kgsq0p5XBJOF50ox6mDUi+yYy4rN62p4Dp++GCWOU=;
-	h=X-UI-Sender-Class:Date:From:To:CC:Subject:In-Reply-To:References:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=i3uY1DeEJ7WtVjSs3BL88pqmKWCK4xzgvMJqtFpqgTOjeX73dX/eb2MrodJNfAz1
-	 xb9yzpe0B/akcx3Aai6ZzxD3c9oAIIK+SajBhH9+e3za9j6ma+cxNOintvXaHJ33N
-	 6BJ8YGcn4HT3V2byqsd87jqP1HhtrzFS3bEan/N4cf6eJraFumWon6k5KDe/LRvs5
-	 spML+sZG0K4I3AWy7OnT5mq5NTAljXk0xOIM/RM3tNc/l3HS4SsSbONmn1JpMA6sd
-	 rZPsr3oX9yxbRG8fWZMVl9fsqUevMfZx+sG1KqEbdG7BUxbJPHau4AkCMQ46gOmJo
-	 sk7Mn7vHzBeDNfxRNA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MeCpR-1yFJnj17d1-00cadG; Thu, 24
- Dec 2026 19:56:56 +0100
-Date: Thu, 24 Dec 2026 19:55:13 +0100
-From: Frank Wunderlich <frank-w@public-files.de>
-To: Sandeep Haemoon <sandeeph@loljews.com>, netdev@vger.kernel.org
-CC: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>,
- Mason Chang <mason-cw.chang@mediatek.com>,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_net-next_v10_0/2=5D_net=3A_ether?=
- =?US-ASCII?Q?net=3A_mtk=5Feth=5Fsoc=3A_9K_jumbo_frame_support?=
-User-Agent: K-9 Mail for Android
-In-Reply-To: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
-References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
-Message-ID: <5ECDAC31-D6D9-4780-8617-94C680847707@public-files.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B57ue4Xx
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso29844465e9.1
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 11:01:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798138887; x=1798743687; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RTtOin+RG3Jp+ahvJe2NNusRGLjkCBMoU8/etHzShvY=;
+        b=B57ue4XxLhse4X74IJ7sIJYtBCpj5HEtSms2qqQ9nBXPL176UsVIe2bsyrIDujQ5VI
+         wsbkInPFoMADdqDrGiaWB/v7AoXwiLsaf8BxAQQ0nSPCpI+F7ugAdsr5H1wzqaBJw0u2
+         iRSzTe3cnfvdm307K0Z8pk3IpQdpNSOLvCzL0BIJOhxJxpGe39XU/eQigtM5EHHzpBkX
+         xTlGHPlKEjlIlkXg4BDQlA1vljyrt/qGoRvwAwEAZgc1BoUeYzdZlOYaI/jh7q1+PJPs
+         DEQRN2l4rH9p6nnL9DqmGnd8Ty3VmsXuE0fYIOI51fWUXc9QFsr7JaQ/CiTdVIBAhrTw
+         mclw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798138887; x=1798743687;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RTtOin+RG3Jp+ahvJe2NNusRGLjkCBMoU8/etHzShvY=;
+        b=0GdwzBKN6hrXf0iEI5an9QcAnHcHPuyS5owIdqavqRlCYKPT9/gOA4Mr/7FY8dBAvB
+         m/WdZho2g54dpiJjCXTydE7x9e4er71osB2BhPqyDhnRRJGhYVAJZ3tL5bRpR9SeRj9d
+         trkv1UQsuGip7IGUyDee/u1ree22MkT3IqSBFLIRQF+N2zaIbdEIwL2BTGyIhbXxR3iD
+         iAZ+ojuCEt6wl5r9qO8fPv/RsIYJz7zRYDH0XnIvgfcAKiDkWxPTi+mjJDZQ/0BQRK8h
+         Z8pBrfxol0wtqb14bdTcRoylLK80oQ6n05sLvpMdm16Zs8aw6PVe76I+7ZBlqCFIuMd7
+         lnWg==
+X-Forwarded-Encrypted: i=1; AL+hErFBc/NLn2QmZINGTPHTicW+SjiNK27Vnxc6WwNES8A+Tb2UFEobDInQ5eNK4u+V96i66wsryXg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcTZ0tIeTUUZeh14bz/agu2hWAje/Natqaor22BsIKfgdC7M54
+	qQ0L+3FB+bbjv1clfZpj06fC6OB64yokQ3fOS4ZXU7oA13kaAc74Vjij
+X-Gm-Gg: AZFdTZdc/nL6ZnAEsdYE0EOsSrzAe1sLE+ZSPUwkD+rir3Y/fQFmMFPt5GA2qT8M3Un
+	lb4ZM7E8hIRQC+nbLcnR7WcTvreC8XGBhKNQsgaejWHZoBOYdbDmYlyO+bqpYWyH0+Xv5nJ3l5m
+	YqgGvuNxl0FGqDYYgyc/EuBPBEaVoPnIv5zBkHV9BXcEaC0PwCNxMuLTf8UY0x5sXu0/RoAtuVl
+	m12EKwRXc/IdayLQA9TMMmUF+5tl+eUbhszHMAzQA3W7xJJxxRcK98z7ehUU7rGemb0jvDripjb
+	ozBQ3X03MXupTGNgO6NsmoqyWwQhG3S/fxcJJLDTejf2uuFreEKL9I4RkheRVzMgY9T8rS20+u6
+	1B3Zfu7hlVWYK6WAJS7fTRPNPh7/Vln2cspwcxjS6YXnhi8sbTURMToPbdMh9qKulwqaoHnnfE2
+	XPvdB4g7ZIxAQNzaZolZ4em++dE0npBXMYFHuNN1NBWqcOLsqd0f027EtFtx8oAjGgNwKfDBeOW
+	8S72mn1ZNn6vMc2iLYeOBot8dOZEvvmDBIPVXpNHrikl8WNjqwFWfHAMa2x9WclwBOjA8HVibZk
+	ji+JOLxeOJ1KG+Bqmxr0+pLIlyTXK5yJyc4bTDf8Bt/RnyKKDMBfB1lEXMw9Ov7OvGx4Azk=
+X-Received: by 2002:a05:600d:82c5:b0:4bd:b7be:f2d7 with SMTP id 5b1f17b1804b1-4bdcf8dc9a2mr160357995e9.32.1798138887129;
+        Thu, 24 Dec 2026 11:01:27 -0800 (PST)
+Received: from metepc ([46.197.185.164])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm13997369f8f.28.2026.12.24.11.01.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 11:01:26 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com,
+	linux-afs@lists.infradead.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] rxrpc: Release client connection IDs once and under a lock
+Date: Thu, 24 Dec 2026 22:00:59 +0300
+Message-ID: <20261224190110.1835982-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,141 +104,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ym26fcuYTZzHSldtKDJb9v/xTIE5dhktI2Q/5bJdnf9Wq39ncZM
- h+kf2EiT/M3I6GLzxhPeY+YljvqaA+kc6ThqpixU+9lskWAiicczce00LfnbZYLFNM9W4kv
- Rii5Jlt9EDoyRvQes50jzL4DRE2v5lLGTx/3R/pc77KNRMwtqsPHuJhWcHg5VaGCNrWf3tk
- YjbUJx32+XuEGYhB3xhQA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:up6mYNLIxt4=;XpCiW9xIDaCti+jFg+ybpqNtfT8
- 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
- zMhHFTxFEyowuxgMoRLuQJ6K9obA==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Am 18=2E Dezember 2026 03:52:24 MEZ schrieb Sandeep Haemoon <sandeeph@lolje=
-ws=2Ecom>:
+The last ref on a client connection can be put by a worker, which then
+calls idr_remove() on local->conn_ids while the I/O thread is changing or
+destroying the tree. The ID has usually been released already by
+rxrpc_unbundle_conn(), so this can also remove an ID that has since been
+given to another connection.
 
->This work is a forward-port of the MediaTek downstream jumbo work:
->Mason Chang's "change default rx buffer length" and "add 9k jumbo
->frame support" (MediaTek OpenWrt feed 999-eth-30/31, carried in
->frank-w/BPI-Router-Linux), plus Frank Wunderlich's "try to fix crash
->the right way"=2E  The runtime reallocation of Mason's "dynamic rx
->buffer adjustment" (feed 999-eth-33) is not included and will be sent
->separately=2E  Attribution is prose plus Link: tags: Co-developed-by
->requires the original authors' own Signed-off-by lines, which we do
->not have, and the port diverges from the downstream implementation
->(2K buffer floor, per-ring pool gate, the -EBUSY rule, the XDP checks
->and the truesize fix are not in the downstream patches)=2E
->
-Hi
+Bring back the lock and the "has an ID" flag, and release the ID of every
+discarded connection from the I/O thread.
 
-Thank you for working on this=2E If i understand it correctly your series =
-has still the problem,that the mac must be put down to increase MTU,right? =
-I added a patch from Mihai Ordean to fix this in my 7=2E3-jumbo branch=2E
+Fixes: 9d35d880e0e4 ("rxrpc: Move client call connection to the I/O thread")
+Reported-by: syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=6ec884d5767e64c7dfea
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+ net/rxrpc/ar-internal.h  |  2 ++
+ net/rxrpc/conn_client.c  | 13 ++++++++++++-
+ net/rxrpc/local_object.c |  1 +
+ 3 files changed, 15 insertions(+), 1 deletion(-)
 
-The RFB is the smallest issue :)
+diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
+index f0c8cbcc5dd5..6dad452a4e4e 100644
+--- a/net/rxrpc/ar-internal.h
++++ b/net/rxrpc/ar-internal.h
+@@ -377,6 +377,7 @@ struct rxrpc_local {
+ 	bool			dead;
+ 	bool			service_closed;	/* Service socket closed */
+ 	struct idr		conn_ids;	/* List of connection IDs */
++	spinlock_t		conn_ids_lock;	/* Lock for changes to ->conn_ids */
+ 	struct list_head	new_client_calls; /* Newly created client calls need connection */
+ 	spinlock_t		client_call_lock; /* Lock for ->new_client_calls */
+ 	struct sockaddr_rxrpc	srx;		/* local address */
+@@ -479,6 +480,7 @@ enum rxrpc_conn_flag {
+ 	RXRPC_CONN_FINAL_ACK_1,		/* Need final ACK for channel 1 */
+ 	RXRPC_CONN_FINAL_ACK_2,		/* Need final ACK for channel 2 */
+ 	RXRPC_CONN_FINAL_ACK_3,		/* Need final ACK for channel 3 */
++	RXRPC_CONN_HAS_CLIENT_ID,	/* Conn is in local->conn_ids */
+ };
+ 
+ #define RXRPC_CONN_FINAL_ACK_MASK ((1UL << RXRPC_CONN_FINAL_ACK_0) |	\
+diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
+index 48519f0de185..3bb4f0c1490d 100644
+--- a/net/rxrpc/conn_client.c
++++ b/net/rxrpc/conn_client.c
+@@ -45,7 +45,12 @@ static void rxrpc_activate_bundle(struct rxrpc_bundle *bundle)
+ static void rxrpc_put_client_connection_id(struct rxrpc_local *local,
+ 					   struct rxrpc_connection *conn)
+ {
++	if (!test_and_clear_bit(RXRPC_CONN_HAS_CLIENT_ID, &conn->flags))
++		return;
++
++	spin_lock(&local->conn_ids_lock);
+ 	idr_remove(&local->conn_ids, conn->proto.cid >> RXRPC_CIDSHIFT);
++	spin_unlock(&local->conn_ids_lock);
+ }
+ 
+ /*
+@@ -56,6 +61,7 @@ static void rxrpc_destroy_client_conn_ids(struct rxrpc_local *local)
+ 	struct rxrpc_connection *conn;
+ 	int id;
+ 
++	spin_lock(&local->conn_ids_lock);
+ 	if (!idr_is_empty(&local->conn_ids)) {
+ 		idr_for_each_entry(&local->conn_ids, conn, id) {
+ 			pr_err("AF_RXRPC: Leaked client conn %p {%d}\n",
+@@ -65,6 +71,7 @@ static void rxrpc_destroy_client_conn_ids(struct rxrpc_local *local)
+ 	}
+ 
+ 	idr_destroy(&local->conn_ids);
++	spin_unlock(&local->conn_ids_lock);
+ }
+ 
+ /*
+@@ -162,13 +169,16 @@ rxrpc_alloc_client_connection(struct rxrpc_bundle *bundle)
+ 	if (!conn)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	spin_lock(&local->conn_ids_lock);
+ 	id = idr_alloc_cyclic(&local->conn_ids, conn, 1, 0x40000000,
+ 			      GFP_ATOMIC | __GFP_NOWARN);
++	spin_unlock(&local->conn_ids_lock);
+ 	if (id < 0) {
+ 		kfree(conn);
+ 		return ERR_PTR(id);
+ 	}
+ 
++	__set_bit(RXRPC_CONN_HAS_CLIENT_ID, &conn->flags);
+ 	refcount_set(&conn->ref, 1);
+ 	conn->proto.cid		= id << RXRPC_CIDSHIFT;
+ 	conn->proto.epoch	= local->rxnet->epoch;
+@@ -682,6 +692,8 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
+ 	if (conn->flags & RXRPC_CONN_FINAL_ACK_MASK)
+ 		rxrpc_process_delayed_final_acks(conn, true);
+ 
++	rxrpc_put_client_connection_id(bundle->local, conn);
++
+ 	bindex = conn->bundle_shift / RXRPC_MAXCALLS;
+ 	if (bundle->conns[bindex] == conn) {
+ 		_debug("clear slot %u", bindex);
+@@ -689,7 +701,6 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
+ 		bundle->conn_ids[bindex] = 0;
+ 		for (i = 0; i < RXRPC_MAXCALLS; i++)
+ 			clear_bit(conn->bundle_shift + i, &bundle->avail_chans);
+-		rxrpc_put_client_connection_id(bundle->local, conn);
+ 		rxrpc_deactivate_bundle(bundle);
+ 		rxrpc_put_connection(conn, rxrpc_conn_put_unbundle);
+ 	}
+diff --git a/net/rxrpc/local_object.c b/net/rxrpc/local_object.c
+index 169f9dfdaa77..5a7acd595e11 100644
+--- a/net/rxrpc/local_object.c
++++ b/net/rxrpc/local_object.c
+@@ -140,6 +140,7 @@ static struct rxrpc_local *rxrpc_alloc_local(struct net *net,
+ 		memcpy(&local->srx, srx, sizeof(*srx));
+ 		local->srx.srx_service = 0;
+ 		idr_init(&local->conn_ids);
++		spin_lock_init(&local->conn_ids_lock);
+ 		get_random_bytes(&tmp, sizeof(tmp));
+ 		tmp &= 0x3fffffff;
+ 		if (tmp == 0)
+-- 
+2.56.1
 
-regards Frank
