@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115223;
-	b=EViYVopIIoq/adNqTr8fj3+dLRrz7q//Z4EBWo0N7rfx4XavOCcu2OQbn4tVXRWO+sV9
-	 5Moe6htSJ0XdCEX0mV0d3ipMEuO+4LgHkCIL9P6DCtaMwDMG5BxWZnsbfYOKKwubMAUhP
-	 pSUbBfzL1r7rFbCN07T//FR8mmxH2XHowQcBlImOWpdZBgrC2sA1mfQ/rZg4ZWZGeGNb2
-	 i36ro6WIyjt2tHEv1sidoZfcDpuBzPW4WeB1+6iWkM2WIyYSvbeQ1wIDdzbhIsDcoZl/P
-	 rPz/9zBiRwhnV20YjavOLTJHt1M0nRKeXiTkVausdkJ3sgwiKAoHseSP9dJZfNrqUyw==
+	t=1798115224;
+	b=ODgeSYfkugDHmgfnGcF8Sp2X97bRz8tTJvypuE+/jPrifwvMMdis7OyDhpHM8f6Dsdr+
+	 6i3PwUNJ19yCHIG9XOyHovMmtnk5yNaFD096MOBK0i5CrcyxbynbbXAF43NOTtXKre+0S
+	 6LOT4rjsbsAaP5HDefNDk08LRGXJqoXkzsNcEipQ0Bq0xj5yFucGIOAG1M4P20/QoqDy+
+	 0uJYvSAtCnhJNld2p1PrLkp7n4/Ci5URY+VAnKA+0ITpORF9SIYHUjReRquTjXUDx/+qo
+	 /t0i/u2M0xL5InrMWzABaEd+k10BE+waoa+0KeJ7ZH0Z0oEbxXhaGLeJIJ0UWT9+YWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115224;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=3lnpecsprW6zIL21aZ7u038W2kw0UMyVIRcVVswp/dA=;
-	b=5FfK5iCX4eNzdbHq3sSGKveUKwu+U/02cx9bOv0kzgPdgjEirioApWeVtsx3DbJzey7n
-	 qF6y87ZLeT6+kD+fAQq3rFoQ/ZWt67s2PHWMmVDM7lYu9WpUkWpF3444I04YOvc30ni6j
-	 lC87DHxvGctfk5/35ZtWs6vxUpM4oOlZ985xRg+dHPAI3uU+nmTaOaVt4A0+00Wd8Uq0T
-	 6T7Zci/QDlWYOYZU35bBBO5xr68lmJ3WhDKViGj9/wYJfk26HOdnrYIFrg6DmrJSaz9gI
-	 3MPcTbq6ZaeorvzREQcZQAiCRU9H4WphjIX9VWy2zjyjAsPDfLoUxkdi9+fKE1qrEaA==
+	bh=cB7TXoPZOSvxKt0BC5Lk8sF2HJezDAAYQocksm+UMss=;
+	b=aposxr4bo68U+8l0p/LJAKc8Z5Eb02+cLrZy3iiUd1c1TxhQDH18jUNeQkJbB0ihfazH
+	 +Bpj3JM/l/0iaxeRKRJ7j36wWC5+HmSlAvEN9zPX4ctaV+C+m1HXmUBW+BETs91ibNxFm
+	 ++NK/JDQfCu0axeEkmGoGTJoYwQGFXlMZSg0oP1/CO95KavWUugzbYw7+DSBMuuhqi3Zr
+	 ouSL1g35fq+Q1YlG7k8PcOz1g/i/UEFV8DFfYiTWDrwJfKL4xDHJDuA9kGlvhrWiIfFEM
+	 CRe/6oQkwigPBwvGOfq4Zu1Y2NC4oGHhpWlojx+oAtManqD7oqRk4rj69nRkYyaYahg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0lI4x2X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT6c0OlD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63ADF606A31F
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C086606A33E
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0lI4x2X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031E21F000DA;
-	Thu, 24 Dec 2026 12:27:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT6c0OlD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A2E1F000DB;
+	Thu, 24 Dec 2026 12:27:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115223;
-	bh=3lnpecsprW6zIL21aZ7u038W2kw0UMyVIRcVVswp/dA=;
+	s=k20260515; t=1798115224;
+	bh=cB7TXoPZOSvxKt0BC5Lk8sF2HJezDAAYQocksm+UMss=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=V0lI4x2XAhs5XuiDmHymdxlPPtnVa9rQpNgrFGZvQjCtcKcZFW2DsT5/mHeLReDyS
-	 XS1Wt/TbXfNOlx9A8NYnuWnxCjoEL9E+8ho83R4WlHudE3C5dONTBD+9aapmjYD4IP
-	 jmUMwcbhmGRAjO3MSnY9I16Dl3Chg/hg6ZhYJy3guSbc/BeJ9/w7P2D1w7q77xdvS/
-	 EKzDok/WtZDG4qTaGqGEbTAGM6gz+0YemfNehs7TlZhbr+rVxRRSWiug++Tw6X+xOb
-	 8dpeniJ7D6fAJXIlX6pyIW+Jhb8QJGNMS5jmQ5iPOt2812ovD1vAtYgqiIdoemYqAT
-	 uDonFodz3ls7A==
+	b=dT6c0OlDl8bHVcjdGBdzpQRxU5D33jkvjZqvEB6GA9zMlUzyEdt2qEhJmd8nMAOVb
+	 Am3TyxcrFfAGJcyFg+3cPOOXSeDVymEJX6XZlIE+nF7mFh94yo/psdDZAZgNhS8jOl
+	 Nj/pt/RB1kPC4Z3RpfkxWgMAMn2O5mXmzRj8OgtAKJcdEhnW/y/eNHVC1KJjcRuQ2s
+	 OESFFqXBFlQ0yuI3VX4DP72gWcZ6rS0EqQw4j9LKBfZs5USQSZcDGIfYLGKlz+OLv6
+	 uGtENm4R5MDcxf+6p+lCJYm3NRdGjGBdEwXxCcSaa7Unb5BMY75eSzTHyJga7TqR6Q
+	 2M7z9Y+iTKczQ==
 Subject:
- Re: [PATCH net v2 5/6] net: mctp: serial: recover from tx write errors
+ Re: [PATCH net v2 6/6] net: mctp: serial: add KUnit tests for rx/tx handling
 From: netdev-bot+sashiko@kernel.org
 To: ndokutovich@gmail.com
 Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
  kuba@kernel.org
-Date: Thu, 24 Dec 2026 12:27:02 +0000
-Message-ID: <179811522259.179043.3597328933325640742@kernel.org>
-In-Reply-To: <20261221182600.50250-6-ndokutovich@gmail.com>
-References: <20261221182600.50250-6-ndokutovich@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 24 Dec 2026 12:27:03 +0000
+Message-ID: <179811522342.179043.6228249723526827498@kernel.org>
+In-Reply-To: <20261221182600.50250-7-ndokutovich@gmail.com>
+References: <20261221182600.50250-7-ndokutovich@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,123 +63,161 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] mock_set_frame() (drivers/net/mctp/mctp-serial.c:714-727) stands
+  in for mctp_serial_tx() in the new TX tests, but it orders things…
+- [Low] test_rx_delivery_and_truncated_trailer() (drivers/net/mctp/mctp-
+  serial.c:927-954) is described as an "RX delivery test", but it cannot…
 
-- [Medium] The patch now finishes STATE_ERR the same way as STATE_DONE in
-  mctp_serial_tx_work() (drivers/net/mctp/mctp-serial.c).
+Pre-existing issues:
+- [Low] The comment on struct mctp_serial::lock (drivers/net/mctp/mctp-
+  serial.c:60) says "protects our rx & tx state machines; held during…
 
 --
 
-net: mctp: serial: recover from tx write errors
+net: mctp: serial: add KUnit tests for rx/tx handling
 
-This patch makes mctp_serial_tx_work() finish STATE_ERR the same way as
-STATE_DONE. It counts tx_errors, clears TTY_DO_WRITE_WAKEUP, resets to
-STATE_IDLE and wakes the queue. It also ignores wakeups that arrive in
-STATE_IDLE, and moves the set_bit(TTY_DO_WRITE_WAKEUP) call under dev->lock
-in mctp_serial_tx().
+This commit adds mock tty KUnit tests for the mctp-serial transmit state
+machine. They cover short, zero and negative tty write results. It also
+adds an RX test for a valid frame whose raw FCS contains 0x7e, plus a test
+for the truncated-trailer boundary case.
 
 > diff --git a/drivers/net/mctp/mctp-serial.c b/drivers/net/mctp/mctp-serial.c
-> index d084efd59a462..9cc3ff4acabff 100644
+> index 9cc3ff4acabff..78cca968365bf 100644
 > --- a/drivers/net/mctp/mctp-serial.c
 > +++ b/drivers/net/mctp/mctp-serial.c
-> @@ -216,14 +216,20 @@ static void mctp_serial_tx_work(struct work_struct *work)
 
 [ ... ]
 
-> -	if (dev->txstate == STATE_DONE) {
-> -		dev->netdev->stats.tx_packets++;
-> -		dev->netdev->stats.tx_bytes += dev->txlen;
-> +	if (dev->txstate == STATE_DONE || dev->txstate == STATE_ERR) {
-> +		if (dev->txstate == STATE_ERR) {
-> +			dev->netdev->stats.tx_errors++;
-> +		} else {
-> +			dev->netdev->stats.tx_packets++;
-> +			dev->netdev->stats.tx_bytes += dev->txlen;
-> +		}
->  		dev->txlen = 0;
->  		dev->txpos = 0;
->  		clear_bit(TTY_DO_WRITE_WAKEUP, &dev->tty->flags);
+> +static void mock_set_frame(struct mctp_serial *dev, const u8 *payload,
+> +			   size_t len)
+> +{
+> +	unsigned long flags;
+> +
+> +	netif_stop_queue(dev->netdev);
+> +	spin_lock_irqsave(&dev->lock, flags);
+> +	dev->txstate = STATE_START;
+> +	dev->txpos = 0;
+> +	dev->txlen = len;
+> +	memcpy(dev->txbuf, payload, len);
+> +	spin_unlock_irqrestore(&dev->lock, flags);
+> +	set_bit(TTY_DO_WRITE_WAKEUP, &dev->tty->flags);
+> +}
 
-[Severity: Medium]
-What happens on the peer when the write fails while the sender is in
-STATE_TRAILER?
+[Severity: Low]
+This isn't a bug, but mock_set_frame() does these steps in a different
+order from mctp_serial_tx(), the producer it stands in for. After this
+series, mctp_serial_tx() does:
 
-After this change, the STATE_ERR path resets to STATE_IDLE and calls
-netif_wake_queue(). The next mctp_serial_tx() then starts a new frame
-(BYTE_FRAME, 0x01, len, ...) right away. Nothing ends or aborts the frame
-that was cut short on the wire.
+	spin_lock_irqsave(&dev->lock, flags);
+	netif_stop_queue(dev->netdev);
+	...
+	dev->txstate = STATE_START;
+	set_bit(TTY_DO_WRITE_WAKEUP, &dev->tty->flags);
+	spin_unlock_irqrestore(&dev->lock, flags);
 
-The trailer is sent raw, without escaping:
+mock_set_frame() calls netif_stop_queue() before it takes dev->lock. It
+also calls set_bit(TTY_DO_WRITE_WAKEUP) after it drops the lock. The
+earlier patch in this series ("net: mctp: serial: recover from tx write
+errors") removed that same set_bit-after-unlock ordering from
+mctp_serial_tx().
 
-mctp_serial_tx_work() {
+None of the new tests call mctp_serial_tx(), so three parts of it are
+untested:
+
+- the set_bit() under the lock
+- the skb->len > MCTP_SERIAL_MTU drop path
+- the WARN_ON(dev->txstate != STATE_IDLE) check
+
+Moving the set_bit() back outside the lock in mctp_serial_tx() would not
+make any of these tests fail.
+
+The commit message explains that the stub netdev ops are deliberate, and
+the tests are single threaded, so the mock's ordering can't race with
+anything here. Could mock_set_frame() use the same ordering as
+mctp_serial_tx()? Alternatively, could a test call mctp_serial_tx()
+directly so the producer side is covered too?
+
+[ ... ]
+
+> +static void test_rx_delivery_and_truncated_trailer(struct kunit *test)
+> +{
+
+[ ... ]
+
+> +	dev = mock_tty_dev(test, &m);
+> +	KUNIT_ASSERT_NOT_NULL(test, dev);
+> +	for (i = 0; i < sizeof(fcs_delimiter); i++)
+> +		mctp_serial_push(dev, fcs_delimiter[i]);
+
+[Severity: Low]
+This is a pre-existing issue, but the comment on the lock in struct
+mctp_serial doesn't match the RX path that this test drives:
+
+	/* protects our rx & tx state machines; held during both paths */
+	spinlock_t		lock;
+
+The RX path never takes dev->lock. mctp_serial_tty_receive_buf() loops
+over mctp_serial_push(). None of mctp_serial_push(),
+mctp_serial_push_header(), mctp_serial_push_trailer() or mctp_serial_rx()
+take the lock while they update rxstate, rxpos, rxfcs, rxbuf and the rx
+stats.
+
+The new test calls mctp_serial_push() without the lock, which matches the
+code but not the comment. Should the comment be updated to say the lock
+only covers the TX state?
+
+> +	KUNIT_EXPECT_EQ(test, dev->rxstate, STATE_IDLE);
+> +	KUNIT_EXPECT_EQ(test, dev->netdev->stats.rx_packets, 1);
+> +	KUNIT_EXPECT_EQ(test, dev->netdev->stats.rx_bytes, 1);
+
+[Severity: Low]
+The commit message calls this "an RX delivery test". Can these checks
+tell a delivered frame from a dropped one?
+
+mock_tty_dev() registers the netdev but never opens it, so netif_running()
+is false. The frame passes the FCS check, and mctp_serial_rx() calls
+netif_rx(), which reaches:
+
+net/core/dev.c:enqueue_to_backlog() {
     ...
-	case STATE_TRAILER:
-		buf[0] = dev->txfcs >> 8;
-		buf[1] = dev->txfcs & 0xff;
-		buf[2] = BYTE_FRAME;
-		txlen = write_chunk(dev, buf + dev->txpos, 3 - dev->txpos);
-		if (txlen < 0) {
-			dev->txstate = STATE_ERR;
+		if (unlikely(!netif_running(skb->dev))) {
+			backlog_unlock_irq_restore(sd, flags);
+			goto bad_dev;
+		}
     ...
 }
 
-On the receive side, mctp_serial_push() only resyncs on BYTE_FRAME
-outside STATE_TRAILER:
+That path frees the skb with SKB_DROP_REASON_DEV_READY. mctp_serial_rx()
+ignores what netif_rx() returns and increments the counters anyway:
 
-	if (c == BYTE_FRAME && dev->rxstate != STATE_TRAILER) {
-		dev->rxstate = STATE_HEADER;
-		dev->rxpos = 1;
-		return;
-	}
+	netif_rx(skb);
+	dev->netdev->stats.rx_packets++;
+	dev->netdev->stats.rx_bytes += dev->rxlen;
 
-So the peer stays in the trailer and takes the start of the next frame as
-the missing trailer bytes. This can happen after 0, 1 or 2 trailer bytes
-were sent, which includes txpos 0 once all payload bytes are out, and
-zero-length frames.
+So the rx_packets and rx_bytes checks pass even though the core drops the
+packet. They would also pass if the skb were built wrongly (protocol,
+network header or payload copy).
 
-In mctp_serial_push_trailer():
+The test also calls mctp_serial_push() directly. That skips the
+netif_running() check in mctp_serial_tty_receive_buf(), which every
+production caller goes through.
 
-  rxpos 0: the new 0x7E becomes FCS-hi and the version byte becomes FCS-lo.
-  The length byte then fails the closing-flag check, and the peer goes to
-  STATE_ERR.
+Could the commit message say this test checks that the raw 0x7e FCS byte
+is accepted, rather than that the frame is delivered? Or could the test
+bring the device up and check the skb that actually reaches the stack?
 
-  rxpos 1: the new 0x7E becomes FCS-lo. The version byte 0x01 then fails
-  the closing-flag check, and the peer goes to STATE_ERR.
-
-  rxpos 2: the new opening 0x7E is accepted as the closing flag. The frame
-  the sender counted as a tx_error is delivered as a valid packet. The
-  version byte then arrives in STATE_IDLE, and the header handling sets
-  STATE_ERR.
-
-In each case the first frame sent after recovery appears to be lost at
-the receiver. In the rxpos 2 case, the sender's tx_errors and tx_packets
-also no longer match what the peer actually received.
-
-The commit message says the queue is woken "so the next frame can be
-transmitted", but that frame doesn't seem to arrive intact. The KUnit
-test added later in the series, test_rx_delivery_and_truncated_trailer
-("A frame truncated in TRAILER keeps the raw-FCS ambiguity", which
-expects STATE_ERR), documents this receive behaviour. The tx side isn't
-changed anywhere in the series.
-
-Would it make sense for the STATE_ERR recovery to put the line back in a
-known state before waking the queue? For example, it could emit a
-terminating BYTE_FRAME (or enough bytes to close out the peer's trailer)
-before the next frame starts.
-
->  		dev->txstate = STATE_IDLE;
->  		spin_unlock_irqrestore(&dev->lock, flags);
->
->  		netif_wake_queue(dev->netdev);
+> +
+> +	/* A frame truncated in TRAILER keeps the raw-FCS ambiguity. */
+> +	for (i = 0; i < sizeof(truncated_trailer); i++)
+> +		mctp_serial_push(&truncated, truncated_trailer[i]);
+> +	KUNIT_EXPECT_EQ(test, truncated.rxstate, STATE_ERR);
+> +}
 
 [ ... ]
 
