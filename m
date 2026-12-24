@@ -1,66 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092822;
-	b=SNGijZ8zhBQeTi9AYkHP8JWYU/GUe0lprsnawpBLMHhFBmRggV48ff5Yh42g58MEIs3q
-	 M3VzpDsEbVe+R2StWNSxbuOmS0wKY5D65EzZipPUfiqex/rWyJBG+1Sd75dWem7IIPpOh
-	 ntobX5EJEQMw2N75dUIVW1HR1buguMEUgs4JF9FPWKn39QJZtUaMC5i5jzs5dOjn66Vnv
-	 hjrRGcoXoDyj+HCcG6NRDFogTs3A15n097RUG1IzNC0Z2emKxxbzPi2ATwaNt1l+d1qgc
-	 m6YtMFvQOCShfW/0NNTaaxFgLNARjUtujKtRMy4ryWuDNkJQTo/hGY62Jj1yJjKxt7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092822;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Q/sULWZVgnFyZ4Eo6rgBI5aGFIKtH/uT8zkKlfcUJ28=;
-	b=dOeIZaveIYFmrva4b7odpqbRueiE88uDIXn8GTMkKFjvpuFRzdJ/A6MALVKCmkHo6SbA
-	 YozE1fwdUgRyOmpOXLiEvsQi5uEgCAaEkeoVis4iUE+QMbw1OvU4vGc7jxQt/fzC/hdSj
-	 czAzhn7tCctbDtAtRXAqf5vORe8mwb4JoGLYpK4/YgDyEIP/p1Lhhe4WIQeP88HO3cPpG
-	 qM7/67GV9IOlVMN1aK91zBZ/rB4jJGoHOE4cfWF84qtPxnZ/OgxCpbeKrbnqqSK2J5x5a
-	 BkzuFktJ2DuKt1gBUY4+1vj4Fs6DJNPb9MjCWkYmJ6n86maeY+u9+ThEME1ZFb+TgYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XY+jmO9e;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798093202;
+	b=AAooP8QSolG+0YnY6g8SwctWn1zcKwo8PYt66dV41eWT2/OhFkGMttil2d3IEdp9JrWi
+	 vvhqTRsioMs0VXg83HlS/qkkHKL0v9v5FikpdrepUPwRy2Lye77Hy12LH8P0rOOPir11q
+	 jRBHy1gJ8/cmoplGJQasxzrXwhwGCWC3bAW/NCWYh8Jnan7kBVIE363AFV2ns7oUv5A7R
+	 xkKqVFttxnKPmbzxS0enj/NZq+puCfwWDAPz9FtASRQXE8vwA18dfRIeE4mdgaNHqQ+/Q
+	 +oy2qFfUFLKWVaLrprRlZvhcs4oomq6yPbS+A68UTgNNuwVE/em1CR0lxE4Ey/XyFTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093202;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PTfkdCanHu2Wqe+II332uYI9AeNBaqF+c1yYMJQ6TKY=;
+	b=Bq/iL8oMUUiicVY9+X53L+/WFfnWqIoTe/E8c2gjJm0Fru4cDvu2bOH7Nhow4y5HNS9R
+	 FRTEHXS7c99ywJl1z4I9oRMQd3ZfYZy9gJsNYYWilBzwdImmdhnZseaXr3fR7uLaRKO+t
+	 jjDl4zvn8AFfS0mEa30y1faifV3grWnXjjphIl0juuh5PWIe3mtYP4Pu5w44Y17tMSFoh
+	 DtvIednj/jSxWySpmmQWrvLFUg+b8ANbJZXMQUsAyo8i7atd5QC8ynmTYl/8BLD3K9T0t
+	 IER/oyS3q6XIJ8Leu5i+UCA4iBvFBMhXiu9TGAuMTIAaqTKdd5cTMZ+AUB12fsDJd+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=est.tech;
+	spf=pass smtp.mailfrom=est.tech;
+	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=wnVEp11m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011027.outbound.protection.outlook.com [40.107.130.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50131606A31A;
-	Thu, 24 Dec 2026 06:13:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50131606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51688606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51688606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XY+jmO9e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Q/
-	sULWZVgnFyZ4Eo6rgBI5aGFIKtH/uT8zkKlfcUJ28=; b=XY+jmO9eXGw4FOQj8p
-	qrkn3oHK1z2lRDq3s8S3QiA6ai5BX/5IRcCV/ZfcRaqo1beirBL4LFMpErtl5Gm+
-	Z3HZmHTeKJg0FD8iDv/lsLFXzqBgb4BRpVG0AuRNNi5sKX1oqC3OI28aRGgpibtF
-	6tVvEmMnUrGHZS0b6eKG73ph8=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXt8rjtyxrPYq_Qw--.53399S2;
-	Thu, 24 Dec 2026 14:12:54 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] rxrpc: Fix lost wakeups when recvmsg() contends on call->user_mutex
-Date: Thu, 24 Dec 2026 14:12:52 +0800
-Message-ID: <20261224061252.415-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=wnVEp11m
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WniVwocis7r7tQINnvhYJyqu5nIoK4i1GAdRDCX74Gm9lU5ezqauevwig8PsQ2PKWkn4SVN2NwEzelFKpwVQuwm+wYMdGxSyEZxCia/Y/2BlSQfuV51ihdGc7QciQ9POZKuTx9u5N3GcW/KW8DcVo0s1rFcaDR/eJx7JxBFClHAYfrJGoHEhClIRydHARr/j9Qhna8l/+SxBPS68uRmNZkngISpCjr79rM/zbCc3rMxlw71eB9iQKwM8oSNLRXDzAL52nvD+AF62VuZ7y88GPY7sQFmAw/aItbn+aiRtVH0OPLu0nett3MOxeD/SOq+fznDHmhg5keefy4OgeMHelA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PTfkdCanHu2Wqe+II332uYI9AeNBaqF+c1yYMJQ6TKY=;
+ b=DchKezfeMIlKsNIROPvveeDfp3ePbygtJ3EORy7+jJeEc2zj9wy89B1cCJAualsTlwVa/Br1kRM+4SAvVNKnlVmgM+VcLpmLcRdP9BPy34g0w41ntFL+Zjl8wX5WOmKXjMpEd8iF/a9ke+YhrYBnE+KoDAZpOR79HrQu/JWaxLs8k0vmY5aKAqIfFUVTqojU5Ax7ExxPLsJ67mhdjSFPXZp+54aRuPaRNFqGypoUIU5W3a4dsfNMplE6JmDLXNVJd/GTlrWEvHEzjgaD4YKw/sQYQiUfIqcSNDI9QdqQmxI2gwjOM/pD3jJhq90sMJhWKzCPt82q3GgPnOXFyZJSDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PTfkdCanHu2Wqe+II332uYI9AeNBaqF+c1yYMJQ6TKY=;
+ b=wnVEp11mGLK/f968N14YlYOUufV0KcBaiFkU+dDgZvO0qT3QBAoWCMMBOw7luKqLsrHazVCjM1KS5nmopdZp2LJ5zGvgAUbBqAI9dUpfEfx4isFCayaJ+/ogIhaPAvuGY9F33gQN0vXko62u+AC/+DNKvAZqNNjzec95co8uMXikbxhYWZ5YvdPGgLq/IB7u5Q83MjNjhWTEd28xQ1IPXVW+KRecwBiKIdAP8U7NS0WPQgYHjp+4MBgEk3t9VvXkDuo/0DfuDXqo7gNqaud0SK+48kS7EndIQfia/tizu6LVA8aev5rP8JDt/ujR3mJKpNSK5ewdcGZR3oUUwK3HSw==
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
+ VE1P189MB0911.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 24 Dec 2026
+ 06:19:55 +0000
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
+ 06:19:55 +0000
+From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "davem@davemloft.net"
+	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "pabeni@redhat.com"
+	<pabeni@redhat.com>, "jmaloy@redhat.com" <jmaloy@redhat.com>,
+	"horms@kernel.org" <horms@kernel.org>,
+	"tipc-discussion@lists.sourceforge.net"
+	<tipc-discussion@lists.sourceforge.net>, "willemb@google.com"
+	<willemb@google.com>
+Subject: Re: [PATCH net] tipc: reject message whose source address is local
+ node's address in tipc_rcv()
+Thread-Topic: [PATCH net] tipc: reject message whose source address is local
+ node's address in tipc_rcv()
+Thread-Index: AQHdkgmMhH/6ic0fd0ykXSlFEq+CB7dqjBIAgAErY7A=
+Date: Thu, 24 Dec 2026 06:19:55 +0000
+Message-ID:
+ <DU0P189MB2369B6DEAD35355FC8EE6E05C626A@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
+References: <20261222114233.402555-1-tung.quang.nguyen@est.tech>
+ <179802846223.179043.4059612213361755105@kernel.org>
+In-Reply-To: <179802846223.179043.4059612213361755105@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+x-ms-traffictypediagnostic: DU0P189MB2369:EE_|VE1P189MB0911:EE_
+x-ms-publictraffictype: Email
+client-request-id: 1470831d-a8c8-48cd-922f-50843a08361e
+request-id: 3b63e84c-9d74-46a2-f015-08df6185ed65
+x-ms-office365-filtering-correlation-id: 3b63e84c-9d74-46a2-f015-08df6185ed65
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|261223233116899003|1800799024|10070799003|376014|7416014|366016|4022899009|23010399003|18002099003|22082099003|38070700021|10067099003|261021135927099003|261026140227099003|261026121527099003|261021123027099003|261009223027099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|6133799003|4143699003|56012099006|11063799006|3023799007;
+x-microsoft-antispam-message-info:
+ 1gIazi4TRGj+HXAHf/wjj2ChW3CE0bhqtJjLRtwm2DlGWASraAdXhwUfAJg8oe6vCW5nglgJ3SisNBTzvhQ/7eskdzGCJo93hQt1J3R+mvYriEi3yUmApejlIT/kQXQi9duHsEFxUOxXAo5lKVGVC/fNIazxQt705CzcurFuBixG87hIg8FUMOedPhm5htxFzSOSb9SFoYWiwqAfHZ8yUTq6i9pp3uWZPLfJ6OJmcdGyGhJOvgr2JFeOqapDBxiNYn0RqnaWe6YdqD5ogKSr6X/v9NKtgG+brnh6IYg+QIdSgs24nHtALIYeO1M5f7lceUUDy+76RgqLU5HfNqk2jMYmkPYmGr3oSacVHBdzP3AVoPAxZODORlSA9Y8F6I/fV1MHou9xpQKXVXjWwu8Pzz1WjdiH3qwWKY3YoJD2lL3RHiXi+WZbxOX/AHxd85awudgW4LXDybPQVXvtuq2kNKtb9k5RDUn+WAZZ955g6fqchfNX9APAQcI9XpdS2zr8StpojVHaMOWgwu/RRh9X3iT2rgSC5o3ZjZfsIxKdaSWHghyRUfJXG86b6HdoizlUpJilhP0Ebr+32wL1d7mbjWscUNDRZsd1swDtr1IWjXB1NBZmMg+ZXrvHk0agxVXzouJUOJqnx0RiHOUxa0Jaa/BG+YkIf+fP/c9fOD6nC7ohuX441WOo322l0GdTycGjr1fOAwbqOaS2ATJGaBjkXINQejWqIyaCHSqBlJXNwrU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(10070799003)(376014)(7416014)(366016)(4022899009)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(261021135927099003)(261026140227099003)(261026121527099003)(261021123027099003)(261009223027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?OUUx2Y15e8whz39f7egU27hhGyXGgyNz2cmDYwBZfjUaAqO1OwdrX3cY?=
+ =?Windows-1252?Q?ju4TmN9cT8Dlj/DV36J3iRhNmx74Bk4wb2zZfqi2ykBnAyvDepikXDFf?=
+ =?Windows-1252?Q?nK0RZtpZEPfjTBZQ0oyyrUbNx5B8F4Fb4lFv57tAITbXlZtE9yd493x3?=
+ =?Windows-1252?Q?HYl1wZrPEliQAuekkabHQEt8eLYjUkI/5bJcfPCvWdkcrXYzaXJ4McV7?=
+ =?Windows-1252?Q?yqrRfFfisxK6o5sqsZLYDmvXST0DN2HF1n5wrQrPEUKThu5PQn2O/7gG?=
+ =?Windows-1252?Q?0kbbkDrdowxAkzxdSvVB1uwyF0BUU/loyX342iZbi2UAI0Ozmvjvb8Rc?=
+ =?Windows-1252?Q?/TUPtZPCqKo76ejTJhfJNb83qnbAapmjEEWcWWUvF+uLAJmNazx6LSF/?=
+ =?Windows-1252?Q?sLgtuUWBCi9v2iYQDrqF4cKhi1B7DH2E4ZsREZAmWyD2VCQwng0dtRL8?=
+ =?Windows-1252?Q?gPtoSIInlRp4632ScE4YAArN5wFoAFj+yGw+UepqcI6ToBIjKfcmxuM5?=
+ =?Windows-1252?Q?mA78th5RMIoFxffJ0Hv29EYu/0ulN9ZxxnRURatdyHKWVkWpbZ+ryOpY?=
+ =?Windows-1252?Q?bbWESkLs2y7uWKIcyLxEFMf7XydpyC3J7+ApzKzhImU8lCZGsT5fqWKo?=
+ =?Windows-1252?Q?3uXZzYPE96nYVTiRwispfen6M2oGJXxAS7iaMbpO8oDaGfF+L03CgplZ?=
+ =?Windows-1252?Q?oyLd5NjGdrgMYvmBDnkLHuEalej7mAWf/wL6L4uWqBHagy8KI+OtXAi6?=
+ =?Windows-1252?Q?wyCwphJbtjmIJG7XPcitvVndEtrcdRjD53O8elDk7+ZaqNAiPylDLdfV?=
+ =?Windows-1252?Q?v0mIxsq2fDj/3+OjwxYT3DunZonfmHXAnvjN0S15q/5gbiCY2l/26Ma7?=
+ =?Windows-1252?Q?UfU3Dive53fRs/bpqzC1iLgwrJmnG20NrvPcVGTRJ10wz9Y59MUkpxP5?=
+ =?Windows-1252?Q?0jBs08lNtpqI8eP4V87sF5b4O/2dLAaseKDKH4gaKpi1z/q5qIFFC7gB?=
+ =?Windows-1252?Q?NTVmsDma3kTfm4jjEW3SrARDv37jXE7bAWzu77VKOVD4OenpZFi3dLJw?=
+ =?Windows-1252?Q?E3wBxeQxGv+f29HHyib9wkM+DWhWuGql+55TcyaaCoBZeZQ8t1eAeoZh?=
+ =?Windows-1252?Q?m42VRb3J7XCgM8S/5tcIpSDDgCR6zWJk4hBJwpKdTekgM+/q/jm3CCbP?=
+ =?Windows-1252?Q?Ovpmn+0TytHWhBoDTQAEeG8mIEM4j5Vbtr65Z81gRC4MqmIb+PnWxpYc?=
+ =?Windows-1252?Q?5B0GruhimQKpfQT5frhMreFJ70KacDgyt3gLVwyPXOkM8a0C3xdipWEH?=
+ =?Windows-1252?Q?utfdF85EKdmZh38X179T6OimZdH9FegzYkECvoXsPxnvid+6Y9R63EJ2?=
+ =?Windows-1252?Q?TOewWkw6JfQQjdpItxPJAEify+hb692bf5FyDETZaVxU4ethWI/uc7NQ?=
+ =?Windows-1252?Q?mXKc9hLGPf4dPXpwSfty4xPDUU8MnkPWiJtUsMxhiTv1IF6V0bWrt0Oz?=
+ =?Windows-1252?Q?1FkTEISWDUdtWjXJB9cA63atXlW4uZ91Zh7y92H9VC4jaRA6nfNWDUfO?=
+ =?Windows-1252?Q?i04lDEhvn2YAX1PjDbUek5va9qcTtw9+e/kTjNNSd3HgUbdZsEU449Oj?=
+ =?Windows-1252?Q?8h7YE1Uyg2qd0QzGmAK758nCmcHvoaoL+TyN2oj3O10+zoU1Yd8aqfaR?=
+ =?Windows-1252?Q?wicoaZ7rdQstYf4Gijxeo8bENDp4ibhDHh+E173L8s/8Qchk3SHuGaE0?=
+ =?Windows-1252?Q?tOUTlVOFdhHXLvjRLXl4brEKid99L0yqCtHDKkypivBM7ED0AIuKwron?=
+ =?Windows-1252?Q?7XuFVJzTwN423RBv2ZHN3T5BvwWHPoJ8oEEVC4Roq5xets1nAfqZOnLh?=
+ =?Windows-1252?Q?uz/a05ThCYiI+ULvw6JnvaVIyQNg0ue6v3jxkvL6MtZqhKcIPOcGDwPh?=
+ =?Windows-1252?Q?KO+Iv1Gz?=
+x-ms-exchange-antispam-messagedata-1: lHov7glh6XY0pg==
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,414 +158,308 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXt8rjtyxrPYq_Qw--.53399S2
-X-Coremail-Antispam: 1Uf129KBjvAXoWfGw1fAry8Jr17tr4Dtry3XFb_yoW8Xw47Co
-	WxXF1Fvr1DGryjka4I9F13CrW7GrWkZrZ7Ar4UWF9F9F4UCFWav3y7Gws3XFW7XF4vkr1r
-	t34UtFZ5J3W8XryDn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcveHDUUUU
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0gcN+msst+fa1gAA35
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3b63e84c-9d74-46a2-f015-08df6185ed65
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 06:19:55.1123
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ueWENIvRxBuQ/n5ipNgHr6Besv0f5gLYEgq1ZpMbE6uMSZ5SjPbPoE93udd4cSDfljKYEBpc+hd6GnaO5FSMexV1GRXnWWVqtKFK8xogfaw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1P189MB0911
 
-From: Yi Lu <amatri@whu.edu.cn>
-
-In rxrpc_recvmsg(), a non-MSG_PEEK reader first unlinks the front call
-from rx->recvmsg_q under rx->recvmsg_lock and only afterwards attempts
-to acquire call->user_mutex. If call->user_mutex is contended (for
-instance by a concurrent sendmsg()) and MSG_DONTWAIT is set or
-mutex_lock_interruptible() is interrupted by a signal, execution jumps
-to error_requeue_call without notifying socket waiters.
-
-This loses wakeups in three ways:
-
-1. While a non-MSG_PEEK reader has temporarily removed the call from
-   rx->recvmsg_q before error_requeue_call puts it back, a concurrent
-   rxrpc_poll() or another rxrpc_recvmsg() thread checking
-   list_empty(&rx->recvmsg_q) after prepare_to_wait_exclusive()
-   (neither of which holds lock_sock()) can observe an empty queue and
-   go to sleep.
-2. rxrpc_recvmsg() sleeps via prepare_to_wait_exclusive(), so
-   sk_data_ready() wakes only a single waiter. If that waiter (with or
-   without MSG_PEEK) blocks on mutex_lock_interruptible() for
-   call->user_mutex and is interrupted by a signal, any remaining
-   exclusive waiter stays asleep even though unread data remains queued
-   on rx->recvmsg_q.
-3. An EPOLLET or FASYNC reader using MSG_DONTWAIT consumes the edge
-   event produced by rxrpc_notify_socket(), hits mutex_trylock()
-   contention, and gets -EWOULDBLOCK; when the holder subsequently
-   unlocks call->user_mutex without calling sk_data_ready(), no new
-   readiness edge is generated even if all packets and completion of the
-   call have already arrived.
-
-Fix these cases without introducing an EPOLLET busy-spin while
-call->user_mutex is held:
-
-- Keep the call on rx->recvmsg_q pinned by a temporary call reference
-  until call->user_mutex has been acquired, and only unlink it (and emit
-  rxrpc_recvmsg_dequeue) afterwards when MSG_PEEK is not set, removing
-  error_requeue_call and its unused requeue tracepoints.
-- On a failed MSG_DONTWAIT mutex_trylock(), set
-  RXRPC_CALL_RECVMSG_CONTENDED and re-trylock after
-  smp_mb__after_atomic() before returning -EWOULDBLOCK. Release
-  call->user_mutex via rxrpc_unlock_user_mutex(), which tests and clears
-  RXRPC_CALL_RECVMSG_CONTENDED after unlocking and calls sk_data_ready()
-  if unread items remain queued on the socket.
-- When a blocking reader (including MSG_PEEK) is interrupted in
-  mutex_lock_interruptible(), forward the wakeup via sk_data_ready()
-  after releasing the socket lock if rx->recvmsg_q or rx->recvmsg_oobq
-  is still non-empty.
-
-Discovered by our static concurrency analysis tool and manual code
-inspection of rxrpc_recvmsg(), rxrpc_poll(), and rxrpc_notify_socket().
-Dynamically reproduced and verified in a QEMU/KVM VM (CONFIG_AF_RXRPC=y,
-CONFIG_USERFAULTFD=y) covering interrupted non-MSG_PEEK and MSG_PEEK
-exclusive waiters as well as EPOLLET + MSG_DONTWAIT no-spin and deferred
-wakeup upon call->user_mutex release.
-
-Fixes: 540b1c48c37a ("rxrpc: Fix deadlock between call creation and sendmsg/recvmsg")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
-v2: https://lore.kernel.org/r/20261220052927.394-1-cod2643377464@163.com
-v1: https://lore.kernel.org/r/20261216043618.1511-1-cod2643377464@163.com
-Changes in v3:
-- Defer re-notifying EPOLLET/FASYNC MSG_DONTWAIT readers until
-  call->user_mutex is released via RXRPC_CALL_RECVMSG_CONTENDED and
-  rxrpc_unlock_user_mutex(), closing the post-contention edge loss
-  without re-introducing a busy-spin while the mutex is held.
-- Rename rxrpc_call_put_recvmsg_peek_nowait to
-  rxrpc_call_put_recvmsg_nowait, remove the unused requeue trace enum
-  entries from include/trace/events/rxrpc.h, and emit
-  rxrpc_recvmsg_dequeue only when actually dequeuing (!MSG_PEEK).
-Changes in v2:
-- Defer unlinking the call from rx->recvmsg_q until after
-  call->user_mutex is acquired so MSG_DONTWAIT contention neither
-  creates a transient empty-queue window nor triggers an EPOLLET/FASYNC
-  spin via sk_data_ready().
-- Forward the exclusive wakeup when a blocking MSG_PEEK reader is
-  interrupted in mutex_lock_interruptible() as well.
-- Drop the extra Fixes: 2c28769a51de tag and include the discovery and
-  runtime QEMU reproduction details in the commit message.
- include/trace/events/rxrpc.h |   6 +-
- net/rxrpc/af_rxrpc.c         |   4 +-
- net/rxrpc/ar-internal.h      |  16 +++++
- net/rxrpc/call_object.c      |   2 +-
- net/rxrpc/recvmsg.c          | 113 +++++++++++++++++++++++------------
- net/rxrpc/sendmsg.c          |   8 +--
- 6 files changed, 100 insertions(+), 49 deletions(-)
-
-diff --git a/include/trace/events/rxrpc.h b/include/trace/events/rxrpc.h
-index 56dc9b6..31db2f3 100644
---- a/include/trace/events/rxrpc.h
-+++ b/include/trace/events/rxrpc.h
-@@ -324,7 +324,7 @@
- 	EM(rxrpc_call_put_kernel,		"PUT kernel  ") \
- 	EM(rxrpc_call_put_poke,			"PUT poke    ") \
- 	EM(rxrpc_call_put_recvmsg,		"PUT recvmsg ") \
--	EM(rxrpc_call_put_recvmsg_peek_nowait,	"PUT peek-nwt") \
-+	EM(rxrpc_call_put_recvmsg_nowait,	"PUT recv-nwt") \
- 	EM(rxrpc_call_put_release_recvmsg_q,	"PUT rls-rcmq") \
- 	EM(rxrpc_call_put_release_sock,		"PUT rls-sock") \
- 	EM(rxrpc_call_put_release_sock_tba,	"PUT rls-sk-a") \
-@@ -343,9 +343,6 @@
- 	EM(rxrpc_call_see_input,		"SEE input   ") \
- 	EM(rxrpc_call_see_notify_released,	"SEE nfy-rlsd") \
- 	EM(rxrpc_call_see_recvmsg,		"SEE recvmsg ") \
--	EM(rxrpc_call_see_recvmsg_requeue,	"SEE recv-rqu") \
--	EM(rxrpc_call_see_recvmsg_requeue_first, "SEE recv-rqF") \
--	EM(rxrpc_call_see_recvmsg_requeue_move,	"SEE recv-rqM") \
- 	EM(rxrpc_call_see_release,		"SEE release ") \
- 	EM(rxrpc_call_see_userid_exists,	"SEE u-exists") \
- 	EM(rxrpc_call_see_waiting_call,		"SEE q-conn  ") \
-@@ -389,7 +386,6 @@
- 	EM(rxrpc_recvmsg_hole,			"HOLE") \
- 	EM(rxrpc_recvmsg_next,			"NEXT") \
- 	EM(rxrpc_recvmsg_oobq,			"OOBQ") \
--	EM(rxrpc_recvmsg_requeue,		"REQU") \
- 	EM(rxrpc_recvmsg_return,		"RETN") \
- 	EM(rxrpc_recvmsg_terminal,		"TERM") \
- 	EM(rxrpc_recvmsg_to_be_accepted,	"TBAC") \
-diff --git a/net/rxrpc/af_rxrpc.c b/net/rxrpc/af_rxrpc.c
-index 9ab0f22..fcd5634 100644
---- a/net/rxrpc/af_rxrpc.c
-+++ b/net/rxrpc/af_rxrpc.c
-@@ -386,7 +386,7 @@ struct rxrpc_call *rxrpc_kernel_begin_call(struct socket *sock,
- 	/* The socket has been unlocked. */
- 	if (!IS_ERR(call)) {
- 		call->notify_rx = notify_rx;
--		mutex_unlock(&call->user_mutex);
-+		rxrpc_unlock_user_mutex(call);
- 	}
- 
- 	_leave(" = %p", call);
-@@ -425,7 +425,7 @@ void rxrpc_kernel_shutdown_call(struct socket *sock, struct rxrpc_call *call)
- 			spin_unlock_irq(&call->notify_lock);
- 		}
- 	}
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- }
- EXPORT_SYMBOL(rxrpc_kernel_shutdown_call);
- 
-diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
-index f0c8cbc..e019b84 100644
---- a/net/rxrpc/ar-internal.h
-+++ b/net/rxrpc/ar-internal.h
-@@ -652,6 +652,7 @@ enum rxrpc_call_flag {
- 	RXRPC_CALL_EXCLUSIVE,		/* The call uses a once-only connection */
- 	RXRPC_CALL_RX_IS_IDLE,		/* recvmsg() is idle - send an ACK */
- 	RXRPC_CALL_RECVMSG_READ_ALL,	/* recvmsg() read all of the received data */
-+	RXRPC_CALL_RECVMSG_CONTENDED,	/* MSG_DONTWAIT recvmsg() contended on user_mutex */
- 	RXRPC_CALL_CONN_CHALLENGING,	/* The connection is being challenged */
- };
- 
-@@ -1442,6 +1443,21 @@ extern const struct seq_operations rxrpc_local_seq_ops;
-  * recvmsg.c
-  */
- void rxrpc_notify_socket(struct rxrpc_call *);
-+void rxrpc_notify_contended_call(struct rxrpc_call *call);
-+
-+static inline void rxrpc_unlock_user_mutex(struct rxrpc_call *call)
-+	__releases(&call->user_mutex)
-+{
-+	mutex_unlock(&call->user_mutex);
-+	/*
-+	 * test_and_clear_bit() implies a full memory barrier before and after,
-+	 * ordering mutex_unlock() before the flag check; pairs with set_bit() +
-+	 * smp_mb__after_atomic() + mutex_trylock() in rxrpc_recvmsg().
-+	 */
-+	if (unlikely(test_and_clear_bit(RXRPC_CALL_RECVMSG_CONTENDED,
-+					&call->flags)))
-+		rxrpc_notify_contended_call(call);
-+}
- int rxrpc_recvmsg(struct socket *, struct msghdr *, size_t, int);
- 
- /*
-diff --git a/net/rxrpc/call_object.c b/net/rxrpc/call_object.c
-index 817ed9a..652a3f9 100644
---- a/net/rxrpc/call_object.c
-+++ b/net/rxrpc/call_object.c
-@@ -416,7 +416,7 @@ error_dup_user_ID:
- 	rxrpc_prefail_call(call, RXRPC_CALL_LOCAL_ERROR, -EEXIST);
- 	trace_rxrpc_call(call->debug_id, refcount_read(&call->ref), 0,
- 			 rxrpc_call_see_userid_exists);
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- 	rxrpc_put_call(call, rxrpc_call_put_userid_exists);
- 	_leave(" = -EEXIST");
- 	return ERR_PTR(-EEXIST);
-diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-index 0c960f1..d637d3d 100644
---- a/net/rxrpc/recvmsg.c
-+++ b/net/rxrpc/recvmsg.c
-@@ -61,6 +61,36 @@ void rxrpc_notify_socket(struct rxrpc_call *call)
- 	_leave("");
- }
- 
-+/*
-+ * Re-notify socket waiters after releasing call->user_mutex if a non-blocking
-+ * recvmsg() hit contention on this call while it remains queued.
-+ */
-+void rxrpc_notify_contended_call(struct rxrpc_call *call)
-+{
-+	struct rxrpc_sock *rx;
-+	struct sock *sk;
-+	unsigned long flags;
-+	bool notify = false;
-+
-+	rcu_read_lock();
-+	if (!test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-+		rx = rcu_dereference(call->socket);
-+		if (rx) {
-+			sk = &rx->sk;
-+			spin_lock_irqsave(&rx->recvmsg_lock, flags);
-+			if (sk->sk_state < RXRPC_CLOSE &&
-+			    (!list_empty(&rx->recvmsg_q) ||
-+			     !skb_queue_empty_lockless(&rx->recvmsg_oobq)))
-+				notify = true;
-+			spin_unlock_irqrestore(&rx->recvmsg_lock, flags);
-+
-+			if (notify && !sock_flag(sk, SOCK_DEAD))
-+				sk->sk_data_ready(sk);
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
- /*
-  * Pass a call terminating message to userspace.
-  */
-@@ -474,10 +504,10 @@ try_again:
- 		goto error_trace;
- 	}
- 
--	/* Find the next call and dequeue it if we're not just peeking.  If we
--	 * do dequeue it, that comes with a ref that we will need to release.
--	 * We also want to weed out calls that got requeued whilst we were
--	 * shovelling data out.
-+	/* Pin the front call on rx->recvmsg_q and leave it queued until we
-+	 * hold call->user_mutex, so a failed trylock/wait never transiently
-+	 * hides the call from poll() or other readers.  We also want to weed
-+	 * out calls that got requeued whilst we were shovelling data out.
- 	 */
- 	spin_lock_irq(&rx->recvmsg_lock);
- 	l = rx->recvmsg_q.next;
-@@ -504,32 +534,52 @@ try_again:
- 		rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 		goto try_again;
- 	}
--	if (!(flags & MSG_PEEK))
--		list_del_init(&call->recvmsg_link);
--	else
--		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
-+	rxrpc_get_call(call, rxrpc_call_get_recvmsg);
- 	spin_unlock_irq(&rx->recvmsg_lock);
- 
- 	call_debug_id = call->debug_id;
--	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
- 
- 	/* We're going to drop the socket lock, so we need to lock the call
- 	 * against interference by sendmsg.
- 	 */
- 	if (!mutex_trylock(&call->user_mutex)) {
--		ret = -EWOULDBLOCK;
--		if (flags & MSG_DONTWAIT)
--			goto error_requeue_call;
--		ret = -ERESTARTSYS;
--		if (mutex_lock_interruptible(&call->user_mutex) < 0)
--			goto error_requeue_call;
-+		if (flags & MSG_DONTWAIT) {
-+			set_bit(RXRPC_CALL_RECVMSG_CONTENDED, &call->flags);
-+			/*
-+			 * Pairs with test_and_clear_bit() in
-+			 * rxrpc_unlock_user_mutex().
-+			 */
-+			smp_mb__after_atomic();
-+			if (!mutex_trylock(&call->user_mutex)) {
-+				ret = -EWOULDBLOCK;
-+				rxrpc_put_call(call, rxrpc_call_put_recvmsg_nowait);
-+				goto error_no_call;
-+			}
-+			clear_bit(RXRPC_CALL_RECVMSG_CONTENDED, &call->flags);
-+		} else {
-+			ret = -ERESTARTSYS;
-+			if (mutex_lock_interruptible(&call->user_mutex) < 0) {
-+				rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+				goto error_wake_next;
-+			}
-+		}
-+	}
-+
-+	if (!(flags & MSG_PEEK)) {
-+		spin_lock_irq(&rx->recvmsg_lock);
-+		if (!list_empty(&call->recvmsg_link)) {
-+			list_del_init(&call->recvmsg_link);
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+		}
-+		spin_unlock_irq(&rx->recvmsg_lock);
-+		trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
- 	}
- 
- 	release_sock(&rx->sk);
- 
- 	if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
- 		rxrpc_see_call(call, rxrpc_call_see_already_released);
--		mutex_unlock(&call->user_mutex);
-+		rxrpc_unlock_user_mutex(call);
- 		rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 		goto try_again;
- 	}
-@@ -584,30 +634,19 @@ not_yet_complete:
- 	ret = copied;
- 
- error_unlock_call:
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- 	rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
- 	return ret;
- 
--error_requeue_call:
--	if (!(flags & MSG_PEEK)) {
--		spin_lock_irq(&rx->recvmsg_lock);
--		if (list_empty(&call->recvmsg_link)) {
--			list_add(&call->recvmsg_link, &rx->recvmsg_q);
--			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
--			spin_unlock_irq(&rx->recvmsg_lock);
--		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
--		} else {
--			list_move(&call->recvmsg_link, &rx->recvmsg_q);
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_move);
--		}
--		trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_requeue, 0);
--	} else {
--		rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
--	}
-+error_wake_next:
-+	release_sock(&rx->sk);
-+	if ((!list_empty(&rx->recvmsg_q) ||
-+	     !skb_queue_empty_lockless(&rx->recvmsg_oobq)) &&
-+	    !sock_flag(&rx->sk, SOCK_DEAD))
-+		rx->sk.sk_data_ready(&rx->sk);
-+	goto error_trace;
-+
- error_no_call:
- 	release_sock(&rx->sk);
- error_trace:
-@@ -689,7 +728,7 @@ read_phase_complete:
- out:
- 	if (_service)
- 		*_service = call->dest_srx.srx_service;
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- 	_leave(" = %d [%zu,%d]", ret, iov_iter_count(iter), *_abort);
- 	return ret;
- 
-diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
-index 312be27..e1df758 100644
---- a/net/rxrpc/sendmsg.c
-+++ b/net/rxrpc/sendmsg.c
-@@ -458,7 +458,7 @@ success:
- 	    call->error < 0)
- 		ret = call->error;
- out_unlock:
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- 	_leave(" = %d", ret);
- 	return ret;
- 
-@@ -479,7 +479,7 @@ wait_for_space:
- 	ret = -EAGAIN;
- 	if (msg->msg_flags & MSG_DONTWAIT)
- 		goto maybe_error;
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- 
- 	ret = rxrpc_wait_for_tx_window(rx, call, &timeo,
- 				       msg->msg_flags & MSG_WAITALL);
-@@ -778,7 +778,7 @@ int rxrpc_do_sendmsg(struct rxrpc_sock *rx, struct msghdr *msg, size_t len)
- 	}
- 
- out_put_unlock:
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- error_put:
- 	rxrpc_put_call(call, rxrpc_call_put_sendmsg);
- 	_leave(" = %d", ret);
-@@ -858,7 +858,7 @@ bool rxrpc_kernel_abort_call(struct socket *sock, struct rxrpc_call *call,
- 
- 	mutex_lock(&call->user_mutex);
- 	aborted = rxrpc_propose_abort(call, abort_code, error, why);
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(call);
- 	return aborted;
- }
- EXPORT_SYMBOL(rxrpc_kernel_abort_call);
--- 
-2.43.0
-
+> Subject: Re: [PATCH net] tipc: reject message whose source address is loc=
+al node's address in tipc_rcv()=0A=
+>=0A=
+> Thank you for your contribution! Sashiko AI review found 3 potential=0A=
+> issue(s) to consider.=0A=
+>=0A=
+> Critical: 0 =B7 High: 2 =B7 Medium: 0 =B7 Low: 1=0A=
+>=0A=
+> If you believe none of the issues are legitimate, please reply to each=0A=
+> issue of Medium severity or higher and explain why the AI is wrong.=0A=
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k=0A=
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y=0A=
+> (one such reply per series is enough).=0A=
+>=0A=
+> - [High] The new check in tipc_rcv() (`if (unlikely(in_own_node(net,=0A=
+>   msg_orignode(hdr)))) goto discard;`, net/tipc/node.c:2152-2156) drops=
+=85=0A=
+> - [High] The fix only checks the outer link-level header, so a peer can=
+=0A=
+>   still deliver messages with a local or zero source address.=0A=
+> - [Low] The commit carries a Fixes: tag (b97bf3fd8f6a) but describes no=
+=0A=
+>   concrete failure.=0A=
+>=0A=
+> --=0A=
+>=0A=
+> tipc: reject message whose source address is local node's address in tipc=
+_rcv()=0A=
+>=0A=
+> This patch adds checks to tipc_rcv() and tipc_node_bc_rcv(). Both now dro=
+p=0A=
+> incoming messages whose msg_orignode() is the local node's address or zer=
+o,=0A=
+> before any other processing. The commit message notes that tipc_disc_rcv(=
+)=0A=
+> already rejects such discovery messages, but other message types could=0A=
+> still get through tipc_rcv().=0A=
+>=0A=
+> > Author: Tung Nguyen <tung.quang.nguyen@est.tech>=0A=
+> > Date:   Tue Dec 22 11:42:07 2026 +0000=0A=
+> >=0A=
+> >     tipc: reject message whose source address is local node's address i=
+n tipc_rcv()=0A=
+>=0A=
+> [ ... ]=0A=
+>=0A=
+> >     tipc_disc_rcv(), which is called by tipc_rcv(), rejects discovery=
+=0A=
+> >     messages whose source uses this node's address. However, code=0A=
+> >     inspection revealed that other message types that use this node's=
+=0A=
+> >     address as source can still pass through tipc_rcv(), which is an=0A=
+> >     unexpected design.=0A=
+>=0A=
+> [ ... ]=0A=
+>=0A=
+> >     Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")=0A=
+>=0A=
+> [Severity: Low]=0A=
+>=0A=
+> The commit has a Fixes: tag, but the message describes an "unexpected=0A=
+> design" rather than a concrete failure.=0A=
+>=0A=
+> The code does show a failure a peer can trigger. A remote NAME_DISTRIBUTO=
+R=0A=
+> message whose orignode is the receiver's address reaches=0A=
+> tipc_named_rcv()->tipc_update_nametbl(). That path can insert or withdraw=
+=0A=
+> bindings attributed to the local node. With WITHDRAWAL it can kfree_rcu()=
+ a=0A=
+> publication that a local socket still links through binding_sock.=0A=
+>=0A=
+> The message also doesn't say that the new drops happen before link-level=
+=0A=
+> sequence processing, which is tipc_link_rcv() in tipc_rcv() and=0A=
+> tipc_bcast_rcv() in tipc_node_bc_rcv().=0A=
+>=0A=
+> Could the commit message describe the actual impact? That would let stabl=
+e=0A=
+> backporters tell whether this is a security fix or hardening, and weigh t=
+he=0A=
+> regression risk.=0A=
+>=0A=
+=0A=
+I will add an example (as above) of actual impact to changelog in v2.=0A=
+=0A=
+> > diff --git a/net/tipc/node.c b/net/tipc/node.c=0A=
+> > index d84b0274fefc4..8317f2698499d 100644=0A=
+> > --- a/net/tipc/node.c=0A=
+> > +++ b/net/tipc/node.c=0A=
+> > @@ -1890,6 +1890,14 @@ static void tipc_node_bc_rcv(struct net *net, st=
+ruct sk_buff *skb, int bearer_id=0A=
+> >       u32 dnode =3D msg_destnode(hdr);=0A=
+> >       struct tipc_node *n;=0A=
+> >=0A=
+> > +     /* Discard messages whose source address belongs to local node=0A=
+> > +      * or is zero=0A=
+> > +      */=0A=
+> > +     if (unlikely(in_own_node(net, msg_orignode(hdr)))) {=0A=
+> > +             kfree_skb(skb);=0A=
+> > +             return;=0A=
+> > +     }=0A=
+>=0A=
+> [Severity: High]=0A=
+>=0A=
+> This check, and the matching one added to tipc_rcv() below, only look at=
+=0A=
+> msg_orignode() of the outer header. Are inner messages covered?=0A=
+>=0A=
+> Some inner messages never pass through tipc_rcv() again:=0A=
+>=0A=
+>   - messages extracted from a MSG_BUNDLER=0A=
+>   - messages reassembled from MSG_FRAGMENTER packets by tipc_buf_append()=
+=0A=
+>   - TUNNEL_PROTOCOL payloads handled by tipc_link_tnl_rcv()=0A=
+>=0A=
+> For example:=0A=
+>=0A=
+> net/tipc/link.c:tipc_link_input() {=0A=
+>     ...=0A=
+>                 while (tipc_msg_extract(skb, &iskb, &pos))=0A=
+>                         tipc_data_input(l, iskb, &tmpq);=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> tipc_msg_extract() and tipc_msg_validate() check the header format only.=
+=0A=
+> Neither looks at the source address.=0A=
+>=0A=
+> A peer could wrap a NAME_DISTRIBUTOR WITHDRAWAL in a bundle or fragment=
+=0A=
+> whose outer orignode is the peer's own valid address. The inner orignode=
+=0A=
+> would be the receiver's address, or 0. The outer header passes the new=0A=
+> check, and tipc_named_rcv() then takes the inner value:=0A=
+>=0A=
+> net/tipc/name_distr.c:tipc_named_rcv() {=0A=
+>     ...=0A=
+>                 node =3D msg_orignode(hdr);=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> In tipc_service_remove_publ(), node 0 acts as a wildcard and node =3D=3D =
+self=0A=
+> matches local publications. Only all_publ and local_publ are unlinked:=0A=
+>=0A=
+> net/tipc/name_table.c:tipc_service_remove_publ() {=0A=
+>     ...=0A=
+>                 if (p->key !=3D key || p->sk.ref !=3D sk->ref ||=0A=
+>                     (node && node !=3D p->sk.node))=0A=
+>                         continue;=0A=
+>                 list_del(&p->all_publ);=0A=
+>                 list_del(&p->local_publ);=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> tipc_node_unsubscribe() returns early for the own node, and then=0A=
+> tipc_update_nametbl() frees the publication:=0A=
+>=0A=
+> net/tipc/name_distr.c:tipc_update_nametbl() {=0A=
+>     ...=0A=
+>                 p =3D tipc_nametbl_remove_publ(net, &ua, &sk, key);=0A=
+>                 if (p) {=0A=
+>                         tipc_node_unsubscribe(net, &p->binding_node, node=
+);=0A=
+>                         kfree_rcu(p, rcu);=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> At that point the publication is still on the owning socket's=0A=
+> tsk->publications list through p->binding_sock. Wouldn't tipc_sk_withdraw=
+()=0A=
+> walk freed memory when that socket later unbinds or closes?=0A=
+>=0A=
+> The peer can learn the port and key from the normal PUBLICATION=0A=
+> distribution of cluster-scope bindings.=0A=
+>=0A=
+> The use-after-free existed before this patch. This patch is meant to reje=
+ct=0A=
+> exactly this class of source address, though, and the class is still=0A=
+> reachable through one layer of encapsulation.=0A=
+>=0A=
+> Should the check also apply to inner messages, for example in=0A=
+> tipc_data_input(), tipc_link_input() or tipc_link_tnl_rcv()? Or should=0A=
+> tipc_named_rcv() and tipc_update_nametbl() reject node =3D=3D self or 0?=
+=0A=
+>=0A=
+> > +=0A=
+> >       __skb_queue_head_init(&xmitq);=0A=
+> >=0A=
+> >       /* If NACK for other node, let rcv link for that node peek into i=
+t */=0A=
+> > @@ -2141,6 +2149,12 @@ void tipc_rcv(struct net *net, struct sk_buff *s=
+kb, struct tipc_bearer *b)=0A=
+> >                       return tipc_node_bc_rcv(net, skb, bearer_id);=0A=
+> >       }=0A=
+> >=0A=
+> > +     /* Discard messages whose source address belongs to local node=0A=
+> > +      * or is zero=0A=
+> > +      */=0A=
+> > +     if (unlikely(in_own_node(net, msg_orignode(hdr))))=0A=
+> > +             goto discard;=0A=
+>=0A=
+=0A=
+For checking inner messages of MSG_BUNDLER, MSG_FRAGMENTER, TUNNEL_PROTOCOL=
+, it must=0A=
+be done at link layer and should be addresses in separate patches to make c=
+urrent patch simple.=0A=
+=0A=
+> [Severity: High]=0A=
+>=0A=
+> Can this drop legitimate rerouted named messages?=0A=
+>=0A=
+> When the destination port on a peer has gone away, tipc_sk_rcv() reroutes=
+=0A=
+> the message through tipc_msg_lookup_dest(). The secondary lookup uses=0A=
+> sk.node =3D 0, and tipc_nametbl_lookup_anycast() round-robins over all_pu=
+bl,=0A=
+> so it can return the originating node's own publication:=0A=
+>=0A=
+> net/tipc/msg.c:tipc_msg_lookup_dest() {=0A=
+>     ...=0A=
+>         if (sk.node !=3D self)=0A=
+>                 msg_set_prevnode(msg, self);=0A=
+>         msg_set_destnode(msg, sk.node);=0A=
+>         msg_set_destport(msg, sk.ref);=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> This updates prevnode and destnode, but orignode stays the same. A possib=
+le=0A=
+> sequence:=0A=
+>=0A=
+>   1. Node A sends a cluster-scope named message. The header is=0A=
+>      NAMED_H_SIZE, so word 6 holds orignode =3D A.=0A=
+>   2. A's round-robin lookup selects B's publication.=0A=
+>   3. On B, the socket is gone. The secondary lookup picks A's=0A=
+>      publication.=0A=
+>   4. B sends the message back with tipc_node_xmit_skb() as a sequenced=0A=
+>      unicast link packet, with prevnode =3D B, destnode =3D A, orignode =
+=3D A.=0A=
+>   5. On A, tipc_rcv() now discards it because msg_orignode(hdr) =3D=3D se=
+lf.=0A=
+>=0A=
+> Before this patch, A delivered this message to its local socket.=0A=
+>=0A=
+> The discard also runs before tipc_link_rcv(), so A never advances rcv_nxt=
+=0A=
+> past this packet. Later packets from B are deferred, A NACKs the gap, and=
+ B=0A=
+> retransmits the same packet, which A drops again. Doesn't that continue=
+=0A=
+> until link_retransmit_failure() fires?=0A=
+>=0A=
+> net/tipc/link.c:link_retransmit_failure() {=0A=
+>     ...=0A=
+>         if (!time_after(jiffies, TIPC_SKB_CB(skb)->retr_stamp +=0A=
+>                         msecs_to_jiffies(r->tolerance * 10)))=0A=
+>                 return false;=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> The link then resets. With a single link between A and B, the node goes=
+=0A=
+> down and every connection between them is aborted.=0A=
+>=0A=
+> The outcome also depends on framing. If B bundles the rerouted message,=
+=0A=
+> tipc_msg_try_bundle() takes the outer orignode from the inner prevnode,=
+=0A=
+> which is B:=0A=
+>=0A=
+> net/tipc/msg.c:tipc_msg_try_bundle() {=0A=
+>     ...=0A=
+>         tipc_msg_init(msg_prevnode(inner), outer, MSG_BUNDLER, 0, INT_H_S=
+IZE,=0A=
+>                       dnode);=0A=
+>     ...=0A=
+> }=0A=
+>=0A=
+> So the bundled copy passes the new check and is delivered, and the=0A=
+> unbundled copy is dropped.=0A=
+>=0A=
+> The commit message calls these messages an "unexpected design". Should it=
+=0A=
+> mention this rerouting path and the risk of stalling the link?=0A=
+=0A=
+I will add more code to exempt rerouted messages in v2.=0A=
+=0A=
+---=0A=
+pw-bot: cr=
