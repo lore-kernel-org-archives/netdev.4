@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145845;
-	b=dZvJ9SFf9n+Tsogv5EphlHP5aI8ytVm7GlaZ8q21xpblHlmHmz/w9Vkgv8dwaL9nSJM4
-	 f2h2zM9J6hkjV6UHhAdgcDmHV4lC/96fFc6QdcTN7t3dAzp1TTgsEFNoHqXw1Fr89lNpN
-	 +fe//e0d6olDx+HzbZ3oNKpFx0r1lhWBB+JZ1Sp5yDbfdUPP+G8MtWALRxkgiISLyifXO
-	 llB7PpSYhAokemHdIqOu/TuydIsJ34sg7MUplwC3uEBgvS73K5qcqTy00MYQgSNAY5qws
-	 7iVrmzWsl85nvvkW2EHlAKcQxfPNb/sue8ijVEtThL0Tb34Ewpp0D4qdy9LQzBScAHA==
+	t=1798145843;
+	b=Yf9ILIu46Fa8FrkQckUcZb2hyhT8OUOBxZ3hJf0m+qbR24RFlGIG+6PZSLimwtXKZDNQ
+	 3luXMevdcittWWwt5s9UvRO6ROQW0xcf55w32Psc7fk7E6/h/RsY4xQnRQn7pmqzAcEdt
+	 /OMfOPk/VcelnUpsvUf4Y8iT9ZhQ08+mC8n3y18K+32MKO+pKfcPma+wrPTqUGMzsai8Q
+	 YI99Zg1kZ0Jb9SMocu7edj3FdDcXPAQ1RhxTZmzdh6gHkuf5k8/cBNPCRh6O550VU7QMv
+	 yGp3sIxquHTnRKB7nQ5wKS5KVEIkEkk/jualDUUsB30WBPy7e5cMK2ttIC5p0RzWFZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145843;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6og4FCBTwS1bxbLTi1PQelFDqHNXAeyj4ASV57RFGh8=;
-	b=hCBTmFpRkD+IH2Tv7I57M+KcjYhRSKsiw/q0J/D7GAYCbD9u21BH93aRV20W/8XH0m2C
-	 liuNgo9R88C7S/zrDUc3wxuBvqTQGyICtFzvljaQLxGhfmtTAbrJYaHLnaVmoM5cEUGcj
-	 qEMbabXaSMazCZdfizqtVpjU0a13kNkKc3qn2tw8h8mAGp49de8iBLqSiMNBL7N3kReLd
-	 eUTkRrWQe5hn5Jlp2mBP0bEG+rJjc2/iujhtCirb1rL+CpSMQ2a9mTq9gpl9h+Xr5lXD7
-	 VWJkxKL68KJRJt5F19M+QIjUi9ykEiMkE6e6odh49uuJc0NbFl3PAZrUpN1dOyQ2a6A==
+	bh=zCfRPuw+0HmIYguAlEu6p9j7oen4qcezDb4BRUGVrTU=;
+	b=TV8D3m018DQ1n9cx2h7K2DXXwrNnUjQhobHvnaniWaHuXdUQoofcOvm2RFddopVsvstF
+	 x65Wb7zygt2NL7L9fRcIa2NLB4hOVHLLzY4egjStbikXPqDpgJ3WX8oanzJLPFLD94Pql
+	 3KH3/KxhAEAKA5NsA5QbwD01x4rvYtrTfsaDekMMb3M8002mCvHMvAkUSj7POgr5sS7AB
+	 QHXN/Ob7vYzCoq0M9gshwwlXbX4mFNAFyjq2Av9nnML3Rvr1fSUbLRGCUiBHyzW5JbTnj
+	 4IMV2E+cl0XsRxKPzH55GSqWcHV5+ZEhHywpnuZnChN6NBI+ebKIN4IiUEIPp0MmG5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g/VQ8Uc9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHem9PHi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9786A606A334
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 20:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F37606A31A;
+	Thu, 24 Dec 2026 20:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g/VQ8Uc9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E591F000DA;
-	Thu, 24 Dec 2026 20:57:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHem9PHi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CD421F000D9;
+	Thu, 24 Dec 2026 20:57:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798145845;
-	bh=6og4FCBTwS1bxbLTi1PQelFDqHNXAeyj4ASV57RFGh8=;
+	s=k20260515; t=1798145843;
+	bh=zCfRPuw+0HmIYguAlEu6p9j7oen4qcezDb4BRUGVrTU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g/VQ8Uc9AD0GOkBG9LQZi3vLzyv4SnBnjawi7HdyospRZojgIDBd6kS72aN5KjQEm
-	 XHrTLN2qGTqfCuhLe1R3/aVSe9taFrhzBRxdTqS7R8kZgc6wvyIwjhEnbCO8+hPgzu
-	 GzhTF8o9IBEuzXSO6U9PTd+2drQTF6Mw3sUbRAw0PFcNmvw0WFMAB7m45acoaUn4V5
-	 uuH37wyIo3rB+oxgMV5GvkxoeeETe1vi9S2+1g/Z2gSRPzocy8vdntNiLzB1bqJXza
-	 Jgmtnp/G/Itws/qrWedS/9hFX1nnkZbC7T4hQvXi8q4CT+Ma1rmGcMAe3nhSKc0h9f
-	 cSSfWyqQFhBRA==
-Subject: Re: [PATCH net] net: pse-pd: return the error from pse_pi_disable()
+	b=EHem9PHim97L2zePMsN3o40Mlo1QHaMuHRaVrRrc4tAt1+ABSjuiDFFvsKbXEamLm
+	 DTeq1hJOHeUJpV+xwULwTgTD+GeYao2EEGCp0vvxa9+LmUz3MGjTeRbV8xTWo2WuSM
+	 wANS+PNuDxfK1G6gYtFF7hsBI8T5/VTCI87aTdtvanIinNuQBOLmN2qzx8R4B2Y9zN
+	 bHciEvZI9LJdn5z/tFlxhkqr/8ZUFKqLQPE1DaOMUBRgfuH9gLRaz9gDmQo91agqry
+	 okjXAjh0TS/p+ztM6JaJpuiXpS7wTurleL4+Kzd+GHK3RgRZa1Hb0RtkDhw2x1WHoe
+	 pgt0Wv570Gyww==
+Subject:
+ Re: [PATCH net v2] net: sis190: replace smp_rmb() with smp_mb__after_atomic()
 From: netdev-bot+sashiko@kernel.org
-To: jatosaj@proton.me
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, kyle.swenson@est.tech, ross@r-sc.ca
-Date: Thu, 24 Dec 2026 20:57:24 +0000
-Message-ID: <179814584423.179043.5278627122988513210@kernel.org>
-In-Reply-To: <20261222-pse-pi-disable-v1-1-ddf40b32ea9d@proton.me>
-References: <20261222-pse-pi-disable-v1-1-ddf40b32ea9d@proton.me>
-X-sashiko-severity: Medium
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: romieu@fr.zoreil.com, jedrzej.jagielski@intel.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 20:57:22 +0000
+Message-ID: <179814584258.179043.16670216164125088370@kernel.org>
+In-Reply-To: <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
+References: <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,7 +66,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,173 +74,144 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch makes pse_pi_disable() (drivers/net/pse-
-  pd/pse_core.c:716) return the controller error.
+- [High] The patch leaves the lost TX wakeup it claims to fix reachable.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but in software
-  power-control mode a successful pse_pi_disable() can power the PI it…
-- [Medium] This problem wasn't introduced by this patch, but
-  _pse_pi_disable() (drivers/net/pse-pd/pse_core.c:458-476) returns as…
+- [High] This problem wasn't introduced by this patch, but it sits in the
+  same barrier code.
 
 --
 
-net: pse-pd: return the error from pse_pi_disable()
+net: sis190: replace smp_rmb() with smp_mb__after_atomic()
 
-This patch makes pse_pi_disable(), the regulator .disable op of a PSE PI,
-return the error from _pse_pi_disable() instead of always returning 0.
-Before this change, a failed hardware disable left the regulator core's
-use_count at 0 while admin_state_enabled stayed at 1. Every later admin
-change on that PI then failed with an unbalanced-disable WARN.
+This commit replaces the smp_rmb() that follows netif_stop_queue() in
+sis190_start_xmit() with smp_mb__after_atomic(). The reasoning is that the
+stop bit is set by an atomic RMW, so the re-read of tp->dirty_tx after it
+needs store-load ordering. The stated goal is to match the standard Dekker
+queue-stop protocol.
 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index a3d4a3d7e5257..f27a0bd787bb5 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -713,7 +713,7 @@ static int pse_pi_disable(struct regulator_dev *rdev)
->  		pi->admin_state_enabled = 0;
->  
->  	mutex_unlock(&pcdev->lock);
-> -	return 0;
-> +	return ret;
->  }
-
-[Severity: Medium]
-
-regulator_disable() can now fail through this op. Does
-__pse_control_release() handle that?
-
-drivers/net/pse-pd/pse_core.c:__pse_control_release() {
-	...
-	if (psec->pcdev->pi[psec->id].admin_state_enabled)
-		regulator_disable(psec->ps);
-	regulator_put(psec->ps);
-	...
-}
-
-Suppose ops->pi_disable() fails on this path, for example with -EBADMSG
-from the realtek MCU or an I2C -EIO from tps23881. Then _regulator_disable()
-returns early:
-
-drivers/regulator/core.c:_regulator_disable() {
-	...
-	ret = _regulator_do_disable(rdev);
-	if (ret < 0) {
-		rdev_err(rdev, "failed to disable: %pe\n", ERR_PTR(ret));
-		...
-		return ret;
-	}
-	...
-}
-
-That return skips the decrement of the consumer's enable_count and the
-_regulator_disable(rdev->supply) call. regulator_put() is then called with
-enable_count still at 1, so _regulator_put() hits:
-
-	/* Docs say you must disable before calling regulator_put() */
-	WARN_ON(regulator->enable_count);
-
-Before this patch pse_pi_disable() always returned 0, so the release path
-could not reach this WARN. With panic_on_warn set, it would panic.
-
-The rdev's enable of its "vpwr" supply also never seems to be released. If
-the PI is still on, the next pse_control_get_internal() goes through
-regulator_get_exclusive()->_regulator_get_common(), which calls
-regulator_enable(rdev->supply) again. Does each failed release leak one
-enable on the vpwr supply, so that it can never be switched off?
-
-The PI itself does not seem to get stuck again on the next get.
-pse_control_get_internal() resyncs admin_state_enabled from
-pse_pi_is_hw_enabled(), and the exclusive get sets use_count from the
-hardware state.
-
-Should __pse_control_release() check the return value of
-regulator_disable() here?
-
-[Severity: Medium]
-
-This isn't a bug introduced by this patch, but _pse_pi_disable() returns
-as soon as ops->pi_disable() fails:
-
-drivers/net/pse-pd/pse_core.c:_pse_pi_disable() {
-	...
-	ret = ops->pi_disable(pcdev, id);
-	if (ret)
-		return ret;
-
-	pse_pi_deallocate_pw_budget(&pcdev->pi[id]);
-
-	if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[id].pw_d))
-		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[id].pw_d);
-	...
-}
-
-Does an error from pi_disable always mean the port is still powered?
-
-tps23881_pi_disable() first writes PWOFF to TPS23881_REG_PW_EN, which cuts
-power. It then does the DISC_EN and DET_CLA_EN read-modify-writes, and any
-of those I2C transactions can fail after power is already off.
-
-For realtek-pse-mcu, rtpse_mcu_port_set_state()->rtpse_mcu_port_cmd() can
-return -EBADMSG for a corrupted reply even after the MCU has already run
-the command.
-
-In those cases pi->pw_allocated_mW stays booked against the domain budget,
-and the other PIs waiting for budget are not retried. With this patch,
-use_count and admin_state_enabled also stay at 1 for a port that may
-already be off.
-
-A later disable sends pi_disable again and usually reconciles the state,
-so overall the patch still improves things compared with before.
+> diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
+> index ed5276d492b97..2ce7c36ed9dc2 100644
+> --- a/drivers/net/ethernet/sis/sis190.c
+> +++ b/drivers/net/ethernet/sis/sis190.c
+> @@ -1242,7 +1242,7 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+>  	dirty_tx = tp->dirty_tx;
+>  	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+>  		netif_stop_queue(dev);
+> -		smp_rmb();
+> +		smp_mb__after_atomic();
+>  		if (dirty_tx != tp->dirty_tx)
+>  			netif_wake_queue(dev);
+>  	}
 
 [Severity: High]
 
-This isn't a bug introduced by this patch, but in software power-control
-mode, can a successful pse_pi_disable() power the same PI straight back on?
+Does this change actually close the lost TX wakeup? A Dekker-style
+stop/wake handshake needs both sides to take part. The completion side in
+sis190_tx_interrupt() never looks at the queue's stopped state:
 
-pse_pi_disable() clears admin_state_enabled only after _pse_pi_disable()
-has returned:
+drivers/net/ethernet/sis/sis190.c:sis190_tx_interrupt() {
+    ...
+	smp_rmb();
+	pending = tp->cur_tx - dirty_tx;
+	queue_stopped = (pending == NUM_TX_DESC);
+    ...
+	if (tp->dirty_tx != dirty_tx) {
+		tp->dirty_tx = dirty_tx;
+		smp_wmb();
+		if (queue_stopped)
+			netif_wake_queue(dev);
+	}
+}
 
-	ret = _pse_pi_disable(pcdev, id);
-	if (!ret)
-		pi->admin_state_enabled = 0;
+The wake decision comes from a cur_tx snapshot taken before the reap loop.
+After the dirty_tx store there is no full barrier and no
+netif_queue_stopped() re-check.
 
-_pse_pi_disable() calls pse_pw_d_retry_power_delivery() for the whole
-domain, including the PI that is being disabled. For that PI,
-pse_pi_is_admin_enable_pending() returns true:
+The completion path never loads the stop bit, so what does the new barrier
+pair with? The ordering of the cur_tx store against the dirty_tx re-read
+already appears to come from netif_tx_stop_queue(), which runs
+smp_mb__before_atomic() before set_bit().
 
-	if (!pcdev->pi[id].admin_state_enabled ||
-	    !pcdev->pi[id].isr_pd_detected)
-		return false;
+Can the following interleaving stall the queue, even under sequential
+consistency? Neither path takes tp->lock. Start with one free slot
+(cur_tx - dirty_tx == NUM_TX_DESC - 1) and a TX completion pending:
 
-	ret = pse_pi_is_hw_enabled(pcdev, id);
+CPU1
+sis190_irq()->sis190_tx_interrupt()
+    pending = NUM_TX_DESC - 1, queue_stopped = false
+    enters the reap loop
 
-At that point admin_state_enabled is still 1. isr_pd_detected is still set,
-because only the ISR disconnection path clears it. The hardware now reads
-as off.
+CPU0
+sis190_start_xmit()
+    fills the last slot, tp->cur_tx++
+    sees the ring full, netif_stop_queue()
+    smp_mb__after_atomic()
+    re-reads tp->dirty_tx, still the old value, no wake
 
-The resulting call chain is:
+CPU1
+    tp->dirty_tx = dirty_tx    (now advanced)
+    queue_stopped is false, no wake
 
-pse_ethtool_c33_set_config()
-  regulator_disable()
-    pse_pi_disable()
-      _pse_pi_disable()
-        ops->pi_disable()
-        pse_pw_d_retry_power_delivery()
-          pse_pi_is_admin_enable_pending()  /* true for the same id */
-          _pse_pi_delivery_power_sw_pw_ctrl()
-            ops->pi_enable()
+After this, every TX interrupt computes pending < NUM_TX_DESC, so
+queue_stopped stays false. The xmit path no longer runs once the queue is
+stopped.
 
-pse_pi_disable() then sets admin_state_enabled = 0 and returns 0. The admin
-disable reports success while the port is still powered.
+That leaves sis190_tx_timeout() as the only other caller of
+netif_wake_queue(). It runs only after SIS190_TX_TIMEOUT (6*HZ), resets the
+chip through sis190_tx_clear() and sis190_hw_start(), and drops in-flight
+frames.
 
-tps23881 sets supp_budget_eval_strategies = PSE_BUDGET_EVAL_STRAT_STATIC,
-so on that driver this looks reachable for any admin disable while a PD is
-attached.
+Does the completion side need to change as well? One option is an smp_mb()
+after the tp->dirty_tx store, followed by a netif_queue_stopped() and
+ring-space check before waking. Another is converting both sides to
+netif_txq_maybe_stop() and netif_txq_completed_wake().
 
-The cover letter mentions the pending "net: pse-pd: don't enable a PI again
-while disabling it" patch, which looks like it addresses this. That patch
-is not in this tree yet.
+[Severity: High]
+
+This isn't a bug introduced by this patch, but it is in the same barrier
+sequence. Is the descriptor status store ordered before the cur_tx
+increment that publishes the descriptor to the completion path?
+
+drivers/net/ethernet/sis/sis190.c:sis190_start_xmit() {
+    ...
+	wmb();
+
+	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
+	...
+	tp->cur_tx++;
+
+	smp_wmb();
+    ...
+}
+
+The wmb() orders Tx_skbuff[entry], PSize, addr and size before the status
+store. Nothing orders the status store before tp->cur_tx++, because the
+smp_wmb() comes after the increment.
+
+On the reader side, sis190_tx_interrupt() loads tp->cur_tx and then reads
+txd->status and tp->Tx_skbuff[entry] with no read barrier between them.
+The existing smp_rmb() sits between the dirty_tx and cur_tx loads.
+
+On weakly ordered SMP systems such as arm64, powerpc and riscv, can the
+IRQ CPU see the new cur_tx together with a stale descriptor?
+sis190_unmap_tx_skb() zeroes reaped descriptors:
+
+	memset(desc, 0x00, sizeof(*desc));
+
+So a stale status reads with OWNbit clear, and the slot is treated as
+completed. If Tx_skbuff[entry] is also seen stale (NULL), this dereferences
+NULL in hardirq context:
+
+	stats->tx_bytes += skb->len;
+
+Otherwise the driver unmaps a stale desc->addr and frees an skb the device
+may still be reading by DMA. It also advances dirty_tx past a descriptor
+the hardware still owns.
+
+Would this be fixed by an smp_wmb() before tp->cur_tx++ (or
+smp_store_release()), paired with an smp_rmb() or an smp_load_acquire() of
+cur_tx in sis190_tx_interrupt() before the descriptor is read?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-pse-pi-disable-v1-1-ddf40b32ea9d%40proton.me
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179790806013.1290947.7903106532099804083%40otcaix.iscas.ac.cn
