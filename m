@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117339;
-	b=KdwexoqmmqvRJ3CFY+N6sJ4p0B4lgDEQ/fBeRXqXoIQ42xZN+h1NCUVlvDhN/Iqwwd2p
-	 zCmNwOt7fgAWC/C+0foP26DMUNMP1t/zjWN1iqXTN4fly3aZmiZ/HUyNS6BBVvKrgDZCB
-	 YDs7+6sis2E18OzOE81MeU05GYj5vnDYaJ9624KxCkvOYPFmcw9TD7l07un/QS3Kute0Y
-	 g7BHrr6ha4TzdgmMwAzJaC0KHT8gpt1/rD+tomMusgcybZp3kZrMJUgJUuUS1GFCSxeF5
-	 xXDHLOWvJ+YFzrSVXzEm90XUrBtQh+c42JAYnQZkuEAx79yCkbwg/Wdfx9aoRUGkNeg==
+	t=1798117378;
+	b=JuGNNvu7kNkpKxGGwMyTAue3C5PrEjBRqcdK41GO3gEvulzp7AFGRVBdwfNCgdiICUxj
+	 QduOFG80NEqLWp6KkPR/WzpObwRVrW51azFgq11B2ltRQHYkevEMCt5U9u6geVAK6C5Lk
+	 9caWNJUnUOSH273Qf0W92oZkEl21X56CO1Vz56m/1NPx0PTsiT7BE/n2khb7q6eBprwYP
+	 MmIk5FggzgAkPE9D/5GICJ//PSJ//jrZFdE6k8f7EuJgzKJlwuZshJD6N3g7TnnzG7SwV
+	 hfE/ODaK8hNP/GdCXWfF5gYgzE9CWRufuKCI4VEWVgSjDQriCwcSsB9jwjRq1xwAjKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117339;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kD0gL63DIO3wS337h1B5jpJYbx5fu/8Ha/pUMClXefI=;
-	b=c0zUdXwNIr/Rysm8JbBpIYlUW/XNCbOlVLJkFjuWIQsMFqS/YKSWCO8eIAXDk6ih+OIc
-	 1FeIOnuliRwjjoKGz2PWdx42IGCQzfsZ/fIYWaVlyX+XKIAjPeEAx5K12aTjLkbYg602D
-	 YXZZimPdBT/Df59nQRUjJv8iL/3pf9Gf8lEvw0KUHx4f2Lm+S/+JkndEChQQc1INn0W6V
-	 vbsw/FhcBn6C3tNXTmXvsBX6iuxIRmSCFggwe6p0KroTS1NVxYMLcZJpcQBivIiVx8/TZ
-	 wKVcxhTolJxsDSjqhpolEtDGlXGi0fwDSi3qPUFMVwhfJoog/9LNASaMr/ktQCiMpig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117378;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IhTfzv9tyWLFuRUZkbO8nZ5UxRgU/MTrMQ+YeiF5kr0=;
+	b=d1cry1BHPqjZSSkwLCQvaDUYKn5KpD+gQesyoeJcXUHHqBS3IOMiOm2YZPIiiqqwOFwC
+	 s1AVSGpOkeizneFo6NyY5zzoCJVYU1BsDUF7gvfi5Hhl4N5kOk7a8thiXrmbDEx71671w
+	 YmXBhgtSKIjrqjQbZqwjigA3OzNY/PDdKqeMEnQd4/+E6SgTCVzX/k4alcFpKNi1+fYXm
+	 cxxM0PvwiWUXKV/rlF9xRrUct0AJbb5lv5J/caNxqF+HNq0ZQlj7xxIygZEiVmEpayPk2
+	 kybJuOWJ30x0INVrQH4rbsNqRz/9Bz78rI2TBl4vxaDLaLWYkeuaAyAv5Ts8dl8yyDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AJLvAIPh;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2l8xJIR;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9B9606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3E4606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3E4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AJLvAIPh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kD
-	0gL63DIO3wS337h1B5jpJYbx5fu/8Ha/pUMClXefI=; b=AJLvAIPhAMMW0d1p2i
-	5FIFcdmpOPXA/FlDRuh8nTDyE7yBmOxuiuLSp3mHK4w6TJQ/M+aCSCKFGRLEbCVO
-	/NpaKJzJN3rrq/KI34NtTjbAIy99+UuqYeMsc4LdovXFGb6uFPvhbpHiH7bFy+Yj
-	tn+05Cn2CJiAQyyqohOOmQpXw=
-Received: from colol4bi5.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAHC5WtFy1rkZ2hNg--.26293S2;
-	Thu, 24 Dec 2026 21:01:35 +0800 (CST)
-From: Binbin Deng <18983559317@163.com>
-To: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2l8xJIR
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38d03109f4cso649051eec.0
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 05:02:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798117377; x=1798722177; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IhTfzv9tyWLFuRUZkbO8nZ5UxRgU/MTrMQ+YeiF5kr0=;
+        b=c2l8xJIRwqKugTJxhgtf/fbAkvnb3aLNl2ul8k7Gur3T5DIw7MeGjPP+gff9KU0R9u
+         7cchmK3lmup+JWEnXNppe9+DB7eqflXpINCoMITx/1FdwY1bVhJNm8XTrpNVtKSaAuK+
+         +HdwEPAjkivXBzunWoDTSwO3gp9ErMtGy7rdm43FX5OPs7ZKhvLnH73Bzyyi0Ee8Ro1u
+         jZ28PZUhAsgWnmTCo7D4dS8r1xe+zCj/XqRZfSr/uYwNTFHfjvH07HT9mAb0EouheV+Z
+         q4wPDtHGVBnlSFwrlrhPxZkQfJoTsw0EpZ/Uo5YKnBKoiYAm2u98kDqFnbtARD0YGm78
+         CsIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798117377; x=1798722177;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IhTfzv9tyWLFuRUZkbO8nZ5UxRgU/MTrMQ+YeiF5kr0=;
+        b=KAgotUCl3cEgpZpeRKu6WBFBXcZeYWkWbGQ11GOWlGSVwLI3ntbPkKTsAl5rrd0bMS
+         CgJvqWJ3jo5/JHydd2VerxNSn1kNdgot09Z1GvuORSO1nBe1kSFg2NjoNClugoTJvIrG
+         x/PnC6zGBr5tP/h8ATIelHxmPEymz6w4wbpAkCTCNXLsKefeC7OzmygQdDfOTQEHr2RP
+         OKCVxhwDkzCOufou+6qtOFM/c0JvkDwjhZ8kAf6Ig8q3jyam0HnXlHPnLAEPosMxyB6X
+         JHhHrAOoD6PgAhcSqlsuBdEIgAblfBN7D7sm5zIXd8nIdTvyiQhb75WVSOiz3ZhIDkau
+         agQA==
+X-Gm-Message-State: AB4q+uGrSp5Rm5XDgUr7upjBeHKw9IgyMJfvZLknrlL6rO9G2c7cFR4K
+	EldOCu7NFBYaY4Y3HK8r84YEfvfAsuhP6tn7tNZe0GB6N8SxuL1BeZEH
+X-Gm-Gg: AZFdTZdda0Am9Xbv9UOvQHsJgpnLGsZ4nvhA2Frlyz0jfh03wcR0rf745wck675iWRD
+	ao4b/Yg/gw/gd1kybW0ZkVgwr/czmO5iA29EP75dx49o5Hclw2GJyYkuccVmvB39NX3SCpsDJwd
+	9vz857r0JYPCaI4JMsD+QJboliWj8mTMsspGkRiG50GKZfsjEQNAD6eCyt31bU339jmzvhY6sc5
+	+/sH7uKhR2EI2e41x3GBqnbpWCEX7pa28s7PQQ9WzIPHrReo/1ZiG/JtWmRpyhynnl+SgWeZTok
+	8/nntc5zy5q312Mdbql8uP+iznBMvTqdhO8mYAvjh/P6fxdOYA/ZOOjA1akNDqPJnSLwLsJ3E9G
+	+jg4MOsbkOftp++UghqAORdF2dXjbUsm7ESl3i6evuNUo7zzQ5URnP4Q4omUQWRinzUFgOTMtjh
+	C1+UJc5a+tmVv0rDXe4T/IiFHjaKGRqX1gqnTyelsk8MezWNsXcvgGo5drfzfCaXEv5Gh3XbuTR
+	EwzYVh9s2qHHsOyUhxDScrUfcq3yz2OnG/ivIBz/hwYqQV8JoVcadNiEsnCPInU2Go8wnAIzhj+
+	8i+wo9Vj+oR/LuwCmJry5FYkNFVh6bw86gHEXe5By6jMdf2hARna7jkfmMD9YU2xzRLnsrhzfEe
+	T6vO5q57SZoX6hsh0Nmm3XZg=
+X-Received: by 2002:a05:7300:72c8:b0:386:688:7f25 with SMTP id 5a478bee46e88-38b182df476mr11959363eec.18.1798117376525;
+        Thu, 24 Dec 2026 05:02:56 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm7110923eec.12.2026.12.24.05.02.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:02:56 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
 Cc: netdev@vger.kernel.org,
-	Binbin Deng <18983559317@163.com>
-Subject: [PATCH net v1] i40e: Take mac_filter_hash_lock in debugfs vsi dump
-Date: Thu, 24 Dec 2026 21:01:32 +0800
-Message-ID: <20261224130132.1681505-1-18983559317@163.com>
-X-Mailer: git-send-email 2.43.0
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] udp: derive tunnel GSO outer header length from entry mac_header
+Date: Thu, 24 Dec 2026 05:02:29 -0800
+Message-ID: <20261224130228.2545831-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,50 +101,56 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAHC5WtFy1rkZ2hNg--.26293S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF45uF15XF4UGF45Xw4kCrg_yoW8Cr4xpa
-	n8Wa45Wr1DXF18W3yqqa1UWF95CwnYga4Uua4fG3s8CFn8tF1ruayrKrW5ua4kArWkJrsF
-	qF4UAwn8Crs8Jw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pim9aDUUUUU=
-X-CM-SenderInfo: jprymmytvvmjmrxbiqqrwthudrp/xtbC-A8X+mstF69oXAAA3U
 
-i40e_sync_vsi_filters() unlinks the MAC/VLAN filters to be removed from
-vsi->mac_filter_hash under mac_filter_hash_lock, chains them on a private
-list, and frees them after dropping the lock, once the AQ deletion has
-been issued.  i40e_dbg_dump_vsi_seid() walks the same hash with a plain
-hash_for_each() and no lock, so a "dump vsi" issued while filters are
-being removed can follow ->hlist.next into the private list and read
-filters that have already been freed.
+__skb_udp_tunnel_segment() calculates the outer header length to push back
+onto each segment after inner segmentation returns, measuring from the
+outermost frame start to the parent skb's current MAC header.
 
-Take mac_filter_hash_lock around the walk, as every other reader of the
-hash does.
+When a UDP tunnel (e.g. VXLAN-GPE or Geneve) is stacked with NSH in either
+order, that span includes the NSH header too, even though NSH GSO already
+restores its own header on each segment. Pushing the NSH length a second
+time can underflow skb->head and wrap the 16-bit MAC header offset, causing
+out-of-bounds header writes.
 
-Fixes: 278e7d0b9d68 ("i40e: store MAC/VLAN filters in a hash with the MAC Address as key")
-Signed-off-by: Binbin Deng <18983559317@163.com>
+Calculate this tunnel's outer header length from its entry MAC offset
+before running inner segmentation.
+
+Discovered by Sashiko while reviewing the matching GRE GSO fix [1], and
+compile-tested only.
+
+Fixes: c411ed854584 ("nsh: add GSO support")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/netdev/179809259157.179043.1785032580392231265@kernel.org/ # [1]
+Signed-off-by: Weiming Shi <bestswngs@gmail.com> 
 ---
- drivers/net/ethernet/intel/i40e/i40e_debugfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/ipv4/udp_offload.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_debugfs.c b/drivers/net/ethernet/intel/i40e/i40e_debugfs.c
-index 0b52509cb14c..e3970a04bcd4 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_debugfs.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_debugfs.c
-@@ -92,12 +92,15 @@ static void i40e_dbg_dump_vsi_seid(struct i40e_pf *pf, int seid)
- 		dev_info(&pf->pdev->dev, "    MAC address: %pM Port MAC: %pM\n",
- 			 pf->hw.mac.addr,
- 			 pf->hw.mac.port_addr);
-+
-+	spin_lock_bh(&vsi->mac_filter_hash_lock);
- 	hash_for_each(vsi->mac_filter_hash, bkt, f, hlist) {
- 		dev_info(&pf->pdev->dev,
- 			 "    mac_filter_hash: %pM vid=%d, state %s\n",
- 			 f->macaddr, f->vlan,
- 			 i40e_filter_state_string[f->state]);
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..f6d29e82370d 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -241,6 +241,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
+ 			features |= NETIF_F_HW_CSUM;
  	}
-+	spin_unlock_bh(&vsi->mac_filter_hash_lock);
- 	dev_info(&pf->pdev->dev, "    active_filters %u, promisc_threshold %u, overflow promisc %s\n",
- 		 vsi->active_filters, vsi->promisc_threshold,
- 		 (test_bit(__I40E_VSI_OVERFLOW_PROMISC, vsi->state) ?
+ 
++	outer_hlen = skb->mac_header - mac_offset;
++	udp_offset = outer_hlen - tnl_hlen;
++
+ 	/* segment inner packet. */
+ 	segs = gso_inner_segment(skb, features);
+ 	if (IS_ERR_OR_NULL(segs)) {
+@@ -251,8 +254,6 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
+ 
+ 	gso_partial = !!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL);
+ 
+-	outer_hlen = skb_tnl_header_len(skb);
+-	udp_offset = outer_hlen - tnl_hlen;
+ 	skb = segs;
+ 	do {
+ 		unsigned int len;
+
+base-commit: a970e67a3d506df5cde346100bfa6a81ff32ca72
 -- 
-2.43.0
+2.56.1
 
