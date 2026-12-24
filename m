@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146030;
-	b=pIZHPHF8a044sovIZwfYJUkRKBATCYnLF/X+whCpI1vjdgG1D4jdvhauyO69ZfuzD9hi
-	 L/6DMl292rW2Xa5flZaC3WolSCF67iukTCluYkSKNxKLEIXKsSmbkpOyDcAI9V0D1u9FA
-	 S/acAKr6tX/sewOKMcRlEfR7LehUm1RhzI+V1e1If4Yq+VH6zWzQa3+lFRMTExc0s/yOn
-	 vham1UHoiC2olSEiSDR+/JBkf4xO6XBXcnJQhz/MyKHCA2IGnW+k5RRGcP/8R37LsSfx7
-	 Hu2gxvf20zQiLiIYvLi6ziiMVun2H6rNn5B7hyNg6mjVHVCBZZv9X8ajG8+kVMyTAWA==
+	t=1798146033;
+	b=0do2fg95UNRCq8N3VhDcO2rsvtDJNqKslMNwJ2l7VScev4G3An07/h7WZubduzJXPhAQ
+	 wTOZIod5Y8fDfrGlW0Fx/sjZtAMz1Apo1YHEc4+y2miBTJECTr5Z7wdK5ctq+jMGW5nsp
+	 +TGrb036FZ3tmO2D3zQxunrr7BjycyU6HyvSDrCyWeRybAKpOjXFnzzdt/1hNDCD+a2nM
+	 z6TCR9RR8u982KtYIMDIkJeQVhkA5iXZ0cNTiD4y3nqvedqSIZH2rEBs7k/vG/1+1QM9A
+	 r7h5fbbs+2okVBHEEYvkJV3kzGezIldCwRX4Fa8rEYThEsyRo9kTK8+eee4VWiq3UcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146033;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wdrdYlMnUJlrSA2hirugeCnB7ElEE78aWPC61/lMwU4=;
-	b=bo/NMGcqRD/pZiTNRXwDy1YiT14OctZEHu1rU2w3W6/3sX4kLHl5Y0sidLRqWYFU9UD+
-	 gTD5WG9cRY+wbEX4pLaNoABACRPSr+8dYuTJKy7ZqprlMhiDGWytpA+23jCR1F2zfS9Kt
-	 8OlPmIyxDyJRe9QAWVZw48qWkZR9mi053Wv4nosI/4shB2evz116dLb3UFPQy8f5DFjCH
-	 pDhsgEvS0nQsm8aDcJjSMvT4fmbzOL1NKAUzpHiARJ8HlCj0HoePWvOuU9m4pbeR5LuGS
-	 g0k3I/2nF1SBgi3kmZfYnarfkUh5RBshIxrITXI5C+yrDfBtunRi097EnMWVShtVHoA==
+	bh=qhbP3aTd4cB8bPr58EeyJpntp03M7+Jk4F3gpPuc8lE=;
+	b=eIIwxG0gknQH/4C7cNnylqpquUB1aALSuiRgAvX8q8tCw5cBvmYJv0/zPBupzCkTpv40
+	 pbts3xEsqRWlM0AZbeeMVhp1HX3vGV621BoqYmYQ0UamYNMRpsa2+Dhr9w4lTGDO4vx4x
+	 gD3t9e0q+3DZa11yeSDPuAndRVimXFpmLUkZyj6P4p/NRVIdjdylo6d3en++6oWCoaxU6
+	 Gu/B8ivkNWwoSxdx9JvVMJk5f3Kk81Og6h4cm6Bps6Ga4TQZME/U9Q5VKF9LqS3wBTVsa
+	 8xT4+Sto1RdCaZyKd3vlYHn4FLo67ToMDqgFClmU+w1iHsP2ZsXFBhZtGRYif9/noiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8vef7G3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSON2UqF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92058606A31A;
-	Thu, 24 Dec 2026 21:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071BB606A321;
+	Thu, 24 Dec 2026 21:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8vef7G3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A2B1F000D9;
-	Thu, 24 Dec 2026 21:00:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSON2UqF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007FD1F000D9;
+	Thu, 24 Dec 2026 21:00:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146030;
-	bh=wdrdYlMnUJlrSA2hirugeCnB7ElEE78aWPC61/lMwU4=;
+	s=k20260515; t=1798146032;
+	bh=qhbP3aTd4cB8bPr58EeyJpntp03M7+Jk4F3gpPuc8lE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M8vef7G3dTHzh6/YfGJa3Wle8US4j6hX1b7C9i776zn7wu7ehHI87yZ39kZ4LiX69
-	 ivBv3SYOcSsJBCvP2cJViirM14G3fUIrcGMZsN0sJquOpiIdoh0NvxsUto5Ka2pkmc
-	 +1VnfB3btakvJMHAs438wn/uxJvj7n6TSFwwn+H8Cd/9eu25uPrumA0DjS/U2U5kDO
-	 veGadYhCaSLtGXEJceNMPo8RFk4dh1ZGvwOI/spNvjRcj3WOtAIgc9av/wU7QM+MCS
-	 Io8pHcvOdy8C7Vm79Jza4+nvhBk9wVWmd6MzP3EponI4X+vu0ngs1JpV5EGrjytS43
-	 8ZAS1i24xiRnw==
-Subject:
- Re: [PATCH net v2 1/3] seg6: reject malformed SRH during decapsulation
+	b=nSON2UqFKMGbpP4ZW6fy/1IvDQCaE0JfA7jfZl9WZbYq3ZZQEAOHTsMdE8tqcGKID
+	 4x8f+knoaiKOG6I2dHus8YIGeVVjw01x0A7lnHrC1LufR0LjORfbV8sXLfaAoilPtc
+	 /753pfHuvmu4Isc/Ry2M3m0xMnFsR1XvDV1jzoqSKh9n9j/xm6OUe/MfSReKDXWqUw
+	 ISwAzOWbWL+hQzudCzGWsSXTHUh6ZF89GMJvYq2lMCDT6gkIf3FNbqovtPGk1TJ9b2
+	 Brfi/I3SwRWtRM3OEg1TITwe06c3ggTk/ZKiZzMEvcBxXyboPF1/KPkacUYP9SA1Md
+	 lBsLCFhi6z7aw==
+Subject: Re: [PATCH net v2 3/3] seg6: enforce seg6_require_hmac in NEXT-C-SID
+ End/End.X
 From: netdev-bot+sashiko@kernel.org
 To: 1578597627@qq.com
 Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com, horms@kernel.org, stefano.salsano@uniroma2.it,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 21:00:29 +0000
-Message-ID: <179814602908.179043.2422945258078681940@kernel.org>
-In-Reply-To: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
-References: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
+Date: Thu, 24 Dec 2026 21:00:31 +0000
+Message-ID: <179814603158.179043.10721436531097571694@kernel.org>
+In-Reply-To: <tencent_089F1270F01F1BCDD8E5384038C905523409@qq.com>
+References: <tencent_089F1270F01F1BCDD8E5384038C905523409@qq.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,148 +76,224 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] seg6_get_srh() only looks at the first Routing Header, because
-  it calls ipv6_find_hdr() with flags == 0.
-- [Low] The commit message says that before the patch a malformed SRH
-  lets a packet bypass "both the Segments Left check and the HMAC…
-- [Low] The new comment in seg6_get_srh() (net/ipv6/seg6.c) says "An
-  unrecognized Routing Type with SL == 0 must be ignored (RFC 8200…
+- [High] seg6: seg6_next_csid_hmac_check() stops at first SL==0 routing
+  header
+- [Medium] The new seg6_next_csid_hmac_check() (net/ipv6/seg6_local.c)
+  adds SRH parsing to the non-zero-argument NEXT-C-SID End/End.X path…
+- [Medium] seg6: seg6_next_csid_hmac_check() leaves DA.Argument
+  unauthenticated
 
 --
 
-seg6: reject malformed SRH during decapsulation
+seg6: enforce seg6_require_hmac in NEXT-C-SID End/End.X
 
-This patch makes seg6_get_srh() return an error pointer when a Routing
-Header is present but can't be parsed or validated. It keeps NULL for the
-no-RH case and for a non-type-4 RH with Segments Left == 0. Callers in
-seg6_local.c, seg6.c and net/core/filter.c are updated to drop or ignore
-the error pointers.
+This commit adds an HMAC check to end_next_csid_core() and
+end_x_next_csid_core() for packets whose SID argument is non-zero. The
+goal is to honour seg6_require_hmac on the NEXT-C-SID End and End.X paths.
+A new helper, seg6_next_csid_hmac_check(), is built only with
+CONFIG_IPV6_SEG6_HMAC. It calls seg6_get_srh() and seg6_hmac_validate_skb()
+before the DA argument is advanced.
 
-> decap_and_validate() treats NULL as "no SRH" and continues with the
-> decapsulation, so a malformed SRH with Segments Left > Last Entry+1 is
-> decapsulated instead of being dropped, bypassing both the Segments Left
-> check and the HMAC validation required by seg6_require_hmac.
+> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+> index 1124d34a96bd5..ee9e4cb0e67f2 100644
+> --- a/net/ipv6/seg6_local.c
+> +++ b/net/ipv6/seg6_local.c
+> @@ -498,15 +498,41 @@ static int input_action_end_core(struct sk_buff *skb,
+>  	return err;
+>  }
+>  
+> +#ifdef CONFIG_IPV6_SEG6_HMAC
+> +static int seg6_next_csid_hmac_check(struct sk_buff *skb)
+> +{
+> +	struct ipv6_sr_hdr *srh;
+> +
+> +	srh = seg6_get_srh(skb, 0);
+> +	if (IS_ERR(srh)) {
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
+> +		return PTR_ERR(srh);
+> +	}
+> +	if (!seg6_hmac_validate_skb(skb, srh)) {
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
+> +		return -EINVAL;
+> +	}
+> +	return 0;
+> +}
+> +#endif
 
-[Severity: Low]
-Does the HMAC part of this description overstate the impact? Both before
-and after this patch, decap_and_validate() skips both checks for any
-packet that has no SRH:
+[Severity: High]
+Why does this helper pass 0 as the flags to seg6_get_srh()? On the
+argument-zero path of the same two functions, get_and_validate_srh()
+uses IP6_FH_F_SKIP_RH.
 
-net/ipv6/seg6_local.c:decap_and_validate() {
+With flags == 0, ipv6_find_hdr() returns the first routing header even
+when its segments_left is 0. Then seg6_get_srh() does one of two
+things:
+
+  - if that header is not type 4, it returns NULL;
+  - if it is an exhausted type 4 SRH, it returns that SRH.
+
+In both cases a later active SRH is never examined.
+
+Once the argument reaches zero, input_action_end_core() and
+input_action_end_x_core() call get_and_validate_srh(). That function
+skips SL == 0 routing headers and validates the next active SRH. The
+NEXT-C-SID path also forwards the packet with every routing header left
+in place. So the two halves of the same behaviour can end up looking at
+different SRHs.
+
+This seems to cause both wrong drops and bypasses.
+
+With seg6_require_hmac=1, a legitimate packet is dropped if a signed
+active SRH is preceded by either:
+
+  - an ignored routing header (type != 4, SL == 0), or
+  - an exhausted outer SRH, for example after End.B6 or inline SRH
+    insertion.
+
+The drop happens because seg6_hmac_validate_skb() is given NULL or the
+unsigned outer SRH.
+
+With seg6_require_hmac=0, a sender can put an empty non-type-4 routing
+header, or an SL == 0 type 4 SRH without a TLV, in front of an active
+SRH that carries a bad HMAC TLV. seg6_hmac_validate_skb() sees no TLV
+and returns true, so this node never checks the bad HMAC.
+
+With seg6_require_hmac=1 on a domain edge router, there is a further
+problem. seg6_hmac_compute() covers neither segments_left nor nexthdr.
+An attacker who has seen one valid signed SRH for a source address can
+do the following:
+
+  - set segments_left of that SRH to 0;
+  - set its nexthdr to NEXTHDR_ROUTING;
+  - append a forged, unsigned SRH with SL > 0.
+
+This helper validates only the first SRH, so the packet is forwarded
+into the domain. A later hop where the argument is zero goes through
+get_and_validate_srh(). It skips the first SRH and executes the forged
+one if that hop runs with seg6_require_hmac <= 0.
+
+Switching to IP6_FH_F_SKIP_RH does not look sufficient on its own. For
+the last container of a single-SRH NEXT-C-SID packet,
+advance_nextseg() has already decremented segments_left to 0 while
+DA.Argument is still non-zero. A lookup with IP6_FH_F_SKIP_RH would
+find no SRH at all there.
+
+How should the lookup choose the SRH on this path? Should it prefer an
+active SRH (SL > 0) when one exists, and otherwise fall back to the
+SL == 0 type 4 SRH, skipping ignored non-type-4 routing headers in
+both cases?
+
+[Severity: Medium]
+With seg6_require_hmac=1, does this check bind the forwarding decision
+to anything that was actually authenticated?
+
+seg6_hmac_compute() covers the source address, first_segment, flags,
+the HMAC key id and segments[0..first_segment]. It does not cover
+ipv6_hdr(skb)->daddr. On the classic End and End.X path that is fine.
+advance_nextseg() overwrites daddr with
+srh->segments[--srh->segments_left], so the next hop always comes from
+the signed segment list.
+
+On the NEXT-C-SID path the next hop comes from DA.Argument instead.
+seg6_next_csid_hmac_check() only verifies that some SRH with a valid
+HMAC for saddr is present. It does not look at srh->segments_left. It
+also does not check that the current daddr is related to the active
+entry of the signed segment list. After that,
+seg6_next_csid_advance_arg() shifts whatever argument is in daddr, and
+input_action_end_finish() or input_action_end_x_finish() routes on the
+result.
+
+An on-path attacker can therefore pass this check in two ways. They can
+rewrite DA.Argument of a signed packet in flight. Or they can replay any
+captured signed SRH for that saddr, even one with segments_left == 0,
+with a DA of their choice. Either way they can steer the packet to any
+C-SID inside the Locator-Block, for example to skip a service SID or to
+land on an End.DT4 or End.DT6 SID. This works even though
+seg6_require_hmac=1 is set.
+
+Is seg6_require_hmac=1 meant to authenticate the path taken through
+this node? If so, the check probably needs to tie daddr to
+srh->segments[srh->segments_left]. I am not sure what that comparison
+should look like, because earlier C-SID hops have already shifted
+daddr. Could you say how you intend to handle this? If the intent is
+only to require that a signed SRH is present, could the commit message
+state that DA.Argument is not covered by the HMAC?
+
+[Severity: Medium]
+Is this claim in the commit message accurate?
+
+  With the default seg6_require_hmac=0 the behaviour is unchanged, so
+  reduced encapsulation and SRH-less NEXT-C-SID packets keep working
+
+Before this patch, the non-zero argument path in end_next_csid_core() and
+end_x_next_csid_core() did no SRH parsing and forwarded every packet.
+With CONFIG_IPV6_SEG6_HMAC=y, this helper adds two new ways to drop a
+packet.
+
+First, seg6_get_srh() can return an ERR_PTR. This happens on a
+pskb_may_pull() failure, on a routing header with type != 4 and
+segments_left != 0, or when seg6_validate_srh() fails:
+
+net/ipv6/seg6.c:seg6_get_srh() {
     ...
-	if (srh && srh->segments_left > 0)
-		return false;
+	if (srh->type != IPV6_SRCRT_TYPE_4)
+		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
 
-#ifdef CONFIG_IPV6_SEG6_HMAC
-	if (srh && !seg6_hmac_validate_skb(skb, srh))
-		return false;
-#endif
+	if (!seg6_validate_srh(srh, len, true))
+		return ERR_PTR(-EINVAL);
     ...
 }
 
-A sender who can build the malformed-SRH packet gets the same
-decapsulation by leaving the SRH out. Sending a valid SRH with SL == 0 and
-no HMAC TLV also works.
+The helper drops the skb before seg6_hmac_validate_skb() runs, so
+seg6_require_hmac is never read. Doesn't that mean these packets are
+dropped even with seg6_require_hmac=-1? The documentation in
+Documentation/networking/seg6-sysctl.rst describes -1 as "Ignore HMAC
+field".
 
-The next patch in the series, "seg6: enforce seg6_require_hmac on
-decapsulation without SRH", says this directly: "Omitting the SRH
-therefore bypassed the mandatory HMAC policy." Once that patch makes the
-HMAC call unconditional, a malformed SRH folded to NULL would be dropped
-under seg6_require_hmac=1 anyway.
+Second, with seg6_require_hmac=0, seg6_hmac_validate_skb() still checks
+an HMAC TLV if one is present:
 
-Could the commit message describe this as a robustness and RFC
-conformance fix, since malformed SRHs are accepted instead of dropped?
-Calling it an HMAC policy bypass fix could mislead stable and CVE triage.
+net/ipv6/seg6_hmac.c:seg6_hmac_validate_skb() {
+    ...
+	/* check only if present */
+	if (require_hmac == 0 && !tlv)
+		return true;
 
-> diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
-> index 8c2b156c227a7..dd45a333f6f7f 100644
-> --- a/net/ipv6/seg6.c
-> +++ b/net/ipv6/seg6.c
-> @@ -79,28 +79,37 @@ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
->  struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags)
->  {
->  	struct ipv6_sr_hdr *srh;
-> -	int len, srhoff = 0;
-> +	int len, ret, srhoff = 0;
->  
-> -	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags) < 0)
-> +	ret = ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags);
-> +	if (ret == -ENOENT)
->  		return NULL;
-> +	if (ret < 0)
-> +		return ERR_PTR(ret);
->  
+	/* now, seg6_require_hmac >= 0 && tlv */
 
-[ ... ]
-
-> +	/* An unrecognized Routing Type with SL == 0 must be ignored
-> +	 * (RFC 8200 section 4.4); a non-zero SL is an error.
-> +	 */
-> +	if (srh->type != IPV6_SRCRT_TYPE_4)
-> +		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
-
-[Severity: High]
-Can this NULL return hide a type-4 SRH that comes after the first Routing
-Header?
-
-decap_and_validate() and end_flv8986_core() call seg6_get_srh(skb, 0), so
-ipv6_find_hdr() stops at the first Routing Header. If that header is a
-type 0, 2 or 3 RH with SL == 0, this returns NULL and the later SRH is
-never examined.
-
-Consider a packet sent to an End.DX4/DX6/DT4/DT6/DT46/DX2 SID:
-
-  IPv6 | RH type 0, SL = 0 | SRH (SL > 0, or SL > LastEntry+1, or a bad
-  HMAC TLV) | inner packet
-
-In decap_and_validate(), srh is NULL. The IS_ERR() check, the
-segments_left > 0 check and the srh-guarded HMAC check are all skipped.
-Then this code walks past both Routing Headers:
-
-	if (ipv6_find_hdr(skb, &off, proto, NULL, NULL) < 0)
+	hinfo = seg6_hmac_info_lookup(net, be32_to_cpu(tlv->hmackeyid));
+	if (!hinfo)
 		return false;
+    ...
+}
 
-	if (!pskb_pull(skb, off))
+A C-SID hop that only shifts the DA argument would now drop a packet with
+an HMAC TLV if the key is configured only on other nodes, or if the HMAC
+does not match. Before this patch these packets were forwarded. Is that
+intended at the default setting?
 
-The packet is then decapsulated and forwarded. The commit message says
-this outcome is being removed, but isn't it still reachable with a
-one-header prefix?
+The SRH parse also happens only under CONFIG_IPV6_SEG6_HMAC. With HMAC
+compiled out, the same malformed-SRH packets are still forwarded on this
+path. By contrast, decap_and_validate() calls seg6_get_srh()
+unconditionally and puts only seg6_hmac_validate_skb() under the ifdef:
 
-RFC 8200 section 4.4 says that when a Routing Header is ignored, the node
-must "proceed to process the next header in the packet". Here the next
-header is the SRH, so the packet should not be treated as having no SRH.
+net/ipv6/seg6_local.c:decap_and_validate() {
+	srh = seg6_get_srh(skb, 0);
+	if (IS_ERR(srh))
+		return false;
+	...
+#ifdef CONFIG_IPV6_SEG6_HMAC
+	if (!seg6_hmac_validate_skb(skb, srh))
+		return false;
+#endif
+	...
+}
 
-get_and_validate_srh() in the same file uses IP6_FH_F_SKIP_RH, so it finds
-the later SRH on the End/End.X/End.T paths. The decap paths do not find
-it.
+Should the handling of malformed SRHs on the NEXT-C-SID path depend on a
+Kconfig option?
 
-The follow-up patch "seg6: enforce seg6_require_hmac on decapsulation
-without SRH" would make seg6_require_hmac=1 drop the NULL srh case. Even
-then, the SL > 0 drop and the malformed-SRH rejection would still be
-bypassed for every sysctl value. With seg6_require_hmac <= 0, a bad HMAC
-TLV in the hidden SRH would also go unchecked.
-
-end_flv8986_core() maps the same packet to SEG6_LOCAL_PKTINFO_NOHDR. That
-pktinfo has no flv8986_act_tbl entry, so the packet is dropped there. The
-bypass is only in decap_and_validate().
-
-Would it work to move on to the next Routing Header when ignoring a
-non-type-4 one, instead of returning NULL?
-
-[Severity: Low]
-Is "unrecognized" accurate here? The condition covers every type other
-than 4. That includes IPV6_SRCRT_TYPE_2 (MIPv6) and IPV6_SRCRT_TYPE_3
-(RPL), which ipv6_rthdr_rcv() in net/ipv6/exthdrs.c does recognize.
-
-Before this patch, those headers failed seg6_validate_srh() and returned
-NULL, so decapsulation went ahead. Now a type 2 or 3 RH with SL != 0
-returns ERR_PTR(-EINVAL), and decap_and_validate() and end_flv8986_core()
-drop the packet.
-
-Dropping seems reasonable, because a decap SID cannot do the processing
-that an RH with SL != 0 requires. However, the RFC rule for unrecognized
-types doesn't cover these types. Could the comment and the commit message
-say "non-SRH Routing Header" and give the actual reason?
+If these drops are intended, could the commit message describe them? Right
+now it says nothing changes at the default setting.
 
 [ ... ]
 
