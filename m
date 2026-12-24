@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094310;
-	b=sgOwns2cUtoy0rn00OHtudqqbdqgl0CuTIl9S/cQwte8XaSp10fbZbCwOjraOexfduzT
-	 neYxTHPlXB8GiovjPW1/8teFyajOBAXsh7PVvainuEzUM1po6VVoKvEhDoWWEokA+M14N
-	 sotr6O1bPgKDiqyVZdMVr93oELGf6bj+O+A/h46CfssbBHy9LNhBQ3QP2FTcPhsAQADqf
-	 bbpLAi0TKUMr7Pp1nQCDXa30peynCNR+YH5Xf9vpTghgTDuaU7MIZIWKuY42E4IQEWPL1
-	 oPX9VVy87FsGM2Hp0w7iXNXxIlEswtWxUa3ThvIC8M37KHAF8udD5ezY2eTbk2Tzz/Q==
+	t=1798095101;
+	b=apXnLoyzpzRE74TqGz68b7WvFcBZx/iJZxE7lcVvBPqoY09z0JLD/x6MlaE7f3EzNYb7
+	 Pq3hiOtex2jO7U6Uac6z6P7CgJ07ICL621ItHhYliKojXa8Zjg5v3yHPn1zr8wi8Opmao
+	 AV2SJtdXlM/midGI+S11geHADGF7BkkY7cuOoM/GM5uNZ4G1KoJc/QrfveNo0d29c7265
+	 pdvNS/ryFA9xmZ6zhGtPIMqFz7zX/wuVeqXChJpJRSrrjMh1cUyyIPfDd7v3g8lA42YkK
+	 nE5zCrFl7wj3ujpSPrtiDvmo8m+D3dk9+SvsW5s4teRiIOzYAhtD8MhBGgYzv16KXNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094310;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=pEWT0eBFRtiB+UwKKjM/FcGNIyB6tzhzKa1QmmokTPo=;
-	b=A4DZX3QAmUw9Z+6tEKxEsqT1JeisVNoirnrlg8YE/3hhEBLgIR3JoRRHknGHzqB/MkYA
-	 dymrd9nUU4Dv/p6pgUi2y2Q/9Kqss/r7VujdrnPvwmEyarkOFOl2pW0ANSy0rAM1rQ34G
-	 uYmAbcaWe/xVTXqQF8apXr8Q82Z/g4aYH7/3C1C5AhvZ7fyy0tTxp2fpQq3reXfkSF/Lo
-	 VEyy0X+afvv7nk5cn1X3srn8v0o+TyDM58g4cUw0nauXE+plJyR3s38js0QimGTs0sxCP
-	 qzUo5G4UdnXGHg/CxoJBbkvb0JLmlBOqdoukLy1tcnULYgAH2riHXyzRtTRWFKLtEzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aDgdFNsJREY3NOjMZWF12/orjhVnPGzJ/bWwlGhfd0A=;
+	b=dqPYWL7Dp6m3aRLtjQzUthHKIs7JgI+Egsr0pJObewVWIgtwOGQUXqWTvdkfiHUwL2Ox
+	 G6iIj8MoZPEdAcBBkTH0P33w3XmXJ7DxAIdm3MPHEgsJs0OAgebbLfaUixvbHOtOdWb1H
+	 lBVIK296OEJg6Ta4XqpiAVVRSttjyGeZ2kWSoFLfumye2LcCFrjuvpE4hYTFuAtNRXe43
+	 JBGQPaTOfGZWHohHXkUuLYVVnsPOUtWuT8OX+l/RGtIGqcMCL0RXb4RvkoGdCLDrCzhW+
+	 Pd8mVFeO7I1htOlcVLj5Z0aqrvAyRPjt+yc+Rgkwxv+XkQtRctpQpu6yXsx49C4fvxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fyEd40NQ;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fyEd40NQ;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6a6ji6u;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9AB606A31A;
-	Thu, 24 Dec 2026 06:38:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10544606A31F
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10544606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fyEd40NQ;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fyEd40NQ
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id AFF9D21CF1;
-	Thu, 24 Dec 2026 06:38:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798094300; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=pEWT0eBFRtiB+UwKKjM/FcGNIyB6tzhzKa1QmmokTPo=;
-	b=fyEd40NQxYGoXYrBx2GYpi9L1ugOx54AQqGvMw5AGjJGh8vzRqYfn35/M0VEZbjSSBy/eI
-	jvLydoK4sJwT9vFCqgmwsbqRHQcfYp4QWlt3339Ip6h4UZsV6rapegsmCymYXUdL6bU24c
-	U1UJhtlIKPFf+ey9onsu7N9On9YWLRc=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=fyEd40NQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798094300; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=pEWT0eBFRtiB+UwKKjM/FcGNIyB6tzhzKa1QmmokTPo=;
-	b=fyEd40NQxYGoXYrBx2GYpi9L1ugOx54AQqGvMw5AGjJGh8vzRqYfn35/M0VEZbjSSBy/eI
-	jvLydoK4sJwT9vFCqgmwsbqRHQcfYp4QWlt3339Ip6h4UZsV6rapegsmCymYXUdL6bU24c
-	U1UJhtlIKPFf+ey9onsu7N9On9YWLRc=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 200E6133F6;
-	Thu, 24 Dec 2026 06:38:20 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id vqEhA9y9LGvaWwAAD6G6ig
-	(envelope-from <jgross@suse.com>); Thu, 24 Dec 2026 06:38:20 +0000
-Message-ID: <d41d6839-6d01-4c89-8745-28a79fe20f27@suse.com>
-Date: Thu, 24 Dec 2026 07:38:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6a6ji6u
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1589194a91.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:51:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798095100; x=1798699900; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aDgdFNsJREY3NOjMZWF12/orjhVnPGzJ/bWwlGhfd0A=;
+        b=k6a6ji6ufLKJPgqcMj44qMKnQf2zYBkcXvYruA07wwJcZFmV3yOHBNcKPKFlr9RBdx
+         ylYEeY+nitjej0xo+KERB+R0XV24Ti4hF4P09BoM2LsTry7WgAGxXOAfTSBMCH2q6vOs
+         7banCWpVRGstMbHcghSU1AvM59KVIegy4oT+QsxuN7MO5j2eCeOFCeBWoTgXv/yNeTY/
+         XzmfFz+MGusfyRH7JnHR1xy/c22/I6TUUGVCD1uhr2nRmfXfoOSQ8p+APwsLNAZ7xerX
+         Or0lcNE41aTFcKPoWC6QQXvPfC/nJ2EOevwF9rbm6oB17ZfhvKDtP5+3vmRybX3wpDgJ
+         f4Sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798095100; x=1798699900;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aDgdFNsJREY3NOjMZWF12/orjhVnPGzJ/bWwlGhfd0A=;
+        b=K2CA5Hq7rJwbF9G71HNwpwoDOvHJzmiG0s1no9o+p7pD8MoM3IOFyP5V64+CV0uVTg
+         6vWaZQT2j1aRFeq5zBeWotCP4QwAYbBX2XHmKsM9xrf2NX1nSelxknk3qAv6fl7j4bKY
+         FfUICpqRa3beTLoBfgfIxK8/5895J+YnAR8Bd78YrnPUzVKWvD4Ypw+yBjGt7ANZIDAF
+         GTq0WIKoS4SEhke8E0pJeXR/+SkKfnZgbPr6sfIjo+rHG7yLZYAnvJvULP5GXnrLw70i
+         xxfTVF4uPksENDDHV82QEZIEhERkttmtxP1LBvxQMBeJfuWXgvMdrFeqDTukwOvBMipU
+         9PQw==
+X-Gm-Message-State: AB4q+uG7pb3fZVsWSP5rggQ7CBs9u9hHMur33cc+WmIjyXvA/GSKDoL5
+	PPyoVMCGqurbQ+bzfZ60ohvSgV3TDtmO4FpUuT6OwzUfuaRwQLdEskgN44GATDbY
+X-Gm-Gg: AZFdTZdw/rqar2cmqoIVtay/Dy2Djhjyn5KkUgcLB2JZxiGGbmZ2IW3Fu02Ulf2wl9f
+	XygNd9Dul/P6XoZtVTNyeJPJlwtChkf0QICGdLoVSsI2t2sCy7wF21aQsa4P+/W3Ma5SyUIgKIL
+	kHDq2YmtKalQHcRmtD7L36rIL1n41TOwimvQG7wiqdjKuHx4Q3Kq4oa93NmBiezf+5XR1WlzPxe
+	AaKpU78FXSAbvbZq6VdOXG3jBENFiJhlgAhzalMXeqUVeXv4OYx+PuP+1bjjrfjNT4iWQeOc+hr
+	5Za1AFJlZTGRh9HnoD930sM6CVL1ivFOuKFj48L14KwKqEZflQffhk3hzz6hI6/aUMxWFLeyVme
+	KQCU+opO55f/zSiqNxuNbW2Kjc6+FBckCRh5vGG8BJqJtDBYjtXGQOxC/Gwg3iwJ/8T6hY9GOuL
+	rnDTEIUOy0MjheUjy/LPqigoRSN+/iJ2oXOAxCC+pbFm0iy/tUjqyoILW5ix2XKPSGxDUpeNdC9
+	hCYobulCNZpo0hQSVYAj10mFms55JYIVPa5flAnDQNU3auQOlmuZqsK7L5hC2s54OpavsUsjQ72
+	FNggUJtp+DSkIV+6dCEbY6JKqAeRWybLnq/8ol4JF2YEMOParR8LZKt5ROYNulBRwzh2uE7US8c
+	IB1/IqfOw6xLYh8Fp0+uGxuo/+G6OkdN9wRwydLrZkvQBtslpznRLdc9RvUsjJmtF2fy+hy3tBX
+	1vmtiueT0=
+X-Received: by 2002:a17:90b:51c3:b0:3b9:ba83:1545 with SMTP id 98e67ed59e1d1-3bbbb44e525mr6643992a91.22.1798095100333;
+        Wed, 23 Dec 2026 22:51:40 -0800 (PST)
+Received: from DESKTOP-4GB49L2 ([124.70.231.58])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535besm12949507a12.17.2026.12.23.22.51.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 22:51:39 -0800 (PST)
+From: Qipeng Ding <goodmandqp@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Hangbin Liu <hangbin.liu@linux.dev>,
+	linux-kselftest@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org
+Subject: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
+Date: Thu, 24 Dec 2026 14:49:52 +0800
+Message-ID: <20261224065001.652-1-goodmandqp@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
+In-Reply-To: <ayx9Xleg8a1r-CaI@fedora>
+References: <ayx9Xleg8a1r-CaI@fedora>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,176 +105,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu
- and Paul Durrant to CREDITS
-To: chunjie.zhu@citrix.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- jbeulich@aol.com, kuba@kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com, paul@xen.org,
- sstabellini@kernel.org, wei.liu@kernel.org, xen-devel@lists.xenproject.org
-References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
- <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
- <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
- <20261224042422.143180-1-chunjie.zhu@citrix.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261224042422.143180-1-chunjie.zhu@citrix.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------C6zwPOPJnhFzPO67XjS2Nxxo"
-X-Rspamd-Queue-Id: AFF9D21CF1
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.61 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SIGNED_PGP(-2.00)[];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	NEURAL_HAM_LONG(-0.61)[-0.609];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	RCPT_COUNT_TWELVE(0.00)[13];
-	FREEMAIL_ENVRCPT(0.00)[aol.com];
-	FREEMAIL_CC(0.00)[lunn.ch,davemloft.net,kernel.org,aol.com,vger.kernel.org,redhat.com,xen.org,lists.xenproject.org];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_DN_NONE(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[netdev];
-	DKIM_TRACE(0.00)[suse.com:+];
-	HAS_ATTACHMENT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Spam-Level: 
-X-Spam-Score: -12.61
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------C6zwPOPJnhFzPO67XjS2Nxxo
-Content-Type: multipart/mixed; boundary="------------NlvvMwxCKSnx4YxLzgkUG9X0";
- protected-headers="v1"; hp="clear"
-Message-ID: <d41d6839-6d01-4c89-8745-28a79fe20f27@suse.com>
-Date: Thu, 24 Dec 2026 07:38:19 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu
- and Paul Durrant to CREDITS
-To: chunjie.zhu@citrix.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- jbeulich@aol.com, kuba@kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com, paul@xen.org,
- sstabellini@kernel.org, wei.liu@kernel.org, xen-devel@lists.xenproject.org
-References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
- <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
- <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
- <20261224042422.143180-1-chunjie.zhu@citrix.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261224042422.143180-1-chunjie.zhu@citrix.com>
+arp_test_gratuitous() and ndisc_test_untracked_advertisements()
+print [FAIL] when their verifier rejects a result. Neither records
+the failure in EXIT_STATUS. Both functions then clean up and return
+success, so the script may return zero despite failed tests. The
+kselftest runner consequently reports the script as passing.
 
---------------NlvvMwxCKSnx4YxLzgkUG9X0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Set EXIT_STATUS to ksft_fail on either failure path and return the
+aggregate exit status after running all requested tests. A later
+successful case must not erase an earlier failure.
 
-T24gMjQuMTIuMjYgMDU6MjQsIGNodW5qaWUuemh1QGNpdHJpeC5jb20gd3JvdGU6DQo+IEZy
-b206IENodW5qaWUgWmh1IDxjaHVuamllLnpodUBjaXRyaXguY29tPg0KPiANCj4gT24gMjMu
-MTIuMjYgMTk6NTcsIEp1ZXJnZW4gR3Jvc3Mgd3JvdGU6DQo+PiBPbiAyMy4xMi4yNiAxNzo1
-NywgSmFuIEJldWxpY2ggd3JvdGU6DQo+Pj4gLi4uIG1hcmtpbmcgdGhlIGRyaXZlciBvcnBo
-YW4gaXMgaW1vIGEgbm8tZ28uIEl0J3MgYSBjcnVjaWFsIGNvbXBvbmVudA0KPj4+IGZvciBY
-ZW4uIEEgbmV3IG1haW50YWluZXIgbmVlZHMgdG8gYmUgZm91bmQgaWYgdGhlIHR3byBwcmVz
-ZW50IG9uZXMNCj4+PiBjYW4ndCBmaWxsIHRoYXQgcm9sZSBhbnltb3JlLg0KPj4gSSBhZ3Jl
-ZS4NCj4+DQo+PiBBcyBJIGhhdmUgcmV2aWV3ZWQgcXVpdGUgc29tZSBwYXRjaGVzIGZvciB4
-ZW4tbmV0YmFjayBhbmQgZG9uZSBzZXZlcmFsDQo+PiBmaXhlcywgSSdkIGJlIGZpbmUgdG8g
-YWN0IGFzIGEgbWFpbnRhaW5lci4NCj4gDQo+IFRoYW5rcyBKYW4sIGZhaXIgcG9pbnQsIGFu
-ZCB0aGFua3MgSnVlcmdlbiBmb3Igc3RlcHBpbmcgdXAuDQo+IA0KPiBJIHdvdWxkIGFsc28g
-bGlrZSB0byBoZWxwIGFzIGEgY28tbWFpbnRhaW5lci4gSSB3b3JrIG9uIFhlbiBmdWxsIHRp
-bWUNCj4gYXQgWGVuU2VydmVyLCB3aGVyZSB4ZW4tbmV0YmFjayBjYXJyaWVzIGFsbCBndWVz
-dCBuZXR3b3JrIHRyYWZmaWMsIHNvDQo+IEkgZGVhbCB3aXRoIG5ldGJhY2sgaXNzdWVzIGZy
-b20gcHJvZHVjdGlvbiBhbmQgdGVzdCByZWd1bGFybHkuIEkgaGF2ZQ0KPiBhbHNvIGJlZW4g
-cmV2aWV3aW5nIHRoZSByZWNlbnQgbmV0YmFjayBwYXRjaGVzIG9uIHRoZSBsaXN0IGFuZCB3
-aWxsDQo+IGtlZXAgZG9pbmcgc28uDQo+IA0KPiBJZiB0aGlzIGlzIGZpbmUgd2l0aCBldmVy
-eW9uZSwgSSB3aWxsIHNlbmQgYSB2MiB0aGF0IGxpc3RzIEp1ZXJnZW4gYW5kDQo+IG1lIGFz
-IG1haW50YWluZXJzLCBrZWVwcyBTOiBTdXBwb3J0ZWQsIGFuZCBzdGlsbCBtb3ZlcyBXZWkg
-YW5kIFBhdWwgdG8NCj4gQ1JFRElUUy4gSWYgeW91IHdvdWxkIHJhdGhlciBzdGFydCB3aXRo
-IG1lIGFzIFI6IGZpcnN0LCB0aGF0IHdvcmtzIGZvcg0KPiBtZSB0b28uDQpJIHRoaW5rIGFk
-ZGluZyB5b3Ugd2l0aCAiUjoiIGlzIHRoZSB3YXkgdG8gZ28gcmlnaHQgbm93Lg0KDQoNCkp1
-ZXJnZW4NCg==
+Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
+Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+---
+Changes in v2:
+- Move the shortened discovery and test notes below the separator,
+  as requested by Hangbin Liu. No code changes.
 
---------------NlvvMwxCKSnx4YxLzgkUG9X0--
+Found during data-driven white-box semantic reconciliation of
+structured protocol data reconstructed from standards with open-source
+implementation and test code, using AI to perform the comparison.
+In this case, tracing both [FAIL] paths showed that neither updated
+EXIT_STATUS and the aggregate status was not returned. An isolated
+reproducer confirmed a false pass in the kselftest runner.
 
---------------C6zwPOPJnhFzPO67XjS2Nxxo
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Offline reproducer (from tools/testing/selftests/net/, before and
+after the patch):
 
------BEGIN PGP SIGNATURE-----
+  d=$(mktemp -d) || exit 1
+  cp arp_ndisc_untracked_subnets.sh "$d/test.sh" && cd "$d" || exit 1
+  printf '%s\n' 'ksft_skip=4' 'ksft_fail=1' 'EXIT_STATUS=0' \
+      'setup_ns(){ :; }' 'cleanup_ns(){ :; }' \
+      'slowwait_for_counter(){ :; }' >lib.sh
+  printf '#!/bin/bash\n[ "${0##*/}" = id ] && echo 0; exit 0\n' >mock
+  chmod +x mock
+  for cmd in id ip arping tcpdump tc; do ln -s mock "$cmd"; done
+  PATH="$PWD" /bin/bash test.sh; echo "rc=$?"
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmssvdsFAwAAAAAACgkQsN6d1ii/Ey//
-1wf8Cv4X1ofHm0TYtzNTMtXPyRAzEg7cl0FmCyPWcOL6U8NULzY4te4KSARuHFQ64xMaHulrdesR
-sEfb94ZWajVP1/+m0lStgpJjuUHW0wZa0hbctyI2clGerfykUqctML5NZ3hJe8VWdgVZOPc38Zvs
-qNFznc4cmz0fJIY66WFetB8LuINvlBJAcMy2VBwbf+Kq96KkCoQ0uoOAwdDwXaw0rf99ukYhvHdw
-smYY+cZ93wGSh2JtS933yUHbyweJIvK5qdAAfqe8qUENgYCTaPhcZEOJmjJtBLrKU3HCKhpKvqOU
-yNsPT59Ofb+bzXvc2VHq+iBkNLt3l9oe+umvb3qDeQ==
-=tpD5
------END PGP SIGNATURE-----
+Four [FAIL] results, rc=0 before and rc=1 after; kselftest runner:
+ok -> not ok. Both pass bash -n. No live namespace tests. ChatGPT Dot
+assisted source review, the patch and the offline fixture.
 
---------------C6zwPOPJnhFzPO67XjS2Nxxo--
+v1: https://lore.kernel.org/netdev/20261223020359.543-1-goodmandqp@gmail.com/
+
+ tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+index eef5cbf..f8f0202 100755
+--- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
++++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+@@ -151,6 +151,7 @@ arp_test_gratuitous() {
+ 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+ 	else
+ 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
++		EXIT_STATUS=$ksft_fail
+ 	fi
+ 	cleanup
+ 	set +e
+@@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
+ 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+ 	else
+ 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
++		EXIT_STATUS=$ksft_fail
+ 	fi
+ 
+ 	cleanup_v6
+@@ -281,3 +283,5 @@ do
+ 	help) echo "Test names: $TESTS"; exit 0;;
+ esac
+ done
++
++exit $EXIT_STATUS
