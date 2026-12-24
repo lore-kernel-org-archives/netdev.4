@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101515;
-	b=M/ZmfCbzI2631M78YZolTxS1gDf/O8akdtvmuaiHZPn5S1FbZ2uH+qdPwqPqTea/r9n4
-	 +PqeSxrmljyNkwit0ocjmFq+MMKPdd9WU0xyHme5q6afE3G2u/IBwUHge+8QMhDRFAj0s
-	 VixYYDY8mqSa23LRkUc4bb6PikSaUB3M4NehKNQ8hUkr6CbciWey1PWDNdli/5brXsLn5
-	 5J7Th/zfV9ycC/8My2Txe6tR2vLqCRivA9tGiyRUIRKP8U1qOO43LZDgs4wkhQYwm9iXO
-	 XhMbmbSx6zTja66OeKqjGkVmuUvFEoOjyIZZzY6ju6avaoptC2bzPeyMvkCZMyohYtw==
+	t=1798101522;
+	b=I6ycG21KVi9Benm4bRsHAQ+oJVu/LAylG0OIGJyG7z+f0OHAMdNXtVFVD2x+OFprI4fU
+	 KBSwbRA4LgDKP0RsMxHDFDLc8fBPQSY793AkXz40JVLYr9mzTDIY53d1n5D0okwzBqXQk
+	 0yKxKd2fdFaJDPVSzxZ3UCaDVHb+XzI1vGXyodDG76xH4aOv9wOmAfeEsA0fotEIZiPAh
+	 d/mPZaKr6s2DPuhgGjqyJzGcXi3dDYU/ggb+UOtQK3Ltawi4DuXDOyUfZ/RenNxhTPHDN
+	 YTqPCAjLUunaphV7QjOyKPLA8lp9+crfhnvP/tSIjU4ptqBS9QwT+BvAScPy7YiHJ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101515;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101522;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=waafCKhHKLvqmYSIDxXjLD4+JgQe80xE6scNtSwrCvo=;
-	b=MQ21L6HOhGa2JymBNOolJ7B3To0toFeQj18Jbqo1lN8T+aWfEomlXfHgCMu5dhQNfTeo
-	 bbCZwkhnOr4CSR0Ks7SmmktrSm8MUIljmAwYhZ87aywm+9FWxgqpS3picNl9HOd92W3Fd
-	 kQf0HUwiGxrhdiJqtzACB0ZxhgZdBLYAx4M7nwgM9AswcMRph3AFlugQhoPQ0MOutoxbk
-	 Eb2CusrqU/wPMzIExoa3tRJvxzez5Lqa5MduTn6GwggUtHAU/cf4xqtV40i0Wz2pg00as
-	 DUVYWBfMQT7IZEGOeN4KeFMoIaaZOdrZmtdSYnFKtKgAbw7O8svZTyWeonRW4YRaBIA==
+	bh=2ZNNDgQ7QZQH2f5Q+8AONgRV1CnH5ncpq6I21UvOj5k=;
+	b=UWhpfi6nQVtPVZgcLS9mMc0taD/kYS09/CXrXFLkL631kQ2ImGrksfTPb3Bgsg3w4K0U
+	 JBmNuowCWn+Jdg90vke5S7aMrl/lnR3VScyAHDYect3DusM0F1wHtxM+Zu7K4k/57yRvQ
+	 nVPukPjYO1QHG3fRcEi+EG5pV/X8N7DukEhrkziP9lq6gjYcF4NwNUtq9DuKGzXL3amQl
+	 bz+U7819WLDixEjGykosHxy4ZzRdSbe2WYClWmzb5m0ArJIVg9a6xb7DIsYiebBUylPRB
+	 70FzvD6qxeeZqdpHJSdN8QAWWu8Va4kwUvtB4UohsKap3tbS66Kjpvcb3yrxhWJpzvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lfVGT40S;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lU7Hsvcg;
+	arc=none smtp.remote-ip=91.218.175.11
+Received: from out-11.mta0.migadu.com (out-11.mta0.migadu.com [91.218.175.11])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ADC606A31A;
-	Thu, 24 Dec 2026 08:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23ADC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A819606A324
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 08:38:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A819606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lfVGT40S
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798101505; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=waafCKhHKLvqmYSIDxXjLD4+JgQe80xE6scNtSwrCvo=;
-	b=lfVGT40SM5yISR9eAc1HWblSAX0cMa/ubzkUi7AYoHLfIFet+1+LWreAKLpur58ypX8UAN6SNRybujIGqNmJsk1RU0uxDYZ3xQgPBeCIukAK8xncHxFs6qGb/JXGQhdqr2mBPEJxBVef2MudlCwnPYBHtwQ6pypBO6SfNhn8gjs=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.3545168|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00655629-0.000871161-0.992573;FP=15633644917961027446|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kV8uTVa_1798101503;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kV8uTVa_1798101503 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 16:38:24 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v3] net: slicoss: reject transmit completions that name an invalid buffer
-Date: Thu, 24 Dec 2026 16:38:23 +0800
-Message-ID: <20261224083823.2951452-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lU7Hsvcg
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xAjP8B3dzN2uYabNEW+dz6bFyVyuE42l6xuH8c7BCWE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798101519; v=1; x=1798706319;
+ b=lU7Hsvcg9bw6nD2qlxzCe4nHeIc1lIXvSKFgrMs8sfVIPvb0jkFBmmut52bcxXLFifcfAeIc
+ 6GVBwXOzv+PgnnEwfHVP14nsmMm+jVp3zpb8JjQGufxq1a0cTGlwUHHNcbV5L4AaDPpmoCDWd/j
+ RlGwBigG8tJYMxWZW/1fSZ9M=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4aec82ccead0cfd4;
+	Thu, 24 Dec 2026 08:38:39 +0000
+X-Mizu-Trace-ID: 4aec82ccead0cfd4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <dc1e5c3a-0f7d-4e54-a7af-984c2b4be8ca@linux.dev>
+Date: Thu, 24 Dec 2026 16:38:30 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,121 +58,122 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] tcp: fix nasty UAF when listen() fails on a
+ previously connected socket
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org
+References: <20261219162112.25733-1-juanagusnicco@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261219162112.25733-1-juanagusnicco@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-slic_next_compl_idx() derives the transmit buffer index from the status
-descriptor the device writes:
 
-        idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
 
-The value is only compared against SLIC_INVALID_STAT_DESC_IDX, so only a
-low field of zero is rejected.  Every other result up to 65534 is returned
-as an index into txq->txbuffs[], which holds SLIC_NUM_TX_DESCS entries, and
-slic_xmit_complete() then unmaps the DMA address stored there and frees the
-skb pointer stored there.
+On 12/20/26 12:21 AM, Juan Agustin Niccolini wrote:
+> inet_csk_listen_start() sets TCP_LISTEN before calling get_port() and
+> hash(). A socket that was hashed as a connection cannot listen: hash()
+> rejects it since commit 8cc3aef0cb19 ("tcp: Do not allow buggy
+> transitions between ehash and lhash2."), and get_port() fails when no
+> port is free. Either way, the socket is in TCP_LISTEN for a while
+> before listen() fails.
+> 
+> tcp_v4_rcv() and tcp_v6_rcv() test for TCP_LISTEN without the socket
+> lock, so a SYN found while the socket was still connected can be
+> handled as one for a listener during that window, and queues a request
+> on it. The final ACK of that request goes through the same lockless
+> test, so one that arrives during a second failed listen() is passed on
+> to tcp_check_req(). If the socket has connected again by then,
+> tcp_check_req() clones a live connection. tcp_create_openreq_child()
+> does not reset the out-of-order queue, and as the parent is not
+> listening, the child is destroyed at once, freeing the parent's
+> out-of-order skbs:
+> 
+>   BUG: KASAN: slab-use-after-free in skb_rbtree_purge+0x2c/0x90
+>   Read of size 8 at addr ff110000111219f8 by task listenclone/256
+> 
+> The parent still points to the freed skbs, and closing it frees them
+> again, along with the pages they hold. The sender chooses those pages:
+> with sendfile(), they are the page cache of a file it can only read.
+> The second free then releases a page that the page cache still holds,
+> and once the page is reused, reads of the file return whatever its new
+> owner writes there. Any local user who can create user and network
+> namespaces can widen the race enough to trigger it.
+> 
+> Fix this by rejecting such a socket before TCP_LISTEN is set. The check
+> comes after reqsk_queue_alloc(), as mptcp_listen() drains the subflow's
+> accept queue when listen() fails. A listen() that failed with
+> EADDRINUSE now fails with EINVAL, as it already does when a port is
+> free. After the failed listen(), getsockname() now shows the port left
+> by the disconnect, where it used to show 0.
+> 
+> The check relies on unhashed_state, which inet_unhash() records when a
+> socket leaves ehash. __inet_hash_connect() also takes a socket out of
+> ehash, when it cannot allocate a bind2 bucket, without recording it, so
+> record it there too.
+> 
+> Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets")
+> Cc: <stable@vger.kernel.org> # 8cc3aef0cb19: tcp: Do not allow buggy transitions between ehash and lhash2.
+> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-The handles are written by the driver in slic_init_tx_queue() as i + 1 for
-i in 0 .. SLIC_NUM_TX_DESCS - 1, so a device that behaves correctly only
-echoes a value that maps into the ring.  An index that does not name a ring
-entry can only come from faulty or malicious hardware.
 
-Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
-slic_xmit_complete() warn about it and continue draining the status ring,
-in the same way as it already does for a completion that has no skb.  A
-low field of zero, whose computed index is 0xffffffff, now takes this path
-too instead of ending the loop.
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-The out of range index is produced by a userspace copy of
-slic_xmit_complete(), not by real hardware.  Given a status descriptor
-with hnd = 0x101, that copy indexes txbuffs[256] and is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 8
-  0 bytes to the right of 10240-byte region
-
-Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
----
-v3: Limit the whole completion loop to SLIC_MAX_TX_COMPLETIONS iterations
-    instead of counting only the completed frames, so the skip path added
-    here and the pre-existing no-skb path cannot keep slic_xmit_complete()
-    running (Sashiko).
-
-v2: Report an out of range completion index as SLIC_SKIP_STAT_DESC_IDX and in
-    slic_xmit_complete() warn about it and keep draining the ring, instead of
-    returning SLIC_INVALID_STAT_DESC_IDX (which ends the loop) and losing the
-    completions behind it (Sashiko).  Also say in the commit message that the
-    handle is written by the driver, so only faulty hardware triggers this,
-    and that the ASan report comes from a userspace copy.
-
- drivers/net/ethernet/alacritech/slic.h    |  1 +
- drivers/net/ethernet/alacritech/slicoss.c | 18 ++++++++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/alacritech/slic.h b/drivers/net/ethernet/alacritech/slic.h
-index f5bb2d9a61be8..0ca4d89f90d5f 100644
---- a/drivers/net/ethernet/alacritech/slic.h
-+++ b/drivers/net/ethernet/alacritech/slic.h
-@@ -264,6 +264,7 @@
- 
- #define SLIC_NUM_STAT_DESC_ARRAYS	4
- #define SLIC_INVALID_STAT_DESC_IDX	0xffffffff
-+#define SLIC_SKIP_STAT_DESC_IDX		0xfffffffe
- 
- #define SLIC_UPR_LSTAT			0
- #define SLIC_UPR_CONFIG			1
-diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-index c1949ca060ca8..a793f9c1a21a1 100644
---- a/drivers/net/ethernet/alacritech/slicoss.c
-+++ b/drivers/net/ethernet/alacritech/slicoss.c
-@@ -90,6 +90,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
- 		return SLIC_INVALID_STAT_DESC_IDX;
- 
- 	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
-+	if (idx >= SLIC_NUM_TX_DESCS)
-+		idx = SLIC_SKIP_STAT_DESC_IDX;
- 	/* reset desc */
- 	stat->hnd = 0;
- 	stat->status = 0;
-@@ -347,15 +349,23 @@ static void slic_xmit_complete(struct slic_device *sdev)
- 	unsigned int frames = 0;
- 	unsigned int bytes = 0;
- 	unsigned int idx;
-+	unsigned int i;
- 
--	/* Limit processing to SLIC_MAX_TX_COMPLETIONS frames to avoid that new
--	 * completions during processing keeps the loop running endlessly.
-+	/* Limit processing to SLIC_MAX_TX_COMPLETIONS iterations so that the
-+	 * completions arriving during processing, including the skipped ones,
-+	 * cannot keep the loop running endlessly.
- 	 */
--	do {
-+	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
- 		idx = slic_next_compl_idx(sdev);
- 		if (idx == SLIC_INVALID_STAT_DESC_IDX)
- 			break;
- 
-+		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
-+			if (net_ratelimit())
-+				netdev_warn(dev, "invalid tx completion idx\n");
-+			continue;
-+		}
-+
- 		txq->done_idx = idx;
- 		buff = &txq->txbuffs[idx];
- 
-@@ -373,7 +383,7 @@ static void slic_xmit_complete(struct slic_device *sdev)
- 
- 		dev_kfree_skb_any(buff->skb);
- 		buff->skb = NULL;
--	} while (frames < SLIC_MAX_TX_COMPLETIONS);
-+	}
- 	/* make sure xmit sees the new value for done_idx */
- 	smp_wmb();
- 
--- 
-2.50.1
+> ---
+> There is another bug in the other direction, connect() of a former
+> listener, and Eric is fixing it here:
+> https://lore.kernel.org/netdev/20261217160243.823744-1-edumazet@kernel.org/
+> Idk if that one also causes a UAF. Eric didn't mention it and I didn't
+> find a way.
+> 
+> I tested the patch on net bd2385ea3263. Without it, the reproducer hits
+> the report above on the first try; with it, it never shows up in
+> thousands of tries. The only other change I saw is that getsockname()
+> after the failed listen() now shows the port left by the disconnect
+> instead of 0. I also made the bind2 bucket allocation in
+> __inet_hash_connect() fail with fault injection: listen() on that socket
+> then succeeds without the patch and returns EINVAL with it.
+> 
+> It applies to 7.3, 6.18, 6.12, 6.6 and 6.1 with a 3-way merge.
+> 
+> I found it during an LLM-based audit looking for memory safety issues
+> caused by concurrency bugs in core networking.
+> 
+>  net/ipv4/inet_connection_sock.c | 4 ++++
+>  net/ipv4/inet_hashtables.c      | 1 +
+>  2 files changed, 5 insertions(+)
+> 
+> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+> index 1404f2132e84..2e3f78a2aee0 100644
+> --- a/net/ipv4/inet_connection_sock.c
+> +++ b/net/ipv4/inet_connection_sock.c
+> @@ -1385,6 +1385,10 @@ int inet_csk_listen_start(struct sock *sk)
+>  	sk->sk_ack_backlog = 0;
+>  	inet_csk_delack_init(sk);
+>  
+> +	if (unlikely(icsk->unhashed_state &&
+> +		     icsk->unhashed_state != TCP_LISTEN))
+> +		return -EINVAL;
+> +
+>  	/* There is race window here: we announce ourselves listening,
+>  	 * but this transition is still not validated by get_port().
+>  	 * This socket enters to hash table only after validation is
+> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+> index 95b8cb300284..ab8884f739f1 100644
+> --- a/net/ipv4/inet_hashtables.c
+> +++ b/net/ipv4/inet_hashtables.c
+> @@ -1234,6 +1234,7 @@ int __inet_hash_connect(struct inet_timewait_death_row *death_row,
+>  	if (sk_hashed(sk)) {
+>  		spinlock_t *lock = inet_ehash_lockp(hinfo, sk->sk_hash);
+>  
+> +		inet_csk(sk)->unhashed_state = sk->sk_state;
+>  		sock_prot_inuse_add(net, sk->sk_prot, -1);
+>  
+>  		spin_lock(lock);
 
