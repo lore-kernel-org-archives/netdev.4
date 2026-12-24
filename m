@@ -1,63 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102822;
-	b=eeUdqCc9FL0JT+QxSprKI+3qCIFzquoxAr8iK63no6xs7gbgVTmXzmPdUi+fuo4me1F0
-	 Q9oTIJp1W7MDtMtXbvft32tqTo5GmEeEj3/AaIgkd7EhgHjytUrybtozwfGefE05S6hsy
-	 7A3loCVSsDGkGeddrnEcmZbDlPgzdmcHb/JY/R1scoOYTvc4mYxnBZSlEBedJQjL3J9wE
-	 GXymsfryYxeg4dT6DBJLsTIsHcELZ2egzX6wLktlKXPXPScweY+WbeH3kD1UsgKbmu18F
-	 fgIM4cx/LpUg5ViV4fkTpZZ/yYFaeFEFqzph1qugpTWlTlhZRf9vOcY4yQmuQppMz9w==
+	t=1798102897;
+	b=46LGiCMzaiYNl4KfeLhTHqJZmWPmQyHBr8G+LdGzA2zRjJI0Cvj4qPczhQvwiU0Q5YiV
+	 9HUGVmpY1SSpIBS3xC0G1hJpAGRt0mCrCU7nOYLjYPgUpJivjPiYJIY7K793cUy7c97N/
+	 pfW6WMOzo99F0AxVeFuGtTGb0HjEKVeTut1fYYAVRXrahBvX/DNfprdHniN91rCi12i7s
+	 DPS2fO4FZOA3G2QjX46tCD34JF4OZaQMOZJ0W1TkaQFK1ZiJVcZIYga+mAeLLoeGbMBBd
+	 hIWTNhLjYyHlfCUB+yPH4V14LvsKCtj2QRWFymp9I0UxOaMIysUGhvY91cmkP5D3pqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102822;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hEAaTBbeFc20Rlq94usZSZnf3B5ZmLKp87wPHT2H5UQ=;
-	b=tiPBY7ki1l9KGyrn9oVkeC2sgvLdYstjGErohp82dVh2q4g6yRGbOeas1AV8s1vzQHUM
-	 7yQM8zO0NU/xoV5dTlsiK3A2IfaoJenWOjvOrVyhp5ISx98UizpuHnbSy1MLLh+7hqugp
-	 hOjxQVQdXVLEG9BXfhQLXmqdVxrAMTCIwgmgiobbIQ8V+WFrhiOScOGKz0jVPFudNbIET
-	 B9AgKhPKgm+zvvgOVmIUPWUYJsnw0QVlg4xNxx882IBVE6i7yeb0FAyjHbwHw6qiT5d2P
-	 Zlj/aoVD/qvaYEb4chIQCvlqQD9rX626szo1Hp8m8VmnJREIrj5QZtOLNoD85KtmmTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102897;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=cOT6MI3beTrTZ25csm57I+85+2M3+Aq27dn9RJJU0BE=;
+	b=M+sa9cklrEjMcNdSnUohnrgGE1M2HJx8McuLxI74Q+VqbWFDG7+lkERsg2+HIP5Mh4kC
+	 Hz+76wEG7iYHbUAtJBlDdiwl6TnhJ099qaqaGl8tXLzGL5ljwBHZ7Vcw8q+M8dP+14ptD
+	 WlWw6nwyQkPbSGowNqTY2NNSS/QqudeLcw7tjLLyt9VSxqfw8LautHTRhEypjS9n/U2Kn
+	 yFq7VNOeAZkOYrbV3CT+Y8z+FYb1xDnoZN0jCrvCmbmtyiTFW0UeelbTVl38E2djjjOAe
+	 9NkECGOTz2VmTAZiLrrzLGuZ9LUDqT4CEAwVyrzOsFRzbJuoaCMwcGBziOeRUTuzCdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GVlik4z0;
-	arc=none smtp.remote-ip=115.124.28.169
-Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=VFSYBx0U;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37ED606A31A;
-	Thu, 24 Dec 2026 09:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37ED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F95D606A31A;
+	Thu, 24 Dec 2026 09:01:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F95D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GVlik4z0
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798102811; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	bh=hEAaTBbeFc20Rlq94usZSZnf3B5ZmLKp87wPHT2H5UQ=;
-	b=GVlik4z0b2e61cW7VOYLh+l39HFgA3USPUoRGYyqkkfxuc73dsBgpFriabNmek963rvDKpQMpt5VMamA8MFd+2C2b0DekAmGyTjrndYlZPTMn+3Ew2oW6OOSo5S19Mq9dIbIkxPC9bAheW9jDQZQ4HzNyi7P7xUBE9eTIBvaqwQ=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.116064|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.014321-0.000204239-0.985475;FP=15992506930258054774|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kV5lOPE_1798102809;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kV5lOPE_1798102809 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 17:00:10 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3] net: slicoss: reject transmit completions that
- name an invalid buffer
-Date: Thu, 24 Dec 2026 17:00:09 +0800
-Message-ID: <179810280976.3177773.10885468321566028113@xiaopeng.com>
-In-Reply-To: <179810187608.3287.1347052888376211537@kernel.org>
-References: <20261224083823.2951452-1-guozh23@xiaopeng.com>
- <179810187608.3287.1347052888376211537@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=VFSYBx0U
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=cOT6MI3beTrTZ25csm57I+85+2M3+Aq27dn9RJJU0BE=; b=VFSYBx0U1889fvZ1YdRV84HWZU
+	zyzxzSVyMQz62jaGmPwT4jT52kJ/DkpI/fnMG5cphdwwqJbVLQWzCyjDxcq6u5x7447GR9e/DR4qJ
+	V2vKz0xRszg7ikJWviGtLTY0ItZxDrs+y9IjkqO8XJnInQ6YqQfBDWbYwvwk5eJGm5KA=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xgehO-006stB-7r; Thu, 24 Dec 2026 10:01:22 +0100
+Date: Thu, 24 Dec 2026 10:01:22 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v6] net: phy: aquantia: add get_features() for
+ AQR113C
+Message-ID: <4738a6ae-22c6-4535-b772-ad2829418726@lunn.ch>
+References: <20261104-net-phy-aqr113c-fix-pma-capability-v6-1-d6d4718e45e3@oss.qualcomm.com>
+ <ayvNBqAKpXgtSYtk@QCOM-aGQu4IUr3Y>
+ <1a074978-c969-4c32-bc1d-f003a60d4cab@lunn.ch>
+ <ayxzwjDX3_o5HUJD@QCOM-aGQu4IUr3Y>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,30 +70,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayxzwjDX3_o5HUJD@QCOM-aGQu4IUr3Y>
 
-Hi,
+> Out of curiosity, has a generic fallback in phylib ever been considered,
+> e.g. a driver flag that says "this PHY has C45 MMDs, use the C45 abilities
+> read even if found via C22"? Or is per-driver get_features() the preferred
+> way?
 
-Same answers as for v1/v2; v3 only gives the completion loop a
-SLIC_MAX_TX_COMPLETIONS budget of iterations instead of counting the
-completed frames, so the discovery and testing notes are unchanged.
+A C45 PHY which is discovered by C22 is a bit of a hole in the current
+design. The PHY driver can happily use C45 accesses, it knows they
+exist, but the core thinks the device is a C22 device and limits its
+accesses to just C22, except of probing for EEE via C45.
 
- - How it was discovered: an internal static analysis scan of the
-   kernel tree flagged the missing bound on the completion index in
-   slic_next_compl_idx(), which was then confirmed by manual review
-   against torvalds master: the index comes straight from the status
-   descriptor written by the device and is used to index
-   txq->txbuffs[] in slic_xmit_complete().  The v2 issue (the out of
-   range index being reported with the same sentinel as an empty status
-   ring) came from the netdev AI review of v1, and the v3 issue (the
-   skip path not counting towards the loop limit) came from the netdev
-   AI review of v2.
+There is also a mixup between C22/C45/C45overC22 bus transactions, and
+the two different address spaces, C22 registers and C45
+registers. phydev->is_c45 represents both. It really should be at
+least two different flags. The PHY driver can then say it has C45
+registers, allowing the core to then probe them, independent of how it
+accesses them. But the conversion is not simple, and nobody has taken
+it on yet.
 
- - Hardware: the change has not been tested on real hardware; no slicoss
-   adapter was available.  The out-of-bounds access was reproduced with
-   a userspace copy of slic_xmit_complete() built with AddressSanitizer:
-   a status descriptor with hnd = 0x101 makes the driver index
-   txbuffs[256], past the 256-entry array (heap-buffer-overflow, READ of
-   size 8).  The same copy with the bound check applied is clean.
-
-Thanks,
-Guo Zihao
+   Andrew
