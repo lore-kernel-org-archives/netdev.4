@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145015;
-	b=iJqeBrPqwYzkoML5OLIg/alfBXsb3i9aNioyWuFNt8khF7fniPvga3QQ/BPkw0jukgfj
-	 /MFSB+mFJfb4wUUxxOb1BwJdzGjm08qTJaYkZNohnwvHgYb0wtz7tdgVw/R+xA0Xg43e4
-	 vdgkKDrFFCcBW0o1JFljfAkpxz8Q/zJgsb35178Xb4gCpmR/fSZPb1Fv91UrSE/vmJL9d
-	 BR3SUmomIkA6V2uZvaD1aJWDARfWvgAe0h9aeyLs/XsknBGcWLksKUA6WYFDTwj6VUgDX
-	 stKDO/aKdHfsOzfi06cRDPKxAGn7nZqx+lk55pC8xwzC4HWBBGolhHMhuJqsxeNWgMQ==
+	t=1798145116;
+	b=kFIT2CMS8N08x2okU9nidQcPifeZ5FkHUYUrnzJd1LI+sUAJ/oTBk5QcBSUkRiVwwQKh
+	 08hpn/n3P5Fs+yAITuTFbIIsJvOzTeGgv19Ef8TwKyEQkOZorxuVFNB9YLEN/fye2QI9R
+	 iZFTIaycW73YfjcTN1yQgofXF65egP954gpOWWEjD9bIJg/t5YSZuzRvZyvFhQbEMQZfk
+	 WZI5Vs1jnxcda6L4ppXhtDpk8KZzfSfd/ACuglLvwdxrZZ9oscByx1w3qV/cYdzWsUWty
+	 IpxX5baYGFO05Y2l6rGGWFIXGhpq8QmZIdLI9WY4aPb1mY8Ol4YvWyyxRUm/GWYbBkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145015;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=;
-	b=MoUo5UN1WgXTQa4wNxCN0N1bbax9mLWQcMJm7go04pk5MRZCl9eWJE131IVCOtEUb9B9
-	 BdHEWfXNQrmKGFVtyQxQOwQpe+nnae3SJtUe09dvXmjYpg0czY/l3bqI8zpPliiCVA18t
-	 IPK4vI5jdu1xJhmoWfLGmywY+6gc0qDpV5T0MWgcg+/GsFekHf9X7IG1NklQVCvniyl2l
-	 AlAIdAHF7QhGNznKveB4fll+O1XB6R6eIrZ9+ZALN0J0O13YbehxmV3y369UQRklpJSjt
-	 4hj0tpWvrgVg0m6PskWo8joROJhpdDsFyHbwZXJxmb2MJk/mTBrvKckjmsiz4UV6X2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VkF3hjhvjxxTRRImvvH/jVTlppfTVpd/IMxnsBzDy58=;
+	b=nukPsgkzGRgFXE8RFH3C33TYb2asKOqGfDAO+ob+rxqkpWZgcG/RsmXrmGqAPnVA5OW/
+	 q/4MLefXRvfK/TMVtaHn1YUvzLt6CzZa3EqbJRnOffs3gPYik/i2yKYWBzBK6iOtcrkKT
+	 CF/A3zG6QAfakrbAxCN4vtPBIfG+9yRDpSMAXnKyPhcWdYuoTFcBdoQdQ8zlqqAU7TY2v
+	 kcY5md+GCcRbzOT/K2Wl3fRcfCk873TEnlf/p4YZHPMYLvEQ3HIx+A4gVEWAiB3PbNDhA
+	 W5J8/yABr4nnWntgGobgPKMPiLGxNyXoDm3WYQI1SnKhYyTvqcs5KrRXka4Pap2i/QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verdict.gg;
-	spf=pass smtp.mailfrom=verdict.gg;
-	arc=none smtp.remote-ip=57.103.78.97
-Received: from outbound.st.icloud.com (st-2002l-snip4-4.eps.apple.com [57.103.78.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="OG/P8B8U";
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC30606A31F
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 20:43:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC30606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPS id 14BA31800216;
-	Thu, 24 Dec 2026 20:43:30 +0000 (UTC)
-X-ICL-RepId: 01a2a9cb-6cc3-74d2-9613-8b25ced39b4d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1798145012; x=1829681012; bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=cOQJiEq9QQWaQAt1mjXF2YJnqDb8ysgu0GDffwiITAmdbUhpjUBjVmH3R0VFO5iW3hBt4l63aXcSdlHQtkzkvbidubRXp7xHBhxGrCifkQbTJq67aOdeW8CiYMqHAKxvyivkE02mOizeeYUqn/B/3xTLiU6ES2vZUvAZqsOlm5uj30jVb3+D5ntjWOytB5Q1p5binYsmjaoRCQ+Ia1PuFyU5l1vPz9PLbsMuv53aCWkcaIscdmg6jIAfXHugLf0mFaYP27WWkou/rfsm2We4YVsnV/XsceMopuMNNMZHDWAeo9Cg4e+dcK+M4aQYDOYud4mJHU+ha9qtu5zZ2RlkEg==
-mail-alias-created-date: 1621344842221
-Received: from smtpclient.apple (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPSA id E5B6A18001E0;
-	Thu, 24 Dec 2026 20:43:28 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D15606A320
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 20:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D15606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=OG/P8B8U
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9247e3ea98cso26709296d6.1
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:45:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1798145115; x=1798749915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VkF3hjhvjxxTRRImvvH/jVTlppfTVpd/IMxnsBzDy58=;
+        b=OG/P8B8UG2I+kj+YJjxRI8MHpJuF5jgN46Diw3xCTIbrglGi319RZSlHpCga9vyOnM
+         ibNOmGG6louoMKzCSSmfhXswImcADDxHYW3sd/kSSY5YO7iZwFukAIToSew98v6Zl1yl
+         iEEiLmBC9wghZGSLoRSorJP6WJWWlS5GaSv7o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798145115; x=1798749915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VkF3hjhvjxxTRRImvvH/jVTlppfTVpd/IMxnsBzDy58=;
+        b=qXgBoaRsfb2x5/6B3EnRaxeF2fURCbCy5CVApbB5I1F1PlLfiorD5ZXtltXXMJStZ3
+         aisi7Gx+NKJ4W5gDqvrw/cb+b35W8Yn8AapUcxoaJXNgHV9xP7fDJI56bzS02HVt22QV
+         ++BYRVvMtJTJ0+t9Q3clTk03Xb5/7z8F0iJBP/IeGAF1Z91udI97iagM+gUVV2hEoaS/
+         KIn9JrqADJlAwyePzVfsQ6Lx2FS+0IEerirkWKF7CE7vnYjs+Pz+meOnpdbCQYnYPdYb
+         wndd4fxEDDkLkHRc7ND8uZ4qRt00WxkC4xBnoIn5tHkpvoVmATqc9gDYvcgvqYDitxzw
+         oMvA==
+X-Gm-Message-State: AB4q+uHmA0Cs7782eudsczV7p7pl2BnQgvYWRpLSsTow1OZTSaJLSMEM
+	3vzFdnBDhQF4ITxWlD2kYvEtiEAPx8fZsb4+ahemqo9hHn6dKCwSGGT3RFpJsrPbWMmY2oHbsoT
+	4CXI5ZQ==
+X-Gm-Gg: AZFdTZcyr+QDhfiV68sNRoPB4qgFO04GfgI9EQ1v/DIM1so+iIS3Hfi/BMoJVw3QITD
+	LBjke7kYDzrtfAWh4rOQIAhhygdCxxXtowco3m8Tbq56gnt0mY+Jt8b/3JZT4eidQ1rvWO1xkEg
+	gV4yf+lmPyJk8BE+D72W6XjtY01CmAoo83K2kc3WYHBvpHeWndEH9QlwBdOd9uFvS/wpBUM1Ldb
+	2Z3pS0FFk5/5Ys3m2hKHI6v0myNIJmfRW3uob5cFgvs8hS38GpniKNhtCOip8Y0CSzhS710R10B
+	+ycMu9slRxcjbMVCzyLRnPdBP3zXvjAIe06R/W6RbZYICoPuFGopj4h9ubmCSqCBeuMljVAdvc9
+	7aibjJicu2TUy/lQHxUBAz+ad5GO91HBMyByLqj7a6/zRb/Ay4CG0F4b6txKwXuFAzMkXos2ndR
+	LszeDhQmuqYn00V482+LtdmK2YAWneE6oN3bQYJpvGnUVSP5pmcgcPoNLZTlXTXsapKNwbt7io7
+	pEyPjByRar4gPkQjRLcvrKVBGSRmTBwssoikzmPESJtsZXhA4rBZWFzu0zo6wUeDDUy/N2quA8Y
+	gtJ1v/1xtDx428/Le3gHRYaHBgLzvSlrZgs2llJh/1IltZHnS/QFRMbOlcZYX5CA2CeaHodvJJ7
+	3gMGjdebDaBAzP1QXTnmjB4HKqc7lkdMKt1mfiHlFkPlZHueRCXA+r+TTfHLfhnvS/BlVxXwx5C
+	U4AsHCb6cdh5FmbQPywecU9Os0/ysfJjxpMX7oVBIqzso=
+X-Received: by 2002:a05:6214:cc1:b0:924:88d2:14f9 with SMTP id 6a1803df08f44-9249fd7ff4amr176273606d6.29.1798145115187;
+        Thu, 24 Dec 2026 12:45:15 -0800 (PST)
+Received: from tg.tail33bf8.ts.net ([174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm9567666d6.11.2026.12.24.12.45.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 12:45:14 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Victor Nogueira <victor@mojatatu.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	stable@vger.kernel.org,
+	syzbot+00f5a4ef4bcb8f4d19f1@syzkaller.appspotmail.com,
+	Sashiko <sashiko-bot@kernel.org>,
+	Kyle Zeng <kylebot@openai.com>
+Subject: [PATCH net 0/2] net/sched: fix qdisc destroy-time timer and backlog races
+Date: Thu, 24 Dec 2026 15:44:55 -0500
+Message-ID: <SER-QDTR.v1.r0.20261224151213@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,76 +104,48 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH nf-next v1 1/5] netfilter: nf_conncount: bound the gc walk
- by examined entries
-From: Vladimir Vdovin <deliran@verdict.gg>
-In-Reply-To: <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-Date: Thu, 24 Dec 2026 23:43:16 +0300
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
- Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>,
- Fernando Fernandez Mancera <fmancera@suse.de>,
- "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
- "coreteam@netfilter.org" <coreteam@netfilter.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <83851B13-1631-466C-BFE0-839EA1CE5B3C@verdict.gg>
-References: <20261117115308.95134-1-deliran@verdict.gg>
- <20261117115308.95134-2-deliran@verdict.gg>
- <DU4P194MB2971BF001962DD268C485FB7A726A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
- <AB495A84-B979-4E29-B0A3-35405DFF2BE0@verdict.gg>
- <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-To: James Sawyer <jamessawyer@outlook.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Authority-Info-Out: v=2.4 cv=crQOAF4i c=1 sm=1 tr=0 ts=6b2d83f3
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22
- a=N0iQqgEeDHrRwXDhT-oA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfX9oYrT5Bd7FB2
- P4aD5ndCOlShwowqu4hQFmSKyTRy35olwas7aZu9rvRqbaXbDV99NCQZME8ZCyGvevntf0bRh+G
- 0GmYPZJHun+DNEuJCNv+CzKAlwxD+eo=
-X-Proofpoint-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
-X-Proofpoint-ORIG-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfXzdxoynXmLlTB
- lo2Wjybqe3BLjiHdNuXv/5YMLi7HJEReh13AXVDA+sFfF3yLj7dIk+QryhelcbGlvdtws7fqF4v
- tD7dlY+OU2zL1XPpkUNGkGQTxWuHe56yRcTxwelbZ7JtspYzatD5wyMDYh77Vgjp5PqxtdGUamy
- AcRpU1UYAqhAsw0RLowdYme9jnMnwLD7HvAQOB3GrOMX+94B/Ha2Nsl7+8/IoDfS72A9yL3fDhc
- h1L7ix3qVQ8C3Z91Dc5bst8l3zndU1D76P0cDXjkxfkx2+AbzFb1stSw+eFWCOX/RZJ/lj3vLCH
- uCAthIS7FZmXe4oblquf3DHw+v2moxEr7/Jr4bJOrnENh7OeNIsUKYWCKP7Ya4=
-X-JNJ: AAAAAAAB1vpgaKeYyx9QlR3RGQUE1NXb9Ea+idkx2K/AhA8hd222/tHoZmFsqS7F83P/H/
- xwHvkHPW17jCqHR95r/fcJTY6IY1by35JUeA4kX7axbZ4fpNDyBsq+U+3DDUF6vIvNeCph
- cVATq2bsCJCbOFYLxVoTT8NCRwFTJ1dwhTYCvZxk+nIdoiPBdKoDHlgUWPYNwlcGVJ1H3y
- 0gRMDbUfeoqBteEhqHSgullG+y1VapafPPLt4lhCJNYKKBVNcF+j7osZPWTV/ANYGK5ars
- jSA6sS4XgwbFqYJB8DDbupVK7nUN7vKlr/suWIHcTd/XDRaFhbr7BxBdZ1NECaZxjeiKjE
- Mc6WcW9DbjLg9BZ4ce5zWKSJfHtruLSZO7ZNGDt13f/Au8BCKbJYtMTe0f42H6pH5w8ZAo
- +t7jfThqWQ8b7kbitTWncUGpOJ+btlalFWzm6EXsnnTYDWtRZGfCzqXbZJ8YGt9mZuSh77
- Zv80+hzRRSq+t+H56Qvev1GhJHOZoPOtPdSL1I0m1MfRdXGPr4yHVC3xuk2K0tDqhWZJvl
- VbZyPjhbGNNzgorXdj6qVf9x9fxsDFSchHbvkV9IYbLE/nn0o4NQVaDEz2g9D5ASI0lq2d
- v80ydnrq74iYFXiMd0yJyj0uJDgriAFoQKiFAmKbIKGQ2yQkmvergbm1rJ2NIJavCCL06z
- FqriaVi9ymQWU6yOBOga/ritgtWDL3QcFoM7wrRKr9RAgGjuW97n8l8fbnV2WnZEcVsKmO
- N0+Jv/FCSkNE2FwVnh2oxitHvmGrm5xkc0mX+05+049aYhLbROIjXlx4zICt5Ok3Syt6pu
- bdz3/j0KYl5vpbJAYDJ93Aa+s6/r85JyPupfBuqvbZq5SePgCQEEqEG56Gs6MKYWNszb0A
- aEQVNyoiWrZz6V61N8gvdKCJi3Xo/pdddgA6RsYvsa7UioKoCb+oACbNKE0EMYtpbPBsIX
- cQoXgFI3JKEFvcN0dQnAKj9eNVLMy/S9Gj/KhHFcnHR5F+hPZyY2fU+na9R0VfWwVSlJ/R
- QLs+RpARMh1f5i72Nla4lVXrQAVblvYFFcKwVl9u6QpX6fV5cEq0ooiHwQ6PIsQEIgoUDZ
- cUSeGSiKJj7OgqyzNUWgJ6To6/luPAFrVW/U0ek+6y/30V8DwD+PnKMToi+1EtI8em/P8m
- 0IClewXnMbI/m/3u8R39JsSJBdjOmsuPPMxGVIkrp4rTOhx58U+V5fQ4j3xKXTasNMASOQ
- UPjoO073ZLzzOzF4Na0AyxKXU9QB3jJ1ZLcuzt2e47Y+RhqO1NsONhcLM/hmiKrWrMviL+
- iKGkyj+TjtEGKBJK9ls567pAgOFoCbl/dH0lcKTOG+d/yvprItiPgS5nZj1vnG11iKf/LI
- CJVTVDlfmQCRlnbtWkVjSYepgF+QfOCRNjBQ5zBL2NuWDlaZ0A==
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+This series fixes two races in the qdisc destroy-time teardown path that
+become reachable after commit 47e8dbb6e763 ("net/sched: do not reset queues
+in graft operations").
 
-Hi James,
+Patch 1/2 serialises the SFQ perturbation rehash with reset using a private
+per-qdisc lock: the timer runs sfq_rehash() while the destroy-time reset
+walks the same slot lists and frees the same skbs. The timer takes the root
+lock and then perturb_lock; sfq_reset() takes perturb_lock alone on the
+destroy path, so the ordering is always root lock -> perturb_lock and the
+lists cannot be corrupted.
 
-I'd like to check both cases against mainline for v2. I don't plan to =
-change the duplicate lookup in this series, though. A GC pass can stop =
-after 128 entries and resume later. If we did that when looking for a =
-duplicate, we could miss the entry at the tail and count the same flow =
-twice.
+The other autonomous qdisc timers (RED, PIE, FQ-PIE and DualPI2) only read
+and write scalar probability and timestamp state of a qdisc that is being
+freed, not pointers or packet lists. Their destroy-time reset races are
+pre-existing scalar data races and are left out of this stable regression
+series (they can be handled separately as hardening).
 
-Thanks for offering to rerun it!
+Patch 2/2 prevents qdisc_tree_reduce_backlog() from following a numeric
+parent handle after the parent hierarchy has been unlinked or replaced. It
+requires the parent class leaf to still point back to the child, and
+reduces a purged child before repointing its parent leaf in
+qdisc_replace(), prio_tune() and multiq_tune().
 
-Vladimir=
+The HTB-offload live-leaf-move race is a separate pre-existing offload-only
+issue (Fixes: d03b195b5aa0), left as a separate follow-up; the SFQ private
+lock covers the other two HTB-offload reset findings for SFQ.
+
+The destroy-time timer/reset corruption was reported by syzbot and by
+Sashiko (nipa) in its review of Kyle Zeng's earlier series:
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030042312.74363-1-kylebot%40openai.com
+https://syzkaller.appspot.com/bug?extid=00f5a4ef4bcb8f4d19f1
+Sashiko (gemini) reported the detached-child backlog walk in its review of
+Eric Dumazet's earlier posting:
+https://sashiko.dev/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
+
+Kyle Zeng authored the earlier combined series and Eric Dumazet posted the
+withdrawn tree-lock patch; the patches carry their links.
+
+Patch 1/2 was verified with a KASAN A/B reproducer for the SFQ perturb
+rehash/reset corruption; patch 2/2 with a KASAN A/B reproducer for the
+detached-parent backlog lookup and parent-accounting regression tests.
+Both patches were run through the qdisc tdc category.
