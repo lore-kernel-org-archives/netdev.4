@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095202;
-	b=WiHWZTmM/PWAQKqZww8Xk9P5B+qYFvqyytzsMP2nCkVfV66MMwT81M/MpQh0TOzvHzKg
-	 bDFz+0xLpyr0FrxPbcY1r50HGYWKA7GigziXf0fx8/bqsXiH6l34r3o9n+YS9CRTus3UA
-	 nfZoXeiYm9Wh9P9mjbOmfsFMAko5EDCYEqxFd2irWaIjeZ8JhlxJ5NwL1ZFJVwB5viGjt
-	 SGDCXHuayJiw2u+MEVCR6w2+d8E/pTei6k1PEKSA5dCW+/OYcIXK78pH8lSLJjvzimWRl
-	 GRDPJRY95cA3JciNKR5UoLLhtOVxUFPkJG5ZTEj5Y5/ZCMNefK18UGIDHaK4WvpKrwg==
+	t=1798095211;
+	b=Ybwqau1lpv8H5DNXUtbNPDYbkIe7wOZMq6jZwqo53dnYBUg3GxBriXwvudCCzm2RO7NW
+	 4W/QTprhn7h0OyRXI3YXgawuKUcOvRPeqQcfXq7ddb3fAV5WFbS83nba0z6+dRE+rpsV+
+	 xvmGYCSf21OCi0xZ/1zOaGOo0L8dIsCUEvzs4ERCg8Dal+XGVapeMsjPpITzZXrrMoSDl
+	 lYYnNqIFC2vMbIrBSG7yL+r0cPeTPse3M+JeAva+Dyx1sNC9lQlEQh9XK4NmONa8+YxZe
+	 qA/suYSiGPL5UFH/+buYYVm/rxWRB0+PkE8ekFzk7g8kC6+tl9JJlkZjBXuZVs159jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095211;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tWFM7yJjJ67qp435vViGhhqT8jHc2qFF5bTdoRQ7aAo=;
-	b=jNZko5rpnwU4pCP0J9WKDYmAC5RgnAHpIxUKpPS4AoTvyyu8CfbbxrYjqK+5UXwfwHJZ
-	 jBwQo7G+fHT8p5ltEJc3uEt/vBISokD/Nk//Z0q97J/FijR6qF0WLCG24KMIljmdTBwKD
-	 4ufZQ5p5ua9JTPSYYwxs8piG3FxlxyU1KPBm00STvLBH9gbjLqcs48gmjkbVkvqRe9XAT
-	 E6+47OeBVp/VB2qpdcGPOZ9vEyY+uboWKOgFup59G187ImmtGT8G6h1HCu7WqsDsY8PJQ
-	 swPB1xTltXthq1Ntl0d85dWBFfKbRgGCBqjG09h9oBSN04HGdkfWPv4hYFHFiTHT1yQ==
+	bh=DGqfyXSRh2bOVZGmBWmSIK15j6aSytj33T/7Yfe2kqY=;
+	b=hbvEDTIh+mhs2BkBbhcOQbGAm1aczQu1/1M8xIT1ykgr6elU0buSbsWyqHxuPfD5e2o1
+	 4cubjQd/14PIoTw4VWVtnuX0BJXpYrf3Qn/JYSHGc8qpQ3l5/DnVfX/4miUdcmlkgTmdg
+	 a9wriDXHU6EIJ9hnXchr+mVeJBkUZIVx1U+ksWheeA6+vC7jb0N1Rju+eiiYW1XN3el/q
+	 ldPi/aoI+oYsxko15DkdIE63+0uOG08mAUw3UXCgrLoS/AyEee1q93ybr0FCusdvPE9+f
+	 JoG+fhhljyM0SefMB9ewYmu0r9UnImepOx5p1ShfNmjXnhMpz0HBTuGJZqVQ689Mrfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0Cg5GIQ;
-	arc=none smtp.remote-ip=209.85.217.54
-Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOYwGBKV;
+	arc=none smtp.remote-ip=209.85.217.43
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8834F606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8834F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BD4606A681
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09BD4606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0Cg5GIQ
-Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7dd9ec390acso732687137.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:53:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOYwGBKV
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso1408531137.2
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:53:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798095201; x=1798700001; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798095210; x=1798700010; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tWFM7yJjJ67qp435vViGhhqT8jHc2qFF5bTdoRQ7aAo=;
-        b=c0Cg5GIQLpSt56ICdk+eUjjKs1Gwj0JQxttAXfmLzF6vtlUEdTn5vAtCMlliAah7nO
-         KKyL80v+cl7IQpfRFSXJyrP6sCEaB7NeWaiedrb4herFRNckBdQx8DkycuZOb04fit+x
-         EXtUkmcin2Z2iplOuxfH0Tzdezz6eWT15M/11q9lznD5R6SAnCSLfLT0218rIxE9OVAp
-         9OIhe+SvKFS3GVKB7ioydLBlBXadaCFIMG+cAVvma2SI1ersbdqW8bWY43jXBy5ApQs5
-         VrOAGqFzUkjY8sH/QpKVBCQCsWPFPLpEGNrmjVgSwa6YJB1JbR2RSOWPQs1HJgymMeDU
-         YVfw==
+        bh=DGqfyXSRh2bOVZGmBWmSIK15j6aSytj33T/7Yfe2kqY=;
+        b=YOYwGBKV2q2E4SUEvWuNjgQdfCAlWSARtFBJbMfHJBJIa7LTlv1S5aIKvLnWMJp7Jx
+         kQLe6+F9+TbyHOXbXaSCwNX0dItfc9lMbjeauqNHfocpJBdw7zY7j3jn0dNIKuQ6HHJz
+         WLfcMsFtvYfu0Noi5SlDzCFp1qtltPh/4l7t+WGNBYulukzxUjzzSlZXPe7mduFvWfuy
+         b+qEMtcEmoSTbTUIdBcmkspWiOGaLRPdz5+WXprwY2zkOGhPPU200qW0vkCGxvO/Oqah
+         0lzEhkWhV93HOnsMX3ylcZoTgEW2qWcXaYtaIVW/Hd2QDJelC1J2nFX5p56ucQsJNOL6
+         GMlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798095201; x=1798700001;
+        d=1e100.net; s=20260707; t=1798095210; x=1798700010;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tWFM7yJjJ67qp435vViGhhqT8jHc2qFF5bTdoRQ7aAo=;
-        b=sOw1nqL7Vt41oQc7AYs71ilMSrWXOhFYQpjrKiEmuAOxA9+QYWwry7CINlPuap/G8U
-         7MtHGhugO27wEUwd+9kIc+LnPYMiRfGZ5on8Zmbv5HEuUFxGlUi+IQKk6NMOWnPJVndT
-         e9ivpgv61DfibM971v/FFsBpgbMqPu4gTctwYpe9ZRHoNgzLJY8kX+cEiTbbucn0K8nT
-         +pAcXhKeh2w4z5f/266VgxBTIXzN89VKKnkOuqgie08b1iuUNtFknON8griG/JN3gqGV
-         fT2xBAk1dJBiweBLL330VvBgwuc4B9mTtot7MVmL/dZZnncmJbfOMJb1NhYcZv65hHh3
-         86PA==
-X-Gm-Message-State: AB4q+uE4CYYhmZtKTNQsTxTCaAVivzzddwZtc8nl/8x+wsLJiwGvqWUo
-	nsxpjfBwEDdwlRSJh1//+mkuhAtteSKxZNWSjx3IvN9EFS4IvkAdZDwM6c6j4u6R
-X-Gm-Gg: AZFdTZcZOdCXfM1/6JpyG6H886sccEz4n/jx0Sh4FNS3MMNKJHHWLnYUMWZyj7PNK63
-	VIEyHVgXSYX6KH9dX1Jr4caBJ29QoZkGfoSCHFzueUCp+QP+EBPIi2/M1+vFo0yTzn+oNKAe9u6
-	8Bow4wE/U318+MrCqzpeZA244Kv+2bLmRpEjWIQ5kjYyhyBCv3UmdBBB7hkvdj10wEuE57TkX6l
-	3YUqTYBqsOn/aCq/Of7gC3swugl2xxE06xxP9n5HyDt/sDY48MHCmPMrFyVD5bysOruiraYn8p2
-	UiQA1I6+xwLzXh3Jd/5kKQw0Wo9qIo4AWNJZYtbn/N8KFMehhdIpfQX98rUGmoKEmXXHYK83D9K
-	8YSNcJpkN4ski3bpHQ+I8IXB9hO9A/lGzNnDjY72sgdbOgigE7J9GHFJNwUzqkZH8Els0cNK74r
-	3iBDBRYN4ogIxzAoTTc6xBbMdd8rSck8FSOmuhHhUFy7SrxjU91CbxSeitoCsgKY7CMbOq+/Wh4
-	nTBPnm6Q/3xXwI7Df0p1yistmyrR4BmybtMexJpkW1ICOJNzuQNHhdVte1VEOlkU8cmTPDDrkhc
-	I4rCgIpCHy9EB8sglAeHSLGJB7yZN4lKq1x3Cmzh5YHBgO+rNFlg17iGAX3yLp2UYQboszEZCVg
-	XKlI/3Q==
-X-Received: by 2002:a05:6102:b0f:b0:7db:30a6:d8ab with SMTP id ada2fe7eead31-7ddc00aa77bmr2470364137.35.1798095201517;
-        Wed, 23 Dec 2026 22:53:21 -0800 (PST)
+        bh=DGqfyXSRh2bOVZGmBWmSIK15j6aSytj33T/7Yfe2kqY=;
+        b=y9H3lR0GAAbtcto1X++ewna9XqIuFkujSwExKIAoQrHUO426TBmc4r7rGoPLuTNuL5
+         zDdESwGUl5EYfHDEQbvz1yNCDRD/rIlctC26BI//e+LHnRgTyMuncyuX79f/Ku5UZB2Y
+         5zGG/VgnkWvfDlqugxf+yjugwM6rVwfYS9qMQT3SZiX/TQxQC7sNr+b+G+ZJoTACH+a4
+         0lOP3mwwTL4x693Lo6r4VoSg/9ynnwwGiX5l40U2Y8WHiF1JbBKeMzC9NlE8EgOXum5G
+         hA9K+WC/FGn0+QWjm1xjaZ5+piu5hdepyq7G/2mU9JG9QHBIsjobw36rmBUv4c382q1g
+         XCiA==
+X-Gm-Message-State: AB4q+uF2jEFaJ95jWFvs80y3wP0xnRZnHKdbZ514L1s01NJY1knCbZ8z
+	50LLifsCHFrVSuFxbYo0brSVs9gDNI0yVoKNLcOlJ1akY4YmZDLYqcMDzmUo8nzR
+X-Gm-Gg: AZFdTZeDhlkEDdczwi+/Vemp/gYlZCgtqBz1jI/s01Xr48OgUuAgRsMQn1g1V55MYd6
+	CLQQ297Ic+R+4xUBlrN1SSrZd8Zi6Dzr8PDgRQTcSs9L47gaLWL6t4bmFw2RQ56M05P5hk+lyWR
+	1wPw0h4cy9xxIqCoZYq0va5K/AAQb6s/7KNYel8cVnUQa8rWpg0fPgrFNhnZW3pgMaPZrYmjeSv
+	/nwYRYqI9YIeV1foNa2IQf1u8b6Z4vqURhorr9ygrs3k9XMUUHo8Eo6s7ZOBHrrZ4255C7T1/zf
+	jdNdO2xMX/2BIcmemfR0aLZiu5c4p1NQaFgoMq6jkRTOY3QA/eo92dXSsXuxP4R8Bu1UewRc2yr
+	radUIH6x5TqeDo+Lr4TwtS2VS5YkOyjR5CS/nY4isrf/MPpFRSMsotGv5cX4hDwoXQA655WIg+P
+	Lpzh/vwKkBUuVeO4XmueN4lU7GQB/e3oya5YVsXjwh4M28TBpSJUHtEJOhQTsM6tFC+2PPlxO6y
+	eiHOOfhOU/+Gt7oO3pgslqID/dMF322kG39SGVSscb056JdXqjwkH6FwlkUBgLgDTa8yfBUOIIH
+	XFMmGaxirkS/K1JzOx4Tx39kXViPenE2/UMoWBWHmOM2RK91XVe4N6+dWVQdgOP5QTbWoTUzaWW
+	DBXa92A==
+X-Received: by 2002:a05:6102:914:b0:7dd:77d7:b14c with SMTP id ada2fe7eead31-7ddc005bd26mr3062816137.32.1798095209929;
+        Wed, 23 Dec 2026 22:53:29 -0800 (PST)
 Received: from houminxi ([61.170.225.237])
-        by smtp.googlemail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm4765236137.3.2026.12.23.22.53.11
+        by smtp.googlemail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm4765236137.3.2026.12.23.22.53.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:53:20 -0800 (PST)
+        Wed, 23 Dec 2026 22:53:28 -0800 (PST)
 From: Minxi Hou <houminxi@gmail.com>
 To: netdev@vger.kernel.org
 Cc: aconole@ovn.org,
@@ -100,9 +100,9 @@ Cc: aconole@ovn.org,
 	tgraf@suug.ch,
 	willemb@google.com,
 	zoltan.kiss@citrix.com
-Subject: [PATCH net v9 2/4] net: openvswitch: do not record user features when the change fails
-Date: Thu, 24 Dec 2026 01:52:44 -0500
-Message-ID: <20261224065246.3615325-3-houminxi@gmail.com>
+Subject: [PATCH net v9 3/4] net: openvswitch: annotate lockless user feature readers
+Date: Thu, 24 Dec 2026 01:52:45 -0500
+Message-ID: <20261224065246.3615325-4-houminxi@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224065246.3615325-1-houminxi@gmail.com>
 References: <20261224065246.3615325-1-houminxi@gmail.com>
@@ -117,131 +117,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ovs_dp_change() used to record user features before updating per-CPU
-upcall port IDs. An empty per-cpu-pids attribute makes that update fail
-with -EINVAL, leaving TC_RECIRC_SHARING set without taking its tc skb
-extension reference.
+Three packet and RCU paths still read dp->user_features without holding
+ovs_mutex. Use READ_ONCE() for those lockless reads and keep ordinary
+loads where ovs_mutex is already held.
 
-The reference also needs to be released when new_vport() fails after
-the feature update and when an old-version OVS_DP_CMD_NEW resets an
-existing datapath. Both paths now use ovs_dp_set_user_features(), which
-changes the shared static-key reference only when the recirc bit
-changes.
+Document the locking rule on user_features and note that the recirc
+sharing bit tracks this datapath's reference to the global tc skb
+extension key.
 
-The %OVS_DP_F_TC_RECIRC_SHARING bit holds a reference to the global tc
-skb extension key. It is not a per-datapath packet-path switch. Packets
-continue to use the extension while another datapath or tc classifier
-holds a reference. Clearing the bit drops this datapath's reference.
-
-Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://lore.kernel.org/netdev/998d522f-e61d-420f-9834-6bdcbaab1361@kernel.org/
-Fixes: 35d39fecbc24 ("net/sched: Enable tc skb ext allocation on chain miss only when needed")
-Cc: stable@vger.kernel.org
 Signed-off-by: Minxi Hou <houminxi@gmail.com>
 ---
- net/openvswitch/datapath.c | 47 +++++++++++++++++++++++++++-----------
- 1 file changed, 34 insertions(+), 13 deletions(-)
+ net/openvswitch/actions.c  | 2 +-
+ net/openvswitch/datapath.c | 3 ++-
+ net/openvswitch/datapath.h | 6 +++++-
+ net/openvswitch/vport.c    | 2 +-
+ 4 files changed, 9 insertions(+), 4 deletions(-)
 
+diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
+index c8503901c953..bf8e61488933 100644
+--- a/net/openvswitch/actions.c
++++ b/net/openvswitch/actions.c
+@@ -915,7 +915,7 @@ static int output_userspace(struct datapath *dp, struct sk_buff *skb,
+ 		case OVS_USERSPACE_ATTR_PID:
+ 			if (OVS_CB(skb)->upcall_pid)
+ 				upcall.portid = OVS_CB(skb)->upcall_pid;
+-			else if (dp->user_features &
++			else if (READ_ONCE(dp->user_features) &
+ 				 OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
+ 				upcall.portid =
+ 				  ovs_dp_get_upcall_portid(dp,
 diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-index 0454311377fb..67bc2b0be82f 100644
+index 67bc2b0be82f..579a707bc11b 100644
 --- a/net/openvswitch/datapath.c
 +++ b/net/openvswitch/datapath.c
-@@ -1712,6 +1712,31 @@ static struct datapath *lookup_datapath(struct net *net,
- 	return dp ? dp : ERR_PTR(-ENODEV);
- }
+@@ -269,7 +269,8 @@ void ovs_dp_process_packet(struct sk_buff *skb, struct sw_flow_key *key)
  
-+/* Called with ovs_mutex. Keeps the recirc sharing reference in sync. */
-+static void ovs_dp_set_user_features(struct datapath *dp, u32 features)
-+{
-+	bool now, was;
-+	u32 previous;
-+
-+	previous = dp->user_features;
-+	now = features & OVS_DP_F_TC_RECIRC_SHARING;
-+	was = previous & OVS_DP_F_TC_RECIRC_SHARING;
-+
-+	WRITE_ONCE(dp->user_features, features);
-+
-+	if (now && !was)
-+		tc_skb_ext_tc_enable();
-+	else if (!now && was)
-+		tc_skb_ext_tc_disable();
-+}
-+
-+static void ovs_dp_clear_recirc_sharing(struct datapath *dp)
-+{
-+	u32 features = dp->user_features;
-+
-+	ovs_dp_set_user_features(dp, features & ~OVS_DP_F_TC_RECIRC_SHARING);
-+}
-+
- static void ovs_dp_reset_user_features(struct sk_buff *skb,
- 				       struct genl_info *info)
- {
-@@ -1724,7 +1749,7 @@ static void ovs_dp_reset_user_features(struct sk_buff *skb,
+ 		if (OVS_CB(skb)->upcall_pid)
+ 			upcall.portid = OVS_CB(skb)->upcall_pid;
+-		else if (dp->user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
++		else if (READ_ONCE(dp->user_features) &
++			 OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
+ 			upcall.portid =
+ 			    ovs_dp_get_upcall_portid(dp, smp_processor_id());
+ 		else
+diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
+index 7a7afaeceee5..beae706212ab 100644
+--- a/net/openvswitch/datapath.h
++++ b/net/openvswitch/datapath.h
+@@ -76,7 +76,11 @@ struct dp_nlsk_pids {
+  * ovs_mutex and RCU.
+  * @stats_percpu: Per-CPU datapath statistics.
+  * @net: Reference to net namespace.
+- * @user_features: Bitmap of enabled %OVS_DP_F_* features.
++ * @user_features: Bitmap of enabled %OVS_DP_F_* features. Written by
++ * ovs_dp_set_user_features() under ovs_mutex. Readers holding ovs_mutex use
++ * ordinary loads; lockless readers use READ_ONCE(). The
++ * %OVS_DP_F_TC_RECIRC_SHARING bit tracks this datapath's tc skb extension
++ * reference.
+  * @max_headroom: The maximum headroom of all vports in this datapath; it will
+  * be used by all the internal vports in this dp.
+  * @meter_tbl: Meter table.
+diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
+index 04e4df103b26..8e454f191425 100644
+--- a/net/openvswitch/vport.c
++++ b/net/openvswitch/vport.c
+@@ -375,7 +375,7 @@ int ovs_vport_get_upcall_portids(const struct vport *vport,
  
- 	pr_warn("%s: Dropping previously announced user features\n",
- 		ovs_dp_name(dp));
--	dp->user_features = 0;
-+	ovs_dp_set_user_features(dp, 0);
- }
+ 	ids = rcu_dereference_ovsl(vport->upcall_portids);
  
- static int ovs_dp_set_upcall_portids(struct datapath *dp,
-@@ -1781,7 +1806,7 @@ u32 ovs_dp_get_upcall_portid(const struct datapath *dp, uint32_t cpu_id)
- 
- static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
- {
--	u32 user_features = 0, old_features = dp->user_features;
-+	u32 user_features = 0;
- 	int err;
- 
- 	if (a[OVS_DP_ATTR_USER_FEATURES]) {
-@@ -1809,9 +1834,7 @@ static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
- 			return err;
- 	}
- 
--	dp->user_features = user_features;
--
--	if (dp->user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU &&
-+	if (user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU &&
- 	    a[OVS_DP_ATTR_PER_CPU_PIDS]) {
- 		/* Upcall Netlink Port IDs have been updated */
- 		err = ovs_dp_set_upcall_portids(dp,
-@@ -1820,12 +1843,7 @@ static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
- 			return err;
- 	}
- 
--	if ((dp->user_features & OVS_DP_F_TC_RECIRC_SHARING) &&
--	    !(old_features & OVS_DP_F_TC_RECIRC_SHARING))
--		tc_skb_ext_tc_enable();
--	else if (!(dp->user_features & OVS_DP_F_TC_RECIRC_SHARING) &&
--		 (old_features & OVS_DP_F_TC_RECIRC_SHARING))
--		tc_skb_ext_tc_disable();
-+	ovs_dp_set_user_features(dp, user_features);
- 
- 	return 0;
- }
-@@ -1947,6 +1965,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
- err_destroy_portids:
- 	kfree(rcu_dereference_raw(dp->upcall_portids));
- err_unlock_and_destroy_meters:
-+	ovs_dp_clear_recirc_sharing(dp);
- 	ovs_unlock();
- 	ovs_meters_exit(dp);
- err_destroy_ports:
-@@ -1969,8 +1988,10 @@ static void __dp_destroy(struct datapath *dp)
- 	struct flow_table *table = &dp->table;
- 	int i;
- 
--	if (dp->user_features & OVS_DP_F_TC_RECIRC_SHARING)
--		tc_skb_ext_tc_disable();
-+	/* Clear only the recirc bit: the datapath is still on the list with
-+	 * its ports attached, and an upcall can still read other bits.
-+	 */
-+	ovs_dp_clear_recirc_sharing(dp);
- 
- 	for (i = 0; i < DP_VPORT_HASH_BUCKETS; i++) {
- 		struct vport *vport;
+-	if (vport->dp->user_features & OVS_DP_F_VPORT_PIDS)
++	if (READ_ONCE(vport->dp->user_features) & OVS_DP_F_VPORT_PIDS)
+ 		return nla_put(skb, OVS_VPORT_ATTR_UPCALL_PID,
+ 			       ids->n_ids * sizeof(u32), (void *)ids->ids);
+ 	else
 -- 
 2.56.1
 
