@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130724;
-	b=1PKN06ao9lHD7EPrqSERDwu/pJie0Yp3mflpuv9S5/6ampUbJChrVr/JgWd62vueAfxS
-	 6vlWFDkTvQK1HS95p5InX93qwcAcNy82gJ9weN6kAmshb0jW5INPqrehCMbBNJUM9cXo5
-	 RjAYxPgwmvUEtNGDk7rbPPULW4IxRCBdNOjZJ42x2JIZ67OMT/p8iQ15H+u81nTJXDCaQ
-	 7mBkxhNq4lFKnKMBbA+IyhdEK/cGDT+DFG2DFLTEUmK83FlowZwVv8uojvLl1lhKEDfNB
-	 4MEoMTrFH3oSS2VsBQZBedsjSILT78ls+h+KEU8lp9HRDV43cCr6ZX4a/IOI6NoeKoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130724;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KbgON00epjsdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=;
-	b=LhuwfBLaeIciC5p9UtelCbDYilrcX1Du5oZY55pmG62Dfn543Uz1TNOcmX86gSJlMvqQ
-	 FlEfRP7ix9bTc2iHvemZpbof8cSzYNtdyhg2OUnNrxtx1P0ddDbx3SVVvBHQbhhInJX9n
-	 Wb/Sw6FivspQ2atl6Y5jI/mHxvB1K+jMnxz/K0VEISViZ9wCMYoq7abnOgLz3C+nFj9NR
-	 qCcKu2cDIt5GkYpISrO8WlQa2ZorOq3w+clJwTR3GLQoThLiN7neO28mSKVW+yH9E3ZUk
-	 tpQoa+cdSNZYxX2d2/2qmSu0aMpggzoVgDpYNxilYNp+mZGsIWejJQoQXdBu0/2YFsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buaa.edu.cn;
-	spf=pass smtp.mailfrom=buaa.edu.cn;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E120606A31A;
-	Thu, 24 Dec 2026 16:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E120606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=buaa.edu.cn; s=buaa; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=KbgON00epj
-	sdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=; b=fUwwz0kYn0pop4tCdXwo4MFRIx
-	/glPvn/HHANLxzF56yrjSxsJf7ljC/fAHBW5BL8p5hj45qQkitojVqh2O5AYqpyL
-	N1vv+kxU+TowKbwUDkqoYxKdOJPjyMf4vrusOl6MZPEC0nZms5wUWQgiHKoLwRgG
-	aBLoDh/gfR44pVx3w=
-Received: from avagnes-System-Product-Name.tail61c097.ts.net (unknown [10.134.99.1])
-	by coremail-app2 (Coremail) with SMTP id Nyz+CgDXAOAKTC1raA8cAA--.35661S2;
-	Fri, 25 Dec 2026 00:44:58 +0800 (CST)
-From: Weibin Lin <linwb@buaa.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Qingfang Deng <qingfang.deng@linux.dev>,
-	linux-ppp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Weibin Lin <linwb@buaa.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] ppp: validate MRU value in PPPIOCSMRU
-Date: Fri, 25 Dec 2026 00:44:55 +0800
-Message-ID: <20261224164455.186624-1-linwb@buaa.edu.cn>
-X-Mailer: git-send-email 2.43.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798130739;
+	b=PYLvuuE5ZYYMdC8KDG0NwpDKOy4H5x4UOEvUQSbXaT/mmef6qU8EULWlxFCs/n5vUVgU
+	 mo3FTctgFpQmDnbz65zNzvZRsXaLtYzfZKvKJQRibWKfHm4H4syrV3gXdF2HlPCodJRqk
+	 6b/q186fPLBqOKH3b26RjpITZZe4pkHT5P5ykae0tOmCD77OGhcdc5EmJjHLp2af4PaLp
+	 R1WWwJuUvNs/fo+2zCe/LQkdQPBaeB93vbxbZcicrLi8qr0/u+ok+umSTBonZyhhghBIk
+	 n8u6lVwaImdXsCuKbHB64KsjN/R71r9AqtZdNOENJgAghkhptOjq9O+d3y2RQRs2mxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130739;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ueMvDexkAw5X3IVej6gWpNzzJlvXizacPdheVZ9lRtY=;
+	b=3przh5bBByKPq5sSHhNvoPDQCRNOcsMzuwRTOPtOm3fVPnvTcrwg1pzR3+sBEw+xLNCv
+	 aqbmsuAhh7n/3uGeHoWI2ifmUOsRflhRSsoUeQxQFWyFRjeK2rMNSjAh26BMrVZlxnDio
+	 5WyDMAkqMawijo9UFidjJ/+LMuMyrvQlZEvN+a4gYufcDdAKOqEq/xiK2nJiUlymKMUFk
+	 UcNgUw+BXL6ORVShZbdNmZOIWbejl1tVBg+61vnN31vSTAh00dmJ6zAM06PbfeUA64IAs
+	 b0fx9lRbTlRoitpMeZLi428leI8FnJceuSpvA7AP17QmCssu0b6Hk68/Z6OvifOjMKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ULai2q58;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.4
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010004.outbound.protection.outlook.com [52.103.66.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A936606A31A;
+	Thu, 24 Dec 2026 16:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A936606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ULai2q58
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FT1OkmVzy6y9oN8RCqDIOv9hVlWyxEYePnbZ7XzMB0OTPq0N0AmZrpxHVI2Ag7LrPVe+adJQBSVD6wBJM01R1uc9mvraGLNLhcFJaABUdf0iLHyR6eSoskTx+5JsctZrexLcJnV3cYtp76MH6l0LzIJ/sr8pXvEZ4WidbmafmXI6039qf1buV4dZN87AmCmvsFdEg3fF9dD5C/Bd2yGOUlvO+y3a81kehGv2pMS6i4Z8LPNcVuFKw6JDv0sshIM4Y8M5+hieJAaamDsSbWTb6dnbhES68T+6Q907ODf+jDDHNFjqJj1TzeiosK/2+dTpWKU6u4+8BaDp+aIgGcaqkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ueMvDexkAw5X3IVej6gWpNzzJlvXizacPdheVZ9lRtY=;
+ b=FVrLYOiGbvLsCy6eUCdDClSFTmNhX/KHQQOKug8V5JG5EXg/oGVqs2CKxjhGUU8iGC+0sH2cOCXcMHWvPBsuUfUuBBEifIcmK3WonlE3bnfd1u38FCB6wkDu9rk36svI1ZTMH3QWfYMiBjkuKUE7E2I0nG5pFv4cuYr0OYGNac0MB0YH9zGjWNFIf4KgJKkXDdA9M7rvVG3s17lwN+fmjN+u1rrZluHLkOAJn66N4TJSuy0pl89A93b2eEJYm3jrS0RYl6mhiEgw0dPzk0TBzsmYfiZPnfpiATDGVPo8cmfqv4bIpwicCs/k6toUJUjbRAf//ZqIyRWM8wqHWxqLlw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ueMvDexkAw5X3IVej6gWpNzzJlvXizacPdheVZ9lRtY=;
+ b=ULai2q58SVTAm5/taLcXHKZQkHS4lqGoT/DRiIJTxw+FIXXFqkCdh9bJiB6QFT3vsGS5sDiT7Bf62dJELN6wxUtaS+ITM2K2eggE4K9lwqNPfz20/BLEzgXYS9b2104QrwjRBakOwpDrLM162O9V2QzvEeWOCMbLQEZqQ0O2IbZ0v05IQdOmdyK+Psk77nJJ7fteujmX2TrflOgEbd5DffQ0cRk39viI3gyd2rM9bwbnITEJlsplFcKYjlIRu76sMmf3suzBHDJEauXQggHENXKHmZtcUILwHITdinZ7Qr/ljFUd7ZO582ZuILdDbCJshHMqhns9GDVjKhe2VyM4EA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY4PR01MB646497.jpnprd01.prod.outlook.com (2603:1096:403:703::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 24 Dec
+ 2026 16:45:33 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.011; Thu, 24 Dec 2026
+ 16:45:33 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH] virtio-net: remove redundant ctx array in virtnet_find_vqs()
+Message-ID:
+ <OS3PR01MB10251B7384185B2849EBA61DCE726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <wangsinggg@126.com>
+Cc: <mst@redhat.com>, <jasowang@redhat.com>, 
+	<xuanzhuo@linux.alibaba.com>, <eperezma@redhat.com>, 
+	<andrew%2Bnetdev@lunn.ch>, <davem@davemloft.net>, 
+	<edumazet@google.com>, <kuba@kernel.org>, 
+	<pabeni@redhat.com>, <netdev@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
+	<wangsong01@kylinos.cn>
+In-Reply-To: <20261224123306.848057-1-wangsinggg@126.com>
+References: <20261224123306.848057-1-wangsinggg@126.com>
+Date: Thu, 24 Dec 2026 16:45:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: SE2P216CA0063.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:118::12) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <7713e97f-27e2-4c1a-a259-108523ecff54@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,121 +101,167 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Nyz+CgDXAOAKTC1raA8cAA--.35661S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFyDKr1DKFyfCr4xZr1fJFb_yoWrCrW7pF
-	W0ka4Svr1kJr4Uta9rJa1kWFyFqws7JrW7KFWSy348Z3WY9ryrW34F9FWYvF4qgFWxWw1a
-	vrZxu3sxZFZ0vaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkq1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kE
-	wVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x
-	0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF
-	7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
-	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
-	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFI
-	xGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCj
-	z48v1sIEY20_Aw1UJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JV
-	WxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VU1a9aPUUUUU==
-X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY4PR01MB646497:EE_
+X-MS-Office365-Filtering-Correlation-Id: e967732e-14e0-4f19-677b-08df61dd538b
+X-MS-Exchange-SLBlob-MailProps:
+	Cq7lScuPrnrlC5lHdFGci+YUsdS3F/CIpNG7O4zrHxgRJ3ysUTfiNPyAyi9yNtOlH/NnpPxG44JtPVr6SY/dcVOYOaIwPS51JVWTKcyRk2/gmmO578tikbNrzgHVCufq8WcU7Tw7Ehxl4aHqv9L56/MBMwG7e0TtW6d/B1OA9Gexitd3WMozoLbXBY52xAccFp2XWg4UszS2nIBV7lzijhDTYzcp5jBA8/wWp3A1PAIqZlWFiUMZKkVswIeb7lXRax1vsfTYFER/gfY4MGOolprFzAgea78Tt+ylaXFCInI9IgXUvX1Dkgvvcp57jHCdmoSbx8OLeLiTQZK2f6c9WJhgH1/GasTZXxaAkVoLT2OPPunu8lUqYfqq4ynHbCh0Nf/Tu7ch9OpYJG7944kiHLRBW6Rg5krvIDlK5yfEHGPbTu0ABH9NUmHqdiI7CuOHCv7xylOBnibnedXWq5Pzr8VAeJ97uBepqFKKeoN2XKi4K2iI19PiPele2Etut/1/Iv8uDc4FPqxnM2j4ueUILc1r+BdWhNzS2+zNnh012WQqe8DD2ehxS67xKDW7z6NyV8ro8fblYikk7z1M6v6T9JK7dTW5d/SC2Fvd5+IIUSIH244Wyg51pUfW+jytccHsIBA/7ELexRId4Knhr0bO7n77JHh6JZla9WHsHAqXIlsFQv2rC6VBy05nZAKLHbBlj7WI09NLbfmFZAS1boEixcIWmfb8mf7ha7qQJxiPApwhQtqaR2kKzE4PGekmk4WETqpewzjAmT0=
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|25010399006|24121999003|8060799015|19110799012|4140399003|23021999003|5072599009|55001999006|25031999004|6090799003|22091999003|41001999006|15080799012|24021099003|261223233016899003|52005399003|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?WEpWSWNGdU5IdWF1RUZpU04vcUdOOEt1L3JYVnZoRWVRTTlKMWFlY3N6amFN?=
+ =?utf-8?B?UEV6dWRDSWowOG9NWktEOXJVNW1zUFdKdENoOEwyOW5HUitTZnlrNjlUc05Y?=
+ =?utf-8?B?ZWZIZitKZGQvNjZVWDFNeGQvZHBiWks4Um4vTEhLTWoyUlc3akZwaGQrazdo?=
+ =?utf-8?B?eVNuZi9GcFNPQ1lTVjlFcWlmb011MktEVjJhMVQ2RllEcFVYUjRLditDNUJS?=
+ =?utf-8?B?TG5RNXdYT2hiR0VQVUk4ZUdoNWppem1qeENCYnVBZHU0WElHclJkOFIvWHhx?=
+ =?utf-8?B?TVJRc21BdGcvdE5TbG5NK29FdExsQTRGbGs2NGlEZVhiSHVYTGRLQ1NCRVJP?=
+ =?utf-8?B?dnp1YUZnTHdaN3JRdm1rREJNSGpnLzFiaHZjWGRldzZwVWFabEpNU3huVDFi?=
+ =?utf-8?B?akxCK2ZCV0p3blA4T0NWMHJ3bmxxM0lVVG9aeW9PRWh0RDN6cGRmODJCeDh5?=
+ =?utf-8?B?TnlGc2YxVWtEdVF4WjZ1RWFiN21IdHYyOTAvRHF5NjEwVVppQnF4WDdaM1FQ?=
+ =?utf-8?B?aEtQN05IWmp6bVMzSUxPN08zS21OZU9BYkVUQWdRMGNDZE5BcEZXY2c5cXc4?=
+ =?utf-8?B?K2gxdFhlMkh2QkNHMGF0STdNaWUvdXQ2bjhMVmZPVXFCdnRSYVN2Ukh0V2lv?=
+ =?utf-8?B?UXZOcElmazM0OFphRFZ4UFB1Q1ZUeVN2WlFSL2pwZGI3VGJtekE2a2ZDS09K?=
+ =?utf-8?B?eUFzamdHSTBmMUc0MjJXNFpLbmhtdDZoelBMbjZrY1RHN3ErTlJGMC90VzRI?=
+ =?utf-8?B?TitMeW9MSUtyR2VGVEJocTJuR0RQTHpqTzV4VmZkTGdXeTlCWlFXZ1RKNkFP?=
+ =?utf-8?B?Z3BSWmtCa2ZtaHZvWW1scTRJcEhIL2ZmYXZSOSs4dnNPZUFzMUFsNWRrVTZJ?=
+ =?utf-8?B?aEtSeXU0bkE1TitKRko1TjdoZTNhTnVIM3Z5K2RyVC9tYUlMVE8yTGhlcGZ2?=
+ =?utf-8?B?ODhic0dKcEdMOENTNHFNcDh5TFZTeGhVRVNnYXdlZmcvdlBlLzdDS2tzbS9R?=
+ =?utf-8?B?Qk82a0ZkeDJBS084T0xFUFcrR3NqUU1US1RaRVFpSFpoOGdJNUs1WGd2MG1j?=
+ =?utf-8?B?YU4xUnpzSUYzTEFwVE8wdHoySU5wSDF0YWlNZjRDR1pGZjdWMUw3cElkTHZG?=
+ =?utf-8?B?Rm5pRlJycVlmaXZCWXZFUlc3SU9kUHI3OVBOQmRNMmFtbjhreGwrdCttczgr?=
+ =?utf-8?B?RzM4U0R3NWFmS2R0ZWpYeEhnYWRRYitkN2liYlphMUVXYURXclMxY3FMSE9J?=
+ =?utf-8?B?M054d1l2Q0d2eGUzMnpXcXFraTAxZEs4OE80clgyVy8wZGE5MnNMNW9lWUYw?=
+ =?utf-8?B?UnRqMEV1Tng0M3FsSWJPUUdCTlpOOWpGcUl0RFkxT0RxVFg3RlNyckZGWUp4?=
+ =?utf-8?B?ZC9VNjNCMDluNzI2U2FZODg2ZEYvMDBLNzJ4WjgwQTZDQ2hEc2xrZzRDVW1J?=
+ =?utf-8?B?MENxU1krTzVLYUNGdW1Hd0wrQ0ZzN2ZGL3Z4SDZoaGNhMjV2N3RORktCdkhS?=
+ =?utf-8?Q?Be5vd4uFuESohlUSbKAY3iy14pG?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?M0ZYRHU3L0I3TUhaeGNROGtxaXpiTjVsZmUzUi9iT2FSNStnRVpHQVJIakUv?=
+ =?utf-8?B?K3c3azNxZUZpNUtuRk1wR0RHUE56bE9NSzdGM3RFdVIvb0R0djdxclU5dG4w?=
+ =?utf-8?B?Vm41K05MMjZwdHVPMlAvN3A3aW01cFB6TTVXeXlFQmd4UFpieCtUZ2FHNjBH?=
+ =?utf-8?B?b0hkeTZFdExZcnRadG14SnBtUTZwcnhoVGQ5TmU4Zm8wSjJIUjZxd0JOb2tC?=
+ =?utf-8?B?QU9xdGUwbkxNNnhiczRWVE0wZElxbDJSY29DRE11d2YrT09xUDI1cWhNcTlB?=
+ =?utf-8?B?NjJtaGFhOGlTa01xNHl2YnFZSktzbUtQMDQ3WUFVMkRMTkQ0WWxWOEhjZUdF?=
+ =?utf-8?B?cDlUbkovenE3bU41bUdXTUNWeUFockMzNXhGSUsxRWVpaWUwYWo3MklxNXVu?=
+ =?utf-8?B?RFJhMHA3RlY0ZkZuTHBQblgrbEJJYkRkMTRGVmx0clhMUUExMTFpdWpJbUYz?=
+ =?utf-8?B?NEpPRE1IOGh5SUdMUnp6dUk1Nkt0UXBYcVI5Qk9wQ1VLeHBrejlNSU5rUjMz?=
+ =?utf-8?B?ZEZXMW9IKzFhMlA2OU5acjR0OXNUd3YxTTBJTG8xaGRvdXUzV082OCttTVkx?=
+ =?utf-8?B?VS9lYldleWVkQ21TOS9LbU4wNE0vdFpLc2RLUTB6VnUra2x5Z3N1L0hKTHhi?=
+ =?utf-8?B?aUlTdi94eWdjaEtBUVFtbzE2dVdGZUdnOWRPNmpRUFJURG4rOS9VU0RxdXJT?=
+ =?utf-8?B?Q29BWVAxZk93Tm1ZbXlHL2poT21pYTFhOTE4VjN6eTVZY1JZeGdEeWp6WmJR?=
+ =?utf-8?B?dWxiV0FlYXorNGpCeDBaYmVrWWlOdmZnbm5mTVZHb0pvZXJIVXFVQy9zcXIr?=
+ =?utf-8?B?czBtUHgySjREd3ZyTmQ3U29LMnAxT1hGRkkrUm9IZlJlNGg3T2E0MDR3U2lr?=
+ =?utf-8?B?RmxDZDF3S1RQTGJKaU9oenh3M2pTby82Tko3OUJqbjVHbGx2dW9Jb2Uwbk5j?=
+ =?utf-8?B?ckt2MnZsUHQ2d2dKQlVLM0w4QXMwOGxtVGs2SUl5N3cyMmEza3IzQUNNNnFR?=
+ =?utf-8?B?ZVc1VC9hVXF4MEVXdGZjUExXNFF4MWE2NHpHTG40dXdXNVloTUpMeWIzNExr?=
+ =?utf-8?B?eWZWdW9ZQzIwY24vY0dzNmVaN1NBT0JzZXhpK2x2aS9vZzZpb2NMNXppa2Fv?=
+ =?utf-8?B?ZC9zWE1ySFZWcUhwY2dnSVJSK0EraXdURXN5VVdqVjAvZHRhNExjaHRyc1l4?=
+ =?utf-8?B?U2dRQ25paWJsWEZsdDJtUlRqSnVHT2FEYlltYThmVGZoQm5kZ1hGLzEyRm83?=
+ =?utf-8?B?eFdueXl1ekQwNzFRaUduUVo5SWc5aC8wSitKWHVTZ0VEMkJ5V3EvTnRKalRn?=
+ =?utf-8?B?c1o2cEQ1OHErVzVPN1l3dWQvTkphak9Jb3BabmJKTm5jNHZNVXdjMHhxSjBT?=
+ =?utf-8?B?M1RadUtKUGtPRHJKd0dnalNnV205V3VBUjhjZWlDVGlYMDdHL1pFalZINkdI?=
+ =?utf-8?B?NFUrQW1jVFBuTzhQc2duRHFRMUhLdlJCMHY1ZnU3MEpSbUxmUXM3TW4vRUQz?=
+ =?utf-8?B?VE5ZNnEwZ0lQRWwwMmFxQlVBdEtqeFlPblo4YkIzSjAxZHVQbDVJZlRzTlNn?=
+ =?utf-8?B?c0trejJtSGxFTExwd0JvUTBua3JURStsd01xNjczSm5lWVFnTE9mYi9JcWZj?=
+ =?utf-8?B?UWZ2MWZWSGNMdFBadjdycUJSRU1GU2VPQzJOMndoNjgzbTN5MEVzREFxajlY?=
+ =?utf-8?B?OUllQ1J4SlkzRUk2OWxLTmZIYzZIUXZma3Nnb1UvWFdRVUN3dWxkOTFDMXM1?=
+ =?utf-8?B?RkJEYXliQkQ4bDhFb0hVSXcxRFVrTWlGQVVUVzVhWCs3a0c3VmJwMFdmOWM3?=
+ =?utf-8?B?MkR5MGxlSVN5Y2huZWFjbE9UOGZwVkF6WDBxQWhZSmxEK3g1MVg5SXhnSDh5?=
+ =?utf-8?B?dVo4N3ZzN1ZIaEl0TW5tSG1XUGZuek9iMTlFbFhpV09KNitHSTRSWlVtT1l3?=
+ =?utf-8?Q?eMD0yqhOjUcjvAcp6zsBf6IH3vFS9Fj+?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: e967732e-14e0-4f19-677b-08df61dd538b
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 16:45:33.0398
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB646497
 
-PPPIOCSMRU in ppp_ioctl() stores the user-supplied signed integer val
-into ppp->mru without any bounds checking.
+> From: wangsong <wangsong01@kylinos.cn>
+>
+> The ctx array is never populated or read element-wise; it is only
+> used as a non-NULL flag to decide whether to set vqs_info[].ctx for
+> the RX queues. This is a leftover from the old find_vqs API which
+> took a per-queue ctx array.
+>
+> Replace it with a stack bool to remove the pointless allocation, its
+> -ENOMEM failure path and the err_ctx label.
+>
+> No functional change intended.
+>
+> Signed-off-by: wangsong <wangsong01@kylinos.cn>
+> ---
+>  drivers/net/virtio_net.c | 13 ++-----------
+>  1 file changed, 2 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index f4adcfee7..2b79dc06b 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6409,7 +6409,7 @@ static int virtnet_find_vqs(struct virtnet_info *vi=
+)
+>  	struct virtqueue **vqs;
+>  	int ret =3D -ENOMEM;
+>  	int total_vqs;
+> -	bool *ctx;
+> +	bool use_ctx =3D vi->mergeable_rx_bufs || !vi->big_packets;
 
-When ppp->mru is negative (for example, -1), ppp_decompress_frame()
-computes obuff_size = ppp->mru + PPP_HDRLEN (3 bytes), allocates a tiny
-skb via dev_alloc_skb(3), and passes obuff_size as osize to
-ppp->rcomp->decompress(). In z_decompress()
-(drivers/net/ppp/ppp_deflate.c), osize is not checked against
-PPP_HDRLEN: after writing the 4-byte PPP header, state->strm.avail_out
-= osize - PPP_HDRLEN underflows the unsigned int to UINT_MAX
-(0xffffffff), allowing zlib_inflate() to write attacker-controlled
-decompressed data past the end of the skb's skbuff_small_head slab
-object:
+The code looks a bit odd;
 
-  BUG: KASAN: slab-out-of-bounds in zlib_inflate+0x468d/0x5e60
-  Write of size 1 at addr ffff88800b379480 by task ksoftirqd/0/15
-  Call Trace:
-   zlib_inflate+0x468d/0x5e60
-   z_decompress+0x2f5/0x900
-   ppp_input+0x1bbb/0x2a80
-   ppp_async_process+0x2a/0xe0
-   tasklet_action_common+0x235/0x3b0
+local variables are ordered from longest to shortest, right?
 
-Similarly, an excessively large val (> U16_MAX) can trigger oversized
-dev_alloc_skb() allocations or signed integer overflow in
-ppp->mru + PPP_HDRLEN + 1, mirroring the issues previously fixed in
-ppp_sync_ioctl() (commit c0a2a1b0d631 ("ppp: limit MRU to 64K")) and
-ppp_async_ioctl() (commit cb88cb53badb ("ppp_async: limit MRU to 64K")).
+>  	u16 i;
+>=20
+>  	/* We expect 1 RX virtqueue followed by 1 TX virtqueue, followed by
+> @@ -6426,13 +6426,6 @@ static int virtnet_find_vqs(struct virtnet_info *v=
+i)
+>  	vqs_info =3D kzalloc_objs(*vqs_info, total_vqs);
+>  	if (!vqs_info)
+>  		goto err_vqs_info;
+> -	if (vi->mergeable_rx_bufs || !vi->big_packets) {
+> -		ctx =3D kzalloc_objs(*ctx, total_vqs);
+> -		if (!ctx)
+> -			goto err_ctx;
+> -	} else {
+> -		ctx =3D NULL;
+> -	}
+>=20
+>  	/* Parameters for control virtqueue, if any */
+>  	if (vi->has_cvq) {
+> @@ -6447,7 +6440,7 @@ static int virtnet_find_vqs(struct virtnet_info *vi=
+)
+>  		sprintf(vi->sq[i].name, "output.%u", i);
+>  		vqs_info[rxq2vq(i)].name =3D vi->rq[i].name;
+>  		vqs_info[txq2vq(i)].name =3D vi->sq[i].name;
+> -		if (ctx)
+> +		if (use_ctx)
+>  			vqs_info[rxq2vq(i)].ctx =3D true;
+can we modify it like this ?
 
-Reject non-positive or > U16_MAX values in ppp_ioctl(PPPIOCSMRU) with
--EINVAL, and guard against osize < PPP_HDRLEN in z_decompress() as
-defense-in-depth.
+vqs_info[rxq2vq(i)].ctx =3D vi->mergeable_rx_bufs || !vi->big_packets;
 
-This issue was discovered during research on LLM-based vulnerability
-detection, manually reviewed, and dynamically reproduced with a
-standalone C reproducer in QEMU/KVM with KASAN and lockdep enabled.
-Triggering requires CONFIG_PPP=y, CONFIG_PPP_DEFLATE=y, and access to
-/dev/ppp with CAP_NET_ADMIN in the target network namespace. The tested
-C reproducer is available privately upon maintainer request.
+This doesn't even require local var :)
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Weibin Lin <linwb@buaa.edu.cn>
----
-Changes in v2:
-- Drop patch 2/2 (SIOCGPPPCSTATS) as suggested by Qingfang Deng since it
-  is already addressed by Jiayi Zhang's pending patch:
-  https://lore.kernel.org/netdev/20261217090528.3993062-2-zhangjiayi1014@gmail.com/
-- Resend patch 1/2 (PPPIOCSMRU) standalone rebased on latest net/main.
-- Include the discovery method in the commit message as requested by NIPA.
-- Link to v1: https://lore.kernel.org/netdev/20261223143831.1180197-1-linwb@buaa.edu.cn/
-
-Notes for reviewers:
-- Tested in QEMU/KVM (x86_64) with CONFIG_PPP=y, CONFIG_PPP_ASYNC=y,
-  CONFIG_PPP_DEFLATE=y, CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y:
-  * Before patch: deterministic KASAN slab-out-of-bounds write in
-    zlib_inflate (and without panic_on_warn, overwrites skb_shared_info
-    and crashes in net_zcopy_complete with RSI/RBP=0x4141414141414141).
-  * After patch: builds with 0 warnings; PPPIOCSMRU(-1) returns -EINVAL
-    cleanly with no KASAN or lockdep warnings.
-
- drivers/net/ppp/ppp_deflate.c | 3 +++
- drivers/net/ppp/ppp_generic.c | 4 ++++
- 2 files changed, 7 insertions(+)
-
-diff --git a/drivers/net/ppp/ppp_deflate.c b/drivers/net/ppp/ppp_deflate.c
-index d6d5e656b3f4..887613bfc74d 100644
---- a/drivers/net/ppp/ppp_deflate.c
-+++ b/drivers/net/ppp/ppp_deflate.c
-@@ -421,6 +421,9 @@ static int z_decompress(void *arg, unsigned char *ibuf, int isize,
- 		return DECOMP_ERROR;
- 	}
- 
-+	if (osize < PPP_HDRLEN)
-+		return DECOMP_ERROR;
-+
- 	/* Check the sequence number. */
- 	seq = get_unaligned_be16(ibuf + PPP_HDRLEN);
- 	if (seq != (state->seqno & 0xffff)) {
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index bf8885314465..75e8bcef5e5b 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -808,6 +808,10 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	case PPPIOCSMRU:
- 		if (get_user(val, p))
- 			break;
-+		if (val <= 0 || val > U16_MAX) {
-+			err = -EINVAL;
-+			break;
-+		}
- 		ppp_recv_lock(ppp);
- 		ppp->mru = val;
- 		ppp_recv_unlock(ppp);
-
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
--- 
-2.43.0
-
+Reviewed-by: Jiaming <fan.jiaming@hotmail.com>
+>  	}
+>=20
+> @@ -6469,8 +6462,6 @@ static int virtnet_find_vqs(struct virtnet_info *vi=
+)
+>  	/* run here: ret =3D=3D 0. */
+>=20
+>  err_find:
+> -	kfree(ctx);
+> -err_ctx:
+>  	kfree(vqs_info);
+>  err_vqs_info:
+>  	kfree(vqs);
+> --
+> 2.25.1
+>
+>
