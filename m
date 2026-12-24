@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112825;
-	b=EkUjUjHxFWpCUaMYb5YpuMhkgAML7L+/v+JkE1rCGbFYSvsPWGrjr658Px+Ka/ydZg1P
-	 YDlgPwpiATxkGm314Gldxe0OHhAgRr0pV35GXLJC+EPDT/xNYI9LT04p2v7z0mBKozYhk
-	 JIXs/+MgHjKpYOGgL1PmdntFkTCVz4VBVxlIV1XL2T5IGMVt0o39MNUJCvsx21UquzhJp
-	 jhAI5s6dD6I/My7udRNYziLJ6LNlsyETnTVXjVmnj/3OdOtvxWD5CcUeazx+Q74V/wCa+
-	 Ulprzux72Mv40DfzdUjmlXwnZkOwKgpZFqM199voY6x4AjvIj6M9AsbKkaXUt/upsbg==
+	t=1798113350;
+	b=PcartejRUzhyJtV2xPyFCdIrV46BSdDfERN02RvtRtTPCeuIPqgEE84OyKxvaCjSa8/U
+	 ZehuVKe3BWiU2dcmuYIAmCGcdNohczwcR4rSl06VhB3GxE1JQq9Jn4m/mF5HisnFpJaLc
+	 txD8UD0A6N9+SoHnqpjKWGH5B4L+Nn2tC20o21ZivhNklBk/AMNqGbbw/kRNunQbAo5NY
+	 2tHv9ScmmceZWdHwBHGuuhQuDeLEPD5r1ZTwVjSICF3viKdF5W2BYAVBA3lIrTHVlgED/
+	 QeyxyjwZ7IdM3gtm7OKj0Y9VqNuIxx9yN6djXIAYjzYdZszDq2GifHExy5I5nhgmI+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112825;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J3+5G3loGcjK1PoZ8M+mCnRatMv27pVTuzRrHzR9l4A=;
-	b=to2EnHiLIxzxh7jXY7bWQiEucjwlWBHj0wcWLi1qw+id7NY9XlekexQESIAlsuZ8yso8
-	 S2rNRbOugNI7HycA5fJTXueTpGx8TkScaOHixrSNvdRuCsDOM5dGSuf8lz1n7JmC/LmCv
-	 mnzjxI8nCnacdrL5kROx/aEZJ7gT6DvA9jCKcaWEgDQZLdo+jEpit8oY8ksw4pVH2317x
-	 od7dofy9vripgzSf6fgm4BwshEaNCEoWvCUKUc7zpI9UsG+Et8NbO1zr2rO9thouR9tt/
-	 +ceP1AAnz8L4KvDtbCNWTThEw4ZB07qw40+L8+dxpbBqY6GFDNsNTeo7AFwj7ky3w2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113350;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ViS0K4jkNhYCeZXZdFMbN1oLdmjTnnhzUtNCSbAD3P4=;
+	b=2z3+95uyjONqj74i/jf2GszDvyeBtZrFvdLAaESwU1ATyk0pru/KT7/d6vJiTIL/eKA0
+	 cuj66oCG8g7QeLblBMLuDibaT3JvhxHXe1CC3orDTKcvDqr9dzjLk3j2JtJWLYQdbfm82
+	 ZQWqAZiD/wBW65pZQY1x389iGpZRpMvxwGOdTmHtEjaCvtzOcc5gUqjVbJRE3dd2XELzZ
+	 z9vyUDuK9IhLpFuREwPnTW1pg/hS1zW3xNwY6DYr2FqskV6Qt0Al5hddc6d5zDqDUyXA1
+	 PlzI4i24Z6HUi9UfhqrAtTIb2WlyxuzLSV3MnzXOPQxugHVx0XgE+07yAwcBMGgC8kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nGPR55LE;
-	arc=none smtp.remote-ip=95.215.58.129
-Received: from out-129.mta1.migadu.com (out-129.mta1.migadu.com [95.215.58.129])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRH2XzFI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43652606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 11:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43652606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0BE606A31A;
+	Thu, 24 Dec 2026 11:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nGPR55LE
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YEdKaSE+G4/76sBXGxwF0e44atUmqr3m8sNcEfNsd3g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798112822; v=1; x=1798717622;
- b=nGPR55LEdrDiz6DAdlG3yOb2hTBaBSXYi/4eLVdqc3qHrJ4PJmm+H3W2gBaWWXVciitHGWfp
- C69Hsg11CF/H9/6V5sU4TL35JurQ8nUXfxpX8htHeq+Wn1q+vyP/66Vz1SI2tFdy0G69XRvoC2z
- Y1j/FvWGhZxoKJ3U9ZuJ6mfI=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7146644fc3fbb07b;
-	Thu, 24 Dec 2026 11:47:02 +0000
-X-Mizu-Trace-ID: 7146644fc3fbb07b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d5b7ac94-934b-4f86-b78f-698f5a859369@linux.dev>
-Date: Thu, 24 Dec 2026 19:46:57 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRH2XzFI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575D61F000D9;
+	Thu, 24 Dec 2026 11:55:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798113349;
+	bh=ViS0K4jkNhYCeZXZdFMbN1oLdmjTnnhzUtNCSbAD3P4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gRH2XzFIB0IlKXn/erMNOonn4USqYUmnLIuXb5fyTmaWGdd8qw3fJB8noPs873KeT
+	 S35LuI6zkmea3jTxcNvaiRuPQQgC8y+jXz9vFhbtsh7Nm/pywp70mbsm7qVGQjmVJ5
+	 gVT9UtoVn8VIwcZgg2MP7bT12aL9V0gNMLNwhG23zgupj9sUAWngil2pJcbggu+J5f
+	 vjjQwPIwfGdphc3k9KfVDMHf4rrNAOmalEyFd+DnTRB0ozIXhA6GTOJ9KvKHY80eVG
+	 DoA6zSAruxuZtUik9JUw/I9uYYKo7A8ef33IDBt8Px1ZGHrxZVsqExxn2k3BYojuyM
+	 sEQlyTLvaboBQ==
+Subject: Re: [PATCH net v3 1/4] vxlan: fix multicast join rollback and
+ group-used checks
+From: netdev-bot+sashiko@kernel.org
+To: luowentao077@gmail.com
+Cc: netdev@vger.kernel.org, jbenc@redhat.com, fmancera@suse.de,
+ guwen@linux.alibaba.com, dust.li@linux.alibaba.com, hangbin.liu@linux.dev,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, kuniyu@google.com,
+ idosch@nvidia.com, razor@blackwall.org, roopa@nvidia.com, aroulin@nvidia.com,
+ petrm@nvidia.com, antonio@openvpn.net, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:55:47 +0000
+Message-ID: <179811334788.179043.2588362689499549910@kernel.org>
+In-Reply-To: <b4ed5625-4af6-429b-93bd-c8e81348b156@gmail.com>
+References: <b4ed5625-4af6-429b-93bd-c8e81348b156@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,118 +67,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: free core-allocated per-cpu stats after
- priv_destructor()
-To: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- netdev@vger.kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>,
- wireguard@lists.zx2c4.com
-References: <20261223102725.383490-1-theodorlarionov@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261223102725.383490-1-theodorlarionov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 12/23/26 6:27 PM, Theodor Arsenij Larionov Trichkine wrote:
-> netdev_run_todo() frees the core-allocated per-cpu stats before calling
-> dev->priv_destructor(). A driver that only quiesces its datapath in the
-> destructor can still update the stats in between.
-> 
-> WireGuard does that since commit db2952dfbdf1 ("wireguard: device:
-> leverage core stats allocator"): the handshake workers and the peer
-> NAPI instances are only stopped in wg_destruct(), so update_rx_stats()
-> can write to the freed per-cpu area. This use-after-free corrupts
-> whatever gets allocated there next, e.g. a fib6 route cache:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000118-0x000000000000011f]
->   RIP: 0010:__fib6_drop_pcpu_from.part.0+0x103/0x310
-> 
-> Free the stats after priv_destructor(). The device is still pinned by
-> the kobject reference dropped at the end of the loop, so this is fine
-> even when the destructor calls free_netdev(). No destructor frees these
-> stats itself.
-> 
-> Fixes: 34d21de99cea ("net: Move {l,t,d}stats allocation to core and convert veth & vrf")
-> Fixes: db2952dfbdf1 ("wireguard: device: leverage core stats allocator")
-> Suggested-by: Paolo Abeni <pabeni@redhat.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-> ---
-> Found with a custom syzkaller-based fuzzer.
-> 
-> v3:
->   - free the stats in the core; the wg_stop() quiesce in v2 left
->     packets on peer->rx_queue after napi_disable()
->   - v2: https://lore.kernel.org/netdev/20261215075220.973519-1-theodorlarionov@gmail.com/
-> v2:
->   - cancel the handshake workers; v1 flushed the freezable workqueue
->     under RTNL
->   - napi_disable()/napi_enable(); napi_synchronize() is a no-op on !SMP
->   - v1: https://lore.kernel.org/netdev/20261209100126.123746-1-theodorlarionov@gmail.com/
-> 
-> Possibly related syzbot reports:
->   general protection fault in __fib6_drop_pcpu_from (6)
->   https://syzkaller.appspot.com/bug?extid=1e7754bbf472315fa1e2
->   general protection fault in __fib6_drop_pcpu_from (7)
->   https://syzkaller.appspot.com/bug?id=2faf8b62933cd4c2221c6e1babc5cc0a2f3c00b5
->   general protection fault in __fib6_drop_pcpu_from (8)
->   https://syzkaller.appspot.com/bug?id=720b4a284d4d0cd43e38c0b918c21038cf8b5b70
->   general protection fault in dst_dev_put (7)
->   https://syzkaller.appspot.com/bug?id=780f554e4d489bd0205400f9fcfcd4f3d7b4e5ea
->   general protection fault in dst_dev_put (8)
->   https://syzkaller.appspot.com/bug?id=ac1d140e92ae45461c3d66eae7bb4df980be0d7b
->   general protection fault in wg_packet_receive
->   https://syzkaller.appspot.com/bug?id=508816a33dbf17dd721533884e51359373912e81
->   general protection fault in wg_packet_send_staged_packets
->   https://syzkaller.appspot.com/bug?extid=74b619ee17a93629f02c
->   general protection fault in get_work_pool (2)
->   https://syzkaller.appspot.com/bug?id=de35c5142a1ab96aa894e0e461a74cff9ea38c5a
->   general protection fault in get_work_pool (3)
->   https://syzkaller.appspot.com/bug?extid=4e0017337d722bcb26a9
-> 
->  net/core/dev.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415ed..2b56dfa5170b 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -12183,9 +12183,9 @@ void netdev_run_todo(void)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] vxlan_multicast_join() in drivers/net/vxlan/vxlan_multicast.c
+  now leaves the default group whenever vxlan_multicast_join_vnigrp()…
+
+--
+
+vxlan: fix multicast join rollback and group-used checks
+
+This patch fixes four bugs in the per-VNI multicast join and rollback
+handling in vxlan_multicast.c. The rollback in
+vxlan_multicast_join_vnigrp() is now guarded by vgood and
+vxlan_group_used(), and vxlan_group_used() now uses the family of the
+group being checked. vxlan_multicast_join() also leaves cfg->remote_ip
+when vxlan_multicast_join_vnigrp() fails and no other device is using it.
+
+> diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
+> index a5ef6f66f00d4..fc43f14afd97b 100644
+> --- a/drivers/net/vxlan/vxlan_multicast.c
+> +++ b/drivers/net/vxlan/vxlan_multicast.c
+
+[ ... ]
+
+> @@ -263,10 +270,15 @@ int vxlan_multicast_join(struct vxlan_dev *vxlan)
+>  			return ret;
+>  	}
 >  
->  		netdev_name_node_alt_flush(dev);
->  		netdev_name_node_free(dev->name_node);
-> -		netdev_do_free_pcpu_stats(dev);
->  		if (dev->priv_destructor)
->  			dev->priv_destructor(dev);
-> +		netdev_do_free_pcpu_stats(dev);
->  		if (dev->needs_free_netdev)
->  			free_netdev(dev);
+> -	if (cfg->flags & VXLAN_F_VNIFILTER)
+> -		return vxlan_multicast_join_vnigrp(vxlan, cfg);
+> +	if (cfg->flags & VXLAN_F_VNIFILTER) {
+> +		ret = vxlan_multicast_join_vnigrp(vxlan, cfg);
+> +		if (ret && vxlan_addr_multicast(&cfg->remote_ip) &&
+> +		    !vxlan_group_used(vn, vxlan, 0, NULL, 0))
+> +			vxlan_igmp_leave(vxlan, &cfg->remote_ip,
+> +					 cfg->remote_ifindex);
+> +	}
+
+[Severity: Medium]
+This new leave runs for both callers of vxlan_multicast_join(), so it
+also runs from vxlan_changelink(). In that path, can it leave a running
+device with no membership for its default group?
+
+In vxlan_changelink(), new_cfg has already been applied and the device
+is still up when the join runs:
+
+drivers/net/vxlan/vxlan_core.c:vxlan_changelink() {
+    ...
+	vxlan_config_apply(dev, new_cfg, lowerdev, vxlan->net, true,
+			   lowerdev_changed);
+
+	if (change_igmp &&
+	    (vxlan_addr_multicast(&new_cfg->remote_ip) ||
+	     (new_cfg->flags & VXLAN_F_VNIFILTER))) {
+		int join_err = vxlan_multicast_join(vxlan);
+
+		if (join_err)
+			err = join_err;
+	}
+
+	return err;
+}
+
+Suppose the default group joins and a later per-VNI join fails. That
+can happen with -ENOBUFS once the socket reaches
+net.ipv4.igmp_max_memberships, or with -ENODEV. The new branch then
+leaves the default group, and changelink returns the error. The device
+stays up with cfg->remote_ip still set to that group, so BUM traffic
+for the default group would stop arriving.
+
+Retrying the same changelink wouldn't rejoin either. change_igmp only
+depends on a change to remote_ip or remote_ifindex:
+
+	change_igmp = vxlan->dev->flags & IFF_UP &&
+		      (rem_ip_changed ||
+		       cfg->remote_ifindex != conf.remote_ifindex);
+
+As far as I can tell, only bouncing the device or changing the group
+again brings the membership back.
+
+Before this patch, the membership stayed with a running device whose
+cfg still pointed at the group. It was released later by
+vxlan_stop()->vxlan_multicast_leave() or by the next changelink's
+vxlan_multicast_leave(). Both treat -EADDRNOTAVAIL as success.
+
+Given that, is this part of the commit message accurate?
+
+    On a shared socket (or in vxlan_changelink()), the socket remains open
+    and the membership leaks.
+
+The only path that leaks seems to be the vxlan_open() failure path on a
+shared socket. There, vxlan_sock_release() runs and no running device
+tracks the group any more:
+
+drivers/net/vxlan/vxlan_core.c:vxlan_open() {
+    ...
+	ret = vxlan_multicast_join(vxlan);
+	if (ret) {
+		vxlan_sock_release(vxlan);
+		return ret;
+	}
+    ...
+}
+
+Should the default-group leave be limited to the vxlan_open() failure
+path? Otherwise, the changelink failure handling and the commit message
+need to agree. The message also doesn't say that a failed changelink now
+drops the default group membership.
+
 >  
+> -	return 0;
+> +	return ret;
+>  }
+>  
+>  int vxlan_multicast_leave(struct vxlan_dev *vxlan)
 
-This only moves the free of tstats. The root cause is still there: the
-peer NAPI keeps running after
-
-	  dev = netdev_wait_allrefs_any(&list);
-	  BUG_ON(netdev_refcnt_read(dev) != 1);
-
-and still passes skbs to the stack:
-
-	  skb->dev = dev;
-	  ...
-	  napi_gro_receive(&peer->napi, skb);
-
-Is it worth changing the core for a wireguard-only problem while this remains ?
-
-If the goal is only tstats, checking netif_running() in
-wg_packet_rx_poll() and before update_rx_stats() in the handshake
-worker is enough.
-
-To really stop the NAPI, v2 was the right direction. The packets left in
-peer->rx_queue can be dropped in wg_stop() after napi_disable().
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/7818c9ae-07d8-4156-b2d1-98e220c3b11c%40gmail.com
