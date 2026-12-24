@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.117.36.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120864;
-	b=hBuwfNROVRwbhALP0/lAwqdWTs5/Z3d4N5Eca6uWd9DXM3fAdMBmXehNXuC0Opqn6hoz
-	 1Zhdz2n+UERZYEEAi0etfQJ/ZoSTm/mkwjs6NZZxgf/UWouwvLc9ab/ZzCWYqjiAQ6fO+
-	 C2reRiFTsQp7FPDIQzK11iLwWrz2Qu0hyjFIWnT8rOB5MkEy4tsu1xcffTQFDuTWz1Zof
-	 mCCQ4RfS9AgACekaW1sRcg73jyMll7qUG3rYJzqQVnrg5lwLjyK4xhA1tS+94saDZxZnG
-	 aWHLeYhWKzGnj+/rg1x8WLlMs2OqvjUBWHRZHiygFvs/z8tpuza36Nu4B+Q8wtU/exA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120864;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:
-	 References:Content-Language:From:Cc:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=02jSKvg7aigs2fFSzKPS/eOnlqQGmr7XKiKb8lBJQOg=;
-	b=nDn8TG9yitDnSJRo/lQvVsIAbBBFFyEZqtV1HWwEHZyfagIQzDCz/WoEBIw0LZaBVter
-	 wu+9Qq9acqj1y/R9GkQv3F6qt7XIrUEC3qHK0khYlIcRrfq++OXVvpvBYFZ+eC8jsLuOu
-	 sl78WzLR7BzOkP46zT8JWIsEnV2Xa6vV6XonCM+XDg1SuSEabn3nCWeR48Vu3uU66JrUV
-	 +PIM7i9pkSABa/da6wzhucYvCHwVG59imll8xZ51UC1ITjB/BHg5ixRrW0aZ40b1w3OY5
-	 9mI1yYr4W5M4GP+F1YmnvvN1BESwof1Tv9oHn3ZVizU4JLGqvaTQiZYzwe/tB31H2xQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=lacina.io;
-	spf=pass smtp.mailfrom=lacina.io;
-	dkim=pass header.d=lacina.io header.i=@lacina.io header.a=rsa-sha256 header.s=mail header.b=kzx6+NyP;
-	arc=none smtp.remote-ip=195.117.36.56
-Received: from lacina.io (lacina.io [195.117.36.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=162.216.242.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798120978;
+	b=pH+3Oll9+GGyv3lFueq5svB3LOm+lRK1/8Z09Iz0mjPgsj+/mxgV+mGRqN1dFzAstbls
+	 2rCv5gt9Hr8QZNzZA40sWlQs/Ugo2pFV3q9rV8DEGGuC+7U23YdLolcnNnw0oCsGqmG1P
+	 ep/DpXhKVRtq3nQ1sbOPq6me5k4vfgsaMoswAsZk01xM+A5q0umjuxIS6f2tD7mX4MUgU
+	 BNQA5JcGSbt1L6oNe8WbWQDidecHPOPt8I/RXX1vCQJuqy63claITiTNI7ufBghdhJQZ1
+	 eblM35o2Sh+1YcShNuDM8j6SKF8afYbNlT7fps3rqDOhNzsz+GZKV7+NxUnOPaxinjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120978;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hJRnFpgL1GoTd62v094UMXc6FiJTCzZUJOBFOm/OJyM=;
+	b=g2tz1ATRCmDge25focod3blKdqefu65oIHKHXT4j45TpnImw7jmlKrH5DVWk6K5iL0wV
+	 7GTEFG+6mMjMlNrAFu2iZR4+KoMlgyuDxMtin/dYtHBhQQRv0OZY/Q4xPFfypcPG3YqBp
+	 PpUEfv3DcOLUZw3VeFq7YO5tqhzq8XMxBnrYFW+68ubpJLufYR0fsbhpu6vTRdHEgODki
+	 0qU+CePEv6Z7PoJ4xMsD1IJBou5Qt1xIdaC3VlUenSQQvScZFd1jTBACYoQQ9XvIlRhuc
+	 /Mxj7R9MTptnTux+kTMEiLdu0msPJoIu+W8p4CAOfpJQ3+13aLhbfp8gpgOPXV1cYcg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=psihoexpert.ro;
+	spf=pass smtp.mailfrom=psihoexpert.ro;
+	dkim=pass header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=G5G3DYD1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=162.216.242.36
+Received: from mx1.wiredblade.com (mx1.wiredblade.com [162.216.242.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57632606A31A;
-	Thu, 24 Dec 2026 14:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57632606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lacina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lacina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9CD606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 14:02:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9CD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=psihoexpert.ro
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=psihoexpert.ro
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lacina.io header.i=@lacina.io header.a=rsa-sha256 header.s=mail header.b=kzx6+NyP
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=lacina.io; s=mail;
-	t=1798120860; bh=ha3yQzMVg9yKL8CGJNx4YJT2ncuSmT/jy9AOn6VNRAM=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=kzx6+NyPCicpmlHKJSpMyyZr7jq6OSgvAa4RO09B22bflVgm/S+Gg3eTd6k+48Z7N
-	 MCLqOreRI58WfZPACCuhOBWGRE8DZ5ZaMqvyZdrh/65MNLJlB3SBf+5InNY/sz9aq3
-	 cJ9E3bBqYqr/NQOjBJTI63C/hBm+H+YAve72Zr8SPNFkKclJNXe7wUKSbQ5ifRA45V
-	 lu8PTVWpSqq8mwp2fI7iuoqMfaO1OHAb4lkOjmYxukMwy2s5a/BQzo+LoTwy8uqG6y
-	 wyUJ+X5e8Sk14RpIkolXS7cea10L/O85bN3zMTskYcU5Zbykwjwb52n+9BMW7wMkIm
-	 I1ZNPrOzd6AuQ==
-Message-ID: <b7729653-c95a-4405-b3e0-7abfbd1a5797@lacina.io>
-Date: Thu, 24 Dec 2026 15:00:59 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=G5G3DYD1
+DKIM-Signature: v=1; a=rsa-sha256; d=psihoexpert.ro; s=dynu;
+	c=relaxed/relaxed; q=dns/txt; h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:In-Reply-To:References;
+	bh=hJRnFpgL1GoTd62v094UMXc6FiJTCzZUJOBFOm/OJyM=;
+	b=G5G3DYD1lc0D0OSFN2rjNFJI/IFf3yuqw3RamOJpB7vbGBienIpAF3D4WdC4KN5ON1qh3FiGfkOXMQyBa1Wd99QMOgO1skoc+lBIQXjC0Qn2fl+wWcwZ3NOU17hKVAyiWFXXh6yMhLCBPfdH6VwvTTWWbAlZ4V9QYyAR48Nz4PFRAony+YDDxSuBKuKAV6L81vPmsV0rrzjiLPjnq3fKmLHZ8zAJW3/rx/PZuGUsuKiNZ29b8AOaS+W8xp
+	Qx9YCLup5tISMWAJHH1CXBDJAtl+0pay18/lYvhoEYsrdrYK6GZ82FZfPvmajfO3x/2shRbA3pSzWuWXxUMZMZUDdXSg==
+ARC-Seal: i=1; a=rsa-sha256; cv=none;
+	d=dynu.com; s=mail;
+	b=GgwUuwg2oNaX+36mDetTSiDsDldQk9pFORmKJd4D3mJ9ZrM9Dl+gk1BN3iifC8Gr5SxBuA69edrWksvzuWvCdAryHzEKsIb6z0YfLhwU/z3y3SY4rELeG7lwrJXCsNsCoSo08/aVDoZBop8t5JZKbfn2vFnoZNRtyR3G8/5T+77cn0ocFuRW53YrvNn2QsK6rOHpzdELwDwBoRm27DJK0Bk+HO3ZqoH6LVst77qCskDCvviqhF7zm3jcnK
+	XK4bmA5doWwwXrL6MqSNqH5eoQEyyJzWfTJCmi383yL5URvCyVQEA4BwwGezEvyrNYtRcSDttne0zH244fmybNiHI/MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=dynu.com; s=mail;
+	h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:In-Reply-To:References;
+	bh=hJRnFpgL1GoTd62v094UMXc6FiJTCzZUJOBFOm/OJyM=;
+	b=PtpaRGf0hlswzqlQmx1RskR2ds/cDtLX5K5Eoo0UkxzWa9AdY9yVkYo8GP4NseIvdJzYQhq02eKfNnWjFeHQj/UDwOGt0OSD9CHdSUu2wLQR8PmJ+P5XnxRdE/ltoJ7iOndA4txSvB1ylons4faFzryR7vZJdiUer7P4jJAW7Afb7O2zOB35lYNLw9fCZaLf/BYut77uLPj9EVjK0u5Axydq0dFpAqUQlSt4O+NJfRnwcYs2/GNvEe8j8G
+	RkJZ5jku4JqMMmSPHCJxxk2xfke7xBr6sPQi9kX+KYbViXzfwkdZWnJeMx/1GULA6d+6rryDrnOc0uSpQKpGCH3p1QGw==
+ARC-Authentication-Results: i=1; mx.dynu.com;
+	dkim=none;
+	dmarc=fail
+Received: from GRAPHRT (188-24-193-1.rdsnet.ro [188.24.193.1])
+	by mx1.wiredblade.com with ESMTPSA
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256)
+	; Thu, 24 Dec 2026 14:02:37 +0000
+Date: Thu, 24 Dec 2026 16:02:33 +0200
+From: Marius Dinu <marius@psihoexpert.ro>
+To: Shawn Lin <shawn.lin@rock-chips.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	Heiko Stuebner <heiko@sntech.de>, Coia Prant <coiaprant@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+Message-ID: <ay0l+bar8oBmrjYD@GRAPHRT>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,50 +76,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
- link-local frames
-To: netdev-bot+sinfo@kernel.org
-References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
- <179811990289.3287.17807708067590721983@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Karol_=C5=81acina?= <karol@lacina.io>
-Cc: netfilter-devel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Nikolay Aleksandrov <razor@blackwall.org>,
- Ido Schimmel <idosch@nvidia.com>, Pablo Neira Ayuso <pablo@netfilter.org>,
- Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
- netdev@vger.kernel.org, bridge@lists.linux.dev, coreteam@netfilter.org
-In-Reply-To: <179811990289.3287.17807708067590721983@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+Authentication-Results: mx.dynu.com;
+	dkim=none;
+	dmarc=fail
 
-On 24/12/2026 14:45, netdev-bot+sinfo@kernel.org wrote:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+On Thu, 2026-12-24 19.27.37 ++0800, Shawn Lin wrote:
+> PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+> DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+> enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+> PM_GENERIC_DOMAINS_OF.
+> 
+> RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
+> HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
+> PSCI. All devices with power-domains then fail to attach to a domain and
+> fail probe when CONFIG_MODULES=n:
+> 
+>   rockchip-rga ff920000.rga: ignoring dependency for device,
+>   assuming no driver
+>   ...
+>   panfrost ffa30000.gpu: ignoring dependency for device,
+>   assuming no driver
+> 
+> Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
+> driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returning
+> -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
+> dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
+> ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requires.
+> 
+> On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds the
+> glue driver, but it no longer forces genpd on. If the XPCS device is never
+> instantiated the driver simply never probes; if it is probed without genpd,
+> dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
+> 
+> Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
+> Reported-by: Marius Dinu <marius@psihoexpert.ro>
+> Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+> 
+> ---
+> 
+> Changes in v2:
+> - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instead of
+>   adding a Kconfig dependency, a conditional select and an xpcs_rk_create()
+>   stub.
+> 
+>  drivers/net/pcs/Kconfig | 1 -
+>  1 file changed, 1 deletion(-)
+> 
+> diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> index 108d47257bee..19ae5af2335a 100644
+> --- a/drivers/net/pcs/Kconfig
+> +++ b/drivers/net/pcs/Kconfig
+> @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+>  	tristate "Rockchip XPCS controller support"
+>  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+>  	select GENERIC_PHY
+> -	select PM_GENERIC_DOMAINS if PM
+>  	help
+>  	  Support for XPCS controller on Rockchip RK356x SoC.
+>  
+> -- 
+> 2.25.1
 
-I found this issue while I was configuring a libvirt virtual machine for
-sandboxing potentially malicious software. The official recommended way
-of configuring networking for such VMs is by having two interfaces: a
-bridge device and a transient TAP interface, with the TAP owned by the
-VM and slaved to the bridge.
+Tested on RK3288 (Asus Tinkerboard S). This works too, but I don't agree with
+the dependecy. It forces RK3288 kernels to include a driver that will never
+be used.
 
-Well, actually it wasn't me who found this issue but rather the LLM with
-the help of which I was writing the configuration files, including the
-nftables rules. I wouldn't have found it otherwise because this behavior
-is not documented anywhere and is actually explicitly excluded in the
-manpages for nft:
+Marius
 
-> All packets entering the system are processed by the prerouting hook.
-> It is invoked before the routing process and is used for early 
-> filtering or changing packet attributes that affect routing.
-
-The LLM found this by analyzing the source code itself.
-
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
-
-Yes, I quite easily managed to write a reproducer where specially
-crafted packets bypassed the prerouting hook.
