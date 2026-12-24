@@ -1,68 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114435;
-	b=VXSY4ErxCF3tU8OVVRperu5gPTj4BwrikadBYp65CUMRY+D0o3y7gMO7U+E/Kqu92Pvx
-	 I7BS4GkEQId87xVk9Dp9JJoKw0m6mVgaQRS4GF7LT2QF8UYB4cKDX6V6WFHAqauwroiBH
-	 o5OfBx83+cb81/zPNJFaayiwnCg6jqltD8U+nXTyVZe0F2LuR7J0hsTd8rdJVCOBk+yZA
-	 asHk0xrm6+WtCxir7RuvMTSka+Qp90uZX37shBLTYygoY9Pke5Ka0yngb3HdzAIYgfz6N
-	 Uf8PqfJCmZR3Wr/YJDBuAwBZ9GPU5iFQE38yfe/+y9aS08TRvPn7kVEP5QfXZjDhgJA==
+	t=1798114619;
+	b=eG5UYl/UrxMgps9kipZ858X8WF/KepAS7vsta9y+hRpaqQhERygdQ7Gq0KycQimNZnF4
+	 zZ08apTIVXREhozpZefs4CpxAiyJfMrxlF9/ApOnAudsYEYqMnL4RIKgN/UGP8XsmPHPF
+	 K76Gy/UEPQaMldWXovCOKk9QdSIIH2mGrb184GyD7cTYe5SUogkvnwyKaolY4QS4GSPUG
+	 KfSbAy891OVtFodGEvI2lUrTPS433XMaTFYUZgsvTXU/NlFDKjhrhQNASOTgxZjf3kWPV
+	 3DJnJ6s8arQG5OxPmkGr4w4S7ll5C3DRlhtwNYFW1FTl+baT439vCHDjDicGKVF7cEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114435;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=DWRHb3W+UDA4rBKzvMnzRiVoijrg3BRSvvLY6Av5Rqw=;
-	b=HY+69iNCD7S9SezmwyFxww4rgkp13RmkhwcDNztCjZLge/JGCOof3I/sM3v1V+YLKV64
-	 Kj3dAOt0skmrrGwpSisCiAjlz3CB2cyyM/DuA8jE0reIa5SuGMvK/8CAFA50BMMiRvXft
-	 jOdEselJ4GCZh4x8ZinEHVy+g9aq+pq5ty5wOYqHkjwqcGCMhh99C5M+WFMms9217NSgh
-	 gDlRRgOKNB0zPxI2g7S0wzF8liJug5wSggyROe0JOwN3wBs+BfWn/I/Ly+wnTEwTPRsYV
-	 Bc2xwC1/pjf+qHG3qQ92svsjz8pPo9mhiczcruAEyb87aOKmUH+l4rn7hIhv5YryeHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114619;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=eDwCSeOMLI1AT3gRyWkiPDuq0EhPOEzB+IXohGi9uRA=;
+	b=L4dvZ5XzU6CYG53FHmyj1mEb8TAda1bjlBWvHor6SSYMnvsMxQ39kWOu9t6ewO4ZIVLr
+	 7mb+rnwL+kGQ6k3GGl6JH0ctZMgliBOQ4aEYoO1cd34zCIVu8CeU1vOXgSh0nrM7UgzT1
+	 UYDtkGa2kpm37ykTCgU2P6PKZQ/m2fATqRU8B2XyNTndcTtcVGwtHENru5Kxv2v9gusFZ
+	 PPXa2B5bojopvp4Id4NP5eeNNwIRSFOdu3vDIerndWxNsxfbU9ToaxoeGez98W99J+1O9
+	 xzHXjUde+fsussI3pB5nndpKTbrLfvUCSnKdMQ8/PlG5mKSjTLdN1Njiaf/G+qsA+tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3zoaStus;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA922606A327
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA922606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3zoaStus
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=DWRHb3W+UDA4rBKzvMnzRiVoijrg3BRSvvLY6Av5Rqw=;
-	b=3zoaStusppPTvHfNOmQ1VmR4bwLXNPE/W/I2HKFm7NEYU49wX4FtPCVBSyArkL/z1mCPTn/Gi
-	whtxn6WWnF+NOG0weQ9aH0j7ohoPemDg5iK1I6gMKJDxVOaEwTp7FMvelzVhxolQEEQF52VbvcL
-	UknRrBquLGhj2rydDsuNhFs=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jw75Y3q5Jz1cyQW;
-	Thu, 24 Dec 2026 20:12:01 +0800 (CST)
-Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4EE0340578;
-	Thu, 24 Dec 2026 20:13:45 +0800 (CST)
-Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
- (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:13:44 +0800
-From: Yue Haibing <yuehaibing@huawei.com>
-To: <steffen.klassert@secunet.com>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
-	<sd@queasysnail.net>, <yumike@google.com>
-CC: <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>, <yuehaibing@huawei.com>
-Subject: [PATCH net 1/3] esp6: fix uninitialized esp header pointer in crypto offload
-Date: Thu, 24 Dec 2026 20:37:55 +0800
-Message-ID: <20261224123757.3782888-2-yuehaibing@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261224123757.3782888-1-yuehaibing@huawei.com>
-References: <20261224123757.3782888-1-yuehaibing@huawei.com>
+	dmarc=pass header.from=buaa.edu.cn;
+	spf=pass smtp.mailfrom=buaa.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F965606A680;
+	Thu, 24 Dec 2026 12:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F965606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=buaa.edu.cn; s=buaa; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=DpgEOjXD9kOuuQOL54DxyvCAwlTtFKd7uys3
+	orH+Nh8=; b=Q+aLICpC1C2x5gfhk2j/AZPOcdr8kW+NiVv5wl6xyKlgVbM4+1AV
+	JnEv2OsrGhfXMRixohBFeyxHci9lnxjicU7mrK1Wvuik+OgCyiMg1UIPkq7oVUgD
+	4woKH/Q9BxinI1uFJieyxLPiGL8J25B8FAziCj+CL+O+t9T/WgzVXwg=
+Received: from linwb$buaa.edu.cn ( [10.134.99.1] ) by
+ ajax-webmail-coremail-app1 (Coremail) ; Thu, 24 Dec 2026 20:16:37 +0800
+ (GMT+08:00)
+Date: Thu, 24 Dec 2026 20:16:37 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Weibin Lin" <linwb@buaa.edu.cn>
+To: "Qingfang Deng" <qingfang.deng@linux.dev>
+Cc: netdev@vger.kernel.org, linux-ppp@vger.kernel.org,
+	stable@vger.kernel.org, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	"Eric Dumazet" <edumazet@kernel.org>,
+	"Jakub Kicinski" <kuba@kernel.org>,
+	"Paolo Abeni" <pabeni@redhat.com>,
+	"Jiayi Zhang" <zhangjiayi1014@gmail.com>
+Subject: Re: Re: [PATCH net 2/2] ppp: protect SIOCGPPPCSTATS against
+ concurrent compressor changes
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT5 build
+ 20240305(0ac2fdd1) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-63b7ebb9-fa87-40c1-9aec-818ec5a006d9-buaa.edu.cn
+In-Reply-To: <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
+References: <20261223143831.1180197-1-linwb@buaa.edu.cn>
+ <20261223143831.1180197-3-linwb@buaa.edu.cn>
+ <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,96 +71,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk100014.china.huawei.com (7.202.194.62)
+Message-ID: <6fa5e164.52f6.1a2a7fb5901.Coremail.linwb@buaa.edu.cn>
+X-Coremail-Locale: en_US
+X-CM-TRANSID:OCz+CgD3g8glDS1rf1kcAA--.10820W
+X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/1tbiAgILCGsrvHIazQAEse
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-esp6_xmit() calls esp6_output_head() before initializing esp.esph.
-With x->encap set, esp6_output_head() -> esp6_output_encap() writes
-the UDP/TCP header through uninitialized esp->esph; the non-encap cow
-path also reads esp->esph.  Later esp6_xmit() overwrote esp.esph with
-ip_esp_hdr(skb), discarding the pointer advanced by esp6_output_head().
-
-Initialize esp.esph before esp6_output_head() and keep the returned
-pointer, as IPv4 esp_xmit() already does.
-
-Found by static review.  Faulting call trace (decoded):
-  BUG: kernel NULL pointer dereference, address: 0000000000000004
-  RIP: esp6_output_head+0xdf/0x520 [inline esp6_output_udp_encap]
-  Call Trace:
-   <TASK>
-   esp6_output_head (net/ipv6/esp6.c:360)
-   esp6_xmit (net/ipv6/esp6_offload.c:344)
-   validate_xmit_xfrm (net/xfrm/xfrm_device.c:182)
-   validate_xmit_skb_list (net/core/dev.c:4302)
-   sch_direct_xmit (net/sched/sch_generic.c:396)
-   __dev_queue_xmit (net/core/dev.c:4500)
-   ip6_output (net/ipv6/ip6_output.c:248)
-   ip6_send_skb (net/ipv6/ip6_output.c:2036)
-   ping_v6_sendmsg (net/ipv6/ping.c:183)
-
-Reproducer (CONFIG_NETDEVSIM=y, CONFIG_INET6_ESP_OFFLOAD=y):
-  echo "19 1" > /sys/bus/netdevsim/new_device
-  dev=$(ls /sys/bus/netdevsim/devices/netdevsim19/net/)
-  ip -6 addr add 2001:db8:19::1/64 dev $dev nodad; ip link set $dev up
-  ip -6 neigh add 2001:db8:19::2 dev $dev lladdr 00:11:22:33:44:55 \
-    nud permanent
-  ip -6 xfrm policy add dir out src 2001:db8:19::1/128 \
-    dst 2001:db8:19::2/128 tmpl proto esp src 2001:db8:19::1 \
-    dst 2001:db8:19::2 spi 9 mode transport reqid 42
-  ip -6 xfrm state add proto esp src 2001:db8:19::1 dst 2001:db8:19::2 \
-    spi 9 mode transport reqid 42 aead 'rfc4106(gcm(aes))' \
-    0x3132333435363738393031323334353664636261 128 \
-    sel src 2001:db8:19::1/128 dst 2001:db8:19::2/128 \
-    encap espinudp 4500 4500 0.0.0.0 offload dev $dev dir out
-  ping -6 -I $dev -c 1 -W 1 2001:db8:19::2
-
-Fixes: 0146dca70b87 ("xfrm: add support for UDPv6 encapsulation of ESP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
----
- net/ipv6/esp6_offload.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
-index ca947cb94fb7..d70895aea4ce 100644
---- a/net/ipv6/esp6_offload.c
-+++ b/net/ipv6/esp6_offload.c
-@@ -308,6 +308,7 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
- 	int alen;
- 	int blksize;
- 	struct xfrm_offload *xo;
-+	struct ip_esp_hdr *esph;
- 	struct crypto_aead *aead;
- 	struct esp_info esp;
- 	bool hw_offload = true;
-@@ -340,6 +341,8 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
- 	esp.plen = esp.clen - skb->len - esp.tfclen;
- 	esp.tailen = esp.tfclen + esp.plen + alen;
- 
-+	esp.esph = ip_esp_hdr(skb);
-+
- 	if (!hw_offload || !skb_is_gso(skb)) {
- 		esp.nfrags = esp6_output_head(x, skb, &esp);
- 		if (esp.nfrags < 0)
-@@ -348,13 +351,13 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
- 
- 	seq = xo->seq.low;
- 
--	esp.esph = ip_esp_hdr(skb);
--	esp.esph->spi = x->id.spi;
-+	esph = esp.esph;
-+	esph->spi = x->id.spi;
- 
- 	skb_push(skb, -skb_network_offset(skb));
- 
- 	if (xo->flags & XFRM_GSO_SEGMENT) {
--		esp.esph->seq_no = htonl(seq);
-+		esph->seq_no = htonl(seq);
- 
- 		if (!skb_is_gso(skb))
- 			xo->seq.low++;
--- 
-2.43.0
-
+SGkgUWluZ2ZhbmcsCgpUaGFua3MgZm9yIHRoZSByZXZpZXcgYW5kIHRoZSBwb2ludGVyLiBBZ3Jl
+ZWQgdGhhdCBTSU9DR1BQUENTVEFUUwpzaG91bGQgbm90IGJsb2NrIHRoZSBUWC9SWCBwYXRoLCBh
+bmQgc2luY2UgSmlheWkgWmhhbmcncyBwZW5kaW5nCnBhdGNoIGFscmVhZHkgYWRkcmVzc2VzIGl0
+LCBJIHdpbGwgZHJvcCBwYXRjaCAyLzIgYW5kIHJlc2VuZApwYXRjaCAxLzIgKFBQUElPQ1NNUlUp
+IHN0YW5kYWxvbmUgYXMgdjIgYWZ0ZXIgdGhlIDI0LWhvdXIgd2luZG93LgoKVGhhbmtzLApXZWli
+aW4KCgoKPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2VzLS0tLS0KPiBGcm9tOiAiUWluZ2ZhbmcgRGVu
+ZyIgPHFpbmdmYW5nLmRlbmdAbGludXguZGV2Pgo+IFNlbmQgdGltZTpUaHVyc2RheSwgMTIvMjQv
+MjAyNiAxMTo1NToyNwo+IFRvOiAiV2VpYmluIExpbiIgPGxpbndiQGJ1YWEuZWR1LmNuPiwgbmV0
+ZGV2QHZnZXIua2VybmVsLm9yZywgbGludXgtcHBwQHZnZXIua2VybmVsLm9yZwo+IENjOiBzdGFi
+bGVAdmdlci5rZXJuZWwub3JnLCAiQW5kcmV3IEx1bm4iIDxhbmRyZXcrbmV0ZGV2QGx1bm4uY2g+
+LCAiRGF2aWQgUyAuIE1pbGxlciIgPGRhdmVtQGRhdmVtbG9mdC5uZXQ+LCAiRXJpYyBEdW1hemV0
+IiA8ZWR1bWF6ZXRAa2VybmVsLm9yZz4sICJKYWt1YiBLaWNpbnNraSIgPGt1YmFAa2VybmVsLm9y
+Zz4sICJQYW9sbyBBYmVuaSIgPHBhYmVuaUByZWRoYXQuY29tPiwgIkppYXlpIFpoYW5nIiA8emhh
+bmdqaWF5aTEwMTRAZ21haWwuY29tPgo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0IDIvMl0gcHBw
+OiBwcm90ZWN0IFNJT0NHUFBQQ1NUQVRTIGFnYWluc3QgY29uY3VycmVudCBjb21wcmVzc29yIGNo
+YW5nZXMKPiAKPiBIaSwKPiAKPiBPbiAyMDI2LzEyLzIzIDIyOjM4LCBXZWliaW4gTGluIHdyb3Rl
+Ogo+ID4gSW4gcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSgpLCBTSU9DR1BQUENTVEFUUyByZWFkcyBw
+cHAtPnhjX3N0YXRlIC8KPiA+IHBwcC0+eGNvbXAgYW5kIHBwcC0+cmNfc3RhdGUgLyBwcHAtPnJj
+b21wIGFuZCBpbnZva2VzIHRoZWlyIGNvbXBfc3RhdCAvCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFj
+a3Mgd2l0aG91dCBob2xkaW5nIHBwcF94bWl0X2xvY2soKSBvcgo+ID4gcHBwX3JlY3ZfbG9jaygp
+Lgo+ID4KPiA+IENvbmN1cnJlbnRseSwgUFBQSU9DU0NPTVBSRVNTIChwcHBfc2V0X2NvbXByZXNz
+KCkpIG9yIHBwcF9jY3BfY2xvc2VkKCkKPiA+IGNhbiByZXBsYWNlIG9yIGNsZWFyIHBwcC0+eGNf
+c3RhdGUgLyBwcHAtPnJjX3N0YXRlIHVuZGVyIHBwcF94bWl0X2xvY2soKQo+ID4gLyBwcHBfcmVj
+dl9sb2NrKCkgYW5kIHRoZW4gaW1tZWRpYXRlbHkgZnJlZSB0aGUgb2xkIHN0YXRlIHZpYQo+ID4g
+Y29tcF9mcmVlKCkgLyBkZWNvbXBfZnJlZSgpIGFuZCBkcm9wIHRoZSBjb21wcmVzc29yIG1vZHVs
+ZSByZWZlcmVuY2UgdmlhCj4gPiBtb2R1bGVfcHV0KCkuIEJlY2F1c2UgcHBwX25ldF9zaW9jZGV2
+cHJpdmF0ZSgpIHJ1bnMgdW5kZXIgcnRubF9sb2NrKCkKPiA+IHdoaWxlIHBwcF9pb2N0bCgpIHJ1
+bnMgdW5kZXIgcHBwX211dGV4LCB0aGUgdHdvIHBhdGhzIGFyZSBjb21wbGV0ZWx5Cj4gPiB1bnN5
+bmNocm9uaXplZCwgcmVzdWx0aW5nIGluIGEgc2xhYi11c2UtYWZ0ZXItZnJlZSB3aGVuIFNJT0NH
+UFBQQ1NUQVRTCj4gPiBkZXJlZmVyZW5jZXMgdGhlIGZyZWVkIGNvbXByZXNzb3Igc3RhdGU6Cj4g
+Pgo+ID4gICAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiB6X2NvbXBfc3RhdHMr
+MHhmNy8weDEwMAo+ID4gICAgUmVhZCBvZiBzaXplIDQwIGF0IGFkZHIgZmZmZjg4ODAwOTk0ZGI3
+OCBieSB0YXNrIHJhY2UxLzg4Cj4gPiAgICBDYWxsIFRyYWNlOgo+ID4gICAgIHpfY29tcF9zdGF0
+cysweGY3LzB4MTAwCj4gPiAgICAgcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSsweDYxMi8weDdmMAo+
+ID4gICAgIGRldl9pZnNpb2MrMHgxMWFjLzB4MTU5MAo+ID4gICAgIGRldl9pb2N0bCsweDE1OC8w
+eGU0MAo+ID4gICAgIHNvY2tfaW9jdGwrMHg0OWMvMHg1ODAKPiA+Cj4gPiBUYWtlIHBwcF94bWl0
+X2xvY2socHBwKSBhcm91bmQgdGhlIHhjb21wLT5jb21wX3N0YXQoKSBjYWxsIGFuZAo+ID4gcHBw
+X3JlY3ZfbG9jayhwcHApIGFyb3VuZCB0aGUgcmNvbXAtPmRlY29tcF9zdGF0KCkgY2FsbCwga2Vl
+cGluZwo+ID4gY29weV90b191c2VyKCkgb3V0c2lkZSB0aGUgc3BpbmxvY2tzLiBBbGwgY29tcHJl
+c3NvciBjb21wX3N0YXQgYW5kCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFja3MgKHBwcF9kZWZsYXRl
+IGFuZCBwcHBfbXBwZSkgb25seSBjb3B5IHN0cnVjdAo+ID4gY29tcHN0YXQgd2l0aG91dCBzbGVl
+cGluZyBvciB0YWtpbmcgbG9ja3MuCj4gCj4gU1RBVFMgY2FsbCBzaG91bGQgbm90IGJsb2NrIHRo
+ZSBUWCBhbmQgUlggcGF0aC4gU2VlOgo+IAo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL25ldGRl
+di8yMDI2MTIxNzA5MDUyOC4zOTkzMDYyLTItemhhbmdqaWF5aTEwMTRAZ21haWwuY29tLwo+IAo+
+IEJlc3QgcmVnYXJkcywKPiAKPiBRaW5nZmFuZwo=
