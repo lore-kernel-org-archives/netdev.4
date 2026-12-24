@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071564;
-	b=tMA2QxQKNbQe3Vmpg/4dQrD4VzsO3Cb2t7d/CLW1wFINkh6ZlV+BJXWup9f9Fp23XVH2
-	 BoR/Ntn9l/8yN2vbd/ZASK+VuKRTSDeuW5s0/sA09EYeRUxRei7uV6ihdugJCz8DjQwJP
-	 L/04zk13+AsnyI3MWnw/xkkKbs/0p32yIPskNDlx3WsUdR3AsIq34Gie6dO3IEtoduJ5y
-	 HFPBcfRkYjDMlWHJpsliI3RV9xisSYr8yVTyCOm8OZufFBUYQsixGTSr1nYcT161hHlrW
-	 L8OAHpDsABwGBW61Jk31x6bWwSniT6/QIBZ3MmD2xO0wQlOK4EzpOl/LskVN8BojjuA==
+	t=1798071567;
+	b=ab+gqJiWImDvRWQrk/bxXuQ6oMpHSEmctWFQB8GaxdmpEwCdsQpxPVG6oi7rPRQ3rdtB
+	 eMARG0N7Y5wotsa6TDjbtQBtZAEsJZqteI1Bacyqey3CSWwH1uqaMH6+7Fa0JLGjWiC/1
+	 zm6yVQsVDhwEfVEi/jvetKwPzs9plFwRjRrTjWSFGNrBk8gqvMlo+traHKzfz7CFepKAq
+	 1nEoObO8j0Yq/6IyJtAetEwiD/8l3eyTaQFcddqk2n06oLwdxlQZCiVnEIz7dWFlfwMUU
+	 1a5fKQnDL/MdRov0iX/h+4mPdvPaQ29SP4lBrga7GEytL3U6Q3A0oEupYqi0ThXyS0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798071567;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
-	b=Eydffrn06hMna4I4rhPQIcjJ6hrFuWaBy/iiBP07UptoNkb4TPocbOWJ/URPQyu+xJ7K
-	 tnz8mi1V+ejXwvUKGvbXvKnfFMwTANtCvCm1eY0YE7NZjeBpBP9zHW2fUWHqHbcLvwN/J
-	 vl7XZP1NDtsy5eZxt+6nKBZUhEVPDsPJPDtplqIfG/RL3ugE8K+IDp0fYq+n6Z/yeqSrU
-	 XF04GQHAc+mBnpsDc68+vdlQRj59ZDS2qzQcH2lK3Q9dGAOvI+cBToYpCeA+1Av3jMfb2
-	 oQBDHX0BDcZr25cvZdBfxQjmCYHQ6aCHhCElAQnvWpDZOaPhVLb3xrBUX7nDg7PEB+Q==
+	bh=9rsuARZ53lg8CkFDl73SKj/maTmey9K+X+Gh2Vky1rs=;
+	b=ZtYS0CctvghP/Tp2psDgBjLOiVUSaLKf2J3Rw6RK1Hfgtf+Qu8wRc9Rau3T1BJxObt3U
+	 kkvGlW/ATnfuKFyVARstroh7mNBuq2QbBb936a2HhwGLRLzjn3w2JpcaitOFMYmb9LsHS
+	 s2EVeRbhvNNRzZLoQd1hiWqcJLWPtciPba8H307DWw1b+4Dw6hSITmNR66jkAwVi5FgWP
+	 mzY37Xp3JQW0g6jtwUfC3VAFHhYPz73A1AdhFfFkLiU2GQk7hu/Njzr0yaBpDvLQ87ehL
+	 w6po7Xf2xStDUjd04X/PmBW/djkqsxifOxR8PynN2gEQPY8GlaiI8NsxdCgzRtE/O5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fog+q2z/";
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jSexBgon;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADBE606A336
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ADBE606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5127606A333
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:19:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5127606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fog+q2z/
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-58c1a07f9e7so315542b6e.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:19:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jSexBgon
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-49e5451d6a5so1967515fac.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:19:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798071563; x=1798676363; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798071565; x=1798676365; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
-        b=fog+q2z/XghF+Bx8T0MFuCCFp8qG+qvLHgcVg51pzPvqrAaWn1HayuafF45xyiaNG1
-         bbuRMx5XQSzIHAof5XyAEWK+9vkyBmsvKyWNwUB69YTUySaor5dz3sIaBbOGRqVkSGPV
-         vZjwHoYN72wGrqpaNFLwwXrOukvok+8Mx22hApJyYe701Asmo8CIpAGgWRs5hXMsCpn4
-         Et3t778dJvJrgeUGaHgT/Jkj0ID3JrzIf3a/wsFMkrNvkiAU+71zSNBA4A6IdNfvH6ii
-         4N5jR/qv500CmzFHJzkMuHxTV5nrLyAcUwW57uBgE3W9QIybnZ46UqYzLRFcfEGwB5B6
-         0hYA==
+        bh=9rsuARZ53lg8CkFDl73SKj/maTmey9K+X+Gh2Vky1rs=;
+        b=jSexBgonB2FRMKFC+n40mLQXvWnRWpD+2mE0p/GLMyWKoITr2CkEFcZTCJXW9qZ0Mb
+         +bG8nEmRO2Jm1AQwPtoACQzSgV/XejKvTyo9+Uw5AhguQL3AaEorsCb4EDVsWKvr9twX
+         SNxaikcB6PobF5tstCWMgOK6u7+cEGCAMdbgPoCBs3/IHDSFxk4JCvTdbtWunC3sNMzK
+         zDnSecDsrqEibfHRG57Elko/a04C8jWSIczTY4m34o9sEg6CVKk3OJ2Zd7gHNfECpVkO
+         /g65dZrNmYiPFfKFWpljlHVo5DY2QVSSG6C04+XpsonFZF/inFpUhdDTVzpEELDWkj9q
+         uisA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798071563; x=1798676363;
+        d=1e100.net; s=20260707; t=1798071565; x=1798676365;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
-        b=LH4tKqI6TRhHGcAS0uXjXt0p3/rKCA/me8OJPZ7RS9iWVy90urZZh/1HNoQMml16lD
-         GMkAcgDiWmcsnsZmpCPvA4VlB7xTaUCut1tth6NmjextywInLXLiAeNSykNAGCmDMLeB
-         +5Iu21i36+7UU6863GbtY2Yd8Ukbmf4RKJGCxmK5o0VftH1EkYXOP/KimzdKGf2WNAZi
-         R/YWioMOeFALBNvlgzH77QkXwcBaxupg5XbpPLncAbt9dyV1AW1bEczyP4AZy1fnRyK2
-         M529ObEg6pTnUegZd3MqFur4IKjj0DCwOkqcTZYrRElgrkbj0pDMxbH+w4KDpwOpYcNd
-         H4tw==
-X-Gm-Message-State: AB4q+uESC4qUUy18FFqxLUj27b8TaDqbJEDhFn0EBUjWVRxCtChSHw4k
-	STmFirBeF/Z2GtJpkcIz0Bqj/hccNHAmQHMt/ustD3TKDcJ63TOcG4sZ33KUywJrWHgk7VV/Wld
-	DTyQfSDyPJLLSnmHHas/L67Uq1ErbteZyx++1Ybp0IDTPm+qc02nzUZa4F+MmIop4LkDpsvAm95
-	PVyWLsAqB2k4cg1NYB/cHWP8PXBXRaQnFeh7wZ6stLsATq0wQ=
-X-Received: from iobp14-n1.prod.google.com ([2002:a05:6602:868e:10b0:9eb:43b8:6dab])
+        bh=9rsuARZ53lg8CkFDl73SKj/maTmey9K+X+Gh2Vky1rs=;
+        b=TlijGFR2IjKw5WB3Qf47MNTd9v/gyLwoSXYrETKgOLjNbhsNKt+wYCiVoNSUbM4RcJ
+         T8V3QqfWVaiqKj9bvqo8qN/shGuOxfasX83ci07ujqrTHUJ982AqnTeitxAT/J2jJFSV
+         Lsu/rdLVuPX6OBmZUyQDrHjV2rTp6+BANQ7XVwKhOn1Y5NfBN6iqTB0/IappmxpEl+Co
+         FecJddFy/DXEiSilBx+erDWoIP06uSzgOkewoOpYPcWpEs9RihaxI2Q5qq7WpKCIMSw1
+         c1+j7HJiCXH/6uFowSWifivQYWeaYqNR0/LfsubdJNFESgV/DCxD89DEx6lEawrpZXfD
+         TpUA==
+X-Gm-Message-State: AB4q+uElNfwSsUYbIZ/5VRua4slsgBlxdPrZnrdHYkUqFm/A5zYzWRSx
+	n8bZAD/B58THgqQuikeBp8U/gzM+TfL0bq/ERewOHaZH2iVEiN4rWXN20r5tuyx3VNFuyFg+EXP
+	y7CslAzYY4wXzJvoqY5mL6lSJBEbyBNnHYT2a7LaCnA6dao0A6t/d8tg2hMzhJ/EMFB02CQ4IGR
+	BF4XLCNeIZZ854fEJzCYgn5YbVHzw8250JQxIK//noSADxwHE=
+X-Received: from oall10.prod.google.com ([2002:a05:6870:40ca:b0:513:bc4b:fcdc])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:318d:b0:571:7f0f:924f with SMTP id 5614622812f47-5899e7bd511mr6274461b6e.63.1798071562884;
- Wed, 23 Dec 2026 16:19:22 -0800 (PST)
-Date: Wed, 23 Dec 2026 16:19:14 -0800
+ 2002:a05:6870:8290:b0:513:d14f:8701 with SMTP id 586e51a60fabf-51a7790eaafmr5841802fac.34.1798071565219;
+ Wed, 23 Dec 2026 16:19:25 -0800 (PST)
+Date: Wed, 23 Dec 2026 16:19:15 -0800
 In-Reply-To: <20261224001915.287248-1-joshwash@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -80,8 +80,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261224001915.287248-1-joshwash@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261224001915.287248-2-joshwash@google.com>
-Subject: [PATCH net v2 1/2] gve: Only assign IRQ affinity to online CPUs
+Message-ID: <20261224001915.287248-3-joshwash@google.com>
+Subject: [PATCH net v2 2/2] gve: Move XPS configurations to preserve user settings
 From: Joshua Washington <joshwash@google.com>
 To: netdev@vger.kernel.org
 Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@google.com>, 
@@ -97,24 +97,36 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Eugene Lee <eugenehlee@google.com>
 
-gve_get_node_mask() returns cpu_all_mask when priv->numa_node is
-NUMA_NO_NODE, and gve_setup_notify_blocks() iterates node_mask without
-filtering against cpu_online_mask or holding cpus_read_lock(). As a
-result, IRQ affinities can be assigned to offline CPUs or walk past
-nr_cpu_ids if the device's NUMA node has no online CPUs.
+User XPS settings are lost when the GVE driver performs a soft reset
+because gve_tx_add_to_block() overwrites them with default mappings on
+every queue setup. In addition, default XPS mappings currently assign TX
+queues starting from CPU 0 regardless of NUMA node, so on multi-NUMA
+systems where the device is not on node 0, default TX queues end up
+mapped to different CPUs than their IRQ affinity counterparts.
 
-Replace gve_get_node_mask() with gve_get_numa_cpu() to select online
-CPUs on the device's NUMA node first (wrapping within the node, and
-falling back to cpu_online_mask when NUMA_NO_NODE or the node has no
-online CPUs). Hold cpus_read_lock() while setting IRQ affinities in
-gve_setup_notify_blocks(), and split TX/RX block indices on
-priv->num_ntfy_blks / 2 to match gve_rx_idx_to_ntfy().
+Remove default XPS configuration from gve_tx_add_to_block() and instead
+track the number of TX queues with configured XPS mappings. Set the
+initial real TX/RX queue counts and default XPS mappings during probe
+before register_netdev() (clearing them on registration failure), and
+configure default mappings for newly added TX queues in
+gve_queues_start() right after netif_set_real_num_tx_queues() succeeds,
+which already clears mappings for removed queues.
 
-This issue was found by Sashiko during review of a related XPS change
-and confirmed by code inspection but not triggered directly. The fix was
+Use gve_get_numa_cpu() under cpus_read_lock() with
+__netif_set_xps_queue() so default XPS mappings match NUMA-local IRQ
+affinities 1-to-1. Wrapping within the device's local NUMA node is
+intentional to preserve TX/IRQ cache locality even when TX queues exceed
+the local node's online CPU count (in which case remote-node CPUs fall
+back to skb_tx_hash()).
+
+The preservation issue was hit on GCE VMs when modifying queue counts or
+ring parameters with custom XPS mappings, and the NUMA misalignment was
+found by Sashiko during review and reproduced on a multi-NUMA GCE VM by
+binding the device to NUMA node 1 and reloading the driver. The fix was
 tested on single-NUMA and multi-NUMA GCE gVNIC VMs using both GQI and
 DQO queue formats.
 
+Fixes: 4edf8249bcd1 ("gve: Add netif_set_xps_queue call")
 Fixes: d991666b7b69 ("gve: make IRQ handlers and page allocation NUMA aware")
 Cc: stable@vger.kernel.org
 Reviewed-by: Jordan Rhee <jordanrhee@google.com>
@@ -122,106 +134,142 @@ Signed-off-by: Eugene Lee <eugenehlee@google.com>
 Signed-off-by: Joshua Washington <joshwash@google.com>
 ---
 Changes in v2:
-- New patch split out from v1 to assign IRQ affinities only to online
-  CPUs under cpus_read_lock(), avoiding offline CPUs and stale cached
-  masks across CPU hotplug (Sashiko).
+- Drop cached block->affinity_mask and use gve_get_numa_cpu() under
+  cpus_read_lock() with __netif_set_xps_queue() to avoid stale masks
+  across CPU hotplug and align default XPS with NUMA-local IRQs
+  (Sashiko).
+- Track priv->num_xps_queues and update XPS mappings in
+  gve_queues_start() after netif_set_real_num_tx_queues() succeeds to
+  handle partial failures and queue-count clamping on reset (Sashiko).
+- Set initial real TX/RX queue counts before register_netdev() in
+  gve_probe() and split cleanup into gve_clear_xps_mappings() (Sashiko).
+- Document why default XPS mappings wrap within the local NUMA node
+  (Sashiko).
 
- drivers/net/ethernet/google/gve/gve_main.c | 49 ++++++++++++++--------
- 1 file changed, 31 insertions(+), 18 deletions(-)
+ drivers/net/ethernet/google/gve/gve.h       |  1 +
+ drivers/net/ethernet/google/gve/gve_main.c  | 52 ++++++++++++++++++++-
+ drivers/net/ethernet/google/gve/gve_utils.c |  4 --
+ 3 files changed, 52 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index 90b633eb39ea..b3a45e059210 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -905,6 +905,7 @@ struct gve_priv {
+ 	struct bpf_prog *xdp_prog; /* XDP BPF program */
+ 	u32 rx_copybreak; /* copy packets smaller than this */
+ 	u16 default_num_queues; /* default num queues to set up */
++	u16 num_xps_queues; /* last number of configured XPS queues */
+ 
+ 	struct gve_tx_queue_config tx_cfg;
+ 	struct gve_rx_queue_config rx_cfg;
 diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 5156259232b2..2902988fd270 100644
+index 2902988fd270..deb3fc451c5a 100644
 --- a/drivers/net/ethernet/google/gve/gve_main.c
 +++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/bitmap.h>
- #include <linux/bpf.h>
-+#include <linux/cpu.h>
- #include <linux/cpumask.h>
- #include <linux/etherdevice.h>
- #include <linux/filter.h>
-@@ -502,12 +503,25 @@ static void gve_free_notify_blocks(struct gve_priv *priv)
- 	priv->msix_vectors = NULL;
+@@ -1474,6 +1474,41 @@ static void gve_turnup_and_check_status(struct gve_priv *priv)
+ 	gve_handle_link_status(priv);
  }
  
--static const struct cpumask *gve_get_node_mask(struct gve_priv *priv)
-+/* Caller must hold cpus_read_lock(). */
-+static unsigned int gve_get_numa_cpu(struct gve_priv *priv, unsigned int idx)
- {
--	if (priv->numa_node == NUMA_NO_NODE)
--		return cpu_all_mask;
-+	const struct cpumask *node_mask;
-+	unsigned int num_node_cpus = 0;
-+	unsigned int cpu;
-+
-+	if (priv->numa_node != NUMA_NO_NODE) {
-+		node_mask = cpumask_of_node(priv->numa_node);
-+		num_node_cpus = cpumask_weight_and(node_mask, cpu_online_mask);
-+	}
-+
-+	if (num_node_cpus)
-+		cpu = cpumask_nth_and(idx % num_node_cpus, node_mask,
-+				      cpu_online_mask);
- 	else
--		return cpumask_of_node(priv->numa_node);
-+		cpu = cpumask_nth(idx % num_online_cpus(), cpu_online_mask);
-+
-+	return cpu;
- }
- 
- static int gve_alloc_notify_blocks(struct gve_priv *priv)
-@@ -592,10 +606,8 @@ static void gve_teardown_notify_blocks(struct gve_priv *priv)
- static int gve_setup_notify_blocks(struct gve_priv *priv)
- {
- 	const struct gve_ctrl_ops *ops = priv->ctrl_ops;
--	const struct cpumask *node_mask;
--	unsigned int cur_cpu;
--	int i;
- 	int err;
++static void gve_set_xps_mappings(struct gve_priv *priv)
++{
++	u16 num_tx = priv->tx_cfg.num_queues;
 +	int i;
- 
- 	/* Setup Management Vector */
- 	err = ops->setup_mgmt_irq(priv);
-@@ -605,8 +617,6 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
- 		return err;
- 	}
- 
--	node_mask = gve_get_node_mask(priv);
--	cur_cpu = cpumask_first(node_mask);
- 	for (i = 0; i < priv->num_ntfy_blks; i++) {
- 		struct gve_notify_block *block = &priv->ntfy_blocks[i];
- 		int msix_idx = gve_ntfy_to_msix_idx(priv, i);
-@@ -624,17 +634,20 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
- 		}
- 		block->irq = priv->msix_vectors[msix_idx].vector;
- 		block->irq_requested = true;
--		irq_set_affinity_and_hint(block->irq,
--					  cpumask_of(cur_cpu));
-+	}
- 
--		cur_cpu = cpumask_next(cur_cpu, node_mask);
--		/* Wrap once CPUs in the node have been exhausted, or when
--		 * starting RX queue affinities. TX and RX queues of the same
--		 * index share affinity.
--		 */
--		if (cur_cpu >= nr_cpu_ids || (i + 1) == priv->tx_cfg.max_queues)
--			cur_cpu = cpumask_first(node_mask);
-+	cpus_read_lock();
-+	for (i = 0; i < priv->num_ntfy_blks; i++) {
-+		unsigned int idx;
-+		unsigned int cpu;
 +
-+		/* TX and RX queues of the same index share affinity. */
-+		idx = i % (priv->num_ntfy_blks / 2);
-+		cpu = gve_get_numa_cpu(priv, idx);
-+		irq_set_affinity_and_hint(priv->ntfy_blocks[i].irq,
-+					  cpumask_of(cpu));
- 	}
++	/* Removed queues are cleared by netif_set_real_num_tx_queues(). */
++	if (priv->num_xps_queues < num_tx) {
++		cpus_read_lock();
++		for (i = priv->num_xps_queues; i < num_tx; i++) {
++			unsigned int ntfy_idx = gve_tx_idx_to_ntfy(priv, i);
++			unsigned int cpu = gve_get_numa_cpu(priv, ntfy_idx);
++
++			__netif_set_xps_queue(priv->dev,
++					      cpumask_bits(cpumask_of(cpu)),
++					      i, XPS_CPUS);
++		}
++		cpus_read_unlock();
++	}
++
++	priv->num_xps_queues = num_tx;
++}
++
++static void gve_clear_xps_mappings(struct gve_priv *priv)
++{
++	int i;
++
++	cpus_read_lock();
++	for (i = 0; i < priv->num_xps_queues; i++)
++		__netif_set_xps_queue(priv->dev, cpumask_bits(cpu_none_mask),
++				      i, XPS_CPUS);
 +	cpus_read_unlock();
++
++	priv->num_xps_queues = 0;
++}
++
+ /* The passed-in queue memory is stored into priv and the queues are made live.
+  * No memory is allocated. Passed-in memory is freed on errors.
+  */
+@@ -1508,6 +1543,9 @@ static int gve_queues_start(struct gve_priv *priv,
+ 	err = netif_set_real_num_tx_queues(dev, priv->tx_cfg.num_queues);
+ 	if (err)
+ 		goto stop_rings;
++
++	gve_set_xps_mappings(priv);
++
+ 	err = netif_set_real_num_rx_queues(dev, priv->rx_cfg.num_queues);
+ 	if (err)
+ 		goto stop_rings;
+@@ -3108,16 +3146,28 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!gve_is_gqi(priv) && !gve_is_qpl(priv))
+ 		dev->netmem_tx = NETMEM_TX_DMA;
+ 
+-	err = register_netdev(dev);
++	err = netif_set_real_num_tx_queues(dev, priv->tx_cfg.num_queues);
++	if (err)
++		goto abort_teardown_device;
++	err = netif_set_real_num_rx_queues(dev, priv->rx_cfg.num_queues);
+ 	if (err)
+ 		goto abort_teardown_device;
+ 
++	gve_set_xps_mappings(priv);
++
++	err = register_netdev(dev);
++	if (err)
++		goto abort_clear_xps;
++
+ 	dev_info(&pdev->dev, "GVE version %s\n", gve_version_str);
+ 	dev_info(&pdev->dev, "GVE queue format %d\n", (int)priv->queue_format);
+ 	gve_clear_probe_in_progress(priv);
+ 	queue_work(priv->gve_wq, &priv->service_task);
  	return 0;
  
- abort:
++abort_clear_xps:
++	gve_clear_xps_mappings(priv);
++
+ abort_teardown_device:
+ 	disable_work_sync(&priv->service_task);
+ 	gve_teardown_device(priv);
+diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
+index 930555ac8fe9..2750c8c18fbe 100644
+--- a/drivers/net/ethernet/google/gve/gve_utils.c
++++ b/drivers/net/ethernet/google/gve/gve_utils.c
+@@ -26,16 +26,12 @@ void gve_tx_remove_from_block(struct gve_priv *priv, int queue_idx)
+ 
+ void gve_tx_add_to_block(struct gve_priv *priv, int queue_idx)
+ {
+-	unsigned int active_cpus = min_t(int, priv->num_ntfy_blks / 2,
+-					 num_online_cpus());
+ 	int ntfy_idx = gve_tx_idx_to_ntfy(priv, queue_idx);
+ 	struct gve_notify_block *block = &priv->ntfy_blocks[ntfy_idx];
+ 	struct gve_tx_ring *tx = &priv->tx[queue_idx];
+ 
+ 	block->tx = tx;
+ 	tx->ntfy_id = ntfy_idx;
+-	netif_set_xps_queue(priv->dev, get_cpu_mask(ntfy_idx % active_cpus),
+-			    queue_idx);
+ }
+ 
+ bool gve_rx_was_added_to_block(struct gve_priv *priv, int queue_idx)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
