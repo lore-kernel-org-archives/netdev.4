@@ -1,70 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798108416;
-	b=w+Zo5jD2+V8bEI6R5WrYi+FPHG6BbQEfoyFPPjIIZ9jhTi4LGmHquNplPA+0WuCm+NcL
-	 sKuU2U+mpQ4JvnZVbhQDCYmWXZnV+TlfkwBZodSkshZERaH5y0UA1mZNNZqvakBtS2O/L
-	 ChV758v5PvLgbZzUX0NttihfE3Sl7iFqC143gXZ8o+TMpZIaL3yuj/UZnlvPaGdpTNzTQ
-	 euXGCOIptKBWlmgwxnu9HPORlpoCwIQ6IOsrFWcoWjWwln1S4fsp/uUotJ4DWMGcZKkd8
-	 yRukY/FApPf6k0sLprt+kA01x5mP+2MIaAE4JaSxdfe3u7LUETEhPouPX+lQ9bILYrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108416;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=INqHiIj7d6M6HWNVp2SasZKlygOym+rneuYVQrSFGjI=;
-	b=HsHJ5WiJg1sJdKfB1xmtU/kgdp/UL606Wp6Jn8FoLaI9aHigjupfP/iTDX8fWikJr/5C
-	 Ltk0XEBFlEdoq2IWih2Zpc0PiB6r+3mRlZZkudlRf/Eq9I0JWfM2d2k+AMzNLpDvWiBw3
-	 NRBf9qK78bVw//1OWFbfIdLNligeiwtE6mgmJqmgF9lzu4gbZ9XoAPwABYqw/P34eAzyp
-	 4tBTgRozA68rTyrACvIuaT1z7rsHhn93en6JOXqXHzRA/cTRVJEWV2MohwMiN1+4qQ08s
-	 ZiaCSDA5Mr2r0e2ZpQEQXxQRVFLisfBxh2SK81xzyvVRh2qwah303WXexz61V8wCVdg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=SXZekweM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798108643;
+	b=r+DeHr/jPnGpJ1St+RhBFufL5ON53gyYuH+4gJpPkOxp3vbU+9g0b/5XLK/V9qyuom6X
+	 u8wo7J886yIVIUQ5MAdhWWVPGLhTDi+XOGDioZPIQbHknEQI2Tc1EeoDjRZYSoVFiQF8v
+	 aD+sM2WA7nVgfaPdBt/yY+UZXXPHYvS2zoDlkRrXcvRo4gOdil8fDqCC8bpF0pIcT+RFB
+	 SD9BdSwXrE/xjsmebh8svXzeEzgiW9bSDwVD1heptsrQFHufommASQ3KpXXLK5oPhDGuv
+	 KaxAb/AKGiKOgle0zONHs4u83P9hAjClThCetL2dSyxgwp6MggMp2ywjOmWURxwht0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108643;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=qm2e2hWd5hAJdl4+kC2e43gmWSuVQB7qzyLeCye7yr4=;
+	b=b9cZnfRro8AzTjaH+5TsFhmdYiGnpYi0pBwyPG/0d07RqiW7ZLqkNVPELljWkR1aYvzs
+	 ZCAuChDx2F0L2Nt3+5JSDtBwaMRPdxIK23aOj705ELTA/dy62ib+EpphQMnUZ0QAra3IL
+	 /g9PMNYSRT91mc/6bB+9wyeYf9aacOm5cjOsSk8BnBfnaRL90DqnV+ZmZ9p/IHSLGCEYJ
+	 sRvOSWdhsNi7g/ZLlcIxtPLxRDTDpg9vOkBWxakE+UpKV55z3rUFSyE4vdots+smywRqn
+	 tu2uiY2xqqxjoSFiLbRCTOUIOM4C1xORfqZETEEtbPTYL5F2HizK6A7otS2+0OoSEgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=iFRcAoTG;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A3B606A31A;
-	Thu, 24 Dec 2026 10:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A3B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D31C606A31A;
+	Thu, 24 Dec 2026 10:37:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D31C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=SXZekweM
-ARC-Seal: i=1; a=rsa-sha256; t=1798108400; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HbsbCaW0XusmmwBRCbVyiC2xT0OoezyDm5xS7Y41l/qwhMoDhFWJ2foYi2/TDDuERTiwO9oOTeoqQZvQJgD/2P9fB2G5zPkIn3TAVdyQVDWt7KdF0wSJmW5Euyhljm7mAGBdpbkQ2uo8bQJMK/BtN6MNMJvGT808DJYcQaZ/sJo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798108400; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=INqHiIj7d6M6HWNVp2SasZKlygOym+rneuYVQrSFGjI=; 
-	b=ZpCRp5Qg7ZM7UDPpxynd17v/mfqKLLTsB1BhdJSpxzkm8vKq+M8S6vXBYs9zI1Eap6vOGkV3mgb5/zaERB5+MzEK+ksYruOe1dP3C7y5X3pLcEHKvCJ0GA0tiLgCI55gUvyZhWsqVLU7M6l4Yzv3hio2UBFkX8H6n+zTgLQBUxg=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=SXZekweMvaW5IZClGMNKEpRvaN0YUEvnTAvX3vpkqlGhWmpkoWOCkuKamGFeB0x/om2odVx9/kR+EH0VoRAx9PrrXVF2btUIvY1YUlL9vSN98MQWIdVkxb5pV7l5XT6U2GsWHYqkhy3FX5c+FfZJhgTCz2S8abEy+2NFIbsYugs=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=INqHiIj7d6M6HWNVp2SasZKlygOym+rneuYVQrSFGjI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798108399517959.3608295927999;
-	Thu, 24 Dec 2026 11:33:19 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: justin.iurman@gmail.com,
-	andrea.mayer@uniroma2.it,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] ipv6: sr: fix entries missing from HMAC dumps
-Date: Thu, 24 Dec 2026 10:33:16 +0000
-Message-ID: <20261224103316.1996102-3-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224103316.1996102-1-luciano@lucianonery.dev>
-References: <20261224103316.1996102-1-luciano@lucianonery.dev>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=iFRcAoTG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=qm2e2hWd5hAJdl4+kC2e43gmWSuVQB7qzyLeCye7yr4=; b=iFRcAoTGronZitGm7WXGkplSrQ
+	oFailQOQnaob+uNxU9f5Q4YQi0rfHtNiGEpqioU9CAdGMzvLiv0KZ07VNZxsiQtji6fxbM/HwdEPg
+	+87hSo4gntd9NAzAThKONUIkjHOgqK0Hrh33TMlGIz58fnF4/gq5Dk+JEU9YdzVUC8bo=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xggCA-006tVc-7f; Thu, 24 Dec 2026 11:37:14 +0100
+Date: Thu, 24 Dec 2026 11:37:14 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the
+ PMA
+Message-ID: <ce631568-7a0b-4a40-a847-2b679b498495@lunn.ch>
+References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+ <CAPTcHHR0ui0sPZ36uiuCZSi4kGDPsP2tjM1kAqwMByMGLXO3hg@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,73 +69,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPTcHHR0ui0sPZ36uiuCZSi4kGDPsP2tjM1kAqwMByMGLXO3hg@mail.gmail.com>
 
-seg6_genl_dumphmac() takes the next entry from the hash table walk before
-it knows that it fits in the skb. When it does not fit, the walk has
-already moved past it, so the next call continues with the entry after
-it. One entry is lost at every skb boundary, and the dump still reports
-success.
+> >  static int aqr113c_get_features(struct phy_device *phydev)
+> >  {
+> > -       /* AQR113C does not correctly report 10G in PMA extended abilities.
+> > -        * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
+> > +       /* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
+> > +        * haven't been read. Set the MMDs needed to read the abilities.
+> >          */
+> > -       int ret;
+> > +       phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
+> >
+> > -       ret = aqr111_get_features(phydev);
+> > -       if (ret)
+> > -               return ret;
+> > +       linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+> >
+> > -       linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
+> > -                        phydev->supported);
+> > -
+> > -       genphy_c45_read_eee_abilities(phydev);
+> > -       return 0;
+> > +       return genphy_c45_pma_read_abilities(phydev);
+> >  }
+> 
+> Original patch manually set the 2.5G/5G/10G abilites for CL22 mode,
+> now it totally relies on the PMA registers reporting 2.5G/5G/10G
+> correctly in case of C22 access for a C45 PHY.
 
-Peek at the entry instead, and only advance the walk once the entry is in
-the skb.
+Looking at the driver, the aquantia devices do often seem to get this
+wrong. I suspect this might be down to provisioning in the firmware
+blob, and provisioning tends to be per board. So there is some risk
+here. I really wish this provisioning would go away, so we have
+consistent brokenness, but Marvell says it is necessary.
 
-Also return -EMSGSIZE when genlmsg_put() fails, as that only means that
-the skb is full. The current -ENOMEM ends the whole dump with an error.
+> It does not bring any benefit instead it raises risk if PMA registers
+> can't report correctly in some corner cases possibly.
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Mythos 5.2 subagents.
+What happens on the platforms you have? Is your provisioning broken in
+different ways?
 
-It was validated on an unmodified kernel in QEMU, with a script that
-adds 400 HMAC keys over generic netlink in a new network namespace,
-dumps them and compares the key IDs. With a 32 KB receive buffer 399
-keys were dumped, with a 4 KB buffer 390. With this change all 400 are
-dumped in both cases.
-
-Fixes: 4f4853dc1c9c ("ipv6: sr: implement API to control SR HMAC structure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
-pls dont judge me for the AI, I already got another model, but I didn't
-want to throw away the limits we got for Christmas and already had
-
- net/ipv6/seg6.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
-index 8c2b156c227a..78e62732eb57 100644
---- a/net/ipv6/seg6.c
-+++ b/net/ipv6/seg6.c
-@@ -319,7 +319,7 @@ static int __seg6_genl_dumphmac_element(struct seg6_hmac_info *hinfo,
- 
- 	hdr = genlmsg_put(skb, portid, seq, &seg6_genl_family, flags, cmd);
- 	if (!hdr)
--		return -ENOMEM;
-+		return -EMSGSIZE;
- 
- 	if (__seg6_hmac_fill_info(hinfo, skb) < 0)
- 		goto nla_put_failure;
-@@ -374,7 +374,7 @@ static int seg6_genl_dumphmac(struct sk_buff *skb, struct netlink_callback *cb)
- 	rhashtable_walk_start(iter);
- 
- 	for (;;) {
--		hinfo = rhashtable_walk_next(iter);
-+		hinfo = rhashtable_walk_peek(iter);
- 
- 		if (IS_ERR(hinfo)) {
- 			if (PTR_ERR(hinfo) == -EAGAIN)
-@@ -392,6 +392,9 @@ static int seg6_genl_dumphmac(struct sk_buff *skb, struct netlink_callback *cb)
- 						   skb, SEG6_CMD_DUMPHMAC);
- 		if (ret)
- 			goto done;
-+
-+		/* Only move on once the entry is in the skb */
-+		rhashtable_walk_next(iter);
- 	}
- 
- 	ret = skb->len;
--- 
-2.47.3
-
+     Andrew
