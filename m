@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101520;
-	b=iVETBWWiCgFgXpmR89dBuh+7cPCfEL7vZfdEfxhHaLZyPa2ZWoJT6NtvqIMw7CkyzbJA
-	 dC7PKihggB+foT91kqpjGxdp4egd8F6erX4V1pRtmbzcAhrWfI/LNbZ//1t4P4h/cuh+F
-	 UmvC+6XZM0hoGeYHOehi3HaG2nJWJQOLv42+nV7QS834DFStKLUrfTbzOhiWmG/tyn7lZ
-	 VoRVTUNIcgnMEdRIuvMbbkRWEqdO1MJsr3ZFihx8U+CKQZQHKnFjSTIbW7d4ncae2dlfO
-	 FW2ZdnjevIdQeo2e89dtmVXL8DA0kbsC5QQ3XcuzTJKi5q+BVvsgw9oyQp19cxyuKlw==
+	t=1798101638;
+	b=5ZXXmx2cGaSTzzfe+5e7kQpNUnU/o7VgFzw+v8M3lUvsT12sNlEYMBQlrxGo2UQId8ZG
+	 fCGY5bO/lFoX4E08S2T0OUtWl/LwKeaPQFKW2cmlsaE002MKHBsJQ96wSV/u6sPxZC5ym
+	 t3NgNxYwLfxBxYXCGnFEI87fNQPf2yRPuAK3Hy6DMFZd9pSInhnSQwZo64zozjyQKA/OE
+	 xugOXYTiCM/yZuH5PtcdFV9K07W539Tjlq75/ar4ZXCzi4qYpJR44bQHUOpFaVchH7UpQ
+	 moq0Ech3F1b6mXuPQUsspo2/4UqzQnKmLx1Jzyc5amYC9YuM5pWzKZzPafxkHw1TJjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101520;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101638;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TuAlOef1mFqpo17S36JUWXMT3nu5piENuBRmR6EyZaU=;
-	b=on6VFp4wF4xsGSrRtS6I+NlLStorB0D9CLES2ZoZ+io3wS1P4eTeU1vYJGan7QFCruxh
-	 Yu/yC9v21hcGTEskLSKhfDlkvzZ3aWoVETo5VKXu3fDFPe0ul7eR2LWoFHcTiZkZfurbj
-	 zCWRR1LKUv7vPZ41a2nVgq6LTSEVmwKO/Pz+tYH8R2mnMdsIvLstH7ijvN+yv82xz0cSe
-	 HNO0bHu5XCORF2nxPlmsUulccax1vHoS6OaiLOZBJnnf6wziBHgjRjl4pZLSOWHNDoMed
-	 dBnYwB43Frp8LFCTKIcQV1pMZwtKmpVBH0nCWwxWexXTeCGMMYuXbl1oapiK7MJYYXw==
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=qLpaw0OQbPj622/2xeL4F2KAwoy+s0x1lwjN+qCAA5sPPkPG+lGDTnjqf+zc5sSXTWxI
+	 vyla6634jsJZ9xgsc+iT5Rwf0eFp4nGuaW4VazvVoOF+wVOq88+zQItTb4qOolIzDQEgp
+	 vUQM9NQq5ldLckZMi4T74T88HmyJ9u4NWXDgx2ZLdZXokftgTJrpl1gBxLgA9mZcEwlIc
+	 Dy3q22g69BwKjbz7uEm+5R+C54f+U0a/nIWpypxYMRMWS3gU3nKGm/XV5woMqSfYFrW9m
+	 7uG5E85jKuZoGZEHgpqq6pSSjZx6o2XEPs8+NZ8vhRtwqJcgU7PWf5RYU+qtu7z7dfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lMOocit4;
-	arc=none smtp.remote-ip=115.124.28.193
-Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lk0fTw32;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C04606A322;
-	Thu, 24 Dec 2026 08:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C04606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFB7606A31A;
+	Thu, 24 Dec 2026 08:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lMOocit4
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798101509; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	bh=TuAlOef1mFqpo17S36JUWXMT3nu5piENuBRmR6EyZaU=;
-	b=lMOocit4rPo7HI6HOySnvlL769C6ZMZajsJb+tPLUWh8mLZxmVhWLF5b5evGqJ4OlBv79vXfVptgqCpEkvNAZXTSEQsoQ9nV1LgYOWr5h42OKLq3+52Q4BCFekNQ85LKmodlmVn6de7/oQe2za5VAB20MhJCIHhRZgkuLHw9YX8=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1074543|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.0089806-0.00438277-0.986637;FP=12660691473659882878|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kV7Ibqb_1798101508;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kV7Ibqb_1798101508 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 16:38:29 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
- an invalid buffer
-Date: Thu, 24 Dec 2026 16:38:28 +0800
-Message-ID: <179810150823.2952184.3253882718293864652@xiaopeng.com>
-In-Reply-To: <179806447005.179043.16682569631432878713@kernel.org>
-References: <20261221102054.757760-1-guozh23@xiaopeng.com>
- <179806447005.179043.16682569631432878713@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lk0fTw32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C731F000D9;
+	Thu, 24 Dec 2026 08:40:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798101637;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lk0fTw32EF6kdOcWtbJhjTjm0Gja3xvBHJvsyZQE/F+q2r7nr/NqWZdHq30M8lIE8
+	 XDH/iml1Rhy9HmT9uWUIhqGg7q7dmn6EDKFBxt26k19tPesbayZvKpfMvsfPA/1zyz
+	 aubnYt3jhE/Mrhbq5hX2tIfhE0Vzntxt5iWSzaQhA9PAQKFO0pM8V6kzIDBdSGXebg
+	 YU/uqf2ITXgxfTrxQnpMQpboJ62s8ww4UCCccJBgeNuNvocPtc3u5rcGtF2ikIrhCx
+	 HGd4OvQZNSJOFLM7n9CA3AqLZb/YggX/7IrYBT2x0+dGrDQu96aq9dqOCRsbmr0sRn
+	 ygBVp08SX3hEA==
+From: netdev-bot+sinfo@kernel.org
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jeff Layton <jlayton@kernel.org>,
+ Chuck Lever <cel@kernel.org>, Alexander Mikhalitsyn <alex@amutable.com>,
+ Jan Kara <jack@suse.cz>, Alexander Aring <alex.aring@gmail.com>,
+ Amir Goldstein <amir73il@gmail.com>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-fsdevel@vger.kernel.org, linux-serial@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] fcntl: store the thread group's pid as the file owner
+Date: Thu, 24 Dec 2026 08:40:36 +0000
+Message-ID: <179810163603.3287.15242752535683450841@kernel.org>
+In-Reply-To: <20261224083726.13969-1-dennylin0707@gmail.com>
+References: <20261224083726.13969-1-dennylin0707@gmail.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,31 +74,25 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi,
+Hi!
 
-Thanks for the review.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On the [Medium] point: yes, a device that keeps posting descriptors
-with a non-zero status and an invalid handle would keep the loop
-going, exactly like the pre-existing !buff->skb path already does.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-v3 posts in a moment and closes that: slic_xmit_complete() now gives
-the whole loop a SLIC_MAX_TX_COMPLETIONS budget of iterations instead
-of counting only the frames, so the skip path added here, the no-skb
-path and any other continue path cannot keep it running in softirq
-context.  tx_packets and tx_bytes still only count completions that
-complete.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-The change for a zero handle is deliberate: before, the loop ended
-without clearing the status descriptor and without advancing
-stq->done_idx, so the same entry was read again on the next interrupt
-and the completions behind it stayed out of reach.  Consuming the entry
-and moving on is what v2 fixed there.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-The pre-existing RX length check in slic_handle_receive() is outside
-the scope of this patch; I will look at it separately.
-
-Regards,
-Guo Zihao
-
-pw-bot: cr
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
