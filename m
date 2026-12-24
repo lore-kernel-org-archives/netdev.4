@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080523;
-	b=m8JRQPsVa5f6+K5OcjKIQidh4zvA/1KxBzwQTdgLt+gZo+lRhH+6zHd83oKhwUCTD2Hg
-	 wLeY8ZpocY1EnOVNpyUIGlDdUtag9MrW1ZIshl+GGiGs1oyzI94O/5p8vRFtrp4mnHnH1
-	 0AQeHN0iPg7ZdyAoAAe/5Qjb4SGpSd5ViZWgFuqQMAAjSzXvd6UaPGLqLCy9i1ou/n7yZ
-	 OcxDJt+wyle+jt+gd+RasoVFfMITFeOb7UUVGBAQkrzEx140dlDZIDAY9N/Bc85UJEqw5
-	 NUpSXt3qI1KvbTZgbCpPv+WNc1HUxiKuntseMEPYzXkXy2EPdOqsVml4ytHwPhs0OIw==
+	t=1798081325;
+	b=3RCdCG7Nec6WrnSsBoRj/kBNoeQgPs5LUX/ZzyggXyoaPtXOTDUNcIWr9AqCTOe/lutY
+	 Pr/9AKt4YWTC22sl7jsv3hKU/z+CWj7NN/PRNLvXfHS1uq23XF6K2Vs5vlZ1T9wfr36q8
+	 5fRc3+w7xd5uMPFFct/pvnImlDPB4WVpFQ/hzr/G4LDXVGjm4+XBGuEwZIK48msSkWPUi
+	 vEvgIyQQm+aQ9mW6rZ4J9jckf/bdbdEzwX5x1K6iTZYD/FW/PBSTpHHAbV5hp0fnDGjtI
+	 QQwWL9OccmiwAYdudDoIq9q14zqAj6WmO96vvtqDrUeyYReqzQWBnN/L5chllsBJTRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080523;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=iSL1wRR5mTGglB42gs2D45re3Blm8P0cKnCxYXo/KF4=;
-	b=d8zmtDnTjnUNCuwQEwoVhfta/aDTj5C50wFUx8rtXFYGmreJcE9QNz1GKEf0QPijHg/z
-	 FYqQ93dB9dDczm8fbWYsPCM1Ymw/xBB0j8k60fELqcy6xdj2mfgEnjA1a4UzXhzh5pm4Z
-	 wp0mPcl2iU4vs66MWhUa9s6wzt+8MiRnHCSnuQLc9ZZTPvTEiWBvBoRuLOGbkW7U+3I//
-	 WpWJxtYfWM4xVOXFuiKE++YaBIdJZvIBVKMIUeeWkRc+c60k6WwzV32zh5xCsvwh6WB4s
-	 42/2TFCL/bMy0fVT5srbb6M2TOyO9ddaqT8uI4lexq5Xbzjos0QcC0TIVkp15CY3ZSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081325;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ECd7oS7gY7SFH3cdVaO0ioreVVnzHfD7IsQFC6HQp7k=;
+	b=V6CyeAA6oD5lPQHz70qZ4puWPbtCCzThk1wyaobEqMWNoEQrV8dT9TdKQLn2cgQ8Qg9T
+	 WIi4qGjjXXtun8VtTgAm7TEILsKrN9HBuuHf0XuBg7QQjrDCQyQvEocG+5v41k1oKRVvj
+	 Y+H686MeUTRhhp4rKO8bWXhi/V5HkVLhMFPJAoYZc2LuQoeD1FFf/+8WaO9WQqRWfEr6n
+	 yAcELUaF/RbuLGtbT9QOCQ+p3XFn77KYKasfqg1JghdWTHeac+TVuB3/VoWK/O9Vgti8x
+	 8V22jh0f8yAch2NK+B2mM1l7hALyVBvoNYNFQ1kK9a103Zour1FOGMu/Yjt1tR/Na7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PanRDYe5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4ED606A338
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4ED606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8667f7cff70so2453051a34.2
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 18:48:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080521; x=1798685321;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iSL1wRR5mTGglB42gs2D45re3Blm8P0cKnCxYXo/KF4=;
-        b=OkV8VZY91JPhaRmaUec+fIrUtSPiOGWdRNK4tGZ0Rqeya286ceznJ5V/4GwtF13QeF
-         iG7IXj+bGy8/OK5gAIAaVm8oo/gx86ETpJfmeITgf2/hiw6oe+/gMSxpGhTvTfNBmKWI
-         zgxczDweeqXy7HKb2ZKqA43Yaj/l9dQ1NpA9lm+xj+V1owbaqXv9bn+Fih3yi04k7ddb
-         JhDcJhLKZpA7pBNVhlkoNglsHhTDDCRNNIfl5TskIQwrDLCkcDLOsWDaY1dqzQFN/BBI
-         6XZGb50XzSL44U9eJfk6st3bmhKXPkpyeMANzWg2fzyHE5QpzK2S9ycm1V194/OyU0F6
-         rnPg==
-X-Forwarded-Encrypted: i=1; AL+hErGOG2rHEgyqSn2pn5ofToPZYaLAFWnK6q9hk96Jv6a1GYaJhBRTOh2N9CbVFiH4ehsMg86SwoU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZCtwoYMyIWJ/pQiaiLB7Jj4IRysL4NjCNk5iqCx3bZn88du4j
-	GMG2NtfLDvH6eC04TmFT7Pz56ArilKeQTb8QXKx4Xf2i8myjeiS18MrsaNLYfWjti6VdxoSmU6D
-	mDJzo+O89p/JoGICahgqfwzGSJnCXspsBVciP97E3j6UfmDjsxH9wwhJOFX0=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25049606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 03:02:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PanRDYe5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43A561F000D9;
+	Thu, 24 Dec 2026 03:02:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798081324;
+	bh=ECd7oS7gY7SFH3cdVaO0ioreVVnzHfD7IsQFC6HQp7k=;
+	h=From:To:Cc:Subject:Date;
+	b=PanRDYe5FVxC/6Hco8p39CtZt2fk7SDqs3lRrt3b116HE9IwNDCFsAohdxS1vDhB5
+	 NbVm7vBhGGSNhEJATlT4f4ZwX67AmX5DgA0zQanMp6Luc081Uh0EXVyC7fs1Y+FDEq
+	 n/4QnhH8owvrOENuuG2sQWQrRtd7DS6vNZ5zV8mLyP5C58cbsYPHz7EwcChooWZrwI
+	 QR3gUHARz8UQ4PiZy0XP6kP3ZNJe2VNTpImMsq85le7qQjRKZM3rFhNfV6I5xMn5vI
+	 eTZCaQwSyeu4qh/5/n59FHtLrogrXdcUfWdclGezsBccdKvdbSIzZsZQj7PHxmmBAe
+	 spjgkT61Vv8GA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: netdev@vger.kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Simon Horman <horms@kernel.org>,
+	Josef Bacik <josef@bacik.io>,
+	linuxppc-dev@lists.ozlabs.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH net] net: kunit: align build_skb() sizes in gso_test_func()
+Date: Wed, 23 Dec 2026 19:00:47 -0800
+Message-ID: <20261224030047.407161-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,163 +63,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c137:b0:586:85aa:f250 with SMTP id
- 5614622812f47-5899cabccd6mr6844088b6e.30.1798080521731; Wed, 23 Dec 2026
- 18:48:41 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:48:41 -0800
-In-Reply-To: <6b2c6891.730ae3bf.1c51ce.003a.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c8809.649a30c8.2d8e6e.0529.GAE@google.com>
-Subject: Re: [syzbot] [wireless?] WARNING in mac80211_hwsim_tx (3)
-From: syzbot <syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com>
-To: johannes.berg@intel.com, johannes@sipsolutions.net, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
-	netdev@vger.kernel.org, ryder.lee@mediatek.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+gso_test_func() passes misaligned frag_size values to build_skb(), which
+places the skb_shared_info at a misaligned address.  This causes a crash
+in frag_list_non_uniform_sg on ppc64le due to a misaligned access fault
+when executing atomic_inc(&skb_shinfo(skb)->dataref).
 
-HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=11749773580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8b2efacf5ef9ffd2
-dashboard link: https://syzkaller.appspot.com/bug?extid=aff609de9ebd785bf4b2
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13eb48ed580000
+Fix this by using SKB_HEAD_ALIGN() to compute the aligned frag_size
+needed for the data and struct skb_shared_info.
 
-The issue was bisected by AI to:
+The two misaligned build_skb() calls were introduced by
+commit b3098d32ed6e ("net: add skb_segment kunit test") and
+commit 4688ecb1385f ("net: expand skb_segment unit test with frag_list
+coverage").  The crash was later exposed by
+commit 7d02a2b23764 ("net: test the skb layouts skb_segment() refuses").
 
-commit d5edb9ae8d568745f893c5c5fa3837d85311b131
-Author: Felix Fietkau <nbd@nbd.name>
-Date:   Tue Mar 14 09:59:53 2023 +0000
+Fixes: b3098d32ed6e ("net: add skb_segment kunit test")
+Fixes: 4688ecb1385f ("net: expand skb_segment unit test with frag_list coverage")
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ net/core/net_test.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-    wifi: mac80211: mesh fast xmit support
+diff --git a/net/core/net_test.c b/net/core/net_test.c
+index 80b41a2b6d7f8..ef696305e2281 100644
+--- a/net/core/net_test.c
++++ b/net/core/net_test.c
+@@ -374,7 +374,6 @@ KUNIT_ARRAY_PARAM(gso_test, cases, gso_test_case_to_desc);
+ 
+ static void gso_test_func(struct kunit *test)
+ {
+-	const int shinfo_size = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+ 	struct sk_buff *skb, *segs, *cur, *next, *last;
+ 	const struct gso_test_case *tcase;
+ 	netdev_features_t features;
+@@ -388,7 +387,8 @@ static void gso_test_func(struct kunit *test)
+ 	} else {
+ 		page = alloc_page(GFP_KERNEL);
+ 		KUNIT_ASSERT_NOT_NULL(test, page);
+-		skb = build_skb(page_address(page), sizeof(hdr) + tcase->linear_len + shinfo_size);
++		skb = build_skb(page_address(page),
++				SKB_HEAD_ALIGN(sizeof(hdr) + tcase->linear_len));
+ 	}
+ 	KUNIT_ASSERT_NOT_NULL(test, skb);
+ 	__skb_put(skb, sizeof(hdr) + tcase->linear_len);
+@@ -429,7 +429,7 @@ static void gso_test_func(struct kunit *test)
+ 				page = alloc_page(GFP_KERNEL);
+ 				KUNIT_ASSERT_NOT_NULL(test, page);
+ 				frag_skb = build_skb(page_address(page),
+-						     frag_size + shinfo_size);
++						     SKB_HEAD_ALIGN(frag_size));
+ 			}
+ 			KUNIT_ASSERT_NOT_NULL(test, frag_skb);
+ 			__skb_put(frag_skb, frag_size);
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=cd3c5066-8075-42be-96fa-581cb90a7276
+base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+-- 
+2.56.1
 
-AI-generated root cause summary:
-On mac80211 drivers that implement legacy .sta_add/.sta_remove callbacks instead
-of .sta_state (such as non-MLO mac80211_hwsim), a mesh peer station added
-without NL80211_STA_FLAG_AUTHENTICATED remains in IEEE80211_STA_NONE with
-sta->uploaded == false and uninitialized sta->sta.drv_priv (sp->magic == 0).
-Such a station can still be installed as an active mesh path's next_hop via
-NL80211_CMD_NEW_MPATH/SET_MPATH (mesh_path_fix_nexthop()), and
-mesh_fast_tx_cache() caches the path without checking sta->uploaded or
-WLAN_STA_AUTHORIZED (unlike ieee80211_check_fast_xmit()). On subsequent frames,
-ieee80211_mesh_xmit_fast() calls __ieee80211_xmit_fast() with this unuploaded
-sta; ieee80211_queue_skb() returns false because ieee80211_get_txq() rejects
-!sta->uploaded, causing execution to fall through to ieee80211_tx_frags().
-Unlike __ieee80211_tx(), ieee80211_tx_frags() does not clear control.sta when
-!sta->uploaded, so it passes the unuploaded station directly to drv_tx(),
-triggering WARN_ON(sp->magic != HWSIM_STA_MAGIC) in mac80211_hwsim_tx().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=aff609de9ebd785bf4b2
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
-
-------------[ cut here ]------------
-sp->magic != HWSIM_STA_MAGIC
-WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline], CPU#2: syz-executor171/6109
-WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline], CPU#2: syz-executor171/6109
-WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at mac80211_hwsim_tx+0x1f18/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2262, CPU#2: syz-executor171/6109
-Modules linked in:
-CPU: 2 UID: 0 PID: 6109 Comm: syz-executor171 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline]
-RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline]
-RIP: 0010:mac80211_hwsim_tx+0x1f18/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2262
-Code: b6 58 1b 89 de e8 58 e9 7c fa 84 db 0f 85 e5 ee ff ff e8 3b ef 7c fa c7 44 24 38 0f 00 00 00 e9 0c ff ff ff e8 29 ef 7c fa 90 <0f> 0b 90 e9 7b e5 ff ff 48 8b 44 24 10 48 05 88 04 00 00 48 89 44
-RSP: 0018:ffffc900031bef58 EFLAGS: 00010293
-RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000201
-RDX: ffff888025d90000 RSI: ffffffff87924b8f RDI: 0000000000000005
-RBP: ffff88804e09ad58 R08: 000000006d537749 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000000
-R13: ffffc900031bf110 R14: ffff88806c982d80 R15: ffff88804c60adc0
-FS:  0000000000000000(0000) GS:ffff88809519e000(0063) knlGS:000000005676b3c0
-CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
-CR2: 00000000ff870000 CR3: 00000000692b9000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- drv_tx net/mac80211/driver-ops.h:38 [inline]
- ieee80211_tx_frags+0x5c9/0xa70 net/mac80211/tx.c:1810
- __ieee80211_xmit_fast+0x834/0x2b70 net/mac80211/tx.c:3896
- ieee80211_mesh_xmit_fast+0xbc1/0x1260 net/mac80211/mesh.c:824
- __ieee80211_subif_start_xmit+0xb36/0x16a0 net/mac80211/tx.c:4484
- ieee80211_subif_start_xmit+0xf8/0x7c0 net/mac80211/tx.c:4741
- __netdev_start_xmit include/linux/netdevice.h:5501 [inline]
- netdev_start_xmit include/linux/netdevice.h:5510 [inline]
- xmit_one net/core/dev.c:4078 [inline]
- dev_hard_start_xmit+0x121/0x760 net/core/dev.c:4094
- __dev_queue_xmit+0x1bef/0x48d0 net/core/dev.c:5114
- dev_queue_xmit include/linux/netdevice.h:3502 [inline]
- packet_xmit+0x24b/0x320 net/packet/af_packet.c:277
- packet_snd net/packet/af_packet.c:3176 [inline]
- packet_sendmsg+0x32f4/0x5020 net/packet/af_packet.c:3208
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- sock_write_iter+0x560/0x5d0 net/socket.c:1267
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:672
- ksys_write+0x1f8/0x250 fs/read_write.c:724
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf7ec4fbc
-Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
-RSP: 002b:00000000ff8737e0 EFLAGS: 00000246 ORIG_RAX: 0000000000000004
-RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00000000ff87392c
-RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
-   4:	e8 0c 89 02 8b       	call   0x8b028915
-   9:	5d                   	pop    %rbp
-   a:	fc                   	cld
-   b:	31 c0                	xor    %eax,%eax
-   d:	c9                   	leave
-   e:	c3                   	ret
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	90                   	nop
-  16:	90                   	nop
-  17:	90                   	nop
-  18:	90                   	nop
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
-  36:	00
-  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
