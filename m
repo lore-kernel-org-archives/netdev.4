@@ -1,50 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798098540;
-	b=UWPB8HKSqKCNGFlVF+VaSIwrYExYvO8YwDKlgkMDuyfWUjDzov8dIPh0zAhaNdkwA02W
-	 s5vNAS8hl2mEowbp+8mxwXAdwZs7zHnM2PfVQdgtWCPvDTUlm/4HDikD3WdFZxgz0mhK3
-	 NQnxuAFL3UK0oJFLBNKqnW052dJKyOfTOuxEw6jkYCC2l0jBF1/A+pqDrIYD3CUqwRFnS
-	 gB7VgVUqbcvJr2rmElMk52A9NjCwMhS3XFMjloXieO/KrOh1dqMpvIB6FYTHkZhQty4hJ
-	 K+Zox6W+4a7sl04PUvOXb8syB3uXpTi1nvPb6TexVT4lhIFILdEMszWj4813dTshm5Q==
+	t=1798098554;
+	b=wibFSnANjLmGDhveORWnw9BJUkhXR8n2I/MmaHzxzzceaQTs41od0qUieNuuM+/5Lb5J
+	 h3YICJB2WGRqJpUb6sqXJtGiPaeKoEO4amqsHFiqraLL2PmzM/8hRCof7o6aANZ99Mb8t
+	 DsHAF6JaL0BnPyyyXrYKvAd2jNC7hGvPdwGWwii1cedVxVsKufBOivaQNBh6tltVPBn69
+	 oBU/XLUfLY2YjrnXAtwaX/BIRo+4sE4H1X0ZG7uK6iDkLXpr2v87eqc4hXrqwcA7xQl6v
+	 fRXHyCY1urbDr7W+e44sR+Vfc65w2HkGhpmRxXTELpt1r5b1iZgarNFEHjSph7hy4BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098540;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:References:In-Reply-To:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:Date:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=OL5RdX0hxvV+PsqgCmabaQXJnt6VRy67WLoHHUlYELg=;
-	b=HLNufKTaCga6MBYQu/m5jC5E9Htn35c2WN9ZyW2WV99oc0zOIki7A21Imx1LoCdZ8Gb8
-	 AddJZ+LQnABHzsrzlIhcAvoDSmfk8B8pXD0W0Q9BVm80X6L25BBzmTHr6WjPRYvWSWlfr
-	 NH1G4xwm0vSym+C2vqXKIc6mNw1f9vphaIsDIavMlBV8900LyLoykr+znRqnIvGYTTpz2
-	 lM9jtWf55eC7pzYwyOwKCgAn+Qhdv/ogjnEMt2WAUPn/Ra9htOg/ZCO5vlIHKcrMrSAv5
-	 dnSMpK4O22qPivcEnewhrS9ZMo6zYENIMal7gQdNgIySes1CDMVxTe2W0abp8AhcLow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098554;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=kzrL+AQ1fo6mAjRizAwwsd2XF3ZVs0WBn1c6719jo94=;
+	b=AtyPHFEko1Cg1gynmVMjei0bctTQLlR5aEPXe/O//OOhdWdBUk6yeVXk6/hAQ1HODIDO
+	 fZlzJDU3kVwx8DfZvcBbWvpIbYB0PtH7aaflcbk5uMBJc4J7bX3TJGmkdA8udaOm5bXc3
+	 V3a75ycKzcCFUkhyFkcVKqU51C5sKiVuRMXXsnhFkZo/YomC5jnRaPVMUvfWvs91Ds9Z4
+	 lY02rTw2HXhv84B9B2X0X3NYnnD764s5T9MTUbqF6RdS69oONTMHBu49Oi08GA7WnQPK7
+	 LlbAbtTnkKg+9pX9WL1keD+1+pqnjzuhegq/Ebbg8C5G9yeVhYbNW7OS3Ei27XD0WjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEWQZJ4X;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BE0606A6AA;
-	Thu, 24 Dec 2026 07:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9BE0606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowAAntF9dzixrEbbGAA--.18777S5;
-	Thu, 24 Dec 2026 15:48:51 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: netdev-bot+sashiko@kernel.org
-Cc: achender@kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com,
- netdev@vger.kernel.org, kuba@kernel.org
-Subject: Re: [PATCH] RDS: IB: add smp_mb() before waitqueue_active() in
- rds_ib_flush_mr_pool()
-References: <179782946960.3834726.17565211227001155962@otcaix.iscas.ac.cn>
- <179807789772.179043.4414281378193436804@kernel.org>
-In-Reply-To: <179807789772.179043.4414281378193436804@kernel.org>
-Message-ID: <179809852301.2423894.108206306937717360@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D91606A324
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:49:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D91606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEWQZJ4X
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so1658896a12.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:49:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798098554; x=1798703354; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kzrL+AQ1fo6mAjRizAwwsd2XF3ZVs0WBn1c6719jo94=;
+        b=gEWQZJ4XQu+ojGI96O7h7tmYfeG0r5pDTkNAQDbE0jhtIvxqLbz0Mo9ruApz2elsik
+         PCW6JRVuhh1U8EFYGtZPB/EfKO2X+jy3MBikMs79L5Ow+QbyZCIy3UYFI8nQUsIjbvw8
+         oUamHbuI3mTTWUn4HH9A/2LsybQSWskjeLQ/Cm3CYcfpyETi+XIpTrIIrMbkavfble7W
+         gIQw9MYXw8SKsiE/DZyeBh/iy434kSaHP2SrsLePH8voZu+Ns/WGD61OuDXWjO/xEIhj
+         9x1Zv0qjC3iXB9p8b+ucEaz8AC2cKMo73wgNrre7ioUQRU0XWTIJjF4sDpccz1wD+43K
+         MCSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798098554; x=1798703354;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kzrL+AQ1fo6mAjRizAwwsd2XF3ZVs0WBn1c6719jo94=;
+        b=n75FM0MuU8Lo1OvrmCzbszI41KTkr+It3jNNfP6QSPyLZGG1iQkM+qoMLSpF+DBsQw
+         GARalslOTzjsz8scT/TvPFHnH+eptWHACUGDLno50FnAnrRCHaLjoCEz0GIIw7Z5bMyQ
+         ChVlkL+sk2GeO3d0lbjwFe0vahuOpxbkcEk7KgqwHfNSqWggbY0zhPFOBSLSlhUXsWDI
+         n+Hd0nAWqIBcXo0j+PRtNAi8gqW/0OfnwMMPQxswCKMDU0jzv1801mApsdRRJU2LT3al
+         illD0PryB6ox09H00S0AIv6kxWyw+lvm8/07QFQwg4gLHLPgtz6v7+doU3jdIIYRYijY
+         PN8g==
+X-Forwarded-Encrypted: i=1; AL+hErEZH6kpNS9JhnzwDV4feEi1JQ++JrbAm8PQnLou4ckxc0WND+l+nI5JW7u5xZKB3pAXz15hSPQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkSOrj4MDlqba2I8Po5DBAwTziDDm0yLgAZPxDfBrUF60eQ36Y
+	crAc6V60bKAJiHdXvg02JzgXJpemCQVkydDEZZuOusKck5Nx6ZHh08W3
+X-Gm-Gg: AZFdTZcy0+3vbRpmWTWGKIa7KAONXj2Ts1biPnI0e3k+5R7QY3AV70yV5zuukM+WpIQ
+	JBrjhrjnT4o0O4024icBBbcJVPoUZhciyWFCzS6kPvWaY6D2O5pupzxFaR5Or/RPBTGSZAbNl+b
+	5KgDJtM8ywu8dvPkkkXPPYVlgIPU1TT57bH2IZqhxJIy0nPAHiUbYgDTFFbuuijzUWlew92HO+E
+	Kr+39OhLEbz2w1caflYzqGlV/nufYjCvlJDHfZG1EacsEabQWpX8thtNLintD6AyQjMbCf2mhkC
+	MP134RthpW7VOUwt9rqZuWqXLfxBLt0CHRs24rf5NNwd/KhAgJlRFGICj5fARdaICWWE9aJKVaW
+	5LryJlQQLYu6AgXFDa6nU3KKXEX4hDl4mlpqFUJpMGrpa5op+cOTn+zrmRzkNhPsoplX/9w4S7D
+	Jxnft4eujspFLcZ7wZ+SOrF4CnRTfGBEDBgqRzyK9DtmpwcvuFG1MyCyCMc3BRmFAb3hN50PZ0d
+	7CVaNAtSxPzzI5UkteR/VeNWRFjtfbMYgjIGjCOwkDVmET/Xhu6APYsuPTzI3x0g/mnK3rxoJeW
+	DVZXHTxdFYkxTNN7hhPWbm85my62NejLGKHbOyNL0pJ+iTHi+bKJa/aDdJOl+Q==
+X-Received: by 2002:a05:6a21:3b8f:b0:3e2:8e5b:2a8a with SMTP id adf61e73a8af0-430dce3a2ccmr7928876637.31.1798098553869;
+        Wed, 23 Dec 2026 23:49:13 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4264993fcsm11319670a12.28.2026.12.23.23.49.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:49:13 -0800 (PST)
+Subject: [PATCH net v2] net: dsa: sja1105: reset the PTP clock before
+ registering it
+From: Alex Guo <alexguo1023@gmail.com>
+To: Vladimir Oltean <olteanv@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org
+Date: Thu, 24 Dec 2026 07:49:07 +0000
+Message-ID: <179809854756.3833856.14245160008834113727@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,34 +93,80 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 15:48:51 +0800
-X-CM-TRANSID:rQCowAAntF9dzixrEbbGAA--.18777S5
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO37k0a2IF6w4xM7kC6x804xWl14x267AK
-	xVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2048vs2IY020E87I2jVAFwI0_JrWl82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28lY4IE
-	w2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84
-	ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2
-	z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcx
-	kEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v2
-	6r106r15McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64
-	vIr41lc2xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v26r12
-	6r1DMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
-	xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xII
-	jxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw2
-	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x02
-	67AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU03rc3UUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-I agree. The model I used after the static-analysis finding tested the
-wrong condition. After prepare_to_wait(), the code checks clean_list, not
-flush_lock. The proposed barrier after mutex_unlock() cannot by itself
-make the waiter retry the lock after joining the queue.
+sja1105_ptp_clock_register() registers the PHC with ptp_clock_register()
+and then returns the result of sja1105_ptp_reset(), which writes to the
+switch over SPI and can fail. In that case the clock stays registered, but
+sja1105_setup() treats the failure as 'not registered' and unwinds from
+out_flower_teardown, skipping sja1105_ptp_clock_unregister().
 
-I withdraw the claim that this change closes the missed wakeup. I have not
-reproduced a blocked task on RDMA hardware. Please disregard this version.
+The PHC is then left registered while the driver's private data is torn
+down, and the ptp_clock object is leaked.
 
-I used AI assistance to prepare the original patch and to recheck the
-review feedback and draft this response.
+The clock is not usable before the reset has completed, so it should not
+be visible to user space until then either. Set up the PTP command and
+the extts timer and reset the clock first, and call ptp_clock_register()
+as the last step. Nothing has to be undone when the reset fails.
+
+Fixes: bb77f36ac21d ("net: dsa: sja1105: Add support for the PTP clock")
+Suggested-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
+
+    Changes in v2:
+    - Reset the clock before registering it instead of unregistering it when
+      the reset fails (Vadim Fedorenko). New subject to match.
+    - v1: https://lore.kernel.org/r/179801222589.3130495.14977763803577291865@gmail.com
+    
+    sja1105_ptp_reset() does not use ptp_data->clock. It only needs
+    ptp_data->lock, which is initialized in sja1105_probe(), and
+    ptp_data->cmd, which is now filled in before the call.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
+
+ drivers/net/dsa/sja1105/sja1105_ptp.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/dsa/sja1105/sja1105_ptp.c b/drivers/net/dsa/sja1105/sja1105_ptp.c
+index 350f958dcb2a..36042251db55 100644
+--- a/drivers/net/dsa/sja1105/sja1105_ptp.c
++++ b/drivers/net/dsa/sja1105/sja1105_ptp.c
+@@ -879,6 +879,7 @@ int sja1105_ptp_clock_register(struct dsa_switch *ds)
+ {
+ 	struct sja1105_private *priv = ds->priv;
+ 	struct sja1105_ptp_data *ptp_data = &priv->ptp_data;
++	int rc;
+ 
+ 	ptp_data->caps = (struct ptp_clock_info) {
+ 		.owner		= THIS_MODULE,
+@@ -905,16 +906,18 @@ int sja1105_ptp_clock_register(struct dsa_switch *ds)
+ 	/* Only used on SJA1110 */
+ 	skb_queue_head_init(&ptp_data->skb_txtstamp_queue);
+ 
+-	ptp_data->clock = ptp_clock_register(&ptp_data->caps, ds->dev);
+-	if (IS_ERR_OR_NULL(ptp_data->clock))
+-		return PTR_ERR(ptp_data->clock);
+-
+ 	ptp_data->cmd.corrclk4ts = true;
+ 	ptp_data->cmd.ptpclkadd = PTP_SET_MODE;
+ 
+ 	timer_setup(&ptp_data->extts_timer, sja1105_ptp_extts_timer, 0);
+ 
+-	return sja1105_ptp_reset(ds);
++	rc = sja1105_ptp_reset(ds);
++	if (rc)
++		return rc;
++
++	ptp_data->clock = ptp_clock_register(&ptp_data->caps, ds->dev);
++
++	return PTR_ERR_OR_ZERO(ptp_data->clock);
+ }
+ 
+ void sja1105_ptp_clock_unregister(struct dsa_switch *ds)
+-- 
+2.43.0
 
