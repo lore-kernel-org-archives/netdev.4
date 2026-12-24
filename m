@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091918;
-	b=OnOcTkR2mfT8Zlu0dOQ+c6TkSvrju4YlAailcRY7JxGVWe3FcU5X5/J3K3taf9hcrTkE
-	 949Q9ZNPxN9peDlyjyBBqhicvbkvW7qxoQ3Xfrk1D2+iABpKS8Sr0SPEd2m8qWUA03Cj+
-	 U9FO6ZsHvk67ttB79OmqFo3HjDaZ71o4MNsM7tWWbYCJiUekrZ+zggoa+Dsp+DnQEAwxR
-	 A/fktTDQE3WE3DKH7l3jlVdnxJTNEORGYpk0+s3uqePCWotZVvt922BBsh+31iKYhhpIe
-	 MQCg6Lsn2FYvDoKA2AqFNv1Jnk08HjP7PNon17CjuR5j6mMY58kxQJ2YBLbMZmRlTmg==
+	t=1798092591;
+	b=YbPvZ/pnMLHmEfu8bFlcsOAxviTuRR03JrvaoUQXCirjgq8txRkvzWaWaG8q7mtF98nD
+	 8tqApNi2zmzjZhYPpRJpc7kBUIo5rCZCNm3fs7gr4oTINhue0q0vP1GhOvtNxeGdw1YcK
+	 j9M12t2WXkFH3wGEuLz2NJft/ATn2gfmW6W4/7r5X6O3lZPgsPuQyLomq4CiGNOiEoBiV
+	 Ho5j8IcM4vTADzZEuBbCakZ6FISgI3br4CPglcRuKdrfTP9dmGMYaGIcn1sb3SkVrHkab
+	 81UvOC4DAi80K3d61hL40ZEpqgF3Tks3X8kSjyLvmRIeEwe8vwVKIzNPSbSQWuTcFsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091918;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=zgk6ZomWe9mTL5kHFmUzKIs6Z9d+kaj6L4b8DuTE6E0=;
-	b=NnRU81AUxIarv892PNpYIdi/OeH1d1w6KylE7I0tzVeDUXVOoQ50tYuIkIu3VtzpY5QT
-	 vAeJa0gfPfKu28ROk5mNV9NIGex8z/hUX42ucE6UfHj6Hwu1uPfox5bMcN0lCRRJg9+a/
-	 le3Id4vOnesjU83yngg1mpkHxulRgDkvR7I+1pXrwKoEA9qmTrJqe/qWqzJmFqBYKnb2O
-	 8jEC5St4y5/khnUMZHXylnyfitHKyuzLVP3Q4UT0oQFYEO08XXAb1NGxVjVmTs29mVDju
-	 n9UiaFb0xZKE+9dLC537m9/x9/2VAzmoH4cwBQ4ajjYjt+M3T6egYfcvH9BFROQb38w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092591;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sghjCDbdkH7HS9Kp/SbiUx3Nhboxuh0gIbEqtkq7go4=;
+	b=MzH0R68ZnZUD1S4zNRZuHEK6HNShiyT4sVrffx1QFFt00rEapuD1KmRK5T1uMtRSI/XS
+	 yM27BMmMkscZf9fog9TQKMWATwwZ6Bl3oeOJl7LgrfcHm6gtCN2rKMyaUrZojWXCGRwq6
+	 1mEippt2QS/K1KSpj0BGJVQLvTnViIALh6bO9UByAuO80rDDMXBzXhELyhZMCJ+WnpbO/
+	 sd+T2JMWpzL7X8lBNdHn2NiIEVSC4LEZEVRtI6Keq/fHEuyYXEocLni5JjcJlAWTYWXYJ
+	 83Hhmi/8wsSpMyDPSGuHTeFssz58HuvsVJ7Q6dKaFlZh3RB9puAmZNBamLiXAVuc0mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NibzvSj0;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ad4exKS7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC5A606A31A;
-	Thu, 24 Dec 2026 05:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC5A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25303606A33B;
+	Thu, 24 Dec 2026 06:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NibzvSj0
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5UaN11462421;
-	Thu, 24 Dec 2026 05:58:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=zgk6Zo
-	mWe9mTL5kHFmUzKIs6Z9d+kaj6L4b8DuTE6E0=; b=NibzvSj0Df56s++W20nCCF
-	iiQBpUZImv8hYM4AdNzuvViS9TzGXwAo+e5ljUR6+1nrEVvrf8Lrlcvvrh1rrY8Z
-	GaJxDVRaIIZU12pNQq3I95TTsDb3d+oCkKy17xmH9LipQwmqjonYzwgspTF2SrNX
-	/R2+Z1EgdQ//5TgRMYg9eKPz+3UZ+MrE0mtYBeEeH+8hQ7CUipLh78gkGrz1JIUZ
-	Tw2RqrHfI/yvxzk8WCZ3/K5eBEGzfVX9NVkyB30QltiUNih8fwyoRmcBBKg5QSU7
-	Anxd5dQuw//QfoVKzRit+ERyFEN3HoO/5tzFwQcbz2usqPn6/+vxlcUQPnoO7ktQ
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkmvep-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:58:32 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YMs62264244;
-	Thu, 24 Dec 2026 05:58:32 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jr40vmdre-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:58:32 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO5wVeY8454750
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 05:58:31 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 633565805B;
-	Thu, 24 Dec 2026 05:58:31 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 688E658058;
-	Thu, 24 Dec 2026 05:58:27 +0000 (GMT)
-Received: from mahanta-jambigi.ibm.com (unknown [9.43.108.104])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 24 Dec 2026 05:58:27 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>,
-        Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-Cc: "D . Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
-        Wen Gu <guwen@linux.alibaba.com>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
-Date: Thu, 24 Dec 2026 11:28:26 +0530
-Message-ID: <20261224055825.5963-2-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ad4exKS7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7001F000D9;
+	Thu, 24 Dec 2026 06:09:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798092591;
+	bh=sghjCDbdkH7HS9Kp/SbiUx3Nhboxuh0gIbEqtkq7go4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ad4exKS7MQBxGIBxZiW26aOo008hR8oUVW1Qd5sF8EuMQLcrmEjVA0v3rSOOZip61
+	 XKKuBsyw/GodoMMTsXnP1Q2KxMx4l8nrxora7YGszqQWFCe5iAcEuJqB6sX0LOlM6k
+	 guMINCBOr0tOv4UcGgm6qIsDeiDDjJYtkj51nRakUqAmiZ/8NWEyQz5m4aQsFj4tVD
+	 kMGGsotLlooakHLHUnl11+9TXvdahhF606Pp0Z+SJud4ONX9sv7gJlR7FtpmOX86Ya
+	 EWZ171ZTtXoqKFI59gZ04aCeUErvVE203b77cjRA3HNl9AnVEJvLcvrY54AM8YSP0T
+	 4v7L5cjZnHSuQ==
+Subject: Re: [PATCH net] sctp: set peer.auth_capable only with a valid key in
+ sctp_assoc_update()
+From: netdev-bot+sashiko@kernel.org
+To: zhenwenliang@google.com
+Cc: linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
+ marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, wbriggs@cellusys.com
+Date: Thu, 24 Dec 2026 06:09:49 +0000
+Message-ID: <179809258977.179043.971141033190390586@kernel.org>
+In-Reply-To: <20261221180749.3849350-1-zhenwenliang@google.com>
+References: <20261221180749.3849350-1-zhenwenliang@google.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,88 +64,162 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: gWlM0kxfba3RxRUCVKBnDpY8t7v4g1yQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX96Jp4fzXZ/2/
- m9B78EaQUe/LmCe4sTpjJoW9CQ91RjMFpiDcwJTtSClUJhTeyijBy8Uetx5IuyoDs2G6TmU4BDn
- l/OFTGfzlA09aP+XiCXUjKGNCuJxamo=
-X-Proofpoint-ORIG-GUID: uia6zOfRK9dP011oqhyiXFeV3Us72cbq
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2cb489 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=V4zo2IF0AAAA:8
- a=klgZWpffQdsn688EndoA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX+OAUmQ8YhX7N
- jHNYkU4r4FSLpom3Zm8eZlFniG0+eWjMBH5WA2iX4BfDfZ4oosBW5XsGKbzhLJzT0XjtiMkDcel
- ZaVPV84WT9+9uaWw5pvJORs/+MLSu1Znn803XOxjNRDzQu+bBXSHvtbAwgLSsraZshi4E72M7XY
- oZOnJSO59r7k2IWNdxKe/+5rj14hvkQ8kAfmYWYaU/wTcfx3bFBufToWNmc64oISmVtly8zsHIX
- hWJzAaCeg05mVgzGnZa+GVhU30qduAtGeoUrr447aQ1Gp9Fk8ZC+gezrLKMRL4jT4EbfLcsRNnS
- QC6yl+jVW9Ha+4Sgx4K+RsNjjpj6lyVlYTMA6W0L/QJz27vLpNJrxQw86h46LQayCNNMA1KwtIp
- 18I4AgOOYfdGR0h0E4igZTzZhlFM6ypknS9oUJBTTywulnutB4M/bJ+dqtLozF57QG+Jcw2crXq
- aoVA1Tpm4qdLK8+P+jA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1011 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240021
 
-On Thu, Dec 24, 2026 at 01:01:45AM +0800, Ruofan Zhu wrote:
-> smc_cdc_msg_validate() overwrites conn->lnk directly when a stale CDC
-> sequence number is received.  This bypasses the per-link connection
-> count and link reference held by the connection, so the link can be
-> freed while conn->lnk still points to it and QP completion then
-> dereferences the freed link.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Nit: the received sequence number is not stale. diff < 0 means the
-peer's seqno is ahead of ours, i.e. we missed CDC messages.
+Critical: 0 · High: 2 · Medium: 0 · Low: 0
 
-> Use smc_switch_link_and_count() under send_lock, as the connection
-> switch paths do, so the old link reference is dropped and the new link
-> reference and count are taken.
->
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Please add a Fixes tag. The ref imbalance comes from 20c9398d3309
-("net/smc: Resolve the race between SMC-R link access and clear"),
-which added the per-connection link ref/put, not from b286a0651e44.
-And since this is a fix, please target net.
+- [High] The patch fixes only one place where 'peer.auth_capable set but
+  asoc->shkey NULL' can happen, inside sctp_assoc_update().
+- [High] In sctp_assoc_update(), the patch moves the
+  'asoc->peer.auth_capable = new->peer.auth_capable' assignment from the…
 
-> ---
->  net/smc/smc_cdc.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03..bb389da 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -319,7 +319,8 @@ static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
->  		conn->out_of_sync = 1;	/* prevent any further receives */
->  		spin_lock_bh(&conn->send_lock);
->  		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
-> -		conn->lnk = link;
-> +		if (conn->lnk != link)
-> +			smc_switch_link_and_count(conn, link);
->  		spin_unlock_bh(&conn->send_lock);
+--
 
-The conn->lnk != link guard is needed, but smc_switch_link_and_count()
-assumes the connection already owns a reference on conn->lnk, which is
-not guaranteed here.
+sctp: set peer.auth_capable only with a valid key in sctp_assoc_update()
 
-smc_lgr_register_conn() publishes the alert token before
-smc_conn_create() takes the link reference. A failover-validation CDC
-arriving in that window reaches this path with the socket still in
-SMC_INIT, and the smcr_link_put() drops a reference the connection does
-not own. smc_switch_conns() skips SMC_INIT connections for the same
-reason. Please guard this path too, or take the link reference before
-the token becomes visible.
+This patch moves the copy of peer.auth_capable in sctp_assoc_update() so it
+sits next to sctp_auth_asoc_init_active_key(). It also clears auth_capable
+when that call fails. The aim is to keep the ABORT that
+sctp_sf_do_assoc_update() sends on failure from calling
+sctp_auth_shkey_hold(NULL).
 
-Also, the RX handler only holds a socket reference after the lookup. A
-concurrent smc_conn_free() can drop the connection's link reference
-between the lookup and smc_cdc_msg_validate(), making this a double
-put. What serializes these?
+> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+> index c5d520c8d799a..76ff4ef24987b 100644
+> --- a/net/sctp/associola.c
+> +++ b/net/sctp/associola.c
+> @@ -1101,12 +1101,12 @@ int sctp_assoc_update(struct sctp_association *asoc,
+>  {
+>  	struct sctp_transport *trans;
+>  	struct list_head *pos, *temp;
+> +	int err;
+>  
+>  	/* Copy in new parameters of peer. */
+>  	asoc->c = new->c;
+>  	asoc->peer.rwnd = new->peer.rwnd;
+>  	asoc->peer.sack_needed = new->peer.sack_needed;
+> -	asoc->peer.auth_capable = new->peer.auth_capable;
+>  	asoc->peer.i = new->peer.i;
+>  
+>  	if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
+
+[Severity: High]
+With the assignment moved down, what value does auth_capable have when
+sctp_assoc_update() takes one of its earlier -ENOMEM returns?
+
+sctp_tsnmap_init(), sctp_assoc_add_peer(GFP_ATOMIC) in the else branch, and
+sctp_assoc_set_id(GFP_ATOMIC) all return before the new assignment. The
+association therefore keeps its old auth_capable and old peer_chunks.
+
+That old value can be 1 while asoc->shkey is NULL, if an earlier
+SCTP_CMD_PEER_INIT or SCTP_CMD_ASSOC_SHKEY failed during INIT-ACK processing
+in COOKIE_WAIT (see the comment on the second hunk).
+
+An INIT collision from the peer could then reach the same crash site the
+commit message describes:
+
+sctp_sf_do_5_2_4_dupcook()      /* tietags case 'B' */
+  sctp_sf_do_dupcook_b()
+    sctp_sf_do_assoc_update()
+      sctp_assoc_update()
+        sctp_assoc_add_peer(..., GFP_ATOMIC, ...) fails
+        return -ENOMEM;         /* stale auth_capable = 1 */
+      sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr));
+        _sctp_make_chunk()      /* chunk->auth = 1 if ABORT in peer_chunks */
+        sctp_control_set_owner_w()
+          chunk->shkey = asoc->shkey;   /* NULL */
+          sctp_auth_shkey_hold(chunk->shkey);
+
+There is also a narrower case that this patch changes. Before the patch,
+auth_capable was overwritten with new->peer.auth_capable at the top of the
+function. If the colliding INIT carried no AUTH, the ABORT was not marked
+for auth.
+
+After the patch, is the stale 1 kept on these early returns, so that the
+ABORT now goes through sctp_auth_shkey_hold(NULL) where it did not before?
+
+> @@ -1186,7 +1186,16 @@ int sctp_assoc_update(struct sctp_association *asoc,
+>  	asoc->peer.peer_hmacs = new->peer.peer_hmacs;
+>  	new->peer.peer_hmacs = NULL;
+>  
+> -	return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+> +	/* peer.auth_capable makes chunks listed in peer_chunks use
+> +	 * asoc->shkey. Set it only together with a valid key, so the
+> +	 * ABORT sent by the caller on failure does not need one.
+> +	 */
+> +	asoc->peer.auth_capable = new->peer.auth_capable;
+> +	err = sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+> +	if (err)
+> +		asoc->peer.auth_capable = 0;
+> +
+> +	return err;
+>  }
+
+[Severity: High]
+The comment states an invariant: auth_capable is set only together with a
+valid key. Only this call site enforces it, though. Can the same
+init_active_key failure still happen on the INIT-ACK path?
+
+In COOKIE_WAIT, sctp_sf_do_5_1C_ack() queues these two commands:
+
+	sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
+			SCTP_PEER_INIT(initchunk));
+	...
+	sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
+
+During PEER_INIT, sctp_process_ext_param() sets the flag when the peer lists
+AUTH in SUPPORTED_EXT:
+
+	if (asoc->ep->auth_enable)
+		asoc->peer.auth_capable = 1;
+
+Neither the clean_up nor the nomem exit of sctp_process_init() resets it.
+Several GFP_ATOMIC allocations can fail on the way to those exits.
+
+If PEER_INIT succeeds, SCTP_CMD_ASSOC_SHKEY in sctp_cmd_interpreter() calls:
+
+	error = sctp_auth_asoc_init_active_key(asoc,
+				GFP_ATOMIC);
+
+sctp_auth_asoc_create_secret() can fail at that point, and the function
+returns -ENOMEM before asoc->shkey is assigned. On a fresh connect()
+association, shkey is still NULL.
+
+In either case sctp_cmd_interpreter() drops the remaining commands, so the
+T1 stop and the NEW_STATE to COOKIE_ECHOED never run. The association stays
+alive in COOKIE_WAIT with auth_capable = 1, peer-supplied peer_chunks and
+shkey == NULL.
+
+>From there, would any control chunk whose type is in peer_chunks hit the
+same NULL hold in sctp_control_set_owner_w()?
+
+	if (chunk->auth) {
+		if (!chunk->shkey)
+			chunk->shkey = asoc->shkey;
+		sctp_auth_shkey_hold(chunk->shkey);
+	}
+
+Two triggers appear reachable:
+
+A local close() with SO_LINGER {1,0} or with unread data goes through
+sctp_make_abort_user(asoc, NULL, 0). sendmsg(SCTP_ABORT) takes the same
+route.
+
+A remote trigger runs in softirq. T1-init retransmits the INIT, and the
+peer answers with another INIT-ACK carrying an unrecognized "skip and
+report" parameter. sctp_verify_init() then builds an ERROR chunk through
+sctp_make_op_error_limited().
+
+Would it be more complete to clear auth_capable on failure inside
+sctp_auth_asoc_init_active_key() itself, so every caller is covered? Another
+option is to skip marking a control chunk for auth when asoc->shkey is NULL.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221180749.3849350-1-zhenwenliang%40google.com
