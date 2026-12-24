@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798117499;
-	b=EVbulsQe/Ev/OgWLPYS5VnXDZhUY3G63yNOFrpCeC5YLWyaDYMOSlcqWNq4EfBAO4NMN
-	 CAuV5RN5sHhubIrdQH0C9du06c3iCft6icyHTIR58fcNtO2mJsfccthhHH1rWQLl5c8xZ
-	 QZAXUhWZUda/FbVtrSQyL2Lj5341T62hLV4cRRCjymQ8WdTX3VeF2wbYS/WoTvd9OC3vq
-	 diL8vlD+c56+MQJuqtNXf+AXlt+2f8111twLbP8qASi4WsaUREgxr2azhFuxUBsnH/itr
-	 uv8WL6TVOanKZmwPktFAEPn2jq81HJ/F7S4ev9GXzBuyZnli7T7BF17mPtiocyCudHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4y8D1F872VsmDY/lYe9IeJxRuw1Rw4CICot9VcNMKPY=;
-	b=bGWyzblxYJ0nlR3Yw249EQgw/+tzsFjNn6mCaCyVkZIiKMLOOmty0mf0lxNOCCMa6Syf
-	 Tn1CSEYMBG1155yED/1vPaoKu83nX0chnS2n8Adsj+F230KWNFSnHNd8nzIQIPI1C86Pg
-	 JqQnWdijBb5r8VqB7t9ZwzNGzqperhskyagSxBy7e9I+jmP61YiJBKRY+EqIWpiZomYGJ
-	 l1TwoLEBxLbumiJmANDVVlcy6FKlrsHZUZ1jOmRphk1ob7ISCfDdMrTbQtXM9b1aBOBtY
-	 0Dw0K4oGII6OjCXZ0brT7fScgP2Hle02Z2dIMZLlM5uOunqRUQl7MHpwh/ubZ9Srpcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhTP8D6J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798117897;
+	b=cisax2Czk1ULhVxpz/Np2mpX/CsxMNf3rBcsnna6O/yPMxTT6rr6UirghOpfWhrxOblv
+	 1CJTg+Weo8R5US7K/PZeZflLPAWugGRCdkScI2LJ3nXLjRL7SG12HBTVJhRpsMpWYOoFq
+	 l9wiXTJXbOxSrXaUga21/TrQ7Ih/miDKTp6zdeRAOsqxsIytdAawDpwZHlihrfg9PY6Up
+	 Yc2P5sa1GVyN5pYzgmBYZFr6QMiFGGJ5Ke6PF8OvNdOirdd0ispz6pNEFojkE+My3d3v7
+	 ZpWGBfV42dDXPlsQIczVajz6YIZ83VUSBXbIHNHZVn8jXShQg5TT5O5Vd77ub6hWjEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117897;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1voGrujb0rpjKN+PChvOR5+Tro7r4P8vF+2/FJ++rKg=;
+	b=xc5oRsKP6XASHw/01U32B4ASSZvMwzuQDfIfK8+4QbYMJzyyv/g25Sy87XwvavzB8SxJ
+	 gjd3phTid9Z39sy0/J1Yanw9irZIrSkNTCSe8gBjh8R+S9cfqrJSmE70rNFg/kdUgh+Kf
+	 5NlGpCfff2ulCwWCiFkLuAx9we4nD/UY5Ox/K/mEWJ4H7F57zzp3bTFb/H4Wp8wpUTL6p
+	 sJrgIBnfuYHC4EiKM56dqFt2LK17/n20PAVm5T2ZNgGXRtj+hZRMpG52Q4kPFGrTxjoGX
+	 z34N4W6f5Zc8EbhLa+SMqiTd1it0sUwAS4hykxgHzMTdyBFuZuju0uA61vA4MBRBTiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf30oXDq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBFF606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9627F606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhTP8D6J
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-68093fbb824so2048012d50.3
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 05:04:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798117498; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WQPBze2u7p4hG4pZRFf/uEMb8fhASm1kopUxlaYjXpiS8sTa8dZBitHgEPjknn+Bod
-         jv5CsXl0EsBEby6SDhNSdVTMKK/u8m800rvhphrHfvdTqDjKfoiBoflBfl5s2ztJbHxE
-         Oa2Typdyfnj6Ic+OqZz+sQJj0d96arlXLZ6Vk/TGA61umY9LGsTQNAh+lOV+jBnbDKDn
-         kZ/7Elu22LhxaRqqUbsrMi0AmuBHcvvANhyerkiZGPTSnPdzg0MhpgawS4YDDW/XrUI+
-         8XYqUlLZ0gWNaZqLqf5kKA3YaHGQmInhbEPaF6qetWEhTxFcQR9z/h9Qe/Nl50HmDxXN
-         Izzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4y8D1F872VsmDY/lYe9IeJxRuw1Rw4CICot9VcNMKPY=;
-        fh=VyjurnFWvSO9wCrgT4aZOtC35xmprIXiSUpTnTiQh+M=;
-        b=nsrxC+jBra2rsbnNrgKuWQCQ3T2fDnHEMUluaVhSHGUOcb2eWHKbgz1jtq6pKolWph
-         FzORElvDfvvYWmkhc3smCy5mVIiumdTFgsPhYfVV0qW8ThT9hV4z0K0nd1Byvj3pN1yk
-         Hb8cWzJrsqJJilGNkkun167NywrUjAwO2OnDrVHgM5TuHsxgRKiRhsw17Bpzam86vgU2
-         /QV2d/ygYh8wW5MqObx6FDBixFlA73AChYhYKtFPDc4RTkzs6DT6ehMYLCSys1+OGfAf
-         xDmaD2s3agTtRQXEaF5/l78mlqzHXBrVxSojdZ/2xNA8GbPqxZR1GLRPEchHVBDfAyH5
-         qDcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798117498; x=1798722298; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4y8D1F872VsmDY/lYe9IeJxRuw1Rw4CICot9VcNMKPY=;
-        b=qhTP8D6JXt+SCAJBIQiRv5wPzofrjV+uOMNSrlNocVaKhJDTffEH+DeFtXB56wGHdJ
-         JqE1rtEJKRKVWksrU3My6Y90WTdThlOWSgZpRkj62ccmBaGAOm1jf9VzM9qBH3KFMWk9
-         WfiIBX61l5Z7bQblTy5wMIMWLmIJQ55eHjXsjS0qHhklG+IZIacAabcEvpGSy+yER/pR
-         gvJpPbiigC1NQZe+N+aU1wDtQxPCcsraguBmZ14i0+vLTo1hFQzAnJUhSyfO/+7Uo3X3
-         UcWQ/PTy9BYAIssDkw+l9pjLUtKiavVxWBIhZDGTOBj2ECfobzVcki3kc0jiEHh1KR6b
-         avxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117498; x=1798722298;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4y8D1F872VsmDY/lYe9IeJxRuw1Rw4CICot9VcNMKPY=;
-        b=n9pFATHf0QDksHA1tgiI2yVs9Ow75nZTxN+tleLTKY5JN6zGj0z+Zd/bNvjcy6ZmCV
-         tp9H+kbaM1eBHJIgT4siBX0/UHZ0cl3XWFHXHNOa97qQrs1YdOt3CFzQor52Em1Dt3mq
-         6yKPI5y7jsAupD/YrYS8JOEbfxFr+IIZ/AZzjSlma7lhw+aoqvpGHkRIUQl1gKnt9El6
-         ox2VMySUlRkGVmziviyYagzMnYxLv3KAupZnYlzNbR3XAbTXlGVcQr/NnA0IoDRTiy8O
-         VjdlJUk3XglNaPlB0TlVKteq8Dzxxp0yBxI7Qd+RZivexrbjQeu/YAZCOXfwR5QE9ppJ
-         gm6A==
-X-Forwarded-Encrypted: i=1; AL+hErGtyVyjsuBkQFVIzJO9KTtAAkCK0E+gcsPUber3u+9nt4ICTJ6G8szAILv8/uzhFULP4bStXbU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4YzSP7alaFxedqp0w8gyvfiWidhvIfPQve3YBN8yWWgH3OgIr
-	bXCTdxWLlC8omfOU4/XP/Zl4m2MaoX8CjmCz3dSLHPdVJMlTsXfkSscJNFY2KXD0YXZwtEUrkz8
-	Qy/7kd/0DChy60ZugU1f6ZuKTs8nDcgg=
-X-Gm-Gg: AZFdTZdmje4D4tyhWgzph2o/JlhBPkvlS0G8qA84hx+wB0jvtKRLxzdJ8V05PQPNziU
-	eYlbCz7B4dKdybxH7Nlwlw9U3FIwqxQ77UWrYaHIBuZQeccsvMsU8ERLDi5OPMByPkwBAchRZRW
-	mUo3p2SKmOKJDQo4QcoBBd+hQH1YmN9YDpBBdDMheRaBihXqN9iUIt62ureOdC6jPKAAxiHsVkw
-	0VVA19trkV1PVxM+k2iL2cENCi+ROX2lArcchxPhY4SPR0EBZSC97mXqCwDj6QTa6BmNrOl1g93
-	qL5/boT8PPYS4X80IIcAXqn0WgFdNvZ2651UpIBjfUlgMrG+zUFd4t/odOlRupnC6bBhXsgZvuP
-	4BcRKHo3m/YHQEmarwELVqr5Y+XFh3dLJ9BD1qswD9JCgwh2wV+8kvHWXxIHXW4wmdFBuF9+HPS
-	BRb5yWHujW4Qj3
-X-Received: by 2002:a05:690e:a42:b0:682:29ef:1627 with SMTP id
- 956f58d0204a3-68229ef1c38mr979718d50.31.1798117497965; Thu, 24 Dec 2026
- 05:04:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf30oXDq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94ACD1F000DA;
+	Thu, 24 Dec 2026 13:11:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798117897;
+	bh=1voGrujb0rpjKN+PChvOR5+Tro7r4P8vF+2/FJ++rKg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Nf30oXDqu9xA64V0YL22HAfsSpBrQVrwBRO8EPJPfiOZ48x1Iq2T+cvdJdDxEkAXF
+	 1Ue7p/Q/hJorLYxmBWunMkh/Pb8k1Z15yYCtr3+ibH9H2OVm7HugR1XvdjHcdn6c0A
+	 x6G6VuAXIl7BJrLPCcuq2iTAc7ifCMCeNkkAnmO5/3kSiXtqqGgER2Rb3LBdI6nujI
+	 c6sq/afW27m5GY8D2sN6W9URu7MYMBUvSVB9TrG9Ai2ZA9UgUJpnYxqSx5tw13gQ6k
+	 3Xpgc6NzqVovJFE0W+VLWh5bYyHSnWuOVLgbCno5K0i4kbcmSbQxw1NYg1A21nSaUq
+	 nGigbJqMvbqdg==
+Subject: Re: [PATCH net v2] l2tp: fix UAF of the tunnel socket's cached route
+From: netdev-bot+sashiko@kernel.org
+To: juanagusnicco@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ gnault@redhat.com, nicoyip.dev@gmail.com, bcrl@kvack.org,
+ jchapman@katalix.com, lucien.xin@gmail.com
+Date: Thu, 24 Dec 2026 13:11:36 +0000
+Message-ID: <179811789614.179043.14579059464262118124@kernel.org>
+In-Reply-To: <20261222010842.74289-1-juanagusnicco@gmail.com>
+References: <20261222010842.74289-1-juanagusnicco@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,165 +63,261 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221180854.2398402-4-bestswngs@gmail.com> <179809259157.179043.1785032580392231265@kernel.org>
-In-Reply-To: <179809259157.179043.1785032580392231265@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 24 Dec 2026 21:04:21 +0800
-X-Gm-Features: Aa3M54rLUoTLlDVL8kHhow3oJnLpVjv-Pd6Ly0_T-CnNDLCKclKqz6zp7THbQwY
-Message-ID: <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
-Subject: Re: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, co+e2314469e27fe82e@bugs.sh, xmei5@asu.edu, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The fix covers GRE but leaves the UDP-tunnel sibling with the
->   same bug.
->
-> --
->
-> gre: derive GSO outer header length from GRE entry mac_header
->
-> The patch moves the outer_hlen and gre_offset calculation in
-> gre_gso_segment() so it runs before skb_mac_gso_segment(), and derives it
-> from skb->mac_header - mac_offset instead of skb_tnl_header_len(). This
-> stops the NSH layer from being counted twice when GRE is stacked with
-> nsh_gso_segment(), which caused an out-of-bounds write after __skb_push()
-> moved skb->data below skb->head.
->
-> > diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
-> > index c8129782d39de..3272622852199 100644
-> > --- a/net/ipv4/gre_offload.c
-> > +++ b/net/ipv4/gre_offload.c
-> > @@ -54,6 +54,9 @@ static struct sk_buff *gre_gso_segment(struct sk_buff=
- *skb,
-> >       offload_csum =3D !!(need_csum && !need_ipsec &&
-> >                         (skb->dev->features & NETIF_F_HW_CSUM));
-> >
-> > +     outer_hlen =3D skb->mac_header - mac_offset;
-> > +     gre_offset =3D outer_hlen - tnl_hlen;
-> > +
-> >       /* segment inner packet. */
-> >       segs =3D skb_mac_gso_segment(skb, features);
-> >       if (IS_ERR_OR_NULL(segs)) {
-> > @@ -64,8 +67,6 @@ static struct sk_buff *gre_gso_segment(struct sk_buff=
- *skb,
-> >
-> >       gso_partial =3D !!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL);
-> >
-> > -     outer_hlen =3D skb_tnl_header_len(skb);
-> > -     gre_offset =3D outer_hlen - tnl_hlen;
->
-> [Severity: High]
->
-> This fixes GRE, but does __skb_udp_tunnel_segment() in
-> net/ipv4/udp_offload.c have the same problem? It still calculates the
-> outer header length after the inner segmentation returns:
->
-> net/ipv4/udp_offload.c:__skb_udp_tunnel_segment() {
->     ...
->         segs =3D gso_inner_segment(skb, features);
->     ...
->         outer_hlen =3D skb_tnl_header_len(skb);
->         udp_offset =3D outer_hlen - tnl_hlen;
->         skb =3D segs;
->         do {
->     ...
->                 __skb_push(skb, outer_hlen);
->                 skb_reset_mac_header(skb);
->                 skb_set_network_header(skb, mac_len);
->                 skb_set_transport_header(skb, udp_offset);
->     ...
-> }
->
-> VXLAN, VXLAN-GPE and Geneve use ENCAP_TYPE_ETHER. For that type,
-> skb_udp_tunnel_segment() sets gso_inner_segment to skb_mac_gso_segment(),
-> which sends ETH_P_NSH to nsh_gso_segment().
->
-> A TEB frame whose inner Ethernet type is ETH_P_NSH ends up there. So does
-> VXLAN-GPE, because vxlan_build_skb() sets inner_protocol =3D skb->protoco=
-l
-> and tun_p_from_eth_p() accepts ETH_P_NSH.
->
-> nsh_gso_segment() moves the parent skb's mac_header past NSH. It pushes
-> NSH back only onto the segments:
->
-> net/nsh/nsh.c:nsh_gso_segment() {
->     ...
->         __skb_pull(skb, nsh_len);
->
->         skb_reset_mac_header(skb);
->     ...
->         for (skb =3D segs; skb; skb =3D skb->next) {
->                 skb->protocol =3D outer_proto;
->                 __skb_push(skb, nsh_len + outer_hlen);
->                 skb_reset_mac_header(skb);
->     ...
-> }
->
-> When NSH is inside the UDP tunnel, skb_tnl_header_len() measures from
-> SKB_GSO_CB(skb)->mac_offset to the moved parent mac_header. outer_hlen
-> then also counts the inner Ethernet header and the NSH header, which
-> nsh_gso_segment() has already put back on each segment.
->
-> When NSH is outside the tunnel, mac_offset still points at the frame star=
-t
-> before NSH. outer_hlen then counts NSH, and nsh_gso_segment() pushes it a
-> second time.
->
-> In both cases, can __skb_push(skb, outer_hlen) in the segment loop move
-> skb->data below skb->head once the excess is larger than the segment's
-> headroom?
->
-> If it does, skb_reset_mac_header() stores a truncated negative offset in
-> the 16-bit mac_header. The udp_set_len_short() and uh->check writes, and
-> the outer inet_gso_segment()/ipv6_gso_segment() header writes, then land
-> out of bounds. That matches the KASAN splat in the commit message.
->
-> The Fixes: tag names c411ed854584 ("nsh: add GSO support") as the root
-> cause, and that cause affects the UDP tunnel path the same way. Does
-> __skb_udp_tunnel_segment() need the same "outer_hlen =3D skb->mac_header =
--
-> mac_offset" calculation before gso_inner_segment()? Alternatively, could
-> the parent mac_header handling be fixed in nsh_gso_segment(), so both
-> tunnel handlers are covered?
->
-> >       skb =3D segs;
-> >       do {
-> >               struct gre_base_hdr *greh;
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261221180854.2398402-4-bestswngs%40gmail.com
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Hi,
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 1 (1)
 
-Yes, __skb_udp_tunnel_segment() has the same issue (fixing
-nsh_gso_segment() alone would miss outer NSH). I sent a separate
-fix for the UDP tunnel path here:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.com/
+- [Medium] l2tp: per-packet atomic dst refcounting in
+  l2tp_xmit_ipv4/ipv6()
+- [Low] l2tp: unconditional security_sk_classify_flow() in
+  l2tp_xmit_ipv6()
 
-Thanks,
-Weiming
+Pre-existing issues:
+- [Medium] The IPv4 transmit path in l2tp_xmit_ipv4() still uses the UDP
+  socket's shared inet->cork.fl as its flow, and it holds only…
+- [Low] l2tp_xmit_ipv6() caches a freshly looked-up route with
+  ip6_dst_store(sk, dst_clone(dst), false, false), so np->daddr_cache is…
+
+--
+
+l2tp: fix UAF of the tunnel socket's cached route
+
+This patch replaces the ip_queue_xmit() and inet6_csk_xmit() calls in
+l2tp_xmit_queue() with new helpers l2tp_xmit_ipv4() and l2tp_xmit_ipv6().
+They check the tunnel socket's cached route with sk_dst_check() and cache
+new routes with sk_dst_set() or ip6_dst_store(), matching the lockless UDP
+send paths. This avoids the double release of a stale sk_dst_cache entry
+that led to a use-after-free.
+
+> diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+> index 0cd3e38bf662f..508cda3593a9b 100644
+> --- a/net/l2tp/l2tp_core.c
+> +++ b/net/l2tp/l2tp_core.c
+> @@ -1212,6 +1212,78 @@ static int l2tp_build_l2tpv3_header(struct l2tp_session *session, void *buf,
+>  	return bufp - optr;
+>  }
+>  
+> +static int l2tp_xmit_ipv4(struct sock *sk, struct sk_buff *skb,
+> +			  struct flowi *fl)
+> +{
+> +	struct flowi4 *fl4 = &fl->u.ip4;
+> +	struct net *net = sock_net(sk);
+> +	struct rtable *rt;
+> +
+> +	/* UDP sends update sk_dst_cache without the socket lock */
+> +	rt = dst_rtable(sk_dst_check(sk, 0));
+> +	if (!rt) {
+> +		inet_sk_init_flowi4(inet_sk(sk), fl4);
+> +		rt = ip_route_output_flow(net, fl4, sk);
+> +		if (IS_ERR(rt)) {
+> +			IP_INC_STATS(net, IPSTATS_MIB_OUTNOROUTES);
+> +			kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
+> +			return PTR_ERR(rt);
+> +		}
+> +		sk_dst_set(sk, dst_clone(&rt->dst));
+> +	}
+> +	skb_dst_set(skb, &rt->dst);
+> +
+> +	return ip_queue_xmit(sk, skb, fl);
+> +}
+
+[Severity: Medium]
+Does this add two atomic operations on the dst refcount for every
+transmitted packet, in both l2tp_xmit_ipv4() and l2tp_xmit_ipv6()?
+
+sk_dst_check() takes a reference through sk_dst_get(), which does
+rcuref_get(&dst->__rcuref), and skb_dst_set() then attaches a refcounted
+dst to the skb. On devices with IFF_XMIT_DST_RELEASE, which is the
+default, __dev_queue_xmit() drops it again:
+
+net/core/dev.c:__dev_queue_xmit() {
+    ...
+    if (dev->priv_flags & IFF_XMIT_DST_RELEASE)
+        skb_dst_drop(skb);
+    else
+        skb_dst_force(skb);
+    ...
+}
+
+That now ends in dst_release() and rcuref_put() for each packet.
+
+The old code avoided both. __ip_queue_xmit() and inet6_csk_xmit() read
+the cached route without taking a reference and attached it with
+skb_dst_set_noref() under rcu_read_lock(), so skb_dst_drop() had nothing
+to release.
+
+The cached route can be shared with other sockets and tunnels using the
+same uplink, since output routes come from the per-CPU nexthop caches
+(nhc_pcpu_rth_output, rt6i_pcpu). When those senders run on different
+CPUs, won't the dst->__rcuref cacheline bounce between them for every
+packet, with sk_lock.slock held?
+
+The use-after-free comes from the non-atomic clear and release in
+__sk_dst_check(), not from the noref attach. Would it work to keep the
+noref scheme and change only how a stale route is dropped? For example,
+under rcu_read_lock() held across the transmit:
+
+- read sk->sk_dst_cache with rcu_dereference() and validate it with
+  dst->ops->check() when dst->obsolete is set
+- on a stale route, call sk_dst_reset(), which uses xchg(), then look up
+  and store a new route
+- attach the route with skb_dst_set_noref()
+
+Or is the extra refcounting a deliberate choice to keep the fix simple
+for stable? If so, could the changelog mention the per-packet cost?
+
+[Severity: Medium]
+This is a pre-existing issue, but since the commit message says L2TP now
+routes "the way udp_sendmsg() and udpv6_sendmsg() do", is fl here still
+the UDP socket's shared inet->cork.fl?
+
+l2tp_xmit_core() passes it down:
+
+    ret = l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
+
+Only sk_lock.slock is held at this point.
+
+On a route miss, inet_sk_init_flowi4() and ip_route_output_flow() rewrite
+daddr, saddr, ports and oif in inet->cork.fl.u.ip4.
+
+On a cache hit, the skb already has a dst, so __ip_queue_xmit() takes the
+packet_routed path. ip_copy_addrs(iph, fl4) then builds the outer IP
+header from whatever cork.fl holds at that moment.
+
+On the same socket, a corked udp_sendmsg() (MSG_MORE or UDP_CORK, possibly
+a sendto() to a different peer) writes the same flow under lock_sock():
+
+net/ipv4/udp.c:udp_sendmsg() {
+    ...
+	fl4 = &inet->cork.fl.u.ip4;
+	fl4->daddr = daddr;
+	fl4->saddr = saddr;
+	fl4->fl4_dport = dport;
+	fl4->fl4_sport = inet->inet_sport;
+	WRITE_ONCE(up->pending, AF_INET);
+    ...
+}
+
+It leaves up->pending set after release_sock(), so the
+sock_owned_by_user() check in l2tp_xmit_core() no longer keeps L2TP out.
+The connected cache-hit path in udp_sendmsg() also reads fl4->saddr from
+cork.fl without a lock.
+
+Could this lead to either of these outcomes?
+
+- L2TP misses the cache and overwrites the pending corked flow. Then
+  udp_push_pending_frames() later sends the corked datagram to the tunnel
+  peer's address and ports.
+
+- L2TP hits the cache and its packet goes out with the corked destination
+  as the IP daddr. The packet uses the tunnel peer's cached route and
+  carries a UDP checksum computed over inet_daddr.
+
+The old __ip_queue_xmit() path did the same reads and writes of cork.fl, so
+this patch did not introduce the problem. The IPv6 side now builds fl6 on
+the stack (the old inet6_csk_xmit() also used cork.fl.u.ip6).
+
+Would an on-stack flowi4 in l2tp_xmit_ipv4(), like fl4_stack in
+udp_sendmsg(), make the IPv4 side consistent with that?
+
+> +
+> +#if IS_ENABLED(CONFIG_IPV6)
+> +static int l2tp_xmit_ipv6(struct sock *sk, struct sk_buff *skb)
+> +{
+
+[ ... ]
+
+> +	rcu_read_lock();
+> +	opt = rcu_dereference(np->opt);
+> +	/* UDP sends update sk_dst_cache without the socket lock */
+> +	dst = sk_dst_check(sk, READ_ONCE(np->dst_cookie));
+> +	if (!dst) {
+> +		final_p = fl6_update_dst(&fl6, opt, &final);
+> +		dst = ip6_dst_lookup_flow(sock_net(sk), sk, &fl6, final_p);
+> +		if (IS_ERR(dst)) {
+> +			WRITE_ONCE(sk->sk_err_soft, -PTR_ERR(dst));
+> +			rcu_read_unlock();
+> +			kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
+> +			return PTR_ERR(dst);
+> +		}
+> +		ip6_dst_store(sk, dst_clone(dst), false, false);
+
+[Severity: Low]
+This isn't a functional bug, but does this part of the flow setup need
+to run for every packet?
+
+l2tp_xmit_ipv6() fills in fl6.flowi6_oif and fl6.flowi6_uid and calls
+security_sk_classify_flow() before it checks the cached route. On a
+cache hit, nothing reads the results: ip6_xmit() and its callees don't
+look at flowi6_oif, flowi6_uid or flowi6_secid. Only the route lookup
+through ip6_dst_lookup_flow() in the if (!dst) branch needs them.
+
+The old path did this work only on a miss. inet6_csk_xmit() called
+__sk_dst_check() first and reached security_sk_classify_flow() through
+inet6_csk_route_socket() only when there was no valid cached route:
+
+net/ipv6/inet6_connection_sock.c:inet6_csk_xmit() {
+    ...
+    dst = __sk_dst_check(sk, np->dst_cookie);
+    if (unlikely(!dst)) {
+        dst = inet6_csk_route_socket(sk, fl6);
+    ...
+}
+
+With an LSM such as SELinux enabled, each IPv6 L2TP packet now also pays
+for the sk_getsecid hook call while sk_lock.slock is held, and the
+result is thrown away. The overhead is small, but it is on the transmit
+fast path.
+
+Could the flowi6_oif and flowi6_uid assignments and the
+security_sk_classify_flow() call move into the if (!dst) branch, ahead
+of ip6_dst_lookup_flow()? The addresses, ports, flowlabel, flowi6_proto
+and flowi6_mark would have to stay where they are, since they are still
+used on the ip6_xmit() path.
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should this store use
+ip6_sk_dst_store_flow() the way udpv6_sendmsg() does?
+
+The route was looked up for sk->sk_v6_daddr, but daddr_cache is set to
+false. udpv6_sendmsg() shares the same sk_dst_cache and stores with:
+
+net/ipv6/route.c:ip6_sk_dst_store_flow() {
+    ...
+	ip6_dst_store(sk, dst,
+		      ipv6_addr_equal(&fl6->daddr, &sk->sk_v6_daddr),
+    ...
+}
+
+For connected sends that comparison is true. On the UDP side,
+ip6_sk_dst_check() does:
+
+	if (ip6_rt_check(&rt->rt6i_dst, &fl6->daddr,
+			 np->daddr_cache ? &sk->sk_v6_daddr : NULL) ||
+
+With daddr_cache false and a non-/128 route, this rejects the cached dst.
+
+After each L2TP-side cache miss, does the next connected sendmsg() on the
+tunnel's UDPv6 socket then drop the route L2TP stored and look it up
+again?
+
+The cost is only an extra lookup, because the check becomes stricter, not
+looser. The old inet6_csk_route_socket() path also called
+ip6_dst_store(sk, dst, false, false), so this behavior predates the patch.
+
+Would ip6_sk_dst_store_flow(sk, dst_clone(dst), &fl6) keep the two writers
+consistent?
+
+> +	}
+> +	skb_dst_set(skb, dst);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222010842.74289-1-juanagusnicco%40gmail.com
