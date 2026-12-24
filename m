@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798093388;
-	b=ET/lac/YpYiL5XcWRq1YgHfK3RPykMgY+DoBDZ9FfSYfw+Bl30/+lX/EEMBn9cLGfkIm
-	 l4oAkjR0MEt0ZaGnI1n+Jeq8k9dYOKtUgzOpLwgsA9aiwBbPOqETkVqWVpvWjOmVyznB6
-	 RcnhbfE8zbPyq8s8DzFL0r6LS40md3Q7yBEuF+4/i2bLIXMA7F4tVa9WKjMyceiDSpUHK
-	 10YPKmHX1Jc30JqCRhw4OMCww/n//J/xpGFvdeygjXy0L2DkmQuhXw9tvW1dK3+I7RpJk
-	 Zrt2ByQPq/NFiUGly02HKt66Zxl48Y8eFS33+DaU0Nj5LsYCeqQ8XWQbTpU1Z/lntmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093388;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798093679;
+	b=UsP1zMfMNpjFMkWCJ+kJXAghQhx+iHXsKcw6DzrHdFibSP6/Mk6vkIPtEU8sPs1jR4c+
+	 20NYksV/SPlOZxTAw1ySwCQVOcjzG24quOInGBQhytym3IylAZLcwlb2NKebB0Lvt7IMl
+	 xL5xFZXknhamBJNOt/OcN5ftMOn1Ky7w47AG7UyCvKTxE20hMggIhJdBbRVhdAQWSw6SV
+	 blla8jafGGbqd0BxB0WAy4Dm5GVUM0iyN078sIsK5+gk1eI7+T4aRposFL/fIf75UVYsL
+	 knEW1awdkhbhZBf2PL/zSR1tDwFXEF7e/ZmKlsSUt852+ufKOUNgigr7349YYYXaC8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
-	b=Shw+eJwr0tHp59bpvE5IsM6YWDGvtt3HUH4Ow/KQCxAs7YsYmPust+5/xLTM1FaOtZEf
-	 YRl1dqcFhFCXtCbFhFrdT2yqH+k9bjjmYr6lInvIGXuIASIrao7ggriqBjo4xX0JoKO1j
-	 dA8b0oYUxtEQNg+iWVjSrWZS4F0wzg4qGQdLZ5UXqL8mXFkEYVez9fBOOGRMKGjBizfk5
-	 o98s0NP2Va5Bl3kyhYa0MyNFR1cJHo89WR9KeC7zySpn5Emc9qM5oKBM7Q2S0sILEypTd
-	 8Z5dQjXyEzm16jKyKi9x+SegBenh65z/D7Z6yDOv/rK5OCUheAkGad4Bvoqph7QbGnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yuAnaTbwA9NkwzT4KAssNhxxnbOa4FDSTPHd4ii7R6I=;
+	b=F0El39JVvV2GHVfUlBlQ3OTRDbathvyhl2KZfhmMMcc+Eg48r0JSVeTqqxFV7QDdfMRg
+	 YnigoQVHCGhrBrTPvAc8oe4pn4zxSf86xfFj3nVIbQEuyLVRScfPkBQzHaRztkYMzYWv7
+	 G8c9H7exqSu9i0Wc1ign5EyOs6Or1S/hnyFt/oeT2PfcxWoiq8ZU/yUyWnj9vGUCJFhop
+	 bOluOxetDPVTZIj5EQGexersc9cfJP2VLf9MjMald8FdzFzF164bQXwHx7/ZKF/+/l0AD
+	 HrgoIdhY6iW2ante4wcJdN3P+R9nrcYZNdlVnlAguFMtyyqRUrjpK7FsNh87YhggnRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYht+zHo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nz8fouwn;
+	arc=none smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68369606A333
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68369606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F359606A31F
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F359606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYht+zHo
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so2782832a12.0
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:23:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798093387; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DSxYqd9+5jkWA6hDeijvwDl1i2rYNF5nLLVe12z8RjRAugnav5d3g0tip9B80nD0AT
-         B60//7YfOmmhg8DwEMq365A0jI0Fu4ttt7Tsz9HGMgTTJRq1Huxi9RB6x3H5VUvrVNw3
-         /knsFJ7uvU+CD+zhm9jApRFC4uO12jBy8EEuAEhjygOS1wCMezdoTRfVDMTQ1S5w8FA9
-         P7Xj6Fdvd4FV0X0uLCGorWKKPC5iXnfJa14yZTP2zTemW+/qJm3vBWOGG2jjynj8KMGX
-         Dm9xpxARYu3nJObQMtN5uDXRa1yMv5l/lJSLBBltD3wswrDeZfBVjQ/zQJfQcomypMqD
-         X7+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
-        fh=8l+eXHOESpMZZArIrkMPu6L2YtBKCcGqpGZmdKcbDzM=;
-        b=kuLTLrZIyVwcY2YqQxLccpjmG8Cvet1oRSe5WeUwtw1Hzc9M4/kHpKm/9ezIExLBgh
-         Y2ZXVy5/OD8MNqtG0TWzIWEHN6r3FFBNmM/lvT5CExWor7UXPpnbsHgADxA/y0NRRo+P
-         Q7bwYR3QVmy5psgAYhNcqHh35Zvj1oSh+GYw+dQjWFJb05lRa0Q+f6Qy1hg1ZqhaNxji
-         Dsap6RBBiygLouMVrROcSAZHXLtNTB7IdhuMoCbLMoFU+pzM55UxMNhJ3Xmuay2LkObL
-         0YhT8hGLT6jk+u1D4dINgM7VsrI/iooT13ENKNwRSyba05cuQIn4njrFlz2uKY5XJSK5
-         BLAQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nz8fouwn
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c5ae7750ecso1469466e87.2
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:27:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798093387; x=1798698187; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798093676; x=1798698476; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
-        b=lYht+zHoQElEl/3LnkllGelCfanwc5+EbBRh0lHdwJeonF5nfIfqo0FHXp/vGSAoUs
-         NqSKh1sJYQGle/Xahjqyzin7V8NfBt8G+N7xHKt6fPclb3mQ69Fu/y9Jz2B776v93hey
-         SClRh1uHhctxszyPJT0ldTgppNftrvpCdJkVNDgZCO/SSfXr2FV9kGWknM1GoSYu71KI
-         9ZyS8wIE9bfKv5iOt0vJA7ElhYwAOxti/bOFAeSo/WEBh5uC7OrCz3ucel8vYWIAJldU
-         TpAu+Jy/WIF+VbaMDZ270CSWpciJuqKi/pb9p4RPG5+zhTdI+qy23XnSHTgUrKEKF6Mf
-         M6LQ==
+        bh=yuAnaTbwA9NkwzT4KAssNhxxnbOa4FDSTPHd4ii7R6I=;
+        b=Nz8fouwnCdTlgfXUH5lUVYnFp3KhA6jHp75XsihwMAq/HZweGkeG4G46+3x3JztcoZ
+         WEiCxIkZ/u0VCr/Si+kugkAxPI+WnsVC3COSGvX9EWE/ec5kdyJvqPIBtmMj1djGNxI/
+         4jKIFCJ4RW48BzjLfADxn4NjogEL4oIjFrek69YdUa/v9Av8BHre/qRkJe3qWrPV4RTI
+         iVG+3LAq07epCeVYsA3tmylGV4KourvHEG5jcxASiLnLD0FOz92+RaQEjbLnvrxH2Bnw
+         yjQxYD7XR3PVcDUHQi6FEN8rFE9otJl4C2/azqLn+sFL6dTG6W5Z87L6cWzTMqPy3zPQ
+         QEYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798093387; x=1798698187;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798093676; x=1798698476;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
-        b=A9cQWFLMvgmKc+1nhgSNtMFboRpj2Z76XY/dgC7pKcP+WVhu4GSGRGdqO3tli5oh2L
-         of0VuWzyNxPkU5Kh1l8svuuKFytCH2grfev/MHw6i0pRnJ0cuonaVBCHOoQYZQdqVjZS
-         CYdc7zHdTYS4sAgIGjkwNl0R5clfu5TO0gjMf5vSBvVmD9PD3uBErWUi3Og+8sB9SyS5
-         4aQU3aT+jLoHJJ43+zLZQjVSLcIMwpBeWkjCXOWc6ow5GN5gaRo+KuWn0aZfIXvR71sd
-         Oh47HoG0aRGuV3meO9e7oJSXtPfQtsnp9dKCgPsKe7tvf/SCmMauXQ+8bZ7VnjGXI/Sj
-         t/2A==
-X-Gm-Message-State: AB4q+uGSKjUHLF/47aBRJcFDKUenajwVLgqQshUg7Xxke9yIZYAFmCTl
-	Ml4F67GJ88zitdihdF+vphJm0dmXnPSPa70v+MJM6GapS9Nbr8VCC6cQD5/x/pjz7w+mIJYj09u
-	PZh98gOpYYkcnyE94IzEtAUCmjNrbonE=
-X-Gm-Gg: AZFdTZfYXsa+TJ/yGdJGeMOabNhwq6NYRkrFWwcMQg8oU4Pt+BPwxwy79zu23OpavMb
-	0xOjW4XL6m9plDOu9hLvdTIMWbkrlZR+OUirbYIahdv9RjN9IUsSIhAwJ3MgBntt9Q4Y2a11juY
-	Qn4u6rLuQw8r6vgt7bjT4TsgwlI0loc3Ome398O/dqtV2ufyNlhdVxl0FMZMoo1Lix18L2GCl9a
-	vqZQ3t3FK7YcRMh8/yyyNHHnshCmKCGxNK5Q4n7fC75jnewSFvm/ZcnbVK78nMDIm2m7yduXa+X
-	k54oOYRCqlIyMAYhUeghaDVfRDvoXRD39XR49ELXrz3Gob2PgoY7iVUbOidhC8eDicYL/bPRjkE
-	9u/59T3RSgH/EwloU6HD7YvRQbc66PIjDYldaNvSVaK2NRTO0W9siuzYPMiQ36vBtyR+PjY5Se3
-	viZ6NJUjjj+THW26U=
-X-Received: by 2002:a05:6402:444b:b0:6b7:f00e:5e56 with SMTP id
- 4fb4d7f45d1cf-6d2fce4bbfamr4632684a12.1.1798093386483; Wed, 23 Dec 2026
- 22:23:06 -0800 (PST)
+        bh=yuAnaTbwA9NkwzT4KAssNhxxnbOa4FDSTPHd4ii7R6I=;
+        b=Wls7rSjyj8a9GAg9bjVl8Y5KI2ifO68IfVlKVkUfoJTTqTzUIjS5P2byJvluVsMQjZ
+         dWou3qDGKzoF/acaxwQOgVMM788QkONoAf5/5o/x+QSfjL/Xt6Hkajo2de4kw95ghbTm
+         lpY5RPRdfDdyAPdfjQV/QCmetHU8TFpxx0trma20nXcibvmDxTsUrNSugeP8sAsaae80
+         fqUFZWa5U3CO88bJ5vqemIRnPxXfZU+NzbLvroV9WWS+m9Y2nVWtEHZ6txCGWxsOZMM8
+         NcoglNMsd3uphH2WtESILFVhVDASL94wY2zWUvNAQptebgGzVnjkmdMJTAQlscMXIHTE
+         /gtw==
+X-Gm-Message-State: AB4q+uEum8sXJ5tumN3MrQ/BwFFOnAB4HbyxqrCLPb4ojC4DaswvCxai
+	pqfUquVaZnaB/7YGiAG6SDl91MmHJJ8k6ZjZS4P9SXgmxBemc1Iqaffe
+X-Gm-Gg: AZFdTZdxwRLfmDPNgiQmtIu/94iCaJmSKlY7lThbnngSP6QMvsmnAElPFRbj3O2hbFD
+	BIyCcOe/qrMaoZ1EweXELVg7ItoH6gdwUqRr6U47d5ABon4d1Ailn6GuTMsNdAYZTDyxjQJUrCs
+	vsTQYRl14JogF1Kp0e4amcHTVGeg/5oawTSW1Jkwfx1iql11gJsX2/hbsPUsaKCWr2nxMqE280o
+	YFBQP/x1E6lJEIdpgt/XOXLKb84zNWxkxzC4Y/6Zk11CDRsvoVjLVVXtcqqdjQlQzkZ/etvQV2A
+	FnRtRoLgTh0ZMpUi2GVdwhPjb5jzgiG6EkWxkv8EZ77AF2E3IjPm21wrnfKHH6v1taVmRjdEkNV
+	rFIjuOHz43atTc+0uFTVhTBpCHdg96nZA/l66OzvnAdaiE8YAQjKtWQCXG+TeI6YW6An9rmko6X
+	TyroCfJx5Y1BlbVA3eexJSAcHJoEgbvOGv11qfuv9ayJ95vLqbNyOgfyUyDD+VjzJ8tN4wnfvsz
+	KeE6//EaBwoWeXOE2opPZvmpDF6iOt+9RCr7F+l4UCDqQZew1XSmifYamiugcl2jxnV92XMql2U
+	ngE0C0CiQ2eqKxjYq7ci9UwX4BNH/wml0lL54w8wVTPc8ohvl7bdv23Gsb4sSVZF+Fj91iNvVgP
+	Nb4V6ERVajT1EnKlcru3Ke1otXpJu6XnFpQmvn8ufgCamvHwNfU+s0mYP
+X-Received: by 2002:a05:6512:b94:b0:5c5:85b8:2df5 with SMTP id 2adb3069b0e04-5c5a3ae5a9bmr2004815e87.1.1798093676089;
+        Wed, 23 Dec 2026 22:27:56 -0800 (PST)
+Received: from pc ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c583a91aa7sm2762887e87.0.2026.12.23.22.27.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 22:27:54 -0800 (PST)
+Date: Thu, 24 Dec 2026 08:27:52 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: Quynh Anh <quynhanhhh75@gmail.com>
+Cc: netdev@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, mst@redhat.com, jasowang@redhat.com, xuanzhuo@linux.alibaba.com, 
+	eperezma@redhat.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, gregkh@linuxfoundation.org
+Subject: Re: [PATCH net 2/2] virtio_net: whitelist the vq index in
+ device-stats reply records
+Message-ID: <fwcxf7kmfy4fwb74thn2uhdhw4dnyzx5ashn2kbtdulc4cqwtd@qewkccbmqf45>
+References: <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com>
+ <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,86 +100,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223083546.248970-1-quynhanhhh75@gmail.com>
- <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com>
- <179807665242.3287.1563798380342894016@kernel.org>
-In-Reply-To: <179807665242.3287.1563798380342894016@kernel.org>
-From: Anh Quynh <quynhanhhh75@gmail.com>
-Date: Thu, 24 Dec 2026 13:22:54 +0700
-X-Gm-Features: Aa3M54rp0UAen9nSKoM66sAd-bum8u0hEMXTidhcBzUVG3m1qfDWQ39_ocDVasI
-Message-ID: <CAOzJNUQKhFYx-za6ajororvyRUxrF9Q+yUPWb=WB4M18vodOGg@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] virtio_net: validate the device-stats reply
- before parsing it
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, mst@redhat.com, jasowang@redhat.com, 
-	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	gregkh@linuxfoundation.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
 
-Hi,
+On 24 Dec 08:42, Quynh Anh wrote:
+> hdr->vq_index of a device-stats reply record is not checked against the
+> vqs the driver asked statistics for. vq_type() maps every even qid to an
+> RX queue and every odd qid to a TX queue without any bound by
+> curr_queue_pairs, and virtnet_fill_stats() then uses qid / 2 as the
+> queue slot in the output buffer:
+> 
+> 	offset += num_cq + num_rx * vi->curr_queue_pairs +
+> 		  num_tx * (qid / 2);
+> 	...
+> 	ctx->data[offset + i] = le64_to_cpu(*v);
+> 
+> The output buffer is sized from the requested statistics
+> (get_sset_count()), so a backend returning a record with a large
+> vq_index makes the driver write 64-bit values read back from the reply
+> far past the end of the ethtool stats buffer. With all device stat
+> classes negotiated and curr_queue_pairs = 2, the first write lands up
+> to ~3.0 MB beyond a 568-byte allocation; both the offset (vq_index up
+> to 0xffff) and the value are fully device-controlled. An unprivileged
+> guest user triggers it with "ethtool -S".
+> 
+> Only accept records for vqs the driver actually requested: 0 ..
+> 2 * curr_queue_pairs - 1, plus the control vq (max_queue_pairs * 2)
+> when control-queue statistics were requested. Records for anything else
+> end the parse, the same way a malformed record is handled by the
+> previous patch.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 941168f8b40e ("virtio_net: support device stats")
+> Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
+> ---
+>  drivers/net/virtio_net.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index b2bf34a..9692950 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -5068,6 +5068,20 @@ static int __virtnet_get_hw_stats(struct virtnet_info *vi,
+>  			break;
+>  
+>  		qid = le16_to_cpu(hdr->vq_index);
+> +
+> +		/* Ignore records for vqs we did not ask statistics for.
+> +		 * vq_type() maps every even qid to an RX queue and every odd
+> +		 * qid to a TX queue without any bound by curr_queue_pairs,
+> +		 * and virtnet_fill_stats() uses qid / 2 as the queue slot, so
+> +		 * an unvalidated vq_index writes device-controlled values past
+> +		 * the end of the output buffer, which is sized from the
+> +		 * requested statistics.
+> +		 */
+> +		if (qid >= vi->curr_queue_pairs * 2 &&
+> +		    !(ctx->bitmap[VIRTNET_Q_TYPE_CQ] &&
+> +		      qid == vi->max_queue_pairs * 2))
+> +			break;
+> +
+>  		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
+>  	}
+>  
+> -- 
 
-Thanks for the feedback. Here is the missing information regarding
-this patch series:
+This series seems to conflict with 
+https://lore.kernel.org/netdev/20261116092445.3391334-5-lian@is.s.u-tokyo.ac.jp/,
+Could you check whether the issues addressed in your series are 
+already covered by that series?
 
-1. Discovery: The issues were found via manual code inspection of the
-virtio-net hardware stats parsing logic in drivers/net/virtio_net.c.
+About the patch itself - the comments in both patches could be 
+significantly shortened. Much of the explanation is already covered 
+by the commit message.
 
-2. Reproduction: Yes, both issues have been verified and triggered
-locally using a standalone userspace reproducer extracted from
-__virtnet_get_hw_stats() / virtnet_fill_stats() compiled with
-AddressSanitizer (-fsanitize=3Daddress).
-
-Specifically, malformed device replies trigger:
-- Case 1 (hdr->size =3D=3D 0): An infinite loop in the parsing loop (`for
-(p =3D reply; p - reply < res_size; p +=3D hdr->size)`) because `p` never
-advances.
-- Case 2 (out-of-range vq_index): Out-of-bounds heap write in
-`virtnet_fill_stats()` when calculating the offset for `data[]`.
-
-Relevant ASan trace from the reproducer (e.g., vq_index =3D 0x0005 with
-curr_queue_pairs =3D 2):
-
-=3D=3D2077=3D=3DERROR: AddressSanitizer: heap-buffer-overflow on address 0x=
-5160000002d8
-WRITE of size 8 at 0x5160000002d8 thread T0
-    #0 in virtnet_fill_stats (poc-virtio-net-stats.c:279)
-    #1 in __virtnet_get_hw_stats (poc-virtio-net-stats.c:298)
-
-0x5160000002d8 is located 32 bytes after 568-byte region
-[0x516000000080,0x5160000002b8)
-SUMMARY: AddressSanitizer: heap-buffer-overflow in virtnet_fill_stats
-
-I will make sure to include these details in the commit messages if a
-v2 is needed.
+Per documentation (https://docs.kernel.org/process/maintainer-tip.html):
+  "Instead, comments should explain the non-obvious details and document
+  constraints"
 
 Best regards,
-Quynh Anh
-
-V=C3=A0o Th=E1=BB=A9 5, 24 thg 12, 2026 va=CC=80o lu=CC=81c 08:44
-<netdev-bot+sinfo@kernel.org> =C4=91=C3=A3 vi=E1=BA=BFt:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+Janis
