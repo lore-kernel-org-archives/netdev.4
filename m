@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138889;
-	b=HXNTbeNcggFGXy/HIsz6qlYfDNsyOpPZ2XTgknJF9jb12TVn1A9UuX8yURBNs5ajm+ue
-	 1MUXetshHcrHezM5QctKj2W4SmN5NEXfVIcfNJTyYHoYdRtkYWu0lg5KH78AS0GQh0Lj7
-	 ttq6vjmbAS/snc66oHHKN39gXA1Gxy3GKzsS2vlOTUE9H4/poLzf9+OGoM7CSlRkio2EH
-	 kUHYA587GB7NsTp1NmTE/jysEK1MGoQj9RZl0gLcYyCAmSmIU+gWGv7pbA9yRLWwHfl+f
-	 azsoQXvh3zY8NojznNzOpd3xZOBCJ3qN2Nmo2VTEydVn6ZkgL5kbrJqfsqa5J9OSexA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138889;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RTtOin+RG3Jp+ahvJe2NNusRGLjkCBMoU8/etHzShvY=;
-	b=v0mJZxuRx3V83RNZWfy9SLThbQOL4Yg+mzKVkPjlMPVKvTO6V5XL2/aMxaceKYKsTVSw
-	 C6b153/4CutSqLlWKYSf6hr9ZXaqig1xSgXrndUC0axh3M6ErzwDftfgXFPukKuT9oIXi
-	 c8vTyOIyfMW3PamanpMWSvIOwQFpJ49GdILiKiJINTCwYIj9mmA1NAls0eMaF2FrNTIq8
-	 gxu7IxDla8iRmxZfMUUdsq2xjUVOruowy9rmEz7+Qsqpy0DbMmzvA3hYiZ6ewCk99Mwq8
-	 h/r/VcEdPHSpwFimnt+Sb1gEgCwiVhDFPCkDVDq0gP/718BNcmchInmYqB0X3XKFszw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B57ue4Xx;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798139003;
+	b=yGa8arrnwDrJQNv53zSdlZdAOrHQ2BvJA0u9C0bXhYVbQI6j/gscFFo/NHNNLmm9xT7a
+	 bxeL+qjOGOZuP1LYLFeDn9Z7Jx1muouATrO8VkV7pHDpd/jqg3VpnMY1kthhHQgL6jUxb
+	 flyzZ07r6TJxq9MnNv/ti3t4zvP5/FY3EtCwSwH9u4DfIMiPuf1Gv74E9WRoS507uL00o
+	 Gc+GvKigxbYWc3lwcLqIpf7tdY87iphVKtLA1/4lgHXY1edMiR3sG0cP5d1yNiLoAO6i2
+	 /78zURm7+oJwNZtJHG2MdeFW8XoCj9J4cJh5ZAijhJYIYiwm+/djho/FtP9wlajaYcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139003;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6G0w9ct0rNKXFaafR0RyZy7fZKYJC9qDCXCcgFWibTg=;
+	b=eCy+OdyzE+C/w4H6kqRncGS7UYXmWPnCE0UjVEniOOSEng5ugkSnVYYfTTD/Xzsf1Jk1
+	 NiFqomLIVjCzjj8WL2aXBZyrpsjfJpP7o2MnGlsnFSN6suwGvM2IhrkNp+VXcGlKj0gKu
+	 3vEA2yXWucj9rA9Qpx7aQTYxj9aUhTrA1ifUjg94b20/DgzzPIptBEtgJ9HQkv03C/HXO
+	 SXfASWdCNy4+ub053vZk36vTgwsz4tWBtFUNXOEgMbCj+bMBP6wp/BEobKF6mm3cy30W7
+	 btWK1UbV8np0+gGmiUtcX2MWOXHEuHuWVFYOQFRkPDNd8WoLxW7s/EDbTO0dp70aalQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pIGaDm4C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.45
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012045.outbound.protection.outlook.com [40.93.195.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23B6606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 19:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E23B6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4093606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 19:03:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4093606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B57ue4Xx
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso29844465e9.1
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 11:01:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798138887; x=1798743687; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RTtOin+RG3Jp+ahvJe2NNusRGLjkCBMoU8/etHzShvY=;
-        b=B57ue4XxLhse4X74IJ7sIJYtBCpj5HEtSms2qqQ9nBXPL176UsVIe2bsyrIDujQ5VI
-         wsbkInPFoMADdqDrGiaWB/v7AoXwiLsaf8BxAQQ0nSPCpI+F7ugAdsr5H1wzqaBJw0u2
-         iRSzTe3cnfvdm307K0Z8pk3IpQdpNSOLvCzL0BIJOhxJxpGe39XU/eQigtM5EHHzpBkX
-         xTlGHPlKEjlIlkXg4BDQlA1vljyrt/qGoRvwAwEAZgc1BoUeYzdZlOYaI/jh7q1+PJPs
-         DEQRN2l4rH9p6nnL9DqmGnd8Ty3VmsXuE0fYIOI51fWUXc9QFsr7JaQ/CiTdVIBAhrTw
-         mclw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798138887; x=1798743687;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RTtOin+RG3Jp+ahvJe2NNusRGLjkCBMoU8/etHzShvY=;
-        b=0GdwzBKN6hrXf0iEI5an9QcAnHcHPuyS5owIdqavqRlCYKPT9/gOA4Mr/7FY8dBAvB
-         m/WdZho2g54dpiJjCXTydE7x9e4er71osB2BhPqyDhnRRJGhYVAJZ3tL5bRpR9SeRj9d
-         trkv1UQsuGip7IGUyDee/u1ree22MkT3IqSBFLIRQF+N2zaIbdEIwL2BTGyIhbXxR3iD
-         iAZ+ojuCEt6wl5r9qO8fPv/RsIYJz7zRYDH0XnIvgfcAKiDkWxPTi+mjJDZQ/0BQRK8h
-         Z8pBrfxol0wtqb14bdTcRoylLK80oQ6n05sLvpMdm16Zs8aw6PVe76I+7ZBlqCFIuMd7
-         lnWg==
-X-Forwarded-Encrypted: i=1; AL+hErFBc/NLn2QmZINGTPHTicW+SjiNK27Vnxc6WwNES8A+Tb2UFEobDInQ5eNK4u+V96i66wsryXg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcTZ0tIeTUUZeh14bz/agu2hWAje/Natqaor22BsIKfgdC7M54
-	qQ0L+3FB+bbjv1clfZpj06fC6OB64yokQ3fOS4ZXU7oA13kaAc74Vjij
-X-Gm-Gg: AZFdTZdc/nL6ZnAEsdYE0EOsSrzAe1sLE+ZSPUwkD+rir3Y/fQFmMFPt5GA2qT8M3Un
-	lb4ZM7E8hIRQC+nbLcnR7WcTvreC8XGBhKNQsgaejWHZoBOYdbDmYlyO+bqpYWyH0+Xv5nJ3l5m
-	YqgGvuNxl0FGqDYYgyc/EuBPBEaVoPnIv5zBkHV9BXcEaC0PwCNxMuLTf8UY0x5sXu0/RoAtuVl
-	m12EKwRXc/IdayLQA9TMMmUF+5tl+eUbhszHMAzQA3W7xJJxxRcK98z7ehUU7rGemb0jvDripjb
-	ozBQ3X03MXupTGNgO6NsmoqyWwQhG3S/fxcJJLDTejf2uuFreEKL9I4RkheRVzMgY9T8rS20+u6
-	1B3Zfu7hlVWYK6WAJS7fTRPNPh7/Vln2cspwcxjS6YXnhi8sbTURMToPbdMh9qKulwqaoHnnfE2
-	XPvdB4g7ZIxAQNzaZolZ4em++dE0npBXMYFHuNN1NBWqcOLsqd0f027EtFtx8oAjGgNwKfDBeOW
-	8S72mn1ZNn6vMc2iLYeOBot8dOZEvvmDBIPVXpNHrikl8WNjqwFWfHAMa2x9WclwBOjA8HVibZk
-	ji+JOLxeOJ1KG+Bqmxr0+pLIlyTXK5yJyc4bTDf8Bt/RnyKKDMBfB1lEXMw9Ov7OvGx4Azk=
-X-Received: by 2002:a05:600d:82c5:b0:4bd:b7be:f2d7 with SMTP id 5b1f17b1804b1-4bdcf8dc9a2mr160357995e9.32.1798138887129;
-        Thu, 24 Dec 2026 11:01:27 -0800 (PST)
-Received: from metepc ([46.197.185.164])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm13997369f8f.28.2026.12.24.11.01.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 11:01:26 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
-	syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com,
-	linux-afs@lists.infradead.org,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pIGaDm4C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qFvzo0+2kIdrYu2T24oHhLHwBI/MOyPpQi/De3uiXMrwSrZxKUuK468Ec6dCJjA3/ZOAkHISIvv/+SlJZL9W2f/16v71sQezs5iFCCdQpelmA+QtEHbKQNyKRYdzuJWJ8XlI51s91jLd8xR269+bE3VVbnU8alw/QupVpQsPmTlsp3ubjdIxH4PZWu+HXepnp2jw5H+cRxrhiKyMsFhGN6OlfIezFMKzmAUDOB3YLCVmSOe3MJ/RG9e+cGQVcq0XdrlbG0XXLQTn9O+kPrwdbj1T29ZHrN1ylaiTYc3f0L/ofr3yuDWmpqc0eVIyt6LiLEnsNw1FshigzrfDc40tUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6G0w9ct0rNKXFaafR0RyZy7fZKYJC9qDCXCcgFWibTg=;
+ b=ZZ8zp2md1B2l9dXO34JsgXF4L/qzihKxNgqHciAEW3gNhj2JBCNs1J6HpSG7cuYqSwV6aaZyFP14J9DougRcj5Iq4I5Z5nRlNKelezAQ4hLZGwFxbTP2oLdgkEGye4fkTCjgz+ypXuHFgy1kJxtDCaAEv2PR5PW3g8Xh0AtlvN4HaRf0A5brLyiHHM0+TwoqOUdjsvp9JECZVSE/0hJq6cxQrOrjAy9xqVGYW7nosiNCqNPLInVRO8jvs1SW36Ds5PZThEXc28KS5+tM4YISqsiDdRx1Pn/Lk+MwQUxHeZZsfBNXEksi8CHuvjabb0YSPuhUU6aj0xQE3vJybRPMFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6G0w9ct0rNKXFaafR0RyZy7fZKYJC9qDCXCcgFWibTg=;
+ b=pIGaDm4C+gbDqmC0sC7bvlsspbx9YjEgITdMLiv4QVqoo+7Llj8EITjhSU4cul6tdj1s3RNVokCC5pAWUsqnacMAPK28pjRkRkCHQ28uwr6lBky0gQZn1kEXS7ALsfpeKnafralsDKWYVl83BJqkpY2Uh8w8nDs16HBvSFMlof7aYuOfatQbkJatEMlF5vwfF+hyVjmYbfww7JRMlSa+rAOs8V49JNPbNFIC9bjutJ22mZ2kKLp2Z1zX9Hj6lhcPHuGqANnREKoJJRoqsDyw/JFjNYuO4E5SqXoRg9wZhji0lz0x3lnYa3ukZqGmH+ij7CKFcflqWlgvjEdUL6pKwA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LV2PR12MB5725.namprd12.prod.outlook.com (2603:10b6:408:14c::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Thu, 24 Dec
+ 2026 19:03:19 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 19:03:19 +0000
+Date: Thu, 24 Dec 2026 21:03:10 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Qing Ming <a0yami@mailbox.org>
+Cc: dsahern@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, alex.aring@gmail.com, benquike@gmail.com,
 	netdev@vger.kernel.org
-Subject: [PATCH net] rxrpc: Release client connection IDs once and under a lock
-Date: Thu, 24 Dec 2026 22:00:59 +0300
-Message-ID: <20261224190110.1835982-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: Re: [PATCH net v3 2/2] ipv6: rpl: fix the MAC header overlap during
+ the SRH rebase
+Message-ID: <20261224190310.GA2776293@shredder>
+References: <20261223075054.406709-1-a0yami@mailbox.org>
+ <20261223075054.406709-3-a0yami@mailbox.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223075054.406709-3-a0yami@mailbox.org>
+X-ClientProxiedBy: TL2P290CA0003.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::20) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,127 +98,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV2PR12MB5725:EE_
+X-MS-Office365-Filtering-Correlation-Id: a5ca7d7d-ae8f-4326-6df8-08df61f092cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|261223233116899003|22082099003|18002099003|10067099003|261021123027099003|11063799006|261026140227099003|261022105027099003|261026121527099003|261028144727099003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	2KNhWyTJtw6WGQ44tWwbebmYjZhqkTgdH/aK1SmEWk3noAfHHwnWzSCGGUHuDV0bDlt8Ezl3Vc7buPGLZoD3r7TBBEv6lyiRwCl+gk07y7bo9RLyPxzD3XrOH2LNJ7EHfn5bWpP77xWlL4oEOqDgaeI5zokRWStiRvFVNifitb1HXH6HOyP8jBzqn0Ool3NZBvyZuUQUMqQpxbTJgBFaZnRGe1zVV0yqe/2xlXRFzZgd4G+/swaeG1Sog6HnK6hWySFt7GU9Nwm51a8pJqzJSTRSChT/sJ/QDIpyMNSDj0GFl0FUROGDTCz698hoEFlk32CS9qUKawUcwrKw/i6Igx4qqt3a3rDqjMq9fHLq8+gugzhKO0wT5UlH7CzN3t1Uoimxw1mpaEjN8xQYaB+k+0M2iG5ogUglntk/gOQaP2gNQ+7oYptoLsaQb9FcFuLAB1CXCU42LP42dgCXCRIm4BCdMTauW32CCNRKtqS4Gt2gx0DKrDBNDvaSQ2KHdppvBFt3sNX8oipGiSqeqYhMuFR2q5NeLaGRcs9NaewRaUD8napkuRQiYcUOtvow5RVfesSnNllgnY6oQO7pbBXyLbHoYi5YXW07JeKqZYrSVBaTHn/B1zgAxyuX3iGkl70uQLVEiEvBfi01i/HZ/XsrAMsD81fwhkjp2/i8v/YiSD8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021123027099003)(11063799006)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?EuAff/9ZiiLe8JqBH+NbQLOVpccmCzsyBe0sznQC7uG2EH2NCjhtKH7onyty?=
+ =?us-ascii?Q?q/DZKLZGz5ZENu8Uqayzli/wjHLCyaq/77jJW1SKCqHg33LIXq+PunJax2h1?=
+ =?us-ascii?Q?LEAQBr8dNAToVjDgE1kp5uo0mnld1s1T+di3AyPPJvpx7Qh/ErOxNY68E6Wd?=
+ =?us-ascii?Q?YISQ8ZnWDJf2IXbKBuQtSHbDKMJKUq1x0r946k3dE6aAeWRMtIKS0/sWFBOU?=
+ =?us-ascii?Q?WuNUX8b7b4Xr1v60kQwgS8RvT/0M6kD8AM+XYsOn/vuqenadSB8uvHFNE5en?=
+ =?us-ascii?Q?zZELm/gDrDRLqDHrsXMjaOVeqIkXmcexXus3lFHkbU8UnY13lUy386G6Hzpp?=
+ =?us-ascii?Q?ULlFCk8bg99UBMTMXuI3rYnwoyOfkSiRuNM0bscbRSAWCQgsHLHaoEq18QL+?=
+ =?us-ascii?Q?mYBOYMsK1WZ9J9obhuAxo7yavSJj18gc956qjvUHS03Vu+j9U9t+J92f7jbm?=
+ =?us-ascii?Q?aTwNsUQ+2zGgPLa1Beb6OpjCdisn1zIfpHA4XrcaSc5EJENYII1wgepYIreU?=
+ =?us-ascii?Q?aPiX0GsdJKnkEYyOcsLZuBCODaLfxKeIMiXNI2HSkfkbp1+oIfEmgi/xfH4F?=
+ =?us-ascii?Q?UGYJVR2t1ZtFEcyM3vgvadmdpTvftp6cJn0FNvVNwxIhDk28K0dmHsS2Tu/M?=
+ =?us-ascii?Q?IeM1d6ftr0LD7hFdE7Cvg0d/1MFZHX6ONnY3ZFBWI3GhiV4LtfDUvh2232jI?=
+ =?us-ascii?Q?JNY3GGkfiPM6nkuOP3QwUrcM0fj9lRdCxiab8ASJSqmmGqoyd8NXnmqcvecl?=
+ =?us-ascii?Q?fc1+Gdov5Zpt029x8gUUKO14/H4vgFski/s+rBhYIC+TX6zBLuU5rirzdUWx?=
+ =?us-ascii?Q?/UbVq0ImjeAd9xQtzYB8o95IIdfPn2qaCymiNhyAOw+rrE5qNair2ECd7pIR?=
+ =?us-ascii?Q?MPVu+p4LAHNK/TZGQsJGh1nZESU8C/bHHpsitiricZRTi3qAc4e48AMxMz0O?=
+ =?us-ascii?Q?i0uaz7v+lQNzUL2Mf8d/a3kYPOMYYs4YPipyEJmkghB40i48re6QV2xgxX6p?=
+ =?us-ascii?Q?17mcA8uqYuXPU8qaSfAIqLEOKUjSMUtwFTF4yeOXSs0V9m41fq3Tt0gB+CAC?=
+ =?us-ascii?Q?E0MCOc/w4odNAzp+l4qbT/AaZHdelM8U5aIQzSwlICFR9sqWiLZBf1x0Zjac?=
+ =?us-ascii?Q?cPWfgPh9oAOgj4nq6pArKM4SF2O9bU5cCVFdqIopQp8JSV1KBzwJGr72ZEVY?=
+ =?us-ascii?Q?EJ2XKqzeT3BTVuD5FLyXDdt+bHd5h9NffhoLS04e4sBmMNMKhSDIdPLE4F3B?=
+ =?us-ascii?Q?ks4aYxmT7ujHS2VkzZVRsn2b35VdNy85uScnx9OxGXrW+1sKHD1Fs3HbhpII?=
+ =?us-ascii?Q?CZ7hxdp1lGWshKLNWyP1LDNUvnHiOVMIvXnM5Dc0wLfN/nC25XKGVcx4ctPj?=
+ =?us-ascii?Q?DKY9sSZ/q6+6LnZV7OdTVrJZi6G8uUxWVLMEZzf4afRVG/dSrsfCRdjb4MdH?=
+ =?us-ascii?Q?kSFc2k6YjOPUBeJVgrP7BXYvJAalYhTnRY0niYOEk4stQzj5rAsVKuvtFjaF?=
+ =?us-ascii?Q?RJEnHyawuXwXu5cRyo1cpw7K3fwYEfvMrOHT7pFIfEjw8Yc0YXqcI8jbCnXj?=
+ =?us-ascii?Q?mhqEukM0L66tySiVQ3P5auQd/boX441gyFFz5RVmPeD57PoQFR2ZUpZdBTZO?=
+ =?us-ascii?Q?gOqdwMXOGQZBLMM7dh8OXqjt2+/60SQ5omoDda+dBZYROYAXnnuKCK8kOPcd?=
+ =?us-ascii?Q?mYN2Dyz9jasko4ltq+Y3TesiEwnj9dHcVIUk9eUzW1YvVoHTXD3M20YoUeG/?=
+ =?us-ascii?Q?gJhmc9a0NQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a5ca7d7d-ae8f-4326-6df8-08df61f092cd
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 19:03:19.3950
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wmrFMkiwfY5i7OiY8SIwouHw9e0nwgmBaXyjx89Q6ecWxqNpdNqavZHAcIt2WSVyw5rXcRI9BijKDHp2ivF50g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5725
 
-The last ref on a client connection can be put by a worker, which then
-calls idr_remove() on local->conn_ids while the I/O thread is changing or
-destroying the tree. The ID has usually been released already by
-rxrpc_unbundle_conn(), so this can also remove an ID that has since been
-given to another connection.
+On Wed, Dec 23, 2026 at 03:50:54PM +0800, Qing Ming wrote:
+> skb_mac_header_rebuild() moves the MAC header to just before the new
+> network header, and ipv6_rpl_srh_rcv() moves the IPv6 and extension
+> header chain to the new network header.  When RPL header recompression
+> shortens the header, the new network header lies after the old one:
+> the MAC header moves forward and the MAC write overwrites bytes that
+> the header-chain copy still has to read.  When recompression lengthens
+> the RPL header, the new network header lies before the old one and
+> copying the header chain first overwrites the old MAC header before it
+> can be moved.
+> 
+> Order the two copies according to the direction of the move.  If the
+> new network header lies before the old one, rebuild the MAC header
+> first; otherwise copy the header chain first.  This keeps the source
+> of each copy intact.
+> 
+> With IPv6 + RPL SRH and no preceding extension headers, the old code
+> corrupts 14 bytes of the source address and increments
+> Udp6InCsumErrors.  The patched kernel delivers the UDP payload in this
+> case and when the recompressed RPL header grows.
+> 
+> The growing case was identified by a local AI-assisted Sashiko review;
+> both cases were verified by packet delivery tests.
+> 
+> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+> Suggested-by: Ido Schimmel <idosch@nvidia.com>
+> Reported-by: Hui Peng <benquike@gmail.com>
+> Link: https://lore.kernel.org/20260919210618.3028986-1-benquike@gmail.com
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qing Ming <a0yami@mailbox.org>
 
-Bring back the lock and the "has an ID" flag, and release the ID of every
-discarded connection from the I/O thread.
-
-Fixes: 9d35d880e0e4 ("rxrpc: Move client call connection to the I/O thread")
-Reported-by: syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=6ec884d5767e64c7dfea
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
- net/rxrpc/ar-internal.h  |  2 ++
- net/rxrpc/conn_client.c  | 13 ++++++++++++-
- net/rxrpc/local_object.c |  1 +
- 3 files changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
-index f0c8cbcc5dd5..6dad452a4e4e 100644
---- a/net/rxrpc/ar-internal.h
-+++ b/net/rxrpc/ar-internal.h
-@@ -377,6 +377,7 @@ struct rxrpc_local {
- 	bool			dead;
- 	bool			service_closed;	/* Service socket closed */
- 	struct idr		conn_ids;	/* List of connection IDs */
-+	spinlock_t		conn_ids_lock;	/* Lock for changes to ->conn_ids */
- 	struct list_head	new_client_calls; /* Newly created client calls need connection */
- 	spinlock_t		client_call_lock; /* Lock for ->new_client_calls */
- 	struct sockaddr_rxrpc	srx;		/* local address */
-@@ -479,6 +480,7 @@ enum rxrpc_conn_flag {
- 	RXRPC_CONN_FINAL_ACK_1,		/* Need final ACK for channel 1 */
- 	RXRPC_CONN_FINAL_ACK_2,		/* Need final ACK for channel 2 */
- 	RXRPC_CONN_FINAL_ACK_3,		/* Need final ACK for channel 3 */
-+	RXRPC_CONN_HAS_CLIENT_ID,	/* Conn is in local->conn_ids */
- };
- 
- #define RXRPC_CONN_FINAL_ACK_MASK ((1UL << RXRPC_CONN_FINAL_ACK_0) |	\
-diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
-index 48519f0de185..3bb4f0c1490d 100644
---- a/net/rxrpc/conn_client.c
-+++ b/net/rxrpc/conn_client.c
-@@ -45,7 +45,12 @@ static void rxrpc_activate_bundle(struct rxrpc_bundle *bundle)
- static void rxrpc_put_client_connection_id(struct rxrpc_local *local,
- 					   struct rxrpc_connection *conn)
- {
-+	if (!test_and_clear_bit(RXRPC_CONN_HAS_CLIENT_ID, &conn->flags))
-+		return;
-+
-+	spin_lock(&local->conn_ids_lock);
- 	idr_remove(&local->conn_ids, conn->proto.cid >> RXRPC_CIDSHIFT);
-+	spin_unlock(&local->conn_ids_lock);
- }
- 
- /*
-@@ -56,6 +61,7 @@ static void rxrpc_destroy_client_conn_ids(struct rxrpc_local *local)
- 	struct rxrpc_connection *conn;
- 	int id;
- 
-+	spin_lock(&local->conn_ids_lock);
- 	if (!idr_is_empty(&local->conn_ids)) {
- 		idr_for_each_entry(&local->conn_ids, conn, id) {
- 			pr_err("AF_RXRPC: Leaked client conn %p {%d}\n",
-@@ -65,6 +71,7 @@ static void rxrpc_destroy_client_conn_ids(struct rxrpc_local *local)
- 	}
- 
- 	idr_destroy(&local->conn_ids);
-+	spin_unlock(&local->conn_ids_lock);
- }
- 
- /*
-@@ -162,13 +169,16 @@ rxrpc_alloc_client_connection(struct rxrpc_bundle *bundle)
- 	if (!conn)
- 		return ERR_PTR(-ENOMEM);
- 
-+	spin_lock(&local->conn_ids_lock);
- 	id = idr_alloc_cyclic(&local->conn_ids, conn, 1, 0x40000000,
- 			      GFP_ATOMIC | __GFP_NOWARN);
-+	spin_unlock(&local->conn_ids_lock);
- 	if (id < 0) {
- 		kfree(conn);
- 		return ERR_PTR(id);
- 	}
- 
-+	__set_bit(RXRPC_CONN_HAS_CLIENT_ID, &conn->flags);
- 	refcount_set(&conn->ref, 1);
- 	conn->proto.cid		= id << RXRPC_CIDSHIFT;
- 	conn->proto.epoch	= local->rxnet->epoch;
-@@ -682,6 +692,8 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
- 	if (conn->flags & RXRPC_CONN_FINAL_ACK_MASK)
- 		rxrpc_process_delayed_final_acks(conn, true);
- 
-+	rxrpc_put_client_connection_id(bundle->local, conn);
-+
- 	bindex = conn->bundle_shift / RXRPC_MAXCALLS;
- 	if (bundle->conns[bindex] == conn) {
- 		_debug("clear slot %u", bindex);
-@@ -689,7 +701,6 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
- 		bundle->conn_ids[bindex] = 0;
- 		for (i = 0; i < RXRPC_MAXCALLS; i++)
- 			clear_bit(conn->bundle_shift + i, &bundle->avail_chans);
--		rxrpc_put_client_connection_id(bundle->local, conn);
- 		rxrpc_deactivate_bundle(bundle);
- 		rxrpc_put_connection(conn, rxrpc_conn_put_unbundle);
- 	}
-diff --git a/net/rxrpc/local_object.c b/net/rxrpc/local_object.c
-index 169f9dfdaa77..5a7acd595e11 100644
---- a/net/rxrpc/local_object.c
-+++ b/net/rxrpc/local_object.c
-@@ -140,6 +140,7 @@ static struct rxrpc_local *rxrpc_alloc_local(struct net *net,
- 		memcpy(&local->srx, srx, sizeof(*srx));
- 		local->srx.srx_service = 0;
- 		idr_init(&local->conn_ids);
-+		spin_lock_init(&local->conn_ids_lock);
- 		get_random_bytes(&tmp, sizeof(tmp));
- 		tmp &= 0x3fffffff;
- 		if (tmp == 0)
--- 
-2.56.1
-
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
