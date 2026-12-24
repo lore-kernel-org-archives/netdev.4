@@ -1,84 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093905;
-	b=Q1IJnZF5ejYJFqc2JTw6QwvM6iYWObQhhqTlujuKq9wWjZHomqAC7gxqN7Qna8DH8VVR
-	 /7Tn7QCBVNXnVxhaZRRGILPEiIJKzFj2Z5vp3xD94f2nAPGkXm9s+1FLTve8KzHfJlKZY
-	 FOUGBFn4g1xs2MiNlJ1GZmvP6KmYKdjn4J4xtL4IrFQwUleJmGLebDGJBZSx2i61tE818
-	 5fyl9c49giy+sOQBeIc3oDQoeo65n2dWMUZbJMpwpdD4cuQ3Wf4rGtiDyCr0eu+KxQQJ9
-	 9H+mRXlBJUaHfaJrrvUvuKFl7s8mtg4PHLJiPpbfrBekawTi0bZfeNUVePSX0EWD+Fw==
+	t=1798093974;
+	b=qH/0yQu2hBgxrqYeLXYyJSSfC+Rk2nUiWIIISU0WitTd5EmpC5alH8TH13mI2i/+rIXP
+	 4V4biCOqOnJoTLAM5PdkJRNaMVoEzAnHn4IOoZCMFiyC6831Wpw763D5MgQC/e+H90xSo
+	 T28NfTBea8jww9Z3loLEgs9su2jcIFuZEZuGJj9I+/nWSAlp4Y7Ft4LRKE+hX0uutd5BI
+	 oSNp7k1uxRU1Jt3wh5tcfqXUXjTWZYe1dWaVyO9BK748jz6U7GA+c4aG7zZHBxZzM+QJ+
+	 6UEhDupdb26xwmQCNaXPgOnoM4LxK2PWKtbMzZ8zCI8OGanhtGMz8PQnY5GUOhLRL+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093905;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e0wQ9zwHgK7fCQG+27jD5M9DYdZiK/o5aje4g6XWoxk=;
-	b=PmYJ6MMKy9veIeW1AXwRnQjT7y9SdP9huEp0KYYQ6DiNjK75bYKiOtyVylV3dZnLMWmv
-	 bf6QogJFgYY83NUeG8rAxibFD4czYr7KyOgUSBA73KNp9TH79Jl3xFyekv90MckxYEnao
-	 8fOdXNU9PLBiJulPyvwpJfbdnIRPjvL+2FpjEUZzTA8+KWO4CavmQ0taKpeGsN1evsrpr
-	 Q10inBIdGJpQcewa/piKwkau8KWcg6i5NV0Uf+E7Rdvv7oBPSx/zCvcwC9t2rmUYmvrjy
-	 MCsJx6RYS3ilepM6SzCC3AdOAGsbo0z+YyH3uzs7c1j9+sObnluEBlvhFRHb81AA/JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093974;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IXk+uGIecthJlGtcHGxkFnX9chPcCyOdaqqxM0WlXRA=;
+	b=G6E27LwlC1MUWYDusf82QP2tL38I1kqpIJoNY0DpkhmPMrOo7YVBp9xR4Pk3AdB1BnvT
+	 HkvPuiVSUZLtbmv15RZIprnlDcCR5f4Us+oAnqd5mHQAvr9QbO7lecCkwVBoeNTqNvFS9
+	 039EDABxOpUrfllq8NuKbN+/G7sEmufCCp9lTc/MXHThuPoaAE3kkWY/rNAJk/PQFI5ZI
+	 0mMjxQGwP8AsasjfaincdnC7w2Tw5uMkZGoMmPabFVurfjgADPva5Q+Wp/QiiD3GjOoEm
+	 mNsATqB1Bun1CWozkcXML6ZZLhLL0MY8Qjp/UVGe8aG3rIuJjd4tz2zSzdgb9ljNktw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nbxwXmHQ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1nJFcCA;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE88606A334
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE88606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A3A606A333
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A3A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nbxwXmHQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1nJFcCA
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3256617eec.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798093905; x=1829629905;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=e0wQ9zwHgK7fCQG+27jD5M9DYdZiK/o5aje4g6XWoxk=;
-  b=nbxwXmHQe3Kk3DWVl32+decbfWcEdsS3w2nYsamEdTyn0PL7pM6Dt3gu
-   aZ+EWJTEvgZa1QnrJ6iTgjYaiXt3X5wNS1Kps1kIwEksZ80qknQVeVmCX
-   KFLF8A8zCcpdce5YeZ1brVDe9ywJUFlOIJCXOZxHQhm72LOKJkA1ntIes
-   43GpCJidAD+LHEVwzM9vr5mNb8aargpy5+9vOxHh9JTfvC05nbIBNA/oC
-   HMgvRkrUc9eEdFAN69iPenbF69xUZ7w2pmHmcEUbPzNI6lZwsTbs88+tZ
-   WB8D+9+q0Cf4kt3tAfe34r/azbQ/O/8aDrO+1qnrrPhicC6ksQRURC9ad
-   A==;
-X-CSE-ConnectionGUID: UWyDf6CUTQS99kWzmzeIgg==
-X-CSE-MsgGUID: ZvtyuZUuTRaDFSf+Lywu1g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7210631"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7210631"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 22:31:45 -0800
-X-CSE-ConnectionGUID: DIUHjllnRr+IeZ7ZV5l8uQ==
-X-CSE-MsgGUID: ACd4lNfjS26murFKGnr9Qw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="16629533"
-Received: from p16hl02mmohdarb.png.intel.com ([10.107.255.50])
-  by fmviesa001.fm.intel.com with ESMTP; 23 Dec 2026 22:31:42 -0800
-From: Chwee-Lin Choong <chwee.lin.choong@intel.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH iwl-net 3/3] igc: block PHC access while the clock is unusable
-Date: Thu, 24 Dec 2026 21:18:56 +0800
-Message-Id: <20261224131856.2169324-4-chwee.lin.choong@intel.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261224131856.2169324-1-chwee.lin.choong@intel.com>
-References: <20261224131856.2169324-1-chwee.lin.choong@intel.com>
+        d=gmail.com; s=20260707; t=1798093973; x=1798698773; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IXk+uGIecthJlGtcHGxkFnX9chPcCyOdaqqxM0WlXRA=;
+        b=Y1nJFcCAtj5X7yoonuKcUhct8wnaERoc2bfl6WwbKMBKThCYn/2IYCb8NAzNzvKDEi
+         95Wx28qE5hUyditWOUX9sovoYqgvsDpP3Ha04+Ammw1YSfZQjlcbpyzTTo+DQlbgmesf
+         OYxS65DWwi5wmkA0uX/04FbhXgdSxqPj8OUwcdfprSjV68/p4f3esbAVtWWo8i5UhSgm
+         6kPrzswtHG0mDdEDKquC3njgH7I2CFZ/hVaZrZP5jJT1BfZo1J1EHrH7FThFibRKLhAj
+         cMlmVvNYyhwFiFUkD44jet4azh+1SAHUjK8le+IgeMnN3KHR3ttAPUt/KdvKqCn85QHY
+         2jOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798093973; x=1798698773;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IXk+uGIecthJlGtcHGxkFnX9chPcCyOdaqqxM0WlXRA=;
+        b=y6j2IzvVXUY3D/1VWO8phQCrOMmCOdvgjAURRhnQw7v4rRYIhJkJ4ApCv+wvrQSA4T
+         9achhU8uhaxPS939k/VUq62wN/BOjJURz3Yd0tTl1/N5Bxr2RhmF0/vm4Ew/2hhKdvt3
+         lse7CjgODiXieUMHz9S/DmEWatNb38D/5d2qO9awQDHcDr1lSr4k+DPTINiDG+Gu4M19
+         Pcco7tP8U4wzjoRlQaV4MxJWnyTQ+ZnLWXYQhAQrXfGLel6FemHVAKvJu0F/rbzJ88dM
+         YoQMkN8l3zoLTBEpozLCn+dPFLQHRLfbfyqmmPlJ7ZPuwZ5MhdTv32ptIEPyRFa7lrfh
+         QIRA==
+X-Forwarded-Encrypted: i=1; AL+hErG11gGoaj6e/Fvzh3rl+7A/JMHwkaqoKxG1yf2+l04eoGwsDbQzBnP3jE1Np/TsBK479CBWJBs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvMDwUskYsQI7G5xag5EYA3UBJoMQFPfHWkEZgGJrLbQsYx2nM
+	V3em34gxBOeQ4y9LIh01ydY3jV60sfztXZPzLRuDoqUd8Gq5bqKt8e7/
+X-Gm-Gg: AZFdTZeVIFfy/DMhNFtqfCr5+N+xZ3a+JS8McDEwn7QU9/deTKyZ2cgTDbMn53trj20
+	c19Fg3lfCWaAderDiihePak22YfADl7ht+RooLOi0pgXGR+3izzWSWOE7ErRAi7C3fc1xbeu76f
+	Mf0gZXLB4yjNJI+3rrdEjh/7qBv+kuG0wQRJCaYvdtC16/hF8uSmb/LV1DtQi053HtBmdO06cpz
+	mliRk+5fXMWcBYKBoq8A9EHQ0TgA8SP0efR53kmADP8X0yOvp7D1Hipqol2gMmvrAHQb5mzwTcI
+	i2WYRmsQvkXEYNibudf5KBQwEWpmm+pB13ZijbqqZtzin4CMg25YfiPApWF5/pBVCGMZVrdKnhH
+	H8FaVrIBkxqGWQgNP/GubdLXhoJ2qXgL8FyQqcbEObvM3MF4iH7uCa6+mMCoIXijPGS8VfPrbwT
+	V8viwCOwrUeCqqedR11lFtKPbhIrx/SE0hw68M/Pk6SyENzNYNjiHfaaWQ64CsnaKqLpWYZzBaY
+	ud96SUVz0VGl+sJ4Oy4EozzQamG47bzJXx/V8f52ThWElRzQq85wqnq5EZ6huOVr0JG07TDwS8H
+	yCuDR9rJwq2xVqVzmGujQEgkl3XORTP30mlh4ZnR/FikJ3U0giV5CSikpFtecL6LOo/b9VDZwUI
+	ITYdwvHizRxWqf9Y=
+X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr11390254eec.1.1798093972717;
+        Wed, 23 Dec 2026 22:32:52 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm48641854eec.14.2026.12.23.22.32.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 22:32:52 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: "D . Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net/smc: update link references in smc_cdc_msg_validate()
+Date: Thu, 24 Dec 2026 14:32:48 +0800
+Message-ID: <20261224063248.21666-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,142 +105,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ptp_blocked is set during a reset and while the device is runtime
-suspended, but so far only getcrosststamp() checks it. The other PHC
-callbacks still access the hardware. During a reset they read or write
-a cleared SYSTIM. While the device is runtime suspended, register reads
-return all-ones: gettimex64() returns 4294967295.4294967295 as the
-time, and igc_rd32() detaches the netdev until the driver is reloaded:
+smc_cdc_msg_validate() overwrites conn->lnk directly when a
+failover-validation CDC arrives with diff < 0 (meaning the peer's
+sequence number is ahead of conn->local_rx_ctrl.seqno, i.e., we missed
+CDC messages). This bypasses the per-link connection count and link
+reference held by the connection, leaving the old link with a leaked
+reference/count and the new link missing both, so the new link can be
+freed while conn->lnk still points to it and later QP completions
+dereference the freed link.
 
-  igc 0000:55:00.0 enp85s0: PCIe link lost, device now detached
+Use smc_switch_link_and_count() under conn->send_lock when switching
+conn->lnk to a different usable link, and serialize all link-reference
+ownership hazards around smc_cdc_msg_validate():
 
-Make gettimex64(), getcyclesx64(), adjtime(), settime64() and enable()
-return -EBUSY while ptp_blocked is set. adjfine() still stores the new
-value but skips the register write; igc_ptp_reset() applies it later.
+- Guard against SMC_INIT (and SMC_CLOSED) via
+  smp_load_acquire(&smc->sk.sk_state), pairing with the
+  smp_store_release() transitions to SMC_ACTIVE in smc_connect_rdma()
+  and smc_listen_out_connected(). This ensures smc_conn_create() has
+  taken the connection's link reference and initialized abort_work, and
+  client handshake's unlocked smc_switch_link_and_count() has completed,
+  before smc_cdc_msg_validate() can switch conn->lnk or queue
+  abort_work.
+- Keep read_lock_bh(&lgr->conns_lock) held in smc_cdc_rx_handler()
+  across smc_cdc_msg_validate() (queuing abort_work only after unlock,
+  with sock_hold() taken beforehand). Since smc_conn_free() cannot put
+  conn->lnk until smc_lgr_unregister_conn() has acquired
+  write_lock_bh(&lgr->conns_lock), erased conn from lgr->conns_all, and
+  decremented conn->lnk->conn_cnt, this prevents concurrent
+  smc_conn_free() or smc_conn_kill() from double-putting conn->lnk or
+  miscounting conn_cnt. Nesting conn->send_lock under lgr->conns_lock
+  matches the existing lock order in smc_switch_conns().
+- Check and set conn->out_of_sync under conn->send_lock to serialize
+  concurrent failover-validation RX tasklets across links, and verify
+  smc_link_usable(link) before switching conn->lnk.
 
-These callbacks check the flag under tmreg_lock. getcyclesx64() only
-took free_timer_lock, so it now takes tmreg_lock as well.
+Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link access and clear")
 
-Tested on I226-LM: with the interface down until the device was
-runtime suspended, "phc_ctl /dev/ptp0 get" detached the netdev
-without this patch, as shown above. With this patch, clock_gettime()
-on the PHC fails with -EBUSY and the netdev is not detached.
-
-Fixes: 5f2958052c58 ("igc: Add basic skeleton for PTP")
-Signed-off-by: Chwee-Lin Choong <chwee.lin.choong@intel.com>
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
- drivers/net/ethernet/intel/igc/igc_ptp.c | 43 ++++++++++++++++++++++--
- 1 file changed, 40 insertions(+), 3 deletions(-)
+v1 -> v2:
+- Fix commit description (diff < 0 means missed CDC messages, not stale).
+- Target net tree and add Fixes: 20c9398d3309.
+- Skip SMC_INIT (and SMC_CLOSED) via smp_load_acquire(&smc->sk.sk_state)
+  so smc_cdc_msg_validate() never runs before smc_conn_create() takes
+  the link reference / initializes abort_work or during client handshake
+  link reassignment.
+- Hold read_lock_bh(&lgr->conns_lock) across smc_cdc_msg_validate() to
+  serialize against concurrent smc_lgr_unregister_conn() / smc_conn_free(),
+  queue abort_work after unlock, check conn->out_of_sync under send_lock,
+  and verify smc_link_usable(link) before switching.
 
-diff --git a/drivers/net/ethernet/intel/igc/igc_ptp.c b/drivers/net/ethernet/intel/igc/igc_ptp.c
-index 35eb30f2b4c8..a5d037b9d117 100644
---- a/drivers/net/ethernet/intel/igc/igc_ptp.c
-+++ b/drivers/net/ethernet/intel/igc/igc_ptp.c
-@@ -68,7 +68,9 @@ static int igc_ptp_adjfine_i225(struct ptp_clock_info *ptp, long scaled_ppm)
- 
- 	spin_lock_irqsave(&igc->tmreg_lock, flags);
- 	igc->ptp_timinca = inca;
--	wr32(IGC_TIMINCA, inca);
-+	/* Otherwise igc_ptp_reset() applies it once the PHC is usable */
-+	if (!igc->ptp_blocked)
-+		wr32(IGC_TIMINCA, inca);
- 	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
- 
- 	return 0;
-@@ -83,6 +85,11 @@ static int igc_ptp_adjtime_i225(struct ptp_clock_info *ptp, s64 delta)
- 
- 	spin_lock_irqsave(&igc->tmreg_lock, flags);
- 
-+	if (igc->ptp_blocked) {
-+		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+		return -EBUSY;
-+	}
-+
- 	igc_ptp_read(igc, &now);
- 	now = timespec64_add(now, then);
- 	igc_ptp_write_i225(igc, (const struct timespec64 *)&now);
-@@ -103,6 +110,11 @@ static int igc_ptp_gettimex64_i225(struct ptp_clock_info *ptp,
- 
- 	spin_lock_irqsave(&igc->tmreg_lock, flags);
- 
-+	if (igc->ptp_blocked) {
-+		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+		return -EBUSY;
-+	}
-+
- 	ptp_read_system_prets(sts);
- 	ts->tv_nsec = rd32(IGC_SYSTIML);
- 	ts->tv_sec = rd32(IGC_SYSTIMH);
-@@ -122,6 +134,11 @@ static int igc_ptp_settime_i225(struct ptp_clock_info *ptp,
- 
- 	spin_lock_irqsave(&igc->tmreg_lock, flags);
- 
-+	if (igc->ptp_blocked) {
-+		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+		return -EBUSY;
-+	}
-+
- 	igc_ptp_write_i225(igc, ts);
- 
- 	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-@@ -281,6 +298,10 @@ static int igc_ptp_feature_enable_i225(struct ptp_clock_info *ptp,
- 			tsim_mask = IGC_TSICR_AUTT0;
- 		}
- 		spin_lock_irqsave(&igc->tmreg_lock, flags);
-+		if (igc->ptp_blocked) {
-+			spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+			return -EBUSY;
-+		}
- 		tsauxc = rd32(IGC_TSAUXC);
- 		tsim = rd32(IGC_TSIM);
- 		if (on) {
-@@ -338,6 +359,10 @@ static int igc_ptp_feature_enable_i225(struct ptp_clock_info *ptp,
- 			freqout = IGC_FREQOUT0;
- 		}
- 		spin_lock_irqsave(&igc->tmreg_lock, flags);
-+		if (igc->ptp_blocked) {
-+			spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+			return -EBUSY;
-+		}
- 		tsauxc = rd32(IGC_TSAUXC);
- 		tsim = rd32(IGC_TSIM);
- 		if (rq->perout.index == 1) {
-@@ -391,6 +416,10 @@ static int igc_ptp_feature_enable_i225(struct ptp_clock_info *ptp,
- 
- 	case PTP_CLK_REQ_PPS:
- 		spin_lock_irqsave(&igc->tmreg_lock, flags);
-+		if (igc->ptp_blocked) {
-+			spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+			return -EBUSY;
-+		}
- 		tsim = rd32(IGC_TSIM);
- 		if (on)
- 			tsim |= IGC_TSICR_SYS_WRAP;
-@@ -1131,14 +1160,22 @@ static int igc_ptp_getcyclesx64(struct ptp_clock_info *ptp,
- 	struct igc_hw *hw = &igc->hw;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&igc->free_timer_lock, flags);
-+	spin_lock_irqsave(&igc->tmreg_lock, flags);
-+
-+	if (igc->ptp_blocked) {
-+		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
-+		return -EBUSY;
-+	}
-+
-+	spin_lock(&igc->free_timer_lock);
- 
- 	ptp_read_system_prets(sts);
- 	ts->tv_nsec = rd32(IGC_SYSTIML_1);
- 	ts->tv_sec = rd32(IGC_SYSTIMH_1);
- 	ptp_read_system_postts(sts);
- 
--	spin_unlock_irqrestore(&igc->free_timer_lock, flags);
-+	spin_unlock(&igc->free_timer_lock);
-+	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
- 
- 	return 0;
+ net/smc/smc_cdc.c | 51 +++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
+
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03..057eb3c 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -305,26 +305,41 @@ static void smc_cdc_handle_urg_data_arrival(struct smc_sock *smc,
+ 	sk_send_sigurg(&smc->sk);
  }
+ 
+-static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
++/* Caller must hold read_lock_bh(&lgr->conns_lock) */
++static bool smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
+ 				 struct smc_link *link)
+ {
+ 	struct smc_connection *conn = &smc->conn;
+ 	u16 recv_seq = ntohs(cdc->seqno);
++	u8 state;
+ 	s16 diff;
+ 
++	/* Skip connections still in handshake (where link ref, final link
++	 * assignment, and abort_work may not be settled) or already closed.
++	 */
++	state = smp_load_acquire(&smc->sk.sk_state);
++	if (state == SMC_INIT || state == SMC_CLOSED)
++		return false;
++
+ 	/* check that seqnum was seen before */
+ 	diff = conn->local_rx_ctrl.seqno - recv_seq;
+-	if (diff < 0) { /* diff larger than 0x7fff */
+-		/* drop connection */
+-		conn->out_of_sync = 1;	/* prevent any further receives */
+-		spin_lock_bh(&conn->send_lock);
+-		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+-		conn->lnk = link;
++	if (diff >= 0)
++		return false;
++
++	/* drop connection */
++	spin_lock_bh(&conn->send_lock);
++	if (conn->out_of_sync) {
+ 		spin_unlock_bh(&conn->send_lock);
+-		sock_hold(&smc->sk); /* sock_put in abort_work */
+-		if (!queue_work(smc_close_wq, &conn->abort_work))
+-			sock_put(&smc->sk);
++		return false;
+ 	}
++	/* prevent any further receives */
++	WRITE_ONCE(conn->out_of_sync, 1);
++	conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
++	if (conn->lnk != link && smc_link_usable(link))
++		smc_switch_link_and_count(conn, link);
++	spin_unlock_bh(&conn->send_lock);
++
++	return true;
+ }
+ 
+ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+@@ -483,18 +498,24 @@ static void smc_cdc_rx_handler(struct ib_wc *wc, void *buf)
+ 	lgr = smc_get_lgr(link);
+ 	read_lock_bh(&lgr->conns_lock);
+ 	conn = smc_lgr_find_conn(ntohl(cdc->token), lgr);
+-	if (!conn || conn->out_of_sync) {
++	if (!conn || READ_ONCE(conn->out_of_sync)) {
+ 		read_unlock_bh(&lgr->conns_lock);
+ 		return;
+ 	}
+ 	smc = container_of(conn, struct smc_sock, conn);
++	if (cdc->prod_flags.failover_validation) {
++		bool abort = smc_cdc_msg_validate(smc, cdc, link);
++
++		if (abort)
++			sock_hold(&smc->sk); /* sock_put in abort_work */
++		read_unlock_bh(&lgr->conns_lock);
++		if (abort && !queue_work(smc_close_wq, &conn->abort_work))
++			sock_put(&smc->sk);
++		return;
++	}
+ 	sock_hold(&smc->sk);
+ 	read_unlock_bh(&lgr->conns_lock);
+ 
+-	if (cdc->prod_flags.failover_validation) {
+-		smc_cdc_msg_validate(smc, cdc, link);
+-		goto out;
+-	}
+ 	if (smc_cdc_before(ntohs(cdc->seqno),
+ 			   conn->local_rx_ctrl.seqno))
+ 		/* received seqno is old */
 -- 
-2.43.0
+2.50.1 (Apple Git-155)
 
