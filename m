@@ -1,52 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.248
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798073663;
-	b=xKTm4AOTDWt4lOZwoIyr/Um4SGLaBt+GyZYsXnMTzEXPMK4i3Fc2/od1l8c4U16j0cLp
-	 clQnjq2CE9mpbVJTzr+2tZ3ZTHXdZoYf3s3xYQmZozoRXtoj3SZDM40jYwlzT8UCoQ6OX
-	 dAmfLDxJVHeO4SCdSkfs6PZPppQd8jk6YgyjMIJYcbc+OL7FvEYfW3zcAy2lZ9Kver7Jn
-	 1xs/70PeHq/1+iER7OSzz5CmIvqtdEXFZd8wzEKEhF+sJ84vxARZ2a3uZp+NjqwKQZWqS
-	 9qu9pzhkL8yTf5qPrXtBJ0nWu5NJS6PFrnSOGgeVNvSJoOl9a+88SoMubN0eHC0Nrhg==
+	t=1798074174;
+	b=NUS9/3xbtivThiik0cU8I6gReCOb/keRa0zgVNElxwt3rue7tS/iIvn2izdsR/vtJE6x
+	 NRWilqL40ByCqpM0LSTHPQ3KEZadBBCEGNIhjNuR1D+tF1o3t/ED/FBVz16QUb8dMu17V
+	 wP6DUnBPIA303vzkt+SfFLOramb4Xva18hqiUVDNH19VqWF6uJLPCZOgwvjX3gZitmH69
+	 KXfY+6lsj0yRbULc/4UV8jKbEItlgJl0PO3ylK3pusS90zr7/a8qxMp+M4WHQNsVDbyVW
+	 BOe5JvGy4rTbe6OMy199vbM/1V+InIVwAyS5XUzof1AXLMxO55T4jiZ5iNGXQnUVHxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798073663;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=3ukiSjV9IVPf/p7g+iBXJmn5/QHCWvHcSu+g0NgE0Dg=;
-	b=vUqCBJD4ob4Ka6LSooBtBon65hIbgk2LrmtlcVZi4PlVBHQ1UycRKMf7aGMcqcKsvL2K
-	 1qfaoSx3ZT7asQmlcgFVft93F5mnZ5u3yfKV1e9yV5swE8pUFFfZWhU810U6VeC6O7iFL
-	 PFeh7hWWd2pd+zr4kwRNJWG0xr7U081mff1c35bASRX05RvO/GwF4tdAPX/fEm2hY8ZZV
-	 oNfzXCmCKJMqLc0PQ1+98V3IgbCC6RgVTRljwGe8c880+Fn95QMXXj+/BT4FodvCQmMK+
-	 zeIo0OoGtG2/r7Zbz4SUkWweKDItm5Ct5A+5KFHYahM7Pw8+FOLeoqMvFzdrUxumrEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074174;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DSldh1laYo/V4DmerDoaJ3/gnLhfcFOeyjxQa5QvbJ0=;
+	b=r9P/7o1Jsp+ekTDXooUC+/jhoVJ6dIsfLahdo2OAnx00KrdjseZ3Txdj3EY2lvLmgMVV
+	 L3v8kevUvCy0npSXG4dDcV71S9gf0sGNSRDmkCfUQ6YBTf9hek1fG8QHRCvDoU1mxT0PV
+	 IGSdeT8TvKzW1OoR23OrAfqVjbZAR8iSr5CwWRssHZE472kRyQ3MfpQdK48empKJFUGlb
+	 BV6H3aG9/LfOsj/A3I7rGnA6KT853VbUPjAldx0xaHZ/+t+1F+/EG9ZR2HHZh++If9oot
+	 36E7Zq31YaqtLPLYxbQ9D97rc9+21Ygi3G2LlnuB9ptfZYd75zaFjh+UW45Rh77FL4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DsURoNbu;
-	arc=none smtp.remote-ip=91.218.175.248
-Received: from out-248.mta0.migadu.com (out-248.mta0.migadu.com [91.218.175.248])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE02606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE02606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DsURoNbu
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3ukiSjV9IVPf/p7g+iBXJmn5/QHCWvHcSu+g0NgE0Dg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798073659; v=1; x=1798678459;
- b=DsURoNbuF5a7p6vhtVRY8RT76Ek3CIy2EDpCOK+X32Vb3vF02IDot61o3J6DYlcXLTJfTDBv
- 2CXdYso89WoErjO0IXCRAjEx/2Gdl3gCvruVqY4xdaNTqtJSTPFj3LaSPi9ZQGd3FQmDykG1YzJ
- kDOX9rlgw3jKZBjdANLf7tOc=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 12f1a6c65cfb39a6;
-	Thu, 24 Dec 2026 00:54:19 +0000
-X-Mizu-Trace-ID: 12f1a6c65cfb39a6
-X-Migadu-Flow: FLOW_OUT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870FA606A31A;
+	Thu, 24 Dec 2026 01:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08575848|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0699938-0.00119688-0.928809;FP=6011047754148252752|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kUnFEJn_1798074157;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kUnFEJn_1798074157 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 09:02:42 +0800
+Message-ID: <72ee8f91-6d66-4d7f-ad67-08f7dedd9555@motor-comm.com>
+Date: Thu, 24 Dec 2026 09:02:36 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,55 +44,65 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNSJWZENB6AH.3AR8XFC497KTW@alps1.migadu.com>
-References: <CAL+tcoBQjS5eKHBL2p_tnE0+GMR7+AFqCQDF1GgnJYqbPZKU5Q@mail.gmail.com>
-In-Reply-To: <CAL+tcoBQjS5eKHBL2p_tnE0+GMR7+AFqCQDF1GgnJYqbPZKU5Q@mail.gmail.com>
-Subject: Re: [PATCH net-next] tcp: fix Sparse warning in congestion control
- default
-Cc: <edumazet@kernel.org>, <ncardwell@google.com>, <kuniyu@google.com>,
- <davem@davemloft.net>, <kuba@kernel.org>, <pabeni@redhat.com>,
- <willemb@google.com>, <horms@kernel.org>, "Gang Yan" <yangang@kylinos.cn>,
- <netdev@vger.kernel.org>
-To: "Jason Xing" <kerneljasonxing@gmail.com>, "Xuanqiang Luo"
- <xuanqiang.luo@linux.dev>
-From: <gang.yan@linux.dev>
-Date: Thu, 24 Dec 2026 00:54:18 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v20 net-next 5/5] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: tioan <mail@tioan.org>, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, mmyangfl@gmail.com, horms@kernel.org,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
+ wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
+ willemb@google.com
+References: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
+ <20261222071251.3430711-6-kyle.switch@motor-comm.com>
+ <mxykhjb1.e6e31a9c-3ffc-45fc-885e-2bd8e86bade4@tioan.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <mxykhjb1.e6e31a9c-3ffc-45fc-885e-2bd8e86bade4@tioan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
+On 12/22/26 18:34, tioan wrote:
+> Hi Kyle,
+>
+> thanks for v20. I tested the MTU part on a GL-BE14000 (YT9224, CPU port
+> on SerDes 1): I copied yt922x_dsa_port_change_mtu(), .port_max_mtu and
+> the register defines from this patch into OpenWrt's YT922x driver
+> (kernel 6.18.64). I did not test the rest of the series.
+>
+> It works now:
+> - no "nonfatal error" lines at boot any more
+> - lan2-lan5 and sfp report maxmtu 9190
+> - "ip link set lan2 mtu 1508" succeeds, and 1508 byte packets pass in
+>    both directions without fragmentation
+> - 2018, the largest MTU the conduit allows on this board, works as well:
+>    3000 of 3000 pings between lan3 and another host
+>
+> One remark: only the limit of the CPU port's own MAC is written. I read
+> the registers back after each change (MTU 1500, 1508 and 2018):
+>
+>    JUMBO_CTRL 0x800, XGMAC0 0x17, XGMAC1 0x10, GMAC_GLOBAL 0x9000ddfc
+>
+> So JUMBO_CTRL and XGMAC1 are at 2048, while XGMAC0 (sfp) and the GMAC
+> field (lan2-lan5) still have their reset value of 9216. That does no
+> harm here, but the user ports depend on the reset value, or on what a
+> boot loader left there. Writing the same frame size to JUMBO_CTRL, both
+> XGMAC watchdog registers and the GMAC field would avoid that.
 
-On 2026/12/23 19:18, Jason Xing wrote:
-> On Wed, Dec 23, 2026 at 5:49=E2=80=AFPM Xuanqiang Luo <xuanqiang.luo@linu=
-x.dev> wrote:
-> >
-> > On 2026/12/23 at 17:04 Gang Yan wrote:
-> > > From: Gang Yan <yangang@kylinos.cn>
-> > >
-> > > Use the RCU pointer conversion helpers when atomically replacing the
-> > > per-network default congestion control algorithm. This preserves the
-> > > existing xchg() semantics while making the address-space transition
-> > > explicit to Sparse.
-> > >
-> > > Signed-off-by: Gang Yan <yangang@kylinos.cn>
-> >
-> > Just a heads-up: net-next is currently closed (until Jan 4), so this wi=
-ll
-> > need to be reposted once it reopens.
-> >
-> > When reposting, could you move the sparse warning into the commit messa=
-ge
-> > itself (rather than below '---')?
->=20
-> Agreed.
+Yes, I agree with your point. The next release will improve this by
 
-Hi Xuanqiang, Jason,
+deriving the frame size from the CPU port and applying it across
 
-Thank you for poingting this out.=20
-It will be fixed and resent once net-next reopens.
+all physical ports. As things stand, the current code only programs
 
-Cheers,
-Gang
+the CPU port, leaving the remaining ports at their default values—
 
->=20
+hence the 9K you saw. Thank you.
+
+> Thanks,
+> Mattheus
