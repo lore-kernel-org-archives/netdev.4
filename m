@@ -1,154 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798093202;
-	b=AAooP8QSolG+0YnY6g8SwctWn1zcKwo8PYt66dV41eWT2/OhFkGMttil2d3IEdp9JrWi
-	 vvhqTRsioMs0VXg83HlS/qkkHKL0v9v5FikpdrepUPwRy2Lye77Hy12LH8P0rOOPir11q
-	 jRBHy1gJ8/cmoplGJQasxzrXwhwGCWC3bAW/NCWYh8Jnan7kBVIE363AFV2ns7oUv5A7R
-	 xkKqVFttxnKPmbzxS0enj/NZq+puCfwWDAPz9FtASRQXE8vwA18dfRIeE4mdgaNHqQ+/Q
-	 +oy2qFfUFLKWVaLrprRlZvhcs4oomq6yPbS+A68UTgNNuwVE/em1CR0lxE4Ey/XyFTw==
+	t=1798093388;
+	b=ET/lac/YpYiL5XcWRq1YgHfK3RPykMgY+DoBDZ9FfSYfw+Bl30/+lX/EEMBn9cLGfkIm
+	 l4oAkjR0MEt0ZaGnI1n+Jeq8k9dYOKtUgzOpLwgsA9aiwBbPOqETkVqWVpvWjOmVyznB6
+	 RcnhbfE8zbPyq8s8DzFL0r6LS40md3Q7yBEuF+4/i2bLIXMA7F4tVa9WKjMyceiDSpUHK
+	 10YPKmHX1Jc30JqCRhw4OMCww/n//J/xpGFvdeygjXy0L2DkmQuhXw9tvW1dK3+I7RpJk
+	 Zrt2ByQPq/NFiUGly02HKt66Zxl48Y8eFS33+DaU0Nj5LsYCeqQ8XWQbTpU1Z/lntmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093202;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PTfkdCanHu2Wqe+II332uYI9AeNBaqF+c1yYMJQ6TKY=;
-	b=Bq/iL8oMUUiicVY9+X53L+/WFfnWqIoTe/E8c2gjJm0Fru4cDvu2bOH7Nhow4y5HNS9R
-	 FRTEHXS7c99ywJl1z4I9oRMQd3ZfYZy9gJsNYYWilBzwdImmdhnZseaXr3fR7uLaRKO+t
-	 jjDl4zvn8AFfS0mEa30y1faifV3grWnXjjphIl0juuh5PWIe3mtYP4Pu5w44Y17tMSFoh
-	 DtvIednj/jSxWySpmmQWrvLFUg+b8ANbJZXMQUsAyo8i7atd5QC8ynmTYl/8BLD3K9T0t
-	 IER/oyS3q6XIJ8Leu5i+UCA4iBvFBMhXiu9TGAuMTIAaqTKdd5cTMZ+AUB12fsDJd+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+	b=Shw+eJwr0tHp59bpvE5IsM6YWDGvtt3HUH4Ow/KQCxAs7YsYmPust+5/xLTM1FaOtZEf
+	 YRl1dqcFhFCXtCbFhFrdT2yqH+k9bjjmYr6lInvIGXuIASIrao7ggriqBjo4xX0JoKO1j
+	 dA8b0oYUxtEQNg+iWVjSrWZS4F0wzg4qGQdLZ5UXqL8mXFkEYVez9fBOOGRMKGjBizfk5
+	 o98s0NP2Va5Bl3kyhYa0MyNFR1cJHo89WR9KeC7zySpn5Emc9qM5oKBM7Q2S0sILEypTd
+	 8Z5dQjXyEzm16jKyKi9x+SegBenh65z/D7Z6yDOv/rK5OCUheAkGad4Bvoqph7QbGnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=wnVEp11m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011027.outbound.protection.outlook.com [40.107.130.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYht+zHo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51688606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51688606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68369606A333
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:23:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68369606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=wnVEp11m
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WniVwocis7r7tQINnvhYJyqu5nIoK4i1GAdRDCX74Gm9lU5ezqauevwig8PsQ2PKWkn4SVN2NwEzelFKpwVQuwm+wYMdGxSyEZxCia/Y/2BlSQfuV51ihdGc7QciQ9POZKuTx9u5N3GcW/KW8DcVo0s1rFcaDR/eJx7JxBFClHAYfrJGoHEhClIRydHARr/j9Qhna8l/+SxBPS68uRmNZkngISpCjr79rM/zbCc3rMxlw71eB9iQKwM8oSNLRXDzAL52nvD+AF62VuZ7y88GPY7sQFmAw/aItbn+aiRtVH0OPLu0nett3MOxeD/SOq+fznDHmhg5keefy4OgeMHelA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PTfkdCanHu2Wqe+II332uYI9AeNBaqF+c1yYMJQ6TKY=;
- b=DchKezfeMIlKsNIROPvveeDfp3ePbygtJ3EORy7+jJeEc2zj9wy89B1cCJAualsTlwVa/Br1kRM+4SAvVNKnlVmgM+VcLpmLcRdP9BPy34g0w41ntFL+Zjl8wX5WOmKXjMpEd8iF/a9ke+YhrYBnE+KoDAZpOR79HrQu/JWaxLs8k0vmY5aKAqIfFUVTqojU5Ax7ExxPLsJ67mhdjSFPXZp+54aRuPaRNFqGypoUIU5W3a4dsfNMplE6JmDLXNVJd/GTlrWEvHEzjgaD4YKw/sQYQiUfIqcSNDI9QdqQmxI2gwjOM/pD3jJhq90sMJhWKzCPt82q3GgPnOXFyZJSDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PTfkdCanHu2Wqe+II332uYI9AeNBaqF+c1yYMJQ6TKY=;
- b=wnVEp11mGLK/f968N14YlYOUufV0KcBaiFkU+dDgZvO0qT3QBAoWCMMBOw7luKqLsrHazVCjM1KS5nmopdZp2LJ5zGvgAUbBqAI9dUpfEfx4isFCayaJ+/ogIhaPAvuGY9F33gQN0vXko62u+AC/+DNKvAZqNNjzec95co8uMXikbxhYWZ5YvdPGgLq/IB7u5Q83MjNjhWTEd28xQ1IPXVW+KRecwBiKIdAP8U7NS0WPQgYHjp+4MBgEk3t9VvXkDuo/0DfuDXqo7gNqaud0SK+48kS7EndIQfia/tizu6LVA8aev5rP8JDt/ujR3mJKpNSK5ewdcGZR3oUUwK3HSw==
-Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
- VE1P189MB0911.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 24 Dec 2026
- 06:19:55 +0000
-Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 06:19:55 +0000
-From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"edumazet@kernel.org" <edumazet@kernel.org>, "pabeni@redhat.com"
-	<pabeni@redhat.com>, "jmaloy@redhat.com" <jmaloy@redhat.com>,
-	"horms@kernel.org" <horms@kernel.org>,
-	"tipc-discussion@lists.sourceforge.net"
-	<tipc-discussion@lists.sourceforge.net>, "willemb@google.com"
-	<willemb@google.com>
-Subject: Re: [PATCH net] tipc: reject message whose source address is local
- node's address in tipc_rcv()
-Thread-Topic: [PATCH net] tipc: reject message whose source address is local
- node's address in tipc_rcv()
-Thread-Index: AQHdkgmMhH/6ic0fd0ykXSlFEq+CB7dqjBIAgAErY7A=
-Date: Thu, 24 Dec 2026 06:19:55 +0000
-Message-ID:
- <DU0P189MB2369B6DEAD35355FC8EE6E05C626A@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
-References: <20261222114233.402555-1-tung.quang.nguyen@est.tech>
- <179802846223.179043.4059612213361755105@kernel.org>
-In-Reply-To: <179802846223.179043.4059612213361755105@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-x-ms-traffictypediagnostic: DU0P189MB2369:EE_|VE1P189MB0911:EE_
-x-ms-publictraffictype: Email
-client-request-id: 1470831d-a8c8-48cd-922f-50843a08361e
-request-id: 3b63e84c-9d74-46a2-f015-08df6185ed65
-x-ms-office365-filtering-correlation-id: 3b63e84c-9d74-46a2-f015-08df6185ed65
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|1800799024|10070799003|376014|7416014|366016|4022899009|23010399003|18002099003|22082099003|38070700021|10067099003|261021135927099003|261026140227099003|261026121527099003|261021123027099003|261009223027099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|6133799003|4143699003|56012099006|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- 1gIazi4TRGj+HXAHf/wjj2ChW3CE0bhqtJjLRtwm2DlGWASraAdXhwUfAJg8oe6vCW5nglgJ3SisNBTzvhQ/7eskdzGCJo93hQt1J3R+mvYriEi3yUmApejlIT/kQXQi9duHsEFxUOxXAo5lKVGVC/fNIazxQt705CzcurFuBixG87hIg8FUMOedPhm5htxFzSOSb9SFoYWiwqAfHZ8yUTq6i9pp3uWZPLfJ6OJmcdGyGhJOvgr2JFeOqapDBxiNYn0RqnaWe6YdqD5ogKSr6X/v9NKtgG+brnh6IYg+QIdSgs24nHtALIYeO1M5f7lceUUDy+76RgqLU5HfNqk2jMYmkPYmGr3oSacVHBdzP3AVoPAxZODORlSA9Y8F6I/fV1MHou9xpQKXVXjWwu8Pzz1WjdiH3qwWKY3YoJD2lL3RHiXi+WZbxOX/AHxd85awudgW4LXDybPQVXvtuq2kNKtb9k5RDUn+WAZZ955g6fqchfNX9APAQcI9XpdS2zr8StpojVHaMOWgwu/RRh9X3iT2rgSC5o3ZjZfsIxKdaSWHghyRUfJXG86b6HdoizlUpJilhP0Ebr+32wL1d7mbjWscUNDRZsd1swDtr1IWjXB1NBZmMg+ZXrvHk0agxVXzouJUOJqnx0RiHOUxa0Jaa/BG+YkIf+fP/c9fOD6nC7ohuX441WOo322l0GdTycGjr1fOAwbqOaS2ATJGaBjkXINQejWqIyaCHSqBlJXNwrU=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(10070799003)(376014)(7416014)(366016)(4022899009)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(261021135927099003)(261026140227099003)(261026121527099003)(261021123027099003)(261009223027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?Windows-1252?Q?OUUx2Y15e8whz39f7egU27hhGyXGgyNz2cmDYwBZfjUaAqO1OwdrX3cY?=
- =?Windows-1252?Q?ju4TmN9cT8Dlj/DV36J3iRhNmx74Bk4wb2zZfqi2ykBnAyvDepikXDFf?=
- =?Windows-1252?Q?nK0RZtpZEPfjTBZQ0oyyrUbNx5B8F4Fb4lFv57tAITbXlZtE9yd493x3?=
- =?Windows-1252?Q?HYl1wZrPEliQAuekkabHQEt8eLYjUkI/5bJcfPCvWdkcrXYzaXJ4McV7?=
- =?Windows-1252?Q?yqrRfFfisxK6o5sqsZLYDmvXST0DN2HF1n5wrQrPEUKThu5PQn2O/7gG?=
- =?Windows-1252?Q?0kbbkDrdowxAkzxdSvVB1uwyF0BUU/loyX342iZbi2UAI0Ozmvjvb8Rc?=
- =?Windows-1252?Q?/TUPtZPCqKo76ejTJhfJNb83qnbAapmjEEWcWWUvF+uLAJmNazx6LSF/?=
- =?Windows-1252?Q?sLgtuUWBCi9v2iYQDrqF4cKhi1B7DH2E4ZsREZAmWyD2VCQwng0dtRL8?=
- =?Windows-1252?Q?gPtoSIInlRp4632ScE4YAArN5wFoAFj+yGw+UepqcI6ToBIjKfcmxuM5?=
- =?Windows-1252?Q?mA78th5RMIoFxffJ0Hv29EYu/0ulN9ZxxnRURatdyHKWVkWpbZ+ryOpY?=
- =?Windows-1252?Q?bbWESkLs2y7uWKIcyLxEFMf7XydpyC3J7+ApzKzhImU8lCZGsT5fqWKo?=
- =?Windows-1252?Q?3uXZzYPE96nYVTiRwispfen6M2oGJXxAS7iaMbpO8oDaGfF+L03CgplZ?=
- =?Windows-1252?Q?oyLd5NjGdrgMYvmBDnkLHuEalej7mAWf/wL6L4uWqBHagy8KI+OtXAi6?=
- =?Windows-1252?Q?wyCwphJbtjmIJG7XPcitvVndEtrcdRjD53O8elDk7+ZaqNAiPylDLdfV?=
- =?Windows-1252?Q?v0mIxsq2fDj/3+OjwxYT3DunZonfmHXAnvjN0S15q/5gbiCY2l/26Ma7?=
- =?Windows-1252?Q?UfU3Dive53fRs/bpqzC1iLgwrJmnG20NrvPcVGTRJ10wz9Y59MUkpxP5?=
- =?Windows-1252?Q?0jBs08lNtpqI8eP4V87sF5b4O/2dLAaseKDKH4gaKpi1z/q5qIFFC7gB?=
- =?Windows-1252?Q?NTVmsDma3kTfm4jjEW3SrARDv37jXE7bAWzu77VKOVD4OenpZFi3dLJw?=
- =?Windows-1252?Q?E3wBxeQxGv+f29HHyib9wkM+DWhWuGql+55TcyaaCoBZeZQ8t1eAeoZh?=
- =?Windows-1252?Q?m42VRb3J7XCgM8S/5tcIpSDDgCR6zWJk4hBJwpKdTekgM+/q/jm3CCbP?=
- =?Windows-1252?Q?Ovpmn+0TytHWhBoDTQAEeG8mIEM4j5Vbtr65Z81gRC4MqmIb+PnWxpYc?=
- =?Windows-1252?Q?5B0GruhimQKpfQT5frhMreFJ70KacDgyt3gLVwyPXOkM8a0C3xdipWEH?=
- =?Windows-1252?Q?utfdF85EKdmZh38X179T6OimZdH9FegzYkECvoXsPxnvid+6Y9R63EJ2?=
- =?Windows-1252?Q?TOewWkw6JfQQjdpItxPJAEify+hb692bf5FyDETZaVxU4ethWI/uc7NQ?=
- =?Windows-1252?Q?mXKc9hLGPf4dPXpwSfty4xPDUU8MnkPWiJtUsMxhiTv1IF6V0bWrt0Oz?=
- =?Windows-1252?Q?1FkTEISWDUdtWjXJB9cA63atXlW4uZ91Zh7y92H9VC4jaRA6nfNWDUfO?=
- =?Windows-1252?Q?i04lDEhvn2YAX1PjDbUek5va9qcTtw9+e/kTjNNSd3HgUbdZsEU449Oj?=
- =?Windows-1252?Q?8h7YE1Uyg2qd0QzGmAK758nCmcHvoaoL+TyN2oj3O10+zoU1Yd8aqfaR?=
- =?Windows-1252?Q?wicoaZ7rdQstYf4Gijxeo8bENDp4ibhDHh+E173L8s/8Qchk3SHuGaE0?=
- =?Windows-1252?Q?tOUTlVOFdhHXLvjRLXl4brEKid99L0yqCtHDKkypivBM7ED0AIuKwron?=
- =?Windows-1252?Q?7XuFVJzTwN423RBv2ZHN3T5BvwWHPoJ8oEEVC4Roq5xets1nAfqZOnLh?=
- =?Windows-1252?Q?uz/a05ThCYiI+ULvw6JnvaVIyQNg0ue6v3jxkvL6MtZqhKcIPOcGDwPh?=
- =?Windows-1252?Q?KO+Iv1Gz?=
-x-ms-exchange-antispam-messagedata-1: lHov7glh6XY0pg==
-Content-Type: text/plain; charset="Windows-1252"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYht+zHo
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so2782832a12.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:23:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798093387; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DSxYqd9+5jkWA6hDeijvwDl1i2rYNF5nLLVe12z8RjRAugnav5d3g0tip9B80nD0AT
+         B60//7YfOmmhg8DwEMq365A0jI0Fu4ttt7Tsz9HGMgTTJRq1Huxi9RB6x3H5VUvrVNw3
+         /knsFJ7uvU+CD+zhm9jApRFC4uO12jBy8EEuAEhjygOS1wCMezdoTRfVDMTQ1S5w8FA9
+         P7Xj6Fdvd4FV0X0uLCGorWKKPC5iXnfJa14yZTP2zTemW+/qJm3vBWOGG2jjynj8KMGX
+         Dm9xpxARYu3nJObQMtN5uDXRa1yMv5l/lJSLBBltD3wswrDeZfBVjQ/zQJfQcomypMqD
+         X7+Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+        fh=8l+eXHOESpMZZArIrkMPu6L2YtBKCcGqpGZmdKcbDzM=;
+        b=kuLTLrZIyVwcY2YqQxLccpjmG8Cvet1oRSe5WeUwtw1Hzc9M4/kHpKm/9ezIExLBgh
+         Y2ZXVy5/OD8MNqtG0TWzIWEHN6r3FFBNmM/lvT5CExWor7UXPpnbsHgADxA/y0NRRo+P
+         Q7bwYR3QVmy5psgAYhNcqHh35Zvj1oSh+GYw+dQjWFJb05lRa0Q+f6Qy1hg1ZqhaNxji
+         Dsap6RBBiygLouMVrROcSAZHXLtNTB7IdhuMoCbLMoFU+pzM55UxMNhJ3Xmuay2LkObL
+         0YhT8hGLT6jk+u1D4dINgM7VsrI/iooT13ENKNwRSyba05cuQIn4njrFlz2uKY5XJSK5
+         BLAQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798093387; x=1798698187; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+        b=lYht+zHoQElEl/3LnkllGelCfanwc5+EbBRh0lHdwJeonF5nfIfqo0FHXp/vGSAoUs
+         NqSKh1sJYQGle/Xahjqyzin7V8NfBt8G+N7xHKt6fPclb3mQ69Fu/y9Jz2B776v93hey
+         SClRh1uHhctxszyPJT0ldTgppNftrvpCdJkVNDgZCO/SSfXr2FV9kGWknM1GoSYu71KI
+         9ZyS8wIE9bfKv5iOt0vJA7ElhYwAOxti/bOFAeSo/WEBh5uC7OrCz3ucel8vYWIAJldU
+         TpAu+Jy/WIF+VbaMDZ270CSWpciJuqKi/pb9p4RPG5+zhTdI+qy23XnSHTgUrKEKF6Mf
+         M6LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798093387; x=1798698187;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+        b=A9cQWFLMvgmKc+1nhgSNtMFboRpj2Z76XY/dgC7pKcP+WVhu4GSGRGdqO3tli5oh2L
+         of0VuWzyNxPkU5Kh1l8svuuKFytCH2grfev/MHw6i0pRnJ0cuonaVBCHOoQYZQdqVjZS
+         CYdc7zHdTYS4sAgIGjkwNl0R5clfu5TO0gjMf5vSBvVmD9PD3uBErWUi3Og+8sB9SyS5
+         4aQU3aT+jLoHJJ43+zLZQjVSLcIMwpBeWkjCXOWc6ow5GN5gaRo+KuWn0aZfIXvR71sd
+         Oh47HoG0aRGuV3meO9e7oJSXtPfQtsnp9dKCgPsKe7tvf/SCmMauXQ+8bZ7VnjGXI/Sj
+         t/2A==
+X-Gm-Message-State: AB4q+uGSKjUHLF/47aBRJcFDKUenajwVLgqQshUg7Xxke9yIZYAFmCTl
+	Ml4F67GJ88zitdihdF+vphJm0dmXnPSPa70v+MJM6GapS9Nbr8VCC6cQD5/x/pjz7w+mIJYj09u
+	PZh98gOpYYkcnyE94IzEtAUCmjNrbonE=
+X-Gm-Gg: AZFdTZfYXsa+TJ/yGdJGeMOabNhwq6NYRkrFWwcMQg8oU4Pt+BPwxwy79zu23OpavMb
+	0xOjW4XL6m9plDOu9hLvdTIMWbkrlZR+OUirbYIahdv9RjN9IUsSIhAwJ3MgBntt9Q4Y2a11juY
+	Qn4u6rLuQw8r6vgt7bjT4TsgwlI0loc3Ome398O/dqtV2ufyNlhdVxl0FMZMoo1Lix18L2GCl9a
+	vqZQ3t3FK7YcRMh8/yyyNHHnshCmKCGxNK5Q4n7fC75jnewSFvm/ZcnbVK78nMDIm2m7yduXa+X
+	k54oOYRCqlIyMAYhUeghaDVfRDvoXRD39XR49ELXrz3Gob2PgoY7iVUbOidhC8eDicYL/bPRjkE
+	9u/59T3RSgH/EwloU6HD7YvRQbc66PIjDYldaNvSVaK2NRTO0W9siuzYPMiQ36vBtyR+PjY5Se3
+	viZ6NJUjjj+THW26U=
+X-Received: by 2002:a05:6402:444b:b0:6b7:f00e:5e56 with SMTP id
+ 4fb4d7f45d1cf-6d2fce4bbfamr4632684a12.1.1798093386483; Wed, 23 Dec 2026
+ 22:23:06 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -158,308 +104,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b63e84c-9d74-46a2-f015-08df6185ed65
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 06:19:55.1123
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ueWENIvRxBuQ/n5ipNgHr6Besv0f5gLYEgq1ZpMbE6uMSZ5SjPbPoE93udd4cSDfljKYEBpc+hd6GnaO5FSMexV1GRXnWWVqtKFK8xogfaw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1P189MB0911
+References: <20261223083546.248970-1-quynhanhhh75@gmail.com>
+ <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com>
+ <179807665242.3287.1563798380342894016@kernel.org>
+In-Reply-To: <179807665242.3287.1563798380342894016@kernel.org>
+From: Anh Quynh <quynhanhhh75@gmail.com>
+Date: Thu, 24 Dec 2026 13:22:54 +0700
+X-Gm-Features: Aa3M54rp0UAen9nSKoM66sAd-bum8u0hEMXTidhcBzUVG3m1qfDWQ39_ocDVasI
+Message-ID: <CAOzJNUQKhFYx-za6ajororvyRUxrF9Q+yUPWb=WB4M18vodOGg@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] virtio_net: validate the device-stats reply
+ before parsing it
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, mst@redhat.com, jasowang@redhat.com, 
+	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	gregkh@linuxfoundation.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Subject: Re: [PATCH net] tipc: reject message whose source address is loc=
-al node's address in tipc_rcv()=0A=
->=0A=
-> Thank you for your contribution! Sashiko AI review found 3 potential=0A=
-> issue(s) to consider.=0A=
->=0A=
-> Critical: 0 =B7 High: 2 =B7 Medium: 0 =B7 Low: 1=0A=
->=0A=
-> If you believe none of the issues are legitimate, please reply to each=0A=
-> issue of Medium severity or higher and explain why the AI is wrong.=0A=
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k=0A=
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y=0A=
-> (one such reply per series is enough).=0A=
->=0A=
-> - [High] The new check in tipc_rcv() (`if (unlikely(in_own_node(net,=0A=
->   msg_orignode(hdr)))) goto discard;`, net/tipc/node.c:2152-2156) drops=
-=85=0A=
-> - [High] The fix only checks the outer link-level header, so a peer can=
-=0A=
->   still deliver messages with a local or zero source address.=0A=
-> - [Low] The commit carries a Fixes: tag (b97bf3fd8f6a) but describes no=
-=0A=
->   concrete failure.=0A=
->=0A=
-> --=0A=
->=0A=
-> tipc: reject message whose source address is local node's address in tipc=
-_rcv()=0A=
->=0A=
-> This patch adds checks to tipc_rcv() and tipc_node_bc_rcv(). Both now dro=
-p=0A=
-> incoming messages whose msg_orignode() is the local node's address or zer=
-o,=0A=
-> before any other processing. The commit message notes that tipc_disc_rcv(=
-)=0A=
-> already rejects such discovery messages, but other message types could=0A=
-> still get through tipc_rcv().=0A=
->=0A=
-> > Author: Tung Nguyen <tung.quang.nguyen@est.tech>=0A=
-> > Date:   Tue Dec 22 11:42:07 2026 +0000=0A=
-> >=0A=
-> >     tipc: reject message whose source address is local node's address i=
-n tipc_rcv()=0A=
->=0A=
-> [ ... ]=0A=
->=0A=
-> >     tipc_disc_rcv(), which is called by tipc_rcv(), rejects discovery=
-=0A=
-> >     messages whose source uses this node's address. However, code=0A=
-> >     inspection revealed that other message types that use this node's=
-=0A=
-> >     address as source can still pass through tipc_rcv(), which is an=0A=
-> >     unexpected design.=0A=
->=0A=
-> [ ... ]=0A=
->=0A=
-> >     Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")=0A=
->=0A=
-> [Severity: Low]=0A=
->=0A=
-> The commit has a Fixes: tag, but the message describes an "unexpected=0A=
-> design" rather than a concrete failure.=0A=
->=0A=
-> The code does show a failure a peer can trigger. A remote NAME_DISTRIBUTO=
-R=0A=
-> message whose orignode is the receiver's address reaches=0A=
-> tipc_named_rcv()->tipc_update_nametbl(). That path can insert or withdraw=
-=0A=
-> bindings attributed to the local node. With WITHDRAWAL it can kfree_rcu()=
- a=0A=
-> publication that a local socket still links through binding_sock.=0A=
->=0A=
-> The message also doesn't say that the new drops happen before link-level=
-=0A=
-> sequence processing, which is tipc_link_rcv() in tipc_rcv() and=0A=
-> tipc_bcast_rcv() in tipc_node_bc_rcv().=0A=
->=0A=
-> Could the commit message describe the actual impact? That would let stabl=
-e=0A=
-> backporters tell whether this is a security fix or hardening, and weigh t=
-he=0A=
-> regression risk.=0A=
->=0A=
-=0A=
-I will add an example (as above) of actual impact to changelog in v2.=0A=
-=0A=
-> > diff --git a/net/tipc/node.c b/net/tipc/node.c=0A=
-> > index d84b0274fefc4..8317f2698499d 100644=0A=
-> > --- a/net/tipc/node.c=0A=
-> > +++ b/net/tipc/node.c=0A=
-> > @@ -1890,6 +1890,14 @@ static void tipc_node_bc_rcv(struct net *net, st=
-ruct sk_buff *skb, int bearer_id=0A=
-> >       u32 dnode =3D msg_destnode(hdr);=0A=
-> >       struct tipc_node *n;=0A=
-> >=0A=
-> > +     /* Discard messages whose source address belongs to local node=0A=
-> > +      * or is zero=0A=
-> > +      */=0A=
-> > +     if (unlikely(in_own_node(net, msg_orignode(hdr)))) {=0A=
-> > +             kfree_skb(skb);=0A=
-> > +             return;=0A=
-> > +     }=0A=
->=0A=
-> [Severity: High]=0A=
->=0A=
-> This check, and the matching one added to tipc_rcv() below, only look at=
-=0A=
-> msg_orignode() of the outer header. Are inner messages covered?=0A=
->=0A=
-> Some inner messages never pass through tipc_rcv() again:=0A=
->=0A=
->   - messages extracted from a MSG_BUNDLER=0A=
->   - messages reassembled from MSG_FRAGMENTER packets by tipc_buf_append()=
-=0A=
->   - TUNNEL_PROTOCOL payloads handled by tipc_link_tnl_rcv()=0A=
->=0A=
-> For example:=0A=
->=0A=
-> net/tipc/link.c:tipc_link_input() {=0A=
->     ...=0A=
->                 while (tipc_msg_extract(skb, &iskb, &pos))=0A=
->                         tipc_data_input(l, iskb, &tmpq);=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> tipc_msg_extract() and tipc_msg_validate() check the header format only.=
-=0A=
-> Neither looks at the source address.=0A=
->=0A=
-> A peer could wrap a NAME_DISTRIBUTOR WITHDRAWAL in a bundle or fragment=
-=0A=
-> whose outer orignode is the peer's own valid address. The inner orignode=
-=0A=
-> would be the receiver's address, or 0. The outer header passes the new=0A=
-> check, and tipc_named_rcv() then takes the inner value:=0A=
->=0A=
-> net/tipc/name_distr.c:tipc_named_rcv() {=0A=
->     ...=0A=
->                 node =3D msg_orignode(hdr);=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> In tipc_service_remove_publ(), node 0 acts as a wildcard and node =3D=3D =
-self=0A=
-> matches local publications. Only all_publ and local_publ are unlinked:=0A=
->=0A=
-> net/tipc/name_table.c:tipc_service_remove_publ() {=0A=
->     ...=0A=
->                 if (p->key !=3D key || p->sk.ref !=3D sk->ref ||=0A=
->                     (node && node !=3D p->sk.node))=0A=
->                         continue;=0A=
->                 list_del(&p->all_publ);=0A=
->                 list_del(&p->local_publ);=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> tipc_node_unsubscribe() returns early for the own node, and then=0A=
-> tipc_update_nametbl() frees the publication:=0A=
->=0A=
-> net/tipc/name_distr.c:tipc_update_nametbl() {=0A=
->     ...=0A=
->                 p =3D tipc_nametbl_remove_publ(net, &ua, &sk, key);=0A=
->                 if (p) {=0A=
->                         tipc_node_unsubscribe(net, &p->binding_node, node=
-);=0A=
->                         kfree_rcu(p, rcu);=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> At that point the publication is still on the owning socket's=0A=
-> tsk->publications list through p->binding_sock. Wouldn't tipc_sk_withdraw=
-()=0A=
-> walk freed memory when that socket later unbinds or closes?=0A=
->=0A=
-> The peer can learn the port and key from the normal PUBLICATION=0A=
-> distribution of cluster-scope bindings.=0A=
->=0A=
-> The use-after-free existed before this patch. This patch is meant to reje=
-ct=0A=
-> exactly this class of source address, though, and the class is still=0A=
-> reachable through one layer of encapsulation.=0A=
->=0A=
-> Should the check also apply to inner messages, for example in=0A=
-> tipc_data_input(), tipc_link_input() or tipc_link_tnl_rcv()? Or should=0A=
-> tipc_named_rcv() and tipc_update_nametbl() reject node =3D=3D self or 0?=
-=0A=
->=0A=
-> > +=0A=
-> >       __skb_queue_head_init(&xmitq);=0A=
-> >=0A=
-> >       /* If NACK for other node, let rcv link for that node peek into i=
-t */=0A=
-> > @@ -2141,6 +2149,12 @@ void tipc_rcv(struct net *net, struct sk_buff *s=
-kb, struct tipc_bearer *b)=0A=
-> >                       return tipc_node_bc_rcv(net, skb, bearer_id);=0A=
-> >       }=0A=
-> >=0A=
-> > +     /* Discard messages whose source address belongs to local node=0A=
-> > +      * or is zero=0A=
-> > +      */=0A=
-> > +     if (unlikely(in_own_node(net, msg_orignode(hdr))))=0A=
-> > +             goto discard;=0A=
->=0A=
-=0A=
-For checking inner messages of MSG_BUNDLER, MSG_FRAGMENTER, TUNNEL_PROTOCOL=
-, it must=0A=
-be done at link layer and should be addresses in separate patches to make c=
-urrent patch simple.=0A=
-=0A=
-> [Severity: High]=0A=
->=0A=
-> Can this drop legitimate rerouted named messages?=0A=
->=0A=
-> When the destination port on a peer has gone away, tipc_sk_rcv() reroutes=
-=0A=
-> the message through tipc_msg_lookup_dest(). The secondary lookup uses=0A=
-> sk.node =3D 0, and tipc_nametbl_lookup_anycast() round-robins over all_pu=
-bl,=0A=
-> so it can return the originating node's own publication:=0A=
->=0A=
-> net/tipc/msg.c:tipc_msg_lookup_dest() {=0A=
->     ...=0A=
->         if (sk.node !=3D self)=0A=
->                 msg_set_prevnode(msg, self);=0A=
->         msg_set_destnode(msg, sk.node);=0A=
->         msg_set_destport(msg, sk.ref);=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> This updates prevnode and destnode, but orignode stays the same. A possib=
-le=0A=
-> sequence:=0A=
->=0A=
->   1. Node A sends a cluster-scope named message. The header is=0A=
->      NAMED_H_SIZE, so word 6 holds orignode =3D A.=0A=
->   2. A's round-robin lookup selects B's publication.=0A=
->   3. On B, the socket is gone. The secondary lookup picks A's=0A=
->      publication.=0A=
->   4. B sends the message back with tipc_node_xmit_skb() as a sequenced=0A=
->      unicast link packet, with prevnode =3D B, destnode =3D A, orignode =
-=3D A.=0A=
->   5. On A, tipc_rcv() now discards it because msg_orignode(hdr) =3D=3D se=
-lf.=0A=
->=0A=
-> Before this patch, A delivered this message to its local socket.=0A=
->=0A=
-> The discard also runs before tipc_link_rcv(), so A never advances rcv_nxt=
-=0A=
-> past this packet. Later packets from B are deferred, A NACKs the gap, and=
- B=0A=
-> retransmits the same packet, which A drops again. Doesn't that continue=
-=0A=
-> until link_retransmit_failure() fires?=0A=
->=0A=
-> net/tipc/link.c:link_retransmit_failure() {=0A=
->     ...=0A=
->         if (!time_after(jiffies, TIPC_SKB_CB(skb)->retr_stamp +=0A=
->                         msecs_to_jiffies(r->tolerance * 10)))=0A=
->                 return false;=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> The link then resets. With a single link between A and B, the node goes=
-=0A=
-> down and every connection between them is aborted.=0A=
->=0A=
-> The outcome also depends on framing. If B bundles the rerouted message,=
-=0A=
-> tipc_msg_try_bundle() takes the outer orignode from the inner prevnode,=
-=0A=
-> which is B:=0A=
->=0A=
-> net/tipc/msg.c:tipc_msg_try_bundle() {=0A=
->     ...=0A=
->         tipc_msg_init(msg_prevnode(inner), outer, MSG_BUNDLER, 0, INT_H_S=
-IZE,=0A=
->                       dnode);=0A=
->     ...=0A=
-> }=0A=
->=0A=
-> So the bundled copy passes the new check and is delivered, and the=0A=
-> unbundled copy is dropped.=0A=
->=0A=
-> The commit message calls these messages an "unexpected design". Should it=
-=0A=
-> mention this rerouting path and the risk of stalling the link?=0A=
-=0A=
-I will add more code to exempt rerouted messages in v2.=0A=
-=0A=
----=0A=
-pw-bot: cr=
+Hi,
+
+Thanks for the feedback. Here is the missing information regarding
+this patch series:
+
+1. Discovery: The issues were found via manual code inspection of the
+virtio-net hardware stats parsing logic in drivers/net/virtio_net.c.
+
+2. Reproduction: Yes, both issues have been verified and triggered
+locally using a standalone userspace reproducer extracted from
+__virtnet_get_hw_stats() / virtnet_fill_stats() compiled with
+AddressSanitizer (-fsanitize=3Daddress).
+
+Specifically, malformed device replies trigger:
+- Case 1 (hdr->size =3D=3D 0): An infinite loop in the parsing loop (`for
+(p =3D reply; p - reply < res_size; p +=3D hdr->size)`) because `p` never
+advances.
+- Case 2 (out-of-range vq_index): Out-of-bounds heap write in
+`virtnet_fill_stats()` when calculating the offset for `data[]`.
+
+Relevant ASan trace from the reproducer (e.g., vq_index =3D 0x0005 with
+curr_queue_pairs =3D 2):
+
+=3D=3D2077=3D=3DERROR: AddressSanitizer: heap-buffer-overflow on address 0x=
+5160000002d8
+WRITE of size 8 at 0x5160000002d8 thread T0
+    #0 in virtnet_fill_stats (poc-virtio-net-stats.c:279)
+    #1 in __virtnet_get_hw_stats (poc-virtio-net-stats.c:298)
+
+0x5160000002d8 is located 32 bytes after 568-byte region
+[0x516000000080,0x5160000002b8)
+SUMMARY: AddressSanitizer: heap-buffer-overflow in virtnet_fill_stats
+
+I will make sure to include these details in the commit messages if a
+v2 is needed.
+
+Best regards,
+Quynh Anh
+
+V=C3=A0o Th=E1=BB=A9 5, 24 thg 12, 2026 va=CC=80o lu=CC=81c 08:44
+<netdev-bot+sinfo@kernel.org> =C4=91=C3=A3 vi=E1=BA=BFt:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
