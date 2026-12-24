@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126627;
-	b=pboKFTa860R0IAOTHcFNrQXalpkLk5xmKh9eiB3z+nV8ndhzmpkjmn9lnMyjjWnR0PNt
-	 45gpZ9kM6omJj4RlStRRycvFKlpWtOnilBREwK4ThmERqrPrHuBzL0c7LD/n7vKF4vxwx
-	 FwD2KP+j/DAw7kcH6TshECG05Zfhyw/Ku2qpKqsbwaoQd88PyvCMcpJjePK6LOsz/b3NW
-	 VwZvRRLpcCuAH+gjHJn2Vrt4zQRaJQbc+VOJVEx3SeLWg/F/oyUWio8j1SjH1yWIkmVcm
-	 KjVUxvi2RsSuDH3jCV3NXfPDDOO2t5o85uARDTajT4ffL84QwxLTCfMFdW6RQBen0nw==
+	t=1798126701;
+	b=tjrY0pZ7bl/dRfGBbKyI8xVKTG9hGwcKZZ0sj6+lCrq53ILn4h1lN031R+qQZJSa2yZm
+	 sjlT7lDvpX84hUZwVy8R3JVZ4pjXvkv69ZGL4OogPvCVUujYtpQo/oqQX406mmR49WdP7
+	 7UcPl/M/fVg92nvuCsAAgnVLX9V/lRYHMOxJdA6eGv6c3ya7ydXAkNWHtlLpxquazAT/c
+	 czXzXe3k8zF4k1UzZZMXhIasHwIf75n+IhE10XGQD2x98uAY3f1MoznsPopq0i56yH+I9
+	 bJegv2W+S2CprmyYOq5j7CiyW7D2WAxnBlhVaPURtpBQ1uyx0QGUGHDeFXBL6YP4afA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126627;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gDJbWawXsyIxD1X8gU3mXKtXb9ab0NM5khjZx7PUCFU=;
-	b=DL/KzOn4aNwe3/LbK7+6S1++hjvZh1z+k+gfxFF30lhx6YP//bwMl8sF3LhQCL7EP7Yh
-	 yC7xPCBLqBMabfPldKxXtt7pgY8xU20zxjQRvqKOUB9d+ihmNG5l9BPpR9G8+NoScPqqB
-	 S9urfMnXy1iN51dVnG/uiUcGOvCLJd8BikOTX3F8tSPX7RRCrLLxYeW+8eXt9SFcpCPmD
-	 KYe9d/afgmjZ+DftIWkA4E6/bvc6HEBFG89V8A9fFd248iAcUCDJ+y2EK4bmwbwTgIb5D
-	 e9x0V5TG7PVPoAvw30TCNnIkaF4CLjDBlkZwa1V25lSoQQq0awBV6acD5ZxMfEI1AHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126701;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=oYc1hAbbNAB+VmGj7wqhNW9pvQbs/a7yPThjEwBndrw=;
+	b=DQ6B04xMjzCw9h8CUQp6YPCv8WGgHeQXT6Pkr5sOYP+T7k31s2gZ1i3IY9LBAmcFfPyb
+	 Q5AYP8Fol+xacQalXYAgqxoqqt9O8tOcV9cdhRieXljEidFUkz1NlEoAM8dZnVbo+EDpk
+	 qd7ZVOaRBAMTL+Ta4jfyEYUQfxf/gJMZdRdvgdgnvxxvCAURfuf+bhgXpYlA4cV8crc6H
+	 ZdZl7/WBp0K8imhLXnWj9uLXozZpUdbX30/qRNqeIZW+JVTCf9ejj5NFVmsJ7kelW1H9q
+	 qcST9CUbSHcvF4qMvnCGQfo7cWh8EwZuw1NdpwZfg7Aeu7Kh1DIX5edjDkxiXjcErmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXaBsPHX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wptng+tA;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A3B606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 15:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75967606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 15:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75967606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXaBsPHX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A601F000D9;
-	Thu, 24 Dec 2026 15:37:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126626;
-	bh=gDJbWawXsyIxD1X8gU3mXKtXb9ab0NM5khjZx7PUCFU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DXaBsPHXBITKzwRUoOtaN26Nohm7WE4DUQj8TPl+Iwy1jmXTTZ2dm3PE6xqu5/HtR
-	 6z9wi6ZBRVhjcHK85Qh5ufAiOFUp9MAeaz1N7rhoVSxW4XUicqqSUy87LNexhV4ImY
-	 +/8cjGSGCp5Y2wgBgtPuXB6TJ1b3yCy/fIGQHyra4AGtl7tKrjKWB4Iz+zD7NS3IL7
-	 HqVHrrGQWeAOLhgyfBzEcgYVrQ01Jz2elBLQLYjiJf7aeBE7hxW+CQrIFm886XDTfL
-	 SXB9aErrc2vLuGYhtOeiYP90ZRWgMZj4mQLFB+nuKz4hWu3k3mVmzYZbGFkR3LwiWs
-	 iEU3o7GnifDyw==
-Subject:
- Re: [PATCH net] net: 7990: do not wake the TX queue while the ring is full
-From: netdev-bot+sashiko@kernel.org
-To: olivier.2.smet@gmail.com
-Cc: netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Thu, 24 Dec 2026 15:37:06 +0000
-Message-ID: <179812662605.179043.17267175297358086238@kernel.org>
-In-Reply-To: <20261221153550.50992-1-olivier.2.smet@gmail.com>
-References: <20261221153550.50992-1-olivier.2.smet@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wptng+tA
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1722574f8f.0
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:38:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798126700; x=1798731500; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oYc1hAbbNAB+VmGj7wqhNW9pvQbs/a7yPThjEwBndrw=;
+        b=wptng+tAOiZ6/Tcy3Q5EcnXqskWx+f/Zm6IprOM68awoitGDmkvfl3LYUECNoORCy3
+         Hzjm2im3PAGKodaJPHqANyoVxjbdQhucY04WABgzK8H0lZO/mhEc6lFrTMmxWCajLevO
+         Q0BJPdyRvZq4HGmcYPukX0puRoTjeVHIw8Kgzu3ZcSDjOwCGeCn4mS12V54btUaWdo73
+         K/VvgGJByiMXX+KjZJAB0bW/76GoFIx4YYD3fvmuk4xEKcXI82U/XYA59UEsiP5di1eO
+         4b940Q0DewSHbmtIsuX534gp2220liOZYaGmhX5HWYoh5+eAIqWNn671ihWcx0+xjH/z
+         BZzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798126700; x=1798731500;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oYc1hAbbNAB+VmGj7wqhNW9pvQbs/a7yPThjEwBndrw=;
+        b=SlVs343+CXqAD8jyUGR6qp5RPk+fty48qaM9DV2XG4PWRl0tuA3b5sH+f50MSjI/Vn
+         ki11sp2oCqXt+6dVw6Zf3ybEMtY3g2dIS0Ws3WpbO1JOQ2EPl3Z2+EmudViesfqkbN3S
+         O7fsO5BviyBopbdubL9ZxYjm1Mrxd3xCmE6zUsM9ZCLQIaUgfNmSj5ajMH4xwm7Inf1B
+         TJIJ8LLGUIYshvyg0PgcWkaXx6aun5DTtFfL4yVUUszP1l9yenLVyOtWN9kcZfGmgFMd
+         jQV0+1vRJ3tKtvl8he1LiKncY+GsP6iyauK8thOLYANT7TnR0OlguRkD4XLW8yXObuFW
+         UQJg==
+X-Gm-Message-State: AB4q+uHwHWgHW/AXfjNueTyviN4J4bpitHr4M3Z8mZGUzKaECQom7AlP
+	i3AQchYjDFQfq6ioWMxJjK5Lqzos0Xow7EnDc6TytBpGPoqEPpaoNPyLPYy4wRCN
+X-Gm-Gg: AZFdTZfAYW+B/IBW0wGa2oXjnWbL/drAAUdfvZrsZ0+aeZj2Q97kXgVV0kF5zmt2OGm
+	hiFqcCmmSlrr5o5jZQFWiamsHHnUvpngdGTZQJGMboORfkIPT60m6z8kzdrBk64MfklvNMOnGRf
+	xfhdTLfAvIERTQLgwr7M0FLJ1moxlxEVHNNNyW2+ZXiPJAHW4blUXbdl7aPxv9YYPXP3wYjgPSb
+	Zkvl5m1AxI8H9a6YzTrO1BnJ7brlA3ZDo+FPtHEHz+T4fglxEAHld8DTbfoi0I7bP5+sp1Bq0RC
+	5T/fow2+wCa1IbeyOO6UXtaTV6JPrGJqun6UJ0RD1+XnfrVxybjquvVKak4sD/ktSk+80G7XQdD
+	ETazsnHQBO//5lwOD/SGVjgGrybACNtRr4pd5miI6qW907Ps41+XeEJeZJ5djhdPrTICBhGcIQp
+	B08g7N1YBtisvNG6MQhHr305hEm4z4ZrgcknmbI43mhblXnuJ4yri/HnGhFePt9J8sHhBbay4wb
+	YFCQb729DRXD6Zghrv6Habl6l+n59cTUzJx4Nd/lNWW2NbjyojSFgpdNoLzLUhcYMe3MEavhJlq
+	W8tGnDmwGT+BNmMCS34ecvhKLqNS4Vi7lxehCHoZDfphERYiiytARRGotB0oSwi2Px6TFQ1a3yU
+	xlQzEXO3z3GJOuDFMyYDtnX37clys0nUPHfwGwS8CbTx5haAGkgTbeRTb/MpDV9H1FF75/Onygk
+	u3gh7VeGMux7UugLz+7kHGjXCIm2+ExQ==
+X-Received: by 2002:a5d:588d:0:b0:4ef:fa19:13b4 with SMTP id ffacd0b85a97d-4f00dc03376mr17140060f8f.38.1798126699634;
+        Thu, 24 Dec 2026 07:38:19 -0800 (PST)
+Received: from localhost (79.103.16.154.dsl.dyn.forthnet.gr. [79.103.16.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm6645952f8f.2.2026.12.24.07.38.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:38:19 -0800 (PST)
+From: Asterios Panoras <asteriosp98721@gmail.com>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ ncardwell@google.com, lorenzo@google.com, jiayuan.chen@linux.dev
+Subject: [PATCH net v2] sock_diag: add missing netlink_net_capable() check for
+ SOCK_DESTROY
+Date: Thu, 24 Dec 2026 17:36:57 +0200
+Message-ID: <179812661787.534350.11514455391684247176@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,212 +99,120 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+SOCK_DESTROY ("ss -K") lets a process with CAP_NET_ADMIN close sockets
+that belong to other processes. sock_diag_destroy() checks this with
+ns_capable(), which only looks at the process that sends the request.
+The netlink socket may have been opened by a different process with
+fewer privileges, and that one is not checked.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0 (2)
+Use netlink_net_capable(), which looks at both. Commit 90f62cf30a78
+("net: Use netlink_ns_capable to verify the permisions of netlink
+messages") fixed the same problem in other netlink code. The check needs
+the request skb, so pass it to sock_diag_destroy(). The target socket is
+always looked up in the netns of the request, so the user namespace that
+is checked stays the same.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+"ss -K" works as before. It sets a destination address, and in that case
+only the sender is checked, see commit 2d7a85f4b06e ("netlink: Only check
+file credentials for implicit destinations").
 
-- [Medium] net: 7990: unlocked tx_full update in lance_start_xmit() races
-  with IRQ
+Tested with User Mode Linux on TCP, UDP and RAW sockets. A request sent
+with CAP_NET_ADMIN over a netlink socket opened without it was accepted
+before, and now it fails with EPERM.
 
-Pre-existing issues:
-- [High] The TX error-restart path in lance_tx() empties the ring and
-  clears lp->tx_full but never wakes the stopped queue.
-- [Medium] hplance_netdev_ops (hplance.c:71-81) does not register
-  .ndo_tx_timeout, while mvme147's lance_netdev_ops registers the…
-- [Low] lance_start_xmit() (7990.c:549-553) has an early return for a
-  full ring.
-- [Low] lance_open() (7990.c:503-507) calls request_irq(lp->irq,
-  lance_interrupt, IRQF_SHARED, ...) and lance_reset() before…
+An AI assistant (Claude) was used to help find and fix this. I reviewed
+the patch myself.
 
---
+Fixes: 64be0aed59ad ("net: diag: Add the ability to destroy a socket.")
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Signed-off-by: Asterios Panoras <asteriosp98721@gmail.com>
+---
+v2:
+  - use netlink_net_capable(), which is simpler. Thanks to Jiayuan Chen
+    for the review and the suggestion.
+  - shorter commit message
+v1: https://lore.kernel.org/netdev/179803980243.2731582.16893190841696331558@gmail.com/
 
-net: 7990: do not wake the TX queue while the ring is full
+I also ran "ss -K" on TCP and UDP sockets and the selftests diag_uid and
+mptcp/diag.sh, with and without the patch. The only failures were in the
+"many msk" and "many cestab" checks of diag.sh on a busy host, and they
+also happen without the patch.
 
-This patch changes the wake check in lance_interrupt(). The TX queue is
-now woken only when TX_BUFFS_AVAIL > 0, rather than on any interrupt while
-tx_full is set. The patch also sets tx_full when lance_start_xmit() drops
-a frame on a full ring, so that a later TX interrupt wakes the queue.
+ include/linux/sock_diag.h | 2 +-
+ net/core/sock_diag.c      | 4 ++--
+ net/ipv4/raw_diag.c       | 2 +-
+ net/ipv4/tcp_diag.c       | 2 +-
+ net/ipv4/udp_diag.c       | 2 +-
+ 5 files changed, 6 insertions(+), 6 deletions(-)
 
-> diff --git a/drivers/net/ethernet/amd/7990.c b/drivers/net/ethernet/amd/7990.c
-> index 27792a52b6cff..a4a87f0b08354 100644
-> --- a/drivers/net/ethernet/amd/7990.c
-> +++ b/drivers/net/ethernet/amd/7990.c
-> @@ -482,7 +482,7 @@ lance_interrupt(int irq, void *dev_id)
->  		WRITERDP(lp, LE_C0_STRT);
->  	}
->  
-> -	if (lp->tx_full && netif_queue_stopped(dev) && (TX_BUFFS_AVAIL >= 0)) {
-> +	if (lp->tx_full && netif_queue_stopped(dev) && TX_BUFFS_AVAIL > 0) {
->  		lp->tx_full = 0;
->  		netif_wake_queue(dev);
->  	}
+diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
+index 110978dc9..76d3b9bf6 100644
+--- a/include/linux/sock_diag.h
++++ b/include/linux/sock_diag.h
+@@ -95,5 +95,5 @@ bool sock_diag_has_destroy_listeners(const struct sock *sk)
+ }
+ void sock_diag_broadcast_destroy(struct sock *sk);
+ 
+-int sock_diag_destroy(struct sock *sk, int err);
++int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err);
+ #endif
+diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
+index f67accd60..0957ebc20 100644
+--- a/net/core/sock_diag.c
++++ b/net/core/sock_diag.c
+@@ -309,9 +309,9 @@ static int sock_diag_bind(struct net *net, int group)
+ 	return 0;
+ }
+ 
+-int sock_diag_destroy(struct sock *sk, int err)
++int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err)
+ {
+-	if (!ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
++	if (!netlink_net_capable(in_skb, CAP_NET_ADMIN))
+ 		return -EPERM;
+ 
+ 	if (!sk->sk_prot->diag_destroy)
+diff --git a/net/ipv4/raw_diag.c b/net/ipv4/raw_diag.c
+index 943e5998e..fe4e4a890 100644
+--- a/net/ipv4/raw_diag.c
++++ b/net/ipv4/raw_diag.c
+@@ -202,7 +202,7 @@ static int raw_diag_destroy(struct sk_buff *in_skb,
+ 	sk = raw_sock_get(net, r);
+ 	if (IS_ERR(sk))
+ 		return PTR_ERR(sk);
+-	err = sock_diag_destroy(sk, ECONNABORTED);
++	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
+ 	sock_put(sk);
+ 	return err;
+ }
+diff --git a/net/ipv4/tcp_diag.c b/net/ipv4/tcp_diag.c
+index 67a21b3cf..6c64822a0 100644
+--- a/net/ipv4/tcp_diag.c
++++ b/net/ipv4/tcp_diag.c
+@@ -649,7 +649,7 @@ static int tcp_diag_destroy(struct sk_buff *in_skb,
+ 	if (IS_ERR(sk))
+ 		return PTR_ERR(sk);
+ 
+-	err = sock_diag_destroy(sk, ECONNABORTED);
++	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
+ 
+ 	sock_gen_put(sk);
+ 
+diff --git a/net/ipv4/udp_diag.c b/net/ipv4/udp_diag.c
+index f4b24e628..93d566e90 100644
+--- a/net/ipv4/udp_diag.c
++++ b/net/ipv4/udp_diag.c
+@@ -198,7 +198,7 @@ static int udp_diag_destroy(struct sk_buff *in_skb,
+ 		return -ENOENT;
+ 	}
+ 
+-	err = sock_diag_destroy(sk, ECONNABORTED);
++	err = sock_diag_destroy(in_skb, sk, ECONNABORTED);
+ 
+ 	sock_put(sk);
+ 
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Can the
-TX error restart path in lance_tx() still leave the queue stopped with
-tx_full cleared?
-
-Both in-tree users (hplance and mvme147) use LANCE_LOG_TX_BUFFERS=1, so the
-ring has two entries. With one frame in flight, TX_BUFFS_AVAIL is 0. That
-means lance_start_xmit() always returns with the queue stopped and
-tx_full = 1.
-
-If that frame completes with LE_T3_BUF or LE_T3_UFL, lance_tx() does this:
-
-drivers/net/ethernet/amd/7990.c:lance_tx() {
-    ...
-			if (status & (LE_T3_BUF|LE_T3_UFL)) {
-				...
-				WRITERDP(lp, LE_C0_STOP);
-				lance_init_ring(dev);
-				load_csrs(lp);
-				init_restart_lance(lp);
-				return 0;
-			}
-    ...
-}
-
-lance_init_ring() resets tx_old and tx_new to 0 and sets lp->tx_full = 0.
-Nothing on this path calls netif_wake_queue().
-
-Back in lance_interrupt(), the check above is false because tx_full is
-now 0. The ring is empty, so no further TINT arrives. Later RX interrupts
-fail the same tx_full test, and the stack won't call ndo_start_xmit on a
-stopped queue.
-
-This is the state the commit message describes: "returns with the queue
-stopped but tx_full cleared. Nothing wakes the queue again until the TX
-watchdog fires five seconds later". On mvme147 the stall lasts until
-lance_tx_timeout() runs.
-
-The LE_T3_CLOS branch in lance_tx() has the same structure. It is only
-taken when lp->auto_select is set, and neither in-tree user sets it.
-
-For comparison, sunlance.c sends its restart paths through a wake check
-that has no tx_full gate:
-
-drivers/net/ethernet/amd/sunlance.c:lance_tx_dvma() {
-    ...
-out:
-	if (netif_queue_stopped(dev) &&
-	    TX_BUFFS_AVAIL > 0)
-		netif_wake_queue(dev);
-    ...
-}
-
-Would it make sense to drop the lp->tx_full term from this check? The
-other option is to call netif_wake_queue() after init_restart_lance() in
-both restart branches of lance_tx().
-
-[Severity: Medium]
-This is also a pre-existing issue that the patch doesn't touch. In
-hplance.c, hplance_netdev_ops does not set .ndo_tx_timeout. mvme147's
-lance_netdev_ops does set it, to lance_tx_timeout().
-
-netdev_watchdog_up() returns early when ndo_tx_timeout is NULL:
-
-net/sched/sch_generic.c:netdev_watchdog_up() {
-	if (!dev->netdev_ops->ndo_tx_timeout)
-		return;
-    ...
-}
-
-ndo_tx_timeout is optional, so this is not a bug by itself. Without it,
-though, hplance has no watchdog recovery. The lance_tx() restart stall
-above would then last until ifdown/ifup instead of about 5 seconds.
-
-Should hplance_netdev_ops also register lance_tx_timeout()?
-
-> @@ -547,6 +547,7 @@ netdev_tx_t lance_start_xmit(struct sk_buff *skb, struct net_device *dev)
->  	netif_stop_queue(dev);
->  
->  	if (!TX_BUFFS_AVAIL) {
-> +		lp->tx_full = 1;
->  		dev_consume_skb_any(skb);
->  		return NETDEV_TX_OK;
->  	}
-
-[Severity: Medium]
-Can this new store race with lance_interrupt()?
-
-The TX_BUFFS_AVAIL check and the lp->tx_full = 1 store here run
-without lp->devlock and with interrupts enabled. The tail of
-lance_start_xmit() does the same check-and-set under
-spin_lock_irqsave(&lp->devlock, flags), so that it is atomic against
-lance_interrupt(). This early-return path has no such protection.
-
-Consider this ordering:
-
-  lance_start_xmit()            lance_interrupt()
-  netif_stop_queue(dev);
-  !TX_BUFFS_AVAIL is true
-                                spin_lock(&lp->devlock);
-                                lance_tx() reclaims the ring
-                                lp->tx_full is still 0, so
-                                netif_wake_queue() is skipped
-                                spin_unlock(&lp->devlock);
-  lp->tx_full = 1;
-  return NETDEV_TX_OK;
-
-At this point the queue is stopped, tx_full is set and the ring is
-empty. No further TINT will arrive to wake the queue.
-
-TX then stays stalled until an unrelated RX interrupt passes the wake
-check in lance_interrupt(). On mvme147 the TX watchdog can also
-recover it. hplance has no .ndo_tx_timeout, so there it would wait for
-RX traffic only.
-
-With the first hunk applied, this branch should rarely be reached, so
-the window is small. It is still the same lost-wakeup outcome the
-patch is trying to remove.
-
-Would it be better to take lp->devlock around the TX_BUFFS_AVAIL check
-and the tx_full store here, the same way the end of lance_start_xmit()
-does?
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but this branch discards the
-frame without copying it into the ring. It frees the skb with
-dev_consume_skb_any(), which is SKB_CONSUMED, and it does not increment
-dev->stats.tx_dropped.
-
-Should this use dev_kfree_skb_any() and bump dev->stats.tx_dropped, so
-that the drop shows up in the interface counters and in drop tracing?
-
-With this patch applied, the branch should be close to unreachable. Every
-path that starts or wakes the queue now checks for a free slot first.
-
-[Severity: Low]
-This is a pre-existing issue in code the patch doesn't touch. In
-lance_open(), the handler is registered with IRQF_SHARED before devlock
-is initialized:
-
-drivers/net/ethernet/amd/7990.c:lance_open() {
-    ...
-	if (request_irq(lp->irq, lance_interrupt, IRQF_SHARED, lp->name, dev))
-		return -EAGAIN;
-
-	res = lance_reset(dev);
-	spin_lock_init(&lp->devlock);
-	netif_start_queue(dev);
-    ...
-}
-
-If another device on the shared line raises an interrupt in that window,
-lance_interrupt() calls spin_lock(&lp->devlock) on a lock that is not yet
-initialized. With CONFIG_DEBUG_SPINLOCK or lockdep this produces a
-warning. The LANCE's own interrupt is only enabled after lance_open()
-returns, so only a foreign shared interrupt can hit this window.
-
-Could spin_lock_init() move ahead of request_irq(), or into the probe
-path?
-
+base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221153550.50992-1-olivier.2.smet%40gmail.com
+2.43.0
+
