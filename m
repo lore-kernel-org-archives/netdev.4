@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107928;
-	b=D6tEHJ/ju/D1qLQckTYEbDmHAIum0U7E4yw7huR5C8fr9cUZUvZB7UGA6C1xK3x4kSb0
-	 t4WIZSZwvvGV094sZ0l3Olgq5q3rizqdhR5xij68vYrkVFwILtH3NsvnonTyZoN0A/TwY
-	 RlcxNd9DTJPYR+m+FInD+Z3loH9OzGDoujMUOJLWz2/PdnKGkMT+0nTQiafCqWwkmwhph
-	 SlqdkZx3etser6wy4IFM19YLZcxEV1rBPJV5jgO8UEohMN0lo7QBl+BKq1MtOeCY38uV6
-	 N/wA5H3JssyVvAsfF69TMQ9dBKBW1G9c7Dr6X74JEqD8sbFj84GDP2vUobWD7XTNxYw==
+	t=1798107929;
+	b=mwU3CO2Je5xJ9i2sWbTjBGx50FZ/OJi6kLXJ2NVPBYr4wGq1twdMyfI24LpKPdu5yalL
+	 77DjHBGDmwRVzixY32uI9SMpwCikImAccYhRnbXiAVpWYTOydPSUKv3yMvg/7qV0w3KQC
+	 SvbtGqhEPFCvWFY+TngePVq48v/deanYLkheEe+lp4JmZfKM5GAJTu2LGyMwwF6k8VC2k
+	 ZLA5NwAcLIorxwewQrShCOArzL2bUUJWB6UIAK1ckfZ0SkrEBRrKK1qCApxEv1BHQnpbr
+	 IUwSM9LHc4VM7rWMSr+l9YxdGL9T48clUiiAsrRJptFT1wc20sqFQKU0U/HeJHEa0TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107929;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BtfWyPtzvNnI+SDs3PY0GQxZbbegh5Rvnr3W5CyV+W8=;
-	b=OOd02BkyxxbsdfOZYzwYxTpdq+C3wbZf/2meEl71mInuuEs2w5oIz+UXQJp3kVdoLNxO
-	 qzSm7JhI1mmYJl4547OB0pE1zWupGTJh1A9Tt+SAhlZp5+z/nEiXuwmm4pc8lQTtHkOB6
-	 OzrL1WWJ1eKf8Z8fnFnyH+vFRWsV3yYbH0SOqyZTe7OXljoFUUNMMKX6V80i7YJKhu3/p
-	 dajpB4TQIQCbno/YiCsRTtE+ycN8tem0cwlfxquxrH/STGTGhTr2yJTCVlI7EjEXVflDB
-	 Z4x/fyFVvdFVbcz8cx4mvnyxaP6s5CIEiYBsMsceDFt6g38uQXDlqP6sMui2GXBYoeg==
+	bh=Hiv1uN0dL/x3SqpvUAgGTeEIgoOn1qkI87yp6X8DEg8=;
+	b=RN6MHxRZ0bPQTR5aG9Fn1Feh8LkgovPAnMyv75zYlfTy4YfjiWSvgIUQNJGq+S+4MN0V
+	 emvtXbqVyMFrUdg/y80PzJu6PLtLfmam74YA7/dtkd4u222fzair4/ty9sTdFrlFTU/WD
+	 iONCH1+KeLjs8Hl3lf5EA2w0oMlLGpHDs4c7kHJdDjq9AVy6HSpcDfxiSgHumQW0ZchkZ
+	 Tr10WTj8oSUCTg211wCOBrdFYj4aOR9uD6nKSozx1kFYfQgpwuY3lTfzZIFrWtjiDEoZL
+	 9uCzApvt9+0CNVI8VRKnUCe2HhpAYagODzLN0WZT/Rqp1mUOt40cHLS99bq7Nunow/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxM1C7JP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SE8G9Q3D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CA1606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB96606A327
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxM1C7JP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 085971F000D9;
-	Thu, 24 Dec 2026 10:25:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SE8G9Q3D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911071F000D9;
+	Thu, 24 Dec 2026 10:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107928;
-	bh=BtfWyPtzvNnI+SDs3PY0GQxZbbegh5Rvnr3W5CyV+W8=;
+	s=k20260515; t=1798107929;
+	bh=Hiv1uN0dL/x3SqpvUAgGTeEIgoOn1qkI87yp6X8DEg8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IxM1C7JPYEEaTKc7USKcPeJ3t6u6vRn6TgLXGnlDPxCE6FuH+OdiaDO5rgg6D9TkM
-	 ZSg0jrZi4mrwFzqTrOKYLd82jbxYlrqXSSzfHTeqJGqxF19MHZReItsOEmJ+zMPOHh
-	 7f5F/6O7Q5JbgTuhAKKVFlJ9zTYW6e9eUx5Z4LWWdtaDkFXwGKdS5GlI4QjyuCD32q
-	 x6dsHvTkp5GUgi2pyY/g6mFUVy3NUuajMo/7W+1aUB/pkyieevDUNRrCDK9ib4bx/p
-	 ySczHyOTATRIj+4VLqv3yKamKYuGMQZdrD5nfNyWT1s1hL6kVz7R83K2IFn5PV6QUa
-	 AGv6QKuDdwRnQ==
-Subject: Re: [PATCH net v3 1/3] net/sched: act_ct: restore tc_at_ingress and
- nf_skip_egress after defrag
+	b=SE8G9Q3DFaaVqU0mY4Pxob9FYM7YVnjr1SNgYqxMVD9gowmnCUjmcLeUfInZhC2T0
+	 JWkv6uMcsI8CygTw79yEL1a3fcOCw+02/tzAc9T9s/jpktvlZZzshZza3A0l7fA1qE
+	 fdEvJglgjgts9G05HaJnT0QkByVkEtL0We00xmLzY6p9FecJ3PFjnDIOZwFnHWunxZ
+	 3UkOZr5l1TnaQzqaN7bWOXfjtkav+clsJNiXZlcXt0E3VeEWOFek7HTxgy1bg0Ypt8
+	 57kq8EW7lrlQo/zj6YtZ1tLzl4Ls8Qqr6cCv1YFc/jg2QmYy+1GCU5nBhFC1Hv4obH
+	 DcV7sCKkvatVQ==
+Subject: Re: [PATCH net v3 2/3] net/sched: act_ct: check the link-layer header
+ after defragmentation
 From: netdev-bot+sashiko@kernel.org
 To: z2ad0nam@gmail.com
 Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
@@ -50,10 +50,10 @@ Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
  netdev@vger.kernel.org, dev@openvswitch.org, marcelo.leitner@gmail.com,
  paulb@nvidia.com, yossiku@nvidia.com, zdi-disclosures@trendmicro.com,
  aconole@redhat.com, echaudro@redhat.com
-Date: Thu, 24 Dec 2026 10:25:26 +0000
-Message-ID: <179810792653.179043.4102981057409315689@kernel.org>
-In-Reply-To: <20261221222319.9125-2-z2ad0nam@gmail.com>
-References: <20261221222319.9125-2-z2ad0nam@gmail.com>
+Date: Thu, 24 Dec 2026 10:25:28 +0000
+Message-ID: <179810792816.179043.6897400260652895730@kernel.org>
+In-Reply-To: <20261221222319.9125-3-z2ad0nam@gmail.com>
+References: <20261221222319.9125-3-z2ad0nam@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,112 +78,115 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The series fixes stale tc_at_ingress / nf_skip_egress / tc_depth
-  only when act_ct (this patch) or OVS (commit "net: openvswitch:…
+- [High] The fix stops at clsact ingress, so the bug it describes can
+  still be triggered there.
 
 --
 
-net/sched: act_ct: restore tc_at_ingress and nf_skip_egress after defrag
+net/sched: act_ct: check the link-layer header after defragmentation
 
-This patch saves skb->tc_at_ingress, skb->nf_skip_egress and skb->tc_depth
-in tcf_ct_handle_fragments() before calling nf_ct_handle_fragments(). It
-restores them afterwards, together with the tc control block. Without
-this, a non-first fragment that completes a datagram inherits these
-fields from the queued head through skb_morph().
+After defragmentation, tcf_ct_act() now sets skb->mac_len from the
+link-layer header of the reassembled skb. If a link-layer header was
+pulled (clsact egress), the packet is dropped unless the reassembled skb
+has a link-layer header of the same length.
 
 > diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
-> index 7602733d7f6b3..dfe4a94eaa968 100644
+> index dfe4a94eaa968..f297a3efac6cf 100644
 > --- a/net/sched/act_ct.c
 > +++ b/net/sched/act_ct.c
-
-[ ... ]
-
-> @@ -873,12 +875,18 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
->  		return 0;
+> @@ -1044,6 +1044,21 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+>  		goto out_frag;
+>  	}
 >  
->  	cb = *tc_skb_cb(skb);
-> +	at_ingress = skb_at_tc_ingress(skb);
-> +	skip_egress = skb->nf_skip_egress;
-> +	tc_depth = skb->tc_depth;
->  	err = nf_ct_handle_fragments(net, skb, zone, family, &proto, &cb.mru);
->  	if (err)
->  		return err;
->  
->  	*defrag = true;
->  	*tc_skb_cb(skb) = cb;
-> +	skb->tc_at_ingress = at_ingress;
-> +	skb->nf_skip_egress = skip_egress;
-> +	skb->tc_depth = tc_depth;
+> +	/* Reassembly leaves the skb with the head, headroom and link-layer
+> +	 * header of the first fragment, which may have been queued on another
+> +	 * hook or device. If we pulled a link-layer header, go on only if the
+> +	 * reassembled skb has one of the same length to push back. Either
+> +	 * way, make mac_len match the header the skb now has.
+> +	 */
+> +	if (defrag) {
+> +		int mac_len = skb_mac_header_was_set(skb) ?
+> +			      skb->data - skb_mac_header(skb) : 0;
+> +
+> +		if (nh_ofs && mac_len != nh_ofs)
+> +			goto drop;
+> +		skb->mac_len = max(mac_len, 0);
+> +	}
 
 [Severity: High]
-This restore only runs when act_ct is the one that completes the datagram.
-What happens when act_ct queues the first fragment and the netfilter
-PRE_ROUTING defrag hook completes it?
 
-Both use the same defrag user, so they share the reassembly queue:
+On clsact ingress, can the tun and NBMA GRE cases from the commit message
+still be hit?
 
-net/ipv4/netfilter/nf_defrag_ipv4.c:nf_ct_defrag_user() {
+On ingress nh_ofs is 0. The new length check is skipped, and the packet
+is accepted with whatever link-layer header the first fragment had.
+
+In ip_defrag(), the defrag queue is keyed on the zone user and the l3mdev
+master ifindex. Without a VRF that ifindex is 0:
+
+net/ipv4/ip_fragment.c:ip_defrag() {
     ...
-	if (hooknum == NF_INET_PRE_ROUTING)
-		return IP_DEFRAG_CONNTRACK_IN + zone_id;
+	vif = l3mdev_master_ifindex_rcu(dev);
+	qp = ip_find(net, ip_hdr(skb), user, vif);
     ...
 }
 
-The IPv6 hook does the same with IP6_DEFRAG_CONNTRACK_IN + zone_id.
+So act_ct could queue a first fragment on the ingress of a tun or NBMA
+GRE device. That fragment could then be reassembled with a last fragment
+that arrives on an Ethernet device's clsact ingress in the same zone.
 
-If act_ct on clsact ingress steals the first fragment (-EINPROGRESS),
-that fragment was queued just after this in __netif_receive_skb_core():
+That head fragment has already been through skb_reset_mac_len() in
+__netif_receive_skb_core(). For tun its mac_len is 0. For NBMA GRE it is
+the outer IPv4 plus GRE length, because __ipgre_rcv() leaves mac_header
+at the outer IP header:
 
-	nf_skip_egress(skb, true);
-	skb = sch_handle_ingress(skb, &pt_prev, &ret, orig_dev,
-				 &another);
+net/ipv4/ip_gre.c:__ipgre_rcv() {
+    ...
+		if (tunnel->dev->header_ops == &ipgre_header_ops)
+			skb_pop_mac_header(skb);
+    ...
+}
 
-So the queued head has nf_skip_egress=1 and tc_at_ingress=1.
+The new assignment computes the same value for these heads, so it does
+not change anything.
 
-A later fragment of the same datagram may not go through act_ct. For
-example, a flower filter on L4 ports only matches the first fragment, or
-the later fragment arrives on another device. That fragment reaches
-PRE_ROUTING and completes the datagram there:
+Suppose the reassembled packet is then redirected to egress, with
+tc_at_ingress restored by the previous patch in the series.
+tcf_mirred_to_dev() then pushes skb->mac_len bytes:
 
-ipv4_conntrack_defrag()
-  ip_defrag()
-    ip_frag_reasm()
-      inet_frag_reasm_prepare()
-        skb_morph(skb, head)
+net/sched/act_mirred.c:tcf_mirred_to_dev() {
+    ...
+		mac_len = at_ingress ? skb->mac_len :
+			  skb_network_offset(skb);
+    ...
+			skb_push_rcsum(skb_to_send, mac_len);
+    ...
+}
 
-skb_morph() copies the headers group from the act_ct-queued head,
-nf_skip_egress included. Afterwards, ip_frag_reasm() only puts back
-skb->dev:
+With a tun head, 0 bytes are pushed and the IP header goes out as the
+Ethernet header. With an NBMA GRE head, the outer IPv4 and GRE header
+goes out where the Ethernet header should be.
 
-	skb->dev = dev;
+These look like the same symptoms the commit message says are fixed. Yet
+on ingress the commit message only covers a first fragment that was
+queued on egress.
 
-When the reassembled packet is forwarded, __dev_queue_xmit() clears
-tc_at_ingress. However, nf_hook_egress() then returns early:
+The openvswitch patch later in the series ("net: openvswitch:
+conntrack: fix skb state after defragmentation") drops the packet on
+any mismatch:
 
-#ifdef CONFIG_NETFILTER_SKIP_EGRESS
-	if (skb->nf_skip_egress)
-		return skb;
-#endif
+	!skb_mac_header_was_set(skb) ||
+	skb->data - skb_mac_header(skb) != nh_ofs
 
-Would the nftables netdev egress chain of the output device then be
-skipped for this packet?
+Could act_ct save the link-layer length of the completing fragment
+before tcf_ct_handle_fragments()? That would be skb->mac_len on ingress
+and nh_ofs on egress. The reassembled skb would then have to match it on
+both hooks.
 
-The next patch in the series describes this symptom ("A first fragment
-queued by act_ct also leaves nf_skip_egress set, so dev_queue_xmit()
-skips the netfilter egress hook of the output port"). It also names the
-PRE_ROUTING defrag hook as a user of the same queue. However, the series
-only restores the flags in the act_ct and OVS callers of
-nf_ct_handle_fragments(). A restore in those callers can't cover the
-case where netfilter completes the datagram.
-
-Would it work better to have act_ct not leave per-hook state on the
-fragments it queues? Another option is for the reassembly core to put
-back the completing skb's tc_at_ingress, nf_skip_egress and tc_depth
-after skb_morph(), the same way it already keeps that skb's dev.
-
->  
->  	return 0;
->  }
+> +
+>  	err = nf_ct_skb_network_trim(skb, family);
+>  	if (err)
+>  		goto drop;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221222319.9125-1-z2ad0nam%40gmail.com
