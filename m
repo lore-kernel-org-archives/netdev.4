@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115224;
-	b=ODgeSYfkugDHmgfnGcF8Sp2X97bRz8tTJvypuE+/jPrifwvMMdis7OyDhpHM8f6Dsdr+
-	 6i3PwUNJ19yCHIG9XOyHovMmtnk5yNaFD096MOBK0i5CrcyxbynbbXAF43NOTtXKre+0S
-	 6LOT4rjsbsAaP5HDefNDk08LRGXJqoXkzsNcEipQ0Bq0xj5yFucGIOAG1M4P20/QoqDy+
-	 0uJYvSAtCnhJNld2p1PrLkp7n4/Ci5URY+VAnKA+0ITpORF9SIYHUjReRquTjXUDx/+qo
-	 /t0i/u2M0xL5InrMWzABaEd+k10BE+waoa+0KeJ7ZH0Z0oEbxXhaGLeJIJ0UWT9+YWw==
+	t=1798115220;
+	b=v0SJn5WITCKd21Bk/omnm3rkYvHA2umuJUtKAmm2FplLvQKgNrn9SxmM146F+IRPlHgR
+	 8++DGC+TJUOJvFZ4/m4lbM0YQp/xl4wkBT8HvCM/5XErx0T7+H6mNKo4+QH8jjbLNfLCy
+	 xKCxA3ndtQkybOAFDKm1DXohzhFhPlk1dJ10616CCcUvkSFR3fvep1JswqIUtRyw9/H7R
+	 osAOB7QwFOyFU5XsfyITIhrm3QBUhdlmQtJzO3qkmh5j6YUmqAo/xcv8iim224DJ1/M3C
+	 TV2CBJcawdxoU2XvvU8AhVbeJ39PeQ+HLhv7ontfWYCBJHXsZ6RbtLe/UrP1a12thPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115220;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cB7TXoPZOSvxKt0BC5Lk8sF2HJezDAAYQocksm+UMss=;
-	b=aposxr4bo68U+8l0p/LJAKc8Z5Eb02+cLrZy3iiUd1c1TxhQDH18jUNeQkJbB0ihfazH
-	 +Bpj3JM/l/0iaxeRKRJ7j36wWC5+HmSlAvEN9zPX4ctaV+C+m1HXmUBW+BETs91ibNxFm
-	 ++NK/JDQfCu0axeEkmGoGTJoYwQGFXlMZSg0oP1/CO95KavWUugzbYw7+DSBMuuhqi3Zr
-	 ouSL1g35fq+Q1YlG7k8PcOz1g/i/UEFV8DFfYiTWDrwJfKL4xDHJDuA9kGlvhrWiIfFEM
-	 CRe/6oQkwigPBwvGOfq4Zu1Y2NC4oGHhpWlojx+oAtManqD7oqRk4rj69nRkYyaYahg==
+	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
+	b=cB8z1dbtwi2tDBk64l9c1LhMHurSnKFJLIsNVjudjzd2tvo3apP262AQJdwkR2CMupV3
+	 I3jVd4NbSd/eLW39g+PPk4IfF96/OR0E2BVeW6xE3Qsod+vXjwWvQPRilytbV+zNtbFPu
+	 DC+5i4Cr/UkIIEtM7YPoLo+G4tkS4+2saJPsfNkUHyPwuUZ3lObTsSB2pFH28/dIT4H7/
+	 dQ9TQNMK51pNz4nyvYb8sqwDPM68zJzB7UEGTsY9sSRlgnRJ1Z/t/o9erxuFZQq1nNEpP
+	 xdI+PBu2mWwW4GbJLsMNrrk1Zsf1a0UsQEdD61054I2/QA7aVuuI66Cu1Uei3y+Argg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT6c0OlD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C086606A33E
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31A;
+	Thu, 24 Dec 2026 12:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT6c0OlD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A2E1F000DB;
-	Thu, 24 Dec 2026 12:27:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E101F000D9;
+	Thu, 24 Dec 2026 12:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115224;
-	bh=cB7TXoPZOSvxKt0BC5Lk8sF2HJezDAAYQocksm+UMss=;
+	s=k20260515; t=1798115219;
+	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dT6c0OlDl8bHVcjdGBdzpQRxU5D33jkvjZqvEB6GA9zMlUzyEdt2qEhJmd8nMAOVb
-	 Am3TyxcrFfAGJcyFg+3cPOOXSeDVymEJX6XZlIE+nF7mFh94yo/psdDZAZgNhS8jOl
-	 Nj/pt/RB1kPC4Z3RpfkxWgMAMn2O5mXmzRj8OgtAKJcdEhnW/y/eNHVC1KJjcRuQ2s
-	 OESFFqXBFlQ0yuI3VX4DP72gWcZ6rS0EqQw4j9LKBfZs5USQSZcDGIfYLGKlz+OLv6
-	 uGtENm4R5MDcxf+6p+lCJYm3NRdGjGBdEwXxCcSaa7Unb5BMY75eSzTHyJga7TqR6Q
-	 2M7z9Y+iTKczQ==
+	b=ULMZ8n0wuALaTPgLlojtBjnq4arzFFHIVwdoqXgW8iLjjOhmZCKXHTGy4+QSELDN3
+	 +Lrg7HA+eb17SJFJJ8RWGnbXsV4M3mA/e8ChcSxFAkZHqKY1gSvBI18V3N4Bu0dhbn
+	 Ne7UlDXm1NNfe0AUplYX2lbre8Os94+LEYX5giqmC4IXed015wSccc5CzZlf3Xelf3
+	 LFIfcmI3BgFIz2Kv6a+EA3mGE+0eCfJDND8oPbK/MNlP41JJY189XhbFudxuPDphbc
+	 HEL2be2lv+kXdq4gUbrSGXChv9mNii3iWvQUhwjL1guDTCC2Gdn99YF8MWyFgFpzog
+	 z75YzpO2vNorQ==
 Subject:
- Re: [PATCH net v2 6/6] net: mctp: serial: add KUnit tests for rx/tx handling
+ Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
 From: netdev-bot+sashiko@kernel.org
-To: ndokutovich@gmail.com
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
- kuba@kernel.org
-Date: Thu, 24 Dec 2026 12:27:03 +0000
-Message-ID: <179811522342.179043.6228249723526827498@kernel.org>
-In-Reply-To: <20261221182600.50250-7-ndokutovich@gmail.com>
-References: <20261221182600.50250-7-ndokutovich@gmail.com>
-X-sashiko-severity: Low
+To: sahilchandna@linux.microsoft.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
+ ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
+ schakrabarti@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 12:26:58 +0000
+Message-ID: <179811521840.179043.1554590915872103767@kernel.org>
+In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,163 +70,130 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-- [Low] mock_set_frame() (drivers/net/mctp/mctp-serial.c:714-727) stands
-  in for mctp_serial_tx() in the new TX tests, but it orders things…
-- [Low] test_rx_delivery_and_truncated_trailer() (drivers/net/mctp/mctp-
-  serial.c:927-954) is described as an "RX delivery test", but it cannot…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Low] The comment on struct mctp_serial::lock (drivers/net/mctp/mctp-
-  serial.c:60) says "protects our rx & tx state machines; held during…
+- [Medium] mana_drain_tx_cqs()
+  (drivers/net/ethernet/microsoft/mana/mana_en.c) computes `timeout =…
+- [Medium] The patch cuts the TX drain deadline from 120 s to a single 5
+  s window shared by all queues (MANA_TX_DRAIN_TIMEOUT).
 
 --
 
-net: mctp: serial: add KUnit tests for rx/tx handling
+net: mana: Avoid waiting on dead HWC after device reset
 
-This commit adds mock tty KUnit tests for the mctp-serial transmit state
-machine. They cover short, zero and negative tty write results. It also
-adds an RX test for a valid frame whose raw FCS contains 0x7e, plus a test
-for the truncated-trailer boundary case.
+This patch replaces the sleep-based TX drain in mana_dealloc_queues() with
+synchronous TX CQ polling under one shared 5 second deadline. If sends are
+still outstanding after that, the device is reset. A successful reset marks
+the HWC dead, so mana_hwc_send_request() fails fast and mana_fence_rqs()
+and the SHM teardown handshake are skipped.
 
-> diff --git a/drivers/net/mctp/mctp-serial.c b/drivers/net/mctp/mctp-serial.c
-> index 9cc3ff4acabff..78cca968365bf 100644
-> --- a/drivers/net/mctp/mctp-serial.c
-> +++ b/drivers/net/mctp/mctp-serial.c
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 735c771a2fb15..9ab441b653089 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
 
 [ ... ]
 
-> +static void mock_set_frame(struct mctp_serial *dev, const u8 *payload,
-> +			   size_t len)
-> +{
-> +	unsigned long flags;
+> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
+>  	return 0;
+>  }
+>  
+> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+
+[Severity: Medium]
+Is 5 seconds long enough for a healthy but throttled device to complete
+the sends it already has queued?
+
+The commit message says:
+
+  The 5 seconds is not based on a hardware limit: in testing under
+  load, the outstanding completions had all arrived within about
+  100 ms.
+
+When this deadline expires, mana_dealloc_queues() calls
+mana_gd_dev_reset(). That does a function level reset via pcie_flr(),
+and on success hwc_dead is set.
+
+The driver supports a bandwidth clamp down to 100 Mbps through
+mana_shaper_set()->mana_set_bw_clamp(). Also, mana_start_xmit() leaves
+XDP frames out of BQL (cb->xdp). So an SQ can fill up to tx_queue_size,
+which can be as large as MAX_TX_BUFFERS_PER_QUEUE (16384).
+
+As an example, 16384 frames of 1500 bytes is about 24 MB per queue. At
+12.5 MB/s, a few such queues need well over 5 seconds to drain.
+
+In that case, could a normal ifdown, ethtool -L/-G or MTU change on a
+throttled port reset the whole PCI function? Every vPort and mana_ib
+user on that function would lose its hardware state. Later HWC commands
+would also fail fast until the HWC is recreated.
+
+This depends on the device delaying TX completions to match the clamp,
+which can't be confirmed from the driver source. The previous 120 second
+deadline made this case much less likely.
+
+> +#define MANA_TX_DRAIN_POLL_MS	300U
 > +
-> +	netif_stop_queue(dev->netdev);
-> +	spin_lock_irqsave(&dev->lock, flags);
-> +	dev->txstate = STATE_START;
-> +	dev->txpos = 0;
-> +	dev->txlen = len;
-> +	memcpy(dev->txbuf, payload, len);
-> +	spin_unlock_irqrestore(&dev->lock, flags);
-> +	set_bit(TTY_DO_WRITE_WAKEUP, &dev->tty->flags);
-> +}
-
-[Severity: Low]
-This isn't a bug, but mock_set_frame() does these steps in a different
-order from mctp_serial_tx(), the producer it stands in for. After this
-series, mctp_serial_tx() does:
-
-	spin_lock_irqsave(&dev->lock, flags);
-	netif_stop_queue(dev->netdev);
-	...
-	dev->txstate = STATE_START;
-	set_bit(TTY_DO_WRITE_WAKEUP, &dev->tty->flags);
-	spin_unlock_irqrestore(&dev->lock, flags);
-
-mock_set_frame() calls netif_stop_queue() before it takes dev->lock. It
-also calls set_bit(TTY_DO_WRITE_WAKEUP) after it drops the lock. The
-earlier patch in this series ("net: mctp: serial: recover from tx write
-errors") removed that same set_bit-after-unlock ordering from
-mctp_serial_tx().
-
-None of the new tests call mctp_serial_tx(), so three parts of it are
-untested:
-
-- the set_bit() under the lock
-- the skb->len > MCTP_SERIAL_MTU drop path
-- the WARN_ON(dev->txstate != STATE_IDLE) check
-
-Moving the set_bit() back outside the lock in mctp_serial_tx() would not
-make any of these tests fail.
-
-The commit message explains that the stub netdev ops are deliberate, and
-the tests are single threaded, so the mock's ordering can't race with
-anything here. Could mock_set_frame() use the same ordering as
-mctp_serial_tx()? Alternatively, could a test call mctp_serial_tx()
-directly so the producer side is covered too?
-
-[ ... ]
-
-> +static void test_rx_delivery_and_truncated_trailer(struct kunit *test)
+> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
+> +			     struct hw_channel_context *hwc)
 > +{
+> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
+> +	unsigned int delay_ms = 1;
+> +	struct mana_cq *tx_cq;
+> +	struct mana_txq *txq;
+> +	int i, pending = 0;
+> +
+> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
+
+[Severity: Medium]
+Can this loop return 0 without polling the CQs even once?
+
+pending starts at 0, and the deadline is checked before the first pass.
+The task could be preempted, or the guest vCPU stalled (for example
+during host servicing), for more than 5 seconds between computing
+timeout and the first time_before_eq() check. In that case the loop
+body never runs and mana_drain_tx_cqs() returns 0.
+
+mana_dealloc_queues() then treats this as "all sends completed":
+
+    pending = mana_drain_tx_cqs(apc, hwc);
+
+    if (pending && !READ_ONCE(hwc->hwc_dead)) {
+
+As a result, mana_gd_dev_reset() is skipped and hwc_dead is not set.
+The loop that follows still unmaps and frees every SKB on
+txq->pending_skbs and forces pending_sends to 0.
+
+If the device really is stuck here, its TX buffers get unmapped without
+a reset and without any check that the device is idle. The later
+teardown commands, starting with mana_disable_vport_rx(), then wait the
+full hwc_timeout with RTNL held.
+
+The old code checked atomic_read(&txq->pending_sends) again after its
+wait loop, whether or not the timeout had expired. Would a do/while, or
+computing the return value from pending_sends after the loop, close
+this gap?
+
+> +		if (pending) {
 
 [ ... ]
 
-> +	dev = mock_tty_dev(test, &m);
-> +	KUNIT_ASSERT_NOT_NULL(test, dev);
-> +	for (i = 0; i < sizeof(fcs_delimiter); i++)
-> +		mctp_serial_push(dev, fcs_delimiter[i]);
-
-[Severity: Low]
-This is a pre-existing issue, but the comment on the lock in struct
-mctp_serial doesn't match the RX path that this test drives:
-
-	/* protects our rx & tx state machines; held during both paths */
-	spinlock_t		lock;
-
-The RX path never takes dev->lock. mctp_serial_tty_receive_buf() loops
-over mctp_serial_push(). None of mctp_serial_push(),
-mctp_serial_push_header(), mctp_serial_push_trailer() or mctp_serial_rx()
-take the lock while they update rxstate, rxpos, rxfcs, rxbuf and the rx
-stats.
-
-The new test calls mctp_serial_push() without the lock, which matches the
-code but not the comment. Should the comment be updated to say the lock
-only covers the TX state?
-
-> +	KUNIT_EXPECT_EQ(test, dev->rxstate, STATE_IDLE);
-> +	KUNIT_EXPECT_EQ(test, dev->netdev->stats.rx_packets, 1);
-> +	KUNIT_EXPECT_EQ(test, dev->netdev->stats.rx_bytes, 1);
-
-[Severity: Low]
-The commit message calls this "an RX delivery test". Can these checks
-tell a delivered frame from a dropped one?
-
-mock_tty_dev() registers the netdev but never opens it, so netif_running()
-is false. The frame passes the FCS check, and mctp_serial_rx() calls
-netif_rx(), which reaches:
-
-net/core/dev.c:enqueue_to_backlog() {
-    ...
-		if (unlikely(!netif_running(skb->dev))) {
-			backlog_unlock_irq_restore(sd, flags);
-			goto bad_dev;
-		}
-    ...
-}
-
-That path frees the skb with SKB_DROP_REASON_DEV_READY. mctp_serial_rx()
-ignores what netif_rx() returns and increments the counters anyway:
-
-	netif_rx(skb);
-	dev->netdev->stats.rx_packets++;
-	dev->netdev->stats.rx_bytes += dev->rxlen;
-
-So the rx_packets and rx_bytes checks pass even though the core drops the
-packet. They would also pass if the skb were built wrongly (protocol,
-network header or payload copy).
-
-The test also calls mctp_serial_push() directly. That skips the
-netif_running() check in mctp_serial_tty_receive_buf(), which every
-production caller goes through.
-
-Could the commit message say this test checks that the raw 0x7e FCS byte
-is accepted, rather than that the frame is delivered? Or could the test
-bring the device up and check the skb that actually reaches the stack?
-
+> +		if (!pending)
+> +			break;
+> +	}
 > +
-> +	/* A frame truncated in TRAILER keeps the raw-FCS ambiguity. */
-> +	for (i = 0; i < sizeof(truncated_trailer); i++)
-> +		mctp_serial_push(&truncated, truncated_trailer[i]);
-> +	KUNIT_EXPECT_EQ(test, truncated.rxstate, STATE_ERR);
+> +	return pending;
 > +}
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221182600.50250-1-ndokutovich%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221092651.1743799-1-sahilchandna%40linux.microsoft.com
