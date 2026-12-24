@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=162.216.242.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798134990;
-	b=gkjqxKYvzLRilwPzP+a7XdU1teTdmTFJymCx53RfzVMPm80XsurF0TD3APwth64klERv
-	 CBIgIxcvuMDLjLVoUxH7TrEYX86t9pfe/n7uza+9diAExT3RYzzvFozy7td+Pw3SNn1m/
-	 dRvrp9siwUCnMZKBwL4wTsAcM1yGhe03vk/JzKh6MlqfwSCO40+sEkL+T2Z+fzy3qGAnL
-	 rVwLFvGipbJmr0qUQHx4BUp95VVXczAbZqOUTnTjHkD/UqA8pCbf0h3pD54bWMfhOTp4r
-	 BvaPWkypMnM/FBaATXjxNrJgqysyAcRmUr5oeRmiLD9Z3iLgvGs6qkl6s2Z5AHK9zUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134990;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=a5P5aQnFoQzKkMbtzsdzGDbkHR0TaQCo66dX75vhNpU=;
-	b=xcOOLLe4N7QVCtrGHDEDx6hh5wcEOEX/lt5X6siMz7hH2rcacvCgs5m7svQqIiGgbu+7
-	 /J62pBGGujvcY3r1bffS5rspnBvHoqT1KR8nB+rkzG9BSAgdKJj+vFSADRsxIbaq1MJfY
-	 jlicQZrlD6cflal8JkCJYRGKLFJ3MT4RDjdTgb1tdUoS3KBpYSHIXCeAJL9mKOaVYYUR5
-	 QmVvUAWREfrm29lTUIXzFlS7ZP0VanpZ9LlFAKGOxNWVjMCYDKTXJsX+FLzLTVzK4CnkK
-	 CulcrokwdQ6jkrnrQzIBUY/AnML5sGv/Fq/9PEn0W6TVmgaxgGpj1CVP5bQB2KB9v9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=psihoexpert.ro;
-	spf=pass smtp.mailfrom=psihoexpert.ro;
-	dkim=pass header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=CoqXshLe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=162.216.242.36
-Received: from mx1.wiredblade.com (mx1.wiredblade.com [162.216.242.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798135030;
+	b=eI5UvGnBSftWLXj7BiI0iFLmgY7t0LfmbZADUUNKdACieZka5+XyPI5DPktxCeW48wRS
+	 tUPxj3baHAyP1hjFYPRUlfWlW0IzBh/zhQJIs97gljewJ2P0W6dY0wFaQUb2Jau6Jls6G
+	 gAABNwb8T0MLHX4Y1b1cSnJcPfax1GwBDtzll7WOvaPS/KM34Oy2dQeE3hgkwbw3k4u1T
+	 i4DYS/eyZwp7o++cWgK8DhFZd1qrnADZfwtAKlW9KnoEo+2PStl6RBArOaoDUS44w8idt
+	 WB31JEiWFrDn0cSuTfCWJekmsCSO29RXQ8lqQkjVqhh3YiSg44fp+YL0nFEXRDMuywA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135030;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GDl1wEFILWqPWgHK+YNjzVBR/MfV44QmG/i9ZtTOFOY=;
+	b=VKBu2h1bGIX0W6ZGTRG7HOG3yOIKMJlRr/NIY8kLZRwdkw71ex58BT/UDN4vIm9Qf8Fa
+	 +pkihnrS+/7eZEdwpLEeRWpgW3mUtk4mwZvb5in92lUf/fp0wgh47+2v6iLdThXjoU/sY
+	 snwVoPOahW1WB08f12n65n35Ur/1jwWIOFIF42lYiJk9SGfKfTPpPkNZCCtPvQfEpc4k4
+	 o+6hVardHH8bAvE7Oduk1Cu0aNtI8rOeCFx8m6T4uEMSoHudWdcaGL5B5oJ3cAXILv/OM
+	 lmHJYRQJZTZebn1BDphKz469FFafcKPzlNBDQzXerlfd6YnbG0+Lhgf+rcmyuOypnOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGiNNjwP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C684E606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 17:56:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C684E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=psihoexpert.ro
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=psihoexpert.ro
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AD0606A31A;
+	Thu, 24 Dec 2026 17:57:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=CoqXshLe
-DKIM-Signature: v=1; a=rsa-sha256; d=psihoexpert.ro; s=dynu;
-	c=relaxed/relaxed; q=dns/txt; h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
-	bh=a5P5aQnFoQzKkMbtzsdzGDbkHR0TaQCo66dX75vhNpU=;
-	b=CoqXshLejcYZ3MW4rgLoy37QgffGRokQlle+jroZ2FcoJTDWjc9gb1dhr0sAxTdaN8GVCJPe96nRiQt8JRMg3Ok/xDfJDIMvNJkZeNQvkGX5UQOOXvaFClAR5dfwd1H++UeRdZ14fb7e3JxGHXo2/HVzhbK5PmkFwRD4uHMjS/Igcce390rp78u2JIM+Dzuh1KaM2hliuF2QEBqNtw/2RjjQLlcKPMLmdo/v++ylg8OggBWb5+EZ5rH1m6
-	Btf68pH4biExh/z1mOrC8/qhQcmqQcRhJSseTI48R0yXu+HmPC6k/1ZI5tFCHW5e+0DDMgkKRXOlaKo50lSSL7RvFeoA==
-ARC-Seal: i=1; a=rsa-sha256; cv=none;
-	d=dynu.com; s=mail;
-	b=w3vsUsSPYjY4K7Xr96zZ2v8BdfRo6apQlvheM442s5N9dYV2GSsGGff8TsCW9XdYCiMYB779RGoUP7LoFwQrZ8I+wdsrlLUdr1i8AV3e6nq9RTYJgaTxy6Bk/qlR37KWwOCAzKCKJeEQkFBMKIMy1WG+bmQieRMzW0dAUec+XdvLCcXlZ3ZIo3xq+w4trJws3O3JqLImAxJdBEwUet3DPbHqXAA97wzTGj4+fl1Ce8fPaPvDRUhBYiJ8RJ
-	Xt/XjJ7OHKPZdMApAyQ4SP4KEJFhKeM8yeZxQ4uKUreZnhtceVhegSfV0LCbG6aBByy19IH6zF3Yt4C9EnZThSCd8HWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=dynu.com; s=mail;
-	h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
-	bh=a5P5aQnFoQzKkMbtzsdzGDbkHR0TaQCo66dX75vhNpU=;
-	b=Nlgo3xpFZMf1aNP6aj8x/7qO8V5WqntFNNMxcg2VGZ7ShE4lvuiHYaXna6fRJxLvrdG/QF3k88nAIr+JrlYp8550QqVHCx5600ipI5wIBBy5nARIz2cLROnIMDUyiGQ/VpSNZKH+fPmVEzE9/79WtDxV2Meoc4K+sRVu8VcOYXJY8cKpFQlGrtHpI80YpuM5si286+sWH20+eCKULOTEM/N9E9Xs7zoBbZsYIsEMJ/O1QGYVfeht2bmqnd
-	WkWYSoznK7YyGIWgsWjgqrZKf6IxT0w9VR7pt8krpqVD1dnSuuVcCVuZ5FNlXXFc10NO1iqcv8wYa0aX8151yfifHb3A==
-ARC-Authentication-Results: i=1; mx.dynu.com;
-	dkim=none;
-	dmarc=fail
-Received: from GRAPHRT (188-24-193-1.rdsnet.ro [188.24.193.1])
-	by mx1.wiredblade.com with ESMTPSA
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256)
-	; Thu, 24 Dec 2026 17:56:21 +0000
-Date: Thu, 24 Dec 2026 19:56:17 +0200
-From: Marius Dinu <marius@psihoexpert.ro>
-To: Coia Prant <coiaprant@gmail.com>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
-	Heiko Stuebner <heiko@sntech.de>,
-	Eric Dumazet <edumazet@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
- PM_GENERIC_DOMAINS
-Message-ID: <ay1cwSvy4QuLQ1nA@GRAPHRT>
-References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
- <ay0l+bar8oBmrjYD@GRAPHRT>
- <CALj3r0gCXHh7z86+ujJrSdc=FuDmJgLgN7CYK05iCuvtiKH-gQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGiNNjwP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190AD1F000D9;
+	Thu, 24 Dec 2026 17:57:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135030;
+	bh=GDl1wEFILWqPWgHK+YNjzVBR/MfV44QmG/i9ZtTOFOY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VGiNNjwPYSSK1pFptRrXAxfISwDXHhh8ndsgq7r5DMpaeO94eyoGxho4F0eUk+ZiQ
+	 GaeP7GV2GFL4rFNUoBE7Lw1DbeDWSd/knQmnukiw7QYcyED0MnDZ7H7uskyPxjc+2N
+	 EIkjepxd6nI3OKIrUTrWpCj1RHjVyXySu5etmiY7yy1xg6iTYTw0kVy5POFAipG+oQ
+	 iLLTwO7TFanXWKiJMp20RLV4rVmFeJYUgPp+ShqYV4PK+j58vPjbBEx0HVw3/y/Knh
+	 MsOIBSN2pI4H6cpzS67TWEiN+y9+NVSIOsd4GrshAT+bNcPcEB+agNWcBtmrK3F7M7
+	 GPDgF2M4g+IVw==
+Subject:
+ Re: [PATCH net v2] net/mlx5e: use test_bit_acquire() in __flow_flag_test()
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: jianbol@nvidia.com, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leonro@nvidia.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 17:57:09 +0000
+Message-ID: <179813502964.179043.7982509928557838108@kernel.org>
+In-Reply-To: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
+References: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,96 +63,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CALj3r0gCXHh7z86+ujJrSdc=FuDmJgLgN7CYK05iCuvtiKH-gQ@mail.gmail.com>
-Authentication-Results: mx.dynu.com;
-	dkim=none;
-	dmarc=fail
 
-On Thu, 2026-12-24 22.13.52 ++0800, Coia Prant wrote:
-> Marius Dinu <marius@psihoexpert.ro> 于2026年12月24日周四 22:02写道：
-> >
-> > On Thu, 2026-12-24 19.27.37 ++0800, Shawn Lin wrote:
-> > > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
-> > > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
-> > > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
-> > > PM_GENERIC_DOMAINS_OF.
-> > >
-> > > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
-> > > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
-> > > PSCI. All devices with power-domains then fail to attach to a domain and
-> > > fail probe when CONFIG_MODULES=n:
-> > >
-> > >   rockchip-rga ff920000.rga: ignoring dependency for device,
-> > >   assuming no driver
-> > >   ...
-> > >   panfrost ffa30000.gpu: ignoring dependency for device,
-> > >   assuming no driver
-> > >
-> > > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
-> > > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returning
-> > > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
-> > > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
-> > > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requires.
-> > >
-> > > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds the
-> > > glue driver, but it no longer forces genpd on. If the XPCS device is never
-> > > instantiated the driver simply never probes; if it is probed without genpd,
-> > > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
-> > >
-> > > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
-> > > Reported-by: Marius Dinu <marius@psihoexpert.ro>
-> > > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
-> > > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> > >
-> > > ---
-> > >
-> > > Changes in v2:
-> > > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instead of
-> > >   adding a Kconfig dependency, a conditional select and an xpcs_rk_create()
-> > >   stub.
-> > >
-> > >  drivers/net/pcs/Kconfig | 1 -
-> > >  1 file changed, 1 deletion(-)
-> > >
-> > > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-> > > index 108d47257bee..19ae5af2335a 100644
-> > > --- a/drivers/net/pcs/Kconfig
-> > > +++ b/drivers/net/pcs/Kconfig
-> > > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
-> > >       tristate "Rockchip XPCS controller support"
-> > >       depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
-> > >       select GENERIC_PHY
-> > > -     select PM_GENERIC_DOMAINS if PM
-> > >       help
-> > >         Support for XPCS controller on Rockchip RK356x SoC.
-> > >
-> > > --
-> > > 2.25.1
-> >
-> > Tested on RK3288 (Asus Tinkerboard S). This works too, but I don't agree with
-> > the dependecy. It forces RK3288 kernels to include a driver that will never
-> > be used.
-> >
-> > Marius
-> 
-> Thanks for testing on RK3288.
-> 
-> Agreed that RK3288 shouldn't build a driver it can never use. But for this
-> regression fix I'd like to keep the change minimal: just drop the select,
-> so we don't pull PM_GENERIC_DOMAINS into RK3288 configs.
-> 
-> The "don't build PCS_XPCS_ROCKCHIP on RK3288" part needs a conditional
-> select in DWMAC_ROCKCHIP plus a stub for xpcs_rk_create(), and that is a
-> separate net-next patch rather than something to fold into the fix.
-> 
-> - Coia
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-RK3288 (and armv7 in general) is practically abandoned. If you don't do it
-now, it will remain like this forever. I hope you reconsider.
-Thank you.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Marius
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] The commit message gives the wrong reason for the change.
+
+--
+
+net/mlx5e: use test_bit_acquire() in __flow_flag_test()
+
+This patch replaces the test_bit() plus smp_mb__after_atomic() sequence in
+__flow_flag_test() with test_bit_acquire(). The commit message says the
+old sequence gave no ordering on arm64, riscv and powerpc. That would let
+a reader see OFFLOADED while still holding a stale flow counter pointer.
+
+> __flow_flag_test() pairs test_bit() with smp_mb__after_atomic(). Because
+> test_bit() is not an atomic RMW operation, smp_mb__after_atomic() does
+> not provide hardware ordering on weakly ordered architectures such as
+> arm64, riscv, and powerpc (see Documentation/atomic_t.txt).
+>
+> For example, the writer initializes the flow counter before setting
+> OFFLOADED, and mlx5e_tc_update_neigh_used_value() checks OFFLOADED
+> before accessing the counter. Without acquire ordering on the reader, a
+> CPU could observe OFFLOADED while still seeing a stale counter pointer.
+
+[Severity: Medium]
+
+Is this description accurate for the architectures it names? The code
+change looks correct. However, the stated reason doesn't seem to match
+what the old code compiled to on arm64, riscv and powerpc.
+
+None of arm64, riscv or powerpc override __smp_mb__after_atomic(). They
+all use the generic fallback:
+
+include/asm-generic/barrier.h:
+#ifndef __smp_mb__after_atomic
+#define __smp_mb__after_atomic()	__smp_mb()
+#endif
+
+__smp_mb() is dmb(ish) on arm64, RISCV_FENCE(rw, rw) on riscv and __mb()
+(sync) on powerpc. So on those architectures the old reader was in
+practice:
+
+	ret = test_bit(flag, &flow->flags);
+	smp_mb();
+
+That already orders the OFFLOADED load before later loads of the flow
+counter. Can the race described above actually happen there?
+
+On these three architectures, the patch also relaxes a full barrier to
+acquire. The commit message doesn't mention this.
+
+The configurations where the old code really had no read-to-read ordering
+seem to be weakly ordered MIPS. In arch/mips/include/asm/barrier.h:
+
+#define __smp_mb__after_atomic()	smp_llsc_mb()
+
+smp_llsc_mb() is do { } while (0) unless CONFIG_WEAK_REORDERING_BEYOND_LLSC
+is set. CPU_SB1, CPU_CAVIUM_OCTEON, CPU_BMIPS and MIPS_CPS select
+WEAK_ORDERING but not WEAK_REORDERING_BEYOND_LLSC. MLX5_CORE only depends
+on PCI, so it can be built for them.
+
+Could the commit message describe this as aligning __flow_flag_test() with
+Documentation/atomic_t.txt, since smp_mb__after_atomic() is only defined
+for atomic RMW operations? It could also name those MIPS configurations as
+the concrete affected case, and note the barrier relaxation on arm64,
+riscv and powerpc.
+
+The message also says "Cross-compiled the two affected arm64 objects".
+However, flow_flag_test() is used from five .c files: en_tc.c,
+en/tc_tun_encap.c, en/tc/act/mirred.c, en/tc/act/vlan.c and
+en/tc/act_stats.c. Could that sentence be updated?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179790806010.1290947.12869728784890870934%40otcaix.iscas.ac.cn
