@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097673;
-	b=c5VJwEcr0e+FmCiIzetXJfWiUUYiEiHMD+SFHPbCZcRt8+URQkpcyBlMANq7v7AvGmKx
-	 JYpbKK40edSC3zEB7v5N4CxnrGXT6WnNREWeJNNAN6TB6gewtQ+3bH7KzMnzSgEgsWHMC
-	 +dLyB4StRwH/LZWG7kbA5mIqpzzRo5PWNIea9VqewFb2fi3Ugs1/ixfVU7Ivb2lNlHM+Q
-	 o1aFuH+xVTUDfiiiDbUlryQeOaj+Y0ElGgIh28eG9Aj2dFU+gvChH0qBxcBMk1hDo8529
-	 YmYtcCIwpWgC5Gzcv8wgPSbuPPHD9SNJ5hf/I5tjpnKgI+OZ812+VULo/D2NmQ3OOTQ==
+	t=1798097756;
+	b=mCnVo5tHcONSFG8sZ4po+mC+GsEh6SUZeLxKKC9auJ3RnrUr/1KdWdvbabRYvu9pL5Rw
+	 WfNnJfgQzgjZRgJWTmKSyI43iHIte+UYoiThkc23sDyCIuiWhFBzGhsx3sU3E39aGCDEX
+	 bsOsy0A9xt1Eda+ItR3mgEbvkXSXineozPwqwsdl9kHjgHcZASakflU5aqSE1a4yUFQG1
+	 oGpjkNzq+v6E7F0PTzrK8ImhjD9/vydUJLKoJ6oiIHYkOydbf5U2WdaCB2XE+bWInQ0/Y
+	 lpU0zdhdHn5cFqgNj/CnBxTEUj/8yaD8RN73LIspQUdX7iDYYxfyZPK6SPGSf18MIfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097673;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097756;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=JDb6tpjCQCmqPrReslylYetmLb6wsTTGd7ZCTgV6YpsbVTE3HM2LDuIWYxlk9+xVlyy5
-	 Qb7mf/ID+iVpEZPpJaHWEoGOYr3PDbQ75sv72DHneLuMApJfNeAMlV+IfqscySfodK0RN
-	 wx+6PKKKfmX/KLjlqhK3/SHCKXFPv1GovrCpDdWmVu9ELmqloS03eSvgzSkRg2DtysQlZ
-	 RfVuVhxq9QjLgywjziwxB0GyefEIuQLSGW0Zd1xPVhqYGEj1LBH3JnrISt7o2AKIbVirB
-	 PgSBdHpBYrg8/qh7GGGcRlpg11On21qa2CX+VVcU7awuXBgmZpJJ1WnLkXcSt7j8rIQ==
+	bh=KFoOG9dS2sKI3yJXddylX9lDPp7gMbCK6q42Ex3XNtk=;
+	b=hYd1+hx+H3cwwzGmZ1BGNpR7wwTW8YTSVtEyHHDkq/z87ll/Mt8H9l1zouOGjHjXGoIZ
+	 4VG7KXdBOZdAhgNme/dPgJXHz4Cxv3diujwFgTZHF7bLOtKBktoNR8rmd4ZKZXkEzssIm
+	 XDaI7wht0EjigJs4IrULSNzgcW8jyIJMj5azerEzP6sozs0udFwkAHW+h72V8Dr8o8L2C
+	 1FXZE8wYQxDULn3yI79/p94/bmHD+d8zPCS7HgZy1hox3Ax9GbzuQceIXbhWs0FpYft+9
+	 N+lbM+BKGCItZsRDDGwa9UdoRsPRX2l6Nby5Dw0zQhKgEVgy75GUcMWe7DC11PvImvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXoloWgr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CE0606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:34:32 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="mZrt51m/";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E957C606A31A;
+	Thu, 24 Dec 2026 07:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E957C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXoloWgr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0429A1F000DA;
-	Thu, 24 Dec 2026 07:34:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798097672;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aXoloWgrduq8Io7WN8RQY81bRmIC3RlOoTdgecFESpVpqMD5PStpDadayhB/cXGUz
-	 SwmPzrA+XJ5gutu8lbplhumAfafNfZIKkzMgRdN7jeyk4MJx/POtNL8u0FUcFpsdYm
-	 12ma9MXnVCL6OCS/g/AbupOh9d2nPs2Eqlj/whIV7+bKWh1k3V+OSo3HnQVl9qopA1
-	 0oMlFacmFOCPR9ogXpFfRfMRiH75lyCe1+8yH0ceyw5EFhIurUun4s2XLVm7pMbOQq
-	 8yVmohTUubd1oCkYPHYYysMc7JXFryg9chGwahQjgCeFm0IpGtcLc4UjcqzTmcV7Oa
-	 9y9JP5MxIxRdg==
-From: netdev-bot+sinfo@kernel.org
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org,
- xuanqiang.luo@linux.dev, victor@mojatatu.com, jhs@mojatatu.com,
- jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Subject: 
- Re: [PATCH net v2 0/2] net/sched: cbs: update all instances on link changes
-Date: Thu, 24 Dec 2026 07:34:31 +0000
-Message-ID: <179809767154.3287.14048464659333996960@kernel.org>
-In-Reply-To: <cover.1798096720.git.zhiqizhangg@gmail.com>
-References: <20261223044948.5912-1-zhiqizhangg@gmail.com>
- <cover.1798096720.git.zhiqizhangg@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mZrt51m/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=mZrt51m/mnrilIENn9Gy8okJuOv/wAbp6Z8frw4BlnvKDo693s7/6W6VfoSQDBXm7zCIdo1dkl3N7
+	 34QMYR4dNIPZwQ64Zg+nqf4h30m3VtVBNT0lD75cFJYEQ3M+a2t04HFtELqnyC3FGg9eARwwDXLtng
+	 EtCUFgvcQWe1QNHE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b2ccb56916-f9561;
+	Thu, 24 Dec 2026 15:35:51 +0800 (CST)
+X-RM-TRANSID:2ee86b2ccb56916-f9561
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [198.18.1.41] (unknown[223.108.79.100])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2ccb54747-f540a;
+	Thu, 24 Dec 2026 15:35:51 +0800 (CST)
+X-RM-TRANSID:2ee26b2ccb54747-f540a
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com, horms@kernel.org,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux@armlinux.org.uk, lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
+ thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, yana06070@163.com
+Subject:
+  Re: [PATCH net] net: stmmac: dwmac4: don't try to dump extended descriptors
+In-Reply-To: <20261223153712.1605730-1-maxime.chevallier@bootlin.com>
+References: <20261223153712.1605730-1-maxime.chevallier@bootlin.com>
+Date: Thu, 24 Dec 2026 15:35:49 +0800
+Message-ID: <20261224073549.79c80d1413fe9744.reply@cmss.chinamobile.com>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -66,21 +77,18 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi!
+Hi Maxime,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> -	} else if (desc_size == sizeof(struct dma_extended_desc)) {
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+On a 512-entry TBS ring the last line covers bytes 16368-16399,
+16 bytes past the end. With your patch it's 16352-16383. The DMA
+address printed on that line doesn't change.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Traced the offsets in userspace with the driver's own helpers.
+Same result with STMMAC_TBS_EN set or clear.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Xia Yan
+
+
