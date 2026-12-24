@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071562;
-	b=l9pNvDddqJHNMq0ZeroeMFOk238ugBlWVyikK4Nie721AaPBXkKziKjwbg0eO+qQ7HyU
-	 fcw84/UXAm18CsCOoOp4j3TlNHvOrwzrzEGP3kjt5wf4lPNbE88Lxnp4e0YBaheivyphv
-	 70V1kByKyPSagN8Xx9Tg6Pe8ZupuolQX33u53idjidVwzseCqR4D3B/I28rDpWLRytViJ
-	 ajK5dpr4MOGeqI/7jV8DAkRBAjKxnGFfhQgr/rxWgtJdJ4Nr97ScSoWkqZpzFB5AGEapE
-	 clzC8I2K+A2cxjIz9DHtactjoer0bXqEjg1mLyduED8vzHcfEa9maf03JqqK7Sx3D5g==
+	t=1798071564;
+	b=tMA2QxQKNbQe3Vmpg/4dQrD4VzsO3Cb2t7d/CLW1wFINkh6ZlV+BJXWup9f9Fp23XVH2
+	 BoR/Ntn9l/8yN2vbd/ZASK+VuKRTSDeuW5s0/sA09EYeRUxRei7uV6ihdugJCz8DjQwJP
+	 L/04zk13+AsnyI3MWnw/xkkKbs/0p32yIPskNDlx3WsUdR3AsIq34Gie6dO3IEtoduJ5y
+	 HFPBcfRkYjDMlWHJpsliI3RV9xisSYr8yVTyCOm8OZufFBUYQsixGTSr1nYcT161hHlrW
+	 L8OAHpDsABwGBW61Jk31x6bWwSniT6/QIBZ3MmD2xO0wQlOK4EzpOl/LskVN8BojjuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798071564;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=BjwMyWxoYlPUNErhGMwL0QERgL/jh0UfDY4mh+z4jsQ=;
-	b=KlY+0NaBbZ5XLhEwGoMoPxN+uFbNNTmf81s2hFYqN2DS4MBMd2D/Vh4jFdZnwsWhsera
-	 7pyjwG10PAHkU2Y/froyhE4TEmK2iNI88CCVvoFMtHFXNPVpiHJRmFfCctpc18S7aibH4
-	 m3k1mZf2mOw5n2l7d/Y/4auj2HFxwGe+oIWQjdD+j6mvqd2skitqLGCMFcj8q5wtVRtDn
-	 4scNO3lpg6ZEZG+eIrdhSkvfwKcw3NbTRjGCasgx8pgtoiDS5pDa9bOUwmO5A7Xf/6Ujs
-	 ucxxhhEfhLy+1RRWl3L4Kp0aGOT4EcNMFTLDI4xyGMLmGII+r136/N4SEwuHvYt8Gaw==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
+	b=Eydffrn06hMna4I4rhPQIcjJ6hrFuWaBy/iiBP07UptoNkb4TPocbOWJ/URPQyu+xJ7K
+	 tnz8mi1V+ejXwvUKGvbXvKnfFMwTANtCvCm1eY0YE7NZjeBpBP9zHW2fUWHqHbcLvwN/J
+	 vl7XZP1NDtsy5eZxt+6nKBZUhEVPDsPJPDtplqIfG/RL3ugE8K+IDp0fYq+n6Z/yeqSrU
+	 XF04GQHAc+mBnpsDc68+vdlQRj59ZDS2qzQcH2lK3Q9dGAOvI+cBToYpCeA+1Av3jMfb2
+	 oQBDHX0BDcZr25cvZdBfxQjmCYHQ6aCHhCElAQnvWpDZOaPhVLb3xrBUX7nDg7PEB+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ARjgMOUi;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fog+q2z/";
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3CE606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E3CE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADBE606A336
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ADBE606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ARjgMOUi
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e9eso2853908b6e.3
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:19:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fog+q2z/
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-58c1a07f9e7so315542b6e.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 16:19:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798071561; x=1798676361; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BjwMyWxoYlPUNErhGMwL0QERgL/jh0UfDY4mh+z4jsQ=;
-        b=ARjgMOUioKop1upN6mHBlIJblFt6PkAp1/oZree7E8xVDYHnUYHRQhurQRWNRKEHxz
-         cw/V9huNu3YYHKl9bD/kyKfjO5e/H3FT3vT0/XlqSDItii6sOAc+nW2CBLgHQvaS6SiV
-         d1nL+PzYLtnqMTx4dHcd7Q2nQU2lu6dag/VXCn3k0nJKwzNr3RAB991E8ANdytmbRGRJ
-         jD2hcot1xt0QjaRDsKMh75IVi0ffwz1DkR7ZCpHkNdsQWI7I7URrCAYLFhf2W5aI7rW4
-         jkgUSHX2ykJZ3dii4x1y5yF5Jv2QeDXmlJBJ/Vyh3KBEmlf+6F3wsal+Avz274kN6Zx7
-         bW1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798071561; x=1798676361;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1798071563; x=1798676363; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BjwMyWxoYlPUNErhGMwL0QERgL/jh0UfDY4mh+z4jsQ=;
-        b=cZtw0oL9zeBBI/IE3XrgJEO5O4bZJDxHCGiEFKzBNhr4V+GoXqgJ5IYBI8PX8Mo1oQ
-         8NmLmle1mrAQIWguiWzuJvvLQcfAgVHQCebE9sxeTW7RUXbZC0YBrxD4R0AdsE8QPcxY
-         Gj599+smoSIotsPDxCmaTan38En6LEebMhiCqS/SOd53AweLYZEhdj1u96JLVZkAUhhI
-         hh05qhLxw2nCLt/nI2vfO5HAlgZRFv4nXy9Shu0BK+e84XHRC6Tc47uT+WJiLqqR6Ija
-         hayfXlB8yJncTTXerw9t0jWQWpY17lI0SlOMfLcKMxZJYHhT4bNgoONWOC5bDTIHm62D
-         DwkA==
-X-Gm-Message-State: AB4q+uF+2ZFO6vn13oaXL/ZUJmq91l6YHlJDZQO+lFuE6Bdm48X9Ilit
-	1SGpzkQyl/aNhE+30MQYqa0uMSP3usZjxNrm5RioFZW+hLVL5d1eP4y65bmKVCCt5viKDqZrTgK
-	2tHVb2fNSw22VCmUsSj7KhmD9miIxIPrrYJjvcidlNeY37OpWbvOzl3+WRXSMbsK+QPd+DpEtYt
-	z1FZ5e3vxBpCzVSOsc8Ja7oJf9yEv/92qaf9T5upRhSfj1EEc=
-X-Received: from ilsq8.prod.google.com ([2002:a05:6e02:788:b0:555:905c:373e])
+        bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
+        b=fog+q2z/XghF+Bx8T0MFuCCFp8qG+qvLHgcVg51pzPvqrAaWn1HayuafF45xyiaNG1
+         bbuRMx5XQSzIHAof5XyAEWK+9vkyBmsvKyWNwUB69YTUySaor5dz3sIaBbOGRqVkSGPV
+         vZjwHoYN72wGrqpaNFLwwXrOukvok+8Mx22hApJyYe701Asmo8CIpAGgWRs5hXMsCpn4
+         Et3t778dJvJrgeUGaHgT/Jkj0ID3JrzIf3a/wsFMkrNvkiAU+71zSNBA4A6IdNfvH6ii
+         4N5jR/qv500CmzFHJzkMuHxTV5nrLyAcUwW57uBgE3W9QIybnZ46UqYzLRFcfEGwB5B6
+         0hYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798071563; x=1798676363;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ztUXa/xibnD5Wf6SF8UFkWJ3GTaQBvnBg9LsvA3aw0o=;
+        b=LH4tKqI6TRhHGcAS0uXjXt0p3/rKCA/me8OJPZ7RS9iWVy90urZZh/1HNoQMml16lD
+         GMkAcgDiWmcsnsZmpCPvA4VlB7xTaUCut1tth6NmjextywInLXLiAeNSykNAGCmDMLeB
+         +5Iu21i36+7UU6863GbtY2Yd8Ukbmf4RKJGCxmK5o0VftH1EkYXOP/KimzdKGf2WNAZi
+         R/YWioMOeFALBNvlgzH77QkXwcBaxupg5XbpPLncAbt9dyV1AW1bEczyP4AZy1fnRyK2
+         M529ObEg6pTnUegZd3MqFur4IKjj0DCwOkqcTZYrRElgrkbj0pDMxbH+w4KDpwOpYcNd
+         H4tw==
+X-Gm-Message-State: AB4q+uESC4qUUy18FFqxLUj27b8TaDqbJEDhFn0EBUjWVRxCtChSHw4k
+	STmFirBeF/Z2GtJpkcIz0Bqj/hccNHAmQHMt/ustD3TKDcJ63TOcG4sZ33KUywJrWHgk7VV/Wld
+	DTyQfSDyPJLLSnmHHas/L67Uq1ErbteZyx++1Ybp0IDTPm+qc02nzUZa4F+MmIop4LkDpsvAm95
+	PVyWLsAqB2k4cg1NYB/cHWP8PXBXRaQnFeh7wZ6stLsATq0wQ=
+X-Received: from iobp14-n1.prod.google.com ([2002:a05:6602:868e:10b0:9eb:43b8:6dab])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4f24:b0:4f4:3790:65fd with SMTP id 5614622812f47-589a2d3fe23mr6461046b6e.29.1798071560620;
- Wed, 23 Dec 2026 16:19:20 -0800 (PST)
-Date: Wed, 23 Dec 2026 16:19:13 -0800
+ 2002:a05:6808:318d:b0:571:7f0f:924f with SMTP id 5614622812f47-5899e7bd511mr6274461b6e.63.1798071562884;
+ Wed, 23 Dec 2026 16:19:22 -0800 (PST)
+Date: Wed, 23 Dec 2026 16:19:14 -0800
+In-Reply-To: <20261224001915.287248-1-joshwash@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,9 +78,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261224001915.287248-1-joshwash@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261224001915.287248-1-joshwash@google.com>
-Subject: [PATCH net v2 0/2] gve: Fix IRQ affinity and preserve user XPS settings
+Message-ID: <20261224001915.287248-2-joshwash@google.com>
+Subject: [PATCH net v2 1/2] gve: Only assign IRQ affinity to online CPUs
 From: Joshua Washington <joshwash@google.com>
 To: netdev@vger.kernel.org
 Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@google.com>, 
@@ -88,47 +91,137 @@ Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@g
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Matt Olson <maolson@google.com>, 
 	Amaan Cheval <amaan.cheval@gmail.com>, Ankit Garg <nktgrg@google.com>, 
 	Simon Horman <horms@kernel.org>, Jeroen de Borst <jeroendb@google.com>, 
-	David Awogbemila <awogbemila@google.com>, Catherine Sullivan <csully@google.com>
+	David Awogbemila <awogbemila@google.com>, Catherine Sullivan <csully@google.com>, 
+	Eugene Lee <eugenehlee@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-This series fixes two issues with IRQ affinity and default XPS mappings
-in the gve driver:
+From: Eugene Lee <eugenehlee@google.com>
 
-- Patch 1 updates IRQ affinity setup to only assign online CPUs and hold
-  cpus_read_lock(), instead of potentially picking offline CPUs.
-- Patch 2 moves default XPS setup out of the soft reset path so user XPS
-  settings are preserved, and aligns default XPS mappings with the
-  NUMA-local IRQ affinities using the helper from patch 1.
+gve_get_node_mask() returns cpu_all_mask when priv->numa_node is
+NUMA_NO_NODE, and gve_setup_notify_blocks() iterates node_mask without
+filtering against cpu_online_mask or holding cpus_read_lock(). As a
+result, IRQ affinities can be assigned to offline CPUs or walk past
+nr_cpu_ids if the device's NUMA node has no online CPUs.
 
+Replace gve_get_node_mask() with gve_get_numa_cpu() to select online
+CPUs on the device's NUMA node first (wrapping within the node, and
+falling back to cpu_online_mask when NUMA_NO_NODE or the node has no
+online CPUs). Hold cpus_read_lock() while setting IRQ affinities in
+gve_setup_notify_blocks(), and split TX/RX block indices on
+priv->num_ntfy_blks / 2 to match gve_rx_idx_to_ntfy().
+
+This issue was found by Sashiko during review of a related XPS change
+and confirmed by code inspection but not triggered directly. The fix was
+tested on single-NUMA and multi-NUMA GCE gVNIC VMs using both GQI and
+DQO queue formats.
+
+Fixes: d991666b7b69 ("gve: make IRQ handlers and page allocation NUMA aware")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Signed-off-by: Eugene Lee <eugenehlee@google.com>
+Signed-off-by: Joshua Washington <joshwash@google.com>
 ---
-Changelog:
-v2:
-- Split out the online-CPU IRQ affinity fix into patch 1 and drop
-  caching block->affinity_mask, using a shared helper under
-  cpus_read_lock() instead to avoid offline CPUs and stale masks across
-  CPU hotplug (Sashiko).
-- Track priv->num_xps_queues and update XPS mappings in
-  gve_queues_start() right after netif_set_real_num_tx_queues() succeeds
-  to handle partial failures and queue-count clamping on reset
-  (Sashiko).
-- Set initial real TX/RX queue counts before register_netdev() in
-  gve_probe() and split cleanup into a separate helper (Sashiko).
-- Document why default XPS mappings wrap within the local NUMA node
-  (Sashiko).
-- Link to v1: https://lore.kernel.org/netdev/20261203182305.3688004-1-joshwash@google.com/
----
+Changes in v2:
+- New patch split out from v1 to assign IRQ affinities only to online
+  CPUs under cpus_read_lock(), avoiding offline CPUs and stale cached
+  masks across CPU hotplug (Sashiko).
 
-Eugene Lee (2):
-  gve: Only assign IRQ affinity to online CPUs
-  gve: Move XPS configurations to preserve user settings
+ drivers/net/ethernet/google/gve/gve_main.c | 49 ++++++++++++++--------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
 
- drivers/net/ethernet/google/gve/gve.h       |   1 +
- drivers/net/ethernet/google/gve/gve_main.c  | 101 ++++++++++++++++----
- drivers/net/ethernet/google/gve/gve_utils.c |   4 -
- 3 files changed, 83 insertions(+), 23 deletions(-)
-
-
-base-commit: dab06e925883dfcb06fc13c0c5996c1288dac2d6
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 5156259232b2..2902988fd270 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -6,6 +6,7 @@
+ 
+ #include <linux/bitmap.h>
+ #include <linux/bpf.h>
++#include <linux/cpu.h>
+ #include <linux/cpumask.h>
+ #include <linux/etherdevice.h>
+ #include <linux/filter.h>
+@@ -502,12 +503,25 @@ static void gve_free_notify_blocks(struct gve_priv *priv)
+ 	priv->msix_vectors = NULL;
+ }
+ 
+-static const struct cpumask *gve_get_node_mask(struct gve_priv *priv)
++/* Caller must hold cpus_read_lock(). */
++static unsigned int gve_get_numa_cpu(struct gve_priv *priv, unsigned int idx)
+ {
+-	if (priv->numa_node == NUMA_NO_NODE)
+-		return cpu_all_mask;
++	const struct cpumask *node_mask;
++	unsigned int num_node_cpus = 0;
++	unsigned int cpu;
++
++	if (priv->numa_node != NUMA_NO_NODE) {
++		node_mask = cpumask_of_node(priv->numa_node);
++		num_node_cpus = cpumask_weight_and(node_mask, cpu_online_mask);
++	}
++
++	if (num_node_cpus)
++		cpu = cpumask_nth_and(idx % num_node_cpus, node_mask,
++				      cpu_online_mask);
+ 	else
+-		return cpumask_of_node(priv->numa_node);
++		cpu = cpumask_nth(idx % num_online_cpus(), cpu_online_mask);
++
++	return cpu;
+ }
+ 
+ static int gve_alloc_notify_blocks(struct gve_priv *priv)
+@@ -592,10 +606,8 @@ static void gve_teardown_notify_blocks(struct gve_priv *priv)
+ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ {
+ 	const struct gve_ctrl_ops *ops = priv->ctrl_ops;
+-	const struct cpumask *node_mask;
+-	unsigned int cur_cpu;
+-	int i;
+ 	int err;
++	int i;
+ 
+ 	/* Setup Management Vector */
+ 	err = ops->setup_mgmt_irq(priv);
+@@ -605,8 +617,6 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ 		return err;
+ 	}
+ 
+-	node_mask = gve_get_node_mask(priv);
+-	cur_cpu = cpumask_first(node_mask);
+ 	for (i = 0; i < priv->num_ntfy_blks; i++) {
+ 		struct gve_notify_block *block = &priv->ntfy_blocks[i];
+ 		int msix_idx = gve_ntfy_to_msix_idx(priv, i);
+@@ -624,17 +634,20 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ 		}
+ 		block->irq = priv->msix_vectors[msix_idx].vector;
+ 		block->irq_requested = true;
+-		irq_set_affinity_and_hint(block->irq,
+-					  cpumask_of(cur_cpu));
++	}
+ 
+-		cur_cpu = cpumask_next(cur_cpu, node_mask);
+-		/* Wrap once CPUs in the node have been exhausted, or when
+-		 * starting RX queue affinities. TX and RX queues of the same
+-		 * index share affinity.
+-		 */
+-		if (cur_cpu >= nr_cpu_ids || (i + 1) == priv->tx_cfg.max_queues)
+-			cur_cpu = cpumask_first(node_mask);
++	cpus_read_lock();
++	for (i = 0; i < priv->num_ntfy_blks; i++) {
++		unsigned int idx;
++		unsigned int cpu;
++
++		/* TX and RX queues of the same index share affinity. */
++		idx = i % (priv->num_ntfy_blks / 2);
++		cpu = gve_get_numa_cpu(priv, idx);
++		irq_set_affinity_and_hint(priv->ntfy_blocks[i].irq,
++					  cpumask_of(cpu));
+ 	}
++	cpus_read_unlock();
+ 	return 0;
+ 
+ abort:
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
