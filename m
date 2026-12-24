@@ -1,122 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107938;
-	b=bMU3nB5sVx4VIVnFmZrPnUDareNuXlRtcEKBYYCkze5Zx5reraX1fXtm4inyHgZUi5jO
-	 A3lmSSC7vuxlECEu6Zfl1zOAdSSXY7CiOOaWaAhTJ9KkiHxyPeka0LYmbe8gB6YBmvnK0
-	 /tlpXcnVtXCJ5fj2Qrml0YOgdC03s3McNP/He2s4jmludxR+PjSx4wjqXKgNfCdFw+dML
-	 tP6coYAZE337uRN1o8uprLknMTifQcRRo6ClnGXiJPYHiqaleT6b5XkEG63kEiaNZokmh
-	 Vs6LkapfHfIxAJdEbWLj0nZgJkGv0cM0IBoeHYfhvM1vsIhuBXyOQh5Vz8i9Y0urWSw==
+	t=1798108021;
+	b=1+Udsq9D6DCkZhfA1CEhDMJ3xQFVdK/VLcOozmMVziOWJrV1jGiIHmNHjkyQikqufEtP
+	 2bt+wpxQ9g1Wvd/sq5d90Ybx1/Ww6whDyRskodLqmN/67JaBad58C+WgBy2qzB1Yfbt/E
+	 yCa/I6X0AeWRsAVcZM9yHMY2UgSGKV9i0eBHlcb62Z1ICEECDvcKIT31HZjw0zuqY8ywQ
+	 XxwTWzlB2vBlf2WeXop5m6780Aj0DC/NaPB6hbO3pHYUNH21oXTMMHVaOwdhSGaIG0t7f
+	 RC2ToWrvpaNobtkWHvSTC60riDZbelP9eHBf1YoFZdACo5E72jEMklyY9D4cYe0qdQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108021;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-	b=k2drS67aQEwlx5FbuZeYR6NkeZv2idbxag9cPvDFvXAfP+l0yb4Oo9v5Cb9+JNUENP9K
-	 zGI/7LoVp2HB6FGS6Ck04/eVtU2fGK1vYBuxKUSccNpts/LC9/Gmk2d3wKl8vQuQ0V0zk
-	 0cQhhBNbWzlCrO0chhU4Dpj4nBT30+kSCB5GAtSpt+E77TZ9p89gLZaWkBuUna0b/01s+
-	 RwMv8ivfVzYAdwxGU5E22yA1ALwhMGJovFWps3fsTz6YNZuFLyaIDaJHzCpNunmxwAx0m
-	 q4A1/9tKAFnACJYN244AsWDOTxUaT0YkiKolveOev3SOfzvvapjVtn4GgmVfBW4KMJg==
+	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aZKFWJKYxE1mqQNHdOaalcaiWt6yKnIQ/zuRjXWb89I=;
+	b=OPe84nKjGSUTsypfoE6uOWeyn5lrXY/Hd61/reQtTToJINHrvQHMtN3ec8JzvVrGPRfR
+	 PXr7N1mFJubjqogowHr4YnybyyE+4+7vO5Od039mTsGlKPknvZBB2nuFGEcfyIoBz0EUY
+	 Sq5KXf1EIU50MimnCM5vpapWhczLDCpIe2CezLtviBFKSQuWrENVot9uGvoKeSnPGe6gQ
+	 iLv1esRzn9ZCkL8cfBxlr29kJTo1e8lGwEioRLJIzFHQkG0yths/NhXgAEvyXh7OpAzRc
+	 wcqx8jfua2RpCOFbOl8K/Ija8nhYm82O4CWL4Eg988gtGySfsRBl1nvUPZBVvAymRgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=anZ2dFvY;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWGdfjs+;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7906C606A320
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7906C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2713606A321
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2713606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=anZ2dFvY
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f720af013eso18398355ad.2
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:25:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWGdfjs+
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so22267645e9.3
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:27:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798107938; x=1798712738; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-        b=anZ2dFvYJoKRLrihG0xiQueidAJMua2920/+AInWMj5m7PGVPedRJB3cx8NKGWUm21
-         lvLguZF6RUYBt9s9rOls3966RlmEzhO6ApMBIZG4EYfRdwq/zmfQzjvQOg1Zo7VxDP48
-         z9ybuS5WBHTKTjS0Ph4BbyztpbwQUK6FaA79qV6x+NnVfsEA5ApFpo91BXpOtK5O98ek
-         NRWsU+TFe6Tvrwbp01C7P+oBRQjuhmwK0YplyjCWCINnT6iiyftXMHcFj6erU+mQS4lM
-         F5E3veThwHl09gFfK9tUYuN3L74YzAVCfiZP/P0EVEVnuipiDmIGb4b5jlqCo1Ch84dj
-         qKvA==
+        d=gmail.com; s=20260707; t=1798108019; x=1798712819; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aZKFWJKYxE1mqQNHdOaalcaiWt6yKnIQ/zuRjXWb89I=;
+        b=sWGdfjs+QvqXZqlfLu2sI7/ZH4q17MKmKIvUQRb2rjlIivtOK6YR06UkyAjbnzlVPw
+         nMAeqPt51hi2fqhr4oCZP8mFYy2W3PRv66bOkaaAyJnLQ2xQznQvYh8ZuUjsSclpwk/W
+         YXMWortql5S1XPNB1MmxOAvsoc2RoZFpqMCiaFQYK57H63JnMi3XLyxoSXtbH+kMVBEd
+         Pcyelph7ehHm3HaKxvW3lsupvrQuIQ+WhcPDskmeAqg90KzEDEjWxt0/vmYoFKgJMhW3
+         adnXOuCsCNu4ZLNIsDu1XQZCjO5Mi7VSapwHnBQrrA5CgrTN2N/o0sDlK73UaNkKn/wO
+         btGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798107938; x=1798712738;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-        b=aC6pL9HDkSPcfsBOj2imEOMDswy0Sx2BEie+OJOeOLPncb3yXll9mkC+rwhoz8rJMY
-         gGpJfkk3fJ30lESybJsIx2T5pweqDK01AkRHHsHSkJNze5mPCo7CEEmE/wIYEdr40QKn
-         8Kd2psLVN5+vNjPUGGp2WAFmS97XBqidDp/tAOIKPCd7Y+mU2P5ykCv8tzN50sSBtoqJ
-         18vFnlCmBM7z7jI/8ao3W5F1a7J4LACAkodxUjV8LU0YdxZ1FQZW3OclkDeGt6cTDR0j
-         586q1FgBnBLwiBJ32vpewMxNiq3y82j5tEDHYztINYnzeUsYC8ruj523KHB13Jpvg1xA
-         GEvQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7l+C7VmOXyw9LaxzjxwNKb2V1YWoIGDdoxDh1lmehzn6iLknMV7SwS5G0z+mIZ0ZBBag51cU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4/hhAtwSW+tc6lFJrWoj9avmNdqQJr+GZLhOUVUnIRbKnCegM
-	XGCyVO+g8GXQxXTP5OR5dlzXq49vPM9p86YRpy7NSdJNzLZySlyC7gu+
-X-Gm-Gg: AZFdTZdYwB5l5/WfQs67qDoOnn2gA+uZ2NRRrLcNYvR08EWwJwNFTP4RAnpJF2H+Vir
-	/9DBpwCs9iTUr3riOM6pko5LtyCsdtkZx231JCNEGN7T1l7OA7+RM9AlCUEzyFZJsYo+ZgrDO7v
-	kqB2hXFGpuF/m3Q2Cjf4ZULuefIjUrzQcWC4XBDb+7HxK6V7KYOZEBzDT6rfCYXg+d7Yd3hUxZK
-	yqooNgAXevkqMG951aI56E0Hl6Dqj+bsJ+lhrHmeWi4I7xLgBloUS8sdoDguXHrEsVIOIavk8or
-	vlTVKA/fNz4f+03zX8ChcwBww7FmMpHKrXa9dKB266wgt19a9yxtjpU2p1ixhw6XHURK+wjo8kQ
-	HJb6bpcuS4iMF8Ui0H3Fi/hHOtIM97hej5qyI0fmfNG4Xhp+YDqEZSDIMmRe4PWemE/xFbxgkiE
-	N7JxU4Rqdi9Dvc4b2ByA4un/MpaFxZZtMmzKfnxt9wN+rW+m9zoepTCfDtUUIMf9hWInNmf+ozf
-	OAhWJfCeHt8aVll2UsknBHSAY/wTB6nru5b6CBwVWlkttxYHxsfjhIkrFV2rYeIixV9qtaYW3Y3
-	RhQH7fZkX4NuBS3J0NYybtNtScZl34bW1AAu9vpx4s2dim4NOcwZY36o4/xLGF+XMBqnnkMNIKY
-	BYWs=
-X-Received: by 2002:a17:903:94b:b0:2f7:6f9a:34ea with SMTP id d9443c01a7336-2f77210e8ecmr64413175ad.14.1798107937280;
-        Thu, 24 Dec 2026 02:25:37 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm113540055ad.52.2026.12.24.02.25.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:25:36 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Chen Wang <unicorn_wang@outlook.com>,
-	Yao Zi <me@ziyao.cc>,
-	Thomas Gleixner <tglx@kernel.org>,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	sophgo@lists.linux.dev,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Chao Wei <chao.wei@sophgo.com>,
-	linux-kernel@vger.kernel.org,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
-Date: Thu, 24 Dec 2026 18:25:30 +0800
-Message-ID: <20261224102531.2999727-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
-References: 
+        d=1e100.net; s=20260707; t=1798108019; x=1798712819;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aZKFWJKYxE1mqQNHdOaalcaiWt6yKnIQ/zuRjXWb89I=;
+        b=bsdVmBAVPdKtJsYITxJh9Y433t/E1rc8ZozNz7toQRQZlbk0Pyim8Au3epagzCGs1b
+         TJOF2VfeuZmwSfujz+XvTuXHQyWB52tAISFCG3HdQal3Jh/BzGIzRR7ehe06/O/MEfs7
+         jp3zlbKxQgh7iH/uMu9/Rtc0lj0kondcqNPJIozxUCwuLR00hu5pOArTmWuXlD5quqGm
+         SZssUFNZ5SmKgk8Ws9niBN+aHH6hBdF9/bu5afbpendB53tQWSjJhfNBlHWxe0Jj2y4T
+         IU9k9Qdy0nH6utZA9U2OUNmrmxrTAVY7UmB7q9U6WB6WSmezoDqHVD5LQLHVc4YI6Poq
+         oDgw==
+X-Forwarded-Encrypted: i=1; AL+hErFkyx5KAJEqOACnRN1338SkhbbThjL+uJM7ZzH/I1GhLiLblGGqq++jtj4DlR/+CuVCtq32M3Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGo2rpCK18AjXNuow7wj20XDClogteYETB4SqxOivu6XnNkQTB9
+	q4mzoubSAncU7p8f7yxwBbRfEWUX8WRXjaWtX7ODHF8OjU4HZZn4/c0L
+X-Gm-Gg: AZFdTZczOwhTANRthU/PEgZqQyulCj3MkhqO4d6BztDIf9AmhlKBGMtxsJqgUXSzkdt
+	WOlVYe2arZc0MTA/6hXeHlidkKxaJ4ZdyntjoDZSlrD8EIdAXdKVeEC3h/aDdQREPwBV/GuVC41
+	LBABl8rM2w2HPGpHlPk/HwkBXygTbzAKpYc16eB2neFpy8tdMKCtiTgzjmkyVJLcKF2aCwRziZ0
+	hl1tOand5LWoSjJMeNzuf8zo0M3Cq3h1da64+rGGN4/wx2B4S7N/uUQeP2Dkmob10tlEmiIACMH
+	t4ZZOD2pWKvPhYzomL1OEkOFj5AO2fMSKVA0s76x+scM7eAeGFSpVBQAo+cjrqMNyvmLyDUijK5
+	mxG63Xw6yF5ee5apqQdNl5UZIRJaI1dkXFmrpy4DNJR/B0UrCRsEn5Un3tmQ4EssrQPqWUrMZXC
+	d0ThnUYJcaKVndzc6SWOke3RRrVW23FTU5nGBQ/N30mLPx6/ABP1EFO5cYd4goo/g5hM/PJOAHZ
+	jvPJK2Hg6a3OD4UpGxIArSyY1I81RbaX9uk/Ltf0I543NCs0tZ/GAzrJzJxaE9+Yh3f2FvF8EPM
+	BRW3vIiv/I7Em1nZHvG2xgYUsqMyn7CeuA8OqK0lLti4Wb0YCQW93AwEpbG2IXpVtGnEo5n/cIw
+	4/uEQmgS6evZS+gSpfkpZcu3HvR8vj9wh7qBqtQ==
+X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr146194105e9.21.1798108018987;
+        Thu, 24 Dec 2026 02:26:58 -0800 (PST)
+Received: from ?IPV6:2a00:23c7:df82:3001:f120:83fe:2c65:7247? ([2a00:23c7:df82:3001:f120:83fe:2c65:7247])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm29367773f8f.25.2026.12.24.02.26.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 02:26:57 -0800 (PST)
+From: Paul Durrant <xadimgnik@gmail.com>
+X-Google-Original-From: Paul Durrant <paul@xen.org>
+Message-ID: <cd3746d9-6dae-4559-b9b5-eb67866b5a5d@xen.org>
+Date: Thu, 24 Dec 2026 10:26:57 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -126,63 +94,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] MAINTAINERS: xen-netback: update maintainers
+To: chunjie.zhu@citrix.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: xen-devel@lists.xenproject.org, jgross@suse.com, jbeulich@aol.com,
+ sstabellini@kernel.org, wei.liu@kernel.org, linux-kernel@vger.kernel.org
+References: <20261224072918.146125-1-chunjie.zhu@citrix.com>
+Content-Language: en-US
+In-Reply-To: <20261224072918.146125-1-chunjie.zhu@citrix.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi,
-
-On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
-
-> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
-> > Allow each SG2042 PCIe host controller to specify its local NUMA node.
-> > 
-> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > ---
-> >  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
-> > --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > @@ -34,6 +34,10 @@ properties:
-> >  
-> >    msi-parent: true
-> >  
-> > +  numa-node-id:
+On 24/12/2026 07:29, chunjie.zhu@citrix.com wrote:
+> From: Chunjie Zhu <chunjie.zhu@citrix.com>
 > 
-> : true
+> Wei Liu and Paul Durrant are listed as maintainers of the Xen network
+> backend driver, but neither of them is active on it any more:
 > 
-> You do not need to redefine standard properties.
-
-It seems this was previously described in numa.txt,
-but that file appears to be completely gone now.
-
-However, of_numa.c still uses these attributes.
-
-$ rg numa-node-id | grep -v dts
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:    * "numa-node-id" property
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
-drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
-
-$ rg numa-node-id | grep binding
-
-Nothing
-
-Thanks,
-Han
-
+> - Wei Liu confirmed by private email that he no longer works on
+>    xen-netback and agreed to be removed.
 > 
-> Best regards,
-> Krzysztof
+> - Paul Durrant stated in his QEMU MAINTAINERS patch that he is no
+>    longer actively involved in the Xen Project:
+>    https://patchew.org/QEMU/20260224112215.83355-1-paul@xen.org/
 > 
+> Remove both from the XEN NETWORK BACKEND DRIVER entry and add them to
+> CREDITS for their work on the driver.
 > 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
+> Thank you both for maintaining xen-netback for so many years.
 > 
-
-Sent using hkml (https://github.com/sjp38/hackermail)
+> Juergen Gross, who has reviewed and fixed xen-netback patches for a
+> long time, agreed to take over as maintainer. Add myself as reviewer.
+> 
+> Link: https://lore.kernel.org/qemu-devel/20260224112215.83355-1-paul@xen.org/
+> Link: https://lore.kernel.org/xen-devel/73655b31-46ef-4492-aad0-11302e3c30d8@suse.com/
+> Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
+> ---
+> v2:
+> - Do not mark the entry Orphan; keep S: Supported (Jan).
+> - Add Juergen Gross as M: and myself as R: (Juergen).
+> 
+> v1: https://lore.kernel.org/netdev/20261223020640.119272-1-chunjie.zhu@citrix.com/
+> 
+>   CREDITS     | 8 ++++++++
+>   MAINTAINERS | 4 ++--
+>   2 files changed, 10 insertions(+), 2 deletions(-)
+> 
+Acked-by: Paul Durrant <paul@xen.org>
