@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798097371;
-	b=vCLzdRJM/E9e2W41AGtEWNhFKh6icgeJ5k8unWlUGwtqATqXdy11PVqjwmHuT1YbLyXP
-	 P/QN5ZX6kZRgRm0Z7SEw7t/v9xoJmee5/8QMCjTDFhb/cLa3Dh1xxDKGxOOb4mhjHi98m
-	 xEPclm2gwwWFQS0JTROERqksn/D5abbiue6hEJ7X8vWcP9ScSBj9FWOw5AtWKSwICmA2I
-	 ljo6ejcmWIHZFshHi+A15QSb1wTjTphlX7h2OMkPHB3MJtrquMKPvUdmzi9iLspfmLSyS
-	 m06gz1lLc0BNV+G8PZ2rIWLi4I8SwPq7OEJ0qbYfHFsfTNk5xueqaEKBcGXHrKS653g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097371;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fvNDUF/E4pspLBvCPXaUrXcOpz/FseMTZpNr1l7HzmQ=;
-	b=zBun61RrVCH48ATZofS+NoKBQR82OmAnJxYn92Xq8KSugawe9axp5AGvzv+mW5R9XfrH
-	 CbZXRTUHGVA2k02mtLpjYvg42l0oI+4S072ULEEKWFNjNTOeYfxOGDi8GiA2P59FkV/lh
-	 ZVk5CPVTSnpkDIsabC60xyk1UoLxhYQVMrVPcNexuU5qom6azaEWNGNEya6c8etdUdKhY
-	 QChfImUOCzaIZn/RO5kcXneqMI8MlEYuxChcxjb3HD3IkzPom7NkRDw+nLFQ/OxQHtOQ5
-	 /J8Yr8PEHbkOAx/CjI8q+J6FggtLpMP78Nir0kCBYj+dfHH/iIPUte3ZvnriVFkJJmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b="fV/pjksI";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.30
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013030.outbound.protection.outlook.com [40.107.201.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798097471;
+	b=sYF1cFhCjhSn6x3B6pbrc/iJxAB7w2SlIfb0CFyJMzNMdnZ4Du+oK1bhv+pmY/liYE2q
+	 ppEFKvqdYD/zul4sYW4RGJYnnjuv11lWq90x1s+TZtr5fBio8dicoCeMHKBxtBUSUkH9p
+	 gXF5dGrdQyVeulZlUwzTFf0CC1QB+W7t2QXh/4sJUJV6Hcy+eHLmBAle2qX4uKhYBLIZR
+	 zdXuQitkFTgdwydHVy+p0MPH8L5MFjahQMjTMq31pySmcyYvp0QKOf777CQKpi8RrZwB4
+	 ba38qQD8Ewt1cVrPQ6ZfL28Hcvp6EOqXTAD3jlP6oWFCD40cLup4oE8gacYw7b4gdSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097471;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ztbtA1QL0xCYgxPpWE0dZeFWEKwvV/EC6Le/LM9LkM4=;
+	b=SAvRHasNpodKwSHeSu44TH/8hnNNZ37Wazdro/ZaO4XB08gUof3TDlPTSE2131xus1nT
+	 6JrrFSIYKJoDELzMT2xvnfogAezCI2jYCcKZAw3j+r8MKhZILwsknpibaIwmw53XMMqqP
+	 7AkU41xmhu2lTwfMzcXg+DjKPTUe2Hjv9iyq51N2xru1Kclrvi4Xr9YJnWihejit3sxgw
+	 cQDZPogmK14QpFffLAfY3n6Y/4VVFJVr2BiIsg6NDAwGyPR2wTkFrR0EJN3XsQR+mLdAZ
+	 TCZEHEV31ULq6dSyHq8EpZPLe0/WuCGQg+jqTF40qGnADNoHZhmh1ETN2qVCxai/gFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="MRM/Lrbt";
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8061606A322;
-	Thu, 24 Dec 2026 07:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8061606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B57D606A327
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B57D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=fV/pjksI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M/QZQR53n0HunUHKV5hovesevVtp+GNDYXDZLmpiofO/qnugR1aYSqOuQttQBVlx7+IIG0T1AiNb6J3UymbYzTlDEamWCgWQec5H8tP/i4A3+5FCgOrvt/a1qVs7U3uMk8i4fh/DUHi21lMjVPY8PNH/48draQQKsbMkSe/m6tkT1IF/AXrpJ3osxDplYULaWQGmh8CgKV5NczYUYGEoJLkZMQtGXi19N4QYBWngbkpcylB3fpe1kRsl2ars5SenPjzkXNF0RrvNv5cF5SWlQue4RWTiB8XCwcmOMjhuArTk6FIkQD7YJfNrLEimxTz0/kT9pIzyQOJH53X1z33BLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fvNDUF/E4pspLBvCPXaUrXcOpz/FseMTZpNr1l7HzmQ=;
- b=bMSSw4tI9jxNmRYUO5Gw4zzZ59yInH7gbEzgqFIl+oBi3x13EaWFwTTdbzS2saZndhm4twLjKjjvlcXexaIWDmLAPqlkYNE8JTDWZFRZSYCAEeOe9Ik1+gKEMwNH21cRIc3W1JbSB028mEpa1JYfZzeRFlLncD/RBxptuCsBphn43y1q9sSND7YVxkolWBjSIgsskbStYyBQnUNJ4DrJMEAHXarmfRB69iZhRUDJiuGodB/RUspLCwhvvzpcvnfj0geRZpRuXhtV3UpM5kqPMAAjxYkDU75JcZNAHmJ1tD44scfgzVa+eESxCZSg7mYJjrKpe7+uliKxBvBUyP8MIQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fvNDUF/E4pspLBvCPXaUrXcOpz/FseMTZpNr1l7HzmQ=;
- b=fV/pjksICUATUK0O/Fhn1dQDC58mERQ7O6SmYXGlQt+WFxlC95gV1mLv5UXJBppaWBxMSpomDZE9hU7w1Z5DrtIp8IMnbrvEfq2iDvskyFaLQma5p2MwgsFpkuqzRoueNqbLWAejhT9H4m3ptzYlAOvCcUKo3VJS3Lk/VgR4bbY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6) by SJ0PR03MB6343.namprd03.prod.outlook.com
- (2603:10b6:a03:399::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
- 2026 07:29:27 +0000
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 07:29:27 +0000
-From: chunjie.zhu@citrix.com
-To: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: xen-devel@lists.xenproject.org,
-	jgross@suse.com,
-	jbeulich@aol.com,
-	sstabellini@kernel.org,
-	wei.liu@kernel.org,
-	paul@xen.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] MAINTAINERS: xen-netback: update maintainers
-Date: Thu, 24 Dec 2026 15:29:18 +0800
-Message-Id: <20261224072918.146125-1-chunjie.zhu@citrix.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI2P293CA0009.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:45::6) To LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MRM/Lrbt
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so2085463b3a.2
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:31:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798097470; x=1798702270; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ztbtA1QL0xCYgxPpWE0dZeFWEKwvV/EC6Le/LM9LkM4=;
+        b=MRM/LrbtHNPpmm3wzoecVC80ldSD9NM5UrhgH7LvRHfGC5wc1aXm9AhIYxED4Ct5he
+         FLeqWt1sOccASkb2Iy/4Zjd4hBZ83hPKDwTB8yaPIAH9lX661Zhrs8nbVrvIBuJVsD3M
+         W7stks3px+PS9+QiVd4/VS3BgeywQnFIXyAsJ259nZ1ZJLRZaxPvxX1OgQ4uDulT1R7v
+         7ZN5F1SVhUk3A8YG6YHsnJmHNKpY0itQOEkuWtu9RQJ5nvNMXWkniJymL3j/q1c3kcyp
+         QMuV1MysoqqYP3CJeH3oCHB7sFZKRuvAu3gLqvAuQnXNg3jFtPx9nt5iffFvHzFCbP2D
+         d3eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798097470; x=1798702270;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ztbtA1QL0xCYgxPpWE0dZeFWEKwvV/EC6Le/LM9LkM4=;
+        b=ypdE2F4BHny2pInGfoxQ0Z8cWVcNsBtPE2ySVSoWaHZrWjlaaV2NigyrASxIFtZ0YF
+         mJ8XHl9XxqgvRhHqFR1bYwAh6+hcEFwVbPkawJxrG08jhdS7ch1/vxsT4SLMhBKVr+s7
+         XHCAEhQ8k+nSlbSKdRviBVJo6yArorLEfqKj+lMVDUFtRfwdpwNwwvbePxBxIh+SojT1
+         JJXLUv3GbNZvpQ4XxddBIf7mZI+WZ5iyvPpHD1NKGJRmHrTD6H3skRvTU7xhqRwjUzTw
+         0HR5cvNQA8xwQkDNQPvsA8o2c8pRFlpW3hpBxAm2xnGmtas7aWnDcQFjVMbtwbwo2KFV
+         48lw==
+X-Forwarded-Encrypted: i=1; AL+hErFVutkHlp7fs6ZaNZ6MOkrkA22cpQx7/nJqM5k/d/QfX+AW4DcGODSvVYJAvSQjA2F5K4oumbg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEo6PV2gWGTiU7A7KV44JIyXeR5Gp1fr0ZjmnqGuimOdtotWz3o
+	El9Sed2qOtk6o67WseYpmBOKV6p/1IDK3hV4c3gr2rARBy8xKhDYd/OPM67i10yySJNW9Xa5rVW
+	iBcIASBI2zGf9U6sfj3FNLQ==
+X-Received: from pfux13.prod.google.com ([2002:a05:6a00:bcd:b0:8dc:c8f6:c5b4])
+ (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:da87:b0:2f7:5d3d:43af with SMTP id d9443c01a7336-2f77237aeb4mr74001725ad.12.1798097470236;
+ Wed, 23 Dec 2026 23:31:10 -0800 (PST)
+Date: Thu, 24 Dec 2026 07:30:49 +0000
+In-Reply-To: <20261224073101.757570-1-cchihchien@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,137 +78,234 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|SJ0PR03MB6343:EE_
-X-MS-Office365-Filtering-Correlation-Id: f979cfc9-bca8-4463-f322-08df618fa3fc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|7416014|376014|1800799024|23010399003|366016|18002099003|10067099003|261028144727099003|261026121527099003|261021121427099003|261026140227099003|261009223027099003|261102123227099003|261021123027099003|261022075727099003|261022105027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	wosJcIRxhPkU3xMDfqpLaCJw5bXcRoKWfN/LLscY+6dWITR9bK2M3wyDr5jX9BcOlZV6QQ+Q6SzMMaWT1qd9CQ090YDjvHwHk+ywYd6Mrd1EsPegSv/ulermauqQHvql2pJRoYXvVFJNLMs7S6bGAOi1PQ1pIXkUTkQ7uQEGuwaxiD0hQ0OHG0v3OgVXFTkkXR3dOFHXqrnMyJDmV1kTvnC+lch9hnNM7q2Atj+gOiQimMB23mknvw0hxKv8WnQ/+ORPCAgQ7/JQEL3Lr+D052mj3FDoQJIZ3k4sqX6KYYpuGoDvqCqiQrVaLepfPDgYTmruIaojSEc88FtW23KicvObfhreHMoSGrFOcs0k/3qVCNFBCZCcom6eaphEf5nbdcht1G/dyHKz4cUfCk3kAMY6DD+cn70cuDdAkIHy5sNsEEQfjC4Nf5TQcNNfPXffsKlM33VExPEFHwZ29OWfLZV4aajENdfQYUNeV6HoYrR4UriXDALAjqPFjGnME3gfp0PKBcKEBS9RkPpPKserJHX2qgTSQUZgQZWYaH6VtMLD0JRN4hZOaGH9y6BfnPQwvZJHlbkFdn/iEswdXNWqh0yUhE4PiW2Kr8u++BiCJpBKkKS8PtwKRBrUeFVO/Xtj
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(7416014)(376014)(1800799024)(23010399003)(366016)(18002099003)(10067099003)(261028144727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261022105027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?V1qLeD8mwl/nseVLN5S9EWuHsA9i4H5OBLF0RtkcJVI6aMhdGCvy/FgfkG9L?=
- =?us-ascii?Q?Oz2cZKDDw2xgiW52vkpZsS6g54rRviHZcA/jZU5gucxFCfdXCUL5Ds7G+omp?=
- =?us-ascii?Q?YDokE0bpHIE1xYXDgy6JoheNrJx4ooTxBk0utQL0BUWcc/OcIlW7FqUJYkSk?=
- =?us-ascii?Q?9PlhHql3h1W0YPYtMly9ZReDRbkahzqcE+PL+sU9elgCLQ9deaFakuJdkNQs?=
- =?us-ascii?Q?8ENaPSaXd/Jtn07zx6QarFyYwtdd02J6Lo2x2jNYBmH3h+X+vt9+PI3i80dh?=
- =?us-ascii?Q?qiKaKa1IyLe+fvYypnBZ8Ronk+aemB85Xt69ufJB00TFkJN3qkCRkuHjZCKM?=
- =?us-ascii?Q?79h/TWU4FW5X0AurjpUEmK67K42vAaRh22RYSq2mNlTkF3/QrOhPjdWTm2XC?=
- =?us-ascii?Q?iSkoMwGDbEbfAY91k5qXfmxQb5l67z39M0JTWhMfEJgk4uN0xh+80RNR/U+d?=
- =?us-ascii?Q?0hqcrHbxDGBwSYCYn2VWQ0wAk2XBFX5m0wKltaGvT+Amo0XyyHqUeaAOW/oN?=
- =?us-ascii?Q?HJcmjQDsQti3pV7fVh7Mp8tH6WBge6Gc26KeX4uv45wNC214Ql5dsvBRBvS3?=
- =?us-ascii?Q?iKUua6Qzt3iGyR58BwxrMAwcGEPVQXdA8HWhMs+gXPoGRm+DOjeFPqAkju90?=
- =?us-ascii?Q?XE7dFQe7ykmBu98F3dxfBCnmHw0p0vLGJ1eu5sOPGFrTSTHzLCPUhB+Tnk7d?=
- =?us-ascii?Q?piDFVi87vNZYDu95jQCBvWulWW8tdp9MSddlmX8NjuaRYHvJpbj2sNqJ60C7?=
- =?us-ascii?Q?StQIGgqemTlNaltL+4EZdfuVWq8tT8c8Rll5NWuFI0tjiT8gxobuqRRku4vJ?=
- =?us-ascii?Q?DwLnCIxoqohqJEvIgHQOhk9/R+M924YGP7cpoS/7Mg9aVFLhJLkQ05MIRBJB?=
- =?us-ascii?Q?9vENylngqk0uhPzDXGud/NHKcaAGkZ9rv2AWji1HAF6d5O5IffPucU9IWesE?=
- =?us-ascii?Q?gwV5UJvLY/4gbp2TUVyV0/RS7QkkY3fKnjH4QRk9WJMWdOQr/+srj4/w3qKQ?=
- =?us-ascii?Q?2mdTOBtJQDu6rbEErtIB64BNFD8Xlp4T9OW40yQnLG5yJnQhZD2NMpTYJyGP?=
- =?us-ascii?Q?hY7EOaNZrGiBOwA/ZTFPlTua1RM78L7bSOWVMJiySlA/TTiQs+xTad6cH8QY?=
- =?us-ascii?Q?eRPiv5c2QR1VOfy3tCtCYEoBANolPFQ10C3MX9aRDFnNt6kyjTVnYe4QHtSH?=
- =?us-ascii?Q?WUHqa3u1UrAvFCL+R6lzJsb4n/qQZeE4ljCrtAmI7qYyp2vrn1291t3mt3df?=
- =?us-ascii?Q?9hsGQYv5ILTMgOGNR63EKEiv3G2khHVUmorQhMKNyu7XLloXdhYsFEhWCsyn?=
- =?us-ascii?Q?GaDyBCe90CAuvrKHfw2R3j7mbTvy739A1R6KxGVJG4JffuSrbAixCU9TVP6O?=
- =?us-ascii?Q?ytgmFYO54xcL4jZ1RjjtAgGdcalfJhFVY9WDEoZSpmP1XjhQ4JoFy8dSnF/b?=
- =?us-ascii?Q?xOJmmHe4XFv14xIy18hGIoPGftJVPJXgpy3ShV+GpsDgwlGbCS6OxLybM4eu?=
- =?us-ascii?Q?1v4NbvCx1NHhWPUpVVCou0gL4YtuUD2pdS/OWgVOoLWL5q9rMwcmMMD0tDqg?=
- =?us-ascii?Q?QN/ZZFZ7ILvCD1mbHkP3k7b9KhXWcRcXs//Ku429s9R4+JqOr/aNzEoIKThP?=
- =?us-ascii?Q?dJ3R5IQBqx4/KXAnm0HzrZ6rXrVZx0G/q3mKATXNvMvMjcvYJvx3neriMmZB?=
- =?us-ascii?Q?snOHWM/BpHn+powLmOq/Mkl4pYo4NvaZyXlpnfCOFqtZx3SMnvTtILNJOfTE?=
- =?us-ascii?Q?1agel1/kEA=3D=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f979cfc9-bca8-4463-f322-08df618fa3fc
-X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 07:29:27.2523
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jlVa5cBPTK3f16EgjzNCUHC8bx9QqKgfq0IKD/0K2NFYi9BhpQ/xa7gz7fGGoOWQ9gAJ87wo5eyXbZDbc5a4Wg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR03MB6343
+Mime-Version: 1.0
+References: <20261224073101.757570-1-cchihchien@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261224073101.757570-3-cchihchien@google.com>
+Subject: [PATCH v2 2/9] PCI: Cache Device Capabilities 2 Register
+From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
+	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
+	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
+	"Chih-Chien(CC) Chien" <cchihchien@google.com>, Potnuri Bharat Teja <bharat@chelsio.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Chunjie Zhu <chunjie.zhu@citrix.com>
+From: Dongdong Liu <liudongdong3@huawei.com>
 
-Wei Liu and Paul Durrant are listed as maintainers of the Xen network
-backend driver, but neither of them is active on it any more:
+Add a new member called devcap2 in struct pci_dev for caching the PCIe
+Device Capabilities 2 register to avoid reading PCI_EXP_DEVCAP2 multiple
+times.
 
-- Wei Liu confirmed by private email that he no longer works on
-  xen-netback and agreed to be removed.
+Use pcie_capability_read_dword() when populating devcap2 (clearing it to
+0 on PCI_POSSIBLE_ERROR) so pre-v2 PCIe devices and error completions
+cleanly cache 0, and also populate pdev->devcap2 in
+quirk_intel_qat_vf_cap() for Intel 8086:0443 QAT VFs. Convert existing
+PCI_EXP_DEVCAP2 readers in drivers/pci/ (including pci_configure_ltr(),
+pci_enable_atomic_ops_to_root(), pci_configure_eetlp_prefix(),
+pci_configure_ari(), and get_rp_completer_type()) and cxgb4 to use the
+cached value.
 
-- Paul Durrant stated in his QEMU MAINTAINERS patch that he is no
-  longer actively involved in the Xen Project:
-  https://patchew.org/QEMU/20260224112215.83355-1-paul@xen.org/
-
-Remove both from the XEN NETWORK BACKEND DRIVER entry and add them to
-CREDITS for their work on the driver.
-
-Thank you both for maintaining xen-netback for so many years.
-
-Juergen Gross, who has reviewed and fixed xen-netback patches for a
-long time, agreed to take over as maintainer. Add myself as reviewer.
-
-Link: https://lore.kernel.org/qemu-devel/20260224112215.83355-1-paul@xen.org/
-Link: https://lore.kernel.org/xen-devel/73655b31-46ef-4492-aad0-11302e3c30d8@suse.com/
-Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
+Signed-off-by: Dongdong Liu <liudongdong3@huawei.com>
+[cchihchien: rebased onto pci/next, used pcie_capability_read_dword()
+ for v1 safety, populated devcap2 in quirk_intel_qat_vf_cap(), converted
+ additional callers (eetlp_prefix, ari, tph), dropped v11 Reviewed-by]
+Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
 ---
-v2:
-- Do not mark the entry Orphan; keep S: Supported (Jan).
-- Add Juergen Gross as M: and myself as R: (Juergen).
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c |  4 +---
+ drivers/pci/pci.c                               | 13 ++++---------
+ drivers/pci/pcie/aspm.c                         |  5 ++---
+ drivers/pci/probe.c                             |  9 +++++----
+ drivers/pci/quirks.c                            |  3 +++
+ drivers/pci/tph.c                               |  8 +-------
+ include/linux/pci.h                             |  1 +
+ 7 files changed, 17 insertions(+), 26 deletions(-)
 
-v1: https://lore.kernel.org/netdev/20261223020640.119272-1-chunjie.zhu@citrix.com/
-
- CREDITS     | 8 ++++++++
- MAINTAINERS | 4 ++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/CREDITS b/CREDITS
-index 226a71e45edc..e7b4a740c0f2 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -1116,6 +1116,10 @@ E: cider@speakeasy.org
- W: http://www.speakeasy.org/~cider/
- D: implemented kmod
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+index 1ced6df6eac8..a267e83393fc 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+@@ -6287,7 +6287,6 @@ static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
+ 		struct pci_dev *pbridge;
+ 		struct port_info *pi;
+ 		char name[IFNAMSIZ];
+-		u32 devcap2;
+ 		u16 flags;
  
-+N: Paul Durrant
-+E: paul@xen.org
-+D: Xen network backend driver (xen-netback) maintainer
-+
- N: Torsten Duwe
- E: Torsten.Duwe@informatik.uni-erlangen.de
- D: Part-time kernel hacker
-@@ -2496,6 +2500,10 @@ D: PCILynx patch to work with 1394a PHY and without local RAM
- S: (ask for current address)
- S: Germany
+ 		/* If we want to instantiate Virtual Functions, then our
+@@ -6297,10 +6296,9 @@ static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
+ 		 */
+ 		pbridge = pdev->bus->self;
+ 		pcie_capability_read_word(pbridge, PCI_EXP_FLAGS, &flags);
+-		pcie_capability_read_dword(pbridge, PCI_EXP_DEVCAP2, &devcap2);
  
-+N: Wei Liu
-+E: wei.liu@kernel.org
-+D: Xen network backend driver (xen-netback) maintainer
-+
- N: Christophe Lizzi
- E: lizzi@cnam.fr
- W: http://cedric.cnam.fr/personne/lizzi
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 479a7247f94b..87b516f6c438 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30636,8 +30636,8 @@ F:	arch/x86/platform/pvh/
- F:	arch/x86/xen/
+ 		if ((flags & PCI_EXP_FLAGS_VERS) < 2 ||
+-		    !(devcap2 & PCI_EXP_DEVCAP2_ARI)) {
++		    !(pbridge->devcap2 & PCI_EXP_DEVCAP2_ARI)) {
+ 			/* Our parent bridge does not support ARI so issue a
+ 			 * warning and skip instantiating the VFs.  They
+ 			 * won't be reachable.
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index d12a793ea856..14bd26a2827a 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3567,7 +3567,6 @@ void pci_free_cap_save_buffers(struct pci_dev *dev)
+  */
+ void pci_configure_ari(struct pci_dev *dev)
+ {
+-	u32 cap;
+ 	struct pci_dev *bridge;
  
- XEN NETWORK BACKEND DRIVER
--M:	Wei Liu <wei.liu@kernel.org>
--M:	Paul Durrant <paul@xen.org>
-+M:	Juergen Gross <jgross@suse.com>
-+R:	Chunjie Zhu <chunjie.zhu@citrix.com>
- L:	xen-devel@lists.xenproject.org (moderated for non-subscribers)
- L:	netdev@vger.kernel.org
- S:	Supported
+ 	if (pcie_ari_disabled || !pci_is_pcie(dev) || dev->devfn)
+@@ -3577,8 +3576,7 @@ void pci_configure_ari(struct pci_dev *dev)
+ 	if (!bridge)
+ 		return;
+ 
+-	pcie_capability_read_dword(bridge, PCI_EXP_DEVCAP2, &cap);
+-	if (!(cap & PCI_EXP_DEVCAP2_ARI))
++	if (!(bridge->devcap2 & PCI_EXP_DEVCAP2_ARI))
+ 		return;
+ 
+ 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ARI)) {
+@@ -3758,7 +3756,7 @@ void pci_acs_init(struct pci_dev *dev)
+ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
+ {
+ 	struct pci_dev *root, *bridge;
+-	u32 cap, ctl2;
++	u32 ctl2;
+ 
+ 	/*
+ 	 * Per PCIe r7.0, sec 7.5.3.16, the AtomicOp Requester Enable bit
+@@ -3803,8 +3801,7 @@ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
+ 		return -EINVAL;
+ 	}
+ 
+-	pcie_capability_read_dword(root, PCI_EXP_DEVCAP2, &cap);
+-	if ((cap & cap_mask) != cap_mask)
++	if ((root->devcap2 & cap_mask) != cap_mask)
+ 		return -EINVAL;
+ 
+ 	bridge = pci_upstream_bridge(dev);
+@@ -3820,9 +3817,7 @@ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
+ 
+ 		/* All switch ports need to route AtomicOps */
+ 		case PCI_EXP_TYPE_DOWNSTREAM:
+-			pcie_capability_read_dword(bridge, PCI_EXP_DEVCAP2,
+-						   &cap);
+-			if (!(cap & PCI_EXP_DEVCAP2_ATOMIC_ROUTE))
++			if (!(bridge->devcap2 & PCI_EXP_DEVCAP2_ATOMIC_ROUTE))
+ 				return -EINVAL;
+ 			break;
+ 		}
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index 0f7fb1f22771..f9896c0d4ec2 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -1297,13 +1297,12 @@ void pci_configure_ltr(struct pci_dev *pdev)
+ {
+ 	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
+ 	struct pci_dev *bridge;
+-	u32 cap, ctl;
++	u32 ctl;
+ 
+ 	if (!pci_is_pcie(pdev))
+ 		return;
+ 
+-	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &cap);
+-	if (!(cap & PCI_EXP_DEVCAP2_LTR))
++	if (!(pdev->devcap2 & PCI_EXP_DEVCAP2_LTR))
+ 		return;
+ 
+ 	pcie_capability_read_dword(pdev, PCI_EXP_DEVCTL2, &ctl);
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index f1c4621ee969..7b13d8599b76 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -1641,6 +1641,9 @@ void set_pcie_port_type(struct pci_dev *pdev)
+ 	if (PCI_POSSIBLE_ERROR(pdev->devcap))
+ 		pdev->devcap = 0;
+ 	pdev->pcie_mpss = FIELD_GET(PCI_EXP_DEVCAP_PAYLOAD, pdev->devcap);
++	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &pdev->devcap2);
++	if (PCI_POSSIBLE_ERROR(pdev->devcap2))
++		pdev->devcap2 = 0;
+ 
+ 	pcie_capability_read_dword(pdev, PCI_EXP_LNKCAP, &reg32);
+ 	if (reg32 & PCI_EXP_LNKCAP_DLLLARC)
+@@ -2482,18 +2485,16 @@ static void pci_configure_eetlp_prefix(struct pci_dev *dev)
+ 	struct pci_dev *bridge;
+ 	unsigned int eetlp_max;
+ 	int pcie_type;
+-	u32 cap;
+ 
+ 	if (!pci_is_pcie(dev))
+ 		return;
+ 
+-	pcie_capability_read_dword(dev, PCI_EXP_DEVCAP2, &cap);
+-	if (!(cap & PCI_EXP_DEVCAP2_EE_PREFIX))
++	if (!(dev->devcap2 & PCI_EXP_DEVCAP2_EE_PREFIX))
+ 		return;
+ 
+ 	pcie_type = pci_pcie_type(dev);
+ 
+-	eetlp_max = FIELD_GET(PCI_EXP_DEVCAP2_EE_PREFIX_MAX, cap);
++	eetlp_max = FIELD_GET(PCI_EXP_DEVCAP2_EE_PREFIX_MAX, dev->devcap2);
+ 	/* 00b means 4 */
+ 	eetlp_max = eetlp_max ?: 4;
+ 
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index c5b2d775aac2..bd9dcd89301e 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5748,6 +5748,9 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ 		if (PCI_POSSIBLE_ERROR(pdev->devcap))
+ 			pdev->devcap = 0;
+ 		pdev->pcie_mpss = pdev->devcap & PCI_EXP_DEVCAP_PAYLOAD;
++		pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &pdev->devcap2);
++		if (PCI_POSSIBLE_ERROR(pdev->devcap2))
++			pdev->devcap2 = 0;
+ 
+ 		pdev->cfg_size = PCI_CFG_SPACE_EXP_SIZE;
+ 		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
+diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
+index 4d064b86befc..8c5dec99f856 100644
+--- a/drivers/pci/tph.c
++++ b/drivers/pci/tph.c
+@@ -202,18 +202,12 @@ EXPORT_SYMBOL(pcie_tph_get_st_table_size);
+ static u8 get_rp_completer_type(struct pci_dev *pdev)
+ {
+ 	struct pci_dev *rp;
+-	u32 reg;
+-	int ret;
+ 
+ 	rp = pcie_find_root_port(pdev);
+ 	if (!rp)
+ 		return 0;
+ 
+-	ret = pcie_capability_read_dword(rp, PCI_EXP_DEVCAP2, &reg);
+-	if (ret)
+-		return 0;
+-
+-	return FIELD_GET(PCI_EXP_DEVCAP2_TPH_COMP_MASK, reg);
++	return FIELD_GET(PCI_EXP_DEVCAP2_TPH_COMP_MASK, rp->devcap2);
+ }
+ 
+ /* Write tag to ST table - Return 0 if OK, otherwise -errno */
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 84056ae02885..c6a5fa85b40a 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -382,6 +382,7 @@ struct pci_dev {
+ 	struct pci_dev  *rcec;          /* Associated RCEC device */
+ #endif
+ 	u32		devcap;		/* PCIe Device Capabilities */
++	u32		devcap2;	/* PCIe Device Capabilities 2 */
+ 	u16		rebar_cap;	/* Resizable BAR capability offset */
+ 	u8		pcie_cap;	/* PCIe capability offset */
+ 	u8		msi_cap;	/* MSI capability offset */
 -- 
-2.34.1
+2.98.0.rc2.307.g244b56dba8-goog
 
