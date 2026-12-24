@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114734;
-	b=J6ttSWKYouWwQHz4Q4Jc5b3mqC7uA+SdxvMA9c19LWkPD1hBq0dmQ8lwneuF2b/vE+cI
-	 aAPFogd/HwzffcsBEzyK14aWGz7A9c0e1wUkELacPzdjDdcVVVBtdYIAGluARdQYlbVWn
-	 BuaW5WaxFd9sONMeLE9QvuOMFEQFT/IkCmwmB3zTmvi+eDBFI1kJa7P9GhO/JLQZ22sGh
-	 ey/t96evOfO4sWBosvwsN5Zv5wijtaHXY5r1LrkRDidsVKvhEuWpr+mVG+M1v31ZQMCMv
-	 E39Yemt3sjq6sgxwJW2wFnBkE//OvlY/2AXuCgtDLt+H2Wh+G6TJSQSxMvtGWdwKZZg==
+	t=1798115222;
+	b=WeEzcjhBo/p9Oi9wYUSRo54+CEk3qFQEZ7TEFWlZpAmbyq2+WeHTCKroDTa915R1S4Yy
+	 Tlq66RwC6XguWdn83nFns3+Sgs9NFN1Nb8KnY5HU8nL1u2SE7xcPkmzo5xrN87j7tFaHI
+	 ZPrDYYpf0kIWwaryN8aWBmFCTHYva2jUluEjplvPQzeJOmHLnNGtKx+z/5xtQNQmcvbKT
+	 0YAH2oOF64vNzV8Tv48l14VHk4AqhUdm583TemxPc0z67bljsD3bdnID60FK4WzWToebe
+	 JTGmMnf1sb2BwNdQtHM1rd0QjQ9CMA7Aq/PUSUD+EiCIhVzSc72Na74t6SfNwwoF9Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114734;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=q2EUHXTP7lxcwv3ax816CIs5uvt/sc+AcWGBRYnxOro=;
-	b=oVqFecd2easqswvwEcjWs7rxJ01PxrvVjS7VD6jiJwXE4q/vIcvB++6vIhl/uLQRXLX3
-	 gwk2VrNgm4eFZPUpww6gY4M1tEYnDlQiSzZU0jexzVj1j/dvxD4I7OZje/xe3d8B3vOT1
-	 fS+bfMr5u88ptdpHiXFLnmna0LIJgBnzaA4GSetoKZ5KwdkFfYGvmZj7XVht/Bea5Pwai
-	 uw5fYvHkSCR+SwLFxDauA15TCQCn4JeNi/W536INa7YGQI7Fh0SL2iZPPhZwTFQkXLnCL
-	 crCC/I/Zdj3d9q5Y7fZKCQzQG9HD0wtmmGMruFy/krVN2XCjcgi4nJYzBd4gf6YZsxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115222;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=msAi/1cfpOZ3UB2WZjiz0rFAHnhNAYCM3HE2XmHfnVA=;
+	b=kHDL3c17CkU2eG5v5IT6uWh+C2fLf21niKwF+KC3rJdbW+98Ht4i3VzRIl1IA5VLb4BW
+	 fKFZf4KA0DyyWYJzOW0Ct8jYqIvlt0UK/IUBrDSinHTmsel9ZFvMlqsArkV9tmpSvkxwk
+	 5oi0K1a2xDzjBe4gvZQWuHS7oNSrXksxPuvHNjuUwBAsAX9HYSmr66b4Mqp4qZeiMjDVf
+	 pToRu1BYQxab6wFeEMr4ebSU6NIDkVlPNC35LsUuggJqwNXHTMKhnXdLBuTsCeu8uD6yx
+	 XxLl4VCEBp9JvOcxDz9Zw6ZsLdLgY4N48qwLay5JEWllg3VtOY2HKuv7LYamfgsDUBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pbaU5KMH;
-	arc=none smtp.remote-ip=203.205.221.209
-Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQynmEQG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BAA606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BAA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70C3606A320
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pbaU5KMH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798114729; bh=q2EUHXTP7lxcwv3ax816CIs5uvt/sc+AcWGBRYnxOro=;
-	h=From:To:Cc:Subject:In-Reply-To:References;
-	b=pbaU5KMHG6klfrnc9tCKYt6nZgVI0xMX5sTLLcTo+IK+biM1XKXkGoJP25AEMP6jU
-	 TVIs9eScNznMQa5PUtkpqL8BTGlaIS4gKHMQpuKBV8uFTwAPcRru9trGOi+n1MwFc8
-	 4XK5Dh4T5rISSB10ZoZWm3pQw3G5zLtyAWpWbdNM=
-Received: from [127.0.0.1] ([111.55.9.132])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 4AEB0C94; Thu, 24 Dec 2026 20:18:46 +0800
-X-QQ-mid: xmsmtpt1798114726t9ivrla5l
-Message-ID: <tencent_93B6ACF802DEFE8F38F9C90209FD4B207D05@qq.com>
-X-QQ-XMAILINFO: NbFUaWOoegP3e7c6EZD+tGK5xsjIHGQazhU4H9pOFhqMXll7EtHHjjswogAs6V
-	 d5uLG99lmM7TLisNyX61Du4vwmdVu0z6A9ylD+eRz2yN6GiOUAxwVVRvQvY+/MpF3JZCDduQbNhx
-	 euU6oSVP9oTnA9CRo5YbRuCJuLZNXlI96poHVITirPpdZGwxt7CDftjGrAuQC6GdvmKMyxeorTIQ
-	 M82hN3T1FGbat09zKeL1/pIwyKkfs/TyUEUC7NoxEz/iCHpqk9oh2I1H2Mm8YpOks25K2RRZyLdL
-	 /PUYkGutpDMeqtDG2fGqdQBKvh2LEntJArpiMC6HWQcG3F1VQ6vcgWzkLPw/vyuAU6C0ECAowWqS
-	 rsKzV+htFJEIDUhze5eIwfTXbciGNpX338BGCp5ddHP1TIvEB5Llad36ZUVhbDJwZxzgPgyVxTCL
-	 xxmNvejU/FzQYczkgz2UluRY31DEghNWxM2fFInnu+Ho4BG360VZ/SGgqE5F537ShjuVlALqJ8b5
-	 5AqK05xTBcM8x89vUud4jDdXeAZRVOJT8c6DmHCrvDaa5sv4qL91c6rBZZm+AOAMcCXn9fuW7NgC
-	 u8fsMb6FxlbDars1IZp+cpZ4eU/ePrLXmo9Nj0TWulTnpD0ndCcj9W4ojWlKRIydwroThPGdqnEE
-	 tLBFd90ljKF6BBM1BJeUjT5cfmAz3+PEGsfCsdyinkTqKAaPQUIoGwaU/GuWS/AF5Hn2fV4qq00w
-	 03kDl8CtRFXOzNnce5q9Rns13IR2F8hQtJC+b+Tdf0ieMLuEjhl3vNrjSR7AUblKzrhK006S/JJ3
-	 xhZWZXDX8js+OfTJgflQBy7YMFjwBIfp9sfPlZO9hbh4AodABZtsJY8FHW8h/b/vvYhUotO81dNB
-	 /BR7Gl0Bi+EbUpsCPBdginId2ipPE4c0+C7MOfiSXiRMBzd8JrpaZxjYe0PJPMtS188h7RrKIMoY
-	 po2ELCY4nNbpkQLWp+Or1PcNuLafpb+f8pAG3ytB9R/TSOxHradi4pYTxV1LBOZz4/9hHbbeKKQH
-	 aF8iSdcGHD9qIg/YFKuXwVkbA0N3M7xH7SFuGLAEP8ht8o7Aa4esKt6TwUWJm8GCfjuL4do1ocTe
-	 9oIX1C02+mp8I69Ms=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Hang Nan <2122295973@qq.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org,
- Mat Martineau <martineau@kernel.org>
-Subject: Re: [PATCH net v6 0/4] mptcp: token hash ordering, token 0 and
- recycled sockets
-In-Reply-To: <cb746273-a7e9-4b73-be62-4b699df7b570@kernel.org>
-References: <cb746273-a7e9-4b73-be62-4b699df7b570@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQynmEQG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE981F000DA;
+	Thu, 24 Dec 2026 12:27:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798115222;
+	bh=msAi/1cfpOZ3UB2WZjiz0rFAHnhNAYCM3HE2XmHfnVA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bQynmEQGU3Dk35m7q0hDJDKdXpFYSJjZmX1LOiGUyMX93DUhXZ58RC18NZ6ihM867
+	 UVTu9vkXFUbep8k6s2S0YT3axi9mdqf6+2k2WA+0rgc9yM44O2/FOIpUzpkxr8ORkj
+	 +0lgT+5Eog0A8RbXwlku5ymCTcT6mZAg5nUQ3eUt9oH8AY1EV8uV98k3AiNx1igWiP
+	 +EHXGzybrRRGx0jovrSWoFMO4zA27I7tzc9LpndrTnvDarJO+bKFpemkfXPAL2K6RP
+	 ivbN86P+LKE+DKGggMO/wiW3ff8Ku5PUts/JsjgPqaRUjupgyYH4hpkDeGeKtDiowp
+	 m5nOHPo0S8udQ==
+Subject: Re: [PATCH net v2 2/6] net: mctp: serial: reset rx position when
+ starting a frame
+From: netdev-bot+sashiko@kernel.org
+To: ndokutovich@gmail.com
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
+ kuba@kernel.org
+Date: Thu, 24 Dec 2026 12:27:01 +0000
+Message-ID: <179811522174.179043.7253031970662839507@kernel.org>
+In-Reply-To: <20261221182600.50250-3-ndokutovich@gmail.com>
+References: <20261221182600.50250-3-ndokutovich@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,41 +63,132 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Matt,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> see the In-Reply-To pointing to a different Message-ID than the
-> cover-letter ... (You might need to use another email address.)
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Confirmed, and thanks for spotting it.  The ids git-send-email generated
-for v6 (<20261223164811.81548-N-2122295973@qq.com>) are not in the lore
-archive at all, so the outgoing server rewrites Message-ID on the way
-out.  I won't send the series again through that setup: the next one
-goes out from Gmail (or from a send-as alias that keeps this address),
-and I will check the In-Reply-To on lore before calling it sent.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> While at all, someone else sent the same patch as your patch 1/4
+- [Medium] The `aborted_next` case in the new test
+  test_rx_delimiter_recovery() is described in the commit message as a…
+- [Low] The commit message understates how bad the original bug is.
 
-Yes, I saw Yang Wang's v2.  It converts the same two
-refcount_inc_not_zero() sites, but does not have the part that drops a
-socket that is no longer on the token chain after the reference is taken.
+--
 
-> Exceptionally, and because I didn't get any news from you for more than
-> a month, I imported your remaining patches from v5 on my side. I already
-> worked on a new version (keeping you as author for these 2 patches), and
-> I have a different fix for the new patch you added (taking into account
-> a gap on weakly ordered CPUs). Is it fine if I continue like that?
+net: mctp: serial: reset rx position when starting a frame
 
-Yes, please continue, and keeping me as author is fine.  I will stay out
-of the way and only review or answer questions.  Sorry again for the
-silence.
+This commit moves BYTE_FRAME handling to the top of mctp_serial_push().
+Any unescaped 0x7e outside STATE_TRAILER now aborts the current frame and
+restarts header parsing with rxpos = 1. It also drops the BYTE_FRAME
+handling from STATE_ERR and header case 0, and adds a KUnit test for a raw
+0x7e FCS byte, an aborted frame and repeated delimiters.
 
-> (Also, I think your 4/4 is wrong: the token 0 check is now in
-> mptcp_token_exists(), not in mptcp_token_get_sock() as in the v5.)
+> mctp_serial_push_header() and mctp_serial_push_trailer() enter STATE_ERR
+> without clearing rxpos when the version byte, the length byte, or the
+> closing delimiter is invalid. After STATE_ERR sees a BYTE_FRAME, rxpos
+> still holds a stale offset from the aborted frame. Resetting rxpos only
+> when STATE_IDLE falls through to STATE_HEADER is not enough: STATE_ERR
+> consumes the opening BYTE_FRAME of the next frame and leaves rxpos=0, so
+> header case 0 rejects the version byte; the next intact frame is dropped.
 
-You are right.  My v6 4/4 kept the v5 placement, while the lookup that
-can reach the half-initialised msk now goes through mptcp_token_exists(),
-so the check belongs there.  Your version is the one to take.
+[Severity: Low]
+Could the commit message describe the impact of the original bug more
+fully? The only concrete consequence it gives ("the next intact frame is
+dropped") describes the rejected alternative fix, not the baseline code.
 
-Cheers,
-Hang
+On the baseline code, one bad version, length or closing-flag byte seems
+to make the receiver drop almost every later frame. This happens whenever
+the peer sends its own opening and closing BYTE_FRAME for each frame, which
+is what mctp_serial_tx_work() does:
 
+  bad version byte: push_header() case 1 -> STATE_ERR, rxpos stays 1
+  bad length byte or trailer flag: STATE_ERR, rxpos stays 2
+  closing 0x7e: STATE_ERR -> STATE_IDLE, rxpos unchanged
+  next opening 0x7e: STATE_IDLE -> STATE_HEADER -> push_header()
+    case 1: 0x7e != MCTP_SERIAL_VERSION -> STATE_ERR
+    case 2: 0x7e > MCTP_SERIAL_FRAME_MTU -> STATE_ERR
+  the same thing repeats for every later frame
+
+rxpos is only reset after a successful header case 2 or a successful
+trailer, and this loop never reaches either one. mctp_serial_open() only
+sets rxstate.
+
+The parser can sometimes resync by chance when a raw FCS byte happens to
+be 0x7e. Otherwise rx stays stuck until the ldisc is re-attached.
+
+Would it help stable backporters if the message said that the original bug
+drops nearly all later frames after a single framing error?
+
+> diff --git a/drivers/net/mctp/mctp-serial.c b/drivers/net/mctp/mctp-serial.c
+> index 0ef28dd3c83b6..0cf6acf216bef 100644
+> --- a/drivers/net/mctp/mctp-serial.c
+> +++ b/drivers/net/mctp/mctp-serial.c
+
+[ ... ]
+
+> @@ -560,6 +567,43 @@ static void test_next_chunk_len(struct kunit *test)
+>  	KUNIT_FAIL_AND_ABORT(test, "Ran out of chunks");
+>  }
+>  
+> +static void test_rx_delimiter_recovery(struct kunit *test)
+> +{
+> +	static const u8 fcs_delimiter[] = {
+> +		BYTE_FRAME, MCTP_SERIAL_VERSION, 0x01, 0x44, 0x7e, 0x17
+> +	};
+> +	static const u8 aborted_next[] = {
+> +		BYTE_FRAME, 0x42, BYTE_FRAME, MCTP_SERIAL_VERSION
+> +	};
+
+[ ... ]
+
+> +	memset(&dev, 0, sizeof(dev));
+> +	dev.rxstate = STATE_IDLE;
+> +	for (i = 0; i < sizeof(aborted_next); i++)
+> +		mctp_serial_push(&dev, aborted_next[i]);
+> +	KUNIT_EXPECT_EQ(test, dev.rxstate, STATE_HEADER);
+> +	KUNIT_EXPECT_EQ(test, dev.rxpos, 2);
+
+[Severity: Medium]
+Does the aborted_next case also pass on the unpatched code? Here is
+{0x7e, 0x42, 0x7e, 0x01} traced through the baseline mctp_serial_push():
+
+  0x7e: STATE_IDLE -> STATE_HEADER, case 0, rxpos = 1
+  0x42: case 1 rejects it, STATE_ERR, rxpos stays 1
+  0x7e: STATE_ERR -> STATE_IDLE
+  0x01: STATE_IDLE -> STATE_HEADER, case 1 accepts the version byte
+        using the stale rxpos = 1, so rxpos = 2
+
+The baseline ends in STATE_HEADER with rxpos == 2, which is exactly what
+this test expects. An abort at the version byte happens to leave rxpos at
+the value the next frame needs, so this vector doesn't seem to exercise the
+stale rxpos bug.
+
+Would vectors like these tell the fix apart from the original code?
+
+  abort at the length byte: {0x7e, 0x01, 0xff, 0x7e, 0x01}
+    the baseline ends in STATE_DATA with rxlen = 1; the patched code
+    ends in STATE_HEADER with rxpos = 2
+
+  separate closing and opening flags after an abort:
+  {0x7e, 0x42, 0x7e, 0x7e, 0x01}
+    the baseline ends in STATE_ERR
+
+  an unescaped BYTE_FRAME in STATE_DATA or STATE_ESCAPE, which the
+  commit message also says is fixed
+
+Of the three sub-cases, only repeated_flags fails on the baseline.
+fcs_delimiter passes on both versions and only covers the STATE_TRAILER
+exemption.
+
+Later in the series, "net: mctp: serial: add KUnit tests for rx/tx
+handling" adds test_rx_delivery_and_truncated_trailer(), but it doesn't
+add any of these vectors. So at the end of the series, the new delimiter
+check in mctp_serial_push() still has no tests for these paths.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221182600.50250-1-ndokutovich%40gmail.com
