@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798117177;
-	b=xYns58KFZwexod1/mfrUZgEf3mdWzE30kc1QQGrQdoIfk05WHqcIpK5jAuswYmC7sH2Q
-	 sc1l1NE0b9EDyYW69dHk0n3+KpC8skdBuV/zPqSaynfUg1FkfVB/tqsz++m1UFZ6XYdC9
-	 4oYpXF5YRp5uWrocUa7Stn1tGY1Kku30qIdE35JiGpROsyIfLWQZbGKCgN0vVXKobfWBS
-	 iGI/0hKQqzmaUQcslw3Rn24G0CXLoyXGpdSI+Vgnfcjxa+TtiA5RugTD/9rEoGCc5NF5M
-	 gMrz77TOcoVtBQZehUfNvwD/GnefMW97FsIExIJqxxk6ZBFhgaCe72ye0FM7bVbdWQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117177;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
-	b=XmM1uh/IWIyUMEmqaRhKfR1IpXpgKfa1jb+rrthrO8YR5gEQESlk+eSmLvUCn7zeqrYJ
-	 4p3YwJWZulHcHH2uC9gHgypcUs+tquNcJkiJ6iwzQTG7CSr5CPj8SS2arFGAZWH3/Rw5T
-	 OCJ4UouajluBDB68W22IwB1Hbt35y6rW12TH8/8ArmJbd6v2p9Vxm69rc6IGC1gGEivo2
-	 DnG69g8mM6YK8Trm7lxwh3ydV8bAo3bO6famd5oQyZzXf07OyedCP4Pp0IdpnkGze2+3y
-	 +IYdCxdNtyj0tsxiU5899XAEbSteUu0d99pQkZn+I60NiJZzMf1dgUhAkeWv5u/RpQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P12WjTYW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798117339;
+	b=KdwexoqmmqvRJ3CFY+N6sJ4p0B4lgDEQ/fBeRXqXoIQ42xZN+h1NCUVlvDhN/Iqwwd2p
+	 zCmNwOt7fgAWC/C+0foP26DMUNMP1t/zjWN1iqXTN4fly3aZmiZ/HUyNS6BBVvKrgDZCB
+	 YDs7+6sis2E18OzOE81MeU05GYj5vnDYaJ9624KxCkvOYPFmcw9TD7l07un/QS3Kute0Y
+	 g7BHrr6ha4TzdgmMwAzJaC0KHT8gpt1/rD+tomMusgcybZp3kZrMJUgJUuUS1GFCSxeF5
+	 xXDHLOWvJ+YFzrSVXzEm90XUrBtQh+c42JAYnQZkuEAx79yCkbwg/Wdfx9aoRUGkNeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117339;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kD0gL63DIO3wS337h1B5jpJYbx5fu/8Ha/pUMClXefI=;
+	b=c0zUdXwNIr/Rysm8JbBpIYlUW/XNCbOlVLJkFjuWIQsMFqS/YKSWCO8eIAXDk6ih+OIc
+	 1FeIOnuliRwjjoKGz2PWdx42IGCQzfsZ/fIYWaVlyX+XKIAjPeEAx5K12aTjLkbYg602D
+	 YXZZimPdBT/Df59nQRUjJv8iL/3pf9Gf8lEvw0KUHx4f2Lm+S/+JkndEChQQc1INn0W6V
+	 vbsw/FhcBn6C3tNXTmXvsBX6iuxIRmSCFggwe6p0KroTS1NVxYMLcZJpcQBivIiVx8/TZ
+	 wKVcxhTolJxsDSjqhpolEtDGlXGi0fwDSi3qPUFMVwhfJoog/9LNASaMr/ktQCiMpig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AJLvAIPh;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FEF606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FEF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9B9606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P12WjTYW
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f76f7542edso20140685ad.1
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 04:59:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798117176; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lOESqgC0gR9jR9mCprNnliK/BuGZSIifsF0oqX8KSY86hi9JJsIqKtWnLvIyc5Mp37
-         IYHIunRp6LGB/a/FbnCgWUWrj1BX0w2wJPn/sbI1s8CbCmrXr6c4YGRPILbkJoKkg7ck
-         KVGlPKkbFPxe4zird2RF7Ni2fHweUM+5RStzKFDVv3mRmiWTKT7tQufpK8Rm3LBWNAK1
-         YAwjRfOl4shyfZKw5QhexM9JONj6FRHEgmP1ZdocHHeP7j8Q/HrmNO9Ga3qIooE9cNyL
-         M+X+QsDabLbIV7nvIJVb3SVrbQ+YlsGJsOGTWb2Cw3VmtRO1MITY5iSqi5Mi3MkXlj4I
-         eS5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
-        fh=wQv/7sHYS4EaDWiwvj/uzOJJNDE49ewZDs3i/8RtjMk=;
-        b=cy/e4alc5gywZfmj+ANpuWRrK3iToAsKvkJ8DvtpefTLCq1QbChkj+7lmj6ajspP1U
-         /B1PEnlEXFiipjlCajixdSHXjFCbAVwVyerctL/SzQ0dBgf8vPlsMmTMFskotwcywXYu
-         DV5QOQprSd1QjNqa9CJ0P6vY5t1OIq2dgSBeeZipJ/44qNBo0iWyp83WvD5q/B5zANLf
-         Egieez5QvJwCjRHaD0sTGHMrjvrZUlG+rZOF30PHu9LFv/TBc7lJN6GaZp7fwvbcUT9k
-         5Srq5kTghRH+FMYQ6w9qJm9DklY7Wd5pvvRxubGB6QVPmOwyNA+zgfDCZ6DM7281zSJR
-         s5RA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798117176; x=1798721976; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
-        b=P12WjTYWm37N9l41JxXgn42ii4qUXZ3LwePCLcvMoHE7zp070kK0YK61SITHxnX3OI
-         50w58nDH67mIFIYaFdG3at7q/12crh8N8BVd7xhIPA2+IXfv3qzj1JDsQPz/vX5NYEOw
-         d2dlFsBPVIlC63EWMkAoqEL8f6pfC40eYRfWk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117176; x=1798721976;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
-        b=dy+WHEthVHSLBkbKFhCdFUxl/IM27LyAVWGumqcAFFO65solRAY+JS1V7XRJVALbbT
-         rlw+hGzohsn5wvtgGiQj/wqhbfn3+s9bV1Sclt9oNKbwsSbrgMOVTFd0sCpKhH0GiRH4
-         dHo5oj51DtH4QAZOzVtJrXdOJv+mWR8YWHwNv/ZRZza0ktvFRux9IU+Bkz0C36TywnjF
-         p6i+vy+4REoAP4Vxx/3ioH/Qewmwh4cYXBXqMEbuvoLMdV9tVbbBE1j2ZorDfhoTpnci
-         wSmV1C1QjoEaz4/9gTnDLZENKz+KdBxrj741r6gW3XqGxfPVTrKO/NTyMzN2sNRazfY9
-         n3bQ==
-X-Forwarded-Encrypted: i=1; AL+hErHmFKgyQXfjp9Db1OmDGw/nT7zQ70X4Lm/Z2faJ3BD5LIM+4CFtHq7uApspiq7eXthQtkf0+sI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGZEg2547FHwJUDYhmaTCxrbZIeSkqou/kbHPAvpndMmbe+9KT
-	/yg5cNebcCVh5NduuJ179q9wlbiPuwt7bOfP2nn3hc+qbnDBB3qI8Wi/GkMeHU4jfqWdNM7+PAw
-	6EGvcLPI+uFJpfL/UsOYx7czoulrx3ZCuNX7dd9zr
-X-Gm-Gg: AZFdTZcfxhbjnqp/xpL2/oqyi1GkV6I/qaQOhhlOzyVbSKN4Aciof+cSrUTrtktRKJz
-	dHr7PxMJkL9A1CkDUCzbyYxZPb84zN1yfgX/boKRu2cJiXsPlIcmTHnTn816RcyqmIQKORc/q7/
-	NAjRZhUrSQn22vYZA+YmoYZqp6rls/UFV2hODAg9guAgogs3zNGE0E358mycrFJUn9X2OcBJDKc
-	iupAoAgc+GmKbXexpUSe/phKC3hNez17q4Z6mg+IYyX7ykN2t7TtEfE1CqQ97rlI7DaDWy6b9vn
-	cQ3KvAOBJR0g4HLgGCIKi1kxqM8s9c70MeOKjbVNjoaVTJqc2yy5v+UL58M0GMsThVfNHcUb1+H
-	9jAQMpNwMXKBfTqjKyufpc4CesYBxMPdt9h1mol7YVC0tQSY93Th24FKA03rfHWP+mi+1nbkwJf
-	YlX1o4Xd/w+RQ3pLrPQVJqA6SxhcerKJy0Vai7NBgBBgkYwo6QXzPwkoPF/brRz7Rv1TGg8l4KN
-	c0rxDHFgMRmcG7bOHoDi/4/WWwi0A==
-X-Received: by 2002:a17:903:46cb:b0:2f7:39e5:48d2 with SMTP id
- d9443c01a7336-2f7722f972bmr76340485ad.13.1798117175886; Thu, 24 Dec 2026
- 04:59:35 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AJLvAIPh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kD
+	0gL63DIO3wS337h1B5jpJYbx5fu/8Ha/pUMClXefI=; b=AJLvAIPhAMMW0d1p2i
+	5FIFcdmpOPXA/FlDRuh8nTDyE7yBmOxuiuLSp3mHK4w6TJQ/M+aCSCKFGRLEbCVO
+	/NpaKJzJN3rrq/KI34NtTjbAIy99+UuqYeMsc4LdovXFGb6uFPvhbpHiH7bFy+Yj
+	tn+05Cn2CJiAQyyqohOOmQpXw=
+Received: from colol4bi5.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAHC5WtFy1rkZ2hNg--.26293S2;
+	Thu, 24 Dec 2026 21:01:35 +0800 (CST)
+From: Binbin Deng <18983559317@163.com>
+To: anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	Binbin Deng <18983559317@163.com>
+Subject: [PATCH net v1] i40e: Take mac_filter_hash_lock in debugfs vsi dump
+Date: Thu, 24 Dec 2026 21:01:32 +0800
+Message-ID: <20261224130132.1681505-1-18983559317@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,55 +65,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221222319.9125-1-z2ad0nam@gmail.com> <20261224123309.28829-1-z2ad0nam@gmail.com>
-In-Reply-To: <20261224123309.28829-1-z2ad0nam@gmail.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Thu, 24 Dec 2026 07:59:24 -0500
-X-Gm-Features: Aa3M54qzdKblSi89O7or1__fzQXH0tc5VmehiVqaKsZKux5C7xS8IwrADfzCfp4
-Message-ID: <CAM0EoM=zo34We9+hrcKSwxTj+qoAZzyEeVusTYyqjRZTbyOaww@mail.gmail.com>
-Subject: Re: [PATCH net v3 0/3] net/sched, openvswitch: fix skb state after
- conntrack defragmentation
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Aaron Conole <aconole@ovn.org>, 
-	Eelco Chaudron <echaudron@ovn.org>, Ilya Maximets <i.maximets@ovn.org>, netdev@vger.kernel.org, 
-	dev@openvswitch.org, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
-	Paul Blakey <paulb@nvidia.com>, Yossi Kuperman <yossiku@nvidia.com>, 
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>, Aaron Conole <aconole@redhat.com>, 
-	Eelco Chaudron <echaudro@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgAHC5WtFy1rkZ2hNg--.26293S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF45uF15XF4UGF45Xw4kCrg_yoW8Cr4xpa
+	n8Wa45Wr1DXF18W3yqqa1UWF95CwnYga4Uua4fG3s8CFn8tF1ruayrKrW5ua4kArWkJrsF
+	qF4UAwn8Crs8Jw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pim9aDUUUUU=
+X-CM-SenderInfo: jprymmytvvmjmrxbiqqrwthudrp/xtbC-A8X+mstF69oXAAA3U
 
-On Thu, Dec 24, 2026 at 7:33=E2=80=AFAM Sanghyun Park <z2ad0nam@gmail.com> =
-wrote:
->
-> Hi Jamal,
->
-> Sashiko found two more problems in v3, and I could reproduce both.
->
+i40e_sync_vsi_filters() unlinks the MAC/VLAN filters to be removed from
+vsi->mac_filter_hash under mac_filter_hash_lock, chains them on a private
+list, and frees them after dropping the lock, once the AQ deletion has
+been issued.  i40e_dbg_dump_vsi_seid() walks the same hash with a plain
+hash_for_each() and no lock, so a "dump vsi" issued while filters are
+being removed can follow ->hlist.next into the private list and read
+filters that have already been freed.
 
-Give me time to take a closer look at both. I will get back to you
-(hopefully today or tomorrow)
+Take mac_filter_hash_lock around the walk, as every other reader of the
+hash does.
 
-cheers,
-jamal
-> 1/3: when act_ct queues the first fragment and the netfilter
-> PRE_ROUTING defrag hook completes the datagram, the skb keeps act_ct's
-> nf_skip_egress and skips the egress hook of the output device.
-> It could be fixed in inet_frag_reasm_prepare(), keeping the completing
-> skb's tc_at_ingress, nf_skip_egress and tc_depth across skb_morph()
-> for every user, or in act_ct, clearing them on the skb it hands to
-> defrag. Both work here. Which would you prefer?
->
-> 2/3: on ingress there is no check, so a first fragment from a tun
-> device can make mirred send the datagram out without an Ethernet
-> header. I'd save the length mirred would push (mac_len on ingress,
-> the network offset otherwise) and drop unless the reassembled skb has
-> a MAC header of that length, on both hooks, as the OVS patch does.
-> Does that sound ok?
->
-> pw-bot: cr
->
-> Thanks,
-> Sanghyun
+Fixes: 278e7d0b9d68 ("i40e: store MAC/VLAN filters in a hash with the MAC Address as key")
+Signed-off-by: Binbin Deng <18983559317@163.com>
+---
+ drivers/net/ethernet/intel/i40e/i40e_debugfs.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_debugfs.c b/drivers/net/ethernet/intel/i40e/i40e_debugfs.c
+index 0b52509cb14c..e3970a04bcd4 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_debugfs.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_debugfs.c
+@@ -92,12 +92,15 @@ static void i40e_dbg_dump_vsi_seid(struct i40e_pf *pf, int seid)
+ 		dev_info(&pf->pdev->dev, "    MAC address: %pM Port MAC: %pM\n",
+ 			 pf->hw.mac.addr,
+ 			 pf->hw.mac.port_addr);
++
++	spin_lock_bh(&vsi->mac_filter_hash_lock);
+ 	hash_for_each(vsi->mac_filter_hash, bkt, f, hlist) {
+ 		dev_info(&pf->pdev->dev,
+ 			 "    mac_filter_hash: %pM vid=%d, state %s\n",
+ 			 f->macaddr, f->vlan,
+ 			 i40e_filter_state_string[f->state]);
+ 	}
++	spin_unlock_bh(&vsi->mac_filter_hash_lock);
+ 	dev_info(&pf->pdev->dev, "    active_filters %u, promisc_threshold %u, overflow promisc %s\n",
+ 		 vsi->active_filters, vsi->promisc_threshold,
+ 		 (test_bit(__I40E_VSI_OVERFLOW_PROMISC, vsi->state) ?
+-- 
+2.43.0
+
