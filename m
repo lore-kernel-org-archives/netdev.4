@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145118;
-	b=gCGGCXlWZeTqiVD0Q2FCLehzfpIkmO7QyFw7BtpZvvs3oueAplkd7fxrEr5krjGGKKFI
-	 j41bYP538/ekgluPR3zimxhXrnRpEKF7bNC3tdbYJhE77idsHyfu6CRPAbMu5STc7kYIO
-	 qoIlI4/RP8SvrutlloyIEqQj+y/7WWQF4/66jevF/EX4ID9+eJ9rKNU/yjz0MCk++lMid
-	 yv8yKFjD26dolj0SHHjacJeelR6pBRA3gudy9mK+LzYE/x0mDSJvAHx9DBIi2e0TG978W
-	 ZKsIpVVG4zvnFYCBpzGj5CTjuJeIJ7e2x8aUuD4sSqnQKfyhbDh7aHYsmZ+NIyt9PBw==
+	t=1798145119;
+	b=GI50FbqoPPd0IlMnY2p8i23EAfKTLgPan6hwNfyDeN0hJZzwGoeGATVx5mUXTzQWuIMJ
+	 fVBHE9Egs4VwE4Jhhx4jwCENM34jSNaG980ya51ZsijEPY/d902L3jQHmlNvI6Des5HIw
+	 YAUryRR97akNS7j7zrGzFlqbOFNjeA3GwwTjEYM+jhHdiN+dgTxhueUbjTfLedD0C4w+S
+	 RC8UWjJ6TQp3nImOKEDizHCMyG9S9NiAQjJA8SIHJ/EWg3vBN+/1UAE9iYp6tF2bdPa0Z
+	 +J7c1r39PdMyDvQvdgsaPRjYii0RGVwiI9zx/IU3uIW7xt2sB5ArKKeMaMaf/+sdujg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145119;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MslYzo3DeDkIZ7WedXYbz6/mdpAs33NV9aabV/YyJPo=;
-	b=IKpkUDlfoekIG4gNEZYKgKGRW9iLNkJzBWOHzoZhz3n/vtrFPCfQ7dlKsi0cIB1MWtIP
-	 /5iye6PT8K4LIokDnOfxzil0Lg5KgK6b/1c4Drt99Bp2v2Nyp8QTDV4FO91n5OwkXOpcM
-	 FHXKRT3H56z9V30ug8+rLhdZOon+ZYK4rYpAXYkHVIFB+zk0vU7I73KdGD4f/UDHRloP/
-	 0HcClg7xh9Uz2YZ00jiyZB6Cu775GTZdwRsps8YPcwIyFtNa9jD+mbA8dVLoWMrYxBgwz
-	 fn5TPCqrjO5kKPhaObsHNLdn4838IAPqY/Ddd8d/QjtbG8LKaok1rMWrjfeQLwXG+mg==
+	bh=ZEuFe0ZKzl/Q2nd8S2jaBtzU9jUZASElM2cS0iOzhsg=;
+	b=YoW0ezzr4onVkfC0dhctZptX9+9AiTgP2zgD1ewgV7Y5gBh9K5s4tu+FvKNcVlFaJC5x
+	 qQ3nqYGxR7NR7zK+1ipE0tJi0iQiXpygmKPIj5sQ761MvyGykwmf/E5hiJZGY4wY0rbOV
+	 VpF/YygEIHoDDET97UrfSx8GOvdWOpqgRB+RMPN3QDFxbuhvAL4HOoBR8BfBuXDV11VpE
+	 nSrRwhTn/5evS9TA6cW/HKEdTeLPumgwccK26SpJW2RHZOiOttGGMSyRM2oioLE9o75fR
+	 ex49GTvPdKy7Eqcs8uh2TakL8SLZO9VrFgcr2uLcHDya+MyWu2HHe8UjcPAwSJCTolQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=pIrVlZXq;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="WHy/l2MS";
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1AD606A322
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 20:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1AD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B51606A324
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 20:45:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4B51606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=pIrVlZXq
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-924bb787515so26312206d6.1
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:45:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=WHy/l2MS
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-924bb787515so26312286d6.1
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:45:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798145116; x=1798749916; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1798145118; x=1798749918; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MslYzo3DeDkIZ7WedXYbz6/mdpAs33NV9aabV/YyJPo=;
-        b=pIrVlZXqaVlEtXbfIIn7A/v+SRhqgAujSH1UB+ojTf1DL2jeWk0zAf/my2xceIjd+A
-         5sDayxfH1UKe6+sQ8cPsP48Pw4va7j2ems6qgnlaF8OKNXVOlpgJ+dur6mn8wq6cVP2n
-         wKb6kBpXooNNHsE6rx3qYa06+b3h+pZnzgIjI=
+        bh=ZEuFe0ZKzl/Q2nd8S2jaBtzU9jUZASElM2cS0iOzhsg=;
+        b=WHy/l2MScLlYCohKFZ+nlsWOANdyES+AVaiL/lvDVy3ZImAbAADQA+8O6i2FiQT5RL
+         G3j8qqZEZRzoNSSVSYDm3pnCNSXj97hzNQoZVU6qU64tl8i2soRcZ54cZpuXQYEHxnD6
+         xjpR145O2qxPgxKoMw3OQGoeSno35k6PvrvHs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145116; x=1798749916;
+        d=1e100.net; s=20260707; t=1798145118; x=1798749918;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MslYzo3DeDkIZ7WedXYbz6/mdpAs33NV9aabV/YyJPo=;
-        b=dmVUnnYVLEBrNQl8Wh3cvvUNtTY3DEg3TxUxMsO9ycx7xzj9MYFf+s9LPyVYQhwQnG
-         RPLDZHNS2Zc0rbUn/6cupHszlaKphBX+nLquW/r2XV+jrvybHPC6TY+7+getgH1BBpcy
-         J0pz0HBYLH9PKkSDeQQpxiD6WgbLY5A2UVTjOtPHPyBwADeZGf4RI5Dcd6UiQIXwq6fU
-         KD7qftAxpJFsjJhJit6PnZnjX/Tzhd8OyNdrreaeO+l9tXVoz8pbSqgVEQVk7yZe+W++
-         IQZlMChggb5BHjd9rlb+jjYgqkeegW+M15FLYPvsiJ6JctNHbUMJn5CGLBvM/rn7+9UQ
-         Jz6w==
-X-Gm-Message-State: AB4q+uFlBX2lCglAgVIB+4CvOVBR9piEdwZKogeu6N24YO8pxAWRTk0q
-	6qM/iFUnshekhOmDJF8dr3VO0WbZx9zP8VxKJTj3Q8h8bejAxyEilBRaLE5xc5lRGgnoup9VMuC
-	Fm5vv9Q==
-X-Gm-Gg: AZFdTZe40uH7yQnf1671KCIpM0AAjx9tepYo2ITbmRwpE8xHINACSKjx7uUXqS2AP4D
-	rUD2v7EgB00afOFN4VpcclpB+eSNLjLpriHjJkVXfQObPc1HRJ/Fyh/6trdh7AVv7eCPRoi9BTj
-	SiWzuxzMGnw5ipY5oQDL35Xxv6pSFvRrg1e8tXJhPnAtBp/B4EjfaqV6wm9GhZNE2vhMRMX/WWs
-	OY+EJ74QzeGMY2yQSpiOXZDQv9wDgvrPk8KIgjg89Y+jAtfZs2qOHiJQYxiccrXv3WJs32rxtxv
-	328LJAjfRJwT6GWB3BNELzlYBE8Ks8S7IsGIuvt5kPuaKkudnrQDCCzvvnq7mJk4XQHGkntAdMZ
-	rytvHDBUkDy4q5sRtde1BWcEWH6HD16QURrP8aEEDUh5g+ugcyvoStmT9atom2+OIrVBymEvVf+
-	kTvDtOVyKX1pr4onUjFB/PiMDQDRK23dtgVW/XZ71MrDqapB595x0UXLRL0VJpFcFnAdVCQZYq/
-	kmIhwIZycZeW/z+MRixMeYMMmc8RMlthV4n0e5psdn7E7+QyVb8GqPEweJI9SnqGpI5dZ6esi8C
-	jseBrPcuA/TWgDuoNboDbPkCXocwzXYtDw+eMya4+aBygziVtvdUFT1HhoN97TJFIpmUd3atk/2
-	OppXH9cXKJoMn+0hiC76IpzFFX9yR/wJOFfp0y64oV91ctRyorNnTE6TNt4bkF2cyr7GEkxGeEU
-	HtJ5ffYN6LbygFVaF6PCN3QmXms5gW1tjwAFmNlKNsuw==
-X-Received: by 2002:ad4:5deb:0:b0:926:55a2:b9cd with SMTP id 6a1803df08f44-92655a2ba9cmr102069006d6.50.1798145116569;
-        Thu, 24 Dec 2026 12:45:16 -0800 (PST)
+        bh=ZEuFe0ZKzl/Q2nd8S2jaBtzU9jUZASElM2cS0iOzhsg=;
+        b=GRKwtIjZ5zLoHVhXgrR5eCStt1/ew99w5+vcOo1zZ45D7v3WhEytoFYFfXyP5LqvFT
+         77x9NCi/+bXFGJiTrCeWAQmd16SifYMcJgypI/lQEwM3Me6HTRibzeKZY+JEX0iDv9ZC
+         RLExngd7mJ749kdo10PoaswBr+R9K11yBPCl2VIW540re7cfZkEfY38De2l3NKOoOot/
+         NBsByJOWUx/FjNGGlHynWT9NP1sqMVvxjlfc7MvKW04/EXWEvYdnAU1hCjEUb6RV0dd4
+         Wd13fkRK0rl/tXOq+tPWd1CK1YBCdkYmcu2/Ji5obvXEb+3R6s0ipY2OHdeAcZ6IhUje
+         ogWg==
+X-Gm-Message-State: AB4q+uFrq2jC/xARC0x4bgklpobe3g3ddda68RFWqyZosCR7dhT8wH+9
+	X204ijiLf/JkDeRa8CLHAbr7INbCQ//Lw66yf3KyCExDAGb9meONBBUhZMzx9PGSQ8K3Giwalzv
+	5DmQjKg==
+X-Gm-Gg: AZFdTZfc5pm8DYWzQpPQQjCeT9jkkY6BuKubywy385yzCt7ry84C+yYKXIDfzqH3U4p
+	ckc8xm80NFKYcQwGFEWqae0pCoSchlWKCS7N2IXOyxdu6CwGH1bbxUknsbkmayXxd1h4iPrR6rY
+	JMtBJv9tzIjDuxE0Jvg001epejqwOQ0LGO839aIU/Avxck6fX0UyD6hashdTwu15X73A+8Cx5+C
+	bdFGJ0fPsIaUMgmZ2Oks2AuRaBM/UL1rQBQv5wT4ML+c2tEwUJFEC6LpUXXUGuiXtA2gNr2dU0D
+	YUnIevLgtnMDX55rfIye1npTrtuU1R8o/LfHanODut6y2uHmATW2Wb8++NYLW50YVqUtKSjhOev
+	uvx4Xz8Z5Tfp0QJwxMt91LbYf8PmHHwcKQyctbeR+4moYXza1B+eX9aKkmnmkkCoL9IipclCIIq
+	RRxVvXsNGzjkK7tvDpnMPymHzkAalPFz4gGwxzwP2R3pM3256NYeQCM54go4AkGZnetH2R921g/
+	YYlakLVrZ4I+7EjtF8acJkgM5aF1HNZ6v9IyhEOmd4+FyX35Y++xpKn2opYY+FtSUM6qivt+MSO
+	ZWkEUJu8i2l5bNHLdZMPzxx+vJ2XfD+9udywJ/42kqBiJzWShVoyCT7L0svGnC2IMrCYIZ2paD/
+	RjUXKb7kp5OL4PnEh8nIM7TBeuayDeyGNGIWo1iQhUy/q1pP9LKUL3QPjG2fDop8f0Av7NB87xE
+	ix2XCBCdS/QkXDFh9KACx8wUIGZ2qzZ4Dd189ngGpIBA==
+X-Received: by 2002:a05:6214:19cb:b0:921:33fd:c96c with SMTP id 6a1803df08f44-9249fc72118mr170988586d6.9.1798145117803;
+        Thu, 24 Dec 2026 12:45:17 -0800 (PST)
 Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm9567666d6.11.2026.12.24.12.45.15
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm9567666d6.11.2026.12.24.12.45.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:45:15 -0800 (PST)
+        Thu, 24 Dec 2026 12:45:17 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -91,12 +91,10 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Victor Nogueira <victor@mojatatu.com>,
 	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
 	stable@vger.kernel.org,
-	syzbot+00f5a4ef4bcb8f4d19f1@syzkaller.appspotmail.com,
-	Sashiko <sashiko-bot@kernel.org>,
-	Kyle Zeng <kylebot@openai.com>
-Subject: [PATCH net 1/2] net/sched: sch_sfq: serialise perturbation rehash with reset
-Date: Thu, 24 Dec 2026 15:44:56 -0500
-Message-ID: <SER-QDTR.v1.r0.20261224151213-1@mojatatu.com>
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net 2/2] net/sched: stop qdisc_tree_reduce_backlog() at a detached parent
+Date: Thu, 24 Dec 2026 15:44:57 -0500
+Message-ID: <SER-QDTR.v1.r0.20261224151213-2@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <SER-QDTR.v1.r0.20261224151213@mojatatu.com>
 References: <SER-QDTR.v1.r0.20261224151213@mojatatu.com>
@@ -116,90 +114,165 @@ in graft operations") as reported by Sashiko.
 
 The issue:
 Since commit 47e8dbb6e763 ("net/sched: do not reset queues in graft
-operations") a deleted or replaced qdisc tree keeps its packets until
-__qdisc_destroy() resets it, and that reset runs without the root lock. An
-sfq in that tree can still have its perturbation timer armed, so
-sfq_rehash() and sfq_reset() can run at the same time on the same slot
-lists, depth lists and flow ring, corrupting them and freeing skbs that are
-still in use.
+operations") a deleted or replaced qdisc tree keeps its packets until it
+is destroyed. In that window a child's timer, e.g. sfq_perturbation(), can
+still call qdisc_tree_reduce_backlog(). The parent lookup by handle then
+either finds nothing and hits the WARN_ON_ONCE(), or finds a new qdisc that
+reused the handle and reduces its counters by packets it never held.
 
 The Fix:
-The timer cannot rely on the root lock here, since the reset holds no root
-lock or a different one. Add a private lock taken around the rehash in
-sfq_perturbation() and around the dequeue/free loop in sfq_reset(). The
-timer still takes the root lock first, so the order is always root lock,
-then perturb_lock.
+Only walk up to a parent whose class leaf is still the child, and drop the
+WARN_ON_ONCE() since a missing parent is now expected. To keep live trees
+working with this check, qdisc_replace(), prio_tune() and multiq_tune() now
+purge a child before unlinking it from its class, as tbf_change() and
+ets_qdisc_change() already do. A missing parent or a classless parent stops
+the walk.
+
+The class lookup and leaf check now run at every level on every drop
+instead of only when the child becomes empty; classful lookups are O(1) or
+short hash walks, well below the existing qdisc_lookup_rcu() cost.
 
 Conditions to recreate the bug:
-Boot a KASAN kernel with panic_on_warn=1 and nohz=off. Create a dummy
-device, add a TBF root qdisc (rate 100kbit burst 4k limit 100m) and an SFQ
-child (perturb 1 flows 1024 divisor 1024 depth 127 limit 100000), queue
-40000 UDP datagrams across 1024 destination ports with sendmmsg(), then
-busy-wait on the same CPU so the 1s perturb timer expires around `tc qdisc
-del dev <dev> root`, and delete the root qdisc. This needs CAP_NET_ADMIN
+Use a KASAN kernel booted with panic_on_warn=1 and nohz=off, with the SFQ
+perturb timer reset locking fix applied so the reset UAF does not mask this
+window. Open 1024 NETLINK_ROUTE sockets subscribed to RTNLGRP_TC to widen
+the notification window in qdisc_graft(), then on four dummy devices add a
+TBF root (rate 100kbit burst 4k limit 100m) and an SFQ child (perturb 1
+flows 1024 divisor 1024 depth 127 limit 100000), queue 40000 UDP datagrams
+across 1024 destination ports, busy wait 150-350 ms pinned to one CPU per
+device, and delete the root qdisc. The SFQ perturb timer fires after the
+parent has been unlinked and before the child reset, reaching
+qdisc_tree_reduce_backlog() with the parent gone. This needs CAP_NET_ADMIN
 (root, or netns-local CAP_NET_ADMIN in a user namespace).
 
 Fixes: 47e8dbb6e763 ("net/sched: do not reset queues in graft operations")
-Reported-by: syzbot+00f5a4ef4bcb8f4d19f1@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=00f5a4ef4bcb8f4d19f1
+Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
 Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030042312.74363-1-kylebot%40openai.com
-Link: https://lore.kernel.org/netdev/cover.1795540952.git.kylebot@openai.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
 Link: https://lore.kernel.org/netdev/20261106161455.2412769-1-edumazet@kernel.org/
 Cc: stable@vger.kernel.org
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
- net/sched/sch_sfq.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ include/net/sch_generic.h |  2 +-
+ net/sched/sch_api.c       | 13 +++++++++----
+ net/sched/sch_multiq.c    | 11 +++++------
+ net/sched/sch_prio.c      |  6 +++---
+ 4 files changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
-index 8bbcfc9e85d9..62241d8b242c 100644
---- a/net/sched/sch_sfq.c
-+++ b/net/sched/sch_sfq.c
-@@ -134,6 +134,7 @@ struct sfq_sched_data {
- 	int		perturb_period;
- 	unsigned int	quantum;	/* Allotment per round: MUST BE >= MTU */
- 	struct timer_list perturb_timer;
-+	spinlock_t	perturb_lock;	/* serialises rehash and reset */
- 	struct Qdisc	*sch;
- };
+diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
+index 07fce017061f..484ae2a5b641 100644
+--- a/include/net/sch_generic.h
++++ b/include/net/sch_generic.h
+@@ -1392,9 +1392,9 @@ static inline struct Qdisc *qdisc_replace(struct Qdisc *sch, struct Qdisc *new,
  
-@@ -519,10 +520,14 @@ sfq_dequeue(struct Qdisc *sch)
- static void
- sfq_reset(struct Qdisc *sch)
+ 	sch_tree_lock(sch);
+ 	old = *pold;
+-	*pold = new;
+ 	if (old != NULL)
+ 		qdisc_purge_queue(old);
++	*pold = new;
+ 	sch_tree_unlock(sch);
+ 
+ 	return old;
+diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
+index c3ea91560b90..04245b53f11a 100644
+--- a/net/sched/sch_api.c
++++ b/net/sched/sch_api.c
+@@ -847,6 +847,7 @@ static int qdisc_alloc_handle(struct net_device *dev, u32 *handlep)
+ void qdisc_tree_reduce_backlog(struct Qdisc *sch, int n, int len)
  {
-+	struct sfq_sched_data *q = qdisc_priv(sch);
- 	struct sk_buff *skb;
+ 	const struct Qdisc_class_ops *cops;
++	struct Qdisc *child;
+ 	unsigned long cl;
+ 	u32 parentid;
+ 	bool notify;
+@@ -863,17 +864,21 @@ void qdisc_tree_reduce_backlog(struct Qdisc *sch, int n, int len)
+ 		/* Notify parent qdisc only if child qdisc becomes empty. */
+ 		notify = !sch->q.qlen;
+ 		/* TODO: perform the search on a per txq basis */
++		child = sch;
+ 		sch = qdisc_lookup_rcu(qdisc_dev(sch), TC_H_MAJ(parentid));
+-		if (sch == NULL) {
+-			WARN_ON_ONCE(parentid != TC_H_ROOT);
++		/* Stop if child was detached from its parent, e.g. its tree
++		 * was deleted or replaced but not yet destroyed.
++		 */
++		if (!sch || !sch->ops->cl_ops)
+ 			break;
+-		}
+ 		cops = sch->ops->cl_ops;
++		cl = cops->find(sch, parentid);
++		if (!cl || cops->leaf(sch, cl) != child)
++			break;
+ 		if (notify && cops->qlen_notify) {
+ 			/* Note that qlen_notify must be idempotent as it may get called
+ 			 * multiple times.
+ 			 */
+-			cl = cops->find(sch, parentid);
+ 			cops->qlen_notify(sch, cl);
+ 		}
+ 		WRITE_ONCE(sch->q.qlen, sch->q.qlen - n);
+diff --git a/net/sched/sch_multiq.c b/net/sched/sch_multiq.c
+index 66df30939aa5..dd2438ac6b5c 100644
+--- a/net/sched/sch_multiq.c
++++ b/net/sched/sch_multiq.c
+@@ -191,16 +191,16 @@ static int multiq_tune(struct Qdisc *sch, struct nlattr *opt,
+ 		return -ENOMEM;
  
-+	/* A detached sfq can be reset without its root lock held. */
-+	spin_lock_bh(&q->perturb_lock);
- 	while ((skb = sfq_dequeue(sch)) != NULL)
- 		rtnl_kfree_skbs(skb, skb);
-+	spin_unlock_bh(&q->perturb_lock);
- }
+ 	sch_tree_lock(sch);
+-	q->bands = qopt->bands;
+-	for (i = q->bands; i < q->max_bands; i++) {
++	for (i = qopt->bands; i < q->max_bands; i++) {
+ 		if (q->queues[i] != &noop_qdisc) {
+ 			struct Qdisc *child = q->queues[i];
  
- /*
-@@ -613,9 +618,11 @@ static void sfq_perturbation(struct timer_list *t)
- 	rcu_read_lock();
- 	root_lock = qdisc_lock(qdisc_root_sleeping(sch));
- 	spin_lock(root_lock);
-+	spin_lock(&q->perturb_lock);
- 	q->perturbation = nkey;
- 	if (!q->filter_list && q->tail)
- 		sfq_rehash(sch);
-+	spin_unlock(&q->perturb_lock);
- 	spin_unlock(root_lock);
+-			q->queues[i] = &noop_qdisc;
+ 			qdisc_purge_queue(child);
++			q->queues[i] = &noop_qdisc;
+ 			removed[n_removed++] = child;
+ 		}
+ 	}
++	q->bands = qopt->bands;
  
- 	/* q->perturb_period can change under us from
-@@ -787,6 +794,7 @@ static int sfq_init(struct Qdisc *sch, struct nlattr *opt,
- 	int err;
+ 	sch_tree_unlock(sch);
  
- 	q->sch = sch;
-+	spin_lock_init(&q->perturb_lock);
- 	timer_setup(&q->perturb_timer, sfq_perturbation, TIMER_DEFERRABLE);
+@@ -218,12 +218,11 @@ static int multiq_tune(struct Qdisc *sch, struct nlattr *opt,
+ 			if (child) {
+ 				sch_tree_lock(sch);
+ 				old = q->queues[i];
++				if (old != &noop_qdisc)
++					qdisc_purge_queue(old);
+ 				q->queues[i] = child;
+ 				if (child != &noop_qdisc)
+ 					qdisc_hash_add(child, true);
+-
+-				if (old != &noop_qdisc)
+-					qdisc_purge_queue(old);
+ 				sch_tree_unlock(sch);
+ 				qdisc_put(old);
+ 			}
+diff --git a/net/sched/sch_prio.c b/net/sched/sch_prio.c
+index 79437c587e7e..f4bfbf104bf5 100644
+--- a/net/sched/sch_prio.c
++++ b/net/sched/sch_prio.c
+@@ -207,12 +207,12 @@ static int prio_tune(struct Qdisc *sch, struct nlattr *opt,
  
- 	err = tcf_block_get(&q->block, &q->filter_list, sch, extack);
+ 	prio_offload(sch, qopt);
+ 	sch_tree_lock(sch);
++	for (i = qopt->bands; i < oldbands; i++)
++		qdisc_purge_queue(q->queues[i]);
++
+ 	q->bands = qopt->bands;
+ 	memcpy(q->prio2band, qopt->priomap, TC_PRIO_MAX+1);
+ 
+-	for (i = q->bands; i < oldbands; i++)
+-		qdisc_purge_queue(q->queues[i]);
+-
+ 	for (i = oldbands; i < q->bands; i++) {
+ 		q->queues[i] = queues[i];
+ 		if (q->queues[i] != &noop_qdisc)
 -- 
 2.43.0
 
