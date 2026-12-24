@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.67
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798121466;
-	b=3fDTXyLP0fBmAcTPL7jnMW9oUNF0wiEKYxCdOyNvh9lhlkGUhOAnsorXKIJT7x7Vr96M
-	 ltZAudDywVr6o4XnIKKLyY/FJHUIlkHRtxqyfNuVhEsvupTDZVmGX51BF/V6u8Tli9vuT
-	 kANwdO9dBDvUiyZezL4WGQQx3jUr5U0E5qtQSZnhkw8bo2j17gb/+Qae8vlG+sknHseRp
-	 Py83d2XEGnMf8K+vWQIlBQa7rmBFEv4HXiVH0WpR2tjGRHefoU/WtIIhhDYyPZPl4tLYM
-	 MEoq63soQWEyKdYjtuvqJlQGYRoC41s8ZSxOaaIHTjs+XEwXPqC33WI1qIYYP+SaY+w==
+	t=1798121645;
+	b=zZBowmkFc038ZDEO1mp/A4fVDMY1epuoonMuY6LJq6y1oC5bSqi/t+wqr00Q6zYI7yaa
+	 uabPMad8OOq5174NFO7gt22BRH0zjKSiOR00tE82dvIy6POGUTdVL+qdLiQnAwbaSeQSF
+	 EgWAhejcvpt/v5jgaWyrXBBVpD+zQD8DozWE8whk+ma7pdlT6kIyNvun8rhAJxBmwHBkC
+	 L9xnQi4eS/pWXlYvT0dY9aRQ406FXcEPOYYFvxmTA/z2fSAxMR/WPLTaNtL2tKho6EmOw
+	 EWSU8EvaEPaJ4jaco3UGoH+6AhDDFUM+zUI67ymZfayHy330E184UmJPkhnF5c0QUEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121466;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	b=vVnE4sj6RgIrR6H9ldZynb1d878Lk1N5sJwhZLfM/jLCUgqNeH7mR/cQNP9Rl1MGnrJ3
-	 VsPj3rVSNnWMpQtYlD63vXIGjnMbFNonWy6F1184lns9TtAPqALH4gAHMGHWtQsKAH+Vx
-	 EwjNOGFlbLsIZWZjvmMN3E91ZbqXN7exmUQN7ULLuXnbyWLukNyB2U8gUxoeHXskvAJqN
-	 eVssheQ+9DtkPJj6qMh7yYCUbx+s9sGAePYtSGPGJ7gh1n7y7YsCrAet/OrO+mJRmKHJP
-	 yAl3Mxw44mou+eGDybRmTcdNC8cx26wXz+98RXHWNEobYxUOpwRm4uo2I5+5kQ7TgbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=AyDHmDv8afjhYdsM5G10Cq3c38GvRCXNmoI67SR+rg0=;
+	b=sp+r+WxFJjwtiGninzr4OJvdEuRed/qLIQKjJxGqbMoF+7yXIpi/JBVJiDMzYSaUJGRh
+	 fcRoIQr2KUbxoQjgxvUzg7bnHQKab64LEcqvbr1Zsi+/yWngm/uBMjCiymXNb5Ly0AaTd
+	 hldcNPQiv7Y9BP5TkhG++FE+GuDN7ApVWjX6lwlDCjDIll+OYL+fs7Prd6IH4+vkBkTTu
+	 jiwD7CPnvCOBsFCl5jUWHaWlpBPTkhQ+IZ4/nceDfdX4nehopLAetXKOWscn1paA7GPYk
+	 ahKRbA/FyqoE3LoawXC61r3h5ZkcCxqipuZxOrrDXivqDChi7dkTRmHg/5S2eup/IjQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUqRafTf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCE606A31A;
-	Thu, 24 Dec 2026 14:11:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUqRafTf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798121465;
-	b=zG46UC2jYRcjAPY4qhSnYDKR+ZQy9aCX3DWW4RunKRjNQ3zpPCtAeXjErvsFWTo97cRz
-	 CK1HW7LvL5EI+KEgHxVkYyokyvKT2slpTYNPQNcyhYjUIbfBg16WhVAB4dM8zLkodGlhl
-	 aZG2NE8Rx/Huphba5SXJ1/t5Iy7D6Trq6Y+2WWc4agDCAoy1qTwOgvfCRNMHqmRMmmcAk
-	 LBOMDhkvBbCZMspbbU2Pyc+kXCuaX1ip7/34GAq1yh9R8/1Iq+rtDNWE9fGJ7JYDfXWBG
-	 6qAwwEfZHSTClzPdCseUxEHn5R18Tc4VBsCs3KWBZaiGRi//dDDN3jOiKlnKMbKAbWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798121465;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	b=ayfiiJN8AXylCyEXfZuE9MYxo7zGlKxpbc16pMAfeXb+/J5B4Zv7q2XsDfO2PEGGsV8X
-	 XhffzKpBp/hU/R0Pvits3muPoGdcygTJ4IDSey06Y2mP8TJIz7QhE1yp06s7BectPRzcv
-	 dpxsg9QQWY2gUuKNxzz93J3DRjwMtI1SR7WLxccqjWcE5WTF89dKQuqY6MEYBArOH3cr3
-	 mH43jEkxOUGF6syzGdGfuWbyGqlTLMgzJ2py4jCMVm2zpWLUTo4SQf+WFYZ6JmYT5BxQt
-	 iP8ofz0B/+uLYaTnNj65c3labsLgiEzTkxY9hww1l0YqXHTkcYwG5xA5LyIC8ak0hUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6JXO8qp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.67
+Received: from mail-ej1-f67.google.com (mail-ej1-f67.google.com [209.85.218.67])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 567651F000D9;
-	Thu, 24 Dec 2026 14:11:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798121465;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gUqRafTfbgSJzAghlsVM6W35ohAxysV7BcA0NhYgOPYApzDtC0DstT0KNJDhxbS/9
-	 bIJSmUSrVa+kTdhJXSK8/ZpIAF7WXWor0MuYKrfQRAkbNaQaaO7bR5AEaOw52JRRA0
-	 RZUywzdbkXx4xge00mtoGUs9nBQ0kYgmu5k7OGHL8I+yv8c/+4sryS7QVDc/vU3Ool
-	 BsR54b6sndzSSperWvkkDo1sm8dlrXGWhqXNxLECuEn2/9cPZ8wcVwce7vIbl3Ze0u
-	 MVKnYHLTwZ4EaqP9Ry2zhA0A7FRW8P2pFO9IwzJmllFObAXft2ZFmENIJ/Q5Hlj3VV
-	 syMRAga4zPIyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D818B5758A;
-	Thu, 24 Dec 2026 14:11:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 14:11:03 +0000
-Subject: [PATCH v2] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F670606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 14:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F670606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6JXO8qp
+Received: by mail-ej1-f67.google.com with SMTP id a640c23a62f3a-c5588e01920so479526466b.0
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:14:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798121644; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PYUnNEPpwGIDvCqQuEYKdwzaSluTLC1qItIJY9lZaJ+Ii2RlyjbXj1lQWfUR7DL7KB
+         NXgL/1w1SMAlf53Nvk9dgvh59SDEJKly7zkmfKrEjM2YUsYhjGXwZWyOrdIOyfx3AhSD
+         XjDsNYrsZiWmCEGP7YJAKfc2+QHZJ4N7Fkiu5KNJjzLliRKbjvUlrTcMuRwpXQHetIGP
+         7sbUWNaYUuKw+veU0rZ9l8H04zmqobtnL8M23LtyewoSntjnOC2U5TFlB+v3G4N6CNE9
+         kXX+MrrZYB9RGgfE8PDmAMHjGkIvDQvmNKVwRFsM4zAbyGzijem06hksMk7yFOT8SsW9
+         rKgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AyDHmDv8afjhYdsM5G10Cq3c38GvRCXNmoI67SR+rg0=;
+        fh=tg9Io4Gwf0mY3qxFv8GQ7oUkjojAC5r51xmi2v3zXkQ=;
+        b=su8x50IbvE8uqlUsNiqHl+bmTVNs0bSJvlPBt4RRd/yzTGigV6hIgscOwdrk8764WD
+         bdhxiEqkCiJh7LfEdn99paV2v3pWwK3tNBTpWZSA4Jsg+4ClaVY6hoRFg2l8N8z6A2d9
+         Uc3+KE9tfGnnSmvJ0+DWTjutHFHoBaGKbfrCbh7T91NY3KSoSKhGN1pzviaAnfiV62QL
+         5qe6mKF653i2ugbYHH5EgAtvLoW7eCjePrBrdDVNvLZbKgS1uIRwJflRwoPNprvBk4V6
+         a3vN9BTVzWHfkSiwJetiFfSxAQRFi0bRj3b7opZ+X/Q77+y6iHCRbHMiCc8d21uZVZcr
+         RfIw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798121644; x=1798726444; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AyDHmDv8afjhYdsM5G10Cq3c38GvRCXNmoI67SR+rg0=;
+        b=T6JXO8qpOa4axhElTdbh3UlxbGgg3yAELeBP1GeQKpDHgeCPBHtXi6T4dy+WgpeNm4
+         PbYBBULHsg5phOEEc+JRxlrbvV7W/pAOgdqjbjsBmacbwIo80jJBtwcG2E4e95Za66LF
+         cT9EExZTm5/F49R8qKFDDr+J6UtBPP1d4CD+MTNPYDhbI4/TZj+GMbDLawwYdlIk7PuJ
+         bmgzFPs4BuD2Stny+pQQvSyNkv1j+mGHEXuCJLgswESde1olBeCcrD3r/9MXyxPA6jQa
+         bvFSH/vxQKT4ea3bGheMtAJewpxSmpIfkLqZ/YRy/cC7asQc/KbV11/1fDNwf4rgnJhN
+         b0NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798121644; x=1798726444;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AyDHmDv8afjhYdsM5G10Cq3c38GvRCXNmoI67SR+rg0=;
+        b=Vhn5UGpjAxM7N1ToNkZg0GSFyFQMuYVZZqZxaf3dH5ecsLb+oI9rEKFxDK87saXaF3
+         X2xNTfIN2cF+CPyiDf7g3pnpVqf/eWzwE9qyZqwrrKeh8G3K8YWc77TV0kpu8Q3ymfMk
+         InjVuskFbQkSh97y/m3KgRV4vRKJu+ZsyGGdw8jeLqobRfLG8LGECwAhS/eTxruXaakL
+         4W3zNmghF6S++blXQHpioa6OS0JXnFADDzoYBwmhcyWiKmV+BSYQXF1fHgYtzK9WZ97S
+         rjHAR3V+J6nkx7AqwpaCXEUnHdMMJ14aKqzKqo+6gzsDANgQ9QIhZvOJFITw4qqECKxY
+         se7g==
+X-Forwarded-Encrypted: i=1; AL+hErF0ew92qd8ECUvUlmmF0mJm9yN+VbD9BKUb0/qR6MF11jc+zmBP7gswntdTdUbutJMLhLAlvpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXkcErpREl91BdEbG/2o9uyu8m2Oj1zH7C0zyGRXCPizPOSaYS
+	uPfnKwPCd3v6yzAyDH3aaOSQMibVxiiGiW3bhn48laj59gmdcD7l7A8b7c7C3jF7HB4cMNIv6vz
+	MTn0dn0YVXsW4vt98BjIXUAIXKISwTQM=
+X-Gm-Gg: AZFdTZcW6+UcgvVCfDSIK+6litOYRx/UUQhuNa9F03oeplezNMuDGuZQID7dTw83XeP
+	xoZ4aAMv664dMqmUZrZF1NEgjmsYxZUObzCyG7FkUQVXDXC+sZ/PmYHHIeHZHHM6w1Ld/5r1ADH
+	IZSut3yhFAPuflcBHQrquKCe7ZQSTZV8krXAyKtOOnsKnaVT3dvSFRq/dh2M5gjMoyp9W0cDaR1
+	OOQkZXBIZlqutzV1o7fqsAsJUGy0n4Ll+Ag1QINA9m1b3rQ/qfa3P2U/BZWrEzrJr3H2qKlAfXu
+	cuUY7sDiL/GH65G4804pzOPTktVTImyFm/8d7zNmOxC/N5fuVoitJESn1q/f8WiE0s/CjenTZh2
+	p5y7KctptD4xaTfg6jmKJLmAg9bEuahiAUK1BAGiy1317hUKbC/FzHZmqYQzoHzvfsh9zU17/FN
+	dJsA4xfB5KtBwRX0iqEOjsEJ6ZTLu765vh
+X-Received: by 2002:a17:907:d13:b0:c55:88ad:b5 with SMTP id
+ a640c23a62f3a-c59e1320a44mr676231566b.19.1798121643506; Thu, 24 Dec 2026
+ 06:14:03 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,121 +105,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr2K6dggtsSauvIdhMZSpHQzQdAAlh
- LsLeACXL3n//UUJJSZRt9OiEk0s3HcbmPNJuYDdk4DrjZXJjdXGFCBjl6IDji1GEI4BJQDqS0G
- 5rXOrUW3TmMjz58g+yh/LWDXkhr21G4Fl6NN8/E569/5cTBo0eLKVcdeiRu/vDbYkgu+ZUub6b
- Hypcl3XL6EhC/nSAAAA
-X-Change-ID: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798121464; l=3337;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=p4SeQG9bmowxMvB8OKOagJnV4t6u898Nw1i+qfzzqM8=;
- b=aKBnXbs1g1mHZrSJoncyUE8f+QIPjRAr5XnLL+wFv1QEEzkpTYj9qZUnvmRLAUlgdpm27fQD0
- Wnp0CY2/pHIAyzXZpAqX0OpL8PFMoxneAI/sFja3yxs8mcgUoYUPaf0
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com> <ay0l+bar8oBmrjYD@GRAPHRT>
+In-Reply-To: <ay0l+bar8oBmrjYD@GRAPHRT>
+From: Coia Prant <coiaprant@gmail.com>
+Date: Thu, 24 Dec 2026 22:13:52 +0800
+X-Gm-Features: Aa3M54rWcYEintMBkipw7kopDLlh4Q1hEWqkMtSGKX8EjLAWmRycR9NIDw0fSSk
+Message-ID: <CALj3r0gCXHh7z86+ujJrSdc=FuDmJgLgN7CYK05iCuvtiKH-gQ@mail.gmail.com>
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from PM_GENERIC_DOMAINS
+To: Marius Dinu <marius@psihoexpert.ro>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, linux-rockchip@lists.infradead.org, 
+	netdev@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, 
+	Eric Dumazet <edumazet@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Marius Dinu <marius@psihoexpert.ro> =E4=BA=8E2026=E5=B9=B412=E6=9C=8824=E6=
+=97=A5=E5=91=A8=E5=9B=9B 22:02=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Thu, 2026-12-24 19.27.37 ++0800, Shawn Lin wrote:
+> > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+> > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+> > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+> > PM_GENERIC_DOMAINS_OF.
+> >
+> > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends=
+ on
+> > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead=
+ of
+> > PSCI. All devices with power-domains then fail to attach to a domain an=
+d
+> > fail probe when CONFIG_MODULES=3Dn:
+> >
+> >   rockchip-rga ff920000.rga: ignoring dependency for device,
+> >   assuming no driver
+> >   ...
+> >   panfrost ffa30000.gpu: ignoring dependency for device,
+> >   assuming no driver
+> >
+> > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
+> > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returni=
+ng
+> > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
+> > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
+> > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS require=
+s.
+> >
+> > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds th=
+e
+> > glue driver, but it no longer forces genpd on. If the XPCS device is ne=
+ver
+> > instantiated the driver simply never probes; if it is probed without ge=
+npd,
+> > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
+> >
+> > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue=
+ driver")
+> > Reported-by: Marius Dinu <marius@psihoexpert.ro>
+> > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT=
+/
+> > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+> >
+> > ---
+> >
+> > Changes in v2:
+> > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instea=
+d of
+> >   adding a Kconfig dependency, a conditional select and an xpcs_rk_crea=
+te()
+> >   stub.
+> >
+> >  drivers/net/pcs/Kconfig | 1 -
+> >  1 file changed, 1 deletion(-)
+> >
+> > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> > index 108d47257bee..19ae5af2335a 100644
+> > --- a/drivers/net/pcs/Kconfig
+> > +++ b/drivers/net/pcs/Kconfig
+> > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+> >       tristate "Rockchip XPCS controller support"
+> >       depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+> >       select GENERIC_PHY
+> > -     select PM_GENERIC_DOMAINS if PM
+> >       help
+> >         Support for XPCS controller on Rockchip RK356x SoC.
+> >
+> > --
+> > 2.25.1
+>
+> Tested on RK3288 (Asus Tinkerboard S). This works too, but I don't agree =
+with
+> the dependecy. It forces RK3288 kernels to include a driver that will nev=
+er
+> be used.
+>
+> Marius
 
-hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-XOR-folds the four words of the address and hash_32() has no key, so a
-client that owns a /64 can pick source addresses with the same fold and
-put every one of them in the same one of the 256 buckets.
+Thanks for testing on RK3288.
 
-Entries are created for any client address that sends an RPC with a
-non-zero procedure, before export permission is known: rpc.mountd
-answers "no domain" and the negative entry stays for its ttl, 30
-minutes by default. Every lookup of a new address walks the bucket,
-and insertion walks it again under the cache-wide hash_lock.
+Agreed that RK3288 shouldn't build a driver it can never use. But for this
+regression fix I'd like to keep the change minimal: just drop the select,
+so we don't pull PM_GENERIC_DOMAINS into RK3288 configs.
 
-On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-for a new address took on average 14 us when the addresses were random
-and 689 us when they shared a fold.
+The "don't build PCS_XPCS_ROCKCHIP on RK3288" part needs a conditional
+select in DWMAC_ROCKCHIP plus a stub for xpcs_rk_create(), and that is a
+separate net-next patch rather than something to fold into the fix.
 
-Hash the whole address with siphash and a random key.
-
-The problem was found with an AI coding assistant (Claude, Anthropic)
-while auditing unkeyed hash tables in the kernel. The assistant also
-wrote the patch and this changelog and ran the measurements above. I
-have reviewed all of it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Found by reading the source with LLM assistance. The timings above are
-from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-timing comparison between patched and unpatched kernels.
----
-Changes in v2:
-- Disclose AI assistance in the changelog.
-- Reword the comment to describe the current behaviour (Eric Biggers).
-- Hash with siphash_4u32() over the four address words (Eric Biggers).
-- Link to v1: https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
----
- net/sunrpc/svcauth_unix.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-index a68fe44d1f62..dd259da7dcdf 100644
---- a/net/sunrpc/svcauth_unix.c
-+++ b/net/sunrpc/svcauth_unix.c
-@@ -11,6 +11,8 @@
- #include <linux/err.h>
- #include <linux/seq_file.h>
- #include <linux/hash.h>
-+#include <linux/net.h>
-+#include <linux/siphash.h>
- #include <linux/string.h>
- #include <linux/slab.h>
- #include <net/sock.h>
-@@ -117,9 +119,20 @@ static void ip_map_put(struct kref *kref)
- 	kfree_rcu(im, m_rcu);
- }
- 
-+static siphash_key_t ip_map_hash_key __read_mostly;
-+
-+/*
-+ * Hash the full address with a secret key so that a client controlling
-+ * a /64 cannot choose addresses that all land in the same bucket.
-+ */
- static inline int hash_ip6(const struct in6_addr *ip)
- {
--	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-+	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-+	return siphash_4u32((__force u32)ip->s6_addr32[0],
-+			    (__force u32)ip->s6_addr32[1],
-+			    (__force u32)ip->s6_addr32[2],
-+			    (__force u32)ip->s6_addr32[3],
-+			    &ip_map_hash_key) & (IP_HASHMAX - 1);
- }
- static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
- {
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+- Coia
