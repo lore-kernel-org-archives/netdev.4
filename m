@@ -1,82 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102088;
-	b=v6k+P7DV1JNKOlGzkQPRW+jr7Gb503l9ySgtnPpt+N8CaQsW6pZ3XuJNbM6aXfywmMaH
-	 tdhEDZ+NEW+lgflMzrNOHl71xy4b0fzpndzdU45Ok92pJ2UIFMDyHcySWFjc6JvoLHkX2
-	 jfb09Locwea2doppS7WJOuV3mLAFjmdyZw5UXnczi4F52afAaXw899sMKHRX7f8VPujSl
-	 b30E7oX7oMKVAS0GOr/hCt4S1ireInvX3H2K2VsAUZ16ScL9YaHFtSUjcFsaQ3uVIJq//
-	 N599k9ppYFAZdT3fJAjCtvJb0FA/mr6H6pWiuF0qKlZsVGblL8u3s6v2P8DxQUdUFag==
+	t=1798102155;
+	b=479YrL+RZYVsIlgfPRbIctqgZuIPYmY55S1GALEKDLl4kpJuva1D9Z9QlmJhKdc5c/vO
+	 VSIHJEu3TtoHZii4I+92DUJF6KWQ/qPZH/HENE/8jOnxMIWuXWhfj7nCJnpVq0AMCO0B2
+	 r9MXdpEC6ha9yiOp170aeLvWaYH1+84Q8q2StiBfQD5/2C9L63XG/bA7o2WD5Ejd6ZomJ
+	 XMnpM15i/olV9qES8p9sQaGpIbxrf8yvqq3XOXgNtTJ4OI/xegCzEEKDmb1Cpxh3ugl8c
+	 xjv4q1nr61UJ/RmP88g4pU5WxcGmTUl/W+xF0Ru+1uAFGk9sGyqX63UPhcZhGZSyMbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102088;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=od/pcMK4cXwIYCLlhkN05eUoOO7vDHMqjvysqrMZD8Q=;
-	b=VZtS2A40vPVnG9c/IYXPjPoW4IgVW7GcZMkq5QJx/+Uyza7CiolF3Rk9t855rtc8XsHF
-	 wVdznRSkvJA5YsER+v7QcbwpFUCTnehifvjdVjwO+KlWzHmPVvOho+fgWt5R5ZcPcQVPT
-	 8zhUMpglQyjLfpH7vLaH7LbruF/C6kGcjiJQeWwN7RWrTFCPGEZFLtMqxuzq3mluz/Sk9
-	 cWUDMGbX1HG3SIKXFo3hUu6ldCP6Mp7NwdpA41dj1HTt4ZvSSxhkCpfhM0/QGFrKRupKU
-	 wTR/003yC9e22HTEn5dJGlbGxf6xUmf0+1i4N7kcENQhvI2llWLLSuAr5TZ8vb3jIPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102155;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
+	b=rs4Zxx6HDOGXQGJp0FHRLA5HwMVlcKFV0DmSz+wo2nhgNQPa0BS35FG2Hh/rU0FAL3MT
+	 TNlXmVWMO+WI/Kz4hgYD3sz1SIRIIX+JAY2OEAf3VrkED3WQBQ5Z4D30x7JxNhJq/VDXx
+	 pReCubdd0YboRXGXV8fSyNT0ggKvne1j0NVUnQQAP1WPO28Yh2FHHCtxIs8MCWoitFItK
+	 gdD1LWsfn44tCLiJQtl8wBnC1b9NTYqtEQooHHZD71zg5vrpGqfDV5fb4y7J3DHC58yaF
+	 AoIylbKlOZjRaFom9aPJw7x6AgF6EQloOXiCF3TABCgATzWGRyCwy9TerBpCtZ5omLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=raNsXYmX;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=77KFr9UP;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ezzUkkWa;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XkNJoGvF;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EAD606A31A;
-	Thu, 24 Dec 2026 08:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50EAD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB79606A320
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 08:49:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB79606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=raNsXYmX;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=77KFr9UP
-From: Kurt Kanzenbach <kurt@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1798102085;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ezzUkkWa;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XkNJoGvF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798102153;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=od/pcMK4cXwIYCLlhkN05eUoOO7vDHMqjvysqrMZD8Q=;
-	b=raNsXYmXW7DrQeMAB7HwuxPeusWp/l4Py5F3NOo8fwaLwoX8GGmN3tOUVLGOXsBFbXahMX
-	6VLRDiPaiCAAR1ks7c7vPw+1kQQI/rx97w62vGECLSNZ1bkV1m31QWs6fzsumje2dW0MA/
-	a/w3aJhpQoASTh8c4nDBoxa20YwVw+iBDBxUEMTnkdWDacJyr9p0msX0PyPJHRRv3ZWvLp
-	4OQcZKFTo2+AcI78bwtjzIvP76EOJ+h0APhn9QO2sST3G8fYIfpRa3CUMu4CIiJuAT8vw+
-	FnGyEpKOCl4Ktu1BNKgiau3Ca54mrd++SEnsTr2QEpBxiW4D3GwFTR8DnS2vbw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1798102085;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=od/pcMK4cXwIYCLlhkN05eUoOO7vDHMqjvysqrMZD8Q=;
-	b=77KFr9UPvRLm4vKh7PgkY4mGz1ByFrj/5XWuOQNRrB9l5bBLGu4IQttOc8fofEZA+UiU/t
-	DWndHmjC40q1lcDw==
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet
- <edumazet@kernel.org>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
- <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav
- Fomichev <sdf@fomichev.me>, Song Yoong Siang <yoong.siang.song@intel.com>,
- Mohd Faizal Abdul Rahim <faizal.abdul.rahim@intel.com>, Ong Boon Leong
- <boon.leong.ong@intel.com>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Nicolai Buchwitz <nb@tipi-net.de>,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net-next v4 2/2] net: stmmac: Stop Tx queue when
- (en|dis)abling XSK pools
-In-Reply-To: <03a6c55e-1447-4a3b-8cce-f676958c4720@bootlin.com>
-References: <20261022-stmmac_xsk_crashes-v4-0-15c0c750bb96@linutronix.de>
- <20261022-stmmac_xsk_crashes-v4-2-15c0c750bb96@linutronix.de>
- <03a6c55e-1447-4a3b-8cce-f676958c4720@bootlin.com>
-Date: Thu, 24 Dec 2026 09:48:04 +0100
-Message-ID: <87ecb7t67v.fsf@jax.kurt.home>
+	bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
+	b=ezzUkkWajwOwcV8cLsJZxL3SISuyVpJQ5VS0GhziQaZNO6BYgK+1eMYC09iD6pZOATQKd3
+	ybCu7t895yLPj1FqidyZNe5ix5IHf8PV24xWQkJyW376qNPWUwH7wtMp+VDwV8TfPmmELM
+	6A9OX87WbmD1uOCRz6wegD/PcahUm6Y=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-382-9xvwog30MMydxKwPZuxb1Q-1; Thu, 24 Dec 2026 08:49:11 +0000
+X-MC-Unique: 9xvwog30MMydxKwPZuxb1Q-1
+X-Mimecast-MFC-AGG-ID: 9xvwog30MMydxKwPZuxb1Q_1798102150
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4f13c7a5a3bso1404681f8f.3
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 00:49:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798102150; x=1798706950; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
+        b=XkNJoGvFjeh5o/2PbiGKFPy/GQ2kz+QLX8tDAwtcU6KkkTvGsdgbF3tkILJ+UK3Hpg
+         q6G8/9U9G1UPSlyUpKNHEBzwdvd1miqwC7WTmQppxe+YjSo4dP1ahTNuHXXVVQBrUDUc
+         19O2n6k0BCoX+/w24SGSHUZCTqr2SmnUVPjJKQQSMf7TET2TKXnB9BeHRSG01CXYd8C8
+         AgAiV9LpD8woZYe5y+6eixGiAjl4gbkrkVlGq7er32medDM7MKPGrE86ftfOkmDENinV
+         kyd6um6aIYAAq/F5NhpUEov+Z2gNZyGS0uevTdyW//Yio3BawDp4wQnbIz15z4LqCGXu
+         Jz4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798102150; x=1798706950;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
+        b=ZwijZYcK8Ia6OlQ06lH3Qm82h8wXk1fOGtZcqk/X+8K0BoI/sSHk3SV4gK8PjVeHbL
+         sA4+1RB1mTIBMFmyQhD7etGIUMf9aG6EhKgcUGqUalQn9NP9wIKS8vmAMmnpTImVINLI
+         ZbROKRTkB1gu4rqNMphDo7+fCbyPG3a/Ea8M9+hvVhPOt6KnDrIz/tKByAD7u12jXOqJ
+         37PbAr2RpdAzdTVTxjL11XiGlN/1ErfBFIBxwKW+N7AJdjSdNhsB8lw1ywZLDVZICAC2
+         dJ5vZOfTO+kHJCp/YlcEqMLc2U5haw6T1D51fxCbzRs8RDHugxU0u6kvcBFbw0qQbKhY
+         I/3w==
+X-Forwarded-Encrypted: i=1; AL+hErHqn17JX51R8fH0f6IV8NlJm5lv3yjlqYdXprUv5ZNeMV4zL36KkgW6RAuNv22uhJb2P8LFvVI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLUlJn+9lbHXZZx2gnamdBLvb1vudNYFvADlp76fzvDhyGD8Rg
+	XU/eBhMcdMwg7YFg55zAR+sgOH8Sx2OPtl51HNuY64vSfVCCCbxxVf4lSRu8fSmSjVJHEB1fLw4
+	q4NZ9knTAS7LDIZsOqkQBChAY/ryVrz+hP1RR+0X1Y2CwPA1yLJcZLmkcFA==
+X-Gm-Gg: AZFdTZfftdKqr+N2eexjUJ3bnwD4EUf8MCaOp5vf4qiHfOL3GTOOnZ+vMxBzWCEW7A5
+	nxzgklMcuqN1rnwxsfoy8pekiZ6nj4S/FtN1n5bXX21xN9H0r1F9yJAB+FjCpmn+7cc7OtGUIfb
+	y5XbxlTbVkWTIO8CoszNnnPQIfaxyQ+yEzzWxO9BTzzOzOmtsXiX/7+rMO6CweukbnqgDv2uFQM
+	fW8BE43z6707ZvgIw7ff6kj0UkSxXSAMUaUGCxSRt5ZUrH+H6ZKebUOsU/90BgGWZr9Lo1kHuxn
+	rtQpB7CDoT/tviIDCSGUXuDdVJL+a+UNff7jErvjL3fVTsWUsSyZPebOC8uhwwzU8xBmjSgt6cT
+	UkR4ou8d/mjXp2l3i6mXI5Xgw61w+m5dMteDbjq/kWUV/JUpKNByo2Q==
+X-Received: by 2002:adf:e012:0:10b0:4ef:7165:3d52 with SMTP id ffacd0b85a97d-4effb7a703emr10152794f8f.2.1798102150180;
+        Thu, 24 Dec 2026 00:49:10 -0800 (PST)
+X-Received: by 2002:adf:e012:0:10b0:4ef:7165:3d52 with SMTP id ffacd0b85a97d-4effb7a703emr10152760f8f.2.1798102149623;
+        Thu, 24 Dec 2026 00:49:09 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm9937266f8f.35.2026.12.24.00.49.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:49:09 -0800 (PST)
+Date: Thu, 24 Dec 2026 03:49:06 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: xmei5@asu.edu, jasowangio@gmail.com, eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com, netdev@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+	co%2Bf9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
+ virtio_net_hdr_tnl_to_skb()
+Message-ID: <20261224034811-mutt-send-email-mst@kernel.org>
+References: <20261223190548.3010183-1-xmei5@asu.edu>
+ <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,74 +118,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha512; protocol="application/pgp-signature"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+On Thu, Dec 24, 2026 at 07:05:49AM +0000, Jiaming Fan wrote:
+> dup MST's patch:
+> 
+> https://lore.kernel.org/all/dfcede18b8d54519bf586b8e5099e89ec63bf014%2E1792668082%2Egit%2Emst%40redhat%2Ecom/
 
-Hi Maxime,
 
-On Wed Dec 23 2026, Maxime Chevallier wrote:
-> On 10/22/26 09:01, Kurt Kanzenbach wrote:
->> When enabling or disabling XSK pools in parallel to Tx traffic, kernel
->> crashes occur. For VLAN tagged frames that happens in stmmac_xmit() ->
->> dwmac4_set_vlan_tag() and for normal frames in stmmac_xmit() ->
->> dwmac4_set_addr(). Both of these functions access the Tx DMA descriptors.
->>=20
->> The XDP pool (en|dis)ablement frees and reallocates the Tx DMA resources:
->>=20
->>  stmmac_disable_tx_queue:
->>    __free_dma_tx_desc_resources
->>=20
->>  stmmac_enable_tx_queue:
->>    __alloc_dma_tx_desc_resources
->>    __init_dma_tx_desc_rings
->>=20
->> NAPI is disabled during that allocation window, but the Tx queue is not
->> stopped. Therefore, add the stopping of the Tx queue during the enabling
->> and disabling of XSK pools.
->>=20
->> The issue can be easily reproduced by:
->>=20
->>  1. Run iperf
->>  2. Run application which opens an AF_XDP/ZC socket
->>=20
->> Also add a dedicated queue check for the XDP Tx paths.
->
-> I've been able to reproduce the issue.
+Hmm good point. Patches 4 / 5 in that series got stuck but I think I should
+just repost this one separately.
 
-Great :).
 
->
-> Patch 1/2 of this series has been re-sent by Wen Yang, do you plan to
-> resping this one with the sashiko issues addressed ?
 
-I do get some hardware (imx93) in January and wanted to see if this is
-still an issue with v7.4. If yes, I'm going to respin.
-
-Thanks,
-Kurt
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJHBAEBCgAxFiEEvLm/ssjDfdPf21mSwZPR8qpGc4IFAmss3EQTHGt1cnRAbGlu
-dXRyb25peC5kZQAKCRDBk9HyqkZzgtfBD/0fGdU8ZeYaR5f5/Y4WlfaY7ye30uf8
-Rfy7x4K5xd7VeQvn99jXi/2YAgvMfJCIuBF9R3kOaHOLGz8uj9/NaokutUjsYkJY
-j/BR1FlVbVv3tc/xnIEGWF1HwtaE+y4qRCsn+PzpAZ1xNfSD++A/+9E9fakjs8nC
-U8RLy1v956hCrZGcn7L2OIYiI259kff5AGoYgfB+JdEVk238IB6fCdQGKI7ByA4D
-5Pk5i6Kap6qoXUj3lEjQmG+ij39JlmMLpbDkeP10XsPp68ZtRUBoxBmAHYW6chng
-L/gCsaJMNR/xqmxNHxX75S/+T6xgUArtsXMXx25qY3lbJjBjaSq6ic4XIIj2hQYJ
-aYO7Ztk8VxGyDCvT4KJw5y/ZnFe1UhtzFNq6slc2kq7EFPeBFAe+meLrqLBd2rqk
-68MOoAAUIzVv6u9c8VLCXzF8uyjgLLwT8S0uQh27sjqH/0qdRfDn/qKKL1AXLKbr
-iXL2ZyGM1MuQ4VkqPVg4yv1SVN2Gqndf24w1SGxEHMYn/v+2oejrmHUdoISAXW1m
-GNTor3rBaDHmB1MGUD4H4lu8i3Ha3CorsT8X8HF4PmluP2Vr1eF89SyIqukCosoA
-N4gBxFrWUeT3MRlfE6Xd4genBm8+4BIF2ilFN/nvV2uC1KmpxvL5+HQg5QrV5uUV
-/QmxMRyhTsGjDg==
-=MQcP
------END PGP SIGNATURE-----
---=-=-=--
+> > inner_nh is never bounded against the frame directly.  It is bounded
+> > through inner_th, which it must not exceed, and inner_th is csum_start,
+> > which __virtio_net_hdr_to_skb() -> skb_partial_csum_set() checks against
+> > skb_headlen().
+> >
+> > That chain breaks because the two ends read csum_start in different byte
+> > orders: here with the caller's @little_endian, but the parsing below is
+> > called with a hard-coded little_endian = true.  On a big-endian tun
+> > device the two differ, nothing constrains inner_nh, and
+> >
+> > 	iphdr = (struct iphdr *)(skb->data + inner_nh);
+> >
+> > reads up to ~64K past skb->data.
+> >
+> > The tunnel offsets beside csum_start in the same header are __le16, and
+> > the UDP tunnel GSO features are above bit 63, so a legacy mixed-endian
+> > virtio device cannot negotiate them in the first place.  Little endian is
+> > the only consistent reading here.
+> >
+> >   BUG: KASAN: slab-out-of-bounds in virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
+> >   Read of size 1 at addr ffff8880218a3ec0 by task exploit/198
+> >   CPU: 1 UID: 1000 PID: 198 Comm: exploit Not tainted 7.4.0-rc5 #32
+> >   Call Trace:
+> >    dump_stack_lvl (lib/dump_stack.c:94)
+> >    print_report (mm/kasan/report.c:378)
+> >    kasan_report (mm/kasan/report.c:595)
+> >    virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
+> >    tun_get_user (drivers/net/tun_vnet.h:203 drivers/net/tun.c:1972)
+> >    tun_chr_write_iter (drivers/net/tun.c:2143)
+> >    vfs_write (fs/read_write.c:667)
+> >    ksys_write (fs/read_write.c:719)
+> >    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> >   The buggy address is located 7872 bytes to the right of
+> >    allocated 8192-byte region [ffff8880218a0000, ffff8880218a2000)
+> >
+> > Cc: stable@vger.kernel.org
+> > Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+> > Reported-by: co+f9eeccae9ffdde11@bugs.sh
+> > Signed-off-by: Xiang Mei <xmei5@asu.edu>
+> > ---
+> >  include/linux/virtio_net.h | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+> > index fc9667176f23..3135dae031a4 100644
+> > --- a/include/linux/virtio_net.h
+> > +++ b/include/linux/virtio_net.h
+> > @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+> >  	inner_l3min = virtio_l3min(inner_isv6);
+> >  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+> > 
+> > -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
+> > +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
+> >  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+> >  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+> >  	if (outer_th < outer_l3min ||
+> > --
+> > 2.43.0
+> >
+> >
