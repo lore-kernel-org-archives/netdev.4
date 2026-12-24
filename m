@@ -1,127 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798134206;
-	b=u2bgQlJ8exiGsHBSC05r4IsZLxVuMUEKGSQp5e+On2MT3OEftVpJ2jCg2LdOCBf4Vfky
-	 o8UsCOmLRw4ideUNCgkHGgVtys8eY0RHNRSi6cG+8ni50jqHVZYVOim+JFsnzK5I2qjdn
-	 WdxrRxT9igfHt1SDr5HV68IHNkqxlLNdoGxn/M0Tzg/Sh7YS2g4IX6B8wPLFoQHORA8KM
-	 4rWANJI/xJ2buW0uyMVTeYSruF+SVXPvgHeCGQsxorPzv6Xcb8zLeTs7Yh9Lz+L2rWjvj
-	 U5NW8nwYtZ11owmeFLj85yAe+Dw53vHsgxCiY++xpD3ERHAlkjAwThHb2Cp5cH5bx3g==
+	t=1798134477;
+	b=P4RJGT4b+DahaAlknEMLN+8RfqiIi40Jak9MBQCZuu01c7lMVTuvqMlYo0XI+xHR9a1w
+	 TgxZlQYg+IDsFqk6F8FUcA42usa2VqCu218s1l1Hg9Ov5KUVTfPVyFa2HFhTPC3aYOtQ3
+	 xMu/dDqr75FehtFDdwl4Y/2fZY9xMkI6ehjB3yPNsJ5bsjfm6oGeLyoW8xRamwnXVk9z8
+	 IjrxIEn2L8a0FkAz/32OgTHUX7C7tJ0KdnbIgjSozATR6r3zEkSMoIIhVX9+s9kk7a/aL
+	 M439N7D91zctm5jOQB6WRC8IYkJl/O4crAztcZqsFr9s7bnV7mxeSqC0ZOevkXxzDGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134206;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=4mmWLz593TtwHjqSqOs1l1QwB03ZrXa4Gv756lt2rEA=;
-	b=LuhyIdNS9TaXOkQD3vHF67RKQZbVOGcwYD9uESc+oDgobvXqhaRuWxrrorgPbr62Q3lX
-	 xMpd4IZmjRk9k6/JQ4NK4UEkDVO0kfEC7eMvWSRA42a0f9vho0NUb7N5AGxNz9YtL3ooK
-	 fxs9j8byO8k1C/JhBjDmZZkhcLp9J6o0ebQhctd5cAfR3/XEO4AyT+vTCrI+YRr4rcaWj
-	 9UG2XOLfVuCKFKBUGKB0ye/2Q06zVzQ9bZQsdIPo/iRMaFK5kAk6cUtZkKE2d/Ie50FXj
-	 B82YtPeq861bCMLY/Hwi7EKRVLhYvWKnOKwFSQPXK1NYkGdCPdpGDbj/KdbCiNcwT3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134477;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=qlG9xWWGH233xtm/ICvX7w3hii2ZktC394hGB+2DRHM=;
+	b=pBNnhjSpM+f9rMMuQR5vK1YjeMagBtMNl3MNxC85uQK32N6SLk0Ysnu4nmJcZj22nOhc
+	 1LaR5gaSwbX7A/fvZKtYzu9VjpFNTDos1uaL/NBR+fb4xl3fIZJPtkyoWirjr0sU4qkEf
+	 07NkXSGXqT3sBU6+mWFCJ5AC9U20RtRnUNEFUdwvEO6Gaj+T0QM/aEMY3WaOKVEsWePlR
+	 avdA0e1uptRjZhxDN0xy/JrpGAxrzTQ2IeW8RKY+n7FkT4lkoKOEUVsEOeixmiyLDiC/c
+	 AaU6CXzrQUYJjQyVhbeny5ondGSTNhhm5k/875CjR7l98FZ7f/imkVb74bS3z4X6bfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=potm7evV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eu+3psWG;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAEzwF1M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD59606A320
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 17:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCD59606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FA6606A31A;
+	Thu, 24 Dec 2026 17:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=potm7evV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eu+3psWG
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOGQdJU3720593
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 17:43:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=4mmWLz593TtwHjqSqOs1l1Qw
-	B03ZrXa4Gv756lt2rEA=; b=potm7evVKFitPoML1wjeqsTb3hVG+rxJ8uqubEP/
-	yf8mDHCIRWfTcbRTU6q6uePgeZQH5Lqac2LM1PX5aXMvTbkxISeP723JvA6EXS4Y
-	OuHFdz2ZAU8jELYF9ZEZ+TuEMk8zbVoGEDP8kkIpYhgNhxdp7EkEEVqHBbVSkdqh
-	xu+DjR/TPbD7LtkeXsHBfwi9P79XLkgJXVSKd8SvgMSKtH2iTJsvRKmeYvCGpeZf
-	ngbJzVS+pupYZgLI4W+3InsuWfLLbKApGvR5OG6b3fmJvoJWEMjc1s9C/aUX2ezP
-	uyjzKaO63U2vULND8fcoGB7Uq9Hx1SjpIKx8/TWQVBZ40Q==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw73a1h-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 17:43:24 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-953c4593a2dso451910785a.0
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 09:43:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798134204; x=1798739004; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4mmWLz593TtwHjqSqOs1l1QwB03ZrXa4Gv756lt2rEA=;
-        b=eu+3psWG3ZPUGSC9q8c0hNtBF9AorE5XJ0rBNYq8vREPng8VgueZnw1oKJaBJKiC7M
-         dPZHtUIHDDkx2LH2Trz9rU/Rp6uzbBxmVyX7WF/quf6PK+GVs9cEeFzBQDXrA35tPn/2
-         u8Rwi6kGHp8f/9R+TLeR6JT9e1uj6XC/pGnXvCh/0/pIaxhqjLdUGUUo5teaVBzDXeU9
-         a6Ne/BVsufryIArU4/oXhTuY+Bl5CNHLll/03PkXMULCiTvkH9c7hjRTIk2hYAn+pvSJ
-         dmHhUnwRFcuol78/vpc+5XptlXk8mPzeeqKyj8k43l3ScYC64VwZaaQ9M4ByEuHK4yxD
-         2/9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798134204; x=1798739004;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4mmWLz593TtwHjqSqOs1l1QwB03ZrXa4Gv756lt2rEA=;
-        b=13tDteMUbt4/feJl3RU9odXwKhbfSXzsI/0lqS/a2xoqqO+W75llXFxz3Yr6vEzXbo
-         k8w9MNhjGTFPKwrTAwryKIulBuNQRruCMaCyyL8D/EliYcXjBDao0OErqWj642nzheb2
-         kdS+AXgHC80/0vcuk5Mjv0VininZAtrlQKvYetUWGZLztVx+PmuzxqBhWpXiAvn4T2n2
-         qMeZCI/bYJuGEHmD7ri18LT8cdW9U55TQLx9xcGNr6MY1tCJKaiFtEJWa6LCalEmPJ4F
-         NqilN15Lzch6rN4Q8kuLwN9E9rnkqN3unfwT02dgWXWhqoCbXjtH9LW4J4IBan/klR5/
-         0SVA==
-X-Forwarded-Encrypted: i=1; AL+hErGI0akEpPxGS1gTqIOnfi7u4kZn7/3+WQFf2msZB0v2PzBRTXTX8zSMymIKl8xFVYgbZ+M1eZA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHid5EoClqY3RAUKNQZ/ZQyMy+LC4FxoSABIcgVPrnYeIriMEp1
-	lSYWn6W/j9hq5Qlto9j4GcECaQ2IeS88B5Ut3GtOybOvHeyvtu45il3GfHfrMHeMu4TMh/sOHPs
-	BlMrbbJUppRPqBjzaiuUzr7/iwLEjrompDJfgDXKkDB8lz4Rb2sCfc6U4sQQ=
-X-Gm-Gg: AZFdTZdEHdZryPzCS4Y/rlotNyF+pzHkA0uYtHf9bAIHY/4F14u+glxB8fRwCA+oa7u
-	2jv/quoDs8Os68UeGHYzZuSPkvGQCdEzq5cxRop+Zn5Uiq7B91/zR16DtCdIB/fsQhJri0ZZLiI
-	PEuUsXGGr4Sf+R2l8/0qJcOTaRdf5jlhdKUwKqha+eaglU3qBA+592Cg4g+vXEd9/yzmK1f84U2
-	08Frz4MxfMA75JaZFyO1//vWr2ZEAU9x/sb/lyZkVpSBKanTSNWRpAC7TIRADWzbzXIEMcgdfSk
-	5ChajIgb7qUW3KgeMaoMseZnhKCgmwDhuMSrSQ0q3T81Ksuk7ClNEHNjlnzbd6qPdSpe1I9jmYu
-	rWIlSv5KNwxfg2hZhusRfeLlSjIdFyfgYLt+z74vR4BQP/iAba4fgJDj8KJKX8E3Df+h1Z3GQ2l
-	5+qr7n/OUYXRz6KqLdHht5
-X-Received: by 2002:a05:620a:4509:b0:952:7a18:6111 with SMTP id af79cd13be357-9562bb2d966mr1785818785a.42.1798134203228;
-        Thu, 24 Dec 2026 09:43:23 -0800 (PST)
-X-Received: by 2002:a05:620a:4509:b0:952:7a18:6111 with SMTP id af79cd13be357-9562bb2d966mr1785812385a.42.1798134202636;
-        Thu, 24 Dec 2026 09:43:22 -0800 (PST)
-Received: from localhost (77-32-99-124.dyn.eolo.it. [77.32.99.124])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm451787085e9.12.2026.12.24.09.43.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:43:21 -0800 (PST)
-Date: Thu, 24 Dec 2026 18:40:41 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: John Morkel <john@morkel.me>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
-        Phil Sutter <phil@nwl.cc>, JohnsonRan <johnsonrano@gmail.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-        Shuah Khan <shuah@kernel.org>,
-        "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
-        "coreteam@netfilter.org" <coreteam@netfilter.org>,
-        "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-        "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
- acceleration
-Message-ID: <ay1ZGQI2_qd0BVi6@lore-qca>
-References: <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
- <20261223160438.24867-1-john@morkel.me>
- <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAEzwF1M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6C11F000D9;
+	Thu, 24 Dec 2026 17:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798134477;
+	bh=qlG9xWWGH233xtm/ICvX7w3hii2ZktC394hGB+2DRHM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IAEzwF1M6L6t4qjnJgSjLbpf15S214TTJWiFFLRj1yuj2xal+ppu3NkoD4pWY7Zkb
+	 B7Y4YdJrLPPM2jmietYEZymyUyqHXz6j5ZK+qalBx28tPEXZRjDQGRbNF8fyTWjtj1
+	 3FMxONc1+YerEmmbsmJY/Uk7pFh8JLHeYBPD++6vQ+hAr53B44pU/dPPcrD0zqMBFg
+	 rgNd3uPTCZaaAMzaUKP82aR7wIy8/r/P3aGiQf9eufhGxY1aBGjzvijhdmKVjkwUsJ
+	 hp0R3x4eIIDhlHaqESEPCRK9/oQjV8fdjtq4nbFldMC2/5CugKZf6duP/6szzrDR/5
+	 Iyg1GP47nCETA==
+Subject: Re: [PATCH net v6 1/4] mptcp: take token lookup references with
+ acquire ordering
+From: netdev-bot+sashiko@kernel.org
+To: 2122295973@qq.com
+Cc: matttbe@kernel.org, mptcp@lists.linux.dev, netdev@vger.kernel.org,
+ martineau@kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 17:47:56 +0000
+Message-ID: <179813447666.179043.10093516907669331454@kernel.org>
+In-Reply-To: <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
+References: <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -131,146 +62,226 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QZaJQ4Q/RfQecnOL"
-Content-Disposition: inline
-In-Reply-To: <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
-X-Proofpoint-GUID: kxSI5kYHP2l47VGvRyLSn6BK2gsnySSL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA3MCBTYWx0ZWRfXyB44VVXsRvpg
- aDu/M84yiNM1P41dkhyRKv0UEALXIauhgt9gLmK0YxmMf0WCP7l/IZGX+YWzocAwb9v/ttBfECF
- 823iz5ILzo12yU3WcR3M+H4lgS3qoO4fKJISR88K2xjjwwWHrLMbgAeghXvPm53pZWaiz8M4xvW
- qkM/adurZF6naD2cO1E3uR5Aiei+Yqw+8Tp+qYG+B82OH21QOBCKK4xxHtKhS0k0rnERcXvKdv2
- sTczfVn4VkoXDS7B6LqPnJ93riD8p30bicfLLlpASbKJJtUM/kZ1QODbFW4M8FmUiIsFqlxzrJK
- qYTosuxhdtuGPYeaV+wyk0luKuzAj2Kds1A9lv6Ph4OlyQJpezWxrryOhhISwV2p5u0YjfuaRYh
- aru/ORnjBFyd1t7Tjp3o5/iJXUfoRpI+lvD8YIYTkkeDAtAF8XZWNHFRnR86K9ieLnmg8BD3LzH
- aQzBO71GaZoRsv4PqnA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA3MCBTYWx0ZWRfX35V3cjzFgnOy
- epHBLhgMxaUBdyI+d7SQu3GqKcKqMmyNQlpxarkKaUEbsQszvtKkWZQyg6eVpBRH7e63fDNlgcq
- erzAA2VjG1lDR2neJ2nLgillUQL8DHE=
-X-Proofpoint-ORIG-GUID: kxSI5kYHP2l47VGvRyLSn6BK2gsnySSL
-X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2d59bc cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=oN7owVyBLNHHe3W6XE6vpg==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=3HDBlxybAAAA:8 a=NEAV23lmAAAA:8 a=pGLkceISAAAA:8 a=ovVHey4pqetARpND428A:9
- a=CjuIK1q_8ugA:10 a=4VhADEBeMaep48YDcesA:9 a=IoWCM6iH3mJn3m4BftBB:22
- a=laEoCiVfU_Unz3mSdgXN:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240070
 
---QZaJQ4Q/RfQecnOL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> Hi Lorenzo,
->=20
-> Thanks for working on this. My ISP provides IPv6 only through 6rd, and
-> I'm working on tunnel offload for the Airoha AN7581, so I'm keen to see
-> SIT support go in. I tested v4 in QEMU (arm64, KASAN and lockdep), as
-> posted and rebased onto Pablo's v15 [1]. nft_flowtable.sh passes on v4
-> as posted.
->=20
-> I ran into two problems.
->=20
-> 1) SIT and 4in6 lose data with "flags offload".
->=20
-> I tried a 20 MB TCP transfer over each tunnel. With v4 as posted,
-> the receiver got no data over SIT and only 2,816 bytes over 4in6.
-> Without v4 both transfers completed.
->=20
-> JohnsonRan reported the same data loss on 4in6 [2]. With v4, h_dest
-> stays zero for both tunnels.
->=20
-> Pablo's v15 3/4 fixes this for 4in6. SIT still fails because 7/8
-> never fills in h_dest. With 3/4 applied, SIT loses data without the
-> flag too.
->=20
-> There's another problem when the flag is off. The gc check in 3/4
-> takes the address family from the inner packet, but the cached dst
-> is the outer route. As JohnsonRan reported [3], 4in6 flows get torn
-> down every 30 s. On SIT, KASAN reports an out-of-bounds read in
-> nf_flow_dst_check_neigh().
->=20
-> I applied JohnsonRan's gc fix [3] and copied the next hop lookup from
-> ipip_fill_forward_path() into ipip6_tunnel_fill_forward_path().
-> With both changes on top of 3/4, all these tests passed.
->=20
-> If 3/4 goes in first, could you include both changes in v5?
->=20
-> 2) 7/8 breaks software offload for some sit devices.
->=20
-> On nf-next, a flow into a sit device listed in the flowtable is
-> offloaded, and the device builds the outer header. 7/8 returns
-> -EOPNOTSUPP for "tos inherit", 6rd, 6to4 and ISATAP, so those flows go
-> back to the slow path. OpenWrt's firewall lists these devices, so its
-> 6rd users would lose offload.
->=20
-> Could ipip6_tunnel_fill_forward_path() just end the path on the sit
-> device in these cases?
->=20
->         path->type =3D DEV_PATH_ETHERNET;
->         path->dev =3D ctx->dev;
->         ctx->dev =3D NULL;
->         return 0;
->=20
-> I tried this on top of the changes in 1) without "flags offload".
-> All four were offloaded again and nft_flowtable.sh passed.
->=20
-> I can send patches for both issues. I'm happy to test v5 too.
->=20
-> I'd also like to add 6rd and 6to4 support to the tunnel path once
-> your series is in.
->=20
-> Disclaimer: An AI coding assistant wrote and ran the tests and helped
-> with drafting this mail, but I reviewed all the output.
->=20
-> Thanks
-> John
+Low priority / nit picks for your consideration:
 
-Hi John,
+- [Low] The commit message splits its trailer block and gives misleading
+  stable guidance.
 
-Thanks for testing :)
-I rebased this series on top of nf-next main branch where I added Pablo's p=
-atch
-available at [0]. The code is available at [1]. I tested the codebase runni=
-ng
-the evironment with veth and namespaces. The system seems stable to me. Can=
- you
-please test this series on your setup? Thanks.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but after
+  refcount_inc_not_zero_acquire() succeeds in mptcp_token_iter_next()…
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_token_iter_next() (net/mptcp/token.c:365-386) never compares the…
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_token_get_sock() (net/mptcp/token.c:312-319) re-checks only the…
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_token_get_sock() (net/mptcp/token.c:308-319) accepts token 0,…
 
-Regards,
-Lorenzo
+--
 
-[0] https://lore.kernel.org/netfilter-devel/20261217004214.3393410-3-pablo@=
-netfilter.org/
-[1] https://github.com/LorenzoBianconi/net-next/tree/flowtable-sw-accel-ip6=
-ip-sit-devel
+mptcp: take token lookup references with acquire ordering
 
->=20
-> [1] https://lore.kernel.org/netfilter-devel/20261217004214.3393410-1-pabl=
-o@netfilter.org/
-> [2] https://lore.kernel.org/netfilter-devel/179751081706.6107.14132563313=
-416466562@gmail.com/
-> [3] https://lore.kernel.org/netfilter-devel/CAJobxikNqyuP36uH3BbmY_984JTU=
-RwxO6S3255q3j_QQ2he-8w@mail.gmail.com/
->=20
+This commit switches mptcp_token_get_sock() and mptcp_token_iter_next() from
+refcount_inc_not_zero() to refcount_inc_not_zero_acquire(). The sockets come
+from a SLAB_TYPESAFE_BY_RCU cache, so the checks made after taking the
+reference need to be ordered after the increment.
 
---QZaJQ4Q/RfQecnOL
-Content-Type: application/pgp-signature; name=signature.asc
+> Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
+> Fixes: 96d890daad05 ("mptcp: add msk interations helper")
+> refcount_inc_not_zero_acquire() was added by commit 7f8ceea0c580
+> ("refcount: provide ops for cases when object's memory can be reused"),
+> so stable branches that do not have it cannot take this change.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hang Nan <2122295973@qq.com>
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+This isn't a runtime bug, but can the explanation be moved above the tags?
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay1ZGQAKCRA6cBh0uS2t
-rDHjAP9mUNn6MW59Cs6ZhUJzwxCnerbDS0IQrdeHEZ2z2qsOVQEAlu07jUQDbQnk
-pN5TLJH3PKmHvSLjk/hDlGzuVoHWnQY=
-=Wmpi
------END PGP SIGNATURE-----
+Git only parses trailers from the last paragraph. With the prose and the blank
+line after the Fixes: lines, that paragraph holds only Cc: stable and
+Signed-off-by, so git interpret-trailers --parse will not report either Fixes:
+tag.
 
---QZaJQ4Q/RfQecnOL--
+Is it also accurate to say that stable branches without the helper "cannot
+take this change"? The Fixes: tags point at commits from 2020 and the helper
+dates from February 2025, but 7f8ceea0c580 is a prerequisite that could be
+backported.
+
+Documentation/process/stable-kernel-rules.rst describes how to list a
+prerequisite on the Cc: line, for example:
+
+Cc: <stable@vger.kernel.org> # 7f8ceea0c580: refcount: provide ops for cases when object's memory can be reused
+
+> diff --git a/net/mptcp/token.c b/net/mptcp/token.c
+> index e0f2823f92efb..3429b43a9f7c3 100644
+> --- a/net/mptcp/token.c
+> +++ b/net/mptcp/token.c
+> @@ -309,7 +309,7 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
+>  		    !net_eq(sock_net(sk), net))
+>  			continue;
+>  
+> -		if (!refcount_inc_not_zero(&sk->sk_refcnt))
+> +		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+>  			goto not_found;
+>  
+>  		if (READ_ONCE(msk->token) != token ||
+
+[Severity: Medium]
+This is a pre-existing issue, but can mptcp_token_get_sock() in
+net/mptcp/token.c return an msk that is not on the token chain yet?
+
+The re-check after the reference covers only the token and the netns. On the
+passive open side, mptcp_sk_clone_init() in net/mptcp/protocol.c sets the
+token well before the msk is hashed:
+
+	struct sock *nsk = sk_clone_lock(sk, GFP_ATOMIC);
+	...
+	WRITE_ONCE(msk->token, subflow_req->token);
+	...
+	mptcp_copy_inaddrs(nsk, ssk);
+	...
+	if (!mptcp_token_accept(subflow_req, msk)) {
+
+If a reader holds a stale pointer to memory that is recycled for a connection
+with the same token, both checks pass between the token store and
+mptcp_token_accept().
+
+The acquire pairs with the smp_wmb() before refcount_set() in sk_clone(), so
+it does not order these later stores.
+
+Could subflow_token_join_request() then call mptcp_pm_get_local_id() on an msk
+whose addresses have not been copied, or on one that mptcp_sk_clone_destroy()
+is about to tear down?
+
+This appears to be closed later in this series by "mptcp: drop sockets that
+are not on the token chain after the reference", which adds
+hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) to this check.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should mptcp_token_get_sock()
+in net/mptcp/token.c reject token 0?
+
+__token_bucket_busy() never allows token 0 to be registered, but a freshly
+allocated msk holds 0, and mptcp_token_destroy() stores 0 after unhashing:
+
+	spin_unlock_bh(&bucket->lock);
+	WRITE_ONCE(msk->token, 0);
+
+A lookup for token 0 that is walking bucket 0 can match such a socket in both
+token comparisons and return it.
+
+Neither of these callers filters zero before the lookup:
+
+subflow_token_join_request()
+    mptcp_token_get_sock(sock_net(req_to_sk(req)), subflow_req->token)
+
+mptcp_diag_dump_one()
+    mptcp_token_get_sock(net, req->id.idiag_cookie[0])
+
+Later in this series, "mptcp: reject token 0 in mptcp_token_get_sock()" adds
+its guard to mptcp_token_exists() and leaves mptcp_token_get_sock() without a
+zero check. Was the guard meant to go here instead?
+
+The unhashed check from "mptcp: drop sockets that are not on the token chain
+after the reference" covers most cases, including a fresh msk. A narrow window
+remains because nothing orders the token = 0 store after the earlier
+pprev = NULL store. A weakly ordered CPU could see token 0 while the socket
+still looks hashed.
+
+> @@ -370,7 +370,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+>  			if (num <= *s_num)
+>  				continue;
+>  
+> -			if (!refcount_inc_not_zero(&sk->sk_refcnt))
+> +			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+>  				continue;
+>  
+>  			if (!net_eq(sock_net(sk), net)) {
+
+[Severity: High]
+This is a pre-existing issue, but is the netns comparison enough to
+re-validate the socket in mptcp_token_iter_next() in net/mptcp/token.c?
+
+If the msk is freed and reallocated in the same netns, net_eq() is true
+whatever the memory ordering. Nothing here checks that the token is non-zero,
+that it maps to the current slot, or that the socket is still hashed.
+
+Can this sequence happen?
+
+CPU0
+mptcp_token_iter_next()
+    first net_eq() check passes on an msk
+
+CPU1
+    frees that msk
+
+CPU2
+inet_create()
+    gets the same memory, same netns
+    sock_init_data()
+        refcount_set(&sk->sk_refcnt, 1);
+
+CPU0
+    refcount_inc_not_zero_acquire() succeeds
+    net_eq() is true, the msk is returned
+
+CPU2
+    sk->sk_prot->init()
+        __mptcp_init_sock()
+            INIT_LIST_HEAD(&msk->conn_list);
+
+If CPU0 is in mptcp_nl_remove_subflow_and_signal_addr() and gets there before
+the INIT_LIST_HEAD(), it calls mptcp_pm_has_subflow_saddr():
+
+	mptcp_for_each_subflow(msk, subflow) {
+		skc = (struct sock_common *)mptcp_subflow_tcp_sock(subflow);
+
+Would that walk a zeroed msk->conn_list and dereference a NULL-derived
+pointer? The lock_sock() in the caller does not help, as inet_create() does
+not hold the socket lock.
+
+For comparison, inet_twsk_purge() also checks
+hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) after its acquire increment.
+
+This appears to be closed later in this series. "mptcp: drop sockets that are
+not on the token chain after the reference" adds the unhashed check, and
+"mptcp: verify the token slot in mptcp_token_iter_next()" adds the non-zero
+token and slot checks.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can mptcp_token_iter_next() in
+net/mptcp/token.c silently skip sockets when the walk moves to another chain?
+
+If the msk under the cursor is skipped with continue, then freed, reused and
+hashed into a different bucket within the same RCU section, its next pointer
+leads into the other bucket's chain. The walk ends on that chain's nulls
+marker, and the code after the loop does not look at it:
+
+		rcu_read_unlock();
+	}
+
+The remaining sockets of the original bucket are then never visited, so a PM
+endpoint removal, flush or flag change would not be applied to them, or they
+would be missing from a diag dump.
+
+The slot check added later in this series by "mptcp: verify the token slot in
+mptcp_token_iter_next()" stops wrong-bucket sockets from being returned. It
+uses continue, though, so the walk stays on the wrong chain and the skipped
+sockets are still missed.
+
+Should this restart the bucket when get_nulls_value(pos) != slot, as
+inet_twsk_purge() does?
+
+		if (get_nulls_value(node) != slot)
+			goto restart;
+
+mptcp_token_get_sock() and mptcp_token_exists() have an equivalent check.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_B18CF480B2D00B79FB536280A75524DB2F07%40qq.com
