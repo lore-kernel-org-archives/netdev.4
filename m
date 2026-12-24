@@ -1,73 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126476;
-	b=CNR5ulN/Dl3JPnm5QOBuObnuk75L2tGAouJOwjJmhFHGERN2bSkIOagT87brPeYsv77a
-	 7T1+qT6CvSE0bHzxoOf/Tck8CDaDNGJ6637G3PrBw057VqHCEINXQetcCvFcYPLoaqn7I
-	 Kv9y1QeO28+3dBDSdfnUjZSlwBWtTz4J+aDUhaulYOyIbb1/A8/JB6nOqPuRxeVwohyTP
-	 6RSt2TYcr+hx6RulfSSLlyaeUERD/3unJGtkof7+zphasqI3qJ+b8TLOSBPqgALLUFB03
-	 tozvAnHopRmxtdvoJaCFzUoU8HbVDlimVfA+hHiYm6pi0FC5xTLi6DqKJk1z6TRRQKA==
+	t=1798126627;
+	b=pboKFTa860R0IAOTHcFNrQXalpkLk5xmKh9eiB3z+nV8ndhzmpkjmn9lnMyjjWnR0PNt
+	 45gpZ9kM6omJj4RlStRRycvFKlpWtOnilBREwK4ThmERqrPrHuBzL0c7LD/n7vKF4vxwx
+	 FwD2KP+j/DAw7kcH6TshECG05Zfhyw/Ku2qpKqsbwaoQd88PyvCMcpJjePK6LOsz/b3NW
+	 VwZvRRLpcCuAH+gjHJn2Vrt4zQRaJQbc+VOJVEx3SeLWg/F/oyUWio8j1SjH1yWIkmVcm
+	 KjVUxvi2RsSuDH3jCV3NXfPDDOO2t5o85uARDTajT4ffL84QwxLTCfMFdW6RQBen0nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126476;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=UGxVd+riiUpQc188P2cKQgz9fmSiiVBSHPknHHhen/s=;
-	b=yubCXmsliScz0XS1VdszP/chklzX3lLRJlO3artAx0Atq8mwhfX/ePOX4bdv5+RG/mWj
-	 nqDttNC10q5z0BmdyPGZro2AiKz8AJUB7gZt3dQahRsIEvJQkklO9HUK0Gc4ebX+rZ3FM
-	 vz8vAGAmDInhxU29Z1VvxiH/6wmbioUrzCXhq2zikpBAqYh1f7pLZ22VV+uhaB/Cjv8x6
-	 zNSs0p4f/Y4joaCDtFgjYy0UTRFvkgV/eyhD5e6lFKtCo82qNlvmF/S2wDLI697Y+NYsW
-	 z4kOft+0L9IW91YMZVy+FG3zjff9rC7sHZOI/zV6ZVkUjG3iUhOcDziIAkxLDxUnMIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126627;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gDJbWawXsyIxD1X8gU3mXKtXb9ab0NM5khjZx7PUCFU=;
+	b=DL/KzOn4aNwe3/LbK7+6S1++hjvZh1z+k+gfxFF30lhx6YP//bwMl8sF3LhQCL7EP7Yh
+	 yC7xPCBLqBMabfPldKxXtt7pgY8xU20zxjQRvqKOUB9d+ihmNG5l9BPpR9G8+NoScPqqB
+	 S9urfMnXy1iN51dVnG/uiUcGOvCLJd8BikOTX3F8tSPX7RRCrLLxYeW+8eXt9SFcpCPmD
+	 KYe9d/afgmjZ+DftIWkA4E6/bvc6HEBFG89V8A9fFd248iAcUCDJ+y2EK4bmwbwTgIb5D
+	 e9x0V5TG7PVPoAvw30TCNnIkaF4CLjDBlkZwa1V25lSoQQq0awBV6acD5ZxMfEI1AHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FObLnYEu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXaBsPHX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5352A606A31A;
-	Thu, 24 Dec 2026 15:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A3B606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 15:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FObLnYEu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25F71F000DB;
-	Thu, 24 Dec 2026 15:34:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXaBsPHX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A601F000D9;
+	Thu, 24 Dec 2026 15:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126476;
-	bh=UGxVd+riiUpQc188P2cKQgz9fmSiiVBSHPknHHhen/s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=FObLnYEupAtBqvcPJ043a3lIJorxrqeDppwHPhqmVNqdIzAWgcahSTtTOje5flH5W
-	 h/Wq18iFCv5rFS4KY5dXADU4lLFRhrRDQDVPjb4aOb3SRn8rq8hwoHOGhyS4c7zTvC
-	 OU/B18C8DQOhbaAImDUI4JZ2x5qRdheU6uSPAUkXQI6kSN7o443rjcnM7pVNRZYz/d
-	 m2HVp36H7ssOqSv8CIra6UCiCfN5wiLwHTUk7ShtMgqLgrtnQOeYqDSQd3PqsKqegc
-	 ugr4f6QsVb3m2SW6/vuOfJSQG9ojEDtKDlNMqAXaf9LkkGDKDVHDSy0p2ifYfAU4CN
-	 4ABvymh2Pvnfg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id DBC1BF40068;
-	Thu, 24 Dec 2026 10:34:34 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Thu, 24 Dec 2026 10:34:34 -0500
-X-ME-Sender: <xms:ijsta9LgRYsBnK3tUt42eBi9l0mQyjbNe94JU7mV31bzJL8Iqo-wWA>
-    <xme:ijstaz855E1Oo3KPDHZSEVoc9ihlUAqDaDdBlADubP-vXl4sAq3o2IB2pDaw8onMV
-    4ydCqGO6wKAXqAY9qeL5-GjYmQ-EPxOSWO98bP5zolnN96OTd_G4tQ>
-X-ME-Proxy-Cause: dmFkZTG1RFtEO/69ioECyAWfnh6iTX1ZSyLD8xY38rAiawTSkTHinLaq3sUvGsEjS1gmRb
-    aqK7lwc0bMzkaEQblhnE0Cj80vpAWFC+91iwuEoLvsN89Xtos6iVxXR28v8e4Y3JrkAfEA
-    RjsQ37UATdi/qA95+BnXKZZvxoV0EVpHNw6MTTgF7Ni+WKqD5LyUVKBUx+/9gC+cDkmEo/
-    pzcay06RUCC06xLAE1AuO0TD0tBGOst4A0Rk+zdDidfO14SHqWzy1FyHTUgWhnEKmzN4UL
-    ae9+lYgexRYDs45O2qNGO7ZyE5ZcxwQmGiBy2TJrFOfxkmA3YB2RYtgDnldy6T4nib2rCi
-    lMONWXhCxHte5k3iyEYYw7Jci8fKXFVk0jDuh1gS6FACaSU1Hgvi8SQNiUvq4IQs7KHaDt
-    ggm/hcNIj2NS4e6xkMteCkE54EyZpwY/hBJz2hqi1/y6TQPxp/9T2HSJlU4HHkI1Si43ym
-    dWmfuNoSWe5iVUQh+iR7Gm3uFaAEyMYwpOQ0nrf+ReIpTWjK9SrsGbNPyvQtySe4kA93c4
-    XNmZLG6L7NDVmt6B+ITtDEf4vFrmVGWO0kDQRJ23XfKCXB1rZ8xl+Jrui1Xl67nisio47t
-    UcUPD1crDtIAt2Ghq33h1kMfUggAj4cil4wcbhNocz6OZXtZOao5r0n+LlMA
-X-ME-Proxy: <xmx:ijsta5WJw_DbUonL3glSAPMMB0Ri_np1bQ8on1sP7gRDvNM3NOjplQ>
-    <xmx:ijsta1gxfoU1owlcdtjtl0848yxA1BdlMqTOeXMvb10E1Sg5s89jlA>
-    <xmx:ijsta7iuEcdINeUN3Zml_oFYiVMUvN75HSrAfOjuTXHEjnu9v8x1Xg>
-    <xmx:ijstayuNxmnV1fmKPaZJGTDLc4t6yig2eAUAgruTJoiwrRAqC6pxKw>
-    <xmx:ijstaxtwwuamPfQWQFEfNEQVdJJ8-HqbRu7xg52pUMq6_ZJAMy97o18Y>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id AEA50780070; Thu, 24 Dec 2026 10:34:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1798126626;
+	bh=gDJbWawXsyIxD1X8gU3mXKtXb9ab0NM5khjZx7PUCFU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DXaBsPHXBITKzwRUoOtaN26Nohm7WE4DUQj8TPl+Iwy1jmXTTZ2dm3PE6xqu5/HtR
+	 6z9wi6ZBRVhjcHK85Qh5ufAiOFUp9MAeaz1N7rhoVSxW4XUicqqSUy87LNexhV4ImY
+	 +/8cjGSGCp5Y2wgBgtPuXB6TJ1b3yCy/fIGQHyra4AGtl7tKrjKWB4Iz+zD7NS3IL7
+	 HqVHrrGQWeAOLhgyfBzEcgYVrQ01Jz2elBLQLYjiJf7aeBE7hxW+CQrIFm886XDTfL
+	 SXB9aErrc2vLuGYhtOeiYP90ZRWgMZj4mQLFB+nuKz4hWu3k3mVmzYZbGFkR3LwiWs
+	 iEU3o7GnifDyw==
+Subject:
+ Re: [PATCH net] net: 7990: do not wake the TX queue while the ring is full
+From: netdev-bot+sashiko@kernel.org
+To: olivier.2.smet@gmail.com
+Cc: netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 24 Dec 2026 15:37:06 +0000
+Message-ID: <179812662605.179043.17267175297358086238@kernel.org>
+In-Reply-To: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+References: <20261221153550.50992-1-olivier.2.smet@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,131 +63,213 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AsOjqsYtOsWZ
-Date: Thu, 24 Dec 2026 10:34:14 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: james@jamessawyer.co.uk, "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Eric Biggers" <ebiggers@kernel.org>
-Message-Id: <181c1b37-bacd-45aa-9c91-6edb515e7b5d@app.fastmail.com>
-In-Reply-To: 
- <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-References: 
- <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-Subject: Re: [PATCH v2] SUNRPC: hash auth.unix.ip entries with a keyed hash of the
- whole address
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0 (2)
 
-On Thu, Dec 24, 2026, at 9:11 AM, James Sawyer via B4 Relay wrote:
-> From: James Sawyer <james@jamessawyer.co.uk>
->
-> hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-> XOR-folds the four words of the address and hash_32() has no key, so a
-> client that owns a /64 can pick source addresses with the same fold and
-> put every one of them in the same one of the 256 buckets.
->
-> Entries are created for any client address that sends an RPC with a
-> non-zero procedure, before export permission is known: rpc.mountd
-> answers "no domain" and the negative entry stays for its ttl, 30
-> minutes by default. Every lookup of a new address walks the bucket,
-> and insertion walks it again under the cache-wide hash_lock.
->
-> On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-> 20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-> for a new address took on average 14 us when the addresses were random
-> and 689 us when they shared a fold.
->
-> Hash the whole address with siphash and a random key.
->
-> The problem was found with an AI coding assistant (Claude, Anthropic)
-> while auditing unkeyed hash tables in the kernel. The assistant also
-> wrote the patch and this changelog and ran the measurements above. I
-> have reviewed all of it.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  Fixes: f15364bd4cf8 ("IPv6 support for NFS server export caches")
+- [Medium] net: 7990: unlocked tx_full update in lance_start_xmit() races
+  with IRQ
 
-might be a better fit.
+Pre-existing issues:
+- [High] The TX error-restart path in lance_tx() empties the ring and
+  clears lp->tx_full but never wakes the stopped queue.
+- [Medium] hplance_netdev_ops (hplance.c:71-81) does not register
+  .ndo_tx_timeout, while mvme147's lance_netdev_ops registers the…
+- [Low] lance_start_xmit() (7990.c:549-553) has an early return for a
+  full ring.
+- [Low] lance_open() (7990.c:503-507) calls request_irq(lp->irq,
+  lance_interrupt, IRQF_SHARED, ...) and lance_reset() before…
 
+--
 
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-> ---
-> Found by reading the source with LLM assistance. The timings above are
-> from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-> v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-> timing comparison between patched and unpatched kernels.
-> ---
-> Changes in v2:
-> - Disclose AI assistance in the changelog.
-> - Reword the comment to describe the current behaviour (Eric Biggers).
-> - Hash with siphash_4u32() over the four address words (Eric Biggers).
-> - Link to v1: 
-> https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
-> ---
->  net/sunrpc/svcauth_unix.c | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
->
-> diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-> index a68fe44d1f62..dd259da7dcdf 100644
-> --- a/net/sunrpc/svcauth_unix.c
-> +++ b/net/sunrpc/svcauth_unix.c
-> @@ -11,6 +11,8 @@
->  #include <linux/err.h>
->  #include <linux/seq_file.h>
->  #include <linux/hash.h>
-> +#include <linux/net.h>
-> +#include <linux/siphash.h>
->  #include <linux/string.h>
->  #include <linux/slab.h>
->  #include <net/sock.h>
-> @@ -117,9 +119,20 @@ static void ip_map_put(struct kref *kref)
->  	kfree_rcu(im, m_rcu);
->  }
-> 
-> +static siphash_key_t ip_map_hash_key __read_mostly;
+net: 7990: do not wake the TX queue while the ring is full
 
-Two agentic reviewers have noticed an information leak:
+This patch changes the wake check in lance_interrupt(). The TX queue is
+now woken only when TX_BUFFS_AVAIL > 0, rather than on any interrupt while
+tx_full is set. The patch also sets tx_full when lance_start_xmit() drops
+a frame on a full ring, so that a later TX interrupt wakes the queue.
 
-Each netns has its own auth.unix.ip cache, and its channel and content
-files are owned by the netns owner. An unprivileged user in a user+net
-namespace can write millions of addresses into channel (cache.c has no
-capable() check) and read content, which lists entries bucket by bucket.
-That reveals which addresses collide, and the same groups collide in
-the host's table.
+> diff --git a/drivers/net/ethernet/amd/7990.c b/drivers/net/ethernet/amd/7990.c
+> index 27792a52b6cff..a4a87f0b08354 100644
+> --- a/drivers/net/ethernet/amd/7990.c
+> +++ b/drivers/net/ethernet/amd/7990.c
+> @@ -482,7 +482,7 @@ lance_interrupt(int irq, void *dev_id)
+>  		WRITERDP(lp, LE_C0_STRT);
+>  	}
+>  
+> -	if (lp->tx_full && netif_queue_stopped(dev) && (TX_BUFFS_AVAIL >= 0)) {
+> +	if (lp->tx_full && netif_queue_stopped(dev) && TX_BUFFS_AVAIL > 0) {
+>  		lp->tx_full = 0;
+>  		netif_wake_queue(dev);
+>  	}
 
-The suggested fix is a per-net key in struct sunrpc_net, filled in
-ip_map_cache_create() using get_random_bytes(), and passed to
-hash_ip6().
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Can the
+TX error restart path in lance_tx() still leave the queue stopped with
+tx_full cleared?
 
+Both in-tree users (hplance and mvme147) use LANCE_LOG_TX_BUFFERS=1, so the
+ring has two entries. With one frame in flight, TX_BUFFS_AVAIL is 0. That
+means lance_start_xmit() always returns with the queue stopped and
+tx_full = 1.
 
-> +
-> +/*
-> + * Hash the full address with a secret key so that a client controlling
-> + * a /64 cannot choose addresses that all land in the same bucket.
-> + */
->  static inline int hash_ip6(const struct in6_addr *ip)
->  {
-> -	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-> +	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-> +	return siphash_4u32((__force u32)ip->s6_addr32[0],
-> +			    (__force u32)ip->s6_addr32[1],
-> +			    (__force u32)ip->s6_addr32[2],
-> +			    (__force u32)ip->s6_addr32[3],
-> +			    &ip_map_hash_key) & (IP_HASHMAX - 1);
->  }
->  static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
->  {
+If that frame completes with LE_T3_BUF or LE_T3_UFL, lance_tx() does this:
 
+drivers/net/ethernet/amd/7990.c:lance_tx() {
+    ...
+			if (status & (LE_T3_BUF|LE_T3_UFL)) {
+				...
+				WRITERDP(lp, LE_C0_STOP);
+				lance_init_ring(dev);
+				load_csrs(lp);
+				init_restart_lance(lp);
+				return 0;
+			}
+    ...
+}
+
+lance_init_ring() resets tx_old and tx_new to 0 and sets lp->tx_full = 0.
+Nothing on this path calls netif_wake_queue().
+
+Back in lance_interrupt(), the check above is false because tx_full is
+now 0. The ring is empty, so no further TINT arrives. Later RX interrupts
+fail the same tx_full test, and the stack won't call ndo_start_xmit on a
+stopped queue.
+
+This is the state the commit message describes: "returns with the queue
+stopped but tx_full cleared. Nothing wakes the queue again until the TX
+watchdog fires five seconds later". On mvme147 the stall lasts until
+lance_tx_timeout() runs.
+
+The LE_T3_CLOS branch in lance_tx() has the same structure. It is only
+taken when lp->auto_select is set, and neither in-tree user sets it.
+
+For comparison, sunlance.c sends its restart paths through a wake check
+that has no tx_full gate:
+
+drivers/net/ethernet/amd/sunlance.c:lance_tx_dvma() {
+    ...
+out:
+	if (netif_queue_stopped(dev) &&
+	    TX_BUFFS_AVAIL > 0)
+		netif_wake_queue(dev);
+    ...
+}
+
+Would it make sense to drop the lp->tx_full term from this check? The
+other option is to call netif_wake_queue() after init_restart_lance() in
+both restart branches of lance_tx().
+
+[Severity: Medium]
+This is also a pre-existing issue that the patch doesn't touch. In
+hplance.c, hplance_netdev_ops does not set .ndo_tx_timeout. mvme147's
+lance_netdev_ops does set it, to lance_tx_timeout().
+
+netdev_watchdog_up() returns early when ndo_tx_timeout is NULL:
+
+net/sched/sch_generic.c:netdev_watchdog_up() {
+	if (!dev->netdev_ops->ndo_tx_timeout)
+		return;
+    ...
+}
+
+ndo_tx_timeout is optional, so this is not a bug by itself. Without it,
+though, hplance has no watchdog recovery. The lance_tx() restart stall
+above would then last until ifdown/ifup instead of about 5 seconds.
+
+Should hplance_netdev_ops also register lance_tx_timeout()?
+
+> @@ -547,6 +547,7 @@ netdev_tx_t lance_start_xmit(struct sk_buff *skb, struct net_device *dev)
+>  	netif_stop_queue(dev);
+>  
+>  	if (!TX_BUFFS_AVAIL) {
+> +		lp->tx_full = 1;
+>  		dev_consume_skb_any(skb);
+>  		return NETDEV_TX_OK;
+>  	}
+
+[Severity: Medium]
+Can this new store race with lance_interrupt()?
+
+The TX_BUFFS_AVAIL check and the lp->tx_full = 1 store here run
+without lp->devlock and with interrupts enabled. The tail of
+lance_start_xmit() does the same check-and-set under
+spin_lock_irqsave(&lp->devlock, flags), so that it is atomic against
+lance_interrupt(). This early-return path has no such protection.
+
+Consider this ordering:
+
+  lance_start_xmit()            lance_interrupt()
+  netif_stop_queue(dev);
+  !TX_BUFFS_AVAIL is true
+                                spin_lock(&lp->devlock);
+                                lance_tx() reclaims the ring
+                                lp->tx_full is still 0, so
+                                netif_wake_queue() is skipped
+                                spin_unlock(&lp->devlock);
+  lp->tx_full = 1;
+  return NETDEV_TX_OK;
+
+At this point the queue is stopped, tx_full is set and the ring is
+empty. No further TINT will arrive to wake the queue.
+
+TX then stays stalled until an unrelated RX interrupt passes the wake
+check in lance_interrupt(). On mvme147 the TX watchdog can also
+recover it. hplance has no .ndo_tx_timeout, so there it would wait for
+RX traffic only.
+
+With the first hunk applied, this branch should rarely be reached, so
+the window is small. It is still the same lost-wakeup outcome the
+patch is trying to remove.
+
+Would it be better to take lp->devlock around the TX_BUFFS_AVAIL check
+and the tx_full store here, the same way the end of lance_start_xmit()
+does?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but this branch discards the
+frame without copying it into the ring. It frees the skb with
+dev_consume_skb_any(), which is SKB_CONSUMED, and it does not increment
+dev->stats.tx_dropped.
+
+Should this use dev_kfree_skb_any() and bump dev->stats.tx_dropped, so
+that the drop shows up in the interface counters and in drop tracing?
+
+With this patch applied, the branch should be close to unreachable. Every
+path that starts or wakes the queue now checks for a free slot first.
+
+[Severity: Low]
+This is a pre-existing issue in code the patch doesn't touch. In
+lance_open(), the handler is registered with IRQF_SHARED before devlock
+is initialized:
+
+drivers/net/ethernet/amd/7990.c:lance_open() {
+    ...
+	if (request_irq(lp->irq, lance_interrupt, IRQF_SHARED, lp->name, dev))
+		return -EAGAIN;
+
+	res = lance_reset(dev);
+	spin_lock_init(&lp->devlock);
+	netif_start_queue(dev);
+    ...
+}
+
+If another device on the shared line raises an interrupt in that window,
+lance_interrupt() calls spin_lock(&lp->devlock) on a lock that is not yet
+initialized. With CONFIG_DEBUG_SPINLOCK or lockdep this produces a
+warning. The LANCE's own interrupt is only enabled after lance_open()
+returns, so only a foreign shared interrupt can hit this window.
+
+Could spin_lock_init() move ahead of request_irq(), or into the probe
+path?
 
 -- 
-Chuck Lever
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221153550.50992-1-olivier.2.smet%40gmail.com
