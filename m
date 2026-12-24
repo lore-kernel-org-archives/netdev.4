@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144560;
-	b=hExM5adD20JjVcEDdLzqAKzt1r6Y6dyLzN0PS36pCdIjGNwXTMm0Yt0D7REUYISPIznC
-	 sMvV/OoVYt7bcuGJMndGpUoj2v2EO5rsYr4pdeloUuDtXqo88UCFH8n0rPhV1qRTk4I78
-	 bRzJuWvTZvvnCfMPIE66UrPgu7sgqbUA4re7/BED5TxURA94sOQ+U/z/kL+rbnAthaNZk
-	 FQ+J92WrMjEEus9mAAgaZXXJsJw0NxsEvOV3yO+oKIwnbF29rga8kV9bBiD9tr+nJO37d
-	 30zep6jfEdwjRNXa7tS1Nf+68L88o5L75Frt9DcqfZxsmyYRG64ceSsaZuvRCEQoI/A==
+	t=1798145015;
+	b=iJqeBrPqwYzkoML5OLIg/alfBXsb3i9aNioyWuFNt8khF7fniPvga3QQ/BPkw0jukgfj
+	 /MFSB+mFJfb4wUUxxOb1BwJdzGjm08qTJaYkZNohnwvHgYb0wtz7tdgVw/R+xA0Xg43e4
+	 vdgkKDrFFCcBW0o1JFljfAkpxz8Q/zJgsb35178Xb4gCpmR/fSZPb1Fv91UrSE/vmJL9d
+	 BR3SUmomIkA6V2uZvaD1aJWDARfWvgAe0h9aeyLs/XsknBGcWLksKUA6WYFDTwj6VUgDX
+	 stKDO/aKdHfsOzfi06cRDPKxAGn7nZqx+lk55pC8xwzC4HWBBGolhHMhuJqsxeNWgMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144560;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=GRuo2rpzEcnw7T/KQWKSX+o5BaH3DyZRXF+hqaicRcg=;
-	b=ThCsjsoq9w8tOc2aRZETYnUygY2VV0Leq4/CNBHcZfYzAKDwzssbS+ImsRyjEk83kEcr
-	 ZIlaHMr63SEZGjk/GAQ4Iv/QODrK5vogGC+slAP+5q6/nwjxfsLszQr36Lj2ArFTPMlQY
-	 kce4z/0uAI9QWZ4U/UnAaGKrls/lZG6AgC/qtAu5ZELlHWVSIV3hJkdR5e6aawoxigT31
-	 /AX9jTYZgWGFIUko6YeniIYmZlv01ea/Gz3G4uEOcjraxo658/cXDHTbqqb2T/yDf2wcr
-	 gOU6m4QYAWuNRQjPoAPP2QxsA26w9x5aYCnFoWubaP0WK/QnsjZWJ1ubbTMujhLLXCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145015;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=;
+	b=MoUo5UN1WgXTQa4wNxCN0N1bbax9mLWQcMJm7go04pk5MRZCl9eWJE131IVCOtEUb9B9
+	 BdHEWfXNQrmKGFVtyQxQOwQpe+nnae3SJtUe09dvXmjYpg0czY/l3bqI8zpPliiCVA18t
+	 IPK4vI5jdu1xJhmoWfLGmywY+6gc0qDpV5T0MWgcg+/GsFekHf9X7IG1NklQVCvniyl2l
+	 AlAIdAHF7QhGNznKveB4fll+O1XB6R6eIrZ9+ZALN0J0O13YbehxmV3y369UQRklpJSjt
+	 4hj0tpWvrgVg0m6PskWo8joROJhpdDsFyHbwZXJxmb2MJk/mTBrvKckjmsiz4UV6X2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amDO+m9U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	arc=none smtp.remote-ip=57.103.78.97
+Received: from outbound.st.icloud.com (st-2002l-snip4-4.eps.apple.com [57.103.78.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03843606A682;
-	Thu, 24 Dec 2026 20:36:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amDO+m9U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C11C1F000D9;
-	Thu, 24 Dec 2026 20:35:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798144559;
-	bh=GRuo2rpzEcnw7T/KQWKSX+o5BaH3DyZRXF+hqaicRcg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=amDO+m9Un8xNuQKIkRRVmYBiP4jX7zLYo9Qz77+cU4awV6lDzNtg1Q8bIPidEctwI
-	 wgf+HbP7HywqqnlNAv0Ua+s8D7uOzd6yfze4yVd7EUSQoFJVFuiSh7qVi8NchmDON/
-	 pLxQ5QoW8KoQvPNjtNyPjTKM0OxFyzbxJLGQjlDLwACdnENnYv/6R4sMgu8YkSFlYo
-	 WBYWiJ+WMMMjhexllIUYvR8bpNLt1qQWtn4swKIM/lOlyXrRnxIsr9W0qpadryyPxY
-	 m2vVYNXhKTAgKNcZbpG+Uj2ANv64BUNFWRPyA2L2PdRz+LU4EZ0+U3nHAaRD46acRX
-	 pB1Qg3IwfDY/Q==
-Subject: Re: [PATCH 2/2] x25: re-validate neighbour and state after
- release_sock in sendmsg
-From: netdev-bot+sashiko@kernel.org
-To: sid753855@gmail.com
-Cc: ms@dev.tdt.de, linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Thu, 24 Dec 2026 20:35:59 +0000
-Message-ID: <179814455915.179043.12952084801517372854@kernel.org>
-In-Reply-To: <20261221143411.1737-3-sid753855@gmail.com>
-References: <20261221143411.1737-3-sid753855@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC30606A31F
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 20:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPS id 14BA31800216;
+	Thu, 24 Dec 2026 20:43:30 +0000 (UTC)
+X-ICL-RepId: 01a2a9cb-6cc3-74d2-9613-8b25ced39b4d
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1798145012; x=1829681012; bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=cOQJiEq9QQWaQAt1mjXF2YJnqDb8ysgu0GDffwiITAmdbUhpjUBjVmH3R0VFO5iW3hBt4l63aXcSdlHQtkzkvbidubRXp7xHBhxGrCifkQbTJq67aOdeW8CiYMqHAKxvyivkE02mOizeeYUqn/B/3xTLiU6ES2vZUvAZqsOlm5uj30jVb3+D5ntjWOytB5Q1p5binYsmjaoRCQ+Ia1PuFyU5l1vPz9PLbsMuv53aCWkcaIscdmg6jIAfXHugLf0mFaYP27WWkou/rfsm2We4YVsnV/XsceMopuMNNMZHDWAeo9Cg4e+dcK+M4aQYDOYud4mJHU+ha9qtu5zZ2RlkEg==
+mail-alias-created-date: 1621344842221
+Received: from smtpclient.apple (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPSA id E5B6A18001E0;
+	Thu, 24 Dec 2026 20:43:28 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,180 +52,76 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH nf-next v1 1/5] netfilter: nf_conncount: bound the gc walk
+ by examined entries
+From: Vladimir Vdovin <deliran@verdict.gg>
+In-Reply-To: <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
+Date: Thu, 24 Dec 2026 23:43:16 +0300
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+ Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
+ "coreteam@netfilter.org" <coreteam@netfilter.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <83851B13-1631-466C-BFE0-839EA1CE5B3C@verdict.gg>
+References: <20261117115308.95134-1-deliran@verdict.gg>
+ <20261117115308.95134-2-deliran@verdict.gg>
+ <DU4P194MB2971BF001962DD268C485FB7A726A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+ <AB495A84-B979-4E29-B0A3-35405DFF2BE0@verdict.gg>
+ <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
+To: James Sawyer <jamessawyer@outlook.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Authority-Info-Out: v=2.4 cv=crQOAF4i c=1 sm=1 tr=0 ts=6b2d83f3
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22
+ a=N0iQqgEeDHrRwXDhT-oA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfX9oYrT5Bd7FB2
+ P4aD5ndCOlShwowqu4hQFmSKyTRy35olwas7aZu9rvRqbaXbDV99NCQZME8ZCyGvevntf0bRh+G
+ 0GmYPZJHun+DNEuJCNv+CzKAlwxD+eo=
+X-Proofpoint-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
+X-Proofpoint-ORIG-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfXzdxoynXmLlTB
+ lo2Wjybqe3BLjiHdNuXv/5YMLi7HJEReh13AXVDA+sFfF3yLj7dIk+QryhelcbGlvdtws7fqF4v
+ tD7dlY+OU2zL1XPpkUNGkGQTxWuHe56yRcTxwelbZ7JtspYzatD5wyMDYh77Vgjp5PqxtdGUamy
+ AcRpU1UYAqhAsw0RLowdYme9jnMnwLD7HvAQOB3GrOMX+94B/Ha2Nsl7+8/IoDfS72A9yL3fDhc
+ h1L7ix3qVQ8C3Z91Dc5bst8l3zndU1D76P0cDXjkxfkx2+AbzFb1stSw+eFWCOX/RZJ/lj3vLCH
+ uCAthIS7FZmXe4oblquf3DHw+v2moxEr7/Jr4bJOrnENh7OeNIsUKYWCKP7Ya4=
+X-JNJ: AAAAAAAB1vpgaKeYyx9QlR3RGQUE1NXb9Ea+idkx2K/AhA8hd222/tHoZmFsqS7F83P/H/
+ xwHvkHPW17jCqHR95r/fcJTY6IY1by35JUeA4kX7axbZ4fpNDyBsq+U+3DDUF6vIvNeCph
+ cVATq2bsCJCbOFYLxVoTT8NCRwFTJ1dwhTYCvZxk+nIdoiPBdKoDHlgUWPYNwlcGVJ1H3y
+ 0gRMDbUfeoqBteEhqHSgullG+y1VapafPPLt4lhCJNYKKBVNcF+j7osZPWTV/ANYGK5ars
+ jSA6sS4XgwbFqYJB8DDbupVK7nUN7vKlr/suWIHcTd/XDRaFhbr7BxBdZ1NECaZxjeiKjE
+ Mc6WcW9DbjLg9BZ4ce5zWKSJfHtruLSZO7ZNGDt13f/Au8BCKbJYtMTe0f42H6pH5w8ZAo
+ +t7jfThqWQ8b7kbitTWncUGpOJ+btlalFWzm6EXsnnTYDWtRZGfCzqXbZJ8YGt9mZuSh77
+ Zv80+hzRRSq+t+H56Qvev1GhJHOZoPOtPdSL1I0m1MfRdXGPr4yHVC3xuk2K0tDqhWZJvl
+ VbZyPjhbGNNzgorXdj6qVf9x9fxsDFSchHbvkV9IYbLE/nn0o4NQVaDEz2g9D5ASI0lq2d
+ v80ydnrq74iYFXiMd0yJyj0uJDgriAFoQKiFAmKbIKGQ2yQkmvergbm1rJ2NIJavCCL06z
+ FqriaVi9ymQWU6yOBOga/ritgtWDL3QcFoM7wrRKr9RAgGjuW97n8l8fbnV2WnZEcVsKmO
+ N0+Jv/FCSkNE2FwVnh2oxitHvmGrm5xkc0mX+05+049aYhLbROIjXlx4zICt5Ok3Syt6pu
+ bdz3/j0KYl5vpbJAYDJ93Aa+s6/r85JyPupfBuqvbZq5SePgCQEEqEG56Gs6MKYWNszb0A
+ aEQVNyoiWrZz6V61N8gvdKCJi3Xo/pdddgA6RsYvsa7UioKoCb+oACbNKE0EMYtpbPBsIX
+ cQoXgFI3JKEFvcN0dQnAKj9eNVLMy/S9Gj/KhHFcnHR5F+hPZyY2fU+na9R0VfWwVSlJ/R
+ QLs+RpARMh1f5i72Nla4lVXrQAVblvYFFcKwVl9u6QpX6fV5cEq0ooiHwQ6PIsQEIgoUDZ
+ cUSeGSiKJj7OgqyzNUWgJ6To6/luPAFrVW/U0ek+6y/30V8DwD+PnKMToi+1EtI8em/P8m
+ 0IClewXnMbI/m/3u8R39JsSJBdjOmsuPPMxGVIkrp4rTOhx58U+V5fQ4j3xKXTasNMASOQ
+ UPjoO073ZLzzOzF4Na0AyxKXU9QB3jJ1ZLcuzt2e47Y+RhqO1NsONhcLM/hmiKrWrMviL+
+ iKGkyj+TjtEGKBJK9ls567pAgOFoCbl/dH0lcKTOG+d/yvprItiPgS5nZj1vnG11iKf/LI
+ CJVTVDlfmQCRlnbtWkVjSYepgF+QfOCRNjBQ5zBL2NuWDlaZ0A==
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 1
+Hi James,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I'd like to check both cases against mainline for v2. I don't plan to =
+change the duplicate lookup in this series, though. A GC pass can stop =
+after 128 entries and resume later. If we did that when looking for a =
+duplicate, we could miss the entry at the tail and count the same flow =
+twice.
 
-- [High] The fix does not cover the sendmsg path it claims to fix.
-- [High] x25_recvmsg() has the same NULL-neighbour-after-relock bug and
-  the patch leaves it alone.
-- [Low] x25: Fixes tag cites 1da177e4c3f4 instead of 4becb7ee5b3d
+Thanks for offering to rerun it!
 
---
-
-x25: re-validate neighbour and state after release_sock in sendmsg
-
-This commit adds a re-check of x25->neighbour and sk->sk_state to
-x25_sendmsg(), right after the socket lock is retaken around
-sock_alloc_send_skb(). It is meant to avoid a NULL dereference of
-x25->neighbour when x25_disconnect() runs while the lock is dropped.
-
-> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-> index ddb32d582e4f8..6d38bf68b9977 100644
-> --- a/net/x25/af_x25.c
-> +++ b/net/x25/af_x25.c
-> @@ -1174,6 +1174,18 @@ static int x25_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->  	lock_sock(sk);
->  	if (!skb)
->  		goto out;
-> +
-> +	/*
-> +	 * The socket may have been disconnected via the backlog while
-> +	 * release_sock() processed pending BH packets (e.g. a
-> +	 * CLEAR_REQUEST calling x25_disconnect() which sets
-> +	 * x25->neighbour to NULL).  Re-check state before touching
-> +	 * neighbour.
-> +	 */
-> +	if (!x25->neighbour || sk->sk_state != TCP_ESTABLISHED) {
-> +		rc = -ENOTCONN;
-> +		goto out_kfree_skb;
-> +	}
-
-[Severity: High]
-This check covers the first time x25_sendmsg() drops the lock. Can the
-same sendmsg() call still hit the NULL dereference later, in x25_output()?
-
-For non-OOB data, x25_sendmsg() calls x25_output(). If the message is
-longer than x25_pacsize_to_bytes(x25->facilities.pacsize_out), which is
-128 bytes by default, the fragmentation loop drops the lock again for
-each fragment:
-
-net/x25/x25_out.c:x25_output() {
-    ...
-		while (skb->len > 0) {
-			release_sock(sk);
-			skbn = sock_alloc_send_skb(sk, frontlen + max_len,
-						   noblock, &err);
-			lock_sock(sk);
-    ...
-			if (skb->len > 0) {
-				if (x25->neighbour->extended)
-					skbn->data[3] |= X25_EXT_M_BIT;
-    ...
-			skb_queue_tail(&sk->sk_write_queue, skbn);
-    ...
-}
-
-Nothing checks the neighbour or the state after lock_sock() here.
-
-When the socket is not owned, a CLEAR_REQUEST from the peer is handled
-directly in softirq:
-
-x25_receive_data()
-  x25_process_rx_frame()
-    x25_state3_machine()
-      x25_disconnect()
-        x25->neighbour = NULL;
-
-x25_kill_by_neigh() can do the same when the link goes down.
-
-The sock_error() and SEND_SHUTDOWN checks in sock_alloc_send_pskb() catch
-a disconnect that happens while the backlog is drained. They don't catch
-one that arrives during alloc_skb_with_frags() or before lock_sock() is
-retaken. That is the same window this patch closes in x25_sendmsg().
-
-A 64KiB message opens roughly 500 of these windows. The last fragment
-skips the dereference. Would the loop still queue skbn on sk_write_queue
-after x25_disconnect() has already purged it?
-
-Could x25_output() also re-check x25->neighbour and sk->sk_state after
-each lock_sock()? Another option is to cache the extended flag and bail
-out on disconnect.
-
-[Severity: High]
-The commit message describes a disconnect while the socket lock is
-dropped, followed by an unchecked x25->neighbour dereference after the
-lock is retaken. Does x25_recvmsg() have the same problem?
-
-It checks x25->neighbour once on entry and then drops the lock around
-skb_recv_datagram():
-
-net/x25/af_x25.c:x25_recvmsg() {
-    ...
-		release_sock(sk);
-		skb = skb_recv_datagram(sk, flags, &rc);
-		lock_sock(sk);
-		if (!skb)
-			goto out;
-    ...
-	x25_check_rbuf(sk);
-    ...
-}
-
-x25_check_rbuf() calls x25_write_internal(sk, X25_RR) when
-X25_COND_OWN_RX_BUSY is set and sk_rmem_alloc is below sk_rcvbuf / 2.
-x25_write_internal() then does:
-
-	if (x25->neighbour->extended) {
-
-Several things keep this reachable after a disconnect:
-
-x25_disconnect() does not purge sk_receive_queue and does not clear
-x25->condition.
-
-A state 3 CLEAR_REQUEST calls x25_disconnect(sk, 0, ...). sk_err stays
-0, so skb_recv_datagram() still returns a datagram that was already
-queued.
-
-x25_clear_queues() purges fragment_queue and interrupt_in_queue. Their
-skbs are charged to sk_rmem_alloc, so the rmem < rcvbuf / 2 condition
-is easy to meet right at the disconnect.
-
-A peer could do the following while a reader is blocked in recvmsg():
-send one complete data packet, then enough M-bit fragments to set
-X25_COND_OWN_RX_BUSY, then a CLEAR_REQUEST. The reader would get the
-first packet back and then fault in x25_write_internal().
-
-The timer caller of x25_check_rbuf() runs only in X25_STATE_3. It is
-safe because x25_disconnect() sets X25_STATE_0. x25_recvmsg() has no
-such guard.
-
-Should the receive path get the same re-check? Without it, stable trees
-that take this patch keep the crash in recvmsg().
-
-[Severity: Low]
-The Fixes tag points at the initial git import. I don't think the
-NULL dereference goes back that far.
-
-In 1da177e4c3f4, x25_disconnect() never touched x25->neighbour.
-x25_sendmsg() also did not drop the socket lock around
-sock_alloc_send_skb(). The release_sock()/lock_sock() pair arrived
-later with 77b2283604bd ("x25: remove the BKL").
-
-Even after that change, a disconnect inside the window left
-x25->neighbour pointing at a valid neighbour. The later read of
-x25->neighbour->extended was therefore harmless. The existing
-sk->sk_state != TCP_ESTABLISHED check before x25_output() then caught
-the teardown.
-
-The dereference only became a NULL dereference with 4becb7ee5b3d
-("net/x25: Fix x25_neigh refcnt leak when x25 disconnect"). That
-commit added x25_neigh_put(x25->neighbour) and
-x25->neighbour = NULL to x25_disconnect().
-
-Should the trailer point at 4becb7ee5b3d instead? The stable
-maintainers rely on this tag to decide which trees need the fix. With
-the current tag, the patch would be pulled into trees that cannot
-hit the crash. It also hides the actual introducing commit.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221143411.1737-1-sid753855%40gmail.com
+Vladimir=
