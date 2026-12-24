@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114619;
-	b=eG5UYl/UrxMgps9kipZ858X8WF/KepAS7vsta9y+hRpaqQhERygdQ7Gq0KycQimNZnF4
-	 zZ08apTIVXREhozpZefs4CpxAiyJfMrxlF9/ApOnAudsYEYqMnL4RIKgN/UGP8XsmPHPF
-	 K76Gy/UEPQaMldWXovCOKk9QdSIIH2mGrb184GyD7cTYe5SUogkvnwyKaolY4QS4GSPUG
-	 KfSbAy891OVtFodGEvI2lUrTPS433XMaTFYUZgsvTXU/NlFDKjhrhQNASOTgxZjf3kWPV
-	 3DJnJ6s8arQG5OxPmkGr4w4S7ll5C3DRlhtwNYFW1FTl+baT439vCHDjDicGKVF7cEg==
+	t=1798114734;
+	b=J6ttSWKYouWwQHz4Q4Jc5b3mqC7uA+SdxvMA9c19LWkPD1hBq0dmQ8lwneuF2b/vE+cI
+	 aAPFogd/HwzffcsBEzyK14aWGz7A9c0e1wUkELacPzdjDdcVVVBtdYIAGluARdQYlbVWn
+	 BuaW5WaxFd9sONMeLE9QvuOMFEQFT/IkCmwmB3zTmvi+eDBFI1kJa7P9GhO/JLQZ22sGh
+	 ey/t96evOfO4sWBosvwsN5Zv5wijtaHXY5r1LrkRDidsVKvhEuWpr+mVG+M1v31ZQMCMv
+	 E39Yemt3sjq6sgxwJW2wFnBkE//OvlY/2AXuCgtDLt+H2Wh+G6TJSQSxMvtGWdwKZZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114619;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=eDwCSeOMLI1AT3gRyWkiPDuq0EhPOEzB+IXohGi9uRA=;
-	b=L4dvZ5XzU6CYG53FHmyj1mEb8TAda1bjlBWvHor6SSYMnvsMxQ39kWOu9t6ewO4ZIVLr
-	 7mb+rnwL+kGQ6k3GGl6JH0ctZMgliBOQ4aEYoO1cd34zCIVu8CeU1vOXgSh0nrM7UgzT1
-	 UYDtkGa2kpm37ykTCgU2P6PKZQ/m2fATqRU8B2XyNTndcTtcVGwtHENru5Kxv2v9gusFZ
-	 PPXa2B5bojopvp4Id4NP5eeNNwIRSFOdu3vDIerndWxNsxfbU9ToaxoeGez98W99J+1O9
-	 xzHXjUde+fsussI3pB5nndpKTbrLfvUCSnKdMQ8/PlG5mKSjTLdN1Njiaf/G+qsA+tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114734;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=q2EUHXTP7lxcwv3ax816CIs5uvt/sc+AcWGBRYnxOro=;
+	b=oVqFecd2easqswvwEcjWs7rxJ01PxrvVjS7VD6jiJwXE4q/vIcvB++6vIhl/uLQRXLX3
+	 gwk2VrNgm4eFZPUpww6gY4M1tEYnDlQiSzZU0jexzVj1j/dvxD4I7OZje/xe3d8B3vOT1
+	 fS+bfMr5u88ptdpHiXFLnmna0LIJgBnzaA4GSetoKZ5KwdkFfYGvmZj7XVht/Bea5Pwai
+	 uw5fYvHkSCR+SwLFxDauA15TCQCn4JeNi/W536INa7YGQI7Fh0SL2iZPPhZwTFQkXLnCL
+	 crCC/I/Zdj3d9q5Y7fZKCQzQG9HD0wtmmGMruFy/krVN2XCjcgi4nJYzBd4gf6YZsxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buaa.edu.cn;
-	spf=pass smtp.mailfrom=buaa.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F965606A680;
-	Thu, 24 Dec 2026 12:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F965606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=buaa.edu.cn; s=buaa; h=Received:Date:From:To:Cc:Subject:
-	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID; bh=DpgEOjXD9kOuuQOL54DxyvCAwlTtFKd7uys3
-	orH+Nh8=; b=Q+aLICpC1C2x5gfhk2j/AZPOcdr8kW+NiVv5wl6xyKlgVbM4+1AV
-	JnEv2OsrGhfXMRixohBFeyxHci9lnxjicU7mrK1Wvuik+OgCyiMg1UIPkq7oVUgD
-	4woKH/Q9BxinI1uFJieyxLPiGL8J25B8FAziCj+CL+O+t9T/WgzVXwg=
-Received: from linwb$buaa.edu.cn ( [10.134.99.1] ) by
- ajax-webmail-coremail-app1 (Coremail) ; Thu, 24 Dec 2026 20:16:37 +0800
- (GMT+08:00)
-Date: Thu, 24 Dec 2026 20:16:37 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Weibin Lin" <linwb@buaa.edu.cn>
-To: "Qingfang Deng" <qingfang.deng@linux.dev>
-Cc: netdev@vger.kernel.org, linux-ppp@vger.kernel.org,
-	stable@vger.kernel.org, "Andrew Lunn" <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	"Eric Dumazet" <edumazet@kernel.org>,
-	"Jakub Kicinski" <kuba@kernel.org>,
-	"Paolo Abeni" <pabeni@redhat.com>,
-	"Jiayi Zhang" <zhangjiayi1014@gmail.com>
-Subject: Re: Re: [PATCH net 2/2] ppp: protect SIOCGPPPCSTATS against
- concurrent compressor changes
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT5 build
- 20240305(0ac2fdd1) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-63b7ebb9-fa87-40c1-9aec-818ec5a006d9-buaa.edu.cn
-In-Reply-To: <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
-References: <20261223143831.1180197-1-linwb@buaa.edu.cn>
- <20261223143831.1180197-3-linwb@buaa.edu.cn>
- <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pbaU5KMH;
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BAA606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BAA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pbaU5KMH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798114729; bh=q2EUHXTP7lxcwv3ax816CIs5uvt/sc+AcWGBRYnxOro=;
+	h=From:To:Cc:Subject:In-Reply-To:References;
+	b=pbaU5KMHG6klfrnc9tCKYt6nZgVI0xMX5sTLLcTo+IK+biM1XKXkGoJP25AEMP6jU
+	 TVIs9eScNznMQa5PUtkpqL8BTGlaIS4gKHMQpuKBV8uFTwAPcRru9trGOi+n1MwFc8
+	 4XK5Dh4T5rISSB10ZoZWm3pQw3G5zLtyAWpWbdNM=
+Received: from [127.0.0.1] ([111.55.9.132])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 4AEB0C94; Thu, 24 Dec 2026 20:18:46 +0800
+X-QQ-mid: xmsmtpt1798114726t9ivrla5l
+Message-ID: <tencent_93B6ACF802DEFE8F38F9C90209FD4B207D05@qq.com>
+X-QQ-XMAILINFO: NbFUaWOoegP3e7c6EZD+tGK5xsjIHGQazhU4H9pOFhqMXll7EtHHjjswogAs6V
+	 d5uLG99lmM7TLisNyX61Du4vwmdVu0z6A9ylD+eRz2yN6GiOUAxwVVRvQvY+/MpF3JZCDduQbNhx
+	 euU6oSVP9oTnA9CRo5YbRuCJuLZNXlI96poHVITirPpdZGwxt7CDftjGrAuQC6GdvmKMyxeorTIQ
+	 M82hN3T1FGbat09zKeL1/pIwyKkfs/TyUEUC7NoxEz/iCHpqk9oh2I1H2Mm8YpOks25K2RRZyLdL
+	 /PUYkGutpDMeqtDG2fGqdQBKvh2LEntJArpiMC6HWQcG3F1VQ6vcgWzkLPw/vyuAU6C0ECAowWqS
+	 rsKzV+htFJEIDUhze5eIwfTXbciGNpX338BGCp5ddHP1TIvEB5Llad36ZUVhbDJwZxzgPgyVxTCL
+	 xxmNvejU/FzQYczkgz2UluRY31DEghNWxM2fFInnu+Ho4BG360VZ/SGgqE5F537ShjuVlALqJ8b5
+	 5AqK05xTBcM8x89vUud4jDdXeAZRVOJT8c6DmHCrvDaa5sv4qL91c6rBZZm+AOAMcCXn9fuW7NgC
+	 u8fsMb6FxlbDars1IZp+cpZ4eU/ePrLXmo9Nj0TWulTnpD0ndCcj9W4ojWlKRIydwroThPGdqnEE
+	 tLBFd90ljKF6BBM1BJeUjT5cfmAz3+PEGsfCsdyinkTqKAaPQUIoGwaU/GuWS/AF5Hn2fV4qq00w
+	 03kDl8CtRFXOzNnce5q9Rns13IR2F8hQtJC+b+Tdf0ieMLuEjhl3vNrjSR7AUblKzrhK006S/JJ3
+	 xhZWZXDX8js+OfTJgflQBy7YMFjwBIfp9sfPlZO9hbh4AodABZtsJY8FHW8h/b/vvYhUotO81dNB
+	 /BR7Gl0Bi+EbUpsCPBdginId2ipPE4c0+C7MOfiSXiRMBzd8JrpaZxjYe0PJPMtS188h7RrKIMoY
+	 po2ELCY4nNbpkQLWp+Or1PcNuLafpb+f8pAG3ytB9R/TSOxHradi4pYTxV1LBOZz4/9hHbbeKKQH
+	 aF8iSdcGHD9qIg/YFKuXwVkbA0N3M7xH7SFuGLAEP8ht8o7Aa4esKt6TwUWJm8GCfjuL4do1ocTe
+	 9oIX1C02+mp8I69Ms=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Hang Nan <2122295973@qq.com>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org,
+ Mat Martineau <martineau@kernel.org>
+Subject: Re: [PATCH net v6 0/4] mptcp: token hash ordering, token 0 and
+ recycled sockets
+In-Reply-To: <cb746273-a7e9-4b73-be62-4b699df7b570@kernel.org>
+References: <cb746273-a7e9-4b73-be62-4b699df7b570@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,56 +79,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <6fa5e164.52f6.1a2a7fb5901.Coremail.linwb@buaa.edu.cn>
-X-Coremail-Locale: en_US
-X-CM-TRANSID:OCz+CgD3g8glDS1rf1kcAA--.10820W
-X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/1tbiAgILCGsrvHIazQAEse
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
 
-SGkgUWluZ2ZhbmcsCgpUaGFua3MgZm9yIHRoZSByZXZpZXcgYW5kIHRoZSBwb2ludGVyLiBBZ3Jl
-ZWQgdGhhdCBTSU9DR1BQUENTVEFUUwpzaG91bGQgbm90IGJsb2NrIHRoZSBUWC9SWCBwYXRoLCBh
-bmQgc2luY2UgSmlheWkgWmhhbmcncyBwZW5kaW5nCnBhdGNoIGFscmVhZHkgYWRkcmVzc2VzIGl0
-LCBJIHdpbGwgZHJvcCBwYXRjaCAyLzIgYW5kIHJlc2VuZApwYXRjaCAxLzIgKFBQUElPQ1NNUlUp
-IHN0YW5kYWxvbmUgYXMgdjIgYWZ0ZXIgdGhlIDI0LWhvdXIgd2luZG93LgoKVGhhbmtzLApXZWli
-aW4KCgoKPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2VzLS0tLS0KPiBGcm9tOiAiUWluZ2ZhbmcgRGVu
-ZyIgPHFpbmdmYW5nLmRlbmdAbGludXguZGV2Pgo+IFNlbmQgdGltZTpUaHVyc2RheSwgMTIvMjQv
-MjAyNiAxMTo1NToyNwo+IFRvOiAiV2VpYmluIExpbiIgPGxpbndiQGJ1YWEuZWR1LmNuPiwgbmV0
-ZGV2QHZnZXIua2VybmVsLm9yZywgbGludXgtcHBwQHZnZXIua2VybmVsLm9yZwo+IENjOiBzdGFi
-bGVAdmdlci5rZXJuZWwub3JnLCAiQW5kcmV3IEx1bm4iIDxhbmRyZXcrbmV0ZGV2QGx1bm4uY2g+
-LCAiRGF2aWQgUyAuIE1pbGxlciIgPGRhdmVtQGRhdmVtbG9mdC5uZXQ+LCAiRXJpYyBEdW1hemV0
-IiA8ZWR1bWF6ZXRAa2VybmVsLm9yZz4sICJKYWt1YiBLaWNpbnNraSIgPGt1YmFAa2VybmVsLm9y
-Zz4sICJQYW9sbyBBYmVuaSIgPHBhYmVuaUByZWRoYXQuY29tPiwgIkppYXlpIFpoYW5nIiA8emhh
-bmdqaWF5aTEwMTRAZ21haWwuY29tPgo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0IDIvMl0gcHBw
-OiBwcm90ZWN0IFNJT0NHUFBQQ1NUQVRTIGFnYWluc3QgY29uY3VycmVudCBjb21wcmVzc29yIGNo
-YW5nZXMKPiAKPiBIaSwKPiAKPiBPbiAyMDI2LzEyLzIzIDIyOjM4LCBXZWliaW4gTGluIHdyb3Rl
-Ogo+ID4gSW4gcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSgpLCBTSU9DR1BQUENTVEFUUyByZWFkcyBw
-cHAtPnhjX3N0YXRlIC8KPiA+IHBwcC0+eGNvbXAgYW5kIHBwcC0+cmNfc3RhdGUgLyBwcHAtPnJj
-b21wIGFuZCBpbnZva2VzIHRoZWlyIGNvbXBfc3RhdCAvCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFj
-a3Mgd2l0aG91dCBob2xkaW5nIHBwcF94bWl0X2xvY2soKSBvcgo+ID4gcHBwX3JlY3ZfbG9jaygp
-Lgo+ID4KPiA+IENvbmN1cnJlbnRseSwgUFBQSU9DU0NPTVBSRVNTIChwcHBfc2V0X2NvbXByZXNz
-KCkpIG9yIHBwcF9jY3BfY2xvc2VkKCkKPiA+IGNhbiByZXBsYWNlIG9yIGNsZWFyIHBwcC0+eGNf
-c3RhdGUgLyBwcHAtPnJjX3N0YXRlIHVuZGVyIHBwcF94bWl0X2xvY2soKQo+ID4gLyBwcHBfcmVj
-dl9sb2NrKCkgYW5kIHRoZW4gaW1tZWRpYXRlbHkgZnJlZSB0aGUgb2xkIHN0YXRlIHZpYQo+ID4g
-Y29tcF9mcmVlKCkgLyBkZWNvbXBfZnJlZSgpIGFuZCBkcm9wIHRoZSBjb21wcmVzc29yIG1vZHVs
-ZSByZWZlcmVuY2UgdmlhCj4gPiBtb2R1bGVfcHV0KCkuIEJlY2F1c2UgcHBwX25ldF9zaW9jZGV2
-cHJpdmF0ZSgpIHJ1bnMgdW5kZXIgcnRubF9sb2NrKCkKPiA+IHdoaWxlIHBwcF9pb2N0bCgpIHJ1
-bnMgdW5kZXIgcHBwX211dGV4LCB0aGUgdHdvIHBhdGhzIGFyZSBjb21wbGV0ZWx5Cj4gPiB1bnN5
-bmNocm9uaXplZCwgcmVzdWx0aW5nIGluIGEgc2xhYi11c2UtYWZ0ZXItZnJlZSB3aGVuIFNJT0NH
-UFBQQ1NUQVRTCj4gPiBkZXJlZmVyZW5jZXMgdGhlIGZyZWVkIGNvbXByZXNzb3Igc3RhdGU6Cj4g
-Pgo+ID4gICAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiB6X2NvbXBfc3RhdHMr
-MHhmNy8weDEwMAo+ID4gICAgUmVhZCBvZiBzaXplIDQwIGF0IGFkZHIgZmZmZjg4ODAwOTk0ZGI3
-OCBieSB0YXNrIHJhY2UxLzg4Cj4gPiAgICBDYWxsIFRyYWNlOgo+ID4gICAgIHpfY29tcF9zdGF0
-cysweGY3LzB4MTAwCj4gPiAgICAgcHBwX25ldF9zaW9jZGV2cHJpdmF0ZSsweDYxMi8weDdmMAo+
-ID4gICAgIGRldl9pZnNpb2MrMHgxMWFjLzB4MTU5MAo+ID4gICAgIGRldl9pb2N0bCsweDE1OC8w
-eGU0MAo+ID4gICAgIHNvY2tfaW9jdGwrMHg0OWMvMHg1ODAKPiA+Cj4gPiBUYWtlIHBwcF94bWl0
-X2xvY2socHBwKSBhcm91bmQgdGhlIHhjb21wLT5jb21wX3N0YXQoKSBjYWxsIGFuZAo+ID4gcHBw
-X3JlY3ZfbG9jayhwcHApIGFyb3VuZCB0aGUgcmNvbXAtPmRlY29tcF9zdGF0KCkgY2FsbCwga2Vl
-cGluZwo+ID4gY29weV90b191c2VyKCkgb3V0c2lkZSB0aGUgc3BpbmxvY2tzLiBBbGwgY29tcHJl
-c3NvciBjb21wX3N0YXQgYW5kCj4gPiBkZWNvbXBfc3RhdCBjYWxsYmFja3MgKHBwcF9kZWZsYXRl
-IGFuZCBwcHBfbXBwZSkgb25seSBjb3B5IHN0cnVjdAo+ID4gY29tcHN0YXQgd2l0aG91dCBzbGVl
-cGluZyBvciB0YWtpbmcgbG9ja3MuCj4gCj4gU1RBVFMgY2FsbCBzaG91bGQgbm90IGJsb2NrIHRo
-ZSBUWCBhbmQgUlggcGF0aC4gU2VlOgo+IAo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL25ldGRl
-di8yMDI2MTIxNzA5MDUyOC4zOTkzMDYyLTItemhhbmdqaWF5aTEwMTRAZ21haWwuY29tLwo+IAo+
-IEJlc3QgcmVnYXJkcywKPiAKPiBRaW5nZmFuZwo=
+Hi Matt,
+
+> see the In-Reply-To pointing to a different Message-ID than the
+> cover-letter ... (You might need to use another email address.)
+
+Confirmed, and thanks for spotting it.  The ids git-send-email generated
+for v6 (<20261223164811.81548-N-2122295973@qq.com>) are not in the lore
+archive at all, so the outgoing server rewrites Message-ID on the way
+out.  I won't send the series again through that setup: the next one
+goes out from Gmail (or from a send-as alias that keeps this address),
+and I will check the In-Reply-To on lore before calling it sent.
+
+> While at all, someone else sent the same patch as your patch 1/4
+
+Yes, I saw Yang Wang's v2.  It converts the same two
+refcount_inc_not_zero() sites, but does not have the part that drops a
+socket that is no longer on the token chain after the reference is taken.
+
+> Exceptionally, and because I didn't get any news from you for more than
+> a month, I imported your remaining patches from v5 on my side. I already
+> worked on a new version (keeping you as author for these 2 patches), and
+> I have a different fix for the new patch you added (taking into account
+> a gap on weakly ordered CPUs). Is it fine if I continue like that?
+
+Yes, please continue, and keeping me as author is fine.  I will stay out
+of the way and only review or answer questions.  Sorry again for the
+silence.
+
+> (Also, I think your 4/4 is wrong: the token 0 check is now in
+> mptcp_token_exists(), not in mptcp_token_get_sock() as in the v5.)
+
+You are right.  My v6 4/4 kept the v5 placement, while the lookup that
+can reach the half-initialised msk now goes through mptcp_token_exists(),
+so the check belongs there.  Your version is the one to take.
+
+Cheers,
+Hang
+
