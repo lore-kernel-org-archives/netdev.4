@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101522;
-	b=I6ycG21KVi9Benm4bRsHAQ+oJVu/LAylG0OIGJyG7z+f0OHAMdNXtVFVD2x+OFprI4fU
-	 KBSwbRA4LgDKP0RsMxHDFDLc8fBPQSY793AkXz40JVLYr9mzTDIY53d1n5D0okwzBqXQk
-	 0yKxKd2fdFaJDPVSzxZ3UCaDVHb+XzI1vGXyodDG76xH4aOv9wOmAfeEsA0fotEIZiPAh
-	 d/mPZaKr6s2DPuhgGjqyJzGcXi3dDYU/ggb+UOtQK3Ltawi4DuXDOyUfZ/RenNxhTPHDN
-	 YTqPCAjLUunaphV7QjOyKPLA8lp9+crfhnvP/tSIjU4ptqBS9QwT+BvAScPy7YiHJ3g==
+	t=1798101520;
+	b=iVETBWWiCgFgXpmR89dBuh+7cPCfEL7vZfdEfxhHaLZyPa2ZWoJT6NtvqIMw7CkyzbJA
+	 dC7PKihggB+foT91kqpjGxdp4egd8F6erX4V1pRtmbzcAhrWfI/LNbZ//1t4P4h/cuh+F
+	 UmvC+6XZM0hoGeYHOehi3HaG2nJWJQOLv42+nV7QS834DFStKLUrfTbzOhiWmG/tyn7lZ
+	 VoRVTUNIcgnMEdRIuvMbbkRWEqdO1MJsr3ZFihx8U+CKQZQHKnFjSTIbW7d4ncae2dlfO
+	 FW2ZdnjevIdQeo2e89dtmVXL8DA0kbsC5QQ3XcuzTJKi5q+BVvsgw9oyQp19cxyuKlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101522;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2ZNNDgQ7QZQH2f5Q+8AONgRV1CnH5ncpq6I21UvOj5k=;
-	b=UWhpfi6nQVtPVZgcLS9mMc0taD/kYS09/CXrXFLkL631kQ2ImGrksfTPb3Bgsg3w4K0U
-	 JBmNuowCWn+Jdg90vke5S7aMrl/lnR3VScyAHDYect3DusM0F1wHtxM+Zu7K4k/57yRvQ
-	 nVPukPjYO1QHG3fRcEi+EG5pV/X8N7DukEhrkziP9lq6gjYcF4NwNUtq9DuKGzXL3amQl
-	 bz+U7819WLDixEjGykosHxy4ZzRdSbe2WYClWmzb5m0ArJIVg9a6xb7DIsYiebBUylPRB
-	 70FzvD6qxeeZqdpHJSdN8QAWWu8Va4kwUvtB4UohsKap3tbS66Kjpvcb3yrxhWJpzvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101520;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TuAlOef1mFqpo17S36JUWXMT3nu5piENuBRmR6EyZaU=;
+	b=on6VFp4wF4xsGSrRtS6I+NlLStorB0D9CLES2ZoZ+io3wS1P4eTeU1vYJGan7QFCruxh
+	 Yu/yC9v21hcGTEskLSKhfDlkvzZ3aWoVETo5VKXu3fDFPe0ul7eR2LWoFHcTiZkZfurbj
+	 zCWRR1LKUv7vPZ41a2nVgq6LTSEVmwKO/Pz+tYH8R2mnMdsIvLstH7ijvN+yv82xz0cSe
+	 HNO0bHu5XCORF2nxPlmsUulccax1vHoS6OaiLOZBJnnf6wziBHgjRjl4pZLSOWHNDoMed
+	 dBnYwB43Frp8LFCTKIcQV1pMZwtKmpVBH0nCWwxWexXTeCGMMYuXbl1oapiK7MJYYXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lU7Hsvcg;
-	arc=none smtp.remote-ip=91.218.175.11
-Received: from out-11.mta0.migadu.com (out-11.mta0.migadu.com [91.218.175.11])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lMOocit4;
+	arc=none smtp.remote-ip=115.124.28.193
+Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A819606A324
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 08:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A819606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C04606A322;
+	Thu, 24 Dec 2026 08:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C04606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lU7Hsvcg
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xAjP8B3dzN2uYabNEW+dz6bFyVyuE42l6xuH8c7BCWE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798101519; v=1; x=1798706319;
- b=lU7Hsvcg9bw6nD2qlxzCe4nHeIc1lIXvSKFgrMs8sfVIPvb0jkFBmmut52bcxXLFifcfAeIc
- 6GVBwXOzv+PgnnEwfHVP14nsmMm+jVp3zpb8JjQGufxq1a0cTGlwUHHNcbV5L4AaDPpmoCDWd/j
- RlGwBigG8tJYMxWZW/1fSZ9M=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4aec82ccead0cfd4;
-	Thu, 24 Dec 2026 08:38:39 +0000
-X-Mizu-Trace-ID: 4aec82ccead0cfd4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <dc1e5c3a-0f7d-4e54-a7af-984c2b4be8ca@linux.dev>
-Date: Thu, 24 Dec 2026 16:38:30 +0800
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lMOocit4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1798101509; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
+	bh=TuAlOef1mFqpo17S36JUWXMT3nu5piENuBRmR6EyZaU=;
+	b=lMOocit4rPo7HI6HOySnvlL769C6ZMZajsJb+tPLUWh8mLZxmVhWLF5b5evGqJ4OlBv79vXfVptgqCpEkvNAZXTSEQsoQ9nV1LgYOWr5h42OKLq3+52Q4BCFekNQ85LKmodlmVn6de7/oQe2za5VAB20MhJCIHhRZgkuLHw9YX8=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1074543|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.0089806-0.00438277-0.986637;FP=12660691473659882878|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kV7Ibqb_1798101508;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kV7Ibqb_1798101508 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 16:38:29 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
+ an invalid buffer
+Date: Thu, 24 Dec 2026 16:38:28 +0800
+Message-ID: <179810150823.2952184.3253882718293864652@xiaopeng.com>
+In-Reply-To: <179806447005.179043.16682569631432878713@kernel.org>
+References: <20261221102054.757760-1-guozh23@xiaopeng.com>
+ <179806447005.179043.16682569631432878713@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,122 +67,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] tcp: fix nasty UAF when listen() fails on a
- previously connected socket
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, Willem de Bruijn
- <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org
-References: <20261219162112.25733-1-juanagusnicco@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261219162112.25733-1-juanagusnicco@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Hi,
 
+Thanks for the review.
 
-On 12/20/26 12:21 AM, Juan Agustin Niccolini wrote:
-> inet_csk_listen_start() sets TCP_LISTEN before calling get_port() and
-> hash(). A socket that was hashed as a connection cannot listen: hash()
-> rejects it since commit 8cc3aef0cb19 ("tcp: Do not allow buggy
-> transitions between ehash and lhash2."), and get_port() fails when no
-> port is free. Either way, the socket is in TCP_LISTEN for a while
-> before listen() fails.
-> 
-> tcp_v4_rcv() and tcp_v6_rcv() test for TCP_LISTEN without the socket
-> lock, so a SYN found while the socket was still connected can be
-> handled as one for a listener during that window, and queues a request
-> on it. The final ACK of that request goes through the same lockless
-> test, so one that arrives during a second failed listen() is passed on
-> to tcp_check_req(). If the socket has connected again by then,
-> tcp_check_req() clones a live connection. tcp_create_openreq_child()
-> does not reset the out-of-order queue, and as the parent is not
-> listening, the child is destroyed at once, freeing the parent's
-> out-of-order skbs:
-> 
->   BUG: KASAN: slab-use-after-free in skb_rbtree_purge+0x2c/0x90
->   Read of size 8 at addr ff110000111219f8 by task listenclone/256
-> 
-> The parent still points to the freed skbs, and closing it frees them
-> again, along with the pages they hold. The sender chooses those pages:
-> with sendfile(), they are the page cache of a file it can only read.
-> The second free then releases a page that the page cache still holds,
-> and once the page is reused, reads of the file return whatever its new
-> owner writes there. Any local user who can create user and network
-> namespaces can widen the race enough to trigger it.
-> 
-> Fix this by rejecting such a socket before TCP_LISTEN is set. The check
-> comes after reqsk_queue_alloc(), as mptcp_listen() drains the subflow's
-> accept queue when listen() fails. A listen() that failed with
-> EADDRINUSE now fails with EINVAL, as it already does when a port is
-> free. After the failed listen(), getsockname() now shows the port left
-> by the disconnect, where it used to show 0.
-> 
-> The check relies on unhashed_state, which inet_unhash() records when a
-> socket leaves ehash. __inet_hash_connect() also takes a socket out of
-> ehash, when it cannot allocate a bind2 bucket, without recording it, so
-> record it there too.
-> 
-> Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets")
-> Cc: <stable@vger.kernel.org> # 8cc3aef0cb19: tcp: Do not allow buggy transitions between ehash and lhash2.
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+On the [Medium] point: yes, a device that keeps posting descriptors
+with a non-zero status and an invalid handle would keep the loop
+going, exactly like the pre-existing !buff->skb path already does.
 
+v3 posts in a moment and closes that: slic_xmit_complete() now gives
+the whole loop a SLIC_MAX_TX_COMPLETIONS budget of iterations instead
+of counting only the frames, so the skip path added here, the no-skb
+path and any other continue path cannot keep it running in softirq
+context.  tx_packets and tx_bytes still only count completions that
+complete.
 
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+The change for a zero handle is deliberate: before, the loop ended
+without clearing the status descriptor and without advancing
+stq->done_idx, so the same entry was read again on the next interrupt
+and the completions behind it stayed out of reach.  Consuming the entry
+and moving on is what v2 fixed there.
 
-> ---
-> There is another bug in the other direction, connect() of a former
-> listener, and Eric is fixing it here:
-> https://lore.kernel.org/netdev/20261217160243.823744-1-edumazet@kernel.org/
-> Idk if that one also causes a UAF. Eric didn't mention it and I didn't
-> find a way.
-> 
-> I tested the patch on net bd2385ea3263. Without it, the reproducer hits
-> the report above on the first try; with it, it never shows up in
-> thousands of tries. The only other change I saw is that getsockname()
-> after the failed listen() now shows the port left by the disconnect
-> instead of 0. I also made the bind2 bucket allocation in
-> __inet_hash_connect() fail with fault injection: listen() on that socket
-> then succeeds without the patch and returns EINVAL with it.
-> 
-> It applies to 7.3, 6.18, 6.12, 6.6 and 6.1 with a 3-way merge.
-> 
-> I found it during an LLM-based audit looking for memory safety issues
-> caused by concurrency bugs in core networking.
-> 
->  net/ipv4/inet_connection_sock.c | 4 ++++
->  net/ipv4/inet_hashtables.c      | 1 +
->  2 files changed, 5 insertions(+)
-> 
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 1404f2132e84..2e3f78a2aee0 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -1385,6 +1385,10 @@ int inet_csk_listen_start(struct sock *sk)
->  	sk->sk_ack_backlog = 0;
->  	inet_csk_delack_init(sk);
->  
-> +	if (unlikely(icsk->unhashed_state &&
-> +		     icsk->unhashed_state != TCP_LISTEN))
-> +		return -EINVAL;
-> +
->  	/* There is race window here: we announce ourselves listening,
->  	 * but this transition is still not validated by get_port().
->  	 * This socket enters to hash table only after validation is
-> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-> index 95b8cb300284..ab8884f739f1 100644
-> --- a/net/ipv4/inet_hashtables.c
-> +++ b/net/ipv4/inet_hashtables.c
-> @@ -1234,6 +1234,7 @@ int __inet_hash_connect(struct inet_timewait_death_row *death_row,
->  	if (sk_hashed(sk)) {
->  		spinlock_t *lock = inet_ehash_lockp(hinfo, sk->sk_hash);
->  
-> +		inet_csk(sk)->unhashed_state = sk->sk_state;
->  		sock_prot_inuse_add(net, sk->sk_prot, -1);
->  
->  		spin_lock(lock);
+The pre-existing RX length check in slic_handle_receive() is outside
+the scope of this patch; I will look at it separately.
 
+Regards,
+Guo Zihao
+
+pw-bot: cr
