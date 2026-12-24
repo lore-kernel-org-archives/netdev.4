@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081325;
-	b=3RCdCG7Nec6WrnSsBoRj/kBNoeQgPs5LUX/ZzyggXyoaPtXOTDUNcIWr9AqCTOe/lutY
-	 Pr/9AKt4YWTC22sl7jsv3hKU/z+CWj7NN/PRNLvXfHS1uq23XF6K2Vs5vlZ1T9wfr36q8
-	 5fRc3+w7xd5uMPFFct/pvnImlDPB4WVpFQ/hzr/G4LDXVGjm4+XBGuEwZIK48msSkWPUi
-	 vEvgIyQQm+aQ9mW6rZ4J9jckf/bdbdEzwX5x1K6iTZYD/FW/PBSTpHHAbV5hp0fnDGjtI
-	 QQwWL9OccmiwAYdudDoIq9q14zqAj6WmO96vvtqDrUeyYReqzQWBnN/L5chllsBJTRQ==
+	t=1798082210;
+	b=RWsAm0aDIKzdrq1A/5/Wr/Oy7jHEqKVW1B4OjfYeF7xb3+zFFzddl1oAuCY3ToT/lZA2
+	 RL40bxn1QDo/1CtUwScE9rgGSZCPDWO2EQStZYlvKCBKNWLrUHu1s5Yv1eCu4Y+2APp6U
+	 oWEWgpEQr+LpwrCzMxbXgoFiWlBcTkh4TGU1oLiUmLHRpEXKFR1QlfxmT1eL7BGLjNz4J
+	 6Z83gkUnkqZWKmxHBAklKIVKVIXjUqK93n871bQIbxPRqSUy2frFwHQP5mca7OH/OLhAt
+	 Rss/B+nlBho1b66VHIkxZt1hlN9Yj9ndbviYHsbiQOxlbzfHD8bEhgRhbgTdHyh2Pfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081325;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ECd7oS7gY7SFH3cdVaO0ioreVVnzHfD7IsQFC6HQp7k=;
-	b=V6CyeAA6oD5lPQHz70qZ4puWPbtCCzThk1wyaobEqMWNoEQrV8dT9TdKQLn2cgQ8Qg9T
-	 WIi4qGjjXXtun8VtTgAm7TEILsKrN9HBuuHf0XuBg7QQjrDCQyQvEocG+5v41k1oKRVvj
-	 Y+H686MeUTRhhp4rKO8bWXhi/V5HkVLhMFPJAoYZc2LuQoeD1FFf/+8WaO9WQqRWfEr6n
-	 yAcELUaF/RbuLGtbT9QOCQ+p3XFn77KYKasfqg1JghdWTHeac+TVuB3/VoWK/O9Vgti8x
-	 8V22jh0f8yAch2NK+B2mM1l7hALyVBvoNYNFQ1kK9a103Zour1FOGMu/Yjt1tR/Na7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082210;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lt3UN1Z/geQSF/XiG4/QO3JFiebPdQYMM2zRAkUThXg=;
+	b=NvgDBVW6xK+50K3IDPP075laRBH1G0+Vig95R6zdPFnYqQqx5m9WTeIXsni8uAHD+C7U
+	 978rkHOEWMbjSJjLG1cVCrz5fAMiJcL7QUgrXL1mPHPowLR8RcjzX/sedZHI0iWHY0RTK
+	 hWCqZM/3r63bVEM9p6vFoEK8z73f9/GTwDRLLGqHoUh3k5bOkdNDZtmE5mgJNq3RAwp/9
+	 yhZeyP4ML0HIaz+v3jswNfJ8xzjp7tPw43Kx7R39s4RegKS59ZV9BjNUP1B11zxMPhWJw
+	 g3m9WAiDkDYWRvED72lp6pfCOr/bWIb52ZOXdbjjIm5t++p++Td1IhQhhb08pP8iD5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PanRDYe5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khOGNQ+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25049606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 03:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBED606A31F;
+	Thu, 24 Dec 2026 03:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PanRDYe5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43A561F000D9;
-	Thu, 24 Dec 2026 03:02:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khOGNQ+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02AA71F000D9;
+	Thu, 24 Dec 2026 03:16:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798081324;
-	bh=ECd7oS7gY7SFH3cdVaO0ioreVVnzHfD7IsQFC6HQp7k=;
-	h=From:To:Cc:Subject:Date;
-	b=PanRDYe5FVxC/6Hco8p39CtZt2fk7SDqs3lRrt3b116HE9IwNDCFsAohdxS1vDhB5
-	 NbVm7vBhGGSNhEJATlT4f4ZwX67AmX5DgA0zQanMp6Luc081Uh0EXVyC7fs1Y+FDEq
-	 n/4QnhH8owvrOENuuG2sQWQrRtd7DS6vNZ5zV8mLyP5C58cbsYPHz7EwcChooWZrwI
-	 QR3gUHARz8UQ4PiZy0XP6kP3ZNJe2VNTpImMsq85le7qQjRKZM3rFhNfV6I5xMn5vI
-	 eTZCaQwSyeu4qh/5/n59FHtLrogrXdcUfWdclGezsBccdKvdbSIzZsZQj7PHxmmBAe
-	 spjgkT61Vv8GA==
-From: Eric Biggers <ebiggers@kernel.org>
-To: netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Simon Horman <horms@kernel.org>,
-	Josef Bacik <josef@bacik.io>,
-	linuxppc-dev@lists.ozlabs.org,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH net] net: kunit: align build_skb() sizes in gso_test_func()
-Date: Wed, 23 Dec 2026 19:00:47 -0800
-Message-ID: <20261224030047.407161-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1798082209;
+	bh=lt3UN1Z/geQSF/XiG4/QO3JFiebPdQYMM2zRAkUThXg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=khOGNQ+qykU/fgHK3droKbBLH9clOtth5zcdj6onZbyaTbrbauIr1WFXIT/RbPOCm
+	 SN8H6HmSaRAOstdO8mKZRWfmugWTiQHGj5/bLAjuN97Cq0V4kHrk5EmCQ1JTALXhxy
+	 z4Xc+ulrGCsVlFfcrpyhXwABfbmnDpu8QMEuVjOV8ZNpsfltgMxRhNy6CbbaCoqNXp
+	 cHUHid1zzqjhd3NYkjqVSLxrTFwg70pOctrCdrktKajvEPxQXssVK5x/G00MtrExxR
+	 aA+fdaUTzg3NAw3eSka27fFVtLmwrzgwmqPlUdxDlNbfqr1DcHWWmo62diefwcgXKT
+	 ZssgiePHML99A==
+Subject: Re: [PATCH net v2 3/9] sctp: drop late fragments of skipped messages
+From: netdev-bot+sashiko@kernel.org
+To: austin.linux@gmail.com
+Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 03:16:48 +0000
+Message-ID: <179808220852.179043.5913782065250200060@kernel.org>
+In-Reply-To: <20261221001551.3139473-4-austin.linux@gmail.com>
+References: <20261221001551.3139473-4-austin.linux@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,62 +64,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-gso_test_func() passes misaligned frag_size values to build_skb(), which
-places the skb_shared_info at a misaligned address.  This causes a crash
-in frag_list_non_uniform_sg on ppc64le due to a misaligned access fault
-when executing atomic_inc(&skb_shinfo(skb)->dataref).
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Fix this by using SKB_HEAD_ALIGN() to compute the aligned frag_size
-needed for the data and struct skb_shared_info.
+Low priority / nit picks for your consideration:
 
-The two misaligned build_skb() calls were introduced by
-commit b3098d32ed6e ("net: add skb_segment kunit test") and
-commit 4688ecb1385f ("net: expand skb_segment unit test with frag_list
-coverage").  The crash was later exposed by
-commit 7d02a2b23764 ("net: test the skb layouts skb_segment() refuses").
+- [Low] The comment this patch adds to struct sctp_stream_in
+  (include/net/sctp/structs.h:1429) reads "The last messages a FORWARD…
 
-Fixes: b3098d32ed6e ("net: add skb_segment kunit test")
-Fixes: 4688ecb1385f ("net: expand skb_segment unit test with frag_list coverage")
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
----
- net/core/net_test.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+--
 
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index 80b41a2b6d7f8..ef696305e2281 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -374,7 +374,6 @@ KUNIT_ARRAY_PARAM(gso_test, cases, gso_test_case_to_desc);
- 
- static void gso_test_func(struct kunit *test)
- {
--	const int shinfo_size = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
- 	struct sk_buff *skb, *segs, *cur, *next, *last;
- 	const struct gso_test_case *tcase;
- 	netdev_features_t features;
-@@ -388,7 +387,8 @@ static void gso_test_func(struct kunit *test)
- 	} else {
- 		page = alloc_page(GFP_KERNEL);
- 		KUNIT_ASSERT_NOT_NULL(test, page);
--		skb = build_skb(page_address(page), sizeof(hdr) + tcase->linear_len + shinfo_size);
-+		skb = build_skb(page_address(page),
-+				SKB_HEAD_ALIGN(sizeof(hdr) + tcase->linear_len));
- 	}
- 	KUNIT_ASSERT_NOT_NULL(test, skb);
- 	__skb_put(skb, sizeof(hdr) + tcase->linear_len);
-@@ -429,7 +429,7 @@ static void gso_test_func(struct kunit *test)
- 				page = alloc_page(GFP_KERNEL);
- 				KUNIT_ASSERT_NOT_NULL(test, page);
- 				frag_skb = build_skb(page_address(page),
--						     frag_size + shinfo_size);
-+						     SKB_HEAD_ALIGN(frag_size));
- 			}
- 			KUNIT_ASSERT_NOT_NULL(test, frag_skb);
- 			__skb_put(frag_skb, frag_size);
+sctp: drop late fragments of skipped messages
 
-base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+This patch records, per inbound stream, which message a FORWARD TSN
+skipped. Late fragments of that message are then acked and dropped
+instead of aborting the association or being merged into the next
+message. For DATA it also flushes ordered fragments in the reassembly
+queue that are below the next expected SSN once a FORWARD TSN has been
+processed.
+
+Closes: https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
+
+> diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
+> index b21f23b736fd2..fd00a92d5fc22 100644
+> --- a/include/net/sctp/structs.h
+> +++ b/include/net/sctp/structs.h
+> @@ -1426,6 +1426,11 @@ struct sctp_stream_in {
+>  	__u32 fsn_uo;
+>  	char pd_mode;
+>  	char pd_mode_uo;
+> +	/* The last messages a FORWARD TSN skipped, if skip_valid says so. */
+
+[Severity: Low]
+This isn't a bug, but is "last" the right word for skip_mid_uo?
+
+In sctp_intl_skip(), the unordered skip is only written when the new MID
+is higher than the stored one:
+
+	if (flags & SCTP_FTSN_U_BIT) {
+		if (!sin->skip_valid_uo || MID_lt(sin->skip_mid_uo, mid)) {
+			sin->skip_mid_uo = mid;
+			sin->skip_valid_uo = 1;
+		}
+
+If a later I-FORWARD-TSN names an older unordered MID, skip_mid_uo keeps
+the newer one. So the field holds the highest unordered MID skipped so
+far, not the one the most recent FORWARD TSN skipped. The commit message
+and the unordered_skip_highest selftest both describe it as the highest
+skip.
+
+sctp_skipped_idata() compares late unordered I-DATA fragments against
+this one value only:
+
+	return sin->skip_mid_uo == mid;
+
+A reader who takes "last" to mean "most recent" could misjudge which
+fragments get dropped.
+
+The ordered skip_mid only ever moves forward, because sctp_ulpq_skip()
+and sctp_intl_skip() return early for old SSNs and MIDs. That means
+"highest" is accurate for both fields. Would "The highest messages a
+FORWARD TSN skipped" be clearer here?
+
+> +	char skip_valid;
+> +	char skip_valid_uo;
+> +	__u32 skip_mid;
+> +	__u32 skip_mid_uo;
+>  };
+>  
+>  struct sctp_stream {
+
+[ ... ]
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221001551.3139473-1-austin.linux%40gmail.com
