@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798086281;
-	b=m/mCTIjObxR69V5y0qkXpVbzh1xnkcwkMk4sP7bVORYp/HlCrGwM/adWIFCq8nyu4Q3t
-	 a3nb/dGzBghwZI8Vys4Kcn4QEYQy2MjD+rAMjcxC3eOxlE/TxfprDOqMFLwcw8pCX1LCr
-	 doLZDckMK9WSI7paiuPDolZ8DTIkZz6p27PT3gdnx4foa1dDq9Wp62IwmRF21Tw+EvCCG
-	 Lh0CMe9ZZYpqVTr8ns90D3kD6etMV3ZUMECW3euxwCHqWiDEUO5Z99FDv49gH9zsfRaqK
-	 3svMwwKbd+AOOlAs2DrZ/af9jB+5Y+CxR+3WXjoOIYrYDw03kBmGUVaE5gKLgdi9qAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798086281;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=94zvgymJnKdv0Mg5P5qVn86ppdPGq2WGMruyHbt6cA0=;
-	b=q2Vd3Ev2BEGrZv7NN3zYlIrqDuTDRk01USMOZZj8UuLTLKkRSm0U+YroGEdqBmOHipWT
-	 guW+6ci9tV9jzwB7rn3jXNhcE2LrVrBc6q4eoBuncO+ucIVrgNaFTPYZH07JR/cRlDRtr
-	 LFaJYxo0+JTMpCWhQV9RabrMheX8o6cVYycRj8u38ryLeVIUuZsrhlUGlYz9pE2HWgA4A
-	 2dBww5hy1zAc+CPumJ3IYdWcJWQb7cpYEvdru82/HlwhXb74BAs0q6ou122SOm9RqQFfR
-	 7n4wESO7/ZNMkX7J8wxTRo3vVcuHC8f2Zui7hdu0y7DLXaHHKN28s1bFHhlmMYWNbug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=EG1HDNCq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798086790;
+	b=CmwJdwnkSl+bwsL61zdussHPb4UGg9XM1dj23qWnoyBe3AoRm9yY2KiJ4HiCieqLfRZ6
+	 wlE7ve6xoDDJ4Q+wCTjrFQmCEPeJ9XoOz2YAYTCSVUTMmFq6I4icfP9ffF3IuXz9TCMHI
+	 H7KHI8GWWSSYbLoBLDviC80Eb4w3kErEIOA6bFtnRKSObu5LUWnGxt4b/JfSn3CHFAC7s
+	 XvipUsA4H6Mm0ZY1rPfS4UeJDUUYXHCRbEOJ3/Vqw/ZlTOEWTxQllxrik1VsBcVY4PilE
+	 GzdJ3IfzimYGA1kLN1tPzWqPIZp0Jg2nI8gN8XMw7TqbhpF5F/glyYl4oXxb88MOehw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798086790;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1CQ0CN2uCK/RwsWH8PLZJMwOuXzOtQvpMAKjRkaPwRQ=;
+	b=F/uHRj7Zbyrkf+kzsiQfTreQm4139AoUKR36U0QTXJSAhZasMH0k0NNbJZEAJu2KOKHp
+	 xak+y6Tl8gb9v/lnBjDnkKRvyNFiZaU6bLnsfTCczTesuE9ry+0YM8bNAYUfTWwf1v3Hu
+	 nVlmOUOf6UW2wvN7TfZbPTliOnFNawM/cWqs0LDwgJ53idIRGumM8e0XE4iVf3lL2dHPX
+	 gpS3prnoKaAkr1phZQ8O96gmY0NOWRkDWva31yz3LgbEV5fG7A1bS3IcjVGS2S7wmW6+e
+	 HNMkm5+SXJD1r6yMYB6Dm4nyJGKeTVgmJ3RMbHwBwOrQeGDmJ7TXr/UFST0drOVzDXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp99QfUf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C2B606A31A;
-	Thu, 24 Dec 2026 04:24:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C2B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADC3606A31A;
+	Thu, 24 Dec 2026 04:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=EG1HDNCq
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rgxohr5O+cr1LLKkt4FP1kgM5ocxGlp02C+FpHhovYGyFXqaWwqmPa4gYfL4+j2nWYK03s1eM2Pkj4cb05WajJejpid76eGPZ/7SQUX/CF9UdCVIqpa6w5XQpUhOW2FpvzHk9R8/KGXaaKg/aYsRB8CEGcA4YnqdPvZnVmCXH+3Rtnx+kg8Vy3H4rxVN+YPTvcBWxWwYcsSTBb+r+LdlwqD0LXIBx471rbfaG8XqxjanVmKrvnB91tVh7o55tUSvtTTCEf3xR47MH7BFY/9o53gugSQ5aTqf0w+y9k3KIvhku5AIjO/bbLp/K8DhMzeLeCXBuYZ8oIl9Z4dhTVsilw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=94zvgymJnKdv0Mg5P5qVn86ppdPGq2WGMruyHbt6cA0=;
- b=jpD42c6hZUKXvMPht6PHFaGkju/JPiopnK0r/D3XnwizvfmOoFRH5B2EN5+epmlj0bE4JP5LtFlkKBP4HKrDwO5WYsG7QXOmTCfFe9kvqRYqHYgfBmv7RCD7yN+Z6XZQSbGpgFZuw48OM0k1fy5CJlAKzwk6Gw/PgEyQfAKskPL1S/xSivH6fjj6bI4LkYedO8wfu7O5k9+tlktkuF2klC2v6/czbDdoIxmxWfMGL3Y5S4xL0U6GNcpxND3ofxojTZ0ZrtIuPTa/Lz/ja4VMpUDFfsnaod5yaPHb91rJKXwHGmHuye4iq0V2k4SfLNjATaBl7Ao03WEc3tyLrlnfZg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=94zvgymJnKdv0Mg5P5qVn86ppdPGq2WGMruyHbt6cA0=;
- b=EG1HDNCq+S6MA4J5XvBCRmhqJRxJ7/ZiOd6Nxk/Gg2qW4Kcn0oA+l8eBSRzCncNgfDQT9ECcyP3AP4U+OGbxzbWjSyq8WqRnOqpoiizksoii3C12vBX2h9qQv+0eMJBrIFO2f/zbdFfjHHR1xQBDL54ZbGx9lrxhg4f1mC0Xj64=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6) by BL1PR03MB6166.namprd03.prod.outlook.com
- (2603:10b6:208:31e::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 04:24:32 +0000
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 04:24:32 +0000
-From: chunjie.zhu@citrix.com
-To: jgross@suse.com
-Cc: andrew+netdev@lunn.ch,
-	chunjie.zhu@citrix.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	jbeulich@aol.com,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	paul@xen.org,
-	sstabellini@kernel.org,
-	wei.liu@kernel.org,
-	xen-devel@lists.xenproject.org
-Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu and Paul Durrant to CREDITS
-Date: Thu, 24 Dec 2026 12:24:22 +0800
-Message-Id: <20261224042422.143180-1-chunjie.zhu@citrix.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
-References: <20261223020640.119272-1-chunjie.zhu@citrix.com> <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com> <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp99QfUf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B601F000D9;
+	Thu, 24 Dec 2026 04:33:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798086790;
+	bh=1CQ0CN2uCK/RwsWH8PLZJMwOuXzOtQvpMAKjRkaPwRQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Cp99QfUfc17cEjW7ZinA8tjeyU4iU2fbTLnKogs7c8sXwAEUgk0BBY2Hca9N0a5ie
+	 YXX1RfSZEOleAvAIBDRqOssr+yFZLoNb22SHwUvlbO7wqvqlOq44k5bL/oazctUEfG
+	 yB4xaJbUzmZcDJdLio6ItLNFu8ymGhpf10ko8Ma6qy3DIYbli6rrnUHH9EuvtPBr3B
+	 j36JrMvNUHE3GKt/uKuO8/id8LRhxkpC6lHClmYGvl9zAMZw4bk+wXTVmAtlkBP31p
+	 4xISGJFPcB9VlHQla02vbnOSzdqb5Xg90VDNICasDrudSjueeBx58FZbfb4edQdntV
+	 afsUS8OCbnXBw==
+Subject:
+ Re: [PATCH net] r8152: use 32 KiB rx buffers for RTL8156 below SuperSpeed
+From: netdev-bot+sashiko@kernel.org
+To: krzysiek.sokolowski@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 04:33:09 +0000
+Message-ID: <179808678947.179043.17110703851828288771@kernel.org>
+In-Reply-To: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
+References: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI2P293CA0010.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:45::20) To LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,85 +64,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|BL1PR03MB6166:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0ae0a2c5-e7fe-4480-01f7-08df6175cebd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|366016|23010399003|376014|22082099003|18002099003|261026121527099003|261022075727099003|10067099003|261022105027099003|261026140227099003|261028144727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Atu3m9A8Q0c4Ldldn3sNmN715dt/+94LdsvjxoEDdrhURWMMX0U7+ySbyIzN/jexxUrvv4y3SFDJN89kv49vr6IMcscCetQyN/1bYHN/TTpgFWdfov/uqcZet2aHlH6BXZr52OMCW18GdiB+I5OcbjFFq9tFzHH2SUf5BMBPtRfKtPMBLxVAHBKwZoXtGlrIrVaR57ycRcqMTRaY1qyrrThjcTx1qCJOWl9YUQ/DmWXxF2/EH8Hk6LxwpwwOHanPYasNfXXQe6KuiQdwOjvzSXj4FbJX91J/vDheKne/GS60FDX7Xequ5J0nigm55AVUSmF/YLQ7t3nwWsRrJVXExPHaINdYIERwNRRxnjbIGdLtxOaCOX+GE2VMc/x/bQUB+pQtrvQP+5SuYY2QfsHOBrCXPemWLXgJ1yoktaac0ZOHXIkEg5mhyk3E3ryHy9U+OqkjC3QnwHAmgrAu06nb6CHFzR7bBxRsGwfSNfVb1c4FleZlHexFLrxvPIRreCGOBFiO8JdDjsGIsT+zUeq4+8xuuV52iZedNXIWmIQGqE847zhh8vxvEh94PPtipFiLQ0Kw9vS6RC6keYyrxRC32FO88xI8PrXDHSpGjg5Qhleqq8G/dJ3ciTfLOjYRKbaE0OhamPQpAdiCajWIRjeXaT3QJI6McGCjNL6BZBOTh9M=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(23010399003)(376014)(22082099003)(18002099003)(261026121527099003)(261022075727099003)(10067099003)(261022105027099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?f+73XOUxYBPyjnX61o3baLFGwQaDbL3y7ssabLoC/VIy0gOnkTqhanOT1iPx?=
- =?us-ascii?Q?91SvvkbsNSOus4ErSF3ahMK8u44YHAFQ+/mJcqpJ0KslvAMKwBrudu/77nIK?=
- =?us-ascii?Q?uaCRmtCXEUTC/qsSp5Oem2Ip9Ca05LdkSunImgrbZxCjojpr9dPTYgyWe0GH?=
- =?us-ascii?Q?EKeMmdVcqEfXKG/I89PDHEEGgurWu5GSKA4jCaDs3DkABqXK4gcYKgER67ep?=
- =?us-ascii?Q?M/MltLMxPfpbqoBrKuov/eJD1fkt2hxEVk498FtepQeUQoeLokr9JNzQZT89?=
- =?us-ascii?Q?pJ+/Kx+1irMjyqu7xAouPtu3gunYH2e88Cu6LU8CS6VXMzrGqjX43LR2W52f?=
- =?us-ascii?Q?1WQyWY3hPVCW46FHYei8xAVYpUgCwMcw0OVMj6kdEQcXX1gpbmifl30GJo9p?=
- =?us-ascii?Q?C+0oAUnH2vuIEU+D5X/+0Uwc2epyjkGIKUR5IdWVWUuCG+b9KIwHTjHT6ZVX?=
- =?us-ascii?Q?LESpDtPWOS0lSr8JijMigwGUztkYGuHCzHLMtDpSXUmSMmVGszghHK5xLe6P?=
- =?us-ascii?Q?cVH6i4K44z2f0gwJw3ZIfnNNLjqOFBAFRB/3BnmwK1lB+UgdRyyoyarvNt3O?=
- =?us-ascii?Q?5wDDdxzjkYBKMGW5qNaaJQDjDpr0X4kZw6s99bYsYpjZxLb7aJP+AtmjgeNv?=
- =?us-ascii?Q?U6556PW+d8Y00hIZsSRs3YZ2ocxR0E9b8o3VoN+xOSN7fFPsovXQBv/TpQcQ?=
- =?us-ascii?Q?ZCF3yFQ/mG45FI7/vFQm3ocqMtw5KWS4x0TYL5AFyU6hpxLHQTekiXO+/aWi?=
- =?us-ascii?Q?2xqMTZTMhjDAVTWJoyo7vXKq8bUhNm5wtn36LjQLfhpvrXnx6fuUTDTnnIXy?=
- =?us-ascii?Q?Njja3fCjsZScOzAIu6x/Pg3iCw4LWTdxThYYCNGvCNR07i3P4YevPMsRjoq5?=
- =?us-ascii?Q?k23zpHTfIsyCrXbTkkdaU9/STAXCwbVuMRqme4jvjasI8ptXw/ao2r/lx7FF?=
- =?us-ascii?Q?aNT15/H6T7BXFlICTZ1dbYoIomyNfkcF40scLnck7IFXjV0eVVJxjn1zQ0DQ?=
- =?us-ascii?Q?kQV0x4yweSCAKfP1VbHQoaAqWoUcH5o6pW+Kl0jiERrRe4UAX4nfeWK4eObv?=
- =?us-ascii?Q?gcfA0l63DhJyZV572aAwjW9bQ+95eMYV6wRvQiqhbbRTCA2cqnCGDpyVDmP6?=
- =?us-ascii?Q?QTMQ6HYtnc3pdvcZ4Dx7MaUDxEuCs0mN1lUIIfcKzG/R+KGaLoyRlaqr07Uu?=
- =?us-ascii?Q?/9cjnxokl84AFGWQTDkXE96EdLx4GafwAdvcBidC7UiHaYO0FptZxQtdVsLu?=
- =?us-ascii?Q?+Nj+vsnBUIJnME2HiNTrKdU0YwrM1QFUfFMFOiVe1ww+wQPfcEgN3h+eT7rx?=
- =?us-ascii?Q?Sa1SKnht38TPiI542g3oAV1DAxn6A23y0A8+wkT6DuPj01uZFTrBSLCIosqF?=
- =?us-ascii?Q?9h3IMRcfxtfCRECS7UQ82XFxO/tzrdR31vc/TkRwNOjpNgy+SZzXTwAfE5WX?=
- =?us-ascii?Q?CS2TgT7glBJnFMvAXVBigdPRqN1cBq65cDlSI/YGrPoHNFdJDrkfisSN9sFP?=
- =?us-ascii?Q?S7zv2AUROLr3GHYcypRYdO2LmjOjlj0D5Cp187MIryP8oHcI7WbX2K43u5iq?=
- =?us-ascii?Q?D7kc0C4NojPW3QPPot87KAlAVH4PNCtOKN94Bx/jKQIqewztAYIfOqyIcYMd?=
- =?us-ascii?Q?i48vQuWwqL7z0qUUnUUb03TKnvExLG2w7/UdlynjatFmn2PKL6LQBdQ4Tcz+?=
- =?us-ascii?Q?1xFpnvEAlxsW09N5lpK82bJ3f32ijhU2ZT1dA26+Wo445dMeCjpi1+GQKj6D?=
- =?us-ascii?Q?JjY2Dx53sQ=3D=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ae0a2c5-e7fe-4480-01f7-08df6175cebd
-X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 04:24:32.0754
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: x9eIfxtwlHe76pddZGpj19jKT5f/zCZCHK+mzxbuo1KI8nkk0FPTrk1fec5nm+U00E62dgQTf7rfR9FfKbs4Kw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR03MB6166
 
-From: Chunjie Zhu <chunjie.zhu@citrix.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 23.12.26 19:57, Juergen Gross wrote:
-> On 23.12.26 17:57, Jan Beulich wrote:
->> ... marking the driver orphan is imo a no-go. It's a crucial component
->> for Xen. A new maintainer needs to be found if the two present ones
->> can't fill that role anymore.
-> I agree.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch makes rx_buf_sz depend on USB speed only for
+  RTL_VER_10/11 (RTL8156) and RTL_VER_12/13/15 (RTL8156B).
+
+--
+
+r8152: use 32 KiB rx buffers for RTL8156 below SuperSpeed
+
+The patch changes rtl_ops_init() so that the RTL8156 (RTL_VER_10/11) and
+RTL8156B (RTL_VER_12/13/15) use a 32 KiB rx aggregation buffer when the
+device is attached below SuperSpeed. At SuperSpeed they keep 48 KiB. The
+goal is to avoid the order-4 allocation in rtl8152_open(), which can fail
+on small, fragmented systems.
+
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index d3bb7ee9c9bf3..6409b6be9c2c8 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+
+[ ... ]
+
+> @@ -9826,7 +9829,10 @@ static int rtl_ops_init(struct r8152 *tp)
+>  		ops->hw_phy_cfg		= r8156b_hw_phy_cfg;
+>  		ops->autosuspend_en	= rtl8156_runtime_enable;
+>  		ops->change_mtu		= rtl8156_change_mtu;
+> -		tp->rx_buf_sz		= 48 * 1024;
+> +		if (tp->udev->speed < USB_SPEED_SUPER)
+> +			tp->rx_buf_sz	= 32 * 1024;
+> +		else
+> +			tp->rx_buf_sz	= 48 * 1024;
+>  		r8152_desc_init(tp);
+>  		break;
 >
-> As I have reviewed quite some patches for xen-netback and done several
-> fixes, I'd be fine to act as a maintainer.
 
-Thanks Jan, fair point, and thanks Juergen for stepping up.
+[Severity: Medium]
+Should the RTL_VER_17 (RTL8159) case in rtl_ops_init() get the same
+treatment? It still sets 48 KiB at every USB speed:
 
-I would also like to help as a co-maintainer. I work on Xen full time
-at XenServer, where xen-netback carries all guest network traffic, so
-I deal with netback issues from production and test regularly. I have
-also been reviewing the recent netback patches on the list and will
-keep doing so.
+drivers/net/usb/r8152.c:rtl_ops_init() {
+    ...
+	case RTL_VER_17:
+	...
+		ops->change_mtu		= rtl8156_change_mtu;
+		tp->rx_buf_sz		= 48 * 1024;
+    ...
+}
 
-If this is fine with everyone, I will send a v2 that lists Juergen and
-me as maintainers, keeps S: Supported, and still moves Wei and Paul to
-CREDITS. If you would rather start with me as R: first, that works for
-me too.
+RTL_VER_17 uses the same r8156 ops as the chips patched here
+(r8156_init, rtl8156_enable, rtl8156_up, rtl8156_down and
+rtl8156_change_mtu). RTL_VER_16 already uses 32 KiB. After this patch,
+RTL_VER_17 is the only chip that still uses a 48 KiB buffer below
+SuperSpeed.
 
-Thanks,
-Chunjie
+Behind an EHCI-only host it still goes through this path:
+
+rtl8152_open()->alloc_all_mem()->alloc_rx_agg()
+    alloc_pages(mflags | __GFP_COMP | __GFP_NOWARN, get_order(48K))
+
+That is an order-4 allocation. If any of the RTL8152_MAX_RX allocations
+fails, alloc_all_mem() jumps to err1 and open fails with -ENOMEM. That is
+the same failure the commit message describes.
+
+The commit's reasoning seems to apply to this chip too. Its max_mtu is
+also size_to_mtu(16 * 1024), and r8153_set_rx_early_size() already
+handles RTL_VER_17, so a 32 KiB buffer would still give a positive early
+size.
+
+If RTL_VER_17 is left out on purpose, could the commit message say why?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-main-v1-1-bf62a9f34be7%40gmail.com
