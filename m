@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079538;
-	b=YjnvIgErwERWht+ONlwRjEXONYYzp4byopY1JFEOlSntUefsvPbkuTIVlQcfnsFv2kph
-	 kVFRzs+8uYLCjRPBi1T1pFe/6CrjoU9HOXSBcn8Cu3zjiG4XDMQtJq4WfAUC77BtU4bXH
-	 vEll/kObAv/rPm8CSHDCRRtDxCx9AG2Qg1JqRhVV1uTC8vT626LO3CyI2El6d5l6tmxtz
-	 JF0LLm7wCTnE2KVZ7Y00LoVvQBmyfbyqZb14dyyCtRGvsYpZ0Y3ln2GKT7NdjLy5weRcb
-	 4Y3T6qNdVjYfZt7V0q8doYjiZy8Iq9Rf3HWfylJYuAMrAJURQ7pLapW9N54fmJULpgg==
+	t=1798080523;
+	b=m8JRQPsVa5f6+K5OcjKIQidh4zvA/1KxBzwQTdgLt+gZo+lRhH+6zHd83oKhwUCTD2Hg
+	 wLeY8ZpocY1EnOVNpyUIGlDdUtag9MrW1ZIshl+GGiGs1oyzI94O/5p8vRFtrp4mnHnH1
+	 0AQeHN0iPg7ZdyAoAAe/5Qjb4SGpSd5ViZWgFuqQMAAjSzXvd6UaPGLqLCy9i1ou/n7yZ
+	 OcxDJt+wyle+jt+gd+RasoVFfMITFeOb7UUVGBAQkrzEx140dlDZIDAY9N/Bc85UJEqw5
+	 NUpSXt3qI1KvbTZgbCpPv+WNc1HUxiKuntseMEPYzXkXy2EPdOqsVml4ytHwPhs0OIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079538;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0zqs3Md6tr8TYBT/bcMulXj5zcaFjk/pezjdhsI/4AE=;
-	b=uX3WLQd30w4wRfngmyLX08qpS4AErtHxFBwktHrZOlRqp8l7y/sPDjZPVw1gtoA8rLKJ
-	 uBgoK/m2/iCcvZBCPnyM/Tc/3yHJYSV2s//2VrfEgGcNp8BV9pcQihQsuaGpQg+ahM0I6
-	 YoTsBwslrPnsIXk14u4PJ/ik7Xjsj3TOwcg3hKi+GwwrvNS0SjAhl/Je2MWzVd47QRyeU
-	 VxHBYRVry8OTP5nyv0tmGtAe4HRji4hEwp4Zo3VoW6A99ruCzNuo8n9/C7cLc4Ck0ystf
-	 eOfccHz0SVMCkm5WG0F0XYH4ZQ/FwNmA3255TolTW7R8KG+sjeSsLnEKwhp5VpjM8Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080523;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=iSL1wRR5mTGglB42gs2D45re3Blm8P0cKnCxYXo/KF4=;
+	b=d8zmtDnTjnUNCuwQEwoVhfta/aDTj5C50wFUx8rtXFYGmreJcE9QNz1GKEf0QPijHg/z
+	 FYqQ93dB9dDczm8fbWYsPCM1Ymw/xBB0j8k60fELqcy6xdj2mfgEnjA1a4UzXhzh5pm4Z
+	 wp0mPcl2iU4vs66MWhUa9s6wzt+8MiRnHCSnuQLc9ZZTPvTEiWBvBoRuLOGbkW7U+3I//
+	 WpWJxtYfWM4xVOXFuiKE++YaBIdJZvIBVKMIUeeWkRc+c60k6WwzV32zh5xCsvwh6WB4s
+	 42/2TFCL/bMy0fVT5srbb6M2TOyO9ddaqT8uI4lexq5Xbzjos0QcC0TIVkp15CY3ZSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w6Z7OgQ5;
-	arc=none smtp.remote-ip=91.218.175.104
-Received: from out-104.mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC06E606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC06E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w6Z7OgQ5
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=N0pI+8wMHUz3cFG3oXf3o7C5xd76XS4Xoj0vb92ZzyI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798079534; v=1; x=1798684334;
- b=w6Z7OgQ5JUtqEAr9zsg0kBqakXdoaLXH3k3OJlplmgbFNDF0ye7G8PcDBu/EGgcdI/+/32tg
- kyCL3uMqoUZuBX84a9NcErSyQ6XtA4xV+SYpIZ4Q6fmPAs/1ulc1WfyQQG/F1+WGvn3EXf7tMVq
- oKstzoC7dsZoxbBCTLb5Umug=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0c9564f7dc6bc32a;
-	Thu, 24 Dec 2026 02:32:14 +0000
-X-Mizu-Trace-ID: 0c9564f7dc6bc32a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <370d9094-92b0-4440-aa47-92ca7c652d79@linux.dev>
-Date: Thu, 24 Dec 2026 10:32:09 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4ED606A338
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4ED606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8667f7cff70so2453051a34.2
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 18:48:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798080521; x=1798685321;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iSL1wRR5mTGglB42gs2D45re3Blm8P0cKnCxYXo/KF4=;
+        b=OkV8VZY91JPhaRmaUec+fIrUtSPiOGWdRNK4tGZ0Rqeya286ceznJ5V/4GwtF13QeF
+         iG7IXj+bGy8/OK5gAIAaVm8oo/gx86ETpJfmeITgf2/hiw6oe+/gMSxpGhTvTfNBmKWI
+         zgxczDweeqXy7HKb2ZKqA43Yaj/l9dQ1NpA9lm+xj+V1owbaqXv9bn+Fih3yi04k7ddb
+         JhDcJhLKZpA7pBNVhlkoNglsHhTDDCRNNIfl5TskIQwrDLCkcDLOsWDaY1dqzQFN/BBI
+         6XZGb50XzSL44U9eJfk6st3bmhKXPkpyeMANzWg2fzyHE5QpzK2S9ycm1V194/OyU0F6
+         rnPg==
+X-Forwarded-Encrypted: i=1; AL+hErGOG2rHEgyqSn2pn5ofToPZYaLAFWnK6q9hk96Jv6a1GYaJhBRTOh2N9CbVFiH4ehsMg86SwoU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZCtwoYMyIWJ/pQiaiLB7Jj4IRysL4NjCNk5iqCx3bZn88du4j
+	GMG2NtfLDvH6eC04TmFT7Pz56ArilKeQTb8QXKx4Xf2i8myjeiS18MrsaNLYfWjti6VdxoSmU6D
+	mDJzo+O89p/JoGICahgqfwzGSJnCXspsBVciP97E3j6UfmDjsxH9wwhJOFX0=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,106 +58,163 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] sock_diag: add missing netlink_ns_capable() check for
- SOCK_DESTROY
-To: Asterios Panoras <asteriosp98721@gmail.com>, netdev@vger.kernel.org
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- ncardwell@google.com
-References: <179803980243.2731582.16893190841696331558@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <179803980243.2731582.16893190841696331558@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:c137:b0:586:85aa:f250 with SMTP id
+ 5614622812f47-5899cabccd6mr6844088b6e.30.1798080521731; Wed, 23 Dec 2026
+ 18:48:41 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:48:41 -0800
+In-Reply-To: <6b2c6891.730ae3bf.1c51ce.003a.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c8809.649a30c8.2d8e6e.0529.GAE@google.com>
+Subject: Re: [syzbot] [wireless?] WARNING in mac80211_hwsim_tx (3)
+From: syzbot <syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com>
+To: johannes.berg@intel.com, johannes@sipsolutions.net, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
+	netdev@vger.kernel.org, ryder.lee@mediatek.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
+syzbot has found a reproducer for the following issue on:
 
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=11749773580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=8b2efacf5ef9ffd2
+dashboard link: https://syzkaller.appspot.com/bug?extid=aff609de9ebd785bf4b2
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: i386
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13eb48ed580000
 
-On 12/23/26 11:30 PM, Asterios Panoras wrote:
-> SOCK_DESTROY lets a process with CAP_NET_ADMIN close sockets that belong
-> to other processes. The request is sent over a netlink socket, and this
-> is what "ss -K" uses.
-> 
-> The permission check is in sock_diag_destroy(). It uses ns_capable(),
-> which only looks at the process that sends the request. The netlink
-> socket may have been opened by a different process with fewer
-> privileges, and that one is not checked.
-> 
-> The same problem was fixed for other netlink code in 2014, in commit
-> 90f62cf30a78 ("net: Use netlink_ns_capable to verify the permisions of
-> netlink messages"), which also explains why both processes have to be
-> checked. SOCK_DESTROY was added in 2015 with the old kind of check, so I
-> think it was just missed.
-> 
-> Fix it by using netlink_ns_capable(), which looks at both. It needs the
-> request skb, so pass it to sock_diag_destroy() from the TCP, UDP and RAW
-> code.
-> 
-> "ss -K" works as before. It sets a destination address when it sends the
-> request, and in that case only the sender is checked, see commit
-> 2d7a85f4b06e ("netlink: Only check file credentials for implicit
-> destinations").
-> 
-> I tested this on the current net tree with User Mode Linux. The test
-> opens a netlink socket without CAP_NET_ADMIN and then sends the request
-> with CAP_NET_ADMIN:
-> 
->   before: the request is accepted and the target socket is closed
->   after:  the request fails with EPERM and the target socket stays open
-> 
-> The result is the same for TCP, UDP and RAW sockets. When both have
-> CAP_NET_ADMIN, the request still works. I can share the test program
-> privately.
-> 
-> I also ran "ss -K" on TCP (IPv4 and IPv6) and UDP sockets. As root it
-> closes them, and without CAP_NET_ADMIN it fails, same as before.
-> 
-> I did not find a selftest for SOCK_DESTROY. I ran two that use sock_diag,
-> net/af_unix/diag_uid and net/mptcp/diag.sh. The results are the same with
-> and without the patch: no failures, and 3 checks of diag.sh are skipped.
-> 
-> An AI assistant (Claude) was used to help find and fix this. I reviewed
-> the patch myself.
-> 
-> Fixes: 64be0aed59ad ("net: diag: Add the ability to destroy a socket.")
-> Signed-off-by: Asterios Panoras <asteriosp98721@gmail.com>
+The issue was bisected by AI to:
 
+commit d5edb9ae8d568745f893c5c5fa3837d85311b131
+Author: Felix Fietkau <nbd@nbd.name>
+Date:   Tue Mar 14 09:59:53 2023 +0000
 
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+    wifi: mac80211: mesh fast xmit support
 
-> ---
->  include/linux/sock_diag.h | 2 +-
->  net/core/sock_diag.c      | 4 ++--
->  net/ipv4/raw_diag.c       | 2 +-
->  net/ipv4/tcp_diag.c       | 2 +-
->  net/ipv4/udp_diag.c       | 2 +-
->  5 files changed, 6 insertions(+), 6 deletions(-)
-> 
-> diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
-> index 110978dc9..76d3b9bf6 100644
-> --- a/include/linux/sock_diag.h
-> +++ b/include/linux/sock_diag.h
-> @@ -95,5 +95,5 @@ bool sock_diag_has_destroy_listeners(const struct sock *sk)
->  }
->  void sock_diag_broadcast_destroy(struct sock *sk);
->  
-> -int sock_diag_destroy(struct sock *sk, int err);
-> +int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err);
->  #endif
-> diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
-> index f67accd60..0308b1df0 100644
-> --- a/net/core/sock_diag.c
-> +++ b/net/core/sock_diag.c
-> @@ -309,9 +309,9 @@ static int sock_diag_bind(struct net *net, int group)
->  	return 0;
->  }
->  
-> -int sock_diag_destroy(struct sock *sk, int err)
-> +int sock_diag_destroy(const struct sk_buff *in_skb, struct sock *sk, int err)
->  {
-> -	if (!ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
-> +	if (!netlink_ns_capable(in_skb, sock_net(sk)->user_ns, CAP_NET_ADMIN))
+reasoning:      https://syzkaller.appspot.com/ai_job?id=cd3c5066-8075-42be-96fa-581cb90a7276
 
-nit: Using netlink_net_capable(skb, cap) is simpler.
+AI-generated root cause summary:
+On mac80211 drivers that implement legacy .sta_add/.sta_remove callbacks instead
+of .sta_state (such as non-MLO mac80211_hwsim), a mesh peer station added
+without NL80211_STA_FLAG_AUTHENTICATED remains in IEEE80211_STA_NONE with
+sta->uploaded == false and uninitialized sta->sta.drv_priv (sp->magic == 0).
+Such a station can still be installed as an active mesh path's next_hop via
+NL80211_CMD_NEW_MPATH/SET_MPATH (mesh_path_fix_nexthop()), and
+mesh_fast_tx_cache() caches the path without checking sta->uploaded or
+WLAN_STA_AUTHORIZED (unlike ieee80211_check_fast_xmit()). On subsequent frames,
+ieee80211_mesh_xmit_fast() calls __ieee80211_xmit_fast() with this unuploaded
+sta; ieee80211_queue_skb() returns false because ieee80211_get_txq() rejects
+!sta->uploaded, causing execution to fall through to ieee80211_tx_frags().
+Unlike __ieee80211_tx(), ieee80211_tx_frags() does not clear control.sta when
+!sta->uploaded, so it passes the unuploaded station directly to drv_tx(),
+triggering WARN_ON(sp->magic != HWSIM_STA_MAGIC) in mac80211_hwsim_tx().
 
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=aff609de9ebd785bf4b2
 
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
+
+------------[ cut here ]------------
+sp->magic != HWSIM_STA_MAGIC
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline], CPU#2: syz-executor171/6109
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline], CPU#2: syz-executor171/6109
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at mac80211_hwsim_tx+0x1f18/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2262, CPU#2: syz-executor171/6109
+Modules linked in:
+CPU: 2 UID: 0 PID: 6109 Comm: syz-executor171 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline]
+RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline]
+RIP: 0010:mac80211_hwsim_tx+0x1f18/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2262
+Code: b6 58 1b 89 de e8 58 e9 7c fa 84 db 0f 85 e5 ee ff ff e8 3b ef 7c fa c7 44 24 38 0f 00 00 00 e9 0c ff ff ff e8 29 ef 7c fa 90 <0f> 0b 90 e9 7b e5 ff ff 48 8b 44 24 10 48 05 88 04 00 00 48 89 44
+RSP: 0018:ffffc900031bef58 EFLAGS: 00010293
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000201
+RDX: ffff888025d90000 RSI: ffffffff87924b8f RDI: 0000000000000005
+RBP: ffff88804e09ad58 R08: 000000006d537749 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000000
+R13: ffffc900031bf110 R14: ffff88806c982d80 R15: ffff88804c60adc0
+FS:  0000000000000000(0000) GS:ffff88809519e000(0063) knlGS:000000005676b3c0
+CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
+CR2: 00000000ff870000 CR3: 00000000692b9000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ drv_tx net/mac80211/driver-ops.h:38 [inline]
+ ieee80211_tx_frags+0x5c9/0xa70 net/mac80211/tx.c:1810
+ __ieee80211_xmit_fast+0x834/0x2b70 net/mac80211/tx.c:3896
+ ieee80211_mesh_xmit_fast+0xbc1/0x1260 net/mac80211/mesh.c:824
+ __ieee80211_subif_start_xmit+0xb36/0x16a0 net/mac80211/tx.c:4484
+ ieee80211_subif_start_xmit+0xf8/0x7c0 net/mac80211/tx.c:4741
+ __netdev_start_xmit include/linux/netdevice.h:5501 [inline]
+ netdev_start_xmit include/linux/netdevice.h:5510 [inline]
+ xmit_one net/core/dev.c:4078 [inline]
+ dev_hard_start_xmit+0x121/0x760 net/core/dev.c:4094
+ __dev_queue_xmit+0x1bef/0x48d0 net/core/dev.c:5114
+ dev_queue_xmit include/linux/netdevice.h:3502 [inline]
+ packet_xmit+0x24b/0x320 net/packet/af_packet.c:277
+ packet_snd net/packet/af_packet.c:3176 [inline]
+ packet_sendmsg+0x32f4/0x5020 net/packet/af_packet.c:3208
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ sock_write_iter+0x560/0x5d0 net/socket.c:1267
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x1f8/0x250 fs/read_write.c:724
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+RIP: 0023:0xf7ec4fbc
+Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
+RSP: 002b:00000000ff8737e0 EFLAGS: 00000246 ORIG_RAX: 0000000000000004
+RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00000000ff87392c
+RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
+   4:	e8 0c 89 02 8b       	call   0x8b028915
+   9:	5d                   	pop    %rbp
+   a:	fc                   	cld
+   b:	31 c0                	xor    %eax,%eax
+   d:	c9                   	leave
+   e:	c3                   	ret
+   f:	90                   	nop
+  10:	90                   	nop
+  11:	90                   	nop
+  12:	90                   	nop
+  13:	90                   	nop
+  14:	90                   	nop
+  15:	90                   	nop
+  16:	90                   	nop
+  17:	90                   	nop
+  18:	90                   	nop
+  19:	90                   	nop
+  1a:	90                   	nop
+  1b:	90                   	nop
+  1c:	90                   	nop
+  1d:	90                   	nop
+  1e:	0f 1f 00             	nopl   (%rax)
+  21:	51                   	push   %rcx
+  22:	52                   	push   %rdx
+  23:	55                   	push   %rbp
+  24:	89 e5                	mov    %esp,%ebp
+  26:	0f 34                	sysenter
+  28:	cd 80                	int    $0x80
+* 2a:	5d                   	pop    %rbp <-- trapping instruction
+  2b:	5a                   	pop    %rdx
+  2c:	59                   	pop    %rcx
+  2d:	c3                   	ret
+  2e:	90                   	nop
+  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
+  36:	00
+  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
+  3e:	58                   	pop    %rax
+  3f:	b8                   	.byte 0xb8
