@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146031;
-	b=OYnNrlckILZrI3hgKO1PnwyGL9PJmVcdZDosjpb1r5JCsWezmwtgRH7j0HhEzacK/MI4
-	 q7G4rlqiV8pbfwAwXDET0E1nKI6wTnfkCxDuADSgET3F8mldD0B0Y594ccAfNq3h0BtFh
-	 AtdO6CRPJ5jdCgE2LzyF0IrR/3/fEXjzoT3aqSZ7hj386yt/dmF28fQosMd1OuTGiCpyw
-	 FbsOG0nGk848b3Vgn5RN2UUyOp8az95AhRce5zp8R+N7o//52BC//bjkzKevkGGgjkawq
-	 Yb0s/8nvHKnxyqV79rdQx+Jgmbx0cTmKi8dB+NIi87ikhHUOH05uEguAxSNFOxSU8QQ==
+	t=1798146637;
+	b=dzj9im38arEvAkTLOh2WzbM/c4e+1F6nulIG7OmArVSlS2MQQ733uiezKIOA5nqaj7yz
+	 mVfkB7M1hV+tUSCC1GDbm6097eRw6Ts5PUSjge1wq09QkBog5enbsSbthczqQJ434beyG
+	 P0d25Uw8dkE8JGJxxlUaw7+d5ANjDsGXnqw3HTmV8ARd1fOfbZ6HWaLXyVNShJyDb0gsv
+	 IJCzYF8Q1pJUxdqYKXdBHgKdkuW/jA4zU4ii1AGH1zlHfa3oYU8NemIk0ZBUqH9y3qX/O
+	 rUAE3Jm9ZDAdEyEltmeX8dw6nDcw8lwhq9yaoQFVXLwpkZYLiBVrKK84sTqI7HXoupQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146031;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Tc5HkIV7GEjBfoVGQEJocHrzeKTnWDrqk2cDpSPhpGg=;
-	b=HsEKd+cwPClWMhT4wvWUlNhs8DLdk7VCEJyRmLR9WjR8h0QcelJ0fMnfzVjfKViyxnQT
-	 U8YV64E487YANGEIymPZLZIRPSUaNODyeI2RM4kdxWHcQ9GxJXQPY0pof/lnX2VaZJPaB
-	 9dKse8d/vlkj0ebK6Lo+8h5IN6L3EpZ7ZOdZpwvXgM1gqf/QSeisIwiYnGRsfEa5b5I0X
-	 tNAxDcp2I8U6caKe93KUm6/5MSSUn166YxG2SnM0HoW31SKCbVjCTKxX3+N7ZIoewpV8a
-	 mZC0D7DG6mheJwFvGXnaFBYnIWqwY5pjZ6AMvxS/tlor6GruSFX8eEMVnzUIpgnOh8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146637;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4CXL1GPtFu5DeKd3pTRgqnM9NcYVO2S0MP88h8SaoBk=;
+	b=X15fXK0zIANYSGwLjRWOC8h0vhzZjAcCaQtxMepaw6A0MDogfY1MqidC3tW+LJe3heZI
+	 /tYTI+AqQrx/PeXLxHNEwnUkVBocryNNYnXeJAdovsj13ScGVjNunNk50/GHuLKtLt4EC
+	 ubrBugy1KZagdC2UUAmtlZfrrU3NV9hq/boDZpF6+LBq+rDjWa+6h/dWYYunRiqDMDm9g
+	 cz8xaKYh0qKtGwwlGBBTKWJvVNMrPoEUKWGjsoTN+5EBY1q9CzvxHNYXowFqDSUlIyi4N
+	 w2SX7Sr/rjF9+l6bzeh1IvyYyfRo8p7Aj1VW5lVDqwwxUD4gQZUJpH+eg0Scoe+sc8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=la6hZIoE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDC5tUF3;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC569606A327;
-	Thu, 24 Dec 2026 21:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FB6606A33B
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 21:10:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FB6606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=la6hZIoE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF03E1F000D9;
-	Thu, 24 Dec 2026 21:00:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146031;
-	bh=Tc5HkIV7GEjBfoVGQEJocHrzeKTnWDrqk2cDpSPhpGg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=la6hZIoEH/S60zO3zHj49eIe0InsR5IS3/JugJtHzbsXEKHnj2H3YY6uznOfbC3Co
-	 dcFb5sJ6Lf8bvWdNw8EzWZo5r7ikDats20JInT97HRfpGdbVhUrft/8jL/qyYSRLST
-	 EcoV2S1/JzVuRG+nsk3YH/Js7sKDOg2XRNPCy6jok/egkEOTN6WYUQcASnSFSFH/jP
-	 HbweHIN7S1SXW+WYEYt2+v6ftxCx2stBwWZQYV/8zacIPdIpe9IS3RIC95l8T3zdtd
-	 ssmIXLa/SOcwvczYCtF7oX/Eb/aDSQ9Ymf/u1ivKARRv4BKt6DBhmGs/BB8mXAnZlS
-	 BD21dtESGqvJA==
-Subject: Re: [PATCH net v2 2/3] seg6: enforce seg6_require_hmac on
- decapsulation without SRH
-From: netdev-bot+sashiko@kernel.org
-To: 1578597627@qq.com
-Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, dsahern@kernel.org,
- idosch@nvidia.com, horms@kernel.org, stefano.salsano@uniroma2.it,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 21:00:30 +0000
-Message-ID: <179814603034.179043.18244321554255731444@kernel.org>
-In-Reply-To: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
-References: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDC5tUF3
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so25506625e9.3
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:10:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798146633; x=1798751433; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4CXL1GPtFu5DeKd3pTRgqnM9NcYVO2S0MP88h8SaoBk=;
+        b=lDC5tUF3Q51Db2MPr4nEufnmj3y6qhLXBIk5mL+azFJFU5WM34YItgDMBijxezUQlS
+         3uUegcHvzkLgjd2xlU9Sbwh+84GunATfWmM/2FlYqy0rUjM+j9qtjx7VP4otPdt3r38K
+         JM5Y0qhl1oGHQnLwgyIyUR4rfyHBpgsmkUZXvtUQkcPpVhhFvaCIV1Kn4OWxFMrgOPfk
+         Dk5xgqZs4mOYp6M/QH7nN1b8Nf385VPi4flShMCSXom9nXwIteUJ7pxFIFmzhlqfzGIJ
+         ai7WSnzZKxY4qRlXB9Fr9xFJpmx+1T+vRVT47Us/V62DMEotp5QQ7rX2f5m/9Vnw6/Ht
+         NoJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798146633; x=1798751433;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4CXL1GPtFu5DeKd3pTRgqnM9NcYVO2S0MP88h8SaoBk=;
+        b=WxjNl2FSI189/dXXieUrQZjQnaEHFuQvwIiLL38D/PAh1jN+PEudRyK32VNWUDhEaS
+         WzPutOYGx9ACX09HZC0COIgPQEY2o7H5Zygo6FRciRDMSLi3ptZ499xz9I9NEgSKaaDE
+         9VzqJrFwCmwIVij/6kY+U/1NC/TbWV2fFsDozAgTJhXB66y8+A16GRCoI2EP/Dn/z9Z/
+         IUSNqIwQZeahd1aphezu+sEM1qcklZg+P2dBosuNjcYAq3nR1pdqkpF8Ix/OjpbvJFwG
+         NUHrblAYM8khx8QiWmqdAFT0pMAJ1jte+7mrGazfwMb+UvE8WNbqRI4QLLcxdcMOXkrc
+         TTJg==
+X-Forwarded-Encrypted: i=1; AL+hErFORu4t21zIX7CuE85JoKPBH95XG3M0h7yIXI1R6ATi4JkRr5snxHym1MGJGhojTl6GmlJpQKo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNfq08Jm1umofhlrPSq+tOR0iHo3lwTIgkPJMPFUsNwcLGZebf
+	9gMSGduxYlK35KPsKIjjlssPLXs008Gft49JZ60uZiNjEyQeC7tfcP+4
+X-Gm-Gg: AZFdTZcPbCn+4PF6L9YUSvJJVT4o/mtMxxts8/jsN5vxl72kozUGIO5htKVhABguprx
+	GYXR7RUl6nD17iZvIe7n6NuIsYJr6H84G3Vdkp40+Iv+hfmD3wYvNV+2FPQS07F7fbUWDbSi3Gt
+	gN2SgnHEZo0in/F/JXmINKTLGP/yyu/JkNZUDsLJjd5unXCwkLEyaB0v0UzzS28vMvYEZofs4Ax
+	QXcaTYDiNyaZNGd9PWZRcpgthAeOfL1Fbj+ISwbQcpNa6BagLWfR1LtboHq5D8hQI9B3r0XFbSP
+	6biAcK5+FZThXmkRwvXFzBxH+vqMJvOwlHx2h5V/kkU3yYOKFhARS2cvJKya4Viu+tvPAmn8ETU
+	Pc+rgC890KPif77jcph2FY1j8vFekHjbKclLk2m0ji/v/O5YHItti3afHus30URsWM6WczjYzDv
+	hTtg5xEHxhsD4NN8Lb47NZnwQjoxMj3vmM+Km27fsGOlk7eYOtyB3M604Vw29jd/Z6y9CJzz3yv
+	5UFU4ZfMgFVK9niDMZGdIMvYULK1Ip3a6RDofrBogl9ZZA37j+nZruuzkg49EZC5tu2amIQqXXc
+	lsnNR+XfKKocvTRTEZFjTrzWD571Ckno7OzeJPq732FErrnNTQ==
+X-Received: by 2002:a05:600c:3b1b:b0:4bd:d4b0:d9bd with SMTP id 5b1f17b1804b1-4bdd4b0d9fcmr145621055e9.22.1798146633196;
+        Thu, 24 Dec 2026 13:10:33 -0800 (PST)
+Received: from metepc ([46.197.185.164])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm16457154f8f.52.2026.12.24.13.10.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 13:10:32 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Mythili Prabhu <mysuryan@cisco.com>,
+	Vijay Subramanian <vijaynsu@cisco.com>
+Cc: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2 1/2] net/sched: pie: stop the timer before the final reset
+Date: Fri, 25 Dec 2026 00:09:56 +0300
+Message-ID: <20261224211010.1884104-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,129 +104,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+__qdisc_destroy() calls ->reset() without the root lock, while the
+adaptation timer is only stopped later in ->destroy(). The timer can run
+during the reset and, for example, divide by avg_dq_rate while it is being
+cleared.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Shut the timer down first when the last reference is gone.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: d4b36210c2e6 ("net: pkt_sched: PIE AQM scheme")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+v2: split into one patch per qdisc
 
-- [Medium] The patch changes what seg6_require_hmac=1 means for existing
-  deployments, and no sysctl value preserves the old behaviour.
-- [Low] docs: seg6-sysctl.rst over-indented bullet continuation breaks
-  rST rendering
+ net/sched/sch_pie.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
---
-
-seg6: enforce seg6_require_hmac on decapsulation without SRH
-
-This patch makes decap_and_validate() call seg6_hmac_validate_skb()
-every time, and changes seg6_hmac_validate_skb() so it accepts a NULL
-srh. With seg6_require_hmac set to 1, SRv6 packets without an SRH are
-now dropped at End.DX2, End.DX4, End.DX6, End.DT4, End.DT6 and End.DT46.
-
-> diff --git a/Documentation/networking/seg6-sysctl.rst b/Documentation/networking/seg6-sysctl.rst
-> index 1b6af4779be11..7fade1ea5f849 100644
-> --- a/Documentation/networking/seg6-sysctl.rst
-> +++ b/Documentation/networking/seg6-sysctl.rst
-> @@ -21,7 +21,8 @@ seg6_require_hmac - INTEGER
->  
->  	* -1 - Ignore HMAC field
->  	* 0 - Accept SR packets without HMAC, validate SR packets with HMAC
-> -	* 1 - Drop SR packets without HMAC, validate SR packets with HMAC
-> +	* 1 - Drop packets without a valid HMAC TLV (including packets
-> +	      without an SRH) and validate SR packets with HMAC
->  
->  	Default is 0.
->  
-
-[Severity: Low]
-The continuation line of the new value 1 entry is indented four
-columns deeper than the text of the bullet item. The bullet body
-starts at the "1", two columns after the tab. The wrapped line starts
-six columns after the tab.
-
-reStructuredText does not read that as one wrapped paragraph. When a
-line is followed directly by a more-indented line, with no blank line
-between them, docutils parses the pair as a definition list item.
-Sphinx will render the first line of the value 1 entry as a definition
-term, and the remainder as an indented definition body nested inside
-the bullet. The -1 and 0 entries next to it render as ordinary
-one-line bullets, so the list will look broken in the HTML and man
-output.
-
-seg6-sysctl.rst is listed in the networking index toctree, so this
-shows up in the published documentation. It has no runtime impact.
-
-Could the continuation line be aligned with the "1" (tab plus two
-spaces) instead?
-
-[ ... ]
-
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index b76e98effd74c..1124d34a96bd5 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -262,7 +262,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
->  		return false;
->  
->  #ifdef CONFIG_IPV6_SEG6_HMAC
-> -	if (srh && !seg6_hmac_validate_skb(skb, srh))
-> +	if (!seg6_hmac_validate_skb(skb, srh))
->  		return false;
->  #endif
->  
-
-[Severity: Medium]
-Will this break existing setups that run with seg6_require_hmac=1 and
-receive SRV6 traffic without an SRH?
-
-Before this patch, value 1 required a valid HMAC TLV on packets that
-carry an SRH. Encapsulated packets without an SRH were still
-decapsulated. Now, when srh == NULL, seg6_hmac_validate_skb() does this:
-
-	tlv = srh ? seg6_get_tlv_hmac(srh) : NULL;
-	...
-	if (require_hmac > 0 && !tlv)
-		return false;
-
-As a result, every packet without an SRH that reaches these behaviors
-is dropped.
-
-Packets without an SRH are a normal format. HMAC cannot protect them,
-because the HMAC TLV only exists inside an SRH. The kernel's own
-H.Encaps.Red creates them for a single-segment list without HMAC, in
-seg6_do_srh_encap_red():
-
-		skip_srh = !sr_has_hmac(osrh);
-
-RFC 9800 compressed-SID traffic and reduced encapsulation from other
-ingress routers also create them.
-
-After this patch, none of the values -1, 0 or 1 keeps the old mode of
-"enforce HMAC on SRH packets, accept reduced encapsulation". Setting the
-sysctl to 0 as a workaround means SRH packets no longer have to carry an
-HMAC.
-
-The commit message says that reduced encapsulation is now rejected.
-However, the patch is presented as a fix with a Fixes: tag, and the
-message doesn't discuss the effect on existing configurations or on
-stable kernels.
-
-The later patch in the series, "seg6: enforce seg6_require_hmac in
-NEXT-C-SID End/End.X", applies the same drop to NEXT-C-SID End/End.X
-with a non-zero argument. So this behavior is still present at the end
-of the series.
-
-Could the stricter policy be added as a new sysctl value (for example
-2), so that value 1 keeps its current meaning? If not, could the commit
-message state the compatibility impact clearly, and could that impact be
-weighed before the patch goes to stable?
-
+diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
+index 6b1ac5c543f8..4206dd0af442 100644
+--- a/net/sched/sch_pie.c
++++ b/net/sched/sch_pie.c
+@@ -536,6 +536,9 @@ static void pie_reset(struct Qdisc *sch)
+ {
+ 	struct pie_sched_data *q = qdisc_priv(sch);
+ 
++	if (!refcount_read(&sch->refcnt))
++		timer_shutdown_sync(&q->adapt_timer);
++
+ 	qdisc_reset_queue(sch);
+ 	pie_vars_reset(&q->vars);
+ }
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_0A28E05B355AB17B71C071620BC869EA240A%40qq.com
+2.56.1
+
