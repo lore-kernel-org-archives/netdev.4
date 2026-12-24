@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078462;
-	b=QBprc90ObsFMRLFe6YIQCs8KDcSc59/P+YethCwdTDQW6rkHol5VPK/zJ5RsoOQQdjPk
-	 ag0oJ7j7FJI3YXurFljf4n9GTVs508QuEr/sj1j5qi0Wez9EksySTCOD522UpmVqd4vT1
-	 18WYkGDTVirlqFpeDzPoeZc61Qqd1YHke9R8xOm2GuQqEj1BDvfAfbasEMOAgkSvi8e/9
-	 HQLpPp8K8tIv9Ck3Fg/QJVEbLpUHy99febcKvnwnY7v4yq6S57Lare1u1CF/t3N1lWIzC
-	 3uOWj/ohfkiOR+HamWo5DezBy1VAPYrBoHwgGNF1dveQuLJpv7kOTnsqY5+3J09T/Dg==
+	t=1798078722;
+	b=O8gy6PvD9bWn2J88PvVjiRptG4teTMY21yciUAdBDlL/UiH7IvAgoSlOlL2AOia2me9F
+	 Jf5gyzWeDLb63JJj148w/+tIwdeT0ApnqKJkV49Xh6uxWyt4bY11J8tSjhNbXpZbVsSDz
+	 hDB4XfL7Ol3VthJF6wgfJssoHYdUjGi7eitSwNGznceeu87sAdwj2R/Y9ur0V962n/smv
+	 VYZrXbnwsbjG1M7rJK9MJTY6IkNz0tLxbZd/cpqdpXahF3MRCtWi16B8jw0f/WQDOCROj
+	 gQZh1+j1/wjKvg0j7SKsh+RDz5gDx56Aa0e1kkvfyncFuGttvfYnQbgZT+V7KNaJP3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078462;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=stU4A+cSDLwiLXu65DgfHGfJIDlpzeczdgTmZsdIcu0=;
-	b=JMiu+Ozwn05N8EUI1yD3yLDwsA0higMW3PdngRHf2chMJdKxgfZNXfJC0VPdoB0Cj7aP
-	 OgAf62NEe1psRG5W1DKEmZqZxfnEt5VAG1uNv6tnbWAvOSK6/9ZRg8iFHp2MoHp/8Mj8m
-	 Fp6FYRRwDgF8NFr/AxriSofsFHAq7E/ZqKflSlPhFNR+Jk6uR1wYvxgERw+M+Tb0hYKPw
-	 Y43+yjZiKRgdOpWVm5KTn3/2AOhFny5m5drCJyaSPBeuuJxwVqgM9yeT8qTx65zhRu3L/
-	 80Pr/24UewfYYvvvAUEtOKNPuhb1EzzfTOC83rluCQLNtcEiVNOOnLAdEJ7xDb+8sdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078722;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sYyEnNrnEjo2ATW+4MQkzSXqRvo9C3oQ5HbkBeZsD7Y=;
+	b=1rIETcsdkgW0sHD4kKDRB5+yv3KCmeZPrM5vr9qkQhg1WgMhAVdQTG8JBQE0Wy3OJFUW
+	 260frDn2ZslLxi+b3p1Mx75ZbG+oGV3GHzEN4vpr/+e28i/LtzI6rTeNWdWBeietbha8g
+	 W5Fbmc7tGiQSBK6dz4znZrGNkGb6xIY1c+xpKARe/ftaLKOWXFju4ejmj8uIh0+Xr0p3a
+	 NveZGcw26Jueh8fYLDz3yUTlaozvjKDAtqF3TQnR0RskOORxbSjDa+qSVomKkrzh5yGxG
+	 dwsC89AbDTLTbWdFqYpT2jKX3Uxkdq1MsNjRmxlk9dEYUd/T0No/n+oDepW7UMFAudw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiRV3pMX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C5AX5bZA;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from out-1.mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4EED606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F81D606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F81D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiRV3pMX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259C21F000D9;
-	Thu, 24 Dec 2026 02:14:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798078461;
-	bh=stU4A+cSDLwiLXu65DgfHGfJIDlpzeczdgTmZsdIcu0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AiRV3pMXJCIshdKW+Wi187DuWTtqjRKYyH4SyjqdjBtplQuVGUnKU2oV+hXDw0rLG
-	 BU1uaucQbS85WmayQN/bEOH3NU94D+5s7iNIOVjQfxH5Cw9hzXVtrd2AzdBCq8owQ9
-	 CcXLR076iopTPUcf5LcOvtdLW1gVpil5LAe73hNG0JgGzMEh/xyC9SKv/SIcjQaopr
-	 Z+8ukPzQBkASZbdeIkViLSgs8u1PhDyq00e+EhXovf4+J1fuQ/LZZpYzS9Hv866ZPq
-	 CVKpw/MkzKO+pMOPQqcqOJy7R98wfcCB49mu/wEcIs/FhjmQqhIuW3ZBN8GNpcsTD9
-	 2HJHkUND0Ufbg==
-Subject: Re: [PATCH] net/tls: replace smp_mb__after_atomic() with smp_rmb() in
- tls_is_tx_sync_sched()
-From: netdev-bot+sashiko@kernel.org
-To: wangyang25@otcaix.iscas.ac.cn
-Cc: sd@queasysnail.net, kuba@kernel.org, john.fastabend@gmail.com,
- netdev@vger.kernel.org
-Date: Thu, 24 Dec 2026 02:14:20 +0000
-Message-ID: <179807846067.179043.16097238123120749195@kernel.org>
-In-Reply-To: <179782992659.3852368.9851485838714608241@otcaix.iscas.ac.cn>
-References: <179782992659.3852368.9851485838714608241@otcaix.iscas.ac.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C5AX5bZA
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ju/uzp6RUKVpxAdf7twqiNX9AHtjRlApvQXABLKhDXo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798078719; v=1; x=1798683519;
+ b=C5AX5bZASJ3lplXn2fuvz+N7QVHdFfo9eJsqsEcI8ikKPFJ98JarILD+A5QOLnUyDiV63C5Z
+ oedwbwCAzPuVdNN4jW/IBg7uDSkotOOrrwjbX4B31E1RFA6/3564/VwVCK9MlweWh5Lm300arNN
+ NhOx93glvlgIhZ9/bpBKwLNw=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 4911be6ec6184169;
+	Thu, 24 Dec 2026 02:18:39 +0000
+X-Mizu-Trace-ID: 4911be6ec6184169
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 24 Dec 2026 10:18:21 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+	john.fastabend@gmail.com, sdf@fomichev.me,
+	stefano.salsano@uniroma2.it
+Subject: Re: [PATCH net v2 1/2] seg6: fix IPv6 receive state after BPF
+ End.DT6 decapsulation
+Message-ID: <ayyA7TyevioDpNaV@fedora>
+References: <20261222190943.162435-1-leegun25@proton.me>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,151 +69,169 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222190943.162435-1-leegun25@proton.me>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message gives no technical justification for the
-  barrier change.
-- [Low] The subject line names a function, tls_is_tx_sync_sched(), that
-  does not exist.
-- [Low] In tls_offload_tx_resync_pending() (include/net/tls.h:498-499),
-  the patch replaces smp_mb__after_atomic() with a bare smp_rmb().
-- [Low] The patch presents itself as fixing a memory-ordering defect but
-  has no Fixes: tag and says nothing about stable.
-
---
-
-net/tls: replace smp_mb__after_atomic() with smp_rmb() in tls_is_tx_sync_sched()
-
-This patch replaces the smp_mb__after_atomic() that follows
-test_bit(TLS_TX_SYNC_SCHED) in tls_offload_tx_resync_pending() with
-smp_rmb(). The only reason the commit message gives is an LKMM
-misbinding.
-
-> net/tls: replace smp_mb__after_atomic() with smp_rmb() in tls_is_tx_sync_sched()
-
-[Severity: Low]
-This isn't a bug, but tls_is_tx_sync_sched() doesn't seem to exist anywhere
-in the tree. The patch changes tls_offload_tx_resync_pending(), and the body
-names that function correctly.
-
-Should the subject say tls_offload_tx_resync_pending() instead?
-
-> Verification:
-> Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
-
-[Severity: Medium]
-Could the commit message explain what this barrier orders and what it pairs
-with? Apart from the quoted pre-patch code, the only reason given is
-"LKMM combinator misbinding". The message also says the patch was not build
-tested.
-
-The writer seems to be tls_device_resync_tx(). It updates the driver's
-next_seq through ->tls_dev_resync() (nfp_net_tls_resync() and
-fun_ktls_resync()) and then publishes the result:
-
-net/tls/tls_device.c:tls_device_resync_tx() {
-    ...
-	clear_bit_unlock(TLS_TX_SYNC_SCHED, &tls_ctx->flags);
-}
-
-The readers are the xmit paths nfp_net_tls_tx() and fun_tls_tx(). Both
-load next_seq after calling tls_offload_tx_resync_pending().
-
-It would also help to say why the old barrier is wrong:
-smp_mb__after_atomic() is only defined to order after a non-value-returning
-atomic RMW, and test_bit() is a plain load.
-
-Does this change behaviour on any real hardware? On x86, s390, sparc64 and
-xtensa, nothing changes: either the hardware is TSO or smp_rmb() is also
-just barrier(). On MIPS with CONFIG_WEAK_ORDERING but without
-CONFIG_WEAK_REORDERING_BEYOND_LLSC (for example CPU_CAVIUM_OCTEON, CPU_SB1,
-CPU_BMIPS), __smp_mb__after_atomic() is smp_llsc_mb(), which is empty,
-while __smp_rmb() is rmb().
-
-Without this information, how can a maintainer tell whether this is an
-LKMM cleanup for net-next or a real reordering fix for net and stable?
-
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
-
-[Severity: Low]
-If this is meant as a memory-ordering fix, should it have a Fixes: tag? The
-test_bit() plus smp_mb__after_atomic() pattern in
-tls_offload_tx_resync_pending() came in with:
-
-Fixes: 50180074099f ("net/tls: add kernel-driven resync mechanism for TX")
-
-On the MIPS configurations mentioned above, the old code had no hardware
-load->load ordering:
-
-arch/mips/include/asm/barrier.h:
-#define __smp_mb__after_atomic()	smp_llsc_mb()
-
-On those systems, nfp_net_tls_tx() or fun_tls_tx() could see
-TLS_TX_SYNC_SCHED cleared and still read the stale next_seq from before
-->tls_dev_resync() updated it. The likely result is a spurious software
-fallback or another resync request, and possibly wrong seq tracking. This
-patch closes that window.
-
-xtensa is not affected, because __rmb() is barrier() there. x86, s390 and
-sparc64 are TSO.
-
-If this is a real fix, could the message add the Fixes: tag and describe
-the impact? If it is only an LKMM-conformance cleanup, could the message
-say that?
-
-> diff --git a/include/net/tls.h b/include/net/tls.h
-> index 660d86c9a287f..13fb6bfde4b69 100644
-> --- a/include/net/tls.h
-> +++ b/include/net/tls.h
-> @@ -496,7 +496,7 @@ static inline bool tls_offload_tx_resync_pending(struct sock *sk)
->  	bool ret;
+On Tue, Dec 22, 2026 at 07:09:52PM +0000, Lee Keon-Hyeong wrote:
+> The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
+> headers but leaves IP6CB(skb) containing offsets and flags from the
+> outer packet. It also leaves the transport header at the network header.
+> As a result, upper-layer protocol handlers can interpret the inner IPv6
+> header as a transport header.
+> 
+> An outer packet with Hop-by-Hop, Destination Options and an SRH reaches
+> a local End.BPF SID through ipv6_rthdr_rcv(), lwtunnel_input() and
+> seg6_local_input(). The BPF program calls bpf_lwt_seg6_action() with
+> SEG6_LOCAL_ACTION_END_DT6, which decapsulates the inner multicast
+> packet. After End.BPF returns, dst_input() follows the non-loopback
+> multicast route selected by seg6_lookup_nexthop() to ip6_mc_input();
+> local delivery then calls ip6_input(), ip6_input_finish() and
+> ip6_protocol_deliver_rcu(). The last function reads
+> skb_network_header(skb)[nhoff] using the stale nhoff relative to the
+> inner IPv6 header, beyond the skb head.
+> 
+> KASAN reports on 7.4.0-rc7-g9e74372f2d5d:
+> 
+>   BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu+0x123d/0x1270
+>   Read of size 1 at addr ffff8880099210a0 by task poc/2069
+>   Call Trace:
+>    <IRQ>
+>    ip6_protocol_deliver_rcu+0x123d/0x1270
+>    ip6_input_finish+0x1db/0x3b0
+>    ip6_input+0xd1/0x210
+>    ip6_mc_input+0x355/0x990
+>    input_action_end_bpf+0xc63/0xda0
+>    seg6_local_input_core.isra.0+0xe3/0x1f0
+>    seg6_local_input+0xc4/0x3c0
+>    lwtunnel_input+0x258/0x360
+>    ipv6_rthdr_rcv+0x4a6f/0x5aa0
+> 
+> Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
+> fixed this issue in decap_and_validate(), but does not cover End.BPF.
+> 
+> Record End.DT6 decapsulation in the per-CPU SEG6 BPF state and reset
+> IP6CB after the BPF program returns, since bpf_prog_run_save_cb() can
+> restore stale control block fields.
+> 
+> Extract the IP6CB initialization from decap_and_validate() into
+> seg6_reset_ip6cb() and reuse it in the End.BPF path, preserving iif and
+> IP6SKB_L3SLAVE. Clear reset_ip6cb at each End.BPF entry.
+> 
+> Set the transport header to sizeof(struct ipv6hdr) after decapsulation,
+> as in the native End.DT6 path.
+> 
+> Found during an LLM-assisted code review. Reproduced on v7.4-rc7
+> and net/main (8092f60a2062) with KASAN and VRF enabled, without
+> kernel modifications or fault injection.
+> 
+> On patched net/main, local delivery completed without a KASAN
+> report. Both lwt_seg6local subtests passed.
+> 
+> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
+> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+> ---
+> Changes in v2:
+> - Fix the transport header offset.
+> - Add a UDP local-delivery regression test.
+> - Document the local delivery path and include the KASAN trace.
+> - Rebase onto net/main (8092f60a2062).
+> - Drop the v1 Reviewed-by tag due to code changes.
+> 
+> v1: https://lore.kernel.org/netdev/179755031766.264047.2738421551197204319@proton.me/
+> 
+>  include/net/seg6_local.h |  1 +
+>  net/core/filter.c        |  3 ++-
+>  net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
+>  3 files changed, 19 insertions(+), 9 deletions(-)
+> 
+> diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
+> index 888c1ce6f..0431b2797 100644
+> --- a/include/net/seg6_local.h
+> +++ b/include/net/seg6_local.h
+> @@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
+>  	struct ipv6_sr_hdr *srh;
+>  	u16 hdrlen;
+>  	bool valid;
+> +	bool reset_ip6cb;
+>  };
 >  
->  	ret = test_bit(TLS_TX_SYNC_SCHED, &tls_ctx->flags);
-> -	smp_mb__after_atomic();
-> +	smp_rmb();
-
-[Severity: Low]
-Would test_bit_acquire() fit better here? The writer in
-tls_device_resync_tx() publishes with clear_bit_unlock(), which is a
-release, and test_bit_acquire() is the matching reader. It would document
-the pairing in the code and order the flag load against all later
-accesses, not only loads.
-
-As written, this weakens the barrier on arm64, powerpc and riscv. Those
-architectures used the generic full __smp_mb() for smp_mb__after_atomic():
-
-  arm64:   dmb(ish)     -> dmb(ishld)
-  powerpc: sync         -> lwsync
-  riscv:   fence rw,rw  -> fence r,r
-
-smp_rmb() only orders loads against later loads. The drivers store to
-next_seq after the flag check:
-
-nfp_net_tls_tx():
-	ntls->next_seq += datalen;
-
-fun_tls_tx():
-	tls_ctx->next_seq += tls_len;
-
-These stores are now ordered after the flag load only through the data
-dependency on the earlier next_seq load. That works for the current
-callers, but should the commit message mention the weakening?
-
-If smp_rmb() stays, could it get a comment naming the barrier it pairs
-with? checkpatch warns about memory barriers that have no comment.
-
->  	return ret;
+>  DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b710..f8b8542dd 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -7176,8 +7176,9 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
+>  		__skb_pull(skb, hdroff);
+>  		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
+>  		skb_reset_network_header(skb);
+> -		skb_reset_transport_header(skb);
+> +		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+>  		skb->encapsulation = 0;
+> +		srh_state->reset_ip6cb = true;
+>  
+>  		bpf_compute_data_pointers(skb);
+>  		bpf_update_srh_state(skb);
+> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+> index 27157a445..306a5a1d9 100644
+> --- a/net/ipv6/seg6_local.c
+> +++ b/net/ipv6/seg6_local.c
+> @@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
+>  	return srh;
 >  }
+>  
+> +static void seg6_reset_ip6cb(struct sk_buff *skb)
+> +{
+> +	bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
+> +	int iif = IP6CB(skb)->iif;
+> +
+> +	memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
+> +	IP6CB(skb)->iif = iif;
+> +	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
+> +	if (l3slave)
+> +		IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
+> +}
+> +
+>  static bool decap_and_validate(struct sk_buff *skb, int proto)
+>  {
+>  	struct ipv6_sr_hdr *srh;
+> @@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+>  		if (l3slave)
+>  			IPCB(skb)->flags |= IPSKB_L3SLAVE;
+>  	} else if (proto == IPPROTO_IPV6) {
+> -		bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
+> -		int iif = IP6CB(skb)->iif;
+> -
+> -		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
+> -		IP6CB(skb)->iif = iif;
+> -		IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
+> -		if (l3slave)
+> -			IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
+> +		seg6_reset_ip6cb(skb);
+>  	}
+>  
+>  	return true;
+> @@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
+>  	srh_state->srh = srh;
+>  	srh_state->hdrlen = srh->hdrlen << 3;
+>  	srh_state->valid = true;
+> +	srh_state->reset_ip6cb = false;
+>  
+>  	rcu_read_lock();
+>  	bpf_compute_data_pointers(skb);
+> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
+>  
+>  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
+>  		goto drop;
+> +	if (srh_state->reset_ip6cb)
+> +		seg6_reset_ip6cb(skb);
+>  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
+>  
+>  	if (ret != BPF_REDIRECT)
+> 
+> base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+> -- 
+> 2.56.1
+> 
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179782992659.3852368.9851485838714608241%40otcaix.iscas.ac.cn
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
