@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122446;
-	b=t6rCTvFsa30HCGwHjUW/cHmxoE6JWDbP3W53oSACdOG/NkOJxISSk5MzozubtIF4gItb
-	 GD77R2Gs7iaE2FTyCw6FVQ8TSWpK/N3VD9LAg4W+Yq0xRKoLKsIUldkiA5y8f/xxG2tmP
-	 JQR2oywo136tetVtM6vFB+Hibg2hEmNy/DzsAy7MX1mTRpRX0Gbo42mT3j7DkIJdyulqn
-	 uejaS21JsXJr1umVunj5plTQe055XMdXdHn3I6cT5l/DlYRBJJG+prAlVq/kWP4YwfZKT
-	 0VtCKfN63S/ab7eYb7bliY98hEcYMvbTv1F+N1p9vHkKMwzPAL8HwcUjuySnHS6Dl6g==
+	t=1798122537;
+	b=Ii7K05Q4i1J3NTLkxqhJPQ+rvHAg4NFp2xe/QKoiuqAt9ejHHURxkZfU9DDMNbmrv1cG
+	 o8HAnKTz6hshZlCQDe4hqMemJ2cS57nWDWokv0Tu6tuxoJl7Y4Xku/J0z2pIBwAnQemaW
+	 kzPx2E2KG38IZtP4duSQ/y8e2Wo8SGSYMq8qq6gJOn3TxWHfhGhEEyGAVtwX/qH9M3FDO
+	 9judacT0xWAP/XF321x4K1Z5qNG7KeDjyKLvoWWRHQwZn99caPsBq+vzQMMGBEu8jQDW7
+	 OVKAIA7etZQVm3tRBs2fs5pzfGjH6XHvd7tBYp1HF1Uhns2OvkVfWNIimbSoVgIjHJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122446;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=/Ekv+xBAka2gPCve13C+xT4k9A1vG7ZSeQFuMES3XsQ=;
-	b=5F+aBFW4oe1kyM5iYto6xjlaDNo0wyc+uhDsRyfkgG4OtWQTJ0bIHSpwdUa8tJ2gvcYg
-	 kJPkdnNKuFs0uTyjUzYVLgp2xHolq7+4cKFOIKVJm25r43pMM+oBlw0egcdJyc7Ny5V42
-	 PjVTeucjCdqksgelF3RuzBGiIPH08PB36SUoOysZ9sAm623xsrx0NUIR/62OMuS/kC5zN
-	 F8Ziu0TMwLpvidrafwERzVOHx1q4jEvEsY6Xd0+JMKE4gZ26mXtTdkToXsFD1glKgoeJK
-	 dxcm8WqoyvNfQfVq/hnq4mywgZES6Qc3kc4BtdypiPh0U7/VBOf7NAdMfWxqtmUxalg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122537;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XyCV2bA0ghOJ/mDkf7tS7mq74kcCUhTXhQUeGCVOB5Y=;
+	b=LM+ra1sawCPky5TlkNcMj/HRyiTNtmEEbxuweVGmOfhVnTEsOdGrmBL/2bRJMUEn7doP
+	 pHNrvDWqQeqZlbdwfxyTpKXRCruCcBEbSr/Yn17t6qzxkCuBETccZnfa74SAkflS2zOhn
+	 OCi3lKRpV5l+bgi09mCwga3e0e2Oz05MQV5sm95ulAigCbv0laXsTle2gs+v2JUKCIF5z
+	 n5gr4jRtgyuYLwxSsNAN2WPzGmOKMJqkMAcjPEqBRe5TZRchF1jgEMVulIc+1YQIWeoAp
+	 ALg0BZYdPtM3mjLUAaz7vmvZIzQH9peYngcyzhI/ZdgcGRLKqXyOAUK4PsRyMIXEjnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ioMqQQkl;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJocA5xn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65470606A31A;
-	Thu, 24 Dec 2026 14:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65470606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B285606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 14:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ioMqQQkl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=/Ekv+xBAka2gPCve13C+xT4k9A1vG7ZSeQFuMES3XsQ=; b=ioMqQQkl3DvA3+OkJqUqPx9Kga
-	xMwpP1wCw8E4rHiqgE1TlNiLAtTPxwV19ssjEKl4B4NQRqzsMVb44J5NJ4iVnhnaoPhZCOi7RBbHF
-	XzQkAn5QtZ5ca/ja/XIqw8aQnR7CmQxajzrSZB/CSo3oqBt8sPJ4qqEDMTmq/5vRvUu8=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgjmf-006uzJ-V0; Thu, 24 Dec 2026 15:27:09 +0100
-Date: Thu, 24 Dec 2026 15:27:09 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: John Morkel <john@morkel.me>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-Message-ID: <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
- <20261224123049.34460-1-john@morkel.me>
- <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJocA5xn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804BA1F000D9;
+	Thu, 24 Dec 2026 14:28:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798122536;
+	bh=XyCV2bA0ghOJ/mDkf7tS7mq74kcCUhTXhQUeGCVOB5Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=eJocA5xnsX+3T0MRh+kT8BBM185kyYwdNq/IAdecfcR0ylI4KBG7CZT6tkTcY0SFh
+	 BIdKeABFeywSKfqiLini/OEdH0F4oEIykZ0TKVvidi1HBn9Qv34N/AdhjXzW92oFtY
+	 lEyI/Z4BkEKMVKb2lFhhaD6ZBnmFZhC1GviZseAG1Hi2LUOiEpEU2D+uVpGfbQiMOC
+	 UjBfJGEuH4D1cmF7rfhEJJmD50rWJhs43NKuXPBPeuKbLz2IWUnYNXT7rOtWnB9AIi
+	 x/AokbAqyi/Nx1OdczqsHy+pqyMbAHN5J6J1KKBcHXbPDKYhWE4uZClkhhsAInmKM6
+	 xP+TXb4xUN91g==
+Subject:
+ Re: [PATCH net-next v3] selftests: net: make iou-zcrx area size configurable
+From: netdev-bot+sashiko@kernel.org
+To: juanlu@fastmail.com
+Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ asml.silence@gmail.com, almasrymina@google.com
+Date: Thu, 24 Dec 2026 14:28:56 +0000
+Message-ID: <179812253603.179043.4236180465625445175@kernel.org>
+In-Reply-To: <20261221-iou-zcrx-area-v2-v3-1-ac5ae7991a85@fastmail.com>
+References: <20261221-iou-zcrx-area-v2-v3-1-ac5ae7991a85@fastmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,34 +62,229 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
 
-On Thu, Dec 24, 2026 at 12:31:43PM +0000, John Morkel wrote:
-> Hi Christian
-> 
-> Thanks for your work on this. I'm working on an out-of-tree GPON
-> driver for the AN7581 in my Quantum Fiber Q1000K. It uses the same
-> SerDes as your pcs-pon instance.
-> 
-> > +additionalProperties: false
-> 
-> 1) Could airoha,an7581-pcs-pon leave out the "mac" reset?
-> 
-> 14/15 requests "mac" and "phy" as optional exclusive resets, but
-> the binding doesn't allow them. This also came up during review
-> of v22 [1].
-> 
-> OpenWrt's an7581.dtsi sets "mac" to EN7581_XPON_MAC_RST for pcs-pon.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-You don't need to worry too much about what OpenWRTs .dtsi file
-has. Before such a file gets merged to mainline, it will need to pass
-mainline quality standards, which might result in changes. So we don't
-worry about forward/backward compatibility with out of tree DT files.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2 (2)
 
-Also, in theory, out of tree drivers do exist, but for mainline we
-don't care about them, or take any account of them. Only once merged
-into mainline does backward/forward compatibility kick in.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-     Andrew
+- [Medium] In server_worker()
+  (tools/testing/selftests/drivers/net/hw/iou-zcrx.c), refill entries…
+- [Low] The commit message understates the scope of the patch.
+- [Low] selftests/net: parse_opts() allows -a area misaligned with -x
+  rx_buf_len
+
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but: the rewritten
+  usage() string lists -s/-c/-h/-p/-l/-i/-q/-t/-a/-d and still omits -o,…
+- [Low] This problem wasn't introduced by this patch, but: in
+  setup_zcrx(), the mmap() that allocates the refill ring region…
+
+--
+
+selftests: net: make iou-zcrx area size configurable
+
+This commit adds a -a option to iou-zcrx that sets the zcrx area size in
+pages, defaulting to 8192. The refill ring is rounded up to a power of
+two and capped at 32768 entries. The CQ is now sized from the area page
+count.
+
+> Cap refill entries at 32768 and round up to a power of two before sizing
+> the region, so non-power-of-two areas work without oversized rings.
+
+[Severity: Low]
+The commit message covers the new -a option and the refill entry cap. The
+patch also makes a few other behavioural changes that it does not mention:
+
+  server_worker() now sets IORING_SETUP_CLAMP and sizes cq_entries as
+  max(512, cfg_area_pages) instead of AREA_SIZE / page_size. Without the
+  clamp, io_uring_fill_params() would reject the -a 131072 example with
+  -EINVAL, because cq_entries is larger than IORING_MAX_CQ_ENTRIES.
+
+  The return value of io_uring_queue_init_params() is now checked, and a
+  failure is fatal.
+
+  parse_opts() gains a default: usage() arm, so unknown options now exit
+  instead of being silently ignored.
+
+  The usage string no longer lists the stale (-4|-6).
+
+Could the commit message mention these as well?
+
+> diff --git a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
+> index 91b025a8771e1..2424ff6093e83 100644
+> --- a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
+> +++ b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
+
+[ ... ]
+
+> @@ -187,6 +190,8 @@ static void setup_zcrx(struct thread_ctx *ctx)
+>  			error(1, 0, "mmap(): zero copy area");
+>  	}
+>  
+> +	while (rq_entries < cfg_area_pages && rq_entries < RQ_MAX_ENTRIES)
+> +		rq_entries <<= 1;
+>  	ctx->ring_size = get_refill_ring_size(rq_entries);
+>  	ctx->ring_ptr = mmap(NULL,
+>  			     ctx->ring_size,
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch. The
+ctx->ring_ptr mmap() result in setup_zcrx() is never checked for
+MAP_FAILED, unlike the two area mmap() calls above it.
+
+If that mmap() fails, (void *)-1 is passed as region_reg.user_addr to
+io_uring_register_ifq(). The registration then fails with -EOVERFLOW, and
+the test exits with the generic io_uring_register_ifq() error rather than
+a clear mmap() error.
+
+[ ... ]
+
+> @@ -336,9 +342,12 @@ static void *server_worker(void *arg)
+>  	params.flags |= IORING_SETUP_SUBMIT_ALL;
+>  	params.flags |= IORING_SETUP_CQE32;
+>  	params.flags |= IORING_SETUP_CQSIZE;
+> -	params.cq_entries = AREA_SIZE / page_size;
+> +	params.flags |= IORING_SETUP_CLAMP;
+> +	params.cq_entries = cfg_area_pages < 512 ? 512 : cfg_area_pages;
+
+[Severity: Medium]
+With -a larger than 32768 (the cover letter example uses -a 131072),
+setup_zcrx() caps the refill ring at RQ_MAX_ENTRIES. The CQ here, however,
+is sized from cfg_area_pages and clamped to IORING_MAX_CQ_ENTRIES, which
+is 65536. Before this patch both rings had 8192 entries.
+
+process_recvzc() writes refill entries without ever looking at khead:
+
+    rqe = &ctx->rq_ring.rqes[(ctx->rq_ring.rq_tail & rq_mask)];
+    rqe->off = (rcqe->off & ~IORING_ZCRX_AREA_MASK) | ctx->area_token;
+    rqe->len = cqe->res;
+    io_uring_smp_store_release(ctx->rq_ring.ktail, ++ctx->rq_ring.rq_tail);
+
+server_loop() handles every available CQE in a single
+io_uring_for_each_cqe() pass. The kernel does not drain the refill ring in
+the middle of that pass.
+
+The area can also hold up to four times more niovs than the refill ring
+has slots. If more than 32768 recvzc CQEs are reaped in one batch, can
+process_recvzc() overwrite refill slots the kernel has not consumed yet?
+
+On the kernel side, __zcrx_rq_entries() returns:
+
+    min(entries, rq->nr_entries)
+
+After a wrap, io_zcrx_ring_refill() would read the overwritten slots and
+then read the same slots again. That would lose buffers from the area and
+could return duplicate entries. In the test this would show up as a
+payload mismatch, or as a stall that hits the 5 second timeout.
+
+Before this patch the missing khead check was latent, because the CQ and
+the refill ring were the same size.
+
+Would it make sense to cap cq_entries at the refill ring size, or to size
+the refill ring to match the CQ?
+
+>  
+> -	io_uring_queue_init_params(512, &ctx->ring, &params);
+> +	ret = io_uring_queue_init_params(512, &ctx->ring, &params);
+> +	if (ret)
+> +		error(1, -ret, "io_uring_queue_init_params()");
+>  	setup_zcrx(ctx);
+
+[ ... ]
+
+> @@ -574,9 +583,10 @@ static void run_client(void)
+>  
+>  static void usage(const char *filepath)
+>  {
+> -	error(1, 0, "Usage: %s (-4|-6) (-s|-c) -h<server_ip> -p<port> "
+> -		    "-l<payload_size> -i<ifname> -q<rxq_id> -t<num_threads>",
+> -		    filepath);
+> +	error(1, 0, "Usage: %s %s %s %s", filepath,
+> +	      "(-s|-c) -h<server_ip> -p<port>",
+> +	      "-l<payload_size> -i<ifname> -q<rxq_id>",
+> +	      "-t<num_threads> [-a<pages>] [-d]");
+>  }
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the rewritten usage string
+still leaves out -o, -z and -x. The old string omitted them too, along
+with -d.
+
+All three are in the getopt string "sch:p:l:i:q:o:z:x:a:dt:". In-tree
+callers use them: iou-zcrx.py passes -o 4, -z 16384 and -x, and
+nk_qlease.py passes -x 2.
+
+With the new default: arm in parse_opts(), this text is now printed for
+every unknown option. Could these options be added while the string is
+being rewritten?
+
+[ ... ]
+
+> @@ -632,12 +642,28 @@ static void parse_opts(int argc, char **argv)
+>  		case 'x':
+>  			cfg_rx_buf_len = page_size * strtoul(optarg, NULL, 0);
+>  			break;
+> +		case 'a': {
+> +			unsigned long long area_pages;
+> +			char *end;
+> +
+> +			errno = 0;
+> +			area_pages = strtoull(optarg, &end, 0);
+> +			if (!isdigit((unsigned char)optarg[0]) || errno ||
+> +			    end == optarg || *end || !area_pages ||
+> +			    area_pages > UINT_MAX ||
+> +			    area_pages > SIZE_MAX / page_size)
+> +				error(1, 0, "invalid area page count: %s", optarg);
+> +			cfg_area_pages = area_pages;
+> +			break;
+> +		}
+>  		case 'd':
+>  			cfg_dry_run = true;
+>  			break;
+>  		case 't':
+>  			cfg_num_threads = strtoul(optarg, NULL, 0);
+>  			break;
+> +		default:
+> +			usage(argv[0]);
+>  		}
+>  	}
+>  
+>
+> ---
+>
+
+[Severity: Low]
+Before this patch AREA_SIZE was fixed at 8192 pages. That is a
+multiple of any power-of-two cfg_rx_buf_len the test would use with -x.
+The new -a arm accepts any positive page count, and nothing checks it
+against cfg_rx_buf_len.
+
+If AREA_SIZE ends up smaller than cfg_rx_buf_len, or is not a multiple
+of it (for example -a 3 -x 2), the MAP_HUGETLB mmap() in setup_zcrx()
+still succeeds. The kernel rounds the mapping length up to 2 MiB, but
+area_reg.len still carries the unaligned AREA_SIZE.
+
+On the kernel side, __zcrx_create_area() then finds buf_size_shift
+larger than io_area_max_shift() and returns -ERANGE. setup_zcrx()
+treats -ERANGE with cfg_rx_buf_len set as "Large chunks are not
+supported" and exits with SKIP_CODE. A bad -a / -x combination is
+therefore reported as a skip rather than as an invalid argument, which
+could hide a real misconfiguration.
+
+The in-tree wrappers (iou-zcrx.py, nk_qlease.py) do not pass -a, so
+this only affects manual runs.
+
+Could parse_opts() reject this case? Since -a and -x can appear in
+either order, the check would have to go after the getopt loop rather
+than in the case 'a' arm. Something like requiring AREA_SIZE to be a
+non-zero multiple of cfg_rx_buf_len when -x is given.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-iou-zcrx-area-v2-v3-1-ac5ae7991a85%40fastmail.com
