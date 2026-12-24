@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119904;
-	b=d1bhBL3s/ecus1wuEpb+osR3qpCDbljt8pYGDA6y3OMLyh9IvjNZLQM9VHkX5rt+bHYs
-	 wDTWeWifdGC/QA7EZHSVTR1jhGVl3E6oPahVVTYQ5dQHbDv1Zglufjx1uDi/2jdvGX9L7
-	 g7aVLi35yoPYIZu6Ec4H9IFzeObXdn8g0gBCJQgNNqOkYUcHSUxSyqQWNx/jnzcRgnIWP
-	 Cv6R5g2XbxpuutA78X6SUg3IHEbhsePwFD2mROCmrlQe0V7m/BdeNhFhOQLBX+iI/k1yY
-	 ogYnVf/b5wjxOdBLb0OJ3GwXg+vIqXCRylD6TOuSj6e8v/NzGOcokl5FVcdQA4PKHmw==
+	t=1798119956;
+	b=fvIduo39FfNreNmId4CYruSTAq8nLw7oQnTZOGyO99daGV9dJft8EjkDJZl5MnF2UCI2
+	 /ArlMzbYYULGCRYhQMLcfcCr4swhG6Ds6L43fg54wegY2oJ9TtB2c6AZBx6gmUYI1LfrK
+	 tWOUcMWVITOpdkytj8Sh6dJABgVipVlNjjqmP4Sx4SSw2bjqesN1zFzcEbaaf0bwLlVwN
+	 QwaycDHJ/nHLF0YYSRdqwo11u3ftdTZob0tYxQoQGUNtDooVWWLloalb74YVbsZV23YIp
+	 /1fqsWW7cSStqyiESQgqLTNyRdn1TfPxFKgShaQsnIKcooUoU2Xo/JAsIub59zJZSJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119904;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=g4fz+h4sPQsijFfFkWZphEU6bUeJxGEJZtzoqG5PjEuwWdxK6u3HEsSSb3w/98iqRQOQ
-	 VYOJ6I2/CYQE1zec3AkJvcXO7ASzXUYOAod/UEbVEOoKBQX8bV0xg+HG3wH5x0f4n6LQ3
-	 f8CuNQ+YhmVd4/sfCEGllgf2aW+/Rla9yIvenktPsPV4KKH7/noGq+vdAFIzHfIiXoZBb
-	 7uAyGu0K29TOwTnN+3dflKssNUPxx5p7PElC5c1xcA9eN+Tj4HN4eIbVciYDdi1tUjI5E
-	 Y9oY20dlsdhJlGzLM2guUycftMVBIJPzA02Hx3ToV334dll3kgcBVVIax2gysse4ptw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119956;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RGkbEToTv5dvQRSXKwnPkceGh43WHP+sdhtgcGa0L+4=;
+	b=OzEvfwwoQ/TMryo7Y2j+OVxOI/4+tfY0O+Nrw3xKyv1TQtcr2DkC1s81DiYSVI4ozwi5
+	 4RCXbAEd0b3HNQlBMlsv70Lm2567thfnyeCX4H0YCtcIi0BY4C70g1Drc3lcUba8O6rnO
+	 roGK7EdXomVrSWkcJTUU02+pM9LDeFZ6kzJYF2GO98bL+XaLSs/ZCscdnGkqN5o1HbOvK
+	 3ThRIXFFCgK9zQhi4YXl92jIV9CJPvJexMRcLifzJ2/DsHXyzrJVY10mVMx8mZnWzjLDW
+	 P/r83zpwBuLOE2Qi5ZoWCCD+86cT8uXkzRsfY0v9KdD8+GefSceIz5gQHB8cVmgnkxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMkzS0Xu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOyHn1FT;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54C8C606A31A;
-	Thu, 24 Dec 2026 13:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C07606A320
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 13:45:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64C07606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMkzS0Xu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5961F000D9;
-	Thu, 24 Dec 2026 13:45:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119904;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CMkzS0XuMTf5EW6ZWJYiv6bMdklypVaS+tSP8iZ5BglKFHEuYnknipHFEa9izLZ2z
-	 lcPJyW+B/VLvs1ZahZ+VHonkzY8bGJNgIjiGssOthCivll68Pyc9qIdaGY6thKFcRe
-	 cFYnTh1ZLK//qFU6/Bo364GOY/VQETOMjDKVn5dnxCJt4ol9qJutD66V/UvRSAba26
-	 ssy1d43BD40ydqwW0qao+FtBqjN6A4n9p8f51wC0PgMNClpEZYH4oi3OUgzWnaaYCQ
-	 DOFo1uqMIoi0ciLxgvc24Qv7RH2g/2J9t4jQ5zdNvkxdfXlRzMlRF47sigFbuiJhJ3
-	 WkDZ3Z5q2v3UQ==
-From: netdev-bot+sinfo@kernel.org
-To: Karol =?utf-8?q?=C5=81acina?= <karol@lacina.io>
-Cc: netfilter-devel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Nikolay Aleksandrov <razor@blackwall.org>,
- Ido Schimmel <idosch@nvidia.com>, Pablo Neira Ayuso <pablo@netfilter.org>,
- Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
- netdev@vger.kernel.org, bridge@lists.linux.dev, coreteam@netfilter.org
-Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
- link-local frames
-Date: Thu, 24 Dec 2026 13:45:02 +0000
-Message-ID: <179811990289.3287.17807708067590721983@kernel.org>
-In-Reply-To: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
-References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOyHn1FT
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso18880225e9.2
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 05:45:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798119954; x=1798724754; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RGkbEToTv5dvQRSXKwnPkceGh43WHP+sdhtgcGa0L+4=;
+        b=rOyHn1FTMqnlvQjzt9QniQte46rjdbl15vVcioBVxGg+R27nCUO5FRVFMlTIrFXX65
+         I/xlJY6G7f5Nd2KYFqzQ2nBDuBbkSDg4xrtIfQbwg3JOAXbdF6O3u6zNTsdXguhOnxZ0
+         lfT+2OodIPSnfqBNKxrvk9C1a1lsGZkD0RA65YcoUIVo3165Ab6VBtmX29ccoV2WlOyv
+         /O+mo8s1DsJc5lCH5RBiy6HCyNU4MZ+cgxiPtGB0q4eb46JTzilu5qv6odj/SeyU4twf
+         aJo8X19haR9HTrf7ATqNLEuJQiHRdhRjXbAAcc2fE6G3ewj/R4hu0irRgWR0pFWEC/m1
+         B+Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798119954; x=1798724754;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RGkbEToTv5dvQRSXKwnPkceGh43WHP+sdhtgcGa0L+4=;
+        b=iUwyTW+zggSgbFJf67Ay07ielo9jVzR1UjzolPrJ2jkG7lBKCp5QvW4Sa3uHZUkQZZ
+         qGN2/xdARzMiPgI77LuB+PEbOpr/3FF/tl8mne4cdU5YX7yhV6hkZDHrwBkqYb3nTlRO
+         krHUBFQhD75/oOJn/JcmXcsTv8/ACrIMoSWkEgPZCaCd3xitIwn1r5U5pqDaV6486+Qr
+         pznG+ocL1xu2m8bItyVNRBcUf+F5BC4IYUFOWMhgLbeUNFe6VwqhEDkKgn+Ii2Cn9KcZ
+         WUU7JPVR/moQcFfA4I4kdpk/191FZb6S9uBfI3aPnBfGuCkC7n3O4mpf2Z4dZyD6jH5a
+         U4hA==
+X-Forwarded-Encrypted: i=1; AL+hErHErAg8i1p5Yqe8rQ8ixJehiTVEU6Xr2DemibeiJkKWYfPimSUosLe1YdIDudaLV1qYqAIKfnU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVS8zyyAPjH6gqVSdfB+u8bGuF4Vne2MUnIrHIoi7psBy7PDY6
+	D2S84lDTT9mWB1Y7p2Zjru57fgoqVbcW8aCTNW0LqbfDZyXKgmxCmw+A
+X-Gm-Gg: AZFdTZdxWS+KGJZn9EZXru9pq7WfN79SHgtn5Y6Vne87GZITHkdSUcz1n/ZkSBvl7WM
+	RQrKOjrPYfdKwbZQH/m4jN0iDYGEIeVZOVtnDLDOec/S9u3kFOXDoqRnOe33im0OTPUrMIRNjB4
+	cXq/1qPoeMirknliSv10BRX/AHtIHBxEmw96oiD+Kkhr6MR0eNB/b20S3BDStpiMJALxXah4wjO
+	vVHeE/x/M6dZt+2lPSlOBcEchBn0Hcbq0JUtSgVbsQfPo8TyLnulNn09cx/TyQRxgBE18n9Fazj
+	JEddpjCOxfnPAnBbocwM04eV72phQHw4mKfqzTiub2Jqg4r8AbpnNxioiZkkRhMKlWm8CHMa1CH
+	duOlDfkpfM70Tfi9G0ZXU2WcKQY8+dNZxJpLfUQ+d3914qexgbgcsUegMKCk93ZTQ0wbPnl5Z9b
+	6E1DhGerh9yPPdEMygRQHgB3dqgYyNr5j+IW5lnlOrKuh4W9CiRyR4dRCD9aKboa7jHOnT1hWk/
+	hY5pqysgUvXQmbZibscugFhqLw4E0sLF9vgLZFn2IFs0Al3ZeBD4L66HVp6JF0jWwvVLS3G+UUe
+	McxquqAljwuzPoG1pTq+DlbgXmT3yuidOFXJaAfBVbRpuvGcWpwHoyYG1A6ZMYYMu4xe55cWg6i
+	H2Jmql4WAyjfN5xgvF6N7veY/gifR2TGQJueFMbX5Trus+swYLQ==
+X-Received: by 2002:a05:600c:4ecc:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdcf8d71damr167290515e9.23.1798119953536;
+        Thu, 24 Dec 2026 05:45:53 -0800 (PST)
+Received: from ?IPV6:2a02:a03f:a75e:9a00:2a5e:b8f5:bf1c:cb27? ([2a02:a03f:a75e:9a00:2a5e:b8f5:bf1c:cb27])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm429378095e9.14.2026.12.24.05.45.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 05:45:53 -0800 (PST)
+Message-ID: <ad13570e-f560-4312-ab80-135707daa7b9@gmail.com>
+Date: Thu, 24 Dec 2026 14:45:52 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,26 +93,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/2] ipv6: ioam6: fix entries missing from namespace
+ and schema dumps
+To: Luciano Nery <luciano@lucianonery.dev>, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261224103316.1996102-1-luciano@lucianonery.dev>
+ <20261224103316.1996102-2-luciano@lucianonery.dev>
+Content-Language: en-US
+From: Justin Iurman <justin.iurman@gmail.com>
+In-Reply-To: <20261224103316.1996102-2-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On 12/24/26 11:33, Luciano Nery wrote:
+> ioam6_genl_dumpns() and ioam6_genl_dumpsc() take the next entry from the
+> hash table walk before they know that it fits in the skb. When it does
+> not fit, the walk has already moved past it, so the next call continues
+> with the entry after it. One entry is lost at every skb boundary, and the
+> dump still reports success.
+> 
+> Peek at the entry instead, and only advance the walk once the entry is in
+> the skb.
+> 
+> Also return -EMSGSIZE when genlmsg_put() fails, as that only means that
+> the skb is full. The current -ENOMEM ends the whole dump with an error.
+> 
+> The bug was found with the help of an AI coding assistant, which also
+> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+> Mythos 5.2 subagents.
+> 
+> It was validated on an unmodified kernel in QEMU, with a script that
+> adds entries over generic netlink in a new network namespace, dumps them
+> and compares the IDs:
+> 
+>    entries                 receive buffer   dumped before   after
+>    1500 namespaces         32 KB            1499            1500
+>    1500 namespaces         4 KB             146, -ENOMEM    1500
+>    100 1020-byte schemas   32 KB            97              100
+>    100 1020-byte schemas   8 KB             88              100
+> 
+> Fixes: 8c6f6fa67726 ("ipv6: ioam: IOAM Generic Netlink API")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+You beat me to it, had this one in my queue for a few weeks. Thanks!
