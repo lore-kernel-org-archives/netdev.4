@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091775;
-	b=1gESqwdyrzQOsvLzaqfbqzbJFSy1gfvAtT1VJczZO3mYg6hnKULu+eRKVQwctttb+PU0
-	 QkXSCmWnyFDV2mX6SNdufqC1vpwXTz5lDiSPU7u3ZA1q0lHt3UND7CxCbS0z2/sXcoUBc
-	 22Kh4fKB3a+W6HuR08F0RagjEklSinN2DGw8SUXmKG+qt2V7S6IVSltBMG7+9V642GjMG
-	 RiTssg0ttpXvwfH6XyxBhMvI39lrY9tBl3PyIyMMudcVlfIhJBUcILwPNHseolLR/aWak
-	 GIBWdDlixk9sMvCnXBqwaTxVczPNagVWYkZUXcNfNMoxRopYOIads382fh/bLbccIQQ==
+	t=1798091843;
+	b=XC4+GWNaPhLJ92mi70u+yjdwPKWwFcduqIfplZIvaffZv73ewPuKnD2A5QiEjOXBs5WO
+	 urT/XEtF2OXEFM1504Tpl27E7JXPfh0GcbugAq0xQhQDGWMHSQjymrUFVMBtdm3ooSw1q
+	 VHTAzGlnPry9KSYu6j1eSHaWtaqZBCvzLChd6Xp03garzW47vQ5TmnT1MPRorDHtfFFOP
+	 x7ooTUfnzwEFhfW/ZejPDAxpbM4EXrSoPegzgtZpDlJzN+sfxB6nEFTziDg1NKoGof6wd
+	 gz14xQK+8fyP5LKn7SAbhv2C//5PpnPbU8XkO27m/FJattQQ/HzNACog4Pawc8tOqnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091775;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FK5xMlEaUDnyj0/j6HlDiRa6EjK0LlG/m28hY5B+T5g=;
-	b=bmaAmb3MXSZA150Bhc5SPcRaw6RoTYGsTigDvyhdIzldAXQDlB2fkS6aDQqRTmhIVAri
-	 O0QSI6PigcxJXMoOJPg89qV33TYiUlh2imRZiTyYbg0FXKCFRJYVTyclfKWe1+kId0DCi
-	 G46Ulr4ebLLh0siddMXKiz/Zyf93fh2LwwYIzTr9tFKZ6NkBdw9jX+ZDnioNMzF/Y0kgQ
-	 l8TqQCwc5c1/8tDZZZUL1+iG4vEOYBDRrOg9FwaviXZHL6ZXJSawvHWu3ey6IYVmEvCBx
-	 Y2jQPNvIz/lgtReQLOx5ZqkJSS7cLu9E57rM9ySg2s46WNLnqaYARzQvTRHKTczHieQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091843;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uoV+DYKa109PoJY5TLnaK9i4KmMlStt2G4IdG5o9LCI=;
+	b=zG0oCDNBQYrWEbNwPo5Zua5ZyhBn7FIhz27xyequJFi5cIpu4GaoZj9seNUAqUSGhVyK
+	 ZWknyeRPGly814SO02rsYlI3MRGQXL5iQgWMVzTLsh2t9NeV0np9vr9w+6LYj56OHaFIh
+	 t/d8IqekIAv2tevT1d8kl+8hzR6lhVvlkr90fDc7vB9WMbDfEu9JPH+AjQmeDeMRe6/iC
+	 wYWVdM9zFZ1TYOgKJQ4k9GCGSEWt01bKRZR56/nki4Q29TzG3F9xEcVPLh3+eOhMtHQ/Y
+	 kbco76q6F4ZqQWgEa5IT6Jzai8KtBvpSeoo/HWqAjsMNjXxdM6pLbg7jbBGCJ6feCWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YRQNUzGO;
-	arc=none smtp.remote-ip=95.215.58.110
-Received: from out-110.mta1.migadu.com (out-110.mta1.migadu.com [95.215.58.110])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvTbCPVD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BC3606A333
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 05:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BC3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E0E606A339;
+	Thu, 24 Dec 2026 05:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YRQNUzGO
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kKtkw6XIrpAYtdaUFpXAMgoIndZ64LhXbWx3gaG3Omk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798091772; v=1; x=1798696572;
- b=YRQNUzGOhoJebUBE6FvqKmpOW9nKLmzYReemaTkKaeI12cl64qt6KzWX80mZ1eYdMolSAwcE
- pHGN5B1JyM+b7JV9dPzjWuzAU/8LeLhqawGkyjCRAYxHgdzOg5ZEDv+BnDBHt5HFUobEOBQrvwx
- JQT2gHJP2E580bMcwQrAyDwQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ebe2bbafaaa4de89;
-	Thu, 24 Dec 2026 05:56:12 +0000
-X-Mizu-Trace-ID: ebe2bbafaaa4de89
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <b85bed9c-51f9-4494-9ebe-91d4c9870ada@linux.dev>
-Date: Thu, 24 Dec 2026 14:56:01 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvTbCPVD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30231F000DD;
+	Thu, 24 Dec 2026 05:57:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798091843;
+	bh=uoV+DYKa109PoJY5TLnaK9i4KmMlStt2G4IdG5o9LCI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BvTbCPVDX1GaKFPaeFFen0x8pZWXvkNyc7TR8NWyCSTp9HyWnLlqPY9STN1i3ar1z
+	 Iz68erNRRSbMtjsMxsVArE4QNnpNG4429K9U6WFzNQK6ykzcfY3hEE4YQDeWh8YUhk
+	 oUgCFL5pxdie573kGyJ78Whs7AQus6I92G9wE3xcSZTp1OfWdpzmJbKvh11u8nolm5
+	 sqTqVF7JRdF9bUjLAdCutZ3PJnQe4io8Faeruy9CcTisvKFK+1BregE9/77bs856WS
+	 NtikKD/juWqDK9q8aDnWJZlwPwTb+ck8q9VuI+7RMfyLoRSyqhIMGYG3MV2AT4thIA
+	 RXmmjhkVZSM2g==
+Subject: Re: [PATCH net-next v2] ice: remove unused smp_mb__before_atomic() in
+ ice_is_arfs_using_perfect_flow()
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 05:57:22 +0000
+Message-ID: <179809184239.179043.8846016813971340437@kernel.org>
+In-Reply-To: <179790806011.1290947.15861643170537249683@otcaix.iscas.ac.cn>
+References: <179790806011.1290947.15861643170537249683@otcaix.iscas.ac.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,116 +63,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: do not parse a link layer header that is not in
- the skb
-To: Xiang Mei <xmei5@asu.edu>
-Cc: netdev@vger.kernel.org, co+13e83f91cbf498cb@bugs.sh,
- stable@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>
-References: <20261224003554.3267917-1-xmei5@asu.edu>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <20261224003554.3267917-1-xmei5@asu.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 2026/12/24 at 9:35 Xiang Mei wrote:
-> dev_parse_header() calls header_ops->parse() without checking that a MAC
-> header is present.  eth_header_parse(), installed on every ether_setup()
-> device, copies six bytes from offset 6 of skb_mac_header(skb)
-> unconditionally, so on an skb with an empty MAC header it reads past the
-> frame into the neighbouring slab bytes.  packet_rcv() and tpacket_rcv()
-> put that in sockaddr_ll.sll_addr and packet_recvmsg() copies it to
-> userspace.
-> 
-> Callers used to be safe because dev->hard_header_len bytes sit in front
-> of skb->data, but that is only checked when a header enters the stack,
-> not where ->parse() reads it.  tc act_mirred pulls the MAC header off
-> when it redirects to a device that expects the network header, and
-> __dev_queue_xmit() on the target then does skb_reset_mac_header(),
-> leaving a tap with skb_mac_header_len(skb) == 0.
-> 
-> Only call ->parse() when the MAC header spans dev->hard_header_len;
-> callers already treat a 0 return as "no address".  hard_header_len is the
-> bound rather than min_header_len because ->parse() reads fixed offsets
-> sized for the whole header: ipgre leaves min_header_len at 0 but
-> ipgre_header_parse() reads offset 12..15.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-skb_mac_header_len(skb) can legitimately be smaller than dev->hard_header_len.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-Several Ethernet drivers add TX overhead to dev->hard_header_len (e.g.
-rndis_host, smsc95xx, thunderbolt) and upper devices inherit it, while
-skb_mac_header_len(skb) stays ETH_HLEN (14) on valid frames, so they would
-all lose sll_addr. Even ipgre sizes dev->hard_header_len from TX
-o_flags/encap_hlen, which can exceed the incoming GRE header length on RX.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> A reproducer taps a gretap device fed by two mirred hops and reads
-> sockaddr_ll.sll_addr back out of recvfrom(2).  With a 96-byte frame
-> carrying frame[i] = i the disclosed bytes name their own offset, which
-> pins the read to skb_mac_header(skb) + 6 with mac_header == skb->data:
-> 
->   step 1: geometry check with a 96-byte frame (frame[i]=i)
->       g16 : sll_halen=6 sll_addr= 14 15 16 17 18 19
->       g15 : sll_halen=6 sll_addr= 14 15 16 17 18 19
-> 
-> On a 16-byte frame the same six bytes land past the end of the frame, in
-> the slab object holding the skb head.  Freeing sprayed 700-byte AF_UNIX
-> skb heads into that slot returns their contents, including a struct page
-> pointer:
-> 
->       round  38: sll_addr= ff ff c0 5b 45 00
->                  == struct page * 0xffffea0000455bc0, a vmemmap address
->                     for a page the reproducer owns
-> 
-> With the patch sll_halen is 0 and sll_addr stays zero on every device.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 70cf3dc73132 ("net/sched: act_mirred: Pull mac prior redir to non mac_header_xmit device")
+- [Medium] The commit message gets the barrier semantics backwards.
+- [Low] The commit body (above the '---' line) opens with "The earlier
+  patch proposed replacing smp_mb__before_atomic() with smp_rmb() in…
 
-I don't think this started with 70cf3dc73132. Redirecting from tun ingress
-to an Ethernet device leaves an empty MAC header too, even with the original
-mirred code. I'd use:
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is in the
+  function being edited.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+--
 
-> Reported-by: co+13e83f91cbf498cb@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> ---
-> A PoC triggers the leak on a stock latest upstream kernel.
-> 
-> The missing check is much older, but before 70cf3dc73132 act_mirred only
-> pulled the MAC header when m_mac_header_xmit was set, so a redirect to an
-> ARPHRD_TUNNEL device could not empty it.  That is why Fixes: names the
-> mirred commit and not 1da177e4c3f4.  Happy to switch if you disagree.
-> 
->  include/linux/netdevice.h | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index e7a91d3febc0..4c4e36d86d0f 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -3585,6 +3585,10 @@ static inline int dev_parse_header(const struct sk_buff *skb,
+ice: remove unused smp_mb__before_atomic() in ice_is_arfs_using_perfect_flow()
+
+This patch removes the smp_mb__before_atomic() call and its comment from
+ice_is_arfs_using_perfect_flow(). The barrier has no matching write-side
+barrier in ice_arfs_update_active_fltr_cntrs(). This is v2, which replaces
+an earlier proposal to change the barrier to smp_rmb().
+
+> The earlier patch proposed replacing smp_mb__before_atomic() with
+> smp_rmb() in ice_is_arfs_using_perfect_flow(). On closer inspection,
+
+[Severity: Low]
+This isn't a bug, but "the earlier patch" means v1 of this submission,
+which was never merged. Once this is applied, that phrase won't point to
+anything in the tree.
+
+Could this move below the --- line, next to the "Changes in v2" notes, so
+the changelog explains the removal on its own?
+
+> Because atomic_read() is not an atomic RMW operation, the existing
+> smp_mb__before_atomic() is a no-op on weakly ordered architectures, and
+> replacing it with smp_rmb() would add an unpaired hardware barrier.
+
+[Severity: Medium]
+Is this description accurate? It looks like the reverse is true.
+
+The generic fallback in include/asm-generic/barrier.h is a full barrier:
+
+#define __smp_mb__before_atomic()	__smp_mb()
+
+Only strongly ordered architectures replace it with something weaker. For
+example, arch/x86/include/asm/barrier.h has:
+
+#define __smp_mb__before_atomic()	do { } while (0)
+
+s390, sparc64 and xtensa use barrier(), and some MIPS LL/SC
+configurations override it too. arm64, arm, powerpc, riscv and loongarch
+don't override it, so they get a full smp_mb() (dmb ish / sync /
+fence rw,rw).
+
+That means this patch removes a real hardware fence on weakly ordered
+architectures, not a no-op. The removal itself looks fine: nothing on the
+write side pairs with it, and smp_mb__before_atomic() has no defined
+meaning before a non-RMW atomic_read().
+
+Could the commit message be reworded so it doesn't say the generated code
+is unchanged on weakly ordered architectures?
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_arfs.c b/drivers/net/ethernet/intel/ice/ice_arfs.c
+> index 46f4b2940b41f..165862d531226 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_arfs.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_arfs.c
+> @@ -34,8 +34,6 @@ ice_is_arfs_using_perfect_flow(struct ice_hw *hw, enum ice_fltr_ptype flow_type)
 >  
->  	if (!dev->header_ops || !dev->header_ops->parse)
->  		return 0;
-> +
-> +	if (skb_mac_header_len(skb) < dev->hard_header_len)
-> +		return 0;
-> +
->  	return dev->header_ops->parse(skb, dev, haddr);
->  }
+>  	arfs_fltr_cntrs = vsi->arfs_fltr_cntrs;
+>  
+> -	/* active counters can be updated by multiple CPUs */
+> -	smp_mb__before_atomic();
+>  	switch (flow_type) {
+>  	case ICE_FLTR_PTYPE_NONF_IPV4_UDP:
+>  		return atomic_read(&arfs_fltr_cntrs->active_udpv4_cnt) > 0;
 
-Calling skb_mac_header_len(skb) without checking skb_mac_header_was_set(skb)
-can trigger DEBUG_NET_WARN_ON_ONCE() and wrap u32, bypassing the check.
-dev->hard_header_len would also need READ_ONCE().
+[Severity: High]
+This is a pre-existing issue that this patch didn't introduce, but since
+the patch edits this function: can arfs_fltr_cntrs be NULL here?
 
-Hmm, since there are only a few ->parse() callbacks in the tree, I think
-validating the actual length each one reads (ETH_HLEN in eth_header_parse(),
-sizeof(struct iphdr) in ipgre_header_parse(), etc.) would be cleaner and
-safer.
+ice_init_arfs() returns void. If any of its allocations fail, it returns
+with vsi->arfs_fltr_cntrs still NULL:
 
-Thanks,
-Xuanqiang
+drivers/net/ethernet/intel/ice/ice_arfs.c:ice_init_arfs() {
+    ...
+	arfs_fltr_list = kzalloc_objs(*arfs_fltr_list, ICE_MAX_ARFS_LIST);
+	if (!arfs_fltr_list)
+		return;
+
+	if (ice_init_arfs_cntrs(vsi))
+		goto free_arfs_fltr_list;
+    ...
+}
+
+ice_init_arfs_cntrs() also resets it to NULL when its second allocation
+fails:
+
+	vsi->arfs_last_fltr_id = kzalloc_obj(*vsi->arfs_last_fltr_id);
+	if (!vsi->arfs_last_fltr_id) {
+		kfree(vsi->arfs_fltr_cntrs);
+		vsi->arfs_fltr_cntrs = NULL;
+		return -ENOMEM;
+	}
+
+The callers (ice_vsi_cfg_def(), ice_set_features() and ice_rebuild_arfs())
+never learn about the failure. In ice_set_features(), flow director is
+already enabled at that point:
+
+		ice_vsi_manage_fdir(vsi, ena);
+		ena ? ice_init_arfs(vsi) : ice_clear_arfs(vsi);
+
+So ICE_FLAG_FD_ENA stays set, and ice_add_fdir_ethtool() checks only that
+flag.
+
+ice_fdir_create_dflt_rules() has already filled in fdir_seg for
+tcp4/udp4/tcp6/udp6. Suppose a later ethtool -N uses a non-default input
+set for one of those flow types while no FDir filters use it. The call
+goes through:
+
+ice_add_ntuple_ethtool()
+  ice_cfg_fdir_xtrct_seq()
+    ice_fdir_set_hw_fltr_rule()
+      ice_is_arfs_using_perfect_flow()
+        atomic_read(&arfs_fltr_cntrs->active_tcpv4_cnt)
+
+At that point it reaches this check in ice_fdir_set_hw_fltr_rule():
+
+		if (hw->fdir_fltr_cnt[flow]) {
+			...
+		}
+
+		if (ice_is_arfs_using_perfect_flow(hw, flow)) {
+
+Would this dereference a NULL arfs_fltr_cntrs?
+
+Other aRFS paths, such as ice_clear_arfs() and ice_is_arfs_active(), test
+vsi->arfs_fltr_list first. Should this function have a similar check
+before reading the counters?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179790806011.1290947.15861643170537249683%40otcaix.iscas.ac.cn
