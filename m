@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093903;
-	b=gyYrqMlTT838oAu47tqHxFOSq0rfGKOFRYOR2wTjtK0NntfFeKO7lo8VSCSScXfqQ5PH
-	 3JKT2Gx1kzXNRg3e5lhXAYXs2utY33bsvJRPN/EP1bd1bu/mxycTlKFl8uO6l6yHySIgI
-	 rZjj2dl+JnKj7XdVRZEGBMBMx2ZJJOvBZ6hXX6oTgtHM348O/9pQrgLUa0m8RqN1VJOe4
-	 nt0NzEh8j7utOWphCZcCDK+ElXzv+YqUdlxsoSRYtVrY4pkQrUjpXNTtzA7l/RvQgraik
-	 JGiWZS4v4aEIveuNS6FrTraD6HGOP6wJT82z/fg9J3AxixqEfDXSDirmJ8Rvz958/Aw==
+	t=1798093905;
+	b=Q1IJnZF5ejYJFqc2JTw6QwvM6iYWObQhhqTlujuKq9wWjZHomqAC7gxqN7Qna8DH8VVR
+	 /7Tn7QCBVNXnVxhaZRRGILPEiIJKzFj2Z5vp3xD94f2nAPGkXm9s+1FLTve8KzHfJlKZY
+	 FOUGBFn4g1xs2MiNlJ1GZmvP6KmYKdjn4J4xtL4IrFQwUleJmGLebDGJBZSx2i61tE818
+	 5fyl9c49giy+sOQBeIc3oDQoeo65n2dWMUZbJMpwpdD4cuQ3Wf4rGtiDyCr0eu+KxQQJ9
+	 9H+mRXlBJUaHfaJrrvUvuKFl7s8mtg4PHLJiPpbfrBekawTi0bZfeNUVePSX0EWD+Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093905;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xigxNlJtq0cF6FcDU+Qc2nGeHqh98LZKZtt08BG7gAM=;
-	b=poJLkqmuAJFAc/EJFJI0nsJ67IfhQWQ01hGG7UyexQ7ogHKMpkQ3cccpACgLU0oyIYDQ
-	 +bQpqXafkmSgqUWfBC6JM0ZYwocnPwIFkxzkxGVXOfhl0Nd9BL//HNSzWmyfBNcxBZvno
-	 RgeZiNOnAY+NtS+8mHy6kSSSKB3JU3DAB0Ei+FBSn4sN0PDaaHjohf2XzJIz/csybUxrE
-	 85MTLIKYJ8IMbM1RSWTYuoE1n/SMNtE+SaElup+br1X7gs+dM6o+po4ehMWyPUM+gACUb
-	 w2IiuqzLht5nszE7P0RMdIgvDP0EzrQ7vHvnDuFA0w0rDqIOXtACFlt/7raFu2h5q8w==
+	bh=e0wQ9zwHgK7fCQG+27jD5M9DYdZiK/o5aje4g6XWoxk=;
+	b=PmYJ6MMKy9veIeW1AXwRnQjT7y9SdP9huEp0KYYQ6DiNjK75bYKiOtyVylV3dZnLMWmv
+	 bf6QogJFgYY83NUeG8rAxibFD4czYr7KyOgUSBA73KNp9TH79Jl3xFyekv90MckxYEnao
+	 8fOdXNU9PLBiJulPyvwpJfbdnIRPjvL+2FpjEUZzTA8+KWO4CavmQ0taKpeGsN1evsrpr
+	 Q10inBIdGJpQcewa/piKwkau8KWcg6i5NV0Uf+E7Rdvv7oBPSx/zCvcwC9t2rmUYmvrjy
+	 MCsJx6RYS3ilepM6SzCC3AdOAGsbo0z+YyH3uzs7c1j9+sObnluEBlvhFRHb81AA/JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OMEb2Rpt;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nbxwXmHQ;
 	arc=none smtp.remote-ip=198.175.65.17
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CE1606A333
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CE1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE88606A334
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE88606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OMEb2Rpt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nbxwXmHQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798093903; x=1829629903;
+  t=1798093905; x=1829629905;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=xigxNlJtq0cF6FcDU+Qc2nGeHqh98LZKZtt08BG7gAM=;
-  b=OMEb2Rptk37sqdd/d1Bd4SiXC1rGxz4ufp1QICqnU4wBqFONgFC8LhtA
-   jm+8eF2yzZR50cBqzF7yZNOxntttLapGnwQeDg4FEHwRaHE+fZFkmA23y
-   CXNNUB9j6FRMJhlYB40XYaR4YLIvwk6pOVvAapclpVTqyv+t9LqaXqSYq
-   sWOCQOLeTMfBJBojFr0VZIRxKJjECAEmt/WSVzJBf4tr+H8WKcq3T2orX
-   tOCzRsRdHVyq1rTtQ7oOrp3YwF3z8rXK/r7vwpqB4Lzbne1hMCii0fX5h
-   jkwgR6bjItteGJOhcqJYBFRjon+kCCVfuJOIb7MLeTzY3utgG/k5GQ12H
-   Q==;
-X-CSE-ConnectionGUID: At+QsrRwT3aFvW/PH7FxoQ==
-X-CSE-MsgGUID: MXzlAb6gSkONQhO/vU76aQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7210603"
+  bh=e0wQ9zwHgK7fCQG+27jD5M9DYdZiK/o5aje4g6XWoxk=;
+  b=nbxwXmHQe3Kk3DWVl32+decbfWcEdsS3w2nYsamEdTyn0PL7pM6Dt3gu
+   aZ+EWJTEvgZa1QnrJ6iTgjYaiXt3X5wNS1Kps1kIwEksZ80qknQVeVmCX
+   KFLF8A8zCcpdce5YeZ1brVDe9ywJUFlOIJCXOZxHQhm72LOKJkA1ntIes
+   43GpCJidAD+LHEVwzM9vr5mNb8aargpy5+9vOxHh9JTfvC05nbIBNA/oC
+   HMgvRkrUc9eEdFAN69iPenbF69xUZ7w2pmHmcEUbPzNI6lZwsTbs88+tZ
+   WB8D+9+q0Cf4kt3tAfe34r/azbQ/O/8aDrO+1qnrrPhicC6ksQRURC9ad
+   A==;
+X-CSE-ConnectionGUID: UWyDf6CUTQS99kWzmzeIgg==
+X-CSE-MsgGUID: ZvtyuZUuTRaDFSf+Lywu1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7210631"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7210603"
+   d="scan'208";a="7210631"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 22:31:42 -0800
-X-CSE-ConnectionGUID: CZMu5d7ySZOOk8nPNa69PQ==
-X-CSE-MsgGUID: YQ8xz9JTTU+QXnbtG13PCQ==
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 22:31:45 -0800
+X-CSE-ConnectionGUID: DIUHjllnRr+IeZ7ZV5l8uQ==
+X-CSE-MsgGUID: ACd4lNfjS26murFKGnr9Qw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="16629529"
+   d="scan'208";a="16629533"
 Received: from p16hl02mmohdarb.png.intel.com ([10.107.255.50])
-  by fmviesa001.fm.intel.com with ESMTP; 23 Dec 2026 22:31:39 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 23 Dec 2026 22:31:42 -0800
 From: Chwee-Lin Choong <chwee.lin.choong@intel.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: netdev@vger.kernel.org,
@@ -73,9 +73,9 @@ Cc: netdev@vger.kernel.org,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH iwl-net 2/3] igc: return -EBUSY from getcrosststamp during a reset
-Date: Thu, 24 Dec 2026 21:18:55 +0800
-Message-Id: <20261224131856.2169324-3-chwee.lin.choong@intel.com>
+Subject: [PATCH iwl-net 3/3] igc: block PHC access while the clock is unusable
+Date: Thu, 24 Dec 2026 21:18:56 +0800
+Message-Id: <20261224131856.2169324-4-chwee.lin.choong@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261224131856.2169324-1-chwee.lin.choong@intel.com>
 References: <20261224131856.2169324-1-chwee.lin.choong@intel.com>
@@ -90,157 +90,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During an adapter reset, the driver stops PTM and reset_hw() clears
-SYSTIM. Both stay invalid until igc_ptp_reset() restores them.
+ptp_blocked is set during a reset and while the device is runtime
+suspended, but so far only getcrosststamp() checks it. The other PHC
+callbacks still access the hardware. During a reset they read or write
+a cleared SYSTIM. While the device is runtime suspended, register reads
+return all-ones: gettimex64() returns 4294967295.4294967295 as the
+time, and igc_rd32() detaches the netdev until the driver is reloaded:
 
-If PTP_SYS_OFFSET_PRECISE is called in this window, the PTM read times
-out and returns -ETIMEDOUT. phc2sys then reports:
+  igc 0000:55:00.0 enp85s0: PCIe link lost, device now detached
 
-  phc2sys: ioctl PTP_SYS_OFFSET_PRECISE: Connection timed out
+Make gettimex64(), getcyclesx64(), adjtime(), settime64() and enable()
+return -EBUSY while ptp_blocked is set. adjfine() still stores the new
+value but skips the register write; igc_ptp_reset() applies it later.
 
-and exits. This happens on interface down/up and on link setting
-changes with "ethtool -s".
+These callbacks check the flag under tmreg_lock. getcyclesx64() only
+took free_timer_lock, so it now takes tmreg_lock as well.
 
-Add the ptp_blocked flag. Set it when PTM is stopped and before
-reset_hw(). Clear it in igc_ptp_reset() after the time is restored.
-While it is set, getcrosststamp() returns -EBUSY, and phc2sys skips
-the sample and continues:
+Tested on I226-LM: with the interface down until the device was
+runtime suspended, "phc_ctl /dev/ptp0 get" detached the netdev
+without this patch, as shown above. With this patch, clock_gettime()
+on the PHC fails with -EBUSY and the netdev is not detached.
 
-  phc2sys: ioctl PTP_SYS_OFFSET_PRECISE: Device or resource busy
-
-The flag is set and cleared with both ptm_lock and tmreg_lock held, so
-it can be read under either lock. getcrosststamp() reads it under
-ptm_lock. tmreg_lock lets the other PHC callbacks check it in the next
-patch.
-
-The flag also stays set while the device is runtime suspended, so
-getcrosststamp() returns -EBUSY until the device resumes.
-
-Tested on I226-LM with linuxptp v4.4 and runtime PM disabled, 9 runs of
-interface down/up and "ethtool -s". Without this patch, phc2sys exited
-in 7 runs. With it, phc2sys kept running in all 9 and logged -EBUSY
-where it previously timed out.
-
-Fixes: a90ec8483732 ("igc: Add support for PTP getcrosststamp()")
+Fixes: 5f2958052c58 ("igc: Add basic skeleton for PTP")
 Signed-off-by: Chwee-Lin Choong <chwee.lin.choong@intel.com>
 ---
- drivers/net/ethernet/intel/igc/igc.h      |  5 ++++
- drivers/net/ethernet/intel/igc/igc_main.c |  1 +
- drivers/net/ethernet/intel/igc/igc_ptp.c  | 34 +++++++++++++++++++++++
- 3 files changed, 40 insertions(+)
+ drivers/net/ethernet/intel/igc/igc_ptp.c | 43 ++++++++++++++++++++++--
+ 1 file changed, 40 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/igc/igc.h b/drivers/net/ethernet/intel/igc/igc.h
-index e427047df771..04dc0a3b79a1 100644
---- a/drivers/net/ethernet/intel/igc/igc.h
-+++ b/drivers/net/ethernet/intel/igc/igc.h
-@@ -331,6 +331,10 @@ struct igc_adapter {
- 	struct system_time_snapshot snapshot;
- 	clockid_t snapshot_clock_id;
- 	struct mutex ptm_lock; /* Only allow one PTM transaction at a time */
-+	/* PHC unusable; written under ptm_lock and tmreg_lock,
-+	 * read under either
-+	 */
-+	bool ptp_blocked;
- 
- 	char fw_version[32];
- 
-@@ -776,6 +780,7 @@ int igc_enable_empty_addr_recv(struct igc_adapter *adapter);
- struct igc_ring *igc_get_tx_ring(struct igc_adapter *adapter, int cpu);
- void igc_flush_tx_descriptors(struct igc_ring *ring);
- void igc_ptp_init(struct igc_adapter *adapter);
-+void igc_ptp_prepare_reset(struct igc_adapter *adapter);
- void igc_ptp_reset(struct igc_adapter *adapter);
- void igc_ptp_suspend(struct igc_adapter *adapter);
- void igc_ptp_stop(struct igc_adapter *adapter);
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3cbe93c..e0b5add374ea 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -102,6 +102,7 @@ void igc_reset(struct igc_adapter *adapter)
- 	fc->send_xon = 1;
- 	fc->current_mode = fc->requested_mode;
- 
-+	igc_ptp_prepare_reset(adapter);
- 	hw->mac.ops.reset_hw(hw);
- 
- 	if (hw->mac.ops.init_hw(hw))
 diff --git a/drivers/net/ethernet/intel/igc/igc_ptp.c b/drivers/net/ethernet/intel/igc/igc_ptp.c
-index 986295323fb5..35eb30f2b4c8 100644
+index 35eb30f2b4c8..a5d037b9d117 100644
 --- a/drivers/net/ethernet/intel/igc/igc_ptp.c
 +++ b/drivers/net/ethernet/intel/igc/igc_ptp.c
-@@ -1107,10 +1107,17 @@ static int igc_ptp_getcrosststamp(struct ptp_clock_info *ptp,
- 	/* This blocks until any in progress PTM transactions complete */
- 	mutex_lock(&adapter->ptm_lock);
+@@ -68,7 +68,9 @@ static int igc_ptp_adjfine_i225(struct ptp_clock_info *ptp, long scaled_ppm)
  
-+	/* Let the caller retry until igc_ptp_reset() has restored the PHC */
-+	if (adapter->ptp_blocked) {
-+		ret = -EBUSY;
-+		goto unlock;
+ 	spin_lock_irqsave(&igc->tmreg_lock, flags);
+ 	igc->ptp_timinca = inca;
+-	wr32(IGC_TIMINCA, inca);
++	/* Otherwise igc_ptp_reset() applies it once the PHC is usable */
++	if (!igc->ptp_blocked)
++		wr32(IGC_TIMINCA, inca);
+ 	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
+ 
+ 	return 0;
+@@ -83,6 +85,11 @@ static int igc_ptp_adjtime_i225(struct ptp_clock_info *ptp, s64 delta)
+ 
+ 	spin_lock_irqsave(&igc->tmreg_lock, flags);
+ 
++	if (igc->ptp_blocked) {
++		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++		return -EBUSY;
 +	}
 +
- 	adapter->snapshot_clock_id = cts->clock_id;
+ 	igc_ptp_read(igc, &now);
+ 	now = timespec64_add(now, then);
+ 	igc_ptp_write_i225(igc, (const struct timespec64 *)&now);
+@@ -103,6 +110,11 @@ static int igc_ptp_gettimex64_i225(struct ptp_clock_info *ptp,
  
- 	ret = get_device_system_crosststamp(igc_phc_get_syncdevicetime,
- 					    adapter, &adapter->snapshot, cts);
-+unlock:
- 	mutex_unlock(&adapter->ptm_lock);
+ 	spin_lock_irqsave(&igc->tmreg_lock, flags);
  
- 	return ret;
-@@ -1256,6 +1263,7 @@ static void igc_ptp_time_restore(struct igc_adapter *adapter)
- static void igc_ptm_stop(struct igc_adapter *adapter)
- {
- 	struct igc_hw *hw = &adapter->hw;
-+	unsigned long flags;
- 	u32 ctrl;
++	if (igc->ptp_blocked) {
++		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	ptp_read_system_prets(sts);
+ 	ts->tv_nsec = rd32(IGC_SYSTIML);
+ 	ts->tv_sec = rd32(IGC_SYSTIMH);
+@@ -122,6 +134,11 @@ static int igc_ptp_settime_i225(struct ptp_clock_info *ptp,
  
- 	mutex_lock(&adapter->ptm_lock);
-@@ -1263,6 +1271,10 @@ static void igc_ptm_stop(struct igc_adapter *adapter)
- 	ctrl &= ~IGC_PTM_CTRL_EN;
+ 	spin_lock_irqsave(&igc->tmreg_lock, flags);
  
- 	wr32(IGC_PTM_CTRL, ctrl);
-+	/* PTM stays off until igc_ptp_reset() re-enables it */
-+	spin_lock_irqsave(&adapter->tmreg_lock, flags);
-+	adapter->ptp_blocked = true;
-+	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
- 	mutex_unlock(&adapter->ptm_lock);
++	if (igc->ptp_blocked) {
++		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
+ 	igc_ptp_write_i225(igc, ts);
+ 
+ 	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
+@@ -281,6 +298,10 @@ static int igc_ptp_feature_enable_i225(struct ptp_clock_info *ptp,
+ 			tsim_mask = IGC_TSICR_AUTT0;
+ 		}
+ 		spin_lock_irqsave(&igc->tmreg_lock, flags);
++		if (igc->ptp_blocked) {
++			spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsauxc = rd32(IGC_TSAUXC);
+ 		tsim = rd32(IGC_TSIM);
+ 		if (on) {
+@@ -338,6 +359,10 @@ static int igc_ptp_feature_enable_i225(struct ptp_clock_info *ptp,
+ 			freqout = IGC_FREQOUT0;
+ 		}
+ 		spin_lock_irqsave(&igc->tmreg_lock, flags);
++		if (igc->ptp_blocked) {
++			spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsauxc = rd32(IGC_TSAUXC);
+ 		tsim = rd32(IGC_TSIM);
+ 		if (rq->perout.index == 1) {
+@@ -391,6 +416,10 @@ static int igc_ptp_feature_enable_i225(struct ptp_clock_info *ptp,
+ 
+ 	case PTP_CLK_REQ_PPS:
+ 		spin_lock_irqsave(&igc->tmreg_lock, flags);
++		if (igc->ptp_blocked) {
++			spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++			return -EBUSY;
++		}
+ 		tsim = rd32(IGC_TSIM);
+ 		if (on)
+ 			tsim |= IGC_TSICR_SYS_WRAP;
+@@ -1131,14 +1160,22 @@ static int igc_ptp_getcyclesx64(struct ptp_clock_info *ptp,
+ 	struct igc_hw *hw = &igc->hw;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&igc->free_timer_lock, flags);
++	spin_lock_irqsave(&igc->tmreg_lock, flags);
++
++	if (igc->ptp_blocked) {
++		spin_unlock_irqrestore(&igc->tmreg_lock, flags);
++		return -EBUSY;
++	}
++
++	spin_lock(&igc->free_timer_lock);
+ 
+ 	ptp_read_system_prets(sts);
+ 	ts->tv_nsec = rd32(IGC_SYSTIML_1);
+ 	ts->tv_sec = rd32(IGC_SYSTIMH_1);
+ 	ptp_read_system_postts(sts);
+ 
+-	spin_unlock_irqrestore(&igc->free_timer_lock, flags);
++	spin_unlock(&igc->free_timer_lock);
++	spin_unlock_irqrestore(&igc->tmreg_lock, flags);
+ 
+ 	return 0;
  }
- 
-@@ -1308,6 +1320,27 @@ void igc_ptp_stop(struct igc_adapter *adapter)
- 	mutex_destroy(&adapter->ptm_lock);
- }
- 
-+/**
-+ * igc_ptp_prepare_reset - Mark the PHC unusable before a device reset
-+ * @adapter: Board private structure
-+ *
-+ * reset_hw() clears SYSTIM and stops PTM, so mark the PHC unusable until
-+ * igc_ptp_reset() has restored them.
-+ */
-+void igc_ptp_prepare_reset(struct igc_adapter *adapter)
-+{
-+	unsigned long flags;
-+
-+	if (!(adapter->ptp_flags & IGC_PTP_ENABLED))
-+		return;
-+
-+	mutex_lock(&adapter->ptm_lock);
-+	spin_lock_irqsave(&adapter->tmreg_lock, flags);
-+	adapter->ptp_blocked = true;
-+	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
-+	mutex_unlock(&adapter->ptm_lock);
-+}
-+
- /**
-  * igc_ptp_reset - Re-enable the adapter for PTP following a reset.
-  * @adapter: Board private structure.
-@@ -1386,6 +1419,7 @@ void igc_ptp_reset(struct igc_adapter *adapter)
- 				 ktime_to_ns(ktime_get_real()));
- 	}
- out:
-+	adapter->ptp_blocked = false;
- 	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
- 
- 	mutex_unlock(&adapter->ptm_lock);
 -- 
 2.43.0
 
