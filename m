@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095211;
-	b=Ybwqau1lpv8H5DNXUtbNPDYbkIe7wOZMq6jZwqo53dnYBUg3GxBriXwvudCCzm2RO7NW
-	 4W/QTprhn7h0OyRXI3YXgawuKUcOvRPeqQcfXq7ddb3fAV5WFbS83nba0z6+dRE+rpsV+
-	 xvmGYCSf21OCi0xZ/1zOaGOo0L8dIsCUEvzs4ERCg8Dal+XGVapeMsjPpITzZXrrMoSDl
-	 lYYnNqIFC2vMbIrBSG7yL+r0cPeTPse3M+JeAva+Dyx1sNC9lQlEQh9XK4NmONa8+YxZe
-	 qA/suYSiGPL5UFH/+buYYVm/rxWRB0+PkE8ekFzk7g8kC6+tl9JJlkZjBXuZVs159jg==
+	t=1798095222;
+	b=KumF2clawjU45ETDf3mg3/ZtIR0h82LPtBV0PQ6w2k6gE6vpC/zfUWuHngo15vRncEcS
+	 F5EAeuQ3ihS99zO/vMZv74ztHydYoOAy+Tk+B8bPsGlT+9lH49GcWjodIyKGiQERvTilQ
+	 L4Al8njBzleaWS9C/5AVrYnWQGMhFY8/kU6w5tjWln5sJAI36RnK+uvYeZZiGk+608DEG
+	 oZ6b8Y3ZTcHOfvWWERff9KATHfWAet0A+DXht2lQFRy0VBUTP7b+TDaxVszrbA1W3H+mi
+	 hRmwYCTf3ej5TnlsJFN3k+3wd8X5OBO4StltpnXV/RIT4f6D4YElA0qDuSpU6BekkVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095222;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DGqfyXSRh2bOVZGmBWmSIK15j6aSytj33T/7Yfe2kqY=;
-	b=hbvEDTIh+mhs2BkBbhcOQbGAm1aczQu1/1M8xIT1ykgr6elU0buSbsWyqHxuPfD5e2o1
-	 4cubjQd/14PIoTw4VWVtnuX0BJXpYrf3Qn/JYSHGc8qpQ3l5/DnVfX/4miUdcmlkgTmdg
-	 a9wriDXHU6EIJ9hnXchr+mVeJBkUZIVx1U+ksWheeA6+vC7jb0N1Rju+eiiYW1XN3el/q
-	 ldPi/aoI+oYsxko15DkdIE63+0uOG08mAUw3UXCgrLoS/AyEee1q93ybr0FCusdvPE9+f
-	 JoG+fhhljyM0SefMB9ewYmu0r9UnImepOx5p1ShfNmjXnhMpz0HBTuGJZqVQ689Mrfw==
+	bh=G91ljsVSdMOPszRYYJDO7jB1NIxgwkEcr/IQg/W88Vk=;
+	b=IfrNboPDt7BiFvBXvF2dNH2saQRz+2BiNQwYMcMd9hDUM0jdKtUtcjHFiXhJGKzes+6b
+	 IvdKCxm8PzDT7/Eu/WuCFWcN2ILjqlFap5ZDXDwh65gUjNGBUGj+7t9ImkJBxt/OyRkCP
+	 mG7lcFlZzNQm8+3lAT1iephEg5mV8OoOOMHNPslbMl9VJhjqYeWOAsv8QppE1Gj0RR+w9
+	 A5rR4+OWxkO7WxuGPIal5VHFkV6wqqDv1Ky+hq6yG2kk2MELUQ2Mr4+p0ZQe2MOFA8mu5
+	 rb5EjIo36NOCQyExj3vCTyK5To2+owmla1+FWogLajsPw5nPGdzSDuUJdtbrdY4B9lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOYwGBKV;
-	arc=none smtp.remote-ip=209.85.217.43
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vkr4mk7G;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BD4606A681
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09BD4606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D74D606A33E
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 06:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D74D606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOYwGBKV
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso1408531137.2
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:53:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vkr4mk7G
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7cc81984fceso777115137.0
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 22:53:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798095210; x=1798700010; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798095220; x=1798700020; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DGqfyXSRh2bOVZGmBWmSIK15j6aSytj33T/7Yfe2kqY=;
-        b=YOYwGBKV2q2E4SUEvWuNjgQdfCAlWSARtFBJbMfHJBJIa7LTlv1S5aIKvLnWMJp7Jx
-         kQLe6+F9+TbyHOXbXaSCwNX0dItfc9lMbjeauqNHfocpJBdw7zY7j3jn0dNIKuQ6HHJz
-         WLfcMsFtvYfu0Noi5SlDzCFp1qtltPh/4l7t+WGNBYulukzxUjzzSlZXPe7mduFvWfuy
-         b+qEMtcEmoSTbTUIdBcmkspWiOGaLRPdz5+WXprwY2zkOGhPPU200qW0vkCGxvO/Oqah
-         0lzEhkWhV93HOnsMX3ylcZoTgEW2qWcXaYtaIVW/Hd2QDJelC1J2nFX5p56ucQsJNOL6
-         GMlw==
+        bh=G91ljsVSdMOPszRYYJDO7jB1NIxgwkEcr/IQg/W88Vk=;
+        b=Vkr4mk7G0ODUsVLOKYgjTpjFtCpfGryKeqXQLhNQpNhv55/lSdX10VgMt9S/5eeitM
+         jnz55ZxfSNU8lIByHOWQWWOVwK2gtC03curA9GQCIQ+mUDGVKLwlqhdp3V/wSeldkhPc
+         m9uJ4mmPbAwfjkqM1oqFI5bIJcIw9gA1Nikgks1FGCjZ4n7uORvTwq8s9nUCLJ2/os3y
+         9hvG19T94nDmkS1/2r+ugKwlYtURHAZjHARR4rmw/GLtJJOsDMMY1WFXueNtUZNo0B1j
+         OMvyb1qzfp2fs4qWjXoxooWgxB5Ov3Wdm+GVQK7c5Mg6P4FXT7cpBmC/XNNhaFtypmeu
+         WOIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798095210; x=1798700010;
+        d=1e100.net; s=20260707; t=1798095220; x=1798700020;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DGqfyXSRh2bOVZGmBWmSIK15j6aSytj33T/7Yfe2kqY=;
-        b=y9H3lR0GAAbtcto1X++ewna9XqIuFkujSwExKIAoQrHUO426TBmc4r7rGoPLuTNuL5
-         zDdESwGUl5EYfHDEQbvz1yNCDRD/rIlctC26BI//e+LHnRgTyMuncyuX79f/Ku5UZB2Y
-         5zGG/VgnkWvfDlqugxf+yjugwM6rVwfYS9qMQT3SZiX/TQxQC7sNr+b+G+ZJoTACH+a4
-         0lOP3mwwTL4x693Lo6r4VoSg/9ynnwwGiX5l40U2Y8WHiF1JbBKeMzC9NlE8EgOXum5G
-         hA9K+WC/FGn0+QWjm1xjaZ5+piu5hdepyq7G/2mU9JG9QHBIsjobw36rmBUv4c382q1g
-         XCiA==
-X-Gm-Message-State: AB4q+uF2jEFaJ95jWFvs80y3wP0xnRZnHKdbZ514L1s01NJY1knCbZ8z
-	50LLifsCHFrVSuFxbYo0brSVs9gDNI0yVoKNLcOlJ1akY4YmZDLYqcMDzmUo8nzR
-X-Gm-Gg: AZFdTZeDhlkEDdczwi+/Vemp/gYlZCgtqBz1jI/s01Xr48OgUuAgRsMQn1g1V55MYd6
-	CLQQ297Ic+R+4xUBlrN1SSrZd8Zi6Dzr8PDgRQTcSs9L47gaLWL6t4bmFw2RQ56M05P5hk+lyWR
-	1wPw0h4cy9xxIqCoZYq0va5K/AAQb6s/7KNYel8cVnUQa8rWpg0fPgrFNhnZW3pgMaPZrYmjeSv
-	/nwYRYqI9YIeV1foNa2IQf1u8b6Z4vqURhorr9ygrs3k9XMUUHo8Eo6s7ZOBHrrZ4255C7T1/zf
-	jdNdO2xMX/2BIcmemfR0aLZiu5c4p1NQaFgoMq6jkRTOY3QA/eo92dXSsXuxP4R8Bu1UewRc2yr
-	radUIH6x5TqeDo+Lr4TwtS2VS5YkOyjR5CS/nY4isrf/MPpFRSMsotGv5cX4hDwoXQA655WIg+P
-	Lpzh/vwKkBUuVeO4XmueN4lU7GQB/e3oya5YVsXjwh4M28TBpSJUHtEJOhQTsM6tFC+2PPlxO6y
-	eiHOOfhOU/+Gt7oO3pgslqID/dMF322kG39SGVSscb056JdXqjwkH6FwlkUBgLgDTa8yfBUOIIH
-	XFMmGaxirkS/K1JzOx4Tx39kXViPenE2/UMoWBWHmOM2RK91XVe4N6+dWVQdgOP5QTbWoTUzaWW
-	DBXa92A==
-X-Received: by 2002:a05:6102:914:b0:7dd:77d7:b14c with SMTP id ada2fe7eead31-7ddc005bd26mr3062816137.32.1798095209929;
-        Wed, 23 Dec 2026 22:53:29 -0800 (PST)
+        bh=G91ljsVSdMOPszRYYJDO7jB1NIxgwkEcr/IQg/W88Vk=;
+        b=NUMK7B7jzBHQKPrFboICSsrap8LAoOtd0+nHatHl9ZBNC9I0nxHWI/JvEYQrvZDpNm
+         EybHe2/HQoAanF9sB+m1vmbyi4jSerm2id7NNSvtHMPjxkWRNuQpibmzH80b9Ri0gAuL
+         4J0v9/PGyx+pqW53wLy0WmiR7luQOmJV2MBTfWc/i1Qxc4aS96Zs8zxCKqNgUIJh6Zo1
+         zKwW36IVg9S+uwsha2zcKg2Zh+WsYHLPdBVI5XQlx0p2P+3sv+hGS1TjnNRQSqWipIit
+         aHsULazlaH9/bQ1xzAlnJya/DeKrcyta/YgCwGuXTpF2sprhexnUbgFohF9ohyDbxxHX
+         ZyaA==
+X-Gm-Message-State: AB4q+uGxKLRvBPyqS7aWTru8iZcVTNehq6bLxJXOhKkzP3jDzjh/GYcq
+	PMO0qUlj2GjYILXVy2OLvC1Pv6tblY3SyJOHobD2W5Hpz8mCr/wlMP8imgMk3RAS
+X-Gm-Gg: AZFdTZc08ntlh4Ql4WwVNgj+Gk02W6QsUlW3HgX6Hv2hfm2vBXuny2ATk0JY4fjM9Ix
+	wsdlOUfGeNBNtdqrJpcyWWy6d/CRwffrvftIuMUZFgbJJExmKvBqNX+fsoP2MserN9DhUhaBAkv
+	OX3/CKoCr3Y5qfe6uIwKzTi/HhV+7qvtw1fH+Y1nMl71rMjt5wnsJY16QrXq/5AXFHCmt71wnx2
+	HhRHrBhRQWirHqHKwLb8GCE6THHdsaqg6jno08R3zTC23NlxiJIVTL8j9fses2JAW7nsr0Fomyy
+	YBnEhb2cwpKjqe33SiRxY2oOokE6PDwJZ//7Nm88xhL+MhUtZhEdN3BptIxxuIXssj4So2M6YLU
+	+TSGy7sFtou2iwYw5AAW5Tuaibq+WcLDNZotQ3OH0wn+rXAZJCQl5oHHYgrwb+idLxbsja8b33F
+	coH7w0nqV+4tTIKFcH1eOkLKQZWomPAfmBrOvp3orMyR3leeuu5xQyLoH2oMK8QpKMkGFnTAyc9
+	k3IHAU6Aa0aeHb7msCTZQxv7qtpadXNihuk1QCCeEQSwse+GSQxDZ9r8nRTRHbopg/lz7GeQUKf
+	9L/Nxk8Vjx4YbHK6sHaevRFW4yDTD88+MgWR7/fFOv6uEf/oHE8vnzXLVihsdvFPSh7rby6eGLQ
+	6TuFdnw==
+X-Received: by 2002:a05:6102:5126:b0:7dd:899f:20ed with SMTP id ada2fe7eead31-7ddc00c19c7mr2345916137.26.1798095220100;
+        Wed, 23 Dec 2026 22:53:40 -0800 (PST)
 Received: from houminxi ([61.170.225.237])
-        by smtp.googlemail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm4765236137.3.2026.12.23.22.53.21
+        by smtp.googlemail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm4765236137.3.2026.12.23.22.53.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:53:28 -0800 (PST)
+        Wed, 23 Dec 2026 22:53:39 -0800 (PST)
 From: Minxi Hou <houminxi@gmail.com>
 To: netdev@vger.kernel.org
 Cc: aconole@ovn.org,
@@ -100,9 +100,9 @@ Cc: aconole@ovn.org,
 	tgraf@suug.ch,
 	willemb@google.com,
 	zoltan.kiss@citrix.com
-Subject: [PATCH net v9 3/4] net: openvswitch: annotate lockless user feature readers
-Date: Thu, 24 Dec 2026 01:52:45 -0500
-Message-ID: <20261224065246.3615325-4-houminxi@gmail.com>
+Subject: [PATCH net v9 4/4] selftests/net/openvswitch: check that a failed set keeps the features
+Date: Thu, 24 Dec 2026 01:52:46 -0500
+Message-ID: <20261224065246.3615325-5-houminxi@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224065246.3615325-1-houminxi@gmail.com>
 References: <20261224065246.3615325-1-houminxi@gmail.com>
@@ -117,79 +117,756 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three packet and RCU paths still read dp->user_features without holding
-ovs_mutex. Use READ_ONCE() for those lockless reads and keep ordinary
-loads where ovs_mutex is already held.
+Add a set-dp command and tests for failed feature sets. The non-recirc
+test checks that a rejected set from zero leaves features clear and that
+an outdated OVS_DP_CMD_NEW drops them. The recirc test checks rejected
+updates from zero and with an existing recirc bit, and skips on
+-EOPNOTSUPP.
 
-Document the locking rule on user_features and note that the recirc
-sharing bit tracks this datapath's reference to the global tc skb
-extension key.
+Enable CONFIG_NET_CLS_ACT, CONFIG_NET_SCHED, and CONFIG_NET_TC_SKB_EXT
+in the selftest config fragment so kernels built with it can exercise
+the recirc test.
+
+Propagate add-dp and cleanup-registration errors from ovs_add_dp(), and
+do not register datapath deletion when add-dp fails. When a test skips
+after creating sandboxes, clean up every sandbox and report a test
+failure instead of a skip if the cleanup script or directory removal
+returns an error. Keep the suite SKIP exit status when only the helper
+test can run. Cover these runner behaviors with a host-only helper
+test that does not need the openvswitch module.
 
 Signed-off-by: Minxi Hou <houminxi@gmail.com>
 ---
- net/openvswitch/actions.c  | 2 +-
- net/openvswitch/datapath.c | 3 ++-
- net/openvswitch/datapath.h | 6 +++++-
- net/openvswitch/vport.c    | 2 +-
- 4 files changed, 9 insertions(+), 4 deletions(-)
+ .../testing/selftests/net/openvswitch/config  |   3 +
+ .../selftests/net/openvswitch/openvswitch.sh  | 497 ++++++++++++++++--
+ .../selftests/net/openvswitch/ovs-dpctl.py    |  67 +++
+ 3 files changed, 537 insertions(+), 30 deletions(-)
 
-diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
-index c8503901c953..bf8e61488933 100644
---- a/net/openvswitch/actions.c
-+++ b/net/openvswitch/actions.c
-@@ -915,7 +915,7 @@ static int output_userspace(struct datapath *dp, struct sk_buff *skb,
- 		case OVS_USERSPACE_ATTR_PID:
- 			if (OVS_CB(skb)->upcall_pid)
- 				upcall.portid = OVS_CB(skb)->upcall_pid;
--			else if (dp->user_features &
-+			else if (READ_ONCE(dp->user_features) &
- 				 OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
- 				upcall.portid =
- 				  ovs_dp_get_upcall_portid(dp,
-diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-index 67bc2b0be82f..579a707bc11b 100644
---- a/net/openvswitch/datapath.c
-+++ b/net/openvswitch/datapath.c
-@@ -269,7 +269,8 @@ void ovs_dp_process_packet(struct sk_buff *skb, struct sw_flow_key *key)
+diff --git a/tools/testing/selftests/net/openvswitch/config b/tools/testing/selftests/net/openvswitch/config
+index 15685d242813..38fa1477b7cd 100644
+--- a/tools/testing/selftests/net/openvswitch/config
++++ b/tools/testing/selftests/net/openvswitch/config
+@@ -2,10 +2,13 @@ CONFIG_GENEVE=m
+ CONFIG_INET_DIAG=y
+ CONFIG_IP_SCTP=y
+ CONFIG_IPV6=y
++CONFIG_NET_CLS_ACT=y
+ CONFIG_NETFILTER=y
+ CONFIG_NETFILTER_ADVANCED=y
+ CONFIG_NET_IPGRE=m
+ CONFIG_NET_IPGRE_DEMUX=m
++CONFIG_NET_SCHED=y
++CONFIG_NET_TC_SKB_EXT=y
+ CONFIG_NF_CONNTRACK=m
+ CONFIG_NF_CONNTRACK_OVS=y
+ CONFIG_NF_CT_PROTO_SCTP=y
+diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
+index 01f1f5660814..96cf9e72ccb2 100755
+--- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
++++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
+@@ -24,6 +24,9 @@ tests="
+ 	nat_connect_v4				ip4-nat-xon: Basic ipv4 tcp connection via NAT
+ 	nat_related_v4				ip4-nat-related: ICMP related matches work with SNAT
+ 	netlink_checks				ovsnl: validate netlink attrs and settings
++	runner_helpers				ovs: test runner helper failures
++	dp_features				ovsdp: failed set keeps bits
++	dp_features_recirc			ovsdp: recirc bit survives
+ 	upcall_interfaces			ovs: test the upcall interfaces
+ 	tunnel_metadata				ovs: test extraction of tunnel metadata
+ 	drop_reason				drop: test drop reasons are emitted
+@@ -97,22 +100,22 @@ sbx_add () {
  
- 		if (OVS_CB(skb)->upcall_pid)
- 			upcall.portid = OVS_CB(skb)->upcall_pid;
--		else if (dp->user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
-+		else if (READ_ONCE(dp->user_features) &
-+			 OVS_DP_F_DISPATCH_UPCALL_PER_CPU)
- 			upcall.portid =
- 			    ovs_dp_get_upcall_portid(dp, smp_processor_id());
- 		else
-diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
-index 7a7afaeceee5..beae706212ab 100644
---- a/net/openvswitch/datapath.h
-+++ b/net/openvswitch/datapath.h
-@@ -76,7 +76,11 @@ struct dp_nlsk_pids {
-  * ovs_mutex and RCU.
-  * @stats_percpu: Per-CPU datapath statistics.
-  * @net: Reference to net namespace.
-- * @user_features: Bitmap of enabled %OVS_DP_F_* features.
-+ * @user_features: Bitmap of enabled %OVS_DP_F_* features. Written by
-+ * ovs_dp_set_user_features() under ovs_mutex. Readers holding ovs_mutex use
-+ * ordinary loads; lockless readers use READ_ONCE(). The
-+ * %OVS_DP_F_TC_RECIRC_SHARING bit tracks this datapath's tc skb extension
-+ * reference.
-  * @max_headroom: The maximum headroom of all vports in this datapath; it will
-  * be used by all the internal vports in this dp.
-  * @meter_tbl: Meter table.
-diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
-index 04e4df103b26..8e454f191425 100644
---- a/net/openvswitch/vport.c
-+++ b/net/openvswitch/vport.c
-@@ -375,7 +375,7 @@ int ovs_vport_get_upcall_portids(const struct vport *vport,
+ 	# Create sandbox.
+ 	local d="$ovs_base"/$1
+-	if [ -e $d ]; then
++	if [ -e "$d" ]; then
+ 		info "removing $d"
+-		rm -rf "$d"
++		rm -rf -- "$d"
+ 	fi
+ 	mkdir "$d" || return 1
+-	ovs_setenv $1
++	ovs_setenv "$1"
+ }
  
- 	ids = rcu_dereference_ovsl(vport->upcall_portids);
+ ovs_exit_sig() {
+-	[ -e ${ovs_dir}/cleanup ] && . "$ovs_dir/cleanup"
++	[ ! -e "${ovs_dir}/cleanup" ] || . "${ovs_dir}/cleanup"
+ }
  
--	if (vport->dp->user_features & OVS_DP_F_VPORT_PIDS)
-+	if (READ_ONCE(vport->dp->user_features) & OVS_DP_F_VPORT_PIDS)
- 		return nla_put(skb, OVS_VPORT_ATTR_UPCALL_PID,
- 			       ids->n_ids * sizeof(u32), (void *)ids->ids);
- 	else
+ on_exit() {
+-	echo "$1" > ${ovs_dir}/cleanup.tmp
+-	cat ${ovs_dir}/cleanup >> ${ovs_dir}/cleanup.tmp
+-	mv ${ovs_dir}/cleanup.tmp ${ovs_dir}/cleanup
++	echo "$1" > "${ovs_dir}/cleanup.tmp"
++	cat "${ovs_dir}/cleanup" >> "${ovs_dir}/cleanup.tmp"
++	mv "${ovs_dir}/cleanup.tmp" "${ovs_dir}/cleanup"
+ }
+ 
+ ovs_setenv() {
+@@ -120,7 +123,21 @@ ovs_setenv() {
+ 
+ 	ovs_dir=$ovs_base${1:+/$1}; export ovs_dir
+ 
+-	test -e ${ovs_dir}/cleanup || : > ${ovs_dir}/cleanup
++	test -e "${ovs_dir}/cleanup" || : > "${ovs_dir}/cleanup"
++}
++
++ovs_cleanup_sandbox() {
++	local sbx rc=0
++	local -a sandbox_names=()
++
++	IFS=' ' read -r -a sandbox_names <<< "$sbxs"
++	for sbx in "${sandbox_names[@]}"; do
++		ovs_dir="$ovs_base/$sbx"
++		export ovs_dir
++		ovs_exit_sig || rc=1
++		rm -rf -- "$ovs_dir" || rc=1
++	done
++	return "$rc"
+ }
+ 
+ ovs_sbx() {
+@@ -133,11 +150,21 @@ ovs_sbx() {
+ }
+ 
+ ovs_add_dp () {
++	local rc cleanup_rc=0
++	local del_dp_cmd
++
+ 	info "Adding DP/Bridge IF: sbx:$1 dp:$2 {$3, $4, $5}"
+ 	sbxname="$1"
+ 	shift
+ 	ovs_sbx "$sbxname" python3 $ovs_base/ovs-dpctl.py add-dp $*
+-	on_exit "ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py del-dp $1;"
++	rc=$?
++	if [ "$rc" -ne 0 ]; then
++		return "$rc"
++	fi
++	del_dp_cmd="ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py"
++	del_dp_cmd="$del_dp_cmd del-dp $1;"
++	on_exit "$del_dp_cmd" || cleanup_rc=$?
++	return "$cleanup_rc"
+ }
+ 
+ ovs_add_if () {
+@@ -310,7 +337,6 @@ test_dec_ttl() {
+ 		'dec_ttl(le_1())' &>/dev/null
+ 	if [ $? -ne 0 ]; then
+ 		info "no support for dec_ttl - skipping"
+-		ovs_exit_sig
+ 		return $ksft_skip
+ 	fi
+ 
+@@ -595,7 +621,6 @@ test_icmpv6() {
+ 	    '2' &>/dev/null
+ 	if [ $? -ne 0 ]; then
+ 		info "no support for icmpv6 key - skipping"
+-		ovs_exit_sig
+ 		return $ksft_skip
+ 	fi
+ 	ovs_del_flows "$t" icmpv6
+@@ -849,7 +874,6 @@ test_psample() {
+ 	'in_port(1),eth(),eth_type(0x0806),arp()' 'psample(group=1)' &> /dev/null
+ 	if [ $? == 1 ]; then
+ 		info "no support for psample - skipping"
+-		ovs_exit_sig
+ 		return $ksft_skip
+ 	fi
+ 
+@@ -953,7 +977,6 @@ test_drop_reason() {
+ 		'in_port(1),eth(),eth_type(0x0806),arp()' 'drop(10)' 2>/dev/null
+ 	if [ $? == 1 ]; then
+ 		info "no support for drop reasons - skipping"
+-		ovs_exit_sig
+ 		return $ksft_skip
+ 	fi
+ 
+@@ -1262,7 +1285,6 @@ test_sctp_nat_connect_v4 () {
+ 		&> /dev/null
+ 	if [ $? == 1 ]; then
+ 		info "no support for ct/nat actions - skipping"
+-		ovs_exit_sig
+ 		return $ksft_skip
+ 	fi
+ 
+@@ -1429,6 +1451,399 @@ test_netlink_checks () {
+ 	return 0
+ }
+ 
++ovs_dp_features_set() {
++	python3 "$ovs_base"/ovs-dpctl.py set-dp "$@"
++}
++
++ovs_fail() {
++	printf '# %s\n' "$*" >&2
++	return 1
++}
++
++ovs_dp_features_expect() {
++	local out
++
++	out=$(python3 "$ovs_base"/ovs-dpctl.py show "$1") ||
++		{ ovs_fail "could not read datapath $1"; return 1; }
++	case $out in
++	*"No DP found"*)
++		ovs_fail "the datapath $1 does not exist"
++		return 1
++		;;
++	*"features: 0x"*) ;;
++	*)
++		ovs_fail "the datapath $1 reports no features"
++		return 1
++		;;
++	esac
++	printf '%s\n' "$out" |
++		grep -q "features: 0x$(printf '%X' "$2")$" || {
++		ovs_fail "$3"
++		return 1
++	}
++}
++
++# EOPNOTSUPP is not in the base errno list and its number differs by
++# architecture, so ask python instead of hard-coding one.
++ovs_errno() {
++	local n
++
++	n=$(python3 -c "import errno; print(errno.$1)" 2>/dev/null)
++	if [ -z "$n" ]; then
++		printf '# could not read errno.%s from python\n' "$1" >&2
++		return 1
++	fi
++	printf '%s\n' "$n"
++}
++
++test_dp_features() {
++	local t="test_dp_features"
++	local dp="dpfeat0"
++	local einval rc
++
++	sbx_add "$t" || return $?
++	ovs_add_dp "$t" "$dp" ||
++	    { ovs_fail "the datapath was not created"; return 1; }
++
++	info "clear the datapath features before testing failed sets"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the datapath features could not be cleared"; return 1; }
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "features were not cleared" || return 1
++
++	info "a set with the dispatch bit and pids is accepted"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
++	    --per-cpu-pids 1,2 ||
++	    { ovs_fail "the set with dispatch and pids failed"; return 1; }
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
++	    "the accepted set was not applied" || return 1
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the features could not be cleared"; return 1; }
++
++	info "a set with an empty per-cpu-pids is rejected"
++	einval=$(ovs_errno EINVAL) || return 1
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
++	    --per-cpu-pids "" &> /dev/null
++	rc=$?
++	[ "$rc" -eq "$einval" ] || {
++		ovs_fail "the empty per-cpu-pids set failed with $rc"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the rejected set changed the features" || return 1
++
++	info "an outdated new request drops the features"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 ||
++	    { ovs_fail "the datapath rejected the dispatch bit"; return 1; }
++	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
++		ovs_fail "the outdated add request did not run"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the outdated new request did not drop the features" || return 1
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 || {
++		ovs_fail "the datapath stopped accepting sets"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
++	    "the reset datapath took no features" || return 1
++
++	return 0
++}
++
++test_runner_helpers() (
++	local tmp space_base rc out cleanup_registered registered_cmd on_exit_rc
++	local fail_rm_target fake_cleanup_fail ovs_base
++
++	tmp=$(mktemp -d "${TMPDIR:-/tmp}/ovs-runner.XXXXXX") || return 1
++	trap 'rm -rf -- "$tmp"' EXIT
++
++	info() { :; }
++	rm() {
++		if [ -n "$fail_rm_target" ] &&
++		   [ "$3" = "$fail_rm_target" ]; then
++			return 1
++		fi
++		command rm "$@"
++	}
++	ovs_base="$tmp"
++	on_exit() {
++		cleanup_registered=1
++		registered_cmd="$1"
++		return "$on_exit_rc"
++	}
++
++	ovs_sbx() { return 7; }
++	cleanup_registered=0
++	ovs_add_dp box dp
++	rc=$?
++	[ "$rc" -eq 7 ] && [ "$cleanup_registered" -eq 0 ] || return 1
++
++	ovs_sbx() { return 0; }
++	on_exit_rc=9
++	cleanup_registered=0
++	ovs_add_dp box dp
++	rc=$?
++	[ "$rc" -eq 9 ] && [ "$cleanup_registered" -eq 1 ] || return 1
++
++	on_exit_rc=0
++	cleanup_registered=0
++	ovs_add_dp box dp
++	rc=$?
++	[ "$rc" -eq 0 ] && [ "$cleanup_registered" -eq 1 ] || return 1
++	[ "$registered_cmd" = \
++	    "ovs_sbx box python3 $tmp/ovs-dpctl.py del-dp dp;" ] || return 1
++
++	mkdir "$tmp/box" || return 1
++	printf 'true\n' > "$tmp/box/cleanup" || return 1
++	sbxs="box"
++	ovs_cleanup_sandbox || return 1
++	[ ! -e "$tmp/box" ] || return 1
++
++	mkdir "$tmp/box" || return 1
++	ovs_cleanup_sandbox || return 1
++	[ ! -e "$tmp/box" ] || return 1
++
++	mkdir "$tmp/box" || return 1
++	printf 'true\n' > "$tmp/box/cleanup" || return 1
++	fail_rm_target="$tmp/box"
++	ovs_cleanup_sandbox
++	rc=$?
++	[ "$rc" -ne 0 ] || return 1
++	[ -e "$tmp/box" ] || return 1
++	fail_rm_target=
++	command rm -rf -- "$tmp/box"
++
++	mkdir "$tmp/box" || return 1
++	printf 'false\n' > "$tmp/box/cleanup" || return 1
++	ovs_cleanup_sandbox
++	rc=$?
++	[ "$rc" -ne 0 ] || return 1
++	[ ! -e "$tmp/box" ] || return 1
++
++	mkdir -p "$tmp/box1" "$tmp/box2" || return 1
++	printf 'true\n' > "$tmp/box1/cleanup" || return 1
++	printf 'true\n' > "$tmp/box2/cleanup" || return 1
++	fail_rm_target="$tmp/box1"
++	sbxs="box1 box2"
++	ovs_cleanup_sandbox
++	rc=$?
++	[ "$rc" -ne 0 ] || return 1
++	[ -e "$tmp/box1" ] && [ ! -e "$tmp/box2" ] || return 1
++	fail_rm_target=
++
++	space_base="$tmp/space dir"
++	mkdir -p "$space_base/box" || return 1
++	printf 'touch "%s"\n' "$space_base/ran" > "$space_base/box/cleanup" ||
++	    return 1
++	ovs_base="$space_base"
++	sbxs="box"
++	ovs_cleanup_sandbox || return 1
++	[ -e "$space_base/ran" ] && [ ! -e "$space_base/box" ] || return 1
++
++	# Exercise run_test branches with only external commands stubbed.
++	python3() { return 0; }
++	lsmod() { echo openvswitch; }
++	# Invoked indirectly via eval in run_test.
++	# shellcheck disable=SC2329
++	test_fake_skip() {
++		[ ! -e "$tmp/skipbox" ] || return 99
++		mkdir "$tmp/skipbox" || return 99
++		ovs_base="$tmp"
++		ovs_setenv skipbox || return 99
++		if [ "$fake_cleanup_fail" = yes ]; then
++			printf 'false\n' > "$tmp/skipbox/cleanup" || return 99
++		else
++			printf 'true\n' > "$tmp/skipbox/cleanup" || return 99
++		fi
++		sbxs="skipbox"
++		return "$ksft_skip"
++	}
++	# Invoked indirectly via eval in run_test.
++	# shellcheck disable=SC2329
++	test_fake_fail() {
++		[ ! -e "$tmp/failbox" ] || return 99
++		mkdir "$tmp/failbox" || return 99
++		ovs_base="$tmp"
++		ovs_setenv failbox || return 99
++		printf 'touch "%s"\n' "$tmp/failbox-ran" \
++		    > "$tmp/failbox/cleanup" || return 99
++		sbxs="failbox"
++		return 1
++	}
++
++	out=$(run_test fake_skip "fake skip")
++	rc=$?
++	[ "$rc" -eq "$ksft_skip" ] && [ ! -e "$tmp/skipbox" ] || return 1
++	case "$out" in
++	*"[SKIP]"*) ;;
++	*) return 1 ;;
++	esac
++	case "$out" in
++	*"[FAIL]"*) return 1 ;;
++	*) ;;
++	esac
++
++	fake_cleanup_fail=yes
++	out=$(run_test fake_skip "fake skip")
++	rc=$?
++	[ "$rc" -eq 1 ] && [ ! -e "$tmp/skipbox" ] || return 1
++	case "$out" in
++	*"[FAIL]"*) ;;
++	*) return 1 ;;
++	esac
++	case "$out" in
++	*"[SKIP]"*) return 1 ;;
++	*) ;;
++	esac
++
++	fake_cleanup_fail=
++	fail_rm_target="$tmp/skipbox"
++	out=$(run_test fake_skip "fake skip")
++	rc=$?
++	fail_rm_target=
++	command rm -rf -- "$tmp/skipbox"
++	[ "$rc" -eq 1 ] || return 1
++	case "$out" in
++	*"[FAIL]"*) ;;
++	*) return 1 ;;
++	esac
++	case "$out" in
++	*"[SKIP]"*) return 1 ;;
++	*) ;;
++	esac
++
++	out=$(run_test fake_fail "fake fail")
++	rc=$?
++	[ "$rc" -eq 1 ] && [ ! -e "$tmp/failbox" ] &&
++		[ -e "$tmp/failbox-ran" ] || return 1
++	case "$out" in
++	*"[FAIL]"*) ;;
++	*) return 1 ;;
++	esac
++	case "$out" in
++	*"[SKIP]"*) return 1 ;;
++	*) ;;
++	esac
++
++	mkdir "$tmp/runnerbox" || return 1
++	printf 'touch "%s"\n' "$tmp/runnerbox/ran" > "$tmp/runnerbox/cleanup" ||
++	    return 1
++	out=$(
++		test_runner_helpers() { return 1; }
++		ovs_dir="$tmp/runnerbox"
++		run_test runner_helpers "fake runner fail"
++	)
++	rc=$?
++	[ "$rc" -eq 1 ] && [ -d "$tmp/runnerbox" ] &&
++		[ ! -e "$tmp/runnerbox/ran" ] || return 1
++	case "$out" in
++	*"[FAIL]"*) ;;
++	*) return 1 ;;
++	esac
++	case "$out" in
++	*"[SKIP]"*) return 1 ;;
++	*) ;;
++	esac
++	command rm -rf -- "$tmp/runnerbox"
++
++	# runner_helpers must not change all-kernel-tests-skip exit aggregation.
++	out=$(
++		exitcode="$ksft_skip"
++		all_skipped=true
++		test_runner_helpers() { return 0; }
++		run_test runner_helpers t >/dev/null
++		echo "$exitcode $all_skipped"
++	)
++	[ "$out" = "$ksft_skip true" ] || return 1
++
++	out=$(
++		exitcode=0
++		all_skipped=true
++		test_runner_helpers() { return 0; }
++		run_test runner_helpers t >/dev/null
++		echo "$exitcode $all_skipped"
++	)
++	[ "$out" = "0 true" ] || return 1
++
++	out=$(
++		exitcode=0
++		all_skipped=true
++		test_runner_helpers() { return 1; }
++		run_test runner_helpers t >/dev/null
++		echo "$exitcode $all_skipped"
++	)
++	[ "$out" = "1 false" ] || return 1
++)
++
++test_dp_features_recirc() {
++	local t="test_dp_features_recirc"
++	local dp="dpfeat1"
++	local rc eopnotsupp einval
++
++	sbx_add "$t" || return $?
++	ovs_add_dp "$t" "$dp" ||
++	    { ovs_fail "the datapath was not created"; return 1; }
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the datapath features could not be cleared"; return 1; }
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 &> /dev/null
++	rc=$?
++	if [ "$rc" -ne 0 ]; then
++		eopnotsupp=$(ovs_errno EOPNOTSUPP) || return 1
++		if [ "$rc" -eq "$eopnotsupp" ]; then
++			printf '# no tc skb extension, skipping recirc\n' >&2
++			return "$ksft_skip"
++		fi
++		ovs_fail "the recirc set failed with $rc"
++		return 1
++	fi
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
++	    "the accepted recirc set was not applied" || return 1
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the recirc feature could not be cleared"; return 1; }
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the recirc feature was not cleared" || return 1
++
++	info "a rejected set from zero keeps recirc disabled"
++	einval=$(ovs_errno EINVAL) || return 1
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0xc \
++	    --per-cpu-pids "" &> /dev/null
++	rc=$?
++	[ "$rc" -eq "$einval" ] || {
++		ovs_fail "the failed set from zero returned $rc"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the rejected set enabled recirc sharing" || return 1
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 ||
++	    { ovs_fail "the recirc feature could not be enabled"; return 1; }
++	info "a rejected set keeps an existing recirc bit"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0xc \
++	    --per-cpu-pids "" &> /dev/null
++	rc=$?
++	[ "$rc" -eq "$einval" ] || {
++		ovs_fail "the rejected set failed with $rc"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
++	    "the rejected set dropped the recirc bit" || return 1
++
++	info "an outdated new request drops the features"
++	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
++		ovs_fail "the outdated add request did not run"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the outdated new request did not drop the features" || return 1
++
++	return 0
++}
++
+ test_upcall_interfaces() {
+ 	sbx_add "test_upcall_interfaces" || return 1
+ 
+@@ -1602,18 +2017,21 @@ run_test() {
+ 	tname="$1"
+ 	tdesc="$2"
+ 
+-	if python3 ovs-dpctl.py -h 2>&1 | \
+-	     grep -E "Need to (install|upgrade) the python" >/dev/null 2>&1; then
+-		stdbuf -o0 printf "TEST: %-60s  [PYLIB]\n" "${tdesc}"
+-		return $ksft_skip
+-	fi
++	if [ "$tname" != "runner_helpers" ]; then
++		if python3 ovs-dpctl.py -h 2>&1 | \
++		     grep -E "Need to (install|upgrade) the python" \
++		     >/dev/null 2>&1; then
++			stdbuf -o0 printf "TEST: %-60s  [PYLIB]\n" "${tdesc}"
++			return $ksft_skip
++		fi
+ 
+-	python3 ovs-dpctl.py show >/dev/null 2>&1 || \
+-		echo "[DPCTL] show exception."
++		python3 ovs-dpctl.py show >/dev/null 2>&1 || \
++			echo "[DPCTL] show exception."
+ 
+-	if ! lsmod | grep openvswitch >/dev/null 2>&1; then
+-		stdbuf -o0 printf "TEST: %-60s  [NOMOD]\n" "${tdesc}"
+-		return $ksft_skip
++		if ! lsmod | grep openvswitch >/dev/null 2>&1; then
++			stdbuf -o0 printf "TEST: %-60s  [NOMOD]\n" "${tdesc}"
++			return $ksft_skip
++		fi
+ 	fi
+ 
+ 	printf "TEST: %-60s  [START]\n" "${tname}"
+@@ -1625,20 +2043,32 @@ run_test() {
+ 
+ 	if [ $ret -eq 0 ]; then
+ 		printf "TEST: %-60s  [ OK ]\n" "${tdesc}"
+-		ovs_exit_sig
+-		rm -rf "$ovs_dir"
++		if [ "$tname" != "runner_helpers" ]; then
++			ovs_exit_sig
++			rm -rf "$ovs_dir"
++		fi
+ 	elif [ $ret -eq 1 ]; then
+ 		printf "TEST: %-60s  [FAIL]\n" "${tdesc}"
+-		if [ "${PAUSE_ON_FAIL}" = "yes" ]; then
++		if [ "$tname" != "runner_helpers" ] &&
++		    [ "${PAUSE_ON_FAIL}" = "yes" ]; then
+ 			echo
+ 			echo "Pausing. Logs in $ovs_dir/. Hit enter to continue"
+ 			read a
+ 		fi
+-		ovs_exit_sig
+-		[ "${PAUSE_ON_FAIL}" = "yes" ] || rm -rf "$ovs_dir"
++		if [ "$tname" != "runner_helpers" ]; then
++			ovs_exit_sig
++			[ "${PAUSE_ON_FAIL}" = "yes" ] || rm -rf "$ovs_dir"
++		fi
+ 		exit 1
+ 	elif [ $ret -eq $ksft_skip ]; then
+-		printf "TEST: %-60s  [SKIP]\n" "${tdesc}"
++		# Capability checks may skip after sbx_add() registered cleanup.
++		# A non-zero cleanup status is a test failure, not a SKIP.
++		if ovs_cleanup_sandbox; then
++			printf "TEST: %-60s  [SKIP]\n" "${tdesc}"
++		else
++			printf "TEST: %-60s  [FAIL]\n" "${tdesc}"
++			ret=1
++		fi
+ 	elif [ $ret -eq 2 ]; then
+ 		rm -rf test_${tname}
+ 		run_test "$1" "$2"
+@@ -1647,6 +2077,13 @@ run_test() {
+ 	return $ret
+ 	)
+ 	ret=$?
++	if [ "$1" = "runner_helpers" ]; then
++		if [ $ret -ne 0 ]; then
++			all_skipped=false
++			exitcode=1
++		fi
++		return $ret
++	fi
+ 	case $ret in
+ 		0)
+ 			[ $all_skipped = true ] && [ $exitcode=$ksft_skip ] && exitcode=0
+diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+index 1615843c225e..338bc1c53553 100644
+--- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
++++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+@@ -2301,6 +2301,25 @@ class OvsDatapath(GenericNetlinkSocket):
+ 
+         return reply
+ 
++    def set(self, dpname, ifindex=0, features=None, per_cpu_pids=None):
++        """ Send OVS_DP_CMD_SET for a datapath. """
++        msg = OvsDatapath.dp_cmd_msg()
++        msg["cmd"] = OVS_DP_CMD_SET
++        msg["version"] = OVS_DATAPATH_VERSION
++        msg["reserved"] = 0
++        msg["dpifindex"] = ifindex
++        msg["attrs"].append(["OVS_DP_ATTR_NAME", dpname])
++        if features is not None:
++            msg["attrs"].append(["OVS_DP_ATTR_USER_FEATURES", features])
++        if per_cpu_pids is not None:
++            msg["attrs"].append(["OVS_DP_ATTR_PER_CPU_PIDS", per_cpu_pids])
++
++        reply = self.nlm_request(
++            msg, msg_type=self.prid, msg_flags=NLM_F_REQUEST | NLM_F_ACK
++        )
++
++        return reply[0]
++
+     def create(
+         self, dpname, shouldUpcall=False, versionStr=None, p=OvsPacket()
+     ):
+@@ -2961,6 +2980,26 @@ def main(argv):
+     deldpcmd = subparsers.add_parser("del-dp")
+     deldpcmd.add_argument("deldp", help="Datapath Name")
+ 
++    setdpcmd = subparsers.add_parser("set-dp")
++    setdpcmd.add_argument("setdp", help="Datapath Name")
++    setdpcmd.add_argument(
++        "-f",
++        "--features",
++        type=lambda x: int(x, 0),
++        default=None,
++        help="Datapath user features, defaults to the current value",
++    )
++    setdpcmd.add_argument(
++        "-p",
++        "--per-cpu-pids",
++        type=str,
++        default=None,
++        help=(
++            "Comma separated upcall pids; an empty string sends an empty "
++            "attribute"
++        ),
++    )
++
+     addifcmd = subparsers.add_parser("add-if")
+     addifcmd.add_argument("dpname", help="Datapath Name")
+     addifcmd.add_argument("addif", help="Interface name for adding")
+@@ -3057,6 +3096,34 @@ def main(argv):
+             ovspk.upcall_handler(ovsflow)
+     elif hasattr(args, "deldp"):
+         ovsdp.destroy(args.deldp)
++    elif hasattr(args, "setdp"):
++        rep = ovsdp.info(args.setdp, 0)
++        if rep is None:
++            print(f"DP '{args.setdp}' not found.")
++            return 1
++        pids = None
++        if args.per_cpu_pids is not None:
++            try:
++                pids = [int(x) for x in args.per_cpu_pids.split(",")
++                        if x != ""]
++            except ValueError:
++                print(f"invalid per-cpu-pids: {args.per_cpu_pids}")
++                return 1
++        features = args.features
++        if features is None:
++            features = rep.get_attr("OVS_DP_ATTR_USER_FEATURES")
++            if features is None:
++                print(f"DP '{args.setdp}' does not report its features")
++                return 1
++        try:
++            ovsdp.set(args.setdp, rep["dpifindex"], features, pids)
++        except NetlinkError as ne:
++            # args is (code, message) for the errors pyroute2 raises; anything
++            # else is still worth printing rather than raising IndexError here.
++            msg = ne.args[1] if len(ne.args) > 1 else str(ne)
++            print(f"set failed: {msg}")
++            return ne.code if ne.code > 0 else 1
++        print(f"DP '{args.setdp}' updated")
+     elif hasattr(args, "addif"):
+         rep = ovsdp.info(args.dpname, 0)
+         if rep is None:
 -- 
 2.56.1
 
