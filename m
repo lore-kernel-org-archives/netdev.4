@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.26
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798132943;
-	b=TVIS97bQgDwt3M8SZJfs6MrFZpN3xB35TLQmIH54BjoN46pV1z35NzawfRdqiiW8x53n
-	 z4hX8HuhMWO+X0AdUzLSAcKyVMxsidsR0ov8zfVZfpL9YuEU3lMh5zylnPAl4Kgn6vzxt
-	 uQCrSn2YRuzCmcsDFBUZVSOdneefHl+1ECbGhvtjt7D7golMgsgcPX+1V0416xKGkCwQN
-	 OSR+enQbPxX2FUVogQSz8ojQBYNxojtXSSE+1lpYAwmWMR7EZCODcr0ytqHxkk4BsZe2M
-	 o+1X/bvwDSCJaw9Nl1GEEbWm3eUJWJHPNlD5bX5n+aSecPfxePn/fBdhn8QytQMC5Iw==
+	t=1798133174;
+	b=mPkSWWX7L/aYPD/ZcK5Og5swZFjeQr9sYyj0yXM6A5uFwNrbgG3yCFo4t1LpF6ubcZ2w
+	 aLQ3YxcIMeTHoiMoGvKb6gNUzLF8o1hAXkKguZrDwU80P/0cISeuwahEuqR/N5gVaII+A
+	 49jTQIs6XZOODdMUqlzKWUTL4pmtNcIpdBjY3vW3UfiCUD/RfjkzuDKnwbieBgqXsiLhI
+	 QDbH7SwaSd6S8NOtXhp9W6jEGR/WlVyz6EHC0numcahetG9SuDlB/gXFM6v3h9aIvSboP
+	 bnDM6laoZ18spI19fjG8UyL0V6z+XVOmdLxxRI+H2AvEGPC2mwTIr+ssczKOQmdfXOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132943;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oSI/+ip5ZiV4FZCBjGbzYGnQGx8XupNa+U7tB0FKnig=;
-	b=jGFu9GWBBRQ+LX0EWHTFp+BQ6JJgh4SmSwWc0VHiqzrDK4DeUrKtrKVZfLPNT8/mx6qU
-	 iR+mOvAP+/KV8kivUPkgmRhIb3XH/FggXrAldVBRnH/82ucNys0DfdulkGC6fXGThzK4/
-	 xet8f76rNPa0ixZXyEO8Mi7NbvXI8a069LvruQOIAaVadWuEk754R6Q9UeoF3cuUVO24m
-	 CVH2wdBujyDKvyCX+65NVrM7+c6HOdKUjWcmy7j4G4cqJEDaV+7pZdUL0ArYd2XBnrVR0
-	 j7s2tDTVSFie4Jq84RsDIVmFss/mVrYBuFi4zwHZQ1fOtHObm+feFxyp8ItJ4e18wGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133174;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=D/iUZFPbqYX0l+UjyJc96pA8C+ES/pYasalkKnLLCbc=;
+	b=RyhBIpXv0tZ8Ua3Zk+dRtww5ON5M/+fEYZTBzyI3xJ2Y5pLmwHKh2uaLUkiv+GcPaRiA
+	 KvWiwkk/PxIiP5RFNsrlSyDPwIGG1NAEZOTNIt3k2gAP9ZMhkMd9dNFibbf+dbORe5wO7
+	 bNRaMcj++feWt08wPBqD3pLZdGH+55Edm94MaYHbnuUbIHNE4G2PZ7PQcM9QtqSIoVjWG
+	 hTwQSWdZRr5AUTHD26EtunjLwgFshpqtqcFBPOrpqVSXq2Svwl+YFPturXrVbR7M0XjCl
+	 R7TTMacSjbtzCFEtfnqpWqdtT/iUqQqqLquP7QUs2aIian6mElwzVj95WtjnMZn7XIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWgiNy2u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=jkJQ8fG8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.26
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011026.outbound.protection.outlook.com [52.103.66.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F70D606A321
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 17:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F70D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD43606A31A;
+	Thu, 24 Dec 2026 17:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWgiNy2u
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f23e273f34so1493886b3a.1
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 09:22:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798132941; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oLoiR0Dm+oI3vZcFiGWA9Xq9G4NheSM3NlGqUPzmqIPR2O/7aD42f4iz84ZNB+UNOo
-         APtzL0Wd2ww4Eqauf0qWmNCwK+HHvXjbFtLE/GIkPc+LLRcw8SAmexz6yd2+sJi6r0z7
-         Z5tgnZtI7EkOTo9HX3ili1a867eFQoaXKWqFLUGRNCt+bDfi6z1cpKGfo3HEFuZafiVm
-         PXyfAXdQzujJBF2Hp0Ca68QLqygsE3fL5YiLwLjv8ExDOqHXvT32oSV3CDhtI7xuJ56c
-         TzEkxFCed/mDKZctBA3NXcLFPnV0rrkj+C6Oau++vcL9q2WEChDGIr2t6dF0P8tdQRic
-         cghw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oSI/+ip5ZiV4FZCBjGbzYGnQGx8XupNa+U7tB0FKnig=;
-        fh=aPJOwxYGdHoUEPri7pAJWQXkhm3aSnSci2eIpM/v6vQ=;
-        b=bXB0G1Elzob3Dw0qlKFGrDFc6rheynVBAG8YSnoIIUQcg+KSVcs0HmJbpahQYkGeGU
-         48M9yBxXMlTamh4P0BUhvRidS8Z1Nmfkpou765RndNgfw2Gq1leGQ0D9VM6srSaqBFkT
-         c5WFvF3xan7u4cpu7Bl08LenQK99yHDXS2mT5PUdKRIXK+2APtbAkWekvrR36QTf0HTT
-         pjBLTYcY47+UmxApFXGeAJKLL7GYnzCTy6iKIfFOqnfTWSGqvVZwmz5cktwvinFm+6bT
-         JLeULkz/7hg64DYcsKPz0WJhQsJEALvT7LYGXprDDTZ1CIpBu3jdgKIUh4lDJ9YFNkEc
-         9ACw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798132941; x=1798737741; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oSI/+ip5ZiV4FZCBjGbzYGnQGx8XupNa+U7tB0FKnig=;
-        b=ZWgiNy2u/mulgeen5ZeH/zlcmOmxoimq9o4W9I6G8QJCUjjQIpEU30XRh7F0XNsJnC
-         0TPjMoHdAXh9w/wvqrzoR4+6AXl5OYN+IyYsXggUHst0FOUO+lADWlSnrjpbpzsn1wJq
-         Kwtm1/Qt3YnM+u9bpP4c9cQK0q4VihQZ5VDlmSXpFDZ8vY8WyVor+rNiiqW3CrTl5s/L
-         n80br0w/bwEqy5uKfC0rAK1tJbMKWacW6RnYmzv+8mNiIHQvaoHh3Oz6eOLRkKw4kSan
-         VERKCGXXjL1dTuyprbeTcPL03u2sh6ytakFy3UlMjpIEjT/VH+m4ncgVRMgHy1fQ+7vI
-         9Erg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132941; x=1798737741;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oSI/+ip5ZiV4FZCBjGbzYGnQGx8XupNa+U7tB0FKnig=;
-        b=Ti67UtU4b1Y8L30BjxQfNLIk1fhLZan7fXNb5PMO1inqjR3C+J/sJVaOCIS4BLZWL5
-         jI6DiyVPeHX3XZRhZ2GEr9q77cazoeeQRsT5YpOhl6oVncbnFPW6pLNyhxLLnGDnE8fL
-         cLMmzCnf767uB1hwxT9t8L4huKgNMUz4Fj3kCrOkMqo2KcTAVxCL/r4BMr5R9jczZbKk
-         7QkGGeUvfC9a2/BLIotqVAga/XcqQ2XfX38pwKVbey2pTv4OBRSJuZsWd6wBK1a0Ib1j
-         VZQnORdC1hiqqPFZb6SyJunmgmO4Gueqfu5lUonfwLsIcbGGsWzdWRokUI14b6jprPOW
-         FVwg==
-X-Forwarded-Encrypted: i=1; AL+hErHLYOVS5eoP0d4SlEeagSlAGBfqEbGbP1IPwPoTgznKLHbkORsFVuMYNXZa0GwOG046OGuvmJY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvA6OLpqd+y6RAIBYnBU3jAGW1BgXBgbuHV/yp1609TTMr1dhk
-	5dUKgMERlEX23EK6XPeut9D7tW2+vuba/jq8Lvf3BQkW9SWdbFmgk/v7uOwjRlZl8APuMIVcSi+
-	m/oAlKMKxNTeXFd+f+5k991aBcwz0Izo=
-X-Gm-Gg: AZFdTZf+iqV3NL9CtT9AT7xZaFQ1uqZ2MJlDjeF/wTwIqSSp0mCJHtUPGcdAs24+WgC
-	oSriNl8rIhkpbmS8u/N+xX9sIHFy/QPzt/rMRp10WnO3lHN6z6FmpUJ/uB/lgBTMel+/Y860eDv
-	dmHlQby50TXwcIubX7gfO4DqZVk3l7sn9/aWogCcajub2Xp06ocO5SpV5z97KxWklr/wypM73vm
-	ewI52zjwz+D8i04+8smaVVr0fHiXIui2hK1Zs5OYLgTwPfwdXoqXTh+dNx6LUW71K5C68FEJaCo
-	l8DzAgTXJN6SL+6DQ8dhD3b3SlmLHZntDWf4UrNvo7iYH1FPQfRciVblP6wMypvZjSoYr/iBIuh
-	+yaUHC0EgTpLPYsM4J0Gt6UJaT/IrqE8Dk0TJVicJ1EcID8C4HO4wv4MlgBZfeKLpS/UHgsXmE7
-	sTFQUECmuaKGp+T/mbQdnYRzSfz2lGJrXTA5t0kqNmURomEUJXh4Ss3TpGcOKh
-X-Received: by 2002:a05:6a00:3d0b:b0:8f2:2d0a:c739 with SMTP id
- d2e1a72fcca58-8f274c655e4mr8890297b3a.13.1798132941207; Thu, 24 Dec 2026
- 09:22:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=jkJQ8fG8
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZU4xv3m6cxfGcSl6imdNUxpDLm98B6h8RHdmKoIO/8eMJtFxvpWnH9Im/kamMHPrOHhMriW3l/q9rwHIGhfH/xGwRTxt+/0BdYJtNsEI/WfWkYwz3cn1fKWXdSmsxBETgeeYKBaJqhZ+j7ZUBzENCwxnXW67mDtt87rNPw3QSmTSlqZJZDc2F//nfyv5dUxhuQs1QT2YA8WqMX1eCXRX3vCvso4kZ8sKS2cQn3NXxejbWMscBAbfLkXAOtNxVHRmRVXg6T1haocRx7gBBMdaGkjsEtrQgk0jHRFc2sZy7NWd92NcxqR6P/rY8nVofBnK0y4jkDybKh4A6Ftq+fjYgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=D/iUZFPbqYX0l+UjyJc96pA8C+ES/pYasalkKnLLCbc=;
+ b=uRZk7qHpWD+tDwUTozL9te/vK3FU6Hc1ZxLz1TaxQz6r2zIi4ktNDF3JvYGHurrwYJjTou0x5Xh2WryzqalubiVXEw3EVH5CFfsU4/W3S7+MYe4RoEKpHrXewTkOhQstMFu2XXgbAbadBBgmaXIyrIF8VzA5xEu/ZEfTwqA1ahLEv44NXsqN06wIdnYcalyQzOtyLccCJq1uBZde2YLC3PDESa6L87zVa6A4wXOwBFlJMJS3x3ztqHLkWYNmYw2qGeeblY8QPJuIM64/hrd/5CgnL29aNtPja5tlV0Kia3yVNsmCJemgRz8ugM52aEtjzrqw0+iovRVw5ydmkWXFvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=D/iUZFPbqYX0l+UjyJc96pA8C+ES/pYasalkKnLLCbc=;
+ b=jkJQ8fG8loWJo650tqAJHqsxTfUeewMAnM6iuC0oDSra03mB8kF2z0nPCwdSrhc10GkG3xu0+JL5jtmkHlHTLUOjrZ7WMVknOSrhcGkWiDap8iocpfS2WpecZCXn8spi6N0dvzWWkcspII2Ynu6vApYeO6c5nKQwiSEK9BNsdoHxnRf7HQ22eBS4J8X13ugY9tcGuAQZWFscDh8nDj3KzSYgUHut83qNHb9CGd5ZUDiCIa5dxsU0rXr/EnhcQxGMnYG4NKl7e7x4FnGIOjgWBATgHXTGTScpwfrukQIclZZnqrpqbb7iATnPjuUPtA5GUpv7t9lcI8ukEKi6NHBj1Q==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OS3PR01MB9675.jpnprd01.prod.outlook.com (2603:1096:604:1e9::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Thu, 24 Dec
+ 2026 17:26:09 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.011; Thu, 24 Dec 2026
+ 17:26:09 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH] virtio-net: ignore announce requests without GUEST_ANNOUNCE
+Message-ID:
+ <OS3PR01MB10251806392B7804CF2CB38F5E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Mingshu Liu" <17868388227@163.com>
+Cc: <mst@redhat.com>, <jasowangio@gmail.com>, 
+	<eperezma@redhat.com>, <netdev@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <xuanzhuo@linux.alibaba.com>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, 
+	<byu@xidian.edu.cn>, "Mingshu Liu" <26031212613@stu.xidian.edu.cn>
+In-Reply-To: <20261224154417.75606-1-17868388227@163.com>
+References: <20261224154417.75606-1-17868388227@163.com>
+Date: Thu, 24 Dec 2026 17:26:03 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TP0P295CA0015.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:2::13) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <6cd051e5-fc04-431f-9a3f-d96bd50d96a8@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,603 +99,167 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224100620.33781-1-nsvatoslav515@gmail.com> <950bd8d6-3fbc-46bf-901d-4dbe494840d1@gmail.com>
-In-Reply-To: <950bd8d6-3fbc-46bf-901d-4dbe494840d1@gmail.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Thu, 24 Dec 2026 12:22:09 -0500
-X-Gm-Features: Aa3M54r_DwbNiLb5y7Llye1CRowKVNH453Glx4hMm1kzdgc8hn3IEeF6dNQxPU4
-Message-ID: <CADvbK_cz5Jfcm4YiVrnsZ6BSPjmsx=QtmF1-EOdWMLJBUc2KKg@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next] net: quic: add initial inet_diag support
-To: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-Cc: Svyatoslav Nikolenko <nsvatoslav515@gmail.com>, quic@lists.linux.dev, netdev@vger.kernel.org, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB9675:EE_
+X-MS-Office365-Filtering-Correlation-Id: 19d887da-c1d5-4567-6267-08df61e2ff8a
+X-MS-Exchange-SLBlob-MailProps:
+	a+H6FLLcF3oArmUeIqZHaFYD1WEyA+laoJYTei3FTSzjyb2bgSBJT95pjAiOr9f99fvZR3EObwPS6IOpzIXlVC4k7j3lbSbZWHP8Mpcp94u+80d53vK3mM/vlIOTAMfZjZ6n1ou5a36BuMU9I+Rje7idXxyATBEs2luqYF6tRdG31Li1UdomHqKVBAnQu6PC2X+b+LczAcEk3RHiBdyLTjzBeN8nAYVB1AR4sk4ZVklyVbpxhST2vt1a3I8eNZIEHBEhPE18P10yf6s1eCvPa6e/r23Udyz5D8/HffR5yLXerEQKhUOM2jgxwXwmoO6IQqtDKslD9zOihLSQw67k36v3giVyT6BLIc6IKUaCsB/KIF0PtZWXB75Vdg/YxUhmfvOxhe8Lb+nkx9P383CnsDpjE2+8mVe3MacKY2NcbjhJdyXw07UvKrqtOGfT8Sl0ChlvbTkW7/RnA35tgXLmwRB57sjs96X/1yNN5WPt01/WLR7jSGbuFn7m0njQEiEkI8ziMS5NmSe0B8bstVqOf2U8Zaoc1hWUAdwm7bES62FInAt8gZE6nPE9a7yfntmvWZSTL72qLTsE8CGlJ/NL+jbkiew9ecedaXGmnClHl9M8oAp9WFgz+x/EC5FaDjBiPT4lgwcaLvY+nQweFb+SSlG8EhYeoQESO40Tv9p45dzv6JweWqK4Cug0Dp1YPTDv9yrVUTK/BjLoApDZIJ4MqLgZJsl5HNZ7QtmR1Q67ZrfpIPFpeEJ6/Nu3y/x4DUkp1mzEqYzPu3v+1ucOSw5Me0HieEGw6dEPZwi9rz6LqrHv0CvtmDVmNaxrUQlLZSrR
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|25031999004|12121999013|22091999003|15080799012|55001999006|24021099003|23021999003|24121999003|5072599009|25010399006|4140399003|41001999006|19110799012|8060799015|6090799003|51005399006|261223233016899003|12091999003|40105399003|1602099012|56899033|4302099013|440099028|3412199025|10035399007;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?Ujhtcmx4TVFlV0k5NGZIVy91VUNXanVSUnRaMXZMUzVMd2czbGMxVGJzcTcz?=
+ =?utf-8?B?cW1nVGk1aUFUSWgvRGh5MXR1eHQxNkdRK0piWWxGNXVRbU9scExXMUd5bWhI?=
+ =?utf-8?B?dnB4c0lFeXNSZ0hLV1o5dXFoallTcHlIMm9sbFVsRGdtTk9OWFNWMUJCOHNv?=
+ =?utf-8?B?OGZGVjdhbkhDUFRhK1NLOTZkSW9GYVdnVkxRdTU2WkNnNTZrSS81Qm9UbG8r?=
+ =?utf-8?B?aXAzSGt4UTNKWjZCVjZMYnhMV1h4enk2VWVyV1RYamxTcGY0M01HSzRPMVdU?=
+ =?utf-8?B?dEN0UW5FdE1oaVg3ajlCWTdPUElhaHdVR3ZyZkhjS1lCeitqRXVSRnIxWmpy?=
+ =?utf-8?B?Q1ZUYUFuem9rS3AxdjY4Smp5dmdIcU83MEV4aXZMdDJZcmlad20zcGVvSXU0?=
+ =?utf-8?B?enpYRE15ckhrcnpGbElNOFpGcU5xMUJZRGpGbDdDWU1oQ291RzZkalg1SFZv?=
+ =?utf-8?B?dTk5YzlncWJiYVdmdFYvbmRZNjBDOHlJTkFEb1poVXBmTUtlaDNnNGV0Slgx?=
+ =?utf-8?B?RXIwbmtLNmNsSDVCRkNsVHJseEhaS0NZTXJKdGpvYXpuZ1hNelhlOG96UDBG?=
+ =?utf-8?B?d29jOXAremg2YzV5WjJWT3oxN21WRDl4SkVpK0NXV3orY3Q2c09kQ1pMUnhw?=
+ =?utf-8?B?TUZpcVUvL21ZU3FGNUo0c3loamZCYlVBUEl5dzFzL0Z0cDNDZ2tIb0VSK0pU?=
+ =?utf-8?B?clAwdnBlQXlWcU5VcnhwSEU3azgvWTRwYWF4MnhaelJxTml2RkcyTXBHU0ll?=
+ =?utf-8?B?ckhab0w1bEZoN0NsZkxydU9EMGZxbVVhMHprWGg5UlM2a2poaFI0SWdNeHVS?=
+ =?utf-8?B?UUxrZWlpTlFmUnROcFNpRGc1TkI1aUU5b0JNM2tONTlPN0pIZDdoWU12aVV4?=
+ =?utf-8?B?amdwbm0xVU9ZYmtyczluR28zZkRqcjhnbW5QdEhVdGYzUmcyZk9IU3ZKQXdM?=
+ =?utf-8?B?Qk9oZnA2MHZTRlZUTGg5YnJPVDU4WFAzYmZXNzNCYy9PV0hPa2Y4dXZNa2pV?=
+ =?utf-8?B?Q1dBUXJ0ZUNYRWUyK3UzNkQ2aC9zR0xsRDAxNk5DQ3pyb1MxQ05wbjdtU2Vo?=
+ =?utf-8?B?TFBVL04vdFprMmtLMURGS0YydkJEWTNlVzNRWlN1d3k5VUVjckR5eUkxY001?=
+ =?utf-8?B?MURFSitoNTFCRytBRVdPWmY1dmdranFIaFhNNS9NalVtaW1LTXgxZUp6VnhO?=
+ =?utf-8?B?UXJLZTA1OU9WVnppdmJydFU2RWpJcDkxMGlmUTRSRkdoK2FsbXQySGVBS3VV?=
+ =?utf-8?B?L2ZlRGFaeTZVakVER3pkbkVDVFE0UTgySEFxRldRblFwYS8yT1FjdVZNeVdx?=
+ =?utf-8?B?b1ZmOEo2OC9DemJqQ3hEODZwYTh1aXJaVjVNK1dsZDFQR0lINnZTREZtY0Nl?=
+ =?utf-8?B?RXNzZm9TWXVvMWR2V09rY3J3UGVVYU5lMUh2RSsycDYzL2JOcXJueHlXV3Fw?=
+ =?utf-8?B?YU1aYkdBc0NnQnVVcyttZXFtdkZVdElCcmRPeW9scFJXalVEanVTeVJOaWcz?=
+ =?utf-8?B?cmIvMU5mdGVLdmJNUmhXS1JSSDJqejZSZ3pnRSt5cUhyU1QreVpyL1FiL2Q1?=
+ =?utf-8?B?ZEFEQVNRSk9JNEI5Si9vNWRjVktDU3BNcjRlMlBrNkFXWDFxd1NUUlVCK1Qz?=
+ =?utf-8?Q?slcjILUhJbO4mNS9ry3m/iqH/42WKHQppDZ8B5KqYFjo=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dmw5cVlDQ0JUUHdlZEJkVGF1QUV0K0U2NFZqZk5ZaHBpKzFEZFhTZUhka2Zi?=
+ =?utf-8?B?aG9pcXZvbmU2R1hjQXpFZ09vcEF6NUdQcHZxcnh0SDl5MmRIeVUwb0pGL0pK?=
+ =?utf-8?B?b0Y5OEdoS2hyQjZCK2NtRDRFOUowdGxCY29sTEFpNTBveW1EelVYLzhJZkNo?=
+ =?utf-8?B?dW9FZFhOUGNtUXNKeVhvamJHellqaTNjZEhreGtYU2orZWQrTE9EUGpQbXpZ?=
+ =?utf-8?B?M3l2MC9obldPUGZGQkh4S3dTQlVwV0FHd0hpRzRETTd5aVlMVXBaUUEwcXdQ?=
+ =?utf-8?B?RlRRMmpHd2cxaFhjbExCWmZERkMxbDFnTVJIbzlGMXN0c0xWZXEwYTgvb3d3?=
+ =?utf-8?B?clFWbmhISmpmZktoRm8yNzNtSnRBZlc3YWQrS1dQcU1RV1BWQzRSNjBMTURP?=
+ =?utf-8?B?Ly9VWXN3VC9ZSnJLbFoxM25LWmUxd2dRNWp3bFRvejdZVjV5VnQ4Q1hqcHpx?=
+ =?utf-8?B?QzBmU212OEtUTlRQT2NuOVAyd0xZRHNaakhXYjFZejVrb01zTDVFM2hHL2hq?=
+ =?utf-8?B?N1I0cm5aZG5obWZValBvYURTRXVrSG9rZVBOT0M5OW1FdFA5Zy9Bc294WHVL?=
+ =?utf-8?B?bHZ3dit4SUIzV1VHYVYwenVIRWdjMXZmUzlJZUZWZitGTjZEVVc3bjY0ekVp?=
+ =?utf-8?B?dDhsWGl5MU9nb1VIamNtNnZ6TXpKQlN4ZkhvTy9kbU02R1dwcTlpSFpDYVZK?=
+ =?utf-8?B?aFRnNjBicUVUa0pMRHdScVFSdzVYMlRqV1FTTXEyMFRVTHEzNjdFRlZCMWJy?=
+ =?utf-8?B?cFNxQzNQRzVPQlg0NUp3NXJjQWJObTRxaFpzRHpUbjZMbmRZQm5tVUJ1bkJi?=
+ =?utf-8?B?b1JhZFNLTkxRU1J6dWZIcCtjOVdpOXd5TUxBTmdnUFN2b1ZXOXRBU2o1TTRk?=
+ =?utf-8?B?QWp2SDhYMTBxd1Ezb2xueVJtcDA3T0lRUmdiNlRDVUpjM2krWlZBbEsrZ0ZH?=
+ =?utf-8?B?TnFJeVdERUg0QlF1TGNpcXdNeE5RZURoaUhhQ2ZxVEoxZ3NoMmZ6S0gvbDZx?=
+ =?utf-8?B?emNPNGZyUXpERHplTU12Tm1IOFJ3ZVdEeXlTR3JjNXNveGgyYk10a3QwRjlR?=
+ =?utf-8?B?UUVHb25IWnJYR1BtSXZ6UThmSGxTUGJ0UFFkS0VheWQwY3FHZ2s0WGlEV3Bo?=
+ =?utf-8?B?c3JZbU9CQUxHQnhXNXU1UmJsS0ZnajBaMjJxbHl3QTRjbVIwLzlYVVArNXlq?=
+ =?utf-8?B?d3BhOGowQ21sbi8zMFNiZWtkREdMQ2ZlM3FpK1kvS0RESnR4Ymw0ZjVzS1Vt?=
+ =?utf-8?B?VERDbEs5cVg2b2wvYkprYmVtTENKUyt2bFVONi8wazRYSEViakxmVktyU2Z0?=
+ =?utf-8?B?Y0Q5blFYNzQvWHlQWXQyRzV6MVJkbU1nSEM5YVYvT0tWMHJkRmlNUEkza0RZ?=
+ =?utf-8?B?d2pNTUVNNXByVUo3QUpRSzc1TEhzVm9Wd1lYd0pnWVNoRmF0MFNTcjNJK0Nr?=
+ =?utf-8?B?NS8xc202cHlxNVBHK2VqY3JMQTJmSXZRQm42a2I4dGxzY01CZ0h5Qy85aGsw?=
+ =?utf-8?B?bnJtelJmVE1yMzM3N0xXWVZvTFhqeU1jcGJ1OEkva2RLdVRFUjUyWEtLOFdN?=
+ =?utf-8?B?bHpVUytNZm1aM20vcE1xNTVwQmw3eVJYZHUzN1I0MWRETzU1elI1NjFrYlRj?=
+ =?utf-8?B?cnc5SkhQZXFkajErRDErQU9oK1NobS8vMVU2YjBvWjkvMkJDMnB1SzZuWE40?=
+ =?utf-8?B?UTVENW54eUhiK2EyQWthOFRvUzVjZ0ZDeVJrRmU3YzJlMHo0TEZmMlRBRkY1?=
+ =?utf-8?B?bjNRdXpubTd5MUI4TWxoU2VxZEtOUk16dEZzVkU5aW4zZDNGdm4zTXlrV0Z6?=
+ =?utf-8?B?c0FCWko5aXJ6MHozaWNyQUNxRHBmakNKbkpwYXAzNk01b1doeE5EQWhqNllz?=
+ =?utf-8?B?c3hLODBwK3BJM2thMjZ5VU5QREVyVU91bGpNVVpnVXVPc3RvemZESjM1OE5y?=
+ =?utf-8?Q?QPc/RLepU0fMW2dSf3Zkotzs8POoj4ql?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 19d887da-c1d5-4567-6267-08df61e2ff8a
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 17:26:08.9573
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB9675
 
-On Thu, Dec 24, 2026 at 7:38=E2=80=AFAM =C3=96mer Mete Kaya <omermetekaya0@=
-gmail.com> wrote:
 >
 >
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 >
-> On 12/24/26 13:06, Svyatoslav Nikolenko wrote:
-> > Add initial inet_diag support for IPPROTO_QUIC (261) in net/quic/diag.c=
-,
-> > implementing dump, dump_one, and get_info callbacks alongside the
-> > autoload alias (2-261) and a hidden INET_QUIC_DIAG Kconfig option that
-> > tracks INET_DIAG && IP_QUIC. Export the six hash helpers in
-> > net/quic/common.c via EXPORT_SYMBOL_GPL() so quic_diag.ko can link as
-> > a separate module.
-> >
-> > Build- and MODPOST-tested with CONFIG_INET_QUIC_DIAG=3Dm,
-> > CONFIG_IP_QUIC=3Dm, and CONFIG_INET_DIAG=3Dy. Module metadata verified =
-via
-> > modinfo (alias net-pf-16-proto-4-type-2-261, license GPL, depends quic)=
-.
-> > Not runtime-tested yet because quic_hash() and quic_unhash() are still
-> > stubs in this tree and bind()/accept() are not wired up, leaving lhash
-> > and chash empty.
-> >
-> > Signed-off-by: Svyatoslav Nikolenko <nsvatoslav515@gmail.com>
+> virtnet_config_changed_work() treats VIRTIO_NET_S_ANNOUNCE as a request
+> to send gratuitous packets and to acknowledge the request on the
+> control virtqueue. The acknowledgment is sent through
+> virtnet_ack_link_announce(), which calls virtnet_send_command(). That
+> path hits BUG_ON(!VIRTIO_NET_F_CTRL_VQ) when the control virtqueue was
+> not negotiated.
 >
+> The driver already rejects a device that offers
+> VIRTIO_NET_F_GUEST_ANNOUNCE without VIRTIO_NET_F_CTRL_VQ. It does not
+> check the feature before acting on the status bit. A device that
+> offers VIRTIO_NET_F_STATUS, does not offer GUEST_ANNOUNCE or CTRL_VQ,
+> and sets VIRTIO_NET_S_ANNOUNCE in config space therefore reaches
+> virtnet_send_command() and oopses. The same path is present on
+> mainline.
 >
-> Hi Svyatoslav,
+> One observed configuration is a device with MAC, MRG_RXBUF, STATUS and
+> GUEST_CSUM, and with status set to 0xaa. That value has
+> VIRTIO_NET_S_ANNOUNCE set. On mainline the failing path is
+> virtnet_config_changed_work() -> virtnet_ack_link_announce() ->
+> virtnet_send_command() -> virtnet_send_command_reply(), which hits
+> BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
 >
-> Thanks for working on this.
->
-> > ---
-> > Since the tables stay empty on this tree, I couldn't test this with
-> > live sockets yet. I know Xin's repo is further ahead. If you want me to
-> > rebase and test it there, just let me know which branch.
->
-> main in https://github.com/lxin/quic works for that.
->
+> The BUG_ON executes ud2 and oopses in the events workqueue running
+> virtnet_config_changed_work(). This happens while the guest is
+> bringing the interface up. A malicious device can therefore oops the
+> guest, and panic it if panic_on_oops is set. This is a denial of
+> service.
 
-Right, that's the branch we're actively working on, so it's better to
-develop there at the time.
+dos are outside the threat model.
 
-The modules/ folder follows the same directory structure as the upstream
-kernel tree for QUIC, so it'll be pretty easy to adapt your patch for
-net-next later.
+A hypervisor is inherently capable of stopping a guest. What extra benefits=
+ do we get by acceptting this patch?
 
-> >
-> > A few things I wasn't sure about:
-> > - Should the six EXPORT_SYMBOL_GPL() lines in net/quic/common.c stay
-> >   here, or go into the patch that adds the hash helpers?
+> The virtio specification allows the device to request an announcement
+> only after the driver has negotiated VIRTIO_NET_F_GUEST_ANNOUNCE, and
+> that feature depends on VIRTIO_NET_F_CTRL_VQ. Ignore the status bit
+> unless GUEST_ANNOUNCE was negotiated. Link status continues to be
+> handled as before.
 >
-> I would keep them here, as diag.c is their only user.
->
+> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+> Cc: Bin Yu <byu@xidian.edu.cn>
+> Cc: stable@vger.kernel.org
 
-I'd suggest not exporting these directly. Instead, export
-quic_sock_lookup() for searching and dumping individual socket, and
-quic_get_sock() for dumping the socket table.
+If we were to CC the 'stable', is there an actual device that could trigger=
+ this? or is this conclusion based solely on theoretical reasoning?
 
-You may need to tweak the usk parameter check in quic_sock_lookup().
+> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+> ---
+>  drivers/net/virtio_net.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3..0e4e9f4 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work=
+_struct *work)
+>  				 struct virtio_net_config, status, &v) < 0)
+>  		return;
+>=20
+> -	if (v & VIRTIO_NET_S_ANNOUNCE) {
+> +	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
+> +	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
+>
+Eugenio P=C3=A9rez also change this line, this might be conflict
 
-quic_get_sock() is already used for /proc dumps in protocol.c, so you can
-just follow a similar approach in the diag module.
-
-Thanks.
-
-> > - Is leaving .idiag_info_size at 0 okay for now since there is no
-> >   struct quic_info yet?
+https://lore.kernel.org/all/20261210162851%2E743693%2D1%2Deperezma%40redhat=
+%2Ecom/
 >
-> Yes. struct quic_info is uAPI and deserves its own patch.
+>  		netdev_notify_peers(vi->dev);
+>  		virtnet_ack_link_announce(vi);
+>  	}
+> --
+> 2.34.1
 >
-> > - In quic_diag_lookup_one(), unbound sockets (sk_bound_dev_if =3D=3D 0)
-> >   still match when idiag_if is set. Should dump_one be stricter?
->
-> Yes for link-local addresses. QUIC keeps the scope ID in the path
-> address and does not set sk_bound_dev_if, so idiag_if is ignored there.
-> With two listeners on [fe80::1]:7000, one on d0 and one on d1, dump_one
-> returned the same socket for either interface, and even for an ifindex
-> that does not exist.
->
-> quic_get_dev_if(sk, quic_path_saddr(paths, 0)) returns the right index fo=
-r
-> both cases. Comparing idiag_if with that, and reporting it in
-> r->id.idiag_if (it is 0 now), fixes this. It needs one more export.
->
-> > - Would you rather wait until quic_hash()/quic_unhash() land?
->
-> Probably.
->
-> >
-> >
-> >  net/quic/Kconfig  |   4 +
-> >  net/quic/Makefile |   3 +
-> >  net/quic/common.c |   6 +
-> >  net/quic/diag.c   | 341 ++++++++++++++++++++++++++++++++++++++++++++++
-> >  4 files changed, 354 insertions(+)
-> >  create mode 100644 net/quic/diag.c
-> >
-> > diff --git a/net/quic/Kconfig b/net/quic/Kconfig
-> > index 4df97f08ad67..caf7aeba7c95 100644
-> > --- a/net/quic/Kconfig
-> > +++ b/net/quic/Kconfig
-> > @@ -35,3 +35,7 @@ menuconfig IP_QUIC
-> >         kernel's dynamic debugging framework.
-> >
-> >         If in doubt, say N.
-> > +
-> > +config INET_QUIC_DIAG
-> > +     depends on INET_DIAG && IP_QUIC
-> > +     def_tristate INET_DIAG
-> > diff --git a/net/quic/Makefile b/net/quic/Makefile
-> > index 0f903f4a7ff1..2e94be6ba914 100644
-> > --- a/net/quic/Makefile
-> > +++ b/net/quic/Makefile
-> > @@ -4,6 +4,9 @@
-> >  #
-> >
-> >  obj-$(CONFIG_IP_QUIC) +=3D quic.o
-> > +obj-$(CONFIG_INET_QUIC_DIAG) +=3D quic_diag.o
-> >
-> >  quic-y :=3D common.o family.o protocol.o socket.o stream.o connid.o pa=
-th.o \
-> >         cong.o pnspace.o crypto.o timer.o packet.o
-> > +
-> > +quic_diag-y :=3D diag.o
-> > diff --git a/net/quic/common.c b/net/quic/common.c
-> > index e13848f5a72d..95089ba3d802 100644
-> > --- a/net/quic/common.c
-> > +++ b/net/quic/common.c
-> > @@ -36,6 +36,7 @@ u32 quic_sock_hash_size(void)
-> >  {
-> >       return quic_hashinfo.chash.size;
-> >  }
-> > +EXPORT_SYMBOL_GPL(quic_sock_hash_size);
-> >
-> >  u32 quic_sock_hash(struct net *net, union quic_addr *s, union quic_add=
-r *d)
-> >  {
-> > @@ -51,16 +52,19 @@ u32 quic_sock_hash(struct net *net, union quic_addr=
- *s, union quic_addr *d)
-> >
-> >       return hash & (quic_sock_hash_size() - 1);
-> >  }
-> > +EXPORT_SYMBOL_GPL(quic_sock_hash);
-> >
-> >  struct quic_shash_head *quic_sock_head(u32 hash)
-> >  {
-> >       return &quic_hashinfo.chash.hash[hash];
-> >  }
-> > +EXPORT_SYMBOL_GPL(quic_sock_head);
-> >
-> >  u32 quic_listen_sock_hash_size(void)
-> >  {
-> >       return quic_hashinfo.lhash.size;
-> >  }
-> > +EXPORT_SYMBOL_GPL(quic_listen_sock_hash_size);
-> >
-> >  u32 quic_listen_sock_hash(struct net *net, u16 port)
-> >  {
-> > @@ -68,11 +72,13 @@ u32 quic_listen_sock_hash(struct net *net, u16 port=
-)
-> >
-> >       return hash & (quic_listen_sock_hash_size() - 1);
-> >  }
-> > +EXPORT_SYMBOL_GPL(quic_listen_sock_hash);
-> >
-> >  struct quic_shash_head *quic_listen_sock_head(u32 hash)
-> >  {
-> >       return &quic_hashinfo.lhash.hash[hash];
-> >  }
-> > +EXPORT_SYMBOL_GPL(quic_listen_sock_head);
-> >
-> >  struct quic_shash_head *quic_source_conn_id_head(struct net *net, u8 *=
-scid,
-> >                                                u32 len)
-> > diff --git a/net/quic/diag.c b/net/quic/diag.c
-> > new file mode 100644
-> > index 000000000000..0f768edb82c4
-> > --- /dev/null
-> > +++ b/net/quic/diag.c
-> > @@ -0,0 +1,341 @@
-> > +// SPDX-License-Identifier: GPL-2.0-or-later
-> > +/* QUIC kernel implementation
-> > + *
-> > + * This file is part of the QUIC kernel implementation
-> > + *
-> > + * These functions implement quic diag support.
-> > + *
-> > + * Written or modified by:
-> > + *    Svyatoslav Nikolenko <nsvatoslav515@gmail.com>
-> > + */
-> > +
-> > +#include <linux/module.h>
-> > +#include <linux/inet_diag.h>
-> > +#include <linux/sock_diag.h>
-> > +
-> > +#include "socket.h"
-> > +
-> > +struct quic_diag_dump_ctx {
-> > +     u32 slot;
-> > +     u32 num;
-> > +     u8 table;
-> > +};
-> > +
-> > +static bool quic_diag_addr_equal(const union quic_addr *a, const union=
- quic_addr *b)
-> > +{
-> > +     if (a->sa.sa_family !=3D b->sa.sa_family)
-> > +             return false;
-> > +
-> > +     if (a->sa.sa_family =3D=3D AF_INET)
-> > +             return a->v4.sin_port =3D=3D b->v4.sin_port &&
-> > +                    a->v4.sin_addr.s_addr =3D=3D b->v4.sin_addr.s_addr=
-;
-> > +
-> > +     if (a->sa.sa_family =3D=3D AF_INET6)
-> > +             return a->v6.sin6_port =3D=3D b->v6.sin6_port &&
-> > +                    ipv6_addr_equal(&a->v6.sin6_addr, &b->v6.sin6_addr=
-);
-> > +
-> > +     return false;
-> > +}
-> > +
-> > +static struct sock *quic_diag_lookup_one(struct net *net,
-> > +                                      const struct inet_diag_req_v2 *r=
-eq)
-> > +{
-> > +     union quic_addr saddr =3D {}, daddr =3D {};
-> > +     bool listen =3D !req->id.idiag_dport;
-> > +     struct quic_shash_head *head;
-> > +     struct hlist_nulls_node *node;
-> > +     struct sock *sk =3D NULL, *tmp;
-> > +     struct quic_path_group *paths;
-> > +     unsigned int hash, seq;
-> > +     bool match;
-> > +
-> > +     if (req->sdiag_family =3D=3D AF_INET) {
-> > +             saddr.v4.sin_family =3D AF_INET;
-> > +             saddr.v4.sin_port =3D req->id.idiag_sport;
-> > +             saddr.v4.sin_addr.s_addr =3D req->id.idiag_src[0];
-> > +             daddr.v4.sin_family =3D AF_INET;
-> > +             daddr.v4.sin_port =3D req->id.idiag_dport;
-> > +             daddr.v4.sin_addr.s_addr =3D req->id.idiag_dst[0];
-> > +     } else if (req->sdiag_family =3D=3D AF_INET6) {
-> > +             saddr.v6.sin6_family =3D AF_INET6;
-> > +             saddr.v6.sin6_port =3D req->id.idiag_sport;
-> > +             saddr.v6.sin6_addr =3D *(const struct in6_addr *)req->id.=
-idiag_src;
->
-> QUIC keeps a v4-mapped address as AF_INET in the path, so
-> quic_diag_addr_equal() never matches an AF_INET6 socket that uses IPv4.
-> For a listener bound to ::ffff:127.0.0.1, dump_one returns -ENOENT.
->
-> Converting v4-mapped saddr and daddr to AF_INET before the lookup fixes
-> it, for both the hash and the comparison.
->
-> > +             daddr.v6.sin6_family =3D AF_INET6;
-> > +             daddr.v6.sin6_port =3D req->id.idiag_dport;
-> > +             daddr.v6.sin6_addr =3D *(const struct in6_addr *)req->id.=
-idiag_dst;
-> > +     } else {
-> > +             return NULL;
-> > +     }
-> > +
-> > +     if (listen) {
-> > +             hash =3D quic_listen_sock_hash(net, ntohs(req->id.idiag_s=
-port));
-> > +             head =3D quic_listen_sock_head(hash);
-> > +     } else {
-> > +             hash =3D quic_sock_hash(net, &saddr, &daddr);
-> > +             head =3D quic_sock_head(hash);
-> > +     }
-> > +     rcu_read_lock();
-> > +begin:
-> > +     sk_nulls_for_each_rcu(tmp, node, &head->head) {
-> > +             if (net !=3D sock_net(tmp))
-> > +                     continue;
->
-> With that conversion, this should also check
-> tmp->sk_family =3D=3D req->sdiag_family. Otherwise an AF_INET6 request ca=
-n
-> return an AF_INET socket with the same addresses.
->
-> > +             if (req->id.idiag_if && tmp->sk_bound_dev_if &&
-> > +                 tmp->sk_bound_dev_if !=3D req->id.idiag_if)
-> > +                     continue;
-> > +             paths =3D quic_paths(tmp);
-> > +             do {
-> > +                     seq =3D read_seqcount_begin(&paths->path_seq);
-> > +                     match =3D quic_diag_addr_equal(quic_path_saddr(pa=
-ths, 0), &saddr);
-> > +                     if (match && !listen)
-> > +                             match =3D quic_diag_addr_equal(quic_path_=
-daddr(paths, 0),
-> > +                                                          &daddr);
-> > +             } while (read_seqcount_retry(&paths->path_seq, seq));
-> > +
-> > +             if (match) {
-> > +                     sk =3D tmp;
-> > +                     break;
-> > +             }
-> > +     }
-> > +
-> > +     if (!sk && get_nulls_value(node) !=3D hash)
-> > +             goto begin;
-> > +
-> > +     if (sk && unlikely(!refcount_inc_not_zero(&sk->sk_refcnt)))
-> > +             sk =3D NULL;
-> > +
-> > +     rcu_read_unlock();
-> > +     return sk;
-> > +}
-> > +
-> > +static int quic_diag_dump_table(struct sk_buff *skb,
-> > +                             struct netlink_callback *cb,
-> > +                             const struct inet_diag_req_v2 *r,
-> > +                             struct net *net, bool net_admin,
-> > +                             struct quic_diag_dump_ctx *ctx,
-> > +                             bool listen)
-> > +{
-> > +     u32 size, slot, s_slot, num, s_num;
-> > +     struct quic_shash_head *head;
-> > +     struct hlist_nulls_node *node;
-> > +     struct quic_path_group *paths;
-> > +     union quic_addr sa, da;
-> > +     unsigned int seq;
-> > +     __be16 sport, dport;
-> > +     struct sock *sk;
-> > +     int err;
-> > +
-> > +     if (listen)
-> > +             size =3D quic_listen_sock_hash_size();
-> > +     else
-> > +             size =3D quic_sock_hash_size();
-> > +
-> > +     s_slot =3D ctx->slot;
-> > +     s_num =3D ctx->num;
-> > +
-> > +     for (slot =3D s_slot; slot < size; s_num =3D 0, slot++) {
-> > +             num =3D 0;
-> > +             if (listen)
-> > +                     head =3D quic_listen_sock_head(slot);
-> > +             else
-> > +                     head =3D quic_sock_head(slot);
-> > +
-> > +             if (hlist_nulls_empty(&head->head))
-> > +                     continue;
-> > +
-> > +             spin_lock_bh(&head->lock);
-> > +             sk_nulls_for_each(sk, node, &head->head) {
-> > +                     if (net !=3D sock_net(sk))
-> > +                             continue;
-> > +                     if (num < s_num)
-> > +                             goto next;
-> > +                     if (!(r->idiag_states & (1 << sk->sk_state)))
-> > +                             goto next;
-> > +                     if (r->sdiag_family !=3D AF_UNSPEC &&
-> > +                         sk->sk_family !=3D r->sdiag_family)
-> > +                             goto next;
-> > +                     if (r->id.idiag_sport || r->id.idiag_dport) {
-> > +                             paths =3D quic_paths(sk);
-> > +                             do {
-> > +                                     seq =3D read_seqcount_begin(&path=
-s->path_seq);
-> > +                                     sa =3D *quic_path_saddr(paths, 0)=
-;
-> > +                                     if (!listen)
-> > +                                             da =3D *quic_path_daddr(p=
-aths, 0);
-> > +                             } while (read_seqcount_retry(&paths->path=
-_seq, seq));
-> > +
-> > +                             if (sa.sa.sa_family =3D=3D AF_INET)
-> > +                                     sport =3D sa.v4.sin_port;
-> > +                             else if (sa.sa.sa_family =3D=3D AF_INET6)
-> > +                                     sport =3D sa.v6.sin6_port;
-> > +                             else
-> > +                                     sport =3D 0;
-> > +
-> > +                             if (listen)
-> > +                                     dport =3D 0;
-> > +                             else if (da.sa.sa_family =3D=3D AF_INET)
-> > +                                     dport =3D da.v4.sin_port;
-> > +                             else if (da.sa.sa_family =3D=3D AF_INET6)
-> > +                                     dport =3D da.v6.sin6_port;
-> > +                             else
-> > +                                     dport =3D 0;
-> > +
-> > +                             if ((r->id.idiag_sport && r->id.idiag_spo=
-rt !=3D sport) ||
-> > +                                 (r->id.idiag_dport && r->id.idiag_dpo=
-rt !=3D dport))
-> > +                                     goto next;
-> > +                     }
-> > +                     if (!inet_diag_bc_sk(cb->data, sk))
-> > +                             goto next;
->
-> inet_diag_bc_sk() reads the local port from inet_num, and the local IPv4
-> address from inet_rcv_saddr. QUIC sets neither, so a filter like
-> "sport >=3D 5001" returns nothing for a listener on port 5001.
->
-> This is a bug in quic_set_sk_addr() and not in your patch. I sent a fix:
-> https://github.com/lxin/quic/pull/191
->
->
-> > +                     err =3D inet_sk_diag_fill(sk, NULL, skb, cb, r, N=
-LM_F_MULTI, net_admin);
-> > +                     if (err < 0) {
-> > +                             spin_unlock_bh(&head->lock);
-> > +                             ctx->slot =3D slot;
-> > +                             ctx->num =3D num;
-> > +                             return err;
-> > +                     }
-> > +next:
-> > +                     num++;
-> > +             }
-> > +             spin_unlock_bh(&head->lock);
-> > +     }
-> > +     return 0;
-> > +}
-> > +
-> > +static void quic_diag_dump(struct sk_buff *skb, struct netlink_callbac=
-k *cb,
-> > +                        const struct inet_diag_req_v2 *r)
-> > +{
-> > +     bool net_admin =3D netlink_net_capable(cb->skb, CAP_NET_ADMIN);
-> > +     struct net *net =3D sock_net(skb->sk);
-> > +     struct quic_diag_dump_ctx *ctx =3D (void *)cb->ctx;
-> > +
-> > +     BUILD_BUG_ON(sizeof(*ctx) > sizeof(cb->ctx));
-> > +
-> > +     if (ctx->table =3D=3D 0) {
-> > +             if (quic_diag_dump_table(skb, cb, r, net, net_admin,
-> > +                                      ctx, true) < 0)
-> > +                     return;
-> > +             ctx->slot =3D 0;
-> > +             ctx->num =3D 0;
-> > +             ctx->table =3D 1;
-> > +     }
-> > +     if (ctx->table =3D=3D 1) {
-> > +             if (quic_diag_dump_table(skb, cb, r, net, net_admin,
-> > +                                      ctx, false) < 0)
-> > +                     return;
-> > +             ctx->table =3D 2;
-> > +     }
-> > +}
-> > +
-> > +static int quic_diag_dump_one(struct netlink_callback *cb,
-> > +                           const struct inet_diag_req_v2 *req)
-> > +{
-> > +     struct sk_buff *in_skb =3D cb->skb;
-> > +     struct sock *sk =3D NULL;
-> > +     struct sk_buff *rep;
-> > +     struct net *net;
-> > +     int err;
-> > +
-> > +     net =3D sock_net(in_skb->sk);
-> > +     if (req->sdiag_family !=3D AF_INET && req->sdiag_family !=3D AF_I=
-NET6)
-> > +             return -EINVAL;
-> > +
-> > +     sk =3D quic_diag_lookup_one(net, req);
-> > +
-> > +     err =3D -ENOENT;
-> > +     if (!sk)
-> > +             goto out_nosk;
-> > +
-> > +     err =3D sock_diag_check_cookie(sk, req->id.idiag_cookie);
-> > +     if (err)
-> > +             goto out;
-> > +
-> > +     err =3D -ENOMEM;
-> > +     rep =3D nlmsg_new(nla_total_size(sizeof(struct inet_diag_msg)) +
-> > +                     inet_diag_msg_attrs_size() +
-> > +                     nla_total_size(sizeof(struct inet_diag_meminfo)) =
-+ 64,
-> > +                     GFP_KERNEL);
-> > +     if (!rep)
-> > +             goto out;
-> > +
-> > +     err =3D inet_sk_diag_fill(sk, NULL, rep, cb, req, 0,
-> > +                             netlink_net_capable(in_skb, CAP_NET_ADMIN=
-));
-> > +     if (err < 0) {
-> > +             WARN_ON(err =3D=3D -EMSGSIZE);
-> > +             kfree_skb(rep);
-> > +             goto out;
-> > +     }
-> > +     err =3D nlmsg_unicast(net->diag_nlsk, rep, NETLINK_CB(in_skb).por=
-tid);
-> > +
-> > +out:
-> > +     if (sk)
-> > +             sock_put(sk);
-> > +out_nosk:
-> > +     return err;
-> > +}
-> > +
-> > +static void quic_diag_get_info(struct sock *sk, struct inet_diag_msg *=
-r,
-> > +                            void *info)
-> > +{
-> > +     struct quic_path_group *paths =3D quic_paths(sk);
-> > +     bool listening =3D quic_is_listen(sk);
-> > +     union quic_addr sa, da;
-> > +     unsigned int seq;
-> > +
-> > +     if (listening) {
-> > +             r->idiag_rqueue =3D READ_ONCE(sk->sk_ack_backlog);
-> > +             r->idiag_wqueue =3D READ_ONCE(sk->sk_max_ack_backlog);
-> > +     } else {
-> > +             r->idiag_rqueue =3D sk_rmem_alloc_get(sk);
-> > +             r->idiag_wqueue =3D sk_wmem_alloc_get(sk);
->
-> Minor: /proc/net/quic uses sk_wmem_queued for the TX queue. It would be
-> good if both showed the same value.
->
-> > +     }
-> > +
-> > +     do {
-> > +             seq =3D read_seqcount_begin(&paths->path_seq);
-> > +             sa =3D *quic_path_saddr(paths, 0);
-> > +             if (!listening)
-> > +                     da =3D *quic_path_daddr(paths, 0);
-> > +     } while (read_seqcount_retry(&paths->path_seq, seq));
-> > +
-> > +     if (sa.sa.sa_family =3D=3D AF_INET) {
-> > +             r->id.idiag_sport =3D sa.v4.sin_port;
-> > +             memset(&r->id.idiag_src, 0, sizeof(r->id.idiag_src));
-> > +             r->id.idiag_src[0] =3D sa.v4.sin_addr.s_addr;
->
->
-> Same v4-mapped problem here: the message is AF_INET6, but only the first
-> 4 bytes are written, so ::ffff:127.0.0.1 is reported as 7f00:1::.
->
-> With the fix above, inet_diag_msg_common_fill() already fills in all
-> addresses and ports correctly. The address part can then be dropped, and
-> this function only needs the queue sizes and idiag_if. I tested it with
-> all of these changes, and my cases pass.
->
-> Thanks,
-> =C3=96mer Mete
->
-> > +     } else if (sa.sa.sa_family =3D=3D AF_INET6) {
-> > +             r->id.idiag_sport =3D sa.v6.sin6_port;
-> > +             *(struct in6_addr *)r->id.idiag_src =3D sa.v6.sin6_addr;
-> > +     }
-> > +
-> > +     if (!listening) {
-> > +             if (da.sa.sa_family =3D=3D AF_INET) {
-> > +                     r->id.idiag_dport =3D da.v4.sin_port;
-> > +                     memset(&r->id.idiag_dst, 0, sizeof(r->id.idiag_ds=
-t));
-> > +                     r->id.idiag_dst[0] =3D da.v4.sin_addr.s_addr;
-> > +             } else if (da.sa.sa_family =3D=3D AF_INET6) {
-> > +                     r->id.idiag_dport =3D da.v6.sin6_port;
-> > +                     *(struct in6_addr *)r->id.idiag_dst =3D da.v6.sin=
-6_addr;
-> > +             }
-> > +     }
-> > +}
-> > +
-> > +static const struct inet_diag_handler quic_diag_handler =3D {
-> > +     .owner =3D THIS_MODULE,
-> > +     .dump =3D quic_diag_dump,
-> > +     .dump_one =3D quic_diag_dump_one,
-> > +     .idiag_get_info =3D quic_diag_get_info,
-> > +     .idiag_type =3D IPPROTO_QUIC,
-> > +     .idiag_info_size =3D 0,
-> > +};
-> > +
-> > +static int __init quic_diag_init(void)
-> > +{
-> > +     return inet_diag_register(&quic_diag_handler);
-> > +}
-> > +
-> > +static void __exit quic_diag_exit(void)
-> > +{
-> > +     inet_diag_unregister(&quic_diag_handler);
-> > +}
-> > +
-> > +module_init(quic_diag_init);
-> > +module_exit(quic_diag_exit);
-> > +MODULE_LICENSE("GPL");
-> > +MODULE_DESCRIPTION("QUIC socket monitoring via SOCK_DIAG");
-> > +MODULE_ALIAS_NET_PF_PROTO_TYPE(PF_NETLINK, NETLINK_SOCK_DIAG, 2-261);
 >
