@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090497;
-	b=OrsrN81SrTor5ydgM0Q6ebXBYbDPjrd5uwWoIJnXM3OTJMgtMO91Q8anq3bsb2ChJ3mO
-	 j8f+nabUv43yF6qxPcpyFI6g7XBp6zO4TRsj7RFMhUzW/32VS/wrYZQXSQVuw7P/5+hWV
-	 DLEX/6Y+KorKnf+8XufvY98ZNaPjbqLKCZEyoDmPbWsyszdfMOXTHOWFbKXX0wvUwxeOi
-	 VGt9a/xb6/vcGOkgmChvGckdUAgwyTvOwJPHOd6HK0ZipKsM8yjype6YPs3rkXJDI32u+
-	 8c/N7D/2hUHWgOg6p4eKxdAPR0m3My0/LTuy0P3QSGYINIZSfAyyFEc/ebzESKdCgVg==
+	t=1798091656;
+	b=Qm9NMqa1prFpUAbwWDXK3RGxGOGsM1kHh+ETGoWynmL8a1FfxUTjksd4/QWnB7LenxPg
+	 59B0SB5C2dy6SBrTbQobgr6rrJ6i872yyzFoIx/RZ/huCyXpkxUkaojU/7KTKGjg0f9BR
+	 /GQrO6CXB3bL1vbfnBi7yvbDRVMK6rpvHDX0OwcKK4MeBUyUklHzht081ewDe4skE9WBF
+	 n/UIIkLSGOuqSvRwviB7hFzjYRc+CX3XcfQ5P3HaEjTaav4/CyO2Q0pRwUgDDADDeSITE
+	 qNl18r8tqVWPaGuTFEmDlDKc2U8RmZWf+bX5MR85kDhzfog9nQaGgBUqLL25Z1Ggt6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090497;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vrF0Z5ZJGcHZ5BmyGAgfktXxg0aC5fQRGlS7PeVikUg=;
-	b=AlH7kNqkJ9M0dQBqKMZl5qLSlplZI2LwJ10BLcFVuHFUkNj/9BoMusm3dpMFr0MDcqQN
-	 qWKueEPMvZViib/ZDxogZ9utljl9aVgj25tNt8iW/drbnakDuoWmc7art6AVj+BDLkEUa
-	 frlZ40lnFwRQy5IfS2ZNwlg1X37hxD4ModNEOpcpjcuNZKd/zXGHbS8rI9bP2Ttara0Al
-	 LxLlToibd7crcO0qFPyX+hcAOEHdaAiKql5b6KTHb+10VEos9qMGh+ZWGDOtxKjtKO6MF
-	 G0gdEiTnSAcZYlgqo3KjZ2XxCz+wZdzG2QfGZHTuvqztl9i69DpL0KdZl7IA263HTWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091656;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xSkZw0cKlQ1FQn/awri7+nlSUeK78Dc4hXpPEjdZWzE=;
+	b=YCr7Wa1nf++gP2l26ioYWy5/yupImaDR2wnsvfIxBiYGsw+z8Ug5Z1+gU6YMi2lGeO4O
+	 mCe/hmwQPjXj2oQp8qKPWz6PoAbivYk5GqZu3KJP6Wbx2ao9yf2v66yZ0k5EL1UkBULEn
+	 e+HB/87uj46Ztfall86D3NbCGT5RKOTvLalREk2I9QVhLLTUjX8bIIO/5QBY1ltDQr8jU
+	 KUwvblCXsrgQTTNeGlS112go6ecnscfgXbsUubTHFTFnfe41pF7r/qST6UGxYFzb/92sn
+	 MaQOXKqTuW3ntNB+8T0tw4hYqE4sSsUNZODovJ9c3tQbOEs8/j5yToLHfHfPYes1fvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="ZoD/DUbc";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DekaV05i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07906606A31A;
-	Thu, 24 Dec 2026 05:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07906606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088EE606A31A;
+	Thu, 24 Dec 2026 05:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZoD/DUbc
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5ULic1461823;
-	Thu, 24 Dec 2026 05:34:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=vrF0Z5ZJGcHZ5BmyG
-	AgfktXxg0aC5fQRGlS7PeVikUg=; b=ZoD/DUbcNfDCs/mZ07ImcnyLR+ee1wK2F
-	GXtrbv1PrdkR3+zmeCXc6lSwqFtViCl61E67HExd6zIauHh/9feVTWh/Mt/gc5XT
-	Qsgl/pkaSAlE4e3FzoB/fXM9QMdga0qXdiStk/TehIs0TGMKLSZm/rqMH6EpI+bh
-	nZopNJ8b4HscW2unyeibU/xze/AKhjQY1W9mx8UIvATXlwe5qzY4Lm1sLTNw+4CW
-	dPAFptdTVMlzQFjrbfJIFuFV2miAKR3tjAJS7yJxc9tjOFcCyhHNNUbNXc7KzNX3
-	thyvPtH8yfuApuP+SrDNPis3MYpe7mkEr482Pa/7Z2kiP2eAj8W1A==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkmtqh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:34:48 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YTcW2635486;
-	Thu, 24 Dec 2026 05:34:48 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jrctgjwk7-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:34:48 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO5YmZl14418524
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 05:34:48 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E992058058;
-	Thu, 24 Dec 2026 05:34:47 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E88C5805D;
-	Thu, 24 Dec 2026 05:34:41 +0000 (GMT)
-Received: from mahanta-jambigi.ibm.com (unknown [9.43.108.104])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 24 Dec 2026 05:34:41 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
-        stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-Date: Thu, 24 Dec 2026 11:04:39 +0530
-Message-ID: <20261224053439.95347-1-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261223190050.2063989-2-bestswngs@gmail.com>
-References: <20261223190050.2063989-2-bestswngs@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DekaV05i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94EF1F000D9;
+	Thu, 24 Dec 2026 05:54:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798091655;
+	bh=xSkZw0cKlQ1FQn/awri7+nlSUeK78Dc4hXpPEjdZWzE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DekaV05ioRr/MjEeEiL/xmv/v7iBfHtxLfb3AUpex2gkIlvCefyyct6Tm90O7g8Ul
+	 TubfpO/KgtLo+/h/JfacHYZXnhfrsuoYYEo/sctspByKJEb1pguFy+z3YAEWzakQPS
+	 bOzcNRcxxvRPeJ34S6HKiu62VWNCfCj6cI/D9BOoiFBwutzp18uQe36VrI+UyJ8r/+
+	 AJ4gV1BAabMepq+H4tcwy8HFf8szfcQ6trtK44DUC29ZW3Tl7FOgxWJh5UTNr9AC2Y
+	 Cmw/54/CzkPCJpgWaUJvd6m2fx8T6AoU4amnLBLh9LaOMIKBm1OWMMh9excbKjSHpT
+	 4lXfoeEO1WH/A==
+Subject: Re: [PATCH net] nfc: nci: avoid flushing rx_wq under device_lock() in
+ nci_dev_down()
+From: netdev-bot+sashiko@kernel.org
+To: xyangxi5@gmail.com
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ilane@ti.com,
+ oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 05:54:14 +0000
+Message-ID: <179809165445.179043.3107073366192024501@kernel.org>
+In-Reply-To: <20261221055109.1866352-1-xyangxi5@gmail.com>
+References: <20261221055109.1866352-1-xyangxi5@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,64 +64,321 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: -gfkLRdkT8sYwlbgqLVya62ZFT2x_H7G
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfXxFe+ySSAOBjM
- uuIHW7SfEDC87nxYYvNnL+qZexCZIvQwc95CX+tlmHSdCmvwFXhcHa1phIGqsLEUjlA3OwFUXKx
- ZnGTBAtEGWJQce0bzIF/sgCV3W3OyNA=
-X-Proofpoint-ORIG-GUID: _GzCgUeZa6C8whsE23BoEShA6AOTC7Yy
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2caef9 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=A3MlXXJNmTKIc76MHysA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX/O+c7MXEPiSv
- aF4HK1ct8C08LU3i0hKTJ7kxKJVH6Q38aLpUQ9Z7gt8q1IzAT0x4qfz1EsM50RlbqPkxbP+goJP
- I35tSq7gC6N+xvm5jRrMQrOMJnNu2Q6UqUWQFWHgRErGNLoh3UjmUkxeHFD9TnWjsOrBXCg3mzk
- lYgGjf0LHC2Z2n7buaguXLLqI+p/8uwZofLFt3kGVONNB6x1/zAV9KkyV3yoZ8YI6jzBUSANRPZ
- twTqmO6PMduvwNRcJTFIv3M4T7rexBwL4sUq80doD+pirP9hPBhgh3HH7iwn5YeDbBN8zHhemfI
- eB5Z4GABVAx1NDMGYT/L17Ch5wlp2maxQyyItSOaxOYs9R+EADm+TU1AdtFGjQIX+m39kYZtGHK
- Sw0qFrhSvkSe2AjolDXOFxAbZJZwqv/D8xmqmO7IGn0wirJZH+7RnZEDxW/fZNnWtm6Ds1TkD1+
- 7g0yUw/FaTTvbAujmkA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1011 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240021
 
-On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df321..499a2473b79b 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
->  	sock_hold(&smc->sk);
->  	bh_lock_sock(&smc->sk);
-> -	smc_cdc_msg_recv_action(smc, cdc);
-> +	if (!smc->conn.freed)
-> +		smc_cdc_msg_recv_action(smc, cdc);
->  	bh_unlock_sock(&smc->sk);
->  	sock_put(&smc->sk); /* no free sk in softirq-context */
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 3 · Low: 3
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch removes flush_workqueue(ndev->rx_wq) from
+  nci_close_device() and adds no replacement on the nfc_dev_down() ->…
+- [Medium] The patch fixes the unbounded hang, but the same circular wait
+  remains in nci_close_device(), now bounded only by a timeout.
+- [Medium] nfc: hci: nfc_tm_activated() -ENODEV triggers
+  nfc_hci_driver_failure()
+- [Low] After this patch, two comments in nci_close_device() no longer
+  match the code.
+- [Low] The commit message says the new skb_queue_purge(&ndev->rx_q)
+  after clear_bit(NCI_INIT) means frames received during the reset phase…
+- [Low] nfc: Fixes tag cites 6a2968aaf50c instead of d4ccb132801a
+
+--
+
+nfc: nci: avoid flushing rx_wq under device_lock() in nci_dev_down()
+
+This patch moves flush_workqueue(ndev->rx_wq) out of nci_close_device()
+and into nci_unregister_device(). The goal is to avoid a deadlock between
+nfc_dev_down() holding device_lock() and rx_work blocking on device_lock()
+in nfc_targets_found() or nfc_tm_activated(). It also purges rx_q after
+clearing NCI_INIT and adds a dev_up/shutting_down check to
+nfc_tm_activated().
+
+> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+> index 73e3a96470ace..08eed90dbf07d 100644
+> --- a/net/nfc/nci/core.c
+> +++ b/net/nfc/nci/core.c
+> @@ -596,6 +596,7 @@ static int nci_close_device(struct nci_dev *ndev)
+>  	ndev->ops->close(ndev);
+>  
+>  	clear_bit(NCI_INIT, &ndev->flags);
+> +	skb_queue_purge(&ndev->rx_q);
+
+[Severity: Low]
+
+The commit message says this purge means frames received during the reset
+phase "are dropped instead of being processed after nci_close_device()
+returns". Is that guaranteed?
+
+nci_recv_frame() tests the flags and then enqueues, without taking a lock:
+
+net/nfc/nci/core.c:nci_recv_frame() {
+    ...
+	if (!ndev || (!test_bit(NCI_UP, &ndev->flags) &&
+	    !test_bit(NCI_INIT, &ndev->flags))) {
+		kfree_skb(skb);
+		return -ENXIO;
+	}
+
+	/* Queue frame for rx worker thread */
+	skb_queue_tail(&ndev->rx_q, skb);
+	queue_work(ndev->rx_wq, &ndev->rx_work);
+    ...
+}
+
+A driver receive call can pass the NCI_INIT test just before
+clear_bit(NCI_INIT) and then enqueue its skb after this purge.
+
+ops->close() does not always synchronize with the driver's receive path
+either. virtual_nci_close() only sets vdev->running = false under
+vdev->mtx. virtual_ncidev_write() calls nci_recv_frame() without taking
+mtx or checking running. nxp_nci_close() only switches the PHY to cold
+mode under info_lock.
+
+With the rx_wq flush gone, could rx_work process such a frame after
+nci_close_device() returns, possibly during the next nci_open_device()?
+
+The window is narrow. A similar but slightly smaller window existed
+before, because the old flush only waited for work queued before it.
+
+[Severity: Medium]
+
+Does the same circular wait still exist here, now bounded only by
+NCI_RESET_TIMEOUT?
+
+Take the scenario from the commit message. rx_work has dequeued an
+RF_DISCOVER_NTF or RF_INTF_ACTIVATED_NTF and is blocked on device_lock()
+in nfc_targets_found() or nfc_tm_activated(). Meanwhile nfc_dev_down()
+holds device_lock(). Earlier in nci_close_device():
+
+	set_bit(NCI_INIT, &ndev->flags);
+	__nci_request(ndev, nci_reset_req, (void *)0,
+		      msecs_to_jiffies(NCI_RESET_TIMEOUT));
+
+cmd_work sends CORE_RESET_CMD. nci_recv_frame() then queues the
+CORE_RESET_RSP (and the CORE_RESET_NTF on NCI 2.x) to rx_q. However,
+nci_register_device() creates rx_wq with create_singlethread_workqueue().
+Its only worker is still blocked on device_lock(), so nothing processes
+the response.
+
+Wouldn't wait_for_completion_interruptible_timeout() then always run the
+full 5 seconds and return -ETIMEDOUT? nci_close_device() ignores that
+return value.
+
+After that, the new skb_queue_purge() drops the unprocessed reset
+response. ops->close() then shuts down the transport without the reset
+ever being confirmed. Both device_lock and req_lock are held for those 5
+seconds, so every other nfc operation on the device blocks.
+
+The 5 second reset wait under device_lock was already there before this
+patch. The underlying dependency is unchanged, though: NTF upcalls in
+rx_work take device_lock while a device_lock holder waits for rx_work.
+
+Would it make sense to let rx_work make progress during close? One option
+is to mark the device as shutting down before the reset so the blocked
+upcall bails out. Another is to keep device_lock out of the NTF upcalls.
+
+>  
+>  	/* Flush cmd and tx wq */
+>  	flush_workqueue(ndev->cmd_wq);
+> @@ -612,9 +613,6 @@ static int nci_close_device(struct nci_dev *ndev)
+>  
+>  	mutex_unlock(&ndev->req_lock);
+>  
+> -	/* rx_work may take req_lock via nci_deactivate_target */
+> -	flush_workqueue(ndev->rx_wq);
+> -
+
+[Severity: Low]
+The Fixes tag points at 6a2968aaf50c ("NFC: basic NCI protocol
+implementation"). That commit added the rx_wq flush in
+nci_close_device(), but was the deadlock possible at that point?
+
+In 6a2968aaf50c, nfc_targets_found() took spin_lock_bh() on
+dev->targets_lock rather than device_lock(&dev->dev).
+nfc_tm_activated() did not exist yet. It was added by fc40a8c1a06a
+and wired into NCI by a99903ec4566. So nci_rx_work() could not block
+on device_lock() while nfc_dev_down() flushed rx_wq.
+
+The device_lock() dependency in rx_work came with d4ccb132801a
+("NFC: Specify usage for targets found and target lost events").
+That commit switched nfc_targets_found() over to device_lock().
+Should the Fixes tag point at d4ccb132801a instead?
+
+Both commits predate every maintained stable branch, so in practice
+this only affects the accuracy of the metadata.
+
+[Severity: Medium]
+
+With this flush removed, does anything on the nfc_dev_down() ->
+nci_dev_down() -> nci_close_device() path still wait for rx_work?
+
+Before this patch, no rx_work was running when nfc_dev_down() returned.
+Now nci_rx_work() can still be handling a frame it dequeued before the
+purge. skb_queue_purge() cannot reclaim that skb, and nci_rx_work() never
+tests NCI_UP. That stale processing can overlap the next nfc_dev_up() ->
+nci_open_device().
+
+The commit message says the new check in nfc_tm_activated() means "any
+already-dequeued notification completing after nfc_dev_down() releases
+device_lock() is ignored". Does that hold for the other paths?
+
+1) nci_rf_intf_activated_ntf_packet() makes its NCI-level changes before
+it calls nfc_tm_activated():
+
+		atomic_set(&ndev->state, NCI_LISTEN_ACTIVE);
+		if (err == NCI_STATUS_OK &&
+		    ntf.rf_protocol == NCI_RF_PROTOCOL_NFC_DEP) {
+			err = nfc_tm_activated(ndev->nfc_dev,
+
+None of these changes is undone:
+
+  - the ndev->state writes (NCI_LISTEN_ACTIVE / NCI_POLL_ACTIVE)
+  - the conn_info credit resets
+  - the remote_gb/ATS stores
+  - nci_req_complete() in the W4_HOST_SELECT branch
+
+nci_rf_discover_ntf_packet() also runs nci_add_new_target() and sets the
+state to NCI_W4_HOST_SELECT.
+
+2) Other upcalls from rx_work that take device_lock have no such check.
+The st-nci and st21nfca SE event handlers call nfc_se_transaction() and
+nfc_se_connectivity(). Both still send genl SE events after the device is
+down:
+
+net/nfc/core.c:nfc_se_connectivity() {
+    ...
+	device_lock(&dev->dev);
+	rc = nfc_genl_se_connectivity(dev, se_idx);
+	device_unlock(&dev->dev);
+    ...
+}
+
+nfc_targets_found() is only ignored incidentally, because dev->polling is
+false.
+
+3) Handlers that don't take device_lock have no session check at all.
+nci_core_reset_rsp_packet() and nci_core_reset_ntf_packet() call
+nci_req_complete(). nci_rsp_packet() sets cmd_cnt to 1 and queues
+cmd_work.
+
+Suppose such a frame was dequeued just before the purge and is still
+being processed when a new nci_open_device() sets req_status to
+NCI_REQ_PEND. Can it complete the new session's reset or init request
+with a stale status and stale nci_ver/manufact data?
+
+4) In the commit message's scenario, rx_work is blocked on device_lock in
+nfc_targets_found() or nfc_tm_activated(). After nfc_dev_down() releases
+device_lock, nfc_dev_up() may take it first. nci_open_device() then
+calls:
+
+		rc = __nci_request(ndev, nci_reset_req, (void *)0,
+				   msecs_to_jiffies(NCI_RESET_TIMEOUT));
+
+rx_wq's only worker is stuck on that lock. Won't this fail with
+-ETIMEDOUT after 5 seconds?
+
+The same lock ordering seems to stop a stale TM activation from being
+delivered after a successful down/up cycle, since the open times out
+instead. The other effects above still look possible.
+
+[Severity: Low]
+
+This isn't a bug, but two comments earlier in nci_close_device() no
+longer match the code after this change.
+
+The first one refers to the RX wq flush removed here:
+
+	/* Flush TX wq, RX wq flush can't be under the lock */
+	flush_workqueue(ndev->tx_wq);
+
+The second one says rx_work checks NCI_UP:
+
+	/* After this point our queues are empty
+	 * rx work may be running but will see that NCI_UP was cleared
+	 */
+
+nci_rx_work() dispatches to nci_rsp_packet(), nci_ntf_packet() and
+nci_rx_data_packet() without testing NCI_UP. On the RX side, NCI_UP is
+only checked in nci_recv_frame() before a frame is queued.
+
+Since rx_work can now really run after close returns, should these
+comments be updated?
+
+>  	return 0;
 >  }
 
-This closes the reported rmb_desc UAF, but the failover_validation path
-still bypasses the new guard. smc_cdc_rx_handler() calls
-smc_cdc_msg_validate() directly for those messages, and that function can
-queue abort_work without checking conn->freed.
+[ ... ]
 
-In the close path, smc_conn_free() holds lock_sock() and calls
-cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
-work before the cancel, the work can be cancelled without running, leaking
-the sock_hold() taken in smc_cdc_msg_validate(). If it is already running,
-smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
-for it, which deadlocks.
+> diff --git a/net/nfc/core.c b/net/nfc/core.c
+> --- a/net/nfc/core.c
+> +++ b/net/nfc/core.c
+> @@ -670,6 +670,11 @@ int nfc_tm_activated(struct nfc_dev *dev, u32 protocol, u8 comm_mode,
+>  
+>  	device_lock(&dev->dev);
+>  
+> +	if (!dev->dev_up || dev->shutting_down) {
+> +		rc = -ENODEV;
+> +		goto out;
+> +	}
+> +
+>  	dev->polling = false;
+>  
+>  	if (gb != NULL) {
 
-Can you cover this path too, or clarify that it is out of scope?
+[Severity: Medium]
+Does the new -ENODEV return change behaviour for the HCI drivers?
 
-> Reported-by: Xiang Mei <xmei5@asu.edu>
+microread_event_received(), pn544_hci_event_received() and
+st21nfca_tm_recv_atr_req() pass the nfc_tm_activated() result
+straight out of hdev->ops->event_received(). For st21nfca it goes
+through st21nfca_tm_event_send_data() and
+st21nfca_dep_event_received(). nfc_hci_event_received() treats any
+non-zero value as a driver failure:
 
-Please add a Closes: or Link: tag with the report URL here.
+net/nfc/hci/core.c:nfc_hci_event_received() {
+    ...
+exit_noskb:
+	if (r)
+		nfc_hci_driver_failure(hdev, r);
+}
+
+Before this patch, nfc_tm_activated() went ahead when it raced with
+nfc_dev_down() and normally returned 0.
+
+hci_dev_down() does not cancel hdev->msg_rx_work or purge
+hdev->msg_rx_queue. nfc_hci_msg_rx_work() can therefore still be
+handling a P2P target activation event after nfc_dev_down() clears
+dev_up.
+
+nfc_tm_activated() drops device_lock() before it returns, so an
+immediate nfc_dev_up() can run before nfc_hci_failure().
+nfc_hci_failure() takes hdev->msg_tx_mutex, and then one of these
+happens:
+
+  - If hdev->cmd_pending_msg is set, it is completed with -ENODEV
+    via __nfc_hci_cmd_completion(). If that command was sent by the
+    new hci_dev_up(), won't nfc_dev_up() fail?
+  - If no command is pending, nfc_driver_failure() calls
+    nfc_targets_found(), which takes device_lock() while
+    msg_tx_mutex is held. nfc_dev_up() takes the locks in the
+    other order: it holds device_lock() and takes msg_tx_mutex in
+    hci_dev_up() -> nfc_hci_send_cmd() ->
+    nfc_hci_hcp_message_tx(). Isn't that an ABBA deadlock?
+  - If a new poll was started in between,
+    nfc_targets_found(dev, NULL, 0) cancels it.
+
+Triggering this needs CAP_NET_ADMIN for the down/up cycle and a peer
+activation racing with it, so the window is narrow.
+
+Would it be safer to keep returning 0 when the device is down? Or
+should the HCI callers stop treating -ENODEV from nfc_tm_activated()
+as a driver failure?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221055109.1866352-1-xyangxi5%40gmail.com
