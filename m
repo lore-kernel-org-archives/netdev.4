@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122654;
-	b=J44TkdafXcQ7aOt+SpeXIv2+AoUCrO8a68EzNaJbJccCdy3tufXyRjJCovsiBj8EqYf1
-	 tYu6fF8Y688GdmuDhTOwGAR+lKAxO9Vfg+3ekV48NOYzEi4Gm9a9fUvjyYK9+7HUdt6mI
-	 085ZOhWqKQFMOPGtc322iiP55p5wtuRV7RIAr7WAcUmOBxR4UEyXES+nLTplYkbSo7k8X
-	 3wmcJbUXYtaklHUhXnESH7YN+umWr04xwmsRkIDt090SX/ArK2leKS2FOzppKi+o8rpEE
-	 yN+6Cvr4nN6HfUyiiQs7JtdyRvojeqjG4exZQUNR4bujR/x1CWsHQqdYEnpFYg1aZQQ==
+	t=1798123100;
+	b=w6bYLCSZrP7TP5QAEuRvXaQeCaOqt6w2RVuctF0XOctM+wCPl1pqVX12P9luZRIrBIp8
+	 zBHuCDpYGMRusRN0nCKoTxL+qwczjbxzI0JVvXS868bP7NPNyNd593pd+cikqY6hos/GH
+	 agPAO9zMCoMFgHr+iOSQoGFHTBfOqC0qYK1Pi2TeF8YHLYlg4mmC6fRxHRiiRV9DkW6iC
+	 JUfFmu5clxSTwkbxbwc/BREB6Vb4d7NagEiW6EVldPfKrOhwnKwUjBaKf9Y3b+WrnXnoP
+	 o1/0NeAeznGU/NZ7IV647B5CZkSMrh45HFiffQTBZAZZc1B7f1Zxu1uCb0fXVDe3bIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122654;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=8Gj1VYfRxKaXGbXNCYHTUSdCUrP8Oms0eOxNGW4x2Yk=;
-	b=eEeZGbq7X8a9u2hIM7oUyN6bAeWIfj5z9dy98yXCGOlVvDzKbRRBoP7az5nZLXqHMgcL
-	 yxGM3rpSRRTo4phCceyvVnp7HJRLgnW5GsAamn4OhxlopZMOWZ+Pr4BJRI8MAWrhxTsVb
-	 9F7q+40dC8Z4mTDpHzI8YfkY9LcPZHNjpUw/G4mNly4P+A01LPthWr+WTQOjqLUbXpZfu
-	 gVUrwGfqq8ay0ZHfp+FO6bimkSVuXXbgogzykMj3YS/WHdtHmbS+0PVBY6w6b/Oz4XBmQ
-	 1gE1b9Ic8zKc/howi1O9XU+lNZpt2OMEcAQeIgvXVXmqfnX7zsgvj2jaUK2sfPHTMaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123100;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=8CZVvobQF3f6bsUGPPt8hoW4BqODPyebSSZeUQ3sfGE=;
+	b=Gvcj7u2A5SqfGrNaNIPVvIc+WvBrQAuRsmaSwNHwaahC1MqIvJOlfDaCMs0bsy/kVrc8
+	 HuM4dTJfHkatmvPWIrX9O3ow6LXUfTv8LzzJverW2sU7ziXCWY3+OHfaWhGEDN5kXK5xL
+	 SqT5BtUYXst6BPZFr7R8kxpWOgnSbOUU/62g6Tv+iYFr5+0l5m3ZdSYB8s6SkJNa9kdQH
+	 0T5UTROwPOcsqgwIMv3plk7K2/MjEuLY0Wedbh0blQZnpVYXxynd7qkXifFmLtLHylkL4
+	 SVdUySFlx5uYb2NVuWIDTQ/XdDwO4NRveKMXButUx+64Uf3uXGsD9sA0WXZLxlKdd3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=JzoAWQmx;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=VsuBvJjD;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A007606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 14:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A007606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0606606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 14:38:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0606606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=JzoAWQmx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=8Gj1VYfRxKaXGbXNCYHTUSdCUrP8Oms0eOxNGW4x2Yk=; b=JzoAWQmxM54uuJpHpsdSi87suz
-	5VBYDBECAEPvTq1P72fsM3bbC/q616LasGoMOZ7pzoXaKNECxKWuHv21uPJdnbp/+uvP41sWPacPr
-	On07XhOw+kweoUQkVw6hD8kl8ZBnGwm/wFpBfXI9IbWdz59hXfCR2J8l65RsgEZyi/Iw=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgjqC-006v2e-0r; Thu, 24 Dec 2026 15:30:48 +0100
-Date: Thu, 24 Dec 2026 15:30:48 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Roi Levi <roeilev321_@outlook.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] ethernet: enc28j60: don't read/write ethernet FCS as
- skb data
-Message-ID: <7a14943a-5781-41e5-b57d-73d3331d0f6d@lunn.ch>
-References: <LV4PPF63A47B47AB88F09B6F905CE82DFC1DD26A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=VsuBvJjD
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=8CZVvobQF3f6bsUGPPt8hoW4BqODPyebSSZeUQ3sfGE=; b=VsuBvJjD/86F5eRC+gf/rHFXvn
+	0bwqzorX9bP/UaiIk7N1iyNb9MTOSZJmxDNGxsJUlfGtUHZbz8sNj3g1vOiE3w/qEOMbOye4xEj/O
+	KnxQcCVecKuSVXpJ1X+ZOnekWp6YVzUWG4vYPJbidY4y7aQuU0ODmc7M/9ZzBrahM3YkvbNvvYsjN
+	AcAEBvGBiWCMkeXeT3iCnwSIi0WYuAjF9rNFDtufEkuW76qqwuXFk036fOPMdGX1+gZhAEFl5Pfkx
+	ZpelSJbvyz3sNjGm31eFHXleEjVHV6CPaRZGpwHUwYDepFk9D6nvlj4/PVDfogSft1U6iuWGNU4fd
+	ryHX5KqQ==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ Shawn Lin <shawn.lin@rock-chips.com>
+Cc: linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ Marius Dinu <marius@psihoexpert.ro>, Coia Prant <coiaprant@gmail.com>,
+ Eric Dumazet <edumazet@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ Shawn Lin <shawn.lin@rock-chips.com>
+Subject:
+ Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+Date: Thu, 24 Dec 2026 15:38:19 +0100
+Message-ID: <5ljOGcDtQRqnzBeiimrIVQ@sntech.de>
+In-Reply-To: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,28 +65,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <LV4PPF63A47B47AB88F09B6F905CE82DFC1DD26A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Thu, Dec 24, 2026 at 03:38:13PM +0200, Roi Levi wrote:
-> enc28j60_hw_rx() prepares a packet for netif_rx(). To determine the length
-> of the packet it reads the Receive Status Vector of the packet received by
-> the hardware. After the packet length is read and saved in len, the path
-> calls netdev_alloc_skb() to allocate len(gth) size of packet.
-> 
-> However, according to the data sheet, the length field inside the rsv
-> includes the CRC/FCS fields of the packet. It doesn't need to be included
-> as part of the packet length forwarded to the network stack.
-> 
-> enc28j60_mem_read() is called with skb_put(skb, len) which reads len size
-> and puts the CRC as part of the data of the packet.
-> 
-> Note that I've put the subtraction of the len variable only after the
-> various validations of the packet, as MAX_FRAMELEN is set to MAMXFLL which
-> does include the CRC/FCS in its calculation.
+Am Donnerstag, 24. Dezember 2026, 12:27:37 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Shawn Lin:
+> PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+> DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+> enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+> PM_GENERIC_DOMAINS_OF.
+>=20
+> RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
+> HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
+> PSCI. All devices with power-domains then fail to attach to a domain and
+> fail probe when CONFIG_MODULES=3Dn:
+>=20
+>   rockchip-rga ff920000.rga: ignoring dependency for device,
+>   assuming no driver
+>   ...
+>   panfrost ffa30000.gpu: ignoring dependency for device,
+>   assuming no driver
+>=20
+> Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
+> driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returning
+> -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
+> dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
+> ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requires.
+>=20
+> On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds the
+> glue driver, but it no longer forces genpd on. If the XPCS device is never
+> instantiated the driver simply never probes; if it is probed without genp=
+d,
+> dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
+>=20
+> Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue d=
+river")
+> Reported-by: Marius Dinu <marius@psihoexpert.ro>
+> Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+>=20
+> ---
+>=20
+> Changes in v2:
+> - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instead =
+of
+>   adding a Kconfig dependency, a conditional select and an xpcs_rk_create=
+()
+>   stub.
+>=20
+>  drivers/net/pcs/Kconfig | 1 -
+>  1 file changed, 1 deletion(-)
+>=20
+> diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> index 108d47257bee..19ae5af2335a 100644
+> --- a/drivers/net/pcs/Kconfig
+> +++ b/drivers/net/pcs/Kconfig
+> @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+>  	tristate "Rockchip XPCS controller support"
+>  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+>  	select GENERIC_PHY
+> -	select PM_GENERIC_DOMAINS if PM
+>  	help
+>  	  Support for XPCS controller on Rockchip RK356x SoC.
 
-Does the FCS cause any problems? Tools like tcpdump can look at it, if
-its exists, validate it etc.
+hmm, I'd disagree with the solution I guess.
 
-    Andrew
+RK3288 also has power-domains, which I guess are currently broken due
+to the HAVE_ARM_SMCCC_DISCOVERY thing there?
+(same for rk3188, rk3066, etc)
+
+Disabling PM_GENERIC_DOMAINS is just hacking around the actual issue
+that the arm32 power-domains are currently broken I guess?
+
+
+arm_smccc_1_1_get_conduit() has stubs for when=20
+CONFIG_HAVE_ARM_SMCCC_DISCOVERY is not enabled.
+So I guess the nicer option would be to just set=20
+drivers/pmdomain/rockchip/Kconfig to
+
+    depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64
+
+I guess, as the ARM32 SoCs do not care about the SIP call to
+trusted-firmware at all.
+
+
+Heiko
+
+
+
