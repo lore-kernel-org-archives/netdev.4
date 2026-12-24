@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100663;
-	b=auwmc+RWAhLWdMZEeHDWdRjjZVQu5fUiCtlarPZSAqgaVGvCJrR2DbzrV+QemZqJmYEV
-	 /1ZDGgV7ypNum34o4TjAMWhV4I2Xc1X0LeAlYhjdjuktdChZpRRdn8+bNFMdFYOaB9Bsa
-	 Ba62Qx6GTH5PMQzaa3VqJMazJMaYDOzyUiCvAQi/ueqifo5nUX1M+2AO+K/kDy7S+ZDpK
-	 KEFSzjt5SM34UFuWjADQn503AuvrhN1UT0sGAxTEhrDhIxrNluLRX3JukZdNgHb1HKBgP
-	 rbzqXuOr0GcsoLqP99L25NvXQZb5NhaFzKq8xGi94XopWY1sgfeEGW9wHRhjuvi5R/A==
+	t=1798100956;
+	b=PNHKxlvKmWd0nmcZPIKiag6fs8UepOK2RtFfd+FRVMPXKK9zS9m4NRhHR2k1W85juqZy
+	 gjBITvYlx27z+yApsoHFax5YAQDlq54nasMYgj7voTlZTkZL4FAk6+RZUttjr5uYRSo2p
+	 cKmnfIG2p8tFhQpGuMjuNcmXRexlXHLYXx4NUGxxkbc5KD0HEywLu2iLLCfUvBkA/8r6F
+	 RnjArq+46qghXtJcEv6Yv+yc6xdyaIJmisSF46nOhTkIFsiti+0+09AqyFUbF76BPHpKY
+	 P0zBASwejKJ2//VQ5yl8gD0GdLozGVdp7Upkf3nRij2Z8KArHdQEH75Cdrq95+pBDIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100663;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EVEYJRWz4MaOXiGLmeoFJIRZFP9tdySwQI5DjdE4UIE=;
-	b=bp+hTaFXK3ue/pSKoHM9O9PXsf2oSDLvxRfbyrbN8G0au7NOgjnBBCnAHFjW/z0NNjRc
-	 fsMDNFfroBpEvUNk9ZJ0Z1aRxvYyg7VVtefhK4gyIWmKLhyzBwHnddiX433nMqJoSW4BA
-	 6fFnwPtBXxELjaZvLaYvoP0P4xYqSnXHZpfsmuFBITI9WbZjIg86hISDuwIwH1RdEXRBF
-	 3RWcwR4h1v24g0iL3lx30fWnbaROkdQAgF9EMjnAHvQrwiZZ7nYLEUM/HiXYprgkXYxY9
-	 rhJ6qfQWuyUWkIus/9974qyLfPMrv25Hpole6AOa5AptJkGkSfTtzNcsHPtq/vmpcpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100956;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=1FFU0iLrm11ESk930c134i9K64UVroJM6qwpJcQ7e/E=;
+	b=XJp5IaIGKoFovLw9V6wYARf7alDnBR98PAMGKVhbj+lkxO/DfcEVA+90hV04KqyFXHxV
+	 PV+xX+32CjnDmDQOsehCG09LIQ4EQqzUGN4k7EMQTrUBDLFVqiS+i+MSUl4QrUq4fLvop
+	 jTqK+HVuZI7ftDuGLZEFXKHxCzZ0kknUnPuKxtAznNmRrJCCijejJzy7rnrzRljjJ2eNz
+	 0YeQHDJYp+ZZN2ubZ3oV+9q0iCoX8c4bsrJsEQdIPASs7fpCHlMNDmyREmws3k2rsGTkR
+	 wiHWBscWSpFDd5CPH4GFuN4BwX1ZUe7uyqD3ubW6U3Ioh/yT6UXpulHnm1ToWHZv4eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mVHtpp0X;
-	arc=none smtp.remote-ip=91.218.175.65
-Received: from out-65.mta0.migadu.com (out-65.mta0.migadu.com [91.218.175.65])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF926606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 08:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF926606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mVHtpp0X
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7NJ35WCKH0MOPxlsBPik3QZ1Jsuhoqy7KSGNsIMMwC4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798100659; v=1; x=1798705459;
- b=mVHtpp0XgwDawWH2zZv4Kj17WathiDzHNxjDEiaI1aCNAm9lWbzHxon75ZHLAgmm06zo9jmX
- rEYIhx855nmMhodA/AxPy/WPBcmFBsPEff7Hjoig7hwwxdzQZ5PxzeuxEdcun+R7eAg2ce3b6y7
- LNvFxRQh/qXwlCYtGyo7SBxw=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d837f7c1e671fc1e;
-	Thu, 24 Dec 2026 08:24:19 +0000
-X-Mizu-Trace-ID: d837f7c1e671fc1e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <745cdd75-527e-4e19-87c9-8a9150c57860@linux.dev>
-Date: Thu, 24 Dec 2026 17:24:11 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B95606A327;
+	Thu, 24 Dec 2026 08:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B95606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-03 (Coremail) with SMTP id rQCowABn817Q1yxrzS_HAA--.7075S4;
+	Thu, 24 Dec 2026 16:29:08 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: Francois Romieu <romieu@fr.zoreil.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Hillf Danton <hdanton@sina.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH net v3] net: sis190: fix lost TX queue wakeup between xmit and
+ completion
+Date: Thu, 24 Dec 2026 08:29:04 -0000
+Message-ID: <179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,55 +55,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/2] net/sched: cbs: update all instances on link
- changes
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: victor@mojatatu.com, jhs@mojatatu.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org
-References: <20261223044948.5912-1-zhiqizhangg@gmail.com>
- <cover.1798096720.git.zhiqizhangg@gmail.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <cover.1798096720.git.zhiqizhangg@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:rQCowABn817Q1yxrzS_HAA--.7075S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxuF45Zr15tr1Uur4ktrW8JFb_yoW7JrWrpF
+	WkJa4qvr1kXanYvw4xtF47JFWaga93Gr93CrZ5C3yFyw1Ykr1Uury0kay3Wr47CFWkWay8
+	Zr45Aws7Z34DJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUm2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE
+	c7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62
+	kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2
+	z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4
+	kS14v26r1q6r43MxkIecxEwVAFwVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
+	bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
+	AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
+	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
+	IF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
+	xhVjvjDU0xZFpf9x07bIFxUUUUUU=
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-On 2026/12/24 at 16:29 Zhiqi Zhang wrote:
-> cbs_dev_notifier() currently refreshes only the first CBS instance it
-> finds on a notified device, leaving older instances with a stale cached
-> port_rate after NETDEV_UP or NETDEV_CHANGE.
-> 
-> Patch 1 fixes the notifier by walking all matching instances under RTNL.
-> It also drops cbs_list_lock, following the taprio list pattern, and keeps
-> cbs_set_port_rate() as the per-instance setter while adding a getter for
-> the notifier path that needs one link-speed query reused across several
-> instances.
-> 
-> Patch 2 adds a kselftest version of the standalone TAP reproducer. It
-> checks NETDEV_UP, NETDEV_CHANGE, and an unrelated-device control.
-> 
-> v2:
-> - Drop cbs_list_lock; cbs_init(), cbs_destroy(), and cbs_dev_notifier()
->   all run under RTNL.
-> - Keep cbs_set_port_rate() and add cbs_get_port_rate(), so cbs_change()
->   continues to use the setter and the notifier can query the rate once.
-> - Use a 12-character Fixes hash and remove the unnecessary s64 cast in
->   the debug print.
-> - Add the CBS notifier selftest as a second patch.
-> 
-> Testing:
-> - Built tools/testing/selftests/net/cbs_notifier in a Linux/aarch64 Lima
->   VM.
-> - Built net/sched/sch_cbs.o with the saved arm64 allmodconfig and W=1 in
->   a fresh O= directory.
-> - Ran cbs_notifier on the unfixed Ubuntu 6.8.0-149 kernel in that VM; both
->   NETDEV_UP and NETDEV_CHANGE subtests failed while the unrelated-device
->   controls passed, matching the regression signature.
+sis190_start_xmit() and sis190_tx_interrupt() run concurrently
+without a shared lock and coordinate TX queue stop/wake through
+tp->cur_tx, tp->dirty_tx, and the queue XOFF bit. Two defects in
+this handshake can leave the TX queue permanently stopped until
+dev_watchdog fires sis190_tx_timeout() and resets the device:
 
-Did you also run cbs_notifier on a patched net kernel to verify v2
-passes?
+1. Stale queue_stopped snapshot in sis190_tx_interrupt() (reachable
+   even under sequential consistency):
+   sis190_tx_interrupt() computes queue_stopped = (pending ==
+   NUM_TX_DESC) before reclaiming descriptors. If the ring holds
+   NUM_TX_DESC - 1 entries when sis190_tx_interrupt() starts,
+   queue_stopped is false. While the reclaim loop runs,
+   sis190_start_xmit() can submit one more frame, reach NUM_TX_DESC,
+   call netif_stop_queue(dev), re-read the still-unchanged
+   tp->dirty_tx, and leave the queue stopped. When
+   sis190_tx_interrupt() then publishes the advanced tp->dirty_tx,
+   queue_stopped is false so it skips netif_wake_queue(dev). Future
+   completions see pending < NUM_TX_DESC, so queue_stopped never
+   becomes true again.
 
-Also, for future versions, it would be helpful to include a lore link
-to the previous version alongside the changelog.
+2. Missing store-load ordering on both sides:
+   sis190_start_xmit() follows netif_stop_queue(dev) with smp_rmb()
+   before re-reading tp->dirty_tx, which does not order the XOFF
+   store before the tp->dirty_tx load on weakly ordered architectures
+   (arm64, powerpc, riscv). On the completion side, smp_wmb() after
+   publishing tp->dirty_tx does not order that store before checking
+   netif_queue_stopped(dev).
+
+Fix both sides:
+- In sis190_tx_interrupt(), remove the pre-reclaim queue_stopped
+  snapshot; after updating tp->dirty_tx, issue smp_mb() and wake the
+  queue if netif_queue_stopped(dev) and
+  (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC.
+- In sis190_start_xmit(), replace smp_rmb() after netif_stop_queue()
+  with smp_mb__after_atomic() to pair with smp_mb() in
+  sis190_tx_interrupt().
+
+Checking (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC preserves
+the guard against waking a ring that was concurrently refilled.
+
+Found by static analysis and manual code review. Verified with LKMM
+herd7 7.58 (lost-wakeup outcome changes from Sometimes to Never) and
+by cross-compiling drivers/net/ethernet/sis/sis190.o for arm64 and
+riscv64 SMP (disassembly confirms dmb ishld/dmb ishst -> dmb ish and
+fence r,r/fence w,w -> fence rw,rw on both sides). Not tested on
+real sis190 hardware. AI assistance was used for review triage and
+drafting.
+
+Fixes: 890e8d0a3ded ("[PATCH] sis190: resurrection")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+---
+Changes in v3:
+- Fix the completion side in sis190_tx_interrupt() as well: drop the
+  stale pre-reclaim queue_stopped snapshot, replace smp_wmb() with
+  smp_mb(), and re-check netif_queue_stopped(dev) and available ring
+  space after publishing tp->dirty_tx.
+- Add barrier pairing comments and full SC + weak-memory analysis.
+- Start a new thread per netdev guidelines and verify with arm64 and
+  riscv64 Kbuild builds plus LKMM herd7.
+
+Link: https://lore.kernel.org/netdev/179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn/
+Link: https://lore.kernel.org/netdev/179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn/
+
+ drivers/net/ethernet/sis/sis190.c | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
+index ed5276d49..6fcc48f18 100644
+--- a/drivers/net/ethernet/sis/sis190.c
++++ b/drivers/net/ethernet/sis/sis190.c
+@@ -688,15 +688,9 @@ static void sis190_tx_interrupt(struct net_device *dev,
+ {
+ 	struct net_device_stats *stats = &dev->stats;
+ 	u32 pending, dirty_tx = tp->dirty_tx;
+-	/*
+-	 * It would not be needed if queueing was allowed to be enabled
+-	 * again too early (hint: think preempt and unclocked smp systems).
+-	 */
+-	unsigned int queue_stopped;
+ 
+ 	smp_rmb();
+ 	pending = tp->cur_tx - dirty_tx;
+-	queue_stopped = (pending == NUM_TX_DESC);
+ 
+ 	for (; pending; pending--, dirty_tx++) {
+ 		unsigned int entry = dirty_tx % NUM_TX_DESC;
+@@ -722,8 +716,10 @@ static void sis190_tx_interrupt(struct net_device *dev,
+ 
+ 	if (tp->dirty_tx != dirty_tx) {
+ 		tp->dirty_tx = dirty_tx;
+-		smp_wmb();
+-		if (queue_stopped)
++		/* Pairs with smp_mb__after_atomic() in sis190_start_xmit(). */
++		smp_mb();
++		if (netif_queue_stopped(dev) &&
++		    (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC)
+ 			netif_wake_queue(dev);
+ 	}
+ }
+@@ -1242,7 +1238,8 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+ 	dirty_tx = tp->dirty_tx;
+ 	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+ 		netif_stop_queue(dev);
+-		smp_rmb();
++		/* Pairs with smp_mb() in sis190_tx_interrupt(). */
++		smp_mb__after_atomic();
+ 		if (dirty_tx != tp->dirty_tx)
+ 			netif_wake_queue(dev);
+ 	}
+
