@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104070;
-	b=2LdrmWZejS6Sn1Eu2lgKsbpByxjuOi1DA6DMENlvrHA4SnSWl9cMWfSRHSGsrEjkZSni
-	 q9mZCacYmVlxFHqIKNu2rwHIQJCfgr5zL1OTCbiXHbrEmle73N6/p5yTWOeRTonBxXQDO
-	 7ZsSESX9PWFN1p/KocqgsMcLs5kaGETOAiKEJr11RqV7oG5TS2VLWtIo6pSdMiXuOq34M
-	 PcPijHX1zKQ1YlN10VllJReqjnbi85ReSLe6wcUCF7/66HlWigkFaTsKp0Z9YTSGngjPp
-	 JKFu22feoqHwRNdmzhzom7p9kTp0G0T7VKSEIPzqe4Uu5vDJoFb+eAoW7qYHFnG3AXQ==
+	t=1798105052;
+	b=KFiSeqXgjEB8LF4esAC2HTNgu9a3IJNfpwKlPWgP4B1s3h/+Cm/x8w8/iYzp2Uxzvafd
+	 2rrGWkqfnWZyUcRUIy6Cb2t/YYqRLACc9/0wt+EcnwP8tREznsVZ/NkJsR2rJ1HVUq5M2
+	 +Fn18BOMGKq4/HMEXlwrAcCpvJc+zU+MByIJPU99L/vt0IhTBYfa16HUEOVf+T5IpTG9G
+	 4SipEA+aOlJ5HO2XLlMTDT581Tmi1Iq+XvmCvJnvlwBXSoF4mvA5xrpEoxv6yI3DFB7no
+	 ydu7FG29CiHb0HPF9Dhq8s9DO7At6M8ZiUyrzYx8kjtvDxF321reo4fGcEz/4n4/3ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104070;
-	h=DMARC-Filter:DKIM-Signature:References:X-Mailer:
-	 Content-Transfer-Encoding:X-Lms-Return-Path:To:Date:Message-Id:
-	 Mime-Version:In-Reply-To:X-Original-From:Content-Type:Cc:From:
-	 Subject;
-	bh=m/rqgnDurmqnsJCxXBqRMmOKYhSoTXgj3Hb59N7zBTE=;
-	b=3pj6ho8HNW/jZCPVGbMqHp29gwwVgM2+g40yRovI63Yz2pKp4fYj7UZ7ED8fMcnv969c
-	 t8XiJzLOnINV1pVJo8YB9UauA74LddVQdvg20d5aWzNtCWQccTAslkNjL0mwIcd3nhLNr
-	 m2mCVjzOHOyFO4p/cKSjad/y8c+oE+HtUpb1eucf5xINuRnm8HJSv6vcOV9y/VbimsdT7
-	 GZuRorDCmIdUoVXwDEXB906P5i90qKJ3O2+ohFGUFTQUG4oy1r1d/5jVha1TXyfwbwsLp
-	 7cTDTHcGi8NMf5fisJouZmGI2M5dtVvnybbalekYJ9X2iBrEjkoXf8AGoXlv2eUHiDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105052;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/WJgpmBdTis1FVrfIu620ReixxNyDBpYIiSDZpOH5bw=;
+	b=4iLo1EAdUJsfX2Hvan+tgimZdKxgVxcONjJQURD1/DwUkGB4GF9fniXjnaZCmOauO6W+
+	 Qys2LL73SWeyEqELnY3guN6PswvHArY737ZfTWhVIqSRjcIbcNptD7RRP9S0l30s0Nqc7
+	 Wwgtj03TNlG9mPlBGknAOdiWO49DUbEvT0AnBv2VXGheLdN69QyR7uGz1rEcRZvNdVypI
+	 OR+DA2g8Ud7Dj/GkuR6ipqauexoYnadDPLp8Ualhm3G2TFtpBNeXKzeScK3lqWAdINELy
+	 AM8PhPtlVKvwS3CCB8eLaRlztt+2g6q5Dpu/PMy14fgVZAAUoiBXIH032HB8AW/xEyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EpdoOIXX;
-	arc=none smtp.remote-ip=209.127.231.113
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C8F606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 09:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EpdoOIXX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798104065; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=m/rqgnDurmqnsJCxXBqRMmOKYhSoTXgj3Hb59N7zBTE=;
- b=EpdoOIXXY48WwEgO8vS+8GnZ/GEuqpM/aHSFoo2n4N0Bi3Icn0m0EVrn2wpEjFZUb3tfUD
- ESJePRW/ZqEb8E9wvOuUHboYNmYJWkg02o3whzWCsTMrSOqxxtYOXLIflLR9V6u3BltYWh
- QDwTm2KOXdJaHHDzAm8PUUJ3VLCoD/fPEr1vXuUPhpbbzZTqqPTPKvK035jcels9Sjs32C
- 1H9Cvx2BHdR9nd3qoJxUQKjL8YKVYPFGjN+Xwa+u4q5SkpFE2rR7Tq8evZHbNIJyMIUpMa
- GILbRMLyx3PNXgKxwG/+wxltDw1UNdzY+elrltNcup+Hs2xSpenuoJ/82WG5aA==
-References: <20261224091848.37556-1-wangliang.w@bytedance.com>
-X-Mailer: git-send-email 2.50.1
-Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b2ce400+fd4d4e+vger.kernel.org+wangliang.w@bytedance.com>
-To: "Zhefu Peng" <ilskdw@gmail.com>
-Date: Thu, 24 Dec 2026 17:20:49 +0800
-Message-Id: <20261224092049.38758-1-wangliang.w@bytedance.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EDE606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 09:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EDE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 9de212c0ff7d11f19a56ed5b684f684d-20261224
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:6bd9195e-8465-4fba-b7f2-2ff37098911e,IP:15,
+	URL:25,TC:0,Content:-25,EDM:0,RT:8,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:23
+X-CID-INFO: VERSION:1.3.19,REQID:6bd9195e-8465-4fba-b7f2-2ff37098911e,IP:15,UR
+	L:25,TC:0,Content:-25,EDM:0,RT:8,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:23
+X-CID-META: VersionHash:7db8b62,CLOUDID:e6ea46af7a53ebbc5daffbc91ecbf7bd,BulkI
+	D:261224173725XST2VH6W,BulkQuantity:0,SF:17|19|66|78|102|127|153|865|898,T
+	C:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:11|82|1,File:nil,RT:nil,Bulk:nil
+	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
+	0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULN,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 9de212c0ff7d11f19a56ed5b684f684d-20261224
+X-User: zhangminghui01@kylinos.cn
+Received: from zmh-y9000p [(116.128.244.171)] by mailgw.kylinos.cn
+	(envelope-from <zhangminghui01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 185059952; Thu, 24 Dec 2026 17:37:21 +0800
+From: Minghui Zhang <zhangminghui01@kylinos.cn>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net] tcp_cubic: validate runtime beta changes
+Date: Thu, 24 Dec 2026 17:36:47 +0800
+Message-ID: <20261224093647.671557-1-zhangminghui01@kylinos.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,400 +75,112 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <20261224091848.37556-1-wangliang.w@bytedance.com>
-X-Original-From: Wang Liang <wangliang.w@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: <netdev@vger.kernel.org>, <andrew+netdev@lunn.ch>, <davem@davemloft.net>, 
-	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>, 
-	<horms@kernel.org>, <kuniyu@google.com>, 
-	<mschiffer@universe-factory.net>, <nicolas.dichtel@6wind.com>, 
-	<willemb@google.com>, <shuah@kernel.org>, 
-	<linux-kselftest@vger.kernel.org>, <idosch@nvidia.com>, 
-	"wangliang . w" <wangliang.w@bytedance.com>
-From: "Wang Liang" <wangliang.w@bytedance.com>
-Subject: [PATCH net] selftests: net: expand VXLAN snoop migration coverage
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: wangliang.w <wangliang.w@bytedance.com>
+cubictcp_register() checks beta at module init. But beta is still a
+writable module parameter. After init, root can write an invalid value
+through sysfs. cubictcp_recalc_ssthresh() then uses it directly.
 
-Extend test_vxlan_snoop_move.sh on top of Zhefu Peng's v9 VXLAN migration
-series. Keep its existing route-cache, global-to-link-local and pinned-via
-cases, and add migration of the same link-local VTEP address between two
-lower interfaces in both directions.
+If beta is negative, it is converted to unsigned in the multiply and
+ssthresh becomes very large. If beta is 1024 or larger, ssthresh can be
+equal to or larger than cwnd, so packet loss may not reduce the window.
 
-Monitor FDB notifications after traffic settles, using a separate marker
-entry to prove the monitor has subscribed before checking for unwanted
-updates. Exercise concurrent global/link-local snoops and verify that the
-final remote and scope interface reflect the last sender. This checks
-snoop writer state; it does not claim to close the separate concurrent TX
-route-cache refill window proposed for a net-next follow-up.
+Keep the parameter writable because it is already part of the module
+interface. Add a module_param_cb() setter and check the same 0..1023
+range as init. Use READ_ONCE() and WRITE_ONCE() so a loss event sees one
+beta value and does not race with a sysfs write.
 
-Select the cached-route test's CPU from the intersection of the process's
-allowed and online CPUs and check usable affinity. Preserve SKIP if that
-CPU becomes unavailable. Skip IPv6 cases when IPv6 is unavailable while
-retaining the existing namespace-setup skip policy and both DAD settings.
-Other cases still run when taskset is absent.
-
-The additions were requested in the v9 collaboration discussion. LLM
-assistance was used to implement the shell changes, run validation and
-prepare this description. Inputs were the v9 series, the review findings,
-and the existing networking selftest helpers.
-
-Validated on the declared v9 networking baseline with both v9 patches.
-The original four cases pass, and the enhanced eight checks pass in
-normal, restricted-affinity, offline-CPU and inherited-DAD guests.
-Unavailable namespaces or IPv6 skip correctly; missing taskset skips
-only the cached-route case. The matching unpatched control fails the
-three original bug cases and all three added behavioral cases.
-Shellcheck, syntax checks and checkpatch pass.
-
-Signed-off-by: wangliang.w <wangliang.w@bytedance.com>
+Fixes: 6b3d626321c1 ("[TCP]: TCP cubic v2.2")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260930100937.206377-1-jiayuan.chen%40linux.dev
+Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
 ---
-Applies on top of Zhefu Peng's two-patch VXLAN v9 series:
-https://lore.kernel.org/netdev/20261223040634.68930-1-ilskdw@gmail.com/
+I tested this on x86-64 with QEMU/KVM. The baseline and patched kernels
+used the same config.
 
-The same-remote pinned-via semantics of v9 are retained. The separate
-TX cache-lifetime follow-up is not part of this test contribution.
+ * Values from 0 to 1023 work. Existing hex and octal input also still
+   work. Bad values (-1, 1024, INT_MIN, INT_MAX) return -EINVAL and the
+   old value stays.
+ * In an 8 second TCP test with netem loss, the baseline accepted
+   beta=-1. The max cwnd was 4193280, ssthresh was 4194303, and there
+   were 30911 retransmissions. The patched kernel rejected the write
+   and kept beta=717. The max cwnd was 20, ssthresh was 18, and there
+   were 391 retransmissions. I ran two more pairs and saw the same
+   pattern.
+ * With CONFIG_KCSAN_STRICT, the baseline reported the
+   cubictcp_recalc_ssthresh()/kstrtoint() data race twice. The patched
+   kernel had no tcp_cubic data race in three runs. Each run did more
+   than 82000 sysfs writes while TCP traffic was running.
+ * Bad boot parameters are rejected and cubic still works. Valid boot
+   parameters stay.
 
- .../selftests/net/test_vxlan_snoop_move.sh    | 276 +++++++++++++++++-
- 1 file changed, 270 insertions(+), 6 deletions(-)
+checkpatch.pl --strict is clean. make W=1 net/ipv4/tcp_cubic.o passed.
 
-diff --git a/tools/testing/selftests/net/test_vxlan_snoop_move.sh b/tools/testing/selftests/net/test_vxlan_snoop_move.sh
-index c424e6788cf4..b8fee9fd6d67 100755
---- a/tools/testing/selftests/net/test_vxlan_snoop_move.sh
-+++ b/tools/testing/selftests/net/test_vxlan_snoop_move.sh
-@@ -22,9 +22,14 @@ ALL_TESTS="
- 	test_move_to_link_local
- 	test_same_remote_keeps_via
- 	test_static_via_accepts_remote
-+	test_move_link_local_interface
-+	test_settled_snoop_notifications
-+	test_concurrent_snoop_writers
- "
+ net/ipv4/tcp_cubic.c | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/net/ipv4/tcp_cubic.c b/net/ipv4/tcp_cubic.c
+index a88e4bf86150..2ea21e7ec955 100644
+--- a/net/ipv4/tcp_cubic.c
++++ b/net/ipv4/tcp_cubic.c
+@@ -61,11 +61,32 @@ static u32 cube_rtt_scale __read_mostly;
+ static u32 beta_scale __read_mostly;
+ static u64 cube_factor __read_mostly;
  
- MAC=02:00:c0:a8:00:0a
-+EX_MAC=02:00:c0:a8:00:01
-+sw="" ex="" a="" r="" b=""
- 
- ping_ns()
++static int beta_param_set(const char *val, const struct kernel_param *kp)
++{
++	int new_beta;
++	int err;
++
++	err = kstrtoint(val, 0, &new_beta);
++	if (err)
++		return err;
++
++	if (new_beta < 0 || new_beta >= BICTCP_BETA_SCALE)
++		return -EINVAL;
++
++	WRITE_ONCE(beta, new_beta);
++	return 0;
++}
++
++static const struct kernel_param_ops beta_param_ops = {
++	.set = beta_param_set,
++	.get = param_get_int,
++};
++
+ /* Note parameters that are used for precomputing scale factors are read-only */
+ module_param(fast_convergence, int, 0644);
+ MODULE_PARM_DESC(fast_convergence, "turn on/off fast convergence");
+-module_param(beta, int, 0644);
+-MODULE_PARM_DESC(beta, "beta for multiplicative increase");
++module_param_cb(beta, &beta_param_ops, &beta, 0644);
++MODULE_PARM_DESC(beta, "beta for multiplicative decrease (0..1023)");
+ module_param(initial_ssthresh, int, 0644);
+ MODULE_PARM_DESC(initial_ssthresh, "initial value of slow start threshold");
+ module_param(bic_scale, int, 0444);
+@@ -339,17 +360,19 @@ __bpf_kfunc static u32 cubictcp_recalc_ssthresh(struct sock *sk)
  {
-@@ -37,8 +42,12 @@ ping_pinned()
- {
- 	local ns=$1; shift
+ 	const struct tcp_sock *tp = tcp_sk(sk);
+ 	struct bictcp *ca = inet_csk_ca(sk);
++	int beta_val = READ_ONCE(beta);
  
--	taskset -c "$CPU" ip netns exec "$ns" ping -c 3 -W 1 -i 0.2 "$@" \
--		&> /dev/null
-+	if taskset -c "$CPU" ip netns exec "$ns" ping -c 3 -W 1 -i 0.2 "$@" \
-+		&> /dev/null; then
-+		return 0
-+	fi
-+	taskset -c "$CPU" true &> /dev/null || return "$ksft_skip"
-+	return 1
+ 	ca->epoch_start = 0;	/* end of epoch */
+ 
+ 	/* Wmax and fast convergence */
+ 	if (tcp_snd_cwnd(tp) < ca->last_max_cwnd && fast_convergence)
+-		ca->last_max_cwnd = (tcp_snd_cwnd(tp) * (BICTCP_BETA_SCALE + beta))
++		ca->last_max_cwnd = (tcp_snd_cwnd(tp) *
++				    (BICTCP_BETA_SCALE + beta_val))
+ 			/ (2 * BICTCP_BETA_SCALE);
+ 	else
+ 		ca->last_max_cwnd = tcp_snd_cwnd(tp);
+ 
+-	return max((tcp_snd_cwnd(tp) * beta) / BICTCP_BETA_SCALE, 2U);
++	return max((tcp_snd_cwnd(tp) * beta_val) / BICTCP_BETA_SCALE, 2U);
  }
  
- add_sw_port()
-@@ -55,6 +64,7 @@ add_sw_port()
- test_move_behind_router()
- {
- 	local name="IPv4 move to a remote behind a router"
-+	local status
- 
- 	RET=0
- 
-@@ -102,7 +112,12 @@ test_move_behind_router()
- 	ip -n "$a" link set vx0 up
- 
- 	ping_pinned "$ex" 192.168.0.10
--	check_err $? "ping before the move failed"
-+	status=$?
-+	if ((status == ksft_skip)); then
-+		log_test_skip "$name"
-+		return
-+	fi
-+	check_err "$status" "ping before the move failed"
- 
- 	ip -n "$a" link set vx0 down
- 	ip -n "$b" link set vx0 up
-@@ -112,7 +127,12 @@ test_move_behind_router()
- 	check_err $? "fdb entry did not move to the new remote"
- 
- 	ping_pinned "$ex" 192.168.0.10
--	check_err $? "ping after the move failed"
-+	status=$?
-+	if ((status == ksft_skip)); then
-+		log_test_skip "$name"
-+		return
-+	fi
-+	check_err "$status" "ping after the move failed"
- 
- 	log_test "$name"
- }
-@@ -130,6 +150,11 @@ test_move_to_link_local()
- 	fi
- 	defer cleanup_ns "$sw" "$ex" "$a" "$b"
- 
-+	if ! ipv6_available "$ex"; then
-+		log_test_skip "$name"
-+		return
-+	fi
-+
- 	for ns in "$sw" "$ex" "$a" "$b"; do
- 		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.accept_dad=0
- 		ip netns exec "$ns" sysctl -wq \
-@@ -230,13 +255,252 @@ test_static_via_accepts_remote()
- 		"Traffic from the remote of a static via entry is accepted"
- }
- 
-+
-+ipv6_available()
-+{
-+	local ns=$1; shift
-+
-+	ip netns exec "$ns" test -e /proc/sys/net/ipv6/conf/all/disable_ipv6 &&
-+		[[ $(ip netns exec "$ns" sysctl -n net.ipv6.conf.all.disable_ipv6) == 0 ]]
-+}
-+
-+setup_scoped_remotes()
-+{
-+	local global_a=${1:-0}
-+	local ns
-+
-+	setup_ns ex a b || return "$ksft_skip"
-+	defer cleanup_ns "$ex" "$a" "$b"
-+	ipv6_available "$ex" || return "$ksft_skip"
-+
-+	for ns in "$ex" "$a" "$b"; do
-+		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.accept_dad=0 \
-+			net.ipv6.conf.default.accept_dad=0 || return 1
-+	done
-+	ip link add e0 netns "$ex" type veth peer name a0 netns "$a" || return 1
-+	ip link add e1 netns "$ex" type veth peer name b0 netns "$b" || return 1
-+	ip -n "$ex" link set e0 up || return 1
-+	ip -n "$ex" link set e1 up || return 1
-+	ip -n "$a" link set a0 up || return 1
-+	ip -n "$b" link set b0 up || return 1
-+	ip -n "$ex" addr add 2001:db8:7::1/64 dev e0 nodad || return 1
-+	ip -n "$a" addr add 2001:db8:7::2/64 dev a0 nodad || return 1
-+	ip -n "$ex" addr add fe80::1/64 dev e0 nodad || return 1
-+	ip -n "$ex" addr add fe80::1/64 dev e1 nodad || return 1
-+	ip -n "$a" addr add fe80::2/64 dev a0 nodad || return 1
-+	ip -n "$b" addr add fe80::2/64 dev b0 nodad || return 1
-+
-+	ip -n "$ex" link add vx0 address "$EX_MAC" type vxlan id 42 \
-+		dstport 4789 local 2001:db8:7::1 learning || return 1
-+	bridge -n "$ex" fdb add "$MAC" dev vx0 dst fe80::2 \
-+		via e0 dynamic || return 1
-+	ip -n "$ex" addr add 192.0.2.1/24 dev vx0 || return 1
-+	ip netns exec "$ex" sysctl -wq net.ipv6.conf.vx0.disable_ipv6=1 || return 1
-+	ip -n "$ex" link set vx0 up || return 1
-+	ip -n "$ex" neigh replace 192.0.2.10 lladdr "$MAC" \
-+		dev vx0 nud permanent || return 1
-+
-+	if ((global_a)); then
-+		ip -n "$a" link add vx0 address "$MAC" type vxlan id 42 \
-+			dstport 4789 local 2001:db8:7::2 remote 2001:db8:7::1 \
-+			nolearning || return 1
-+	else
-+		ip -n "$a" link add vx0 address "$MAC" type vxlan id 42 \
-+			dstport 4789 local fe80::2 remote fe80::1 dev a0 \
-+			nolearning || return 1
-+	fi
-+	ip -n "$b" link add vx0 address "$MAC" type vxlan id 42 \
-+		dstport 4789 local fe80::2 remote fe80::1 dev b0 \
-+		nolearning || return 1
-+	for ns in "$a" "$b"; do
-+		ip -n "$ns" addr add 192.0.2.10/24 dev vx0 || return 1
-+		# Inner IPv6 control traffic must not move the shared test MAC.
-+		ip netns exec "$ns" sysctl -wq \
-+			net.ipv6.conf.vx0.disable_ipv6=1 || return 1
-+		ip -n "$ns" link set vx0 up || return 1
-+		ip -n "$ns" neigh replace 192.0.2.1 lladdr "$EX_MAC" \
-+			dev vx0 nud permanent || return 1
-+	done
-+}
-+
-+check_scoped_setup()
-+{
-+	local status=$1; shift
-+	local name=$1; shift
-+
-+	if ((status == ksft_skip)); then
-+		log_test_skip "$name"
-+		return 1
-+	fi
-+	check_err "$status" "scoped topology setup failed"
-+	if ((RET)); then
-+		log_test "$name"
-+		return 1
-+	fi
-+}
-+
-+check_scoped_fdb()
-+{
-+	local addr=$1; shift
-+	local dev=$1; shift
-+
-+	bridge -n "$ex" fdb show dev vx0 | grep -q "$MAC dst $addr via $dev "
-+}
-+
-+test_move_link_local_interface()
-+{
-+	local name="IPv6 link-local MAC move between lower interfaces"
-+
-+	RET=0
-+	setup_scoped_remotes
-+	check_scoped_setup $? "$name" || return
-+	ip -n "$b" link set vx0 down
-+	check_err $? "could not disable the second VTEP"
-+	ping_ns "$a" 192.0.2.1
-+	check_err $? "ping from the first VTEP failed"
-+	check_scoped_fdb fe80::2 e0
-+	check_err $? "first link-local interface not learned"
-+	ping_ns "$ex" 192.0.2.10
-+	check_err $? "ping to the first VTEP failed"
-+
-+	ip -n "$a" link set vx0 down
-+	ip -n "$b" link set vx0 up
-+	ping_ns "$b" 192.0.2.1
-+	check_err $? "ping from the second VTEP failed"
-+	check_scoped_fdb fe80::2 e1
-+	check_err $? "unchanged address did not move to the second interface"
-+	ping_ns "$ex" 192.0.2.10
-+	check_err $? "ping to the second VTEP failed"
-+
-+	ip -n "$b" link set vx0 down
-+	ip -n "$a" link set vx0 up
-+	ping_ns "$a" 192.0.2.1
-+	check_err $? "ping after returning to the first VTEP failed"
-+	check_scoped_fdb fe80::2 e0
-+	check_err $? "link-local interface did not move back"
-+	ping_ns "$ex" 192.0.2.10
-+	check_err $? "ping after moving back failed"
-+	log_test "$name"
-+}
-+
-+stop_monitor()
-+{
-+	local pid=$1; shift
-+
-+	kill "$pid" 2> /dev/null || true
-+	wait "$pid" 2> /dev/null || true
-+}
-+
-+monitor_ready()
-+{
-+	local output=$1; shift
-+	local marker=02:00:c0:a8:00:bb
-+
-+	bridge -n "$ex" fdb replace "$marker" dev vx0 dst 10.0.1.2 \
-+		static || return 1
-+	bridge -n "$ex" fdb del "$marker" dev vx0 dst 10.0.1.2 || return 1
-+	grep -q "$marker" "$output"
-+}
-+
-+test_settled_snoop_notifications()
-+{
-+	local name="Settled remote produces no further FDB notifications"
-+	local output pid status
-+
-+	RET=0
-+	check_command stdbuf || return
-+	same_remote_via dynamic "Settled remote setup"
-+	status=$?
-+	if ((status == ksft_skip)); then
-+		log_test_skip "$name"
-+		return
-+	fi
-+	((RET == 0)) || return
-+	output=$(mktemp) || {
-+		check_err 1 "could not create the monitor output"
-+		log_test "$name"
-+		return
-+	}
-+	defer rm -f "$output"
-+	stdbuf -oL bridge -n "$ex" monitor fdb > "$output" 2>&1 &
-+	pid=$!
-+	defer stop_monitor "$pid"
-+	if ! busywait "$BUSYWAIT_TIMEOUT" monitor_ready "$output"; then
-+		check_err 1 "FDB monitor did not receive its readiness probe"
-+		log_test "$name"
-+		return
-+	fi
-+	ping_ns "$a" 192.168.0.1
-+	check_err $? "ping from the settled remote failed"
-+	sleep 0.1
-+	grep -q "$MAC" "$output"
-+	check_fail $? "settled remote triggered another FDB notification"
-+	log_test "$name"
-+}
-+
-+test_concurrent_snoop_writers()
-+{
-+	local name="Concurrent snoops settle on the last remote and interface"
-+	local first_pid second_pid
-+
-+	RET=0
-+	setup_scoped_remotes 1
-+	check_scoped_setup $? "$name" || return
-+	# Loss while the MAC moves is allowed. This case checks writer state,
-+	# not the separately discussed concurrent TX route-cache refill race.
-+	ip netns exec "$a" ping -c 30 -i 0.02 -W 1 192.0.2.1 \
-+		&> /dev/null &
-+	first_pid=$!
-+	ip netns exec "$b" ping -c 30 -i 0.02 -W 1 192.0.2.1 \
-+		&> /dev/null &
-+	second_pid=$!
-+	wait "$first_pid" || true
-+	wait "$second_pid" || true
-+	ip netns exec "$b" ping -c 1 -W 1 192.0.2.1 &> /dev/null || true
-+	check_scoped_fdb fe80::2 e1
-+	check_err $? "final link-local remote/interface was not learned"
-+	ip -n "$b" link set vx0 down
-+	ip netns exec "$a" ping -c 1 -W 1 192.0.2.1 &> /dev/null || true
-+	bridge -n "$ex" fdb show dev vx0 | grep -q "$MAC dst 2001:db8:7::2 "
-+	check_err $? "final global remote was not learned"
-+	bridge -n "$ex" fdb show dev vx0 | grep "$MAC " | grep -q ' via '
-+	check_fail $? "global migration retained the old scoped interface"
-+	log_test "$name"
-+}
-+
- cleanup()
- {
- 	defer_scopes_cleanup
- }
- 
--CPU=$(awk '/^Cpus_allowed_list:/ { print $2 }' /proc/self/status)
--CPU=${CPU%%[-,]*}
-+select_cpu()
-+{
-+	local allowed online range cpu first last
-+	local online_range online_first online_last
-+
-+	command -v taskset > /dev/null || return 1
-+	allowed=$(awk '/^Cpus_allowed_list:/ { print $2 }' /proc/self/status)
-+	online=$(cat /sys/devices/system/cpu/online) || return 1
-+	for range in ${allowed//,/ }; do
-+		first=${range%-*}
-+		last=${range#*-}
-+		for ((cpu = first; cpu <= last; cpu++)); do
-+			for online_range in ${online//,/ }; do
-+				online_first=${online_range%-*}
-+				online_last=${online_range#*-}
-+				if ((cpu < online_first || cpu > online_last)); then
-+					continue
-+				fi
-+				taskset -c "$cpu" true &> /dev/null || continue
-+				echo "$cpu"
-+				return 0
-+			done
-+		done
-+	done
-+	return 1
-+}
-+
-+CPU=$(select_cpu) || CPU=
- 
- trap cleanup EXIT
- tests_run
+ __bpf_kfunc static void cubictcp_state(struct sock *sk, u8 new_state)
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
+
