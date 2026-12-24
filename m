@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097910;
-	b=g0AvtTET/aqQtbIlHieATEvsM33pA1Kc/ILj9EAEdYrY7Di0Q1dOKBDXevjVcDCMMEEd
-	 yn3+IZoplJxoHmFBdrRRNbjUQAwyYxD4HumhPZJnrcWOfVJYVBx7iQZqiCKX2f7F6wfud
-	 p8ZzsNw5hecorCWaHEUJMOKvSPSNnjxgPpbf+xjtne6XoE8dlrmKZ+k8KCqGv8kbzbzjg
-	 UuA5zNsudziJ4ZvmRv/mjTpTF1SNmXDChwhqS/kmKQ6bbTv5szpegd6P2LMY6fldsOU6R
-	 LRERUY78Q/pP6+MQZTJdA1DqU3thfzREXOeZ6eYOHs2uU+Dp3EN1EGgla+3UI/kxxdg==
+	t=1798098390;
+	b=lnhT1ix+uee2eb31SC8GhtKohPGvPGxW6hnzFGGM6+McIUJKO2QSQZF7psrO2akHGn8X
+	 4+QR+SRbE4LxXK/WTtYssfDeKA4h62/2rKqgYVIbcIXse/C10wlF0VmjUi0xmkmH46cRw
+	 Bc/ENoZZ5psyjr7xQoHcsOg+spJPbdM8a5Ad4/YNGGAbz4mYySCx2lTgTh4ZpBPUG/E+T
+	 YgCRF3W+SoReqZ1xw8GPuOdL2KUNibRGVQF4h4aHLaF2PoqI4JJcnzKOhiXQ6ZJdNDKXE
+	 UH0ucd8UAhWKQMJxIq3wVEQPR2QRFRuzqhib3OLI/PwogWcc8ImdALkZC/2Oz0Jx2Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:X-Mailer:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hB8tuvMeXx6C6mSxkhqD8V8l4GPotpKmvIg5SVjvV0Y=;
-	b=C9rSBsBedkxTgOjygjiqEYBtsVVvB07fJbQnBKk4IbmBoy5x9bCLb0SBt9bZOKvOq5eJ
-	 3Gp6ZvFr1tujVz3McXz8SZLDiRP8+cregbCrwAg8NCaDF7Z30cF6f3Yx5MlAGuf7hq0Jr
-	 cuRImmtVvexv3P76VQosW57Jv5sKc+Byn0UdoGmp7H+Sd1XXPP6DnblvL4LbtkcBocZ+x
-	 gZQBxfxjElP5CGsrIsiGlygiZ6FqRPnDHrIiwyzzzSd7dKMeNqAkx05yRdRxNyu3w8LcO
-	 1y816skEAAQcPRpTFgK03F4nvaXXS1NcBl5NrDnQUcQS1wCYvTRclKnjrx1fJaGwNKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098390;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=eV1zKnHdBPDb4TFT1kZgZFmAvGqqDaMz1DUSpO0AGFo=;
+	b=5Ri8KiQIMU1f+8IkU5N9IQEfKCqxT//mLCNbFeetfbtdpmvItXp181+lapgnZfyI3P2D
+	 UZpTMarvHC0A5IFuRjUgSEqozzyfSVXxA/O1NZXTPc1jrvWoIQfj3NxRRy5MkgUy5X01J
+	 1NPbS356xxNhJdqnTl/oezmP1GPG9ZFfdjOLJHfXQMRMJUJyqz572sTX5O//5DhFBRNIV
+	 IHMbx60MChiDvZR3L4miEboRJWYoSl9pZhv/y0W9I7/PhSzOPTzuRXacB15x1EGyT7CMO
+	 xt5X3Ich6ys2HWaJqqCc0zdzLMewZW5d+hl2qF0YN9piASgFqQLxZubRUiq8BfylqdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLpACUWi;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0+aS+7Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7AB606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:38:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE7AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA53606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLpACUWi
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbeab7f0c3so646646a91.1
-        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:38:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798097909; x=1798702709; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hB8tuvMeXx6C6mSxkhqD8V8l4GPotpKmvIg5SVjvV0Y=;
-        b=QLpACUWiCveRHfn4agohpVNLDIlaiuMV2/FxC7ZMb1P6uWBHMhuCX4LE52ztNWpw9S
-         wQ2cbdwDFYywgMs/E2BHY1TE6C9aKJ1aiDoLCrwDatIrp/cxOxdCU/KLEltrbkri970v
-         LOiY0M4titoLif6Wt2e+8TMshs/rG7RiY87CFVNPMAZhUZMESNiuOcQLDra6UGOf26ty
-         tmmRFNFN8Tb+whUWLV8XxRolsE8OrwL4x2xBCWnhYpujGAtHgcKWufByFPmdopT9YFAv
-         T0rnsU7we03wBbKcBStAXQizGtbuoQ/A0fCK3sN2PJhHh1xWRT1tCJnbOu7vmFi3rTA4
-         Cjug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097909; x=1798702709;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hB8tuvMeXx6C6mSxkhqD8V8l4GPotpKmvIg5SVjvV0Y=;
-        b=v+pUXcD7d2NPRpHQUaIg6CkLv7vv+GPvzJvJZyQUoqKlrC0QfcRs2jpns9AEFA5rhp
-         2VJ2eWF5G4HQXnsIGoSP67J2U2nvaEjGypieGm8LcPohb0XeBp/vy/v/1qVoLs3k08Id
-         SiB4Z9734pQwG1t76WEloO5DBhFwemh2SGSjU+534eTlAzKwtKxjY/O6mXbJiH/OFqpg
-         GBDdOK5PejwVClcb1VeoxuRbSihMPXIB8Cz3mE7BLd5NKY71dYoe/XpQyi9nlOcZslnB
-         um/hpvVUzS8f2qqYM01OwMeNrCYX3WWPR/rOb3BIUXd/YuBlAmcrz7xV6Wd1s00kWJx9
-         bDTw==
-X-Forwarded-Encrypted: i=1; AL+hErHzfesIdgfdwaqJU+jao7qZXgszou8YykyA+DQEjMl2+Ysed1izphb8YQ9+G939dvjXl9iE1E8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkwZYIRnmHSTWshqKsoC60Tr7b4fNhbxsHtBPokhKUET2DOu6F
-	fmKbaZcMPxBJx/1GDHFSZtyd9hsTC0TXnG6kAQIOwhrbI/xDM1y/k7yP
-X-Gm-Gg: AZFdTZeSim8pkXuwt7xrqNz0aXoaofORsmqpPGrnW0KjCbKUp6PB8Qamhaf+e28V48u
-	DBapGg+uP2OYmwAqeJEgHh/AeN2HJp/7YUkgeJMn9JZ3LXmjFC2+EiBXlSSCh9A2gqrepGH6gu/
-	ufzPq/fPZ7mfzO2UYHZs32I7uCtFRRqBunvxWLqbo6GV/WzOylnXtwP2afvf52zcfMEcie/K57d
-	yTuyiLnWLBpVqsNduYhEth2CSI9owuLR0SYF3CvoJ8x+mS3FMmVHnSu7qm51mFHv8B8vro2ZLiq
-	iPwPbbH1CsO+DZxlakwEUeUqeF0EZNY4GVDO/obmhjyRq+2BvKImcgGk600WbZXVlLNwMJMrPWg
-	XA5Ydw/iw5PP5nrqYkqRvk3mWb6JtpkjRei7/GoTjqBPMNPzHsBLpBumI+B6Yh6Nz9BAxXaL/pA
-	ZvmvH27wTKBUa0FkAjfDdAz3t7W7s3U0PXzU5kKKLyvzUUPBqrlgfPoLXLfiRp6iX1lzDp5FfW9
-	77R5qkorQKK5xxrcvMSFn8rbW0+v1WxBIgN/j1cOeYEmWi/7mc5CnC+sUgMVdhJz91e/QjifWxq
-	QmXH+H8YCGEcD1bHBsQXJspG2t3+niH9P8IMuPXfVVIWNgohRvmsVcfEiOTGwjTTlzYR4NcPoMk
-	bdUGUbqEiongPlEEbq9kjeQ==
-X-Received: by 2002:a17:90a:10c2:b0:3bb:f56f:e19 with SMTP id 98e67ed59e1d1-3bbf56f143amr1695052a91.22.1798097909091;
-        Wed, 23 Dec 2026 23:38:29 -0800 (PST)
-Received: from localhost ([2a09:bac1:76a0:450::57b:76])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm22253758a91.13.2026.12.23.23.38.25
-        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 23 Dec 2026 23:38:28 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org,
- xuanqiang.luo@linux.dev, victor@mojatatu.com, jhs@mojatatu.com,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0+aS+7Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E821F000D9;
+	Thu, 24 Dec 2026 07:46:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798098390;
+	bh=eV1zKnHdBPDb4TFT1kZgZFmAvGqqDaMz1DUSpO0AGFo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=f0+aS+7Q7u2KYfjuDVzzx2uVUC3z6cq5wMDXaTGbAOOAue1wKPWHSXOvAHw/4nEyW
+	 SBX6i+1fzJNFtdL/huFkpIt+tx3uKHtllISTrQL71CepNKzZjRl/jrTlSrEI67fbO0
+	 NTIPLB7Q7v9Fz/d9Ur0QvsLnMsmANIHXjMQCDgk0An//6+6VnzfNVNEqR88h0BleIj
+	 POrLKorgHFGshFEg0hqmmn1Hj21Kj6Uakx7/03SWratVsMB3z3K+cGgSAGEs09kMrR
+	 2xzO5H5zyLAOhO5Kmgpn3epmq8vGbGm5bax299XiVK0NOgTxxKWXK0iDJtxjAYzBJw
+	 FVb1KQ41g9dQQ==
+Subject: Re: [PATCH net] net/sched: cbs: update all instances on link changes
+From: netdev-bot+sashiko@kernel.org
+To: zhiqizhangg@gmail.com
+Cc: vinicius.gomes@intel.com, netdev@vger.kernel.org, jhs@mojatatu.com,
  jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Subject:
- Re: [PATCH net v2 0/2] net/sched: cbs: update all instances on link changes
-Date: Thu, 24 Dec 2026 15:38:10 +0800
-Message-ID: <179809789089.65377.4121650749180088181@gmail.com>
-In-Reply-To: <179809767154.3287.14048464659333996960@kernel.org>
+Date: Thu, 24 Dec 2026 07:46:29 +0000
+Message-ID: <179809838966.179043.3670436986782052813@kernel.org>
+In-Reply-To: <20261223044948.5912-1-zhiqizhangg@gmail.com>
 References: <20261223044948.5912-1-zhiqizhangg@gmail.com>
- <cover.1798096720.git.zhiqizhangg@gmail.com>
- <179809767154.3287.14048464659333996960@kernel.org>
-X-Mailer: git-send-email 2.54.0 (Apple Git-157)
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -107,26 +63,222 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The issue was found by manual source inspection of net/sched/sch_cbs.c,
-not from a production report, syzbot report, or static-analysis scan.
+Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0 (1)
 
-While reviewing cbs_dev_notifier(), I noticed that it stopped after the
-first CBS instance matching the notified device. Since cbs_init() adds new
-instances at the head of cbs_list, only the newest instance was refreshed
-on NETDEV_UP/NETDEV_CHANGE while older instances kept a stale cached
-port_rate.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-After that I reproduced the behavior with two software CBS qdiscs below a
-prio root on a TAP device by changing the advertised link speed and
-measuring the shaped throughput before and after reapplying the same CBS
-parameters.
+- [Medium] The fix does not update every CBS instance attached to the
+  device.
 
-I used OpenAI Codex to help prepare the fix, selftest, reproduction/build
-checks, and patch emails, and I reviewed the resulting code, tests, and
-messages.
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but cbs_change()
+  in net/sched/sch_cbs.c (lines 406-420) reconfigures a live CBS qdisc…
+- [Medium] This problem wasn't introduced by this patch, but
+  cbs_get_port_rate() in net/sched/sch_cbs.c (lines 334-338) assigns the…
+- [Low] This problem wasn't introduced by this patch, but
+  cbs_dequeue_soft() in net/sched/sch_cbs.c (lines 216-226) reads…
 
-Thanks,
-Zhiqi
+--
 
+net/sched: cbs: update all instances on link changes
+
+This commit makes cbs_dev_notifier() refresh port_rate on every CBS instance
+attached to the notified device, instead of stopping at the first match in
+cbs_list. The link speed is now read once outside cbs_list_lock by
+cbs_get_port_rate(), and cbs_change() uses the same helper.
+
+> diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
+> index 9ef31ecdaa058..3dc4c1b4b6dbc 100644
+> --- a/net/sched/sch_cbs.c
+> +++ b/net/sched/sch_cbs.c
+
+[ ... ]
+
+> @@ -337,10 +337,10 @@ static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
+>  skip:
+>  	port_rate = (s64)speed * 1000 * BYTES_PER_KBIT;
+
+[Severity: Medium]
+This is a pre-existing issue, but can port_rate become negative here in
+cbs_get_port_rate()?
+
+The u32 ecmd.base.speed is assigned to a signed int, and only 0 and
+SPEED_UNKNOWN are rejected:
+
+net/sched/sch_cbs.c:cbs_get_port_rate() {
+    ...
+	if (ecmd.base.speed && ecmd.base.speed != SPEED_UNKNOWN)
+		speed = ecmd.base.speed;
+    ...
+}
+
+TUN/TAP can supply a speed above INT_MAX, because it stores the user-supplied
+ethtool settings without checking the speed:
+
+drivers/net/tun.c:tun_set_link_ksettings() {
+    ...
+	memcpy(&tun->link_ksettings, cmd, sizeof(*cmd));
+    ...
+}
+
+For example, a speed of 0xFFFFFF9C becomes -100, which gives a port_rate of
+-12500000.
+
+In cbs_dequeue_soft(), the negative sendslope divided by a negative port_rate
+then adds credit for each packet sent, and q->last is set earlier than now.
+Would software CBS stop throttling in that case?
+
+With this patch, a link event applies the negative rate to all matching CBS
+instances on the device rather than only the most recently created one.
+
+Could speeds above INT_MAX be rejected, for example with
+ethtool_validate_speed(), falling back to SPEED_10?
+
+>  
+> -	atomic64_set(&q->port_rate, port_rate);
+>  	netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: %d\n",
+> -		   dev->name, (long long)atomic64_read(&q->port_rate),
+> -		   speed);
+> +		   dev->name, (long long)port_rate, speed);
+> +
+> +	return port_rate;
+>  }
+
+[ ... ]
+
+> @@ -366,8 +367,17 @@ static int cbs_dev_notifier(struct notifier_block *nb, unsigned long event,
+>  	}
+>  	spin_unlock(&cbs_list_lock);
+>  
+> -	if (found)
+> -		cbs_set_port_rate(dev, q);
+> +	if (!found)
+> +		return NOTIFY_DONE;
+> +
+> +	port_rate = cbs_get_port_rate(dev);
+> +
+> +	spin_lock(&cbs_list_lock);
+> +	list_for_each_entry(q, &cbs_list, cbs_list) {
+> +		if (qdisc_dev(q->qdisc) == dev)
+
+[Severity: Medium]
+Can this loop in cbs_dev_notifier() still miss a CBS instance attached to the
+device?
+
+The match uses the device of the child qdisc, not of the CBS qdisc itself.
+cbs_graft() can install noop_qdisc as that child when a child with a nonzero
+handle is deleted and allocating the default replacement fails:
+
+net/sched/sch_cbs.c:cbs_graft() {
+    ...
+	if (!new) {
+		new = qdisc_create_dflt(sch->dev_queue, &pfifo_qdisc_ops,
+					sch->handle, NULL);
+		if (!new)
+			new = &noop_qdisc;
+	}
+    ...
+}
+
+noop_qdisc.dev_queue points to the static noop_netdev_queue, which has no .dev
+initializer, so qdisc_dev(q->qdisc) is NULL and never equals dev.
+
+The CBS qdisc is still attached and still on cbs_list, but it is skipped on
+NETDEV_UP and NETDEV_CHANGE. The earlier presence check uses the same match,
+so if this is the only CBS instance on the device, the function returns at
+!found.
+
+If a working child is grafted later, cbs_graft() doesn't recompute port_rate.
+Would cbs_dequeue_soft() then compute credits and transmission times from the
+old link speed until the next link event or cbs_change()?
+
+This sequence comes from reading the source and was not reproduced at runtime.
+
+Could both loops match on the CBS qdisc's own device instead, for example with
+a stored Qdisc back-pointer or q->watchdog.qdisc?
+
+> +			atomic64_set(&q->port_rate, port_rate);
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but can this store in
+cbs_dev_notifier() land between the port_rate reads in cbs_dequeue_soft()?
+
+The dequeue path reads port_rate three times for one packet:
+
+net/sched/sch_cbs.c:cbs_dequeue_soft() {
+    ...
+	credits = credits_from_len(len, q->sendslope,
+				   atomic64_read(&q->port_rate));
+    ...
+	if (unlikely(atomic64_read(&q->port_rate) == 0))
+		q->last = now;
+	else
+		q->last = now + div64_s64(len * NSEC_PER_SEC,
+					  atomic64_read(&q->port_rate));
+    ...
+}
+
+The notifier holds only cbs_list_lock, which the dequeue path doesn't take.
+NETDEV_CHANGE is delivered while IFF_UP is set, so the device can be
+transmitting when the link speed changes.
+
+A packet dequeued at that moment could have its credits computed with one link
+speed and q->last with another.
+
+Would reading port_rate once into a local s64 give a consistent snapshot?
+
+> +	}
+> +	spin_unlock(&cbs_list_lock);
+>  
+>  	return NOTIFY_DONE;
+>  }
+> @@ -394,7 +404,7 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
+>  	qopt = nla_data(tb[TCA_CBS_PARMS]);
+>  
+>  	if (!qopt->offload) {
+> -		cbs_set_port_rate(dev, q);
+> +		atomic64_set(&q->port_rate, cbs_get_port_rate(dev));
+>  		cbs_disable_offload(dev, q);
+
+[Severity: Medium]
+This is a pre-existing issue, but is it safe for cbs_change() to reconfigure a
+live CBS qdisc without sch_tree_lock()?
+
+It updates q->port_rate and the q->enqueue and q->dequeue callbacks, and then
+stores the shaping parameters one at a time:
+
+net/sched/sch_cbs.c:cbs_change() {
+    ...
+	WRITE_ONCE(q->hicredit, qopt->hicredit);
+	WRITE_ONCE(q->locredit, qopt->locredit);
+	WRITE_ONCE(q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
+	WRITE_ONCE(q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
+    ...
+}
+
+The caller, qdisc_change() in net/sched/sch_api.c, doesn't take the qdisc tree
+lock either. cbs_dequeue_soft() reads the same fields under only the qdisc
+root lock.
+
+During a tc qdisc change under traffic, can a packet be accounted with a mix
+of old and new parameters?
+
+On 32-bit systems, can the s64 idleslope and sendslope values also be torn?
+WRITE_ONCE() doesn't make a 64-bit store atomic there, and the datapath reads
+are plain loads.
+
+Could the parameters and callbacks be published under sch_tree_lock(), keeping
+the link-settings query and ndo_setup_tc() outside it since they may sleep?
+
+>  	} else {
+>  		err = cbs_enable_offload(dev, q, qopt, extack);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223044948.5912-1-zhiqizhangg%40gmail.com
