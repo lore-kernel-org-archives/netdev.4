@@ -1,62 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107929;
-	b=mwU3CO2Je5xJ9i2sWbTjBGx50FZ/OJi6kLXJ2NVPBYr4wGq1twdMyfI24LpKPdu5yalL
-	 77DjHBGDmwRVzixY32uI9SMpwCikImAccYhRnbXiAVpWYTOydPSUKv3yMvg/7qV0w3KQC
-	 SvbtGqhEPFCvWFY+TngePVq48v/deanYLkheEe+lp4JmZfKM5GAJTu2LGyMwwF6k8VC2k
-	 ZLA5NwAcLIorxwewQrShCOArzL2bUUJWB6UIAK1ckfZ0SkrEBRrKK1qCApxEv1BHQnpbr
-	 IUwSM9LHc4VM7rWMSr+l9YxdGL9T48clUiiAsrRJptFT1wc20sqFQKU0U/HeJHEa0TA==
+	t=1798107938;
+	b=bMU3nB5sVx4VIVnFmZrPnUDareNuXlRtcEKBYYCkze5Zx5reraX1fXtm4inyHgZUi5jO
+	 A3lmSSC7vuxlECEu6Zfl1zOAdSSXY7CiOOaWaAhTJ9KkiHxyPeka0LYmbe8gB6YBmvnK0
+	 /tlpXcnVtXCJ5fj2Qrml0YOgdC03s3McNP/He2s4jmludxR+PjSx4wjqXKgNfCdFw+dML
+	 tP6coYAZE337uRN1o8uprLknMTifQcRRo6ClnGXiJPYHiqaleT6b5XkEG63kEiaNZokmh
+	 Vs6LkapfHfIxAJdEbWLj0nZgJkGv0cM0IBoeHYfhvM1vsIhuBXyOQh5Vz8i9Y0urWSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107929;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Hiv1uN0dL/x3SqpvUAgGTeEIgoOn1qkI87yp6X8DEg8=;
-	b=RN6MHxRZ0bPQTR5aG9Fn1Feh8LkgovPAnMyv75zYlfTy4YfjiWSvgIUQNJGq+S+4MN0V
-	 emvtXbqVyMFrUdg/y80PzJu6PLtLfmam74YA7/dtkd4u222fzair4/ty9sTdFrlFTU/WD
-	 iONCH1+KeLjs8Hl3lf5EA2w0oMlLGpHDs4c7kHJdDjq9AVy6HSpcDfxiSgHumQW0ZchkZ
-	 Tr10WTj8oSUCTg211wCOBrdFYj4aOR9uD6nKSozx1kFYfQgpwuY3lTfzZIFrWtjiDEoZL
-	 9uCzApvt9+0CNVI8VRKnUCe2HhpAYagODzLN0WZT/Rqp1mUOt40cHLS99bq7Nunow/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107938;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
+	b=k2drS67aQEwlx5FbuZeYR6NkeZv2idbxag9cPvDFvXAfP+l0yb4Oo9v5Cb9+JNUENP9K
+	 zGI/7LoVp2HB6FGS6Ck04/eVtU2fGK1vYBuxKUSccNpts/LC9/Gmk2d3wKl8vQuQ0V0zk
+	 0cQhhBNbWzlCrO0chhU4Dpj4nBT30+kSCB5GAtSpt+E77TZ9p89gLZaWkBuUna0b/01s+
+	 RwMv8ivfVzYAdwxGU5E22yA1ALwhMGJovFWps3fsTz6YNZuFLyaIDaJHzCpNunmxwAx0m
+	 q4A1/9tKAFnACJYN244AsWDOTxUaT0YkiKolveOev3SOfzvvapjVtn4GgmVfBW4KMJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SE8G9Q3D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=anZ2dFvY;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB96606A327
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7906C606A320
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7906C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SE8G9Q3D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911071F000D9;
-	Thu, 24 Dec 2026 10:25:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107929;
-	bh=Hiv1uN0dL/x3SqpvUAgGTeEIgoOn1qkI87yp6X8DEg8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SE8G9Q3DFaaVqU0mY4Pxob9FYM7YVnjr1SNgYqxMVD9gowmnCUjmcLeUfInZhC2T0
-	 JWkv6uMcsI8CygTw79yEL1a3fcOCw+02/tzAc9T9s/jpktvlZZzshZza3A0l7fA1qE
-	 fdEvJglgjgts9G05HaJnT0QkByVkEtL0We00xmLzY6p9FecJ3PFjnDIOZwFnHWunxZ
-	 3UkOZr5l1TnaQzqaN7bWOXfjtkav+clsJNiXZlcXt0E3VeEWOFek7HTxgy1bg0Ypt8
-	 57kq8EW7lrlQo/zj6YtZ1tLzl4Ls8Qqr6cCv1YFc/jg2QmYy+1GCU5nBhFC1Hv4obH
-	 DcV7sCKkvatVQ==
-Subject: Re: [PATCH net v3 2/3] net/sched: act_ct: check the link-layer header
- after defragmentation
-From: netdev-bot+sashiko@kernel.org
-To: z2ad0nam@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, aconole@ovn.org, echaudron@ovn.org, i.maximets@ovn.org,
- netdev@vger.kernel.org, dev@openvswitch.org, marcelo.leitner@gmail.com,
- paulb@nvidia.com, yossiku@nvidia.com, zdi-disclosures@trendmicro.com,
- aconole@redhat.com, echaudro@redhat.com
-Date: Thu, 24 Dec 2026 10:25:28 +0000
-Message-ID: <179810792816.179043.6897400260652895730@kernel.org>
-In-Reply-To: <20261221222319.9125-3-z2ad0nam@gmail.com>
-References: <20261221222319.9125-3-z2ad0nam@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=anZ2dFvY
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f720af013eso18398355ad.2
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:25:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798107938; x=1798712738; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
+        b=anZ2dFvYJoKRLrihG0xiQueidAJMua2920/+AInWMj5m7PGVPedRJB3cx8NKGWUm21
+         lvLguZF6RUYBt9s9rOls3966RlmEzhO6ApMBIZG4EYfRdwq/zmfQzjvQOg1Zo7VxDP48
+         z9ybuS5WBHTKTjS0Ph4BbyztpbwQUK6FaA79qV6x+NnVfsEA5ApFpo91BXpOtK5O98ek
+         NRWsU+TFe6Tvrwbp01C7P+oBRQjuhmwK0YplyjCWCINnT6iiyftXMHcFj6erU+mQS4lM
+         F5E3veThwHl09gFfK9tUYuN3L74YzAVCfiZP/P0EVEVnuipiDmIGb4b5jlqCo1Ch84dj
+         qKvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798107938; x=1798712738;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
+        b=aC6pL9HDkSPcfsBOj2imEOMDswy0Sx2BEie+OJOeOLPncb3yXll9mkC+rwhoz8rJMY
+         gGpJfkk3fJ30lESybJsIx2T5pweqDK01AkRHHsHSkJNze5mPCo7CEEmE/wIYEdr40QKn
+         8Kd2psLVN5+vNjPUGGp2WAFmS97XBqidDp/tAOIKPCd7Y+mU2P5ykCv8tzN50sSBtoqJ
+         18vFnlCmBM7z7jI/8ao3W5F1a7J4LACAkodxUjV8LU0YdxZ1FQZW3OclkDeGt6cTDR0j
+         586q1FgBnBLwiBJ32vpewMxNiq3y82j5tEDHYztINYnzeUsYC8ruj523KHB13Jpvg1xA
+         GEvQ==
+X-Forwarded-Encrypted: i=1; AL+hErG7l+C7VmOXyw9LaxzjxwNKb2V1YWoIGDdoxDh1lmehzn6iLknMV7SwS5G0z+mIZ0ZBBag51cU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4/hhAtwSW+tc6lFJrWoj9avmNdqQJr+GZLhOUVUnIRbKnCegM
+	XGCyVO+g8GXQxXTP5OR5dlzXq49vPM9p86YRpy7NSdJNzLZySlyC7gu+
+X-Gm-Gg: AZFdTZdYwB5l5/WfQs67qDoOnn2gA+uZ2NRRrLcNYvR08EWwJwNFTP4RAnpJF2H+Vir
+	/9DBpwCs9iTUr3riOM6pko5LtyCsdtkZx231JCNEGN7T1l7OA7+RM9AlCUEzyFZJsYo+ZgrDO7v
+	kqB2hXFGpuF/m3Q2Cjf4ZULuefIjUrzQcWC4XBDb+7HxK6V7KYOZEBzDT6rfCYXg+d7Yd3hUxZK
+	yqooNgAXevkqMG951aI56E0Hl6Dqj+bsJ+lhrHmeWi4I7xLgBloUS8sdoDguXHrEsVIOIavk8or
+	vlTVKA/fNz4f+03zX8ChcwBww7FmMpHKrXa9dKB266wgt19a9yxtjpU2p1ixhw6XHURK+wjo8kQ
+	HJb6bpcuS4iMF8Ui0H3Fi/hHOtIM97hej5qyI0fmfNG4Xhp+YDqEZSDIMmRe4PWemE/xFbxgkiE
+	N7JxU4Rqdi9Dvc4b2ByA4un/MpaFxZZtMmzKfnxt9wN+rW+m9zoepTCfDtUUIMf9hWInNmf+ozf
+	OAhWJfCeHt8aVll2UsknBHSAY/wTB6nru5b6CBwVWlkttxYHxsfjhIkrFV2rYeIixV9qtaYW3Y3
+	RhQH7fZkX4NuBS3J0NYybtNtScZl34bW1AAu9vpx4s2dim4NOcwZY36o4/xLGF+XMBqnnkMNIKY
+	BYWs=
+X-Received: by 2002:a17:903:94b:b0:2f7:6f9a:34ea with SMTP id d9443c01a7336-2f77210e8ecmr64413175ad.14.1798107937280;
+        Thu, 24 Dec 2026 02:25:37 -0800 (PST)
+Received: from localhost ([2.27.148.108])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm113540055ad.52.2026.12.24.02.25.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:25:36 -0800 (PST)
+From: Han Gao <rabenda.cn@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Han Gao <rabenda.cn@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Yao Zi <me@ziyao.cc>,
+	Thomas Gleixner <tglx@kernel.org>,
+	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	sophgo@lists.linux.dev,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Chao Wei <chao.wei@sophgo.com>,
+	linux-kernel@vger.kernel.org,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Chen Wang <chen.wang@linux.dev>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+Date: Thu, 24 Dec 2026 18:25:30 +0800
+Message-ID: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
+References: 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,127 +126,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
+> > Allow each SG2042 PCIe host controller to specify its local NUMA node.
+> > 
+> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > ---
+> >  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
+> >  1 file changed, 4 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+> > index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
+> > --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+> > +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+> > @@ -34,6 +34,10 @@ properties:
+> >  
+> >    msi-parent: true
+> >  
+> > +  numa-node-id:
+> 
+> : true
+> 
+> You do not need to redefine standard properties.
 
-- [High] The fix stops at clsact ingress, so the bug it describes can
-  still be triggered there.
+It seems this was previously described in numa.txt,
+but that file appears to be completely gone now.
 
---
+However, of_numa.c still uses these attributes.
 
-net/sched: act_ct: check the link-layer header after defragmentation
+$ rg numa-node-id | grep -v dts
+drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+drivers/of/of_numa.c:    * "numa-node-id" property
+drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
+drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
 
-After defragmentation, tcf_ct_act() now sets skb->mac_len from the
-link-layer header of the reassembled skb. If a link-layer header was
-pulled (clsact egress), the packet is dropped unless the reassembled skb
-has a link-layer header of the same length.
+$ rg numa-node-id | grep binding
 
-> diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
-> index dfe4a94eaa968..f297a3efac6cf 100644
-> --- a/net/sched/act_ct.c
-> +++ b/net/sched/act_ct.c
-> @@ -1044,6 +1044,21 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
->  		goto out_frag;
->  	}
->  
-> +	/* Reassembly leaves the skb with the head, headroom and link-layer
-> +	 * header of the first fragment, which may have been queued on another
-> +	 * hook or device. If we pulled a link-layer header, go on only if the
-> +	 * reassembled skb has one of the same length to push back. Either
-> +	 * way, make mac_len match the header the skb now has.
-> +	 */
-> +	if (defrag) {
-> +		int mac_len = skb_mac_header_was_set(skb) ?
-> +			      skb->data - skb_mac_header(skb) : 0;
-> +
-> +		if (nh_ofs && mac_len != nh_ofs)
-> +			goto drop;
-> +		skb->mac_len = max(mac_len, 0);
-> +	}
+Nothing
 
-[Severity: High]
+Thanks,
+Han
 
-On clsact ingress, can the tun and NBMA GRE cases from the commit message
-still be hit?
+> 
+> Best regards,
+> Krzysztof
+> 
+> 
+> _______________________________________________
+> linux-riscv mailing list
+> linux-riscv@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-riscv
+> 
 
-On ingress nh_ofs is 0. The new length check is skipped, and the packet
-is accepted with whatever link-layer header the first fragment had.
-
-In ip_defrag(), the defrag queue is keyed on the zone user and the l3mdev
-master ifindex. Without a VRF that ifindex is 0:
-
-net/ipv4/ip_fragment.c:ip_defrag() {
-    ...
-	vif = l3mdev_master_ifindex_rcu(dev);
-	qp = ip_find(net, ip_hdr(skb), user, vif);
-    ...
-}
-
-So act_ct could queue a first fragment on the ingress of a tun or NBMA
-GRE device. That fragment could then be reassembled with a last fragment
-that arrives on an Ethernet device's clsact ingress in the same zone.
-
-That head fragment has already been through skb_reset_mac_len() in
-__netif_receive_skb_core(). For tun its mac_len is 0. For NBMA GRE it is
-the outer IPv4 plus GRE length, because __ipgre_rcv() leaves mac_header
-at the outer IP header:
-
-net/ipv4/ip_gre.c:__ipgre_rcv() {
-    ...
-		if (tunnel->dev->header_ops == &ipgre_header_ops)
-			skb_pop_mac_header(skb);
-    ...
-}
-
-The new assignment computes the same value for these heads, so it does
-not change anything.
-
-Suppose the reassembled packet is then redirected to egress, with
-tc_at_ingress restored by the previous patch in the series.
-tcf_mirred_to_dev() then pushes skb->mac_len bytes:
-
-net/sched/act_mirred.c:tcf_mirred_to_dev() {
-    ...
-		mac_len = at_ingress ? skb->mac_len :
-			  skb_network_offset(skb);
-    ...
-			skb_push_rcsum(skb_to_send, mac_len);
-    ...
-}
-
-With a tun head, 0 bytes are pushed and the IP header goes out as the
-Ethernet header. With an NBMA GRE head, the outer IPv4 and GRE header
-goes out where the Ethernet header should be.
-
-These look like the same symptoms the commit message says are fixed. Yet
-on ingress the commit message only covers a first fragment that was
-queued on egress.
-
-The openvswitch patch later in the series ("net: openvswitch:
-conntrack: fix skb state after defragmentation") drops the packet on
-any mismatch:
-
-	!skb_mac_header_was_set(skb) ||
-	skb->data - skb_mac_header(skb) != nh_ofs
-
-Could act_ct save the link-layer length of the completing fragment
-before tcf_ct_handle_fragments()? That would be skb->mac_len on ingress
-and nh_ofs on egress. The reassembled skb would then have to match it on
-both hooks.
-
-> +
->  	err = nf_ct_skb_network_trim(skb, family);
->  	if (err)
->  		goto drop;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221222319.9125-1-z2ad0nam%40gmail.com
+Sent using hkml (https://github.com/sjp38/hackermail)
