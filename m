@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078013;
-	b=RtEXUeQPHowiGFtoEftYAt0ZuFPf3Q008SRhM+il8reY+gnZTyT9vckEwrgn25/CS/qJ
-	 eQSk7daZc6sEADqfaWqZwd0bkcu1Iheb5MgxkHnOO8ofjNCptjKASyhV213P7sRRDa9JC
-	 5MjpBBb7yh7D6vOZMbVQHS3Hx5MhlthiojaacG7joXZYGL77ll0XnTQzjiMMdbzrj7l+r
-	 V+u8e2ihI+u/1+zJa6GNx7L/cijTmb61Yn4eeHp0sUVIMvlkRB0E6b1Lhnvy7eY1SQ7c1
-	 HisZH2V0tskqTcnJKXF0eMU/qbI75HVMu/tBJCUI4SbHlU+wj1+5FAMVVKNGl4+yHSA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078013;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rFXpXssMIeMtBgmDqNhDM7A9R790CHXWU/MDyMoeK7Y=;
-	b=VmgJdYyi8/ES0FGipKbyzSO5ZhgmD70QxaHf1J96JKaABZPFX2r8TF5qfLeFfvqSubOp
-	 XjZ8v1yD+6aChjzyqWt1wkOQ8L6zetlZ1HCwHro1fv9A3lRGU6TRA5rosAV1wd62ljKDM
-	 +ceC6raVtV7jafGDH9FChS/IPWC00+yUn5IxN3bYPs/S6yrcTGVYbzPxYgEwZxmaemJXQ
-	 /oww1iwCH/eC2i6Jr3wbH51EXt0wLKUXPHUWoxUtsGJ14br0AglDEFps+Iq0UqEnYmDFf
-	 c3pskKIURCCgrqwLuJMGjcdv5kBjsuWCd3/hBanCEAHwvkz8DilpJO72xCsJqA11RmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=imdOVQ9r;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798078200;
+	b=Wzs+EGTu2ZRIJXoOZExZ42vQ2zac0QtVt1hH9+IrHwXB6umuRoJDrnIj3FkTFlXvC1S5
+	 1RqDwsjh+W+gf0UnAXLfkYs/995SZN04BbG6X3A+Z/O9y3LXoFUAu4f5/7wYGpW0TvHPc
+	 5CLxVfslbCRp6ptf1/tHEAJIlg73uV1GL3FRomVeOpfvrBfVgg+2Ui+c4vkzU9UDGtngC
+	 8xCr1+zBUDPOzb+eKM/HNWlFJzyvrUskVUDgw3NDbLQOZGYp2s9AhvAZOprdZlhnDvtn/
+	 hqTQjEi1RQNayx4n4Ex6jbtawlG+W08K7tj580FoNDo7y0SGbfNtkAY2PstTy3lMwDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Y8iiBjmqeSEgxzlZbFqnsqMu/qTbC3AG6mdJKui+QNY=;
+	b=KyvYuuiNF+O4jxFT/F0UaxEn/sm+25Hm5ogj+wcoe0p1J+2tUs58z/YadjE9TrtSuv92
+	 J9M0annFp97VUBSWNsZKG7Pg3Ze2TiZS/UhNZ0EwrPpJB5f3k5fJOa4yYTCz0jgfxR0I6
+	 tmcr/iVo4iIhqREbuI31Jlk+zOwXc6MNEDlmL1mCbkXqCfOvuXkPmAzyIrGCjpIV0Tzat
+	 /bKL/rp0biwlIVGXg7pi8XkVIfhOb+PkMzL+5uNA4j7uEIzG7o6vyan3HHu8N7KPUDsuE
+	 e4Y5lQQuAwzAO290KZ/0/1d1vTcOLfBFXkSrn6+4KAGOpBKlL6K4rIrnPoC6kwRCHHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rz+f4xuX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E44606A31F
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60D5606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C60D5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=imdOVQ9r
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rz+f4xuX
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38af265f23cso4786558eec.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 18:09:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798078199; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rSH+0qBrVwE/FoMRv+E9/IjetWQF1JuB/tlKYaTJAccOlF7Ofd8qtJVdDdQJ2fAqZ2
+         mKDu95aSH/r24801TCWuBp5HtcGqkvMWsWnudVsm2Sg2d1PHAbHN6roIs+GMIBVKUYJu
+         pnTJlE9mD6bsBtIb5GMlbWbSnJZJMetqboH5f1Kccaj7bxnRPKcF5jJAvh459gV4ISp/
+         AZqzySAGjU3cXjwTfDFRqdhiNAhpwKBJUEuot5GtXgLHYVxU3OaXjamxGBMXif7TPpq9
+         VbK+CtlKGGFwvtdStzB0yTx3qM1r4Qv6/sOyHGQkf5amtCN9wsSIwlAPhh1d9m0VYn0b
+         Xxog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Y8iiBjmqeSEgxzlZbFqnsqMu/qTbC3AG6mdJKui+QNY=;
+        fh=SPK/LVOpmua07UmcThPYb0noQXXW/GS51mla8nJb6J4=;
+        b=KeDviCNBleS78mpdzMHhI1kK6uJvud7AOBDNQLmm2eOKWP/8BpgsgA5BvOQ6EKxmew
+         ASAPHuDWEZbbYccSBrBK0RTCAvAWrFkx10TCDyyrQJ+S0GzbVF2F+rcmOjy8I6/pNOgt
+         8z8R3Abh50+VsEnF/ZfBgarLH2lzJzSpOBB8ojcPKbXtkggTlcyWSm+T5JpfDU/bwvev
+         yNWwSiTRqoYqzzL7hCWY9Xam2NKHK+nl1nIq+UHHy2ROkT34pt/HiGHux8Xq9aC/N457
+         +o8IKHiNLtFhlWonhQ3ZmLHAhqVBdjda3qH/NILafeODIEIqJqUId5LyiUoRQK9kwEjQ
+         SBjg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798078012; x=1829614012;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=rFXpXssMIeMtBgmDqNhDM7A9R790CHXWU/MDyMoeK7Y=;
-  b=imdOVQ9rCP4liRV+M2eHMrNvsWTYBAPEVcMj3k4UPMz0m1Vz2ZEXVOvg
-   /hVaxquBR+IEaF8/nJJ7a8KxWCKB77bsqI76l3XfAh4lHvBqy9hs3+AEE
-   ZNjgf8fYdms7Oc+OlYyJ5UdoNw5vDg4pPmHkxUfo4MgX8+wql6C9aiDTP
-   6k0kcBX9LJ8rTz2HeZP2zGaNC9je+Ycq1r6VE568K9gk7zYVqnvgxq+BF
-   FXtZqhf6tVrSMGXBpzwvDtgWKJuGXnwwlv9CKhMBjOHhu2HlkyRfe5+mw
-   0gZDMMLPZJNcroDX0CVs5qSYaM0fsFzGz05fe46FWMK4Q7kYyW6koOgJ9
-   Q==;
-X-CSE-ConnectionGUID: Ndchs9kPTI2IA0gRSGHtjQ==
-X-CSE-MsgGUID: vlhI9BvOSDuuWLeH4VaYnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7133060"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7133060"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 18:06:51 -0800
-X-CSE-ConnectionGUID: JT6E43iHQMm3PNIqnOVfAg==
-X-CSE-MsgGUID: B3UsncdNQkGUUpJI08tkZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19756343"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 23 Dec 2026 18:06:49 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgYEA-000000001dD-2eWq;
-	Thu, 24 Dec 2026 02:06:46 +0000
-Date: Thu, 24 Dec 2026 03:06:27 +0100
-From: kernel test robot <lkp@intel.com>
-To: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-	horms@kernel.org, jhs@mojatatu.com, jiri@resnulli.us
-Subject: Re: [PATCH net v3] net: gro: preserve TC CT and MRU metadata
-Message-ID: <20261224025623.UayVHj2W-lkp@intel.com>
-References: <20261217-gro-tc-meta-v3-1-de274b6c1a26@certik.com>
+        d=gmail.com; s=20260707; t=1798078199; x=1798682999; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y8iiBjmqeSEgxzlZbFqnsqMu/qTbC3AG6mdJKui+QNY=;
+        b=rz+f4xuXet7oOwFPwID+Yezy5u69L+cZW69uLDIi2pYAAJ7abK9FgTgcgqC4h4u9yZ
+         lj8RynMBdqvsXFE6p4lp2RkYqig6TgLG/KfCA+nldn9nOjg+VkwSO5zaQ77psvDAjSTx
+         urKv9SdptlNigIqM7Behpe+OVIB3gYArAZr6hamKqCN9YVdCYCGa6H3t5evqthdcR+4H
+         u59ItyaI0Tt5IBdtciRKJDhSuE8zjfy7oV59wmnwlOn7X+pZHAkRics1u1kYZ/VWw0s8
+         bMeQI+zZdD/aUqMQY3sOXK/UrY1hOcS4UCDma5kNJq363i6g5cdWkJ36ZzdPsBgdEOKr
+         O5bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798078199; x=1798682999;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Y8iiBjmqeSEgxzlZbFqnsqMu/qTbC3AG6mdJKui+QNY=;
+        b=MwvDegfWIJHhQ7M3wAqAhGXyHdPeHONgJNI9S9sXuSWNp7xhoAlz4GASsH+gVSQVNq
+         Mh4D66U91ICzZEOpb5rvcsBRIaS44th4hrqw8jbYHF+FwgknGSMqydW2W+3MxeTv9Dnp
+         w03zuNCcTjKLysTqIOmdL/CtV2zLxTkGuE0peCn495NpPFXWmsWqHeIMj5ztBtjOho+V
+         66sky5TbwHQNZggs8+J5XS9wKCmci2H5nMQ5fqT+4Q7dNsx1Ur/tilwrjSSX4BPUof7u
+         pH2KUXI4D9avX0bo8j1hRiZCOz2iWiWBG2nkxTvuKVW8Y5FJsE7yCvgGJlBSu/VRO5sh
+         dVzA==
+X-Forwarded-Encrypted: i=1; AL+hErEHu1K9Us2tfJtP9lttTXFXnSTPM02JsUexJ0RRPdqds4U53wJA2eKDcxv2+tTk42BWpyAM8Qs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1k4ZF6DMQTTGrDMmm7f2dTHNxOb9mtOM1BDVxPOVtW0+ezC9l
+	+XJuPtVQh7YXarraRp2VHd0EeB+y/T0o2s3q1jWWcdMVj1Nxo+8lKyu8c9be87E8WR8ig9EptlM
+	UzcK8GReEHc6FqEsrhCf+txnxHSUiMU8=
+X-Gm-Gg: AZFdTZfTgAh+ulO65c/LZOiGStWWpCM1LF9cSF5VHi+efGX1K/R1kA3pkQ7VzaQk5Vw
+	iW0vZHyNdZaZFEQG1nCbeD0rignjMOE9g+UavXYVT1SLl2PMMZV3QcV5MyxPgKuUJfVcUpX7xMB
+	29fOFvnDgcjrd3oEQnkm17AYPm5HC8QSUZEsWzM63DMNPY90qApU4UJ/YbAG8IYgNSBGxdD3iFR
+	27+jO6XCFMEYc2nPpPHs93h7r+0vwYyTgWOMI5pGgijoauWzHnxMm0CYmH86KhOsZgVQHxzdN/4
+	u2MkduDlTVpjx/Ggwds/pvTWaf/D4LE7Qn6MyQk/pETAGugYmshI/hXNQx0g7P6vPpdOzenrjNr
+	fp316A+sj+izhLyGdscGtoEQEgZrFsCKmh5/MAfYqxpHF2dHZYYWIpSN/sg==
+X-Received: by 2002:a05:7301:6a05:b0:38d:176d:506d with SMTP id
+ 5a478bee46e88-38d176d5e99mr2794447eec.31.1798078198725; Wed, 23 Dec 2026
+ 18:09:58 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,124 +103,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-gro-tc-meta-v3-1-de274b6c1a26@certik.com>
+References: <20261224-en8811h-cko-v3-0-59f82241dd1b@gmail.com> <179807785731.3287.2847931558205708498@kernel.org>
+In-Reply-To: <179807785731.3287.2847931558205708498@kernel.org>
+From: Dawid Czajka <czaja52@gmail.com>
+Date: Thu, 24 Dec 2026 03:09:22 +0100
+X-Gm-Features: Aa3M54pGMt4pSMouwj2ho1_xPX6Mt96i2wL2oEIuQNRmbsh4QF2y3rkE19wWcts
+Message-ID: <CAAoboeF3+GYJ_yVoQArKaiQngpAfvmu1qmW-A6MJAKfmO0ZK3Q@mail.gmail.com>
+Subject: Re: [PATCH net v3 0/2] net: phy: air_en8811h: fix CKO gating
+To: netdev-bot+sinfo@kernel.org
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, Lucien Jheng <lucienzx159@gmail.com>, 
+	=?UTF-8?Q?Bj=C3=B8rn_Mork?= <bjorn@mork.no>, 
+	Lucien Jheng <lucienx123@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Dickson,
+On Thu, Dec 24, 2026, netdev-bot wrote:
+> - Whether the issue was actually triggered, or is only theoretical
 
-kernel test robot noticed the following build errors:
+Neither issue was seen as a failure at runtime.
 
-[auto build test ERROR on 57f37cc793dcbf3dc40dd35493c128e2577eadd2]
+Patch 2: found by reading the code, with the help of an AI assistant,
+while debugging a hang on the Zyxel EE3301-00 after the EN8811H at
+address 0xd was attached to the MAC through phy-handle. That hang was
+not reproduced without the patch, so I cannot say it was the cause.
+What I verified on the board is the behaviour with the series applied:
+CKO of both PHYs stays enabled across the first attach and link
+down/up cycles.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Dickson-Wu-via-B4-Relay/net-gro-preserve-TC-CT-and-MRU-metadata/20261217-055411
-base:   57f37cc793dcbf3dc40dd35493c128e2577eadd2
-patch link:    https://lore.kernel.org/r/20261217-gro-tc-meta-v3-1-de274b6c1a26%40certik.com
-patch subject: [PATCH net v3] net: gro: preserve TC CT and MRU metadata
-config: arm-netwinder_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224025623.UayVHj2W-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224025623.UayVHj2W-lkp@intel.com/reproduce)
+Patch 1: found by the Sashiko review of v2, by code inspection. On the
+EE3301-00 nothing takes CKO through the clock framework, so the gate
+ops are not called there, and I have not run with
+CONFIG_DEBUG_ATOMIC_SLEEP. It is based on clk-provider.h, which says
+.enable, .disable and .is_enabled must not sleep, while these ops take
+the MDIO bus mutex.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224025623.UayVHj2W-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from <command-line>:
-   In function 'gro_complete',
-       inlined from '__gro_flush_chain' at net/core/gro.c:360:3,
-       inlined from '__gro_flush' at net/core/gro.c:381:3:
->> include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_859' declared with attribute error: BUILD_BUG_ON failed: offsetof(struct napi_gro_cb, csum) < offsetof(struct tc_skb_cb, qdisc_cb.ct_flags) + sizeof_field(struct tc_skb_cb, qdisc_cb.ct_flags) && offsetof(struct tc_skb_cb, qdisc_cb.ct_flags) < offsetof(struct napi_gro_cb, csum) + sizeof_field(struct napi_gro_cb, csum)
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   net/core/gro.c:12:9: note: in expansion of macro 'BUILD_BUG_ON'
-      12 |         BUILD_BUG_ON(offsetof(struct napi_gro_cb, gro_field) < \
-         |         ^~~~~~~~~~~~
-   net/core/gro.c:302:9: note: in expansion of macro 'GRO_TC_OVERLAP'
-     302 |         GRO_TC_OVERLAP(csum, qdisc_cb.ct_flags);
-         |         ^~~~~~~~~~~~~~
-   In function 'gro_complete',
-       inlined from 'dev_gro_receive' at net/core/gro.c:602:3:
->> include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_859' declared with attribute error: BUILD_BUG_ON failed: offsetof(struct napi_gro_cb, csum) < offsetof(struct tc_skb_cb, qdisc_cb.ct_flags) + sizeof_field(struct tc_skb_cb, qdisc_cb.ct_flags) && offsetof(struct tc_skb_cb, qdisc_cb.ct_flags) < offsetof(struct napi_gro_cb, csum) + sizeof_field(struct napi_gro_cb, csum)
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   net/core/gro.c:12:9: note: in expansion of macro 'BUILD_BUG_ON'
-      12 |         BUILD_BUG_ON(offsetof(struct napi_gro_cb, gro_field) < \
-         |         ^~~~~~~~~~~~
-   net/core/gro.c:302:9: note: in expansion of macro 'GRO_TC_OVERLAP'
-     302 |         GRO_TC_OVERLAP(csum, qdisc_cb.ct_flags);
-         |         ^~~~~~~~~~~~~~
-   In function 'gro_complete',
-       inlined from 'gro_flush_oldest' at net/core/gro.c:529:2,
-       inlined from 'dev_gro_receive' at net/core/gro.c:619:3:
->> include/linux/compiler_types.h:702:45: error: call to '__compiletime_assert_859' declared with attribute error: BUILD_BUG_ON failed: offsetof(struct napi_gro_cb, csum) < offsetof(struct tc_skb_cb, qdisc_cb.ct_flags) + sizeof_field(struct tc_skb_cb, qdisc_cb.ct_flags) && offsetof(struct tc_skb_cb, qdisc_cb.ct_flags) < offsetof(struct napi_gro_cb, csum) + sizeof_field(struct napi_gro_cb, csum)
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |                                             ^
-   include/linux/compiler_types.h:683:25: note: in definition of macro '__compiletime_assert'
-     683 |                         prefix ## suffix();                             \
-         |                         ^~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:40:37: note: in expansion of macro 'compiletime_assert'
-      40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
-         |                                     ^~~~~~~~~~~~~~~~~~
-   include/linux/build_bug.h:51:9: note: in expansion of macro 'BUILD_BUG_ON_MSG'
-      51 |         BUILD_BUG_ON_MSG(condition, "BUILD_BUG_ON failed: " #condition)
-         |         ^~~~~~~~~~~~~~~~
-   net/core/gro.c:12:9: note: in expansion of macro 'BUILD_BUG_ON'
-      12 |         BUILD_BUG_ON(offsetof(struct napi_gro_cb, gro_field) < \
-         |         ^~~~~~~~~~~~
-   net/core/gro.c:302:9: note: in expansion of macro 'GRO_TC_OVERLAP'
-     302 |         GRO_TC_OVERLAP(csum, qdisc_cb.ct_flags);
-         |         ^~~~~~~~~~~~~~
-
-
-vim +/__compiletime_assert_859 +702 include/linux/compiler_types.h
-
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  688  
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  689  #define _compiletime_assert(condition, msg, prefix, suffix) \
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  690  	__compiletime_assert(condition, msg, prefix, suffix)
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  691  
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  692  /**
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  693   * compiletime_assert - break build and emit msg if condition is false
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  694   * @condition: a compile-time constant condition to check
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  695   * @msg:       a message to emit if condition is false
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  696   *
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  697   * In tradition of POSIX assert, this macro will break the build if the
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  698   * supplied condition is *false*, emitting the supplied error message if the
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  699   * compiler has support to do so.
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  700   */
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  701  #define compiletime_assert(condition, msg) \
-eb5c2d4b45e3d2d Will Deacon 2020-07-21 @702  	_compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-eb5c2d4b45e3d2d Will Deacon 2020-07-21  703  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+On Thu, 24 Dec 2026 at 03:04, <netdev-bot+sinfo@kernel.org> wrote:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
