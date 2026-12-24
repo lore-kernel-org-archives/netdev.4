@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100263;
-	b=W47Rno0Sdn0pKuGgocJzJ5QNV6KXVUAiY76hBof8Ep3w6gLtHkwZehnSa7uPPETUrMLJ
-	 qLYA50dm1o6BuvqkjSPJa3NRPCU9eMBQeh0xBRKKOzBZf+U3ANIIOI42IOZXE7LwwyTFc
-	 yxX1iVvuM60yjHIvj1KTTMOaOYap2G+dg1fy2qv8o4Ax4uNXcEk2w6YnuIwTRC8XjGABu
-	 KanqPlvTsBMkoQCMYFR57Sfujx6LDqIlmy1Udb9ZVUdDqk1y9sj6Uug+01bUPCLMi/+n3
-	 fzD91RSn26Zy/T5scOZ2W/j991Sa5rxdC5z/3YTLRG5sJaRVhA5B+sgaesnU6evh5Ag==
+	t=1798100445;
+	b=o+FEVY5VDfmf8trNjXzjupO8XRlGN40jbcmiqQrVh5HXZl9Tp22oP3EtT00tqpf04oLR
+	 6j5pT4DQbUSzBVY9ayui3ATqX2P8nDg56lqDfckI5nyXdy/oeefaixPRps5dNA/ON9h1q
+	 AEBZE3YqynFWKzCREjI6z52or1572NJGOvxodkjtB2hLFaE/dbz0xm6SFJ5/ALP0E+X2t
+	 djfHWL1t0vHDbqPSQf4OG7M70Ikz45E7ev9DkcN3tB9r6rq9con4gUcEC2BjoJx+gQ3Hx
+	 A9rld1Szzbh9eK8U8s+edVCo0JG0Y7ZhawETOfOcm381eJHJ14zAFWF2WT/uhio6LpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100263;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=scIZvp+IhoV9Al6cfhCikGP7Z7t6UoIelpfEhFEXBd8=;
-	b=zk7kKAqb+nSIJnzBbT+zyOLMl33OMcUef0pwtnir6U9SSNI6Pt2hL/+zU7nyrzWqLoCY
-	 CiyAOljKgCtEjabblJZsuXrqD33DdThhYk2N1GLY0D7gegrF71J0eA+cyi0x1D05ndLp5
-	 xvyVsM3gbqWn4/K2KzphaeEwwagBsoO51Axwbi/5uU6aATMKzFgJX13QaSaosWuC9JJWc
-	 m4A4sbZ2qtFHu5LWA4BJdV18o4l073ajobWNiAX56T/knxQHruPxXsQP8BJe5uKpiimqB
-	 65QddWATHg/Euh92J+lV0EXnZuizBiaG9pz/uVyAoFaZgOtZ4gjo26pQo9OKHDOXf6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100445;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=80bLcQvKnUwkNlS8MNDzkY1+/u9AFzAFI+jgnKSnV/c=;
+	b=hxf2tOq/AHorR/OffJPH+Io/0gl3QR+P910G8LAJWomv9Hh0IzPqnzDd2Zd65vzMHd5M
+	 W2ZBrvJAG253/O/zfHwWEs7o1KQ+PoaIhYk+/x8Q3uYUOdobOrRE3LbXk30Rkmdo+mqGh
+	 lwYPqDwDavyPvGFOFwmmhW8YlpP89b5NSMvwUr4Ua++u7GyjgVBVMqh9YXBIUyp+h2NCu
+	 ubWvC7auXU+uEwsM0Lz3iLomXA8RdLixZ9I37+6a9xTJ++S2bbwbr1AK+KHvff57QuAFS
+	 t3RnW27wKEq2DwQ9KNgze2n6mtKEFJJswnyrElvql+KhuQcb4/6Rxkp2bats1CvQmeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bOE678ll;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/tevFMt";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EF0606A31A;
-	Thu, 24 Dec 2026 08:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5EF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CAA606A31A;
+	Thu, 24 Dec 2026 08:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bOE678ll
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=scIZvp+IhoV9Al6cfhCikGP7Z7t6UoIelpfEhFEXBd8=;
-	b=bOE678llceMJDwLrvGn+jL6in1gAL8dcXs9urVi27HfVZLTUksB9qXtetNfHrjeLAqHR1uzsI
-	htMNtOvApb+hLQkLyB3R5Qg8ZAriDBq/F/seZTEWRzd/BKpCxlO7tdaRJWZCMxKnOWylr196KIJ
-	jz0kceQDmmrKNj8drsXeHhw=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jw1rh4tgbzpSvr;
-	Thu, 24 Dec 2026 16:15:32 +0800 (CST)
-Received: from dggpemr100002.china.huawei.com (unknown [7.185.36.245])
-	by mail.maildlp.com (Postfix) with ESMTPS id 99C7840561;
-	Thu, 24 Dec 2026 16:17:26 +0800 (CST)
-Received: from localhost.localdomain (10.50.85.180) by
- dggpemr100002.china.huawei.com (7.185.36.245) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 24 Dec 2026 16:17:26 +0800
-From: Fanhao Meng <mengfanhao3@huawei.com>
-To: <richardcochran@gmail.com>
-CC: <vdronov@redhat.com>, <davem@davemloft.net>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <liuyongqiang13@huawei.com>,
-	<mengfanhao3@huawei.com>
-Subject: [PATCH] posix-clock: initialize clk->dev and cdev.owner before publishing
-Date: Thu, 24 Dec 2026 16:33:42 +0800
-Message-ID: <20261224083342.579711-1-mengfanhao3@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/tevFMt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB081F000DA;
+	Thu, 24 Dec 2026 08:20:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798100444;
+	bh=80bLcQvKnUwkNlS8MNDzkY1+/u9AFzAFI+jgnKSnV/c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=G/tevFMtR0nTujbjixCHq6hEn2xFj8RKMJMssxP+BUZ7BonMcI6faXgeD8cysTIEH
+	 ofVuWWORd6FI+bA00+1KZHt4uXCZurNpedIgK+XovK5BnbS2cUexg+5MT9fPYQ7V+n
+	 lQu9ZCALMah9RMt/Ut6ANnShznMjAGb64bADJiDBO8PNHLnE9klNF78sskjbqYkZPw
+	 +hR+9lIRqIBRutozOPSBKzBWicBF0iXflPYdzjfKHmTRp9wo4XCZOj1Scb4yTPOEln
+	 rsMMVbNc4RPdXFnxgcOo45SG4JRRJ50bgpdUILCUpl98p9RMtiRAa4jEC/ReWgB++/
+	 3p8EGnr68dEJw==
+Subject:
+ Re: [PATCH net v2] r8152: Initialize the read buffer in generic_ocp_read()
+From: netdev-bot+sashiko@kernel.org
+To: weidongw@illinois.edu
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
+ linux-usb@vger.kernel.org, netdev@vger.kernel.org
+Date: Thu, 24 Dec 2026 08:20:43 +0000
+Message-ID: <179810044357.179043.15078643372447287875@kernel.org>
+In-Reply-To: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+References: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,61 +63,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- dggpemr100002.china.huawei.com (7.185.36.245)
 
-posix_clock_register() calls cdev_device_add() before filling in
-clk->cdev.owner and clk->dev.  As soon as the cdev is visible, another
-task can open the device through chrdev_open() and enter
-posix_clock_open().  That path tests clk->zombie and then calls
-get_device(clk->dev), which is still NULL at that point.  get_device(NULL)
-is a no-op, but the open succeeds and later posix_clock_release() runs
-put_device(clk->dev) after registration has completed, dropping a device
-reference that this open never acquired.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-When the device is a dynamically removed PTP virtual clock, the bogus
-put_device() can release the ptp_clock containing the embedded cdev
-inside posix_clock_release(), before __fput() calls cdev_put() on the
-same cdev.  This produces the KASAN slab-use-after-free in cdev_put
-(or, depending on timing, chrdev_open).
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-The cdev.owner assignment has the same publish-before-initialize
-problem: cdev_get() may observe owner == NULL and skip try_module_get(),
-while cdev_put() later sees the owner and calls module_put().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Initialize both fields before cdev_device_add() publishes the clock.
+- [Medium] The commit message lists short transfers in get_registers() as
+  a source of uninitialized data.
 
-Link: https://syzkaller.appspot.com/bug?id=dd35e38993f9b65c42db9314a5072ea01f21d47f
-Fixes: a33121e5487b ("ptp: fix the race between the release of ptp_clock and cdev")
-Signed-off-by: Fanhao Meng <mengfanhao3@huawei.com>
----
- kernel/time/posix-clock.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+--
 
-diff --git a/kernel/time/posix-clock.c b/kernel/time/posix-clock.c
-index dab37295c8c26..27da013dbb799 100644
---- a/kernel/time/posix-clock.c
-+++ b/kernel/time/posix-clock.c
-@@ -164,14 +164,15 @@ int posix_clock_register(struct posix_clock *clk, struct device *dev)
- 	init_rwsem(&clk->rwsem);
- 
- 	cdev_init(&clk->cdev, &posix_clock_file_operations);
-+	clk->cdev.owner = clk->ops.owner;
-+	clk->dev = dev;
-+
- 	err = cdev_device_add(&clk->cdev, dev);
- 	if (err) {
- 		pr_err("%s unable to add device %d:%d\n",
- 			dev_name(dev), MAJOR(dev->devt), MINOR(dev->devt));
- 		return err;
- 	}
--	clk->cdev.owner = clk->ops.owner;
--	clk->dev = dev;
- 
- 	return 0;
- }
+r8152: Initialize the read buffer in generic_ocp_read()
+
+This patch zeroes the caller's buffer at the start of generic_ocp_read().
+It also allocates the get_registers() bounce buffer with kzalloc(). The
+goal is to stop uninitialized stack or heap contents from reaching
+callers that ignore read errors, such as ethtool -S.
+
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index d3bb7ee9c9bf3..c2892b33b482b 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -1372,7 +1372,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
+>  	int ret;
+>  	void *tmp;
+>  
+> -	tmp = kmalloc(size, GFP_KERNEL);
+> +	tmp = kzalloc(size, GFP_KERNEL);
+
+[Severity: Medium]
+
+The commit message says get_registers() "copies uninitialized memory after
+a short transfer". With kzalloc() the missing bytes are now zero. Is the
+short read still reported as a success, though?
+
+r8152_control_msg() returns the byte count from usb_control_msg(). It
+treats any non-negative value as success, which also skips the error log,
+rtl_set_inaccessible() and the queued reset:
+
+	/* If the write was successful then we're done */
+	if (ret >= 0) {
+		tp->reg_access_reset_count = 0;
+		return ret;
+	}
+
+get_registers() also checks only for a negative return. It copies the full
+size out of the bounce buffer and returns the short count:
+
+	if (ret < 0)
+		memset(data, 0xff, size);
+	else
+		memcpy(data, tmp, size);
+
+generic_ocp_read() also breaks only on ret < 0. It moves on to the next
+chunk and returns success.
+
+That means ocp_read_byte(), ocp_read_word(), ocp_read_dword(), the
+read-modify-write helpers built on them, and the tally counter read will
+get zeros for bytes [ret, size) that the device never sent.
+
+Could the read-modify-write callers then write those zero bits back to the
+hardware? The comment in r8152_control_msg() warns that writing back
+garbage after an unchecked read can wedge the adapter.
+
+Would it be better to treat ret != size as a failure in get_registers()?
+usb_control_msg_recv() does this and returns -EREMOTEIO. For this case,
+that would reuse the existing 0xff fill and error return instead of the
+kzalloc() change. Ideally it would also trigger the inaccessible/reset
+handling.
+
+>  	if (!tmp)
+>  		return -ENOMEM;
+>  
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-kbug-l2877-v2-1-ec21f8d8e4fb%40illinois.edu
