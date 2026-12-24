@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116781;
-	b=ySpYOARdDhJ1oBKoHsMXLyB2jq8+1w7zMMh0VARsPqALZmXC55oRELUudoSAASmlX00c
-	 zBXlgYvoMYy8wh/L6XTX7CUHZHBsGC1IzorsZzyIHTqEIEMr0CeYSAEGzeyB9lTuAwdDH
-	 dvrgcPcWeRln1MQUthgkok04Msr9Jpe8g6syfuEZ3RnOtTmdo991PMWN9QGes3CCv0Xp8
-	 U5tPkMJRTC0H2MnbGrhuO/OdaVFn1+B7XbREU1G8cgL2uESTpoQW09kkXhMHJOxc2dhCX
-	 9BITjmI9LmzNZkBCNIXeufIeX+v+ArtFiaEQ9cvqAW9EmAWk8asD3399wJoVDQbtmBg==
+	t=1798116782;
+	b=iNtEMl5jmPSEvBnnIOqSR/JrM8vG7LicrXmkYNKij9NIJ2jPaTVnjxTmUY9z6vpHfgVm
+	 hEJE2lErxN4uo55VvHF60McfOPI/6CVQ7za7kyD3gf/vbzpeUbdq2fNcUJH3f9dASBT9R
+	 l8GaiDktLUUwrWd1mpk5/1XaSjh1wA+ejaJW3vh6bLa03mf0bZVIWSvp6Ux2zj9lbybJL
+	 FU8Q5P5YFL5ctamKZz9HHqIEdwDKKqRtEpPTnhT2QFgStYRWj8PFGX+lT+Aw3nANKkQaC
+	 6/h1OE85GxkqjfB75lSLOnYdlwD6PRjSdAEXfWix8SrJXp63KXqey9//Cw6U5gJpIYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116782;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=75/ZgvMK0WVYCkIq5m2KRKBTUTXLa6MGeUcCGXWvmI8=;
-	b=unWwAEzcVNpNxeF9yc+2yc3MgBcapaCZ2G6VR2eu2oLmyqngOTMQQuAaH2LztwMVKzSw
-	 cSZlUM1TpFBUdieHHMzbMSJPDkQowMWbKd/6zqDb+QgJPlXQPTIvnuASyRtoD7ONEzy58
-	 bLDzdWJSrr5GcNDsaZO3Oc9iCNa0ERqOVLer2zQdyAQOkltyipL4yOYMDbaQZrbiJ6Ttq
-	 W/YFJTlJCeVP+7KS+lMqZ5XsSYEBkvkfvxfazg8cj640vEu8FnPBm1oLdewAqa9pj+Uui
-	 fDqUkSkRy+F3uLEqHicOLdfKR74pEFgY0nsafgDoZs6XTaXZlVERriF2R+pXN3Sxfyw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mVfEJmZzi/mN5YzQS9nMw4Brz6Vj8d9cWa9A6HlRp9Y=;
+	b=5PrGzQkyc6Ok7fPRM+p37zbfU+m3pySsPn1odtB68rTgQnLrZaqz+xvPOZOH8Ms/Pqla
+	 Pkh+a6pKjWeO8i+y23p75edHiupLRfDE+gfLbDMRu9uLoStOAZFN0qodLOBIMl5tKegZB
+	 0n9UDHcuwxEn4P0jKUs+xzjT5y0vS+a6QM+2d2OMWy6JDSJtksIUCGru0+g/oJ5H0FTRR
+	 78ktc0A04edSTzbBRym+0E84DjIs2nFQfEC5GdTvXtvFSYmmh5lOduxEHGFic6hjiDCy1
+	 yncOq1qSUQsiG/3WFrodcOpZrv7e1beqeGKIe8zxJA2L1f+tTFbK4FkQmp2HFXQueYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtvWJcfN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+Q509RG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123A9606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38016606A333
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtvWJcfN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052DE1F000D9;
-	Thu, 24 Dec 2026 12:52:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+Q509RG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6431F000DD;
+	Thu, 24 Dec 2026 12:53:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116780;
-	bh=75/ZgvMK0WVYCkIq5m2KRKBTUTXLa6MGeUcCGXWvmI8=;
-	h=From:To:Cc:Subject:Date;
-	b=QtvWJcfNGYHnMgw/T4ozCw7gdK5PktuzOY08E/kykWWeZhbUEBvd2gNBIjrt/yZxR
-	 hp0ugh3R0GQ8oci3FffntRIPdSesW9UikaQ9xUPZVZkzn2PM5NCZLLEhpXw+52QHMv
-	 8fM+lGezBYPoWrKoO82qI20iQfS7/MLECgQKYe84Z7ybD63oq4ultIUFosqLI68mai
-	 Anl+JLy/tYW8MUHV9dIdPBJCRCt/QIgmXS8eoQ616Ja1OEWJ7lcDRC7teBXUZFqHUu
-	 3MQyLVBTSUpaT9Jt4E8m8iG7EQL/XWi8mndSL3a1tl0rjssGE2rjs3TV6ZNmOtG8Rb
-	 42pCUqMQ8ibgg==
+	s=k20260515; t=1798116782;
+	bh=mVfEJmZzi/mN5YzQS9nMw4Brz6Vj8d9cWa9A6HlRp9Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=L+Q509RGGkMowGkbn9mIi0x5uuG1d4h2i/TtBj7X65Q9fc4yodZNLXy4yV2FLRlPS
+	 SpV4Muzug89sLiywfaSReMKzLlA30sA75VOwlxH2wufXzsR8kHNs6316noe4dsA70E
+	 5A+gLUod/y9ivlrz049O8plooU03uprdlCnYdWCp5ayu7+gkB+9nuGrCj2bQXFt7N3
+	 jk6MCfN4ht9MXQLvRbGylNksCLmC3AieidmaEHiiKjZXx54Vt4qvlYoD93chgFO6qT
+	 tvCsV7Q7g64rP8mKe3PTaj7x7/L0foOBPeOr45Ez1PUlRTqpjd6EYrXqHFu9xpbXoO
+	 Nj1HQi/SgRCmg==
 From: Sasha Levin <sashal@kernel.org>
 To: Shahed Shaikh <shshaikh@marvell.com>,
 	Manish Chopra <manishc@marvell.com>,
@@ -49,10 +49,12 @@ To: Shahed Shaikh <shshaikh@marvell.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org
-Subject: [PATCH net v2 0/2] qlcnic: fix RTNL use when IP addresses are restored
-Date: Thu, 24 Dec 2026 07:52:57 -0500
-Message-ID: <20261224125259.3896312-1-sashal@kernel.org>
+Subject: [PATCH net v2 1/2] qlcnic: fix RTNL deadlock in 82xx PCI slot reset
+Date: Thu, 24 Dec 2026 07:52:58 -0500
+Message-ID: <20261224125259.3896312-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224125259.3896312-1-sashal@kernel.org>
+References: <20261224125259.3896312-1-sashal@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,31 +66,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 fixes an RTNL deadlock in the 82xx PCI slot reset. Patch 2 stops
-qlcnic_restore_indev_addr() from sleeping under RCU and makes all its
-callers hold RTNL while the addresses are walked.
+qlcnic_82xx_io_slot_reset() takes RTNL and calls qlcnic_attach_func(),
+which calls qlcnic_up() if the interface is running. qlcnic_up() takes
+RTNL again, so PCI error recovery of an 82xx adapter hangs, and so does
+everything else that needs RTNL.
 
-Changes since v1:
-- Hold RTNL for the address walks instead of a reference to the VLAN
-  device. v1 only shortened the RCU section, so a VLAN device's address
-  could be freed during the walk.
-- Cover the main device's address list too.
-- Say why only VFs run the VLAN loop.
-- New patch 1.
+Call __qlcnic_up() instead, which expects RTNL to be held.
 
-v1: https://lore.kernel.org/all/20261218164757.3544212-1-sashal@kernel.org/
+Found by code review. The hang was reproduced in an x86_64 VM on a
+modified kernel: a test harness added to the driver registers a stand-in
+SR-IOV VF without QLogic hardware and calls qlcnic_82xx_io_slot_reset()
+for it, with the PCI and firmware steps of qlcnic_attach_func() skipped.
+lockdep reports the recursive locking, and the next "ip link set" blocks
+as well. With this series the call returns and lockdep is silent. The
+stand-in is already marked up, so __qlcnic_up() itself had nothing to do.
+Not tested on QLogic hardware, with a real slot reset or with selftests.
 
-Sasha Levin (2):
-  qlcnic: fix RTNL deadlock in 82xx PCI slot reset
-  qlcnic: don't sleep under RCU in qlcnic_restore_indev_addr()
+Fixes: 50d65d78897f ("qlcnic: protect qlicnic_attach_func with rtnl_lock")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/net/ethernet/qlogic/qlcnic/qlcnic.h   |  2 ++
- .../ethernet/qlogic/qlcnic/qlcnic_83xx_init.c |  9 ++---
- .../net/ethernet/qlogic/qlcnic/qlcnic_hw.c    |  7 ++--
- .../net/ethernet/qlogic/qlcnic/qlcnic_main.c  | 33 +++++++++++++------
- .../qlogic/qlcnic/qlcnic_sriov_common.c       | 13 +++-----
- 5 files changed, 34 insertions(+), 30 deletions(-)
-
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+index 6c48cdaf25c0f..ecd2b1c5da968 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+@@ -3803,7 +3803,7 @@ static int qlcnic_attach_func(struct pci_dev *pdev)
+ 			return err;
+ 		}
+ 
+-		err = qlcnic_up(adapter, netdev);
++		err = __qlcnic_up(adapter, netdev);
+ 		if (err)
+ 			goto done;
+ 
 -- 
 2.53.0
 
