@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077019;
-	b=nzPsp3l0WpwHSSGXKNGKHaaRKXZsu7dj/JVsV+vtYT6+g9kQT0GeYgR5anSHoUjOq0/+
-	 XC6jDg9H5bLmJGGjYcshJqwGsT5bxR58CABxEs/1zGeVqNt1X8e0EYyIHXTonOHsKExKd
-	 DadFZ6CEW17HD6vRPsNApzSWcUI+gzlVxarKz4nZ22fJtXMizuKhf0y53EM0JP6jWkwOl
-	 xWiGu8wwXLxKkuQWUwXTYeeUtwQegjPx+xop/8hHoqww38LJ/HWme973Mnt7Oca7HZRKH
-	 LrZ0NRM74Ysj8aNhB7nXF2jZt1YYei+bYU0N7SQkuMDoSC116diKjXdx0rt/K8cHfZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077019;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1YuX9/zpBz5AT9WgV0+zeY9elyPeKV08ovXIhVP0pQM=;
-	b=WZOBbyxDdop+JZDXxozOlBbxAAUh3vE2mXRRvSrXjWQe9JV240VgQD3/dwDTNyuElBiN
-	 1HE2IWjeXSOa6rQov2NJCPiOdKXAvhPsz4BFK5WpNU2AYBfwvhIjP4vozROIqoZFrssFO
-	 NYgAStf24eOScsSHGgJqI6jfStwDsHZzuw4DfdklVvVEIh5qjNq+YSm+LO7KHJK8jA+7u
-	 Z0oxNBMn0IIkc55s3hfkiaIGB6R5ToQtZHvZB3wD9vVKxWJaE28Fsx+8+peivs06dODo4
-	 XvyZ0glkDJq1eN8XbsPCaVg0ZQGtw3floLECu+j/yV5+Z7xF5MayieDhGuyWGDjrAZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798077510;
+	b=o9im4RaLZtMoKTx8Ixa4jGUYrwitFuocT9KbeSs1BcyP5ubdafcifOi1WoWXcORDT3/r
+	 kfr+PXBzEiboMcC/RKFOGrBLh2q7LKZloFMhMrH/cjldPRRAwtD9d4xyJ+YagvdGvylmH
+	 9EGXcIDtWr7Z7EG1ANOcfigSeOJhz+SUBRMqp5lnKTIF/e+SCvOS1HSy5OvfvYJacvXr1
+	 iHYMqJdrJmG8iy1psOJwlUyFR6A1FJlNX5zLVLyte0MP2c0+o0W8ItJUbbXPOtDYGFrp3
+	 KcvcYd8ZjBdlWtlxO61X5IRFOMe34RyWo++JIg0QoVuUXK3h3aNNi6704LCjidePlZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077510;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=VLyMP0f2mBben0OcY2y9FT1I5p6VFgsCDo1Dt8RlmAQ=;
+	b=y//Gw5sArvO9uMmMaskN8DwC90ekyayrAKz9mIp8agSQg+49Pm23L3T2ZKrnJRhsN2W/
+	 XxrdyYEghJkRb9XWtpJhDbuqLO9KeGpMacCXaCYw3H7JdLe2oKW8nJwWUjiDQoqQM8QLi
+	 EoiLI9U/5zSwJofCYq61ewgw0qXnfClQL9VY3mGHBUILNF/IMPg+NwyxsFE0wuLwRkH47
+	 H6qMgwcb9p3ud5EMXPT0VVYQ2BZkXUUB4ypHsGzUWQUHFmNZtm7ItJPhblcmEX2DA4Sj5
+	 Ji/tRQZWpyOP7wieycgCzwSPAW4PngwRhPZIgkFYmb08sZShYvGBC70MiCkT/Jk0CbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjGzpS85;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31727606A31A
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 01:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31727606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 5b61d2c8ff3c11f19a56ed5b684f684d-20261224
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1e5cf215-4583-45f5-a69f-da80b221b109,IP:15,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:15
-X-CID-INFO: VERSION:1.3.19,REQID:1e5cf215-4583-45f5-a69f-da80b221b109,IP:15,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:15
-X-CID-META: VersionHash:7db8b62,CLOUDID:5ce0981f9fc976d21391e32dfe632d68,BulkI
-	D:261224095014GEBAUAUP,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|136|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0
-	,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:
-	NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 5b61d2c8ff3c11f19a56ed5b684f684d-20261224
-X-User: zhangminghui01@kylinos.cn
-Received: from zmh-y9000p [(116.128.244.171)] by mailgw.kylinos.cn
-	(envelope-from <zhangminghui01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 466904593; Thu, 24 Dec 2026 09:50:12 +0800
-From: Minghui Zhang <zhangminghui01@kylinos.cn>
-To: Inanna Malick <inanna@recursion.wtf>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Davide Caratti <dcaratti@redhat.com>,
-	Pedro Tammela <pctammela@mojatatu.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] net/sched: act_nat: release goto_ch chain reference on kzalloc failure
-Date: Thu, 24 Dec 2026 09:49:26 +0800
-Message-ID: <20261224014940.77942-1-zhangminghui01@kylinos.cn>
-In-Reply-To: <0e693070-16fc-4dd6-ae2d-c8a2cc9f40b9@slotpi10m24>
-References: <0e693070-16fc-4dd6-ae2d-c8a2cc9f40b9@slotpi10m24>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07D3606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 01:58:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjGzpS85
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798077510;
+	b=2PCJiPHUzwSkHiBQcFUNTGmiJwNJTyiQq68VVaH2HP5NiyVQYXrEg3mnvQSlO+X0Iuh0
+	 VNPynJNUKq5/Pm29XJ7L+uOgpvaPfE2NwtOiRb+uUd6I1Zw0zbcP2/4AfKyYC3p69xlPk
+	 MxHPfg106pVIyNw8gEeTPWg839fHZ8i5nkWKXT/i4gTpUJpM4hspxUvLBS28A+iTXXdbA
+	 Vu176eubW8W88z8nPhEIM5oKaHVoc/mMvc6JagkHGV5iMZ02OPXdilwPDb6+cZYxXSXPC
+	 wy4Nr7VNvw8PnOUHVdh3ue/xjwzmIPs3D2vfvDUr/YQUdufSGS9635Kfs1/hjk1acpA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798077510;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VLyMP0f2mBben0OcY2y9FT1I5p6VFgsCDo1Dt8RlmAQ=;
+	b=p2u8otwVldg3CQ03dwcZbhPqcV62bzO23UGzrUxSPt/9YgZxt9u0eEpqza/mZ5C5qqky
+	 uawxIIq0tXC34vl7wmLT0f+IE23iu9CzwGZ25y9u69Jy9esVhFVMvC9S1IO9d/3XkcjQ/
+	 Ay3MNdn3MHoznDfmXASTxz4Tl70MYalILUO5ecPXd/iOnDpEsLM9ml4dMnEs2YaWv8riC
+	 S5Yvo6KWHGJ7UL84aXNiTaaPAp9hM9Mu3F813IGw9RVXhjcqMoU7Y1Zbk3eh11PPT2xnT
+	 85OWDEjVSnFejHlKkjVqMT7mcbLIyhI0imtINvNtveL9BdTKTdPj6AjbvmNT9/+ATbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 979541F000D9;
+	Thu, 24 Dec 2026 01:58:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798077510;
+	bh=VLyMP0f2mBben0OcY2y9FT1I5p6VFgsCDo1Dt8RlmAQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JjGzpS85Qi9EgRhulaHjgHCJck5TtK2JrFrfxaeRH0N4bTgE+q/kstOtdLCCJejes
+	 /4NUbgJf9ErEWxYo5zOl+azGVXwySxgK7wwgBuaU9wbtK9qQeArjj4HZkDgkPYwMf7
+	 efkEARtQ8dvtINBa2kJkXm1Nbxz5Ns12fsqwjkHFhYgEJHxAUyM85+WhvCRjzZ8Cte
+	 KkyQlnS2cUBddvZfr+aZzZDGV5cykuvEqpbj5QEqmLm2VqcBqF6Z/tJbt7WtXVYzlh
+	 lWRgU3Wfp5vF9bRADwUjvSAWVkB8dk1E2g2bzxp7ztQrm85PVy6aK0MyF16SD8XqxH
+	 gF0TTGmXhB1/g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E3023572A0;
+	Thu, 24 Dec 2026 01:58:28 +0000 (UTC)
+From: Dawid Czaja via B4 Relay <devnull+czaja52.gmail.com@kernel.org>
+Subject: [PATCH net v3 0/2] net: phy: air_en8811h: fix CKO gating
+Date: Thu, 24 Dec 2026 02:58:16 +0100
+Message-Id: <20261224-en8811h-cko-v3-0-59f82241dd1b@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,31 +83,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22NSw6CMBRFt0I6tqY/oThyH8YB/UFVWtNioyHs3
+ VInmJg3ujf3nDeDqIPVERyrGQSdbLTe5UB3FZBD53oNrcoZEERqTFANteMc4wHKm4dSNuZAFBa
+ GUpCJR9DGvortDJyewOVbxqe4ajmtnnU22Dj58C4/Ey7jv/qEYT5BZaM4k6gVp37s7H0v/VjMi
+ WxY3P6yJLPIMKrahimm+JZdluUDbPx92vkAAAA=
+X-Change-ID: 20261206-en8811h-cko-cc7f52d1bf33
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, Lucien Jheng <lucienzx159@gmail.com>, 
+ =?utf-8?q?Bj=C3=B8rn_Mork?= <bjorn@mork.no>, 
+ Lucien Jheng <lucienx123@gmail.com>, Dawid Czaja <czaja52@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798077508; l=2572;
+ i=czaja52@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=RIjtXKt/2jpq8OQYVGW6DNem46n02XXHVjdQraaidwo=;
+ b=+rVLKf1qmWoKwNnJkbVpFfVa9bm3AHS0mkKDTBrgi2+WO9F/j9sw7xsobP8NLh0a3jKSCaOh5
+ V88Nrib2MXfCE5YRBwzfneYdoB9FiDSNRPb/DYjBPTa/dF6MeOfm2SE
+X-Developer-Key: i=czaja52@gmail.com; a=ed25519;
+ pk=qSPf+kCeNzGA4u2826SQnm52MisXwixIIYOVeW2J54w=
+X-Endpoint-Received: by B4 Relay for czaja52@gmail.com/20261206 with
+ auth_id=1763
+X-Original-From: Dawid Czaja <czaja52@gmail.com>
+Reply-To: czaja52@gmail.com
 
-On Tue, Dec 22, 2026 at 01:35:57PM -0800, Inanna Malick wrote:
-> If the subsequent kzalloc_obj(*nparm) allocation fails, tcf_nat_init()
-> jumps directly to release_idr: and returns -ENOMEM without calling
-> tcf_action_set_ctrlact() or dropping goto_ch, leaking the goto_ch chain
-> reference (and keeping the chain pinned on block->chain_list).
+The CKO clock provider of the EN8811H and the AN8811HB has two
+problems. Its gate ops reach the MDIO bus mutex but are called with
+enable_lock held, and the clk_save_context()/clk_restore_context()
+calls in the PHY resume and suspend paths gate CKO on the first PHY
+attach. Patch 1 moves the gate to .prepare and .unprepare. Patch 2
+keeps the CKO state per PHY across the MCU restart instead of saving
+and restoring every clock in the system.
 
-Hi Inanna,
+I reviewed the AI-assisted analysis and changes and ran the tests
+below on my unit.
 
-I tested this patch on x86_64 in QEMU/KVM.  I built the unpatched and
-patched kernels from c7e9456f54e0 with the same config.  The only source
-difference was this patch.
+Tested with this series backported to an OpenWrt 6.18 kernel on a
+Zyxel EE3301-00 (Airoha AN7581, two EN8811H): CKO of both PHYs
+reads as enabled when the clock is registered, after the ports are
+attached and after two link down/up cycles of each port.
+On this tree the series is compile-tested (arm64, W=1, with and
+without COMMON_CLK). AN8811HB is compile-tested only.
 
-I used failslab and fail-nth to make the kzalloc_obj(*nparm) allocation
-fail.  The filter had an act_nat action with "goto chain 700".  With
-nth=48, tcf_nat_init() returned -ENOMEM in all three runs.
+---
+Changes in v3:
+- New patch 1: move the CKO gate from .enable/.disable/.is_enabled to
+  .prepare/.unprepare/.is_prepared. The ops take the MDIO bus mutex
+  and must not run under enable_lock (Sashiko review of v2).
+- Patch 2: serialise the ops and the check in .config_init() with a
+  per-PHY mutex, so a concurrent clk_prepare() is not lost (Sashiko).
+- Patch 2: return errors from reading CKO when the clock is registered
+  and from gating it in .config_init() (Sashiko).
+- Patch 2: fix the comment and the changelog. The initial state is
+  read after the firmware load, not left by the bootloader (Sashiko,
+  OpenWrt AI review).
+- Link to v2: https://patch.msgid.link/20261219-en8811h-cko-v2-1-0f43d974d4d8@gmail.com
 
-On the unpatched kernel, tcf_chain_put_by_act() was not called.  On the
-patched kernel, it was called before tcf_nat_init() returned.  This
-put_chain path is only used when kzalloc_obj(*nparm) fails, so the test
-covered the exact error path fixed by this patch.
+Changes in v2:
+- Drop the system-wide clk_save_context()/clk_restore_context() calls
+  and the save_context/restore_context ops. Track the CKO state in the
+  .enable/.disable ops and gate CKO again in .config_init() after the
+  MCU restart, so the state cannot go stale (Sashiko review).
+- New subject, since the patch now changes more than the first attach.
+- Link to v1: https://patch.msgid.link/20261206-en8811h-cko-v1-1-1b3c7d84c09b@gmail.com
 
-On the patched kernel, tc-tests/actions/nat.json passed all 27 tests.
-A normal goto-chain action could also be added, listed, and deleted.
-I did not run the other tc tests.
+---
+Dawid Czaja (2):
+      net: phy: air_en8811h: gate CKO in .prepare and .unprepare
+      net: phy: air_en8811h: keep CKO state per PHY across MCU restart
 
-Tested-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+ drivers/net/phy/air_en8811h.c | 190 +++++++++++++++++++++++-------------------
+ 1 file changed, 106 insertions(+), 84 deletions(-)
+---
+base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
+change-id: 20261206-en8811h-cko-cc7f52d1bf33
+
+Best regards,
+--  
+Dawid Czaja <czaja52@gmail.com>
+
+
