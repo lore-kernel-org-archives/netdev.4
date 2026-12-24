@@ -1,107 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109919;
-	b=hOdDQMfkt/v5cezT+45KpIJ4Vew+VFaA0xusdxxRoJkzi7kWzHDAA55gtajCwCRuR2eC
-	 +VoCKCKPpGnDmwxwB6o7g6aDy1yU1G1KFAb4HjPEcMThUnVFWOH34RqrjEcSGT+QGN8f9
-	 HWaFrCcUgpiaazenmDIlNt32GVI93W/ANeRSVJ1y3QHlSQeuKX4C6b3dcMS1UDNcyw0aj
-	 O856yKKB/nfpzuP5vfeDrGm41pK1PBX5LsxqlQrvhLxvPAEOpIivZUwvS7GkEfTEir+Ow
-	 UhVcWXxcsU3VAibbuVAZOcl38lhpolwr0DIXQk7VX8gWXUjG6uVtaGwKrEmnpOmJNeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109919;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798110964;
+	b=4Djzquigs7MhBx4A144sn3Ye8QDDjvbN4mrZyJPIJeGaULX/rlu058GtObzSE2OfqFaF
+	 iw1QbItp9spc0csRjgtqtVwf+c6kRqCV1P9WvrmeXiYptTeXHAsEv4vswE/SfpSgVx0Ra
+	 +iDTV7ulxwgxhMam8kUpXNzBsdhd6VWjfgFvam+KAGvZgJTK950DWdCjqfLjOXof8h+Ks
+	 0W3uWEnJ3c/5YqAi2w7gEjO/UZO3dyAAIQdnGUR7PTpWSjoGB/sEzbZZfxJOuOJ/CwQv+
+	 u/CFuyRGX3zL0/9yBShXYT6pDAyABe4FLpfwlOi/VIwOR45us+BWKEh/ctbC74fbNzA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110964;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
-	b=46WwmVO9gJ2ZP5aCx4d1k1aAclDw6K8mX68Khx2qOgGv9WSuCtVxXNNdpj+34Xc4raSd
-	 aXimObqmmXusOv28US8JddWGnNE7XJGjkfP4K//uX24L9pmbCJC7FQ+jf20spiXbBoPDV
-	 ENUXfmch4LiivYrWx7ZBPoUDGY6y9e2lv7Vc0iyQuvimzNtEofGx/SblrQ6K63EPQKJ+Z
-	 jxOyQ5xjYPvnY0Pozm0rZZVUK1TnugYGBGEMAfDtohnULqPPdGP9F0fLhfH7lUlMbau5J
-	 Empk79bbi+lsgYrCXaVJ8DIki4CSmxnfwnxe0Ld36C8l8k6FcTRWBQSxy/XTjSi+1RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sU+Ge5kt;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=Ktf0/C62LdSa1DYrNgleueSn9jUfw1/6br40/oW1F8k=;
+	b=m9f0KCnBQvsqaeMEnBWgnq5Z7/fBoi5ok+wwCYT6H81zE4GRTkMwChfsJ8lM9A7cWLX7
+	 v1W14kDpeMLQDVOtvD5tkWhcD9PgmT1Mc8EK5rOTqWI3Q418ADm33CmgvbrGvMj3OP7OX
+	 CJiMYdcEuHdvnH8Uq0ymjX0PqikNc0Zu7FQJLdr/Fro7YYq4Bw5uajTXxacqdaFrbRoFT
+	 778C7ODajfrTiSg2iuRxQJtgGGd/nVCb3fQrTrud4zhoNDiV9/INV95Q616KCM8U922tf
+	 IG/OqtjmCQqXBR4wuPmsk4dlSvLDhllLFjs8ftQRqeb8zDd8CxPKcjElRb5j+E9PWYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=x6ajSYhP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E6A606A320
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 10:58:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E6A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20225606A31F
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 11:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20225606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sU+Ge5kt
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1358277a91.0
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:58:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=x6ajSYhP
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c56c8410f28so532392966b.0
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 03:16:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798110962; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Aq2xNwVBsAD6exsThYiFDxe7jLEuIekOCwZac9/NOmiucCyQY7SsaeC4W0mJwdF0oU
+         YW/qWuL/9nPPUgXNBOtQ/Ejerwmr+aGKyy8k1kzctDqx7Ww5YZEOrq3WJEyMS+6iD7I+
+         ta+9+o3+eN+HKyVW59+xhWC2BeskGc7ZOhTICOg+l6osxRtiJAQe4vII/ccUXt6Dn+ue
+         FmYc+OMsrsWVEZ09BMvhCI+3VzxjDKwyOGKiQZTJy6sTnvOHGsKYVUmGa8Rm+EE16dfq
+         AAulacUBk19ZSXQ/cLVC33nlQwN0N3rkikU0FgXWXdt2Vo8IyvWoLyxbey1i54DHj5Qp
+         XnUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Ktf0/C62LdSa1DYrNgleueSn9jUfw1/6br40/oW1F8k=;
+        fh=iNu8ztXcjdu8CbcZuCZR8Bcnjd9uftlWE8XcB0XCce8=;
+        b=eTRg8+6B7SbRB7OCWXiN1C9QCFX17s7MJEZrBZt6UQ0mnrF4crZRdUmIGMYyh+d7Qq
+         wMV+Bz54tfolAlR5dF0hPAGZmocXmfmQ0BoQdQGfI+dRXkNBWXt9NSanJjkCUDtmgdRm
+         BbGNgYU8MlB7544VyWpifqUcMf5IMcfwVjU4aEwvTVlsGrxA/e8Ja9kFuy0+FZ1pJ7VL
+         iGkc/6l+FqU/JudF3mUatPN2xWipWd8V/0aTDSMlgA5sVXfoKPkhl66lhxXrbx2W3/E5
+         kYFB4Oslf2etQtlS0aZ0epHlsg3lAIrThmXZwl/TalnaLYw+rw4e1e1cxHQcoRKpRUzw
+         HxOw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798109918; x=1798714718; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
-        b=sU+Ge5ktBjDww/ODxFhCdP++l2H6h3ndLz/1c+IZRMFPOHJNMLtTGG4dEUR/660c0v
-         bfmEQffXOTea0TNx+s972aRXoOcehO/QtLwsclFhvO+po8UW/aK+6EP7h8S6hrT3U/9l
-         tzN8471VkkFsGkQ17Hl1dF4SiE20N8iEA1ZFCsjXvMjZcQKs8s+Ds6mUTGESJdK5liXk
-         uRYkvE93Eaj23zloXNpDEu4if2riUcu9UjlMta/Q8LqpUd682XMIFxhDv/1AGS2cVclv
-         idS2rktvQeGfMFiEmbYe93DayySsq2Yiyo9Nzy1HyI13tieIq/qFVEK+D3nZ+aHjYxqC
-         qCmw==
+        d=googlemail.com; s=20260707; t=1798110962; x=1798715762; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ktf0/C62LdSa1DYrNgleueSn9jUfw1/6br40/oW1F8k=;
+        b=x6ajSYhPGhqJvwhnv3kd1dxeH41xkY93xYygyopPV/6mM/+/kKfZmV2kDNI6IsxX7T
+         o1D7/QElrDBJFdrs191GBR0zOwrDzF5ZjSMQR0ZAt8w2V2ZyLHhxATJyxsrsbhPICsVc
+         GB1Mu2e7ZB8ujKjRZrje7CZyTML3Ro0bPgHsxxDO+hCaG7x3kkNyvmljE+Zdlnomt/J6
+         AUd1+wtIzw6+Xhlig0Wk/r/czNPQGyxn7JxK0tUKkxcVM1S/MZAUPyP9YIGcs3pws37s
+         9XaNtU5oK+hLwv1vQLSLYhm8H44oVyvGJ0W/VARurlhRuJcqcFpLGVfRpeZlHQDFv/39
+         D6Jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798109918; x=1798714718;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
-        b=H/+Y0EDWTRLfiJdKuIo1IRfvIDqgkIEmswvBkrNem7IlHjN+2CP7Fl2C2vyoFwdkt6
-         bQ77K97xPGxHK64gfjsmfj9zYMqesXikN6AoHMufzlGYfaLwbJxkHGFhzXAdykCTIYeV
-         hY29lsBH7LcgB/JKwVaUF8ci2eiFNSYHQ7RTyEM/qPqm82DQ6AoF0nMPaPeIhCVW9bV+
-         Z37NcwQvWkuvbS62sPlfYo+qDi1NkhY0xDOUG24+8k/dKPkca6FV1/HXo20tiS95sZHX
-         rlli1gFzQa4pk2vSyr+1vJa1/f7ehfDiYVdRQIDWnaYwHeJMF5idnJbJ8ovgvaccg+NI
-         88AQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVNapbQvbbpc3a0nw3EO5H51dogG1SiR5y80XLN+C4Cnrj24IRbhstS0agl5ehqtDsr/uDoqY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1VsK3Lm7Yr9mNsrAsT5Lffy9Gw+/8YT4yEkCuFD+8YsA+5aDv
-	VhgCqDKe19i5mGzQw+0JR3wCM9NjQU8HJ9WWzIgfLvUIEYUHB7o9P0qK
-X-Gm-Gg: AZFdTZfvUA5NEmivPDyMrDG/oriC6qS3x9LyhDH9zGf1hjoG0FVr8K3pDYgcEXsF0GS
-	tef74rcxoxC69hrbWB2orqMD7cTbXtLLL3Gmm40/DHWxMcyBMAao04FnRnaxRQ+iK0TleH67KCv
-	q5MMdkAFML1/lOYzBszB34eBlmT2BQrvXU+mpDTvwnQZ1LPOpfMsByZd3D+UMBZLoRKZPB6IOaO
-	La5qXhArKqaR66tJemLfAf76XhsCfLWCMt1Uzeq+eC86CYebozU0nNRoJ53gWtjEnMch6zEHIHg
-	GGlzV6ACXd8ZAHDQzIahEfWKdTEupVw4FftnMcArlQD21ezwCYYFuCcP9R44Yg3dexUCK/OAch1
-	21tmHf6jmqSTlaehWStVju7Nzr8WnESh497FtZyx6M2Y9GAyAv47seJ6h603ZLhuB+BMH0j2yy+
-	QdFjkb6OircPqUgoDknNBbDWVJL0HhEYMXXdi9ODGKp0F++9vAeEuVQXqPw2bOkp50DV201hxUt
-	aIPst46GJsbVd6I4MOFAnvRkCk+ikoqIFaMs3qXyzKReEieLu53K9yiGOko9KTv2FL/Otna19S+
-	SwuUNNA9IJVTvDIX8hz0VsmS1oqLXgJGJOdGv3tOqdWSEz37uIn/o0E0pHfAURDyogZafbbnLSK
-	/ac8rAtruvYHz
-X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr6830123a91.52.1798109917564;
-        Thu, 24 Dec 2026 02:58:37 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm18322200a91.4.2026.12.24.02.58.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:58:36 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Gal Pressman <gal@nvidia.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Phan Son <sonunix@gmail.com>,
-	kernel-team@meta.com,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	regressions@lists.linux.dev,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
-Date: Thu, 24 Dec 2026 16:28:26 +0530
-Message-ID: <20261224105826.501365-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798110962; x=1798715762;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ktf0/C62LdSa1DYrNgleueSn9jUfw1/6br40/oW1F8k=;
+        b=RvGwgo+EYSe4y+6vZCTFdqr1uSMuLkuC1BUxnJbvwtBe6i7mbOCOl1z4YF3cqzzuCF
+         TU42GQUaw0+DrsoiCtvsvMZKwnk9wwiK0yNhBQf7Eid6khiGVrfQRvit6Db8l9aXBc2w
+         S53Y7jPZ5SOhYB7NMtg3pYXok22+KILhZq/lQXc85RYnjHAiDK+MMHDS3Yoe79NUJfMR
+         c8zBJaajMvm74g0WHZQCyNZIePtkwKSbvQlANdxaCdHY3H2+LjqwLZHNHD70FcGalKom
+         rgTk4BgYLh7IU6h42sAuQbPwX6OfKC9rCrPKK+zUgVx2Y8yHspn6/P5sL0PEg5BsHZIi
+         6QKA==
+X-Gm-Message-State: AB4q+uFKwnZuyM/a9qMKKARk71Ax7+FnioL1PEiEeczgD2bvEVqWng4x
+	27lEoig6uNIggraM5x5OxDb8/rau8DF4N54nLMpLMY1AvJpb6KpdZAogPBNQGhxRZH6jsVvO3FA
+	2qdKenJoUy90/c9BjKJCsSvK4DpQNyQkGm87O7QEQWQ==
+X-Gm-Gg: AZFdTZedphNFHccDIXTdOCVi645+p2HHS764ceYDyzhwvotIdd/5+iu1SDOKlAMmryA
+	Zotf/d9uiJ9UiljKcSxEXnZgNH+aPFRU1mxtquOxTS2KEZ4C9pIeMiQoOhmISeDi0MMT0WqdaDd
+	Xyq5HeXet6GbKv/i4qbeIC1GjrwKiyN/s5gCKZVmI7/Q/zstfzpGgMZIMcW9J/oRqMeIMUAUoPO
+	HZZcp1bKu1+ZBq3KAqzl+mWmPCoZSzoh6xvT9SLE8dHPd8PNl+y5Zc9KR68+KTQDRtz8KY2C18j
+	SZwB/DqERuGMjeoeD1mqCE52wJa4zGF9X1Pobap0K5U9ZE+IRtGrp+eYtyomgfb0F6cSuO+mEu0
+	Qy25F6hS7BqddwvCjaggdX/ue+7PHqHSBbjaFv6la1zTnbuwr+Pmf3a9s1WZhCKk4wHolkRJlxZ
+	4++S0IsWxneoQXZWE3fl6IOMRTmqQZEaBh4EZgfDmw7Zwh6OPYFeXsF9EBxShSNobczSQfJw==
+X-Received: by 2002:a17:907:6c17:b0:c55:7331:add1 with SMTP id
+ a640c23a62f3a-c59e139e0f0mr663880566b.28.1798110961934; Thu, 24 Dec 2026
+ 03:16:01 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,152 +100,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Christian Schnapka <schnapka.christian@googlemail.com>
+Date: Thu, 24 Dec 2026 12:15:50 +0100
+X-Gm-Features: Aa3M54rxriHnhcRSHI3pyy0QlPkEpOu0fcmyb4QTinpwz93v2XPh2xEtp3JrG7w
+Message-ID: <CAAAQr-qM+v_C4TYs5Loq=RDO4iQ=Y4rV=gxkwxNYbNQ_14at9g@mail.gmail.com>
+Subject: [STABLE REQUEST] gve hw-GRO fixes for 6.18.y (ea4c1176871f, 0c7025fd24db)
+To: stable@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
-wrong checksum and get dropped. The reporter sees this with QUIC from a
-VM on a host with an ixgbe NIC.
+Please consider these two mainline commits for 6.18.y stable:
 
-The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
-to cover the whole skb, like for TCP. Since the commits below it only
-covers one segment. Intel NICs and fbnic then send a wrong inner
-checksum. For NICs that calculate that one themselves, the outer
-checksum is wrong.
+ea4c1176871f ("gve: fix SW coalescing when hw-GRO is used"), mainline v7.1
+0c7025fd24db ("gve: pull data in the header for hw-GRO packets"), mainline v7.1
 
-Cover the whole skb again, and keep only uh->len at one segment. mpnic
-relies on the changed checksum, so adjust it too.
+Both landed without a Fixes: or Cc: stable tag, but by source
+inspection 6.18.55 through 6.18.68 carry the hw-GRO enablement without
+them.
 
-Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
-Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
-Reported-by: Phan Son <sonunix@gmail.com>
-Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
----
+Without ea4c1176871f the driver leaves gso_segs at 0 on
+hardware-coalesced packets. When GRO merges such an aggregate into a
+held single segment, gro_complete() is skipped and ip_rcv_core() trims
+the skb back to the stale IPv4 total length. Up to 61 KB of received
+TCP payload is silently discarded per event, with no MIB counter and
+no drop reason. TCP recovers by retransmission, so the only visible
+symptom is latency.
 
-Notes:
-    b10b446ce7ad, which the report names, still works. It breaks with
-    5f17ae0f595a.
-    
-    Tested with KASAN and igb in QEMU, changed to segment like the 82576
-    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each
-    over VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns
-    over VXLAN:
-    - Before: only the 120 packets that are not segmented by the NIC arrive.
-      Same when the NIC ignores the inner checksum from the driver, because
-      then the outer one is wrong.
-    - After: all arrive in both cases. TCP over VXLAN and plain UDP work
-      before and after.
-    
-    I also ran the TSO functions of ixgbe, i40e, ice, fbnic and mpnic on such
-    skbs, and the inner checksum they prepare is now correct in all five.
-    udpgso.sh passes.
-    
-    Not tested on real hardware. Son, could you try it on your ixgbe host?
-    
-    VXLAN packets that are segmented a second time in software, after
-    GSO_PARTIAL, have a wrong outer checksum with and without this patch.
-    
-    The mpnic part is only needed since its UDP segmentation offload was
-    added (6617d7ba6ea8), so stable kernels don't need it.
-    
-    An LLM was used to help with this patch.
+Picking these two also unblocks bda3c8381653 ("gve: fix checksum state
+and gso_segs of HW-GRO packets"), which carries Fixes:/stable tags but
+does not apply to 6.18.y without them (see the driver tracker,
+GoogleCloudPlatform/compute-virtual-ethernet-linux issue #103).
 
- drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++----
- net/ipv4/udp_offload.c                       | 20 +++++++++++++++++---
- 2 files changed, 20 insertions(+), 7 deletions(-)
+Measured on Ubuntu's linux-gcp-7.0, which has the same gap: a traced
+run shows 4,160 ___pskb_trim calls from ip_rcv_core, matching exactly
+4,160 over-long packets in the capture. Kernel-only reproducer, paired
+captures and bpftrace tooling:
 
-diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-index c5b606e39090..b3ec16421b80 100644
---- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-+++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
- 	struct skb_shared_info *shinfo;
- 	unsigned int l4len, hdrlen;
- 	unsigned char *l4hdr;
-+	__be16 payload_len;
- 
- 	if (skb_cow_head(skb, 0))
- 		return true;
- 
- 	shinfo = skb_shinfo(skb);
- 	l4hdr = skb_checksum_start(skb);
-+	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
- 
- 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
- 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
--		__be16 payload_len;
- 
- 		l4len = __tcp_hdrlen(tcph);
--		payload_len = cpu_to_be16(skb->len -
--					  skb_checksum_start_offset(skb));
- 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
- 	} else {
- 		struct udphdr *udph = (struct udphdr *)l4hdr;
- 
- 		l4len = sizeof(*udph);
--		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
-+		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
- 	}
- 
- 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8c77f6f95fb1..5823a8f768f8 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -488,8 +488,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	unsigned int mss;
- 	bool copy_dtor;
- 	__sum16 check;
-+	__be16 oldlen;
- 	int ret = 0;
- 	u16 newlen;
-+	u16 len;
- 
- 	mss = skb_shinfo(gso_skb)->gso_size;
- 	if (gso_skb->len <= sizeof(*uh) + mss)
-@@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 						  ip_hdr(gso_skb)->daddr, 0);
- 	}
- 
-+	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
-+	 * checksum covers the whole skb.
-+	 */
-+	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
-+		oldlen = htons(gso_skb->len);
-+	else
-+		oldlen = udp_hdr(gso_skb)->len;
-+
- 	skb_pull(gso_skb, sizeof(*uh));
- 
- 	/* clear destructor to avoid skb_segment assigning it to tail */
-@@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 
- 	/* compute checksum adjustment based on old length versus new */
- 	newlen = sizeof(*uh) + mss;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+	if (skb_is_gso(segs))
-+		mss *= skb_shinfo(segs)->gso_segs;
-+	check = csum16_add(csum16_sub(uh->check, oldlen),
-+			   htons(sizeof(*uh) + mss));
- 
- 	for (;;) {
- 		if (copy_dtor) {
-@@ -601,9 +614,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
- 	 * segment may not be full MSS, account for that in the checksum
- 	 */
-+	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
- 	if (!skb_is_gso(seg))
--		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+		newlen = len;
-+	check = csum16_add(csum16_sub(uh->check, oldlen), htons(len));
- 
- 	udp_set_len_short(uh, newlen);
- 	uh->check = check;
+https://www.google.com/url?q=https://github.com/macstab/gve-hwgro-data-loss&source=gmail&ust=1798157083881000&sa=E
 
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
--- 
-2.98.0
+Distro report (same request to Ubuntu):
 
+https://www.google.com/url?q=https://bugs.launchpad.net/bugs/2193565&source=gmail&ust=1798157083881000&sa=E
+
+Christian Schnapka
