@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097766;
-	b=qD2u5dCSeVzBEQLXtrO/gNAamBkAwkiGJXV1pGCQ9nq88cX0vHTuCK+6E7r+f9ap3buj
-	 k0kxhS+FyjTC58Vz3HuDb+kH9LFiIWfhEWDAdWzjKgbgd+a4fSOC5CaDhm6VNphsj6sdJ
-	 aKx7v+yrZFXojCDAkPZCeBgtrXFWSS9Mvj4PgtnO+j3f7LmJobLJ9O/zaDHePwmuedo04
-	 fXOdHqDXBQen5Rh0RmOoLz3tIUvP3Ka3GHlD1y0AuHUXRyShFmyR8o/xguWQsB7RynTB2
-	 1UpSXmrAnbJnzFeDT6x/FVyXm3gpEQMkMFJWNqjftzxqfgb0FucAfGy1vObgwUEKqKg==
+	t=1798097910;
+	b=g0AvtTET/aqQtbIlHieATEvsM33pA1Kc/ILj9EAEdYrY7Di0Q1dOKBDXevjVcDCMMEEd
+	 yn3+IZoplJxoHmFBdrRRNbjUQAwyYxD4HumhPZJnrcWOfVJYVBx7iQZqiCKX2f7F6wfud
+	 p8ZzsNw5hecorCWaHEUJMOKvSPSNnjxgPpbf+xjtne6XoE8dlrmKZ+k8KCqGv8kbzbzjg
+	 UuA5zNsudziJ4ZvmRv/mjTpTF1SNmXDChwhqS/kmKQ6bbTv5szpegd6P2LMY6fldsOU6R
+	 LRERUY78Q/pP6+MQZTJdA1DqU3thfzREXOeZ6eYOHs2uU+Dp3EN1EGgla+3UI/kxxdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097766;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MNxocs5cxgroBhg7l6RYZHtXxbsUWBqTMKhgJvREU2c=;
-	b=uTUlHLn9u+ujvne0OoZf+L9n+CAA6GoWkQzEJKNa8eXdDaHhnmgffAZlcNAekSGhSNPW
-	 bA17LnN2g0Vme5cgfnBEQ9t3h7q2D0c12qZECIRBnNMfGJfu8IqS2eQvR7uPAmc+nmtjK
-	 LWgtda12HaOOP45ek46C8qzNLlvzYyYc0HcMq6n5RwS/88k8uLF2pC69K4Hf1zGPPFmnO
-	 RKXwhrk1vX1ieXqZ/PlshMxgzeSCLpFbOK5N+gdhvhgD+RUhpn2xC0xaPfFtstpYYQ4kd
-	 zm6zBzfZV1e8cBqhrDnuOu7wkv/freB7wzcKtPF5R2tY8xojnbqhxURhJA0vfCj8oEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=hB8tuvMeXx6C6mSxkhqD8V8l4GPotpKmvIg5SVjvV0Y=;
+	b=C9rSBsBedkxTgOjygjiqEYBtsVVvB07fJbQnBKk4IbmBoy5x9bCLb0SBt9bZOKvOq5eJ
+	 3Gp6ZvFr1tujVz3McXz8SZLDiRP8+cregbCrwAg8NCaDF7Z30cF6f3Yx5MlAGuf7hq0Jr
+	 cuRImmtVvexv3P76VQosW57Jv5sKc+Byn0UdoGmp7H+Sd1XXPP6DnblvL4LbtkcBocZ+x
+	 gZQBxfxjElP5CGsrIsiGlygiZ6FqRPnDHrIiwyzzzSd7dKMeNqAkx05yRdRxNyu3w8LcO
+	 1y816skEAAQcPRpTFgK03F4nvaXXS1NcBl5NrDnQUcQS1wCYvTRclKnjrx1fJaGwNKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dtfDAOf6;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLpACUWi;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6E6606A336;
-	Thu, 24 Dec 2026 07:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F6E6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7AB606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 07:38:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE7AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dtfDAOf6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MN
-	xocs5cxgroBhg7l6RYZHtXxbsUWBqTMKhgJvREU2c=; b=dtfDAOf6p6AYCkG0qX
-	L/3+uNu5cqBr7QCD3hV9G9r+SvmsqQO3BlT7p7uokZJ9KWUyBwgzcckQWGZ79n3J
-	hT3zl9vqb5bswf+upiDiJ0xH+5uGZUa56pQDFfBz0jOo0OpJc7PGpQqRQ/HUhhY7
-	Ch4i7bTceOGHB7M3xe3r8PxTM=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXnydKyyxr+HNyMw--.54068S2;
-	Thu, 24 Dec 2026 15:35:38 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: Alexander Aring <alex.aring@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] mac802154: enforce configured security levels on RX
-Date: Thu, 24 Dec 2026 07:35:38 +0000
-Message-Id: <20261224073538.1581722-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLpACUWi
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbeab7f0c3so646646a91.1
+        for <netdev@vger.kernel.org>; Wed, 23 Dec 2026 23:38:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798097909; x=1798702709; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hB8tuvMeXx6C6mSxkhqD8V8l4GPotpKmvIg5SVjvV0Y=;
+        b=QLpACUWiCveRHfn4agohpVNLDIlaiuMV2/FxC7ZMb1P6uWBHMhuCX4LE52ztNWpw9S
+         wQ2cbdwDFYywgMs/E2BHY1TE6C9aKJ1aiDoLCrwDatIrp/cxOxdCU/KLEltrbkri970v
+         LOiY0M4titoLif6Wt2e+8TMshs/rG7RiY87CFVNPMAZhUZMESNiuOcQLDra6UGOf26ty
+         tmmRFNFN8Tb+whUWLV8XxRolsE8OrwL4x2xBCWnhYpujGAtHgcKWufByFPmdopT9YFAv
+         T0rnsU7we03wBbKcBStAXQizGtbuoQ/A0fCK3sN2PJhHh1xWRT1tCJnbOu7vmFi3rTA4
+         Cjug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798097909; x=1798702709;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hB8tuvMeXx6C6mSxkhqD8V8l4GPotpKmvIg5SVjvV0Y=;
+        b=v+pUXcD7d2NPRpHQUaIg6CkLv7vv+GPvzJvJZyQUoqKlrC0QfcRs2jpns9AEFA5rhp
+         2VJ2eWF5G4HQXnsIGoSP67J2U2nvaEjGypieGm8LcPohb0XeBp/vy/v/1qVoLs3k08Id
+         SiB4Z9734pQwG1t76WEloO5DBhFwemh2SGSjU+534eTlAzKwtKxjY/O6mXbJiH/OFqpg
+         GBDdOK5PejwVClcb1VeoxuRbSihMPXIB8Cz3mE7BLd5NKY71dYoe/XpQyi9nlOcZslnB
+         um/hpvVUzS8f2qqYM01OwMeNrCYX3WWPR/rOb3BIUXd/YuBlAmcrz7xV6Wd1s00kWJx9
+         bDTw==
+X-Forwarded-Encrypted: i=1; AL+hErHzfesIdgfdwaqJU+jao7qZXgszou8YykyA+DQEjMl2+Ysed1izphb8YQ9+G939dvjXl9iE1E8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkwZYIRnmHSTWshqKsoC60Tr7b4fNhbxsHtBPokhKUET2DOu6F
+	fmKbaZcMPxBJx/1GDHFSZtyd9hsTC0TXnG6kAQIOwhrbI/xDM1y/k7yP
+X-Gm-Gg: AZFdTZeSim8pkXuwt7xrqNz0aXoaofORsmqpPGrnW0KjCbKUp6PB8Qamhaf+e28V48u
+	DBapGg+uP2OYmwAqeJEgHh/AeN2HJp/7YUkgeJMn9JZ3LXmjFC2+EiBXlSSCh9A2gqrepGH6gu/
+	ufzPq/fPZ7mfzO2UYHZs32I7uCtFRRqBunvxWLqbo6GV/WzOylnXtwP2afvf52zcfMEcie/K57d
+	yTuyiLnWLBpVqsNduYhEth2CSI9owuLR0SYF3CvoJ8x+mS3FMmVHnSu7qm51mFHv8B8vro2ZLiq
+	iPwPbbH1CsO+DZxlakwEUeUqeF0EZNY4GVDO/obmhjyRq+2BvKImcgGk600WbZXVlLNwMJMrPWg
+	XA5Ydw/iw5PP5nrqYkqRvk3mWb6JtpkjRei7/GoTjqBPMNPzHsBLpBumI+B6Yh6Nz9BAxXaL/pA
+	ZvmvH27wTKBUa0FkAjfDdAz3t7W7s3U0PXzU5kKKLyvzUUPBqrlgfPoLXLfiRp6iX1lzDp5FfW9
+	77R5qkorQKK5xxrcvMSFn8rbW0+v1WxBIgN/j1cOeYEmWi/7mc5CnC+sUgMVdhJz91e/QjifWxq
+	QmXH+H8YCGEcD1bHBsQXJspG2t3+niH9P8IMuPXfVVIWNgohRvmsVcfEiOTGwjTTlzYR4NcPoMk
+	bdUGUbqEiongPlEEbq9kjeQ==
+X-Received: by 2002:a17:90a:10c2:b0:3bb:f56f:e19 with SMTP id 98e67ed59e1d1-3bbf56f143amr1695052a91.22.1798097909091;
+        Wed, 23 Dec 2026 23:38:29 -0800 (PST)
+Received: from localhost ([2a09:bac1:76a0:450::57b:76])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm22253758a91.13.2026.12.23.23.38.25
+        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 23 Dec 2026 23:38:28 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org,
+ xuanqiang.luo@linux.dev, victor@mojatatu.com, jhs@mojatatu.com,
+ jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Subject:
+ Re: [PATCH net v2 0/2] net/sched: cbs: update all instances on link changes
+Date: Thu, 24 Dec 2026 15:38:10 +0800
+Message-ID: <179809789089.65377.4121650749180088181@gmail.com>
+In-Reply-To: <179809767154.3287.14048464659333996960@kernel.org>
+References: <20261223044948.5912-1-zhiqizhangg@gmail.com>
+ <cover.1798096720.git.zhiqizhangg@gmail.com>
+ <179809767154.3287.14048464659333996960@kernel.org>
+X-Mailer: git-send-email 2.54.0 (Apple Git-157)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,111 +106,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgDXnydKyyxr+HNyMw--.54068S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFWDJryDWF1UZw18WFykZrb_yoW5KFyDpF
-	nIkrn8Ar1kX3ZrurnxtF4kWryrtrWkJanYyrZ3JFn5A3s8ZryUXFZ2vry2qFy7JFs3Zay5
-	ZF1DGa15Cw1DGaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jY-eOUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwvq+Gssy0siEwAA3g
 
-LLSEC rules must be checked before a received frame is accepted. When LLSEC
-is enabled, mac802154_llsec_decrypt() currently returns early for frames
-without the security-enabled bit. For protected frames, it also accepts
-security levels that are absent from the configured mask.
+Hi,
 
-Apply the configured level policy to unsecured frames as level zero, using
-the command identifier for MAC command frames. Preserve the explicit
-level-zero and exempt-device overrides, and reject protected frames whose
-level is not allowed.
+The issue was found by manual source inspection of net/sched/sch_cbs.c,
+not from a production report, syzbot report, or static-analysis scan.
 
-Review of the receive path identified both missing policy checks. A
-deterministic test was added as a temporary built-in initcall in the test
-kernel and called the production decrypt path. It confirmed the behavior on
-the base and patched trees. The affected object builds with W=1.
+While reviewing cbs_dev_notifier(), I noticed that it stopped after the
+first CBS instance matching the notified device. Since cbs_init() adds new
+instances at the head of cbs_list, only the newest instance was refreshed
+on NETDEV_UP/NETDEV_CHANGE while older instances kept a stale cached
+port_rate.
 
-Fixes: 4c14a2fb5d14 ("mac802154: add llsec decryption method")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: QEMU baseline/fixed runs with the temporary in-kernel reproducer;
-no existing mac802154 selftest covers this policy path; llsec.o builds with
-W=1 under allyesconfig and allmodconfig. Full-tree builds stop on unrelated
-existing W=1 diagnostics outside this patch.
-Verification summary: https://gist.github.com/shaos26/e9e18a386498d0d4ff5a731f3acecfa6
-Reproducer source is available to maintainers; it is not in the public Gist.
+After that I reproduced the behavior with two software CBS qdiscs below a
+prio root on a TAP device by changing the advertised link speed and
+measuring the shaped throughput before and after reapplying the same CBS
+parameters.
 
-net/mac802154/llsec.c |   46 ++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 42 insertions(+), 4 deletions(-)
+I used OpenAI Codex to help prepare the fix, selftest, reproduction/build
+checks, and patch emails, and I reviewed the resulting code, tests, and
+messages.
 
-diff --git a/net/mac802154/llsec.c b/net/mac802154/llsec.c
-index 32565f18897e5..cb3c0cb9c2933 100644
---- a/net/mac802154/llsec.c
-+++ b/net/mac802154/llsec.c
-@@ -1009,14 +1009,53 @@ int mac802154_llsec_decrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
- 	struct ieee802154_llsec_key_id key_id;
- 	struct mac802154_llsec_device *dev;
- 	struct ieee802154_llsec_seclevel seclevel;
-+	u8 cmd_frame_id = 0;
- 	int err;
- 	__le64 dev_addr;
- 	u32 frame_ctr;
- 
- 	if (ieee802154_hdr_peek(skb, &hdr) < 0)
- 		return -EINVAL;
--	if (!hdr.fc.security_enabled)
-+	if (!hdr.fc.security_enabled) {
-+		/* Unsecured frames have level 0 and still need policy checks. */
-+		read_lock_bh(&sec->lock);
-+		if (!sec->params.enabled) {
-+			read_unlock_bh(&sec->lock);
-+			return 0;
-+		}
-+		read_unlock_bh(&sec->lock);
-+
-+		/* The command identifier is the first octet of an unsecured payload. */
-+		if (hdr.fc.type == IEEE802154_FC_TYPE_MAC_CMD &&
-+		    skb_copy_bits(skb, 0, &cmd_frame_id, sizeof(cmd_frame_id)))
-+			return -EINVAL;
-+
-+		rcu_read_lock();
-+		if (llsec_lookup_seclevel(sec, hdr.fc.type, cmd_frame_id,
-+					  &seclevel) < 0) {
-+			err = -EINVAL;
-+			goto fail;
-+		}
-+
-+		if (seclevel.sec_levels & BIT(IEEE802154_SCF_SECLEVEL_NONE)) {
-+			rcu_read_unlock();
-+			return 0;
-+		}
-+
-+		if (!seclevel.device_override) {
-+			err = -EINVAL;
-+			goto fail;
-+		}
-+
-+		dev = llsec_lookup_dev(sec, &hdr.source);
-+		if (!dev || !dev->dev.seclevel_exempt) {
-+			err = -EINVAL;
-+			goto fail;
-+		}
-+
-+		rcu_read_unlock();
- 		return 0;
-+	}
- 	if (hdr.fc.version == 0)
- 		return -EINVAL;
- 	if (hdr.sec.level == IEEE802154_SCF_SECLEVEL_NONE)
-@@ -1048,9 +1087,8 @@ int mac802154_llsec_decrypt(struct mac802154_llsec *sec, struct sk_buff *skb)
- 		goto fail_dev;
- 	}
- 
--	if (!(seclevel.sec_levels & BIT(hdr.sec.level)) &&
--	    (hdr.sec.level == 0 && seclevel.device_override &&
--	     !dev->dev.seclevel_exempt)) {
-+	/* Level 0 was rejected above; all other levels must match the policy. */
-+	if (!(seclevel.sec_levels & BIT(hdr.sec.level))) {
- 		err = -EINVAL;
- 		goto fail_dev;
- 	}
+Thanks,
+Zhiqi
 
