@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103191;
-	b=HFj7qqyXgZq5HEBxBlKNpzYrliUlH89+0Z3+AvFKDudmdZko/RDbqvbu+31xOdXc2Esl
-	 wOsj8rUFQWN2iCy7J7w3ScyFF2cN/92IDst6FFqKBH88I88pRhU4vu6lWOu1y1JNw3nQO
-	 GuqwqnrOi0e0NJmY2GTnscK2hZGyLDBOp0hfs3p62FQPD6+2mduKq4xdKMbowBm1Y5DMI
-	 gbTwEEXVxHEA1aw6dQqpxSuG1h/Yd1fo2uRxuZ3CSCoaXU8aSXA7HNHM7uzF87REycj47
-	 qjwEVjHYtLXFMDyHlaxWyv2RtYV0l60CzCLi7hDTfh+1p6yMtELwJgaTgOmV79fZ0yg==
+	t=1798103210;
+	b=seiN8TDr6KDnQflEpGaL7Es4SIXssmNGQ7IB73biDlslLpI6t8IyfOePuBxNqGgT1D7S
+	 OudIIDRw0XOvdV5N/363J7WNAa82fVYOvaSZKW+L0lAQ9iVEBpdzMtqIWbJVacaEBM3yf
+	 7Ol+VcGu2sYDAnJfQyUeqV8S14Jg5TzAtKh5PMNitTNM9JMXh1bXt1dQ4KoZuRTIwBgZJ
+	 fNTyq5P1jV8MQFYwgwp83SLfND0BaBCMIK0hwVNJ3M+aJlFqdZ1Jtt66g0ObC9nmmJVim
+	 caWe/95BvC32XO/6X6rku2QNIoWKpQ2YsbaYCWoo3PXM/BxEMs1DTW+1M+xws3gsoUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103191;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
-	b=l/73wBjJ5fMZJdwodXZgLcbEvUEWWrQ6t3qOU9x5CclXSspUjCEoKwoTRjSwaCmeBaCB
-	 r4Nr91VIuh3NLS8v3fTS/jhoOntQ3Pxc5rG+nzmdBAIvVXUHtpbYVOEGX8ko6WyexmBMb
-	 Y/Ajfpl3lCIqD/MPl90BHEcGfMQ21GYiIzoU7NdnKENjgMynq8P+d2rQNr6jnqRHK6B1J
-	 6m32PKC2pgzQhpq2STP2X64wIHaiWE0nDHtFKP8Z12Z048hR2g6fX7SnkRLi0cksY8Fw7
-	 kGzUgAa6+iE+zm02yeKHCzo3WsIrfY6BGqP0YkZLyDoBmwg/a6s/czElbFpEwRyFAhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103210;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mtoJ3c+pSXijLTGSHZvUQcFV+PYPZvH+qhPiUm8aAh0=;
+	b=U2O5omlmYRYBSzYflHlcA7F9aIxcYEMqvSlYUEzCXV8o3r2QPK3I9AlRIjiqD93Ito07
+	 BaFHF797ugaaXqXuzfmnr+kRjQRXkPpE4xRGTznRcHLmu7pWZnbofoIgaTXqRrkjdX8B0
+	 hsHZSLz5GTqwH2N1sOMDCUvjkjDQLFPCL/1N9ZR7Su9vrVIn50g0FlJe1FimcKiYBYtYG
+	 WH65VQETDuJBaE3L2pirpFGNyR05yDQyZJ3eBKdk+yB+a9Q5yqpUEFbTG+IdcEEMOjHNW
+	 CsMba6CjUjkGFQbQpFMbShTEE5mTTLjb5g4Yhauab1aOZC3QIhootI29SSSl/1pO+iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mEv2uf/z";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bzldT+0k;
+	arc=none smtp.remote-ip=91.218.175.39
+Received: from out-39.mta0.migadu.com (out-39.mta0.migadu.com [91.218.175.39])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24DA606A31A;
-	Thu, 24 Dec 2026 09:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24DA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56291606A333
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 09:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56291606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEv2uf/z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HQ
-	HJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=; b=mEv2uf/zT61vpb/032
-	xgqxlxU1iDioZHBizvqzEgMHvX4vlgY5/AOSqBWzQVkCBvuAI0wcnDMhzHcmPc9D
-	Gm6FfAj5AE1ctVy+UQAX9I9rotKX+j4kMobdowTdcZDdbunp24zPEbybro3YIs3y
-	xg8CSPjNkkLWl6MnqNq9t5TfQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD338Np4CxrE8FBQA--.2511S2;
-	Thu, 24 Dec 2026 17:05:46 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Aleksander Lobakin <aleksander.lobakin@intel.com>,
-	"Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
-	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] libie: clear FW log state on init failure and deinit
-Date: Thu, 24 Dec 2026 17:05:43 +0800
-Message-ID: <20261224090543.230473-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bzldT+0k
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=yYlDkrIQi8K1qOnpENFWC/39lAeKQGKslh8cHe+BU8E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798103207; v=1; x=1798708007;
+ b=bzldT+0ke7XI72spnFnMmm8wBlcOolBJKz+ZYJwwQodyTeD1o9po7sm40XQJhlHXmvfLHUWe
+ 1KHLI7rFiTGsWdBhNU7qDa1YQL/VdKrsW7jSPjmwTw1jyykp8zKl3yaGPGSFT/DrogdduwspBQu
+ PSG6DHVgm1Npg4zb/H6hnBF8=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id a604cfb1884efeea;
+	Thu, 24 Dec 2026 09:06:46 +0000
+X-Mizu-Trace-ID: a604cfb1884efeea
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 24 Dec 2026 17:06:35 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Qipeng Ding <goodmandqp@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	shuah@kernel.org
+Subject: Re: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
+Message-ID: <ayzgm8O3v1Dr4KZn@fedora>
+References: <ayx9Xleg8a1r-CaI@fedora>
+ <20261224065001.652-1-goodmandqp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,134 +66,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD338Np4CxrE8FBQA--.2511S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4kXw13GFyftw4UKF18AFb_yoW7Cr45pa
-	yrKrWUGr98Zr4xKF1DJF45AFyYyas8Wr4jgF4fA3y5Cr12kayUZa15t3W3CFykZFsxKFya
-	vF1kuryUurn5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jX9N3UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9ws4y2ss4GvhTgAA3s
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224065001.652-1-goodmandqp@gmail.com>
 
-In libie_fwlog_init(), if libie_aq_fwlog_get() fails, fwlog->supported
-remains true while fwlog->cfg has been zeroed. If
-libie_fwlog_alloc_ring_buffs() fails, the error path frees
-fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
+On Thu, Dec 24, 2026 at 02:49:52PM +0800, Qipeng Ding wrote:
+> arp_test_gratuitous() and ndisc_test_untracked_advertisements()
+> print [FAIL] when their verifier rejects a result. Neither records
+> the failure in EXIT_STATUS. Both functions then clean up and return
+> success, so the script may return zero despite failed tests. The
+> kselftest runner consequently reports the script as passing.
+> 
+> Set EXIT_STATUS to ksft_fail on either failure path and return the
+> aggregate exit status after running all requested tests. A later
+> successful case must not erase an earlier failure.
+> 
+> Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
+> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+> ---
+> Changes in v2:
+> - Move the shortened discovery and test notes below the separator,
+>   as requested by Hangbin Liu. No code changes.
+> 
+> Found during data-driven white-box semantic reconciliation of
+> structured protocol data reconstructed from standards with open-source
+> implementation and test code, using AI to perform the comparison.
+> In this case, tracing both [FAIL] paths showed that neither updated
+> EXIT_STATUS and the aggregate status was not returned. An isolated
+> reproducer confirmed a false pass in the kselftest runner.
+> 
+> Offline reproducer (from tools/testing/selftests/net/, before and
+> after the patch):
+> 
+>   d=$(mktemp -d) || exit 1
+>   cp arp_ndisc_untracked_subnets.sh "$d/test.sh" && cd "$d" || exit 1
+>   printf '%s\n' 'ksft_skip=4' 'ksft_fail=1' 'EXIT_STATUS=0' \
+>       'setup_ns(){ :; }' 'cleanup_ns(){ :; }' \
+>       'slowwait_for_counter(){ :; }' >lib.sh
+>   printf '#!/bin/bash\n[ "${0##*/}" = id ] && echo 0; exit 0\n' >mock
+>   chmod +x mock
+>   for cmd in id ip arping tcpdump tc; do ln -s mock "$cmd"; done
+>   PATH="$PWD" /bin/bash test.sh; echo "rc=$?"
+> 
+> Four [FAIL] results, rc=0 before and rc=1 after; kselftest runner:
+> ok -> not ok. Both pass bash -n. No live namespace tests. ChatGPT Dot
+> assisted source review, the patch and the offline fixture.
+> 
+> v1: https://lore.kernel.org/netdev/20261223020359.543-1-goodmandqp@gmail.com/
+> 
+>  tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> index eef5cbf..f8f0202 100755
+> --- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> +++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> @@ -151,6 +151,7 @@ arp_test_gratuitous() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  	cleanup
+>  	set +e
+> @@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  
+>  	cleanup_v6
+> @@ -281,3 +283,5 @@ do
+>  	help) echo "Test names: $TESTS"; exit 0;;
+>  esac
+>  done
+> +
+> +exit $EXIT_STATUS
 
-Both ice_init_hw() and ixgbe_probe() continue after a
-libie_fwlog_init() failure and later call libie_fwlog_deinit(). On a
-buffer-allocation failure, deinit sees the dangling rings pointer and
-frees it again; on a libie_aq_fwlog_get() failure, leaving
-fwlog->supported true allows deinit to send FW teardown commands for
-an uninitialized cfg. In addition, libie_fwlog_deinit() frees
-fwlog->ring.rings without clearing rings, size, head, tail, or
-supported, so a deinit -> failed re-init -> deinit sequence (via
-ice_cfg_tx_topo() or devlink reload) can still double-free rings and
-issue FW commands on destroyed control queues. libie_get_fwlog_data()
-also indexes fwlog->ring.rings and computes (item + 1) & (size - 1)
-without checking that the ring is initialized.
-
-Clear fwlog->supported when libie_aq_fwlog_get() fails, leaving it set
-when ring allocation fails after libie_aq_fwlog_get() succeeded so
-deinit still disables ARQ_ENA and unregisters FW logging. Clear
-fwlog->ring.rings and fwlog->ring.size on the buffer-allocation
-failure path. In libie_fwlog_deinit(), clear rings, size, head, and
-tail after freeing the rings and clear fwlog->supported unconditionally
-at the end. Finally, return early in libie_get_fwlog_data() when rings
-is NULL or size is zero.
-
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-runtime-tested in QEMU (x86_64, KASAN + lockdep) with a mock send_cmd()
-selftest; not tested on real Intel hardware.
-
-Fixes: 96a9a9341cda ("ice: configure FW logging")
-Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-Changes in v2:
-- Clear fwlog->ring.rings, size, head, tail, and fwlog->supported in
-  libie_fwlog_deinit() so deinit -> failed re-init -> deinit sequences
-  cannot double-free rings or send FW commands to destroyed queues
-  (reported by netdev-bot+sashiko [High]).
-- Keep fwlog->supported true on the two post-libie_aq_fwlog_get()
-  allocation-failure paths in libie_fwlog_init() so deinit still
-  disables ARQ_ENA and unregisters FW logging, and tighten the commit
-  message accordingly (reported by netdev-bot+sashiko [Low]).
-- Drop Reviewed-by: Sergey Temerkhanov from v1 because
-  libie_fwlog_deinit() changed substantially.
-- Add Fixes: 96a9a9341cda ("ice: configure FW logging") alongside
-  9d3535e71985 to cover the second libie_aq_fwlog_get() failure path.
-- v1: https://lore.kernel.org/r/20261220093448.183432-1-junlin_0118@163.com
-
-QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
-in-module selftest calling libie_fwlog_init(), libie_get_fwlog_data(),
-and libie_fwlog_deinit() against a mock send_cmd()). All 5 cases
-passed with zero KASAN or lockdep reports:
-- libie_aq_fwlog_get() failure (ret=-5, sup=0, rings_null=1,
-  deinit_cmds=0)
-- libie_fwlog_alloc_ring_buffs() -ENOMEM (ret=-12, sup=1,
-  rings_null=1, size=0; deinit disabled ARQ_ENA, unregistered, sup=0,
-  cmds=2)
-- Normal init -> 2 events -> deinit (ret=0, sup=0, rings_null=1,
-  size=0, head=0, tail=0)
-- Second deinit + event after deinit (sup=0, cmds=0, no double-free)
-- Non-zero head/tail -> deinit -> re-init (ret=0, head=0, tail=0,
-  size=256)
-
- drivers/net/ethernet/intel/libie/fwlog.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
-index 96bba57c8a5b..66c3a74a1ea2 100644
---- a/drivers/net/ethernet/intel/libie/fwlog.c
-+++ b/drivers/net/ethernet/intel/libie/fwlog.c
-@@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 
- 		/* read the current config from the FW and store it */
- 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
--		if (status)
-+		if (status) {
-+			fwlog->supported = false;
- 			return status;
-+		}
- 
- 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
- 						 LIBIE_FWLOG_RING_SIZE_DFLT);
-@@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
- 			libie_fwlog_free_ring_buffs(&fwlog->ring);
- 			kfree(fwlog->ring.rings);
-+			fwlog->ring.rings = NULL;
-+			fwlog->ring.size = 0;
- 			return status;
- 		}
- 
-@@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
- 	if (fwlog->ring.rings) {
- 		libie_fwlog_free_ring_buffs(&fwlog->ring);
- 		kfree(fwlog->ring.rings);
-+		fwlog->ring.rings = NULL;
-+		fwlog->ring.size = 0;
-+		fwlog->ring.head = 0;
-+		fwlog->ring.tail = 0;
- 	}
-+
-+	fwlog->supported = false;
- }
- EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
- 
-@@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
- {
- 	struct libie_fwlog_data *log;
- 
-+	if (!fwlog->ring.rings || !fwlog->ring.size)
-+		return;
-+
- 	log = &fwlog->ring.rings[fwlog->ring.tail];
- 
- 	memset(log->data, 0, PAGE_SIZE);
--- 
-2.43.0
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
