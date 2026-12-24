@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116788;
-	b=fdspbo8hGHN4R/C9EMe9fJqsgzEShgZSReRxaN+n08+TsmTCP6zq40eSZdD9xnQuBF7n
-	 RwR7Xm/0UOsdevHNgmKAs9N1zqbZvS1w6kD3VVmcYHM6YWwpuKpnBoZ0e7QJNEI1nejIH
-	 N9Gcy2ijKjSkBLPWByaE0LB187p/MLO6igltXm716KYz8/nvUiuXtHrifWiGI8Hx4t26v
-	 ihdJG0trWR7HRl7m6T5tdumimPQHNxgKIiaF6hvEF7xZZxmwkQePv1+UT0REB7HsTuptn
-	 US2DYnVYycffSGSFw8NVcSnzPjXXZR3E05UGKr0DCyv1fOSAmOum5bdTUqUJwJ+g8Eg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116788;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yr5p3rbqfIoHLMDM6XYozDfUwmVE2GBVbyV0V3pUeqE=;
-	b=1MeDcU+znLv6gmiQhlJqkV9+hFBZaf3x9R7KZN6Hd9Ig83rwwCwEhmCCHEwwnpnjFtCd
-	 +OwXJWgoqnKrq2KMqwnqvCIGbGq8RPtAKPgptcoZSNQL4USBJndPsbP8H870WeSSNCnD5
-	 ws/XmIfIov4UndVkEC/Ww3f9KCShNVFPmjnU0ACk7JoTIwiAEhmnBVHu7PZKP+gZpwiwB
-	 BN59H2bxeDspB6OmvCH5mObFAMJacDMZtdauPavpi4+3kaNAhuBPkqLDbzIo7pJXFbYde
-	 6uViOMRAHCmTqur9tvtL2WSnkyO8jDV14hqntBQ26DTf8oJhc3xNAisSZoQMjYxaT1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frzr1rU+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798117177;
+	b=xYns58KFZwexod1/mfrUZgEf3mdWzE30kc1QQGrQdoIfk05WHqcIpK5jAuswYmC7sH2Q
+	 sc1l1NE0b9EDyYW69dHk0n3+KpC8skdBuV/zPqSaynfUg1FkfVB/tqsz++m1UFZ6XYdC9
+	 4oYpXF5YRp5uWrocUa7Stn1tGY1Kku30qIdE35JiGpROsyIfLWQZbGKCgN0vVXKobfWBS
+	 iGI/0hKQqzmaUQcslw3Rn24G0CXLoyXGpdSI+Vgnfcjxa+TtiA5RugTD/9rEoGCc5NF5M
+	 gMrz77TOcoVtBQZehUfNvwD/GnefMW97FsIExIJqxxk6ZBFhgaCe72ye0FM7bVbdWQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
+	b=XmM1uh/IWIyUMEmqaRhKfR1IpXpgKfa1jb+rrthrO8YR5gEQESlk+eSmLvUCn7zeqrYJ
+	 4p3YwJWZulHcHH2uC9gHgypcUs+tquNcJkiJ6iwzQTG7CSr5CPj8SS2arFGAZWH3/Rw5T
+	 OCJ4UouajluBDB68W22IwB1Hbt35y6rW12TH8/8ArmJbd6v2p9Vxm69rc6IGC1gGEivo2
+	 DnG69g8mM6YK8Trm7lxwh3ydV8bAo3bO6famd5oQyZzXf07OyedCP4Pp0IdpnkGze2+3y
+	 +IYdCxdNtyj0tsxiU5899XAEbSteUu0d99pQkZn+I60NiJZzMf1dgUhAkeWv5u/RpQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P12WjTYW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7759F606A324
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FEF606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 12:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FEF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frzr1rU+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5BB81F000DC;
-	Thu, 24 Dec 2026 12:53:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116788;
-	bh=Yr5p3rbqfIoHLMDM6XYozDfUwmVE2GBVbyV0V3pUeqE=;
-	h=From:To:Cc:Subject:Date;
-	b=frzr1rU+NYqRRvvzdDHU8pBKIGxuc5zwKxBFVATbLTqNJ5n2zNNejEQq1k5RZz2Tx
-	 LPYroBJOD9mJQ0YkAf3FpfjSX02s381bZWI4W2q4W3RwlQClq+0jLbHl0JstqJXRJa
-	 F1lZMiCozx509+kCyS0REFBnaLaKIZdR7TEUAQAX+2iZUxaBBBE5dXm7tFtG5Q0CWL
-	 HrR1bSjdDSrIWUqpXhOfarcSBezi7QW0WOKSFeJs8WNEtJPs0cRyweJgz/YsM1gT+8
-	 OLlHEgLC/mPbGsaFH+6e/lyovDkKA0r1CcXHN9xc4NRGzus6OD1Z8HZlfrvKgw9W57
-	 o9meFwSiTUuqQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Sunil Goutham <sgoutham@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Hariprasad Kelam <hkelam@marvell.com>,
-	Suman Ghosh <sumang@marvell.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH net v2] octeontx2-af: npc: Fix lock order in the MCAM read and write handlers
-Date: Thu, 24 Dec 2026 07:53:05 -0500
-Message-ID: <20261224125305.3896364-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P12WjTYW
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f76f7542edso20140685ad.1
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 04:59:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798117176; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lOESqgC0gR9jR9mCprNnliK/BuGZSIifsF0oqX8KSY86hi9JJsIqKtWnLvIyc5Mp37
+         IYHIunRp6LGB/a/FbnCgWUWrj1BX0w2wJPn/sbI1s8CbCmrXr6c4YGRPILbkJoKkg7ck
+         KVGlPKkbFPxe4zird2RF7Ni2fHweUM+5RStzKFDVv3mRmiWTKT7tQufpK8Rm3LBWNAK1
+         YAwjRfOl4shyfZKw5QhexM9JONj6FRHEgmP1ZdocHHeP7j8Q/HrmNO9Ga3qIooE9cNyL
+         M+X+QsDabLbIV7nvIJVb3SVrbQ+YlsGJsOGTWb2Cw3VmtRO1MITY5iSqi5Mi3MkXlj4I
+         eS5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
+        fh=wQv/7sHYS4EaDWiwvj/uzOJJNDE49ewZDs3i/8RtjMk=;
+        b=cy/e4alc5gywZfmj+ANpuWRrK3iToAsKvkJ8DvtpefTLCq1QbChkj+7lmj6ajspP1U
+         /B1PEnlEXFiipjlCajixdSHXjFCbAVwVyerctL/SzQ0dBgf8vPlsMmTMFskotwcywXYu
+         DV5QOQprSd1QjNqa9CJ0P6vY5t1OIq2dgSBeeZipJ/44qNBo0iWyp83WvD5q/B5zANLf
+         Egieez5QvJwCjRHaD0sTGHMrjvrZUlG+rZOF30PHu9LFv/TBc7lJN6GaZp7fwvbcUT9k
+         5Srq5kTghRH+FMYQ6w9qJm9DklY7Wd5pvvRxubGB6QVPmOwyNA+zgfDCZ6DM7281zSJR
+         s5RA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1798117176; x=1798721976; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
+        b=P12WjTYWm37N9l41JxXgn42ii4qUXZ3LwePCLcvMoHE7zp070kK0YK61SITHxnX3OI
+         50w58nDH67mIFIYaFdG3at7q/12crh8N8BVd7xhIPA2+IXfv3qzj1JDsQPz/vX5NYEOw
+         d2dlFsBPVIlC63EWMkAoqEL8f6pfC40eYRfWk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798117176; x=1798721976;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U+BVD5YsHJnzFtoIMGO+Vv7vGAM3iB5DRhc/5h/S2Ag=;
+        b=dy+WHEthVHSLBkbKFhCdFUxl/IM27LyAVWGumqcAFFO65solRAY+JS1V7XRJVALbbT
+         rlw+hGzohsn5wvtgGiQj/wqhbfn3+s9bV1Sclt9oNKbwsSbrgMOVTFd0sCpKhH0GiRH4
+         dHo5oj51DtH4QAZOzVtJrXdOJv+mWR8YWHwNv/ZRZza0ktvFRux9IU+Bkz0C36TywnjF
+         p6i+vy+4REoAP4Vxx/3ioH/Qewmwh4cYXBXqMEbuvoLMdV9tVbbBE1j2ZorDfhoTpnci
+         wSmV1C1QjoEaz4/9gTnDLZENKz+KdBxrj741r6gW3XqGxfPVTrKO/NTyMzN2sNRazfY9
+         n3bQ==
+X-Forwarded-Encrypted: i=1; AL+hErHmFKgyQXfjp9Db1OmDGw/nT7zQ70X4Lm/Z2faJ3BD5LIM+4CFtHq7uApspiq7eXthQtkf0+sI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGZEg2547FHwJUDYhmaTCxrbZIeSkqou/kbHPAvpndMmbe+9KT
+	/yg5cNebcCVh5NduuJ179q9wlbiPuwt7bOfP2nn3hc+qbnDBB3qI8Wi/GkMeHU4jfqWdNM7+PAw
+	6EGvcLPI+uFJpfL/UsOYx7czoulrx3ZCuNX7dd9zr
+X-Gm-Gg: AZFdTZcfxhbjnqp/xpL2/oqyi1GkV6I/qaQOhhlOzyVbSKN4Aciof+cSrUTrtktRKJz
+	dHr7PxMJkL9A1CkDUCzbyYxZPb84zN1yfgX/boKRu2cJiXsPlIcmTHnTn816RcyqmIQKORc/q7/
+	NAjRZhUrSQn22vYZA+YmoYZqp6rls/UFV2hODAg9guAgogs3zNGE0E358mycrFJUn9X2OcBJDKc
+	iupAoAgc+GmKbXexpUSe/phKC3hNez17q4Z6mg+IYyX7ykN2t7TtEfE1CqQ97rlI7DaDWy6b9vn
+	cQ3KvAOBJR0g4HLgGCIKi1kxqM8s9c70MeOKjbVNjoaVTJqc2yy5v+UL58M0GMsThVfNHcUb1+H
+	9jAQMpNwMXKBfTqjKyufpc4CesYBxMPdt9h1mol7YVC0tQSY93Th24FKA03rfHWP+mi+1nbkwJf
+	YlX1o4Xd/w+RQ3pLrPQVJqA6SxhcerKJy0Vai7NBgBBgkYwo6QXzPwkoPF/brRz7Rv1TGg8l4KN
+	c0rxDHFgMRmcG7bOHoDi/4/WWwi0A==
+X-Received: by 2002:a17:903:46cb:b0:2f7:39e5:48d2 with SMTP id
+ d9443c01a7336-2f7722f972bmr76340485ad.13.1798117175886; Thu, 24 Dec 2026
+ 04:59:35 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,482 +103,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221222319.9125-1-z2ad0nam@gmail.com> <20261224123309.28829-1-z2ad0nam@gmail.com>
+In-Reply-To: <20261224123309.28829-1-z2ad0nam@gmail.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Thu, 24 Dec 2026 07:59:24 -0500
+X-Gm-Features: Aa3M54qzdKblSi89O7or1__fzQXH0tc5VmehiVqaKsZKux5C7xS8IwrADfzCfp4
+Message-ID: <CAM0EoM=zo34We9+hrcKSwxTj+qoAZzyEeVusTYyqjRZTbyOaww@mail.gmail.com>
+Subject: Re: [PATCH net v3 0/3] net/sched, openvswitch: fix skb state after
+ conntrack defragmentation
+To: Sanghyun Park <z2ad0nam@gmail.com>
+Cc: Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Aaron Conole <aconole@ovn.org>, 
+	Eelco Chaudron <echaudron@ovn.org>, Ilya Maximets <i.maximets@ovn.org>, netdev@vger.kernel.org, 
+	dev@openvswitch.org, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	Paul Blakey <paulb@nvidia.com>, Yossi Kuperman <yossiku@nvidia.com>, 
+	Zero Day Initiative <zdi-disclosures@trendmicro.com>, Aaron Conole <aconole@redhat.com>, 
+	Eelco Chaudron <echaudro@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-rvu_detach_rsrcs() takes mcam->lock with rvu->rsrc_lock held, and so does
-attach on cn20k. The two base steer rule handlers, and through
-npc_fixup_vf_rule() the two MCAM write handlers, call nix_get_nixlf() and
-so take rsrc_lock with mcam->lock held. A VF that reads its base rule, or
-a PF that writes a rule with the default action for one of its VFs, can
-deadlock the AF while a function is detached or reset.
+On Thu, Dec 24, 2026 at 7:33=E2=80=AFAM Sanghyun Park <z2ad0nam@gmail.com> =
+wrote:
+>
+> Hi Jamal,
+>
+> Sashiko found two more problems in v3, and I could reproduce both.
+>
 
-Take rsrc_lock before mcam->lock in the four handlers and hold it until
-the NIX LF is no longer used, so that the LF cannot move to another
-function in between. rvu_mbox_handler_npc_mcam_alloc_and_write_entry()
-takes it before the allocation, so that a detach of the requester cannot
-run between the allocation and the write.
+Give me time to take a closer look at both. I will get back to you
+(hopefully today or tomorrow)
 
-The flow code keeps writing its entries without rsrc_lock. With the new
-flow_rule argument npc_fixup_vf_rule() does no LF lookup for them.
-
-Found with slockdep, a static lock-order checker. Lockdep confirmed the
-inversion for each of the four handlers in an x86_64 VM, with test-only
-code in rvu_af that runs them on a stand-in AF without RVU hardware, and
-then rvu_npc_clear_ucast_entry() under rsrc_lock in place of
-rvu_detach_rsrcs(). With the fix lockdep is silent, and three 10 minute
-runs against a loop of such detaches pass:
-- the four handlers, the cn20k one only up to its LF lookup
-- the other three together with flow installs, with a sleep of at least
-  100 us added after the LF lookup and a second holder of rsrc_lock
-- the cn20k read handler and the two write handlers with is_cn20k()
-  forced on, where the detach also frees the default rules; the test sets
-  two fields of the allocation request for cn20k that
-  rvu_mbox_handler_npc_mcam_alloc_and_write_entry() leaves unset
-All three deadlock without the fix. Not tested on RVU hardware or with
-selftests.
-
-Fixes: bb91f7547f79 ("octeontx2-af: NPC: Clear Unicast rule on nixlf detach")
-Fixes: 4e527f1e5c15 ("octeontx2-af: npc: cn20k: Add new mailboxes for CN20K silicon")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Changes since v1:
-- cover the two MCAM write handlers, which had the same inversion
-- hold rsrc_lock from the LF lookup to its use; v1 looked up the LF
-  before taking mcam->lock, which let the LF change owner in between
-- new subject
-
-v1: https://lore.kernel.org/all/20261218164823.3544575-1-sashal@kernel.org/
-
-Not changed here, all older and for separate patches:
-- npc_mcam_enable_flows() and npc_install_flow() use a flow rule while
-  they do not hold mcam->lock, so a reset of its owner can free it
-- a reset frees the MCAM entries of a function without rsrc_lock before
-  it detaches the LF, so
-  rvu_mbox_handler_npc_mcam_alloc_and_write_entry() can still write an
-  entry that was just freed
-- rvu_mbox_handler_npc_read_default_rule() looks up the LF before it
-  takes mcam->lock
-- the cn20k read handler returns 0 when the function has an LF but no
-  default rule
-- rvu_mbox_handler_npc_mcam_alloc_and_write_entry() does not set kw_type
-  and virt in its allocation request, which the cn20k allocator reads
-
- .../ethernet/marvell/octeontx2/af/cn20k/npc.c | 17 +++--
- .../net/ethernet/marvell/octeontx2/af/rvu.c   | 25 +++++--
- .../net/ethernet/marvell/octeontx2/af/rvu.h   |  8 ++-
- .../ethernet/marvell/octeontx2/af/rvu_nix.c   | 16 ++++-
- .../ethernet/marvell/octeontx2/af/rvu_npc.c   | 67 +++++++++++++------
- .../marvell/octeontx2/af/rvu_npc_fs.c         | 10 ++-
- 6 files changed, 96 insertions(+), 47 deletions(-)
-
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-index 6cd17ab68ee69..b92c0aa24ff5b 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/npc.c
-@@ -1529,33 +1529,32 @@ int rvu_mbox_handler_npc_cn20k_read_base_steer_rule(struct rvu *rvu,
- 	}
- 
- 	/* Find the pkt steering rule installed by PF to this VF */
-+	mutex_lock(&rvu->rsrc_lock);
- 	mutex_lock(&mcam->lock);
- 	for (index = 0; index < mcam->bmap_entries; index++) {
- 		if (mcam->entry2target_pffunc[index] == pcifunc)
- 			goto read_entry;
- 	}
- 
--	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
--	if (rc < 0) {
--		mutex_unlock(&mcam->lock);
--		goto out;
--	}
-+	rc = __nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
-+	if (rc < 0)
-+		goto unlock;
- 
- 	rl_type = rvu_npc_get_base_steer_rule_type(rvu, pcifunc);
- 
- 	/* Read the default ucast entry if there is no pkt steering rule */
- 	index = npc_get_nixlf_mcam_index(mcam, pcifunc, nixlf, rl_type);
--	if (index < 0) {
--		mutex_unlock(&mcam->lock);
--		goto out;
--	}
-+	if (index < 0)
-+		goto unlock;
- 
- read_entry:
- 	/* Read the mcam entry */
- 	rc = npc_cn20k_read_mcam_entry(rvu, blkaddr, index,
- 				       &rsp->entry, &intf,
- 				       &enable, &hw_prio);
-+unlock:
- 	mutex_unlock(&mcam->lock);
-+	mutex_unlock(&rvu->rsrc_lock);
- out:
- 	return rc;
- }
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
-index 777111caa8e37..cb82ef2ec0e47 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu.c
-@@ -222,26 +222,37 @@ void rvu_free_bitmap(struct rsrc_bmap *rsrc)
- 	kfree(rsrc->bmap);
- }
- 
--/* Get block LF's HW index from a PF_FUNC's block slot number */
--int rvu_get_lf(struct rvu *rvu, struct rvu_block *block, u16 pcifunc, u16 slot)
-+/* Get block LF's HW index from a PF_FUNC's block slot number.
-+ * The caller holds rsrc_lock for as long as it uses the index.
-+ */
-+int __rvu_get_lf(struct rvu *rvu, struct rvu_block *block, u16 pcifunc,
-+		 u16 slot)
- {
- 	u16 match = 0;
- 	int lf;
- 
--	mutex_lock(&rvu->rsrc_lock);
-+	lockdep_assert_held(&rvu->rsrc_lock);
-+
- 	for (lf = 0; lf < block->lf.max; lf++) {
- 		if (block->fn_map[lf] == pcifunc) {
--			if (slot == match) {
--				mutex_unlock(&rvu->rsrc_lock);
-+			if (slot == match)
- 				return lf;
--			}
- 			match++;
- 		}
- 	}
--	mutex_unlock(&rvu->rsrc_lock);
- 	return -ENODEV;
- }
- 
-+int rvu_get_lf(struct rvu *rvu, struct rvu_block *block, u16 pcifunc, u16 slot)
-+{
-+	int lf;
-+
-+	mutex_lock(&rvu->rsrc_lock);
-+	lf = __rvu_get_lf(rvu, block, pcifunc, slot);
-+	mutex_unlock(&rvu->rsrc_lock);
-+	return lf;
-+}
-+
- /* Convert BLOCK_TYPE_E to a BLOCK_ADDR_E.
-  * Some silicon variants of OcteonTX2 supports
-  * multiple blocks of same type.
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu.h b/drivers/net/ethernet/marvell/octeontx2/af/rvu.h
-index a6183674c35f0..92c07ad0ee880 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu.h
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu.h
-@@ -589,7 +589,8 @@ struct rvu {
- 	struct rvu_hwinfo       *hw;
- 	struct rvu_pfvf		*pf;
- 	struct rvu_pfvf		*hwvf;
--	struct mutex		rsrc_lock; /* Serialize resource alloc/free */
-+	/* Serialize resource alloc/free, taken before mcam.lock */
-+	struct mutex		rsrc_lock;
- 	struct mutex		alias_lock; /* Serialize bar2 alias access */
- 	int			vfs; /* Number of VFs attached to RVU */
- 	u16			vf_devid; /* VF devices id */
-@@ -916,6 +917,8 @@ void rvu_get_pf_numvfs(struct rvu *rvu, int pf, int *numvfs, int *hwvf);
- bool is_block_implemented(struct rvu_hwinfo *hw, int blkaddr);
- bool is_pf_func_valid(struct rvu *rvu, u16 pcifunc);
- bool is_pffunc_map_valid(struct rvu *rvu, u16 pcifunc, int blktype);
-+int __rvu_get_lf(struct rvu *rvu, struct rvu_block *block, u16 pcifunc,
-+		 u16 slot);
- int rvu_get_lf(struct rvu *rvu, struct rvu_block *block, u16 pcifunc, u16 slot);
- int rvu_lf_reset(struct rvu *rvu, struct rvu_block *block, int lf);
- int rvu_get_blkaddr(struct rvu *rvu, int blktype, u16 pcifunc);
-@@ -1015,6 +1018,7 @@ int rvu_nix_reserve_mark_format(struct rvu *rvu, struct nix_hw *nix_hw,
- void rvu_nix_freemem(struct rvu *rvu);
- int rvu_get_nixlf_count(struct rvu *rvu);
- void rvu_nix_lf_teardown(struct rvu *rvu, u16 pcifunc, int blkaddr, int npalf);
-+int __nix_get_nixlf(struct rvu *rvu, u16 pcifunc, int *nixlf, int *nix_blkaddr);
- int nix_get_nixlf(struct rvu *rvu, u16 pcifunc, int *nixlf, int *nix_blkaddr);
- int nix_update_mce_list(struct rvu *rvu, u16 pcifunc,
- 			struct nix_mce_list *mce_list,
-@@ -1097,6 +1101,8 @@ int rvu_npc_get_tx_nibble_cfg(struct rvu *rvu, u64 nibble_ena);
- int npc_flow_steering_init(struct rvu *rvu, int blkaddr);
- const char *npc_get_field_name(u8 hdr);
- int npc_get_bank(struct npc_mcam *mcam, int index);
-+int npc_mcam_write_entry(struct rvu *rvu, struct npc_mcam_write_entry_req *req,
-+			 bool flow_rule);
- void npc_mcam_enable_flows(struct rvu *rvu, u16 target);
- void npc_mcam_disable_flows(struct rvu *rvu, u16 target);
- void npc_enable_mcam_entry(struct rvu *rvu, struct npc_mcam *mcam,
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-index 6a5643d5fc3a6..04409828ae592 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-@@ -131,17 +131,19 @@ int rvu_get_nixlf_count(struct rvu *rvu)
- 	return max;
- }
- 
--int nix_get_nixlf(struct rvu *rvu, u16 pcifunc, int *nixlf, int *nix_blkaddr)
-+int __nix_get_nixlf(struct rvu *rvu, u16 pcifunc, int *nixlf, int *nix_blkaddr)
- {
- 	struct rvu_pfvf *pfvf = rvu_get_pfvf(rvu, pcifunc);
- 	struct rvu_hwinfo *hw = rvu->hw;
- 	int blkaddr;
- 
-+	lockdep_assert_held(&rvu->rsrc_lock);
-+
- 	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NIX, pcifunc);
- 	if (!pfvf->nixlf || blkaddr < 0)
- 		return NIX_AF_ERR_AF_LF_INVALID;
- 
--	*nixlf = rvu_get_lf(rvu, &hw->block[blkaddr], pcifunc, 0);
-+	*nixlf = __rvu_get_lf(rvu, &hw->block[blkaddr], pcifunc, 0);
- 	if (*nixlf < 0)
- 		return NIX_AF_ERR_AF_LF_INVALID;
- 
-@@ -151,6 +153,16 @@ int nix_get_nixlf(struct rvu *rvu, u16 pcifunc, int *nixlf, int *nix_blkaddr)
- 	return 0;
- }
- 
-+int nix_get_nixlf(struct rvu *rvu, u16 pcifunc, int *nixlf, int *nix_blkaddr)
-+{
-+	int rc;
-+
-+	mutex_lock(&rvu->rsrc_lock);
-+	rc = __nix_get_nixlf(rvu, pcifunc, nixlf, nix_blkaddr);
-+	mutex_unlock(&rvu->rsrc_lock);
-+	return rc;
-+}
-+
- int nix_get_struct_ptrs(struct rvu *rvu, u16 pcifunc,
- 			struct nix_hw **nix_hw, int *blkaddr)
- {
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-index 7fadd0e1329cb..696cc0a848d14 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-@@ -444,7 +444,7 @@ static u64 npc_get_default_entry_action(struct rvu *rvu, struct npc_mcam *mcam,
- 	u64 reg;
- 
- 	/* get ucast entry rule entry index */
--	if (nix_get_nixlf(rvu, pf_func, &nixlf, NULL)) {
-+	if (__nix_get_nixlf(rvu, pf_func, &nixlf, NULL)) {
- 		dev_err(rvu->dev, "%s: nixlf not attached to pcifunc:0x%x\n",
- 			__func__, pf_func);
- 		/* Action 0 is drop */
-@@ -475,7 +475,7 @@ static u64 npc_get_default_entry_action(struct rvu *rvu, struct npc_mcam *mcam,
- 
- static void npc_fixup_vf_rule(struct rvu *rvu, struct npc_mcam *mcam,
- 			      int blkaddr, int index, struct mcam_entry *entry,
--			      bool *enable)
-+			      bool *enable, bool flow_rule)
- {
- 	struct rvu_npc_mcam_rule *rule;
- 	u16 owner, target_func;
-@@ -500,6 +500,8 @@ static void npc_fixup_vf_rule(struct rvu *rvu, struct npc_mcam *mcam,
- 		*enable = false;
- 
- 	/* fix up not needed for the rules added by user(ntuple filters) */
-+	if (flow_rule)
-+		return;
- 	list_for_each_entry(rule, &mcam->mcam_rules, list) {
- 		if (rule->entry == index)
- 			return;
-@@ -518,7 +520,8 @@ static void npc_fixup_vf_rule(struct rvu *rvu, struct npc_mcam *mcam,
- 
- static void npc_config_mcam_entry(struct rvu *rvu, struct npc_mcam *mcam,
- 				  int blkaddr, int index, u8 intf,
--				  struct mcam_entry *entry, bool enable)
-+				  struct mcam_entry *entry, bool enable,
-+				  bool flow_rule)
- {
- 	int bank = npc_get_bank(mcam, index);
- 	int kw = 0, actbank, actindex;
-@@ -576,7 +579,8 @@ static void npc_config_mcam_entry(struct rvu *rvu, struct npc_mcam *mcam,
- 
- 	/* PF installing VF rule */
- 	if (is_npc_intf_rx(intf) && actindex < mcam->bmap_entries)
--		npc_fixup_vf_rule(rvu, mcam, blkaddr, actindex, entry, &enable);
-+		npc_fixup_vf_rule(rvu, mcam, blkaddr, actindex, entry, &enable,
-+				  flow_rule);
- 
- 	/* Set 'action' */
- 	rvu_write64(rvu, blkaddr,
-@@ -3559,9 +3563,9 @@ int rvu_mbox_handler_npc_mcam_read_entry(struct rvu *rvu,
- 	return rc;
- }
- 
--int rvu_mbox_handler_npc_mcam_write_entry(struct rvu *rvu,
--					  struct npc_mcam_write_entry_req *req,
--					  struct msg_rsp *rsp)
-+/* The caller holds rsrc_lock or sets flow_rule to skip the LF lookup */
-+int npc_mcam_write_entry(struct rvu *rvu, struct npc_mcam_write_entry_req *req,
-+			 bool flow_rule)
- {
- 	struct rvu_pfvf *pfvf = rvu_get_pfvf(rvu, req->hdr.pcifunc);
- 	struct npc_mcam *mcam = &rvu->hw->mcam;
-@@ -3602,7 +3606,7 @@ int rvu_mbox_handler_npc_mcam_write_entry(struct rvu *rvu,
- 		nix_intf = req->intf;
- 
- 	npc_config_mcam_entry(rvu, mcam, blkaddr, req->entry, nix_intf,
--			      &req->entry_data, req->enable_entry);
-+			      &req->entry_data, req->enable_entry, flow_rule);
- 
- 	if (req->set_cntr)
- 		npc_map_mcam_entry_and_cntr(rvu, mcam, blkaddr,
-@@ -3614,6 +3618,18 @@ int rvu_mbox_handler_npc_mcam_write_entry(struct rvu *rvu,
- 	return rc;
- }
- 
-+int rvu_mbox_handler_npc_mcam_write_entry(struct rvu *rvu,
-+					  struct npc_mcam_write_entry_req *req,
-+					  struct msg_rsp *rsp)
-+{
-+	int rc;
-+
-+	mutex_lock(&rvu->rsrc_lock);
-+	rc = npc_mcam_write_entry(rvu, req, false);
-+	mutex_unlock(&rvu->rsrc_lock);
-+	return rc;
-+}
-+
- int rvu_mbox_handler_npc_mcam_ena_entry(struct rvu *rvu,
- 					struct npc_mcam_ena_dis_entry_req *req,
- 					struct msg_rsp *rsp)
-@@ -4048,6 +4064,9 @@ int rvu_mbox_handler_npc_mcam_alloc_and_write_entry(struct rvu *rvu,
- 	if (!is_npc_interface_valid(rvu, req->intf))
- 		return NPC_MCAM_INVALID_REQ;
- 
-+	/* No detach of the requester between the allocation and the write */
-+	mutex_lock(&rvu->rsrc_lock);
-+
- 	/* Try to allocate a MCAM entry */
- 	entry_req.hdr.pcifunc = req->hdr.pcifunc;
- 	entry_req.contig = true;
-@@ -4058,10 +4077,12 @@ int rvu_mbox_handler_npc_mcam_alloc_and_write_entry(struct rvu *rvu,
- 	rc = rvu_mbox_handler_npc_mcam_alloc_entry(rvu,
- 						   &entry_req, &entry_rsp);
- 	if (rc)
--		return rc;
-+		goto unlock;
- 
--	if (!entry_rsp.count)
--		return NPC_MCAM_ALLOC_FAILED;
-+	if (!entry_rsp.count) {
-+		rc = NPC_MCAM_ALLOC_FAILED;
-+		goto unlock;
-+	}
- 
- 	entry = entry_rsp.entry;
- 
-@@ -4080,7 +4101,7 @@ int rvu_mbox_handler_npc_mcam_alloc_and_write_entry(struct rvu *rvu,
- 		mcam->entry2pfvf_map[entry] = NPC_MCAM_INVALID_MAP;
- 		npc_mcam_clear_bit(mcam, entry);
- 		mutex_unlock(&mcam->lock);
--		return rc;
-+		goto unlock;
- 	}
- 
- 	cntr = cntr_rsp.cntr;
-@@ -4094,7 +4115,7 @@ int rvu_mbox_handler_npc_mcam_alloc_and_write_entry(struct rvu *rvu,
- 		nix_intf = pfvf->nix_rx_intf;
- 
- 	npc_config_mcam_entry(rvu, mcam, blkaddr, entry, nix_intf,
--			      &req->entry_data, req->enable_entry);
-+			      &req->entry_data, req->enable_entry, false);
- 
- 	if (req->alloc_cntr)
- 		npc_map_mcam_entry_and_cntr(rvu, mcam, blkaddr, entry, cntr);
-@@ -4102,8 +4123,10 @@ int rvu_mbox_handler_npc_mcam_alloc_and_write_entry(struct rvu *rvu,
- 
- 	rsp->entry = entry;
- 	rsp->cntr = cntr;
--
--	return 0;
-+	rc = 0;
-+unlock:
-+	mutex_unlock(&rvu->rsrc_lock);
-+	return rc;
- }
- 
- #define GET_KEX_CFG(intf) \
-@@ -4353,31 +4376,31 @@ int rvu_mbox_handler_npc_read_base_steer_rule(struct rvu *rvu,
- 	}
- 
- 	/* Find the pkt steering rule installed by PF to this VF */
-+	mutex_lock(&rvu->rsrc_lock);
- 	mutex_lock(&mcam->lock);
- 	for (index = 0; index < mcam->bmap_entries; index++) {
- 		if (mcam->entry2target_pffunc[index] == pcifunc)
- 			goto read_entry;
- 	}
- 
--	rc = nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
--	if (rc < 0) {
--		mutex_unlock(&mcam->lock);
--		goto out;
--	}
-+	rc = __nix_get_nixlf(rvu, pcifunc, &nixlf, NULL);
-+	if (rc < 0)
-+		goto unlock;
- 	/* Read the default ucast entry if there is no pkt steering rule */
- 	index = npc_get_nixlf_mcam_index(mcam, pcifunc, nixlf,
- 					 NIXLF_UCAST_ENTRY);
- 	if (index < 0) {
--		mutex_unlock(&mcam->lock);
- 		rc = NIX_AF_ERR_AF_LF_INVALID;
--		goto out;
-+		goto unlock;
- 	}
- 
- read_entry:
- 	/* Read the mcam entry */
- 	npc_read_mcam_entry(rvu, mcam, blkaddr, index, &rsp->entry, &intf,
- 			    &enable);
-+unlock:
- 	mutex_unlock(&mcam->lock);
-+	mutex_unlock(&rvu->rsrc_lock);
- out:
- 	return rc;
- }
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc_fs.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc_fs.c
-index 948a30c8fe008..30bf66b4038b1 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc_fs.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc_fs.c
-@@ -1528,7 +1528,7 @@ static int npc_install_flow(struct rvu *rvu, int blkaddr, u16 target,
- 			rvu_mcam_remove_counter_from_rule(rvu, owner, rule);
- 
- 		/* AF owns the default rules so change the owner just to relax
--		 * the checks in rvu_mbox_handler_npc_mcam_write_entry
-+		 * the checks in npc_mcam_write_entry
- 		 */
- 		if (req->default_rule)
- 			write_req.hdr.pcifunc = 0;
-@@ -1615,8 +1615,7 @@ static int npc_install_flow(struct rvu *rvu, int blkaddr, u16 target,
- 								  &cn20k_wreq,
- 								  &write_rsp);
- 	else
--		err = rvu_mbox_handler_npc_mcam_write_entry(rvu, &write_req,
--							    &write_rsp);
-+		err = npc_mcam_write_entry(rvu, &write_req, true);
- 
- 	if (err) {
- 		rvu_mcam_remove_counter_from_rule(rvu, owner, rule);
-@@ -2028,8 +2027,7 @@ static int npc_update_dmac_value(struct rvu *rvu, int npcblkaddr,
- 		write_req.hdr.pcifunc = rule->owner;
- 		write_req.entry = rule->entry;
- 		write_req.intf = pfvf->nix_rx_intf;
--		err = rvu_mbox_handler_npc_mcam_write_entry(rvu, &write_req,
--							    &rsp);
-+		err = npc_mcam_write_entry(rvu, &write_req, true);
- 	}
- 	mutex_lock(&mcam->lock);
- 
-@@ -2221,7 +2219,7 @@ int npc_install_mcam_drop_rule(struct rvu *rvu, int mcam_idx, u16 *counter_idx,
- 	req.cntr = cntr_rsp.cntr;
- 	req.entry = mcam_idx;
- 
--	err = rvu_mbox_handler_npc_mcam_write_entry(rvu, &req, &rsp);
-+	err = npc_mcam_write_entry(rvu, &req, true);
- 	if (err) {
- 		dev_err(rvu->dev,
- 			"%s: Installation of single drop on non hit rule at %d failed\n",
--- 
-2.53.0
-
+cheers,
+jamal
+> 1/3: when act_ct queues the first fragment and the netfilter
+> PRE_ROUTING defrag hook completes the datagram, the skb keeps act_ct's
+> nf_skip_egress and skips the egress hook of the output device.
+> It could be fixed in inet_frag_reasm_prepare(), keeping the completing
+> skb's tc_at_ingress, nf_skip_egress and tc_depth across skb_morph()
+> for every user, or in act_ct, clearing them on the skb it hands to
+> defrag. Both work here. Which would you prefer?
+>
+> 2/3: on ingress there is no check, so a first fragment from a tun
+> device can make mirred send the datagram out without an Ethernet
+> header. I'd save the length mirred would push (mac_len on ingress,
+> the network offset otherwise) and drop unless the reassembled skb has
+> a MAC header of that length, on both hooks, as the OVS patch does.
+> Does that sound ok?
+>
+> pw-bot: cr
+>
+> Thanks,
+> Sanghyun
