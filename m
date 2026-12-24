@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077807;
-	b=1ZoR9i9iki1J+at3+feRXwqOy1cIGO+m71i9zDRoDx+90UDTBPJj+FdvuGRDT2O8xGn4
-	 6qDno6YiE4LKg4n3FIWeCtbG9bz3jBWQc+8pixH01U9vZEMoaRTnFwRGp3p+eYQp07Hwf
-	 A5e266ZS/tKLFB3oLZl6fTNZFjBTXvOnqUvzAm0hbuvMfTe2fHrM9uSrpSQOX0YeL0L5V
-	 hOcYr/wv6G2g9lI9IU/JoQCzQsVkk3dHtxf2UjES4dmbhcucmWl7wmDF5RpuiFxoy5Lsh
-	 3Y1Hh4Dk86AxVIzQkW0q67fZLy4nP1FXxzFjpHO7WjZHd4/mDVIUlCcndQdjobcRHTA==
+	t=1798077858;
+	b=YtJPHvOQxbpQY/yeMNXaVXIRVLX5lWCgs8af5xwHWLj0z+dddB42YG5QlB4HpLTeuaFB
+	 5wegab4RB5/AAJkarF1mr06AlUQ3P7nWj/JUWSjWbIyV0xd1gTepCeUbdZRfW338/X/Gc
+	 hCUTk0VbDXNctSXPmYv7Qbq7pxoW/+3tgOruZS2djiU+1MadtWdIz5v+n49zEpKnRqW47
+	 38rm4y/vnXMSsMI7JV3WljEaFCkvfKLi9wMq+WxYxPNsV9A5xiQ7O9rosTZFVkOTD4Rh5
+	 No9f80Oh0o6JQWTFIbrqG4wVzMipegLO+/PncuGiZpsjCmlb3gIKon+JtxfBP2RkwWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077807;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OYhE7YKXUQbmW2dOA6HYgdkGMCi2G57V3r1y1su+w+I=;
-	b=cyzHulKK0IwZk+pnTLvcZRrfbRiqKj0OPrSb4wmERN3RsIOlqDLZg1xkfRFOAAF29IcZ
-	 3PmlxD6kbIEjG2iSGIhC4YMHqMzOKIXEVLMx3z6cYe6UuQyucpNq8XDyAH8aK109cCxSo
-	 pmx65n4IiVp3rO2GgQC7djkCl8nEwh/Kkf93fA9BSoVYTCnc6J5r06XoC3EADVEZM4RG2
-	 qDuzqZ8GtTVq+dlnPiVSZspF2ugd1koraq/dld5p0rUv9LOr9RzIBwCHVh2MukVL3E6lE
-	 Wz90NigJZhleyaR7ucEgpg0AyigxtN9YXMnVtU29BA/gn+A9NvYQLpBze1Z5OVAl2Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077858;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=B0ikcnVsJleJPWOsZ3qPy4AQuIiMxUJqOA3mZ1N0GqE3UbuPeD4H+4Diu22APAL/LJDM
+	 Iwup9EtVVYpjZdV8fRJOSfs9OjcPWtcfCoYVuvh6RPk3lHKg48gcCjAH/mKQZNep6ON7u
+	 KtXSRFqZ92NN9KVrSOG/dw7j48Hl/WGowOmMeLu7yZgGil/zQPi+Y13k9GrrUYAE6J6rP
+	 98pE4GRa0TITx9/9rBe4nW70h2IPbhdHmxZ24oCluc8bShN4pHMBv2g157klafLbdWFoC
+	 ri68jIYrwfseMmYCazIOsjs9QTQOcOUDbcv7pOZFiJC9EspHmB4qwvIbwUcsj9RiXng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Z/BwkAhi";
-	arc=none smtp.remote-ip=95.215.58.162
-Received: from out-162.mta1.migadu.com (out-162.mta1.migadu.com [95.215.58.162])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NGwyP6/n";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2D7606A31F
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26D8606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z/BwkAhi
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tCktFQOQ8Y9nOuIuwdR4Ec7BXYwB8rteGrsuH5Px4Hc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798077803; v=1; x=1798682603;
- b=Z/BwkAhi5VXrZAnps6aS1Gp3eor/j0mKRNRd1Vz8mPTA8V/mwzaQRZVG5yfyah4O/2/9KeTv
- 4XmmXyAdQQFzMQolwyhWBUcG6b2UuwVCEHv5dljiFL/FlSnwxEkDSrUGyIDiouw5a+kUrIcz6vS
- m7GISsg2+8kHpHeelWUcdIH0=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 60a5d37f56358006;
-	Thu, 24 Dec 2026 02:03:23 +0000
-X-Mizu-Trace-ID: 60a5d37f56358006
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 24 Dec 2026 10:03:10 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Qipeng Ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	shuah@kernel.org
-Subject: Re: [PATCH net] selftests: net: propagate arp/ndisc test failures
-Message-ID: <ayx9Xleg8a1r-CaI@fedora>
-References: <20261223020359.543-1-goodmandqp@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGwyP6/n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF51D1F000D9;
+	Thu, 24 Dec 2026 02:04:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798077858;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NGwyP6/nOMrGpJ5VND9NSfs2IRBZo5eMGOhZaF4jRTgXpmn09buVnHAXknIh0Y+ij
+	 jbGc+hLU6pBfpdlpYhKTOAbt0d5l892NBUyORcwMvEnzZJnY+fWYFb0v/TavoQt41N
+	 8TebTnKy2w7TUufNgNL3e3KBmAH7ILfiZyAek7S0t7kTqlLKGDrQFlQCPchsnl/nyE
+	 m7PRQqLTIEloXUak4yj065DGiVxn1a+Sokh4rAGQUAVWFDq05YBRODAYvEY7BR2cgS
+	 BwhHA5DRZo9e7ZraBdoxgv/h+UWE03SOYCJ47Gke/9QssyrKwgKg2Qtdoy+HkO0RWK
+	 AGIDm4qBHTWjg==
+From: netdev-bot+sinfo@kernel.org
+To: Dawid Czaja <czaja52@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ Lucien Jheng <lucienzx159@gmail.com>,
+ =?utf-8?q?Bj=C3=B8rn?= Mork <bjorn@mork.no>,
+ Lucien Jheng <lucienx123@gmail.com>
+Subject: Re: [PATCH net v3 0/2] net: phy: air_en8811h: fix CKO gating
+Date: Thu, 24 Dec 2026 02:04:17 +0000
+Message-ID: <179807785731.3287.2847931558205708498@kernel.org>
+In-Reply-To: <20261224-en8811h-cko-v3-0-59f82241dd1b@gmail.com>
+References: <20261224-en8811h-cko-v3-0-59f82241dd1b@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,90 +66,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223020359.543-1-goodmandqp@gmail.com>
 
-Hi Qipeng,
-On Wed, Dec 23, 2026 at 10:03:56AM +0800, Qipeng Ding wrote:
-> arp_test_gratuitous() and ndisc_test_untracked_advertisements()
-> print [FAIL] when their verifier rejects a result. Neither records
-> the failure in EXIT_STATUS. Both functions then clean up and return
-> success, so the script may return zero despite failed tests. The
-> kselftest runner consequently reports the script as passing.
-> 
-> Set EXIT_STATUS to ksft_fail on either failure path and return the
-> aggregate exit status after running all requested tests. A later
-> successful case must not erase an earlier failure.
+Hi!
 
-This is a clear change and the commit description is enough from here.
-Please shorten the following text to cover only how the issue was found
-and how to test it (to satisfy the ai checking), then place it under the
-`---` separator.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Thanks
-Hangbin
-> 
-> An offline Bash fixture replacing network operations with controlled
-> test doubles exercised the eight cases individually with an injected
-> failure, all-pass, all-fail, ARP-only, NDISC-only, and non-root skip.
-> The original script returned 0 on every verifier-failure scenario;
-> the patched script returned 1, retaining all expected case results.
-> Both scripts passed bash -n. Live network namespace tests were not
-> performed.
-> 
-> The issue was discovered by AI-assisted source review. The following
-> offline reproducer uses an isolated temporary directory and replaces
-> all network commands and namespace helpers with test doubles. Run it
-> from tools/testing/selftests/net/ once before and once after applying
-> the patch (no real network operations or kernel changes):
-> 
-> d=$(mktemp -d) || exit 1
-> cp arp_ndisc_untracked_subnets.sh "$d/test.sh" || exit 1
-> cd "$d" || exit 1
-> printf '%s\n' 'ksft_skip=4' 'ksft_fail=1' 'EXIT_STATUS=0' \
->     'setup_ns(){ :; }' 'cleanup_ns(){ :; }' \
->     'slowwait_for_counter(){ :; }' >lib.sh
-> printf '#!/bin/bash\n[ "${0##*/}" = id ] && echo 0; exit 0\n' >mock
-> chmod +x mock
-> for cmd in id ip arping tcpdump tc; do ln -s mock "$cmd"; done
-> PATH="$PWD" /bin/bash test.sh; echo "rc=$?"
-> 
-> Both versions print four FAIL results; the original exits 0 and the
-> patched script exits 1. Running both under the unmodified kselftest
-> runner with the same doubles also yielded `ok` before the fix and
-> `not ok` after it. ChatGPT Dot assisted in preparing the fix, test
-> fixtures and changelog. Live network namespace tests were not run.
-> 
-> Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
-> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
-> ---
->  tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-> index eef5cbf..f8f0202 100755
-> --- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-> +++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-> @@ -151,6 +151,7 @@ arp_test_gratuitous() {
->  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
->  	else
->  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-> +		EXIT_STATUS=$ksft_fail
->  	fi
->  	cleanup
->  	set +e
-> @@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
->  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
->  	else
->  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-> +		EXIT_STATUS=$ksft_fail
->  	fi
->  
->  	cleanup_v6
-> @@ -281,3 +283,5 @@ do
->  	help) echo "Test names: $TESTS"; exit 0;;
->  esac
->  done
-> +
-> +exit $EXIT_STATUS
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
