@@ -1,65 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115220;
-	b=v0SJn5WITCKd21Bk/omnm3rkYvHA2umuJUtKAmm2FplLvQKgNrn9SxmM146F+IRPlHgR
-	 8++DGC+TJUOJvFZ4/m4lbM0YQp/xl4wkBT8HvCM/5XErx0T7+H6mNKo4+QH8jjbLNfLCy
-	 xKCxA3ndtQkybOAFDKm1DXohzhFhPlk1dJ10616CCcUvkSFR3fvep1JswqIUtRyw9/H7R
-	 osAOB7QwFOyFU5XsfyITIhrm3QBUhdlmQtJzO3qkmh5j6YUmqAo/xcv8iim224DJ1/M3C
-	 TV2CBJcawdxoU2XvvU8AhVbeJ39PeQ+HLhv7ontfWYCBJHXsZ6RbtLe/UrP1a12thPw==
+	t=1798115504;
+	b=FP16fZ82wOf/pIkOHuAb2jAM8lWS82fR1ZwNtvtzBQQkNdLeP5ash2yQDRXMeAsbmui0
+	 fpxstc6vI69GrFDzacGn2Pqc2BMMjGE0f2Tv70yjTcTCgOLgUN9s6wn/Ook+eRMZ8eSV8
+	 vmn7gH5xYOaOsQ1r7ymsufn2CQWRyhxdpKCghiBM0nTDSLagrG+Ln+DIvPbAYgs2+Zxru
+	 yCn/7x/oPOJedOFZnNTyNwwyiuUCuQ23HY1DCMXVTtaGjYDxd0SmrZUsIhytEGsFY160+
+	 k9be0O87ZUw2pYktc2kCzhU8Ve+c2HvHuZVUB8WzX952znlOviR5cXZKvqD1sdlUcnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115220;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
-	b=cB8z1dbtwi2tDBk64l9c1LhMHurSnKFJLIsNVjudjzd2tvo3apP262AQJdwkR2CMupV3
-	 I3jVd4NbSd/eLW39g+PPk4IfF96/OR0E2BVeW6xE3Qsod+vXjwWvQPRilytbV+zNtbFPu
-	 DC+5i4Cr/UkIIEtM7YPoLo+G4tkS4+2saJPsfNkUHyPwuUZ3lObTsSB2pFH28/dIT4H7/
-	 dQ9TQNMK51pNz4nyvYb8sqwDPM68zJzB7UEGTsY9sSRlgnRJ1Z/t/o9erxuFZQq1nNEpP
-	 xdI+PBu2mWwW4GbJLsMNrrk1Zsf1a0UsQEdD61054I2/QA7aVuuI66Cu1Uei3y+Argg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115504;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
+	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
+	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
+	bh=dzrDXARYhCw8LaGyVXhL8NVycmoMXk2J5HUWnzLSP3Y=;
+	b=yjla7cj1tNday9nx6m4Jj3uKWhjsQ7RRldKUfhFLqyOIgK90yZgM1sUscZzxcQLi/VV7
+	 ny7dd8KLiNtJhKMyOVm+TscAmHQ07Oxv1ln0lgwYDa9ZwPVys9+UITD/tl19yFlWakVSL
+	 T8oQgN2wsfpVrzmxReLhBvjSh0T89EgF6foRqSLcZUNooC1qOrYu3ijBpufaO8Gtj52YP
+	 efFb+jwgDrQH4D8f9+umO7b4yLYuRaz3z84p0oehpOdtVetJxDX7Ihbjx1gN40YqBRzNY
+	 jrKRnFEeR8/Nivwd7LPIse1Yv3XJsDJ/O+3n+EOT5kp/Vt3r7FfcFhj9q8HO1nbNvhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=morkel.me;
+	spf=pass smtp.mailfrom=mail.morkel.me;
+	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=MTEsQgNG;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=QAUoLqBx;
+	arc=none smtp.remote-ip=54.240.27.239
+Received: from a27-239.smtp-out.us-west-2.amazonses.com (a27-239.smtp-out.us-west-2.amazonses.com [54.240.27.239])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31A;
-	Thu, 24 Dec 2026 12:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACBE606A31A;
+	Thu, 24 Dec 2026 12:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACBE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E101F000D9;
-	Thu, 24 Dec 2026 12:26:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115219;
-	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ULMZ8n0wuALaTPgLlojtBjnq4arzFFHIVwdoqXgW8iLjjOhmZCKXHTGy4+QSELDN3
-	 +Lrg7HA+eb17SJFJJ8RWGnbXsV4M3mA/e8ChcSxFAkZHqKY1gSvBI18V3N4Bu0dhbn
-	 Ne7UlDXm1NNfe0AUplYX2lbre8Os94+LEYX5giqmC4IXed015wSccc5CzZlf3Xelf3
-	 LFIfcmI3BgFIz2Kv6a+EA3mGE+0eCfJDND8oPbK/MNlP41JJY189XhbFudxuPDphbc
-	 HEL2be2lv+kXdq4gUbrSGXChv9mNii3iWvQUhwjL1guDTCC2Gdn99YF8MWyFgFpzog
-	 z75YzpO2vNorQ==
-Subject:
- Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
-From: netdev-bot+sashiko@kernel.org
-To: sahilchandna@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
- ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
- schakrabarti@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 12:26:58 +0000
-Message-ID: <179811521840.179043.1554590915872103767@kernel.org>
-In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=MTEsQgNG;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=QAUoLqBx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798115503;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
+	bh=7zUOkMUBIp68/qS8c2L5SfZXEjfIaduz/em/8BXHxbY=;
+	b=MTEsQgNGY2BhyMWKCQ8b38apegvFFVdblps8HhXa9UA5PPlijJjZ+sYq7xzVOd1E
+	d+tQEebJTmf+AqZdhJVnm8Qxef+wBd7z87r+nDfV91XcbiS4JSmgX9kwzBOxtmmkjeZ
+	AECePVgFJffnC1rXbk6FtH0qn/5Qt2AICp3bf8lY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798115503;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
+	bh=7zUOkMUBIp68/qS8c2L5SfZXEjfIaduz/em/8BXHxbY=;
+	b=QAUoLqBxBTHL0CUxCHkH5XB/rRkjnBNSpSYfqF7bZhgW200ViPR4C5aTDUqwh1U4
+	h0WBALy8xq6XntqzoXCdIXwEiirBHkepCzab7f8f6as2ZMMPNEYMltLV11GXwYHVCgA
+	NVouPYF6ZkUpf34aH2XG8AlzG7S7Q3JMchnayjis=
+Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
+From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
+To: =?UTF-8?Q?Christian_Marangi?= <ansuelsmth@gmail.com>
+Cc: =?UTF-8?Q?Russell_King?= <linux@armlinux.org.uk>, 
+	=?UTF-8?Q?Andrew_Lunn?= <andrew@lunn.ch>, 
+	=?UTF-8?Q?Heiner_Kallweit?= <hkallweit1@gmail.com>, 
+	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
+	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
+	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
+	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
+	=?UTF-8?Q?Maxime_Chevallier?= <maxime.chevallier@bootlin.com>, 
+	=?UTF-8?Q?Willem_de_Bruijn?= <willemb@google.com>, 
+	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
+	=?UTF-8?Q?Rob_Herring?= <robh@kernel.org>, 
+	=?UTF-8?Q?Krzysztof_Kozlowski?= <krzk+dt@kernel.org>, 
+	=?UTF-8?Q?Conor_Dooley?= <conor+dt@kernel.org>, 
+	=?UTF-8?Q?Philipp_Zabel?= <p.zabel@pengutronix.de>, 
+	=?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo@kernel.org>, 
+	=?UTF-8?Q?John_Crispin?= <john@phrozen.org>, 
+	=?UTF-8?Q?Andrew_Lunn?= <andrew+netdev@lunn.ch>, 
+	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
+	=?UTF-8?Q?linux-kernel=40vger=2Ekernel=2Eorg?= <linux-kernel@vger.kernel.org>, 
+	=?UTF-8?Q?devicetree=40vger=2Ekernel=2Eorg?= <devicetree@vger.kernel.org>, 
+	=?UTF-8?Q?linux-arm-kernel=40lists=2Einfradead=2Eorg?= <linux-arm-kernel@lists.infradead.org>, 
+	=?UTF-8?Q?linux-mediatek=40lis?= =?UTF-8?Q?ts=2Einfradead=2Eorg?= <linux-mediatek@lists.infradead.org>
+Date: Thu, 24 Dec 2026 12:31:43 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,132 +85,80 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+In-Reply-To: <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
+References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com> 
+ <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com> 
+ <20261224123049.34460-1-john@morkel.me>
+X-Mailer: Amazon WorkMail
+Thread-Index: AQHdk6K6VHksi1h3R7WvKUJhia3rxw==
+Thread-Topic: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
+X-Original-Mailer: git-send-email 2.54.0
+X-Wm-Sent-Timestamp: 1798115502
+Message-ID: <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
+X-SES-Outgoing: 2026.12.24-54.240.27.239
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Christian
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Thanks for your work on this. I'm working on an out-of-tree GPON
+driver for the AN7581 in my Quantum Fiber Q1000K. It uses the same
+SerDes as your pcs-pon instance.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> +additionalProperties: false
 
-- [Medium] mana_drain_tx_cqs()
-  (drivers/net/ethernet/microsoft/mana/mana_en.c) computes `timeout =…
-- [Medium] The patch cuts the TX drain deadline from 120 s to a single 5
-  s window shared by all queues (MANA_TX_DRAIN_TIMEOUT).
+1) Could airoha,an7581-pcs-pon leave out the "mac" reset?
 
---
+14/15 requests "mac" and "phy" as optional exclusive resets, but
+the binding doesn't allow them. This also came up during review
+of v22 [1].
 
-net: mana: Avoid waiting on dead HWC after device reset
+OpenWrt's an7581.dtsi sets "mac" to EN7581_XPON_MAC_RST for pcs-pon.
+That resets the GPON/XGS-PON MAC. While pcs-pon is bound, a PON MAC
+driver can't get that reset.
 
-This patch replaces the sleep-based TX drain in mana_dealloc_queues() with
-synchronous TX CQ polling under one shared 5 second deadline. If sends are
-still outstanding after that, the device is reset. A successful reset marks
-the HWC dead, so mana_hwc_send_request() fails fast and mana_fence_rqs()
-and the SHM teardown handshake are skipped.
+If you add resets to the binding, could pcs-pon list only "phy"? Or do
+the Ethernet modes on that port need the XPON MAC reset too? I'd like
+to sort this out before the binding is merged.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 735c771a2fb15..9ab441b653089 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+2) Which driver should own the PON SerDes?
 
-[ ... ]
+> +      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
+> +                  "multi_sgmii", "usxgmii",
+> +                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
 
-> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
->  	return 0;
->  }
->  
-> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+My PHY driver and pcs-pon both map pcs_ana and pcs_pma and request
+EN7581_XPON_PHY_RST, so they can't both be enabled. For now I disable
+the pcs-pon node, but that leaves two DT nodes describing the same
+registers. I'd rather build on your binding.
 
-[Severity: Medium]
-Is 5 seconds long enough for a healthy but throttled device to complete
-the sends it already has queued?
+Both drivers also write WAN_SEL in the SCU. pcs-pon sets it to 0x10,
+0x11 or 0x12, and PON_XSI_SEL to 1 or 2. For GPON my driver sets
+WAN_SEL to 0. I read both fields on my Q1000K running the vendor
+firmware with GPON in service. Both were 0.
 
-The commit message says:
+Would you be open to adding a PON mode to pcs-airoha? pcs-pon could
+register as a generic PHY for the PON MAC to use. I'd build on the
+PON mode John Crispin mentions in his net/pon RFC [2]. A board
+would use the port for either Ethernet or PON.
 
-  The 5 seconds is not based on a hardware limit: in testing under
-  load, the outstanding completions had all arrived within about
-  100 ms.
+I'm happy to implement and test the GPON side. That can come later
+without holding up the Ethernet work.
 
-When this deadline expires, mana_dealloc_queues() calls
-mana_gd_dev_reset(). That does a function level reset via pcie_flr(),
-and on success hwc_dead is set.
+If you'd prefer to keep PON out of pcs-airoha, how would you
+suggest sharing the registers?
 
-The driver supports a bandwidth clamp down to 100 Mbps through
-mana_shaper_set()->mana_set_bw_clamp(). Also, mana_start_xmit() leaves
-XDP frames out of BQL (cb->xdp). So an SQ can fill up to tx_queue_size,
-which can be as large as MAX_TX_BUFFERS_PER_QUEUE (16384).
+John, your RFC says the AN7581 PON MAC and PHY drivers depend on
+this series. How are you planning to share the SerDes with pcs-pon?
 
-As an example, 16384 frames of 1500 bytes is about 24 MB per queue. At
-12.5 MB/s, a few such queues need well over 5 seconds to drain.
+Disclaimer: An AI coding assistant helped with the register comparison
+and with drafting this mail, but I reviewed all the output.
 
-In that case, could a normal ifdown, ethtool -L/-G or MTU change on a
-throttled port reset the whole PCI function? Every vPort and mana_ib
-user on that function would lose its hardware state. Later HWC commands
-would also fail fast until the HWC is recreated.
+Thanks
+John
 
-This depends on the device delaying TX completions to match the clamp,
-which can't be confirmed from the driver source. The previous 120 second
-deadline made this case much less likely.
-
-> +#define MANA_TX_DRAIN_POLL_MS	300U
-> +
-> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
-> +			     struct hw_channel_context *hwc)
-> +{
-> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
-> +	unsigned int delay_ms = 1;
-> +	struct mana_cq *tx_cq;
-> +	struct mana_txq *txq;
-> +	int i, pending = 0;
-> +
-> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
-
-[Severity: Medium]
-Can this loop return 0 without polling the CQs even once?
-
-pending starts at 0, and the deadline is checked before the first pass.
-The task could be preempted, or the guest vCPU stalled (for example
-during host servicing), for more than 5 seconds between computing
-timeout and the first time_before_eq() check. In that case the loop
-body never runs and mana_drain_tx_cqs() returns 0.
-
-mana_dealloc_queues() then treats this as "all sends completed":
-
-    pending = mana_drain_tx_cqs(apc, hwc);
-
-    if (pending && !READ_ONCE(hwc->hwc_dead)) {
-
-As a result, mana_gd_dev_reset() is skipped and hwc_dead is not set.
-The loop that follows still unmaps and frees every SKB on
-txq->pending_skbs and forces pending_sends to 0.
-
-If the device really is stuck here, its TX buffers get unmapped without
-a reset and without any check that the device is idle. The later
-teardown commands, starting with mana_disable_vport_rx(), then wait the
-full hwc_timeout with RTNL held.
-
-The old code checked atomic_read(&txq->pending_sends) again after its
-wait loop, whether or not the timeout had expired. Would a do/while, or
-computing the return value from pending_sends after the loop, close
-this gap?
-
-> +		if (pending) {
-
-[ ... ]
-
-> +		if (!pending)
-> +			break;
-> +	}
-> +
-> +	return pending;
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221092651.1743799-1-sahilchandna%40linux.microsoft.com
+[1] https://lore.kernel.org/netdev/20261121232654.1365615-1-kuba@kernel.org/
+[2] https://lore.kernel.org/netdev/20261008143249.3439762-1-john@phrozen.org/
