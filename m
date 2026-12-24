@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798077511;
-	b=F4nr0N9K9C5U1LLybMil1BOpf4EbKhgBObugbrObZ61tAeQgen5+m+a7jBkZxiAcTpLt
-	 5XwiQgpHcnaHcWqy/LdJjRb8gAImuNzoffaQ1D76+EY/W7qSXthoaIaDPVnlC0PJVXB26
-	 GxymWiIDB9ZXVkkmThHU836pxlb/t8seXOAvj/ahBOM6C/bYoXqXCZJ8IWwMH85GHPylC
-	 7yyd1I6024kzGt+Pv99YMWvBET4X7m4XuTMsR6IBSppw0PfEf9Y5TRmNOWYkVlKOlz7kV
-	 8fsZltd7j0LtPa9hvc+Q8D7PNULYmhQQPtfpOgqevu7XleJL4pQ2Co+YdFWjVlq0Gpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077511;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cfvnD2pRLJHntW3sFn/lxa0yVr28/FifWxKlUl8U9bA=;
-	b=L1GlbjhBh/6bORF7+DWISETzEx73r6xAVJcYn307Fdf+G3S7mfwFUn0jRqFcOMJWEThs
-	 K9zDs4U7RUD0yej2p4qFWU4fWJmTIaq+G6Mv9KwcHgOPYLVMqqOUs5tTMIJFdpwGgrx+p
-	 lOnU0hwUrFr2aRou43ocNIne3WtSp+i4iu5EP8pKZvrnqtx2QBb83eZxwAdNQEyVN1IrD
-	 UDSI6y3kvefwg4MbVI9DApq5NUS/ofPLoANMNQ5iJrjIVLcyV03Ev0I9tMXPuOZSmt5gs
-	 Wl/XOuQYqYQQthunHX5ElTfQZAispF+aQ9szopZ4/TnbixM9j5f21Nolv512yAeJq8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtNr1i6N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01FA606A33D
-	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 01:58:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798077674;
+	b=IoZ6KtLLH2DGZ7sGRhxMmSTNne5nFBitOw2jqWCSeGK25m0cO/sv9dPj+/vQpy/wQBq5
+	 3C22un0kHe+FHGytP4znX42MDXfmVZZ8FbTtHCb/27iDrJrdOd4/YYfHOSovyYpwcYMgJ
+	 zoZQw0M/psD7tSupqfWDfGxj8vdndB9BCLBXmmuAdj/v6y8+r7iyv0p7d/H1ETl5KSQwy
+	 rrNltdgYUz7dIMXlfFbWC61K+gX2nc8IDEe8zV7uvAYLYi76g/IoYT/6zkcdmsb9xvCnR
+	 I6n3Ivy3Eu0EX6cZ5zFLzCXoGKPwj5nXSes13c0bn1qMI23R8rUAYcxC0/U3rz551bA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077674;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=l5ppvKh5XAvlGSwmHOZB0XnC7OrsJdQf0R5b98JlV+A=;
+	b=faOGi60cTOmE29QejgttYolkxshPK/2tihiDcnLR9g/YehqNlDHzRRy+RW6V5RJ9F7Vi
+	 8Kz47aZobjIxZiS88HQugrPuThABSAIJPrvih7dVRF/zZduyiUVrltAgR3xl5CrJQBHJG
+	 jzxQxmtbPMogv3CM22yisA6Y/+QYoGtNQkTniIp6Sda7uSHQ+fq+KbOOL5uOV1AUjWWhA
+	 RiPfptGJuqoS3PF6YDwOHbrlw2+t1e7Y7eDafmCPXkr7LKXZyrA+sg+6cP/2QxLEsxtUi
+	 kZR5FfnMI71v1zx06UjnTcvs6Djirlyh/ois5TZZvfjjQ+dEUak6XjcbyrIbTNAiqgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b="y/FPUbCS";
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=I62mJnw8;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54CAB606A31A
+	for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 02:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54CAB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtNr1i6N
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798077511;
-	b=nx8p64DhLd1J1N9kVaE0IEl2AyKJtFpqGtBWwaYG82ZOBpL7c5hES3PZbwNY7En4FDWv
-	 QgwTDTySgKazPtX9MSno+cTQYAPKXBHY2Ae0EA/K1Fb2ZTjFTNjrsN24BBVXgnq+jWUhX
-	 7NISBITENHjjCFSFGZL2mtrCbalKfIEWE6ZXAE/QcZoR3b3pJmF5Lr7tV8lmDFXjTdXjk
-	 snNNJzurvEb1ZXfH+exxA4ui2kfjXZnSN34m2VhXyUN8BO9tCSHhoEYTmFfgxougOqwaG
-	 Yi33iToLOm0qqXmEWFk+P17dZevWkzP7f/+HzLpd0hoDwGe8k2BVKmDbvQTvwYXhz2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798077511;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cfvnD2pRLJHntW3sFn/lxa0yVr28/FifWxKlUl8U9bA=;
-	b=Hb4L609YGFmicpCCd3k+41weJ75jprj1Xu+6VnACQ7HFB12eLlSsJ22iJZc1/6dmK9jk
-	 PSfoR1+DIb3um6y9/5/Vx+VCKAZ/jp1P6aoPFARiVDdIvqiweDBk9YtFDvGYvGwDHA8t2
-	 JnYUJNYbn8oV/P0Tc9JQU3olOG3OLhBmx3s5BnCur4NFnXoN7TIg3jdYfhSWWdp8bZPT2
-	 RbxU4WwoocitPXN6TLhQcfSX3E14rcIeM5AaEpcoAehOt8x20aIjSDaHJH4uC56qaO/iD
-	 jWpfAbHpXGKceUtz2Bz1yFVbo2S/JxU7k6wLrPUDIwxqxRuAR8f4F8gziWCIioP371g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87F341F000DB;
-	Thu, 24 Dec 2026 01:58:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798077511;
-	bh=cfvnD2pRLJHntW3sFn/lxa0yVr28/FifWxKlUl8U9bA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FtNr1i6NWGXdQqsvYI7YhmEdiCOpWs1ytQESNuoGYgGdTgFg82nWeLHOK1cGlSgYL
-	 lW7IA8DGUs41Izi0TztjaMuAMiQHMP4nKH8cmbQfrF+38oDyGKGAGH7oDWB/QjigVt
-	 jFIeGmDTg4pBDQU3/hCM0+N1uQkKJZRtz4htA2GbokTVONUeQ+EbR2GW8dgEU8zoTa
-	 vgKKHW/As433ZQ9L9me1kSpSchswVPrajHQcl7C24p2DYYTvt2//ELPSBMbSVqz+lM
-	 DgvCwOT8ZAvme+Jy1+HMcIZ5IRIrHq+CXitR3m2tlcfBoZthFmRf2ys9xAPjPxgiq9
-	 rCO22eGFGmiGg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0AF85572A4;
-	Thu, 24 Dec 2026 01:58:30 +0000 (UTC)
-From: Dawid Czaja via B4 Relay <devnull+czaja52.gmail.com@kernel.org>
-Date: Thu, 24 Dec 2026 02:58:18 +0100
-Subject: [PATCH net v3 2/2] net: phy: air_en8811h: keep CKO state per PHY
- across MCU restart
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=y/FPUbCS;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=I62mJnw8
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BO20iWp013590;
+	Thu, 24 Dec 2026 03:00:49 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 8671312292E;
+	Thu, 24 Dec 2026 03:00:39 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1798077639; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=l5ppvKh5XAvlGSwmHOZB0XnC7OrsJdQf0R5b98JlV+A=;
+	b=y/FPUbCS+egSxvRG87Qlgf7KSRmgSdSvTOvpckEFCyqvysXxn4dJCB+3MM8TzjIhaPe+UT
+	LWeJnprdhfc0AfAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1798077639; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=l5ppvKh5XAvlGSwmHOZB0XnC7OrsJdQf0R5b98JlV+A=;
+	b=I62mJnw8WmyoxLWw4K9UbIBTm6f2yrv9AsCuSSC4DrroWJlB5vgwfNXupmwQ6zGVY3Z8nB
+	SP3OLnZ17Xbl2CIyARDv1TgFa5mY9m/D+4KM14xJt2Q0hs/w8+8FtCrlSIBl1rKeK2zx62
+	5KKLezo8m3SKkSEhAihrVbycr+vcZ4G0yRDZZN4mkVkqLeKEjaRnfQV7Qrd0clnahcQVY9
+	39DvyCQfQrm3rLXY0j7Qmy4xgriHLw0Z4zW9bwl6HjLqJBD9RkcubclOBG3u1npd2b9pTH
+	xjw2NWzIjnGp+msbw5miTDTBlqQl5L6dFNkUtq3RFzXC0PxWBkX+H6NVkPapFg==
+Date: Thu, 24 Dec 2026 03:00:39 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: David Ahern <dsahern@kernel.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org,
+        david.lebrun@uclouvain.be,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH iproute2] ip: lwtunnel: check for the seg6 HMAC TLV
+ before reading it
+Message-Id: <20261224030039.e8c36a1e5cf18684987ee874@uniroma2.it>
+In-Reply-To: <540f36b8-d691-4231-bc0c-6b33de9bb9db@kernel.org>
+References: <20261217174111.160273-1-stephen@networkplumber.org>
+ <540f36b8-d691-4231-bc0c-6b33de9bb9db@kernel.org>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,388 +82,109 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-en8811h-cko-v3-2-59f82241dd1b@gmail.com>
-References: <20261224-en8811h-cko-v3-0-59f82241dd1b@gmail.com>
-In-Reply-To: <20261224-en8811h-cko-v3-0-59f82241dd1b@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, Lucien Jheng <lucienzx159@gmail.com>, 
- =?utf-8?q?Bj=C3=B8rn_Mork?= <bjorn@mork.no>, 
- Lucien Jheng <lucienx123@gmail.com>, Dawid Czaja <czaja52@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798077508; l=11789;
- i=czaja52@gmail.com; s=20261206; h=from:subject:message-id;
- bh=jSJ8uqwg8Ea8SwMhqMMmWkx/aTsz3FpyN4hHxO0RXzI=;
- b=yQ00eTWt6js2hjbc9EegNlaRRwt8OkonmI6rAfhI60V2MxfOFZJYDun7VJqHa91BgxVLioYeW
- DDgkqizTmUzC5proJr4viFpGIXKUk/HyiQKp+xMlFqrE2UtJGhxBywK
-X-Developer-Key: i=czaja52@gmail.com; a=ed25519;
- pk=qSPf+kCeNzGA4u2826SQnm52MisXwixIIYOVeW2J54w=
-X-Endpoint-Received: by B4 Relay for czaja52@gmail.com/20261206 with
- auth_id=1763
-X-Original-From: Dawid Czaja <czaja52@gmail.com>
-Reply-To: czaja52@gmail.com
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-From: Dawid Czaja <czaja52@gmail.com>
+On Mon, 21 Dec 2026 18:22:52 -0700
+David Ahern <dsahern@kernel.org> wrote:
 
-en8811h_suspend() and en8811h_resume() call clk_save_context() and
-clk_restore_context(). These walk every clock registered in the system,
-not only the CKO of this PHY, and are meant for the late stages of
-system suspend, not for every PHY suspend and resume.
+> On 12/17/26 11:41 AM, Stephen Hemminger wrote:
+> [snip]
+> > -	if (sr_has_hmac(srh)) {
+> > +	if (sr_has_hmac(srh) &&
+> > +	    srh->hdrlen >= (srh->first_segment + 1) * 2 + 5) {
+> >  		unsigned int offset = ((srh->hdrlen + 1) << 3) - 40;
+> [snip]
+> > +		if (tlv->tlvhdr.type == SR6_TLV_HMAC && tlv->tlvhdr.len == 38)
+>
+> a lot of magic numbers here. Are there reasonable names or sizeof
+> structs for each -- 38, `*2+5` above, and even the offset of 40?
 
-phy_attach_direct() resumes the PHY unconditionally, so on the first
-attach clk_restore_context() runs before any clk_save_context().
-priv->cko_is_enabled is still 0 at that point and the restore_context
-op gates CKO, on every EN8811H and AN8811HB in the system. On boards
-where CKO of one PHY clocks another chip, that clock disappears as soon
-as the first port is brought up. One example is the Zyxel EE3301-00,
-where the bootloader keeps CKO of the PHY at address 0xd enabled.
+Hi David, Stephen,
 
-The save and restore are there because the MCU restart in
-.config_init() turns CKO back on, even when the clock framework has
-gated it. Handle that inside the driver instead: record the state the
-clock framework asked for in the .prepare and .unprepare ops, start
-from the state the hardware reports after the firmware load when the
-clock is registered, and gate CKO again in .config_init() if it should
-be off. A per-PHY mutex serialises the ops with that check, so a
-clk_prepare() that runs while the port is brought up is not lost.
-Errors from reading or gating CKO on these paths are returned. Drop
-the save_context and restore_context ops and the custom suspend and
-resume callbacks.
+FWIW, seg6_get_tlv_hmac() in the kernel (net/ipv6/seg6_hmac.c) has used
+the same values to find the HMAC TLV since bf355b8d2c30 ("ipv6: sr: add
+core files for SR HMAC support"). The rewrite below could be done in the
+kernel as well. parse_srh() in ip/iproute_lwtunnel.c also uses 40 and
+38, both first introduced in e8493916a8ed ("iproute: add support for
+SR-IPv6 lwtunnel encapsulation").
 
-The root cause analysis, the change and this changelog were prepared
-with the help of an AI assistant (Claude, Anthropic).
+As far as I can see, there is no #define for these values in the uapi
+headers (seg6.h and seg6_hmac.h), but each one can be replaced with
+sizeof. In the code below:
+ *) 40 becomes sizeof(*tlv), that is sizeof(struct sr6_tlv_hmac)
+ *) 38 becomes sizeof(*tlv) - sizeof(tlv->tlvhdr)
+ *) (first_segment + 1) * 2 + 5 is replaced by a check in bytes:
+    if (srh_len < sizeof(*srh) + sidlist_len + sizeof(*tlv)) return;
 
-Fixes: 6b9c9def95cb ("net: phy: air_en8811h: Introduce resume/suspend and clk_restore_context to ensure correct CKO settings after network interface reinitialization.")
-Fixes: 0a55766b7711 ("net: phy: air_en8811h: Add clk provider for an8811hb")
-Signed-off-by: Dawid Czaja <czaja52@gmail.com>
----
- drivers/net/phy/air_en8811h.c | 166 ++++++++++++++++++++++++------------------
- 1 file changed, 94 insertions(+), 72 deletions(-)
+For print_srh(), it could look like this:
 
-diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
-index 8e856bed88d..28a368fdef4 100644
---- a/drivers/net/phy/air_en8811h.c
-+++ b/drivers/net/phy/air_en8811h.c
-@@ -12,11 +12,11 @@
-  * Copyright (C) 2023, 2026 Airoha Technology Corp.
-  */
- 
--#include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/phy.h>
- #include <linux/phy/phy-common-props.h>
- #include <linux/firmware.h>
-+#include <linux/mutex.h>
- #include <linux/bitfield.h>
- #include <linux/property.h>
- #include <linux/wordpart.h>
-@@ -212,7 +212,9 @@ struct en8811h_priv {
- 	struct led		led[EN8811H_LED_COUNT];
- 	struct clk_hw		hw;
- 	struct phy_device	*phydev;
--	unsigned int		cko_is_enabled;
-+	/* Serialises CKO gating with cko_is_enabled */
-+	struct mutex		cko_lock;
-+	bool			cko_is_enabled;
- 	struct mdio_device	*pbusdev;
- 	bool			is_an8811hbcn;
- };
-@@ -890,23 +892,35 @@ static unsigned long an8811hb_clk_recalc_rate(struct clk_hw *hw,
- 	return (pbus_value & AN8811HB_HWTRAP2_CKO) ? 50000000 : 25000000;
+--- a/ip/iproute_lwtunnel.c
++++ b/ip/iproute_lwtunnel.c
+@@ -101,6 +101,35 @@ static uint16_t read_encap_type(const ch
+ 	return LWTUNNEL_ENCAP_NONE;
  }
  
-+static int an8811hb_cko_set(struct phy_device *phydev, bool on)
++static void print_srh_hmac(struct ipv6_sr_hdr *srh)
 +{
-+	return air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
-+					   AN8811HB_CLK_DRV_CKO_MASK,
-+					   on ? AN8811HB_CLK_DRV_CKO_MASK : 0);
++	const struct sr6_tlv_hmac *tlv;
++	unsigned int sidlist_len;
++	unsigned int srh_len;
++
++	/* The HMAC TLV is read from the last 40 bytes of the SRH. The SRH
++	 * must be long enough to hold it after the Segment List:
++	 *
++	 * +--------------+---------------------+------------+----------+
++	 * | fixed header | Segment List[0..LE] | other TLVs | HMAC TLV |
++	 * +--------------+---------------------+------------+----------+
++	 *     8 bytes      (LE + 1) * 16 bytes   0 or more    40 bytes
++	 *
++	 * where LE is the Last Entry (first_segment).
++	 */
++	srh_len = (srh->hdrlen + 1) << 3;
++	sidlist_len = (srh->first_segment + 1) * sizeof(struct in6_addr);
++	if (srh_len < sizeof(*srh) + sidlist_len + sizeof(*tlv))
++		return;
++
++	tlv = (const struct sr6_tlv_hmac *)((char *)srh + srh_len -
++					    sizeof(*tlv));
++	if (tlv->tlvhdr.type == SR6_TLV_HMAC &&
++	    tlv->tlvhdr.len == sizeof(*tlv) - sizeof(tlv->tlvhdr))
++		print_0xhex(PRINT_ANY, "hmac",
++			    "hmac %llX ", ntohl(tlv->hmackeyid));
 +}
 +
- static int an8811hb_clk_prepare(struct clk_hw *hw)
+ static void print_srh(FILE *fp, struct ipv6_sr_hdr *srh)
  {
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--	struct phy_device *phydev = priv->phydev;
-+	int ret;
+ 	int i;
+@@ -120,16 +149,8 @@ static void print_srh(FILE *fp, struct i
+ 	else
+ 		fprintf(fp, "] ");
  
--	return air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
--					   AN8811HB_CLK_DRV_CKO_MASK,
--					   AN8811HB_CLK_DRV_CKO_MASK);
-+	mutex_lock(&priv->cko_lock);
-+	ret = an8811hb_cko_set(priv->phydev, true);
-+	if (!ret)
-+		priv->cko_is_enabled = true;
-+	mutex_unlock(&priv->cko_lock);
-+
-+	return ret;
+-	if (sr_has_hmac(srh) &&
+-	    srh->hdrlen >= (srh->first_segment + 1) * 2 + 5) {
+-		unsigned int offset = ((srh->hdrlen + 1) << 3) - 40;
+-		const struct sr6_tlv_hmac *tlv
+-			= (struct sr6_tlv_hmac *)((char *)srh + offset);
+-
+-		if (tlv->tlvhdr.type == SR6_TLV_HMAC && tlv->tlvhdr.len == 38)
+-			print_0xhex(PRINT_ANY, "hmac",
+-				    "hmac %llX ", ntohl(tlv->hmackeyid));
+-	}
++	if (sr_has_hmac(srh))
++		print_srh_hmac(srh);
  }
  
- static void an8811hb_clk_unprepare(struct clk_hw *hw)
- {
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--	struct phy_device *phydev = priv->phydev;
- 
--	air_phy_buckpbus_reg_modify(phydev, AN8811HB_CLK_DRV,
--				    AN8811HB_CLK_DRV_CKO_MASK, 0);
-+	mutex_lock(&priv->cko_lock);
-+	priv->cko_is_enabled = false;
-+	an8811hb_cko_set(priv->phydev, false);
-+	mutex_unlock(&priv->cko_lock);
- }
- 
- static int an8811hb_clk_is_prepared(struct clk_hw *hw)
-@@ -923,34 +937,16 @@ static int an8811hb_clk_is_prepared(struct clk_hw *hw)
- 	return (pbus_value & AN8811HB_CLK_DRV_CKO_MASK);
- }
- 
--static int an8811hb_clk_save_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	priv->cko_is_enabled = an8811hb_clk_is_prepared(hw);
--
--	return 0;
--}
--
--static void an8811hb_clk_restore_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	if (!priv->cko_is_enabled)
--		an8811hb_clk_unprepare(hw);
--}
--
- static const struct clk_ops an8811hb_clk_ops = {
- 	.recalc_rate		= an8811hb_clk_recalc_rate,
- 	.prepare		= an8811hb_clk_prepare,
- 	.unprepare		= an8811hb_clk_unprepare,
- 	.is_prepared		= an8811hb_clk_is_prepared,
--	.save_context		= an8811hb_clk_save_context,
--	.restore_context	= an8811hb_clk_restore_context,
- };
- 
- static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- {
-+	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct clk_init_data init = {};
- 	int ret;
- 
-@@ -967,6 +963,14 @@ static int an8811hb_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- 	init.num_parents = 0;
- 	hw->init = &init;
- 
-+	/* The firmware load in .probe() has started the MCU, which turns
-+	 * CKO on. Start from the state the hardware reports after that.
-+	 */
-+	ret = an8811hb_clk_is_prepared(hw);
-+	if (ret < 0)
-+		return ret;
-+	priv->cko_is_enabled = ret != 0;
-+
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -989,23 +993,35 @@ static unsigned long en8811h_clk_recalc_rate(struct clk_hw *hw,
- 	return (pbus_value & EN8811H_HWTRAP1_CKO) ? 50000000 : 25000000;
- }
- 
-+static int en8811h_cko_set(struct phy_device *phydev, bool on)
-+{
-+	return air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
-+					   EN8811H_CLK_CGM_CKO,
-+					   on ? EN8811H_CLK_CGM_CKO : 0);
-+}
-+
- static int en8811h_clk_prepare(struct clk_hw *hw)
- {
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--	struct phy_device *phydev = priv->phydev;
-+	int ret;
- 
--	return air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
--					   EN8811H_CLK_CGM_CKO,
--					   EN8811H_CLK_CGM_CKO);
-+	mutex_lock(&priv->cko_lock);
-+	ret = en8811h_cko_set(priv->phydev, true);
-+	if (!ret)
-+		priv->cko_is_enabled = true;
-+	mutex_unlock(&priv->cko_lock);
-+
-+	return ret;
- }
- 
- static void en8811h_clk_unprepare(struct clk_hw *hw)
- {
- 	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--	struct phy_device *phydev = priv->phydev;
- 
--	air_phy_buckpbus_reg_modify(phydev, EN8811H_CLK_CGM,
--				    EN8811H_CLK_CGM_CKO, 0);
-+	mutex_lock(&priv->cko_lock);
-+	priv->cko_is_enabled = false;
-+	en8811h_cko_set(priv->phydev, false);
-+	mutex_unlock(&priv->cko_lock);
- }
- 
- static int en8811h_clk_is_prepared(struct clk_hw *hw)
-@@ -1022,34 +1038,16 @@ static int en8811h_clk_is_prepared(struct clk_hw *hw)
- 	return (pbus_value & EN8811H_CLK_CGM_CKO);
- }
- 
--static int en8811h_clk_save_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	priv->cko_is_enabled = en8811h_clk_is_prepared(hw);
--
--	return 0;
--}
--
--static void en8811h_clk_restore_context(struct clk_hw *hw)
--{
--	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
--
--	if (!priv->cko_is_enabled)
--		en8811h_clk_unprepare(hw);
--}
--
- static const struct clk_ops en8811h_clk_ops = {
- 	.recalc_rate		= en8811h_clk_recalc_rate,
- 	.prepare		= en8811h_clk_prepare,
- 	.unprepare		= en8811h_clk_unprepare,
- 	.is_prepared		= en8811h_clk_is_prepared,
--	.save_context		= en8811h_clk_save_context,
--	.restore_context	= en8811h_clk_restore_context,
- };
- 
- static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- {
-+	struct en8811h_priv *priv = clk_hw_to_en8811h_priv(hw);
- 	struct clk_init_data init = {};
- 	int ret;
- 
-@@ -1066,6 +1064,14 @@ static int en8811h_clk_provider_setup(struct device *dev, struct clk_hw *hw)
- 	init.num_parents = 0;
- 	hw->init = &init;
- 
-+	/* The firmware load in .probe() has started the MCU, which turns
-+	 * CKO on. Start from the state the hardware reports after that.
-+	 */
-+	ret = en8811h_clk_is_prepared(hw);
-+	if (ret < 0)
-+		return ret;
-+	priv->cko_is_enabled = ret != 0;
-+
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -1140,6 +1146,10 @@ static int an8811hb_probe(struct phy_device *phydev)
- 		return -ENOMEM;
- 	phydev->priv = priv;
- 
-+	ret = devm_mutex_init(&phydev->mdio.dev, &priv->cko_lock);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * The AN8811HB PHY address is restricted to 8-15 (decimal),
- 	 * depending on the board hardware strapping.
-@@ -1208,6 +1218,10 @@ static int en8811h_probe(struct phy_device *phydev)
- 		return -ENOMEM;
- 	phydev->priv = priv;
- 
-+	ret = devm_mutex_init(&phydev->mdio.dev, &priv->cko_lock);
-+	if (ret)
-+		return ret;
-+
- 	ret = en8811h_load_firmware(phydev);
- 	if (ret < 0)
- 		return ret;
-@@ -1314,6 +1328,17 @@ static int an8811hb_config_init(struct phy_device *phydev)
- 		priv->mcu_needs_restart = true;
- 	}
- 
-+	/* Restarting the MCU turns CKO back on. Gate it again if the clock
-+	 * framework has unprepared it.
-+	 */
-+	if (IS_ENABLED(CONFIG_COMMON_CLK)) {
-+		mutex_lock(&priv->cko_lock);
-+		ret = priv->cko_is_enabled ? 0 : an8811hb_cko_set(phydev, false);
-+		mutex_unlock(&priv->cko_lock);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	ret = an8811hb_config_serdes_polarity(phydev);
- 	if (ret < 0)
- 		return ret;
-@@ -1348,6 +1373,17 @@ static int en8811h_config_init(struct phy_device *phydev)
- 		priv->mcu_needs_restart = true;
- 	}
- 
-+	/* Restarting the MCU turns CKO back on. Gate it again if the clock
-+	 * framework has unprepared it.
-+	 */
-+	if (IS_ENABLED(CONFIG_COMMON_CLK)) {
-+		mutex_lock(&priv->cko_lock);
-+		ret = priv->cko_is_enabled ? 0 : en8811h_cko_set(phydev, false);
-+		mutex_unlock(&priv->cko_lock);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	/* Select mode 1, the only mode supported.
- 	 * Configures the SerDes for 2500Base-X with rate adaptation
- 	 */
-@@ -1547,20 +1583,6 @@ static irqreturn_t en8811h_handle_interrupt(struct phy_device *phydev)
- 	return IRQ_HANDLED;
- }
- 
--static int en8811h_resume(struct phy_device *phydev)
--{
--	clk_restore_context();
--
--	return genphy_resume(phydev);
--}
--
--static int en8811h_suspend(struct phy_device *phydev)
--{
--	clk_save_context();
--
--	return genphy_suspend(phydev);
--}
--
- static void an8811hb_remove(struct phy_device *phydev)
- {
- 	struct en8811h_priv *priv = phydev->priv;
-@@ -1581,8 +1603,8 @@ static struct phy_driver en8811h_driver[] = {
- 	.get_rate_matching	= en8811h_get_rate_matching,
- 	.config_aneg		= en8811h_config_aneg,
- 	.read_status		= en8811h_read_status,
--	.resume			= en8811h_resume,
--	.suspend		= en8811h_suspend,
-+	.resume			= genphy_resume,
-+	.suspend		= genphy_suspend,
- 	.config_intr		= en8811h_clear_intr,
- 	.handle_interrupt	= en8811h_handle_interrupt,
- 	.led_hw_is_supported	= en8811h_led_hw_is_supported,
-@@ -1603,8 +1625,8 @@ static struct phy_driver en8811h_driver[] = {
- 	.get_rate_matching	= en8811h_get_rate_matching,
- 	.config_aneg		= en8811h_config_aneg,
- 	.read_status		= en8811h_read_status,
--	.resume			= en8811h_resume,
--	.suspend		= en8811h_suspend,
-+	.resume			= genphy_resume,
-+	.suspend		= genphy_suspend,
- 	.config_intr		= en8811h_clear_intr,
- 	.handle_interrupt	= en8811h_handle_interrupt,
- 	.led_hw_is_supported	= en8811h_led_hw_is_supported,
+ static const char *seg6_mode_types[] = {
 
--- 
-Git-157)
+This is a rewrite with sizeof (the helper is just for the sake of
+readability). It is not meant to change what the code does.
 
+If you like this approach and think it is worth it, I can send a patch
+for iproute2.
 
+Ciao,
+Andrea
