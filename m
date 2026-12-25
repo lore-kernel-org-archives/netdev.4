@@ -1,45 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798207909;
-	b=fz1YwDSHwH5yI67ONDUWxarjCA9hyhVybuBZlx/rSu82oPen+yySdwsL2ny3p22umOMp
-	 YDVkoyEItWCrk7T0eXBBHTcQVmmrZ2NqCcfHOMAd7jjAwPhxBsKmnEBk7Xf+I5Id8eTnD
-	 Xc33geBlecVzWeCq4uTdj/2qB0MtGFmiZGw7rVDkGrOCavINzqTt9AzYfqKjFfHQaxH6Z
-	 JH4bmbNN+BhGHvGInVFKuDfdje88106QLIpliJjHak82l+AU/1iAU1+pzdLT68oSa0jjr
-	 x+IwMYMCqUY80W6CjrAAKTEednhoz+88KQQ4x6Ox+ewHTha2qqrdHOtlIt2wWOGmxtA==
+	t=1798208022;
+	b=COZ3+5LQ34gNcWFEaLfkfglyRG55Gq2JsaVNrUyV2PKDZ4mmtm3+tM3EdaE7SlcTFN/R
+	 ZWk4g+V31zfGTSFht9ZrJHJw6VUQadatbqjzkDcI0HlkX7mx61w61buc2GA6evX4I6Yz8
+	 GrzMUkqkWN7O9dfqw5mRo4w1brHqwuCMWX2TXr+IRawehTF01gJgQNzU4Rb/dpEFRxWeU
+	 3a87Y4BdqFPxCrp2CGC9gr24VxxBFNCXZD5M0TO269kCkJ44gI7kK2iFEKotypOZ4m6N3
+	 mzPDkMLP9SMNHcewdfKkL1CdANoTlFrDQROX6MAMxNGCIxRnQe2QCTOXGZz9cbsQzuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207909;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=WQ3cuSsBl8eZjbpe/Ft2GrnxNVBiBRbEBK9wupl6O+A=;
-	b=2cP0Dx4+7W7Jmj14DpJn5a1xMQlBiazFuouZ1t9+UbNsencX6QML/WKhIf/W68PsdEHI
-	 IXueWFGxPxC6xTD0Uxl3G3+l9Z2eN8GwKJ6u1Jl3W96M+757QfeUMTTtjKpN9Ph9n2MKV
-	 5vrdb674wxU/ll9ST0+S6iBC4NVwLmpxMkCuXRptLcpgILIivR72geCqg4DuamGXaFHuj
-	 DF/vd4vpjuf9KWLipB16xB7sXNwVi8FyKYtiS+GkEe+Kkh5J3RV1vwKqmViuabGspc2Fg
-	 z57ydF9fASe6lQeTBLt9G6oJWpf7Gp9Dn+PanB+iGpo44rCBzwMXPDC1QKAmMGxhspQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798208022;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vAlVoJHeI4BNHoXE3MleGWfNLjoE5GiG3I6Kd/RrrAs=;
+	b=nlVKK46hH6coBrdE5EnrUzhG9D6dw66/Kix/bBSuAy4rP4jA6DUo7af/oJTSW6E9iAKm
+	 0WUrUjHAETqTtnC+5/iap9yHm8mkU+TyZVEcIP25cKO6kShrA7KMxMU67PQmhk8WyHSr4
+	 SQrI9Jie9tQSkIlxy0xBJwN2CZ4N9o55yDHZKhMso0RwVS/g/KBdRXTgwbaGulGCNohP2
+	 1qp4APWMH7VsZ6O+azes36Pg0LOH7ZzBCx1capC4Wt2rIGQ7BE44pltfrWi10WQDCV3ki
+	 BYj+CedxXOrWExE6dQv8theFvRjbO/jBkB29X/SLaD3inN0e8hPTon+izLoxu21H6uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDqtwjFx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGsb9Ewg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2CE606A31A;
-	Fri, 25 Dec 2026 14:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DECD606A31A;
+	Fri, 25 Dec 2026 14:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDqtwjFx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB1921F000D9;
-	Fri, 25 Dec 2026 14:11:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGsb9Ewg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493D71F000D9;
+	Fri, 25 Dec 2026 14:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798207908;
-	bh=WQ3cuSsBl8eZjbpe/Ft2GrnxNVBiBRbEBK9wupl6O+A=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=GDqtwjFxTBdEZYANNMhAC628xbH5ZhVfRIC5sPpLfHg0ax2YPYZYHQIn0kL5bnomQ
-	 DKOMN9GTMx+1U5gaxqFzCQbmqAnawhkIemrWSSp5H9muAi9xzPgLAnMG822I/bn8Am
-	 gsb+UAV7OXr5dfEpn/3+Q6tFXtwKT5IgneM52zY9BPVlrE4PICnlbt59M5LZAMehVN
-	 u+bJGWZmLQO0ms9nOY4o8l7Ab5rViWCmrUCJwQFR4xwptIZI8xvkMvAdhAQnQKwvns
-	 qBbw2dgUSYUxTwUjepy43JtElreMfHZi6GTb+v1sSPoIkMLTP3RRAWYPIHOzD1azFp
-	 wsETYvv1RWqdg==
-Content-Type: multipart/mixed; boundary="===============8581134437635466206=="
+	s=k20260515; t=1798208021;
+	bh=vAlVoJHeI4BNHoXE3MleGWfNLjoE5GiG3I6Kd/RrrAs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nGsb9EwgV+NjmpbW5Ae1vbEZQkVelmXG1915646a7TAgJbJw4OG8u7OuRRgJm8ms3
+	 tRyUhPkN75IpnFwkLQXIb6fYme+0ZZzZD+QqPRYEvkCKozxiz6bTH/EENzoSSgYotQ
+	 2nMe9+zNxMp8+V8aI1PtUoL93OJZjpcP24Ywh8Z/hMhiLCbNjOIu56yXLXOU8NkSYN
+	 yJpCWtGrqpYtuzoJTfyVzF2Jvmbwo2psuGvvH7RKbtXIQnzOMR70zE2GYIW0Zuk5/6
+	 /UGKvEq1XSFSVw1RzSIP9qRlw7yLwL6CJGtAjzFR0n/6Ue/pPUM4KE8WZHNYOaHn9w
+	 IiXLfEjVxZOag==
+Subject:
+ Re: [RESEND PATCH v2] nfc: nfcmrvl: fix skb leak in nfcmrvl_usb_nci_send()
+From: netdev-bot+sashiko@kernel.org
+To: dmantipov@yandex.ru
+Cc: david@ixit.cz, 25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn,
+ 26031212468@stu.xidian.edu.cn, oe-linux-nfc@lists.linux.dev,
+ lvc-project@linuxtesting.org, linux-usb@vger.kernel.org,
+ netdev@vger.kernel.org, syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com,
+ kuba@kernel.org
+Date: Fri, 25 Dec 2026 14:13:40 +0000
+Message-ID: <179820802083.179043.15728231442495961957@kernel.org>
+In-Reply-To: <20261221135756.427301-1-dmantipov@yandex.ru>
+References: <20261221135756.427301-1-dmantipov@yandex.ru>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,84 +65,190 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <a1785c8ea42630eb4d32cffbe553684b339a489528e7100d74c8d0af5cf55e55@mail.kernel.org>
-In-Reply-To: <20261225130949.55536-12-sebastian@sebastiandrazsky.com>
-References: <20261225130949.55536-12-sebastian@sebastiandrazsky.com>
-Subject: Re: [PATCH bpf-next 11/15] bpf: Track the length of the packet in the equations
-From: bot+bpf-ci@kernel.org
-To: sebastian@sebastiandrazsky.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sebastian@sebastiandrazsky.com,netdev@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 25 Dec 2026 14:11:46 +0000 (UTC)
 
---===============8581134437635466206==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-> bpf: Track the length of the packet in the equations
+Critical: 0 · High: 2 · Medium: 0 · Low: 1
 
-TL;DR: The new BUILD_BUG_ON() on KMALLOC_MAX_SIZE in kernel/bpf/equation.c may
-break the build on valid configs with a raised ARCH_FORCE_MAX_ORDER (e.g.
-sparc64). Default configs are unaffected.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-> --- a/kernel/bpf/equation.c
-> +++ b/kernel/bpf/equation.c
+- [High] The fix is incomplete: TX skbs placed on the `deferred` anchor
+  still leak whenever those URBs are dropped without being submitted.
+- [High] nfc: nfcmrvl: recursive txlock deadlock in
+  nfcmrvl_usb_nci_send()
+- [Low] nfcmrvl_tx_complete() (drivers/nfc/nfcmrvl/usb.c:148) now calls
+  consume_skb() for every completed TX URB without checking urb->status.
+
+--
+
+nfc: nfcmrvl: fix skb leak in nfcmrvl_usb_nci_send()
+
+On error paths in nfcmrvl_usb_nci_send() (missing bulk endpoint, urb
+allocation failure or urb submission failure), the skb is now freed with
+kfree_skb(). nfcmrvl_tx_complete() now uses consume_skb(). The
+tx_in_flight increment moves under txlock and happens only after
+usb_submit_urb() succeeds.
+
+Closes: https://syzkaller.appspot.com/bug?extid=6ff33f5523299c56d363
+
+> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+> index c9a6b59606cf2..383b6d1385d0b 100644
+> --- a/drivers/nfc/nfcmrvl/usb.c
+> +++ b/drivers/nfc/nfcmrvl/usb.c
 
 [ ... ]
 
-> @@ -514,6 +516,20 @@ static bool ptr_off_is_tracked(struct bpf_verifier_env *env, const struct bpf_re
->  	       !(reg->type & PTR_UNTRUSTED);
->  }
+> @@ -159,7 +145,7 @@ static void nfcmrvl_tx_complete(struct urb *urb)
+>  	spin_unlock_irqrestore(&drv_data->txlock, flags);
 >  
-> +/* No register has the length of the packet, so its range is made here. It is not inlined. */
-> +static noinline struct scalar *pkt_len_bounds(struct bpf_verifier_env *env)
-> +{
-> +	struct scalar *len = &env->eq_env->pkt_len;
-> +
-> +	/* The allocation has other data too, or a sk_msg helper checks the length */
-> +	BUILD_BUG_ON(MAX_PKT_LEN < KMALLOC_MAX_SIZE - 1);
+>  	kfree(urb->setup_packet);
+> -	kfree_skb(skb);
+> +	consume_skb(skb);
+>  }
 
-Can this BUILD_BUG_ON() break the build on valid configurations?
+[Severity: Low]
+Should nfcmrvl_tx_complete() check urb->status before choosing
+consume_skb()? The commit message says consume_skb() is used "to denote
+successful completion". This handler also runs for TX urbs that failed or
+were killed.
 
-MAX_PKT_LEN is BPF_MAX_VAR_OFF - 1, i.e. 2^29 - 1, while KMALLOC_MAX_SIZE
-is 1UL << (MAX_PAGE_ORDER + PAGE_SHIFT).  Several architectures allow
-MAX_PAGE_ORDER to be raised through ARCH_FORCE_MAX_ORDER without a range.
+usb_kill_anchored_urbs(&drv_data->tx_anchor) in nfcmrvl_suspend() and in
+nfcmrvl_usb_nci_close() completes in-flight urbs with -ENOENT. A stall,
+protocol error or disconnect mid-transfer completes them with -EPIPE,
+-EPROTO or -ESHUTDOWN.
 
-On sparc64, for example, PAGE_SHIFT is 13, ARCH_FORCE_MAX_ORDER has no
-range, and the only other check is in include/linux/mmzone.h:
+Those NCI frames never reached the controller. After this change they
+are reported as consumed rather than dropped by the kfree_skb tracepoint
+and drop monitor.
 
-    #if (MAX_PAGE_ORDER + PAGE_SHIFT) > SECTION_SIZE_BITS
+Would something like this match the intent better?
 
-with SECTION_SIZE_BITS being 30.  So ARCH_FORCE_MAX_ORDER=17 is accepted
-there and gives KMALLOC_MAX_SIZE = 2^30, which makes the condition
-
-    (2^29 - 1) < (2^30 - 1)
-
-true and kernel/bpf/equation.o fails to build.  FLATMEM configs on MIPS,
-ARC, xtensa, nios2 and arm with a raised ARCH_FORCE_MAX_ORDER have no
-section size check at all and look to hit the same failure.  These
-configurations built before this patch.  Default configs are not
-affected, arm64 with 64K pages gives exactly 2^29.
-
-If refusing such configs is intended, should Kconfig say so with a
-dependency or a range?  Alternatively, could MAX_PKT_LEN be derived from
-KMALLOC_MAX_SIZE?
-
-> +	scalar_set_unknown(len);
-> +	len->var_off = tnum_range(0, MAX_PKT_LEN);
-> +	len->r64 = cnum64_from_urange(0, MAX_PKT_LEN);
-> +	len->r32 = cnum32_from_urange(0, MAX_PKT_LEN);
-> +	return len;
-> +}
-> +
+	if (urb->status)
+		kfree_skb(skb);
+	else
+		consume_skb(skb);
 
 [ ... ]
 
+> @@ -237,11 +228,12 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
+>  	usb_fill_bulk_urb(urb, drv_data->udev, pipe, skb->data, skb->len,
+>  			  nfcmrvl_tx_complete, skb);
+>  
+> -	err = nfcmrvl_inc_tx(drv_data);
+> -	if (err) {
+> +	spin_lock_irqsave(&drv_data->txlock, flags);
+> +
+> +	if (test_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags)) {
+>  		usb_anchor_urb(urb, &drv_data->deferred);
+>  		schedule_work(&drv_data->waker);
+> -		err = 0;
+> +		spin_unlock_irqrestore(&drv_data->txlock, flags);
+>  		goto done;
+>  	}
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+[Severity: High]
+Can nfcmrvl_tx_complete() run while this lock is still held?
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51792296267
---===============8581134437635466206==--
+The patch now keeps drv_data->txlock held, with interrupts disabled,
+across usb_submit_urb(). nfcmrvl_tx_complete() is the completion
+handler for this urb. It takes drv_data->txlock unconditionally to
+decrement tx_in_flight.
+
+For host controllers that do not set HCD_BH, usb_hcd_giveback_urb()
+calls urb->complete() directly in the caller's context. Some of those
+drivers give back the urb from inside their .urb_enqueue() method:
+
+  - renesas_usbhs: a short bulk OUT transfer can go through PIO, for
+    example below pio_dma_border (64 bytes by default). In that case
+    usbhsf_pio_try_push() finishes the packet immediately, and
+    usbhsf_pkt_handler() calls usbhsh_queue_done() ->
+    usb_hcd_giveback_urb() before usbhsh_urb_enqueue() returns.
+
+  - r8a66597-hcd: when the FIFO is not ready, packet_write() calls
+    finish_request() -> r8a66597_urb_done() -> usb_hcd_giveback_urb()
+    with -EPIPE.
+
+In both cases nfcmrvl_tx_complete() is entered from within
+usb_submit_urb() on the same CPU. It then spins on txlock forever with
+interrupts off. With lockdep enabled this shows up as a recursive
+locking splat.
+
+The NCI commands sent during bring-up, such as CORE_RESET_CMD and
+CORE_INIT_CMD, are well under 64 bytes. On renesas_usbhs this looks
+like a hard lockup on the first small frame sent after the device is
+opened.
+
+Before this patch, nfcmrvl_inc_tx() dropped txlock before
+usb_submit_urb() was called, so this could not happen.
+
+Could tx_in_flight be incremented under txlock, together with the
+NFCMRVL_USB_SUSPENDING check, and the lock dropped before
+usb_submit_urb()? The counter would then be decremented under txlock
+only if the submission fails.
+
+nfcmrvl_suspend() would still see a non-zero tx_in_flight while the
+submit is in progress. A failed submit would no longer leave the
+counter elevated. And the driver would not call into the HCD with
+txlock held.
+
+[Severity: High]
+Does the skb still leak for urbs that take this deferred path?
+
+Here err is 0, so the new kfree_skb() at done: is skipped. After that,
+urb->context is the only reference to the skb. Only nfcmrvl_tx_complete()
+can free it, and it runs only if the urb is submitted later.
+
+nfcmrvl_play_deferred() has the same submission failure pattern that
+this patch fixes in nfcmrvl_usb_nci_send(). In both loops the urb is
+freed but urb->context is not:
+
+drivers/nfc/nfcmrvl/usb.c:nfcmrvl_play_deferred() {
+	...
+		err = usb_submit_urb(urb, GFP_ATOMIC);
+		if (err) {
+			kfree(urb->setup_packet);
+			usb_unanchor_urb(urb);
+			usb_free_urb(urb);
+			break;
+		}
+	...
+	/* Cleanup the rest deferred urbs. */
+	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
+		kfree(urb->setup_packet);
+		usb_free_urb(urb);
+	}
+}
+
+Two other places call usb_scuttle_anchored_urbs(&drv_data->deferred):
+
+  - the failed: label in nfcmrvl_resume()
+  - nfcmrvl_usb_nci_close(), which also runs on disconnect through
+    nfcmrvl_nci_unregister_dev()->nci_close_device()
+
+usb_scuttle_anchored_urbs() only drops the anchor's reference. That is
+the last reference, because nfcmrvl_usb_nci_send() has already called
+usb_free_urb(). The completion handler never runs, so the skb is never
+freed.
+
+The trigger is nfcmrvl_suspend() setting NFCMRVL_USB_SUSPENDING. This
+happens on system suspend, and on autosuspend when tx_in_flight is 0. An
+NCI send in that window anchors its urb on the deferred list. The skb
+then leaks in any of these cases:
+
+  - usb_submit_urb() fails during resume, for example with -ENODEV after
+    an unplug
+  - bulk urb resubmission fails in nfcmrvl_resume()
+  - the device is closed or disconnected while urbs are still deferred
+
+Should nfcmrvl_play_deferred() call kfree_skb(urb->context) before
+usb_free_urb()? The usb_scuttle_anchored_urbs(&drv_data->deferred) calls
+could also be replaced with a usb_get_from_anchor() loop that frees each
+skb.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221135756.427301-1-dmantipov%40yandex.ru
