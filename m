@@ -1,69 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798225498;
-	b=CWVScZUV9L8bhtHYjG4YzGShCxPk8VWdPy3p0YbcddKymLDteHMe4aQwfK5+6f+Kfjf6
-	 qREX8wzZIwDcxIabAnuMYkCljmLJs1a8JGSnID8btxCOj9ReLZnpCT1f0tLHaWmHEJuOY
-	 sOWsNjxDIf2/dVDp+orAK+Rbqj7hD2sD5yoyjZLjvf9RNZ2IcQAcHirBF3fszEEbtNV6l
-	 LhhmBYha7wsSYlYGBDKstIj5yGOM/9FccRj5qo+bgjGWQw47Brqg9giq21mE96GfOsEvJ
-	 GR+EwqrSEmFqKWwI3aFa3rxXyVbJpHmrKLryJ2MCsLSYmscEACjq4pp3FgxS7C8WpWg==
+	t=1798227185;
+	b=XxudMKSeswUUSyp5A1wmkCsBsLS3v5lQfM8gWeU1s5H94zkoVGupg+NwA0uNzPBi5ezR
+	 aNBXBRkjhqYAgOoYYHjJwrxcWHPiTO0xg2bklqwDgVyA8O6vTDTUy17d1oOd/uYHkoank
+	 CSzJTjjYv81Eusl4VTpLoyQ2VaVvFvfE81y+ESGXTW2KMAAz86vKt0yhIwr8dvUR4GYwW
+	 nKQZIYn7PfyLzqidwtNTWsTEkbiQPHB+lxpfgvxuwCaJFX5MC3CBfHxWlTCa99M5V7UDL
+	 hVeXfqs518xBTGZ5fVD1H46wJqhlMpmVQvyl9v7H9fIGr6bkWouMHJf2h4ZC2IfPebw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798225498;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
-	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=y3tIU2X71cciIVtIgT6cSSCVLtxZ6tL5WmgD4R9pBW8=;
-	b=GSUsUN510xN3K04GbIYKdv0c/hL1qjBECjFuWwsBwa9itFajyk23ISlKeGr8jqnL9bPV
-	 wu33BkgH38gp5sx0d22xHMRnVncmHjrzBo8fp+uDUVRxO/NoV2ogFzunMs5+354u8Dh7f
-	 ++7o8V+hhFA3IFWZR2fis7UKwhkQrd/nP485MgF9v8QUFf++RyuYkTpzZFzKkcEeZ7bU9
-	 yJbQIJztwi/aJjBPdxIhs5s76tZnHGDC9F8oT6yaUaQkSwf3UtkpUxe3FCLZsdXBanvzj
-	 Zu0sL+8b4NjhW6kwUlFoQEn8hqTXYND5t74SoVzWNazI33jVBlHWXk31D3hiEpSNRWA==
+	bh=HFE9Wbjp6wMQFYcYSZPqdQByBn8Z2J4rz1y55fis4N4=;
+	b=4aH2NKk+cZ2M1a5Ws6aa020kkejZu1hxmAvdk4mGsufNc3PD7a3o/EEGkUToytaAGm8v
+	 sRdtu8zmjeA/syJ9TYzwSfQM2+NBNT/Rnm+IUEu6rXI+I/90pn3D7IPyujHGoEbwL+lzS
+	 Ns8ZiFlpw5Eg+tIYKmZGPSljycv8JSMlLZP9SvkWRTWLt7683/ErACy4qBpBHT0X48efl
+	 i90Fz0DoSonnHO+I5MUt8njp20rqtBVRaeLktglbqT/YANLSbWUnlCELiejaPGv3KiN31
+	 ufwhRnrMiPl+9ze8ClCYdVFePZwGt7AT2nfJFJKFq5DWZmu1Ay9K3PR18jz018QzSaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uos.ac.kr;
-	spf=pass smtp.mailfrom=uos.ac.kr;
-	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=S4Vhbcl8;
-	arc=none smtp.remote-ip=203.249.96.39
-Received: from sniper.uos.ac.kr (sniper2.uos.ac.kr [203.249.96.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cca20jfH;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E466A606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 19:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E466A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 482DD606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 19:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 482DD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=S4Vhbcl8
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
-	s=spamsniper-2026; t=1798225487;
-	bh=harF+iWJouDczV0vUd8kB+LdX191zIHZ3tu+C0/y4gI=; l=4457;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=S4Vhbcl8LNGnNYcBwwaUsJaervq2X8AX/lpAFnIgCYSeT+QpyuAPesvVx2qOt0hul
-	 kTtHhrxu4rED14752u0+XvCH/oLsS0TPhddACpgsmIGWxltibt+tidajay4aRqXNkj
-	 FIj9cV19gU1h4NQbaR1q1HQYwzhN2MbFbobagKxo=
-Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
-	by 203.249.96.39 with ESMTP; 26 Dec 2026 04:04:47 +0900
-X-Original-SENDERIP: 1.242.174.244
-X-Original-SENDERCOUNTRY: KR, South Korea 
-X-Original-MAILFROM: love09010224@uos.ac.kr
-X-Original-RCPTTO: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org
-From: Seojin An <love09010224@uos.ac.kr>
-To: "David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cca20jfH
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8459289eec.0
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 11:33:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798227184; x=1798831984; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HFE9Wbjp6wMQFYcYSZPqdQByBn8Z2J4rz1y55fis4N4=;
+        b=Cca20jfH87GfzbakQdpoTHDPjjBIC7xGoyEM5FCd8do8w9mE7IVzqaazWssGLNQWeY
+         ByrBYZL23jaBl0HDhNeXltMONFf6x5RcOSBK23IJ6ZM0wE+++zGlBLcWky8g2Pu6ixyo
+         9AP/TTvf8hK/ivDe6Lsf8knESIejbRL9wR067CBQjVW5I8LiXG3cbHkef+JAx7Vg9YHU
+         wIZLNDKInNIh6FJKamslyQomMlfcKsdAGATVBML3zX7CInQEXALWfujl5PxRc5522a8n
+         Enq1Dn6ciRkwqJgPUhajKDimCjGlJE7uBzDVpJxN+oHpbwMhwijXfEVUgc0POCroeR0w
+         yJow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798227184; x=1798831984;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HFE9Wbjp6wMQFYcYSZPqdQByBn8Z2J4rz1y55fis4N4=;
+        b=w1v/Ad6KtQMmoo6kSRyyKFn/K2XqrE4+4Vs8QevoOeLNRcyNnN8muaZHQp3TvSpx9c
+         nomZN++0kjdO3N5bmVBU9B868IH14fObSFE2DTVT6y9NkwQDigQzMKh10erfM0xTaSbd
+         h//JOilvmW0xP3Vdf43/8G77Oizw+YOENxm4evTdsbUJSB6iVHdsJu9s1mmN6ZOWCIxJ
+         5uJ0S0weu3ptgi79qSptMSTKmesDHAgGZGbWuk1fkQrcv1Kp6CNrESiiufSxQF8botg2
+         zi+/p+La7IchiUJpVVm5lY+oozjqeEaIw9xjN9XYaPsBnNjGrZEW14ekl4T55D+bDGTi
+         PyQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTAZXv4NDd+jBSjIKu20oD4heemXCgYEpnR21tCozn0T4sVy4Qppk1vu5PF4QG9ZHplLv8ynw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxo+rgY7CsET1wN8XxQHO/dDfZG9PN7aO+cB44mtK6E8Jd63F9
+	3b3DrTBM7ZDagL+lY1XQbNmkV7y6wFRkLaQvr7CUhScaRhKz58gGd24=
+X-Gm-Gg: AZFdTZe6jxDmtJ3gJNA1t4OqQv1csCZMFzbaJ3dRV2H8KLs5du6zQN/C3kFS5HwSQ2W
+	/AmTJ5ddjQ/rPWhxVaPyna42tJ7xbb4M/oSO3vX/dY+szo7ljn1RYeq8QpeY+PxL2RNZ3O+Q4Ts
+	Ok0AdI04XVftQDaaFPNGRZ9GsShD+plztGBJRLBkgyOS8UVXMM0p2bksiKVGrKLQPK64XbcdwId
+	bJn4Y7HWWrGV+F1/KwXTOAwU5WSpI1oeQzrBqGBX0z8p7ROLr0m4vxURm5vNnxszKmrXgGztZzL
+	IJUStyL66Shc+rfVgUEljANLZyNdCHRjRyqbpTnsOYOgeJ8aECXW9l3VFGpQyCX1NclH+gFPd/1
+	+8Zqbp4J9nhXu8MJzfTyBqTL7VVm4az0qUUums5YeyAPOot9jFrfX1p2azuv8FXUDmrG0HnFOfZ
+	9JhWlojyvQ7l0SRGnTfOIPBZHScwD3aTMbR8RztOll8iMMsio4Y5+nkClTLafmxpDtvQ3v4AF7p
+	BgalOVxfnDFysTVDrISRATHSvYDoir7CfIxdvvQ2K6OnsFxmgBNprZ6F95dIY+RRj8QRHV6Fb4J
+	hLMlZD4w6rQWWbnyurckQZm1CdA82w0pIf3bqfU57F81VUp2Swzz05AnImQfe6BBdnDr2DAlZ3i
+	rzrj2HpzCivCB
+X-Received: by 2002:a05:7300:7244:b0:389:9758:295f with SMTP id 5a478bee46e88-38b27967f12mr17539413eec.29.1798227184120;
+        Fri, 25 Dec 2026 11:33:04 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm17430546eec.27.2026.12.25.11.33.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 11:33:03 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] net: 802: fix out-of-bounds write in GARP/MRP PDUs with a tiny MTU
-Date: Sat, 26 Dec 2026 04:04:36 +0900
-Message-ID: <20261225190436.809863-1-love09010224@uos.ac.kr>
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] netlink: don't let a socket filter trim broadcasts for other listeners
+Date: Sat, 26 Dec 2026 04:32:59 +0900
+Message-ID: <20261225193259.969893-1-malhyuk97@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -76,115 +102,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-garp_pdu_init() and mrp_pdu_init() allocate dev->mtu bytes on top of
-LL_RESERVED_SPACE() and then reserve the headroom. A VLAN device accepts
-an MTU of 0, in which case only the rounding done by the slab allocator
-leaves room for the PDU. If the headroom fills the slab object on its own,
-reserving it and adding the PDU header moves skb->tail past skb->end.
+do_one_broadcast() can hand the same skb to more than one socket:
 
-From then on skb_tailroom() is negative. The append helpers compare it
-with unsigned lengths, so all their checks pass and the attributes are
-written over skb_shared_info and past the end of the object:
+ - if nobody else holds a reference, the first listener gets the original
+   skb and later listeners get clones of it;
+ - if a listener's receive buffer is full, the skb prepared for it is
+   reused for the next listener.
 
-  BUG: KASAN: slab-out-of-bounds in mrp_pdu_append_vecattr_event
-  Write of size 2 at addr ffff888002aa76c0 by task swapper/0/0
-  Call Trace:
-   <IRQ>
-   mrp_pdu_append_vecattr_event (net/802/mrp.c:398 net/802/mrp.c:435)
-   mrp_attr_event (net/802/mrp.c:508)
-   mrp_join_timer (net/802/mrp.c:588 net/802/mrp.c:605)
-   call_timer_fn (kernel/time/timer.c:1749)
+sk_filter() runs before that and may trim the skb, so the other listeners
+receive a message cut to the length the filter returned. Any user can join
+the rtnetlink and uevent groups, so an unprivileged process can truncate
+what root daemons receive there. With a filter that returns 20 and a full
+receive buffer, a uid 0 listener on RTNLGRP_LINK sees
 
-skb_release_data() then follows the overwritten skb_shared_info and the
-kernel panics. An unprivileged user can trigger this from a user and
-network namespace.
+  recv 20 bytes, nlmsg_len 1496
 
-Always leave at least ETH_ZLEN bytes for the PDU. This is enough for the
-headers, one VLAN ID attribute and the end marks, so skb_tailroom() stays
-valid and long PDUs are split as intended. Read LL_RESERVED_SPACE() only
-once. Tunnels raise needed_headroom while transmitting, so a second read
-could reserve more than was allocated. Raising the minimum MTU of VLAN
-devices instead would reject configurations that work today.
+for every link change, and only 20 bytes of each uevent.
 
-The bug was found with AI-assisted code review, which was also used to
-draft the fix and this description. I reviewed both, had the mistakes in
-them corrected, and stepped through the MVRP case in gdb with and without
-the fix.
+systemd-udevd (v255) drops such uevents ("Invalid message length (20),
+ignoring message"). With a uid 1000 process doing this it handled 0 of 6
+change events in a VM, and 6 of 6 with this patch.
 
-GVRP and MVRP both reproduced the panic as an ordinary user on unmodified
-x86_64 builds of the net tree, with and without KASAN. With the fix, the
-same test runs cleanly and sends all 150 VLAN IDs in well-formed PDUs at
-MTUs of 0, 59, 61 and 1000. The needed_headroom race was only found by
-reading the code.
+Always give a listener its own clone, and don't reuse it after a failed
+delivery.
 
-Full x86_64 allmodconfig and allyesconfig builds with W=1 show no new
-warnings. The kernel selftests do not cover this code and were not run. A
-reproducer is available to the maintainers privately.
+Tested on mainline (19ccdec18fd3): with the patch the uid 0 listener gets the
+complete messages in both cases. Also reproduced on 6.12.123.
 
-Fixes: eca9ebac651f ("net: Add GARP applicant-only participant")
-Fixes: febf018d2234 ("net/802: Implement Multiple Registration Protocol (MRP)")
+Found with an LLM-assisted code audit.
+
+Fixes: b1153f29ee07 ("netlink: make socket filters work on netlink")
 Cc: stable@vger.kernel.org
-Signed-off-by: Seojin An <love09010224@uos.ac.kr>
+Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 ---
- net/802/garp.c | 6 ++++--
- net/802/mrp.c  | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ net/netlink/af_netlink.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/net/802/garp.c b/net/802/garp.c
-index de6b96bd4..2dafd164f 100644
---- a/net/802/garp.c
-+++ b/net/802/garp.c
-@@ -219,18 +219,20 @@ static void garp_attr_destroy_all(struct garp_applicant *app)
+diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
+index ee573ba..ad27065 100644
+--- a/net/netlink/af_netlink.c
++++ b/net/netlink/af_netlink.c
+@@ -1476,18 +1476,9 @@ static void do_one_broadcast(struct sock *sk,
+ 	}
  
- static int garp_pdu_init(struct garp_applicant *app)
- {
-+	int hlen = LL_RESERVED_SPACE(app->dev);
- 	struct sk_buff *skb;
- 	struct garp_pdu_hdr *gp;
- 
- #define LLC_RESERVE	sizeof(struct llc_pdu_un)
--	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
-+	/* A tiny MTU must still leave room for one attribute. */
-+	skb = alloc_skb(max(READ_ONCE(app->dev->mtu), ETH_ZLEN) + hlen,
- 			GFP_ATOMIC);
- 	if (!skb)
- 		return -ENOMEM;
- 
- 	skb->dev = app->dev;
- 	skb->protocol = htons(ETH_P_802_2);
--	skb_reserve(skb, LL_RESERVED_SPACE(app->dev) + LLC_RESERVE);
-+	skb_reserve(skb, hlen + LLC_RESERVE);
- 
- 	gp = __skb_put(skb, sizeof(*gp));
- 	put_unaligned(htons(GARP_PROTOCOL_ID), &gp->protocol);
-diff --git a/net/802/mrp.c b/net/802/mrp.c
-index 160a3b145..2d7a1d867 100644
---- a/net/802/mrp.c
-+++ b/net/802/mrp.c
-@@ -308,17 +308,19 @@ static void mrp_attr_destroy_all(struct mrp_applicant *app)
- 
- static int mrp_pdu_init(struct mrp_applicant *app)
- {
-+	int hlen = LL_RESERVED_SPACE(app->dev);
- 	struct sk_buff *skb;
- 	struct mrp_pdu_hdr *ph;
- 
--	skb = alloc_skb(app->dev->mtu + LL_RESERVED_SPACE(app->dev),
-+	/* A tiny MTU must still leave room for one attribute. */
-+	skb = alloc_skb(max(READ_ONCE(app->dev->mtu), ETH_ZLEN) + hlen,
- 			GFP_ATOMIC);
- 	if (!skb)
- 		return -ENOMEM;
- 
- 	skb->dev = app->dev;
- 	skb->protocol = app->app->pkttype.type;
--	skb_reserve(skb, LL_RESERVED_SPACE(app->dev));
-+	skb_reserve(skb, hlen);
- 	skb_reset_network_header(skb);
- 	skb_reset_transport_header(skb);
- 
-
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+ 	sock_hold(sk);
+-	if (p->skb2 == NULL) {
+-		if (skb_shared(p->skb)) {
+-			p->skb2 = skb_clone(p->skb, p->allocation);
+-		} else {
+-			p->skb2 = skb_get(p->skb);
+-			/*
+-			 * skb ownership may have been set when
+-			 * delivered to a previous socket.
+-			 */
+-			skb_orphan(p->skb2);
+-		}
+-	}
++	/* sk_filter() may trim the skb, other sockets must not see that. */
++	if (p->skb2 == NULL)
++		p->skb2 = skb_clone(p->skb, p->allocation);
+ 	if (p->skb2 == NULL) {
+ 		netlink_overrun(sk);
+ 		/* Clone failed. Notify ALL listeners. */
+@@ -1523,11 +1514,12 @@ static void do_one_broadcast(struct sock *sk,
+ 		netlink_overrun(sk);
+ 		if (nlk_test_bit(BROADCAST_SEND_ERROR, sk))
+ 			p->delivery_failure = 1;
++		kfree_skb(p->skb2);
+ 	} else {
+ 		p->congested |= val;
+ 		p->delivered = 1;
+-		p->skb2 = NULL;
+ 	}
++	p->skb2 = NULL;
+ out:
+ 	sock_put(sk);
+ }
 -- 
 2.43.0
 
