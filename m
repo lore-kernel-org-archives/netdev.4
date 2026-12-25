@@ -1,94 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201227;
-	b=iKtlqhG88aCwgr1CjCYMW9v+3tJZic3YZyaQ5ampoEv1GuoeqbeS5ru3fnye1P4Cs1j8
-	 EmCOvGOS/nhZR0XT3DXcfuZ3EkH86Jm4EM8UNTUoRpYeM4M2oHch8yyZhBB7WgOXBq8Ju
-	 j+ro5DtQAwsrJX5GEFTmx8TupE52pM0pTAxgeaTynFlzUnQo2Y50jKAJ2RSDxxjXUj57Z
-	 A7A9VI5Nm18u7TbwRlcZ9UPtiMQMv1P3O6pUuyoxkDDXhW/WH3P0JdeXd8KJTisaCf6fm
-	 CAwuqmDl3k/+nTFZj2EWRM/DrD8lFQfDEE1s8VVevnj7mE/1e43xK+G0H7gQzk4LrOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201227;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LBpvbQ4kcOL+PvkW6CakoD43loxB3HBaFxfzPHympTg=;
-	b=eTewkiiercxalCeUNeOG3/7xixebgVApw20UH6JTOzwUyoNc7i6ybSvAJEmkFIbMYtm9
-	 vS16N68NIKbnc1J+qMgyUK6rcIYOS9MOUDIHQJXmWBZp9ZPzgMQNUmecCeC3jJ0ZN8URG
-	 NiAqKbGxqtHSyILCpn1HkmRl1sXVddguv9DatoZDaQ4/53HelnTozTuwMs9kh9xRjn9fs
-	 0sYZ8jWDaZ1L86PR8XeclnUOlfpUUNOAU+OcFmwa7ohaKZjx+W7QjOFSTfubZestea6ld
-	 Nu6jEb8XOHae/mU5GQsuAq33EhU3REG2g1wmjW5JBPsJZoC3Vu1+TLQpzXJWGOUIk3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QncbCKdJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012032.outbound.protection.outlook.com [40.93.195.32])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798204225;
+	b=a4ftwa9JD6LaG3YekeMCMyMcGhSmf8Fjqcf1G5PRjRzI65yjEHN3wEdJHeRHap4QQGvD
+	 4KIZx3byNB6TMcawvKVUOM/eMfHnSxiqKr+ync8dxi9WOF2ilVvqo5BVDJX9uqgU8k7W4
+	 7aBttH0EmwVb6GUG4gsBLMYYF9yVeoEuOaUHYvpMUTY01bx8O5tmLAFHb+008tVIzl1b+
+	 +kWrcXtbyCJ+tt6JN24acEmwuSWZsU4U69vyjQ6409NwJfdizGGhY66sfK+R7EMbuiAP2
+	 rlriG37ZFlfgX0wgkLysuQ+rMJQoY7Igs+fQ7/kRGBmO4CrAGFX/XEDw2EJ0r3Wh7yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798204225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qaCRxksD2rnYUaCJqjm4DiQ3zdh3QKnCpS1d760IegA=;
+	b=dKqlEsVqQmpK2EhHWVNc7L5RjuiI2soQvBhAXuLr05qGXTsFjQ8sECf7fdVTORFnnSje
+	 /NQLCz1FjZpwfSUd+Yoysr5d0eWK09wDvmA5Na517LPfHlhQagYer0dZ6y+I2UGcoVxbq
+	 7Z8ONT4HP9dTSjapkBCI5DPQc/QiAvMIqwYcNauE1jV7GPlYFXTnvSIyRphZi570W4wvz
+	 NgVU9Ch2738K2VT87vlTZZ8FMFxKEyzYa5TkiIgezARSDdMMHaFSDEYH6/0JZUseK1aFj
+	 ZNE/q9Pb3T74haqn8EAbdqejGf0WLZc9ySanqS8aKcTSGoaSUOwLDlfbpHNQo5uUeOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sebastiandrazsky.com;
+	spf=pass smtp.mailfrom=sebastiandrazsky.com;
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=RHKlLgjS;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90EF606A31A;
-	Fri, 25 Dec 2026 12:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C02E606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 13:10:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C02E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QncbCKdJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P8kT7T4+kse6lgsAjyjj9q49rOe1Aca6yfgniSYqmd7LJjjLh+jYpy69f3qUjNsnv0OgkDb7IWYAjnEv7m0vvtKB+Lv66K4b1BJaDKgJ/FHi3N5TV1cgfsY5+KaLfh3IVij9ZrITkqdtn+9elVLdk2aVF0J9sMgeFx7MZmOK+CMiYg8BdxWH/0Dko13LpH+0yo6sXuFhEHFG+in8UbwvTdbHn6HRRYvSmxxEj1PzJEnKPU4EUwkqrh20qnBxvrlaCJwx3hcjlvezM1MINQ7+JF15rcOWv5QQwZ+Tv/7Au8aFrdJG9oBRCtgS9yMv8SF52eauvVm3cC1RMQ6q2fv1uA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LBpvbQ4kcOL+PvkW6CakoD43loxB3HBaFxfzPHympTg=;
- b=j8PnuyixlnpL8sTj6VVyHNh+Hf6FoNTPSkCWxOixWA9lx+wF7GQyVYF60JefXVOtGUn5u3ckGjJDiZbOeaHD6LxT3EvxTvNR2oWCNEI6H60u2VACDrSWJY6Ws0bt9hDnNdfI6BWd98wx6QXjQPopUkITxdLMqF1cP48TZwzwRDqz8joNC2jwL/95ACapkYh2BOY9xqM/suUBgc8Wc9qX8txcFhsxj5CY3E2CJqfuahtm0M0RaVPP9gTqs2j5/JM9P09jlqwSFcbYWQbY9UpWGeLahCQUM1Xwr0yFAq/foZA3bvoc5cavtDdBaTlaeB/Mczcq9wiY/isV5oJc7offBw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LBpvbQ4kcOL+PvkW6CakoD43loxB3HBaFxfzPHympTg=;
- b=QncbCKdJHtHmepout8OR1gRXZJ5/ZdvbpVvQ+hkEC31WTql5BpsyELhkVnp2qBPzcuKJxpsbTvjb4H+8FoYdsIcc2DEkAZE+pmOyZojxBjUz69ncWxe3vMLZn5mRpVgDcX7/ubo8j+1OZ+OXrrIbSre4gBg9tQslP2meE/ybpHT2hnJJPQAWnMy4Ubepz7u3CHuCglPzZSgBjcLuleHNrQXCy176CzMKvLScmmJAii1XbaM8jA52sNH/T/eq4dPROiBgqUbTWaZo9o9kJhdNhJG5ZG0thHv1y7h/hwYsFvCzEVzC8yjH36+nAerOLtl9V/gdVEtq8bPtGFZxHytCmQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by SA5PPF8ECEC29A9.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8d5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 25 Dec
- 2026 12:20:23 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
- 12:20:22 +0000
-Date: Fri, 25 Dec 2026 14:20:14 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Qipeng Ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	dsahern@kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-	horms@kernel.org, shuah@kernel.org, fmancera@suse.de,
-	kuniyu@google.com, hangbin.liu@linux.dev
-Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
- within route count groups
-Message-ID: <20261225122014.GA2963796@shredder>
-References: <20261225073156.968-1-goodmandqp@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225073156.968-1-goodmandqp@gmail.com>
-X-ClientProxiedBy: TL0P290CA0008.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::19) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=RHKlLgjS
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso2258687f8f.0
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 05:10:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sebastiandrazsky.com; s=google; t=1798204223; x=1798809023; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qaCRxksD2rnYUaCJqjm4DiQ3zdh3QKnCpS1d760IegA=;
+        b=RHKlLgjSLvFPXzOYRjP+zkDPrvDfoRr2zTVHdfMr/krF6HQCqy8CsAVZ8WWBygblLt
+         FW4yeCKpHOqOOZ0llgRmfBBtUI2PPakI9Z0iWrpjW67bCHrbTBuDSVs2uB9K9+vG+SuB
+         3wXjKAx4Y7njADcGk+3hCUH4PSd82QLK8MELu8uTEzueY4MIzKTw72ApXbI7ZWIjfLaT
+         thnxtVgGYqX0Fc21Fa5D/KZ8K/GReLunpSVqAloSLgR8gsylZEh5XqcZmAPSUh5KU9JQ
+         K7iirJyhm4c68lEFChGKV5SJWJecmiNSwvfPwQQUMKjc0iEZJVTUtxR9ACjNn7DC7CZm
+         HNgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798204223; x=1798809023;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qaCRxksD2rnYUaCJqjm4DiQ3zdh3QKnCpS1d760IegA=;
+        b=VFxa+aye1i3P12OjRovVvx10asp6T3pw4f4mCziHZzoK2TW5ANGZKGHWz6pseO4c2S
+         hXxXFaxbeqrBqUQVmWysv/ddC//O0DhWgIwJaCYaaO53ljE0l2nyQBBUXvFjVZxv9Grw
+         ycPeKuU5+GrXaWHim2o1WcRW30ksXdKVV3RxHBbP10Y/Q7rvynlNHgeYB8CnIHXbT34N
+         QBXddy0JxmG1Tb6GtfhwCCqqxVI1UWqFMMYLMBa01MaaW8ydsfC9kw4sfPRG+LGxLj+n
+         B/YIRRqWBhhLq9c+oLCBYcNCBGWgBj4IODqP9be5sNto87tAuNz/hciZcs1/GHFKQz0/
+         Qb8g==
+X-Forwarded-Encrypted: i=1; AL+hErEGBdkKNzS79mQgvGxDwuQXC8NG82L5nI4cIi6RQjzibhJBqbFh3rxasAJtQ+LpqhtDcC0H9VI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIu1ftaQMH3bueIUYkclZGCuwZRKGballGFgjIvr+GjBpfXUah
+	GkB56uJBsvsjvpyPzo+Xq+TgZCX1eIKFBxIHphgUdc12zX7Iji0BnrYkARigME3ibDwP
+X-Gm-Gg: AZFdTZfrS3FnXxyO4fAyKAwfexdElTbeS8nigSiCne1wIB4CETZsU1/HbyKGjHe3HXF
+	kH6Q0XhkUlhK1Qi2C5vtjtqXu5NctqDLABgn5ZcxTopPYBfw3HeNmZwtcLTC+WcHdU9nEfgdFfy
+	7UHv96oHqWeOUYi1VPEBR7/YcpYFSHbz6dclH9E48/TVT4EaZqxEcxy78+1Yk7UfgQg87MdZ66e
+	GbVYE0XH7nQ2kZmZCGPSG5yJ2VsrkOi+8iWQYwSvQFTSmKj4Yfh2u4DBx9CtyRtX7CXEzVtXddP
+	kr27rasHpHWLjIWuUaYRuqI2u09C+JFIEnMuL2izNiEOVK+mtdngCgsKBCZLClBYw/VSWmJxfs7
+	nHfB7dCVtWdRgqrD9xAqjTEpqMBVTQAfNplBNyU7SQmR85CYzQIAB6W4eXB8emJGsgitcrhlmHD
+	QA2fU100atlZNOOzFGFP62xDccc6hAyr7e8LFpoJ5uYpPiGuusqSSIpVK8v+Sc9qfb0rHqezCFv
+	QFSZN+/XPg5uzlLnLQ85XKEl6ikvo+kzhn2LR2wmq0HFcfDjwoweMcndOZJoOu2a47D/9SaivGH
+	6NwB9qqziZ2JR6D2pODCrZimnahZWvizRxbxfOSGP61/IANYtEcF3YzKP69+hdQtzNOT2zzyg18
+	scVLHB4ktOmESRYni19L6rgtDkPS6RonTGshpNurqlTAAiUZ0osN4ZDexfj4CsPEnmANkymjVkx
+	xT+qjUrH1Yq19pi7dHelgMkrZdKg1lFxQcMIKX/H44KzK3lcuiy0Y/TVFNj98Ou1g=
+X-Received: by 2002:a05:6000:2b94:b0:4f1:4dc2:d25a with SMTP id ffacd0b85a97d-4f14dc2d2e5mr5845599f8f.9.1798204223546;
+        Fri, 25 Dec 2026 05:10:23 -0800 (PST)
+Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 05:10:23 -0800 (PST)
+From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	Sebastian Drazsky <sebastian@sebastiandrazsky.com>,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH bpf-next 10/15] bpf: Keep the length of a packet between 0 and 2^29 - 1 bytes
+Date: Fri, 25 Dec 2026 14:09:44 +0100
+Message-ID: <20261225130949.55536-11-sebastian@sebastiandrazsky.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
+References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,112 +118,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SA5PPF8ECEC29A9:EE_
-X-MS-Office365-Filtering-Correlation-Id: 275482ee-7bdc-4128-9752-08df628172de
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|261223233116899003|23010399003|1800799024|366016|7416014|11063799006|56012099006|5023799004|22082099003|18002099003|261021130227099003|6133799003|10067099003|3023799007|261022075727099003|261022115727099003|261022113327099003|261026135527099003|261026121527099003|261021123027099003|261021135927099003|261021133027099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|261026130827099003;
-X-Microsoft-Antispam-Message-Info:
-	idPx1Y/9JviBHuwmKtXJE65+6Cf1KB+0zwXWnCW+UMJTJr7mOctI9cl/LXt4BQlYzIaInJX7Ybupeq+nuY/i4RE8Of2QWEqa/nC4cv6glBCA4ZHW5c8vXATNjswTIfZMgimNDbtx2jQRx3hUl70SYkwXmZHxrs/fwnOPHpTLR4LCFYJt9EsLJ9LI9/ed0YSx+0HEGgRAGLCMmgXWPWi3VjyF5H/fPnmwf0kAcsMvES7IdwkGf74heee9vPOtdyE0zdruUy4gRWKM+3kXtEyMDv4/QYkPjMmxmzkluDUPAIVUdiMH+Zq8QAm1T4a22XyxjzMyT0F724eNxQnNfSjuFHTiQ+ApaIvDzfcPaJvMH6bKkDKMo8Jh7Qkq5UXlY0+cJ74KWzzAqjXVk28scChIWrJErg9NLaVoodSx4Y48G8dr5jCHDCeXxmx/nV5KEeXZsOgiMbvRtigwIEcRn3P6lskemBkNm2STYrHb47+BOQdGyR+g5KR6ObCAvFO66jxx9a/P4Le3TxGbgTxU9s/BZYKFWfVVb52Zi0laYLhxgsmY78+5yleMxTTX2nM1d5cRYz3LSXdy3xSeHGFWixAKzZ9a6aXG3LZvpfMcZZeeIRKiSiJnT+0UVp3Pl5LBLAi0UTrG0OqMm3q+7XB9Ckh57/LaoQU67kLvuiKQ+l9z2E4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(23010399003)(1800799024)(366016)(7416014)(11063799006)(56012099006)(5023799004)(22082099003)(18002099003)(261021130227099003)(6133799003)(10067099003)(3023799007)(261022075727099003)(261022115727099003)(261022113327099003)(261026135527099003)(261026121527099003)(261021123027099003)(261021135927099003)(261021133027099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026130827099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?yUpwtJe6qdPIszxwjqyPaGkDYAGCEeZBrX5nHBNRs99Vyo7Licba3MlNDlsc?=
- =?us-ascii?Q?SHrO2cUVCIajXSPb7d9bqPgWNdsjKms/Hor7wYIPAEH4KTn4Dcy4pVcKlM3m?=
- =?us-ascii?Q?FtTfemh1F9L2b4rJI7qHQdz7kOZa83d3lOpTImHipVrZU4s4wPnSw6mmg0D2?=
- =?us-ascii?Q?t0siLxRZOuxZEIef3XzAXBfRXsOnodXUKWtFdWQnb8XtYCuM4TGGvl+Ql/2R?=
- =?us-ascii?Q?mhU0xXvXG+MzDqZe3DljpW9MEI09YuZyAaPmJqowJzO+VmvWSfPCGYPJM0Da?=
- =?us-ascii?Q?HsuDCOXJeBZHDLI+JKAeJp9Op/VtC/Lv+vYrTVloVQD+b/rh3Iaxo4bdEhkf?=
- =?us-ascii?Q?Pshfd4HNX1ZzKZAAOJcdDVVia8643jGn2nhTmA/eDvbgSCASMipToNb8/55/?=
- =?us-ascii?Q?m/+erCD6CSKLkRrDT61aAmlhwaeNTgx/p8Kyn8Kj85gVZq25eXCYBDWO9at5?=
- =?us-ascii?Q?Y0lBQ2zWt3y/q4nn83nZRIi8p26p4lRMC+0Om94SrduJnoVwqi+2bCC5qRBi?=
- =?us-ascii?Q?3VyP0HJBDrr5fdgY+XE5rBbAsAQCzTgrtjI9wMkhiq1MeUS176A+dSQcQznn?=
- =?us-ascii?Q?ijWjkARqNnKf4rzD707pUXCkj747EohwgiRMMsyF9MN4N9MNBoqwtdYSwOgp?=
- =?us-ascii?Q?UtsbYg025nOLqtiBxWzRFTjsrbUbMgQsozqP1BPsNVyUtW2jNYzGFGqBn3w2?=
- =?us-ascii?Q?HFkuLEJYMHKo6oc/r7dMPlnQk9398AlU5vT3ht9mSpDH8uuDYR08v1IhNbw5?=
- =?us-ascii?Q?kKYWCZCh43FUd/znWHXosXrLOdstRlayVuDpImizdp0Va9PuwHi5PK7kb7g6?=
- =?us-ascii?Q?lJrAEtnUCaNiym7pANhlrYv+rM9ztGVRal0+suo5H0O26m544c5t0qwylYTF?=
- =?us-ascii?Q?njg6/N9AFyk98Y1qMIXLJJafss5vI7wjmGgLpXUM6iYAeaGQMdpV1cmZKWlo?=
- =?us-ascii?Q?HO+zALDhItAGQeofjUdTFql112dUs037TQrXBPVSQUZfD20fcQ29aNncQ9eG?=
- =?us-ascii?Q?Wu5K8XNPESbiDXvktGDb2yqIwoCcLulVZubkZIFtNKVNI5jpeDOX3fB81KGC?=
- =?us-ascii?Q?x1oWjxrDmZtSKCT7GiSnCjn/OPOR28JTnvpij8XKcvGYwcIQJSgq7eI0DnH2?=
- =?us-ascii?Q?vJvDDxWaj6VRV9DWWYiMMAwVA/15c8CehtbrT8CaQnF4iOg4GQIarF2fOXMe?=
- =?us-ascii?Q?yjgDZK+LJ1hCQzhAKpxVDWwa9sV8r8EM4MrhOpi/nOpglExA01Io6bwY2vbI?=
- =?us-ascii?Q?KeH889tyEccawuUrTkANU4ecivu5KId/lIi17ytAWd7whWE2Y0/LXaZNuh0c?=
- =?us-ascii?Q?9wm+l/ZdPL2mjFWUCFVfnYbCYmX+FkVOJDnqBtdhd3xRk4LXFSS0jDuapeZ1?=
- =?us-ascii?Q?TiD5LIQFp4YydNgcc2MvsUubhkyDLZNdvcv+dI4eWn5nNBXXxSLSy2j6r5Uc?=
- =?us-ascii?Q?ao+ZSIEnOrVEICG7Im8afZOCIUJyCOcquEdlgRjtDJ2aUqJOwIRfStDnvNNU?=
- =?us-ascii?Q?HCkQ9GMtG6PqACtTTHO0Oi2nyJ2MtufpmUjiUXB6tZ29rFg/sOEHjUfTpLPI?=
- =?us-ascii?Q?1goKaBChSOEU5Hu+zmogyH2PU7N6y0Q3fYCg92jWhLxcvGfh8LvcnP3J6zT7?=
- =?us-ascii?Q?vAdMZQm1Vfq8n3GnroykZ6msPme/1nOAQqHJmvtv/PKpZyD23YcGu/6XHk2P?=
- =?us-ascii?Q?oL+xy6NR7kY2v3936eTcp4hfiqvD7HMizDIMHehwveJuCj2xXAeXhnz+QhL8?=
- =?us-ascii?Q?8Mud9MyZKQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 275482ee-7bdc-4128-9752-08df628172de
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 12:20:22.8580
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vHX07R9JpCSXp3F413+pbUkdmOoACwSfi1ncxtRR9+B3RCfRSzxzT05tOnXkwKjIYidVJsGOqr0M7WxfgbtT/w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF8ECEC29A9
+Content-Transfer-Encoding: 8bit
 
-net-next is closed:
+The verifier will rely on 0 <= data_end - data <= MAX_PKT_LEN = 2^29 - 1
+for all programs. Two places do not keep to it.
 
-https://netdev.bots.linux.dev/net-next.html
+__skb_flow_dissect() subtracts the tag of a DSA switch from the length of
+the linear part, if the device is the conduit of the switch. The linear
+part can be shorter than the tag. With 14 linear bytes before
+eth_type_trans() and an EDSA tag, a flow dissector program gets
+data_end = data - 8. That is harmless today, because each check against
+data_end fails then. But a negative length is a large number for
+"if (i < data_end - data)". Give the program an empty packet. hlen itself
+does not change, __skb_header_pointer() can handle a negative one.
 
-Please post v2 when it reopens.
+bpf_msg_pull_data() and bpf_msg_push_data() copy data into one page
+allocation. With 64k pages alloc_pages() can return 2^29 bytes, and the
+data can fill all of them. Refuse this one size with -EINVAL. Kernels with
+smaller pages cannot allocate that much at once. All other packets have
+other data or room in their allocation, so they stay below it.
 
-On Fri, Dec 25, 2026 at 03:31:56PM +0800, Qipeng Ding wrote:
-> check_rt_num() resets RET to zero each time a count matches. Some
-> callers perform multiple checks before logging a single result. A
-> successful final check can therefore hide an earlier failure and
-> make the entire script exit successfully despite a failure message.
-> 
-> Commit 4841fb8f557d ("selftests: fib_tests: use per-test return value
-> in subtests") separated the global exit code ret from the per-test
-> status RET, but it still resets RET inside check_rt_num().
-> 
-> Initialize RET before each independently logged group of checks.
-> Do not reset it on a subsequent successful count, so that any earlier
-> failure within the same group is retained. Independent groups still
-> start with a clean per-test status.
-> 
-> The original comparison and logging helpers were run with synthetic
-> integer count fixtures covering all 38 match/mismatch combinations
-> of the eight groups. The fix corrects all 11 mistaken group verdicts.
-> An additional sequence with each of the 14 checks individually
-> failing, plus an all-pass sequence, improves the final status from
-> 9/15 to 15/15 correct. The full networking selftests were not run.
+Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
+---
+ include/linux/bpf_verifier.h | 8 ++++++++
+ net/core/filter.c            | 6 ++++--
+ net/core/flow_dissector.c    | 3 ++-
+ 3 files changed, 14 insertions(+), 3 deletions(-)
 
-What does it mean? That you didn't run the selftest? You need to run the
-selftest that you are patching and make sure that it is passing on both
-regular and debug kernels. You will need ipv6toolkit installed. There
-are docker images that you can use:
-
-https://github.com/linux-netdev/nipa/tree/main/docker
-
-> 
-> Found during data-driven white-box reconciliation of structured
-> protocol data with open-source code using AI. ChatGPT assisted with
-> source review, the minimal fix, the changelog and the offline tests.
-> 
-> Fixes: d7dbda878920 ("selftests: fib_tests: add fib6 from ra to static test")
-> Fixes: fdd973148a11 ("selftests: net: add ipv6 RA route to ECMP merge test")
-> Fixes: 3e9e84e92c9c ("selftest: net: Add GC test for temporary routes with exceptions.")
-
-These should be dropped. Not a regression.
-
-> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
-> ---
->  tools/testing/selftests/net/fib_tests.sh | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-
-I will let the authors of the test review the diff itself.
-
-pw-bot: cr
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index ef7951ac6c..1bce5a8f4f 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -3193,6 +3193,14 @@ static inline bool bpf_is_mem_insn(struct bpf_insn *insn)
+ }
+ 
+ #define MAX_PACKET_OFF 0xffff
++
++/*
++ * Who sets data and data_end for a program has to keep 0 <= data_end - data <= MAX_PKT_LEN.
++ * A packet is in one allocation of at most KMALLOC_MAX_SIZE bytes, with other data or room behind
++ * it. The buffer of a sockopt program and an XSk frame have at most one page.
++ */
++#define MAX_PKT_LEN	(BPF_MAX_VAR_OFF - 1)
++
+ #define CALLER_SAVED_REGS 6
+ 
+ enum bpf_reg_arg_type {
+diff --git a/net/core/filter.c b/net/core/filter.c
+index a89c777a3d..88daf28e23 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2776,7 +2776,8 @@ BPF_CALL_4(bpf_msg_pull_data, struct sk_msg *, msg, u32, start,
+ 	} while (i != msg->sg.end);
+ 	last_sge = i;
+ 
+-	if (unlikely(bytes_sg_total > copy))
++	/* the verifier relies on the limit */
++	if (unlikely(bytes_sg_total > copy || copy > MAX_PKT_LEN))
+ 		return -EINVAL;
+ 
+ 	page = alloc_pages(__GFP_NOWARN | GFP_ATOMIC | __GFP_COMP,
+@@ -2908,7 +2909,8 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	if (!space || (space == 1 && start != offset && start < offset + l))
+ 		copy = msg->sg.data[i].length;
+ 
+-	if (unlikely(copy + len < copy))
++	/* the verifier relies on the limit */
++	if (unlikely(copy + len < copy || copy + len > MAX_PKT_LEN))
+ 		return -EINVAL;
+ 
+ 	page = alloc_pages(__GFP_NOWARN | GFP_ATOMIC | __GFP_COMP | __GFP_ZERO,
+diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
+index 1be6c739e3..51c398ab51 100644
+--- a/net/core/flow_dissector.c
++++ b/net/core/flow_dissector.c
+@@ -1145,7 +1145,8 @@ bool __skb_flow_dissect(const struct net *net,
+ 			struct bpf_flow_dissector ctx = {
+ 				.flow_keys = &flow_keys,
+ 				.data = data,
+-				.data_end = data + hlen,
++				/* a DSA tag can be longer than the linear part */
++				.data_end = data + max(hlen, 0),
+ 			};
+ 			__be16 n_proto = proto;
+ 			struct bpf_prog *prog;
