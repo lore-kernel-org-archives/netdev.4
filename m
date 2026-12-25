@@ -1,67 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192697;
-	b=rdDxOovtV1PmjG9xko8uyjwLDnHAsbVGmGbUzZ57rpmgoie7+rbMCVPCisbwIgD14kTl
-	 SPssePweORyYCn1Ba/KZwZ+XaWGDB7VaZhkI5k3SRdLaOGhIY2XBbF8tOu9/8xFvjaOx2
-	 69s4TuS2Aps8nfM7/3lT/I2O8J61UCv+b+tKTHIulhQdgW/T8Bj7IR6kS1YEXR1nFSK+n
-	 +7oLOnkpQjkjjnlHnyUmXOZ6QwLHoZxRH8AC3/QlhR5jwoDUUsJx6ldevi6KmOP5X1fKZ
-	 u7X/g3mGJw7tKIAAGRTZs/5msAKzvmRSySeTOhkgGmGtxPRqodAWIejFau4WZXPhQAQ==
+	t=1798193377;
+	b=rD6iV0qFwyB1Tc/9dROsWFjoOQYiOYuMI9kU6QloCiJb2ZzBOYJjFCRiyiATp6OXLPGC
+	 A05Hm7TLpFnAXCO+7es/ceHVj93tXvkqZhOp0KPVmkcaPgwUlQ2obijKrK1KdggCd3PUn
+	 +rBcyqAmpFB52CRG/Uex8vQVJz8gXZtuwa9esuItm4yuQ9hmsQDWzy+68e3Kq+XmN9jKD
+	 MBxDkjS1gX6l1QXH+n9ytsS7MRUFF96csXJwdJ4qi3vtHNwLc2MBo5naPn/VhxGdtLzJ7
+	 1gZtVxfbXpNSw4z3q/3MigVh1qUD9GTMGONEOpCR0G1ih5wiTwWAUhQ2khn9ErLLp+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192697;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=dQ+8+GcNDkIMhsg+Z4dk/ZNDfvbmqVQl223MBnFLVh0=;
-	b=mtp+Y/mXFNfAIPaUv5fCO33ZiibORtMy7q1kNJDENjwRyqfcMQwPlZaAQ7P72ZoHHQXw
-	 gGO0J/DerlIJ7vjw51bY267HKsxlcMCpjnNeRzvEuS5fX1GqPBLdob7bIHO8iwO6vITUA
-	 RdAyULZqkH5fpUGQ/PCWsB9dACTorNqYfM7DxQoRkWiLuQYZ87WF6yYvYosY4os2po1Ir
-	 fZF6VWi4ayBvont57Qou4MRTc2ueIdSQ/9nbZUaPsM4Y7NnPbK4pMTwNw1Q40Nph2IhF1
-	 0j+zRO6v30A6w6hcKCO8SKuyyWQZ69uPnYTpBQPeHrk0l+QMgrAuw+bweWiLfb8FtLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193377;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+	b=qXGWH3cVeaef0MpwyE2EwGBcOsdqwl0O30qmoYQNj46FW0o9ZNTo/iXNTOTNfPjiEq6B
+	 KcqnCqYeYaqyALzV/WGiC9DpKQYaWyP3Zpafr7NoveyZj1GiOexXvxdZdhRkCzt2fyTvg
+	 AmIp0Buc6nLJ81pjqc40daZSw/RUD0dUZeMNYhvGRybLp6qxQDXRc27yDWDM6x9prrTc/
+	 RKungSli+2enOKuRwQEmkRydUtNxAxigSPWfbNrGoiWlXwmXSBgbRFTSSQfjm4oyJJb2q
+	 YER3BNX7ioeREn0oi+HpJSZZorzEdLW7xsewMjkXiLN7jDHlwK0zlZapjC6iGgTD2ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=heyKsAE7;
-	arc=none smtp.remote-ip=117.135.210.7
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JGwHN7jE;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Lr6eU49N;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3185D606A31A;
-	Fri, 25 Dec 2026 09:58:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3185D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A311A606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 10:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A311A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=heyKsAE7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dQ
-	+8+GcNDkIMhsg+Z4dk/ZNDfvbmqVQl223MBnFLVh0=; b=heyKsAE7oD6b7uZ0qk
-	9s0r9f8w1kg6t+2/9/LEhuESO5zYtwbUVZatS/BmH6UBZHq72Wu9/n4Sr653llqU
-	IMEhKBwhF4bfSJYQj3ZyM90//r9UqDhSYWecB5a7Zz0FEnF+bhKJg8x6bV3gAxs5
-	6YdBmfdgwv9c9YolyyuLmTTTM=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3X63ePS5rMwWxCg--.17277S5;
-	Fri, 25 Dec 2026 17:56:52 +0800 (CST)
-From: Linkui Xiao <xiaolinkui@126.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: willemb@google.com,
-	shuah@kernel.org,
-	sd@queasysnail.net,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	xiaolinkui@kylinos.cn
-Subject: [PATCH net v3 3/3] selftests: net: add VLAN over macsec MTU test
-Date: Fri, 25 Dec 2026 17:56:44 +0800
-Message-Id: <20261225095644.186852-4-xiaolinkui@126.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225095644.186852-1-xiaolinkui@126.com>
-References: <20261225095644.186852-1-xiaolinkui@126.com>
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JGwHN7jE;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Lr6eU49N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798193375;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+	b=JGwHN7jE2JYMkTZbG1xxM5phV7+jxXr+3G/hvu3snpFJ3c+Kh1bquyYU33mYAtHVsG4foB
+	uyJmZ4WexYsHz08jl/O9xD5ZpyrchSnyg6l+OWj818QnRK+10mlN8zicry0VLmRdKaQb8z
+	JqQ/7g7knbjTiePAKN1ZaVyJMykAzU0=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-517-H6ccTIgLNJyES-fMpzVujw-1; Fri, 25 Dec 2026 10:09:33 +0000
+X-MC-Unique: H6ccTIgLNJyES-fMpzVujw-1
+X-Mimecast-MFC-AGG-ID: H6ccTIgLNJyES-fMpzVujw_1798193373
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4ba01393800so22555995e9.1
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 02:09:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798193373; x=1798798173; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+        b=Lr6eU49NVUZGqkFb6zCIzVIalZEnhIe7d7QLBsof/GLV0tN65E8bClm1RTHBFhUZuG
+         +6hhgAEiF7Tg7hztWTKAtLB2F2PPaELpUCXPnpgD/NDSOeC9Cs2d66ZOQDbKvLs9a+l3
+         vZ1smHxB3lVyds5UjOUG+7OPn1saTQEKUTbOqDFVSY+0c5bPt4RjhdcRZo2oopHsAJTA
+         Pn/qVmK7GxM+6b7rBo/UiZevWNSoJmHQX6FJLtoiHq470tKk/eTICUuaguD6dkTMuQWk
+         MFO/H4RQayHwwRAUrKpOuWgACC156eoS2Igk9SgZendALsvgyMFJ3Bb4EaupfQF2/o5J
+         oufQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798193373; x=1798798173;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+        b=dNQWJPE7nKTRsjABaZsUJ1tQjrrEMzrUmWmLo3XB267UqfoX+TcS0uwmONRDwPvQFG
+         5nZoKxytGcbHxWySK/cDUKJxJHsGlWUIf4dxh4LYplUvPfPTazfQ2NZ8iXHZQN73wPT3
+         Fhmz34t1fRFLh8SWC1ryRq++MQ0apXDLeai18tpzYU80ifvR92wKXtfiO8c33YGKLRW2
+         mZ9BC1d8HLSnLeTuLWiTgRHRykaOVpa5HQEkJYdCyJ6A32EJamgf1jU4LXNhj4FTRNjt
+         TPhaxEVo3iKbc+6HTBC7Qcjl3ibUN9T58Kk5/zn3kjdSIG55VveSIDsk2FR8aDn89MOP
+         vZ3g==
+X-Forwarded-Encrypted: i=1; AL+hErHAQ8jaM+nzpkbJoBk2t+eAtKJPHeIyvZy3XhqHW8xRYkK9aZSXzjQ91NUE3lPt7I3f6h8xDPA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1Zd7Omz9hrDcajcUtC8sIYESZZyKbwr4OWHvEYIu3gjrpy+Ft
+	7wBszaVYbbIAS0CiKzp7kKNjYUkXabBcP6u9s+Oyar91oQdv+c46qNLseghPQqjuSD70DlC+AFc
+	QqwaHJAM7QYlHY57WgDVPDvyuWskYntnuqu431Bd3NR5ZQgSBcIj4oAGLng==
+X-Gm-Gg: AZFdTZdeQId/0+dLxdF1kO5i+rbMcsJ6tompO+Yus2sqqsJWSh9pU9Csxigiht3BBaF
+	MX92Bi4Y+dty50gVW5St5Qi4p2Q8emjwUJfcdhXluf6Gu5Azc+bK7+AiViPSQDREhSiLBhcKfZP
+	K5SmuflqIKraLPBeo8oAu4R63g583LbFwwudON7JaGoTLgFrhE/7KUBG9Mpdv1K4h0RJczzZ/9+
+	vO4xO3/rLD4ozqkx+lSZ7Q4QnsvfX4luXZ6G+l8mIKsh9tviqUTZ6VW0s0sZ3rsmqH+OtFUbkxO
+	GC1EhGc/SsN/+Y74PUyiFkOgEePKa4r63kgZyKBsRqcwpyRIoy6EL/SFP68UqZ1BhiSyeY+h+Bq
+	2k9EjbcZHGyKHytpVUpTNg+Vf/gYTHH7i94iSbsC1E0E61fOo++SVZw==
+X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160186195e9.4.1798193372565;
+        Fri, 25 Dec 2026 02:09:32 -0800 (PST)
+X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160185715e9.4.1798193371969;
+        Fri, 25 Dec 2026 02:09:31 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm538745025e9.3.2026.12.25.02.09.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 02:09:30 -0800 (PST)
+Date: Fri, 25 Dec 2026 05:09:28 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingshu Liu <17868388227@163.com>
+Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
+	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: Re: [PATCH v2] virtio-net: ignore announce requests without
+ GUEST_ANNOUNCE
+Message-ID: <20261225050900-mutt-send-email-mst@kernel.org>
+References: <20261224154417.75606-1-17868388227@163.com>
+ <20261225031413.95196-1-17868388227@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,251 +118,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X63ePS5rMwWxCg--.17277S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFy8Gr13Wr4rWF4rGr1rWFg_yoW3Wr1fpa
-	4vqa43KFs7GF1Sgrn2yF18uF1rWr4kXF1UtrnagF98A3W5Xr9rGrZxCFy8Gry7KwnYga1r
-	XF97uFyDGw48WaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjksgUUUUU=
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBqATuxWsuPeSdgAAA3G
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+On Fri, Dec 25, 2026 at 11:14:13AM +0800, Mingshu Liu wrote:
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+> 
+> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
+> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
+> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+> 
+> A device may use this status bit for announcement only after
+> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
+> means the device cannot use it for any other purpose.
+> 
+> Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
+> handling is unchanged.
+> 
+> The issue was found while testing virtio-net feature and config
+> combinations.
+> 
+> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+> Cc: Bin Yu <byu@xidian.edu.cn>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 
-Add a test for the VLAN MTU limit and its propagation over macsec, with
-four cases:
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
- - mtu_shrink: shrinking the underlying device MTU must clamp the VLAN
-   MTU to macsec_mtu - 4. Without the fix the clamp target is rejected
-   by vlan_dev_change_mtu() with -ERANGE and the VLAN keeps its old
-   MTU. Fails without the propagation fix.
 
- - mtu_shrink_below_vlan_hlen: when the macsec MTU drops below
-   VLAN_HLEN the saturated limit is 0 and the VLAN MTU must be clamped
-   to 0, matching what a VLAN created over such a macsec device gets.
-   Fails without the propagation fix.
+But this needs PATCH net
 
- - mtu_limit_no_wrap: with the macsec MTU below VLAN_HLEN, an oversized
-   manual VLAN MTU change must be rejected and a newly created VLAN
-   must get MTU 0 instead of a wrapped-around value. Fails without the
-   saturation fix.
 
- - mtu_shrink_to_zero: a non-macsec lower device reaching MTU 0 must
-   still clamp its VLANs to 0. This guards the existing behavior for
-   lower devices that do not reduce the VLAN MTU; it passes before the
-   series.
-
-The clamp runs in deferred work, so each case busywaits for its target
-value rather than using a fixed sleep. Setup commands and intermediate
-state are checked with check_err so a failed setup cannot alias the
-expected result.
-
-The test reports SKIP when dummy, macsec or 8021q support is missing.
-
-This test was written with the help of an AI coding assistant.
-The three bug-detecting cases were confirmed to fail on an unpatched
-kernel, and the zero-clamp case passes there.
-
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../testing/selftests/net/vlan_macsec_mtu.sh  | 176 ++++++++++++++++++
- 2 files changed, 177 insertions(+)
- create mode 100755 tools/testing/selftests/net/vlan_macsec_mtu.sh
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443814..ec8414a68b92 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -135,6 +135,7 @@ TEST_PROGS := \
- 	veth.sh \
- 	vlan_bridge_binding.sh \
- 	vlan_hw_filter.sh \
-+	vlan_macsec_mtu.sh \
- 	vrf-xfrm-tests.sh \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
-diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-new file mode 100755
-index 000000000000..42f83b9a84f6
---- /dev/null
-+++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-@@ -0,0 +1,176 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test VLAN MTU propagation over macsec. macsec cannot offload the VLAN
-+# header, so a VLAN over macsec may use at most macsec_mtu - 4 bytes.
-+# When the underlying device MTU shrinks, the VLAN MTU must be clamped
-+# to that limit as well.
-+
-+# shellcheck disable=SC1091,SC2034,SC2154,SC2317
-+source lib.sh
-+
-+ALL_TESTS="
-+	mtu_shrink
-+	mtu_shrink_below_vlan_hlen
-+	mtu_limit_no_wrap
-+	mtu_shrink_to_zero
-+"
-+
-+setup_prepare()
-+{
-+	setup_ns NS
-+	defer cleanup_all_ns
-+
-+	if ! ip -n "$NS" link add name probe0 type dummy 2>/dev/null ||
-+	   ! ip -n "$NS" link add link probe0 name probe1 type macsec \
-+		encrypt off 2>/dev/null ||
-+	   ! ip -n "$NS" link add link probe1 name probe2 type vlan id 1 \
-+		2>/dev/null; then
-+		log_test_skip "dummy, macsec or 8021q support is missing"
-+		exit "$EXIT_STATUS"
-+	fi
-+	ip -n "$NS" link del dev probe0
-+}
-+
-+create_stack()
-+{
-+	ip -n "$NS" link add name lower0 type dummy
-+	check_err $? "failed to create lower0"
-+	defer ip -n "$NS" link del dev lower0
-+	ip -n "$NS" link set dev lower0 up mtu 1500
-+	check_err $? "failed to bring lower0 up"
-+
-+	ip -n "$NS" link add link lower0 name macsec0 type macsec encrypt off
-+	check_err $? "failed to create macsec0"
-+	defer ip -n "$NS" link del dev macsec0
-+	ip -n "$NS" link set dev macsec0 up
-+	check_err $? "failed to bring macsec0 up"
-+
-+	ip -n "$NS" link add link macsec0 name vlan10 type vlan id 10
-+	check_err $? "failed to create vlan10"
-+	defer ip -n "$NS" link del dev vlan10
-+	ip -n "$NS" link set dev vlan10 up
-+	check_err $? "failed to bring vlan10 up"
-+}
-+
-+mtu_get()
-+{
-+	ip -n "$NS" link show dev "$1" | sed -n 's/.* mtu \([0-9]*\).*/\1/p'
-+}
-+
-+mtu_is()
-+{
-+	local dev=$1; shift
-+	local mtu=$1; shift
-+
-+	[[ $(mtu_get "$dev") == "$mtu" ]]
-+}
-+
-+mtu_shrink()
-+{
-+	local overhead macsec_mtu expected
-+
-+	RET=0
-+	create_stack
-+
-+	overhead=$((1500 - $(mtu_get macsec0)))
-+	ip -n "$NS" link set dev lower0 mtu 1400
-+	check_err $? "failed to shrink lower0"
-+
-+	# Derive the target from the intended macsec MTU and wait for it, so
-+	# a failed shrink cannot alias vlan10's initial MTU and pass trivially.
-+	macsec_mtu=$((1400 - overhead))
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 "$macsec_mtu"
-+	check_err $? "macsec0 mtu $(mtu_get macsec0), expected $macsec_mtu"
-+
-+	expected=$((macsec_mtu - 4))
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 "$expected"
-+	check_err $? "vlan10 mtu $(mtu_get vlan10), expected $expected"
-+
-+	log_test "VLAN MTU clamped on lower device MTU shrink"
-+}
-+
-+mtu_shrink_below_vlan_hlen()
-+{
-+	local overhead
-+
-+	RET=0
-+	create_stack
-+
-+	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
-+	# the saturated limit is 0 and the VLAN MTU must follow it, matching
-+	# the MTU a newly created VLAN gets over such a macsec device.
-+	# Without the fix the VLAN keeps its old MTU.
-+	overhead=$((1500 - $(mtu_get macsec0)))
-+	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
-+	check_err $? "failed to shrink lower0"
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-+	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
-+
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 0
-+	check_err $? "vlan10 mtu $(mtu_get vlan10), expected 0"
-+
-+	log_test "VLAN MTU clamped to zero when macsec MTU below VLAN header size"
-+}
-+
-+mtu_limit_no_wrap()
-+{
-+	local vlan_mtu
-+
-+	RET=0
-+	create_stack
-+
-+	# macsec accepts MTUs below VLAN_HLEN (min_mtu is 0). The VLAN limit
-+	# must saturate at 0 instead of wrapping around, both for manual MTU
-+	# changes and at creation time.
-+	ip -n "$NS" link set dev macsec0 mtu 2
-+	check_err $? "failed to set macsec0 mtu 2"
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-+	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
-+
-+	! ip -n "$NS" link set dev vlan10 mtu 9000 2>/dev/null
-+	check_err $? "vlan10 mtu 9000 accepted, expected rejection"
-+
-+	ip -n "$NS" link add link macsec0 name vlan20 type vlan id 20
-+	check_err $? "failed to create vlan20"
-+	defer ip -n "$NS" link del dev vlan20
-+	vlan_mtu=$(mtu_get vlan20)
-+
-+	((vlan_mtu == 0))
-+	check_err $? "vlan20 mtu $vlan_mtu, expected 0"
-+
-+	log_test "VLAN MTU limit saturates when macsec MTU below VLAN header size"
-+}
-+
-+mtu_shrink_to_zero()
-+{
-+	RET=0
-+
-+	ip -n "$NS" link add name lower1 type dummy
-+	check_err $? "failed to create lower1"
-+	defer ip -n "$NS" link del dev lower1
-+	ip -n "$NS" link set dev lower1 up mtu 1500
-+	check_err $? "failed to bring lower1 up"
-+
-+	ip -n "$NS" link add link lower1 name vlan30 type vlan id 30
-+	check_err $? "failed to create vlan30"
-+	defer ip -n "$NS" link del dev vlan30
-+	ip -n "$NS" link set dev vlan30 up
-+	check_err $? "failed to bring vlan30 up"
-+
-+	# A lower device that does not reduce the VLAN MTU can legitimately
-+	# reach MTU 0; the VLAN must still follow it down to 0.
-+	ip -n "$NS" link set dev lower1 mtu 0
-+	check_err $? "failed to set lower1 mtu 0"
-+
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan30 0
-+	check_err $? "vlan30 mtu $(mtu_get vlan30), expected 0"
-+
-+	log_test "VLAN MTU clamped to zero over non-macsec lower device"
-+}
-+
-+trap defer_scopes_cleanup EXIT
-+setup_prepare
-+tests_run
-+
-+exit "$EXIT_STATUS"
--- 
-2.25.1
-
+> ---
+> v2:
+>   - rewrite the commit log
+>   - describe the status bit handling instead of the observed
+>     feature set and status value
+> v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
+> 
+>  drivers/net/virtio_net.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3..0e4e9f4 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
+>  				 struct virtio_net_config, status, &v) < 0)
+>  		return;
+>  
+> -	if (v & VIRTIO_NET_S_ANNOUNCE) {
+> +	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
+> +	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
+>  		netdev_notify_peers(vi->dev);
+>  		virtnet_ack_link_announce(vi);
+>  	}
+> -- 
+> 2.34.1
