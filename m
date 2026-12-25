@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798178239;
-	b=BvUCxM/YffKz4eWtkrG6thZn/boGsjumGHTM+CdPGF4u/2lYl/r6r/Hd0Vp+w/T3Q1iY
-	 hGFcTfZR0jZJlsakzfPmGHskxQo/YHc/SHjB7jB1ISfVQSUnYILnr8P1RytqtzJNcFvnp
-	 ChAhSkDw+DBqMdhA5XWyNSqImhgxbFdWQv9amv9OVXBy4p0TvVjA4PTWJ0N17V/Wc4d10
-	 072yfGEPF8iMMyVKB0m1gs8N8zVDvv2sAj7nJ1R6GK1B1OYEyOOW9RbZFq7ElRmxLIOrY
-	 E/pQUFZnQkFMCJscjsWvjQgEtxCG58SO1fKZ5wKXCpBGn5rVyG41wSddkAzFR0KoSRg==
+	t=1798178242;
+	b=GSY/GxZBJrncSjBdX7VdSeQunUZ5pfEd9r6HwQk7cHpC6GbJFsbOdJMrk7hHyfSjJ3UP
+	 FDU9f5LD+k9JBFd/hIk/8fH3QCRXtT/DRDqOV+gNN5/o3L3uQyv8/bFC8dv2EQ/8Eifob
+	 O/1uzOtPAX/skqBD1eOMlDhcTmZfT/tQFuENlgRiQjU1rQGFZn9JJi/NmGT5OjguU9EJz
+	 YPDZJKohP9WjJZrnoGV7t4kvkednTuqeSowFhqPO3P3tmL3N1FQyUS3HKbt6kP+0dSOjZ
+	 clwGhQVEFe1AUi2DUW3x6PxoHr+BBHe3kR37OR7IE2VLlGjbjP+Halz0XDf8ysMRUAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
-	b=r5S5cOcGaiS1ADtQhpFai8GRF4RiK4cmI2ss7VsDV5aGIb/dEQYoN5xm75mXHJaksiBQ
-	 XCSnzLUga65qz3ck+AJRyN2mtHEs8m2U82wtlriBzKlRcf8Ue/IUtQwWJV0umDxgVAFQ2
-	 G8gOaRB3yPNpuwVAZR1ZbFD7iAzw8sDtrP8FqvWfmA6XqXzksOCqeWeNTSGYU4a9j2grq
-	 o4l6LYvW6ebh7wGBvrsOGkwD/16jYyT3yXnrCQBMsmhJt/QPBxyJK6TmvUp7Nktl/dybq
-	 qNjaUnVEd3QfMVp+HEtWJEYBJzk259GmFZ7i36tr+cFN0x8yYqmeDfSFmWHLNb862dw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
+	b=gyqZDEdGeMl2tMnvYb2/0xTwmhyjDg2daDW1R4vOp2WN5ns+YdTtPVb9V+vj3bZTjKWT
+	 iLKD4mGz/T5wh4eMuEdUPPMiU6Gb+0u0sZsSu2E11LMSoQsIyL56Wgl2R+odx4IvbmE9U
+	 jx3j1ShHO2hWOeCf4SqdpLvifov6Blh++qYJlK4usVHtyks4Mh4fPKxVF+ieLQh2ynQkz
+	 dSHnhdcnkEYz5BOuV5Ku9FFCxIp6gH/DMhoymn3ufOZSfuqSgBvmdaiFYlAXSIHDKIA0q
+	 VHeFrzbh3YS5duaYIH7mSKMJCq9ApA7uFyeP3HclIcRkGvz3v3CrG8uzaDsypM8BD6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cou8Cahd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXQXCyiu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115C8606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 05:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115C8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E26606A682
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 05:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E26606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cou8Cahd
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso5468158eec.0
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 21:57:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798178238; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXQXCyiu
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1aefd1bf74aso3064939c88.1
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 21:57:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798178241; cv=none;
         d=google.com; s=arc-20260327;
-        b=jT8tMtKz/YVPyHGQhrjfPRhxx73+c8yP0+96wG1Kb2rZS5jfvknIbndw5poyfe5Dnu
-         VY2aiRbFuvkUt58QtB68bgkK0MKd/PU0jTMfViyDDK9pQJrVLKzg+LeSv5PyCTiJJSnn
-         S+l2//+LPXGzAgPp004+ODdIGg6bHLngZX7ES5Bm3zE5FS74D5PKHESKlniLibKTAvoA
-         SqNxr8QEiLYLw5nxPL3/SzsllU8fWiMp3dsI0/Q1PsNPK4sdsz01wceiszX9kzo3DioS
-         UIpIFoa6+mII1hSI/idr+iS5xJo0V4m8gtiBGZlrtjHxY7u0Y4uLos8XZQGqcL5SNUmy
-         OPhA==
+        b=cjpOT3PbcmbIO0VnHYPCQmwd4JqWW0b6j7LimznHLNVWJ9/0R7UAA9VVSMcnu6H5ti
+         fUchCK1GwRS9HrxGN4VWFDhaLrRoZ2c9hClKzwpFbo9mbaCt5OPUV1TC1BycFAq7X11V
+         SRqN1se5mrTfOaA1L5j0nCN5r7gjKdm9rS55FQ8rmy2JcojFyf4jPlcdSepFSCF0ZHpB
+         cDoMphV03Yc0AByfj2Cc7dSzRIY5ZQk269bt4th1+4HG5XphTc6pdnUm8zzUny2G7aYh
+         YyCxKKDLtDclMuk3c8SJ2sOojsAZ6AZlWu3EOYXKCEzRRNZHR6q+mOyf77ZvrHL6IZ6p
+         Xneg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
-        fh=WP2JeUDSQLRbvI0PRONFTXCPXKP9CeJ8wkIYAPODL1I=;
-        b=WSXWSFl+68349jxkn9aBgReB0QB0e5zFkyc/gIU8Qt4XLZQifS4ISHdUUh08uA42HG
-         oIvT9jy6Ls7pm49W04OeXPsyp/jIFX3H3jC3sPhaembX8/ClJkdiM87i5UUgLaQGcNZm
-         vLp51rsuYUDWcpuguR/GOj2LjD9PbgKPsghQarEqM2CKr0+ub2ccdSwCff1Zj1kYFNh8
-         dcoc5xnncWEd6KIlVUomHDxTkoljbi666ssob8+mP/WT0JXPbhYF5XS91TyfKNcQ6/Ns
-         kZC46UQiMv2YUQGioz9mhSPcHEt8G21BXgBfvKz8NTvuBstqkvvKw3MdEo5NYgOAgd3W
-         Hikw==;
+        bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
+        fh=SG3rzaV2uBA0YhZnmxpnb9l6pqjhjsT43QL806qQOQ0=;
+        b=q5ExXNlDD2ZYZUU5/520NS4lDq2y+Enmb3Gji/HPU1XPOntiOV4CFlVAb1dCd5Jna4
+         EzMnMXJE96ja/o4+w0vVsmvAhSGs/MEJp3fUW1yuYv7OA4cu58QQpJ1m24XM3QEuspsP
+         gPLUff/hd4929w5x8dQrKyosYHZoO8bCUtWqgdnCwuXwqVBYW+XFIDzTSKC0s/+MXmWd
+         s9TIIk6BfxwSyCFlST7gaWOFtPJrUeXTAJjAJGiKrxs/ZmOjpbxXrj69+WZRj6erMa21
+         nR6w9Dp5vOlP/htKzDQpLjRxPO5oNKkv1/jAvDIffaMYoW1PnHreIcV1BSYBS923S9aX
+         /eRA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798178238; x=1798783038; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798178241; x=1798783041; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:mime-version:from:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
-        b=Cou8CahdUGJGL3gi/RoO4ZJVplaRyhkm5iLb4+3RVxcKzucKDE6S8zi2uqQ2HZzv5X
-         L+bzkrYvT7ASMVZnSxrh8cbDpt2WpgsD3RQhcbuTi17m7ysam9kdievrWWYkRmX7J3f+
-         p5c1MepFCEO9xCjlQfrxH0NHejVczxLWixOrTf45O8An3dBsPM5m4ks8H211E5aOXDzf
-         G5a4Eyw39a8xxKIFnAm9c+ZW1zGlEVVbmqQ3cDZA94rb57WlGL5U0WdCr1pXyDq/E6d4
-         kbP5sHRX+J8XSup54pJA2dty/ImGNamYEDol78JH38bk66M9na6BskwbgXkG5Y92NNMg
-         U2oA==
+        bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
+        b=OXQXCyiu0uaqXWD9EAMBr1YhBRTyCR1socWC+u/eALJphlFh1XQir39f/4Ufl5s559
+         efVvq++zgdb4jqakMp7JE2XuciD2b5SIVVUXWBflhSxSzCqC6DBify4/Ui9lqJGnzf+7
+         3EYNIsY/Qhs8AaHR83MZAKQ4emNzet+UWcM83rw57Qo6kCdGQo2xNeEjBKGt/1PinUcV
+         yhjfqii9gx02TuBxGFeNBuVl7wj9Mu1LQt6ghcV1K1I3sQziFnBYRBylCEOC6Hk7bv9b
+         q4BVaczdDQxR4KLG+c8kn5q17VWEZu5dVBe1fZIwGY71tK/0ZjuLKeWXLKylMo922QXl
+         FA/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798178238; x=1798783038;
+        d=1e100.net; s=20260707; t=1798178241; x=1798783041;
         h=content-type:cc:to:subject:message-id:date:mime-version:from
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
-        b=Z4BdpO2LoF6RzGlv8WI7fMMDMNh4ASXhOpjru50+JtmdIQ8x2RmeH/V6hZgj0rrVMh
-         9CqRIJq6SpMCYLPA52dTEBSRewB+a4RVoNa/CNzap6C2WAyn1uKKcMOfWFMwTp49NIHu
-         jTu/LC8bp3bgrUj/opTAKHXhG12WZibTieGSXHoOFmMVrjfqMNQJd0YuScv5Ro8Oj2W0
-         K5uBdltgv8Wd0YEzWDs46bqEmZqVRmSjlHAuYl5ey/JiB3AEl1jTbdZSkZ+er/I+b1Cg
-         VtnFMaouPnn86yDgrLPyb44/fuNVzT+aYbT/ByTe3oqHAop8txNGvjY7OKtOoMoMA/4e
-         qatQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwDPuoMP0I/Y2Mf8K+oPK4kYUxMZsniQtjnVaVg+b2rVOwYXjMqYcGzXTXR8JejbD1kcNnnh4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHhpsEbBFym6I/8eN8H2Z051CXtWTc4QRk0yN2vmI9cJjbogSz
-	8/T52n3hakfmS23JGs1hu92MdF2FBSplWGOK/ThxyDJY/XVczRBu8RTjSk1zTgfCDtaZZgo7XLq
-	iJkmssKwM2Rg59ty9WN0d/ukK79TiA6g=
-X-Gm-Gg: AZFdTZch00/Be6sCnwUGuKAyLnQ2vhkkPvLDi3bSiosv5uwe9AQLkbEd8QRLSStMmDd
-	d8VD4CwMF+ioX5O8uj7zaISHy5zpUViQ9hOd5yyZrehxym5aR/8xitcE/WSK5b0owo9RGBu4m3Q
-	rz1+qrknQnmwVpD2lbN30P/Q8bPChNlq2MsV0RcOPTMUDt4/UIhCL2q4o/Owjx2Pyb99krxVJlO
-	yA6KjIv30B9yqPapeym6kmBwOLm4n1M1LgZTG2ceN1t3Xle7/EyAJ6SnnEvDWp8UPbh1tYkFdIy
-	x16RwBA3dkwsDuUcGWH3PE2GWzFHNYIvboeJGxCyCKQ5nmW71gK6JeQspNCBGe/BGto/Q7ZLkZ+
-	p7WHhj+zGgw4xHOEpdMxx0ZedsARxcSvrCqH2mjRDH87YosyrT1KXvMVZemehVh+uAykalS424d
-	kxzhD5
-X-Received: by 2002:a05:701a:814c:20b0:1b7:89dd:56da with SMTP id
- a92af1059eb24-1c9b8b32aafmr9636915c88.24.1798178238110; Thu, 24 Dec 2026
- 21:57:18 -0800 (PST)
+        bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
+        b=gyGeMVY1Pcnxt2ICbQjonq5ad6HBxZGHUAqhEBQIWxY1EGA8W0+yx809YE3YZdZSQe
+         dow2rrLLUWj1oNO6ghWl8gGGTAW3+mR3JofKdlY1kgSZwaqJAquPyNe2oAiZzSZ0F14a
+         9LOXGJ+R2ThtGgkOuXlph4frR39/kFewhxeaHb3nv9sZh3dHg/WUjb/OTOCdvHXXvSJT
+         /KThDfH27Dw1i2HdV5/Fjh4CvTTXQPgB1Wtk2B+NQDfrG4yxYVSKpo//KaE8rOcUDj6i
+         rWcXeYf8eSMPiUqb6PdmkKhE0xNMlgEgQHQDMVXJaV9yIir7fYjmv0SKV5B2fyh9MU41
+         u7Rg==
+X-Gm-Message-State: AB4q+uG06IdVuSAb5q1bMSv0j7ih66TTKJWtUgx5m+P5uExPngm4nDUu
+	e+ckWvWXZoEM6bs5mp3bVtPvP5YFELbaVPmvNjaXidj6Wd8CphJm3t9HbNxbNqJOCGGXY6lPvBn
+	jOiaCclPuAlRQ6O/XsQHkgI2FerVhF4RruSJ8QBidSg==
+X-Gm-Gg: AZFdTZc6e594R8PnTXTTXBTv099NPkoUrM9ozIKdzs4Y2pJ0juwWMf3M+wj1hTqVKbm
+	w09Bc+tN7uCpxha8EXwTs3T6I3nGygXb7g6n1deFaPxgh1brDvMxEbb8hrRXWtWBWigMC0CLHkg
+	M0Ys72fF0EzjYH8QM5OWzBhjx/iKCJHJFzQ26ZWrZbLb3mvS46BEceQ1kukhh+JcBegduP+VaKQ
+	IJVo8NzPQ/9R7qPXzdOZu47WQbgLlKUDe5k1BoSQ0bAaNQHByiRrjvq76k6eMB+45ncehZM1kuU
+	7yqxknfMXOtrmjoFKTXfeKOmSaHjF3kAHL0KBAm0mYJ4Nbwl35N1L1B3JmwVzG+A461DR2Cz8Gm
+	2F1z0QzF9o0tEf914LB/evYuEWWRKHbhCkqEhDwCoLsUDeJplB44F3Q6+IK9lm64KrdHowtrZBj
+	UGqFA+
+X-Received: by 2002:a05:7022:b149:20b0:1c2:a14d:7ea6 with SMTP id
+ a92af1059eb24-1c8b5f01f37mr11838593c88.6.1798178240869; Thu, 24 Dec 2026
+ 21:57:20 -0800 (PST)
 Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 24 Dec 2026 23:57:17 -0600
+ HTTPREST; Thu, 24 Dec 2026 23:57:19 -0600
 From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -105,86 +103,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 23:57:17 -0600
-X-Gm-Features: Aa3M54odTU1quj3gJ2fk-X-2VfhI9l5RBbfu2LVuKgRbvfToygMUrMUGrzruBvw
-Message-ID: <CA+TLk-7ct9inR6RE1SGtJcsO23EG1s5uBphzZP36r=trMGr9pA@mail.gmail.com>
-Subject: [PATCH net-next v4] net: dsa: mv88e6xxx: size ATU snapshot buffer and
- region by num_macs
-To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Luke Howard <lukeh@padl.com>
+Date: Thu, 24 Dec 2026 23:57:19 -0600
+X-Gm-Features: Aa3M54qFEnanqtO8xUPOUas5BLMDZAOWkH3ymf9qy3eFxgMxq3OyWlbTr3QPVkk
+Message-ID: <CA+TLk-52J_AFt32wh+11eDmSn3_e4vkfCW=4mAuWiD3OfXF-9g@mail.gmail.com>
+Subject: [PATCH net v5] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+To: netdev@vger.kernel.org
+Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-From: Luke Howard <lukeh@padl.com>
+cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
 
-The ATU devlink region and its snapshot buffer are both sized by the
-number of forwarding databases, but the ATU can hold up to
-mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
+get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
+locations until the caller's array is full.  rule_cnt is the array
+capacity on entry, not the number of filters installed on the port.
 
-Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Luke Howard <lukeh@padl.com>
+The old loop incremented index unconditionally and ignored every error
+from cxgb4_ntuple_get_filter().  Past the end of the filter table the
+helper returns -ERANGE, count never grows, and the loop keeps running
+with RTNL held.  The command is available to unprivileged users, so a
+caller that passes a rule_cnt larger than the port's filter count can
+stall the kernel on a cxgb4 port.
+
+adap->ethtool_filters is also dereferenced without a check.  It stays
+NULL when init_one() takes the fw_attach_fail path, when tid_init()
+fails, or when cxgb4_init_ethtool_filters() fails, while the port
+netdevs remain registered.  A plain "ethtool -n ethX" from an
+unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
+ETHTOOL_GRXCLSRLALL.
+
+Walk the filter table once, bounded by nentries.  Skip empty slots
+(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
+CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
+so a device that is going down does not report an empty list as
+complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
+truncated list is not reported as complete either.  Do not dereference
+a filter table that failed to initialize.
+
+Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+Cc: stable@vger.kernel.org
 Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+
 ---
-v4: resend; no code change.  The copy that reached patchwork was
-    line-wrapped at 80 columns: long diff lines were split and the
-    blank context lines lost their leading space, so it could not
-    apply.  Following Andrew's suggestion I sent this revision to
-    myself, fetched the delivered copy and ran git apply; it is clean
-    against the current net-next devlink.c.  The body is now
-    base64-encoded, which survives the round trip byte for byte.
+v5:
+ - resend; no code change.  The v4 copy was line-wrapped at 80 columns
+   on the way to the list, the same way as the mv88e6xxx v3 patch, so
+   the diff did not apply.  This revision is base64-encoded; I verified
+   a self round trip and git apply against the current net-next
+   cxgb4_ethtool.c.  Sorry for the noise.
 
-v3: regenerated so the patch survives mail transport intact (the v2 copy
-    arrived with the leading space stripped from blank context lines, which
-    is why it did not apply). The base blob is still 124f986 and the change
-    is byte-identical to v2; there is no code change in this revision.
-    Added the discovery/testing information requested by the patchwork bot.
+v4:
+ - resend; no code change.  v3 could not be parsed because one
+   changelog line started with the word "diff", which a patch splitter
+   took for the beginning of the patch
 
-v2: repost of patch 16/17 of the July 2026 series
+v3:
+ - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
+   device that is going down cannot report an empty list as complete
+ - describe the unprivileged NULL pointer dereference in the message
+ - correct the testing note; the subject now covers both fixes
 
-    https://lists.openwall.net/netdev/2026/07/03/134
+v2:
+ - propagate errors other than -ENOENT instead of ignoring them
+ - return -EMSGSIZE when the caller's buffer is too small
+ - align From and Signed-off-by on the sending identity
 
-    Rebased; no functional change. Reposted with the original author's
-    permission.
+Correction to the v1 note: the hunk context only exists after
+8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
+ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so the
+change does not apply to v5.15; stable backports will need a rebased
+version.  v3 was checked with patch --dry-run against the
+cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
+built here.  No cxgb4 hardware is available, so the hang and the oops
+are verified by code inspection only.
 
-On discovery and testing (requested by netdev-bot):
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
- - How found: manual code inspection of the mv88e6xxx devlink region code
-   while reviewing the July 2026 series. The fix was written by Luke
-   Howard; I helped with the rebase and repost.
- - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
-   a code-level fix. The mismatch is static: the region is created with
-   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
-   with the same count, while an ATU database can hold num_macs() entries,
-   so a region access beyond the FDB count walks past the allocation.
- - No stack traces or kernel messages to include.
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index c72c0bcd45c80..320f791292534 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -1801,19 +1801,31 @@
 
- drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
-b/drivers/net/dsa/mv88e6xxx/devlink.c
-index 124f986..add1811 100644
---- a/drivers/net/dsa/mv88e6xxx/devlink.c
-+++ b/drivers/net/dsa/mv88e6xxx/devlink.c
-@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
- 	int fid = -1, err = 0, count = 0;
-
- 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
--			     mv88e6xxx_num_databases(chip));
-+			     mv88e6xxx_num_macs(chip));
- 	if (!table)
- 		return -ENOMEM;
-
-@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
-dsa_switch *ds)
-
- 		switch (i) {
- 		case MV88E6XXX_REGION_ATU:
--			size = mv88e6xxx_num_databases(chip) *
-+			size = mv88e6xxx_num_macs(chip) *
- 				sizeof(struct mv88e6xxx_devlink_atu_entry);
- 			break;
- 		case MV88E6XXX_REGION_VTU:
+ 	switch (info->cmd) {
+ 	case ETHTOOL_GRXCLSRLCNT:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->rule_cnt =
+ 		       adap->ethtool_filters->port[pi->port_id].in_use;
+ 		return 0;
+ 	case ETHTOOL_GRXCLSRULE:
+ 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+ 	case ETHTOOL_GRXCLSRLALL:
++		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
++			return -EAGAIN;
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->data = adap->ethtool_filters->nentries;
+-		while (count < info->rule_cnt) {
++		if (adap->ethtool_filters->port[pi->port_id].in_use >
++		    info->rule_cnt)
++			return -EMSGSIZE;
++		for (index = 0; index < adap->ethtool_filters->nentries &&
++		     count < info->rule_cnt; index++) {
+ 			ret = cxgb4_ntuple_get_filter(dev, info, index);
+ 			if (!ret)
+ 				rules[count++] = index;
+-			index++;
++			else if (ret != -ENOENT)
++				return ret;
+ 		}
++		info->rule_cnt = count;
+ 		return 0;
+ 	}
