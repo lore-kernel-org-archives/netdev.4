@@ -1,59 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798170014;
-	b=eFFN3Nm1qfInkb0TYAogOmBZhNhDR1p+V+GjHMkSAi84hOH3hnOv2sxqpDCVAR+VtNvD
-	 QzIYiO6IsA8ZdsAvaXUzWN0AvgVXKrWJqN9w/k0Mc/RxumLtvG42VJjZ14TuO6SbwK+h8
-	 df/YUg4Z3gHKvqg2VcNFHuQ+W9WWoKvQanYYKEeujxiXVTM4nOzhN2JOAyUq0SNf1lqbb
-	 32TfnR5oZDgyAHA/Dy/mB5TjF9GrOUdKdaB/Qm1pvOi8zelu96BBGRv+Txce06Si2ndbS
-	 7UZEZXHGceBnoyAX6AW/rlKtYJc5cmNBt4fRjFrq0l/doxkiZrHxUNGtITIiAZJyGUQ==
+	t=1798170931;
+	b=bACBlELSG82OD7bM6aNU1B40tHXfec8EzEUSpSgiFR0ALyBsP4VMPANuO+8WUwKPn22+
+	 JhiPTGf0OsaQ3Jr4JAgSiw8iEf5D3Bms67ZfGnFuq1wRL5sMWOBhZxOByJfhD599PeEuT
+	 O8SSKxp0d1fdx96XNMQSuBEkMZMqmxw2dzjVD0BzcyzUPgYXRtqUbtxoeBGgHsFA0iPlh
+	 D+RYLhM86/5drHFx90ZErYjWZTU6XV/AOandw8oJjrFyNfs6IzSu0NIInXzcxq2rcfVfH
+	 JN9V18hj1u67DC3Jrk7UOB4ktY5edywwYl/HOtcWtyT/g9jwq0ZiTbjsF5ohg8nhSTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798170014;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eqw9EKmanq9w33e7RWgIxiXEWAfcy6YJkC107HjZpK4=;
-	b=Le4BEPNBYssYbZRHBjy1iqkbd4bBuaZu6G60RRrJLyUcBBxGUEAWlpQVLUmBimDnzXW6
-	 1yMB4mE6wAan1iQoug758w2Ko+2EGN2KyrX56FP4OU+smDK5psqixts6SX3YsTtoaTysZ
-	 uUetsTICnj+9x6S5yfuNNGBuyDlGw0iaAFqjVeIRYXHzTdqWKwHnULIKZRYNEPpuwHaBu
-	 hgXd1bpLn24SYsjLs1MBs0hbJugAAv8NQUEkSwWR55uVA0UCoa9bUiwu4RFwr+fUiAis2
-	 WTaz1otLCwD64FceRPgHwqCJgadO2XnqSUFnxJKH46fjuZBe0gJLyg2eMQlXSEkoykg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798170931;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pogAfNBHG4lSu+kMi1MFBg8h6B3PcpmOuv46EbRSbWc=;
+	b=jmI1vixPLMz1CNTfG6xBoj/sexGdEdL0BRV1J0qDKUdzB2duska6Ca3mXKgepLQtbJsq
+	 uwRMGXLP2TJ2jeQzWCH0vVTsvDjzua9gG3DYb4tEeIkC0AAurzMm7IXohNkiSrC7ab3/Q
+	 T38Py+zJerDmtLioFwgit+ozesNDDMi60+rVHGRMAnv67scwJSUhUNwBmf7qExuUEwgpo
+	 kzvNOhPmmQ9zA7HqgBZPJEEcVfGYkFUOWxb59t1U0Zmqk5LLzfF2A2Dwl/WyPvF2iyyPS
+	 c2bsf481hVzpmlS6pXhay0SufELzqijVzUtM//alR/dzJ08nRtpCs792SSA1RWAOUGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAeokzxA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VhOGB2Vo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="UXnoNr/0";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FB8606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6079E606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6079E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAeokzxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72151F000D9;
-	Fri, 25 Dec 2026 03:40:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798170014;
-	bh=eqw9EKmanq9w33e7RWgIxiXEWAfcy6YJkC107HjZpK4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bAeokzxAZTg+9StncDU24lZDEfXXGpg2CxHej3BlyGCl2YgsPeBgAemKuEOgePnLW
-	 g54v3YDHHYYozuhwko1ftYE2T4Ak5RwKxiAVEa/tneZzNSkV4k9N3qw4okooTmwPKP
-	 EGq+Ui1PMCoN/MuIqhW4cHn4dnMNGATFXR/vsjdVBE/uKxd6oekVkbEe+ZdmzeTQK/
-	 +3MwhhG7H7O3ZXIRG8/vZ8c0ZRv6dvrLTzUPSlUmxqC+SD9u7j3pTkEppEi6w6jgWf
-	 8P/H+IcBm86Og8rQ3ieCEE4uDFGhd9MBRI1xmDWq40yRmQ5CCf3sgahSWJCpDGiaa4
-	 8kEzZ31irQbnA==
-Subject: Re: [PATCH net] net: ethernet: ti: am65-cpsw: fix double free in RX
- channel cleanup
-From: netdev-bot+sashiko@kernel.org
-To: a-ray2@ti.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, rogerq@kernel.org, netdev@vger.kernel.org,
- s-vadapalli@ti.com, srk@ti.com, danishanwar@ti.com
-Date: Fri, 25 Dec 2026 03:40:13 +0000
-Message-ID: <179817001321.179043.7586446834350064567@kernel.org>
-In-Reply-To: <20261221123929.2656673-1-a-ray2@ti.com>
-References: <20261221123929.2656673-1-a-ray2@ti.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VhOGB2Vo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UXnoNr/0
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP0Rj2D2984103
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:55:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=pogAfNBHG4lSu+kMi1MFBg8h6B3PcpmOuv4
+	6EbRSbWc=; b=VhOGB2Vo2RU8+CcxezZCd8xwBli0qmYXsNQOlPGg1XgHU66Bc8n
+	i6EkdWRJ/PgXkyYUQoDBfI5W1wDrg4ozBjsoF6dXQnrEcSlxx3BJpJf6B3bdM+il
+	i65pYYH958alzcM3xSlS9UQT21PpsszHwMdW3HCH5WNxhHm+3zlzQFHXSlKXqggm
+	DN+tj58rFBF0LdTFW9yb9B6B3Ih6w5bVhigXTDtUPN6Ych9euSzyTtL7Ga52SFIo
+	F+2twmctbqsbnaWsIA75hqj8OlTY/pu6dq6V4VJXoQrmV8+R4h3OkJ0AQPvpT/cx
+	6zGOEcIutxNhiFGCn8vRDGI7Phh08X5Fz9w==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamvqwb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:55:30 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aad61c18cso11215923eec.0
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 19:55:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798170929; x=1798775729; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pogAfNBHG4lSu+kMi1MFBg8h6B3PcpmOuv46EbRSbWc=;
+        b=UXnoNr/0qfqvqcn3mJbW96cM9eZ7y3twi1XlABKj5nWHUDnVuvybVVUDVLegds2iAS
+         4TEGMHNtxBV0x50idAmVvNuAk/7iCc2QJhcmdAYFveSU2lBy/Tg/ScBqfEByorpuB/vo
+         LuvSrpe3ZvbQHeIzelKn35rd4+o/VqaNj4R3bPk3tjXHu/G9XuMMy/PQMVecZbsjKiSd
+         3hKawws2d2rbyMcZzIM5IEXf8Q2ngOqSVa56w08bxrB0C7y2NcEslV/93QqUN1FV3czW
+         zCXUOfHsLWDgebqfcnR/6bNmpoZBrjWSOI6E+0jRd8EdjuOd++ek+vPVJ5I2/h7xeKFt
+         4tTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798170929; x=1798775729;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pogAfNBHG4lSu+kMi1MFBg8h6B3PcpmOuv46EbRSbWc=;
+        b=Ze5ZT52TW6gTk1SSvEumqP5DUkVDIrTmtgpjK44sQwxkcEQtxSOp1ruHWqB2+d5fiT
+         htn+VkseTHA4oi6Da5Ejw3S0RdgSGfT9085dTUIYAnD0mu0hU7rHxTL49WnUZc8zJ4OL
+         2mk2sX52VOGbV9oJVG+7SnNeeRNU9L7atMRgiKMuYPm2dVHSaHGoogUuSCOak8G4XQc0
+         PQ1aXwZD5P/kgs3mD5JFUbBqTOy4GNGa1LdVuHc9ktT2NN5BQNNn9HVRFA54/+QN5vN/
+         oLhlcST4tuPdlGxnDLas2eu6qf/j1KyziYIxA1ro60NFEzDCnG2iPLto7ZzpOA5tCXgb
+         CnyQ==
+X-Forwarded-Encrypted: i=1; AL+hErEsdAKWBHO1R+2dWVWn2m1kWgdKbx3s9JsJVErf22zOEtsRLdSu1VQjAv0Ducv7arZ2kn8dZIo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGsl9d8vLgros8du7PsAFxh8F33liawPTmLPcuPGRs0VfjcGiT
+	5mJGcPxNQuYXmYG+tslqbM/nRZSWViww/JRh4gmBbXR1kuYNEiuarRNp3mMCC9QHj55SfTQGSy6
+	CDzBoV3ewWanNEVyUliSrJOoslOHFrBGz42VOUgllK7z7S6dNhxnAVOBNXD4=
+X-Gm-Gg: AZFdTZdh//ZqsEG61ic/vCKvSirrT1j46kQkAOupStxn83nc5QZH4O1ZodRAYZd+hZN
+	jXNh/SqOE1OSQVp3NdFK7F0q2uvFyqqod9F0y1KstszW/w9C8HBTQyiLATVpoYahkZkwnlEgkhZ
+	r7fqPbal7FU5rZKA/Rl1OVILAmHpDIF52EMgQxRBaO08WnW83mAdC6KDKC5Xk4daFqRiok5fc1i
+	GX+mZB9lGNdzHo3i2jaVje6jlOPzVRTazWhE7ONXhinlburdQkh7d9dzCkvDGKzAdG5aVQWKRJC
+	tlagegRVWQa/awEAb+8FpmzeoYk27gAkgRu02mEZaSrAFHcgkarbZbYE6d6XZvdDXAA4c19DmgP
+	9iSl61nCpS3kJBz7sX/vjVq2cLw1rRmjKMBHnaiHUbM/cEnI/MFN0B66eewmimxH/3SL61F8lCz
+	xEPceAJkezVY2p9ud8ldYRPWqlYCkUQ7VZw6ZIFHySnsA=
+X-Received: by 2002:a05:7300:fb85:b0:38a:c08d:78ea with SMTP id 5a478bee46e88-38b27b00436mr15821350eec.32.1798170929089;
+        Thu, 24 Dec 2026 19:55:29 -0800 (PST)
+X-Received: by 2002:a05:7300:fb85:b0:38a:c08d:78ea with SMTP id 5a478bee46e88-38b27b00436mr15821320eec.32.1798170928543;
+        Thu, 24 Dec 2026 19:55:28 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm54277095c88.14.2026.12.24.19.55.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 19:55:28 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>, Jakub Kicinski <kuba@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        netdev@vger.kernel.org, Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [RFC net-next 0/4] net: phy: let C45 PHYs found via C22 use C45 registers
+Date: Fri, 25 Dec 2026 11:55:06 +0800
+Message-ID: <20261225035510.1254120-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,140 +119,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxNSBTYWx0ZWRfX0ZuXTfMFM99r
+ qJOABW7U/tEL0BHrP4KmLXAeOz4uUigb51JS+oiclPngAIpkyDtZ1ufLTjRE8OLHOXeljbWwGmT
+ b0l1BQdtjKBd+Gb0fZE3a8JkESX+DZM=
+X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2de932 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=LaRNyzEwz3bGLXQaLAQA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: YjnZCQ32LgK7da7muu4_l5DZ8mwdNKm-
+X-Proofpoint-ORIG-GUID: YjnZCQ32LgK7da7muu4_l5DZ8mwdNKm-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxNSBTYWx0ZWRfXztel5ltkFoLP
+ 2Kyi2FRFnq0lID77RYp0k2ljdtYX2UDxLQ0X3vWGm6jfk0VC+xGWvhRPKGvhGseasuT8Oe0hhfF
+ oFwusgGW+1mOJHMo8TpYSFdpZCVF3UI5asnPoJEGuTNoKphFAREMIdHwkN8IN/6pXF/WZyg1WGi
+ NRVJAvNvn8IXYomgiTKaPanbo6HDQQYJhtEEpr4xDxVAVbdYWgrEkgiw3952yymJ6ZpKwqAnATP
+ hV8Bw+NbcoP8Rzb7yYeAQjp87IZ3ZIE5LwGl6IXfLuklrZN/wKMH6WwXFUf/w1uZRVcSgx9lLC/
+ dFRpGG7iFggSOudoB9BzsVfJV0I4SNdi27YKkvy1xj1FjvsbQePU6HAHbJQMQgj0IaIVM8AvZWw
+ WmZQoT6Ko9zXpBfOJzA15F/GwIS3OQ4IlGu3RdjQvtxAAonyvS/4bXCDwgiJ/jBoBgohSjMGO5w
+ lqJPegYB3imtT5nJpWg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250015
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+phydev->is_c45 means two things: MMD accesses use Clause 45 bus
+transactions, and the PHY has Clause 45 registers that the core should
+use. A Clause 45 PHY found via Clause 22, e.g. described in DT by PHY ID
+only, gets is_c45 = false. The core then treats it as a Clause 22 PHY,
+and drivers work around that in get_features(). Andrew described this
+as a hole in the current design [1].
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+This RFC separates the two meanings:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+ 1. adds has_c45_regs for the register space and uses it where the core
+    chooses between the Clause 22 and Clause 45 helpers (abilities,
+    autonegotiation). has_c45_regs = is_c45, no functional change.
 
-- [Medium] This patch only partly makes RX teardown safe to repeat.
+ 2. adds PHY_HAS_C45_REGS. When a driver sets it and the PHY was found
+    via Clause 22, phy_probe() reads the devices in package from the
+    PMA/PMD through phy_read_mmd(), i.e. over Clause 22 indirect access,
+    and sets has_c45_regs.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is still
-  reachable: when am65_cpsw_nuss_update_tx_rx_chns() fails, the device…
+ 3. phylink: the SerDes-switching assumption in phylink_validate_phy()
+    checks has_c45_regs.
 
---
+ 4. aquantia: AQR113C sets the flag and drops the mmds_present
+    workaround.
 
-net: ethernet: ti: am65-cpsw: fix double free in RX channel cleanup
+is_c45 still selects the bus transactions and still decides driver
+matching, module loading and the c45_phy_ids sysfs group, since those
+rely on IDs read at discovery, before any driver is known.
 
-This patch clears rx_chn->desc_pool and rx_chn->rx_chn at the end of
-am65_cpsw_nuss_free_rx_chns(). After that, calling the function a second
-time is safe when RX channel setup fails during resume or "ethtool -L".
+Open questions:
 
-> diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.c b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> index 0ad6145822445..bb4abc8fa64fe 100644
-> --- a/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> +++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> @@ -2351,6 +2351,9 @@ static void am65_cpsw_nuss_free_rx_chns(void *data)
->  
->  	if (!IS_ERR_OR_NULL(rx_chn->rx_chn))
->  		k3_udma_glue_release_rx_chn(rx_chn->rx_chn);
-> +
-> +	rx_chn->desc_pool = NULL;
-> +	rx_chn->rx_chn = NULL;
->  }
+ - phylink's MII ioctl emulation (phylink_phy_read/write()) uses
+   is_c45 for both meanings at once: it remaps C22 registers to MMDs and
+   issues raw Clause 45 transactions. Should it go through
+   phy_read_mmd() when has_c45_regs && !is_c45, or stay Clause 22?
 
-[Severity: Medium]
-This makes the two pointers safe to release twice. Are the per-flow IRQs
-also safe to release twice?
+ - phy_read_status() falls back to genphy_read_status() even for
+   is_c45 PHYs. I left that alone.
 
-am65_cpsw_nuss_remove_rx_chns() frees every flow IRQ that is not negative.
-It leaves flows[i].irq set afterwards:
+ - Only the devices in package are read for a PHY found via Clause 22;
+   c45_ids.device_ids stays empty. Is that enough, or should the full
+   ID read be made to work over Clause 22 as well?
 
-am65_cpsw_nuss_remove_rx_chns() {
-    ...
-	for (i = 0; i < common->rx_ch_num_flows; i++) {
-		if (!(flows[i].irq < 0))
-			devm_free_irq(dev, flows[i].irq, &flows[i]);
-		netif_napi_del(&flows[i].napi_rx);
-	}
-    ...
-}
+ - mxl-gpy calls phy_get_c45_ids() in probe for the same reason and
+   could use the flag instead. Drivers that call
+   genphy_c45_pma_read_abilities() from get_features() need a
+   case-by-case look, as several are real C22/C45 hybrids.
 
-Take the scenario from the commit message. am65_cpsw_nuss_init_rx_chns()
-fails in k3_udma_glue_request_rx_chn() or k3_cppi_desc_pool_create_name()
-and jumps to err. Both failures happen before the per-flow loop that sets
-flow->irq = -EINVAL.
+Patch 4 is on top of "net: phy: aquantia: read AQR113C abilities from
+the PMA" [2], which is under review on netdev.
 
-Each flow then keeps one of two values. Flows that existed before keep the
-IRQ number that was already freed. Flows beyond the old count keep 0.
+[1] https://lore.kernel.org/netdev/4738a6ae-22c6-4535-b772-ad2829418726@lunn.ch/
+[2] https://lore.kernel.org/netdev/20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com/
 
-The err_flow unwind has the same gap. It frees the IRQs but does not mark
-them invalid:
+Shawn Guo (4):
+  net: phy: separate C45 register space from C45 bus access
+  net: phy: let drivers declare Clause 45 registers
+  net: phylink: check has_c45_regs for SerDes mode switching
+  net: phy: aquantia: declare Clause 45 registers for AQR113C
 
-err_flow:
-	for (--i; i >= 0; i--) {
-		flow = &rx_chn->flows[i];
-		devm_free_irq(dev, flow->irq, flow);
-		netif_napi_del(&flow->napi_rx);
-	}
-
-The device stays bound after the failure. These paths later call
-am65_cpsw_nuss_remove_rx_chns() again:
-
-  - another ethtool -L, via
-    am65_cpsw_set_channels()->am65_cpsw_nuss_update_tx_rx_chns()
-  - driver unbind
-  - the next suspend
-
-Wouldn't devm_free_irq() then hit WARN_ON(devres_release(...)) once for
-each stale flow?
-
-Older stable trees covered by the Fixes: tag would also call free_irq() on
-an IRQ that is already free.
-
-The TX side does not have this problem, because
-am65_cpsw_nuss_free_tx_chns() clears the whole channel:
-
-	memset(tx_chn, 0, sizeof(*tx_chn));
-
-Could the RX side set flows[i].irq = -EINVAL? That could go right after
-devm_free_irq() in am65_cpsw_nuss_remove_rx_chns(), or apply to all flows
-at the start of am65_cpsw_nuss_init_rx_chns().
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. What
-happens if the interface is brought up after a failed reconfiguration?
-
-am65_cpsw_set_channels() only runs when usage_count == 0. It calls
-am65_cpsw_nuss_update_tx_rx_chns(), which tears down TX and RX and then
-sets them up again:
-
-	ret = am65_cpsw_nuss_init_rx_chns(common);
-	if (ret)
-		am65_cpsw_nuss_remove_tx_chns(common);
-
-	return ret;
-
-Suppose init_tx_chns() or init_rx_chns() fails. The TX channels are then
-zeroed, and with this patch rx_chns.rx_chn and rx_chns.desc_pool are NULL.
-The failure is not recorded anywhere, and the netdevs stay registered.
-
-A later "ip link set dev X up" then runs:
-
-am65_cpsw_nuss_ndo_slave_open()
-  am65_cpsw_nuss_common_open()
-    am65_cpsw_create_rxqs()
-      am65_cpsw_create_rxq()
-        am65_cpsw_nuss_rx_push()
-          k3_cppi_desc_pool_alloc(rx_chn->desc_pool)
-
-Doesn't k3_cppi_desc_pool_alloc() dereference pool->gen_pool through the
-NULL desc_pool here?
-
-k3_udma_glue_enable_rx_chn(common->rx_chns.rx_chn) in
-am65_cpsw_create_rxqs() would also be passed a NULL channel.
-
-Before this patch, the same path used either the already destroyed
-desc_pool or an ERR_PTR. With this patch it becomes a NULL pointer
-dereference instead. The open path still does not check that the DMA
-channels exist, and nothing recovers from the failed reconfiguration.
+ drivers/net/phy/aquantia/aquantia_main.c |  6 +--
+ drivers/net/phy/phy.c                    |  8 ++--
+ drivers/net/phy/phy_device.c             | 50 +++++++++++++++++++++++-
+ drivers/net/phy/phylink.c                |  2 +-
+ include/linux/phy.h                      |  4 ++
+ 5 files changed, 60 insertions(+), 10 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221123929.2656673-1-a-ray2%40ti.com
+2.43.0
+
