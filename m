@@ -1,66 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166855;
-	b=m6ZZcelaqHWB9ocn+U1aSMDqCCMz76YMPgaPAJQLMUgcc1CNN6t/9hE4CRPDT4ggeMOZ
-	 koGFroPQtL8fi41YQgatYExD+zKI4Ej5WisvMVtuekXtgrCGW3H/0dEU7O4hggaSI72NW
-	 Fu/MkLoZaciHkOPa4Qa8cBMQinJDI5+RdHDNoG6f7NhKZRq2sxfkv8HUzC87Wm4V6ROl+
-	 IBSAzro3C53yRgB+CgIyt4hyWg5Sr5bn9KYGtlrxQZv8WP14WusClJWsClZEZqCG6kc/U
-	 gCza9UfWEQuqmnFD/4klb4BoXZhhUkjG5jy/1ZeqjCXssBl8n0/gIV96dbvfVM59iUg==
+	t=1798167446;
+	b=339A8YD17urJ2IHg/XTOOigvC7coymc/7+P3vQD1/Q11Ddx67vYhnkAZy0MVpubZzRR7
+	 41uRt8N+jtr62LqSReZCMSFKfoQrxNl55m4qP7PKqAg1r3jELKA6njOHKAG5TMjfEXw+o
+	 5An+0kOCQXgO99iHWX0pdOmaOOwCr6UU3zatKsOxfxJkCXJHtXev2RHwrNw4plu7ckY5k
+	 Dpz42/XgV62HmVf+bDbwBAlp8Tmg/E4x5Lm5GjxDsL/59LQLaDhvanKsWin5hPsnGxzbr
+	 QRCQg81vRtTafEYto+VaB63jEpyGZAG0UW9ft5Mf4RKvShMvUvtxVKnTY3nhjoABJhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166855;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=IK3xyWB4Dta0cnbH7SkOTDzku5ZMiE6LTP0w2lhBg0U=;
-	b=kDHxXnU1TsN2a5e1qaU99OwGUvWfyMFib3wvH/XbKztljff1zhG91blCt8nB0HppEjVk
-	 3L0Zy1yejNdjp7me5v2tT7dPXe7i0HFThOoaIobWLK1fbnE0LAwjfs4ZmnNwv2XeNEJf8
-	 PB+RLfAINxRhoncevR3gfP0HqmnVh2yok2QAqVzWT8crfJp0hyui2fwIwG0B7rnBMiD1Z
-	 fmNuKmWLL4BLXdEgA9HI2GnspHc9NHT1ot03yGVgYvNFjvXd0fPUbCaKadrMXKlK6V0tk
-	 TTLQPPQymT1VWGm3Eap8CjRyU9aIvvtOh9u3Og23mbcC8ILUGf1N8xM0w1U33f/xHEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+	b=fm5gbqVb7d7j+exAHXrIL9OXEY1UevMsph8/4hpiyB6JeWwBfzdQlFWk0Sb+V5pUJh8/
+	 rWDJ+/0QX9m88im4Mypj4fk9CxKDLJizIDzOpq7NFjm4yoXAOCLg49TaYG/w0sOQcjVMv
+	 XAcndBK54oPuP8Fyy/lD1IJozGK6kPE/L+9k4ctZPG2kJnjpParbUEED++3J8Enu+fkTz
+	 oj8lKWkCMc4UmYkwx608wcA5NGJbU+Zrag9V7E9bjIbXcHBWiJhg5Kou+gY6JZfveQcp2
+	 gNA0wuusWIysIPiPfFlqt0GHDJa/dHXsya+p533cJ5y9fhAXf2Ocv4JAaLBByv3RefA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.221
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvWtWoaW;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC097606A31F;
-	Fri, 25 Dec 2026 02:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC097606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436271|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.139407-0.00111615-0.859477;FP=16280957101760064690|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kVaMMCN_1798166837;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kVaMMCN_1798166837 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 10:47:23 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mmyangfl@gmail.com,
-	horms@kernel.org,
-	linux@armlinux.org.uk,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	david.laight.linux@gmail.com,
-	ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com,
-	wei.zhang@gl-inet.com,
-	sijia.huang@gl-inet.com,
-	robh@kernel.org,
-	willemb@google.com,
-	mail@tioan.org
-Subject: [RFC net-next v21 0/5] net: dsa: motorcomm: add support yt922x driver
-Date: Fri, 25 Dec 2026 10:47:12 +0800
-Message-Id: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF735606A31F
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 02:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF735606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvWtWoaW
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ab8092b33so5219982eec.1
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 18:57:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798167445; x=1798772245; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+        b=XvWtWoaWdTO26g7lJm5knGyFt4mKc9C2DNme9PlvctL07SHm2RIm+C7qAHTu0mnkfH
+         3fZjiFrHAtZ16L5ywUw7/71TwTW/adICc6ANeA4BuSo8Sybu8kVm9gHZoJR2peQsmAtr
+         VogVojT1a1YNnT0iLtAc6EO5DUmVUhKbbXY5cxkwttDV8bOV5TohxTtKJhqXju67qaIJ
+         1Xubo66vpXoOag4vp01GEys4QyBtUD/oZh4FvpMMtnKSe4kLCiGDTqq8IrS7XsI3ZIMb
+         zPYnOcZsszjvGiQ8zu3yEXsWPz+MC4baZO7i/ZavhFC0J/XJx6bvD9/lYhsI8JZoxB1Y
+         1Vkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798167445; x=1798772245;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+        b=wzL0PUNLCnH9RDriu93zlkfxC2jkgiMx9QIrCr0ZXtGbzL3EMNQNTOD7e6ric2w6Bw
+         aIxH0g3eG6gTL68ZPhk+Zi192Onr4UbRe7/B4MKx43qV1vR4bfexoDd9ZZfVyd2NHpah
+         by+1TeAVk+BfXk8oBCBZVHnuPqcjUYxR29/BHnyIyTwLbVXnz875HSGPr1+EpI2NAP+n
+         qymdR6WujGgovTqZYFAOS9mmcermihjROL8novSjFgkvsnsoUKzx3Nf1XpwyB0Pk8cps
+         yPIXNYZhrqm86/oJdriQ9GlOVy6LG1Jrr/PNDykh1ElCNV5QRnDWnRC4O20mD1tZsgRj
+         tdFg==
+X-Gm-Message-State: AB4q+uE2KfBYICXfe9v6TaJAE9SSIxllzxS4D+YUc+20wEoiA8ih+kQu
+	CZcapnncS9+CpC97E1DZwHgoDUyWRBKmfudVBoEfJSxicp/6sWoLaq3B
+X-Gm-Gg: AZFdTZd3EVWJBA0fPjaZNvvK1eGvZyHrJrj9JBiH6ukOChcshklMhXG7i9e3+6LsfZu
+	aa1JypX3HhtRX/K3qZ39ZZUquIn/WH+zpDfa+YNu2rCCNfBgeRItUEUhqIV/hBkShWC507Iyfp+
+	hEnO8UgnNloB1d8at3yAYhZ3YQMKTJNJvQAgU4DMF/gGSIfYc+nZwvwUd5JW8BetoylWEvHR22x
+	aWD1XkBiX6oMvef7TTdKJ13Tdxl+ViKjb3fkzlXRkmuvErsQoHJZkQLVlmZEZjp85JQ/g2QX8zt
+	0TEXDKHpkTK0Clno6Sn39YgWvtFSU5bXRsSA+8kSr7ha4cxcuptbGx0Ip9Urq9cXUcndZ6lwZhn
+	ZdX+HhoPLXgeG+OnQUHVrBnf/f0fEYshDA2Ag2l5JcHakWWACSthfS3hfzl5DvxejDTJJyg/8S8
+	RiS71TKHVHOgblA0BhQI1/tjYp/SiBkxOwtOw8sn1P05o4oZxVQoGIjzwoTBGb9UYDXKyeHxyQt
+	CZwM54m+sFsWKSmL+7NkNaIFUpKgigAP37yJCNIkgx0yJS+YPP4/iNOekPIZZNjytP8LUdhqGsq
+	uzT9gxkqpIWEQOK1KsPQE1mJjOsjUZPy60qAqaMcvpuGArqjTxA0Q7w=
+X-Received: by 2002:a05:7300:8c2c:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38b278e3623mr13458752eec.19.1798167444798;
+        Thu, 24 Dec 2026 18:57:24 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm11324537eec.20.2026.12.24.18.57.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:57:24 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yanghan Ye <yyh94306@gmail.com>
+Subject: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
+Date: Thu, 24 Dec 2026 18:57:17 -0800
+Message-ID: <20261225025717.103336-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,167 +102,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patchset mainly adds support for the yt922x series to the dsa driver.
-Currently, only the yt9224 in the yt922x series is supported, and the
-corresponding tag handling for yt922x is added.
+airoha_ppe_set_xmit_frame_size() aggregates the maximum MTU across all
+running net_devices attached to a GDM port and writes the result only
+to the calling device's REG_PPE_MTU(ppe_id, index). When a single GDM
+port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
+devices use PPE0 while WAN devices use PPE1, so aggregating across all
+port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa), and
+a WAN/LAN role swap (via airoha_enable_qos_for_gdm34() /
+airoha_disable_qos_for_gdm34()) leaves the vacated PPE instance stale.
 
-At the same time, it optimizes the max ports boundary check in the
-existing code, and initializes the dsa switch based on the chipid.
+Snapshot airoha_ppe_is_enabled(eth, 1) once, track the maximum running
+MTU per mapped PPE instance across port->devs[], and update every
+enabled PPE instance's MTU register for that port. When PPE1 is
+disabled, all running devices still map to and update PPE0 together.
 
-changes in v21:
-patch1:
-1. Modify commit message information.
-patch3:
-1. Fix DTS error: duplicate definition of sw_phy4 and missing
-newline at end of file warning
-patch5:
-1. Optimize MTU configuration interface: calculate MTU only for CPU port
-and apply to all ports.
+Spotted by code inspection while auditing Airoha AN7581 PPE offload;
+compile-tested against net with aarch64 GCC 15.3.0 -Werror and
+hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
+6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
+updates, confirming both PPE0 and PPE1 registers stay initialized and
+isolated.
 
-changes in v20:
-Patch1:
-1. Remove the yt92xx_series_lookup() interface and add series_mode
-   defined in yt921x_info to locate the yt92xx_series information.
-2. Adjust the macro layout by moving YT921X_AGEING_TIME_UNIT to
-   the FDB definition location.
-3. Add a max_ports range check.
-patch2:
-1. Remove unuse max_ports check.
-patch3:
-1. merge YT922X to motorcomm,yt921x.yaml.
-patch5:
-1. Modify the MTU configuration process: because it is a global
-   configuration, only configure the CPU port, and it is not a
-   multiple of 1024-configure it to the smallest integer multiple
-   rounded up. For values less than 2048, configure to 2048.
-   For values greater than 9K, return unsupported.
-2. Change yt921x_needs_extmode_check() to an inline function.
-3. Add autonegotiation completion check when getting PCS link
-   status.
-4. Add exception handling logic instead of returning directly
-   when yt922x_sds_phyaddr_get() fails.
+Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+---
+ drivers/net/ethernet/airoha/airoha_ppe.c | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-changes in v19:
-1. Move mdio-reset to before the chipid detect operation in patch1.
-2. Add mdiobus_free operation if max_portscheck fails in patch2.
-3. Add yt921x_mbus_int_cleanup if mbus init fails or the driver exits in
-patch6.
-4. Add teardown interface in patch6.
-5. Add MTU configuration interface in patch6.
-
-changes in v18:
-This series adds yt9224 driver support and includes several fixes and
-cleanups for the yt92xx driver.
-
-Patch 1 updates the commit message, improves the chip lookup series
-failure logging to print the failure reason instead of a potentially
-stale chip id, aligns the data types of ageing_time_max/ageing_time_min
-with dsa_switch, and removes the YT92XX_MODE_YT922X definition (to be
-re-added when the yt922x driver is introduced).
-
-Patch 2 updates the commit message and adds max_port check logic.
-
-Patch 3 updates the commit message.
-
-Patch 4 adds the yt9224 driver dts.
-
-Patch 5 improves the format comments for the YT9224 tag.
-
-Patch 6 improves the commit message, adds BX100 handling, and adds
-some code comments.
-
-changes in v17:
-1) Rebase.
-
-changes in v16:
-1) Add missing break in switch case to prevent fall-through in
-   yt922x_port_config()
-
-changes in v15:
-1) Revert the use of GENMASK_U16() to replace GENMASK(), so as to
-   facilitate adaptation to scenarios with more ports in the future.
-2) Group functions with the same functionality together in mdio_bus.c.
-3) Remove meaningless code comments.
-4) Renaming parameters in yt922x_pcs_get_state().
-5) Add neg_mode and advertising handle.
-
-changes in v14:
-1) Replace the goto-based skip_extmode_check path with an early
-   conditional in yt921x_chip_detect().
-
-changes in v13:
-1) Fix a compilation error in patch1 only.
-   The change is limited to the yt92xx_register_switch function:
-   - Replace yt921x_priv with dsa_to_yt921x_priv
-   - Replace to_device with yt921x_priv_to_device
-
-changes in v12:
-1) Rebase the code.
-2) Delete origin patch4 and patch5 about MIB init and remove operation.
-3) Optimize error message logging.
-4) Add documents about yt922x tag.
-
-changes in v11:
-1) Initialize ctrl variable inside yt922x_port_up().
-2) Update maitainer for new file.
-
-changes in v10:
-1) Rebase the code.
-
-changes in v9:
-patch 1: 1) Add a dev_err() when chipid mismatch.
-patch 3: 1) Using GENMASK_U* to replace GENMASK
-
-changes in v8:
-patch 1: 1) Add a lock operation to acquire the chip ID during the probe()
-         stage.
-         2) Remove meaningless changes.
-patch 3: Modify the changelog description.
-patch 6: 1) Remove sds_init() in this patch.
-         2) Code refactoring, including yt922x_sds_phyaddr_get() and
-            yt921x_needs_extmode_check()
-         3) In yt921x_intif_ext_write() and yt921x_intif_ext_read(),
-            add a boundary check for phyaddr. The reason is that the
-            phyaddr of the top ext register is 9, so max_ports should
-            be used for the check to include it.
-         4) In the yt922x driver, added initialization of yt921x_port
-            for exporting priv.
-
-changes in v7:
-patch 1: Fix the series_lookup() redundancy issue.
-         Fix the dsa->priv initialization and the code style issue.
-patch 6: Move psc definition to yt921x_port
-         Fix psc_get_state() and an_restart().
-         Use the existing yt921x driver interface for the duplicated
-         logic for chip_reset().
-         Move the yt922x_cpu_port_set() to chip_setup_dsa() to align
-         with yt921x function.
-
-Kyle Switch (5):
-  net: dsa: motorcomm: initialize dsa_switch based on chipid
-  net: dsa: motorcomm: use max_ports in series for port bounds checking
-  dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
-  net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
-  net: dsa: motorcomm: Add support for Motorcomm YT922x
-
- .../bindings/net/dsa/motorcomm,yt921x.yaml    | 113 ++-
- MAINTAINERS                                   |   4 +-
- drivers/net/dsa/motorcomm/Kconfig             |   7 +-
- drivers/net/dsa/motorcomm/Makefile            |   1 +
- drivers/net/dsa/motorcomm/chip.c              | 676 +++++++++++++++++-
- drivers/net/dsa/motorcomm/chip.h              | 129 +++-
- drivers/net/dsa/motorcomm/mdio_bus.c          |  41 +-
- drivers/net/dsa/motorcomm/mdio_bus.h          |   4 +
- drivers/net/dsa/motorcomm/pcs-922x.c          | 326 +++++++++
- drivers/net/dsa/motorcomm/pcs.h               |   1 +
- include/net/dsa.h                             |   2 +
- net/dsa/Kconfig                               |   6 +
- net/dsa/Makefile                              |   1 +
- net/dsa/tag_yt922x.c                          | 128 ++++
- 14 files changed, 1400 insertions(+), 39 deletions(-)
- create mode 100644 drivers/net/dsa/motorcomm/pcs-922x.c
- create mode 100644 net/dsa/tag_yt922x.c
-
+diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+index e1f7a90..f055df7 100644
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -104,8 +104,10 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+ {
+ 	struct airoha_gdm_port *port = dev->port;
+ 	struct airoha_eth *eth = dev->eth;
+-	int i, ppe_id, index;
+-	u32 len = 0;
++	bool ppe1_en = airoha_ppe_is_enabled(eth, 1);
++	int index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
++	u32 len[2] = {};
++	int i, ppe_id;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(port->devs); i++) {
+ 		struct airoha_gdm_dev *d = port->devs[i];
+@@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+ 			continue;
+ 
+ 		netdev = netdev_from_priv(d);
+-		if (netif_running(netdev))
+-			len = max_t(u32, len, netdev->mtu);
++		if (!netif_running(netdev))
++			continue;
++
++		ppe_id = !airoha_is_lan_gdm_dev(d) && ppe1_en;
++		len[ppe_id] = max_t(u32, len[ppe_id], netdev->mtu);
+ 	}
+-	len += VLAN_ETH_HLEN;
+ 
+-	ppe_id = !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+-	index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
+-	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+-		      FP_EGRESS_MTU_MASK(index),
+-		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
++	for (ppe_id = 0; ppe_id <= ppe1_en; ppe_id++)
++		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
++			      FP_EGRESS_MTU_MASK(index),
++			      __field_prep(FP_EGRESS_MTU_MASK(index),
++					   len[ppe_id] + VLAN_ETH_HLEN));
+ }
+ 
+ static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
 -- 
-2.25.1
+2.43.0
 
