@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176369;
-	b=D2JDJwiPt50arOErKazDVcrdhCDcPZLqoJDfAEkbXxOOpvja90xIfthd39m8aRdg6Mcs
-	 Xjb8sZqPBdcAZj9brBL8ce+07+HAgKyMAcLCJDMHZwjEVLh1zwyKJeLPpIu+hN3bMQgIc
-	 J8HxUabvIVHvXXgX7BHC3jLFTOnOWUE/vln7ws9dsjSLrwlff9wu8FR7qukkLvTvM45dV
-	 R4MW1cHiZw1myqfHBwO0yW/HEgdVfc8Q/ocbiH2esKc5jQm+0HU762153hjSczJpueOOg
-	 aDA2ckD+61Wi8HjGuXwEU9l/8WOKP57+ZTTQCjn6oajs004LwrZig3NgM5iIct5fR7w==
+	t=1798176372;
+	b=L6hBWuarVoCma9UoYDrH+cyJ3IjgnaFMs41EEH8F83CPStjnUxyPsBEhdjb6YXdsDFO1
+	 /TC+eURaS69LfFr8wKnaEwncw1gCTHRtgLOIY2XMWg28fiJTXQhosB3cZhPf1b9Htqcht
+	 eONbp9ham0GjOcC2BokCtpRnB6sebteEg8FI5qX0x6W/d8vuUkgfjre0lDi9rRv+IGcaa
+	 uKrNObeOSaWmsIBUesJumzRkmGI6RpSpd8H+bAB4WVcOJDyWUi7eSd2doKlqsnZLCwyzs
+	 xhuIN2cgxLFhvZ30FGYHUG3xJikrgnSOFnoWic0i5hMWO4ZHs8Hlfyu8vD2wWt/imCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176372;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4wKUbt3AxwEBJfDNBWv3UfZi8XYQIEOQOVzsWVkfVH8=;
-	b=zTWHGwyHD2E7JSx8VZ9EisoxUUT1+EokMFfh54bG9xlOUMyxa0ktO0+DTAwDg7Evu0Y0
-	 CVqIZ/ztlv3iwpnuj+0YIyAd++v2m0A4Cw4OYwRaBecHeUWSloeEB+2i5PCJijiHsyDjD
-	 ztLBlwkXs/qUis7vVi0q2jEdWk4MpfVqF3JN8DtRfB1foPg61IZuIhVH3FRAnQuwZLJz0
-	 iP19m25PyRzVAc67qY+aQ7SlTVbCHXEODsh93e+ZF7k20C9ffTaYc5TBEkUhLDEL4wgOA
-	 1F1Ch1Y/3DKQg8CijDr1FGhhBZMYhZvkFmd87LOoddlKNvwbxdExF8+gsc/QnWty7YQ==
+	bh=AAfcqrAVTxHX5mePpY8cd8I+eOxmVco1XaqfnBUCAiE=;
+	b=lAPzQl6d+BP5OzLM2y3DigPYucqjVQNYAwzjierIcCGhjeD0PJbK0M1caLR/UEYtrN7S
+	 V1YYe3m6/QydXHs6iTmQVcjuUUoo1Sw86Ip8Q2tjhzFZ++A05Q76nSC7nmjy1vtNBJ8+l
+	 Vw7TBaNiDJ++ePPoDhxpjSPaK38fKt3R16lVZ6V9P+NpzxcvUpcxLoP0yG+o2jvEeJahZ
+	 BFKEvyg8xEejHv7JgT75Sb6YCeK/JMLdAFiY18PcCyJUw5TG8lErijoA9hXyDgt+u18Dg
+	 3u0/VtkqTpTsY3wX9HPmNRYKsYa2CL7YQiW3cnU2xGM72fJFL9i+Xz0mSzs2GdBuVkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=St+CYw+H;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iWF1IWKf;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA1560A2604;
-	Fri, 25 Dec 2026 05:26:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA1560A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C82B60A3803;
+	Fri, 25 Dec 2026 05:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C82B60A3803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=St+CYw+H
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iWF1IWKf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798176370; x=1829712370;
+  t=1798176372; x=1829712372;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=4wKUbt3AxwEBJfDNBWv3UfZi8XYQIEOQOVzsWVkfVH8=;
-  b=St+CYw+H07PezePpUH28BQ9qZfbsOMmmLU53V3ZNVZ8mMLGzcircIA2t
-   g47wYzU9wFIMEZgFOLDWRrBNkcimKd812PGHhD/YrdlT4C6bokL9QOdwR
-   x9NwpyjwQ+1/8eGoRH52DhL6l5IaFebAVvAq7LP3BBHib8i5ZMNUNjfp4
-   Gpc1MJRrSag+Ne+0iJPitWy4sRxel9TW5uZ2DPro2L7eUOoLH5K8rZ2PC
-   tuQoV6fJI10gn/wr7MHt6PR88HYyP141pc1QxFrzcWReItd8aFVjspV6O
-   yO8+uz/9nLT+A47rZ4XJaW+jXG4mIgBIz5W7dzX7QHOeTpGQBJrHtruYz
-   Q==;
-X-CSE-ConnectionGUID: cyfsgq0LTQGKDMVYcwtCng==
-X-CSE-MsgGUID: mVCsV5tFTnuOIU/QSWYwmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134020"
+  bh=AAfcqrAVTxHX5mePpY8cd8I+eOxmVco1XaqfnBUCAiE=;
+  b=iWF1IWKfZFRMW0NyUj8Nvnh7irc9nhUA6c1JzusyegCT9bn6wXG4UmW/
+   Ve2yuMnDfcxkumplSPtiTu7bPTy0FTkRYRJCTex2YWvIAZLsAiKrc9NYk
+   oBlQL22rjxItUK3bjFhpT1C3uxofbahVg5pvch1pHSu2mp4oLSTnDf5HT
+   9U4c9d03w+UxUAgvXLxC0pQcCvq08ZsB3hXFRv5O8CkP/ll0mEvu4F5al
+   WLdlX5lJA/xKOGQe4296mQm8R8GodZvQRcaFze61kL9UTm74CaE0H//lx
+   M0mHvKM+QzzTzlOYDBrnCKalioFnsTusPUbdCxOtrFpSksi+HEpJ70sm0
+   g==;
+X-CSE-ConnectionGUID: 10wvUDRmRP6DqMeJU+V7qQ==
+X-CSE-MsgGUID: Y2wq0LZOR6+zChr/jjX25g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134043"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7134020"
+   d="scan'208";a="7134043"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:09 -0800
-X-CSE-ConnectionGUID: 1NurwJgbTCmSrAbm9uBYNA==
-X-CSE-MsgGUID: eunb4CINRte/r/RInN7dPA==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:11 -0800
+X-CSE-ConnectionGUID: XMtyn+BdSfmFSX+niBG71Q==
+X-CSE-MsgGUID: BQV9Zp0kSBCUDZrF9kR1YA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324305"
+   d="scan'208";a="21324317"
 Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:08 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:10 -0800
 From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:34 +0000
-Subject: [PATCH RFC net-next 05/10] net: sock: Centralize netstamp static
- key accounting
+Date: Fri, 25 Dec 2026 05:12:36 +0000
+Subject: [PATCH RFC net-next 07/10] inet: Support
+ SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-5-c90526c21bd4@intel.com>
+Message-Id: <20261225-auxclock_v3_netnext-v1-7-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -97,109 +97,139 @@ Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
  Christopher S M Hall <christopher.s.hall@intel.com>
 X-Mailer: b4 0.15.2
 
-Factor out sock_wants_netstamp() and sock_update_netstamp() to track
-whether a socket requires the global CLOCK_REALTIME ingress timestamp
-key (netstamp_needed_key) across sock_enable_timestamp(),
-sock_disable_timestamp(), sock_set_timestamping(), and sk_clone().
+Resolve skb->swtstamp into skb->tstamp on packet delivery for IPv4 and
+IPv6 UDP, RAW, TCP, and MPTCP sockets, and allow binding these socket
+types with SOF_TIMESTAMPING_BIND_CLOCKID. This is necessarily more
+limited than CLOCK_REALTIME only timestamping because timestamp resolution
+must be done in the protocol specific socket enqueue path.
 
-No functional change intended; this prepares for sockets bound to an
-explicit clock ID to opt out of netstamp_needed_key.
+swtstamp_resolve() mutates skb->tstamp, so it is called only once the
+skb is exclusively owned by the destination path:
+- UDP: in udp_queue_rcv_skb() and udpv6_queue_rcv_skb() prior to
+  unexpected GSO segmentation so all resulting segments inherit the
+  resolved timestamp.
+- RAW: in raw_rcv_skb() and rawv6_rcv_skb() where multicast/broadcast
+  cloning has already occurred.
+- TCP and MPTCP: in tcp_v4_rcv() and tcp_v6_rcv() after socket filter
+  acceptance on both the SYN-RECV child creation and established/listen
+  paths; MPTCP subflows receive through the TCP stack.
 
 Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
 ---
- net/core/sock.c | 46 +++++++++++++++++++++++++++-------------------
- 1 file changed, 27 insertions(+), 19 deletions(-)
+ net/core/sock.c     | 7 +++++++
+ net/ipv4/raw.c      | 1 +
+ net/ipv4/tcp_ipv4.c | 2 ++
+ net/ipv4/udp.c      | 1 +
+ net/ipv6/raw.c      | 1 +
+ net/ipv6/tcp_ipv6.c | 2 ++
+ net/ipv6/udp.c      | 1 +
+ 7 files changed, 15 insertions(+)
 
 diff --git a/net/core/sock.c b/net/core/sock.c
-index 810345ebb359..8136b4921a85 100644
+index da22af4d4742..7c30f9c6fe64 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -477,13 +477,29 @@ static bool sock_needs_netstamp(const struct sock *sk)
- 	}
- }
- 
-+static bool sock_wants_netstamp(const struct sock *sk)
-+{
-+	return sock_needs_netstamp(sk) &&
-+	       (sk->sk_flags & SK_FLAGS_TIMESTAMP);
-+}
-+
-+static void sock_update_netstamp(const struct sock *sk, bool had)
-+{
-+	bool wants = sock_wants_netstamp(sk);
-+
-+	if (wants && !had)
-+		net_enable_timestamp();
-+	else if (had && !wants)
-+		net_disable_timestamp();
-+}
-+
- static void sock_disable_timestamp(struct sock *sk, unsigned long flags)
+@@ -912,6 +912,13 @@ static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
+ static bool sock_bind_clockid_capable(const struct sock *sk)
  {
- 	if (sk->sk_flags & flags) {
-+		bool had = sock_wants_netstamp(sk);
-+
- 		sk->sk_flags &= ~flags;
--		if (sock_needs_netstamp(sk) &&
--		    !(sk->sk_flags & SK_FLAGS_TIMESTAMP))
--			net_disable_timestamp();
-+		sock_update_netstamp(sk, had);
+ 	switch (sk->sk_family) {
++	case AF_INET:
++	case AF_INET6:
++		/* Only protocols that resolve the bound clock on receive. */
++		return sk->sk_type == SOCK_RAW ||
++		       sk->sk_protocol == IPPROTO_TCP ||
++		       sk->sk_protocol == IPPROTO_UDP ||
++		       sk->sk_protocol == IPPROTO_MPTCP;
+ 	default:
+ 		return false;
  	}
- }
+diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
+index f33a9dfc5309..6715e010422a 100644
+--- a/net/ipv4/raw.c
++++ b/net/ipv4/raw.c
+@@ -306,6 +306,7 @@ static int raw_rcv_skb(struct sock *sk, struct sk_buff *skb)
  
-@@ -868,6 +884,7 @@ static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
- int sock_set_timestamping(struct sock *sk, int optname,
- 			  struct so_timestamping timestamping)
- {
-+	bool netstamp_old = sock_wants_netstamp(sk);
- 	int val = timestamping.flags;
+ 	/* Charge it to the socket. */
+ 
++	swtstamp_resolve(skb, sk);
+ 	ipv4_pktinfo_prepare(sk, skb, true);
+ 	reason = sock_queue_rcv_skb_reason(sk, skb);
+ 	if (reason) {
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index ff8022a05bac..b508af15b148 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -2224,6 +2224,7 @@ int tcp_v4_rcv(struct sk_buff *skb)
+ 		if (!drop_reason) {
+ 			th = (const struct tcphdr *)skb->data;
+ 			iph = ip_hdr(skb);
++			swtstamp_resolve(skb, sk);
+ 			tcp_v4_fill_cb(skb, iph, th);
+ 			nsk = tcp_check_req(sk, skb, req, false, &req_stolen,
+ 					    &drop_reason);
+@@ -2291,6 +2292,7 @@ int tcp_v4_rcv(struct sk_buff *skb)
+ 
+ 	th = (const struct tcphdr *)skb->data;
+ 	iph = ip_hdr(skb);
++	swtstamp_resolve(skb, sk);
+ 	tcp_v4_fill_cb(skb, iph, th);
+ 	TCP_SKB_CB(skb)->tcp_tw_isn = isn;
+ 
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index 10fb54148d74..71d44aab0757 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2497,6 +2497,7 @@ static int udp_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
+ 	struct sk_buff *next, *segs;
  	int ret;
  
-@@ -907,12 +924,10 @@ int sock_set_timestamping(struct sock *sk, int optname,
- 	sock_valbool_flag(sk, SOCK_TSTAMP_NEW, optname == SO_TIMESTAMPING_NEW);
- 	sock_valbool_flag(sk, SOCK_TIMESTAMPING_ANY, !!(val & TSFLAGS_ANY));
++	swtstamp_resolve(skb, sk);
+ 	if (likely(!udp_unexpected_gso(sk, skb)))
+ 		return udp_queue_rcv_one_skb(sk, skb);
  
--	if (val & SOF_TIMESTAMPING_RX_SOFTWARE)
--		sock_enable_timestamp(sk,
--				      SOCK_TIMESTAMPING_RX_SOFTWARE);
--	else
--		sock_disable_timestamp(sk,
--				       (1UL << SOCK_TIMESTAMPING_RX_SOFTWARE));
-+	sock_valbool_flag(sk, SOCK_TIMESTAMPING_RX_SOFTWARE,
-+			  val & SOF_TIMESTAMPING_RX_SOFTWARE);
-+	sock_update_netstamp(sk, netstamp_old);
-+
- 	return 0;
- }
- 
-@@ -2577,7 +2592,7 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
- 
- 	RCU_INIT_POINTER(newsk->sk_reuseport_cb, NULL);
- 
--	if (sock_needs_netstamp(sk) && newsk->sk_flags & SK_FLAGS_TIMESTAMP)
-+	if (sock_wants_netstamp(newsk))
- 		net_enable_timestamp();
- 
- 	rcu_read_lock();
-@@ -4051,17 +4066,10 @@ EXPORT_SYMBOL(sock_gettstamp);
- void sock_enable_timestamp(struct sock *sk, enum sock_flags flag)
+diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
+index 095e355ca162..f4c3f9fb9787 100644
+--- a/net/ipv6/raw.c
++++ b/net/ipv6/raw.c
+@@ -361,6 +361,7 @@ static inline int rawv6_rcv_skb(struct sock *sk, struct sk_buff *skb)
  {
- 	if (!sock_flag(sk, flag)) {
--		unsigned long previous_flags = sk->sk_flags;
-+		bool had = sock_wants_netstamp(sk);
+ 	enum skb_drop_reason reason;
  
- 		sock_set_flag(sk, flag);
--		/*
--		 * we just set one of the two flags which require net
--		 * time stamping, but time stamping might have been on
--		 * already because of the other one
--		 */
--		if (sock_needs_netstamp(sk) &&
--		    !(previous_flags & SK_FLAGS_TIMESTAMP))
--			net_enable_timestamp();
-+		sock_update_netstamp(sk, had);
- 	}
- }
++	swtstamp_resolve(skb, sk);
+ 	if ((raw6_sk(sk)->checksum || rcu_access_pointer(sk->sk_filter)) &&
+ 	    skb_checksum_complete(skb)) {
+ 		sk_drops_inc(sk);
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 4cbbf4b50335..219a2dac7b20 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1863,6 +1863,7 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
+ 		if (!drop_reason) {
+ 			th = (const struct tcphdr *)skb->data;
+ 			hdr = ipv6_hdr(skb);
++			swtstamp_resolve(skb, sk);
+ 			tcp_v6_fill_cb(skb, hdr, th);
+ 			nsk = tcp_check_req(sk, skb, req, false, &req_stolen,
+ 					    &drop_reason);
+@@ -1930,6 +1931,7 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
+ 
+ 	th = (const struct tcphdr *)skb->data;
+ 	hdr = ipv6_hdr(skb);
++	swtstamp_resolve(skb, sk);
+ 	tcp_v6_fill_cb(skb, hdr, th);
+ 	TCP_SKB_CB(skb)->tcp_tw_isn = isn;
+ 
+diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+index 83268f92b06c..76e74a8cbaaf 100644
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -887,6 +887,7 @@ static int udpv6_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
+ 	struct sk_buff *next, *segs;
+ 	int ret;
+ 
++	swtstamp_resolve(skb, sk);
+ 	if (likely(!udp_unexpected_gso(sk, skb)))
+ 		return udpv6_queue_rcv_one_skb(sk, skb);
  
 
 -- 
