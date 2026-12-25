@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188115;
-	b=TDJVSnrcXxDkR0K8CHezW5RsMeGF2sD/1/ng+EtbAxZ6F15su+awFuhaHvI9CzAjoMdR
-	 fNSbcFVKRuqrxBHyUx6DPrw5lfr9kNGIGV0czG9nexioKcYAdrQQZBEJOjjIFtlJi5LGm
-	 sTB7U2//mfY2TSntAInJjNvGqwXkhT24ijjEJpQwWMKQBYJa5VW3tqbfW4xsI1BW3o5jn
-	 A3wIufQDWUa016tvD3PMUO0kJ+TjbvKUxO8pdnrjNsVztFCYTS/M8DInPYLA/ffdLQHEi
-	 800xJ7mnntgGgSNgVe2uBEo8QeGTbzFUAlq1R6c2U0+WXFS4DZvgDp6Bvf6WtmG7oDQ==
+	t=1798188117;
+	b=gT2wMgENpP2AMrJkJJjxemPCdRyIJGMSPJc2B8cLbzE4uzw6U2EMM2WNEp9y3V8xkZgA
+	 T0/7PKS9JTzutDpAHLvqva0XDdg8Elff0Py9cAJE5eSs2/uUq92CkWXvjgGMmkEius16S
+	 WogRjljwSVlernF2KH4J6HGY7Fjm8AMxChCsUCDRb+WrwzLJw6D84AGG2w0/QXF0u8tZG
+	 XU9i3BchzIEpZfnaM1YNBZHN5YFNhgpa0AiAf7BEak0WJDZVoqKcszg1HvL6KnbP9GwJT
+	 WECQ9uyoSD4ItZh4FG8hF2HvZPGBz8hYaOjdozpoQY+WcPiU+LkGWV02qq84xS4aTtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188117;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KTMvKzMeF+R24Usf4HIV+kI034wRfAhKSzlqO1VLS2A=;
-	b=HqyKA82AsukMNqCHJlqEj1UqUfjA75aif5LC8P8YrovRQu1bXwcopTMXKl7UDI+2Qmt+
-	 EfZKcJc6jtaP6N11vaALjP6aEFu+ZUGuwbcZoKv/nmY/4y0dsOaNt5KRp8xpEyRShaHit
-	 519n6P0R7NY6O6uK4QWZq2IJakujxU1Pi0BF/MzuwjBTFy7Fgq8Rl7NcaHKcaGx6NAIxt
-	 5FoMQtNMQ5UlKm1NyhVgTbf8K4mop/bzfOGrLg8amPHHF0FDyXiBxfwktkCTyMVj8VbuY
-	 86kyvSH9PcFX7M8uFMaNtopv6vF3Sln5XDIDPaA5BWeDhVJCPCYW7wVCVelHYpuCzKw==
+	bh=NHTpcENf3pbOiRt/xG8rmZjMDKn62keaQKLaF6b0Io0=;
+	b=RmcTY01GXP2IImF7xvjprJaIzefCG7xozc0ogprbeRmVx1DWLCfZgxwmofSERKulSKpU
+	 opv1LhJsDkH7xwq7rocs2pe6T2Ota7hxlXPco+SEyQQnI7akuV45YJO64TMghP8um9bxd
+	 6hy8b5MGhNX0QQhdb1nDZ9N/wiRDIyjms5pQyw01gmDiGXYDEXFIs/gq414S//Ap/Z+Db
+	 0y0tFirOA8QAn1HOLxtNg6G47vrYn2vI6EW2QUlYgaLQTEYyH544KVI83VE5OoPxlbcAH
+	 zUTeCuwFN5vZcFPA27z9WtTH2Dy4ipitIjM/+YJ5TkLcVpKFNMX5jsXoue8fMADfwjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQpRe7Ot;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XA/t/V3N";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305C4606A31A;
-	Fri, 25 Dec 2026 08:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6F5606A336;
+	Fri, 25 Dec 2026 08:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQpRe7Ot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C631F000DA;
-	Fri, 25 Dec 2026 08:41:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XA/t/V3N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C42C1F000D9;
+	Fri, 25 Dec 2026 08:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188115;
-	bh=KTMvKzMeF+R24Usf4HIV+kI034wRfAhKSzlqO1VLS2A=;
+	s=k20260515; t=1798188116;
+	bh=NHTpcENf3pbOiRt/xG8rmZjMDKn62keaQKLaF6b0Io0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VQpRe7OtHeRNio/iO1pOadqSXcrcai8l9/v8LqGUirwfU1t841Z+nnE6AaAyNaLwL
-	 FOrq1TBV0cBmeEkD3m4tPyqtgCzuv3B7SVmgpSW0PDzM59+jcbZea8QvlZMBrOYd5L
-	 LhZjXcjOv0X7ba2xOtkhbBIMPcDAG7/EKsnCnhsjmduyv1EA3LGQ/OxNC2KHz4xGk6
-	 FXorVy1ZaSELxwD93x7QhArRUmyanwdpaHLlXRKGBwezquMalhEZMMzocgtuheyJTY
-	 yUBtU61vlZOdaY4UQY3HtVcdP5JJkILcJSlNPvFkYNh5T/l3IW50+l55JagfHQDa1f
-	 277ol3zyM5LZA==
-Subject:
- Re: [PATCH net v8 04/12] net: au1000: report MDIO transaction timeouts
+	b=XA/t/V3Ndv0DDwqQYIgp+4ZmnYi+1Bc1tlj5aHG1HE9M4I1mPcyH1jfIMgnulRlH2
+	 PQB3UudKIpisXaNh512Ve3rV9aeeXGZdXk8qgJKSs/lA/lEKxNLGz9YRLuCkX6rG8u
+	 VKt5tGjxzcsNUiwkkanwOCB+bvfhF46187OlIspmW228X4wprf0x6nP61j03CXeDNt
+	 8RBmhjlzEyBX43LbaGNSpAYENoKabcGfjzAH4yGFqWsRovso6NkGYp61xjxGtvUrat
+	 sa3AWb+weMgsOE5WEDTb4pns4GZYHiWazE+YFAfmaxoyZ4Uo1RRn/xStVfMkDXszW/
+	 GHhlGY25aIN+Q==
+Subject: Re: [PATCH net v8 06/12] net: au1000: restore receive filtering
+ before enabling RX
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Fri, 25 Dec 2026 08:41:53 +0000
-Message-ID: <179818811357.179043.17257632196572648132@kernel.org>
-In-Reply-To: <20261222174133.2885567-5-f.fainelli@gmail.com>
-References: <20261222174133.2885567-5-f.fainelli@gmail.com>
-X-sashiko-severity: Medium
+Date: Fri, 25 Dec 2026 08:41:55 +0000
+Message-ID: <179818811512.179043.15173953077303562078@kernel.org>
+In-Reply-To: <20261222174133.2885567-7-f.fainelli@gmail.com>
+References: <20261222174133.2885567-7-f.fainelli@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,86 +67,80 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] net: au1000: sleeping MDIO poll races with MAC clock gating
-  and reset
+- [Low] In drivers/net/ethernet/amd/au1000_eth.c this patch moves the RX-
+  filter logic out of the ndo_set_rx_mode callback…
 
 --
 
+net: au1000: restore receive filtering before enabling RX
+
+The patch moves the RX filter programming out of au1000_multicast_list()
+and into a new helper, au1000_rx_mode(). au1000_init() now calls that
+helper before the control write that enables RX, so promiscuous and
+multicast settings survive a watchdog reset. au1000_init() takes the
+address-list lock before aup->lock, and au1000_multicast_list() now
+holds aup->lock while it updates the control register.
+
 > diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+> index 60631f0dce183..ea2766343d518 100644
 > --- a/drivers/net/ethernet/amd/au1000_eth.c
 > +++ b/drivers/net/ethernet/amd/au1000_eth.c
-> @@ -320,6 +322,13 @@ static void au1000_mdio_write(struct net_device *dev, int phy_addr,
+
+[ ... ]
+
+> @@ -738,11 +741,14 @@ static int au1000_init(struct net_device *dev)
+>  		control |= MAC_FULL_DUPLEX;
+>  	}
 >  
->  	writel(value, mii_data_reg);
->  	writel(mii_control, mii_control_reg);
+> +	control = au1000_rx_mode(dev, control);
 > +
-> +	ret = readl_poll_timeout(mii_control_reg, mii_control,
-> +				 !(mii_control & MAC_MII_BUSY), 20, 20000);
-> +	if (ret)
-> +		netdev_err(dev, "mdio_write completion timeout\n");
-> +
-> +	return ret;
->  }
->  
->  static int au1000_mdiobus_read(struct mii_bus *bus, int phy_addr, int regnum)
 
-[Severity: Medium]
-Can this sleeping poll race with the MAC being reset and clock-gated?
+[Severity: Low]
+This isn't a bug, but calling the shared helper from au1000_init() also
+brings in the unconditional KERN_INFO message that au1000_rx_mode()
+inherited from au1000_multicast_list():
 
-au1000_mdiobus_write() runs under the mii_bus mdio_lock and calls
-au1000_enable_mac(), which drops aup->lock before returning. The reset
-paths, au1000_reset_mac() and au1000_reset_mac_unlocked(), take only
-aup->lock, so nothing keeps the MAC enabled while au1000_mdio_write() is
-polling.
+drivers/net/ethernet/amd/au1000_eth.c:au1000_rx_mode() {
+    ...
+	} else if ((dev->flags & IFF_ALLMULTI)  ||
+			   netdev_mc_count(dev) > MULTICAST_FILTER_LIMIT) {
+		reg |= MAC_PASS_ALL_MULTI;
+		reg &= ~MAC_PROMISCUOUS;
+		netdev_info(dev, "Pass all multicast\n");
+    ...
+}
 
-Before this patch au1000_mdio_write() never slept, so on a uniprocessor
-kernel without full preemption another task could not run in the middle
-of it. readl_poll_timeout() now sleeps in usleep_range() whenever the
-first read sees MAC_MII_BUSY, which opens this window:
+When IFF_ALLMULTI is set, or the multicast list is longer than
+MULTICAST_FILTER_LIMIT, the message now appears on every TX watchdog
+reset:
 
-  au1000_mdio_write()
-    writel(mii_control, mii_control_reg)
-    readl_poll_timeout()
-      usleep_range()
-                                au1000_close()
-                                  au1000_reset_mac_unlocked()
-                                    writel(0, aup->enable)
-                                    aup->mac_enabled = 0
-      readl(mii_control_reg)    <- MAC clock is gated
+au1000_tx_timeout()->au1000_init()->au1000_rx_mode()
 
-Reading a MAC register with the clock gated can hang the machine, as
-described for MTX-1 in commit 68439047d1ae.
+On every open it appears twice. It is printed once from
+au1000_open()->au1000_init()->au1000_rx_mode(). It is printed again
+when __dev_open() calls dev_set_rx_mode() right after ndo_open:
 
-Holding RTNL in au1000_close() does not exclude every MDIO writer. For
-example, phy_probe() calls phy_disable_interrupts() without RTNL, and
-the marvell PHY hwmon callbacks hold only the MDIO bus lock and stay
-reachable after phy_stop(). With phy_static_config, dev->phydev is NULL
-and au1000_close() skips phy_stop() altogether.
+dev_set_rx_mode()->au1000_multicast_list()->au1000_rx_mode()
 
-There is a related problem with au1000_tx_timeout(), which dev_watchdog()
-calls from timer softirq context. It resets and re-initializes the MAC
-without regard to an MDIO transaction in flight. If that clears
-MAC_MII_BUSY, readl_poll_timeout() returns 0 and the aborted write is
-reported to phylib as a success, which is what this patch is trying to
-prevent. The missing exclusion against au1000_tx_timeout() is not new,
-but the completion poll widens the window and adds the false success.
+Before this patch, only the ndo_set_rx_mode path printed it. The commit
+message does not mention this change. It is also still present at the end
+of the series: au1000_init() still calls au1000_rx_mode(), and the
+netdev_info() is still in the helper.
 
-How do you intend to serialize MDIO accesses against MAC reset? Taking
-mdio_lock around the reset might work for au1000_close(), but it is a
-mutex and cannot be taken from au1000_tx_timeout() in softirq context.
-Would it make sense to move the timeout recovery to a work item so that
-both paths can use the same lock?
+Would it make sense to move the netdev_info() back into
+au1000_multicast_list(), or turn it into a netif_dbg()?
+
+>  	writel(control, &aup->mac->control);
+>  	writel(0x8100, &aup->mac->vlan1_tag); /* activate vlan support */
+>  	wmb(); /* drain writebuffer */
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222174133.2885567-1-f.fainelli%40gmail.com
