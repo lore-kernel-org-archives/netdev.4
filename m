@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798217980;
-	b=1bIK9nID9nGEx0z0dUdTyVujxYkcMYjm7xgBx+qMTniqD6G94+tZ5SenAwrrIsIQctm1
-	 Us+XStANbPbLTZJ0oJNlunA9Ibn9szTYcN6Ed7IeuF3Pzp3VF9FPc+5rzk30a2SDSqzVv
-	 doINKTTLHAmI+HewNo67cKWrKMY8WOCWX2ov8PR+7II+8ANMbpJa/G1PeUXBv4DTJPBKm
-	 T46GnEPp84Q5gLqvYF5z5nUBJDEFXjT0/wNbUW182p44zp8ZIfSdwXDIhXVhR+beAsJPi
-	 k0ZSodFw1pEMrWXPCtlLuJuqHqsTtOW61GrRp7V70FGj8tTf7c8p90MN96lSop1Vpsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217980;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fpeobHVKdyouXIycvpeGWq8U0MWElM68ONAp7s2kpOo=;
-	b=H5B2AXKkmGySrmAWsLVkPiC3evo9lF2+fELxkmsNNoA0TOr+azAoySEXKNPHMwYVlq1q
-	 g8l/X7Tv5Mte+/5pYU/F1UnQRukr7x51vwsm9nA/MvWDOjpZcWiaIpKB6QUG+9O3ZWMGP
-	 1HNnnit5aH9iVSYHeStyRw/rrv9nQq3tTt/BUDY3gg2HtLvx81HZUeCoE+2cT8eUEpF5O
-	 KVef5WG7DB8c9Zq/e0Lc631eTK8B/ZWhJHV3LdP2UNeoNe0/AwaBCfvK0gkemToZ0/maA
-	 iJCdqrfAFpSYYouqil6iPnk8P8COuQayYBMSOzmKG2zgv8y2dJr48+vp8n9cM24ikMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="PwIX4JW/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8E5606A31F
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 16:59:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB8E5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798217998;
+	b=DULpu8+lV/lSfKdj02on90atOG+qNCpexN/iQ5a/64bs99kAkt9aazvrz7D9UnvrBkQ+
+	 TOelAVO3ZCHkI0PUcM/DbPwr8BcC7SkwGRAcqeRARIOvkObca+IJOfU6RX0YrtetkCwYD
+	 RUtORE8purvQUBWGV3qicQUkHI+CPD0I67jAOHceFjk8wtnQPebwUq9CGYzGrrcNB6lXW
+	 pnrirJYw+li+U6BUqpW6zaw3VczSRBHE8bq9UyTyfd1m6W33/z/l2NPd+AhOgA4V2txUS
+	 0mSxNYQxQ9cGJDdf0EQ6P+FRunHJFtJpGOhLue35oGfZIurf1RQOmFktJddo6vja/fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ZhZbkKKCez6aVv8W/i8GU+SX1LjHh/x50wN6vg7IdXo=;
+	b=1ds+u2LtLBonlkJYMDj5jd5Phob7YNTLfvbv/q1G5JjzqOsXXYuvzfFz3NqGBs9RnI0Q
+	 brXSl+rb2mlDSmp/KDS4Kw9c7ZCxlW3TyIPyMVStaITZzbMoHR6vJy5aMsR5Ug08RPH3N
+	 KOkCD5ax6+fCy2TtLLEbdNA1F3KtS7B+wlweMutXxZZ5CmGG5Atta1+cxlA6V412r5EVc
+	 Hk/j77S7oXg0rFDeO3uAUFARttcP8nKbf15AgkYbyuPi0jSs5z8FVsGVihtt1ciAr2leF
+	 gNiX2HAkgBCTuA9iTcUBdPeZpGF/MrbkoEA4Yx5Aa2ubWyQGFN11Rm2SHoFsoCjosfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FiPxXfzF;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8496E606A31F;
+	Fri, 25 Dec 2026 16:59:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8496E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=PwIX4JW/
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so2244401a91.1
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 08:59:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798217979; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FKYURns0JRvG1Xl3LTChdVgAcHSMBEym3Jq6U2+EZkPfXlH2UoLcmtkEAVOdcH6B9H
-         H8295sVow2oO6O8DbIkucQGslh/u1/n4FmGSVNbFnHE+og/1q6C1nR65jcgi6ZYcovAQ
-         U/GblCrlreECZmaK7IucO8PPF1BHBCadvPvOn3d30tLbWq4iWYm2Tq7BcipXyrQTEFC0
-         2SY+bkTcCLTz3ZM2YlY8stXv895Iwfsry+dCnoTCtR/ZcZ4QfHxsnT0TyfdUQHgqF+SB
-         hEu0Af8GXhfNZJFde2cARgKwMw0E6j/Neg2xnIjg99+aWTKSmZdWvrwOnHRyph8RJE0o
-         4Www==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fpeobHVKdyouXIycvpeGWq8U0MWElM68ONAp7s2kpOo=;
-        fh=kMvfbrAgAW4WVzPJvX6Ci9lDEuencrwhR/EwNvptRf4=;
-        b=HzuCHKvfkeiNBdfjFIt8vTrAVvSPxl6YIR3w8N/Yqafl9/d/yhd4Q68m3GcwYOLxp1
-         RezCbqlt+MPAeRWTORgV1i0Tn3LGoNBeshd4LpG6xXt1m7QrrjJAXllJ81cJ2VIPgvQE
-         6yHwbXlmpFNR5xchlgP7S60kJmZ/X0O3kT7kA5lEY58YA/pY+VQuuZlDM23/aRgRsL8v
-         D0xqUe746eNlb8GFMw0VWBlL343VvEBkoqZrBJGyNvpfFWTK1Su/Di6au07iBAYl85Xm
-         LVr3zQypjK7wsfa5JS+2yK1gheRze+gVQlS3g8P+3/ZbyiXvWfEhBG72Aiuj+zHCNDlp
-         QIMg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FiPxXfzF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798217979; x=1798822779; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fpeobHVKdyouXIycvpeGWq8U0MWElM68ONAp7s2kpOo=;
-        b=PwIX4JW/2hCyS6aWbI93z3MGTe9Gd2xBc5zvVVdE1kNIXUE08Fh1XUPwyVALeqFX0U
-         7hBZ9/5XXre32X3+H9FCk44RjyvxUURqWVCtWWUp0SMRPfO+LM++emmOuFG5XziMeCBl
-         qdswWF4PZQb/t/5KMT1k92rgUC5VPeehi4SQM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217979; x=1798822779;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fpeobHVKdyouXIycvpeGWq8U0MWElM68ONAp7s2kpOo=;
-        b=xs9wHs50RCDAFoQQQ6WTryJAhE32P98UGUDABhwO4oem9Jv5ViKTDuuLCa1C7/9BVT
-         VQ97z/sOAn0H3wd+s1vccfwBj4KuOuK5bO3/woyfwyOGXBL7WFlizfEImNaOaR9Nk/x/
-         RgypGGZJSOqstAxH1jW9QA6HDgA3ZP9SI3C3SNZlQntkmOQ6++iY/seQJDWkJLuxzgIp
-         KOdOsDXc5nsBh0ibVyhTz1wb/U/WBt2zASIAh+K44Y/552ihHf8TCbeNVRMHEJ3Fc9Fb
-         +hZ9jXQW1OXOgJm5Q9U1Rr7wbUBJjx+qYwQWkHZQK8C10UrQINiawN3LM8NzQcfZja/L
-         A7/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHCW75RPbtc4vssy1M80JwDdTd3u66B/d6bsQu8ocY98h72/gotqRrW5xLI9tkk4Upq17NVtnw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8rM5qlEH8nKTpI7pzEl9/nJ+Sizg/DgotXwNSM/1F8oT/XrK8
-	li+0xSlQxjHs4Eva/TQXyHdjYaGR3Wf794UNqMQBY/Q4P/t6o303D+bSFeHEJVI9WRH6QHifJIq
-	eIp2WO3b/iK7xL4zabjtFrg/8v1ODxjU5nKh1C0Gu
-X-Gm-Gg: AZFdTZeYrMfXTyk6B+GZVRmEAl5CkOvxUVzsu37Msag2EyPUO40iy9fAh853FgjdFb3
-	Vu5YHFT0eu38434hGHuHzOCEqzV9oVTvq4wKF5HJNqz9H/82TfCPQL0nw3W88HqZvciWOCPcD0x
-	6R358eXpmPzi9q/i7H/X5STwx0EoV0bKI5FEC23W20SsfW/8IkWhErOoGOBqWHatlDcNOKAAOuv
-	IdnEaRpkm9B4bow/cdIVDDQQu09qXiarxotjTcvLcFa3qTTmipQbF7IFZmW+wSNnqjp1ChmMfmk
-	WFwJ4FH5B3jmfy2MoLquTIbhKP1k7hjk3kDbxuNoyKOAGMWz1nZQOZiInP92Gqx4oHP73YfA817
-	Up5sTrF6kv/7DevtD+PdXl+6jgCHZwDXtydndd9CIe0ANx2VBhwMXpTbpWOf5j0t3uzqAfMO0gt
-	UVwdA/Y4K0VAJ/V2wZcYWKoCYTvYqc+0c3tMeNMN80RaVFGrqqWVkEYzxfb5kd4qXStArWyEOz1
-	nK3Vi2ysjGRJigeSQ5qMM6Lm85lfw==
-X-Received: by 2002:a17:90b:442c:b0:3bb:96e5:4cc5 with SMTP id
- 98e67ed59e1d1-3bbbb7d8c67mr10124346a91.45.1798217978844; Fri, 25 Dec 2026
- 08:59:38 -0800 (PST)
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=ZhZbkKKCez6aVv8W/i8GU+SX1LjHh/x50w
+	N6vg7IdXo=; b=FiPxXfzFxurKJfXE+/CMtfwE78y9Qq4cboIeJnpcFO9r11drGl
+	VyCs35qi4wv1BEzaZxsWFYq8isVodpyINljB8LbWkIx5QGsj2SessdGhtR4QGZIb
+	oF4vq39rB8RE51SOAt5AHN6dPwefiiphtfUFEHS8BY/XgHXj9DCcvJjIg=
+Received: from localhost.localdomain (unknown [101.52.241.91])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQDXqT3@oC5rbjs6AA--.8012S2;
+	Sat, 26 Dec 2026 00:59:43 +0800 (CST)
+From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+To: netdev-bot+sinfo@kernel.org
+Cc: netfilter-devel@vger.kernel.org,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH nf] netfilter: conntrack: tcp: do not enter FIN_WAIT on already-ACKed FIN
+Date: Sat, 26 Dec 2026 00:59:44 +0800
+Message-Id: <20261225165944.2712156-1-yangyx22@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <179819617331.3287.4870792051569218905@kernel.org>
+References: <20261225105310.1995168-1-yangyx22@mails.tsinghua.edu.cn> <179819617331.3287.4870792051569218905@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,77 +65,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221222319.9125-1-z2ad0nam@gmail.com> <20261224123309.28829-1-z2ad0nam@gmail.com>
- <CAM0EoM=zo34We9+hrcKSwxTj+qoAZzyEeVusTYyqjRZTbyOaww@mail.gmail.com>
-In-Reply-To: <CAM0EoM=zo34We9+hrcKSwxTj+qoAZzyEeVusTYyqjRZTbyOaww@mail.gmail.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Fri, 25 Dec 2026 11:59:26 -0500
-X-Gm-Features: Aa3M54qDgwW-qzGflQeYXXevwt4BNNV_Rjo5VTeclqSsQlWYRv7Uzr5T5FTQFkE
-Message-ID: <CAM0EoM=hjDBu112tKbEi=6ZpTf6wusWjdn9Ns7PY304owEx9QA@mail.gmail.com>
-Subject: Re: [PATCH net v3 0/3] net/sched, openvswitch: fix skb state after
- conntrack defragmentation
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Aaron Conole <aconole@ovn.org>, 
-	Eelco Chaudron <echaudron@ovn.org>, Ilya Maximets <i.maximets@ovn.org>, netdev@vger.kernel.org, 
-	dev@openvswitch.org, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
-	Paul Blakey <paulb@nvidia.com>, Yossi Kuperman <yossiku@nvidia.com>, 
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>, Aaron Conole <aconole@redhat.com>, 
-	Eelco Chaudron <echaudro@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQDXqT3@oC5rbjs6AA--.8012S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Gr4UJry7AF4rKw15Zr45Awb_yoWDJrc_Ka
+	97Ka4DKF1UJrnFqF4FqFsFkF9rGFWakFySqw1UXF4Ska4kA3ykGr4DWFn3Za4xZFWjyF9r
+	Zws8Zrsxuws29jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbT8FF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_
+	Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJV
+	WxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUbvtCUUUUU
+X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
 
 Hi,
 
-On Thu, Dec 24, 2026 at 7:59=E2=80=AFAM Jamal Hadi Salim <jhs@mojatatu.com>=
- wrote:
->
-> On Thu, Dec 24, 2026 at 7:33=E2=80=AFAM Sanghyun Park <z2ad0nam@gmail.com=
-> wrote:
-> >
-> > Hi Jamal,
-> >
-> > Sashiko found two more problems in v3, and I could reproduce both.
-> >
->
-> Give me time to take a closer look at both. I will get back to you
-> (hopefully today or tomorrow)
->
-> cheers,
-> jamal
-> > 1/3: when act_ct queues the first fragment and the netfilter
-> > PRE_ROUTING defrag hook completes the datagram, the skb keeps act_ct's
-> > nf_skip_egress and skips the egress hook of the output device.
-> > It could be fixed in inet_frag_reasm_prepare(), keeping the completing
-> > skb's tc_at_ingress, nf_skip_egress and tc_depth across skb_morph()
-> > for every user, or in act_ct, clearing them on the skb it hands to
-> > defrag. Both work here. Which would you prefer?
-> >
+Here is the requested context for this patch:
 
-I prefer the inet_frag_reasm_prepare because it fixes it in a central
-location; note the loop can happen in other places other than mirred
-(eg netem), so fixing mirred may not cover all corner cases.
-IOW, it is stronger and complete for all defrag users and preserves
-the completing skb=E2=80=99s traversal state.
-But i am worried it will widen the sashiko "attack surface"'; it will
-most certainly grab attention of other reviewers since you are
-changing core code ;->
-Unfortunately, I don't see a way out of the core code owning some
-policy that is aware of tc/netfilter traversal metadata.
+- Discovery: Found via manual code inspection of
+  net/netfilter/nf_conntrack_proto_tcp.c and local netns testing.
 
-> > 2/3: on ingress there is no check, so a first fragment from a tun
-> > device can make mirred send the datagram out without an Ethernet
-> > header. I'd save the length mirred would push (mac_len on ingress,
-> > the network offset otherwise) and drop unless the reassembled skb has
-> > a MAC header of that length, on both hooks, as the OVS patch does.
-> > Does that sound ok?
+- Runtime reproduction: Triggered at runtime in a 3-netns forwarding
+  setup (client -> middlebox with nf_conntrack_tcp_loose=0,
+  nf_conntrack_tcp_be_liberal=0, and an nftables "ct state invalid drop"
+  rule -> server) over an established Linux TCP connection:
+  * Sending a bare FIN+ACK with seq == rcv_nxt - 1 (so end == rcv_nxt,
+    already cumulatively acknowledged by the peer) moved conntrack from
+    ESTABLISHED [ASSURED] (432000s timeout) to FIN_WAIT and, upon the
+    peer's duplicate ACK, to CLOSE_WAIT (60s timeout) in `conntrack -L`,
+    while both endpoints remained in TCP_ESTABLISHED (TCP_INFO state 1)
+    and continued exchanging data.
 
-Assuming you go for the inet_frag_reasm_prepare in 1/3 then the "both
-hooks" approach sounds safest.
-Caveat:  it is a stricter drop policy, I wouldnt worry about netem
-because it doesnt touch the L2 headers.
-You should check the ebpf side as well.
+I will include this information in the commit message if a v2 is posted,
+and can share the standalone netns reproducer if helpful.
 
-cheers,
-jamal
+Thanks,
+Yuxiang
+
