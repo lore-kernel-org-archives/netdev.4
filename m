@@ -1,114 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798177465;
-	b=k7Jr0XCsQ3aDXlbEiU9G20bre38CAypfL+WbHelv7Ct5fYzFppUFlTvmsTNgTikThrDf
-	 ttbQWx9Z52Z7vElyKWMwMasEILxrIwUeRe9AjB8fyOcKFdyib/CXo0hzdqDV4Ns/MJx9Y
-	 3Sl5mGBX0zaByZgBWA9BDk1OC67h3RXlD9xpSLWCnfCGGJkqOlHiq9my8ShmrucrDnJSP
-	 plj/rDSjyDzsrUXPWGTENa34jvCN/BG6VxKlFcayQCv6ejCH2kvIyjZlSLRYq6IjQOuH3
-	 sd+idE2UVQK82wpksNZe4mepCVEgNg+cjcTmuT/0H6UQxYMOsXzz4UwWIbuT9EA93fw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798177465;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=5C23vg+yHbhRdbtqq1GQMLa+PQVyNdNIgAIeQL3DP3U=;
-	b=DmKWZWP9vC/UOHu3VljrTPIp8WQmAeM6JQEZBw4733YHqtHVUiSUWchzR/G6f1ZHoOeA
-	 IM82PM5qT48Ovg8M3ve4w6GXLmatAJMvWhyJyGudZzRsjnHHdMnaYv8P20uRSUVLOb9r7
-	 1YoV49E1E8MMQ7HH+lRVBKo6ey+o8JJ1+Dzrbsg2ojFax+xhDkXUuRWH/Cozr5+og/7GX
-	 lIzGM+ZEOHV10HpGh9oavYjgglk3mSWxdLyy/yZuu7TdKXDhwHlr++Fg55Xn8qAXLjVtm
-	 kzpLklAOKrQHutl+H8GeM38teUxWuc8SAJ2r3JJaSPXFDPGzc/hO0m+RGoQLASWEpQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="BaSMd/aL";
-	arc=none smtp.remote-ip=74.125.224.98
-Received: from mail-yx1-f98.google.com (mail-yx1-f98.google.com [74.125.224.98])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798178239;
+	b=BvUCxM/YffKz4eWtkrG6thZn/boGsjumGHTM+CdPGF4u/2lYl/r6r/Hd0Vp+w/T3Q1iY
+	 hGFcTfZR0jZJlsakzfPmGHskxQo/YHc/SHjB7jB1ISfVQSUnYILnr8P1RytqtzJNcFvnp
+	 ChAhSkDw+DBqMdhA5XWyNSqImhgxbFdWQv9amv9OVXBy4p0TvVjA4PTWJ0N17V/Wc4d10
+	 072yfGEPF8iMMyVKB0m1gs8N8zVDvv2sAj7nJ1R6GK1B1OYEyOOW9RbZFq7ElRmxLIOrY
+	 E/pQUFZnQkFMCJscjsWvjQgEtxCG58SO1fKZ5wKXCpBGn5rVyG41wSddkAzFR0KoSRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+	b=r5S5cOcGaiS1ADtQhpFai8GRF4RiK4cmI2ss7VsDV5aGIb/dEQYoN5xm75mXHJaksiBQ
+	 XCSnzLUga65qz3ck+AJRyN2mtHEs8m2U82wtlriBzKlRcf8Ue/IUtQwWJV0umDxgVAFQ2
+	 G8gOaRB3yPNpuwVAZR1ZbFD7iAzw8sDtrP8FqvWfmA6XqXzksOCqeWeNTSGYU4a9j2grq
+	 o4l6LYvW6ebh7wGBvrsOGkwD/16jYyT3yXnrCQBMsmhJt/QPBxyJK6TmvUp7Nktl/dybq
+	 qNjaUnVEd3QfMVp+HEtWJEYBJzk259GmFZ7i36tr+cFN0x8yYqmeDfSFmWHLNb862dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cou8Cahd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DFA7606A31F
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 05:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DFA7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115C8606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 05:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BaSMd/aL
-Received: by mail-yx1-f98.google.com with SMTP id 956f58d0204a3-6820c83584cso2899058d50.1
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 21:44:24 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798177464; x=1798782264;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5C23vg+yHbhRdbtqq1GQMLa+PQVyNdNIgAIeQL3DP3U=;
-        b=s9ILsuPtRJAqURg99Iz0gUKMlquJbghmR/wV87N/A+a6wn4rq3mZM6bIBSyfY9KOzP
-         GZievgdhO5vbKHfAzrlneBsBXYfh7SsRd+9xY9ptr4qzuz3p44gbodEwCKHCVMIA8MIx
-         aoQ3Z5h9FCb8QfJvrkY6KpP5rEIGqhrYqUfba25ZT+9W4S3pkfgaku5/ExFUmWgJUzFq
-         /GQNP10n6KIj3R77vyvEyjg5Cpsx3xaU83/Vd6dMUjJwuR6bf3yt8cvVEqaL5qDDyhLv
-         riXfja4CvHrnh6VzUNo48PnI5sY37ur1/ovdcr/oC4OnFDCvtTkwuKQ+yg8Hck//5Y2z
-         QdiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEiwXwRDunBU4g3AnfKuCKdKU1xWrbmRXzO3kLr4dvQF+qOWU6+YTZfGeEuSqm1nB1txFmRVuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoBQbP7i8goySeBedzfWEjeNVojZd2wcqs1SbMxFX58fjgJ1f+
-	LtDCFfXTQ9yKMh2Ujtoc5j4r0eW7Xsg8zu6DzZDHpfxWsf33S5YAkq+1pTW9s/9qMLPmQ15TyMF
-	twtGGaMkM17cuEX5jH3aP6mH7f1AK0bsR/0+mxbvsQGlQy7i/SUmXaya6tgvoQaEjuHHbGAI619
-	Lnq0DMwS3ZGdRp8CATaarYt2wHnGfCDUzJ/7BpNRuM4fgoTFbeZRL9l4LpEQDqJYGdp+FYEniUW
-	faIeTap42A=
-X-Gm-Gg: AZFdTZelEPl5UmTT+T2ZFaLSqbOcWmDfLTKd+oisZnIBikCbgoqxVf2LUFZjZmfVJiN
-	XcULXooZxUihSdG2qBviBSzm8/at6zGDfXcs8lHDoG7BEmfdz+TMfnATRrQIudK0X8bIGeyWZZV
-	Ggbz0HlR4DTmghVBULURj0IU78XvO83ry02hmOLO2YLzF9aO828jD0yOxE0xNO4X0yc7RFAn7Hx
-	dbBj3sxE3+ainod7HDEWa11BxAqEGolVpuylPawBnTQ3iIMvkGhAecWL43ETnTQryEpgpr30jdY
-	L9n8ORonZHA/xbSdmSKgfHx1ROoBQ5QdXyOIO1zhHZYDtDgMoXr+2XoJ8orhSgsAS5sz9SmoTiR
-	PmcgA2FBhLvRnq/zZgMMpgptkBQkGuVMTaBomBI/qEXdqunCrOISknVQSUJSqzhT1PfDlceJDLm
-	EKzhhfRB5uAiz3Chrc8UpMpudMjLjYAK+rdlOiblgQKmG11w==
-X-Received: by 2002:a05:690e:1386:b0:681:fb37:ee29 with SMTP id 956f58d0204a3-6820eb77332mr2964098d50.112.1798177463927;
-        Thu, 24 Dec 2026 21:44:23 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-681d94d5f49sm632718d50.37.2026.12.24.21.44.23
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 24 Dec 2026 21:44:23 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso4379611eec.1
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 21:44:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cou8Cahd
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso5468158eec.0
+        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 21:57:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798178238; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jT8tMtKz/YVPyHGQhrjfPRhxx73+c8yP0+96wG1Kb2rZS5jfvknIbndw5poyfe5Dnu
+         VY2aiRbFuvkUt58QtB68bgkK0MKd/PU0jTMfViyDDK9pQJrVLKzg+LeSv5PyCTiJJSnn
+         S+l2//+LPXGzAgPp004+ODdIGg6bHLngZX7ES5Bm3zE5FS74D5PKHESKlniLibKTAvoA
+         SqNxr8QEiLYLw5nxPL3/SzsllU8fWiMp3dsI0/Q1PsNPK4sdsz01wceiszX9kzo3DioS
+         UIpIFoa6+mII1hSI/idr+iS5xJo0V4m8gtiBGZlrtjHxY7u0Y4uLos8XZQGqcL5SNUmy
+         OPhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+        fh=WP2JeUDSQLRbvI0PRONFTXCPXKP9CeJ8wkIYAPODL1I=;
+        b=WSXWSFl+68349jxkn9aBgReB0QB0e5zFkyc/gIU8Qt4XLZQifS4ISHdUUh08uA42HG
+         oIvT9jy6Ls7pm49W04OeXPsyp/jIFX3H3jC3sPhaembX8/ClJkdiM87i5UUgLaQGcNZm
+         vLp51rsuYUDWcpuguR/GOj2LjD9PbgKPsghQarEqM2CKr0+ub2ccdSwCff1Zj1kYFNh8
+         dcoc5xnncWEd6KIlVUomHDxTkoljbi666ssob8+mP/WT0JXPbhYF5XS91TyfKNcQ6/Ns
+         kZC46UQiMv2YUQGioz9mhSPcHEt8G21BXgBfvKz8NTvuBstqkvvKw3MdEo5NYgOAgd3W
+         Hikw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798177462; x=1798782262; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5C23vg+yHbhRdbtqq1GQMLa+PQVyNdNIgAIeQL3DP3U=;
-        b=BaSMd/aLHTcLOCZSbgPoayK7TsxD0CJMosAKSs7QOZnffyE91YJNVmfIVGpmhLIpIN
-         PnmPZWDwmpaMuIuig2luUcEBUEwxzoU1iJ/PY2vnS8oILE7jIxuAHGE/r9uuYLMlwzdl
-         gIZWVttOtXKn6qgwzYZNJTeeSYbLhjgO0Kv80=
-X-Forwarded-Encrypted: i=1; AL+hErGXbk1mKMNhhNJ3Bj6BQkv4ndx2eDycZQc6poeCPnhcjbKTp/kkEApOMRnEQVyYc2USr1Iit7s=@vger.kernel.org
-X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr14336341eec.28.1798177462127;
-        Thu, 24 Dec 2026 21:44:22 -0800 (PST)
-X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr14336308eec.28.1798177461496;
-        Thu, 24 Dec 2026 21:44:21 -0800 (PST)
-Received: from pc-hpe-top-git-sendmail-server.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm55916335eec.21.2026.12.24.21.44.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 21:44:21 -0800 (PST)
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
-To: michael.chan@broadcom.com,
-	kuba@kernel.org
-Cc: andrew+netdev@lunn.ch,
-	andrew.gospodarek@broadcom.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>
-Subject: [PATCH net v4 4/4] bnxt_en: Restart DIM after cancelling its work
-Date: Fri, 25 Dec 2026 11:16:47 +0530
-Message-ID: <20261225054647.2304552-5-pavan.chebbi@broadcom.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261225054647.2304552-1-pavan.chebbi@broadcom.com>
-References: <20261225054647.2304552-1-pavan.chebbi@broadcom.com>
+        d=gmail.com; s=20260707; t=1798178238; x=1798783038; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+        b=Cou8CahdUGJGL3gi/RoO4ZJVplaRyhkm5iLb4+3RVxcKzucKDE6S8zi2uqQ2HZzv5X
+         L+bzkrYvT7ASMVZnSxrh8cbDpt2WpgsD3RQhcbuTi17m7ysam9kdievrWWYkRmX7J3f+
+         p5c1MepFCEO9xCjlQfrxH0NHejVczxLWixOrTf45O8An3dBsPM5m4ks8H211E5aOXDzf
+         G5a4Eyw39a8xxKIFnAm9c+ZW1zGlEVVbmqQ3cDZA94rb57WlGL5U0WdCr1pXyDq/E6d4
+         kbP5sHRX+J8XSup54pJA2dty/ImGNamYEDol78JH38bk66M9na6BskwbgXkG5Y92NNMg
+         U2oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798178238; x=1798783038;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+        b=Z4BdpO2LoF6RzGlv8WI7fMMDMNh4ASXhOpjru50+JtmdIQ8x2RmeH/V6hZgj0rrVMh
+         9CqRIJq6SpMCYLPA52dTEBSRewB+a4RVoNa/CNzap6C2WAyn1uKKcMOfWFMwTp49NIHu
+         jTu/LC8bp3bgrUj/opTAKHXhG12WZibTieGSXHoOFmMVrjfqMNQJd0YuScv5Ro8Oj2W0
+         K5uBdltgv8Wd0YEzWDs46bqEmZqVRmSjlHAuYl5ey/JiB3AEl1jTbdZSkZ+er/I+b1Cg
+         VtnFMaouPnn86yDgrLPyb44/fuNVzT+aYbT/ByTe3oqHAop8txNGvjY7OKtOoMoMA/4e
+         qatQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwDPuoMP0I/Y2Mf8K+oPK4kYUxMZsniQtjnVaVg+b2rVOwYXjMqYcGzXTXR8JejbD1kcNnnh4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHhpsEbBFym6I/8eN8H2Z051CXtWTc4QRk0yN2vmI9cJjbogSz
+	8/T52n3hakfmS23JGs1hu92MdF2FBSplWGOK/ThxyDJY/XVczRBu8RTjSk1zTgfCDtaZZgo7XLq
+	iJkmssKwM2Rg59ty9WN0d/ukK79TiA6g=
+X-Gm-Gg: AZFdTZch00/Be6sCnwUGuKAyLnQ2vhkkPvLDi3bSiosv5uwe9AQLkbEd8QRLSStMmDd
+	d8VD4CwMF+ioX5O8uj7zaISHy5zpUViQ9hOd5yyZrehxym5aR/8xitcE/WSK5b0owo9RGBu4m3Q
+	rz1+qrknQnmwVpD2lbN30P/Q8bPChNlq2MsV0RcOPTMUDt4/UIhCL2q4o/Owjx2Pyb99krxVJlO
+	yA6KjIv30B9yqPapeym6kmBwOLm4n1M1LgZTG2ceN1t3Xle7/EyAJ6SnnEvDWp8UPbh1tYkFdIy
+	x16RwBA3dkwsDuUcGWH3PE2GWzFHNYIvboeJGxCyCKQ5nmW71gK6JeQspNCBGe/BGto/Q7ZLkZ+
+	p7WHhj+zGgw4xHOEpdMxx0ZedsARxcSvrCqH2mjRDH87YosyrT1KXvMVZemehVh+uAykalS424d
+	kxzhD5
+X-Received: by 2002:a05:701a:814c:20b0:1b7:89dd:56da with SMTP id
+ a92af1059eb24-1c9b8b32aafmr9636915c88.24.1798178238110; Thu, 24 Dec 2026
+ 21:57:18 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 24 Dec 2026 23:57:17 -0600
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,60 +105,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Date: Thu, 24 Dec 2026 23:57:17 -0600
+X-Gm-Features: Aa3M54odTU1quj3gJ2fk-X-2VfhI9l5RBbfu2LVuKgRbvfToygMUrMUGrzruBvw
+Message-ID: <CA+TLk-7ct9inR6RE1SGtJcsO23EG1s5uBphzZP36r=trMGr9pA@mail.gmail.com>
+Subject: [PATCH net-next v4] net: dsa: mv88e6xxx: size ATU snapshot buffer and
+ region by num_macs
+To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Luke Howard <lukeh@padl.com>
+Content-Type: text/plain; charset="UTF-8"
 
-net_dim() sets DIM_APPLY_NEW_PROFILE before it queues the DIM work, and
-does nothing while in that state. Only bnxt_dim_work() leaves it, by
-setting DIM_START_MEASURE once it has applied the new profile.
+From: Luke Howard <lukeh@padl.com>
 
-bnxt_cancel_dim() and bnxt_queue_stop() cancel that work.
-cancel_work_sync() waits for a work that has started, but drops one that
-is only queued, so the state can stay at DIM_APPLY_NEW_PROFILE with
-nothing left to clear it. Neither bnxt_queue_start() nor
-bnxt_enable_napi() touches dim.state, and the ring keeps its NAPI
-structures, which bnxt_free_mem() frees only when irq_re_init is set.
-Adaptive RX moderation then stays frozen on that ring. A queue restart
-leaves it frozen until the device is closed, and a close that keeps the
-interrupts, as ethtool -G, a DCB change or a MAC address change does,
-leaves it frozen across the reopen.
+The ATU devlink region and its snapshot buffer are both sized by the
+number of forwarding databases, but the ATU can hold up to
+mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
 
-Set the state back once the work can no longer run. In
-bnxt_cancel_dim() the VNIC is already freed and synchronize_net() has
-run, so NAPI no longer calls net_dim(), and in bnxt_queue_stop() NAPI is
-disabled by then.
-
-A dropped work also leaves profile_ix one step ahead of the coalescing
-settings the ring is using, as only bnxt_dim_work() programs them. DIM
-applies the profile again the next time it moves the index.
-
-Fixes: 40452969a506 ("bnxt_en: Fix DIM shutdown")
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Luke Howard <lukeh@padl.com>
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 2 ++
- 1 file changed, 2 insertions(+)
+v4: resend; no code change.  The copy that reached patchwork was
+    line-wrapped at 80 columns: long diff lines were split and the
+    blank context lines lost their leading space, so it could not
+    apply.  Following Andrew's suggestion I sent this revision to
+    myself, fetched the delivered copy and ran git apply; it is clean
+    against the current net-next devlink.c.  The body is now
+    base64-encoded, which survives the round trip byte for byte.
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index d7bd136366a9..02e6893627f9 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -7658,6 +7658,7 @@ static void bnxt_cancel_dim(struct bnxt *bp)
- 		struct bnxt_napi *bnapi = rxr->bnapi;
- 
- 		cancel_work_sync(&bnapi->cp_ring.dim.work);
-+		bnapi->cp_ring.dim.state = DIM_START_MEASURE;
- 	}
- }
- 
-@@ -17083,6 +17084,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- 	 * scheduled the DIM work after the first cancel.
- 	 */
- 	cancel_work_sync(&cpr->dim.work);
-+	cpr->dim.state = DIM_START_MEASURE;
- 
- 	if (bp->tph_mode) {
- 		/* With the NAPI disabled, nothing else uses the TX rings
--- 
-2.52.0
+v3: regenerated so the patch survives mail transport intact (the v2 copy
+    arrived with the leading space stripped from blank context lines, which
+    is why it did not apply). The base blob is still 124f986 and the change
+    is byte-identical to v2; there is no code change in this revision.
+    Added the discovery/testing information requested by the patchwork bot.
 
+v2: repost of patch 16/17 of the July 2026 series
+
+    https://lists.openwall.net/netdev/2026/07/03/134
+
+    Rebased; no functional change. Reposted with the original author's
+    permission.
+
+On discovery and testing (requested by netdev-bot):
+
+ - How found: manual code inspection of the mv88e6xxx devlink region code
+   while reviewing the July 2026 series. The fix was written by Luke
+   Howard; I helped with the rebase and repost.
+ - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
+   a code-level fix. The mismatch is static: the region is created with
+   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
+   with the same count, while an ATU database can hold num_macs() entries,
+   so a region access beyond the FDB count walks past the allocation.
+ - No stack traces or kernel messages to include.
+
+ drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
+b/drivers/net/dsa/mv88e6xxx/devlink.c
+index 124f986..add1811 100644
+--- a/drivers/net/dsa/mv88e6xxx/devlink.c
++++ b/drivers/net/dsa/mv88e6xxx/devlink.c
+@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
+ 	int fid = -1, err = 0, count = 0;
+
+ 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
+-			     mv88e6xxx_num_databases(chip));
++			     mv88e6xxx_num_macs(chip));
+ 	if (!table)
+ 		return -ENOMEM;
+
+@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
+dsa_switch *ds)
+
+ 		switch (i) {
+ 		case MV88E6XXX_REGION_ATU:
+-			size = mv88e6xxx_num_databases(chip) *
++			size = mv88e6xxx_num_macs(chip) *
+ 				sizeof(struct mv88e6xxx_devlink_atu_entry);
+ 			break;
+ 		case MV88E6XXX_REGION_VTU:
