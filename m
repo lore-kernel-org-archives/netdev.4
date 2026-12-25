@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195229;
-	b=EJkZPPaLjxVhjRoPsIyi+CuBvvjHfVrHtZaNSm7P8GhKpAPG/I9q/TS1sa45aFo6k89q
-	 Pp9483wdsAtXCYkotnUuvTrNV2qSUbW/WUe68JRtC/S6r75a3ET9tppKmalYhUsV7wq0G
-	 KrcxGXLFFlN9Corg8yhRBtn8aU9cbYE9s12qStfOuiobWFJizw2F6IJepPYEMC0uuN1qA
-	 +HA4+mTp0yJhRcXDpcO6PwRdyC+j1mAxJ/MCvHqd4pnDn/kyCrXQKB8Bz9vg4Ni+d82gR
-	 04rRsnV0nDAaBe6A+k62vYgfIznfG1hD4JT1CwuwZoUWRfbWNju6UxyIuxrdTmSLuDg==
+	t=1798195232;
+	b=am7bXHPtWNVMNwxPT6M56jL16MFT8k3TbhN0KlqRgM2JzRNmYj7tG/babGz7qMqxcC7H
+	 xbrH2AkOpNXeW6M/2LPqJW/T1D7vE/CazA60RQBbjvA9wkLVbjCIdV6Pf00hfhNLYy9En
+	 pIz5tZZLpERxXDbR5R4vYa1Q0YQ9oxKdEohUxwPT20/atFV910sSLIyuNtzovaoSa3gor
+	 7r6+Z3JYsiVfJkhrKYroDXlCPmTiC3L1FnxOKSmjwZlV+i5WZ31xOyxiNgBKlBAVCsdto
+	 HeJ4N/22LX58cI9RGNNiHdLXRNpMPRTwJxpCO6uGq0h8sRysX8tQbe+SybuB7fXaGBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195232;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=e8QBOiZjK4fq4SATrbRYwHjtRyCNsm9VZgwixsoajGc=;
-	b=sipE+UxV82/IISEFKXB0PjGGuLB5P1X1BqIOW4p4n2Ofpih8dLcIbqMF9qYMBnygslrR
-	 1IrFOowPIF422xf78KkZl+vPXkGXTMln8L157CfmjLGDi+AT3oB6t/gZxEjGCPhZBLdjC
-	 tMdec+E+7URhtNhSmtlV3UzQbg3BnEjWzX6DaMji4OXL4Z0Bhu/TLCOGdsqmsjEqBM3zT
-	 Kc0koSExflxDsj94pay2WpCwRhYJWybEOxquWnHdTliWI+4VSFr/6+zVg17FgMqg+mgll
-	 QPh5sx/kLeQfvj0UaAHIdth7xCGi7PQX86ecnbRkVC9WfmAPzljPw6M5xoKbn3EfX3w==
+	bh=jXH8g/Cxzu2KWxnS8+md4MMsmW9sJtpjQqmVA0bN3T0=;
+	b=pVeAetsqOXoLnwpqPyMt9GulliUWv0jKpeS5nOyUoU0ILMymGU/rCZZ5idUwDtli/HSi
+	 /w6/hbouA2DcJXfbhpxJFoSjOCsZMhNM1WBfkkWESyP7C9razwn+YjwAcq43aYEIR1sYk
+	 cjXImPTyAMoLPPBX90E6oSL91fMi0HcbaZkVs8P8mO6RlNJgNL8Ko9l2qg8NIjZzR2lI1
+	 o4wpP9lmGtrdBBhbAtxq0PckLRxf/CL8fjkBkM6js75yRn5x52hu/i4b/dTBLcYsmTtix
+	 sxdUECztZjZQzQMxn1ueNznEYazfbMKako9YETzHY0DSKLXMIMjnMIUllOx6KEoUn9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YsDjoSuE;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jTszlA+7;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B821606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 10:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B821606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC76606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 10:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC76606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YsDjoSuE
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jTszlA+7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=e8
-	QBOiZjK4fq4SATrbRYwHjtRyCNsm9VZgwixsoajGc=; b=YsDjoSuEtRWMBYCKcA
-	RQwn47xkc7vK40QOnrdpvFii9IqEA3Mdodb59QcKFxf/qPhLCA/3GUyRyRgumv1d
-	hsjctV3aGmJ8VYZUX0jFffjHXyrK792SFE/RjOCsUdl8uNTU4Klqh0Xv1HewLtqk
-	0pzAGo94SA5M1+zhgRtwIy9R4=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=jX
+	H8g/Cxzu2KWxnS8+md4MMsmW9sJtpjQqmVA0bN3T0=; b=jTszlA+7DisJJ+YCPs
+	dvSyNPe6gGFCMAEC7szDw5aFRqJ7zpik5QWEedP+EPZ8emADIuLSzXKy7YKpm4qN
+	LQn25SuHICCY9bMawAupJBQ/P0YqU2G5qxhdE6x0YjIHWMhJAGs/y0eqP0GwOoiV
+	fZD5ee2ct3/Wsgjsabxc8gOJ4=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wB376LXRy5ruHfCQw--.5990S2;
-	Fri, 25 Dec 2026 18:39:20 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnd67SRy5rJN5UNw--.46989S2;
+	Fri, 25 Dec 2026 18:39:15 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
 To: netdev@vger.kernel.org
 Cc: chunjie.zhu@citrix.com,
@@ -52,10 +52,14 @@ Cc: chunjie.zhu@citrix.com,
 	pabeni@redhat.com,
 	willemb@google.com,
 	horms@kernel.org,
-	xen-devel@lists.xenproject.org
-Subject: [PATCH net v4 1/2] net: bound IPv6 checksum extension-header walks
-Date: Fri, 25 Dec 2026 10:39:19 +0000
-Message-Id: <20261225103919.2552792-1-shawnq1@163.com>
+	xen-devel@lists.xenproject.org,
+	daniel@iogearbox.net,
+	idosch@nvidia.com,
+	justin.iurman@gmail.com,
+	almasrymina@google.com
+Subject: [PATCH net v4 0/2] net: bound IPv6 checksum extension-header walks
+Date: Fri, 25 Dec 2026 10:39:14 +0000
+Message-Id: <20261225103914.2552772-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -67,56 +71,24 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB376LXRy5ruHfCQw--.5990S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF15uF1DZrWxKFWxGryfJFb_yoW8Wr1rpa
-	yUWr97Gr4DuF4fAFZ7Jr4kuw1Fkw4DJw13ZFs3K3WrKF9xKFnYgFW7tF4jyayaqrWrGryr
-	WF1Yvr4F9FyDJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UX18PUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hhufGsuR9hi-gAA3+
+X-CM-TRANSID:QCgvCgDnd67SRy5rJN5UNw--.46989S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Wr4DGw18KrWrZF1fur4rXwb_yoWxKrbEvr
+	yjqrs7X3W8AFW7W3WUWrs0k39rGry5CF9Ykr48Jw1qvayfXr48XFyxAryqvF4kGFZIvr95
+	urWUAayav34j9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU15rcDUUUUU==
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0BNsemsuR9NXqwAA34
 
-A code review found that skb_checksum_setup_ipv6() did not bound its
-extension-header walk. A nonlinear skb with a long chain can cause repeated
-pull-tail work before the packet is rejected.
+Bound skb_checksum_setup_ipv6() to IP6_MAX_EXT_HDRS_CNT and cover the
+boundary with KUnit. Patch 1 keeps the done check in the bottom-of-loop
+guard, so a packet with no extension headers does not increment the count.
+Patch 2 removes the CONFIG_IPV6 guards and checks that a long nonlinear skb
+is rejected without being fully linearized.
 
-Keep the walk within IP6_MAX_EXT_HDRS_CNT. The existing -EPROTO path
-rejects a chain that does not reach a transport header.
+The long test uses a 65,534-byte Ethernet frame: 14 bytes of Ethernet header,
+40 bytes of IPv6 header, 8,184 eight-byte extension headers, and an 8-byte UDP
+header. The checksum helper sees the network-layer skb after Ethernet
+processing.
 
-Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Changes in v4:
-- Keep the done check in the bottom-of-loop guard and remove it from the
-  while condition, as requested in review.
-
-Tested: net/core/skbuff.o built; UML net_core KUnit passed all 33 tests.
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 31ed9d96c2683..3e54db30ffe2c 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6443,6 +6443,7 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
- 	u8 nexthdr;
- 	unsigned int off;
- 	unsigned int len;
-+	int exthdr_cnt = 0;
- 	bool fragment;
- 	bool done;
- 	__sum16 *csum;
-@@ -6459,7 +6460,7 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
- 	nexthdr = ipv6_hdr(skb)->nexthdr;
- 
- 	len = sizeof(struct ipv6hdr) + ntohs(ipv6_hdr(skb)->payload_len);
--	while (off <= len && !done) {
-+	while (off <= len) {
- 		switch (nexthdr) {
- 		case IPPROTO_DSTOPTS:
- 		case IPPROTO_HOPOPTS:
-@@ -6519,6 +6520,8 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
- 			done = true;
- 			break;
- 		}
-+		if (done || unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-+			break;
- 	}
- 
- 	err = -EPROTO;
+Tested: UML net_core KUnit passed all 33 tests, including the exact-limit,
+one-over-limit, and long-nonlinear cases.
 
