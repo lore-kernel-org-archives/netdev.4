@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185866;
-	b=KgL5xhrFRqIui8Ls+vOszdty/Kzpocl2x63Gnsql4vG1V0NxNok6iDDtGIDFwr0cCUXg
-	 tq3U0sE8QiRu2koq1HMUYE0eWhSH/182vr0Ns8V+9fZbe8FDmsXzr7VR3y8uEUFcWOWOg
-	 jiFbeoj1rNv6uzrxYAQwQuEWjYgDbhy1ofgx/B64UUqxVfCPOPRWvXT+r8x+VkPqstSFx
-	 EgME5ujS7VsjvCgbg+4b3gTCqdPL3oRs+n59aUmqysG3XZi6oDchYD8HvvLOwpcuZQggA
-	 Lc6C3ZKXaBA1Hcdzdoth7MSLU0bR320ztE7lwwkQSrvVXgaVQLr53Mz0yUzNJBKdwEA==
+	t=1798186477;
+	b=hwA8Efv7XCQLuGjnMLUs9tp++S1CUS1GY98MxU4OX4suQuhaPTCzqo3XYVd4t0cIfRQw
+	 mrjoQBFg15MxByTD5THf+PQ59mD18O+ZhzR5jdt0ifDH4ehkV0CCWmR4O8SFXTW5nMRQr
+	 Xh1RpSoHbr74IOOnBdqoFsE1lLePciZQIClYbcyHc9B93S7NPFDcLOC4WYNk6gA7SpCMj
+	 ZZY92SpFORVgniuxo2OkM28sCRCUFar0Zkpjp6VVsi1s/cBBywVz3JkCviZoUvyedGN6b
+	 E/a4TjXFjJy9ocT351EVrqU4ls1dym+NBeybw2YBG54gC/V6Lmfu5JjqOFNhylZbutw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Mxh6NgBpzb99ogLpouhnJjOf3tjroOqN7nhezjci7gA=;
-	b=NUU8u0vBZC+83Tc2L2PFTRLdxlswrrVRcig23qUb4q0zAPKmO8F8gONDjggxfLWHJTOh
-	 f8OTkV5w70CIU7A+N3k7wk6kuOsCxL0Uj8404Ds0DO7O//n53LQXOzaXW9CI/XAbr6HFF
-	 x8u/wfu1yMgLLoM8Bpsq9lJ3Hj+Jw3/1sgJM1a7tk0CK62RpciT3fQW3q5m4//DPDPKtF
-	 lVcG5WA0lW705frR6nX9uP4ThnsAcpsADexeVCoqLk3cy26uwOW4Do0MS2t3RxtJoxCDo
-	 tTE7UktgJnLFx8hEjiJn3Rn7lpUIPPq2pDo8mDR/EpZ6fmHb+qMze7NgsJ9BU4qtpZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186477;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=vrj0LuhrUwjiibkCPzDRx33H17yjxAlNXAKyUQk6JJ4=;
+	b=Mevoxd4gc0OehR+8OwiZPE1XYVNa/DutpO3RQg9vFvmMmcID5OcIJ2FJm8Flyv1tkAfA
+	 f02flGPEsdO2Dh4pTaAkn0t/8Z7I8zkacAO3p/ImqZCRMKLo7zA8ZcU7Fwqck67mjJa/A
+	 sVR/UtJwIxAbF+HacvsZyJarJloWiSJPVJsA0PR3eVBT5gf9gw+cQWQKO1pxVvwFqZaiW
+	 IEoAtC6cuGVKnxQbGGqTaAub4krfc9dlRy1MN2ScArJugskWovIvthTN3y+n7y0FaTWwh
+	 8SqTRWi7RJ0z976Qn8NtGfYOSEKd90ewZxEn3Qq4eRdaK3WoEHnz5joAGd4F6xEX5eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zUHNZBH0;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA44606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 08:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA44606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zUHNZBH0
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bbd5501dd9so1255812a91.0
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 00:04:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798185866; x=1798790666; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mxh6NgBpzb99ogLpouhnJjOf3tjroOqN7nhezjci7gA=;
-        b=zUHNZBH03OPDCFYpsAzj94QKFBCW7aXcWtlNge3lrnA47I9joS3HAqHPABuH8ZzIsU
-         jeInf3bcyjf/4kYcv1cPmAtWYtbrGx4+eJuBnLR7XJn4IzMvNW+biyTTeL90xI2lXaqL
-         QawNI7s81Jd3n6C7YlZYdhIctzRCvF2luLQ4fmzZ1PHbkAx8xA28QmFPU2jILmYNq8xI
-         vC1GvnCyI4crRW+QhfnOWL5wlVs6c7TlNg0RbwBqPfeR3P0vrftRSTrcTg8ZpjXohSb3
-         SK2y+02HO9vq8XGfYHUlYDk0SuHibPPLKiRD6V3WJtZnb35jKdBaw+mtgCeHoGCzSUhV
-         IlpQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A39606A320
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 08:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A39606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-58b2e1bbb7aso957748b6e.1
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 00:14:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798185866; x=1798790666;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Mxh6NgBpzb99ogLpouhnJjOf3tjroOqN7nhezjci7gA=;
-        b=KhorbkdY6RlOAkGYjYNrfYc2ZV8eYNBOg0p8aPFZrHGTFvs2xtgnOE6HGFw9Ui5STa
-         7ZZQNHrtIqezuvxk3uRL9RV134hr/WuEKXRur8zcf9SFkYuWjs2SuutMF2F7BMXJ680a
-         ttB029vMWDg2qNi1jq71+LaZiJBM0chXrl8dgt8fKGzfJbeMxUCw+2WdPXiSdo/awxzc
-         mTb/mQzeroB1xzU9bh54cyWCGLE6BPe3A1s34Lk2SavG9ag8rL6JmGOLCPYbLvRI+l9z
-         w7p02RhOD4shwB9dmceKZbiHSKHdp9GxL9dqrviVU7jD5O/glvIIZcywd0xewUQ0YEBg
-         ox0g==
-X-Forwarded-Encrypted: i=1; AL+hErFml7dJHU0WK2Kw/+ijebMGGs2YMV+pjpf+ypEGMfkuFqQL0qVlD0AcVxKwO/ko38pFLuha7lg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXsv8FHvL+YFI9TQou2kMtn3+so66n5l6g75N3Cr2IWzQJlzfM
-	BZKb/Bkup3v25e/vVNn6Ue/9zvTjv1hlz7DlOR7kZ1K+aRaQ72H0sbE=
-X-Gm-Gg: AZFdTZePPnzpGGGlAZ2xsKGPYUjKQJp5YfkdHJ0F1tEswHROSE3mhgPZuK3bdXpvXjn
-	7tuhkiyQGuXoecKSy6tTXMz9ArRElvYaCdfxibO0maIRfJeGCgY3yry1m+lMwfrYRGJ6AUUMqRq
-	9Nn9rOvlRWf3ddSTVcyYJe/KcobBS+jzhfcRhiszpfPs0ZSQnEFThJC4hatBm4FSDTEKcLRGrcA
-	byskjSVZS9/X+hcL7GuGLD3HkeyXDTn13BUH/mHEOSYwIUPmykD9VQrRfukHu457WYpIXIvd8L7
-	ZIYBtfWz1H5zn0b0d8cSnpK+C13mduPf/O2jvEp4GbMpHx8YZPWZbejW2tSOytoNQioE9pHEVZf
-	HnVp+m8LkM5VUIvTnTB9wUCowAUG1yFVhgXYaAJKDM0IwgFMB8HMZP4RFSmDq5gk5+FMpnk4gNo
-	23j962S4Gp1X7JxPJLHURaVL0ZbcLZEMxMZWTlqrvvcEbF2kaFIxHC7hbqeBqLYOEcP+PU20V+C
-	BSCrf4jxHqiO0Ba4JDZyKKs0D9gUXdXx8D4/K1Jz/hGR4UBvmKZd5ISSnSMNGhb9DPiEt40BzZd
-	aQB+HOt84MoT/YJFHFH8qZoi4GNv4Vrb9CKK8/5pevjPpgZcOG+Q7XYDWR+c5f4FjSKB4ItXyO+
-	J/YNQJM+MMjQZ
-X-Received: by 2002:a17:90a:281:b0:3bb:f0e9:7b70 with SMTP id 98e67ed59e1d1-3bbf0e97f6amr3879416a91.25.1798185865544;
-        Fri, 25 Dec 2026 00:04:25 -0800 (PST)
-Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm31338064a91.16.2026.12.25.00.04.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 00:04:24 -0800 (PST)
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: limit recursion in esp4_gso_segment() and esp6_gso_segment()
-Date: Fri, 25 Dec 2026 17:04:19 +0900
-Message-ID: <20261225080419.201388-1-malhyuk97@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1798186476; x=1798791276;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vrj0LuhrUwjiibkCPzDRx33H17yjxAlNXAKyUQk6JJ4=;
+        b=ltoLpc5rZyAdbDLKaiiSI/NkccxzAMSNCgoozJ+b/DaQ/jSZKBQhXL1Wjt1NU5/ay9
+         uF0TvGuu5GXd1PvZfdtwJZULLajNMIPcxyT5giPpezQyANJHXZSjP0pEINqz8wHcNVQM
+         gRkuA77zODEgptzefDNoGJOsYXhgKFvq3h61I86ve3r/lCfB5oiwLUN0SR5GwZUsyiH4
+         cdeBfKWixlqlN8l5i18BjOU6k6awCBl5Ac73pYof4fai61IQHAihvKJF8n0cHrLzGeZT
+         D4q22eDBixa1ptTR0V6VGOVif4nhyYzh/cZHd7X6M9DGuCccfwKyKrrhkzi7fJ68aGJv
+         PcTA==
+X-Forwarded-Encrypted: i=1; AL+hErH92651M3QjbffJjIC9HfyFK9NnenCkc5/eUhY3KmnZCZzXsc0p5huovsjUUIutnDNHQ7QyqXg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxlPyhwKs7OM3V8XgxKzfbDRvFmbjyncigcvo6f3gAvaf5q4tl
+	JCmQ3z+4GdOyIY18IZB3zqH3/FEhjJ32HaI6Io5q6fjRfO36vL2DxYmeTd5kPWReXDKLDr7afcl
+	2WeGlbBM6fTjsp0/bDGx9pg2zm3PFZTwIzNirLsBKd0jY8vfUCuGZSw8ubh4=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,93 +58,390 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:4704:b0:57e:6f22:6430 with SMTP id
+ 5614622812f47-589a04966a1mr10668281b6e.3.1798186476014; Fri, 25 Dec 2026
+ 00:14:36 -0800 (PST)
+Date: Fri, 25 Dec 2026 00:14:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2e25eb.53970c4d.2a0f3.0024.GAE@google.com>
+Subject: [syzbot] [kernfs?] possible deadlock in kernfs_init_inode
+From: syzbot <syzbot+db44b1fc3d390a493475@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, driver-core@lists.linux.dev, edumazet@google.com, 
+	gregkh@linuxfoundation.org, kartikey406@gmail.com, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The transport and BEET mode handlers pass the packet to the GSO handler of
-the inner protocol. If that protocol is ESP again, esp4_gso_segment() calls
-itself. A GSO packet whose payload is a row of 8-byte ESP headers with the
-right SPI recurses once per header, and nothing limits the depth:
+Hello,
 
-  BUG: IRQ stack guard page was hit at ffffb019400f4ff8 (stack is ffffb019400f5000..ffffb019400f9000)
-  CPU: 1 UID: 1000 PID: 63 Comm: exploit Not tainted 7.4.0 #1 PREEMPT(lazy)
-  RIP: 0010:esp4_gso_segment+0xa/0x550
-  Kernel panic - not syncing: Fatal exception in interrupt
+syzbot found the following issue on:
 
-An unprivileged user can trigger this from a new user and network namespace
-by sending such a packet with a packet socket (PACKET_VNET_HDR) towards a
-BEET mode SA. My reproducer also routes it through an SRv6 encap and decap
-first, because otherwise qdisc_pkt_len_segs_init() drops it.
+HEAD commit:    1cc7d0da57c1 bnx2x: fix SGE page leak on 4K page systems
+git tree:       net
+console output: https://syzkaller.appspot.com/x/log.txt?x=1731e365580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3f83448d85e38917
+dashboard link: https://syzkaller.appspot.com/bug?extid=db44b1fc3d390a493475
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-IP-in-IP and NSH had the same problem. Use the limit that commit
-006c8b834aed ("net: gso: limit recursive IP-in-IP segmentation") added for
-them.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-On commit 19ccdec18fd3 my reproducer panics the kernel in 2 of 2 runs. With
-this patch the packets are dropped and packets without nested ESP headers
-are still segmented. I only tested the IPv4 side, esp6 has the same code.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/4061c33624ac/disk-1cc7d0da.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/07dad7fc131b/vmlinux-1cc7d0da.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/58fdd2df5b2d/bzImage-1cc7d0da.xz
 
-Found with an LLM-assisted code audit.
+The issue was bisected by AI to:
 
-Fixes: 7862b4058b9f ("esp: Add gso handlers for esp4 and esp6")
-Cc: stable@vger.kernel.org
-Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+commit 9280e6edf65662b6aafc8b704ad065b54c08b519
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
+Date:   Sun Jun 21 23:52:55 2026 +0000
+
+    nbd: don't warn when reclassifying a busy socket lock
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=75966c4d-cc78-49f6-9409-07ce38f8e57c
+
+AI-generated root cause summary:
+A circular locking dependency exists between kernfs_rwsem, kernfs_iattr_rwsem,
+fs_reclaim, block/NBD locks, TCP socket lock (sk_lock-AF_INET6), and CPU hotplug
+locks. Specifically, kernfs_iop_lookup() holds root->kernfs_rwsem (read) and
+calls kernfs_get_inode_locked() -> kernfs_init_inode(), which acquires
+root->kernfs_iattr_rwsem (read), while kernfs_iop_setattr() (and
+kernfs_setattr()) hold root->kernfs_iattr_rwsem (write) across
+__kernfs_iattrs(), which allocates via kmem_cache_zalloc(..., GFP_KERNEL) and
+enters fs_reclaim despite __kernfs_iattrs() already being safe to invoke without
+kernfs_iattr_rwsem. This transitively nests fs_reclaim under kernfs_rwsem,
+violating kernfs's own documented rule against reclaimable allocations under
+kernfs_rwsem and closing a cycle back to kernfs_rwsem through NBD block/freeze
+locking, sk_lock-AF_INET6 (TCP_MD5SIG static_branch_inc -> cpus_read_lock), and
+CPU hotplug sysfs registration (cpuhp_state_mutex -> kernfs_add_one).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=db44b1fc3d390a493475
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+db44b1fc3d390a493475@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.4.3754/20759 is trying to acquire lock:
+ffff88807e31d210 (&root->kernfs_iattr_rwsem){++++}-{4:4}, at: class_rwsem_read_constructor include/linux/rwsem.h:259 [inline]
+ffff88807e31d210 (&root->kernfs_iattr_rwsem){++++}-{4:4}, at: kernfs_init_inode+0x125/0x620 fs/kernfs/inode.c:329
+
+but task is already holding lock:
+ffff88807e31d180 (&root->kernfs_rwsem){++++}-{4:4}, at: kernfs_iop_lookup+0x8a/0x360 fs/kernfs/dir.c:1257
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #10 (&root->kernfs_rwsem){++++}-{4:4}:
+       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
+       kernfs_add_one+0x41/0x4b0 fs/kernfs/dir.c:838
+       kernfs_create_dir_ns+0x1a1/0x230 fs/kernfs/dir.c:1139
+       internal_create_group+0x440/0x1180 fs/sysfs/group.c:176
+       cpuhp_invoke_callback+0x434/0x810 kernel/cpu.c:194
+       cpuhp_issue_call+0x3f0/0x750 kernel/cpu.c:-1
+       __cpuhp_setup_state_cpuslocked+0x3f4/0x6f0 kernel/cpu.c:2506
+       __cpuhp_setup_state+0x3f/0x60 kernel/cpu.c:2535
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #9 (cpuhp_state_mutex){+.+.}-{4:4}:
+
+-> #8 (cpu_hotplug_lock){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
+       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
+       cpus_read_batch_lock kernel/jump_label.c:190 [inline]
+       class_cpus_read_batch_lock_constructor kernel/jump_label.c:203 [inline]
+       static_key_slow_inc+0x2d/0x70 kernel/jump_label.c:276
+       tcp_md5_do_add+0x1d4/0x390 net/ipv4/tcp_ipv4.c:1451
+       tcp_v6_parse_md5_keys+0x550/0x670 net/ipv6/tcp_ipv6.c:-1
+       do_tcp_setsockopt+0x123c/0x1f70 net/ipv4/tcp.c:4136
+       do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2397
+       __sys_setsockopt net/socket.c:2422 [inline]
+       __do_sys_setsockopt net/socket.c:2428 [inline]
+       __se_sys_setsockopt net/socket.c:2425 [inline]
+       __x64_sys_setsockopt+0x154/0x1b0 net/socket.c:2425
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #7 (sk_lock-AF_INET6){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x100 net/core/sock.c:3927
+       lock_sock include/net/sock.h:1743 [inline]
+       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
+       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
+       sock_shutdown+0x15e/0x260 drivers/block/nbd.c:420
+       nbd_clear_sock+0x24/0x170 drivers/block/nbd.c:1464
+       nbd_config_put+0x477/0x7e0 drivers/block/nbd.c:1493
+       nbd_genl_connect+0x19b8/0x1cd0 drivers/block/nbd.c:2320
+       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1116
+       genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1211
+       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
+       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+       netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
+       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
+       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+       __sock_sendmsg net/socket.c:816 [inline]
+       ____sys_sendmsg+0x49f/0x790 net/socket.c:2711
+       ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2768
+       __sys_sendmsg net/socket.c:2800 [inline]
+       __do_sys_sendmsg net/socket.c:2805 [inline]
+       __se_sys_sendmsg net/socket.c:2803 [inline]
+       __x64_sys_sendmsg+0x1c4/0x290 net/socket.c:2803
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (&nsock->tx_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0xa3c/0x1960 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3522 [inline]
+       process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
+       kthread+0x38c/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #5 (&cmd->lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
+       blk_mq_dispatch_rq_list+0xa3c/0x1960 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3522 [inline]
+       process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
+       kthread+0x38c/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #4 (set->srcu){.+.+}-{0:0}:
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1686
+       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
+       elevator_change+0x2fa/0x480 block/elevator.c:681
+       elevator_set_default+0x375/0x440 block/elevator.c:754
+       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
+       __add_disk+0x6b8/0xdb0 block/genhd.c:531
+       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (&q->elevator_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       elevator_change+0x1af/0x480 block/elevator.c:679
+       elevator_set_none+0xb5/0x140 block/elevator.c:769
+       blk_mq_elv_switch_none block/blk-mq.c:5171 [inline]
+       __blk_mq_update_nr_hw_queues block/blk-mq.c:5216 [inline]
+       blk_mq_update_nr_hw_queues+0x60b/0x1b70 block/blk-mq.c:5284
+       nbd_start_device+0x189/0xb30 drivers/block/nbd.c:1531
+       nbd_genl_connect+0x167d/0x1cd0 drivers/block/nbd.c:2311
+       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1116
+       genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1211
+       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
+       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+       netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
+       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
+       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+       __sock_sendmsg net/socket.c:816 [inline]
+       ____sys_sendmsg+0x49f/0x790 net/socket.c:2711
+       ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2768
+       __sys_sendmsg net/socket.c:2800 [inline]
+       __do_sys_sendmsg net/socket.c:2805 [inline]
+       __se_sys_sendmsg net/socket.c:2803 [inline]
+       __x64_sys_sendmsg+0x1c4/0x290 net/socket.c:2803
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&q->q_usage_counter(io)#49){++++}-{0:0}:
+       blk_alloc_queue+0x544/0x690 block/blk-core.c:503
+       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
+       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
+       nbd_dev_add+0x494/0xb60 drivers/block/nbd.c:1997
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #1 (fs_reclaim){+.+.}-{0:0}:
+       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
+       might_alloc include/linux/sched/mm.h:289 [inline]
+       slab_pre_alloc_hook mm/slub.c:4673 [inline]
+       slab_alloc_node mm/slub.c:5011 [inline]
+       kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
+       __kernfs_iattrs+0xe1/0x520 fs/kernfs/inode.c:52
+       kernfs_iattrs fs/kernfs/inode.c:88 [inline]
+       __kernfs_setattr+0x4a/0x400 fs/kernfs/inode.c:101
+       kernfs_iop_setattr+0x3c9/0x5e0 fs/kernfs/inode.c:201
+       notify_change+0xd76/0x10a0 fs/attr.c:560
+       do_truncate+0x1c2/0x250 fs/open.c:68
+       handle_truncate fs/namei.c:4410 [inline]
+       do_open fs/namei.c:4977 [inline]
+       path_openat+0x18f3/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&root->kernfs_iattr_rwsem){++++}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
+       class_rwsem_read_constructor include/linux/rwsem.h:259 [inline]
+       kernfs_init_inode+0x125/0x620 fs/kernfs/inode.c:329
+       kernfs_get_inode_locked+0x1c9/0x210 fs/kernfs/inode.c:426
+       kernfs_iop_lookup+0x255/0x360 fs/kernfs/dir.c:1273
+       finish_lookup fs/namei.c:1941 [inline]
+       lookup_open+0x816/0x16e0 fs/namei.c:4660
+       open_last_lookups fs/namei.c:4896 [inline]
+       path_openat+0x7a5/0x20e0 fs/namei.c:5135
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &root->kernfs_iattr_rwsem --> cpuhp_state_mutex --> &root->kernfs_rwsem
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(&root->kernfs_rwsem);
+                               lock(cpuhp_state_mutex);
+                               lock(&root->kernfs_rwsem);
+  rlock(&root->kernfs_iattr_rwsem);
+
+ *** DEADLOCK ***
+
+locks held by syz.4.3754/20759: 3, on CPU#1:
+ #0: ffff888078f7c600 (&type->i_mutex_dir_key#7/1){++++}-{4:4}, at: inode_lock_shared_nested include/linux/fs.h:1081 [inline]
+ #0: ffff888078f7c600 (&type->i_mutex_dir_key#7/1){++++}-{4:4}, at: lookup_open+0x232/0x16e0 fs/namei.c:4591
+ #1: ffff888076415b00 (DCACHE_PAR_LOOKUP#8){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #1: ffff888076415b00 (DCACHE_PAR_LOOKUP#8){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #1: ffff888076415b00 (DCACHE_PAR_LOOKUP#8){+.+.}-{0:0}, at: __d_alloc_parallel+0x3e1/0x1740 fs/dcache.c:3040
+ #2: ffff88807e31d180 (&root->kernfs_rwsem){++++}-{4:4}, at: kernfs_iop_lookup+0x8a/0x360 fs/kernfs/dir.c:1257
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 20759 Comm: syz.4.3754 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ down_read+0x45/0x320 kernel/locking/rwsem.c:1584
+ class_rwsem_read_constructor include/linux/rwsem.h:259 [inline]
+ kernfs_init_inode+0x125/0x620 fs/kernfs/inode.c:329
+ kernfs_get_inode_locked+0x1c9/0x210 fs/kernfs/inode.c:426
+ kernfs_iop_lookup+0x255/0x360 fs/kernfs/dir.c:1273
+ finish_lookup fs/namei.c:1941 [inline]
+ lookup_open+0x816/0x16e0 fs/namei.c:4660
+ open_last_lookups fs/namei.c:4896 [inline]
+ path_openat+0x7a5/0x20e0 fs/namei.c:5135
+ do_file_open+0x23e/0x4a0 fs/namei.c:5167
+ do_sys_openat2+0x115/0x200 fs/open.c:1501
+ do_sys_open fs/open.c:1507 [inline]
+ __do_sys_openat fs/open.c:1523 [inline]
+ __se_sys_openat fs/open.c:1518 [inline]
+ __x64_sys_openat+0x138/0x170 fs/open.c:1518
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f8eac3a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f8ead27f028 EFLAGS: 00000246 ORIG_RAX: 0000000000000101
+RAX: ffffffffffffffda RBX: 00007f8eac635fa0 RCX: 00007f8eac3a9c99
+RDX: 0000000000000000 RSI: 0000200000000580 RDI: 0000000000000006
+RBP: 00007f8eac43d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f8eac636038 R14: 00007f8eac635fa0 R15: 00007fffca93b078
+ </TASK>
+
+
 ---
-v2 and v3 of the IP-in-IP series also covered ESP. That part was dropped
-when the series was reduced to the two IP handlers:
-https://lore.kernel.org/all/43510074c063f57e5738ecc55057e7fbbcdb1fbc.1789802623.git.zihanx@nebusec.ai/
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-The reproducer is available privately.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
- net/ipv4/esp4_offload.c | 5 +++++
- net/ipv6/esp6_offload.c | 5 +++++
- 2 files changed, 10 insertions(+)
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
-index 2309468..261c599 100644
---- a/net/ipv4/esp4_offload.c
-+++ b/net/ipv4/esp4_offload.c
-@@ -19,6 +19,7 @@
- #include <net/gro.h>
- #include <net/gso.h>
- #include <net/ip.h>
-+#include <net/ip_tunnels.h>
- #include <net/xfrm.h>
- #include <net/esp.h>
- #include <linux/scatterlist.h>
-@@ -220,6 +221,10 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
- 	if (!(skb_shinfo(skb)->gso_type & SKB_GSO_ESP))
- 		return ERR_PTR(-EINVAL);
- 
-+	/* The inner protocol can be ESP again. */
-+	if (unlikely(gso_recursion_inc_test(skb, IP_TUNNEL_RECURSION_LIMIT)))
-+		return ERR_PTR(-EINVAL);
-+
- 	sp = skb_sec_path(skb);
- 	x = sp->xvec[sp->len - 1];
- 	aead = x->data;
-diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
-index ca947cb..b37d0e6 100644
---- a/net/ipv6/esp6_offload.c
-+++ b/net/ipv6/esp6_offload.c
-@@ -19,6 +19,7 @@
- #include <net/gro.h>
- #include <net/gso.h>
- #include <net/ip.h>
-+#include <net/ip_tunnels.h>
- #include <net/xfrm.h>
- #include <net/esp.h>
- #include <linux/scatterlist.h>
-@@ -260,6 +261,10 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
- 	if (!(skb_shinfo(skb)->gso_type & SKB_GSO_ESP))
- 		return ERR_PTR(-EINVAL);
- 
-+	/* The inner protocol can be ESP again. */
-+	if (unlikely(gso_recursion_inc_test(skb, IP_TUNNEL_RECURSION_LIMIT)))
-+		return ERR_PTR(-EINVAL);
-+
- 	sp = skb_sec_path(skb);
- 	x = sp->xvec[sp->len - 1];
- 	aead = x->data;
--- 
-2.43.0
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
