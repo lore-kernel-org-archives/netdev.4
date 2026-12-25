@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188676;
-	b=jKEGV8cTiQ/tKU2qCqDqVlIhxCBo/dYJLcTbes6D4v38vWppxvF1ayavUya/RkkA0vJd
-	 zwfAOLO0+hR61Go2U0EQIPFD5jfgZptSGcySGx41PKJyeNTxad1OZ+uCZMdeI6hxkB534
-	 Jvc5wNlKWafg6pGSi2Tz6nfqEmXFhpSbyhrithD3rwlvdpVMOnYcppfms68VxfQpw9CG9
-	 nvY5L+KpYY+XkNZe+vLurE9Nn/CpkIHaYYa62t8n+1IS6ItEiNtzfEaUk4H7sIKXxT2oz
-	 tG1zI5BIT8Qy3g2MvQHYhxgwCE5xwZQnx40gneyjSqdJiat4nVAxn39qPiLT0HHMiHg==
+	t=1798189042;
+	b=qTnJ3YliB59BI9Aj1DhA0Jk73o1KQwNqPxsF9mJh9oJqJmyCHLev3G02eD0wm21akq4M
+	 7C2FlsJbHX2+HsjzH/e1HEUoDo2p8U0KsGmcupVyEoiDnE+oDsUNj5CO+oE/iaSj9wj9h
+	 UtdX3ADwWryBbhmdUVCLPKgnk4yk0EmPipTTlG1Uiy3RwWBRbpBFiGxBxSU1WUQTA3Io3
+	 oTX1DkeNEJ1Io8FBUsOJcq30NuYs+YqiSDGu8zvRciIDB8Hk4xGWx3nAWYj1ai1PeWpYS
+	 im1XNoZ86C0xAg690IU3urjl66yZOwMh9SzyRYO4mQ+00ePlXOMGDT8j+9drrTn15JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189042;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=r4gP3lbjcq4zMrrNc6H+xiM3k0eYgDwdWHkl6d2EIsk=;
-	b=Z9crVs/gKcroE0tLLTpI0mNPJ3eYLwkFmz1lHvYS/njYozJoUXLWxcM1o4u+U1RaloKO
-	 /Rx160cYs5ee5p5IOZpgSDkhnaTHwIWiOmV1dhRWkMQSWZ/S6w6d6/cS+SWNhU01oBiQS
-	 pLVdQTnqqEbJFj3STDEpbLZ/6usw62CsIEuRyhV/xuK0947owPEa30tbDC/T3FCzQkKbF
-	 HXVUzqszlD0hb0tWRYZMjrURfQFqFwjVAXct4KfR0qLeTNidNzfzwjU1j8FKSc6jzGogl
-	 CCLDFPUO6uh9+hPitb57dthRVRbyrAxkZM4wNg3tyuLwOilZVkWKjGpGxcWkrOXxETA==
+	bh=sNFd1fifsZ6toaZApVMTvVIkaQGP+BEWvv3yTg7Hnik=;
+	b=wDIxX0zLb1ViN1tm+v+Xa0QVFeYQJzU8nb1RtRzzwhhFhu/0ZMkdFOqow5ixI+wM2w7R
+	 lh66wCXHXRokRNc6hU1vG2LXTPpYBW9TaA/H37iPcpdI+P3Ob4byxI/WmUeRzoYuEAO3y
+	 RLNcsC3Ruofwlf+n4g5qZ7cCziI1/nufj0pH3GTTLo+9ttOxxrA2REpSi/S/Fq794PRiN
+	 bFLlpxlmCtZlPr6h7yRacX64z15L5LxmK3eeXDRHeoUanTtUAFyPd1LZ2ErXxvZQPTH9x
+	 jJ06ua/SUdEfaTwrOXNMbrvLlFfGdvakRTr22efkl6FnpsFF6VX6zaviNrll1FyLZvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEjNJQnS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ah582inu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B93606A33E;
-	Fri, 25 Dec 2026 08:51:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C54606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 08:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEjNJQnS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7301F000DC;
-	Fri, 25 Dec 2026 08:51:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ah582inu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3EBA1F000DA;
+	Fri, 25 Dec 2026 08:57:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188675;
-	bh=r4gP3lbjcq4zMrrNc6H+xiM3k0eYgDwdWHkl6d2EIsk=;
+	s=k20260515; t=1798189042;
+	bh=sNFd1fifsZ6toaZApVMTvVIkaQGP+BEWvv3yTg7Hnik=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BEjNJQnSubfWOl2tBHTfYXbN0NpkMXBIgGrg/aJcYr00A1ZLph3WicjtFsbnkD9aE
-	 iNLDY9gAJF9BdUpsAvTeBRpBBXCnJDyLyzwtZLHKykEWg4crDT8x7QM17qoYkXLrtH
-	 rRBx2rW2xk2SLz3xYJz7zjlusYsQZOzosNQ+28MzdGQUhsAAvTEOQ6qns+e8LRjHgE
-	 6xdYRT26dmDM/J09iLREbu0Qacw9mouow/7NZ4xUktOYkMaY78Kr3Ir1B+mB+y213D
-	 1DOu+mjubGJbSnZr1he4W20v5BEoanO8N4ImT9JcUMPm5LAGBeMTSuT1D4ioc3ELha
-	 4oKxSN3ghojQQ==
-Subject: Re: [PATCH net v3 3/3] net: usb: usbnet: terminate URBs and drain
- work before unbind on disconnect
+	b=Ah582inuhrZyQxv3C3z/jbuP8neBI+FGtY4WmlMXnXpJ0vKpJ7VfLfxGsua6qmA7V
+	 7ejpVXLrPLdQDilrjlpjF0ijN3kGJS6obRQUuW2qBDlnPKR32KIXsk6olVeiDnxT/T
+	 4VDVoEpv2rCMQk2dGv1Ish1ELIXCqkLrqpAAKSN5a89DnaYXOKeecqiqFhKLOOlnqQ
+	 HWFGvVVSKKy5+B+3TUUR1nd9nFT3OzACZImfTkQZ60DUFPdSJtoArskq9P80pbAXXG
+	 BzNV1hWGDL0Ax8p3xbcg3EB/EExOVFo0+Z4YM/hxa06nAez+AWpg9G67AxL1HcFyt0
+	 dAm3M7zbr70LQ==
+Subject: Re: [PATCH net v2] tipc: reject message whose source address is local
+ node's address in tipc_rcv()
 From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: oneukum@suse.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- gregkh@linuxfoundation.org, simon.schippers@tu-dortmund.de,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 08:51:14 +0000
-Message-ID: <179818867462.179043.1742656349045314313@kernel.org>
-In-Reply-To: <20261222084816.1993819-4-shunsheng1218@gmail.com>
-References: <20261222084816.1993819-4-shunsheng1218@gmail.com>
-X-sashiko-severity: Low
+To: tung.quang.nguyen@est.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
+ tipc-discussion@lists.sourceforge.net, willemb@google.com
+Date: Fri, 25 Dec 2026 08:57:21 +0000
+Message-ID: <179818904134.179043.17528316271390632396@kernel.org>
+In-Reply-To: <20261224083237.165750-1-tung.quang.nguyen@est.tech>
+References: <20261224083237.165750-1-tung.quang.nguyen@est.tech>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,203 +64,263 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 (1) · Medium: 2 · Low: 1
 
-- [Low] The commit message describes a race that the current code cannot
-  hit.
-- [Low] The commit message gives the wrong mechanism for the new rtnl
-  block in usbnet_disconnect() (lines 1728-1733).
-- [Low] One stable-tagged commit bundles three separate teardown changes,
-  each with its own root cause: - the dev->done kick in…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new source checks in tipc_rcv() and tipc_node_bc_rcv()
+  (net/tipc/node.c) look only at the outer TIPC header, so the use-…
+- [Medium] The rerouted-message exemption in tipc_rcv()
+  (net/tipc/node.c:2155-2158) is too broad.
+- [Medium] The new check in tipc_rcv() and tipc_node_bc_rcv() compares
+  msg_orignode() with tn->node_addr once, at arrival.
+- [Low] The commit message does not match the code in tipc_rcv()
+  (net/tipc/node.c).
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  tipc_link_input() (net/tipc/link.c) leaks skbs that a remote peer can…
 
 --
 
-net: usb: usbnet: terminate URBs and drain work before unbind on disconnect
+tipc: reject message whose source address is local node's address in tipc_rcv()
 
-This patch reworks usbnet teardown on disconnect. usbnet_terminate_urbs()
-now kicks bh_work when dev->done is non-empty, and usbnet_stop() terminates
-URBs for FLAG_AVOID_UNLINK_URBS drivers when the device is going away.
-usbnet_disconnect() now detaches and unregisters under RTNL, kills the
-interrupt URB before ->unbind(), and cancels the timer and work items both
-before and after ->unbind().
+This commit makes tipc_rcv() and tipc_node_bc_rcv() discard messages whose
+originating node is the local node or zero. The unicast path exempts named
+data messages that carry a non-zero reroute count. Checking the source of
+inner messages in bundles, fragments and tunnel messages is deferred to
+separate patches.
 
-> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index 8b862e991301b..406d873288ad7 100644
-> --- a/drivers/net/usb/usbnet.c
-> +++ b/drivers/net/usb/usbnet.c
+> Reject invalid source addresses in tipc_rcv() and its broadcast
+> message handler, tipc_node_bc_rcv(), by discarding messages whose
+> source address belongs to the local node or is zero before they reach
+> the link layer.
+
+[Severity: Low]
+This isn't a bug, but does this paragraph match the code in tipc_rcv() in
+net/tipc/node.c?
+
+The code lets one class of these messages through to the link layer:
+
+	if (msg_isdata(hdr) && msg_named(hdr) &&
+	    !msg_errcode(hdr) && msg_reroute_cnt(hdr))
+		goto dest_check;
+
+The exemption is only mentioned in the v2 notes below the --- line, which are
+not part of the commit.
+
+It is needed because tipc_msg_lookup_dest() on a peer can reroute a named
+message back to its origin, leaving orignode unchanged:
+
+net/tipc/msg.c:tipc_msg_lookup_dest() {
+	...
+	msg_incr_reroute_cnt(msg);
+	if (sk.node != self)
+		msg_set_prevnode(msg, self);
+	...
+}
+
+Could the changelog describe the exemption, the reroute case that requires it,
+and the fact that it relies on header bits set by the sender?
+
+> diff --git a/net/tipc/node.c b/net/tipc/node.c
+> index d066fd95c2a35..7ab29d211e4f9 100644
+> --- a/net/tipc/node.c
+> +++ b/net/tipc/node.c
+> @@ -1890,6 +1890,14 @@ static void tipc_node_bc_rcv(struct net *net, struct sk_buff *skb, int bearer_id
+>  	u32 dnode = msg_destnode(hdr);
+>  	struct tipc_node *n;
+>  
+> +	/* Discard messages whose source address belongs to local node
+> +	 * or is zero
+> +	 */
+> +	if (unlikely(in_own_node(net, msg_orignode(hdr)))) {
+> +		kfree_skb(skb);
+> +		return;
+> +	}
+> +
 
 [ ... ]
 
-> @@ -838,6 +839,8 @@ static void usbnet_terminate_urbs(struct usbnet *dev)
->  	/* maybe wait for deletions to finish. */
->  	wait_skb_queue_empty(&dev->rxq);
->  	wait_skb_queue_empty(&dev->txq);
-> +	if (!skb_queue_empty_lockless(&dev->done))
-> +		queue_work(system_bh_wq, &dev->bh_work);
->  	wait_skb_queue_empty(&dev->done);
-
-[Severity: Low]
-This isn't a bug, but one stable-tagged commit bundles three separate
-teardown changes, each with its own root cause:
-
-- the dev->done kick here, plus terminating FLAG_AVOID_UNLINK_URBS URBs
-  on disconnect in usbnet_stop() and usbnet_disconnect()
-- moving usb_kill_urb(dev->interrupt) ahead of ->unbind()
-- the extra timer_delete_sync()/cancel_work_sync() passes, including the
-  ones after ->unbind()
-
-The commit has a single tag:
-
-  Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
-
-That commit added the EVENT_UNPLUG / usbnet_going_away() machinery and the
-usbnet_mark_going_away() call in usbnet_disconnect(). It is a fair origin
-for the incomplete work cancellation described in gap 3.
-
-The other parts look older. usb_kill_urb(dev->interrupt) after ->unbind()
-comes from 68972efa6570 (2011). The FLAG_AVOID_UNLINK_URBS skip in
-usbnet_stop() also predates 04e906839a05.
-
-The dev->done kick also changes behaviour for the other caller of this
-helper, usbnet_suspend():
-
-usbnet_suspend() {
-	...
-		netif_device_detach(dev->net);
-		usbnet_terminate_urbs(dev);
-		__usbnet_status_stop_force(dev);
-	...
-}
-
-The commit message doesn't mention that.
-
-Would it make sense to split these into separate patches? Each could then
-be bisected and backported on its own, with a Fixes: tag that points at
-its actual origin. Alternatively, the message could say that 04e906839a05
-is only the backport floor because the new code uses usbnet_going_away().
-
-[ ... ]
-
-> @@ -1720,9 +1724,20 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		   dev->driver_info->description);
+> @@ -2141,6 +2149,18 @@ void tipc_rcv(struct net *net, struct sk_buff *skb, struct tipc_bearer *b)
+>  			return tipc_node_bc_rcv(net, skb, bearer_id);
+>  	}
 >  
->  	net = dev->net;
-> -	unregister_netdev(net);
->  
-> +	rtnl_lock();
-> +	netif_device_detach(net);
-> +	if (!netif_running(net))
-> +		usbnet_terminate_urbs(dev);
-> +	unregister_netdevice(net);
-> +	rtnl_unlock();
+> +	/* Discard messages whose source address belongs to local node
+> +	 * or is zero, and they are not rerouted messages
+> +	 */
+> +	if (unlikely(in_own_node(net, msg_orignode(hdr)))) {
 
-[Severity: Low]
-The commit message says netif_device_detach() is called here:
+[Severity: High]
+Can the use-after-free described in the changelog still be reached with one
+layer of encapsulation?
 
-  "(clearing __LINK_STATE_PRESENT so concurrent opens fail with -ENODEV
-  and RX refill stops)"
+This check, and the matching one in tipc_node_bc_rcv(), only look at the outer
+header. A peer with an established link could send a MSG_BUNDLER, a
+MSG_FRAGMENTER train or a TUNNEL_PROTOCOL message with its own valid address
+in the outer header. The inner NAME_DISTRIBUTOR WITHDRAWAL could then carry an
+orignode equal to the receiver's address, or zero.
 
-Is that what the detach actually achieves? RTNL is held from
-netif_device_detach() through unregister_netdevice(), so no open can run
-in that window. After unregister, the device can't be opened at all.
+For a bundle, the inner message is delivered without a source check:
 
-usbnet_open() also already fails once usbnet_disconnect() has set
-EVENT_UNPLUG:
+tipc_rcv()
+  tipc_link_rcv()
+    tipc_link_input()
+      tipc_msg_extract()
+      tipc_data_input()
+        skb_queue_tail(l->namedq, skb);
 
-usbnet_open() {
+Reassembled fragments in tipc_link_input() and tunnelled messages in
+tipc_link_tnl_rcv() reach tipc_data_input() in the same way.
+
+tipc_named_rcv() in net/tipc/name_distr.c then trusts the inner orignode:
+
+	node = msg_orignode(hdr);
 	...
-	if (usbnet_going_away(dev))
-		return -ENODEV;
-	...
-}
+	tipc_update_nametbl(net, item, node, msg_type(hdr));
 
-rx_submit() and the refill branch in usbnet_bh() already check
-!usbnet_going_away(dev) too.
+and the WITHDRAWAL branch of tipc_update_nametbl() frees the local
+publication:
 
-Gap 1 in the message also says the aqc111 RX/TX URBs left active while
-down "must be terminated" on disconnect. aqc111 binds a single interface
-(aqc111_bind() -> usbnet_get_endpoints(dev, intf)) and doesn't set
-soft_unbind. So its bulk endpoints are already flushed before
-usbnet_disconnect() runs:
+	p = tipc_nametbl_remove_publ(net, &ua, &sk, key);
+	if (p) {
+		tipc_node_unsubscribe(net, &p->binding_node, node);
+		kfree_rcu(p, rcu);
 
-usb_unbind_interface() {
-	...
-	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
-		usb_disable_interface(udev, intf, false);
+The publication is still linked through binding_sock and binding_node at that
+point, so a later walk of tsk->publications in tipc_sk_withdraw() would
+dereference freed memory.
 
-	driver->disconnect(intf);
-	...
-}
+A zero inner orignode also works, because tipc_service_remove_publ() treats
+node == 0 as a wildcard:
 
-The state that seems to need handling here is different:
+	(node && node != p->sk.node))
 
-- completions that are still pending
-- skbs stranded on dev->done after usbnet_stop() cancelled bh_work
-  (defer_bh() only queues it on the 0 to 1 qlen transition)
-- the dev->delay timer
-- bh_work, which the old disconnect path never cancelled before
-  free_netdev()
+The changelog defers inner message checks to separate patches, but no such
+patch is present here.
 
-The drain and cancel steps in this patch do handle those.
+Would an in_own_node(net, node) check in tipc_named_rcv() cover the direct,
+bundled, fragmented, tunnelled and broadcast cases in one place?
 
-Could the commit message describe that mechanism instead of blocking
-concurrent opens and killing in-flight URBs?
+[Severity: Medium]
+Is checking orignode once at arrival enough when the message can be parked in
+n->bc_entry.namedq and used later?
+
+in_own_node() compares against tn->node_addr. After the address trial period
+ends, node_addr stays 0 until tipc_net_finalize_work() gets rtnl_lock and
+tipc_net_finalize() runs. In that window only orignode == 0 is rejected here,
+so a message with orignode == tn->trial_addr is accepted.
+
+tipc_disc_addr_trial_msg() already lets regular discovery messages through at
+that stage, so a peer node and link can be created while self is 0.
+
+Could this sequence happen with a crafted peer?
+
+  trial period ends, node_addr == 0
+  peer sends a discovery request, then a link ACTIVATE_MSG
+  peer sends a non-bulk, non-legacy WITHDRAWAL with
+      orignode == trial_addr, destnode == 0
+  tipc_rcv() accepts it and it waits in namedq, as *open is false
+  tipc_net_finalize()
+      sets node_addr
+      tipc_named_reinit() moves local publications to the new address
+  peer sends the last bulk message, which opens the queue
+  tipc_named_rcv()
+      tipc_update_nametbl() matches a local publication and frees it
+      while it is still linked
+
+I have not shown at runtime that the packets fit in this window, but I found
+no structural barrier, and rtnl_lock contention would lengthen it.
+
+Would re-checking in_own_node(net, node) in tipc_named_rcv() under
+nametbl_lock close this as well?
+
+> +		if (msg_isdata(hdr) && msg_named(hdr) &&
+> +		    !msg_errcode(hdr) && msg_reroute_cnt(hdr))
+> +			goto dest_check;
+
+[Severity: Medium]
+Should this exemption in tipc_rcv() also apply when orignode is zero?
+
+in_own_node() in net/tipc/addr.h is true for both cases:
+
+	return addr == tipc_own_addr(net) || !addr;
+
+A peer can send a TIPC_NAMED_MSG data message with orignode = 0, errcode = 0,
+a non-zero reroute count, destnode = self and its own valid prevnode. That
+message passes, although the comment above says zero sources are discarded.
+tipc_node_bc_rcv() rejects a zero source unconditionally.
+
+A genuine reroute does not appear to need this. tipc_msg_lookup_dest() leaves
+orignode untouched, so a message returning to its sender has orignode == self
+and a reroute count of 1.
+
+If the message is a SYN to a listening socket, tipc_sk_filter_connect()
+accepts it, and tipc_accept() in net/tipc/socket.c uses the zero address as
+the peer node:
+
+	tipc_sk_finish_conn(new_tsock, msg_origport(msg), msg_orignode(msg));
+
+tipc_node_add_conn() then returns early without tying the connection to the
+real peer. tipc_node_xmit() loops the accept ACK and later traffic back to a
+local port number chosen by the remote sender.
+
+Could the exemption require msg_orignode(hdr) == self, and perhaps a reroute
+count of exactly 1?
+
+Even then, all the tested fields are set by the sender, so a peer could still
+make named data or SYN messages appear to come from the local node. Is that
+remaining gap acceptable?
 
 > +
-> +	usb_kill_urb(dev->interrupt);
+> +		goto discard;
+> +	}
+> +
+> +dest_check:
+>  	/* Discard unicast link messages destined for another node */
+>  	if (unlikely(!msg_short(hdr) && (msg_destnode(hdr) != self)))
+>  		goto discard;
 
-[Severity: Low]
-Gap 2 in the commit message says:
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but does
+tipc_link_input() in net/tipc/link.c leak the inner skb when
+tipc_data_input() returns false?
 
-  "In two-interface CDC drivers where the status endpoint lives on the
-  control interface, unbinding the data interface first only disables
-  the data interface's endpoints in usb_unbind_interface(), so
-  dev->interrupt can still deliver ->status() callbacks concurrently
-  with ->unbind()."
+tipc_data_input() neither queues nor frees the skb for these users:
 
-Can this overlap happen with the pre-patch code? Only usbnet_status_start()
-and __usbnet_status_start_force() submit dev->interrupt, and only when
-interrupt_count > 0. The only callers of usbnet_status_start() are
-usbnet_open() and sierra_net_probe().
+	case MSG_BUNDLER:
+	case TUNNEL_PROTOCOL:
+	case MSG_FRAGMENTER:
+	case BCAST_PROTOCOL:
+		return false;
 
-If the netdev is down, CDC drivers have interrupt_count == 0, so no status
-URB is in flight.
+tipc_link_input() ignores the return value in the bundle loop:
 
-If the netdev is up, the old unregister_netdev() -> dev_close() ->
-usbnet_stop() -> usbnet_status_stop() path already killed the URB
-synchronously before ->unbind():
+	while (tipc_msg_extract(skb, &iskb, &pos))
+		tipc_data_input(l, iskb, &tmpq);
 
-usbnet_status_stop() {
-	...
-		if (dev->interrupt_count && --dev->interrupt_count == 0)
-			usb_kill_urb(dev->interrupt);
-	...
-}
+The next tipc_msg_extract() call starts with *iskb = NULL, so the last
+reference to the unconsumed skb is lost.
 
-sierra_net is the only driver that keeps interrupt_count > 0 after stop.
-It binds a single interface and doesn't set soft_unbind, so
-usb_unbind_interface() disables its interrupt endpoint before
-driver->disconnect().
+The fragment branch has the same problem with the reassembled skb:
 
-In addition, intr_complete() returns at entry once usbnet_disconnect() has
-called usbnet_mark_going_away():
+	if (tipc_buf_append(reasm_skb, &skb)) {
+		l->stats.recv_fragmented++;
+		tipc_data_input(l, skb, inputq);
 
-intr_complete() {
-	...
-	if (usbnet_going_away(dev))
-		return;
-	...
-}
+tipc_msg_extract() does not validate the inner user, so a peer with an
+established link could repeat this without limit by sending bundles that
+contain such inner messages. The new source checks do not affect this, since
+the outer source address is valid.
 
-So the reordering looks like harmless hardening rather than a fix for a
-live race. Since the patch is tagged for stable, could the message say
-that?
-
-[ ... ]
+Should both callers free the skb when tipc_data_input() returns false?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222084816.1993819-1-shunsheng1218%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224083237.165750-1-tung.quang.nguyen%40est.tech
