@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195236;
-	b=csMS/382MHJmLdMKoGa30D4BtJJ3zqASmo89L+I2DxtdcSWbBeyPUJwVlAdKIs59xQEp
-	 FQBGsJWeSFpJ98fSLQD2N3NxUaW49iF7jKnHmHRL0XIqQgi2nCf1nQrslmLMlZEUx6uf8
-	 LqTrKNRrTMxOiAecImjmM83RN2UV/pH8mYfCKqLKaIrsmOIWSe5YzhJwQs/wN377UAukh
-	 Sm9nAKdPBkbiYcO/JTcNurzGvndGpKvp8+RrhpDvUzg8EhjW93VmZAgIqdGD/1KtP4r+0
-	 /zTUt8Gvl2tPHl4sKp6UAL9r8qKbkToOf5WIooCcVTn06yvbwDR2vTm77BEz4+9zYDw==
+	t=1798195810;
+	b=z8sZ+e8rVtPWPgiYpGNGpYqPuh6CPZMKxCMZbKAsSVZy3ItPV1T5U9ATJYZnVJ/TOhJ2
+	 K9vGEXEomdTj6qBbwJE1vbjEqE+X/oPUnEwYfuK19Y3SdEj5ipCRpKPkgbv87w9Bp8XQM
+	 TRgnIu0SnffFvoIg+HjzjKoWTZaVjJ7x7Ko02exC/Qhartj/T86rkYb/CnFXua51ttdHV
+	 RGztBVpDIw5Fhl1vw3thRo2ad6WrAfHHHpC7AKiNDAkWQIFlFRP8V+MUpYQu1s15zkgsO
+	 rVxt572cvzvltB8kXYlBxrjvov8QOorPK6iBS9C3t56aFocPhrSuCVlQOe9cmYvvYZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195810;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=erza+VkHznRNiBFVY+tZnl2ANZMrFPJsA4pHz9CEGJ8=;
-	b=WhkvJVOJmrYqjXs8yVF2sgkjaOLtjwwKLLu+0PSjOkurGreYjIRXDLIJ+agRDFJfJ2Fn
-	 lMSGJeoOWYN8JSjjKEk6akIPHLF2QhEiqBX3nqXVS4TCi8xo4cLBVSEFDHR9eDxEUKfwq
-	 bvgV7+CBhvB+PpFJOo0qZvBsNgI/Nx0vfQUXexFpnXE0dv3vgSKmxk8Nb29UaoebDlREK
-	 ndnWurkYnFfW9/okPCiYSWlMV7DNVFhvUxGoa/knlVJSIqc+E7zkDjJDV1GlvR99eDffm
-	 VWfikTic6QrAm6PFmNiwBE9F97kLNZa7OF/rzOiqEmQ50khDHulU9d/tDLBKDtU3wHQ==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=gRpfasDe+JHfYmZLAJ9TrEjUsjGdQC2UGgaeF7sSU/o=;
+	b=uE6+T61De8hCBrjMIk2aE9yxzq/Mc2V5NJC29eL75myO2Z4wGN99UYdlpWcbijRC/RWc
+	 BgjHKGs33dufndTty3SIjcfFlBevFxxALhm2NEV8hxHnReb8/iAqGEEg56LaZlDZTWwrs
+	 90m+Bo4ZavC4kqUgicScI8gyptwqMw+2Jy/BzUutJS2TrFl8GuXVwQnNZDFXVTr8Muy7c
+	 riS1O4fRc1OIqWdyAFETjx445cgMvAMIfob2YRylnlN/ilv3sdVVbf1XwHs22nmMuoadY
+	 y2/UrWygk2o9QbIlA07QOfPRuDnTOeoWQJfFHhYvTw5fEWiFzrMJCMJXZ0TGISjc7DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="LZMi8/vv";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97371606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 10:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97371606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e9u95e+k;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 917DB606A329;
+	Fri, 25 Dec 2026 10:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917DB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LZMi8/vv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=er
-	za+VkHznRNiBFVY+tZnl2ANZMrFPJsA4pHz9CEGJ8=; b=LZMi8/vvDsE+qQUFXU
-	40pCjpf6J/gF8c7FOLrRfzo7Ju1ob83OvY4/4Iemo7R7ozBkqGRyjzOuqckHs2GP
-	tLn8AuBpZ83JdgeDBs9cIOYh/kybtx0ucCW09FU9vTs4QxN44CMOfcr//Nng4sxM
-	WIR8ex2Jpxr2W7pmSHpZ3E50k=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3ny_bRy5rgXrCQw--.36260S2;
-	Fri, 25 Dec 2026 18:39:24 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: netdev@vger.kernel.org
-Cc: chunjie.zhu@citrix.com,
-	xuanqiang.luo@linux.dev,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	xen-devel@lists.xenproject.org,
-	daniel@iogearbox.net,
-	idosch@nvidia.com,
-	justin.iurman@gmail.com,
-	almasrymina@google.com
-Subject: [PATCH net v4 2/2] net: test IPv6 checksum extension-header limit
-Date: Fri, 25 Dec 2026 10:39:23 +0000
-Message-Id: <20261225103923.2552814-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e9u95e+k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=gRpfasDe+JHfYmZLAJ9TrEjUsjGdQC2UGg
+	aeF7sSU/o=; b=e9u95e+kAwhoW4cZUwfjXVm4KSEplaZdwDIje28wKYaibSRV+u
+	ckeMhWlpv7wd70JyIjQjc87dXBBAa4EieTozGy+Fh76Rp4vViub2Wv/cDkFoA3XQ
+	2DYnlEqqja3K1H3q/1nHUwv8qi1JaQXn7Eihz1dExKL6wOQMoXFrdk5lw=
+Received: from localhost.localdomain (unknown [101.52.241.91])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQA3CDxJSi5r7iA4AA--.15190S3;
+	Fri, 25 Dec 2026 18:49:49 +0800 (CST)
+From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+To: netfilter-devel@vger.kernel.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+Subject: [PATCH nf 1/2] netfilter: conntrack: tcp: tighten unassured RST bypass exceptions
+Date: Fri, 25 Dec 2026 18:49:38 +0800
+Message-Id: <20261225104939.1986306-2-yangyx22@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn>
+References: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,173 +65,107 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3ny_bRy5rgXrCQw--.36260S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JrWfCryUKFW8WFyftFy7Wrg_yoW7WFy3pF
-	4UCFyjqrs8Gr4vvrW8JFs3ZF43tw4DGFsakayakwsYyFnxXrn5tF9FyrWjqa1rJ395u3y3
-	uF98tF15Wr4kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UX18PUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8R1vfWsuR91S-gAA3N
+X-CM-TRANSID:ywQGZQA3CDxJSi5r7iA4AA--.15190S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr1UXFWkCrykAFyfZFyUtrb_yoWrAr4xpa
+	1Fka1fKrn7tFWSk3Z2yw1UAF1Fkws3Cr4rJF95JasayFnYkrs09Fs3KrZFqFWUCFsavry7
+	Z3yaqw42vFn5AaUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmm14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
+	8EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2vY
+	z4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7Mx
+	kF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8twCF04k20xvY0x0EwIxGrwCFx2IqxVCF
+	s4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r
+	1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWU
+	JVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r
+	1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
+	YxBIdaVFxhVjvjDU0xZFpf9x0JU6xRgUUUUU=
+X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-Add KUnit coverage for skb_checksum_setup_ipv6() at the configured
-12-header limit, one header beyond it, and a long nonlinear IPv6 chain.
-Check that the long skb remains nonlinear and that skb_headlen() stays
-bounded after the helper rejects the chain.
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Commit bed6e04be8e6 ("netfilter: conntrack: tcp: do not force CLOSE on
+invalid-seq RST without direction check") added a last_dir != dir check
+to the TCP_SYN_SET arm of the invalid-SYN/ACK reset exception,
+preventing a same-direction SYN followed by an invalid-sequence RST from
+bypassing tcp_in_window().
+
+However, three gaps remain in the two adjacent packet-correlated reset
+exceptions in nf_conntrack_tcp_packet():
+
+1. The !IPS_ASSURED_BIT && TCP_ACK_SET arm does not check
+   last_dir != dir, and neither arm of this ack_seq == last_end
+   exception verifies that th->ack is actually set.
+2. The IPS_SEEN_REPLY_BIT && TCP_SYN_SET arm is meant for an ignored SYN
+   recorded in TCP_CONNTRACK_IGNORE, but in TCP_CONNTRACK_SYN_SENT and
+   TCP_CONNTRACK_SYN_SENT2 SYNs are accepted rather than ignored and
+   never update last_end.  An accepted SYN retransmission after an
+   ignored reply ACK (or a simultaneous-open SYN with last_end == 0)
+   therefore sets last_index = TCP_SYN_SET while leaving last_end stale,
+   allowing an opposite-direction RST+ACK matching that stale value to
+   skip tcp_in_window().
+3. The SYN_SENT challenge-ACK reset exception checks
+   last_dir == IP_CT_DIR_REPLY and ntohl(th->seq) == last_ack, but does
+   not verify dir == IP_CT_DIR_ORIGINAL.
+
+On unassured entries (such as SYN_SENT, SYN_SENT2, SYN_RECV, or
+unassured midstream entries), an unauthenticated RST can therefore skip
+tcp_in_window() and transition the entry directly to TCP_CONNTRACK_CLOSE
+while the peer remains half-open.
+
+Factor last_dir != dir across both arms of the first exception, require
+th->ack when matching ntohl(th->ack_seq) == last_end, exclude
+TCP_CONNTRACK_SYN_SENT and TCP_CONNTRACK_SYN_SENT2 from the ignored-SYN
+arm, and require dir == IP_CT_DIR_ORIGINAL for the reply challenge-ACK
+reset exception (preserving bare ORIGINAL resets during connection
+reuse).  Closing states handled earlier via tcp_can_early_drop() keep
+their existing shortcut; resets excluded by these guards fall through to
+normal tcp_in_window() validation (tightened for SYN_SENT reply resets
+in the following patch).
+
+Fixes: 9fb9cbb1082d ("[NETFILTER]: Add nf_conntrack subsystem.")
+Fixes: 73f306024c15 ("[NETFILTER]: Ignore ACKs ACKs on half open connections in TCP conntrack")
+Fixes: c410cb974f2b ("netfilter: conntrack: handle tcp challenge acks during connection reuse")
+Signed-off-by: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
 ---
-Changes in v4:
-- Include the Ethernet header in the generated frame and check the exact
-  65,534-byte frame size.
-- Remove the CONFIG_IPV6 guards and assert that skb_headlen() stays bounded.
+ net/netfilter/nf_conntrack_proto_tcp.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Tested: UML net_core KUnit passed all 33 tests.
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index 80b41a2b6d7f8..47669cca7f1ac 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -4,8 +4,136 @@
+diff --git a/net/netfilter/nf_conntrack_proto_tcp.c b/net/netfilter/nf_conntrack_proto_tcp.c
+index 0c61a16fc..86f184351 100644
+--- a/net/netfilter/nf_conntrack_proto_tcp.c
++++ b/net/netfilter/nf_conntrack_proto_tcp.c
+@@ -1261,12 +1261,15 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
+ 			 */
+ 			new_state = old_state;
+ 		}
+-		if (((test_bit(IPS_SEEN_REPLY_BIT, &ct->status)
+-			 && ct->proto.tcp.last_index == TCP_SYN_SET
+-			 && ct->proto.tcp.last_dir != dir)
+-			|| (!test_bit(IPS_ASSURED_BIT, &ct->status)
+-			    && ct->proto.tcp.last_index == TCP_ACK_SET))
+-		    && ntohl(th->ack_seq) == ct->proto.tcp.last_end) {
++		if (th->ack &&
++		    ct->proto.tcp.last_dir != dir &&
++		    ((test_bit(IPS_SEEN_REPLY_BIT, &ct->status) &&
++		      old_state != TCP_CONNTRACK_SYN_SENT &&
++		      old_state != TCP_CONNTRACK_SYN_SENT2 &&
++		      ct->proto.tcp.last_index == TCP_SYN_SET) ||
++		     (!test_bit(IPS_ASSURED_BIT, &ct->status) &&
++		      ct->proto.tcp.last_index == TCP_ACK_SET)) &&
++		    ntohl(th->ack_seq) == ct->proto.tcp.last_end) {
+ 			/* RST sent to invalid SYN or ACK we had let through
+ 			 * at a) and c) above:
+ 			 *
+@@ -1281,6 +1284,7 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
  
- /* GSO */
- 
-+#include <linux/highmem.h>
-+#include <linux/if_ether.h>
-+#include <linux/ipv6.h>
- #include <linux/skbuff.h>
-+#include <linux/slab.h>
-+#include <linux/udp.h>
- #include <net/gso.h>
-+#include <net/ipv6.h>
-+
-+#define NET_TEST_IPV6_EXT_HDR_LEN 8
-+
-+static struct sk_buff *net_test_ipv6_checksum_skb(unsigned int nr_ext,
-+						  unsigned int linear_len)
-+{
-+	struct ipv6_opt_hdr *exthdr;
-+	struct ipv6hdr *ip6h;
-+	struct ethhdr *eth;
-+	struct sk_buff *skb;
-+	struct udphdr *uh;
-+	unsigned int net_len, frame_len, off, frag_nr = 0;
-+	u8 *packet;
-+
-+	net_len = sizeof(*ip6h) + nr_ext * NET_TEST_IPV6_EXT_HDR_LEN +
-+		  sizeof(*uh);
-+	frame_len = ETH_HLEN + net_len;
-+	if (linear_len > frame_len || linear_len < ETH_HLEN + sizeof(*ip6h))
-+		return NULL;
-+
-+	packet = kvzalloc(frame_len, GFP_KERNEL);
-+	if (!packet)
-+		return NULL;
-+
-+	eth = (struct ethhdr *)packet;
-+	eth->h_proto = htons(ETH_P_IPV6);
-+	ip6h = (struct ipv6hdr *)(packet + ETH_HLEN);
-+	ip6h->version = 6;
-+	ip6h->payload_len = htons(net_len - sizeof(*ip6h));
-+	ip6h->nexthdr = nr_ext ? NEXTHDR_DEST : IPPROTO_UDP;
-+	for (off = 0; off < nr_ext; off++) {
-+		exthdr = (struct ipv6_opt_hdr *)(packet + ETH_HLEN +
-+						 sizeof(*ip6h) +
-+						 off * NET_TEST_IPV6_EXT_HDR_LEN);
-+		exthdr->nexthdr = off + 1 == nr_ext ? IPPROTO_UDP : NEXTHDR_DEST;
-+	}
-+
-+	uh = (struct udphdr *)(packet + frame_len - sizeof(*uh));
-+	uh->len = htons(sizeof(*uh));
-+
-+	skb = alloc_skb(linear_len, GFP_KERNEL);
-+	if (!skb)
-+		goto out_free_packet;
-+
-+	skb_put_data(skb, packet, linear_len);
-+	for (off = linear_len; off < frame_len; ) {
-+		unsigned int frag_len = min_t(unsigned int, PAGE_SIZE,
-+					      frame_len - off);
-+		struct page *page = alloc_page(GFP_KERNEL);
-+		void *addr;
-+
-+		if (!page)
-+			goto out_free_skb;
-+		addr = kmap_local_page(page);
-+		memcpy(addr, packet + off, frag_len);
-+		kunmap_local(addr);
-+		skb_add_rx_frag(skb, frag_nr++, page, 0, frag_len, PAGE_SIZE);
-+		off += frag_len;
-+	}
-+
-+	skb_pull(skb, ETH_HLEN);
-+	skb_reset_network_header(skb);
-+	skb->protocol = htons(ETH_P_IPV6);
-+	kvfree(packet);
-+	return skb;
-+
-+out_free_skb:
-+	kfree_skb(skb);
-+out_free_packet:
-+	kvfree(packet);
-+	return NULL;
-+}
-+
-+static void skb_checksum_setup_ipv6_ext_hdr_limit_test(struct kunit *test)
-+{
-+	struct sk_buff *skb;
-+	unsigned int len;
-+	int err;
-+
-+	len = sizeof(struct ipv6hdr) +
-+	      IP6_MAX_EXT_HDRS_CNT * NET_TEST_IPV6_EXT_HDR_LEN +
-+	      sizeof(struct udphdr);
-+	skb = net_test_ipv6_checksum_skb(IP6_MAX_EXT_HDRS_CNT,
-+					 ETH_HLEN + len);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	err = skb_checksum_setup(skb, false);
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	KUNIT_EXPECT_EQ(test, skb_transport_offset(skb),
-+			len - sizeof(struct udphdr));
-+	kfree_skb(skb);
-+
-+	skb = net_test_ipv6_checksum_skb(IP6_MAX_EXT_HDRS_CNT + 1,
-+					 ETH_HLEN + len +
-+					 NET_TEST_IPV6_EXT_HDR_LEN);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	err = skb_checksum_setup(skb, false);
-+	KUNIT_EXPECT_EQ(test, err, -EPROTO);
-+	kfree_skb(skb);
-+}
-+
-+static void skb_checksum_setup_ipv6_long_nonlinear_test(struct kunit *test)
-+{
-+	const unsigned int nr_ext = 8184;
-+	const unsigned int frame_len = ETH_HLEN + sizeof(struct ipv6hdr) +
-+			nr_ext * NET_TEST_IPV6_EXT_HDR_LEN + sizeof(struct udphdr);
-+	const unsigned int linear_len = ETH_HLEN + sizeof(struct ipv6hdr);
-+	struct sk_buff *skb;
-+	unsigned int linear_limit;
-+
-+	KUNIT_ASSERT_EQ(test, frame_len, 65534U);
-+	skb = net_test_ipv6_checksum_skb(nr_ext, linear_len);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	KUNIT_EXPECT_EQ(test, skb->len, frame_len - ETH_HLEN);
-+	KUNIT_EXPECT_TRUE(test, skb_is_nonlinear(skb));
-+	KUNIT_EXPECT_EQ(test, skb_checksum_setup(skb, false), -EPROTO);
-+	linear_limit = sizeof(struct ipv6hdr) +
-+		       (IP6_MAX_EXT_HDRS_CNT + 1) *
-+		       NET_TEST_IPV6_EXT_HDR_LEN +
-+		       sizeof(struct ipv6_opt_hdr);
-+	KUNIT_EXPECT_LE(test, skb_headlen(skb), linear_limit);
-+	kfree_skb(skb);
-+}
- 
- static const char hdr[] = "abcdefgh";
- #define GSO_TEST_SIZE 1000
-@@ -1930,6 +2058,8 @@ static void alloc_skb_with_frags_test_tail(struct kunit *test)
- 
- static struct kunit_case net_test_cases[] = {
- 	KUNIT_CASE(alloc_skb_with_frags_test_tail),
-+	KUNIT_CASE(skb_checksum_setup_ipv6_ext_hdr_limit_test),
-+	KUNIT_CASE(skb_checksum_setup_ipv6_long_nonlinear_test),
- 	KUNIT_CASE_PARAM(gso_test_func, gso_test_gen_params),
- 	KUNIT_CASE_PARAM(ip_tunnel_flags_test_run,
- 			 ip_tunnel_flags_test_gen_params),
+ 		/* Reset in response to a challenge-ack we let through earlier */
+ 		if (old_state == TCP_CONNTRACK_SYN_SENT &&
++		    dir == IP_CT_DIR_ORIGINAL &&
+ 		    ct->proto.tcp.last_index == TCP_ACK_SET &&
+ 		    ct->proto.tcp.last_dir == IP_CT_DIR_REPLY &&
+ 		    ntohl(th->seq) == ct->proto.tcp.last_ack)
+-- 
+2.25.1
 
