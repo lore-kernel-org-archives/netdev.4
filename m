@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798233956;
-	b=QXrJpexQaKQ6Bop6oolh5h4yUoij94Z3kz4FNOjinF15zFvtVCtb6bNOFPqqY0/n1G9q
-	 LT8osBU2HJP78ijwfTctL9p4mSeFUNhjpI9GJ3rb5PiSlJIkBWImEMDztkJiVBS9QyO0b
-	 pzldaXlSx4e5YpcpvLYtVhiNjJ09u4AC4E/0iSHNKibISQZHcd3P4ileDgmGOqLiUB++2
-	 elfIfwPQgpidMa1TuLXtoaQ0h2+5OCWUSVbpQQ1mCVQRh2g7IxF7yOVYwQtcgNuWFZZOd
-	 v/FeDxSd8zByw5bQ6jtG0GD7IFCrnmCVkTBH0QWBMNaN6hOocHKqf4qbHwkoIexO4iQ==
+	t=1798233964;
+	b=NnZo6qrqp6tnefAQwVP65WP6dJyg9mxzizreOlVeVOsR7mDZNmoYfshtzEZqLsjjSBmL
+	 DXt8BhsqTn1cDn2KPgihVLm3d//DxPtY80V/beh4rXkiKTV19A0Pojhn+VyxKhUE17IHk
+	 Jb5T5fC3FLKvMC0ek7ZT4FrfZBYHt7PmHMheJrafJFITdxYsmoiZ2LD+RVdvcPGMNwXO6
+	 ZrmfEQOZkVxRfvFJY67FW7yKfDxITg8ZXFC2kI8wWb5GLks1m0A+FN8UX3WdQS2EqT2/n
+	 XHhclw2otRl1iN6IwrFYWyn5qPdbaOARfb4eAtsDU2erqEx8TIvsMaKQ91JXDQUwVZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798233956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233964;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Originating-IP:
-	 X-Spampanel-Domain:X-Spampanel-Username:X-Spampanel-Outgoing-Class:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
+	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
 	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
 	 X-Report-Abuse-To:X-Complaints-To;
-	bh=p87O1oVDDqTVYu2VGKMTdAAZh1D1edb3b0oJ4eJgQnM=;
-	b=dRor68QVhpBPFW2KmHixkZpgMApCEPRWmBGa8C6j1olOkW6vyeeo9hV/rVErIP9BCRX0
-	 +0r6fRCzSP9sypuuMq8tMLhiJQCe09vCtRz+LVu8TvpOrn3v/YWnym0MYcDQ59/T69zYH
-	 c3d+9/xpHayvuEp3hdWNlB9Wdu4F+sPDCYOYYYufBmCOs2rm3LTZqXXK91h2euXtZ3H43
-	 fAMl96iZx2h51IG3+wh9MKJn40idnN57539TVubI0t4NkISNLWdMbu9Xfe4+o7nM1PfBm
-	 SIVnfsLNP5ggjuizy1RTE3WZRG9X0enXuXI6zFb3gLBTJqgErii4n+7Y/Kci9d/Spsg==
+	bh=ZYGR7sle9i54W2KQzWKh3pOXFJWVDI5Z2c3zGPvN7Ws=;
+	b=CgnnTBsMr4RqR63htsO8Wa39Nd0Oln/WHNQj06excsINATAlZUGV7yOTpEgzPwBRX3Zg
+	 e55Ze9Vp9t7e5Jkx9eIMMEOauLeWr5NMvjuFEfclws3fkbcbtjoLeQUMSzslBQMklG4op
+	 rt+2U7VqPZTtlQRrWQ0fKxXKMIgFLqfR0ZlPwutuDvALPJHR+SpXB9a9ygxgA3N4uaOjo
+	 8Zmt5VxtYg+jjHHwoA1i7sFVXwtrRv4ovD3t5f8Ietce4jsWzPKw7hz6I/XgrxYdbFZ0f
+	 22h5PhR5G4FUC6Sk5pbISHco7/PQK1YLgh4b+yKI+p/OeTv3VrKBEpG5+iEbger35rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kognetwork.ch;
 	spf=pass smtp.mailfrom=kognetwork.ch;
-	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=Vnl6LGkM;
-	arc=none smtp.remote-ip=46.232.182.234
-Received: from out25.tophost.ch (out25.tophost.ch [46.232.182.234])
+	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=dHDn2+Dp;
+	arc=none smtp.remote-ip=46.232.182.219
+Received: from out10.tophost.ch (out10.tophost.ch [46.232.182.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AD5606A31A;
-	Fri, 25 Dec 2026 21:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3AD5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E62606A692;
+	Fri, 25 Dec 2026 21:26:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E62606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=Vnl6LGkM
+	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=dHDn2+Dp
 Received: from srv21.tophost.ch ([193.33.128.221])
-	by filter4.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	by filter2.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.94.2)
 	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhCn8-006sIs-Ry; Fri, 25 Dec 2026 22:25:36 +0100
+	id 1xhCnM-006RZ4-J8; Fri, 25 Dec 2026 22:25:54 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=p87O1oVDDqTVYu2VGKMTdAAZh1D1edb3b0oJ4eJgQnM=; b=Vnl6LGkMyUTQZUXA2CoVDuMLlJ
-	Wv3RJGj5jOLO2zhaS90o4KA0T0d5WGSvm/TTSVtoTIIQn9v4A+Ba6VjKLQTqAr2taFkfN84GDUFeK
-	rSAgRAA2GdSn/ZmNcadLcWXdcpZF3hbU75D7CMHGWbIS99orM2LpUyR000esWv639rjZaLDWsOTyU
-	U7Z/HjfJjSguC4Sv4ERFj4wXDNkuwLkyUz5D3wjLPNykdQBxh7Pqj/oFeTj/cbc3OuFVfe4okIFVj
-	tGDxyDV1tDATcRv3xxdOXy/1Rfxn9BjRK0wlbRSa8ckqU5kXEMzYHCGki1AIicl+APHbJJEBFrf6Z
-	5LB/W90A==;
-Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:42786 helo=kognetwork.ch)
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=ZYGR7sle9i54W2KQzWKh3pOXFJWVDI5Z2c3zGPvN7Ws=; b=dHDn2+DpQ+Zk
+	sAGqx8jdnMYA4jDDccvus8z5vTBKSzzlqOPiXBqhKy1JEnYK5LH1FqmDLEg6JIpUwl7hdmfFmENE+
+	K2gsf6fQaRKvDDJrJW1Ubgqdo4wk+HOqyCat+q2ba8N0tRNDWgvTi7epAkSvmmBvsmd01M7cnHc7v
+	QzVUo2KYUDR23/dSwZSFnHqC3Y38F2OJswcFLRRMTC2zwCRz5u5ZGeCFNPOWpRwicb+p4BM3niN7/
+	MPBthGQFnofOP2Nsy+w55WvWhL5aGBxOoN29fLwMsAq0/rYwW9Z9Xtjq8JVKTA5FnZSytbS+GGp1N
+	izM2mu6nxK/uN8tFCiwcfw==;
+Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:44374 helo=kognetwork.ch)
 	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhCn8-00000002Rkz-3lQz;
-	Fri, 25 Dec 2026 22:25:33 +0100
+	id 1xhCnQ-00000002Rpu-2ET2;
+	Fri, 25 Dec 2026 22:25:51 +0100
 From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
 To: Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
@@ -76,10 +77,12 @@ Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
 	linux-can@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH can v3 0/3] can: vxcan: fix can-gw routing across network namespaces
-Date: Fri, 25 Dec 2026 22:25:29 +0100
-Message-ID: <20261225212533.1586186-1-benjamin.aregger@kognetwork.ch>
+Subject: [PATCH can v3 3/3] can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and the scope of can_iif
+Date: Fri, 25 Dec 2026 22:25:32 +0100
+Message-ID: <20261225212533.1586186-4-benjamin.aregger@kognetwork.ch>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261225212533.1586186-1-benjamin.aregger@kognetwork.ch>
+References: <20261225212533.1586186-1-benjamin.aregger@kognetwork.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,165 +99,114 @@ X-Spampanel-Domain: smtpout.tophost.ch
 X-Spampanel-Username: 193.33.128.221
 Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
 X-Spampanel-Outgoing-Class: ham
-X-Spampanel-Outgoing-Evidence: Combined (0.01)
+X-Spampanel-Outgoing-Evidence: SB/global_tokens (0.00191408323967)
 X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuWagqSYxdrAulLpMuoO3J0Iiz2AoKl4RM9z
- pDs2SdAsDSu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
- +AJSVqYhC5zCcEuiAMUrgT6DDmpX6i8FF4nnlrBIBMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
- Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKDMhj1H
- nM8x8t5/j4Ow4ZuDx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
- lIP/fSXnG9UVGwwG3TVan7mvtuGUA53b3S89drsuiZrSO2GbrPkqCZAQy+sLrCYCjZuMFJ3SLDwh
- GMtfqmIozIhF4Qo820ZADfGOOPKhfOJP25GWGobKlla3n8NQGL7KqURIbruKGTqhsPubELOW3uAz
- 8WT7M/t9t1Ob+Z7hkUEDwVvJxwyeXTpoejTtH5XZVu8NR+1r0Up/PQPcAWKAToASOLduUp/BCmCB
- emviKMjlX3ueLPOCIGVxTAuFkr9kfDVFxFurgB7Qs5L0RCsEO4UsDk/e7o1xKv3QhTSG7cE8XAkN
- EKFvAA4fbQf4TuhNZGIc+nV8WKG3TLSJLJsdgthhLAQmEiSwEv1m0cEU91trVWht5CrWyVrUNf4g
- DCFv9kGDlKt7PyLxMfec55AjijXFdR2mlP2W9u+agdcanH6cUDPOoI2gBnWrp3GCyD+NjFSiO5jG
- BP+wEOrMwSAfHIYnNLcIFe8HISL+TZZcQC5HwuUQlNvvGN+yL7LVaSql91wqEyRmlew+agiQ7yCc
- /1lapJdF+Oitd7trPoY3F+biJe/DbbmiLkWYIL93yesWGiq88GK36GRfUKnNLDTiPGUkzv+nCpyC
- SdscG09FH1xvLyxbmaor2hsWrh+43zN5DYfnTztchDkALNhB8mgCnqFxXOXqUyEKIT7QEOHjMWNS
- euiY5GPk+Dazphj8R9OuQBHCMwtyaRk3TDByirKyqjjsLXatkWM31N/0MRWW5EC+AS0YcTLOB57Y
- 9IpWy2yUu3DF5kYfCNZLxyegj66QuwQrutEQJng8HXXBHqfw8sK/PIBz8iIfcFyE6qs4BAATsueY
- TsYd4JqK1bBzK6hSIlrIvGdG4bJRq4PtIvAI65fGmIG2R2NstTDsvJsT5r4FFJ2c6/4x1pLu330N
- QQWkbISRKLD5TVwjWgY/xVKnpEq3JE48CVsONrMJuGzuoGnKTKcyBiUjniXojEMh7L8KmEpAtGY7
- QSEVk0r9ATapt/dsQv1t9mgq/tSRpMD3OUs7/hbjSE0A3nsAb260+XThZt70AgTx5m0ZMm3zdxsf
- 067Mym9KvvBgSB1W26m5nnQqmRMYjbZrVn+m2GvGbxYX4OftMvjoe+qPM6HFn83kG2hSnry2VdOb
- iSs/YA4g2iPoQ2Vt
+X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuVn8cK3caaipXw24Rs0osQY3Hx4EYG5dwje
+ a9Otp291XCu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
+ +AJSVqYhC5zCcEuiAMU2/EiozZ2BYLwSXQzLhH37BMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
+ Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKBgVwOH
+ o1Q5P5UfOQIL6Ibpx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
+ lIP/Qe+bc+r9MxWEuItVKVsOcgaWZebLForKfrUVUaaaBLpr/xSif3CfLfscPZHu3S83Prrgu04P
+ VFZHtUBmGzDRzG4qUbap909k6dNRcnDwstDD277fVWfJx4jr/kBOV0D3vmHac32RMftuxlmX6fDa
+ uFCc4sSlvPQ5LwtENdhrUPLnxrvPUkgNaZLoRcUUNTPJ2+43UPhLGxdAKd464DpGffl34gnRzxxb
+ VS051MT1UQy/9HEbj+cOrUcvX+HSofXSb0GmX1T8DCt5ILGmJK5KIu/s+CDIxrylwfCYUsu6qQ+2
+ hVebeELFtoafeYOCK1D/Xm8Yo5ypGxms8UaNVJ160hT4RrcEJ78Or/OpjI/0raYw09hGF65vJrEe
+ 72cYi7ay2V1zxrL+SzjLB3TMlTslTE9We6AoBNBClM4AvOMnhxzGQdeBNIkLb6r47afaw/CH+sjU
+ Kbr6fz8W7NLjcOM6d81ut2Ge9V+ZtTMBKLU8EVJ7GoRPh8Cl+/2u45mzdYTZ23wuiSl6aMoQLe6C
+ J3eN6jGqyCHwWoFdnJdRPVjv7gy3wL2Y4F0412ezGCyTUPan7qeDdWksmHdCv1yP7tNbiA5N+YFO
+ C8nz2YH9n85VkTvlgTl6fJxyntEfhZCKje4Z7/UhFbNz0iUfdrj8VYz9LXcZGhY0b1gdoSDQVfgn
+ 2crTcTEzi/lPNfORI70eWd/yP3oZV8GsOS6rS7M7c9OI3+idX4Ts4xdG+C13IyWeZaLalTryGWFa
+ dWqkMjPt7vk4Cy6fxH6au0QR8M8cA5riwSxFkWFMGVKJ7uEhPgQhPXEQ+U8m5ua99U1AahDFKT5N
+ kmsHValO+kiLLsVqn5v+ac8QYRq2n2u/DR6gjQepQNhKydt4txuZ7HY7SSWldjeBvho9MLwpf/PK
+ w2/V2xHH0iGFMs+AseKuV+w0d4Q+EwL6NdvhVnSXdCt+BZTUmbQJHHASJNUmoOHSoqgqxfHmWXK6
+ lvryG3CEd0C89ccipeHMaa9saLQwGrhY80MwKh4l7Coksm7UK1kHiNOgoWN7TL4aPTC8KX/zysNv
+ 1dsRx9IU1/N1BYyP6CTSvFuB/ivbGlK+QStG/T4eta6JZGr387EdN2bil7o2vvtQWkJjh/SIKhfp
+ /x22T8C5srUFm0mpOZjtRv9x0vgNRwblAWzmMg==
 X-Report-Abuse-To: spam@filter1.tophost.ch
 X-Complaints-To: abuse@filter1.tophost.ch
 
-Hello,
+can-gw does not route a CAN frame back to its incoming interface unless
+the job has CGW_FLAGS_CAN_IIF_TX_OK. The flag is not documented, and the
+incoming interface is only valid within one network namespace: a frame
+that enters another namespace over a vxcan pair starts there with a new
+incoming interface and hop counter, so routing loops across namespaces
+are not detected.
 
-this is v3 of my first kernel submission. It is AI assisted (details at
-the end), so please keep telling me what I get wrong in the process. I
-found the problem at work at HESS AG (Bellach, Switzerland), in a setup
-that bridges the CAN interfaces of a host into containers with vxcan
-pairs and can-gw jobs.
+Describe the flag in the uapi header, and say in the kernel-doc of
+can_iif which interface the field holds. Also say there that a private
+hop limit (CGW_LIM_HOPS) only takes effect in the first rule that routes
+a frame, and name in vxcan_xmit() every field that is changed in the
+copied skb extension.
 
-can-gw does not send a frame back to its incoming interface and limits
-the number of hops. vxcan handles both values wrongly. It keeps the
-incoming interface when a frame enters another network namespace, where
-that index has no meaning, and it resets the hop counter also when both
-ends of a pair are in one namespace. So frames are dropped or routed
-back to their sender, and a frame can loop forever. Every kernel with
-vxcan has this, since v4.12.
+Claude Code (Claude Fable 5.2 and Claude Opus 5.6) was used to write this
+patch. The comment in gw.h builds on a draft made with another AI
+assistant.
 
-Patch 1 is the fix, with the code Oliver proposed in the review of v1.
-Kernels up to 6.19 need a variant of it. I will send that one for the
-stable lines when this patch fails to apply there.
+Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
+---
 
-Patch 2 adds a selftest that fails without patch 1. It still loads
-can_gw again with two hops when it finds it with one. It can skip that
-one check instead if you prefer.
+Notes:
+    New in v3. The netdev-bot reviews of v1 and v2 asked for the kernel-doc
+    of can_iif, for the first-hop rule of CGW_LIM_HOPS and for the comment
+    in vxcan_xmit(). The wording "in the current network namespace" alone
+    would be wrong for can_iif: a frame that comes back over a second pair
+    first appeared in that namespace on another interface.
 
-Patch 3 documents that the incoming interface, and with it the check
-that CGW_FLAGS_CAN_IIF_TX_OK turns off, is only valid within one network
-namespace, so routing loops across namespaces are not detected. In v2 I
-asked whether such a circle should be stopped. v3 documents it and does
-not stop it. Tell me if you see that differently. The patch is not for
-stable and can go through can-next once patch 1 is there.
+ drivers/net/can/vxcan.c     |  4 ++--
+ include/net/can.h           |  3 ++-
+ include/uapi/linux/can/gw.h | 10 ++++++++++
+ 3 files changed, 14 insertions(+), 3 deletions(-)
 
-Tests, all in QEMU/KVM on x86-64 with vcan and vxcan, without CAN
-hardware; all but the last on kernels built from the net tree (base
-commit below):
-
- - test_vxcan_gw.sh fails without the fix and with v1. With the fix it
-   passes, also 20 times in a row, with can_gw not loaded, loaded with
-   1 hop (it is then loaded again with 2 and put back) and loaded with
-   2 or 6 hops. With a job of somebody else in place the module is left
-   alone: the check for returned frames is skipped, the others pass and
-   the job is still there.
- - The six existing net/can selftests pass on the kernels without the
-   fix, with v1 and with the fix, also with can_gw loaded with two hops
-   before them.
- - Under "run_kselftest.sh -n" the six existing tests pass next to each
-   other and the new one is skipped. This holds when the runner runs
-   under bash. Under dash it does not start every test, as its "&>"
-   removes the namespace of a test before the test runs.
- - Oliver's script from the review [1] shows the three problems without
-   the fix and passes with it.
- - On the kernel with the fix and with lockdep, PROVE_RCU, KASAN and
-   UBSAN, no selftest fails and the kernel log stays clean. The new
-   test takes 35 to 51 seconds there, which can be more than the
-   default time limit of 45 seconds of the selftest runner, so patch 2
-   gives the directory 180 seconds.
- - vxcan.c is unchanged since v2, so the runs of v2 on released kernels
-   stand: with only vxcan.ko rebuilt on the mainline builds from
-   kernel.ubuntu.com, all three problems show as released and none with
-   the fix (7.4 and 7.3.11 with patch 1; 6.18.70, 6.12.123, 6.6.166 and
-   6.1.196 with the variant for <= 6.19).
-
-The fix has not run in the original setup with real CAN interfaces yet.
-That setup runs a distribution kernel and now avoids the problem by
-creating each vxcan pair with the same interface index on both ends;
-this runs on two machines.
-
-Checks: vxcan.o builds without a warning with W=1 under allmodconfig and
-allyesconfig, and with sparse. checkpatch --strict reports a Reported-by
-without a link on patch 1 (the report is not public) and asks whether
-MAINTAINERS needs an update for the new files of patch 2 (the CAN entry
-already covers the directory).
-
-v2 => v3:
- - Patch 1: shorter description, no change in the code.
- - Patch 2: skipped as a whole when it is not in the network namespace
-   of init, as under "run_kselftest.sh -n". The check for returned
-   frames has a control for the echo, and a new check guards the can_iif
-   that stays as it is in one namespace. The helper uses typed netlink
-   structures and checks the answers. A settings file sets the time
-   limit of the directory to 180 seconds. The remarks of sashiko-bot on
-   v2 and of netdev-bot on v1 and v2 are addressed.
- - Patch 3 is new. Besides the flag and can_iif it documents the first
-   hop rule of CGW_LIM_HOPS and updates a comment in vxcan_xmit().
-
-v1 => v2:
- - Patch 1 is Oliver's version: the hop counter is reset only when the
-   namespace changes, and the peer's namespace and index are read with
-   dev_net_rcu() and READ_ONCE().
- - Patch 2: the six remarks of Sashiko are addressed, and two checks
-   are new: the hop limit in one namespace, as Oliver suggested, and
-   the fresh hop counter in another namespace.
- - New subjects, based on the net tree.
-
-v2: https://lore.kernel.org/linux-can/20261224205231.1118914-1-benjamin.aregger@kognetwork.ch/
-v1: https://lore.kernel.org/linux-can/20261223182614.3041744-1-benjamin.aregger@kognetwork.ch/
-
-About the AI assistance: the problem was found by people. I first ran
-into the missing frames about a month ago. Now a colleague saw them
-again on a running system, and together we narrowed it down to the
-interface indexes. From there I used Claude Code (models Claude Fable
-5.2 and Claude Opus 5.6) as a tool: to trace the code path, and to
-write the reproducer, the first fix, the selftest, the tests and most
-of these texts under my direction. The change in vxcan.c is Oliver's.
-The description of patch 1, the comment of patch 3 and the skip under
-"run_kselftest.sh -n" in patch 2 build on a draft made with another AI
-assistant. Other Claude models reviewed the patches and the texts. I
-reviewed the patches and the test results, I understand the change and
-I take responsibility for it.
-
-[1] https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-
-Benjamin Aregger (HESS AG) (3):
-  can: vxcan: set can_iif and reset the hop counter only across
-    namespaces
-  selftests: can: add a test for vxcan with can-gw
-  can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and the scope of can_iif
-
- drivers/net/can/vxcan.c                       |  16 +-
- include/net/can.h                             |   3 +-
- include/uapi/linux/can/gw.h                   |  10 +
- tools/testing/selftests/net/can/.gitignore    |   1 +
- tools/testing/selftests/net/can/Makefile      |   1 +
- tools/testing/selftests/net/can/config        |   2 +
- tools/testing/selftests/net/can/settings      |   1 +
- .../testing/selftests/net/can/test_vxcan_gw.c | 375 ++++++++++++++++
- .../selftests/net/can/test_vxcan_gw.sh        | 399 ++++++++++++++++++
- 9 files changed, 802 insertions(+), 6 deletions(-)
- create mode 100644 tools/testing/selftests/net/can/settings
- create mode 100644 tools/testing/selftests/net/can/test_vxcan_gw.c
- create mode 100755 tools/testing/selftests/net/can/test_vxcan_gw.sh
-
-
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+index 8475e2830..d241aafe3 100644
+--- a/drivers/net/can/vxcan.c
++++ b/drivers/net/can/vxcan.c
+@@ -68,8 +68,8 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
+ 
+ 	/* the cloned skb points to the skb extension of the already cloned
+ 	 * oskb with an increased refcount. skb_ext_add() creates a copy to
+-	 * separate the skb extension data which is needed to start with a
+-	 * fresh can_gw_hops counter in the other namespace.
++	 * separate the skb extension data, as can_skb_uid and, in another
++	 * network namespace, can_gw_hops and can_iif are changed below.
+ 	 */
+ 	csx = skb_ext_add(skb, SKB_EXT_CAN);
+ 	if (!csx) {
+diff --git a/include/net/can.h b/include/net/can.h
+index 2b8af2598..98c6fce81 100644
+--- a/include/net/can.h
++++ b/include/net/can.h
+@@ -13,7 +13,8 @@
+ 
+ /**
+  * struct can_skb_ext - skb extensions for CAN specific content
+- * @can_iif: ifindex of the first interface the CAN frame appeared on
++ * @can_iif: ifindex of the first interface the CAN frame appeared on since it
++ *           last entered the current network namespace
+  * @can_framelen: cached echo CAN frame length for bql
+  * @can_gw_hops: can-gw CAN frame time-to-live counter
+  * @can_ext_flags: CAN skb extensions flags
+diff --git a/include/uapi/linux/can/gw.h b/include/uapi/linux/can/gw.h
+index e4f095755..8843d5601 100644
+--- a/include/uapi/linux/can/gw.h
++++ b/include/uapi/linux/can/gw.h
+@@ -176,6 +176,16 @@ enum {
+  * frame can be processed as much as 'max_hops' times (which is given at module
+  * load time of the can-gw module). This value is used to reduce the number of
+  * possible hops for this gateway rule to a value smaller then max_hops.
++ * The limit only takes effect when this rule is the first one to route the
++ * frame.
++ *
++ * CGW_FLAGS_CAN_IIF_TX_OK (flag of struct rtcanmsg):
++ * Allow sending a CAN frame back to its incoming interface, the first one
++ * it appeared on since it last entered this network namespace. Without this
++ * flag the rule skips such frames without counting them, and a rule with the
++ * same source and destination interface is rejected. A frame that enters
++ * another namespace via vxcan starts there with a new incoming interface and
++ * hop counter. Routing loops across namespaces are therefore not detected.
+  *
+  * CGW_MOD_UID (length 4 bytes):
+  * Optional non-zero user defined routing job identifier to alter existing
 -- 
 2.53.0
 
