@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176371;
-	b=klZiEVL+ArxKw6/Ci+LKuEGF8a++WpRq+MBDcHAlsrBkOCuRgn1Zf3xbF3ucROsMPjEt
-	 /mC/+qL+608RyvTeuARpbNd8zEDg+6YbasWBEGabglAISYJ3/mJ8gop8N+VCnfiI3a+OZ
-	 8+09Km4oz62ZKpeSASUj1eVaWlbevmjgU9k/iOty2GmQvbFddCNXFfXxTcdV3cJSwBMSJ
-	 piXKrzN1jTU0403ixa9OapXZ0OeoVIn0SkaPQrpjc1WHF4EBPUjiOGSveK0huXkWJ1hwN
-	 whscgE0MCfO+qxaZNlRydDIKRMM5ySabEZR+FwRpkD0ZtdonPVpSUVOIiS6ILfSGKYg==
+	t=1798176372;
+	b=SHY+/CjqCmsgRnTNFHuB0kfrnTyuYLFwV/ukiTGTbCVNUMF517+CsYY/TQmo9n73Tfgl
+	 gTy0oUJIPkj/bHpak1iFp8BKXbAjm8arDBK16IgVYKQ+ptpl1Jfos1LeJfPn1ZtDxGy9t
+	 O+LTVFaLuqw+yRByHyJbN9AAa8hrjwkB7uTieHysdaOGRuwzUKwDkC3QgNREdFbg1LqSP
+	 YiAfy1ERkpGqmczjDbley/S7LPT2JmHEbdxkjWg2egx5arbLAxwGSrxYaINclfF5YscXt
+	 dzr6FkOCxvE9j8f9jqrrNWNp/gmz6RoeqRbY0yNpI/xBO5/tKIEon36uRHiKpoFFiXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176372;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=SCNt6xdFgarTfRpX5R1NePVHIhV86yZdHNVistU+RZw=;
-	b=3eEq0wfRBpOnSHu6UH6DR6iEuUyV6cFW60KdcOt0wkSbr5cQWSweDreuGackJAFLM6IC
-	 tZkZKJu/NQj6o0ZA9yb1pu8zUWWaxGGUWCpOFj7/M1/CzaZxhqclTIdiek2ZQdA/yc4Ya
-	 XY1lxiyrrspoyztCs/zyPQNecvF7xL8dLRlKX/RrgfuGLPhqiQl0/0qJhAbTjUSy8DI06
-	 mmvTqPEAqmNE382t3R1LxVYkS7BejlV4d83QapsNh4RJnzF8oEMV4AP7vndVQ+tj7APdH
-	 5rOEDU0JD+1Xj1YmMnuhmD9WHkqBYO3BLrVFi1DjN3cNcgvTpTa3qzWwLYPETvi/rFA==
+	bh=3cHJSJT7q4D0qyPRYoYjfRAxFfdbWUCUtM0eoj5AV6A=;
+	b=4qGQbWZiuprOg4AiBP5rNsND+xb6XJarbhfl+JFHc1QV0buqvbazQhqbiaooTZ7A0Ba/
+	 aAbAXpbnH066ef+hyn5UQTOD4A7Fbjxx3L7Pv87iIvayx4YZ0mPAz7a/kYuDZlOiD4LZu
+	 YQXNm5xRAL/f4cq42h+pEXqqoFzkeWcBlYGKf+u5PguIU4vl2tW+idWwulsQEledbfad+
+	 wfc0fHyToSfMAwCofdMFQMxaa6LsfvYCvmYbW4LK2ZOkdYvaVgX1Pj2lCdBSW/VJ6CEZ9
+	 RBjO4F/Wxv+o703SzZ/6fZs7N29uoJzyTU17gXYKq593bH2DoqCl5InUFTTbGqQapmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V70th938;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKX2cRr8;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CCD60A2638;
-	Fri, 25 Dec 2026 05:26:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CCD60A2638
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E31606A33B;
+	Fri, 25 Dec 2026 05:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E31606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V70th938
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKX2cRr8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798176371; x=1829712371;
+  t=1798176372; x=1829712372;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=SCNt6xdFgarTfRpX5R1NePVHIhV86yZdHNVistU+RZw=;
-  b=V70th938W3ZN+gGc2aXiQV1LTepZ/EVkAvR/sC8HcC0VZlRNnGikz6o7
-   SbGFeTUJJvgVi7JG3zNuZPXzkAbClyPUT/+vQbjpid4DYwjhpzL0Jv1LQ
-   p63sQx8rH5CrP2I7w5EW3IVwN1TpD89IvpPYUkQAMPFklhWC08DwGE6UC
-   +6s6M4D4TulBUHDbxQL114O0ccmVSLawS5vqRRa6+m3RB5OJZBRThuSxO
-   +sNBb1eAFJOh1Ac4cY47TqBFWcsxOGgqbF+iF/IgZAwPA15DbjEuKshW+
-   H8qQub3tzSWZyjulnSm7g1iG48v1mniERIKt4IzWZywhXHYxnAE5ui2ae
-   Q==;
-X-CSE-ConnectionGUID: BAxjNDwMRiiImULin0EBOw==
-X-CSE-MsgGUID: RrZnzQu4TqGAAfH1Hr7omQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134031"
+  bh=3cHJSJT7q4D0qyPRYoYjfRAxFfdbWUCUtM0eoj5AV6A=;
+  b=NKX2cRr8eaD5SCH4M4ml7lM1QD1rqmJNOCw/LecH7mn15r9ofsH/8by8
+   Fr9Iw73lIJS/MA2JBiJNUvv+gPu0+IzWRm2Q2qNNk0pEyuLxl85myRHVV
+   RoENXiyJ04xXiKdfJq4Jgs32r/tf5P6EmHqL1Cp40b04CRDsBFDoFY8IR
+   MMsBwGCDdhy+K6/t8iYs8knaffKwmj7vMzR9+4Hqg5vzrRzs3QOayIC7v
+   kGd4K8NzLEXoL/EBX1mUER0042LirJ2VZZTBDkykWOWUyj9hHi09B5DGa
+   o0E+mCOxiI1c1gnLoldL19guAatjfjyiy7ob2e1bTMo3uKpEJO9yw9K/7
+   g==;
+X-CSE-ConnectionGUID: fdpz0bZXQpugj5xCmLBFfQ==
+X-CSE-MsgGUID: itoMoWfgQ46jx7OcI23GIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134053"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7134031"
+   d="scan'208";a="7134053"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:10 -0800
-X-CSE-ConnectionGUID: Xy6VoanSSOu/1hPLDh7yiA==
-X-CSE-MsgGUID: +jwvvVM0TImOdeJjV4vhSA==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:11 -0800
+X-CSE-ConnectionGUID: NzrCrTCWQQOOf2A3hZ3Lxw==
+X-CSE-MsgGUID: vMNwOasAQCG1IakUhlO78w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324311"
+   d="scan'208";a="21324325"
 Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:09 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:11 -0800
 From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:35 +0000
-Subject: [PATCH RFC net-next 06/10] net: Add SOF_TIMESTAMPING_BIND_CLOCKID
- socket option and TX support
+Date: Fri, 25 Dec 2026 05:12:37 +0000
+Subject: [PATCH RFC net-next 08/10] packet: Support
+ SOF_TIMESTAMPING_BIND_CLOCKID
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-6-c90526c21bd4@intel.com>
+Message-Id: <20261225-auxclock_v3_netnext-v1-8-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -97,614 +97,295 @@ Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
  Christopher S M Hall <christopher.s.hall@intel.com>
 X-Mailer: b4 0.15.2
 
-Introduce SOF_TIMESTAMPING_BIND_CLOCKID and struct
-so_timestamping_clockid so applications can bind a socket's software
-timestamps to CLOCK_REALTIME or an auxiliary clock (CLOCK_AUX0..7) via
-SO_TIMESTAMPING.
+Enable SOF_TIMESTAMPING_BIND_CLOCKID on AF_PACKET sockets across
+recvmsg(), PACKET_MMAP RX_RING (TPACKET_V1..V3), and TX_RING.
 
-Validate that SOF_TIMESTAMPING_BIND_CLOCKID is passed with the
-extended struct and accompanied by SOF_TIMESTAMPING_RX_SOFTWARE or
-SOF_TIMESTAMPING_TX_SOFTWARE. Share option parsing across
-sk_setsockopt() and MPTCP via sockopt_parse_so_timestamping(), and
-return bind_clockid from getsockopt(SO_TIMESTAMPING) when the flag is
-set and the caller's buffer is large enough.
-
-Manage clock ID binding across SO_TIMESTAMPING, SO_TIMESTAMP[NS],
-SIOCGSTAMP[NS] ioctls.  Add clock ID awareness to sk_clone() and
-__sk_destruct(). Bound sockets are independent from
-netstamp_needed_key. Bound sockets never report timestamps from
-another clock: transmit software timestamps read the bound clock in
-__skb_tstamp_tx(), missing-timestamp fallbacks use
-swtstamp_fill_now(), and failed counter conversions report no
-timestamp.
-
-Add discovery of clock ID binding via ethtool.
-
-sock_bind_clockid_capable() returns false until protocol receive paths
-are wired up in subsequent patches.
+- packet_rcv() and packet_rcv_spkt() resolve skb->swtstamp into
+  skb->tstamp after ensuring the skb is not shared.
+- tpacket_rcv() converts skb->swtstamp directly into the ring header via
+  tpacket_get_bound_timestamp() without mutating skb->tstamp, and clones
+  copy_skb when SOF_TIMESTAMPING_BIND_CLOCKID is set so ancillary reads
+  via PACKET_COPY_THRESH observe the bound timestamp without affecting
+  other ptype handlers.
+- TPACKET_V3 block headers read the bound clock in prb_open_block() and
+  the empty-block path of prb_close_block().
+- TX_RING frames attach zerocopy ubufs whose completion callback
+  (tpacket_ubuf_complete()) runs from skb_orphan_frags_rx() inside
+  __skb_tstamp_tx() and reads orig_skb->tstamp. Temporarily stamp
+  orig_skb around skb_clone() via skb_clone_stamped() so the TX_RING
+  frame receives the bound-clock software timestamp.
 
 Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
 ---
- include/net/sock.h              |  35 ++++++--
- include/uapi/linux/net_tstamp.h |  19 ++++-
- net/core/skbuff.c               |  16 +++-
- net/core/sock.c                 | 177 +++++++++++++++++++++++++++++++++-------
- net/ethtool/common.c            |   1 +
- net/mptcp/sockopt.c             |  17 +---
- net/socket.c                    |  12 ++-
- 7 files changed, 221 insertions(+), 56 deletions(-)
+ net/core/skbuff.c      | 24 +++++++++++++-
+ net/core/sock.c        |  2 ++
+ net/packet/af_packet.c | 86 ++++++++++++++++++++++++++++++++++++++++++--------
+ 3 files changed, 97 insertions(+), 15 deletions(-)
 
-diff --git a/include/net/sock.h b/include/net/sock.h
-index becd703def35..60773a22f23d 100644
---- a/include/net/sock.h
-+++ b/include/net/sock.h
-@@ -2919,6 +2919,19 @@ bool skb_has_tx_timestamp(struct sk_buff *skb, const struct sock *sk);
- int skb_get_tx_timestamp(struct sk_buff *skb, struct sock *sk,
- 			 struct timespec64 *ts);
- 
-+#define SK_DEFAULT_STAMP (-1L * NSEC_PER_SEC)
-+
-+/* Stamp reported by SIOCGSTAMP: none if conversion into bound clock failed. */
-+static inline ktime_t sock_skb_stamp(const struct sock *sk,
-+				     const struct sk_buff *skb)
-+{
-+	if (unlikely(!skb->tstamp && skb->swtstamp.cs_id &&
-+		     sk_rx_clockid_bound(sk)))
-+		return SK_DEFAULT_STAMP;
-+
-+	return skb->tstamp;
-+}
-+
- static inline void
- sock_recv_timestamp(struct msghdr *msg, struct sock *sk, struct sk_buff *skb)
- {
-@@ -2938,7 +2951,7 @@ sock_recv_timestamp(struct msghdr *msg, struct sock *sk, struct sk_buff *skb)
- 	     (tsflags & SOF_TIMESTAMPING_RAW_HARDWARE)))
- 		__sock_recv_timestamp(msg, sk, skb);
- 	else
--		sock_write_timestamp(sk, kt);
-+		sock_write_timestamp(sk, sock_skb_stamp(sk, skb));
- 
- 	if (sock_flag(sk, SOCK_WIFI_STATUS) && skb_wifi_acked_valid(skb))
- 		__sock_recv_wifi_status(msg, sk, skb);
-@@ -2947,7 +2960,6 @@ sock_recv_timestamp(struct msghdr *msg, struct sock *sk, struct sk_buff *skb)
- void __sock_recv_cmsgs(struct msghdr *msg, struct sock *sk,
- 		       struct sk_buff *skb);
- 
--#define SK_DEFAULT_STAMP (-1L * NSEC_PER_SEC)
- static inline void sock_recv_cmsgs(struct msghdr *msg, struct sock *sk,
- 				   struct sk_buff *skb)
- {
-@@ -2962,7 +2974,7 @@ static inline void sock_recv_cmsgs(struct msghdr *msg, struct sock *sk,
- 	if (READ_ONCE(sk->sk_flags) & FLAGS_RECV_CMSGS)
- 		__sock_recv_cmsgs(msg, sk, skb);
- 	else if (unlikely(sock_flag(sk, SOCK_TIMESTAMP)))
--		sock_write_timestamp(sk, skb->tstamp);
-+		sock_write_timestamp(sk, sock_skb_stamp(sk, skb));
- 	else if (unlikely(sock_read_timestamp(sk) == SK_DEFAULT_STAMP))
- 		sock_write_timestamp(sk, 0);
- }
-@@ -3190,9 +3202,11 @@ static inline bool sk_dev_equal_l3scope(struct sock *sk, int dif)
- void sock_def_readable(struct sock *sk);
- 
- int sock_bindtoindex(struct sock *sk, int ifindex, bool lock_sk);
--void sock_set_timestamp(struct sock *sk, int optname, bool valbool);
-+int sock_set_timestamp(struct sock *sk, int optname, bool valbool);
- int sock_set_timestamping(struct sock *sk, int optname,
--			  struct so_timestamping timestamping);
-+			  struct so_timestamping_clockid timestamping);
-+int sockopt_parse_so_timestamping(unsigned int optlen, sockptr_t optval,
-+				  struct so_timestamping_clockid *timestamping);
- 
- bool swtstamp_clockid_valid(clockid_t clockid);
- int swtstamp_add_clockid(clockid_t clockid);
-@@ -3202,6 +3216,17 @@ bool swtstamp_skb_time(const struct sk_buff *skb, struct sock *sk,
- 		       ktime_t *kt);
- void _swtstamp_resolve(struct sk_buff *skb, struct sock *sk);
- 
-+/*
-+ * @skb must not be shared; bound sockets never report another clock,
-+ * TX-only ones included.
-+ */
-+static __always_inline void swtstamp_resolve(struct sk_buff *skb,
-+					     struct sock *sk)
-+{
-+	if (unlikely(READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID))
-+		_swtstamp_resolve(skb, sk);
-+}
-+
- static inline bool swtstamp_clock_now(clockid_t clockid, ktime_t *kt)
- {
- 	if (clockid == CLOCK_REALTIME) {
-diff --git a/include/uapi/linux/net_tstamp.h b/include/uapi/linux/net_tstamp.h
-index a93e6ea37fb3..d51cea679b1d 100644
---- a/include/uapi/linux/net_tstamp.h
-+++ b/include/uapi/linux/net_tstamp.h
-@@ -45,8 +45,9 @@ enum {
- 	SOF_TIMESTAMPING_OPT_ID_TCP = (1 << 16),
- 	SOF_TIMESTAMPING_OPT_RX_FILTER = (1 << 17),
- 	SOF_TIMESTAMPING_TX_COMPLETION = (1 << 18),
-+	SOF_TIMESTAMPING_BIND_CLOCKID = (1 << 19),
- 
--	SOF_TIMESTAMPING_LAST = SOF_TIMESTAMPING_TX_COMPLETION,
-+	SOF_TIMESTAMPING_LAST = SOF_TIMESTAMPING_BIND_CLOCKID,
- 	SOF_TIMESTAMPING_MASK = (SOF_TIMESTAMPING_LAST - 1) |
- 				 SOF_TIMESTAMPING_LAST
- };
-@@ -74,6 +75,22 @@ struct so_timestamping {
- 	int bind_phc;
- };
- 
-+/**
-+ * struct so_timestamping_clockid - SO_TIMESTAMPING parameter with a clock ID
-+ *
-+ * @flags:		SO_TIMESTAMPING flags
-+ * @bind_phc:		Index of PTP virtual clock bound to sock. This is
-+ *			available if flag SOF_TIMESTAMPING_BIND_PHC is set.
-+ * @bind_clockid:	Clock ID that software timestamps are reported in,
-+ *			CLOCK_REALTIME or CLOCK_AUX0 to CLOCK_AUX7. This is
-+ *			available if flag SOF_TIMESTAMPING_BIND_CLOCKID is set.
-+ */
-+struct so_timestamping_clockid {
-+	int flags;
-+	int bind_phc;
-+	__kernel_clockid_t bind_clockid;
-+};
-+
- /**
-  * struct hwtstamp_config - %SIOCGHWTSTAMP and %SIOCSHWTSTAMP parameter
-  *
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 5be0a1da78e7..ea623d70cfd3 100644
+index ea623d70cfd3..f4cb3ffec3d8 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -6165,8 +6165,9 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
- 		     struct skb_shared_hwtstamps *hwtstamps,
- 		     struct sock *sk, int tstype)
- {
-+	bool tsonly, bound, opt_stats = false;
-+	ktime_t bound_kt = 0;
- 	struct sk_buff *skb;
--	bool tsonly, opt_stats = false;
- 	u32 tsflags;
- 
- 	if (!sk)
-@@ -6188,6 +6189,11 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
- 	if (!skb_may_tx_timestamp(sk, tsonly))
- 		return;
- 
-+	bound = !hwtstamps && (tsflags & SOF_TIMESTAMPING_BIND_CLOCKID);
-+	if (bound &&
-+	    !swtstamp_clock_now(READ_ONCE(sk->sk_swtstamp_clockid), &bound_kt))
-+		return;
-+
- 	if (tsonly) {
- #ifdef CONFIG_INET
- 		if ((tsflags & SOF_TIMESTAMPING_OPT_STATS) &&
-@@ -6215,10 +6221,14 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
- 		skb_shinfo(skb)->tskey = skb_shinfo(orig_skb)->tskey;
- 	}
- 
--	if (hwtstamps)
-+	if (hwtstamps) {
- 		*skb_hwtstamps(skb) = *hwtstamps;
--	else
-+	} else if (bound) {
-+		skb->tstamp = bound_kt;
-+		skb->tstamp_type = SKB_CLOCK_REALTIME;
-+	} else {
- 		__net_timestamp(skb);
-+	}
- 
- 	__skb_complete_tx_timestamp(skb, sk, tstype, opt_stats);
+@@ -6160,6 +6160,25 @@ static void skb_tstamp_tx_report_bpf_timestamping(struct sk_buff *skb,
+ 	bpf_skops_tx_timestamping(sk, skb, op);
  }
+ 
++/*
++ * Orphaning a zerocopy PF_PACKET frame completes the TX_RING entry, which
++ * reads its software timestamp from @orig_skb.
++ */
++static struct sk_buff *skb_clone_stamped(struct sk_buff *orig_skb, ktime_t kt)
++{
++	ktime_t tstamp = orig_skb->tstamp;
++	u8 type = orig_skb->tstamp_type;
++	struct sk_buff *skb;
++
++	orig_skb->tstamp = kt;
++	orig_skb->tstamp_type = SKB_CLOCK_REALTIME;
++	skb = skb_clone(orig_skb, GFP_ATOMIC);
++	orig_skb->tstamp = tstamp;
++	orig_skb->tstamp_type = type;
++
++	return skb;
++}
++
+ void __skb_tstamp_tx(struct sk_buff *orig_skb,
+ 		     const struct sk_buff *ack_skb,
+ 		     struct skb_shared_hwtstamps *hwtstamps,
+@@ -6205,7 +6224,10 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
+ #endif
+ 			skb = alloc_skb(0, GFP_ATOMIC);
+ 	} else {
+-		skb = skb_clone(orig_skb, GFP_ATOMIC);
++		if (bound && tstype == SCM_TSTAMP_SND && skb_zcopy(orig_skb))
++			skb = skb_clone_stamped(orig_skb, bound_kt);
++		else
++			skb = skb_clone(orig_skb, GFP_ATOMIC);
+ 
+ 		if (skb && skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
+ 			kfree_skb(skb);
 diff --git a/net/core/sock.c b/net/core/sock.c
-index 8136b4921a85..da22af4d4742 100644
+index 7c30f9c6fe64..ac5bc9e3d038 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -477,10 +477,12 @@ static bool sock_needs_netstamp(const struct sock *sk)
- 	}
- }
- 
-+/* Bound sockets replace skb->tstamp with a stamp in their own clock. */
- static bool sock_wants_netstamp(const struct sock *sk)
+@@ -912,6 +912,8 @@ static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
+ static bool sock_bind_clockid_capable(const struct sock *sk)
  {
- 	return sock_needs_netstamp(sk) &&
--	       (sk->sk_flags & SK_FLAGS_TIMESTAMP);
-+	       (sk->sk_flags & SK_FLAGS_TIMESTAMP) &&
-+	       !(sk->sk_tsflags & SOF_TIMESTAMPING_BIND_CLOCKID);
- }
- 
- static void sock_update_netstamp(const struct sock *sk, bool had)
-@@ -816,32 +818,58 @@ void sock_set_sndtimeo(struct sock *sk, s64 secs)
- }
- EXPORT_SYMBOL(sock_set_sndtimeo);
- 
--static void __sock_set_timestamps(struct sock *sk, bool val, bool new, bool ns)
-+/*
-+ * SO_TIMESTAMP[NS] and SIOCGSTAMP[NS] request receive timestamps, using
-+ * the bound clock when SOF_TIMESTAMPING_BIND_CLOCKID is set.
-+ */
-+static int sock_swtstamp_rx_get(struct sock *sk)
- {
-+	int err;
-+
-+	if (!(sk->sk_tsflags & SOF_TIMESTAMPING_BIND_CLOCKID) ||
-+	    sock_flag(sk, SOCK_SWTSTAMP_RX))
-+		return 0;
-+
-+	err = swtstamp_add_clockid(sk->sk_swtstamp_clockid);
-+	if (!err)
-+		sock_set_flag(sk, SOCK_SWTSTAMP_RX);
-+
-+	return err;
-+}
-+
-+static int __sock_set_timestamps(struct sock *sk, bool val, bool new, bool ns)
-+{
-+	if (val) {
-+		int err = sock_swtstamp_rx_get(sk);
-+
-+		if (err)
-+			return err;
-+	}
-+
- 	sock_valbool_flag(sk, SOCK_RCVTSTAMP, val);
- 	sock_valbool_flag(sk, SOCK_RCVTSTAMPNS, val && ns);
--	if (val)  {
-+	if (val) {
- 		sock_valbool_flag(sk, SOCK_TSTAMP_NEW, new);
- 		sock_enable_timestamp(sk, SOCK_TIMESTAMP);
- 	}
-+
-+	return 0;
- }
- 
--void sock_set_timestamp(struct sock *sk, int optname, bool valbool)
-+int sock_set_timestamp(struct sock *sk, int optname, bool valbool)
- {
- 	switch (optname) {
- 	case SO_TIMESTAMP_OLD:
--		__sock_set_timestamps(sk, valbool, false, false);
--		break;
-+		return __sock_set_timestamps(sk, valbool, false, false);
- 	case SO_TIMESTAMP_NEW:
--		__sock_set_timestamps(sk, valbool, true, false);
--		break;
-+		return __sock_set_timestamps(sk, valbool, true, false);
- 	case SO_TIMESTAMPNS_OLD:
--		__sock_set_timestamps(sk, valbool, false, true);
--		break;
-+		return __sock_set_timestamps(sk, valbool, false, true);
- 	case SO_TIMESTAMPNS_NEW:
--		__sock_set_timestamps(sk, valbool, true, true);
--		break;
-+		return __sock_set_timestamps(sk, valbool, true, true);
- 	}
-+
-+	return 0;
- }
- 
- static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
-@@ -881,11 +909,23 @@ static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
+ 	switch (sk->sk_family) {
++	case AF_PACKET:
++		return true;
+ 	case AF_INET:
+ 	case AF_INET6:
+ 		/* Only protocols that resolve the bound clock on receive. */
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index a62fb078b052..5b0dfb5801aa 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -204,7 +204,7 @@ static bool prb_retire_current_block(struct tpacket_kbdq_core *,
+ 		struct packet_sock *, unsigned int status);
+ static int prb_queue_frozen(struct tpacket_kbdq_core *);
+ static void prb_open_block(struct tpacket_kbdq_core *,
+-		struct tpacket_block_desc *);
++		struct tpacket_block_desc *, struct packet_sock *);
+ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *);
+ static void prb_fill_rxhash(struct tpacket_kbdq_core *, struct tpacket3_hdr *);
+ static void prb_clear_rxhash(struct tpacket_kbdq_core *,
+@@ -473,6 +473,32 @@ static __u32 tpacket_get_timestamp(struct sk_buff *skb, struct timespec64 *ts,
  	return 0;
  }
  
-+static bool sock_bind_clockid_capable(const struct sock *sk)
++/* A socket bound to a clock only gets software timestamps from that clock. */
++static __u32 tpacket_get_bound_timestamp(struct sk_buff *skb, struct sock *sk,
++					 struct timespec64 *ts,
++					 unsigned int flags)
 +{
-+	switch (sk->sk_family) {
-+	default:
-+		return false;
-+	}
-+}
++	__u32 ts_status;
++	ktime_t kt;
 +
- int sock_set_timestamping(struct sock *sk, int optname,
--			  struct so_timestamping timestamping)
-+			  struct so_timestamping_clockid timestamping)
- {
-+	clockid_t clockid_old = READ_ONCE(sk->sk_swtstamp_clockid);
-+	clockid_t clockid = timestamping.bind_clockid;
- 	bool netstamp_old = sock_wants_netstamp(sk);
-+	bool rx_old = sk_rx_clockid_bound(sk);
- 	int val = timestamping.flags;
-+	bool rx_new, added = false;
- 	int ret;
- 
- 	if (val & ~SOF_TIMESTAMPING_MASK)
-@@ -895,6 +935,16 @@ int sock_set_timestamping(struct sock *sk, int optname,
- 	    !(val & SOF_TIMESTAMPING_OPT_ID))
- 		return -EINVAL;
- 
-+	if (val & SOF_TIMESTAMPING_BIND_CLOCKID) {
-+		if (!(val & (SOF_TIMESTAMPING_RX_SOFTWARE |
-+			     SOF_TIMESTAMPING_TX_SOFTWARE)) ||
-+		    !swtstamp_clockid_valid(clockid))
-+			return -EINVAL;
++	ts_status = tpacket_get_timestamp(skb, ts,
++					  flags & ~SOF_TIMESTAMPING_SOFTWARE);
++	if (ts_status)
++		return ts_status;
 +
-+		if (!sock_bind_clockid_capable(sk))
-+			return -EOPNOTSUPP;
++	if (swtstamp_skb_time(skb, sk, &kt)) {
++		*ts = ktime_to_timespec64(kt);
++		return TP_STATUS_TS_SOFTWARE;
 +	}
 +
- 	if (val & SOF_TIMESTAMPING_OPT_ID &&
- 	    !(sk->sk_tsflags & SOF_TIMESTAMPING_OPT_ID)) {
- 		if (sk_is_tcp(sk)) {
-@@ -914,18 +964,38 @@ int sock_set_timestamping(struct sock *sk, int optname,
- 	    !(val & SOF_TIMESTAMPING_OPT_TSONLY))
- 		return -EINVAL;
- 
-+	rx_new = val & SOF_TIMESTAMPING_BIND_CLOCKID &&
-+		 (val & SOF_TIMESTAMPING_RX_SOFTWARE ||
-+		  sock_flag(sk, SOCK_TIMESTAMP));
-+	if (rx_new && (!rx_old || clockid != clockid_old)) {
-+		ret = swtstamp_add_clockid(clockid);
-+		if (ret)
-+			return ret;
-+		added = true;
-+	}
-+
- 	if (val & SOF_TIMESTAMPING_BIND_PHC) {
- 		ret = sock_timestamping_bind_phc(sk, timestamping.bind_phc);
--		if (ret)
-+		if (ret) {
-+			if (added)
-+				swtstamp_del_clockid(clockid);
- 			return ret;
-+		}
- 	}
- 
-+	if (val & SOF_TIMESTAMPING_BIND_CLOCKID)
-+		WRITE_ONCE(sk->sk_swtstamp_clockid, clockid);
- 	WRITE_ONCE(sk->sk_tsflags, val);
-+	sock_valbool_flag(sk, SOCK_SWTSTAMP_RX, rx_new);
- 	sock_valbool_flag(sk, SOCK_TSTAMP_NEW, optname == SO_TIMESTAMPING_NEW);
- 	sock_valbool_flag(sk, SOCK_TIMESTAMPING_ANY, !!(val & TSFLAGS_ANY));
- 
-+	if (rx_old && (!rx_new || clockid != clockid_old))
-+		swtstamp_del_clockid(clockid_old);
-+
- 	sock_valbool_flag(sk, SOCK_TIMESTAMPING_RX_SOFTWARE,
--			  val & SOF_TIMESTAMPING_RX_SOFTWARE);
-+			  val & SOF_TIMESTAMPING_RX_SOFTWARE &&
-+			  !(val & SOF_TIMESTAMPING_BIND_CLOCKID));
- 	sock_update_netstamp(sk, netstamp_old);
- 
- 	return 0;
-@@ -1177,6 +1247,34 @@ static int sockopt_validate_clockid(__kernel_clockid_t value)
- 	return -EINVAL;
- }
- 
-+int sockopt_parse_so_timestamping(unsigned int optlen, sockptr_t optval,
-+				  struct so_timestamping_clockid *timestamping)
-+{
-+	size_t len;
-+
-+	memset(timestamping, 0, sizeof(*timestamping));
-+
-+	if (optlen < sizeof(timestamping->flags))
-+		return -EINVAL;
-+
-+	/* Other lengths are treated as flags only for compatibility. */
-+	if (optlen == sizeof(*timestamping))
-+		len = sizeof(*timestamping);
-+	else if (optlen == sizeof(struct so_timestamping))
-+		len = sizeof(struct so_timestamping);
++	if (swtstamp_fill_now(skb, sk, &kt))
++		*ts = ktime_to_timespec64(kt);
 +	else
-+		len = sizeof(timestamping->flags);
-+
-+	if (copy_from_sockptr(timestamping, optval, len))
-+		return -EFAULT;
-+
-+	if (len < sizeof(*timestamping) &&
-+	    timestamping->flags & SOF_TIMESTAMPING_BIND_CLOCKID)
-+		return -EINVAL;
++		*ts = (struct timespec64){};
 +
 +	return 0;
++}
++
+ static __u32 __packet_set_timestamp(struct packet_sock *po, void *frame,
+ 				    struct sk_buff *skb)
+ {
+@@ -674,7 +700,7 @@ static void init_prb_bdqc(struct packet_sock *po,
+ 		      CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+ 	hrtimer_start(&p1->retire_blk_timer, p1->interval_ktime,
+ 		      HRTIMER_MODE_REL_SOFT);
+-	prb_open_block(p1, pbd);
++	prb_open_block(p1, pbd, po);
+ }
+ 
+ /*
+@@ -752,7 +778,7 @@ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *t)
+ 			 * opening a block thaws the queue,restarts timer
+ 			 * Thawing/timer-refresh is a side effect.
+ 			 */
+-			prb_open_block(pkc, pbd);
++			prb_open_block(pkc, pbd, po);
+ 		}
+ 	}
+ 
+@@ -796,6 +822,24 @@ static void prb_flush_block(struct tpacket_kbdq_core *pkc1,
+ #endif
+ }
+ 
++/* A socket bound to a clock timestamps its blocks in that clock. */
++static void packet_get_swtime(const struct packet_sock *po,
++			      struct timespec64 *ts)
++{
++	const struct sock *sk = &po->sk;
++	ktime_t kt;
++
++	if (!(READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID)) {
++		ktime_get_real_ts64(ts);
++		return;
++	}
++
++	if (swtstamp_clock_now(READ_ONCE(sk->sk_swtstamp_clockid), &kt))
++		*ts = ktime_to_timespec64(kt);
++	else
++		*ts = (struct timespec64){};
 +}
 +
  /*
-  *	This is meant for all protocols to use and covers goings on
-  *	at the socket level. Everything here is generic.
-@@ -1185,7 +1283,7 @@ static int sockopt_validate_clockid(__kernel_clockid_t value)
- int sk_setsockopt(struct sock *sk, int level, int optname,
- 		  sockptr_t optval, unsigned int optlen)
- {
--	struct so_timestamping timestamping;
-+	struct so_timestamping_clockid timestamping;
- 	struct socket *sock = sk->sk_socket;
- 	struct sock_txtime sk_txtime;
- 	int val;
-@@ -1420,21 +1518,15 @@ int sk_setsockopt(struct sock *sk, int level, int optname,
- 	case SO_TIMESTAMP_NEW:
- 	case SO_TIMESTAMPNS_OLD:
- 	case SO_TIMESTAMPNS_NEW:
--		sock_set_timestamp(sk, optname, valbool);
-+		ret = sock_set_timestamp(sk, optname, valbool);
- 		break;
- 
- 	case SO_TIMESTAMPING_NEW:
- 	case SO_TIMESTAMPING_OLD:
--		if (optlen == sizeof(timestamping)) {
--			if (copy_from_sockptr(&timestamping, optval,
--					      sizeof(timestamping))) {
--				ret = -EFAULT;
--				break;
--			}
--		} else {
--			memset(&timestamping, 0, sizeof(timestamping));
--			timestamping.flags = val;
--		}
-+		ret = sockopt_parse_so_timestamping(optlen, optval,
-+						    &timestamping);
-+		if (ret)
-+			break;
- 		ret = sock_set_timestamping(sk, optname, timestamping);
- 		break;
- 
-@@ -1793,7 +1885,7 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
- 		struct __kernel_old_timeval tm;
- 		struct  __kernel_sock_timeval stm;
- 		struct sock_txtime txtime;
--		struct so_timestamping timestamping;
-+		struct so_timestamping_clockid timestamping;
- 	} v;
- 
- 	int lv = sizeof(int);
-@@ -1898,7 +1990,7 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
- 
- 	case SO_TIMESTAMPING_OLD:
- 	case SO_TIMESTAMPING_NEW:
--		lv = sizeof(v.timestamping);
-+		lv = sizeof(struct so_timestamping);
- 		/* For the later-added case SO_TIMESTAMPING_NEW: Be strict about only
- 		 * returning the flags when they were set through the same option.
- 		 * Don't change the beviour for the old case SO_TIMESTAMPING_OLD.
-@@ -1906,6 +1998,11 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
- 		if (optname == SO_TIMESTAMPING_OLD || sock_flag(sk, SOCK_TSTAMP_NEW)) {
- 			v.timestamping.flags = READ_ONCE(sk->sk_tsflags);
- 			v.timestamping.bind_phc = READ_ONCE(sk->sk_bind_phc);
-+			if (v.timestamping.flags & SOF_TIMESTAMPING_BIND_CLOCKID) {
-+				v.timestamping.bind_clockid =
-+					READ_ONCE(sk->sk_swtstamp_clockid);
-+				lv = sizeof(v.timestamping);
-+			}
- 		}
- 		break;
- 
-@@ -2399,6 +2496,9 @@ static void __sk_destruct(struct rcu_head *head)
- 
- 	sock_disable_timestamp(sk, SK_FLAGS_TIMESTAMP);
- 
-+	if (sk_rx_clockid_bound(sk))
-+		swtstamp_del_clockid(sk->sk_swtstamp_clockid);
+  * Side effect:
+  *
+@@ -832,7 +876,8 @@ static void prb_close_block(struct tpacket_kbdq_core *pkc1,
+ 		 * blocks. See prb_retire_rx_blk_timer_expired().
+ 		 */
+ 		struct timespec64 ts;
+-		ktime_get_real_ts64(&ts);
 +
- #ifdef CONFIG_BPF_SYSCALL
- 	bpf_sk_storage_free(sk);
- #endif
-@@ -2595,6 +2695,10 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
- 	if (sock_wants_netstamp(newsk))
- 		net_enable_timestamp();
- 
-+	if (sk_rx_clockid_bound(newsk) &&
-+	    !swtstamp_get_clockid(newsk->sk_swtstamp_clockid))
-+		sock_reset_flag(newsk, SOCK_SWTSTAMP_RX);
-+
- 	rcu_read_lock();
- 	filter = rcu_dereference(sk->sk_filter);
- 	if (filter != NULL)
-@@ -4022,20 +4126,31 @@ int sock_gettstamp(struct socket *sock, void __user *userstamp,
++		packet_get_swtime(po, &ts);
+ 		h1->ts_last_pkt.ts_sec = ts.tv_sec;
+ 		h1->ts_last_pkt.ts_nsec	= ts.tv_nsec;
+ 	}
+@@ -867,7 +912,7 @@ static void prb_thaw_queue(struct tpacket_kbdq_core *pkc)
+  * called may cause hrtimer to be removed and enqueued repeatedly.
+  */
+ static void prb_open_block(struct tpacket_kbdq_core *pkc1,
+-	struct tpacket_block_desc *pbd1)
++	struct tpacket_block_desc *pbd1, struct packet_sock *po)
  {
- 	struct sock *sk = sock->sk;
  	struct timespec64 ts;
-+	int err = 0;
+ 	struct tpacket_hdr_v1 *h1 = &pbd1->hdr.bh1;
+@@ -882,7 +927,7 @@ static void prb_open_block(struct tpacket_kbdq_core *pkc1,
+ 	BLOCK_NUM_PKTS(pbd1) = 0;
+ 	BLOCK_LEN(pbd1) = BLK_PLUS_PRIV(pkc1->blk_sizeof_priv);
  
- 	/* sk->sk_flags must only be changed under the socket lock,
- 	 * because sock_set_flag() uses non atomic operations.
+-	ktime_get_real_ts64(&ts);
++	packet_get_swtime(po, &ts);
+ 
+ 	h1->ts_first_pkt.ts_sec = ts.tv_sec;
+ 	h1->ts_first_pkt.ts_nsec = ts.tv_nsec;
+@@ -961,7 +1006,7 @@ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *pkc,
+ 	 * open this block and return the offset where the first packet
+ 	 * needs to get stored.
  	 */
- 	if (!sock_flag(sk, SOCK_TIMESTAMP)) {
- 		lock_sock(sk);
--		sock_enable_timestamp(sk, SOCK_TIMESTAMP);
-+		err = sock_swtstamp_rx_get(sk);
-+		if (!err)
-+			sock_enable_timestamp(sk, SOCK_TIMESTAMP);
- 		release_sock(sk);
-+		if (err)
-+			return err;
+-	prb_open_block(pkc, pbd);
++	prb_open_block(pkc, pbd, po);
+ 	return (void *)pkc->nxt_offset;
+ }
+ 
+@@ -1100,7 +1145,7 @@ static void *__packet_lookup_frame_in_block(struct packet_sock *po,
+ 			 * opening a block also thaws the queue.
+ 			 * Thawing is a side effect.
+ 			 */
+-			prb_open_block(pkc, pbd);
++			prb_open_block(pkc, pbd, po);
+ 		}
  	}
- 	ts = ktime_to_timespec64(sock_read_timestamp(sk));
- 	if (ts.tv_sec == -1)
- 		return -ENOENT;
- 	if (ts.tv_sec == 0) {
--		ktime_t kt = ktime_get_real();
-+		ktime_t kt;
+ 
+@@ -1938,6 +1983,8 @@ static int packet_rcv_spkt(struct sk_buff *skb, struct net_device *dev,
+ 	/* drop conntrack reference */
+ 	nf_reset_ct(skb);
+ 
++	swtstamp_resolve(skb, sk);
 +
-+		if (!(READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID))
-+			kt = ktime_get_real();
-+		else if (!swtstamp_clock_now(READ_ONCE(sk->sk_swtstamp_clockid),
-+					     &kt))
-+			return -ENOENT;
- 		sock_write_timestamp(sk, kt);
- 		ts = ktime_to_timespec64(kt);
- 	}
-diff --git a/net/ethtool/common.c b/net/ethtool/common.c
-index eb3a4bc67654..814b5823956b 100644
---- a/net/ethtool/common.c
-+++ b/net/ethtool/common.c
-@@ -539,6 +539,7 @@ const char sof_timestamping_names[][ETH_GSTRING_LEN] = {
- 	[const_ilog2(SOF_TIMESTAMPING_OPT_ID_TCP)]   = "option-id-tcp",
- 	[const_ilog2(SOF_TIMESTAMPING_OPT_RX_FILTER)] = "option-rx-filter",
- 	[const_ilog2(SOF_TIMESTAMPING_TX_COMPLETION)] = "tx-completion",
-+	[const_ilog2(SOF_TIMESTAMPING_BIND_CLOCKID)] = "bind-clockid",
- };
- static_assert(ARRAY_SIZE(sof_timestamping_names) == __SOF_TIMESTAMPING_CNT);
+ 	spkt = &PACKET_SKB_CB(skb)->sa.pkt;
  
-diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-index fcf6feb2a9eb..af3a2cd005cc 100644
---- a/net/mptcp/sockopt.c
-+++ b/net/mptcp/sockopt.c
-@@ -213,23 +213,14 @@ static int mptcp_setsockopt_sol_socket_timestamping(struct mptcp_sock *msk,
- 						    sockptr_t optval,
- 						    unsigned int optlen)
- {
-+	struct so_timestamping_clockid timestamping;
- 	struct mptcp_subflow_context *subflow;
- 	struct sock *sk = (struct sock *)msk;
--	struct so_timestamping timestamping;
- 	int ret;
+ 	if (dev_has_header(dev))
+@@ -2251,6 +2298,8 @@ static int packet_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	/* drop conntrack reference */
+ 	nf_reset_ct(skb);
  
--	if (optlen == sizeof(timestamping)) {
--		if (copy_from_sockptr(&timestamping, optval,
--				      sizeof(timestamping)))
--			return -EFAULT;
--	} else if (optlen == sizeof(int)) {
--		memset(&timestamping, 0, sizeof(timestamping));
--
--		if (copy_from_sockptr(&timestamping.flags, optval, sizeof(int)))
--			return -EFAULT;
--	} else {
--		return -EINVAL;
--	}
-+	ret = sockopt_parse_so_timestamping(optlen, optval, &timestamping);
-+	if (ret)
-+		return ret;
- 
- 	ret = sock_setsockopt(sk->sk_socket, SOL_SOCKET, optname,
- 			      KERNEL_SOCKPTR(&timestamping),
-diff --git a/net/socket.c b/net/socket.c
-index d32eb37e1efb..0526354b366f 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -994,14 +994,21 @@ void __sock_recv_timestamp(struct msghdr *msg, struct sock *sk,
- 	ktime_t hwtstamp;
- 	u32 tsflags;
- 
-+	tsflags = READ_ONCE(sk->sk_tsflags);
++	swtstamp_resolve(skb, sk);
 +
- 	/* Race occurred between timestamp enabling and packet
- 	   receiving.  Fill in the current time for now. */
- 	if (need_software_tstamp && skb->tstamp == 0) {
--		__net_timestamp(skb);
-+		ktime_t now;
-+
-+		if (!(tsflags & SOF_TIMESTAMPING_BIND_CLOCKID))
-+			__net_timestamp(skb);
-+		else if (swtstamp_fill_now(skb, sk, &now))
-+			skb->tstamp = now;
- 		false_tstamp = 1;
- 	}
+ 	spin_lock(&sk->sk_receive_queue.lock);
+ 	po->stats.stats1.tp_packets++;
+ 	sock_skb_set_dropcount(sk, skb);
+@@ -2295,6 +2344,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	__u32 ts_status;
+ 	unsigned int slot_id = 0;
+ 	int vnet_hdr_sz = 0;
++	bool bind_clockid;
  
--	if (need_software_tstamp) {
-+	if (need_software_tstamp && skb->tstamp) {
- 		if (!sock_flag(sk, SOCK_RCVTSTAMPNS)) {
- 			if (new_tstamp) {
- 				struct __kernel_sock_timeval tv;
-@@ -1034,7 +1041,6 @@ void __sock_recv_timestamp(struct msghdr *msg, struct sock *sk,
- 	}
+ 	/* struct tpacket{2,3}_hdr is aligned to a multiple of TPACKET_ALIGNMENT.
+ 	 * We may add members to them until current aligned size without forcing
+@@ -2308,6 +2358,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
  
- 	memset(&tss, 0, sizeof(tss));
--	tsflags = READ_ONCE(sk->sk_tsflags);
- 	if (tsflags & SOF_TIMESTAMPING_SOFTWARE &&
- 	    (tsflags & SOF_TIMESTAMPING_RX_SOFTWARE ||
- 	    skb_is_err_queue(skb) ||
+ 	sk = pt->af_packet_priv;
+ 	po = pkt_sk(sk);
++	bind_clockid = READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID;
+ 
+ 	if (!net_eq(dev_net(dev), sock_net(sk)))
+ 		goto drop;
+@@ -2365,7 +2416,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 		if (macoff + snaplen > po->rx_ring.frame_size) {
+ 			if (READ_ONCE(po->copy_thresh) &&
+ 			    atomic_read(&sk->sk_rmem_alloc) < sk->sk_rcvbuf) {
+-				if (skb_shared(skb)) {
++				if (skb_shared(skb) || bind_clockid) {
+ 					copy_skb = skb_clone(skb, GFP_ATOMIC);
+ 				} else {
+ 					copy_skb = skb_get(skb);
+@@ -2375,6 +2426,8 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 					memset(&PACKET_SKB_CB(copy_skb)->sa.ll, 0,
+ 					       sizeof(PACKET_SKB_CB(copy_skb)->sa.ll));
+ 					skb_set_owner_r(copy_skb, sk);
++					if (bind_clockid)
++						_swtstamp_resolve(copy_skb, sk);
+ 				}
+ 			}
+ 			snaplen = po->rx_ring.frame_size - macoff;
+@@ -2443,11 +2496,16 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	/* Always timestamp; prefer an existing software timestamp taken
+ 	 * closer to the time of capture.
+ 	 */
+-	ts_status = tpacket_get_timestamp(skb, &ts,
+-					  READ_ONCE(po->tp_tstamp) |
+-					  SOF_TIMESTAMPING_SOFTWARE);
+-	if (!ts_status)
+-		ktime_get_real_ts64(&ts);
++	if (bind_clockid) {
++		ts_status = tpacket_get_bound_timestamp(skb, sk, &ts,
++							READ_ONCE(po->tp_tstamp));
++	} else {
++		ts_status = tpacket_get_timestamp(skb, &ts,
++						  READ_ONCE(po->tp_tstamp) |
++						  SOF_TIMESTAMPING_SOFTWARE);
++		if (!ts_status)
++			ktime_get_real_ts64(&ts);
++	}
+ 
+ 	status |= ts_status;
+ 
 
 -- 
 2.34.1
