@@ -1,106 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204227;
-	b=S5UdkmedaVpBbtX3MoF64EkbqfTO/omsAG6Ag3+eHfclCP4Ulq3rvXil352GCGFyu1eg
-	 FS9F3cMei5S797g3cRpvTfPVzK40o/pfYRUltXfji0VgxAWXEGon5w3g5PLpf/gFhNP42
-	 zmiMCBA5UTSh6/rh8AdaOHpbJJ1G20NoiO8TVKN8xg4uWKG57sY+pfn9gtmtpfRQRsUWD
-	 93i8sJsGXJaQsx/2k1sUsGmlZC3HfJln/Sqc9awOYSw9eru/dWABMKkWvOWh/2UjBobhq
-	 3PzVLCUXZB2G+IHR+h9Wfv+b99E3lswc7hYdl32M3wDqc3hZMOQk+/3H49FnqiaOwuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204227;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p9p5xgdLI31mGx4d33gin16nHYU0LEAPuVdhO65pOms=;
-	b=5f9HlacwZ30tSRFJt72n+ikPiGrC0qn+Dln1prueMIXPealBS2j96bQk+enKXMMDTODA
-	 ifXPKNn0f11ViR49cDuwql3TvZW8LhkwRQwALVM4TnE+eY6sMKg7gaDZg1b+ro0EHH1Ku
-	 henwXfZcFJCSAOSMSW85Y5vEfrB9V0I01Lqc3Mjd9iLd4FqrXu5WS3kxXV+EfOiAnJgzn
-	 ocG+M1LJdMy6uxigmaBxeq3AGoktICxUK/Mxl/gIlX5wRFb75pv1wH7ZtPWzDqJZuZR+A
-	 EcCk0LMGtbfaSMXIstGtIvzB5QwT3+upnvV0qVixYPZqwVNWj9KKfU/pDKzdNUrpKPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sebastiandrazsky.com;
-	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=B5imDqEO;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798206569;
+	b=DzX+CkLx8gUcdLw57mhU710YsOsbDGQNFCPwtrOw1W4iMvaMze1ewXnWVH0MS1F3F2U9
+	 D4hvVDCr0V8JrfM4Xo1leEpU9xtndLNxKTyvx7Uv3UBgo6Az83KYlITLIucP9IzuWAS6R
+	 sHYOcNYRkLR6b73dDeb/J+MO02GvVWAk45z64h1aTzg/nXgH4PodGd1yWUrC7dPai4vlD
+	 knRRoXoqHtYv46K4Q/Pmx4zRjcM9bDvEfkOo8GHqRGqU3/GVPYDs/Kwd5sy4rKUfeG4ou
+	 N4c5DgAv3LzxZqVrnNyS0yXeksd30+lVpxMxTVP4Gmp9A14nwjO2BWT4UL+Q9dnbZeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206569;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zFgalYmDbzuD2uQ9idG3VITYRq6cP87qFj8yJeEg74w=;
+	b=qI/T+nWgqcG0EGIAEicxbriWZMNenPBNl+s8IPtnPaZIqpCh9HamTNhIoyqr4JdanTZH
+	 oTDIYV4R+2Dyo2Bkv2lYBrCf3U8IzEfTEUlT+otiAWIFFeJ5mq+QWF6JQTjlSFEXfjyvX
+	 GD2B94pZF3K4AXVijWuJDc5vdXt+JGC4pczLLKGhTde8xGI7NoFb6xcm5t84uv9AcxW0a
+	 rEaYDJFUXO2rKL8JVKTbneGKppeJI0b2ukEw0vVmLTRDqL6cFJi6nqOaahURlQDPkvUo0
+	 R7JzhnjGAPWeKlh3q5j437VUvnnYZ8lGBsR/iJccWjje2vDHrrVMxdHhGpeN4c6LIIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=niqohyl5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.25
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012025.outbound.protection.outlook.com [52.101.48.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31B7606A336
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 13:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31B7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9BE9606A31A;
+	Fri, 25 Dec 2026 13:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9BE9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=B5imDqEO
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so18259295e9.1
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 05:10:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798204225; x=1798809025; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p9p5xgdLI31mGx4d33gin16nHYU0LEAPuVdhO65pOms=;
-        b=B5imDqEOt77bkKo5kjiDs5U8DdbomlW3E8hccyvkbkMaZ0zm//Ua60ofzA2dlCW/mM
-         sHrQJIt8hQskKH6JLOW2JqxFRzzqLzKH3lZwJ0uIJDq2CJYHIrpiJs+5scoeBctkJEm5
-         GtplrdYZfItFsQZBbZXBO5P+qCUp/U7/ki9E8T2+/kXgsz6qFd7o07fXajujYiz2/8pJ
-         S84cIihG96IfGAu9cX1gFyNLZCMyPGAFlvrN9eMsXXOKU7b7eUKNsqTBKYzGOIuA9NaL
-         aY7Jt7mZ906ZIQ2s65irFBEf/5w8aG4VR6uIcHFXmW4y/nYAgMadTXEp9RALO64jrXZk
-         y6Lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798204225; x=1798809025;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p9p5xgdLI31mGx4d33gin16nHYU0LEAPuVdhO65pOms=;
-        b=FSP9904aQSsixjYYtDE+duFdvg9YZ3yD4jNKEojTX+YSMdvmGF9zFE5UIMvdsxKwaV
-         YtMooeaibZEpWW5wQ8y9WzvV8pGroCqn9Z/g3CYY4vuERrroQ0FJ4/O7YMJcSTvLYAL+
-         boeEOnWLzsnVzAweBVUzjvJmK161Qw999vVcwkixnWxanFEPFyL/MiLl00PEnpG48SHw
-         9SwxgXLBH0iTdgvGfu2TTW0dAJ4rVKZU23pqWwztspn9saSagqffPvpe7AHZxme7k4cQ
-         sfqk8XctadTupJodVPb/u2u6UlR4W6X50inR6fltJf3hyLv2w2RRWS102Lph5lPGOWZ1
-         R6lA==
-X-Forwarded-Encrypted: i=1; AL+hErERPmQkz85l6ncmuxoeJGByQ4NgZloo75cIhLyezEEULKKX7Y77c5FO6f+LULtFs4wTaxNsTvU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzUZdavH7vqN2SVCqf93ucrN+9UkoOoo/iWwSx6glJl1g+Fmlz
-	Ro8gr96iLq11dxdxWHK7PSAAwXcFMSk0wAXEV74OrbxZnmADsyU8S+KLcGLPOTdFOM/N
-X-Gm-Gg: AZFdTZfQ3GqYOqwC9ISswpGO6kZttud/Yh4hR3GQwsPGIobZIHD+HVI1BOyGk6qcChd
-	XDuvYdkCNVy8VCPk5q4jAw4yombzMN7JngtK8NIJZJtvpJ6Kd8CsxQoQRbnU2wAMaJdbNJj/tiU
-	hfO57ecb6A+XZ4bzjNGWhv+J9ld3XX8i7tByKCtm0W6g9JCOS2Bp3T0p/2K6b2x1ElpqRVYtxAs
-	y81AJlpmP+2xMVjVyfHPkuHhEE+cDVrLVGHqmJpQreYBF/L+N9sdrNN9EF/fpFizT+8KA9mMlaM
-	KZH34Dx86Owpp5RKnsmtQhG7drl9C4QY9E6oODKnGf3nMlsNClzIiuQ+52/c1p21a466OGobIYs
-	cKRfV/1OzAytv8kwN5iFebzAX+uYkn1MQVILVx58qrFE14dfpG6EADYHV6aQFUaX1XyvZYldura
-	CKgye2B9dNpveF7Siab5kVO9VqZptlPJ2M7B5JvyQp9zt/utN0W9cn6jaExiRNlux2zi60YlEjH
-	JFMAc4fqnsmSd12TyDfyQnD4gjUkwrJpRM1n0wAccfIgUqtKhvo41KHVcKCUi6advKEAkzukJq1
-	zeH5IEk2IsrxlbY15ouAnlllIkvQp+6bR4TzU4ToIduxP0/Hk2oPAsl+hV9lytI2C4Hdh5KsJHf
-	4yWCcjraVRW5hFCcg+R1BWg+3p2V4BKaUwqZHIUFJDVM3jJsQsxhHUwO7HyJbIINRco22iBjsrl
-	vG4blJDvGx2Rw5jSAufaprgO4sB5onBSCCebKsR6tTfVA0iRcDub25RZDyrXNrxps=
-X-Received: by 2002:a5d:5d0e:0:b0:4f1:5f1d:5665 with SMTP id ffacd0b85a97d-4f15f1d5d65mr314591f8f.19.1798204224923;
-        Fri, 25 Dec 2026 05:10:24 -0800 (PST)
-Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 05:10:24 -0800 (PST)
-From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	Sebastian Drazsky <sebastian@sebastiandrazsky.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf-next 11/15] bpf: Track the length of the packet in the equations
-Date: Fri, 25 Dec 2026 14:09:45 +0100
-Message-ID: <20261225130949.55536-12-sebastian@sebastiandrazsky.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
-References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=niqohyl5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RSUhgq+XSLLSTU9SFVHTzCBC/YPsLZPzDhqM1fgr/4jWZ141TLE4UUjWYAWy6Xa4NcWQBbMivL40gNLY/8R3vYK7mZzhUSYzBiq5VBdd9N2OSNPKY8CyXZzZ5XMOLRaknXylT8pT+S3SEKW2Lk5NtocHcHphlHfAahCsazRKfth/A+S1eHBfFl8izkrcGuvJJ82j8ivj9x1i5MV7sgdabwqF09IHrcbVVcQHT4CcsOlxXeQhxJu/G+gnyMtJq82N/TFXGX7ysVYrtlWm+xBt1yUobylSHNcwGMdumOAKq7Z+fEovvI4ETNJ+PL2woPZf0xltzzPF8Mjjo55yFdK9Rg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zFgalYmDbzuD2uQ9idG3VITYRq6cP87qFj8yJeEg74w=;
+ b=jYVXcGk7EFZKfbKbu1e/UGX+P4XfgNwF7lzVeD5vUJYNYVzWrELdcYbdmWVioDaaj3MZZwTg/C+ya2hLxc3tvafbsatQ3F8Pj5JnMn/4a6efJqDp2K/WJuUVNH3DBEyyMIHk8usJs+EzdfVHSVlbeiRgYpoppMga9aVouHCer8b112tvQgJ32hZ5d0re0eO+iB7wNJduN50Rwx4UQ/6+1vaTzONfSS6PoVbv09XfUNGxQbuYTny3K64m24QeuTfeaHbia0vX9gOWp3bJiFbW8x9UqAUilE2RRlsS/bPJG/651XeLL2X5Bs6BIdVbslrnFoArbDes4vYUgbgM1zqH1A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zFgalYmDbzuD2uQ9idG3VITYRq6cP87qFj8yJeEg74w=;
+ b=niqohyl5EifVzoRbKTPH/qPdlDMRj1DQDhof536Ahpd+jv+x6yOIN8wyjIm37uDMYA+8OTg+RVPwqYhxJGRmLgTtTrA96BMV/XmVCPcFJbbufaypASy9vG6YXjrhqpwT7UWy6U8fKB6icCP6PBmdz3jzUmL/HUfoPUMW8GC1wtuAixIe8dStIPlF3B9AOCH2Qvbd49Qwbv8c6HJDOZbdFCjPzKMTcoraEchmVwHb8wb+pBffKdvVvt3+7zVCSs81YjOZT/OExJGMXnIAc+2Ju6bw9hkA3GtDY4F5ju+jpPgg7JImDi3BQfrx4JIaORLsEjsGMWWFNPx9juwsmXTwlg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by IA3PR12MB692094.namprd12.prod.outlook.com (2603:10b6:208:712::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Fri, 25 Dec
+ 2026 13:49:26 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
+ 13:49:26 +0000
+Date: Fri, 25 Dec 2026 15:49:16 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Dave Seddon <dave.seddon.ca@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Petr Machata <petrm@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org, magomedov.murat@gmail.com
+Subject: Re: [RFC PATCH net-next 0/2] vxlan: FDB entries with a different
+ source VNI
+Message-ID: <20261225134916.GA3036136@shredder>
+References: <20261221222554.1077961-1-dave.seddon.ca@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221222554.1077961-1-dave.seddon.ca@gmail.com>
+X-ClientProxiedBy: TL2P290CA0027.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::11) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,761 +103,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA3PR12MB692094:EE_
+X-MS-Office365-Filtering-Correlation-Id: 431b081d-1683-4f86-fb15-08df628de3c4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|261223233116899003|23010399003|366016|1800799024|11063799006|5023799004|56012099006|22082099003|18002099003|261102123227099003|261022075727099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	PjVWcTUfGctPEwB6fX4drxhVNswRYEj6OM27ASz8sdubQG20P9zdQC6a9Kdg2H2KqvDD9+TJVc31Y6KuhxAzXLOFny+aLO8oFwT0LNCD7hBrNkmoMu5niYsAi65itY8iL+QUbiE6L+WU4yMInTzHeRPCOgCVFXVRqKWHVPDpJXS0ZzYOPhfyngG9O52h+LWD/KI4jifRWKn+c2abcxOSL0TDI45RipXZVuKsJ1jVT0eJoPxZjnkpe44nN6z+3IlfGGQ7QQr5mpguSPqA0mH6JKhCfIaMsNxy7yqHEFP1kX2eIuXa158vB7eWTL+A0937Ogu/vfIYXPX21WWXa3f4LPXunuiOiU61b/oreqkK21EBjL5dwOl3JD3YrRu2ROiYjkomPGj2HVUjrawc9Lp9N4FKwoi7Wl5KQZxw9BUIkrOyNH3CwRRKA+ICBBHxBH5+w1hZZcX5qZKVPfuBzO4WbWNLuSVNU2DDhm0mNfhliDq5iFlZhuHtSc3Sxis6+wrwohZNl4QQFCpjqwl4dJtdkabJYstHi7/VexN9yj+Vw7W9qFOBwq4yqJiwmNfPYYAwlQwM562M/bI12jqDC5MvBWqLrOryzqNrOnmyRxQewC6+Z4ZDHPuq3/lYGEiVHltPzfcaBGwJncxLv/I5w2d/NovXN6jDBdaIOwxRmCyT9Fc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(261223233116899003)(23010399003)(366016)(1800799024)(11063799006)(5023799004)(56012099006)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?a+4oXrN20vBjJ1tJU7AHAd7QZtunM2Wy5c5hWJ+3qggV/NYCH7OLtJ9t88uX?=
+ =?us-ascii?Q?AJww0NjcUiJHldyuPmxonQJJDzTfgVXLHDZ6SVx0TOpDq88vlXb79bdPSys9?=
+ =?us-ascii?Q?Jd8wd+dXr9xH+4s7ECdHXptKUFamQKjxU8b4X1Y6r0hCOPFzJzBEqrP240mN?=
+ =?us-ascii?Q?IotCHnrvebgMdUbg/yYgjjejHTl8Jwao3Y9+e6W/wJpEa96MbF7sPFZS2zQx?=
+ =?us-ascii?Q?AkZEn3R+7O9MdUCal2QMmSWtwrw1QwQNsWCkCK7+rwh5iVBWl8os3i9gAZKB?=
+ =?us-ascii?Q?TyTwM5hSrQOA0B5gUSFsKYBjddv0CmEdBmCEnQnQOmlSS/88ebMJTXv4LHvJ?=
+ =?us-ascii?Q?ChfTS3mJUTTX5vUhEKc1A84LUwifSIZ+40jtXI7XcJ1R7iKvSLornqacJ3J7?=
+ =?us-ascii?Q?UY2ediYZv9blvD38LPJ2N0ud+VqrAmhPVwID/9hhN/eXW+Qy5jSeC2KMSEQX?=
+ =?us-ascii?Q?6VxPWB44PIHl0ZrW097Rh82EfCHaH9URKfRWckky5YAIw3ecJZcY+EnVnrl+?=
+ =?us-ascii?Q?ZVjkzIFwSm3+MIcBGhkGciDEyEtDVBG+pgcFiCCTA3AKZACK0YEG0Y7QlZny?=
+ =?us-ascii?Q?2ftJR9X4A2dbxaBRXfK2vW06L3Mi8YLlrlpwhGXgNDVWf4pytFxtEiTzKZX3?=
+ =?us-ascii?Q?+eY+8qQUidg1iBtzDcLR6Y4FtmfXMno8zTJCLZb+4WlGGpj4d/ZFCj2oAOqJ?=
+ =?us-ascii?Q?YSv4lEcwvnBL34paixt8P56Y1KnFF3U5ahYtnYULrCSlh7zUuH1OLHmSW0gn?=
+ =?us-ascii?Q?80T7W7SGm9EGDlc8xK2RZdCJTdpWvB3XxR4WKpK1O/TKi/KZm4yTEd+XXg+r?=
+ =?us-ascii?Q?zUV56v1rMe3shHc8uO7QbPo38Ec2lN0ctsmdbEKteFGxmSbI+Jo7G1AN4WpR?=
+ =?us-ascii?Q?12I9MuyJ2s9nQQ3iJyZJaVCYxql4DP8Pybr0pZxL+SPMgAynWMwA0ZV25hoS?=
+ =?us-ascii?Q?BlN2eZbC4NAg8SzIXFerjECXkKEeNvMhwSLodDlUCdBsh/TA4uE48hhToWLU?=
+ =?us-ascii?Q?vt+KnVWFUlJf1zO45htf/ZAUOUE4McPCVeNLgJ/DIJViEVpI5iIqp/beLMRa?=
+ =?us-ascii?Q?2AvKVgJEUIV3ztQNGAf8jn6qUTxMDIo5bmBauZvvAmgT2UiMJFJNcwcsrl0U?=
+ =?us-ascii?Q?m1yVZxbBhgxe8QLMrExkKBzpSOUEhBqGkZv34iWPatTb7pgPY+3mJMnjFacL?=
+ =?us-ascii?Q?QQCD3/jnixo7zyOEFtvSuLxiuP7XmBIOL5pWGPjP73ADSHauiswmtetM3DqG?=
+ =?us-ascii?Q?uiONbkLKzSIxTy86oF9n8VEDRjg3QLMUlt191cVdLLijmyuHDi+X3/GV0mDr?=
+ =?us-ascii?Q?K0+VNaPw34Gj7hhPoHfc/vu4rOzvfAY5ns5LhO+FJY1/a9eXg+vzGJA9vE9J?=
+ =?us-ascii?Q?JtzToAvskflRTkqlZkXcEuVZksWOs9pEgdjxzMd6QEOnOXbhFbiL88U3fHKk?=
+ =?us-ascii?Q?qdAjJlLbWxH4qsahZ7E8czOvnpcrCq2CYd4V84qLl/leqTxwnTsCL73YyjPN?=
+ =?us-ascii?Q?uzPJybrF0mfM4sBAoF0uc4GL26hwavNz20qNyac4VqbXgMU0U1lfFHZoKlyY?=
+ =?us-ascii?Q?tOLokVTb6JObh05ut0l4uyq4B/z0JtBCooLUCMWoOd142TznEdNjQB3tB85D?=
+ =?us-ascii?Q?ugoNS9WtgB1pwiW68ZOH/p5ou9vjXrD4hXLTEt4dTQ4QN1LwySVT/ReOxuzl?=
+ =?us-ascii?Q?P8+XktqlOQCJ1T5mDerPuRPe3K3bFGm4IzDc/DhM870mELJJRuSPagzN9JQ4?=
+ =?us-ascii?Q?ma92oQQCZg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 431b081d-1683-4f86-fb15-08df628de3c4
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 13:49:26.2554
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oX71RXaIOYIFlPvgQ/CztAhZsisdHsKeT+JqYy6nV5N+Gn5Syu5CpSwmWK+jgTv1R5lwBVyGmybKtnEEJlKYRA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB692094
 
-The verifier has no name for data_end - data. A jump that compares a
-pointer with data_end only gives a range to the pointers with the same id:
-the number of bytes that are there for the largest offset. The relation
-between the offset and the end is lost:
+On Mon, Dec 21, 2026 at 02:25:52PM -0800, Dave Seddon wrote:
+> Hi,
+> 
+> I added an FDB entry with src_vni 300 on a VXLAN device with VNI 100
+> and no "external" flag. "bridge fdb show" listed the entry, but
+> "bridge fdb get" could not find it and frames to that MAC did not use
+> it. Adding the same MAC without src_vni created a second entry.
+> 
+> Commit 3ad7a4b141eb [1] added src_vni so that one FDB could hold the
+> same MAC on several VNIs. For FDB adds, bridge(8) says src_vni is used
+> only in external mode [2].
+> 
+> On devices without "external", lookup used to match the MAC alone.
+> Since the switch to rhashtable in 1f763fa808e9 [3], lookup also uses
+> the device VNI. In this example the kernel stores 300 but looks for 100.
+> 
+> I see two ways to make the two agree:
+> 
+>  a) store the device VNI in this case, or
+>  b) reject a source VNI that differs from the device VNI.
+> 
+> Which would you prefer?
 
-  __u16 len = ...;
-  if (p + len > data_end) return;
-  read(p, len);			refused: "invalid access to packet"
-
-  n = data_end - p;			a number without bounds
-  if (n < 0 || n > 64) return;
-  read(p, n);				refused
-
-Make the length an xreg. It is the offset of data_end, as each pointer has
-its offset. A jump on two packet pointers relates their offsets, and
-data_end - p is the difference of two offsets. Both use the code for other
-objects. The next patch lets the accesses use the length. The log shows it
-as pkt_len. A helper that moves the packet makes all packet pointers
-invalid in clear_all_pkt_pointers(). The length is forgotten there too.
-
-This needs CAP_PERFMON, as the equations of other pointers do, because the
-cpu can speculate past the jump, see the link.
-
-Two addresses compare as their offsets do if no sum of base and offset
-wraps. data_end is in or right behind an allocation, so its sum does not.
-For the pointers:
-
- - The length is at most MAX_PKT_LEN = 2^29 - 1. An allocation has at most
-   KMALLOC_MAX_SIZE bytes, 2^29 with 64k pages, a BUILD_BUG_ON checks it.
-   The linear part of an skb, the header that a flow dissector program
-   reads and an xdp frame have other data or room behind them there. The
-   buffer of a sockopt program and an XSk frame have at most one page. The
-   sk_msg helpers refuse 2^29 bytes since the patch before this one.
- - The length is not below 0. The patch before this one makes sure of that
-   for the flow dissector. All other code that sets data and data_end does
-   it, if a device never reports a frame that is shorter than what its XDP
-   driver subtracts from it.
- - A jump counts only if the offsets are in 0..MAX_PKT_PTR_OFF, that is
-   2 * MAX_PKT_LEN, less than 1 GB. A register that is compared with
-   itself needs no limit, the difference is 0.
- - No packet is in the last GB of the address space. The 64-bit
-   architectures with a BPF JIT have ERR_PTR values, fixmaps, modules, the
-   vmemmap or nothing there. On LoongArch vmalloc() and the KFENCE pool
-   can have addresses close to the end, so MAX_PKT_PTR_OFF is
-   MAX_PACKET_OFF there, and a loop that only data_end stops is still
-   refused. On 32-bit architectures a 32-bit address is in a 64-bit
-   register, so the sum does not wrap.
- - A signed jump needs the same at 2^63. No kernel address is in the 1 GB
-   below it.
-
-A state gets one equation for the length, and a jump adds one for the
-difference if an unproven insn needs it, also if the jump only decides
-whether that insn runs. struct bpf_reg_state and struct bpf_verifier_state
-do not grow. Three rules limit the cost:
-
- - If no equation has the length, a jump shows nothing about an offset of
-   1..MAX_PKT_LEN - 1: there are packets for both ways. So
-   "if (data + 14 > data_end)" costs no more than today.
- - "p == data_end" in a loop, if p can be before data_end and behind it,
-   takes one number out of the middle. That says nothing about the length,
-   so forget it, unless a number that is not a trip index is related to
-   it. Of 8839 programs that are made to be hard for the equations, one
-   needs 833492 insns without this rule instead of 3819. But without it
-   the others that load need 0.2% less in total, and 12 more load. Today
-   all 13 are refused.
- - In "while (p + 8 <= data_end) p += p[1];" a trip can end behind
-   data_end. The length proves nothing before the next test. So a peeled
-   trip forgets it, if the first unproven insn is in no loop. Without this
-   rule two_strides_bad needs twice the insns. With it find_newline_bad
-   needs 3500 instead of 1707. Both must be refused. If a loop needs the
-   length it stays. Else a loop over u32 with a loop over the last bytes
-   behind it is refused after 2 million insns.
-
-A register keeps its bounds in every state. The length has no register:
-
- - The clean-up keeps its equation if the sym has a lower or an upper
-   bound, as after "if (data_end - data < 8) return;".
- - If its sym has one value, as after "if (data + 64 != data_end) return;",
-   the length is a constant in the equations. A join and the end of a trip
-   keep that value, see join_known_pkt_len(). With such a length
-   "p += data_end - p" leaves no sym in the offset of p, so give the
-   constant to the range of p.
- - clang subtracts data from data_end with "w4 -= w3". The low 32 bits of
-   a constant are a constant, if the result can have this value. A 64-bit
-   fill of a 32-bit spill has unknown bits above it.
- - The first trip of a loop often has constants: p = data + 62, and the
-   packet has 64 bytes or more. No equation shows p + 2 <= data_end then,
-   and the join at the header keeps only what the first trip has. So
-   join_pkt_dists() makes the equation. cls_filter of bpf-examples needs
-   2014 insns with it, 2900 without it and 2723 today.
-
-These rules let more random programs load, but one program can cost more:
-
- - known length at the end of a trip, about 2600 loops: 15 more load, none
-   less. One that is refused either way needs 4354408 insns for 3010.
- - join_pkt_dists(), the same loops: 4 more load, none less. In total
-   348213 insns for 372884, the worst one found elsewhere 28984 for 5801.
- - constant for a pointer, 51215 programs: 3570 more load, 3 no longer do.
-   Base refuses these 3 too. The worst needs 62709 insns for 1728.
- - bounds that the clean-up keeps: one of 41257 programs loads today, with
-   1662 insns, and is refused now, after 529069. It has two nested loops
-   over 32-bit numbers behind a test that the packet is empty. The length
-   is 0 there, and the verifier follows the inner loop trip by trip.
-   Four nested loops over numbers up to 15 that add
-   t[(i * 16 + j) * 16 + k + l], with only the usual
-   "if (data + 34 > data_end)" in front, need 50632 insns for 3749.
-
-In the selftest "pkt_ptr spill into caller stack 9" the caller has checked
-8 bytes. The callee checks them again, and the branch for a shorter packet
-is dead now. So the pointer has its range, and the read of 4 bytes is
-accepted. The test had to fail, now it has to load.
-
-Link: https://lore.kernel.org/bpf/20230913122827.91591-1-gerhorst@amazon.de/
-Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
----
- include/linux/bpf_verifier.h                 |  11 +
- kernel/bpf/equation.c                        | 296 +++++++++++++++++--
- kernel/bpf/equation.h                        |   1 +
- kernel/bpf/equation_join.c                   |  30 ++
- kernel/bpf/verifier.c                        |   1 +
- tools/testing/selftests/bpf/verifier/calls.c |   4 +-
- 6 files changed, 315 insertions(+), 28 deletions(-)
-
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 1bce5a8f4f..f4a6b1caaf 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -436,6 +436,11 @@ static inline u32 bpf_xreg_to_spi(u32 xregno)
- 
- /* The trip index of a loop is an xreg too. The loops of a frame come after its slots. */
- #define BPF_XREG_TRIP MAX_BPF_XREG
-+/*
-+ * The length of the packet, 'data_end - data', is an xreg too. It has no frame, frame 0 stands
-+ * for that. A state stores only its equation, see bpf_find_var_bounds().
-+ */
-+#define BPF_XREG_PKT_LEN U32_MAX
- /* A loop that can make more trips gets may_goto */
- #define BPF_MAX_TRIPS BIT_ULL(32)
- 
-@@ -3201,6 +3206,12 @@ static inline bool bpf_is_mem_insn(struct bpf_insn *insn)
-  */
- #define MAX_PKT_LEN	(BPF_MAX_VAR_OFF - 1)
- 
-+/*
-+ * A packet pointer with this offset does not wrap: no packet is in the last GB of the address
-+ * space. On LoongArch vmalloc() and KFENCE can have addresses close to the end.
-+ */
-+#define MAX_PKT_PTR_OFF	(IS_ENABLED(CONFIG_LOONGARCH) ? MAX_PACKET_OFF : 2 * MAX_PKT_LEN)
-+
- #define CALLER_SAVED_REGS 6
- 
- enum bpf_reg_arg_type {
-diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-index 6dda711713..cb1afe5075 100644
---- a/kernel/bpf/equation.c
-+++ b/kernel/bpf/equation.c
-@@ -6,9 +6,10 @@
-  *	sym  = coef * sym + coef * sym + off	(sum)	sym2 = sym0 + sym1
-  *	sym  = what an insn makes of two exprs	(op)	sym3 = (sym2 + 7) & 0xf8
-  *
-- * An xreg is a register, a stack slot or the trip index of a loop. The number in a pointer is
-- * its offset. A sym is a number that the program had or could have had. The state says: there
-- * are numbers for the syms, in their ranges, for which all equations hold (mod 2^64).
-+ * An xreg is a register, a stack slot, the trip index of a loop or the length of the packet. The
-+ * number in a pointer is its offset. A sym is a number that the program had or could have had.
-+ * The state says: there are numbers for the syms, in their ranges, for which all equations hold
-+ * (mod 2^64).
-  *
-  *	insn	deletes the equation of the xreg that it writes, the result gets a new equation
-  *	jump	refines an xreg -> its sym -> the other syms -> their xregs
-@@ -22,6 +23,7 @@
- #include <linux/slab.h>
- #include <linux/tnum.h>
- #include "equation.h"
-+#include "precision.h"
- 
- static u64 low_bits(u32 bits)
- {
-@@ -514,6 +516,20 @@ static bool ptr_off_is_tracked(struct bpf_verifier_env *env, const struct bpf_re
- 	       !(reg->type & PTR_UNTRUSTED);
- }
- 
-+/* No register has the length of the packet, so its range is made here. It is not inlined. */
-+static noinline struct scalar *pkt_len_bounds(struct bpf_verifier_env *env)
-+{
-+	struct scalar *len = &env->eq_env->pkt_len;
-+
-+	/* The allocation has other data too, or a sk_msg helper checks the length */
-+	BUILD_BUG_ON(MAX_PKT_LEN < KMALLOC_MAX_SIZE - 1);
-+	scalar_set_unknown(len);
-+	len->var_off = tnum_range(0, MAX_PKT_LEN);
-+	len->r64 = cnum64_from_urange(0, MAX_PKT_LEN);
-+	len->r32 = cnum32_from_urange(0, MAX_PKT_LEN);
-+	return len;
-+}
-+
- /* The bounds of @var. NULL if there are none. */
- struct scalar *bpf_find_var_bounds(struct bpf_verifier_env *env,
- 				   const struct bpf_verifier_state *st, u64 var, bool *is_ptr)
-@@ -525,6 +541,8 @@ struct scalar *bpf_find_var_bounds(struct bpf_verifier_env *env,
- 	*is_ptr = false;
- 	if (var_is_sym(var))
- 		return &st->equations.syms[idx];
-+	if (var == BPF_XREG_PKT_LEN)
-+		return pkt_len_bounds(env);
- 	f = fr <= st->curframe ? st->frame[fr] : NULL;
- 	if (!f)
- 		return NULL;
-@@ -545,6 +563,14 @@ u64 bpf_reg_to_xreg(const struct bpf_verifier_state *st, u32 regno)
- 	return regno <= BPF_REG_FP ? bpf_xreg(st->curframe, regno) : VAR_NONE;
- }
- 
-+/* The same, but the offset of the end of the packet is the length of the packet */
-+static u64 bpf_reg_to_number(const struct bpf_verifier_state *st, u32 regno)
-+{
-+	return regno <= BPF_REG_FP &&
-+	       st->frame[st->curframe]->regs[regno].type == PTR_TO_PACKET_END ?
-+	       BPF_XREG_PKT_LEN : bpf_reg_to_xreg(st, regno);
-+}
-+
- /* A pointer that became a scalar is another number */
- static struct scalar *equation_xreg_bounds(struct bpf_verifier_env *env,
- 					   const struct bpf_verifier_state *st,
-@@ -573,6 +599,12 @@ bool bpf_xreg_expr(struct bpf_verifier_env *env, const struct bpf_verifier_state
- 	xreg_eq = bpf_find_xreg_equation(&st->equations, xreg);
- 	*expr = xreg_eq && xreg_eq->is_ptr == *is_ptr ?
- 		sym_expr(xreg_eq->coef, xreg_eq->sym, xreg_eq->off) : make_expr(1, xreg, 0);
-+	/* only the sym shows that the packet has one length */
-+	if (xreg == BPF_XREG_PKT_LEN && xreg_eq) {
-+		s = &st->equations.syms[xreg_eq->sym];
-+		if (tnum_is_const(s->var_off))
-+			*expr = make_expr(0, 0, expr->coef * s->var_off.value + expr->off);
-+	}
- 	return true;
- }
- 
-@@ -989,6 +1021,14 @@ static void refine_carry(struct bpf_verifier_env *env, struct bpf_verifier_state
- 	propagate_bounds(env, st, false);
- }
- 
-+/* Two pointers to the packet, one can be its end. What moves the packet makes them unusable. */
-+static bool same_packet(const struct bpf_reg_state *a, const struct bpf_reg_state *b)
-+{
-+	return (a->type == PTR_TO_PACKET &&
-+		(b->type == PTR_TO_PACKET || b->type == PTR_TO_PACKET_END)) ||
-+	       (a->type == PTR_TO_PACKET_END && b->type == PTR_TO_PACKET);
-+}
-+
- /* The jump compares two numbers, or the offsets of two pointers into one object */
- static bool compares_numbers(const struct bpf_verifier_state *st, const struct bpf_insn *insn)
- {
-@@ -997,7 +1037,24 @@ static bool compares_numbers(const struct bpf_verifier_state *st, const struct b
- 
- 	if (dst->type == SCALAR_VALUE)
- 		return src->type == SCALAR_VALUE;
--	return BPF_CLASS(insn->code) == BPF_JMP && bpf_same_memory_origin(dst, src);
-+	return BPF_CLASS(insn->code) == BPF_JMP &&
-+	       (bpf_same_memory_origin(dst, src) || same_packet(dst, src));
-+}
-+
-+/*
-+ * No equation has the length of the packet, and for each offset that the pointer can have there
-+ * are packets for both ways of the jump:
-+ *	if (data + 14 > data_end)
-+ */
-+static bool pkt_jump_shows_nothing(const struct bpf_verifier_state *st,
-+				   const struct bpf_reg_state *dst, const struct bpf_reg_state *src)
-+{
-+	const struct bpf_reg_state *ptr = dst->type == PTR_TO_PACKET_END ? src : dst;
-+
-+	return (dst->type == PTR_TO_PACKET_END || src->type == PTR_TO_PACKET_END) &&
-+	       ptr->type == PTR_TO_PACKET &&
-+	       cnum64_umin(ptr->r64) && cnum64_umax(ptr->r64) < MAX_PKT_LEN &&
-+	       !bpf_find_xreg_equation(&st->equations, BPF_XREG_PKT_LEN);
- }
- 
- /*
-@@ -1013,28 +1070,41 @@ void bpf_equations_jump(struct bpf_verifier_env *env, struct bpf_verifier_state
- 	const struct bpf_reg_state *src = &st->frame[st->curframe]->regs[insn->src_reg];
- 	u8 op = taken ? BPF_OP(insn->code) : bpf_rev_opcode(BPF_OP(insn->code));
- 	bool jmp32 = BPF_CLASS(insn->code) == BPF_JMP32;
--	bool src_is_reg = BPF_SRC(insn->code) == BPF_X, is_ptr;
-+	bool src_is_reg = BPF_SRC(insn->code) == BPF_X, is_ptr = dst->type != SCALAR_VALUE, tmp;
- 	s64 max = jmp32 ? S32_MAX : S64_MAX / 2, min = -max - 1;
- 	struct expr a, b, untruncated[2];
- 	struct cnum64 lim;
- 
--	if (!env->eq_env)
-+	if (!env->eq_env || (src_is_reg && pkt_jump_shows_nothing(st, dst, src)))
- 		return;
- 	refine_from_reg(env, st, insn->dst_reg);
- 	if (src_is_reg)
- 		refine_from_reg(env, st, insn->src_reg);
--	if (!st->equations.xreg_equation_cnt)
-+	/* two packet pointers with known offsets need no equation */
-+	if (!st->equations.xreg_equation_cnt &&
-+	    !(src_is_reg && dst->type == src->type && same_packet(dst, src) &&
-+	      tnum_is_const(dst->var_off) && tnum_is_const(src->var_off)))
- 		return;
- 	propagate_bounds(env, st, false);
- 	if (!src_is_reg || BPF_OP(insn->code) == BPF_JSET || !compares_numbers(st, insn) ||
--	    !bpf_xreg_expr(env, st, bpf_reg_to_xreg(st, insn->dst_reg), &a, &is_ptr) ||
--	    !bpf_xreg_expr(env, st, bpf_reg_to_xreg(st, insn->src_reg), &b, &is_ptr))
-+	    !bpf_xreg_expr(env, st, bpf_reg_to_number(st, insn->dst_reg), &a, &tmp) ||
-+	    !bpf_xreg_expr(env, st, bpf_reg_to_number(st, insn->src_reg), &b, &tmp))
- 		return;
- 	if (op == BPF_JEQ || op == BPF_JNE) {
-+		/* the length of the packet fits too */
- 		jmp32 |= scalars_fit_in_bits(scalar_of(dst), scalar_of(src), 32);
- 	} else {
--		/* the difference does not wrap. An object is not in the first page. */
--		if (is_ptr)
-+		/*
-+		 * The difference does not wrap. An object is not in the first page. A program can
-+		 * test a pointer that is far behind the packet:
-+		 *	for (p = data; p + 8 <= data_end; p += 8)
-+		 * A register minus itself is 0, wherever the pointer is.
-+		 */
-+		if (dst == src)
-+			lim = CNUM64_UNBOUNDED;
-+		else if (same_packet(dst, src))
-+			lim = cnum64_from_srange(0, MAX_PKT_PTR_OFF);
-+		else if (is_ptr)
- 			lim = cnum64_from_srange(-SZ_4K, BPF_MAX_VAR_OFF);
- 		else if (op != bpf_signed_opcode(op))
- 			lim = cnum64_from_srange(0, max * 2 + 1);
-@@ -1376,15 +1446,96 @@ void bpf_equations_fill(struct bpf_verifier_env *env, struct bpf_func_state *fra
- 	env->eq_env->fill_bits = size * BITS_PER_BYTE;
- }
- 
-+/* An equation relates the length of the packet to a number that is not a trip index */
-+static bool pkt_len_has_number(struct bpf_verifier_env *env)
-+{
-+	const struct bpf_verifier_state *st = env->cur_state;
-+	const struct bpf_xreg_equation *xreg_eq, *len, *trip;
-+	const struct bpf_sym_equation *sym_eq;
-+
-+	len = bpf_find_xreg_equation(&st->equations, BPF_XREG_PKT_LEN);
-+	trip = bpf_find_xreg_equation(&st->equations,
-+				      bpf_xreg(st->curframe, BPF_XREG_TRIP +
-+					       st->frame[st->curframe]->loop_stack_cnt - 1));
-+	if (!len)
-+		return false;
-+	for_each_xreg_equation(env, &st->equations, xreg_eq) {
-+		if (xreg_eq->is_ptr || (u32)xreg_eq->xreg >= BPF_XREG_TRIP ||
-+		    (trip && xreg_eq->sym == trip->sym))
-+			continue;
-+		if (xreg_eq->sym == len->sym)
-+			return true;
-+		for_each_sum(env, &st->equations, sym_eq)
-+			if (find_sym_pos(sym_eq, len->sym) < 3 &&
-+			    find_sym_pos(sym_eq, xreg_eq->sym) < 3)
-+				return true;
-+	}
-+	return false;
-+}
-+
-+/*
-+ * The first unproven insn is in no loop. In another loop it can need what this one shows about
-+ * the last bytes:
-+ *	for (; p + 4 <= data_end; p += 4) ...; for (; p < data_end; p++) ...
-+ */
-+static bool unproven_is_outside(struct bpf_verifier_env *env)
-+{
-+	const struct bpf_verifier_state *st = env->cur_state;
-+	const struct bpf_subprog_info *sub;
-+	u32 idx = env->precision->first_unproven_insn;
-+
-+	sub = &env->subprog_info[st->frame[st->curframe]->subprogno];
-+	return !env->path_sensitive && idx >= sub[0].start && idx < sub[1].start &&
-+	       bpf_loop_at_index(env, idx) < 0;
-+}
-+
-+/*
-+ * while (p + 8 <= data_end) p += p[1];
-+ * After this trip the end of the packet can be behind @p, so the distance proves no access.
-+ * If no insn in the loop needs the length, the next trip does not have to pay for it.
-+ */
-+static void forget_pkt_len_after_trip(struct bpf_verifier_env *env, struct bpf_verifier_state *st,
-+				      const struct loop_stack_entry *e)
-+{
-+	const struct bpf_equations *eqs = &st->equations;
-+	const struct bpf_xreg_equation *xreg_eq, *len;
-+	struct expr len_expr, expr, dist;
-+	struct equation_pos pos;
-+	struct scalar bounds;
-+
-+	len = bpf_find_xreg_equation(eqs, BPF_XREG_PKT_LEN);
-+	if (!len || !e->peeled || st != env->cur_state || !unproven_is_outside(env) ||
-+	    pkt_len_has_number(env))
-+		return;
-+	/* the other equations use a known length as a constant, so the search below would not find it */
-+	if (tnum_is_const(eqs->syms[len->sym].var_off))
-+		return;
-+	len_expr = sym_expr(len->coef, len->sym, len->off);
-+	for_each_xreg_equation(env, eqs, xreg_eq) {
-+		if (!xreg_eq->is_ptr || xreg_eq == len)
-+			continue;
-+		expr = sym_expr(xreg_eq->coef, xreg_eq->sym, xreg_eq->off);
-+		pos = (struct equation_pos){};
-+		if (!bpf_find_next_diff(env, eqs, &len_expr, &expr, &pos, &dist))
-+			continue;
-+		bpf_eval_expr(env, st, &dist, &bounds);
-+		if (cnum64_smin(bounds.r64) >= 0)
-+			return;
-+	}
-+	bpf_equations_forget_xreg(env, st, BPF_XREG_PKT_LEN);
-+}
-+
- /*
-  * The state came back to the header of the loop at @depth.
-  * A trip count or may_goto ends the loop long before the trip index gets to 2^63.
-  */
- void bpf_equations_next_trip(struct bpf_verifier_env *env, struct bpf_verifier_state *st, u32 depth)
- {
--	struct scalar *trip_index = &st->frame[st->curframe]->loop_stack[depth].trip_index;
-+	struct loop_stack_entry *e = &st->frame[st->curframe]->loop_stack[depth];
-+	struct scalar *trip_index = &e->trip_index;
- 	struct bpf_xreg_equation *xreg_eq;
- 
-+	forget_pkt_len_after_trip(env, st, e);
- 	scalar_add_const(trip_index, 1);
- 	trip_index->r64 = cnum64_intersect(trip_index->r64, cnum64_from_urange(0, S64_MAX));
- 	scalar_bounds_sync(trip_index);
-@@ -1398,6 +1549,15 @@ void bpf_equations_next_trip(struct bpf_verifier_env *env, struct bpf_verifier_s
- 	bpf_equations_clean(env, st);
- }
- 
-+/* A jump that tests a packet pointer guards the accesses, so the control_deps count too */
-+static bool pkt_guard_is_needed(struct bpf_verifier_env *env, const struct bpf_insn *insn)
-+{
-+	const struct bpf_verifier_state *st = env->cur_state;
-+
-+	return bpf_xreg_in_deps(env, st, st->curframe, insn->dst_reg) ||
-+	       bpf_xreg_in_deps(env, st, st->curframe, insn->src_reg);
-+}
-+
- /* Another xreg has the number in @regno, or a number that is made of it */
- static bool reg_has_copy(struct bpf_verifier_env *env, u32 regno)
- {
-@@ -1456,13 +1616,18 @@ static bool needs_distance(struct bpf_verifier_env *env, const struct bpf_insn *
- 	const struct bpf_reg_state *dst = &regs[insn->dst_reg], *src = &regs[insn->src_reg];
- 	const struct loop_stack_entry *e = bpf_top_loop(st->frame[st->curframe]);
- 	u16 operands = BIT(insn->dst_reg) | BIT(insn->src_reg);
-+	bool pkt = same_packet(dst, src);
- 
- 	/* the range of the other operand shows it all */
--	if (tnum_is_const(dst->var_off) || tnum_is_const(src->var_off))
-+	if (!pkt && (tnum_is_const(dst->var_off) || tnum_is_const(src->var_off)))
- 		return false;
- 	/* a distance to a number that is gone shows nothing */
--	if (!(number_is_used(env, insn, insn->dst_reg) &&
--	      number_is_used(env, insn, insn->src_reg)))
-+	if (!pkt && !(number_is_used(env, insn, insn->dst_reg) &&
-+		      number_is_used(env, insn, insn->src_reg)))
-+		return false;
-+	/* see forget_pkt_len_after_trip() */
-+	if (pkt && e && e->peeled && e->trip && unproven_is_outside(env) &&
-+	    !bpf_find_xreg_equation(&st->equations, BPF_XREG_PKT_LEN))
- 		return false;
- 	/*
- 	 * low and high of a binary search: each trip gets both and changes them, so no trip
-@@ -1474,13 +1639,14 @@ static bool needs_distance(struct bpf_verifier_env *env, const struct bpf_insn *
- 			   env->insn_aux_data[e->loop->header].live_regs_before)))
- 		return false;
- 	/* the loop does not write the numbers: all trips go the same way, and no copy needs it */
--	if (e && e->loop->kind == BPF_LOOP_JUMPS &&
-+	if (!pkt && e && e->loop->kind == BPF_LOOP_JUMPS &&
- 	    !(e->loop->def_regs & operands) &&
- 	    !reg_has_copy(env, insn->dst_reg) && !reg_has_copy(env, insn->src_reg))
- 		return false;
- 	if (env->path_sensitive ||
- 	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->dst_reg) ||
--	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->src_reg))
-+	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->src_reg) ||
-+	    (pkt && pkt_guard_is_needed(env, insn)))
- 		return dst->type != SCALAR_VALUE || !st->frame[st->curframe]->loop_stack_cnt ||
- 		       bpf_find_xreg_equation(&st->equations,
- 					      bpf_reg_to_xreg(st, insn->dst_reg)) ||
-@@ -1490,11 +1656,35 @@ static bool needs_distance(struct bpf_verifier_env *env, const struct bpf_insn *
- 	return false;
- }
- 
-+/*
-+ * A loop tests with == or != if a packet pointer is at the end of the packet. If the pointer can
-+ * be before the end and behind it, the test takes one number out of the middle:
-+ *	loop { if (p == data_end) break; if (x) p += 4; }
-+ */
-+static bool tests_middle(struct bpf_verifier_env *env, const struct bpf_insn *insn)
-+{
-+	const struct bpf_verifier_state *st = env->cur_state;
-+	struct equation_pos pos = {};
-+	struct expr a, b, diff;
-+	struct scalar bounds;
-+	bool is_ptr;
-+
-+	if (!bpf_xreg_expr(env, st, bpf_reg_to_number(st, insn->dst_reg), &a, &is_ptr) ||
-+	    !bpf_xreg_expr(env, st, bpf_reg_to_number(st, insn->src_reg), &b, &is_ptr))
-+		return false;
-+	if (bpf_find_next_diff(env, &st->equations, &a, &b, &pos, &diff))
-+		bpf_eval_expr(env, st, &diff, &bounds);
-+	else
-+		bpf_eval_diff(env, st, &a, &b, &bounds);
-+	return cnum64_smin(bounds.r64) < 0 && cnum64_smax(bounds.r64) > 0;
-+}
-+
- /*
-  * The ranges of two numbers do not show how far they are from each other:
-  *	for (i = 0..3; i != n; i++)		for (p = t + 0..3; p != t + n; p++)
-  *	if (len > 64 - off) return; read(buf + off, len);
-  *	if (off > len) return; read(buf + off, len - off);
-+ *	if (p + len > data_end) return; read(p, len);
-  * Give the difference a sym. bpf_equations_jump() refines it if it does not wrap.
-  * For an iv and its bound the first trip makes the equation. The other trips find it.
-  */
-@@ -1509,14 +1699,20 @@ static void add_distance_equation(struct bpf_verifier_env *env, const struct bpf
- 	bool is_ptr, is_eq = op == BPF_JEQ || op == BPF_JNE;
- 	/* the first trip, or a trip that stands for all */
- 	bool eq_in_loop = is_eq && e && !(e->peeled && e->trip);
-+	bool pkt = same_packet(&cur_regs(env)[insn->dst_reg], &cur_regs(env)[insn->src_reg]);
- 
--	if (op == BPF_JSET || !compares_numbers(st, insn))
-+	if (op == BPF_JSET || !compares_numbers(st, insn) || (pkt && !env->bypass_spec_v1))
- 		return;
--	if (!eq_in_loop && (is_eq || !needs_distance(env, insn)))
-+	/* each trip would pay for the length, and no trip learns from it */
-+	if (pkt && is_eq && e && tests_middle(env, insn) && !pkt_len_has_number(env)) {
-+		bpf_equations_forget_xreg(env, st, BPF_XREG_PKT_LEN);
-+		return;
-+	}
-+	if (!eq_in_loop && ((is_eq && !pkt) || !needs_distance(env, insn)))
- 		return;
- 	bpf_equations_clean(env, st);
--	if (!assign_sym(env, bpf_reg_to_xreg(st, insn->dst_reg), true, &a, &is_ptr) ||
--	    !assign_sym(env, bpf_reg_to_xreg(st, insn->src_reg), true, &b, &is_ptr) ||
-+	if (!assign_sym(env, bpf_reg_to_number(st, insn->dst_reg), true, &a, &is_ptr) ||
-+	    !assign_sym(env, bpf_reg_to_number(st, insn->src_reg), true, &b, &is_ptr) ||
- 	    bpf_find_next_diff(env, &st->equations, &a, &b, &pos, &diff))
- 		return;
- 	bpf_eval_diff(env, st, &a, &b, &bounds);
-@@ -1554,10 +1750,12 @@ static bool subs_ptrs(struct bpf_verifier_env *env, const struct bpf_insn *insn)
- 	dst = &cur_regs(env)[insn->dst_reg];
- 	src = &cur_regs(env)[insn->src_reg];
- 	if (dst->type == SCALAR_VALUE ||
--	    !ptr_off_is_tracked(env, dst) || !ptr_off_is_tracked(env, src) ||
--	    !bpf_same_memory_origin(dst, src))
-+	    (dst->type != PTR_TO_PACKET_END && !ptr_off_is_tracked(env, dst)) ||
-+	    (src->type != PTR_TO_PACKET_END && !ptr_off_is_tracked(env, src)) ||
-+	    !(bpf_same_memory_origin(dst, src) || same_packet(dst, src)))
- 		return false;
--	if (env->path_sensitive ||
-+	/* if (data_end - p < 8) */
-+	if (env->path_sensitive || (same_packet(dst, src) && pkt_guard_is_needed(env, insn)) ||
- 	    (bpf_xreg_in_data_deps(env, st, st->curframe, insn->dst_reg) &&
- 	     bpf_xreg_in_data_deps(env, st, st->curframe, insn->src_reg)))
- 		return true;
-@@ -1596,6 +1794,15 @@ void bpf_equations_before_insn(struct bpf_verifier_env *env)
- 			eq_env->operand_expr[1] = make_expr(0, 0, insn->imm);
- 			scalar_set_const(&eq_env->operand_bounds[1], insn->imm);
- 			eq_env->has_expr[1] = true;
-+		} else if (eq_env->subs_ptrs && bpf_reg_to_number(st, r) == BPF_XREG_PKT_LEN) {
-+			eq_env->has_expr[i] =
-+				assign_sym(env, BPF_XREG_PKT_LEN, true, &eq_env->operand_expr[i],
-+					   &eq_env->is_ptr[i]);
-+			if (eq_env->has_expr[i])
-+				bpf_eval_expr(env, st, &eq_env->operand_expr[i],
-+					      &eq_env->operand_bounds[i]);
-+			else	/* no memory */
-+				scalar_set_unknown(&eq_env->operand_bounds[i]);
- 		} else if (r <= BPF_REG_FP && cur_regs(env)[r].type != NOT_INIT) {
- 			eq_env->operand_bounds[i] = *scalar_of(&cur_regs(env)[r]);
- 			eq_env->has_expr[i] =
-@@ -1763,6 +1970,11 @@ static bool expr_low_bits(struct bpf_verifier_env *env, struct scalar *res,
- 
- 	if (bits == 64)
- 		return true;
-+	/* a constant: the 32-bit difference of two pointers, or of two equal numbers */
-+	if (!expr->coef) {
-+		operand = make_expr(0, 0, expr->off & low_bits(bits));
-+		return take_expr_if_fits(env, res, expr, operand, bits);
-+	}
- 	if (!(expr->coef & low_bits(bits)))
- 		return false;
- 	if (take_expr_if_fits(env, res, expr, *expr, bits))
-@@ -2046,6 +2258,9 @@ int bpf_equations_after_insn(struct bpf_verifier_env *env)
- 	eval_expr_nosync(env, st, &expr, &bounds);
- 	if (!is_ptr)
- 		refine_bounds(&st->equations, res, &bounds);
-+	/* r1 = data + off; r2 = 64 - off; r1 += r2; Only the range can show the constant. */
-+	else if (!expr.coef)
-+		refine_ptr(env, st, res, &bounds);
- 	bpf_set_xreg_equation(env, &st->equations, dst, &expr, is_ptr);
- out:
- 	return env->no_mem ? -ENOMEM : 0;
-@@ -2106,7 +2321,9 @@ static bool substitute_sym(struct bpf_verifier_env *env, struct bpf_equations *e
- 	if (over_limit(env))
- 		return false;
- 	for_each_xreg_equation(env, eqs, xreg_eq) {
--		if (xreg_eq->sym != sym)
-+		/* no register has the length of the packet, so it keeps its sym */
-+		if (xreg_eq->sym != sym ||
-+		    (!expr->coef && xreg_eq->xreg == BPF_XREG_PKT_LEN))
- 			continue;
- 		xreg_eq->off += xreg_eq->coef * expr->off;
- 		xreg_eq->coef *= expr->coef;
-@@ -2280,7 +2497,11 @@ static void forget_useless_equations(struct bpf_verifier_env *env, struct bpf_ve
- 	forget_sym_equations(env, eqs, S32_MIN);
- 	next = eqs->xreg_equations;
- 	for_each_xreg_equation(env, eqs, xreg_eq) {
--		if (xreg_eq->coef && !sym_has_one_use(scratch, xreg_eq->sym))
-+		/* the bounds of the packet length are only here, a register has its own */
-+		if (xreg_eq->coef && (!sym_has_one_use(scratch, xreg_eq->sym) ||
-+				      (xreg_eq->xreg == BPF_XREG_PKT_LEN &&
-+				       (cnum64_smin(eqs->syms[xreg_eq->sym].r64) > 0 ||
-+					cnum64_smax(eqs->syms[xreg_eq->sym].r64) < MAX_PKT_LEN))))
- 			*next++ = *xreg_eq;
- 		else if (xreg_eq->coef)
- 			scratch[xreg_eq->sym].use_cnt = 0;
-@@ -2654,6 +2875,23 @@ static void join_trip_index(struct bpf_verifier_env *env, struct bpf_verifier_st
- 	}
- }
- 
-+/* Both states know the length of the packet, and it is the same. No register keeps it. */
-+static void join_known_pkt_len(struct bpf_verifier_env *env, const struct bpf_verifier_state *dst,
-+			       const struct bpf_verifier_state *src, struct bpf_equations *join)
-+{
-+	struct expr a, b;
-+	struct scalar len;
-+	bool is_ptr;
-+
-+	if (!bpf_find_xreg_equation(&dst->equations, BPF_XREG_PKT_LEN) ||
-+	    !bpf_xreg_expr(env, dst, BPF_XREG_PKT_LEN, &a, &is_ptr) || a.coef ||
-+	    !bpf_xreg_expr(env, src, BPF_XREG_PKT_LEN, &b, &is_ptr) || !expr_equal(&a, &b))
-+		return;
-+	scalar_set_const(&len, a.off);
-+	a = make_expr(1, bpf_new_sym(env, join, &len), 0);
-+	bpf_set_xreg_equation(env, join, BPF_XREG_PKT_LEN, &a, false);
-+}
-+
- /*
-  * Make the equations of @dst hold for @src too. Call it before the xregs are joined.
-  * @leftover_loop: the states are at its header. @widen: @src came around it.
-@@ -2673,6 +2911,7 @@ void bpf_equations_pre_join(struct bpf_verifier_env *env, struct bpf_verifier_st
- 		if (enters && dst->equations.needs_refine)
- 			bpf_equations_refine_all(env, dst);
- 		bpf_guess_equations(env, dst, src, leftover_loop, widen);
-+		join_known_pkt_len(env, dst, src, eqs);
- 		normalize_equations(env, &env->eq_env->join_state);
- 		while (!check_equations(env, eqs, dst, eqs) || !check_equations(env, eqs, src, eqs))
- 			normalize_equations(env, &env->eq_env->join_state);
-@@ -2734,6 +2973,11 @@ void bpf_equations_print(struct bpf_verifier_env *env, const struct bpf_verifier
- 	     xreg_eq < eqs->xreg_equations + eqs->xreg_equation_cnt;
- 	     xreg_eq++) {
- 		xregno = xreg_eq->xreg;
-+		if (xreg_eq->xreg == BPF_XREG_PKT_LEN) {
-+			bpf_log(log, " pkt_len=%lld*sym%u%+lld", xreg_eq->coef, xreg_eq->sym,
-+				xreg_eq->off);
-+			continue;
-+		}
- 		bpf_log(log,
- 			xregno < MAX_BPF_REG ? " %llu:r%d" : xregno < BPF_XREG_TRIP ? " %llu:fp%d" :
- 			" %llu:trip%d", xreg_eq->xreg >> 32, xregno < MAX_BPF_REG ? xregno :
-diff --git a/kernel/bpf/equation.h b/kernel/bpf/equation.h
-index ca32560b6d..3d35f3bd4d 100644
---- a/kernel/bpf/equation.h
-+++ b/kernel/bpf/equation.h
-@@ -101,6 +101,7 @@ struct bpf_equation_env {
- 	/* the operand of a jump and its bounds, see refine_from_reg() */
- 	struct expr jump_expr;
- 	struct scalar jump_bounds;
-+	struct scalar pkt_len;	/* see bpf_find_var_bounds() */
- 	struct sum_form forms[MAX_REWRITES + 1];	/* each is made of the one before it */
- 	/* equation_join.c */
- 	struct bpf_verifier_state join_state;	/* it has equations and no frames */
-diff --git a/kernel/bpf/equation_join.c b/kernel/bpf/equation_join.c
-index 65c4d4b29c..69800563e5 100644
---- a/kernel/bpf/equation_join.c
-+++ b/kernel/bpf/equation_join.c
-@@ -508,6 +508,34 @@ u64 bpf_guess_trip_threshold(struct bpf_verifier_env *env, const struct bpf_veri
- 	return value;
- }
- 
-+/*
-+ * The first trip has constants: p = data + 62, and the packet has 64 bytes or more. It has no
-+ * equation for p + 2 <= data_end, and once a trip widens the ranges, they do not show it.
-+ */
-+static void join_pkt_dists(struct equation_join *j)
-+{
-+	const struct bpf_xreg_equation *xreg_eq = bpf_find_xreg_equation(j->eqs, BPF_XREG_PKT_LEN);
-+	const struct bpf_reg_state *reg;
-+	struct scalar *s;
-+	struct expr len;
-+	bool is_ptr;
-+	u32 i;
-+
-+	if (!xreg_eq)
-+		return;
-+	len = sym_expr(xreg_eq->coef, xreg_eq->sym, 0);
-+	/* join_diff() can move the tables */
-+	for (i = 0; i < j->eqs->xreg_equation_cnt; i++) {
-+		xreg_eq = &j->eqs->xreg_equations[i];
-+		s = bpf_find_var_bounds(j->env, j->st[0], xreg_eq->xreg, &is_ptr);
-+		if (!s || !is_ptr)
-+			continue;
-+		reg = container_of(&s->var_off, struct bpf_reg_state, var_off);
-+		if (reg->type == PTR_TO_PACKET)
-+			join_diff(j, sym_expr(xreg_eq->coef, xreg_eq->sym, 0), len, true);
-+	}
-+}
-+
- /*
-  * Guess the equations that hold for @dst and @src, see bpf_equations_pre_join().
-  * The first join shows what a trip moves. The next walk finds the thresholds.
-@@ -554,6 +582,8 @@ void bpf_guess_equations(struct bpf_verifier_env *env, const struct bpf_verifier
- 		join_keep_diffs(&j, i, sym_cnt);
- 		join_sym_equations(&j, i);
- 	}
-+	if (!both_inputs)
-+		join_pkt_dists(&j);
- 	/* the equations made phis too: i, and i before it was truncated to 32 bits */
- 	if (leftover_loop)
- 		join_keep_diffs(&j, 0, 0);
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 8d455bca89..37c0074817 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -11506,6 +11506,7 @@ static void clear_all_pkt_pointers(struct bpf_verifier_env *env)
- 			mark_reg_invalid(env, reg);
- 		}
- 	}));
-+	bpf_equations_forget_xreg(env, env->cur_state, BPF_XREG_PKT_LEN);
- 	if (env->cur_state->instance_id)
- 		env->cur_state->changed_pkt_data = true;
- }
-diff --git a/tools/testing/selftests/bpf/verifier/calls.c b/tools/testing/selftests/bpf/verifier/calls.c
-index d1bf9922a3..6d7534d313 100644
---- a/tools/testing/selftests/bpf/verifier/calls.c
-+++ b/tools/testing/selftests/bpf/verifier/calls.c
-@@ -2434,6 +2434,7 @@
- 	BPF_STX_MEM(BPF_DW, BPF_REG_4, BPF_REG_2, 0),
- 	BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, 1, 0, 3),
- 	BPF_LDX_MEM(BPF_DW, BPF_REG_4, BPF_REG_10, -8),
-+	/* not checked in the callee, but the packet has 8 bytes */
- 	BPF_LDX_MEM(BPF_W, BPF_REG_0, BPF_REG_4, 0),
- 	BPF_EXIT_INSN(),
- 
-@@ -2456,8 +2457,7 @@
- 	BPF_EXIT_INSN(),
- 	},
- 	.prog_type = BPF_PROG_TYPE_SCHED_CLS,
--	.errstr = "invalid access to packet",
--	.result = REJECT,
-+	.result = ACCEPT,
- 	.flags = F_NEEDS_EFFICIENT_UNALIGNED_ACCESS,
- },
- {
+c) do nothing, unless there is a real use case for configuring a src_vni
+that differs from the device's VNI when the device is not in external
+mode. Such entries only used to work because the driver ignored the
+bogus src_vni during lookup, so I don't consider this a regression worth
+fixing unless someone is actually affected by it.
