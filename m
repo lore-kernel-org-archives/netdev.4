@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798168686;
-	b=uNWLe4xlIaRKAAdCyzhsFB/Ui/7uNeDgFJrZ2MxVCGDGpH0bz+YiUFR4A9oYEGwf7G68
-	 opyyc2GzMYojFOdZOsIJvYbf3LmVpyANjhVE/zioIpa6S/UbylEd0Yhzvgx5qyAPoEnNl
-	 obbyEGJAxBxCtMeaU87bssYF+Gsebbx/jx6m6B339Syi4osDbXfT7SZ5E14Q80ONz2L+Y
-	 PdIfjUjTpH8vEvdUin3xWSVHmiRAfsX0953U3a2wHrj2L5UaqewJ6ApyN9aY1Wx0p0HPI
-	 5s3+w0LMErxDU5cXEpTNIRxJHl4+wUsgoxNT11/XFaM08kX2ow6DblGHJZqjTYOAcbw==
+	t=1798168689;
+	b=KF6K1c2YpKN1DMkDSY8n4mIiYQQINhAKwlj/BJaiDeYRL+snWBOHIOCIAIHkIvyjAe+A
+	 iPeTUiCc/cqbZJYGmFEZnPCi1twvWgcPCFas8wMXMjobI5IKoEd1qEbKdjK82IgIgk4hR
+	 KdbXMYgv3UDGt8zOmjnltAD+LCuBjoXlPmm5Pr5dXnt6da0j7T09uiv8KifFC5cgXf0qU
+	 YZXTCBBPkTGvlfxj+CnN8mQEgHk7xKkT1S8nLb9yeJrTvA5iJu8wwTx+j1gXzEcM/kaR3
+	 y/McxhQEuvnV9XTv4jbjCoJ2mUJElAbQ8z+9jSjEIHAOXfELMgcNDMhfdpNJZI798RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798168686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mZehah6k+M9sKIZNKAbuveSOInXf5+P77XivfSJJo7Q=;
-	b=Kkqo64R301XruOoIJxh48GYc4IvLotj1Pbni0jb6PZaS7LdFJsp2SbmguGEJofEqB+jO
-	 vyqxBisuz8xmoywVrWk3zbOTPtyvYXvk+shznfHAqiPfEZ2Iv7jgJ2/13A9hjCaAZVEb1
-	 DpGjyCiCfQQiPMepzeCt6g1/nBSgVAmGQBUeQKCzLDChyIUcYMDCB/cxQMrHnUe+nYotu
-	 1o9MXNiqVcwSJLiZAA5xsE6s9eUD3L5s/eWFVNLuFEBzfRDBxfHnPC3wuxrOb6kzWnfrY
-	 Eg60zf/yUAMyVPylfPTQa+frXxGsF6ynvZ9OpDVW5+RIg09ixDdMnvIXcWXil0oCLeA==
+	bh=s//JDU2RJoh44CgmaSjaMxgEBtf5ceIy5KGcZCXzvG8=;
+	b=Mmf21VBrdHPKYsxKV2b3OcAAl1jUlOUZ3gOzfUxr7cKV3YiJiFK33JDRwi/WsFX7m3k5
+	 +aKenx45WB07sRYE0wSKaAFqAa1nOctx4rwD70kohuAcunRXj7R2x3rY9dvSDEq+7pzvD
+	 VJx6gNSzQ9HTg4ECshulUZyrPAuztinwUhPzBYCFodbzu1vADTrfQDghJFROPB+b7tAne
+	 2A9XHWevl+u4pGA3AChlwft9/mzgu61NXVWweTBW2Sl6GCyLhx0GzsXm+Hk6zK4cMbIve
+	 H3ed0Q2WqgZ/hsngRyfQifGn5AfqrkrAnGuMIVgstS0lusGANgUC7CeNkb2adP6IfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEs4Mg9X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WGkW/AY+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A27606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A05606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEs4Mg9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE871F000D9;
-	Fri, 25 Dec 2026 03:18:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGkW/AY+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34511F000DB;
+	Fri, 25 Dec 2026 03:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798168686;
-	bh=mZehah6k+M9sKIZNKAbuveSOInXf5+P77XivfSJJo7Q=;
+	s=k20260515; t=1798168688;
+	bh=s//JDU2RJoh44CgmaSjaMxgEBtf5ceIy5KGcZCXzvG8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UEs4Mg9XwQwSl0Tyof+kaGgHhRzC7FE/8oyQyCEYUGVw+8avYNWh6uukqV5ItJ9fh
-	 +a6FLvhSz7KvBwy0dqXkzdO5810qsVJqDVJpslmYFaQ9prI/tLC5QE+iXl47umoY7Q
-	 jUlmYNnuNNdqbZ5Gx9+28GKIekGhyl5uKT9NCKKLTLyYCeST1bf8UUJuY4xluvb5wz
-	 NjkciizniUDPWgkK+9AX8D9qyb7eufmK8whHMa1ZOExJJapz9PyV3SMBU0i39jVD80
-	 kIk3e3PfOvH3PzLeYxpRLjrDw3Sp71gAp8sgYvRbEeQtU6UmqdeCRb2uDxREuCR+cR
-	 G8rTU+YVJW+tA==
+	b=WGkW/AY+gEJeqshoVm0T8Shp98cGvv4hPVyisGgSpnx4QHk8QbMLCZ7eBlJtMIX1J
+	 LhRV4sqhiHjqojV5tHLuWcv9nRuSGQVw8M0QSOhAnLBhuXmUg8GcLx6VZ+xZQv6rB/
+	 U4KWR7a6QRlMTx89Eg5eg5Ph8vTprqu67eAe/6+SLSIdDXIesvDrQJV1vGQtCcNJfS
+	 9GHC3l68YY3Eq8X6ZNpO1r/rsF8fJVHt3iscGRzgj4SbcGEJaoBNA/ujFE1BTJ6XJi
+	 qBzi31R8uEirqYL0XBXR5hXtY6A4gSyGyhjwaMrITEJuljUHlmTUFvIraX4iyzCI9z
+	 lFMsh0ORhNSiA==
 From: Sasha Levin <sashal@kernel.org>
 To: Jay Vosburgh <jv@jvosburgh.net>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -60,9 +60,9 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	Eren Chou <manbing3@gmail.com>,
 	Zizhen Liu <pointerliu@126.com>,
 	netdev@vger.kernel.org
-Subject: [PATCH net 3/6] bonding: use an exact test for a nested bond in bond_ipsec_add_sa()
-Date: Thu, 24 Dec 2026 22:17:55 -0500
-Message-ID: <20261225031758.2043429-3-sashal@kernel.org>
+Subject: [PATCH net 4/6] bonding: wait for RCU readers before freeing the old slave's SAs
+Date: Thu, 24 Dec 2026 22:17:56 -0500
+Message-ID: <20261225031758.2043429-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261225031758.2043429-1-sashal@kernel.org>
 References: <20261225031758.2043429-1-sashal@kernel.org>
@@ -77,46 +77,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An SA can be offloaded to a slave that is a bond itself, although
-bond_ipsec_add_sa() refuses that: it tests IFF_MASTER without RTNL, and
-bond_ether_setup() clears the flag for a moment. The nested bond has no
-slave then, so its own add normally fails with -ENODEV. If it gets an
-active port just before that add, the SA goes to the port and stays
-there when it is deleted, since bond_ipsec_del_sa() skips a bond.
+A packet that is received during a failover can use a freed SA.
+bond_ipsec_del_sa_all() calls the delete and the free callback of the
+old slave's driver back to back, but mlx5 looks up the SA under RCU in
+the receive path. xfrm's device flush waits between the two calls since
+commit d4a171f1bcd6 ("xfrm: Wait for an RCU grace period before freeing
+device state").
 
-Compare the xfrmdev_ops of the slave with those of the bonding driver
-instead. They do not change while the device exists.
+Delete all SAs first, wait once with synchronize_net() and then free
+them. real_dev is cleared together with the delete, so remember the
+device in struct bond_ipsec for the free.
 
-Found with slockdep, a static lock-order checker, while analysing its
-report on ipsec_lock. On an unmodified kernel, in a VM with netdevsim,
-the flag was seen cleared 24 times in 42 million adds: the add reached
-the nested bond, which had no active slave, and failed with -ENODEV.
-With this series that did not happen in 31 million adds. An SA left in
-the port, together with a lockdep report about both ipsec_lock
-instances, needed a kernel modified to sleep in bond_ether_setup() and
-before the driver's add. With this series and the same sleeps no add
-reaches the nested bond. The selftests bond_ipsec_offload.sh and
-bond-eth-type-change.sh pass.
+The problem came up in the review of that commit. Zizhen Liu posted a
+fix on 2026-12-12 and withdrew it, because it called synchronize_rcu()
+under RTNL and left out the delete in bond_ipsec_add_sa_all(). The last
+patch of this series, "bonding: don't offload dead xfrm states to the
+new slave", takes a reference there, which keeps xfrm's own grace period
+after that delete.
 
-Fixes: 43eca05b6a3b ("xfrm: Add explicit dev to .xdo_dev_state_{add,delete,free}")
+Reproduced in a VM with KASAN on a kernel modified for it, since
+netdevsim has no free callback: a changed netdevsim frees its entry
+there while a thread reads the entries under RCU. The use after free
+came in the first round in each of three boots. With this series the
+thread held an entry during its removal 112967 times without a report.
+Not tested on mlx5. The selftests bond_ipsec_offload.sh and rtnetlink.sh
+(IPsec part) pass.
+
+Fixes: ec13009472f4 ("bonding: implement xdo_dev_state_free and call it after deletion")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/bonding/bond_main.c | 26 ++++++++++++++++++++++----
+ include/net/bonding.h           |  2 ++
+ 2 files changed, 24 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 2ec6bdde04273..4904e6cf6bbf9 100644
+index 4904e6cf6bbf9..b889f4b83d9f8 100644
 --- a/drivers/net/bonding/bond_main.c
 +++ b/drivers/net/bonding/bond_main.c
-@@ -498,7 +498,7 @@ static int bond_ipsec_add_sa(struct net_device *bond_dev,
- 
- 	if (!real_dev->xfrmdev_ops ||
- 	    !real_dev->xfrmdev_ops->xdo_dev_state_add ||
--	    netif_is_bond_master(real_dev)) {
-+	    real_dev->xfrmdev_ops == &bond_xfrmdev_ops) {
- 		NL_SET_ERR_MSG_MOD(extack, "Slave does not support ipsec offload");
- 		err = -EOPNOTSUPP;
+@@ -504,7 +504,7 @@ static int bond_ipsec_add_sa(struct net_device *bond_dev,
  		goto out;
+ 	}
+ 
+-	ipsec = kmalloc_obj(*ipsec);
++	ipsec = kzalloc_obj(*ipsec);
+ 	if (!ipsec) {
+ 		err = -ENOMEM;
+ 		goto out;
+@@ -608,6 +608,7 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 	struct net_device *bond_dev = bond->dev;
+ 	struct net_device *real_dev;
+ 	struct bond_ipsec *ipsec;
++	bool need_free = false;
+ 	struct slave *slave;
+ 
+ 	slave = rtnl_dereference(bond->curr_active_slave);
+@@ -637,10 +638,27 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 								    ipsec->xs);
+ 		spin_unlock_bh(&ipsec->xs->lock);
+ 
+-		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
+-			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
+-								  ipsec->xs);
++		if (real_dev->xfrmdev_ops->xdo_dev_state_free) {
++			ipsec->old_dev = real_dev;
++			need_free = true;
++		}
+ 	}
++
++	if (!need_free)
++		goto out;
++
++	/* Wait for the drivers' RCU readers of the deleted SAs. */
++	synchronize_net();
++
++	list_for_each_entry(ipsec, &bond->ipsec_list, list) {
++		real_dev = ipsec->old_dev;
++		if (!real_dev)
++			continue;
++
++		ipsec->old_dev = NULL;
++		real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev, ipsec->xs);
++	}
++out:
+ 	mutex_unlock(&bond->ipsec_lock);
+ }
+ 
+diff --git a/include/net/bonding.h b/include/net/bonding.h
+index fbd49a52b7378..4c2e5605d134d 100644
+--- a/include/net/bonding.h
++++ b/include/net/bonding.h
+@@ -208,6 +208,8 @@ struct bond_up_slave {
+ struct bond_ipsec {
+ 	struct list_head list;
+ 	struct xfrm_state *xs;
++	/* the SA is deleted from this device but not freed yet */
++	struct net_device *old_dev;
+ };
+ 
+ /*
 -- 
 2.53.0
 
