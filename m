@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176372;
-	b=ZWbeD9ZqJJpK6OUkrniQK1ssGVL/IXpfVd8V9I0ugM03YdHA8R+J/hvVAzG0gpinNach
-	 URCQ/1tAyhfPeMjxaj6Tfuj5BR0Xzrbi7XJ0ZfoBbfRUFia2EUhQxnqvIAVwuRtVELUAJ
-	 pmll4DgRn3+LlhrUCxtDZNQQhJTvPluE/sxlo0+rg2UmbqMBXTRMiAbpq713eFAk8wEqM
-	 GNOPdiAtWe4xUpnu5RDlIR4yrNmqgi9rzTsNrtzhM+OOmOpETLh1j5Kpf6F5DxHQp5oQU
-	 A69jTm9fZOmprEJthK4tk3HFpeGoWNZt8cAh7p+4gQ0NaVJLSfZLYW/R2p+pJoqorKQ==
+	t=1798176591;
+	b=ctbPGAyLLe+IjpPl3oBYHs+9sq6v01HjRhMNYy2f+cbu0JBDMf1jWRwC47+15hL7Hvj6
+	 qaIYJp9hKg6FAggT5LbKl/68GGTitbbgqtoFi0C2MGNs64YIwGM+XAIGHSCeftOlZEkKK
+	 7x187bHlvctcT/Hm1iUTjkkIa8TiRaQMvmKV19W5+pDpDUKoJIvvuw+oRjJekl+jxbJ89
+	 H3VrUqKm2vHioZ1eK3wC9rXLBSuqWtyZmD21ql7zlQPff26xXtx66P+++cx1TYnH0bvnX
+	 heE6vl5Z6sy24xb4lg1Ktd7hzL5ulBj0zdaePcq4IT0chuZFd/+lJfJGq6oZFwAeVhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176372;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ylxoZgycKvSLi+XG11RtUFXNrVz+Ce0AVINxZ5XHAJU=;
-	b=sO8b3zmONq3PWJQBD5xB8YWP3j1I3a//XftJaB+hX43L0DkYc3LX8140fJL8Vmlz9e9Y
-	 3HWjLHpnXRCQspXO+/LcFbWM8RT3nqD3Rg3MbDZD5lKVZImbthFPar4kWHMJWwF241FKr
-	 vQX6W87pjjLFdGYbfh0YGwzt2gz+apbGGAYJXIBrxj/xOzHavAz+mT/5EMv1XLicLxZlr
-	 6uLgswgXAHBkU2UKNhpKwVUtF+hQuB9PQrX7hN+m45BvdCmtffCKe8P4ba4LxiOAm3p+F
-	 llrL2RJvi5JTIZAVnwy0plQI5QHa3EmMh+lvpzcILACl1TvN+v+ljrF3XLs1l24CQaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176591;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=LOrUkjsADshl9gFUzf0eOkdh8HwgdRepWNuz9kk9+Op5NM3EhsY2734ln2nMq0YKjDO8
+	 FYDvcG5HXCgNWt2W0aiz3dn8z5E+bRrLkIgBIdnVUGW4V60E1YuVw7hgR84VpCYR8EqFo
+	 51r2fOD77J/0pJOsVM8y4CwmG5u3WoHtqfR6ddgXYZRFYo53quA5n2t39d9SxvJM3xl3M
+	 mCkYRDSQCM+CQGDb80H6RaHBpvazR2al0iR8QuEtJ/LqpGz9FnhhtDESLTnr+22oHSTIf
+	 Cjcz/+/j4FYEUB/CBNvqo02xhKy4XSodkIa72CC5m+NlSeYmoR1Ml8udomLQfV0C9uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nK+MEupS;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mdi/PTyx";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EB060A3816;
-	Fri, 25 Dec 2026 05:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EB060A3816
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618BA606A31A;
+	Fri, 25 Dec 2026 05:29:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nK+MEupS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798176373; x=1829712373;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=ylxoZgycKvSLi+XG11RtUFXNrVz+Ce0AVINxZ5XHAJU=;
-  b=nK+MEupS/X7KDiw4kNaHEYhQDu/U5qBjlKYxyflcOr57VVmsUmioV/Md
-   R5gmePHlmj09O3RKY7rTHFCVQxUX3Ty0WMu3Q0eykWCBLpyP2EpV8lnHj
-   2zMCcmh7eM8ynnCdkJyFBH7jEuGfz55ztOd1OO2sGoRWUaYDdIrCDSdCZ
-   SdWUWTLc1tAXsfyUvX9Z3bJ9eYZsQNzUPV9pB+JoTffCl1huKhhbkrgyO
-   LHO3LNFUIjsOwBjoCIqyhkAVgtM6KfyKpXgbT5RK8hGDQUJ9jHFoTKJu+
-   3YOq/b8xQO3P+GM64u2vm/XvdjiDxpfY6DL8dAWB/QirXjIp3AwvTirm+
-   A==;
-X-CSE-ConnectionGUID: bjnaelXTRmu9b+oULo9Q4g==
-X-CSE-MsgGUID: 3auE0p4eQ4+pfAoBQ4HolQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134064"
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7134064"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:12 -0800
-X-CSE-ConnectionGUID: rMPjx8NWQq2DKq8BULL9hA==
-X-CSE-MsgGUID: Uo9BGkCVRaamwsgyKBLSPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324329"
-Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:11 -0800
-From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:38 +0000
-Subject: [PATCH RFC net-next 09/10] docs: net: Document
- SOF_TIMESTAMPING_BIND_CLOCKID
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdi/PTyx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4301B1F000D9;
+	Fri, 25 Dec 2026 05:29:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798176590;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mdi/PTyxNPfZz3uBSEFsOx4t+QUkMVYIQa+Kxf4nszu2liG48d/tk84AbqqxMtMNA
+	 6k9ZNTWp9Xto+5hCczOg6v3/hRC5Rr+f3yywEL+KVGgpcyejlvxx50Rrtwk+WeH1/F
+	 07IhMYUvjBU4pJwNbdZtbyCDz8fzfLf1QpczM+aGesR5btTGA49jOsnHEvCbm9PG+4
+	 8XmOqBNtXgDbzhjHD5JWyLuQZ1sXCNNU/uTdQtzZ1EnePN4o/1UNC7B26G4UcyUdlJ
+	 Ulb+vkNm6RzPHOhuyzSI90PqEQt0oeQm+daUBTERXtKt1zTRJgYQ0ZqpCArkPasRlM
+	 DjrY4SaC3q2RA==
+From: netdev-bot+sinfo@kernel.org
+To: Christopher S M Hall <christopher.s.hall@intel.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>,
+ John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Jason Xing <kerneljasonxing@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Matthieu Baerts <matttbe@kernel.org>,
+ Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ Neal Cardwell <ncardwell@google.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 00/10] Add support for software timestamping
+ using auxiliary clocks
+Date: Fri, 25 Dec 2026 05:29:48 +0000
+Message-ID: <179817658876.3287.6771753831536405893@kernel.org>
+In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
+References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,120 +74,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-9-c90526c21bd4@intel.com>
-References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
- John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, Jason Xing <kerneljasonxing@gmail.com>, 
- Andrew Lunn <andrew@lunn.ch>, Matthieu Baerts <matttbe@kernel.org>, 
- Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- Neal Cardwell <ncardwell@google.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>, 
- netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Christopher S M Hall <christopher.s.hall@intel.com>
-X-Mailer: b4 0.15.2
 
-Document SOF_TIMESTAMPING_BIND_CLOCKID and struct
-so_timestamping_clockid in Documentation/networking/timestamping.rst,
-covering supported clocks, socket types, error conditions, receive
-counter conversion, transmit and fallback semantics, and interaction
-with SO_TIMESTAMP[NS] and SIOCGSTAMP[NS].
+Hi!
 
-Also document bound-clock behavior for PACKET_MMAP RX_RING, TX_RING, and
-TPACKET_V3 block headers in Documentation/networking/packet_mmap.rst.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
----
- Documentation/networking/packet_mmap.rst  | 13 ++++++++++
- Documentation/networking/timestamping.rst | 40 +++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+)
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-diff --git a/Documentation/networking/packet_mmap.rst b/Documentation/networking/packet_mmap.rst
-index 02370786e77b..f451db93ac5f 100644
---- a/Documentation/networking/packet_mmap.rst
-+++ b/Documentation/networking/packet_mmap.rst
-@@ -1052,6 +1052,19 @@ RX_RING, if neither is set (i.e. PACKET_TIMESTAMP is not set), then a
- software fallback was invoked *within* PF_PACKET's processing code (less
- precise).
- 
-+If the socket is bound to a clock with SOF_TIMESTAMPING_BIND_CLOCKID (see
-+Documentation/networking/timestamping.rst), the RX_RING timestamps are in
-+that clock. If receive timestamps are requested (SOF_TIMESTAMPING_RX_SOFTWARE
-+or SO_TIMESTAMP[NS]), they are converted from the time the packet entered the
-+kernel; otherwise the software fallback reads the bound clock. A packet whose
-+timestamp cannot be converted has zero in tp_sec and tp_{n,u}sec and no
-+TP_STATUS_TS_* bit. TPACKET_V3 block timestamps use the
-+clock bound when the block is opened, so set the option before the ring is
-+created. A TX_RING frame gets a software timestamp in the bound clock if the
-+driver calls skb_tx_timestamp(), SOF_TIMESTAMPING_TX_SOFTWARE is set without
-+SOF_TIMESTAMPING_OPT_TSONLY and PACKET_TIMESTAMP includes
-+SOF_TIMESTAMPING_SOFTWARE.
-+
- Getting timestamps for the TX_RING works as follows: i) fill the ring frames,
- ii) call sendto() e.g. in blocking mode, iii) wait for status of relevant
- frames to be updated resp. the frame handed over to the application, iv) walk
-diff --git a/Documentation/networking/timestamping.rst b/Documentation/networking/timestamping.rst
-index 2162c4f2b28a..73d265082e4a 100644
---- a/Documentation/networking/timestamping.rst
-+++ b/Documentation/networking/timestamping.rst
-@@ -306,6 +306,46 @@ SOF_TIMESTAMPING_OPT_RX_FILTER:
-   dependent on other sockets. This flag isolates the socket for more
-   deterministic behavior.
- 
-+SOF_TIMESTAMPING_BIND_CLOCKID:
-+  Report the software timestamps of the socket in the clock selected by
-+  the bind_clockid field instead of CLOCK_REALTIME. The clock is
-+  CLOCK_REALTIME or one of CLOCK_AUX0 to CLOCK_AUX7. The flag requires
-+  SOF_TIMESTAMPING_RX_SOFTWARE or SOF_TIMESTAMPING_TX_SOFTWARE and the
-+  option has to be passed as a full struct so_timestamping_clockid::
-+
-+    struct so_timestamping_clockid tsc = {
-+            .flags = SOF_TIMESTAMPING_RX_SOFTWARE |
-+                     SOF_TIMESTAMPING_TX_SOFTWARE |
-+                     SOF_TIMESTAMPING_SOFTWARE |
-+                     SOF_TIMESTAMPING_BIND_CLOCKID,
-+            .bind_clockid = CLOCK_AUX0,
-+    };
-+    err = setsockopt(fd, SOL_SOCKET, SO_TIMESTAMPING, &tsc, sizeof(tsc));
-+
-+  The call fails with EINVAL if the clock is neither CLOCK_REALTIME nor
-+  an AUX clock, with ENODEV if the AUX clock is not valid and with
-+  EOPNOTSUPP if the current clocksource cannot be converted or the
-+  socket is not a TCP, UDP, MPTCP or raw socket over AF_INET or
-+  AF_INET6, or an AF_PACKET socket.
-+
-+  Receive timestamps are the clocksource counter captured when the
-+  packet entered the kernel, converted into the bound clock when the
-+  packet is queued to the socket. Transmit timestamps are read from the
-+  bound clock when they are generated. A timestamp that was taken but
-+  cannot be converted, for example because the clock became invalid or
-+  the system clocksource changed in between, is not reported. Where the
-+  stack fills in a missing timestamp of an unbound socket with the
-+  current CLOCK_REALTIME (SO_TIMESTAMP[NS], SIOCGSTAMP[NS] and the
-+  PF_PACKET RX_RING), a bound socket gets the current time of the bound
-+  clock instead. The stack never falls back to another clock.
-+
-+  Like SOF_TIMESTAMPING_RX_SOFTWARE, SO_TIMESTAMP[NS] and SIOCGSTAMP[NS]
-+  request receive timestamps of a bound socket in the bound clock. They
-+  fail with ENODEV or EOPNOTSUPP under the same conditions as the bind.
-+  getsockopt(SO_TIMESTAMPING) returns bind_clockid if the flag is set
-+  and the buffer is large enough. Hardware timestamps are not
-+  affected.
-+
- New applications are encouraged to pass SOF_TIMESTAMPING_OPT_ID to
- disambiguate timestamps and SOF_TIMESTAMPING_OPT_TSONLY to operate
- regardless of the setting of sysctl net.core.tstamp_allow_data.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.34.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
