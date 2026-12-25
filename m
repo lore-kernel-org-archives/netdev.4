@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798220106;
-	b=nqrjWrhGkI2UqKT2ocXRmXM36R3ddeK952YWqk0ui4VGWqMF1eiJ9ap+WVtSYO/KLcLI
-	 YVFOMDPaz1XUBuGlwE4OvU+vpj11hBnQ6qQE/SwULqtSOACEkW5+2zCAE2SgAfeT9w2iG
-	 0OpmZ7zt3uj9Fk9HUoTvIN3gmBv2xyPkBDDxFXpe15K9GcHh7dh3cPpmtk5Bqj0b+oDNC
-	 Y2v5sqdKbfCIzXdF8gsZRj0PyWpPs3GYiAg5Ebrx9kbN9lHxxmz55FBBQcNInNNeN2Fhq
-	 8ezKToRAadqlR9h+r/vXW8qWLNLnlghtB1GfSMRtXuZK5U81g/SAlEFkMw3DJeg5aug==
+	t=1798220338;
+	b=X+q6tRR72MLiNdVJBh44BI2qzfrlo3+u1mlGNdikL/MZ8m0U+4Fgtuv9elRXkiwZPO/6
+	 ZUZ0Gxes4twJlVhr+MVHnV05E3vwOWusJ1w35zJXQbLU5nsCiZUVixXMWH55dcKN1dkc7
+	 CtE+dnJqrDDPoJdf+ahbv5hYUUU1YSiryyKhZpkeVSm+fyv/5hxk1UasreVbVid82bZkY
+	 NgrNRdOJwfg6b39rtfk+5YWXb7YiZZDrM1gEZHphYfrUvU6ywxM5Ehb3DIqS5G5PLnOFY
+	 Y0Q7eJ0wCu/cNdWEhOjUj78iWTBKU3iI8CQNa5m9aXlMoUR2TYSCIuLifnnw8XoCpkQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220338;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Gvat8+5k0RnjYrKAJcRyBzoOS/sXGr10h3+46Bt4w2A=;
-	b=QZ4XOZAqzsIpb9reHZDPVV2nu68WHUDTD7btsXLExGJdVpm9+UVt6xt/4TaRgJ9bqLYi
-	 /CYzoxRmz3VNzxFlV36uFQW6tAkKKhvN5QFVSDwxs8ivlEkolc0MxfB7y4l42pltA6OCb
-	 91SJDJ6c0hSl3KX/m21oAKD0RQviVpLIHdlU4nPtvp8byP/LxaNn1SrL04dLjGzwHZhRU
-	 z5rNxG/R32PLejnn3bPfd5o6S1rC8OwdnTNl4foP3zcnw/XoCo6yf+m8UMsZMicd5/UFa
-	 XKVZ5y9tVZ7FQJvziJJF2g4UHo2SFQX+BgyENtYOIKBnQ/abSYRgtzF0jJ1C4S10ZFA==
+	bh=zNc5XmDpC/KZSVM7vVy5q9FCzE/w/UQGxEc/BHAozmg=;
+	b=mfvu+YX5EZ+zHYNbOHtOgr8bP3GDl4mELtXYPssN9G+N3coyUAdx6HcGSt/t4435myME
+	 TN4jIaGkvxtk5lP0KQcTFdQHxwgaE8vkVRExIF43RN+Ayrq5x6X3UumRNuK4DatzqbLdi
+	 Li8F3z3E4FDcw+kNk1DMqgGNSeCyvXPo0TiyoI2bhmaNK/flnIufDKqsNsiwC1BxyoIZA
+	 A0ati7CtJzwBCT6SOUR1N+bRxCEsSCKw5GWNysRBQjmvvmJ0njCqBVGqG+FJNv6Lpeq1C
+	 KYjbqmh5WNFvCfWsrdrXhrmnu6VK6VXlH34tufD3i1bAgP0lSI61pejCws21K62VjOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyS0cSTA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGSGl842;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDE4606A336;
-	Fri, 25 Dec 2026 17:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E3B606A31A;
+	Fri, 25 Dec 2026 17:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyS0cSTA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGSGl842
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798220106;
-	b=Z9BPzJdxCrtI1od1jR8CquuTHN2HqhwP4uS8BxVs163vHsYehczd0sGFHNs+OybPlq6K
-	 6LB7VTXf52GEM5rDOFaJWgh5dAUI2fo9lUAPtwZx7zZ9KERULqovar+Qm5YHvhSi3NZZ9
-	 96Xnur3iiYG/RuRVZUCy7BnQzEQO3VQQ3hE5jucaD7Fv7JslhSKdH/bdUxKcD/xN4r+hE
-	 z/qxcMCke8ltdqjtkMwk3846Neep9KyNGE1ojgSgqXKGWo2LCxGebljwybU9P5ZWI0ZZj
-	 J6BXMYnVB7i+j+yNB6v48Idz4sQOkMhyNC/L4+4/AV3Xp+cLn5ADQFrOH54eNFQet2Q==
+	t=1798220338;
+	b=KWZ10DNgyCY7kzUkfWBrhmaocBKReLRxbg6U0yuWFznbiHQ65gIQ7AwMVXjH7IeWFtlc
+	 e3UAXE/nfQBtREbdw/mgPB34x4x2t7dAifxwpBeGli+KAbcHxxhQFmXGe1GGlAjR4gBV+
+	 TOuXFF5scc764UwvZfradsBC5dZvmS9o67dDlH/HcZjagLrUa2en/Isd2Ir8zTiQMllVz
+	 C/zD1kLZJTr3zcu3TpI1HzBu/Uf/ykYBLYjIimA3aSltwQ3Q/hDjnEH6G04qyeHVjC1tT
+	 7+5AT7FSLj4eHCvcxpPUxIkdvBPP3jFifZWnm7xkgyzWwPuwV0bPV1KsAUdF9jYVS1w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220106;
+	c=relaxed/relaxed; t=1798220338;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Gvat8+5k0RnjYrKAJcRyBzoOS/sXGr10h3+46Bt4w2A=;
-	b=fzJyL7MeNzqw/MGl2MUnI4et5w8ufxGhawo7LQGCLGR3fZx0EIBS/NdrcDsjEZ4i27kP
-	 dnwPpjo0e2/q7BNSO5fB3Zwd8aIx0RIaaycJnO/0hO7dyxtV+TBYwfV+75IXC79UVqeUH
-	 9zcAcRC6zXTzdJkbY0nWK6fC+MbyPt95/Yt6HPveHtMX9FuuyJVxdOUiH6UqJ19C3w6Vx
-	 H64koGXQINX1lxlpeNQ/fyIsqo2Zb4I3vIJMe6yCHAjqRT0VTOZAjLZ8WuDhADdKEMtYL
-	 hDsepuxgYMZ0Mqh9uBY+UEAfcgdSNYAh+EZ0pnN+1z9bS9jHRtAbPzOSxrm41LBLrwA==
+	bh=zNc5XmDpC/KZSVM7vVy5q9FCzE/w/UQGxEc/BHAozmg=;
+	b=FJS/8Npwjxw5VnJ3Fmi2TgmEaU9AuJRoQyQu8ovFh/JOK1RzxQVEQpXKZvRem4t/e55G
+	 m/C9ytjACsOQfDPhyd7oEUPiA8v1DdDfetFDH9XfMYVXFxKmF3s6wqvB3ue1zWm1Pyl8e
+	 LxvJRXCbq2t20NnbTxil1wBn2Io0B65dzzBS2535oiatFOPdCEOeSoYdp302EO+b/S5ji
+	 PohchS8sNN2oaloISq2XRSdNWrfN24hvAZBt3+MeqgRqyn5D53JDhh/D4mkGwjHbjZbZY
+	 U83W0Cg+KD284cXzOzsNggv61I5sXXcEuEoGhKmFwKoOJpsFqGbCmyVaPtL+F7PMT2A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8AB671F000DD;
-	Fri, 25 Dec 2026 17:35:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CC5DE1F000D9;
+	Fri, 25 Dec 2026 17:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220106;
-	bh=Gvat8+5k0RnjYrKAJcRyBzoOS/sXGr10h3+46Bt4w2A=;
+	s=k20260515; t=1798220338;
+	bh=zNc5XmDpC/KZSVM7vVy5q9FCzE/w/UQGxEc/BHAozmg=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MyS0cSTAu5GTecwI4wZNDW5D69I2UWDWSQwdTYC0LmG93TUd5+++pomBGYd/f5Y9G
-	 pURL6UDcXEoBWqMY5xosqMOvYWPYeD+UpVVuCKLT3ibScHMOuJsvPw91jiM7hOxJmb
-	 IeUTTMRiYRwqz5TnoctTUcl1iU0AF9GUuCfZrIvmRnpHsBwfMYWlQEDrKBP7rg8JB1
-	 l9ejb6wEG4DXgXYVGDcgqewdQlt6vChbgKnqxcUvXcvPFnKt2vhqZ1b+wphuO3Qk3/
-	 abzNZzsf+Jo4iH36x5mne7rhoeIfG1xlUKhnFChTUAl9OwpOOpl9wiZg0uFzV/cTcP
-	 sI6iqb0ZMS0sA==
+	b=IGSGl842GaVITsyXjSIQAN6EB1pBwjCLQ5P+CoUzX9zCpq6aH5rvV9Jd/Ud7sv3gz
+	 0nmFFEkctBJjjEuY7TcIMQzjPZnXLzclwNvt52MoAasvVag6NukppdUeR5b0b9WM9b
+	 k2axp5we3EVuXLG902EvnqKQw/DULsG4swzlf2Vx+hqjwdqkG3KEpl+t6QeNzoFuiG
+	 zruibG+J6zgM1tlGhfM1mvCBucLH8eeF664f+AAlOso703o44dEGXUSeqBdDn2byiG
+	 QME0QGDLRnGDvJakUNgQMuiZMo2jaMZimWeNmvoySrlUJvhLnMcR0Phb2V7GdXEY6P
+	 LojczVTL2Qm9A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 19E1D579D8;
-	Fri, 25 Dec 2026 17:35:05 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 25 Dec 2026 17:35:03 +0000
-Subject: [PATCH v3] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
+	by lkml.kernel.org (Postfix) with ESMTP id 37130579D8;
+	Fri, 25 Dec 2026 17:38:57 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Fri, 25 Dec 2026 17:38:55 +0000
+Subject: [PATCH net] net: dsa: mt7530: keep the filter ID when removing a
+ VLAN member
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,191 +84,116 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-sunrpc-ipmap-siphash-v3-1-f3fc9794ef16@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBQFr0K6tqQtUKIr72FclPJriwGafkAJ4
- e4W3LjQuJzkvZmFIAQHSE7JQgJMDl3fRcgOCdFWdTegro5MBBOSC5FRHLvgNXW+VZ6i81ahpYo
- XGTBZM8kViVcfwLjnrr1c34xj1YAeNte2sA6HPsx7d+Lb7k9i4pRTA7ISusxqZcy5US0gqscMI
- dV9Ot7JlprEpyz/IRNRdmTGlHlVAC/yb7J1XV/MrNctHwEAAA==
-X-Change-ID: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+Message-Id: <20261225-mt7620-fid-net-1225-v1-1-47799c0c0c3f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCQAxEf6Xk2WB3oS36K+LDXlIbwVU2qwil/
+ 25S32YOM2cFocokcO5WqPRh4WfR4g4dpCWUGyFn7eB7PzrvB3y0afQ9zpyxUMOdTS4PFiicEuj
+ zVWnm7269gK7g+ofyjndKzXw2i0EIYw0lLYYiaThKC7WZHrbtB+XMELeeAAAA
+X-Change-ID: 20261225-mt7620-fid-net-1225-71d51225ea9c
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
- James Sawyer <james@jamessawyer.co.uk>
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ DENG Qingfang <dqfext@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220104; l=6290;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=LdrrcLcoYV4Wh44DdSUZGGlHqsaq9xt5q4wK2sYAqqg=;
- b=y/DUQKuw0lxuE6OYHyYBjcordQmnpeZw+1RwrXn09uggx0TxcSh2ZwRH1xXQmhKLOZVxnmC6a
- z0ofq0L/V6QC0dOzTgqYV+uVJTHNfcuasm7QT66oZR0R41C/T4W7eH3
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220336; l=3249;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=SGZI7wrTLdzME45oxGuukYpOoYFxPW63C6ptxGl5NDw=;
+ b=WVlkLjwJYcRWUW38AbiWY8bLcW/tOsAADRVBrwMOfdpbdKwxnDYlXyjwuuaUKP4gYZjuVr1CN
+ bevmktlmk4jBu63a5fgGXnIj1JC2ARI21U0V7yUIOEJFISHKHdBSD2F
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-XOR-folds the four words of the address and hash_32() has no key, so a
-client that owns a /64 can pick source addresses with the same fold and
-put every one of them in the same one of the 256 buckets.
+All VLAN table entries use FID_BRIDGED, the filter ID for which
+mt7530_stp_state_set() programs the port state. When a port is removed
+from a VLAN that still has other members, mt7530_hw_vlan_del() rebuilds
+the entry without the filter ID, so it falls back to FID_STANDALONE.
+The STP state of the remaining ports no longer applies to that VLAN,
+and a blocking port starts to forward its traffic.
 
-Entries are created for any client address that sends an RPC with a
-non-zero procedure, before export permission is known: rpc.mountd
-answers "no domain" and the negative entry stays for its ttl, 30
-minutes by default. Every lookup of a new address walks the bucket,
-and insertion walks it again under the cache-wide hash_lock.
+Write FID_BRIDGED when updating the member list, as is done when adding
+a port. mt7530_hw_vlan_del() is common to all switches supported by the
+driver.
 
-On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-for a new address took on average 14 us when the addresses were random
-and 689 us when they shared a fold.
+The issue was discovered by an AI coding assistant, Claude,
+while reviewing a series that adds MT7620 support to this driver. It
+also wrote the fix and drafted this changelog.
 
-Hash the whole address with siphash and a random key, one key per net
-namespace. Each namespace has its own auth.unix.ip cache, and its
-channel and content files belong to the namespace owner. With one
-global key, an unprivileged user could fill the cache in their own user
-and net namespace, read content bucket by bucket to learn which
-addresses collide, and use the same addresses against the host's table.
+The issue was then reproduced on a ZBT WE826-T2 (MT7620A), with
+userspace STP (a stub /sbin/bridge-stp) so that port states can be set
+by hand:
 
-The problem was found with an AI coding assistant (Claude, Anthropic)
-while auditing unkeyed hash tables in the kernel. The assistant also
-wrote the patch and this changelog and ran the measurements above. I
-have reviewed all of it.
+  ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+  ip link set br0 type bridge stp_state 1
+  ip link set br0 up
+  for p in lan1 wan lan2; do
+          ip link set $p master br0
+          bridge vlan add dev $p vid 100
+          bridge link set dev $p state 3
+  done
+  bridge link set dev lan1 state 4
+  bridge vlan del dev lan2 vid 100
 
-Fixes: f15364bd4cf8 ("IPv6 support for NFS server export caches")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+lan2 had no link, so its state change was rejected. Two hosts behind
+lan1 and wan ping each other in VLAN 100. Before the last command none
+of 4 pings passed. After it all 4 passed, and the filter ID of the VLAN
+table entry had changed from 1 to 0. With the fix the filter ID stays 1
+and none of 4 pings pass. All 4 pass once lan1 is set to forwarding
+again.
+
+MT7620 is not supported in mainline, so the test kernel carried the
+out-of-tree switch, Ethernet and board support. That support does not
+change the logic fixed here. No error injection was used. The fix was
+not tested on the switches supported in mainline, and kernel selftests
+were not run.
+
+Fixes: 6087175b7991 ("net: dsa: mt7530: use independent VLAN learning on VLAN-unaware bridges")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-Found by reading the source with LLM assistance. The timings above are
-from a stock Ubuntu 7.0 kernel.
+The library conversion in Christian Marangi's v25 [1] would keep the
+filter ID as a side effect of using regmap fields. It has not been
+merged, and this fix is suitable for stable.
 
-v3 was tested on a 7.4 kernel with KASAN and lockdep. NFSv3 over IPv4
-and IPv6 worked from exported clients and was refused for others, with
-one server in the initial net namespace and one in another. Results
-matched the unpatched kernel, with no splats.
-NFSv4 mounts over 127.0.0.1 and ::1 also worked on a non-KASAN v3
-build, leaving one auth.unix.ip entry per address.
+The MT7620 series is posted as an RFC [2].
 
-An unprivileged user in their own user and net namespace wrote 1000
-addresses to channel and compared the order in content with the host's:
-identical with v2, unrelated with v3. Writing 3000 same-fold addresses
-took 916 ms unpatched and 120 ms with v3 (one run).
+[1] https://lore.kernel.org/netdev/20261009161102.38961-1-ansuelsmth@gmail.com/
+[2] https://lore.kernel.org/r/20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com
 ---
-Changes in v3:
-- Use a per-net-namespace key in struct sunrpc_net, set in
-  ip_map_cache_create(), so one namespace's content file reveals nothing
-  about another's buckets (Chuck Lever).
-- Fixes: f15364bd4cf8, the commit that added hash_ip6() (Chuck Lever).
-- Link to v2: https://patch.msgid.link/20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk
+ drivers/net/dsa/mt7530.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v2:
-- Disclose AI assistance in the changelog.
-- Reword the comment to describe the current behaviour (Eric Biggers).
-- Hash with siphash_4u32() over the four address words (Eric Biggers).
-- Link to v1: https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
----
- net/sunrpc/netns.h        |  2 ++
- net/sunrpc/svcauth_unix.c | 24 ++++++++++++++++++++----
- 2 files changed, 22 insertions(+), 4 deletions(-)
-
-diff --git a/net/sunrpc/netns.h b/net/sunrpc/netns.h
-index 4efb5f28d881..d9f9fc15a8cf 100644
---- a/net/sunrpc/netns.h
-+++ b/net/sunrpc/netns.h
-@@ -4,12 +4,14 @@
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index f07b93afbde1..75a5fbfe2ca2 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -1933,7 +1933,7 @@ mt7530_hw_vlan_del(struct mt7530_priv *priv,
  
- #include <net/net_namespace.h>
- #include <net/netns/generic.h>
-+#include <linux/siphash.h>
- 
- struct cache_detail;
- 
- struct sunrpc_net {
- 	struct proc_dir_entry *proc_net_rpc;
- 	struct cache_detail *ip_map_cache;
-+	siphash_key_t ip_map_hash_key;
- 	struct cache_detail *unix_gid_cache;
- 	struct cache_detail *rsc_cache;
- 	struct cache_detail *rsi_cache;
-diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-index a68fe44d1f62..1a017d052204 100644
---- a/net/sunrpc/svcauth_unix.c
-+++ b/net/sunrpc/svcauth_unix.c
-@@ -11,6 +11,8 @@
- #include <linux/err.h>
- #include <linux/seq_file.h>
- #include <linux/hash.h>
-+#include <linux/random.h>
-+#include <linux/siphash.h>
- #include <linux/string.h>
- #include <linux/slab.h>
- #include <net/sock.h>
-@@ -117,9 +119,22 @@ static void ip_map_put(struct kref *kref)
- 	kfree_rcu(im, m_rcu);
- }
- 
--static inline int hash_ip6(const struct in6_addr *ip)
-+/*
-+ * Hash the full address with a per-net secret key so that a client
-+ * controlling a /64 cannot choose addresses that all land in the same
-+ * bucket, and so that the bucket order visible in one net namespace's
-+ * content file says nothing about another namespace's table.
-+ */
-+static inline int hash_ip6(const struct cache_detail *cd,
-+			   const struct in6_addr *ip)
- {
--	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-+	struct sunrpc_net *sn = net_generic(cd->net, sunrpc_net_id);
-+
-+	return siphash_4u32((__force u32)ip->s6_addr32[0],
-+			    (__force u32)ip->s6_addr32[1],
-+			    (__force u32)ip->s6_addr32[2],
-+			    (__force u32)ip->s6_addr32[3],
-+			    &sn->ip_map_hash_key) & (IP_HASHMAX - 1);
- }
- static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
- {
-@@ -300,7 +315,7 @@ static struct ip_map *__ip_map_lookup(struct cache_detail *cd, char *class,
- 	ip.m_addr = *addr;
- 	ch = sunrpc_cache_lookup_rcu(cd, &ip.h,
- 				     hash_str(class, IP_HASHBITS) ^
--				     hash_ip6(addr));
-+				     hash_ip6(cd, addr));
- 
- 	if (ch)
- 		return container_of(ch, struct ip_map, h);
-@@ -321,7 +336,7 @@ static int __ip_map_update(struct cache_detail *cd, struct ip_map *ipm,
- 	ip.h.expiry_time = expiry;
- 	ch = sunrpc_cache_update(cd, &ip.h, &ipm->h,
- 				 hash_str(ipm->m_class, IP_HASHBITS) ^
--				 hash_ip6(&ipm->m_addr));
-+				 hash_ip6(cd, &ipm->m_addr));
- 	if (!ch)
- 		return -ENOMEM;
- 	cache_put(ch, cd);
-@@ -1559,6 +1574,7 @@ int ip_map_cache_create(struct net *net)
- 	struct cache_detail *cd;
- 	int err;
- 
-+	get_random_bytes(&sn->ip_map_hash_key, sizeof(sn->ip_map_hash_key));
- 	cd = cache_create_net(&ip_map_cache_template, net);
- 	if (IS_ERR(cd))
- 		return PTR_ERR(cd);
+ 	if (new_members) {
+ 		val = IVL_MAC | VTAG_EN | PORT_MEM(new_members) |
+-		      VLAN_VALID;
++		      FID(FID_BRIDGED) | VLAN_VALID;
+ 		regmap_write(priv->regmap, MT7530_VAWD1, val);
+ 	} else {
+ 		regmap_write(priv->regmap, MT7530_VAWD1, 0);
 
 ---
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-sunrpc-ipmap-siphash-a153e06d061a
+base-commit: 1652daa01848c9abdb134ff73fcaa2b8dff9e647
+change-id: 20261225-mt7620-fid-net-1225-71d51225ea9c
 
 Best regards,
 --  
-James Sawyer <james@jamessawyer.co.uk>
+Gleb Pesin <dormancygrace@gmail.com>
 
 
