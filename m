@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798168487;
-	b=19jMQB6MuzuA40Y964v1rsnl2eyCRbFzCmsXV5KTQ+IQJ5A92jpvTjnPwrSUl/tZGWuY
-	 ZMfRobHsL3LDAYG++8XYr4rZKYWi9Z4v6GehXf/hc52EdilYVSPVkB3mQwvUCzsmIeiQE
-	 j9em8P3pM2hC0KaK/fEpgZDnMTJe09cfPAhnfS7tsQnxEphuz9/kvgWjF5SSVlAFNwYBd
-	 UFgrBO6Lkp4ZQVWw6fhjsUKzJOlIMFOW2Bbeab1AFh1cbOPYkSN0EOBgev97y3F7Mdwh4
-	 0tP2CnK5zBsdomJ2fbu9RupaTjpSUH+SBn0wVQlo3F32/94ZEWhr7wAWhwIM7e0CGyg==
+	t=1798168682;
+	b=HYVAtfb4u02ghVy+JzHASAVr47+j1QVU1kip50hUGSllfIJKmpO48Cjl9KPmsHG1wV3g
+	 GnahxtTCdsSdPLomo40Id1EeKD2vwvN+0awqYm7bJ7EUz8I9f/lfpfMNwcusBJ5gCLM0R
+	 IO0DTO0aDG2IQ5xx/sDYSw6vfGowT5dqpYDu89LvtVx8eCIIZCrWYItI7i+a9ULfDoazo
+	 SS5eciR9HsqhtJ59ojpDH60VBlr/wHLTVY6ccHktnbhjAZ3kYsHEEFfJrAr4PZh9QvR+1
+	 YyBlcdw9Ujztmd3/iI8Gm23kYAtEXWFJ+xQGZfRqHlZDwlu/LfXqfK170/z+qxSaAXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798168487;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6Z1RiY9pf5CUPjVOl9Xh56zhlR1wA9Dv2OFV37guQ94=;
-	b=g5meJ2HaMgbppO/HKi4tb6t1OKjiiFg0lVlFnS5gpVxxxTUu9qrhOnS/n1kpUOxJV68w
-	 XCQixwR/0H9eUTU2EQtAW43R6uoWGw+W+fjes5Hkq+7eOAtRNBlw0LSNQedwIBFkJiLkj
-	 h37SLs/7NWuVLxIvAjnW3GDhlj8Fs2MdarHMjlEFNEMnE8oID+U6KsidADzVuPnVk+lUD
-	 ekt2MmBEeNXGs1umy06QnAS2PjGr/C2qo9mnBiFOW3yboxjl4NuZZeN2+xpapaM0je/zm
-	 VJYFYFSVLlWBgJzOOmjoEpkzeki06XLb7fU46L4pzDbRjRpnowxQ5J1L/x3GsIYeIVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168682;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9c2OM3AWb4UWyFHx8bJX1MzLqQH3GG72SdT1TLoXi9s=;
+	b=RfNZS3BwaDiLll33x9OG+2aJCWthTT/4TdNc197rXKT45KfZjstVGw5KoNUqppwDxjC1
+	 /Indff85dGnvuRFYuYV9uq4Mmp9x75YCYbejdaHICoTxicxDd53PtZmyg8LaGF7N/2UBM
+	 rpw6gVXsZ6EhmyYrd45z2VmWXfD7T6Nfgww1kmZWErCwZpBuiYQ3b71I9FvZAupih/TG7
+	 aJroN3bqPoxH9d/BaIb9E4y67VZwyY9bjIRpE37DyFBN6o4xKC9ZDHIzlkpyecleAPtxp
+	 Uu8Ssvwiuw3BnnlMxDoj5DfBtmi+TpErD97tv6aRoMMC5HQFd98mDz89hlPQPBXxT9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Hznk6X18;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCq8lS+3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C0D606A31A;
-	Fri, 25 Dec 2026 03:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88C0D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAEA606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 03:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Hznk6X18
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6Z
-	1RiY9pf5CUPjVOl9Xh56zhlR1wA9Dv2OFV37guQ94=; b=Hznk6X18U1i2RiosbY
-	LBs+Fv2r/cGb4pZNgR3KH68zn/WVeIP2+KFOeo0L3j7lj0sca/HUHx6bB60eNoLa
-	nwa8BGX1jVBGdgmMK3mw3dNLnpyN0Y1YvlRSnjh7R5x4TQ4Y75ZJ1cAK06WltpWH
-	dDDc7RkHidW+LRwjcQzQKVMb8=
-Received: from liumingshu.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCI3y1rcSMUNw--.40809S2;
-	Fri, 25 Dec 2026 11:14:28 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Cc: xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH v2] virtio-net: ignore announce requests without GUEST_ANNOUNCE
-Date: Fri, 25 Dec 2026 11:14:13 +0800
-Message-Id: <20261225031413.95196-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261224154417.75606-1-17868388227@163.com>
-References: <20261224154417.75606-1-17868388227@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCq8lS+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0031F000D9;
+	Fri, 25 Dec 2026 03:17:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798168681;
+	bh=9c2OM3AWb4UWyFHx8bJX1MzLqQH3GG72SdT1TLoXi9s=;
+	h=From:To:Cc:Subject:Date;
+	b=oCq8lS+3iDbLZquDizEBSktGReQE7Ygr/hu9Q5QV1xIOCHvAsIOT2rosUQPzCrjMa
+	 VR+tAmoZJ5sgf7so6bdAYNtIieQMwz2ftMhYkPRE3pd621vcK0RYz4gnNiwl/w4xkg
+	 PIHbMzAtOhZP7+It5TPyN0u7TdeUuS4LNuoqLzwml7tnlMiA3gIvisRI934gRr1Ipw
+	 2PPNR22JOsGzZ8HG+MKoc5JltM8kky1spjxfzyrQyxyiXhdoJKNlzeflB65SIUAuNS
+	 8+rrV+GDQFNz1jZxozgYPTWruAxOQsHzuf3ARqRA8TN6L8wOUwV96LTiEweL/zS5lU
+	 JNcL/R74M3V6A==
+From: Sasha Levin <sashal@kernel.org>
+To: Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jarod Wilson <jarod@redhat.com>,
+	Alexandre Cassen <acassen@corp.free.fr>,
+	Eren Chou <manbing3@gmail.com>,
+	Zizhen Liu <pointerliu@126.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net 1/6] bonding: restore the NULL check of xso.dev in bond_ipsec_dev()
+Date: Thu, 24 Dec 2026 22:17:53 -0500
+Message-ID: <20261225031758.2043429-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,57 +74,51 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCI3y1rcSMUNw--.40809S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DCw1DKr1DCr47ZrW8Zwb_yoW8WFW7pa
-	9IyF909ryjgr47Can8JF4kWFy5uFnrtFZrCrWYgwn3uws5AF1UA3yYqrW7Wa1DAFZrCFy3
-	ZF1Fqa4vva1DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jATmfUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6RZDK2st35YqJgAA3U
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Sending a packet over an offloaded SA while the bond goes down can crash
+the machine. xfrm_dev_offload_ok() reads xs->xso.dev and calls the bond
+if it is set. bond_ipsec_dev() reads it again and dereferences it, but
+xfrm_dev_state_free() can clear it in between: a packet that still uses
+the old route holds the SA after it was flushed.
 
-virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
-VIRTIO_NET_F_STATUS is negotiated. It does not check whether
-VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+The check was removed as always true. That holds for the read in xfrm,
+not for the second one. Read the pointer once and test it.
 
-A device may use this status bit for announcement only after
-GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
-means the device cannot use it for any other purpose.
+The problem came up in the review of commit fee0b300b693 ("xfrm:
+Serialize device state teardown"). It was reproduced in a VM with
+netdevsim and KASAN, on a kernel modified to wait 300 ms before the
+second read: a corked UDP socket sends its packet while the bond is set
+down, and bond_ipsec_dev() takes a general protection fault. With this
+series and the same delay the pointer was gone 369 times without a
+fault. The selftests bond_ipsec_offload.sh and rtnetlink.sh (IPsec part)
+pass.
 
-Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
-handling is unchanged.
-
-The issue was found while testing virtio-net feature and config
-combinations.
-
-Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
-Cc: Bin Yu <byu@xidian.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Fixes: 546d98393abc ("bonding: delete always true device check")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v2:
-  - rewrite the commit log
-  - describe the status bit handling instead of the observed
-    feature set and status value
-v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
+ drivers/net/bonding/bond_main.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
- drivers/net/virtio_net.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c3..0e4e9f4 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
- 				 struct virtio_net_config, status, &v) < 0)
- 		return;
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 649741a9d8b31..ad0c0ffaa9afc 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -433,10 +433,14 @@ static int bond_vlan_rx_kill_vid(struct net_device *bond_dev,
+  **/
+ static struct net_device *bond_ipsec_dev(struct xfrm_state *xs)
+ {
+-	struct net_device *bond_dev = xs->xso.dev;
++	struct net_device *bond_dev = READ_ONCE(xs->xso.dev);
+ 	struct bonding *bond;
+ 	struct slave *slave;
  
--	if (v & VIRTIO_NET_S_ANNOUNCE) {
-+	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
-+	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
- 		netdev_notify_peers(vi->dev);
- 		virtnet_ack_link_announce(vi);
- 	}
++	/* xfrm_dev_state_free() can clear it while packets still use the SA */
++	if (!bond_dev)
++		return NULL;
++
+ 	bond = netdev_priv(bond_dev);
+ 	if (BOND_MODE(bond) != BOND_MODE_ACTIVEBACKUP)
+ 		return NULL;
 -- 
-2.34.1
+2.53.0
 
