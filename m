@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183995;
-	b=X0+41W06aSR5s3Ty2v8TXDmQkJkmK2a6P7t0Bf1uxZxQ+JmhijYKVYXdOTcvXuWwThiD
-	 4u5lmVac+AqHsup1QyOYfk5xzlM6eUmG6FlSouKdbbj/cFxvf2TpgR/cPJ+Y0A9QdWyNH
-	 EQ1l5UcXzXYIjWU4pJSb57Q3Kn/+waIccnA9LCh5b0UFdwx+mocA1BREAjs27kAeFLZUg
-	 NeulqVc8R0tFXfJVdK9kE2hwW+yhEW5kEgRJAmQXrfwbde23GlbQaCqbHDkTAihuvEnDx
-	 KdaZ8sPFVHwH8GWvk63/nKNxT+hG0S50ixnS6TFcxEkFER1S8qhgSVtXBWS1Y9xosdA==
+	t=1798185182;
+	b=DVjIwPuIkYn2c28ZXK5/yQ9tgOuMImSzWNkf1EKBakonQEqGktmuD8SsWrIVMikAyhrw
+	 BXP8mMwCZwgs/r9j9GEPpKjLElcgiMnkIkqDiMmwP6qz7Tj+jImo4YhCDO756DBRt2n5n
+	 T+juGnZoJuXMXXqiBCos5Sx7fa8yyF5EqSlNa/Wh1kfV9hTQAtujUwAQ1culz67HY6MzA
+	 DXp3Jls9ACHHRd06BsHupr0cAUMUj9/KLYNNa3c/Y6fkQr2BPkjhC1+nrbNvBOApniGhZ
+	 OF9SPvoaTM6Oow3NHQG4kiaOQ0DL8Ru38ucxHncj/jLmz2oh0aFKB88/cJq2UqQrfmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7oLnzRtRPIgcw/SPPla/VUgQalp53fBL5ra6tYP6rZ0=;
-	b=ZHc/hjqAxKzw/fQfuuM5p4NNIn6xVh5XGtY7GyXmcHSFdfpnoPzqD67XiGq0emiDpqgC
-	 eyTmM4TEjo0ZPbZgC2CRi9hV78PXh5IaI0xfscv7gAvxqHSNt0f39If1PZyjPWeAi+iNG
-	 lHNwzl6c2wnRB9PVjExeqTqKBVHLVr3BykUxHOKrITUsn9sLPA4RSQ90Qo1TI9uRPirhD
-	 pPWqs7EkAFwXS44IJVbUixhrm+QLBEcFY2CcytgC6AEw8tfs27UBV7irONe4b1EpZCCog
-	 Eu4JNMg5l637Ws+rbyvVAeZ8o9EpW8vqxkyhKmRv/yMs/6+BRplHT+GIVu59cGRXTqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185182;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LiEw+3EHGLCVqLPLT0vvlsleQuWgUW7n8qq8zGdAd0k=;
+	b=qbhVH5Gkxqa4PQNSl92KGOmZICPUK+SrgENj/M7V31fwlUzcoqsHv6/hMr6a2Nycy3+P
+	 SANi5QCoPR1yfpupTFbjS+aVPKqms7GrLMpUwehu6wEORip62AblfwEfG3u7hlz/QSHtu
+	 hzv2b09dQWvscwOMUpZpulmpqb5hxairLDT8SVIGuqCf7Wgvoj/Gb41cw/esnBphIkJZX
+	 +EAZCqqcxUgvbw2kJz7LbqF4GYP7l1TTNQ1IZZUzIoHHe1IVAZRLhhEii/MIABwIBnXOT
+	 IX3qD6eY0Zyp+bDQ9b5z6eHTS4PYjLRtOJg/LAmQbJRi1Lt24VGkNrt5RREeCddajmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kdegt4eq;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEiXV6lB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD22606A31F
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 07:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD22606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCB8606A31F;
+	Fri, 25 Dec 2026 07:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kdegt4eq
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso1268771a91.3
-        for <netdev@vger.kernel.org>; Thu, 24 Dec 2026 23:33:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798183994; x=1798788794; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7oLnzRtRPIgcw/SPPla/VUgQalp53fBL5ra6tYP6rZ0=;
-        b=Kdegt4eqvd/zn9P41AyF4WbiSjowD8Cw207NRN54FvjCdCce955CnJP7c5WnfzibIl
-         qtfIewlFFhMpihOW20HeDqRwfiQk4SFjg6/NQC5Mo78P0KMVJgoG/W0uBcv9nrA8gJMC
-         csh+Hv8SpNJFFhdXLXzz7jZzd6gQ1BxrXlC7UUEissK+07OoHs2tVx9EwjAn6qSI0FIQ
-         DPkLg3p/o+NWFNf+vnTMpyCi3hm/WR9pU9zkCpf0PcZCucAxoPxyvaks3mhONXLG+L0T
-         /Tjy/ewmfJ8Y+HRNpQokNbO5P8QUj25jcp21/VD3Y7Pie/bCItlOBL+Z/TX//88kS/iz
-         2ypA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798183994; x=1798788794;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7oLnzRtRPIgcw/SPPla/VUgQalp53fBL5ra6tYP6rZ0=;
-        b=fGIP5h9GysR94OI14As92AhA0Jw+X7ZDTB5XLKw7xR8w7gZsQ6DbkfLt4ikCEVZ1UI
-         0ceCfOEmiMrfzhQzVPLKcC71QVqk85MMVNKYFUYV31qamOxtMZUjqekuerA3StNEFKik
-         eoyg9y/pvkGGp5BNe8SasHa63kqiZn6a5ZHEZuOnm8fRicDm1H3GjLvPd5+Vs4zXNwCE
-         1KJ+QA2Qt40QuPPhBwo/ANUIXOI9K/+E09Beh8tNQlPHkZv8bBU/LBNJU+2zuCFC5dNK
-         bKqFOmzISkwSgOdoK7A/zCpEbYffu8Nr/w1gwimDVv2lRA9W6mWh8TRmPFnHKMwfiwbq
-         S+1A==
-X-Gm-Message-State: AB4q+uFn4Q1ldQ24Q7UyoyYvULWPoZGeL64u3CB+qV3gTeEHi2R60BFX
-	F2I1zs40bnn5nS0gCthDfeSw83heagyPhfOgAFNgiasSJrk0R/W9XpHdhSOoAsuX0gUzuA==
-X-Gm-Gg: AZFdTZeoJH60dEgsh+a9KyJNGH1Fvi7rHBlp6vOFLFiJrQMPNHZ23O5xA5snurYrSk6
-	U15J2dHegPIkbApwgEx1VMPe9pH/WJ+qmnpGgufv1+SNayoiXN1sUTrA01ZuSjMHYPuYqenYoN1
-	YF7QW8PpI394juWe+KAw+/eEabC/e1/UeD7ktooq2EQ6W9rnhL10v8GWRs467Y0kzRisxum+GFF
-	32Jct/ZXMWe6VM9IcbuxdNekgHrpdUEJ70hXmlxmXZd6NROOGOZ0DVFPoyrafWazvrYX5Qxsak6
-	17MzRfuUIqCdzEd2qsqHoUkr1oL4PA5u/U9FHDoYZpFmnmSLeouHBQ92+q4NKjGG1bNZY8J0LXs
-	1+VvarANwa7aikYd+5QtVILXkB1BelZJFSI71F4aRXsP72m6xjY6PV5SWvpbBixMm6Ux2rbu5l8
-	uj8QWtoIomikZ4/kWzM8MNXxgix9dPgecQawN6Ugdouno7pjPKiB5pHN2KRO1of/f3TeVaZjBo4
-	7vzl55zTrcrmqCdsEfZK8ful+3irqC/nFesDAapzmqebaC4Xdt7kAa23UXULurQ0i9JLOkDN9bb
-	iMW5cq61cgVQW0saFpWwF+nsonVWqsAUVLEvh89rzPnr7ESU00bYcLHUQDTZ+suV4iTytSFl0/D
-	gNMKLYMUiFBW97JTFf1Zyr8SLR8hPCnwLgWDIqKA5vSumcasdv93hNm0eetwI2oA4IkgtKrwjyi
-	PvSEgJnzE6Cp86Q1YGofKs+K4o/dRf4/iIK2Mym+PhC1ECYjjp6zf1JnEm65eOESio
-X-Received: by 2002:a17:90b:3f8d:b0:3bb:fd77:b9ed with SMTP id 98e67ed59e1d1-3bbfd77bd97mr5154708a91.0.1798183994040;
-        Thu, 24 Dec 2026 23:33:14 -0800 (PST)
-Received: from DESKTOP-4GB49L2 ([124.70.231.58])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm15504645a91.4.2026.12.24.23.33.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:33:13 -0800 (PST)
-From: Qipeng Ding <goodmandqp@gmail.com>
-To: netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	fmancera@suse.de,
-	kuniyu@google.com,
-	hangbin.liu@linux.dev
-Subject: [PATCH net-next] selftests: net: fib_tests: preserve failures within route count groups
-Date: Fri, 25 Dec 2026 15:31:56 +0800
-Message-ID: <20261225073156.968-1-goodmandqp@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEiXV6lB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992791F000D9;
+	Fri, 25 Dec 2026 07:53:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798185182;
+	bh=LiEw+3EHGLCVqLPLT0vvlsleQuWgUW7n8qq8zGdAd0k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SEiXV6lBB6pDJtmfoMpBbCpfxZ9ETCm26HTBCoZU6r7PcIbMU5em9DTUFU2bbBm9+
+	 2RjcsYVIea5PIDhBDrL901rWu8oOrH/4AvDmCuiqwtmotFqgjUYuZEALP9IfTz1KEr
+	 Y7sioVqoQfFIQrhgHWSBGcKvobn7LxrG0PSvdH/WL3TAnbMmjlHb8xtj+sEJz+yAHZ
+	 YGvvHLrC9ig6rxEcvDShAV8LGiyalqj938sVGHjkwQTS6NHBDWNEBujg6vuHn9tpXz
+	 IyuPlDpl88R/e4cd/PolACu8vU5iuBhME/NIqR8N+1+shvA3888DBz3IO4RYIiLTAE
+	 o53aH0qAU8Cmg==
+Subject: Re: [PATCH net] mptcp: diag: fix use-after-free in subflow_get_info()
+From: netdev-bot+sashiko@kernel.org
+To: whipsee@icloud.com
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, matttbe@kernel.org,
+ martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Fri, 25 Dec 2026 07:53:01 +0000
+Message-ID: <179818518116.179043.2907863108809941472@kernel.org>
+In-Reply-To: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
+References: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,126 +63,231 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-check_rt_num() resets RET to zero each time a count matches. Some
-callers perform multiple checks before logging a single result. A
-successful final check can therefore hide an earlier failure and
-make the entire script exit successfully despite a failure message.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Commit 4841fb8f557d ("selftests: fib_tests: use per-test return value
-in subtests") separated the global exit code ret from the per-test
-status RET, but it still resets RET inside check_rt_num().
+Critical: 0 · High: 1 · Medium: 1 · Low: 3
 
-Initialize RET before each independently logged group of checks.
-Do not reset it on a subsequent successful count, so that any earlier
-failure within the same group is retained. Independent groups still
-start with a clean per-test status.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The original comparison and logging helpers were run with synthetic
-integer count fixtures covering all 38 match/mismatch combinations
-of the eight groups. The fix corrects all 11 mistaken group verdicts.
-An additional sequence with each of the 14 checks individually
-failing, plus an all-pass sequence, improves the final status from
-9/15 to 15/15 correct. The full networking selftests were not run.
+- [High] The re-check added to subflow_get_info() (net/mptcp/diag.c) only
+  tests whether icsk_ulp_ops is NULL.
+- [Medium] mptcp: diag: incomplete fix leaves dangling icsk_ulp_data and
+  ULP confusion
+- [Low] The commit author is recorded as 'whipsee@icloud.com
+  <whipsee@icloud.com>'.
+- [Low] The new comment in subflow_get_info() (net/mptcp/diag.c:32-34)
+  says tcp_cleanup_ulp() clears icsk_ulp_ops "after…
+- [Low] mptcp: diag: Fixes trailer cites b8adb69a7d29 instead of
+  5147dfb50832
 
-Found during data-driven white-box reconciliation of structured
-protocol data with open-source code using AI. ChatGPT assisted with
-source review, the minimal fix, the changelog and the offline tests.
+--
 
-Fixes: d7dbda878920 ("selftests: fib_tests: add fib6 from ra to static test")
-Fixes: fdd973148a11 ("selftests: net: add ipv6 RA route to ECMP merge test")
-Fixes: 3e9e84e92c9c ("selftest: net: Add GC test for temporary routes with exceptions.")
-Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
----
- tools/testing/selftests/net/fib_tests.sh | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+mptcp: diag: fix use-after-free in subflow_get_info()
 
-diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-index 84d7b5c..c4239bb 100755
---- a/tools/testing/selftests/net/fib_tests.sh
-+++ b/tools/testing/selftests/net/fib_tests.sh
-@@ -772,6 +772,7 @@ reset_dummy_10()
- 	$IP -6 address add 2001:10::1/64 dev dummy_10
- }
- 
-+# RET accumulates failures within a group. Callers reset it before each group.
- check_rt_num()
- {
-     local expected=$1
-@@ -780,8 +781,6 @@ check_rt_num()
-     if [ $num -ne $expected ]; then
- 	echo "FAIL: Expected $expected routes, got $num"
- 	RET=1
--    else
--	RET=0
-     fi
- }
- 
-@@ -827,6 +826,7 @@ fib6_gc_test()
- 	done
- 	sleep $GC_WAIT_TIME
- 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
-+	RET=0
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
- 	log_test "$RET" 0 "ipv6 route garbage collection"
- 
-@@ -845,6 +845,7 @@ fib6_gc_test()
- 	done
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
-+	RET=0
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
- 	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
- 
-@@ -863,6 +864,7 @@ fib6_gc_test()
- 	done
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
-+	RET=0
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
- 	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
- 
-@@ -883,6 +885,7 @@ fib6_gc_test()
- 
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
-+	RET=0
- 	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
- 	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
- 
-@@ -923,6 +926,7 @@ fib6_gc_test()
- 		-r 2001:10::$i -t fe80:dead::3 -p ICMP6
- 	done
- 
-+	RET=0
- 	check_rt_num 5 $($IP -6 route list | grep expires | grep 2001:10:: | wc -l)
- 
- 	# Promote to permanent routes by "prepend" (w/o NLM_F_EXCL and NLM_F_REPLACE)
-@@ -975,6 +979,7 @@ fib6_gc_test()
- 
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
-+	RET=0
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
- 	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
- 
-@@ -1591,6 +1596,7 @@ fib6_ra_to_static()
- 	$IP -6 address add 2001:12::dead/64 dev veth1 nodad
- 
- 	# On-link route won't expire anymore, default route still owned by RA
-+	RET=0
- 	check_rt_num 1 $($IP -6 route list |grep expires|wc -l)
- 
- 	# Send a second RA message with a prefix from veth2.
-@@ -1616,6 +1622,7 @@ fib6_ra_to_static()
- 	$NS_EXEC ra6 -i veth2 -d 2001:10::1 -R 2001:12::/64#1#120
- 
- 	# Routes are not merged as RA routes are not elegible for ECMP
-+	RET=0
- 	check_rt_num 2 "$($IP -6 route list | grep -c "2001:12::/64 via")"
- 
- 	$IP -6 route append 2001:12::/64 via fe80::dead:feeb dev veth1
+The patch re-checks icsk_ulp_ops in subflow_get_info() once the subflow
+socket lock is held and the RCU read side has been entered. If the ULP
+has already been released it reports no subflow info, which prevents a
+use-after-free of the mptcp_subflow_context when a sock_diag dump runs
+concurrently with a subflow close.
+
+> Author: whipsee@icloud.com <whipsee@icloud.com>
+[ ... ]
+> Signed-off-by: Mihalis Haatainen <mihalis.haatainen@bountyy.fi>
+
+[Severity: Low]
+The Author name field is an email address, not a real name. It also does
+not match the only Signed-off-by, so the recorded author has no matching
+sign-off.
+
+checkpatch reports this as a From:/Signed-off-by: email mismatch.
+
+Could the patch carry an in-body "From: Mihalis Haatainen
+<mihalis.haatainen@bountyy.fi>" line, or a Signed-off-by from the actual
+author identity?
+
+> diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
+> index 70cf9ebce8338..a6827245b9db5 100644
+> --- a/net/mptcp/diag.c
+> +++ b/net/mptcp/diag.c
+> @@ -29,6 +29,13 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
+>  
+>  	slow = lock_sock_fast(sk);
+>  	rcu_read_lock();
+> +	/* tcp_cleanup_ulp() clears icsk_ulp_ops after subflow_ulp_release()
+> +	 * queued the context for freeing, but leaves icsk_ulp_data dangling.
+> +	 */
+
+[Severity: Low]
+Is b8adb69a7d29 the right commit for the Fixes tag?
+
+That commit only wrapped the existing rcu_read_lock() section in
+subflow_get_info() with lock_sock_fast() and unlock_sock_fast(). Waiting
+for the socket lock makes the window wider, but it does not create it.
+
+As far as I can tell, the race already existed when subflow_get_info()
+was added in 5147dfb50832 ("mptcp: allow dumping subflow context to
+userspace"):
+
+- The diag dump dropped the ehash bucket lock after taking a socket
+  reference.
+- It then called sk_diag_fill() -> tcp_diag_get_aux() ->
+  subflow_get_info() outside of any RCU read side.
+- subflow_ulp_release() freed the context with kfree_rcu() without
+  clearing icsk_ulp_data.
+- subflow_get_info() only entered rcu_read_lock() after it was called.
+
+Any preemption or delay before rcu_read_lock() lets the grace period
+complete. That is the same race the reproducer in the commit message
+forces with mdelay().
+
+Should the tag be the following, so that the fix also reaches the older
+stable branches?
+
+Fixes: 5147dfb50832 ("mptcp: allow dumping subflow context to userspace")
+
+[Severity: Low]
+This isn't a bug, but the comment only covers one of the free paths.
+
+In subflow_ulp_release(), the context is freed only conditionally:
+
+net/mptcp/subflow.c:subflow_ulp_release() {
+    ...
+	release = ctx->disposable || list_empty(&ctx->node);
+    ...
+	if (release)
+		mptcp_subflow_free_ctx(ctx);
+}
+
+When release is false, nothing is queued. tcp_cleanup_ulp() still clears
+icsk_ulp_ops, and the context is freed later by __mptcp_close_ssk():
+
+net/mptcp/protocol.c:__mptcp_close_ssk() {
+    ...
+	if (!inet_csk(ssk)->icsk_ulp_ops) {
+		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
+		mptcp_subflow_free_ctx(subflow);
+    ...
+}
+
+There is also the fallback path. There, subflow_ulp_fallback() clears
+both icsk_ulp_ops and icsk_ulp_data before mptcp_subflow_drop_ctx() frees
+the context.
+
+The check itself works for all three cases. Could the comment say that a
+NULL icsk_ulp_ops means the context has been released, or handed to
+__mptcp_close_ssk() or the fallback path for freeing?
+
+> +	if (!inet_csk(sk)->icsk_ulp_ops) {
+> +		err = 0;
+> +		goto nla_failure;
+> +	}
+>  	sf = rcu_dereference(inet_csk(sk)->icsk_ulp_data);
+
+[Severity: Medium]
+This closes the window in subflow_get_info(), but the root cause seems
+to be in the MPTCP free paths. Other readers of icsk_ulp_data are still
+exposed.
+
+icsk_ulp_data is an __rcu pointer. subflow_ulp_fallback() and
+tls_sk_proto_close() both unpublish it with
+rcu_assign_pointer(icsk->icsk_ulp_data, NULL) before the context goes
+away. The other paths that end in mptcp_subflow_free_ctx(), and so in
+kfree_rcu(), do not:
+
+- subflow_ulp_release() when release is true
+- mptcp_subflow_drop_ctx() when icsk_ulp_ops is already NULL
+- __mptcp_close_ssk() when icsk_ulp_ops is already NULL
+
+In each case icsk_ulp_data keeps pointing at memory that is queued for
+freeing, while sk_is_mptcp() stays true. Anything that reaches the
+context through mptcp_subflow_ctx() after tcp_cleanup_ulp() can still
+read freed memory.
+
+bpf_mptcp_sock_from_subflow() is one example. It only checks
+sk_is_mptcp() before dereferencing mptcp_subflow_ctx(sk)->conn, and it
+is reachable from tracing programs via bpf_skc_to_mptcp_sock().
+
+Would it be better to clear icsk_ulp_data with rcu_assign_pointer()
+right before each of those mptcp_subflow_free_ctx() calls? In
+subflow_ulp_release() it would have to stay set when release is false,
+because the context is still alive until __mptcp_close_ssk() frees it.
+With that change, the existing !sf check here would already cover the
+closed subflow case.
+
+Fixing the free paths alone would not be enough for subflow_get_info(),
+though. A non-NULL icsk_ulp_ops does not mean the ULP is still MPTCP.
+After a passive MP_CAPABLE fallback, the child can be accepted as plain
+TCP and get tls or espintcp installed.
+
+A reader that sampled &subflow_ulp_ops earlier would then export a
+struct tls_context or struct espintcp_ctx as if it were a struct
+mptcp_subflow_context. The ULP identity check is still needed on top of
+fixing the free paths.
+
+[Severity: High]
+Is a NULL check on icsk_ulp_ops enough here? It confirms that some ULP is
+installed, but not that the ULP is still MPTCP.
+
+tcp_diag_get_aux() reads icsk_ulp_ops without the socket lock. If it sees
+&subflow_ulp_ops, it calls subflow_get_info() through tcp_diag_put_ulp().
+
+A passive MP_CAPABLE child can be hashed with the MPTCP ULP and then
+fall back to plain TCP:
+
+subflow_syn_recv_sock()
+  listener->icsk_af_ops->syn_recv_sock()
+    tcp_v4_syn_recv_sock()
+      inet_ehash_nolisten()       <- child visible to diag, MPTCP ops
+  fallback:  (e.g. third ACK without MPC, or mptcp_sk_clone_init() fails)
+  mptcp_subflow_drop_ctx(child)
+    subflow_ulp_fallback()
+      icsk->icsk_ulp_ops = NULL;
+      rcu_assign_pointer(icsk->icsk_ulp_data, NULL);
+
+mptcp_stream_accept() then takes the tcpfallback branch and returns the
+socket to user space with plain TCP ops.
+
+After that, setsockopt(TCP_ULP, "tls") can succeed. The only guard in
+__tcp_set_ulp() is:
+
+	err = -EEXIST;
+	if (icsk->icsk_ulp_ops)
+		goto out_err;
+
+tls_ctx_create() then publishes a tls_context:
+
+	rcu_assign_pointer(icsk->icsk_ulp_data, ctx);
+
+and icsk_ulp_ops becomes &tls_ulp_ops.
+
+Suppose a sock_diag reader saw &subflow_ulp_ops before the fallback and
+was delayed until after TLS was installed. The commit message relies on
+the same kind of delay before lock_sock_fast(). The reader would pass the
+new !icsk_ulp_ops check and the !sf check.
+
+It would then read the struct tls_context as a struct
+mptcp_subflow_context. The bit flags, remote_token, token, remote_id and
+local_id would go to user space as MPTCP attributes. With CAP_NET_ADMIN,
+so would rel_write_seq, map_seq, map_subflow_seq, ssn_offset and
+map_data_len. Some of those offsets may also be past the end of the TLS
+allocation.
+
+Would it be safer to check the identity of the ULP? Some options:
+
+- compare icsk_ulp_ops against &subflow_ulp_ops
+- compare icsk_ulp_ops->get_info against subflow_get_info
+- compare the name, the way mptcp_diag.c does:
+
+	if (!ctx || strcmp(inet_csk(sk)->icsk_ulp_ops->name, "mptcp"))
+
+>  	if (!sf) {
+>  		err = 0;
+
 -- 
-2.55.0.windows.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/05080F67-977C-44E5-B1DB-D95F84CE93B3%40icloud.com
