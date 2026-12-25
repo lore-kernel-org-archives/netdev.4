@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194510;
-	b=ZSiSZiniDa6rE4ZtKo1abImrXswvCVEFoNxQklZHvjOaY8dWNSRX13HHQ/NOYAxv0uUr
-	 4m1cTHKOj5qHwNWykJZOQOLo1bIxcKneMtWOuMpBwi7N2F+9FpjbVOZoxWjjvJ0TqRlO4
-	 fygU478tYB8YKRZrReLLp/9HshCjpXFFeXSWqract2t7IKLXp+M4/qkEK5Ic9T6n3UMoP
-	 UYKsGOAraKBivZfjE05cxqWQTretxZPok5umtM2G3TaRK8tO5Z88Z6la0wywcDCm/DXuX
-	 YlLtdFcJOuiMhbkNc2ex8gxsRWlnX/ZTSF0N2zdeBaiKIda2R1IzBHKs1MU/JjinF1A==
+	t=1798194523;
+	b=U6NOre0s+J+G3dPkCmkb57Yo6VD10QpbR+XdHyDb5H4lu9z+zsFbvF33rVhseDlUXqns
+	 bjC+/0U0IO7uSSMiElWuxNCmqSgXJJK5fK4V8IHY2HUG2bth+cIMRDjypJRrnj/V6ps04
+	 sdvgd9Q3L5TAoQeI1dtrbkxSrN4seSWIbfqBfg6lPDm7ScZKsccs/n5lkUAIhH4uWWxkt
+	 Gm0AIfYee/1kicUaJpTZJ8hNjWWSEu6cpN+rGH7PQr87p/jO13+9w8DqliIC8DTBdfPJh
+	 HB7EwzVidmCg/jwaHKhDTAdXNxvOF0YQOSaQ8wm5ZgvfLx1QB3uTpgYYTC5MXN3tgMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194510;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zSglwNj7E9GgTHsOP8vOw5pPQJBQjnCrDWm9Gt3chIY=;
-	b=EHL/BWB0+m5wzcGG9Yt/T86VnVqpa9sj/io34HRiFujeua0NGZ3lR2ZWRkq6ARPKLOkc
-	 dlruENrdNe/jGOdArt2D5mYpxFC5Jrj26ezwIHZJjJOiET6geBt7InmihujUc64M5GNDw
-	 svCwAoailHAQz9Svtmdr7BJGT9ryoTvClCJPl6j1MqIRLODwWCsG+w6F2UKa4LC6P7lK7
-	 LvCjfxEWOtXbNL1aevlvjvlhWOSJjo8PtMEYZpdm6EED8A8j3eNyvDVj4XdAOnXVXTBEn
-	 u0Va7uHaGlTMWToLsklGU0g5XXRYWOWTXGa7o6CNNeKQePlWOTv08d0kf792BkqkA+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194523;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=s7mw9pEdI11dT9KfGtqsLw/KrwpsiZy/EJK1PpPzbQU=;
+	b=x3ttVfeOz5nMudLrEYAyXInBqVTnJWrVoPtMUAlq2Gqs9kmT29MJz1tsaBr7i8nAGm1y
+	 d3V6nfRu6rLIdF/VM6dB51ss6Mn/7xKphoIEGqJagk6mW6G25m06U/NDphqXIU9hBIOF5
+	 60x1YksjIEV3DousMUOyFWxg7SFusMgpp5xlQNW4SP1ET/p4Eyw0kC4kkpj2qvlgeAlZE
+	 FgsWQqh1mUkGdbYNn6biqjqS8PNIcgcRKlGOgnjzupNacDT3uHP1iJhynTfIYAe4Z6+tD
+	 NbiAaRy0prGHA/qTybCX+b6h5cQlKTSVYplu+atNUwRiCckg4A5PrNG9ERLMIX6zrIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0+5G1zJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LGdC7wWw;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB8D606A684
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 10:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EFC606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 10:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EFC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0+5G1zJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145A41F000E4;
-	Fri, 25 Dec 2026 10:28:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798194510;
-	bh=zSglwNj7E9GgTHsOP8vOw5pPQJBQjnCrDWm9Gt3chIY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k0+5G1zJDWhUQgA/CkiO10vOT+8ikikdVuVHPxCHDV5I3uhKTNq5FzicBc4zbY4tm
-	 fDceREsbmcibIZkP8mBel1jCP+13yFXLWpG0tjbEe7/BmyvEe/TeqNLL7OD4YSBOsP
-	 06hlW0ICtUlXYxdhuFU5EZPKkiKLdsLzWM95rzgsnbPFVn99wc4b4Eg8Q6Lp6pjltE
-	 CfGBsX5fC2orXSYJ81ULhfSsUTPG4YgviiIyf1a2EmSWyXeyZ9JV1fndGe6/PI1+CK
-	 9WMsIMVrj/Flqkm056DMu27UO2hH5M1pqgQ2FScOcZ/8pBQoxMkxBoz88f8nfZJSNe
-	 GnKgZkCswc5tw==
-Subject: Re: [PATCH net v3] net: free core-allocated per-cpu stats after
- priv_destructor()
-From: netdev-bot+sashiko@kernel.org
-To: theodorlarionov@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- netdev@vger.kernel.org, Jason@zx2c4.com, wireguard@lists.zx2c4.com
-Date: Fri, 25 Dec 2026 10:28:29 +0000
-Message-ID: <179819450962.179043.925047362233662725@kernel.org>
-In-Reply-To: <20261223102725.383490-1-theodorlarionov@gmail.com>
-References: <20261223102725.383490-1-theodorlarionov@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LGdC7wWw
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso2178320a91.1
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 02:28:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798194522; x=1798799322;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=s7mw9pEdI11dT9KfGtqsLw/KrwpsiZy/EJK1PpPzbQU=;
+        b=O+V1N2F9AE2TKI36LSgfMLD3ucdJgeSi9TbHU7ziX83alJzFowP3z6NB34ZiCTEVTy
+         wZ3wZA9JVJHF+M/tT3ICP+brGpZOnlEmF4XeWsV4Jm4sg6ikeS7Dbpqv3dlv0r8pJ/rz
+         NrkfzrJBEb5gA51n2mxrD/1LfBrZ8fYRbAaydgXyxk6nC9kRGBtlJRcakg36mOG1kb3w
+         12QCea0lBtz241iaTEMrC4Bd7U/9AN2/b/ax+BglV8ksecjS6aMin7k0l6i/LUiNOY10
+         jiBrVcprU4LfTUeJXbwNUN+ht5rVZkY2mvJtrZtpGBtv2/bssPTopyb8K/4b1Vgq7NEG
+         66iw==
+X-Gm-Message-State: AB4q+uH4pPt4rdxaqJVkTFPYeRrbkx040//4ISwzgE0YBrP8dEKedgn/
+	8Dxyj+45hSOipkskoxglRUVbw+QJeSaVfNuy0Exjw79TQi2uVQfTFbt40ORqrupJibX3qYPALZ6
+	lxnHwmXRDRYcgxmKS+ZmN9eSb37lVRuJ4oZOqETr281JlS0h8nZU0OSa/0v9oot1Awfw/KggcsW
+	lyeoab1rsuxavbK6BxuELLgRlirbrk+GJq5Hbqe17aWtf5vHWqYCNDl+Bk92lKcx4OG1Ee85F37
+	BeTqSEtSw==
+X-Gm-Gg: AZFdTZc50dztaBPkKpb2V+iFsAyRgbV12QLmuhxee3RHDZjVv9QIngbxD/zYMyLVp0D
+	6O5Tz6oku4dyIu4JCQiAUx5vmuX7Jl5ctzrWc5D/UH23ITH3dY8yTNZ68KNXHMx/myObvc3A0SI
+	joXZ8J5MZ7RDXSpaJQWgVIpCUEh6pHWCC1fzKZzNIXC0qD7byAnolESUcxqIppe7M7qU4datSo6
+	4u/H+w/CBrY9dO+NY2ZuHdjZh+yFr/OwH1FjPoZpYatuMrSXkuBcQTWhGUmKaNGp/d6bbB5eDUU
+	kIQvr9INOCUOsAbgrbVIQ5nAfcCVyunrXDjUKaON2HSVd+xbHuRP/DO+tF/Pu/MceGJEcJ3nkM1
+	Jo1Ecg72B0sEerE54exVVQvxuu0dAVWtn1I8Ra7DNzxGm1dIUkP9pu/e59YvVcr1Mir2ecmsMMZ
+	9mAKxocGf45Bx07n/fSa44FjqghCjN07/xplsglXYXtA==
+X-Received: by 2002:a17:90b:3911:b0:3bb:dc7f:deee with SMTP id 98e67ed59e1d1-3bbdc7fdf4bmr7122722a91.53.1798194522381;
+        Fri, 25 Dec 2026 02:28:42 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b090ce67sm11130183a91.1.2026.12.25.02.28.42
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 25 Dec 2026 02:28:42 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso4683255eec.0
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 02:28:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798194521; x=1798799321; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s7mw9pEdI11dT9KfGtqsLw/KrwpsiZy/EJK1PpPzbQU=;
+        b=LGdC7wWwTP13iD7kAWaKehvpxdeAH7kkx0j9l0Fi5+cQN/e0FvDXuBxd3OVQOr8Y2E
+         58gJgpwpXP48a8pytFveDIbnzmYP5aXuwiTKvHOIRr6IuIZDx7JBdpG++FA0vxUhwQiX
+         cDxyVVGZ7LN7T0YkIK6f44Kzw8qMmtFtjC4GA=
+X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr16693217eec.30.1798194520826;
+        Fri, 25 Dec 2026 02:28:40 -0800 (PST)
+X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr16693178eec.30.1798194520193;
+        Fri, 25 Dec 2026 02:28:40 -0800 (PST)
+Received: from H5-S1 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm26233793eec.1.2026.12.25.02.28.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 02:28:39 -0800 (PST)
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com,
+	vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com,
+	dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net 0/2] bnge fixes
+Date: Fri, 25 Dec 2026 15:58:28 +0530
+Message-ID: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,140 +117,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi,
+   This series fixes a few RoCE auxiliary device bugs.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Thanks,
+Vikas
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Dharmender Garg (1):
+  bnge: detach RoCE auxiliary state before releasing it
 
-- [High] The fix covers only one of the two core sites that free the
-  core-allocated per-cpu stats before the driver has quiesced.
+Vikas Gupta (1):
+  bnge: Set the RoCE netdev before adding the auxiliary device
 
---
-
-net: free core-allocated per-cpu stats after priv_destructor()
-
-This commit moves netdev_do_free_pcpu_stats() after dev->priv_destructor() in
-netdev_run_todo(), so that drivers which only quiesce their datapath in the
-destructor cannot update per-cpu stats that were already freed. The commit
-message describes this use-after-free for WireGuard.
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415edb..2b56dfa5170be 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -12183,9 +12183,9 @@ void netdev_run_todo(void)
->  
->  		netdev_name_node_alt_flush(dev);
->  		netdev_name_node_free(dev->name_node);
-> -		netdev_do_free_pcpu_stats(dev);
->  		if (dev->priv_destructor)
->  			dev->priv_destructor(dev);
-> +		netdev_do_free_pcpu_stats(dev);
-
-[Severity: High]
-Should the error unwind in register_netdevice() get the same reordering? It
-still frees the stats before both driver callbacks:
-
-net/core/dev.c:register_netdevice() {
-    ...
-err_free_pcpu:
-	netdev_do_free_pcpu_stats(dev);
-err_uninit:
-	if (dev->netdev_ops->ndo_uninit)
-		dev->netdev_ops->ndo_uninit(dev);
-	if (dev->priv_destructor)
-		dev->priv_destructor(dev);
-    ...
-}
-
-netdev_do_free_pcpu_stats() does not clear dev->lstats, dev->tstats or
-dev->dstats, so the pointer dangles while ndo_uninit() and priv_destructor()
-run.
-
-This unwind is reached when dev_index_reserve(), a NETDEV_POST_INIT notifier
-or netdev_register_kobject() fails after the stats were allocated.
-
-If a driver's receive path goes live in ndo_init() and is only stopped in
-ndo_uninit() or priv_destructor(), can it write to the freed per-cpu area
-here?
-
-hfi1 IPoIB looks like it matches this pattern. hfi1_ipoib_dev_init() makes the
-netdev visible to the shared receive path from ndo_init():
-
-drivers/infiniband/hw/hfi1/ipoib_main.c:hfi1_ipoib_dev_init() {
-    ...
-	ret = hfi1_netdev_add_data(priv->dd,
-				   qpn_from_mac(priv->netdev->dev_addr),
-				   dev);
-    ...
-}
-
-and only hfi1_ipoib_dev_uninit() removes it again.
-
-If another IPoIB interface on the same HCA is already up, the shared receive
-NAPI contexts are running. Could this sequence then happen when creating a
-child interface?
-
-CPU1
-register_netdevice()
-  ndo_init()
-    hfi1_ipoib_dev_init()
-      hfi1_netdev_add_data()
-  netdev_do_alloc_pcpu_stats()
-  dev_index_reserve() returns -EBUSY
-  netdev_do_free_pcpu_stats()
-    free_percpu(dev->tstats)
-
-CPU2
-hfi1_ipoib_ib_rcv()
-  netdev = hfi1_netdev_get_data(rcd->dd, qpnum)
-  dev_sw_netstats_rx_add(netdev, skb->len)   <- writes to freed tstats
-
-CPU1
-  ndo_uninit()
-    ipoib_ndo_uninit()
-      ipoib_neigh_hash_uninit()              <- waits for an RCU callback
-      ipoib_ib_dev_cleanup()
-        hfi1_ipoib_dev_uninit()
-          hfi1_netdev_remove_data()
-
-The -EBUSY case looks possible with a user-supplied ifindex that is already in
-use in the target netns.
-
-hfi1_ipoib_ib_rcv() does not check device or QP state between the lookup and
-the stats update. The hardware steering rule set up in hfi1_init_aip_rsm()
-matches only the destination QPN prefix, so delivery does not appear to depend
-on the new interface having been opened.
-
-This comes from code inspection and was not reproduced. It needs hfi1
-hardware, CAP_NET_ADMIN, a late registration failure and a packet addressed to
-the new QPN.
-
-WireGuard does not appear to be affected on this path, since wg_newlink() sets
-priv_destructor only after register_netdevice() succeeds, and the device has
-no peers or socket at that point.
-
-Would it work to move netdev_do_free_pcpu_stats() after the ndo_uninit() and
-priv_destructor() calls in register_netdevice() as well?
-
-The helper looks safe when reached through err_uninit without a successful
-allocation, since free_percpu(NULL) is a no-op and an unknown pcpu_stat_type
-matches no switch case.
-
-For hfi1, a NAPI poll that looked up the netdev just before
-hfi1_netdev_remove_data() may still be in flight. Would that driver also need
-an RCU or NAPI synchronization after removing the entry?
-
->  		if (dev->needs_free_netdev)
->  			free_netdev(dev);
->
+ .../net/ethernet/broadcom/bnge/bnge_auxr.c    | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223102725.383490-1-theodorlarionov%40gmail.com
+2.52.0
+
