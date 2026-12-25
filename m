@@ -1,52 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798179207;
-	b=4rn5gJ3NMInMP8qjZwoEMCLL3Sz07T1Jyhv6tAD1w3S33c8+3dXBgUlFL2bo5rdi+n+E
-	 8BYw8/uA6B5iY7dmfgtlTN90v5MPVqgydzqgCENNz1DsOtlMYO/UJVzjYv1ece3Ve85CK
-	 E5xmrSKYWZTp9lVfKB3ZIDJeZIwdPP6ky5+TT4891P3MDahYIMrVLhGSoJO7KJRa+ssrN
-	 pElSFYkjcYbO0XTiHkHaEg2d9aYXqdLQbgxHStPt8bINV8iVnAH38sF8+E50B9FeZ1wgS
-	 KpC08Sl/3KWLPJSaryaJxlfEscvbKxHvuMZeqxpoMY8Bi46FwQ46GAOOm6JWSFdnAng==
+	t=1798179643;
+	b=EHmb7Hv6QwGSgmXJD06yjcS2XSiDya96eRuIZ8C/mFwytMdmv3mYCiIt9hIO1L83remF
+	 Ajn6N7en4wJlzo9GLO+3Hwo1se+oZ5D8HClsmMbiJkgyWAYXfIUZAwy7vmWQxZBVVMBHs
+	 6Q/GdYLbX2gugMBLVg/cBSDVELk772cBNAYZ3C1f7UOcF6tiNTTMD5M7yh0R1SbXiC1I3
+	 ocx1dgBNPZDGH68bqU7ROWNsOIsKfWp4cA2hrsTesqP7CQ28i+vCa46t2VVSlEpsQiDG1
+	 K7dWkTDKJchMSiyHTeIIAvr+s3yjfLrGHjgdUHKpwuu9IwxSuuBXWNvouHpn5x885jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798179207;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=clV5N01qFubAhb4GDXxpLr3A6SLmwKtBp1PHgEZyQuQ=;
-	b=KoJQRHBonlVcMSAhmnIuFGXVjM/ZRoLDIA7zHA/wMLa7gdZAli7BTDoj5uMdC2pGZIPR
-	 1WlWnd+e5lzzbceSP4WQ9VEAddk3NzW0wKWX66yVh9THlCvPF+FKR8wdX+Qy0WK29O2pU
-	 ynzlibV0g4a7kcp5bvddDwYYlWweKFCUR7K8OBLSdXeerIB6oQRbXS6Y33Tv7TKbmgm/M
-	 WYgBm+ib7BiXPOlKDczfikZQT56MkVYrBNw08vOrbakAWjvapDdtjteg8uWCtAJdmqWjJ
-	 B5LKrxNsI7Tw6vDihBkKGVuuoH+mBZOV1q0QuPp/Ln/EI3XDLFgPEsHAHoMAKGV05yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798179643;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=w6N+B0D2pXLt0fAdsRsmqaHq8CalOD1+S3uXe4jNb1k=;
+	b=prH4W7Ge2AIk5R69GsezfjNTftQWbKKXcLGAjxZ59j4ms5KheGjyI3IRHgXrHrhkkyZU
+	 xYzoJf1Tl0nnxpY4d3SZmhgeT3pxXNDiedYhHN9GYYZMXfcZVBhcpBYsHTR3KCk+uSOt8
+	 YuIogVhBU4Prrflni4RBPxzt730ucbFOOg8HfQ0iMyZAd3raer8hLGc1owlwm+DAhevQP
+	 jl5AnRnusynrP2AXlnedjEze9kwR3pmy+NlgNOWVU+eaGFGCzJu3sxmx0um6fD1qbqhlv
+	 r1Okr6bujYvDG6e7hu3mknzb2CBD3Ce4lxXNhVL1Mu5Yrzud95LGO4ef89PPrhA7l0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.52
-Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d7zyFcH5;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C478606A31A;
-	Fri, 25 Dec 2026 06:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C478606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06714787|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0727325-0.00817634-0.919091;FP=12462847882783360210|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kVpI56a_1798179196;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kVpI56a_1798179196 cluster:ay29)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B69606A31A;
+	Fri, 25 Dec 2026 06:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d7zyFcH5
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798179638; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=w6N+B0D2pXLt0fAdsRsmqaHq8CalOD1+S3uXe4jNb1k=;
+	b=d7zyFcH5zja/olT6SSg6ogQ/wquw3q/zXcJgi52ZJBNI0boNGmrBlWSP9RoOenQchwFGWP+dgf4pN8cGFwBbS1WUe7gG8Vc3pkygzTIfelfiL5QBqTdqdqSiTkS/4+eSlKIhogQPcHzizhUsdSC+c73Jyq3XuweSp4rR1lrHyVk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=zoutao@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XIayP7F_1798179636;
+Received: from localhost.localdomain(mailfrom:zoutao@linux.alibaba.com fp:SMTPD_---0XIayP7F_1798179636 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 14:13:16 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: ericvh@kernel.org,
-	lucho@ionkov.net,
-	asmadeus@codewreck.org,
-	linux_oss@crudebyte.com,
-	simon.horman@corigine.com,
-	wangxiaolei01@kaihong.com
-Cc: v9fs@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] 9p/trans_virtio: refuse hibernation in the virtio transport
-Date: Fri, 25 Dec 2026 06:12:36 +0000
-Message-Id: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
+          Fri, 25 Dec 2026 14:20:38 +0800
+From: Tao Zou <zoutao@linux.alibaba.com>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	stable@vger.kernel.org,
+	Tao Zou <zoutao@linux.alibaba.com>
+Subject: [PATCH 0/1] tcp_bbr: fix a connection stuck forever in PROBE_RTT
+Date: Fri, 25 Dec 2026 14:20:34 +0800
+Message-Id: <20261225062035.28489-1-zoutao@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,85 +69,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Mounting a 9p filesystem over virtio and then suspending the system leaves
-every access to the mount point stuck in uninterruptible sleep.  This
-happens with s2idle, S3 and S4 alike on a default QEMU configuration.
+This series fixes a BBR v1 connection that can stay in PROBE_RTT
+forever after a long idle period.
 
-For s2idle and S3 the hang comes from the device being reset on resume.
-QEMU can advertise No_Soft_Reset in the PCI PM capability, and with
-x-pcie-pm-no-soft-reset=on the virtio PCI layer skips the reset, so the
-s2idle and S3 paths never call into the driver at all: the filesystem
-keeps working across the suspend without any help from 9p.
+How it happens:
 
-S4 cannot be covered that way.  It is a real power off, the QEMU process
-is destroyed and the V9fsState on the host side - fid table, open file
-state, session - goes with it, so the guest inevitably comes back with a
-session that no longer exists on the other end.
+ - A BBR connection enters PROBE_RTT and drains to 4 packets in
+   flight. At that point probe_rtt_done_stamp is set to
+   tcp_jiffies32 + 200ms.
+ - The connection then goes idle. Pure ACKs do not reach the
+   congestion control and BBR arms no timer, so nothing checks the
+   stamp.
+ - More than 2^31 jiffies later (24.8 days with HZ=1000) data flows
+   again. The 32-bit after() comparison in bbr_check_probe_rtt_done()
+   now reports that the exit time has not arrived yet, and it keeps
+   doing so on every later check. cwnd stays capped at 4 packets.
 
-Since No_Soft_Reset already makes s2idle and S3 work with no driver
-involvement, there is no reason to build a second recovery mechanism for
-the remaining S4 case alone.
+What we observed:
 
-The driver can be present without any 9p filesystem mounted: the virtio
-device is probed at boot and the transport channel exists, but no session
-has been established on it yet.  Such a channel must not block suspend,
-so the rejection only applies when chan->inuse is set, that is after
-p9_virtio_create() has bound a client to the channel.
+ - Three long-lived connections had been in this state for 37.7 days.
+ - "ss -einm" showed cwnd:4 with an RTT of about 1.7ms.
+ - bpftrace showed probe_rtt_done_stamp=2773861472 while jiffies was
+   1736590318: once the difference is truncated to 32 bits, the stamp
+   is 1037271154 ticks "ahead" of jiffies.
 
-Without a ->freeze callback virtio_device_freeze() succeeds, the system
-goes to sleep and the damage only shows up after resume.  Refuse the
-transition explicitly instead.
+The patch stores the stamp as a 64-bit jiffies value and compares it
+with get_jiffies_64(), since the time between recording it and
+checking it is unbounded. On 64-bit builds sizeof(struct bbr) is
+unchanged at 104 bytes, the ICSK_CA_PRIV_SIZE limit.
 
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
----
- net/9p/trans_virtio.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+Testing: arm64 defconfig build with CONFIG_TCP_CONG_BBR=y, with no new
+warnings. The patch applies cleanly to v4.19 and later. The patched
+kernel has not yet been run on an affected connection.
 
-diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-index 9fa63e3ebf673..7ba421c89bec8 100644
---- a/net/9p/trans_virtio.c
-+++ b/net/9p/trans_virtio.c
-@@ -773,8 +773,29 @@ static void p9_virtio_remove(struct virtio_device *vdev)
- 	kfree(chan->tag);
- 	kfree(chan->vc_wq);
- 	kfree(chan);
-+}
-+
-+#ifdef CONFIG_PM_SLEEP
-+static int p9_virtio_freeze(struct virtio_device *vdev)
-+{
-+	struct virtio_chan *chan = vdev->priv;
-+	int ret = 0;
-+
-+	mutex_lock(&virtio_9p_lock);
-+	if (chan->inuse) {
-+		pr_warn("9pnet-virtio: suspend/resume not yet supported\n");
-+		ret = -EOPNOTSUPP;
-+	}
-+	mutex_unlock(&virtio_9p_lock);
-+
-+	return ret;
-+}
- 
-+static int p9_virtio_restore(struct virtio_device *vdev)
-+{
-+	return 0;
- }
-+#endif
- 
- static struct virtio_device_id id_table[] = {
- 	{ VIRTIO_ID_9P, VIRTIO_DEV_ANY_ID },
-@@ -793,6 +814,10 @@ static struct virtio_driver p9_virtio_drv = {
- 	.id_table	= id_table,
- 	.probe		= p9_virtio_probe,
- 	.remove		= p9_virtio_remove,
-+#ifdef CONFIG_PM_SLEEP
-+	.freeze		= p9_virtio_freeze,
-+	.restore	= p9_virtio_restore,
-+#endif
- };
- 
- static struct p9_trans_module p9_virtio_trans = {
+A similar issue that this series does not fix
+
+bbr_update_min_rtt() relies on the same kind of 32-bit comparison to
+decide whether the min_rtt filter has expired:
+
+  filter_expired = after(tcp_jiffies32,
+                         bbr->min_rtt_stamp + bbr_min_rtt_win_sec * HZ);
+
+BBR intends min_rtt_us to be the lowest RTT seen in the last
+bbr_min_rtt_win_sec seconds (10), so that the estimate can follow a
+path whose RTT increases. min_rtt_stamp is refreshed only when
+min_rtt_us is updated or when PROBE_RTT ends, so it goes stale while
+a connection is idle. If the connection resumes more than 2^31 jiffies
+after the last refresh, filter_expired wrongly evaluates to false:
+PROBE_RTT is not entered, and min_rtt_us keeps its old value unless a
+sample lower than that value arrives.
+
+Possible consequences, from reading the code (we have not observed
+this case):
+
+ - It ends by itself after at most 2^31 jiffies (24.8 days with
+   HZ=1000), because filter_expired evaluates to true again once
+   tcp_jiffies32 has moved far enough past the stale stamp.
+ - During that time the connection is not capped and is not held in
+   PROBE_RTT, but cwnd is sized with the stale min_rtt_us. If the path
+   RTT did not change, nothing is visible. If the path RTT grew by
+   more than 2x while the connection was idle, cwnd is too small for
+   the path and we estimate throughput at roughly 2/k of what the path
+   allows, where k is the factor by which the RTT grew.
+
+So this is a degradation that is bounded in time but can last for
+weeks. We have limited this series to the problem we observed. Since
+this part comes from reading the code rather than from an observation,
+we would like to ask:
+
+ - Is the analysis above correct?
+ - Do you agree that the problem exists?
+ - If so, should it be fixed in this series as a second patch that
+   makes min_rtt_stamp a 64-bit value, or handled separately?
+
+We are happy to send a follow-up patch either way.
+
+Tao Zou (1):
+  tcp_bbr: fix a connection stuck forever in PROBE_RTT
+
+ net/ipv4/tcp_bbr.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
 -- 
-2.34.1
+2.39.5 (Apple Git-154)
 
