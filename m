@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157759;
-	b=i92G7lMAWXiWMeWewSL00DGgYQPjLfO0rW6OdgfyXn00Ej3Bkzp8UlipE3yXIugbVODx
-	 oz9fRKWeWw2oQL1iRK07zAX5GBImnffOXXuZgBizGzk12QLM+dPGIasNrDKX/F8AKeMZA
-	 1vtnp2uGupJ/dUIaXfjIxZRnste8H7pGooYdntnCg0RgfVuFELYNx2nX6mrdKHM5EqRp1
-	 2QMnbaLmU4JCv6OhgTjxgJXHzwZgHTJhDKLBCE+lsGYi07k3eCdPBUOpprmee2DSmQyVB
-	 9aKbNWBQzZrGhSYcN4ps4uDLeocz+7lFcsrnyOYn9vCSvc2iyS+WaGTuitMXGDNK+LQ==
+	t=1798159631;
+	b=kitWu9VdHyjW46+eSaTOkJf8+AhAmoKTsJQG00yvQSuR1e+4deDKWuMvEPq1udXDu1x4
+	 HyP8vEwWdrVqZqZr2uL1gJvSlnCL8v5XH8VaHQcl7tDpS/34+2ZJLJ6GgivVCyUADQyi5
+	 yubbE3n31k8maJQpk2ZdYGETIJwKafrC37ckOJPXrm8ubNAedUwNFl3u9DUocFHs/PL2a
+	 cE8YDsOqr+5JkoRWLRzLG8mib6GJwQ7zlTxFpdMevvaL6D30y41D53cTuEfTye0/FB8J9
+	 KCvpvMXTCA+CIroNfZRmL5YyPaG//GkzZiwMjBs0qSD07k1wMzuKsQ18OMMAbBTQUHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157759;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iWFQOl31uJVROynz7lTsb8PXZZ68EXtp4PEKS4EVnpA=;
-	b=brxc5OLGRX0up4Qcd69KGegpT+2B19BS9B7wgpAoymnJkjSA2lONcu8GAToZaY0fz5nI
-	 IPXhO59JZ6UR+S1eOhbih+0j1jAK/Ww7lfb9FmbxUnJ49RE3jwJ81afRWtFwaVYjupVU6
-	 HWFrNFLDbEcIjLWlkrTkvqBNcl3Fxb63HFdtlqp4ZhyeLMNttuLSwZ+pAL+BEX8oS1D/+
-	 Ag1CD/ZwHrRhZZRsfzCGDJCX1OYhUJUJEJPb8fNli90EBddOfM77sblT0icCJxVbmZ/Pk
-	 kpLk7l95JeomJkiY0VAKtxN4wdx+QNO3/TQcWEBN6vr9h4jISiqrQlBCl8bInxC/Xmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798159631;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QIjoMj0ni15mb8j8zkItUZ4RZVhO8vLvT+8AWwPgzCU=;
+	b=Vi97rVgAEs+w7PW9udZ2BfAiky8VSjx/X9m+F7DMufg9b+r6mCyObDMWFZS/p7FTsgLb
+	 pRh+CVI/Ex4j2rfmaaMxJMGEENzrvAC56gf4qcriu8BacESqJlPDL0aO0OX9/1HHf4TR3
+	 HxLIfUSYazXQFIMaKB+YFdaKWuJoBi79ivFs0Sk7uopL5ag3HKv61zMS+VurjA2RzicaO
+	 JaCAyavVzxAPdRTMijy1vTx6m8eF8o8PfbodNb4Ipt/ws6Hp1ux/hnErF8F4CnadYbh9W
+	 iyMtP25/7s2Q8tIRtWwTCeCJe6sYSMJ5wrIYIx5zIjqUSu+FO6Y0A2J6TpflzrLukXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXci03yz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=hj3rqwmliff23hwybkn22f6iyq.protonmail2 header.b="q86rNRO/";
+	arc=none smtp.remote-ip=185.70.43.102
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94365606A31A;
-	Fri, 25 Dec 2026 00:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B3C606A31A
+	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 00:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B3C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXci03yz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975541F000D9;
-	Fri, 25 Dec 2026 00:15:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798157759;
-	bh=iWFQOl31uJVROynz7lTsb8PXZZ68EXtp4PEKS4EVnpA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gXci03yzfWJGJVWK3OeXW5nwzQvkyBoCUBgZ+caK3ATggLJFWNRrxhUasuhQzUqdq
-	 sHMjPxejZjkII9VKwQ6KFwiW4NFVsbIb2uOoGunMa39Ras2douZoHBVuU6P/uFB/NI
-	 xzIH6mCAYBHnYPNe3gjQHGPE+E5SwbNr9GTCAajEnm6QTveYd4aXDQIJE53p4x79EF
-	 9Vn2J7n43nGiDA0JOalcPd/BVrT0J7y77JiRMuOuq+LtqRZAiLVCddHp5gt9bnCfm5
-	 ZiXZmfpZ94fMjk8Bhx8Ft+g6D/LNVHjwC2ISWHoC0IooiwnKX+NfV2onQ017xtB79I
-	 F3iQke0wkNk6A==
-Subject:
- Re: [PATCH net] vxlan: cap the headroom inherited from the lower device
-From: netdev-bot+sashiko@kernel.org
-To: xmei5@asu.edu
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, co+f777b57e052ecd7e@bugs.sh,
- stable@vger.kernel.org
-Date: Fri, 25 Dec 2026 00:15:58 +0000
-Message-ID: <179815775817.179043.13943823604814365959@kernel.org>
-In-Reply-To: <20261222001522.2075833-1-xmei5@asu.edu>
-References: <20261222001522.2075833-1-xmei5@asu.edu>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=hj3rqwmliff23hwybkn22f6iyq.protonmail2 header.b=q86rNRO/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=hj3rqwmliff23hwybkn22f6iyq.protonmail2; t=1798159627;
+	x=1798418827; bh=QIjoMj0ni15mb8j8zkItUZ4RZVhO8vLvT+8AWwPgzCU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=q86rNRO/UP6dPGepA5g+Ji0DbEJjnHhxeJZ/Zd0ixbb1KiGg3ezo7N+yDLp2kVhO7
+	 t67bsW0WYXAVkL64hnj3VTc2YMa3noVBx3zexOqMTVrYeuKH9dZa8UByRMy69VBU3l
+	 vEtsZ8LS6aJIJvUm8MXYKnYuQh71bDLkwvWqx2Qr6sp7VDFRfH0kYe2rnSrr9qeEA+
+	 DX8iG+QHgdZJZKZ12wcra1fxAKjgnF/TPwdf8JwzNDV59XgjO2kZB4MqG8iZUzhXNy
+	 8q9Ujwtkrv53iDYnLDuBYjNPzQ4AUegaqEhvJem6SyeMcAc8af+kvK4CPVlj3v1awa
+	 d1F8jmLdmSLTw==
+Date: Fri, 25 Dec 2026 00:47:02 +0000
+To: Alexander Aring <alex.aring@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: linux-wpan@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net] mac802154: record TX failures in tx_result
+Message-ID: <YVrdzOuZQjjon2QjCwLUF1ZjZ0-ZrP3BSSx3BtEbUBfFMdy6V__lPvpFjrZ9BrDpcKOSLShg3C18MVyA1D230r2YCmOV6AmRslpvvJGY0lI=@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 8d361d7d19e2613a1dcc8473fa898f89ac41c7bd
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,113 +61,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+When a driver TX callback fails or skb expansion for the FCS fails,
+mac802154 drops the skb without updating local->tx_result.
+ieee802154_sync_queue() can then return a stale result from an earlier
+transmission. If that result is zero, association can wait 10 seconds
+for a response despite the TX failure.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Use ieee802154_xmit_error() for driver TX failures and set tx_result
+to -ENOMEM when skb expansion fails.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I found this during an LLM-assisted code review and reproduced it
+using mac802154_hwsim with temporary fault-injection probes.
 
-- [High] The fix is incomplete.
+With failures injected in the async TX, sync TX and skb expansion
+paths, association returned -ETIMEDOUT before the fix and the
+expected errno after the fix. Subsequent associations succeeded,
+with both TX counters and the queue state restored. I did not run
+the in-tree selftests.
 
---
+Fixes: f0feb3490473 ("net: mac802154: Introduce a tx queue flushing mechani=
+sm")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+ net/mac802154/tx.c | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-vxlan: cap the headroom inherited from the lower device
+diff --git a/net/mac802154/tx.c b/net/mac802154/tx.c
+index 4d13f18f6f..6360955ede 100644
+--- a/net/mac802154/tx.c
++++ b/net/mac802154/tx.c
+@@ -42,12 +42,8 @@ void ieee802154_xmit_sync_worker(struct work_struct *wor=
+k)
+ =09return;
+=20
+ err_tx:
+-=09/* Restart the netif queue on each sub_if_data object. */
+-=09ieee802154_release_queue(local);
+-=09if (atomic_dec_and_test(&local->phy->ongoing_txs))
+-=09=09wake_up(&local->phy->sync_txq);
+-=09kfree_skb(skb);
+ =09netdev_dbg(dev, "transmission failed\n");
++=09ieee802154_xmit_error(&local->hw, skb, res);
+ }
+=20
+ static netdev_tx_t
+@@ -67,6 +63,7 @@ ieee802154_tx(struct ieee802154_local *local, struct sk_b=
+uff *skb)
+ =09=09=09=09consume_skb(skb);
+ =09=09=09=09skb =3D nskb;
+ =09=09=09} else {
++=09=09=09=09local->tx_result =3D -ENOMEM;
+ =09=09=09=09goto err_free_skb;
+ =09=09=09}
+ =09=09}
+@@ -87,8 +84,10 @@ ieee802154_tx(struct ieee802154_local *local, struct sk_=
+buff *skb)
+ =09=09unsigned int len =3D skb->len;
+=20
+ =09=09ret =3D drv_xmit_async(local, skb);
+-=09=09if (ret)
+-=09=09=09goto err_wake_netif_queue;
++=09=09if (ret) {
++=09=09=09ieee802154_xmit_error(&local->hw, skb, ret);
++=09=09=09return NETDEV_TX_OK;
++=09=09}
+=20
+ =09=09DEV_STATS_INC(dev, tx_packets);
+ =09=09DEV_STATS_ADD(dev, tx_bytes, len);
+@@ -99,10 +98,6 @@ ieee802154_tx(struct ieee802154_local *local, struct sk_=
+buff *skb)
+=20
+ =09return NETDEV_TX_OK;
+=20
+-err_wake_netif_queue:
+-=09ieee802154_release_queue(local);
+-=09if (atomic_dec_and_test(&local->phy->ongoing_txs))
+-=09=09wake_up(&local->phy->sync_txq);
+ err_free_skb:
+ =09kfree_skb(skb);
+ =09return NETDEV_TX_OK;
+--=20
+2.56.1
 
-This patch caps the needed_headroom that vxlan_config_apply() inherits
-from the lower device, using ip_tunnel_limit_headroom(). It also widens
-the local accumulator to unsigned int. The aim is to stop a bridge plus
-veth feedback loop from growing needed_headroom until the 16-bit skb
-header offsets truncate.
-
-> diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-> index d11028b374721..d3e219d8104ec 100644
-> --- a/drivers/net/vxlan/vxlan_core.c
-> +++ b/drivers/net/vxlan/vxlan_core.c
-
-[ ... ]
-
-> @@ -4061,7 +4061,7 @@ static void vxlan_config_apply(struct net_device *dev,
->  	if (flags & VXLAN_F_COLLECT_METADATA)
->  		flags |= VXLAN_F_IPV6;
->  	needed_headroom += vxlan_headroom(flags);
-> -	dev->needed_headroom = needed_headroom;
-> +	dev->needed_headroom = ip_tunnel_limit_headroom(needed_headroom);
-
-[Severity: High]
-Does this fully close the loop described in the commit message? The
-amplifier is in the bridge and veth code, and neither puts a bound on
-the value it propagates:
-
-net/bridge/br_if.c:update_headroom() {
-	list_for_each_entry(p, &br->port_list, list)
-		netdev_set_rx_headroom(p->dev, new_hr);
-
-	br->dev->needed_headroom = new_hr;
-}
-
-drivers/net/veth.c:veth_set_rx_headroom() {
-    ...
-	new_hr = max(priv->requested_headroom, peer_priv->requested_headroom);
-	dev->needed_headroom = new_hr;
-	peer->needed_headroom = new_hr;
-    ...
-}
-
-Other upper devices still inherit the lower device's headroom and add a
-fixed amount with no cap:
-
-net/8021q/vlan_dev.c:vlan_dev_init() {
-    ...
-	dev->needed_headroom = real_dev->needed_headroom + VLAN_HLEN;
-    ...
-}
-
-vlan_transfer_features() does the same thing on every NETDEV_FEAT_CHANGE
-of the real device. drivers/net/macsec.c:macsec_set_head_tail_room()
-does this:
-
-	dev->needed_headroom = real_dev->needed_headroom + needed_headroom;
-
-Using only VLANs, with no vxlan device, this sequence looks like it
-works:
-
-  1. Enslave veth A to br0.
-  2. Create VLAN V1 on A (h+4) and enslave it. update_headroom() sets A
-     and br0 to h+4.
-  3. Create V2 on A (h+8) and enslave it. A and br0 become h+8.
-  4. Delete V1. del_nbp() only recomputes when the departing port's
-     headroom equals br0's (h+4 != h+8), so nothing shrinks.
-  5. Recreate V1 (now h+12), enslave it, delete V2, and repeat.
-
-Each round adds 4 to the headroom with no nesting, so MAX_NEST_DEV never
-applies.
-
-Macsec cannot be created on the enslaved A, because macsec_newlink()
-returns -EBUSY when a foreign rx_handler is present. It can be created
-on A's un-enslaved peer B, though, because veth mirrors the headroom
-onto both peers. That gives a feeder that adds 32 per round.
-
-Once br0, A or B reaches about 65520, LL_RESERVED_SPACE() reaches 65536.
-At that point the failures listed in the commit message look reachable
-again:
-
-  - neigh_resolve_output() passes a negative skb_network_offset() to
-    __skb_pull(), and eth_header() then faults.
-  - packet_rcv() leaks uninitialized headroom to an AF_PACKET reader.
-
-Creating veth, bridge and VLAN devices only needs CAP_NET_ADMIN in the
-netns, which an unprivileged user namespace provides.
-
-Would it make more sense to cap the value where it propagates, for
-example in update_headroom(), veth_set_rx_headroom() or
-netdev_set_rx_headroom()? Another option would be a cap in every driver
-that inherits needed_headroom, not only in vxlan.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222001522.2075833-1-xmei5%40asu.edu
