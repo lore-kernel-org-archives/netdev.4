@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798312206;
-	b=Mj/MPXtts1xNEg/Uacvqr4zIDJ/v7EgvXryg7/OdCtvrENCeQZfO+gEIJui41WCwHlJN
-	 8WpyBwuXub5JabJFUkCVLVMWjn3wkDrAHx7pfKgvWEfpRd9SdywLU9F1sBBN94pZU9hhQ
-	 ntM0EEEsEuvzc8Zfa/CNHjwHJzBfvSMz6kQjcMt1DFh3sQ5mOs31pobz6AM7eXCIiO98Q
-	 zOaAlEzK2yOIAYvj62oBKEjdKPJnxRjpRA4lRuc/bao+r2k9m1b/1fWv6Ae+dvshyjDtJ
-	 b8TT5L/gJoFtLaw5cabGfbNzIpGTfiXort6WxBmQVxGUvG1YWIzE3uUYFWJ5YJ3h/Sw==
+	t=1798312207;
+	b=QIB24ukhmQmIm4M/boVJk/eUucb2lqEWjBl2ycDEcBq9umFATY7OxdS2VCOE4OXe7Q+Y
+	 3vWE2Cw6/JAMEBPFODymj0B06RJqzSCyAMZosDCI9TasaT//jAi5BVC1MgMVA2zobYeJb
+	 +yeWjfqcYtcjthcO8kYDlP02VPHv5cvy6lfg8UBF83TARqeGsYuhxoKtzc3iWTIA5Lsux
+	 1h5vXqi47Y7C89G1YdvvcX7JVj1bOhOSCQFmMLD+nZutC1+NeiPZPZ4fydRB4u0GkMO2n
+	 8Cq8Y6zSO1VM13DfjLyqvUV1/cYws5wXOAt+13LvDghms4913Ins/I/rNy9ttjQIZSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798312207;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=I4b74ZXqT5JMBpYMpYCm3tjl7X5uvoyTZ+ufP5HH0f8=;
-	b=39cmZEz4HI62NwGCKUp0N395UgjKmtL7eQ2GUcgbKaxrvNIc7ONKPgI0tq4nYuJOt6bz
-	 rTOEgAyio1VyrBCZ7gxSheErST1ePQdD+mHsWpS4mkIeJzdo4HL1+gEcOf/syGlIjUDlz
-	 CKKQPepljj8xcOVqpakDYMWAHEswGQ73F5sZ7v3ngVxDnhRaJUx/teimuXLkv8FZY4/r/
-	 GD9uPxiyM5yW1oKzo07TltzyxBSrIBuVbmh+TLKHPA9RQuBBh1DimdnoVR9gEUdSz3GJ4
-	 5qSX5XBY/JA9mp0LUZPJn9tgJEkAh/PY8VskAO0GG2U9Y8p7sPZMeTaiZtEzjTaRTWA==
+	bh=tOsgiECvG4WpHV7dr1IlvHq/cwJOvMLEy/I24YCoPEE=;
+	b=CsUVJ4WhZnu+53/CCBGxIWNrzZPfGCvfeU+cYdcyZTv+vefUJ9slmDzMq3YjSW2UOp1M
+	 mSFczTIARYyo7rB/2LFncO6i2gzD92aVyTB306Qxzo5pMnRwDl0/cjppf+du/s/R9TeWS
+	 6b8VTJj54d47DBnHidn/hGMpNzWmPvGHoKGXGdjPQCHW1qPB3ZBcslUufqgZluUBdlQHP
+	 5cepxJfA98wccaLrO89jsp4HCXCzteSmbWL/4DBketdshnpExwTcjpnyOX6Ay/2Xh1XxC
+	 UcIsQfNiCLzd6ps1g5vXAJA52ff36v/KDK+Tvz4zgl0yikEhygR90ZQKP91/oGHceBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx+8yAuP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPEUXXeN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA8D606A31A;
-	Sat, 26 Dec 2026 19:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943B8606A32D
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 19:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx+8yAuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04CA1F000DA;
-	Sat, 26 Dec 2026 19:10:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPEUXXeN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F181F000DC;
+	Sat, 26 Dec 2026 19:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798312205;
-	bh=I4b74ZXqT5JMBpYMpYCm3tjl7X5uvoyTZ+ufP5HH0f8=;
+	s=k20260515; t=1798312207;
+	bh=tOsgiECvG4WpHV7dr1IlvHq/cwJOvMLEy/I24YCoPEE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Qx+8yAuPhEJVlNLrjPdr6qyFq3KtF/57wXl18gIdkAhjzih+5q0KS4D2GpNmZXCDr
-	 wVLvVJZPt7xwV4ZsIDTZ/AMyw6AmPSQwMO6xvfsNcvvLiu7ZGLz4hj1bqT6xrHzGWs
-	 C3EOoattOvXIOaQfl/3fqpFsbT26tpMUhpuL35am6Ik5mvTsJpOQsh71kbpVA8VWeM
-	 UVkAGLEyYqgrMzBp58G0JDVP9dW4X9tFMFKAivO9QWDGjG3MMCQSbJYMygYZ5GxlTz
-	 X4zfNnpRk2kc5ZlCTdQITBHnhzfjsIZoWYQCK86gFMNKlw95F/2+K2OwB1C3rQpLTO
-	 SvFBBsa4StMJQ==
+	b=hPEUXXeNktddBq+W3o3v6OyC5Ysax6GSSd5nQf2EPz6xqd9jgjtse/Fkf3+VytDBm
+	 I/4sseFmxGXJeWAVk6ya9nVfTJYjt97LZaU3n8uDk1P23WT9rF0rVsaIC/PfUNyQLI
+	 QrHBAhMPv1NKAcL6QiSq7G62Tw7n9f2ZSBv/m6UNg9P8ryL5UJXh1hStdVkDT0Hwog
+	 uV0lQxF/v9Oru3MfOMiVCIzvs6cLNm29OW1ICBQtNT3fTRhccXGwUkcFypEfTs9jf3
+	 nUZELK3mAY305V2H8xWG0Idewy3aNQ6OZUxV4p3YIfBuY5tvWlKK5rNGpqi5hRUDWl
+	 XLEpn7SWpe+nA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C1A380044F;
-	Sat, 26 Dec 2026 19:10:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CF5C380044F;
+	Sat, 26 Dec 2026 19:10:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: lwtunnel: bound the headroom on input
+Subject: Re: [PATCH net] tipc: fix use-after-free of the neighbor monitor
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179831220454.1000550.11934224750287516776.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 19:10:04 +0000
-References: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
-In-Reply-To: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
-To: Cygnus Qiu <eritque-arcus@ikuyo.dev>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com,
- andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
- david.lebrun@uclouvain.be, carges@cloudflare.com, netdev@vger.kernel.org,
- stable@vger.kernel.org
+ <179831220579.1000550.801642307812774453.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 19:10:05 +0000
+References: <20261222183307.698638-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261222183307.698638-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, kaixuan.li@ntu.edu.sg,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, kai.aizen.dev@gmail.com,
+ netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 23 Dec 2026 17:56:13 -0500 you wrote:
-> lwtunnel_input() can run many times on one packet: SRv6 behaviors strip
-> headers and pass the packet to dst_input(), and its route can lead to
-> the next behavior. Nothing bounds how much they strip in total, but the
-> skb header offsets are 16 bits wide. The recursion limit does not bound
-> it either: one pass can strip 24 KiB.
+On Tue, 22 Dec 2026 18:33:07 +0000 you wrote:
+> bearer_disable() calls tipc_mon_delete() under RTNL, which clears
+> tn->monitors[bearer_id] and frees the monitor at once. The packet
+> receive path uses the same pointer without RTNL:
 > 
-> When an offset wraps, later code computes a negative header offset or
-> length, uses it as u32 and moves skb->data out of the buffer, where the
-> kernel reads or writes. An unprivileged user can trigger this in a user
-> and network namespace, and a remote host can on some SRv6 routers.
+>   softirq                          bearer_disable()
+>   -------                          ----------------
+>   tipc_rcv()
+>     tipc_node_write_unlock()
+>       tipc_mon_peer_up()
+>         mon = tipc_monitor()
+>                                    tipc_mon_delete()
+>                                      monitors[bearer_id] = NULL
+>                                      kfree(mon)
+>         write_lock_bh(&mon->lock)
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: lwtunnel: bound the headroom on input
-    https://git.kernel.org/netdev/net/c/79f976e8d1eb
+  - [net] tipc: fix use-after-free of the neighbor monitor
+    https://git.kernel.org/netdev/net/c/692fb3e3077f
 
 You are awesome, thank you!
 -- 
