@@ -1,89 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798285647;
-	b=0/6BrQ6XEYZ4wsoK1qypRiQCWXeB3MCLrJ/d1uYfR8y6+E3fgl75XUezv9BRCyFvUIJt
-	 j254kmAxiIFSLlKxUzuAqqg0BntYKhFPmd2sYNUXcQm6MqtO21yghdSE1383UP1F+2E7c
-	 ogro83yntbcmNPzUoPkMQ1vSTgaNUyIa/L1Y8MkhhOJLSZx77xqhg26vDjvhdR0rr+Wtt
-	 rQPY7bw3n/QnxK5XJhY/E3PKU82knqH0QPWnHOPZm0wIVlcpXNXm0zCjWgY133gdohPK7
-	 P7JeMPtI4yww+xSPjhXmSJUYtCxsiXVm58n46l4JNR/rTuJxx2/4OUJmFpaxdpv1U0A==
+	t=1798285895;
+	b=a2cn3KBxrOt+q0prrQ4s6oIguJq/VIr+5Tebf1sLBp3+PEMC+if6fi+o2D1DjkTZ6O+s
+	 IDhdIFq95shvLCFk4ydreeMCf/x+5Hsva4qE/l6yuW3muGk6fzkm6xsdTqn0vp6mHIdf8
+	 T8iedEydyh6P9M0STkU7zpEO1elsMgj2grA2s5uqr56olH1K1DKFdrXsIRqaN36XXK5TB
+	 RcQpOaIG/wH4O876OTx9lvKwUkCw18oGYish+k8WaK/mtHbqxRVWq3VK1It2Yb4vTZHmk
+	 5m76b7NXtyro3lxQ60t7JnAmsg36oyL8qRgTUdHlUciALCHwkH+ny9knsw4xQwIxd3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285647;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=Resn44GPxhgGbFLkm60Lhp93GVGJ/tB2ps2GK/PPvcQ=;
-	b=a3mtb+15Rv4vRHHzR5KgLGg1ogQ/XtbjKWRN73zzY8wycCcrERW4ODzqEWsz5dNlT9zX
-	 ooNmgwGF6N6dQMCpDd1UymwSya/lNwXoj5k9gS1EpyFQNYc1PZ39CkoBl4ijbx3maSmpB
-	 gLmGB/DJQiZ+yEBtpvO619IvD7nlFvP1u7/QyWEliAGVYh+RC4wvhWdaoy2T/6v53NUm6
-	 McaJXEdbBKdelw+uGCDSv3NAy4OFC7lFEHrge91/gwqEtABOLEwSnwfGi13V7Ke9ue3Z3
-	 o5uJjg0PMqFCBEwe5VfgwNa5efg/8T3RJJ43TAIpfpH8Bk9/ti4IbRPHGbErIHZY9Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285895;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=YJO+7jkTJJw74mwBos/0yMXnDsM7O87VwWnix5vdG4UdNOblwn5JQAPyXVh05JnHDiBl
+	 i+edwGLqdDnuJ/lN7e4IyUCZOIHnDoLvS54zFQYnhlgaKf2lnnglGY0mxWJ1mAsIbTizm
+	 DlU8DakhFG2CWE4TbjD5vw/KMTBjPpd7TAp4+sv6ytNRyTi57yI6iTK8VVRVUFEKL+iMx
+	 CNCqr5BooPK0JxPJx6VZik/CKAG9oC1t7YX4ox0oUEWHlUXD3AYMix8fcWCdxKqkKp3K0
+	 3cs+EZPeWWhlH6lBGrdykp18qK86YHkafhzBe5hEThvTEBAqn2/zOgNIqLPfLr69FBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=FB1TqNnf;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jf/Ilm1a";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843E5606A32C
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 11:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 843E5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDCB606A31F
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 11:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=FB1TqNnf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798285647; x=1829821647;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Resn44GPxhgGbFLkm60Lhp93GVGJ/tB2ps2GK/PPvcQ=;
-  b=FB1TqNnfso0DGeMLhXUIfc3XVOZtvXedA6M6fKTpsMijqfhLpEfBl8ZX
-   wnSYs83qP6mMYL9e1OdTh2W1TtEx/htzXhFULaToFjVbbW51DAY4pvlv4
-   izD1mqrdDNeL0DzZ7P60DLWntRGIcT+JswFluJqXVbG0LW0NM8mb69Hcx
-   QPB4Xjn8hoGAxE8ORSsJOtF4ik3mBmwPS1JTjEZYRWTaM8g5iszouX5Zm
-   rQ20PiuCvedL6cns7o424o5j9vF0SVsn6624NRBD22ZfrPbAunSawv9WN
-   +Kd8LpayIfSttabcqMmSsGdJ0RsoTXpgHTcpYXeA7EDJiUXe4oTDsK6Iz
-   g==;
-X-CSE-ConnectionGUID: 1gtyZz2vQIaJVjISXzOrZw==
-X-CSE-MsgGUID: Lu1yZ7PzRtG5maQIyXyo/A==
-X-IronPort-AV: E=Sophos;i="6.29,128,1794873600"; 
-   d="scan'208";a="37923057"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 11:47:25 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:20848]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.226:2525] with esmtp (Farcaster)
- id 17fb683d-a3cc-4cc3-a379-ff0578611887; Sat, 26 Dec 2026 11:47:25 +0000 (UTC)
-X-Farcaster-Flow-ID: 17fb683d-a3cc-4cc3-a379-ff0578611887
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 26 Dec 2026 11:47:24 +0000
-Received: from dev-dsk-saeedb-1c-bc53dcee.eu-west-1.amazon.com (10.15.15.233)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 26 Dec 2026 11:47:21 +0000
-From: Saeed Bshara <saeedb@amazon.com>
-To: Richard Cochran <richardcochran@gmail.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, <netdev@vger.kernel.org>
-CC: Miroslav Lichvar <mlichvar@redhat.com>, Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>, Huazhong Tan <tanhuazhong@huawei.com>,
-	Yufeng Mo <moyufeng@huawei.com>, Guangbin Huang <huangguangbin2@huawei.com>,
-	Andrei Botila <andrei.botila@oss.nxp.com>, Heiner Kallweit
-	<hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "Radu Pirea
- (NXP OSS)" <radu-nicolae.pirea@oss.nxp.com>, Arthur Kiyanovski
-	<akiyano@amazon.com>, Amit Bernstein <amitbern@amazon.com>, Saeed Bshara
-	<saeedb@amazon.com>
-Subject: [PATCH net 2/3] net: hns3: fill system timestamps in hclge_ptp_gettimex()
-Date: Sat, 26 Dec 2026 11:46:51 +0000
-Message-ID: <20261226114652.3854815-3-saeedb@amazon.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf/Ilm1a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F581F000DA;
+	Sat, 26 Dec 2026 11:51:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798285895;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Jf/Ilm1ah4bnlWuVu2VY0Z+73mfxgWPadprRf+N8gkVy5TNLfY02pcnPc+IkDJ2B2
+	 rxebM1YqToPugcnhHxC8xv+w0vdG8MXVupvQejJXR7J8/GapJQeJjLL8GHkdPD2AEp
+	 DKlPVxaFzYiEVrRUb2oKwhqqGV7peTWweI4gZnPOMPKMjes2bcJIxSI3g7z/kPK4FK
+	 CXxye2ygY/se+bZmD3A1NMOxQ5+AGZtD8oNE3Si6H0jG6qIgubL5jDhs+DJBwlz0On
+	 J/D3q4kd8Cnw2vR70k3hwThx5USkFD5/xz4oKLzkG1BMlbr9Fg9TZzpN1OSTXFbTLM
+	 pcL5WtiNomfjA==
+From: netdev-bot+sinfo@kernel.org
+To: Saeed Bshara <saeedb@amazon.com>
+Cc: Richard Cochran <richardcochran@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ Miroslav Lichvar <mlichvar@redhat.com>, Jian Shen <shenjian15@huawei.com>,
+ Jijie Shao <shaojijie@huawei.com>, Huazhong Tan <tanhuazhong@huawei.com>,
+ Yufeng Mo <moyufeng@huawei.com>, Guangbin Huang <huangguangbin2@huawei.com>,
+ Andrei Botila <andrei.botila@oss.nxp.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>,
+ "Radu Pirea (NXP OSS)" <radu-nicolae.pirea@oss.nxp.com>,
+ Arthur Kiyanovski <akiyano@amazon.com>, Amit Bernstein <amitbern@amazon.com>
+Subject: 
+ Re: [PATCH net 0/3] ptp: fix uninitialized sts in PTP_SYS_OFFSET_EXTENDED
+Date: Sat, 26 Dec 2026 11:51:33 +0000
+Message-ID: <179828589380.3287.1831994983362047089@kernel.org>
 In-Reply-To: <20261226114652.3854815-1-saeedb@amazon.com>
 References: <20261226114652.3854815-1-saeedb@amazon.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,47 +71,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-hclge_ptp_gettimex() is the gettimex64() callback of the PTP clock, but
-it ignores its sts argument. PTP_SYS_OFFSET_EXTENDED relies on the
-driver to take the system time before and after it reads the device
-clock, with ptp_read_system_prets() and ptp_read_system_postts().
-Without them the ioctl has no valid system timestamps to return: it used
-to copy uninitialized stack memory to user space and now fails with
--EINVAL.
+Hi!
 
-Take the timestamps around the three reads of the time registers. The
-reads are not known to be atomic in hardware, so the bracket covers all
-of them. sts may be NULL, which the helpers handle.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Compile tested only.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: 0bf5eb788512 ("net: hns3: add support for PTP")
-Signed-off-by: Saeed Bshara <saeedb@amazon.com>
----
- drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c | 2 ++
- 1 file changed, 2 insertions(+)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c
-index d9b3641f55e6..953aa89e068c 100644
---- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c
-+++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_ptp.c
-@@ -138,9 +138,11 @@ static int hclge_ptp_gettimex(struct ptp_clock_info *ptp, struct timespec64 *ts,
- 	u64 ns;
- 
- 	spin_lock_irqsave(&hdev->ptp->lock, flags);
-+	ptp_read_system_prets(sts);
- 	ns = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_NSEC_REG);
- 	hi = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_SEC_H_REG);
- 	lo = readl(hdev->ptp->io_base + HCLGE_PTP_CUR_TIME_SEC_L_REG);
-+	ptp_read_system_postts(sts);
- 	spin_unlock_irqrestore(&hdev->ptp->lock, flags);
- 
- 	ns += (((u64)hi) << HCLGE_PTP_SEC_H_OFFSET | lo) * NSEC_PER_SEC;
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.50.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
