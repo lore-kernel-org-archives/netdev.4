@@ -1,66 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798326489;
-	b=uPMUJDji1u45UGNTRQP/3VS9+pqY0gUUxKLgbyVMpMAS9k7eKm4GRX3IoNLKi0yhqksj
-	 t0TGvO2BDeNvLZDCz333jcL8PXpc0JpfbqDTMmoN8jFSGORrA2H76tDqLngOaz2eXmhhQ
-	 kEd469cjhVrxBR15u02/6QVfgaiPLBrRM5PmMNosx5BphPpBHaKIdrO9at6metMvmv84h
-	 1Z1Odj3gY8JfGOsQ4tFDr+e/dhEN7gthY6wmJ04j7vofHBg48rbTrRZ2SPMHc6m4pkk/f
-	 mDai1xyD+19zB0eGb5pNmfplrEexXAEYpJGJLy0nGe01gmNUH7Lol7AJ25UKBjsqIDw==
+	t=1798326606;
+	b=ch8MxfGlQASAcM6ll6c13JNv7b0np31sY1sF+l009vkaCqCZJUd6ms91isv24Ixh8eSc
+	 vQOiFceTzNE8grl03ucoCTURzVRF7q6ohePQPurnXGkgB/EOymaUEAziNtZEJoVa94haX
+	 E9Bww8iR7kJoVlwJ+Vz55OZcounryLp6sU5JClBqn+mlAmzLxhtHammcnmngniQv+gpdF
+	 QTbnnm+/YZsiB7fEWnEkn0nl+DG73WCq6oLfRU8bmUFyO5xoymt/28Z/ODsUx2v94rWRR
+	 kilBT+9/nj3MA74zZZGv7oOWVJ8X1BtKytMgT+/pTOMzDMso7wCDDMflndt+plIeyzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326489;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nVxsaWlxDrbJ63NTg9A07nQRPEJwNQTyebGj3ATo0OY=;
-	b=M01dEQXQC+Zk2GvaaFqbAJt5/xG4NcGSPs3l/shcoYqONi6YcOK0a+Yfrxbh6VFM9JOv
-	 SQUzmnJz4a2SPVC//2ICkxWj7YPgyOnKW1scxxuMx+rzj36rPK0FIaRrzdR+OqT83L1hQ
-	 xFFTlb9u9jQvOfqRnw1GU+MmPTnf5HhrvHXiBT26TfCnBsGI7nXzA0/AZdYQ284Uozelg
-	 2WQZoxZT2qhslqI0x8FkZKM2lHLunSXvybVPi42UN9GuW3Kc7CkQMplRocuGDmbPJnqSh
-	 hFVyAh2eitAQ8fQsLEYG8Tc8uD4QzgnTsrO//YaxDgz4N8yaOWXZMeVckfN59C2BHpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=An6ZH+be2Ml41LOw1V8/o4RSOFVKb0W7CLkb1ilSRmo=;
+	b=c4K7E+uwWnGQAe2RO+byMoYcxa6dvjE6DWTkkRtui2M0aPDATeu8tHFemsY6wjdetIMw
+	 CMZynR/HfX4gKXfSUK1gbFNgBmWAybQM49uUCoQnYqcesmMC/c4dUZ95F6qIjIjUHe6/n
+	 8hzcoPRO9HKUoTQmfSZ4NuqTIbk6r9DPe/lL+5ncKmz6JxyHajlrI9wscJ44nI5Zhot0e
+	 7F2SoMdQuWT8kWzPcU4WTvKQwRC1jMhC/Yb0gg6cvXVHN/VwnHW5ZLWhNnfrGzSKToyAZ
+	 rirPj83ezL1DRrkgqip7RJTkx2/lymd2fXzDgDhsfw96sMsWnXAAkLjyRAH5Vo1Xpgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcqJnryN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTKmkOXY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D682B606A31A;
-	Sat, 26 Dec 2026 23:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0A0606A31A;
+	Sat, 26 Dec 2026 23:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcqJnryN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47451F000DA;
-	Sat, 26 Dec 2026 23:08:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTKmkOXY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D5D1F000D9;
+	Sat, 26 Dec 2026 23:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798326489;
-	bh=nVxsaWlxDrbJ63NTg9A07nQRPEJwNQTyebGj3ATo0OY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jcqJnryN66uADx6ZdQqMDy8RH1izRAM+kFE4PoMeoR/0NRfFEKjDb3wWOC36/+VfP
-	 +4CQbHJreBmEzHFlH6FdtW7rHBWyO8JLN+SMClZKtOY+jgill3vVPBnYSvK0FUtc1x
-	 Dc+LiRULFI22YmC1wn5jU9MoKZqvepuhWVZeQrPmfKvX02qYGkPEWO6SUrpsq8gRG5
-	 TQrTgj29D8r/O9BsnH4f+HJmezxt9xij+lJDqVPE80RIAOhqxUnX1GpwUAJn/GahII
-	 MCydfJKocD/4qbzkpoz2TUXH5uXPfy//dDk5oTg5p46lMvW6qxewCm1tIxuZ9gOTZ7
-	 B/xUrD8FeK+VA==
-Date: Sat, 26 Dec 2026 15:08:08 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Boris Pismenny
- <borisp@nvidia.com>, <bpf@vger.kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman
- <gal@nvidia.com>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Leon Romanovsky <leon@kernel.org>,
- <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>, Nils
- Juenemann <nils.juenemann@gmail.com>, Nimrod Oren <noren@nvidia.com>, Saeed
- Mahameed <saeedm@mellanox.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Tariq Toukan <tariqt@mellanox.com>,
- William Tu <witu@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
- removed channels
-Message-ID: <20261226150808.3597bbc8@kernel.org>
-In-Reply-To: <20261218060934.2262413-1-tariqt@nvidia.com>
-References: <20261218060934.2262413-1-tariqt@nvidia.com>
+	s=k20260515; t=1798326606;
+	bh=An6ZH+be2Ml41LOw1V8/o4RSOFVKb0W7CLkb1ilSRmo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=TTKmkOXY/biiSH9cixuqhjnMccuo+rifBMreNQvE35UO7i60P7tP2XuVsnT2apRgt
+	 XWex1XHOqatPPKhcVVshms67UUZ77/1nkyEZuotGBpXmGkE5UyfcKRlQ//2jOIbWUL
+	 lcMEl17J1BMn5vFdD1mvCTfu8Tj2PLJv9NeIYh6BXXgcZp4vEVlflNAQABmEzYIUSF
+	 D7vNFYc/uu2phkmConQBPATjPEwJglcpyltqkGSXPB0L6JpRdzx9pSGw6nFSO/BJHp
+	 AUcZFfVZ3WuxjWF6uAOQKfT7H096WfE3gRXs8iUSyuUvbZeUAls+cu/T1ds8b/Rqpw
+	 Ps3/8BXzOHwdg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D159392653D;
+	Sat, 26 Dec 2026 23:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,22 +53,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: dsa: qca: ar9331: write MDIO_CTRL lower half
+ first
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179832660479.1069089.13750650508753314373.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 23:10:04 +0000
+References: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
+In-Reply-To: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
+To: Matt Place <matt.d.place@gmail.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, o.rempel@pengutronix.de, f.fainelli@gmail.com,
+ stable@vger.kernel.org
 
-On Fri, 18 Dec 2026 08:09:34 +0200 Tariq Toukan wrote:
-> mlx5e_ktls_add_rx() takes the RX queue of the socket from
-> sk_rx_queue_get(), and uses it to index priv->channels.c[] and to set
-> up the TIR of the offload. The resync paths later index
-> priv->channels.c[] with the same stored queue. The queue is never
-> checked against the current number of channels:
+Hello:
 
-This fix looks highly unusual, could you spare a paragraph and explain
-what the internal/device requirements are? I'm guessing the device
-requires us to use the channel on which the packets are flowing?
-This should be moot after a restart?
-Are you also blocking RSS indir table changes?
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Other than that sashiko's last comment seems legit.
+On Sat, 19 Dec 2026 21:37:02 -0500 you wrote:
+> From: Matt Place <matt.d.place@gmail.com>
+> 
+> Commit d1a58c013a58 ("net: dsa: qca: ar9331: reorder MDIO write
+> sequence") made ar9331_mdio_write() write the upper 16 bits of every
+> 32-bit register before the lower 16 bits. That is right for registers
+> with the trigger bit in the lower half, such as the forwarding database
+> ones it was written for.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] net: dsa: qca: ar9331: write MDIO_CTRL lower half first
+    https://git.kernel.org/netdev/net/c/1b08a02af4c2
+
+You are awesome, thank you!
 -- 
-pw-bot: cr
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
