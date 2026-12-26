@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252208;
-	b=5rM4P895dbDWA8eSVESSwyR6rqrLBaZkPqLFg6eDUQCvM/VuIp1JTnpCv6lKzFAfOhog
-	 69NxPLgZvWlX+4+W5L73QPwnAjJY9JjTGFemlstfsURgOqV6pckYEnT7bjB+h584lwNIO
-	 MTZggv/3AJF00W1xatL6tJYa6hlB30+jHbCTrC9rS8wkNJZ1ml7rT2h1BK1x0oiA6BX3d
-	 QTNKqYvJkQcvZ8SI5vmHlvfuOE79cxaEEA09A8PusnYZY93Y4RmJ5YjU6Rha7EphSjaR7
-	 BT85Ler2vFRbwRZHdvwsP8BZPmkAdazS241Cad79dPuEwBvzWy2GK4XBxT48I5BSSVA==
+	t=1798255574;
+	b=Y+1xLeWJhURBroij9JPYmbQeAKjftFirOcCvxOEtzQiU5AdfhFkaxe1iKUnPJxElz3dB
+	 YLzxTXkM3XFe9091+O7Uyh/ShVWer3SW4pEX7b+xxs2Br3OMbDBFwpLMaI0iZJChTBVFl
+	 IlE2AZV5MwWT/rcsqR+GWLZaewyjiOmf8Gz5vn9vC+wb728ar+u+dfpsIIvq+c3bkYfHT
+	 qg+RR+igSRbE7ba7IO1drFsdjFw9r8ArsOZMSEgqi9BW53kg0OLUk5KdZQTtckPCR1Jvo
+	 j/EAUTiShZ5izC/V5tKr0Z0YZJAMVz/2n15kXfka0uibad8kfpJURx+Ts8BG4/It/WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252208;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rSrWdO2IL+W0+h9VsZvLpbhC5MVW4jvlSf3soyqELl0=;
-	b=LxzdNnAq1cgTRUzmiDukuwalBbXPK6K2OMWm2I4ajrDSMAEXaUPMfTdmMI7tVKucN+qs
-	 XWAw+QmousCck+U6BIIkOCBL/TaMCjveAQuVwIqf8Sozuz7050k5Vfet58f23PGttLrE5
-	 W1JOUq6RmRtkl8uAViOqKQHD3ue9xc81DRftafH2i9g36N8wxr79j/xZjev83OamL6Cwm
-	 SeudzxuhN0YEcuKaON13NjXUTnW1BwQ7dHYRph8pV7JULDu5fpC4gClgPPX04D1gvbn/o
-	 ygfc+zzwm8C1GGnySVP0AXmrksp1Ucbi6u+YavBYwmmE5PCIwIKqgFseT2Jo78JAVeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255574;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+	b=T8qgo/iF1OQ1nSCo1qwbZjgsIxdESnDWxi6ZkV10+InyYq9vpa8whj/NvZghT6lokVDR
+	 jT2RA7Mscru85nVP0gKCGe+Fgz8+C9T1fMhEI37U0BZGajuVyIoArPJrtIuKsgIZYx9Ru
+	 ptpczNgnCypaCtdgK4JhVJCth2j8BfXT0s41PHgsxvuqszYbjZz5qBth3D04UqMoNe3hT
+	 q2TyCrEZ0ugq6mL+F3C5YDruYVxgy+e29gA6B7pk5JtALpWU/t0qBckMQBV0jf5HSgnPC
+	 N6pjmrBBpT/qhKwazC4wNnBQXfmTgRAluoZr8dp7SGQ7q1fHWEWMKTUTFA0k93bEUgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OavR/5WX";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U6uLrLxH;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6445606A324
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 02:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DFC606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 03:26:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DFC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OavR/5WX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99DA1F000D9;
-	Sat, 26 Dec 2026 02:30:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798252208;
-	bh=rSrWdO2IL+W0+h9VsZvLpbhC5MVW4jvlSf3soyqELl0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OavR/5WXtfk3Tq+24JwySGtTYuwlMPaXHKT25KTb0hDG5Hj6lzlJ7iqnYhBMp07iY
-	 /FD+xJ9BH/MzKhyZtz2mrFyr60Jjqf6FmRlSHIDVICPbqj4XGbFm+7Gb/0e9hB8Gx2
-	 YX9XYZ5jk54x1olHy3lBLYRRnlmVeWYPv5qXbyCBTXjlgwjRXlC10eNDNhf6jy2p0M
-	 gdQ7rRHejj634iadjygzrL7doDCvbwDBILsP3EEpV1aPZRkDNwSKhL+83Npc68kitw
-	 rXHzeujBqhbt3QEy5JmhB2DwGi6dE1IP2B3w37pez4QMYP4Z512kYi3Rml7x3FYOiu
-	 jfqff1Oy3YpVQ==
-Subject: Re: [PATCH net v2 6/6] selftests: net: test failed encap changelink
- does not alter state
-From: netdev-bot+sashiko@kernel.org
-To: yuehaibing@huawei.com
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, tom@herbertland.com,
- netdev@vger.kernel.org, kuniyu@google.com
-Date: Sat, 26 Dec 2026 02:30:07 +0000
-Message-ID: <179825220724.179043.18044782990893064755@kernel.org>
-In-Reply-To: <20261222021017.2722096-7-yuehaibing@huawei.com>
-References: <20261222021017.2722096-7-yuehaibing@huawei.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U6uLrLxH
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f79ad9e321so19618145ad.1
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 19:26:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798255573; x=1798860373; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+        b=U6uLrLxHLjlqwL+BjMIwtjQCaCglxHWsHvTGaZnwSE0yHbAlWOjj1TAV9dnSvfFsJJ
+         mR0cjSQnTFsdnhhXRfbfWyORH+QZ9xqnDktbYto6vQyXqT4cbMfbd8BpS/ET2lCH+hsK
+         rYQROIAF0MOLzRLuufCtZb92pDfBVNHOLwf5E2Yyp7h4610ay558WgfAT7g13P0uAMPL
+         IR3afvJbx5jQw16i65hp1iaiIEuiX5Yx+AGFXZz1TrYcoGIINgoj4Oneq3lGdAf/VFZG
+         peP6a/Ypai5mbJstNR+5tFVJ/sNE2GtpJNosFoXX3Es7jW+yVQem/w4I7ss7RA+2x25D
+         /y6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798255573; x=1798860373;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
+        b=H4kgWlJQXV+Upn/3Th7T0RcedfdUv46aUpdAVe+a9v9GDhYm+rHpjHRIN4bnZKpR1w
+         GuzSh6WqlJ4z4/LdjnFHCN3XgRn/G7TO1/TND6fBhHofWqDzDp1IU6CZ7iBQgdidwybu
+         1enOLUGzVEcX+5sF2q4bQ0pxJ4wYxerpK9wPSI2andO0bEPJajZeO9KON2+r2j+MKa/o
+         NxNR7vRME3KMC1LAacrTSDL8Ak1gIX99UWnnF8bo6pbhfXZOwStbdDBKQXnXJt/eZqYm
+         BNea1OQtqH0uD5Na6mgBZTKy3nla2r9CMhXDu2nBdpIpsPDHmq0rPw5NFCHIix/zR5nW
+         U1mQ==
+X-Forwarded-Encrypted: i=1; AL+hErEpi3THC7Ino8wuiXFtZesFCy3x++rSKSxl2u5qHapXI4rZHNM3cp02+tRrPo2fGZ2j7AUIULQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvtXfXtjT2ThwwSAFPAaabJjDLstBxuoq8ZeVS24Yn2Z5Q2xhQ
+	88tWI9LTvPvp2g2as08ljClgNZV2hbYhz0CYniQvLThEb+QBqLLf/3YR
+X-Gm-Gg: AZFdTZdaTjs/5m+NFnXXMhY/c92SKXWzv/ZojNuquhWM2jpIvrSye495Or560DzF1cR
+	khqChpiXOmiTZ6aQDicOaKAtv4v9AqhPwOaG6pjTwvc6qc7utR8TlNwTJLBeuS0Ny8nhpucuS0m
+	Wdutj4UAAw/ycIkPJscc97kVnow3NtQS+hIX2pM4xP2y515QhikhTJxBWOYdOJwLuDAk7Ey4ZUj
+	Y6gfo+KQB8kwENTQeMm0wouW0dJFgp7Pd9hXdgfxb2x7aLBBo7NkD/W8jbc6btun9YflRzeYye0
+	tp8ZOHmj6oTciAUq2M9BSGMtWpTpEAm7i3aJr7d1VZIVm98n5RVJynCHCstVsfUwq/GJ1GH2Cqv
+	Axv2/l0Iad/FAGeeIR8K7H6/p0cUCivzyUpnRU7RHurwCiMCdBtOzOqHUWWhzjisPJydduA2L8w
+	yeLRCIwEipGYNe8Sn+jy6RCKwcnIC8bw7FQe7Fkx1VT8WapNha8VfKgpxvdtXZLGc8SPKZGVHhS
+	awD9seGegu7Y4QllTRV9GAT6a4c7EnUL+0hbRW6VIC6iQhQl/FnxS05vh6W5hUkByZTSl/BeraX
+	qbxBYNe/WdsqdxLwnd/tUes97v/DScKAO41hvjE6eU59j6Ko/8nSj+TmkSqWAP9QkLRU56gHojP
+	t/HmPhlPdYBKsH5Zs47o7t/7Wd/mww/+ZDQ==
+X-Received: by 2002:a17:902:f550:b0:2f7:1c9f:1318 with SMTP id d9443c01a7336-2f77210de00mr128502215ad.16.1798255573242;
+        Fri, 25 Dec 2026 19:26:13 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7882f4b09sm69666125ad.33.2026.12.25.19.26.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 19:26:12 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Willem de Bruijn <willemb@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Gal Pressman <gal@nvidia.com>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Phan Son <sonunix@gmail.com>,
+	kernel-team@meta.com,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	regressions@lists.linux.dev,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+Date: Sat, 26 Dec 2026 08:56:03 +0530
+Message-ID: <20261226032603.36997-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,734 +111,168 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issue(s) to consider.
+UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
+wrong checksum and get dropped. The reporter sees this with QUIC from a
+VM on a host with an ixgbe NIC.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 6
+The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
+to cover the whole skb, like for TCP. Since the commits below it only
+covers one segment. Intel NICs and fbnic then send a wrong inner
+checksum. For NICs that calculate that one themselves, the outer
+checksum is wrong.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Cover the whole skb again, and use skb->len for the old length, since
+uh->len can be the length of one segment. This also fixes nested
+tunnels, and packets over 64K.
 
-- [Medium] The new selftest always fails because of its ip6gretap "locate
-  conflict" case.
-- [Medium] run_case() in tools/testing/selftests/net/tunnel_encap.sh
-  never checks that the captured encap state is non-empty.
-- [Low] selftests: net: missing recv() length check reads uninitialized
-  resp buffer
-- [Low] selftests: net: unaligned char buffers cast to struct nlmsghdr in
-  tunnel_encap
-- [Low] selftests: net: tunnel_encap.sh masks partial skips and bypasses
-  lib.sh helpers
-- [Low] selftests: net: tunnel_encap.sh modprobes nonexistent ip6_tnl
-  module
-- [Low] selftests: net: read_ifindex() hand-rolls sysfs instead of
-  if_nametoindex()
-- [Low] selftests: net: unchecked addattr_l() and snprintf() allow OOB
-  write in helper
+Only GSO_PARTIAL needs uh->len to be one segment, so go back to the full
+length for other GSO skbs. mpnic relies on the changed checksum, so
+adjust it too.
 
---
+Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
+Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
+Reported-by: Phan Son <sonunix@gmail.com>
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+---
 
-selftests: net: test failed encap changelink does not alter state
+Notes:
+    v2:
+    - Always use skb->len for the old length, as suggested by Gal. This fixes
+      nested tunnels.
+    - Only set uh->len to one segment with GSO_PARTIAL. v1 broke the checksums
+      of packets that are split because of their frag_list and then segmented
+      again in software. Found by Sashiko.
+    - Use 32 bit lengths for the checksum, for packets over 64K. Found by
+      Sashiko.
+    
+    v1: https://lore.kernel.org/netdev/20261224105826.501365-1-danishkhateeb03@gmail.com/
+    
+    Gal: I didn't mean nested tunnels in the v1 notes, but VXLAN packets that
+    a device passes on after GSO_PARTIAL, and that are then segmented again in
+    software. Their outer checksum is still wrong, with and without this
+    patch. I only saw that with a test driver.
+    
+    Son: Thanks for testing v1. The code has changed, so I didn't add your
+    Tested-by. Could you test this version too?
+    
+    Tested with KASAN and igb in QEMU, changed to segment like the 82576
+    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each:
+    - VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns over
+      VXLAN: all arrive, also when the NIC ignores the inner checksum from the
+      driver.
+    - VXLAN in VXLAN over veth, with tx-gso-partial on: 120 arrive before, all
+      after.
+    TCP over VXLAN and plain UDP still work, and udpgso.sh passes.
+    
+    The inner checksum that the TSO functions of ixgbe, i40e, ice, fbnic and
+    mpnic prepare is correct in all five. I tested the frag_list and over 64K
+    cases with skbs built in a test module.
+    
+    The mpnic part is only needed since its UDP segmentation offload was
+    added (6617d7ba6ea8), so stable kernels don't need it.
+    
+    An LLM was used to help with this patch.
 
-This adds a regression test. It creates ip6tnl, ipip, sit, gre, gretap,
-erspan, ip6gre and ip6gretap tunnels with FOU encapsulation, then uses a
-small rtnetlink helper to send changelink requests that should fail. After
-each failed request it checks that the encapsulation and MTU of the live
-tunnel have not changed.
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++---
+ net/ipv4/udp_offload.c                       | 23 +++++++++++++++-----
+ 2 files changed, 21 insertions(+), 9 deletions(-)
 
-> diff --git a/tools/testing/selftests/net/tunnel_encap.sh b/tools/testing/selftests/net/tunnel_encap.sh
-> new file mode 100755
-> index 0000000000000..2fe6c339b1bf1
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/tunnel_encap.sh
-> @@ -0,0 +1,204 @@
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+index c5b606e39090..b3ec16421b80 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
+ 	struct skb_shared_info *shinfo;
+ 	unsigned int l4len, hdrlen;
+ 	unsigned char *l4hdr;
++	__be16 payload_len;
+ 
+ 	if (skb_cow_head(skb, 0))
+ 		return true;
+ 
+ 	shinfo = skb_shinfo(skb);
+ 	l4hdr = skb_checksum_start(skb);
++	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
+ 
+ 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
+ 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
+-		__be16 payload_len;
+ 
+ 		l4len = __tcp_hdrlen(tcph);
+-		payload_len = cpu_to_be16(skb->len -
+-					  skb_checksum_start_offset(skb));
+ 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
+ 	} else {
+ 		struct udphdr *udph = (struct udphdr *)l4hdr;
+ 
+ 		l4len = sizeof(*udph);
+-		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
++		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+ 	}
+ 
+ 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..efd69bf2836a 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -485,8 +485,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	unsigned int sum_truesize = 0;
+ 	struct sk_buff *segs, *seg;
+ 	struct udphdr *uh;
+-	unsigned int mss;
++	unsigned int mss, len;
+ 	bool copy_dtor;
++	__wsum partial;
+ 	__sum16 check;
+ 	int ret = 0;
+ 	u16 newlen;
+@@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 						  ip_hdr(gso_skb)->daddr, 0);
+ 	}
+ 
++	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
++	 * the length of one segment.
++	 */
++	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
++			   (__force __wsum)htonl(gso_skb->len));
++
+ 	skb_pull(gso_skb, sizeof(*uh));
+ 
+ 	/* clear destructor to avoid skb_segment assigning it to tail */
+@@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 
+ 	/* compute checksum adjustment based on old length versus new */
+ 	newlen = sizeof(*uh) + mss;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	if (skb_is_gso(segs))
++		mss *= skb_shinfo(segs)->gso_segs;
++	len = sizeof(*uh) + mss;
++	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
++		newlen = len;
++	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+ 
+ 	for (;;) {
+ 		if (copy_dtor) {
+@@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+ 	 * segment may not be full MSS, account for that in the checksum
+ 	 */
+-	if (!skb_is_gso(seg))
+-		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
++	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
++		newlen = len;
++	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+ 
+ 	udp_set_len_short(uh, newlen);
+ 	uh->check = check;
 
-[ ... ]
-
-> +encap_state()
-> +{
-> +	$NSEXE ip -d link show dev t0 2>/dev/null |
-> +		sed -n 's/.*\(encap [a-z]* encap-sport [^ ]* encap-dport [^ ]*\).*/\1/p'
-> +}
-
-[ ... ]
-
-> +	before=$(encap_state)
-> +	mtu_before=$(tunnel_mtu)
-> +	out=$($NSEXE "$net_dir/tunnel_encap" t0 "$kind" "$@" 2>&1)
-> +	rc=$?
-> +	after=$(encap_state)
-> +	mtu_after=$(tunnel_mtu)
-> +
-> +	if [ $rc -eq 0 ] || ! echo "$out" | grep -q -- "$expect"; then
-> +		echo "FAIL: $kind: $name: unexpected result rc=$rc: $out"
-> +		RET=1
-> +		return
-> +	fi
-> +	if [ "$before" != "$after" ]; then
-
-[Severity: Low]
-Does a partial skip get reported anywhere other than in this echo?
-
-When setup_tunnels() fails, run_case() prints SKIP and returns without
-recording it. The end of the script only exits with $ksft_skip when ran
-is 0, meaning every case was skipped. If the IPv4 cases run and pass but
-fou6 or the IPv6 tunnel modules are missing, RET stays 0 and the script
-prints the final PASS line and exits 0. The kselftest runner then sees a
-full pass although the ip6tnl, ip6gre and ip6gretap cases never ran.
-
-The script already sources lib.sh, which has log_test(),
-log_test_skip() and EXIT_STATUS for this. ksft_exit_status_merge() ranks
-skip above pass, so a partial skip would show up in the exit code.
-
-Could run_case() set RET for each case, report through log_test() and
-log_test_skip(), and have the script end with exit $EXIT_STATUS? That
-would also remove the need for the ran counter and the open-coded
-PASS/FAIL output.
-
-[Severity: Medium]
-Can this comparison pass without checking anything?
-
-encap_state() prints only what the sed pattern matches. If the ip -d link
-output does not match, it prints nothing. setup_tunnels() only checks the
-exit status of "ip link add ... encap fou ...", and run_case() never checks
-that before is non-empty. If the pattern misses, before and after are both
-empty and this check passes.
-
-The iproute2 print format could cause this. If tnl_print_encap() prints a
-non-zero sport as "encap-sport %u" with no trailing space, the output would
-read "encap-sport 4444encap-dport 5555" and the pattern would not match. I
-could not confirm this from the kernel tree.
-
-The ip6tnl "invalid encap type" case is affected the most. The bug it
-targets clears the encap in ip6_tnl_encap_setup() but leaves hlen, and so
-the MTU, unchanged. The result is after='' with the same MTU. If before was
-also empty, the case would report PASS on an unfixed kernel.
-
-Could the case fail or skip when before is empty, for example with a
-[ -n "$before" ] check right after it is captured?
-
-> +		echo "FAIL: $kind: $name: encapsulation changed: " \
-> +		     "'${before:-none}' -> '${after:-none}'"
-> +		RET=1
-> +		return
-> +	fi
-
-[ ... ]
-
-> +# ip6gretap: same as above for the L2 variant.
-> +run_case ip6gretap "locate conflict" "-17" 1 6666 2001:db8::3 2001:db8::4
-
-[Severity: Medium]
-Can this case ever get -EEXIST on the current kernel?
-
-ip6gretap changelink goes through ip6gre_changelink() ->
-ip6gre_changelink_common() -> ip6gre_tunnel_locate(net, p_p, 0).
-ip6gre_tunnel_locate() hardcodes the device type:
-
-net/ipv6/ip6_gre.c:ip6gre_tunnel_locate() {
-    ...
-	t = ip6gre_tunnel_find(net, parms, ARPHRD_IP6GRE);
-    ...
-}
-
-ip6gre_tunnel_find() only returns a tunnel whose type matches:
-
-		    link == t->parms.link &&
-		    type == t->dev->type)
-			break;
-
-ip6gretap devices are set up through ip6gre_tap_setup() -> ether_setup(),
-so their dev->type is ARPHRD_ETHER. t1 is never found, and this branch in
-ip6gre_changelink_common() is skipped:
-
-	t = ip6gre_tunnel_locate(net, p_p, 0);
-
-	if (t) {
-		if (t->dev != dev)
-			return ERR_PTR(-EEXIST);
-	} else {
-		t = nt;
-	}
-
-The kernel then applies the encap (dport 6666) and t1's addresses to t0,
-and the changelink returns 0. The helper gets an ACK with error 0 and exits
-0. run_case() takes the [ $rc -eq 0 ] branch, prints "FAIL: ip6gretap:
-locate conflict: unexpected result rc=0" and sets RET=1.
-
-Wouldn't that make tunnel_encap.sh exit non-zero on every run? The ip6gre
-(L3) case passes because those devices do have type ARPHRD_IP6GRE.
-
-The missing conflict check for ip6gretap is a pre-existing kernel issue and
-was not introduced by this patch. Because of it, changelink can leave two
-ip6gretap tunnels with identical parameters. The earlier patch "ip6_gre:
-apply encap after validating changelink" relies on this check for
-ip6gretap, but the check never fires there.
-
-Should this case be dropped or changed? Or should ip6gre_tunnel_locate() be
-fixed first so ip6gretap lookups use the correct device type?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/tunnel_encap.c b/tools/testing/selftests/net/tunnel_encap.c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/tunnel_encap.c
-> @@ -0,0 +1,254 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Send a tunnel changelink request with the given encap type/port and
-> + * tunnel parameters.
-> + *
-> + * Usage: tunnel_encap <dev> <kind> <encap_type> <dport> <local|-> \
-> + *                     <remote|-> [collect_md]
-> + *
-> + * kind is one of ip6tnl, ipip, sit, gre, gretap, erspan, ip6gre or
-> + * ip6gretap.  Used to verify that a failed changelink does not modify the
-> + * tunnel.
-> + */
-> +#include <arpa/inet.h>
-> +#include <errno.h>
-> +#include <linux/if_link.h>
-> +#include <linux/if_tunnel.h>
-> +#include <linux/netlink.h>
-> +#include <linux/rtnetlink.h>
-> +#include <stdint.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <sys/socket.h>
-> +#include <unistd.h>
-> +
-> +static int addattr_l(struct nlmsghdr *n, int maxlen, int type,
-> +		     const void *data, int alen)
-> +{
-> +	int len = RTA_LENGTH(alen);
-> +	struct rtattr *rta;
-> +
-> +	if (NLMSG_ALIGN(n->nlmsg_len) + RTA_ALIGN(len) > (unsigned int)maxlen)
-> +		return -1;
-> +	rta = (struct rtattr *)((char *)n + NLMSG_ALIGN(n->nlmsg_len));
-> +	rta->rta_type = type;
-> +	rta->rta_len = len;
-> +	if (alen)
-> +		memcpy(RTA_DATA(rta), data, alen);
-> +	n->nlmsg_len = NLMSG_ALIGN(n->nlmsg_len) + RTA_ALIGN(len);
-> +	return 0;
-> +}
-> +
-> +static struct rtattr *addattr_nest(struct nlmsghdr *n, int maxlen, int type)
-> +{
-> +	struct rtattr *nest = (struct rtattr *)((char *)n +
-> +						NLMSG_ALIGN(n->nlmsg_len));
-> +
-> +	addattr_l(n, maxlen, type, NULL, 0);
-> +	return nest;
-> +}
-> +
-> +static void addattr_nest_end(struct nlmsghdr *n, struct rtattr *nest)
-> +{
-> +	nest->rta_len = (char *)n + NLMSG_ALIGN(n->nlmsg_len) - (char *)nest;
-> +}
-> +
-> +static unsigned int read_ifindex(const char *name)
-> +{
-> +	char path[256], buf[32];
-> +	unsigned int idx = 0;
-> +	FILE *f;
-> +
-> +	snprintf(path, sizeof(path), "/sys/class/net/%s/ifindex", name);
-> +	f = fopen(path, "r");
-> +	if (!f)
-> +		return 0;
-> +	if (fgets(buf, sizeof(buf), f))
-> +		idx = (unsigned int)strtoul(buf, NULL, 10);
-> +	fclose(f);
-> +	return idx;
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +	char req[4096], resp[4096];
-
-[Severity: Low]
-What happens here if addattr_l() fails?
-
-addattr_l() returns -1 when the attribute does not fit, but
-addattr_nest() ignores that and returns the nest pointer anyway. If the
-message already fills req[], that pointer is req + sizeof(req), and
-addattr_nest_end() later writes nest->rta_len two bytes past the end of
-the buffer. The addattr_l() calls in main() do not check the return
-value either.
-
-This can be reached from the command line because the length of argv[1]
-is never limited. The snprintf() in read_ifindex() silently truncates
-the path to 256 bytes, so an oversized argument can be crafted to still
-resolve to a valid ifindex file. A 4059-byte name of that kind makes the
-IFLA_IFNAME attribute fill req[] exactly, and both nests then start out
-of bounds.
-
-tunnel_encap.sh only ever passes "t0", so the test itself does not
-trigger this. It is still a stack overwrite in the helper that is easy
-to avoid. Could main() reject names of IFNAMSIZ or longer, and could the
-addattr helpers exit with an error when the buffer is full rather than
-leaving it to callers to notice?
-
-[Severity: Low]
-Can this use if_nametoindex() from <net/if.h> instead?
-
-read_ifindex() opens /sys/class/net/<name>/ifindex and parses it by
-hand. That gives the right answer only if /sys is mounted for the
-current network namespace. "ip netns exec" remounts it, so
-tunnel_encap.sh works, but running the helper under "unshare -n" or
-"nsenter -n" without a matching /sys would fail the lookup, or return
-the index of a device with the same name in another namespace.
-
-if_nametoindex() asks the kernel directly in the caller's network
-namespace and has no such dependency. Other helpers in this directory
-already use it, for example ipsec.c, tap.c, psock_snd.c and
-txring_overwrite.c. It would also let you drop this function entirely.
-
-[Severity: Low]
-Are these buffers guaranteed to be aligned for struct nlmsghdr?
-
-req[] and resp[] are plain char arrays, so C only guarantees them 1-byte
-alignment. main() casts them to struct nlmsghdr *, and through
-NLMSG_DATA() to struct ifinfomsg * and struct nlmsgerr *. All of these
-have 4-byte members and expect NLMSG_ALIGNTO alignment.
-
-Most compilers will place arrays of this size on a suitable boundary,
-but nothing requires it. If one ends up misaligned, the helper can take
-a SIGBUS on strict-alignment architectures such as sparc64, and UBSan
-builds would report the accesses.
-
-Could both buffers be declared with
-__attribute__((aligned(NLMSG_ALIGNTO))), or be wrapped in a union or
-struct that contains a struct nlmsghdr?
-
-> +	struct sockaddr_nl sa = { .nl_family = AF_NETLINK };
-> +	struct nlmsghdr *nlh = (struct nlmsghdr *)req;
-> +	struct ifinfomsg *ifi;
-> +	struct rtattr *li, *data;
-> +	struct in6_addr laddr6, raddr6;
-> +	struct in_addr laddr4, raddr4;
-> +	int encap_type_attr, encap_dport_attr;
-> +	int local_attr, remote_attr, collect_md_attr;
-> +	__be16 dport;
-> +	int have_local, have_remote, collect_md, is_v6, is_gre;
-> +	struct iovec iov;
-> +	struct msghdr msg;
-> +	const char *kind;
-> +	unsigned int idx;
-> +	uint16_t type;
-> +	ssize_t len;
-> +	int fd;
-> +
-> +	if (argc < 7) {
-> +		fprintf(stderr,
-> +			"usage: %s <dev> <kind> <encap_type> <dport> <local|-> <remote|-> [collect_md]\n",
-> +			argv[0]);
-> +		return 2;
-> +	}
-> +	kind = argv[2];
-> +	is_gre = !strcmp(kind, "gre") || !strcmp(kind, "gretap") ||
-> +		 !strcmp(kind, "erspan") || !strcmp(kind, "ip6gre") ||
-> +		 !strcmp(kind, "ip6gretap");
-> +	if (strcmp(kind, "ip6tnl") && strcmp(kind, "ipip") &&
-> +	    strcmp(kind, "sit") && !is_gre) {
-> +		fprintf(stderr, "unsupported tunnel kind: %s\n", kind);
-> +		return 2;
-> +	}
-> +	is_v6 = !strcmp(kind, "ip6tnl") || !strcmp(kind, "ip6gre") ||
-> +		!strcmp(kind, "ip6gretap");
-> +
-> +	if (is_gre) {
-> +		encap_type_attr = IFLA_GRE_ENCAP_TYPE;
-> +		encap_dport_attr = IFLA_GRE_ENCAP_DPORT;
-> +		local_attr = IFLA_GRE_LOCAL;
-> +		remote_attr = IFLA_GRE_REMOTE;
-> +		collect_md_attr = IFLA_GRE_COLLECT_METADATA;
-> +	} else {
-> +		encap_type_attr = IFLA_IPTUN_ENCAP_TYPE;
-> +		encap_dport_attr = IFLA_IPTUN_ENCAP_DPORT;
-> +		local_attr = IFLA_IPTUN_LOCAL;
-> +		remote_attr = IFLA_IPTUN_REMOTE;
-> +		collect_md_attr = IFLA_IPTUN_COLLECT_METADATA;
-> +	}
-> +	idx = read_ifindex(argv[1]);
-> +	if (!idx) {
-> +		fprintf(stderr, "no such device: %s\n", argv[1]);
-> +		return 2;
-> +	}
-> +	type = (uint16_t)strtoul(argv[3], NULL, 0);
-> +	dport = htons((uint16_t)strtoul(argv[4], NULL, 0));
-> +	have_local = strcmp(argv[5], "-") != 0;
-> +	have_remote = strcmp(argv[6], "-") != 0;
-> +	collect_md = argc > 7 && !strcmp(argv[7], "collect_md");
-> +
-> +	if (have_local) {
-> +		if (is_v6) {
-> +			if (inet_pton(AF_INET6, argv[5], &laddr6) != 1) {
-> +				fprintf(stderr, "bad local address: %s\n",
-> +					argv[5]);
-> +				return 2;
-> +			}
-> +		} else if (inet_pton(AF_INET, argv[5], &laddr4) != 1) {
-> +			fprintf(stderr, "bad local address: %s\n", argv[5]);
-> +			return 2;
-> +		}
-> +	}
-> +	if (have_remote) {
-> +		if (is_v6) {
-> +			if (inet_pton(AF_INET6, argv[6], &raddr6) != 1) {
-> +				fprintf(stderr, "bad remote address: %s\n",
-> +					argv[6]);
-> +				return 2;
-> +			}
-> +		} else if (inet_pton(AF_INET, argv[6], &raddr4) != 1) {
-> +			fprintf(stderr, "bad remote address: %s\n", argv[6]);
-> +			return 2;
-> +		}
-> +	}
-> +
-> +	memset(req, 0, sizeof(req));
-> +	nlh->nlmsg_len = NLMSG_LENGTH(sizeof(*ifi));
-> +	nlh->nlmsg_type = RTM_NEWLINK;
-> +	nlh->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
-> +	nlh->nlmsg_seq = 1;
-> +
-> +	ifi = NLMSG_DATA(nlh);
-> +	ifi->ifi_family = AF_UNSPEC;
-> +	ifi->ifi_index = idx;
-> +
-> +	addattr_l(nlh, sizeof(req), IFLA_IFNAME, argv[1], strlen(argv[1]) + 1);
-> +	li = addattr_nest(nlh, sizeof(req), IFLA_LINKINFO);
-> +	addattr_l(nlh, sizeof(req), IFLA_INFO_KIND, kind, strlen(kind) + 1);
-> +	data = addattr_nest(nlh, sizeof(req), IFLA_INFO_DATA);
-> +	addattr_l(nlh, sizeof(req), encap_type_attr, &type, sizeof(type));
-> +	addattr_l(nlh, sizeof(req), encap_dport_attr, &dport, sizeof(dport));
-> +	if (have_local) {
-> +		if (is_v6)
-> +			addattr_l(nlh, sizeof(req), local_attr, &laddr6,
-> +				  sizeof(laddr6));
-> +		else
-> +			addattr_l(nlh, sizeof(req), local_attr, &laddr4,
-> +				  sizeof(laddr4));
-> +	}
-> +	if (have_remote) {
-> +		if (is_v6)
-> +			addattr_l(nlh, sizeof(req), remote_attr, &raddr6,
-> +				  sizeof(raddr6));
-> +		else
-> +			addattr_l(nlh, sizeof(req), remote_attr, &raddr4,
-> +				  sizeof(raddr4));
-> +	}
-> +	if (!strcmp(kind, "erspan")) {
-> +		__be16 gre_flags = GRE_SEQ | GRE_KEY;
-> +		__be32 gre_key = htonl(102);
-> +
-> +		addattr_l(nlh, sizeof(req), IFLA_GRE_IFLAGS, &gre_flags,
-> +			  sizeof(gre_flags));
-> +		addattr_l(nlh, sizeof(req), IFLA_GRE_OFLAGS, &gre_flags,
-> +			  sizeof(gre_flags));
-> +		addattr_l(nlh, sizeof(req), IFLA_GRE_IKEY, &gre_key,
-> +			  sizeof(gre_key));
-> +		addattr_l(nlh, sizeof(req), IFLA_GRE_OKEY, &gre_key,
-> +			  sizeof(gre_key));
-> +	}
-> +	if (collect_md)
-> +		addattr_l(nlh, sizeof(req), collect_md_attr, NULL, 0);
-> +	addattr_nest_end(nlh, data);
-> +	addattr_nest_end(nlh, li);
-> +
-> +	fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
-> +	if (fd < 0) {
-> +		perror("socket");
-> +		return 2;
-> +	}
-> +	if (bind(fd, (struct sockaddr *)&sa, sizeof(sa)) < 0) {
-> +		perror("bind");
-> +		return 2;
-> +	}
-> +
-> +	memset(&iov, 0, sizeof(iov));
-> +	iov.iov_base = nlh;
-> +	iov.iov_len = nlh->nlmsg_len;
-> +	memset(&msg, 0, sizeof(msg));
-> +	msg.msg_name = &sa;
-> +	msg.msg_namelen = sizeof(sa);
-> +	msg.msg_iov = &iov;
-> +	msg.msg_iovlen = 1;
-> +
-> +	if (sendmsg(fd, &msg, 0) < 0) {
-> +		perror("sendmsg");
-> +		return 2;
-> +	}
-> +	len = recv(fd, resp, sizeof(resp), 0);
-> +	if (len < 0) {
-> +		perror("recv");
-> +		return 2;
-> +	}
-> +
-> +	{
-> +		struct nlmsghdr *r = (struct nlmsghdr *)resp;
-> +		struct nlmsgerr *e = NLMSG_DATA(r);
-> +
-> +		if (r->nlmsg_type == NLMSG_ERROR) {
-> +			fprintf(stderr, "netlink error: %d (%s)\n", e->error,
-> +				e->error ? strerror(-e->error) : "ack");
-> +			return e->error ? 1 : 0;
-> +		}
-> +	}
-> +
-> +	fprintf(stderr, "unexpected reply type %d\n",
-> +		((struct nlmsghdr *)resp)->nlmsg_type);
-> +	return 1;
-> +}
-
-[Severity: Low]
-Should the length returned by recv() be checked before the reply is
-parsed?
-
-main() only handles len < 0. It then reads r->nlmsg_type and, for
-NLMSG_ERROR, e->error, without checking that len covers a struct
-nlmsghdr or the struct nlmsgerr behind it. resp[] is not initialized
-either, unlike req[], which is cleared with memset().
-
-If recv() returned 0 or a short message, the helper would interpret
-stale stack bytes as the reply. The printed error, the strerror()
-argument and the exit status would then all be meaningless, and
-run_case() decides pass or fail from exactly that output.
-
-The kernel normally sends a complete NLMSG_ERROR for this request, so
-this is unlikely to be hit in practice. Still, a check that len is at
-least NLMSG_LENGTH(sizeof(*e)) before e->error is used, plus NLMSG_OK()
-for the header, would turn a bad reply into a clear failure.
-
-[ ... ]
-
-> @@ -0,0 +1,204 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +#
-> +# A failed tunnel encap changelink must not modify the live tunnel.
-> +#
-> +# Covered failure paths:
-> +#  1. ip6_tnl_encap_setup() must not clear the encapsulation when the
-> +#     requested encap type is invalid (not registered).
-> +#  2. ip6_tnl_changelink(), ipip_changelink(), ipip6_changelink(),
-> +#     ipgre_changelink(), erspan_changelink() and ip6gre_changelink()
-> +#     must validate the new parameters before applying the encapsulation.
-> +#
-> +# In every case the failed request must leave the encapsulation and MTU of
-> +# the live tunnel unchanged.
-> +
-> +source lib.sh
-> +
-> +RET=0
-> +ns=""
-> +ran=0
-> +
-> +cleanup()
-> +{
-> +	cleanup_ns "$ns"
-> +}
-> +
-> +trap cleanup EXIT
-> +
-> +# FOU encapsulation is provided by the fou and fou6 modules.
-> +for m in fou fou6 ip_gre ipip ip6_gre sit ip6_tnl; do
-> +	command -v modprobe >/dev/null 2>&1 && modprobe -q "$m" 2>/dev/null
-> +done
-> +
-> +if ! setup_ns ns; then
-> +	exit $ksft_skip
-> +fi
-> +NSEXE="ip netns exec $ns"
-> +
-> +encap_state()
-> +{
-> +	$NSEXE ip -d link show dev t0 2>/dev/null |
-> +		sed -n 's/.*\(encap [a-z]* encap-sport [^ ]* encap-dport [^ ]*\).*/\1/p'
-> +}
-> +
-> +tunnel_mtu()
-> +{
-> +	$NSEXE ip -o link show dev t0 2>/dev/null |
-> +		sed -n 's/.* mtu \([0-9]*\).*/\1/p'
-> +}
-> +
-> +# setup_tunnels <kind>
-> +#
-> +# Create t0 with FOU encapsulation and t1 without it.  t1 uses different
-> +# addresses so that a changelink of t0 with t1's parameters conflicts.
-> +setup_tunnels()
-> +{
-> +	local kind=$1 l r al ar
-> +	local extra=()
-> +
-> +	case $kind in
-> +	ip6tnl)
-> +		l=2001:db8::1
-> +		r=2001:db8::2
-> +		al=2001:db8::3
-> +		ar=2001:db8::4
-> +		extra=(mode ip6ip6)
-> +		;;
-> +	ip6gre|ip6gretap)
-> +		l=2001:db8::1
-> +		r=2001:db8::2
-> +		al=2001:db8::3
-> +		ar=2001:db8::4
-> +		;;
-> +	gre|gretap)
-> +		l=192.0.2.1
-> +		r=192.0.2.2
-> +		al=192.0.2.3
-> +		ar=192.0.2.4
-> +		;;
-> +	erspan)
-> +		l=192.0.2.1
-> +		r=192.0.2.2
-> +		al=192.0.2.3
-> +		ar=192.0.2.4
-> +		extra=(seq key 102 erspan_ver 1 erspan 488)
-> +		;;
-> +	ipip|sit)
-> +		l=192.0.2.1
-> +		r=192.0.2.2
-> +		al=192.0.2.3
-> +		ar=192.0.2.4
-> +		;;
-> +	*)
-> +		return 1
-> +		;;
-> +	esac
-> +
-> +	$NSEXE ip link del t0 2>/dev/null
-> +	$NSEXE ip link del t1 2>/dev/null
-> +	$NSEXE ip link add dev t0 type "$kind" "${extra[@]}" \
-> +		local "$l" remote "$r" \
-> +		encap fou encap-sport 4444 encap-dport 5555 || return 1
-> +	$NSEXE ip link add dev t1 type "$kind" "${extra[@]}" \
-> +		local "$al" remote "$ar" || return 1
-> +	return 0
-> +}
-> +
-> +# run_case <kind> <name> <expected error> <helper args...>
-> +run_case()
-> +{
-> +	local kind=$1 name=$2 expect=$3 before after mtu_before mtu_after out rc
-> +
-> +	shift 3
-> +	if ! setup_tunnels "$kind"; then
-> +		echo "SKIP: $kind: $name (tunnel or FOU encapsulation unavailable)"
-> +		return
-> +	fi
-> +	ran=$((ran + 1))
-> +
-> +	before=$(encap_state)
-> +	mtu_before=$(tunnel_mtu)
-> +	out=$($NSEXE "$net_dir/tunnel_encap" t0 "$kind" "$@" 2>&1)
-> +	rc=$?
-> +	after=$(encap_state)
-> +	mtu_after=$(tunnel_mtu)
-> +
-> +	if [ $rc -eq 0 ] || ! echo "$out" | grep -q -- "$expect"; then
-> +		echo "FAIL: $kind: $name: unexpected result rc=$rc: $out"
-> +		RET=1
-> +		return
-> +	fi
-> +	if [ "$before" != "$after" ]; then
-> +		echo "FAIL: $kind: $name: encapsulation changed: " \
-> +		     "'${before:-none}' -> '${after:-none}'"
-> +		RET=1
-> +		return
-> +	fi
-> +	if [ -n "$mtu_before" ] && [ "$mtu_before" != "$mtu_after" ]; then
-> +		echo "FAIL: $kind: $name: MTU changed: $mtu_before -> $mtu_after"
-> +		RET=1
-> +		return
-> +	fi
-> +	echo "PASS: $kind: $name"
-> +}
-> +
-> +# ip6tnl: ip6_tnl_encap_setup() must reject an unsupported encap type
-> +# without clearing the current encapsulation.
-> +run_case ip6tnl "invalid encap type" "-22" 99 5555 2001:db8::1 2001:db8::2
-> +
-> +# ip6tnl: collect_md cannot be enabled through changelink.  Use a valid
-> +# encap type and a different dport so that applying it before the
-> +# validation fails is detected.
-> +run_case ip6tnl "collect_md rejection" "-22" 1 6666 2001:db8::1 2001:db8::2 \
-> +	 collect_md
-> +
-> +# ip6tnl: parameters matching another tunnel are rejected with -EEXIST.
-> +run_case ip6tnl "locate conflict" "-17" 1 6666 2001:db8::3 2001:db8::4
-> +
-> +# ipip: dropping the remote address of a point-to-point tunnel is rejected
-> +# before the encapsulation is applied.
-> +run_case ipip "point-to-point mismatch" "-22" 1 6666 192.0.2.1 -
-> +
-> +# ipip: collect_md cannot be enabled through changelink.
-> +run_case ipip "collect_md rejection" "-22" 1 6666 192.0.2.1 192.0.2.2 \
-> +	 collect_md
-> +
-> +# ipip: parameters matching another tunnel are rejected with -EEXIST.
-> +run_case ipip "locate conflict" "-17" 1 6666 192.0.2.3 192.0.2.4
-> +
-> +# sit: dropping the remote address of a point-to-point tunnel is rejected
-> +# before the encapsulation is applied.
-> +run_case sit "point-to-point mismatch" "-22" 1 6666 192.0.2.1 -
-> +
-> +# sit: parameters matching another tunnel are rejected with -EEXIST.
-> +run_case sit "locate conflict" "-17" 1 6666 192.0.2.3 192.0.2.4
-> +
-> +# gre: dropping the remote address of a point-to-point tunnel is rejected
-> +# before the encapsulation is applied.
-> +run_case gre "point-to-point mismatch" "-22" 1 6666 192.0.2.1 -
-> +
-> +# gre: parameters matching another tunnel are rejected with -EEXIST.
-> +run_case gre "locate conflict" "-17" 1 6666 192.0.2.3 192.0.2.4
-> +
-> +# gretap: parameters matching another tunnel are rejected with -EEXIST.
-> +run_case gretap "locate conflict" "-17" 1 6666 192.0.2.3 192.0.2.4
-> +
-> +# erspan: parameters matching another tunnel are rejected with -EEXIST
-> +# before the encapsulation is applied.
-> +run_case erspan "locate conflict" "-17" 1 6666 192.0.2.3 192.0.2.4
-> +
-> +# ip6gre: parameters matching another tunnel are rejected with -EEXIST
-> +# before the encapsulation is applied.
-> +run_case ip6gre "locate conflict" "-17" 1 6666 2001:db8::3 2001:db8::4
-> +
-> +# ip6gretap: same as above for the L2 variant.
-> +run_case ip6gretap "locate conflict" "-17" 1 6666 2001:db8::3 2001:db8::4
-> +
-> +if [ $ran -eq 0 ]; then
-> +	echo "SKIP: no tunnel encapsulation support available"
-> +	exit $ksft_skip
-> +fi
-> +
-> +[ $RET -eq 0 ] && echo "PASS: failed encap changelink left the tunnel unchanged"
-> +exit $RET
-
-[Severity: Low]
-Should ip6_tnl be ip6_tunnel here?
-
-There is no module called ip6_tnl. net/ipv6/Makefile builds
-ip6_tunnel.o for CONFIG_IPV6_TUNNEL, and net/ipv6/ip6_tunnel.c only adds
-the rtnl link alias for "ip6tnl" and the netdev alias for "ip6tnl0". The
-modprobe for this entry therefore always fails, and the -q option and
-the stderr redirect hide the error.
-
-In most setups "ip link add ... type ip6tnl" will still autoload the
-module through the rtnl link alias, so the mistake goes unnoticed. Where
-autoloading is disabled or restricted and CONFIG_IPV6_TUNNEL=m, the
-ip6tnl cases would be skipped even though the module is available.
-
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222021017.2722096-1-yuehaibing%40huawei.com
+2.98.0
+
