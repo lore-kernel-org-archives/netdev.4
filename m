@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274353;
-	b=QnoBIJbcnJQx5eJJDovyw3xXZKo4LYlcLOR1+Nu/I8wQEFIBG8oXLWFySXAysEVugyx7
-	 BDfyS/OYgwB53Q8qLHC1RKwbgt0eFHHaGb3h4d0Xub+g6kwcfqLgKWKG2QNj++4MWugCI
-	 j8JNk6Cqw2xvxf413Jh01b/gwA/Qjpx+Mm+7j8xOWsrbkENeo2cucr51nVElg1YZk2Vmk
-	 8VHuXkEh58wohvJahLI9OLNIVt/ES0TI8txVnklxjMVoY2F+6QOTwLppWqxzC3xudTszW
-	 FSxwbyhZkNzGHlIJcgxm4BfvISxC0qjKJSVSQQI+Rf0JhRoD1I6RX2JCoPD2CZY2ZeA==
+	t=1798275079;
+	b=XTaeybmlmhuClx9z7KmfgKAb08AaP7cuFSzHq0vnEPDEhYoG17xwO/jGdLqC0Uhbadri
+	 h77tnelHAucJ3wTLueEmk6eRtKAt91SaiNJ3h8RMSV4jwCIbFp2uYDcRd67s/azYJsYQ9
+	 naVmky2lm3EX/R1KSQ/PuSryi+mWpK+eNYVFS/tRgW/WLxDcOhKQSBLsWdZMpwxRo9lXN
+	 zZtXn62dBJ/2OgeH4x4vEnW4WByMOPbJ0nQ1280A5kORuES5KKmS/UxjT9PGfsKOC3JBE
+	 Pt09rMTcZy0juJJF29N3kqU4AjbztxQOvG/a79QroO1EO/9JDSGP1zeMpDAptf5ckBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798275079;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=n6KJPA8ApzeHdNBZPsTXRokdq5BG+nTsRU7gHgpOvuU=;
-	b=kZSvRmrO53CTdcLIltdwTlEoVKkBhOG4W/x8o0X73yGCGFmMuNzsrwoeWpEo7Q8qmj+W
-	 uUoJAYnbc+Fyh1fv6jMA/tofbtoub7Yy/EZ6zniE5crwHoXAaAdaaHRcxxmvcKetuoYpn
-	 EJHf7X8f9ZCA6RuQUCfOi0Z7Og4r6lZdlQw6+AQfqG3YVWtlmyYnx9ToQ+Jvq4Xciv1zR
-	 V0AUkM6t+zK8597L3wbtGYkMk0d84cLvOd5jxCMCqKaT5DQz5VNYUcPPClVC/mLzB2nh/
-	 5FIEPtYV7hsTM2ArEdwL+sTFo2GsDRU2et53HnbTvU8k9K7i2tej36pFwxZh6p1bMRw==
+	bh=PgGtl/GIidn2/7UKP58VZeQ9EUjPU5iJeQDUZPtJZyQ=;
+	b=K+BMkS2cfjQJH+lQPYc5/i9GmUXr6Wa633tXPh8BTAKDx1K/A/xH00hJh+IcBTru9BFA
+	 pnRCX6qnGEenltQFgeLSqPddroNP+5YCvyxShGF6vkcBYaTYLNuTXElbyQ6zEMdeafjFU
+	 X9ZAPu5GhL/+WGv/6r6XDd6D49gsCi1Kyirvx9TGkbE8F6vivRKa4HvfL/xPdx+kQJzAn
+	 65ZqmyE6H1TAMpzdiZtRsaF+OhUYGAgM6TWFTQ4CnXxOGW5Sz2fGaHQrwE+Xn0A6hKN0K
+	 8c+3rjbN3OQBUHUmchRC6rsHDubNKKFWFUIe2D3RwWyy1lnFhP93WFKoSmtmqQ1mTnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvfappE5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jH04qesw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD7A606A324
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 08:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A028606A31A;
+	Sat, 26 Dec 2026 08:51:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvfappE5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D661F000D9;
-	Sat, 26 Dec 2026 08:39:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jH04qesw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 978941F000D9;
+	Sat, 26 Dec 2026 08:51:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798274352;
-	bh=n6KJPA8ApzeHdNBZPsTXRokdq5BG+nTsRU7gHgpOvuU=;
+	s=k20260515; t=1798275079;
+	bh=PgGtl/GIidn2/7UKP58VZeQ9EUjPU5iJeQDUZPtJZyQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TvfappE5CkFY9fB7EU9/ihN4650JPrpQ/pt3hrWHL2ZgDfROdwzXeHdZ0JRf2biHQ
-	 oYSUQA7f94azQHKDT4O6GagilpHnTWGWgriD6Hk+s8C9trISiRoOZKiR3cEHI44DI4
-	 yTa+J86KzTy1e7f8Fmii2b+QCwK2mBn1wDtajH03FPVkNK36TizCGy14u6AFGffNBf
-	 +m6LqeG0kmADAJ3vcLJsTrU9/VV5sXjidtpM0Uk6nA7TJ61Hr6M4RUgp5zkOzj0jUK
-	 Dbn3xXONWytqWfyaSWG5Z0OXE7Tk+xR4dhfZuwSnWgmhiHCYzAcUzOGzCvrRubySi1
-	 c59zHWK4EDnOA==
-Subject: Re: [PATCH net v3 4/4] bnxt_en: Restart DIM after cancelling its work
+	b=jH04qesw7CIyNiqki3vB4JKVkDTKUavk/6QF4fl6M7UCFsSQf6k89I8Ns7qoAsecz
+	 Z2w2Gjk8TjVpwOF2jMhpUQU9KS2kQBYV0lP/ArxEaO3g2UQVXBPudsBAiAZR5JM4pm
+	 NQkiXmg1q8EvlTyGaicVhvwZydSAj50ymY/mLwrgbEGWqbIDWTie6iOzjMYy80boyv
+	 6598747GfrARxhN7CXcCF/BRM0aDgLSNag6E0j3j+2A2MwQ+iSkeggmCIIAs07GPV1
+	 kw8UzAJj/OKXR31LwR6P54VvQdApZtYxNrBL2PMkg3sIUuMyQGKzlm6MI94NJnLL+r
+	 S8Bj8xH1u5JCg==
+Subject: Re: [PATCH] net: b44: validate the RX frame length before using it
 From: netdev-bot+sashiko@kernel.org
-To: pavan.chebbi@broadcom.com
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com
-Date: Sat, 26 Dec 2026 08:39:11 +0000
-Message-ID: <179827435172.179043.17158611425784252007@kernel.org>
-In-Reply-To: <20261222081921.2190218-5-pavan.chebbi@broadcom.com>
-References: <20261222081921.2190218-5-pavan.chebbi@broadcom.com>
-X-sashiko-severity: Low
+To: liuwb@xiaopeng.com
+Cc: michael.chan@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 26 Dec 2026 08:51:18 +0000
+Message-ID: <179827507812.179043.4257541104768867690@kernel.org>
+In-Reply-To: <20261222084015.895975-1-liuwb@xiaopeng.com>
+References: <20261222084015.895975-1-liuwb@xiaopeng.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,180 +63,174 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-- [Low] The patch sets dim.state back to DIM_START_MEASURE after
-  cancel_work_sync() may have dropped a queued bnxt_dim_work().
-- [Low] bnxt_en: inaccurate Fixes trailer citing fe96d717d38e for
-  bnxt_queue_stop()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it sits in the
-  bnxt_cancel_dim() function the patch changes.
+- [Medium] The patch still accepts RX frames shorter than an Ethernet
+  header.
+- [Medium] net: b44: b44_rx() allows frames shorter than ETH_HLEN into
+  eth_type_trans()
+- [Low] The commit message understates the impact of the u16 length wrap.
 
 --
 
-bnxt_en: Restart DIM after cancelling its work
+net: b44: validate the RX frame length before using it
 
-This patch sets dim.state back to DIM_START_MEASURE after
-cancel_work_sync() in bnxt_cancel_dim() and bnxt_queue_stop(). If a
-queued bnxt_dim_work() is dropped before it starts, the state stays at
-DIM_APPLY_NEW_PROFILE. Adaptive RX moderation on that ring then stays
-frozen.
+This patch adds bounds checks on the RX descriptor length in b44_rx().
+After the zero-length retry loop, the re-read length is now also checked
+against the upper bound. Lengths too short to hold the FCS are dropped
+before the FCS is subtracted.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 33622c924fa72..4139467d2ead1 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -7674,6 +7674,7 @@ static void bnxt_cancel_dim(struct bnxt *bp)
->  		struct bnxt_napi *bnapi = rxr->bnapi;
->  
->  		cancel_work_sync(&bnapi->cp_ring.dim.work);
-> +		bnapi->cp_ring.dim.state = DIM_START_MEASURE;
->  	}
->  }
+> b44_rx() checks the upper bound of the RX frame length but not the lower
+> bound. Lengths 1-3 pass the len == 0 retry loop, then len -= 4 wraps the
+> u16 to 0xfffd-0xffff. skb_put() is then asked to append ~64 KiB to an
+> skb sized for RX_PKT_BUF_SZ bytes, triggering skb_over_panic() in NAPI
+> context.
 
-[Severity: High]
+[Severity: Low]
+Is this description complete?  The skb_put() panic only happens on the
+non-copybreak branch:
 
-This is a pre-existing issue and was not introduced by this patch. It is
-in bnxt_cancel_dim(), though. On the fatal-close paths, can the DIM work
-still run on freed bnapi memory?
+    if (!bp->force_copybreak && len > RX_COPY_THRESHOLD) {
 
-bnxt_cancel_dim() returns early when NAPI is already disabled:
+b44_alloc_rx_skb() sets bp->force_copybreak = 1 at runtime when it falls
+back to GFP_DMA buffers because of the chip's 1GB DMA limit. This is a
+normal condition on BCM4401 systems with more than 1GB of RAM.
 
-	if (!bp->bnapi || test_bit(BNXT_STATE_NAPI_DISABLED, &bp->state))
-		return;
+With force_copybreak set, a wrapped len takes the else branch instead:
 
-bnxt_fw_fatal_close() calls bnxt_disable_napi(). That sets
-BNXT_STATE_NAPI_DISABLED and disables NAPI on every ring, but it does
-not cancel the DIM work. Two callers then close the NIC:
+    copy_skb = napi_alloc_skb(&bp->napi, len);
+    ...
+    skb_put(copy_skb, len);
+    skb_copy_from_linear_data_offset(skb, RX_PKT_OFFSET,
+                                     copy_skb->data, len);
 
-bnxt_io_error_detected() (pci_channel_io_frozen)
-    bnxt_fw_fatal_close(bp);
-    __bnxt_close_nic(bp, true, true);
+For a request of about 64KiB, napi_alloc_skb() falls back to __alloc_skb(),
+and that can succeed. skb_copy_from_linear_data_offset() then reads about
+64KiB past the end of the 1566 byte RX buffer. The result goes to
+netif_receive_skb() as packet data, where AF_PACKET or bridging can expose
+it.
 
-bnxt_fw_exception()->bnxt_force_fw_reset()->bnxt_fw_reset_close()
-    bnxt_fw_fatal_close(bp);
-    __bnxt_close_nic(bp, true, false);
+The code change fixes this path too. Since the patch carries Cc: stable,
+could the commit message also mention this out-of-bounds read and kernel
+memory disclosure, and not only the NAPI-context panic? That would help
+stable and security triage.
 
-In both cases this chain takes the early return, so cancel_work_sync()
-never runs:
-
-__bnxt_close_nic()->bnxt_shutdown_nic()->bnxt_hwrm_resource_free()->
-bnxt_hwrm_ring_free()->bnxt_cancel_dim()
-
-__bnxt_close_nic() then calls bnxt_del_napi() and
-bnxt_free_mem(bp, true), which does:
-
-	kfree(bp->bnapi);
-	bp->bnapi = NULL;
-
-The last NAPI poll before napi_disable can already have queued the work.
-bnxt_poll() and bnxt_poll_p5() call net_dim() while
-bnxt_vnic_is_active() is true. On the AER path BNXT_STATE_FW_FATAL_COND
-is never set. On the fw_exception path it is checked only when a poll
-starts, so a poll already running still reaches net_dim().
-
-If the work then runs, bnxt_dim_work() reads and writes the freed bnapi:
-
-	cpr->rx_ring_coal.coal_ticks = cur_moder.usec;
-	cpr->rx_ring_coal.coal_bufs = cur_moder.pkts;
-
-	bnxt_hwrm_set_ring_coal(bnapi->bp, bnapi);
-	dim->state = DIM_START_MEASURE;
-
-If the work is still pending, the workqueue keeps a pointer into the
-freed allocation. A later bnxt_open() that reuses that memory would run
-INIT_WORK() on a work item that may still be on the list.
-
-This gap seems to date from 40452969a506 ("bnxt_en: Fix DIM shutdown"),
-which moved the cancel out of bnxt_disable_napi() and into
-bnxt_cancel_dim(). Should the fatal-close path also cancel the DIM work
-before bnapi is freed?
+> diff --git a/drivers/net/ethernet/broadcom/b44.c b/drivers/net/ethernet/broadcom/b44.c
+> index f994636fbd5f1..b40dc92e6d7d6 100644
+> --- a/drivers/net/ethernet/broadcom/b44.c
+> +++ b/drivers/net/ethernet/broadcom/b44.c
+> @@ -790,12 +790,15 @@ static int b44_rx(struct b44 *bp, int budget)
 
 [ ... ]
 
-> @@ -16935,6 +16936,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
->  	 * scheduled the DIM work after the first cancel.
->  	 */
->  	cancel_work_sync(&cpr->dim.work);
-> +	cpr->dim.state = DIM_START_MEASURE;
+>  		/* Omit CRC. */
+> -		len -= 4;
+> +		if (len <= ETH_FCS_LEN)
+> +			goto drop_it;
+> +		len -= ETH_FCS_LEN;
 
-[Severity: Low]
-This isn't a bug in the code, but is the second Fixes: tag right?
+[Severity: Medium]
+Should this lower bound also leave room for an Ethernet header?  The
+new check only guarantees that something remains after the FCS is
+stripped, so an rh->len of 5 to 17 still gets through and leaves len at
+1 to 13, which is less than ETH_HLEN.
 
-  Fixes: 40452969a506 ("bnxt_en: Fix DIM shutdown")
-  Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
+Those lengths are below RX_COPY_THRESHOLD, so b44_rx() takes the
+copybreak path:
 
-40452969a506 added bnxt_cancel_dim() and also added the
-cancel_work_sync() call on the DIM work in bnxt_queue_stop(). Neither
-place reset dim.state, so that commit already accounts for both of the
-hunks here.
+    copy_skb = napi_alloc_skb(&bp->napi, len);
+    ...
+    skb_put(copy_skb, len);
+    skb_copy_from_linear_data_offset(skb, RX_PKT_OFFSET,
+                                     copy_skb->data, len);
+    skb = copy_skb;
+    ...
+    skb->protocol = eth_type_trans(skb, bp->dev);
 
-fe96d717d38e does not seem to have introduced the problem. In
-bnxt_queue_stop() it pulled out the bnapi and cpr local variables around
-the existing cancel_work_sync() call and added napi_disable(). A queued
-bnxt_dim_work() could already be dropped there, leaving dim.state at
-DIM_APPLY_NEW_PROFILE, before that change. The second cancel_work_sync()
-after napi_disable_locked(), which this hunk follows, comes from the
-previous patch in this series and not from fe96d717d38e.
+Only len bytes of copy_skb->data are written, and the rest of the
+header area is left uninitialized.
 
-The tag matters because stable maintainers and backport tooling use it
-to decide which trees need the fix. Pointing at a later commit
-misattributes the bnxt_queue_stop() part of the bug.
+In eth_type_trans(), eth_skb_pull_mac() calls
+skb_pull_inline(skb, ETH_HLEN). That returns NULL without touching
+skb->data or skb->len because ETH_HLEN > skb->len, and nothing checks
+the result. eth_skb_pkt_type() then reads eth->h_dest, and
+eth_type_trans() reads eth->h_proto at bytes 12 and 13, which were never
+written for any of these lengths.
 
-Could the fe96d717d38e tag be dropped, or is there a reason it is needed
-that the commit message could explain?
+The read stays inside the allocation, so this does not crash, but
+skb->protocol, and for the shortest frames skb->pkt_type, are derived
+from uninitialized memory. netif_receive_skb() is also handed a
+malformed skb whose MAC header was never pulled.
 
-For the close path that keeps bp->bnapi, the problem may also be older
-than 40452969a506. 0bc0b97fca73 ("bnxt_en: cleanup DIM work on device
-shutdown") first added cancel_work_sync() to bnxt_disable_napi(), also
-without resetting dim.state. Would that be the better commit to cite for
-the close and reopen case?
+A conforming MAC should drop runts this short, so it would take a
+faulty or emulated device to report such a length. That is also the
+case for the lengths 1-3 this patch sets out to handle. The 5 to 17
+range was not handled before this patch either, but since a lower bound
+is being added here, it would make sense to cover it as well.
 
-[Severity: Low]
+bgmac_dma_rx_read() in drivers/net/ethernet/broadcom/bgmac.c already
+uses the stricter minimum before it strips the FCS:
 
-The commit message says:
+    if (len < ETH_HLEN + ETH_FCS_LEN ||
+        len > BGMAC_RX_MAX_FRAME_SIZE) {
 
-  A dropped work also leaves profile_ix one step ahead of the coalescing
-  settings the ring is using, as only bnxt_dim_work() programs them. DIM
-  applies the profile again the next time it moves the index.
+Could b44_rx() test len < ETH_HLEN + ETH_FCS_LEN here instead?  That
+would cover both the u16 underflow and the short header case.
 
-Is DIM guaranteed to move the index again?
+[Severity: Medium]
+Is this lower bound high enough?  Descriptor lengths 5 to 17 pass every
+check in b44_rx(). Once the FCS is removed, they leave a frame of 1 to 13
+bytes, which is shorter than ETH_HLEN.
 
-Suppose the dropped step reached an edge profile
-(NET_DIM_PARAMS_NUM_PROFILES - 1 going right, or 0 going left). The next
-net_dim_decision() can get DIM_ON_EDGE from net_dim_step() and call
-dim_park_on_top() without changing profile_ix. dim_on_top() can park it
-the same way.
+Such a frame is below RX_COPY_THRESHOLD, so it takes the copybreak path:
 
-Once DIM is parked, net_dim_decision() leaves parking only when the
-stats change:
+    copy_skb = napi_alloc_skb(&bp->napi, len);
+    ...
+    skb_put(copy_skb, len);
+    skb_copy_from_linear_data_offset(skb, RX_PKT_OFFSET,
+                                     copy_skb->data, len);
+    skb = copy_skb;
+    ...
+    skb->protocol = eth_type_trans(skb, bp->dev);
+    netif_receive_skb(skb);
 
-	case DIM_PARKING_ON_TOP:
-		stats_res = net_dim_stats_compare(curr_stats,
-						  &dim->prev_stats);
-		if (stats_res != DIM_STATS_SAME)
-			net_dim_exit_parking(dim);
-		break;
+In eth_type_trans()->eth_skb_pull_mac(), skb_pull_inline(skb, ETH_HLEN)
+returns NULL without pulling, because ETH_HLEN > skb->len. The return value
+is ignored.
 
-Under steady traffic, DIM would stay parked on profile N while the
-completion ring runs profile N-1. No further bnxt_dim_work() would be
-queued.
+eth_skb_pkt_type() then reads eth->h_dest, and eth_type_trans() reads
+eth->h_proto at offset 12. Both reads come from the uninitialized tailroom
+of copy_skb.
 
-Without tph_mode, bnxt_queue_start() does not reprogram the completion
-ring, so the old setting stays. With tph_mode, the ring is reprogrammed
-from the stale cpr->rx_ring_coal. The same lag applies to
-bnxt_cancel_dim() on the close path.
+Can skb->pkt_type and skb->protocol end up computed from uninitialized
+memory here? This would also pass a runt skb with skb->len < ETH_HLEN to the
+stack.
 
-When cancel_work_sync() returns true, could the driver apply the pending
-profile itself? It could take net_dim_get_rx_moderation(dim->mode,
-dim->profile_ix) and reprogram the ring, or it could roll profile_ix
-back.
+MAC header parsers such as AF_PACKET's dev_parse_header() ->
+eth_header_parse() could then copy uninitialized h_source bytes to user
+space.
+
+bgmac_dma_rx_read() in drivers/net/ethernet/broadcom/bgmac.c uses the same
+RX header format. It already rejects these lengths before stripping the FCS:
+
+    if (len < ETH_HLEN + ETH_FCS_LEN ||
+        len > BGMAC_RX_MAX_FRAME_SIZE) {
+
+Would replacing the check with len < ETH_HLEN + ETH_FCS_LEN handle both the
+u16 wrap and the runt frame case?
+
+>  
+>  		if (!bp->force_copybreak && len > RX_COPY_THRESHOLD) {
+>  			int skb_size;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222081921.2190218-1-pavan.chebbi%40broadcom.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222084015.895975-1-liuwb%40xiaopeng.com
