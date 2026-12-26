@@ -1,118 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798295667;
-	b=DppTBMxyu5SyV+xqDYW6vV4V+0L2YOC9erxGO9Rc2Z8VcOQi3gv/lDbIyI+qyKz/ZWjp
-	 VQDqWAz4ZrfJzU/P+hQmpdYOkzRucfok4bv125pBj5TOr+iOwAonaIZFyfbWQpxMyt+L5
-	 8N0QSy/KNuGxvq3CMYj2yQIDfj1RsRk6qIe3nBm8enMjompAvcGB67jflbHIONM2lF+m+
-	 IikcWbM3cFxLL3BzDDmGsL/+IR7EVGQMqWQCKDCcMMkGV/bWcJdD0AfnToWlX4/kcS8mx
-	 oQkPYc2aJOpoAXn5uwbRbKgRwL7wO0Ur23Epp2t8uSboj2djQtwiVu2ub7PMqqx/zMA==
+	t=1798298654;
+	b=WnOrFJFXBOiGNK6q3t0DygWN8PSLqRjEultISjyrTYWzVoce6iCEmFULPHRwy/COiYeB
+	 IPxsQomlLBLpIhms3PaRH6h9WIMiEzIndcKi/fDYtw7jcNteVvrs2xcsDGydSzOZvrLZI
+	 nwbjrHRrISYiNh/TdWfoPdKc0sC2i1jsKENiptCY/XJOFtJzdLO3M7IYSm6q/0rg6gF7r
+	 vph+TAMp/v8vtOixv7o3UPTnCVt94roIWGEpAlKoOGVcEddlU29LjIWYOrf/R8PuTMGm7
+	 nzk7O9GnqsES+lVVHdwDVAAVHhYXpJgz341scg9IvU4Y6/vI3/Dn47f0CTvItLD9pog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798295667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2CXlZtmwvj2giI8HEEd4F1dCbVEzUpcsaFOHlSSk1hM=;
-	b=STQLmZkfrFgvYpf9WvAxtT6aCWH44UcUowRdLy92S6xbUijRHhLKWTozVtVwe86GCrJA
-	 7d0PY3DgiUWJVSrnNB4Bj13wV2s0s6MyboqpG+6g0jphz2br0nRlv7mGvPODmTSNERmMH
-	 KGuUmTFYpqo0OdOqzRqB53t3GYTLyXA+sT5z1tXmYtCUgIPI40+fY5Y0b1b3rc04ECsx2
-	 +b3cxBc7smmLYioZFwJxPxP5c/aXi3ycJqaqm+S+prbgrFDWgFc7NnW4dgSSKNUDBBijl
-	 3Tdooi1LocvmZI+S6QONpIIaepBQ1g7zK1PG+MJUgWH6X9UG89OSUnc1H1fXl+Z53GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798298654;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FO1ox4QVka8rDG5lHigQ2pqymH3E1HwrGfBt4CJcGg4=;
+	b=KGeOfjp2C6rSHOv0sWkgmpPVAdJB3/fcE93/NBASbdku+6VgpH8rLETiFxK2Bn6X4ziL
+	 sz1hf0NjSOFxVPL05WLTBmEqF3UUJbDujFdrwOsVKHjgZX7CYlMX/c2UhUzk7JKf6uWzn
+	 Z9oxDl0HCpTSlUyIDRHZfOb06LwicNF9pqZTBmD5B18CNkfd6MvjKo0dDayGisAeBKlkL
+	 PGFGvG9pI90ZzaAe0sNEsTpVwMztNrNtOoPwG90ZHkBA2j9ImauP93Q0VnqU+VWqDdfZV
+	 u/KrZC7rtcnQqqpDiQURcOFuwr4VSrYa3gWrHA4CCNhPM3kVaQkXSgtEP4zv1TXDUqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QMZOfYq8;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M67VXIl+;
+	arc=none smtp.remote-ip=95.215.58.182
+Received: from out-182.mta1.migadu.com (out-182.mta1.migadu.com [95.215.58.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF70606A320
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 14:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF70606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 527E6606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 15:24:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 527E6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QMZOfYq8
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efb90d8790so2556737f8f.0
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 06:34:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798295665; x=1798900465; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2CXlZtmwvj2giI8HEEd4F1dCbVEzUpcsaFOHlSSk1hM=;
-        b=QMZOfYq82aWHR8AX9fXffEe+dhJ2zMmlWTW6g+KsjtElH6oSIqAdf+3HR7MgjNnwFZ
-         DaQNfXZfamhAO307vdOBopjwt3+QjGVB38JbAoUZteJpdSmiAJweaKVcEAVXNrbFC8kw
-         IDZI4zPwn/XT/ua3qDyNJpkSi17EkohVSJuc8TNGvKm//qIe4UHl/Mt9WUdFERA4yeSM
-         u3EmsBXWNEKgScVOzkGSTmw1aajdoZMgb38/zmY2xWBp95ER/Is4S2RYG0nr3Bu6jlt5
-         4PswdAkoMAPJqpUXuyAgoIl2HN0GXDujfQi9VSgjtJmIZPxT/njb6NsP+hU+i7HDNOnY
-         9xOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798295665; x=1798900465;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2CXlZtmwvj2giI8HEEd4F1dCbVEzUpcsaFOHlSSk1hM=;
-        b=AHjgMd/lEi6CeT4YzuENHcPtO/ix3O/XQq5fDQtF6I5vqJ3X+JDJ00jaZ8GsgimlpC
-         F0rifSOpacjl5PzrtSRZ5RAKQYnj/6n/MC3uHMTnyfnICE1mdHXq9Krgtk1+W6n69BrD
-         wi+SSzxvgQ+qtoAPAv/45Nmp/a2haZ+5OZI8/eZXM44gdvNpMAHvijjXy+u4Q8jLJWgr
-         QZ2egqNjJOwxTq+SbRc0T6QQXsh44hbjtMPA0eXIJy4ef3thEskQXPzAiayd/Rgd9D+v
-         tGh2KjLz9x8BMYet43b1WOuA2jFFzHnufAkz4Nm14RW05GAtg8x9UsjPweLjlsxXvnwo
-         jGhw==
-X-Forwarded-Encrypted: i=1; AL+hErGmgWiwZ8zojNIzhByGfqdufb07baPNKcRQ1ekOU+k6aXFMnIIvpIgiBGF7M1M7BaysxZMcjjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1b8kxyq4TM/KSu9zfABOQw0GDd5GMtWVWsKUR4ADyfbwisF4f
-	MNVObBooiMSWSKcgNt7xXEh8RccoXVhFnYSNQUMKEyIH7KfacPzav0YEKAYSRS1W
-X-Gm-Gg: AZFdTZdn9Z9aZPHOHK+UzMFkYiZVJ3tVwb3lAHun5KU0HXafo8x77MuBgGfVax3THiQ
-	GlpaQVGoubkzV07+fwdI+4XWqv8q2nvOJhniq2UCVpQJjheZnFw4NJ+LxjWATbpCg042AI7LuAA
-	IHCHKHDMCebdxbQZNlECF5UF9JvijsCNHb/DVkSaCrTCjPA63ojBktEBByPw4s/oYl/WgcetkWn
-	PnBTBlGLGsVHjP0RJmc42WkP8kvcwjpP6nyo5mTn9XjT0YB3Hv7GbzoQ4EvHGkRa9jit2jFLjJU
-	z0hrMi5NTw6nWbK3T26XwxX4kF9ws6vuNNa1kFzSSqzoTYQBMC4aY3Kns/4mOBIdu/y18hQjRyU
-	46XkYUySFi/AcwCQ1Ejpdz7byJXqkPhaO9+Sbx3ZnUIWSo/X9TjrvaR53JiNAIGh8R/EdMJ04LP
-	Rl+4b3wVXSVzITxIywjiDn3aGmV6ugvTHurmDNfuouWfOuNwtFQ7RPl/aDMnWlzHxUDy2l1un73
-	2dBlaZ//pi7dq42V1kCnbhf9wGnP4GdVBBT9Z4YhgvUlsXTG/tjXIbyw4u4sW2lTxGDV1NzWOlH
-	VkroINicUJ47VIgse5zMt1gNTvuQST4GKF8hmk1oP0AOjx1z7KyRihhLU3kDFoAfpea5j7zED1G
-	bjvPMh4ksxu76TVhWOsou5osaxKEVpSmT9FuQ
-X-Received: by 2002:a05:6000:2381:b0:4eb:ef33:8ff3 with SMTP id ffacd0b85a97d-4f005ffb7eemr23716390f8f.16.1798295665318;
-        Sat, 26 Dec 2026 06:34:25 -0800 (PST)
-Received: from al ([2a00:23ee:16c0:366f:c8eb:bfe5:8c68:930c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm49135186f8f.17.2026.12.26.06.34.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:34:24 -0800 (PST)
-From: Aaron Lloyd <aaron.ilift@gmail.com>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>
-Cc: Jordan Rife <jordan@jrife.io>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Aaron Lloyd <aaron@iterationlab.io>
-Subject: [PATCH bpf 2/2] selftests/bpf: Test resuming the sockhash iterator inside a bucket
-Date: Sat, 26 Dec 2026 14:33:41 +0000
-Message-ID: <20261226143342.277184-3-aaron.ilift@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226143342.277184-1-aaron.ilift@gmail.com>
-References: <20261226143342.277184-1-aaron.ilift@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M67VXIl+
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WJUJ1vayaWX7QDrL9tnanjte9mnpm11O3203/9TpU6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798298651; v=1; x=1798903451;
+ b=M67VXIl+nPhVEJPd//i1gpW6GYwlFh8Rsc/u1ffaPeZNNBtYuH06WJY94rUZxxx8xvnUttYl
+ hfkx3XiQShuVri34slwoOYbDaPmu6YxT0al955QTzG63TjSctt7BImeRuxvRjnjp/AWILQlqxWz
+ +R3n0tHzRE0ccVcWr6NYaYqk=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aee8901dd31b9334;
+	Sat, 26 Dec 2026 15:24:10 +0000
+X-Mizu-Trace-ID: aee8901dd31b9334
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ef84493b-5449-4280-b693-0410c3293239@linux.dev>
+Date: Sat, 26 Dec 2026 15:24:09 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -122,132 +58,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/3] ptp: Initialize sts for each sample in
+ ptp_sys_offset_extended()
+To: Saeed Bshara <saeedb@amazon.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org
+Cc: Miroslav Lichvar <mlichvar@redhat.com>, Jian Shen
+ <shenjian15@huawei.com>, Jijie Shao <shaojijie@huawei.com>,
+ Huazhong Tan <tanhuazhong@huawei.com>, Yufeng Mo <moyufeng@huawei.com>,
+ Guangbin Huang <huangguangbin2@huawei.com>,
+ Andrei Botila <andrei.botila@oss.nxp.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>,
+ "Radu Pirea (NXP OSS)" <radu-nicolae.pirea@oss.nxp.com>,
+ Arthur Kiyanovski <akiyano@amazon.com>, Amit Bernstein <amitbern@amazon.com>
+References: <20261226114652.3854815-1-saeedb@amazon.com>
+ <20261226114652.3854815-2-saeedb@amazon.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261226114652.3854815-2-saeedb@amazon.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Aaron Lloyd <aaron@iterationlab.io>
+On 26.12.2026 11:46, Saeed Bshara wrote:
+> ptp_sys_offset_extended() declares a struct ptp_system_timestamp on the
+> stack, sets only its clockid and passes it to the driver's gettimex64()
+> callback. The core then evaluates sts.pre_sts.valid and
+> sts.post_sts.valid and copies the snapshot times to user space.
+> 
+> Drivers are expected to fill the structure with ptp_read_system_prets()
+> and ptp_read_system_postts(). The only in-tree gettimex64() callbacks
+> that do not are hclge_ptp_gettimex() in hns3 and
+> nxp_c45_ptp_gettimex64(); they return 0 without touching sts. For those,
+> the validity checks and the copied times are read from uninitialized
+> stack. If the leftover valid bytes happen to be non-zero, the check
+> passes and uninitialized data is copied to user space.
+> 
+> The structure was already uninitialized before the valid flag existed,
+> in which case the leftover pre_ts and post_ts values were returned.
+> 
+> Initialize sts at the start of every sample, so that each gettimex64()
+> call starts from a known state. The two drivers above now fail
+> PTP_SYS_OFFSET_EXTENDED with -EINVAL, like clocks that are disabled or
+> unavailable, instead of returning stack contents. The following patches
+> make them fill sts.
+> 
+> Fixes: 361800876f80 ("ptp: add PTP_SYS_OFFSET_EXTENDED ioctl")
+> Signed-off-by: Saeed Bshara <saeedb@amazon.com>
+> ---
+>   drivers/ptp/ptp_chardev.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/ptp/ptp_chardev.c b/drivers/ptp/ptp_chardev.c
+> index dc5865e95f77..5b95b982dd28 100644
+> --- a/drivers/ptp/ptp_chardev.c
+> +++ b/drivers/ptp/ptp_chardev.c
+> @@ -351,7 +351,6 @@ static long ptp_sys_offset_extended(struct ptp_clock *ptp, void __user *arg,
+>   				    ptp_gettimex_fn gettimex_fn)
+>   {
+>   	struct ptp_sys_offset_extended *extoff __free(kfree) = NULL;
+> -	struct ptp_system_timestamp sts;
+>   
+>   	if (!gettimex_fn)
+>   		return -EOPNOTSUPP;
+> @@ -376,8 +375,10 @@ static long ptp_sys_offset_extended(struct ptp_clock *ptp, void __user *arg,
+>   		return -EINVAL;
+>   	}
+>   
+> -	sts.clockid = extoff->clockid;
+>   	for (unsigned int i = 0; i < extoff->n_samples; i++) {
+> +		struct ptp_system_timestamp sts = {
+> +			.clockid = extoff->clockid,
+> +		};
 
-Read one key per read() from a full sockhash, so that the iterator has to
-resume at every element. The map has 64 keys in 64 buckets and a fixed hash
-seed, so some buckets always hold several keys.
+no need re-init it every time. single zero-init in the beginning of the function
+will make it good enough
 
-The first pass expects each key once. Without the fix, it never reaches the
-end.
-
-The second pass deletes the key just read and the key to resume from after
-every read(). The other keys must still be returned.
-
-Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
----
- .../selftests/bpf/prog_tests/sockmap_basic.c  | 70 +++++++++++++++++++
- .../selftests/bpf/progs/bpf_iter_sockmap.c    | 10 +++
- 2 files changed, 80 insertions(+)
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-index 1fef6ec2ba7a..4a88d283918b 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-@@ -327,6 +327,74 @@ static void test_sockmap_copy(enum bpf_map_type map_type)
- 	bpf_iter_sockmap__destroy(skel);
- }
- 
-+static void test_sockhash_iter_resume(void)
-+{
-+	DECLARE_LIBBPF_OPTS(bpf_iter_attach_opts, opts);
-+	union bpf_iter_link_info linfo = {};
-+	struct bpf_iter_sockmap *skel;
-+	struct bpf_link *link = NULL;
-+	__u32 i, key, order[64];
-+	int map_fd, iter_fd = -1;
-+	__s64 sock_fd = -1;
-+
-+	skel = bpf_iter_sockmap__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "bpf_iter_sockmap__open_and_load"))
-+		return;
-+
-+	map_fd = bpf_map__fd(skel->maps.sockhash);
-+	sock_fd = connected_socket_v4();
-+	if (!ASSERT_OK_FD(sock_fd, "connected_socket_v4"))
-+		goto out;
-+
-+	for (i = 0; i < ARRAY_SIZE(order); i++) {
-+		if (!ASSERT_OK(bpf_map_update_elem(map_fd, &i, &sock_fd, BPF_NOEXIST),
-+			       "map_update"))
-+			goto out;
-+	}
-+
-+	linfo.map.map_fd = map_fd;
-+	opts.link_info = &linfo;
-+	opts.link_info_len = sizeof(linfo);
-+	link = bpf_program__attach_iter(skel->progs.dump_key, &opts);
-+	if (!ASSERT_OK_PTR(link, "attach_iter"))
-+		goto out;
-+
-+	iter_fd = bpf_iter_create(bpf_link__fd(link));
-+	if (!ASSERT_OK_FD(iter_fd, "create_iter"))
-+		goto out;
-+
-+	/* One key per read(), to stop at every elem of a bucket */
-+	for (i = 0; i < ARRAY_SIZE(order); i++) {
-+		if (!ASSERT_EQ(read(iter_fd, &order[i], sizeof(key)), sizeof(key), "read"))
-+			goto out;
-+	}
-+	if (!ASSERT_EQ(read(iter_fd, &key, sizeof(key)), 0, "read at the end"))
-+		goto out;
-+
-+	close(iter_fd);
-+	iter_fd = bpf_iter_create(bpf_link__fd(link));
-+	if (!ASSERT_OK_FD(iter_fd, "create_iter"))
-+		goto out;
-+
-+	/* Delete the key just read and the key to resume from */
-+	for (i = 0; i < ARRAY_SIZE(order); i += 2) {
-+		if (!ASSERT_EQ(read(iter_fd, &key, sizeof(key)), sizeof(key), "read") ||
-+		    !ASSERT_EQ(key, order[i], "key") ||
-+		    !ASSERT_OK(bpf_map_delete_elem(map_fd, &order[i]), "delete read key") ||
-+		    !ASSERT_OK(bpf_map_delete_elem(map_fd, &order[i + 1]), "delete next key"))
-+			goto out;
-+	}
-+	ASSERT_EQ(read(iter_fd, &key, sizeof(key)), 0, "read at the end");
-+
-+out:
-+	if (iter_fd >= 0)
-+		close(iter_fd);
-+	bpf_link__destroy(link);
-+	if (sock_fd >= 0)
-+		close(sock_fd);
-+	bpf_iter_sockmap__destroy(skel);
-+}
-+
- static void test_sockmap_skb_verdict_attach(enum bpf_attach_type first,
- 					    enum bpf_attach_type second)
- {
-@@ -1380,6 +1448,8 @@ void test_sockmap_basic(void)
- 		test_sockmap_copy(BPF_MAP_TYPE_SOCKMAP);
- 	if (test__start_subtest("sockhash copy"))
- 		test_sockmap_copy(BPF_MAP_TYPE_SOCKHASH);
-+	if (test__start_subtest("sockhash iter resume"))
-+		test_sockhash_iter_resume();
- 	if (test__start_subtest("sockmap skb_verdict attach")) {
- 		test_sockmap_skb_verdict_attach(BPF_SK_SKB_VERDICT,
- 						BPF_SK_SKB_STREAM_VERDICT);
-diff --git a/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c b/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c
-index 317fe49760cc..483cdebb58a5 100644
---- a/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c
-+++ b/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c
-@@ -57,3 +57,13 @@ int copy(struct bpf_iter__sockmap *ctx)
- 	ret = bpf_map_delete_elem(&dst, &tmp);
- 	return ret && ret != -ENOENT;
- }
-+
-+SEC("iter/sockmap")
-+int dump_key(struct bpf_iter__sockmap *ctx)
-+{
-+	__u32 *key = ctx->key;
-+
-+	if (key)
-+		bpf_seq_write(ctx->meta->seq, key, sizeof(*key));
-+	return 0;
-+}
--- 
-2.53.0
+>   		struct timespec64 ts;
+>   		int err;
+>   
 
