@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798327814;
-	b=ZRDyNmjv/Tsh3vOMwmDFFhcSk+3M67WUQP2hZoXzqzHmSCYESoufRRXfZAYRbWxco36M
-	 bGHWQ/3CL7KB1vMIlN+mJIR0WlWX1tEnb3UB3eu+o3uk03Pu6mFKNvPTDmmwwLuXIc3fp
-	 Vp3Mc284R4kfkibAsYqXeBitZ9Pr5+lkbk0xxpO4Cre9GqVjvwNcH/cUs5ESGi08TrqT4
-	 jJkEhTLUXtjc6x2ouohYMi9/svuieEcSYY8HEVwll9Vphpz2nJ/NJtt7fYPQOYz2eyQze
-	 IiXDBO0ATXqZRp/HG/HwTVGCfid/qlWvUCxINuFE60v/VCkKmgZ2fjac3/W1Z183w0w==
+	t=1798327815;
+	b=aFXxgVIgrUWNhKGByagrUrZj0O52l65Zi7tB9DP7bCeTsR1tncGC8BpftETc6KOovtIY
+	 UQCgBP5aNZteUUxdm0N+ToMafd520rgx3/82kAif0U36PMGjVaDeK3HkvBhCLtp0ZacHT
+	 yMRNqnhItEAza/WJaZ872KtbzZl2EWfGqL1JmYm5ynz4+uySDlY95ZvZZE7JDTdev99rD
+	 PMLWkKYGxRvIJiee3jaS1kBHm3+CeaesHiHZaz7vwnEMUwfz4PDu5xcfPYQekpJlTXY6X
+	 7oU1c4DsR8OnhZlUdIte8tpj3GShxCoznKwG64GyaOamDZjQXP4Wvs1lVui/OIdhQaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798327814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798327815;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=K4hvQKNTsHTisKd2/0YhgSJHP2tYjxqZ4OhLUCTn9CE=;
-	b=VxO4QYDhOPA6L0gJ0ibmo56y89SWsC/zkZfknGmWCC8l+HBmuqyFaCMFyjBF0WSnU4c9
-	 16X8wJbr+mj1PKYV0BqmwT/mZr6otQgUlFSv56qOIIvsVIGwlF/cqaEwqe7JJI/vvZPfm
-	 rveKwmjx3OIAfGEnfhMHLFR2Y3bbzkt7pSUTgobALMymACM05YntGeCEuTAyqJQuecMvm
-	 kr/S6vJ7njmzBhFyZfi8YfJ3ax8vB1E8A6fS3uztOwB7ZFCZyXAQRqUjhUCw4YzOUyBP0
-	 mmcSm3QzvFad+eAFejj5kr1WkBY3dv/UEC3FArh0fijudJ1R0khEUTWZgMK7YhP98pA==
+	bh=uEQ0RlyMumEH4Em2P42tBPluBIWX+NYuYVd2krwf8jM=;
+	b=KN5uJLKf9APAoteO+sVrIL3S7xtVj0sXCZB6dx8hesSSFzPDUr7Z+BeuS6Wu/FKQYDbh
+	 yGZQljV7hjDwWoMBrzTxa5ZnUdKCHiEtWaC6aNbpHHmNtXxTs+AWUQFVy5owsfTPOpPOm
+	 9/cJEvGNdeQxO42SMrMREgSHvF91TN5HhO0VBawLIUMB25f0SYeMCXxKCj4q5/nVTycGL
+	 dTCEMn5gTMyXlhCM5froFlSoXtyYry7oFDAwpcPKbZpNKB17busLXx2PA2RBjo/yjgDwT
+	 gydGsJkNi5eMomu3CtpYnQhFxVOjzCqnt8JMbJcdk+EllLicDtJm/Q63ae9j8GPjZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5pMMHTa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqZKYcU1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0BD606A326;
-	Sat, 26 Dec 2026 23:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECDC606A684
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 23:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5pMMHTa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091251F000DA;
-	Sat, 26 Dec 2026 23:30:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqZKYcU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829AC1F000DA;
+	Sat, 26 Dec 2026 23:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798327814;
-	bh=K4hvQKNTsHTisKd2/0YhgSJHP2tYjxqZ4OhLUCTn9CE=;
+	s=k20260515; t=1798327815;
+	bh=uEQ0RlyMumEH4Em2P42tBPluBIWX+NYuYVd2krwf8jM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=a5pMMHTaWjXonoMn/i8O3JH5vs8NFBHE544RzLhKQjvezKSna4AXeOxvDFhfysc1M
-	 cW4Fa21U+lx0bmMLpg/S/bwTeuNKlTDTAQ8+CiePjRkZeS5rAJMH3bnhwwbmNQ7+DU
-	 VdrtIcUJs1LpVDZRRAeEJFZLvaYGyzGZYaedtJ8ZAE+mtaX47MArofDmAxVk3jjjoK
-	 tC5S+ezEvu59ZDg8AQLZk1jfd9qtPlHYCCfYRBb1qWerMaV3yRIoYLz583xP65hd2z
-	 MLr7ghgwwwqFIl4aSjCwkHEkuurd+ppe8Wqaa3hfRrW5wazpknP0GACLeyFA+yMqmj
-	 H9F8dUaU6S7/g==
+	b=WqZKYcU1nu6F2ffXRDvDnAuw65CLGfqMVa+X+pd4XCoQfMw51yvPlcDR+t7I+9dg9
+	 MVmc0jZoYD2VbbH9e1+RDTuxlKTLAk6RWISVS7sXnAT0AHl2L+M6QYlfFgBNsPKTFP
+	 p4FdfcfSpzvF/n0bGdBCExJgsLhlUdhzjMkT3EIxGKGJ6qrB16iBh7DATZfMzGdcg8
+	 nOCQis0sczCjAzPI3zA8GbNhIoEizU2Oj6dXFM8HQlDO2KFSgULPu7uxox/DbWhjWI
+	 ycqtTvaiolBF5UIg40+mdgWcc4QIpZK+L0c81vwNeL3KYcqRMAM9lK0VkUgHlvm5EA
+	 USMnup09YtZiA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D29392653D;
-	Sat, 26 Dec 2026 23:30:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79B6E392653D;
+	Sat, 26 Dec 2026 23:30:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] ptp: Annotate lockless max_vclocks reads and
- updates with READ_ONCE()/WRITE_ONCE()
+Subject: Re: [PATCH net 0/2][pull request] ixgbe: fix MDD handling without VFs
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179832781253.1075103.1060056856081657953.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 23:30:12 +0000
-References: <20261219101955.1945-1-kerem300yt@gmail.com>
-In-Reply-To: <20261219101955.1945-1-kerem300yt@gmail.com>
-To: Kerem KIRMACI <kerem300yt@gmail.com>
-Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- vadim.fedorenko@linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179832781403.1075103.981545873844465515.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 23:30:14 +0000
+References: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
+In-Reply-To: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
+ netdev@vger.kernel.org, t.lamprecht@proxmox.com, jedrzej.jagielski@intel.com,
+ przemyslaw.kitszel@intel.com, horms@kernel.org, s@tyryshkin.me,
+ melissa.romanus@proton.me
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Sat, 19 Dec 2026 13:19:54 +0300 you wrote:
-> ptp->max_vclocks is updated under ptp->n_vclocks_mux in
-> max_vclocks_store(), while max_vclocks_show() and the early check in
-> max_vclocks_store() read ptp->max_vclocks locklessly.
+On Fri, 18 Dec 2026 14:25:21 -0800 you wrote:
+> Thomas Lamprecht says:
 > 
-> Annotate the lockless reads with READ_ONCE() and the update in
-> max_vclocks_store() with WRITE_ONCE() so concurrent sysfs accesses do
-> not cause KCSAN data races or load/store tearing, without taking a
-> sleeping mutex in max_vclocks_show().
+> Since v6.17, X550 adapters without VFs can crash the host on an MDD
+> event, as reported by Melissa on netdev [0], by Viacheslav on
+> intel-wired-lan [1], and by Proxmox VE users [2].
+> 
+> Patch 1 fixes the NULL pointer dereference, and the out-of-bounds
+> vfinfo write for events on PF pools with SR-IOV enabled too. Patch 2
+> stops enabling MDD without VFs, which is how such setups get MDD events
+> at all. Why the hardware flags PF queues is still unclear to me, all
+> reports show tx:80000.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] ptp: Annotate lockless max_vclocks reads and updates with READ_ONCE()/WRITE_ONCE()
-    https://git.kernel.org/netdev/net/c/963f19e64c4a
+  - [net,1/2] ixgbe: fix NULL pointer dereference on MDD event without VFs
+    (no matching commit)
+  - [net,2/2] ixgbe: do not enable MDD without VFs
+    https://git.kernel.org/netdev/net/c/d5d4de7f1c2d
 
 You are awesome, thank you!
 -- 
