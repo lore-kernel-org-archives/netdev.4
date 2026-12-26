@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798255674;
-	b=iRoV/C6F6R/eiNTfEbvJploNFVH751F7wyfT/wh7Ct85bRvbr12lLzhlwSRZCGPHc3mV
-	 Eg0Av8DtklTS0Ie0kAQN4eSAoTcci8aKd5dsEOYiX0sq1wDFV4f/wdNgRsvpfoWEyzOOl
-	 SnIrFqYHAyP5pZVSm1t24fRNMdRPQ+8WGVCz0BGdDuZH7xsJJ46wnrTQpEQk06S3TYTwr
-	 1P2Lpo7hmlVPULvZx7gjwQEA1wGTR5arrMJwrJfgT8BHfV/EJBPdWwNuxpmbMpgswYamp
-	 QihmHvWMExVWuv/0fQKQuUtFBr5o4g52SIStdsYApwby2qAOhwqi8IE89H1dEl73RaA==
+	t=1798260191;
+	b=Bf4XiljNBxZ2ks11iy9qfzF80SM9jdPAMxJ1q5ddUz/ZKjt4495ZF+vyFAUm5kNo87F0
+	 rJVMfL2uY/GWL3ugYrQW5pSyI+tkWwWr+h1s/C1LX3k+LgEnvlxQ5ZYDelAjW9iJ7aZDU
+	 EVfDlrdXbuNBLfp9y0QSG1MufeoVlB/wey+cn6UJoM3d0ALNvYB/seCMY1yySG4Lu73SU
+	 7FuVwuddSvdwt9JcgclDawQAiWBXhfh/81lZN84MmomhqEIYVMPY1s/twusoYk8iHMl10
+	 3xjP/6muRirm+Pb2DBL32zLcmLqzQ3Aakso8ZOSVHfzagfvvyiP+QnZ3gC+NnCWgAcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798255674;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=sViaaXeGyRiEzbufAPQ6iSh4PPT79RzzsUuXSurPvqY=;
-	b=AQNwwMFiats2VG78ZUk3z9e/9JkWqEbMpnN1B5LE7fNuw1Nx5EUBFREECTZ7J5WE/zFP
-	 4N+KTwNgl2NMkUUJ1YfrTu1uAYOhW0H11fc2xId/gd1c8fc7PdhWiiHk1FJjd3emC9rqv
-	 VEVBYoH8ci9L7uLK0+7zu3pNWLxY+ML4paOLpW/YDnNF+EFAE0Gevbe6bsZpW4RpEHbK/
-	 Y/RatO2fsj+ls+o3R9QEuPe0ymmNQZlsHapWl36VQ1ynf69fuyTLinzqAWxNCYOiC+XhN
-	 MUt2TA1T7cvP3bqKAALX5E7FwnhsGcltkyhtNn4W07F9XvSI3yce3bJgVlUIQQgCFrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798260191;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OgoUNCIyF/INXaFvBD6iZBk7tyvflgwEVgfm/Y7EHVM=;
+	b=jzOhqH8B/ufgbeCgSGb5fbcjEv7GYMAZkVa9d6glZfHQUoxc+teXg8E1gPYyE8yIS31T
+	 ejvI5G5GqpwP3TtR93P8sfJW6eH2CfSto0U6JycrpiZbAvXAft5LdUx7b88/nxLTN5J+0
+	 2m7aDS5u6+kWkY9M3DwJk2cwwWWzK1qWBe/qcXYyxIG6+QwBdYoHGFt7xGUowG6NVzSBV
+	 InQlxcbq6VLFFU5Gcr/w6XwTuavDcGvpXXXIQvIcP8+/gvY7b0GamzNkN/dxxYh0PRoxz
+	 KBontFBE0VerQf8vFBb7f7ntn0kfAT3eCUpouFHc6RHkL8i7+6P5UTNwW5mLwPV6pgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LxqiCWMQ;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eldumwi6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A621606A31A;
-	Sat, 26 Dec 2026 03:27:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A621606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F84606A31A;
+	Sat, 26 Dec 2026 04:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LxqiCWMQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sV
-	iaaXeGyRiEzbufAPQ6iSh4PPT79RzzsUuXSurPvqY=; b=LxqiCWMQOjldBIOhQA
-	+DJws8yFMJ4OrZ5dYKY8M5vwMoIQdPO874lG6q3jVPgEo1I2xpY3csjGhy/uSYsx
-	xAjatD4X0JCaahjqOCakohgWpwWyZ3ynykmuK4SxzRErfgiISm6zMcX0541DYi/u
-	9f0KP9QYOjTbkk99tG3ebs5D8=
-Received: from liumingshu.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD331cRNC9riK4aSg--.36506S2;
-	Sat, 26 Dec 2026 11:27:23 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Cc: xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH net v3] virtio-net: ignore announce requests without GUEST_ANNOUNCE
-Date: Sat, 26 Dec 2026 11:27:09 +0800
-Message-Id: <20261226032709.7310-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
-References: <20261225031413.95196-1-17868388227@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eldumwi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C1D1F000D9;
+	Sat, 26 Dec 2026 04:43:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798260191;
+	bh=OgoUNCIyF/INXaFvBD6iZBk7tyvflgwEVgfm/Y7EHVM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=eldumwi6x00UKKqYrRfvN5QXgZu/go8IKBkZgGkvVi/q/WYP/Ct9hIWvn6eMBUWR4
+	 3WNVGxga1c2HL8DSQZskVo+0I2QSxOIqJqQQcmEfsRspv+qaQRDnDvVuoswOFhzDf2
+	 eqLre10ViswfhJVS2JozlsmOxtnFWXfVczoQCKAWm91zS45qLF91mptxQyArXzgvij
+	 Ghy4uAc5e703TtuXP5+DWg39OvBP+Dix0oFEy1xSiUMZbG/h82ZqlyVqQ+iiFgF5pr
+	 wlrsvHAK7ESOl8iApmHilfZCy21rbzP0iCAEKGlB9Qv7Vr9mRzYg9DZ0S9KqrGexHi
+	 9Ei0T8y2wM8dg==
+Subject: Re: [PATCH net v8 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+From: netdev-bot+sashiko@kernel.org
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, brgl@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Sat, 26 Dec 2026 04:43:09 +0000
+Message-ID: <179826018922.179043.3885607930829545927@kernel.org>
+In-Reply-To: <20261222-stmmac-safety-fixes-v8-1-b9c81659dd5d@oss.qualcomm.com>
+References: <20261222-stmmac-safety-fixes-v8-1-b9c81659dd5d@oss.qualcomm.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,62 +71,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD331cRNC9riK4aSg--.36506S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DCw1DKr1DCr47ZrW8Zwb_yoW8CF4xpa
-	9FyFyUuryjgr4UGa1DJanruFy5uFsrtFZrC3yYqw1fuws8AF1UA34jqrWjga1qyFZrCFy3
-	ZF1Fqas2va1DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWq2tUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6hy6omsvNBxxTwAA38
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
-VIRTIO_NET_F_STATUS is negotiated. It does not check whether
-VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+Low priority / nit picks for your consideration:
 
-A device may use this status bit for announcement only after
-GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
-means the device cannot use it for any other purpose.
+- [Low] The commit message does not give the real root cause, and it
+  understates what the patch changes.
 
-Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
-handling is unchanged.
+--
 
-The issue was found while testing virtio-net feature and config
-combinations.
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
-Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
-Cc: Bin Yu <byu@xidian.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
----
-v3:
-  - target the net tree with [PATCH net]
-  - add Acked-by from Michael S. Tsirkin
-v2: https://lore.kernel.org/netdev/20261225031413.95196-1-17868388227@163.com/
-  - rewrite the commit log
-  - describe the status bit handling instead of the observed
-    feature set and status value
-v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
+This commit adds a pre_reset callback to plat_stmmacenet_data, and
+stmmac_reset() calls it before the DMA soft reset. The Qualcomm ETHQOS
+glue driver implements it to enable the SGMII TX-to-RX loopback and set
+RGMII_CONFIG_FUNC_CLK_EN. This gives the DMA reset a clock when the
+external PHY is not providing one.
 
- drivers/net/virtio_net.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c3..0e4e9f4 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
- 				 struct virtio_net_config, status, &v) < 0)
- 		return;
- 
--	if (v & VIRTIO_NET_S_ANNOUNCE) {
-+	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
-+	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
- 		netdev_notify_peers(vi->dev);
- 		virtnet_ack_link_announce(vi);
- 	}
+[Severity: Low]
+This explains why the PHY RX clock is missing. Could the message also say
+why the loopback workaround from commit 3c466d6537b9 was not active at
+reset time? That looks like the actual root cause.
+
+ethqos_mac_finish_serdes() clears the loopback on every phylink major
+config:
+
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_mac_finish_serdes() {
+	...
+	qcom_ethqos_set_sgmii_loopback(ethqos, false);
+	...
+}
+
+Before this patch, the only runtime path that turned it back on was
+ethqos_clks_config(true). That runs only at probe and on runtime resume:
+
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_clks_config() {
+	...
+		qcom_ethqos_set_sgmii_loopback(ethqos, true);
+		ethqos_set_func_clk_en(ethqos);
+	...
+}
+
+stmmac_release() drops its runtime PM reference with an asynchronous
+pm_runtime_put(). stmmac_open() takes it back with
+pm_runtime_resume_and_get().
+
+stmmac_reset_subtask() closes and reopens back to back:
+
+	dev_close(priv->dev);
+	dev_open(priv->dev, NULL);
+
+In that case the device normally never runtime suspends, so the loopback
+is never turned back on. The reopen then reaches stmmac_reset() through
+stmmac_hw_setup()->stmmac_init_dma_engine(), with the loopback still
+cleared from the previous link up.
+
+Nothing in that sequence depends on the safety error. Any quick
+close/open on SGMII or 2500BASE-X boards with needs_sgmii_loopback set
+would reach the reset with the loopback off. The fix covers those cases
+too, because the hook sits in stmmac_reset().
+
+Should the subject and description cover that wider scope?
+
+> Add a new pre_reset hook to plat_stmmacenet_data, and assign callback
+> in Qualcomm ETHQOS glue driver implementing pre-reset setup (SGMII loopback
+> and function clock enable), and performing the pre-reset check in
+> stmmac_reset() before the actual DMA reset in stmmac core.
+
+The phrase "performing the pre-reset check" does not match the code.
+qcom_ethqos_dma_pre_reset() only writes registers and does not check
+anything.
+
+The message also leaves out two things:
+
+  - qcom_ethqos_probe() installs plat_dat->pre_reset for every qcom-ethqos
+    compatible, including the RGMII-only ones.
+  - The hook runs before every DMA reset (open, resume, MTU change, reset
+    subtask), not only when recovering from a safety error.
+
+On RGMII variants the extra FUNC_CLK_EN write looks like a no-op.
+qcom_ethqos_probe() and ethqos_fix_mac_speed_rgmii() already set that
+bit.
+
+Could the message mention this, since stable backporters will use it to
+judge the scope of a Fixes-tagged change?
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d%40oss.qualcomm.com
