@@ -1,107 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798255574;
-	b=Y+1xLeWJhURBroij9JPYmbQeAKjftFirOcCvxOEtzQiU5AdfhFkaxe1iKUnPJxElz3dB
-	 YLzxTXkM3XFe9091+O7Uyh/ShVWer3SW4pEX7b+xxs2Br3OMbDBFwpLMaI0iZJChTBVFl
-	 IlE2AZV5MwWT/rcsqR+GWLZaewyjiOmf8Gz5vn9vC+wb728ar+u+dfpsIIvq+c3bkYfHT
-	 qg+RR+igSRbE7ba7IO1drFsdjFw9r8ArsOZMSEgqi9BW53kg0OLUk5KdZQTtckPCR1Jvo
-	 j/EAUTiShZ5izC/V5tKr0Z0YZJAMVz/2n15kXfka0uibad8kfpJURx+Ts8BG4/It/WA==
+	t=1798255674;
+	b=iRoV/C6F6R/eiNTfEbvJploNFVH751F7wyfT/wh7Ct85bRvbr12lLzhlwSRZCGPHc3mV
+	 Eg0Av8DtklTS0Ie0kAQN4eSAoTcci8aKd5dsEOYiX0sq1wDFV4f/wdNgRsvpfoWEyzOOl
+	 SnIrFqYHAyP5pZVSm1t24fRNMdRPQ+8WGVCz0BGdDuZH7xsJJ46wnrTQpEQk06S3TYTwr
+	 1P2Lpo7hmlVPULvZx7gjwQEA1wGTR5arrMJwrJfgT8BHfV/EJBPdWwNuxpmbMpgswYamp
+	 QihmHvWMExVWuv/0fQKQuUtFBr5o4g52SIStdsYApwby2qAOhwqi8IE89H1dEl73RaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798255574;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
-	b=T8qgo/iF1OQ1nSCo1qwbZjgsIxdESnDWxi6ZkV10+InyYq9vpa8whj/NvZghT6lokVDR
-	 jT2RA7Mscru85nVP0gKCGe+Fgz8+C9T1fMhEI37U0BZGajuVyIoArPJrtIuKsgIZYx9Ru
-	 ptpczNgnCypaCtdgK4JhVJCth2j8BfXT0s41PHgsxvuqszYbjZz5qBth3D04UqMoNe3hT
-	 q2TyCrEZ0ugq6mL+F3C5YDruYVxgy+e29gA6B7pk5JtALpWU/t0qBckMQBV0jf5HSgnPC
-	 N6pjmrBBpT/qhKwazC4wNnBQXfmTgRAluoZr8dp7SGQ7q1fHWEWMKTUTFA0k93bEUgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255674;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=sViaaXeGyRiEzbufAPQ6iSh4PPT79RzzsUuXSurPvqY=;
+	b=AQNwwMFiats2VG78ZUk3z9e/9JkWqEbMpnN1B5LE7fNuw1Nx5EUBFREECTZ7J5WE/zFP
+	 4N+KTwNgl2NMkUUJ1YfrTu1uAYOhW0H11fc2xId/gd1c8fc7PdhWiiHk1FJjd3emC9rqv
+	 VEVBYoH8ci9L7uLK0+7zu3pNWLxY+ML4paOLpW/YDnNF+EFAE0Gevbe6bsZpW4RpEHbK/
+	 Y/RatO2fsj+ls+o3R9QEuPe0ymmNQZlsHapWl36VQ1ynf69fuyTLinzqAWxNCYOiC+XhN
+	 MUt2TA1T7cvP3bqKAALX5E7FwnhsGcltkyhtNn4W07F9XvSI3yce3bJgVlUIQQgCFrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U6uLrLxH;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LxqiCWMQ;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DFC606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 03:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DFC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A621606A31A;
+	Sat, 26 Dec 2026 03:27:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A621606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U6uLrLxH
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f79ad9e321so19618145ad.1
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 19:26:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798255573; x=1798860373; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
-        b=U6uLrLxHLjlqwL+BjMIwtjQCaCglxHWsHvTGaZnwSE0yHbAlWOjj1TAV9dnSvfFsJJ
-         mR0cjSQnTFsdnhhXRfbfWyORH+QZ9xqnDktbYto6vQyXqT4cbMfbd8BpS/ET2lCH+hsK
-         rYQROIAF0MOLzRLuufCtZb92pDfBVNHOLwf5E2Yyp7h4610ay558WgfAT7g13P0uAMPL
-         IR3afvJbx5jQw16i65hp1iaiIEuiX5Yx+AGFXZz1TrYcoGIINgoj4Oneq3lGdAf/VFZG
-         peP6a/Ypai5mbJstNR+5tFVJ/sNE2GtpJNosFoXX3Es7jW+yVQem/w4I7ss7RA+2x25D
-         /y6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798255573; x=1798860373;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PDfMt03U2Pw2LSdpJG+Uv8D3Cgtg8jWHkgIIqq7syEg=;
-        b=H4kgWlJQXV+Upn/3Th7T0RcedfdUv46aUpdAVe+a9v9GDhYm+rHpjHRIN4bnZKpR1w
-         GuzSh6WqlJ4z4/LdjnFHCN3XgRn/G7TO1/TND6fBhHofWqDzDp1IU6CZ7iBQgdidwybu
-         1enOLUGzVEcX+5sF2q4bQ0pxJ4wYxerpK9wPSI2andO0bEPJajZeO9KON2+r2j+MKa/o
-         NxNR7vRME3KMC1LAacrTSDL8Ak1gIX99UWnnF8bo6pbhfXZOwStbdDBKQXnXJt/eZqYm
-         BNea1OQtqH0uD5Na6mgBZTKy3nla2r9CMhXDu2nBdpIpsPDHmq0rPw5NFCHIix/zR5nW
-         U1mQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpi3THC7Ino8wuiXFtZesFCy3x++rSKSxl2u5qHapXI4rZHNM3cp02+tRrPo2fGZ2j7AUIULQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvtXfXtjT2ThwwSAFPAaabJjDLstBxuoq8ZeVS24Yn2Z5Q2xhQ
-	88tWI9LTvPvp2g2as08ljClgNZV2hbYhz0CYniQvLThEb+QBqLLf/3YR
-X-Gm-Gg: AZFdTZdaTjs/5m+NFnXXMhY/c92SKXWzv/ZojNuquhWM2jpIvrSye495Or560DzF1cR
-	khqChpiXOmiTZ6aQDicOaKAtv4v9AqhPwOaG6pjTwvc6qc7utR8TlNwTJLBeuS0Ny8nhpucuS0m
-	Wdutj4UAAw/ycIkPJscc97kVnow3NtQS+hIX2pM4xP2y515QhikhTJxBWOYdOJwLuDAk7Ey4ZUj
-	Y6gfo+KQB8kwENTQeMm0wouW0dJFgp7Pd9hXdgfxb2x7aLBBo7NkD/W8jbc6btun9YflRzeYye0
-	tp8ZOHmj6oTciAUq2M9BSGMtWpTpEAm7i3aJr7d1VZIVm98n5RVJynCHCstVsfUwq/GJ1GH2Cqv
-	Axv2/l0Iad/FAGeeIR8K7H6/p0cUCivzyUpnRU7RHurwCiMCdBtOzOqHUWWhzjisPJydduA2L8w
-	yeLRCIwEipGYNe8Sn+jy6RCKwcnIC8bw7FQe7Fkx1VT8WapNha8VfKgpxvdtXZLGc8SPKZGVHhS
-	awD9seGegu7Y4QllTRV9GAT6a4c7EnUL+0hbRW6VIC6iQhQl/FnxS05vh6W5hUkByZTSl/BeraX
-	qbxBYNe/WdsqdxLwnd/tUes97v/DScKAO41hvjE6eU59j6Ko/8nSj+TmkSqWAP9QkLRU56gHojP
-	t/HmPhlPdYBKsH5Zs47o7t/7Wd/mww/+ZDQ==
-X-Received: by 2002:a17:902:f550:b0:2f7:1c9f:1318 with SMTP id d9443c01a7336-2f77210de00mr128502215ad.16.1798255573242;
-        Fri, 25 Dec 2026 19:26:13 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7882f4b09sm69666125ad.33.2026.12.25.19.26.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:26:12 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Gal Pressman <gal@nvidia.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Phan Son <sonunix@gmail.com>,
-	kernel-team@meta.com,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LxqiCWMQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sV
+	iaaXeGyRiEzbufAPQ6iSh4PPT79RzzsUuXSurPvqY=; b=LxqiCWMQOjldBIOhQA
+	+DJws8yFMJ4OrZ5dYKY8M5vwMoIQdPO874lG6q3jVPgEo1I2xpY3csjGhy/uSYsx
+	xAjatD4X0JCaahjqOCakohgWpwWyZ3ynykmuK4SxzRErfgiISm6zMcX0541DYi/u
+	9f0KP9QYOjTbkk99tG3ebs5D8=
+Received: from liumingshu.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD331cRNC9riK4aSg--.36506S2;
+	Sat, 26 Dec 2026 11:27:23 +0800 (CST)
+From: Mingshu Liu <17868388227@163.com>
+To: mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
 	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	regressions@lists.linux.dev,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
-Date: Sat, 26 Dec 2026 08:56:03 +0530
-Message-ID: <20261226032603.36997-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	virtualization@lists.linux.dev
+Cc: xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	byu@xidian.edu.cn,
+	Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: [PATCH net v3] virtio-net: ignore announce requests without GUEST_ANNOUNCE
+Date: Sat, 26 Dec 2026 11:27:09 +0800
+Message-Id: <20261226032709.7310-1-17868388227@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
+References: <20261225031413.95196-1-17868388227@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,167 +70,61 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD331cRNC9riK4aSg--.36506S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DCw1DKr1DCr47ZrW8Zwb_yoW8CF4xpa
+	9FyFyUuryjgr4UGa1DJanruFy5uFsrtFZrC3yYqw1fuws8AF1UA34jqrWjga1qyFZrCFy3
+	ZF1Fqas2va1DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWq2tUUUUU=
+X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6hy6omsvNBxxTwAA38
 
-UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
-wrong checksum and get dropped. The reporter sees this with QUIC from a
-VM on a host with an ixgbe NIC.
+From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 
-The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
-to cover the whole skb, like for TCP. Since the commits below it only
-covers one segment. Intel NICs and fbnic then send a wrong inner
-checksum. For NICs that calculate that one themselves, the outer
-checksum is wrong.
+virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
+VIRTIO_NET_F_STATUS is negotiated. It does not check whether
+VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
 
-Cover the whole skb again, and use skb->len for the old length, since
-uh->len can be the length of one segment. This also fixes nested
-tunnels, and packets over 64K.
+A device may use this status bit for announcement only after
+GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
+means the device cannot use it for any other purpose.
 
-Only GSO_PARTIAL needs uh->len to be one segment, so go back to the full
-length for other GSO skbs. mpnic relies on the changed checksum, so
-adjust it too.
+Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
+handling is unchanged.
 
-Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
-Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
-Reported-by: Phan Son <sonunix@gmail.com>
-Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+The issue was found while testing virtio-net feature and config
+combinations.
+
+Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+Cc: Bin Yu <byu@xidian.edu.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
 ---
+v3:
+  - target the net tree with [PATCH net]
+  - add Acked-by from Michael S. Tsirkin
+v2: https://lore.kernel.org/netdev/20261225031413.95196-1-17868388227@163.com/
+  - rewrite the commit log
+  - describe the status bit handling instead of the observed
+    feature set and status value
+v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
 
-Notes:
-    v2:
-    - Always use skb->len for the old length, as suggested by Gal. This fixes
-      nested tunnels.
-    - Only set uh->len to one segment with GSO_PARTIAL. v1 broke the checksums
-      of packets that are split because of their frag_list and then segmented
-      again in software. Found by Sashiko.
-    - Use 32 bit lengths for the checksum, for packets over 64K. Found by
-      Sashiko.
-    
-    v1: https://lore.kernel.org/netdev/20261224105826.501365-1-danishkhateeb03@gmail.com/
-    
-    Gal: I didn't mean nested tunnels in the v1 notes, but VXLAN packets that
-    a device passes on after GSO_PARTIAL, and that are then segmented again in
-    software. Their outer checksum is still wrong, with and without this
-    patch. I only saw that with a test driver.
-    
-    Son: Thanks for testing v1. The code has changed, so I didn't add your
-    Tested-by. Could you test this version too?
-    
-    Tested with KASAN and igb in QEMU, changed to segment like the 82576
-    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each:
-    - VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns over
-      VXLAN: all arrive, also when the NIC ignores the inner checksum from the
-      driver.
-    - VXLAN in VXLAN over veth, with tx-gso-partial on: 120 arrive before, all
-      after.
-    TCP over VXLAN and plain UDP still work, and udpgso.sh passes.
-    
-    The inner checksum that the TSO functions of ixgbe, i40e, ice, fbnic and
-    mpnic prepare is correct in all five. I tested the frag_list and over 64K
-    cases with skbs built in a test module.
-    
-    The mpnic part is only needed since its UDP segmentation offload was
-    added (6617d7ba6ea8), so stable kernels don't need it.
-    
-    An LLM was used to help with this patch.
+ drivers/net/virtio_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++---
- net/ipv4/udp_offload.c                       | 23 +++++++++++++++-----
- 2 files changed, 21 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-index c5b606e39090..b3ec16421b80 100644
---- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-+++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
- 	struct skb_shared_info *shinfo;
- 	unsigned int l4len, hdrlen;
- 	unsigned char *l4hdr;
-+	__be16 payload_len;
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c3..0e4e9f4 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
+ 				 struct virtio_net_config, status, &v) < 0)
+ 		return;
  
- 	if (skb_cow_head(skb, 0))
- 		return true;
- 
- 	shinfo = skb_shinfo(skb);
- 	l4hdr = skb_checksum_start(skb);
-+	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
- 
- 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
- 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
--		__be16 payload_len;
- 
- 		l4len = __tcp_hdrlen(tcph);
--		payload_len = cpu_to_be16(skb->len -
--					  skb_checksum_start_offset(skb));
- 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
- 	} else {
- 		struct udphdr *udph = (struct udphdr *)l4hdr;
- 
- 		l4len = sizeof(*udph);
--		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
-+		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+-	if (v & VIRTIO_NET_S_ANNOUNCE) {
++	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
++	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
+ 		netdev_notify_peers(vi->dev);
+ 		virtnet_ack_link_announce(vi);
  	}
- 
- 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8c77f6f95fb1..efd69bf2836a 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -485,8 +485,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	unsigned int sum_truesize = 0;
- 	struct sk_buff *segs, *seg;
- 	struct udphdr *uh;
--	unsigned int mss;
-+	unsigned int mss, len;
- 	bool copy_dtor;
-+	__wsum partial;
- 	__sum16 check;
- 	int ret = 0;
- 	u16 newlen;
-@@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 						  ip_hdr(gso_skb)->daddr, 0);
- 	}
- 
-+	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
-+	 * the length of one segment.
-+	 */
-+	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
-+			   (__force __wsum)htonl(gso_skb->len));
-+
- 	skb_pull(gso_skb, sizeof(*uh));
- 
- 	/* clear destructor to avoid skb_segment assigning it to tail */
-@@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 
- 	/* compute checksum adjustment based on old length versus new */
- 	newlen = sizeof(*uh) + mss;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+	if (skb_is_gso(segs))
-+		mss *= skb_shinfo(segs)->gso_segs;
-+	len = sizeof(*uh) + mss;
-+	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
-+		newlen = len;
-+	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
- 
- 	for (;;) {
- 		if (copy_dtor) {
-@@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
- 	 * segment may not be full MSS, account for that in the checksum
- 	 */
--	if (!skb_is_gso(seg))
--		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
-+	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
-+		newlen = len;
-+	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
- 
- 	udp_set_len_short(uh, newlen);
- 	uh->check = check;
-
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 -- 
-2.98.0
+2.34.1
 
