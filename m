@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798260193;
-	b=HJspyVPqlmL3xw39IzsCPcOV1OXhiALz510w2CqJOilEF0KbwXhYWdoG8uoK3RYgfkkc
-	 xXOAzy5aiYBH29OagTEkoGAIBLyPaiQ77qz12b0t22hyM9W3igsLHg5VaP5ynyPsNUi2d
-	 uBcaIIIZXoOgba91SOJbwj5n4YC9WbLu04vHUgsF+CHTTT/sYJ4nay+QesU2f3yi2RWiQ
-	 nppVohUt45uPjQDd55Whbc5eRfP5RHEzoGO+uHO5eYcx+1XLjPb/Yno+RCYyh9Ex28JLT
-	 qRAlBY4Y5+96ncKnp0DI4Xq2TKgbRYJRDTMAdXD8GwvR5lVtglPPRuz54arkEyDweww==
+	t=1798263878;
+	b=G1M3HBTLcjNtrj6eybo/BHYwpHIKuFj074KzOhzuSH/15CwhI9wI9WfcQsckulIMKuls
+	 qe61XTEVHgyXrtA86dxDrF/MRZtBI3C0WUn+8MwVyivd/+pxAthPSktaNpnkeh3VTBP/m
+	 Tjcu7lci2slZmSr0ltLiV6EJ0KvWSqv1amx4Q/jRusYsQj8f1fx2adB7TH5F21SaKjZ26
+	 KShQzwr6nw3dbWmPePoSRGZAg916QidBPn4VjSY28Wf8FnXg+3R2lZ2IeYcVFT4e2CFih
+	 01xsijfeULMKozJDNG9vVzcq21BEw+sE7iAcy3wEfOdT+4RXM08nUS+XIyNze1sHhfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798260193;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=96RDz/59/esGcR4jJGIF70gsxCYBkbLlpGC2+aps9UA=;
-	b=hiMnjbaYFJ3cZkAV3OtLNCseEo6W/LqBzbzpicBtK4CjsIGikX6ZsQhVnklwxG/DmMDh
-	 NHfwpmhyNfE3yIgRbkiR6bSlMttNUYFW8WQLcUuu1uow/EAa0GEq5dRJYCNe5hXrA01hY
-	 y8uqmPSadEqlPkbk5tR8dd67NYJpIDS8+84KDzveblZbcDkzzBAl03gAi7q7ottqXrpeX
-	 yqwqn98p9DT1fJJGoxiaHU3XOiN97c1fztC75wSEZGIlDW+30LYJcYatsg8w4WURX9rMX
-	 m0BtqQJcMj4URVU9g1LMNWHMT5n3i68A1bh0p4sa5eMvCCbl9BhOU4m8mRBahQLvP0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263878;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=qhbUajEiFPCSO5gFON/GIsRiSW4NQrQ2k4QUP/wIuNw=;
+	b=FMbta5t1C3L0+b+z7tzm2hPQfc0BZKPlOe8Of8E7hJm1DCaQpX92dppXtou96D3yZSpi
+	 1h4AJsPBDPU/uF+HOkDzpLXo9bB7PITjjzYdbOAGA8gNovt8oZSFHuWsEoSQ+FCjqwNN7
+	 tUo554KqJ5kcKazlNpFTrssPVBECr9pSH6ICNki7hfrUPGh/GQNeUmED42yoTlY9i9RAZ
+	 FduM2MTIwA0ooNsqMjNBWvxN4QxSCWiOXsni00uogMaAWm47Pi6KqMyp//Ke4DDtt+cuO
+	 +GnHQOPNZOGqGO5n8ouHDTMbyBz+bzlxJ/xud/MKuuiPyYIGoET0y3d9NyShBedXjRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jf7albN/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C92606A323;
-	Sat, 26 Dec 2026 04:43:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf7albN/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E5E1F000DA;
-	Sat, 26 Dec 2026 04:43:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798260193;
-	bh=96RDz/59/esGcR4jJGIF70gsxCYBkbLlpGC2+aps9UA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Jf7albN/vHvRh1LiLEY2XnLBaM6zO9JJrhUHaWBleMTZaEjBq5dWNF/ctVbkZlNxp
-	 JIPu+qorvzxyDxAlWqlhKtlrCHA/4h2LjEvC7vCr3KxMNzsglyba/XHSJo4GjQkySY
-	 0mZCfTIOexAmQNRpriJPgLnxjNKVPJwPELbSPo1zu30vJHQGG680ehdVebA9aJWN8v
-	 9SFgGDRJUxtyzs8v4RpjNM5ICxLkJZPy9RzvyPSEQuMdkyhbVNTcmKBSgkpdrg4u1Z
-	 6cZ1cheodVV8DFOUVPxCh54zmtqJhSWQ5KK7C/+1OIkIBhmU9phlaPHG+CoBfWPpGA
-	 pCb09cGV9wzPw==
-Subject: Re: [PATCH net v8 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-From: netdev-bot+sashiko@kernel.org
-To: hongmei.xu@oss.qualcomm.com
-Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, brgl@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
- andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
- bpf@vger.kernel.org
-Date: Sat, 26 Dec 2026 04:43:11 +0000
-Message-ID: <179826019159.179043.10940432695822498270@kernel.org>
-In-Reply-To: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
-References: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E392606A320
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 05:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E392606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58c765b527bso1854272b6e.0
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 21:44:38 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798263877; x=1798868677;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qhbUajEiFPCSO5gFON/GIsRiSW4NQrQ2k4QUP/wIuNw=;
+        b=JxV7tcv72j7e0/so2QJUc2ehD1Bs5cCzUMqejf8oAzEL264nEZm0Q+DKVgUU1HiUGL
+         N5loh9OwXHyeXAWyIJFWbtDnFCPBS+g7zI73MtS8ji2nH2UOaexByYI+OvzqVpogq2dJ
+         8np1fkTUbgYUvIzoYFPgmUcjird/PEGrz8Zu9Je1NZgvReu6ZnncyN2hpokwBOOOY+DN
+         vu9C9mbe+2kRcQqqDiqi5hQY0Q+A9wanMhPmaRrXEVcbWbGBxLHxd41inoEzie90dLJI
+         BtSDuzHIgMsQdiMq7H2HgD7uN6xn5iHaNQMpmToZTadTb9+cY0UPuDPmytzlK8CvK1Pp
+         6Qeg==
+X-Forwarded-Encrypted: i=1; AL+hErGQj5XUX94jPbBQNENjAav9bBHf61LcDfV5ryIYYwMwkGOLIBOpHYWc14ID65WVdDD6TnO//Rs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSoTUliEeA+BUTPzSul8l9mWTHAoNA5tjermj4HSDnIVO4kPON
+	klRu+aWqyTT+w+JbXoOb9kCcQx2e23DxRKB0gdTARj649BUxVtpn6KSyfyAcP3EBl+Jw/0v/KcE
+	soGB5e1EbFyGhRXlgenvo9f9S17ees6C/e9s9qUdO6KDIlW62VjhZmNTamEA=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,610 +58,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 12 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 10 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says safety interrupts are 'suppressed'
-  before request_irq() and across link-down/up.
-- [Medium] The commit message blames the IRQ storm on stale status
-  latched during boot that fires once request_irq() is called.
-- [Medium] The patch changes what an existing zero field in struct
-  stmmac_safety_feature_cfg means, and the existing platform…
-- [Medium] The RCWE-based write-back gating is applied to only one of the
-  four safety status registers, and the commit message gives no reason.
-- [Medium] The new XGMAC_RXFCEIE define (BIT(16) of
-  XGMAC_MTL_ECC_INT_ENABLE, dwxgmac2.h:290) contradicts the…
-- [Medium] The new drain of FuSa status registers now also runs from the
-  phylink mac_link_down() callback, and from mac_link_up() when…
-- [Medium] ECC checkers, data-path parity and FSM parity/timeout are now
-  switched off and back on at runtime while the datapath is live.
-- [Medium] net: stmmac: XDP reopen cycles IRQs without draining safety HW
-  or phylink
-- [Medium] net: stmmac: __stmmac_open() registers IRQs before
-  phylink_start() and NAPI
-- [Medium] net: stmmac: NULL safety_cfg skips status drain on link up
-- [Low] A patch tagged Fixes: 5c2215167d12 also carries unrelated feature
-  work.
-- [Low] net: stmmac: safety_feat_config() relies on fragile all-zero
-  sentinel checks
-
---
-
-net: stmmac: fix MAC safety IRQ storm before handler registration
-
-This commit tries to fix a safety IRQ storm. It disables and drains the
-FuSa interrupt sources in stmmac_hw_setup() before request_irq(), turns
-safety features back on in stmmac_mac_link_up() and turns them off again
-in stmmac_mac_link_down().
-
-It also reworks the dwmac5 and dwxgmac3 safety_feat_config() helpers to
-add a disable path. On XGMAC it adds per-field gating and new RXF/SGF
-error counters. Finally, it reorders __stmmac_open() so that
-phylink_start() runs after request_irq().
-
-> MAC fault HW interrupt is enabled by default at power-on. Stale status
-> accumulated during boot asserts the HW interrupt line before the handler
-> is registered. When the safety IRQ is registered in stmmac_open() on
-> ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfig
-> is preempted continuously, leading to RCU stalls and a watchdog crash.
-
-[Severity: Medium]
-Is stale status really the whole root cause? The handler that
-request_irq() installs already reads and writes back every safety status
-register:
-
-stmmac_safety_interrupt()
-  stmmac_safety_feat_interrupt()
-    dwxgmac3_safety_feat_irq_status()
-      dwxgmac3_handle_mac_err()  /* XGMAC_MAC_DPP_FSM_INT_STATUS */
-      dwxgmac3_handle_mtl_err()  /* XGMAC_MTL_ECC_INT_STATUS */
-      dwxgmac3_handle_dma_err()  /* XGMAC_DMA_ECC_INT_STATUS,
-                                    XGMAC_DMA_DPP_INT_STATUS */
-
-dwmac5_safety_feat_irq_status() does the same for the dwmac5 registers.
-
-The first invocation would clear a one-shot stale latch, so it isn't
-clear how that alone causes a storm. The new drain in stmmac_hw_setup()
-also runs after the DMA software reset in stmmac_init_dma_engine().
-
-For a real storm, one of two things seems necessary. Either the
-condition keeps re-asserting, for example an FSM timeout while the link
-or clocks are down. Or stmmac_global_err() forms a loop: reset subtask,
-dev_close()/dev_open(), re-enable, fire again.
-
-Could the commit message say which mechanism actually drives the storm?
-That would show whether the fix is minimal or whether it hides a
-persistent hardware fault.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> index f1bb981cab7cd..36e1de772a1ac 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  	if (!asp)
->  		return -EINVAL;
->  
-> -	if (!safety_feat_cfg)
-> +	if (safety_feat_cfg) {
-
-[Severity: Medium]
-Should the NULL case skip the status drain?
-
-Only dwmac-intel, dwmac-mediatek and stmmac_pci allocate
-plat->safety_feat_cfg. Every in-tree XGMAC platform and the DT-based
-dwmac5 platforms, including dwmac-qcom-ethqos, pass NULL. On those,
-stmmac_mac_link_up() takes this else branch and unmasks the interrupts
-without clearing the ECC and DPP/FSM status registers first.
-dwmac5_safety_feat_config() has the same structure.
-
-The earlier drain in stmmac_hw_setup() doesn't fully cover this. It runs
-before stmmac_mac_set(true), stmmac_start_all_dma(), the PTP/EST setup
-and phylink_start(), so status can still latch between there and link
-up.
-
-On XGMAC, for example, the disable path masks XGMAC_DCEIE but none of
-the XGMAC_MTL_ECC_CONTROL bits it sets cover the descriptor cache
-checker. DMA activity before link up can still latch DCES/DAMS/DUES, and
-XGMAC_DCEIE is then set again unconditionally further down.
-
-The XDP path is another way in. stmmac_xdp_release() calls
-netif_carrier_off() without disabling the safety features. If
-phylink_resolve() runs before stmmac_xdp_open() restores the carrier, it
-can call stmmac_mac_link_up() with no stmmac_mac_link_down() before it,
-so nothing has been drained.
-
-In either case the safety IRQ fires on link up for an old event. That
-logs a misleading error, and if the error is uncorrectable,
-stmmac_global_err() resets the adapter for no good reason.
-
-The commit message says the skip is deliberate, but doesn't explain why
-NULL should differ from a cfg with every field set, which does drain at
-the same point. Could both helpers select all_safety_feats first and
-then run the same disable/drain sequence for everyone?
-
-[ ... ]
-
-> +		/* 2. Disable FSM parity/timeout and DPP */
-> +		if (asp > 0x1) {
-> +			value = readl(ioaddr + MAC_FSM_CONTROL);
-> +			value &= ~(PRTYEN | TMOUTEN);
-> +			writel(value, ioaddr + MAC_FSM_CONTROL);
-> +
-> +			value = readl(ioaddr + MTL_DPP_CONTROL);
-> +			value &= ~(EPSI | EDPP);
-> +			writel(value, ioaddr + MTL_DPP_CONTROL);
-
-[Severity: Medium]
-Does this change what a zero field in struct stmmac_safety_feature_cfg
-means for existing platforms?
-
-Before this patch, dwmac5_safety_feat_config() only OR'ed bits in. A zero
-field left the register at its reset or firmware value:
-
-	if (safety_feat_cfg->edpp)
-		value |= EDPP;
-
-Now this block runs first for any non-NULL cfg. That includes the enable
-call from stmmac_mac_link_up() with plat->safety_feat_cfg. Afterwards,
-only fields set to 1 are turned back on.
-
-ehl_common_data(), tgl_common_data() and adln_common_data() in
-dwmac-intel.c set these fields to zero:
-
-	plat->safety_feat_cfg->epsi = 0;
-	plat->safety_feat_cfg->edpp = 0;
-	plat->safety_feat_cfg->prtyen = 0;
-	plat->safety_feat_cfg->tmouten = 0;
-
-On those parts, wouldn't data path parity and FSM parity/timeout now be
-forced off on every hw_setup and link cycle, rather than left at their
-default? Whether protection is actually reduced depends on the reset
-values of these bits, which I couldn't confirm.
-
-The field comments in include/linux/stmmac.h still say "enable ...",
-even though zero now means "force off".
-
-The two implementations now also read the struct differently.
-dwxgmac3_safety_feat_config() gates RPCEIE/ECEIE/RXCEIE/TXCEIE/TCEIE on
-the fields. dwmac5_safety_feat_config() still sets them unconditionally,
-so tgl/adln with mrxpee = 0 still get RPCEIE on dwmac5.
-
-No existing initializer sets the new mrxfee and hdmaee fields. A future
-XGMAC glue driver that copies the current pattern would silently disable
-RXF and HDMA ECC.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> index f8ab347f7b5b9..c7bb4d3d215cb 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-
-[ ... ]
-
->  #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
-> +#define XGMAC_RXFCEIE			BIT(16)
->  #define XGMAC_RPCEIE			BIT(12)
->  #define XGMAC_ECEIE			BIT(8)
->  #define XGMAC_RXCEIE			BIT(4)
-
-[Severity: Medium]
-Is BIT(16) the right bit for the RXF correctable error enable?
-
-Each existing enable uses the same bit as its status bit in
-XGMAC_MTL_ECC_INT_STATUS:
-
-  TXCEIE BIT(0)  / TXCES
-  RXCEIE BIT(4)  / RXCES
-  ECEIE  BIT(8)  / ECES
-  RPCEIE BIT(12) / RPCES
-
-Later in this patch, dwxgmac3_mtl_errors[] puts the new status bits
-here:
-
-	{ true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 */
-	...
-	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
-
-By that pairing, the RXF correctable enable would be BIT(20) and BIT(16)
-would be the SGF GCL enable.
-
-dwxgmac3_safety_feat_config() always sets XGMAC_RXFCEIE on XGMAC. No
-XGMAC platform passes a cfg, and all_safety_feats has mrxfee = 1.
-
-If the table is right, this unmasks SGF GCL correctable errors and never
-unmasks the RXF ones. If the header is right, RXF errors are counted as
-SCES and the RXFCES counter never moves.
-
-Which one matches the databook?
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09c..cd19210258fb3 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -684,10 +684,12 @@ static void dwxgmac3_handle_mac_err(struct net_device *ndev,
->  				    void __iomem *ioaddr, bool correctable,
->  				    struct stmmac_safety_stats *stats)
->  {
-> +	bool w1c = !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCWE);
->  	u32 value;
->  
->  	value = readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> -	writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> +	if (w1c)
-> +		writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-
-[Severity: Medium]
-Why does only XGMAC_MAC_DPP_FSM_INT_STATUS get the RCWE gate?
-
-The other three status registers are still written back
-unconditionally:
-
-  XGMAC_MTL_ECC_INT_STATUS in dwxgmac3_handle_mtl_err()
-  XGMAC_DMA_ECC_INT_STATUS and XGMAC_DMA_DPP_INT_STATUS in
-  dwxgmac3_handle_dma_err()
-
-The new drain in dwxgmac3_safety_feat_config() does the same, and dwmac5
-has no RCWE handling at all.
-
-Writing back the value just read is a no-op in clear-on-read mode. In
-write-1-to-clear mode it clears exactly the bits that were read. So the
-old unconditional write-back already worked in both modes.
-
-RCWE resets to 0, so by default the MAC DPP/FSM status is now never
-written back. Two cases look risky:
-
-  - an XGMAC/XLGMAC revision sharing this code needs a write to clear
-    this register regardless of RCWE
-  - 0x290 is not MAC_CSR_SW_Ctrl on some core
-
-In either case, wouldn't the safety IRQ stay asserted and
-stmmac_global_err() reset the device every time? That is the same storm
-this patch is trying to fix.
-
-Also, the new XGMAC_MAC_CSR_SW_CTRL define sits inside the MTL register
-block in dwxgmac2.h.
-
-> @@ -710,13 +712,13 @@ static const struct dwxgmac3_error_desc dwxgmac3_mtl_errors[32]= {
->  	{ true, "RPAMS", "MTL RX Parser Memory Address Mismatch Error" },
->  	{ true, "RPUES", "MTL RX Parser Memory Error" },
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 15 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 16 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 17 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 18 */
-> +	{ true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 */
-> +	{ true, "SAMS", "MTL SGF GCL Memory Address Mismatch Error" }, /* 17 */
-> +	{ true, "SUES", "MTL SGF GCL Memory Uncorrectable Error" }, /* 18 */
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 19 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 20 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 21 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 22 */
-> +	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
-> +	{ true, "RXFAMS", "MAC RXF Memory Address Mismatch Error" }, /* 21 */
-> +	{ true, "RXFUES", "MAC RXF Memory Uncorrectable Error" }, /* 22 */
-
-[Severity: Low]
-This isn't a bug, but this patch has a Fixes: tag and also adds new
-features:
-
-  - new mrxfee/hdmaee fields in include/linux/stmmac.h
-  - new XGMAC register and bit definitions
-  - the newly enabled XGMAC_RXFCEIE interrupt
-  - six new ethtool -S counters here (SCES, SAMS, SUES, RXFCES, RXFAMS,
-    RXFUES)
-
-It also changes XGMAC per-field semantics, log levels, RCWE handling in
-the IRQ handler and the order of __stmmac_open(). The commit message
-lists all of this under "Additional changes".
-
-Could this be split, so the IRQ storm fix can go to net and stable on
-its own and the new interrupt sources, struct fields and counters go to
-net-next?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab9..74f8eafc035bf 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
-
-[ ... ]
-
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
->  
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, false);
-
-[Severity: Medium]
-Can this drain race with the safety IRQ handler?
-
-The safety IRQ is registered by the time this runs.
-stmmac_mac_link_down() is called from the phylink resolve worker, and
-also from phylink_stop() in __stmmac_release(), which runs before
-stmmac_free_irq().
-
-The disable path reads and writes back the same status registers that
-the IRQ handler clears. That is stmmac_safety_interrupt(), or
-stmmac_interrupt() when sfty_irq <= 0. Nothing serializes the two paths:
-
-CPU1 (safety IRQ)
-dwxgmac3_safety_feat_irq_status()
-    mtl = readl(ioaddr + XGMAC_MTL_SAFETY_INT_STATUS); /* MEUIS set */
-
-CPU0 (link down)
-stmmac_mac_link_down()
-  stmmac_safety_feat_configuration(priv, false)
-    dwxgmac3_safety_feat_config()
-        value = readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-        writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-
-CPU1
-    dwxgmac3_handle_mtl_err()
-        value = readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS); /* now 0 */
-
-CPU1 then logs nothing and updates no sstats counter. It still reports
-an uncorrectable error, so stmmac_global_err() resets the device with no
-recorded cause.
-
-The same drain also runs from stmmac_mac_link_up() when
-plat->safety_feat_cfg is non-NULL (dwmac-intel, dwmac-mediatek,
-stmmac_pci).
-
-Doesn't this throw away real pending safety errors on every link
-transition? The stated purpose of the drain is only to clear stale
-status before request_irq().
-
-> @@ -1199,6 +1220,8 @@ static void stmmac_mac_link_up(struct phylink_config *config,
->  
->  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
->  		stmmac_hwtstamp_correct_latency(priv, priv);
-> +
-> +	stmmac_safety_feat_configuration(priv, true);
->  }
-
-[Severity: Medium]
-Does the XDP reopen path need the same treatment?
-
-stmmac_xdp_set_prog() on a running interface calls stmmac_xdp_release()
-and then stmmac_xdp_open(). Neither goes through stmmac_hw_setup(),
-phylink_stop()/phylink_start() or stmmac_safety_feat_configuration().
-
-With the link up, stmmac_mac_link_up() has already armed the safety
-interrupts, and they stay armed across the whole sequence:
-
-stmmac_xdp_set_prog()
-  stmmac_xdp_release()
-    stmmac_free_irq()       /* safety sources still enabled */
-    stmmac_stop_all_dma()
-    stmmac_mac_set(false)
-  stmmac_xdp_open()
-    stmmac_mac_set(true)
-    stmmac_start_all_dma()
-    stmmac_request_irq()    /* no mask or drain before this */
-
-A fault latched in that window fires as soon as the handler is
-registered, which is the situation the commit message sets out to fix.
-On a shared line it can also fire with no stmmac handler to claim it. If
-stmmac_request_irq() fails in stmmac_xdp_open(), the sources stay armed
-with no handler at all.
-
-That gap predates this patch, but the new call here adds another way to
-hit it. phylink stays active during the XDP reopen, and
-phylink_resolve() runs from a workqueue without holding rtnl_lock. A
-link-up at the wrong moment can therefore call stmmac_mac_link_up() and
-arm the safety interrupts between stmmac_xdp_release() and
-stmmac_request_irq().
-
-Should stmmac_xdp_release() disable the safety features before freeing
-the IRQs, with stmmac_xdp_open() draining before stmmac_request_irq()
-and re-enabling afterwards? That alone would not close the race with
-phylink_resolve(), so how would you serialize the two?
-
-[Severity: Medium]
-Is it safe to switch the ECC checkers, data path parity and FSM
-parity/timeout off and on while the datapath is live?
-
-Before this patch, they were programmed once in stmmac_hw_setup(): after
-the DMA software reset, and before stmmac_mac_set(true) and
-stmmac_start_all_dma().
-
-Now stmmac_mac_link_down() disables them before stmmac_mac_set(false),
-while DMA is still running. This call turns them back on as the last
-step, after stmmac_mac_set(true), when frames may already be in the MTL
-FIFOs.
-
-__stmmac_open() also runs stmmac_setup_est() after stmmac_hw_setup() has
-disabled the EST/GCL ECC. So the GCL can be written while ECC is off.
-
-Suppose clearing these bits also stops ECC or parity generation. Could
-data written while protection was off, or an FSM caught mid-transaction,
-then trip the re-armed checkers? Those errors are uncorrectable, so
-stmmac_global_err() would reset the device, possibly on every link flap.
-I couldn't confirm how the hardware behaves here.
-
-[ ... ]
-
-> @@ -3734,8 +3749,10 @@ static int stmmac_hw_setup(struct net_device *dev)
->  			return ret;
->  	}
->  
-> -	/* Initialize Safety Features */
-> -	stmmac_safety_feat_configuration(priv);
-> +	/* Disable and drain FuSa HW before IRQ registration to prevent
-> +	 * a default-enabled safety IRQ storm during request_irq().
-> +	 */
-> +	stmmac_safety_feat_configuration(priv, false);
-
-[Severity: Medium]
-The commit message says this suppresses safety interrupts. Doesn't it
-also switch off the protection itself?
-
-On dwmac5, the disable path clears:
-
-  - TSOEE/MRXPEE/MESTEE/MRXEE/MTXEE in MTL_ECC_CONTROL
-  - PRTYEN/TMOUTEN in MAC_FSM_CONTROL
-  - EPSI/EDPP in MTL_DPP_CONTROL
-
-On XGMAC, it sets the MTXED/MRXED/MGCLED/MRXPED/TSOED/HDMAED/RXFED
-checker disable bits in XGMAC_MTL_ECC_CONTROL, and also sets
-XGMAC_DPP_DISABLE:
-
-	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-	value |= XGMAC_DPP_DISABLE;
-	writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
-
-stmmac_hw_setup() then enables the MAC and starts DMA with protection
-off. The only place that turns it back on is stmmac_mac_link_up(), and
-stmmac_mac_link_down() turns it off again. Memory and parity errors in
-those windows are neither detected nor counted in the ethtool safety
-stats.
-
-stmmac_mac_link_up() can also return before reaching the new enable
-call:
-
-	default:
-		netdev_err(priv->dev,
-			   "unsupported speed %s on %s, leaving the MAC disabled\n",
-			   phy_speed_to_str(speed), phy_modes(interface));
-		return;
-
-An ASP-capable platform whose carrier never comes up, or that hits this
-return, now runs with ECC/DPP/FSM protection off. Before this patch it
-was on.
-
-Is that intended? If so, could the commit message describe it?
-
-[ ... ]
-
-> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
->  	return 0;
->  }
->  
-> +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, bool en)
-> +{
-> +	if (priv->dma_cap.asp) {
-> +		if (en) {
-> +			netdev_dbg(priv->dev, "Enabling Safety Features\n");
-> +			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
-> +						  priv->plat->safety_feat_cfg);
-> +		} else {
-> +			struct stmmac_safety_feature_cfg disable_cfg = {};
-> +
-> +			netdev_dbg(priv->dev, "Disabling Safety Features\n");
-> +			stmmac_safety_feat_config(priv, priv->ioaddr,
-> +						  priv->dma_cap.asp, &disable_cfg);
-> +		}
-> +	} else {
-> +		netdev_dbg(priv->dev, "No Safety Features support found\n");
-> +	}
-> +}
-> +
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
->  
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, false);
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, false);
-
-[Severity: Low]
-This isn't a bug, but could the disable request be passed explicitly
-instead of being encoded as an all-zero struct?
-
-stmmac_safety_feat_configuration() already has a bool en, but it drops
-that information and passes a zeroed disable_cfg. The callbacks then
-have to work out what was meant from a single pointer with three
-meanings:
-
-  NULL                   skip disable/drain, enable everything
-  non-NULL, all zero     disable/drain, return early
-  non-NULL, some set     disable/drain, enable the selected fields
-
-To detect the second case, dwmac5_safety_feat_config() and
-dwxgmac3_safety_feat_config() each open-code a list of field checks. The
-lists already differ: dwmac5 tests 9 fields and leaves out mrxfee and
-hdmaee, while dwxgmac3 tests 10 and leaves out epsi. Anyone adding a
-field to struct stmmac_safety_feature_cfg has to remember to update
-them. If they forget, a cfg that sets only the new field is silently
-treated as a disable request.
-
-The safety_feat_config callback is private to the driver, with two
-implementations and one call site. Would a bool enable argument, or a
-separate disable callback, work here? Either would remove both field
-lists.
-
-[ ... ]
-
-> @@ -4226,14 +4243,14 @@ static int __stmmac_open(struct net_device *dev,
->  
->  	stmmac_init_coalesce(priv);
->  
-> -	phylink_start(priv->phylink);
-> -
-> -	stmmac_vlan_restore(priv);
-> -
->  	ret = stmmac_request_irq(dev);
->  	if (ret)
->  		goto irq_error;
->  
-> +	phylink_start(priv->phylink);
-> +
-> +	stmmac_vlan_restore(priv);
-> +
->  	stmmac_enable_all_queues(priv);
->  	netif_tx_start_all_queues(priv->dev);
->  	stmmac_enable_all_dma_irq(priv);
-
-[Severity: Medium]
-Can this reorder lose an RX notification on older cores?
-
-stmmac_hw_setup() has already enabled the MAC and started DMA by this
-point. With stmmac_request_irq() moved up, dev->irq is now live across
-all of phylink_start() and stmmac_vlan_restore(), while NAPI is still
-disabled and the DMA interrupts are still masked. phylink_start() can
-sleep in PHY/PCS setup and also kicks off phylink_resolve(), so this
-window is much longer than before.
-
-In single-IRQ mode the line is requested with IRQF_SHARED. Another
-device on the line, or a MAC/PCS/LPI interrupt, can then get us here:
-
-stmmac_interrupt()
-  stmmac_dma_interrupt()
-    stmmac_napi_check()
-      dwmac_dma_interrupt()
-        writel((intr_status & 0x1ffff), ioaddr + DMA_STATUS);
-
-On DWMAC_CORE_GMAC and DWMAC_CORE_MAC100, that write clears
-DMA_STATUS_RI even though DMA_INTR_ENA_RIE is not set, and handle_rx is
-not returned. If a frame was already received into the ring during link
-bring-up, its RX status is gone and NAPI is never scheduled for it. The
-frame then sits there until another one arrives.
-
-dwmac4_dma_interrupt() and dwxgmac2_dma_interrupt() mask the clear with
-intr_en, so they don't lose the event. They can still bump
-rx_normal_irq_n/tx_normal_irq_n while NAPI is disabled.
-
-I can see why the handler must be registered before
-stmmac_mac_link_up() arms the safety interrupts. But could
-phylink_start() go last instead, after stmmac_enable_all_queues() and
-stmmac_enable_all_dma_irq()? stmmac_resume() already uses that order: it
-restores VLANs and enables the queues and DMA IRQs before calling
-phylink_resume(). Is there a reason __stmmac_open() can't do the same?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d%40oss.qualcomm.com
+X-Received: by 2002:a05:6808:4441:b0:587:ee90:1971 with SMTP id
+ 5614622812f47-589a3a75789mr12615538b6e.62.1798263877555; Fri, 25 Dec 2026
+ 21:44:37 -0800 (PST)
+Date: Fri, 25 Dec 2026 21:44:37 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2f5445.c821cf8b.1dec71.0013.GAE@google.com>
+Subject: [syzbot] [wireless?] [kasan?] WARNING in kcov_remote_start (7)
+From: syzbot <syzbot+a0122b7eb790da415875@syzkaller.appspotmail.com>
+To: johannes@sipsolutions.net, kasan-dev@googlegroups.com, kees@kernel.org, 
+	kuba@kernel.org, linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
+	netdev@vger.kernel.org, nogikh@google.com, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=14174fb5580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c40cbe7e946dc2ed
+dashboard link: https://syzkaller.appspot.com/bug?extid=a0122b7eb790da415875
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1114b66b580000
+
+The issue was bisected by AI to:
+
+commit 261e411bb283d348a6a977cccb5db393594e7695
+Author: Aleksandr Nogikh <nogikh@google.com>
+Date:   Thu Oct 29 17:36:20 2020 +0000
+
+    mac80211: add KCOV remote annotations to incoming frame processing
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=68f71e84-36f5-4be3-adaf-c6b5008ff2c2
+
+AI-generated root cause summary:
+ieee80211_rx_list() unconditionally calls kcov_remote_start_common() and
+kcov_remote_stop(), which may only be used in kernel background threads or while
+serving softirq (in_serving_softirq()). However, ieee80211_rx_list() is also
+invoked in process context under local_bh_disable() (e.g., via
+ieee80211_stop_device() during SIOCSIFFLAGS teardown, or ieee80211_rx_ni()),
+where SOFTIRQ_DISABLE_OFFSET is set but SOFTIRQ_OFFSET is not, so in_task()
+remains true. When a user task with local kcov enabled reaches this path,
+kcov_remote_start() hits WARN_ON(in_task() && kcov_mode_enabled(mode)) and
+returns early without modifying current->kcov*, but the subsequent unconditional
+kcov_remote_stop() cannot detect the mismatch and proceeds to tear down the
+task's own local kcov state, placing its userspace-mapped kcov->area onto the
+global kcov_remote_areas[0] pool and dropping its kcov reference prematurely.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a0122b7eb790da415875
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+a0122b7eb790da415875@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 261e411bb283 ("mac80211: add KCOV remote annotations to incoming frame processing")
+
+------------[ cut here ]------------
+in_task() && kcov_mode_enabled(mode)
+WARNING: kernel/kcov.c:912 at kcov_remote_start+0x55b/0x7e0 kernel/kcov.c:912, CPU#1: syz-executor339/6072
+Modules linked in:
+CPU: 1 UID: 0 PID: 6072 Comm: syz-executor339 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:kcov_remote_start+0x55b/0x7e0 kernel/kcov.c:912
+Code: f7 c5 00 02 00 00 0f 84 86 fc ff ff fb e9 80 fc ff ff e8 48 fc 65 0a 41 f7 c5 00 02 00 00 0f 85 67 fc ff ff e9 69 fc ff ff 90 <0f> 0b 90 e8 2d 1a 66 0a 89 c0 48 c7 c7 18 57 0e 95 48 03 3c c5 d0
+RSP: 0018:ffffc90003747158 EFLAGS: 00010002
+RAX: 8000000000000200 RBX: ffffffff81ca162c RCX: 8000000000000201
+RDX: ffff88802af12b80 RSI: ffffffff8eb5a153 RDI: ffffffff8cb053c0
+RBP: ffffc90003747410 R08: ffffc90003746f38 R09: 0000000000000020
+R10: dffffc0000000000 R11: ffffffff81a4e910 R12: ffff8880b8329718
+R13: 0000000000000246 R14: ffff88802af11f80 R15: 0000000000000000
+FS:  00005555640b0400(0000) GS:ffff888123244000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f660ebe57b0 CR3: 000000005ee52000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ kcov_remote_start_common include/linux/kcov.h:48 [inline]
+ ieee80211_rx_list+0x77e/0x4300 net/mac80211/rx.c:5779
+ ieee80211_rx_napi+0x1ad/0x3d0 net/mac80211/rx.c:5822
+ ieee80211_rx include/net/mac80211.h:5509 [inline]
+ ieee80211_handle_queued_frames+0xe4/0x1d0 net/mac80211/main.c:452
+ ieee80211_stop_device+0x3e/0xf0 net/mac80211/util.c:1658
+ ieee80211_do_stop+0x1e22/0x2460 net/mac80211/iface.c:805
+ ieee80211_stop+0x1ab/0x200 net/mac80211/iface.c:899
+ __dev_close_many+0x361/0x6e0 net/core/dev.c:1839
+ __dev_close net/core/dev.c:1852 [inline]
+ __dev_change_flags+0x3f5/0x820 net/core/dev.c:10095
+ netif_change_flags+0x7c/0x1b0 net/core/dev.c:10162
+ dev_change_flags+0x128/0x260 net/core/dev_api.c:68
+ devinet_ioctl+0x966/0x1c50 net/ipv4/devinet.c:1189
+ inet_ioctl+0x42a/0x560 net/ipv4/af_inet.c:1009
+ sock_do_ioctl+0x101/0x320 net/socket.c:1326
+ sock_ioctl+0x57a/0x7e0 net/socket.c:1447
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f44466f87cb
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007ffd0b5e30a0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 0000000000000018 RCX: 00007f44466f87cb
+RDX: 00007ffd0b5e3220 RSI: 0000000000008914 RDI: 0000000000000005
+RBP: 00007ffd0b5e3220 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000005
+R13: 000000006b2d273f R14: 00007f4445640000 R15: 0000000000000004
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
