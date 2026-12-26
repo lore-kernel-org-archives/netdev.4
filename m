@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798327037;
-	b=O6a0TEpixRj4/zsNmWTovgqGrCzPUPBsAmXDZ6ldWrNg1+fahOHWjBOgbdK1Bwq17/QY
-	 QCi39Qc0GBleQ0f8UOcEO1RKcslYwq1ISsLSbIA5klqBPkQL5Ui3KDRWb8pyx1UjwL0at
-	 OCXji50Vy9juoT4Mx7U8gajQeJ2DCFiYh/gRXr4WlBZS3Lcy6d19qoLO8oi/SmQ97CGZ1
-	 W4478zLd/E1DI70m9oWUOMYnQ2z0GgKhA8Cfeg1zpk9GIFxkYVe7hD3WBHb5s53fGQwzK
-	 b6AtHx9XvEhyz2kiE5u9B06h9lZbT81IB044Y0B5bix+5QEsXu942y/SyX7bmGjgv0g==
+	t=1798327292;
+	b=vGFWO6h34fqAXDeeuzCsSzro9B+2tVOyE/7qgr5aKxR8OwSDzUDEmQPMY+mgvudHivCC
+	 xtUzWERgX/mGVc7LRaqjt1oxugT2f8cmCjOi7R/m+aWii3UMslzah94RgZMY8j2sufHH4
+	 oVfctkEQ9WkPQLs3J8sPHfQxARx+Yo1EX/KT//aRDpwQU4RGo12lddghhr73dZLP/faj9
+	 iJAe1mugeYdq+K+slV1omsCxBk7qiDdQEC5i98DnMZ/Txx+xOyDzUBT0XI4zIb/T/StnE
+	 80c2qB/kfD/O6lPuCpYr8f72p8tiYI38sUQwT0wtj/iJf8Oiwwto5bZTh2TbNd/Pdlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798327037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798327292;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hJXzc8Aq+1ZI+tBLq8cyQWDoTMKAHm5aBYtQ4YThcl0=;
-	b=4qCzy/RpKQ19DGTACIOSYZgkTEneSUZXB+dwSDc3+7mS5U2/M5jONPtJa6T3euT6otXn
-	 l75ffjVTRyV86iUB7qv+kRqqIgshm7kfwwgTUTFi8B9ghxr9aDNIZUN5HIr6aIKpv4ekh
-	 /lR+A/pVR9ulzEvIHz+KCKirRII9b3OPr5N6cJDuf2lkqUyVEKA3lXhKyNFXbapdkGBiN
-	 PnnyhY2hoEFvnJ9d8OBb3H/7RCh3xFMmge2k5+dPakp46oYWJ99Z/4cnM0tZ+N2cf7BNf
-	 QNtonAPMuHVRZPOa3EIo0C5ZiNvqC+26Ji06tphNE4+ieUFhZRgbL+Gx+9kDS/qknNg==
+	bh=8hQbdGpc0bkuInUf57/MpdvgGm7RemsI597/d51Zp2Q=;
+	b=O0oE8wZOC8GpXjZfjNNwysMe8yPofHS9qtTwlV7uFGlGHIO3mfkN6EyaFw72+vf9q8a3
+	 HYppF2iAk9buxVkX4BEy3BXO984JVeNUt6z7oH6Cofj2dJVNMwy4ryAN8dLg9HNfQjD5b
+	 Ef2ne8ULgE4Z1PXLvSlacA1WYjYseD8kwcKh+kEDs752jsFNDjpQN1qlz52LlFHnfa1Ys
+	 hQIkJ3cMaXf2xgz7yU2JVjwhWTvSBiHFTg94x3dXX6RzGmyGP0tOM09S9Ckf7JBIfGQrj
+	 hfZhZJ7ZGepLFAeI+bVE/UFFJ7/ed3IvHrPBnHEom8SeWpCQWXLKKC629odkd41VWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjjtKYez;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIWvK1bM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640AE606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 23:17:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1126606A31A;
+	Sat, 26 Dec 2026 23:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjjtKYez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4381F000D9;
-	Sat, 26 Dec 2026 23:17:16 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIWvK1bM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2FCF1F000D9;
+	Sat, 26 Dec 2026 23:21:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798327037;
-	bh=hJXzc8Aq+1ZI+tBLq8cyQWDoTMKAHm5aBYtQ4YThcl0=;
+	s=k20260515; t=1798327292;
+	bh=8hQbdGpc0bkuInUf57/MpdvgGm7RemsI597/d51Zp2Q=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SjjtKYezyxU5i/lYBkhZLxyFo8cqxS1e37KJbJUT3G0+FeSwAzRptudphM/HjRDpY
-	 UJ7r02vDqzHaL4lW55c3jN5LKJ5BBH91pNFo3Tuxfj0F1OwEMpuU3o51i11k+OhunH
-	 gjbSRVD9sIOTVwIAw0lwJAO23cKfisqBIb67MwweuRq8fouLKrwBBDCoHv6DJV9JQW
-	 Ao4FafkyLY/knn+yzAwrCytAhMwF1xbAaFys4qSSWUhZq+7cNGdBBhqW4fVAeK+SgU
-	 DiSlge5H2fPwUl/20LXX4zwWWkpTxkqgE6ACiMTDoAAZEyX2GBHEUTDJyWKcO05H0Q
-	 Pz0iPM5MYvCcQ==
-Date: Sat, 26 Dec 2026 15:17:16 -0800
+	b=KIWvK1bMZnbom6W4BV1ue49NrCjWWKe0KjTYaXz/xhT/b6ByqfqgtEb3kdRYl54vl
+	 OzfaOQsX7MQLK7Ycn+KMYyWUVlpiSLPCRkVIqO0WH8RNtz3HpOQkOvd6bkFkfIgZYt
+	 Tt68+lSysi9VwpmcmH/R0we31pEod4eCSkaVHrfVZpt6yQDXt4bI7keq/JYVWHuY/R
+	 iGsO1gBB0o5PBdMTtwFUdpEEyuqh0nDChR/NedcOBzyQ/SnzViuRBRBDxFLTYu2X5k
+	 e4v+ODhbdI3PL7tKZ23eKtuxmTj8ILP0M7kkWSmDx6hMIWm2WHOWt4kHH9G2iv0cfz
+	 2vDIuYzZC2cFA==
+Date: Sat, 26 Dec 2026 15:21:31 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>
-Cc: davem@davemloft.net, pabeni@redhat.com, edumazet@kernel.org,
- andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org, Thomas
- Lamprecht <t.lamprecht@proxmox.com>, jedrzej.jagielski@intel.com,
- przemyslaw.kitszel@intel.com, horms@kernel.org, s@tyryshkin.me,
- melissa.romanus@proton.me, Rafal Romanowski <rafal.romanowski@intel.com>
-Subject: Re: [PATCH net 1/2] ixgbe: fix NULL pointer dereference on MDD
- event without VFs
-Message-ID: <20261226151716.5ae15632@kernel.org>
-In-Reply-To: <20261218222525.1015951-2-anthony.l.nguyen@intel.com>
-References: <20261218222525.1015951-1-anthony.l.nguyen@intel.com>
-	<20261218222525.1015951-2-anthony.l.nguyen@intel.com>
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Oliver Neukum <oneukum@suse.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH net] net: usb: usbnet: guard usbnet_start_xmit() against
+ close/unplug
+Message-ID: <20261226152131.560e732b@kernel.org>
+In-Reply-To: <20261218085735.3906298-1-william@wkennington.com>
+References: <20261218085735.3906298-1-william@wkennington.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,24 +64,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 14:25:22 -0800 Tony Nguyen wrote:
-> ixgbe_check_mdd_event() treats every flagged pool as a VF: it clears
-> adapter->vfinfo[pool].clear_to_send and pings the pool's mailbox. But
-> PF queues can be flagged too, and ixgbe_msg_task() calls it on every
-> mailbox interrupt, also with SR-IOV disabled, where vfinfo is NULL. An
-> MDD event on a PF queue then crashes the host in interrupt context:
+On Fri, 18 Dec 2026 08:57:35 +0000 William A. Kennington III wrote:
+> usbnet_start_xmit() currently calls usb_autopm_get_interface_async()
+> before checking netif_queue_stopped(net) and does not check
+> EVENT_DEV_OPEN or usbnet_going_away(dev). A direct caller such as
+> cdc_ncm_txpath_bh() racing with usbnet_stop() (between
+> clear_bit(EVENT_DEV_OPEN) and netif_stop_queue()) or usbnet_disconnect()
+> (between usbnet_mark_going_away() and unregister_netdev()) can therefore
+> submit a TX URB while the device is closing or unplugging.
 > 
->   ixgbe 0000:01:00.0: Malicious event on VF 0 tx:80000 rx:1
->   BUG: kernel NULL pointer dereference, address: 000000000000004c
->   RIP: 0010:ixgbe_check_mdd_event+0x124/0x160 [ixgbe]
-> 
-> With SR-IOV enabled, the PF pools follow the VF pools, so an event on
-> one of them writes past the end of vfinfo instead.
-> 
-> Keep releasing the queues of every flagged pool, as PF queues would
-> otherwise stay blocked, but only notify VFs. Check num_vfs under
-> vfs_lock, like ixgbe_msg_task() does, as SR-IOV disable frees vfinfo
-> after clearing num_vfs under that lock.
+> Check netif_queue_stopped(net), !test_bit(EVENT_DEV_OPEN, &dev->flags),
+> and usbnet_going_away(dev) under dev->txq.lock before calling
+> usb_autopm_get_interface_async(), matching the EVENT_DEV_OPEN and unplug
+> checks in rx_submit() and avoiding a redundant runtime PM get/put pair
+> when the TX queue is already stopped.
 
-Sashiko report looks legit at the surface. Let's try to squash
-all such accesses.
+While commit doesn't seem to introduce any bugs netdev sashiko
+says it can't find any bug this is fixing either. Please spell
+out in the commit message what bug you're fixing. Avoiding the
+PM calls alone does not deserve the Fixes tag.
+-- 
+pw-bot: cr
