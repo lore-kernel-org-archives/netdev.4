@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798329039;
-	b=nTMEMyIWzDUMLOd5VnRA7NiT4SW4qGDHXAssi/wxYFnBH02VBhVLOQCnlaCxnGUiaTIt
-	 19kGrrS5/jqqTnHt3+L0Om8p/spM/n1ibZ09uBwSrJi99/Rkj6VpRWWTw5JslWMkOAgrS
-	 nddaxqtfArB9Jkoi1n+vk7HGVWMxMOeNPxHiyKYvZcFt9kKKFA1/HvUfSGRVvq5CP3ui0
-	 iznHhDPxgh8cN7oYZmaM+hc3cL+jnXyBNdCP8QxmUpUfOBLQAZSmumdPw2OKQzMOnUjGI
-	 +MyGR2usebNzMReVcn7smxG5eaE4s/vIgFAP6uKEQbu/cR5uxHBxxs0hDz04iSw3cag==
+	t=1798329106;
+	b=Ua3NIiXZgO4lz8C9DhV2WDDQEfPW0mPLGxf3ds20hSUJofev3g8IBe+36cFgmFbnFJN/
+	 wHxV2LbcZFlmtvVMsVRr3VrYa3VIL+uFwE0/Id8IOWQpFvBVtoMHsA57t08aekqo1c7wf
+	 lb+R7JtlHde5uEsaU7EdYWeJb8+TDd3x0spCY0kfp3Eryr5mUYWvsaP53aMDE7p+UZL/F
+	 w/sj0Df/tEQyMNpF1Y4wo2tGhUpY5rr0t3oyF2z934dXmCGWlIz2H09Qpes2Dg89rI1sO
+	 tlYoB0Ov9UjGOV3uLGJPvl974Esv5Q7fBsptxDRHlVtr8bdTclEojWNzTmYukQuf8gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798329039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798329106;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=EH9U+PWQ2F+ZcRrhtT2XKtI8OX9+1BTyz9UqfbpjSoA=;
-	b=DADurjZiu/7Bt7N4ayXM9E4c9ok7YEsofnIQ+p/Ar8ZPHV7OXV1CgNLjD4NFu857xz5n
-	 QW6fq5IOBXPSkvcAhJZYUfHb3sDpmBwo/xP4xkHZ8uj5JS3Ompx3D7h4DzBAEoSB9T4u9
-	 NSVC5ODcU4P1gM7c/uW50JVKdBstiTNBv4T5GreYnFA8WaU3mTEbviUNa1WYP3WNgaPSK
-	 wVJ+IXblVNE6UCujY5mvITmjOXNQCDSolIisiBjOG7GQ9IOiCmGiEkd5TonMomlNjEuYq
-	 nSbEwkNlP0wLwvnW6AoSAtLJZMUV3y42ZMY8zWUkt+xqC4Zc9JK3TBgbDqudY7Pd6EA==
+	bh=wgqM+sxjDKYlhKoUMrnDmfdN/7vrIwKWi0GVeD+47vI=;
+	b=n79Y8D3t7io9VVJPra03bQM3Ig5UF7GQ9sMp9RwB4OBltupte/fPAH7OLPkmIXl7wLFH
+	 60pdqUZ8I1kb8bu6vmn9L/CMis3mshzzXYmwFN6KKMxtSkgwaj9q3Mx1aky1tJ+CjVf2V
+	 iInyuJITQbwJIBFMpl1LJR4W9q1XKfMrrhhi2CwjN4L/k3/anle13PJJr6Ka9X0iXNWij
+	 0NakR0SY9oPlw/S1zNOZr4xenwywZ+ywmYge0wgkV1iRPQas8v6AATnL3zLmVSBdKejEr
+	 KGMzwp1ZlFDPaXch9AV81uM8o8qhMT7P12e6UrszzaOaNKrOz7zTFTXLd+Jq1IX2iRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqspNg4J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRCskj76;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC39606A31A;
-	Sat, 26 Dec 2026 23:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F49606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 23:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqspNg4J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C201F000D9;
-	Sat, 26 Dec 2026 23:50:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRCskj76
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3055A1F000D9;
+	Sat, 26 Dec 2026 23:51:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798329039;
-	bh=EH9U+PWQ2F+ZcRrhtT2XKtI8OX9+1BTyz9UqfbpjSoA=;
+	s=k20260515; t=1798329106;
+	bh=wgqM+sxjDKYlhKoUMrnDmfdN/7vrIwKWi0GVeD+47vI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JqspNg4Jg+olRUo1JbL/ZInhSkwd4FVAoZpL/+5uu3BY3bJkyIv5fW/2YMDLEhEtg
-	 +njWDAf9MNsPaOuUZtF2N9a8UQ8EDb97/RJH5eNy/TF3twMzJmrP3dHEtOEc6qwoQR
-	 7DvWXly8DBwJY9k2G5Eb6YXujhsvZ9YAeubw0FraRMjGO3iaq9KSYnb7UOfzIw676P
-	 somU2yBZX6J9efyEXoEqwSc3UY3h5UXmc/Uq2UnYEO7lTyAgh/isJkM0zW95mkTOGY
-	 GLv/RJIYJNvi0kVbhUqH+x8SzwFJj7MhpoRhVSWo5sNa2AYnYA79V3cn7763KKE01A
-	 aq2XTNR7nu87Q==
-Date: Sat, 26 Dec 2026 15:50:38 -0800
+	b=nRCskj76s/LegwwJKdCfU7t+TRbEdJ1xE+EdfX/oNwfhNm/T8HL+DDgdVwLTpm0OW
+	 o0ltMlTKWxpi4rZjKufxsEP0YXAQV2YKD+pvlmMgJSIIcZ8dtkPmvfAFQ5WLBf2S2E
+	 9ZJu9UOf//VoECkFdo0C6yy/yRv0AckpGiyA63Or1YroJullWu+sdpDATh8btWAFal
+	 p0GGdx2B/yJniWgOAqwTMMYoKZ/1SLgeNdW82p4xTgXo01l20G5gRJvQ1+v/zakNjU
+	 UfwJeR/lDjHokLftUCAFofqU76kI/f+TlUHGZocqW7nKQL9HeguzPDnDChJAJR0ICo
+	 DGCHRH1tHDjag==
+Date: Sat, 26 Dec 2026 15:51:45 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Yangxi Xiang <xyangxi5@gmail.com>
-Cc: Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>,
- oss-drivers@corigine.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] nfp: flower: fix qos_stats_work deadlock
-Message-ID: <20261226155038.0c55e9a8@kernel.org>
-In-Reply-To: <20261218060909.55086-1-xyangxi5@gmail.com>
-References: <20261218060909.55086-1-xyangxi5@gmail.com>
+To: Yuwei Chen <2522445001@qq.com>
+Cc: netdev@vger.kernel.org, horms@kernel.org, MD Danish Anwar
+ <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net v2 0/2] net: ti: icssg-prueth: fix node and fixed
+ PHY leaks
+Message-ID: <20261226155145.55b1e4b7@kernel.org>
+In-Reply-To: <tencent_DCB322CABD5DD8510B1400EA9CB7A6927B08@qq.com>
+References: <tencent_DCB322CABD5DD8510B1400EA9CB7A6927B08@qq.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,20 +63,11 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 14:09:09 +0800 Yangxi Xiang wrote:
-> nfp_flower_setup_meter_entry() holds fl_priv->meter_stats_lock while
-> nfp_flower_del_meter_entry() calls
-> cancel_delayed_work_sync(&priv->qos_stats_work). Since
-> update_stats_cache() acquires fl_priv->meter_stats_lock (via
-> nfp_flower_stats_meter_request_all()), this deadlocks if the work is
-> running during deletion.
+On Fri, 18 Dec 2026 12:27:38 +0800 Yuwei Chen wrote:
+> Split the device node reference fix and the fixed PHY unregister,
+> as requested.
 > 
-> Release meter_stats_lock before calling cancel_delayed_work_sync() (still
-> needed because update_stats_cache() unconditionally re-arms itself), then
-> re-arm qos_stats_work under meter_stats_lock if a concurrent addition
-> incremented qos_rate_limiters in the interim.
+> v1: https://lore.kernel.org/netdev/20261128165947.320-1-2522445001@qq.com/
 
-Why is _sync() necessary here? At a glance the work will not request
-any meter if the hash table is empty.
--- 
-pw-bot: cr
+Your submission isn't threaded correctly. The patches should be in
+reply to the cover letter. Please repost.
