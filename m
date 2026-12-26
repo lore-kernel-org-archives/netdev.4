@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798314445;
-	b=hQwfYsUDAwxQCC206z4OHS22LQUiMo2IvdlGsI8OsoRTlC/38oevRxUJozYcxcR6ov0P
-	 W7kjQSAjsdM5Ziqx/o/W2efXnjg72ChS1WbgJvQmjdARX8QnQzkqxyRquEvziLNmi2S5y
-	 SCiSBpyaqfL4ViEfXXnM3vgbUYYMRsPgvWhGK8kRP65Heiuz+YBMOFHYLJYxDYmAJnYcx
-	 dRRQ+kmPQORoxH/kszhHxI1tK0YBH5cOeHvKS9n1QbpWZH6hAm4h1Wn8XAKX12bClp5Q8
-	 7c3giSPWFrjFKL/Q45M+5r8ogj8czT4XjxZgzTlRj0eLo8oV2JyDzXyEDGEZbi6PxbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314445;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5fDDJBeIOhdcceCKDR94Q1IhChw9JikpTzdrDEDTeyk=;
-	b=TtrFDc9z+7NaVZ0w2SQfjAWPMuRaXqcrcm/rKluonNtCU5kPTJuWYY2leBGhslW8PR1H
-	 c1UvIZ8N6SMgzukomK+Bhe1zKbHg2pMqXU4DokdhuDRVfMFkK5ydeOjhCAo74CcKNOoEC
-	 Aqu2XR00KsMxOBB6lSSM3HmDAvsozP1AuNC9mybzzMwal37o9A9rKfd1T4CTLjZ+8Buny
-	 /ybZ/z9hN62T+40lmnqVWbfwQAFCOHd4KJyjXRQANtIJ2YkC7yqdvlrhwBQprJmQ3tsj3
-	 Z8z2mqmZadFQwHY6lthdLG4uJYpGqba1dCIz+InUYpt3G6mxf/Q0tkIkia6H1IqgUDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=bIJG4dHI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798314610;
+	b=Q63MFzNR4M/JvsnFVotyqVKFyFn+YR1BqIDEcJkaTkCctdcrvTF4gsBSZh1YQRWKb2o+
+	 GMtX5CoT4e7zO3jPWuIVuV7k6nN+sfWSjlh0s2PSjt7QWYUooPnHnvjLazcOi2AqBkzGx
+	 Zr+m5FKpF47K2c+wep7FYYMX2jJCWpaKWGwhicTVertoxqVLYZnWj/GYkGXwyO8yCyFTs
+	 roGzP8k1NYUakIN7EMC+dRG0RBQ15tEHzwX6b3NWDPSPerZoVNRs87b9YgImoKlFIO405
+	 bqRm1o+XPcjO8JQk8CLEV6o+s5rXzK7RDbU0MatRWa6/YPG2wKqaBPeiAuNX7guvXHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798314610;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=KzM3/9hH6GoZDSWRMnzrLXlYx585Q93Wqca98srq6TA=;
+	b=VtDukoyco3DmgX9gk5rizyozk8jvSQFs96RqzaMfXc4LEgROh3n1b29qWh4I1yhydEYf
+	 il+nWsZnPgimqkKuphC5Sk/DFtBSEKeQALm3PS+4Wtmu0frkSWdg17kXZ7yZg+yM67M0Q
+	 8z8e4hG/crJsJtfhTDy21O7Md/kNwMYJlqn81Ef4bIHnfdulmZQfthGnbiwN/7c3imnzN
+	 rzxAQojcqkDxa3vyOyefXAFvbVTQDPmMpbCRxMxuAQX2aJ5ophN75SOpUU7AOvY3+hGoo
+	 WkC4iy7FYxIsL2A7P3CZ7d4fqmpGPcvBu+nbD2HNc0+2vHyhTEptHfw8vbL+KbulqGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN0PrFGo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DB0606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 19:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7DB0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF02D606A333;
+	Sat, 26 Dec 2026 19:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=bIJG4dHI
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-681e52d248bso2839189d50.2
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 11:47:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798314444; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fNfYo5CvMPeC+5BvrEdgP099/5Mhl/adma0SXhCmkJn1d158ovH+8IvBETKMJt0eQN
-         pB81NF9bSQRPBwOR/wNAJPaq4aohxXJq4QIF3fRJg6AoACQhHYqZ29c5SptnK31TAckD
-         hrqTmdq5/+51tLl7Z3Z5Na/dvssm2wDBLfqTScungt/URzlfFLmqTAbFtp5i0+2ItvA1
-         DMnWCJL58bR500ZKhhGaNdyKxZxjtncha8w21pHgVfEBnmJkdQgZ0gdcr3CSL0q5YaiJ
-         B0volnnO++WUvwrFxvWIkV594Kl5Zl/fpyGPreXIckMXZWFPpAhC8nZerIYnA4il6pOJ
-         VkVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5fDDJBeIOhdcceCKDR94Q1IhChw9JikpTzdrDEDTeyk=;
-        fh=ZrVRWnJZAfqL9b5Esq+kKq6DOiLrv1bTNo3vFa2sGWo=;
-        b=q4nZ3LEvfgW7zAZeGttEEcE/2L+8GoIq/St68NnIzgc/o6GTmqm2SAOkBnOFEyKe6r
-         K36qgZIUv562rvjR45nZ0o+Tat3ocBZkVl8RnVINabUUdKmSkfIwQwbHdvSjE0kUaV9/
-         1jnwH3fE6YrM0m2DT+4cUe5IzzMNS9xycfVoj+ppmhS3K4SdOkC+613ArSCfufgz9TsA
-         Cn++ictJyVVvGfHeA90DU7rU5P2KA7FwjrZ4QK+6wvjM0YV/Bx91nsak0nWpXU6MaK9t
-         rf9Wvrl3XEs6u3fr9FRMvmLCTXz9zFir1wFk0cXF6L9vpyKz7wNveWHlWHTzafxnPAZI
-         ejRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798314444; x=1798919244; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5fDDJBeIOhdcceCKDR94Q1IhChw9JikpTzdrDEDTeyk=;
-        b=bIJG4dHIUtDwlWyoa6QJ/nuyOfI3UaEzSH8LmsOnmpN5AxieFMHkVoyZrrl/s8KEcl
-         +SvG8yseCkH/ZW26QINtFHaSmDW/bw099dtKVBK2rVwAq18zdK6B/oyjrtCOuW73qV5O
-         Jr3nv8mfKthbm6NFC5t0FnU4gXiMDio3lO2n8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798314444; x=1798919244;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5fDDJBeIOhdcceCKDR94Q1IhChw9JikpTzdrDEDTeyk=;
-        b=nAaehelygIYP7AkTK4aVTh3JCGvujkM4/2vhM3vS0mNbDnNOkUUtY3fbreXtfbqqpK
-         3iL/GBINuvGpBYhAWj2UUHdF3idrDXg2ejZjaSdk5ukdIwXoCvKsbxeO9R4yCG2qXrUs
-         q33n23i7EaEUnfqHSPvEKEvps3gEX4tSFgORSKcQdwQuLk3ofXr9H2qCTQUxZr8Xaew6
-         6jpe232/85F/GRoNviX27ZnAiYQ+Ks6Qr6B84yOfLQkQXBl4sntAQShmyePahOlrjE1B
-         O10ODhNZleS228VtteEvc1uxIwo3bu+nUV5fNlmGHUDl+mYaoeRrxWI3Q1iI4ptbyGRh
-         9AMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzKmGqtLcqpMv71QjSuNUOuSUx/5KUoqNGhWFiHi1jrNxvi33CDkSVlbMx9t8BogAdf68Ohyk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvJjSx2y1EwE0eEE4W9MvElr3/ViURay6PenoBTYVlWK52HCWr
-	niyZRnF5vD80e6YAa66k4fWTck+zmqo65Ab7BLloxIoZ72ES7qUe5kwUVsEIcP1dAzLrae3oUWN
-	tMPCel5HaLRRZ0uESxj8ezUGflJSeQox1TsEcDZOp
-X-Gm-Gg: AZFdTZeZSJCB3WFKG6Mov+/YaOoU0QKOvm4zYDW0wOIOkyy37B57tOTXXVBzNCH4rNp
-	yn7reSkGHtxcpbjcbGQGzYQ30Fk8eB3sjS2oMvwFb73mutdLXGuiUhpmJ61AZ/GK4Dhfpb6afBM
-	PZ+NIr7kIj6i7YfWI1nv1YFWSeyI44RK9ep7a+VAMf09chOX+88CtplZZG+585xNPQhczUBa0jJ
-	wy48XtFkLvXTIFW0KuQJkD3tleKJn6kXIWZxGwlFGoNlQ0tA3opUZCTFEY4VTWkYZqSKgFdXsuN
-	ps0IGxlIdM4C0C01mINqEzq4ZJasIVKwQYFVlqslJxFblkbtXZzdN9FUUz35A++w6BSPLA7/TwM
-	z1gZOU5ljtdxUX1qdllZZShcQdg0ZT/cFqQJmKB1b7iYM2XhCCLuSxcGX0DEBttsdPkqxlSLIlB
-	FbHI81LyvEeh9macBOZQ==
-X-Received: by 2002:a05:690e:c89:b0:682:2d66:4f10 with SMTP id
- 956f58d0204a3-6822d665778mr1927502d50.145.1798314443827; Sat, 26 Dec 2026
- 11:47:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN0PrFGo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486501F000D9;
+	Sat, 26 Dec 2026 19:50:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798314610;
+	bh=KzM3/9hH6GoZDSWRMnzrLXlYx585Q93Wqca98srq6TA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=AN0PrFGohFyuDqfJjdYoE1Yudh4Crb4A+3is040T1q9yroRf7w9K/+3sF5Zei+95x
+	 j6s94ZJtiA+TyFgj3xy2+GTF+9t2wV4yJrcZMFVMf0o16ADSlNzeTmXduacPWo1Sh/
+	 qQy8rBumP+N7RiF5Fvoj/hoE2Re/haecXx2YIzLBpsEeU4VtWm7krFTyINOl6v90PQ
+	 VPaGJhMfnlTaQIHy1h+S5h5Atdwh0rrh20C00J1eh+4ueeYnkypzufKRRGDkI9wlps
+	 HMit0rW19r2zbobZ2j1H0K42WMmmbMx7fXWSnbiZ9feDawmBUDNFUvcd4ySTKnXIE3
+	 0ekGOVN4wq4JA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D17739253DF;
+	Sat, 26 Dec 2026 19:50:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,83 +53,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223044948.5912-1-zhiqizhangg@gmail.com> <cover.1798096720.git.zhiqizhangg@gmail.com>
- <e09c9b0e17ef2d8fd63e9739cddc80c84b0ca073.1798096720.git.zhiqizhangg@gmail.com>
-In-Reply-To: <e09c9b0e17ef2d8fd63e9739cddc80c84b0ca073.1798096720.git.zhiqizhangg@gmail.com>
-From: Victor Nogueira <victor@mojatatu.com>
-Date: Sat, 26 Dec 2026 16:47:12 -0300
-X-Gm-Features: Aa3M54oSYXf2NwE_O65oXL-4-c51DX3R913YegE-LCYOvQaebSkn67NsCSsgEjg
-Message-ID: <CA+NMeC_-5QCE-WoYihAjXJYivwCWhdm1TORESxSoKJ-+tZYLJw@mail.gmail.com>
-Subject: Re: [PATCH net v2 1/2] net/sched: cbs: update all instances on link changes
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org, 
-	xuanqiang.luo@linux.dev, jhs@mojatatu.com, jiri@resnulli.us, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v7] ipv6: bound routing header recursion
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179831460878.1012555.9034972438178156561.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 19:50:08 +0000
+References: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
+In-Reply-To: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
+To: Dickson Wu <dickson.wu@certik.com>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ david.lebrun@uclouvain.be, alex.aring@gmail.com, andrea.mayer@uniroma2.it,
+ rostedt@goodmis.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ linux-rt-devel@lists.linux.dev, sdf.kernel@gmail.com, kuniyu@google.com,
+ wang.zhan@smartx.com, mkarsten@uwaterloo.ca
 
-On Thu, Dec 24, 2026 at 4:29=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com>=
- wrote:
->
-> cbs_dev_notifier() stops at the first CBS instance attached to the
-> notified device. Since new instances are added at the head of cbs_list,
-> only the most recently created instance refreshes its port_rate on
-> NETDEV_UP or NETDEV_CHANGE. Older instances continue to calculate
-> credits and packet transmission times using the previous link speed.
->
-> The CBS instance list is updated by cbs_init() and cbs_destroy(), and
-> traversed by cbs_dev_notifier(), while RTNL is held. Drop cbs_list_lock,
-> mirroring the taprio list handling, and walk the list once under RTNL.
-> Query the port rate lazily when the first matching instance is found,
-> then store that same rate in every CBS instance attached to the notified
-> device.
->
-> Keep cbs_set_port_rate() as the helper that stores the rate for an
-> individual instance, and add cbs_get_port_rate() for the notifier path
-> that needs to reuse one link-speed query across several instances.
->
-> Fixes: e0a7683d30e9 ("net/sched: cbs: fix port_rate miscalculation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Thu, 24 Dec 2026 21:28:27 +0000 you wrote:
+> From: Dickson Wu <dickson.wu@certik.com>
+> 
+> The SRH and RPL receivers call dst_input() after looking up each next
+> segment. A non-loopback local route can re-enter ip6_input() without
+> consuming Hop Limit, so a long routing header can exhaust the kernel
+> stack.
+> 
 > [...]
->  static int cbs_dev_notifier(struct notifier_block *nb, unsigned long eve=
-nt,
-> @@ -348,26 +354,30 @@ static int cbs_dev_notifier(struct notifier_block *=
-nb, unsigned long event,
->  {
->         struct net_device *dev =3D netdev_notifier_info_to_dev(ptr);
->         struct cbs_sched_data *q;
-> -       struct net_device *qdev;
->         bool found =3D false;
-> +       s64 port_rate =3D 0;
-> +       int speed;
->
->         ASSERT_RTNL();
->
->         if (event !=3D NETDEV_UP && event !=3D NETDEV_CHANGE)
->                 return NOTIFY_DONE;
->
-> -       spin_lock(&cbs_list_lock);
->         list_for_each_entry(q, &cbs_list, cbs_list) {
-> -               qdev =3D qdisc_dev(q->qdisc);
-> -               if (qdev =3D=3D dev) {
-> +               if (qdisc_dev(q->qdisc) !=3D dev)
 
-Sashiko flagged a real issue here:
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223044948.5912-1-z=
-hiqizhangg%40gmail.com.
-It needs the default pfifo allocation to fail in cbs_graft and it
-predates this patch, so I don't think it's worth a v3.
-However, since you'll need to respin for Xuanqiang's comments on patch
-2, could you also match on the CBS qdisc's own device, like taprio
-does with q->root?
-Something like:
+Here is the summary with links:
+  - [net,v7] ipv6: bound routing header recursion
+    https://git.kernel.org/netdev/net/c/c61150301906
 
-if (qdisc_dev(q->watchdog.qdisc) !=3D dev)
-        continue;
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-The rest of the patch looks good to me.
 
-cheers,
-Victor
