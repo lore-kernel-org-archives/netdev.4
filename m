@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241968;
-	b=H+Hyrja5ggvM0u7ATnluplOXqBYYk56Q7PsWCJkmuHf3XeEfDihQj3EQWzK9ErNSB53U
-	 k0YhZHIEcplZybmrY4yLNKyaTuBp+rRkjkOMjPxtyjl/4cQA57p2u0DsS60L3kwaW+rC9
-	 yx1uUPb2hruKoQ9vqp3Kh8XvYN/G0a3aCTeGcnlAUFY/+T6chw4B14+e27p5jxsqB2mgK
-	 Ds2yBie0PKfmanMSTYz58nva6hUtfjIlmf+ALbDUdhWP4BiHO42fO8EVX5SDh06bXNEDS
-	 M1vAKqEl1w8naRgZ+v4AYPAVmhAmYwU2PI42RrbIEEMO3jsfGToRSZ8I9KAlNcq7v1g==
+	t=1798246556;
+	b=OZPl3m4TnlOpC+iEWeUuxBGHr2Y5enItDFh9kSVpdaRNcbcTvA18aqIvXytEs/h3j0KN
+	 pZ6LFDbdiYYFWCFl9edgwAmrvk7J59u76/44pia6sqo64v7TIuvnKrofiWDs1pmYkrK+z
+	 XBFUDHBO0z00T3kPgkE0m892pLsg12I1ulfSMLrDqBOzerwtBJFhnxx1Hq5LYirg2BEto
+	 QghApFOoZ4whNAGi6Bn3Nr04CxhmZm7o/j9y3sfJ0D+ZKroUVfXbNAN6CDliKcOAfr8Qi
+	 VrIwrFwn6z10t8OANjuNbVMpxe1hQrYw6f1W2Yb9Dme7GzzQKkUnjCU4kHeCZIWhLYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798246556;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HgL9hUzl7H5ZoBaV95gErolebfQvZPpMQ8C+bZ50cBA=;
-	b=q/3dqn8dSkfsfgQlA0DL6NQAt/Z/gogp5FPeCuI9Ll0zBRv8c0TfbPEZCyPRyTZNWjED
-	 z6soAavUlwpzWXzS9aU0BZwOehEn1IWp7xF7p0EDBZdKObIgV4szBZ9BhHnEjmzKGJgtF
-	 5/vcxi9hYVEe4SEWjpzLhU44o7NSe5Hg6gnmKsAtOU/DvnP8ScXJ0KLJh2Q3rSPqESKAE
-	 mvkrBeWmys8R5IA7QelwgGJLWAJQyKpErMe50mYnNiI32MxKZDv03DbDshLGWgkIsLZiR
-	 FDbqchxCvlkzD26pVR9ca/kV7TKRY3qOBdCXF4FJYJli/BxVsYWF85HEVpWz9wQNXCw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JTMsUHGqEtDZ+jjgVOJ359Kv6UlDkLLEvuVvjonBSvw=;
+	b=vxoCHWOx+T5yan8jeMnTAU9W8BPNOupPkpmw/sz6bLxn26xnPOWAKgtrEegs2VeGtKaa
+	 uaMQLq5N/459YnMFDPE+FpwrtNXT+RVwsK5ryJm8iLq/+UigP6lQRQczvz3MyVcmmf4rs
+	 EAC0oDz3BjbPIIj12hUskzAPPs68a08IoHm+De/SERGUwmfqYuAaNFogGmBXEDexdemob
+	 2YQLeC/ELoqA3TbXDJ56aQjduaZHWFH/GtHGL2NWc9OaBapFV0cHgq2fW4tv7WB4o4C4q
+	 D4u36+t58sstvEULzIXLs1AT2HFSfiRaMjlyrxywYIA/YrUaHCygbCYKEoHxYhAp8fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=pass smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=BTQWqAvl;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLVhBoCO;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAB2606A31A
-	for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 23:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAB2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B92606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 00:55:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=BTQWqAvl
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94c649bfee7so282515085a.0
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 15:39:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLVhBoCO
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b921bd4c31so29321117b3.2
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 16:55:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene.com; s=google; t=1798241966; x=1798846766; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HgL9hUzl7H5ZoBaV95gErolebfQvZPpMQ8C+bZ50cBA=;
-        b=BTQWqAvl/D/8HZgBlCbmaCO0YqCPz9HFITw6e2nkqH5NuQTqfIrcnLUKGpQOqHpT9O
-         +p3Kn5oEnnVndpZwjX8Q5+BuSjBUfgFZKMknTjyaEKQ8Bi6zJ12kjeOWa2k4OjAWGZsK
-         I9b8yQIwgK2Uy/e58svvahHAoHLcIAxM+P7v9EPmTedM2YEo+L0KZlEKmjJ5OLlpd6UP
-         d71ZKtn2YS8yxfOK1AXKtATJ9D2cDCGA+Ms+SfU9ZnRP5X4TAhR2KoMPLbQ0fFKPbFgw
-         D2+vFLMfYiAz/p7HfUUVB+WaUZfYaYBvl1tVbsAo5jFegxSxUCGWddtns76c+2jyjPjz
-         N7UQ==
+        d=gmail.com; s=20260707; t=1798246555; x=1798851355; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JTMsUHGqEtDZ+jjgVOJ359Kv6UlDkLLEvuVvjonBSvw=;
+        b=VLVhBoCO2rpDr1AsNBCBkpjBMEuB80/fLYoROkMyR8kHgAUAeRz1XQKs54IWb0BHsM
+         4Y9L/E2tAvlLuRGEMzQJIxm/mwSgzDEEKKr2X33GBFV78hB5LBwziDBOMw5DgVnsFkYA
+         TOAGwp/5w0mTV6Ao9ZMiYzptearHYKEaOyWjTDA5hxbr9WcJ8PFSEi88gheBbc5geikr
+         KoQx7j3SXFHtAzzSMD/70AleyFJ/vuC5xsf6t/HAZIiIvgo7RCqTJVaW8EpgXZYO8cEy
+         0LEfYtkE9TonllDBT8LUsV1ykFToRpsZII2Kw0vYM6g1speDS1P59iO1jnTe0OIv7YPy
+         27NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241966; x=1798846766;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HgL9hUzl7H5ZoBaV95gErolebfQvZPpMQ8C+bZ50cBA=;
-        b=G5DObX1cPdTRAYMRX7BfVefatdb65FAMZBPfqwdEkVesrT5AksP1Pz46XUmQSQ2aYL
-         a9BSCoB9ohI9jy2v1GjuKzUxK4ejsvNyeriE09bVSJfidYpvN/3Ysuy6QUOpNLWNXnL3
-         j3bEGAde/kv0/U8AtcfLe8ERKDGCFUnRJnAT9WhqpjgvWDfuqshZS9ygUCdhvrkdGj/W
-         G2IDGZbEx2+1ujFbrbyS6fQUAqGPFtPIWrdIMN/63kHJmexou9z2jW+FV1l8gPNOIsNF
-         qBvGDlgq56rTr3uOS0puOM1TPx9g3TppVVpBzQuQzGwD0aEnpXXFFE7jruBvE02DQu7j
-         R/SA==
-X-Forwarded-Encrypted: i=1; AL+hErHQhFsdtxv/xDJYRySiaonlx4IEvUqxdV2wJwWFPjKcjHc2Zh2UKYxfx9xMuW2XLb+xzZZWz4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEU4T5Xm2hm8eimTvAAyb9ZZDKDix8tzf0gTmv+RSFrh0HJTRs6
-	ZX1iCUtH6D3Bi/rgl/7YkD4upVz6y8Y8so42wG3X/UbW0Zm8azByIn3gWpsYm0gE5+PjP1ab7RD
-	YrOV50UA=
-X-Gm-Gg: AZFdTZcsK2RSeDOMFRuar89Rn82DE2amx3IFlLjUoykaquIHDRgvwsXcUE4I97Co+YT
-	Q3QT9aVM63Jmdrd0VhUYvRJNI+cl2s3d64RffXz4jyRGtVPxsXJKIpxj0QmBnNQYtVi4gLXRJ8f
-	BDx8f1wIE64Ht97L9djiGI3C3hQIURS77WTZ9ZuxdbjRU7Y+n3UfdrUsVmuFDs82Z6HsqdtNgxf
-	Vg1PM3WoTTmdCPVJsHzcYSPlfwu+6fP2O7wsUGZHZ/yu9a7L8wlrtMls3g4pUxloHyiTqQVqVSa
-	+KOeKN/Wskwd4+zvhIOni/L1RDIuYvnZDMPQFMl+fRSkPks068UIFPRqEqIRDShqEtFdDnhMTSz
-	l/zOJ/VIjQZpsvNPFhnzxDxk/XBlADiglB7YGATa9xzt9X+fPGLZpdnbPjQpg48Le2KuIDbT2kL
-	mKUwzuEEelE2QOmMMLH3Q8bicpqZvmahkNfa/g+BDdsgbHKuDLPMT3oeClqz/aHbn9s7RP/vbNd
-	2lPW/e9a8nrkR1dINTd02061WOEph0pLuoAFL6mV9V1p/HfFeckFgzDpUw1DqMqmfFvmRdbLtqz
-	JAzsRL0xslSTIvR/FLvn7/A2aLxGgQm7SFSHGyU90TGZ9S397sRS0vHIAxT9oz0v6uSlL9qwHlL
-	wcegFb3KSwYb+WWBzRoah19w=
-X-Received: by 2002:a05:620a:aa01:b0:954:19b4:48c9 with SMTP id af79cd13be357-9562d278f5amr1902362485a.13.1798241965885;
-        Fri, 25 Dec 2026 15:39:25 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:6ccf:d817:a75d:c8ae])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-952b4454d0fsm1501255685a.22.2026.12.25.15.39.25
+        d=1e100.net; s=20260707; t=1798246555; x=1798851355;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JTMsUHGqEtDZ+jjgVOJ359Kv6UlDkLLEvuVvjonBSvw=;
+        b=K8hJqr85R13nhKNKRUmOkIxYSiWEwN+oCmG3Cl+IiikjEiB7Yc/zaE1B+Z19+axcfk
+         olDKKGf726QnLRXLt1CTG4r+pqLc1Nic8ucLCGm6VRAlgaPkhvZpRUc3ytDVozIqCs/4
+         QIxkxL9oQ0BaPzzQo4GanhH6ZPSqRMmUccvOo1O8vGTw0EuuAVUSnfs8FAE9+KRL0O0C
+         n3rYgRA2gOXx9V0Dk/HKphQ/yJJoVFpd6tPWQpJUQUktDob4R9Sc963e1usChw11jCdr
+         hF+bic+BP5jhokZDV4+9R+pEYhol0w2tnJ9/74ll2v1rlH3wpUhsTmpq5zxExqdj4bDj
+         7/Rw==
+X-Gm-Message-State: AB4q+uF15/G4UBMAicRVwAytBKosvCq46r7U+Zvkek4ET/fHsINdiYDe
+	x4qTZU9XLpVyBmFdqSlSlcspvoV386mpYNY5aAV6A9JHut9OEzfYcSii3OOl5CEjs5/JTA==
+X-Gm-Gg: AZFdTZd05E/wZ0YF2S5ZiTuLwPsT0+2vtHTiDWXjXmgDb5lTFPbFiwUxZOI5JlIsR2S
+	C2+CChLVvv2eQn3luMt3L/Cpjx+4gQUHItzMER6gyStf4x1IAD3vEwrv558ye+kKlm7fBRDIuDZ
+	fKWHsDe+NTDIrcseUqrqpsLEgxm739ftzvwrd+EIhaAyZkGsOmzE1GJhOVnS6ZN/aRpIgh24bDL
+	dXh/cbdZuHjI23Q39GNW30Tpbc0yhgnLtQsiHSaTrJrY3yaOn1oC3B+QfKpAN0b2+Bm5IVGCEtq
+	+5kiFJ50mjy89y1c4W+bFRDS6EdW7Giu9/4ffg2d6dYWC5bvRSvC3Oirov0A6cac3hUUajfT8so
+	dAR4t6+AUb+5j/syG0Rj1q4ROdjshzN/YxATrGdroJr4u6liNZ7FxgfMlEddg0gZmQVgnDyurB3
+	Y3wP8mAnEtwS/vJnKmAAc8ge13B4JTuCYTEDs2v6hEQ43Mk0AgNPGxEOgKRZiTwTjRCbUFQM8al
+	7Wrtb4JayuSb0saQh0TaiJn25+bh6thSk4W5lMw0uyRN8b0uiyrA5ijLBh3qBmHZ4Sw4YWGhcca
+	sc1dAAJKA0tXAuHTWE7TOzmk4JNQUBTTAqPmsFSIL/HXizps/sE5mJgnudxql0Q+IZsS0ekrzvM
+	+ruVd+AvaiFT2
+X-Received: by 2002:a05:690c:c6c1:10b0:8b0:d785:b850 with SMTP id 00721157ae682-8b91928357bmr28786847b3.29.1798246555273;
+        Fri, 25 Dec 2026 16:55:55 -0800 (PST)
+Received: from VPN-156-211.vpn.usf.edu ([131.247.244.156])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e84891sm94713647b3.16.2026.12.25.16.55.51
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 15:39:25 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Konstantin Shkolnyy <kshk@linux.ibm.com>
-Subject: [PATCH v2 1/2] vhost: log all IOTLB segments of used-ring writes
-Date: Fri, 25 Dec 2026 18:39:23 -0500
-Message-ID: <20261225233924.76890-1-bugs@stellman-greene.com>
+        Fri, 25 Dec 2026 16:55:54 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	chia-yu.chang@nokia-bell-labs.com,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Subject: [PATCH net] tcp: challenge ACK for SYN in SYN-RECEIVED
+Date: Fri, 25 Dec 2026 19:55:47 -0500
+Message-ID: <20261226005547.52121-1-juanagusnicco@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -102,67 +101,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+TCP can queue a child without waking up the listener. If the last packet
+of the handshake is a SYN|ACK that starts at the client's initial
+sequence number and carries data or a FIN, tcp_check_req() ignores the
+SYN flag, while the child drops any packet that has it. These children
+stay in the accept queue. Once it is full, new SYNs are dropped and
+nothing wakes up the listener.
 
-With a device IOTLB, log_used() stores the segment count from
-translate_desc() in ret and then reuses ret for each log_write_hva()
-result. The first successful call sets ret to 0 and ends the loop, so
-when dirty logging is on and a used-ring write spans more than one
-device-IOTLB mapping, only the first segment is marked in the dirty log.
+Fix this by making tcp_check_req() answer such a packet with a challenge
+ACK, before the child is created. Also, increment the counter for SYN
+challenge packets, so they are still counted.
 
-Keep the segment count in a separate variable.
-
-The issue was found by Claude Opus 5.5, Claude Sonnet 5.5 and Claude
-Haiku 5.5 running Quality Playbook, an LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
-
-Fixes: cc5e71075947 ("vhost: log dirty page correctly")
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Reviewed-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Fixes: 0c24604b68fc ("tcp: implement RFC 5961 4.2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 ---
-v2: add the test Eugenio asked for as patch 2; this patch's code is unchanged.
-v1: https://lore.kernel.org/r/20261211142519.94248-1-bugs@stellman-greene.com
+I left the drop reason unset because tcp_check_req() can't set one in
+6.1, 6.6 and 6.12, so setting it would break the build there. The RST
+check above it doesn't set one either.
 
-Tested with patch 2 on mainline a79543c10b20 in arm64 QEMU/HVF with
-KASAN: the split case failed without this patch and passed with it.
+I tested it on net c7e9456f54e0. The patch fixes it.
 
- drivers/vhost/vhost.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+The patch applies to all supported stable branches.
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 241a2e2a6e24..2fa4e8a46a41 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
- static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
- {
- 	struct iovec *iov = vq->log_iov;
--	int i, ret;
-+	int i, n, ret;
+I found the bug during an LLM-based audit.
+
+ net/ipv4/tcp_minisocks.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index f2d0836ddb6c..2cc8a27ea89e 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -810,8 +810,8 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		B: sends SYN|ACK, seq=7, ack_seq=8
  
- 	if (!vq->iotlb)
- 		return log_write(vq->log_base, vq->log_addr + used_offset, len);
+ 	   So we are now A eating this SYN|ACK, ACK test passes.  So
+-	   does sequence test, SYN is truncated, and thus we consider
+-	   it a bare ACK.
++	   we go on to the sequence test, which fails, so we drop it and send
++	   an ACK.  B does the same, and each end then gets a bare ACK.
  
--	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
--			     len, iov, 64, VHOST_ACCESS_WO);
--	if (ret < 0)
--		return ret;
-+	n = translate_desc(vq, (uintptr_t)vq->used + used_offset,
-+			   len, iov, 64, VHOST_ACCESS_WO);
-+	if (n < 0)
-+		return n;
+ 	   If icsk->icsk_accept_queue.rskq_defer_accept, we silently drop this
+ 	   bare ACK.  Otherwise, we create an established connection.  Both
+@@ -874,12 +874,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
  
--	for (i = 0; i < ret; i++) {
-+	for (i = 0; i < n; i++) {
- 		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
- 				    iov[i].iov_len);
- 		if (ret)
+ 	/* In sequence, PAWS is OK. */
+ 
+-	if (TCP_SKB_CB(skb)->seq == tcp_rsk(req)->rcv_isn) {
+-		/* Truncate SYN, it is out of window starting
+-		   at tcp_rsk(req)->rcv_isn + 1. */
+-		flg &= ~TCP_FLAG_SYN;
+-	}
+-
+ 	/* RFC 5961 section 3.2, as clarified by RFC 9293 section
+ 	 * 3.10.7.4, requires a challenge ACK for a non-exact
+ 	 * in-window RST in SYN-RECEIVED.
+@@ -890,6 +884,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		return NULL;
+ 	}
+ 
++	if ((flg & TCP_FLAG_SYN) &&
++	    TCP_SKB_CB(skb)->seq == tcp_rsk(req)->rcv_isn) {
++		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPSYNCHALLENGE);
++		tcp_reqsk_send_challenge_ack(sk, skb, req);
++		return NULL;
++	}
++
+ 	/* RFC793: "second check the RST bit" and
+ 	 *	   "fourth, check the SYN bit"
+ 	 */
 -- 
 2.53.0
 
