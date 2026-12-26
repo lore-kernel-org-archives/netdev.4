@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798280219;
-	b=DxYCIpeCppQIVNfgbi6WYBTf1cvZP4uGAR3fCipRN2vfBIp97SaRxtoeZhnh/C8WW67H
-	 2o6QYZG7ccZUSvgkf10JrX/slLQKQdJUUuyx7vQ3Hfk8IamMATvpvdOTK/q9dZ//LTGyH
-	 POnknF9EOkjeDUP3u+E77Q9ECZ4V1uVU13MVF9OM+l9QQa1Ek//mzUUcZ1DvfUyktWUkA
-	 1Wuxk5GcmZ4lWft5t+DZ9rESlgrDyn7c2ujtSzx4piLbnUWKmmedFqRohfHTZ1iVu/3X3
-	 4FhlYdejf4Dac1RQ+hN3RZdjsTsLQTNU4s3cIUrL3jYFkp9rJKfQZGyeXWhJ1iD9luw==
+	t=1798280743;
+	b=UvrxbRT/TpPDxZSIK3+4AIxF+rxYZLTu46GEA0O6bxQXzyYLiV46e/raJ/VIWRuE+Im4
+	 qD5GvN/2qljQUzupwEs4u30+1Htj8kszMNyV5cf8YRETtJngpoHmPUL1zxpB875dwqLiH
+	 5lUXc2NFHqtZc/xv1rVeyhqZ9lv4wOhyE+y5+Z0XyQmYLq9hDLQJEyeYXbIsjwmGLFAtx
+	 Odc1dCviUKFwqWm1uM6Y9Rl4Fz6rF822xgfyThh3TWWEkH2GbHTd14HOaXEN/6dMkRuVF
+	 LaS1DFCtbczksMnyYhlaNavWSxgjAJ5bQ4vvWUah9e0iWjSCoy86wkPJlNzDi6NP7IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798280219;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=TGXxIw3qhP+qCOSO/5xNkZYxREjaOrb7o8uAErNkooE=;
-	b=xdMQLDXVhNTHN4mPTxHAKNId9yMPTdBCxv9aIz/coV37JbIITa69pgzTgzlGIWiDjh/z
-	 undfwGCiJFGCzrpJ+G5UzQH8SYQO/MAPn4EqKE7R0bna47PhkXrTH3IC0JqFC35y7A5+P
-	 su15Ncfe3pljfAsphEp6effO8XsjZyKOJkRjPDwz9UQ6R5CeMF+J+GH+7zcYR3rnzV2F3
-	 amozwjcS42FC7s8ZMWNMYkVBE+E0V1/QItsXh0I5HI/rPR2YfVT4T4w2m805i14R/0nLC
-	 FfUz/AlVQKvKwCQN7/AL30BPm/t1r5WYpgETC88rHVzrmY6VrNQDA3qodf51lcVqziQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798280743;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=PFybAZzx6wGr8xyTWe+IWRGGjpQPYC40d18s4CB8TLQ=;
+	b=xsVuXhq7izximT0X6XdbaBbDa5Djqor8dSuyjSXiXo5wD7YyB1xDju03jtFq3leYN8Zn
+	 C87YI4i3fKbUCzpurlEJ1FOG1Cx88jJieDKKTCQLPYPmusXDlHdsmfGj3yZeY3WSGWYrx
+	 27Ud5zAiNa+COfB2flqukBa0K5hwr0voeNU1QEjaqnmft2GFOScNTzMHQuI2QBPihpTz1
+	 RXq0C3visRsrFyrJDpfMUE8cjEpxCjurDaa9HirLoOWOVQBPpW4cCtA9St/iLm6kQR+X/
+	 mrCYm5hudZSIzfaZm7plJhwMw+dlv/vpfx+865evQT+kvVEhP4FXvm5IVdqRu7PoMYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=c8amlv9t;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=4GuhsUI+;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230E1606A329;
-	Sat, 26 Dec 2026 10:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230E1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859D3606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 10:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=c8amlv9t
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=TGXxIw3qhP+qCOSO/5xNkZYxREjaOrb7o8uAErNkooE=;
-	b=c8amlv9tTDK+RW9C27Yy/efQicJppdnbeZliTONslAYPa39ehNlo1nAljqQc6tYA2InG30v36
-	k8qXPmt9DWrzwM9PmgO5q7I8HgIt8PgJfDIu0KXDBtyY736V5YGTfIOz9c2uXfzIf6XypkMqGuN
-	mv2vF147lk37ySXacJZOTLg=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jxJPp0jlBzLlT6;
-	Sat, 26 Dec 2026 18:15:10 +0800 (CST)
-Received: from dggpemr100017.china.huawei.com (unknown [7.185.36.90])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2D34F40586;
-	Sat, 26 Dec 2026 18:16:55 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100017.china.huawei.com (7.185.36.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 26 Dec 2026 18:16:54 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 26 Dec 2026 18:16:52 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
-	<tengpeisen@huawei.com>, Mingfa Kang <kangmingfa1@huawei.com>,
-	<netdev@vger.kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, Ioana Ciornei <ioana.ciornei@nxp.com>, "Maxime
- Chevallier" <maxime.chevallier@bootlin.com>, Mohsin Bashir
-	<mohsin.bashr@gmail.com>, Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>, Larysa Zaremba
-	<larysa.zaremba@intel.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>
-CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
-	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v02 2/3] hinic3: Protect vport up/down with port_state_mutex
-Date: Sat, 26 Dec 2026 18:15:19 +0800
-Message-ID: <757bad070743e8cabfdc23bde02538b5766e1592.1798280541.git.gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <cover.1798280541.git.gongfan1@huawei.com>
-References: <cover.1798280541.git.gongfan1@huawei.com>
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=4GuhsUI+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=PFybAZzx6wGr8xyTWe+IWRGGjpQPYC40d18s4CB8TLQ=; b=4GuhsUI+WQqx0MKCvhwfKRmiE4
+	BhjlfoP16YL7ZROt4e2JmjeNk1n9rlUKNRKVIosow4Rcb1op10i0LjwBVihL2vOEJCEyGGivQy5aL
+	bj1EefM2ag6ejAff2kC6ENFVXRDGMUsRARJFhLRpyx/3gzYe1MfBDzUFW3jrzmXiZVhk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xhOxr-0077Sg-19; Sat, 26 Dec 2026 11:25:27 +0100
+Date: Sat, 26 Dec 2026 11:25:27 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Qijun Xie <xqjun0315@gmail.com>
+Cc: maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, biao.huang@mediatek.com,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next] net: stmmac: mediatek: unwind bulk clocks on
+ RMII clock failure
+Message-ID: <de4529fc-c94f-47ef-b90a-fcb796bfd126@lunn.ch>
+References: <20261226065342.379750-1-xqjun0315@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,99 +66,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226065342.379750-1-xqjun0315@gmail.com>
 
-hinic3_vport_up() and hinic3_vport_down() program the port enable state
-through hinic3_maybe_set_port_state(), which takes port_state_mutex
-internally.  Keeping the lock inside the helper means a path that
-already serializes port state changes cannot reuse the helpers.
+On Sat, Dec 26, 2026 at 06:53:42AM +0000, Qijun Xie wrote:
+> mediatek_dwmac_clks_config() enables the bulk clocks before enabling
+> the optional internal RMII clock. If the latter fails, probe returns
+> the error directly and the runtime resume path only unwinds stmmac_clk
+> and pclk. The bulk clocks remain prepared and enabled in either case.
+> 
+> Disable and unprepare the bulk clocks before returning the RMII clock
+> error.
+> 
+> An AI coding assistant found this during code review. A local x86-64
+> QEMU kernel harness ran both versions of the callback with four or
+> five bulk clocks and a mock RMII clock registered with the common
+> clock framework. After injecting -EIO in RMII prepare or enable, a
+> successful retry and disable left each bulk clock with an enable
+> count of one before the fix and zero afterwards.
+> 
+> Build-tested the driver with W=1 on arm64. No MediaTek hardware tests
+> or kernel selftests were run.
+> 
+> Made with an AI coding assistant, reviewed by the submitter.
+> 
+> Fixes: 4fe3075fa699 ("stmmac: dwmac-mediatek: re-arrange clock setting")
+> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 
-Drop the inner lock and rename the helper to hinic3_set_port_state() to
-reflect that it no longer takes the mutex, and assert that the mutex is
-held.  Take port_state_mutex in the callers instead: around
-hinic3_vport_up() in hinic3_open() and around hinic3_vport_down() in
-hinic3_close(), so the lock covers the port enable/disable operation the
-field comment describes.  The open and close paths are not changed
-otherwise, and hinic3_open() and hinic3_close() remain the only callers
-that take the lock today.
+https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html#development-cycle
 
-Co-developed-by: Wu Di <wudi234@huawei.com>
-Signed-off-by: Wu Di <wudi234@huawei.com>
-Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
-Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
-Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Fan Gong <gongfan1@huawei.com>
+merge window.
+
+    Andrew
+
 ---
- .../ethernet/huawei/hinic3/hinic3_netdev_ops.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-index aacfb36790e3..f20edfa33378 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-@@ -342,16 +342,14 @@ static void hinic3_close_channel(struct net_device *netdev)
- 	hinic3_free_qp_ctxts(nic_dev);
- }
- 
--static int hinic3_maybe_set_port_state(struct net_device *netdev, bool enable)
-+/* Callers must hold port_state_mutex. */
-+static int hinic3_set_port_state(struct net_device *netdev, bool enable)
- {
- 	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
--	int err;
- 
--	mutex_lock(&nic_dev->port_state_mutex);
--	err = hinic3_set_port_enable(nic_dev->hwdev, enable);
--	mutex_unlock(&nic_dev->port_state_mutex);
-+	lockdep_assert_held(&nic_dev->port_state_mutex);
- 
--	return err;
-+	return hinic3_set_port_enable(nic_dev->hwdev, enable);
- }
- 
- static void hinic3_print_link_message(struct net_device *netdev,
-@@ -381,7 +379,7 @@ static int hinic3_vport_up(struct net_device *netdev)
- 		goto err_flush_qps_res;
- 	}
- 
--	err = hinic3_maybe_set_port_state(netdev, true);
-+	err = hinic3_set_port_state(netdev, true);
- 	if (err) {
- 		netdev_err(netdev, "Failed to enable port\n");
- 		goto err_disable_vport;
-@@ -422,7 +420,7 @@ static void hinic3_vport_down(struct net_device *netdev)
- 	netif_tx_disable(netdev);
- 
- 	if (nic_dev->hwdev->chip_present_flag) {
--		hinic3_maybe_set_port_state(netdev, false);
-+		hinic3_set_port_state(netdev, false);
- 
- 		glb_func_id = hinic3_global_func_id(nic_dev->hwdev);
- 		hinic3_set_vport_enable(nic_dev->hwdev, glb_func_id, false);
-@@ -468,7 +466,9 @@ static int hinic3_open(struct net_device *netdev)
- 	if (err)
- 		goto err_uninit_qps;
- 
-+	mutex_lock(&nic_dev->port_state_mutex);
- 	err = hinic3_vport_up(netdev);
-+	mutex_unlock(&nic_dev->port_state_mutex);
- 	if (err)
- 		goto err_close_channel;
- 
-@@ -499,7 +499,9 @@ static int hinic3_close(struct net_device *netdev)
- 		return 0;
- 	}
- 
-+	mutex_lock(&nic_dev->port_state_mutex);
- 	hinic3_vport_down(netdev);
-+	mutex_unlock(&nic_dev->port_state_mutex);
- 	hinic3_close_channel(netdev);
- 	hinic3_uninit_qps(nic_dev, &qp_params);
- 	hinic3_free_channel_resources(netdev, &qp_params, &nic_dev->q_params);
--- 
-2.43.0
-
+pw-bot: cr
