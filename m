@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304990;
-	b=vyk5P2jjxjjVRKPrU42xjB4yqU36z9J4hCkZJMkGJFEpErVHp4TEuQ+dJmMI5++z8bgb
-	 zWoifHhhqNdWRPdMSQXXRS07gOq4zOB3B4D16a7clkARhjiUkjbY4XY1nu6shRaBAhven
-	 VVnnxfU11kp8qZkUDCO/PIH2iOs44ID7zpVuO+28dd1mwnhKUT3ttuQgMhoaEXdZF/TNg
-	 YzE3ETKM+S78Lyj8qWvIQvwzLYbPcFk8/ceb3e9VI4AgTiRi1LTIBFnU5wNMWGcUXfCxj
-	 TNN8D7/dpe7Nd/GWuKGx7OGUmRhMiQ3rNowyKRf1TvY6v7+clYCuN5dpVltudNSkIDA==
+	t=1798305919;
+	b=nn8adWC/6KHsF4LM/MW3OsQUWDJHBd0LMmS+rbBfpXEopEkHIgyJX/Cakgi7s3zVw7sA
+	 Ka41jC/XHUEVHQuIMDftHWevsXotckZNxZGQZ7FguhQZyudvRt3Mxg5SNvD2on9bfPV8g
+	 NwKjwnQXvqx/b9jW9U2+49ksPIWHFfsbTHf51gknnXaXpfImSr4xdodwPmzx4BmJ3gdTz
+	 d/eug12W9LS8uYsdxfHFqtowGs+AX8bni1dERuGPSmWnoWkH0D/wLVrKwqHBQCdP8mBVh
+	 snYaFchjJLga+GUZf21BT+Y8KTzDvn60z2qgJnJf37oJdKsQ8n/WXbQRNWwp9tufwhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304990;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=kUu3UXAlyDjVRS/S6mOzvC1VoZbWQuwBjnQD4mXLop0QAvV3JGfMtdZyqozsKNPqtW8Y
-	 wkPLRpxzKdEAH/bDXGPu7jk+wjBuhpUyQlP/fGhumIXbrd/CO/qNjm86gw0SgFEJBot8/
-	 KNmvx4nMl8hQW6T9JsgSrgJ6erscS5i/p4vT0XqAwa4+4lMlfH9p4SXc9CJ3Jk+vnwdyN
-	 PgNf6wIvHkclR0KphB+hyoSZu2O+vw3urbDOtFehKBvL4nYlslN5wRvV0FRnIRZbGqRBs
-	 ArWlevWfch1kUrvOcDtwET+jdLL5lV0WjeHGEX8ZO+CLCSqPZT+mtG08Fl/tTWFHvHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305919;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cUtfvMJePTH/ngug2Hgj8v5NFC9w81sNMQoVR6BSTsY=;
+	b=PwrzM3118reFQCQ9Tf+JR6KHJVdZoybuFilY2si9FFFqryY+OzVTE9nZyWq8ux/l7eG4
+	 RnV8UZxwNzQdGTIh5CJ4zTBSx5QhJ8yHQzSCIoidTwZBWIc1gWVcbtmAxZpLf7fQet7f8
+	 a+4jaAxkZ3Bgpiq9b07T4Rwvh7L3Aznpy9ambmQr/N+KzP8f9FLKF3+unhfRzFcs1IXPK
+	 30xKug4LWue8lzRioevquTjs4V9LnUH+XKXd5LQX3R6YXtn1oj7CMRH3g/3EBsXc1/eH6
+	 rCp0nAaYwEYpTnVKVK9ELqW+BbM5QK9pVyKXwlahxqIR3H7ZqtMdqhRgh6Wtejkg16g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIrR2SIS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mCtRitBX;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0AE606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 17:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FF8606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 17:25:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61FF8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIrR2SIS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9E3A1F000D9;
-	Sat, 26 Dec 2026 17:09:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798304990;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hIrR2SISsp6+a2HzjrV9C5FTOnPoxd+3S7GyEh+a9HvP8A920ZkSgx674cHw4BfbL
-	 e0fIznCXmZV8WDS3NOhVGRhiTrm86xhDzGnQAk8b2IVLEsJuuulHnxjfO5DUZ5drsf
-	 NHVC+YOR9EVicgNxxTE/nybZ3b60ZXHrvCDYLapqeLKPPxV4qGEe4nkgbgK5VLTvqV
-	 hrKnbl9UthC7QrQBGv9/s1hETfJNVwxH63WiynufmB9z/0ETp4a+Pk8O4zJRf259Vx
-	 R7dRzDNH702sBPjvcw53Lh8XsAYDsLR0hEoFcDfZMLj33xghOX9wibexGaG9YbUN19
-	 D08tHe7B0xWbA==
-From: netdev-bot+sinfo@kernel.org
-To: Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: netdev@vger.kernel.org, Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Subject: 
- Re: [PATCH net] net: wwan: iosm: Fix busy loop in devlink read on a signal
-Date: Sat, 26 Dec 2026 17:09:49 +0000
-Message-ID: <179830498943.3287.3124437424720612465@kernel.org>
-In-Reply-To: <20261226170510.3240-1-sinha.aryan03@gmail.com>
-References: <20261226170510.3240-1-sinha.aryan03@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mCtRitBX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798305917; x=1798565117;
+	bh=cUtfvMJePTH/ngug2Hgj8v5NFC9w81sNMQoVR6BSTsY=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=mCtRitBXvEszRzQihX82EbAAI5AJ91CAbFouiw998FL45aswLe9GIOC2pPNOFbfu7
+	 h96l9tDl2ldEQm4aewy5zEdexS9dLojs1ZjIS7AZGQfrLvjcsjyna8g463uMZM0wIK
+	 I+D/9eM1kLiEVF70D2zO54Uewdv/RS5KCQ2KwuBEQXzOH2uQPiGfm3n0pOBziVhjCp
+	 HwBWC8cE2/X8SqUvBoWO+n2zvVh6w16euYM+pbJFmPysCTnbFxwgsp3yF1ymovX2Qm
+	 4JJ0FXWnhlO/I5vI1XThIeQ3Or9VcNQIFg11MAUQMBchMPbuUPo97y1C4lzYxJqUvG
+	 sXABwTVuwoMmw==
+Date: Sat, 26 Dec 2026 17:25:11 +0000
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, "jiri@resnulli.us" <jiri@resnulli.us>
+From: nasm <kernelresearch@proton.me>
+Subject: [PATCH] net/sched: reject re-grafting existing qdiscs onto another TX queue
+Message-ID: <7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s=@proton.me>
+Feedback-ID: 178696397:user:proton
+X-Pm-Message-ID: 365ceb517a2b7327699750d7ad81c65afe1eae45
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +60,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+qdisc_alloc() initializes a qdisc's dev_queue, and the generic
+handle-based re-graft path does not update that association:
+qdisc_graft() sets the new depth, and class graft operations such as
+mq_graft() or drr_graft_class() replace the child pointer without moving
+it.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+__tc_modify_qdisc() finds an existing qdisc by handle through
+qdisc_lookup(), which searches dev->qdisc_hash for non-root qdiscs. A
+qdisc that is detached from its parent remains in that hash until it is
+destroyed, and it can outlive its original parent when other references
+are held, without any deletion marking in mainline. The only association
+checked before re-grafting it is numeric: q->parent =3D=3D tcm->tcm_parent.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Consequently, if a retained child qdisc's numeric parent handle and
+classid are recreated on another TX queue, re-grafting the child by
+handle onto that class passes the numeric parent check. Its dev_queue
+still points to the old TX queue. The graft reference is transferred to
+the new class; releasing temporary references does not repair the stale
+association.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+For non-MQROOT qdiscs such as sch_drr, sch_tree_lock() resolves
+dev_queue->qdisc_sleeping and locks that root's spinlock. Once the child
+is linked into a different TX queue's tree, control-plane class deletion
+takes the old queue's root lock while packet enqueue/dequeue traverses
+the child under the new queue's root lock. drr_delete_class() purges the
+child queue, removes the class from clhash, unlocks and immediately frees
+struct drr_class with kfree(), racing drr_enqueue()/drr_dequeue() accesses
+to the same class and producing use-after-free reports.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+An attacker with CAP_NET_ADMIN in a user namespace can reach
+this path.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Re-grafting an existing qdisc to another TX queue cannot be done safely
+without updating its dev_queue and synchronizing the move. Reject it in
+__tc_modify_qdisc() when q->dev_queue differs from the TX queue selected
+by the target parent (cl_ops->select_queue if implemented, else
+p->dev_queue, else txq0). Factor that lookup into qdisc_select_dev_queue()
+and use it in create_n_graft2() as well so new and re-grafted qdiscs share
+one queue-selection rule. Re-grafting an existing qdisc within its
+selected queue, such as re-attaching to the same mq class on the same TX
+queue, is unaffected.
+
+Fixes: 6ec1c69a8f64 ("net_sched: add classful multiqueue dummy scheduler")
+Signed-off-by: Alexis GUERIN (nasm) <kernelresearch@proton.me>
+Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+ net/sched/sch_api.c | 27 ++++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
+index c3ea91560b90..e73ecdbd80af 100644
+--- a/net/sched/sch_api.c
++++ b/net/sched/sch_api.c
+@@ -1669,6 +1669,17 @@ static bool req_change(struct nlmsghdr *n)
+ =09=09!(n->nlmsg_flags & NLM_F_EXCL));
+ }
+=20
++static struct netdev_queue *qdisc_select_dev_queue(struct net_device *dev,
++=09=09=09=09=09=09   struct Qdisc *p,
++=09=09=09=09=09=09   struct tcmsg *tcm)
++{
++=09if (p && p->ops->cl_ops && p->ops->cl_ops->select_queue)
++=09=09return p->ops->cl_ops->select_queue(p, tcm);
++=09if (p)
++=09=09return p->dev_queue;
++=09return netdev_get_tx_queue(dev, 0);
++}
++
+ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
+ =09=09=09     struct netlink_ext_ack *extack,
+ =09=09=09     struct net_device *dev,
+@@ -1749,6 +1760,11 @@ static int __tc_modify_qdisc(struct sk_buff *skb, st=
+ruct nlmsghdr *n,
+ =09=09=09=09=09NL_SET_ERR_MSG(extack, "Ingress cannot graft directly");
+ =09=09=09=09=09return -EINVAL;
+ =09=09=09=09}
++=09=09=09=09if (q->dev_queue !=3D qdisc_select_dev_queue(dev, p, tcm)) {
++=09=09=09=09=09NL_SET_ERR_MSG(extack,
++=09=09=09=09=09=09       "Cannot move an existing qdisc to a different TX =
+queue");
++=09=09=09=09=09return -EINVAL;
++=09=09=09=09}
+ =09=09=09=09qdisc_refcount_inc(q);
+ =09=09=09=09goto graft;
+ =09=09=09} else {
+@@ -1832,16 +1848,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, st=
+ruct nlmsghdr *n,
+ =09=09=09err =3D -ENOENT;
+ =09=09}
+ =09} else {
+-=09=09struct netdev_queue *dev_queue;
+-
+-=09=09if (p && p->ops->cl_ops && p->ops->cl_ops->select_queue)
+-=09=09=09dev_queue =3D p->ops->cl_ops->select_queue(p, tcm);
+-=09=09else if (p)
+-=09=09=09dev_queue =3D p->dev_queue;
+-=09=09else
+-=09=09=09dev_queue =3D netdev_get_tx_queue(dev, 0);
+-
+-=09=09q =3D qdisc_create(dev, dev_queue, p,
++=09=09q =3D qdisc_create(dev, qdisc_select_dev_queue(dev, p, tcm), p,
+ =09=09=09=09 tcm->tcm_parent, tcm->tcm_handle,
+ =09=09=09=09 tca, &err, extack);
+ =09}
+--=20
+2.43.0
+
+
