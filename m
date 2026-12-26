@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323007;
-	b=PoI/yyFGG5AB1DsCnRNDbttNf58HjivJZeei8/CxWrSzwKQiky5TT88pq5mwcGcV76Cp
-	 J4ACihogJFsxd+MjV1aMBgnUQe53nEPmmdTYffWd7z/RVGYheRgLP6OwnD1aTX0JXvDYE
-	 FQ8OE4bHw8ocKKPzpUH/HAUFCxEKOMJ7Y/R5AnrJoYEpSgQX6AYfyBFnYMQmAEm7jb9/s
-	 /qA3BdR8DfpzYJcrV2ziB+4jVp1Dn5xjQNwROyGM52x1pLRGids6uvJqj9BgKzKGvB1DT
-	 vU30abROlrgeBRkxvhuTdYpf1G2rsSoYLuLPr9zr6cc7mEDBiiclOhR6IaYTpDOILTw==
+	t=1798325488;
+	b=MGy82J5VmI4Dso5Ri79NKvYf++Lwsjk47HAzQIroYGi6v0vxbjpSz8j8juwu8gkTUil5
+	 v2RYr+lf0mWbEfWeRTstlG4ryqWWh6br4hPwhTdaRcCLQ2OpkL99zMwgzsWMaWf9NeXcQ
+	 7kmS10knSG/Z3G9uUmrrSnkeyk1/WFPhrpNFwKCWWzIK7T1+US7dcI6Ji6mtPAuGx78b3
+	 ppEU+Tq6WkgTzQweO2J3Dwle027pTzEAKr5fTAFmK6P7vaN6xckSpbwedNw7suAGi+98v
+	 7aHJI1tabrWssBDgptUcAznY5K5qLZhwKmPdeXp9/BfTOMV8AvQ0/bhB3STFRcWN8iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323007;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=oiwuN5KjoqjSrFMhXfrf+KuAHpKHc3c238H7GvLuC+Q=;
-	b=elR/GMQ2oMjSqetz1+du0g3Ge8cZ5OszhE4BNlc5iOD2MDRWp2kOMXSb4xLu3yBaSc1B
-	 yG9eLGh9soG4SgKj6V98sgBjFMu6kz1f7fi3q1RNh4VRIaMM7DXxj79iu8V6JMcwRcv6K
-	 kpK1I/C6+8qvrTGvuxtyw+VVUtYZCUB9OPlWpKX9RrGsL/Mk12pIeAAS/t1bqyo+ljOXj
-	 UrozEPqQfGfjM1feRZ1iD68jT/E0kWZEEnFHgcav/zStYkIMCZj9Hilw/zg6kGkQtHvMZ
-	 QsgQboYeWdBxYDMgs+0+PSKgwDRxYvRbysSYtetySC8SqoruLTbw4BQjYgfql9TBmyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798325488;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GvBRSI0PsxPfXLU0TE6cAPkoT1q5XyftAdKyHgeRNuc=;
+	b=LBavcSIYY9k8Tt3wC3q1r6jlYWImZ1R/f+toxGHeezws7bJ8V/NTq/nqOwzFB5ZGbJ6i
+	 DyRzW5b5+MPlO0wnDqjqjGJZplWaB3YY++Hxz5Ym6QZ6V3Cbwi02GlRdDy8IDuZPG1xQ9
+	 FGQQllKehBFTCcOIuGeftfY/H6Sd7wKed67dELa7nIU/xjI7lc2nJX+nwz8E5r3q7MzPD
+	 XPoZ7HFOvepAQekah0RFBFiqrGwRKmPZGnvM8XvHxsRPlM1ZdLohQY8E3Tya1iA/x6Rlu
+	 4/6kapLYJbpM1Ns4y1XUhAD31FA4DKatFtKeyBcUyotaxe75T5YecYnhgoAaNDh2tWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASbL5GQN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5V6URrJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F566606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 22:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B94606A31A;
+	Sat, 26 Dec 2026 22:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASbL5GQN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487B11F000DA;
-	Sat, 26 Dec 2026 22:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5V6URrJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CFC1F000D9;
+	Sat, 26 Dec 2026 22:51:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798323007;
-	bh=oiwuN5KjoqjSrFMhXfrf+KuAHpKHc3c238H7GvLuC+Q=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ASbL5GQNMOfcnOckwNv/OYyIrZWuK2lG+w2pgbXKAd+i4zx8lOfDxh0i9b341mmvP
-	 Vb2p24ejfWQjP9nIt7ezIf/Wkxz8aHIAoQYOnL1krQIRTriK7wKBwuDUpCOzpxoH14
-	 dH2o9KpJs0odmyHxbOP5zKgQL3SNC1zHvERASDI9urtn3gysV9OyLDsAiwOrD2JtSC
-	 d3htmZmKsDVclY44jYiBgYfX39+bYGUy3X+2ON+A8u8tHMxRbBYtfJ10dIOtmltfe5
-	 VxqyZ6IjQociFY0CIVqjj2CqnsHUD+SuXVexYccEoWicis9Cw3ZGw5fi22aUJuJyRe
-	 zNWVlHrcKg0WQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D30A392653C;
-	Sat, 26 Dec 2026 22:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798325488;
+	bh=GvBRSI0PsxPfXLU0TE6cAPkoT1q5XyftAdKyHgeRNuc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X5V6URrJupTeWQ6DZo+2ilfYVMHnV40vTkim64zbNTW2IbDT0qhJAfgGPjsqttdPg
+	 gnQWoks3dQfgH5q1DcvP42oBVeTjwFw/jCgCl/sLzrj+KVA87fmtj5PWOR17XGXDHX
+	 l1ifNFA8eqFBbjoq8/Kuw7pPJ3HYVJvDBqa3sZ/vcnNp3rcHKrZvGNxSmX3gS3jAcY
+	 jmd2C+DkBvWnj6CCZkvcOWYc/FjvneIO+TVVRt5oYv1ddmGIwxpP7WnELQ2EJScQ0n
+	 xvBaPHtMT+UTLBqDl8nCcH3x1ruPYyAjOhDNIS3lvoJiDh3EOlrwWXhvrdxWahMnTj
+	 uzJ3mb1uWOmBw==
+From: Jakub Kicinski <kuba@kernel.org>
+To: jiayuan.chen@linux.dev
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	lorenzo@google.com,
+	aditi.ghag@isovalent.com,
+	martin.lau@kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net] tcp: fix race with a child's owner in inet_csk_listen_stop()
+Date: Sat, 26 Dec 2026 14:51:18 -0800
+Message-ID: <20261226225117.1256451-2-kuba@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261220002537.114902-1-jiayuan.chen@linux.dev>
+References: <20261220002537.114902-1-jiayuan.chen@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,44 +70,121 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 0/2] ipv6: rpl: fix the in-place SRH rebase
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179832300579.1052560.15041537647502259583.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 22:10:05 +0000
-References: <20261223075054.406709-1-a0yami@mailbox.org>
-In-Reply-To: <20261223075054.406709-1-a0yami@mailbox.org>
-To: Qing Ming <a0yami@mailbox.org>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, alex.aring@gmail.com, benquike@gmail.com,
- netdev@vger.kernel.org
 
-Hello:
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+---
+tcp: fix race with a child's owner in inet_csk_listen_stop()
 
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+This patch makes inet_csk_listen_stop() take each child's socket lock with
+lock_sock_nested() before bh_lock_sock(). It now waits for an existing
+owner instead of destroying the child underneath it. BPF context can't
+sleep, so tcp_abort() skips inet_csk_listen_stop() when
+has_current_bpf_ctx() is true. In that case bpf_iter_tcp_seq_show() calls
+it once the iterator prog has returned.
 
-On Wed, 23 Dec 2026 15:50:52 +0800 you wrote:
-> ipv6_rpl_srh_rcv() drops extension headers before the RPL header when it
-> rebuilds a packet for the next segment.  Patch 1 preserves that header
-> chain so IP6CB offsets remain valid.  Patch 2 separately fixes the
-> overlap between the MAC header move and the header-chain copy.  Hui
-> Peng reported the overlap when the RPL header shrinks [1].  Ordering
-> the two copies according to the direction of the move covers the
-> reverse overlap when the RPL header grows.
-> 
-> [...]
+> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+> index 1404f2132e84c..395fdad0a6216 100644
+> --- a/net/ipv4/inet_connection_sock.c
+> +++ b/net/ipv4/inet_connection_sock.c
 
-Here is the summary with links:
-  - [net,v3,1/2] ipv6: rpl: preserve the header chain across the in-place SRH rebase
-    https://git.kernel.org/netdev/net/c/48baa185e85e
-  - [net,v3,2/2] ipv6: rpl: fix the MAC header overlap during the SRH rebase
-    https://git.kernel.org/netdev/net/c/dda539ff442f
+[ ... ]
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
+>  		struct sock *child = req->sk, *nsk;
+>  		struct request_sock *nreq;
+>  
+> +		sock_hold(child);
+> +		/* The child is in ehash and can have an owner, wait for it */
+> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
+>  		local_bh_disable();
+>  		bh_lock_sock(child);
+> -		WARN_ON(sock_owned_by_user(child));
+> -		sock_hold(child);
+>  
+>  		nsk = reuseport_migrate_sock(sk, child, NULL);
+>  		if (nsk) {
+> @@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
+>  		reqsk_put(req);
+>  		bh_unlock_sock(child);
+>  		local_bh_enable();
+> +		release_sock(child);
+>  		sock_put(child);
+>  
+>  		if (!has_current_bpf_ctx())
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index f4a0afa862ba9..4375d2d680c9e 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
+>  
+>  	if (sk->sk_state == TCP_LISTEN) {
+>  		tcp_set_state(sk, TCP_CLOSE);
+> -		inet_csk_listen_stop(sk);
+> +		/* bpf_iter_tcp_seq_show() does it after the prog */
+> +		if (!has_current_bpf_ctx())
+> +			inet_csk_listen_stop(sk);
+>  		listener = true;
+>  	}
+>  
 
+[Severity: Low]
+With this guard in place, and with bpf_iter_tcp_seq_show() calling
+inet_csk_listen_stop() only after the prog has returned, does any caller
+still reach inet_csk_listen_stop() with a BPF run ctx set?
 
+The remaining callers are inet_csk_listen_start(), __tcp_close(),
+tcp_disconnect(), tcp_abort() (non-BPF only), bpf_iter_tcp_seq_show()
+(after bpf_iter_run_prog() has reset the run ctx), mptcp_check_listen_stop()
+and mptcp_listen(). None of them appear to run with a BPF run ctx set.
+
+If so, this check at the end of the loop in inet_csk_listen_stop() is now
+always true:
+
+net/ipv4/inet_connection_sock.c:inet_csk_listen_stop() {
+    ...
+		if (!has_current_bpf_ctx())
+			cond_resched();
+    ...
+}
+
+It also suggests that BPF context is still supported, while the same loop
+now calls the sleeping lock_sock_nested() on every child. Should this
+guard be dropped?
+
+Two comments further down in tcp_abort() also look stale now that
+inet_csk_listen_stop() takes the child's owner lock:
+
+net/ipv4/tcp.c:tcp_abort() {
+    ...
+	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
+	local_bh_disable();
+	bh_lock_sock(sk);
+
+	/* An unaccepted child might have been closed by
+	 * inet_csk_listen_stop() while we were not holding its BH lock.
+	 */
+	if (!listener && sk->sk_state == TCP_CLOSE) {
+		ret = -ENOENT;
+		goto out;
+	}
+    ...
+}
+
+The re-check came from commit dbd62ad55a4c ("tcp: avoid double destroy in
+tcp_abort() of an unaccepted child"). It covers inet_csk_listen_stop()
+closing the child while holding only the child's BH lock.
+
+With lock_sock_nested(child) added, inet_csk_listen_stop() now waits for
+the owner. That owner is tcp_abort()'s own lock_sock(), or the lock_sock()
+in bpf_iter_tcp_seq_show() in the BPF case.
+
+If inet_csk_listen_stop() gets the lock first, tcp_abort() already sees
+TCP_CLOSE at the earlier "Avoid closing the same socket twice" check and
+returns -ENOENT.
+
+Can the window described by that comment still be hit? The commit message
+mentions dbd62ad55a4c as the alternative approach. It doesn't say whether
+this re-check is kept on purpose as a defence.
+
+Should these comments and the re-check be updated or removed?
