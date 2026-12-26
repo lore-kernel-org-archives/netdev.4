@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274351;
-	b=z+7JDETKs4e8prz4B7Jollg+tKUQFHq5FsXFiBHwvKQPLFgYkvXWeZ49AfKRJGS659kX
-	 2YYI8LA7TqNxIa8Uvu50sHZ7LmGQ8P0P91GTU1PRLP0YZv9XFAgn6eawbYummxAOdkak5
-	 MKTwe4QO3wFflGHhpTsiYc5ps/XfswCBHSmqrxKVqCBN9LqVEhBmgHHwqbalBBQw5GTRD
-	 jV/KwhVXmvybmrIK1iQBGRv3j7q8toVoNOyiB8rLHnjTQyZfQ6dTQdHjBO56LYMvHTAFT
-	 MyJ30PFXZMJfh/up7R7kPiubSAqew0a2R1IGyD4HnZDwJvRcFCfuwmxsIArY0Fb9/Vg==
+	t=1798274353;
+	b=QnoBIJbcnJQx5eJJDovyw3xXZKo4LYlcLOR1+Nu/I8wQEFIBG8oXLWFySXAysEVugyx7
+	 BDfyS/OYgwB53Q8qLHC1RKwbgt0eFHHaGb3h4d0Xub+g6kwcfqLgKWKG2QNj++4MWugCI
+	 j8JNk6Cqw2xvxf413Jh01b/gwA/Qjpx+Mm+7j8xOWsrbkENeo2cucr51nVElg1YZk2Vmk
+	 8VHuXkEh58wohvJahLI9OLNIVt/ES0TI8txVnklxjMVoY2F+6QOTwLppWqxzC3xudTszW
+	 FSxwbyhZkNzGHlIJcgxm4BfvISxC0qjKJSVSQQI+Rf0JhRoD1I6RX2JCoPD2CZY2ZeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798274353;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tg8akB7Y+anl69fFJNYbHlgM6Rl7Yg6JFwWhEz3cGNQ=;
-	b=r+1bikPZXP2hoyG0Kl5dsn31ea59F0v0I99daRU6ojFqt03jUAcjSRjnFmvpFX95jwM2
-	 8pWz/Te4v1CJHatSy0PJrhZiIu01PWJyVplOz1V6Xm45L/rS66kZbUJDRoCe2FjYaP/Vf
-	 GD9pUiA7XV8AHDEaISVAq3yUhx8AZhezIs5DX0l1TBhG42SYC2GmYJJE9Pl+EUGAjIqER
-	 F8LlKbJhm0yCA34CQ4X47c9nFq5jh506Ma9V5CZXHsMyJPjdBuLctxUz6JhOAqZ4ZEZka
-	 LQEvBN/hZYYw8ZKnlP1CZNTCYJPgCaKj5Js/rQ0JiRiQLxpfrXREwEYMze3Nq5TDVzw==
+	bh=n6KJPA8ApzeHdNBZPsTXRokdq5BG+nTsRU7gHgpOvuU=;
+	b=kZSvRmrO53CTdcLIltdwTlEoVKkBhOG4W/x8o0X73yGCGFmMuNzsrwoeWpEo7Q8qmj+W
+	 uUoJAYnbc+Fyh1fv6jMA/tofbtoub7Yy/EZ6zniE5crwHoXAaAdaaHRcxxmvcKetuoYpn
+	 EJHf7X8f9ZCA6RuQUCfOi0Z7Og4r6lZdlQw6+AQfqG3YVWtlmyYnx9ToQ+Jvq4Xciv1zR
+	 V0AUkM6t+zK8597L3wbtGYkMk0d84cLvOd5jxCMCqKaT5DQz5VNYUcPPClVC/mLzB2nh/
+	 5FIEPtYV7hsTM2ArEdwL+sTFo2GsDRU2et53HnbTvU8k9K7i2tej36pFwxZh6p1bMRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8g5agRp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvfappE5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9339606A338
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 08:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD7A606A324
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 08:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8g5agRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C161F000D9;
-	Sat, 26 Dec 2026 08:39:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvfappE5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D661F000D9;
+	Sat, 26 Dec 2026 08:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798274351;
-	bh=tg8akB7Y+anl69fFJNYbHlgM6Rl7Yg6JFwWhEz3cGNQ=;
+	s=k20260515; t=1798274352;
+	bh=n6KJPA8ApzeHdNBZPsTXRokdq5BG+nTsRU7gHgpOvuU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C8g5agRpwbrCB805os9IqmQe9ZdI7v0bH40ruaOlvBJlzWwv+wfc4xvVT0uURji+y
-	 Kj7fhcxrcTrmbYEaMviTi4VpI4kU5jNhJpSvmqPHREEizOYVir2LkxHwrbZnboiIxM
-	 cd2RP1nqMwHqBxVCK3WPjtrLOz4Suv47bW7cnF+ZSD/Y+ICXQUW98v8QVHOIePygU4
-	 WCbwSzGX+9lmK/tfLm5uXqR66BMzb0gPUeP2CqAgDYGPEYKQFZwyR7uo72ccNT+vTo
-	 VVgzfjYHh0bIkKr6+eplcP4iqS9dL2ONVoC4Zi0CaPT/9Krh3AKoznsAHNydZZqNK0
-	 7k9JG5hu68VgA==
-Subject: Re: [PATCH net v3 3/4] bnxt_en: Propagate MRU update errors in queue
- stop and start
+	b=TvfappE5CkFY9fB7EU9/ihN4650JPrpQ/pt3hrWHL2ZgDfROdwzXeHdZ0JRf2biHQ
+	 oYSUQA7f94azQHKDT4O6GagilpHnTWGWgriD6Hk+s8C9trISiRoOZKiR3cEHI44DI4
+	 yTa+J86KzTy1e7f8Fmii2b+QCwK2mBn1wDtajH03FPVkNK36TizCGy14u6AFGffNBf
+	 +m6LqeG0kmADAJ3vcLJsTrU9/VV5sXjidtpM0Uk6nA7TJ61Hr6M4RUgp5zkOzj0jUK
+	 Dbn3xXONWytqWfyaSWG5Z0OXE7Tk+xR4dhfZuwSnWgmhiHCYzAcUzOGzCvrRubySi1
+	 c59zHWK4EDnOA==
+Subject: Re: [PATCH net v3 4/4] bnxt_en: Restart DIM after cancelling its work
 From: netdev-bot+sashiko@kernel.org
 To: pavan.chebbi@broadcom.com
 Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
  andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, pabeni@redhat.com
-Date: Sat, 26 Dec 2026 08:39:10 +0000
-Message-ID: <179827435055.179043.2575475647011519218@kernel.org>
-In-Reply-To: <20261222081921.2190218-4-pavan.chebbi@broadcom.com>
-References: <20261222081921.2190218-4-pavan.chebbi@broadcom.com>
+Date: Sat, 26 Dec 2026 08:39:11 +0000
+Message-ID: <179827435172.179043.17158611425784252007@kernel.org>
+In-Reply-To: <20261222081921.2190218-5-pavan.chebbi@broadcom.com>
+References: <20261222081921.2190218-5-pavan.chebbi@broadcom.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,110 +69,174 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The saved-queue failure unwind in bnxt_queue_start() turns NAPI
-  back on after bnxt_queue_stop() has done its final DIM cancel.
+- [Low] The patch sets dim.state back to DIM_START_MEASURE after
+  cancel_work_sync() may have dropped a queued bnxt_dim_work().
+- [Low] bnxt_en: inaccurate Fixes trailer citing fe96d717d38e for
+  bnxt_queue_stop()
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it sits in the
+  bnxt_cancel_dim() function the patch changes.
 
 --
 
-bnxt_en: Propagate MRU update errors in queue stop and start
+bnxt_en: Restart DIM after cancelling its work
 
-This commit makes bnxt_set_vnic_mru_p5() return VNIC_UPDATE errors and
-restore the cached MRU on failure. It also merges the VNIC MRU
-programming into bnxt_set_queue_vnics_mru(). Queue stop now logs and
-schedules a reset when the clamp fails, queue start uses the unwind path
-when an MRU update fails, and a second DIM work cancel is added after
-NAPI is disabled.
+This patch sets dim.state back to DIM_START_MEASURE after
+cancel_work_sync() in bnxt_cancel_dim() and bnxt_queue_stop(). If a
+queued bnxt_dim_work() is dropped before it starts, the state stays at
+DIM_APPLY_NEW_PROFILE. Adaptive RX moderation on that ring then stays
+frozen.
 
 > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 239db05c169c0..33622c924fa72 100644
+> index 33622c924fa72..4139467d2ead1 100644
 > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-
-[ ... ]
-
-> @@ -16828,15 +16849,7 @@ static int bnxt_queue_start(struct net_device *dev,
->  	napi_enable_locked(&bnapi->napi);
->  	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
+> @@ -7674,6 +7674,7 @@ static void bnxt_cancel_dim(struct bnxt *bp)
+>  		struct bnxt_napi *bnapi = rxr->bnapi;
 >  
-> -	mru = bp->dev->mtu + VLAN_ETH_HLEN;
-> -	for (i = 0; i < bp->nr_vnics; i++) {
-> -		vnic = &bp->vnic_info[i];
-> -
-> -		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
-> -		if (rc)
-> -			goto err_release;
-> -	}
-> -	rc = bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-> +	rc = bnxt_set_queue_vnics_mru(bp, dev->mtu + VLAN_ETH_HLEN, idx);
->  	if (!rc) {
->  		bnxt_enable_rx_page_pool(rxr);
->  		return 0;
+>  		cancel_work_sync(&bnapi->cp_ring.dim.work);
+> +		bnapi->cp_ring.dim.state = DIM_START_MEASURE;
+>  	}
+>  }
+
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. It is
+in bnxt_cancel_dim(), though. On the fatal-close paths, can the DIM work
+still run on freed bnapi memory?
+
+bnxt_cancel_dim() returns early when NAPI is already disabled:
+
+	if (!bp->bnapi || test_bit(BNXT_STATE_NAPI_DISABLED, &bp->state))
+		return;
+
+bnxt_fw_fatal_close() calls bnxt_disable_napi(). That sets
+BNXT_STATE_NAPI_DISABLED and disables NAPI on every ring, but it does
+not cancel the DIM work. Two callers then close the NIC:
+
+bnxt_io_error_detected() (pci_channel_io_frozen)
+    bnxt_fw_fatal_close(bp);
+    __bnxt_close_nic(bp, true, true);
+
+bnxt_fw_exception()->bnxt_force_fw_reset()->bnxt_fw_reset_close()
+    bnxt_fw_fatal_close(bp);
+    __bnxt_close_nic(bp, true, false);
+
+In both cases this chain takes the early return, so cancel_work_sync()
+never runs:
+
+__bnxt_close_nic()->bnxt_shutdown_nic()->bnxt_hwrm_resource_free()->
+bnxt_hwrm_ring_free()->bnxt_cancel_dim()
+
+__bnxt_close_nic() then calls bnxt_del_napi() and
+bnxt_free_mem(bp, true), which does:
+
+	kfree(bp->bnapi);
+	bp->bnapi = NULL;
+
+The last NAPI poll before napi_disable can already have queued the work.
+bnxt_poll() and bnxt_poll_p5() call net_dim() while
+bnxt_vnic_is_active() is true. On the AER path BNXT_STATE_FW_FATAL_COND
+is never set. On the fw_exception path it is checked only when a poll
+starts, so a poll already running still reaches net_dim().
+
+If the work then runs, bnxt_dim_work() reads and writes the freed bnapi:
+
+	cpr->rx_ring_coal.coal_ticks = cur_moder.usec;
+	cpr->rx_ring_coal.coal_bufs = cur_moder.pkts;
+
+	bnxt_hwrm_set_ring_coal(bnapi->bp, bnapi);
+	dim->state = DIM_START_MEASURE;
+
+If the work is still pending, the workqueue keeps a pointer into the
+freed allocation. A later bnxt_open() that reuses that memory would run
+INIT_WORK() on a work item that may still be on the list.
+
+This gap seems to date from 40452969a506 ("bnxt_en: Fix DIM shutdown"),
+which moved the cancel out of bnxt_disable_napi() and into
+bnxt_cancel_dim(). Should the fatal-close path also cancel the DIM work
+before bnapi is freed?
 
 [ ... ]
 
-> @@ -16913,6 +16930,11 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
->  	 * after seeing the completion.
+> @@ -16935,6 +16936,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+>  	 * scheduled the DIM work after the first cancel.
 >  	 */
->  	napi_disable_locked(&bnapi->napi);
-> +	/* The first VNIC can stay active, either because its clamp failed or
-> +	 * because the queue is not in its RSS table, so NAPI may have
-> +	 * scheduled the DIM work after the first cancel.
-> +	 */
-> +	cancel_work_sync(&cpr->dim.work);
+>  	cancel_work_sync(&cpr->dim.work);
+> +	cpr->dim.state = DIM_START_MEASURE;
+
+[Severity: Low]
+This isn't a bug in the code, but is the second Fixes: tag right?
+
+  Fixes: 40452969a506 ("bnxt_en: Fix DIM shutdown")
+  Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
+
+40452969a506 added bnxt_cancel_dim() and also added the
+cancel_work_sync() call on the DIM work in bnxt_queue_stop(). Neither
+place reset dim.state, so that commit already accounts for both of the
+hunks here.
+
+fe96d717d38e does not seem to have introduced the problem. In
+bnxt_queue_stop() it pulled out the bnapi and cpr local variables around
+the existing cancel_work_sync() call and added napi_disable(). A queued
+bnxt_dim_work() could already be dropped there, leaving dim.state at
+DIM_APPLY_NEW_PROFILE, before that change. The second cancel_work_sync()
+after napi_disable_locked(), which this hunk follows, comes from the
+previous patch in this series and not from fe96d717d38e.
+
+The tag matters because stable maintainers and backport tooling use it
+to decide which trees need the fix. Pointing at a later commit
+misattributes the bnxt_queue_stop() part of the bug.
+
+Could the fe96d717d38e tag be dropped, or is there a reason it is needed
+that the commit message could explain?
+
+For the close path that keeps bp->bnapi, the problem may also be older
+than 40452969a506. 0bc0b97fca73 ("bnxt_en: cleanup DIM work on device
+shutdown") first added cancel_work_sync() to bnxt_disable_napi(), also
+without resetting dim.state. Would that be the better commit to cite for
+the close and reopen case?
 
 [Severity: Low]
 
-Is this second cancel_work_sync() really the last one on the
-bnxt_queue_start() unwind path?
+The commit message says:
 
-Take the case where a new queue fails to start and the restart of the
-saved queue also fails. bnxt_queue_start() then reaches err_release with
-clone->saved_queue set. After bnxt_queue_stop() returns, the unwind
-enables NAPI again:
+  A dropped work also leaves profile_ix one step ahead of the coalescing
+  settings the ring is using, as only bnxt_dim_work() programs them. DIM
+  applies the profile again the next time it moves the index.
 
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_queue_start() {
-    ...
-err_release:
-	saved = clone->saved_queue;
-	bnxt_queue_stop(dev, qmem, idx);
-    ...
-	bnapi->in_reset = true;
-	rxr->rx_next_cons = 0xffff;
-	napi_enable_locked(&bnapi->napi);
-	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
-    ...
-}
+Is DIM guaranteed to move the index again?
 
-At poll_done, bnxt_poll_p5() decides whether to call net_dim() by
-looking at VNIC 0 only:
+Suppose the dropped step reached an edge profile
+(NET_DIM_PARAMS_NUM_PROFILES - 1 going right, or 0 going left). The next
+net_dim_decision() can get DIM_ON_EDGE from net_dim_step() and call
+dim_park_on_top() without changing profile_ix. dim_on_top() can park it
+the same way.
 
-	if (cpr_rx->cp_ring_type == BNXT_NQ_HDL_TYPE_RX &&
-	    (bp->flags & BNXT_FLAG_DIM) && bnxt_vnic_is_active(bp)) {
-		...
-		net_dim(&cpr->dim, &dim_sample);
+Once DIM is parked, net_dim_decision() leaves parking only when the
+stats change:
 
-bnxt_vnic_is_active() checks vnic_info[0].fw_vnic_id and the cached
-mru. It does not check bnapi->in_reset.
+	case DIM_PARKING_ON_TOP:
+		stats_res = net_dim_stats_compare(curr_stats,
+						  &dim->prev_stats);
+		if (stats_res != DIM_STATS_SAME)
+			net_dim_exit_parking(dim);
+		break;
 
-The commit message says vnic_info[0].mru can stay non-zero in two cases:
-its clamp failed, or the queue is not in VNIC 0's RSS table. The second
-case is the usual devmem/zcrx setup.
+Under steady traffic, DIM would stay parked on profile N while the
+completion ring runs profile N-1. No further bnxt_dim_work() would be
+queued.
 
-Could NAPI then queue bnxt_dim_work() again before the scheduled reset
-reaches bnxt_hwrm_ring_free()->bnxt_cancel_dim()?
+Without tph_mode, bnxt_queue_start() does not reprogram the completion
+ring, so the old setting stays. With tph_mode, the ring is reprogrammed
+from the stale cpr->rx_ring_coal. The same lag applies to
+bnxt_cancel_dim() on the close path.
 
-If the work runs first, bnxt_dim_work()->bnxt_hwrm_set_ring_coal() sends
-HWRM_RING_CMPL_RING_CFG_AGGINT_PARAMS for the released queue. In TPH
-mode, bnxt_queue_stop() has already freed rx_cpr through
-bnxt_hwrm_cp_ring_free(). bnxt_cp_ring_for_rx() then returns
-INVALID_HW_RING_ID, and firmware rejects the command with an HWRM error
-in the log.
-
-The effect seems limited to that one stray command, because the reset's
-close path cancels the work before anything is freed. The unwind came
-from the previous patch in this series ("bnxt_en: Unwind queue start
-instead of closing the device"), and this patch now sends MRU update
-failures through it.
+When cancel_work_sync() returns true, could the driver apply the pending
+profile itself? It could take net_dim_get_rx_moderation(dim->mode,
+dim->profile_ix) and reprogram the ring, or it could roll profile_ix
+back.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222081921.2190218-1-pavan.chebbi%40broadcom.com
