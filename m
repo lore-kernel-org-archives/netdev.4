@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285286;
-	b=M4qZIJhEj63gmsx3AScTCsKSgxK7cFvMR4E/FGvsA7CXfMlT1g4HEky/NNDjW+W4jjhP
-	 5vVq+I9dhHwHypXsHkRlOrSpDr1ZoaPhM13F236enRYpFKhLLuOFLgIC25laFsc5054QT
-	 H77sLoUeDOg2e0Ex7d5KQSeXZ+nwImWzO+7d/TWy+UnpUTRp+KJBnK5uLf4Teqf6Zo9I4
-	 DqKOBbwDLWpQHodxnS26rGJAVrH/wB3zQ7JxhMRS6p50Xu+PUoHAwb6ctrasS0mvCDt5P
-	 EKp0AGSPtgkRPpZ0X2cN1UwcdiBaYrvA2ptiI1IJXk62syDdC3j3Aw3hbJoGeMi6rPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285286;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:In-Reply-To:
-	 References:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1kKMja5GblOQYNZ7l4qAcmj8GJWvNpraEzGeRaoUN5g=;
-	b=mXv9S58R7cWyT0jl8ag2Vq7v8VMgMfqXQuG2a97Uxjs6Y3B9aL9SlT9vOTG4wlP8/ywu
-	 5OMgOlAEGBx7MehOMr29AuqVOoBmY7Fp7EjbBy8A3RzH7rQr4VtWz2qQY6dzVsc3gCQcd
-	 6bVJVkkxGcth9vmkFnWTRPddr5g5tWpgGSwxM1NxgLxvyxNaSYykiQApyaBUR4f0O1mj0
-	 pV1Q0w3S8dORLpFBbYBoUTR15RkCDDHf4TkLNSVP/yY1938m5xLvqIzkMei4f5Rwld2fc
-	 z29+OLc3eVPIG7afSxdZY91oEkDQjJ7XE5YxMC7c9MOvf/y5WTfiyYCUYiqnky8Y0Iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4A0ixsd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798285463;
+	b=l7cNFWHAn1qHpJrecB3crhIr4/R1/PC5DpbmoiW7mhOE4TWsZMP8u9JZL9wqVyzt9gsz
+	 Vb2GO9zA7wy67xLrPLpzFtQ3bAZoa/7JlGjUisqhORdQgccIp+5u0HEiupJEygu+9H/ag
+	 UY8P7EEU17RmsSFfvBy1E4JvS5whOEYeM/hdz1geRtE0Nt5ef9oDagPqyQIYZVYHwCrpO
+	 kz9buaf2R5DQxyK75dA24zvryUrDx380KoxxtWtxvnmkFaw2HvW8r7o3wl7akJOUh2tXS
+	 uqHss6cX2mwY9FC1XIYwEEBw102wvkIeIFhMbB1t6jByofdA4iB1cA4ti4qGeb6n7Ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285463;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5v9RrJJuQUiiH0KedqRr0zD8vW/TxXvq0MSW5JuZW7o=;
+	b=nDhuSxrs6Edh3QaYCc37E+hIk/w2jPN8OWy8N8S5WB5y2136nmoUBVPfBzivvTi1Ue90
+	 A5GW/6WvoYLT8zd7e+C1lGpKLf0TgWkFygdnl85vs7SDeSjCzq0HmzOijl56XTBlhBnMf
+	 Ko247qVZCiI04PL+/5Sot77O7aCyrgYxXs8iX8pxFJAgXxq+HIGzmwCjh46sxHp8iQD4U
+	 1HJAJgb6WQMG6IZdZpW13baNP4fL0oRierovGzIokHxYyRojbwPH5y60i8BgqRf4L42qo
+	 nFSCmNc+scuvCbrAgKjpS9QHAXST2NatupunTVabPM27F7nEVUaLGVVzX90f8KtoZAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=antcdOoP;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560B2606A32A;
-	Sat, 26 Dec 2026 11:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7499E606A31A;
+	Sat, 26 Dec 2026 11:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4A0ixsd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285286;
-	b=NFic/7SVwokmVJFEdkBLhGKOO7qf/Mo71N5wVDa/2Fkg7P+yVTKX6H1nxy9iYeIbUiaG
-	 YPpMPddYKctAn5g5RdliDai0XSSTk5fRxFu71tUUvXdfFn6fe9+wzkzCZhmI+in2+8VzR
-	 gepXEdOI9+F5q1IagtxpJSTHq+CmYS4hWHSDj665qKK3UZYkfnUpI7Jr/QcS6s1xsuYh/
-	 oX99f3jPq+L7CHkLAwncIvlecjZFnyxtB0aBuqitC7hqtb1ySfoCex/CQVNAVGsc08ddC
-	 TZ8IFHb7Whdt6auWZ7AWyHUfVES1WDhmJs6eI2ahJXK8u+uFfz7qMNr6Myt7pMnbS8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285286;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:In-Reply-To:
-	 References:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1kKMja5GblOQYNZ7l4qAcmj8GJWvNpraEzGeRaoUN5g=;
-	b=MN/T9ZC0KpcloWB7uxjThXfdoKaYAaXesLcu5DS8c4Yto6lvYI06/hT8irtThoUnaAa/
-	 DjcaZxuUmHbqtkI9VVHPa2wd7nVXwZX/8x0Knd/+JydD8Rz6MqFOA89yi1iXStvBXPCtI
-	 DpgAZHOWKpoG3WJKhV5dYKidu7yHg3VYkJtfAuRH6rW9wMgjUCxtPhmJYEo2W3LjCbBac
-	 mKeSnxGhXaCE5uiT0L16whG6dEt5LWO3v5GB+d5TSaLHRPiWZ9OQWR3k+9C+yANonoBjC
-	 Vei1ys6RWwZHrGLh1jG5j53vUPvxA6erzYnw0Y1k4Zv3ntBjSFOq/V9fxda6SCn+07A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8BD6A1F000DB;
-	Sat, 26 Dec 2026 11:41:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=antcdOoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0021F000D9;
+	Sat, 26 Dec 2026 11:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285286;
-	bh=1kKMja5GblOQYNZ7l4qAcmj8GJWvNpraEzGeRaoUN5g=;
-	h=From:Date:Subject:To:Cc:In-Reply-To:References:Reply-To;
-	b=G4A0ixsdH6Z76OimO+xqwnBZ82WnsKK8xTdpr/CPn6bTCpSKicPQ1mX1Siu6VyJ0w
-	 9eDslF0dlcko1sct7qXVF5XmRNR4xmWBZ7phgnMiemZh1C6MQBMFVA2/CewqYg2cAC
-	 XrE3kB8WUh4wge5Zr5ADtVj3yHa4UXavypQyQ3DgFURJjWSpxM+jYjooZDk4AIhECC
-	 l3wnjD680gdRNV/O/IROK+J4v40G0j9UjqwDYFWuc+HdE5bfMIticbRyFD3iRxYGlc
-	 2J4c8lMaN5YzEMUy42c1cqdvuyh6hrmaWa+DeNia7w9Gpw1NGP7tsXppnqjoV7Nku3
-	 4OPR9TD7edMow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1789757BF9;
-	Sat, 26 Dec 2026 11:41:25 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 19:40:48 +0800
-Subject: [PATCH v2 2/2] nvmet-tcp: cancel pending TLS handshakes on
- teardown
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Chaitanya Kulkarni <kch@nvidia.com>, Chuck Lever <cel@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Hannes Reinecke <hare@suse.de>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, linux-nvme@lists.infradead.org, 
- kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0@b4>
-References: <179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0@b4>
-Message-ID: <179828528298.375.3071958466544341285.nvmet-tcp-tls-teardown-v2-2@b4>
-X-Mailer: b4 0.16.0
+	s=k20260515; t=1798285463;
+	bh=5v9RrJJuQUiiH0KedqRr0zD8vW/TxXvq0MSW5JuZW7o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=antcdOoPS/rlJG8s6PbLO4SF5S4zob9+nDxiI/Wf8YrLLF9WakpOlJ/NUOH7QEhW/
+	 IBKC4piZpc7+1C6AIh80+HSscK5IWayZPGW9eWbOq2BFJBeIYSkRxZSJuBLS/8JQ9k
+	 xHgfY+BJcPaaLQZyoBh6KGZDXZuswY/76bhRTh+4D4P0yFRLVHL0dzc6jhXkQeLH+R
+	 uAF9wempA+nS14C3d0XUs+CycPxia6GVbbIgHUyK4d0IBAVeRzw1uPoK2V5skuHPUg
+	 qk7VzC6KkKlIlduJKhY70oSsxd3IX9A1cyYeMQssUQBY3jCszpUlibooBg4fuG+wdu
+	 VpjLhah7aR/mQ==
+Date: Sat, 26 Dec 2026 12:44:19 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: airoha: ppe: track PPE flow slot ownership
+Message-ID: <ay-ok7JlSrJDt7o1@lore-qca>
+References: <20261225025725.103374-1-yyh94306@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,190 +60,527 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285283; l=6667;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=YdZOjdnRcwHvmE0Urp3iLPD066zqHJI4HYGn2TrW22M=;
- b=ubcpBrARSAJooTZ3nAgKRg0rcZE/BAq/MnNGHzcK2T0S/xXw27uwvNJZIL6Ex2+V3hLNm4QSS
- pQMQXVS2vXzAmeVDKofHMtwFbZ4FUGO0XhkP60v5kEF4lfCxC4gVRBo
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wNPIlCSDV7EUy1LX"
+Content-Disposition: inline
+In-Reply-To: <20261225025725.103374-1-yyh94306@gmail.com>
 
-From: Bin Luo <luob87709@gmail.com>
+--wNPIlCSDV7EUy1LX
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Queues waiting in NVMET_TCP_Q_TLS_HANDSHAKE do not have
-nvmet_tcp_state_change() installed and hold an extra handshake kref
-along with a delayed timeout work (tls_handshake_tmo_work) queued on
-nvmet_wq.
+> When a hardware PPE entry ages out and transitions out of BIND, a new L3
+> flow or L2 subflow can reuse the same hardware slot while the previous
+> software flow entry still caches that slot index in e->hash.
+>=20
+> This causes three bugs:
+> 1. When the stale software entry is torn down,
+>    airoha_ppe_foe_remove_flow() unconditionally invalidates e->hash and
+>    clobbers the active flow that reused the slot.
+> 2. In airoha_ppe_foe_flow_l2_entry_update(), a stale FLOW_TYPE_L2_SUBFLOW
+>    (whose software e->data is zeroed and cannot be verified with
+>    airoha_ppe_foe_compare_entry()) reads the replacement flow's BIND
+>    state and fresh timestamp, keeping the dead subflow alive.
+> 3. In airoha_ppe_flow_update_stats() (called from both
+>    airoha_ppe_flow_offload_stats() and airoha_ppe_flow_offload_destroy()),
+>    e->hash is read without ppe_lock and without verifying ownership (or
+>    FLOW_TYPE_L4), so concurrent slot reassignment can attribute a
+>    replacement flow's counters or read an invalidated sentinel.
 
-nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit() only call
-kernel_sock_shutdown(), which neither cancels pending TLS handshakes
-nor disarms tls_handshake_tmo_work, allowing nvmet_tcp to unload while
-the delayed work still points into unloaded module memory.  In addition,
-nvmet_tcp_schedule_release_queue() ignores the return value of
-tls_handshake_cancel(), leaking the handshake reference when
-cancellation succeeds and tripping WARN_ON() when it loses the race
-with nvmet_tcp_tls_handshake_done().
+I do not think this is the right way to fix the above problems. Can you ple=
+ase
+check/test the last three patches available in [0]? Please note I have not
+tested the above changes. Thanks in advance.
 
-Fix this by:
-- Checking tls_handshake_cancel() in nvmet_tcp_schedule_release_queue()
-  and dropping the extra handshake reference only when cancellation
-  succeeds.
-- Calling nvmet_tcp_schedule_release_queue() after
-  kernel_sock_shutdown() in a unified nvmet_tcp_shutdown_queue() helper
-  used by both nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit(),
-  and guarding nvmet_tcp_tls_key_lookup() against overwriting
-  NVMET_TCP_Q_DISCONNECTING.
-- Holding lock_sock() around the sk_state check and callback setup in
-  nvmet_tcp_set_queue_sock() so inet_shutdown() cannot race past
-  callback installation.
-- Passing THIS_MODULE via args.ta_owner so nvmet_tcp cannot be unloaded
-  while tlshd is still executing nvmet_tcp_tls_handshake_done().
-- Waiting for nvmet_tcp_queue_list to drain in nvmet_tcp_exit() via
-  wait_event() with lockless list_empty_careful() before flushing
-  nvmet_wq.
+Regards,
+Lorenzo
 
-Fixes: 675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/nvme/target/tcp.c | 40 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 35 insertions(+), 5 deletions(-)
+[0] https://github.com/LorenzoBianconi/net-next/tree/b4/airoha-ppe-flow-fix=
+es
 
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-index d8c59ca..cdfd1de 100644
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -246,6 +246,7 @@ struct nvmet_tcp_port {
- static DEFINE_IDA(nvmet_tcp_queue_ida);
- static LIST_HEAD(nvmet_tcp_queue_list);
- static DEFINE_MUTEX(nvmet_tcp_queue_mutex);
-+static DECLARE_WAIT_QUEUE_HEAD(nvmet_tcp_queue_wq);
- 
- static struct workqueue_struct *nvmet_tcp_wq;
- static const struct nvmet_fabrics_ops nvmet_tcp_ops;
-@@ -1484,16 +1485,29 @@ static void nvmet_tcp_release_queue(struct kref *kref)
- 
- static void nvmet_tcp_schedule_release_queue(struct nvmet_tcp_queue *queue)
- {
-+	bool canceled = false;
-+
- 	spin_lock_bh(&queue->state_lock);
- 	if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE) {
--		/* Socket closed during handshake */
--		tls_handshake_cancel(queue->sock->sk);
-+		/*
-+		 * If tls_handshake_cancel() fails we've lost the race with
-+		 * nvmet_tcp_tls_handshake_done(), which will release the
-+		 * queue once the handshake completes.
-+		 */
-+		if (!tls_handshake_cancel(queue->sock->sk)) {
-+			spin_unlock_bh(&queue->state_lock);
-+			return;
-+		}
-+		canceled = true;
- 	}
- 	if (queue->state != NVMET_TCP_Q_DISCONNECTING) {
- 		queue->state = NVMET_TCP_Q_DISCONNECTING;
- 		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 	}
- 	spin_unlock_bh(&queue->state_lock);
-+
-+	if (canceled)
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- }
- 
- static inline void nvmet_tcp_arm_queue_deadline(struct nvmet_tcp_queue *queue)
-@@ -1692,6 +1706,8 @@ static void nvmet_tcp_release_queue_work(struct work_struct *w)
- 
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_del_init(&queue->queue_list);
-+	if (list_empty(&nvmet_tcp_queue_list))
-+		wake_up(&nvmet_tcp_queue_wq);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- 
- 	nvmet_tcp_restore_socket_callbacks(queue);
-@@ -1813,6 +1829,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
- 		ip_sock_set_tos(sock->sk, inet->rcv_tos);
- 
- 	ret = 0;
-+	lock_sock(sock->sk);
- 	write_lock_bh(&sock->sk->sk_callback_lock);
- 	if (sock->sk->sk_state != TCP_ESTABLISHED) {
- 		/*
-@@ -1833,6 +1850,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
- 		queue_work_on(queue_cpu(queue), nvmet_tcp_wq, &queue->io_work);
- 	}
- 	write_unlock_bh(&sock->sk->sk_callback_lock);
-+	release_sock(sock->sk);
- 
- 	return ret;
- }
-@@ -1896,7 +1914,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
- 		pr_warn("%s: queue %d failed to lookup key %x\n",
- 			__func__, queue->idx, peerid);
- 		spin_lock_bh(&queue->state_lock);
--		queue->state = NVMET_TCP_Q_FAILED;
-+		if (queue->state != NVMET_TCP_Q_DISCONNECTING)
-+			queue->state = NVMET_TCP_Q_FAILED;
- 		spin_unlock_bh(&queue->state_lock);
- 		status = PTR_ERR(tls_key);
- 	} else {
-@@ -1976,6 +1995,7 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
- 	pr_debug("queue %d: TLS ServerHello\n", queue->idx);
- 	memset(&args, 0, sizeof(args));
- 	args.ta_sock = queue->sock;
-+	args.ta_owner = THIS_MODULE;
- 	args.ta_done = nvmet_tcp_tls_handshake_done;
- 	args.ta_data = queue;
- 	args.ta_keyring = key_serial(queue->port->nport->keyring);
-@@ -2083,6 +2103,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
- out_destroy_sq:
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_del_init(&queue->queue_list);
-+	if (list_empty(&nvmet_tcp_queue_list))
-+		wake_up(&nvmet_tcp_queue_wq);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- 	nvmet_sq_destroy(&queue->nvme_sq);
- out_free_connect:
-@@ -2221,6 +2243,12 @@ err_port:
- 	return ret;
- }
- 
-+static void nvmet_tcp_shutdown_queue(struct nvmet_tcp_queue *queue)
-+{
-+	kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+	nvmet_tcp_schedule_release_queue(queue);
-+}
-+
- static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
- {
- 	struct nvmet_tcp_queue *queue;
-@@ -2228,7 +2256,7 @@ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
- 		if (queue->port == port)
--			kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+			nvmet_tcp_shutdown_queue(queue);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- }
- 
-@@ -2369,8 +2397,10 @@ static void __exit nvmet_tcp_exit(void)
- 	flush_workqueue(nvmet_wq);
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
--		kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+		nvmet_tcp_shutdown_queue(queue);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
-+	wait_event(nvmet_tcp_queue_wq,
-+		   list_empty_careful(&nvmet_tcp_queue_list));
- 	flush_workqueue(nvmet_wq);
- 
- 	destroy_workqueue(nvmet_tcp_wq);
+>=20
+> In addition, airoha_ppe_foe_commit_entry() mutates hwe before checking
+> whether eth->npu is still present, and its callers ignore commit errors.
+>=20
+> Track the active software owner of each hardware PPE slot in
+> ppe->foe_owner[] under ppe_lock:
+> - Check eth->npu before mutating hwe for non-INVALID commits in
+>   airoha_ppe_foe_commit_entry() (while still allowing INVALID teardown
+>   writes when eth->npu is absent), and report whether hardware flow
+>   stats were reset.
+> - In airoha_ppe_foe_insert_entry(), check slot ownership and the
+>   subflow's own hardware slot state before retiring a stale subflow
+>   (clearing ppe->foe_owner[] before resetting e->hash so removal never
+>   leaves a dangling owner pointer), preserve upstream oldest-match L4
+>   rule selection and commit the selected entry once. When moving an L4
+>   entry to a new hash, invalidate any still-BIND old slot first and
+>   abort on failure so the old slot remains tracked for teardown.
+> - Claim ownership whenever a hardware commit was actually issued (i.e.
+>   err !=3D -ENODEV, including an SRAM ACK timeout whose write may still
+>   complete late), detaching any displaced prior owner, starting
+>   e->stats at zero when hardware counters were reset (avoiding lost
+>   early packets or post-reset underflow) or snapshotting the current
+>   counter baseline when they were not reset, and freeing a subflow
+>   entry on -ENODEV.
+> - Invalidate hardware state in airoha_ppe_foe_remove_flow() only when
+>   the entry still owns ppe->foe_owner[e->hash] (always clearing the
+>   pointer before the caller frees e).
+> - Verify ownership under ppe_lock in airoha_ppe_foe_flow_l2_entry_update()
+>   and airoha_ppe_foe_flow_entry_update(), collecting the final L4
+>   counter delta for a matching tuple before detaching aged-out non-BIND
+>   entries without overwriting e->data.ib1 with UNBIND.
+>=20
+> The slot-reuse race was spotted by code inspection while auditing
+> Airoha AN7581 PPE offload lifetimes; compile-tested against net with
+> aarch64 GCC 15.3.0 -Werror and hardware-verified on an Airoha AN7581
+> board (Gemtek XR1710G, Linux 6.18.68) with 61 bidirectional IPv4 NAT
+> flowtable-offloaded flows (122 hardware BND PPE entries, 39k+ packets
+> sustained plus 60-flow churn) binding, updating, and tearing down
+> cleanly to 0 entries without kernel warnings.
+>=20
+> Fixes: 00a7678310fe ("net: airoha: Introduce flowtable offload support")
+> Fixes: cd53f622611f ("net: airoha: Add L2 hw acceleration support")
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> ---
+>  drivers/net/ethernet/airoha/airoha_eth.h |   1 +
+>  drivers/net/ethernet/airoha/airoha_ppe.c | 211 ++++++++++++++++++-----
+>  2 files changed, 166 insertions(+), 46 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ether=
+net/airoha/airoha_eth.h
+> index d270729..5699b4d 100644
+> --- a/drivers/net/ethernet/airoha/airoha_eth.h
+> +++ b/drivers/net/ethernet/airoha/airoha_eth.h
+> @@ -637,6 +637,7 @@ struct airoha_ppe {
+> =20
+>  	struct rhashtable l2_flows;
+> =20
+> +	struct airoha_flow_table_entry **foe_owner;
+>  	struct hlist_head *foe_flow;
+>  	u16 *foe_check_time;
+> =20
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
+net/airoha/airoha_ppe.c
+> index e1f7a90..ee1550a 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+> @@ -630,7 +630,7 @@ static void airoha_ppe_foe_flow_stats_reset(struct ai=
+roha_ppe *ppe,
+>  		airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, i);
+>  }
+> =20
+> -static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
+> +static bool airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
+>  					     struct airoha_npu *npu,
+>  					     struct airoha_foe_entry *hwe,
+>  					     u32 hash)
+> @@ -642,13 +642,13 @@ static void airoha_ppe_foe_flow_stats_update(struct=
+ airoha_ppe *ppe,
+> =20
+>  	ppe_num_stats_entries =3D airoha_ppe_get_total_num_stats_entries(ppe);
+>  	if (ppe_num_stats_entries < 0)
+> -		return;
+> +		return false;
+> =20
+>  	if (airoha_ppe_foe_get_flow_stats_index(ppe, hash, &index))
+> -		return;
+> +		return false;
+> =20
+>  	if (index >=3D ppe_num_stats_entries)
+> -		return;
+> +		return false;
+> =20
+>  	if (type =3D=3D PPE_PKT_TYPE_BRIDGE) {
+>  		data =3D &hwe->bridge.data;
+> @@ -666,7 +666,7 @@ static void airoha_ppe_foe_flow_stats_update(struct a=
+iroha_ppe *ppe,
+> =20
+>  	pse_port =3D FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2);
+>  	if (pse_port =3D=3D FE_PSE_PORT_CDM4)
+> -		return;
+> +		return false;
+> =20
+>  	airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, index);
+> =20
+> @@ -683,6 +683,8 @@ static void airoha_ppe_foe_flow_stats_update(struct a=
+iroha_ppe *ppe,
+>  		  AIROHA_FOE_IB2_PSE_QOS);
+>  	*ib2 |=3D FIELD_PREP(AIROHA_FOE_IB2_PSE_PORT, 6) |
+>  		FIELD_PREP(AIROHA_FOE_IB2_NBQ, nbq);
+> +
+> +	return true;
+>  }
+> =20
+>  static struct airoha_foe_entry *
+> @@ -769,32 +771,39 @@ static int airoha_ppe_foe_commit_sram_entry(struct =
+airoha_ppe *ppe, u32 hash)
+> =20
+>  static int airoha_ppe_foe_commit_entry(struct airoha_ppe *ppe,
+>  				       struct airoha_foe_entry *e,
+> -				       u32 hash, bool rx_wlan)
+> +				       u32 hash, bool rx_wlan,
+> +				       bool *stats_reset)
+>  {
+>  	u32 sram_num_entries =3D airoha_ppe_get_total_sram_num_entries(ppe);
+>  	struct airoha_foe_entry *hwe =3D ppe->foe + hash * sizeof(*hwe);
+>  	u32 ts =3D airoha_ppe_get_timestamp(ppe);
+>  	struct airoha_eth *eth =3D ppe->eth;
+>  	struct airoha_npu *npu;
+> +	bool invalid =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, e->ib1) =3D=3D
+> +		       AIROHA_FOE_STATE_INVALID;
+> +	bool reset =3D false;
+>  	int err =3D 0;
+> =20
+> -	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
+> -	wmb();
+> -
+> -	e->ib1 &=3D ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
+> -	e->ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
+> -	hwe->ib1 =3D e->ib1;
+> -
+>  	rcu_read_lock();
+> =20
+>  	npu =3D rcu_dereference(eth->npu);
+> -	if (!npu) {
+> +	if (!npu && !invalid) {
+>  		err =3D -ENODEV;
+>  		goto unlock;
+>  	}
+> =20
+> -	if (!rx_wlan)
+> -		airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
+> +	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
+> +	/* Ensure entry payload is visible before publishing ib1. */
+> +	wmb();
+> +
+> +	e->ib1 &=3D ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
+> +	e->ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
+> +	hwe->ib1 =3D e->ib1;
+> +
+> +	if (npu && !rx_wlan)
+> +		reset =3D airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
+> +	if (stats_reset)
+> +		*stats_reset =3D reset;
+> =20
+>  	if (hash < sram_num_entries)
+>  		err =3D airoha_ppe_foe_commit_sram_entry(ppe, hash);
+> @@ -804,6 +813,61 @@ unlock:
+>  	return err;
+>  }
+> =20
+> +static int airoha_ppe_foe_invalidate_old_slot(struct airoha_ppe *ppe,
+> +					      struct airoha_flow_table_entry *e,
+> +					      u32 new_hash)
+> +{
+> +	struct airoha_foe_entry *old_hwe;
+> +
+> +	lockdep_assert_held(&ppe_lock);
+> +
+> +	if (e->hash =3D=3D 0xffff || e->hash =3D=3D new_hash ||
+> +	    ppe->foe_owner[e->hash] !=3D e)
+> +		return 0;
+> +
+> +	old_hwe =3D airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+> +	if (!old_hwe)
+> +		return -EIO;
+> +
+> +	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, old_hwe->ib1) =3D=3D
+> +	    AIROHA_FOE_STATE_BIND) {
+> +		struct airoha_foe_entry invalid =3D *old_hwe;
+> +		int err;
+> +
+> +		invalid.ib1 &=3D ~AIROHA_FOE_IB1_BIND_STATE;
+> +		invalid.ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> +					  AIROHA_FOE_STATE_INVALID);
+> +		err =3D airoha_ppe_foe_commit_entry(ppe, &invalid, e->hash,
+> +						  true, NULL);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+> +	ppe->foe_owner[e->hash] =3D NULL;
+> +	e->hash =3D 0xffff;
+> +
+> +	return 0;
+> +}
+> +
+> +static void airoha_ppe_foe_set_owner(struct airoha_ppe *ppe,
+> +				     struct airoha_flow_table_entry *e,
+> +				     u32 hash, bool stats_reset)
+> +{
+> +	struct airoha_flow_table_entry *prev;
+> +
+> +	lockdep_assert_held(&ppe_lock);
+> +
+> +	prev =3D ppe->foe_owner[hash];
+> +	if (prev && prev !=3D e)
+> +		prev->hash =3D 0xffff;
+> +
+> +	ppe->foe_owner[hash] =3D e;
+> +	e->hash =3D hash;
+> +	memset(&e->stats, 0, sizeof(e->stats));
+> +	if (e->type =3D=3D FLOW_TYPE_L4 && !stats_reset)
+> +		airoha_ppe_foe_entry_get_stats(ppe, hash, &e->stats);
+> +}
+> +
+>  static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
+>  				       struct airoha_flow_table_entry *e)
+>  {
+> @@ -811,10 +875,15 @@ static void airoha_ppe_foe_remove_flow(struct airoh=
+a_ppe *ppe,
+> =20
+>  	hlist_del_init(&e->list);
+>  	if (e->hash !=3D 0xffff) {
+> -		e->data.ib1 &=3D ~AIROHA_FOE_IB1_BIND_STATE;
+> -		e->data.ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> -					  AIROHA_FOE_STATE_INVALID);
+> -		airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash, false);
+> +		if (ppe->foe_owner[e->hash] =3D=3D e) {
+> +			e->data.ib1 &=3D ~AIROHA_FOE_IB1_BIND_STATE;
+> +			e->data.ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> +						  AIROHA_FOE_STATE_INVALID);
+> +			airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash,
+> +						    false, NULL);
+> +			/* Always detach owner before the caller frees e. */
+> +			ppe->foe_owner[e->hash] =3D NULL;
+> +		}
+>  		e->hash =3D 0xffff;
+>  	}
+>  	if (e->type =3D=3D FLOW_TYPE_L2_SUBFLOW) {
+> @@ -858,7 +927,8 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe=
+ *ppe,
+>  	u32 mask =3D AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
+>  	struct airoha_foe_entry *hwe_p, hwe;
+>  	struct airoha_flow_table_entry *f;
+> -	int type;
+> +	bool stats_reset;
+> +	int type, err;
+> =20
+>  	hwe_p =3D airoha_ppe_foe_get_entry_locked(ppe, hash);
+>  	if (!hwe_p)
+> @@ -868,10 +938,6 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_pp=
+e *ppe,
+>  	if (!f)
+>  		return -ENOMEM;
+> =20
+> -	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
+> -	f->type =3D FLOW_TYPE_L2_SUBFLOW;
+> -	f->hash =3D hash;
+> -
+>  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
+>  	hwe.ib1 =3D (hwe.ib1 & mask) | (e->data.ib1 & ~mask);
+> =20
+> @@ -894,19 +960,28 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_p=
+pe *ppe,
+>  	}
+> =20
+>  	hwe.bridge.data =3D e->data.bridge.data;
+> -	airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
+> +	err =3D airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan,
+> +					  &stats_reset);
+> +	if (err =3D=3D -ENODEV) {
+> +		kfree(f);
+> +		return err;
+> +	}
+> =20
+> -	return 0;
+> +	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
+> +	f->type =3D FLOW_TYPE_L2_SUBFLOW;
+> +	f->hash =3D 0xffff;
+> +	airoha_ppe_foe_set_owner(ppe, f, hash, stats_reset);
+> +
+> +	return err;
+>  }
+> =20
+>  static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
+>  					struct sk_buff *skb,
+>  					u32 hash, bool rx_wlan)
+>  {
+> -	struct airoha_flow_table_entry *e;
+> +	struct airoha_flow_table_entry *e, *target =3D NULL;
+>  	struct airoha_foe_bridge br =3D {};
+>  	struct airoha_foe_entry *hwe;
+> -	bool commit_done =3D false;
+>  	struct hlist_node *n;
+>  	u32 index, state;
+> =20
+> @@ -923,8 +998,21 @@ static void airoha_ppe_foe_insert_entry(struct airoh=
+a_ppe *ppe,
+>  	index =3D airoha_ppe_foe_get_entry_hash(ppe, hwe);
+>  	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
+>  		if (e->type =3D=3D FLOW_TYPE_L2_SUBFLOW) {
+> -			state =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
+> +			struct airoha_foe_entry *sub_hwe;
+> +
+> +			if (e->hash =3D=3D 0xffff ||
+> +			    ppe->foe_owner[e->hash] !=3D e) {
+> +				airoha_ppe_foe_remove_flow(ppe, e);
+> +				continue;
+> +			}
+> +			sub_hwe =3D airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+> +			if (!sub_hwe)
+> +				continue;
+> +
+> +			state =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE,
+> +					  READ_ONCE(sub_hwe->ib1));
+>  			if (state !=3D AIROHA_FOE_STATE_BIND) {
+> +				ppe->foe_owner[e->hash] =3D NULL;
+>  				e->hash =3D 0xffff;
+>  				airoha_ppe_foe_remove_flow(ppe, e);
+>  			}
+> @@ -934,13 +1022,19 @@ static void airoha_ppe_foe_insert_entry(struct air=
+oha_ppe *ppe,
+>  		if (!airoha_ppe_foe_compare_entry(e, hwe))
+>  			continue;
+> =20
+> -		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
+> -		commit_done =3D true;
+> -		e->hash =3D hash;
+> +		target =3D e;
+>  	}
+> =20
+> -	if (commit_done)
+> +	if (target) {
+> +		bool stats_reset;
+> +
+> +		if (!airoha_ppe_foe_invalidate_old_slot(ppe, target, hash) &&
+> +		    airoha_ppe_foe_commit_entry(ppe, &target->data, hash,
+> +						rx_wlan, &stats_reset) !=3D -ENODEV)
+> +			airoha_ppe_foe_set_owner(ppe, target, hash,
+> +						 stats_reset);
+>  		goto unlock;
+> +	}
+> =20
+>  	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
+>  	e =3D rhashtable_lookup_fast(&ppe->l2_flows, &br,
+> @@ -1025,6 +1119,12 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_=
+ppe *ppe,
+>  		u32 ib1, state;
+>  		int idle;
+> =20
+> +		if (iter->hash =3D=3D 0xffff ||
+> +		    ppe->foe_owner[iter->hash] !=3D iter) {
+> +			airoha_ppe_foe_remove_flow(ppe, iter);
+> +			continue;
+> +		}
+> +
+>  		hwe =3D airoha_ppe_foe_get_entry_locked(ppe, iter->hash);
+>  		if (!hwe)
+>  			continue;
+> @@ -1032,6 +1132,7 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_p=
+pe *ppe,
+>  		ib1 =3D READ_ONCE(hwe->ib1);
+>  		state =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
+>  		if (state !=3D AIROHA_FOE_STATE_BIND) {
+> +			ppe->foe_owner[iter->hash] =3D NULL;
+>  			iter->hash =3D 0xffff;
+>  			airoha_ppe_foe_remove_flow(ppe, iter);
+>  			continue;
+> @@ -1048,9 +1149,11 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_=
+ppe *ppe,
+>  }
+> =20
+>  static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
+> -					     struct airoha_flow_table_entry *e)
+> +					     struct airoha_flow_table_entry *e,
+> +					     struct flow_cls_offload *f)
+>  {
+>  	struct airoha_foe_entry *hwe_p, hwe =3D {};
+> +	struct airoha_foe_stats64 stats =3D {};
+> =20
+>  	spin_lock_bh(&ppe_lock);
+> =20
+> @@ -1062,12 +1165,30 @@ static void airoha_ppe_foe_flow_entry_update(stru=
+ct airoha_ppe *ppe,
+>  	if (e->hash =3D=3D 0xffff)
+>  		goto unlock;
+> =20
+> +	if (ppe->foe_owner[e->hash] !=3D e) {
+> +		e->hash =3D 0xffff;
+> +		goto unlock;
+> +	}
+> +
+>  	hwe_p =3D airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+>  	if (!hwe_p)
+>  		goto unlock;
+> =20
+>  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
+>  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
+> +		ppe->foe_owner[e->hash] =3D NULL;
+> +		e->hash =3D 0xffff;
+> +		goto unlock;
+> +	}
+> +
+> +	airoha_ppe_foe_entry_get_stats(ppe, e->hash, &stats);
+> +	f->stats.pkts +=3D (stats.packets - e->stats.packets);
+> +	f->stats.bytes +=3D (stats.bytes - e->stats.bytes);
+> +	e->stats =3D stats;
+> +
+> +	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=3D
+> +	    AIROHA_FOE_STATE_BIND) {
+> +		ppe->foe_owner[e->hash] =3D NULL;
+>  		e->hash =3D 0xffff;
+>  		goto unlock;
+>  	}
+> @@ -1078,9 +1199,10 @@ unlock:
+>  }
+> =20
+>  static int airoha_ppe_entry_idle_time(struct airoha_ppe *ppe,
+> -				      struct airoha_flow_table_entry *e)
+> +				      struct airoha_flow_table_entry *e,
+> +				      struct flow_cls_offload *f)
+>  {
+> -	airoha_ppe_foe_flow_entry_update(ppe, e);
+> +	airoha_ppe_foe_flow_entry_update(ppe, e, f);
+> =20
+>  	return airoha_ppe_get_entry_idle_time(ppe, e->data.ib1);
+>  }
+> @@ -1289,17 +1411,9 @@ static void airoha_ppe_flow_update_stats(struct ai=
+roha_eth *eth,
+>  					 struct flow_cls_offload *f,
+>  					 struct airoha_flow_table_entry *e)
+>  {
+> -	u32 idle =3D airoha_ppe_entry_idle_time(eth->ppe, e);
+> +	u32 idle =3D airoha_ppe_entry_idle_time(eth->ppe, e, f);
+> =20
+>  	f->stats.lastused =3D jiffies - idle * HZ;
+> -	if (e->hash !=3D 0xffff) {
+> -		struct airoha_foe_stats64 stats =3D {};
+> -
+> -		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
+> -		f->stats.pkts +=3D (stats.packets - e->stats.packets);
+> -		f->stats.bytes +=3D (stats.bytes - e->stats.bytes);
+> -		e->stats =3D stats;
+> -	}
+>  }
+> =20
+>  static int airoha_ppe_flow_offload_destroy(struct airoha_eth *eth,
+> @@ -1625,6 +1739,11 @@ int airoha_ppe_init(struct airoha_eth *eth)
+>  	if (!ppe->foe)
+>  		return -ENOMEM;
+> =20
+> +	ppe->foe_owner =3D devm_kcalloc(eth->dev, ppe_num_entries,
+> +				      sizeof(*ppe->foe_owner), GFP_KERNEL);
+> +	if (!ppe->foe_owner)
+> +		return -ENOMEM;
+> +
+>  	ppe->foe_flow =3D devm_kzalloc(eth->dev,
+>  				     ppe_num_entries * sizeof(*ppe->foe_flow),
+>  				     GFP_KERNEL);
+> --=20
+> 2.43.0
+>=20
 
+--wNPIlCSDV7EUy1LX
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay+okwAKCRA6cBh0uS2t
+rMCLAQCE0rSGsjH7P8nmycOGQIdg02SVUj8ksnWae2B2UzJ87wD9E8UC5Xa9xh+z
+BrsVoBinfNaW1yIi1XjueFzrIxtySwA=
+=6kSK
+-----END PGP SIGNATURE-----
+
+--wNPIlCSDV7EUy1LX--
