@@ -1,89 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.19
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798284470;
-	b=F5zs7cgDL0At4ov10z2D9MBzcKL1gf9d7P2DR8LO+2JJ1bI7t86UAVfLjfyxE/rt5ZAn
-	 3uFpC3NqkXESI0AztuhOMwRB1v5BUyakG+UbSj1Eq1kY4eOGsGDCshq1Izc3FcSChmpqm
-	 kduk4/+fpwc9/AMudpRDFRr+I13ef3mnptMRcJQYrKRTw5wE6VRFtyLRXZ7wJ9ZC1Fzoj
-	 m6o09YiQ+g2cPqYQ7WTSfC4OGWuIsmCN3sAYUOE4Y321XKLrnFvad/lEGM+EQYooIZsVP
-	 0PCVsD++HwJi3BDI6KiaiXVrCVueY/G27eHiBA3WFZ/0iV0/8CkCoXBwNp5G7In7odw==
+	t=1798284699;
+	b=dYIcGiqZnWXipLw73P1kNoa97xJ69sxGtB6Hjzah2q0cwFe/dcO50yuBXCeV43Z1NzXL
+	 UPQPglMUHELXzSA7it9ax0PtdXe9Z/BqNnib5jLs2EYOQFAB94K+kjexTX0GegF27XNuL
+	 v4xOIxZNw21gXNvMQIx6RxuZ8MsDWvewtMkKIiNbbP4zRrdfk1fTAPmS/ige5vg8XKSYO
+	 WlxKP1GZ2WdY6q70D+jKbkREGrKyq9Ld6+ba0F8Z3HqA3vb88u16oJwdJDz/0/lzQ9TD5
+	 71ORUe8gqGxYwVt6iGcRAzNA2F1fjKpi6rWpSemkrGfL2ES/ArHWpX5P7z6pR6QJnwg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284470;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
-	b=zZSpErVP7trgx2XXjQB/S8baG2dZ/vE0fM20+wOk6NH+acKcgD/Dn6crflKo154iIUCu
-	 RWf+NH3bXbemg7pGoQj9z2ilqCZUu+wS5eQO8axS1+LB05TWCgSOzVsH7tR7eDF/VvSu7
-	 vYtBSvG3jnT0Yk2F4FM4ATFuHFXrEcbYoKFYmcEnmj9ABxenVVrNDaHSvrigP80hB7g9Y
-	 6ZgBTEBPxVMJqQQ9VuYfHgvHzD6RLX4gmuqpS5q1R6Q84e+ysIZtvdjOR+vSQs7131w7O
-	 cYi3nkSTHSFeDpKJTMxzAO9MzBIBUxNznuHJOoVWH5AM+PvpVU11WoJkPtq95huZCag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284699;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:X-Microsoft-Original-Message-ID:
+	 MIME-Version:X-MS-Exchange-MessageSentRepresentingType:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=GFwhFGuu0WVgb2NviVbigYGURYksy9qg8zDPNJTGDuk=;
+	b=Izi3sT7N8lnhGtVjg0QQYFaAOmrueYh5G2/vs49IlfUMJfBZ9Wcb1Mx92W2beEl7h2W6
+	 Yup+LyLN1kUWHKqBPd3bd9q9yU/R73C+BtVbiWci/gCe5IyBfvrDKX3ZihPRKIWTcbn4l
+	 WAbLz2Ci7bcwSKOTVEH3A6baplm3OvYkjjUYuCP6A5uvaspdomZuydX2rD/H2BoBSYt+h
+	 GGWBzjHMa4UdsUOxzpJNsazUGLxBKfQBM8UPmQrA4yB6PU9BIVPY3r8j8E+omByTjQK7g
+	 QYPv0xJLwTTD96q5Zr+ouVkRVyaFp6/mGoOKzRKzgcGO4em1384wwRGLYFEyPb9itrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOcaUEgK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=L9KLSdVM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.19
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19010019.outbound.protection.outlook.com [52.103.7.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B306606A31A;
-	Sat, 26 Dec 2026 11:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC9F606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 11:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOcaUEgK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798284469;
-	b=r5Whb/kZQLNPv5TyZdmjPQhmwgWalPdab21OT5AJ6OVnf5+hDpQ68EwoP5XQkCGi1Fvh
-	 zwGjd1CF/xVHDz4cCiMcUgg87ig5RG8NtwIubXYpeEj58iAlZTwtwylVWDhsz2+6gpU69
-	 UszPHsO096Sgns5BtggycV0kxulDYt1Rl4fiNwv8J+HsHgALok2mCDS5rXvc9A7SQVflo
-	 86JX/eRhAM318naTrRhB9UvOWvmwJcBjsgrEoeVUAENqdJduES07/S69xTUWkVcc6+sJT
-	 SctKsFjqvTQRUG01KT6iuocwzznJ8WjYmRWf13ZokBPs8EJ0sHvSN0uVrAyJgvgeeuQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798284469;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
-	b=Fp0DAOYHPd05rzxWe/ArLycFpo6TlvVFffoa/LJTpn/vaMDsOk2usvL911x4jsGtEFAz
-	 XhrScN+tN/mToC0KAZEf/THPE1pKfGVD2QbNM/6Vv4oixTvi/2gm03T1pUULye/CGeA2w
-	 D9FpRtV/bppQHb4hV6He9H0JqL0WT9iLFZyjgW1P/C+y+zFYeaP4S/0cQFgd8JSJFk6d0
-	 Top2R9ZM05WTVXsINJ/z76WnfiQ00ygognwtpqYxLbDn0wQrgJD4meXd5ZQkVciwRAXqm
-	 IzJM4nzqwLTiBb3ZgqhJ+S8WhQjYmOGJyZ5BUMoFuJGzJDGlvWgd8FhTzQCAlD5BuPA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 052DE1F000DB;
-	Sat, 26 Dec 2026 11:27:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798284469;
-	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=BOcaUEgK46K/rbkbHFqWvQuSpb0r0a/X2FMB48izU+lJOpyYc9UHli7ZqCQz2Nppj
-	 XQB5qT2S9r7sZuA7Git7oDXw9YyEkr3rRVKsIaXXDq/uoGAkEKaYEhkToVomoOdeaf
-	 wEGcW1WWhmRFdqi78xPWLcQnBvhn9AVOMI6gqr0WprSmSX4LhTkN8rh7GgMBnFeFDQ
-	 AzjZLiBBuoHaiv63TKOvIqpm/9rGIYTVQFelMDdMQ5WhNXgnfdp6p1CwVwxrRa0NOG
-	 vyJvajoeq+DRPuLsA2HSW7gOvOjGZJXfDBPAHiojVfeBKtwxF9wkbTsKSEa0XbpXXB
-	 dVNJjYpt4b1Ig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 578B757BEC;
-	Sat, 26 Dec 2026 11:27:48 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 19:26:48 +0800
-Subject: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
-To: Antonio Quartulli <antonio@openvpn.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Neal Cardwell <ncardwell@google.com>
-Cc: Ralf Lici <ralf@mandelbit.com>, Sabrina Dubroca <sd@queasysnail.net>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Message-ID: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
-X-Mailer: b4 0.16.0
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=L9KLSdVM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gALTn9TgF4YscUgr1xeW6Vf3c3PXodYiXaUMO9kKR3Nr8JQDcr7Trq6at+7jJ2t0MvfOORsrbXtA3jEl386FSfcjVcxX9psi6rcwBU1r1dQmlq1zvbCYYyJfXQQnYdreNx1XZvn4oDYoaDzQXysz5kgPxMq6JjuDXKW7rbfM0DDFPIiD3hYKI1VwVthZT9s0V3tx82b5RKDM6akMnJ95shpIlfnTsx1dawdq77Mj5jziv/cvp+kDv9kwvYRafwLbxC47WEHw49naKk/zzkTvcHmlNHcvRYdHZn3P3O/BTObTd977WL+fb+DM78ZHfUcd8iob9oGst6FGM5RF75kThA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=GFwhFGuu0WVgb2NviVbigYGURYksy9qg8zDPNJTGDuk=;
+ b=vOoBdBfLfqgP1ExYnMyKcFzuXYDMOYEEavz4zfyEOwDZcFFaUeiCgK4B6yUdUuGXZ75Ujm1Rsc7p+bDK24HokKqih2S82mMAy563z8jvXSZQDeMLzcoBc2YUw1iuxMLk+zMW9EwBsLO1hVFXe+9RINPxj2ycKB7TQ1shuhdL+7emWqz1iJs6iQ74pHEuZHPHnUcc2WdSdz893U6Q/PaJFZ4oUh2VFMloQckYcQpHWXSfC3gotttpoX/GQIFkmz5ff/Hpku8pW0I3hLfZ9FB4yWE8j0pUg1ihKzIUyn4i7YNAkSR0qYeOt6gkoiKG6O4BUgpiS+pA6b9gQd6gOsp9iw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GFwhFGuu0WVgb2NviVbigYGURYksy9qg8zDPNJTGDuk=;
+ b=L9KLSdVMB/Px42Uej5IMYN+M5MA0mmnhBSqlZ1IuhcYP7Sn/m7dR3QKDnA6SLJRrgo5xG9AT+TYJFwENNh36KyBvZ6IIatcvgNkY3zse8f1aBV6kJ2JTLDsJ1fWxXBQHsqoeCUwTvELxMihXx1J60h7qgp/s6h98tfLgmEqy3do1k1ivBayW8gfhlEVE5JAnWoWF5ZHq6ERYf4I1Vp27joi22qYXazzAH0WKC+DlaHp3LFO+m157wcG7HtAJacnQ0Tf0zf4FWa0Y6EKLYzcuB3lwHUDwT017zdKqcFbzpDoL8v4X0lEfM6S9cMzAO6JhZphmCWwFN7hFNulPpnFdhw==
+Received: from LV4PPF63A47B47A.namprd05.prod.outlook.com
+ (2603:10b6:40f:fc02::846) by SJ2PR05MB9927.namprd05.prod.outlook.com
+ (2603:10b6:a03:4fa::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Sat, 26 Dec
+ 2026 11:31:36 +0000
+Received: from LV4PPF63A47B47A.namprd05.prod.outlook.com
+ ([fe80::4fde:af7:eb75:8cfb]) by LV4PPF63A47B47A.namprd05.prod.outlook.com
+ ([fe80::4fde:af7:eb75:8cfb%8]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
+ 11:31:36 +0000
+Date: Sat, 26 Dec 2026 13:31:11 +0200
+From: Roi Levi <roeilev321_@outlook.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] ethernet: enc28j60: don't read/write ethernet FCS
+ as skb data by default
+Message-ID:
+ <LV4PPF63A47B47A7B157328C92BAD8D898DDD24A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
+References: <LV4PPF63A47B47A503F73FA1E41627671D4DD24A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
+ <3594a8f0-3a6c-4d6e-a276-29183f3bb1d5@lunn.ch>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3594a8f0-3a6c-4d6e-a276-29183f3bb1d5@lunn.ch>
+X-ClientProxiedBy: TL2P290CA0005.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::15) To LV4PPF63A47B47A.namprd05.prod.outlook.com
+ (2603:10b6:40f:fc02::846)
+X-Microsoft-Original-Message-ID: <ay-lf2OfcFTpEEnj@outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,125 +98,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798284467; l=4161;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=7WjFyJzG9nqgnPbfKXHV+gtgrNnn+LlrBVfLPo7NQXA=;
- b=p3/EXrlM24PGuLi2L8bqlgRtgpH0x+AOoJ85Bf2/VcL5T6qZCCKBbuRy17bIhcZvZbRAiXjMz
- jKOwL8tqcNlCvvCaEpaQIJybCB5uo4FJ+4B3GVFDyAddQrjShi8wAaC
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV4PPF63A47B47A:EE_|SJ2PR05MB9927:EE_
+X-MS-Office365-Filtering-Correlation-Id: b47e288c-9568-45f6-a2c3-08df6343cd07
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|23021999003|15080799012|24021099003|25010399006|8060799015|19110799012|5072599009|6090799003|261223233016899003|51005399006|40105399003|3412199025|440099028|26104999009;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?XjUCDBTiwqLa2AkY0FuIybFnAtA2eS5bjvH6PrpMDAtptbvqXS0KuqxH9YP1?=
+ =?us-ascii?Q?mCvm4ne9fJMLWqvl6z6oXOcIEiNuTiMhj2YzSO8av+Vm6+9YuFyJ5++n5Hx3?=
+ =?us-ascii?Q?7IPLhEQCdaPgVYfn1J0iI7Fjc4gLZsdf13ZFqrc7wHUPE/GbT/R0oPGH3PRb?=
+ =?us-ascii?Q?KRIyeMSKJ8LtLfJt5B7xWCVCSfh+Q6QObW0/IOAvOWZFCtSrVyFz2VFW2k9J?=
+ =?us-ascii?Q?E2zKjk8fzSsRp6vbhUSBDl+fd4GASkE8mTIZ8baFgzx3JU7XzXH9l/3bHqHJ?=
+ =?us-ascii?Q?8UiI8/5O8w/eRKadiataOYYpS2+or2cPG8CUucRtc4+gfoi1oAYDQly5WDFJ?=
+ =?us-ascii?Q?GpkGAHalIqgKEPNYY1Ng5kAB4IDHFFPz00XcX4B+D1JZsJkgQjHj/iG9bx04?=
+ =?us-ascii?Q?RuFSqTN1nklaMrDGURM2bwxnvG+Vs+Y9EF2kOPw8iJ4uplneD1q2QTKg1gwN?=
+ =?us-ascii?Q?lSBm9GPBQZRd91I++LjAADAPDPQcP/jcxqRnOpznkiBvMuFcfQTBO58QPQEn?=
+ =?us-ascii?Q?WC8RyU2Ay3c3WT3oH4yDNjnKbrZcnuBOXUiLXpGDBbiJcyMMFK8J7b4nk1Ic?=
+ =?us-ascii?Q?OcyLhYW4S80trB5baaAWftm6zE/Ia+R1f1jbIwwA9qL378t9KinyHz8S9SC4?=
+ =?us-ascii?Q?ym3XHppo22dgU9/y8UeUy2vlqsEsFlewzynClV/ztZImO01/4bEYzDvjbNlt?=
+ =?us-ascii?Q?i/c9v4Sr8+sSzWrKi4OQaYlNYbGITHCaorn3nPzMoXPswjl+uR0XFuFvQvK3?=
+ =?us-ascii?Q?s9LSvJ22TOmwfUNW/tNhNT7LAmYfTuD8VjWrpvogAWteH/lKRhJQoJLUedls?=
+ =?us-ascii?Q?bnblAqRG1zvriG3kjyoGDkW+zdOp62HCxr0FIUPVPOoic+eSKDVa5abEM3Wc?=
+ =?us-ascii?Q?x7XAgYiapwUgVNbF9TmrlXtR2fgWINUNkPKdeDExx4yDduRhiwaojVDbYdS7?=
+ =?us-ascii?Q?sLNzEGKg4CaxmwzkerQ3bA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?U5onRTx+Jd6zW30QopesLKdDPwPXUT5NxDrTTxU1qG0OviCT2x+RPjJo7cUl?=
+ =?us-ascii?Q?Ex2JeZLR3vw8mD3jTQneKiv+K/X+o0ziaDRiQqvsEj71RaF/Gl5J3+oja8YN?=
+ =?us-ascii?Q?Ysugy0RVFTgvV85JEUYHS5yf63b+Y4XT48rvN1UAMV+f15e10olqBsEJCZXl?=
+ =?us-ascii?Q?h4j6o9vjosGx57FLoR9S+HzpJbemmtsZdABav6YEFifDmJRkQph9RYylPtu1?=
+ =?us-ascii?Q?Khq1VIhEmSNAOGBdWfapKSlCv/U0PvrmCSowmKjb0D3cgpHb+eWXJy+1xZGS?=
+ =?us-ascii?Q?DzeBEU2ukFGVHb/e9Ijh0WLhKcIEopG5H4YlQqcsabF06pu495FTQ0xO/pdF?=
+ =?us-ascii?Q?61EAjHkxoW/p5vit6bI7nWAT96b42rdlgbir2rI/+TkL+ZmEcV0otae/UgbN?=
+ =?us-ascii?Q?vct6B/h2ufjcJQfxOSZyQiMVdenBbGBVBvfGe3Url9WFUxR/PWsH2Tx/9Qrm?=
+ =?us-ascii?Q?nmIMiUXzgm44Bflo/ogCMNocTFmyXWZBmJ2efVv6dRbKIcfyu8xdIka6vDzC?=
+ =?us-ascii?Q?MulH8X+m7x9EcunvNdrX5UK9kAxD65AmxYd3TkRYQ9F3cnvvDJVcil761YJy?=
+ =?us-ascii?Q?+EF3d++m7QbIOWp2klZbZUzZw3v3mdX9fPveQRUNt/IsGnITR3JyNTq2vjco?=
+ =?us-ascii?Q?H/kvKlTPjPGND4BQ2pfWIsd1IP1POF0NkXeb7nzyY2nkDSm0J/hj6ogRiTwU?=
+ =?us-ascii?Q?K7rrpdcaQeB8GwUSuNqR3IsGl5P1WlIu+2NicSh9IV50tB6GjBWv7VocC0Em?=
+ =?us-ascii?Q?E6R3U5PcaKxb8r/Cdpn5KwnISOqsHMj6JLJRIgCyfe6kjB3TeurSNuQ9BUFW?=
+ =?us-ascii?Q?8UqnxdIWrBuTOPs967xQJ+RcSwXlapF3zGcTkScga2PWaeAIftotyR79yTOo?=
+ =?us-ascii?Q?SOeT3PB2ftDzx7bS/BGHhTpugP/dRGAh073KjsYfDSQ0mUPPlJX82mVPdEZD?=
+ =?us-ascii?Q?AgzDQt6xWhIzf7CrKMiV7ucRRDCK7ogtm+8xQYigYi/YfedMwYAqOiLqweR7?=
+ =?us-ascii?Q?0ZM40R7U1tcuV0iI6XyHiC0KU5px+FBTQuteVtQGJ0L4UnR411IgbUMAXTkY?=
+ =?us-ascii?Q?g4DqUpzaBXJa5E9bc7A8DLCA5uCHg/5jKkTZmqwwwBmeaUbp4FdFD3rRnzG6?=
+ =?us-ascii?Q?ludYqix7IPcnVnrAYFggIQjDOEP/MsWKW4IpZleL6SKs/CLdKlQEkSKY3to7?=
+ =?us-ascii?Q?QEAY4nbRe34jZ6c3Xy9Nhs6qubGqdamcBs8tME0IQMHKMDcAFbAX2cNSSKaT?=
+ =?us-ascii?Q?YY675lkIkBebrpP7S9VnCs7DXD23SBDOYdbpD7FNdlp4fYFDLx/yu7xT7eav?=
+ =?us-ascii?Q?0q7ZBumySuTzkMdZpMNGSMoIiuOKSCmWAe7o+lGDUFrFa1hqmGtJSdcmYluZ?=
+ =?us-ascii?Q?a4MOm8fCbMEWVrn1f8q8mFcpktcYFiO9OSKgwSuYgALNjd14Y3/oQ3OMy513?=
+ =?us-ascii?Q?l/sC7w3Ou5hUabddbRAa4vBHCBVXMSdM?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b47e288c-9568-45f6-a2c3-08df6343cd07
+X-MS-Exchange-CrossTenant-AuthSource: LV4PPF63A47B47A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 11:31:36.5368
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR05MB9927
 
-From: Bin Luo <luob87709@gmail.com>
+On Sat, Dec 26, 2026 at 11:57:06AM +0100, Andrew Lunn wrote:
+> You tagged this for the net tree. Why? 
 
-ovpn replaces sk->sk_prot on attached TCP sockets and unconditionally
-restores the saved sk_prot on detach, which is incompatible with TCP
-ULPs such as kTLS or espintcp that also install their own sk_prot and
-cleanup callbacks.
+You're right it should be sent to net-next. I will post there once the
+merge window is over, and net-next opens back.
 
-Currently ovpn_tcp_socket_attach() only checks sk->sk_user_data, which
-ULPs leave NULL, and ovpn_tcp_build_protos() inherits tcp_setsockopt(),
-allowing a ULP to be stacked onto an ovpn TCP socket in either order.
-Attaching kTLS after ovpn and then deleting the peer clobbers
-sk->sk_prot back to tcp_prot, bypassing tls_sk_proto_close() on close,
-leaking the TLS context, and triggering WARN_ON_ONCE(sk->sk_forward_alloc)
-in inet_sock_destruct() when an open TX record is present.
+I sent it to net tree in v1 because I assumed it was a bug as I wasn't
+aware of the NETIF_F_RXFCS flag of net->features. I thought FCS is meant to
+be removed in all cases, and forgot to change trees.
 
-Reject sockets that already have a ULP in ovpn_tcp_socket_attach(),
-reject TCP_ULP in a dedicated ovpn_tcp_setsockopt() wrapper, and use
-WRITE_ONCE() when swapping sk->sk_prot.  Also check
-sk->sk_prot->setsockopt under lock_sock() in __tcp_set_ulp() so a
-concurrent setsockopt(TCP_ULP) cannot race with
-ovpn_tcp_socket_attach() after loading tcp_prot.
-
-Fixes: 11851cbd60ea ("ovpn: implement TCP transport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/net/ovpn/tcp.c | 20 +++++++++++++++-----
- net/ipv4/tcp_ulp.c     |  4 ++++
- 2 files changed, 19 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-index f6a64e0..8aac85a 100644
---- a/drivers/net/ovpn/tcp.c
-+++ b/drivers/net/ovpn/tcp.c
-@@ -209,7 +209,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
- 	/* restore CBs that were saved in ovpn_sock_set_tcp_cb() */
- 	sk->sk_data_ready = peer->tcp.sk_cb.sk_data_ready;
- 	sk->sk_write_space = peer->tcp.sk_cb.sk_write_space;
--	sk->sk_prot = peer->tcp.sk_cb.prot;
-+	WRITE_ONCE(sk->sk_prot, peer->tcp.sk_cb.prot);
- 
- 	/* tcp_close() may race this function and could set
- 	 * sk->sk_socket to NULL. It does so by invoking
-@@ -554,8 +554,8 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
- 	};
- 	int ret;
- 
--	/* make sure no pre-existing encapsulation handler exists */
--	if (ovpn_sock->sk->sk_user_data)
-+	/* make sure no pre-existing encapsulation handler or ULP exists */
-+	if (ovpn_sock->sk->sk_user_data || inet_csk_has_ulp(ovpn_sock->sk))
- 		return -EBUSY;
- 	rcu_assign_sk_user_data(ovpn_sock->sk, ovpn_sock);
- 
-@@ -591,10 +591,10 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
- 	ovpn_sock->sk->sk_write_space = ovpn_tcp_write_space;
- 
- 	if (ovpn_sock->sk->sk_family == AF_INET) {
--		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
-+		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp_prot);
- 		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;
- 	} else {
--		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
-+		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp6_prot);
- 		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp6_ops;
- 	}
- 
-@@ -669,6 +669,15 @@ static __poll_t ovpn_tcp_poll(struct file *file, struct socket *sock,
- 	return mask;
- }
- 
-+static int ovpn_tcp_setsockopt(struct sock *sk, int level, int optname,
-+			       sockptr_t optval, unsigned int optlen)
-+{
-+	if (level == SOL_TCP && optname == TCP_ULP)
-+		return -EBUSY;
-+
-+	return tcp_prot.setsockopt(sk, level, optname, optval, optlen);
-+}
-+
- static void ovpn_tcp_build_protos(struct proto *new_prot,
- 				  struct proto_ops *new_ops,
- 				  const struct proto *orig_prot,
-@@ -681,6 +690,7 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
- 	new_prot->disconnect = ovpn_tcp_disconnect;
- 	new_prot->close = ovpn_tcp_close;
- 	new_prot->release_cb = ovpn_tcp_release;
-+	new_prot->setsockopt = ovpn_tcp_setsockopt;
- 	new_ops->poll = ovpn_tcp_poll;
- }
- 
-diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-index b58045d..dc9d10d 100644
---- a/net/ipv4/tcp_ulp.c
-+++ b/net/ipv4/tcp_ulp.c
-@@ -136,6 +136,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
- 	if (icsk->icsk_ulp_ops)
- 		goto out_err;
- 
-+	err = -EBUSY;
-+	if (READ_ONCE(sk->sk_prot)->setsockopt != tcp_setsockopt)
-+		goto out_err;
-+
- 	err = -EINVAL;
- 	if (sk_has_decrypt_user(sk))
- 		goto out_err;
-
-
+-- 
+Thanks,
+Roi
