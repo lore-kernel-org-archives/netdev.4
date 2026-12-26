@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798249882;
-	b=1peMMNrc90gCtUfrI46gIahU/NLM5ms5JZnhDrMpcceiSGck4dtYUCdJt3xcQX0lzhwN
-	 IRDz4FnOgD7gKxmmFcYpI2OHflpxzVHcBF8baczq/MwDjXMl7NKEWyJ/O5AQbMrCFDQAr
-	 Vab4RjKRxuY071N3sKYlGJotAwxxb65eNiX8dnwuUmX37Pk33XkWI0fCJewMlZGkZlXJg
-	 qj8osqTCZ83uox3BvWCmUak1AYkAjbAE97SkmG0nybNnlt3lWl1vHM0G1zQaS+hnvJxrC
-	 pk8fLTB3O4ilPAW2xMnqyPaz0UcmHopBWIrcxKUSpbPIz+kvWPP6Sna42lOD2vTLvLA==
+	t=1798249886;
+	b=HufvDpu6GEgyjQSAKeonF2fx2vMTOOnnAb93q4bD4efl1foiyUtYfkw1w7N/GE2d+OXa
+	 Fw3Umw0QeVmTaUOWBF1WE65Alx1oRa7W6LPyuZ6gBirrU0YP+M4ubG2uXnZQomGakUSP+
+	 9TNc0D33yGCGxcy6uF6SCM0Aql2evWmGERtDcIqm+C0WC32NDnh5UJo9MM6qpRN/exyse
+	 mDXHcHd9lX5I9ETBlBSWgg5K4EmeMk9CQeNn65IRjuqkzlQS2OGIgZ1LlBGweQrCGE+79
+	 lAyvt3wiZxnDCS2yeXgH1NOCXzWakFP0boNn1ZneMosWPjZEPJzfiJEdA3Bh7Rt51VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798249882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798249886;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=afCZRV26crGGO4we7ASNI4Z/5cCnQw7ESvyp7B4oxTA=;
-	b=0e7gcnniEzl89nv62AJxU8e1sNk5sNggGthEgyUg4jm4m36PGDi2vXonUi85Mmhi3Hrt
-	 fB2zLXpVTZek22qNl79W1VwchEDsrTk4MQY9w9KbvELaCVJmsqpNqAWh40/TxoFvbQpfz
-	 17T1IMQZllP1Bo7sDF7mqNmVl3yZViLYZCw+KOeXKPi4Zy9SpJXVczz5250a8fHBPKhqn
-	 WU9jSxwkVVEIfcho19aS97/rB9dPp6S8LkgfmXsUmXGGEmLSqmsHdmzLOykfzsI2asRxt
-	 6uZ/5JomBiP67Pb96o/QXV561CKqk5YzRuE76CWyX21Ff2u6MPciJg5wVodazqaezOg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TmDEHkvqE1PSzHFZe5CcndrX3y0opmYCCKs9ZgsXXEo=;
+	b=13bexm2AjjC6nXAFABQDRIcXVMDOTD5s/ccsWfAXTZReL+8MiAl029Rb6LVkBpGA0yHr
+	 jVsYsT3ZOAO9tp2MKgy2XlCsJgTxvULtLgYbtziAxizj5cwV9crdX00Opf4jongmKZbWB
+	 81tgQkNU1oawB2yGrJnA6SNgrakMmBBkoT5YMFUX9Z6YR/R0ramjTiIxFdafdYqMOBG5M
+	 uWP9dyfhM3ERBrBXrBJ3o+U0sg0yCI5q66KYbyJ/uTrYV799M+CCVVGMNAaFZ+XYn8oaE
+	 0izHZR2APO3fS2SCqhwnLJY+WdFPttjK8VFDiLoNY0QUDGzAntWvmXQ//0L+m+jvL/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PNQUu1Uw;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Pw6/zTvd";
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DD7606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 01:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10DD7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C432606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 01:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C432606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PNQUu1Uw
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so4915481eec.1
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 17:51:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw6/zTvd
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ac0bf9bbfso2211699eec.0
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 17:51:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798249881; x=1798854681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=afCZRV26crGGO4we7ASNI4Z/5cCnQw7ESvyp7B4oxTA=;
-        b=PNQUu1UwVmg+ADpcNNcgySGOJdoxhmQ0mb8cmgjND29Of0WLhFBMHweTwLGfDK8mv5
-         IZM9+nj+jz5I55b8ALJljxzhErNb8yTdLTaUHMKc9j2WDGRlHN+hcs6pPQAL7EqEtGx1
-         xZyIprYJHhoMndO2FWRVBek+bHorDDruGu1X1kqbU1KzSioUgffDwvi7KcGmrUVLmPSe
-         733vPm76pw5MctgHWKmVjhMDKHJwFQIf0++TXhJvuJw/id7myuKSKlLpKX5GeGv5e57J
-         a3wN5YbRX3+UHSWEsGJ8tEMCs9fZC2OK5llCaFvi3Km0YLmlKz0+EZge8UUrcdKKs3b4
-         P0Jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798249881; x=1798854681;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798249885; x=1798854685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=afCZRV26crGGO4we7ASNI4Z/5cCnQw7ESvyp7B4oxTA=;
-        b=MzeyUhk9n8/n6i/3X9uTIylHO1W1hQV9WYuYYZsPrzz8XDb2NJjz6YAPVZjwxklZwG
-         FG4UljDWKnC85D0F/3X29wqeAkYKWwKveNxpn9rFhrLz4CINE0boVc/XXDJuJEg6kiNA
-         cu/ITho12MUJpNLPro4IR+hEyxAhS6TWKz/LenNuNRv40kIYl6WdqW1sIUCJmxHvPtAE
-         zBm7hECwhOGRq7I4/sCuSwkTXkekx71fc9a94l8IopTofaLLi5yP3AjW4kAdPQxHiqOy
-         Yo2tuTlRt8M5XVNXaiV6yD0sgMoMppNgxBywVjwhdU5AzA6kSeha3xzXl9B1A2gkNa31
-         Eh5w==
-X-Gm-Message-State: AB4q+uH5dSHNPRSnp/hlrn/EsH/Eb4oq9GiVaP+ktQc/ohUsADhOoXCh
-	dXYAIUslXmoX5TrqKYxhX2I9xsWHDOD7LeLCm/HgOsVYynSLsm5asJfkAHQZweL80Hw=
-X-Gm-Gg: AZFdTZe59Yr5LrfhN9oWnAUtbXo3UeD9AGOPSpBAE6qUC4ujGi0TA8Sf9W+wa09WjCi
-	ta/MJjUL4Z2IGSIWmI6uvhlJg5oC8KuSH7AHk3v/hZEUprefBn0k1cdNGWhTT+5gSMRaNb4oTrO
-	R53A7mPqloHIugcXu57qnAzU3oa80Kz7NnIWM7ks4tQdHxXBb+h183+npztaCKsdpPqUirLAFUB
-	PBR05rcukPibEwpASyMYSk6nt4cGaq6KlUhPIUOBlqTwsGMV5tA7oaYoswAhCcCPI/XlA0Otwlk
-	nM6c463rTx4gMGiEutp2UaAGTKuHvp9RPgOmk2YZwdQptehtZzy+ZEhh/ARaPixL8Sk8gv/qxqP
-	TD8Ci1wl4P3Zx2yJ5CetcoNepZvTDnRmRzX7xdqhWX1fmk0nsxj76RYP4Ybo5rrdwIcWxA3B9IK
-	C7enqsUV1xpqsGtQUQ3DqyFD2i3Rq1n/7YeBLHkj8ACOM7PGtGUf1AXLNT8EtP/y1sDm18ROsLx
-	pUIIqko/n6cK/slN/9mXkCYlyZB7yfrOu13z9dp+Sipa1MUTT42FCBn6rNFfsjfm/Nlhx6WrPoe
-	jB0xM3A7wuKofM8S8Qsok9dJDF7+OQPD7sNq5KVT7Zrc93e5L63lLgQ8TSABQUWdPh7NRbwhXO+
-	s
-X-Received: by 2002:a05:7300:dc11:b0:387:4cfc:7ea0 with SMTP id 5a478bee46e88-38b181e75efmr16987176eec.2.1798249880698;
-        Fri, 25 Dec 2026 17:51:20 -0800 (PST)
+        bh=TmDEHkvqE1PSzHFZe5CcndrX3y0opmYCCKs9ZgsXXEo=;
+        b=Pw6/zTvdboMSdtH2E1mCR+se8qZFvnNba3I1Ek64dLgoR51t9M58AD3434LSrqZ4TF
+         AazlKzNiUfs66xErLkMRSihTvvSi3qps0yvXiyjr1gCBKytFDIYgFf4NUDEhRLLXu5Cm
+         AVsj8GXG3u2BQNCmpORKCPEdBXezCUOYq0TWhU6yvYekg/+tEbDYNjgbl76HRwVIrudX
+         06ZVN+2+MVzaoNMOZkdtqZURqDR3bZ/1ElcFWgw4Ajg8ulab4X4C1/yLfa9tQc1CtAjc
+         EqRrro9sJ1ZHVpqTJVPwaKw3PDa7iPyIuMTWLtd4ezcsgs44LpDHijYT+uKwxrqhk7kv
+         uUMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798249885; x=1798854685;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TmDEHkvqE1PSzHFZe5CcndrX3y0opmYCCKs9ZgsXXEo=;
+        b=oSJwZJxtin7odxeHlQOVHpiRniL9CqRqdMyscc+L4UycbXz2KUA0ML4NO945HXDcuD
+         cX+satY8hjklOb8ExINiHAINdghACyqDtkCZp4PZ0Sbw5fg/1+OKerWqaCU+yfZ4p4Ot
+         FgAOj6dAh1Yto6aXhkjWBmdv8f8t9cbwJFt2sBAVWISDJUR18u4mIhd6TR5bkl3SrZjn
+         zu1vsHVSZByGwVXP/QRxU0gDd+JyUxySeED1/SW2GW8u+x3Rupl6CZ/0hhkefW0bd9tP
+         L2/lv5hyjDUepu2mJ3wlQlIz0iJ/5DfvrbKNbVT7nTj3cSUy40tXI6a4EDA9g5GVFKjj
+         JJJg==
+X-Gm-Message-State: AB4q+uHxWm98jA6cCcRNABm6K52I0k3sIg6Ql95JyfSTb2Nvuinxz0Dj
+	h0aSeKqZEAupq6oSgp22v1TeegmsK8ePV185s/m+QkI863EOHSQaEvXQL8JBj1jA5l4=
+X-Gm-Gg: AZFdTZc9ClPle7M18nkRrPkMADf+pcYk6YMCzsGT+jl0f+nk3eNnqBmq9oLRnTEa8NP
+	JqwMDVWQBNPlsRixsDRjQ8plRp42+85s1Lkl+4dqskrbTE/rq5W1sq96N/nfQYzw0aeifqDNx+4
+	+/Iy1RjeksW8Qa9xj+j5j8jeC8dVmyr4Bxy+Ypv798We+s09EUQ5Uxp8Zy1sVch2WOAoXWERAID
+	M7Y+7YqDNvE8zIteTVCoIBov53MCvo6L3qU4JFTjlteAhqf+ZrMkmXWHZ6kATekbTzo8vakWYTk
+	WxYJiNive//NyRo3sH1COc3CSMqRRLR758KbvT6hFiP3aQJnu1jWdbpPVhWJ+V+e+gwJi9tVTM2
+	+8pyBsTFKKV3qYi1UoQU2nKU+HTFBzk29/4BzP29/bVhttKw3IDVdYq+CDisKuojb+ZG+h+A7Cf
+	fYqK0ak8MzEY3tM3A99Fs7X+8kIUgyG0tDDZlqw9npMM5Kr0FnnXxk0wqmvhejBOApLka46rI0z
+	eFHrhY26wgMGLHRNPJlGiusZS9s4VL2Sz6SqUVUaStYVMHfqmuhArWLG9dochBZ0sBK18A71qoG
+	XeRGprLwfblYW86VWeV3VnOsJ3YUpKwG3MLI9yNCxBH/Z/MTHVw70PuYpe4N6YgNvc6UNXGaBSj
+	5
+X-Received: by 2002:a05:7301:4195:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38b148088d0mr21192994eec.2.1798249885076;
+        Fri, 25 Dec 2026 17:51:25 -0800 (PST)
 Received: from server.lan ([103.213.4.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm24112674eec.12.2026.12.25.17.51.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm24112674eec.12.2026.12.25.17.51.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 17:51:20 -0800 (PST)
+        Fri, 25 Dec 2026 17:51:24 -0800 (PST)
 From: Coia Prant <coiaprant@gmail.com>
 To: netdev@vger.kernel.org
 Cc: andrew@lunn.ch,
@@ -90,10 +92,12 @@ Cc: andrew@lunn.ch,
 	linux-arm-kernel@lists.infradead.org,
 	florian.bezdeka@siemens.com,
 	Coia Prant <coiaprant@gmail.com>
-Subject: [PATCH net 1/3] Revert "net: pcs: xpcs: add ANRESTART support for SGMII link recovery"
-Date: Sat, 26 Dec 2026 09:51:08 +0800
-Message-ID: <20261226015110.3693417-1-coiaprant@gmail.com>
+Subject: [PATCH net 2/3] net: pcs: xpcs: fall back to VSMMD 1 for PMA ID
+Date: Sat, 26 Dec 2026 09:51:09 +0800
+Message-ID: <20261226015110.3693417-2-coiaprant@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261226015110.3693417-1-coiaprant@gmail.com>
+References: <20261226015110.3693417-1-coiaprant@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,123 +109,152 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e42329945d1613c2b41da9642b855f4612d8ea46.
+The PMA/PMD ID is read from MMD 1 device ID registers (MDIO_DEVID1/2).
+Some integrations do not implement the standard PMA/PMD MMD at all, and
+instead expose the same ID in the Vendor-Specific MMD 1 (MDIO_MMD_VEND1)
+at DW_SR_VSMMD_PMA_ID1/2.  This is the standard DWC XPCS layout: Intel's
+DWC XPCS documentation, Rockchip's RK3568 TRM and NXP's SJA1105/SJA1110
+XPCS register maps all put the PMA ID in VSMMD 1 reg 0/1, with the OUI
+in bits 31:16 and 15:10 -- identical to the standard PMAPMD DEVID1/2
+layout.
 
-The ANRESTART workaround was added to paper over the symptom of the
-XPCS CSR clock (PCLK_XPCS) being runtime-PM gated: with the clock off,
-the SGMII in-band AN result was not latched and the link would not
-come up, so forcing an ANRESTART on every link-down happened to make
-it work on RK3568.  The real root cause has since been fixed by keeping
-PCLK_XPCS enabled unconditionally, and the workaround is no longer
-needed for the platform it was written for.
+The Rockchip RK3568 glue driver models its vendor register bank as
+MDIO_MMD_PMAPMD and remaps standard PMAPMD accesses onto it.  When
+xpcs_read_ids() reads MDIO_DEVID1/2 (reg 2/3) from that remapped bank,
+it lands on VSMMD_DEV_ID1/2 rather than the PMA ID registers at reg
+0/1 -- the wrong registers, off by two.  The standard PMAPMD on RK3568
+is not wired up, so there is nothing valid at reg 2/3 in the first
+place.
 
-It has now been reported to break link detection on Intel mGbE
-(dwmac-intel) with an SGMII PHY behind the XPCS.  On such a system:
+Fix this properly: keep the standard PMAPMD path as-is, and add the
+same fallback the PCS ID read already has.  If the standard PMAPMD
+reads back 0x00000000 or 0xffffffff, retry from MDIO_MMD_VEND1 at
+DW_SR_VSMMD_PMA_ID1/2.  The fallback condition uses the assembled
+32-bit ID, matching the PCS path: it triggers when both DEVID1 and
+DEVID2 read as 0x0000 or both as 0xffff.  A single register reading
+0xffff with the other returning a valid value is left alone.
 
-  intel-eth-pci 0000:00:1e.4 eno3: configuring for inband/sgmii link mode
+Existing XPCS users are unaffected, because none of them enter the
+fallback:
 
-with the cable plugged in at boot, the interface never comes up.  The
-PHY reports link, but the XPCS does not, so phylink keeps the link
-down.  Unplugging and replugging the cable brings the link up.  v7.3
-works fine, and reverting e42329945d16 on top of v7.4 fixes it.
+ - Intel mGbE (dwmac-intel) reads a valid PMA ID from the standard
+   PMAPMD.
+ - Wangxun TXGBE reads its OUI from the standard PMAPMD and matches it
+   against DW_OUI_WX; it never reaches the fallback.
+ - Meta FBNIC reads its PMA ID (MP_FBNIC_XPCS_PMA_100G_ID) from the
+   standard PMAPMD.
+ - NXP SJA1105/SJA1110 pre-initializes info.pma via platform data, so
+   the final assignment is skipped regardless.
 
-Two parts of the commit cause this:
+Only RK3568, whose standard PMAPMD is not wired up, enters the
+fallback.  Its VSMMD_PMA_ID registers reset to 0x0000, so the resulting
+xpcs->info.pma is 0 -- no quirk in pcs-xpcs.c matches it, so behavior
+on RK3568 is unchanged.  The wrong-register read introduced by the
+glue driver's fake PMAPMD mapping is gone, and the core now follows the
+DWC XPCS spec for PMA ID fallback.
 
- 1. xpcs_config_aneg_c37_sgmii() now clears DW_VR_MII_AN_INTR_STS and
-    sets BMCR_ANRESTART when phylink_start() configures the PCS.  If
-    the PHY's copper link was already up (e.g. from firmware), the
-    result of the last SGMII AN previously stayed in that register and
-    the XPCS reported link up.  Clearing it, and the PHY not sending a
-    new SGMII config word unless its copper link changes, leaves the
-    XPCS reporting link down until the cable is replugged.
+Even if some future integration has garbage in the VSMMD_PMA_ID
+registers and enters the fallback, the chance of that garbage colliding
+with one of the two PMA ID quirks in pcs-xpcs.c (WX_TXGBE_XPCS_PMA_10G_ID
+or MP_FBNIC_XPCS_PMA_100G_ID) is negligible.
 
- 2. xpcs_get_state_c37_sgmii() restarts AN on every poll that sees link
-    down with ANCMPLT latched.  phylink_resolve() calls pcs_get_state()
-    twice in a row when link is down, and a link-up result can land
-    between the read and the clear, so it can be cleared before it is
-    ever seen.
-
-Revert the commit now that the RK3568 clock issue is fixed at the root.
-The ANRESTART behaviour is actively harmful to other XPCS users and
-should not be applied unconditionally.
-
-Fixes: e42329945d16 ("net: pcs: xpcs: add ANRESTART support for SGMII link recovery")
-Reported-by: Florian Bezdeka <florian.bezdeka@siemens.com>
-Link: https://lore.kernel.org/all/DNRC2FBY4452.2BZXRJMCL6CTI@siemens.com/
+Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
 Signed-off-by: Coia Prant <coiaprant@gmail.com>
 ---
- drivers/net/pcs/pcs-xpcs.c | 35 ++++++-----------------------------
- 1 file changed, 6 insertions(+), 29 deletions(-)
+ drivers/net/pcs/pcs-xpcs-rk.c | 10 +++++-----
+ drivers/net/pcs/pcs-xpcs.c    | 22 +++++++++++++++++++++-
+ drivers/net/pcs/pcs-xpcs.h    |  7 +++++++
+ 3 files changed, 33 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/net/pcs/pcs-xpcs-rk.c b/drivers/net/pcs/pcs-xpcs-rk.c
+index e0057545329a..fe6aee5b6382 100644
+--- a/drivers/net/pcs/pcs-xpcs-rk.c
++++ b/drivers/net/pcs/pcs-xpcs-rk.c
+@@ -84,7 +84,7 @@ static int xpcs_rk_write_reg(struct dw_xpcs_rk *pxpcs, int dev, int reg, u16 val
+ #define ROCKCHIP_MMD_MII1	2
+ #define ROCKCHIP_MMD_MII2	3
+ #define ROCKCHIP_MMD_MII3	4
+-#define ROCKCHIP_MMD_PMAPMD	6
++#define ROCKCHIP_MMD_VEND1	6
+ #define ROCKCHIP_MMD_MII	7
+ 
+ static bool xpcs_rk_mdio_addr_validate(int addr)
+@@ -95,8 +95,8 @@ static bool xpcs_rk_mdio_addr_validate(int addr)
+ static int xpcs_rk_mdio_read_remapping(int addr, int dev)
+ {
+ 	switch (dev) {
+-	case MDIO_MMD_PMAPMD:
+-		return ROCKCHIP_MMD_PMAPMD;
++	case MDIO_MMD_VEND1:
++		return ROCKCHIP_MMD_VEND1;
+ 	case MDIO_MMD_VEND2:
+ 		break;
+ 	default:
+@@ -124,8 +124,8 @@ static int xpcs_rk_mdio_read_remapping(int addr, int dev)
+ static int xpcs_rk_mdio_write_remapping(int addr, int dev, int reg)
+ {
+ 	switch (dev) {
+-	case MDIO_MMD_PMAPMD:
+-		return ROCKCHIP_MMD_PMAPMD;
++	case MDIO_MMD_VEND1:
++		return ROCKCHIP_MMD_VEND1;
+ 	case MDIO_MMD_VEND2:
+ 		break;
+ 	default:
 diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
-index dfdbde37538d..a1f7817b571a 100644
+index a1f7817b571a..2e40d0fb3fe0 100644
 --- a/drivers/net/pcs/pcs-xpcs.c
 +++ b/drivers/net/pcs/pcs-xpcs.c
-@@ -765,9 +765,7 @@ static int xpcs_config_aneg_c37_sgmii(struct dw_xpcs *xpcs,
- 	 *    DW xPCS used with DW EQoS MAC is always MAC side SGMII.
- 	 * 4) VR_MII_DIG_CTRL1 Bit(9) [MAC_AUTO_SW] = 1b (Automatic
- 	 *    speed/duplex mode change by HW after SGMII AN complete)
--	 * 5) VR_MII_AN_INTR_STS = 0x0 (Clear CL37 AN complete status)
--	 * 6) VR_MII_MMD_CTRL Bit(12) [AN_ENABLE] = 1b (Enable SGMII AN)
--	 *    VR_MII_MMD_CTRL Bit(9) [AN_RESTART] = 1b (Restart SGMII AN)
-+	 * 5) VR_MII_MMD_CTRL Bit(12) [AN_ENABLE] = 1b (Enable SGMII AN)
- 	 *
- 	 * Note that VR_MII_MMD_CTRL is MII_BMCR.
- 	 *
-@@ -775,14 +773,7 @@ static int xpcs_config_aneg_c37_sgmii(struct dw_xpcs *xpcs,
- 	 *	 SR_MII_AN_ADV. MAC side SGMII receives AN Tx Config from
- 	 *	 PHY about the link state change after C28 AN is completed
- 	 *	 between PHY and Link Partner. There is also no need to
--	 *	 trigger AN restart for MAC-side SGMII on most devices.
--	 *
--	 * Note: While the DesignWare databook states that AN restart is
--	 *	 not needed for MAC side SGMII, some implementations (e.g.
--	 *	 Rockchip RK3568) exhibit a timing quirk when integrated with
--	 *	 phylink and do not restart AN automatically when the link
--	 *	 comes back up. An explicit AN restart is required on those
--	 *	 parts to recover the link after a disconnect.
-+	 *	 trigger AN restart for MAC-side SGMII.
- 	 */
- 	mdio_ctrl = xpcs_read(xpcs, MDIO_MMD_VEND2, MII_BMCR);
- 	if (mdio_ctrl < 0)
-@@ -829,14 +820,9 @@ static int xpcs_config_aneg_c37_sgmii(struct dw_xpcs *xpcs,
+@@ -1376,10 +1376,30 @@ static int xpcs_read_ids(struct dw_xpcs *xpcs)
  	if (ret < 0)
  		return ret;
  
--	/* Clear CL37 AN complete status */
--	ret = xpcs_write(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_INTR_STS, 0);
--	if (ret < 0)
--		return ret;
--
- 	if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED)
- 		ret = xpcs_write(xpcs, MDIO_MMD_VEND2, MII_BMCR,
--				 mdio_ctrl | BMCR_ANENABLE | BMCR_ANRESTART);
-+				 mdio_ctrl | BMCR_ANENABLE);
++	id |= ret;
++
++	/* If Device IDs are all zeros or ones, then PMA/PMD is not
++	 * implemented in the standard MMD.  Fall back to Vendor MMD 1,
++	 * which has the same PMA ID register layout.
++	 */
++	if (!id || id == 0xffffffff) {
++		ret = xpcs_read(xpcs, MDIO_MMD_VEND1, DW_SR_VSMMD_PMA_ID1);
++		if (ret < 0)
++			return ret;
++
++		id = ret << 16;
++
++		ret = xpcs_read(xpcs, MDIO_MMD_VEND1, DW_SR_VSMMD_PMA_ID2);
++		if (ret < 0)
++			return ret;
++
++		id |= ret;
++	}
++
+ 	/* For now we only record the OUI for the PMAPMD, we may want to
+ 	 * add the model number at some point in the future.
+ 	 */
+-	id |= ret & MDIO_DEVID2_OUI;
++	id &= DW_PMA_ID_OUI;
  
- 	return ret;
- }
-@@ -1111,18 +1097,9 @@ static int xpcs_get_state_c37_sgmii(struct dw_xpcs *xpcs,
- 		return 0;
- 	}
+ 	/* Set the PMA ID if it hasn't been pre-initialized */
+ 	if (xpcs->info.pma == DW_XPCS_PMA_ID_NATIVE)
+diff --git a/drivers/net/pcs/pcs-xpcs.h b/drivers/net/pcs/pcs-xpcs.h
+index 929fa238445e..36351c0ea9c6 100644
+--- a/drivers/net/pcs/pcs-xpcs.h
++++ b/drivers/net/pcs/pcs-xpcs.h
+@@ -24,6 +24,13 @@
+ #define DW_PSEQ_ST			GENMASK(4, 2)
+ #define DW_PSEQ_ST_GOOD			FIELD_PREP(GENMASK(4, 2), 0x4)
  
--	if (state->an_complete) {
--		/* Clear AN complete status or interrupt */
--		ret = xpcs_write(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_INTR_STS, 0);
--		if (ret < 0)
--			return ret;
--
--		/* Initiate the next round of AN */
--		ret = xpcs_modify(xpcs, MDIO_MMD_VEND2, MII_BMCR, BMCR_ANRESTART,
--				  BMCR_ANRESTART);
--		if (ret < 0)
--			return ret;
--	}
-+	/* Clear AN complete status or interrupt */
-+	if (state->an_complete)
-+		xpcs_write(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_INTR_STS, 0);
- 
- 	return 0;
- }
++/* SR_VSMMD */
++#define DW_SR_VSMMD_PMA_ID1		MDIO_CTRL1
++#define DW_SR_VSMMD_PMA_ID2		MDIO_STAT1
++
++/* PMA Identifier */
++#define DW_PMA_ID_OUI			0xfffffc00	/* OUI Portion of PMA ID */
++
+ /* SR_MII */
+ #define DW_USXGMII_FULL			BIT(8)
+ #define DW_USXGMII_SS_MASK		(BIT(13) | BIT(6) | BIT(5))
 -- 
 2.47.3
 
