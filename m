@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798281002;
-	b=DxzcRaFqrFbVioUYCAsAMvBDBsZT63ZgWlAJWPuUHXNQgqranziBYaR6bHvFsJB9iHqz
-	 BZg1EVWMcx91ZNfBQ7QykH5fp5XwjNydaygbvX8Jh4EcnTqnMmAqSgeVTtz9FP+ciSIRK
-	 z0UBgxmZoHYaxN1+nnWa5p8Rz3TCZP+kbFtD2380mTaE+SIbNOWdmCFbf5wL6y7wJ1jZ/
-	 KJKBg/i+PGsRdIA8dduSRkLhCprgBJ2NGyHVjZ5d6ESTTIeuGc2OY8Tpfq9yRhgh1mvEI
-	 M6mW0/6Cyt91xa2mHaxp2tAdIA0s44HNAFvbldN0KWGKIUYnRe8gBjHme7R9PXmAQkw==
+	t=1798281198;
+	b=DM+l2og0//1OGMWO55YqGbBgN5OzZrbLzqiHb3XxYdvMn7oB6fnVy7PWOmXebNqdBNqu
+	 6LgDysJMPv2Upw5bGmrSBKGzx3ca6yc/liXW1RyNfZXxzHM1a8xQF33PImDeKx5I+OIBk
+	 g8Kx3X4LvOWOy5nnC9n502/0G5V1Frr/Bm1llSSUJsR0mP/24bccg/F0CE22Qq06zSVTP
+	 3VvdRh1fUt6v9p6a7Lb9gt13puGu/PhD9cOIrZqa+f8zKbsDUocUaPpjpwdTmlgr/d0Mg
+	 t/QjdkagVSkdS4YXcLY0UrjCFE0Ex45dKPDpGLh2PQ1tylNnfCimHmO6+DImg2fpdDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798281002;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ncGk7OqH0TokN5EomyWA5S1NE4yiGThaA9ST4GH0CX0=;
-	b=oofNduTbjrJagnglhkPD+R4hsccbqT0JI3Kqg5FRJ5APTgTUxPEK0Cu3Yk6FtXkfCgiU
-	 seTRyLNfrCkdfDE5nGeXrud1dCe2mvSB2PrgDrDBiaNsOw/j34GoRRIF7ONHCZoCl8YHV
-	 lI5qW7TzgpcMFH6YFJmBPy6uBRdfbgseC9LS24ikqUI4UCXbKoefYu4q/bp3WveY4IzkI
-	 Tc4oy8VYkMZwa7mP3XwRWZZAJN/gXT+mkmyN4aKQNWZ+CO1yswmoNc3ZxSq1eOUZ+SlVA
-	 D9MFdqbqCsO1/rhieDA32TNpqiEoJo0D262A6zHy+oNhj4AFLvFVsc/3Q6JgqrFcYKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798281198;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zOZaKJNtzpAKRcvH30im9o5kpRZTsfm1tUzWzQDnB2k=;
+	b=zhZJPgWjSPBwRRTwGAi1+gl27lOh/AIwgaNd6TrcesYY2aRsTi5Y5iyNnsAtIbKdOgkt
+	 VYKYWSXYyHy4lxX46r7z6oUjj3NWo+amsXzPRcYnFf4TL4LuDSzxrzrsGiliMJHqcIT/5
+	 h/53D3GvtqMgSZ8l83bwDEj+VOFK589okEGlJJ7qthpMQmXWitppPCmlXyCIQzJtjjNuN
+	 aCTfP3pSEbuf9gA24oGwQC/6mqyl2E9BcYeSK5Az7caz43oIvZcyeOQjzDllrffTqlid1
+	 YFuqey+RyBVsppog6Cr2OHj2d3zHVpLH3Vmt2NBK7TBysRoWZDUc0nAj13tHjxBizOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEMOAFvj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUbWjhNu;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B99606A31A;
-	Sat, 26 Dec 2026 10:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF26606A31F
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 10:33:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF26606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEMOAFvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68CCF1F000DA;
-	Sat, 26 Dec 2026 10:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798281002;
-	bh=ncGk7OqH0TokN5EomyWA5S1NE4yiGThaA9ST4GH0CX0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YEMOAFvjXE2jKWE7DhmVGoZ8H3Sc1N35CbUNf1qTi7Z0RbFzG+lDlGVwYEgM7aFny
-	 VKXfHNCM3t8OMvVGpc/T4p5rqCkHCNsvICcmjWwGasUyDcgR8JrEjFNQfVE1QW44s+
-	 kofIHhn+YYSRGuZF+6xwj7pjvSzn7Lqx5WSz+lDkZLFR84gN+6cCa1qfQzBGok252s
-	 oQDvAaHZk4aJMoh7iNyz0gecT7fLkqIyYN9fzluMrF1ygHazQ0NBXaBovz8y8jyhU3
-	 t228y7mrR9H+/inTPdi75Iy0tfHSfSxD2Ubr3LGvbnRwxy84n7a2iIbT7/6Tnaf/h8
-	 vCTrbOL9qDp0A==
-Date: Sat, 26 Dec 2026 11:29:58 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUbWjhNu
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38d1f92f073so1384780eec.1
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 02:33:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798281197; x=1798885997; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zOZaKJNtzpAKRcvH30im9o5kpRZTsfm1tUzWzQDnB2k=;
+        b=ZUbWjhNuK/eUPNVmPjuJE2eut6ejMOo0hGoc1DpmfjMWtmGr3tmcmq4Yr0vrDcBqDQ
+         v9nr0blTknWebQPLkm0bop/S/lXVIEKGgdNuS19HpPMKr1ptuM4F79CFqDJIo4cVQGsx
+         SlJIX2k68JjC0CeUi/faI5CVjRpJuKZ7VhwZq6ZhNbAg1Jum7IajBXPwCJyZu/8x5L1H
+         Nqa4uBlNnNxPPbWjpJS9VzNRnBNajXXXHj6LdGuexEeTJmwqy9pHz+udztiSxBVTp1zr
+         vl70MP9CGIHkfrRYD5JoIw6zpX1VGXx56Y+Y/kqQusdUnCCZs4WQ1hoBacTb/T9ax2st
+         2+Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798281197; x=1798885997;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zOZaKJNtzpAKRcvH30im9o5kpRZTsfm1tUzWzQDnB2k=;
+        b=RYidx3+AnKyIYtGViCm//yjgZI2QDYWLuvFpTb7DUgijK79YKeBc1E0sOj92pdzI57
+         GdZ7gFc9nzasROXuGZpS+tOryodeILOnjy/YSfFWpgZ1des9RizuQiOsUuHQMWakwGJG
+         jveIhn+pFEtUovUfIbkgFq3Umabh8wrtuuIluXPH6o4hSEyKM2P+XeOezBBgL9Qpr2tR
+         k83hSTwPGVLxmstf+muMx1RtNuuUFo0cwkbKjaEosRNB7ESqzWUWE8O/guiuOoWGnn6T
+         YpgWJB00OKk2O9AqphDd4Hlp1IFFztLqhS+6NWPZqvAmR5GfQtEB+4db0qcAtsclMkd0
+         U/Tw==
+X-Forwarded-Encrypted: i=1; AL+hErHQ00gdH1IfYZi1IXIA93N+vjylVHHAtVmpbvOh2ntUXWBRrMDjz0T17WSlrE+6Y26TGbsb5vo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCBQXU9OwB6ulmmXr5hfj9eMNS4UaEakqTnuOZ20vge+ZP5w/2
+	GrtNC6eoILEtblqeaVtvj3UGgzP9/7ZOdqOWlsA37pruWjlimDPEV1DM
+X-Gm-Gg: AZFdTZcDzvYq3zoxHbb2AnXD439A9zw2/UwejuebyjVD1h4KBc2icqkC0eBba2+8H22
+	G3UwrGh4Qo7HihOQZpAG/ssH9qpv6Mklx9ZhLql0REvatZDdYtkFHveIljrwX6uvaLTv0J8OMqE
+	GkwxFIrv3eU7YmDVP720LpekwhOxP1ODW8fwGCPWPBWii9SokrH6urruwy4qrabu3nLVSp6eoar
+	ubD0q6Ec2fRAIkbPUUaUIx80wnq2V+C4PiYdVby/8MRnb6Y4zEegQd0aONJF7GTEgggphLm7qqj
+	/YmXrzQYx9iVgX7vtxOhBfUZ0QsPSQ0f7EUfBSmnuP780a3EWKD8eeXSd2dmiGIHuCYHlFISieE
+	pwFF4ybQ5fSJDuYDOTDcZyJJs9//aY2HaDu4z26U9qioXDM177KBeaEyPR5e3qG84ZVzAHOW98j
+	3Yvx6VKt9aZcPDmZ3BdJ5yDYIjlzmcsxNggOrVakDjHQvH2PHFAuzjWlh2HjhwENsapEQIu+Q+A
+	XuCPnDUIkR0IIAlTucvoiA7U9Nrdr+AxTlSexGq6uXBoYsCZ/iI3CQyqZfP0BgcCHEEmxC0KOvn
+	qT60iea44kIWVc2mq9I46VuuRvojD1jaPJEZOLOR6UqHX2aZmackJZAzVCi6sjKolELUjed8DYa
+	UdLm8LQNsuTW/kyFUFoG1tPM=
+X-Received: by 2002:a05:7300:f409:b0:38b:7ca7:3a33 with SMTP id 5a478bee46e88-38b7ca7480emr14047833eec.14.1798281196602;
+        Sat, 26 Dec 2026 02:33:16 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm16635255eec.9.2026.12.26.02.33.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 02:33:16 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
-Message-ID: <ay-XJTb4RemM6ZyM@lore-qca>
-References: <20261225025717.103336-1-yyh94306@gmail.com>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: linux-afs@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+c09f7e87f6209a56@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net RESEND] rxrpc: rxgk: Initialize challenge control message
+Date: Sat, 26 Dec 2026 02:23:05 -0800
+Message-ID: <20261226102304.261699-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,152 +106,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="GZjdeNj6CUxgZFVX"
-Content-Disposition: inline
-In-Reply-To: <20261225025717.103336-1-yyh94306@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---GZjdeNj6CUxgZFVX
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+rxgk_challenge_to_recvmsg() copies the complete rxgk_challenge structure
+into an RXRPC_CHALLENGED control message.  The pad member of the embedded
+rxrpc_challenge is not assigned, so the copy can disclose one byte of
+kernel stack memory to userspace.
 
-> airoha_ppe_set_xmit_frame_size() aggregates the maximum MTU across all
-> running net_devices attached to a GDM port and writes the result only
-> to the calling device's REG_PPE_MTU(ppe_id, index). When a single GDM
-> port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
-> devices use PPE0 while WAN devices use PPE1, so aggregating across all
-> port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa), and
-> a WAN/LAN role swap (via airoha_enable_qos_for_gdm34() /
-> airoha_disable_qos_for_gdm34()) leaves the vacated PPE instance stale.
->=20
-> Snapshot airoha_ppe_is_enabled(eth, 1) once, track the maximum running
-> MTU per mapped PPE instance across port->devs[], and update every
-> enabled PPE instance's MTU register for that port. When PPE1 is
-> disabled, all running devices still map to and update PPE0 together.
->=20
-> Spotted by code inspection while auditing Airoha AN7581 PPE offload;
-> compile-tested against net with aarch64 GCC 15.3.0 -Werror and
-> hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
-> 6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
-> updates, confirming both PPE0 and PPE1 registers stay initialized and
-> isolated.
->=20
-> Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+Initialize the whole structure before filling its meaningful fields so
+that the reserved byte is always zero.
 
-I think the fundamental issue here is FP_EGRESS_MTU_MASK() subfield is used=
- to
-configure egress maximum transmission size while airoha_is_lan_gdm_dev() re=
-fers
-to ingress configuration. What about the following patch instead? Please no=
-te I
-have not tested it ;)
+Cc: stable@vger.kernel.org
+Fixes: 9d1d2b59341f ("rxrpc: rxgk: Implement the yfs-rxgk security class (GSSAPI)")
+Reported-by: <co+c09f7e87f6209a56@bugs.sh>
+Assisted-by: LLM
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+---
+Resending rebased onto latest net/main with Simon's Reviewed-by collected
+(no code changes). Originally posted in Sep 2026 and currently sitting in
+awaiting-upstream:
+https://lore.kernel.org/r/20260918145705.1511737-3-bestswngs@gmail.com
 
-Regards,
-Lorenzo
+ net/rxrpc/rxgk.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/etherne=
-t/airoha/airoha_ppe.c
-index e1f7a90ec560..8b53d72da772 100644
---- a/drivers/net/ethernet/airoha/airoha_ppe.c
-+++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -104,7 +104,7 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_d=
-ev *dev)
+diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
+index 77a67ace1d24..799772b0d847 100644
+--- a/net/rxrpc/rxgk.c
++++ b/net/rxrpc/rxgk.c
+@@ -756,7 +756,7 @@ static int rxgk_challenge_to_recvmsg(struct rxrpc_connection *conn,
+ 				     struct sk_buff *challenge,
+ 				     struct msghdr *msg)
  {
- 	struct airoha_gdm_port *port =3D dev->port;
- 	struct airoha_eth *eth =3D dev->eth;
--	int i, ppe_id, index;
-+	int i, index;
- 	u32 len =3D 0;
-=20
- 	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
-@@ -120,11 +120,15 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm=
-_dev *dev)
- 	}
- 	len +=3D VLAN_ETH_HLEN;
-=20
--	ppe_id =3D !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
-+	/* The PPE egress MTU is configured per destination port and the PPE
-+	 * instance processing the flow depends on the ingress port, so
-+	 * configure the same value on all the available PPE instances.
-+	 */
- 	index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
--	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
--		      FP_EGRESS_MTU_MASK(index),
--		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
-+	for (i =3D 0; i < eth->soc->num_ppe; i++)
-+		airoha_fe_rmw(eth, REG_PPE_MTU(i, index),
-+			      FP_EGRESS_MTU_MASK(index),
-+			      __field_prep(FP_EGRESS_MTU_MASK(index), len));
- }
-=20
- static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
+-	struct rxgk_challenge chall;
++	struct rxgk_challenge chall = {};
+ 
+ 	chall.base.service_id		= conn->service_id;
+ 	chall.base.security_index	= conn->security_ix;
 
-> ---
->  drivers/net/ethernet/airoha/airoha_ppe.c | 24 ++++++++++++++----------
->  1 file changed, 14 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
-net/airoha/airoha_ppe.c
-> index e1f7a90..f055df7 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -104,8 +104,10 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gd=
-m_dev *dev)
->  {
->  	struct airoha_gdm_port *port =3D dev->port;
->  	struct airoha_eth *eth =3D dev->eth;
-> -	int i, ppe_id, index;
-> -	u32 len =3D 0;
-> +	bool ppe1_en =3D airoha_ppe_is_enabled(eth, 1);
-> +	int index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
-> +	u32 len[2] =3D {};
-> +	int i, ppe_id;
-> =20
->  	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
->  		struct airoha_gdm_dev *d =3D port->devs[i];
-> @@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_g=
-dm_dev *dev)
->  			continue;
-> =20
->  		netdev =3D netdev_from_priv(d);
-> -		if (netif_running(netdev))
-> -			len =3D max_t(u32, len, netdev->mtu);
-> +		if (!netif_running(netdev))
-> +			continue;
-> +
-> +		ppe_id =3D !airoha_is_lan_gdm_dev(d) && ppe1_en;
-> +		len[ppe_id] =3D max_t(u32, len[ppe_id], netdev->mtu);
->  	}
-> -	len +=3D VLAN_ETH_HLEN;
-> =20
-> -	ppe_id =3D !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
-> -	index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
-> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
-> -		      FP_EGRESS_MTU_MASK(index),
-> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
-> +	for (ppe_id =3D 0; ppe_id <=3D ppe1_en; ppe_id++)
-> +		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
-> +			      FP_EGRESS_MTU_MASK(index),
-> +			      __field_prep(FP_EGRESS_MTU_MASK(index),
-> +					   len[ppe_id] + VLAN_ETH_HLEN));
->  }
-> =20
->  static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
-> --=20
-> 2.43.0
->=20
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+-- 
+2.56.1
 
---GZjdeNj6CUxgZFVX
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay+XJQAKCRA6cBh0uS2t
-rOpsAQCqudICBhNyMP2Cb1MXG65Wrwcxc5P6PhM6piTC9eeDlwEA1VkTLQEXYKSb
-3Ww6sxHlFoNGuL7RY/8Y3YZt0DlLpww=
-=+Z/Q
------END PGP SIGNATURE-----
-
---GZjdeNj6CUxgZFVX--
