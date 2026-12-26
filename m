@@ -1,99 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798301727;
-	b=syMs+KJaRmzrt3YqPpUpNZLZSnTa/3NzLaOP82hnsUFBwskMfjcJxvsywl3tnFq1rncb
-	 KHaeT1SWS4D6az+UKbpXDGWs8Y/bGIRomj8BAk+z6kB/YpIAdAzz6FPDX/24MPlLdZc0k
-	 2P3gD+BEqp82TZeLkJJymGBzH/iO4FuBnyHEO41uQzkjyIyK1q0d2omx7tpelHtK8e71u
-	 rx2ecfwvHYjMFd0S4ykO7R/TvG7D+y8iyjUzCFDL5ljUWblOozkRd06+vsDoLNAbvMpO2
-	 IhhoG385U2LZJUPXFAoPphp2vDZlp6eijpJn8tmm8x77CJksCtqf+mfJdZnmrGXuAdw==
+	t=1798302196;
+	b=ykJXM5tWF0jd97HiDwpBBRaE5oZW/srIHO2qDW9/AYJimMZGMpYwbxQjeMYyq+TdRYUG
+	 92X5TMQtbaxF/xXFWXcAR8SQFQ8EUJLuZc6qts23+vCMhU27+Ntt2PdLFXjGBeN2MA0O9
+	 N+YportTQ9KNJhJX5i6ZTU43fWouB1VVb1AN6MutlHGEIy72k0SnIc+qScmmGI9k7WIfW
+	 Rul2jzSkO9ocSpBZktk3AIltI11tZgoWNyd39hscq0HDLxZPG41Rv6JfVNumJNMBiAqHm
+	 f+Ze3eJjijQ2Mwv6POBsoqdXygTMWx0IM6si5lN9IOttz6o+Wv8+AWGvwk2BgxOvZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798301727;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=BfOE20Ul9fpw4V8pQ2EiDZ1HJnUezPV735rynTugaZg=;
-	b=cJLJMut6WZwT2TmpCyLnSL3QIsjhGumPAa5DfWGFbP7LpQLrKGWQtLFLYJzjO1UWJbKN
-	 WHvp+cYuJzP08DoCz9ECkXNbaQHxXw8Pzr61Z795RD08hpdJHP+BH9kNgr0CpPGWI7QhK
-	 si4ToB+GTmtsnKri16Dzesme62F8cDbgKBjaqJF6bbpK1O+6DyokIi7XU7y74CqfK0MUW
-	 fUuGImHE/xncityjF8Q8EYDGKCK3LO+7Olgeozpb1L13jO7BfxjECWwXnVhx8Y08WwlYj
-	 zYOoij+qBTQdaOmsUJH0hS5dnbyvzd8uVmZvd8P1e+hz6u9scJ81nVuV2UVkuXhqqiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302196;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=PAL6nKYZF9EdAmvg5CO57jzMLlRLPBTD1X9rxBwfTWY=;
+	b=S+ux1fYEETZinFoCINZJUWvVaqL2ru2HChgH6DW1PMlzhqbrhQ3NDprkJdlJIURI+k3H
+	 4Ktb++wF06571FwlIOMyqdyszoyYGL1t67GogCCP5f4K4LnE+CBT0hMIcdpzyIp6Gl+Xs
+	 YOXg2GDqBDSfw+1iWsov3GbjCY/zZ4kQTKR67EYNFMvNuiQjawAMpLQmtMRSNfmwSugJ7
+	 rkREGwQ5Gbt3mVue7PZhhUVnPMOuOSvkRBxvhIN9ZShF7wqxkPCZ+kBpPf8I8ornttLzh
+	 A07h+60bjlQ7fQAzu+9LZtNW+siQRgOuwaPovSmZKTKHHsQi+JJjfbPtGIjxtizeVxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="JmUpw/3r";
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNjQMNyI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18302606A31F
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 16:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18302606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BA2606A31A;
+	Sat, 26 Dec 2026 16:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JmUpw/3r
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3bbfd658606so1943619a91.0
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 08:15:26 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798301726; x=1798906526;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BfOE20Ul9fpw4V8pQ2EiDZ1HJnUezPV735rynTugaZg=;
-        b=Kzzt7botIuIiX2rekXi7FgKZ5NiWPkAlDIDRRmc0k16uOmWR0TROaEqkkaTypio/EP
-         VPwuYsDZyTPRkMSarxjflDRPsHjy05Cdm5aAX/ELhM6Igk4hmi5PdvjbQ5LxDhycZx+u
-         mgk051VKG7k3cHt0REPb+28MzHZGaUYDeRKb3KJu7FyYfqP0/1Qbud0Gs9xPnAvsl61W
-         uI9SvP7eDiEA2PIZzGa0z2bMnxBHV180ib6YYnxUhOO1z2v13dzgIGOuM5HD5Sv72ptt
-         F33jdw6wu/rFKnc3uALxVNmCAiuhuaYXVi2ZLt7w3FhD3wdU5HbNB3RaxwPnbLVGF6V8
-         SlRA==
-X-Gm-Message-State: AB4q+uEouxJ1TB7mXODj7MOWv1YvVsQ49EB+AGLdSrrbbqPDcpK6Fqt1
-	ilJFITicosvaSRc8Bfl/c9rGgM9MQh03CUfbYnFP2hLQfj3B1MvtEUaHUv1Wwyt3szc6OnPVQ4B
-	23SZ4ZfT5wFEtUlCKGg8cDzdOPvvTQMGGugjTanugJ33JzLsgBJtqy789eBVL8AGD7+0L96IW+A
-	UiZl8kTHR51hIZDhZXMSHE52lGDofatenNs8/zzfULTjPLuEb3C+84ROGfNjUYzwfwu8G9nwSQT
-	D2uC0ZEN0X5PiH1
-X-Gm-Gg: AZFdTZftKuKtQa7KkRo4WQ7BonEY919/D0qGNqWNCXBvsTTlbbdU9LOrmiJboCYwr5W
-	Y1TwyQyIT2AYPClKBJ0PmdSPo4Mkae9CnAphhmMxMvr2IT+T4fQygPW5QKM3oGf7vGRv7NM+JEz
-	JbBrlpf2Qm6NH8auYaxQ7UMG2i4PTcgqsnCdKBHPWMCwQkP/HqzpekySGQUFJp3xdLMRj8+gk2h
-	vJBw7yQCB4URcm5SeDbutZvwCGlCYq1axYtkUM4w0NY9bjdDSEaXFQlCIhR4JwQZlm4MO2QGYif
-	WjMdh45VB/7MZ2oF5Q/0ASLzLnWcDOw3DleMLd2fvb+SAjJLO213370/6FM2LaWzOJxKdGvgLcH
-	eXgO97N6vglu91EWGnym/iqzIMEoHu4UfdpCUs/zXaPpF73YwhQ8TywvSaqBqcMaVegxJmH/xHv
-	swbzTuNwkHTYiFM1hT/cfz2a6dop6D0aea1xQ2UOrcAH/BLMf6pcI=
-X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr11875061a91.67.1798301726446;
-        Sat, 26 Dec 2026 08:15:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc60b81e4esm1208937a91.3.2026.12.26.08.15.26
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 26 Dec 2026 08:15:26 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aad61c18cso14681885eec.0
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 08:15:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798301724; x=1798906524; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BfOE20Ul9fpw4V8pQ2EiDZ1HJnUezPV735rynTugaZg=;
-        b=JmUpw/3rucANIgusXKl8C682c5W8WqqOwQSG6pCE6xhI9hYse7Z8fGHflU2Gujdm4V
-         YQDK0BsTvlhFyqByAFIFIZVK9urJopWk1X1ZSOaeNaBQP5rRVOt8ZiWgZuqEk8hhD/0j
-         zZAxwvZfOl7bmI1r64ntsU6YxuolFJU2dMFJw=
-X-Received: by 2002:a05:7300:f691:b0:36a:1709:458 with SMTP id 5a478bee46e88-38b27aa842cmr22747770eec.27.1798301724530;
-        Sat, 26 Dec 2026 08:15:24 -0800 (PST)
-X-Received: by 2002:a05:7300:f691:b0:36a:1709:458 with SMTP id 5a478bee46e88-38b27aa842cmr22747740eec.27.1798301723853;
-        Sat, 26 Dec 2026 08:15:23 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm6478600eec.17.2026.12.26.08.15.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 08:15:23 -0800 (PST)
-Message-ID: <1e047168-d8b8-4e42-b180-dd527cceeca1@broadcom.com>
-Date: Sat, 26 Dec 2026 08:15:21 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNjQMNyI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68E41F000DA;
+	Sat, 26 Dec 2026 16:23:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798302196;
+	bh=PAL6nKYZF9EdAmvg5CO57jzMLlRLPBTD1X9rxBwfTWY=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=QNjQMNyI0O0TixpB6Amuqs3Hw/A/iN2/z/zQJqcKBsWRr7AlWTdmC2TvGzQCmQBqU
+	 K2HH/H7LEG+S5mDoiUTJ5Hgi8D0ZZFjTmmM5TgEKAc9KM1jQyuZreqxG7pZ9QLGxtr
+	 0NTulUDfnQgGbmXfJxtukYHKZkz8KsBYtG2D4uyjm/dpRED6Yf/xRfTmOnNrsZNI1w
+	 a2lFhCSRScldMRf6N46NDRUQ4O9IEf3dta03o3ZguJqmdha3kSqWcv9XFOW9zK9/7P
+	 vYUdqAz4j0YkQMwRLH6JGSPzyFtgmrFsRi9rkuLmxjsEkcvxFNlnvCBF6pTwD11RjT
+	 WsYqSKJ5OFzbw==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 3D62FF40066;
+	Sat, 26 Dec 2026 11:23:15 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Sat, 26 Dec 2026 11:23:15 -0500
+X-ME-Sender: <xms:8-kva8DnMDUcyKwEmHIgFCLphSmLfnWg8z2xC2VXR6qH23X0Rg52MA>
+    <xme:8-kva5UAmJYAUuXJd_X-IwSQAuAOyDwNUSwsTiQ-AXMX4L7nWhmAba92J9ajkQhKr
+    g4ZInz6S9IYsafD_dSarAb-sfLh3Zg2xkmldO7E2T4Wc9ca8CHvANFi>
+X-ME-Proxy-Cause: dmFkZTGL5vOiDdEkfyjsUokBL1F7b7XK2Vli95mV2LZja2+oAyscAPQWpn8mXT8BakyRHh
+    HkNe6YoojbbNTWMtPPWRF58aERle04WuhbU/pcC7bOTbJlpPrfjVqqdI6s9zOLn9qg8si6
+    gT40lSd080Y7lFvI8imI867ZasgrprYwhx9qvFkBpzRo99qDwwIK/vShNmdDABTRy1SkYq
+    MVWjDV3FGar2R2NKeno2xAoavU/hTK9f/3NRD5dCu9f6UWC5/4x9hhzGBRAR7gam7D0SS0
+    OLdAjq80+J9lUdl4K9rVlnY2BYl+NFiHA1QrT4UpWObTFHImRNBcHwcaV7QSOSjVP9dul0
+    ZpiXCDtELH9ncxAylN7yIgCrq3sc3EeeaEbgF4yMeY7tHWRtJyhARuFtTYTeN0C2bYfuPM
+    q9zuXFzK1yiz08x5TNQpZb6r8X2RFilnyPwwNaq16KeV+aRYwj5N+BcgZaKD9LT/4Fut/J
+    2oLMuO+7gL2V0pU3+/rSnC//VDHRp6lbPQF1FiqaG9/8ZJXyB9DvPNGaJsc+H+MHA8Jxee
+    ggT4Fl0kcwYJkdYs18nDembncnw8xcAW6XLp3K7N5u2ubIfIQ5e3Yt7gZWutD5CeDJa/88
+    gDAabriNYLo7Lk1TYNBUVv2jT2MWBu+4uVJr8cj/2aCNcSR7uMV3Z95w6AsQ
+X-ME-Proxy: <xmx:8-kva_kjTvv_XUCPEnFoBjQ0IGO2j146-O8jrSfKBqlXYyudctxRjQ>
+    <xmx:8-kva7AXlQ6ftCiu87pMJUwb4vL5sBPYt3aF3DtJrMlPeomWZD9NiA>
+    <xmx:8-kvaxP4fShg0qQvrVeES-b6XFAahhEQ0ala6CwrEv0NnyjP3AF0rA>
+    <xmx:8-kvayM4gPjLhNcn_EizEnljIulJdG4lFJ6SbM1oQLS6I1XCD1rjrg>
+    <xmx:8-kva5mcmRKzlVSOgU908kYe4m3qaqqkp8saKP4wNyH9WxbhPsORMioD>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1767A78102A; Sat, 26 Dec 2026 11:23:15 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,75 +77,112 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: dsa: bcm_sf2: enable assisted learning on the
- CPU port
-To: Kordian Chmielewski <kudzo51@gmail.com>,
- Jonas Gorski <jonas.gorski@gmail.com>
-Cc: netdev@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>,
- linux-kernel@vger.kernel.org
-References: <CAOiHx=mqK0O3POsw+Ku4LMmz4zLM8QcaQjbMc65Pw-VU7dBiUg@mail.gmail.com>
- <20261225153248.982772-1-kudzo51@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261225153248.982772-1-kudzo51@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: Ayh-ZYVvGgxw
+Date: Sat, 26 Dec 2026 11:22:54 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: OpenSec <security@opensec.in>, netdev@vger.kernel.org
+Cc: kernel-tls-handshake@lists.linux.dev, davem@davemloft.net,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
+ "Simon Horman" <horms@kernel.org>, stable@vger.kernel.org
+Message-Id: <b202ed29-4507-4a20-aec6-13415c189be9@app.fastmail.com>
+In-Reply-To: <20261224182148.3562938-2-security@opensec.in>
+References: <20261224182148.3562938-2-security@opensec.in>
+Subject: Re: [PATCH net] net/handshake: keep a copy of the peer name in the request
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
 
 
-On 12/25/2026 7:32 AM, Kordian Chmielewski wrote:
->> Since learning is controlled by common b53 code, shouldn't this be set
->> globally/unconditionally by the common init code instead of requiring
->> both b53 and bcm_sf2 to set it? AFAIU only one fix should be needed.
+On Thu, Dec 24, 2026, at 1:21 PM, Kushal Khemka (OpenSec) wrote:
+> A handshake request stores only a pointer to the peer name of its
+> caller. For an NFS mount with xprtsec=tls, SUNRPC owns that name and
+> frees it when the handshake times out after 10 seconds.
+>
+> If the agent sends ACCEPT right at the timeout, tls_handshake_accept()
+> can still be building its reply and read the name after it was freed.
+>
+> Keep a copy of the name in the request, and free it in a new hp_destroy
+> callback. handshake_req_submit() has early error paths that free the
+> request directly, so call hp_destroy there as well.
+>
+> Reproducing this required a modified kernel. With a 2 second msleep()
+> before the name is copied into the reply, and an agent that waits 9.3
+> seconds before it sends ACCEPT, KASAN reports:
+>
+>   BUG: KASAN: slab-use-after-free in strlen+0x85/0xa0
+>   Read of size 1
+>    strlen
+>    tls_handshake_accept
+>    handshake_nl_accept_doit
+>
+> It was not triggered on an unmodified kernel.
+>
+> With this patch and the same delay, KASAN reports nothing and the agent
+> gets the correct name. The handshake KUnit tests pass, and a normal
+> mount with xprtsec=tls and tlshd works.
+>
+> Fixes: 26fb5480a27d ("net/handshake: Enable the SNI extension to work properly")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kushal Khemka (OpenSec) <security@opensec.in>
+> ---
+>  net/handshake/request.c | 18 +++++++++++-------
+>  net/handshake/tlshd.c   | 42 +++++++++++++++++++++++++++++++++--------
+>  2 files changed, 45 insertions(+), 15 deletions(-)
+>
+> diff --git a/net/handshake/request.c b/net/handshake/request.c
+> index ff739ee81cb8..ce487fde9c4d 100644
+> --- a/net/handshake/request.c
+> +++ b/net/handshake/request.c
+> @@ -255,16 +255,14 @@ int handshake_req_submit(struct socket *sock, 
+> struct handshake_req *req,
+>  	struct net *net;
+>  	int ret;
 > 
-> Yes, you are right. bcm_sf2 gets its dsa_switch from b53_switch_alloc()
-> too, so one line there covers both drivers, and bcm_sf2.c can stay as it
-> is.
+> -	if (!sock || !req || !sock->file) {
+> -		kfree(req);
+> +	if (!req)
+>  		return -EINVAL;
+> -	}
+> +	if (!sock || !sock->file)
+> +		goto out_free;
 > 
-> Florian, you wanted to send the b53 part yourself. I can send a v2 that
-> sets the flag in b53_switch_alloc(), or you can take it from here,
-> whichever you prefer. I would drop your Reviewed-by from v2, because it
-> would be a different patch.
+>  	req->hr_sk = sock->sk;
+> -	if (!req->hr_sk) {
+> -		kfree(req);
+> -		return -EINVAL;
+> -	}
+> +	if (!req->hr_sk)
+> +		goto out_free;
+> 
+>  	/*
+>  	 * Pin sock->file for the lifetime of the request so the
+> @@ -318,6 +316,12 @@ int handshake_req_submit(struct socket *sock, 
+> struct handshake_req *req,
+>  		handshake_req_destroy(req);
+>  	}
+>  	return ret;
+> +
+> +out_free:
+> +	if (req->hr_proto->hp_destroy)
+> +		req->hr_proto->hp_destroy(req);
+> +	kfree(req);
+> +	return -EINVAL;
+>  }
+>  EXPORT_SYMBOL(handshake_req_submit);
+> 
 
-Please go ahead and send a v2 for b53, thanks!
+This new out_free block appears to open-code
+handshake_req_destroy(). The existing out_err path already
+calls that helper on unhashed requests, so out_free could call
+it too, perhaps?
+
+Documentation/networking/tls-handshake.rst does not mention who
+owns ta_peername. This patch should add a sentence that states
+the API copies the string.
+
+Reviewed-by: Chuck Lever <cel@kernel.org>
+
+
 -- 
-Florian
-
+Chuck Lever
