@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798295658;
-	b=fkqlQpl8kxFifmOwHNXfZTQs2yT/qjlP3pkwDrGu8rHEe/XPs74BI0Gk+gEX3BOuQ/eo
-	 J5KTBqPTm3HSrsIKv7nUk32iLkPzwKdQAk21k3mA84JAy+sfTP+vEoXL0a6lYGyQo0OzI
-	 Lr7hy8iwNydAOd177oYMOoasqzcm8+bL5at8FwHxggvLXq0jXAorpDWMmnN75A7kPovy5
-	 cSlGh/19HAUPU2GXeo7vSQOAHb1qv3y30dUMdnaGJBEZ6iFr7HP4EhKSynguh0Fwxc3Rc
-	 A+hasTwBI7VgwGIcKKD8zL42LuFlkiiLWCqZKVbCBdZZgKjX/pMGoL/dMMiLwx45lFg==
+	t=1798295667;
+	b=DppTBMxyu5SyV+xqDYW6vV4V+0L2YOC9erxGO9Rc2Z8VcOQi3gv/lDbIyI+qyKz/ZWjp
+	 VQDqWAz4ZrfJzU/P+hQmpdYOkzRucfok4bv125pBj5TOr+iOwAonaIZFyfbWQpxMyt+L5
+	 8N0QSy/KNuGxvq3CMYj2yQIDfj1RsRk6qIe3nBm8enMjompAvcGB67jflbHIONM2lF+m+
+	 IikcWbM3cFxLL3BzDDmGsL/+IR7EVGQMqWQCKDCcMMkGV/bWcJdD0AfnToWlX4/kcS8mx
+	 oQkPYc2aJOpoAXn5uwbRbKgRwL7wO0Ur23Epp2t8uSboj2djQtwiVu2ub7PMqqx/zMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798295658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798295667;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8YyYckM6xchs9ElOfWCNAO1GaUgklVoI3mxzNjfP6Bo=;
-	b=R+Z5SVUuZJx3ZW/E5ECMFwbBMfxTYh2IxVffuRtmp6/wOyFTuxYzZF3te/iJc/e1p0tR
-	 P00pNw1grgSK4afkUt5MOwcQEmG8+Mi/Y/zKGUlWXExE1iFZsSp8oYeO5wKaWf+tNQouA
-	 VPmClMyR5EjQeMx8sZkpX+2H/i3wnYiKIRx0srHZfgaZzWDTLXRnPgsweZqFOMyB3vgg0
-	 bvK7PrpWDSL/YHwZfievb42qCG84vWaOY/bD3rPPdsKypkdmOZd7XQ19nRCP8A+S8WAPs
-	 LR59kPujV+22510yBJHCc1p2ijfVjz+zgtNQgVudjcZ+G6HWEKwoD3z6R25W8tSwXrw==
+	bh=2CXlZtmwvj2giI8HEEd4F1dCbVEzUpcsaFOHlSSk1hM=;
+	b=STQLmZkfrFgvYpf9WvAxtT6aCWH44UcUowRdLy92S6xbUijRHhLKWTozVtVwe86GCrJA
+	 7d0PY3DgiUWJVSrnNB4Bj13wV2s0s6MyboqpG+6g0jphz2br0nRlv7mGvPODmTSNERmMH
+	 KGuUmTFYpqo0OdOqzRqB53t3GYTLyXA+sT5z1tXmYtCUgIPI40+fY5Y0b1b3rc04ECsx2
+	 +b3cxBc7smmLYioZFwJxPxP5c/aXi3ycJqaqm+S+prbgrFDWgFc7NnW4dgSSKNUDBBijl
+	 3Tdooi1LocvmZI+S6QONpIIaepBQ1g7zK1PG+MJUgWH6X9UG89OSUnc1H1fXl+Z53GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoDlTtdU;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QMZOfYq8;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1792F606A31F
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 14:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1792F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF70606A320
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 14:34:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF70606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoDlTtdU
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso2981929f8f.3
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 06:34:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QMZOfYq8
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efb90d8790so2556737f8f.0
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 06:34:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798295655; x=1798900455; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798295665; x=1798900465; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8YyYckM6xchs9ElOfWCNAO1GaUgklVoI3mxzNjfP6Bo=;
-        b=MoDlTtdUhzXWzuwwEME/wt6XKHpX/2gTKpYrMlCLTVZpPZtfd1UiCQ8iLWuJBJfWgD
-         jKoxHD1Sq2eQaKLDOkYyu9b7eyh7hXTm7MGUIk445EtA/sdQ8yPbmkEkvanTPuYRKcMM
-         kiHcXlQ5WETakZn6rqliiT+13T3N8MpU1xMBZ/oyYcSkWQE9rPYaIsdtbVL73S0zjQxL
-         02uT6f2viYKMtdABrqE+06E5oYhN0O05hWIEu/zFokv6u42qb04ooW4XfPZvtLEKeqkb
-         tJNIXXu9SrKc4uKwLhS4xm8EUPDpFb3G+diGg6OAd+80u7Oaq4bSa7p7nRqyQa9LEA0x
-         vs0g==
+        bh=2CXlZtmwvj2giI8HEEd4F1dCbVEzUpcsaFOHlSSk1hM=;
+        b=QMZOfYq82aWHR8AX9fXffEe+dhJ2zMmlWTW6g+KsjtElH6oSIqAdf+3HR7MgjNnwFZ
+         DaQNfXZfamhAO307vdOBopjwt3+QjGVB38JbAoUZteJpdSmiAJweaKVcEAVXNrbFC8kw
+         IDZI4zPwn/XT/ua3qDyNJpkSi17EkohVSJuc8TNGvKm//qIe4UHl/Mt9WUdFERA4yeSM
+         u3EmsBXWNEKgScVOzkGSTmw1aajdoZMgb38/zmY2xWBp95ER/Is4S2RYG0nr3Bu6jlt5
+         4PswdAkoMAPJqpUXuyAgoIl2HN0GXDujfQi9VSgjtJmIZPxT/njb6NsP+hU+i7HDNOnY
+         9xOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798295655; x=1798900455;
+        d=1e100.net; s=20260707; t=1798295665; x=1798900465;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8YyYckM6xchs9ElOfWCNAO1GaUgklVoI3mxzNjfP6Bo=;
-        b=t/Fe61oqeJWi8bRpExzd6UVjFAXyf2gSM9RJHwBb1y+BqYcVZNBbZ/yHWum7rZZyfS
-         syFNERdr9iuQ1YITCrdTzS4s/KJli7kWEIwdw4LfaB+ds8GE9/FAE+bV5cw1nE+pHGpd
-         ojcDqQoH2xEA+xCfU0VMRfRxpzPMk9woVra6x/OT8oqfSE28GFj+miXc24BSExsRikHS
-         Izin9C1edq2QxBkWI+6X4GyOtG6iKJE3okZ6KGAc0tBVTeXrec3U9hqhE8r4F4lhRISO
-         It5Bytx88nnsXpBJIxOzzdP+jGAOrXMBs+MvAE/TRsdzY89FfMUymxWgT7E3VeYmbbwS
-         csWw==
-X-Forwarded-Encrypted: i=1; AL+hErEVDWYRv22RZb7l5o7J7YuTCtmkBdVDwBdJO3yRLRo0RFR6pZIqpQXU2uSo58UZAB3lGfJciz0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEssz4QYMXo5bZivn0TfpJlcDNRYw3/NU708WCfx8Sa9fuz+OV5
-	YOvXhwAftQZAgPOIU1py0PaFX+zNTDX/uFMOgGpEdE8GbYynTonHUbLD
-X-Gm-Gg: AZFdTZeF0z34E9Eb5I/i440n4XgldddzDYXgciKB7Ta7Z+qQkFHRrxFJquU+WD+JfSU
-	QfMooZXY2H/vkl5tTp66LrvKgSSjBnNjKivtqY3C8A6dIzP+x/odxCwvAYgnZIRaFs1i1SiPqPJ
-	2871LuL2cn8t0s8XMsvcg+NMI+diL9FhYqMqdw4V9s0Bym1nSXPRSwq+VckJnFdc/fJb1qywjWM
-	fMkOc+t0JK7kfAnvFsNa+D63v1eKZGrin6Jlz23nu9KK1H+S6fAo+5PySknp7t1ZY8QeSh+sv6p
-	p16mm1GfDDZ4ZIt6N6r5p2OqjZrq2tzpt7gElF1Q33gr5Zy4anlSE/1/b/L0wVVU6+NLpgUe/jc
-	1BX4Jnk8DzBsVifYQ4GY6bXz8/SHoGqLZtDOUnpamdgl6tq+t2n+LHBmI2HfOuBJz42/V3HOYQU
-	igl8/zwD1eG0lTwRoTvM3S9i76ukL4uz0kGSAqWiImCJ5rXP5C50pkTy32ajkj4sZ0HsQvTFEta
-	Jn0a+dr0i2+Csbi84QZlapzFc6iYbJzYvfkk/p6gIEMreSB4qvF3qekPJjAUwQoOhiXNwxALfMl
-	bDue9128+UHbUduV7rWa443HbTW70CxInBnAPnXZQCqG0Z1czqRFbA5aPZCboWfovhW83XEETvO
-	6pEuBj8Z5r01PuYBa88zF+lExuqIlhqJosvYI
-X-Received: by 2002:a5d:5f46:0:b0:4e2:720d:e7fd with SMTP id ffacd0b85a97d-4f00e1d6a49mr23987103f8f.45.1798295655389;
-        Sat, 26 Dec 2026 06:34:15 -0800 (PST)
+        bh=2CXlZtmwvj2giI8HEEd4F1dCbVEzUpcsaFOHlSSk1hM=;
+        b=AHjgMd/lEi6CeT4YzuENHcPtO/ix3O/XQq5fDQtF6I5vqJ3X+JDJ00jaZ8GsgimlpC
+         F0rifSOpacjl5PzrtSRZ5RAKQYnj/6n/MC3uHMTnyfnICE1mdHXq9Krgtk1+W6n69BrD
+         wi+SSzxvgQ+qtoAPAv/45Nmp/a2haZ+5OZI8/eZXM44gdvNpMAHvijjXy+u4Q8jLJWgr
+         QZ2egqNjJOwxTq+SbRc0T6QQXsh44hbjtMPA0eXIJy4ef3thEskQXPzAiayd/Rgd9D+v
+         tGh2KjLz9x8BMYet43b1WOuA2jFFzHnufAkz4Nm14RW05GAtg8x9UsjPweLjlsxXvnwo
+         jGhw==
+X-Forwarded-Encrypted: i=1; AL+hErGmgWiwZ8zojNIzhByGfqdufb07baPNKcRQ1ekOU+k6aXFMnIIvpIgiBGF7M1M7BaysxZMcjjg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1b8kxyq4TM/KSu9zfABOQw0GDd5GMtWVWsKUR4ADyfbwisF4f
+	MNVObBooiMSWSKcgNt7xXEh8RccoXVhFnYSNQUMKEyIH7KfacPzav0YEKAYSRS1W
+X-Gm-Gg: AZFdTZdn9Z9aZPHOHK+UzMFkYiZVJ3tVwb3lAHun5KU0HXafo8x77MuBgGfVax3THiQ
+	GlpaQVGoubkzV07+fwdI+4XWqv8q2nvOJhniq2UCVpQJjheZnFw4NJ+LxjWATbpCg042AI7LuAA
+	IHCHKHDMCebdxbQZNlECF5UF9JvijsCNHb/DVkSaCrTCjPA63ojBktEBByPw4s/oYl/WgcetkWn
+	PnBTBlGLGsVHjP0RJmc42WkP8kvcwjpP6nyo5mTn9XjT0YB3Hv7GbzoQ4EvHGkRa9jit2jFLjJU
+	z0hrMi5NTw6nWbK3T26XwxX4kF9ws6vuNNa1kFzSSqzoTYQBMC4aY3Kns/4mOBIdu/y18hQjRyU
+	46XkYUySFi/AcwCQ1Ejpdz7byJXqkPhaO9+Sbx3ZnUIWSo/X9TjrvaR53JiNAIGh8R/EdMJ04LP
+	Rl+4b3wVXSVzITxIywjiDn3aGmV6ugvTHurmDNfuouWfOuNwtFQ7RPl/aDMnWlzHxUDy2l1un73
+	2dBlaZ//pi7dq42V1kCnbhf9wGnP4GdVBBT9Z4YhgvUlsXTG/tjXIbyw4u4sW2lTxGDV1NzWOlH
+	VkroINicUJ47VIgse5zMt1gNTvuQST4GKF8hmk1oP0AOjx1z7KyRihhLU3kDFoAfpea5j7zED1G
+	bjvPMh4ksxu76TVhWOsou5osaxKEVpSmT9FuQ
+X-Received: by 2002:a05:6000:2381:b0:4eb:ef33:8ff3 with SMTP id ffacd0b85a97d-4f005ffb7eemr23716390f8f.16.1798295665318;
+        Sat, 26 Dec 2026 06:34:25 -0800 (PST)
 Received: from al ([2a00:23ee:16c0:366f:c8eb:bfe5:8c68:930c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm49135186f8f.17.2026.12.26.06.34.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm49135186f8f.17.2026.12.26.06.34.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:34:15 -0800 (PST)
+        Sat, 26 Dec 2026 06:34:24 -0800 (PST)
 From: Aaron Lloyd <aaron.ilift@gmail.com>
 To: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Jakub Sitnicki <jakub@cloudflare.com>,
@@ -107,9 +107,9 @@ Cc: Jordan Rife <jordan@jrife.io>,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Aaron Lloyd <aaron@iterationlab.io>
-Subject: [PATCH bpf 1/2] bpf, sockmap: Fix sockhash iterator resuming inside a bucket
-Date: Sat, 26 Dec 2026 14:33:40 +0000
-Message-ID: <20261226143342.277184-2-aaron.ilift@gmail.com>
+Subject: [PATCH bpf 2/2] selftests/bpf: Test resuming the sockhash iterator inside a bucket
+Date: Sat, 26 Dec 2026 14:33:41 +0000
+Message-ID: <20261226143342.277184-3-aaron.ilift@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226143342.277184-1-aaron.ilift@gmail.com>
 References: <20261226143342.277184-1-aaron.ilift@gmail.com>
@@ -126,99 +126,128 @@ Content-Transfer-Encoding: 8bit
 
 From: Aaron Lloyd <aaron@iterationlab.io>
 
-The sockhash iterator only remembers which bucket it has reached. When a
-read() ends inside a bucket, the next read() starts that bucket again. Some
-elements are then returned twice. If one read() can't get past the bucket,
-the iteration never ends.
+Read one key per read() from a full sockhash, so that the iterator has to
+resume at every element. The map has 64 keys in 64 buckets and a fixed hash
+seed, so some buckets always hold several keys.
 
-A read() also ends when the output fills the iterator's own buffer
-(PAGE_SIZE << 3), so cat of a pinned iterator repeats elements too. With a
-program that prints a line of about 80 bytes for each element:
+The first pass expects each key once. Without the fix, it never reaches the
+end.
 
-  elements    lines before    lines after
-      1024            1025           1024
-      4096            4098           4096
-     16384           16401          16384
+The second pass deletes the key just read and the key to resume from after
+every read(). The other keys must still be returned.
 
-Save the key of the next element in sock_hash_seq_stop() and look it up in
-sock_hash_seq_start(). If the key is gone, start its bucket again. This can
-repeat elements, but every key that stays unmodified is still visited.
-
-The key adds 512 bytes (MAX_BPF_STACK) to each open iterator. A count of
-elements to skip, as in the hash map iterator, would be smaller, but after
-a delete it can skip elements that were not returned yet.
-
-Fixes: 0365351524d7 ("net: Allow iterating sockmap and sockhash")
-Reported-by: Jordan Rife <jordan@jrife.io>
-Closes: https://lore.kernel.org/bpf/20250909170011.239356-3-jordan@jrife.io/
 Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
 ---
+ .../selftests/bpf/prog_tests/sockmap_basic.c  | 70 +++++++++++++++++++
+ .../selftests/bpf/progs/bpf_iter_sockmap.c    | 10 +++
+ 2 files changed, 80 insertions(+)
 
-Please queue this for stable.
-
-Tested on x86-64 in QEMU. With the BPF CI config, test_progs, test_maps,
-test_sockmap and test_verifier show no new failures. With KASAN and
-lockdep, I iterated for 15 seconds while two threads added and deleted
-sockets. Before, every iteration was given up after 20000 reads. With the
-fix, all 52971 iterations finished and none missed a key that stayed in
-the map.
-
- net/core/sock_map.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
-
-diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-index ac62174e8e01..071f1ed03058 100644
---- a/net/core/sock_map.c
-+++ b/net/core/sock_map.c
-@@ -1328,6 +1328,8 @@ struct sock_hash_seq_info {
- 	struct bpf_map *map;
- 	struct bpf_shtab *htab;
- 	u32 bucket_id;
-+	bool has_next_key;
-+	u8 next_key[MAX_BPF_STACK];
- };
- 
- static void *sock_hash_seq_find_next(struct sock_hash_seq_info *info,
-@@ -1364,13 +1366,23 @@ static void *sock_hash_seq_start(struct seq_file *seq, loff_t *pos)
- 	__acquires(rcu)
- {
- 	struct sock_hash_seq_info *info = seq->private;
-+	u32 hash, key_size = info->map->key_size;
-+	struct bpf_shtab_elem *elem = NULL;
-+	struct bpf_shtab_bucket *bucket;
- 
- 	if (*pos == 0)
- 		++*pos;
- 
- 	/* pairs with sock_hash_seq_stop */
- 	rcu_read_lock();
--	return sock_hash_seq_find_next(info, NULL);
-+	if (info->has_next_key) {
-+		hash = sock_hash_bucket_hash(info->next_key, key_size);
-+		bucket = sock_hash_select_bucket(info->htab, hash);
-+		elem = sock_hash_lookup_elem_raw(&bucket->head, hash,
-+						 info->next_key, key_size);
-+	}
-+	/* If next_key is gone, start its bucket again */
-+	return elem ?: sock_hash_seq_find_next(info, NULL);
+diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+index 1fef6ec2ba7a..4a88d283918b 100644
+--- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
++++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+@@ -327,6 +327,74 @@ static void test_sockmap_copy(enum bpf_map_type map_type)
+ 	bpf_iter_sockmap__destroy(skel);
  }
  
- static void *sock_hash_seq_next(struct seq_file *seq, void *v, loff_t *pos)
-@@ -1409,7 +1421,13 @@ static int sock_hash_seq_show(struct seq_file *seq, void *v)
- static void sock_hash_seq_stop(struct seq_file *seq, void *v)
- 	__releases(rcu)
- {
--	if (!v)
-+	struct sock_hash_seq_info *info = seq->private;
-+	struct bpf_shtab_elem *elem = v;
++static void test_sockhash_iter_resume(void)
++{
++	DECLARE_LIBBPF_OPTS(bpf_iter_attach_opts, opts);
++	union bpf_iter_link_info linfo = {};
++	struct bpf_iter_sockmap *skel;
++	struct bpf_link *link = NULL;
++	__u32 i, key, order[64];
++	int map_fd, iter_fd = -1;
++	__s64 sock_fd = -1;
 +
-+	info->has_next_key = elem;
-+	if (elem)
-+		memcpy(info->next_key, elem->key, info->map->key_size);
-+	else
- 		(void)sock_hash_seq_show(seq, NULL);
- 
- 	/* pairs with sock_hash_seq_start */
++	skel = bpf_iter_sockmap__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "bpf_iter_sockmap__open_and_load"))
++		return;
++
++	map_fd = bpf_map__fd(skel->maps.sockhash);
++	sock_fd = connected_socket_v4();
++	if (!ASSERT_OK_FD(sock_fd, "connected_socket_v4"))
++		goto out;
++
++	for (i = 0; i < ARRAY_SIZE(order); i++) {
++		if (!ASSERT_OK(bpf_map_update_elem(map_fd, &i, &sock_fd, BPF_NOEXIST),
++			       "map_update"))
++			goto out;
++	}
++
++	linfo.map.map_fd = map_fd;
++	opts.link_info = &linfo;
++	opts.link_info_len = sizeof(linfo);
++	link = bpf_program__attach_iter(skel->progs.dump_key, &opts);
++	if (!ASSERT_OK_PTR(link, "attach_iter"))
++		goto out;
++
++	iter_fd = bpf_iter_create(bpf_link__fd(link));
++	if (!ASSERT_OK_FD(iter_fd, "create_iter"))
++		goto out;
++
++	/* One key per read(), to stop at every elem of a bucket */
++	for (i = 0; i < ARRAY_SIZE(order); i++) {
++		if (!ASSERT_EQ(read(iter_fd, &order[i], sizeof(key)), sizeof(key), "read"))
++			goto out;
++	}
++	if (!ASSERT_EQ(read(iter_fd, &key, sizeof(key)), 0, "read at the end"))
++		goto out;
++
++	close(iter_fd);
++	iter_fd = bpf_iter_create(bpf_link__fd(link));
++	if (!ASSERT_OK_FD(iter_fd, "create_iter"))
++		goto out;
++
++	/* Delete the key just read and the key to resume from */
++	for (i = 0; i < ARRAY_SIZE(order); i += 2) {
++		if (!ASSERT_EQ(read(iter_fd, &key, sizeof(key)), sizeof(key), "read") ||
++		    !ASSERT_EQ(key, order[i], "key") ||
++		    !ASSERT_OK(bpf_map_delete_elem(map_fd, &order[i]), "delete read key") ||
++		    !ASSERT_OK(bpf_map_delete_elem(map_fd, &order[i + 1]), "delete next key"))
++			goto out;
++	}
++	ASSERT_EQ(read(iter_fd, &key, sizeof(key)), 0, "read at the end");
++
++out:
++	if (iter_fd >= 0)
++		close(iter_fd);
++	bpf_link__destroy(link);
++	if (sock_fd >= 0)
++		close(sock_fd);
++	bpf_iter_sockmap__destroy(skel);
++}
++
+ static void test_sockmap_skb_verdict_attach(enum bpf_attach_type first,
+ 					    enum bpf_attach_type second)
+ {
+@@ -1380,6 +1448,8 @@ void test_sockmap_basic(void)
+ 		test_sockmap_copy(BPF_MAP_TYPE_SOCKMAP);
+ 	if (test__start_subtest("sockhash copy"))
+ 		test_sockmap_copy(BPF_MAP_TYPE_SOCKHASH);
++	if (test__start_subtest("sockhash iter resume"))
++		test_sockhash_iter_resume();
+ 	if (test__start_subtest("sockmap skb_verdict attach")) {
+ 		test_sockmap_skb_verdict_attach(BPF_SK_SKB_VERDICT,
+ 						BPF_SK_SKB_STREAM_VERDICT);
+diff --git a/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c b/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c
+index 317fe49760cc..483cdebb58a5 100644
+--- a/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c
++++ b/tools/testing/selftests/bpf/progs/bpf_iter_sockmap.c
+@@ -57,3 +57,13 @@ int copy(struct bpf_iter__sockmap *ctx)
+ 	ret = bpf_map_delete_elem(&dst, &tmp);
+ 	return ret && ret != -ENOENT;
+ }
++
++SEC("iter/sockmap")
++int dump_key(struct bpf_iter__sockmap *ctx)
++{
++	__u32 *key = ctx->key;
++
++	if (key)
++		bpf_seq_write(ctx->meta->seq, key, sizeof(*key));
++	return 0;
++}
 -- 
 2.53.0
 
