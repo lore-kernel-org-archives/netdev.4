@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798277497;
-	b=zhRwyKDFrOeICFbG5yelzPbnZIbWfCs8qfAe3cmmkcIcUcLdKy7leHqutm+vObgZcLTj
-	 4QlfRJ2GJdn99Qfm2nwWUtmh42u7RGBpIxZdCVE9m1/9Us7truAB35J+KzpFdc2qGII6u
-	 aqDUvM+YWy1TqtmXJ03POngB9oMqKeOHb3so5N9335u37o65E/d27HXs6BZ0FF1QgRtlB
-	 7udM0XGmhOvJIShzusyCoQxgMwO6MYxPRuF/BkKJQpD5sJ1MiMYUJsTS5Zf1M3rk09XAG
-	 KqpKN0n/B7rn2JhJiC4kSjJdyN5mqEM2O9w9IADcjb3NpevWOTCmeNH5TzlOlLSUYHg==
+	t=1798277611;
+	b=ICeYRikk81e+FjQpuJ+HKh+83qfXpmi1i1OIGGUs7mqCvLHoep77jiFplAZkOFI67Q8l
+	 KnjXRfBhql5bM8kwK5y9HLz6edMQqhzhVJ/Af1JXASOvQjONxcrdZODVxClSY1VShMsbQ
+	 sVyDiDyrNsXUELhNYKYuUqRoerEt8hM/0cRUgnA4bBjpa4g0+isJYdzPhtLsY5mHsL/Yp
+	 RwH1OuRueX3V+hA62rOVVOz3WDwXggtRlvTrFEd2B5ifZLEImz8485R79hp/bA4M+sze2
+	 NYTW9cDkMGLtUSrlq4rWzb0+qqYyJMrdcOd5k4u4MSf2z9ZTRbrYWVKKih/yaIk0q/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798277497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=yNlWp+W92LBYeDvvP/9SE0rNWLlVppMkywlkAC4QwHM=;
-	b=0RHHE+msD6krERYPxEnhwH1sUpqZ6IMgvr/zoMEsC6LoylQg6HqjUb7ESfVmYF/849Ov
-	 iKg6BWREtUmt5SmhmnlHsIS+hAv+Qww4hB2OoRqGM6SE9lPPp06hit0B4hoE/w1TyKi9H
-	 2YI4F0/agdzEgykIl6Pp8lBCZfgnlkjqBSoVj/i374mnwchmm4WYE9TzFxCqRZ9bV5/71
-	 15fStv32TcHG1tEh69YtAqO9NACh+PjTf6z3Tf2fgaHashRjc9l89wJeJ79oBc7rZ0kY6
-	 8RWWaIbuE5CyMdR8ZY/Hoh7HBal7aV+/MX0lnacFzVnDssmTD8010WF2AlI8xoAgO2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798277611;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=5CWGNhYqNuQnv3h/h8tv4Bcm7zdH5QWr5zJudSs4xuY=;
+	b=uE+IKGfoDah5OgetuewoqrXPUZFUEVHXodXHjUvXAPQ3vPiDMKBxuASvjqKVhaXsnFN8
+	 244sHbIcENDAY2u1VyJFmEQHJ+LniH5J+sETRnTD0kOOEyFJELvqUNK0cVPTvX0XPqar1
+	 NHWyEyCjMu5tVp2k/zEiGycUR3nH2YGVNPJVgIabFNBVeDPDW72uJtd4UBapIQaq6MCmB
+	 dxBHP8BnipCYNcwrpMJxWqZvz8rHRwvhI1oHIex0/KGYsGLGxIoD8b5ZoE4VltFIfSubL
+	 LZHH8B8NbKL9Lmq8OOSDjZgZewXoPtkjuksH1seyyAD2Q5qfVlsVRvBiL2s3DJGZP+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibgdaoia;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14B9606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 09:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibgdaoia
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-923e1902276so32437036d6.1
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 01:31:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798277496; x=1798882296; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yNlWp+W92LBYeDvvP/9SE0rNWLlVppMkywlkAC4QwHM=;
-        b=ibgdaoiaqqsqE6YKvHbFZVJhAhRiaARiO4qvgWNcWL2Hch42SpiRJ2zZUWD6aFKJy5
-         y92B9vIsKcdUCP9mUuifKYbsBRZs0+NwfNep/rzZ4zDlF+1m8wc+l1RvClGhg4IEfJl2
-         eIxCZABj9NKgmQFf6SeShac7JYCjGvQMm3s4HTscb63yyyEtcxswZVUJ1gmjWYwbneBV
-         qD6TiIB3LPfpPJm4lHgcKJOgk2190OXDMgQDGYT3cPzX7z2Xigm81cClaJEoGGbcVhqg
-         o0A9NhxxrdoY3zW2gJJxqMaHXHH87FJ2g2S82WqMRcoyRzqSLxbd9SXXRHS3B53g/C78
-         7uug==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA77606A320
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 09:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA77606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so463112a34.1
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 01:33:30 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798277496; x=1798882296;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yNlWp+W92LBYeDvvP/9SE0rNWLlVppMkywlkAC4QwHM=;
-        b=r6695OnMiRqC3HNrg10DuLan++1B47b+1Upld6IVoaEiD9MYtgkSvLEVb0+HuV4T49
-         KCzangXBOSGPZcM0q6OKsQbGBkt+9tY7eM5gZQ9ZrKSLlaAdY5noqw14xNmQ6igE/i1W
-         81aCnGC2XuRfw5Cc8v+QIq/Lna137DOvg4raFyuedcvMDs7Fuky6dN71eNVVBqWLw/9q
-         X6jeVZwhTCNhPpjABe8F8E3N3/dn9qFgs4RUzFoqXNTuwMXgJxutP1Hw4e0J8gii89bH
-         fUr6GqMub7MEjEdkMip1VpDhiNQ42l2khpX/LcImyexcrVCBdRsL/r0UKh8XmePjsX4S
-         iSmA==
-X-Gm-Message-State: AB4q+uEoVu+fd84ckS7qmpYQ9K52bmBhYm2ZiEv0cao9GYCFLyqv16q4
-	y0CaUmn2y3zlZEltaNUQAKyH7tt9if8tjere5cOJtXIAQYLbTzHC/sMxfoZweEqXR4w=
-X-Gm-Gg: AZFdTZcEUI/HhqyHV4u522Uw4SMjpZAfpqUF8sMmp62oxq6vNOg/tj0fq0iFYj0O1oC
-	lcVIY8O+o42lA+Q6dhfGRPwo0BeoAEVDMWNYhvs1N5+5HAG5aBT4JAIe7T3Ap4G2yWEupNG8v5H
-	a9AUccNaYJsmQ6FiUwKxaKs52Hgdh6VlvcxQ8DBEfOZ0OxV5mgPmA19davrNcEAsLvZecQEadaQ
-	qWZodwsgePDeBQM8UQVV3xSJJMJ2zVdd2CUfv3T9qiO+8Th0RN9b/ag/fMCO09roOT+7Cegkd8x
-	prKBtsxrFziwehOeClyxjzM7+ceUusOMJGiRiOJG3YFN7/DP1xmLyhYnYJwZjen7A14EKsyvz5r
-	70klkTeVYpM75gdKqfpGEs3vNGqCJnfMzQt1Et9gtSNN4DoE2EYP3qgD8n4WVRNZeLMkSTudlHY
-	hoNr2/bUZx89vRmWHLSFtXrggT7It53SuJyLQPxtHwcjYn5UaNJ3UADJIiXD7j8CAKLS7C4o2nV
-	WURJuGAScpWtIHk2jjd8Emv8Zm1F3HxY9zxdPrvsbDoFi1iSTcqEygtc9vypUlPpR1kL/UV9EAB
-	hoPgpNWscHRHAEGFmU2Agti7YaD9xcRmO1uWnIhb0oDBY0xyj7PDYJ1qTGY+3IrbhTNwfnU28b6
-	oHa4YYtV+oYuuh6FBk373EkUlYCII8ZfBhlLaG2JZql+udb6dQyoxUYDJ+oNcjPUodeTc1OatrI
-	DJ4nRsEz1nT7523JtZk/d/btBrcRNgD8OM8u6Sw6CiyWLNIBnHmiQFeB+Tl6KbSqCftf1YrbcRL
-	/BOsSBE2xPUvfmbHn3mbx+iFXsM5g==
-X-Received: by 2002:a05:6214:cc1:b0:926:4a0a:95e2 with SMTP id 6a1803df08f44-9264a0a98d9mr233455046d6.40.1798277495708;
-        Sat, 26 Dec 2026 01:31:35 -0800 (PST)
-Received: from runnervmee2he.24ksso3nzlwule32c0nxyyz4ad.cx.internal.cloudapp.net ([172.200.165.150])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm45367886d6.7.2026.12.26.01.31.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:31:35 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject:
- [PATCH v6 net] net/ncsi: fix use-after-free in generic netlink query path
-Date: Sat, 26 Dec 2026 09:31:34 +0000
-Message-ID: <20261226093115.7002-1-ylh440104@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>,
- Paul Fertser <fercerpav@gmail.com>, David S. Miller <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Markus Elfring <Markus.Elfring@web.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        d=1e100.net; s=20260707; t=1798277609; x=1798882409;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5CWGNhYqNuQnv3h/h8tv4Bcm7zdH5QWr5zJudSs4xuY=;
+        b=u1kmPQPyqXiRP2VmqWWo20TAnuir3tjjR5MWnOXvZ9ZGxrE01sACmMfLaNvXVaQE/C
+         1eEU4RV9niOqWgyp3eZzhKn9pvAo4WlYelMdSp5R3Sz+ki4jP6pScL0RBsyRUzCi+pHP
+         PyJkOWmg7iH5Hcyd8Yn2bFlg+YoXHbYfVn5d5dqGb3zbC8G7xJqNJWGQWsC+kjYLE9KZ
+         YMZ3ulCpuUwzcKexfC+/owtx1TkCfI46tPp+piKe/jY9qvRhfDP/xzbN3fIfgWyhq24H
+         1abAh9mqOyCQDBzEzpPfj5XRdmqRyRMzvm9ieOtMPgHjz0OpbLyGDf0KmbCH7KzkxxUQ
+         HJXQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhF5NVYUNho4NlteGgNBmucb7W5LSWZ/z/wGHS9oJS43kTqH4Tao4GgIsMRCRtAf+R38LG3rc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgONd8Kt/Or1Az+xO5UUXAdWUvRXGvLT1LcLYYUgJe3pOD0sP0
+	XjA85s1AUNN7WKOmdhtYxXDj56Ob29UQ2qGjwwk7oEOlCtBeGtwWnwXZG5GZ1PF4sTGctm6RYB7
+	YbmPUfUR+zvdy3eYmvE3VXITb2ImYfZPfep3pJg+LW1ultKIkLw8WWA82Nls=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,428 +58,163 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:3089:b0:587:322c:e3e0 with SMTP id
+ 5614622812f47-5899d9ce2e5mr12444585b6e.29.1798277609668; Sat, 26 Dec 2026
+ 01:33:29 -0800 (PST)
+Date: Sat, 26 Dec 2026 01:33:29 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2f89e9.4e65ba38.df62d.0220.GAE@google.com>
+Subject: [syzbot] [nbd?] WARNING: locking bug in tcp_sendmsg
+From: syzbot <syzbot+9b95ff76ab8e05e53422@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, davem@davemloft.net, edumazet@google.com, 
+	edumazet@kernel.org, horms@kernel.org, josef@toxicpanda.com, kuba@kernel.org, 
+	kuniyu@google.com, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	nbd@other.debian.org, ncardwell@google.com, netdev@vger.kernel.org, 
+	pabeni@redhat.com, syzkaller-bugs@googlegroups.com, willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-The NCSI generic netlink handlers obtain a struct ncsi_dev_priv pointer
-from ndp_from_ifindex(), which drops the net_device reference and returns
-the pointer without taking a reference of its own:
+Hello,
 
-	dev =3D dev_get_by_index(net, ifindex);
-	...
-	nd =3D ncsi_find_dev(dev);
-	ndp =3D nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-	dev_put(dev);
-	return ndp;
+syzbot found the following issue on:
 
-The handlers then use ndp (and the packages/channels behind it) while a
-concurrent ncsi_unregister_dev() can remove the object from ncsi_dev_list
-and free it with kfree(), which leads to a use-after-free read.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=17176a87580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
+dashboard link: https://syzkaller.appspot.com/bug?extid=9b95ff76ab8e05e53422
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=159d7f6d580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=172cb753580000
 
-NCSI_CMD_PKG_INFO has .flags =3D 0, so the query can be issued by any local
-user. The teardown comes from a driver removal path (for example
-ftgmac100 remove or probe rollback). With KASAN enabled and a test driver
-that unregisters the NCSI device concurrently, the following is observed:
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/89dbbe127aa3/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/6146c68b2d1a/bzImage-a79543c1.xz
 
-  BUG: KASAN: use-after-free in ncsi_write_package_info+0xc62/0xdf0
-  Read of size 4 at addr ffff8881037d80a8 by task ncsi_unpriv_pro/457
-  CPU: 1 UID: 65534 PID: 457 Comm: ncsi_unpriv_pro ...
-  Kernel panic - not syncing: Fatal exception
+The issue was bisected by AI to:
 
-Fix this by giving struct ncsi_dev_priv a reference count and freeing it
-with kfree_rcu() once the last user is gone:
+commit d532cddb6c6049ced414d64d83c6ce7149a6421a
+Author: Eric Dumazet <edumazet@google.com>
+Date:   Sat Jun 13 04:26:19 2026 +0000
 
- - ndp_from_ifindex() takes a reference while holding rcu_read_lock() and
-   uses kref_get_unless_zero(), bailing out if unregistration already
-   removed the object;
- - all netlink handlers release the reference on every exit path;
- - ncsi_unregister_dev() sets NCSI_DEV_UNREGISTERED before list_del_rcu()
-   so a handler that still holds a reference cannot re-arm the work or
-   the reset path after unregistration has started;
- - the release path cancels pending request timers, disables the work,
-   removes the packages and finally kfree_rcu()s the object.
+    nbd: Reclassify sockets to avoid lockdep circular dependency
 
-Fixes: 955dc68cb9b2 ("net/ncsi: Add generic netlink family")
-Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1c4398b7-dfb4-448d-b87d-22d550910d2b
+
+AI-generated root cause summary:
+In `drivers/block/nbd.c`, `nbd_add_socket()` (via `NBD_SET_SOCK`) and
+`nbd_genl_reconnect_sock_cb()` call `nbd_reclassify_socket()` on a user-space
+socket fd obtained from `sockfd_lookup()` while userspace still holds the open
+fd and can operate on it concurrently. `nbd_reclassify_socket()` guards
+`sock_lock_init_class_and_name()` only with the unsynchronized check
+`sock_allow_reclassification(sk)`, which returns `true` even while another CPU
+is already inside `lock_sock_nested()` -> `spin_lock_bh()` ->
+`look_up_lock_class()` (before `slock` or `sk_lock.owned` is actually set).
+Consequently, `nbd_reclassify_socket()` invokes `lockdep_init_map_type()` and
+overwrites `sk->sk_lock.slock.dep_map.name` and `.key` from `("slock-AF_INET6",
+&af_family_slock_keys[AF_INET6])` to `("slock-AF_INET6-NBD", &nbd_slock_key[1])`
+concurrently with `look_up_lock_class()`. When `look_up_lock_class()` resolves
+the old key to the `"slock-AF_INET6"` class and then re-reads the updated
+`lock->name` and `lock->key`, it detects the mismatch and triggers the
+`WARN_ONCE`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9b95ff76ab8e05e53422
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9b95ff76ab8e05e53422@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular dependency")
+
+------------[ cut here ]------------
+Looking for class "slock-AF_INET6-NBD" with key nbd_slock_key, but found a different class "slock-AF_INET6" with the same key
+WARNING: kernel/locking/lockdep.c:955 at look_up_lock_class+0x94/0x120 kernel/locking/lockdep.c:955, CPU#2: syz.0.229/6701
+Modules linked in:
+CPU: 2 UID: 0 PID: 6701 Comm: syz.0.229 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:look_up_lock_class+0x94/0x120 kernel/locking/lockdep.c:955
+Code: 39 6b 40 75 ed 48 8b 8b b8 00 00 00 49 8b 74 24 18 48 39 f1 74 19 49 8b 14 24 48 81 fa 90 0c ee 95 74 0c 48 8d 3d fc 2a 77 06 <67> 48 0f b9 3a 48 83 c4 08 48 89 d8 5b 5d 41 5c e9 c7 5b 03 00 90
+RSP: 0018:ffffc90004ccf890 EFLAGS: 00010006
+RAX: 0000000000000001 RBX: ffffffff97f43588 RCX: ffffffff8d7ed5e0
+RDX: ffffffff9d258990 RSI: ffffffff8cd83300 RDI: ffffffff9290eac0
+RBP: ffffffff9d3c60e0 R08: 0000000000000001 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000001 R12: ffff888036248fa8
+R13: 0000000000000000 R14: 0000000000000000 R15: ffff888036248fa8
+FS:  00007f1aaefdd6c0(0000) GS:ffff8880d438d000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f1aaefdcff8 CR3: 0000000050b01000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ register_lock_class+0x3f/0x7b0 kernel/locking/lockdep.c:1338
+ __lock_acquire+0x25d/0x1f30 kernel/locking/lockdep.c:5158
+ lock_acquire kernel/locking/lockdep.c:5941 [inline]
+ lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
+ __raw_spin_lock_bh include/linux/spinlock_api_smp.h:182 [inline]
+ _raw_spin_lock_bh+0x33/0x40 kernel/locking/spinlock.c:205
+ spin_lock_bh include/linux/spinlock.h:353 [inline]
+ lock_sock_nested+0x5a/0xf0 net/core/sock.c:3946
+ lock_sock include/net/sock.h:1743 [inline]
+ tcp_sendmsg+0x20/0x50 net/ipv4/tcp.c:1474
+ inet6_sendmsg+0xb9/0x140 net/ipv6/af_inet6.c:638
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ ____sys_sendmsg+0x65c/0xb90 net/socket.c:2711
+ ___sys_sendmsg+0x208/0x270 net/socket.c:2768
+ __sys_sendmsg+0x168/0x220 net/socket.c:2800
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f1aaf9a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f1aaefdd028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
+RAX: ffffffffffffffda RBX: 00007f1aafc36098 RCX: 00007f1aaf9a9c99
+RDX: 0000000000004084 RSI: 0000200000000580 RDI: 0000000000000004
+RBP: 00007f1aafa3e253 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f1aafc36130 R14: 00007f1aafc36098 R15: 00007ffc938a8ad8
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	39 6b 40             	cmp    %ebp,0x40(%rbx)
+   3:	75 ed                	jne    0xfffffff2
+   5:	48 8b 8b b8 00 00 00 	mov    0xb8(%rbx),%rcx
+   c:	49 8b 74 24 18       	mov    0x18(%r12),%rsi
+  11:	48 39 f1             	cmp    %rsi,%rcx
+  14:	74 19                	je     0x2f
+  16:	49 8b 14 24          	mov    (%r12),%rdx
+  1a:	48 81 fa 90 0c ee 95 	cmp    $0xffffffff95ee0c90,%rdx
+  21:	74 0c                	je     0x2f
+  23:	48 8d 3d fc 2a 77 06 	lea    0x6772afc(%rip),%rdi        # 0x6772b26
+* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2f:	48 83 c4 08          	add    $0x8,%rsp
+  33:	48 89 d8             	mov    %rbx,%rax
+  36:	5b                   	pop    %rbx
+  37:	5d                   	pop    %rbp
+  38:	41 5c                	pop    %r12
+  3a:	e9 c7 5b 03 00       	jmp    0x35c06
+  3f:	90                   	nop
+
+
 ---
-Changes in v6:
- - let the error code assignment in ncsi_pkg_info_nl() fall through
-   into the skb free label instead of adding a backward jump
-   (suggested by Markus Elfring)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Changes in v5:
- - assign the error codes at error labels instead of duplicating the
-   assignments in each error branch (suggested by Markus Elfring)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-Changes in v4:
- - fix a remaining "goto out" in ncsi_pkg_info_all_nl() to use the
-   renamed put_ndp label (compile fix for v3)
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-Changes in v3:
- - add function context to the diff hunk headers
- - move the error code assignments into the failure branches
- - rename the cleanup label from out to put_ndp
- - extend the Cc list per scripts/get_maintainer.pl
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-Changes in v2:
- - use goto chains for the reference cleanup in the error paths of
-   ncsi_pkg_info_nl(), ncsi_pkg_info_all_nl(), ncsi_set_interface_nl()
-   and ncsi_set_channel_mask_nl() (suggested by Markus Elfring)
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
- net/ncsi/internal.h      |  7 +++++++
- net/ncsi/ncsi-manage.c   | 37 +++++++++++++++++++++++-------
- net/ncsi/ncsi-netlink.c  | 66 ++++++++++++++++++++++++++-------------
- 3 files changed, 110 insertions(+), 43 deletions(-)
-
---- a/net/ncsi/internal.h
-+++ b/net/ncsi/internal.h
-@@ -6,6 +6,9 @@
- #ifndef __NCSI_INTERNAL_H__
- #define __NCSI_INTERNAL_H__
-=20
-+#include <linux/kref.h>
-+#include <linux/rcupdate.h>
-+
- enum {
- 	NCSI_CAP_BASE		=3D 0,
- 	NCSI_CAP_GENERIC	=3D 0,
-@@ -202,6 +205,7 @@ struct ncsi_channel_stats {
- };
-=20
- struct ncsi_dev_priv;
-+void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp);
- struct ncsi_package;
-=20
- #define NCSI_PACKAGE_SHIFT	5
-@@ -317,11 +321,14 @@ struct vlan_vid {
-=20
- struct ncsi_dev_priv {
- 	struct ncsi_dev     ndev;            /* Associated NCSI device     */
-+	struct kref         ref;             /* Reference count            */
-+	struct rcu_head     rcu;             /* Deferred free              */
- 	unsigned int        flags;           /* NCSI device flags          */
- #define NCSI_DEV_PROBED		1            /* Finalized NCSI topology    */
- #define NCSI_DEV_HWA		2            /* Enabled HW arbitration     */
- #define NCSI_DEV_RESHUFFLE	4
- #define NCSI_DEV_RESET		8            /* Reset state of NC          */
-+#define NCSI_DEV_UNREGISTERED	16           /* Device is being unregistered */
- 	unsigned int        gma_flag;        /* OEM GMA flag               */
- 	struct sockaddr_storage pending_mac; /* MAC address received from GMA */
- 	spinlock_t          lock;            /* Protect the NCSI device    */
---- a/net/ncsi/ncsi-manage.c
-+++ b/net/ncsi/ncsi-manage.c
-@@ -1537,6 +1537,9 @@ static void ncsi_dev_work(struct work_st
- 			struct ncsi_dev_priv, work);
- 	struct ncsi_dev *nd =3D &ndp->ndev;
-=20
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return;
-+
- 	switch (nd->state & ncsi_dev_state_major) {
- 	case ncsi_dev_state_probe:
- 		ncsi_probe_channel(ndp);
-@@ -1772,6 +1775,7 @@ struct ncsi_dev *ncsi_register_dev(struc
- 		return NULL;
-=20
- 	nd =3D &ndp->ndev;
-+	kref_init(&ndp->ref);
- 	nd->state =3D ncsi_dev_state_registered;
- 	nd->dev =3D dev;
- 	nd->handler =3D handler;
-@@ -1875,6 +1879,10 @@ int ncsi_reset_dev(struct ncsi_dev *nd)
-=20
- 	spin_lock_irqsave(&ndp->lock, flags);
-=20
-+	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		return -ENODEV;
-+	}
- 	if (!(ndp->flags & NCSI_DEV_RESET)) {
- 		/* Haven't been called yet, check states */
- 		switch (nd->state & ncsi_dev_state_major) {
-@@ -1952,23 +1960,44 @@ int ncsi_reset_dev(struct ncsi_dev *nd)
- 	return 0;
- }
-=20
--void ncsi_unregister_dev(struct ncsi_dev *nd)
-+static void ncsi_dev_priv_release(struct kref *ref)
- {
--	struct ncsi_dev_priv *ndp =3D TO_NCSI_DEV_PRIV(nd);
-+	struct ncsi_dev_priv *ndp =3D container_of(ref, struct ncsi_dev_priv, ref);
- 	struct ncsi_package *np, *tmp;
--	unsigned long flags;
--
--	dev_remove_pack(&ndp->ptype);
-+	struct ncsi_request *nr;
-+	int i;
-=20
-+	for (i =3D 0; i < ARRAY_SIZE(ndp->requests); i++) {
-+		nr =3D &ndp->requests[i];
-+		if (nr->enabled) {
-+			nr->enabled =3D false;
-+			timer_delete_sync(&nr->timer);
-+		}
-+	}
-+	disable_work_sync(&ndp->work);
- 	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
- 		ncsi_remove_package(np);
-+	kfree_rcu(ndp, rcu);
-+}
-=20
-+void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp)
-+{
-+	kref_put(&ndp->ref, ncsi_dev_priv_release);
-+}
-+
-+void ncsi_unregister_dev(struct ncsi_dev *nd)
-+{
-+	struct ncsi_dev_priv *ndp =3D TO_NCSI_DEV_PRIV(nd);
-+	unsigned long flags;
-+
-+	dev_remove_pack(&ndp->ptype);
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	ndp->flags |=3D NCSI_DEV_UNREGISTERED;
-+	spin_unlock_irqrestore(&ndp->lock, flags);
- 	spin_lock_irqsave(&ncsi_dev_lock, flags);
- 	list_del_rcu(&ndp->node);
- 	spin_unlock_irqrestore(&ncsi_dev_lock, flags);
--
- 	disable_work_sync(&ndp->work);
--
--	kfree(ndp);
-+	ncsi_dev_priv_put(ndp);
- }
- EXPORT_SYMBOL_GPL(ncsi_unregister_dev);
---- a/net/ncsi/ncsi-netlink.c
-+++ b/net/ncsi/ncsi-netlink.c
-@@ -47,8 +47,12 @@ static struct ncsi_dev_priv *ndp_from_if
- 		return NULL;
- 	}
-=20
-+	rcu_read_lock();
- 	nd =3D ncsi_find_dev(dev);
- 	ndp =3D nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-+	if (ndp && !kref_get_unless_zero(&ndp->ref))
-+		ndp =3D NULL;
-+	rcu_read_unlock();
-=20
- 	dev_put(dev);
- 	return ndp;
-@@ -175,38 +179,42 @@ static int ncsi_pkg_info_nl(struct sk_bu
- 		return -ENODEV;
-=20
- 	skb =3D genlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
--	if (!skb)
--		return -ENOMEM;
-+	if (!skb) {
-+		rc =3D -ENOMEM;
-+		goto put_ndp;
-+	}
-=20
- 	hdr =3D genlmsg_put(skb, info->snd_portid, info->snd_seq,
- 			  &ncsi_genl_family, 0, NCSI_CMD_PKG_INFO);
--	if (!hdr) {
--		kfree_skb(skb);
--		return -EMSGSIZE;
--	}
-+	if (!hdr)
-+		goto err_msg;
-=20
- 	package_id =3D nla_get_u32(info->attrs[NCSI_ATTR_PACKAGE_ID]);
-=20
- 	attr =3D nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
--	if (!attr) {
--		kfree_skb(skb);
--		return -EMSGSIZE;
--	}
--	rc =3D ncsi_write_package_info(skb, ndp, package_id);
-+	if (!attr)
-+		goto err_msg;
-=20
-+	rc =3D ncsi_write_package_info(skb, ndp, package_id);
- 	if (rc) {
- 		nla_nest_cancel(skb, attr);
--		goto err;
-+		goto out_free;
- 	}
-=20
- 	nla_nest_end(skb, attr);
-=20
- 	genlmsg_end(skb, hdr);
--	return genlmsg_reply(skb, info);
-+	rc =3D genlmsg_reply(skb, info);
-=20
--err:
--	kfree_skb(skb);
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
-+
-+err_msg:
-+	rc =3D -EMSGSIZE;
-+out_free:
-+	kfree_skb(skb);
-+	goto put_ndp;
- }
-=20
- static int ncsi_pkg_info_all_nl(struct sk_buff *skb,
-@@ -240,21 +248,18 @@ static int ncsi_pkg_info_all_nl(struct s
- 		if (np->id =3D=3D package_id)
- 			package =3D np;
-=20
--	if (!package)
--		return 0; /* done */
--
-+	if (!package) {
-+		rc =3D 0;
-+		goto put_ndp;
-+	}
- 	hdr =3D genlmsg_put(skb, NETLINK_CB(cb->skb).portid, cb->nlh->nlmsg_seq,
- 			  &ncsi_genl_family, NLM_F_MULTI,  NCSI_CMD_PKG_INFO);
--	if (!hdr) {
--		rc =3D -EMSGSIZE;
--		goto err;
--	}
-+	if (!hdr)
-+		goto err_msg;
-=20
- 	attr =3D nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
--	if (!attr) {
--		rc =3D -EMSGSIZE;
--		goto err;
--	}
-+	if (!attr)
-+		goto err_msg;
- 	rc =3D ncsi_write_package_info(skb, ndp, package->id);
- 	if (rc) {
- 		nla_nest_cancel(skb, attr);
-@@ -265,10 +270,15 @@ static int ncsi_pkg_info_all_nl(struct s
- 	genlmsg_end(skb, hdr);
-=20
- 	cb->args[0] =3D package_id + 1;
-+	rc =3D skb->len;
-+	goto put_ndp;
-=20
--	return skb->len;
-+err_msg:
-+	rc =3D -EMSGSIZE;
- err:
- 	genlmsg_cancel(skb, hdr);
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
- }
-=20
-@@ -279,6 +289,7 @@ static int ncsi_set_interface_nl(struct
- 	u32 package_id, channel_id;
- 	struct ncsi_dev_priv *ndp;
- 	unsigned long flags;
-+	int rc;
-=20
- 	if (!info || !info->attrs)
- 		return -EINVAL;
-@@ -302,7 +313,7 @@ static int ncsi_set_interface_nl(struct
- 			package =3D np;
- 	if (!package) {
- 		/* The user has set a package that does not exist */
--		return -ERANGE;
-+		goto err_range;
- 	}
-=20
- 	channel =3D NULL;
-@@ -317,7 +328,7 @@ static int ncsi_set_interface_nl(struct
- 			netdev_info(ndp->ndev.dev,
- 				    "NCSI: Channel %u does not exist!\n",
- 				    channel_id);
--			return -ERANGE;
-+			goto err_range;
- 		}
- 	}
-=20
-@@ -350,7 +361,15 @@ static int ncsi_set_interface_nl(struct
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
--	return 0;
-+	rc =3D 0;
-+	goto put_ndp;
-+
-+err_range:
-+	rc =3D -ERANGE;
-+
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
-+	return rc;
- }
-=20
- static int ncsi_clear_interface_nl(struct sk_buff *msg, struct genl_info *in=
-fo)
-@@ -389,6 +408,7 @@ static int ncsi_clear_interface_nl(struc
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
-+	ncsi_dev_priv_put(ndp);
- 	return 0;
- }
-=20
-@@ -479,6 +499,7 @@ out_netlink:
- 				      info->nlhdr,
- 				      ret);
- 	}
-+	ncsi_dev_priv_put(ndp);
- out:
- 	return ret;
- }
-@@ -639,6 +660,7 @@ static int ncsi_set_package_mask_nl(stru
- 			ncsi_reset_dev(&ndp->ndev);
- 	}
-=20
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
- }
-=20
-@@ -650,6 +672,7 @@ static int ncsi_set_channel_mask_nl(stru
- 	u32 package_id, channel_id;
- 	struct ncsi_dev_priv *ndp;
- 	unsigned long flags;
-+	int rc;
-=20
- 	if (!info || !info->attrs)
- 		return -EINVAL;
-@@ -675,9 +698,9 @@ static int ncsi_set_channel_mask_nl(stru
- 			package =3D np;
- 			break;
- 		}
--	if (!package)
--		return -ERANGE;
--
-+	if (!package) {
-+		goto err_range;
-+	}
- 	spin_lock_irqsave(&package->lock, flags);
-=20
- 	channel =3D NULL;
-@@ -690,7 +713,7 @@ static int ncsi_set_channel_mask_nl(stru
- 			}
- 		if (!channel) {
- 			spin_unlock_irqrestore(&package->lock, flags);
--			return -ERANGE;
-+			goto err_range;
- 		}
- 		netdev_dbg(ndp->ndev.dev,
- 			   "NCSI: Channel %u set as preferred channel\n",
-@@ -721,7 +744,15 @@ static int ncsi_set_channel_mask_nl(stru
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
--	return 0;
-+	rc =3D 0;
-+	goto put_ndp;
-+
-+err_range:
-+	rc =3D -ERANGE;
-+
-+put_ndp:
-+	ncsi_dev_priv_put(ndp);
-+	return rc;
- }
-=20
- static const struct genl_small_ops ncsi_ops[] =3D {
+If you want to undo deduplication, reply with:
+#syz undup
