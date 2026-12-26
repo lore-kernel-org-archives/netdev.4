@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309567;
-	b=JZPptL+pKSDlENyrK/9Jb+YrtE0pShJ3bA9K6nb5FCYjb4F8A9HWmOUMWjkApLYVF66W
-	 xaKVWC/d8yBzJp6ynOcVJravvIOzLesoi7smvRbZ31wpaZ1yoLjPwIsb0YfCV1xH/JsOg
-	 WSFyWUX4leqNbpVQ1bu5gY1ci8Qgk1xW8u9u0wltshhZOUG7nRnq60PVQfyDHxtZcVE1H
-	 H8zXtp/M8q8i0bgubFvmgVO3Ze7wqzU2MwHHuOXv5yj+B3RDfaY/cJQ0PiWVz7jWJYzgV
-	 nwtK+ADo0HK8EbXkYtZdgCYPV21woL1n1WjReH9x4IM8V3b0PiHkyvmRvQjqRC5/uZA==
+	t=1798310038;
+	b=WwEpx7GUK7PDoYDAEV9LzxNAFXEOI4SatTNx9JVgJLor8+mC2aQ4Yy64F6S/6FjIP2Bx
+	 zch1iyX8SS6cXognemk8b3nfX/Rp5bnHPDsHHHtoxm5F0N3r5ZB2lJ/5mSouBibEBPHwU
+	 O68A3BW+5B/NGrEFRXu/77o8ynRcerUjkPE26QWPn4VKoPMM9iiwUpOXL/RaVg15ADNsM
+	 5zGEAj+SPcIRwEOsAemocZgh72bM3czQDFAiCe/sNo1PNkMXKTaRK02CFHb/bgFDvatQD
+	 JEV7vDPQoz+KCt9MuiJzPDsUGlHe3dLfmKGuPQGfJEq3QZ5+i2cTme0s8zREB/HAE5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309567;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QG7CfYfZGcwTRl3HIlsQFQVvs51vxlqTGnUvOLjWrkg=;
-	b=mv9kGl4FIgJTP53NByFyKR92zDXthG6uhKgnYVr9d2/3UBOCWAfi5mYikHuslNsdSNnT
-	 +sH6BTiWusbVrliNLnQ6UungKKcsvfseSuGaDbjISKdiXQxIl7b8tzpCG3kalqqCAtNa3
-	 +XAC3lsK66ZRoEOx82dxGfvQCeH+OsZRf8PfmkqzuSvc4xjCjiTMlEpMOncM+ynBsKBdX
-	 lcAU7MwmiqmXplNXsJknyLx5sG2+vg5O1ag94XheldKu9dC71zqKx2m8as5gICdm+FzAV
-	 K6mv6a6aALEfHVER1EVDbY3dmv1iNCaNS76rLxoDJkriXzzx4upCUSL0BcQK2LRixTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310038;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WyjgTkjNjT2rr5dBcvis6gTxLw8WNbdfAXlFnsiEHZw=;
+	b=bMQ1JPdeoGjNMYTlXI1jb95YGByTFWiv67jnUOgFmTYCsLWk7NBil5bTmtJJdkerGr4R
+	 Z1ZAziDJcz46nqhKBaXfu+Dw85Y9wVuNlE+gpI6xoEKDgUHEyWKoTlVC0gfrry3nFbkRZ
+	 wlIAUVsKn+FAoK0Rm4LC+IDqu4z8sBlIWGwrFHC6boFIWu/jOzQKQ1d023K4HgjXEMUEG
+	 8sf63eKvkyB2XFDmqddVW44d317padXMN1wYosqY2cki3GCqpBlk9Zp4Cywb+kdi2a7qc
+	 jp8M8xUd4ce4dC4JBU8KPEZqjh1pJhtB2x1ekMX59Odw5rHTDYJFwyfTAlKJME6B8fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QlkMzn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Upi+L4ip;
+	arc=none smtp.remote-ip=109.224.244.25
+Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887E3606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 18:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCBA606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 18:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCBA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QlkMzn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C18F1F000D9;
-	Sat, 26 Dec 2026 18:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309567;
-	bh=QG7CfYfZGcwTRl3HIlsQFQVvs51vxlqTGnUvOLjWrkg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N9QlkMzngj5XQZMzrrjTzHQz2OEesdDISAE1pWqHuoxaGeTPXThSXmhY8w8w0qho9
-	 J7vAVF+6vo0INMRWaKPbOg73AtcQr2pZV3WFVfZ/a2lVAR6maB82WdfjmY70caBGcr
-	 EyHCy9bGXMLRV/DfUXZDVslxZ5HPS7sbPDsWm+B6t2Yd3zWOjuptNznG4rqOR9E1F3
-	 3rxkqfVwdJo5TesKhzrlqyYKhSOKA3IqduGS2h0rEvxIae8Tece7RbkO77bw+PPCfb
-	 ZNWjyr1+70/udyHpTXS6AuDXEs242rfvQSRZEntI6K/xNsI2fRX5mV2zKmEaujv6eF
-	 PijqmZleM1PhQ==
-Date: Sat, 26 Dec 2026 10:26:06 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Ioannis Barkas <jnyb.de@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org
-Subject: Re: [RFC]New driver for Intel PRO/100 Intelligent Server Adapters
-Message-ID: <20261226102606.64327a40@kernel.org>
-In-Reply-To: <CADUzMVatL04us=thoOmV9A4brb4F3Y0XAgbukY3K=FYncdUnSQ@mail.gmail.com>
-References: <CADUzMVasFDJQcMxy86j+0aZD5yXjR0i=Jnk-575bToQBPM0JOw@mail.gmail.com>
-	<178c63b4-99ec-4c80-910d-a1a5fbb63e30@lunn.ch>
-	<CADUzMVatL04us=thoOmV9A4brb4F3Y0XAgbukY3K=FYncdUnSQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Upi+L4ip
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798310034; x=1798569234;
+	bh=WyjgTkjNjT2rr5dBcvis6gTxLw8WNbdfAXlFnsiEHZw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Upi+L4ipB7JKrJToQIhs2tiCnUNoNNIpWsjQz8dpTv2XEFvL04AQO/3bwvj9dE43V
+	 FZS+CLmCLmzfM1lmfEV6+Vvi/w4xswNE9dA9mQHcirilu2skalYcMcnn3INiRr9vcW
+	 HUGZM7fUUCaYfjdQ8ivJk8xxjcUocY5iqpXAJKHCN6tMZ7cC1Nifmpry6LM3azp8YJ
+	 ieMyZEP/0aIh9HDiSbsi5s7gSY7YOlVLIvlqeIw6qNCIEWKPGgtifyJBuKDtD6g0eU
+	 enmiP6wDWYx+BECOBS/BOVDYxh44eJOz8ZRZDrTv7PCJLda0z6cpnfX3NIuyCH/wn+
+	 3msXfMIUhOsog==
+Date: Sat, 26 Dec 2026 18:33:46 +0000
+To: netdev-bot+sinfo@kernel.org
+From: nasm <kernelresearch@proton.me>
+Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, "jiri@resnulli.us" <jiri@resnulli.us>
+Subject: Re: [PATCH] net/sched: reject re-grafting existing qdiscs onto another TX queue
+Message-ID: <zjgvUBdlMZBMKCSRfQDeh7Xy8GUg5Jud_jg5Bc0Aln8lUWXUbKH1vPMjbAhiJNIcYURNuPDZsiRNgGnJPn7H63d-mwGPOsfaVV1rgKy2Ve8=@proton.me>
+In-Reply-To: <179830619252.3287.2805089546122173774@kernel.org>
+References: <7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s=@proton.me> <179830619252.3287.2805089546122173774@kernel.org>
+Feedback-ID: 178696397:user:proton
+X-Pm-Message-ID: 971651d439fcb28286a8147cd6cd48723e02ba72
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,23 +64,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 26 Dec 2026 14:26:17 +0200 Ioannis Barkas wrote:
-> > On Sat, Dec 26, 2026 at 10:10:06AM +0200, Ioannis Barkas wrote:  
-> > > I have prepared a new driver for the Intel PRO/100 Intelligent Server
-> > > Adapters called e100s.  
-> >
-> > What is the history of this device? Given all the AI script kiddie
-> > patches we get, we don't really want to increase the attack surface
-> > area, unless there is a legitimate use case for these devices.  
+Hi,
+
+This bug was discovered through manual code inspection.
+
+Best,
+nasm
+
+On Saturday, December 26th, 2026 at 6:29 PM, netdev-bot+sinfo@kernel.org <n=
+etdev-bot+sinfo@kernel.org> wrote:
+
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+>=20
 > 
-> The story is that those awesome cards never worked in Linux. Only in
-> Netware, Unixware, Win 2K & NT3.x. Hopefully a gap will close with
-> this driver.
-
-We appreciate your offer to maintain this (AI generated, presumably)
-driver, but since we don't know you, we will still have to double
-check everything. IMO the burden of checking outweighs the benefits 
-of accepting a driver with 0 real life users.
