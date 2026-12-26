@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798312295;
-	b=Rv8zPydfNF9dClxUv6xk92imrWmIPBybRGHKrQ2NNY7oYzqcMv+Sv8ykpQVswYFutD8a
-	 olrwwK5PZrGccANcUp+jvjeQaaxc7kEJR1KdR2LmQLGM0Dit9VLtE+VeMgnJ2AUCzbTyI
-	 w6zp4gGhuyYmrST4nJSuGUyjJZId2/Mbep1vBR7hrQeZbBF9+giwVw2x7bLX+zhSOJFA1
-	 yEucz16Fk+HgMSpCNkUnXxLGCgZcr0bQBJbzUlHZ5K3kLOGVQ4F0pPE56u59Y4H1u18/V
-	 C9NoBg/8ISp9Vg8BwfzhG4Ryi69WtgqA5jDEx2zolwE5NT/2ylqQkya21GuhCFfjT4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312295;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798312366;
+	b=qT2ub5OQ3owpJZeIP98LCrORbduK9EvxbW9nshSwLVrHXuNRaeBMIgqvXrqmwptFafcx
+	 vKVwUOaTZmO84ptfI2LvUZIO9zfBTv/22hdnQa4zZKtTQG4L89W3S6kGNLQm+ADTXYgvG
+	 G/y/xHKUWYN9+bn3HlZo+DHq5ianwTxxjbI6EcudZ2nP+KyCpXgl9yu9TpFWBGjNqAStF
+	 LOqY1/n9WxECWt85c2xH2xjSuonidllzw/RWCaXds2shHO0DJknEzp91H4LAqBiMmbDc3
+	 f/iL8uvsVByUq+JSnObZGYC2U//vqf9JprHonvL9W/1lUN1BVmLs1vY9f6rdpEkQrgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798312366;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mxp7oOxg0WfrIGKIMp8PKfDMdy4EKyLk5gziocOsmUo=;
-	b=OZcyUsQKYuW6kKQQYBIxg7yq2J7jWgz3fxo8f6x8eKtOSaJR6u55jfC+kC0YNxRPJ+Iy
-	 HyfOfQlEA58IsyfxNhjDO2w22pPcKqs3XSWJISLNVPhxApji55ncGQyPc2N3pwIf36t8r
-	 5HQH5DL2F3awFEbi/pj43htOQnS1qYTPlmBK8undBGCFfQKaRIXx5+cgtk6HQ258tc4JM
-	 QQ2ItIhH/flk+I3jDX0yo1Z2deXyqTJcdF4qfBVpzm2gliYfUComLLOGgmPPl84Qw3kyS
-	 VQJr/2cgN4NA27YnuCDIw8G1jy9RR1WEBsX07y8dZOIp42pVp+JSD+o7YmDad2HDtGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUTktrxi;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+	b=uW+NjVOEF9kSCJus7g08VRtufcQNGG6x8UMGKIfUg1kkqxLT0PqTCm2T4oTbzhgnlyOu
+	 ELiywO87b7g+/Gn57X2wvZjTLuTkhpg1CdA9kjq/GVx8EE08HNhpQ9tz2fBrwxayXT9ga
+	 WC5GnXhvURs4qZVQktxGuznyeokPc5Ii89qKmG7aKBkufBVRACabQzxiVph7/gOExTRyX
+	 t1V/avlizqL9N1ncdKPXPYn3u7Ts6BxTlETZmJWzMYG4z/Syd++YzlAQGaylAJVhcTrBg
+	 M98Pjsd5S1W+orrWWvs2zHuSi19RmbIoZFQ1g2vm31KxdkozfPvxqDcBXjAqgQLgDFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=w3DFj6bR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A405606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 19:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A405606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230B0606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 19:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUTktrxi
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so520233f8f.0
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 11:11:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=w3DFj6bR
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b92735a6a5so28222527b3.1
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 11:12:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798312364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AZKFz2LMD/RpyO69Td1gvoVjjxR9kVvHXBBTBYsv+fegdRkffBJnV1YVq/opFrwAMY
+         sT7YL8sLoiuvowB7OHWvVqPRcbDy56Z/hjXG//z/yL3if/LVOm5R+YpU/H6FhUiaWMEo
+         MDanneT4vvrlcGpvpo2+LgFwXj36ppTuW3F7/0J1HlQE8JwbavKNNRjeQpnD0UZsHj+/
+         ttF4WvZeZxp05Qzg4YJU1knjW/g0sgX6wWowzTVpBvc25056DSCGyNgyXug/YgWdpH7Q
+         2LZ5GdEjuOqoPugL2pL9lEMg6AmYT4GrysTE8qRGzqA8vt9fbk96pfiGd9Z/xBE/8s7f
+         XYlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+        fh=O1H4LcRkj5rdpHO1Yw3FaPUVe1wAQAoRgDeznHqG52Q=;
+        b=kB6n1sb2j7hcr+/3yMZSq2XUndkS++DpKe1f43VQV5wgfpXEmW9JCK5evgUbfU/HlH
+         8vrHpNNOBWXVP16XRnjTNJEX06wJ1Ux69l+MQy9CJgGG8ewjmUpE+ISrvtcO5cAGgc8B
+         gjYcGURtE8Q0eYuAOXZfPjZIxgBzxXXAbhzGv9iI2nCOqbKee8bWQX6berklFCQwAdJh
+         EdeY9/b3fqHuyymk48D2i3gaDz0tr+AIUUGuX8IX2S0dT0i9vooi5AF6jzzPwfo+aTX/
+         noknxgZJLuRwLNSDDgjxK90p050hQhWZySxRNGHueNoFEVu5P5yvNzSv/C/FFuo1hz+2
+         YQmA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798312293; x=1798917093; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mxp7oOxg0WfrIGKIMp8PKfDMdy4EKyLk5gziocOsmUo=;
-        b=AUTktrxitS9KyUJrdWM768XYyNFz3UWexTuQLTOR04RZlV3HG49OvZSxFI4cas/Z9w
-         G5CaywQjCHYX7uGcpEjEs4hfD/oigM6idc2PKeGV3OLECEmOQsNMb85xxk9eIwmVDI75
-         BWNVOCXN+bsjQXG6U5DPkhc/i2XF9W2oiCcOR30gPd7l7wkNNgNjSA5xvOTu46LAmrkd
-         VJoxdkYcR6v/TlPFtDg16Rpf4N4iAQOSYfWlJFMe3w4Xo23ezHsZ9LL+TiT46h5DQ/nr
-         WBF44pJAxBgGgsA5eIAjhv7ASW7uJu87cB0IgoDD00a7oqlDrtjDP/Fy9IwMSX4orVOo
-         F2eg==
+        d=mojatatu.com; s=google; t=1798312364; x=1798917164; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+        b=w3DFj6bRGnfqympoJRMyxS93XuGAU/S2XA17tZlPaIfpdIj+uHvfMgi7JXVDc+EuIR
+         8t69q+8CKthcsHL8BpbQdL1sP4twDvzDuCbV6uOcfqMZ/yjdzOHy/Dto1AIuO0IBpt54
+         pHgYpgu9aM0HRtaGPLrmhTjB3WTM85psR9UL8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798312293; x=1798917093;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mxp7oOxg0WfrIGKIMp8PKfDMdy4EKyLk5gziocOsmUo=;
-        b=VY276NUHVALNAQcJ0l5mUJWCQkhM3m3D7kM3WoiRgr4XjgTapGhuSmjNFBZrKGurQm
-         eJUCUeTTRm2bI2sWU5aTwGUzAGKZmO9OBV2LlAgSy6kMNH8V58Gflb06eKQxbjGGX0fk
-         p1K74zQcFqagayIGhZrwPfD1qmzumSeMxrgkfh6TrjDQ5U/KZuYdwkpcWozuXdienR1C
-         JN6dz0SENaHBHgRub/g5UI4r+ZNS7OorSq1GlyFlNMdaeSGxCB9uPNS/4wkEpYFPmT0c
-         arssyQ1i1uxb17rgy8BAC+55orMlrstiS41WwTMukAC4HAE3T8TJ+WXlDAHTK4e7v2JV
-         sziA==
-X-Gm-Message-State: AB4q+uFoGmH8HsSXCgBQRoyatC1cMTD11fcgD6xjNWeurn3XN7qyzaie
-	msUfaAzI+Jy1lsiMy+ZkoVkaiT5kNptiL8LHe0bMIXmVJdUZaV4xC83/
-X-Gm-Gg: AZFdTZc9CZb19vAHS8wJyMn+kd0APy6eYUdLQkXEb/nU7qtgBKPhEWEQnqwHeLGqcmo
-	jOes2nFJkAIYYGFpJn5mD73nS9yi0dtEXt06NavZht4Uecn0rU00WGOEy5XfV2NIAU5rdUdEwnz
-	uExh1iUiR5vfhhGP1BY2YqyxDs3/onoJLnRR+XeWMVROCfx0MoLFJL84/9MtK1NhjFPVQ9fLqcV
-	LD07KKcsSFo+Kd5HlO6qs8h7mbUqnYDZqmtUq53LQMvyz4D2rGi8tkI4K5k7ievUoe4vrpd46WY
-	EbPQHoK9gRODh/ZqUXS/qY0Fib9PNZpKgYcVy0mZ0WHoWxdmmwpg5wNf6uHP+795vMGgehcAavn
-	xI5kgZkkYwhfyC0rzEETWRll/bHBkcFoniRsR73YGhYfL5H/jY953saCsrV7AlTiYvZPwHPFlz7
-	4s6lfrlVkDo+9f0opI7NOash0FPl9MdC2eOlGRrLtNdVDd8Jgq18WFxh3g6bb4zie/dp3UJPFHi
-	qJAN+NFHXKWO5/yoiQ9Eh8hg51aZF7zmqa0FWYpTlUTzcWgAy2T22iaIeeIXTafUydBHqvow35C
-	Ki4Q63t5s3IYVVc33qk35XTQfuLx+jfD3NCf8fY7dXoDMah6
-X-Received: by 2002:a5d:59c2:0:b0:4ba:a47a:f21d with SMTP id ffacd0b85a97d-4effb797346mr24758963f8f.1.1798312293395;
-        Sat, 26 Dec 2026 11:11:33 -0800 (PST)
-Received: from pop-os.. ([89.28.56.173])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm46998061f8f.12.2026.12.26.11.11.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:11:32 -0800 (PST)
-From: Albu Victor-Marian <albu.victor.m@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	"Martin K . Petersen" <mkp@kernel.org>,
-	Albu Victor-Marian <albu.victor.m@gmail.com>
-Subject: [PATCH net-next] net: natsemi: handle closing a suspended device in netdev_close()
-Date: Sat, 26 Dec 2026 21:10:08 +0200
-Message-ID: <20261226191008.298169-1-albu.victor.m@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1798312364; x=1798917164;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+        b=VzjxXNoylJnpABmxXuu01zU5m00/u2/Vx44+nJ592/58Nepq56G1rfBrVxeTQYZaXd
+         6C0GwxqZhy3odWhxM0QZR5oPVCZWs8MXWt1h6osix7+18qFOnuLMBibP/GjKudJKkoKT
+         ZQu3JJQBIWp7X1IgfxIAtikR4U/K8UkfmdMByXHzh95Fr/66Gc2CYj2bNUI3wykgEAyn
+         xEe2l2LtDuWK3cgTqhdurtVVrDudeQ81YQVTr7UYiXaLcpUYfXrQLbLIicNVKSM+gugs
+         VzifkEQmSM6hxtTQo13Tq0AJVyW2s4lMOZRkvZ1kHc6RJq0pJONEHYbpdaYEKIQ9wYMd
+         eOpg==
+X-Forwarded-Encrypted: i=1; AL+hErEaP5IwCWAVaMUhvj1d+5SO/kJy/Pj6XhjxB0LPvXFOO5gY4acbTuHPQzmD+ASf/THIn6fj3JY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWviwEUXC0YuIqtjwOBaOi0q0/SKNSs0C9JFGTjS2mPpWONYbF
+	jkyb0Dh9HS3XFz281WFfDupJUy3AfDSmYlgSVBaoxpN2f976/ScKk9u6ZUkmSTGRgsZMrfQEFwL
+	BibpX2ZlMDHi6lppIdoJAb5NMAYnpMeHjv80ge1qG
+X-Gm-Gg: AZFdTZdizOlOBNgbtzn7q8xqJYDgumHR9ddK5liwiicxZey2OVOuWgbk2t3xUn1itCb
+	uwS01CKzFQV7MfzP1aU821OextNFNzf3J8xIJJU0bH7g24QI+xLLHm+Qw24mO1nLn2aKglSlfrl
+	3Spj+sbR+xes5vOG+Ob3Va9sQkrQUJrEHRKRzssYeXeWL5P8RsBf6ytwUzn63Ua4JWeAqMxZY8p
+	9WQjI+JaO2XlQf77VwyzNlkEaiwqtw1Zy6o5wwa3ezVFGO4WJFRBzypd2WInqYKpOofPW7DZQsZ
+	6baVooBVlu6Q4h1LleGmcyMcMA/mAyguvT3HE4IXzCCMmLOYUVKZc9hPN4M6uD3wezK/C8xDJUN
+	BqDCGCS9VBSVavGn9ZiaKj2lmcs2osvBaHqdOo53EUc0fQSRKiGKsIsGjooUbukQXMNnpUo2UxQ
+	Jqjmfi/dPDV4dXHR4MVA==
+X-Received: by 2002:a05:690e:4009:b0:682:bf1:d303 with SMTP id
+ 956f58d0204a3-6820ebc1c50mr5808525d50.103.1798312363998; Sat, 26 Dec 2026
+ 11:12:43 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,80 +102,158 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com> <tencent_C7DE5AEC3BAA62AC7268FD4E1B5854891F0A@qq.com>
+In-Reply-To: <tencent_C7DE5AEC3BAA62AC7268FD4E1B5854891F0A@qq.com>
+From: Victor Nogueira <victor@mojatatu.com>
+Date: Sat, 26 Dec 2026 16:12:33 -0300
+X-Gm-Features: Aa3M54raVA70vqZb114BJtfCk7k4udv_k13ImA9US6vXMk_YDEbgGcX4fY3Jyc8
+Message-ID: <CA+NMeC9W9nxJUbPS0m3VfZb_jGiKjvmOEETX8n11PM_EhYRY=w@mail.gmail.com>
+Subject: Re: [PATCH net v2 1/2] net/sched: sch_qfq: handle reentrant
+ qlen_notify in qfq_dequeue()
+To: pikaball <pikaball@foxmail.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Closing a suspended/detached device (!netif_device_present(dev)) in
-netdev_close() calls napi_disable() a second time (deadlock) and
-touches MMIO registers after natsemi_suspend() already stopped the
-device.
+On Thu, Dec 24, 2026 at 10:33=E2=80=AFAM pikaball <pikaball@foxmail.com> wr=
+ote:
+>
+> qfq_dequeue() caches q->in_serv_agg in a local pointer before calling
+> qfq_peek_skb(), which invokes the active child qdisc's ->peek()
+> callback. A child qdisc may drop its last queued packet during ->peek()
+> (for instance sch_netem feeding a zero-limit child qdisc) and call
+> qdisc_tree_reduce_backlog(), synchronously re-entering
+> qfq_qlen_notify() -> qfq_deactivate_class() -> qfq_deactivate_agg().
+>
+> When that occurs for the last active class of the current in-service
+> aggregate, qfq_deactivate_agg() already charges it and selects a new
+> q->in_serv_agg via qfq_choose_next_agg(), unlinking that newly chosen
+> aggregate from its group slot with hlist_del() (setting pprev to
+> LIST_POISON2) and advancing grp->S.
+>
+> Once qfq_peek_skb() returns NULL (len =3D=3D 0), qfq_dequeue() continues
+> with its stale local in_serv_agg pointer and invokes
+> qfq_choose_next_agg() a second time:
+>
+> 1. If another aggregate is eligible, the second qfq_choose_next_agg()
+>    overwrites q->in_serv_agg and strands the previously chosen
+>    aggregate: it still holds active queued packets, is no longer
+>    q->in_serv_agg, and has already been unlinked with LIST_POISON1/2.
+>    Subsequent class deletion, qdisc replacement/deletion, qdisc reset,
+>    or netns teardown enters qfq_slot_remove() and faults in hlist_del()
+>    on LIST_POISON2:
+>
+>   [    5.827915] Oops: general protection fault, probably for non-canonic=
+al address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+>   [    5.830230] KASAN: maybe wild-memory-access in range [0xdead00000000=
+0120-0xdead000000000127]
+>   [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+>   [    5.842289]  <TASK>
+>   [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+>   [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+>   [    5.844013]  qfq_delete_class+0x24a/0x530
+>   [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+>   [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+>
+> 2. If no further aggregate is eligible on the second call,
+>    qfq_choose_next_agg() returns NULL and qfq_peek_skb(NULL, ...)
+>    dereferences a NULL pointer.
+>
+> Reload q->in_serv_agg and retry whenever q->in_serv_agg changes or the
+> peeked class becomes inactive across qfq_peek_skb() (bounded because
+> each deactivation removes an active class and reduces sch->q.qlen).
+> If qfq_choose_next_agg() still returns NULL, warn with
+> DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) and return NULL.
+>
+> Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
+> an unmodified kernel without error injection using the two tdc cases
+> added in the follow-up patch (a root qfq qdisc on dummy with class 1:1
+> hosting netem delay -> pfifo limit 0 and one or two delayed peer
+> classes).
+>
+> Before this patch, tdc case 7e31 triggers a NULL pointer dereference in
+> qfq_dequeue() and tdc case 7e32 triggers a LIST_POISON2 GPF in
+> qfq_deactivate_agg(). After this patch (built with W=3D1, KASAN, and
+> CONFIG_DEBUG_NET), all 13 non-scapy qfq.json tdc tests including 7e31
+> and 7e32 pass cleanly without warnings.
+>
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR c=
+ost")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: pikaball <pikaball@foxmail.com>
+> [...]
 
-Return early after freeing the IRQ/ring and stopping the carrier and
-queue. Keep np->hands_off set until natsemi_resume() clears it when
-!netif_running(dev), so callbacks like set_rx_mode() stay off the
-suspended hardware.
+Looking at this again, I see a case that still causes an oops...
 
-Drop the FIXME: natsemi_suspend() already applies the same WOLCmd and
-ClkRun settings, so there is no need to wake the NIC on close.
+It's essentially the same idea behind your reproducer, but on
+agg_dequeue's peek instead.
+It needs a qfq as the child. Something like the setup below:
 
-Signed-off-by: Albu Victor-Marian <albu.victor.m@gmail.com>
----
-Notes:
-- Compile-tested on x86_64 with W=1 (default config and with SUSPEND
-  and HIBERNATION disabled); checkpatch.pl --strict is clean.
-  Not runtime-tested due to lack of DP8381x hardware.
- drivers/net/ethernet/natsemi/natsemi.c | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+tbf 1: (root, rate 8kbit)
+ |
+qfq 2:
+ |
+ +-- class 2:1 (weight 1)
+ |    |
+ |   qfq 3:
+ |    |
+ |    +-- class 3:1 (weight 1)
+ |    |    |
+ |    |   netem 4: (delay 100ms)
+ |    |    |
+ |    |   bfifo 5: (limit 500)
+ |    |
+ |    +-- class 3:2 (weight 10)
+ |         |
+ |        pfifo (default)
+ |
+ +-- class 2:2 (weight 10)
+      |
+     pfifo (default)
 
-diff --git a/drivers/net/ethernet/natsemi/natsemi.c b/drivers/net/ethernet/natsemi/natsemi.c
-index 35a63b78880be..816cf3b69cc78 100644
---- a/drivers/net/ethernet/natsemi/natsemi.c
-+++ b/drivers/net/ethernet/natsemi/natsemi.c
-@@ -3160,6 +3160,19 @@ static int netdev_close(struct net_device *dev)
- 	struct netdev_private *np = netdev_priv(dev);
- 	const int irq = np->pci_dev->irq;
- 
-+	if (!netif_device_present(dev)) {
-+		/* Device is detached/suspended; natsemi_suspend() already
-+		 * stopped NAPI, timer, interrupts, and Rx/Tx, drained the
-+		 * rings, and applied WOL settings. Keep np->hands_off set
-+		 * until natsemi_resume() clears it.
-+		 */
-+		free_irq(irq, dev);
-+		netif_carrier_off(dev);
-+		netif_stop_queue(dev);
-+		free_ring(dev);
-+		return 0;
-+	}
-+
- 	if (netif_msg_ifdown(np))
- 		printk(KERN_DEBUG
- 			"%s: Shutting down ethercard, status was %#04x.\n",
-@@ -3172,13 +3185,6 @@ static int netdev_close(struct net_device *dev)
- 
- 	napi_disable(&np->napi);
- 
--	/*
--	 * FIXME: what if someone tries to close a device
--	 * that is suspended?
--	 * Should we reenable the nic to switch to
--	 * the final WOL settings?
--	 */
--
- 	timer_delete_sync(&np->timer);
- 	disable_irq(irq);
- 	spin_lock_irq(&np->lock);
-@@ -3346,6 +3352,11 @@ static int __maybe_unused natsemi_resume(struct device *dev_d)
- 		enable_irq(irq);
- 
- 		mod_timer(&np->timer, round_jiffies(jiffies + 1*HZ));
-+	} else {
-+		/* Device may have been closed while suspended. */
-+		spin_lock_irq(&np->lock);
-+		np->hands_off = 0;
-+		spin_unlock_irq(&np->lock);
- 	}
- 	netif_device_attach(dev);
- out:
--- 
-2.43.0
+Now say the inner qfq has two packets left, A and B, both in the netem
+class, and B is larger than the bfifo limit, so it gets rejected:
 
+outer qfq_dequeue()
+  agg_dequeue()
+    qdisc_peek_len()
+      inner qfq_dequeue()
+        qdisc_qlen_dec()                qlen 2 -> 1
+        agg_dequeue()                   takes A
+          qdisc_peek_len()
+            netem drops B               qlen 1 -> 0
+              outer qfq_qlen_notify()   class and agg deactivated
+      A is requeued in gso_skb          qlen 0 -> 1
+      returns the length of A
+    list_move_tail()
+
+If the deficit is smaller than the length of A, list_move_tail() puts
+the class back on agg->active, but agg is no longer in service or in a
+group slot.
+After that cl_is_active() is true, so new packets don't schedule the
+class and it stalls. Deleting its child qdisc then calls hlist_del()
+on agg a second time and causes the same oops you reported.
+
+To be clear, the idea behind your patch looks fine and is not the one
+introducing this issue, but since you are already touching this area
+you could fix this one as well.
+What fixes it, on top of your patch, is decrementing the qlen after
+agg_dequeue returns a packet:
+
+skb =3D agg_dequeue(in_serv_agg, cl, len);
+if (!skb)
+        return NULL;
+
+qdisc_qlen_dec(sch);
+
+That way, the inner qlen doesn't reach 0 while it still holds A, so
+the outer class isn't deactivated by mistake. hfsc_dequeue() already
+does it in this order. WDYT?
+
+cheers,
+Victor
