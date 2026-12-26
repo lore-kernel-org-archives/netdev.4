@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798325488;
-	b=MGy82J5VmI4Dso5Ri79NKvYf++Lwsjk47HAzQIroYGi6v0vxbjpSz8j8juwu8gkTUil5
-	 v2RYr+lf0mWbEfWeRTstlG4ryqWWh6br4hPwhTdaRcCLQ2OpkL99zMwgzsWMaWf9NeXcQ
-	 7kmS10knSG/Z3G9uUmrrSnkeyk1/WFPhrpNFwKCWWzIK7T1+US7dcI6Ji6mtPAuGx78b3
-	 ppEU+Tq6WkgTzQweO2J3Dwle027pTzEAKr5fTAFmK6P7vaN6xckSpbwedNw7suAGi+98v
-	 7aHJI1tabrWssBDgptUcAznY5K5qLZhwKmPdeXp9/BfTOMV8AvQ0/bhB3STFRcWN8iQ==
+	t=1798325919;
+	b=gLdp0DeSA5RYNvNF4ZnrUegW7/I0T22pvio62Rnt+LChKsji6bn/+CneaNZrBiIY6wzO
+	 3uwz5nc5R31jql+0rGPULqSHEpgBCiHvdtRMjyzyPreRyB08Iz9jYVelXYPPd0bLN44sf
+	 77Mwd4tt14ch2rNYmtSyOSzpN9uet6QEh2WY2MISoBfparLPX75fYSqZEheI9r/ON0a7z
+	 4KEMMUXRG+5X0o2wf5CnewWeoUuXcCaXXaRTyb7S99HZYKnnkEwqFIKJSSm6tePFAreza
+	 WfjuBqM2wCHohUp//1aAXlmVMQfKSrOsBw2VJjp7WuG6xKeeIvarEj9ZVr37jqTAe0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798325488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798325919;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GvBRSI0PsxPfXLU0TE6cAPkoT1q5XyftAdKyHgeRNuc=;
-	b=LBavcSIYY9k8Tt3wC3q1r6jlYWImZ1R/f+toxGHeezws7bJ8V/NTq/nqOwzFB5ZGbJ6i
-	 DyRzW5b5+MPlO0wnDqjqjGJZplWaB3YY++Hxz5Ym6QZ6V3Cbwi02GlRdDy8IDuZPG1xQ9
-	 FGQQllKehBFTCcOIuGeftfY/H6Sd7wKed67dELa7nIU/xjI7lc2nJX+nwz8E5r3q7MzPD
-	 XPoZ7HFOvepAQekah0RFBFiqrGwRKmPZGnvM8XvHxsRPlM1ZdLohQY8E3Tya1iA/x6Rlu
-	 4/6kapLYJbpM1Ns4y1XUhAD31FA4DKatFtKeyBcUyotaxe75T5YecYnhgoAaNDh2tWA==
+	bh=+dFSAEwL6QyTeDIhEVfUpENrnlpTGH2pwQsb9hY3tAM=;
+	b=0LqhePxqWbn3v5K5LIN2j6nRQi69AN4YIQzZ7Al+UJDB3g5zf6hjffcxWk2vur3ycEYM
+	 i+fhH0YnW8R84dHyyxnPk4593DD62U+NHl1O+/WTw+FxUG9Bm7ng4hG8bNsqt7mnvdSMI
+	 Q6eF18kMl16+WlLsGZOb0aB4wuk6+6ZOgONPA06uSsBtqYhsnHQZs8BNos/RQDG7MYnX1
+	 8CgnVQySoeGHsL5N03eEJSHuOjN1L3FAtyhWVQ3UY1pUP8xqVEbLCr3un4eU9xFiR2YWj
+	 u8rZStuBXhYp9iVVWEkg53HHBaF8x8dtbkJGab4txRSgrKGX5yDhbHEWgp0Frlc80fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5V6URrJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjA2+gLi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B94606A31A;
-	Sat, 26 Dec 2026 22:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3982B606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 22:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5V6URrJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CFC1F000D9;
-	Sat, 26 Dec 2026 22:51:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjA2+gLi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3AC81F000D9;
+	Sat, 26 Dec 2026 22:58:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798325488;
-	bh=GvBRSI0PsxPfXLU0TE6cAPkoT1q5XyftAdKyHgeRNuc=;
+	s=k20260515; t=1798325919;
+	bh=+dFSAEwL6QyTeDIhEVfUpENrnlpTGH2pwQsb9hY3tAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X5V6URrJupTeWQ6DZo+2ilfYVMHnV40vTkim64zbNTW2IbDT0qhJAfgGPjsqttdPg
-	 gnQWoks3dQfgH5q1DcvP42oBVeTjwFw/jCgCl/sLzrj+KVA87fmtj5PWOR17XGXDHX
-	 l1ifNFA8eqFBbjoq8/Kuw7pPJ3HYVJvDBqa3sZ/vcnNp3rcHKrZvGNxSmX3gS3jAcY
-	 jmd2C+DkBvWnj6CCZkvcOWYc/FjvneIO+TVVRt5oYv1ddmGIwxpP7WnELQ2EJScQ0n
-	 xvBaPHtMT+UTLBqDl8nCcH3x1ruPYyAjOhDNIS3lvoJiDh3EOlrwWXhvrdxWahMnTj
-	 uzJ3mb1uWOmBw==
+	b=MjA2+gLiz1AiC+Ymt104VA2LcdCkXYAML6Lq5NhxHHAcSqw4+sty1dFH3L6RA0FfI
+	 CcfN90GExuZgV27OuufhLthQ0+cf6HjEl20YMOkOUHedro0ufPXcnRo8rD5ageRcGQ
+	 TNwQcxXhVDMuKwu4Io+AepHoNcTSRUtDmKfmWvCoJsiswiSDGTPOL0CzbhOebbd1hp
+	 8psNmPNCLGw32e0Ge8ucjZ9mBBnPpDwfDvJDJEOaZ9CGVqFmcSZs4DyxbDVVBfuhFI
+	 y2lL6xtubo9xHrkR2wIZ7wYkb4VIsdpKBf1DvOP7O5X/tSKpSvRcSYR1GKFB1WhrCx
+	 KEJE1TiUIOwQA==
 From: Jakub Kicinski <kuba@kernel.org>
-To: jiayuan.chen@linux.dev
+To: linusw@kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
-	netdev@vger.kernel.org,
-	edumazet@kernel.org,
-	ncardwell@google.com,
-	kuniyu@google.com,
+	luizluca@gmail.com,
+	alvin.sipraga@analog.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com,
 	davem@davemloft.net,
+	edumazet@kernel.org,
 	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	lorenzo@google.com,
-	aditi.ghag@isovalent.com,
-	martin.lau@kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net] tcp: fix race with a child's owner in inet_csk_listen_stop()
-Date: Sat, 26 Dec 2026 14:51:18 -0800
-Message-ID: <20261226225117.1256451-2-kuba@kernel.org>
+	f.fainelli@gmail.com,
+	idosch@nvidia.com,
+	kurt@linutronix.de,
+	vladimir.oltean@nxp.com,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v2] net: dsa: realtek: rtl8366rb: accept the first VID above 15
+Date: Sat, 26 Dec 2026 14:58:36 -0800
+Message-ID: <20261226225837.1269923-1-kuba@kernel.org>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261220002537.114902-1-jiayuan.chen@linux.dev>
-References: <20261220002537.114902-1-jiayuan.chen@linux.dev>
+In-Reply-To: <20261219-rtl8366rb-vlan-15plus-fix-v2-1-1d6b03befb11@kernel.org>
+References: <20261219-rtl8366rb-vlan-15plus-fix-v2-1-1d6b03befb11@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,117 +74,70 @@ Content-Transfer-Encoding: 8bit
 This is an AI-generated review of your patch. The human sending this
 email has considered the AI review valid, or at least plausible.
 ---
-tcp: fix race with a child's owner in inet_csk_listen_stop()
+net: dsa: realtek: rtl8366rb: accept the first VID above 15
 
-This patch makes inet_csk_listen_stop() take each child's socket lock with
-lock_sock_nested() before bh_lock_sock(). It now waits for an existing
-owner instead of destroying the child underneath it. BPF context can't
-sleep, so tcp_abort() skips inet_csk_listen_stop() when
-has_current_bpf_ctx() is true. In that case bpf_iter_tcp_seq_show() calls
-it once the iterator prog has returned.
+This commit makes rtl8366rb_is_vlan_valid() check against the full
+4096-entry VID range whether or not 4K lookup is enabled. Previously,
+adding VID 100 before any other VLAN failed because the check used the
+16-entry member table limit. The private-data argument is removed from
+the helper and from its three callers.
 
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 1404f2132e84c..395fdad0a6216 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-
-[ ... ]
-
-> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
->  		struct sock *child = req->sk, *nsk;
->  		struct request_sock *nreq;
+> diff --git a/drivers/net/dsa/realtek/rtl8366rb.c b/drivers/net/dsa/realtek/rtl8366rb.c
+> index 2e6ce1261a8c9..37b9af7c02446 100644
+> --- a/drivers/net/dsa/realtek/rtl8366rb.c
+> +++ b/drivers/net/dsa/realtek/rtl8366rb.c
+> @@ -1631,18 +1631,9 @@ static int rtl8366rb_set_mc_index(struct realtek_priv *priv, int port, int index
+>  	return ret;
+>  }
 >  
-> +		sock_hold(child);
-> +		/* The child is in ehash and can have an owner, wait for it */
-> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
->  		local_bh_disable();
->  		bh_lock_sock(child);
-> -		WARN_ON(sock_owned_by_user(child));
-> -		sock_hold(child);
->  
->  		nsk = reuseport_migrate_sock(sk, child, NULL);
->  		if (nsk) {
-> @@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
->  		reqsk_put(req);
->  		bh_unlock_sock(child);
->  		local_bh_enable();
-> +		release_sock(child);
->  		sock_put(child);
->  
->  		if (!has_current_bpf_ctx())
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index f4a0afa862ba9..4375d2d680c9e 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
->  
->  	if (sk->sk_state == TCP_LISTEN) {
->  		tcp_set_state(sk, TCP_CLOSE);
-> -		inet_csk_listen_stop(sk);
-> +		/* bpf_iter_tcp_seq_show() does it after the prog */
-> +		if (!has_current_bpf_ctx())
-> +			inet_csk_listen_stop(sk);
->  		listener = true;
->  	}
->  
+> -static bool rtl8366rb_is_vlan_valid(struct realtek_priv *priv, unsigned int vlan)
+> +static bool rtl8366rb_is_vlan_valid(unsigned int vlan)
+>  {
+> -	struct rtl8366rb *rb = priv->chip_data;
+> -	unsigned int max = RTL8366RB_NUM_VLANS - 1;
+> -
+> -	if (rb->vlan4k_enabled)
+> -		max = RTL8366RB_NUM_VIDS - 1;
+> -
+> -	if (vlan > max)
+> -		return false;
+> -
+> -	return true;
+> +	return vlan < RTL8366RB_NUM_VIDS;
+>  }
 
 [Severity: Low]
-With this guard in place, and with bpf_iter_tcp_seq_show() calling
-inet_csk_listen_stop() only after the prog has returned, does any caller
-still reach inet_csk_listen_stop() with a BPF run ctx set?
+This isn't a bug, but this removes the only reader of
+rb->vlan4k_enabled. Should the field be removed as well?
 
-The remaining callers are inet_csk_listen_start(), __tcp_close(),
-tcp_disconnect(), tcp_abort() (non-BPF only), bpf_iter_tcp_seq_show()
-(after bpf_iter_run_prog() has reset the run ctx), mptcp_check_listen_stop()
-and mptcp_listen(). None of them appear to run with a BPF run ctx set.
+After this patch the field is only written. Here is
+rtl8366rb_set_vlan4k_enabled():
 
-If so, this check at the end of the loop in inet_csk_listen_stop() is now
-always true:
+	struct rtl8366rb *rb = priv->chip_data;
+	...
+	rb->vlan4k_enabled = enable;
+	return 0;
 
-net/ipv4/inet_connection_sock.c:inet_csk_listen_stop() {
-    ...
-		if (!has_current_bpf_ctx())
-			cond_resched();
-    ...
-}
+And here is rtl8366rb_set_vlan_enabled():
 
-It also suggests that BPF context is still supported, while the same loop
-now calls the sleeping lock_sock_nested() on every child. Should this
-guard be dropped?
-
-Two comments further down in tcp_abort() also look stale now that
-inet_csk_listen_stop() takes the child's owner lock:
-
-net/ipv4/tcp.c:tcp_abort() {
-    ...
-	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
-	local_bh_disable();
-	bh_lock_sock(sk);
-
-	/* An unaccepted child might have been closed by
-	 * inet_csk_listen_stop() while we were not holding its BH lock.
-	 */
-	if (!listener && sk->sk_state == TCP_CLOSE) {
-		ret = -ENOENT;
-		goto out;
+	struct rtl8366rb *rb = priv->chip_data;
+	...
+	if (!enable) {
+		rb->vlan4k_enabled = false;
+		ret = rtl8366rb_enable_vlan4k(priv, false);
 	}
-    ...
-}
 
-The re-check came from commit dbd62ad55a4c ("tcp: avoid double destroy in
-tcp_abort() of an unaccepted child"). It covers inet_csk_listen_stop()
-closing the child while holding only the child's BH lock.
+The declaration and its kernel-doc are still in struct rtl8366rb in
+drivers/net/dsa/realtek/rtl8366rb.h:
 
-With lock_sock_nested(child) added, inet_csk_listen_stop() now waits for
-the owner. That owner is tcp_abort()'s own lock_sock(), or the lock_sock()
-in bpf_iter_tcp_seq_show() in the BPF case.
+ * @vlan4k_enabled: whether 4K VLAN mode is enabled
+...
+	bool vlan4k_enabled;
 
-If inet_csk_listen_stop() gets the lock first, tcp_abort() already sees
-TCP_CLOSE at the earlier "Avoid closing the same socket twice" check and
-returns -ENOENT.
+Could this patch also drop the field, its kernel-doc line, and the two
+assignments? The rb locals in both setters would then be unused and
+could go too.
 
-Can the window described by that comment still be hit? The commit message
-mentions dbd62ad55a4c as the alternative approach. It doesn't say whether
-this re-check is kept on purpose as a defence.
-
-Should these comments and the re-check be updated or removed?
+[ ... ]
+-- 
+pw-bot: cr
