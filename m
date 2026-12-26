@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798288286;
-	b=nb+SdmKNt0Sejnno8E7pv8/k4fs5Y7rW50Ia98z9+JRtlMXpyYX1Bosa3jcO56hFQzsf
-	 Cu9AR3oV7sBwAOn3H1KU3paZX/V3vwsVebMP+H6MRVY7q98T+mtcWVZOL2X0dTBlxdyL2
-	 +qctKMRi4RmD56I8dxWrx+nTVmDeoV7JUBOsTBzoYBTr9jHZ6gAEmfVHEil42VZqDuhJD
-	 JrK76mBR1e1fVJtYyFxEbFTLJbXz4OGYBDb2MtYGdSEkaeeSlQBUfmSMdAigRgxOG3+4t
-	 MvvbMYH0W3ojlE8m0EWVRMVL184DQ85QwygcliFotUf3bWxMtPwD2+d/lhp9O28qDfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288286;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fCTr99Cu6rlpV+DZGnjxFr+sSct6Rz1Gj4fj0lgPAwE=;
-	b=UtAJrfePU07550J37qxQU/EFLyTZzdyboN8uNVIFgxjXfkgO3wAqh76zk6gaCr3HTxZD
-	 mO0S48/C3jBOJxC4tVKz6Inwa2lXKof9KdZMRNH+Iwmh1EnGE6FV+N1uIih3e/R34QsPL
-	 EUicb/24Hzl+vB2dJ0t5GRvUo94b8QOSZNVNkXgReIq02rTCXIzJeQhcSsOCgsoFIS3JK
-	 +7SMZXWK+na/ztRUcMRhQne+ABLfe3BTklzXwVOM54eDCSrnvBPoa6tQH7MNQvX2vruxS
-	 diCXKnBcl1a8PEPPsNjdJfVo/VBXD551HOBBN3RY4bPYMs/ZwOukYf2MbOboS8ExtVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PDjG0CyK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.24
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011024.outbound.protection.outlook.com [40.93.194.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798290930;
+	b=qffDMdL2GxdCIBQOT6PKIauEsIW7i4c611d0jkmowFAxnat5jpqmmNpSaqjBMmEqqOXs
+	 OvYZP9PgqtY8+6QH25ykYznqCs0KgEI0t2XO9jwdjv55QQqzfLP6ZZRq20vIjXohBotyW
+	 anEmlmGNO0JTnNDKtYx+Ry7DAhhjaQwSyStMpr9vrsZB4hCub+rkGCeo/lVFmUoPIShN6
+	 vRjD62NHxaO0kJ/fjTkV4U2kaYr7A4/GckTaXd5elsxQOtU760BYodXAxoxr1IEjCyg3l
+	 haDJ7pswwvJdbySwR6+UifTpEoIHJF/j28EFgiHqm3DYmVeojxNyV+Oyu8g9ol04j+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290930;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=3PABOxFRl2QGF9SxXy/vnMzbppFv6Lm8UdRO8Z6AZLg=;
+	b=riqy+nA6zQ4eLGxRfOpsAFOMilPNDJtbeyGKZm6emIwxamRmvfyQ/4qPefKvheY7O2XT
+	 up2iqKHtFj1vpBgl72tuMx8fyZdekVM+2Zhw6MOlxUIIcIQSA3+oeCvcijlbt+KobGbEp
+	 k60Vqq1PM9ht1Dt72dLkgYv4LU8thGMTwM+voXfhDNFsSYCpYSRPqw18z9XzVu2qub/GO
+	 ZPQzstm3pb+/FWCWyMvyfJDAzP6AdXE8JKuHINEvwHbu5ivWne/EQoYK8vElozhanrZm5
+	 eT9jfTWiltyursPCPY94unJ5QehFM0b/kV7HllNuMWAhcw+So7vTaSJTq8HJDy0bf0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526F0606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 12:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PDjG0CyK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FJCbsvUECcA0pZJ+P2tXQB5OtgSLArSRUlATuJFYNG6P7jM5GPT7/ycEJGUtuQS9HQVE/WFMvGUjn+aoQOj4JzXqeyxtgnlZvec7LNheg0pJHTk8eWn4MjCV6bXD2crJT0yPOpYGxuQp97VLjT4dgA/21gwJPkCxQZ26V4DTabOI+8E4y3gMErLJ5DW93gEPRR6bkEjTuSB6rqKMuxlXycUB/E5IbICyxbMu3m5xIAkscvkbJBhEjKdu7fafVldpeto2nSSkNbe7JNxPcRGR5DjrbhJOR7JMGHbK9m+4PA3KPRqrMCWGQaViIv4awh3xRj0yDcLAMZ/SaeEyhjbpxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fCTr99Cu6rlpV+DZGnjxFr+sSct6Rz1Gj4fj0lgPAwE=;
- b=kHRr3AKA1HcAjdpcY5AtKmYoAT9FHNDS86UKm44O75NxndgUZc6jS/v5wJIcAZnUIR4b3Mw7B8FMA5rNIEQmp1jfTQsFv9RlXRSf2QFkJNpiwnaAcMb7hF0ei6jNeIWyy+p4lIecomD/sSSoBur4iw6yI6mkBcXaDQ9Z2FTs8NnztD9j6RvkjiaZXWP9OBouqBmC5fYdXMFaWPC30yDddnjUdmdzz2gRlHi+J6CT8q4HT68MfyjhXJx8ptzEZGFm8drlgVq2Nv7GRAAjd85jxOtOeqsd5Wi/IdVGnGXWyZs7KJCKy8+CerYQ5Rbu6oxST2f7OBkWLaBj7dr7Bm4xmQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fCTr99Cu6rlpV+DZGnjxFr+sSct6Rz1Gj4fj0lgPAwE=;
- b=PDjG0CyK0Pqo8l77lWKnxfb1i5qu18DSelYrW1YtQXxCW3UyRkfJV2t36nwAhN2xARa1w7P87MbalZeEig5lcdh07edCWONq2y93r1PTeAiCZSjoj7zMSrC/mBNTRmHxoH3wqrFOOQSJ1NJpTLVUevJWgglZy+BmmKvtcffrIAHZnvSslsOUf3/7btm/hfI5KvCPxxFvZbIjORFSMTzyeDv3i97GYCX2U5nixAqOVIe+RmepbEvjyAl7rrcshkOJsXoYupfAbJpw1sVEeOhirTXqEMLw1LBw0N/LFlG7U4D5t1dLoPHHJ+FBSis9AnpaYYfnwlqs/omb19D9aJM1xA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by DS0PR12MB9057.namprd12.prod.outlook.com (2603:10b6:8:c7::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Sat, 26 Dec
- 2026 12:31:20 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
- 12:31:19 +0000
-Date: Sat, 26 Dec 2026 14:31:09 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Michele Dionisio <michele.dionisio@gmail.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net 1/2] net: arp: let broadcast replies to our requests
- confirm reachability
-Message-ID: <20261226123109.GA3435677@shredder>
-References: <20261223065811.94575-1-michele.dionisio@gmail.com>
- <20261223065811.94575-2-michele.dionisio@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223065811.94575-2-michele.dionisio@gmail.com>
-X-ClientProxiedBy: TL2P290CA0016.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::18) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DB3606A320
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 13:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DB3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so1661429b6e.1
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 05:15:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798290929; x=1798895729;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3PABOxFRl2QGF9SxXy/vnMzbppFv6Lm8UdRO8Z6AZLg=;
+        b=PZ4o1SD97g1OgEeNeGFhG4hOW0At9wQVOv9bCdrYhWU8SopPq3e/3TuFAw0P2jHqgN
+         ycsdqfHFMbfR+J6Ts+zx6TYDYghcskkLC46i/3pSy5RAyFUbUp9Q0EzE8ZQ4zoYlnMBG
+         KDUG6j5Sfw7XeW2dd+4SfYNfZV9ZLyf+YWQWAuMIyxhY2rGFdTD95Om7Q/rXsfalpSiw
+         MVXZheSDhxYY3h3oRYjihtxJMZ97MtE/3Fmvd1cJSGcEuJCd7Sb1FbwIpyR6YblNecgY
+         ca379tiNgwBC0JvmNz0c0qBWO011vYatzFFgj7ppSEfIXfkYWU89RVBhRzJAGsY9Bhou
+         mWLA==
+X-Forwarded-Encrypted: i=1; AL+hErE5luTXhFNhzyt6MPHM929PGiH5lffvLnZfYE7Itdc5dRK2F7usco/CI8NpV9/3FJZUq9LO9mM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM+5CtWLAbociRMMOtc4/uFGU73M7cjagq3rwsPU39jT7YSv1l
+	2WE7wQFN44v1TNTuJU485KCm2S71EYOH2cTWVEGdD2MS/h0A7tXXCDOsOdT8r2uH+yVGZO/6/8Y
+	slq7v8qBpV5Zv1kyfdYsN98AoqbSFHz77N/dZy3Hw2G1e0kKPgUIQrsF8IS8=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,131 +58,165 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|DS0PR12MB9057:EE_
-X-MS-Office365-Filtering-Correlation-Id: 783beb4b-1932-4f7e-78c6-08df634c24c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|366016|376014|1800799024|23010399003|56012099006|11063799006|4143699003|3023799007|22082099003|18002099003|261022105027099003|261026140227099003|261021135927099003|261102123227099003|261022075727099003|261022113327099003|261021121427099003|261021123027099003|261009223027099003|261028144727099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	4luwtMut0FPNLLUEnGHXZ49SZUOQIFJJB0oYwVIIw0LkC7hoKlAo58JzlxK56u7/IwXyoRyVRsdneX9+JcMU8HUbFWydbvwqRafUUO+yen4cI8CvKNZVpmlq+X8M3ihwlDxg+oO6SZGGPKG8aksWGjFMfv9AMtArILvQ8wFCu+XUPioJcK2JlIWDOFJYkhcVeYAJU/WhmzQbuTjae28EPDQFoum6lLk1Fz20I6whpnKb1XucMhRfVLKWm7pSvncFMfXnYqD11zkPjb0EK014e1wICvdspFLYUJuwbJS7k3Lc1HkgOp06IVUR2GqfOAw3SHHud7T03Ya94AvGN2RhLTYSExqru0TYNWY6JC57OC8tXQ8A4wOdzVA2FYnK7dpsmwnyKg26HaLslPA6+ULnWhv1eIRNbg3HtO/PoYAUDV7Lisy84fIuupwQ5UHROraNLNIPYCQBg3dc7EBZhT8fCPOhskHRnREAqVpxm5gxpyB0uhEnPYC65F/Hh7GCpd8Hjdjo5CzYZ5iUkjZoBHHiIb8T90G9j1yT9fanqbcXJ/XrxUMf3PRQAd0/3uohkUDEMXeoG5OSVU/HfHh2ZvPa/7JEVO1mmjewbA+r6tJLkX7ZvBy7F7DqqfY1QdcKmizu1TX8zBduSYegKOE3dP6KLK9yMNSqub0hM0ihntirlRE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(376014)(1800799024)(23010399003)(56012099006)(11063799006)(4143699003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261021135927099003)(261102123227099003)(261022075727099003)(261022113327099003)(261021121427099003)(261021123027099003)(261009223027099003)(261028144727099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?P9kbWmUs9cDLLzM3yApaEl2zCII+1IO2Url3ACR3eiy7RM567ROhYxnvdKQJ?=
- =?us-ascii?Q?8x6Vc+hnv0e8nY0oRZRLiZjczH8Wx2C8X1yx3QhHbiYlRkXOFNeXGZ3L9q1m?=
- =?us-ascii?Q?XPIhnWuD/G7+dfWGhYvpje7fxEEGHhWdHarh8zP8mfTi9Of1s58X/WxkTi5g?=
- =?us-ascii?Q?DrS8buOcxJHoDEUpNDjpmUDc+g1b4giGgvGtDcbk0EGK32wPejNGNVRbYUiv?=
- =?us-ascii?Q?RNqoKg5dW5i6M77bqsqFPIINZwkc6Tzr5xyqtNDQEFI8JmTdUmZPjg3Ogd5W?=
- =?us-ascii?Q?1UvowADUBLS+MzpKGCQAYRewLpm9WT7IdVH4BgLIG3bpCFi31cdRSINj3qoH?=
- =?us-ascii?Q?mvhYn5vNdxA9j4gkn+TOsSwD9VtuYEfPESMdKDzx81tLkfg0Ge2i9t0yjuXp?=
- =?us-ascii?Q?rJeg0JqGcFLgMe5hZD9JGBf78gYFexQvNKxvTwadSL3xjbdbFb1Neb73KgDb?=
- =?us-ascii?Q?3oTHnND0Ogr4Nk1xmx+vyl17jciNoFSbUiExmbrb1GsjyX+5zicwbHxB8Bqt?=
- =?us-ascii?Q?SpZb5t4BlSLlV+IBclgHnNZgQxknlfM7luM0SXu/lVxQU4CNJiQ2cUBBkDvR?=
- =?us-ascii?Q?P4v5bTyCiMTpRDyzW75d9+rSzZPeM8/awgxRNbTLfjOLE4FyCXmpatpTiQXi?=
- =?us-ascii?Q?0QD74epk5p88q038yVyJJY4OAwqBjUJatHNGoyhAH/eZPJ2tUcFUPC6Ep1tm?=
- =?us-ascii?Q?J945hsOTetXHVRbrfEFZ0CpKeXKw7Po5/uylYUNvq/AJ6R1dLOzruOXX3uyF?=
- =?us-ascii?Q?MWZqkUNnRakuCTGv5i/60kpzo6hoKcmP0w4kia8yC+HjnYK+7q7nbjvuftXn?=
- =?us-ascii?Q?I/4iyZgRRo0EwW51ray+Q/n7v/zTHYtu111lyvPx0mqROXOxT+cHYcGChncA?=
- =?us-ascii?Q?HVVfeL/vDpmDa42Yr/0NCZvnwtAfwZx3Dkzw8PGF64+nBBKQdY5/KU3L2QHi?=
- =?us-ascii?Q?eYn+zIadxrbjFnJuT0lpNx8CNcP/VOTK5CnopMzTvd0MLO2ar7jQ2FEa97lF?=
- =?us-ascii?Q?2yL3htrLXeBaDSHmITD342wkc9yk60eW1KlsuEWOIwhT8HFVQ/2ngf0aEs/Y?=
- =?us-ascii?Q?zf5Ui2C8J/QXSFFMy42pTdzmXlJvSLecf6sYBAMlJpW1sVLAMTGj2uWusJaC?=
- =?us-ascii?Q?KOL59JxKqQ/5u9Vdkq0fc+PWc0nXfcXjx2Xs01/axozBwQXpDY8RAAe0gyN/?=
- =?us-ascii?Q?JVWGbTK85VRC/8uoLZgybsLx7Y+HCC507Pn4A8KqGReGD5RvKohLVwZTOmu9?=
- =?us-ascii?Q?3qoz30tocTmAjSmqGE9EqQ16UaxcSHIE2tlIzV47O9ag0a1GMkost2zRvI40?=
- =?us-ascii?Q?ccejMlMIPGN6r5X7nhcg6dq2kBqueIdg/j1ER1h70kFqhJ38doVw1MWe8XQ9?=
- =?us-ascii?Q?Cp/P2C7TeYCGpQzy8mUcfOFv2KkvNzeQK6CHDk6pANwQQlrZsR2t82jYzSJs?=
- =?us-ascii?Q?v111bjU519tLIwLYZ4v/OjN9K2T19PiBegE8YuGDbcVUEYU9GowUvbrul1K6?=
- =?us-ascii?Q?ppWNYw+QAqSCh5BFrx+Uo+sTSZ4eI+ACCuTU3uqR6ExUPLXDiOgEt5Ghe4mz?=
- =?us-ascii?Q?ebnr1oMUVVe5675UvHPtSDluI9b1Y3tBQxhWHoZ0wmwm/zNReFK/ZkHq4ikI?=
- =?us-ascii?Q?4LI4TKUg2ZtM4oJuCqjx4M5h4L6W5dLa3PIYamEs1rcmu2kx88b/0+w+Tjy9?=
- =?us-ascii?Q?/qAqrX73JZoGx8Zjrde4EfknC8OIQjRbkn5xip8KbP71Lj7Gei0AVGwcfoli?=
- =?us-ascii?Q?VrYTqVm8jA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 783beb4b-1932-4f7e-78c6-08df634c24c3
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 12:31:19.7227
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BsVZUYR/ELu2yqXwA8vD5UBm5GCfq/7ugD6ULY8DP3PqlMLgLQ56kYkN3z8RK3qb/nR1+ncBRm5tT0/wugjU2g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9057
+X-Received: by 2002:a05:6808:10cc:b0:588:9171:c770 with SMTP id
+ 5614622812f47-5899dccf411mr12204140b6e.34.1798290929474; Sat, 26 Dec 2026
+ 05:15:29 -0800 (PST)
+Date: Sat, 26 Dec 2026 05:15:29 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2fbdf1.61d2ff64.2be1a.0016.GAE@google.com>
+Subject: [syzbot] [net?] KMSAN: uninit-value in flow_classify
+From: syzbot <syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com>
+To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
+	jhs@mojatatu.com, jiri@resnulli.us, kaber@trash.net, kuba@kernel.org, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	syzkaller-bugs@googlegroups.com, willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 23, 2026 at 07:58:06AM +0100, Michele Dionisio wrote:
-> When an ARP reply is received as link-layer broadcast, arp_process()
-> sets the neighbour entry to NUD_STALE instead of NUD_REACHABLE, whatever
-> the sender IP address is: such a reply may answer the request of another
-> host, so it does not show that the sender receives our packets.
-> 
-> RFC 3927 section 2.5 requires ARP replies for link-local addresses to be
-> sent as link-layer broadcast, and implementations that follow it do
-> that.  A Linux host talking to one of them never gets a confirmation
-> from ARP: the entry goes STALE -> DELAY -> PROBE, the unicast probes are
-> answered with broadcast replies that are ignored in PROBE state (an
-> update to STALE with an unchanged lladdr keeps the current state), and
-> the entry ends up FAILED and is resolved again.  Without confirmations
-> from upper layers this repeats every few seconds, with extra ARP
-> traffic.  This was observed with a Linux 7.0 host pinging an embedded
-> device that broadcasts its replies: the capture shows the unicast probe
-> 5 seconds after the resolution.
-> 
-> The target hardware address of a reply is copied from the sender
-> hardware address of the request, so it tells whether the broadcast
-> reply answers a request sent from the receiving device.  Let such a
-> reply confirm reachability as a unicast reply does.  Broadcast replies
-> whose target hardware address is not ours, e.g. the answers to the
-> requests of other hosts, which everybody on the link receives, still
-> only set NUD_STALE.
-> 
-> The check is deliberately not limited to link-local addresses.  RFC 3927
-> is the reason why such replies are sent, but what shows that the sender
-> receives our packets is the target hardware address, and that holds for
-> any IP address.
-> 
-> A pending request (entry in INCOMPLETE or PROBE state) is not required,
-> because it is not required for a unicast reply either.
-> 
-> The target protocol address is not checked: with the default
-> arp_announce=0 the request can carry a sender IP address configured on
-> another interface, and the hardware address is enough to tell that the
-> request was sent from this device.  Devices whose ARP packets have no
-> target hardware address (IEEE 1394) are not affected.
-> 
-> This does not make cache poisoning easier: whoever can send us a
-> broadcast reply with our hardware address as target can already send us
-> the same reply as unicast.
+Hello,
 
-This is not accurate. On Wi-Fi with client isolation a station can inject
-broadcast frames using the group key, but not unicast ones. Please reword.
-See:
+syzbot found the following issue on:
 
-https://lore.kernel.org/netdev/20261217063105.1117356-1-starchang@google.com/
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=11f3dfd9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=44dcc26838d949d8
+dashboard link: https://syzkaller.appspot.com/bug?extid=433fcdf30a7bbd08fe2f
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-> 
-> Assisted-by: Claude:claude-opus-5-5
+Unfortunately, I don't have any reproducer for this issue yet.
 
-This tag can be removed. See commit 1e035297ffda ("docs: remove
-Assisted-by references").
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d1bb38f5f2a5/disk-c912c0c9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1807e5164e4d/vmlinux-c912c0c9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/628bc3314b60/bzImage-c912c0c9.xz
 
-> Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
+The issue was bisected by AI to:
 
-The diff LGTM, but the subject prefix should be "PATCH net-next" ("PATCH
-net-next v2" in the next version) given that this is not a regression
-fix / security issue. See ("So please, people, the ..."):
+commit 9ec138101f8a79007bc571174976a7814ed616f8
+Author: Patrick McHardy <kaber@trash.net>
+Date:   Wed Feb 6 00:21:04 2008 +0000
 
-https://lore.kernel.org/all/alpine.LFD.2.21.999.1806242116240.20621@xps13.linux-foundation.org/
+    [NET_SCHED]: cls_flow: support classification based on VLAN tag
 
-net-next is currently closed, please repost when it opens:
+reasoning:      https://syzkaller.appspot.com/ai_job?id=07615e96-3a31-4989-87ba-b9a5667229ac
 
-https://netdev.bots.linux.dev/net-next.html
+AI-generated root cause summary:
+`__vlan_get_tag()` in `include/linux/if_vlan.h` casts `skb->data` to `struct
+vlan_ethhdr *` via `skb_vlan_eth_hdr()` and reads `h_vlan_proto` (offset 12) and
+`h_vlan_TCI` (offset 14) without checking that `skb_headlen(skb)` covers those
+bytes. When a TC `cls_flow` filter with `FLOW_KEY_VLAN_TAG` classifies an
+ingress packet on a device without `NETIF_F_HW_VLAN_CTAG_TX` (such as
+`loopback`), `flow_get_vlan_tag()` calls `vlan_get_tag()` -> `__vlan_get_tag()`
+even though `skb->data` has already been pulled past the Ethernet header and the
+remaining linear payload may be shorter than 16 bytes. As a result,
+`__vlan_get_tag()` reads uninitialized bytes from the `sk_buff` linear tailroom
+allocated by `kmalloc_reserve()`, triggering the KMSAN uninit-value report.
+Additionally, if `skb_headlen(skb) == 14`, a sender can place
+`ETH_P_8021Q`/`ETH_P_8021AD` at bytes 12..13 to deterministically read 2
+uninitialized bytes as `h_vlan_TCI` into `cls_flow`'s classification key.
 
-Please also read:
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=433fcdf30a7bbd08fe2f
 
-https://docs.kernel.org/next/process/maintainer-netdev.html
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
 
-pw-bot: defer
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9ec138101f8a ("[NET_SCHED]: cls_flow: support classification based on VLAN tag")
+
+=====================================================
+BUG: KMSAN: uninit-value in __vlan_get_tag include/linux/if_vlan.h:567 [inline]
+BUG: KMSAN: uninit-value in vlan_get_tag include/linux/if_vlan.h:605 [inline]
+BUG: KMSAN: uninit-value in flow_get_vlan_tag net/sched/cls_flow.c:236 [inline]
+BUG: KMSAN: uninit-value in flow_key_get net/sched/cls_flow.c:282 [inline]
+BUG: KMSAN: uninit-value in flow_classify+0x1b5c/0x2ed0 net/sched/cls_flow.c:326
+ __vlan_get_tag include/linux/if_vlan.h:567 [inline]
+ vlan_get_tag include/linux/if_vlan.h:605 [inline]
+ flow_get_vlan_tag net/sched/cls_flow.c:236 [inline]
+ flow_key_get net/sched/cls_flow.c:282 [inline]
+ flow_classify+0x1b5c/0x2ed0 net/sched/cls_flow.c:326
+ tc_classify include/net/tc_wrapper.h:198 [inline]
+ __tcf_classify net/sched/cls_api.c:1779 [inline]
+ tcf_classify+0x866/0x1d30 net/sched/cls_api.c:1875
+ tc_run+0x488/0x7c0 net/core/dev.c:4637
+ sch_handle_ingress net/core/dev.c:4712 [inline]
+ __netif_receive_skb_core+0x1d84/0x4f10 net/core/dev.c:6300
+ __netif_receive_skb_one_core net/core/dev.c:6455 [inline]
+ __netif_receive_skb net/core/dev.c:6570 [inline]
+ process_backlog+0x50c/0x14f0 net/core/dev.c:6921
+ __napi_poll+0xd8/0x900 net/core/dev.c:8022
+ napi_poll net/core/dev.c:8085 [inline]
+ net_rx_action+0x71a/0x1940 net/core/dev.c:8242
+ handle_softirqs+0x1ac/0x7b0 kernel/softirq.c:669
+ __do_softirq+0x14/0x1b kernel/softirq.c:703
+ do_softirq+0x59/0x90 kernel/softirq.c:569
+ __local_bh_enable_ip+0xa4/0xb0 kernel/softirq.c:473
+ local_bh_enable include/linux/bottom_half.h:33 [inline]
+ rcu_read_unlock_bh include/linux/rcupdate.h:923 [inline]
+ __dev_queue_xmit+0x3edc/0x5b50 net/core/dev.c:5139
+ dev_queue_xmit include/linux/netdevice.h:3485 [inline]
+ packet_xmit+0x8f/0x710 net/packet/af_packet.c:277
+ packet_snd net/packet/af_packet.c:3179 [inline]
+ packet_sendmsg+0x9358/0xa3d0 net/packet/af_packet.c:3211
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x958/0x9f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0x130/0x200 net/socket.c:2284
+ x64_sys_call+0x29b3/0x3350 arch/x86/include/generated/asm/syscalls_64.h:45
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4735 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_node_noprof+0x77a/0x10f0 mm/slub.c:5105
+ kmalloc_reserve net/core/skbuff.c:616 [inline]
+ __alloc_skb+0x760/0x1240 net/core/skbuff.c:716
+ alloc_skb include/linux/skbuff.h:1391 [inline]
+ alloc_skb_with_frags+0xca/0xb40 net/core/skbuff.c:6971
+ sock_alloc_send_pskb+0xf79/0x1100 net/core/sock.c:3101
+ packet_alloc_skb net/packet/af_packet.c:3025 [inline]
+ packet_snd net/packet/af_packet.c:3119 [inline]
+ packet_sendmsg+0x757c/0xa3d0 net/packet/af_packet.c:3211
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x958/0x9f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0x130/0x200 net/socket.c:2284
+ x64_sys_call+0x29b3/0x3350 arch/x86/include/generated/asm/syscalls_64.h:45
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+CPU: 1 UID: 0 PID: 9362 Comm: syz.3.919 Tainted: G             L      syzkaller #0 PREEMPT(lazy) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
