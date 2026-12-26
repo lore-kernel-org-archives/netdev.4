@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798328406;
-	b=fBuAsrF8un2z9NyhLoa5RoY9VQgAT5sR/WHtm93nCgeXrdQ7fBL7sdyhhEH3Dvuqb1qu
-	 +Va73ae9iFQfiU8vEwnNr8GWucjdN8WtEZ170i5l+7vgnFNBL+r4DeQGh7V5K3Sn6ld78
-	 Nx57mjQAGyS23oJRcC7xNmHeeFNO3Ig2Y6jUGxViny/uICdJT4yKEbyWO1BvhUbB6G2En
-	 IUZoBMkZO6okN6oBRYNmTlKnzkh9/rmJQc8qOddUStOM+sYuhW1vXzLfVjg3z0I1L2C4F
-	 QkCH01HVHeeS2Ef3Vw61haL1Efj7cK1GjcIkxRwNiBKCDwaRlOqc81KTG0T5qAANiZw==
+	t=1798328407;
+	b=fM1Zno11yePYGrzjjAMWYVDRadsuT8uyHB0boRXZBQ/cJR3YjciRqRaq6XSiOuEJNh5F
+	 5bxPHoBBwKm3Bsp0TndumQ+tyBMTvcNXaK3W1Dhnylio88V6Oy0D2FAxk8mw8bjxbbN2l
+	 MN/PTkZ2nSVFw/8BgB+jr4MkDF866OaWEB8sqwh10T6xIRLHDJpcAqJ9K1xIEkpwY2Y70
+	 llh2XY1WOBPzn/XwyrVw46oufwj8nO8Nm3XTRB3Xux97CxL1IYD80tnv54T+Pw627pDhK
+	 ZEXwhfVD0UN9gSi3+nITqdXUOx3AHHwWBWmDHO0bpykQrJ5hmuqpvg8CWXErAC8c+XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798328406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798328407;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=nAO1kPXbfnW3VE2SiEShtbDQdT3ktQER6Jv59GxTeZM=;
-	b=noxkWzJTSykpKXOmD3lmZ5vV8qyjc4AssTdTifL1XGcIcldkMrwYsqsHqPSSNqqWDOt0
-	 mBTIgkI31THvb+nLL1Lg6wMfcLDRgwyT7WVEL7qQLpmzVmnV+GzoX61J7seRiIDFMP/vf
-	 VZt+t4fCWem5Pr7DRhfaBmmWA5AqHfPEGrXQDM1xhXZ8HnNhJhb0Kh/jKD6AygODepRqG
-	 CNI8bS4WYREv2a5rUtA7govud1wJdayOeYcjDsd+ZZagSDJ/9rAM0C3BSbfQam/lPg9my
-	 bq6Uud0y8X/kEvPeX5QJxrQu0/OS6vdTIYNZQkSB1IHEfui3dYomdH4mJB0jcLETc9Q==
+	bh=QPF97rqDJVOFK38WXsIEGFAEKRAdsv+PGtDBFrOau90=;
+	b=lqkT2Ai/+KDWGYeMRAVviMlJw+QKJ8HSXWkdSNXBbhE2+CfvHdXn0BOWomOCZoRlfde/
+	 nx+haso9ojPOmhweKKEslPqjy4Q1844bWvcPaSYuZMi16yMqIyRhcJAtO9ELg/r8LZwp/
+	 1fw9xIcw5W+9yym/rwEEJgoVNBBsOM1w1zJZGwo4Hlgup1xlr1fXg0lRHFsDYYI438MKi
+	 UN0K4G1REaBt/JGHxGzVPeZdpSUxQsCDqbG/7KlDUAE3Wffu/5b7XriTqjguRUhhzKF3W
+	 61MeHBA0Smfo67F1xRcfXsPgqpNKyrZz+ipQJhRi1wVZU53SW3E35BhnRsDsk2kgjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESQj0hx5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1poyzHJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1C9606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 23:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD94E606A329;
+	Sat, 26 Dec 2026 23:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESQj0hx5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AC0F1F000D9;
-	Sat, 26 Dec 2026 23:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1poyzHJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D381F000D9;
+	Sat, 26 Dec 2026 23:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798328406;
-	bh=nAO1kPXbfnW3VE2SiEShtbDQdT3ktQER6Jv59GxTeZM=;
+	s=k20260515; t=1798328407;
+	bh=QPF97rqDJVOFK38WXsIEGFAEKRAdsv+PGtDBFrOau90=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ESQj0hx5C1LDC/g9//SkHVa+E70bOkW7KIwNxvMh7FrVjmRq91b9n4zDGiDENXQjf
-	 /EN948W8Qz5TK9E07sNdMWDpd+6TrfAb1r2Cpxjj7245ymbsBs/kAa9z1X6TE/4wxT
-	 cS5Xevl2kw1CUtGaMOH4W5QfWjjIwkx7PA2pn3eJnHVucs5OUwh+IPAC8cRYy+TuBz
-	 pocBNiNXtyFXvZuBXvIndlmeGPUOz9Q43SgrehRvbrbmWsEKbsVemWJ0ic5k1eyOgE
-	 T3HbFcxgx7TH1nyJOos7EFkjxQT6VrgY8yaG9hxiY8jIEY60hTPcdIwSXZJoj9b+BI
-	 AFq2ONW6BRkIQ==
+	b=N1poyzHJa3Ssm5vQxsGU7VKWP48/WOPS/vxfff+j1LBJwdddYu2TEnKAoYlCxMTO1
+	 8d84/KPk6bG6fWEK1vXQeQAc3D0UVaxFF0S+SpuK3r9FuzlYs0LVUS0EHSrw3YS0dw
+	 XyTnhXYvHN4Y7F7Jn29Ptv2oTYdRpxaAGpDhLz0cdK5AHPAxYiiejz3CmU9EyI/JO8
+	 PQs+vobBhBC0PupYuIlPT+l6rqgFb3DQMlY0Zq1xbNdy7fY6fTpAKGH0CvFOpeXlng
+	 nUhdjahhLA71XMQ37vRFFsL05jGbs/NhP8ccvMcK0yQCedQHD+YdBKuH+0REcsfh2d
+	 gfEHat4GKmhDQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3CF6392653D;
-	Sat, 26 Dec 2026 23:40:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C1B392653D;
+	Sat, 26 Dec 2026 23:40:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 1/2] ipv6: fix IPv6 route being linked to an IPv4
- nexthop
+Subject: Re: [PATCH] ptp: ocp: initialize system timestamp clock ID
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179832840479.1078237.9627735954405007971.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 23:40:04 +0000
-References: <20261222023941.117998-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261222023941.117998-1-jiayuan.chen@linux.dev>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, idosch@nvidia.com, dsahern@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, kuniyu@google.com
+ <179832840604.1078237.9211550594897895738.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 23:40:06 +0000
+References: 
+ <TYCPR01MB116074E6255BBF4068168903D895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+In-Reply-To: 
+ <TYCPR01MB116074E6255BBF4068168903D895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+To: Jianqiang Zou <jq.zou@outlook.com>
+Cc: richardcochran@gmail.com, vadim.fedorenko@linux.dev,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, byu@xidian.edu.cn,
+ 25181214217@stu.xidian.edu.cn, 26031212449@stu.xidian.edu.cn,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 22 Dec 2026 10:39:38 +0800 you wrote:
-> syzbot reported crashes consistent with this race [1] [2].
+On Sun, 20 Dec 2026 11:43:11 +0800 you wrote:
+> From: Jianqiang Zou <jq.zou@outlook.com>
 > 
-> Since RTM_NEWROUTE does not hold RTNL anymore, a nexthop can be replaced
-> with an IPv4 one after the route checked it and before the route is
-> linked to it:
+> ptp_ocp_signal_set() uses only the PHC timestamp and should not collect
+> system timestamps. ptp_ocp_summary_show(), however, reads the pre/post
+> system timestamps and therefore needs an initialized clockid.
 > 
->   CPU0 (RTM_NEWROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+> Pass NULL in signal setup and select CLOCK_REALTIME for the summary
+> snapshots. This prevents either path from sending an uninitialized
+> clockid to ktime_get_snapshot_id().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3,1/2] ipv6: fix IPv6 route being linked to an IPv4 nexthop
-    https://git.kernel.org/netdev/net/c/76e08a536900
-  - [net,v3,2/2] nexthop: fix NULL deref during IPv6 nexthop replace
-    https://git.kernel.org/netdev/net/c/944e220802c2
+  - ptp: ocp: initialize system timestamp clock ID
+    https://git.kernel.org/netdev/net/c/3cf169562df4
 
 You are awesome, thank you!
 -- 
