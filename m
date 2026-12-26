@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798265603;
-	b=G7XRdDjIx8a/l4qAUP4UU8fxGEjHf0cTfVtRiwe5Tdrg7NVI71Xwkm3Z9lBe8gRNGbB1
-	 JGmt3f+UljYFmOUtf+PGksHk+Az5PSZFhuPqps6PET1wmGHpVLlh5clp2K2a6O9FwMq9e
-	 ehV1+8zP5D4MTVUBt90xLezLVRMzJS63JtwsFICny8v/iOCzqX6pHdm+TYeJvK1Myk7YN
-	 XmseTSI/9Y+hP0w4f1MQwXoUp4FWcNWoQNhB2+F7G2e5OqLx6SrMuqd0YKT05+cf+5uaO
-	 V9Ng+9YHgHXjIKdEdNHDtHDvcNAAFHrP8WbHQSLTQ2nYmUtQ1uC7zH9PipUDoBLxu/A==
+	t=1798268028;
+	b=ii7NADlHiU9oA6fGet6h4+A/5nEFySmgJuhxO2itetdpOpLTRLl12LqKIxyKgDoh0Gq+
+	 juHPbId+2ZLC+DsW10BW3sSiRon8FT5MB641LSlQ51UNpQDGeBIluTUQN2ZX/ldjJmozt
+	 GmBGIKFxe59jgLPC1mBf6M8sJNAp0oyVC2r9JOR4RuKgq1PYit15VWEbJnbQJXRKqcEmw
+	 iffvfRWk6HMDRskW/bDok2e6q2xOk1fmCRZN7eDlIDDMdBzKZZUCasSFvG8fZ9BmK1ySC
+	 LBnKh/vuOep2an9Ky2B4Cx60uq5VKx3J7dSTz3rZNLP9eL2Bk8CkgQRcgKKbBiy5Q6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798265603;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798268028;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KiOOAyktNYDgVVr025zu4IFVvescLN3S9PmR8Y7UcEw=;
-	b=zVA7Uy7ufJXypE2xepzu749ECE3dncVbcmVXfnZgzyVo+vFyiIhxKf4uaLi/w3yY+fNo
-	 5QuJcWPi1gS7uhTGPBnMQqShYqLHntXJvd6ad9gGPuCDo7V+9UCwwyUOT7wFpwsSFfUWy
-	 U/VvQyhz3qpwfOmiMvU9MDHR0HXEAyqoTHfx8xBu607S40QGQCyAE0Dz3dEP96/0YQAMy
-	 Ib6wVAIy90SXj84cuPfNgp2l4Rx3PUu57yZWLovRAzCZPwyKfEM4p7FbRF+RWjSfNULmy
-	 axlSl/b1iqYd5IzAxoNMq/pV657M0OMfNFiG73gR6FjnRHoz3jEeJv4GEAj/sFu5ZJw==
+	bh=HuAT+5VL9JB80r6Xe+XxROJclqIePrpGyPeXzXE7Al4=;
+	b=iKGWpNixMFU/0XhFpsFXR7ohnpSpIU4h/gRy8l7CTJ/+iS9NN68qKabqZsOd/6j8eRbf
+	 hxaLtMJh+lWod8xnSNltkwLdpixPHYD9JBCoMB2wUcrdK6gnFLfQsYf+MMc1tTHNse8i3
+	 Zwu3xhL1ofkP1A9YTa8DOhzGoV/p2N6WOvgIkEH3sdleDp1yHF5qW+tp/o8PhOD5NSYCD
+	 1gCWR6F9YEyQSxibiuPwACuBbrD6O886MQDSlY1DnHN5oWdj/j+rH+N+doK+k6UT2RZ5N
+	 qNncFGzrqrpTbw/ISvuDoYxXUgOJDd9HFnB5HBNs6+52lRx+F0mON0lH1UAsFx2ZYmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmsLKDgK;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391D1606A31F
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 06:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391D1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D31606A31A
+	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 06:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D31606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8fcc245baso35011437b3.0
-        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 22:13:23 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmsLKDgK
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3282db206d3so5044233eec.0
+        for <netdev@vger.kernel.org>; Fri, 25 Dec 2026 22:53:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798268027; x=1798872827; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HuAT+5VL9JB80r6Xe+XxROJclqIePrpGyPeXzXE7Al4=;
+        b=OmsLKDgKmvm+zLTNM/1NwqxmQK6FdLrhY5wZw7N/xfdliIQVgk5PJX3O5hBks7iMpq
+         pjNvjbePNqjnIjmV6po/s7XwCHV3rfYfbRR9kuKZP3Jlb0Sx19Y92qZlgl4p+0/fPEvs
+         /EH9W/sNaCvtCWXdogGGk5Fqkf2C4l7vjsqLfYTNbzwjNWeVK1dcqBkGgAz7j2dhJAAz
+         rQgHnS52pIg3kpBz/WPb8tv1Ylsgj1Dg/9YRJbBnG29ZGk0TkQd16WR3//T8/lteXVzn
+         mhGV5fv9awArsi0jBewgoKorUccD1f4xq2qxsZCND+bAwKmgPLehe3hYiJ+2muk+rJ6L
+         N9Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798265602; x=1798870402;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KiOOAyktNYDgVVr025zu4IFVvescLN3S9PmR8Y7UcEw=;
-        b=kWWx8ELz3rnlfWQjlkbHXj6LVmZCMgyK9BMgInUfs39aTegDDNoCNeLiQyCO3UtK1H
-         R5qiLlNudAoBIpKxsCwwCaLIInG5MtdSj/ACyBr3Izr8JX4jQ0UripvWQIR9Y3o7Gf7u
-         Vx/ShkZZ9HkgpRpgNjBpBR9GAtKLRo4nDVoLRQce1U3iQM5o8d9z0tK881ZBMQJFE1F3
-         LcltLpqLFs+Qx9oQvoRvotOCtPJzJlF4kMYqgl8E5oQ/yXTny/dgYA+shcOTxOi9ZbtI
-         WFmFI8HjZlS/LKatVxJEZzogRo7h+bVO7mHamYp0voczAkqms8AX0hM1kD4ejsBA4D1s
-         tnZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFU9iOydgtvBfPYQhdLos9s+IJkYG+vH7KS1uzNN59nViSmSvZoUU5vT32cdsiLOP1KCOQ38vI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmTeZP7Wgs9/0XqI/isSms7gqTulJRbP9zKQtCJNZaPyualT8h
-	GPqBNn7+hGVr7LmtM25SboKePaOL0TKGiXMm+B2CCkXKtfxR//aUUeTU
-X-Gm-Gg: AZFdTZcMCwXKIhEet4ranZq40XKN9Vp+nQ6RePeA2wF0G64U83eB5zFr+qROItJLUBH
-	KchpFgVYeMfkKiZpu1ggrnz6bbLfqMatwxsBT0Bi/hVVF5RbfmAj0dyygnADQaDUWXbkt05b7fs
-	+l/Fi0rMAUAa5gRvMrOb0r12AMdD4Mx1xXf6KTqks+dm/SetkjDkZiOABorAnMi25oSZEbUcyAE
-	kYl2QGFYN7cPlO/GWAaxBEqAaflJB7sigXIFKcvs2wgzezGoi/GN2K1li/78Z5t9aQNdYKE9ifr
-	L72yUc3jxK3m+83luDiv47kx+wilFJLn59rD1CPbF1VAc2zEa7PHM8RZyGjp8bH3B1FiqE8AUML
-	GkSmGa9hEy2Zz64Kel1uDa5tP/QHu8TvuZBgvML8vnW8TqXJP4SU9/DiHRhzrlXKAkwQOToeK/+
-	zsJAmWyloRdy5bR6DlOTGdD1GKKppvxTtwV/qzKkE5O4uzTLBGdmFFajHFNw3tErGrM14I+jtu1
-	p6DKXzy9TVPEhrw75/WRpGlt//Jk9GkOITQP5tajjC+/P7it27MErH/hvPE/d9ZO+F77cFf2qPP
-	aivBHZEodANxDOGnY+SM0ppHYYzjO2A1jFrTUWxB26dmh/OQZrLfPRzfSL6m0JsSLHjXaGTwJ3D
-	J36wHz7tQOd0QIu6RldtUjt46xwcsL+y17UiQiup+XQA63A8rtzkc
-X-Received: by 2002:a05:690c:e213:20b0:8b3:90df:3952 with SMTP id 00721157ae682-8b91925e1acmr26661017b3.30.1798265602238;
-        Fri, 25 Dec 2026 22:13:22 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8fb6befadsm82221827b3.27.2026.12.25.22.13.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 22:13:21 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	=?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ryan Leung <untilscour@protonmail.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/5] dt-bindings: net: ethernet-controller: Allow a unique ID NVMEM cell
-Date: Sat, 26 Dec 2026 01:13:19 -0500
-Message-ID: <20261226061319.76832-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-2-b3125c9a5fc8@flipper.net>
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net> <20261125-rk3576-otp-cpuid-mac-v5-2-b3125c9a5fc8@flipper.net>
+        d=1e100.net; s=20260707; t=1798268027; x=1798872827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HuAT+5VL9JB80r6Xe+XxROJclqIePrpGyPeXzXE7Al4=;
+        b=Hj5mjGaTm0HZabLyOUt0ggGeis+xi8friE32r4xgFvZ3ljdvN24OsN/+Q4ujf8nOgv
+         85Bra1b6kYoBWY8fXoua5nMuajqlKDWCiiD2PcapV/JpqqbSKKvd/YwjELADSPf4rCjr
+         7Ty9ADmLUNlw3FXM9GrO1hh2u77ygiYSK2YP71lYpQQh5W0l95gxtmW4XB9hZPZeKmrX
+         oquSDGdLW2IsS5u3aGkynABis8pNGVUDzuhd6mrcazwhYR6eZHoDfcwdP/uTkPnO3PLV
+         33BQ7l+TyaNV6DmapsUTe/wgCuym/EgAq2SMjsIWv+pMWIRM+/fk12V7lJFTabfcL+f+
+         Cpjw==
+X-Forwarded-Encrypted: i=1; AL+hErFSt4OxB9xNXk/SjkSYxckeLOCdsdDsg2s1JxGRU9c1Jpzma742bIfQn3oGiiA940IdQ/Ln5tc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVJfn201RqIrm6FTohBpixfscbFCW390bGkTxWlkuuxT75tbbu
+	w3LzRpN7NSPQhgueZ0GcsGaymxTqFkTMUpwLRjabrgkZld1bN10gXWWZ
+X-Gm-Gg: AZFdTZfxFoAzj0hy9Yw4GRj4QLdL1xn1+Qi4JzTY7/wZcHN0xJVZYZeMQmKPczeqXw6
+	7nWg7ZjhRbaq9MqRu02T7MCJme4HPT/4+hKBH2vK/xZqyNsPrrrzykAek9arzg+6wbWsjws0oqM
+	YtQz4Zt7Sm3QiD+kEeTzVyvsqX1dWEH9sYoFAJ1xBTwCzfXZ6xXH6QGbEQAtfbgQIGj7XuypuQM
+	/yxz2zRnI3FutTJl2chbEOaynZHi1/oAyYm+v4r8We92rdcR4M49pLUODH9tSsklkAB60t3w5bk
+	dmaiHwEFPInNC436aWxvenDm4JtBw10xpf0cX7REDbP+D7XF2TVNgnoVBCQKZuTE7Y+K+KVwiQU
+	IZP62y2qTlRmIuMPZtrrJ3+hV/NxvcVZOTRdAcQ7TkFbNv6ygcU6Xlx2mpI2QjGaB3XJ1MMZSBi
+	bcU66shugBpDYSMskgvhtary1sxfps9XC0WvQJ9ZD+tgZzwCz/V8aTxqhW34IMSpybYcvdx8/1u
+	oaJ7ezWUBc0s3RYwOMQmXQ/ezpRVwBcU9HD90QsIDJnriCfLZSP5SP5PFbWlKgPEi4Rl6+h0dUu
+	SCvqDd2xszZsEgkYcjpAektUPGJi84xma+Gcbw5eqdv2kJY6dRQjs3jw9XG6gBqyGDb3AehhQNW
+	aBrACLbYeuok=
+X-Received: by 2002:a05:693c:2281:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38b181ec751mr20662933eec.3.1798268026650;
+        Fri, 25 Dec 2026 22:53:46 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm21737773eec.27.2026.12.25.22.53.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 22:53:46 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: maxime.chevallier@bootlin.com,
+	netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	biao.huang@mediatek.com,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next] net: stmmac: mediatek: unwind bulk clocks on RMII clock failure
+Date: Sat, 26 Dec 2026 06:53:42 +0000
+Message-ID: <20261226065342.379750-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,12 +106,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Alexey,
+mediatek_dwmac_clks_config() enables the bulk clocks before enabling
+the optional internal RMII clock. If the latter fails, probe returns
+the error directly and the runtime resume path only unwinds stmmac_clk
+and pclk. The bulk clocks remain prepared and enabled in either case.
 
-Heads up: Jakub applied my patch that moves nvmem-cells and
-nvmem-cell-names out of ethernet-controller.yaml and into the bindings
-that use them to net [1]. It conflicts with this patch. In your respin,
-"unique-id" would probably go into rockchip-dwmac.yaml instead, which
-now allows only "mac-address".
+Disable and unprepare the bulk clocks before returning the RMII clock
+error.
 
-[1] https://git.kernel.org/netdev/net/c/ac2d0345734b
+An AI coding assistant found this during code review. A local x86-64
+QEMU kernel harness ran both versions of the callback with four or
+five bulk clocks and a mock RMII clock registered with the common
+clock framework. After injecting -EIO in RMII prepare or enable, a
+successful retry and disable left each bulk clock with an enable
+count of one before the fix and zero afterwards.
+
+Build-tested the driver with W=1 on arm64. No MediaTek hardware tests
+or kernel selftests were run.
+
+Made with an AI coding assistant, reviewed by the submitter.
+
+Fixes: 4fe3075fa699 ("stmmac: dwmac-mediatek: re-arrange clock setting")
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
+index 859ec58730..e926a9c774 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
+@@ -636,6 +636,7 @@ static int mediatek_dwmac_clks_config(void *priv, bool enabled)
+ 		ret = clk_prepare_enable(plat->rmii_internal_clk);
+ 		if (ret) {
+ 			dev_err(plat->dev, "failed to enable rmii internal clk, err = %d\n", ret);
++			clk_bulk_disable_unprepare(variant->num_clks, plat->clks);
+ 			return ret;
+ 		}
+ 	} else {
+-- 
+2.47.3
+
