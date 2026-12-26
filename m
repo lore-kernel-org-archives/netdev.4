@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798311177;
-	b=OyGMyyJAUA4C5ZXh2fhWzGwZDjWTWNI8Px9X/C81UX4rl53Su7174KE1ngYnOdyjSNR6
-	 17rDh1q8DHRCF9ZKoNh3i1T2uWWwTGsHqctVBmryKCSEmPSANDSj6szk6XazRZiJBcT4K
-	 KPjsaYMzT+qL4wzNiXN8oA7bR3JbvMWa2+q3mHahjj8U28LJVqvQquEmgAVSE3pW15Omb
-	 gRdPqJOPuwBk5TepOy0PqcKKHip37PecOw6K3jUSojweNkzXgcAmjVQIEUChHk62BTWbv
-	 5tdCPTid/xtl08a1e1r95FH30bmLfCfiReLOcI5kNKMA9d4KgrQc7nDA9anycapuN6w==
+	t=1798311296;
+	b=aOKlWLp1dshoSc1keHrNKx0NjhrCNh/r+Lm7OwNkhWmGb9EstdfpuqBTACLuQtASbcNM
+	 vZUyVxd7zqCGaLUCkjGREqzCFFW5mZwnLlg2Xmlt/L4rLWif/OIO2uDL3yMU8onPlXRgZ
+	 7f5vJ1Pnzp8iqj9+F8AtlH8KAZLnvfEELdCNB00igvrAKlJC0Tf3OZOu+dIC0NyriOjlN
+	 qn6xA8iR8+cuidkWp710aya4KasUI0W19vj6HGyOEQgSaao7QBWDPQGG0dGpNeN/qPPT8
+	 hpnbi33Jj6ybUVWrIY0NL9gfVUupFaU1voacQH5Dmi/Il6djgZXGrmELF0hgoDbJetw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798311177;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XRymeVQxJs6NJLcMxme8UrRy4G03fsXTivTtPAksBq8=;
-	b=x3Cn1XhRdZ2eMtuM52jDov5TTazk+H93c2Uw5LDbfSW7Jk5NcU9c+B2hr1zq8/7KiNpc
-	 9d7WPZo0wHbjOKegl0tfmoRJW5O5bLimt1goFPO17vmi2Ew3+62sempGZH6GUE/2LLZmH
-	 fxIYUMWsKOGOLQNtp+bv3BhM15B6yv0XprOrFCmb6kFiTRcKy63wJ+QX83by2/Q6U1b+B
-	 wVBEpCeNQzsY1srxdu4PYW2aXx27/PKa9IJlzl9tbBSV7pe+ubpPLQQO4Fo/i3C6Y7msv
-	 lCroYTiqaG78wn389JGUA1WrB7/JuRv+hTnk5VW0aXQdbfSYyhUAoN8QVtvRfonEE+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798311296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=KwXYuuXETPdsQXQ7qvkhf8Xd+pVn2K2aFBgVD+WgkEk=;
+	b=OeHk0mubJx93aBlGYWUsLVqwuirLFcJDFCPIDZPnM8oqZWVUt6oLc5HBU621UUZ+uPls
+	 deNvvQUVBNPcTPy2PLuahszHE15mnXQvignVIpS598tGgs5MnuEHThcBx9vMc+qmqnXja
+	 d8rFwzpVqD+Td1QXd0S1YLEbMRMTI1g0mTk1Ilh6sVJ450n3yi+zUybAchDFn29BVBe1C
+	 tKU/n5hZ8GRGFo4rXJX6A15QE1yjo02litcqSTbO9TQTY1jmVeKSd60l9lo0I2h+rrf5R
+	 o2QziOg7rEFmNCNpNJoUO+gXLbly5zbAPOwSPoB+AKMftPT5tt/iCo63A4/dg1GM/KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zc3RVWeR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CLnWXQjJ;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0445606A31A
-	for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 18:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF59606A31A;
+	Sat, 26 Dec 2026 18:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF59606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zc3RVWeR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37C701F000D9;
-	Sat, 26 Dec 2026 18:52:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798311177;
-	bh=XRymeVQxJs6NJLcMxme8UrRy4G03fsXTivTtPAksBq8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Zc3RVWeRpYRoaf1+ojA+Te2JTWGi36dB+kUr5HGm1Mu/FItX78h2YSIn8rAwu/qSU
-	 +phtIYcTq7+TQiKTUayq1L71pM7n1m4oFE8cpAJm4wagLwEtZeFO6MV0H6UoJqwFPW
-	 623vQ02tf7ywy6ESCN5SasJjUps+vt353ESFVt57pgHATpYPCsZl4Rx8+nQVi2S3ya
-	 6JqBpC4xKAJyTlm1NpTZW8dIliF+k1JlgsNQDq1WuccfcMhICQ069aX5V8NNzcWHS2
-	 TKG2cXkDeAdrwxLRanng6PutUVAajedQ+crHRayDhdZgvwJX6kq1r9BSbUsgcvuv8q
-	 F9nTqHnu91i8A==
-Date: Sat, 26 Dec 2026 10:52:56 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Roi Levi <roeilev321_@outlook.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] ethernet: enc28j60: don't read/write ethernet
- FCS as skb data by default
-Message-ID: <20261226105256.32e788b7@kernel.org>
-In-Reply-To: <LV4PPF63A47B47A503F73FA1E41627671D4DD24A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
-References: <LV4PPF63A47B47A503F73FA1E41627671D4DD24A@LV4PPF63A47B47A.namprd05.prod.outlook.com>
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CLnWXQjJ
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 1EC69E8337A;
+	Sat, 26 Dec 2026 19:54:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798311293;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KwXYuuXETPdsQXQ7qvkhf8Xd+pVn2K2aFBgVD+WgkEk=;
+	b=CLnWXQjJzYuSCX4vuUxNfXJPmSGtd9olf5tUc8flElu8eHgDzdEkyWMxzel+6GKyoxSNLj
+	xIQsoazjnBKK5ZzzeU1K7fK34qydOv4f+4pDtlaD/r9XBZkil/B34/F6zRR37us9qMQso9
+	AT4b5B8hTjAtWnxEuxpH/bt3o+jYr7/wwrF3fmQHsNSRExrf/Ih94B4Vh6NuMlIS4fJIDC
+	nbm2b3kLrPWzoKqguWVwTTJtb/Imm5jYNkmSfjRYxnJqjN848Nm8Fra70ZpOcmGFJbfpmq
+	OqUxGjhGpCYqeHXu+qVFFm8rNUJs3H5auRmeucGaUY3CO6X5yDK/7YG5wXJoXQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id ZrC0RtPgaMuE; Sat, 26 Dec 2026 19:54:53 +0100 (CET)
+Received: from p14sgen5.. (tmo-102-70.customers.d1-online.com [80.187.102.70])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Sat, 26 Dec 2026 19:54:52 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
+	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
+Date: Sat, 26 Dec 2026 19:54:41 +0100
+Message-ID: <20261226185441.4061746-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209221805.2048235-1-github@szelinsky.de>
+References: <20261209221805.2048235-1-github@szelinsky.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,26 +85,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat, 26 Dec 2026 12:29:41 +0200 Roi Levi wrote:
-> enc28j60_hw_rx() prepares a packet for netif_rx(). To determine the length
-> of the packet it reads the Receive Status Vector of the packet received by
-> the hardware. After the packet length is read and saved in len, the path
-> calls netdev_alloc_skb() to allocate len(gth) size of packet.
-> 
-> However, according to the data sheet, the length field inside the rsv
-> includes the CRC/FCS fields of the packet, so I made sure to first check if
-> the user requested that the FCS should be appended to the packet data, and
-> if not, trim it off.
-> 
-> Note that I've put the subtraction of the len variable only after the
-> various validations of the packet, as MAX_FRAMELEN is set to MAMXFLL which
-> does include the CRC/FCS in its calculation.
+On Wed,  9 Dec 2026 23:18:05 +0100, Carlo Szelinsky wrote:
+> Which one do you prefer? If option 2, I will rework the patch for v8.
 
-When you repost for net-next could you please mention in the cover
-letter what HW this was tested on, or alternatively that it was
-LLM found and compile tested only.
--- 
-pw-bot: defer
+I did not get an answer yet, so v8 uses option 2. There is one "pse"
+trigger, and each LED sets its PI and mode in sysfs, like the netdev
+trigger. In DT, an LED points to its PI with trigger-sources, like
+usbport. Pavel suggested this design for the blkdev trigger:
+https://lore.kernel.org/all/20210729085413.GA16945@amd/
+
+If you prefer option 1, please tell me before I post v8 in January.
+
+Carlo
