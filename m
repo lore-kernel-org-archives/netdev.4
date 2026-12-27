@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798343163;
-	b=riSZoG3wKqqe6Y5DlIampNviH2NRz0IajXglF1AMFKbGHpMgRpfYvXm3qiNDLiqEkUKl
-	 IUlr/WC9vRs4Ej3JbKPfb6igrd3MfXrWC+GCq49T9U/NmBCfdTm5QlYhG9l8v2cEUoQSQ
-	 KiMEiygrH1WaUkCYpGcLML1204WGpsvnHET1jwR5YDMmIxeY7KI1jaX9j9itNiJwqb6NF
-	 UCxXocbGOLUSfKEiNKqW2yCfkouVOWFovAwLwtBEfniTVlR4ZM4iPWt6RevLg2/zOkU9K
-	 YYHsnfQq7RKO2SYXIt3QxKM8YgosM6CiSi9b+0JtBj6U8wR+mFcDpl2kmtaIlD0SOtw==
+	t=1798343165;
+	b=mjbNe/v7ubqglNnYNUvmVzBBg8mzzyMrt6ZQ13hat0V9tiM2gl3bAOA/y2KwiKvKpVmn
+	 7paVAuMgs543hTarsED7jLiznPJLlC9oLzHb10OrSmBiRG6kMZf2cP2FqT9o06rMblOAG
+	 7sw5iQHfswZ8kVX6Mn/tpb/fwL/3O9JIeE3I73ulUguk1PlzUrfsh4WF63sJSIIkEhoZP
+	 26IgssnBLvVwJ7ZcPllx6dqsIbhXGZtGGspz3svtZkhHAIRTCSro/ICdvSTvzpvnJUK0d
+	 EcNs7G0wRk8udn9aRQWrMCAOTkD+oUklc5drhff1YDOrU3Rhah603a8wH+Txxg/+wWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343165;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wKbW9bZi6noUT2aV0wPMMYV28WAVzHwgWuOYolROI/A=;
-	b=D7H/yku66p/ulUfqq/JYydpJ54IEYVQtvBoD5XwK0h+sHv141e7KnRiCZKftRzjaPrvM
-	 iAXsXdPiR37uQP4xv9cPs2hEIDX7Db2q1/cM8wHWhTCx722rueC5kUrEcqMHslYCAL1ch
-	 tF0Vml70xabKR2mH85rgkUT1dBO3HAvExnmgNBvHi+lj8zyRxkTY0e5HLPzzmxBeZQ28g
-	 5gX8Z2AkTMIWQE/hB4mCtpXHn6z/dDWtxXgwwOE9OMZkKbeJ49MIEMY1pTn8oZ/IK+NCn
-	 //ZDXUDExklvjhcmbMpfjQ/j8j9t2trxjmvlAsnikcUO/6vsJlHoQrbuMxTCcxrGWAQ==
+	bh=1dnXPg1IqxU7nDLM+u74bx13N4GxATDS1SCMLyVdRmU=;
+	b=WUSRT9B9olR855D8mutwBa8XMyY65BfuO9UyVkJvIkIuyJ5FJBUY8a5yVqILcAHQlsE+
+	 QNrYk5NPtV3VheHJwXiaHA+EyW8cV/xVzz2EXUB4b6XfAOkwa+Guft/ZXrZQQ18Podh9f
+	 PxJ2+UN5ncroo4aX9XpHtuvgk/0zslZTUNc2WHWrjtTbrAXnHeOo6xjZKCjC+KUlcZwa8
+	 8adi+TujbFzvL78MdKSdRpl+PQGk80muRO3nOe9IhhL92YXHHNetR+iaRclBQxOfaBFKG
+	 jFdgkKm/ZL7JV9U2xFuH9KlhFY2eeHUwOn0hbv3F5e6sCs09g8MVlVJwH3oDd7HBavw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IV84jqhn;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2WK62gR;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84766606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 03:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84766606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B3D606A326
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 03:46:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B3D606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IV84jqhn
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so6255680eec.0
-        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 19:46:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2WK62gR
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso8023719eec.0
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 19:46:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798343163; x=1798947963; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798343164; x=1798947964; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wKbW9bZi6noUT2aV0wPMMYV28WAVzHwgWuOYolROI/A=;
-        b=IV84jqhneZZL+efDE1SIukCNW3+G88HSwznftMg98Qk5AOWOclD2YuGmEyr1SDKdcz
-         sWPMYnXoMCcf+hLYkZZ83g0VXqotpAVp0czCCyuxPvcH8WiOea+QLGrRBHjxNUViNomY
-         PI1FhDTrl7bpsreXeb/Y5GbQsMJJbhq6N0hJ+pNMYS9JUh2L0o1KDvzjRtHl8dpNajv7
-         G0tUaftlwwHyamAB1Rjn6ncfonLsUFtTMYLN/VkoJLK/kKozqgu/8bl2nmKIv9Ro2gdw
-         R43UD3uoRyrYsq1dn5cYjoT9UqNkfzqSp8HyURmumVE0/1tRe6NGF/iB/QvakLhvwFiR
-         4WtA==
+        bh=1dnXPg1IqxU7nDLM+u74bx13N4GxATDS1SCMLyVdRmU=;
+        b=p2WK62gRNUdhwKfFe42t21aoTRAE6a96szG/ytXt4brUV96vhfa8uRpDL+WG9iS8vD
+         EmtC43pZ0JDpfIte3zemj2CImhrbYlf1mnQcP0w4T1GYzFwYCswwcW6C5LCS9UqzS4gY
+         Wy1yHPcNhD0lFAqfKU1uNpe0bVJFU1o7zLSFcIN/6QWndTEJePz5+TOOggkZBsPXqJaX
+         9GWkMw2+ke86+eA9PSw7OMhqwQOximlIzUIpRvxGShfeFtMp/MrosZ2/wWU3VV90XwEf
+         Q3LeQ+53tTJn7zVhNOvaINMmHOwuQbg5HQSHJWDAm7Ho6bgnEYHBCpcDLcHNEVikgEl1
+         iy3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798343163; x=1798947963;
+        d=1e100.net; s=20260707; t=1798343164; x=1798947964;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wKbW9bZi6noUT2aV0wPMMYV28WAVzHwgWuOYolROI/A=;
-        b=WV0iLL7f89pOGhQVW8l7ZGuSOkTvDAKdyPcPWJRfWtCZ1S37Mof6gaVhzd1pBtY8ZJ
-         bwn5foHqxOBdsc0XUJ+OzejB7oyIbHGf73bXya8H4k2DrTp2R9tJ9GXJU5wc4hDJkxdM
-         ZPRFCAKhsxzx9hH0Oyd/kItHjTT8T5heqxk9jmHbCdbYTGXrtXzdzTd9KrR7QSi5ecPS
-         r7goYoMsmYV9X/pRh62OWX0I+igu1jiil8rajZHm5GiNAzppVLuCO+yNTQM1qqf8TqIe
-         OHwFRCq7dmzmNkvESgDyzOKWZk85LhX06RIJGtvpSo6eB5CIJox4V+vjwwDE9ew7VKpL
-         GvWg==
-X-Forwarded-Encrypted: i=1; AL+hErHqa9DDKPJ2Yw9QonWvNcE6HeeoUJ7sRM8pu+6ro7wP8s4iNba6uU2swyQU2PBgtxeHrjgjsS8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpJxIb4Z7KyzKCAKRniYUynhngbWuOyanI4Aw+yu6AyEqiYI0F
-	vzo2rYnHli6QbPTbVtJrISnr9v30PceY3KY+KxRbixsppz8DgN3ybEQf
-X-Gm-Gg: AZFdTZf+Ys9sZ5XXE9NSe+D0QhxDhVgfLelby1FJKimq7WwlCZL+KepZDbuYHeakU94
-	sN9/Iw4RQ8R6ccJLRDgZEvMsw41GCGg807Hb0iKUgUcKt6WgmLbeU968pNyjpTvx7qSCgx6gvxv
-	iRKcVRzgOalCocXgn/phdw+XAliAuMc+WKw9t8LdwSlPMd4S+cBzceTsW/N0Vs8sW5KwAwUckWX
-	NEaryyn4BCmlXU+39znMld7a2PlYzQBCMxqRQtAq0blnbpiELzJ1xiGFZaBTmULhWW35+JWuejZ
-	VHkdsXwbfvLZ2elRkyZhld2eQU3Nyd1T+Fh7b114SlRlIEL57uGTzd9Z/+Ytp3maWcRkAOHmvpu
-	EivTlfGfe79orevhu6tAevuKaWqOJ3bZTF6GnUwsmmZm428zdSNmRJddLYVtZGAlM1WzOYutgr6
-	5OXzpJ6UCAQaT5IgSh6o/O/hNoRq/21UHeuQUSuvtfu8fCS/c2Q19Wchd5E124hulZKsfzSghAH
-	Oss+Gn7KKnY3X3gOZvKhjrl7uA5KOWHBDyItAjFGFJzSsrREZTF1fBNPGLCPHQ9rpMs2DxkvJNQ
-	JlWSbXE0x7QR5HMVgSKyrWJoTf93aoHs15u2Ys0ytlygqQpwtb5Cg1ER8TjehHQ+HD3sIF68r1m
-	D++j1umQpH22CblwBvauKWw==
-X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id 5a478bee46e88-38b181ea93dmr26124444eec.4.1798343162546;
-        Sat, 26 Dec 2026 19:46:02 -0800 (PST)
+        bh=1dnXPg1IqxU7nDLM+u74bx13N4GxATDS1SCMLyVdRmU=;
+        b=yB8P5Q2qVmmeh3WcGFZtARwUSMi/EFIziyGsgmbTAxGcs84b3NFaPNcZxiqCvTPiWG
+         NWQN2qBm7hr/S8GXBfXwtcACRCn3WGhVzoXV5CMQIxaj/Euraw7o/zBO+cEHZvgeFq4S
+         4GW7rKJZUgLW9OS0EH1ewAlutkgpiMn9PMn3fd+P/RJvFwrNt+C4awlTfoFMHrpFfC9L
+         n0JVCAggXlTwn2aWlgQC8ejrZ8nRyeX3PlX918000WZKgMJhr5WuipbOfCroNMq2AhPJ
+         RBpRxUyIJgfRewtV/mMkntqVn39kjP3K4nSb1flW1D/8D6ti2cXAwOl3IQH0dvwPe1Ho
+         8jOA==
+X-Forwarded-Encrypted: i=1; AL+hErFiT0ecRFCJH7YnW58++FxrZt39KOwDxXB+65EZaiNB+5OX64U5KGD1A5B1b9MaBUD945rki2M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRCRCOjMJStnTju6XxyPeMICvywtEHM03d8b76nfVJ3IZovQz4
+	TaxFVQ2chnZqLmBM1jncz+elwtLZgTrlOqaq7rl6mTU5umswtR8MpzU0
+X-Gm-Gg: AZFdTZccnJRgyPcixZAV1MxNsUYU3SMqB2235k/5qmzjHihKLUD7xLk+HbyZKi9i+pX
+	YWW7C9OopiZbK4/WTwt8TW5I8Me5DZWu999iYuRdpfc1kZcYz3EfQ6SPtXzmQEBXa0yZAGSVxCp
+	3WHzrwsVNRcW/iMXP3U3jU6P6LAxBeKpGPItnfr2JKRO4ENhsCIiuh3n4+0IxO/OHKHePI9D92c
+	8WqbyMd2XOgDGFXRaPlv+qW6VbrePgM4RHSNs6uRtjtaHJjwO6pw7YInH+is8wk/LpSeiOwyMPM
+	3HTMYp3T7I50NGp6AvrQdzdsqewU+2Fr6PU8pviYDKXQtZ4T+/vuZ4jQ2fw0tpeHdu8BxkTpL85
+	dTZdH3tK5gMA3pkjEHS2/tRRPWdxHchxCd24m5UbgaRpK4T1OxDBGS0YBJWaPnHD9eFA57Aa87X
+	10yf9rnh3Jtut23JtFPH0vHFQg1u24v13fOHoO8ml7MKuwC0GgCBnnJuwjoOSAiyVfQMnTW8njh
+	YDCEDamPzWF8ea6TecerR5ae6yheFmr5Gf4sgIst6WDUTspgPIL0N1U7FiPWgEATtY2NwyEfmWV
+	zZiVUm7JDRqmu6SceIvJDqYgt/bGrv9a3ge68Wt9tdd0T6//OCMkac85XnkWpVkBGKEMLWud3oM
+	lyqirnalYtywjOrEZ9+Kzgg==
+X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr23713751eec.1.1798343164477;
+        Sat, 26 Dec 2026 19:46:04 -0800 (PST)
 Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm11720626eec.19.2026.12.26.19.46.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm11720626eec.19.2026.12.26.19.46.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 19:46:02 -0800 (PST)
+        Sat, 26 Dec 2026 19:46:04 -0800 (PST)
 From: Koral Ilgun <koralilgun@gmail.com>
 To: Vladimir Oltean <vladimir.oltean@nxp.com>,
 	UNGLinuxDriver@microchip.com,
@@ -93,9 +93,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Ido Schimmel <idosch@nvidia.com>,
 	netdev@vger.kernel.org,
 	Koral Ilgun <koral.ilgun@adtran.com>
-Subject: [PATCH net v2 2/8] net: mscc: ocelot: refuse to bridge a LAG with a port of another switch
-Date: Sat, 26 Dec 2026 19:45:47 -0800
-Message-ID: <20261227034553.633508-3-koralilgun@gmail.com>
+Subject: [PATCH net v2 3/8] net: mscc: ocelot: walk all ports of a bridged LAG and pass on errors
+Date: Sat, 26 Dec 2026 19:45:48 -0800
+Message-ID: <20261227034553.633508-4-koralilgun@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261227034553.633508-1-koralilgun@gmail.com>
 References: <20261227034553.633508-1-koralilgun@gmail.com>
@@ -112,143 +112,144 @@ Content-Transfer-Encoding: 8bit
 
 From: Koral Ilgun <koral.ilgun@adtran.com>
 
-When a LAG that ocelot offloads joins a bridge,
-ocelot_netdevice_lag_changeupper() runs ocelot_netdevice_bridge_join()
-for its ports, which sets the bridge of each port and offloads the LAG
-as a bridge port with switchdev_bridge_port_offload(). When the LAG also
-holds a port of another switch, the driver of that switch can join the
-bridge in the same CHANGEUPPER event after ocelot. Its
-switchdev_bridge_port_offload() then fails with -EBUSY in
-nbp_switchdev_add(), because the bridge port already has the parent ID
-of ocelot. __netdev_upper_dev_link() removes the link without an unlink
-event, and br_add_if() frees the bridge port without nbp_switchdev_del().
-So the ocelot ports keep the bridge and its number, and the bridge keeps
-the hwdom of the freed bridge port busy. After the bridge is deleted,
-ocelot_xmit_get_vlan_info() on TX and ocelot_single_vlan_aware_bridge()
-read freed memory.
+ocelot_netdevice_lag_changeupper() tests the notifier value of
+ocelot_netdevice_changeupper() as an errno and converts it with
+notifier_from_errno() a second time. So the walk ends at the first port
+that handles a CHANGEUPPER event of the LAG, whose value is NOTIFY_OK,
+and returns NOTIFY_STOP_MASK, which hides the event from the notifiers
+after ocelot. When a LAG of ocelot ports joins a bridge, only its first
+port runs ocelot_netdevice_bridge_join():
 
-The fault cannot happen yet, because ocelot_netdevice_lag_changeupper()
-ends the walk with NOTIFY_STOP_MASK after the first port that joins, so
-the notifiers after ocelot do not see the event. They saw it until
-commit 41e66fa28fef ("net: mscc: ocelot: use a switch-case statement in
-ocelot_netdevice_event"), and "net: mscc: ocelot: walk all ports of a
-bridged LAG and pass on errors" removes the stop.
+- The switch drops a frame to the LAG when its aggregation code, from
+  ocelot_set_aggr_pgids(), selects another port of the LAG, because the
+  PGID_SRC masks of the other bridged ports include only the first.
+- Each port unoffloads the LAG in ocelot_netdevice_pre_lag_leave() when
+  it leaves the LAG, so the second one hits WARN_ON(!p->offload_count)
+  in nbp_switchdev_del().
+- A port that joined the LAG while the LAG was a bridge port keeps its
+  bridge pointer when the LAG leaves the bridge, and
+  ocelot_single_vlan_aware_bridge() reads it after the bridge is freed.
 
-Refuse the link in NETDEV_PRECHANGEUPPER with -EOPNOTSUPP when an ocelot
-port offloads the LAG and another lower of the LAG has a port parent ID,
-from netif_get_port_parent_id(), that differs from the ID of that port.
-The refusal comes before either driver joins the bridge, so it also
-covers the order in which ocelot is the later notifier. A lower without
-a parent ID, such as a plain NIC, does not cause a refusal. Nor does a
-lower that is a LAG of ocelot ports: it has the parent ID of ocelot, and
-after "net: mscc: ocelot: do not offload the link of a LAG to another
-LAG" it works in software like a plain NIC.
+A join error becomes a value that notifier_to_errno() reads as 0
+(0xfffffff0 for -EBUSY), so the LAG joins without the offload.
 
-A user sees that a LAG that ocelot offloads and that holds a port of
-another switch can no longer join a bridge. The link fails with "Cannot
-bridge an offloaded LAG with ports of another switch". Before, the LAG
-joined the bridge, and only one of the two drivers offloaded it. The
-refusal also hits a LAG whose other port would never offload it, such as
-a DSA port whose switch does not offload the LAG, or a NIC representor,
-because ocelot cannot tell. A port of another switch that joins the LAG
-after the LAG joined the bridge is not refused, because ocelot gets no
-event for it; if its driver then fails the bridge join, ocelot has
-nothing to undo.
+Test the value with notifier_to_errno(), go on after a port that joined
+or left the upper, and return a join error unchanged. The notifiers
+after ocelot then see the event; "net: mscc: ocelot: refuse to bridge a
+LAG with a port of another switch" keeps the driver of another switch in
+the LAG from failing the join after ocelot joined. Both walks also read
+the private data of the first lower of any LAG, whatever its driver, so
+test the lower with ocelot_netdevice_offloads_lag() first; each walk
+still returns at the first lower that fails the test.
 
-Discovered by an AI code review agent: the Sashiko review of v1 of this
-series. Not triggered and not reproduced. Compiled only (x86_64, W=1,
-sparse); no ocelot hardware. Claude Code wrote the change and this
-changelog under my direction; I reviewed both.
+A later port can now fail its join, for example with -ENOMEM from the
+GFP_ATOMIC MDB replay, and __netdev_upper_dev_link() then removes the
+link without an unlink event. So for a bridge upper, undo the join of
+the ports before the failed one with the calls of a bridge leave. An
+unlink cannot fail, because __netdev_upper_dev_unlink() ignores the
+notifiers, so the walk goes on after a port that fails to leave.
 
-Fixes: dc96ee3730fc ("net: mscc: ocelot: add bonding support")
+A user sees that a bridge join of a LAG that ocelot cannot offload, for
+example to a second VLAN-aware bridge, now fails as for a single ocelot
+port.
+
+Until "net: mscc: ocelot: skip the lowers of a LAG that do not offload
+it", the swapped arguments in ocelot_netdevice_lag_prechangeupper() leak
+a hwdom each time a LAG of ocelot ports leaves a bridge in which no
+other port has that hwdom, so after BR_HWDOM_MAX - 1 such rounds on one
+bridge, a join that needs a new hwdom fails with -EBUSY.
+
+The Fixes tags name the commit that added the second conversion, the
+commit after which the walk runs for any LAG, also one with lowers of
+another driver, and the commit that added the offload of the bridge port
+and its unoffload when a port leaves the LAG.
+
+Discovered by AI code review agents: the Sashiko review of v3 to v5 of
+the bridge series "net: bridge: switchdev: fix the hwdom state of a port
+that stops the offload" found the double conversion, the missing undo
+and the forwarding hole; Claude Code, reading the source, found the stop
+on success and the read of another driver's private data; the Sashiko
+review of v4 2/4 also reported the read. Not triggered and not
+reproduced. Compiled only (x86_64, W=1, sparse); no ocelot hardware.
+Claude Code wrote the change and this changelog under my direction; I
+reviewed both.
+
+Fixes: 41e66fa28fef ("net: mscc: ocelot: use a switch-case statement in ocelot_netdevice_event")
+Fixes: 79267ae22615 ("net: mscc: ocelot: allow offloading of bridge on top of LAG")
+Fixes: 2f5dc00f7a3e ("net: bridge: switchdev: let drivers inform which bridge ports are offloaded")
 Signed-off-by: Koral Ilgun <koral.ilgun@adtran.com>
 ---
- drivers/net/ethernet/mscc/ocelot_net.c | 54 ++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ drivers/net/ethernet/mscc/ocelot_net.c | 40 +++++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
-index 7d1b74ee9f71..7fb32fab9ade 100644
+index 7fb32fab9ade..563424fdc19c 100644
 --- a/drivers/net/ethernet/mscc/ocelot_net.c
 +++ b/drivers/net/ethernet/mscc/ocelot_net.c
-@@ -1540,6 +1540,19 @@ static int ocelot_netdevice_changeupper(struct net_device *dev,
- 	return notifier_from_errno(err);
+@@ -1553,6 +1553,26 @@ static bool ocelot_netdevice_offloads_lag(const struct net_device *dev,
+ 	return priv->port.bond == bond;
  }
  
-+static bool ocelot_netdevice_offloads_lag(const struct net_device *dev,
-+					  const struct net_device *bond)
++/* The walk of ocelot_netdevice_lag_changeupper() ends at the first lower
++ * that is not an ocelot port whose bond is @dev, so each lower before
++ * @failed is such a port.
++ */
++static void ocelot_netdevice_lag_join_undo(struct net_device *dev,
++					   struct net_device *failed,
++					   struct net_device *bridge)
 +{
-+	const struct ocelot_port_private *priv;
++	struct net_device *lower;
++	struct list_head *iter;
 +
-+	if (!ocelot_netdevice_dev_check(dev))
-+		return false;
++	netdev_for_each_lower_dev(dev, lower, iter) {
++		if (lower == failed)
++			return;
 +
-+	priv = netdev_priv(dev);
-+
-+	return priv->port.bond == bond;
++		ocelot_netdevice_pre_bridge_leave(lower, dev);
++		ocelot_netdevice_bridge_leave(lower, dev, bridge);
++	}
 +}
 +
  /* Treat CHANGEUPPER events on an offloaded LAG as individual CHANGEUPPER
   * events for the lower physical ports of the LAG.
   * If the LAG upper isn't offloaded, ignore its CHANGEUPPER events.
-@@ -1588,10 +1601,43 @@ ocelot_netdevice_prechangeupper(struct net_device *dev,
- 	return NOTIFY_DONE;
- }
- 
-+/* Whether an ocelot port offloads the LAG and another lower of the LAG has
-+ * the port parent ID of another switch. The driver of that switch can fail
-+ * the bridge join of the LAG after ocelot joined, and ocelot then gets no
-+ * event to undo its join.
-+ */
-+static bool ocelot_netdevice_lag_spans_switches(struct net_device *dev)
-+{
-+	struct netdev_phys_item_id ppid, lower_ppid;
-+	struct net_device *lower, *port_dev = NULL;
-+	struct list_head *iter;
-+
-+	netdev_for_each_lower_dev(dev, lower, iter) {
-+		if (ocelot_netdevice_offloads_lag(lower, dev)) {
-+			port_dev = lower;
-+			break;
-+		}
-+	}
-+
-+	if (!port_dev || netif_get_port_parent_id(port_dev, &ppid, true))
-+		return false;
-+
-+	netdev_for_each_lower_dev(dev, lower, iter) {
-+		if (netif_get_port_parent_id(lower, &lower_ppid, true))
-+			continue;
-+
-+		if (!netdev_phys_item_id_same(&ppid, &lower_ppid))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int
- ocelot_netdevice_lag_prechangeupper(struct net_device *dev,
- 				    struct netdev_notifier_changeupper_info *info)
- {
-+	struct netlink_ext_ack *extack;
- 	struct net_device *lower;
- 	struct list_head *iter;
- 	int err = NOTIFY_DONE;
-@@ -1599,6 +1645,14 @@ ocelot_netdevice_lag_prechangeupper(struct net_device *dev,
- 	if (netif_is_lag_master(info->upper_dev))
+@@ -1573,15 +1593,18 @@ ocelot_netdevice_lag_changeupper(struct net_device *dev,
  		return NOTIFY_DONE;
  
-+	if (netif_is_bridge_master(info->upper_dev) && info->linking &&
-+	    ocelot_netdevice_lag_spans_switches(dev)) {
-+		extack = netdev_notifier_info_to_extack(&info->info);
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Cannot bridge an offloaded LAG with ports of another switch");
-+		return notifier_from_errno(-EOPNOTSUPP);
-+	}
-+
  	netdev_for_each_lower_dev(dev, lower, iter) {
- 		struct ocelot_port_private *priv = netdev_priv(lower);
- 		struct ocelot_port *ocelot_port = &priv->port;
+-		struct ocelot_port_private *priv = netdev_priv(lower);
+-		struct ocelot_port *ocelot_port = &priv->port;
+-
+-		if (ocelot_port->bond != dev)
++		if (!ocelot_netdevice_offloads_lag(lower, dev))
+ 			return NOTIFY_OK;
+ 
+ 		err = ocelot_netdevice_changeupper(lower, dev, info);
+-		if (err)
+-			return notifier_from_errno(err);
++		if (!info->linking || !notifier_to_errno(err))
++			continue;
++
++		if (netif_is_bridge_master(info->upper_dev))
++			ocelot_netdevice_lag_join_undo(dev, lower,
++						       info->upper_dev);
++
++		return err;
+ 	}
+ 
+ 	return NOTIFY_DONE;
+@@ -1654,10 +1677,7 @@ ocelot_netdevice_lag_prechangeupper(struct net_device *dev,
+ 	}
+ 
+ 	netdev_for_each_lower_dev(dev, lower, iter) {
+-		struct ocelot_port_private *priv = netdev_priv(lower);
+-		struct ocelot_port *ocelot_port = &priv->port;
+-
+-		if (ocelot_port->bond != dev)
++		if (!ocelot_netdevice_offloads_lag(lower, dev))
+ 			return NOTIFY_OK;
+ 
+ 		err = ocelot_netdevice_prechangeupper(dev, lower, info);
 -- 
 2.43.0
 
