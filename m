@@ -1,83 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412214;
-	b=iMCCz1vyp9DaEmt/y8EmcSfO3ywDqTE9+RwcV/98Kge3SiF9JhP83dOSfQGEekF84Ojg
-	 wgthHDQm1UUVoBX5tE84jLYNJX3KcqWIErOxZM/6oaY31b8eC83bzFwLcrjECy3wWC2E/
-	 mTY2E/WDMrMoHeiaAHXwMMAjxhFC8FKz0SpQLsLpLZPolPkf2aAD0D3EzRhGBDKcQtug7
-	 6JgwBSZCVEgcR1wNfmULEwiboL5JlaqmHCbQQFQGSoBcKc5+Hpv7+Tqm+onVYq/2E/g5j
-	 vOam2WGKbninjiZdB5bBrj52YpCPjGna3PJDqupvlVBZTnqw61J0ERKsPLTngGVo9Rw==
+	t=1798413109;
+	b=jTAi5AVfrcQ0nQXS4HcYkZ8x/sGKWNBZvv1Xdejxd8HueYZeY01wnzElR22dqDAfHBqU
+	 /l1GjAi0mU5i2VPybFf0G4PQwEdFGQszDlMCm3fPjrG/TSuXJ6IBIZutOLRLJs/dgN8RH
+	 vG//I++YCPhODV9nZQ+gLGT9gtNq2x9EfBTNKj0KzAM+75nM8qeswZ6mW+FpMrPjjyYcv
+	 oai75lylaHQSIejVBZg6BiATJjK39YrwwhR2DqD7QXZTjcHjsv0tM5PkRsRndgk+ay6D2
+	 /+kuA3mTSuGX+numhrCKbusVDLiyEBMyph/3ngBptVTTQuUM+yqMDWEzqPXnAPM3lsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b+lXHXcMn6QTXlRgGuXqlbYYYmJA77h+9ExpuGakmiY=;
-	b=BQuYn1OApJavksIm3yOV4VEVhy3HdvE4P10jJsaDcHYrXjflnx2f1kNctfhidhstf//F
-	 U692dDYotpePKdf7wZv4t5lquYa01GZPtjwR0O2mfrKCy3tpj/twcDwT1eojJoWy34bRW
-	 CiPX4MM9+tPqIY/alzBwgXAzX9fRo3FeBxQSdGEKm/+JerzkjH248y/TqnOhykw3hhRWv
-	 PBHt63toGb6LRVjLwAjbsbRMaMrcqrFcc0C8//Buw4m4zP1OYmNDa4BUpPNqB4hs8bYYi
-	 5druRPZAbMJIgm/+BnyZdrUbIHK+vGvRU3ouscAlohRdKdwlaiG8H0o2IbadDZHgpFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798413109;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
+	b=MPwbdAtyCxi5goq6nt3lIT/X7L/r9Aaup5KPDft2awVeZ1swQY7oPQxUq7/vQpy3tfjP
+	 piaC3UYBakYfnNmVOGj8f+N5d6Ho4diPiPW9+Rx6fBNhvcUxasxzA6fwEPEJyyvYIgMt2
+	 wcqbUCVR0scNK9/o0K0QGgq5S5J5WbJ9PllBQQErdrIVzENfTNYxZAyWNkoYrX6+TQXAd
+	 G/JWrO4xgX19n1HAiXbpuyuyPsylugoibdYM4mMIoxwTtSNIsaR2PRFTrnyNLK9ZzjvUl
+	 jpOA80jAp4BSA6PROX6DY2nl8A6kqD37XtbPusUIYNKHTMWaFc59xs1QjaRiwxsATTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=fn72970Q;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E00l7LdG;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D01606A31F;
-	Sun, 27 Dec 2026 22:56:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D01606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DE8606A32D
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 23:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DE8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=fn72970Q
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id D4129E836C3;
-	Sun, 27 Dec 2026 23:56:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798412204;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=b+lXHXcMn6QTXlRgGuXqlbYYYmJA77h+9ExpuGakmiY=;
-	b=fn72970Q92DEhU/yLPdZaGdHnKsC5+c+cRn1MtVkGNTROAsDPzUvRPU+GBxll9ujEb0Usf
-	QXGQg1TNUQNXZXCiKDHet5jfeSE7IAthHBStN/fwX68qcGFfHxWnLvtAE2DVA7w2nW0xxh
-	PZI7J5+Q75FuSZY64yIY/u7nm/Ul2wxEy8HZxAPI34cGNo5xK5CiN+fVSkTFVDolpolTFa
-	ke9h4a9G4OutjHBKuPWXnVd47TplX0rjUaIt0zb5c9lG1UqT2biorxJRxqNqCJZZW0P7TN
-	+BWEeZ9ZPQ4Ux70eKtImkU+Y8uwNo+OruZGHi8VSYHDpevVu33tUjTifFvwTyw==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id keak9S7OlgyX; Sun, 27 Dec 2026 23:56:44 +0100 (CET)
-Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Sun, 27 Dec 2026 23:56:44 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonas Jelonek <jelonek.jonas@gmail.com>,
-	Ross Cawston <ross@r-sc.ca>,
-	netdev@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next v8 0/4] net: pse-pd: add poll path and LED trigger support
-Date: Sun, 27 Dec 2026 23:56:20 +0100
-Message-ID: <20261227225624.445682-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E00l7LdG
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-95302c86b9aso872864585a.1
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 15:11:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798413108; x=1799017908; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
+        b=E00l7LdGKhf+kvegKoxyfwyo+46dFU7Notrhfo4AWsHCn0qQs1Gl+Vc3GIvscgct+e
+         cABwWSGpbik6oY7Spv1M5Jr3dUFH5j0ItyL/ok8bUCZNS2EshJslRSEw2tcORIOzf8uB
+         r4ijx5b+PDnQ+dWo1lf9nMAjkGouD6LEd3pZLiBNoUXMma/Um+GzQ/UmSNoYFaZTkco/
+         y8ufyYgCKQUHqv+TwgdzuWOl9rqfLJ3UfL64n2wVimxQ6hd+QXRiBYylWIrMYqrSKbeA
+         12EnSGcxIOkuttjCUmv41FcrW9+EC+EDJxqZhzYNrVlOnt5rSg4LHnk8YGVRdFwxCDIL
+         Gbww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798413108; x=1799017908;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
+        b=pXVK/wHaFljvMzId7JnNMAB5LBTJlUb5qOG/qWUji7yHpEkiwO/s2jqohFj9GunRi7
+         aa8kuMrZHQN+CeFOq5gQFUiJS9twgBsS9Ba86lN9emmhS4/98UMFPDLJ0caJuBOmonGJ
+         6BtQ/WbMXidjyQQPwzY6nmju1/E7SG8reRRpv0WXcwrkPPfY/DrNN+RFI6LedMgLc0Hb
+         6gh1Xd3kzaWRZuGrYdDLIXnmx5JGSGcGHVD0T4kRgQ/x8LP3ekXw3Qo1Wf9CmZtGGwyo
+         n6TxyItPv1wG78XzwBJeMJVZU+dBj4CQL6DqfaPwt9k4esVIh2TkuETU+d5UMlUuBhj9
+         5hAA==
+X-Forwarded-Encrypted: i=1; AL+hErEr1/JmGadEE3GwAqjiGaBf7LqnbMGc8HLPqpj8rhsOn4L/N/auAqzBzBk7LlBToUR8aa5OPPE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJTduMGGyYRuRt6SMFx2wot/djtJT0XGLuKPfRqCGEgf7akHzx
+	bcuL3aQWbekBF9tz5gZJ0pgGTTP0OSy+4MjAtuoK4Cua41v+VLFezqVkMj3d3Ay4QgneU9YsaRY
+	ondv8ErueFQ==
+X-Received: from qkkk26.prod.google.com ([2002:a05:620a:7fa:b0:94a:cf62:b883])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1788:b0:94d:6c7c:f990
+ with SMTP id af79cd13be357-9562b3666c6mr3397668685a.27.1798413107419; Sun, 27
+ Dec 2026 15:11:47 -0800 (PST)
+Date: Sun, 27 Dec 2026 18:11:46 -0500
+In-Reply-To: <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,108 +77,137 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261223212209.39051-1-juanagusnicco@gmail.com>
+ <willemb.3230431235903@google.com> <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
+Message-ID: <willemb.2ff2257b5b6f8@google.com>
+Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
+ confusions in 14 subsystems
+From: Willem de Bruijn <willemb@google.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, Willem de Bruijn <willemb@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
+	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
+	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
+Content-Type: text/plain; charset="utf-8"
 
-This is an RFC, as net-next is closed. I post it now so that the new
-LED trigger design and the two bindings can be reviewed during the
-merge window. I will post it again as a normal patch when net-next
-opens.
+Juan Agustin Niccolini wrote:
+> Willem de Bruijn wrote:
+> >
+> > Juan Agustin Niccolini wrote:
+> > > A packet can carry a route of the other IP family, because code that sets
+> > > the packet's type does not drop the route it already has.
+> > >
+> > > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
+> > > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
+> > > and ovpn.
+> > >
+> > > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
+> > > kernel BUG [1]. An unprivileged user can reach 36 of them through a
+> > > user namespace. There are both reads and writes.
+> > >
+> > > Fix this by dropping a route whose family does not match the packet's
+> > > type. Do it once for every received packet, in __netif_receive_skb_core(),
+> > > and wherever the type changes on a path that can send the packet without
+> > > going through there.
+> > >
+> > > Link: https://github.com/agusnicco/very-confused [1]
+> > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> >
+> > This combines a lot of code in a single fix.
+> >
+> > Can it be split up, a patch per root cause.
+> >
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+> >
+> > > @@ -6299,6 +6300,9 @@ another_round:
+> > >
+> > >       __this_cpu_inc(softnet_data.processed);
+> > >
+> > > +     /* A device may have changed the type of a packet that has a route */
+> > > +     skb_dst_drop_wrong_family(skb);
+> > > +
+> > >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
+> > >               int ret2;
+> > >
+> >
+> > This patch introduces checks in the hot path. It is preferable to detect
+> > and address issues at the root. I think the patch includes a few of those
+> > already, such as in OVS.
+> 
+> I don't think the same mistake in 14 different subsystems has 14
+> different root causes. The root cause fits in one sentence, it is in
+> the commit message. It looks like one flaw with no clean fix to me.
 
-Some PSE controllers have no IRQ line, and boards want to show the PoE
-state of each port on an LED. This series adds both.
+There are a discrete number of causes of a previously correct
+skb_dst becoming stale
 
-Patch 1 adds devm_pse_poll_helper(). The core calls the driver's
-map_event() about every 500 ms and handles the events like the IRQ
-path does.
+- tunnel devices that decap but fail to drop the cached route
+- TC actions that rewrite
+- BPF programs that do the same
 
-Patches 2 and 3 document the "pse" LED trigger, and let an LED point to
-a PSE PI with trigger-sources.
+These should drop the cached dst. The skb->protocol no longer
+matching is a strong hint.
 
-Patch 4 adds the "pse" LED trigger. Each LED names the PI it shows, in
-sysfs or with trigger-sources, and chooses "delivering", "enabled" or
-both. As most drivers report no event when the power comes on, the
-core reads "delivering" every second while an LED shows it.
+The exact number and locations of these possible spots is indeed
+hard to establish.
 
-Lee, Pavel: v7 had two triggers per PI, and I asked you which design
-you prefer [1]. I did not get an answer, so v8 uses one trigger with
-settings per LED, like netdev, and trigger-sources, like usbport. Pavel
-suggested this design for the blkdev trigger [2]. It also lets device
-tree use the trigger. The per-PI names did not allow that, as they
-contained the bus number. If you prefer the per-PI triggers, please
-tell me.
+But we try very hard to avoid adding tests in the main hot path
+like __netif_receive_skb_core, adding cost to every packet, for
+such extremely rare edge cases.
 
-The poll helper has no in-tree user yet. Two out-of-tree drivers use
-it. I wrote the IP804AR driver, and Bevan Weiss and I wrote the HS104
-driver. I will post both as another series once this one is merged.
+One option may be to keep such a test, but on if CONFIG_DEBUG_NET.
+For instance in a DEBUG_NET_WARN_ON_ONCE.
 
-Testing: on an S600WP switch with the HS104 PSE chip, polled. LEDs were
-set from device tree with trigger-sources and in sysfs, and showed
-"delivering" and "enabled", while plugging and unplugging PDs, and
-unbinding and binding the driver. Also in QEMU arm64 with fake PSE
-controllers (polling every 1 ms in a test build, bind/unbind loops, fake
-LEDs set in sysfs and from device tree, power changes without events),
-with KASAN, kmemleak and lockdep. Lockdep reports one inversion between
-pcdev->lock and the regulator supply lock. It is in net-next without
-this series too.
+Or instead where these structs are being cast, e.g.,
 
-Patch 4 has a small conflict with "net: pse-pd: hold the PSE lock when
-a PHY gets a PI" in net [3]. Both take pcdev->lock in
-pse_control_get_internal(). To fix it, keep the version from patch 4.
+    #ifdef CONFIG_DEBUG_NET
+    #define dst_rtable(_ptr) ({                        \
+        const struct dst_entry *__d = (_ptr);                \
+        DEBUG_NET_WARN_ON_ONCE(!IS_ERR_OR_NULL(__d) &&            \
+                       __d->ops->family != AF_INET);        \
+        container_of_const(_ptr, struct rtable, dst);            \
+    })
+    #else
+    #define dst_rtable(_ptr) container_of_const(_ptr, struct rtable, dst)
+    #endif
 
-Changes in v8:
-- Rebased on net-next.
-- Poll helper:
-  - The map_event() doc says that the core drops the events of a call
-    that fails (sashiko).
-  - The commit message gives the real reason why a polled controller
-    keeps the power control in hardware, and what happens with the
-    static strategy (sashiko).
-  - The pse_pw_d_is_sw_pw_control() doc says that polling does not
-    count as an IRQ (sashiko).
-- LED trigger:
-  - One "pse" trigger with settings per LED, instead of two triggers
-    per PI. New dt-bindings patches and an ABI doc for it.
-  - Device tree can now use the trigger, with linux,default-trigger =
-    "pse" and trigger-sources. In v7 the per-PI names failed the DT
-    schema (sashiko).
-  - An LED can only show a PI of a fully registered controller. So the
-    LED state no longer needs care before the power domains exist
-    (sashiko), and pi[].pw_d is set without the lock again, as in
-    net-next.
-  - The LEDs are only updated when an enable or disable worked
-    (sashiko).
-  - A refresh round stops at the first failed read, and the next one
-    waits 10 s. It starts after the PI that failed (sashiko).
-  - The refresh uses mod_delayed_work(), so its pause always applies
-    (sashiko).
-  - The "enabled" doc says what it shows under software power control
-    (sashiko).
+> Also, is the code diff really that big? It adds a new function and
+> puts it in a bunch of places. It does touch a hot path but it is only
+> 4 extra instructions on the common case, and I tested L1 or L2 cache
+> hit rate to be 99.9%. It is not the most elegant, that's for sure.
 
-[1] https://lore.kernel.org/all/20261209221805.2048235-1-github@szelinsky.de/
-[2] https://lore.kernel.org/all/20210729085413.GA16945@amd/
-[3] https://lore.kernel.org/all/20261226122442.3990221-3-github@szelinsky.de/
+It's less the size than the precedence of adding a branch to the hot
+path for a rare edge case. That is death by a thousand cuts. We've been
+here before and usually can find a way to avoid it.
 
-v7: https://lore.kernel.org/all/20261205133742.905114-1-github@szelinsky.de/
+> A serious option I have been thinking of is to add some quick and
+> dirty padding to rtable so it is the same size of rt6_info. This would
+> reduce the impact of most of these into a crash at most. I have been
+> finding these type confusions all around.
 
-Carlo Szelinsky (4):
-  net: pse-pd: add devm_pse_poll_helper()
-  dt-bindings: leds: Document the "pse" trigger
-  dt-bindings: net: pse-pd: Allow a PI as LED trigger source
-  net: pse-pd: add an LED trigger for PIs
+Interesting. Yes everything I wrote above is only _detection_.
 
- .../ABI/testing/sysfs-class-led-trigger-pse   |  37 +
- .../devicetree/bindings/leds/common.yaml      |   3 +
- .../bindings/net/pse-pd/pse-controller.yaml   |   3 +
- MAINTAINERS                                   |   1 +
- drivers/net/pse-pd/Kconfig                    |  10 +
- drivers/net/pse-pd/pse_core.c                 | 941 +++++++++++++++++-
- include/linux/pse-pd/pse.h                    |  31 +-
- 7 files changed, 979 insertions(+), 47 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-trigger-pse
+> > Additionally, the current checks only detect type confusion when the L3
+> > protocol switches between IPv4 and IPv6, which is a subset of the class
+> > of bugs of stale routes.
+> 
+> True
+> 
+> Let me know your thoughts.
 
-
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
--- 
-2.43.0
 
