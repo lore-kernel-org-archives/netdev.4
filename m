@@ -1,103 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798363734;
-	b=VHOSO4nHvRTtESq+jIAmutSFHr6+YVwCJCmjAtn9MFFPE94zIw5aMm5LMZQvWxl50Kfn
-	 hWyFWV70d6fHo5dPy/rbDBaeUMJyfj9137LnLBuwShCGbcCSC5T+L+o8sMFrIBwYOnpKF
-	 R9yW051ON/OkiIPzlsWvmwykol29bOLskDsYrygdiPOSStKRR+52ubmc6zs2eO8pijXr6
-	 9ziC6q6Ox+M5qYw0Ssn7yFCCKSxo/kpNC/s9vIafbd3sxzj5gxs0qBrFaHnnoFvH1LkkI
-	 rR9m1x/7qn7nmzLhl60cjIsoTTOUwvrbJITIKA03GrBd/Sd+4IObQV2zZOmkAIs01/A==
+	t=1798364172;
+	b=xVo1mOQd4wg4NPZVvZNkOMVkphyPKN2MPBYUqfFAn8oxKbYCgTouj+mOjFAhdKxR4RCk
+	 fOquORFQsnp090Qw0NcMFHOtyVMZsgVHtevfKm2M4GKOY0ZZnM0mO9cVtMGaKX41ng+DD
+	 /hY2NIrYi0Cn8xKmTMvO3FcUCdOAgKt5Lnvy9mHgxq7x5LALxfCSsaY+5i0OeqaivAJ55
+	 oRE5KKEp+BZOw9AUVntdWnSUvYrD3+fZDDAaBENUAR4LuW2AywTXeEbQUcVaElr+GoO0e
+	 M6ba4cxmM/R59YTDl4UqnSoqgQKCANBM2Q+/PDeyU+gLV4gtuNVh/La6TNf1ZLEq34w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364172;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-	b=M9KIFRQO3eUl1bqmFBmkL1d/44P5cdMX9OvHJw6fFevfKao28VGDVuXWs2if30gPDqef
-	 A1SKN3eMiByMu/BKq99SwrRptJYIKkvdEBF7BFgjzWrFiRPh1oOiw56R5arN3MVe4CDCM
-	 dLGsiakQqtpTvGOU2/kKeCd9PxSRw13R7lIlbkJ04mqDCir1PKsx8aA2zVCz4/+tDPDdj
-	 uiMOidMa0DPruiK/BzZhe+dUnhKiMQc0zxddAi+RqoTegLTsRgpPXq0SJ2MEeIMDW5Sg8
-	 BbNimRV45nD3PkGHtmZatkr/b1WxYgpgGbF40kCd5VqbEezcAqRjvy52bYG0WkgNRsg==
+	bh=nTLo6rOtTs/64e8kZw9SoCa8rr2TIzP0M72U2366pnA=;
+	b=WhvVphJ3MC4ATs1hRtcF5d1DECieJ2ACyZ1+FyBMF5V1RrOUzJeQIMwC4wq/y6aqoQAq
+	 CIok1/Lpcrv/9MhJ/SORQ7s3x1cr1Q5iRMER8JJlAJrQHSf2VfdGJAo10/bUtWSvA8oJ+
+	 J952CCTWGKGRyzy1Cls15ZNpCXPFG5mrk+A2FIFImk7nFwedfhfb4HkYRxHWuVbEdOcib
+	 XGNsn0AXJVEO5DTC65a/wzW8+5qUIDLCv0/PJTFNcWCfqOqfiiwXLocEttXMhlVGk2tJb
+	 AO5s1oHOykZ0aTRVGu/lh8MRttFzHDufXLkQ929638CeLRjeA9VWPrEzz9ll+cBwF5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sU91J87k;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05D2606A321
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 09:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D05D2606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE078606A321
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 09:36:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE078606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2a394335so5924512eec.1
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 01:28:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sU91J87k
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f5a03b2257so29514785ad.2
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 01:36:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798363733; x=1798968533; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-        b=UIBMdMU4TiN7etcyJL0Yb2/4ZvNGrlrkfsJGz63yBAtwRTpNdD63PkqdeRG4Yn30NN
-         SHqrETitpTxAtFaRTNJ+OlKwBhYEYeKdcyKmmoW4CUrOW69C3Kz6TQVt+5CVT9Wwq2+H
-         tXskkdmSlOiTSKsqPOPZFFm8ZfsEb8sntsmk2Tn7UbrG1wOpAg1bZhAkkSIlVGnHZYNC
-         QrUCDR0yaRryjk7iWjOsD0NX7X/w0z0ywJejuHmGjsbFTNCamLs382vBJPB9AtsEu7Iy
-         2VgmlXgWv6sSb95gon3X0mIS0y8m8GPSvawy6MNsR+TfqtYeEvxeqHNaeor27EvvFHS3
-         ydJQ==
+        d=gmail.com; s=20260707; t=1798364171; x=1798968971; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nTLo6rOtTs/64e8kZw9SoCa8rr2TIzP0M72U2366pnA=;
+        b=sU91J87kjp//Oi2n4w7jCry/svvMelsABHf8WfQPFw+CmnrNpig6cZH/+TVxTNGgM/
+         RLs3o8noeyOejXo8CbQwaGPOb1Na3h4MFJHKg6BhUKL4DPF34lCcld985VITU60adn08
+         cZ1u/+RMflk6eN54i46Hwm+7SxDYx1DnMCk93zNQLLNg6aBrpqfmZwbgjcoM9UaBym8w
+         Kq3ANgZm7WMuoiNDNs57d0BNoSOKUnhbzbT5GVKAtLPp7wzcnx1HYBbtRIK0HenDHxzq
+         XlXYOPzoBfIT7lS2oVvqdq3+qt/0qOH05Pdk/OqBN4IFi0Se00m2uzQgXle6MjkIAIgH
+         gAUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798363733; x=1798968533;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-        b=Zc2IqDq+uHOvajfTNyJ8aeI0ks0nVsGlpYy18FbuCnqRBKP5ZjDLwH3jKFXAH7yhtg
-         2gYLVsHmZ9uhkYETwyZgv9pEkrI062/g4q5iJcBZdoDLgygWUD7ZrfbrLPjwXmm7sxNd
-         IV9MuZjdb3zuOXrWgs9ZWfgf7DoYqq3ci4Z4qMJghgzi1snduqYaxAjFU7y5luUe27QB
-         OsdTlJkdmS7zPw63YTHo1mOvaJvSt5qVi+7qdbKvoxHZ4uyafa/jLWSv7cZ47lTY3a1C
-         N1o8uBlDBKrfSNu9aXqCycz/txsqQnMbOHzXaWZ0dSw5/NunyaV9ulEvUq/yE9aGS4bz
-         x4dg==
-X-Forwarded-Encrypted: i=1; AL+hErEFXArLVHyU1kAmsGzkS+WZc1vK8MfzZzKoBENrLGRWF70Vlx2IJWmdvCeseSCMtYjTufigOK0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcMTD4Tp/ciLmzpKyEfxcZMtpnnZubN/WZRZxjTCxVXMpwMAjq
-	Y+MLfy7Zw1h9ZekixdqxQtPG1A3OBMFoxCDkuDWX1/sDpDPQn1RKFgQN
-X-Gm-Gg: AZFdTZfcWtG+65PaB11hx+PoH3op21pppqBxVKbMYk5zCufrC50l0vpSJgu4ompVf71
-	kHF2oZEyDOZP+LymV6xhzdRlCG+L0YX/B+SNmgbzsp5ZeH2qzAhqX+M8g2RmUYcjRGQC/CboTLO
-	TTAVObSQKdm0q3LWrr5UZzw0gzajAP+UdaoI5lDaOZM4MKH1ZC+bAE4yzY/kJ2ulbkK3hxzsAB4
-	ad2ptm1Ezj2H4iRD5e/6WN/W28rRubZdvCj56faXdR26yi1y2RB4nGURIEfG21BKKbvvls5hMgN
-	9NdyK2ueC81J7TZ3xMmDobCiHf1PQ9l1E226JyWNWTDJjGZXXhPvS+/BosJrPaSNN9AVxalgG3M
-	lR/U2R3uB/KZSE1WMX0JegLBssZuzhkVkUel9uYExvIHJjwpU5rW7CdrxRgm9zEi4a7y9mKaIU/
-	U0ThP8lhEmZOwcWV46/xcOxUYSq6VK1HirCf+1H2P0Jt/QjHzM7gHC6ItGStZX95Iw5tJgr7u1q
-	E233phVo1rTFiDPEnbMSpsnYgjiQuQ3tW9FEzCGmetYDu2gfW4hwnAZE6sIAHO7HEPYqCDswsSi
-	somzXM4iZeYywenUm2c0zXOpFRrqeBWNmLaV8QrdSxUHYc+lgjmV+BjOt9Lk3VBRBJti95y+hbr
-	HaGIubnlOU9yrA4RJS5n+PT7spAlmd+3Ksvb4NQsdJnqw
-X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr23574035eec.6.1798363732543;
-        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm41851943eec.25.2026.12.27.01.28.48
+        d=1e100.net; s=20260707; t=1798364171; x=1798968971;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nTLo6rOtTs/64e8kZw9SoCa8rr2TIzP0M72U2366pnA=;
+        b=0KxdUnBt0BuQvtaUR37ARa6YyFgXXI1V0mwEMnt+Cr2o3646HsNXJY0APra0x1KVDp
+         40pWix5QQY3Oby7agXOkTLMjNd7B8BH1IxRByCgmUHLS2pwSyexTG5dE8Bve4OL0bL5w
+         Ayod0iDtS7kVtGcNRtNOUB+hM/5qyqbeSTdIzd99Bx/QXwE25q07CRnHhHGL7opGqcBA
+         E6AFWg8XCNwf5TQNWH3+ovI/AUHJ8rPoCNIwlGLQYKB2rgu/c0BZcJ05v2FOiajQqWVS
+         fb+1x+RPQ5oDAT1xdyvk54kX54lRdFcXYeukckadxTLeFR6pm9R+7MAvyve/EJ2UgOxA
+         bb8Q==
+X-Forwarded-Encrypted: i=1; AL+hErEdKSuzN87nsxhs1FS58bTXkWr+CuB/MXcaeN2u+VJPSo1hnZ+PDfRUqlfwbVAXT+D2R/7U7XM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6onyGNLJ5ElmWlu6WMjLOI9WuALWaL4ffEVM2UWdHxUl2yx9n
+	vI9BX65rg/5/qYbeAx/XjBXri1EYld3kyOy76Zo2ljg0XQL6Ha6jDpMi
+X-Gm-Gg: AZFdTZc0aeiBE6WlHtqxVlOip4CRVqm7BbXa5nzMmtZ7LcKjtRDyFGMX4gew5iaa/MB
+	NR7+No1YwsUEaAHdWqwXiVcJVmY3gAWRh9YHlkauPNVjVw99FKGnn/pcygxIJa27E/bsp595o9B
+	juPmZ3gkWR51o31POp7f/EdiBT5zLZ6IEB/zpBkuSGkUkcuwx0qPlJe1YL3lofhZwbipPwP93Ud
+	BDVbNYLk8vciQJRZ3HlfHi4IaPDUcNebGrQJFJOcpiC/r4RA38dwlm0FuCfcPDaa1picRABww4S
+	DMIZUTSoWHZUJE3nImwYCEl7rISwFKkNyp2PG6rIn9x5cXasxbohueFvuz7wR0+sOdwaNuFVC6N
+	GZzSEowyl/oYNcy8rQaRUdgOhW3h1ozyvSb3OVr2M0qHbL6FaAbUXYCnNEbqjq9FGr+wJ1JfA/J
+	t/iKXuv/2Wk3EvuyPCceS7CA+SWHtBDz5I/OYmVU/p3xq7yuXW3i+ww2saPD76TCPB+f56s5vtC
+	WNu9GRELxPnVJ24ivikEwtdB8i+Gz3Oe0jQAHshIkwKDSxtJXpiASx78CPke+a8l+B3SMq2m3Gd
+	84QvlvUjBSQTpCgggrfEDjmZd9wukknRr2MhX96qHMM1xnuHg43I9Phiuw==
+X-Received: by 2002:a17:902:e747:b0:2f7:6f9a:34e3 with SMTP id d9443c01a7336-2f77210db16mr169262575ad.5.1798364171212;
+        Sun, 27 Dec 2026 01:36:11 -0800 (PST)
+Received: from [192.168.1.199] ([129.225.209.75])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b3cb9493sm58617225ad.27.2026.12.27.01.36.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org,
-	co+388b6aaeaf83499b@bugs.sh
-Subject: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-Date: Sun, 27 Dec 2026 01:28:28 -0800
-Message-ID: <20261227092827.19088-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sun, 27 Dec 2026 01:36:10 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Chas Williams <3chas3@gmail.com>, David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
+Subject: [PATCH net] atm: copy device type name in __alloc_atm_dev()
+Date: Sun, 27 Dec 2026 17:35:50 +0800
+Message-ID: <179836415049.27068.6011191152364476713@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,85 +93,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-U16_MAX and store it directly in dev->needed_headroom and
-dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-tailroom reservation on every locally generated skb, and when
-LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-skb_reset_network_header() truncates the 16-bit skb->network_header
-offset and leaves skb_network_offset(skb) negative (-65536). In
-neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
-moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
-the link-layer header out of bounds:
+__alloc_atm_dev() stores the caller-provided type pointer directly into
+dev->type without copying it. However, usbatm_atm_init() passes
+instance->driver_name, which is embedded inside the heap-allocated
+struct usbatm_data.
 
-  BUG: unable to handle page fault for address: ffffed1040930001
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:eth_header (net/ethernet/eth.c:86)
-  Call Trace:
-   neigh_resolve_output (net/core/neighbour.c:1632)
-   ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:236)
-   ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
-   ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4/ip_output.c:1536)
-   udp_send_skb (net/ipv4/udp.c:1212)
-   udp_sendmsg (net/ipv4/udp.c:1494)
-   __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+When instance->driver->atm_start() fails, usbatm_atm_init() calls
+atm_dev_deregister() and returns an error. If a concurrent
+atm_dev_ioctl() caller already obtained a reference via
+atm_dev_lookup(), atm_dev_deregister() drops only the registration
+reference and returns while struct atm_dev is still alive.
+usbatm_usb_probe() then frees instance, leaving dev->type dangling.
+A subsequent ATM_GETTYPE ioctl reads the freed buffer in strlen(),
+triggering a KASAN slab-use-after-free.
 
-Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
-NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
-encryption encapsulation while rejecting excessive reservations at
-device creation. Found with LLM-assisted review, reproduced on an
-unmodified kernel in QEMU, and tested against netkit headroom/tailroom
-reproducers and tools/testing/selftests/net selftests.
+Copy type with kstrdup(type, GFP_KERNEL) in __alloc_atm_dev() and free
+dev->type on the registration failure paths in atm_dev_register() and
+in atm_release(), ensuring dev->type shares the lifetime of struct
+atm_dev.
 
-Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
-Cc: stable@vger.kernel.org
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Reported-by: <co+388b6aaeaf83499b@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Fixes: c59bba75fa50 ("[PATCH] USB ATM: new usbatm core")
+Reported-by: syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/5ddbf1c8-c76d-4d30-a26d-abef7e2201f7@mail.kernel.org/T/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
-v2:
-  - Limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy instead of adding
-    skb_network_offset() checks in neighbour output (Ido Schimmel, Sashiko)
-  - Update Fixes tag to commit b9ed315d3c4c
-v1: https://lore.kernel.org/netdev/20261220132659.75794-4-bestswngs@gmail.com/
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+reproducing the KASAN slab-use-after-free in QEMU x86_64 with
+usb_raw_gadget, dummy_hcd, and cxacru using the syzbot C reproducer,
+writing the fix and changelog, and verifying the patch before and
+after the change.
 
- drivers/net/netkit.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/atm/atm_sysfs.c | 1 +
+ net/atm/resources.c | 8 +++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 0753c0b531c6..edc07d646e1e 100644
---- a/drivers/net/netkit.c
-+++ b/drivers/net/netkit.c
-@@ -25,6 +25,9 @@
- #define NETKIT_NUM_RX_QUEUES_REAL 1
- #define NETKIT_NUM_TX_QUEUES_REAL 1
+diff --git a/net/atm/atm_sysfs.c b/net/atm/atm_sysfs.c
+index 0676a9c33..088240a1b 100644
+--- a/net/atm/atm_sysfs.c
++++ b/net/atm/atm_sysfs.c
+@@ -102,6 +102,7 @@ static void atm_release(struct device *cdev)
+ {
+ 	struct atm_dev *adev = to_atm_dev(cdev);
  
-+#define NETKIT_HEADROOM_MAX       1024
-+#define NETKIT_TAILROOM_MAX       1024
-+
- struct netkit {
- 	__cacheline_group_begin(netkit_fastpath);
- 	struct net_device __rcu *peer;
-@@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
- 	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
- 	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
- 	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
--	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
--	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-+	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-+	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
- 	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
- 	[IFLA_NETKIT_PEER_SCRUB]	= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
- 	[IFLA_NETKIT_PAIRING]		= NLA_POLICY_MAX(NLA_U32, NETKIT_DEVICE_SINGLE),
++	kfree(adev->type);
+ 	kfree(adev);
+ }
+ 
+diff --git a/net/atm/resources.c b/net/atm/resources.c
+index d94dc8221..49526c33c 100644
+--- a/net/atm/resources.c
++++ b/net/atm/resources.c
+@@ -37,7 +37,11 @@ static struct atm_dev *__alloc_atm_dev(const char *type)
+ 	dev = kzalloc_obj(*dev);
+ 	if (!dev)
+ 		return NULL;
+-	dev->type = type;
++	dev->type = kstrdup(type, GFP_KERNEL);
++	if (!dev->type) {
++		kfree(dev);
++		return NULL;
++	}
+ 	dev->signal = ATM_PHY_SIG_UNKNOWN;
+ 	dev->link_rate = ATM_OC3_PCR;
+ 
+@@ -85,6 +89,7 @@ struct atm_dev *atm_dev_register(const char *type, struct device *parent,
+ 		if (inuse) {
+ 			atm_dev_put(inuse);
+ 			mutex_unlock(&atm_dev_mutex);
++			kfree(dev->type);
+ 			kfree(dev);
+ 			return NULL;
+ 		}
+@@ -108,6 +113,7 @@ struct atm_dev *atm_dev_register(const char *type, struct device *parent,
+ 	if (atm_proc_dev_register(dev) < 0) {
+ 		pr_err("atm_proc_dev_register failed for dev %s\n", type);
+ 		mutex_unlock(&atm_dev_mutex);
++		kfree(dev->type);
+ 		kfree(dev);
+ 		return NULL;
+ 	}
 
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.56.1
+2.47.3
 
