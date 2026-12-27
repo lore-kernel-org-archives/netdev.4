@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798405514;
-	b=l62OGNXbQEPNLZZCpdBPiI+fetUVwoFZ4itqsCutSzGNP4saI+BIWuO/zUryE+8XBZtZ
-	 4g34mgV4sEhDN5waphxzkv+eo4e2qXslZukQpXHub06O3IpWzEoJoL53qAY4ih2195NVj
-	 2gmA4rhgsvExnGzcyHUEAAqoX3XvzwzVjghPcdd/H3zP3MdNq7EALM0Ovfusaoe9zBKDc
-	 TpCeGKK9ReQ4L1keuhmLQ252diUw/ECv7yaosX379Yaz26ALsx0CBPvHKyFiFwhwTgMM5
-	 sARkNnsz+dW76zXdMmq6q4D5zuLjrlurRbFj/dLVZVYrpHaXYO8W6EzFl29jtmAbxag==
+	t=1798405520;
+	b=Q9b8YTUl5FpXBG5YkfM6T2hib63rnepAsw8MKtQUdbzNfEjW5lvQoLQK112BgCWu4g61
+	 QTzKPb9Mow2PTjRJ7mrQ+B5XVBqvRyVwO4St64xdVTBKw++uyW53/ZiVvCpma0JVUAwXJ
+	 K9ovr0xNZInnFnImz//NGUja0Yp/girEe6HwFXuMvHc/AG3j3rxJKMZZIMkbBq/kME0Jt
+	 sbYgpiO/NNZAE6ylao6jBtaQGw8vTKPKzjtRzwEJAn3GRFbzUb+/gSLOuQO8yunEO5Lgq
+	 sCA2A0zsUJzt0+hMbJTMO/uZqHljY2lNCVN2EWLkCYMPGs4Z+1ngsBa3ZwsStG/p6wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798405514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798405520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J5dIW/wTOT38ZoDGxwgL+40y1RAzzSJHKQkEW4iBKfc=;
-	b=ARB3ECPOEdFOobaZ53Al2fACY0XsroqLnCP45+RMn/wR4/6oeHQZLtVqUIQfQgD6YX1c
-	 MQZSjU41RFvFR1D7e3McYSwThNLCgc2znJKYAawd3zFatRBq6rIsHhGS/A7z7xLSPZX9n
-	 LPIDoGpoYc/TGaSQd9eRlmqvMp6N3EzYu1FzfHg5kjc3atsqBJI3WKqzNOwCLNM79dexO
-	 l7x8qZuzezQzc98pUTxWS6NZo3uc4exH8nICxdoaQnuRw5q3vQ2qCfrfp/dhEpJqGfK6X
-	 usITC2U2o/VoGnzsYPvVtN+ZOw105yQiZbIBm6LDD8cJz9e3sHJsgt1J4GF2zmsjgbw==
+	bh=bYuhVYMqonbzLKevn824KfksCjweW0ZEPgiam0ZPAZk=;
+	b=n1+d/HImAPB3dpjgFclhkAmXrOeqE4E9Mf4+c0LqvLlG09wA0CK8Or2Z8R0UlF2F/3OD
+	 a729vA4a1EQxlq4m9xfaNoLPWY/ChwI0IEASyssc+EgUDtkfTR7/V3UkMihSR8RD55HkT
+	 LSRPjNkRRLnToRhXnm74q/GhZiKrc+QDC8wNJtDk/DgsZPm4/DmBbOUIl77BK6aazU4/O
+	 vcgR1fvbJqT9qE3TPFPkWlW4gJtChrvmTAKEmeKRAIx0E+BsO1zrNVfxDb1Drlwlj8579
+	 zEOFpHds/XxcUq38F3yoOfL0kkFaTCZKvnq3w4d8f2GmKjnHTwywoMZ7TiXIfLFGFDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HChh+E1d;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjSUnpvK;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88424606A31F
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 21:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88424606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740D2606A31F
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 21:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 740D2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HChh+E1d
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b9694f4fa1so4095127b3.2
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:05:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjSUnpvK
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b8f73b7093so43420477b3.1
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:05:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798405513; x=1799010313; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798405519; x=1799010319; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J5dIW/wTOT38ZoDGxwgL+40y1RAzzSJHKQkEW4iBKfc=;
-        b=HChh+E1ddC663Qz05mYGfVSrczqzJYGNpUo63nP++29cfSNGY9gFaAE/c5pN82w7i6
-         N2pgwv91tUWhyokZQLhsCfYjga0VhRO/PIdlF90lmD9DHlgwIqbAO55lkX0tgw5/ViIc
-         Xiyp9gfg6WBWV6bDbSZXMCcm4jBWB8lPAPlBtG16GWYzRZqJj3U1w61g2agrBZbAAGU6
-         dwZen4UCXHGLc/vC+xi4LZPlLK+U4uBIDQQqIcu5kBNuW4nAd7/lzLCC8ohWusszI95Q
-         Btx4b5UoAqGM11Gxu3atd/vfrWmZSMYAM6aIC2aJFOE5JtMtOUx/5OMiHyijHwcjkxtC
-         yMrg==
+        bh=bYuhVYMqonbzLKevn824KfksCjweW0ZEPgiam0ZPAZk=;
+        b=bjSUnpvK2UkxEFtY5Up8wFXKA+uNLEYIpXdfMNfeBFlWrMQeny1LSjM/3xMyHxb4Qt
+         iM3uogOjtmeomScC/pRpeJte7hELAc0C9saTfj35gUC+FNsCl/6i1QmOYmOtF0iwJ+F9
+         3WeP0Buee7Hw2QnKz90Tp4YzXKJcuNzS2GPJlYEjRPRD3ThUlOlFzzgt9BSppy9Cge/A
+         Iu3++8abuZ8vANCdv7sE0POsSJFXJxwsyzviGYW5Jb0L67NhHFoi3lEGzWVSzbq6ANFM
+         Iu3YBjhpre0u9AAg2tj79lir9BJSq++aVuI9MqcY0Rh5RdY2NRO94t8wAvQFS2k954zr
+         56xQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798405513; x=1799010313;
+        d=1e100.net; s=20260707; t=1798405519; x=1799010319;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J5dIW/wTOT38ZoDGxwgL+40y1RAzzSJHKQkEW4iBKfc=;
-        b=uB1FnNjqd7wNU788RHfvbqK66kxn5WvvAjO6A6zQYHt1O3NXwJDv9HK7egQoMFnaqc
-         q+a3ZBfRRk/VYVnEXbMRzox/vhFRF8pDckZdNgv8TwMTeEWjMpjRPv4Rw6M+29k6o6mQ
-         FIZlSY6EOUakaaufl2a8PWlbgXJ64e+99cFEY4X/iDOVARk12Fd0Jjmd0a1RTJC7bkm7
-         5MQVUAji9eWQkS3eDu1zOT/J3ZQsPxFlJ4lMUXs0vyAjzwO9AQAz2CZfVgvOpZI4KWQm
-         /ojTZIqqYl9qStw0uRgEer8UiJ9GWm5qQcgbisORTpiVAAhMQPBBj9OSKU5X6uvCibG+
-         1nvQ==
-X-Gm-Message-State: AB4q+uGZ/+hqibNOva5xczvnTK+cv7XLNhgEILMUZDXAEDDT/ifKCkaH
-	mP/Y1mE1DFJ9BoJFt2OlndE0DRHlKArhcw0VyMcebHY3uoHO5adG7bHigU0+k6Nhd0nO6A==
-X-Gm-Gg: AZFdTZe0eFc422LlsXRtoBS1rtDrmC6e4ugv2u4yI64FfbzEDoHpPVy6sSJwecUi2hE
-	Le97BTxndP123graP9aqWz25PhhJskPnDEU6HNGE9uGDZxnOgQRHMv1EGo8OOortbBIxivhLkVc
-	e8BOyDOfubcnNMxqNjpUToyM68pXH7PXdLgpAmf6u0npYNspepfqu0jCtBlSqgNoT9AYe5nDu8I
-	Cn4bckXZUhGzG0HA1Ks4kV8mNzBOaFticsbCeyT/NnxFmNHFseNZzEUFe7twt5+KSoFlNYbBn4R
-	kip9LXqnFvV1ly5mlbQXZ68hhEDU3MU2ZwxBSorKmFOXw9GTiOJYEmOKDNFKxI2Qa3W8zZQPlex
-	672N2NTqXzZKaz5ggMx+NqYdEk/9IQblogX8jdRzRDON6eXdZFlfazVBIMmZj19yfESAwOJyRcu
-	CydXPvBrMMYZ8UfqCZDK2ggsFYODnM3TRO6p43F8QV4N3nqsio8rs6vTd+HfVh1+Mtpp7vzRKwX
-	vVuDBC9pa1ghD/OQeHSc7rvtBEozAmOUMpPlcNy68nduYNYRG3q/7cyFpe4vr/1M4qinMajiWS2
-	w5LrN5vOxdZrFlwM22Uq0PFw6hQ1pa7cJl/RyD0s7KaNR3h7r06ozPfzgXhn1HYUm4TcEhqZX40
+        bh=bYuhVYMqonbzLKevn824KfksCjweW0ZEPgiam0ZPAZk=;
+        b=EILlz5/IZAQzGLozhxVyfJgprGtVM+3uBa9jpZqVNBk5U958fFUPvQhYQ7N+oKVbdO
+         2veVXMB8aztQxZ3ILG/egRBZYC/n5DPwzDK36oMU0c0zP747THYzWQC8hN8AOtKMOQZN
+         QyhA4hdprVJZifs6eeoY2901QawuhAIFVyNeVeOrKvGBijMjTTuXMskhXjs1wvIEbArn
+         MRwMk2r21MSFDTS2V/mTXjtJDss4AlPQuWHHpl68ijJxo8OFNyOpA39gWz9pw12U1eqq
+         b/Db4crF75vS/6UhkOHxnrFoECvaC8rvUOnfi+RKdictGHLeehiVLPrCpWvxqIpPptdd
+         OhrA==
+X-Gm-Message-State: AB4q+uHH4wQsjBdC1hcQ4gE735H41d62oFNrnhmkSkH2NXkZSpoJjwlS
+	jVzw1qksQL/Xw78Lhx4v5bVrGORcxVJIfK284HHzUI842qZmk68et9kbhtxiQ3VE5nCP7w==
+X-Gm-Gg: AZFdTZfh5AwI9+4k2QG+YmaoQ6PKYu/NZqbmJsx3ALfBcQBbBMAhs9AKThd+LHQwZgk
+	pHm4OuU6T6aJ6ITHYLjSj3Lk44VvPXblk2s6Xylz555KiL0g7ncrYnJMV+oRy10qK5KXsnh0+e1
+	9oTWRxMahD+oozyCq3oPUnhAM69Ochdur2cPxm259J6fwnyOnNhh/+LJ/CHLJm85+S4GM2T8v5H
+	cs5JhDNyUIW3oW0NqzTG92W2NQbHaqcqfinsilDugOck/cikunwIH7eiQOSmu8awycypUiD5cVA
+	WQmdLWMtKsbArO7u82DPQkj0S5S6G2XE7sr7TseIO8EGKtQE4PV/Nfk4TljBz3/RDQNwQRAcLEN
+	vD2jdplBVDVu+IwuWoEfZr/Sg7ifWN3G2yHFU5au/2cr9LUioIeXNTVWpBUP2XTRRA/sgV6Kc/a
+	3lJV7Y/xXvRmJf177M7oMvSC7DotzhCG1sQniISWMAlUZfKl5ANFlrp1Fxnsk1snPwWrZp8rt/a
+	53bakwkgdkXN3ZuTGbSQcPUQVKKiKpdGYfWpQKkzh4jtyUUXkFx+MZfQECBSnr1JnR18LDktKjL
+	6NM/yFCRJ4Itskw8KR33ZD6rVFSScxbES1xODfnxRwdnRuMCDOz/C79BO+JaAUnxNwAi4i2Ca/E
 	=
-X-Received: by 2002:a05:690c:e007:20b0:8b7:afb9:ca03 with SMTP id 00721157ae682-8b9192c5e32mr29996197b3.17.1798405513217;
-        Sun, 27 Dec 2026 13:05:13 -0800 (PST)
+X-Received: by 2002:a05:690c:7107:b0:8b9:49c6:d325 with SMTP id 00721157ae682-8b949c6e9b1mr20042127b3.63.1798405519495;
+        Sun, 27 Dec 2026 13:05:19 -0800 (PST)
 Received: from VPN-156-211.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd4asm113343817b3.5.2026.12.27.13.05.09
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd4asm113343817b3.5.2026.12.27.13.05.14
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 13:05:12 -0800 (PST)
+        Sun, 27 Dec 2026 13:05:19 -0800 (PST)
 From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 To: netdev@vger.kernel.org
 Cc: edumazet@kernel.org,
@@ -90,9 +90,9 @@ Cc: edumazet@kernel.org,
 	horms@kernel.org,
 	hkchu@google.com,
 	Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Subject: [PATCH net 1/2] tcp: condense reassembled skbs
-Date: Sun, 27 Dec 2026 16:04:57 -0500
-Message-ID: <20261227210458.69889-2-juanagusnicco@gmail.com>
+Subject: [PATCH net 2/2] tcp: fastopen: do not queue SYN data that has a frag_list
+Date: Sun, 27 Dec 2026 16:04:58 -0500
+Message-ID: <20261227210458.69889-3-juanagusnicco@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227210458.69889-1-juanagusnicco@gmail.com>
 References: <20261227210458.69889-1-juanagusnicco@gmail.com>
@@ -107,130 +107,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tcp_mem[2] sets the memory limit that all TCP connections on the machine
-are not supposed to exceed. Once above it, tcp_data_queue() still
-accepts an skb if the receive queue is empty, no matter how much memory
-the skb holds.
+tcp_fastopen_add_skb() queues the data of a SYN or SYN-ACK without
+checking tcp_mem, no matter how much memory the skb holds.
 
-The peer controls whether the receive queue for their connection is empty
-and they can send tiny IP fragments that each make the kernel use about 1
-KB of memory to store 8 bytes of data. A single packet can then hold
-about 4 MB, and they can repeat it on every connection they open.
-This is a problem on servers where the peer can make them stop reading
-the receive queue, hence not clearing the packets.
+The peer can send tiny IP fragments that each make the kernel use about
+1 KB of memory to store 8 bytes of data. A SYN with 30 KB of data can
+then hold more than 3 MB, and they can repeat it on every connection
+they open. This is a problem on servers that have TCP Fast Open enabled.
 
-Fix this by copying the data of skbs that have a frag_list to new pages
-before they are accepted above the limit, if that uses less memory. If
-the allocation fails, drop the skb.
+Fix this by not queueing the data of skbs that have a frag_list. The
+peer sends it again after the handshake because it is not acknowledged.
 
-Fixes: 76dfa6082032 ("tcp: allow one skb to be received per socket under memory pressure")
-Cc: stable@vger.kernel.org # needs changes on 6.1 and 6.6
+Fixes: 168a8f58059a ("tcp: TCP Fast Open Server - main code path")
+Cc: stable@vger.kernel.org
 Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 ---
-GRO can also build skbs with a frag_list, from small TCP segments, so those
-are copied too.
+I tested the patch on net c7e9456f54e0, in a VM with 4 GB of RAM and nginx
+with Fast Open enabled. The attack took TCP memory to 3797 MB without the
+patch and to 448 MB with it, with tcp_mem[2] at 383 MB. The data of a Linux
+client whose SYN was fragmented on the way still arrived, and KASAN
+reported nothing.
 
-The alternative to this fix is to drop skbs that have a frag_list instead
-of copying them. It is simpler, but a peer can keep TCP at the limit on
-purpose, and connections that receive fragmented packets would then stall.
-It isn't unheard of though, the XNU kernel drops every packet once it is
-above its hard limit.
+This patch applies to all supported stable branches and I tested that
+it stops the attack on each of them.
 
-I tested the attack between machines on different datacenters. A 4 GB server
-with Ubuntu 24.04 and nginx ran out of memory in 48 seconds. The OOM killer
-killed nginx and it stayed down.
+ net/ipv4/tcp_fastopen.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Also, the OOM killer does not count socket memory. So it murders any larger,
-innocent process before the one under attack. Pretty nasty.
-
-I tested the patch on net c7e9456f54e0, in a VM with 4 GB of RAM and nginx.
-The attack took TCP memory to 3771 MB without the patch and to 440 MB with
-it, with tcp_mem[2] at 383 MB. I also checked with KASAN that the data that
-is copied arrives intact over IPv4, IPv6, and MPTCP.
-
-I also tested it on stable branches 6.12, 6.18 and 7.3. It stops the attack
-there too.
-
-I also have backports for 6.1 and 6.6 and tested them with the same results.
-
-The changes needed for stable 6.1 and 6.6 are that there is no
-skb_frags_readable(), so that check has to be removed. In 6.1,
-tcp_data_queue() also has to call tcp_try_rmem_schedule() before it makes
-the exception for an empty receive queue, as later versions do.
-
- net/ipv4/tcp_input.c | 52 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
-
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index ac236ec958a8..4cd4f46f0f27 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5707,6 +5707,44 @@ void tcp_data_ready(struct sock *sk)
- 		READ_ONCE(sk->sk_data_ready)(sk);
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index 3677d9f79de8..835de3d2ead3 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -252,7 +252,7 @@ static void tcp_fastopen_cookie_gen(struct sock *sk,
  }
  
-+/* Copies the data of an skb with a frag_list to new pages, to free the memory
-+ * held by the skbs in the list.
-+ */
-+static noinline struct sk_buff *tcp_condense_frag_list(struct sk_buff *skb)
-+{
-+	int headroom = skb_headroom(skb);
-+	int i, err, offset = 0;
-+	struct sk_buff *nskb;
-+
-+	nskb = alloc_skb_with_frags(headroom, skb->len, PAGE_ALLOC_COSTLY_ORDER,
-+				    &err, GFP_ATOMIC | __GFP_NOWARN |
-+				    __GFP_NOMEMALLOC);
-+	if (!nskb)
-+		return NULL;
-+
-+	/* Keep the headers at the same offsets for skb_copy_header() */
-+	skb_reserve(nskb, headroom);
-+	memcpy(nskb->head, skb->head, headroom);
-+
-+	nskb->data_len = skb->len;
-+	nskb->len = skb->len;
-+	for (i = 0; i < skb_shinfo(nskb)->nr_frags; i++) {
-+		skb_frag_t *frag = &skb_shinfo(nskb)->frags[i];
-+
-+		if (skb_copy_bits(skb, offset, skb_frag_address(frag),
-+				  skb_frag_size(frag))) {
-+			__kfree_skb(nskb);
-+			return NULL;
-+		}
-+		offset += skb_frag_size(frag);
-+	}
-+
-+	skb_copy_header(nskb, skb);
-+	*skb_hwtstamps(nskb) = *skb_hwtstamps(skb);
-+	__kfree_skb(skb);
-+	return nskb;
-+}
-+
- static void tcp_data_queue(struct sock *sk, struct sk_buff *skb)
+ /* If an incoming SYN or SYNACK frame contains a payload and/or FIN,
+- * queue this additional data / FIN.
++ * queue this additional data / FIN, unless the skb has a frag_list.
+  */
+ void tcp_fastopen_add_skb(struct sock *sk, struct sk_buff *skb)
  {
- 	struct tcp_sock *tp = tcp_sk(sk);
-@@ -5767,6 +5805,20 @@ queue_and_out:
- 				NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPRCVQDROP);
- 				goto drop;
- 			}
-+			if (skb_has_frag_list(skb) && skb_frags_readable(skb) &&
-+			    skb->truesize > SKB_TRUESIZE(skb_headroom(skb)) +
-+					    PAGE_ALIGN(skb->len)) {
-+				struct sk_buff *nskb;
-+
-+				nskb = tcp_condense_frag_list(skb);
-+				if (!nskb) {
-+					NET_INC_STATS(sock_net(sk),
-+						      LINUX_MIB_TCPRCVQDROP);
-+					reason = SKB_DROP_REASON_NOMEM;
-+					goto drop;
-+				}
-+				skb = nskb;
-+			}
- 			sk_forced_mem_schedule(sk, skb->truesize);
- 		}
+@@ -261,6 +261,10 @@ void tcp_fastopen_add_skb(struct sock *sk, struct sk_buff *skb)
+ 	if (TCP_SKB_CB(skb)->end_seq == tp->rcv_nxt)
+ 		return;
  
++	/* A frag_list can hold much more memory than data */
++	if (skb_has_frag_list(skb))
++		return;
++
+ 	skb = skb_clone(skb, GFP_ATOMIC);
+ 	if (!skb)
+ 		return;
 -- 
 2.53.0
 
