@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408787;
-	b=v0j0MOJjrk3iPxjjkSKr1uLaMcg0+BnY2rK7wopAg4PhK6bvwIt0wW5nHorw4jxVTg7F
-	 TxWn1hR4gmyWEjjh4LxBujzp+dqmDCG5Cp4TJn1EzfWT5pAD0WzQ5tC4AWF4bTIrjbVMn
-	 LFySmK/Det+OjR7wuxivBDxrCAHZZTMD0gX7F+zrQYycJCoyc86KvruSvOD0o7Q5lUXkl
-	 yzJ1Np5worpOsZXBL0OgRJXOmgWq8KGgyRpYuacPYmQfUm/rSxkrUtxxskWa1bRTkMCRC
-	 LJTFRRIFOlNBQC3vyVxGGVmDEm7HAJKMm4gHIuT30RNEDep8LeRKvgT+4KFh7vUgMrg==
+	t=1798408970;
+	b=b7KJYVOFJ00rXA+Nw8x7nlVPGvFjmWvj3fCruCzaUXjquaNX2+T/DjkoAipRvT8Vi1hj
+	 7QzYnegLoxmK6wik5FJV3Ewrvxu1sZIrwIn+g7TYR4cVlG1LITmBLmElo/7lSH3gvVP7s
+	 JucBFGpsnZ2mbB6VWTZ2Nfb3VrIKGZxe/NKguKh+ClplC3MsYFZW+AmaLvYp4VidXNJHV
+	 sqBcSPOqo71iMtXr9fmgBXhJoShCaw6dNKHI5de1KzXCBz6ITFRzsO71PijvUSvAJD52m
+	 8uGAaelEp+wWCrk1idYma37uXBQ8EGqoybO25B3neiTA+HrYSOAR9W/V14kJ5Mv9RJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408970;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Xic8FBFPPhSlsRiBoYcS+ZHtkS32gfz+LlubbdHCrhA=;
-	b=qGU8+3Fm2sVPFuXklBkRZnnZ5gyKWjtmdV3OJDohBPuPYffbXKOlX77oDAYexFx8z8Ln
-	 8CMCsmrJlQJBwa72Pm7mad7nriILHfgZ1qFuWo7Jp1XwBh5Hdp0VOzgRG2R+A8FUAlXnK
-	 FOzIJJHJE4oIYPZ7qs7b4mcpmLOzy1FcITsQD3obzJH62rIa4+6ruN2UyoKg2p+EucPWO
-	 aXxIfzD9yoEhz9MgMhDBFBuzni1l+QlXPMPs2w48PAFGAioCLyGl0goTXF9qSr3a9maAA
-	 3kRwTCAYrmzz89/lUPXgCUuxczdkK7SVjZyCT4xVTYhCp4WJT/2ikzVrYJ6qJiG0CAQ==
+	bh=0BFPXjQQk8E4les1G4+mrG+e2Ab+dWnOwVvHXv1K5gQ=;
+	b=jRpGCPSx6sC1mz204U6UV9mlT6qLTzAvdu3lJKp6WT22v9fjQ2P8aSZLdcqWMDMysUUg
+	 Nc/Eh9twkJxgZKEzk9XI6cXygJ8etD7SXUPIFlwXDrvZfBXDurMXC672HV2IamVPAmbcA
+	 I5onhLdvV8d6JWCob5SPGPtuf6YQkgT2rno/2Shjyu03pX1E1Bk/1oscS6Go7yCTK8P7Z
+	 TqyrfsrXZslk5kD6jHlNG0WYgCZPgkIQsao47ao4BT+0K43hnKGE56/2a93FeQXwpb0G4
+	 p5PKRSRj4XUofTNdas6cJVqKs5YEqoNRwBOm4TnuVyG1otliKYPa17xT0ICw984aOEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aW8VDNGn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqpWdNJM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 567B9606A32A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 21:59:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F01606A31F;
+	Sun, 27 Dec 2026 22:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aW8VDNGn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82931F000DA;
-	Sun, 27 Dec 2026 21:59:46 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqpWdNJM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424761F000D9;
+	Sun, 27 Dec 2026 22:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798408787;
-	bh=Xic8FBFPPhSlsRiBoYcS+ZHtkS32gfz+LlubbdHCrhA=;
+	s=k20260515; t=1798408970;
+	bh=0BFPXjQQk8E4les1G4+mrG+e2Ab+dWnOwVvHXv1K5gQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aW8VDNGnRYAA3bKwhA1pQgTUKjlXENhLZUnc3kpDJavTaiFaIVPsidn60qUsD9K6u
-	 idKo354no4YVFq77nqaLvMAdHqGPeUlYI25YDfZJhrHa0qBMN5Hwq3brsSG615BkZY
-	 st7v7br6gJFBHwIQ77autxSrTI3jxqclUXe3gpqJmak9i/E3iEn5zrLEHFR5HZG1N2
-	 NAmMrU4f4i45dFci3xhCNM5zX7sc+1WdqV7TXRuX6dHh42rXDST2otaMWjRysI2X/W
-	 PYzH9pqj+W+xVDTOChhlQWdLqbUGa+do3lxYWG14eimguTcmHqSbEth+k7Yz2s1Al4
-	 Kvu0+QAG/3qfg==
-Subject: Re: [PATCH 2/2] netlink: rewind msg_iter when a send fails
+	b=UqpWdNJMaVmzpxWLp9OwaA4FK3MXVy5v8MKzTBKKVmEqi6ne7i9dZH4f1/D2VqKu6
+	 ETFAlawKEvrQaxFOWhQVcZ6xIZslgJz7rko6wSNT/dspHaNioYPo5yFz0/k4xAqdpM
+	 CDRQoxyzCUZ+y/HmFQOBt6V5LNv5464pGfTQBpm8PwVKfJ2E5/oXOFWhuNIFVycSac
+	 5KkakTKFXRBS0iGtql7uUDqqdH0J/71bz3My025YNtQyxmUiF/i+ut58AlUDCtulCd
+	 jh3ScY6fAXBvRg/ZovMhao7BADL0+YpORvK+j89c6tly9cJ37Po0TJdB4tGvgv62wb
+	 iDqFRDM5UQ8Ng==
+Subject: Re: [PATCH net] net: lwtunnel: bound the headroom on input
 From: netdev-bot+sashiko@kernel.org
-To: axboe@kernel.dk
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, kuniyu@google.com
-Date: Sun, 27 Dec 2026 21:59:46 +0000
-Message-ID: <179840878640.179043.1327769143674113776@kernel.org>
-In-Reply-To: <20261222213917.288217-3-axboe@kernel.dk>
-References: <20261222213917.288217-3-axboe@kernel.dk>
-X-sashiko-severity: Medium
+To: eritque-arcus@ikuyo.dev
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com,
+ andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
+ david.lebrun@uclouvain.be, carges@cloudflare.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 22:02:48 +0000
+Message-ID: <179840896882.179043.6476881880377811301@kernel.org>
+In-Reply-To: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
+References: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -62,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,136 +76,98 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When the destination address includes a multicast group
-  (dst_group != 0), the new revert lets the same message be broadcast…
-- [Low] With the iterator restored, an io_uring SEND/SENDMSG to a netlink
-  socket whose destination receive buffer is full now busy-retries.
-- [Low] The patch fixes a user-visible bug (liburing issue #1707): an
-  io_uring SEND/SENDMSG on a netlink socket completes with -ENODATA…
+- [High] The new headroom check in lwtunnel_input()
+  (net/core/lwtunnel.c:448) runs once, before ops->input().
 
 --
 
-netlink: rewind msg_iter when a send fails
+net: lwtunnel: bound the headroom on input
 
-This patch rewinds msg->msg_iter in netlink_sendmsg() when
-security_netlink_send() or netlink_unicast() fails after the payload has
-been copied into the skb. The goal is to let callers like io_uring retry
-a SEND or SENDMSG that got -EAGAIN with the same msghdr, rather than
-completing with -ENODATA.
+This commit adds a headroom check on entry to lwtunnel_input(), so that
+packets passing through several SRv6 behaviors cannot accumulate enough
+stripped headers to wrap the 16-bit skb header offsets. Packets whose headroom
+exceeds SKB_MAX_RX_HEADROOM are dropped with SKB_DROP_REASON_SKB_RX_HEADROOM.
 
-Link: https://github.com/axboe/liburing/issues/1707
-
-> Link: https://github.com/axboe/liburing/issues/1707
-> Signed-off-by: Jens Axboe <axboe@kernel.dk>
-
-[Severity: Low]
-Should this have a Fixes: tag? The -ENODATA completion in the liburing
-issue comes from the zero length check in netlink_sendmsg():
-
-	if (len == 0) {
-		pr_warn_once("Zero length message leads to an empty skb\n");
-		return -ENODATA;
-	}
-
-That check was added by:
-
-Fixes: f123cffdd8fe ("net: netlink: af_netlink: Prevent empty skb by adding a check on len.")
-
->From that commit on, a retry on a consumed iterator fails with -ENODATA.
-The patch also has no Cc: stable.
-
-> diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-> index ee573ba6396dc..1b518d42665da 100644
-> --- a/net/netlink/af_netlink.c
-> +++ b/net/netlink/af_netlink.c
-> @@ -1917,7 +1917,7 @@ static int netlink_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->  	err = security_netlink_send(sk, skb);
->  	if (err) {
->  		kfree_skb(skb);
-> -		goto out;
-> +		goto out_revert;
+> diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
+> index f2f4d1ace0e9c..7936167282dc3 100644
+> --- a/net/core/lwtunnel.c
+> +++ b/net/core/lwtunnel.c
+> @@ -445,6 +445,11 @@ int lwtunnel_input(struct sk_buff *skb)
+>  		goto drop;
 >  	}
 >  
->  	if (dst_group) {
-> @@ -1926,6 +1926,10 @@ static int netlink_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->  	}
->  	err = netlink_unicast(sk, skb, dst_portid, msg->msg_flags & MSG_DONTWAIT);
->  
-> +out_revert:
-> +	/* Nothing was sent, don't leave the iterator consumed for a retry */
-> +	if (err < 0)
-> +		iov_iter_revert(&msg->msg_iter, len);
+> +	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_SKB_RX_HEADROOM);
+> +		return -EINVAL;
+> +	}
 
-[Severity: Medium]
-Is the "Nothing was sent" comment accurate when dst_group is set?
+[Severity: High]
+Can the header offsets still wrap when the behavior is End.BPF?
 
-Between the two hunks, netlink_sendmsg() has already delivered the
-message to the multicast group before netlink_unicast() runs:
+This check in lwtunnel_input() runs once, before ops->input(), so it relies on
+a single pass stripping less than about 32 KiB. The changelog gives that bound
+for "a built-in behavior", but SEG6_LOCAL_ACTION_END_BPF takes the same path
+and does not appear to satisfy it.
 
-	if (dst_group) {
-		refcount_inc(&skb->users);
-		netlink_broadcast(sk, skb, dst_portid, dst_group, GFP_KERNEL);
-	}
-	err = netlink_unicast(sk, skb, dst_portid, msg->msg_flags & MSG_DONTWAIT);
+An End.BPF program can call bpf_lwt_seg6_action() with
+SEG6_LOCAL_ACTION_END_DT6 more than once in the same run, and the helper does
+not look at skb_headroom():
 
-netlink_broadcast_filtered() queues a clone to every bound mc_list
-member. Suppose netlink_unicast() then gets -EAGAIN from
-netlink_attachskb(), because the destination receive buffer is full or
-NETLINK_S_CONGESTED is set. The group listeners already have the
-payload, but the iterator is rewound anyway.
+net/core/filter.c:bpf_lwt_seg6_action() {
+    ...
+	case SEG6_LOCAL_ACTION_END_DT6:
+		if (!seg6_bpf_has_valid_srh(skb))
+			return -EBADMSG;
+    ...
+		__skb_pull(skb, hdroff);
+		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
+		skb_reset_network_header(skb);
+		skb_reset_transport_header(skb);
+    ...
+		bpf_update_srh_state(skb);
+    ...
+}
 
-On -EAGAIN under IO_URING_F_NONBLOCK, io_send() and io_sendmsg() reissue
-the request with the same kmsg->msg. Every reissue runs all of
-netlink_sendmsg() again, including netlink_broadcast().
+With the extension header limit, hdroff can be up to 40 + 12 * 2048 = 24616
+bytes. bpf_update_srh_state() then marks the SRH of the exposed inner packet
+as valid, so the next END_DT6 call is accepted if the inner packet also
+carries a valid SRH.
 
-Netlink uses datagram_poll() and never charges the sender's
-sk_wmem_alloc, so arming apoll reports EPOLLOUT right away:
+Starting from the largest headroom this check permits:
 
-io_queue_async()
-  io_arm_poll_handler() -> IO_APOLL_READY
-  io_req_task_queue()
-    io_sendmsg()->netlink_sendmsg()->netlink_broadcast()
+    32767 + 24616 = 57383    after the first call
+    57383 + 24616 = 81999    after the second call, above 65535
 
-This repeats until io_req_alloc_apoll() runs out of APOLL_MAX_RETRY and
-the request moves to io-wq.
+Three calls would also get there from a small initial headroom on a packet
+close to 64 KiB.
 
-Can one SQE sent without MSG_DONTWAIT deliver about 128 copies of the
-same multicast message this way? Before this patch, the first reissue
-hit the len == 0 check and returned -ENODATA before scm_send() or the
-broadcast. Listeners saw the message only once.
+After the program returns, input_action_end_bpf() in net/ipv6/seg6_local.c
+calls dst_input() without checking the headroom. If the route is an ordinary
+forwarding route, lwtunnel_input() is not entered again and the new check
+never sees the packet.
 
-NETLINK_USERSOCK grants NL_CFG_F_NONROOT_SEND. An unprivileged sender
-whose unicast peer is not reading looks like enough to trigger this.
+The wrapped network_header could then reach neigh_resolve_output() or
+neigh_connected_output() in net/core/neighbour.c, when the cached hardware
+header path is not taken:
 
-Should the revert be skipped once the broadcast has gone out? Should the
-commit message also cover the dst_group case?
+	__skb_pull(skb, skb_network_offset(skb));
 
-[Severity: Low]
-Even without dst_group, does this turn a full destination receive buffer
-into a burst of immediate reissues for io_uring?
+Wouldn't the negative offset be converted to unsigned int here and move
+skb->data far outside the buffer?
 
-The -EAGAIN depends on the receiver's state in netlink_attachskb():
+This needs a BPF_PROG_TYPE_LWT_SEG6LOCAL program that repeats END_DT6, which
+an administrator has to install, so it is not the unprivileged user namespace
+case from the changelog. On a router running such a program, the packet could
+come from a remote sender.
 
-	if ((rmem == skb->truesize || rmem <= READ_ONCE(sk->sk_rcvbuf)) &&
-	    !test_bit(NETLINK_S_CONGESTED, &nlk->state)) {
+Could the END_DT6 case return an error before __skb_pull() when
+skb_headroom(skb) is already above SKB_MAX_RX_HEADROOM, or when
+skb_headroom(skb) + hdroff would exceed the chosen limit?
 
-The sender's poll is datagram_poll() in netlink_ops, which only checks
-sock_writeable() on the sender. netlink_alloc_large_skb() does not
-charge the sender's write memory, so EPOLLOUT is always reported.
-
-As a result, io_arm_apoll() returns IO_APOLL_READY and io_queue_async()
-requeues the request at once. Each pass allocates a new skb, copies up
-to sk_sndbuf - 32 bytes and runs security_netlink_send() again. This
-continues until APOLL_MAX_RETRY runs out and the request finally blocks
-in netlink_attachskb() from io-wq.
-
-The commit message describes the new behaviour as "waiting for room and
-sending the message". Does that only happen after about 127 wasted
-reissues? Could the commit message mention this?
-
->  out:
->  	scm_destroy(&scm);
->  	return err;
+> +
+>  	dst = skb_dst(skb);
+>  	if (!dst) {
+>  		ret = -EINVAL;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222213917.288217-1-axboe%40kernel.dk
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223225613.1998114-1-eritque-arcus%40ikuyo.dev
