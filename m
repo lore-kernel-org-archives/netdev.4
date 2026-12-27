@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798413109;
-	b=jTAi5AVfrcQ0nQXS4HcYkZ8x/sGKWNBZvv1Xdejxd8HueYZeY01wnzElR22dqDAfHBqU
-	 /l1GjAi0mU5i2VPybFf0G4PQwEdFGQszDlMCm3fPjrG/TSuXJ6IBIZutOLRLJs/dgN8RH
-	 vG//I++YCPhODV9nZQ+gLGT9gtNq2x9EfBTNKj0KzAM+75nM8qeswZ6mW+FpMrPjjyYcv
-	 oai75lylaHQSIejVBZg6BiATJjK39YrwwhR2DqD7QXZTjcHjsv0tM5PkRsRndgk+ay6D2
-	 /+kuA3mTSuGX+numhrCKbusVDLiyEBMyph/3ngBptVTTQuUM+yqMDWEzqPXnAPM3lsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798413109;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798413311;
+	b=hUAyaoDYj8jkegmH3T5YKvwd56t1v4fnfvULo1B+nFpP6wlk8TTtGN0A2JDCqjLgTbuo
+	 kqH4CnjRtD3lw9z/vVAErgEE044pDbDUSc71QCiJbH+3n2zqwtDvYFHUDn9aCcsnsCq6n
+	 2aKhzJgNdgAzmofrwB9SsrBbJlC8BnWiUWyULDOYb0pxQRKVlHiOjNWJE1V8ZRkNFf0LA
+	 gOE7eW+sPLuOQJy+wee0AKs35jxyXVxxOoZRZLxKh8IBl2spru0kDu3DPyHpmSSLbdsny
+	 CoGkPDliuGLA+4vKesKxuCjKSODQ2spZ9Vv2C4d1EDCSwjlwCb2DSL65msxj4uj9RGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798413311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
-	b=MPwbdAtyCxi5goq6nt3lIT/X7L/r9Aaup5KPDft2awVeZ1swQY7oPQxUq7/vQpy3tfjP
-	 piaC3UYBakYfnNmVOGj8f+N5d6Ho4diPiPW9+Rx6fBNhvcUxasxzA6fwEPEJyyvYIgMt2
-	 wcqbUCVR0scNK9/o0K0QGgq5S5J5WbJ9PllBQQErdrIVzENfTNYxZAyWNkoYrX6+TQXAd
-	 G/JWrO4xgX19n1HAiXbpuyuyPsylugoibdYM4mMIoxwTtSNIsaR2PRFTrnyNLK9ZzjvUl
-	 jpOA80jAp4BSA6PROX6DY2nl8A6kqD37XtbPusUIYNKHTMWaFc59xs1QjaRiwxsATTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E00l7LdG;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
+	b=sY3bMNu9ejUVHwSbkFEiOs0BAAAKGyyo/S5/I5EYOSHGsQ+8LJ2gqAo8XaUM61fd2TET
+	 iklYz9n1eSQRdiZuoIWxF/+MISJqPEhxuSpLTSbXjCI07+HgNIF+BMomgQVuXvTbsSxim
+	 L3Im/rL3vFUjklncGZpS9u7HpYY3ZfA1WemaB2uslnluBFuZrjhRVDbF0sC2THqs4XD/h
+	 hfhQjvkT+pH7HCopF9yMT4v+dir0qycKHrLsadU8+solfkIRsCKRw4akqPMcBMpmeLiVV
+	 hyUPUxKDyp1Ptm54qQgXpkCJeCPcOaPr4HHkpfE8GyiPHGmjZQmnFYSqxDBidUZIByg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="etUY/lKJ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DE8606A32D
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 23:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DE8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E5E606A32C
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 23:15:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E5E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E00l7LdG
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-95302c86b9aso872864585a.1
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 15:11:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=etUY/lKJ
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso31437191fa.0
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 15:15:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798413309; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y4KKJLEuCddjy+kv4Cw5WJimeTNnI1WJ/pJ7UG4/FAfDvBrbd7JpK+y8CaElONyOXL
+         jFJVVDigjNlz+w/HELEXCTZHdCgS86CZB/NPIl3GP+4a7iWe5poNAZjxTxaL/SdFJWEf
+         fBiMLjCjm/ROg20oVUUloiINQ69w3QlksjgRx94GRhywYUB/xo55vGkT91zbSvQjgFJL
+         P/stJdXmqhbj+hJ8WdM1xWv7lkXtGRTmC6EzeChUh5mCOLhM4blRJX+49li2+jVFrToQ
+         gK1Nd5/aAUVwJh8Mus1sTzF71IIZqEnQWtZcbmf+ynJCeciZKOEigCtTihulZ90vmXOO
+         skjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
+        fh=brB2pBAQ5tOn0yPzalHBAIoujf6U4qkTkFTiz8tcvpM=;
+        b=clorLRbN+18rYjQPfdo5w+AWnHr8mo+PRR+lAEGH3fe9opNUubtJeUtSwtY+PGC7xt
+         acmYhooBKH4m4gqWJx5X5jTSDNOBe/zo5RBhWdRnq+ihRaapF5UCFLVIlUD+GeASIihQ
+         XDNl9ppxBzBnoYBVi8ivftI47L0ypT7MXTKz4sJu6wPAiw1AlBcgiqKusqPDH5wuWjTC
+         fh0htqO1dn8mza9cA291XHQjB9mhmuhf6j5y0y5LrwrAIfUNz8agx3JZnupMb8qw/2Xs
+         xt/JQGXTYyhhKIF8wP9OsrmTiwN5HgiFsPRw4c7vLlGx045CmMzRDgFA/5cP43HStauL
+         TBTw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798413108; x=1799017908; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798413309; x=1799018109; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
-        b=E00l7LdGKhf+kvegKoxyfwyo+46dFU7Notrhfo4AWsHCn0qQs1Gl+Vc3GIvscgct+e
-         cABwWSGpbik6oY7Spv1M5Jr3dUFH5j0ItyL/ok8bUCZNS2EshJslRSEw2tcORIOzf8uB
-         r4ijx5b+PDnQ+dWo1lf9nMAjkGouD6LEd3pZLiBNoUXMma/Um+GzQ/UmSNoYFaZTkco/
-         y8ufyYgCKQUHqv+TwgdzuWOl9rqfLJ3UfL64n2wVimxQ6hd+QXRiBYylWIrMYqrSKbeA
-         12EnSGcxIOkuttjCUmv41FcrW9+EC+EDJxqZhzYNrVlOnt5rSg4LHnk8YGVRdFwxCDIL
-         Gbww==
+        bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
+        b=etUY/lKJPf2/gTf2PaDDGxf/yn2QQlQDJWI2Z4FWRWZQbQ/XDKg17FiwJgSByTH6zT
+         UOBye7WeMcpGX0q2GnErzbHzSKKmW8v7tXhlx+p+xgDlYdZp79yXuxfyJhqL74lBwCZ3
+         7UQH0NWiJC7/V4fF8EhRJtQpkA+/OxlBqVRUs44G3yX/pqyTOd2P1cos954PwflX6HS0
+         2fFotKLNa5G4HrcfTlUxAiNDw5AgOokGh7yaFPPothl9KvOwyXYWVQj+IZ2psu8DVV3R
+         ffqGC4EusJrMV6npDfRFJgY2jHuVf6o+/mOxuHLv0NRliOd2+5LcTkDTw1IKqBtSmpL/
+         ANsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798413108; x=1799017908;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MsTnJiTboBmFOHFH735dFnBMfAeoDagS1FBBFoEtheg=;
-        b=pXVK/wHaFljvMzId7JnNMAB5LBTJlUb5qOG/qWUji7yHpEkiwO/s2jqohFj9GunRi7
-         aa8kuMrZHQN+CeFOq5gQFUiJS9twgBsS9Ba86lN9emmhS4/98UMFPDLJ0caJuBOmonGJ
-         6BtQ/WbMXidjyQQPwzY6nmju1/E7SG8reRRpv0WXcwrkPPfY/DrNN+RFI6LedMgLc0Hb
-         6gh1Xd3kzaWRZuGrYdDLIXnmx5JGSGcGHVD0T4kRgQ/x8LP3ekXw3Qo1Wf9CmZtGGwyo
-         n6TxyItPv1wG78XzwBJeMJVZU+dBj4CQL6DqfaPwt9k4esVIh2TkuETU+d5UMlUuBhj9
-         5hAA==
-X-Forwarded-Encrypted: i=1; AL+hErEr1/JmGadEE3GwAqjiGaBf7LqnbMGc8HLPqpj8rhsOn4L/N/auAqzBzBk7LlBToUR8aa5OPPE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJTduMGGyYRuRt6SMFx2wot/djtJT0XGLuKPfRqCGEgf7akHzx
-	bcuL3aQWbekBF9tz5gZJ0pgGTTP0OSy+4MjAtuoK4Cua41v+VLFezqVkMj3d3Ay4QgneU9YsaRY
-	ondv8ErueFQ==
-X-Received: from qkkk26.prod.google.com ([2002:a05:620a:7fa:b0:94a:cf62:b883])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1788:b0:94d:6c7c:f990
- with SMTP id af79cd13be357-9562b3666c6mr3397668685a.27.1798413107419; Sun, 27
- Dec 2026 15:11:47 -0800 (PST)
-Date: Sun, 27 Dec 2026 18:11:46 -0500
-In-Reply-To: <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1798413309; x=1799018109;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xsqWintYFpZYw+4FKKz6fuzCtgI5tRNs+AaKdyVj/Qc=;
+        b=FwA0p1Fwl2rzpT4IWImpJqZaMfx4Vono2lB3gxed6pzw0jJyCz55RA38Ni0zDD5RAB
+         nDXABVD/maGcI3XmlL76ye4tBa0r+mFNZVq0Ht6bohKhlYC7YDu1YfLy5uG4PPOlTU73
+         cJ2qmHaTW/EBJU9vy2nLPlIi8YoL/Y3wbNZ2YbBX44Om94AUNGv969Bwysv1IKbKTOc3
+         gge2VkGatykZj9IUEG/4p45I2prajCyiDqwXjaFqjL0NZdpSCTRIEM8pMzx5HQwvXYgD
+         UQyimd61zICfaUqR4JtcbYStjS0wXtKwLPrFHwFlHNoOMDvYW1y9z2EalROpqwmwowkJ
+         GdFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHA9+PflwROTiU8QxcaLIe5qwa5fpbrg2WfNOpXJgaLold3LV/F6Bk+IkkfNsPbPfncTxarTdE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZsl89HVQX94ljckBav+WJ8MVQiEcZXlPMYAQoL4E9JA8XwZCW
+	SLarVyAAFD3BMlrSKxdxRbwu4qgQoYeqcZrJbZXd2nzRs5JWJv3J2pdvzRvdUD2TxkmzJbk7CLO
+	KmTuwm8R+/wuOZCF0C+OEiviHu3aJsLcN6R9M
+X-Gm-Gg: AZFdTZeuY5sjpF99mfifrEe9paClGI4pj/mB3gkZyLjx9EztzOuzzIY3yErWtlzeFmn
+	/am4ea/OAYQ+MyFxWyU0UVqXOmEG8znWljTv0igRPXoj4X9pWG2HsSUWKlfCkEeEc6FV+bpLvrv
+	RiuE6mmBVAhbAWzS8d14m+y5Blw/we1oxF3bIL8Y+JjgS2hRmqH/mICr5hWd2+qo0mF3M8XJsoi
+	dyqTMmhg3LxQiJ866RHQEz10nkCSF25u0fdJ7uITOG+FRfMGiE+TPw8oJsMWoXQnhomITPpOyOs
+	DowVYhKVF1ZBfd1VAItqqaOVu0dGiPa6qo2+cQXFXgD3/VPzRscOrAwsVMBu9JeO0aZcqsfiwID
+	0R3z4ZxiYhDClGrbVgMEH1TeH/iQ2mBBGN/KdBlsUo2qB92scnjt9imWJF9BHgui9muwTQGOccL
+	rTTq8DXyBkYxG48iEw1NsZ+lsAa79lxXVEZo4Ekea4lwY7+gLpSbyJhLt+FMeAyzH2JcV6avEF
+X-Received: by 2002:a2e:9a10:0:b0:3b0:298d:3b56 with SMTP id
+ 38308e7fff4ca-3c25413f2bemr38805401fa.18.1798413308627; Sun, 27 Dec 2026
+ 15:15:08 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,137 +103,43 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
- <willemb.3230431235903@google.com> <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
-Message-ID: <willemb.2ff2257b5b6f8@google.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-From: Willem de Bruijn <willemb@google.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr>
+In-Reply-To: <276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr>
+From: Ahmad Byagowi <ahmadexp@gmail.com>
+Date: Sun, 27 Dec 2026 15:14:57 -0800
+X-Gm-Features: Aa3M54rWI1n_r5Lurg-9C1RbfnH-KPLZTfkZZOgZI48WJtOEKiIVbhc-JWRm46g
+Message-ID: <CAOQiBWMxNbA9oqUpbs3Z9TsonVwQ88PLg77Q2O6bKfps_4cA8w@mail.gmail.com>
+Subject: Re: [net:main 91/117] drivers/ptp/ptp_chardev.c:27:1-20:
+ ptp_extts_enable() asserts &ptp->pincfg_mux is held but lacks
+ __must_hold(&ptp->pincfg_mux) or __must_hold_shared(&ptp->pincfg_mux); check
+ prototype (fwd)
+To: Julia Lawall <julia.lawall@inria.fr>
+Cc: Jakub Kicinski <kuba@kernel.org>, James Clark <jjc@jclark.com>, 
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>, netdev@vger.kernel.org, 
+	oe-kbuild-all@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Juan Agustin Niccolini wrote:
-> Willem de Bruijn wrote:
-> >
-> > Juan Agustin Niccolini wrote:
-> > > A packet can carry a route of the other IP family, because code that sets
-> > > the packet's type does not drop the route it already has.
-> > >
-> > > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > > and ovpn.
-> > >
-> > > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > > user namespace. There are both reads and writes.
-> > >
-> > > Fix this by dropping a route whose family does not match the packet's
-> > > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > > and wherever the type changes on a path that can send the packet without
-> > > going through there.
-> > >
-> > > Link: https://github.com/agusnicco/very-confused [1]
-> > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> >
-> > This combines a lot of code in a single fix.
-> >
-> > Can it be split up, a patch per root cause.
-> >
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> >
-> > > @@ -6299,6 +6300,9 @@ another_round:
-> > >
-> > >       __this_cpu_inc(softnet_data.processed);
-> > >
-> > > +     /* A device may have changed the type of a packet that has a route */
-> > > +     skb_dst_drop_wrong_family(skb);
-> > > +
-> > >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> > >               int ret2;
-> > >
-> >
-> > This patch introduces checks in the hot path. It is preferable to detect
-> > and address issues at the root. I think the patch includes a few of those
-> > already, such as in OVS.
-> 
-> I don't think the same mistake in 14 different subsystems has 14
-> different root causes. The root cause fits in one sentence, it is in
-> the commit message. It looks like one flaw with no clean fix to me.
+On Sun, Dec 27, 2026, Julia Lawall wrote:
+> Using __must_hold causes clang to check the call sites.
 
-There are a discrete number of causes of a previously correct
-skb_dst becoming stale
+Thanks, Julia. Clang 23 confirmed that annotating ptp_extts_enable()
+also requires passing the lock contract through ptp_disable_pinfunc()
+and ptp_set_pinfunc(). The caller paths already take pincfg_mux, so
+the follow-up leaves runtime locking and the lockdep assertion alone.
 
-- tunnel devices that decap but fail to drop the cached route
-- TC actions that rewrite
-- BPF programs that do the same
+The PTP core objects built cleanly with context analysis enabled on
+net at 38541e187605. Compile-only controls that omitted the lock were
+rejected at all five entry points: sysfs and ioctl for EXTTS and pin
+configuration, plus event teardown.
 
-These should drop the cached dst. The skb->protocol no longer
-matching is a strong hint.
+GCC 13.3 also built the three PTP objects with warnings treated as
+errors, and 100 modeled teardown and shared-PPS runs passed. No
+physical hardware was tested.
 
-The exact number and locations of these possible spots is indeed
-hard to establish.
+The separate PTP core patch is now posted, with both Reported-by
+tags and links to the reports:
+https://lore.kernel.org/r/20261227-ptp-extts-lock-annotation-ahmadexp@gmail.com/
 
-But we try very hard to avoid adding tests in the main hot path
-like __netif_receive_skb_core, adding cost to every packet, for
-such extremely rare edge cases.
-
-One option may be to keep such a test, but on if CONFIG_DEBUG_NET.
-For instance in a DEBUG_NET_WARN_ON_ONCE.
-
-Or instead where these structs are being cast, e.g.,
-
-    #ifdef CONFIG_DEBUG_NET
-    #define dst_rtable(_ptr) ({                        \
-        const struct dst_entry *__d = (_ptr);                \
-        DEBUG_NET_WARN_ON_ONCE(!IS_ERR_OR_NULL(__d) &&            \
-                       __d->ops->family != AF_INET);        \
-        container_of_const(_ptr, struct rtable, dst);            \
-    })
-    #else
-    #define dst_rtable(_ptr) container_of_const(_ptr, struct rtable, dst)
-    #endif
-
-> Also, is the code diff really that big? It adds a new function and
-> puts it in a bunch of places. It does touch a hot path but it is only
-> 4 extra instructions on the common case, and I tested L1 or L2 cache
-> hit rate to be 99.9%. It is not the most elegant, that's for sure.
-
-It's less the size than the precedence of adding a branch to the hot
-path for a rare edge case. That is death by a thousand cuts. We've been
-here before and usually can find a way to avoid it.
-
-> A serious option I have been thinking of is to add some quick and
-> dirty padding to rtable so it is the same size of rt6_info. This would
-> reduce the impact of most of these into a crash at most. I have been
-> finding these type confusions all around.
-
-Interesting. Yes everything I wrote above is only _detection_.
-
-> > Additionally, the current checks only detect type confusion when the L3
-> > protocol switches between IPv4 and IPv6, which is a subset of the class
-> > of bugs of stale routes.
-> 
-> True
-> 
-> Let me know your thoughts.
-
-
+Thanks,
+Ahmad
