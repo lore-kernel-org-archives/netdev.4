@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380033;
-	b=UfYUYWMhf0yc6BugAeYm4Vv2VFhsGFU1tb47wC99zD8E5QwXcQ67tn2hTApLK0r0uGen
-	 Idj6Mf8lcdnzUwB6Mb3pNVu3otPGr9kuWiPVbs7Z6Ss+SzSFYDAVUW1Q56j7xPyJOTEwY
-	 tNIg6g36I2wpI+yoOrHgnFu5ucG1n3OW3u0clzL9IS8M78RaD587JVfVQFwjP/3V9v5s+
-	 H6PcUwRWJIsQnhemZfLqw12K6ijKhTJoDBoZWaaehzKcplgsg+nV7/7LZ+gsiwXNCcZav
-	 vy0+KBb0Rk8H0bAieOabJeVCGOuNdStd/WF5zbdsdoaiZE9duMpV1jg/XZKv/uJOKtw==
+	t=1798381019;
+	b=o0tKoUcAoO8gL9kJHG/Gkq8B7B7myZHb7JrkchRwzzeTLkq5Nwcqulj+n7szB1oBE5gn
+	 KVlK7pZdzZADIURjYwFJWp+FZbSQJIa4fqaVIOdoawuWlYKgr1TgzGmLU1jkuQ0KjcLkL
+	 Ct5RzJx3qnS19xcocRXGmJ/ZjSAw1a54M2NeJMZOWh/MhPt8stUsAuSsAG797eCbxvXV/
+	 +9DvWm++qKwU6z9NELD4nS7V3KiIoZ5XyBEQTVfGR9uTXkvGWAcMDSr99h8ObDSG5tkpC
+	 Jh9QFY1KxFW1D030x0/nNDw6CYNBArtdzOMJR0dOaiKYQH0COtZMBEND7dgIYBeCO2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jPvMBLw5+pQ7nWu8r0C6kANnyl5Atapw9mHsYm4N0kU=;
-	b=iP2Lxh+g7YwAS0vO+zzMOr7v5LGr9Tze6Ilu0ZVkpb+zifWSodigB6XvHlhcFwfhsegw
-	 gOpO7qWmidt/QGJr/LMK1z6sPWT5G1wRV1vuMCJuF8zdAYkqMa2BMbfK8KMSgaUJj4yqX
-	 xgzmZXqUZaM+WvKwAiw6wi7pK6iWUoWyKDjRcsBGJ/RC3tU9QNI8Hd+7eBxzU33Xf7pY1
-	 289Xqziqy7Jg8/pRfOO5hD0MTITNroxOIu3s6Kt6kvMpm60Bcy33cZpfOP+rH9uNEqm8L
-	 1EtKQ2qlf4Pp+0W5Vio9AOPNBAvLadc8YTtE/VHKCa0uOtVK6JeaxHBiwbTYaSGr96Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798381019;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=yhFGHFw6+OenkmQHlR2QM1nsd+349CKsWORuEirbl0Y=;
+	b=fruLUBRQIr6MwuRhWl8RgG8ZTYIQuuqOva4ubtI/50JFQQLT2slvbLxH3/I0mPI81Nbu
+	 h0pqJEHVxJgpzkUlcWeCtkAbrStj3IPlAxVb3e+3TqqFx31mVHNzmON9dGmpqebMh/VO9
+	 949EZSCWPHFlaxK5SPLjlcZrzuEnbIfL5o3qKPck8mURMdWKcBdaHvpmtJTQ80fL0nhkb
+	 c5UI/5cLEzVby7RvyW0nFdv2oh+RDCCcSsJc8H1ft8z05NEixMkdgBakhFVrm6OSE5TWr
+	 Am1o1tJPWiAnKv3zrBK/jtridKdE6lYJPtg3ak+zUsoEwiMarDsPqyCXPk4Ryg0XEvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hE2slxni;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UzigtWTD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i51YXUd0;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB319606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 14:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB319606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3791606A31F
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 14:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3791606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hE2slxni
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so32451895e9.2
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 06:00:32 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UzigtWTD;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i51YXUd0
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BRBmWPf1049361
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 14:16:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	yhFGHFw6+OenkmQHlR2QM1nsd+349CKsWORuEirbl0Y=; b=UzigtWTDFSSg8vpo
+	CLfRRC5zilmV+VlxOqWBQp4P8lcj9sCIczDLg5DuQsZkyC7OyifpsG+Wm5NsO1fy
+	/1VXXPjmH3xzfhcmTFdeuqwaYVi7DHYJZEWmKw35sD9Ht3/q7TLJ5HNLJQOF24jE
+	8RFiwHdp1uXxk0cZe/xsx1CkhMbD0HRptmpI1yuksnmKYgwJhQYvqM5HW8FA2Gly
+	J/d+SWs5Ve89MC+6/33l4OTOJkauPco8O/N3CqIlUqiKDslDiwh6LRpjuy5C0/43
+	Jsexh+LJEh7yy4m/GprQCEeYbsHdmScTwH6qfrY6DCwnNcGYah8ONwDz/Omz1+l4
+	9fqCMQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k6anmc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 14:16:57 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f7622d0c71so43732775ad.2
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 06:16:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798380031; x=1798984831; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798381017; x=1798985817; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jPvMBLw5+pQ7nWu8r0C6kANnyl5Atapw9mHsYm4N0kU=;
-        b=hE2slxniC86fb21I2O0KsRGYb2MFquplfRLpzv6jHFJFLnGfr3VwO++pgFhGMHlv5l
-         qnwayZu0wQ43J+lt2aNuiAveuwZn7UFkTa1ShDDZGTe159pbgYje/TjHKBQ7LRX5YulK
-         DD/Zlax0mchbo+82CXgV3+YFeaE00swxA8Q7oR867j+0EkyvmH4TIZQxBF5i19ty91qu
-         LEoEO9Da1Og2TXpDQcCnMOwBN65/Hd5bJlAwyXSKJVug4as8cHYIIf+QB9PQTswSxpmH
-         D1bDPaEmkFrS/t9bbKcyFzaS/MBJJjcSuiaoyDJpCl+1qsj6RL58U3dRGXNO4Spn4AcG
-         hsjQ==
+        bh=yhFGHFw6+OenkmQHlR2QM1nsd+349CKsWORuEirbl0Y=;
+        b=i51YXUd0Rywdzh4/yaeg6EMxdpxfkcRCijkwtWdi0rf58cZxPxVpli5VdwvAEsB+yY
+         dWm4se/ehq/DbQLO6dhfxUAwpJmFyvmSoRQyZxYgB60xcAGTW1bWdWcvSYwZ57G74E+2
+         KPDodAKPgFJsI/51cMs8gDPLuj+MDBSyryOmHX6UkSmZI0Mnq6O8wbRTS0AN6y1pSe94
+         g+4h3SLyRTGuXutgDfTWZoK5dGRw9ZDU6oMDQbkpQfEzxhsVnzBucuTzvYUFburb0pjQ
+         kIycoxhCAYGnFvfMBEYLn/++BzkHwongEm/4upOgvipKJQ/xQNCjvCtX1NKmDtp0JHuj
+         YOPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798380031; x=1798984831;
+        d=1e100.net; s=20260707; t=1798381017; x=1798985817;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jPvMBLw5+pQ7nWu8r0C6kANnyl5Atapw9mHsYm4N0kU=;
-        b=CtdU5gB+kyGywJ0SVBtB+OXVYXegVDxa/Z1gcO1h6hOaHrVyfiFS8YSpmXLXGyUxOg
-         +X79KCb4CeIDJ1QCJEVxqoTUytb25chlUsK9IvbAxNlRFArB8EfiTHAS51hyJoZwoe3d
-         xkxB6v5eJp3gbYtjfPrB4lU2+PR6pvH4jNMqUo+iXHC4hWrosDTKXZIaMxXgm7jlYMMP
-         PDHDpeaRyeIKRHkYk2v+0/t59+4ibr+D1pFiL6SP7f6lhJ04OWCRGwnIAoVD+ZOzsXzR
-         0rp7yXFRKdHSCK03KPGjPTVk3VCWz2uY2dZ6j4EoMLAQPzZS8hVKKDcoK03TtyeJ9wz6
-         og4w==
-X-Gm-Message-State: AB4q+uGrRZeKU01wg1iYLKssr4X4DbD7JrL8CML56jl4+hZ3BPWvq+57
-	rN187mLsh++LwmzmkmVMqe+SpWYNuEWUc31XZdF+fKzmj7jFgAW9P2HK
-X-Gm-Gg: AZFdTZfEYyCi8UspdVrr45hfogIHo5J2ve1EBa/viBZb4hhD4OWgh9BDZSAURfgV3J5
-	gpqEt7jFN89wjswPOL7Avw9S9o7Tji1EFqVcNThN6dcwYKxZcFaxdaFt6q+5dCAfZZJk34k6Lwh
-	zJSFfgUv7/g+s8uhLcLg9gtFdfNwu/I97HkedaiixoJP1Iu1pKnB+2Kgv4/KUX96N2OFAoZroS6
-	yS9nKIaBfh+CR/JrT8OHBRAdZ3ksXVr4meAvTwgCI6VhcdjRWg/jjcJOdJho1BJSWEgnnUMYk11
-	FzhLa/NQt5xHoxyhBQHIXFgaqNldaQFZtroQJr5sLm0qkjJUF31WKpjU8Thv7t2TJuQJw/0Pcni
-	AyzGbBMNnG2PeEXURwyBobNnbRnvRciViz99st0sDN05TZ9Y1e6zoksjF79q/bnAC6I9WUFPndi
-	7Yq9SYyy+xYffMwRy46OeEPr7V1n31ttraoBgmy5fvVdiP3p1E0ZJXN92+7mfVwcPUz2qud9W2f
-	HbCupVmh34nSJOhWcOeysiEHUmA1o3W3IeNRbJ4FIsJOaMS8PRoT/nhimWX+tLAGbj1nd6yET4D
-	I3G8NtG3tthpgqVGOcaLItImIXl2vhLrWdMUd9QzVe4g5Md6lnp//XxvV6ePqPKJxFd6aY62H4N
-	bXaqNlTED5t0IP50QEkCPX5bo0NCb
-X-Received: by 2002:a05:600c:a086:b0:4bd:c0fe:1d5d with SMTP id 5b1f17b1804b1-4bdcf8b06f4mr286087895e9.20.1798380031116;
-        Sun, 27 Dec 2026 06:00:31 -0800 (PST)
-Received: from ?IPV6:2a02:a03f:a75e:9a00:f0fd:2a22:993e:a4f2? ([2a02:a03f:a75e:9a00:f0fd:2a22:993e:a4f2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm512040645e9.7.2026.12.27.06.00.30
+        bh=yhFGHFw6+OenkmQHlR2QM1nsd+349CKsWORuEirbl0Y=;
+        b=N+4YBaQOILg3fY7lPI/VgLrVyt8j6PNZ+ea0P4bkPUc8gGlbDi2f1fl8pDkrtHHA+m
+         0q+HSyF3nK6nlhgsKBtSNz8SP6f3qtaGZd8D3gBo/KcStk9UnaUhwZOgqzSlwM1kIQLA
+         lGCT0bIKnfYbJtz1hE0ooWu7Ep3glWFZVCYJq5pMDAR5ZHgyIlAMsUIjAoCGVY9vr+f9
+         qJ4AbzKWoSp8xbPHuCJBn5rYv2lD6ixtjo9CJqTFrH8R6hX1UNFtmJWAOfOCIqEbXJxM
+         sZxV2KoWx4fziXquO232HOWpUyAescMPeXZUlNxPOE5NmZBWQidab4F/N2Gv/sgGRD3r
+         ay2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGaQT3OODqZ4pMjrE/qx8DBMLqoURX7WnTGCf9xnrkpd3nzbnxhLd2fnn7UdMYq5ljnNpII7Zg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEh/vMQpMOb44hfa/EKDts4ST+xR6+h9Gk+rR13/HEuoEaFTMle
+	w17oaxj5JQx8vsBf1dpi0BT1XkCWI7vrMna4hRrwDiTitwwBUbsFcuotkP4qCXSO6a1D5nLFyWo
+	D4o13pBEf9GUplX2Ov5aDF2kbPk7tYXq1UWxyB86uKWoBHSqi7GDctHaHgnw=
+X-Gm-Gg: AZFdTZf3C0Pb23+6zjTlIQjIYOY24aZJhHLdXxtz/WBXwo0GG+a4hKVRlEyXYsNNB9J
+	19WZ4WY9txXt6m2RqTTjHp3gSQMQDpYWDKA3AzzxiRlhuEVCe+VE5IFa1g1oyImkPxTvzDT7zKr
+	G0bKonFuCrHJV6IBRTbv4/usqoJ6qJu0ykHO/mxPzG9yGLPFF4Gumk1bGWgdhQhVOLgtIwgZSFg
+	Kz26HOd9LL0ndwPtsE+NTwFOZs1awuPKC2BYV7JDXTh0Gdctec+/wGOIABbJKmnB1OHr8tqTZVg
+	TQTkNDp8cCdCDogkOEQDWcYQn6KEULsHa75LeRlwsYpo4UQtywPA2zsTZuMeKz4Td+gMi3nmw/d
+	CJ1FDUTJ20vvC3R0CHbdioQyaJBUsYi7rakoSLeZYgMe4WuEiXOcaI4+MS3j1GfCyGO8hChAv96
+	3Ix0INWXFkLwgFuA==
+X-Received: by 2002:a17:902:f687:b0:2f4:984d:5746 with SMTP id d9443c01a7336-2f7720fd602mr144617455ad.8.1798381016552;
+        Sun, 27 Dec 2026 06:16:56 -0800 (PST)
+X-Received: by 2002:a17:902:f687:b0:2f4:984d:5746 with SMTP id d9443c01a7336-2f7720fd602mr144617045ad.8.1798381015886;
+        Sun, 27 Dec 2026 06:16:55 -0800 (PST)
+Received: from [192.168.5.33] ([220.205.66.81])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529bbsm18125697b3a.23.2026.12.27.06.16.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 06:00:30 -0800 (PST)
-Message-ID: <a2bb3eb2-7124-4849-9a21-830ef89c3708@gmail.com>
-Date: Sun, 27 Dec 2026 15:00:30 +0100
+        Sun, 27 Dec 2026 06:16:55 -0800 (PST)
+Message-ID: <df3ac5d6-d22f-4a65-87d3-d8da7b19f880@oss.qualcomm.com>
+Date: Sun, 27 Dec 2026 22:16:44 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,105 +117,544 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 1/2] ioam6: drop the packet if no outer source
- address is available
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrea.mayer@uniroma2.it, liuhangbin@kylinos.cn
-References: <20261223171930.7695-2-justin.iurman@gmail.com>
- <179818682854.179043.5587218777558816254@kernel.org>
+Subject: Re: [PATCH net-next v10 1/4] net: stmmac: Add DW25GMAC support in
+ stmmac core driver
+To: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>, netdev@vger.kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+        richardcochran@gmail.com, linux@armlinux.org.uk, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, linux-kernel@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        bcm-kernel-feedback-list@broadcom.com, bpf@vger.kernel.org,
+        horms@kernel.org, florian.fainelli@broadcom.com,
+        quic_abchauha@quicinc.com, mohd.anwar@oss.qualcomm.com,
+        lorenzo.bianconi@oss.qualcomm.com,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+ <20261218015600.162555-2-jitendra.vegiraju@broadcom.com>
 Content-Language: en-US
-From: Justin Iurman <justin.iurman@gmail.com>
-In-Reply-To: <179818682854.179043.5587218777558816254@kernel.org>
+From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+In-Reply-To: <20261218015600.162555-2-jitendra.vegiraju@broadcom.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: AHnOf_NOdH5GIACuCfiRdZ3NdamBRX2N
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA1NiBTYWx0ZWRfXwHKgRh7v8m5Y
+ Ru6Rx2wcO40WLt0N30fMSU9hbfinoj1eksw9oWwilcD6rZrRIhDTIH2yQpVvCebUIaVePXj4u55
+ KjznuDlk0r0PFpdi3Ody3mdWY2Y95Dc=
+X-Proofpoint-GUID: AHnOf_NOdH5GIACuCfiRdZ3NdamBRX2N
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA1NiBTYWx0ZWRfX8pD+LpYrU4oK
+ mHOiuspTbId2YRDveiKtkI2f2Os5OR0I+Bj/gwhu+ZV4zysy0Ar60mlmych2UdK92Pe7MDb3yCV
+ pdd8IxhNYvR5XMdXuDWSOTNQTGEHlxvMhVKxRwLbIoUI94gy6x92XCRBDQt0/sIVQhpxx4PuiL/
+ BccVAZtAnMd+0rg2PPDRhLfLFDTm2izY+IghEFfqjyeA+esxo13q4J2OckL3ij0fdVbvT6HSmb0
+ UMFdTJHCESHYL/FFFu+3qvvbZ+7v8I/qTQ/6WLFffoVPSnhlQJtW4yDkH6SCkTKsZO7ZbozKMnf
+ SbMxSPtkHwPEOHLw4UmjO1uDP+etWAOQK1J1jVXY+a/m/tn0cC5BkfypXbnyTbQU3MyTBeq+X2G
+ WLNMDocrTXGzMj6TJ7xP0NW0g7vWZ/96NQqYHmHf1e3hGkz4Xc8w6xqITUjVFPqsj+LAKq3Zw/L
+ WMZmdpR8VOrtHU5McAQ==
+X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b311dd9 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=StTSq04kXRhx2CTggVPmDQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=Q-fNiiVtAAAA:8 a=SUVohS0bJSokGVIobEgA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-27_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612270056
 
-On 12/25/26 09:20, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] ioam6_do_encap() in net/ipv6/ioam6_iptunnel.c selects the
->    outer source address using the wrong device, and this patch makes a…
-> 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but at this commit
->    the SRv6 encapsulation code ignores the return value of…
-> 
-> --
-> 
-> ioam6: drop the packet if no outer source address is available
-> 
-> This commit makes ioam6_do_encap() check the return value of
-> ipv6_dev_get_saddr() when no tunnel source is configured. On failure the
-> packet is dropped instead of being sent with the source address copied from
-> the inner header, and a local sender now gets -EADDRNOTAVAIL.
-> 
->> diff --git a/net/ipv6/ioam6_iptunnel.c b/net/ipv6/ioam6_iptunnel.c
->> index bc72dc7284cd3..2681cd641e042 100644
->> --- a/net/ipv6/ioam6_iptunnel.c
->> +++ b/net/ipv6/ioam6_iptunnel.c
->> @@ -328,11 +328,14 @@ static int ioam6_do_encap(struct net *net, struct sk_buff *skb,
->>   	hdr->payload_len = cpu_to_be16(skb->len - sizeof(*hdr));
->>   	hdr->daddr = *tundst;
->>   
->> -	if (has_tunsrc)
->> +	if (has_tunsrc) {
->>   		memcpy(&hdr->saddr, tunsrc, sizeof(*tunsrc));
->> -	else
->> -		ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr,
->> -				   IPV6_PREFER_SRC_PUBLIC, &hdr->saddr);
->> +	} else {
->> +		err = ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr,
->> +					 IPV6_PREFER_SRC_PUBLIC, &hdr->saddr);
-> 
-> [Severity: Medium]
-> Can this now drop packets when a usable outer source address exists on the
-> interface that actually reaches tundst?
-> 
-> In ioam6_do_encap(), dst is skb_dst(skb), the route of the original packet
-> before encapsulation. ipv6_dev_get_saddr() treats that device as the outgoing
-> interface toward daddr, which is tundst here, and limits the candidate
-> addresses to it or to its L3 domain.
-> 
-> The route to tundst is resolved separately in ioam6_output(), with no oif set
-> in fl6, so it can use a different device:
-> 
-> ioam6_output()
->      ioam6_do_encap()
->          ipv6_dev_get_saddr(net, dst_dev(dst), &hdr->daddr, ...)
->              returns -EADDRNOTAVAIL
->      goto drop;
->      ...
->      dst = ip6_route_output(net, NULL, &fl6);    <-- not reached
-> 
-> Suppose no tunsrc is configured, the encap route points at device X, and
-> tundst is reached through device Y, which has a usable address. The lookup
-> can still fail if:
-> 
->    - X has no usable address, and either use_oif_addrs_only is set on X or
->      tundst is multicast or link-local
->    - X is in a VRF whose devices have no usable address
-> 
-> The device argument predates this patch, but the lookup failure wasn't fatal
-> before. Packets were sent with the inner source address, and now every packet
-> hitting this case is dropped with -EADDRNOTAVAIL.
-> 
-> When a route to tundst is already cached, it is passed in as cache_dst but is
-> not used for source selection. Should the source address be selected using the
-> device of the route to tundst instead?
-> 
 
-Outside use_oif_addrs_only, link-local/multicast tundst and VRFs, 
-ipv6_dev_get_saddr() already considers all devices of the default L3 
-domain, so another device wouldn't help. In the restricted cases, ioam6 
-used to send the inner source and seg6 garbage, so dropping packets is 
-no regression and changing the device isn't, IMO, worth it either.
+
+On 12/18/2026 9:55 AM, Jitendra Vegiraju wrote:
+> From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
+> 
+> The DW25GMAC introduced a new DMA architecture called Hyper-DMA (HDMA) for
+> virtualization scalability. This is realized by decoupling physical DMA
+> channels(PDMA) from potentially large number of virtual DMA channels(VDMA).
+> The VDMAs provide software abstraction to driver that map to PDMAs for
+> frame transmission and reception.
+> Since DW25GMAC is built on XGMAC core, majority of XGMAC core driver
+> infrastrutcure can be reused. A new device_id version number (0x55) is
+> allocated for 25gMAC.
+> 
+> To add support for the HDMA in 25GMAC, a new instance of dma_ops,
+> dw25gmac400_dma_ops is introduced.
+> To support the current needs, a simple one-to-one mapping of dw25gmac's
+> logical VDMA (channel) to TC to PDMAs is used. Most of the other dma
+> operation functions in existing dwxgmac2_dma.c file are reused whereever
+> applicable.
+> Added setup function for DW25GMAC's stmmac_hwif_entry in stmmac core.
+> 
+> Signed-off-by: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
+> ---
+>   drivers/net/ethernet/stmicro/stmmac/Makefile  |   2 +-
+>   drivers/net/ethernet/stmicro/stmmac/common.h  |   5 +
+>   .../net/ethernet/stmicro/stmmac/dw25gmac.c    | 198 ++++++++++++++++++
+>   .../net/ethernet/stmicro/stmmac/dw25gmac.h    |  92 ++++++++
+>   .../net/ethernet/stmicro/stmmac/dwxgmac2.h    |   1 +
+>   .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  59 ++++--
+>   .../ethernet/stmicro/stmmac/dwxgmac2_dma.c    |  51 +++++
+>   drivers/net/ethernet/stmicro/stmmac/hwif.h    |   1 +
+>   drivers/net/ethernet/stmicro/stmmac/stmmac.h  |   1 +
+>   .../net/ethernet/stmicro/stmmac/stmmac_main.c |  11 +-
+>   10 files changed, 397 insertions(+), 24 deletions(-)
+>   create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+>   create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
+> index b16a456b730e..e0a41307dd0a 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/Makefile
+> +++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
+> @@ -6,7 +6,7 @@ stmmac-objs:= stmmac_main.o stmmac_ethtool.o stmmac_mdio.o ring_mode.o	\
+>   	      mmc_core.o stmmac_hwtstamp.o stmmac_ptp.o dwmac4_descs.o	\
+>   	      dwmac4_dma.o dwmac4_lib.o dwmac4_core.o dwmac5.o hwif.o \
+>   	      stmmac_tc.o dwxgmac2_core.o dwxgmac2_dma.o dwxgmac2_descs.o \
+> -	      stmmac_xdp.o stmmac_est.o stmmac_fpe.o stmmac_vlan.o \
+> +	      stmmac_xdp.o stmmac_est.o stmmac_fpe.o stmmac_vlan.o dw25gmac.o \
+>   	      stmmac_pcs.o $(stmmac-y)
+>   
+>   stmmac-$(CONFIG_STMMAC_SELFTESTS) += stmmac_selftests.o
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index 17cc0dc7e79d..2316d7807b79 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -42,8 +42,11 @@
+>   #define DWXGMAC_CORE_2_20	0x22
+>   #define DWXLGMAC_CORE_2_00	0x20
+>   
+> +#define DW25GMAC_CORE_4_00	0x40
+> +
+>   /* Device ID */
+>   #define DWXGMAC_ID		0x76
+> +#define DW25GMAC_ID		0x55
+>   #define DWXLGMAC_ID		0x27
+>   
+>   static inline bool dwmac_is_xmac(enum dwmac_core_type core_type)
+> @@ -607,6 +610,7 @@ struct mac_link {
+>   		u32 speed2500;
+>   		u32 speed5000;
+>   		u32 speed10000;
+> +		u32 speed25000;
+>   	} xgmii;
+>   	struct {
+>   		u32 speed25000;
+> @@ -668,6 +672,7 @@ int dwmac100_setup(struct stmmac_priv *priv);
+>   int dwmac1000_setup(struct stmmac_priv *priv);
+>   int dwmac4_setup(struct stmmac_priv *priv);
+>   int dwxgmac2_setup(struct stmmac_priv *priv);
+> +int dw25gmac_setup(struct stmmac_priv *priv);
+>   int dwxlgmac2_setup(struct stmmac_priv *priv);
+>   
+>   void stmmac_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+> new file mode 100644
+> index 000000000000..e5485aec8448
+> --- /dev/null
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+> @@ -0,0 +1,198 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) 2024-2026 Broadcom Corporation
+> + */
+> +#include "stmmac.h"
+> +#include "dwxgmac2.h"
+> +#include "dw25gmac.h"
+> +
+> +u32 dw25gmac_decode_vdma_count(u32 regval)
+> +{
+> +	/* compressed encoding for vdma count */
+> +	if (regval < 16) /* Direct mapping */
+> +		return regval + 1;
+> +	else if (regval < 20) /* 20, 24, 28, 32 */
+> +		return 20 + (regval - 16) * 4;
+> +	else if (regval < 24) /* 40, 48, 56, 64 */
+> +		return 40 + (regval - 20) * 8;
+> +	else if (regval < 28) /* 80, 96, 112, 128 */
+> +		return 80 + (regval - 24) * 16;
+> +	else  /* not defined */
+> +		return 0;
+> +}
+> +
+> +static int rd_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, int *value)
+> +{
+> +	u32 reg_val = 0;
+> +	int ret;
+> +
+> +	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
+> +	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
+> +	reg_val |= XXVGMAC_CMD_TYPE | XXVGMAC_OB;
+> +	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
+> +	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
+> +				 !(reg_val & XXVGMAC_OB), 100, 10000);
+> +	if (ret) {
+> +		pr_err("dw25gmac indirect read timedout on channel %d", channel);
+> +		return ret;
+> +	}
+> +	*value = readl(ioaddr + XXVGMAC_DMA_CH_IND_DATA);
+> +	return ret;
+> +}
+> +
+> +static int wr_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, u32 val)
+> +{
+> +	u32 reg_val = 0;
+> +	int ret;
+> +
+> +	writel(val, ioaddr + XXVGMAC_DMA_CH_IND_DATA);
+> +	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
+> +	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
+> +	reg_val |= XXVGMAC_OB;
+> +	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
+> +	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
+> +				 !(reg_val & XXVGMAC_OB), 100, 10000);
+> +	if (ret)
+> +		pr_err("dw25gmac indirect write timedout on channel %d", channel);
+> +	return ret;
+> +}
+> +
+> +void dw25gmac_dma_init(void __iomem *ioaddr,
+> +		       struct stmmac_dma_cfg *dma_cfg)
+> +{
+> +	u32 tx_pdmas, rx_pdmas;
+> +	u32 hw_cap;
+> +	u32 value;
+> +	int ret;
+> +	u32 i;
+> +
+> +	value = readl(ioaddr + XGMAC_DMA_SYSBUS_MODE);
+> +	value &= ~(XGMAC_AAL | XGMAC_EAME);
+> +	if (dma_cfg->aal)
+> +		value |= XGMAC_AAL;
+> +	if (dma_cfg->eame)
+> +		value |= XGMAC_EAME;
+> +	writel(value, ioaddr + XGMAC_DMA_SYSBUS_MODE);
+> +
+> +	/* Get PDMA counts from HW */
+> +	hw_cap = readl(ioaddr + XGMAC_HW_FEATURE2);
+> +	tx_pdmas = FIELD_GET(XGMAC_HWFEAT_TXQCNT, hw_cap) + 1;
+> +	rx_pdmas = FIELD_GET(XGMAC_HWFEAT_RXQCNT, hw_cap) + 1;
+> +
+> +	/* Initialize all PDMAs with burst length fields */
+> +	for (i = 0; i < tx_pdmas; i++) {
+> +		ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, &value);
+> +		if (ret)
+> +			continue;
+> +		value &= ~(XXVGMAC_TXPBL | XXVGMAC_TPBLX8_MODE);
+> +		if (dma_cfg->pblx8)
+> +			value |= XXVGMAC_TPBLX8_MODE;
+> +		value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
+> +		wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, value);
+> +	}
+> +
+> +	for (i = 0; i < rx_pdmas; i++) {
+> +		ret = rd_dma_ch_ind(ioaddr, MODE_RXEXTCFG, i, &value);
+> +		if (ret)
+> +			continue;
+> +		value &= ~(XXVGMAC_RXPBL | XXVGMAC_RPBLX8_MODE);
+> +		if (dma_cfg->pblx8)
+> +			value |= XXVGMAC_RPBLX8_MODE;
+> +		value |= FIELD_PREP(XXVGMAC_RXPBL, dma_cfg->pbl);
+> +		wr_dma_ch_ind(ioaddr, MODE_RXEXTCFG, i, value);
+> +	}
+> +}
+> +
+> +void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
+> +			       void __iomem *ioaddr,
+> +			       struct stmmac_dma_cfg *dma_cfg,
+> +			       dma_addr_t dma_addr, u32 chan)
+> +{
+> +	u32 value;
+> +	int ret;
+> +	u32 tc;
+> +
+> +	/* Descriptor cache size and prefetch threshold size */
+> +	ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
+> +	if (ret)
+> +		return;
+> +	value &= ~XXVGMAC_TXDCSZ;
+> +	value |= FIELD_PREP(XXVGMAC_TXDCSZ,
+> +			    XXVGMAC_TXDCSZ_256BYTES);
+> +	value &= ~XXVGMAC_TDPS;
+> +	value |= FIELD_PREP(XXVGMAC_TDPS, XXVGMAC_TDPS_HALF);
+> +	ret = wr_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, value);
+> +	if (ret)
+> +		return;
+> +
+> +	/* Use one-to-one mapping between VDMA, TC, and PDMA. */
+> +	tc = chan;
+> +
+> +	/* 1-to-1 PDMA to TC mapping */
+> +	ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, chan, &value);
+> +	if (ret)
+> +		return;
+> +	value &= ~XXVGMAC_TP2TCMP;
+> +	value |= FIELD_PREP(XXVGMAC_TP2TCMP, tc);
+> +	ret = wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, chan, value);
+> +	if (ret)
+> +		return;
+> +
+> +	/* 1-to-1 VDMA to TC mapping */
+> +	value = readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
+> +	value &= ~XXVGMAC_TVDMA2TCMP;
+> +	value |= FIELD_PREP(XXVGMAC_TVDMA2TCMP, tc);
+> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
+> +
+> +	writel(upper_32_bits(dma_addr),
+> +	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
+> +	writel(lower_32_bits(dma_addr),
+> +	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
+> +}
+> +
+> +void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
+> +			       void __iomem *ioaddr,
+> +			       struct stmmac_dma_cfg *dma_cfg,
+> +			       dma_addr_t dma_addr, u32 chan)
+> +{
+> +	u32 value;
+> +	int ret;
+> +	u32 tc;
+> +
+> +	/* Descriptor cache size and prefetch threshold size */
+> +	ret = rd_dma_ch_ind(ioaddr, MODE_RXDESCCTRL, chan, &value);
+> +	if (ret)
+> +		return;
+> +	value &= ~XXVGMAC_RXDCSZ;
+> +	value |= FIELD_PREP(XXVGMAC_RXDCSZ,
+> +			    XXVGMAC_RXDCSZ_256BYTES);
+> +	value &= ~XXVGMAC_RDPS;
+> +	value |= FIELD_PREP(XXVGMAC_RDPS, XXVGMAC_RDPS_HALF);
+> +	ret = wr_dma_ch_ind(ioaddr, MODE_RXDESCCTRL, chan, value);
+> +	if (ret)
+> +		return;
+> +
+> +	/* Use one-to-one mapping between VDMA, TC, and PDMA. */
+> +	tc = chan;
+> +
+> +	/* 1-to-1 PDMA to TC mapping */
+> +	ret = rd_dma_ch_ind(ioaddr, MODE_RXEXTCFG, chan, &value);
+> +	if (ret)
+> +		return;
+> +	value &= ~XXVGMAC_RP2TCMP;
+> +	value |= FIELD_PREP(XXVGMAC_RP2TCMP, tc);
+> +	ret = wr_dma_ch_ind(ioaddr, MODE_RXEXTCFG, chan, value);
+> +	if (ret)
+> +		return;
+> +
+> +	/* 1-to-1 VDMA to TC mapping */
+> +	value = readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
+> +	value &= ~XXVGMAC_RVDMA2TCMP;
+> +	value |= FIELD_PREP(XXVGMAC_RVDMA2TCMP, tc);
+> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
+> +
+> +	writel(upper_32_bits(dma_addr),
+> +	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
+> +	writel(lower_32_bits(dma_addr),
+> +	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
+> +}
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+> new file mode 100644
+> index 000000000000..b2eee66f04d5
+> --- /dev/null
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+> @@ -0,0 +1,92 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/* Copyright (c) 2024-2026 Broadcom Corporation
+> + * DW25GMAC definitions.
+> + */
+> +#ifndef __STMMAC_DW25GMAC_H__
+> +#define __STMMAC_DW25GMAC_H__
+> +
+> +/* Hardware features */
+> +#define XXVGMAC_HWFEAT_VDMA_RXCNT	GENMASK(16, 12)
+> +#define XXVGMAC_HWFEAT_VDMA_TXCNT	GENMASK(22, 18)
+> +
+> +/* DMA Indirect Registers*/
+> +#define XXVGMAC_DMA_CH_IND_CONTROL	0x00003080
+> +#define XXVGMAC_MODE_SELECT		GENMASK(27, 24)
+> +enum dma_ch_ind_modes {
+> +	MODE_TXEXTCFG	 = 0x0,	  /* Tx Extended Config */
+> +	MODE_RXEXTCFG	 = 0x1,	  /* Rx Extended Config */
+> +	MODE_TXDBGSTS	 = 0x2,	  /* Tx Debug Status */
+> +	MODE_RXDBGSTS	 = 0x3,	  /* Rx Debug Status */
+> +	MODE_TXDESCCTRL	 = 0x4,	  /* Tx Descriptor control */
+> +	MODE_RXDESCCTRL	 = 0x5,	  /* Rx Descriptor control */
+> +};
+> +
+> +#define XXVGMAC_ADDR_OFFSET		GENMASK(14, 8)
+> +#define XXVGMAC_AUTO_INCR		GENMASK(5, 4)
+> +#define XXVGMAC_CMD_TYPE		BIT(1)
+> +#define XXVGMAC_OB			BIT(0)
+> +#define XXVGMAC_DMA_CH_IND_DATA		0x00003084
+> +
+> +/* TX Config definitions */
+> +#define XXVGMAC_TXPBL			GENMASK(29, 24)
+> +#define XXVGMAC_TPBLX8_MODE		BIT(19)
+> +#define XXVGMAC_TP2TCMP			GENMASK(18, 16)
+> +#define XXVGMAC_ORRQ			GENMASK(13, 8)
+> +
+> +/* RX Config definitions */
+> +#define XXVGMAC_RXPBL			GENMASK(29, 24)
+> +#define XXVGMAC_RPBLX8_MODE		BIT(19)
+> +#define XXVGMAC_RP2TCMP			GENMASK(18, 16)
+> +#define XXVGMAC_OWRQ			GENMASK(13, 8)
+> +
+> +/* Tx Descriptor control */
+> +#define XXVGMAC_TXDCSZ			GENMASK(2, 0)
+> +#define XXVGMAC_TXDCSZ_0BYTES		0
+> +#define XXVGMAC_TXDCSZ_64BYTES		1
+> +#define XXVGMAC_TXDCSZ_128BYTES		2
+> +#define XXVGMAC_TXDCSZ_256BYTES		3
+> +#define XXVGMAC_TDPS			GENMASK(5, 3)
+> +#define XXVGMAC_TDPS_ZERO		0
+> +#define XXVGMAC_TDPS_1_8TH		1
+> +#define XXVGMAC_TDPS_1_4TH		2
+> +#define XXVGMAC_TDPS_HALF		3
+> +#define XXVGMAC_TDPS_3_4TH		4
+> +
+> +/* Rx Descriptor control */
+> +#define XXVGMAC_RXDCSZ			GENMASK(2, 0)
+> +#define XXVGMAC_RXDCSZ_0BYTES		0
+> +#define XXVGMAC_RXDCSZ_64BYTES		1
+> +#define XXVGMAC_RXDCSZ_128BYTES		2
+> +#define XXVGMAC_RXDCSZ_256BYTES		3
+> +#define XXVGMAC_RDPS			GENMASK(5, 3)
+> +#define XXVGMAC_RDPS_ZERO		0
+> +#define XXVGMAC_RDPS_1_8TH		1
+> +#define XXVGMAC_RDPS_1_4TH		2
+> +#define XXVGMAC_RDPS_HALF		3
+> +#define XXVGMAC_RDPS_3_4TH		4
+> +
+> +/* DWCXG_DMA_CH(#i) Registers*/
+> +#define XXVGMAC_DSL			GENMASK(20, 18)
+> +#define XXVGMAC_MSS			GENMASK(13, 0)
+> +#define XXVGMAC_TFSEL			GENMASK(30, 29)
+> +#define XXVGMAC_TQOS			GENMASK(27, 24)
+> +#define XXVGMAC_IPBL			BIT(15)
+> +#define XXVGMAC_TVDMA2TCMP		GENMASK(6, 4)
+> +#define XXVGMAC_RPF			BIT(31)
+> +#define XXVGMAC_RVDMA2TCMP		GENMASK(30, 28)
+> +#define XXVGMAC_RQOS			GENMASK(27, 24)
+> +
+> +u32 dw25gmac_decode_vdma_count(u32 regval);
+> +
+> +void dw25gmac_dma_init(void __iomem *ioaddr,
+> +		       struct stmmac_dma_cfg *dma_cfg);
+> +
+> +void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
+> +			       void __iomem *ioaddr,
+> +			       struct stmmac_dma_cfg *dma_cfg,
+> +			       dma_addr_t dma_addr, u32 chan);
+> +void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
+> +			       void __iomem *ioaddr,
+> +			       struct stmmac_dma_cfg *dma_cfg,
+> +			       dma_addr_t dma_addr, u32 chan);
+> +#endif /* __STMMAC_DW25GMAC_H__ */
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> index 1fd501728b18..a815064f5146 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -17,6 +17,7 @@
+>   #define XGMAC_CONFIG_SS_OFF		29
+>   #define XGMAC_CONFIG_SS_MASK		GENMASK(31, 29)
+>   #define XGMAC_CONFIG_SS_10000		(0x0 << XGMAC_CONFIG_SS_OFF)
+> +#define XGMAC_CONFIG_SS_25000		(0x1 << XGMAC_CONFIG_SS_OFF)
+>   #define XGMAC_CONFIG_SS_2500_GMII	(0x2 << XGMAC_CONFIG_SS_OFF)
+>   #define XGMAC_CONFIG_SS_1000_GMII	(0x3 << XGMAC_CONFIG_SS_OFF)
+>   #define XGMAC_CONFIG_SS_100_MII		(0x4 << XGMAC_CONFIG_SS_OFF)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index 58d1099cc682..b950b638bd67 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -14,6 +14,7 @@
+>   #include "stmmac_vlan.h"
+>   #include "dwxlgmac2.h"
+>   #include "dwxgmac2.h"
+> +#include "dw25gmac.h"
+>   
+>   static void dwxgmac2_core_init(struct mac_device_info *hw,
+>   			       struct net_device *dev)
+> @@ -1524,11 +1525,11 @@ const struct stmmac_ops dwxlgmac2_ops = {
+>   	.fpe_map_preemption_class = dwxgmac3_fpe_map_preemption_class,
+>   };
+>   
+> -int dwxgmac2_setup(struct stmmac_priv *priv)
+> +static void dwxgmac2_common_setup(struct stmmac_priv *priv, const char *mac_name)
+>   {
+>   	struct mac_device_info *mac = priv->hw;
+>   
+> -	dev_info(priv->device, "\tXGMAC2\n");
+> +	dev_info(priv->device, "\t%s\n", mac_name);
+>   
+>   	priv->dev->priv_flags |= IFF_UNICAST_FLT;
+>   	mac->pcsr = priv->ioaddr;
+> @@ -1539,6 +1540,19 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
+>   	if (mac->multicast_filter_bins)
+>   		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
+>   
+> +	mac->mii.addr = XGMAC_MDIO_ADDR;
+> +	mac->mii.data = XGMAC_MDIO_DATA;
+> +	mac->mii.addr_mask = GENMASK_U32(20, 16);
+> +	mac->mii.reg_mask = GENMASK_U32(15, 0);
+> +	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
+> +}
+> +
+> +int dwxgmac2_setup(struct stmmac_priv *priv)
+> +{
+> +	struct mac_device_info *mac = priv->hw;
+> +
+> +	dwxgmac2_common_setup(priv, "XGMAC2");
+> +
+>   	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+>   			 MAC_10 | MAC_100 | MAC_1000FD |
+>   			 MAC_2500FD | MAC_5000FD | MAC_10000FD;
+> @@ -1552,30 +1566,37 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
+>   	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
+>   	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
+>   
+> -	mac->mii.addr = XGMAC_MDIO_ADDR;
+> -	mac->mii.data = XGMAC_MDIO_DATA;
+> -	mac->mii.addr_mask = GENMASK_U32(20, 16);
+> -	mac->mii.reg_mask = GENMASK_U32(15, 0);
+> -	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
+>   	mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
+>   
+>   	return 0;
+>   }
+>   
+> -int dwxlgmac2_setup(struct stmmac_priv *priv)
+> +int dw25gmac_setup(struct stmmac_priv *priv)
+>   {
+>   	struct mac_device_info *mac = priv->hw;
+>   
+> -	dev_info(priv->device, "\tXLGMAC\n");
+> +	dwxgmac2_common_setup(priv, "DW25GMAC");
+>   
+> -	priv->dev->priv_flags |= IFF_UNICAST_FLT;
+> -	mac->pcsr = priv->ioaddr;
+> -	mac->multicast_filter_bins = priv->plat->multicast_filter_bins;
+> -	mac->unicast_filter_entries = priv->plat->unicast_filter_entries;
+> -	mac->mcast_bits_log2 = 0;
+> +	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+> +			 MAC_1000FD | MAC_2500FD | MAC_5000FD |
+> +			 MAC_10000FD | MAC_25000FD;
+
+If there is update,
+Can we add MAC_10 | MAC_100 as well.
+   mac->link.speed10 = XGMAC_CONFIG_SS_10_MII;
+   mac->link.speed100 = XGMAC_CONFIG_SS_100_MII;
+
+DW25GMAC should also advertise 10/100 capabilities when the HW feature
+   register reports 10/100 support. dwxgmac2_update_caps() already clears
+   MAC_10 and MAC_100 when priv->dma_cap.mbps_10_100 is not set, so adding
+   these bits in dw25gmac_setup() will not expose legacy speeds on DW25GMAC
+   instances that do not support them.
+
+   Without MAC_10/MAC_100, ethtool rejects 10/100 advertisement requests
+   even on hardware where the capability bit is present.
+
+Thanks
