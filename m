@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798402369;
-	b=vhWwKDxfzsmZANKT3eV8FHx22dgssDu8+5Y83n8BoexI8L2CLm01z4YY4TIBKrqfYhHm
-	 v5GWdkKeasnttb+u99m5aREO3Tn98VJ6YTPNYM0z9sVLu5nGqCIafrr75UKZX+cMk/onO
-	 Y03dUhB1a1lLhjgkACCNjq2let0hxprKfORic1DR7gRKSz175K5ArVaHTMP/6WG+sI9gV
-	 5hdIn+Fr37vNzcl0MqooDSUb79dTzjOeUtYiAPUBAkCmNImLfvYOF7waurTvrQTRww6QA
-	 x0lA6mTbZscvDGsfuC++DEV2QnpZ3wUAbKpjdSpQtR/a0qtyMp/jvnWTvrzmE+V4U3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798402369;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798402579;
+	b=lLuhEcX4hVW0a5ncOPxMTa58KBNJvwFSret1NLBi05rhLc7hcNp9k2NCoNXJUHp36d8f
+	 W05CCYONl/QJ3Oz5co/uTCaFqZD+xlwgHz5q43AFMXMXzJgehMSQRI0ptpspQl1grTCm1
+	 IEQX+sGcaKUp35+Xs6uibm11lPWm0KWjt+bPv7cX0a957Nf5yTFT7Ju3B+zUc0m4LbGNq
+	 9AvuQWakU4bJIFJ3x41CgVfDrCPCK2qjjulwwWCm6R55Fr9CdEsmFYMWv7t80ATlbpMu0
+	 0s79xkSYoBmZxz3Wfkhd9W1Eb+JvTLFI/pFO+h2Ols9P1GOu9X9LlMPHuZu46JFclfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-	b=xQ0HF1vdIw+BNg9z7E4nZn1b1Vwch2aMF+EU6PfqiolqytwSybT1/FiERDPbhMvfwUKu
-	 1pCsiwVIfBfCUEmbLAsjzu9LAi0iZjatYKp5e86X46lNPgjiZGSnABhL05OZP4tSv1yHT
-	 A8Ke6dD0RAWXbEwExvohkzngSV9wHFFC0yoEPwRcDX+zCJWUXoBIjeRyq7chYPkW+SlAy
-	 RN3Ctdxk1gPT8OeSRy+DQfA057DjqSELuyst+JAfiiI891H0ObnqgR0MVjOwZ7k9gkX3M
-	 dHLJR91MXljljWAoBiKmyD/HwkpkVhNt7iej2CFVTz1zLwMNIJ2yniNIoUDr2XMOHeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fKqEI+mUAScUpqaXFLMh+mpyg3TQTPEnv8O0atwo5fI=;
+	b=M2RB1bPANdrQuw+AJuMUX5NtrycT3keP5Ts+ey/ONlw/4pGyhkHrK4E9vNMyiMv4o6u/
+	 4NLKXYFbwwksy6GDOzUfy32dk1Jta1qtGCyXE6vlcjI157LbeqheSdFgxRrVRX6ypUVoJ
+	 /qXjKHHaIKT0yqh9P9RhT0RZbwrGUkRPTJWxOEjnoZ5gqfi7dqFGeqvcG9ldF0ZQ1HIT7
+	 QetSsqop04T1vAiRnyBCYhPW5U1h3ngvKayEwxze3SDCiJS0kbzx+XljUEDXW1PGD3pNu
+	 T6fLIqi38GZY7Nz2vQCGcGOD1v7/jZn2sJzupuY4N9FCF8VCTTTcz2Xy+UeBBxcv7lw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jCMiSn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ujGoN/fh";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE2B606A31F
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 20:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BE2B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946A0606A321
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 20:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946A0606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jCMiSn
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so1436700a12.0
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 12:12:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798402368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QhTRFseI6oP9xqrv8FfctFgoTuGY5cHLht2xd1pSq6ft1pnok9YlssBaAwrhDzBp9N
-         87UJWYl6XaNO6AdMZX6AtsEARkPp9BWffzgOndz3DIjvKNMzjvHBo0KyCgsNRvmHP42T
-         Eujkmyz0pZ3tfkb5JxtnXWId2YgkSENIbhwF5/rUqMn5kuU7kfYOdAcWwNzLr2j4L2NZ
-         00tmVVeqh8k380HInyvoiDZ7Xaqto3/fK4fypH5PHZAtApaD4+6o9FJQNreGXW4ecEO/
-         FL3qyjGdUiNVz6nLcLwWt3O2g4U/k8jtUvf/kmdhUMDPseGjmw5YmT1u4nVoCBQV5+bz
-         JN+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-        fh=EZWmO8UuCxwtUUJ/BvdSu7sQmn5lQ6LHjNQSiAchOpI=;
-        b=YcpBgNnohuzlHveqWSwRqsW6g0Bqd0BoGQqVlye76kdMtAbXNpwHnkBT7LpXTW1pu7
-         cApR0Zn5l6mBq2EzM6fDsjq2Elv1ohsXkp4Fv8TRPeuKt/xRWXgieTWsF81Sa9itnsaC
-         WgnqeR8EGaCmAediepbn+bX/qXn7xf00jLgwrpUU3m7JjXMeFmjVuH0ypJVldEps+ph+
-         HjMLAAk3bamYC5cL/+fAUStxczkLEGWSfvK32NesHpDcBYZUViXTFc7xmfVtKx5vIeDc
-         LyoJw7s0m9KkIBJZu/gHX55MMM8Gwj8tHOKSg//GF5oEUeqbJKqQ6rZVPMwaiRkk/w3o
-         Yn2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ujGoN/fh
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f15e363f36so1273607f8f.2
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 12:16:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798402368; x=1799007168; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-        b=q3jCMiSnredX+w1x1VXroO0BtnUIL05robUwu8gsFUZc1jiUx3ceGPWvPCA3A8vpqW
-         tubDfDVI0Ys4kIy1p3IUdgKnImok5HWV15+1S1WHGFLmjVKMDkasw9vjt+yGiBzAfpx0
-         MnPanhs3oedAC48tIZrPClJYOLQzrcHIXNGVC9oGL90zqIdEdHJ0e2fUUEj1YZWEj2c8
-         oT6RoS+IsltCGFkiPebmrNjHiQgGXZmygMkFgeGQunlpxYOOxBr0DZi/FZ1PROnRT9Mq
-         RG35kYjp27d2ykcW7pR+G0tp8Kjwwbp81zfITsdYxY5ARR+9vpqqJyMXUYt4ATLptfyu
-         t/bA==
+        d=gmail.com; s=20260707; t=1798402577; x=1799007377; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fKqEI+mUAScUpqaXFLMh+mpyg3TQTPEnv8O0atwo5fI=;
+        b=ujGoN/fhV+r8iW+NjIlRjQXllWRuOpbeVrGM4u6wiyTl4tzorLSwtHm0qrb33MWQ/S
+         Wa0QRPOnnXQuf1J0/bQEcPwctBf2OGXmE7/M5Q6RocguPdzLX2fyK1STs/mikUa/NiuJ
+         VwJMJ3Q0Mqa6r21+EYb5uv+JmJRshUV28N/LDLKqRz0d5ZZvHYjUHpIED/t93KhxFVIq
+         uE312+v+YXZIi4e2+PvtPcDvYCHZV+e9JuPkNXFRlLqYF/7pKdHoQw4dlme5Zqu7jBYr
+         JD1zeatxuh60iFzVsonlUMLNgNr0TYjOz1tm3//zg/XSOce9P+oW+49LveObA5bunyGN
+         seJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798402368; x=1799007168;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-        b=QTn9J4CqO9Ak7zLfPQlcbM5VkrVVoqDUc9x9+swMthx0ngmDWIos6amypVskYpebHj
-         f0x67Tt5Md3wt452Nrl/8nKb5MBvPdiVfxj9mNd2RWI0DkkATHJeeKGmcU7PPpxeGd6Z
-         1qcdydI1SmbnILBbLy2cLQvwV2lXkEry/VegdTIUCjR3HiC08nyPIt45IFsEkQk86wU5
-         1Ji1DJx/IaW1AhjAhx3DqFXPuUKnNS/AVSRa75zwcAlXgcQIMxqjR7iKV6PO4VnaH4Qg
-         kqLrUyy0jCwXbIwuYkf9SrJ828ycNX3oFl+/2gIRD1tR/vzn9ZZ9AYHFFQy0MSBkd0iH
-         FlzA==
-X-Forwarded-Encrypted: i=1; AL+hErG508R9OrKbiXcOQzASPGZersDQJHXG5L2c8axpuwa5nHUonAJctlznYJkACMPCHnrnWY3zle4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCs/tVKGon0SieNr+ht/oWhwwKHePf5GjlKKejG73bNw3i1mUG
-	aOmtDxL1hGCIZcbgXGmuPjmZpqJhzkI6HmyZ6bYqEuB6jBR9BaZCDYKit+Ec/LP0k6KKg5gAd7O
-	6eXRN3IMfG0YGHTVUtWsruHzwEGNNt9Y=
-X-Gm-Gg: AZFdTZe8CXHNVZi0x2BoixRFDzdAUeHVIsnhskhVYAeT9xepIK5ma3ews/2VFG+DFvV
-	ipdTuguvENCiSY6Y+JLYYZX+EoAPLVEDtVcqD/PxnnhU7I/T1Rz5YuaOnK9m2lBnwTRzvFmXngR
-	/BlZZuDSXbhbCD37f0PpeBeYVnab8Zh83FdBDHieZFn+kRMz+yGTyUMD86AjX16nsWu3qGpRLrM
-	nhTOQHJO5TZNlhdJHJQZY2tJvFWKgGY9eTXPLF8OINNqgMHmxmBCPI0K3Dpw0RSvFXYuxYv9c7R
-	4EneGpSDRNgomijeQMny5fKdByeMHZXfGOAOd+iTTk1gcCSp0qkfesP6uVwTFm0Dh32cUa/ZLHJ
-	R68J3r02v5Ty2mciFbfD15cp3fo8schQceT44mmermRaJzTwFMa6JNdesi3w=
-X-Received: by 2002:a05:6402:3646:b0:6bc:ab23:9871 with SMTP id
- 4fb4d7f45d1cf-6d2ff9c74bcmr8795877a12.21.1798402367354; Sun, 27 Dec 2026
- 12:12:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798402577; x=1799007377;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fKqEI+mUAScUpqaXFLMh+mpyg3TQTPEnv8O0atwo5fI=;
+        b=1cHiasANL4g+esSVGMsRmF62KYxPx+CPrV8e3w1CyGdz6i/kljgAzDPMKkV5dg9aqT
+         DZ69Zpb2xKvKY8doH6utPkV3IKXCE2EZqDDOXrrLNMXMoR6CiNGMnABW2dILizV/rlTO
+         YyCxPuujkBDXS+uEl9uw/Nt8EV2K1qm/jjnbc4zvpQ/aU0FjohZXEo++AxTG+Ld8QQot
+         7s5y9LEEletqhxUocDQ4PbXWmPYwdQYgzfCQZVaPK+69TWTqAtI8PA3RSxSWzhYTHF8Q
+         qFGwVG+62pOot0Mg8iXqjX5TYBF5wjaLyWOrSo7ejpoWevqNZFU58/X4HZw7CDfBs8Y3
+         algw==
+X-Forwarded-Encrypted: i=1; AL+hErGS13Nl2vltpFh6FCJckMa5KG4o4GSDL3DjKQ6r8WyGT4+Yxnp10xfCxN+5dc+1CGxHLqYzh1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVRJmRnAHPMgkt5xoiZeef9D7Z7LER0DGvOyvblGCW2f63Oqds
+	XPpuLGSmp6x1YFIWB4uq3rzs9uQ4hAtoq9iUBHNbJs2OZDNkyOErJmAp
+X-Gm-Gg: AZFdTZdiSgQDY1JpN/7BMJDQ60OkVKzNNpRicN91NUm6Ni4WKBiXXF4lifRavc4pXVj
+	CRJ3ihS1HAEyO/Lkoc5L4Wuxv3HsT3WXE/FlZxtLEO/LlxHvpY6tYHnTYWM5z52U7BESFbtpFgY
+	Ezwe4PcSv/sWVRhDPQFFsylEPMWXEx4A1x8I4iCPW9szKmqNbFx3+BBFWu8sT7ru7jUdLlVliVP
+	9IUEbddECze7AqpzwnooS0M9/QZ10emvy//SIW85IdN8zs9tCATvynSWknsZjdKFx5ItJnGB9FZ
+	bQ56KrgGZ+6R1JCOXDe9LVad9SiebW4P1Nq8D3ms+ZvoXFm8Wln5RyleKUChk9njI9RJgsJ+pRF
+	9fxPrATl1XxsqsrExNMnZdHkaREAScIZG4Nge+Y9PoIHWfaNmSowj8WSdNsTA1BIySCS5mHXhpI
+	7PMr8r1Q/OGZPvKi18jWcE1Vnti3+LM2Bpf4bJrrX5bORfiqc6TF26PaT0wXS0Q7fUBzTXPuHcT
+	gCpB+UdHjF8pmN5h+vKva4lkfWkgUxv1GSyLtOPhGCdJiKhM5XpJKKNOmBmGzvLdK4gutNoe4BK
+	dgorMsau+u1AdpVn9EcydXfAdPZNIXgO3cpR4GVPEG4ksaWwN9HXX+SG6L8RPQLXmqf56Q64Bcc
+	Kfh/CG3ioSoNLBEsNkOIuBdrB13Q/VR6V+2PVOccXpatebScoXh/CSnpb3CQ/ct+Nf/XSjD3Zkq
+	5stbwzydIm2gjFfOGR2fFb2UELy02bh6hpyYEwOK9ZyWjCBGbEJvbmgtCuHWruPikPuJFfT7/SM
+	c8=
+X-Received: by 2002:a05:6000:2c0c:b0:4f1:4fa6:62b2 with SMTP id ffacd0b85a97d-4f14fa66482mr18380627f8f.20.1798402576823;
+        Sun, 27 Dec 2026 12:16:16 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm30863319f8f.28.2026.12.27.12.16.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 12:16:16 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Madalin Bucur <madalin.bucur@nxp.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: dpaa: Do not release a channel that was never allocated
+Date: Sun, 27 Dec 2026 21:16:14 +0100
+Message-ID: <20261227201614.42268-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,96 +103,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com> <willemb.3230431235903@google.com>
-In-Reply-To: <willemb.3230431235903@google.com>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Sun, 27 Dec 2026 15:12:36 -0500
-X-Gm-Features: Aa3M54pMzTXijYWHHbTV8IS6j4mbg3npIIoHju7mOsq-uxyZXer-Wy73HmIeYBs
-Message-ID: <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-To: Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Willem de Bruijn wrote:
->
-> Juan Agustin Niccolini wrote:
-> > A packet can carry a route of the other IP family, because code that sets
-> > the packet's type does not drop the route it already has.
-> >
-> > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > and ovpn.
-> >
-> > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > user namespace. There are both reads and writes.
-> >
-> > Fix this by dropping a route whose family does not match the packet's
-> > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > and wherever the type changes on a path that can send the packet without
-> > going through there.
-> >
-> > Link: https://github.com/agusnicco/very-confused [1]
-> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
->
-> This combines a lot of code in a single fix.
->
-> Can it be split up, a patch per root cause.
->
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
->
-> > @@ -6299,6 +6300,9 @@ another_round:
-> >
-> >       __this_cpu_inc(softnet_data.processed);
-> >
-> > +     /* A device may have changed the type of a packet that has a route */
-> > +     skb_dst_drop_wrong_family(skb);
-> > +
-> >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> >               int ret2;
-> >
->
-> This patch introduces checks in the hot path. It is preferable to detect
-> and address issues at the root. I think the patch includes a few of those
-> already, such as in OVS.
+The driver releases its pool channel when the module is removed. It gets
+the channel in the probe function, so on a machine without DPAA there is
+none. qman_release_pool() then uses a portal that was never set up, and
+the kernel crashes on a NULL pointer in qman_query_fq_np().
 
-I don't think the same mistake in 14 different subsystems has 14
-different root causes. The root cause fits in one sentence, it is in
-the commit message. It looks like one flaw with no clean fix to me.
+Release the channel only if there is one. Tested in QEMU (arm64 virt).
 
-Also, is the code diff really that big? It adds a new function and
-puts it in a bunch of places. It does touch a hot path but it is only
-4 extra instructions on the common case, and I tested L1 or L2 cache
-hit rate to be 99.9%. It is not the most elegant, that's for sure.
+Fixes: 9ad1a3749333 ("dpaa_eth: add support for DPAA Ethernet")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ drivers/net/ethernet/freescale/dpaa/dpaa_eth.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-A serious option I have been thinking of is to add some quick and
-dirty padding to rtable so it is the same size of rt6_info. This would
-reduce the impact of most of these into a crash at most. I have been
-finding these type confusions all around.
+diff --git a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
+index 7846a6485..3e2e2ae20 100644
+--- a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
++++ b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
+@@ -801,7 +801,8 @@ static int dpaa_get_channel(void)
+ 
+ static void dpaa_release_channel(void)
+ {
+-	qman_release_pool(rx_pool_channel);
++	if (rx_pool_channel)
++		qman_release_pool(rx_pool_channel);
+ }
+ 
+ static void dpaa_eth_add_channel(u16 channel, struct device *dev)
+-- 
+2.54.0 (Apple Git-157)
 
-> Additionally, the current checks only detect type confusion when the L3
-> protocol switches between IPv4 and IPv6, which is a subset of the class
-> of bugs of stale routes.
-
-True
-
-Let me know your thoughts.
