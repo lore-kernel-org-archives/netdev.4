@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356639;
-	b=YwNfBjB6HGLVpAGy6+bnj+4UH8yMDm0Mclkb6fIZ1CAGY9E7qCJtQwU2O2+8Gy1TvZe8
-	 Y+aDI0FAWU1D7nH80gIXFDAbAYRFjMbXgNNA4TyCm6NZcTUA8ZVeKc/8SYLjOMsh9uE5n
-	 rPKa708nzNKT9db+yVJtcuwwijvADPO6oWV6LGvTNbtdO0CKfQrxzHzD0y4rYkRs/1SJB
-	 sXcoXdafl9HwyZpffh1n8NNyDqXYY2SrwWnedOxfW/XNSlaegYlnJgN1Dszff+q98x+IS
-	 YLP6HJb3DwTa/Um+zhJwex31mwRFJWDn8VwIkC2N0zBmVV5O9U02CRn8EXqtVlFpH5g==
+	t=1798356646;
+	b=CAqG4kHa3J31azR72cLieK5F4cVoNUjZ7gYTTEG57NpACpA5OGxlTjWjnM8BDYugTFKI
+	 b/kLUVrphjCCodsKNGsgo7YGzTjMTXSOf183We/p6+dh8AV1m55zHXehlklfrZcFiUZaO
+	 sIxLEm07U4qxPo8OODqhH+SYaRXmqXwaJUylgYdtFQgepkg4cLIIdA10sEfkRinOvItz0
+	 JiOWVXMmNlnSxyU2Ur/efMqNviJsZWXZeyxdV0XdjG0yslZIQqlXTLSvRwmRQ1WEm6gP1
+	 WV0AB4FjXTs692O2RHJstKEpzyhqs9RWzHHynZ8miioaP1eof/cvf2b1L5/pH+/LfBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356646;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=eCh5CQpsL/ucb/oUrxSs5q0MvsryYmWc8izeM2gfwnVeSbek4sFbD4/YIBYlFHoIj/4T
-	 AW9gnbM79UpVmJNFBq8ryoAFMikA42IhyWlDoTk48Dq1qXf33gWN7EEKY3CVvqZYtyzcZ
-	 ykxDzC7wsnhzmi4kdC8PI0GILmN4AWRBpUcpG/8bZVNvTTmIKddzwKDvTAiAo7cgMmuhn
-	 A6z7Sf3qRJLdgWhzORmGj4qNtNLoqyajeC1LmRVcTDhWikh+HwW43IMUKmXm5GcjT8EEr
-	 cw9JYIa95xOa+ZUZRjiO8CLzj1HrXU+P7K0OKmHkW+y9F5JDQypuvaENGQ3rPvi4FEQ==
+	b=GHzN3K9yDppbbW6iUSJJ9h5afhhPw+g0gVJjAqUbaaFYWlQB2L9hZC9u7sIO3nSYmfQF
+	 olQ17dt4PQDB0+Y3nob4BYJDhBESRaylNxByYVehj2t137Yn61++TgMp7gebCSPnI7lOf
+	 HMo4aC1hXGRxxPuLiYbMR7hwvIzEgKj1HRTI5eIPWDUZicW26S8pojPgNl9Rn/Qr6UUGS
+	 SyP4En/sdKjRu9FD4FF7WsPKQNXmLrzh3VRUmKSm8RRJZcMsvdwcaxbzGZUj87/8lYMzy
+	 3qN+Q6o5WGbY1eDnJabmv8YMOelIt+eZ8P4E/0ls+v5KKJLwo5R8k9Z21MUX9Up2asA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJ10inu0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcbUCdIw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C089A606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C9D606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJ10inu0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF84C1F000D9;
-	Sun, 27 Dec 2026 07:30:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcbUCdIw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB5C1F000D9;
+	Sun, 27 Dec 2026 07:30:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798356639;
+	s=k20260515; t=1798356646;
 	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PJ10inu0s13ACsp+U0nry/6cF3vgSSRe/vPuLNhp5tszWMXtYcA4DNgvq+qT8ZLde
-	 lB7/HWSBuzw+wgDlYmaUDFZzLbgJhUSpT49TN4tyPBfwkhWgWjFJCFbwD0uKOb+xZC
-	 76IQaL7FfQGlQ2Ml5k4k/Oelt4ZE0RHCxd8IUjx8FSYngehaxKyA5O4mYPH1lUD1/G
-	 +F29FKfKb42teQ1yTSQs9gSZDTE39CK8FIlExOw1m0qlTyKrtg/ItYs7ZJkk88CzS8
-	 dUupQdaXyJ+HCMxP5yKYpVtnffYo4C+fliDrPpYZT2VB6SYl0P0Lajd5OPJGP2NwxA
-	 KWj1V9E9UEzuQ==
+	b=dcbUCdIwbmNoGyE5AepZHn2CC6z1Lfmz9qDxLmbDLJsIBNirqUVoJ+ecVrHzjPguG
+	 djULNyWPsoQWx4JjgPgi6leJaKv1G5TGL7yQ+NGigPkc2Yo7TayLws+nmQnKzDfP1S
+	 AyTP9J1sonUUFxvY8zCDzLUzZWNjle+qau27bcERdC8TXLozhhLVKDR01G70jewcOm
+	 mEMBfLK1o7nnu0M79SAqYCde4VAIdcteIYUNdvWmDVNwWxa+ETM12QNjP/7V1LoWMh
+	 7egiMJpZjT+qVo0jY34b5yA5e0Ka2m18dTBAqARWZD9Fy3Fpucx1itA/EDjYK0CPa8
+	 boiiGYc59pCFg==
 From: netdev-bot+sinfo@kernel.org
 To: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: netdev@vger.kernel.org, Sridhar Samudrala <sridhar.samudrala@intel.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-atm-general@lists.sourceforge.net,
+ Chas Williams <3chas3@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>
 Subject: 
- Re: [PATCH net] net: failover: include the network namespace in slave lookup
-Date: Sun, 27 Dec 2026 07:30:38 +0000
-Message-ID: <179835663834.3287.2183844258030803398@kernel.org>
-In-Reply-To: <20261227.bug108.f36e7f09217db6ab@jaeyeong.cc>
-References: <20261227.bug108.f36e7f09217db6ab@jaeyeong.cc>
+ Re: [PATCH net] atm: br2684: scope device name lookup to the socket netns
+Date: Sun, 27 Dec 2026 07:30:45 +0000
+Message-ID: <179835664509.3287.8350582525855184932@kernel.org>
+In-Reply-To: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
+References: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
