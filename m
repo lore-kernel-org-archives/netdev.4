@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798384453;
-	b=fyH4d1/Ku36riyYOlSF6jlpL53jCIsqWjUgGXAUvueWge59A6yq862uLE9l64HW9JGaR
-	 Us5C5ByoUR5wv1Z1RUwJmNymskKnkstUmpnkSap3H2f/9l3kqRsWjMQp2cEbncJ/AfMCZ
-	 UiQdybTGQiAsRHBqZYHd7NjMh296qNUer+fhoj1se2nEtjsEmH/f6wCANFL7ZLu8nMVMH
-	 Jvwzc3p0aiaCdHiInBRn+c2jEPNgKTy1AgiAk1fP89lzVvni71VGfnSIecZqgTsgDOsKv
-	 GvMmrUEiJUjWeHrxvrsYej9kgyb/f46Hi27zpNBB9Yr7fSbUxtzFUlfzqN3GaH4/Wuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384453;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9GYGXnWwVhI6VO0b8WSQSBT1fwgJ7F3m9KiD/apfA2Q=;
-	b=Z9rjRv/yg8yyswUUbm3NEhjJDQUK675v5nSpm5vS+FbTDmYdKvftC7A1WLhfB1xHg0Su
-	 J5S6ajC0n3w6ZA2SaFO/LmgZTTarVN4Ez+TkEGMv5OXpubzuR4Vdtgn5mVXpnh/lkQ/wr
-	 wIsvmL36DxTCZXKWHMOV1I+wWnkEdala/WNCTOiXH5sDrf/yz6TEKok8bC43W8jllYmqS
-	 gQOyG499/fxYMLUZk57UHmywZqpnPwep3GW4GKjFOiNP7hIvtzkcONWTJYW/hwT37081+
-	 zcqfE5vG3ij/Obs9Aa+pfiHX/RHyv6CKZ51CcSYXC8/IzQ7lcyFA+j/5uRhTMvdX3eg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZxcZAUz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFA3606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 15:14:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZxcZAUz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798384452;
-	b=XFUT+gx/IGJRrJA5oAEYUpDKegucVS4Q0Sn+uTQcbtYqBGOw/dTq5y41AKM5gih8+Sz/
-	 tR37gClcqpHXdYxAgBZI0Ey6JvYypFMgnXpN9zg8tef5GlGM8Xh3vmVSAhZVVVTvkxIJN
-	 fzTaSXdVUiDbr6ji8TjZH6w5KT3Yvq1AFauI5msI3XKaZU98jfi4/rkvQ6ElyJe9FwdeA
-	 Svptj+hrSS5pPVlsqOUasEUqmX21faxdXAAlnSuRiP7OmWA4UwXyHogLbUELzwK+gg6YI
-	 Pzf0iksvAEoG42i89UptOsRSdjEkADVVSgKVV2xux6TnhfUTp3rX7cCw72hKp1Cdd+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798384452;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9GYGXnWwVhI6VO0b8WSQSBT1fwgJ7F3m9KiD/apfA2Q=;
-	b=nJBIP6/LtuM9wiY6KY1HmtVDwqo4Aix+TRgw+HaoiOYeLgCU4IPnFQh4Rc0sggf4vSjR
-	 8xUt2Yo1Ae8LZkohmYw6YcPI1ZxZOggJsPwtFEuZVyLLQs373D6JNrTDKhnExrvxwv7+6
-	 HPqxY9knxUsu6LaVqRmJCCcUDjJJohi3ROFYSngAm/15Ah3Bbo8VMUt+WchzLS8Zpiayz
-	 adBluMTcupH2q6FrfMJ30YlN/GltBde6MI4cJ3eO1br5znXTkFIG+fLQeN5DLG9nxXAU9
-	 7DtGSipGu+5v+6c6XvppZieW3+fVHr1wGfr22DNDKB14roRepae7OMVgGzY+0bxBnww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798385534;
+	b=2a2j73twWuZC5V281Pma9o1u0/ZzS50XXXxU4TAHLQLx9vJGxTMqq3YdeYnN4LnqaXW7
+	 NNddd4U6KMV5YvdYYZqMZJWAF8BdULCkg01KdyUg7+huVwtBoUkoLTD7ceotxJ0i2uSWZ
+	 g4HstbxVFur0gVlakTTm/C2ZHFARXtmiZnW6/XIG//9CjFm+KjFoRLV+Fs0ZjtaWGmzTp
+	 dnPDCEONRUHLctBHstbTAFQfyyPEuJ7CW7+zdUu0C2qSxnvmMTsT5gSQFhmUKfWXCSSLS
+	 bkihFnyx++jlFG8QCV7yNGF8iLBbpbvkRSHzJuaOUc44dDEYaWgnd3LrYrT8TrU0Q9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=waU+JKCxX4K6Ltgfp4pzbktvR0tBQBn9Mv3G4hrU3CE=;
+	b=AK+lnrhd0lDKPwu5UPklf8SrmYaIaRb145Y/qRBOEWYojuVnAz3QQgBEtlXOGYvMf3TI
+	 1NmBpZzCHnq0yM68W2faiv+tA3hLR9Tcgppg0FxUVjw8GVPURx+7kuqp9k0F//poNRBHx
+	 0QGBXdbx+Vn7h27eo9S0tVeiE1PNDIhfz9JQodUP21a+DW5dAaYVl2P/mnglUyos5MhvO
+	 NQeZJ+cRnbw+ruNp+sw77JOM7AYGedGymLA4sOsybc00Rtk2C+aW8WUVS2ckx6f/b0L0C
+	 y++YnbevTpBg2EGy+RfyWD0ADhXDF01a2KsRJ7tWnrDFm0pFi118dlyiOvxAdPt4FRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XU9cVxyT;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 493771F000D9;
-	Sun, 27 Dec 2026 15:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798384452;
-	bh=9GYGXnWwVhI6VO0b8WSQSBT1fwgJ7F3m9KiD/apfA2Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gZxcZAUzWpHEYfhhR4Fd3b7JQy6nmieDuO9TOwJW5B337OQGqlfuAIE/CY6wtpTo2
-	 xxmevXipFRyZC/EmLRNwb5mioYnBAZdonBgWbfNiCvUzaGNOYyLgb2brAdCvPK9XGQ
-	 uPDFaF2qs7cyMIU+Z5atKnghOirpe3PurX44gjYOAP5EG6Mz+szOwttcLRgiBdH3B/
-	 0R2RcQh2zF6hfOGbu2rCj1SfSOQXORmJ/d2kvOn3T1nOvkSVrg8YNJSMgRHCd4vdMq
-	 Kra6XF2jc3fBmroV2oKai3BL84DG4RJqiJCO8XGISPLizBU/YbycWHBrlIR+ooDveI
-	 CHvHBzhQsRO7g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCD6F580F8;
-	Sun, 27 Dec 2026 15:14:11 +0000 (UTC)
-From: Egor Demkin via B4 Relay <devnull+proshkapro25.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 18:14:10 +0300
-Subject: [PATCH net-next] bnxt_en: Hoist synchronize_net() out of Tx ring
- loops in bnxt_tx_queue_stop/start()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B9CF606A31F
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 15:32:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B9CF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XU9cVxyT
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f59c999af7so32587955ad.2
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:32:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798385533; x=1798990333; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=waU+JKCxX4K6Ltgfp4pzbktvR0tBQBn9Mv3G4hrU3CE=;
+        b=XU9cVxyTvS/NNB23BYrlSkbslDXPjU2jTJgdlIdSrOMEgGp77V0V5s3b63D6zHsWEe
+         r6+N1PCIu+xYH2oCspx/eAqNeopIJ2nUURE3NORoRqXcD+vbfTueXDRY4tgvo16c9k5j
+         JyJ6hUdrnZrnek6XuYU8zE8cNTTPmXhtEA48dY+dsYvGPxsEpqQP1IyVwOZQc3I9BAd8
+         a+/1YfVJQRE6JsF5mzOJuZB7C36COiSg6LPqonRrT2H2BiXP/dUh7gejoLtSoGmeJAEO
+         TXT6m88k/REGGaSinSqg7OJpnAwrlRP4/idUurWO8r5latxfbTDX+rI8OviDuOAJ7EL6
+         8/bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798385533; x=1798990333;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=waU+JKCxX4K6Ltgfp4pzbktvR0tBQBn9Mv3G4hrU3CE=;
+        b=oB0jWsJ08PLo0/D6CnU4L5NPqmGXfemjXRb2MG8m56NF1jciLH6se7Agc4w0bWa7m1
+         H44LsXwXUAbFsESQZon6GFUigC8Xan3/fi+WGK3xlpedhb3qgxadHFPsvMg1MtwBo+En
+         Z4x6UC0uWFVhNmz97aSOuxw3qiBi56jVSr5Z2YimhnEBxpept4u+/WgiSc9FbjjlG9dn
+         ly99Tyx6n2jmH81SVkbCNAlPHaq1cuOixNJiNyStTfxgLxSCmCmQ6xG7NxnGUHzkXbP+
+         Efj4J8GH5wAcllpPzsgXkqfymQFhYeDHbL57TCdwTFpPo5auHX3PsNP3tg2l8szfa5hD
+         DOmQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/zSwkg9rKvBTczcSMAqnm8dq62D0hIMQ1ziIjzGKcQWGdTjjFEvEBkPIUNqMQo0IaP1ARSDM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuvmUQmskp+BWBbth8gZhTkK9GWBQ//z9gCKz4Wou5e0x+HG60
+	gQJHm6Kc9A1r1erYjCYygOEwE8TRctpkCiXduYOkZgSiqvrTC6M92AQR
+X-Gm-Gg: AZFdTZfbKmjqA7A0kOmASECoN9nYpJ9w79UQ6I+3IwpzBPeJsPohWump6FO33i+lXtN
+	vR6A6jaSXBmirN+vh+j9W0D/nw4P/1tE4I3/Gq7cqZmnzzoTgU71t6Dm89L3nI6yj4L0MmPG1M5
+	u+SezJYFkqIQA99NLYRFT5gS2d3wYX4wNoxERElQubB/j5wlz5CVoDJDYPfHrleDKhZNaHRmhxg
+	exjCDLzNMT+hbRUUx1WyOL42SMh55e1+lZKVCWXN/I7cNeoEajNU4rnmq87O5Ua4pyplVu7csw+
+	NerVULBg3VC2Mp/uSGD1/CDfJmqrEinDa34iDK2o1npXnPR74SuVEtsH2LeoGhN8BlajAoAIBzx
+	BDBWVmTlNudxOxhkvBaNParVCTkx/1Kfwe3WCKw+x6M1YOhegC0Ut/4+tTr7FDWfzr40948iTl+
+	PH8h4iSjsUwR9hRHmZ7wpqmyRC0iiltiOsSwksjepns0dm/VG8AI/3fAUW8PP4/YSGBJghQhaZP
+	+rn39PKQWcMtzeUbzZMDXD+C7g4AFsGM/AsHGTv876ibl0ptiUmSZQn/v1K9mI41LZuPGKnNNQa
+	7UlueoEiOs2nDrxZQMXT4QV3J5stOYZJEzZP9hqpze331w==
+X-Received: by 2002:a17:903:1c3:b0:2f7:6b86:183f with SMTP id d9443c01a7336-2f77232bb48mr158640945ad.39.1798385533346;
+        Sun, 27 Dec 2026 07:32:13 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm108348875ad.24.2026.12.27.07.32.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 07:32:13 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: David Heidelberg <david@ixit.cz>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] nfc: hci: validate response length and pipe in nfc_hci_create_pipe()
+Date: Sun, 27 Dec 2026 22:32:05 +0700
+Message-Id: <20261227153205.854622-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,150 +101,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-perf-bnxt-hoist-synchronize-net-v1-1-e432500e5f73@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNSw7CMAwFr1J5jaXUhfK5SsWiDS4xC6eKAypUv
- TspLEfvaWYB4yRscKkWSPwSk6gF6l0FPvR6Z5RbYSBHbU10xInTiIPOGUMUy2hv9SFFlQ+jcsb
- mRIc9uf7cNg6KZUo8yvwrdLAdlOcM1/9iz+HBPm8BWNcv8hccFY0AAAA=
-X-Change-ID: 20261227-perf-bnxt-hoist-synchronize-net-3825420a9630
-To: Michael Chan <michael.chan@broadcom.com>, 
- Pavan Chebbi <pavan.chebbi@broadcom.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, Egor Demkin <proshkapro25@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798384451; l=4076;
- i=proshkapro25@gmail.com; s=default; h=from:subject:message-id;
- bh=rwt9xrTYO8RYoZtVzDaTXxqcNgAprLLv/BPNldQKiZo=;
- b=878Qh5hNmuExXMRka2G2uXGytHxfkZeK81W+Cz5QXOuE4wv4NWqdVvkz5jy7wLOUXrulUBMMd
- 7gbOWSVLaNsBzZSIppy87e4Dz5EUHCRd27s1ZaVMx54wpBF4L9coIkG
-X-Developer-Key: i=proshkapro25@gmail.com; a=ed25519;
- pk=lPvmeHvlHeXJlyelj/bUyf9EGXhEGGv1OIf1eEnVyME=
-X-Endpoint-Received: by B4 Relay for proshkapro25@gmail.com/default with
- auth_id=2012
-X-Original-From: Egor Demkin <proshkapro25@gmail.com>
-Reply-To: proshkapro25@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Egor Demkin <proshkapro25@gmail.com>
+nfc_hci_create_pipe() casts the ADM_CREATE_PIPE response skb->data to
+struct hci_create_pipe_resp and reads resp->pipe without checking
+skb->len or validating the returned pipe identifier:
 
-Both bnxt_tx_queue_stop() and bnxt_tx_queue_start() iterate over all Tx
-rings associated with a NAPI via `bnxt_for_each_napi_tx()` and call
-synchronize_net() on every iteration after updating `txr->dev_state`.
+- If the response payload is shorter than sizeof(*resp) (5 bytes),
+  reading resp->pipe reads out of bounds.
+- If resp->pipe >= NFC_HCI_MAX_PIPES (128), a value above
+  NFC_HCI_INVALID_PIPE (0x80) bypasses the caller check in
+  nfc_hci_connect_gate() and writes out of bounds to hdev->pipes[pipe];
+  a value equal to NFC_HCI_INVALID_PIPE leaves *result as 0 so
+  nfc_hci_connect_gate() returns success without creating a pipe.
 
-When multiple Tx rings share a NAPI (e.g. multiple traffic classes /
-CoS queues), this triggers up to BNXT_MAX_TXR_PER_NAPI sequential RCU
-grace periods per stop and per start instead of one.
+Validate skb->len < sizeof(*resp) and pipe >= NFC_HCI_MAX_PIPES,
+returning NFC_HCI_INVALID_PIPE with *result = -EPROTO on malformed
+responses.
 
-Follow the same pattern already used in bnxt_tx_disable() and
-bnxt_tx_enable(): update `txr->dev_state` for all Tx rings on the NAPI
-first, wait for a single synchronize_net() grace period when at least
-one Tx ring is present, and then stop/free or start the queues.
+Found by code inspection; compile-tested with W=1 (not triggered at
+runtime).
 
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-Signed-off-by: Egor Demkin <proshkapro25@gmail.com>
+Fixes: 118278f20aa8 ("NFC: hci: Add pipes table to reference them with a tuple {gate, host}")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-Testing & Tooling Disclosure (Documentation/process/generated-content.rst):
-- Detected via a Python static scan for synchronize_net() calls inside
-  loops, followed by AI-assisted code review and patch drafting
-  (Gemini), against commit a79543c10b20.
-- Compile-tested on x86_64 with `make W=1 drivers/net/ethernet/broadcom/bnxt/bnxt.o`
-  (0 new warnings) and checked with `scripts/checkpatch.pl --strict` (0 issues).
-- Not runtime-tested on bnxt hardware.
----
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 53 ++++++++++++++++++-------------
- 1 file changed, 31 insertions(+), 22 deletions(-)
+ net/nfc/hci/command.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index eea7a0f89..26f589b10 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -11986,10 +11986,14 @@ static void bnxt_tx_queue_stop(struct bnxt *bp, int idx)
- 	int i;
+diff --git a/net/nfc/hci/command.c b/net/nfc/hci/command.c
+index af6bacb3ba98..f784a00a16c1 100644
+--- a/net/nfc/hci/command.c
++++ b/net/nfc/hci/command.c
+@@ -225,10 +225,21 @@ static u8 nfc_hci_create_pipe(struct nfc_hci_dev *hdev, u8 dest_host,
+ 	if (*result < 0)
+ 		return NFC_HCI_INVALID_PIPE;
  
- 	bnapi = bp->bnapi[idx];
--	bnxt_for_each_napi_tx(i, bnapi, txr) {
-+	bnxt_for_each_napi_tx(i, bnapi, txr)
- 		WRITE_ONCE(txr->dev_state, BNXT_DEV_STATE_CLOSING);
-+
-+	/* Make sure napi polls see @dev_state change */
-+	if (bnapi->tx_ring[0])
- 		synchronize_net();
- 
-+	bnxt_for_each_napi_tx(i, bnapi, txr) {
- 		if (!(bnapi->flags & BNXT_NAPI_FLAG_XDP)) {
- 			txq = netdev_get_tx_queue(bp->dev, txr->txq_index);
- 			if (txq) {
-@@ -12017,35 +12021,40 @@ static int bnxt_tx_queue_start(struct bnxt *bp, int idx)
- 	/* All rings have been reserved and previously allocated.
- 	 * Reallocating with the same parameters should never fail.
- 	 */
--	bnxt_for_each_napi_tx(i, bnapi, txr) {
--		if (!bp->tph_mode)
--			goto start_tx;
-+	if (bp->tph_mode) {
-+		bnxt_for_each_napi_tx(i, bnapi, txr) {
-+			rc = bnxt_hwrm_cp_ring_alloc_p5(bp, txr->tx_cpr);
-+			if (rc)
-+				return rc;
- 
--		rc = bnxt_hwrm_cp_ring_alloc_p5(bp, txr->tx_cpr);
--		if (rc)
--			return rc;
-+			rc = bnxt_hwrm_set_tx_ring_coal(bp, txr);
-+			if (rc)
-+				netdev_warn(bp->dev, "HWRM set coalescing failure rc: %d\n",
-+					    rc);
- 
--		rc = bnxt_hwrm_set_tx_ring_coal(bp, txr);
--		if (rc)
--			netdev_warn(bp->dev, "HWRM set coalescing failure rc: %d\n",
--				    rc);
-+			rc = bnxt_hwrm_tx_ring_alloc(bp, txr, false);
-+			if (rc)
-+				return rc;
- 
--		rc = bnxt_hwrm_tx_ring_alloc(bp, txr, false);
--		if (rc)
--			return rc;
-+			txr->tx_prod = 0;
-+			txr->tx_cons = 0;
-+			txr->tx_hw_cons = 0;
-+			txr->kick_pending = 0;
-+			txr->kick_txbd0 = NULL;
-+		}
++	if (skb->len < sizeof(*resp)) {
++		kfree_skb(skb);
++		*result = -EPROTO;
++		return NFC_HCI_INVALID_PIPE;
 +	}
- 
--		txr->tx_prod = 0;
--		txr->tx_cons = 0;
--		txr->tx_hw_cons = 0;
--		txr->kick_pending = 0;
--		txr->kick_txbd0 = NULL;
--start_tx:
-+	bnxt_for_each_napi_tx(i, bnapi, txr)
- 		WRITE_ONCE(txr->dev_state, 0);
 +
-+	/* Make sure napi polls see @dev_state change */
-+	if (bnapi->tx_ring[0])
- 		synchronize_net();
+ 	resp = (struct hci_create_pipe_resp *)skb->data;
+ 	pipe = resp->pipe;
+ 	kfree_skb(skb);
  
--		if (bnapi->flags & BNXT_NAPI_FLAG_XDP)
--			continue;
-+	if (bnapi->flags & BNXT_NAPI_FLAG_XDP)
-+		return 0;
++	if (pipe >= NFC_HCI_MAX_PIPES) {
++		*result = -EPROTO;
++		return NFC_HCI_INVALID_PIPE;
++	}
++
+ 	pr_debug("pipe created=%d\n", pipe);
  
-+	bnxt_for_each_napi_tx(i, bnapi, txr) {
- 		txq = netdev_get_tx_queue(bp->dev, txr->txq_index);
- 		if (txq)
- 			netif_tx_start_queue(txq);
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261227-perf-bnxt-hoist-synchronize-net-3825420a9630
-
-Best regards,
---  
-Egor Demkin <proshkapro25@gmail.com>
-
+ 	return pipe;
+-- 
+2.25.1
 
