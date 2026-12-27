@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361164;
-	b=fz2tIXl6stMt8V26tr5KfP9ngS5scL5rIJrCxMoKD7n6gbC/IrldNIw0ZZchFSRXd7+G
-	 mfCUZwZVzxyw8OZHOrY1axH34riVjBG7SkHuzydOeDXTdBmiXI5me1weOnvmFXm6H0mAp
-	 uFV54gsB4RDCcC6S887iwxsWe9A1apbX/BvdjXFtQqHjPmMlg70I4P6N4QfbkKMRxUirz
-	 p0KrTihqupm2JpbqrtUmUo64kP1iRtqG5tl8OXSyKBTJ50QyuzXaeP4VOgqwxm+S64duM
-	 d3P6yhSAmRd6AjCI2yoCrFm+gV/DluEeIYi7Db8kj5xRVsFZcN0RjsKC3d6++Ud2sXw==
+	t=1798361770;
+	b=BDtgziG8pd50gipRktySS8RGMv6fO+8Iq5CyKnBExxBRsKmcstiGAOyNpe47SCJoT9h2
+	 x7LBR72nygnK5/JgJGf4BgMc2ULgbG6hnSrxY79S1apDypZRjpMOYYWWNtWuEYsLJZXc1
+	 fqYHPfH32sFvaZyiYlFdipDMcLhhLR3hXGiHLHaCufD+DcQBTzNX0ddQ0TUt7O0aLUlTl
+	 VFakw/d2yrxr/Eb41x7BAEvRLcA0BhsGFN+ALY5Td2k84oEfU04CII8Sz0CkXzMCCNFTC
+	 9u1kctBQ3Yfg+3IU+Up4byK36FeqGn7pbebiRiwWuW3EbsrQ1sW3lgDUlFBHNJuq+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361164;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7zpMXO3zuQQ1Bt29UKvW89RTzBVDhmcREXUVYJ3gXYI=;
-	b=t3JZV9/ai0UGv/1tA07hkxBaX3RotyFuPou4gKjcEePhybr8ap6Sc/Hm52L7RTWQ0b6+
-	 sDWTe25KV/YNtEWhV0ebBm/nZYCKSGd6CG4AwTnAY9bzMg2hXkZ4xJHuxKvAD+ia92bnW
-	 UVaB7wR37GEC0uDsJ5qffrVmCx6+CjAoAcWvWweuNAPy7MDWBpDy69ZJfhNLItsMb5l/W
-	 odIHSirAZn3r3mra5zMPTvldfZn13rr0eXOFmPkF5x8QL1iEnqhDLFctfqswibUFp5kZQ
-	 QIME1+axk90xQcN0Wzr04lkQMXAWU581WnoE5iRfV2QG3k+9zZ+OalqisNh0eZpxU9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XjthOdC9hU61eQRmFJXMuj9fREC/SW01RhBhPgy5sp0=;
+	b=0aSvPJBeb1z3bvNu8ff+E4wHJXuEAgmF5pXztIXVBKKew4QM24hzZh3BE1Nwzlp9izdW
+	 SrDOvM6/j0QE4FX1fC91rJrJ3Bc9/U8KAj/wEZxSsFtGes0ouxOldcXoXPMsePxLhxgHa
+	 XfUByK2E+sMvrxnHf+A3ARu4Cymjje9NqFM52l5GTRBLQyC71Ig+8L2ooJRGBe7EBph5e
+	 QxoLzxVpyXHMNigdzBxqrmtrXCl/uvi3OtfeAzDr/OfI9mfkJJ0gzPTfIGIzLZ6adcgkS
+	 FL8kQ6KFQosQSEAhSiPBNb7o2wUPMQAtS6f1HagbG6LivfvAJNSljk8YLEazkdQniMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEjWmRYn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwIedcgm;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BB8606A31A;
-	Sun, 27 Dec 2026 08:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5009A606A339
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 08:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5009A606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEjWmRYn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939B61F000DA;
-	Sun, 27 Dec 2026 08:46:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798361163;
-	bh=7zpMXO3zuQQ1Bt29UKvW89RTzBVDhmcREXUVYJ3gXYI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WEjWmRYncR9ujs7rFaJoGJrri4Zvvx8irCWgS/yyxbzY+MAJZgTvShMlqfEzWfa1+
-	 NzCCGNd4n/NY2IEVab+C1z1AqexXwhtSiM3bq5abmKIWomYLy2W/fYx76i17rRzuMT
-	 Gcq7YI9F/FkqaInY7SC/vNrPuF35u24DVsCGSR3sGTqNdf/4wIMbg4DKBCa4gfuYYH
-	 LqTrRQoGT4FBViiEGlEDhwx6esvTijYp1lExiitaMxUzwuuKxS8obdPOP3jeoXsIIP
-	 F42lrqTsNaCNFFypNPEo/l0NqkgDU73I07pVnFpHGU8Sb5jzHP0eJt6Zmyvl8zgvy5
-	 UyKc64dHRjThg==
-Subject: Re: [PATCH ipsec] xfrm: do not keep a route of another netns in
- tunnel device bundles
-From: netdev-bot+sashiko@kernel.org
-To: juny24602@gmail.com
-Cc: netdev@vger.kernel.org, junvyyang@tencent.com, stable@kernel.org,
- corvus@tencent.com, steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- eyal.birger@gmail.com, benedictwong@google.com, sln@onemain.com,
- lorenzo@google.com, ipsec@lists.linux.dev
-Date: Sun, 27 Dec 2026 08:46:02 +0000
-Message-ID: <179836116211.179043.7075690836321779513@kernel.org>
-In-Reply-To: <20261223081813.93584-1-juny24602@gmail.com>
-References: <20261223081813.93584-1-juny24602@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwIedcgm
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38adbe81e8dso5505327eec.1
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 00:56:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798361769; x=1798966569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XjthOdC9hU61eQRmFJXMuj9fREC/SW01RhBhPgy5sp0=;
+        b=mwIedcgmaBOSXTtNkd0Ktz+5OjXKyUZgIjgooesET84hXJyg3uCooNZk+m44Eg08ne
+         oVmaTT7K5qiGPaYdTwXuLfV6oX/5ywzbf9UU7W/MjBySlp2vX1VsUyiH5767L3odOA8K
+         WvA443rlmrNyo+1JD5QMALXKP+HvNzLVsb6FrrVy2qTCJR/BDLx9bpPPP9n0JtaIL1u0
+         F2y3HV96j0d7tjGi8lXE1QDPicSCaJWD8RMpDDoIVc3SbfR02MnbZAkEV+3GZStphwO0
+         KT3TboLVLfwkXkiBVW6gHs/EEYbOMGLWMd3HbbfvVw3WqMyvjFbiigiwm3MMWhre/AD8
+         6NHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798361769; x=1798966569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XjthOdC9hU61eQRmFJXMuj9fREC/SW01RhBhPgy5sp0=;
+        b=bfz9RsfN51ixyTuDx5d0Kv/wCCyVHoIqymsv/c1HcSmuV5D+ov3hjQUyY+n13aZFNo
+         KShfDNxeX00ZGAynjzTEFyZX8YD1pMgLszIGrK+eGgrybbIM4m3NCxa+/ixMJXQhe+5B
+         3oZMKncGECd1AFHQ4kcMwLRQP0qPGdbPlapYPDymQEHTvvbA15hDynJphtXcl3Xsix5w
+         MvJArdewdn7QnUmk+DUvBWxTNUgphkHOuVMiGc09dXA67/9ckJAkWleHZEXKiBnxvUL6
+         ++v781LSt8e+U51H/WIKIlNygk6/DAs8gPRKjpWqxPjsqlqHLath4Tvx823vUhMP4a0b
+         qpGg==
+X-Gm-Message-State: AB4q+uESDRArGOH0/acFyB2lPoSD1UuHGzY/Wj8tFTECn8NMS6oAFa58
+	93g79fo1MqeJxM1JJ0C73dDvSqeA7JfbIrbGNh7BI+t/xEup0XPTgHnc
+X-Gm-Gg: AZFdTZdgfJbqP00Y4BKRWssmrxYjiOpEDoklM9uIZ2jqe3L+s1n1+tWmk1tVg60r3x9
+	QdSvLII4c67y+9azf0J13RgGbTp+iiQdPssb7QQZLezQXQ9kdgWaU35xOl2UpXMU/y1iTc+z6gD
+	DRr/ZHtiGJzAMkqCB9xiu8sYk1ixILbS5Dmbn/ZgFTcDSmvWxVx57jHQh8oxYQK/A5zU3F/5Bb7
+	odFMSMoBTs+eTMo8u0s/1dvc7TvJzgiNNROIxmevzkDglw7xiG4NU6sbdYqYPtKo6AjbqFGLiNL
+	cyG+HL5J8HqH70uqYrCvmU7LRuaRdplqBDJj29Ld7QbFQKEte4NZuYPydAH7KncujipRf6C6uH/
+	IFl5Xd5AuNxcRcXYGL0kR6U841ZVgtMoqBYfIdWeaaZ+KAsX7Ah/pqBGLGRd4BGzxKfMiY+ov+a
+	352dPOCCUFCRGGbzsbjBIx9zaX5RU2QHPBpc54sxSaro6jSkCvqGWjBr4aRAp9kB5tFr/oT9Prq
+	thtvxx1pJztl+lobdo8+TW/S027JOyZOPa9EsgmN3qXp28oAijdJRUvwHbKcHq8McxF52KZD/Sw
+	vHHP5rZ5Uk/DEvam1lgA9Q45Nsf2HKx55CDqkd+9ci0oaEtFVLRbee+I6pPWpdDG2VmwQlH6VUq
+	p1pVTZRQV0gyg9To3r/oG6mA=
+X-Received: by 2002:a05:7301:578e:b0:38d:1ae4:389c with SMTP id 5a478bee46e88-38d1ae43db2mr15002572eec.29.1798361769208;
+        Sun, 27 Dec 2026 00:56:09 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm26123984eec.14.2026.12.27.00.56.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:56:08 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	co+da31f7d6e2a04cbb@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] soreuseport: avoid reallocating skb->head in run_bpf_filter()
+Date: Sun, 27 Dec 2026 00:55:47 -0800
+Message-ID: <20261227085546.4102441-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,241 +103,122 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+run_bpf_filter() only clones skb when skb_shared(skb) is true before
+calling pskb_pull(skb, hdr_len). On an unshared, uncloned skb,
+pskb_pull() can still call pskb_expand_head() and free skb->head when
+hdr_len > skb_headlen(skb) with insufficient tailroom (or via
+skb_might_realloc()), invalidating header pointers held across
+reuseport_select_sock(). For example, ipt_do_table() caches ip_hdr(skb)
+across matches; if xt_socket hits a SO_REUSEPORT cBPF listener on a
+non-linear skb and rejects a wildcard match, the next rule reads the
+freed skb->head:
 
-Critical: 0 · High: 2 · Medium: 0 (1) · Low: 1
+  BUG: KASAN: slab-use-after-free in ipt_do_table (net/ipv4/netfilter/ip_tables.c:51 net/ipv4/netfilter/ip_tables.c:283)
+  Read of size 4 at addr ffff8881047d3664 by task poc_xt_socket/131
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   ipt_do_table (net/ipv4/netfilter/ip_tables.c:51 net/ipv4/netfilter/ip_tables.c:283)
+   nf_hook_slow (include/linux/netfilter.h:165 net/netfilter/core.c:633)
+   ip_local_deliver (include/linux/netfilter.h:280 include/linux/netfilter.h:323 net/ipv4/ip_input.c:268)
+   ip_sublist_rcv (net/ipv4/ip_input.c:634 net/ipv4/ip_input.c:686 net/ipv4/ip_input.c:694)
+   ip_list_rcv (net/ipv4/ip_input.c:728)
+   __netif_receive_skb_list_core (net/core/dev.c:6547 net/core/dev.c:6594)
+   netif_receive_skb_list_internal (net/core/dev.c:6646 net/core/dev.c:6737)
+   napi_complete_done (net/core/dev.c:7118)
+   gro_cell_poll (net/core/gro_cells.c:80)
+   __napi_poll (net/core/dev.c:8069)
+   net_rx_action (net/core/dev.c:8132 net/core/dev.c:8289)
+   handle_softirqs (kernel/softirq.c:669)
+   do_softirq.part.0 (kernel/softirq.c:569)
+   </IRQ>
+   <TASK>
+   __local_bh_enable_ip (kernel/softirq.c:473)
+   tun_get_user (drivers/net/tun.c:1634 drivers/net/tun.c:2116)
+   tun_chr_write_iter (drivers/net/tun.c:2163)
+   vfs_write (fs/read_write.c:580 fs/read_write.c:672)
+   ksys_write (fs/read_write.c:724)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+   </TASK>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  Freed by task 131:
+   kfree (mm/slub.c:7014)
+   pskb_expand_head (net/core/skbuff.c:2491)
+   __pskb_pull_tail (net/core/skbuff.c:3053)
+   reuseport_select_sock (include/linux/skbuff.h:2889 net/core/sock_reuseport.c:526 net/core/sock_reuseport.c:611)
+   inet_lhash2_lookup (net/ipv4/inet_hashtables.c:400 net/ipv4/inet_hashtables.c:428)
+   __inet_lookup_listener (net/ipv4/inet_hashtables.c:497)
+   nf_sk_lookup_slow_v4 (include/net/inet_hashtables.h:426 include/net/inet_hashtables.h:439 net/ipv4/netfilter/nf_socket_ipv4.c:74 net/ipv4/netfilter/nf_socket_ipv4.c:148)
+   socket_match.isra.0 (net/netfilter/xt_socket.c:59)
+   ipt_do_table (net/ipv4/netfilter/ip_tables.c:293)
 
-- [High] The fix does nothing for vti/vti6 packets parked on the xfrm
-  policy hold queue (DST_XFRM_QUEUE dummy bundles), so the use-after-…
-- [High] In xfrmi_xmit2(), a bundle made only of transport-mode states
-  keeps the other netns' route after this patch.
-- [Low] The commit message justifies the replacement with 'xdst->route is
-  only used to compute and revalidate the mtu of the bundle'.
+Bound hdr_len to [0, skb->len], clone skb before pskb_pull() whenever
+skb_shared(skb) or hdr_len > skb_headlen(skb), and use __skb_pull() /
+__skb_push() on the unshared linear fast path so the caller's skb->head
+is never reallocated. Prepared with AI coding assistant support and
+verified in QEMU with KASAN and reuseport_bpf.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  xfrm_create_dummy_bundle() leaks one reference on the original route…
+Fixes: 538950a1b752 ("soreuseport: setsockopt SO_ATTACH_REUSEPORT_[CE]BPF")
+Cc: stable@vger.kernel.org
+Reported-by: <co+da31f7d6e2a04cbb@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+ net/core/sock_reuseport.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
---
+diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+index 7fe23859d871..9f37c6e170ea 100644
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -513,24 +513,33 @@ static struct sock *run_bpf_filter(struct sock_reuseport *reuse, u16 socks,
+ 				   int hdr_len)
+ {
+ 	struct sk_buff *nskb = NULL;
++	unsigned int len = hdr_len;
+ 	u32 index;
+ 
+-	if (skb_shared(skb)) {
++	if (unlikely(hdr_len < 0 || len > skb->len))
++		return NULL;
++
++	if (skb_shared(skb) || len > skb_headlen(skb)) {
+ 		nskb = skb_clone(skb, GFP_ATOMIC);
+ 		if (!nskb)
+ 			return NULL;
++
++		if (!pskb_pull(nskb, len)) {
++			kfree_skb(nskb);
++			return NULL;
++		}
+ 		skb = nskb;
++	} else {
++		/* temporarily advance data past protocol header */
++		__skb_pull(skb, len);
+ 	}
+ 
+-	/* temporarily advance data past protocol header */
+-	if (!pskb_pull(skb, hdr_len)) {
+-		kfree_skb(nskb);
+-		return NULL;
+-	}
+ 	index = bpf_prog_run_save_cb(prog, skb);
+-	__skb_push(skb, hdr_len);
+ 
+-	consume_skb(nskb);
++	if (nskb)
++		consume_skb(nskb);
++	else
++		__skb_push(skb, len);
+ 
+ 	if (index >= socks)
+ 		return NULL;
 
-xfrm: do not keep a route of another netns in tunnel device bundles
-
-xfrmi_xmit2(), vti6_xmit() and vti_xmit() pass the skb's route from the
-device's current netns into an xfrm lookup done in the creation netns, and the
-resulting bundle keeps that route in xdst->route. This patch adds
-xfrm_dst_drop_foreign_route(), which replaces that route with the path of the
-bundle before transmit, to avoid a use-after-free of struct net in
-dst_destroy().
-
-> xdst->route is only used to compute and revalidate the mtu of the
-> bundle. When the device is in another netns, replace it with the path of
-> the bundle once the mtu checks of the device are done.
-
-[Severity: Low]
-Is this description of xdst->route accurate? There appear to be other users
-of the field in the tree.
-
-nf_xfrm_me_harder() in net/netfilter/nf_nat_proto.c uses it as the inner
-route for a new lookup after NAT:
-
-	dst = skb_dst(skb);
-	if (dst->xfrm)
-		dst = ((struct xfrm_dst *)dst)->route;
-	...
-	dst = xfrm_lookup(net, dst, &fl, sk, 0);
-
-xfrm4_update_pmtu() and xfrm4_redirect() in net/ipv4/xfrm4_policy.c, and
-xfrm6_update_pmtu() and xfrm6_redirect() in net/ipv6/xfrm6_policy.c, forward
-PMTU updates and redirects to it:
-
-	struct dst_entry *path = xdst->route;
-
-	path->ops->redirect(path, sk, skb);
-
-After the replacement, xdst->route is the outer path, which can have a
-different address family from the inner packet.
-
-No path from these users to a replaced bundle was found. The scrub functions
-reset conntrack before dst_output(), and the NAT hooks check the
-XFRM_TRANSFORMED flags on later passes.
-
-Could the commit message list these users and say why they cannot see the
-replaced route, and could the comment above the helper record the same
-constraint?
-
-> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index 47aae21ea1cb1..698d27f38e2d2 100644
-> --- a/include/net/xfrm.h
-> +++ b/include/net/xfrm.h
-> @@ -1133,6 +1133,28 @@ static inline void xfrm_dst_destroy(struct xfrm_dst *xdst)
->  	if (likely(xdst->u.dst.xfrm))
->  		xfrm_state_put(xdst->u.dst.xfrm);
->  }
-> +
-> +/* Replace the route of another netns in a new, unshared bundle by its path. */
-> +static inline void xfrm_dst_drop_foreign_route(struct dst_entry *dst,
-> +					       struct dst_entry *orig)
-> +{
-> +	struct xfrm_dst *first = (struct xfrm_dst *)dst;
-> +
-> +	if (!orig || first->path == orig)
-> +		return;
-
-[Severity: High]
-Does this early return leave the foreign route in place for vti and vti6
-packets that go to the xfrm policy hold queue?
-
-Both vti_xmit() in net/ipv4/ip_vti.c and vti6_xmit() in net/ipv6/ip6_vti.c
-have:
-
-	if (dst->flags & DST_XFRM_QUEUE)
-		goto xmit;
-
-For such a bundle, xfrm_create_dummy_bundle() in net/xfrm/xfrm_policy.c has
-set route, child and path to the skb's route from dev_net(dev):
-
-	xdst->route = dst;
-	...
-	xfrm_dst_set_child(xdst, dst);
-	xdst->path = dst;
-
-So first->path == orig and the helper does nothing. The loop below would not
-run either, since dst->xfrm is NULL for these bundles.
-
-xdst_queue_output() then puts the skb on pol->polq.hold_queue in the creation
-netns. If the netns of the device is dismantled while the packet is held, can
-the hold timer reach the freed struct net like this?
-
-xfrm_policy_queue_process()
-  xfrm_lookup(net, xfrm_dst_path(dst), &fl, sk, XFRM_LOOKUP_QUEUE)
-    xfrm_lookup_with_ifid()
-      u16 family = dst_orig->ops->family;
-
-For an IPv6 route, ops points to net->ipv6.ip6_dst_ops, which is embedded in
-struct net. If the SA has resolved by then, xfrm_init_pmtu() also calls
-dst_mtu(xdst->route), which loads ops->mtu from the same memory.
-
-This needs net.core.xfrm_larval_drop set to 0 in the creation netns, a policy
-whose SA is not resolved yet, and IPv6 packets without a socket, such as
-forwarded traffic. Packets with a socket would keep the netns alive.
-
-When the queue drains normally, xfrm_policy_queue_process() also builds a new
-bundle on the foreign route and passes it to dst_output() without calling this
-helper.
-
-Substituting first->path cannot help here, because the path is itself the
-foreign route. Would it work to avoid the hold queue for cross-netns devices,
-or to re-route these packets in the creation netns?
-
-> +
-> +	for (; dst && dst->xfrm; dst = ((struct xfrm_dst *)dst)->child) {
-
-[Severity: Medium]
-This is a pre-existing issue that was not introduced by this patch, but does
-xfrm_create_dummy_bundle() in net/xfrm/xfrm_policy.c leak one reference on the
-original route for every DST_XFRM_QUEUE bundle?
-
-It takes two references on the route:
-
-	dst_hold(dst);
-	xdst->route = dst;
-	...
-	dst_hold(dst);
-	xfrm_dst_set_child(xdst, dst);
-
-On destruction, xfrm_dst_destroy() releases only xdst->route. dst_destroy() in
-net/core/dst.c picks up the child only when dst->xfrm is set, which is never
-the case for these bundles:
-
-	if (dst->xfrm) {
-		struct xfrm_dst *xdst = (struct xfrm_dst *) dst;
-
-		child = xdst->child;
-	}
-
-xfrm_dst_child() and xfrm_dst_path() both test for dst->xfrm or
-DST_XFRM_QUEUE, but dst_destroy() has no DST_XFRM_QUEUE test.
-
-This happens when net.core.xfrm_larval_drop is 0 and a lookup with
-XFRM_LOOKUP_QUEUE matches a policy whose SA is not resolved, including the
-retries from xfrm_policy_queue_process().
-
-The leaked reference currently keeps dst_destroy() from running on the foreign
-route in the hold queue case above. Fixing only the leak would expose the
-reported dst_destroy() use-after-free there, so could the two be handled
-together?
-
-> +		struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
-> +
-> +		if (xdst->route != orig)
-> +			continue;
-> +
-> +		dst_hold(first->path);
-> +		xdst->route = first->path;
-> +		xdst->route_cookie = first->path_cookie;
-> +		dst_release(orig);
-> +	}
-> +}
-
-[ ... ]
-
-> diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
-> index 52c0dc28ea749..c6c025bd2199f 100644
-> --- a/net/xfrm/xfrm_interface_core.c
-> +++ b/net/xfrm/xfrm_interface_core.c
-> @@ -503,6 +503,8 @@ xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
->  	}
->  
->  xmit:
-> +	if (!net_eq(xi->net, dev_net(dev)))
-> +		xfrm_dst_drop_foreign_route(dst, skb_dst(skb));
-
-[Severity: High]
-What happens here in xfrmi_xmit2() when the bundle consists only of
-transport-mode states?
-
-For those, xfrm_bundle_create() in net/xfrm/xfrm_policy.c does no new route
-lookup and reuses the incoming dst:
-
-	if (xfrm[i]->props.mode != XFRM_MODE_TRANSPORT) {
-		...
-	} else
-		dst_hold(dst);
-	...
-	xfrm_dst_set_child(xdst_prev, dst);
-	xdst0->path = dst;
-
-Every xdst->route, the last child and xdst0->path are then the skb's original
-route. xfrm_dst_drop_foreign_route() sees first->path == orig and returns, and
-the packet goes to dst_output() in xi->net with the foreign route still held.
-
-If the packet is still in flight when dev_net(dev) is dismantled, for example
-in asynchronous ESP crypto, can the final release of the IPv6 route hit the
-same access as in the commit's KASAN trace?
-
-dst_destroy()
-	if (dst->ops->destroy)
-
-vti and vti6 do not seem affected, since vti_state_check() and
-vti6_state_check() reject states that are not in tunnel mode. xfrmi_xmit2()
-checks only x and x->if_id.
-
-This needs an skb whose route points at another device in the netns the
-interface was moved to, since otherwise the tdev == dev check drops it. A tc
-egress redirect to the xfrm interface can provide one, as can the
-md_info->dst_orig route restored by xfrmi_xmit2(). This comes from reading the
-code; the race was not reproduced.
-
-As the path is the foreign route here too, should xfrmi_xmit2() reject such
-bundles, or re-route them in xi->net?
-
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223081813.93584-1-juny24602%40gmail.com
+2.56.1
+
