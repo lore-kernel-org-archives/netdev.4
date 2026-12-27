@@ -1,50 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798397246;
-	b=werchz8SxC7qwVKpkQ8mJBC94hQ4EiLxl/Xe7xyS3PLnRBq44pqparjHBIH/qp4OPhvo
-	 HEA8UIG8zTUj3XJ8/dQMHBn5m9LsZ11VfE7stdHLlEfJOlVM05IYaS1qMY3GxyjxBIi3d
-	 svNe6Sc/MQsE5Nx6p626Y+WuXAFIo5j7CGiJy1gBCpw/iAXhmkQyQd7WtmE4XTJaY6zHv
-	 1wdi7BM2ppo6AEDAo1s/V4h5morrpGU3zpkj53fO5a946ahJeqviTodY1IUYzjkOhbW9E
-	 upaTj3WSCERc7GstkHsPjUtSCW5uoZxF40Pomb/d3IaJDWLZQBvhMfaUFrMX2Vj5xlA==
+	t=1798398042;
+	b=ky9eAkNBQKKYWvolEr7eUu0hJ2xvdF/ialBATFrUGWYRTqdUkxae71m8ouerE2K394L3
+	 rrdWbkBsM571NzK/o2Pr1qh2I3MIqZT8jaRFausbUZaxkAOJfVdFBIv6BQ0c9LgArrW62
+	 80+TUrSx4VGqofBHOebVJVqhDW8UvUm6phXOj08s3pMxjpBjNcutBFXYFQfyTGtVXhXLp
+	 wdpoRStCuHTLCq3pMhUL8U8ICOGIUqTxZhTdsscJ3xc4z0H8uJcwk6XvYGFgBQF2B3fbG
+	 tYdUSWK4HUHx76W110uPybLorrr+iva6dDx1APIk8mDllzOM8bp7+DWKAKvhYgiV15g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397246;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:
-	 Content-Type:Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=ENv1tlitzQRgoDc4YtR+zctl6h/G7XF1WIcGS7jBz6U=;
-	b=mEEahcoj20YNts/uTHhtmR08y+/J12s34GesIUOSc9dyBQxM2lr3mqL6T7JyO3jzdL66
-	 uvvcC3Hbo6l5w7ig0ai6X2McnQp5JK5ZDzt1KPONETrj1drcvDtA2NJ+NwGtLQh73Ut0U
-	 +MsrzOEQKa2MSK87f00DmrmIYOZhczKi2D/Tiu2g5ZL4EuYEdos5o7b5lholZDkjTrM5O
-	 a8KjWmZClboLbZRWMX8J1wDv4vCwoYeKfp5EPjquOx2b4WUb6TP4DB+nml0hMkoiW9WI0
-	 lhA4lxSEEuseUfpsSWabS/GAGbKIMMKpNAmI/XQyNSsEEAmv3AK23BqbWLchUBzgERA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398042;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Pe4sa8zdIXGECc2OY4i0plU2onosw2jNNn461Ax4cNo=;
+	b=GNN4MoxlNdWxj9jj2jOLFZNc5VhiN/WG36vIiugFxXxds0uGS6JwEUIOIlq0coH8bhBM
+	 3+svtwFnafQ3HAKGKfvs7721tikHQ3nCoHBXJDhkT0mNssv1qX6LvUFDOanM2QHKi11V2
+	 0IexG+hV+DAl/4twFptZqzWunLmsuLqL7/PGo3aANhJYekpkpS5BWJi6PtvoNzdXJ4zv/
+	 i4FeboWTjnS+jOh/pvH7Xf0YgeR8ubsUByGkB5RMzIFBSRwRE8OjjnW0W07ALzOWqkPgG
+	 qGm9hnBinRhdeUUU1h4Z5/rc/t64svFZ7EiVtfevdCervhXQwcJxLYjxXUZ4yXJBuvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=C+N3CffW;
-	arc=none smtp.remote-ip=57.103.76.43
-Received: from outbound.st.icloud.com (st-2001b-snip4-11.eps.apple.com [57.103.76.43])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AL+K/VHV";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFAB606A320
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 18:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFAB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7F3606A31A;
+	Sun, 27 Dec 2026 19:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=C+N3CffW
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-1 (Postfix) with ESMTPS id 950621800252;
-	Sun, 27 Dec 2026 18:47:24 +0000 (UTC)
-X-ICL-RepId: 01a2b8d4-34ad-71a2-924a-ae61e362087a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798397245; x=1829933245; bh=ENv1tlitzQRgoDc4YtR+zctl6h/G7XF1WIcGS7jBz6U=; h=From:Content-Type:Mime-Version:Subject:Message-Id:Date:To:x-icloud-hme; b=C+N3CffWH5Q7qjTYWOg3E8GjRT6DmSx+d4SO8Vb+vZLbi5zFNPUtsvEwvrmYyNTghmyNwziNpOWZtEsFO3xVy6XIVvBD0mLfgvW4ri7Y8bPpiUoEuMFnK3QPjHU1nQMtMYDa7QdNEhaiSA8Mp+H3HnIqJkP77wcpVM4oZl4VbUwH2VBOHpZ08I7maawBRfDY7XMJ7QCoUCIWCQaZmQkGUMdVWsumNwioo17lNZ33UatcxCe0CQzQBCftQjJFm1I4LbF+a1vf4edaWHOYpdE7nXuyHgrfUINr4xX8Em4AnK1JTN3cGFLOGcD2N/XaF3Xra8Qz4s2315OBQRJ0e6iW/Q==
-Received: from smtpclient.apple (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-1 (Postfix) with ESMTPSA id F14E7180018B;
-	Sun, 27 Dec 2026 18:47:22 +0000 (UTC)
-From: dominik.a.frisch@icloud.com
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87"
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+K/VHV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856BB1F000D9;
+	Sun, 27 Dec 2026 19:00:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798398041;
+	bh=Pe4sa8zdIXGECc2OY4i0plU2onosw2jNNn461Ax4cNo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AL+K/VHV2GwBfFqRG5OtO+0bk8BB4ZUyI1g4NLJb4H2nCtpvMc0qIRJ0HeWbFRCds
+	 q8XEqo49JEHn5V+JwHX4Q7vmXUv/3Biw6N0CQNqixFytc/gf0nLRu0iDDUbQ8TgK08
+	 WzSLxkORuclRsR7WdttDyhyxYq//AMC3Ooj4T+pAdmf1SfMrCnvYLxiEbefOg9GmT7
+	 pXuTQNrCFRRj5orfqURmdmyrHTXcwXPGKmpceXS5DCEWkt9YEfN/gApE48YKKkK4TE
+	 2WsijusIgr1Egrw/cDi1N6LqpcFvkah/wRcKBcAH9u5B07birZ4Sq7ol6ASc3dvcdP
+	 n4Uf2JMId2APg==
+Subject:
+ Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
+From: netdev-bot+sashiko@kernel.org
+To: bestswngs@gmail.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 19:00:40 +0000
+Message-ID: <179839804009.179043.7168407159101491373@kernel.org>
+In-Reply-To: <20261223190050.2063989-2-bestswngs@gmail.com>
+References: <20261223190050.2063989-2-bestswngs@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,234 +66,332 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: vhost/vsock: host connections stay established after a guest reset
-Message-Id: <C5FBAAC5-846A-4E45-980A-4B6DFB153DC8@icloud.com>
-Date: Sun, 27 Dec 2026 19:47:11 +0100
-Cc: bobbyeshleman@meta.com,
- mst@redhat.com,
- jasowangio@gmail.com,
- eperezma@redhat.com,
- andrey.drobyshev@virtuozzo.com,
- kvm@vger.kernel.org,
- virtualization@lists.linux.dev,
- netdev@vger.kernel.org
-To: stefanha@redhat.com,
- sgarzare@osdev.it
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Proofpoint-ORIG-GUID: dc68omS4ViZQ1LjXKXqMbUXAKRnFR3BT
-X-Proofpoint-GUID: dc68omS4ViZQ1LjXKXqMbUXAKRnFR3BT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3NCBTYWx0ZWRfXz4k79RUHw5MP
- p5JR2arcQM0poIVRooUpc6t8POoCTK7B1OxjfxHYSGVlfoczC0kn6BB8uaNHi0lYPnFsm4t9lUX
- JV+fmOMO9Qwukr0w/ugQeGHTfCLOIg4=
-X-Authority-Info-Out: v=2.4 cv=WdqZ+EhX c=1 sm=1 tr=0 ts=6b315d3c
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
- a=EmTZQha9bAnfYDchpHGQ:22 a=VAQadxmspFnCwYoQy_MA:9 a=CjuIK1q_8ugA:10
- a=kDRN1zNAVXdPjLfRn5YA:9 a=5E2Q1Ldc8e8A:10 a=O8hF6Hzn-FEA:10
- a=fevkW4FQPjwxl2FDC1wA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3NCBTYWx0ZWRfX/nG15zbAE/oE
- hEagKho2NqKpjYXXTFkgG9lgAYtlvjqXgICRbQ8Xn5uQAhDLTw2t9e1XFDMbEKXzhBJOq1P2P38
- 5lX6C3re7zVuzdFUD00wWwQ8ZZl0d3zAf3HjEonWC7S/Nj8rYzTgLWnbV38IeHuhP6UwvYQiZ5P
- ZLi9A5koODSrflNdWLgwMZMYNeja/b7xY5ljgApiJ3RJ3eB+Tmyhc0BQ++kBBiFBwU/KNHKAxFm
- 9bo5M+aoZlw90tqPAFsDPVr+htS5Et2IMRINO5pvgg9KsidNfsT9DUpFWR2wckaW5HMrYtCNAf6
- 5puWXBVrJnF52XGeeCDpIresTV2aZfeieYhLJC6W5cUfjusG8Ds0v3IrRB7bDY=
-X-JNJ: AAAAAAABo/aUb58uWE1yswBWyFDWs5NjGzG4N0WR76/L9/yqTcGsO/WzxUlPL7p8JPakEC
- etVrBvkbt3/ZQdTrluf6rvqFEpRgX8nttFYpn2QstWLw6kK9rfjuTCSeGwgy5BdY+tVjUJ
- OUTHW0KFjF6FcJa6FykknEpnsGgS3VMLi3Ys7FflfLTuqNkSwDC7Pv6vqTqbwVlfVDEkVt
- zbRu6ONcNrfT9kTpM27V2M2NwcQYrGKzzLi9EUurtUAFIboRcwdDo4gVWMVVwsFvN5fXA+
- g0owy4Eysu5dgaGBr1bNgjVU2XVTusuILi9WGUSlNYCWpp8VJLqAnsjKrmXIsUbfq3mQjc
- 61gV4AmOuXJh1CibGj2yFhKZTi0XKpLLV5RlSALkiXt/Zhth83t+yB3cw54DWi3Q/iGJ96
- EvkuZJkyOzTtDEnP7qPbFSUZ9NFVePCMyU/8WzUQtku3z1wga/Xbm6ddzmvJGR3nRQIIcf
- QtUM4pss7BTtpEkPNY/grH5XIEsbs8aDlatBPWXTaCJvOHeu4UIFL/R/hi9ltw1MCwn3gM
- 8B0Db6gU/IaSGLCULRBSyrqKLabkcjVnE0lOzo8sTwe/BlzIR/BkYfndYHpkZ7W71+IVCd
- a7ajdTiyLVGcLrRqdtZtomGl9DQnN2q3MUJDylLgdNoJQfRcZNzV0iNdsaf/Y8vzuzwDsL
- 3EQDzEmvA7OK/E4k14mMgb12p1U+hsgQFyUONdO3PlqkvU8nF37TiXBOm1Wgz00sM41svn
- YoDjJdOzyb7iG5VtUSO/neE4/S6F0Zr247OLPa4MaEjQXnXr2t6XQ0YNXWw2QHFWEn+mXi
- rWbUNWX+e723ACZ+M8z81MWFH0uCkyyXzR1jut7IQ9OkQof1n/0EoasKvuu2weyY2iDtwq
- EZyeAOB2OQVaGGjR77n/ZxDD/QHMi/Rc45T6g6mghpBkcx9Hn066I3IFl9hONmle9IlywC
- kIhfPlrm7bbDKgE2evEDcL70A9wnDLc33InGPJv5EynwhGdRLj2QWqLH4+F8IWXZyvRuXx
- WerL04F4yHru9xyixz4a4SHzW4G5WjyOsllbmA1NVX/NNayFBv6J/VMj1Ea7UyPi3OU6dL
- DwXRAUPPlhjdRD3pob+5Y8jhd8EwyzKifOWpdoChR8Yih7jUw/m9KXboYFaRaTKjTaj78C
- zKGl4IC98TbJAduakulrovDhIX4uFAsCt9eKTr6OJn0anTQLOzEa0ayFTyVSA8jsUo3cT/
- QZ2p21ZKsVCKE+rrE59CM6Q3U5S1whXNF9q70IfYKpGVop1ps65b6XfMQjTabKcSk639Q2
- NQav9C4zZXDLvmwJLRgzv7
+MIME-Version: 1.0
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=us-ascii
+Critical: 0 (4) · High: 1 (2) · Medium: 0 · Low: 0 (1)
 
-Hi,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-When a guest resets while the VMM keeps its vhost-vsock device open, the
-host's connections to that guest stay established and silent:
+- [High] The fix is incomplete: smc_cdc_msg_recv_action() can still
+  dereference conn->rmb_desc after smc_buf_unuse() has returned or freed…
 
-- The host gets no event, and SO_ERROR stays 0. The longest wait was 300
-  seconds. The new guest had been answering under the same CID since =
-second 6.
-- The host's first write is accepted and its data lost.
-- The new guest's reset then arrives, but the host sees POLLIN | =
-POLLRDHUP and
-  no error: the next write fails with EPIPE, and recv returns 0. That =
-looks
-  like an orderly close by the peer.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but a remote
+  peer can trigger a NULL pointer dereference of conn->rmb_desc in…
+- [Critical] This problem wasn't introduced by this patch, but
+  smc_buf_unuse() can run twice on the same buffer descriptors.
+- [Critical] This problem wasn't introduced by this patch, but
+  smc_cdc_msg_validate() moves a connection to another link without…
+- [Critical] This problem wasn't introduced by this patch, but producer
+  cursor values from the remote peer are never checked against the RMB…
+- [High] This problem wasn't introduced by this patch, but the failover
+  validation branch of the CDC receive path still ignores connection…
+- [High] This problem wasn't introduced by this patch, but
+  smc_conn_free() can deadlock against conn->abort_work.
+- [Low] This problem wasn't introduced by this patch, but the comment on
+  struct smc_connection::freed (net/smc/smc.h:282) says 'normal…
 
-This happened every time, for SOCK_STREAM and SOCK_SEQPACKET: three =
-resets
-each by QMP system_reset, by sysrq-b and by a guest panic. When QEMU =
-exits
-instead, the host gets POLLERR and ECONNRESET at once.
+--
 
-I saw it with the host on current master (a79543c10b20, itself running =
-in a
-KVM guest) and on 7.3.9 (a Fedora-based distribution kernel, on =
-hardware,
-where I did the 300 second run). The guest ran Debian's 6.12.122.
+net/smc: reject CDC messages after connection teardown
 
-The attached vhost-reset.py reproduces it, together with guest-echo.py =
-from
-the same directory. It needs a guest disk with python3 and an SSH login =
-that
-ssh_config names "debian":
+This commit updates conn->freed under sk_lock.slock in smc_conn_free() and
+smc_conn_create(), and makes smc_cdc_msg_recv() skip
+smc_cdc_msg_recv_action() when conn->freed is set. The goal is to stop the
+CDC receive path from dereferencing conn->rmb_desc after smc_buf_unuse() has
+returned or freed the buffer.
 
-    vhost-reset.py system_reset 3 15 71 22901 disk.qcow2 ssh_config
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df3214..499a2473b79b4 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+>  {
+>  	sock_hold(&smc->sk);
+>  	bh_lock_sock(&smc->sk);
+> -	smc_cdc_msg_recv_action(smc, cdc);
+> +	if (!smc->conn.freed)
+> +		smc_cdc_msg_recv_action(smc, cdc);
 
-In the source, vhost_vsock_reset_orphans() runs only from
-vhost_vsock_dev_release(). vhost_vsock_stop(), which the VMM reaches =
-through
-VHOST_VSOCK_SET_RUNNING when the guest resets the device, leaves the =
-sockets
-alone.
+[Severity: Critical]
+This is a pre-existing issue, but can smc_cdc_msg_recv_action() dereference a
+NULL conn->rmb_desc here while a connection is still being set up?
 
-I know that a stop cannot simply reset them: since 8f2c2fb94a01
-("vhost/vsock: add VHOST_RESET_OWNER ioctl"), a CPR migration relies on
-connections that survive one. But a guest reset looks the same to the =
-kernel,
-and there the peer is gone for good.
+When smc_conn_create() in net/smc/smc_core.c reuses a live link group, it
+makes the connection visible to smc_lgr_find_conn() before any buffer exists:
 
-Is the VMM expected to tell the two apart, and if so, with what? Or =
-should
-applications use their own keepalive? I have no patch, because this =
-seems to
-need a decision about the interface first.
+	conn->lgr = lgr;
+	rc = smc_lgr_register_conn(conn, false);
 
-I found this with Claude Code, an AI coding tool, which also wrote the
-scripts and drafted this mail.
+conn->rmb_desc stays NULL until __smc_buf_create() assigns it, after the send
+buffer and the RMB have been allocated and mapped, which can sleep.
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87
-Content-Disposition: attachment;
-	filename=vhost-reset.py
-Content-Type: text/x-python-script;
-	x-unix-mode=0644;
-	name="vhost-reset.py"
-Content-Transfer-Encoding: 7bit
+conn->freed is 0 during that window, so the new check does not cover it. A CDC
+message carrying the new token would then reach this in
+smc_cdc_msg_recv_action():
 
-#!/usr/bin/env python3
-"""Does a host's AF_VSOCK connection notice that the guest was reset?
+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+				  &conn->local_rx_ctrl.prod);
 
-vhost-reset.py HOW ROUNDS SILENCE CID SSHPORT DISK SSHCONF
-HOW: system_reset (QMP), reboot-b (sysrq b), panic (sysrq c), poweroff-qemu (control: the VMM exits)
-The guest needs python3, sshd and the virtio vsock driver. The disk is not changed.
-"""
-import errno, json, os, select, socket, subprocess, sys, tempfile, time
-how, rounds, silence, cid, port, disk, conf = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6], sys.argv[7]
-here = os.path.dirname(os.path.abspath(__file__))
-tmp = tempfile.mkdtemp(prefix="vhost-reset-")
-KINDS = (("stream", socket.SOCK_STREAM, 5000), ("seqpacket", socket.SOCK_SEQPACKET, 5001))
-def say(*a): print(f"[{how}]", *a, flush=True)
-def ssh(cmd, data=None, t=8):
-    try: return subprocess.run(["ssh", "-F", conf, "-o", f"Port={port}", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2", "-T", "debian", cmd],
-                               input=data, capture_output=True, text=True, timeout=t)
-    except subprocess.TimeoutExpired: return None
-def boot_id(old=None, limit=90):
-    end = time.time() + limit
-    while time.time() < end:
-        r = ssh("cat /proc/sys/kernel/random/boot_id")
-        if r and r.returncode == 0 and r.stdout.strip() != old: return r.stdout.strip()
-        time.sleep(0.5)
-    sys.exit(f"[{how}] the guest did not come up")
-def name(e): return errno.errorcode.get(e.errno, str(e))
-def attempt(f):
-    try: return f"returns {f()!r}"
-    except OSError as e: return f"fails with {name(e)}"
-def events(s, seconds):
-    p = select.poll(); p.register(s, select.POLLIN | select.POLLRDHUP); t = time.time()
-    r = p.poll(seconds * 1000)
-    if not r: return None
-    names = [n for n in ("POLLIN", "POLLERR", "POLLHUP", "POLLRDHUP") if r[0][1] & getattr(select, n)]
-    return f"{'|'.join(names)} after {time.time() - t:.2f} s"
-def connect(kind, p, limit=20):
-    end = time.time() + limit
-    while True:
-        s = socket.socket(socket.AF_VSOCK, kind); s.settimeout(3)
-        try: s.connect((cid, p)); return s
-        except OSError:
-            s.close()
-            if time.time() > end: raise
-            time.sleep(0.3)
-q = subprocess.Popen(["qemu-system-x86_64", "-machine", "pc,accel=kvm", "-cpu", "host", "-smp", "2", "-m", "1G", "-display", "none", "-monitor", "none",
-    "-netdev", f"user,id=net,hostfwd=tcp:127.0.0.1:{port}-:22", "-device", "virtio-net-pci,netdev=net",
-    "-drive", f"file={disk},if=virtio", "-snapshot", "-device", f"vhost-vsock-pci,guest-cid={cid}",
-    "-qmp", f"unix:{tmp}/qmp,server=on,wait=off", "-serial", f"file:{tmp}/serial"])
-bad = 0
-try:
-    boot = boot_id()
-    say("host", os.uname().release, "guest", ssh("uname -r").stdout.strip())
-    qmp = socket.socket(socket.AF_UNIX); qmp.connect(tmp + "/qmp"); qmp.recv(4096)
-    def command(c): qmp.sendall(json.dumps({"execute": c}).encode()); return qmp.recv(4096)
-    command("qmp_capabilities")
-    for n in range(1, rounds + 1):
-        ssh("cat > /tmp/e.py; setsid python3 /tmp/e.py >/dev/null 2>&1 </dev/null &", open(here + "/guest-echo.py").read())
-        cs = []
-        for label, kind, p in KINDS:
-            s = connect(kind, p); s.sendall(b"hello"); assert s.recv(16) == b"hello"; cs.append((label, s))
-        start = time.time()
-        if how == "system_reset": command("system_reset")
-        elif how == "reboot-b": ssh("echo 1 >/proc/sys/kernel/sysrq; echo b >/proc/sysrq-trigger", t=2)
-        elif how == "panic": ssh("echo 1 >/proc/sys/kernel/panic; echo 1 >/proc/sys/kernel/sysrq; echo c >/proc/sysrq-trigger", t=2)
-        else: command("quit"); q.wait(20)
-        if how != "poweroff-qemu":
-            boot = boot_id(boot); say(f"round {n}: guest is back under CID {cid} after {time.time() - start:.1f} s")
-            # The new guest's driver answers: nothing listens there yet.
-            probe = socket.socket(socket.AF_VSOCK, socket.SOCK_STREAM); probe.settimeout(3)
-            say(f"round {n}: a new connect", attempt(lambda: probe.connect((cid, 5999)))); probe.close()
-        for label, s in cs:
-            left = max(0, silence - (time.time() - start)) if how != "poweroff-qemu" else 5
-            e = events(s, left); s.settimeout(3)
-            say(f"round {n} {label}: {time.time() - start:.0f} s after the reset:", e or "no event", "| SO_ERROR", s.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR))
-            if e: say(f"round {n} {label}: recv", attempt(lambda: s.recv(16))); s.close(); continue
-            bad += 1
-            say(f"round {n} {label}: first send", attempt(lambda: s.send(b"lost")), "| then", events(s, 5) or "no event")
-            say(f"round {n} {label}: second send", attempt(lambda: s.send(b"more")), "| recv", attempt(lambda: s.recv(16)))
-            s.close()
-finally:
-    if q.poll() is None: q.terminate(); q.wait(20)
-    for f in os.listdir(tmp): os.unlink(f"{tmp}/{f}")
-    os.rmdir(tmp)
-say("connections that saw no event:", bad)
+The link group's queue pairs are already active at that point, and tokens come
+from the incrementing nexttoken counter, so a peer could predict one.
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87
-Content-Disposition: attachment;
-	filename=guest-echo.py
-Content-Type: text/x-python-script;
-	x-unix-mode=0644;
-	name="guest-echo.py"
-Content-Transfer-Encoding: 7bit
+Would testing conn->rmb_desc next to conn->freed under slock, with the
+assignment in __smc_buf_create() published safely, close this?
 
-# Runs in the guest: echoes on a stream (port 5000) and a sequenced-packet socket (port 5001).
-import socket, threading
-def serve(kind, port):
-    l = socket.socket(socket.AF_VSOCK, kind)
-    l.bind((socket.VMADDR_CID_ANY, port)); l.listen(4)
-    while True:
-        c, _ = l.accept()
-        threading.Thread(target=echo, args=(c,), daemon=True).start()
-def echo(c):
-    while (d := c.recv(4096)): c.sendall(d)
-threading.Thread(target=serve, args=(socket.SOCK_SEQPACKET, 5001), daemon=True).start()
-serve(socket.SOCK_STREAM, 5000)
+[Severity: High]
+This isn't a bug introduced by this patch, but should failover validation
+messages also be rejected once conn->freed is set?
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87--
+smc_cdc_rx_handler() in net/smc/smc_cdc.c branches off before reaching
+smc_cdc_msg_recv(), after dropping lgr->conns_lock and without taking slock:
+
+	if (cdc->prod_flags.failover_validation) {
+		smc_cdc_msg_validate(smc, cdc, link);
+		goto out;
+	}
+
+If the peer's seqno is ahead of local_rx_ctrl.seqno, smc_cdc_msg_validate()
+then does:
+
+	conn->lnk = link;
+	...
+	if (!queue_work(smc_close_wq, &conn->abort_work))
+
+Can this happen while smc_conn_free() is running?
+
+CPU0                                CPU1
+smc_cdc_rx_handler()
+  finds conn, drops conns_lock
+                                    smc_conn_free()
+                                      conn->freed = 1
+                                      cancel_work_sync(&conn->abort_work)
+smc_cdc_msg_validate()
+  conn->lnk = link
+  queue_work(abort_work)
+                                      smcr_link_put(conn->lnk)
+
+If the message arrived on a different link, smcr_link_put() would drop a
+reference on a link this connection never held, and the original link's
+reference would leak.
+
+In the server V2 to V1 handshake retry, smc_conn_create() also runs
+INIT_WORK() on abort_work without checking that it is idle. If the work runs
+after conn->freed is back to 0, could smc_conn_kill() abort the new
+connection?
+
+[Severity: Critical]
+This is a pre-existing issue, but does smc_cdc_msg_validate() in
+net/smc/smc_cdc.c unbalance the smcr_link refcount even without a race against
+teardown?
+
+On a failover_validation message with an unexpected seqno, it assigns the
+receiving link directly:
+
+	conn->lnk = link;
+
+smc_switch_link_and_count() in net/smc/smc_core.c moves the reference and
+conn_cnt along with the pointer:
+
+	atomic_dec(&conn->lnk->conn_cnt);
+	smcr_link_put(conn->lnk);
+	conn->lnk = to_lnk;
+	atomic_inc(&conn->lnk->conn_cnt);
+	smcr_link_hold(conn->lnk);
+
+Suppose the connection holds a reference on link A, and the peer sends the
+message on link B, which has no connections and a refcnt of 1. Later,
+smc_conn_free() calls smcr_link_put(conn->lnk) on B:
+
+smc_conn_free()
+  smcr_link_put(B)
+    __smcr_link_clear(B)
+      smc_wr_free_link_mem(B)
+
+smcr_link_clear() has not run for B, so its queue pair is still live. Can the
+RNIC then write received messages into the freed wr_rx_bufs?
+
+The reference on A is also never dropped, so its lnk_cnt is not decremented.
+Could device removal then wait forever on lnks_deleted?
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but are the producer cursor values
+handled in smc_cdc_msg_recv_action() ever checked against the RMB size?
+
+smc_cdc_cursor_to_host() in net/smc/smc_cdc.h takes the count from the wire
+and rejects only backward movement:
+
+	temp.count = ntohl(net.count);
+
+If the peer sends a prod.count larger than rmb_desc->len with urg_data_present
+set, smc_cdc_handle_urg_data_arrival() in net/smc/smc_cdc.c reads past the RMB
+in softirq context:
+
+	conn->urg_rx_byte = *(base + conn->urg_curs.count - 1);
+
+smc_cdc_msg_recv_action() also adds the unchecked difference to bytes_to_rcv:
+
+	atomic_add(diff_prod, &conn->bytes_to_rcv);
+
+smc_rx_recvmsg() in net/smc/smc_rx.c then sizes its second chunk from that
+value, with no RMB limit:
+
+	chunk_len = copylen - chunk_len; /* remainder */
+
+With a user buffer larger than the RMB, can memcpy_to_msg() copy kernel memory
+from beyond the RMB to user space?
+
+Could the cursor count be validated against the RMB length before it is
+stored?
+
+>  	bh_unlock_sock(&smc->sk);
+>  	sock_put(&smc->sk); /* no free sk in softirq-context */
+>  }
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index 747d13adcb7b5..b204c5e1ff705 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1285,7 +1285,9 @@ void smc_conn_free(struct smc_connection *conn)
+>  		 */
+>  		return;
+>  
+> +	spin_lock_bh(&smc->sk.sk_lock.slock);
+>  	conn->freed = 1;
+
+[Severity: Low]
+This is a pre-existing issue, but the comment on this field in struct
+smc_connection in net/smc/smc.h doesn't match how it is used:
+
+	u8			freed;		/* normal termination */
+
+smc_conn_free() sets conn->freed for every connection entering teardown,
+including abnormal termination through smc_close_active_abort() in
+net/smc/smc_close.c. The new check in smc_cdc_msg_recv() relies on that
+broader meaning.
+
+Could the comment be updated to match?
+
+> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
+>  	if (!smc_conn_lgr_valid(conn))
+>  		/* Connection has already unregistered from
+>  		 * link group.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can smc_conn_free() deadlock
+against conn->abort_work a little further down?
+
+	if (current_work() != &conn->abort_work &&
+	    cancel_work_sync(&conn->abort_work))
+		sock_put(&smc->sk);
+
+smc_release() in net/smc/af_smc.c and smc_close_passive_work() in
+net/smc/smc_close.c both reach this with lock_sock() held, while
+smc_conn_abort_work() in net/smc/smc_core.c needs the same lock:
+
+closing task                        smc_close_wq worker
+smc_release()
+  lock_sock(sk)
+                                    smc_conn_abort_work()
+                                      lock_sock(&smc->sk)    <- waits
+  __smc_release()
+    smc_conn_free()
+      cancel_work_sync(abort_work)   <- waits
+
+The connection can still be looked up at this point, so a failover_validation
+message with an unexpected seqno can queue abort_work during the close.
+
+smc_close_cancel_work() calls release_sock() before cancelling close_work and
+tx_work. Is something similar needed for abort_work?
+
+> @@ -2092,7 +2094,9 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+>  	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+>  	if (!conn->lgr->is_smcd)
+>  		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+> +	spin_lock_bh(&smc->sk.sk_lock.slock);
+>  	conn->freed = 0;
+> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
+
+[Severity: High]
+Can smc_cdc_msg_recv_action() still use a stale conn->rmb_desc once
+conn->freed is cleared here?
+
+smc_buf_unuse() in net/smc/smc_core.c never clears conn->rmb_desc, and the
+pointer is only replaced later in __smc_buf_create(). On the server side, a
+failed V2 attempt followed by a V1 retry uses the same smc_sock:
+
+smc_find_rdma_v2_device_serv()
+  smc_listen_rdma_init()             sets conn->rmb_desc
+  smc_listen_rdma_reg()              fails
+  smc_conn_abort()
+    smc_conn_free()                  freed = 1
+      smc_buf_unuse()                frees or returns rmb_desc
+
+smc_find_rdma_v1_device_serv()
+  smc_listen_rdma_init()
+    smc_conn_create()                registers conn, freed = 0
+                                     <- rmb_desc is still the old one
+    smc_buf_create()                 installs the new rmb_desc
+
+If smc_conn_create() joins an existing link group, a CDC message carrying the
+new token in that window passes the check in smc_cdc_msg_recv() and reads
+conn->rmb_desc->len from the old descriptor. If is_reg_err was set,
+smcr_buf_unuse() has already freed that descriptor.
+
+The peer has not been sent the new token yet, but tokens come from the
+incrementing nexttoken counter, so they are predictable.
+
+Could a handler that looked up the connection before smc_conn_free() also pass
+the check after the re-create? The lgr and token are not rechecked under
+slock.
+
+Would it work to clear conn->rmb_desc under slock on free and check it in the
+receive path, or to clear conn->freed only after the new buffers are
+installed? The lgr and token would also need to be revalidated under slock.
+
+[Severity: Critical]
+This is a pre-existing issue, but can smc_buf_unuse() run twice on the same
+descriptors after conn->freed is reset here?
+
+After the aborted V2 attempt, conn->sndbuf_desc and conn->rmb_desc still point
+to the released descriptors. If the V1 retry then fails to create its send
+buffer, smc_buf_create() in net/smc/smc_core.c returns with both stale
+pointers in place:
+
+	rc = __smc_buf_create(smc, is_smcd, false);
+	if (rc)
+		return rc;
+
+If only the RMB creation fails, sndbuf_desc is set to NULL but rmb_desc stays
+stale.
+
+smc_listen_rdma_init() in net/smc/af_smc.c then aborts again:
+
+	if (smc_buf_create(new_smc, false)) {
+		smc_conn_abort(new_smc, ini->first_contact_local);
+
+conn->freed is 0 and the new token is valid, so smc_conn_free() calls
+smc_buf_unuse() on the old descriptors with the new link group.
+
+If the RMB descriptor was freed because of is_reg_err, is this a
+use-after-free and possibly a double free in smcr_buf_unuse()?
+
+If it was only returned to the pool and another connection has claimed it,
+would memzero_explicit() wipe that connection's buffer, and
+WRITE_ONCE(buf_desc->used, 0) let a third connection share it?
+
+Setting both pointers to NULL when the buffers are released in smc_buf_unuse()
+would avoid this.
+
+>  	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
+>  	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
+>  	conn->urg_state = SMC_URG_READ;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223190050.2063989-2-bestswngs%40gmail.com
