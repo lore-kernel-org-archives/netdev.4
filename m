@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798387148;
-	b=nqaC/XsaPkN/ffYeu9aidOXBP2xYiSG8qLMLK2PB1mFaTLNfEF8GDcZQFxY1N5RVZeZW
-	 x6PZ7VXC0lOhJmnTa9qQwB8PP7GbjtZ59LOD5IW6RImZH+52NY+28SKlbDuBC8TI8DwCm
-	 bufTPskYZOZFeWk6xDnVweawEaOU4jXhrewMJZmVuQImlPXQ5STNCaCH3XUmQlTZfxC52
-	 OLOVhk1bvKujrGbTZZo2VXEl2W9V5nzYmUURVessOW/UndbTSy60DMi/6V8YK1kyDz6XO
-	 JXypXJUv0CtfEqI8rSIUuXPzHl7PPnOAOak57gALZZ+fW9b+GvR+PVMJTa91m8wpt6g==
+	t=1798388032;
+	b=tS4BBIOy3m/06Y16aSRIZHiyj23oLVVBlUcqfFeV2tSdzbrEg4EqL+5PbgIO8cPd2MtM
+	 lsEhsLjGpK3jXqnku6vwQhda5hWcvJszsmk5Cp46L6Uw4Foe11a3OEe5jTZGnGBBPKuHQ
+	 70OyjA+b5jNwLlJ+FWJv/45clB7xZREzofWEKij3Ij9X0bAyY3oXpyTbTaJ9NClMCi16r
+	 bxqJHxhKnuZd2vq//TvDcCIf0pyHFFDMZGTEQ/2sL/CGVJxX4ai/EafWnCJ2uvt96O6AI
+	 WV070CrdP0nh5HieqP9V2BUwcbaS8RhxVNsQ12yl+6QRZk88FufANBid7ITF7WuEpuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387148;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5N3yGavHklG2FX2JSwKxW0tPNE/vDPV/D3FfVAT4PCM=;
-	b=xTC8t1sDijU/3RkMC2+1/ZOX2M+hg+iubxe4wAr2HaEZLBvh3jgq2MrRvCZd6OCBmGVb
-	 UPwKcYlayJ8Ja6DqAiYsbvEbA5H1n02YOP6IOhc/q0AVS+R9pn2jbFD/BSletsGTLvO7/
-	 586hc0EObtuJHLGGXhEfBPJ0zmrinNsxWwL0Z7F2QDwYC9rw0YnX1GnetQEawM9v0ojWp
-	 s4bH/qART5J3HdqtmmOeq4ib4DD9K8y2WxcUqrRqWWwQy+7Gg3R+bT2JBDThg68uXOm3F
-	 TSq03cUAtGJ45wUhApwfB56t8GksMJVRuxh802sydU6ng9KySAWHkdZSdVGk5t3h6NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388032;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lRLRHlQOCt+iVeUUKYClIflC1I71YSmeHgKvPljRnEQ=;
+	b=T9lkykAjaW06nTcC1Ky0uO3OJdr+A3MNINEy6892loGdahOMb24DnCdw1KbLFAws4XMu
+	 5E6BUxr5Nj9OKLvP6gmgofwDWpgbpHHbIHRFX0gwKNj2MBoJkdYT1Rf+6L7D69PtfiHj5
+	 ZuQc3kQR5rVfoJhM69idkcWTs6nlLtoDXVdtnzL99e9RyuA9efE/R52GnAY6blGSyZ+uR
+	 rXc2jcJr9B3bdfO8rBbZgKJSGZTVE7/U5jKEDFJoC4r5nrjnSyAyrd3VD8l6FMgOaQLjC
+	 4vv0wQ9D0xxa7ncCIj1DXUDgxmqx4xImQgvGZllmg3qZ+6tUnC0P8kDJZhYh/oraHlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTAJ73Jo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e/YWQwIJ";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C18606A31A;
-	Sun, 27 Dec 2026 15:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB11606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 16:13:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB11606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTAJ73Jo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A473C1F000D9;
-	Sun, 27 Dec 2026 15:59:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798387148;
-	bh=5N3yGavHklG2FX2JSwKxW0tPNE/vDPV/D3FfVAT4PCM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FTAJ73Jo4BBtUnneKeuvoXh3ed6Vd2PjVThVKmILPI+NPMgJp1YwpQj/e+pdsvbKs
-	 7NXK4oElW6UcOQRartUfUpqPT+Aonx2G432UyRbn+s29OAlfztzbweg+VONS0VaXrK
-	 2o6iqAmuIjqRJPz3VIclA9f+59dQBHdgB9SoeN+cdQRD3FPUULMy+3I0AWjVvwe1UA
-	 NE6oimLhJmyGnunADzh4P52+Fly8BueGOUWq8R5u3OsYW7IWo/HiAAGY/i1nzCda5L
-	 I+9T/70j88lXeMcsjAElFCsHDl4OmuMWB5yBbq0E3jaWDSWd4Fw+mDL1GVUl6kYTaU
-	 jrbTnQ51gEpcg==
-Subject: Re: [PATCH net v2] xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after
- trimming skb
-From: netdev-bot+sashiko@kernel.org
-To: pointerliu@126.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, ipsec@lists.linux.dev,
- netdev@vger.kernel.org
-Date: Sun, 27 Dec 2026 15:59:07 +0000
-Message-ID: <179838714720.179043.13824931848088259788@kernel.org>
-In-Reply-To: <20261223154912.1027400-1-pointerliu@126.com>
-References: <20261223154912.1027400-1-pointerliu@126.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e/YWQwIJ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so38080685e9.3
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 08:13:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798388029; x=1798992829; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lRLRHlQOCt+iVeUUKYClIflC1I71YSmeHgKvPljRnEQ=;
+        b=e/YWQwIJruY94cO74asezzAGE//6Rz7FPi/a1WivZWeLTUymFkH2o28wBvFoDwR6dz
+         RxlpgmgEEAjBhLWQLr4kgESzsrA7Mu+9JY29HZlmZf6VaXuHW9bPGBmiKCZbQG9JNhDZ
+         vRQ/kt/BAnOWH4wBUw9VbgZ7bf4V6lMFtCPU/nTE0McyAapvmmj7KHaJ44qoJkqyp0hW
+         vHyag3ZpO2K2mLmzVYKXISTYsiBPA6efxH+KT7lswW9bDNHW1yUQM+1sOYvpjHecJRy1
+         R4dro6MpSg25r+y5HmnBRuOGaqYh39nKEImpBYa6fuedKXdh49zYpz51Dc716gdQNg32
+         07LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798388029; x=1798992829;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lRLRHlQOCt+iVeUUKYClIflC1I71YSmeHgKvPljRnEQ=;
+        b=pRza4y1Ek6ClPy/Zz/1Ir4rOAyaF1zyec7CfWPZbtXtZtxsClXkkR1+2d7mpbSb1r2
+         PK0oUo8IVIayYru8V+bPmihDyQPDnOYiYiM/mb/tfXn35d88nZxPoEwLPMtGfHCwvKLi
+         TMLKo8tqvz/iZQGbxMCluxLkko+jOGkAnPsCo9Nx8DmascEvtQY1IqpVzcCa6xf2P9oL
+         Oe7ZSFmRnm+9HFE7PIBiJVzv8QKx4jX6vknksTiSw5NWwXKxsA4PZsc0/PGcPk3Gwpue
+         W5p572vos7E6+pGhOk62nKzr83nr+/ylXICunRbpD733PcnEa+TBKMUnwuwhQQHBGXIr
+         wzYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJK0xgNFTvrdii16yn68ekjOGIZmot5g8Zuc4lrITN5nNZvOOGLCS+PMYzmHyS3xslFeL2DP8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOBef1dvArT0+iWi5mZNKEpew4NZk9pUounX3EsH4+etmMl5jY
+	pQwDGXVoid78MDXZs3cNOdVLrQYO2/s5VQvLoLQy8XwXbGZv5VVaQrMQ
+X-Gm-Gg: AZFdTZeeBuRqW8y09+PuVQ1jMVSTUOf2FJPS9MZivgbVt5R06M51JdlbDp5pSs0RaVo
+	jKY9KIX3dEmwPuq+ec+69+p/Db3DyoMVa3hIg+t+k3fK9EeDzuxJT8+gy3lnzCvNc9yYQKDY6vv
+	9DUxrA12bPbkTRf8FF6xpcO6zQ4qc6D93O61Ofv17WNUhzZXyxudVgYKnoaOgNB9v/1EKgJGsLI
+	58yPSA1a6/OGR/y1kQCzKUmqFkgOhVlp4WUzdf8UlH7VoF81CHgi0h4/vncYICKZHeerr3tXqtw
+	DnYUgs7eKDseqiM+p3R1XVvHCrhm7kvGmbekYfWOAiaGgoxgSknqYWENjs9TqYfVNRBUCCe63U2
+	WqSSWGOEe4O0KGk+nxxBJgb9jna2hXyoA2di2XmvgzLos8xq2iN3Yu1HcEEjnyR3KZ0wdIY1AeB
+	HhVJ7m4ngyOn6Z5MLcmdVkMWBQ2XHPtCfqQwThNXsgwda/hZqOPCg30+r9WJk6VY8Gc3Qa7E0a0
+	C5wKHE0xJSb19dm/4G/S2hOx/kQMNpaRw7ArIkCEqH2vk1jrn6lmh6rXjlj19WGFSvFXxq1Hn2R
+	Mm2gklchinbts97gelieocZO6BTWD6dgWzz/8fAHp0Cg2clqaj+BIr/UWLLjuPl0iYYWtu89qXq
+	EJgeXDZ7mrjY=
+X-Received: by 2002:a05:600c:5704:b0:4bd:8348:62b1 with SMTP id 5b1f17b1804b1-4bdcf8aa300mr207532365e9.13.1798388029318;
+        Sun, 27 Dec 2026 08:13:49 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm209230835e9.0.2026.12.27.08.13.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 08:13:49 -0800 (PST)
+Date: Sun, 27 Dec 2026 16:13:48 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Austin Schuh <austin.linux@gmail.com>
+Cc: Xin Long <lucien.xin@gmail.com>, Marcelo Ricardo Leitner
+ <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de
+ Bruijn <willemb@google.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] sctp: take the RCU read lock in
+ sctp_bind_addr_state()
+Message-ID: <20261227161348.670a663e@pumpkin>
+In-Reply-To: <20261226235438.466890-1-austin.linux@gmail.com>
+References: <20261226235438.466890-1-austin.linux@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,185 +104,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sat, 26 Dec 2026 15:54:38 -0800
+Austin Schuh <austin.linux@gmail.com> wrote:
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+> With CONFIG_PROVE_RCU_LIST, an ABORT that arrives while the application
+> is using the socket can trigger this warning:
+> 
+>   WARNING: suspicious RCU usage
+>   net/sctp/bind_addr.c:419 RCU-list traversed in non-reader section!!
+>   1 lock held:
+>    #0: (sk_lock-AF_INET){+.+.}-{0:0}, at: sctp_setsockopt
+>   Call Trace:
+>    sctp_bind_addr_state
+>    sctp_sf_do_9_1_abort
+>    sctp_do_sm
+>    sctp_assoc_bh_rcv
+>    sctp_backlog_rcv
+>    __release_sock
+>    release_sock
+>    sctp_setsockopt
+> 
+> sctp_bind_addr_state() used to take the RCU read lock itself.  That was
+> removed because its callers were thought to always hold it, as the
+> packet receive path does.  But if the application owns the socket when a
+> packet arrives, the packet goes on the socket backlog.  release_sock()
+> processes it later, without the RCU read lock.
+> 
+> We found no way for this to cause more than the warning.  The backlog
+> runs with the socket lock held, and addresses are only removed from an
+> association's list under that lock.
+> 
+> Take the RCU read lock in sctp_bind_addr_state() again, as
+> sctp_bind_addr_match() and sctp_bind_addr_conflict() do.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Performance-wise it would be better to take the RCU lock in this path
+to avoid the cost of the extra atomic? inc/dec in the much more common
+paths.
 
-- [Medium] xfrm: ipcomp_post_acomp() skips skb_zcopy_clear() after
-  trimming skb
+David
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same
-  SKBFL_MANAGED_FRAG_REFS page leak exists in IPTFS output aggregation.
-- [Low] This problem wasn't introduced by this patch, but
-  ipcomp_input_done2() in net/xfrm/xfrm_ipcomp.c (line 108) checks the…
-
---
-
-xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after trimming skb
-
-This commit clears SKBFL_MANAGED_FRAG_REFS in ipcomp_post_acomp() once the
-original fragments have been trimmed. Without this, skb_release_data() skips
-the unref of the newly attached compression output pages and leaks them.
-
-> diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-> index c2cc88c8c360f..3ebd6aacb4c79 100644
-> --- a/net/xfrm/xfrm_ipcomp.c
-> +++ b/net/xfrm/xfrm_ipcomp.c
-> @@ -63,6 +63,7 @@ static int ipcomp_post_acomp(struct sk_buff *skb, int err, int hlen)
->  	dlen = req->dlen;
+> 
+> Found by the tests of our userspace SCTP message bridge application, on
+> a kernel with lockdep.  A small program that aborts associations while
+> other threads call setsockopt() on them triggers the warning on net/main
+> in every 20-second run, and in none with this patch.
+> 
+> Fixes: 3cab2afb149c ("sctp: remove rcu_read_lock from sctp_bind_addr_state")
+> Signed-off-by: Austin Schuh <austin.linux@gmail.com>
+> ---
+> The fix and this message were written by an LLM coding agent (Claude)
+> working with me.  I reviewed them before posting.
+> 
+> Tested on net/main in a virtme-ng VM with KASAN, lockdep and kmemleak:
+> the reproducer above, sctp_ifwdtsn.sh, sctp_vrf.sh, lksctp-tools
+> func_tests (v4 and v6) and the bridge's own tests pass without reports.
+> 
+>  net/sctp/bind_addr.c | 13 +++++++++----
+>  1 file changed, 9 insertions(+), 4 deletions(-)
+> 
+> diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
+> index 31737f144c7f..0b20dac2df1e 100644
+> --- a/net/sctp/bind_addr.c
+> +++ b/net/sctp/bind_addr.c
+> @@ -411,19 +411,24 @@ int sctp_bind_addr_state(const struct sctp_bind_addr *bp,
+>  {
+>  	struct sctp_sockaddr_entry *laddr;
+>  	struct sctp_af *af;
+> +	int state = -1;
 >  
->  	pskb_trim_unique(skb, 0);
-> +	skb_shinfo(skb)->flags &= ~SKBFL_MANAGED_FRAG_REFS;
-
-[Severity: Medium]
-This stops the page leak, but should ipcomp_post_acomp() drop all of the
-zerocopy state here rather than only SKBFL_MANAGED_FRAG_REFS?
-
-After pskb_trim_unique(skb, 0) none of the original fragments remain,
-and frags[] is refilled only with private pages from dsg. The ubuf_info
-in destructor_arg stays attached though, along with
-SKBFL_ZEROCOPY_ENABLE, SKBFL_SHARED_FRAG and, where set,
-SKBFL_PURE_ZEROCOPY and SKBFL_DONT_ORPHAN. ___pskb_trim() does not clear
-any of these, so it is up to the caller.
-
-The leftover state predates this patch and doesn't look like it can leak
-or corrupt memory, but it has some visible effects.
-
-When the compressed skb is freed, skb_release_data() calls
-skb_zcopy_clear(skb, true), so data that was not sent from the user
-pages is reported as a zerocopy success. io_tx_ubuf_complete() then sets
-nd->zc_used instead of nd->zc_copied, and IORING_NOTIF_USAGE_ZC_COPIED
-is never reported. MSG_ZEROCOPY senders similarly miss
-SO_EE_CODE_ZEROCOPY_COPIED.
-
-This also differs from the skb->len > PAGE_SIZE path in
-ipcomp_setup_req(), where linearizing goes through __pskb_pull_tail()
-and ends up in skb_zcopy_clear(skb, false).
-
-The user buffers also stay pinned until TX completion even though
-nothing in the skb refers to them any more.
-
-Finally, the stale flags cause needless copies of the private pages.
-skb_orphan_frags_rx() in deliver_skb() and dev_queue_xmit_nit() will
-call skb_copy_ubufs(), and skb_checksum_help() will call
-__skb_linearize() because of SKBFL_SHARED_FRAG.
-
-Would it work to replace the open-coded flag clear with this?
-
-	skb_zcopy_clear(skb, false);
-
-That completes the uarg as copied and clears SKBFL_ALL_ZEROCOPY, which
-includes SKBFL_MANAGED_FRAG_REFS. It would need to stay after the trim,
-since skb_frag_unref() relies on the managed flag to avoid dropping
-references the skb does not own.
-
-skb_zcopy_clear() does nothing when there is no uarg, so
-SKBFL_SHARED_FRAG on MSG_SPLICE_PAGES or sendfile() skbs would still be
-left set. Should that flag be cleared explicitly here as well?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the same kind of SKBFL_MANAGED_FRAG_REFS page leak happen in IPTFS output
-aggregation?
-
-In net/xfrm/xfrm_iptfs.c, iptfs_output_queued() only checks the destination
-skb for a frag_list and for being cloned or shared:
-
-	if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
-		share_ok = false;
-
-The skb_zcopy() test is applied to the source skb2 only, so a head skb with
-managed frags can still become the aggregation target.
-
-If the first dequeued packet is an io_uring SEND_ZC fixed-buffer skb with
-SKBFL_MANAGED_FRAG_REFS set, iptfs_consume_frags() then adds frags that own
-their page references to an array whose existing entries do not:
-
-net/xfrm/xfrm_iptfs.c:iptfs_consume_frags() {
-	...
-		iptfs_skb_head_to_frag(from, &toi->frags[toi->nr_frags]);
-		skb_frag_ref(to, toi->nr_frags++);
-	...
-	memcpy(&toi->frags[toi->nr_frags], fromi->frags,
-	       sizeof(fromi->frags[0]) * fromi->nr_frags);
-	...
-}
-
-There is no skb_zcopy_downgrade_managed(to) call before this.
-
-It looks like the appended page references can then leak in two ways.
-
-If the skb is freed while still managed, skb_release_data() skips the unref
-of every frag:
-
-		bool skip_unref = shinfo->flags & SKBFL_MANAGED_FRAG_REFS;
-
-		skb_zcopy_clear(skb, true);
-		if (skip_unref)
-			goto free_head;
-
-If esp6_output_head() or pskb_expand_head() downgrades the skb first,
-__skb_zcopy_downgrade_managed() takes another reference on every frag,
-including the appended ones that already own one:
-
-	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
-		skb_frag_ref(skb, i);
-
-Only one reference per frag is dropped later.
-
-This looks reachable with IPv6 UDP SEND_ZC over an IPTFS SA, since
-__ip6_append_data() enables msg_ubuf zerocopy when the device has
-NETIF_F_SG and csummode is CHECKSUM_PARTIAL. The socket would also need
-UDP_NO_CHECK6_TX, so that iptfs_first_skb() skips skb_checksum_help() and
-the managed frags are kept.
-
-The packet must also fit in the IPTFS mtu, and the next queued packet must
-fit in the remaining space and pass the share_ok checks. This comes from
-reading the code and has not been reproduced.
-
-Would a separate patch make sense here, either calling
-skb_zcopy_downgrade_managed() on the destination before appending frags, or
-clearing share_ok when the destination skb is zerocopy?
-
->  	__skb_put(skb, hlen);
+>  	af = sctp_get_af_specific(addr->sa.sa_family);
+>  	if (unlikely(!af))
+> -		return -1;
+> +		return state;
 >  
->  	/* Only update truesize on input. */
+> +	rcu_read_lock();
+>  	list_for_each_entry_rcu(laddr, &bp->address_list, list) {
+>  		if (!laddr->valid)
+>  			continue;
+> -		if (af->cmp_addr(&laddr->a, addr))
+> -			return laddr->state;
+> +		if (af->cmp_addr(&laddr->a, addr)) {
+> +			state = laddr->state;
+> +			break;
+> +		}
+>  	}
+> +	rcu_read_unlock();
+>  
+> -	return -1;
+> +	return state;
+>  }
+>  
+>  /* Find the first address in the bind address list that is not present in
+> 
+> base-commit: d1073e098336e9e00a8621ca7b39ea029e87bc31
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but is the sizeof operand correct
-in ipcomp_input_done2(), which calls ipcomp_post_acomp() on the input path?
-
-net/xfrm/xfrm_ipcomp.c:ipcomp_input_done2() {
-	...
-	return ipcomp_post_acomp(skb, err, 0) ?:
-	       skb->len < (plen + sizeof(ip_comp_hdr)) ? -EINVAL :
-	       ipch->nexthdr;
-}
-
-Without the struct keyword, ip_comp_hdr resolves to the inline accessor
-function in include/net/ipcomp.h rather than the 4-byte header struct. GNU C
-evaluates sizeof on a function as 1, so the threshold becomes plen + 1
-instead of plen + 4.
-
-An inbound IPComp packet whose payload decompresses to between plen + 1 and
-plen + 3 bytes would then be accepted instead of rejected with -EINVAL.
-
-Before eb2953d26971 ("xfrm: ipcomp: Use crypto_acomp interface") the check
-used the struct:
-
-	if (dlen < (plen + sizeof(struct ip_comp_hdr)))
-		return -EINVAL;
-
-Should this be sizeof(*ipch) or sizeof(struct ip_comp_hdr)?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223154912.1027400-1-pointerliu%40126.com
