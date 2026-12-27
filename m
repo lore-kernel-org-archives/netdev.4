@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356889;
-	b=ZRBJKWjQv2CV/JqZh51pRpUa2xs4kYiR9wU0LVnw75mj9EvQ4yW96RsT3RqQJ0pjV0Qc
-	 VToJ/5Cg4fKoYa8cSslou2AiKlIRBHzxEcUku2LMS8jpXw2OgdT140ryxMgzxGMZoYnY5
-	 ObYy0SWoGMRolmuMX20Fm0/wwZH96gpp9OUN+FFD7rkJWe9y3aOzbe7Bq7UzkCZPSKA3+
-	 7XAhJyeDMyUIq8s7b6Sx6JjpcG7/aHkVDgN3qxuigKeQ0E2ffsGwp6UAVc3/YHUNadN/m
-	 5HqdpQJCedNH9ryduXzzU8hHtlbNwmbv0h/no2+ddW3t3vpFqOQ8nB9b/1npJd9s+uQ==
+	t=1798357247;
+	b=Ujs5MwRRRgdrXW6+FyOo+oYofjxbiyN0sO3kWJ5bKWrVMf7xs8YYR8oBpdl4jxnbQdAB
+	 oPc3b6aRp+sf4qBe99/NOA6NCPRgxJUg0Np4ZiHbAeErLQ/Yy7tg0ufGn0bd/5jlKe60r
+	 GAiW2v5jJ7klluSEs9vkWz/7fNmHN1D73c2eP7DFkeuC/6cd+eTPCRuIfiPyIRg1JrEZt
+	 sm82jQ13wPPOG0FDER7FvfwPBfM+y5CbkbxnulORx9qmft6AT5dap7lz4odoKxbhBw0qn
+	 jVaDJcjvaQDF5DUmMXd+IwlyCusrLS7VaSGBSD056RbkU5/ocaNYJhNAMXxEoVAnE3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798357247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=sjCLrayaVQoygHcDM7wWPseUmT9InFtR5IoNGTXSTefyRATfzXJf52PwzezZxqt+0pCl
-	 Ge2QeNb+ajXzJ0Eg5m4es1CvEGRJ/mNBpjIEcCJeXMRxM6yGU9ss6q38O4y1hZNlpTYwy
-	 Vfy1/zUbwHLx3+586gDChEiz3rZoEwLKoafQzGqiqBRizGWINAWp8yfh6ovUXvhQUIaaH
-	 YLrHFCE5MhDf0SGpM74OP3nO9sab4+R3143kbAURHrf3WSDmjB+0/e7AKKQJi+Mv7tfGK
-	 jxa6yIqGG9nKXjbNjz380tNNFUcAwz9VE61SMzplCdd6718nFJ/PBZIXnka+KEKZgWA==
+	b=QPrNXaTTnrgSYUtpVwOcM6YzZ0gnLZ7tFbsfsfS2VWyunSgPIY30CF79FhuJlVmUzzb1
+	 jnZRs457yU/wjyQN3zsR93dr3dvakQWY4MPBjdkyN83UmezJMKhvjC75i5Zwrz3Ug/JI3
+	 HrZeUwpWAm0EcXXzTYWxPiXiibcayBS8cqdccWHH/AiZaMEH3xpyh0ueVu6H5ig+CbR0A
+	 EpMd4VkO20eDPKTJGJb20PWNi2yDcCUBAIza9zafEELwfdMFk1kSKM3x8c5Pewizz6nFd
+	 yKQcrVLmmG1JwXomGNS0Q0C7nPQLRdbnBY8g6CT0ruKPIby272WDjN9kPLRIYczRxIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhZR6hC3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAoap4Fo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D614606A31F;
-	Sun, 27 Dec 2026 07:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31008606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhZR6hC3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4552C1F000DA;
-	Sun, 27 Dec 2026 07:34:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAoap4Fo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502831F000D9;
+	Sun, 27 Dec 2026 07:40:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798356888;
+	s=k20260515; t=1798357246;
 	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VhZR6hC30h3nKni7Dn7qbbVMKfoamGlWgUBrSLxDiKIOhd8/BvOGJsUWTj7p63e0L
-	 gJIowZ9+kmHbMgvq5y3r4Tb9a34BBTkWgJY00Tisd5CnakQcYCRNiHd46+ONq3reT3
-	 W0JjFiTLIgJBI0p006Sc11B8vCpJOeMOwwci9nuSV1gAEA+EY1J4y0qZUvmMNkhekX
-	 cVuTw163SM9sFNJzc4ZqXtq6XVCJE3db1Ymn0OnQ6jLt5Ttt0Z7QHjjR2fzZOk2eVw
-	 1R/f1u7Ue6dqeLNVHjOdFFrkugBBH7+/5dzqgb9wx0sYduPZL6dribbrTXbxIHoF+E
-	 5XIJdsrKulDHA==
+	b=eAoap4Fo0pWb5Xr/mSPko2ydv7Kyu4ViZRSTVox6e+HRhyOM7kWqxyCE/6NxWdY/m
+	 cHvmrMF2QYz4YrbhMxJShSOCbN581bAjTNjV8vpcze7xymm/Pi/ZYpg2hnQwLHJRJ4
+	 krZmXMi3fOg9c2iGx2nuLZNuQw6aXpQEaxDO/dRbqO8TxdlCFtV87+kVN3IuCZ4ek9
+	 eiytxSarpdB1IGDGSmbcexCxYJ1hIhw6dzCWmgkF5xzG3e2WbP5UwiasfaOgrT2qxa
+	 ij0MvDOgQONq7qor2GB14PfZdL+RTQs8LISERRoMXKcSvGN8GrFkdfxU0yf/UtjzYv
+	 5Y8g3XNI1vGDw==
 From: netdev-bot+sinfo@kernel.org
 To: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+Cc: netdev@vger.kernel.org, linux-net-drivers@amd.com,
+ Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>
 Subject: 
- Re: [PATCH net] net/mlx5: Serialize final devcom component put with lookup
-Date: Sun, 27 Dec 2026 07:34:47 +0000
-Message-ID: <179835688785.3287.13287057136712182836@kernel.org>
-In-Reply-To: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
-References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+ Re: [PATCH net] sfc: initialize neighbour binders before publishing them
+Date: Sun, 27 Dec 2026 07:40:45 +0000
+Message-ID: <179835724585.3287.13339501651024304278@kernel.org>
+In-Reply-To: <20261227.bug5.30d2ff37f967a2b3@jaeyeong.cc>
+References: <20261227.bug5.30d2ff37f967a2b3@jaeyeong.cc>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
