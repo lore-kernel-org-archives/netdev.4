@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798358245;
-	b=tuiiqFAUzyscwbOTqjn/xHXl7wSJePi/qSHCaigG2JUTemoklTD4k0a9I0yuOpISPxKs
-	 hSzC3JqZdoevxvwc+Z0dGmsx97P6xwFHOgy8uwSYCU1PGrXT6gWTp16jxRL0d5VNc74ZA
-	 WnQmxy3gQfLKAY7PxeZfYRq+UDD8GCDks/KPrl2bJz7q43OTTE/5D1jkAS0fo99HyvMEE
-	 k/Db0Aa8Sq+ncyN5C8fRbsnDfWO6aDV0QTN1tAsFUdS3GnQH2K/DUjPpGLWh01CPSwJXi
-	 V01K7iLKpO23HZhaBRIGGsLgIHZ7Q0+4v73OjqafnRVmc1zbNZeenBVWNIyFw6/8BlQ==
+	t=1798358246;
+	b=N9DfbeAwg3OfLpTU5ssK/BW2/FmhO4oZTcfEPhA7telLOKrXaB6Y2dMaE0of9qj0/aPz
+	 zmrEZbzbuLc0pJw+T/hwOaucQQvkFbKOO5LZeX3cLY6n6daT53N12KSGnkGcY3L7L+vF5
+	 AzRf7Dy+vUYIJP9oTI4C9o9Xgs+9zRskQpHZ4tCtK64EmjR6UG3Xv2dFkl35t7StRk7Mt
+	 TGpVcRVFgiFcRrXqLkDoA3Ytf/Vi90RkMPDCSiizMGwular0qF1aoJdh+CVe5ox9EUxV2
+	 w/RiFMa7CoO4V/L44S2ZZXy0AkrZerKYnD1cSDqOMabLmKKd3Y5bfgiXapOkCXiBoLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798358245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798358246;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1fxE9lRFxMsP28gLrJDpQr5E2kGuc4o7r5vQD48eRlU=;
-	b=TwlATDERVSo97eCmkXmuwuIAUiwMUMAmRou1i8XCMyVghw/9vXifgqLLOVUrEhq0EChK
-	 KWSAJfaLzgaXDxLKUokYlP1C4MleUtnhL1EdRynq0gFtBVa8sTZiQ50y50gbDfMWSs2kw
-	 hSVRw9KXM/JlAMXmpH2/9/7uoiu0z7ErrncX4mExKBvW5KTIH7b0VSUQrZWZ9PPHUGbFK
-	 ZxmERZ/Rlpz9ymgM8nQ4iUBjVttFZ6Zw/Ux+uYYRAVR9lWc3M+6PHHFNHF3ROhBvF7z6X
-	 1x2s2iTw9K9VJF2p8FC01VozqN92lTGCIeYZS4LIytlLAPnCHdT+eTT1vN36LlNBQTA==
+	bh=x3SIJrQ9BVKoI8tx5OIpTczKpP/I1IgZ8mXmC0B75VU=;
+	b=E8fIzT+kU73iRkze81AXtT2+c5TH+lVh8RzgjHhH2SErzSi8j33jLxrwliPWXDLxX36a
+	 uop8dlF5fZ6aZgi0Wu35y0WaSFoQRmZ3KpUFHO902SkJl+xj+jbd0o4qNJ3REL2VUGokv
+	 0GaJhhZA0gI7nD0jeU4hwXZ+Gw+lHO2jXJp5FcLY5XNVcRvnXnaeYP0RqDcpFAejEpJ0P
+	 F+abDj6eYnqorrPvtPximCKATdLwf3//PiiBrOo9J9OrdLBdiaP8kScGmlIy6LOfnFtcW
+	 E5aF0pf42Teqg2nF0MDOT+/qdJHvYLhOq5ErcPsaNVhiyYbEyOvx7UtWj5hx8SYEXoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oNK/5l0g";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9flMRY5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70968606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42072606A324
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNK/5l0g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 619BF1F000DA;
-	Sun, 27 Dec 2026 07:57:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9flMRY5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4B61F000D9;
+	Sun, 27 Dec 2026 07:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798358245;
-	bh=1fxE9lRFxMsP28gLrJDpQr5E2kGuc4o7r5vQD48eRlU=;
+	s=k20260515; t=1798358246;
+	bh=x3SIJrQ9BVKoI8tx5OIpTczKpP/I1IgZ8mXmC0B75VU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oNK/5l0gqWhbgncRTY3gOapcUhDcghfT1fW+wHr1TGPCpmXnX4q1qJG+EV2+ljo7C
-	 Hinr4VBB2N3XP3WXZq/p6Orek6Cq26Hq4F2E2XbzKk2p41g6JpHRnugY7blG+EA3wN
-	 IrPERygdLN+xIlPGJSPTAYyTE2D6+TLn3Ef7wS+BYoxgs4DpPe5OeISuaGC/K5Q+Yb
-	 TKJr7cY+aH17+kudZuHJxovmudUnQEzJXcP5bFv/cKaALFsJVUujCh4pG7L1riCc4f
-	 GJDwQRdjeilehf4xUwDGkcNyHlMaA5v7xp4N8L6h2C4Cov0v0e+NtiDb4ZLxB8eNPU
-	 uQgWHcwJ5qJBQ==
-Subject:
- Re: [PATCH net v3 1/2] net: bound IPv6 checksum extension-header walks
+	b=Y9flMRY56+2+2f+wW3xg+zs5pGBEZS9aRjTAHSgUAp1l/6egFJlQ7ijhMniUdauRO
+	 /K0qnLfV42xBAF964TqvDw3lrX+NSgtpPfZ+G8JbooQ4VGqHah5pbVaV9gfho+PdFB
+	 JQWuGu/9vAID/1p3r8HiGs6bApDY4kZmPE75An9FLQSZlQ4EK0AynTAZJ2W7PHU1L0
+	 S4QSeWaFdJPOBJlBgKmg1avAUigq+djxGzsB5/7seAAw5d2ndG4DSsiIo+KHjX68Ek
+	 tQ8TqRrSynk+FbATBVT0OMYJi2AP4+nKisA4aZfXT75HFF7QIIpnxQ/E6PKpD4X7Aw
+	 S55PR3rgvUEWw==
+Subject: Re: [PATCH net v3 2/2] net: test IPv6 checksum extension-header limit
 From: netdev-bot+sashiko@kernel.org
 To: shawnq1@163.com
 Cc: netdev@vger.kernel.org, chunjie.zhu@citrix.com, luoxuanqiang@kylinos.cn,
  xen-devel@lists.xenproject.org, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Date: Sun, 27 Dec 2026 07:57:23 +0000
-Message-ID: <179835824390.179043.6430140106524161429@kernel.org>
-In-Reply-To: <20261223070357.728128-1-shawnq1@163.com>
-References: <20261223070357.728128-1-shawnq1@163.com>
-X-sashiko-severity: Low
+Date: Sun, 27 Dec 2026 07:57:25 +0000
+Message-ID: <179835824515.179043.15174801624743744289@kernel.org>
+In-Reply-To: <20261223070411.728165-1-shawnq1@163.com>
+References: <20261223070411.728165-1-shawnq1@163.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,130 +63,170 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-- [Low] The commit message presents the change to
-  skb_checksum_setup_ipv6() (net/core/skbuff.c) as avoiding wasted pull…
-- [Low] skb_checksum_setup_ipv6() (net/core/skbuff.c) checks the new
-  limit after the switch has already processed the current header.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message says the test verifies that "a long
+  nonlinear chain is rejected without walking the entire packet".
+- [Low] The submission notes say "UML net_core KUnit passed all 22 tests,
+  including the two new cases", but a full run of the net_core suite in…
+- [Low] The commit message has no blank line between the last sentence of
+  the body ("chain is rejected without walking the entire packet.") and…
+- [Low] The helper net_test_ipv6_checksum_skb(), both new tests and their
+  KUNIT_CASE entries in net/core/net_test.c are compiled only under…
 
 --
 
-net: bound IPv6 checksum extension-header walks
+net: test IPv6 checksum extension-header limit
 
-This commit adds an extension header counter to skb_checksum_setup_ipv6()
-and stops the walk once IP6_MAX_EXT_HDRS_CNT is exceeded. Chains that have
-not reached a transport header by then are rejected through the existing
--EPROTO path.
+This commit adds two KUnit cases to net/core/net_test.c for the IPv6
+extension-header limit in skb_checksum_setup(). They cover a chain at the
+limit, a chain one header over it, and a long nonlinear chain.
 
-> skb_checksum_setup_ipv6() follows extension headers until it finds a
-> transport header, but does not apply the IPv6 extension-header count limit.
-> Xen netback invokes this helper for guest TX checksum requests before the
-> receive-side parser runs. A long nonlinear chain can therefore cause repeated
-> pull-tail work before the request is rejected elsewhere.
+> Add KUnit coverage for the IPv6 extension-header limit in
+> skb_checksum_setup(). Verify that a chain at the configured limit succeeds,
+> a chain one header over the limit returns -EPROTO, and a long nonlinear
+> chain is rejected without walking the entire packet.
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
 [Severity: Low]
-Is it accurate that these packets are always "rejected elsewhere"?
+This isn't a bug in the code, but could a blank line be added before the
+Signed-off-by line in the commit message? It directly follows the last
+sentence of the body, so git's trailer parsing treats it as part of that
+paragraph and does not recognize it as a trailer.
 
-Before this patch, a CHECKSUM_PARTIAL or GSO IPv6 packet with 13 or more
-extension headers followed by a valid TCP or UDP header could pass
-skb_checksum_setup_ipv6() in net/core/skbuff.c. In
-drivers/net/xen-netback/netback.c, xenvif_tx_submit() then handed it to
-netif_receive_skb(), and it could be bridged or routed.
+> ---
+> Tested: UML net_core KUnit passed all 22 tests, including the two new cases.
 
-The forwarding path does not appear to reject such a chain. The only
-extension header walk in ip6_forward() is in ip6_forward_proxy_check(), which
-depends on proxy_ndp and does not drop over-limit chains.
+[Severity: Low]
+Which base was this result taken from? A full run of the net_core suite in
+this tree doesn't seem able to give a total of 22.
 
-With this patch the helper returns -EPROTO, and the packet is freed in the
-driver:
+net_test_cases[] in net/core/net_test.c has at most 12 top-level cases. With
+IPv6 enabled, which the two new cases need, it expands to at least 33 leaf
+tests:
 
-drivers/net/xen-netback/netback.c:xenvif_tx_submit() {
-    ...
-		if (checksum_setup(queue, skb)) {
-			netdev_dbg(queue->vif->dev,
-				   "Can't setup checksum in net_tx_action\n");
-    ...
-			kfree_skb(skb);
-			continue;
-		}
-    ...
-}
+    gso_test_func parameters                 26
+    ip_tunnel_flags_test_run parameters       3
+    alloc_skb_with_frags_test_tail            1
+    netmem_ref_test_page                      1
+    new IPv6 cases                            2
 
-The changelog also mentions only xen-netback. handle_incoming_queue() in
-drivers/net/xen-netfront.c uses the same helper and gains the same drop,
-counted in rx_errors:
+11 of the GSO parameters came from commit 7d02a2b23764 ("net: test the skb
+layouts skb_segment() refuses"). Without them the minimum would be 22, so
+perhaps the run was on a base that lacks that commit?
 
-drivers/net/xen-netfront.c:handle_incoming_queue() {
-    ...
-		if (checksum_setup(queue->info->netdev, skb)) {
-			kfree_skb(skb);
-			packets_dropped++;
-			queue->info->netdev->stats.rx_errors++;
-			continue;
-		}
-    ...
-}
+Could the suite be re-run on the submitted base and that total reported, or
+the tested base be stated?
 
-Could the commit message say that packets which were previously forwarded are
-now dropped, and that xen-netfront is affected as well?
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index 80b41a2b6d7f8..107abc4c67a51 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
+> @@ -4,9 +4,124 @@
+>  
+>  /* GSO */
+>  
+> +#include <linux/ipv6.h>
+>  #include <linux/skbuff.h>
+> +#include <linux/udp.h>
+> +#include <linux/vmalloc.h>
+> +#include <net/ipv6.h>
+>  #include <net/gso.h>
+>  
+> +#if IS_ENABLED(CONFIG_IPV6)
+> +#define NET_TEST_IPV6_EXT_HDR_LEN 8
 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 5562950060c80..bbbd7e61712cc 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
+[Severity: Low]
+Is this CONFIG_IPV6 guard needed? It covers net_test_ipv6_checksum_skb() and
+both new tests, and the KUNIT_CASE() entries in net_test_cases[] have the
+same guard.
+
+The code under test, skb_checksum_setup_ipv6() in net/core/skbuff.c, is built
+unconditionally and is reached for ETH_P_IPV6 packets through
+skb_checksum_setup():
+
+	case htons(ETH_P_IPV6):
+		err = skb_checksum_setup_ipv6(skb, recalculate);
+		break;
+
+With CONFIG_IPV6=n the header walk and its limit are still present, but the
+tests are silently compiled out.
+
+NEXTHDR_DEST and IP6_MAX_EXT_HDRS_CNT are defined in include/net/ipv6.h
+outside any CONFIG_IPV6 conditional, so could the guard be dropped? This is
+from reading the source only, a CONFIG_IPV6=n build without the guard was not
+tried.
 
 [ ... ]
 
-> @@ -6476,6 +6477,8 @@ static int skb_checksum_setup_ipv6(struct sk_buff *skb, bool recalculate)
->  			done = true;
->  			break;
->  		}
-> +		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-> +			break;
+> +static void skb_checksum_setup_ipv6_long_nonlinear_test(struct kunit *test)
+> +{
+> +	const unsigned int nr_ext = 8184;
+> +	unsigned int len;
+> +	struct sk_buff *skb;
+> +
+> +	len = sizeof(struct ipv6hdr) + nr_ext * NET_TEST_IPV6_EXT_HDR_LEN +
+> +	      sizeof(struct udphdr);
+> +	skb = net_test_ipv6_checksum_skb(nr_ext, 128);
+> +	KUNIT_ASSERT_NOT_NULL(test, skb);
+> +	KUNIT_EXPECT_EQ(test, skb->len, len);
+> +	KUNIT_EXPECT_TRUE(test, skb_is_nonlinear(skb));
+> +	KUNIT_EXPECT_EQ(test, skb_checksum_setup(skb, false), -EPROTO);
+> +	kfree_skb(skb);
 
-[Severity: Low]
-Should the 13th extension header be processed before the walk stops here?
+[Severity: Medium]
+Does skb_checksum_setup_ipv6_long_nonlinear_test() verify the "without
+walking the entire packet" part of the commit message?
 
-The check in skb_checksum_setup_ipv6() (net/core/skbuff.c) runs after the
-switch has already pulled, read and advanced past the current header. After
-the 12th extension header, the test evaluates 11 >= 12 and the loop continues.
+The skb length and layout are checked only before the call. After it, only
+the -EPROTO return value is checked, and nothing looks at how far
+skb_checksum_setup_ipv6() walked or how much it pulled into the linear area.
 
-If the next header is also an extension header, it goes through
-skb_maybe_pull_tail() and OPT_HDR() before the test evaluates 12 >= 12 and
-breaks. On a nonlinear skb this can mean one more __pskb_pull_tail() for a
-packet that is about to be rejected.
+If the limit handling in skb_checksum_setup_ipv6() regressed so that it
+walked and pulled all 8184 headers and then returned -EPROTO, wouldn't both
+new tests still pass?
 
-include/net/ipv6.h describes the constant as a limit on traversed headers:
+-EPROTO is also not specific to the limit. For example, skb_maybe_pull_tail()
+can return it too:
 
-/* Hard limit on traversed IPv6 extension headers */
-#define IP6_MAX_EXT_HDRS_CNT		 12
+	if (skb_headlen(skb) < len)
+		return -EPROTO;
 
-and ipv6_skip_exthdr() checks the counter before reading each header:
+The walk depth is visible in skb_headlen(), because the loop pulls bytes for
+each header:
 
-net/ipv6/exthdrs_core.c:ipv6_skip_exthdr() {
-    ...
-		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-			return -1;
-		hp = skb_header_pointer(skb, start, sizeof(_hdr), &_hdr);
-    ...
-}
+	err = skb_maybe_pull_tail(skb,
+				  off +
+				  sizeof(struct ipv6_opt_hdr),
+				  off +
+				  sizeof(struct ipv6_opt_hdr));
 
-The accept/reject threshold is still correct, so the effect is limited to one
-extra header access per rejected packet.
+With the limit in place the linear area should end at 138 bytes, while a full
+walk would linearize almost all of the 65520 byte packet.
 
-Would it make sense to check the counter before each extension header is
-pulled? A plain check at the top of the loop would wrongly reject a transport
-header that directly follows 12 extension headers, so that case would still
-need to be allowed.
+Could the test add a bound after the call, something like:
 
->  	}
->  
->  	err = -EPROTO;
+	KUNIT_EXPECT_LE(test, skb_headlen(skb),
+			(unsigned int)(sizeof(struct ipv6hdr) +
+			(IP6_MAX_EXT_HDRS_CNT + 1) *
+			NET_TEST_IPV6_EXT_HDR_LEN));
+
+ideally along with a nonlinear chain at the limit that must return 0?
+Otherwise, could the commit message be narrowed to what is tested?
+
+> +}
+> +#endif
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223070348.728093-1-shawnq1%40163.com
