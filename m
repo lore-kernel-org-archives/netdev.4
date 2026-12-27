@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798383507;
-	b=s8k4w6cjWN1y2bx8GdhmrN1AhDGEcMf2FEN0oW18rEkECqDqaJ2hICCSzK2LtQkSeblP
-	 pvRga//+7v8QgfDwOZvmMgAN3exjw0zdKbMz6YZL7dtKij0US2hn5T+T95ZJLmUkPO61J
-	 gCPIEG2M2CQLBruzkFM/MLW6UoGBvFDr2/8kuDnSAl5OlEtq4FdoiNEsxf4/0RcqwFsTr
-	 yzSA9Lj6An2cuFfvZuBGzVfrLLbvzmQEJpwYl93GkFMyEEFFrR6BgTt2tAYKAyDK/NBSs
-	 Ja3xsYPV498AYAavDl+d7Dd1Vc65PXz+5/Jb0TQXTxAOQILx1swfCnJ2ny8BuMNcAWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383507;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vc6raiiKn5Z+3O4oUkVFqp7uCUk9oRF7640Ig62H/js=;
-	b=D1Q5ZfP++XqWnQ25js5W9qQS5XNsPSQaGbOY4sDU+L8beBF1R3zvmOKncJtOJDzsTqT+
-	 MdLV2JjsXNJDj/8VkMKbBdUwMKR1DpTSW155i2eU4l/TTjKzs9oCXQbhlppDD2agbuKMW
-	 SiIv1Hv66P0TSwvyA/N5ZBWRJ/blmeip3ISMLEJ41j2DcHzacvM0ZyLFtVKrnY7TfIQBI
-	 7FRhpcKUT/18IO8g+UoyS/r91kEWlb9onXxSPUpzdJPDMdlmvXGyAqLGPquRuGYELQDZU
-	 QhxZ/7OlWUbLHoj7+dZysDO7Zrc0tQRYaqBW857mVawiWsIaMrlwnAyT7dSy+1Ao6hQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i87Ppyzr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3885C606A31A;
-	Sun, 27 Dec 2026 14:58:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i87Ppyzr
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798383507;
-	b=G2l7Bi3NiBRRjWzoTSZQmqE5pNZQxzm3DIvGlb9HT75zLTcYUuisPXvCgOxFtec+CV2o
-	 J5FYfedo8gYNGRFWkGK20oOR800yFS03IghSIWAoDuTmTdSVx/jwKgH/spzQsG8f6pYL+
-	 Ny4VVuhahiH9vAnN7GeMvchdec0loFUtGZ9UM2r7oNG0IUFh/nMWwTa6bRH+Ymea8165M
-	 uj1z/r2LfCLC9PJrBIWc2+AFNVZojq7SH5Qptmk3a/kFsP70RKRv+l2Iawttbum9yvqs6
-	 VvAKp83jIyTuijBStJZpGwpD5OzJigpsGNEPVXekVpIlwkSmWJFSnlOEll10rB6gevg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798383507;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vc6raiiKn5Z+3O4oUkVFqp7uCUk9oRF7640Ig62H/js=;
-	b=EX7RyPwW2hfL4tuSgKRledpbkjvLkWaDxnmLaatkZe1TlrB/hd5w8EPurgy/E0MV9kT4
-	 74/gIofbvteflei0+MJxdwE0NXpzl06d4Gg853jLPY+PYLWTiDt6BnT4PAGrYzwQ8JjOX
-	 E7tzTurDUaJ4ICd5gBzEpT13aGrpGyJhL11CRpoRqiWzSbe9ZItXH+R/R2JkZEvDvRljI
-	 uYaUhKgOHLpj9X+HaxLOL34p8ODjwROp8sM4ChoGzrbPGv3zIyx9Jz7fdLHBPKNX8v8//
-	 GSlb8j5GvtBgCDRWKtoCt6RaAaej3MULHgT6sg9tozJfYbwSt6AmwKRKzcerAwMJwyA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798383566;
+	b=mh0Ak+GF+nru2f8n6A1VHn/jeCwBEwuMmqIxqsSnVIZTSW7gCjR1GCKmJ3pkvvlv87N/
+	 vu9hfa8hqI34SY8oabPIW3LzMfZILORnPsA+4RdZeuT7kEDxrEsmygARsBWEATdG6/VrQ
+	 H14Ai8LAEOrwYwf3YDV1MDuVuntvQy2i65QXmBTjloxD0rLsnxUwYl0oOl6SFC2eX4HEU
+	 5/uxiavHgp5+RSE4Ux+zl0NSgCKqHqWyet02M30UbbhF7ATFzxjkXDVNWyKAgQpCpc3NM
+	 6/Ey+7WnOaamCypnVZG5toumWjTwFPsgavIJ/m+Otg8QtlEXYPAa7M8c5e2doYzVJIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383566;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iRUjRWwZ2g2vj+r4DfFfYmlgYj5Mb0AQir3nKTevObk=;
+	b=U5H/EzGVDq8DiEjAgSm8T0Du8zBB/LbiLzELXjCAWGMxr1Vo8P4bGXTvvxOszNuoPA75
+	 lEcf/lvI9JWJ38XVKv5DS5qQ/WPw1SazA313Z1JeLWCazGxMFcLVLrKKvs7mb4j9SgFDc
+	 fkGt/lLBanieLzZ8ujxEJgEzDmV7n3d9BjqwT7m4v+blWNWozzX45oS7zJ7EtZ8Gl0DtK
+	 PsYV2LuZvOLdYmwr4q3QBuqdYMLYWM2PVDT+80Yp59Ifo2SsJvhI8YeN/MObIElRNjLqU
+	 t7qK/K991SJFHgQUXWXheFNIFjwmdO2Ze2SXuLaIUmdx36t2IW8FHIfVStJn+0c2jiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd24bka7;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7177C1F000D9;
-	Sun, 27 Dec 2026 14:58:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383507;
-	bh=Vc6raiiKn5Z+3O4oUkVFqp7uCUk9oRF7640Ig62H/js=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=i87PpyzrqciZmnp7wChDjtr+Lhcw1NGV7pvr72m6MR5WTesVMTXcbC4flF5lcMn+y
-	 Duw+FiWKti8rnMPauFduCMRlq5IpzKMX1JaXl3taDbIGRWvyqnWLiQ1FWjtvekYGIx
-	 iNj9kaGnQfJ5+3C2ItUCwWNjr4pkK/xgrIACjtfz588TPPMNCTMohfpUaxVY2shap8
-	 WhR0T9b4+LO5HTeRUC5CWRoGjzN2W5nTNCLRWuzIC9IwLE9YKKIGRem1aOKxNU9u/y
-	 uYb+youg80jxMdUK129b8KE9FVbS2MRUh8eHuBNMURW6jqW9XMwZmm0o2GJ7W6W2BL
-	 pcRSPI25KxPLg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E466A580DD;
-	Sun, 27 Dec 2026 14:58:25 +0000 (UTC)
-From: SefFox via B4 Relay <devnull+seffox.proton.me@kernel.org>
-Date: Sun, 27 Dec 2026 14:58:25 +0000
-Subject: [PATCH net] net: openvswitch: keep room for the packet when an
- upcall dumps actions
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF033606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 14:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF033606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd24bka7
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso3108976a12.2
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 06:59:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798383565; x=1798988365; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iRUjRWwZ2g2vj+r4DfFfYmlgYj5Mb0AQir3nKTevObk=;
+        b=dd24bka7q1ctkT2dZL8lgcr7L4T8e4SL1A1bXJcvktTJr1EQNeFliApnnn+/EcEJlw
+         1LFgO1IkjqBEwnnewc+GpesQVzqPtVMHn3W3IqpZinJiYHVJeCe6HD9QkxvqWuh1kZC1
+         HmzzzDanW1LEWwQ0DliiD8ssEbSIz71RCWaCqgPIkbqG2JHf9GKT3H3hUDnlcKmgDjH4
+         r+K2T/qgFXWjeXORcoJDoKiQFFjwqaz3BRBa2aKA4JmJU7oRGnwyduwCqxY0v3HAejWG
+         /+hUzu46285EQLwEThLYzpaxbYKzJWGpF2l4x0oAwQJmIlS0TriX05Pfd0RoLmwm5vOp
+         um/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798383565; x=1798988365;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iRUjRWwZ2g2vj+r4DfFfYmlgYj5Mb0AQir3nKTevObk=;
+        b=D9mRHizdQh1jRsFM4w7/jZSmkl8CogPf1/y3fDVcSyPb/OTyGLUD5KzfI+d6z81+9V
+         EYmC8HvYUz7pvl7zBhHIzG5vJt3Edwm5jtDyPIH48/kiMFlVeDcK+OPlnFneyS+K21K8
+         1Z0eBfzuDYtthPJ2sH+p1/iBhY1B48iqWWGaaK9H/nmV2ilVd6n+rGTmonYw2RzSJZhw
+         logfZuUD+I7PbWizfPnDMq4IFMJL8lz8myyh+N7hw2r1gJWQxCY/aBOnrm0L6neaAaiI
+         r2GJFjQSLVvKaksMe22hBvaJtXsHrsxRdSiSyMWrbF7RPcWcwfNh8byQXBdOImDXs2+g
+         8hdQ==
+X-Gm-Message-State: AB4q+uFNXyfa7CBcYJ8MxN5mLlO4tRfIdWRD8tC0Y0lEp8Qd5vuv5dOB
+	Q5QUH2EgNWzpnF1kGr6Buda7MmYrrnO2lzNkA5wzna8tJ0GOmptyYWXldEJKxX6liHQ=
+X-Gm-Gg: AZFdTZfMnmbdGnvY+IK/mdGS9GzNLo6GvzxVwpFTA3HJ8jBlmSf5qYLRW2rf2hsF2sf
+	0Ccwf2fIdOpbkNox700QbpD/jGKlFXrwZ4bQi4mm6mwVCnBJRleP0elgOvXjhdiWCdXcfN+W0Uo
+	CZAWJZT9qcCN2FTsaIUVg04UvqZQy2Ai2YyW1bU7YA458f5yLj0TfffW2DBVyVOaK3v06FaJM0c
+	2uwE7nuEu9ztrkg3QEnMgCReg0f22i8wlCg7xBa3kDEDmlfuBz+0ZBwgQLCn7BPY/UGHNbrsqoD
+	NFg/vi+XBPk8KRcXQstQkmqhZNzHRr08pHs6QlGJY99NwCpddRiwtFiBPUnvnht50TWl7Wtaxru
+	/mfHRWGFFMlU6Bf9KIvP9RzB/GhZhifMsFP5tAPYh4vcyIQDUzSffJ4SsQUAnYL0l9t9ihqWPET
+	V2A8rkizSElc8zaEB5ng2WL+ZAQZvTPjIi4s4d/NW1p137haAo4mOHa+/nYOtlzQlMiF7PdF2jN
+	GdPO7o2z/9pPN4AaXxlxlPdzilZ/Z0jCCoVTMTpcVLyzYGTA4ToswNgvR+f4dmGU8+sb0bJhjDp
+	jM1x0XpxrShdZ914c9hDs77+02nIX1E/kEqPqSXN2C7uh4G9oYM/jU8tLT0ghOqEi4LVtdY4C1c
+	Gvczc5w53xugPI50xliEptQbNQKyyR/uI60ibS6DHizQ0/Dan6WbMIiwcQJI8Ul1xhY5Jk7hvpu
+	QreP8dhQOBvNcutv47jBy5s+fyJw3U
+X-Received: by 2002:a17:90a:ae15:b0:3b9:b9e6:9915 with SMTP id 98e67ed59e1d1-3bbbb7d5402mr10632777a91.54.1798383564978;
+        Sun, 27 Dec 2026 06:59:24 -0800 (PST)
+Received: from manbing-B360-AORUS-GAMING-3-WIFI.dynamic.kbronet.com.tw (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm20700924a91.6.2026.12.27.06.59.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 06:59:24 -0800 (PST)
+From: Eren Chou <manbing3@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf.kernel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	Eren Chou <manbing3@gmail.com>
+Subject: [PATCH net v4 2/2] bonding: annotate data-races around dev->flags
+Date: Sun, 27 Dec 2026 22:58:11 +0800
+Message-ID: <20261227145811.1464203-3-manbing3@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261227145811.1464203-1-manbing3@gmail.com>
+References: <20261227145811.1464203-1-manbing3@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,187 +110,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-ovs-upcall-room-v1-1-3e57c2fa7125@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtmkRb8FfGQxk1dqUnJtkUo/
- XdTPc7AzAaTomK4NhuKrGqaUwV3ahCePg1C+qgMPnPrmDvKq9EyBT+OVHJ+U+9i60PnWOIFtZq
- KRP38jjckmXH/S1v6l4T5eGHfv4qEq/h4AAAA
-X-Change-ID: 20261227-ovs-upcall-room-b1f6ac712ef4
-To: Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
- Ilya Maximets <i.maximets@ovn.org>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, dev@openvswitch.org, stable@vger.kernel.org, 
- SefFox <seffox@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383505; l=5972;
- i=seffox@proton.me; s=default; h=from:subject:message-id;
- bh=XZ3alvg6B842ZjgeP26XpSdcXk6ZRrJdVw/HwrPfAbI=;
- b=HWom6nz9wpi4kj0VAgFC/wMFktVbzPzAE+FvWBwkDYjIuNaC0xzk1hiHJ5we0NsXOxH3PqdW9
- +/O779EIrffBGeHWJOMnTEXLq6fIiG69JASkfCnR2lXUjXeySFt9+nN
-X-Developer-Key: i=seffox@proton.me; a=ed25519;
- pk=UgrPrsQGu+/rBqLSwu1sgae0F51f2LCJdUg8i+bqCP4=
-X-Endpoint-Received: by B4 Relay for seffox@proton.me/default with
- auth_id=2010
-X-Original-From: SefFox <seffox@proton.me>
-Reply-To: seffox@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: SefFox <seffox@proton.me>
+netif_is_bond_master() and netif_is_bond_slave() can be called without
+RTNL. For example, the RoCE GID code calls them from a workqueue under
+rcu_read_lock() only. The bonding driver updates dev->flags under RTNL
+with plain read-modify-writes, which can race with these readers.
 
-queue_userspace_packet() reserves room for OVS_PACKET_ATTR_ACTIONS based
-on acts_origlen, the length of the actions as userspace sent them. The
-kernel writes them back from its own parsed form, which can be longer.
+bond_master_upper_dev_link() is a likely case:
+netdev_master_upper_dev_link() emits NETDEV_CHANGEUPPER, which queues
+the RoCE work, and IFF_SLAVE is set right after that.
 
-nla_put() only checks the total tailroom, so the extra bytes are taken
-from the room of the attributes that follow. The packet is the last of
-them, and skb_zerocopy() then runs into skb_over_panic(). Configuring a
-datapath takes CAP_NET_ADMIN in the user namespace that owns the network
-namespace.
+Use WRITE_ONCE() for these updates. In bond_setup_by_slave(), merge the
+two updates into a single store.
 
-Trimmed, from a 7.3.9 distro kernel:
+bond_setup() is left alone, because it runs before the device is
+registered.
 
- skbuff: skb_over_panic: len:4708 put:1500 tail:0x1264 end:0xec0 dev:<NULL>
- kernel BUG at net/core/skbuff.c:214!
- Call Trace:
-  skb_zerocopy+0x642/0x690
-  queue_userspace_packet+0x5e7/0x6a0 [openvswitch]
-  ovs_dp_upcall+0xa2/0x280 [openvswitch]
-  do_execute_actions+0x915/0x1ce0 [openvswitch]
-  ovs_execute_actions+0x56/0x130 [openvswitch]
-  ovs_packet_cmd_execute+0x2f3/0x330 [openvswitch]
- Kernel panic - not syncing: Fatal exception in interrupt
+This does not change bond_ether_setup() calling ether_setup(), which
+resets dev->flags before IFF_MASTER is restored. A lockless reader can
+still see that intermediate value.
 
-Leave the actions out when the rest of the message would no longer fit,
-so that userspace still gets the upcall with the complete packet. The
-kernel already omits them when writing them fails. ovs-vswitchd treats
-the attribute as optional and falls back to its own copy of the actions.
+Found by code review, not by a KCSAN report.
 
-The bug was found by reviewing the code with an AI assistant, which also
-wrote the fix and this changelog. Tested in a VM with KASAN, including
-the openvswitch selftests.
-
-Fixes: 494bea39f320 ("openvswitch: fix skb_panic due to the incorrect actions attrlen")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: SefFox <seffox@proton.me>
+Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
+Signed-off-by: Eren Chou <manbing3@gmail.com>
 ---
-Hi,
 
-Claude (an AI) found this bug and wrote the patch. I'd sent it hunting
-through network code that doesn't get read much.
+Notes:
+    Compile-tested only.
+    
+      v4:
+       - new patch
 
-What goes wrong, as I understand it from reading the reproducer and
-Claude's report: when openvswitch passes a packet up to userspace, it
-sizes the message from the action list you sent it. But the kernel
-writes that list back out itself, and it can come out longer. Then
-there's no room left for the packet, skb_put() hits a BUG() and the
-whole machine goes down. A normal user can do it if they're allowed to
-make user namespaces.
+ drivers/net/bonding/bond_main.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-What the patch does, in my own words: it checks there's still room for
-the packet. If there isn't, it throws away the action list but not the
-packet, because if we threw away the packet we'd lose data. So it can't
-crash the kernel any more.
-
-What I did myself: I read the patch line by line. I asked if you could
-do this from inside a container (some of them, yes). And I ran it on my
-own PC (7.3.9, a distro kernel) and it died, twice. The testing on
-mainline (902b6b938e50), in a VM with and without the patch, was
-Claude's, and the patch fixes it there.
-
-I'm not a kernel developer. If you ask me something I don't know I'll
-ask Claude, and I'll say so.
-
-A reproducer exists. I'm sending it to the openvswitch maintainers in a
-separate private mail.
-
-Seth (SefFox) and Cloudy (the Claude)
-
-P.S. I was playing Minecraft while it found this.
----
- net/openvswitch/datapath.c | 34 +++++++++++++++++++++++++++-------
- 1 file changed, 27 insertions(+), 7 deletions(-)
-
-diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-index b2a0b09fd..931760878 100644
---- a/net/openvswitch/datapath.c
-+++ b/net/openvswitch/datapath.c
-@@ -411,14 +411,30 @@ static int queue_gso_packets(struct datapath *dp, struct sk_buff *skb,
- 	return err;
- }
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 649741a9d8b3..0004df1965e3 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1576,8 +1576,9 @@ static void bond_setup_by_slave(struct net_device *bond_dev,
+ 		slave_dev->addr_len);
  
-+/* Size of the attributes that are added after OVS_PACKET_ATTR_ACTIONS. */
-+static size_t upcall_tail_size(const struct dp_upcall_info *upcall_info,
-+			       unsigned int hdrlen, bool truncated)
-+{
-+	size_t size = nla_total_size(hdrlen) /* OVS_PACKET_ATTR_PACKET */
-+		+ nla_total_size(sizeof(u64)); /* OVS_PACKET_ATTR_HASH */
-+
-+	/* OVS_PACKET_ATTR_LEN */
-+	if (truncated)
-+		size += nla_total_size(sizeof(unsigned int));
-+
-+	/* OVS_PACKET_ATTR_MRU */
-+	if (upcall_info->mru)
-+		size += nla_total_size(sizeof(upcall_info->mru));
-+
-+	return size;
-+}
-+
- static size_t upcall_msg_size(const struct dp_upcall_info *upcall_info,
- 			      unsigned int hdrlen, int actions_attrlen)
- {
- 	size_t size = NLMSG_ALIGN(sizeof(struct ovs_header))
--		+ nla_total_size(hdrlen) /* OVS_PACKET_ATTR_PACKET */
- 		+ nla_total_size(ovs_key_attr_size()) /* OVS_PACKET_ATTR_KEY */
--		+ nla_total_size(sizeof(unsigned int)) /* OVS_PACKET_ATTR_LEN */
--		+ nla_total_size(sizeof(u64)); /* OVS_PACKET_ATTR_HASH */
-+		+ upcall_tail_size(upcall_info, hdrlen, true);
- 
- 	/* OVS_PACKET_ATTR_USERDATA */
- 	if (upcall_info->userdata)
-@@ -432,10 +448,6 @@ static size_t upcall_msg_size(const struct dp_upcall_info *upcall_info,
- 	if (upcall_info->actions_len)
- 		size += nla_total_size(actions_attrlen);
- 
--	/* OVS_PACKET_ATTR_MRU */
--	if (upcall_info->mru)
--		size += nla_total_size(sizeof(upcall_info->mru));
--
- 	return size;
- }
- 
-@@ -544,6 +556,9 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+ 	if (slave_dev->flags & IFF_POINTOPOINT) {
+-		bond_dev->flags &= ~(IFF_BROADCAST | IFF_MULTICAST);
+-		bond_dev->flags |= (IFF_POINTOPOINT | IFF_NOARP);
++		WRITE_ONCE(bond_dev->flags,
++			   (bond_dev->flags & ~(IFF_BROADCAST | IFF_MULTICAST)) |
++			   IFF_POINTOPOINT | IFF_NOARP);
  	}
+ 	if (was_up)
+ 		dev_open(bond_dev, NULL);
+@@ -1719,14 +1720,14 @@ static int bond_master_upper_dev_link(struct bonding *bond, struct slave *slave,
+ 	if (err)
+ 		return err;
  
- 	if (upcall_info->actions_len) {
-+		size_t tail_size = upcall_tail_size(upcall_info, hlen,
-+						    skb_len < skb->len);
-+
- 		nla = nla_nest_start_noflag(user_skb, OVS_PACKET_ATTR_ACTIONS);
- 		if (!nla) {
- 			err = -EMSGSIZE;
-@@ -552,6 +567,11 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
- 		err = ovs_nla_put_actions(upcall_info->actions,
- 					  upcall_info->actions_len,
- 					  user_skb);
-+		/* The dumped actions can be longer than acts_origlen.  Leave
-+		 * them out if they take the room of the remaining attributes.
-+		 */
-+		if (!err && skb_tailroom(user_skb) < tail_size)
-+			err = -EMSGSIZE;
- 		if (!err)
- 			nla_nest_end(user_skb, nla);
- 		else
-
----
-base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
-change-id: 20261227-ovs-upcall-room-b1f6ac712ef4
-
-Best regards,
---  
-SefFox <seffox@proton.me>
-
+-	slave->dev->flags |= IFF_SLAVE;
++	WRITE_ONCE(slave->dev->flags, slave->dev->flags | IFF_SLAVE);
+ 	return 0;
+ }
+ 
+ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+ {
+ 	netdev_upper_dev_unlink(slave->dev, bond->dev);
+-	slave->dev->flags &= ~IFF_SLAVE;
++	WRITE_ONCE(slave->dev->flags, slave->dev->flags & ~IFF_SLAVE);
+ }
+ 
+ static void slave_kobj_release(struct kobject *kobj)
+@@ -1862,7 +1863,7 @@ static void bond_ether_setup(struct net_device *bond_dev)
+ 	unsigned int flags = bond_dev->flags & (IFF_SLAVE | IFF_UP);
+ 
+ 	ether_setup(bond_dev);
+-	bond_dev->flags |= IFF_MASTER | flags;
++	WRITE_ONCE(bond_dev->flags, bond_dev->flags | IFF_MASTER | flags);
+ 	bond_dev->priv_flags &= ~IFF_TX_SKB_SHARING;
+ }
+ 
+-- 
+2.43.0
 
