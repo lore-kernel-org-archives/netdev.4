@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798369515;
-	b=B96w/+shvsGhjUsO0b0e4VvxjQLiu4M/dOs0ovJ3F6Tt5jlThKznN+fu7/dLu4dON+IA
-	 HvaSm6NTd6OWM0aWp4gOScoAKsFH5WRaRzyOizfuc2QM8KTN3DULyDLOY7hSZzs6bGxkk
-	 ZplfmcQQDtVA0yYHDYdZqLlXy6DftWthOpGMdY/HGhXIJIAiie9ZouBYywg/DdXNwlo0x
-	 ksxCG5BqR2QgOxIrh1GNdl4z4M5dpK/b3CdYJcmKNbmsHrNCnUQb87c0jefF2f+/OUy3s
-	 dWubDSy9kMB0VQSsKuln6pl1DHF79cM7lM2NSBdZNdxWKvW/K7jAei1Df8jng26/QxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798369515;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=O7G3NYrdMrg5kfXxKCuBrew3TlAkiyMLkhZKUJvoat4=;
-	b=HlxrDZ4LHZ+JbxPrUf+hhsr/t8KRCH5pnB1pDwDJK6WWTEViRCkI/RCnaDtJWeOEDLLS
-	 8GRSwqWw9WoqBKi61bjlCWU/QpG0+VjgzYI+7CSVCFAWXfnDGpWebUjwxV31cqtX7Zd+4
-	 dxKFYFXLRxYLfsAGKAYEacQAvQ6el0ePmzi6M9KepKEkZQn2acYDeSeIgx8gyifGmYlW7
-	 mF+LVKerm+2hFmLgNOgXSZiTaPUWNhV4QpJwPQ1DutkgOdJkBUfRpbebnKD1XyffxcanR
-	 mtVVXgjChkXtNZAkN/eEkoufRYBrlHuIZz0Mi36U+y5oDEapgteRq74MVZMZzZOSbow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1+O39Dv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798370971;
+	b=do4yzjv1FeJyTKc1qmIXfVOjbjRg3+JL/Rvp6qXmK533i2iDbnMlnXffgOYPjg9vN6XI
+	 pdXPPTYia01m5wy9sJstBajtEwnEf6BmBLPPWpyKrYKDzgjKS7pR7mAAkoyaLY5n074x9
+	 14T9Ar2vLFMlgjf0ohvitrsvMR47tGecAlW9Xc6mCXcwgZMDMD3aPLN1VCO4eheLa8T7g
+	 gZa2DDesDssDUjQrEjomX8tImZoopuugvI0Oxx1n6oacRjMOatgxXkI/npByML2VKLaOz
+	 1WokpsHX9hBo636h6C13Jc1LFp/9S80JWgbzY2aUg3+EpLw9VeNn1yhoqga9N1tVUYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370971;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OQdihUj6KkYPYPC8c9O3nl8lw2KSWG3VM7ApVzO/Wy0=;
+	b=mItHw0xdgshjWqrrC4/U1b4i0TamLZEvh4FbuIKblpWfECsYNkKkhVC+DNkTpm8pi74O
+	 ZzuhosD04Sl5KunNqPdsxStv1BYMCx8MV6iNCdYKgYMGswcjco+8uM0RO8Z0zuGAh2esP
+	 UOc7HXPO3MyWKex3V+xGjr1QCKyq+01NmdF+d4Nhv8TImRICwqT5ty5jWBZwL8sadXBqa
+	 cSyuXNE7vGC2bBg4id1O8fXDL0oqgSyoDEA3XdSwIcJb0qv8O+wJj9Xd4FXS2GDxLUUhu
+	 luNZcM4SeHb3PZnxk3NVYUkm+jV+JL7o1w7U7suoArdkWsfbE855Jqu0+yLJqy34yqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFbVH9Rn;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A70606A31A;
-	Sun, 27 Dec 2026 11:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A287B606A31A;
+	Sun, 27 Dec 2026 11:29:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1+O39Dv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798369514;
-	b=kije2tYZZG+A/N0OjfEiJrjNCI7VCtLeacEsL8OVR7IECvP+Y9MH0SAOewXn6toxbVo/
-	 0bIdeFgIkM0iZ6gZjFutWD4gxgANNSQqG3NnizcouK6F96F0cqhnqKXlf5R01p7Q629Hy
-	 W0x7Hg2hj9SkTZ7hdlPXCdn++wUuDMvF2LIpeRY5uwDq4jjCgpJ2PzfBJJLYdwrhwCOTz
-	 ptHeeUvN2X7HOYdS4rt1jjakKiJmzGXjS8Y3i2/gsmp6raBgy95+hSmL55h/02MTV2SWR
-	 9RMl1G/Egu3N9m3KmQ+E3d+0e58RRBGXjuttzH8QO1Mu44pZX39Hl9ab3eKVe/GLwxw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798369514;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=O7G3NYrdMrg5kfXxKCuBrew3TlAkiyMLkhZKUJvoat4=;
-	b=zbz+1Ppp8LMyJVFcqYPGwm2heAMb1eEuNRdx0nAKww3xuCt9fD3Sxklysk8yoHBv1KMd
-	 Ejka+1fLgf675mAdZSG1Mib1y3okOXaZWKlZEHKP8mqL8EmApDP5IZQXI82tjUJ65aMDt
-	 hZ2VOI0NHb5oTsh5wdrdjYw1HP3q+B3Is/KypJR7J2RNfMRtnPNDQTkaFH6YeLT6UWydE
-	 nH8wOhr+8VAaCUaU2FVwVueZq4nyjR/jjcyoafARndSas9jkMHC6ibjzFFH7BYRctIIqp
-	 HJVsKyko4CiVxMobwMOSgOK/bO6ZKVo4qzmSZnZH9d3PGVqmTeXJcDdoOFKvD8t8v5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 57BCB1F000D9;
-	Sun, 27 Dec 2026 11:05:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFbVH9Rn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3391F000D9;
+	Sun, 27 Dec 2026 11:29:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798369514;
-	bh=O7G3NYrdMrg5kfXxKCuBrew3TlAkiyMLkhZKUJvoat4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=R1+O39DvCVwI0vQmKM80433UZF81CRjNg2wHrdEwG+sCHanRJfeXJUqTzxWEgVIIE
-	 mbGyXX7Y+JKIBL/0VuzW8biWoSVXMRGsMx3yckHrHtK/Xz4jfkbN80fLX3fyevUiL7
-	 wV4fGXtoDdcu/BOo2WpwDhFlUeKTcB/yMtBqKaZkbYzwAAENB/22mopFQJa7mgIzeK
-	 nj7+22dfDt+zIWnUfZFJlSd8i3hOiJTPBKZr7KDdIwvRHuIgePJdFkJf8dXSoAG1qW
-	 2KoKQdfkHCUk5s6x2eyz0cHtqnAj8ep+hAyGQmqveEZB0/d00+d8QtVSf4+7zsSdxx
-	 loTflWSKyeUgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DBB4E58057;
-	Sun, 27 Dec 2026 11:05:13 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 19:01:12 +0800
-Subject: [PATCH bpf] unix/bpf: fix wait loop and ingress_skb check in
- unix_bpf_recvmsg()
-To: John Fastabend <john.fastabend@gmail.com>, 
- Jakub Sitnicki <jakub@cloudflare.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-ID: <179836951293.383.12356678661470254797.unix-bpf-wait-data-v1@b4>
-X-Mailer: b4 0.16.0
+	s=k20260515; t=1798370971;
+	bh=OQdihUj6KkYPYPC8c9O3nl8lw2KSWG3VM7ApVzO/Wy0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=eFbVH9RnhdWN2d7/DcF0APG2vPU7UwYl9QajMpYplVgTKegbAaCaiWd7MBLhgsgo1
+	 O7BuTSoUeowG51l9rXcrBOq4ihXcm4sTiTBlNRaMoD1Cg+CS4Nf9Vuu/5AaqQXw/+C
+	 WDQ9L8XqjaEfi9ppJQaen6VD8/VVdPrf0l8uqYG9N0UP482ccgvm+I/9zjfOFJWEm+
+	 pjRQKNTkZ1S3zU2O3s5PliD++Mo7z6V4DMMq2pUO1UhV6+eqGW5fri7fPMVQhJpzuf
+	 9rjYB9WKop+RtvrhfhVanG/yOsTZRo/lmh81vOg7impNnr81zDIA2YIgqcyzbAcTFY
+	 2I4AHdqGyZvKg==
+Subject:
+ Re: [PATCH net v4 1/4] ionic: fix devcmds racing the BAR unmap on PCI reset
+From: netdev-bot+sashiko@kernel.org
+To: nikhil.rao@amd.com
+Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, eric.joyner@amd.com,
+ abhijit.gangurde@amd.com, allen.hubbe@amd.com, leitao@debian.org
+Date: Sun, 27 Dec 2026 11:29:30 +0000
+Message-ID: <179837097010.179043.5909457151769646663@kernel.org>
+In-Reply-To: <20261223-b4-pr60-v4-1-63aac19e6326@amd.com>
+References: <20261223-b4-pr60-v4-1-63aac19e6326@amd.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,159 +64,300 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798369512; l=4693;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=zvmi+w813hsr4S1S8S3b8SUStEJ/aiD3NISsuCjHF1Y=;
- b=bgrcuSTOj2qyV7K9HjhnG2lj82YveB30nzJyDZGs4ms7HXCryN6W7FYVXTn55fgkQnWzdut3X
- FZRh1JOaFetD4DAlLuD+1H20NMzm9skm41zUbCBaPT/6/0mmqhmQCMH
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Bin Luo <luob87709@gmail.com>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-unix_msg_wait_data() has several issues when waiting for data on an
-AF_UNIX socket in a sockmap:
+Low priority / nit picks for your consideration:
 
-1. unix_sk_has_data() counts psock->ingress_skb, which sk_msg_recvmsg()
-   cannot consume. Worse, because unix_msg_wait_data() leaves ret = 0
-   when unix_sk_has_data() is already true on entry, a stalled egress
-   redirect in ingress_skb (or data racing in after sk_msg_recvmsg())
-   causes unix_msg_wait_data() to skip sleeping and return 0, making a
-   blocking recv() fail immediately with -EAGAIN.
+- [Low] The commit message does not match the code in two ways.
+- [Low] The updated comment on struct ionic says dev_cmd_lock protects
+  idev.dev_cmd_regs, but some users do not follow that rule literally.
 
-2. unix_msg_wait_data() sleeps once with an if instead of looping until
-   data arrives, the socket is done receiving, a signal is pending, or
-   the timeout expires, and it only checks RCV_SHUTDOWN before waiting.
-   As a result, a blocking recv() returns -EAGAIN instead of 0 on peer
-   close, -EAGAIN instead of -EINTR/-ERESTARTSYS on a signal, and aborts
-   early with -EAGAIN on unrelated wakeups such as unix_write_space().
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but at this commit
+  the readers of idev->dev_info_regs are still not synchronized with…
+- [High] This problem wasn't introduced by this patch, but
+  ionic_reset_prepare() destroys ionic->wq without cancelling…
+- [High] This problem wasn't introduced by this patch, but
+  ionic_reset_prepare() deletes the watchdog timer before it cancels the…
+- [Medium] This problem wasn't introduced by this patch, but
+  ionic_vf_start() discards the return value of ionic_dev_cmd_wait() for…
+- [Medium] This problem wasn't introduced by this patch, but if
+  pci_iomap() of the first memory BAR fails in ionic_map_bars(), the…
+- [Medium] This problem wasn't introduced by this patch, but
+  ionic_vf_attr_replay() ignores the return value of every…
 
-Stop counting psock->ingress_skb in unix_sk_has_data() (matching
-tcp_bpf and vsock_bpf), loop in unix_msg_wait_data() until data is
-readable, the socket is done receiving, a signal arrives, or the
-remaining timeout runs out, and return the proper error code to
-unix_bpf_recvmsg().
+--
 
-Fixes: 9825d866ce0d ("af_unix: Implement unix_dgram_bpf_recvmsg()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- net/unix/unix_bpf.c | 67 ++++++++++++++++++++++++++++-----------------
- 1 file changed, 42 insertions(+), 25 deletions(-)
+ionic: fix devcmds racing the BAR unmap on PCI reset
 
-diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
-index f86ff19..9fcd44e 100644
---- a/net/unix/unix_bpf.c
-+++ b/net/unix/unix_bpf.c
-@@ -8,31 +8,47 @@
- #include "af_unix.h"
- 
- #define unix_sk_has_data(__sk, __psock)					\
--		({	!skb_queue_empty(&__sk->sk_receive_queue) ||	\
--			!skb_queue_empty(&__psock->ingress_skb) ||	\
-+		({	!skb_queue_empty_lockless(&__sk->sk_receive_queue) || \
- 			!list_empty(&__psock->ingress_msg);		\
- 		})
- 
-+/* __unix_recvmsg() doesn't wait in these states. */
-+static bool unix_rx_done(struct sock *sk)
-+{
-+	return READ_ONCE(sk->sk_err) ||
-+	       (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) ||
-+	       sock_flag(sk, SOCK_DEAD) ||
-+	       (sk->sk_type == SOCK_STREAM &&
-+		READ_ONCE(sk->sk_state) != TCP_ESTABLISHED);
-+}
-+
- static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
--			      long timeo)
-+			      long *timeo)
- {
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	struct unix_sock *u = unix_sk(sk);
- 	int ret = 0;
- 
--	if (sk->sk_shutdown & RCV_SHUTDOWN)
--		return 1;
-+	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
-+		return 0;
- 
--	if (!timeo)
--		return ret;
-+	if (!*timeo)
-+		return -EAGAIN;
- 
- 	add_wait_queue(sk_sleep(sk), &wait);
- 	sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
--	if (!unix_sk_has_data(sk, psock)) {
-+	while (!unix_sk_has_data(sk, psock) && !unix_rx_done(sk)) {
-+		if (!*timeo) {
-+			ret = -EAGAIN;
-+			break;
-+		}
-+		if (signal_pending(current)) {
-+			ret = sock_intr_errno(*timeo);
-+			break;
-+		}
- 		mutex_unlock(&u->iolock);
--		wait_woken(&wait, TASK_INTERRUPTIBLE, timeo);
-+		*timeo = wait_woken(&wait, TASK_INTERRUPTIBLE, *timeo);
- 		mutex_lock(&u->iolock);
--		ret = unix_sk_has_data(sk, psock);
- 	}
- 	sk_clear_bit(SOCKWQ_ASYNC_WAITDATA, sk);
- 	remove_wait_queue(sk_sleep(sk), &wait);
-@@ -66,29 +82,30 @@ static int unix_bpf_recvmsg(struct sock *sk, struct msghdr *msg,
- 		return __unix_recvmsg(sk, msg, len, flags);
- 
- 	mutex_lock(&u->iolock);
--	if (!skb_queue_empty(&sk->sk_receive_queue) &&
-+	if (!skb_queue_empty_lockless(&sk->sk_receive_queue) &&
- 	    sk_psock_queue_empty(psock)) {
- 		mutex_unlock(&u->iolock);
- 		sk_psock_put(sk, psock);
- 		return __unix_recvmsg(sk, msg, len, flags);
- 	}
- 
--msg_bytes_ready:
- 	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
- 	if (!copied) {
--		long timeo;
--		int data;
--
--		timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
--		data = unix_msg_wait_data(sk, psock, timeo);
--		if (data) {
--			if (!sk_psock_queue_empty(psock))
--				goto msg_bytes_ready;
--			mutex_unlock(&u->iolock);
--			sk_psock_put(sk, psock);
--			return __unix_recvmsg(sk, msg, len, flags);
--		}
--		copied = -EAGAIN;
-+		long timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
-+
-+		do {
-+			copied = unix_msg_wait_data(sk, psock, &timeo);
-+			if (copied)
-+				break;
-+
-+			if (sk_psock_queue_empty(psock)) {
-+				mutex_unlock(&u->iolock);
-+				sk_psock_put(sk, psock);
-+				return __unix_recvmsg(sk, msg, len, flags);
-+			}
-+
-+			copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
-+		} while (copied == 0);
- 	}
- 	mutex_unlock(&u->iolock);
- 	sk_psock_put(sk, psock);
+This commit makes dev_cmd_lock protect idev.dev_cmd_regs, so that a devcmd
+from ethtool or devlink cannot access the registers after ionic_clear_pci()
+has unmapped BAR0. It also takes the lock in ionic_vf_start(), and rechecks
+dev_cmd_regs under the lock in ionic_get_regs() and in the
+ionic_firmware_update() download loop.
 
+Closes: https://lore.kernel.org/netdev/179539559673.3135.12079878343644861835@kernel.org/
 
+> Reproduced on an AMD Pensando NIC, on a kernel with KASAN and lockdep,
+> by holding ethtool -d between the dev_cmd_regs check and its read with
+> a test-only kprobe module while a PCI reset ran, flushing the local TLB
+> so the stale mapping faults: without this patch the read faults, with
+> it the reset waits for the reader.
+
+[Severity: Low]
+Is this description accurate for the unpatched code? Before this patch,
+ionic_get_regs() has no dev_cmd_regs check. It tests only dev_info_regs and
+then copies from dev_cmd_regs unconditionally:
+
+drivers/net/ethernet/pensando/ionic/ionic_ethtool.c:ionic_get_regs() {
+	...
+	if (!idev->dev_info_regs)
+		return;
+	...
+	memcpy_fromio(p + offset, idev->dev_cmd_regs->words, size);
+}
+
+Could the commit message also mention the NULL checks added to
+ionic_get_regs() and to the ionic_firmware_update() download loop?
+
+They address a separate NULL dereference and change visible behaviour:
+ethtool -d can now return a zero-filled command register block, and a flash
+can abort with -ENXIO and "Device reset during flash".
+
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic.h b/drivers/net/ethernet/pensando/ionic/ionic.h
+> index 1a50783171af7..5971efdac84e7 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic.h
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic.h
+> @@ -42,7 +42,8 @@ struct ionic {
+>  	struct device *dev;
+>  	struct devlink_port dl_port;
+>  	struct ionic_dev idev;
+> -	struct mutex dev_cmd_lock;	/* lock for dev_cmd operations */
+> +	/* lock for dev_cmd operations and idev.dev_cmd_regs */
+> +	struct mutex dev_cmd_lock;
+
+[Severity: Low]
+This isn't a bug, but could this comment mention the users in struct ionic
+that rely on caller serialization instead of the literal locking rule?
+
+ionic_lif_queue_identify() derives an address from dev_cmd_regs before
+taking the lock:
+
+	q_ident = (union ionic_q_identity __iomem *)&idev->dev_cmd_regs->data;
+
+ionic_firmware_update() does its first NULL test unlocked, and
+ionic_identify(), ionic_port_init() and ionic_lif_identify() use the pointer
+under the lock without rechecking it for NULL.
+
+No failing path was found for any of these. The identify and port setup
+callers run from probe or recovery, which are serialized against the unmap,
+and ionic_firmware_update() rechecks the pointer under the lock for each
+segment.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> index 6177a68bb6581..5a73db2da64d3 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> @@ -221,7 +221,9 @@ static void ionic_clear_pci(struct ionic *ionic)
+>  {
+>  	if (ionic->num_bars) {
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can the
+num_bars test in ionic_clear_pci() leak the regions claimed by
+pci_request_regions()?
+
+If pci_iomap() of the first memory BAR fails, ionic_map_bars() returns
+before num_bars is incremented:
+
+drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c:ionic_map_bars() {
+	...
+	bars[j].vaddr = pci_iomap(pdev, i, bars[j].len);
+	if (!bars[j].vaddr) {
+		...
+		return -ENODEV;
+	}
+	...
+}
+
+ionic_setup_one() then goes to err_out_clear_pci with num_bars still 0, so
+ionic_clear_pci() skips pci_release_regions(). Would a later probe or reset
+recovery then fail in pci_request_regions() with -EBUSY?
+
+>  		ionic->idev.dev_info_regs = NULL;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can readers of dev_info_regs
+still race with the BAR0 unmap at this point in the series?
+
+ionic_clear_pci() clears dev_info_regs outside dev_cmd_lock, and nothing
+waits for lockless readers before ionic_unmap_bars() runs:
+
+CPU1 (ethtool -d)
+ionic_get_regs()
+    if (!idev->dev_info_regs)     <-- non-NULL
+        return;
+
+CPU2 (PCI reset)
+ionic_reset_prepare()
+  ionic_clear_pci()
+    dev_info_regs = NULL
+    ionic_unmap_bars()
+      iounmap()
+
+CPU1
+    memcpy_fromio(p + offset, lif->ionic->idev.dev_info_regs->words, size);
+
+__ionic_is_fw_running() has the same unlocked check followed by a read of
+fw_status. ionic_heartbeat_check() later reads fw_heartbeat with no NULL
+check of its own.
+
+The later patch in this series, "ionic: fix device info register reads
+racing the BAR unmap on PCI reset", fixes this.
+
+> +		mutex_lock(&ionic->dev_cmd_lock);
+>  		ionic->idev.dev_cmd_regs = NULL;
+> +		mutex_unlock(&ionic->dev_cmd_lock);
+>  		ionic->idev.intr_status = NULL;
+>  		ionic->idev.intr_ctrl = NULL;
+>  
+
+[Severity: High]
+This is a pre-existing issue, not introduced by this patch, but should
+ionic_reset_prepare() cancel doorbell_check_dwork before it destroys
+ionic->wq?
+
+On devices with doorbell_wa set (Elba or asic_type 0),
+ionic_doorbell_check_dwork() requeues itself every second through
+ionic_queue_doorbell_check():
+
+	queue_delayed_work_on(cpu, ionic->wq, &ionic->doorbell_check_dwork,
+			      delay);
+
+Its timer is therefore normally pending when a PCI reset starts.
+ionic_reset_prepare() cancels only the watchdog timer and the deferred work,
+and then calls:
+
+ionic_reset_prepare()
+  ionic_dev_teardown()
+    destroy_workqueue(ionic->wq)
+
+If the timer expires after that, does delayed_work_timer_fn() call
+__queue_work() on the freed workqueue? The IONIC_LIF_F_FW_RESET test in the
+handler doesn't help, since the timer queues the work before the handler
+runs.
+
+If the timer is still pending during recovery, ionic_watchdog_init() also
+calls INIT_DELAYED_WORK() on an active timer.
+
+ionic_remove() already calls cancel_delayed_work_sync() on this work before
+ionic_dev_teardown(). Could ionic_reset_prepare() do the same?
+
+[Severity: High]
+This is also a pre-existing issue rather than something this patch
+introduces, but can the deferred work re-arm watchdog_timer after
+ionic_reset_prepare() has deleted it?
+
+drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c:ionic_reset_prepare() {
+	...
+	timer_delete_sync(&ionic->watchdog_timer);
+	cancel_work_sync(&lif->deferred.work);
+	...
+}
+
+If ionic_lif_deferred_work() is handling a firmware-down
+IONIC_DW_TYPE_LIF_RESET item at that moment, it arms the timer again after
+timer_delete_sync() has returned:
+
+drivers/net/ethernet/pensando/ionic/ionic_lif.c:ionic_lif_deferred_work() {
+	...
+	ionic_lif_handle_fw_down(lif);
+	...
+	mod_timer(&lif->ionic->watchdog_timer, jiffies + 1);
+	...
+}
+
+cancel_work_sync() waits for that work, but nothing deletes the timer again,
+and ionic_watchdog_cb() re-arms itself on every run.
+
+Would this call chain then run timer_setup() on a pending timer?
+
+ionic_reset_done()
+  ionic_setup_one()
+    ionic_setup()
+      ionic_dev_setup()
+        ionic_watchdog_init()
+          timer_setup(&ionic->watchdog_timer, ionic_watchdog_cb, 0)
+
+Can the watchdog also enqueue deferred work on ionic->wq after
+ionic_dev_teardown() has destroyed it and set it to NULL?
+
+Cancelling the deferred work before deleting the timer would close this.
+
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.c b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
+> index 8e8f7d8d174e1..90543c61c75ed 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_dev.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
+
+[ ... ]
+
+> @@ -869,8 +871,10 @@ void ionic_vf_start(struct ionic *ionic)
+>  	if (!(ionic->ident.dev.capabilities & cpu_to_le64(IONIC_DEV_CAP_VF_CTRL)))
+>  		return;
+>  
+> +	mutex_lock(&ionic->dev_cmd_lock);
+>  	ionic_dev_cmd_go(&ionic->idev, &cmd);
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can
+ionic_vf_start() start VFs whose settings were not restored?
+
+ionic_vf_attr_replay() ignores the return value of every
+ionic_set_vf_config() call and then starts all VFs unconditionally:
+
+drivers/net/ethernet/pensando/ionic/ionic_lif.c:ionic_vf_attr_replay() {
+	...
+	if (v->vlanid) {
+		vfc.attr = IONIC_VF_ATTR_VLAN;
+		vfc.vlanid = v->vlanid;
+		ionic_set_vf_config(ionic, i, &vfc);
+		vfc.vlanid = 0;
+	}
+	...
+	ionic_vf_start(ionic);
+}
+
+If firmware rejects a MAC, VLAN, rate, spoof-check or trust setting during
+reset recovery but accepts START_ALL, would the VF run with settings that
+differ from the driver's cached configuration?
+
+>  	ionic_dev_cmd_wait(ionic, ionic->cmd_timeout);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should ionic_vf_start()
+propagate the result of ionic_dev_cmd_wait() for the START_ALL command?
+
+The return value is discarded here, and ionic_vf_attr_replay() also returns
+void:
+
+ionic_restart_lif()
+  ionic_vf_attr_replay()
+    ionic_vf_start()
+      ionic_dev_cmd_wait()    <-- result ignored
+
+If firmware rejects START_ALL or the command times out during recovery, can
+ionic_restart_lif() still clear IONIC_LIF_F_FW_RESET, reattach the netdev
+and return success while the VFs stay stopped?
+
+> +	mutex_unlock(&ionic->dev_cmd_lock);
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-b4-pr60-v4-0-63aac19e6326%40amd.com
