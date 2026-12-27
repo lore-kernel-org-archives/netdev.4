@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356232;
-	b=2gVygLo4ArMQNIaGUCsR1T5gju1ezzlZ39937+HdKBrqQscQuUuzOqC/VfgIcKj99VyA
-	 +2gT/pNT1GtbDmwVpnwR7bClH23C/qh9v5rih6W19kDaxX8qCF+nLc/YX4uongHW1CzYw
-	 R8zSFsswoc9B37DFh34vYopVNvZ/saR2vfIf9kmg9YM7INXyJPjICDgrqMT5T9t5lB3vu
-	 9MriURLLQzFHuUcApTrJibPsTL6u4HoH2YmknNfcQXTdc7OBW7IorCLw4aDL74zds61+J
-	 6r6cBWRNugxi/rsm+UtuACaGq9koD81KD8t2umW0l1b/+bhQoasWy+BkXqrK2w9KPbA==
+	t=1798356251;
+	b=289rQ4XI5aVkMErbwJEo5TO5E+ThEl/Vapjr1NKOfdVBu7eSuupxuzxa9HMoo2i/m6p2
+	 m5Odri7VmrbVTWmIzaj+gZSRIDosahhILtkSfnNvPoufYlSfI6RFqf9Fws3DWabzFepEJ
+	 uEZ7bEZreuFcTuXgoAdz2+JOEHoHlMzCxYW92RpMjdah/iDMuwrIOOa2pV22+ZLsna+h/
+	 557ErYOmRLiRk8QrbfLzvq+KXadGfA4u+Q8IZe0fwEh6ch8jG6L40yIaqb0yRt/ciTG06
+	 O2h59PGk/fUqE2ZQUjrY9ZpdJPmX0UhE2MwWIzuRn2PXcHIjgSgYKxSjDDnivHalBOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356251;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gMKKKsI9j+EjAL5dTxMT8K/NcRTDrTzZ1G058q0aRK4=;
-	b=v4KTG3CIbEk0Ck9m4ZfYfBGh76d/w2yBLPm32HkOW5NP4poau5S3BqJ6MFssK8eG8sA6
-	 N3qbcxQyXG+AWJeZs3MSPhGQDKckIjBwhiafdH1EHwFIcR/pcmk52kbfRQY9TyXEH03rN
-	 bc4jyBPKfwCIB6BTCL4rdn4FKcIu+VT9tP74oX5FdZ1bzSflBXOyN6vEuuoBFBqinZBTm
-	 nmH7YdmIIwHoQUY3GAKbLJknY6TwCdcvUJUtwDdGsUAzH0HTx9GyVXaMlzuklzUkVNdoD
-	 P+3BYndG9faS3Fn/acmE1h+IpRINAgvXHLh7Y/7wzomX5YK1AkEVCJSiFefHKjMjdeA==
+	bh=PePHx0SDaqIFRmlad99QAw4m5BvHkVgIts8PXLPJ+FM=;
+	b=5YiCGopggD955NrT3ZolkH4rJTaT2Em7/Ahg0Za5RykzUsS0KUv1Q+bTMucVFHF5mL6f
+	 HBNfnX4HE0a1DMN0MSUMmJa/KWC5g8mpl3MqZNqTUWLDLSfrOvlDMI8NpLOKUtVEtq/gb
+	 lgb7NKGFCBMiWGKxfV8gPfka4+CwWU/M3ZrgOo+gykdHZ29heT0JkB8sW1QGHkVXmy4qL
+	 8NsQo4huAP8l1ZmVpXXsxz6FtEJB4ymt/dcsFzJb3B0jPyIahiofjWoVxLnSgIDPKP6mU
+	 rx0NPf5/RjYISUuq97qW8lW1sQ7NsrS1E0e8VyXGJHD7samhXUPUVFOwYbHrzmM10Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jaeyeong.cc;
 	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=OUeYJz83;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=VW8bzNvb;
+	arc=none smtp.remote-ip=109.224.244.119
+Received: from mail-244119.protonmail.ch (mail-244119.protonmail.ch [109.224.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C1F606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9C1F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9F5606A31F
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9F5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=OUeYJz83
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=VW8bzNvb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798356228; x=1798615428;
-	bh=gMKKKsI9j+EjAL5dTxMT8K/NcRTDrTzZ1G058q0aRK4=;
+	s=protonmail2; t=1798356248; x=1798615448;
+	bh=PePHx0SDaqIFRmlad99QAw4m5BvHkVgIts8PXLPJ+FM=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=OUeYJz83YT3w0UB/aNhMV9Z1zxDOq7mzoUXLm0RaJzITTdMFmFmkobbiPgWZmFIhl
-	 9s6ubRWujt26ewNwgjrRuHFDQXSmNCD83E1oZ6+ZOgHatyw0jtDE4WqfraG7VLrZl8
-	 WnxIqNj5VIlDVONawrpmLX3EPj7Cn7xPQVXMviCAKrjiqwG574jHhtdgzKlh7igZsC
-	 UguR8OGMFVKH4h4vmowU6cvwLUnlK3xTYjhOhFbii1mrrm9A5/6252u2c1adwagq0C
-	 F0uCwSorlLRX97TKnbNozA/6Lw27h269Cr8oSREivHzLbCYVkeEGPwcBLQ7mipiHi7
-	 huyrnfnufcX0g==
-Date: Sun, 27 Dec 2026 07:23:45 +0000
-To: netdev@vger.kernel.org
+	b=VW8bzNvbJq/rSuXrRSMCG2B3CLqZFiUwUTcDa+ed/OwAXlYtGqgOBsTv5qVK2zp9w
+	 FStdsAaf/Fv3zSH65zn2ILRF04ZqmADBRKH/6QmS4Frm7BLLrGyBfl6SkwTp9SkWaE
+	 fAy1o/yHp0xBKzuWSxVgBFFXDlTgRITc62mlqjImmDoG4pn3fdj6pI0//p1qGvOTcF
+	 OL8Kktdhp5wQ2FtwKZm2uBr83tH8vsoi26LTzqH9TRV5/76YdpbOUwaGZg0q0pmlKf
+	 o1H9sAVWFoNPVLOUZrcZOj0/wFxghZtr/aFofgmAyeamA5pbea6Uhw3wTalb/qPv7i
+	 xtdoyZ+2wOuRQ==
+Date: Sun, 27 Dec 2026 07:24:03 +0000
+To: netdev@vger.kernel.org, linux-atm-general@lists.sourceforge.net
 From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Sridhar Samudrala <sridhar.samudrala@intel.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Subject: [PATCH net] net: failover: include the network namespace in slave lookup
-Message-ID: <20261227.bug108.f36e7f09217db6ab@jaeyeong.cc>
+Cc: Chas Williams <3chas3@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Subject: [PATCH net] atm: br2684: scope device name lookup to the socket netns
+Message-ID: <20261227.bug109.0557ad9597c32ef4@jaeyeong.cc>
 Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: a3f59380feb1faf509ece428b3cf64fb28f18b27
+X-Pm-Message-ID: 68e08559597246cbcf36e93364fad6d2ce162970
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,105 +64,81 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-The failover list is global, but failover_get_bymac() matches only the
-permanent MAC address. A device registered in another network namespace
-can therefore match a failover device in the original namespace.
+br2684_find_dev() searches a global device list. Its name lookup does
+not check the device's network namespace, although device names are
+unique only within a namespace.
 
-Moving a primary device to another netns generates unregister and
-register notifications. The latter can attach it to the original
-failover device again, including installing that device's RX handler.
-Packets received in the new namespace can then be redirected to the
-failover device in the original namespace.
+Move nas0 to another namespace and create a new nas0 in init_net. An
+ATM_SETBACKEND request that selects nas0 by name can then attach its VCC
+to the moved device, which appears first in the global list. Traffic
+from that namespace uses the VCC intended for the new init_net device.
+The filter ioctl uses the same lookup.
 
-Pass the slave's netns to failover_get_bymac() and require both the
-namespace and permanent MAC address to match. Apply this to registration,
-unregistration, link changes and name changes. This also agrees with
-failover_existing_slave_register(), which walks only the failover
-device's namespace.
+Pass the ATM socket's namespace to br2684_find_dev() and check it when
+matching a name. PVC sockets are currently restricted to init_net.
+Keep the numeric lookup unchanged because br2684 device numbers are
+allocated globally. Check for a failed lookup before converting the
+device to its private data in the filter path.
 
 This issue was found with static analysis.
 
-Fixes: 30c8bd5aa8b2 ("net: Introduce generic failover module")
+Fixes: ce286d327341 ("[NET]: Implement network device movement between name=
+spaces")
 ---
 LLM assistance was used for the patch and commit message.
 
- net/core/failover.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ net/atm/br2684.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/failover.c b/net/core/failover.c
-index 4c3894a..67c6726 100644
---- a/net/core/failover.c
-+++ b/net/core/failover.c
-@@ -14,11 +14,13 @@
- #include <linux/if_vlan.h>
- #include <net/netdev_lock.h>
- #include <net/failover.h>
-+#include <net/net_namespace.h>
+diff --git a/net/atm/br2684.c b/net/atm/br2684.c
+index 05712c2..27c43f3 100644
+--- a/net/atm/br2684.c
++++ b/net/atm/br2684.c
+@@ -121,7 +121,8 @@ static inline struct br2684_vcc *list_entry_brvcc(const=
+ struct list_head *le)
+ }
 =20
- static LIST_HEAD(failover_list);
- static DEFINE_SPINLOCK(failover_lock);
-=20
--static struct net_device *failover_get_bymac(u8 *mac, struct failover_ops =
-**ops)
-+static struct net_device *failover_get_bymac(struct net *net, const u8 *ma=
-c,
-+=09=09=09=09=09     struct failover_ops **ops)
+ /* Caller should hold read_lock(&devs_lock) */
+-static struct net_device *br2684_find_dev(const struct br2684_if_spec *s)
++static struct net_device *br2684_find_dev(struct net *net,
++=09=09=09=09=09  const struct br2684_if_spec *s)
  {
- =09struct net_device *failover_dev;
- =09struct failover *failover;
-@@ -26,7 +28,8 @@ static struct net_device *failover_get_bymac(u8 *mac, str=
-uct failover_ops **ops)
- =09spin_lock(&failover_lock);
- =09list_for_each_entry(failover, &failover_list, list) {
- =09=09failover_dev =3D rtnl_dereference(failover->failover_dev);
--=09=09if (ether_addr_equal(failover_dev->perm_addr, mac)) {
-+=09=09if (net_eq(dev_net(failover_dev), net) &&
-+=09=09    ether_addr_equal(failover_dev->perm_addr, mac)) {
- =09=09=09*ops =3D rtnl_dereference(failover->ops);
- =09=09=09spin_unlock(&failover_lock);
- =09=09=09return failover_dev;
-@@ -56,7 +59,8 @@ static int failover_slave_register(struct net_device *sla=
-ve_dev)
-=20
- =09ASSERT_RTNL();
-=20
--=09failover_dev =3D failover_get_bymac(slave_dev->perm_addr, &fops);
-+=09failover_dev =3D failover_get_bymac(dev_net(slave_dev),
-+=09=09=09=09=09  slave_dev->perm_addr, &fops);
- =09if (!failover_dev)
- =09=09goto done;
-=20
-@@ -112,7 +116,8 @@ int failover_slave_unregister(struct net_device *slave_=
-dev)
-=20
- =09ASSERT_RTNL();
-=20
--=09failover_dev =3D failover_get_bymac(slave_dev->perm_addr, &fops);
-+=09failover_dev =3D failover_get_bymac(dev_net(slave_dev),
-+=09=09=09=09=09  slave_dev->perm_addr, &fops);
- =09if (!failover_dev)
- =09=09goto done;
-=20
-@@ -143,7 +148,8 @@ static int failover_slave_link_change(struct net_device=
- *slave_dev)
-=20
- =09ASSERT_RTNL();
-=20
--=09failover_dev =3D failover_get_bymac(slave_dev->perm_addr, &fops);
-+=09failover_dev =3D failover_get_bymac(dev_net(slave_dev),
-+=09=09=09=09=09  slave_dev->perm_addr, &fops);
- =09if (!failover_dev)
- =09=09goto done;
-=20
-@@ -168,7 +174,8 @@ static int failover_slave_name_change(struct net_device=
- *slave_dev)
-=20
- =09ASSERT_RTNL();
-=20
--=09failover_dev =3D failover_get_bymac(slave_dev->perm_addr, &fops);
-+=09failover_dev =3D failover_get_bymac(dev_net(slave_dev),
-+=09=09=09=09=09  slave_dev->perm_addr, &fops);
- =09if (!failover_dev)
- =09=09goto done;
-=20
+ =09struct list_head *lh;
+ =09struct net_device *net_dev;
+@@ -136,7 +137,8 @@ static struct net_device *br2684_find_dev(const struct =
+br2684_if_spec *s)
+ =09case BR2684_FIND_BYIFNAME:
+ =09=09list_for_each(lh, &br2684_devs) {
+ =09=09=09net_dev =3D list_entry_brdev(lh);
+-=09=09=09if (!strncmp(net_dev->name, s->spec.ifname, IFNAMSIZ))
++=09=09=09if (net_eq(dev_net(net_dev), net) &&
++=09=09=09    !strncmp(net_dev->name, s->spec.ifname, IFNAMSIZ))
+ =09=09=09=09return net_dev;
+ =09=09}
+ =09=09break;
+@@ -368,9 +370,12 @@ static int br2684_setfilt(struct atm_vcc *atmvcc, void=
+ __user * arg)
+ =09=09 * This is really a per-vcc thing, but we can also search
+ =09=09 * by device.
+ =09=09 */
++=09=09struct net_device *net_dev;
+ =09=09struct br2684_dev *brdev;
++
+ =09=09read_lock(&devs_lock);
+-=09=09brdev =3D BRPRIV(br2684_find_dev(&fs.ifspec));
++=09=09net_dev =3D br2684_find_dev(sock_net(sk_atm(atmvcc)), &fs.ifspec);
++=09=09brdev =3D net_dev ? BRPRIV(net_dev) : NULL;
+ =09=09if (brdev =3D=3D NULL || list_empty(&brdev->brvccs) ||
+ =09=09    brdev->brvccs.next !=3D brdev->brvccs.prev)=09/* >1 VCC */
+ =09=09=09brvcc =3D NULL;
+@@ -548,7 +553,7 @@ static int br2684_regvcc(struct atm_vcc *atmvcc, void _=
+_user * arg)
+ =09 */
+ =09atomic_set(&brvcc->qspace, 2);
+ =09write_lock_irq(&devs_lock);
+-=09net_dev =3D br2684_find_dev(&be.ifspec);
++=09net_dev =3D br2684_find_dev(sock_net(sk_atm(atmvcc)), &be.ifspec);
+ =09if (net_dev =3D=3D NULL) {
+ =09=09pr_err("tried to attach to non-existent device\n");
+ =09=09err =3D -ENXIO;
 
