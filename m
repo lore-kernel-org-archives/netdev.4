@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798363574;
-	b=oEfl1mFeE3ViqiebxxLEmxATGTAyweMdbsffuuAuOmvfyY2XJztQK/kAh4W04mdPnTzD
-	 XLVuo548DIXvtAmwau7WashXpCvm3vA+bqFx5/ctOp/WBtfh7K0+AGvXkkumCNi8m4mqd
-	 I50B/ZWafSgVGrHAagqA+NkFWhLbPsrR5JJGWhkemciNCRhh6STAucaOsivx+eUEhW++2
-	 kMmmVswwT4nNSQ5dTTahJmzPVi67TgPPheBu8r9hgOeJnIJyyjvCQkJPY4XiJgNNtCdoc
-	 2gjbvrR7ZhcuTlAslVoA6WMrJwjrGaGUTBScIGCYu5AlZordxKHwsSu+yjF9yzLJYyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363574;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798363734;
+	b=VHOSO4nHvRTtESq+jIAmutSFHr6+YVwCJCmjAtn9MFFPE94zIw5aMm5LMZQvWxl50Kfn
+	 hWyFWV70d6fHo5dPy/rbDBaeUMJyfj9137LnLBuwShCGbcCSC5T+L+o8sMFrIBwYOnpKF
+	 R9yW051ON/OkiIPzlsWvmwykol29bOLskDsYrygdiPOSStKRR+52ubmc6zs2eO8pijXr6
+	 9ziC6q6Ox+M5qYw0Ssn7yFCCKSxo/kpNC/s9vIafbd3sxzj5gxs0qBrFaHnnoFvH1LkkI
+	 rR9m1x/7qn7nmzLhl60cjIsoTTOUwvrbJITIKA03GrBd/Sd+4IObQV2zZOmkAIs01/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798363734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FX6bbWWCzrG19sF1IonrR6fOMKKnj0quDhZejcaP/BY=;
-	b=Wm/klCu1qfUWtgWFeOJif2uBm+vJNWQkO9L90sfQGqK0A0rdxJLfh0A6D7PLYhY6bwB3
-	 VDvPzJ7EHKYpfDqHHKPSn26LFWETCy9JIcg9zQktbuQA5/V+WSJqb/J/ocQ+DQdN1ZTua
-	 bz20od0VBIk5ma66Res4zBwEPsFprpemF1flv/B9K4aS16SVXhlpd3gKFPpV2ZOoetIuW
-	 rSLVVgyw1Z2OHaUQzSrnsl6FlMfjQ0rzvDZWglSo22tA+0OgTrV/cSCUQ/u2KauD7W9Pk
-	 FdfKgGfE/AYf5wjCl5NZvEzXZw37xwzM8Q6wpDYeZNLmJQq6ERfctveDnFHUnnl3F1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
+	b=M9KIFRQO3eUl1bqmFBmkL1d/44P5cdMX9OvHJw6fFevfKao28VGDVuXWs2if30gPDqef
+	 A1SKN3eMiByMu/BKq99SwrRptJYIKkvdEBF7BFgjzWrFiRPh1oOiw56R5arN3MVe4CDCM
+	 dLGsiakQqtpTvGOU2/kKeCd9PxSRw13R7lIlbkJ04mqDCir1PKsx8aA2zVCz4/+tDPDdj
+	 uiMOidMa0DPruiK/BzZhe+dUnhKiMQc0zxddAi+RqoTegLTsRgpPXq0SJ2MEeIMDW5Sg8
+	 BbNimRV45nD3PkGHtmZatkr/b1WxYgpgGbF40kCd5VqbEezcAqRjvy52bYG0WkgNRsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y7qgcf1Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEFF606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 09:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDEFF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05D2606A321
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 09:28:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D05D2606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y7qgcf1Y
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b8fd3018cbso37585377b3.3
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 01:26:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798363573; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RGs0UFJow3PskpJn7ZUsYwyO/LpsrXHygiZ30/WhtR9XqI0CnVGn6pbwW4COOrDxnp
-         BrsRTiPC30Om9K+mnKIZqtIf47+30muj2XSqoTYC2Rey8Ok8/aAWd1Df/YwRFHoY4HKv
-         4UcezctAPiHo5+6ylIMExBGTEMg7jantetMbHV2xD3TGdBAa9evmiygN+d5MbEZEmsqf
-         HgEp3gBeQuFf+XA1irzfqqiiKd7Ivcc+IJe2/QAS8W06a5kK224yAhZ6nD4SLTlRHpo/
-         TXhoDcnuobIjBHp6QNjfrgoi58Hf9Hx/NnrPYYeOIv73yX+8VJiFwcxlI9cKgZ/EX5nb
-         zx6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FX6bbWWCzrG19sF1IonrR6fOMKKnj0quDhZejcaP/BY=;
-        fh=CQKef9nT/Cphuykn02k8r4U/K/+MjQF1GZQAgHY4yvA=;
-        b=cG+XIycEttgM1uAW87wS16L3YJmEGjchiU691oL+cDik+MDLiulMVMxsHLyKF1khuq
-         2k7xQOL/Dz0BQBKGS89/zrzES2bVm17mc07RZ0nWfnf9mAkfHQjQM+7yGfprLmfJw5fl
-         QT8vwCX6n2iQQz4tD8KRigNhVjQUv4XwTmqrKazY8rGhaDsxzd4fB73BJprwWce1vgTm
-         GUEH26BW1eRmL+tfrED6QqDKPIHiHfm4nlBPiJkg/wHnO7Sn9lA527+JEQa4rRR9obRU
-         CnJSTSCHr+S0iG8Bla+7scSm2WPMbMUzWD69v3vHfjQeOdkwCEnIhEFqMcCxIwJeNA2D
-         o/Zw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2a394335so5924512eec.1
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 01:28:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798363573; x=1798968373; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FX6bbWWCzrG19sF1IonrR6fOMKKnj0quDhZejcaP/BY=;
-        b=Y7qgcf1YY5rYPtw0rEM/9XjoqNusMJ+YtkAQf3R5B9iJ5yhn7JjnXIALRtoB+C2OUK
-         6MPyM3WzgO6KIgAscbgcZCSXJAzqupxb8umtEZ9mZCGy+GhAeCmKgqVpl9n3Oah8YBU1
-         5P/fz/8KOIq+Rr5sgXFllBdN6UP9jb2ev1rmNCeFqkQR4EXdk9zalml9ZMvVqo7NZudH
-         UkVNPAIu3ElQsfZR7S4vyufXMB+v4oWBTQUzk47nWc6+SGsAdiiIcsWuFhJ6kHbY63gQ
-         2wRrfSBxVF7RizYd9LrlU3QYNG7njdvo5FTtsbO7KjQgdD/nR8TnJWXfnbqhELZXed81
-         iJcg==
+        d=gmail.com; s=20260707; t=1798363733; x=1798968533; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
+        b=UIBMdMU4TiN7etcyJL0Yb2/4ZvNGrlrkfsJGz63yBAtwRTpNdD63PkqdeRG4Yn30NN
+         SHqrETitpTxAtFaRTNJ+OlKwBhYEYeKdcyKmmoW4CUrOW69C3Kz6TQVt+5CVT9Wwq2+H
+         tXskkdmSlOiTSKsqPOPZFFm8ZfsEb8sntsmk2Tn7UbrG1wOpAg1bZhAkkSIlVGnHZYNC
+         QrUCDR0yaRryjk7iWjOsD0NX7X/w0z0ywJejuHmGjsbFTNCamLs382vBJPB9AtsEu7Iy
+         2VgmlXgWv6sSb95gon3X0mIS0y8m8GPSvawy6MNsR+TfqtYeEvxeqHNaeor27EvvFHS3
+         ydJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798363573; x=1798968373;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FX6bbWWCzrG19sF1IonrR6fOMKKnj0quDhZejcaP/BY=;
-        b=mgD0yvYip+/c/zxuykdh0pxv3AEXpDWg3azGgqhMMvwFF35wflqCp+afXpOrVPVZdi
-         en7F9StxmSoIkdvDNfTQ7JTWSS64i6k8eDSO2+K9uyjuDS1fWDP2mFWd5LOJmHY5/vAv
-         deW1WZRrW2rDwmjvjoDM5ws7ROpyJXwXIrqr3zFS6MUmtsJBqGp7Jj70rSivonybCwfM
-         iUOWGZ5EPt7MZj1h8Lj9fLR1sjROqFychpIacg9uIFwrlAl2OyUbX+/WXjmIYsm+teua
-         YcV8Tyy7FsBDhU2amQ1vxB6cjLFWUhwLUGyNuLBEs02DWCL+YVsxqJOGQ59QE6L87h50
-         D1AA==
-X-Forwarded-Encrypted: i=1; AL+hErEav5AVwJr04kaeI2q7a02+UfA19gx5FEBKibd47+DHQI1lIZ0zh2DYB9SP9n4lY6OmjcAWG/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESdtU4JcUdcD0RMknHV7b6GtNIJsJc3yqIKdppowZF0gDR2VY6
-	/4Fqqpwj47tsdHQrEQvy3oW2VWxIPlJIMlH8s77EU9BrQj14v3vBBVlJoFMr9PfMfdHTjbfJiq0
-	CtcYHD1ZrO7tRVJavJH5r1ivdKnluWr8=
-X-Gm-Gg: AZFdTZeqjc3Hx/tMUDovsVkNUwc5u802K2S763KswwAluptOkITQA8gPJ5BuFpRS2fC
-	MEdFtMsTOAerwD3bkny2tmwRcZtI6EEbMXGtxH/ySR4GKTx1EA4PFxD/lFKH9o6M+is1r+L9wzO
-	mHqECGABUxFSGwHDjM068nj2PpAQEv1u5/kDWA2gYcsmWGOnlier6gxDPjTTYvjHa//d0SJFthn
-	CJM/GyGYDaaglYMlNfK8v/hyOhjRGKIBLG4lmES68jBt4jDBE2HPOelVhsm6TTjrMTTOcOP2rET
-	lpNlRc/429EeytSlGQhwb/edhWQ5CHhyUxPeAtl0ZCoa2jpMLTayugkj6fbpuiCUhEzdHZUHy7l
-	jL6shPz5cbTiCBPqB8B/itM1h5OiuzmzuDFf5r5Qek33yXtJQ+qTNTXMZhuBiZqyrQMerpqLm3n
-	HBRpZmO27UFS6mRRA=
-X-Received: by 2002:a05:690c:30e:b0:8b9:139f:e474 with SMTP id
- 00721157ae682-8b919320a49mr51544887b3.31.1798363572824; Sun, 27 Dec 2026
- 01:26:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798363733; x=1798968533;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
+        b=Zc2IqDq+uHOvajfTNyJ8aeI0ks0nVsGlpYy18FbuCnqRBKP5ZjDLwH3jKFXAH7yhtg
+         2gYLVsHmZ9uhkYETwyZgv9pEkrI062/g4q5iJcBZdoDLgygWUD7ZrfbrLPjwXmm7sxNd
+         IV9MuZjdb3zuOXrWgs9ZWfgf7DoYqq3ci4Z4qMJghgzi1snduqYaxAjFU7y5luUe27QB
+         OsdTlJkdmS7zPw63YTHo1mOvaJvSt5qVi+7qdbKvoxHZ4uyafa/jLWSv7cZ47lTY3a1C
+         N1o8uBlDBKrfSNu9aXqCycz/txsqQnMbOHzXaWZ0dSw5/NunyaV9ulEvUq/yE9aGS4bz
+         x4dg==
+X-Forwarded-Encrypted: i=1; AL+hErEFXArLVHyU1kAmsGzkS+WZc1vK8MfzZzKoBENrLGRWF70Vlx2IJWmdvCeseSCMtYjTufigOK0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcMTD4Tp/ciLmzpKyEfxcZMtpnnZubN/WZRZxjTCxVXMpwMAjq
+	Y+MLfy7Zw1h9ZekixdqxQtPG1A3OBMFoxCDkuDWX1/sDpDPQn1RKFgQN
+X-Gm-Gg: AZFdTZfcWtG+65PaB11hx+PoH3op21pppqBxVKbMYk5zCufrC50l0vpSJgu4ompVf71
+	kHF2oZEyDOZP+LymV6xhzdRlCG+L0YX/B+SNmgbzsp5ZeH2qzAhqX+M8g2RmUYcjRGQC/CboTLO
+	TTAVObSQKdm0q3LWrr5UZzw0gzajAP+UdaoI5lDaOZM4MKH1ZC+bAE4yzY/kJ2ulbkK3hxzsAB4
+	ad2ptm1Ezj2H4iRD5e/6WN/W28rRubZdvCj56faXdR26yi1y2RB4nGURIEfG21BKKbvvls5hMgN
+	9NdyK2ueC81J7TZ3xMmDobCiHf1PQ9l1E226JyWNWTDJjGZXXhPvS+/BosJrPaSNN9AVxalgG3M
+	lR/U2R3uB/KZSE1WMX0JegLBssZuzhkVkUel9uYExvIHJjwpU5rW7CdrxRgm9zEi4a7y9mKaIU/
+	U0ThP8lhEmZOwcWV46/xcOxUYSq6VK1HirCf+1H2P0Jt/QjHzM7gHC6ItGStZX95Iw5tJgr7u1q
+	E233phVo1rTFiDPEnbMSpsnYgjiQuQ3tW9FEzCGmetYDu2gfW4hwnAZE6sIAHO7HEPYqCDswsSi
+	somzXM4iZeYywenUm2c0zXOpFRrqeBWNmLaV8QrdSxUHYc+lgjmV+BjOt9Lk3VBRBJti95y+hbr
+	HaGIubnlOU9yrA4RJS5n+PT7spAlmd+3Ksvb4NQsdJnqw
+X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr23574035eec.6.1798363732543;
+        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm41851943eec.25.2026.12.27.01.28.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Daniel Borkmann <daniel@iogearbox.net>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org,
+	co+388b6aaeaf83499b@bugs.sh
+Subject: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
+Date: Sun, 27 Dec 2026 01:28:28 -0800
+Message-ID: <20261227092827.19088-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,246 +107,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220132659.75794-4-bestswngs@gmail.com> <179799675894.179043.17587769658767716755@kernel.org>
-In-Reply-To: <179799675894.179043.17587769658767716755@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Sun, 27 Dec 2026 01:25:35 -0800
-X-Gm-Features: Aa3M54ouh_gXUx77I-eLb-gpXVcjYPcbd_S2gh-dDFXDEmw1-q2C-PV8OljXJOQ
-Message-ID: <CANgPUi3oYjXJ9m-2sLpwr4P=L70cpQhWZ-__hTgbxus-eZtuGA@mail.gmail.com>
-Subject: Re: [PATCH net] net: neighbour: reject invalid skb network offset
- before __skb_pull()
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu, 
-	stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 7:32=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 0 =C2=B7 Low: 3
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The fix is incomplete.
-> - [High] The patch treats a symptom, not the cause.
-> - [Low] The Fixes tag names 1a37e412a022 ("net: Use 16bits for *_headers
->   fields of struct skbuff", May 2013).
-> - [Low] The new invalid-offset drops in neigh_resolve_output() and
->   neigh_connected_output() use SKB_DROP_REASON_NEIGH_HH_FILLFAIL.
-> - [Low] neigh_network_offset_valid() was inserted between the existing
->   `/* Slow and careful.
->
-> --
->
-> net: neighbour: reject invalid skb network offset before __skb_pull()
->
-> This patch adds neigh_network_offset_valid(). It is called in
-> neigh_resolve_output() and neigh_connected_output() before __skb_pull(),
-> and drops skbs whose network header is outside the linear data. The
-> problem it targets is a negative skb_network_offset(), caused by a
-> truncated 16-bit network_header on a netkit device created with
-> IFLA_NETKIT_HEADROOM =3D 65535.
->
-> > Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct sk=
-buff")
->
-> [Severity: Low]
-> Is this the right Fixes target? 1a37e412a022 made the truncation
-> possible in principle.
->
-> The trigger that users can actually reach is the unbounded
-> IFLA_NETKIT_HEADROOM parsing. That came in with b9ed315d3c4c ("netkit:
-> Allow for configuring needed_{head,tail}room").
->
-> With the tag as written, stable would take this into trees that have no
-> known trigger. The netkit commit is also not referenced.
->
-> > diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-> > index ae2db3912454a..fe6e485f709ca 100644
-> > --- a/net/core/neighbour.c
-> > +++ b/net/core/neighbour.c
-> > @@ -1614,10 +1614,22 @@ static void neigh_hh_init(struct neighbour *n)
-> >
-> >  /* Slow and careful. */
-> >
-> > +static bool neigh_network_offset_valid(const struct sk_buff *skb)
-> > +{
-> > +     const unsigned char *nh =3D skb_network_header(skb);
-> > +
-> > +     return skb->data >=3D skb->head && nh >=3D skb->data &&
-> > +            nh <=3D skb_end_pointer(skb) && skb->len >=3D skb->data_le=
-n &&
-> > +            (size_t)(nh - skb->data) <=3D skb_headlen(skb);
-> > +}
->
-> [Severity: High]
-> Does this check close the bug the commit message describes? The same
-> unchecked pull of a possibly negative network offset exists in
-> dev_loopback_xmit():
->
-> net/core/dev.c:dev_loopback_xmit() {
->         skb_reset_mac_header(skb);
->         __skb_pull(skb, skb_network_offset(skb));
->         skb->pkt_type =3D PACKET_LOOPBACK;
->         ...
->         netif_rx(skb);
-> }
->
-> On the same netkit setup, loopback clones reach that function before the
-> original skb gets to neigh_output():
->
-> IPv4 broadcast (RTCF_BROADCAST) or multicast loop:
->
->   ip_mc_output()
->     skb_clone()
->     NF_HOOK(NF_INET_POST_ROUTING, ..., ip_mc_finish_output)
->       ip_mc_finish_output()
->         dev_loopback_xmit()
->
-> IPv6 multicast:
->
->   ip6_finish_output2()
->     NF_HOOK(NF_INET_POST_ROUTING, ..., dev_loopback_xmit)
->
-> With an offset of -65536, __skb_pull() computes skb->len -=3D 0xffff0000.
-> That wraps to len + 0x10000, which is still >=3D data_len, so BUG() is no=
-t
-> hit. skb->data ends up about 4 GiB past skb->head.
->
-> On receive, skb_reset_network_header() truncates the offset to 16 bits
-> again, so ip_hdr() and udp_hdr() still point at the real headers in the
-> headroom. The checksum is treated as unnecessary, because
-> dev_loopback_xmit() sets CHECKSUM_UNNECESSARY or the skb is
-> CHECKSUM_PARTIAL. udp_recvmsg()->copy_linear_skb() then copies from the
-> wild skb->data to userspace.
->
-> Could an unprivileged user in a user namespace use this for an
-> out-of-bounds kernel read, which either leaks memory to userspace or
-> oopses? Two examples are a UDP broadcast with SO_BROADCAST, and IPv6
-> multicast to ff02::1 with the default mc_loop.
->
-> br_arp_send() has the same pattern before netif_rx():
->
-> net/bridge/br_arp_nd_proxy.c:br_arp_send() {
->         ...
->         skb_reset_mac_header(skb);
->         __skb_pull(skb, skb_network_offset(skb));
->         skb->ip_summed =3D CHECKSUM_UNNECESSARY;
->         skb->pkt_type =3D PACKET_HOST;
->
->         netif_rx(skb);
->         ...
-> }
->
-> A bridge takes on a port's needed_headroom through update_headroom(), so
-> a bridge with a netkit port looks exposed as well.
->
-> [Severity: High]
-> Would it be better to fix this where the oversized headroom comes from?
-> netkit accepts the full u16 range for IFLA_NETKIT_HEADROOM, while the
-> neighbouring scrub attribute has an upper bound:
->
-> drivers/net/netkit.c:netkit_policy[] {
->         ...
->         [IFLA_NETKIT_HEADROOM]          =3D { .type =3D NLA_U16 },
->         [IFLA_NETKIT_TAILROOM]          =3D { .type =3D NLA_U16 },
->         [IFLA_NETKIT_SCRUB]             =3D NLA_POLICY_MAX(NLA_U32, NETKI=
-T_SCRUB_DEFAULT),
->         ...
-> }
->
-> netkit_new_link() and netkit_set_headroom() then store the value without
-> clamping in dev->needed_headroom and the peer's needed_headroom.
->
-> With headroom 65535 and hard_header_len 14, LL_RESERVED_SPACE() is
-> ((14 + 65535) & ~15) + 16 =3D 65552. That does not fit in a 16-bit header
-> offset. skb_reset_network_header() states that invariant:
->
->         DEBUG_NET_WARN_ON_ONCE(offset !=3D (typeof(skb->network_header))o=
-ffset);
->
-> So every builder that calls skb_reserve(LL_RESERVED_SPACE()) and then
-> sets header offsets truncates them silently. For example,
-> __ip_append_data() writes the IP and UDP headers via ip_hdr() and
-> udp_hdr() inside the headroom. The bytes at skb->data where those
-> headers belong stay uninitialized.
->
-> Anything that runs before, or instead of, the neighbour pull sees this:
->
-> - netfilter POST_ROUTING: NFQUEUE or NFLOG copying skb->data to
->   userspace would expose the uninitialized header bytes.
-> - the dev_loopback_xmit() paths above.
-> - helpers based on csum_start.
->
-> The commit message says "device paths that allow oversized headroom need
-> their own fixes", but the patch is still Cc'd to stable.
->
-> Would capping the headroom so that LL_RESERVED_SPACE() stays at or below
-> U16_MAX remove the need for a per-packet check in neigh_resolve_output()
-> and neigh_connected_output()? The cap could go in netkit's netlink
-> policy and netkit_set_headroom(), or centrally wherever needed_headroom
-> is set.
->
-> Several terms in the helper also look redundant:
->
-> - skb->data >=3D skb->head and skb->len >=3D skb->data_len always hold fo=
-r
->   a sane skb.
-> - nh <=3D skb_end_pointer(skb) follows from the skb_headlen() term.
-> - The second check inside the do loop in neigh_resolve_output() repeats
->   the check at function entry. network_header does not change in
->   between, and after dev_hard_header() the offset is positive.
->
-> [Severity: Low]
-> This isn't a bug, but the new helper now sits between the
-> "/* Slow and careful. */" comment and neigh_resolve_output(), so the
-> comment describes the wrong function. That comment pairs with
-> "/* As fast as possible without hh cache */" above
-> neigh_connected_output(). Could the helper go above the comment instead?
->
-> > +
-> >  int neigh_resolve_output(struct neighbour *neigh, struct sk_buff *skb)
-> >  {
-> >       int rc =3D 0;
-> >
-> > +     if (unlikely(!neigh_network_offset_valid(skb)))
-> > +             goto out_kfree_skb;
-> > +
->
-> [Severity: Low]
-> The new invalid-offset drops here and in neigh_connected_output() both
-> end up in:
->
->         kfree_skb_reason(skb, SKB_DROP_REASON_NEIGH_HH_FILLFAIL);
->
-> include/net/dropreason-core.h documents that reason as:
->
->         /** @SKB_DROP_REASON_NEIGH_HH_FILLFAIL: failed to fill the device=
- hard header */
->
-> On this path neither neigh_event_send() nor dev_hard_header() has run.
-> Should a different drop reason be used here? As it is, drop monitor and
-> kfree_skb tracepoint users would see a corrupted network_header reported
-> as a hard header fill failure.
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261220132659.75794-4-bestswngs%40gmail.com
+IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
+U16_MAX and store it directly in dev->needed_headroom and
+dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
+tailroom reservation on every locally generated skb, and when
+LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
+IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
+skb_reset_network_header() truncates the 16-bit skb->network_header
+offset and leaves skb_network_offset(skb) negative (-65536). In
+neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
+moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
+the link-layer header out of bounds:
 
-Agreed. As Ido noted earlier in this thread, I will drop the neighbour
-check and cap IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy in v2 with
-Fixes: b9ed315d3c4c.
+  BUG: unable to handle page fault for address: ffffed1040930001
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:eth_header (net/ethernet/eth.c:86)
+  Call Trace:
+   neigh_resolve_output (net/core/neighbour.c:1632)
+   ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:236)
+   ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
+   ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4/ip_output.c:1536)
+   udp_send_skb (net/ipv4/udp.c:1212)
+   udp_sendmsg (net/ipv4/udp.c:1494)
+   __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
+   __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception
+
+Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
+NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
+encryption encapsulation while rejecting excessive reservations at
+device creation. Found with LLM-assisted review, reproduced on an
+unmodified kernel in QEMU, and tested against netkit headroom/tailroom
+reproducers and tools/testing/selftests/net selftests.
+
+Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
+Cc: stable@vger.kernel.org
+Suggested-by: Ido Schimmel <idosch@nvidia.com>
+Reported-by: <co+388b6aaeaf83499b@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - Limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy instead of adding
+    skb_network_offset() checks in neighbour output (Ido Schimmel, Sashiko)
+  - Update Fixes tag to commit b9ed315d3c4c
+v1: https://lore.kernel.org/netdev/20261220132659.75794-4-bestswngs@gmail.com/
+
+ drivers/net/netkit.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+index 0753c0b531c6..edc07d646e1e 100644
+--- a/drivers/net/netkit.c
++++ b/drivers/net/netkit.c
+@@ -25,6 +25,9 @@
+ #define NETKIT_NUM_RX_QUEUES_REAL 1
+ #define NETKIT_NUM_TX_QUEUES_REAL 1
+ 
++#define NETKIT_HEADROOM_MAX       1024
++#define NETKIT_TAILROOM_MAX       1024
++
+ struct netkit {
+ 	__cacheline_group_begin(netkit_fastpath);
+ 	struct net_device __rcu *peer;
+@@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
+ 	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
+ 	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
+ 	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
+-	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
+-	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
++	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
++	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
+ 	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
+ 	[IFLA_NETKIT_PEER_SCRUB]	= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
+ 	[IFLA_NETKIT_PAIRING]		= NLA_POLICY_MAX(NLA_U32, NETKIT_DEVICE_SINGLE),
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+-- 
+2.56.1
+
