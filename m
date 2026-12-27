@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356787;
-	b=qjf00uSareDCLsK2FdpzPs5Pfu76XdW2LB5YqbMMysz8lTLInBEVQo+W2GF9p1gG6rvh
-	 sC1oiAMckasBglk+P5jv9NNnFG31pDevgk77nPwTyZYcVarvGi1Qsf+FUaT0pFy5hyKjQ
-	 Yyd1gRsP/nronKBT1FWHZrhudGrdFxTYWszzduuCXgnrWnOOO/uUtpJt3ZGSLEvEbzKyl
-	 UnSOYxRrA1XgqEBOAKGJfIPrzlWtOkh+reAp0KlVjKQC0/p+orDPWa4yEZNb2HOtSXpt7
-	 OwKaizUBcCv4R4vPPPckeEVGO94jyXcC9rTID1SMhu7tM8jLdfY/8izZ6/MVoMeqDhg==
+	t=1798356853;
+	b=DrNFeriyokawHkXu8gVzK1wKiXYXj41Jz49p2BNzZD2zD0Z0ofVeSlZteXnfF4OzZJ3t
+	 e4ip2ThwA2TVsMGaFS79oNxRBzJuYxwQEJr04/R5KY2PQA+PGa7J/JuQeeKQJcIviHdwj
+	 vMkB4jXiQtivy6SsEuaCGDDzMvXUTwUu7fEIkt7TG5QVHfUSauVS0sPgcST/TMhKqEMT5
+	 0ICGAGxWGCmB1urtYHXqAefjKee5cNGbpJVY+Xwz6TAmNaHFdL7SYWmMDazH8zkoLPxMy
+	 Xd16cKmYI8XQF8DDdt/F7DyuoNPT5up7OV25c4FhEh9j/TS4UTfcO0hDjLjgYovup7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356853;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i2DKEAofK59+YoWETThSO1hpBZUOhpdAKqcNHY5nIvk=;
-	b=NMspTtwMLQdqp9qEkKRIiB6/nA9slq1LFuHciOSTmf0DeJ02XDTckB6HapdBnKB5rQ30
-	 maYREH7IFfK6XCrETT4UC2UShUjBTkjyNqh3U1t88duvqcWnRkv/UsKaYHi5oKe1lBTK6
-	 RE6UxN9eyJEtntBCaFGpi0SePo5k99HYqcdmKRqvw/POCFZqmg90EAoAqrh1KUxH3cnDW
-	 jyivhU3RnjS5co84k4rJcw4AFceYV0tKxQLkuPdRq0tfD3VCnaMIef3q6mzVxXkeJHNhU
-	 VZw0gyvA6WqEDQjrgX2RzIKJWRW7zzDAYHBlS0kuQCXJdDFMU2pXdkBqr/dnGcRHPQg==
+	bh=LPACdFUqIt1pryoE9GCLp76T/eLJlk7fgdCiM2KCJOc=;
+	b=HNMqrjdJVLmkREDfGkxvMk95VsF19HufgmL1fZQNiXfV4sNdJpz8eSWe7FWVuTCKosZm
+	 KLzbMtzmM245Oq+HRdN0tRzqBhJ8gr5jcyZdd/eASY9HD6r7b/c50ADsUJd/KLS+L91kq
+	 volAW2yvMBGdjSPphRMkoMmMdLNFSZpr4KVcF8iDBhAOBbgCHfDJyy43KloPU3UQWAiA6
+	 I9Sve+Cl4/yOz7N+lr+n82Vmp/7QFSGgivPWyj6WoNM7vauMnfH+lOPJDcfXShhwen2+V
+	 3OsGVnvWPwCaxCwUKu7o4E4lS+aYso/DNO8CV9icp5TP1/yRRZ+iuONb6JY1mB+Alhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jaeyeong.cc;
 	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=hiZxlim5;
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=S8r6XOtB;
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F382F606A31A;
-	Sun, 27 Dec 2026 07:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F382F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325D8606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 325D8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=hiZxlim5
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=S8r6XOtB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798356783; x=1798615983;
-	bh=i2DKEAofK59+YoWETThSO1hpBZUOhpdAKqcNHY5nIvk=;
+	s=protonmail2; t=1798356851; x=1798616051;
+	bh=LPACdFUqIt1pryoE9GCLp76T/eLJlk7fgdCiM2KCJOc=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=hiZxlim5z1JSfwkI2I1gOiQ33OBA+dXfQVLUrtINPCXtUh4jBa7lQ1PnMNT9GEWYL
-	 Ycl4ijQa1lLRbzbAvMigTDBcg2tZUBgDetuEyJSCWHnFVdAE9RU9f2zJ2u7AruSTV+
-	 0LTDEn3nUofuzQDk3Ozu7EI5pGuqiHGe1eLfmeZ8os66KXHkVNduQyM1s5rk7umA3m
-	 uO7L9uoV0yuAIxsSWPnnggYScO0wfCTbJnhqqkgU4XuRVTWSYJ42VXnvTPN119hJHe
-	 jklRhXFiHm5eh++4MEsKrXywmqeqxLaVByeCuysLIcnXBvhrvRPL5+TZ7u3Au+SLU7
-	 xrUCDYAFRdZtQ==
-Date: Sun, 27 Dec 2026 07:32:59 +0000
-To: netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+	b=S8r6XOtBhbDZJ1Jh2XOY43ogInBF+DLHeb1B1CuqEw27cQj3kGBeIzWLe6W5S2t96
+	 NuhDAvO9BwCOFT9/viWGRAo+SoC6fMHjZVSEMtHrbcdFyZJIZwdn5Joy4jOPzB0y47
+	 uBFe98I1fHKPdrqjYxkcIYCq1eiBmMGBkowFjrvwnbsGLnrAfLlupowZq8ZMm00cZe
+	 rO7vMamG79UE2aRtPqfUJaG1M7jc64/14T6y8mMf2bHnmagfPNNYgf0KR+AhrmHKpA
+	 QBNhtFY0Rrp5aaobWbOxoJFo3ofaQqFs0lEpRvXX74WtkEubQhdfMw5/YY7DzNiJut
+	 hwpOS4OYaHmOQ==
+Date: Sun, 27 Dec 2026 07:34:07 +0000
+To: netdev@vger.kernel.org
 From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net] net/mlx5: Serialize final devcom component put with lookup
-Message-ID: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Subject: [PATCH net] net: linkwatch: look up the lower device in its own netns
+Message-ID: <20261227.bug105.2ce961a6b6ae77d4@jaeyeong.cc>
 Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 84b6141f3870e3067ae2dabaab7d90d97fcf400d
+X-Pm-Message-ID: f27c0755e8be0117a896601e018662602db80935
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,61 +64,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-A devcom component can reach a zero reference count before its release
-callback takes comp_list_lock and removes it from the global list.
-Registration can find that component in the meantime and increment its
-zero reference count. The release callback can subsequently free an
-object that the new registration is using.
+default_operstate() follows dev_get_iflink() to find out whether the
+lower device is the reason why an upper device has no carrier. The
+returned ifindex belongs to the netns the lower device lives in, but it
+is looked up in the netns of the upper device.
 
-Use kref_put_mutex() for both component put sites, including the
-registration allocation-failure path. The final decrement and list
-removal are then serialized with lookup and kref_get() under
-comp_list_lock. The release callback receives the mutex held and
-continues to release it after unlinking the component.
+When the two devices are in different namespaces, the lookup finds
+either nothing or an unrelated device that happens to have the same
+ifindex, and the carrier of that unrelated device decides whether
+"down" or "lowerlayerdown" is reported.
+
+The check for iflink =3D=3D dev->ifindex has the same problem. It is meant
+to catch devices without a lower device, but ifindexes are only unique
+within a netns, so it also matches a lower device in another netns that
+has the same number.
+
+With a veth pair whose peer was moved to another netns and then brought
+down, /sys/class/net/<dev>/operstate shows:
+
+  peer location, state of the unrelated device     before  after
+  same netns                                       LLD     LLD
+  other netns, no device with the peer's ifindex   down    LLD
+  other netns, unrelated device has no carrier     LLD     LLD
+  other netns, unrelated device has carrier        down    LLD
+  other netns, peer has the same ifindex as dev    down    LLD
+
+  (LLD =3D lowerlayerdown; unrelated device =3D local device that has the
+   same ifindex as the peer)
+
+Use the link netns provided by rtnl_link_ops->get_link_net() for the
+lookup, and treat an equal ifindex as "no lower device" only if both
+namespaces are the same.
 
 This issue was found with static analysis.
 
-Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Fixes: 8c55facecd7a ("net: linkwatch: only report IF_OPER_LOWERLAYERDOWN if=
+ iflink is actually down")
+Link: https://lore.kernel.org/netdev/879af1e3232451feee4a306c1e757bef188b0e=
+e4.1600770261.git.sd@queasysnail.net/
 ---
 LLM assistance was used for the patch and commit message.
 
- drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ net/core/link_watch.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c b/drivers=
-/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-index aed9e2a..a70011d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-@@ -146,7 +146,6 @@ mlx5_devcom_comp_release(struct kref *ref)
+diff --git a/net/core/link_watch.c b/net/core/link_watch.c
+index 9c35aac..689f619 100644
+--- a/net/core/link_watch.c
++++ b/net/core/link_watch.c
+@@ -33,6 +33,19 @@ static DECLARE_DELAYED_WORK(linkwatch_work, linkwatch_ev=
+ent);
+ static LIST_HEAD(lweventlist);
+ static DEFINE_SPINLOCK(lweventlist_lock);
+=20
++/*
++ * The ifindex returned by dev_get_iflink() belongs to the netns the lower
++ * device lives in, which is not necessarily the netns of @dev.
++ */
++static struct net *linkwatch_iflink_net(const struct net_device *dev)
++{
++=09if (dev->netdev_ops->ndo_get_iflink && dev->rtnl_link_ops &&
++=09    dev->rtnl_link_ops->get_link_net)
++=09=09return dev->rtnl_link_ops->get_link_net(dev);
++
++=09return dev_net(dev);
++}
++
+ static unsigned int default_operstate(const struct net_device *dev)
  {
- =09struct mlx5_devcom_comp *comp =3D container_of(ref, struct mlx5_devcom_=
-comp, ref);
+ =09if (netif_testing(dev))
+@@ -43,6 +56,7 @@ static unsigned int default_operstate(const struct net_de=
+vice *dev)
+ =09 */
+ =09if (!netif_carrier_ok(dev)) {
+ =09=09struct net_device *peer;
++=09=09struct net *link_net;
+ =09=09int iflink;
 =20
--=09mutex_lock(&comp_list_lock);
- =09list_del(&comp->comp_list);
- =09mutex_unlock(&comp_list_lock);
- =09lockdep_unregister_key(&comp->lock_key);
-@@ -189,7 +188,7 @@ devcom_free_comp_dev(struct mlx5_devcom_comp_dev *devco=
-m)
+ =09=09/* If called from netdev_run_todo()/linkwatch_sync_dev(),
+@@ -53,11 +67,17 @@ static unsigned int default_operstate(const struct net_=
+device *dev)
+ =09=09else
+ =09=09=09iflink =3D dev->ifindex;
 =20
- =09kref_put(&devcom->devc->ref, mlx5_devcom_dev_release);
- =09kfree(devcom);
--=09kref_put(&comp->ref, mlx5_devcom_comp_release);
-+=09kref_put_mutex(&comp->ref, mlx5_devcom_comp_release, &comp_list_lock);
- }
+-=09=09if (iflink =3D=3D dev->ifindex)
++=09=09if (iflink =3D=3D dev->ifindex &&
++=09=09    (dev->reg_state > NETREG_REGISTERED ||
++=09=09     !dev->netdev_ops->ndo_get_iflink))
+ =09=09=09return IF_OPER_DOWN;
 =20
- static bool
-@@ -266,7 +265,8 @@ mlx5_devcom_register_component(struct mlx5_devcom_dev *=
-devc,
-=20
- =09devcom =3D devcom_alloc_comp_dev(devc, comp, data);
- =09if (!devcom)
--=09=09kref_put(&comp->ref, mlx5_devcom_comp_release);
-+=09=09kref_put_mutex(&comp->ref, mlx5_devcom_comp_release,
-+=09=09=09       &comp_list_lock);
-=20
- =09return devcom;
+ =09=09ASSERT_RTNL();
+-=09=09peer =3D __dev_get_by_index(dev_net(dev), iflink);
++=09=09link_net =3D linkwatch_iflink_net(dev);
++=09=09if (iflink =3D=3D dev->ifindex && net_eq(link_net, dev_net(dev)))
++=09=09=09return IF_OPER_DOWN;
++
++=09=09peer =3D __dev_get_by_index(link_net, iflink);
+ =09=09if (!peer)
+ =09=09=09return IF_OPER_DOWN;
 =20
 
