@@ -1,103 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798371548;
-	b=F2Q0rGzsYbahBn5TQ75HdxbRuWbTDQZlSf0teOwH3pO5r+fUufuSvvvZMhe+9UhN8BkE
-	 OsyuisoDdE/lwWB8eMHfhX5AWXZMkTMwsMi7NMVB9sPmvAWN3x182Sq+addar+KNW0HiY
-	 HcgdflGZ4IE/StwZGbAZptgoCcD5CDpaIqOWEFum9l3ywYzg4mDPpw1Q1yGESLm/EWZDP
-	 x4w3FUiGsvibX4/Rfxc3hMGIy3vyjZtlQJ/4G5Oa3l+HzbTeiw9DkSoTTcbNesxfI5Ohc
-	 FK5SJrS6YZ0qHamOwa8a0qHnWMzK7lE996thVLPBBXsWAKk8dZmEjxu46xd7lXnt2+Q==
+	t=1798373336;
+	b=L09b1HwIU48L01xZ2n5jJoM7x/1AgznxkoX2m4m/kqWsclqUGdRD1h+Av4fPTk7wTfS1
+	 oSU7oYyNTJL1YhjhP4JWFbu5wU/KX1DqXhwhLLRXb5T9A2LmM1c3UjuepSw0QT/APMXkj
+	 ViF2+nJyh0k9dIp8lMzbPeqggvBc8WYY7npEmxYA+hSO/zh4JblEGyV08XVwDXmzU0jSE
+	 QLDogaT93s9bDhPREFxBkgMGvev0JEMjsp1tfAjZybgZjzB5vboTNzj1ZZ2WsUp7uHqDJ
+	 mpH2Yg4B08Ov+dhocsrl1DEkz48g9g8GojZ30kos+MDHDYyrnWE6gly7o9L7xRdzQDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798371548;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yl4A7XQlvtK+DoVFE95NukmSLNVKo05FvzEkl0ELML0=;
-	b=SXIk0GJnHkYCYLMh8ei36aZK2jjH/xhMw3kMzdD2TF+sfjfrBfWjpOyifY7MKlU7L1vO
-	 MubR4XWNmDScheiA9lLW6GFQ6Bd1QDc8VhMupElNmo/Mbi4jKkIBfjf3fQ6Omt474u0Zf
-	 gm54JfmvwR+o4fKi0AG5Vfq98Wy7zWcpz0SRniWUjXxJpU5Mi2H4EVQrq5UIyrCs305FS
-	 EvTRv4Lhm6Y/kGOblSZ5Vgfu81aA1ywHJIUZZy4PgiSS+PJZmm5P/pIj3BDqxzMCk4DKb
-	 Pz2N8IVDp8z2uBZVl9IjOVKF120pll+wsyyA0x5JJwyYKva0nawL7rer/krPMJNpanw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798373336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=r75tb4uifc5xNTTUKXEYQiyQn4kDhoevvyEfBIcwL40=;
+	b=rDvjFtbpYUD2BJPqzZWFsxQRm16ExEKOwZhPZFup9eYiijiB5CjvyhxnfJxn1Lg8M0Ay
+	 NEz3o7PiOV6RthPbNXwKtjZgn9zhAVTvAXM0mR4V7ozKrCHFyA8RoPWMkv5s3MAASPNPj
+	 I1qPgTtE9LatvCpwrAgiT/NpA85cJiGPyiMLUmmPnNpJMOfz9Qs+VkNW2gV+lQ8KLGBGK
+	 GkicTNGz4EsfeZ/vcitSMTQNxR3+KcZiJemi0VMjf5RwQDWeajpnNRGW/Xdll8o8sZH6K
+	 /tjfJIzL+ae2MMJYizVrF+VxqnNOzfAATy5Zi+MzubjWElYpafieOm1neCXiVlaumMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="S7XK7u/l";
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYhY1uFb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9235D606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 11:39:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9235D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A2B606A31A;
+	Sun, 27 Dec 2026 12:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S7XK7u/l
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f24b5503e2so242624b3a.1
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 03:39:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798371547; x=1798976347; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yl4A7XQlvtK+DoVFE95NukmSLNVKo05FvzEkl0ELML0=;
-        b=S7XK7u/lr6sV09+ES17pjQ0tRolW1YxmoDwEdpgVJF5TRAyL+UhZ+RoCuPz81FiLfG
-         xuWxuIFKzHkC4Sp3+edG8QXYa1SbI5q1Qn6h4iW5sPWgaLArBKNDmNgTFYffosMkx1za
-         c+bdbrSfHwVwmJsZ+fUSCdtbksEbOrTlF+gUppaPGcQnWtQOnR7gn9SFRgtRX4uTcLQV
-         SNx80mmRRcQ8tDQS2kF4EKbdAoTKwt4FGrTsS5moIYUq7YNGJDuX2gPVYLxpNxsXtfgz
-         x8W5SoiVNd+3NdFmjVpQeZJkdsVXHaj/RDjrishQtYyjulfouNTu99AFr043RmqNiBgS
-         Is1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798371547; x=1798976347;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yl4A7XQlvtK+DoVFE95NukmSLNVKo05FvzEkl0ELML0=;
-        b=DwDDg5HGNHkz/Q3/k+l+R0jQ2AckkOWgJu8ArdfN899HI2tlj+/GecoY/v8BedDmQH
-         0ylhmXA9ea5Zb4QBSGrNTtIHRCnGrL9jullPMgdQV8lNRPq494ggOvefs8YAliOuRbWe
-         66V/Fzrw+X//9bqJbF0ycEp+mmqQDFuGKAi2DSJ+bNv3G76mFhZeGM9yNbu+Ro9ZY323
-         6rkLEjUfs7NT7hDa4txlE0v0Hw+rFOmR/xKcCoQHbO+UeoxE8ZgJ0g+Blj5RmL3Mce9y
-         sT6D8OwVrApJbCT8oqhYdL7gS3XN7MrLlF7iUQHHfkaBbBUoDVGcBRlf2EqSj8CBzOI0
-         WawQ==
-X-Gm-Message-State: AB4q+uEMkcuYsEkFePosFD/Y05NSpDIFsWrFrsdDt5+fc2Zyzcf5F9nn
-	tFw/zYNRbTtYZtXFONslXjy7QHTLzLHN9Vcy6Ln0Nn+Ncyei0yYNVV+KReRRgFPVieA=
-X-Gm-Gg: AZFdTZc7r+H6Aff0mci97A/UKAoOKs9VsZL7TDFtysZsJfdXacexk8oqTDC99N4fM2K
-	ASCp4/NA8Z8pRg3RbXIkNsOnim5VHe3Huf6WaIGeLQ4BZKwGdvtHlskf1AJn7CxVCgvoZHsOID2
-	uLQ/IR4aQ4AEGHUjHVZlcBs6shnHCz1b2e/FKmKeBXhZ9n6nJsNXWSR8KmCy6V/SgAm8Tgoc9Jj
-	3+4PHh+9FWk65y6utQheoheYGiAcExx8L43/x3AZzdk5bkFly0tEeWHtFRlOcv/yqmsXYMWm6Gx
-	2zaAqpOdjDSftMhTVKwK7Cm6DU02WK1vAvDmEWco+H3pTsFgtCUSvLoCqXk4DX/nOOHfZcxMviT
-	KAzj+5Ldu0yWGNFtDf3E2KdhtDPB4slvfMs9NmWsAVf0+8lDmP0RPabWd4YW9h8Vb6E4g3dzi0T
-	XQdh+BtWMnrTow2hcd2q+VHHpMAa+0WymtyqQhpxNdJzTQbIjTSgRuaiWMhvb1pdV0kVRX9f0NH
-	GLrHDKGHOS28FLZ+LVgalS1fyK6NXm3xIBhN31jbct3ruIkLCmPrkdqBq61n3hn5o7hhZKyU7tg
-	vUdYk3RWZSiG85yjfatuUS18oBmahWFWwzG+X2uqsNwEN3IXePVxpPjoDCGOXNDY/ii/YVs=
-X-Received: by 2002:a05:6a00:3385:b0:8a0:4f14:8a4d with SMTP id d2e1a72fcca58-8f274db3dbfmr21369449b3a.2.1798371546923;
-        Sun, 27 Dec 2026 03:39:06 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm18100052b3a.4.2026.12.27.03.39.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:39:06 -0800 (PST)
-From: Junzhe Yu <junzheyu1@gmail.com>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [BUG] bpf: bpf_bind() from an IPv4 cgroup connect hook oopses in __inet6_bind() on the NULL ipv6_pinfo
-Date: Sun, 27 Dec 2026 11:38:58 +0000
-Message-ID: <20261227193857.311091553-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYhY1uFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D121F000D9;
+	Sun, 27 Dec 2026 12:08:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798373335;
+	bh=r75tb4uifc5xNTTUKXEYQiyQn4kDhoevvyEfBIcwL40=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LYhY1uFbxZOGNrUTELxYaKWJ2VUE2Lz3qSQqmfSVUWoZ5Kys3g02pJZq7rHUClQIc
+	 Kp3EdlDHjFdA8EDFjeyUPJzTQki7tCc/AAelCbegWSY0vahr9ULY7J6xytmEQUapLj
+	 44q0nxlPjuDOdUWa6cRIFA8P8alzOdo8Wlz1hye5q90nhxhn7A91pe8r6NXTMxjJMe
+	 292APQK4Ky+FpAG8atf6zdHkmL3BAhbFMzA+A7tNRDKcCQv8zlf/Rg9Vj6sL+fTRZe
+	 DH/8LrNZzGYJqnSQ1x4EEX0e/ybX7Jebd36J6tVxMQbW4vHSUgT7/wGeDAfUWfmk9W
+	 0Dir6AU0BbFWg==
+Subject: Re: [PATCH net v2 1/3] dpaa2-eth: release the one-step timestamp lock
+ on Tx error paths
+From: netdev-bot+sashiko@kernel.org
+To: sashal@kernel.org
+Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, vadim.fedorenko@linux.dev, netdev@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+Date: Sun, 27 Dec 2026 12:08:54 +0000
+Message-ID: <179837333439.179043.7695548070280868126@kernel.org>
+In-Reply-To: <20261223115247.1345122-2-sashal@kernel.org>
+References: <20261223115247.1345122-2-sashal@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,112 +65,249 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hello,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-connect() on an AF_INET socket panics the kernel when a cgroup sock-addr
-program attached for BPF_CGROUP_INET4_CONNECT calls bpf_bind() with an
-AF_INET6 address.
+Low priority / nit picks for your consideration:
 
-bpf_bind() (net/core/filter.c) picks the bind implementation purely from
-the address family in its program-controlled buffer:
-addr->sa_family == AF_INET6 dispatches straight to __inet6_bind(), with
-no check that sk itself is an IPv6 socket. sock_addr_func_proto() grants
-the helper to both BPF_CGROUP_INET4_CONNECT and BPF_CGROUP_INET6_CONNECT
-programs, so an IPv4 socket gets there easily.
+- [Low] The comments describing who releases onestep_tstamp_lock are
+  stale after this patch.
 
-__inet6_bind() does np = inet6_sk(sk), which is inet_sk(sk)->pinet6 --
-NULL for every AF_INET socket, since pinet6 is only set in
-inet6_create(). With an all-zero sin6_addr (in6addr_any, IPV6_ADDR_ANY)
-both address-validation branches are skipped and the function reaches
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  __dpaa2_eth_tx() mishandles enqueue failure for software TSO frames…
+- [Critical] This problem wasn't introduced by this patch, but at this
+  commit dpaa2_eth_tx_onestep_tstamp() calls __dpaa2_eth_tx() from a…
+- [High] This problem wasn't introduced by this patch, but
+  onestep_tstamp_lock is a struct mutex that is locked in one context…
+- [High] This problem wasn't introduced by this patch, but in QDID
+  enqueue mode a full enqueue ring is reported as a successful…
+- [High] This problem wasn't introduced by this patch, but the one-step
+  timestamp worker is never quiesced before the resources it uses are…
 
-  np->saddr = addr->sin6_addr;     /* net/ipv6/af_inet6.c:383 */
+--
 
-saddr is the first member of struct ipv6_pinfo, so this is a 16-byte
-store at address 0.
+dpaa2-eth: release the one-step timestamp lock on Tx error paths
 
-The history: commit ad84b1eefe28 ("bpf: remove ipv6_bpf_stub completely
-and use direct function calls") replaced the ipv6_bpf_stub indirection
-with a direct __inet6_bind() call. The stub was .inet6_bind =
-__inet6_bind, so the family mismatch oopsed the same way before that
-commit; what the commit removed was the NULL-stub crash for the
-ipv6-not-loaded case, together with a comment that overlooked the
-INET4_CONNECT hook entirely ("cannot be NULL, since it's called from
-bpf_cgroup_inet6_connect hook").
+This patch makes __dpaa2_eth_tx() release onestep_tstamp_lock when a
+one-step PTP Sync frame is dropped because skb_unclone_full() or building
+the frame descriptor fails. Previously the lock stayed held on those exits
+and the next Sync frame blocked the dpaa2_ptp_wq worker forever.
 
-Reproducer
-==========
+> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> index 7c18de041e904..8520e22c7a34a 100644
+> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> @@ -1400,6 +1400,7 @@ static int dpaa2_eth_build_gso_fd(struct dpaa2_eth_priv *priv,
+>  static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>  				  struct net_device *net_dev)
+>  {
+> +	bool onestep = skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC;
+>  	struct dpaa2_eth_priv *priv = netdev_priv(net_dev);
+>  	int total_enqueued = 0, retries = 0, enqueued;
+>  	struct dpaa2_eth_drv_stats *percpu_extras;
 
-Run as root (CAP_BPF + CAP_NET_ADMIN) inside a cgroup v2:
+[Severity: Critical]
+This is a pre-existing issue, but can a softirq transmit on the same CPU
+overwrite the per-CPU descriptor while the one-step worker is using it?
 
-  1. load a BPF_PROG_TYPE_CGROUP_SOCK_ADDR program for
-     BPF_CGROUP_INET4_CONNECT whose body is, in C terms:
+dpaa2_eth_tx_onestep_tstamp() calls __dpaa2_eth_tx() from a workqueue
+worker with BH enabled, and __dpaa2_eth_tx() builds the descriptor in
+per-CPU storage:
 
-       struct sockaddr_in6 sa6 = {};
-       sa6.sin6_family = AF_INET6;
-       bpf_bind(ctx, &sa6, sizeof(sa6));
-       return 1;
+	fd = (this_cpu_ptr(priv->fd))->array;
 
-     (raw instructions, no libbpf needed)
-  2. attach it to a cgroup and put the shell into it;
-  3. socket(AF_INET, SOCK_STREAM, 0) and connect() to 127.0.0.1:1.
+The device sets net_dev->lltx = true, so no Tx lock serializes the two
+senders. If the softirq runs between the descriptor build and the enqueue:
 
-Result on c44104f3642d (v7.4-rc3-803), KASAN inline + lockdep, oops=panic:
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  CPU: 0 UID: 0 PID: 234 Comm: repro Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
-  RIP: 0010:__inet6_bind+0x9d8/0x1a50
-  Call Trace:
-   <TASK>
-   bpf_bind+0xc7/0x1b0
-   bpf_prog_0740b31a883f364c+0x4e/0x59
-   __cgroup_bpf_run_filter_sock_addr+0x423/0x950
-   tcp_v4_pre_connect+0xd4/0x140
-   __inet_stream_connect+0x2fd/0xf90
-   inet_stream_connect+0x52/0xa0
-   __sys_connect+0xfc/0x130
-   __x64_sys_connect+0x6d/0xb0
-   do_syscall_64+0x10b/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-  Kernel panic - not syncing: Fatal exception
+worker
+__dpaa2_eth_tx()
+   builds fd[0] for the Sync frame
 
-RIP is the KASAN shadow check in front of the np->saddr store; without
-KASAN it is the store itself. Master a79543c10b20 (2026-12-24) still
-dispatches on the address family alone, and its __inet6_bind() still
-takes np = inet6_sk(sk) before any check of sk->sk_family.
+softirq, same CPU
+dpaa2_eth_tx()
+   __dpaa2_eth_tx()
+      builds fd[0] for another frame
+      priv->enqueue()
 
-Refusing the mismatched family in bpf_bind() fixes it. With the check,
-the same program makes bpf_bind() return -EAFNOSUPPORT; the program
-ignores it and the connect proceeds over the normal IPv4 path (it
-reports the usual ECONNREFUSED), no oops.
+worker
+   priv->enqueue()   <- enqueues the other frame's descriptor again
 
-I can send the reproducer (a single C file, raw bpf() calls) and the
-full log if you want them.
+Would Tx confirmation then unmap and free the other frame's buffer twice,
+while the Sync skb leaks and onestep_tstamp_lock stays held?
 
-Thanks,
-Junzhe Yu
-junzheyu1@gmail.com
+The per-CPU SGT cache used by dpaa2_eth_sgt_get() is exposed in the same
+way.
 
----
- net/core/filter.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+This appears to be resolved later in the series by "dpaa2-eth: disable BH
+around the one-step Sync frame Tx".
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 53c042b..15153e4 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -6300,6 +6300,12 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
- 	} else if (addr->sa_family == AF_INET6) {
- 		if (addr_len < SIN6_LEN_RFC2133)
- 			return err;
-+		/* __inet6_bind() dereferences inet6_sk(sk), which is only
-+		 * valid on an AF_INET6 socket; refuse instead of binding an
-+		 * IPv6 address onto a socket of another family.
-+		 */
-+		if (sk->sk_family != AF_INET6)
-+			return -EAFNOSUPPORT;
- 		if (((struct sockaddr_in6 *)addr)->sin6_port == htons(0))
- 			flags |= BIND_FORCE_ADDRESS_NO_PORT;
- 
+[ ... ]
+
+> @@ -1521,6 +1522,9 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>  
+>  err_build_fd:
+>  	dev_kfree_skb(skb);
+> +err_unclone:
+> +	if (onestep)
+> +		mutex_unlock(&priv->onestep_tstamp_lock);
+
+[Severity: Low]
+This isn't a runtime bug, but should the comments describing who releases
+onestep_tstamp_lock be updated for this new release site?
+
+The comment in dpaa2_eth_tx_onestep_tstamp() in dpaa2-eth.c still says:
+
+	/* Lock just before TX one-step timestamping packet,
+	 * and release the lock in dpaa2_eth_free_tx_fd when
+	 * confirm the packet has been sent on hardware, or
+	 * when clean up during transmit failure.
+	 */
+
+When skb_unclone_full() or the descriptor build fails, the lock is now
+released directly in __dpaa2_eth_tx() instead.
+
+The onestep_tstamp_lock comment in struct dpaa2_eth_priv in dpaa2-eth.h
+also mentions release only through the Tx confirmation queue. A later patch
+in the series, "dpaa2-eth: use a semaphore for the one-step timestamp
+lock", rewords that comment from mutex lock to semaphore, but neither
+comment mentions the new release site at the end of the series.
+
+[Severity: High]
+This is a pre-existing issue, but is a struct mutex the right type for
+onestep_tstamp_lock, given that it is locked in one context and unlocked in
+another?
+
+For every one-step Sync frame that is sent and confirmed:
+
+dpaa2_ptp_wq kworker
+dpaa2_eth_tx_onestep_tstamp()
+   mutex_lock(&priv->onestep_tstamp_lock)
+   __dpaa2_eth_tx()
+
+NAPI poll
+dpaa2_eth_tx_conf()
+   dpaa2_eth_free_tx_fd(priv, ch, fq, fd, true)
+      mutex_unlock(&priv->onestep_tstamp_lock)
+
+A mutex has to be released by its owner and can't be used in softirq
+context. The worker can also call mutex_lock() on a mutex it still owns if
+a second Sync frame is queued before the first is confirmed.
+
+The mutex_unlock() added here is fine on its own, since it runs in the
+kworker that took the lock.
+
+This appears to be resolved later in the series by "dpaa2-eth: use a
+semaphore for the one-step timestamp lock".
+
+>  
+>  	return NETDEV_TX_OK;
+>  }
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but does the enqueue failure
+path in __dpaa2_eth_tx() handle software TSO frames that use several frame
+descriptors?
+
+The retry loop can end with err == -EBUSY after only some of the
+descriptors were accepted, because the enqueue ring is small and retries is
+not reset on progress. The error branch then does:
+
+	if (unlikely(err < 0)) {
+		percpu_stats->tx_errors++;
+		/* Clean up everything, including freeing the skb */
+		dpaa2_eth_free_tx_fd(priv, NULL, fq, fd, false);
+		netdev_tx_completed_queue(nq, 1, fd_len);
+	}
+
+This handles only fd[0] and ignores num_fds and total_enqueued.
+
+If total_enqueued > 0, the hardware already owns fd[0]. Can its SGT buffer
+and TSO header be unmapped and freed or recycled while still in flight, and
+then freed again on Tx confirmation?
+
+If total_enqueued == 0, do fd[1] to fd[num_fds - 1] leak their SGT buffers,
+TSO headers and DMA mappings? The skb would leak as well, since
+dpaa2_eth_free_tx_fd() frees it only for the descriptor with is_last_fd
+set.
+
+The full fd_len is also reported as completed here. Can later confirmations
+of the accepted descriptors then hit this check in dql_completed() in
+lib/dynamic_queue_limits.c?
+
+	BUG_ON(count > num_queued - dql->num_completed);
+
+[Severity: High]
+This is a pre-existing issue, but can the same permanent worker hang still
+happen in QDID enqueue mode when the enqueue ring is full?
+
+qbman_swp_enqueue_direct() and qbman_swp_enqueue_mem_back() in
+drivers/soc/fsl/dpio/qbman-portal.c both do:
+
+	if (ret >= 0)
+		ret = 0;
+	else
+		ret = -EBUSY;
+
+The underlying qbman_swp_enqueue_multiple_direct() and
+qbman_swp_enqueue_multiple_mem_back() return 0 when the ring has no free
+entry and nothing was submitted, so a full ring is reported as success.
+
+dpaa2_eth_enqueue_qd() then reports one enqueued frame:
+
+	if (!err && frames_enqueued)
+		*frames_enqueued = 1;
+
+__dpaa2_eth_tx() takes the success path for a frame that never reached the
+hardware, so neither the -EBUSY retry nor the new error labels run.
+
+Does this leak the skb and its DMA mapping? For a one-step Sync frame, no
+Tx confirmation would arrive to release onestep_tstamp_lock, and the
+dpaa2_ptp_wq worker would block on the next Sync frame.
+
+This mode is used for DPNI versions below 7.9, or when
+dpaa2_eth_update_tx_fqids() fails to read a Tx FQID.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what stops the one-step
+timestamp worker before the resources it uses are torn down?
+
+dpaa2_eth_stop() disables the DPNI and NAPI without cancelling or flushing
+priv->tx_onestep_tstamp and without purging priv->tx_skbs.
+
+If the worker enqueues a Sync frame after the DPNI is disabled while
+another Sync skb is still queued, can device removal hang like this?
+
+dpaa2_eth_tx_onestep_tstamp()
+   __dpaa2_eth_tx()          <- confirmation never arrives
+   mutex_lock(&priv->onestep_tstamp_lock)   <- next skb, blocks forever
+
+dpaa2_eth_remove()
+   destroy_workqueue(priv->dpaa2_ptp_wq)    <- waits for the worker
+
+There also seems to be a use-after-free window in dpaa2_eth_remove(), since
+the workqueue is destroyed only after everything else is released:
+
+	free_percpu(priv->fd);
+	free_percpu(priv->sgt_cache);
+	free_percpu(priv->percpu_stats);
+	free_percpu(priv->percpu_extras);
+	...
+	dpaa2_eth_free_dpio(priv);
+	dpaa2_eth_free_dpni(priv);
+	...
+	fsl_mc_portal_free(priv->mc_io);
+
+	destroy_workqueue(priv->dpaa2_ptp_wq);
+
+If the worker is running in that window, can __dpaa2_eth_tx() use the freed
+per-CPU areas and the released DPIO state?
+
+The unlock added by this patch doesn't cover the hang, because the frame
+was enqueued and only its confirmation is missing. The rest of the series
+doesn't appear to change this either.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223115247.1345122-1-sashal%40kernel.org
