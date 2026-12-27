@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798377576;
-	b=C4oqefTqXcoY6jTysQkorZDr9Op5N6JWn3U/pfaMndwaAzPZaWPCLf6boDaZIpwahbRr
-	 P8l2GEzW/egaN9SxdyQiJg1/mxe+Qq3hjRPgf7gHWEpmqGw+fjDkH3idnR5sqdKB9xgdS
-	 Q+pJHMOQJQ0DOvZL5jF0d/CT7b7pJJLKKFFUBAGPqF5/Xx/ROFA+uP710hdBx7jzPp44g
-	 7JikBIx+IiT/pAUYjzrNnGlespZbUPp3mPhvN2YiSlsryslIL+YBcbldfLXTSM0q10lTt
-	 oB/97VWcnC2Yt4VJUycpRgUEDq5vxdT2wBX06J0GvnXrL3/qWTdnOFHP4bpp2qWXzKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798377576;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798377609;
+	b=sbUePhp7+27OjoDZlyiuneBYLlZgB6zKQ1BcMjCew/r072rfwARc0gXijepD2xutpHH1
+	 LTHaw21RRZ8McEgfWSrfFOeKaXxA+uwko7K+oF70wDGy32YUVqfO+U2p0vDaYOXAb3qKo
+	 zwPgAmxQFJ1KPHwOmRlqN56+zZo30k33uLSmcn/VBrucsmR6le/znv48l2reWUeKZ2v8E
+	 8bISuQrQ9Xs3CATg7SfEYA9fY+gjoXrQmxEX+DgyTCMMImt2uql2dQs6K/47NvWtaJXBL
+	 wAv9q4lf6KrPA/lWmA1TCA5AgnMLP4AgRl8vfrdSgjobr/YBJ8AO70dK2YaQNnXLtBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377609;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=pzzKGk499GlRyOad/+NydZQrn0B2oaj7ob9Rn9ByyNc=;
-	b=2Ud78Ay9VzjsDZSKrIiUP3TroEOh8UrCnpYECpjSiPyUR3CTZFmlDEUaMMMXtdoFBtuE
-	 QTbFebVkFsYesSFvVN4gA4uOVJ0U8IK6uH4Vw6VkSlLwi9mzm6+IC+b+T1BVY3YwIuR1a
-	 Qe8DmMG38R/jTyHFevrfRKf+VqpOFAjizI/FuUZ24kK1aACYIkdLB5EPVAJBk6T0shBXE
-	 o3MiIlo6Ujm77SIFpmLWFNmgqvh/gPo8IlvS+605aR2GdkboEsbc55qZY+vl6o3m7b9Rx
-	 2WNqGWs2riHoIWBCCpMsQMX3qa7GKT6DQo05UuRPbA697HoxhB8GVG3UcBpbsei4n8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=COnJ9GNQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ji2xxYTlGB/xMqlGYpDGPTNgipehbRGbAS8rhu0azas=;
+	b=ebUNekPnJKmsXKHszhgJ3LL93NI0GM6W8xQRcfpew62law/SNeOpD+553kiAMZ7KMD5g
+	 B4aH7gTomUeXIX2mpcEIbCM/ABhiAyiXzUS9nVXNxiR2rpnvZQ092KqGGGn+fhJS8++dj
+	 zrI2gXLsM90Pu3gG82R3UiD9Ro2xFLvo8PNUbgBxnl0cFo6PNLnqcAxfr1If2k3Ri1Axy
+	 LXYQ1Q9/WN7R+FeKBPP/CM3R6PEucViBnCfFI7+/MncnjprR0MdLbL1EfamzZxWblS0v5
+	 cuMBo0s1Um3nJsNLuMfLKpuBjsFq+/Qeh5m4hQiXuGer1gh0WCGfvTJhelYngcaGYPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oTYYp9QD;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7B6606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D7B6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FB3606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9FB3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=COnJ9GNQ
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-68254bbabf3so411681d50.3
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:19:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798377575; cv=none;
-        d=google.com; s=arc-20260327;
-        b=awK7lWjskcFPqpARDi1uee73tH+FJp7CapM3VNOgFBe8XI3n8yF5uydri2WgnpnRRx
-         mAnU/WZtTBdGlJhXwy5A+1w66iXQo3ETGHSKoX97grJf+FGIURzQiamw/jq/oTyOHTTg
-         MJ1EW77npX33JAT1nfR8Ux7MJaT8nbne+99kobxxo1x8F1owZZx42628MTrHZak2MN1O
-         VKL8YpmQZFy5FjV3KfP4g11eaSX25Qe7tfCCw3f5LkwYz7bcb2E9UIElU/jdxvGVXbuW
-         bSB3QZ6QujhfqxZSVoPeRjrvZhN31D1BoDbxsf/KDTBjez/ZCmu5DqxODBNm6HdkxMZ9
-         PGoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=pzzKGk499GlRyOad/+NydZQrn0B2oaj7ob9Rn9ByyNc=;
-        fh=jAYb5m/PXa71aR9s1DF2jR7z+C5qOF3N5kw4g61SeLY=;
-        b=MoFw7CHSPsFmcM7UEYlScLVieIF1b659c7FjQ6n9ZkGlQRpVdqcx14hWE/t30WU/TW
-         KSXTfr6eCysnIkCxquvxBXQIrviByFS+VpEEtXP0God41CI79IeoaXHMe3zkoSI008Fs
-         d+lOJ/Bte8X1OJW35tOzeewEmNXjxhaMF54qN9B4CRQvEDtcwQIXSE/GYgdbqQLPV/U2
-         tFP8rMmfgftNQE8A7GLXbDWtHRf/CojY1Ow8hFb9SHpqZhJoWPDqNgluQI11lm6+iA7t
-         D1sniDPi67UdRv8hpL2RqRlgnCNSesTWw1987ddsQSCNhyqaHVqnoMXTaNgaKtHtwHOo
-         XIYA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oTYYp9QD
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so316141eec.1
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:20:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1798377575; x=1798982375; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pzzKGk499GlRyOad/+NydZQrn0B2oaj7ob9Rn9ByyNc=;
-        b=COnJ9GNQTBdBXDztBLzqVJCXQJvF1EMzwCTWOt7Wx0NIKFmy0YYjTqyDRvXfGxc5aN
-         8z+jshdnV2iBrse0/otulbjKAy8KzIbfOOR5LPSWWLhZbFb2FJTVE1M9IK/lBIrUFfxM
-         /Rrc8JUIxvHdE/CBNfdJnhQ3/DfkbazwJxOk8=
+        d=gmail.com; s=20260707; t=1798377608; x=1798982408; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ji2xxYTlGB/xMqlGYpDGPTNgipehbRGbAS8rhu0azas=;
+        b=oTYYp9QD80BlM/+zKU+kl5wrDSn4caNy5U3IySVpJWl/kCjF9U+L/+7fh5BimlRzZn
+         WfO8dhh5BPYmDh3Ysq4mga0nT0k+HDElc/FC/E1osnPKNZHYlEfmF4v9LJkUc4WFRONW
+         1ZU5tjh7dMliuXOwtglt6GZojaabXSxLRMts91kGqMmmlmIQDp1fgIh6OjjjmTqIF7ry
+         DRwbybz84bb3AURza7mBE7N1dJ1vlC2wIwZ4Hm1yB4RfGwkJLpkMm0UtIYxCK6aJrY8k
+         zhigaRhB8tgv3dqQWHJyzNsuVJ6j4d4S+CZz0nngP+sxO++P5HBqQlWFiIS5b3ZpQT4l
+         aFfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798377575; x=1798982375;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pzzKGk499GlRyOad/+NydZQrn0B2oaj7ob9Rn9ByyNc=;
-        b=OMUo7yaGdKlWeFKnCJVOC7A3KwqdCoQHgwVFBDl5qLkH5D2aZBX9OhcgCrt9X+gjt/
-         jFdR48pV1DZKTOuVFWhCfTH+67PlvL2bmObIrKjRkeCj2VEZ3gp4IV1xcmJxxFIUcprL
-         6aQUso1IRgQ4OYbLQsGfwPYY4aDQHgJRijn2TllNiNDonFjgnp/bZqeVhSttB5EYiNHq
-         7xTXGddfbDzh3aulgtIP+bpDupYphYCWdBPNrzOvh9Cb3Xzv8O5g5ShJhPfQG+aa5iOS
-         SHT2g5kTKNAmBtgl1f8pIMhN8XZ2/nY0hpabgfbgWKNJcITNv8LQCn1ck/w5FQRCvNDU
-         sIQg==
-X-Gm-Message-State: AB4q+uGx0wK+Iaq58PJGn5MiATgt5yzidoWz/gtSW1xacMdJF3AYG0NX
-	J8RY5Pz6AvB8Ov7vwBnmGsCLQk/RJH5Yi03oH+y8GOvz59HPrOcUrrq0WoSQrtf6Mc8XLmBDj3a
-	nEyVhnwFQIir27IKbRMGqY4qn0CeyescUc8MoBwiClQ==
-X-Gm-Gg: AZFdTZeUUicAwFkJaCFpxLnTH077jbhpXBIbGqV6m6TW9sbAbLpSQ2H3i2swKoY9cRP
-	LM4j+Ib4UCsclMm5p/Aj4zmc8tl1TtFluch7Rb/CKZhjj03oc79P0yjKgY+tOI54IfvBkamue28
-	b9q/rd8MUhl3jDHZTrTov9ZMCSrGQZvbWOlbcjnb/qKaRs399Ygdh+64jwMZiAA0I5Cc+YaQwbE
-	0daU6WjFw/ay00+j9LX65NBJ/RLMQwnU44o33pUFdwG2bj8UtJ+73NjiA1yjvN4PR5202itXneq
-	LAtJl7/i3GR2cAZ1Ms/V64qj1VN3ouj82LCTgx2nJV7tw3s5TYIGE1L9fmWgsqUjYd/ynuYNaBZ
-	Eo9A5tj0HvHO5vfU11UPbRJwAldkg/2U5pvAYv6YpJeUxRUmXrcsV7T7hSdbgQy7L2HksVXNxDW
-	QIzlrdPqTqaGDHD8Ic53/6l4lYzlDnuD9yWmY8EMkubs7rq5mZSlqV0nnkeOeJUon2AKswSgNor
-	MHSjs8R+In8frateo7iH6f1MFq9RQ0fSPPTHUTvBTmTezt9pUngj2waEA==
-X-Received: by 2002:a05:690e:1207:b0:67b:fce3:45f4 with SMTP id
- 956f58d0204a3-6820ebf9dccmr5713231d50.101.1798377575344; Sun, 27 Dec 2026
- 05:19:35 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 27 Dec 2026 13:19:35 +0000
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 27 Dec 2026 13:19:25 +0000
+        d=1e100.net; s=20260707; t=1798377608; x=1798982408;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ji2xxYTlGB/xMqlGYpDGPTNgipehbRGbAS8rhu0azas=;
+        b=EwEy0g4YGleYS1gJRUPq3sozLtKKFQxD8n9XKRYYPlrp0Q7LzORekaW4/S7REufiMX
+         5sNEI2dgt5xpwzjhDRnScREvJ0CNDgV527NNBjE1my6Cciezh/ZZ2ftSeUO7WlUtZMtW
+         3OXCmjE6Q4omjS2fsUFAhU2ppC96G50S1xsiVavWWOo/iUoVE3HpZrhjgvUdFzUVJ4Y0
+         V8O8/yDaZU3MOqwhdKVhQkEel9s2fwyhlFr8PrHwlSjXmPL+85w9barAqOLsGsMmeKou
+         XsIqMuzMXZ6OwTFMxHfwAtOjfzUsEd1XA4HYnvhyiqQcjpj7A+elWZKgFRnxzQvw+jL7
+         V21A==
+X-Gm-Message-State: AB4q+uFQnMFtCPrGok5D/581gM2v1Mcr8JFYKILf14hdd1es/PBCXSex
+	S8LFhK8dXjhT1Q88+rW7KEBR5VcqEjF/zLkL8fq3d3Z1KxYxrwTXFiPA
+X-Gm-Gg: AZFdTZf3qnKf1xnQJ31tTKNZAxRI6TBUtFCcLEjL+AF62d6qR2cUQog3VDQLSgRlbSd
+	525UXKDT4vG3QRGO4BvV+Rd84boGLmTJG9AdzX9oC33qCkcu3WAB70F5y168lVsg9eq3+0DsiBA
+	rWCrbFbQ//th4oY3GRhxziDKhPVjsQXvcTLmrE8CC6QYyNnVF6QXSg3djEiDuY5zwR++wVT6OmS
+	CbHbl7JLxJfbdoWbZwYabVJnR/BvlDkMW4lfrapMYGZXeNsHToVJDA1Z2m6fHJ+jrDxg47s7qvH
+	LuzjC2EdkMoAvfmbMgWCNf8/HrdpeS/6/NZ5TDOTZcBU9KiDe7AQTxOKYGdAle/tDFG7KcZo/SP
+	wBNvSgEsu15PpU+FQjVF25hmArMGpyHbHXwXM15IZuMDOJMfAEwy0fkLSIqxIMvVTXUbPn9Qxcw
+	GvCkinBAYmo8JsFcODJhRO0QfENHE51fBXJn8G8V8mERMPeKd0B4ZkM430t22DSZ3wAY9ozXBlB
+	F6KhXSctrLDzwOTGSK+9LBgTfGSJfIT2E7v2PNqPyMS5SjCXoLXh8G/xtdd69VD4m+h/SvaI0xe
+	gMt/mn9dYIt9gy1ZmUzpxPhg1m8p6C3n+gSp/bTyFpVvr3HXiNMMERKzCMzxLUyPDDA2ISlHs6j
+	iEP/qFCzkUqu6
+X-Received: by 2002:a05:7300:6da4:b0:38a:68b2:729 with SMTP id 5a478bee46e88-38b277cf83bmr24042942eec.25.1798377607634;
+        Sun, 27 Dec 2026 05:20:07 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm15487227eec.19.2026.12.27.05.20.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 05:20:07 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: jiayuan.chen@linux.dev
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
+Subject: Re: [PATCH net] tcp: enable the TCP_TX_DELAY static key before locking the socket
+Date: Sun, 27 Dec 2026 18:49:55 +0530
+Message-ID: <20261227131955.1634377-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2ab3cd52-7a7f-4d6b-803d-a099c064bff5@linux.dev>
+References: <20261221171904.1152046-1-wahidzk0091@gmail.com> <2ab3cd52-7a7f-4d6b-803d-a099c064bff5@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,63 +105,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Sun, 27 Dec 2026 08:18:53 -0500
-In-Reply-To: <179836479473.179043.16571064963072652778@kernel.org>
-References: <20261223-sched-taprio-v4-v4-1-9bd59cd70801@certik.com> <179836479473.179043.16571064963072652778@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Sun, 27 Dec 2026 13:19:34 +0000
-X-Gm-Features: Aa3M54qMiwxcuzstZk_p6Y0x0VKPY51BzAqAs1FJ55UYNw45mwS-xwEBkLmOpbI
-Message-ID: <CAFaZ9ep-ZSgrKa+ehbCMzHJJSxo8z0bBynYX=KBTi+PGKDO46w@mail.gmail.com>
-Subject: Re: [PATCH net v4] net/sched: taprio: check the usable txtime window
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com, 
-	jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	vedang.patel@intel.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, 27 Dec 2026 09:46:34 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can this new check in find_entry_to_transmit() (net/sched/sch_taprio.c)
-> be bypassed when get_packet_txtime() switches to the pending admin
-> schedule?
+Hi Jiayuan,
 
-Yes by reading: v4 keeps a search time before the admin base, which can
-make the first admin window look longer than it is. My scaled guest run
-did not reproduce the acceptance. v5 clamps the search time to the admin
-base on both switch paths.
+On 12/24/26, Jiayuan Chen wrote:
+> This is a nbd problem: it takes sk_lock in the I/O path while the fd
+> is still owned by userspace. I don't think we should reshape TCP for
+> it, and this only removes one edge anyway
 
-> With a pending admin schedule, does this now drop packets that were
-> previously delayed and sent?
+Agreed, it can be solved in nbd. I tested Bart's "nbd: Defer request
+transmission to a workqueue" series, which Josef wants to take, on
+mainline a79543c10b20, plus removal of the nbd_reclassify_socket() call
+that 553d28925fde added so that it builds. No TCP change.
 
-Yes. With an open pending admin schedule, net sends the packet in it
-and v4 drops it. v5 tries the pending schedule and sends it at the
-admin base.
+With my reproducer for this report, over IPv4 and over IPv6:
 
-A packet that fits only the extended final oper cycle still drops in
-v5, and the commit message now says so. I tried an extended-cycle probe
-like v3's, but it gave a 45 ms packet a txtime 40 ms before a closed
-admin handover, so I left it out.
+  mainline          lockdep splat 3/3 and 3/3
+  with the series   no splat 0/3 and 0/3, reproducer completes
 
-> could the commit message include the
-> schedule that triggers the lockup?
+I also tried iscsi_tcp, which takes a userspace socket and does not
+reclassify it: with TCP_TX_DELAY enabled from another socket, I/O and
+scheduler switches gave no splat.
 
-v5 gives a 2 ms open entry in a 1 ms cycle with a 1.2 ms packet. On net
-that send had not returned when an 8 s watchdog fired; v5 returns and
-counts one drop. I did not add a tc-testing case: showing the stall
-needs a packet sender and a watchdog, and the taprio cases there check
-tc results and dumps.
-
-> Can the ktime_sub() in this new check in find_entry_to_transmit()
-> (net/sched/sch_taprio.c) overflow s64 and reject a window that is
-> open?
-
-Yes, reproduced with your values. v5 uses the unsigned difference.
-
-v5 is posted:
-https://lore.kernel.org/r/20261227-sched-taprio-v5-v5-1-8a39f53715c0@certik.com
+So my patch is not needed for this report and I am dropping it. This
+also answers the Sashiko review: the MD5 and TCP-AO paths it points at
+are untouched, and I have no splat through them.
 
 pw-bot: cr
 
 Thanks,
-Dickson
+Wahid
