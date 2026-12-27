@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359160;
-	b=r852CIamXg7ajSXiX40TLrG7YZfZhtTQgiL5TGpreM/OcO+19Z5+fNqne9aNoTpusp6C
-	 RskfaI4cBTlgORPupxajeGrKCsSve8/yUNExP6vEcu1EjSq0aXj85wjlzZCRB9wdHTQom
-	 PBGtWkUm7pC8fFaTdLUUTpzosrhMhchqnbfxoiKwEFcAdH8M1uBFvOx1Um8t05GFJe2ce
-	 BWa+pEWZwgsmnGijDjr3xP5IBQW3A8Awc7ieKIAdXxf5yzQ/jX11qGM3KVo7VL7u5k2vE
-	 bFBs7/t2EhbYj7Pb1+SXkfDGtARfvqnxFxISUaWb2iZEVRNt4UVzCV1xf+DA8IK2V7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359160;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yg2DOmTcKorBuzCdGcyxToJ6Hi37sDwHk6yftcH0lAU=;
-	b=5DfFLlXzeeFLO605PCEY9PAQJkGwDTycu51rRdAlqg3v/GrA1dr5wPLJOkQzjUQU36M5
-	 KoxPM3ybiVsUVof1EOZVOB2ptX7dcw9iXiJXumrjEUfvzgGA0aZCqAhVPT3mtt0e9eoxF
-	 gEazbcvFBa71Gy7gC4uW709UalYIkrxJwVeNQeBMr3JHbI6TortMEHMmQtPYv85K3CBt+
-	 3uKSRqevaSX53m74jhGXnJprs5b0Ux7Scc72dul/HzddX0Fb+kGZgGd/7aqWEQIywjDbt
-	 S6yGfzVjwAdsj2bYAIrXSN2JfyOgIe+8jI3DW9bAS5CdvPXbmFEepKL8ANdF7XdH7hA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz5DSTBY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798359382;
+	b=GN6N6+AJ7C+u61CI8nqQVWxj3fOmxhWRn/XF/9SVESd5F2rUZ+oKgi7rLnEnzLNenETS
+	 s7kqVwCkA/ZkH7LTWwa5zANBmk15MKF/6te0FmWsbssD4oRADQVPTy/SRR+4OmiYeVlur
+	 iIzJQQyiTDIuJdjw3tOOZDe4KJ7rVTnXKyHy9Y90AlibWeFQuadf2gaHJ7mO8kMgXaAb9
+	 2rUnUs6zhOnH1hWK2hBJoixGg90uesPuoRRkzT0VSA4G1kiaUfXjlFYk+RTdgyYnj8Wa6
+	 xnmemll4nrYC3A0S+JgU8XiV7txoNaPtaIKVTS6KyUnEyCRcNmGxCgRvrlU9Zm77vtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359382;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=TLngMqNAjfBHzLOXKs7pJ9s93jfXyYUfOXvmfV3WK2k=;
+	b=m0dosXoTEAfHqnm9oa2CjjE+oM0XSGzxsqzbALUwfueNTVQb+erjT0pDyb5OuywymhOB
+	 uv9ypPT7QRYv+qy9PI8pvPQ55LD9tC9E5r+jd/4oJ4zF/Ihri/X6tGOH5olOHYuD7VvWM
+	 EC0tcunwiGBxmRX1GgQePqiQRHsUyH7r/TQ95DAMLNh/JI+tiFiBs6xjoREKKCBoftobh
+	 q6DZn89PZqD8dRHjHln0pNbEvsp3Ehcb+QLeQc271P+GO3km+sM6rIUPbVKX2D9z1XHbw
+	 pGkVghOEq1CyiRDFCoWPaFFjW/wow2t85vSK1RgD4HSAULVzusbZb/fMmsFQSZWmqfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vruxrLi0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B58606A31F;
-	Sun, 27 Dec 2026 08:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FBB606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 08:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91FBB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz5DSTBY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656621F000D9;
-	Sun, 27 Dec 2026 08:12:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798359159;
-	bh=yg2DOmTcKorBuzCdGcyxToJ6Hi37sDwHk6yftcH0lAU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Dz5DSTBY/r0A99n08iepSQVDQ6MEyQlOqD4takQqVx1Te3atcQ8OprykbbA7zWGw6
-	 Vya9hjDCx71q6gJupfgdkXkevLBYi7C0hjQ196122/3Dd2Gp2GiWzVKtm9tX8dH3TN
-	 CW7+x27thtXxAVOQeLgYr7R70waM5PrcjPsArO7fEWs9BYeNRAZQ590b/Qq14NB+Mn
-	 4ldeer+87rJE8mS2NKvbjrquU/yE7YyMOfSAlbrKCrDY8gs5f7/g3400NYCUkIYdTL
-	 2i08mW8N/nZ1TtxUlWcjEnXwkZa48BHkPaptB7Ol3HG8ov7XCTnZVrJTsEudY7rdv9
-	 bq6r95uSIzLgg==
-Subject:
- Re: [PATCH net] net: smc91x: do not rely on jiffies in SMC_WAIT_MMU_BUSY()
-From: netdev-bot+sashiko@kernel.org
-To: alexguo1023@gmail.com
-Cc: nico@fluxnic.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- torvalds@ppc970.osdl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 27 Dec 2026 08:12:38 +0000
-Message-ID: <179835915897.179043.14680972729567347871@kernel.org>
-In-Reply-To: <179801239067.3134561.8037707108889034808@gmail.com>
-References: <179801239067.3134561.8037707108889034808@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vruxrLi0
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-15ea896ddc8so5253106c88.0
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 00:16:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798359381; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CQhtbquL809/XKcJ21CSjGtcFGGXF4NBxlAOPjksfqZYAG6ce6NapQOq2snPDVqHf2
+         20N01oqNpjML+SVyknj1GQsj4GQ4035LfuRzeT2j/aIWw9eIPK41Q8FuSkc1/U6ah/n/
+         JwK+ag8teu5RT/5x1168kOLEdOJiDf6Sf+v6EPJyH2RqL60yyIACGlnAdwfg7BQZwQX8
+         brI5gGh856vpxpyGcsdi9HsUgXnhVsWR42acdirOcaPcWdO0HdS5gPcRY0OR/FigkPmX
+         qCxL/A5wAXswsMaStquqCcRpqS90Y//GBVSHFbJLES/2c4rf2jHkHKIOFh5VzhPVgCWy
+         1iMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=TLngMqNAjfBHzLOXKs7pJ9s93jfXyYUfOXvmfV3WK2k=;
+        fh=qUCzUktt5r3dMVVvywca1e4LWMysXO2lAlk2Tblzo5Q=;
+        b=dv9+nJLeFyZS/Qg1eFpZElfvSwEwDbzYMaKb1SLUhNocaVYQaFYBTOVh5qN/7xfyHt
+         5gQdDur/i6NHbBqWQWkHWN3BzlIMSizv4Ow5cpOC3uVa4fmkPq1GRgl6WzBVhEfheCrW
+         RpGxlERSGubHyhb3QWcqQ4uTLbn1YbR4KfyGX3P7lDfhH/7v/HbmdWvXrtgnvVp674Kf
+         T4s8GLkJ1morGaXn1TWXADfkGGvpyizK7zJlB91PfmRbojKCdmLzl1WfvaosSLYuNjWe
+         Me8jIejGPzRMvzguZzx/olLKi0T2NS+HCp5oWy4Ch38qKtSN0/xPC1bMEJQJlUI4fYGI
+         vwkA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798359381; x=1798964181; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TLngMqNAjfBHzLOXKs7pJ9s93jfXyYUfOXvmfV3WK2k=;
+        b=vruxrLi0NxkJJvhzajDUG7WVL4bAFaxnkUY7l7IsdJTwOxm/rTHv+3tFHKWLoAf3nH
+         KzDdtwm5rqBvcC/Ug+Np8DOns5WI81yAKJvBeq+hn6I3l5mb0T76GzGHZKsM1SY3JcpF
+         zqQTPXj/MzoF2+SCoH9cfqty5bw8dw31uti4PIv6fhV3YyFWKI9+mKDOJXA/ZQN8P23g
+         rRUGcOd9r1V8OUClUNs+2wtlF8sqiFlhBdSIJnQX0w3DqR8abOJyHRWVwARLyzsiDsTI
+         sIpHWpE3ux+GaRh5ERynBJ20ra6F5EPdTRy4m/N/RYE3oF/R6nmN9N2VlWQHaGhluune
+         us4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798359381; x=1798964181;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TLngMqNAjfBHzLOXKs7pJ9s93jfXyYUfOXvmfV3WK2k=;
+        b=yjpxix6yHqJcwxPkCZM5DyefQsX2K04EG/BWzv0C9ZOPFu13uJrjkYA9SL2M+99qV3
+         WD2QMXaPWFbp0h4/zvATkL4tI7xzvMa6bP+mILWhDlxF506RaIhhFM2GQ10pYGjURTid
+         gMf/uXljfA+ly2SOp/upRr46ySucXquEVMvN10MMJ5lrf+zeS6AOes1qWPNaMYsuan3y
+         BiqggI1F9uQ81Ln0y0jeSTXPdRXMIVg+A7oY+0KuSOYMWh39BvicbmafeDgXbdd3OKkr
+         VwVdejteB0+zzwJ+WKsP0CKJ70pXlWvbQKynViRLRzTsEu0n9geT9SnCpJpaM6MPd2QB
+         wjow==
+X-Gm-Message-State: AB4q+uHtNs0WiBMD9aDFmKqel+tUBNMa7a4lJnwc52SfKi/ykUhuINkw
+	tGVuNSMUDsA15wsgvQY5PCAOFwVGob6UTJDgP7R0dp3IYWwQy42dCSsjJoqIt3ELrsiMttfLh51
+	absKansSuCo4w/WmERsHJTg1KxAiybnRTlaRldi7L+Q==
+X-Gm-Gg: AZFdTZfnQQ4bP1q4NWi5+HLrM0hNk4qR6rh1owRYuJ/eGm1gHGMv8E5rjd25lLS7Z8n
+	cL9Oxw5qnIPsHe8kJyVYJ3fsBn0GYTzMdka3xZoYSYQeqWDj/KUwmknF55p9f3ZwFHSvLGaKmwx
+	K8iaf2CZ8UenDfMNIu8iJ2ql53eNHqo7oz9L3ybSMJX8z43T4eRFyIQ5Xx++/fs2td/SlUeEkD2
+	Fh0fPPk4KQy/zKP3r2tdDZ6wnim0wtN+kimXwgQAf7PNI6Gte7IclCXkMtERRRDEeCv3xWlecv+
+	/WPH5jHwmsSR7ZJKiMaMV9BnTZ1oVAksXFcWyP+8LIAaxvGGDBDYii2z05JFYZT+TSOjYAtRsDC
+	TVf0hhogusdOJtLjKyz3Ws2VOx8uvluvuWtXJmrXc79XsLw0Aha3F7qsC/198DpHQ6cfUe3xeBa
+	kbw16uVFW3o3+VKwPuSRbcOyRVxB8u8sXlqC6LHuaVX2M6bceiPuS1ptmewCdct8YffaVztV5FJ
+	J1JfE/Xmprmt7h9UeA=
+X-Received: by 2002:a05:7023:c9e2:20b0:1a7:7160:ffc8 with SMTP id
+ a92af1059eb24-1c9b6883eedmr15476361c88.10.1798359380540; Sun, 27 Dec 2026
+ 00:16:20 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,213 +101,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Zirui Wang <zirui06@gmail.com>
+Date: Sun, 27 Dec 2026 16:16:08 +0800
+X-Gm-Features: Aa3M54qYoBzro4mJrK-5tbjduWNsHpKIw9JhNWGOwRUOENQMaheiT-cu7GCvOkA
+Message-ID: <CADPU4GihFiQN3j3fYCY5WzczPpWppiToPGi7hrsdHNK-jAPOVA@mail.gmail.com>
+Subject: [BUG] net: ethernet: mediatek: wrong RX checksum mask on MT7981 and MT7986
+To: netdev@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Hi Felix, Lorenzo and netdev,
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 2
+Could you confirm the RXD4 checksum bit for MT7981 and MT7986? I
+reported incorrect UDP delivery on a Redmi AX6000 (MT7986, OpenWrt
+25.12.5, Linux 6.12.94). The same apparent mask mismatch is still in
+mainline mtk_eth_soc.c.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+In an isolated PHY loopback test, an ordinary UDP socket received all
+four fragmented IPv4 datagrams after reassembly, including two with
+deliberately incorrect nonzero UDP checksums. Clearing only the RX
+checksum metadata at TC ingress kept both valid datagrams and rejected
+both bad ones. Udp InCsumErrors increased by two. See [1] for the
+reproducer and independent observations on other boards.
 
-- [Medium] SMC_WAIT_MMU_BUSY() is now bounded, but each wait can busy-
-  spin for at least 20 ms and the timeout result is only passed to…
-- [Medium] When SMC_WAIT_MMU_BUSY() times out, its callers in
-  drivers/net/ethernet/smsc/smc91x.c continue as if the MMU were idle.
-- [Low] The commit message says the 20 ms timeout 'matches the longest
-  wait of the old two jiffies deadline at HZ=100'.
-- [Low] The comment this patch adds above SMC_WAIT_MMU_BUSY() in
-  drivers/net/ethernet/smsc/smc91x.c says 'This runs with interrupts…
+Commit 5e69ff84f3e6 ("net: ethernet: mediatek: use ADMAv1 instead of
+ADMAv2.0 on MT7981 and MT7986") changed the descriptor layout used by
+these SoCs. mtk_poll_rx() reads RXD4, but both SoC entries still use
+RX_DMA_L4_VALID_V2 (bit 2). That bit is part of the FOE index in RXD4.
+The no-entry value 0x3fff sets it, so the driver can set
+CHECKSUM_UNNECESSARY even when hardware did not verify the checksum.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  smc_poll_controller() in drivers/net/ethernet/smsc/smc91x.c calls…
+On a GL-MT6000, grzesiczek1 reported that the checksum status tracked
+FOE bit 2 across all 65,011 packets observed [1]. This is independent
+evidence for the wrong mask, not a direct measurement of bit 24.
 
---
+The proposed fix is to change .rx.dma_l4_valid from RX_DMA_L4_VALID_V2
+to RX_DMA_L4_VALID (bit 24) in mt7981_data and mt7986_data only.
+MediaTek's tree makes both changes [2]. Gleb Pesin's feature-flag RFC
+[3] touches the same receive path but leaves the masks unchanged.
 
-net: smc91x: do not rely on jiffies in SMC_WAIT_MMU_BUSY()
+I have not run a kernel with this change. The successful test above
+used the TC workaround. Could someone with a test board verify the two
+masks and help take the fix upstream? Please let me know if a patch is
+already in flight.
 
-This commit replaces the jiffies deadline in SMC_WAIT_MMU_BUSY() with
-read_poll_timeout_atomic() and a fixed 20 ms timeout. The goal is to keep
-the wait bounded when it runs with interrupts disabled on a single CPU
-system, where jiffies cannot advance.
+I used an AI assistant to cross-check the sources and draft this report.
 
-> Poll with read_poll_timeout_atomic() instead, which counts the elapsed
-> time with udelay(). The 20 ms timeout matches the longest wait of the
-> old two jiffies deadline at HZ=100.
+Thanks,
+Zirui Wang
 
-[Severity: Low]
-Is 20 ms the longest wait of the old deadline at HZ=100, or the shortest?
-
-The old SMC_WAIT_MMU_BUSY() in drivers/net/ethernet/smsc/smc91x.c did:
-
-	unsigned long timeout = jiffies + 2;
-	...
-	if (time_after(jiffies, timeout)) {
-
-time_after() is a strict comparison, so the loop only gave up on the third
-tick. Depending on where in a tick the wait started, that gives:
-
-  HZ=100:   20-30 ms
-  HZ=250:    8-12 ms
-  HZ=1000:   2-3 ms
-
-SMC_MMU_BUSY_TIMEOUT_US is 20000 for every HZ value, so with MC_BUSY stuck
-and jiffies advancing, the wait gets longer on kernels with HZ above 100.
-poll_timeout_us_atomic() also counts little more than the udelay() time, so
-the register reads come on top of the 20 ms.
-
-Could the commit message correct the HZ=100 comparison and mention the longer
-wait at higher HZ values?
-
-> diff --git a/drivers/net/ethernet/smsc/smc91x.c b/drivers/net/ethernet/smsc/smc91x.c
-> index d16c178d10344..8fa8952a0ee6c 100644
-> --- a/drivers/net/ethernet/smsc/smc91x.c
-> +++ b/drivers/net/ethernet/smsc/smc91x.c
-
-[ ... ]
-
-> @@ -216,20 +217,19 @@ static inline void PRINT_PKT(u_char *buf, int length) { }
->  /*
->   * Wait while MMU is busy.  This is usually in the order of a few nanosecs
->   * if at all, but let's avoid deadlocking the system if the hardware
-> - * decides to go south.
-> + * decides to go south.  This runs with interrupts disabled, so the
-> + * timeout must not rely on jiffies.
-
-[Severity: Low]
-Is this comment accurate for every user of SMC_WAIT_MMU_BUSY()?
-
-smc_reset() in drivers/net/ethernet/smsc/smc91x.c drops the lock with
-spin_unlock_irq(&lp->lock) near the top, which enables interrupts. It then
-runs the wait later without retaking the lock:
-
-	/* Reset the MMU */
-	SMC_SELECT_BANK(lp, 2);
-	SMC_SET_MMU_CMD(lp, MC_RESET);
-	SMC_WAIT_MMU_BUSY(lp);
-
-Would "may run with interrupts disabled" be more precise?
-
-The commit message names only smc_rcv() and smc_tx() as users. Could it also
-mention that the timeout in smc_reset() changes?
-
->   */
-> +#define SMC_MMU_BUSY_TIMEOUT_US	20000
-> +
->  #define SMC_WAIT_MMU_BUSY(lp) do {					\
-
-[ ... ]
-
-> +	unsigned int smc_mmu_cmd;					\
-> +									\
-> +	if (read_poll_timeout_atomic(SMC_GET_MMU_CMD, smc_mmu_cmd,	\
-> +				     !(smc_mmu_cmd & MC_BUSY), 1,	\
-> +				     SMC_MMU_BUSY_TIMEOUT_US, false, lp)) \
-
-[Severity: Medium]
-How long can smc_interrupt() in drivers/net/ethernet/smsc/smc91x.c now keep
-interrupts off if MC_BUSY is stuck and the interrupt sources stay asserted?
-
-smc_interrupt() holds lp->lock and makes up to MAX_IRQ_LOOPS (8) passes, with
-no exit when an MMU wait times out:
-
-smc_interrupt()
-  spin_lock(&lp->lock)
-  up to 8 passes:
-    smc_tx()     two waits, about 40 ms per pass
-    or smc_rcv() one wait, about 20 ms per pass
-  SMC_SET_INT_MASK(lp, mask)
-
-That looks like up to about 320 ms through smc_tx(), or about 160 ms through
-smc_rcv(), plus the register read time.
-
-The handler then restores the interrupt mask and no reset is scheduled. If
-the chip does not honour MC_RELEASE while it is busy, can IM_RCV_INT stay
-asserted so that the handler is re-entered immediately? I have not checked
-the chip's behaviour against a datasheet.
-
-Would it make sense to use a shorter timeout and return the status, so that
-smc_interrupt() can leave the chip interrupts masked and schedule a reset?
-
-> +		netdev_dbg(dev, "timeout %s line %d\n",		\
-> +			   __FILE__, __LINE__);				\
->  } while (0)
-
-[Severity: Medium]
-Should the callers of SMC_WAIT_MMU_BUSY() in
-drivers/net/ethernet/smsc/smc91x.c be told about the timeout? The -ETIMEDOUT
-result only reaches netdev_dbg(), so they continue as if the MMU were idle.
-
-In smc_rcv(), the release is issued with MC_BUSY still set, and the skb is
-then passed to netif_rx() regardless:
-
-	SMC_WAIT_MMU_BUSY(lp);
-	SMC_SET_MMU_CMD(lp, MC_RELEASE);
-
-If the chip drops that MC_RELEASE, can the same RX packet be delivered again
-on each pass of smc_interrupt(), up to 8 times per interrupt?
-
-In smc_tx(), the packet number register is restored even if both waits timed
-out:
-
-	/* kill the packet */
-	SMC_WAIT_MMU_BUSY(lp);
-	SMC_SET_MMU_CMD(lp, MC_FREEPKT);
-
-	/* Don't restore Packet Number Reg until busy bit is cleared */
-	SMC_WAIT_MMU_BUSY(lp);
-	SMC_SET_PN(lp, saved_packet);
-
-If the free is still pending at that point, could it act on saved_packet,
-which the interrupted transmit path may still be filling?
-
-smc_reset() also ignores a timeout after MC_RESET.
-
-The old macro fell through in the same way once jiffies advanced. On UP with
-interrupts disabled the old loop never exited, so this patch makes the path
-reachable there.
-
-Could the wait return its status, so that callers can skip the dependent
-register writes and schedule a reset?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but the
-patch notes mention that the wait is also reachable through the netpoll
-controller with IRQs disabled. Is it valid for smc_poll_controller() in
-drivers/net/ethernet/smsc/smc91x.c to call disable_irq() there?
-
-	static void smc_poll_controller(struct net_device *dev)
-	{
-		disable_irq(dev->irq);
-		smc_interrupt(dev->irq, dev);
-		enable_irq(dev->irq);
-	}
-
-When a netpoll transmit does not complete, for example because the TX queue
-is stopped or contended, the call chain is:
-
-netpoll_send_skb()
-  local_irq_save(flags)
-  __netpoll_send_skb()
-    netpoll_poll_dev()
-      ops->ndo_poll_controller(dev)
-        smc_poll_controller()
-          disable_irq()
-            might_sleep()
-            synchronize_irq()
-
-With CONFIG_DEBUG_ATOMIC_SLEEP this should trigger the "sleeping function
-called from invalid context" warning.
-
-If smc_interrupt() is force-threaded and its thread is active, can
-synchronize_irq() then schedule with interrupts disabled?
-
-e1000 and e1000e use disable_hardirq() and check its return value in the same
-callback. Would that work here as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179801239067.3134561.8037707108889034808%40gmail.com
+[1] https://github.com/openwrt/openwrt/issues/25717
+[2] https://github.com/mediatek/mtk-openwrt-feeds/blob/4ee9f9640bc0793fb148ff8d56f8cd076f57dc09/25.12/files/target/linux/mediatek/patches-6.12/999-eth-10-mtk_eth_soc-add-hw-lro-support.patch#L457-L467
+[3] https://lore.kernel.org/netdev/20261213-mt7620-ethernet-rfc-20261208-v5-1-a301d5ab45d2@gmail.com/
