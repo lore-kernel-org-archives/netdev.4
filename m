@@ -1,90 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798378000;
-	b=ozismk73Xz6UTvZ1o+AHEDzKCuuxPICnhw0t+SNOA1Nl7NLCdCp1QIXMbXQZ5KqMEhnB
-	 EQBmbZCcEdKNiPBHPeB1IvDgbRfymP4/GIucmFEapVT4uSn5RTPLArK6UqKemgjmNhqEO
-	 oANrKK0iwTgmXiiHQbsu6M56cLpzs5cwVtM4ldV79gHWknenajjKzm5HD/C30hR96uLuK
-	 7rwZITEv6Yo6MhGIxHuuEn9W7gcOgJzWUKNm/49r5r0zc2DOVlQbEYKNVf6AoLdgqHvgo
-	 MXkGsjXz1wp47pCszWSUMd+zMLtDQFjWadEh2Jiick5zfQRdp+LxrX+SON/yMzFK1UA==
+	t=1798378219;
+	b=cMMb3yVEJRxAs9Y2TcJLmm72lq9aOoJfTeWWTr3Kpt1gFqsKfwfj/fore1/9hKYs/6i1
+	 xKfUEs91OqKM2ErKdVOEw4HkY7GLt8vkZo6ugNxL2HkqWLvqI0BH7uHqGTa/J2y2C0sG+
+	 lzq7Exs+rSePW/TDPRz0AC5zK+gr/WlQhnSb13X3qUOqTjT39+13cFxuPio9G1IYrlBJW
+	 7iSPj2BHmhuHaztb0rmozF7Iur0L9q18IZLCMIEsq5PxzV/rvBpL4rGKB7r2Q4JcZmXl+
+	 mYrItIuCk1ljKWH5GZv8lKp9xPHj1/LvF2cLhileKOY93xbAVfylDtPxRqjZtWOQv6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378000;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=BfqN/9Bs3omlItU4gPYH9vaP12piT8TcGFdgWURNBZI=;
-	b=NNTfe+DVPmzZjdXHBNcIqq3timDGrZJDL5bLOR5sdjFWefcEgsDZMABEpUrlLtt80eiI
-	 3lhVQMKRwWsAu3/uLGUNoR7d1dBp2f1gPQNRIOwYRpQAODugzfzHrutUqeIM7nWXs0Epl
-	 Jv/j3SFyJhiMBKEpoB0deexqYu8j0wGp22cAN78FNMPzSZND8sgZy0CBR6cNpYzGTQBqs
-	 ZNYnTmP3dhtgi5Kn9ns/QaTw3ZHNjASpEfVXpNDAOn4Qgd+OhEV6OQa9qEDOy90PZfiOa
-	 uGHKKUpkd+NoszfSTaVYH1NjHZGimg5G5OcZGWUBEaNuzseQS7O68+zmjYQ3J1yjjvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ED+87ysPKoi2gYJRvJUko5E8OItDNRK1vW1jdMTsivQ=;
+	b=lNQA86A2waUM3Eb0sZlW341yAS3ZmNVmokpZkQyo4Cu9S7TvCAAyN/DHIZrCOFr21qni
+	 s10FIwPz1eq0ur+sCUdez10lbp/7eSdIt1qsbNu+HcY6C5FrlUGBPsiwwkn+GcHI9tv0W
+	 IQUEpEgwwYS4o9FFjQA2K2vO1ygNA/sK+AhnKl2U6BcVaWEYrH1mNhXghkfCAazmaRwKA
+	 aSuY75jRNDbPLD4mfDM5n5ovPOlQ/QOr/MswcI9Hej8QB9AyQISqCdeXfEfg92W6w/mTF
+	 pZc/vRAwq3gqgajHGgx0RbPdQiPXzdsvhMsDgGRlLfizRM/Hs3kNcvv1JhPla1ZHlAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=GIxmEbNo;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlpIu8vA;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914C0606A31A;
-	Sun, 27 Dec 2026 13:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159BA606A31F
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 159BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=GIxmEbNo
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jy0c52m73z9wFT;
-	Sun, 27 Dec 2026 14:26:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798377989;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BfqN/9Bs3omlItU4gPYH9vaP12piT8TcGFdgWURNBZI=;
-	b=GIxmEbNojcfCevS6us2LqEaa8nr2mAtuy9AS8rSROvmj9FoV52EHdF3vSJPeCmFzDILN+T
-	jSwL40Q6mHdzyh2M4a2vHJnvAra1MWtspdEUu7J0ByaDEcf58qlYw0asVDODd29+J09epc
-	O8uTCNaspu3gkRlsZwJmXl3Anx1d+fOP6KV7DEUQKFc34jGXNJ/jlFsOzFTax2Qvm1u4HW
-	BTAYVOTZ4O1wkXSVa+f/T8WVfEBg82P1hcdkB+NhxDNjPGD/PNHeyBZOazgKlE4mtuFll3
-	2s5Hm3UQy5V/ZyjnSf2hYijwOoKvuKf4YMe9Sl/kImsJrJnSKyMUzPctOFqafg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Xavier HSINYUAN <XavierHsinyuan@outlook.com>
-Cc: netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
-	Beniamino Galvani <bgalvani@redhat.com>,
-	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
-	Alberto Leiva Popper <ydahhrk@gmail.com>,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	ipv6@lists.monostack.org
-Subject: Re: [RFC net-next v3 08/15] net: ipxlat: add IPv4/IPv6 header and transport translation
-Date: Sun, 27 Dec 2026 14:26:18 +0100
-Message-ID: <20261227132618.330306-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <TYTPR01MB110001AC298F26BC119CBA274CA24A@TYTPR01MB11000.jpnprd01.prod.outlook.com>
-References: <cover.1796635693.git.ralf@mandelbit.com> <646773470bc0fd32535e2f19df038daf8abb0d16.1796635693.git.ralf@mandelbit.com> <TYTPR01MB110001AC298F26BC119CBA274CA24A@TYTPR01MB11000.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlpIu8vA
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso38763485e9.0
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:30:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798378217; x=1798983017; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ED+87ysPKoi2gYJRvJUko5E8OItDNRK1vW1jdMTsivQ=;
+        b=dlpIu8vAVA2SnFgsQt1BSepdWy0tCHrzPuipCKEJKD/NgT7xtrqItsoo2wXIbpPq/3
+         8LrqGFTTwTaVcBPIJoDWJkzlYitsnRJHdAybzWSHQHnMmITR+gVFCXTf27SzUrEGCnkZ
+         mnFZ46y/8S1pO5cG9ivaQcGO/zBvLCGO8hsxyNHViI8zKDxP1wH7FxfybeZ3KntivjOZ
+         n+saB1yvbxQxhkcIjgg0tPgQBblowsWgeO8Ntr3NBJneYXj6b5VeO6dHe3eFeizGwUsp
+         7Aoith7mL8gW6HOpVKOSvFLOfbQPc8NMOQHfUB8RP+kbQoeV1SgIX8xmghDeCkZnGRWF
+         3VSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798378217; x=1798983017;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ED+87ysPKoi2gYJRvJUko5E8OItDNRK1vW1jdMTsivQ=;
+        b=ujy5cE7i0tikLrdB1K9miJHrRQ4q8+aImw5PR3AAZsMsL9btBOLYg30ib/fzZ722Nz
+         oyzZxjLtCJ4K7kbFbPNf/HK5PDxLYC9PVmbj9sBwI8Kp27UoE47PGTeyhVIEiNgDDhGi
+         GjOY9ennGFVkMfyVyoPfavJONLWN9vhJhJMPcrikaBJXgocFfwbHmPqwHMflWhkEk87I
+         /1ne1D3LX5fP0y4o5QHO8fjmic7WRdaqhvZJ3BFLcRSw+l3mEEH2SCtWQpAQaDCoDmWL
+         Pp7NaXb9Lc7Y4or9N29OXzZeS3pbQX0cjM40/1XtZrgQIrAYoMVma82hwec6QFdy3XKu
+         425w==
+X-Gm-Message-State: AB4q+uG5yPRJWOw0B4KEaTdRVxRv+lGtlSHXlpqRJJoO88GMrYVbYIvk
+	vC4MXRcfTgB/Co37WNtXBOUdiJVDi0vdBnQOvgFh5JvuiDZIcutnIcl8
+X-Gm-Gg: AZFdTZf+79JQf+uJ9uUMQbH/cdg4JuHBqc2NkdyMX71meM/ktMMW8DIxCYhHJvDw+To
+	V5yoEmJYK6dBT2g6Kpe0jEmouDbgbVfnG7Wmht8BFflj7BtJoirskUtre4N0C+DspLYjRXRxqdn
+	6TQquLzuj78vdo5wkRf3BVoOzSRFdRPajtUxMp9gyQ4eiZ4SG7KkB0ca0LkhBMyTvdNc8usaQmO
+	msawnUW5/pu0ETRc6anDgpLNfCKxJxB/63XgremgTKhwLUNsTh9qwQiILzNwF/nmZvQPdfNkSgR
+	47Vb0qKCnzj1iVQdQS7YKFN2SjkXIDxf2aToftg07j0+1SZKcrF6dQMJAeJXrfk3n+oDNzONmdi
+	mnS7KafKQf9tQRSYgsDwgC2sw4DYR934B6KQKS16/gV7yl4y/WKuY0XC9f5/InLJA90KV52H1Pe
+	3w5tlImxGIuGMcj+HGqz4TkSeDUF9zEaKF/OpT5sE9NMJltKMymTUdE3iWsdy4fvzFWR4PoN5Oi
+	BCv6VXAVO+rYZCnrjIwDDX/JysE/XsYgE/0iXUlMJz0p8Pp/g24eLx0F5MFvPCvtOfEBwuCSlwh
+	6Fb7mlQs3Z0OrvqCjjUeGQjtKFk8/yC+A+AtwqdN/beZ8n29YyRhB2/8Ynb1MQtfcGWoB4Kb8Wl
+	XFZr7/F+Qd9SPg72KRsv/DZCS82VX
+X-Received: by 2002:a05:600c:4616:b0:4bd:8206:e828 with SMTP id 5b1f17b1804b1-4bdccf5d191mr216536325e9.12.1798378217233;
+        Sun, 27 Dec 2026 05:30:17 -0800 (PST)
+Received: from ?IPV6:2a02:a03f:a75e:9a00:f0fd:2a22:993e:a4f2? ([2a02:a03f:a75e:9a00:f0fd:2a22:993e:a4f2])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm36426300f8f.33.2026.12.27.05.30.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 05:30:16 -0800 (PST)
+Message-ID: <5a7d0f3b-5253-4342-a879-01c717260e3a@gmail.com>
+Date: Sun, 27 Dec 2026 14:30:16 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,109 +91,220 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v4 2/2] seg6: drop the packet if no outer source
+ address is available
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrea.mayer@uniroma2.it, liuhangbin@kylinos.cn
+References: <20261223171930.7695-3-justin.iurman@gmail.com>
+ <179818682973.179043.2846730260349864339@kernel.org>
+Content-Language: en-US
+From: Justin Iurman <justin.iurman@gmail.com>
+In-Reply-To: <179818682973.179043.2846730260349864339@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jy0c52m73z9wFT
 
-On Sun, 27 Dec 2026 00:49:53 +0800, Xavier HSINYUAN <XavierHsinyuan@outlook.com> wrote:
-> Hi Ralf,
->
-> Thanks for this series! I noticed a few issues, hoping these comments
-> don't put a damper on your holiday. :)
+On 12/25/26 09:20, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] When source address selection fails, bpf_push_seg6_encap() in
+>    net/core/filter.c returns the error to the BPF program but leaves the…
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the patch adds
+>    another instance of it.
+> - [Medium] This problem wasn't introduced by this patch, but the HMAC
+>    failure path in __seg6_do_srh_encap() (net/ipv6/seg6_iptunnel.c) still…
+> 
+> --
+> 
+> seg6: drop the packet if no outer source address is available
+> 
+> This commit makes set_tun_src() return the error from ipv6_dev_get_saddr()
+> and selects the outer source address before skb_cow_head() and skb_push().
+> When no source address is available, the lwtunnel and seg6local callers now
+> drop the packet, and the BPF callers return the error to the program.
+> 
+>> diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
+>> index 76a0d8515d7be..f5002a26495fc 100644
+>> --- a/net/ipv6/seg6_iptunnel.c
+>> +++ b/net/ipv6/seg6_iptunnel.c
+> 
+> [ ... ]
+> 
+>> @@ -164,8 +167,14 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
+>>   	struct ipv6hdr *hdr, *inner_hdr;
+>>   	struct ipv6_sr_hdr *isrh;
+>>   	int hdrlen, tot_len, err;
+>> +	struct in6_addr saddr;
+>>   	__be32 flowlabel;
+>>   
+>> +	err = set_tun_src(net, dev, &osrh->segments[osrh->first_segment],
+>> +			  &saddr, route_tunsrc);
+> 
+> [Severity: High]
+> This is a pre-existing issue, but the patch adds another instance of it. Can
+> osrh change between validation and this read when the SRH comes from a BPF
+> program?
+> 
+> bpf_push_seg6_encap() in net/core/filter.c validates the SRH in place and
+> passes the same pointer on, without a private copy:
+> 
+> 	if (!seg6_validate_srh(srh, len, false))
+> 		return -EINVAL;
+> 	...
+> 		err = seg6_do_srh_encap(skb, srh, IPPROTO_IPV6);
+> 
+> The verifier accepts a map value pointer for this argument, so another CPU
+> or user space can modify the SRH after the check:
+> 
+> CPU1
+> bpf_push_seg6_encap()
+>    seg6_validate_srh()         <- hdrlen and first_segment are valid
+> 
+> CPU2
+> array_map_update_elem()       <- or a write through an mmap of the map
+>    raises hdrlen or first_segment
+> 
+> CPU1
+>    seg6_do_srh_encap()
+>      __seg6_do_srh_encap()     <- reads both fields again
+> 
+> The older part of this is in __seg6_do_srh_encap():
+> 
+> 	hdrlen = (osrh->hdrlen + 1) << 3;
+> 	...
+> 	memcpy(isrh, osrh, hdrlen);
+> 
+> If hdrlen was raised after validation, can this memcpy() read up to 2048
+> bytes from a buffer that may be only 24 bytes long, and place adjacent
+> kernel memory in the outgoing packet?
+> 
+> The new part is the osrh->first_segment read in the hunk above. If it was
+> raised to 255, the daddr passed to ipv6_dev_get_saddr() is 4088 bytes past
+> the start of the SRH, and it is dereferenced when no tunnel source is
+> configured. Before the patch, this address came from the copy in the skb.
+> 
+> The outer source address can now also be selected for a different SID than
+> the one later written to hdr->daddr.
+> 
+> Would copying the SRH to private memory before validating it in
+> bpf_push_seg6_encap() close both windows?
+> 
+>> +	if (unlikely(err))
+>> +		return err;
+> 
+> [Severity: Medium]
+> Does this early return leave the skb marked as encapsulated for the BPF
+> callers, even though no outer header was pushed?
+> 
+> bpf_push_seg6_encap() in net/core/filter.c updates the skb before the call
+> that can now fail here:
+> 
+> 	case BPF_LWT_ENCAP_SEG6:
+> 		skb_reset_inner_headers(skb);
+> 		skb->encapsulation = 1;
+> 		err = seg6_do_srh_encap(skb, srh, IPPROTO_IPV6);
+> 		break;
+> 	...
+> 	bpf_compute_data_pointers(skb);
+> 	if (err)
+> 		return err;
+> 
+> Neither change is undone on error. With no seg6 tunnel source configured in
+> the netns and no usable source address, both of these now return
+> -EADDRNOTAVAIL with skb->encapsulation still set:
+> 
+>    bpf_lwt_push_encap() with BPF_LWT_ENCAP_SEG6
+>    bpf_lwt_seg6_action() with End.B6.Encaps
+> 
+> A failing skb_cow_head() could already have this effect, but source address
+> selection is a persistent, configuration-driven trigger. Previously that
+> case returned success with an outer header in place, so the flag matched
+> the packet.
+> 
+> If the program treats the error as non-fatal and returns BPF_OK, the plain
+> packet continues through bpf_input() or input_action_end_bpf() with the
+> stale flag, and __netif_skb_features() then applies the tunnel offload
+> features:
+> 
+> 	if (skb->encapsulation)
+> 		features &= dev->hw_enc_features;
+> 
+> As one example, ice_tx_csum() in the ice driver takes its encapsulation
+> branch, finds TCP as the outer protocol, and ends up here:
+> 
+> 		default:
+> 			goto checksum_sw_fb;
+> 	...
+> checksum_sw_fb:
+> 	if (first->tx_flags & ICE_TX_FLAGS_TSO)
+> 		return -1;
+> 
+> Would a forwarded TCP/IPv6 GSO packet be dropped in this state?
+> 
+> bpf_lwt_push_ip_encap() sets the inner headers and skb->encapsulation only
+> after skb_cow_head() has succeeded. Could bpf_push_seg6_encap() do something
+> similar, or restore the state when the encapsulation fails without pushing?
+> 
+>> +
+>>   	hdrlen = (osrh->hdrlen + 1) << 3;
+>>   	tot_len = hdrlen + sizeof(*hdr);
+>>   
+>> @@ -213,7 +222,7 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
+>>   	isrh->nexthdr = proto;
+>>   
+>>   	hdr->daddr = isrh->segments[isrh->first_segment];
+>> -	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
+>> +	hdr->saddr = saddr;
+>>   
+>>   #ifdef CONFIG_IPV6_SEG6_HMAC
+>>   	if (sr_has_hmac(isrh)) {
+> 
+> [Severity: Medium]
+> This isn't a bug introduced by this patch, but can the HMAC failure path in
+> __seg6_do_srh_encap() still leave a partly built outer header on the skb?
+> 
+> The error return comes after skb_push(), and skips both the payload_len
+> write and the checksum update:
+> 
+> 		err = seg6_push_hmac(net, &hdr->saddr, isrh);
+> 		if (unlikely(err))
+> 			return err;
+> 	}
+> #endif
+> 
+> 	hdr->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
+> 
+> 	skb_postpush_rcsum(skb, hdr, tot_len);
+> 
+> seg6_push_hmac() returns -ENOENT when the SRH has the HMAC flag set but its
+> key ID is not configured, and -EINVAL when the HMAC TLV is missing or
+> malformed.
+> 
+> bpf_push_seg6_encap() then returns the error to the BPF program without
+> removing the pushed header. If the program ignores the error and returns
+> BPF_OK, can the packet go out with two stale headroom bytes in the outer
+> payload_len field?
+> 
+> seg6_do_srh_encap_red() has the same early return, but only the lwtunnel
+> paths reach it, and they drop the skb on error.
+> 
+> [ ... ]
+> 
 
-Hi Xavier,
-
-not at all, thanks for spending some of yours on it!
-
-[...]
-> >+	/* replace outer L3 area: drop IPv4 hdr, reserve IPv6(+Frag) hdr */
-> >+	ipxlat_replace_l3(skb, old_l3_len, new_l3_len, new_l3_len);
-> >+	skb->protocol = htons(ETH_P_IPV6);
->
-> ipxlat_replace_l3() moves skb->data back, and then writing the IPv6
-> header will overwrite the old L2 header and possibly part of the XDP
-> metadata before it. However, skb->mac_header and skb_shinfo(skb)->meta_len
-> are left unchanged.
->
-> This could surprise callers that still rely on that stuff after
-> translation. For example, in IPv6 PRE_ROUTING, nft_payload_eval() uses
-> skb->mac_header for NFT_PAYLOAD_LL_HEADER, so an `ether saddr` expression
-> would read bytes from the IPv6 header instead of the original source
-> macaddr.
->
-> Since ipxlat seems to focus on the network and transport layers rather
-> than the L2 (and XDP), could we unset the skb's L2 and XDP metadata here?
-> This would help expose callers that still depend on the original L2
-> headers or metadata, without requiring the translation engine to preserve
-> or update all this stuff during translation. Would this be a reasonable
-> approach?
-
-Yes, agreed, the translated packet shouldn't carry any L2 or XDP state
-from the original one. Sashiko flagged the stale mac header as well, but
-missed the metadata.
-
-For the mac header I'd rather reset it to an empty one at the network
-header than unset it, as the IPv4/IPv6 tunnels do on receive, since some
-receive paths assume it is set. For example, tcp_reqsk_record_syn with
-TCP_SAVE_SYN == 2 uses skb_mac_header and skb_mac_header_len without
-checking skb_mac_header_was_set. nft_payload and xt_mac handle an empty
-one just fine. So v4 will do skb_reset_mac_header, skb_reset_mac_len and
-skb_metadata_clear (like lwtunnel does) once the outer header is
-replaced, which also takes care of the stale h_proto you mention below.
-
-[...]
-> >+	/* replace outer IPv6 header with IPv4 in-place */
-> >+	ipxlat_replace_l3(skb, old_l3_len, new_l3_len, new_l3_len);
-> >+	skb->protocol = htons(ETH_P_IP);
->
-> For 6->4, a large IPv6 exthdr chain after defragmentation can grow
-> headroom enough to overflow the skb->{network,transport}_header
-> in ipxlat_replace_l3().
->
-> How about also checking whether the new skb header offsets would be
-> truncated and rejecting the translation if so? That would catch this
-> before the skb is reinjected into the IPv4 stack.
-
-Good catch. The validation bounds the offsets relative to skb->data and
-ignores the headroom, so a shrink by a long enough chain wraps them.
-Defragmentation makes this reachable on ordinary links, since chains
-longer than the stack's 12-header limit escape the first-fragment check
-and can continue into later fragments.
-
-In v4 the header walk will stop at IP6_MAX_EXT_HDRS_CNT like the stack's
-own parsers, which bounds the chain by the first fragment, and on top of
-that the translation will check that the new offsets fit and reject it
-otherwise, as you suggest.
-
-> Separately, for ethernet packets, h_proto is still 0x86dd after 6->4
-> translation, so issues mentioned for ipxlat_46_translate() should still
-> apply here too.
-
-Right, covered by the above.
-
-[...]
-> >+	ipxlat_64_build_l3_hdr(net, iph4, &outer6, tot_len4, frag_off,
-> >+			       l4_proto4, pi->saddr4, pi->daddr4,
-> >+			       outer6.hop_limit, frag6,
-> >+			       max_t(u16, 1, skb_shinfo(skb)->gso_segs));
->
-> For skbs with SKB_GSO_DODGY set, skb_shinfo(skb)->gso_segs can still be
-> zero here (for example, on skbs received from virtio-net). In that case,
-> only a single IPv4 ID is reserved when DF is unset, even though TCP or
-> UDP-L4 GSO needs one IPv4 ID per segment. As a result, different packets
-> may end up with the same IPv4 ID, which may confuse the receiver's
-> reassembler if they get fragmented after translation.
->
-> How about computing the segment count before reserving the IDs for
-> SKB_GSO_DODGY & ~SKB_GSO_UDP? Legacy UFO still needs only one IPv4 ID
-> since all its fragments belong to the same UDP datagram.
->
-
-Agreed, I forgot that gso_segs isn't trustworthy for DODGY skbs. v4 will
-compute the segment count from gso_size in that case, keeping a single
-ID for legacy UFO.
-
-Thanks again for the careful review!
-
--- 
-Ralf Lici
-Mandelbit Srl
+The bpf SRH race, the stale skb->encapsulation, and the HMAC error path 
+are all pre-existing issues and will be fixed separately. It doesn't 
+prevent this patch from being merged. We'll sync up with Andrea to take 
+care of them.
