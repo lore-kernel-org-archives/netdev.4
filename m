@@ -1,92 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798403559;
-	b=5YzwhBJyXbMVD50Guk9ZwTHSAceRTT0oU8QyXSNqYfEjUNA2q75VbuBh7ld6mr6IBGOt
-	 tugzWzfKWCngQVTR+4XsEG6FjIpnjRLEJFXgdVu4gJ7B21DKVWP6RyXBpCCRrwTyMJs/F
-	 vN3l/XgloaIz0WrXc6SSacs/ByzNbzThPv0r/MhVMRkb+ni5iu6vQliwIESGJaqb//FS8
-	 NkU3eDf4ADRAOxaBljYsDWR7S2OokWSfYVP2DxDLpxtk0vHrd1HCf3ZGj/B1Rclrs5MIc
-	 vPSIzp8RqdNRyHHX6NrFrt74KX+QiU4u0H3lPbD/U1NQzj7yjvn1KAQxVvVa0T5E78A==
+	t=1798404442;
+	b=2TWQAwAOz4MK9rAT0jJTt0GXFEA0f4TcGr6O0YJoq/LwO7eFk4RGqAbxM204StHY1zBW
+	 OPikwoXEdOpxcWl0i3IUliJhVuBgxsE/jg9Iw5ND++RtsPoPyKF6YLWTi6EW0vUKOc1mA
+	 1Bbyo8hlRkJDoInPHIVTHDNNrx9/DxIVwSa/X49JKn8Cx8bzCjUkHI3jHx5Hav3m3vrR9
+	 SMrTOmH9Thl8zwWVIgo8Gk9eTZvDC7eH9j2pts9finrgBaoAHpEdSvrv1FsWmnbQDZyYo
+	 BMEngA53DZFBBYxpfL/798jHzOExTc7IpX21oHCAHW9wggTPYo1hmG9mE7Gr4R816/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798403559;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uBlKI8I5Xbqbb4jEZiSzYiB8BazFz7NrCLjRujFe6IQ=;
-	b=Ei8luPKQNz5famwYa4WE0Jyd9roxXEboCUws5JoeGvYd9gHlXGWdCZR/Ch+Wikgj7CaG
-	 Pjc4te26wX0OLIL4gnm+xqVhsoDM7aQpOdeb/bDzV3YZHN9x4ngUythw13CnjevPmJ9e9
-	 eaSbnOIxJf1R1Iwm0ElKfTw+0T8HlT8dgxP+eWdaCbexgBtvM+oRnxd67grExLOA+dVc0
-	 NQUt0r4eziUhjc5m+9Vzdh60xlkreEz1Xu6OUHn4CwP4h0LtoOLe+B21zOBcVFDIsNXXN
-	 I+UBgtz0ocDLMcKgu/DAyf3tlhFTgGvUr+EXaMiS9FawkiFiAymMVt5z2+YAmnKBKcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798404442;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c0YQPak8X4bhI8g6Xa5BwzO0REnbKh+fZ5gsIJjIDJY=;
+	b=DIBk1FIzn+oplIkRGn13N8ygHgfqpCqJNApjwkTskrUSjX7AsQfVbsev64jvf6K7USzl
+	 mMZJsrzHwuDcP/+V9Bn2eJ43cbs6TvT7iYh8QaG76QaY6R1GfMht4O1VG5uuSyu1vnMey
+	 O7s02pDKMODrfT7uww6wdGBoPQWQPViI8gd02UaoKJN9z1vCJZSTJOhBhEceoMPOggiFD
+	 PXgqTSdInKN5+H4TnIyMNE9gmwhOqcKqbrhVApQAiGmBM7892ki1E1CmBKK3qUIJJTEBR
+	 DMukqJojp64XfwRaqo4/k+J5RHOpc+h0fmpLz7u1OHUe66NR96s/zKfzhhQMlfNu49w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RTXC5az1;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PnLI52Fl;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4047606A324;
-	Sun, 27 Dec 2026 20:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4047606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC148606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 20:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC148606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RTXC5az1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1798403551;
-	bh=uBlKI8I5Xbqbb4jEZiSzYiB8BazFz7NrCLjRujFe6IQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=RTXC5az1YbWSdjzbCq6LZmHG60f6MTXhjaEqc/w+wbpnsZU8oUFhzmPuSgQXxxskB
-	 uqaQJxYyUGFPftCFjyPPQbz5YJ99Kibh2VxKn2b4NjzllVSMJHpiMh8jAgVkFUv2y4
-	 8s7yTHsqbSqQqaLcWmeK7ZxQWDH3RoPrUmFauu/ycv+l0AHu3xPP4FHy4RSxHHujeq
-	 74ftNWOGpfMTmLFfKsvSM93NLh4uV06/mafyPfhCIwonYFiROGnAUStMxp/BQ+oGg3
-	 xiRjcHDvHoxId3UTk+u+9/LPQFQ1nPs35d51fMeyTjVMc2l4qd+6FnzT62uevz7LCn
-	 s8SvGfBwXJAtA==
-Received: from thinkos.internal.efficios.com (unknown [146.71.12.245])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3f6Vc6zkb3;
-	Sun, 27 Dec 2026 15:32:30 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Will Deacon <will@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	David Howells <dhowells@redhat.com>,
-	Jade Alglave <j.alglave@ucl.ac.uk>,
-	Luc Maranget <luc.maranget@inria.fr>,
-	lkmm@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>,
-	linux-parisc@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	netdev@vger.kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH 3/4] rcu: Order initialization before the stores after rcu_assign_pointer()
-Date: Sun, 27 Dec 2026 15:32:25 -0500
-Message-ID: <054b589321e3d40b24ad8dedc57663f0a5ce154b.1798403086.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
-References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PnLI52Fl
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38abd922fc3so7240950eec.0
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 12:47:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798404441; x=1799009241; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c0YQPak8X4bhI8g6Xa5BwzO0REnbKh+fZ5gsIJjIDJY=;
+        b=PnLI52FlpFG5ZXv70oHK7vBTylXlpHtKPXD6eWSCFhickAHfhgqbWe1ScVjSNwoqKZ
+         iZtf8NppclMk8/0vG3mbup25DR5ErIvrGUs0uPiAukGk+XuizJD30C5S332E1IkKmKMZ
+         dQ/g8Y5avM+sblEtegDM9tdkxJnYOaiNVA14Z84rNTwQDdiW4n4fssHOhHlFWYdNdDL8
+         NE296nuZcyX6Y8Gz1ytO6veYITBG0oSacYPnTECOrt8uuN8Z+hFBsor35RUQ2ccLY9Ti
+         E0Zl5ghbAm39HhAsBOPMe+2OIHSbnB7n4VYuu8PggNSkdgaVNnM05bjCSBo5bmfUpvHy
+         XHKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798404441; x=1799009241;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c0YQPak8X4bhI8g6Xa5BwzO0REnbKh+fZ5gsIJjIDJY=;
+        b=RdBfMcErZn+ch6Phu+O1yYZAWzKtGZvjHt8L5lSt8v6k2UA2v5hpVuhs+qGaCGVZ4W
+         MdcHCV3FmdNoeYRv6f24ofJfnYdOavzLXVgVJ5F4ZARRfApox+FKEkMNS2MMgpmLqKKl
+         SNad/srsAq4MY4l6bDNt6mOZkTjjK5kZZfChe0cTgLXiWsOQME7CWIh70kAtoM9AoZ9O
+         VlpsUMZRcqAU1DXYXPPMb7JnuIsrxqDVwmf/Fix2Cnd6ZMLMqt2LqzGTIIv2vovXLkb+
+         Q8hOezZR7j9+ttagNGf1ov2AMZIK/NLshaeBF/+FbQfz5jSWorYfYcREQZ+dIgt3Ktj4
+         2oFA==
+X-Gm-Message-State: AB4q+uG0FFuTkxy7NQZDYPdvNGjJ498MQ6DPL493zSS1LIPaDRLXqyG6
+	nzBucVQkIYZ0mWY43fnJjQzsGrSdT25HFUW7+qDAQtvtKJSFEsd2OwrhlmBr1bkLSTU=
+X-Gm-Gg: AZFdTZdASoLZGnzZbItftCrkcw/QRJgT1UXkM2HVyQ8g0dagtNzCVRqwSau7jia6lBf
+	MWPamR9dW5FabhcdFUuBBBGgPzBMLSN4T9uGurf1+dhTSbc5X++bTms1HNkbm+gK/PTkHsSDgg5
+	Huv48QWk8J90XCJyABw6rjbu5rZutQVMgrRkKeN9M3/9cnR+PtcbNmLZ9EeL/GRu0A8AQEdLFVf
+	NRyR4Ixvd2P6nCy57+oZz4JgClbSgEnAcpCWM0vKTa9OoMFvdWG/aE3Ie6c15haOiMwCX6yBX3c
+	+CiJzIbbegnLzxQqmSoW3Ec0ctyUOQ6Ht3NyeTGQf/7whpfAhmvWG/nT79z9pf5Rq825tIzxWIL
+	QGDLQxf3XQiKqmIrNytr1p9cLuPnimMoLyQM/r4ZGvFN4yisZfMp9OODhnMiG23thKuctrDcVoL
+	LCQ0NJ2HGJEFE9nHukIGdHBWAwpRIIfoEeKvMw+Cth9/jSBg1jdBiL0dUjF84iel5YF/f8usnFG
+	Sl33NqzA2pft1J2w5hHnSlu7pe1r5ZOvzRz8B46SaB8aWCSpxOwUlmgCXqfJHbXKEPjoFSCuCt3
+	hv2EGUAaT/Oq52kxM0E+t2Y1IUgbLC709T1T7KnIG8utnnAMPNItyVI/UxbziGzVsiSI2K1iyI3
+	YWwAQCRlKtDpwBFWWNaGOtkX5bmvIE55ltOSCanyzRPYJ3Y8CfwvUFvxfg/IL8KJd1Cy7hCdI/Y
+	7MURNlzlN4eSg3KUuDX5dRH32evE9n4S7pKWLsBns=
+X-Received: by 2002:a05:7300:238f:b0:386:b526:251e with SMTP id 5a478bee46e88-38b27845c59mr25250915eec.10.1798404440844;
+        Sun, 27 Dec 2026 12:47:20 -0800 (PST)
+Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm23236509eec.26.2026.12.27.12.47.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 12:47:20 -0800 (PST)
+From: Ahmad Byagowi <ahmadexp@gmail.com>
+To: netdev@vger.kernel.org
+Cc: richardcochran@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	vadim.fedorenko@linux.dev,
+	jjc@jclark.com,
+	julia.lawall@inria.fr,
+	lkp@intel.com
+Subject: [PATCH net] ptp: annotate the EXTTS pin configuration lock contract
+Date: Sun, 27 Dec 2026 12:47:17 -0800
+Message-ID: <20261227-ptp-extts-lock-annotation-ahmadexp@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,388 +104,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rcu_assign_pointer() publishes an object with a store-release. This orders
-the initialization of the object before this store, but not before the
-stores which come later. A later store of the same CPU can publish the
-object again through another pointer. An example with an RCU list:
+ptp_extts_enable() asserts that pincfg_mux is held, but its declaration
+does not tell compiler context analysis that callers must hold the
+mutex. The kernel test robot flagged the mismatch with Coccinelle.
 
-  list_add_rcu(N, E);    /* rcu_assign_pointer() of E->next = N */
-  list_del_rcu(E);       /* WRITE_ONCE() of prev->next = N */
+Annotate ptp_extts_enable() and propagate the same requirement through
+ptp_disable_pinfunc() and ptp_set_pinfunc(). The sysfs and ioctl entry
+points and event teardown already hold the lock. Keep the lockdep
+assertion and leave runtime locking unchanged.
 
-On arm64 and parisc, a reader which finds N through prev->next may then see
-N before its initialization. It would follow an invalid ->next pointer, and
-could crash the kernel. The rotations of an rbtree have the same problem,
-after rb_link_node_rcu(). Some networking code does these steps. This was
-found by reading the code, and was not reproduced. The LKMM and the arm64
-model allow it.
+Clang 23 context analysis accepts the existing callers and rejects
+compile-only controls that omit the lock in sysfs, ioctl and teardown.
+Coding-assistant support was used to trace the lock contract, test the
+annotations and draft the changelog.
 
-The comment of RCU_INIT_POINTER() allows this second store without any
-ordering, if the object did not change since rcu_assign_pointer(). This was
-correct when rcu_assign_pointer() had a write barrier, which also ordered
-the later stores. Commit 88c1863066cc ("rcu: Define rcu_assign_pointer() in
-terms of smp_store_release()") replaced it with a store-release, to order
-the earlier reads too. On arm64, the order of the later stores was lost. On
-parisc, it was lost when commit e96ebd589deb ("parisc: Implement
-__smp_store_release and __smp_load_acquire barriers") replaced the barrier
-of the store-release with a single store instruction.
-
-Fix this by adding smp_wmb__before_release() before the store-release. Only
-arm64 and parisc get a new barrier. Its cost was not measured.
-
-The barrier is not only in the RCU list and rbtree functions. Other code
-has its own RCU lists and trees, which were not checked.
-
-Fixes: 88c1863066cc ("rcu: Define rcu_assign_pointer() in terms of smp_store_release()")
-Fixes: e96ebd589deb ("parisc: Implement __smp_store_release and __smp_load_acquire barriers")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
+Fixes: 23f8efe639dd ("ptp: shut down enabled unassigned EXTTS channels on unregister")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/r/20261227172245.sc1M5gsN-lkp@intel.com/
+Reported-by: Julia Lawall <julia.lawall@inria.fr>
+Link: https://lore.kernel.org/r/276f2d4-ee8f-83ab-b10-b568535c48a@inria.fr/
+Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 ---
- Documentation/RCU/whatisRCU.rst               |  3 +-
- Documentation/litmus-tests/README             | 11 ++++++
- .../rcu/RCU-list-add+assign+del.litmus        | 38 +++++++++++++++++++
- .../rcu/RCU-list-add+release+del.litmus       | 38 +++++++++++++++++++
- .../rcu/RCU-rbtree-link+assign+rotate.litmus  | 35 +++++++++++++++++
- .../rcu/RCU-rbtree-link+release+rotate.litmus | 34 +++++++++++++++++
- include/linux/rcupdate.h                      | 10 ++++-
- .../Documentation/explanation.txt             |  4 +-
- .../Documentation/herd-representation.txt     |  2 +-
- .../Documentation/litmus-tests.txt            |  7 ++--
- tools/memory-model/Documentation/ordering.txt |  5 ++-
- tools/memory-model/Documentation/recipes.txt  |  7 ++--
- tools/memory-model/linux-kernel.def           |  2 +-
- 13 files changed, 182 insertions(+), 14 deletions(-)
- create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus
+ drivers/ptp/ptp_chardev.c | 1 +
+ drivers/ptp/ptp_private.h | 7 +++----
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/RCU/whatisRCU.rst b/Documentation/RCU/whatisRCU.rst
-index e6767baff2d34..3ff29c87dd142 100644
---- a/Documentation/RCU/whatisRCU.rst
-+++ b/Documentation/RCU/whatisRCU.rst
-@@ -267,7 +267,8 @@ rcu_assign_pointer()
- 	Its ordering properties are that of a store-release operation,
- 	that is, any prior loads and stores required to initialize the
- 	structure are ordered before the store that publishes the pointer
--	to that structure.
-+	to that structure.  Prior stores are also ordered before the later
-+	stores of the same CPU.
+diff --git a/drivers/ptp/ptp_chardev.c b/drivers/ptp/ptp_chardev.c
+index ce344d9..e72ef7c 100644
+--- a/drivers/ptp/ptp_chardev.c
++++ b/drivers/ptp/ptp_chardev.c
+@@ -37,6 +37,7 @@ int ptp_extts_enable(struct ptp_clock *ptp, struct ptp_clock_request *req,
  
- 	Perhaps just as important, rcu_assign_pointer() serves to document
- 	(1) which pointers are protected by RCU and (2) the point at which
-diff --git a/Documentation/litmus-tests/README b/Documentation/litmus-tests/README
-index 6c666f3422ea3..015acbbb86ca6 100644
---- a/Documentation/litmus-tests/README
-+++ b/Documentation/litmus-tests/README
-@@ -74,6 +74,17 @@ MP+onceassign+derefonce.litmus (under tools/memory-model/litmus-tests/)
-     Demonstrates the use of rcu_assign_pointer() and rcu_dereference() to
-     ensure that an RCU reader will not see pre-initialization garbage.
+ static int ptp_disable_pinfunc(struct ptp_clock *ptp,
+ 			       enum ptp_pin_function func, unsigned int chan)
++	__must_hold(&ptp->pincfg_mux)
+ {
+ 	struct ptp_clock_info *ops = ptp->info;
+ 	struct ptp_clock_request rq;
+diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
+index 0ad8b53..38da8c1 100644
+--- a/drivers/ptp/ptp_private.h
++++ b/drivers/ptp/ptp_private.h
+@@ -149,13 +149,12 @@ extern const struct class ptp_class;
  
-+RCU-list-add+assign+del.litmus
-+RCU-rbtree-link+assign+rotate.litmus
-+    An updater publishes an object with rcu_assign_pointer(), then publishes
-+    it again with WRITE_ONCE() through another pointer. An RCU reader sees
-+    the object initialized.
-+
-+RCU-list-add+release+del.litmus
-+RCU-rbtree-link+release+rotate.litmus
-+    As above, but with smp_store_release(). The reader can see the object
-+    before its initialization.
-+
- RCU+sync+read.litmus
- RCU+sync+free.litmus
-     Both the above litmus tests demonstrate the RCU grace period guarantee
-diff --git a/Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus b/Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus
-new file mode 100644
-index 0000000000000..45b02f2a60db0
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus
-@@ -0,0 +1,38 @@
-+C RCU-list-add+assign+del
-+
-+(*
-+ * Result: Never
-+ *
-+ * The list is A -> B. "a" is A->next, "b" is B->next, and "n" is the content of
-+ * N. An updater adds N after B, then deletes B. A reader which finds N through
-+ * A sees it initialized, because of rcu_assign_pointer().
-+ *)
-+
-+{
-+a=b;
-+b=head;
-+}
-+
-+P0(int **a, int **b, int *n)
-+{
-+	int *r2;
-+
-+	WRITE_ONCE(*n, 1);
-+	rcu_assign_pointer(*b, n);	// list_add_rcu(N, B)
-+	r2 = READ_ONCE(*b);		// list_del_rcu(B)
-+	WRITE_ONCE(*a, r2);
-+}
-+
-+P1(int **a, int *n)
-+{
-+	int *r0;
-+	int r1 = 1;
-+
-+	rcu_read_lock();
-+	r0 = rcu_dereference(*a);
-+	if (r0 == n)
-+		r1 = READ_ONCE(*r0);
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=n /\ 1:r1=0)
-diff --git a/Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus b/Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus
-new file mode 100644
-index 0000000000000..9cb6caf56c616
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus
-@@ -0,0 +1,38 @@
-+C RCU-list-add+release+del
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * As RCU-list-add+assign+del, with smp_store_release() in place of
-+ * rcu_assign_pointer(). The store-release does not order the initialization
-+ * of N before the store of the deletion.
-+ *)
-+
-+{
-+a=b;
-+b=head;
-+}
-+
-+P0(int **a, int **b, int *n)
-+{
-+	int *r2;
-+
-+	WRITE_ONCE(*n, 1);
-+	smp_store_release(b, n);	// list_add_rcu(N, B)
-+	r2 = READ_ONCE(*b);		// list_del_rcu(B)
-+	WRITE_ONCE(*a, r2);
-+}
-+
-+P1(int **a, int *n)
-+{
-+	int *r0;
-+	int r1 = 1;
-+
-+	rcu_read_lock();
-+	r0 = rcu_dereference(*a);
-+	if (r0 == n)
-+		r1 = READ_ONCE(*r0);
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=n /\ 1:r1=0)
-diff --git a/Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus b/Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus
-new file mode 100644
-index 0000000000000..014cdbf3f1680
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus
-@@ -0,0 +1,35 @@
-+C RCU-rbtree-link+assign+rotate
-+
-+(*
-+ * Result: Never
-+ *
-+ * "root" points to the root G ("g") of the tree. "link" is the child pointer
-+ * of a node below G. "n" is the content of N. An updater links the new node N
-+ * at "link", then a rotation makes N the root. A reader which finds N at the
-+ * root sees it initialized, because of rcu_assign_pointer().
-+ *)
-+
-+{
-+root=g;
-+}
-+
-+P0(int **root, int **link, int *n)
-+{
-+	WRITE_ONCE(*n, 1);
-+	rcu_assign_pointer(*link, n);	// rb_link_node_rcu()
-+	WRITE_ONCE(*root, n);		// rb_insert_color()
-+}
-+
-+P1(int **root, int *n)
-+{
-+	int *r0;
-+	int r1 = 1;
-+
-+	rcu_read_lock();
-+	r0 = rcu_dereference(*root);
-+	if (r0 == n)
-+		r1 = READ_ONCE(*r0);
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=n /\ 1:r1=0)
-diff --git a/Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus b/Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus
-new file mode 100644
-index 0000000000000..cd65ca004d08f
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus
-@@ -0,0 +1,34 @@
-+C RCU-rbtree-link+release+rotate
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * As RCU-rbtree-link+assign+rotate, with smp_store_release() in place of
-+ * rcu_assign_pointer(). The store-release does not order the initialization
-+ * of N before the store of the rotation.
-+ *)
-+
-+{
-+root=g;
-+}
-+
-+P0(int **root, int **link, int *n)
-+{
-+	WRITE_ONCE(*n, 1);
-+	smp_store_release(link, n);	// rb_link_node_rcu()
-+	WRITE_ONCE(*root, n);		// rb_insert_color()
-+}
-+
-+P1(int **root, int *n)
-+{
-+	int *r0;
-+	int r1 = 1;
-+
-+	rcu_read_lock();
-+	r0 = rcu_dereference(*root);
-+	if (r0 == n)
-+		r1 = READ_ONCE(*r0);
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=n /\ 1:r1=0)
-diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index 3f74ae6d6e1f2..cf2600a180514 100644
---- a/include/linux/rcupdate.h
-+++ b/include/linux/rcupdate.h
-@@ -548,6 +548,12 @@ context_unsafe(								\
-  * assignment.  More importantly, this call documents which pointers
-  * will be dereferenced by RCU read-side code.
-  *
-+ * The prior initialization is also ordered before the later stores of the
-+ * same CPU.  So the updater can publish the same object again through
-+ * another pointer without more ordering (see case 3 of
-+ * RCU_INIT_POINTER()).  For example, deleting the previous entry of an RCU
-+ * list does this.  Assigning a constant NULL gives no ordering.
-+ *
-  * In some special cases, you may use RCU_INIT_POINTER() instead
-  * of rcu_assign_pointer().  RCU_INIT_POINTER() is a bit faster due
-  * to the fact that it does not constrain either the CPU or the compiler.
-@@ -571,8 +577,10 @@ context_unsafe(							      \
- 									      \
- 	if (__builtin_constant_p(v) && (_r_a_p__v) == (uintptr_t)NULL)	      \
- 		WRITE_ONCE((p), (typeof(p))(_r_a_p__v));		      \
--	else								      \
-+	else {								      \
-+		smp_wmb__before_release();				      \
- 		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v)); \
-+	}								      \
- )
+ void ptp_disable_all_events(struct ptp_clock *ptp);
  
- /**
-diff --git a/tools/memory-model/Documentation/explanation.txt b/tools/memory-model/Documentation/explanation.txt
-index df7cb113cbdb8..f8b54641f332f 100644
---- a/tools/memory-model/Documentation/explanation.txt
-+++ b/tools/memory-model/Documentation/explanation.txt
-@@ -2727,8 +2727,8 @@ the value of x, there is nothing for the smp_rmb() fence to act on.
- The LKMM defines a few extra synchronization operations in terms of
- things we have already covered.  In particular, rcu_dereference() is
- treated as READ_ONCE() and rcu_assign_pointer() is treated as
--smp_store_release() -- which is basically how the Linux kernel treats
--them.
-+smp_wmb__before_release() followed by smp_store_release() -- which is
-+basically how the Linux kernel treats them.
+-/* Caller must hold pincfg_mux. */
+ int ptp_extts_enable(struct ptp_clock *ptp, struct ptp_clock_request *req,
+-		     bool enable);
++		     bool enable) __must_hold(&ptp->pincfg_mux);
  
- Although we said that plain accesses are not linked by the ppo
- relation, they do contribute to it indirectly.  Firstly, when there is
-diff --git a/tools/memory-model/Documentation/herd-representation.txt b/tools/memory-model/Documentation/herd-representation.txt
-index 95ad4b6ea7301..87bc6bb6b394f 100644
---- a/tools/memory-model/Documentation/herd-representation.txt
-+++ b/tools/memory-model/Documentation/herd-representation.txt
-@@ -56,7 +56,7 @@
-     |                rcu_read_unlock | F[rcu-unlock]                             |
-     |                synchronize_rcu | F[sync-rcu]                               |
-     |                rcu_dereference | R[ONCE]                                   |
--    |             rcu_assign_pointer | W[RELEASE]                                |
-+    |             rcu_assign_pointer | F[wmb-before-release] ->po W[RELEASE]     |
-     |                 srcu_read_lock | R[srcu-lock]                              |
-     |                 srcu_down_read |                                           |
-     |               srcu_read_unlock | W[srcu-unlock]                            |
-diff --git a/tools/memory-model/Documentation/litmus-tests.txt b/tools/memory-model/Documentation/litmus-tests.txt
-index acac527328a1f..cadbfa2e410dc 100644
---- a/tools/memory-model/Documentation/litmus-tests.txt
-+++ b/tools/memory-model/Documentation/litmus-tests.txt
-@@ -1001,9 +1001,10 @@ Limitations of the Linux-kernel memory model (LKMM) include:
+-/* caller must hold pincfg_mux */
+ int ptp_set_pinfunc(struct ptp_clock *ptp, unsigned int pin,
+-		    enum ptp_pin_function func, unsigned int chan);
++		    enum ptp_pin_function func, unsigned int chan)
++	__must_hold(&ptp->pincfg_mux);
  
- 	Here are specific limitations:
- 
--	a.	When rcu_assign_pointer() is passed NULL, the Linux
--		kernel provides no ordering, but LKMM models this
--		case as a store release.
-+	a.	When rcu_assign_pointer() is passed a constant NULL, the
-+		Linux kernel provides no ordering.  LKMM models this case
-+		like any other value, as smp_wmb__before_release()
-+		followed by a store release.
- 
- 	b.	The "unless" RMW operations are not currently modeled:
- 		atomic_long_add_unless(), atomic_inc_unless_negative(),
-diff --git a/tools/memory-model/Documentation/ordering.txt b/tools/memory-model/Documentation/ordering.txt
-index 7ab3744929d87..631144c042f50 100644
---- a/tools/memory-model/Documentation/ordering.txt
-+++ b/tools/memory-model/Documentation/ordering.txt
-@@ -299,8 +299,9 @@ o	RCU's rcu_assign_pointer() operation.  This is the same as
- 	smp_store_release() except that: (1) It takes the pointer to
- 	be assigned to instead of a pointer to that pointer, (2) It
- 	is intended to be used in conjunction with rcu_dereference()
--	and similar rather than smp_load_acquire(), and (3) It checks
--	for an RCU-protected pointer in "sparse" runs.
-+	and similar rather than smp_load_acquire(), (3) It checks
-+	for an RCU-protected pointer in "sparse" runs, and (4) It also
-+	orders prior stores before the stores which follow it.
- 
- o	Value-returning RMW operations whose names end in _release,
- 	such as atomic_fetch_add_release() and cmpxchg_release().
-diff --git a/tools/memory-model/Documentation/recipes.txt b/tools/memory-model/Documentation/recipes.txt
-index 52115ee5f3939..e049db1df437e 100644
---- a/tools/memory-model/Documentation/recipes.txt
-+++ b/tools/memory-model/Documentation/recipes.txt
-@@ -273,9 +273,10 @@ pointers.  The general approach is shown below:
- In this example, if the final value of r0 is &x then the final value of
- r1 must be 1.
- 
--The rcu_assign_pointer() macro has the same ordering properties as does
--smp_store_release(), but the rcu_dereference() macro orders the load only
--against later accesses that depend on the value loaded.  A dependency
-+The rcu_assign_pointer() macro has the ordering properties of
-+smp_store_release(), and also orders the earlier stores before the later
-+stores.  But the rcu_dereference() macro orders the load only against
-+later accesses that depend on the value loaded.  A dependency
- is present if the value loaded determines the address of a later access
- (address dependency, as shown above), the value written by a later store
- (data dependency), or whether or not a later store is executed in the
-diff --git a/tools/memory-model/linux-kernel.def b/tools/memory-model/linux-kernel.def
-index bf90d36e38886..d4f88687ef3f9 100644
---- a/tools/memory-model/linux-kernel.def
-+++ b/tools/memory-model/linux-kernel.def
-@@ -12,7 +12,7 @@ WRITE_ONCE(X,V) { __store{ONCE}(X,V); }
- // Release Acquire and friends
- smp_store_release(X,V) { __store{RELEASE}(*X,V); }
- smp_load_acquire(X) __load{ACQUIRE}(*X)
--rcu_assign_pointer(X,V) { __store{RELEASE}(X,V); }
-+rcu_assign_pointer(X,V) { __fence{wmb-before-release}; __store{RELEASE}(X,V); }
- rcu_dereference(X) __load{ONCE}(X)
- smp_store_mb(X,V) { __store{ONCE}(X,V); __fence{MB}; }
- 
--- 
-2.47.3
+ long ptp_ioctl(struct posix_clock_context *pccontext, unsigned int cmd,
+ 	       unsigned long arg);
 
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
