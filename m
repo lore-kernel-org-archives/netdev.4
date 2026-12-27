@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798368983;
-	b=5ZUcvoIp3YEqeGjcc77V/pJ2f6jXEIl2e51DMzMpUjNKrQokyB+CUrYnDs8yTYrBY8B7
-	 9OJ2IElqhjecQBJNMhXCD9FmxGBL7MYAPviw2c47nrv4HLsVZo7nR9RqLhr3cXZOuGQz3
-	 3kkNpKdtXFosMJNXoWrt5RJwph4mJ2TFh4Pt2V7FNKRp9hZsmvFMLaCufYY4siW0IlpzY
-	 zJMNn4/VZeLT/j2QA/ibHSrDKIq4oWBFs9M+KVq+Bgp5wt6WrRRR4064eOQzvAvcv2UE3
-	 Su1Yhgp6cRKVsDULU5MzYnyEp83fzwkIkvRFLlCujwy0qfqGNm766kWh8/M71UfxcXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798368983;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Qp1FN6BTKm+DGY45GTHPTlAzRa82ZFq56QZ19ZJpqSc=;
-	b=18ZGkmU4YhPS72V/Wq5IYLpx4W80O01GcVFJ+wfqETlHifL0LV6PKgqvg9Gzvz1AlFGs
-	 8jgbwddg4YsltrKHt06sjq+ltmpwoes7LBjvQZ28CevymOc4I0cdsTftGlNvJsPg+dW+M
-	 wgPgaonhT/cmu459VhqcoeR5mi/RYRY59EuLP/s3m3l9NQV/AORUbAu+0VfEhfwbxOXFo
-	 a/VcjAWMiSRCmkjlfwPnISzyQ7gYz1VKNn0usqJ5+FX311e8WavU3TKc0gdfFw3NHb6hN
-	 /6tDglAQu+J0GwEmZadVc+bBHbUira23Ht3GMZaG9vDemEMdGAM3EFyGKv1wqlZyniA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPhnF2jK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798369320;
+	b=HD3aGSq4AopUyVrtcTdWdeMlIah/6RMqH9uDmCkDERLyGgh7T2uTitJ0+DQ011nPvVyo
+	 kVIeUD/2qZMZQ5d3UsM/SapkDyNI1mhWHxWSwpdA9ukrtxKt3T5/NnoF4b7ufyovw598s
+	 tMJJNx3dRaldZY77VXBTmLiyU4+9BTNQmf4fpL1a7R+RZCuwpZQS/WcjFCbzEQdlHw3yj
+	 tB+D8OHnJaxmqGTIEDwuc4LZoMRiu5LeFhjpKK4d87WcopcVVeqeAMn8APIDnmoBf8hIb
+	 /2ZfNo4NE2yUVrsAo3P+M6nsStGnwxwCAcLlKKX9NSPFQLehtc5oxaJKo7rcnh31Zcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798369320;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=ulDvZcOtew6/+8IzVYXYqUMcScO+ZGoeZZKSciXYNNg=;
+	b=kuj47rZm+KmZgMrJ2o5EYfFfbnd+W8encL5sNPjqLr8vYjzG93/StB2wszLmaxXH+Owm
+	 3ZTNdYa19sNKf2HxnLOJFxkez1+g6EGLMoUZcACvwtnqjhDBTM2EW4/48Io5dntVxoLAB
+	 IBvH1sPVTUMduWt6QqBOPkF8cOeXfmW8znHE0e4WowxOaJAmuxrr2sWdiCnwn3GUvQBKg
+	 VlOkeQTHtbFMEW6uHOASiEmBj5y2jEAgOrcAWmRLFABuBKL4YitCwWbB+gyhH8CKPLDCm
+	 M3JP8HdmpQnSfLkP57xMw9UFuMIQthE4h37K1ZUT+TwiR8PnseGwmPj4+e+XuC80Gng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suvoz.es;
+	spf=pass smtp.mailfrom=suvoz.es;
+	dkim=pass header.d=suvoz.es header.i=@suvoz.es header.a=rsa-sha256 header.s=google header.b=L07xWHtQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13102606A33E;
-	Sun, 27 Dec 2026 10:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F942606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 11:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F942606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suvoz.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suvoz.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPhnF2jK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B281F000DA;
-	Sun, 27 Dec 2026 10:56:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798368982;
-	bh=Qp1FN6BTKm+DGY45GTHPTlAzRa82ZFq56QZ19ZJpqSc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FPhnF2jK6sEOqK28X/EJ0SXHeVJchdA/l3QdelTLoWmLMeRKPAaBOaB2SdzzFN0/T
-	 aYBSml929GEZWTSirW4GyyNOklGH0nhpRTkcXDierQ6CjlPdwCXEHpj5OL1ZwHDyUc
-	 TtmRek+fOyugHKLBtzcWeLuXdyiiMzo7zi46PI9lo62rMjplmjP+R/nNLdpU7zzCge
-	 WrRSbKzEwgIqvVODyiM3F5TiHfDo3Ns+RcfFsc10yl4FoHDXT0YIIYmk/RrkB4VCDt
-	 QsDLZEmlzDTJPjdNR9Hw+UzZCCNMVhxlkOLq74UZugfgQEW6GppWG+DdNUxbNt9BZn
-	 Gu9/xIkEGDnyQ==
-Subject: Re: [PATCH can v3 3/3] can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and
- the scope of can_iif
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Sun, 27 Dec 2026 10:56:21 +0000
-Message-ID: <179836898143.3130.4909263261944557080@kernel.org>
-In-Reply-To: <20261225212533.1586186-4-benjamin.aregger@kognetwork.ch>
-References: <20261225212533.1586186-4-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=suvoz.es header.i=@suvoz.es header.a=rsa-sha256 header.s=google header.b=L07xWHtQ
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c59da68672dso703848666b.3
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 03:01:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798369317; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZyNNUokK9ZZ2i9W6IoQmfnfiqQXvz8yOFrWcwNwYlY9J7cHrCO+IIMInIBjPud94eB
+         8p7POLC6b0TZsDkXuWQ6nKDDhQYggrs0uqwTtcNt2m03i+bNFl7atA7WdoeKJaTDTYnH
+         j8zpqsPuGkhqFUip7StcCtOXQsV+++CKPyq8s/9SlDrej5ch43LnBRY74dr6e/rk47Z7
+         InYS02tVB/Vb09/6sItVj6Rg3KJPCAQ9OP30gWoq8gvmIBrF9QDVHPXSBhlKT2y5azZJ
+         kTO60JXbME78tiVTF0dqBmp6dgAuCMRT7RgoMVwxHvbDGUITcFihEhu8Ms2W4zFSeqNF
+         zluQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ulDvZcOtew6/+8IzVYXYqUMcScO+ZGoeZZKSciXYNNg=;
+        fh=JmqGtuyNBX/U7qpPRewJVX4a5h9EE6sMNkzMCv3pUOc=;
+        b=iAJVFVZJaJMnx+V+5dC6sdp65NzY+GyLmtbp7ZKCkL5cc+oLf2U3KqM1fXGdnqdVMW
+         SEk56U6LWJkUnQ+nSbWVl/VePjFDF49tq9PFo5j6dfM1rexMZwDnbkQinZDnPuikMBLV
+         GsQhlf6CQN42VtPupRJC6OkUaseZ7tNr/8nGIaf4hg/q8IFoeRm+OkoZvYpjHzUMaeMB
+         QM5DJLiTmBrYC3emDFDLzhA55n5kAF1mjS+Kp/y72cyooLeKl60XsBdsGGSDSXZE7O2/
+         gDy0pYMPjCOx6y56vRdSHJeKimm8OUVAVxKO1jiZe4k6j9FAnHhr4IxC/w34xJDGsBF6
+         HlfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suvoz.es; s=google; t=1798369317; x=1798974117; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ulDvZcOtew6/+8IzVYXYqUMcScO+ZGoeZZKSciXYNNg=;
+        b=L07xWHtQQXQlBsCC0GD5/TJ/+WcY8VNQLolz5IheYm+I2tR7ts/vv3b9g6sKT5RcXZ
+         qfEf8m9pRI7eOU8lPVhZd9nIjUZJzUpMTap6POzqlE/el9NYkw5RAvK+1xxiKb53j0zl
+         vaxA7Xwq9h6g32GllqYsYb8DULaz65RhJ/v0XmWfgN7JsxSTa09qnjEKqyTcwoc8N004
+         gaB1OHhdmHsqM8F7r0kZjC5oWqDNmlKIWyuwsGoaB4uJ0JUOoLoowbCXA9o/J+pzEE00
+         RPB03HHbPD+k7PYAqyMDEIAaAxK/Uf7Kbsl/L60TLyUUuLyNh9vB5dyY9uh6k3apkL9Q
+         hyaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798369317; x=1798974117;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ulDvZcOtew6/+8IzVYXYqUMcScO+ZGoeZZKSciXYNNg=;
+        b=L7rp3uwHBMSzs0RGRnJT041A/hqF2OSIVB9VLV89N7ZJ7/YxrjFJQMflIqjmVVadyM
+         2oJRSjmR9YIAy1HLD6klsyedLAO0M45zDESCJRR5dgfgxHewFmxFgUW02RcOyQEimb6d
+         RIx/tSCzIKRRF5+RtUFbk6n6kGgvxSYHck5VZ91IKXhOj0MPh3gC1++R160djj0Ag9MD
+         Y/IP+gzlJUYDRfhgIYi2wOqC3oVoRV5/3B1Q57pDIfvQN0Yus3xmIHP73mQaTO4r8tQy
+         zgD44ULbvbQogu6Zhg7zNvDM1cwRReZe4e8UFSht/AaY6+hcgZRO+g6pEsVk7/3une3D
+         mqDg==
+X-Gm-Message-State: AB4q+uEtqLU52AFcDc6BvAS+o635HuY0xhCI3b4Qh+5weAHPRsjUoxKx
+	Roeyk3dt2tiKjJ3P8S4WjZnsbDfOQin4j3Qdqyhvb4VbpLaEXDpEQYSDGvpmckw77ufa6W573/n
+	C9OI499vFrHkkxkkXr1ep+h2YoWBob77BIOZfGuXJFlsgTxAW6JtJ5A==
+X-Gm-Gg: AZFdTZelpspO4iRFvzkmd38Xr0ylhG88e2NGp0hogOlgVw3smo+7W8mRPcS34JeiAM0
+	cQKqfIXCCWJolOfaAvHgpLGnpDdIbsC0GjhSwKJc70Zl1aWvrgQ5rlioWiuuVW4inUpUsxfr9xD
+	Hye92/jJme8rkMz/r/ij/FSc1nsglr4dZ5r2CPkHQDhX3j3ApK9wnRQ1L41lbnT+hwveeSuIY61
+	nOG/BamoMw/cQkwMw8OE3uWmFKZYBtUoQ/KgO1W2d2dY2K8oZIXuDh/nCuB5uOPcd0Vs8++szzQ
+	LGMfzs5NIX87hkWeY+9JB5mE1eBUPVSZiP4cLDOO0D9HFEG924Zx/uMwwSHZjg+jpNKAcx7ZvSr
+	9b/Ct3NNFV2+vsDlFnpw91IAA9l07xS0JYvJXDnHhidZenWE0ZXGxls3KspXggwpQEc+ktZpVzC
+	pGXt3luxAe5w5kXdOgoK47F268Xc4gJuWzvKFXAS6OPPKXmwM1NwsfvWH68f3zFvL5hm0+Y98yp
+	sk=
+X-Received: by 2002:a17:907:7d11:b0:c56:85eb:d225 with SMTP id
+ a640c23a62f3a-c59ea96006cmr971731866b.49.1798369317511; Sun, 27 Dec 2026
+ 03:01:57 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,242 +101,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: =?UTF-8?Q?Carlos_Bienvenido_Garc=C3=ADa_D=C3=ADaz?= <cbgarcia@suvoz.es>
+Date: Sun, 27 Dec 2026 12:01:46 +0100
+X-Gm-Features: Aa3M54rS9-XteyNwlb1RB56ifaVBqQ-oY1yAkIoLo7U9Fgcfd4jjpw32LSKNGhM
+Message-ID: <CAE4qBq0=XaGQVEyVHx1Yr0pMfSATa6UFoUpUnpH3sqJxhzSpYw@mail.gmail.com>
+Subject: [REPORT] bnx2: BCM5709 hardware TSO causes heavy TX loss on 7.0
+ kernel, OK on 6.8
+To: netdev@vger.kernel.org
+Cc: rmody@marvell.com, GR-Linux-NIC-Dev@marvell.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi,
 
-Low priority / nit picks for your consideration:
+(Resend as plain text. The first copy was rejected by netdev for
+containing an HTML part. Apologies to the maintainers for the
+duplicate.)
 
-- [Low] The new CGW_FLAGS_CAN_IIF_TX_OK text in
-  include/uapi/linux/can/gw.h (lines 184-185) says that without the flag…
-- [Low] The sentence added to CGW_LIM_HOPS in include/uapi/linux/can/gw.h
-  (lines 179-180) says the limit "only takes effect when this rule is…
-- [Low] The commit message gives the wrong place for the CGW_LIM_HOPS
-  documentation.
+On a 7.0-based kernel, hardware TSO on a BCM5709 (bnx2) almost
+stops bulk TCP transmit. The same machine works fine on 6.8. The
+receive path is not affected. Turning off TSO alone (GSO still on)
+fixes it.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but can-gw jobs
-  in two network namespaces that form a ring over two vxcan pairs…
-- [Medium] This problem wasn't introduced by this patch, but vxcan_xmit()
-  in drivers/net/can/vxcan.c loses a frame without incrementing a device…
-- [Low] This problem wasn't introduced by this patch, but the
-  skb_ext_add() comment in can_can_gw_rcv() (net/can/gw.c:518-521) is…
+Note: this is the Proxmox VE kernel 7.0.14-36-pve (Ubuntu-based),
+not a mainline build. I have not tested mainline yet, and can do so
+if that helps.
 
---
+Hardware / software
+HP ProLiant DL380 G7, onboard BCM5709 [14e4:1639] rev 20
+firmware: bc 5.2.3 NCSI 2.0.12
+good: 6.8.12-43-pve bad: 7.0.14-36-pve
+1 Gbit, MTU 1500, NIC enslaved to a Linux bridge
+offloads (default): tso on, gso on, tx-checksumming on, sg on
 
-can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and the scope of can_iif
+Test: 500 MB TCP stream (dd | nc) to another host on the same
+switch, fresh connection each time, ss -tni sampled after 4 s:
 
-This patch documents the CGW_FLAGS_CAN_IIF_TX_OK flag and the first-rule
-behaviour of CGW_LIM_HOPS in the can-gw uapi header. It also clarifies in the
-kernel-doc of struct can_skb_ext which interface can_iif holds, and updates
-the skb_ext_add() comment in vxcan_xmit(). Only comments are changed.
+tso on, gso on : cwnd 1, 164 KB sent, 72 KB retrans (~44%)
+tso off, gso on : cwnd 218, 244 MB sent, 0.02% retrans
+tso off, gso off: cwnd 87, 209 MB sent, 0.4% retrans
+RX (6.8 host -> this host): 470 MB, 0 retrans
 
-> Describe the flag in the uapi header, and say in the kernel-doc of
-> can_iif which interface the field holds. Also say there that a private
-> hop limit (CGW_LIM_HOPS) only takes effect in the first rule that routes
-> a frame, and name in vxcan_xmit() every field that is changed in the
-> copied skb extension.
+Observations
+- On a tcpdump of the egress port, when two segments go out back
+to back, the peer SACKs the second one but never gets the first.
+The fast retransmit that follows is lost as well. Only the RTO
+retransmit, about 200 ms later, gets through.
+- The ethtool -S tx packet counters match what tcpdump sees leaving.
+The qdisc shows 0 drops, so the frames are handed to the hardware
+and then arrive corrupt or not at all.
+- ICMP shows no loss at any size up to 1472 bytes with DF set.
+- In production this hung an NFSv3-over-TCP mount during a large
+write: the socket was stuck at cwnd 1 with 321 MB retransmitted
+out of 1.58 GB sent. Switching TSO off did not recover that
+socket; only new connections behaved differently.
 
-[Severity: Low]
-This isn't a bug, but does "there" point to the right file? It reads as the
-can_iif kernel-doc in include/net/can.h, which does not mention CGW_LIM_HOPS.
+Workaround: "ethtool -K <dev> tso off". With it, the same 7.0 kernel
+does 454 MB in 4 s with 0.06% retransmits. A 30 GB vzdump to NFS
+completed at ~200 MB/s read with 0.04% retransmits.
 
-The hop limit sentence was added to the CGW_LIM_HOPS description in
-include/uapi/linux/can/gw.h instead.
+I have not yet tested tx-checksumming off on its own, and I have not
+captured on the receiver side to see whether the lost frames arrive
+with a bad checksum. I can do either, bisect between 6.8 and 7.0 or
+test patches. Captures and full ethtool -S output are available on
+request.
 
-Could the commit message name the uapi header in that sentence?
-
-> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-> index 8475e283061a6..d241aafe32404 100644
-> --- a/drivers/net/can/vxcan.c
-> +++ b/drivers/net/can/vxcan.c
-> @@ -68,8 +68,8 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
->  
->  	/* the cloned skb points to the skb extension of the already cloned
->  	 * oskb with an increased refcount. skb_ext_add() creates a copy to
-> -	 * separate the skb extension data which is needed to start with a
-> -	 * fresh can_gw_hops counter in the other namespace.
-> +	 * separate the skb extension data, as can_skb_uid and, in another
-> +	 * network namespace, can_gw_hops and can_iif are changed below.
->  	 */
-
-[Severity: Low]
-This is a pre-existing issue, but should the parallel comment in
-can_can_gw_rcv() be updated in the same way? It names only can_gw_hops, while
-the code below it also resets can_skb_uid:
-
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	/* the cloned/copied nskb points to the skb extension of the original
-	 * skb with an increased refcount. skb_ext_add() creates a copy to
-	 * separate the skb extension data to modify the can_gw_hops.
-	 */
-	ncsx = skb_ext_add(nskb, SKB_EXT_CAN);
-    ...
-	/* force a new CAN UID generation for the routed frame */
-	ncsx->can_skb_uid = 0;
-    ...
-}
-
->  	csx = skb_ext_add(skb, SKB_EXT_CAN);
->  	if (!csx) {
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should vxcan_xmit() increment
-tx_dropped when skb_ext_add() or the earlier skb_clone() fails?
-
-Both error paths free the skb and return NETDEV_TX_OK without counting the
-drop:
-
-drivers/net/can/vxcan.c:vxcan_xmit() {
-    ...
-	skb = skb_clone(oskb, GFP_ATOMIC);
-	if (skb) {
-		consume_skb(oskb);
-	} else {
-		kfree_skb(oskb);
-		goto out_unlock;
-	}
-    ...
-	csx = skb_ext_add(skb, SKB_EXT_CAN);
-	if (!csx) {
-		kfree_skb(skb);
-		goto out_unlock;
-	}
-    ...
-}
-
-The missing-peer path in the same function does count it:
-
-	if (unlikely(!peer)) {
-		kfree_skb(oskb);
-		dev->stats.tx_dropped++;
-		goto out_unlock;
-	}
-
-When one of these atomic allocations fails, the caller sees the frame as
-sent. For a frame routed by can-gw, can_can_gw_rcv() then increments
-handled_frames instead of dropped_frames.
-
-[ ... ]
-
-> diff --git a/include/uapi/linux/can/gw.h b/include/uapi/linux/can/gw.h
-> index e4f0957554f37..8843d5601cfc8 100644
-> --- a/include/uapi/linux/can/gw.h
-> +++ b/include/uapi/linux/can/gw.h
-> @@ -176,6 +176,16 @@ enum {
->   * frame can be processed as much as 'max_hops' times (which is given at module
->   * load time of the can-gw module). This value is used to reduce the number of
->   * possible hops for this gateway rule to a value smaller then max_hops.
-> + * The limit only takes effect when this rule is the first one to route the
-> + * frame.
-
-[Severity: Low]
-Is this sentence missing the per-namespace scope that the patch gives to
-can_iif?
-
-can_can_gw_rcv() applies the private limit whenever the hop counter was 0 on
-entry:
-
-	/* first processing of this CAN frame -> adjust to private hop limit */
-	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
-		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
-
-vxcan_xmit() resets that counter when the frame enters another network
-namespace:
-
-	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-		csx->can_gw_hops = 0;
-
-So a CGW_LIM_HOPS rule in the second namespace takes effect even though a rule
-in the first namespace has already routed the frame.
-
-Would something like "the first one to route the frame since it last entered
-this network namespace" be more accurate?
-
-> + *
-> + * CGW_FLAGS_CAN_IIF_TX_OK (flag of struct rtcanmsg):
-> + * Allow sending a CAN frame back to its incoming interface, the first one
-> + * it appeared on since it last entered this network namespace. Without this
-> + * flag the rule skips such frames without counting them, and a rule with the
-
-[Severity: Low]
-Is "without counting them" always true here? can_can_gw_rcv() runs two
-counting checks before it looks at the incoming interface:
-
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	if (csx->can_gw_hops >= max_hops) {
-		/* indicate deleted frames due to misconfiguration */
-		atomic_inc(&gwj->deleted_frames);
-		return;
-	}
-
-	if (!(gwj->dst.dev->flags & IFF_UP)) {
-		atomic_inc(&gwj->dropped_frames);
-		return;
-	}
-
-	/* is sending the skb back to the incoming interface not allowed? */
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
-    ...
-}
-
-With the default max_hops of 1, a frame that can-gw has already routed once in
-this namespace hits the first check.
-
-For example, take the rules can0->can1 with CGW_FLAGS_CAN_ECHO and can1->can0
-without CGW_FLAGS_CAN_IIF_TX_OK. A frame received on can0 is echoed on can1
-with can_gw_hops = 1, and the second rule then reports it in CGW_DELETED.
-
-If the destination device is down and hops remain, the frame is reported in
-CGW_DROPPED instead.
-
-Could the text say "skips such frames without counting them, unless the hop
-limit is reached or the destination is down"?
-
-> + * same source and destination interface is rejected. A frame that enters
-> + * another namespace via vxcan starts there with a new incoming interface and
-> + * hop counter. Routing loops across namespaces are therefore not detected.
-
-[Severity: Medium]
-This is a pre-existing issue, and the new text documents it, but can a frame
-circulate without any limit when can-gw jobs in two namespaces form a ring
-over two vxcan pairs?
-
-vxcan_xmit() resets both fields on every namespace crossing:
-
-	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-		csx->can_gw_hops = 0;
-		csx->can_iif = READ_ONCE(peer->ifindex);
-	}
-
-Take the pairs a1<->b1 and a2<->b2, with a1 and a2 in namespace A, and b1 and
-b2 in namespace B:
-
-namespace A, job a1->a2
-  frame on a1 has can_gw_hops = 0, can_iif = a1
-  both checks in can_can_gw_rcv() pass, frame is sent on a2
-  vxcan_xmit(a2) sets can_gw_hops = 0, can_iif = b2
-
-namespace B, job b2->b1
-  both checks in can_can_gw_rcv() pass, frame is sent on b1
-  vxcan_xmit(b1) sets can_gw_hops = 0, can_iif = a1
-  frame is back on a1 in its initial state
-
-Neither the max_hops check nor the can_iif check in can_can_gw_rcv() fires in
-this setup, and CGW_LIM_HOPS does not help because the stored value is
-overwritten at the next crossing.
-
-The frame is requeued through netif_rx() until a job is removed, an interface
-goes down or the frame is dropped, for example on a full backlog. Setting up
-the jobs requires CAP_NET_ADMIN in the initial user namespace.
-
-Would it make sense to keep some hop count across the namespace crossing, so
-that such a ring ends?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225212533.1586186-1-benjamin.aregger%40kognetwork.ch
+Thanks,
+Carlos Garcia
