@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365247;
-	b=ljeas4gcAZ9405xPvp/3fXqdcFQLDt8qq/RQvfL0EkyfEMnVZRiUZ0lit1EBGyAOmYVm
-	 uW/ua4gP+n+BfGnia3BeBeyFz0/13S3gqWIpBzrQ/FGR48LndWFhR0aGiqnnTMdhkzijH
-	 V77hOu/oK+OV4Rs64dM/3li1u+2lhoesHgA9Q8Q46ZhIi/sObzc6acd2hBpKBId839TYN
-	 kLd7fJYSO9zeL85kU2H6dtrIBFY+PtK2ay9JznOWxLO7bOz13xYoX2nDrQOTaVrLpVnHK
-	 i0kaetL+wndF7VAiA60wTrGCYRSWTsCradBNESPxY0jEiIWRgVhE+LNRMIum67CehGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365247;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4zNXxeFaGt+T2Dw7wpQG1SG7nRqqDTyF9hfThPoR+x0=;
-	b=oqbsxYCx54YV+6iiyJs7f/uoufSmNbzlPSVWDfS5IU1HQgWvIJ4Zz+maQNHJykDPQTWr
-	 lKTL2TsRYvMccSZP8H9rr7aObxx3GLrk1D0NJ8PiLh+60AwlMGHhp4HvzraMzXJekKEBL
-	 d2E6WeUK9kJSsN1jqNVn+HL6NfOWBHOWrtdLGTDyt7lVwWfopPbLNceOVjm+71rzqgeE9
-	 F5pzwIUSrTcry1aVnB1De0+/SGjMWxfnL9wzxx1e/C2mjZk4GYyGVVhcHvOnln/CdIKHj
-	 +gvOPUyhmqrLXgMF5SQsVOFi7p/yRRsZyzH/MszmZF67W6OAU45RFERc6/Kwlhn/TZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="nd6/S7SA";
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798366237;
+	b=fbxA0TrTa1IFzKx+qriWevgK4uERv6XxVtWBHVb3r2B9SZ6mMlhLjPd9/oZtfODvQmyn
+	 eqoKHD68+qjuxj5iDzXzvgX9P1Lw7pcOov1+ilgscQsxul5hPG03V9jv+Z+omiC14FKZF
+	 bdPmyKgBRy3Bu8jD0zN+mdghny1J6r7mXxK+jo9PBtKOibGSpxqAd47bn89jTkuVAThUJ
+	 By6TLZF5I57mTUfJDNsY+AIjHfNPiWtFaWceRCGJ6EdpwbRJZS+8bF3kGLkeiC/OMxTtR
+	 gKuOVS3A4lw4fvph9+/W6v8+cqVFWknyEEBnczqmyrVhvkR2Hv7sth9NM7WpKgdrKxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798366237;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
+	b=nP1MWreTBZQU0a3beLtrGgGpTZanPKhWSf+kR8e6DUIKf8zad9rNVhZ6aqJpn0/1uhkr
+	 TF1r5oFe3amJT5SI2wyq48aNFfIsvJk/lEVKFoJKeJWDWPg8DbGo4jXslvlvmA7LRVx2A
+	 UkFFQN2xlMAe14G2pOwL8rV54m+nKl2wJ+5dYLYvO7JR+0f2Rmt32Q7+ks1IVEsPMbsyq
+	 rmWy3JCrXNF1biKA8Hz9irpyzNA68eFF0wuPLTlSISNkxx7vbMvDbnX9DBuyVvoPOBc+d
+	 R9bJkTeZZcienof8u52f7QDZFc5IzxXqhyXc1zw4Wsdtnlv9tlTxVs/1mPNckObxjqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIBbIYt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B09606A31A;
+	Sun, 27 Dec 2026 10:10:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwIBbIYt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798366236;
+	b=n848d3a1NlrpcTOJJjK8+15707/MmEgG38GM6MPyLPLRph7U8cc2z6RbkDS8JPoL7n1C
+	 AHkdVzvSiIisacwlbhfAKzB3gYlBASF10z1NwrzsnZ+/30cmztKzpq3Ic15KKiXzNXKUA
+	 SIJzG0PFanoZ7Llm5hhzt/vJMWEydncJGySFyWk5aW9Nn3+VSsxO2hvzI1EHa0hV/OiRF
+	 +pDNKldOzXBL4I+rLbxbfUpBS7vPevhvDmGkQLMcAebV3pDMmp64EuSwC8PJs17ter3bL
+	 WcjBOqWBWEnfDGXrgzNEZe3ODorAHWSX2dpZnKAVQEpK7X4KPNITc99BubQdYrHCKsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798366236;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
+	b=Rg92iwWJN4lBeGJP5U8PMDovgtEvl2WpVR/1pOy/rvInuvR9I9BsKFh3zRWTMP0013f4
+	 KsLO1u2Wfte9feyHd8RqAJs/pYfbN5rHX4IPNrWQszYMDm+1VAkt1L86GOGSWDZ3otcZg
+	 OM0rzm11Jc/6qNwbaDoCwZ6dB48aVqnilcKwlGc9pZxfGzS3c8q1Uh1/A4BKcf9f+kE73
+	 C388Yq6/U1PtyqV0/GHXIeXMwtIr0XwZXVeFsW+oxqeWVShPHEXd3MqJfGHHSYruDasfp
+	 rFDL8JppI8oKcFaBRuzH8JuLG7n7YqsNlDTmKrU9Rbp4EwLgNxpRpiw/FO0KH0FeKPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E57606A31A;
-	Sun, 27 Dec 2026 09:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E57606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nd6/S7SA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4z
-	NXxeFaGt+T2Dw7wpQG1SG7nRqqDTyF9hfThPoR+x0=; b=nd6/S7SAaUIIJWAo6s
-	btU7nnCTyOA05XCi15/JT4u+Csht9AaBsywskUpJbdGwCWG4yl1od0wWyhIqm9t6
-	tAwiojRTP+F9xUIyGqh7QN9n/UZLVGMdg3IOjY4QyYzDwr7f4VQ06xGEeMiZbxtS
-	J4WuLOAHOeEKi6s1CmwFV0VJQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAH5A8R4DBrDNKXRg--.46567S2;
-	Sun, 27 Dec 2026 17:53:21 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net/mlx5e: Bound GENEVE TLV option length to stack buffer size
-Date: Sun, 27 Dec 2026 17:53:20 +0800
-Message-ID: <20261227095320.1925769-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 0CAF61F000D9;
+	Sun, 27 Dec 2026 10:10:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798366236;
+	bh=NmdgizELoUS5Jjes34p7kFy1oAVyMdCxgcCVuakEfBw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HwIBbIYteD7tdWMg2K9dTSG9+xvqEKosOIaTGja6HkZx7C7vg2dedYClHXCbk6HQF
+	 dqL+z7hFvRJZtkPRXMLEMMwh7nKi3qpcKvaHqv5oiSCUyWZZ1Mwoi0qmUt3aPGCcpj
+	 RTYygXc3g3dylxCRyCwbC9xr+8w8HB4Jq0FTKAoxppIFXcDr6W/SpLyc6LXWj/XIdi
+	 XqlDhhWoW+G0Dgyymi8w+Hb7oOS36TAXwM2pKl1wcbc7yzJ9KTKVHodnov16MlfGQC
+	 mP3X+CWSs8slRDC0g9FYN9J4h8eRqhOQ1zHymNXa//djgeGkJlZVQPZanrcS4uwl7H
+	 YL/4iuD+fK+oQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5EDD758031;
+	Sun, 27 Dec 2026 10:10:35 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Sun, 27 Dec 2026 10:10:33 +0000
+Subject: [PATCH net] net: bridge: switchdev: continue MDB deletion replay
+ on error
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,58 +83,137 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH5A8R4DBrDNKXRg--.46567S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar4DuF47XFy8JFyxCFWkCrg_yoW8uw1Dpa
-	4UAa4a9rWvyr1Iqw4DAa1xX34fAw4kGFWUKFyrKaySqr1DXayjg34Fgr4aga42krs5Xr1a
-	v3sFvFy7XrZ8A3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8Ef5UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hEjc2sw4BHD6gAA3s
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-mdb-del-replay-v1-1-b24a991553da@wizle.tech>
+X-B4-Tracking: v=1; b=H4sIABjkMGsC/yWM0QrCMAxFf2Xk2aANOMVfER/SNHORrY52E2Xs3
+ 2318RzOvStkTaYZLs0KSV+W7RkLuF0D0nO8K1ooDHSg1hGdcAwegw6YdBr4g+7ozyIdU0sOymh
+ K2tn7d3iFqDPc/jIv/qEy16uaec6KPnGUvqoS7ke2CNv2BSLjvi2SAAAA
+X-Change-ID: 20261227-mdb-del-replay-15b8ccfa2621
+To: Nikolay Aleksandrov <razor@blackwall.org>, 
+ Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798366234; l=3427;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=HBFPqKTqCnROfzJejKqcGXscZRLSvxvYrL7UGI/nQYk=;
+ b=a8A6s/+xcbspAd3b4lCWM+1ha0Sx3opbzxNjg4CO6n+9khkGErYUVZhuxCNBI0xK4iuu5Ykag
+ 8PU8ZgTIvncB2fgOQQq8W8HVYILi/4xBDY/8Di3tRKsEcclwxCalE/A
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-In mlx5e_tc_tun_parse_geneve_options(), opt_data_key and opt_data_mask
-are 4-byte __be32 stack variables. The function only checks
-option_key->length against max_tlv_option_data_len (a 5-bit firmware
-capability allowing up to 31 dwords, or 124 bytes) and does not check
-option_mask->length at all.
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
-When firmware advertises max_geneve_tlv_option_data_len > 1, a tc
-flower offload rule with a multi-dword GENEVE option key or mask
-causes the memcpy() calls into opt_data_key and opt_data_mask to
-overflow those 4-byte stack buffers, corrupting the kernel stack.
+When a port stops offloading the bridge, br_switchdev_mdb_replay() replays
+the deletion of its port groups and of the host joins to its driver. The
+replay stops at the first deletion that fails, and delivers none if it
+runs out of memory while it collects them. The port leaves all the same,
+as nbp_switchdev_unsync_objs() has no use for the error, so the driver
+keeps every entry after the failed one, and nobody deletes them later. On
+DSA these also hold references on the entries of the CPU port and of the
+DSA links, which then outlive the last member of the group.
 
-Reject options whose key or mask data length exceeds
-sizeof(opt_data_key) or sizeof(opt_data_mask) before creating the TLV
-option object.
+Stopping makes sense for additions, where the error fails the offload.
+There is nothing to refuse in a deletion, so go on past the ones that
+fail, deliver what was collected before an allocation failed, and return
+the first error at the end.
 
-Found by LLM-assisted static analysis.
-Tested in QEMU with KASAN by invoking
-mlx5e_tc_tun_parse_geneve_options() directly; not tested on real
-hardware.
-
-Fixes: 9272e3df3023 ("net/mlx5e: Geneve, Add support for encap/decap flows offload")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Fixes: 7e8c18586daf ("net: bridge: allow the switchdev replay functions to be called for deletion")
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This was a part of patch 2 of the mdb-pair series [1]. The other part,
+the replay with multicast snooping disabled, is dropped: Nikolay
+Aleksandrov pointed out that it breaks lan966x and mlxsw.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-index 102403ba87c0..e798b478ba8b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-@@ -241,7 +241,9 @@ static int mlx5e_tc_tun_parse_geneve_options(struct mlx5e_priv *priv,
- 	    !memchr_inv(option_mask->opt_data, 0, option_mask->length * 4))
- 		return 0;
+[1] https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
+---
+ net/bridge/br_switchdev.c | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
+
+diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+index 10f3aea6a..dafde15d3 100644
+--- a/net/bridge/br_switchdev.c
++++ b/net/bridge/br_switchdev.c
+@@ -703,7 +703,7 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 	struct net_bridge *br;
+ 	unsigned long action;
+ 	LIST_HEAD(mdb_list);
+-	int err = 0;
++	int err = 0, ret;
  
--	if (option_key->length > max_tlv_option_data_len) {
-+	if (option_key->length > max_tlv_option_data_len ||
-+	    option_key->length * 4 > sizeof(opt_data_key) ||
-+	    option_mask->length * 4 > sizeof(opt_data_mask)) {
- 		NL_SET_ERR_MSG_MOD(extack,
- 				   "Matching on GENEVE options: unsupported option len");
- 		netdev_warn(priv->netdev,
--- 
-2.54.0 (Apple Git-157)
+ 	ASSERT_RTNL();
+ 
+@@ -740,10 +740,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+ 							 SWITCHDEV_OBJ_ID_HOST_MDB,
+ 							 mp, br_dev);
+-			if (err) {
+-				spin_unlock_bh(&br->multicast_lock);
+-				goto out_free_mdb;
+-			}
++			if (err)
++				goto out_unlock;
+ 		}
+ 
+ 		for (pp = &mp->ports; (p = mlock_dereference(*pp, br)) != NULL;
+@@ -754,23 +752,30 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+ 							 SWITCHDEV_OBJ_ID_PORT_MDB,
+ 							 mp, dev);
+-			if (err) {
+-				spin_unlock_bh(&br->multicast_lock);
+-				goto out_free_mdb;
+-			}
++			if (err)
++				goto out_unlock;
+ 		}
+ 	}
+ 
++out_unlock:
+ 	spin_unlock_bh(&br->multicast_lock);
+ 
++	/* A failed addition fails the replay. A deletion cannot be refused and
++	 * is not retried, so deliver as many of them as possible.
++	 */
++	if (err && adding)
++		goto out_free_mdb;
++
+ 	list_for_each_entry(obj, &mdb_list, list) {
+-		err = br_switchdev_mdb_replay_one(nb, dev,
++		ret = br_switchdev_mdb_replay_one(nb, dev,
+ 						  SWITCHDEV_OBJ_PORT_MDB(obj),
+ 						  action, ctx, extack);
+-		if (err == -EOPNOTSUPP)
+-			err = 0;
+-		if (err)
+-			goto out_free_mdb;
++		if (!ret || ret == -EOPNOTSUPP)
++			continue;
++		if (!err)
++			err = ret;
++		if (adding)
++			break;
+ 	}
+ 
+ out_free_mdb:
 
-base-commit: 9a886f7feb76a9986d901f5f6d90293bf8ff7de3
+---
+base-commit: 9b5851b2827ebc361426082874a1d274aa989799
+change-id: 20261227-mdb-del-replay-15b8ccfa2621
+
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
+
 
