@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798379074;
-	b=fh1bNyLC/v0NyzmL7NTvhGTxvQPvcu/5IcX1cvAChKQJPxbiQMMSybqwH+5+KnGlHpjm
-	 tNc9nyNhE4oaLu5lrYKwUY/VPDOlNGJzFvgi4pbhi4judXItg8B7vdT9TUzQbDXrMJuXw
-	 kdWyC5pEY/mloVW0e/raHSxtmwpxhbhwM0ha9OtOWMM4ZUpw1ST2+EmeVNpzYYh6vGV0E
-	 hrQFTIZzzd4GDfG9Ax8CgL086QA82hkaEqRLFz5Bw5Q67NlgiqvyrF5A2Y3FYnMNM/p3w
-	 Gv8h8R1rCPuQr4ESGiVLmLsEdPJywd4tIHzcdHniDk9BpvCLU9Kp1x32nWy9lVdOMrA==
+	t=1798379070;
+	b=cMPZJpBYDIOVxF040UMue2nENJXNXd4RnAci3WOgqoFeI8b0KtSjZX/wtwvp7xuo45Ju
+	 nBAkvg+shITP+MdcOeATC9+vp9ZsHYngGdga8TCwlJEixwWS1eQRidOt4ldAI17f3IAEC
+	 hpZ3iy/N/NnPOkoNGkILyea/32bLGHUyf+tfydAPkQVpoC1QGQafX9SrxLaM0lJ37OVpZ
+	 pAyINsNYEGrqoe7wsd8BRxq9v7R9sl6ugagEPzVcCjQxmqxikrhD63A6H68Y5VTpe9XP0
+	 bZur5wJ/IQ0R0aT1cKDTPpKPryP29wVWmOqpQmiLblX28JYmR9v40HyzCCMAVOHnudA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798379074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798379070;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qqFqGvqzFncJ1ObQEOKoQeEHOhuy73SYkc1JWaDK21E=;
-	b=ds/fPgpaEPTQmOa4NaCgFPfYiNF5s0QfxNhHMix47rCYQocAII9KjfMH7U6HK566r75A
-	 pEJnbCWpEOsQZLTjx08bKfx5EUOs8uMCoukSC1DVZA+wWiPdXGKpOSdgSSQo/W8XF+Y4P
-	 KPQVyXqhiL9/q3WNEgjgi9bgwGzyLIe8T/tcmPa3GGkWS3LCAT7phPk2rRPmlginL8wUY
-	 UyliPtimofmrGS7qOEkO0byWG1f7lKfL/RIfwSxy93VyPS318ZHIfD8Tp44rCgUKwjdhP
-	 6d5Co3D1Fb/aHtzVfz38XuUPtPWILJ1IgW3uPlL1He+ZIlDEAsOSH4f4f9IpoRmEAGg==
+	bh=FlqCZxZE0J1r7t/2kOVI6HIdPbPcQz7vjxIVVwuNnl8=;
+	b=IBzQiUwUyis5kfmw2yDCfSD3WWNoOa8SySwwJ+x0/d65dQRuRdKjmFROzibn+hDTIZew
+	 WMO7oqKGLcHa9BOE7EutcnVNTop3zzkGU+Y+U2Gp0ge+t8YMkl1OKmJ1DkDzmYT/1W3DP
+	 4AqRLa+qf2BSHykwBYKoaJR6l1vlv0l491fFd8bM5xuqRGzuZuet66IiDF4Zf+J0zYJHB
+	 w2mM5HCyAxwmGOiFxBbsn4dUgJE6A6DT/J9DFU2g3mOc2fB4+4IOsmuYVfoAKLnXtQSpv
+	 nFD998+mrgDxO2DbJrAZCdyKwJR1JqaWm4IO97ALcnPwoZ183kj5xcp0zHN4ck+nP4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emU01fsM;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rMXSs/HQ";
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A4C606A324
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:44:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A4C606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FD5606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:44:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44FD5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emU01fsM
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so2759624a91.3
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:44:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMXSs/HQ
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f59c999af7so32286775ad.2
+        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:44:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798379073; x=1798983873; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798379069; x=1798983869; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qqFqGvqzFncJ1ObQEOKoQeEHOhuy73SYkc1JWaDK21E=;
-        b=emU01fsMFbypOq02gxs332tLSUPrXmtUeYHKUQWVp0z1OiBpHSrXYeqEVc/vmgz5VA
-         AKhVoDmE4Peqk7dObu6AJjPn2DqUkYkWuXmmG1MeSFuV6SFzjxAVRQ04VsdCP+FakASU
-         yiIq1Hk1Q9IrobrBKKEDVHSUqAUn4No0Jpg/RSdRlfsKyGspGFrsz0/x+CbfV97DTwi6
-         3M5l94hX6FePb14vLOOLhHlE1dW5h76Kz3hYGFzleZoWCmigTx5HYocznjthB5VEJ6No
-         0J4i/jRG1IjKzlCsUERwUY67KtY1Rdoj+GviP0q35lUyKcd8DCu4V1UJyHM+0m/DSCEV
-         Cq3g==
+        bh=FlqCZxZE0J1r7t/2kOVI6HIdPbPcQz7vjxIVVwuNnl8=;
+        b=rMXSs/HQdBYIlbQvNBNU/rVVcjJLctfkHvqRkWjv+VVumVJW5pp2kWWFWluv1f6U55
+         5Wwe8d36G4MTIf5BGVthNYkjesebFNEIDnH994+WupQ4ihKBJ8gIOFfd/KDSXLAvxZkJ
+         ItMpX5HHO23nR7wqrtITuUerpt36J9GVDxVYolzD57xalmL3cKRiqc+N3jGtjwYoy8zb
+         35K4Tw3AsfH22rSw4Q3UGQ7X1bU6mi8kokkeiZv8nbyrjX5CS6ZgJ5shYwNG9tSzCA0q
+         zQvBjVRTyMpwJnxTnd7lUCozHM6DaZALK+9lQ0JylsVpzqRlFFAvz9UaSzFgAOZLqWyR
+         AXgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798379073; x=1798983873;
+        d=1e100.net; s=20260707; t=1798379069; x=1798983869;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qqFqGvqzFncJ1ObQEOKoQeEHOhuy73SYkc1JWaDK21E=;
-        b=RFyQXL7EZixCPUGkQApQfO+zstOCk2zzExKZl4I/8ik93eWSy976WRon2iuBeYQaul
-         1D65+qNrQWbv9yONk9pQl1C54wl2CNl99mBbOb5SVsrvpo/RRQVCbaK5x83Woud4OL/Y
-         jJokQj9r+ZDUsuz4b2KKi6UjtluH5hpeipDtHF51df73IaQO9uWjz/gC05iAd/ZGVpEe
-         cFpK1n26ZWa8/C5ePBe9+fD1Vz2nMxdZK1q39jsJXdWtSSGZ8qT2MYyvDFI/uPTDGtkH
-         87ZYGdfy9YVr9Mn+WqxQqdT55XeA09OXVgUcateLj8h6vdtUB1CgCuL9MaLvafNtUH44
-         c7WA==
-X-Forwarded-Encrypted: i=1; AL+hErEV/nZ+bj+sfBiWhaGi9Klbhb+wBTHDDfb1mO/DzsYlhyrMKWQ0tHTZA3zEiQZGrcN4VOlz8uE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEookaufsSJrsJtBqtFfFmNDIh/t5r3AbLwRYHGZIidWAfOqutd
-	VBk/cOZ9HLQy56TXv6CgKHRQVJ5XNnZWq4fek2qyUWHSvYJvXSPqiQe3
-X-Gm-Gg: AZFdTZfiOFNQsofdr335iVMlcm0fQJWfQQTpPoteVhfxbKPSCgeJ1bhwEdVoqmniNUX
-	ABj52yNLwc2jDztmqOpNy3Q/Qu02TN2n/ExS9nmySZqYVD7W+6fn4EIGhW+Tl//x3BmJenEdiv8
-	/zEzr+sL3pEK22noVoV2Rq3/dNqJjyrVRep+9zlWhG0PKvP+u9/wY/BanYWrWazRfzqQb9DJa5P
-	9e/mdexwFrDy6qGbfK+D6/cycryxSIw418o+Z3rQILAo0m5xy+kfX82sZnC8dzsnc5Esu3fgZqg
-	MS8oEv8Ijdq9f6XPXpSIywQwNaqxw2mtcVRBDI6aaOyr41CYEZVqUIPvOkLmh5tzWOdmo0suSZ8
-	eLpXkaGgjNeTcs/H1uOxisUgRpREaf+tF+EZ04C4/CIEWNuQlTtsc3HGW+htZ6zCWPheLmpX/h5
-	YXSvWw3PQvAVXUmk+IG7w6YDXJNrWfzLx9GBWeTrZMgD102zdKhnTa7fRdAWpuMvrv2qZtrJq6Z
-	ILaPkXpdT4DRadVW1e2FLXQA4pX2dxaNbW9W4WjkycNxBBsOHAvAacstPKVxDyRPopa+JmGMaGG
-	DIcYN3KNjsmVQx+ZJ5bUNQJpf1vIVUltqmUvn3SJ/hGCag==
-X-Received: by 2002:a17:90b:1c09:b0:3b9:bda1:a6bb with SMTP id 98e67ed59e1d1-3bbbb7df0a3mr15289903a91.58.1798379073479;
-        Sun, 27 Dec 2026 05:44:33 -0800 (PST)
+        bh=FlqCZxZE0J1r7t/2kOVI6HIdPbPcQz7vjxIVVwuNnl8=;
+        b=CM6NLi6kZUhhVK+rrne0Z6LiSLapQ0ZgY/DtlRmVoy3fQrjBSjKY+atanuQVq6+T1Z
+         3Rew5gSPDt/9mz4CZIDLDCKF9fGpUrlP7Vv9XuKewFr+lbqGmf/5A8f2Scy+zAXwCISW
+         68FVi0BpfJ4z2CaGeI1GW8gsTRQYHKTGGLs+7PQkAylNQ3qonaieC2JD8c4TQChNFHGW
+         hBY0w9gwRvemT1M+GGfXOJOFML4zaAlOZiuIajlmGTdK4iO3uJetY01YXMBiSdgbC6zx
+         NyVjd+z1gS88QMxEjSdWEC556KTCNLGCjEHs5vFvWJqi4iPy/S9siJOeL+xTbs0Ur2mp
+         OMnw==
+X-Forwarded-Encrypted: i=1; AL+hErFjcSomZBBgaRYGBzSiJnXgJLJh5JPJ0iK8QX7b7enFgc1yX3+pl7VEYopYPHu/XEY6ODDSIr4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjOcAQfl5FfBZRG2cKdK1p+8boo1wqAt0PRd5G+EhLAi1RAw+6
+	ZhOh1ZX+pnD4m9v54vezPCRa1BXQiKxNo/dugX85CBh0ELHkq1uONRAb/+X04w==
+X-Gm-Gg: AZFdTZfzACGJqRNwGmnj/WQIo1Hn1R2Vz2ZkD1QlqlfxQdvj7O71SA0c7zPpRoHEjHP
+	p1sGuPmrZ5++2AaJi9CNGx062iEfUHCWaQ9gtYgQ2TX+zNX4bZKLeSSQMeDcei3SgwuVvjcDlRr
+	yhQuzYCjnZLShrnhEUHSi8Y6LX49RiQdEYItRGwvqgz45P7WolmfP1ob8o3pMLfZvQgqGrRB/qa
+	MeFTAnbIIzHN5DRULcUQaTeykglnooA+R1ZAk9M4jwES6peHyqf0d7gRe/xcHPU7Rb+y0T2FPxF
+	RDHrNyhq/TBYNWP+IL84NVTyehe5sAErs7yXP1xz01S2JavT0UN5A/WR9ipECZp4T5UuehpGzYT
+	JDtAqPrC+eNmfskZ9LWosDw312B9huB40daFZzJo9hJvVdpkWWBg/r30y5SXi2G64LgWIo1qrD+
+	LQiZvHX2EMxtEzcsZ8+lH7AECqQIqZ18NtkasOfoEE9UDPYpU6g+8cnOB/gA/IumY37+z3QKIJG
+	QY+Znr0mwQS+sh0EvohkUso3/gOivzaBoG4NyKYs5LwHtAgYncatgBBoZW75NBMg6ZXLB7zW7Fg
+	qKCIM8brHT8jWXzqQPcn5+wbnB5VK+jQE9CV5sLNwk5f/A==
+X-Received: by 2002:a17:90b:4d84:b0:3bb:c3bb:ce02 with SMTP id 98e67ed59e1d1-3bbc3bbd4famr13473157a91.8.1798379069559;
+        Sun, 27 Dec 2026 05:44:29 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm37954747a91.13.2026.12.27.05.44.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm37954747a91.13.2026.12.27.05.44.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:44:33 -0800 (PST)
+        Sun, 27 Dec 2026 05:44:29 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: David Heidelberg <david@ixit.cz>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -89,9 +89,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	oe-linux-nfc@lists.linux.dev,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net 3/3] nfc: nci: uart: handle error return from tty->ops->write()
-Date: Sun, 27 Dec 2026 20:44:18 +0700
-Message-Id: <20261227134418.612271-3-congnt264@gmail.com>
+Subject: [PATCH net 2/3] nfc: nci: purge rx_hcp_frags on reassembly allocation failure
+Date: Sun, 27 Dec 2026 20:44:17 +0700
+Message-Id: <20261227134418.612271-2-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261227134418.612271-1-congnt264@gmail.com>
 References: <20261227134418.612271-1-congnt264@gmail.com>
@@ -106,36 +106,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In nci_uart_write_work(), the return value of tty->ops->write() is passed
-directly to skb_pull() without checking for negative error codes or
-out-of-range lengths. A negative return value is converted to a large
-unsigned int in skb_pull(), which leaves skb->len unchanged and causes
-the failed skb to be re-queued on nu->tx_skb.
+In nci_hci_data_received_cb(), when the final HCP fragment arrives it is
+appended to ndev->hci_dev->rx_hcp_frags before nfc_alloc_recv_skb()
+allocates the reassembled message buffer. If nfc_alloc_recv_skb() fails,
+the function returns without purging rx_hcp_frags, leaking the queued
+fragments and leaving them to be prepended to the next HCP message.
 
-Drop and free the skb when tty->ops->write() returns a negative error or
-a length larger than skb->len, matching hci_uart_tx_work().
+Purge ndev->hci_dev->rx_hcp_frags before returning on allocation failure.
 
-Fixes: 9961127d4bce ("NFC: nci: add generic uart support")
+Fixes: 11f54f228643 ("NFC: nci: Add HCI over NCI protocol support")
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- net/nfc/nci/uart.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/nfc/nci/hci.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/nfc/nci/uart.c b/net/nfc/nci/uart.c
-index aa20e8603f32..249b06d77db9 100644
---- a/net/nfc/nci/uart.c
-+++ b/net/nfc/nci/uart.c
-@@ -85,6 +85,10 @@ static void nci_uart_write_work(struct work_struct *work)
- 
- 		set_bit(TTY_DO_WRITE_WAKEUP, &tty->flags);
- 		len = tty->ops->write(tty, skb->data, skb->len);
-+		if (len < 0 || len > skb->len) {
-+			kfree_skb(skb);
-+			continue;
-+		}
- 		skb_pull(skb, len);
- 		if (skb->len) {
- 			nu->tx_skb = skb;
+diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
+index 98fcb4b91910..57fac07c6d9a 100644
+--- a/net/nfc/nci/hci.c
++++ b/net/nfc/nci/hci.c
+@@ -464,6 +464,7 @@ void nci_hci_data_received_cb(void *context,
+ 		hcp_skb = nfc_alloc_recv_skb(NCI_HCI_HCP_PACKET_HEADER_LEN +
+ 					     msg_len, GFP_KERNEL);
+ 		if (!hcp_skb) {
++			skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
+ 			nci_req_complete(ndev, -ENOMEM);
+ 			return;
+ 		}
 -- 
 2.25.1
 
