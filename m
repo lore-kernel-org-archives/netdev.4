@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356853;
-	b=DrNFeriyokawHkXu8gVzK1wKiXYXj41Jz49p2BNzZD2zD0Z0ofVeSlZteXnfF4OzZJ3t
-	 e4ip2ThwA2TVsMGaFS79oNxRBzJuYxwQEJr04/R5KY2PQA+PGa7J/JuQeeKQJcIviHdwj
-	 vMkB4jXiQtivy6SsEuaCGDDzMvXUTwUu7fEIkt7TG5QVHfUSauVS0sPgcST/TMhKqEMT5
-	 0ICGAGxWGCmB1urtYHXqAefjKee5cNGbpJVY+Xwz6TAmNaHFdL7SYWmMDazH8zkoLPxMy
-	 Xd16cKmYI8XQF8DDdt/F7DyuoNPT5up7OV25c4FhEh9j/TS4UTfcO0hDjLjgYovup7A==
+	t=1798356866;
+	b=HSbr6Mfn85mNnJd9ifYmZlv2mT4sTdNH7mWCX8ZAnLCZvk1JHUGtzBHqR6zyER+w8udH
+	 1ZxTowT87TW5fG7Ncq2gCTSWu6xpLu1nBk83XtLNcZBa5qZSW+Y8Upf4EX4auEO2CkbCP
+	 x0dTdlAdxfGIJ68kkTIB3F/J3ZPkuuVPAXXYruH1MI7CWUn8k6px5KbXprddfXAWTuQzX
+	 GlbbBednvFJwPMSbnsHZAaPf6+cdggijsTI63uH8HqHlRy4jE31UMy+GuqDcWtUrPjWR6
+	 kX6TLgSf108Gtc2ivHtHsKJxiYRNXhFG7Yz6xHnbbi7QdyGYauM+Yk8uAsdeYejaYWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356866;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LPACdFUqIt1pryoE9GCLp76T/eLJlk7fgdCiM2KCJOc=;
-	b=HNMqrjdJVLmkREDfGkxvMk95VsF19HufgmL1fZQNiXfV4sNdJpz8eSWe7FWVuTCKosZm
-	 KLzbMtzmM245Oq+HRdN0tRzqBhJ8gr5jcyZdd/eASY9HD6r7b/c50ADsUJd/KLS+L91kq
-	 volAW2yvMBGdjSPphRMkoMmMdLNFSZpr4KVcF8iDBhAOBbgCHfDJyy43KloPU3UQWAiA6
-	 I9Sve+Cl4/yOz7N+lr+n82Vmp/7QFSGgivPWyj6WoNM7vauMnfH+lOPJDcfXShhwen2+V
-	 3OsGVnvWPwCaxCwUKu7o4E4lS+aYso/DNO8CV9icp5TP1/yRRZ+iuONb6JY1mB+Alhg==
+	bh=u1a3BEX0kakRyUV1r1v6+W0NLF1wBFS0dz/n7hJnEwY=;
+	b=doxuVky+xVcgltnOH3dthmd7zbQeOqNzefKny3ag/AMwNAaMtwWhpU5vvVaB5zKtUUIq
+	 5j1y6GUqz6y1Rf8v6gsmTsnRokwQxRZYHAAI2DHucmqy2z1fZO/cNDYDe07+jeOYHPkwf
+	 DySBiXtoY3YCfQIP3SGByCKyUBPPiUnTPwAn4O/sOljc/OktF2t7Z2NTPgmVesRhyqLXM
+	 AcHkW0/i7yuSP8kPeqczPuKVKZwCn3/2ogd+XX+VI0xYX0Kx9jyBOjdWaMXHpzOEmEH5z
+	 J90qWrBf+n9HAai/1jjRZQLkNNRm+C6WjxF7Fukxb/E3dFdMhSSppRgZngsi5dAB91w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jaeyeong.cc;
 	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=S8r6XOtB;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=nU6LzZyJ;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325D8606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 325D8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8D3606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8D3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=S8r6XOtB
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=nU6LzZyJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798356851; x=1798616051;
-	bh=LPACdFUqIt1pryoE9GCLp76T/eLJlk7fgdCiM2KCJOc=;
+	s=protonmail2; t=1798356863; x=1798616063;
+	bh=u1a3BEX0kakRyUV1r1v6+W0NLF1wBFS0dz/n7hJnEwY=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=S8r6XOtBhbDZJ1Jh2XOY43ogInBF+DLHeb1B1CuqEw27cQj3kGBeIzWLe6W5S2t96
-	 NuhDAvO9BwCOFT9/viWGRAo+SoC6fMHjZVSEMtHrbcdFyZJIZwdn5Joy4jOPzB0y47
-	 uBFe98I1fHKPdrqjYxkcIYCq1eiBmMGBkowFjrvwnbsGLnrAfLlupowZq8ZMm00cZe
-	 rO7vMamG79UE2aRtPqfUJaG1M7jc64/14T6y8mMf2bHnmagfPNNYgf0KR+AhrmHKpA
-	 QBNhtFY0Rrp5aaobWbOxoJFo3ofaQqFs0lEpRvXX74WtkEubQhdfMw5/YY7DzNiJut
-	 hwpOS4OYaHmOQ==
-Date: Sun, 27 Dec 2026 07:34:07 +0000
-To: netdev@vger.kernel.org
+	b=nU6LzZyJnZ7utlH+ZCB6sZO4v4T2W4MqPKCiko54XIR16cGQXp/u1lNlB5FPDWcoP
+	 UuuEGO9MP39bKMa2Yai56l46pI9eJi3A9mpyI2Mi/StHF9R4dBz9Vv18K92zwFWYbd
+	 M1Nxc3NGAmyjYhTVaN3YdD6z9mCnmkpWyF8463cenA1gwpUwOpgl5O9b+fx3xhY+oF
+	 2wLRLQAZ9K6WMpNjZhD4aY1MINyhGN2EV1LoQAxieWVvfDiJpzXP2vN/YYIt36uuCO
+	 +Yjf89mEybxo4R42MhgFnL3aT4BH/Oot33Lsc5+w9Pje9rsNXAvHiko/nWQZLlta8e
+	 uTV4QDjqO3UxQ==
+Date: Sun, 27 Dec 2026 07:34:19 +0000
+To: netdev@vger.kernel.org, linux-net-drivers@amd.com
 From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Subject: [PATCH net] net: linkwatch: look up the lower device in its own netns
-Message-ID: <20261227.bug105.2ce961a6b6ae77d4@jaeyeong.cc>
+Cc: Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net] sfc: initialize neighbour binders before publishing them
+Message-ID: <20261227.bug5.30d2ff37f967a2b3@jaeyeong.cc>
 Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: f27c0755e8be0117a896601e018662602db80935
+X-Pm-Message-ID: 69811d9cc64a3ac062ba7c18cf6d35173c50c083
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,103 +64,199 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-default_operstate() follows dev_get_iflink() to find out whether the
-lower device is the reason why an upper device has no carrier. The
-returned ifindex belongs to the netns the lower device lives in, but it
-is looked up in the netns of the upper device.
+efx_bind_neigh() inserts a new binder into neigh_ht before initializing
+its refcount, lock, work item, owner and output device. A neighbour
+notification can find the partially initialized object and operate on
+its uninitialized lock or queue its uninitialized work item.
 
-When the two devices are in different namespaces, the lookup finds
-either nothing or an unrelated device that happens to have the same
-ifindex, and the carrier of that unrelated device decides whether
-"down" or "lowerlayerdown" is reported.
+Resolve the route and initialize these fields before inserting the
+binder. Once published, copy the neighbour's mutable address and
+validity state under the neighbour and binder locks. This preserves
+synchronization with notifications that arrive after publication.
 
-The check for iflink =3D=3D dev->ifindex has the same problem. It is meant
-to catch devices without a lower device, but ifindexes are only unique
-within a netns, so it also matches a lower device in another netns that
-has the same number.
-
-With a veth pair whose peer was moved to another netns and then brought
-down, /sys/class/net/<dev>/operstate shows:
-
-  peer location, state of the unrelated device     before  after
-  same netns                                       LLD     LLD
-  other netns, no device with the peer's ifindex   down    LLD
-  other netns, unrelated device has no carrier     LLD     LLD
-  other netns, unrelated device has carrier        down    LLD
-  other netns, peer has the same ifindex as dev    down    LLD
-
-  (LLD =3D lowerlayerdown; unrelated device =3D local device that has the
-   same ifindex as the peer)
-
-Use the link netns provided by rtnl_link_ops->get_link_net() for the
-lookup, and treat an equal ifindex as "no lower device" only if both
-namespaces are the same.
+If insertion returns an existing binder or an error, release the
+temporary object's neighbour, device and namespace references. Route
+and neighbour lookup failures now happen before publication and can
+free the temporary binder directly.
 
 This issue was found with static analysis.
 
-Fixes: 8c55facecd7a ("net: linkwatch: only report IF_OPER_LOWERLAYERDOWN if=
- iflink is actually down")
-Link: https://lore.kernel.org/netdev/879af1e3232451feee4a306c1e757bef188b0e=
-e4.1600770261.git.sd@queasysnail.net/
+Fixes: 7e5e7d800011 ("sfc: neighbour lookup for TC encap action offload")
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 ---
 LLM assistance was used for the patch and commit message.
 
- net/core/link_watch.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/sfc/tc_encap_actions.c | 125 ++++++++++----------
+ 1 file changed, 64 insertions(+), 61 deletions(-)
 
-diff --git a/net/core/link_watch.c b/net/core/link_watch.c
-index 9c35aac..689f619 100644
---- a/net/core/link_watch.c
-+++ b/net/core/link_watch.c
-@@ -33,6 +33,19 @@ static DECLARE_DELAYED_WORK(linkwatch_work, linkwatch_ev=
-ent);
- static LIST_HEAD(lweventlist);
- static DEFINE_SPINLOCK(lweventlist_lock);
-=20
-+/*
-+ * The ifindex returned by dev_get_iflink() belongs to the netns the lower
-+ * device lives in, which is not necessarily the netns of @dev.
-+ */
-+static struct net *linkwatch_iflink_net(const struct net_device *dev)
-+{
-+=09if (dev->netdev_ops->ndo_get_iflink && dev->rtnl_link_ops &&
-+=09    dev->rtnl_link_ops->get_link_net)
-+=09=09return dev->rtnl_link_ops->get_link_net(dev);
-+
-+=09return dev_net(dev);
-+}
-+
- static unsigned int default_operstate(const struct net_device *dev)
+diff --git a/drivers/net/ethernet/sfc/tc_encap_actions.c b/drivers/net/ethe=
+rnet/sfc/tc_encap_actions.c
+index 152c463..daadeec 100644
+--- a/drivers/net/ethernet/sfc/tc_encap_actions.c
++++ b/drivers/net/ethernet/sfc/tc_encap_actions.c
+@@ -88,6 +88,7 @@ static int efx_bind_neigh(struct efx_nic *efx,
+ =09=09=09  struct netlink_ext_ack *extack)
  {
- =09if (netif_testing(dev))
-@@ -43,6 +56,7 @@ static unsigned int default_operstate(const struct net_de=
-vice *dev)
- =09 */
- =09if (!netif_carrier_ok(dev)) {
- =09=09struct net_device *peer;
-+=09=09struct net *link_net;
- =09=09int iflink;
+ =09struct efx_neigh_binder *neigh, *old;
++=09struct neighbour *n;
+ =09struct flowi6 flow6 =3D {};
+ =09struct flowi4 flow4 =3D {};
+ =09int rc;
+@@ -127,10 +128,67 @@ static int efx_bind_neigh(struct efx_nic *efx,
+ =09neigh->dst_ip =3D flow4.daddr;
+ =09neigh->dst_ip6 =3D flow6.daddr;
 =20
- =09=09/* If called from netdev_run_todo()/linkwatch_sync_dev(),
-@@ -53,11 +67,17 @@ static unsigned int default_operstate(const struct net_=
-device *dev)
- =09=09else
- =09=09=09iflink =3D dev->ifindex;
-=20
--=09=09if (iflink =3D=3D dev->ifindex)
-+=09=09if (iflink =3D=3D dev->ifindex &&
-+=09=09    (dev->reg_state > NETREG_REGISTERED ||
-+=09=09     !dev->netdev_ops->ndo_get_iflink))
- =09=09=09return IF_OPER_DOWN;
-=20
- =09=09ASSERT_RTNL();
--=09=09peer =3D __dev_get_by_index(dev_net(dev), iflink);
-+=09=09link_net =3D linkwatch_iflink_net(dev);
-+=09=09if (iflink =3D=3D dev->ifindex && net_eq(link_net, dev_net(dev)))
-+=09=09=09return IF_OPER_DOWN;
++=09if (encap->type & EFX_ENCAP_FLAG_IPV6) {
++#if IS_ENABLED(CONFIG_IPV6)
++=09=09struct dst_entry *dst;
 +
-+=09=09peer =3D __dev_get_by_index(link_net, iflink);
- =09=09if (!peer)
- =09=09=09return IF_OPER_DOWN;
++=09=09dst =3D ip6_dst_lookup_flow(net, NULL, &flow6, NULL);
++=09=09rc =3D PTR_ERR_OR_ZERO(dst);
++=09=09if (rc) {
++=09=09=09NL_SET_ERR_MSG_MOD(extack, "Failed to lookup route for IPv6 encap=
+");
++=09=09=09goto out_put_net;
++=09=09}
++=09=09neigh->egdev =3D dst->dev;
++=09=09netdev_hold(neigh->egdev, &neigh->dev_tracker,
++=09=09=09    GFP_KERNEL_ACCOUNT);
++=09=09neigh->ttl =3D ip6_dst_hoplimit(dst);
++=09=09n =3D dst_neigh_lookup(dst, &flow6.daddr);
++=09=09dst_release(dst);
++#else
++=09=09/* We shouldn't ever get here, because if IPv6 isn't
++=09=09 * enabled how did someone create an IPv6 tunnel_key?
++=09=09 */
++=09=09rc =3D -EOPNOTSUPP;
++=09=09NL_SET_ERR_MSG_MOD(extack, "No IPv6 support (neigh bind)");
++=09=09goto out_put_net;
++#endif
++=09} else {
++=09=09struct rtable *rt;
++
++=09=09rt =3D ip_route_output_key(net, &flow4);
++=09=09if (IS_ERR_OR_NULL(rt)) {
++=09=09=09rc =3D PTR_ERR_OR_ZERO(rt);
++=09=09=09if (!rc)
++=09=09=09=09rc =3D -EIO;
++=09=09=09NL_SET_ERR_MSG_MOD(extack, "Failed to lookup route for encap");
++=09=09=09goto out_put_net;
++=09=09}
++=09=09neigh->egdev =3D rt->dst.dev;
++=09=09netdev_hold(neigh->egdev, &neigh->dev_tracker,
++=09=09=09    GFP_KERNEL_ACCOUNT);
++=09=09neigh->ttl =3D ip4_dst_hoplimit(&rt->dst);
++=09=09n =3D dst_neigh_lookup(&rt->dst, &flow4.daddr);
++=09=09ip_rt_put(rt);
++=09}
++=09if (!n) {
++=09=09rc =3D -ENETUNREACH;
++=09=09NL_SET_ERR_MSG_MOD(extack, "Failed to lookup neighbour for encap");
++=09=09goto out_put_dev;
++=09}
++
++=09refcount_set(&neigh->ref, 1);
++=09INIT_LIST_HEAD(&neigh->users);
++=09rwlock_init(&neigh->lock);
++=09INIT_WORK(&neigh->work, efx_neigh_update);
++=09neigh->efx =3D efx;
++=09neigh->used =3D jiffies;
++
+ =09old =3D rhashtable_lookup_get_insert_fast(&efx->tc->neigh_ht,
+ =09=09=09=09=09=09&neigh->linkage,
+ =09=09=09=09=09=09efx_neigh_ht_params);
+ =09if (old) {
++=09=09neigh_release(n);
++=09=09netdev_put(neigh->egdev, &neigh->dev_tracker);
+ =09=09/* don't need our new entry */
+ =09=09put_net_track(neigh->net, &neigh->ns_tracker);
+ =09=09kfree(neigh);
+@@ -142,65 +200,12 @@ static int efx_bind_neigh(struct efx_nic *efx,
+ =09=09neigh =3D old;
+ =09} else {
+ =09=09/* New entry.  We need to initiate a lookup */
+-=09=09struct neighbour *n;
+-=09=09struct rtable *rt;
+-
+-=09=09if (encap->type & EFX_ENCAP_FLAG_IPV6) {
+-#if IS_ENABLED(CONFIG_IPV6)
+-=09=09=09struct dst_entry *dst;
+-
+-=09=09=09dst =3D ip6_dst_lookup_flow(net, NULL, &flow6, NULL);
+-=09=09=09rc =3D PTR_ERR_OR_ZERO(dst);
+-=09=09=09if (rc) {
+-=09=09=09=09NL_SET_ERR_MSG_MOD(extack, "Failed to lookup route for IPv6 en=
+cap");
+-=09=09=09=09goto out_free;
+-=09=09=09}
+-=09=09=09neigh->egdev =3D dst->dev;
+-=09=09=09netdev_hold(neigh->egdev, &neigh->dev_tracker,
+-=09=09=09=09    GFP_KERNEL_ACCOUNT);
+-=09=09=09neigh->ttl =3D ip6_dst_hoplimit(dst);
+-=09=09=09n =3D dst_neigh_lookup(dst, &flow6.daddr);
+-=09=09=09dst_release(dst);
+-#else
+-=09=09=09/* We shouldn't ever get here, because if IPv6 isn't
+-=09=09=09 * enabled how did someone create an IPv6 tunnel_key?
+-=09=09=09 */
+-=09=09=09rc =3D -EOPNOTSUPP;
+-=09=09=09NL_SET_ERR_MSG_MOD(extack, "No IPv6 support (neigh bind)");
+-=09=09=09goto out_free;
+-#endif
+-=09=09} else {
+-=09=09=09rt =3D ip_route_output_key(net, &flow4);
+-=09=09=09if (IS_ERR_OR_NULL(rt)) {
+-=09=09=09=09rc =3D PTR_ERR_OR_ZERO(rt);
+-=09=09=09=09if (!rc)
+-=09=09=09=09=09rc =3D -EIO;
+-=09=09=09=09NL_SET_ERR_MSG_MOD(extack, "Failed to lookup route for encap")=
+;
+-=09=09=09=09goto out_free;
+-=09=09=09}
+-=09=09=09neigh->egdev =3D rt->dst.dev;
+-=09=09=09netdev_hold(neigh->egdev, &neigh->dev_tracker,
+-=09=09=09=09    GFP_KERNEL_ACCOUNT);
+-=09=09=09neigh->ttl =3D ip4_dst_hoplimit(&rt->dst);
+-=09=09=09n =3D dst_neigh_lookup(&rt->dst, &flow4.daddr);
+-=09=09=09ip_rt_put(rt);
+-=09=09}
+-=09=09if (!n) {
+-=09=09=09rc =3D -ENETUNREACH;
+-=09=09=09NL_SET_ERR_MSG_MOD(extack, "Failed to lookup neighbour for encap"=
+);
+-=09=09=09netdev_put(neigh->egdev, &neigh->dev_tracker);
+-=09=09=09goto out_free;
+-=09=09}
+-=09=09refcount_set(&neigh->ref, 1);
+-=09=09INIT_LIST_HEAD(&neigh->users);
+ =09=09read_lock_bh(&n->lock);
++=09=09write_lock_bh(&neigh->lock);
+ =09=09ether_addr_copy(neigh->ha, n->ha);
+ =09=09neigh->n_valid =3D n->nud_state & NUD_VALID;
++=09=09write_unlock_bh(&neigh->lock);
+ =09=09read_unlock_bh(&n->lock);
+-=09=09rwlock_init(&neigh->lock);
+-=09=09INIT_WORK(&neigh->work, efx_neigh_update);
+-=09=09neigh->efx =3D efx;
+-=09=09neigh->used =3D jiffies;
+ =09=09if (!neigh->n_valid)
+ =09=09=09/* Prod ARP to find us a neighbour */
+ =09=09=09neigh_event_send(n, NULL);
+@@ -211,12 +216,10 @@ static int efx_bind_neigh(struct efx_nic *efx,
+ =09list_add_tail(&encap->list, &neigh->users);
+ =09return 0;
 =20
+-out_free:
+-=09/* cleanup common to several error paths */
+-=09rhashtable_remove_fast(&efx->tc->neigh_ht, &neigh->linkage,
+-=09=09=09       efx_neigh_ht_params);
+-=09synchronize_rcu();
+-=09put_net_track(net, &neigh->ns_tracker);
++out_put_dev:
++=09netdev_put(neigh->egdev, &neigh->dev_tracker);
++out_put_net:
++=09put_net_track(neigh->net, &neigh->ns_tracker);
+ =09kfree(neigh);
+ =09return rc;
+ }
 
