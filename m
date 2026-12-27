@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798378238;
-	b=VqYtiVq1DTZugKh1/HfpgpOpu7SsA/o/Z6rK1P9Tl3wR5Cu+/1N/IfJlFJlc+cA6EMxj
-	 1w9riPuyIpr8YHXWJK5aV6oL8dEwmPEztP+efp6iRJUyNHfiYKZbrd19P5LF36rdAsZlR
-	 qbMHuRyCgzBPZUT7VQdv41XfZf3hjgdvQ9ZE02FA13WCzQqoeO0x/0w8m2vAGZRszJIt7
-	 +BFV6+KIPVN8ivXvvptKgyIdfII776ew5q+fum8jKTEwcZ9EfmENzW/Hmt5/7pkZe/fgY
-	 uE4hWV+Z7L0gVgOgRlyFsY84zL7EUmYIpFcpPQqGx5FOmWE+WqlBcabDDUhx3wBK3tg==
+	t=1798378966;
+	b=3+VPligqRD8+hr5+sqPZnoxaC3r1y+3r7vE/j2262rMKalvpsJ9137bG7ZATr10DbYuB
+	 VBI8m6/G+pPaaSIaSvpwiyk7H64cMWPTqMsgQA6pfWWVcKcYP72GuHqtixlpxLKZJ694Q
+	 8xwZvoCAw7KAq2R0pe3xMypVt+YI9qeiy/y1/j9fWZWoAen0Uydw3Ga1RRuPtMMPKtyNk
+	 0pjz7vUdAMppAmMxdJh/pPArp5o6qli92f0otvuqiyloRMqRCsBZf0e8XnpoAInowAsjN
+	 ERUWVzmO4ll2CdQ5Yq17IUTQlMmrAuI+8lE0Eg4m+8WBoq/LQMt5HxV9JX4UuoCzrBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378966;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9X1yeSRUJ+BLN0cJiEtRhSw4X7OYTiSl1QNArgFLU0s=;
-	b=xxVxwnL4jDuYbPezuVscBEHWx5MGIDREIrHxvflJVzFS3FzAwIHBDf8KHfOTDNS3qcGG
-	 weJIGIWyjKeIgrDJhv2iAX59dQateT8CjNfaqcLJ4occcPOxMKxvYJpGPv6vT6WWEdQhz
-	 7I+IJ9deYoz9EfbkDtJowcQf11GdLK61oRPUck7+8rv6aG1ExLX2UpqszEIZrKs6EJF9C
-	 tuViNnTIyu8uAhgprwFx2mEHujN2Si2SHwDZNhhd012jQNvKbqJ7BZ7nQdU6TBHoLDG+9
-	 thQk2HMBD4S48hryddxARHZ64dbOdkFFu0kBhG+y7s2dfxaNBfz/QaazlzFkG7dlNQQ==
+	bh=pbaewhdFIdorzfBwl7hsvEnzhnXrrJOoWZ2zJ+BUj7w=;
+	b=TbIFYCAg/JONEWSKVMXnq7jJYBw+Ww7ysalBrFgIYE8pEsi3BZKb/3soyuGribDh4yj6
+	 cXlnTNiGRM96lM8qNSsoAnSp3CEplaj3BSFM1hXd/ynChe1h0UN1DSJUKObUdRmUFk/2/
+	 eOVt5/wBViOXd0YCh7l4x98f85UzkVHQwEh/j6CbHmaoHZlTW4CTaEoh8khGd6UNbpCXS
+	 Pw5uwDZ8QgZIQSvNw3kgIOLHpSS0YsMT/f0pYuRz5Ig47OopwNRYKD7nQfQ/TsZ5XQV2L
+	 fO+NxVFUq3et8BNa9m1UfGY3yHreHa2fmeyquDXq1rZVnb6RsgO1lZD9V4bJyN7l+lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqaMunhg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U11b3I9G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B01606A31A;
-	Sun, 27 Dec 2026 13:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C1E606A31A;
+	Sun, 27 Dec 2026 13:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqaMunhg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4B31F000D9;
-	Sun, 27 Dec 2026 13:30:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U11b3I9G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96271F000DA;
+	Sun, 27 Dec 2026 13:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798378237;
-	bh=9X1yeSRUJ+BLN0cJiEtRhSw4X7OYTiSl1QNArgFLU0s=;
+	s=k20260515; t=1798378965;
+	bh=pbaewhdFIdorzfBwl7hsvEnzhnXrrJOoWZ2zJ+BUj7w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SqaMunhgu9fCOYxcQurnOPk5+mNq+Ojj4mEwKOQ9lXjMNezPRC1B8Htna7rN78CY7
-	 P3ieKNoDtAUi2lJr3KZXmqBIsDuoOiFrcWuwZ4vDYYlE60aeU8ZQS8eNCuCvB+CkL/
-	 WFidv0LLh4MzL4vOzKSv2lOljFdkDWtqpaA/2E0CamGjoA19uNBQLk354dCXFpvoBi
-	 y/jLrlpvuxDnbD68ZLVn4NlDKUA1ZDnaqOmbMz0x+bNw3ogJrZteFFErZ0vpUGIA2p
-	 jf5w8F5M53XtGNz/6Mt2ETzKuwPd6A6Kdv/+gGU/PWUzKH/XL60XJ66dER4T/Sx7q5
-	 BuJfyzIAPh98w==
-Subject: Re: [PATCH net] net/sched: sch_qfq: handle reentrant qlen_notify in
- qfq_dequeue()
+	b=U11b3I9GPSwiGBgOb2e4Q0WhLZ21aMCgl9WGFnSkMamf59ejUC7qhOR5gzDKcP26k
+	 qwG8Tku5KMRIhi948MqomJoXuLKwURSO9JGFDO6v9tep6vRiUQJB0okAGNeMxR2LdD
+	 E/173KFhPPxHfmH68UDJdW0twyxQxjjqArWU+/L0nhSbPhuCmWc2COnw6G23LgVg65
+	 Z01CgMdEsO26t+Y/TucTWwD74YaWVYH8kbdKNb5/gnmHlgpJjHbuq4nSkrQGcwctfs
+	 NJL49CMDsGGo8qh7K33RWA6yf+HaHWqtXdeRVjHwnFi/axMoeSNSYfPwkETyiDD/z2
+	 +deyLEfOv8t4A==
+Subject: Re: [PATCH net] net/sched: act_mirred: clear secpath on egress to
+ ingress reinjection
 From: netdev-bot+sashiko@kernel.org
-To: pikaball@foxmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Jeremy.Jean@oss.cyber.gouv.fr
-Date: Sun, 27 Dec 2026 13:30:36 +0000
-Message-ID: <179837823646.179043.15692715250865878555@kernel.org>
-In-Reply-To: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
-References: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ steffen.klassert@secunet.com, herbert@gondor.apana.org.au, willemb@google.com,
+ victor@mojatatu.com, guncraft2000@naver.com, marcelo.leitner@gmail.com,
+ dcaratti@redhat.com, ipsec@lists.linux.dev, stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 13:42:44 +0000
+Message-ID: <179837896435.179043.4871362481905336269@kernel.org>
+In-Reply-To: <QDISC-FEVZ.v1.r0.20261223070124-1@mojatatu.com>
+References: <QDISC-FEVZ.v1.r0.20261223070124-1@mojatatu.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1 (1)
+Critical: 0 · High: 5 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,272 +77,342 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix covers only two of the three child ->peek() calls made
-  under qfq_dequeue().
-- [Medium] The two-class reproducer in the commit message cannot produce
-  the LIST_POISON2 fault attributed to it.
-- [Medium] The new checks in qfq_dequeue() take 'goto retry' even when
-  qfq_peek_skb() returned a valid packet.
-- [Low] In qfq_dequeue(), the retained comment above the second
-  qfq_choose_next_agg() call says 'If we get here, there are other…
-
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but the comment on
-  'len' in qfq_dequeue() ('0 means no more active classes in in-service…
+- [High] The ingress to ingress mirred path still queues an skb with an
+  active secpath into the per-CPU backlog when the target device has an…
+- [High] secpath_reset_release() returns true (released) when the secpath
+  is inactive on the skb but its slot in the shared extension chunk…
+- [High] xfrmi_scrub_packet() ignores the return value of
+  secpath_reset_release().
+- [High] The patch fixes one producer of secpath-carrying backlog skbs,
+  but the underlying problem is that __dev_change_net_namespace() moves…
+- [High] The secpath on an egress skb is not always leftover receive
+  metadata.
+- [Medium] The commit message describes the same-netns behaviour change
+  only for a "mirrored copy", but the unconditional clear in…
+- [Medium] xfrm: secpath_reset_release() causes redundant xfrm_state
+  refcount bounces
 
 --
 
-net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+net/sched: act_mirred: clear secpath on egress to ingress reinjection
 
-A child qdisc can drop its last packet during ->peek() and re-enter
-qfq_qlen_notify(), which changes q->in_serv_agg while qfq_dequeue() still
-uses a stale local copy. The patch reloads q->in_serv_agg and retries when
-it changes or the peeked class becomes inactive, and returns NULL when
-qfq_choose_next_agg() finds no eligible aggregate.
+This commit drops the XFRM secpath, along with the dst, when act_mirred
+reinjects an skb from egress to ingress, so that a queued clone no longer
+pins an xfrm_state from the source netns. It adds secpath_reset_release(),
+which splits a shared extension chunk before deleting the secpath, and also
+uses it in xfrmi_scrub_packet().
 
-> Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
-> an unmodified kernel without error injection: attach a root qfq qdisc
-> with two classes on lo, place sch_netem (delay) feeding a zero-limit
-> child pfifo under the first class and a normal pfifo under the second,
-> enqueue one packet into each class, let the delayed packet expire on
-> peek, and delete the second class.
->
-> Before this patch, deleting the second class faults on LIST_POISON2 in
-> qfq_deactivate_agg().
-
-[Severity: Medium]
-Can this two-class setup reach the LIST_POISON2 fault in
-qfq_deactivate_agg()? This is from reading the unpatched source, not from
-running the reproducer.
-
-If the two classes are in separate aggregates A and B, with one packet
-queued in each and A in service:
-
-unpatched qfq_dequeue()
-  qfq_peek_skb(A)
-    netem drops the packet
-    qdisc_tree_reduce_backlog()
-      qfq_qlen_notify()
-        qfq_deactivate_class()
-          qfq_deactivate_agg(A)
-            q->in_serv_agg = qfq_choose_next_agg(q);   <- takes B
-  sch->q.qlen is still 1, so the "no aggregate to serve" exit is skipped
-  qfq_choose_next_agg()                                <- returns NULL
-  qfq_peek_skb(NULL, ...)
-
-That is case 2 from the commit message, and it oopses in the dequeue path
-before the second class can be deleted.
-
-If the two classes have the same weight and lmax, qfq_find_agg() puts them
-in one aggregate:
-
-	if (agg->lmax == lmax && agg->class_weight == weight)
-		return agg;
-
-The active list is then not empty after the drop, so qfq_deactivate_agg() is
-not called and nothing faults.
-
-The quoted qfq_delete_class() trace seems to need at least a third active
-aggregate, so that the second qfq_choose_next_agg() returns a non-NULL
-aggregate and strands the first choice.
-
-Could the recipe and the "Before this patch" sentence be corrected,
-including the need for the classes to differ in weight or lmax?
-
-> diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
-> index 3e2b40bea6686..bdade1373ba7b 100644
-> --- a/net/sched/sch_qfq.c
-> +++ b/net/sched/sch_qfq.c
-> @@ -1104,17 +1104,24 @@ static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg);
->  static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
->  {
->  	struct qfq_sched *q = qdisc_priv(sch);
-> -	struct qfq_aggregate *in_serv_agg = q->in_serv_agg;
-> +	struct qfq_aggregate *in_serv_agg;
->  	struct qfq_class *cl;
-> -	struct sk_buff *skb = NULL;
-> +	struct sk_buff *skb;
->  	/* next-packet len, 0 means no more active classes in in-service agg */
-> -	unsigned int len = 0;
-> +	unsigned int len;
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but is the comment on len in
-qfq_dequeue() accurate?
-
-qfq_peek_skb() only writes *len when the child's ->peek() returns a packet.
-len is therefore also 0 when the head class is still active but its child
-returned NULL, for example netem holding a packet that has not expired yet.
-
-The block comment before this test omits that case too:
-
-	if (len == 0 || in_serv_agg->budget < len) {
-
-With this patch, if the first peek ran and this test is reached with
-len == 0, the class is still active, because a deactivated class goes to
-retry. Could both comments be updated to cover this?
-
->  
-> +retry:
-> +	in_serv_agg = q->in_serv_agg;
->  	if (in_serv_agg == NULL)
->  		return NULL;
->  
-> -	if (!list_empty(&in_serv_agg->active))
-> +	len = 0;
-> +	skb = NULL;
-> +	if (!list_empty(&in_serv_agg->active)) {
->  		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
-> +		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
-> +			goto retry;
-> +	}
-
-[Severity: Medium]
-Can this goto retry in qfq_dequeue() strand a packet when qfq_peek_skb()
-returned a valid skb? The same question applies to the second check, after
-qfq_choose_next_agg().
-
-With a nested QFQ child, the peek can deactivate the outer class and still
-return a packet. From reading the source (not executed), take:
-
-  outer QFQ class -> inner QFQ -> prio
-    band 0: netem delay, holding P1
-    band 1: netem delay feeding a zero-limit pfifo, holding P2
-
-with both packets delayed at enqueue and expired by the next dequeue:
-
-outer qfq_peek_skb()
-  qdisc_peek_dequeued(inner QFQ)
-    inner qfq_dequeue()
-      qdisc_qlen_dec()                  <- inner qlen 2 -> 1
-      agg_dequeue()                     <- removes P1
-        qdisc_peek_len(prio)
-          prio_peek()
-            netem in band 1 drops P2
-            qdisc_tree_reduce_backlog() <- inner qlen 1 -> 0
-              outer qfq_qlen_notify()   <- outer class deactivated
-    P1 is stored in the inner gso_skb, inner qlen back to 1
-
-The outer qfq_dequeue() then has skb == P1, but cl is inactive, so it goes to
-retry. If this was the only active class, q->in_serv_agg is now NULL and
-qfq_dequeue() returns NULL.
-
-P1 stays queued with sch->q.qlen non-zero and no active class, until another
-packet is enqueued to the same class.
-
-Before this patch, the same sequence delivered P1 when the aggregate had
-enough budget. Should a non-NULL skb from a deactivated class be served, or
-the class reactivated, instead of retrying unconditionally?
-
->  
->  	/*
->  	 * If there are no active classes in the in-service aggregate,
-> @@ -1151,7 +1158,11 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
->  		 * choose the new aggregate to serve.
->  		 */
->  		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
-> +		if (!in_serv_agg)
-> +			return NULL;
-
-[Severity: Low]
-This isn't a runtime problem, but the comment above this
-qfq_choose_next_agg() call in qfq_dequeue() still says:
-
-	/*
-	 * If we get here, there are other aggregates queued:
-	 * choose the new aggregate to serve.
-	 */
-
-The new check handles the case where no aggregate is queued, which happens
-when sch->q.qlen is non-zero but q->bitmaps[ER] is empty in
-qfq_choose_next_agg().
-
-Could the comment say when NULL is possible, or describe the check as
-defensive?
-
->  		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
-> +		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
-> +			goto retry;
->  	}
->  	if (!skb)
->  		return NULL;
+> If the target device moves to another netns while the clone is queued in
+> the backlog, receive dispatch can enqueue the clone on a wildcard
+> AF_PACKET socket in the new netns.
 
 [Severity: High]
-Is a third ->peek() under qfq_dequeue() left without revalidation? Right
-after this point, qfq_dequeue() calls agg_dequeue(), which peeks the child
-again through qdisc_peek_len():
+Does this window stay open for other producers of secpath-carrying backlog
+skbs, with no mirred action involved?
 
-net/sched/sch_qfq.c:agg_dequeue() {
-	...
-	else if (cl->deficit < qdisc_peek_len(cl->qdisc)) {
-		cl->deficit += agg->lmax;
-		list_move_tail(&cl->alist, &agg->active);
+xfrm_input() in net/xfrm/xfrm_input.c passes every tunnel-decapsulated skb
+to gro_cells_receive() with the secpath attached. In
+net/core/gro_cells.c:gro_cells_receive() that skb goes to the backlog if it
+is cloned or if GRO is off on the device:
+
+	if (!gcells->cells || skb_cloned(skb) || netif_elide_gro(dev) ||
+	    unlikely(skb->sk)) {
+		res = netif_rx(skb);
+		goto unlock;
 	}
-	...
-}
 
-A drop during that peek re-enters qfq_qlen_notify() ->
-qfq_deactivate_class() -> qfq_deactivate_agg(). That charges the aggregate
-and replaces q->in_serv_agg, while agg_dequeue() and qfq_dequeue() keep
-using the old one.
+If the receiving device is moved while such an skb is queued,
+__dev_change_net_namespace() in net/core/dev.c reaches dev_net_set(dev, net)
+without flushing the backlogs. The existing flush_backlog() would not match
+the device either:
 
-There look to be two outcomes, both from reading the source rather than
-running it.
+	if (READ_ONCE(skb->dev->reg_state) == NETREG_UNREGISTERING) {
 
-First, when the peek returns NULL (for example netem feeding a size-limited
-bfifo), charge_actual_service() computes agg->F before the current packet is
-debited. This line in qfq_dequeue() then updates an aggregate that has
-already been charged:
+At dispatch, __netif_receive_skb_core() then walks the ptype_all list of the
+new netns, so an AF_PACKET socket there can hold the skb and its secpath.
 
-	in_serv_agg->budget -= len;
+dev_loopback_xmit() also calls netif_rx() with the secpath intact. AF_PACKET
+drops PACKET_LOOPBACK, so holding that clone would need a UDP or raw socket
+in the new netns, which is plausible but unproven.
 
-Is the service for that packet ever accounted for?
+This comes from reading the code, not from a reproducer.
 
-Second, can a deactivated class be linked back into an unscheduled
-aggregate? Take cl as the only active class of in-service aggregate A:
+Would it be better to discard skbs queued for the device at the netns move,
+after netif_close() and synchronize_net()? That would cover these producers,
+the RPS path and mirred together. The gro_cells NAPI queue would need the
+same treatment.
 
-  outer QFQ class cl -> inner QFQ -> prio
-    band 0: pfifo, holding P0 and P1
-    band 1: netem delay feeding a zero-limit pfifo, holding expired P2
+> The clear is unconditional because the target device can move after the
+> clone is queued, so a cross-namespace predicate evaluated in
+> tcf_mirred_to_dev() cannot see the crossing.  A same-netns mirrored copy
+> of an IPsec-decapsulated packet is therefore delivered without its
+> secpath and is subject to input IPsec policy checks as a fresh receive
+> packet.
 
-outer qfq_dequeue()
-  qfq_peek_skb()                        <- returns P0, new checks pass
-  agg_dequeue(A, cl, len)               <- removes P0
-    qdisc_peek_len(inner QFQ)
-      qdisc_peek_dequeued()
-        inner qfq_dequeue()             <- takes P1, inner qlen 2 -> 1
-          agg_dequeue()
-            qdisc_peek_len(prio)
-              netem drops P2
-              qdisc_tree_reduce_backlog()
-                outer qfq_qlen_notify()
-                  list_del_init(&cl->alist)
-                  qfq_deactivate_agg(A) <- replaces q->in_serv_agg
-      returns the length of P1, not 0
-    list_move_tail(&cl->alist, &A->active)
+[Severity: Medium]
+Should this paragraph also cover egress to ingress redirect
+(TCA_INGRESS_REDIR)?
 
-The last step runs if cl->deficit is smaller than the length of P1, for
-example with lmax 1500 and two 1000 byte packets.
+The new block in net/sched/act_mirred.c:tcf_mirred_to_dev() tests only
+want_ingress && !at_ingress and does not look at is_redirect. For a redirect,
+the reinjected skb replaces the original packet.
 
-A is then neither in service nor in a group slot, but cl_is_active(cl) is
-true, so later enqueues never reschedule A and the class is starved.
+If an input or forward policy on the target path has a non-optional IPsec
+template, __xfrm_policy_check() now sees an empty secpath. In
+net/xfrm/xfrm_policy.c:xfrm_policy_ok(), start is set to -1, the loop does
+not run because sp->len is 0, and the packet is rejected.
 
-Deleting the class afterwards would go through:
+A decapsulated packet that used to pass because of its secpath would then be
+dropped, with no other copy delivered. Since this is tagged for stable, could
+the message describe the redirect case and its result?
 
-qfq_delete_class()
-  qdisc_purge_queue()
-    qfq_qlen_notify()
-      qfq_deactivate_class()
-        qfq_deactivate_agg(A)
-          qfq_slot_remove()
-            hlist_del(&agg->next)       <- A was already unlinked
+> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+> index 47aae21ea1cb1..b5b30b30d571c 100644
+> --- a/include/net/xfrm.h
+> +++ b/include/net/xfrm.h
+> @@ -1206,6 +1206,26 @@ secpath_reset(struct sk_buff *skb)
+>  #endif
+>  }
+>  
+> +static inline bool secpath_reset_release(struct sk_buff *skb)
+> +{
+> +	bool released = true;
+> +
+> +#ifdef CONFIG_XFRM
+> +	/*
+> +	 * Split a shared chunk first so deleting the secpath drops this
+> +	 * skb's xfrm_state references instead of leaving them in the chunk.
+> +	 * The guard keeps secpath_set() in its "reuse existing" branch, so
+> +	 * it cannot start a fresh secpath.  On split allocation failure the
+> +	 * active bit is still cleared and the references stay in the chunk.
+> +	 */
+> +	if (secpath_exists(skb) &&
+> +	    (skb->active_extensions & ~(1 << SKB_EXT_SEC_PATH)))
+> +		released = !!secpath_set(skb);
 
-qfq_reset_qdisc() reaches the same hlist_del() through
-qfq_deactivate_class(). Isn't this the same LIST_POISON2 fault that the
-commit message describes?
+[Severity: Medium]
+Does secpath_reset_release() need to take new xfrm_state references just
+to drop them again on the next line?
 
-The agg_dequeue() code predates this patch, but should the fix also
-revalidate q->in_serv_agg and cl around that peek?
+secpath_set() is called while SKB_EXT_SEC_PATH is still set in
+skb->active_extensions. When the chunk is shared, skb_ext_add() calls
+skb_ext_maybe_cow() with that mask, and skb_ext_copy_refs() in
+net/core/skbuff.c takes a reference on every state:
+
+	if (old_active & (1 << id)) {
+		unsigned int i;
+
+		for (i = 0; i < sp->len; i++)
+			xfrm_state_hold(sp->xvec[i]);
+	} else {
+
+secpath_reset() then reaches skb_ext_put_sp(), which calls
+xfrm_state_put() on the same states. That is 2 * sp->len atomic
+operations per packet with no net effect.
+
+In tcf_mirred_to_dev() the egress to ingress case always works on a
+fresh skb_clone(), so the chunk is always shared there and every packet
+with a secpath plus another active extension pays this cost. In struct
+xfrm_state, refcnt sits right next to the lock that xfrm_input() takes
+per packet, so CPUs handling the same SA would contend on it further.
+
+The helper also does not check the chunk refcount. An unshared skb in
+xfrmi_scrub_packet() with another active extension goes through
+secpath_set() and skb_ext_add() even though there is nothing to split,
+and a plain secpath_reset() would already release the references.
+
+This comes from reading the code, not from a benchmark.
+
+The else branch in skb_ext_copy_refs() already handles an inactive
+secpath by setting new_sp->len = 0 without touching the states. Could
+this be a small helper in net/core/skbuff.c that splits only when the
+chunk refcount is above 1, and passes skb_ext_maybe_cow() a mask with
+SKB_EXT_SEC_PATH already cleared?
+
+[Severity: High]
+Can secpath_reset_release() return true while the extension chunk still
+holds xfrm_state references?
+
+secpath_exists() tests only the active_extensions bit. __skb_ext_del() in
+net/core/skbuff.c clears that bit but keeps the slot when another extension
+is active and the chunk is shared:
+
+	if (refcount_read(&ext->refcnt) > 1)
+		return;
+
+	skb_ext_put_slot(ext, id);
+
+One sequence that seems to lead there:
+
+  - an IPsec packet arrives through a bridge port with br_netfilter active,
+    so SKB_EXT_BRIDGE_NF and SKB_EXT_SEC_PATH share one chunk
+  - a packet tap or an earlier mirror clones the decapsulated skb, so the
+    chunk refcount is above 1
+  - the packet is re-encapsulated, and the plain secpath_reset() in
+    net/xfrm/xfrm_output.c:xfrm_output() clears only the active bit
+  - at tc egress, mirred clones the skb and secpath_exists() is false
+
+The helper then does no split, secpath_reset() does nothing, and
+tcf_mirred_to_dev() queues the clone as clean. If the target device moves,
+that clone can become the last holder of the source netns xfrm_state
+references.
+
+The failure path of the helper leaves the same state behind, so a later call
+on that skb would also report success.
+
+This comes from reading the code, not from a reproducer.
+
+Should the check be whether the slot exists in the chunk, using
+__skb_ext_exist() on skb->extensions while active_extensions is non-zero?
+Alternatively, could the chunk be dropped or rebuilt at this boundary?
+
+> +#endif
+> +	secpath_reset(skb);
+> +	return released;
+> +}
+
+[ ... ]
+
+> diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+> index 657dbc86c31e2..d7e2de02032d8 100644
+> --- a/net/sched/act_mirred.c
+> +++ b/net/sched/act_mirred.c
+
+[ ... ]
+
+> @@ -299,8 +300,14 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+>  
+>  	/* All mirred/redirected skbs should clear previous ct info */
+>  	nf_reset_ct(skb_to_send);
+> -	if (want_ingress && !at_ingress) /* drop dst for egress -> ingress */
+> +	if (want_ingress && !at_ingress) {
+
+[Severity: High]
+Is the same use-after-free still reachable by an unprivileged user through
+ingress to ingress mirred?
+
+With this condition in tcf_mirred_to_dev(), an ingress to ingress skb keeps
+its secpath. It can still be queued when the target device has an RPS map:
+
+tcf_mirred_forward()
+  netif_receive_skb()
+    netif_receive_skb_internal()
+      enqueue_to_backlog(skb, cpu, &rflow->last_qtail)
+
+The commit message defers this path because rps_cpus is "an init-userns
+capability setup". Is that accurate? There is also a per-netns sysctl in
+net/core/sysctl_net_core.c:netns_core_table[]:
+
+	.procname	= "rps_default_mask",
+	.data		= &init_net,
+	.mode		= 0644,
+
+The owner of an unprivileged user and net namespace can write it.
+rx_queue_default_mask() in net/core/net-sysfs.c then applies it to the rx
+queues of devices created later in that netns, without the capable() check
+found in store_rps_map():
+
+	res = netdev_rx_queue_set_rps_mask(queue, rps_default_mask);
+
+So an unprivileged user could set rps_default_mask, create m0, attach
+TCA_INGRESS_MIRROR or TCA_INGRESS_REDIR at clsact ingress, and move m0 to
+another netns while the skb is queued.
+
+If this path is fixed here, note that in the dont_clone redirect case
+skb_to_send is the original skb. The new error branch would free it and then
+return TC_ACT_SHOT, so the caller would free it again.
+
+> +		/* drop dst and secpath for egress -> ingress */
+>  		skb_dst_drop(skb_to_send);
+> +		if (!secpath_reset_release(skb_to_send)) {
+
+[Severity: High]
+Can this strip the secpath from outbound ESP packets that have not been
+encrypted yet?
+
+On the xfrm offload path, including the software fallback with no offload
+device, net/xfrm/xfrm_output.c:xfrm_output_one() only writes the ESP header:
+
+	x->type_offload->encap(x, skb);
+
+Encryption is left to validate_xmit_xfrm(), but the tc egress hook runs
+before that:
+
+__dev_queue_xmit()
+  sch_handle_egress()        <- mirred runs here, payload is plaintext
+  validate_xmit_skb()
+    validate_xmit_xfrm()     <- encryption happens here
+
+Once the secpath is gone, the reinjected skb has an ESP header and a
+cleartext payload. It may be transmitted again, for example if the target
+device is a bridge port, the packet is routed onward, or a tc ingress rule
+redirects it to egress. In that case
+net/xfrm/xfrm_device.c:validate_xmit_xfrm() finds no offload state and
+returns the skb unencrypted:
+
+	if (!xo || (xo->flags & XFRM_XMIT))
+		return skb;
+
+Before this patch, the retained secpath led to esp_xmit(), which falls back
+to software encryption when x->xso.dev != skb->dev.
+
+This comes from reading the code, not from a reproducer.
+
+Should tcf_mirred_to_dev() separate receive secpaths from outbound ones with
+pending crypto (xfrm_offload(skb) set, XFRM_XMIT not set, direction not
+inbound), and drop or encrypt the latter?
+
+> +			kfree_skb_reason(skb_to_send, SKB_DROP_REASON_NOMEM);
+> +			goto err_cant_do;
+> +		}
+> +	}
+
+[ ... ]
+
+> diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
+> index 52c0dc28ea749..f99613dd2210f 100644
+> --- a/net/xfrm/xfrm_interface_core.c
+> +++ b/net/xfrm/xfrm_interface_core.c
+> @@ -304,7 +304,7 @@ static void xfrmi_scrub_packet(struct sk_buff *skb, bool xnet)
+>  		return;
+>  
+>  	ipvs_reset(skb);
+> -	secpath_reset(skb);
+> +	secpath_reset_release(skb);
+
+[Severity: High]
+What happens in xfrmi_scrub_packet() when secpath_reset_release() returns
+false?
+
+If the GFP_ATOMIC allocation in net/core/skbuff.c:skb_ext_maybe_cow() fails,
+the active bit is cleared but, as the new helper's comment says, "the
+references stay in the chunk". tcf_mirred_to_dev() drops the skb in that
+case, while here the result is ignored.
+
+The transmit side looks like the clearest case. A decapsulated skb with
+another active extension and a chunk shared with a tap is routed into an xfrm
+interface whose xi->net differs from dev_net(dev). If the split fails,
+xfrmi_xmit2() still continues into the other netns:
+
+	xfrmi_scrub_packet(skb, !net_eq(xi->net, dev_net(dev)));
+	skb_dst_set(skb, dst);
+	skb->dev = tdev;
+
+	err = dst_output(xi->net, skb_to_full_sk(skb), skb);
+
+The skb then still pins xfrm_state objects of the original netns. If a socket
+in the destination netns holds it past teardown of the original netns, can the
+final put reach xfrm6_tunnel_destroy() on freed per-net data?
+
+Could xfrmi_scrub_packet() return the failure so that xfrmi_xmit2() and
+xfrmi_rcv_cb() can drop the packet? xfrmi_xmit2() already has the
+tx_err_dst_release path, and xfrmi_rcv_cb() already returns -ENOMEM when
+metadata_dst_alloc() fails. Marking the helper __must_check would also help
+catch ignored results.
+
+>  	skb_orphan(skb);
+>  	skb->mark = 0;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_2E5E2B621ACC42565CE3B660BF47D5777505%40qq.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-FEVZ.v1.r0.20261223070124-1%40mojatatu.com
