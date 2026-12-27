@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798398949;
-	b=PxRgihsVu1KljYMUmwG4Q5q090T82WO3QXlV/HaN5vmis4hxGxGdDuMjhtFOxDD8Qqfh
-	 uYAryZGFitgvDL7VQGn7V2yHtaUZLRfkYWdIWvp4zVyjk++K/ktpu7WR6CxqKEqcEZHx3
-	 Fnk3gkkFZHRqaOuiejNcFBq16LsLPr8FVggkBx2a2uZJYOFWOWQADOnT+CqZ+sA517/ES
-	 jK0llgSx8mAqv2g5VkYvUQGkFQMMac6hF9fXV0RW+9KGo/Vioo8hIdAufz1FaGqCAD4WI
-	 KDkKQjsU7yLdWXRP+XH8Su5Maei1bNyUNK7IMiTzm34v8qlJL80AsaS+jT2h688u82Q==
+	t=1798400038;
+	b=0rpy5EElhxnIcJ0lkvwrNdS86Zhd4M8y4/kKuKHU3KmOw/pPTQJxt+93WimFS8T9Ks0D
+	 fHG4UgGuqHVj5aljD0tVv/HqQwRMq62CrhkNrmIJMpgwudyym8r3BweTpi5mEYy0NL2IR
+	 Fy+f+j59603SWqCcleLJ/fo9CJGOAo357dPu56/ZVqt4HAQuSMnnGh9uyKNFmGLNKhhPL
+	 NkXTrR2eZ1w1gB7/WBbYEyMFpuVixjRroLSdQupt7Ef3hYl23tmjzQehGdh/+r2Ddk+4P
+	 89RXHHdT7Bj+rLlAlvC1/pOw3zr0gjN30DZ/jLatXz909bumfVr/BWw4Fn2szeHt18Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798398949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798400038;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DxZiiZsQeBvbkE9WVWSZh9TUqPg+G0ezI1Udv4/jU9s=;
-	b=WGflaNYyBzUcwRdP2hJztP24x3e6AsyWcmkKGmAeCp7OzejQFUDJkb7v9QJ5iHqijJvI
-	 yXJ4DkZ54mYz+2BcD0nUspPbWOMFDvOsd52IKasi0r8bSyFfBszj2TxOMTqKhKAMqkLRv
-	 Q1yKQSoXywH6i8MQf4oo/+B7WLPO6T3Hh7tbp87n23uyUAt7+UeOoyHFt1Tg4IoPfAmPg
-	 5C/9N/RSRlauid3AInl2eLdor8hJp2SrOqRpyRxaW9QRPzsOJF34DAhsArzX7F2IxkXGJ
-	 UMFx7qX9CGzVsCNSVZpzciZY9foRWY78hsQJ3rsWz63JOgWP/b9FlOZbzHmeXcijW+Q==
+	bh=8c3b/rVoaKKnCPopD8U5Xm75BU874YC0u2CPQtxmckM=;
+	b=LtiaqHIa2Gq3PtxxADm33LHpiP2e3KkOPOWL6Rw5UtkFfUp1hAyQDfXshNmIKf5uIFWy
+	 lKnrNWFUOY6hwLpEN/oq3bjha+GxbT1BujDHrMkOvAqX3N1Rfo80OYz6gqlg+s4f4lXUR
+	 caWh9wjsjMymAkuBASNDavVEm9lu4YNVzuIdsHGWSbaNqBUUgH2/GXAGXD04l/VkdEzE8
+	 zoNPrGe9n68uxNdwu2ZgRKUbzP+zNFQYdY0CRsAZUg3mfhahkGc5mPs2zJ5VLXKkDtzt4
+	 PhWuEt2pkHWyCKWQe2O5rvkWA0/UnEgYDWFD/bLw0PzN36w2iwcl2IW3kFvQZo9rT3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8ZqrNRg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6ppMUnw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A999A606A31A;
-	Sun, 27 Dec 2026 19:15:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30C3606A320;
+	Sun, 27 Dec 2026 19:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8ZqrNRg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BC61F000D9;
-	Sun, 27 Dec 2026 19:15:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6ppMUnw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8861F000D9;
+	Sun, 27 Dec 2026 19:33:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798398949;
-	bh=DxZiiZsQeBvbkE9WVWSZh9TUqPg+G0ezI1Udv4/jU9s=;
+	s=k20260515; t=1798400038;
+	bh=8c3b/rVoaKKnCPopD8U5Xm75BU874YC0u2CPQtxmckM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=V8ZqrNRgY3NvUYcKG/KPI21o/wMhxFW53e2EDPIcgmRPUuv7Y8a8IGwbq66Riu5Kt
-	 51CCxzsqczMipk/cnnoU4jRkf7BCk8LPDBmtEybw8mUs7TaJStgKdA6sdldmdycurJ
-	 3zH5Ptolj2WHGBb+QILRQb8G+s6kSQNfsTo2134nAhKJMHCr6+BtWt6P/jMBxtlHjU
-	 6vpzPaY9cjkt5rpvTWiziR1I7glHvC0qjpC2aRLiDa74ASM0iNCEV05B8RZT8NN1tF
-	 cIlsd75oDIwRSXQofm449SWJc8w6h7KYdlDzQ6SeRbTQdWj8auPDbUgKZ6lRnc2ceS
-	 8iNheubgClgcA==
-Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
- virtio_net_hdr_tnl_to_skb()
+	b=H6ppMUnw9mXQb1pM48ijqYIspQTS4ZYu86H1xfTyTfAfuPlzjg1ACQeIbpa7oX3Rt
+	 h8lLU21XEOc/YX7hI2KpyzRRqwlom53mevXN3vmIi2j7McrmoKV2F50V8SKphwiMt6
+	 D2DpyGIkw8sTFQQjI8eISViilthFEcNcTz6XbsXsqygObudQVdF28sKHjAZNpcTD5g
+	 tEi9iv9okM6d2TKQ6SVwS6VOTWRnHe5bGD0ijoYw2q/MkOdvD5edwW1GaPNS4xYZ9N
+	 S+hjADAWh3Hhj0K/0e6IY+Is9JpIfYWU5ws9aVIB5aQLYboCMesCI6UbLMQMGgGiZv
+	 D8cBb21qvb0yQ==
+Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
+ label changes
 From: netdev-bot+sashiko@kernel.org
-To: xmei5@asu.edu
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- xuanzhuo@linux.alibaba.com, netdev@vger.kernel.org,
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
- co+f9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org, kuba@kernel.org
-Date: Sun, 27 Dec 2026 19:15:48 +0000
-Message-ID: <179839894824.179043.7200011403570772270@kernel.org>
-In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
-References: <20261223190548.3010183-1-xmei5@asu.edu>
-X-sashiko-severity: Medium
+To: bestswngs@gmail.com
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, co+b3e1928dd33a1bd6@bugs.sh, xmei5@asu.edu,
+ stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 19:33:57 +0000
+Message-ID: <179840003731.179043.10983153048550509504@kernel.org>
+In-Reply-To: <20261223191903.2113888-3-bestswngs@gmail.com>
+References: <20261223191903.2113888-3-bestswngs@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0 (2)
+Critical: 0 · High: 2 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,198 +76,256 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch makes virtio_net_hdr_tnl_to_skb() read csum_start of
-  a UDP tunnel GSO header as little endian regardless of the device…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  virtio_net_hdr_tnl_to_skb() (include/linux/virtio_net.h:526-533) sets…
-- [Medium] This problem wasn't introduced by this patch, but the outer
-  transport offset check in virtio_net_hdr_tnl_to_skb()…
-- [Low] This problem wasn't introduced by this patch, but the selftest
-  helper build_virtio_net_hdr_v1_hash_tunnel()…
-- [Low] This problem wasn't introduced by this patch, but the error path
-  of tun_vnet_hdr_tnl_from_skb() (drivers/net/tun_vnet.h:251-261)…
+- [High] The patch rejects encapsulated GSO skbs in skb_mpls_pop() and
+  mpls_forward() because "simultaneous tunnel and MPLS GSO is…
+- [High] The new skb->encapsulation && skb_is_gso(skb) check also matches
+  ordinary, non-tunnelled MPLS GSO skbs, so valid packets are dropped.
+- [Medium] The patch claims to "keep transport offsets valid", but
+  skb_mpls_push(), skb_mpls_pop() and mpls_forward() set a stale…
+- [Medium] The patch moves a stale transport_header up to network_header
+  without ensuring that a TCP header is linear there.
 
 --
 
-net: virtio: fix out-of-bounds read in virtio_net_hdr_tnl_to_skb()
+net: mpls: keep transport offsets valid across label changes
 
-This commit makes virtio_net_hdr_tnl_to_skb() always read csum_start of a UDP
-tunnel GSO header as little endian, matching the later call to
-__virtio_net_hdr_to_skb(). Before this, a non-little-endian tun device could
-pass the offset checks with an unbounded inner_nh, leading to an
-out-of-bounds read of the inner IP header.
+This commit moves a transport_header that sits at or before the network
+header along with network_header in skb_mpls_push(), skb_mpls_pop() and
+mpls_forward(). It also refreshes mac_len in skb_mpls_pop() and rejects
+encapsulated GSO skbs in skb_mpls_pop() and mpls_forward().
 
-> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-> index fc9667176f23c..3135dae031a4d 100644
-> --- a/include/linux/virtio_net.h
-> +++ b/include/linux/virtio_net.h
-> @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
->  	inner_l3min = virtio_l3min(inner_isv6);
->  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 5562950060c80..82f861f064cb2 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
 
-[Severity: Medium]
-This is a pre-existing issue, but should outer_l3min in
-virtio_net_hdr_tnl_to_skb() include ETH_HLEN when has_eth is false?
+[ ... ]
 
-tun_get_user() in drivers/net/tun.c passes has_eth = false for IFF_TUN:
-
-	bool has_eth = (flags & TUN_TYPE_MASK) == IFF_TAP;
-
-Those frames start at the L3 header, so outer_th is 20 for IPv4 without
-options and 40 for IPv6 without extension headers. The minimum computed here
-is 34 or 54, so this check returns -EINVAL:
-
-	if (outer_th < outer_l3min ||
-
-Using a larger outer_th doesn't help, because virtio_net_tnl_offsets_ok()
-requires it to equal the real transport offset.
-
-Does this mean UDP tunnel GSO frames with a normal outer IP header are always
-rejected when written to an IFF_TUN device?
-
+> @@ -7162,6 +7167,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+>  	if (unlikely(!eth_p_mpls(skb->protocol)))
+>  		return 0;
 >  
-> -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
-> +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
-
-[Severity: Medium]
-This closes the out-of-bounds read, but do the callers still read csum_start
-in a different byte order?
-
-The commit message gives the byte order disagreement as the root cause and
-says:
-
-    Little endian is the only consistent reading here.
-
-tun_get_user() calls __tun_vnet_hdr_get() before the tunnel parser runs, and
-that helper uses the device byte order for every gso_type:
-
-drivers/net/tun_vnet.h:__tun_vnet_hdr_get() {
-	...
-	hdr_len = tun_vnet16_to_cpu(flags, hdr->hdr_len);
-
-	if (hdr->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) {
-		hdr_len = max(tun_vnet16_to_cpu(flags, hdr->csum_start) + tun_vnet16_to_cpu(flags, hdr->csum_offset) + 2, hdr_len);
-	...
-	if (hdr_len > iov_iter_count(from))
-		return -EINVAL;
-	...
-}
-
-Take a tun fd with a vnet header size of at least TUN_VNET_TNL_SIZE and
-TUNSETVNETBE set, or a big-endian host without TUNSETVNETLE. A little-endian
-tunnel header with csum_start = 100 and csum_offset = 16 is read here as
-25600 and 4096, so hdr_len becomes at least 29698.
-
-Smaller frames then fail with -EINVAL. Larger ones continue with the wrong
-hdr_len, which tun_get_user() uses for its linear and copylen sizing.
-
-Writing the fields as big endian satisfies __tun_vnet_hdr_get(), but
-virtio_net_hdr_tnl_to_skb() then misreads them.
-
-vhost_net_build_xdp() in drivers/vhost/net.c has the same pattern:
-
-	if ((gso->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) &&
-	    vhost16_to_cpu(vq, gso->csum_start) +
-	    vhost16_to_cpu(vq, gso->csum_offset) + 2 >
-	    vhost16_to_cpu(vq, gso->hdr_len)) {
-
-Could these helpers decode the fields as little endian when gso_type carries
-a UDP tunnel bit, or could tunnel GSO be refused on non-little-endian
-devices? If not, could the commit message say that only the out-of-bounds
-read is addressed?
-
->  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
->  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but does the selftest helper
-build_virtio_net_hdr_v1_hash_tunnel() need cpu_to_le16() conversions to match
-these reads?
-
-In tools/testing/selftests/net/tuntap_helpers.h it uses host-endian
-assignments:
-
-	vh_tunnel->outer_th_offset = eth_hlen + outer_iphlen;
-	...
-	vh->csum_start = vh_tunnel->inner_nh_offset + inner_iphlen;
-	vh->csum_offset = __builtin_offsetof(struct udphdr, check);
-	...
-	vh->hdr_len = hdr_len;
-	vh->gso_size = gso_size;
-
-On a big-endian host, an outer_th_offset of 34 is read back here as 8704 and
-the header is rejected.
-
-There also doesn't appear to be a net selftest using TUNSETVNETBE or
-TUNSETVNETLE. Could one be added to cover the configuration fixed here?
-
->  	if (outer_th < outer_l3min ||
+> +	/* Networking stack does not allow simultaneous Tunnel and MPLS GSO. */
+> +	if (unlikely(skb->encapsulation && skb_is_gso(skb)))
+> +		return -EINVAL;
+> +
 
 [Severity: High]
-This is a pre-existing issue, but can virtio_net_hdr_tnl_to_skb() leave a
-tunnel gso_type on an skb that isn't GSO?
+Can this check in skb_mpls_pop() also match plain MPLS GSO skbs that were
+never tunnelled, and drop valid packets?
 
-When gso_size is at least the inner payload length,
-__virtio_net_hdr_to_skb() in include/linux/virtio_net.h returns 0 without
-setting gso_size or gso_type:
+The GSO unwind helper sets the encapsulation bit unconditionally:
 
-	/* Too small packets are not really GSO ones. */
-	if (skb->len - nh_off > gso_size) {
-		shinfo->gso_size = gso_size;
-		shinfo->gso_type = gso_type;
+include/net/gso.h:skb_gso_error_unwind() {
+	skb->protocol = protocol;
+	skb->encapsulation = 1;
+    ...
+}
 
-virtio_net_hdr_tnl_to_skb() then sets the tunnel bit without checking
-gso_size:
+and mpls_gso_segment() calls it for a successful NULL return as well as for
+errors:
 
-		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL_CSUM;
-	} else {
-		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL;
-	}
+net/mpls/mpls_gso.c:mpls_gso_segment() {
+    ...
+	segs = skb_mac_gso_segment(skb, mpls_features);
+	if (IS_ERR_OR_NULL(segs)) {
+		skb_gso_error_unwind(skb, mpls_protocol, mpls_hlen, mac_offset,
+				     mac_len);
+    ...
+}
 
-If that skb is forwarded, for example over a bridge, to a tun device using
-IFF_VNET_HDR without NETIF_F_GSO_UDP_TUNNEL, netif_needs_gso() is false
-because skb_is_gso() only tests gso_size. The stale bit is kept and the
-following path is reached:
+tcp_gso_segment() returns NULL when it only has to validate an SKB_GSO_DODGY
+skb that the device can otherwise handle. For a TCP GSO skb from tap or
+virtio_net that gets a label pushed and is sent out a veth or netkit device,
+the sequence looks like this:
 
-tun_put_user()
-  tun_vnet_hdr_tnl_from_skb()
-    virtio_net_hdr_tnl_from_skb()
-      if (!tnl_hdr_negotiated)
-              return -EINVAL;
-    WARN_ON_ONCE(1);
+validate_xmit_skb()
+  __skb_gso_segment()
+    mpls_gso_segment()
+      tcp_gso_segment() returns NULL
+      skb_gso_error_unwind() sets skb->encapsulation = 1
+  the original skb is transmitted, still MPLS and still GSO
 
-Can a guest or a local tun user trigger this host warning, and lose the
-packet, with a crafted tunnel GSO header? This comes from reading the code,
-not from running a reproducer.
+peer device:
+  tcf_mpls_act()
+    skb_mpls_pop() returns -EINVAL
+  the action returns TC_ACT_SHOT
 
-If the destination does have the tunnel feature, the emitted header has a
-tunnel type with no inner GSO type, which virtio_net_hdr_tnl_to_skb() rejects
-on the receiving side.
+Before this patch, skb_mpls_pop() accepted these skbs. The OVS pop_mpls()
+path reaches the same check, and mpls_forward() has the same condition.
 
-Would it make sense to set the tunnel bits only when gso_size was set?
+Would it be better to test the tunnel gso_type bits here, or to have
+skb_gso_error_unwind() restore the original encapsulation value?
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but should the error path of
-tun_vnet_hdr_tnl_from_skb() in drivers/net/tun_vnet.h also treat these
-headers as little endian?
+>  	err = skb_ensure_writable(skb, mac_len + MPLS_HLEN);
+>  	if (unlikely(err))
+>  		return err;
+> @@ -7173,6 +7182,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+>  	__skb_pull(skb, MPLS_HLEN);
+>  	skb_reset_mac_header(skb);
+>  	skb_set_network_header(skb, mac_len);
+> +	if (skb_transport_header_was_set(skb) &&
+> +	    skb->transport_header <= skb->network_header)
+> +		skb->transport_header = skb->network_header;
 
-For tunnel GSO skbs, virtio_net_hdr_tnl_from_skb() writes the base header as
-little endian:
+[Severity: Medium]
+The subject says this keeps transport offsets valid, but is the result a
+valid L4 offset?
 
-	ret = virtio_net_hdr_from_skb(skb, hdr, true, false, vlan_hlen);
+After this assignment in skb_mpls_pop(), transport_header points at the next
+label or at the IP header. The same assignment in skb_mpls_push() and
+mpls_forward() also leaves it on a label or an IP header.
 
-If that call fails because of an unsupported inner GSO type, the error path
-decodes the fields in device byte order:
+This stops the unsigned underflow, but for a non-encapsulated GSO skb with a
+stale transport_header, the two consumers named in the commit message still
+seem to compute wrong lengths.
 
-	int hdr_len = tun_vnet16_to_cpu(flags, hdr->hdr_len);
-	...
-		   tun_vnet16_to_cpu(flags, hdr->gso_size),
+In net/core/gso.c, skb_gso_network_seglen() now counts zero bytes of L3
+header:
 
-On a non-little-endian tun device, wouldn't the netdev_err() values and the
-hex dump length be wrong? The dump length is still capped by
-min(hdr_len, 64).
+	unsigned int hdr_len = skb_transport_header(skb) -
+			       skb_network_header(skb);
+
+	return hdr_len + skb_gso_transport_seglen(skb);
+
+so when mpls_forward() calls mpls_pkt_too_big() on a GSO skb larger than the
+mtu, the segment size is underestimated by the length of the IP header.
+
+In net/core/dev.c, qdisc_pkt_len_segs_init() only rejects a negative offset
+for TCP GSO:
+
+	if ((int)hdr_len < 0 ||
+	    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
+		return SKB_DROP_REASON_SKB_BAD_GSO;
+
+	th = (const struct tcphdr *)(skb->data + hdr_len);
+	tlen = __tcp_hdrlen(th);
+
+With transport_header on an IPv4 header, doff is taken from the first octet
+of the source address. A 10.x source gives a length of 0 and a drop, while a
+192.x source gives a 48 byte TCP header. skb_gso_transport_seglen() reads
+doff from the same place through tcp_hdrlen().
+
+Should the real L4 offset be recovered for these skbs, or could the commit
+message at least describe this limitation?
+
+> +	skb_reset_mac_len(skb);
+>  
+>  	if (ethernet && mac_len >= ETH_HLEN) {
+>  		struct ethhdr *hdr;
+> diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
+> index e2e5da8d757b8..7ea37016a3e11 100644
+> --- a/net/mpls/af_mpls.c
+> +++ b/net/mpls/af_mpls.c
+> @@ -400,6 +400,9 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
+>  	if (skb->pkt_type != PACKET_HOST)
+>  		goto err;
+>  
+> +	if (unlikely(skb->encapsulation && skb_is_gso(skb)))
+> +		goto err;
+> +
+
+[Severity: High]
+Does mpls_xmit() in net/mpls/mpls_iptunnel.c need handling for encapsulated
+GSO skbs as well?
+
+It is the lwtunnel MPLS push path. It has no check for
+skb->encapsulation && skb_is_gso(skb), and it overwrites the inner metadata
+that the tunnel set up:
+
+net/mpls/mpls_iptunnel.c:mpls_xmit() {
+    ...
+	skb_set_inner_protocol(skb, skb->protocol);
+	skb_reset_inner_network_header(skb);
+
+	skb_push(skb, new_header_size);
+    ...
+}
+
+If the route to a VXLAN remote uses encap mpls, a TCP GSO skb gets there
+through:
+
+iptunnel_handle_offloads() sets skb->encapsulation = 1
+ip_finish_output2()
+  lwtunnel_xmit()
+    mpls_xmit()
+
+When the output device's mpls_features lack UDP tunnel GSO, as on veth,
+netkit or mlx5, software segmentation then runs:
+
+mpls_gso_segment()
+  inet_gso_segment()
+    skb_udp_tunnel_segment()
+      __skb_udp_tunnel_segment()
+
+That last function pulls to the inner mac header and does:
+
+	skb->mac_len = skb_inner_network_offset(skb);
+
+inner_network_header now refers to the outer IP header, so for VXLAN over
+IPv4 the offset is -36, which is stored in the u16 mac_len as 65500.
+skb_mac_gso_segment() then uses that as its pull depth, segmentation returns
+-EINVAL for skbs shorter than that, and validate_xmit_skb() drops the packet.
+
+mpls_xmit() isn't touched by this patch, but commit 48d2ab609b6b from the
+Fixes: tags is the one that added these assignments there. The commit message
+doesn't mention this path.
+
+The segmentation failure was only confirmed for UDP tunnels. ipip skbs, for
+example from ipip_tunnel_xmit(), don't use the overwritten fields in the same
+way and may still segment correctly, so a plain rejection in mpls_xmit()
+could regress them.
+
+Would segmenting before the label push be an option here?
+
+>  	if ((skb = skb_share_check(skb, GFP_ATOMIC)) == NULL)
+>  		goto err;
+>  
+> @@ -425,6 +428,9 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
+>  	/* Pop the label */
+>  	skb_pull(skb, sizeof(*hdr));
+>  	skb_reset_network_header(skb);
+> +	if (skb_transport_header_was_set(skb) &&
+> +	    skb->transport_header <= skb->network_header)
+> +		skb->transport_header = skb->network_header;
+
+[Severity: Medium]
+Can moving transport_header forward here in mpls_forward() cause a read past
+the linear data?
+
+Only the 4 byte label has been pulled at this point. For a non-encapsulated
+TCP GSO skb with skb->len > mtu, the MTU check that follows reads doff at
+transport_header + 12 without a length check:
+
+mpls_pkt_too_big()
+  skb_gso_validate_network_len()
+    skb_gso_network_seglen()
+      skb_gso_transport_seglen()
+        thlen = tcp_hdrlen(skb);
+
+As an example, take a tap user sending an MPLS frame larger than a page with
+a virtio_net_hdr using gso_type TCPV4, NEEDS_CSUM, hdr_len 40 and
+csum_start 20. That guarantees 40 linear bytes, and the label stack starts at
+offset 14.
+
+If act_mpls pops three labels and mpls_forward() pops a fourth,
+network_header is at offset 30. skb_mpls_pop() only ensures
+mac_len + MPLS_HLEN bytes for each pop, so nothing extends the linear area
+along the way.
+
+Before the patch, transport_header stayed at offset 20 and doff was read at
+offset 32, inside the linear area. With the patch, transport_header becomes 30
+and doff is read at offset 42, in uninitialized skb head memory. The value
+then feeds the MTU decision.
+
+Should this path make sure the TCP header is linear, for example with
+pskb_may_pull(), before mpls_pkt_too_big() is called?
+
+>  
+>  	skb_orphan(skb);
+>  
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223190548.3010183-1-xmei5%40asu.edu
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223191903.2113888-3-bestswngs%40gmail.com
