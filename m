@@ -1,60 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408970;
-	b=b7KJYVOFJ00rXA+Nw8x7nlVPGvFjmWvj3fCruCzaUXjquaNX2+T/DjkoAipRvT8Vi1hj
-	 7QzYnegLoxmK6wik5FJV3Ewrvxu1sZIrwIn+g7TYR4cVlG1LITmBLmElo/7lSH3gvVP7s
-	 JucBFGpsnZ2mbB6VWTZ2Nfb3VrIKGZxe/NKguKh+ClplC3MsYFZW+AmaLvYp4VidXNJHV
-	 sqBcSPOqo71iMtXr9fmgBXhJoShCaw6dNKHI5de1KzXCBz6ITFRzsO71PijvUSvAJD52m
-	 8uGAaelEp+wWCrk1idYma37uXBQ8EGqoybO25B3neiTA+HrYSOAR9W/V14kJ5Mv9RJg==
+	t=1798410393;
+	b=WYqFh69DC0G5NNAA5B2lVuP2JaWKIggZ9zRe/xwBBs7foM4yHRo67llS37aZw42UZ0qc
+	 T+LW6pFiByQIAf44ZWT+UGmZh9BhNZB16Re/A67o7dQEjvNqKc/eQ4N9raSFNmHgcYzNb
+	 496O1/DHRjgQvQBWHX9ueiB5ESbmIGt5vBu0gy0bFwOybyZRXPPafF8KcwjROWwwRzdL4
+	 RuWRVEBPy2pO2Nb8L0PMzlpn6vQYgaUOEBcOkm5cljsF6Jj/nZP9odB3exxfrfPffSbvh
+	 C/7F4K8vV3gdXQYWWYzeFLi2TYi7I8B5vRsOoLGX98whEzo9a/AT0fuIXKUgtiy3/kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408970;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0BFPXjQQk8E4les1G4+mrG+e2Ab+dWnOwVvHXv1K5gQ=;
-	b=jRpGCPSx6sC1mz204U6UV9mlT6qLTzAvdu3lJKp6WT22v9fjQ2P8aSZLdcqWMDMysUUg
-	 Nc/Eh9twkJxgZKEzk9XI6cXygJ8etD7SXUPIFlwXDrvZfBXDurMXC672HV2IamVPAmbcA
-	 I5onhLdvV8d6JWCob5SPGPtuf6YQkgT2rno/2Shjyu03pX1E1Bk/1oscS6Go7yCTK8P7Z
-	 TqyrfsrXZslk5kD6jHlNG0WYgCZPgkIQsao47ao4BT+0K43hnKGE56/2a93FeQXwpb0G4
-	 p5PKRSRj4XUofTNdas6cJVqKs5YEqoNRwBOm4TnuVyG1otliKYPa17xT0ICw984aOEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410393;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=PuT30I2fIccr/k3XS7DXsZiuEHvCEL6WKrKP1CoEVcI=;
+	b=5IYQuGn65Z6es30cg0cAa0qc2mbuao4nT0Z8YCz+9p6DJ5KyFqC6MbYGUYnNmRN0MA3b
+	 MwbkWHvY4KV88o8GxX5I3TLijAR2E4zaxSE8KpA9EFh7x0dLD+8V92Ky5DIZX34p++PiV
+	 xU72H6OS0t4oKUV1P2Z5sp6T7eB2aQt5ZrwghK5IylNgJtQiIN1u1aWK/HQjFq9Ll35hQ
+	 FdCNxNcb8y2PolPVyPU0+1m6VcGRXhVXkpOSFsK7inlA5iPkZbXKWnLNUKwQiVXg/Bqmu
+	 CFFERQVFdcztI6zOWVqAYl65Iwo2mZ7xxzaXwnCq52/cMV0LAJO9Qvj6biKA92g8UJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqpWdNJM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNGp0bav;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F01606A31F;
-	Sun, 27 Dec 2026 22:02:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F48F606A31F;
+	Sun, 27 Dec 2026 22:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqpWdNJM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424761F000D9;
-	Sun, 27 Dec 2026 22:02:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNGp0bav
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 263501F000D9;
+	Sun, 27 Dec 2026 22:26:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798408970;
-	bh=0BFPXjQQk8E4les1G4+mrG+e2Ab+dWnOwVvHXv1K5gQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UqpWdNJMaVmzpxWLp9OwaA4FK3MXVy5v8MKzTBKKVmEqi6ne7i9dZH4f1/D2VqKu6
-	 ETFAlawKEvrQaxFOWhQVcZ6xIZslgJz7rko6wSNT/dspHaNioYPo5yFz0/k4xAqdpM
-	 CDRQoxyzCUZ+y/HmFQOBt6V5LNv5464pGfTQBpm8PwVKfJ2E5/oXOFWhuNIFVycSac
-	 5KkakTKFXRBS0iGtql7uUDqqdH0J/71bz3My025YNtQyxmUiF/i+ut58AlUDCtulCd
-	 jh3ScY6fAXBvRg/ZovMhao7BADL0+YpORvK+j89c6tly9cJ37Po0TJdB4tGvgv62wb
-	 iDqFRDM5UQ8Ng==
-Subject: Re: [PATCH net] net: lwtunnel: bound the headroom on input
-From: netdev-bot+sashiko@kernel.org
-To: eritque-arcus@ikuyo.dev
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com,
- andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
- david.lebrun@uclouvain.be, carges@cloudflare.com, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Sun, 27 Dec 2026 22:02:48 +0000
-Message-ID: <179840896882.179043.6476881880377811301@kernel.org>
-In-Reply-To: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
-References: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798410393;
+	bh=PuT30I2fIccr/k3XS7DXsZiuEHvCEL6WKrKP1CoEVcI=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=YNGp0bavQAMMSTqD/q4C340VHMvCid20jmDTYJBBrFrI+RiJiTYJx3sl0iLC0u6jj
+	 2M1IVMhvGUjUty3rP/N4ErrEXjwg8Si3m+0M99Gzl8FTT7HwqDc6JoWeltP0TjFWOO
+	 8tthO2tcjqoIINPU2bNjClckPRlz/AM9wd4rWhcnLZEjJNhvjguagsFV27nraVZQ3X
+	 eSrOiJ5AkiUL21hjyW7QNTFaof6Lb3fK12SPIramBkJv1iT+SFu4lfD2CxgEGMo6Q/
+	 NuoGXOmJFXpbHE5K6Tw2Ihkcao/oXBt53WrFeCllFDwC1deu0/FcgOcnwaJkdOvmni
+	 WxRcyry5khICA==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,111 +48,47 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 27 Dec 2026 23:26:24 +0100
+Message-Id: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
+Cc: <driver-core@lists.linux.dev>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-spi@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>, <nvdimm@lists.linux.dev>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <netdev@vger.kernel.org>, <xen-devel@lists.xenproject.org>,
+ <iommu@lists.linux.dev>
+To: <gregkh@linuxfoundation.org>, <rafael@kernel.org>, <johan@kernel.org>,
+ <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+ <broonie@kernel.org>, <geert+renesas@glider.be>, <linusw@kernel.org>,
+ <brgl@kernel.org>, <vishal.l.verma@intel.com>, <dave.jiang@intel.com>,
+ <alison.schofield@intel.com>, <iweiny@kernel.org>, <mst@redhat.com>,
+ <jasowangio@gmail.com>, <eperezma@redhat.com>,
+ <xuanzhuo@linux.alibaba.com>, <jgross@suse.com>, <sstabellini@kernel.org>,
+ <oleksandr_tyshchenko@epam.com>, <baohua@kernel.org>,
+ <xiaqinxin@huawei.com>, <m.szyprowski@samsung.com>, <robin.murphy@arm.com>,
+ <u.kleine-koenig@baylibre.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+References: <20261220231616.2142382-1-dakr@kernel.org>
+In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
+>   driver core: fix allow_driver_override in the workaround comment
+>   docs: driver-model: document driver_override restrictions
+>   nvdimm: ramdax: Allow untainted use of driver_override
+>   gpio: aggregator: Allow untainted use of driver_override
+>   bus: simple-pm-bus: Allow untainted use of driver_override
+>   vdpa: Allow untainted use of driver_override
+>   xen/pciback: Allow untainted use of driver_override
+>   dma-mapping: benchmark: Allow untainted use of driver_override
+>   driver core: Add device_driver_override_excludes()
+>   spi: Fix driver matching for devices created via new_device
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+I'd like to include this in a -fixes PR to Linus before -rc1, please let me=
+ know
+if there are any concerns.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new headroom check in lwtunnel_input()
-  (net/core/lwtunnel.c:448) runs once, before ops->input().
-
---
-
-net: lwtunnel: bound the headroom on input
-
-This commit adds a headroom check on entry to lwtunnel_input(), so that
-packets passing through several SRv6 behaviors cannot accumulate enough
-stripped headers to wrap the 16-bit skb header offsets. Packets whose headroom
-exceeds SKB_MAX_RX_HEADROOM are dropped with SKB_DROP_REASON_SKB_RX_HEADROOM.
-
-> diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
-> index f2f4d1ace0e9c..7936167282dc3 100644
-> --- a/net/core/lwtunnel.c
-> +++ b/net/core/lwtunnel.c
-> @@ -445,6 +445,11 @@ int lwtunnel_input(struct sk_buff *skb)
->  		goto drop;
->  	}
->  
-> +	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_SKB_RX_HEADROOM);
-> +		return -EINVAL;
-> +	}
-
-[Severity: High]
-Can the header offsets still wrap when the behavior is End.BPF?
-
-This check in lwtunnel_input() runs once, before ops->input(), so it relies on
-a single pass stripping less than about 32 KiB. The changelog gives that bound
-for "a built-in behavior", but SEG6_LOCAL_ACTION_END_BPF takes the same path
-and does not appear to satisfy it.
-
-An End.BPF program can call bpf_lwt_seg6_action() with
-SEG6_LOCAL_ACTION_END_DT6 more than once in the same run, and the helper does
-not look at skb_headroom():
-
-net/core/filter.c:bpf_lwt_seg6_action() {
-    ...
-	case SEG6_LOCAL_ACTION_END_DT6:
-		if (!seg6_bpf_has_valid_srh(skb))
-			return -EBADMSG;
-    ...
-		__skb_pull(skb, hdroff);
-		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
-		skb_reset_network_header(skb);
-		skb_reset_transport_header(skb);
-    ...
-		bpf_update_srh_state(skb);
-    ...
-}
-
-With the extension header limit, hdroff can be up to 40 + 12 * 2048 = 24616
-bytes. bpf_update_srh_state() then marks the SRH of the exposed inner packet
-as valid, so the next END_DT6 call is accepted if the inner packet also
-carries a valid SRH.
-
-Starting from the largest headroom this check permits:
-
-    32767 + 24616 = 57383    after the first call
-    57383 + 24616 = 81999    after the second call, above 65535
-
-Three calls would also get there from a small initial headroom on a packet
-close to 64 KiB.
-
-After the program returns, input_action_end_bpf() in net/ipv6/seg6_local.c
-calls dst_input() without checking the headroom. If the route is an ordinary
-forwarding route, lwtunnel_input() is not entered again and the new check
-never sees the packet.
-
-The wrapped network_header could then reach neigh_resolve_output() or
-neigh_connected_output() in net/core/neighbour.c, when the cached hardware
-header path is not taken:
-
-	__skb_pull(skb, skb_network_offset(skb));
-
-Wouldn't the negative offset be converted to unsigned int here and move
-skb->data far outside the buffer?
-
-This needs a BPF_PROG_TYPE_LWT_SEG6LOCAL program that repeats END_DT6, which
-an administrator has to install, so it is not the unprivileged user namespace
-case from the changelog. On a router running such a program, the packet could
-come from a remote sender.
-
-Could the END_DT6 case return an error before __skb_pull() when
-skb_headroom(skb) is already above SKB_MAX_RX_HEADROOM, or when
-skb_headroom(skb) + hdroff would exceed the chosen limit?
-
-> +
->  	dst = skb_dst(skb);
->  	if (!dst) {
->  		ret = -EINVAL;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223225613.1998114-1-eritque-arcus%40ikuyo.dev
+Thanks,
+Danilo
