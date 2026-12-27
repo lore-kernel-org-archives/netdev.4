@@ -1,87 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798378219;
-	b=cMMb3yVEJRxAs9Y2TcJLmm72lq9aOoJfTeWWTr3Kpt1gFqsKfwfj/fore1/9hKYs/6i1
-	 xKfUEs91OqKM2ErKdVOEw4HkY7GLt8vkZo6ugNxL2HkqWLvqI0BH7uHqGTa/J2y2C0sG+
-	 lzq7Exs+rSePW/TDPRz0AC5zK+gr/WlQhnSb13X3qUOqTjT39+13cFxuPio9G1IYrlBJW
-	 7iSPj2BHmhuHaztb0rmozF7Iur0L9q18IZLCMIEsq5PxzV/rvBpL4rGKB7r2Q4JcZmXl+
-	 mYrItIuCk1ljKWH5GZv8lKp9xPHj1/LvF2cLhileKOY93xbAVfylDtPxRqjZtWOQv6Q==
+	t=1798378238;
+	b=VqYtiVq1DTZugKh1/HfpgpOpu7SsA/o/Z6rK1P9Tl3wR5Cu+/1N/IfJlFJlc+cA6EMxj
+	 1w9riPuyIpr8YHXWJK5aV6oL8dEwmPEztP+efp6iRJUyNHfiYKZbrd19P5LF36rdAsZlR
+	 qbMHuRyCgzBPZUT7VQdv41XfZf3hjgdvQ9ZE02FA13WCzQqoeO0x/0w8m2vAGZRszJIt7
+	 +BFV6+KIPVN8ivXvvptKgyIdfII776ew5q+fum8jKTEwcZ9EfmENzW/Hmt5/7pkZe/fgY
+	 uE4hWV+Z7L0gVgOgRlyFsY84zL7EUmYIpFcpPQqGx5FOmWE+WqlBcabDDUhx3wBK3tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ED+87ysPKoi2gYJRvJUko5E8OItDNRK1vW1jdMTsivQ=;
-	b=lNQA86A2waUM3Eb0sZlW341yAS3ZmNVmokpZkQyo4Cu9S7TvCAAyN/DHIZrCOFr21qni
-	 s10FIwPz1eq0ur+sCUdez10lbp/7eSdIt1qsbNu+HcY6C5FrlUGBPsiwwkn+GcHI9tv0W
-	 IQUEpEgwwYS4o9FFjQA2K2vO1ygNA/sK+AhnKl2U6BcVaWEYrH1mNhXghkfCAazmaRwKA
-	 aSuY75jRNDbPLD4mfDM5n5ovPOlQ/QOr/MswcI9Hej8QB9AyQISqCdeXfEfg92W6w/mTF
-	 pZc/vRAwq3gqgajHGgx0RbPdQiPXzdsvhMsDgGRlLfizRM/Hs3kNcvv1JhPla1ZHlAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378238;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9X1yeSRUJ+BLN0cJiEtRhSw4X7OYTiSl1QNArgFLU0s=;
+	b=xxVxwnL4jDuYbPezuVscBEHWx5MGIDREIrHxvflJVzFS3FzAwIHBDf8KHfOTDNS3qcGG
+	 weJIGIWyjKeIgrDJhv2iAX59dQateT8CjNfaqcLJ4occcPOxMKxvYJpGPv6vT6WWEdQhz
+	 7I+IJ9deYoz9EfbkDtJowcQf11GdLK61oRPUck7+8rv6aG1ExLX2UpqszEIZrKs6EJF9C
+	 tuViNnTIyu8uAhgprwFx2mEHujN2Si2SHwDZNhhd012jQNvKbqJ7BZ7nQdU6TBHoLDG+9
+	 thQk2HMBD4S48hryddxARHZ64dbOdkFFu0kBhG+y7s2dfxaNBfz/QaazlzFkG7dlNQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlpIu8vA;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqaMunhg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159BA606A31F
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 13:30:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 159BA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B01606A31A;
+	Sun, 27 Dec 2026 13:30:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlpIu8vA
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso38763485e9.0
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:30:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798378217; x=1798983017; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ED+87ysPKoi2gYJRvJUko5E8OItDNRK1vW1jdMTsivQ=;
-        b=dlpIu8vAVA2SnFgsQt1BSepdWy0tCHrzPuipCKEJKD/NgT7xtrqItsoo2wXIbpPq/3
-         8LrqGFTTwTaVcBPIJoDWJkzlYitsnRJHdAybzWSHQHnMmITR+gVFCXTf27SzUrEGCnkZ
-         mnFZ46y/8S1pO5cG9ivaQcGO/zBvLCGO8hsxyNHViI8zKDxP1wH7FxfybeZ3KntivjOZ
-         n+saB1yvbxQxhkcIjgg0tPgQBblowsWgeO8Ntr3NBJneYXj6b5VeO6dHe3eFeizGwUsp
-         7Aoith7mL8gW6HOpVKOSvFLOfbQPc8NMOQHfUB8RP+kbQoeV1SgIX8xmghDeCkZnGRWF
-         3VSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798378217; x=1798983017;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ED+87ysPKoi2gYJRvJUko5E8OItDNRK1vW1jdMTsivQ=;
-        b=ujy5cE7i0tikLrdB1K9miJHrRQ4q8+aImw5PR3AAZsMsL9btBOLYg30ib/fzZ722Nz
-         oyzZxjLtCJ4K7kbFbPNf/HK5PDxLYC9PVmbj9sBwI8Kp27UoE47PGTeyhVIEiNgDDhGi
-         GjOY9ennGFVkMfyVyoPfavJONLWN9vhJhJMPcrikaBJXgocFfwbHmPqwHMflWhkEk87I
-         /1ne1D3LX5fP0y4o5QHO8fjmic7WRdaqhvZJ3BFLcRSw+l3mEEH2SCtWQpAQaDCoDmWL
-         Pp7NaXb9Lc7Y4or9N29OXzZeS3pbQX0cjM40/1XtZrgQIrAYoMVma82hwec6QFdy3XKu
-         425w==
-X-Gm-Message-State: AB4q+uG5yPRJWOw0B4KEaTdRVxRv+lGtlSHXlpqRJJoO88GMrYVbYIvk
-	vC4MXRcfTgB/Co37WNtXBOUdiJVDi0vdBnQOvgFh5JvuiDZIcutnIcl8
-X-Gm-Gg: AZFdTZf+79JQf+uJ9uUMQbH/cdg4JuHBqc2NkdyMX71meM/ktMMW8DIxCYhHJvDw+To
-	V5yoEmJYK6dBT2g6Kpe0jEmouDbgbVfnG7Wmht8BFflj7BtJoirskUtre4N0C+DspLYjRXRxqdn
-	6TQquLzuj78vdo5wkRf3BVoOzSRFdRPajtUxMp9gyQ4eiZ4SG7KkB0ca0LkhBMyTvdNc8usaQmO
-	msawnUW5/pu0ETRc6anDgpLNfCKxJxB/63XgremgTKhwLUNsTh9qwQiILzNwF/nmZvQPdfNkSgR
-	47Vb0qKCnzj1iVQdQS7YKFN2SjkXIDxf2aToftg07j0+1SZKcrF6dQMJAeJXrfk3n+oDNzONmdi
-	mnS7KafKQf9tQRSYgsDwgC2sw4DYR934B6KQKS16/gV7yl4y/WKuY0XC9f5/InLJA90KV52H1Pe
-	3w5tlImxGIuGMcj+HGqz4TkSeDUF9zEaKF/OpT5sE9NMJltKMymTUdE3iWsdy4fvzFWR4PoN5Oi
-	BCv6VXAVO+rYZCnrjIwDDX/JysE/XsYgE/0iXUlMJz0p8Pp/g24eLx0F5MFvPCvtOfEBwuCSlwh
-	6Fb7mlQs3Z0OrvqCjjUeGQjtKFk8/yC+A+AtwqdN/beZ8n29YyRhB2/8Ynb1MQtfcGWoB4Kb8Wl
-	XFZr7/F+Qd9SPg72KRsv/DZCS82VX
-X-Received: by 2002:a05:600c:4616:b0:4bd:8206:e828 with SMTP id 5b1f17b1804b1-4bdccf5d191mr216536325e9.12.1798378217233;
-        Sun, 27 Dec 2026 05:30:17 -0800 (PST)
-Received: from ?IPV6:2a02:a03f:a75e:9a00:f0fd:2a22:993e:a4f2? ([2a02:a03f:a75e:9a00:f0fd:2a22:993e:a4f2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm36426300f8f.33.2026.12.27.05.30.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 05:30:16 -0800 (PST)
-Message-ID: <5a7d0f3b-5253-4342-a879-01c717260e3a@gmail.com>
-Date: Sun, 27 Dec 2026 14:30:16 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqaMunhg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4B31F000D9;
+	Sun, 27 Dec 2026 13:30:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798378237;
+	bh=9X1yeSRUJ+BLN0cJiEtRhSw4X7OYTiSl1QNArgFLU0s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SqaMunhgu9fCOYxcQurnOPk5+mNq+Ojj4mEwKOQ9lXjMNezPRC1B8Htna7rN78CY7
+	 P3ieKNoDtAUi2lJr3KZXmqBIsDuoOiFrcWuwZ4vDYYlE60aeU8ZQS8eNCuCvB+CkL/
+	 WFidv0LLh4MzL4vOzKSv2lOljFdkDWtqpaA/2E0CamGjoA19uNBQLk354dCXFpvoBi
+	 y/jLrlpvuxDnbD68ZLVn4NlDKUA1ZDnaqOmbMz0x+bNw3ogJrZteFFErZ0vpUGIA2p
+	 jf5w8F5M53XtGNz/6Mt2ETzKuwPd6A6Kdv/+gGU/PWUzKH/XL60XJ66dER4T/Sx7q5
+	 BuJfyzIAPh98w==
+Subject: Re: [PATCH net] net/sched: sch_qfq: handle reentrant qlen_notify in
+ qfq_dequeue()
+From: netdev-bot+sashiko@kernel.org
+To: pikaball@foxmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Jeremy.Jean@oss.cyber.gouv.fr
+Date: Sun, 27 Dec 2026 13:30:36 +0000
+Message-ID: <179837823646.179043.15692715250865878555@kernel.org>
+In-Reply-To: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+References: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,220 +64,284 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 2/2] seg6: drop the packet if no outer source
- address is available
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrea.mayer@uniroma2.it, liuhangbin@kylinos.cn
-References: <20261223171930.7695-3-justin.iurman@gmail.com>
- <179818682973.179043.2846730260349864339@kernel.org>
-Content-Language: en-US
-From: Justin Iurman <justin.iurman@gmail.com>
-In-Reply-To: <179818682973.179043.2846730260349864339@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 12/25/26 09:20, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] When source address selection fails, bpf_push_seg6_encap() in
->    net/core/filter.c returns the error to the BPF program but leaves the…
-> 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the patch adds
->    another instance of it.
-> - [Medium] This problem wasn't introduced by this patch, but the HMAC
->    failure path in __seg6_do_srh_encap() (net/ipv6/seg6_iptunnel.c) still…
-> 
-> --
-> 
-> seg6: drop the packet if no outer source address is available
-> 
-> This commit makes set_tun_src() return the error from ipv6_dev_get_saddr()
-> and selects the outer source address before skb_cow_head() and skb_push().
-> When no source address is available, the lwtunnel and seg6local callers now
-> drop the packet, and the BPF callers return the error to the program.
-> 
->> diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
->> index 76a0d8515d7be..f5002a26495fc 100644
->> --- a/net/ipv6/seg6_iptunnel.c
->> +++ b/net/ipv6/seg6_iptunnel.c
-> 
-> [ ... ]
-> 
->> @@ -164,8 +167,14 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
->>   	struct ipv6hdr *hdr, *inner_hdr;
->>   	struct ipv6_sr_hdr *isrh;
->>   	int hdrlen, tot_len, err;
->> +	struct in6_addr saddr;
->>   	__be32 flowlabel;
->>   
->> +	err = set_tun_src(net, dev, &osrh->segments[osrh->first_segment],
->> +			  &saddr, route_tunsrc);
-> 
-> [Severity: High]
-> This is a pre-existing issue, but the patch adds another instance of it. Can
-> osrh change between validation and this read when the SRH comes from a BPF
-> program?
-> 
-> bpf_push_seg6_encap() in net/core/filter.c validates the SRH in place and
-> passes the same pointer on, without a private copy:
-> 
-> 	if (!seg6_validate_srh(srh, len, false))
-> 		return -EINVAL;
-> 	...
-> 		err = seg6_do_srh_encap(skb, srh, IPPROTO_IPV6);
-> 
-> The verifier accepts a map value pointer for this argument, so another CPU
-> or user space can modify the SRH after the check:
-> 
-> CPU1
-> bpf_push_seg6_encap()
->    seg6_validate_srh()         <- hdrlen and first_segment are valid
-> 
-> CPU2
-> array_map_update_elem()       <- or a write through an mmap of the map
->    raises hdrlen or first_segment
-> 
-> CPU1
->    seg6_do_srh_encap()
->      __seg6_do_srh_encap()     <- reads both fields again
-> 
-> The older part of this is in __seg6_do_srh_encap():
-> 
-> 	hdrlen = (osrh->hdrlen + 1) << 3;
-> 	...
-> 	memcpy(isrh, osrh, hdrlen);
-> 
-> If hdrlen was raised after validation, can this memcpy() read up to 2048
-> bytes from a buffer that may be only 24 bytes long, and place adjacent
-> kernel memory in the outgoing packet?
-> 
-> The new part is the osrh->first_segment read in the hunk above. If it was
-> raised to 255, the daddr passed to ipv6_dev_get_saddr() is 4088 bytes past
-> the start of the SRH, and it is dereferenced when no tunnel source is
-> configured. Before the patch, this address came from the copy in the skb.
-> 
-> The outer source address can now also be selected for a different SID than
-> the one later written to hdr->daddr.
-> 
-> Would copying the SRH to private memory before validating it in
-> bpf_push_seg6_encap() close both windows?
-> 
->> +	if (unlikely(err))
->> +		return err;
-> 
-> [Severity: Medium]
-> Does this early return leave the skb marked as encapsulated for the BPF
-> callers, even though no outer header was pushed?
-> 
-> bpf_push_seg6_encap() in net/core/filter.c updates the skb before the call
-> that can now fail here:
-> 
-> 	case BPF_LWT_ENCAP_SEG6:
-> 		skb_reset_inner_headers(skb);
-> 		skb->encapsulation = 1;
-> 		err = seg6_do_srh_encap(skb, srh, IPPROTO_IPV6);
-> 		break;
-> 	...
-> 	bpf_compute_data_pointers(skb);
-> 	if (err)
-> 		return err;
-> 
-> Neither change is undone on error. With no seg6 tunnel source configured in
-> the netns and no usable source address, both of these now return
-> -EADDRNOTAVAIL with skb->encapsulation still set:
-> 
->    bpf_lwt_push_encap() with BPF_LWT_ENCAP_SEG6
->    bpf_lwt_seg6_action() with End.B6.Encaps
-> 
-> A failing skb_cow_head() could already have this effect, but source address
-> selection is a persistent, configuration-driven trigger. Previously that
-> case returned success with an outer header in place, so the flag matched
-> the packet.
-> 
-> If the program treats the error as non-fatal and returns BPF_OK, the plain
-> packet continues through bpf_input() or input_action_end_bpf() with the
-> stale flag, and __netif_skb_features() then applies the tunnel offload
-> features:
-> 
-> 	if (skb->encapsulation)
-> 		features &= dev->hw_enc_features;
-> 
-> As one example, ice_tx_csum() in the ice driver takes its encapsulation
-> branch, finds TCP as the outer protocol, and ends up here:
-> 
-> 		default:
-> 			goto checksum_sw_fb;
-> 	...
-> checksum_sw_fb:
-> 	if (first->tx_flags & ICE_TX_FLAGS_TSO)
-> 		return -1;
-> 
-> Would a forwarded TCP/IPv6 GSO packet be dropped in this state?
-> 
-> bpf_lwt_push_ip_encap() sets the inner headers and skb->encapsulation only
-> after skb_cow_head() has succeeded. Could bpf_push_seg6_encap() do something
-> similar, or restore the state when the encapsulation fails without pushing?
-> 
->> +
->>   	hdrlen = (osrh->hdrlen + 1) << 3;
->>   	tot_len = hdrlen + sizeof(*hdr);
->>   
->> @@ -213,7 +222,7 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
->>   	isrh->nexthdr = proto;
->>   
->>   	hdr->daddr = isrh->segments[isrh->first_segment];
->> -	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
->> +	hdr->saddr = saddr;
->>   
->>   #ifdef CONFIG_IPV6_SEG6_HMAC
->>   	if (sr_has_hmac(isrh)) {
-> 
-> [Severity: Medium]
-> This isn't a bug introduced by this patch, but can the HMAC failure path in
-> __seg6_do_srh_encap() still leave a partly built outer header on the skb?
-> 
-> The error return comes after skb_push(), and skips both the payload_len
-> write and the checksum update:
-> 
-> 		err = seg6_push_hmac(net, &hdr->saddr, isrh);
-> 		if (unlikely(err))
-> 			return err;
-> 	}
-> #endif
-> 
-> 	hdr->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
-> 
-> 	skb_postpush_rcsum(skb, hdr, tot_len);
-> 
-> seg6_push_hmac() returns -ENOENT when the SRH has the HMAC flag set but its
-> key ID is not configured, and -EINVAL when the HMAC TLV is missing or
-> malformed.
-> 
-> bpf_push_seg6_encap() then returns the error to the BPF program without
-> removing the pushed header. If the program ignores the error and returns
-> BPF_OK, can the packet go out with two stale headroom bytes in the outer
-> payload_len field?
-> 
-> seg6_do_srh_encap_red() has the same early return, but only the lwtunnel
-> paths reach it, and they drop the skb on error.
-> 
-> [ ... ]
-> 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-The bpf SRH race, the stale skb->encapsulation, and the HMAC error path 
-are all pre-existing issues and will be fixed separately. It doesn't 
-prevent this patch from being merged. We'll sync up with Andrea to take 
-care of them.
+Critical: 0 · High: 1 · Medium: 2 · Low: 1 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix covers only two of the three child ->peek() calls made
+  under qfq_dequeue().
+- [Medium] The two-class reproducer in the commit message cannot produce
+  the LIST_POISON2 fault attributed to it.
+- [Medium] The new checks in qfq_dequeue() take 'goto retry' even when
+  qfq_peek_skb() returned a valid packet.
+- [Low] In qfq_dequeue(), the retained comment above the second
+  qfq_choose_next_agg() call says 'If we get here, there are other…
+
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but the comment on
+  'len' in qfq_dequeue() ('0 means no more active classes in in-service…
+
+--
+
+net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+
+A child qdisc can drop its last packet during ->peek() and re-enter
+qfq_qlen_notify(), which changes q->in_serv_agg while qfq_dequeue() still
+uses a stale local copy. The patch reloads q->in_serv_agg and retries when
+it changes or the peeked class becomes inactive, and returns NULL when
+qfq_choose_next_agg() finds no eligible aggregate.
+
+> Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
+> an unmodified kernel without error injection: attach a root qfq qdisc
+> with two classes on lo, place sch_netem (delay) feeding a zero-limit
+> child pfifo under the first class and a normal pfifo under the second,
+> enqueue one packet into each class, let the delayed packet expire on
+> peek, and delete the second class.
+>
+> Before this patch, deleting the second class faults on LIST_POISON2 in
+> qfq_deactivate_agg().
+
+[Severity: Medium]
+Can this two-class setup reach the LIST_POISON2 fault in
+qfq_deactivate_agg()? This is from reading the unpatched source, not from
+running the reproducer.
+
+If the two classes are in separate aggregates A and B, with one packet
+queued in each and A in service:
+
+unpatched qfq_dequeue()
+  qfq_peek_skb(A)
+    netem drops the packet
+    qdisc_tree_reduce_backlog()
+      qfq_qlen_notify()
+        qfq_deactivate_class()
+          qfq_deactivate_agg(A)
+            q->in_serv_agg = qfq_choose_next_agg(q);   <- takes B
+  sch->q.qlen is still 1, so the "no aggregate to serve" exit is skipped
+  qfq_choose_next_agg()                                <- returns NULL
+  qfq_peek_skb(NULL, ...)
+
+That is case 2 from the commit message, and it oopses in the dequeue path
+before the second class can be deleted.
+
+If the two classes have the same weight and lmax, qfq_find_agg() puts them
+in one aggregate:
+
+	if (agg->lmax == lmax && agg->class_weight == weight)
+		return agg;
+
+The active list is then not empty after the drop, so qfq_deactivate_agg() is
+not called and nothing faults.
+
+The quoted qfq_delete_class() trace seems to need at least a third active
+aggregate, so that the second qfq_choose_next_agg() returns a non-NULL
+aggregate and strands the first choice.
+
+Could the recipe and the "Before this patch" sentence be corrected,
+including the need for the classes to differ in weight or lmax?
+
+> diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
+> index 3e2b40bea6686..bdade1373ba7b 100644
+> --- a/net/sched/sch_qfq.c
+> +++ b/net/sched/sch_qfq.c
+> @@ -1104,17 +1104,24 @@ static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg);
+>  static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
+>  {
+>  	struct qfq_sched *q = qdisc_priv(sch);
+> -	struct qfq_aggregate *in_serv_agg = q->in_serv_agg;
+> +	struct qfq_aggregate *in_serv_agg;
+>  	struct qfq_class *cl;
+> -	struct sk_buff *skb = NULL;
+> +	struct sk_buff *skb;
+>  	/* next-packet len, 0 means no more active classes in in-service agg */
+> -	unsigned int len = 0;
+> +	unsigned int len;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but is the comment on len in
+qfq_dequeue() accurate?
+
+qfq_peek_skb() only writes *len when the child's ->peek() returns a packet.
+len is therefore also 0 when the head class is still active but its child
+returned NULL, for example netem holding a packet that has not expired yet.
+
+The block comment before this test omits that case too:
+
+	if (len == 0 || in_serv_agg->budget < len) {
+
+With this patch, if the first peek ran and this test is reached with
+len == 0, the class is still active, because a deactivated class goes to
+retry. Could both comments be updated to cover this?
+
+>  
+> +retry:
+> +	in_serv_agg = q->in_serv_agg;
+>  	if (in_serv_agg == NULL)
+>  		return NULL;
+>  
+> -	if (!list_empty(&in_serv_agg->active))
+> +	len = 0;
+> +	skb = NULL;
+> +	if (!list_empty(&in_serv_agg->active)) {
+>  		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
+> +		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
+> +			goto retry;
+> +	}
+
+[Severity: Medium]
+Can this goto retry in qfq_dequeue() strand a packet when qfq_peek_skb()
+returned a valid skb? The same question applies to the second check, after
+qfq_choose_next_agg().
+
+With a nested QFQ child, the peek can deactivate the outer class and still
+return a packet. From reading the source (not executed), take:
+
+  outer QFQ class -> inner QFQ -> prio
+    band 0: netem delay, holding P1
+    band 1: netem delay feeding a zero-limit pfifo, holding P2
+
+with both packets delayed at enqueue and expired by the next dequeue:
+
+outer qfq_peek_skb()
+  qdisc_peek_dequeued(inner QFQ)
+    inner qfq_dequeue()
+      qdisc_qlen_dec()                  <- inner qlen 2 -> 1
+      agg_dequeue()                     <- removes P1
+        qdisc_peek_len(prio)
+          prio_peek()
+            netem in band 1 drops P2
+            qdisc_tree_reduce_backlog() <- inner qlen 1 -> 0
+              outer qfq_qlen_notify()   <- outer class deactivated
+    P1 is stored in the inner gso_skb, inner qlen back to 1
+
+The outer qfq_dequeue() then has skb == P1, but cl is inactive, so it goes to
+retry. If this was the only active class, q->in_serv_agg is now NULL and
+qfq_dequeue() returns NULL.
+
+P1 stays queued with sch->q.qlen non-zero and no active class, until another
+packet is enqueued to the same class.
+
+Before this patch, the same sequence delivered P1 when the aggregate had
+enough budget. Should a non-NULL skb from a deactivated class be served, or
+the class reactivated, instead of retrying unconditionally?
+
+>  
+>  	/*
+>  	 * If there are no active classes in the in-service aggregate,
+> @@ -1151,7 +1158,11 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
+>  		 * choose the new aggregate to serve.
+>  		 */
+>  		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
+> +		if (!in_serv_agg)
+> +			return NULL;
+
+[Severity: Low]
+This isn't a runtime problem, but the comment above this
+qfq_choose_next_agg() call in qfq_dequeue() still says:
+
+	/*
+	 * If we get here, there are other aggregates queued:
+	 * choose the new aggregate to serve.
+	 */
+
+The new check handles the case where no aggregate is queued, which happens
+when sch->q.qlen is non-zero but q->bitmaps[ER] is empty in
+qfq_choose_next_agg().
+
+Could the comment say when NULL is possible, or describe the check as
+defensive?
+
+>  		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
+> +		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
+> +			goto retry;
+>  	}
+>  	if (!skb)
+>  		return NULL;
+
+[Severity: High]
+Is a third ->peek() under qfq_dequeue() left without revalidation? Right
+after this point, qfq_dequeue() calls agg_dequeue(), which peeks the child
+again through qdisc_peek_len():
+
+net/sched/sch_qfq.c:agg_dequeue() {
+	...
+	else if (cl->deficit < qdisc_peek_len(cl->qdisc)) {
+		cl->deficit += agg->lmax;
+		list_move_tail(&cl->alist, &agg->active);
+	}
+	...
+}
+
+A drop during that peek re-enters qfq_qlen_notify() ->
+qfq_deactivate_class() -> qfq_deactivate_agg(). That charges the aggregate
+and replaces q->in_serv_agg, while agg_dequeue() and qfq_dequeue() keep
+using the old one.
+
+There look to be two outcomes, both from reading the source rather than
+running it.
+
+First, when the peek returns NULL (for example netem feeding a size-limited
+bfifo), charge_actual_service() computes agg->F before the current packet is
+debited. This line in qfq_dequeue() then updates an aggregate that has
+already been charged:
+
+	in_serv_agg->budget -= len;
+
+Is the service for that packet ever accounted for?
+
+Second, can a deactivated class be linked back into an unscheduled
+aggregate? Take cl as the only active class of in-service aggregate A:
+
+  outer QFQ class cl -> inner QFQ -> prio
+    band 0: pfifo, holding P0 and P1
+    band 1: netem delay feeding a zero-limit pfifo, holding expired P2
+
+outer qfq_dequeue()
+  qfq_peek_skb()                        <- returns P0, new checks pass
+  agg_dequeue(A, cl, len)               <- removes P0
+    qdisc_peek_len(inner QFQ)
+      qdisc_peek_dequeued()
+        inner qfq_dequeue()             <- takes P1, inner qlen 2 -> 1
+          agg_dequeue()
+            qdisc_peek_len(prio)
+              netem drops P2
+              qdisc_tree_reduce_backlog()
+                outer qfq_qlen_notify()
+                  list_del_init(&cl->alist)
+                  qfq_deactivate_agg(A) <- replaces q->in_serv_agg
+      returns the length of P1, not 0
+    list_move_tail(&cl->alist, &A->active)
+
+The last step runs if cl->deficit is smaller than the length of P1, for
+example with lmax 1500 and two 1000 byte packets.
+
+A is then neither in service nor in a group slot, but cl_is_active(cl) is
+true, so later enqueues never reschedule A and the class is starved.
+
+Deleting the class afterwards would go through:
+
+qfq_delete_class()
+  qdisc_purge_queue()
+    qfq_qlen_notify()
+      qfq_deactivate_class()
+        qfq_deactivate_agg(A)
+          qfq_slot_remove()
+            hlist_del(&agg->next)       <- A was already unlinked
+
+qfq_reset_qdisc() reaches the same hlist_del() through
+qfq_deactivate_class(). Isn't this the same LIST_POISON2 fault that the
+commit message describes?
+
+The agg_dequeue() code predates this patch, but should the fix also
+revalidate q->in_serv_agg and cl around that peek?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_2E5E2B621ACC42565CE3B660BF47D5777505%40qq.com
