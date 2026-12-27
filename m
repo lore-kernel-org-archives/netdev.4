@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356666;
-	b=rEIuJ9b8z1RvQTrFKvMXKuvcX1MGXpNqKqETM8pupeX72Z+6UfqYZHQkepAsKba91PLn
-	 wZiemK1vF5WGJeaPc9CUaC/DsP0B6w/IWs/AKtsWqp6+CTZfZiAu2lCMseB4x3OIR7BO1
-	 +XiY3XmPvPyto8t7CUx3lCpkm00PfqhW4j7wC29wr+oFNNvjYwbwvrwG4dlIlim9a0lmd
-	 H0X8eDfbU3P6CUkfSsHj2Rl5QxshKxYPVnAhFRytnMdSnImlUHRW7qc+R0cH2P2uCtlSs
-	 DmKNL1P8lVd3fT1+rlZH4zmBk0SRlPzhwhVqyjjBpohkGvw05Fcc2r5py2OfB+7xpHw==
+	t=1798356771;
+	b=A6ibcSDFqTDmCliqDaY5o0XFhSkCn+IfmmLCNM9xw7SUnY4BXzAsUSXBblAFoAD544qa
+	 NVmSnC2IQF6249bLlEZqod/4vowP+S0SZExMQty3xzgzx+/obZTAqxHHxBsVyYcBUBre6
+	 agbT+kgJFnJvfDbQyerfTp+F6KBqoB7Q97qVBkG9VLTaRFgt9xPvGBcxoKgoKsG/mekAE
+	 8jeopzJJkGspoCSLShT1SKR4YooIPm8VEWYAbQxQzn3Rn0YTejpVRq0gOkmZWmED9iwmF
+	 LfYxybfigjj5Z5lXCsYUCxNvpEgFu1cfy7Z77GWoz2//ve83XqY/NUEDCewfZlQ5DcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356666;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=1AxY5lGEETYlpFg1PLXZgPQKccpISf9YA0HJfyRzLKj7Lkk8TBLTVhOQpoOU5sCuMJ3D
-	 CNgNuZmYokDo8ff2r496yVKCfnGAQ/nSwo3j6T5C2QZFG9muVVf6b/L0w3FNbU2K8IFwQ
-	 shGMJee00lY6VRv6iAUXnKT7xPPGfQjkEvngjbNHEtnuwvUhaSquIMDtbTTh8kNTZyOli
-	 8oXUTRhi3UHnE/lx2lIUL2U3oE2OnqFudYfFaGAmk7kJJ0wOrOFvT3b5pDFd1T8A/kAjz
-	 GfKpRo7XH9D+hRCaV/k+kit4l+KHGnt1VALMVsELSB44MRv5t0kGn0yaZZPupRO6BLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356771;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8ruIZMMPoi0zMBwuFmKzLqnmsQ9JCczwo+d+ScofOX8=;
+	b=DtZV3UraYBydRiOWic0HsybMM1sS2+LcZ5k0P5vk54aVp5WG+f1do5Wiwqj4Wuz8A0tV
+	 d/M8dFJOMT8iILoOQh2Uw4+xYTfBYcvEleoDk83a9CGSoMe/KdFeHZYAZMOG81/w1cIes
+	 6XPo/y2SZ+fYhv0aMFmhpEDpnbCovtjlSB2AzxJQrrgd+6n1TC6HX60ytOY5keXSlKtzy
+	 NOXvMmDFOs87KSn4QjWUbNg2ZAEGV6CmOEhDjHRjLiZxGYdFzlQVHwlNR/fxKScm2Zi4a
+	 0oCzQZYIn6/O0ALsVyIKBhygkeTFw9CggwaK4nhdEBPk52S8A9YLhgm55aWU7Dqgmgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvconGtO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=GRXKxwZT;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA13606A31A;
-	Sun, 27 Dec 2026 07:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5257F606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 07:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5257F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvconGtO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C954E1F000D9;
-	Sun, 27 Dec 2026 07:31:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798356666;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lvconGtOjQjvfU6Qcf/1Da9gnhUorHfwa5QS7JLZAIJdakD/GciJ03kU001KIH7TX
-	 xIpy+AYvK3ZP1O3dZk5wgaHRxmk3o2o68fhEvMXiK68qUKVWrS22w3qUK8lsfsXPS4
-	 gjb/i9UAGxaE8THRqpL1nVgvU/ENBdJ7YU3s94POswzUll914UlDDjpCzGAdHC3Tlt
-	 nRklmcpCFdl25VUfIHU7QgcvPKPV5GR+w/RnGEYL+nkgRFW2nMwSmsnbw60GYnrXEV
-	 4wgWImVsC+MmOPQqIeAnz35ZWGmzx+dLnJ80aMVCSQzp4VDUDYcAlWOoDMn6BwSPpM
-	 3t59dCwKssiow==
-From: netdev-bot+sinfo@kernel.org
-To: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- rds-devel@oss.oracle.com, Allison Henderson <achender@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net] rds: isolate congestion maps by network namespace
-Date: Sun, 27 Dec 2026 07:31:05 +0000
-Message-ID: <179835666539.3287.10424413375731139789@kernel.org>
-In-Reply-To: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
-References: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=GRXKxwZT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1798356768; x=1798615968;
+	bh=8ruIZMMPoi0zMBwuFmKzLqnmsQ9JCczwo+d+ScofOX8=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=GRXKxwZTLoQ4XRClNX1bikr7l7opMKYCx6raL8jcPYxsuVJKg4Qqh9SL4bpH5bcEs
+	 dZP1f2KPNu4IiWBo11zDjGsB3ZAMZ68uu/zKT12mN7r1awFA2JUV8koG8iO+dxrA2C
+	 +tlZVpe0O049xXc0XEeRRIEVQhLUeWVppiZHytvgiU2f0w6ogw/ldYx+rYhXmIlKTh
+	 yEO81XM18jop+0D7uISzXCaL+ExJqCbCkzI+6YKZQCNXN3uITLslqMMR/wy7Xs9Xfg
+	 gqdCfM/oj4DM9W7XeUjFHps0a6w2/kEtt2acIXTQhbOC39UsitjTJvz8filY2UmV6m
+	 WXYm9nqmCxvcA==
+Date: Sun, 27 Dec 2026 07:32:43 +0000
+To: netdev@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Vladimir Oltean <vladimir.oltean@nxp.com>, UNGLinuxDriver@microchip.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net] net: mscc: ocelot: unlink MDB entries before freeing them
+Message-ID: <20261227.bug36.7bce56de86093b18@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: fdd815f778360930584533f473415d27cbfa5060
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,22 +61,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+ocelot_port_mdb_add() links a new multicast entry before allocating its
+PGID. If the allocation fails, it frees the entry without removing it
+from ocelot->multicast. Updating an existing entry has the same failure
+path. A later MDB lookup or migration then follows the freed list node.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+ocelot_migrate_mc() also frees a linked entry when allocation of a
+replacement PGID fails. Both paths must unlink the entry before freeing
+it. For an existing or migrating entry, the old hardware entry and PGID
+have already been removed before this allocation attempt.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+This issue was found with static analysis.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: e5d1f896fd1a ("net: mscc: ocelot: support L2 multicast entries")
+Fixes: 28de0f9fec5a ("net: dsa: felix: perform MDB migration based on ocelo=
+t->multicast list")
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+LLM assistance was used for the patch and commit message.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+ drivers/net/ethernet/mscc/ocelot.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/ethernet/mscc/ocelot.c b/drivers/net/ethernet/mscc=
+/ocelot.c
+index 90d57eb..54fcbb9 100644
+--- a/drivers/net/ethernet/mscc/ocelot.c
++++ b/drivers/net/ethernet/mscc/ocelot.c
+@@ -2174,6 +2174,7 @@ int ocelot_port_mdb_add(struct ocelot *ocelot, int po=
+rt,
+ =09=09dev_err(ocelot->dev,
+ =09=09=09"Cannot allocate PGID for mdb %pM vid %d\n",
+ =09=09=09mc->addr, mc->vid);
++=09=09list_del(&mc->list);
+ =09=09devm_kfree(ocelot->dev, mc);
+ =09=09return PTR_ERR(pgid);
+ =09}
+@@ -2426,6 +2427,7 @@ static int ocelot_migrate_mc(struct ocelot *ocelot, s=
+truct ocelot_multicast *mc,
+ =09=09dev_err(ocelot->dev,
+ =09=09=09"Cannot allocate PGID for mdb %pM vid %d\n",
+ =09=09=09mc->addr, mc->vid);
++=09=09list_del(&mc->list);
+ =09=09devm_kfree(ocelot->dev, mc);
+ =09=09return PTR_ERR(pgid);
+ =09}
+
