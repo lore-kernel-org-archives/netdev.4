@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798347345;
-	b=RME4GIH6NamlUB4Pp/B5kke0BogWvrU1qyaNjPlfMjgdK0a5X1iIkIXRuDh0IUs33oGE
-	 GVsg1JsSLqedCyNqgB+couB/j59Dr+Ddb3hdF4k/u0n//nTg2yrts+rt94sw9IPKueNPO
-	 kMtuGc9MmVG7b0IeeF/U4BPhk2Fe9sXt5Q2mkSK7qF5a+A7ynlCfRA61njSmVPRC261jG
-	 Y9+7y7C09C1Ve+SdP8kyDCicgrUJWCth1GCoph52AncBhfeDqJdUoj9CRCa0iwvqmXiNG
-	 BOuLHj5fF1HWjdenIQrc5bzsyJ7Jhb6qO9k7wN8eucAD7PHpDwiB6vJyx1Ulxog4cZw==
+	t=1798348445;
+	b=s9yvrGpZHkQUYVgRZGPxuwfdm2eJ8i6XP6sMb0YE0YiTO5bxj5Nx7Lvr3L0uLxVyFuBK
+	 HtuMnnM/8Y2zKZqRzmy+IBUgTuXP2WlHBYFhW6NgHSBiGjmaUPKcq9CehnTO+qUTbr6yy
+	 3h5fYNOFFr3sZAi2ZADVkMHLUa0d7AuUU7Lmn3dou7u1mu9vb/Z/WH4jyPgHYCb1no04v
+	 hqQcTGfqHNAPGyaJHnDCyTejrI3YP3GzmbErTUV8jr7GlWOZO94Tb51qLm27L/7TijMr4
+	 kOlfGmEV5mhPH0IQ6FdhObTVz6xVjvExJjWtyuiWsY3vKWSci03CZdKBdWnf2Pm0POA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798347345;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4VYxhEoyFxBLe+VdXb8U3xuBKvzJu3UMCy1bb2OtvBQ=;
-	b=0UKF0Pd7KqzfxJEJdI+3Sa3fj2aWdcOfVkwzlS+1nBwWob2uyltRxB+6hNMX0qkuSPDR
-	 MYutJD85sLyWyBTjnDe5kJCzpv2r+u0A1mv4MJEaSUkyEbbn3xvULsONg9WmZSGqkpj4S
-	 UEWnVpi2vk3qfkzMDEXN2QOF732e8b/4zCIyrhuRPKJ+MmsXiA90pgx4fiAvmqT1j6bcU
-	 h3i7Jp5OFsPiSE9SJI5q2Pdxl4VkOaOQh+rQwZnZ5Wpkcyfjfp/Eym7PxBt0rTo3abRRf
-	 fc7m9/+RVNdsB8uu6laW4PB/sZlAOY2sI8aubPgUsQy3TTwi1kmygHFGPv7upyFWVOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348445;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b2EnYXt2KPIwlJt+46aZMoOoQeB5HFBUTYokxJhYDp8=;
+	b=CzFHVuMvetAQ+m86cGU+VFtOcmMkuMLHL/qkN7IYw32DpXQdhnR78zdLcY4IFTI+POro
+	 EmxsTtVodeaOL5PVkuFSu1PpoKIq7va5FbQytqpKftOBbtMLIWljQkcuptka4h83tpOMc
+	 G02kiKhjZGbg6ZA9QND8Azi00PMUNIGunrqQUNsXJPY8D0dwMAC7HjXXMLqbwGKDIPcyi
+	 0O3eS7fxcqI2MwcY4qD7WyxPM5HhZfBvYxa84BMnRvnTyIjF26aHUazePf4EzjkJYwrVW
+	 4guyHEq+VYMe6Jauk5zIydzJEFQ5m/IdGVsagWLKehsD+w14Yf41MNqCGYwv5W9qp3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRCUpMii;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXlfFWVl;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4290F606A31A
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 04:55:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A72606A31A
+	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 05:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A72606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRCUpMii
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69331F000DA;
-	Sun, 27 Dec 2026 04:55:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798347344;
-	bh=4VYxhEoyFxBLe+VdXb8U3xuBKvzJu3UMCy1bb2OtvBQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FRCUpMiigqt6jHfYUdx5BsktFXnlaGvhM964NP3VxwmV1W2FAQT/BFdTN/uhc9WbR
-	 44u/UFVyhuOS3/3PCRKlyJCtnpziNeBM6T6nUvhTXFVr6mzW5AL/aUadBZWUW+gptJ
-	 M3b+csYbgxdGvXqkivZpEKp8oSw4gyvUqbinwyTJJWuaLmoYwjdPV6UMn86CuAancc
-	 2hIGyLsbhGrpjXbp7o9jMowGgnD2a3vhfpr5mNDjMeud0CX5AocVaQhSdmRR3M8IVt
-	 vPkSn4dnFQ66Kh8FDEQermOdf86aD9L3G8xzQat61S9AlvyEq9UYuCOSj0M8epTBad
-	 J7C8t6X9fFN4A==
-Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
- is pending
-From: netdev-bot+sashiko@kernel.org
-To: charjenkins@tesla.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, sashal@kernel.org,
- contact@c127.dev, bjorn@kernel.org, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Sun, 27 Dec 2026 04:55:43 +0000
-Message-ID: <179834734345.179043.13836964269905101111@kernel.org>
-In-Reply-To: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
-References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXlfFWVl
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so1817757b3a.1
+        for <netdev@vger.kernel.org>; Sat, 26 Dec 2026 21:14:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798348444; x=1798953244; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b2EnYXt2KPIwlJt+46aZMoOoQeB5HFBUTYokxJhYDp8=;
+        b=PXlfFWVlmBdm6H6FtAB7WByLAX26+JXUSI5Cu0svMXM2YSf+gXUwEVlz5rwpCiYh93
+         3lbQXugiM6z+be3GTItyBlUvy/AEnkJoE/HI/2zIaVAIiGvv6bl5R4VOOyWDRmgJ8GQB
+         NxNJWu89BzcfaUPYNcAjzfZ/GZAKyL7tApPkIQOftpzgFFbIfnAZrITck0Oibqp0cosH
+         v8rklSPHPaircgRrDjJkqiIEx3WcRqsvPLKcmUv7Q42kblcDJFUZa7AhrAuyCXqhm6a9
+         oyVVL2/QdkaV2Z+TGh3VE69ItPYdFYDFxbzrYBufuO7Pw+A9/8ekVG6VUHIef08AHYfg
+         BDPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798348444; x=1798953244;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b2EnYXt2KPIwlJt+46aZMoOoQeB5HFBUTYokxJhYDp8=;
+        b=iArjRmH8UNtYyvfFGIBte0iMar+oYePeJvA1IXgKLbGaIqQuDIm5/71eUz/fXUUxTT
+         hsuYIM5YkJOMj/pIYRXNK2jx4pGxlNNzWDrZAQHF6pKHJ7wdBCq7twA6XSEW/VTwieaM
+         wS+XhLJc7lE6KIRkP23MjDYAzaLdCRZyws+PidsUGvzpYQQTE7jbGAjdfku+rLDuFToA
+         8dgd9A6Z2TR5ETgXoMXJ6ImoLGNCQ91KnJ4bQxAjC5QxgqGKps9gvyhxOGZb8ZM0R1ba
+         N2hqy5W4Oph0D5YCeE3WVfT7mUPi/cnGUFHuDTpgb+LFwFwa6zcK59f2iMe80ZFz9gdd
+         Z2Nw==
+X-Gm-Message-State: AB4q+uEad/K4lN1iPUFU2Dr4UddJVHcELrAa8Yyj0eUlu5w5SHD5FPQr
+	nBwbmQk+n6VfiHP7gSH1L5gjIXcZJdN+yEGKYNxEjOKa3BQv+7TGb+Pb
+X-Gm-Gg: AZFdTZenpIxfKrqqkv67zZuuEQDYSXaGSBZedAJuuFAa3qZgTKSZt37vdcIWdbjEkYR
+	3iJLdSrDTg7xDTWWbWS+Qq2FsE6viPGVLo08zr5wcVBOQNDvNfwBGucd+rh8dZOBySRQZdpCbcl
+	bQ5YzX0oetfsXlFGl+joSvob6FIRdz40GGVTrN/Ptxt6Aily4mKeVrZirr5+AV6jYQeN/rONRnT
+	jmKCigX7Kh+JGt0eRnECIst3vY5go+xKpM6nrxM3n7R0gdPoWcCnzk8LIp6XDfLfZYy1WVasnx4
+	M2Nvgw+DIxSK9ZRlpRFJi3an4j38ewgwzTzcYPfo+3k6J46JBgyd//aEjzP72IHSRrNl8mtJxOD
+	1Mbd8+dQ9QMf32XeWjQEtc+xl5lm+7yB2vEmKST/btzB+GrQ/5BXF1Y/wXG2kpSxJEFMfACmXcn
+	JTkepsalTxD2XLoKohFANAu4xkdrT+URTnDtN7Oadyf9Pkxpz2PZ1//Olbw+KfDaGN1XleTp2ks
+	VOSmz/SF7oSwxyaXn/3JGV1KNCH9bvxCxYD38nSC1oV3bQ4eliQTcPBdjN2FOkAKX/MLamubEyN
+	2IuiUjiSqKOvKv+KmWT5829eLH/+kqxHNLr2JZH0sDekycyaA94Q+WakDfJdHf4avl8mSOT/b0p
+	2UBoSNg64a/MC+uNLUH1hmAcOeX1qS7eKtw==
+X-Received: by 2002:a05:6a00:2293:b0:8e3:873e:ccae with SMTP id d2e1a72fcca58-8f274d8730amr11981379b3a.33.1798348443660;
+        Sat, 26 Dec 2026 21:14:03 -0800 (PST)
+Received: from Mac.turtle-clownfish.ts.net ([223.119.20.251])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626ff9dsm17322654b3a.40.2026.12.26.21.13.57
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 21:14:03 -0800 (PST)
+From: Zhefu Peng <ilskdw@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	kuniyu@google.com,
+	mschiffer@universe-factory.net,
+	nicolas.dichtel@6wind.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	idosch@nvidia.com,
+	wangliang.w@bytedance.com
+Subject: Re: [PATCH net v9 1/2] vxlan: reset the remote's dst cache when snooping moves a MAC
+Date: Sun, 27 Dec 2026 13:13:48 +0800
+Message-ID: <20261227051348.67098-1-ilskdw@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179834534255.179043.1543741093118618101@kernel.org>
+References: <20261223040634.68930-2-ilskdw@gmail.com> <179834534255.179043.1543741093118618101@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,391 +110,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+> [Severity: High]
+> Can a concurrent transmit refill this cache with a route to the old remote
+> after vxlan_snoop_move() has reset it?
 
-Critical: 0 · High: 1 (1) · Medium: 5 (2) · Low: 1 (2)
+Yes, and the mixed read of remote_ip and remote_ifindex is part of the
+same window. vxlan_fdb_replace() has it too. Wang Liang plans to close
+both in net-next by replacing the remote through RCU:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+https://lore.kernel.org/netdev/20261224091848.37556-1-wangliang.w@bytedance.com/
 
-- [High] The new end-of-burst test in stmmac_xmit() and stmmac_tso_xmit()
-  uses hrtimer_active(&tx_q->txtimer) to mean "TX work is outstanding…
-- [Medium] The commit message's only safety argument, "a TX clean is
-  guaranteed within tx-usecs, so the end-of-burst IC is not needed",…
-- [Medium] With tx-usecs = 0 and tx-frames = N (N > 1), which
-  __stmmac_set_coalesce() accepts, the patch does not restore tx-frames…
-- [Medium] hrtimer_active() returns true while the timer callback is
-  still executing, not only while the timer is queued.
-- [Medium] The IC decision in stmmac_xmit() and stmmac_tso_xmit() checks
-  only whether txtimer is active, not whether timer mitigation is still…
-- [Medium] The patch skips the end-of-burst IC on the assumption that an
-  active timer guarantees a TX clean, but another CPU can cancel that…
-- [Low] The commit message says the end-of-burst IC is set only when the
-  timer is idle.
+This series fixes the case where every move keeps the stale route.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  __stmmac_release() cancels the TX coalescing hrtimers before it…
-- [Medium] This problem wasn't introduced by this patch, but the tx-
-  frames threshold is defined in packets by the ethtool uAPI while…
-- [Medium] This problem wasn't introduced by this patch, but with tx-
-  usecs = 0 the driver can stop its TX queue in the middle of a burst…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  above the TX mitigation block in stmmac_xmit() is inaccurate.
-- [Low] This problem wasn't introduced by this patch, but the kernel-doc
-  for stmmac_tx_timer() says the handler directly invokes…
+> [Severity: Medium]
+> Does this lose the "via" device of a dynamic entry when its MAC moves between
+> two IPv4 or global IPv6 remotes?
 
---
+Yes. v10 changes remote_ifindex only if the old or the new remote is
+link-local. The selftest has a case for it.
 
-net: stmmac: skip end-of-burst TX IC while the TX timer is pending
+> [Severity: Medium]
+> Can clearing offloaded here leave a stale unicast tunnel record in the
+> Spectrum FDB?
 
-This commit stops setting the IC bit on the last frame of an xmit burst when
-the TX coalescing timer is already active and the TX NAPI is not scheduled.
-The aim is to restore tx-frames coalescing for traffic sent one frame per
-xmit, which lost it after d21a374995df. It also adds a small helper,
-stmmac_tx_napi(), to select the NAPI instance for a TX queue.
+> [Severity: Medium]
+> Could the driver be asked about the new remote before it is written to the
+> live vxlan_rdst?
 
-> If the TX coalescing timer is already pending, a TX clean is guaranteed
-> within tx-usecs, so the end-of-burst IC is not needed.
+> [Severity: Medium]
+> Can this rollback keep an entry for the old remote alive indefinitely?
 
-[Severity: Medium]
-Is a TX clean of the new frame really guaranteed within tx-usecs?
+These three come from clearing offloaded and from the rollback, which I
+added in v2 and v9. v10 drops both, so a move handles offloaded and the
+notifier result as it did before this series: the entry follows the MAC,
+and a later delete still reaches the driver.
 
-In drivers/net/ethernet/stmicro/stmmac/stmmac_main.c, stmmac_tx_timer() only
-schedules NAPI, and the resulting stmmac_tx_clean() stops at the first
-descriptor the DMA still owns:
+The issues marked as pre-existing are not addressed in this series.
 
-	if (unlikely(status & tx_dma_own))
-		break;
-
-If a frame without an IC is queued shortly before the pending timer fires and
-has not finished transmitting, it is not reclaimed by that poll.
-stmmac_napi_poll_tx() then arms the timer again for a full period:
-
-	if (pending_packets)
-		stmmac_tx_timer_arm(priv, chan);
-
-stmmac_napi_poll_rxtx() does the same for queues with an XSK pool.
-
-Without later traffic, completion of that frame can take close to twice
-tx-usecs (about 10 ms with the default 5000 us), and longer if transmission is
-held up. Could the message state the real bound, or could the code be changed
-to meet the stated one?
-
-> Only set it when the
-> timer is idle. A frame sent after an idle period will complete immediately.
-
-[Severity: Low]
-This isn't a runtime bug, but does this sentence match the code? Both
-stmmac_xmit() and stmmac_tso_xmit() also set the IC when the timer is pending
-and the TX NAPI is scheduled:
-
-	(!hrtimer_active(&tx_q->txtimer) ||
-	 napi_is_scheduled(stmmac_tx_napi(priv, tx_q)))
-
-The second condition appears to be needed because stmmac_tx_timer_arm(),
-called at the end of the same xmit, cancels the timer when NAPI is scheduled.
-A frame sent without an IC at that point could lose its fallback.
-
-Could this dependency be described in the commit message or in a code comment?
-
-One-frame xmits issued while NAPI is scheduled also still raise an IC each.
-The measurements showing that coalescing is only partly restored (6.18 pkts/ic
-against 24.41 originally) are below the --- line, so they won't be kept in the
-git history. Could they be moved into the commit message?
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 296ada1990f90..2b6c91dae3b71 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
-
-[ ... ]
-
->  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
->  {
->  	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
->  	u32 tx_coal_timer = priv->tx_coal_timer[queue];
-> -	struct stmmac_channel *ch;
->  	struct napi_struct *napi;
->  
->  	if (!tx_coal_timer)
->  		return;
->  
-> -	ch = &priv->channel[queue];
-> -	napi = tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-> +	napi = stmmac_tx_napi(priv, tx_q);
->  
->  	/* Arm timer only if napi is not already scheduled.
->  	 * Try to cancel any timer if napi is scheduled, timer will be armed
-
-[Severity: High]
-This is a pre-existing issue, but can an in-flight xmit arm txtimer here after
-__stmmac_release() has already cancelled it?
-
-__stmmac_release() cancels the timers before it stops the transmit path:
-
-	stmmac_disable_all_queues(priv);
-
-	for (chan = 0; chan < priv->plat->tx_queues_to_use; chan++)
-		hrtimer_cancel(&priv->dma_conf.tx_queue[chan].txtimer);
-
-	netif_tx_disable(dev);
-
-An xmit that has already passed the !napi_is_scheduled() check in
-stmmac_tx_timer_arm() can call hrtimer_start() after hrtimer_cancel() has
-returned.
-
-When the interface is running and either the old or the new MTU is above 1500,
-stmmac_change_mtu() reopens it straight away:
-
-stmmac_change_mtu()
-  __stmmac_release()
-  __stmmac_open()
-    memcpy(&priv->dma_conf, dma_conf, sizeof(*dma_conf));
-
-Would that memcpy() overwrite the embedded txtimer while it is still linked in
-the hrtimer queue, corrupting the queue or leading to a call through a NULL
-callback pointer?
-
-stmmac_xdp_release() calls netif_tx_disable() before disabling NAPI and
-cancelling the timers. Could __stmmac_release() use the same order?
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but the kernel-doc for
-stmmac_tx_timer(), just below this function, says:
-
- * This is the timer handler to directly invoke the stmmac_tx_clean.
-
-The handler only disables the DMA TX interrupt and calls __napi_schedule(). It
-never calls stmmac_tx_clean() itself. Could the description be updated?
-
-[ ... ]
-
-> @@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
->  		set_ic = true;
->  	else if (!tx_coal)
->  		set_ic = false;
-> -	else if (!netdev_xmit_more())
-> +	else if (!netdev_xmit_more() &&
-> +		 (!hrtimer_active(&tx_q->txtimer) ||
-> +		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
->  		set_ic = true;
-
-[Severity: High]
-Does this bring back the stall that d21a374995df fixed? The check treats an
-active txtimer as a sign that TX work is outstanding, but the timer stays
-armed after the ring has been fully cleaned.
-
-stmmac_tx_timer_arm() starts the timer after every xmit that finds it idle,
-including frames that already carry an IC. stmmac_napi_poll_tx() doesn't touch
-the timer when the clean drains the ring:
-
-	if (pending_packets)
-		stmmac_tx_timer_arm(priv, chan);
-
-With the default tx-usecs=5000 and tx-frames=25, can this happen?
-
-  burst A: ring empty, timer idle, IC set, 5 ms timer started
-  IC interrupt: stmmac_tx_clean() reclaims everything, timer stays queued
-  burst B: hrtimer_active() is true, NAPI is not scheduled, and only a few
-           descriptors are queued, so set_ic = false
-
-Burst B's skbs are then held until burst A's timer expires, even though the
-ring was empty when they were queued. A TSQ-limited sender can't queue more in
-the meantime, so it gets about one prompt completion per timer period.
-
-d21a374995df reported BBR capped at 5.24 Mbit/s against 207 Mbit/s for CUBIC
-when completions waited for this timer. The same condition is used in
-stmmac_tso_xmit().
-
-Should the IC decision depend on whether earlier descriptors are still
-outstanding, or should the timer be cancelled when stmmac_tx_clean() empties
-the ring?
-
-[Severity: Medium]
-Can a frame end up with no IC, no timer and no scheduled NAPI if this runs
-while stmmac_tx_timer() is still executing? hrtimer_active() also returns true
-for a running callback:
-
-	if (timer->is_queued || READ_ONCE(base->running) == timer)
-		return true;
-
-With threaded NAPI, for example:
-
-CPU1
-stmmac_tx_timer()
-  __napi_schedule(napi);      <- callback has not returned yet
-
-CPU2
-NAPI kthread
-  stmmac_tx_clean()           <- nothing pending
-  napi_complete_done()
-
-CPU0
-stmmac_xmit()
-  hrtimer_active() is true, napi_is_scheduled() is false, set_ic = false
-  stmmac_tx_timer_arm()
-    hrtimer_active() is still true, hrtimer_start() is skipped
-
-CPU1
-  return HRTIMER_NORESTART;
-
-The skb then stays on the ring until another xmit on that queue. If BQL has
-stopped the queue, recovery would need the TX watchdog.
-
-stmmac_tso_xmit() has the same check. The test in stmmac_tx_timer_arm() is
-older, but the unconditional end-of-burst IC covered this case until now.
-
-The commit message says "already pending", which corresponds to
-hrtimer_is_queued() rather than hrtimer_active(). Was that the intended test?
-
-[Severity: Medium]
-What prevents another CPU from cancelling the timer after this check has
-relied on it? stmmac_tx_timer_arm() tests NAPI and then cancels, with no lock
-of its own:
-
-	if (unlikely(!napi_is_scheduled(napi))) {
-		...
-	} else {
-		hrtimer_try_to_cancel(&tx_q->txtimer);
-	}
-
-It is called without the TX queue lock from the end of stmmac_napi_poll_tx()
-and stmmac_napi_poll_rxtx(), and from stmmac_finalize_xdp_rx().
-
-Taking the XDP_TX case, with txtimer still queued from an earlier frame:
-
-CPU1
-stmmac_finalize_xdp_rx()
-  stmmac_tx_timer_arm()
-    napi_is_scheduled() is true, takes the else branch
-
-CPU2
-stmmac_napi_poll_tx()
-  napi_complete_done()        <- ring already cleaned
-
-CPU0
-stmmac_xmit()
-  timer active, NAPI not scheduled, set_ic = false
-  stmmac_tx_timer_arm()       <- timer active, nothing to do
-
-CPU1
-    hrtimer_try_to_cancel()   <- removes the timer
-
-Is CPU0's frame then left with no IC, no armed timer and no scheduled NAPI?
-Before this patch it carried its own IC, so the late cancel was harmless.
-stmmac_tso_xmit() is affected in the same way.
-
-Could the arm/cancel decision be serialized with xmit, for example under the
-TX queue lock, or could these callers avoid cancelling?
-
-[Severity: Medium]
-Should this also check that priv->tx_coal_timer[queue] is non-zero before
-skipping the IC?
-
-__stmmac_set_coalesce() in stmmac_ethtool.c accepts tx-usecs 0 with a non-zero
-tx-frames on a live interface. It only stores the new values and leaves a
-pending txtimer alone. Until that timer expires, this check still skips the IC
-in stmmac_xmit() and stmmac_tso_xmit().
-
-If the old timer then fires while the DMA still owns the last descriptor:
-
-stmmac_napi_poll_tx()
-  stmmac_tx_clean()           <- stops on tx_dma_own, pending_packets = true
-  stmmac_tx_timer_arm()
-    if (!tx_coal_timer)
-        return;
-
-The hardware later completes the descriptor with no TX interrupt requested and
-no timer to reclaim it. Does the skb then stay on the ring until later
-traffic, or until the TX watchdog fires if BQL has stopped the queue?
-
-Could __stmmac_set_coalesce() also flush timer-dependent work when it disables
-the timer?
-
-[Severity: Medium]
-Is tx-frames coalescing still ineffective when tx-usecs is 0? For example,
-__stmmac_set_coalesce() accepts:
-
-	ethtool -C <dev> tx-usecs 0 tx-frames 64
-
-In that mode stmmac_tx_timer_arm() returns early, so txtimer is never armed.
-Once any old timer has expired, !hrtimer_active() is always true, and the
-condition reduces to the previous !netdev_xmit_more() test in both
-stmmac_xmit() and stmmac_tso_xmit(). Traffic sent one frame per xmit still
-gets an IC on every frame.
-
-The struct ethtool_coalesce documentation describes this setting as
-coalescing by frame count only:
-
-	(max_frames > 0 && completed_frames >= max_frames)
-
-If the early IC is deliberate, because no timer exists to complete a trailing
-partial batch, could a comment or the commit message say so?
-
-[Severity: Low]
-This is a pre-existing issue, but the comment above this block in
-stmmac_xmit() doesn't match the code:
-
-	/* According to the coalesce parameter the IC bit for the latest
-	 * segment is reset and the timer re-started to clean the tx status.
-
-The code sets the IC on the latest segment when the timer is idle or NAPI is
-scheduled, and stmmac_tx_timer_arm() never re-starts a timer that is already
-active. The new condition relies on the pending timer keeping its original
-expiry. Could the comment be updated along with this change?
-
->  	else if (tx_packets > tx_coal)
->  		set_ic = true;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is tx_coal being compared
-against the wrong unit here? The ethtool uAPI defines tx_max_coalesced_frames
-in packets, and __stmmac_set_coalesce() stores that value unmodified in
-tx_coal_frames.
-
-stmmac_xmit() counts descriptors instead:
-
-	tx_packets = CIRC_CNT(entry + 1, first_tx, priv->dma_conf.dma_tx_size);
-	tx_q->tx_count_frames += tx_packets;
-
-stmmac_tso_xmit() does the same with tx_q->cur_tx. A packet with a head and
-one fragment counts as two, so with tx-frames set to 2 a single such packet
-reaches the threshold on its own.
-
-[Severity: Medium]
-This is a pre-existing issue, but can the TX queue be stopped in the middle of
-a burst with no completion interrupt requested when tx-usecs is 0?
-
-Both stmmac_xmit() and stmmac_tso_xmit() choose the IC first and only then
-check for ring space:
-
-	if (unlikely(stmmac_tx_avail(priv, queue) <= (MAX_SKB_FRAGS + 1))) {
-		...
-		netif_tx_stop_queue(netdev_get_tx_queue(priv->dev, queue));
-	}
-
-If that stops the queue while netdev_xmit_more() is true and the tx-frames
-threshold has not been reached, dev_hard_start_xmit() ends the burst early:
-
-	if (netif_tx_queue_stopped(txq) && skb) {
-		rc = NETDEV_TX_BUSY;
-		break;
-	}
-
-For example, take an empty 64-entry TX ring with a zero frame counter,
-tx-usecs 0, tx-frames 64 and MAX_SKB_FRAGS of 17. A list of more than 45
-single-descriptor skbs stops the queue after the 45th, with no IC set on any
-of them.
-
-stmmac_tx_timer_arm() returns early because tx_coal_timer is 0. Does the queue
-then stay stopped until the TX watchdog resets the adapter?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-stmmac_burst-v1-1-c247e3500dd2%40tesla.com
+pw-bot: cr
