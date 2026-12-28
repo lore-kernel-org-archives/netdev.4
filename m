@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498790;
-	b=hPXMPRdRG345ZN63ovQ2pp5HWQPp5NnHZMPxATJKpDPKnHgqJW3AjL/8m7ATuiFnVHNb
-	 3I55bUR5EmBpmLpRXVeytMHtxVTnKcP2+Q9RZ9688HmUcfTCyyGqLrEZyrr9rCOitBpXQ
-	 kcLiZXrHj0VMx/9uLuD8CzYytW1MRPqZnuRBwxDEMByqAew7E2RadcbVj3AQ82GOIoMLB
-	 yT6Tn/HzA181l3vBSm5rkftp7n3B+ZyCKFGwrRbcknfQmQuHRJF0Gg4RyWYNm1sAag490
-	 DqO/5de7w5FwcCLkeuTebxIG1smUxiTtafSEcSPsfOcyeeCbKcvhH1M6SNmM225utEA==
+	t=1798499682;
+	b=UpXG0cLtXvdIIuistzUZNdU1hinZn7mKZosnohH2D5CpYXSyAdBb0nDMsCe/KoZ1v97s
+	 1UGhfurC1mqTf53PYbmT1eNeJbpuOzv3YgEux43nEuSgcNN02FAygcGmElPkidxPc3x9K
+	 D6HcASRNSTRKbl/UsdUUUBDbr2qmJw/F/qY6/7Vh0tmwG4MbwgAKzQ56bNlbR35mYsFsA
+	 5E7CNI8Av6+3QQp1E/D10KXNDhZ/rMgF1fn81z+VlRCqzfCtrkEJ+76wh+ScVjLPV7Qhb
+	 KZ8tSjyj9MFtpZskukqsjFr2aG/GmdsEvLWjgwEqeTPxuImzCGr2MVlKzmZM3swY6Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498790;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BKnfg4DgIIRnuL+4uCyfzGiA6kt6dpQ39wDmDAjreLo=;
-	b=pO3ByKVOU3tDQdqyX0W/sJW31d66s03JFB1y8gzAjZ9m97Up1Er4ACQCKwLfPvwAWsWn
-	 /uZ/roaDaftDkEbDIqi6xHtODmriji894S7W71B0tVwDr81OLyo1P93DFXkjTXzr7cB6l
-	 60OUaTh/hBSp+oELGOONUYWXqKsbKgAi3AvbYgBTc5b67lhfe0hI8ZNLqEuli0alrX004
-	 JKRkWDDlXym+twR4altZWFZJoph1jk9QplkOPeI6XEBClB6WQfsX6etObtHlWCcckuqyu
-	 3HWGKz6hMpljhTYGoSwJPAbjW0H0UsYTBVawFQYqnJiuyuyhPd4DkjctLXtPKbwx0JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499682;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=EjqVcN7m+IDsmTk9umunAzsCBPk+4QbZlC2DGId5SqU=;
+	b=tqEKF4WY+f8iuDE6bw/r//s3wTAasqj6CW0S4ZH/BhoUpVn9drYCH+HScNJzcei/6+A1
+	 +di45DeLhRmsNXZ1JlgMIkVAtKcRY03QLpYYJPowVXgOf9481INgN1G8pyjWzBn5711X1
+	 YhpJR2PLtnPkaLAgtjW1JEShtR4acvSSJru+m1FIQzDBL2sxziojneZtkOtbruW6yWzT2
+	 H4ORJML3YOjrguURYf+Epix0TE3DaoOaMWnekLt+wgVVLRLvbyEFAZ70Jw+w1jH9tl1xN
+	 S/GKUq9P0o7KB3yUNqGVSa4V9ZLrSzKzNqj1OzaE0YYKITuX7VxYU+j0OHF7IP4D9hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf7LajqI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZSk1YNF;
+	arc=none smtp.remote-ip=74.125.229.131
+Received: from mail-dl2-f3.google.com (mail-dl2-f3.google.com [74.125.229.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D412E606A31F;
-	Mon, 28 Dec 2026 22:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF0F606A689
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADF0F606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf7LajqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52161F000D9;
-	Mon, 28 Dec 2026 22:59:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498790;
-	bh=BKnfg4DgIIRnuL+4uCyfzGiA6kt6dpQ39wDmDAjreLo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bf7LajqISiPbcrfhkfgeiVdpY802E7BElp6gK5OYRb+cvfAXeu/KK5waG21BkRGrl
-	 9lY+4d/0t1LGvBXiedCxcdbM6LK7FuAJ18XBzU8ElNivLBtpgR/pYkGpYb7zbdRXKw
-	 fhCrTa9KxVH3OEfmR7e0J1MhtYkMhQHQyzMan2o2oypDxiGUg8Yrb3uRpBCQvd39dW
-	 Tosj4dZx5ODxr4D5X/KzEpA+/fG88BCqaTzLNxks/0rNJtrDc90dKca/T86eFAaLcK
-	 BLATQ+JdzwLRdWGzYooeNJk/Gn5R9uUp73vSKon0N/ksLShnKzPQnwRo3ezdIcavCH
-	 a2u+zGGxEu98g==
-Subject: Re: [PATCH net] gre: set SKB_GSO_GRE_CSUM when completing GRO
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- alexanderduyck@fb.com, bradfitz@tailscale.com, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 22:59:49 +0000
-Message-ID: <179849878938.2435140.8491465395640622703@kernel.org>
-In-Reply-To: <20261224-gre-gro-csum-v1-1-5c829728dafb@jamessawyer.co.uk>
-References: <20261224-gre-gro-csum-v1-1-5c829728dafb@jamessawyer.co.uk>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZSk1YNF
+Received: by mail-dl2-f3.google.com with SMTP id a92af1059eb24-1521c45a248so3572278c88.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 15:14:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798499681; x=1799104481; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EjqVcN7m+IDsmTk9umunAzsCBPk+4QbZlC2DGId5SqU=;
+        b=QZSk1YNFw4cicLgk72bf6J2XYIvMXeAC0WI4CdP2GLQHLakmfykwo75xV7mUY4hnCX
+         AzXQpfzfEqbmBhWb5hHSswEFGyeaXkGLwNaETQIso2YqD9GaU/rHZj+wOI0+TcpK5pRf
+         HrGYmhBa+i0oogZai4yDxsIKr2vi0MhsupQCVCKTSC8evN0PCXhqCj0KW72rjGgnnMxx
+         dNMCiD9GzQT3m4rjxRFWtwJP6H0fE/FwMdtNJS9hPT7Q+wRmZCLQidVf5eHfNXbBTK09
+         Ty53p99X4H0GLp5lvCaEaRctc0z7+kEGcn237Y9yeK+AwEaWjo/2MVIwbUgIbj6tEgFH
+         TY4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798499681; x=1799104481;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EjqVcN7m+IDsmTk9umunAzsCBPk+4QbZlC2DGId5SqU=;
+        b=lCauxOt4zhrOqR0glCsaUg9avH3TpxPM2lxQnl/uwCDkD0xO6gN+yTuTK95J7SoJYx
+         aIz/NHIonyUtX4DpL6vnsF6yW7Q/o/EmGHEWPJH/WSggzx4jSMszaVHbc/IjVs9wdXkS
+         zsXur+sRMw5fwA3PWqJ8zP1vu3vUeEQw+37TFrpNApgKfQl4ENr05IY+f+i2yndeUC0P
+         j+MWD2Nr0i6hOE93obptGBAE9EycH2APfickhMry4ro1kTcwRsIE1Yjp8ISAsQnO78Vk
+         1Ha6aBrTRzvnSP+iqd3L1uh/2uy0tQ7Ox44tGFYuZftkbzUvY+5SDNfFjUSz/48kZC30
+         kUzg==
+X-Gm-Message-State: AB4q+uHoM/rwuC+iPbN/G1Pxl8xv1MXTjrSFVZ1EoPgh0tG0zNNga+4Q
+	U4FVPJN29gmhQisoTSo1Q475BjEj4tXULB1IPekJOITOHPQFrAXq8nZ7
+X-Gm-Gg: AZFdTZdEVETu1uL6qjS2N1YTDya/Ad7B/0nm3hiFqW6IuwaH2KpBd1XT4W/B2Zptwt1
+	dfZLW4eH5TafWEMyUduIZ1ZBzoG6Y7FQ53Byv7+BCknJ/cUn/1mynXFxD1pli+RbTxVI3QSRU1V
+	SBrOjk9ok6jCRNWv5zbzEYvjp7N+6MsT444KYohgiEk0cb4CU23GQ4ZIOm013gYcLAd7abLfFdX
+	0lBuUHsZ3xBVhr4JSpoj1KDeVZFANY/mbilJP09zX7bakrEw2gxUJLZAH5Bw8XWM+BkF/jpKWYj
+	QwA0Ggi8ZaId/NMLZ62mp+q+rFe3rlh8/QIQTLNajyUqZTygp+hj/vlk9zYh2Z4tF7LmMXjQIL3
+	3v88kWYQjadx7RcsF6D33YMNlbihgA5Mx/vuxVrgv/aK9qA9Q9Qbks98Kn5nS8uqoSpmKs/MGPr
+	3rcnmSNwJU1464KQlIF9ixH6aOXS8PcT9P+IpnJpt6zr9DqharKBR+SoKLoj/yUXXJ0YqfzJJkN
+	vRaDizpfIRw5qJiKYMAyUqG18q1hmB4d6+Uwr0gl4xe4H0OHMFz0BrF85xxvnRT7K82PHBOX+7+
+	BIlHOIn4S1SBNJTo8zQXG1+9qoY/OyLbAaMDHvysFUiU
+X-Received: by 2002:a05:701a:8147:20b0:1b5:a9e0:7f with SMTP id a92af1059eb24-1c9b741404amr19759264c88.6.1798499680676;
+        Mon, 28 Dec 2026 15:14:40 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:70::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm83513815c88.12.2026.12.28.15.14.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:14:40 -0800 (PST)
+Date: Mon, 28 Dec 2026 15:14:34 -0800
+From: Stanislav Fomichev <sdf.kernel@gmail.com>
+To: Mina Almasry <almasrymina@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	Kaiyuan Zhang <kaiyuanz@google.com>, Stanislav Fomichev <sdf@fomichev.me>
+Subject: Re: [PATCH net v2] net: fix skb->unreadable propagation in
+ skb_split() and skb_shift()
+Message-ID: <azLqtlcInMGYCAN2@devvm16445.scu0.facebook.com>
+References: <20261223001347.691421-1-almasrymina@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,172 +99,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261223001347.691421-1-almasrymina@google.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Setting SKB_GSO_GRE_CSUM in gre_gro_complete() breaks the GRE
-  checksum of every full-sized segment when the inner packet is UDP…
-- [Medium] The patch is tagged `Cc: stable@vger.kernel.org` with a Fixes:
-  tag from 2016, but its dependency on commit ab5b219a7340 ("net: gso:…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  gre_gro_receive() compares the wrong word when both GRE_KEY and…
-
---
-
-gre: set SKB_GSO_GRE_CSUM when completing GRO
-
-This patch makes gre_gro_complete() set SKB_GSO_GRE_CSUM instead of
-SKB_GSO_GRE when the GRE header carries a checksum. gre_gso_segment() then
-recomputes the GRE checksum when a merged packet is forwarded and segmented
-again, which fixes the wrong checksum on a shorter last segment.
-
-> Fixes: 2e598af7135d ("gre: Use GSO flags to determine csum need instead of GRE flags")
-> Cc: stable@vger.kernel.org
-
-[Severity: Medium]
-Should the dependency on commit ab5b219a7340 ("net: gso: fall back to
-skb_segment when fraglist cannot satisfy checksum") be recorded on the stable
-tag? It is only mentioned below the --- line, so it is not in the committed
-changelog.
-
-On a tree without that commit, with rx-gro-list enabled, a forwarded fraglist
-packet carrying a GRE checksum can take this path:
-
-gre_gso_segment()
-  skb_mac_gso_segment()
-    ...
-      skb_segment_list()      <- does not set up SKB_GSO_CB() csum state
-  gso_make_checksum(skb, 0)   <- now reached, reads that state
-
-Would every segment then get a wrong GRE checksum, where previously only the
-short last segment did?
-
-The note below the --- line says 6.1 and later already have the prerequisite.
-The stable branches were not available for this review, so that was not
-checked. The Fixes: tag points to a much older commit, and v5.10 for example
-has this path for UDP fraglist packets.
-
-Could the tag use the form from stable-kernel-rules.rst, for example:
-
-Cc: <stable@vger.kernel.org> # 5.10.x: ab5b219a7340: net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
-
-or be limited to the versions that already have the prerequisite?
-
-> diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
-> index c8129782d39de..98200c4dbc13f 100644
-> --- a/net/ipv4/gre_offload.c
-> +++ b/net/ipv4/gre_offload.c
-> @@ -242,7 +242,11 @@ static int gre_gro_complete(struct sk_buff *skb, int nhoff)
->  	__be16 type;
+On 12/23, Mina Almasry wrote:
+> skb_split() and skb_shift() do not accurately maintain skb->unreadable
+> when moving fragments between skbs:
+> 
+> - skb_split_inside_header() moves all fragments out of skb into skb1
+>   (leaving skb with nr_frags == 0 and only host-readable linear memory),
+>   but leaves skb->unreadable set on skb.
+> - skb_split_no_header() unconditionally copies skb->unreadable to skb1
+>   even if 0 fragments were moved to skb1 (k == 0), and leaves
+>   skb->unreadable set on skb when splitting at skb_headlen(skb) moves
+>   all fragments into skb1 (!skb_shinfo(skb)->nr_frags).
+> - skb_shift() neither guards against mixing readable and unreadable
+>   fragments nor propagates skb->unreadable to a fragmentless tgt, and
+>   does not clear skb->unreadable after all fragments are shifted out
+>   of skb.
+> 
+> Leaving skb->unreadable set on a fragmentless skb causes readable linear
+> skbs to be erroneously rejected or dropped by paths checking
+> skb_frags_readable() (such as validate_xmit_unreadable_skb(), skb_copy(),
+> or coalescing), while leaving tgt->unreadable clear or mixing readable
+> and unreadable fragments in tgt causes CPU accesses to unreadable
+> net_iov fragments or violates the single-source netmem invariant.
+> 
+> Fix all three paths so skb->unreadable accurately tracks whether each
+> skb holds unreadable fragments and skb_shift() refuses shifting across
+> mismatched readability when tgt is already unreadable or holds existing
+> fragments.
+> 
+> This issue is theoretical and was found by manual code inspection and
+> LLM review; it was not triggered in production. Compile-tested and
+> boot-tested with the net_core KUnit test suite; not tested on real
+> hardware.
+> 
+> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> Cc: Stanislav Fomichev <sdf@fomichev.me>
+> Signed-off-by: Mina Almasry <almasrymina@google.com>
+> ---
+> v1 -> v2:
+> - Propagate skb->unreadable to tgt in skb_shift() when shifting into a
+>   fragmentless tgt, and refuse shifting across mismatched readability
+>   when tgt is already unreadable or has existing fragments/frag_list
+>   (per Sashiko and Paolo Abeni).
+> - Drop Stanislav's Acked-by due to the skb_shift() change (keep on Cc).
+> - Rebase onto latest net/main.
+> - Link to v1: https://lore.kernel.org/netdev/20261211202342.2015074-1-almasrymina@google.com/
+> 
+> ---
+>  net/core/skbuff.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 5562950060c80..5fccbf071dcc1 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -4543,6 +4543,7 @@ static inline void skb_split_inside_header(struct sk_buff *skb,
 >  
->  	skb->encapsulation = 1;
-> -	skb_shinfo(skb)->gso_type |= SKB_GSO_GRE;
-> +	/* gre_gso_segment() only updates the GRE checksum of the segments
-> +	 * if SKB_GSO_GRE_CSUM is set.
-> +	 */
-> +	skb_shinfo(skb)->gso_type |= (greh->flags & GRE_CSUM) ?
-> +				     SKB_GSO_GRE_CSUM : SKB_GSO_GRE;
-
-[Severity: High]
-Can this give every full-sized segment a wrong GRE checksum when the inner
-packet is UDP (SKB_GSO_UDP_L4) and the egress NIC has NETIF_F_GSO_GRE_CSUM in
-gso_partial_features, as ice and mlx5 do?
-
-The case in question is checksummed GRE with inner UDP, merged with
-rx-udp-gro-forwarding enabled and then forwarded to such a NIC. need_csum is
-now true for these packets, so the GSO_PARTIAL branch is taken:
-
-net/ipv4/gre_offload.c:gre_gso_segment() {
-    ...
-		if (gso_partial && skb_is_gso(skb)) {
-    ...
-			partial_adj = skb->len + skb_headroom(skb) -
-				      SKB_GSO_CB(skb)->data_offset -
-				      skb_shinfo(skb)->gso_size;
-			*pcsum = ~csum_fold((__force __wsum)htonl(partial_adj));
-    ...
-}
-
-This correction assumes that the inner checksum seed was built from the
-aggregate length. tcp_gso_segment() still does that:
-
-	mss *= skb_shinfo(segs)->gso_segs;
-
-Since commit 5f17ae0f595a ("udp: gso: Fix handling checksum in
-__udp_gso_segment"), the UDP side uses a single MSS instead:
-
-net/ipv4/udp_offload.c:__udp_gso_segment() {
-    ...
-	newlen = sizeof(*uh) + mss;
-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-    ...
-}
-
-Does that leave the GRE checksum off by (gso_segs - 1) * gso_size, with the
-NIC then copying it into each wire segment?
-
-Before this patch, the full-sized segments of forwarded GRO packets kept the
-correct checksum of the first packet, and only a short last segment was wrong.
-The mismatch already existed for locally built UDP GSO over checksummed GRE,
-but this change newly sends forwarded GRO traffic through it.
-
-Should gre_gso_segment() skip or adapt partial_adj for SKB_GSO_UDP_L4, or
-should the UDP seed match what the GRE code expects?
-
-This comes from reading the code and was not confirmed on hardware. On ice,
-ice_tso() also subtracts the aggregate length from uh->check, so could the
-inner UDP checksum be wrong on this path as well?
-
+>  	skb_shinfo(skb1)->nr_frags = skb_shinfo(skb)->nr_frags;
+>  	skb1->unreadable	   = skb->unreadable;
+> +	skb->unreadable		   = 0;
+>  	skb_shinfo(skb)->nr_frags  = 0;
+>  	skb1->data_len		   = skb->data_len;
+>  	skb1->len		   += skb1->data_len;
+> @@ -4591,7 +4592,10 @@ static inline void skb_split_no_header(struct sk_buff *skb,
+>  	}
+>  	skb_shinfo(skb1)->nr_frags = k;
 >  
->  	type = greh->protocol;
->  	if (greh->flags & GRE_KEY)
+> -	skb1->unreadable = skb->unreadable;
+> +	if (k)
+> +		skb1->unreadable = skb->unreadable;
+> +	if (!skb_shinfo(skb)->nr_frags)
+> +		skb->unreadable = 0;
+>  }
+>  
+>  /**
+> @@ -4666,6 +4670,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+>  	todo = shiftlen;
+>  	from = 0;
+>  	to = skb_shinfo(tgt)->nr_frags;
+> +	if (unlikely(tgt->unreadable != skb->unreadable) &&
+> +	    (tgt->unreadable || to || skb_has_frag_list(tgt)))
+> +		return 0;
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-gre_gro_receive() compare the wrong word when both GRE_KEY and GRE_CSUM are
-set?
-
-net/ipv4/gre_offload.c:gre_gro_receive() {
-    ...
-		if (greh->flags & GRE_KEY) {
-			/* compare keys */
-			if (*(__be32 *)(greh2+1) != *(__be32 *)(greh+1)) {
-				NAPI_GRO_CB(p)->same_flow = 0;
-				continue;
-			}
-		}
-    ...
-}
-
-With GRE_CSUM set, the word right after the base header holds the checksum and
-reserved field, and the key follows it. gre_build_header() writes the options
-in that order, and gre_parse_header() steps over the checksum before it reads
-the key.
-
-Two tunnels with different keys can have equal checksum words. For example,
-keys 0x00000001 and 0x00010000 contribute the same amount to the 16-bit
-ones' complement sum.
-
-If the outer addresses and the inner flow also match, can packets from both
-tunnels be merged under the GRE header of the first packet? The payload of one
-tunnel would then be delivered, or segmented again and forwarded, under the
-key of the other.
-
-With this patch, the re-segmented packets would also get a freshly computed
-valid checksum over the wrong key.
-
-Could the key comparison skip the checksum section when GRE_CSUM is set?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-gre-gro-csum-v1-1-5c829728dafb%40jamessawyer.co.uk
+Any reason why (tgt->unreadable != skb->unreadable) return 0 is not enough?
+Why add this extra (tgt->unreadable || to || skb_has_frag_list(tgt)))?
+Shouldn't all this be already gated by tcp_skb_can_collapse ?
