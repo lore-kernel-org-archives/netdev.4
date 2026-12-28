@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798477312;
-	b=L7dBnPHCQwJ8a1qFwPlk0vBz0MG8zPyS4b7bZx7yKdZFMz5b7R9EoFrTxC9RxtBUsZUq
-	 K22NgumHAe4Ey2V2JexaoP8VdRr7DJ0J5RwQkZgydBCHqr1hAcfH9RuoePAaKN2ga5LUX
-	 SfYKWvIBFChToI3KG4St2w30KlsGYZEDeNOMHezpRRhyJviW88XOxEp93haw0wSSGWa2U
-	 AmG2l9rhn75NCyaGgOjiqRp6QPcH1MMIEq1/VlEeWbyrG9eVupl+JXpxm8CyW9UabjTBZ
-	 rexdNvdUvZ8XUGvXrh1lbZeYxzf8ZJaWs+N30BEfnugtEzW0mIXM735GP+28Mq/8jIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477312;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798479201;
+	b=y3Clbsx/TgEcOQAXZA3/Ym+UQ1nRkLyuagGeNx6IfAPr2NZo0IFujHWXpGyAPAQVZAF4
+	 jMxZCi91rqWRg7ZfjsZlfCf6ZtKAxIJJg5JL0KLdtsaStg3pKv/hm4M49zAcuMQ6Sn03Y
+	 WMTslgYipYRPuUudt6PGvBpFelBWe35TqW3OSMegH2wsjU0ClQ4uDNkFJHmu3Vb0vKj06
+	 zgs5EqPNtL1/XyG8KKRDfJlT3et5RYPDCYbpFZa/yT9zn/00E6v/T9coWAHeisvtXt/6l
+	 mbZ1q4YFJNn1E4sRSJaeimCa0XU5ShUucQTRDGBZFtTpz9+N9bRSQwc/HOowe6wnKgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479201;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:Received:Received:Received:Received:
-	 Received:Received:Received:From:X-Google-Nh-Sender:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-	b=hp5KqM9ACZUBviVK8WzVOfFX80pKclI5rmwlKtN2+9rfGgCiIoW9zt/4+CuyzgBf7K0a
-	 6jrewNrCyKRXdtwsFw5hsXTTXsSrTHe3HEHv4gwF+o/NMNvtfbEzWM906BQfDLb+Kr2sG
-	 hc2LaCSZ2GDbH6yliLwL6X1ZDHPUC9XI/rPhdGSUXPBMCsm3w0JflQ6Ort114I7rU9/RY
-	 lsmUiSGs6jaWbYR8Hqp8LF6iPTKcQWkghRR6zP/KwJ8NCfoLg5OIn/6GW5TyAQHLSedzJ
-	 Ea54aMdkxiLZ4YQRmbcihp47G4NkH5sBT0r0g9atcDh8psyTVsPaOTbV3ocV7LoeruQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2k2RjH6vc+5Gg1wRBDERVgEhvXEgyZW1bqGWIVHsBB0=;
+	b=AkYuvZzIb4lLsAKb1MGO49n076c16PE8dIZiWpbd20LOjkgkBjNOA8pqT3CCtltQKUAN
+	 0StgcQ8/tSZVLE9WFodTkWy7bceNz+L37xeQrLTC4CKmA9n/IN0F46CfkuFaPdM0EDJO6
+	 IXNb2cvGGKEAnb51hNbPyUSH3APdepdcFeaOMC4bQBR0H6HN29SzfbdMBExeu1kz6hpwG
+	 QWdn6K1thEfw3S6dMEH6BbB/bJZmTtgCRWykY/AxyVx56s54mgZA1b+SC2aQuJtl/tndS
+	 ijc/oQOX8Wb0MQrXZg40NgYu7QVvq/35J5IelIevApyRsMWjmMN7bL3sT2L/k6L+CbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmAyFLFD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfnFpuvK;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E013606A682
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E013606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C586606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C586606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmAyFLFD
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5608e3fb864so63739541cf.3
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:01:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798477310; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fcrc00nFpUuQoKsY5Z4ZKPo+OexKvkUDNQ0175+BwvUP5hb5NQeD9h01DrAVBSUQ1L
-         x0I9aRE7ySmVBINfmC4Qi+W3THzkzuQZ8qkhtU+O+JAYnWyzJrvz1VOyJONRcuzkzrjk
-         RU05svBiogA0aDxBCEJexIdElewygVgN+EzJdi5RloycSQW8wyB5wuieUfkTXfzR9Ee4
-         2KzjxhtMxINj8xsa7Nxx2/SarkQAIZpAc+0+8QyXwDIeNSgOoUhyZjbLPZrc5824zgHL
-         cpGzPSKxFjUNOK474W3L3C9SfoYthPpzC12H421QMMBHDwAw1uvFbm4jq5KYVtIjLPPG
-         DxBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-        fh=t7yQSFwKFYt8lwN5SV7L+HqpIzXMG+C7FnqBpx5HThY=;
-        b=A0mVimO6iB4i8SbmAOw5C2NVK5S366r60oLG0Dc6Vhqd2SWT0v4ot5EBPFWBKpslMV
-         XMYdSbrXyD58w3PYSdybqRHrKf9HMpZ1D6HM0FFx0K6VADlnKxs2u3p4TEQTRvEjkDDm
-         zHIt47Mnn/7YbXKT1T8b3UDDQ7lrQe3U4sK6V7oEjZcLMD+0iuh0ZmpmqMP1CFGkV1vc
-         hnwveqDQGo5nR1ou9DznyrKvBQkJP3S5DSgA8NcUcR7k0mNZcxDK88m8/0DPf82IMJV2
-         NwIqmsq7CNXG4ZxRpX62n/IXfqzqwRQQOCNQqruwS+iZnK7BK3Sz+UfnSKT3Auj513CA
-         N9qA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfnFpuvK
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38af265f23cso12152048eec.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:33:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798477310; x=1799082110; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-        b=QmAyFLFDmn8F1PyQ4vZB38ibzr99FxiZBEusKtyyc6Yig0uxAR6gDZLQBvt4fBKm6A
-         NVadxl6JIrj9e2fDkZRgv6jbBMO9hBejO+OwtVoYBjpAZ8LqzA/Ede96HO0dKwvHEEbX
-         QBRnU+RM2LPIdwtQ/odD1uJRfobasT+jOcU3dolqBq5GC+Gc9ZZ/FqYbN++jv/8BbFkD
-         5iRvMHwhY0pFTKgZhXzm++IS4g2I2rtjeyi+jCeMGgZjsnQok0XyOpahnQ/Wr7rX9eOQ
-         JKYYgYOQlNjZmxlepZHLpoMVrF/KqYNsucqqsyNP2zgMqnOLfjAIkebNSOmTSfH1rTkg
-         k+cw==
+        d=gmail.com; s=20260707; t=1798479199; x=1799083999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2k2RjH6vc+5Gg1wRBDERVgEhvXEgyZW1bqGWIVHsBB0=;
+        b=UfnFpuvKI3hqwPznkXSlxcHBpS9USemTSvhchXZgT6nW3fpXLGtCUaVP67jVXD6edW
+         4yqmERSauhqr0wOy0McgTPo0iQTwCOq1hyHTpBy1N2XPg7n/ElCZvXHu/sfLBzroPaKU
+         Q/p6luHKsbQVu5i892+vcYu77//4fxsEtUuqmOltQSJle3ZL8YJKYkc84CxEKar+C/CK
+         KFGzqo5HIrQ9RqWuOkThKeZkh2W3VA84VjMlXgEEv2G02H5d9zjvGUM47jQcwDISbQCF
+         5tOFuYV32aOArZjDlzMy+dchHaU1g7urHYFhATJrhzvk6MRsl8hIRSbEFwhMQ5lDNNc1
+         3EUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798477310; x=1799082110;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-        b=2TsOiLtMXhfzYt0Gt7Fmi0z9QBRt1k2ERKR5DXceDWbpxQReluJAJ4HfiPYTS20YoP
-         38OaoBEOQEuF6L0NVDWDi9CZbO+2XSDh2YnkooS7OJiVPksrXx2ZX9Hk7e9wufQK8gWb
-         AEDrX8bVletxNIkyHpmuGBUZnmTraSplgdysT8FqqSIbDDrQDIspA1lkvylsUAydpvsg
-         jcYb5mpVyZYlwqawvbefPM+u0ubiU1XVTL9ohWD7tfd7j1osBBlyeGNktHMfOlGbFr9I
-         Ig8DuoExybJBTw4/+pFqP5anDWMHwRRjQOBRM29NfGIw4Qbxm8KFZ0Uv0S9P1EAwrh2P
-         3C5A==
-X-Forwarded-Encrypted: i=1; AL+hErG0oh7sbdtGREfevWoKCkdfsJfYP19wt5tgExRK16cBcoFwgSYia4Mn1hzTZPJxj43gDyJo3vI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGByh/FBhO70H7isiUFQPVT0ApwzGQjV7ljv16+F7ic8L3AfpeV
-	0mz0LOML1BMijsAx3GE+S8xkuLQXvvEsUQMZWXfcI6a0Qg32ZOKU1GTqOIGxXpuZtwwVdFlLL8L
-	7sAOwWDZ6wdvbStVH5NklDL8B7t++B1eDc9KZC59qBQ==
-X-Gm-Gg: AZFdTZfys31mIfwt6k/8Rq58jjgfD6x25gP3mb34kJCWOzSqMhg4+RxPhtAKiDNMmAI
-	xh0LiBY79bSCcSelWjDxBPPzghsicr9x8Eg15oYDwV6bP+g2uhKvluQfZP7ZTtsn56lK5saU+/g
-	pQyJGkTfnl2MKHjAMftYH3k+B/2iOewRdND87SpBvv0gZXLu95/zrIPp/v7Yi9TVHMe8mVJuJr7
-	XL+U6GN3EIELL2ZNz0xgrR09Rw0QwxemT/JFCTSSOw2vFoyfhjtvRSzcJQ4NHzvK6TSFNrT1fwf
-	E+68rppj/81F9i9cc+UHu66BSXrOl1Th9/tgrVO06xO0DVSDd9xmM7u/H8aBKiS6WYnd/emQBUz
-	Nyl/Yj7JlXSZOnk+FpJC75pdOw7ti/G6+38tMcR7c0ZUu8dzRlok0pVXbKgmqXjOo/xzLE3Um3x
-	vgo0k=
-X-Received: by 2002:a05:620a:c43:b0:958:d361:defd with SMTP id
- af79cd13be357-958d361e5aamr2554553485a.80.1798477309335; Mon, 28 Dec 2026
- 09:01:49 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 12:01:47 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 11:57:18 -0500
+        d=1e100.net; s=20260707; t=1798479199; x=1799083999;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2k2RjH6vc+5Gg1wRBDERVgEhvXEgyZW1bqGWIVHsBB0=;
+        b=doIfEkBsG+nSNGYAufqM7G749pbuc9fmTHItltx61VgvhcjaROsyUQXmPXuGVmkEGq
+         uurg6ykLDC+/M5CCZ8Tv08UD2LB+E25/d63+OJD8Xp6YsxrHTvqdxyH+1GT8EWz6YQIU
+         6doNt0EWHlx5mt95u35RDQn6yXzTtGwoRkttfLWHwMDiqKuiX6tOW7KaYS0zVJXu87CV
+         Dkpj5sYKV6M1jlg+sJv8KZi6cRgoviKnsFaAGab3ZTRMT6zqjEMlo7yHWt71fchxSaWf
+         poVvVXxrWr/65fvCyJci+h5ErloA+qB3x4mSE/WSlSrLHlPN7LsxZzfe6oNldu9StTp8
+         CzrA==
+X-Gm-Message-State: AB4q+uF4/obu7LAKkxtjKdwsDpBUllKMxN1YaDwG9Jvj52A8lu1ifiIo
+	MqRGUxANMIhX3oMHyTdGKpFGCW189Mm3/r9YhbrFeZxYXTnSqN0ffoKW
+X-Gm-Gg: AZFdTZehg7plj5rUfTUdqn78gl4BhhB9nuieAVtXhWzB3/hdZsyOrCwFkbBvM8BVn+t
+	3NlT57F/4SYKLIWOgAroDrh2tk/U6bbsiGv4e9+VzquCFWjHp0DHRq7ygbvGDLgO5v1RasLs/69
+	yF6XtU7amFbI8VjNuu7VBtc6kO+fMHkSHXZ9p1OWQoFFdxSHsr6TJaw2Vzf0tYD1ce3MJ+b3V9z
+	BFxuidaPrSNjbCMu60n4j3wyIhjEcIAnu5r6kLwLmY7/ACFd0T2vlLdlf7zPxLFoHONWH0l+766
+	/Z+1/IE7306TsHYlleyhNOb3CpFIWQmZrJx+j1pWyRbxSJ+7klyw+w0UElQDknsleKF1hLvY9h7
+	ygBmQ2mXZ30WTeL6lyPgBOJAqAqg+ARDt70eQWfzkSnQIDx5UUe/t/3QuYfDt1fG4lQsmYMTnVY
+	8VEU/fv2A0YsimngAf7oCxNdb2jJym5nyo4mke2zgyluX70e9Kev+71x8XFShBjMYKa4QQYOC2t
+	GO138QYsJbCmCYm+11ZziR3yV77P+Lv57dVZ90vp04h8Ld3CDvQfjPW+zheKiP4yIQo1iC8krBf
+	m1y19EsYcjHZc6EKY9rXa6DuneXlayf9l2m6sjfb7qg9358bkjydaezt/H4Dh0ZLGrLAg/1PQpo
+	2a/jBrzNl2TVVbsjDI4f3QZuddsuZLyTy1cScJ2fLJUd7
+X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr31742411eec.0.1798479199166;
+        Mon, 28 Dec 2026 09:33:19 -0800 (PST)
+Received: from DESKTOP-TQQQPP3 ([211.226.111.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm33345390eec.26.2026.12.28.09.33.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 09:33:18 -0800 (PST)
+From: GeunSoo Son <soovwv@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-ppp@vger.kernel.org,
+	Qingfang Deng <qingfang.deng@linux.dev>
+Subject: [PATCH net v3] pptp: make the call id table per network namespace
+Date: Tue, 29 Dec 2026 02:33:04 +0900
+Message-ID: <20261228173304.999441-1-soovwv@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,185 +98,350 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:42:26 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:41:07 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:39:02 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:18:25 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:13:35 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:02:45 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 09:06:21 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 08:55:42 -0500
-From: liu1298662399@gmail.com
-X-Google-Nh-Sender: AW_J_Uq_ng7uMHkxgJqP_rkNfXpjoLeNsjeSHdKx6WtA-cTEkVg02CwVl22ERGFY2HdwBtKAOUnxDbrMyBseRuuaRZjjPnySCwi4B9rab6PT_hUhwRam0veOs_hbDnLWPUP5fgL0DUKyQh405heopaS8fD2MBSgbF-MTJeLx4s_BZDqq5mRNKwS2hTgHuTjaP9LRYhyvgxzGZjdl1pJ8KkXyMjU6YhxANCeQKJIyWStkgz94mLe51tdF5yRbI-S8W9ojRw
-Date: Mon, 28 Dec 2026 12:01:47 -0500
-X-Gm-Features: Aa3M54oJLE65C3-F0s9E0dgwbzE8EmZeFEgyYL5s5owkmztKDh0RdfVQ2glaQQs
-Message-ID: <nh-34c4c517-9b38-4700-b8a7-8d6c1a65c5d9@google.com>
-Subject: [PATCH 6.1.y] net: usb: ipheth: fix carrier_work UAF on disconnect
-To: stable@vger.kernel.org
-Cc: doruk@0sec.ai, andrew+netdev@lunn.ch, netdev@vger.kernel.org, 
-	linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-From: Doruk Tan Ozturk <doruk@0sec.ai>
+The PPTP driver keeps one call id table, callid_sock[] with
+callid_bitmap, for all network namespaces, and none of its users checks
+the namespace:
 
-[ Upstream commit fde39b8a521780391fb4e5bda2c0aa4928947f12 ]
+ - pptp_rcv() looks a socket up by call id and source address only, so a
+   GRE packet received in one namespace can reach a PPTP socket of
+   another one.
+ - bind() fails with -EBUSY when another namespace uses the call id.
+ - connect() fails with -EALREADY when another namespace has a session
+   with the same peer address and call id.
 
-ipheth_sndbulk_callback() re-arms the carrier-check work on any
-non-zero URB status:
+The transmit path has used the namespace of the socket since commit
+08252b32311c ("pptp: lookup route with the proper net namespace"), and
+PPPoE, GRE and L2TP already do their lookups per namespace.
 
-	else
-		schedule_delayed_work(&dev->carrier_work, 0);
+A process that has CAP_NET_RAW in its own network namespace and knows
+the call id and peer address of a session in another namespace can pass
+frames to that session and disrupt it, even when there is no network
+path between the two namespaces. Calling bind() and connect() needs no
+capability.
 
-Nothing ties that to the interface being up, so the work can be armed
-again after ipheth_close() has already drained it, and stay armed
-until the netdev whose private area embeds it is freed.
+Keep the bound sockets in an XArray per namespace. The receive path uses
+the namespace of the receiving device; bind(), connect() and release()
+use that of the socket. A socket no longer gets GRE packets that arrive
+in another namespace. The XArray also finds a free call id when bind()
+is given 0, so the array, the bitmap and chan_lock go away.
 
-On unplug with a TX URB in flight, ipheth_disconnect() drains the work
-through unregister_netdev() -> ipheth_close() ->
-cancel_delayed_work_sync() and only then calls ipheth_kill_urbs().
-usb_kill_urb() completes the in-flight TX URB with -ENOENT, so
-ipheth_sndbulk_callback() runs after the drain and re-arms
-carrier_work.
+bind() now allocates XArray nodes and can fail with -ENOMEM.
+add_chan() tests for err < 0 because xa_alloc_cyclic() returned 1 after
+a wrap before commit 4c97a17a252b ("xarray: make xa_alloc_cyclic()
+return 0 on all success cases"). connect() now also sees a socket bound
+to call id 65535; the old loop stopped one before it.
 
-The same completion also re-arms the work if the interface is only
-brought down while a TX URB is in flight, and
-ipheth_carrier_check_work() then keeps re-queueing itself once a
-second. unregister_netdev() does not call ipheth_close() for an
-already-down interface, so nothing drains it on the later unplug
-either.
+I led this work and used an AI coding assistant as a tool for research,
+code, tests and text. The bug was found with it, by searching the socket
+families for missing namespace checks. Test programs confirmed it on
+mainline, with no kernel change and no error injection.
 
-In both cases free_netdev() frees the netdev while carrier_work is
-still pending, and ipheth_carrier_check_work() dereferences freed
-memory.
+With this patch the same programs no longer show the problem on a kernel
+with KASAN and lockdep. The kernel selftests have no PPTP test, and I
+did not run the other selftests.
 
-Tie the work to the interface state instead of chasing the completion:
-disable it in ipheth_close() and enable it in ipheth_open(), so a
-schedule_delayed_work() from the URB completion is a no-op whenever
-the interface is not up. disable_delayed_work_sync() also waits for a
-running instance, so it fully replaces the cancel_delayed_work_sync()
-it takes the place of. The work starts out disabled in ipheth_probe()
-so the enable/disable counts balance from the first open.
-
-Reproduced under KASAN on linux-next (next-20260731) with dummy_hcd and
-raw-gadget standing in for the device, driving the second path above (the
-interface is already down, so unregister_netdev() does not call
-ipheth_close()): 15 of 15 unpatched boots report a slab-use-after-free in
-__run_timers(), freed by ipheth_disconnect() and re-armed from
-ipheth_sndbulk_callback() via queue_delayed_work_on(). The
-same trigger on a kernel differing only by this patch reports 0 of 15,
-and the carrier check still functions across open/close cycles.
-
-The reproducer needs an attached USB device that stops draining bulk OUT,
-plus a link down and unplug, driven as root. It is not a privilege
-boundary crossing and no exploit primitive was developed.
-
-Found by 0sec (https://0sec.ai).
-
-Fixes: bb1b40c7cb86 ("usbnet: ipheth: prevent TX queue timeouts when
-device not ready")
-Cc: stable@vger.kernel.org
-Signed-off-by: Doruk Tan Ozturk <doruk@0sec.ai>
-Link: https://patch.msgid.link/20260802120602.42595-1-doruk@0sec.ai
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.6.y: serialize TX rearming with close on old workqueues ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-[ jiawen: Apply 6.6.y commit 4a3f0b22d947 to 6.1. Its lock and
-  state flag replace disable_delayed_work_sync() on this branch. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
+Signed-off-by: GeunSoo Son <soovwv@gmail.com>
 ---
-Backport validation: A 6.1.196 dummy_hcd/raw-gadget QEMU test reproduced
-ODEBUG: free active before the fix; the warning disappeared afterwards.
-The test did not observe a later use-after-free read.
+v3:
+ - don't erase index 0 of the XArray when a socket that was never bound
+   is closed; XA_FLAGS_ALLOC1 reserves it (sashiko review of v2). In my
+   tests this did not lead to a wrong call id.
+v2: https://lore.kernel.org/netdev/20261224154936.323616-1-soovwv@gmail.com/
+ - XArray per namespace instead of a 64K array, as discussed with
+   Qingfang Deng; this also removes the 520 KiB allocation that the
+   sashiko.dev review of v1 commented on
+ - use my real name, as requested by Qingfang Deng
+v1: https://lore.kernel.org/netdev/20261223085511.72263-1-soovwv@gmail.com/
 
- drivers/net/usb/ipheth.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+Tested on the base commit with KASAN and lockdep: packets no longer
+cross between two namespaces, and bind() and connect() no longer fail
+because of the other namespace. Filling the automatic call id range, 40
+seconds of bind() and close() under GRE traffic, and bind() failures
+from failslab gave no warning. A build that prints index 0 shows that
+closing an unbound socket clears it with v2 and leaves it with v3.
 
-diff --git a/drivers/net/usb/ipheth.c b/drivers/net/usb/ipheth.c
-index 17844c07305c..38bffe69aafe 100644
---- a/drivers/net/usb/ipheth.c
-+++ b/drivers/net/usb/ipheth.c
-@@ -96,6 +96,8 @@ struct ipheth_device {
- 	u8 bulk_in;
- 	u8 bulk_out;
- 	struct delayed_work carrier_work;
-+	spinlock_t carrier_lock; /* protects carrier_work_enabled */
-+	bool carrier_work_enabled;
- 	bool confirmed_pairing;
- };
+I did not repeat the other tests and timings listed in v2, because only
+del_chan() has changed since then.
 
-@@ -216,6 +218,7 @@ static void ipheth_rcvbulk_callback(struct urb *urb)
- static void ipheth_sndbulk_callback(struct urb *urb)
+The review of v2 also lists older issues in pptp_connect(), such as two
+connect() calls at the same time both passing the -EALREADY check. The
+unpatched driver has them too, so I left them out of this fix.
+
+A sender that has a route to the session and can spoof the peer address
+can still pass frames to it; PPTP has no authentication for that.
+
+A reproducer is available and can be sent privately to the maintainers.
+
+ drivers/net/ppp/pptp.c | 139 ++++++++++++++++++++++++++---------------
+ 1 file changed, 87 insertions(+), 52 deletions(-)
+
+diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
+index a797a06..9540419 100644
+--- a/drivers/net/ppp/pptp.c
++++ b/drivers/net/ppp/pptp.c
+@@ -13,7 +13,6 @@
+ #include <linux/netdevice.h>
+ #include <linux/net.h>
+ #include <linux/skbuff.h>
+-#include <linux/vmalloc.h>
+ #include <linux/init.h>
+ #include <linux/ppp_channel.h>
+ #include <linux/ppp_defs.h>
+@@ -25,7 +24,7 @@
+ #include <linux/ip.h>
+ #include <linux/rcupdate.h>
+ #include <linux/security.h>
+-#include <linux/spinlock.h>
++#include <linux/xarray.h>
+ 
+ #include <net/sock.h>
+ #include <net/protocol.h>
+@@ -34,6 +33,8 @@
+ #include <net/route.h>
+ #include <net/gre.h>
+ #include <net/pptp.h>
++#include <net/net_namespace.h>
++#include <net/netns/generic.h>
+ 
+ #include <linux/uaccess.h>
+ 
+@@ -41,22 +42,33 @@
+ 
+ #define MAX_CALLID 65535
+ 
+-static DECLARE_BITMAP(callid_bitmap, MAX_CALLID + 1);
+-static struct pppox_sock __rcu **callid_sock;
++static unsigned int pptp_net_id __read_mostly;
+ 
+-static DEFINE_SPINLOCK(chan_lock);
++struct pptp_net {
++	/* bound sockets, indexed by local call id */
++	struct xarray chans;
++	/* where the search for a free call id starts */
++	u32 next_call_id;
++};
+ 
+ static struct proto pptp_sk_proto __read_mostly;
+ static const struct ppp_channel_ops pptp_chan_ops;
+ static const struct proto_ops pptp_ops;
+ 
+-static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
++static struct pptp_net *pptp_pernet(struct net *net)
++{
++	return net_generic(net, pptp_net_id);
++}
++
++static struct pppox_sock *lookup_chan(struct net *net, u16 call_id,
++				      __be32 s_addr)
  {
- 	struct ipheth_device *dev;
-+	unsigned long flags;
- 	int status = urb->status;
-
- 	dev = urb->context;
-@@ -229,11 +232,14 @@ static void ipheth_sndbulk_callback(struct urb *urb)
- 		dev_err(&dev->intf->dev, "%s: urb status: %d\n",
- 		__func__, status);
-
--	if (status == 0)
-+	if (status == 0) {
- 		netif_wake_queue(dev->net);
--	else
--		// on URB error, trigger immediate poll
--		schedule_delayed_work(&dev->carrier_work, 0);
-+	} else {
-+		spin_lock_irqsave(&dev->carrier_lock, flags);
-+		if (dev->carrier_work_enabled)
-+			schedule_delayed_work(&dev->carrier_work, 0);
-+		spin_unlock_irqrestore(&dev->carrier_lock, flags);
-+	}
++	struct pptp_net *pn = pptp_pernet(net);
+ 	struct pppox_sock *sock;
+ 	struct pptp_opt *opt;
+ 
+ 	rcu_read_lock();
+-	sock = rcu_dereference(callid_sock[call_id]);
++	sock = xa_load(&pn->chans, call_id);
+ 	if (sock) {
+ 		opt = &sock->proto.pptp;
+ 		if (opt->dst_addr.sin_addr.s_addr != s_addr)
+@@ -69,64 +81,62 @@ static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
+ 	return sock;
  }
-
- static int ipheth_carrier_set(struct ipheth_device *dev)
-@@ -334,6 +340,7 @@ static int ipheth_open(struct net_device *net)
+ 
+-static int lookup_chan_dst(u16 call_id, __be32 d_addr)
++static bool lookup_chan_dst(struct net *net, u16 call_id, __be32 d_addr)
  {
- 	struct ipheth_device *dev = netdev_priv(net);
- 	struct usb_device *udev = dev->udev;
-+	unsigned long flags;
- 	int retval = 0;
-
- 	usb_set_interface(udev, IPHETH_INTFNUM, IPHETH_ALT_INTFNUM);
-@@ -346,6 +353,9 @@ static int ipheth_open(struct net_device *net)
- 	if (retval)
- 		return retval;
-
-+	spin_lock_irqsave(&dev->carrier_lock, flags);
-+	dev->carrier_work_enabled = true;
-+	spin_unlock_irqrestore(&dev->carrier_lock, flags);
- 	schedule_delayed_work(&dev->carrier_work, IPHETH_CARRIER_CHECK_TIMEOUT);
- 	return retval;
++	struct pptp_net *pn = pptp_pernet(net);
++	XA_STATE(xas, &pn->chans, 0);
+ 	struct pppox_sock *sock;
+ 	struct pptp_opt *opt;
+-	int i;
++	bool found = false;
+ 
+ 	rcu_read_lock();
+-	i = 1;
+-	for_each_set_bit_from(i, callid_bitmap, MAX_CALLID) {
+-		sock = rcu_dereference(callid_sock[i]);
+-		if (!sock)
++	xas_for_each(&xas, sock, MAX_CALLID) {
++		if (xas_retry(&xas, sock))
+ 			continue;
+ 		opt = &sock->proto.pptp;
+ 		if (opt->dst_addr.call_id == call_id &&
+-			  opt->dst_addr.sin_addr.s_addr == d_addr)
++		    opt->dst_addr.sin_addr.s_addr == d_addr) {
++			found = true;
+ 			break;
++		}
+ 	}
+ 	rcu_read_unlock();
+ 
+-	return i < MAX_CALLID;
++	return found;
  }
-@@ -353,8 +363,12 @@ static int ipheth_open(struct net_device *net)
- static int ipheth_close(struct net_device *net)
+ 
++/* Returns 0, -EBUSY when the call id is taken or none is free, or -ENOMEM. */
+ static int add_chan(struct pppox_sock *sock,
+ 		    struct pptp_addr *sa)
  {
- 	struct ipheth_device *dev = netdev_priv(net);
-+	unsigned long flags;
-
- 	netif_stop_queue(net);
-+	spin_lock_irqsave(&dev->carrier_lock, flags);
-+	dev->carrier_work_enabled = false;
-+	spin_unlock_irqrestore(&dev->carrier_lock, flags);
- 	cancel_delayed_work_sync(&dev->carrier_work);
+-	static int call_id;
+-
+-	spin_lock(&chan_lock);
+-	if (!sa->call_id)	{
+-		call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, call_id + 1);
+-		if (call_id == MAX_CALLID) {
+-			call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, 1);
+-			if (call_id == MAX_CALLID)
+-				goto out_err;
+-		}
+-		sa->call_id = call_id;
+-	} else if (test_bit(sa->call_id, callid_bitmap)) {
+-		goto out_err;
+-	}
++	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
++	u32 call_id = sa->call_id;
++	int err;
+ 
++	if (call_id)
++		err = xa_insert(&pn->chans, call_id, sock, GFP_KERNEL);
++	else
++		/* MAX_CALLID itself is only bound on request */
++		err = xa_alloc_cyclic(&pn->chans, &call_id, sock,
++				      XA_LIMIT(1, MAX_CALLID - 1),
++				      &pn->next_call_id, GFP_KERNEL);
++	if (err < 0)
++		return err;
++
++	sa->call_id = call_id;
+ 	sock->proto.pptp.src_addr = *sa;
+-	set_bit(sa->call_id, callid_bitmap);
+-	rcu_assign_pointer(callid_sock[sa->call_id], sock);
+-	spin_unlock(&chan_lock);
+ 
  	return 0;
+-
+-out_err:
+-	spin_unlock(&chan_lock);
+-	return -1;
  }
-@@ -482,6 +496,7 @@ static int ipheth_probe(struct usb_interface *intf,
- 	if (retval)
- 		goto err_get_macaddr;
+ 
+ static void del_chan(struct pppox_sock *sock)
+ {
+-	spin_lock(&chan_lock);
+-	clear_bit(sock->proto.pptp.src_addr.call_id, callid_bitmap);
+-	RCU_INIT_POINTER(callid_sock[sock->proto.pptp.src_addr.call_id], NULL);
+-	spin_unlock(&chan_lock);
++	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
++	u16 call_id = sock->proto.pptp.src_addr.call_id;
++
++	/* 0 if the socket was never bound; XA_FLAGS_ALLOC1 reserves index 0 */
++	if (call_id)
++		xa_erase(&pn->chans, call_id);
+ }
+ 
+ static struct rtable *pptp_route_output(const struct pppox_sock *po,
+@@ -368,7 +378,8 @@ static int pptp_rcv(struct sk_buff *skb)
+ 		/* if invalid, discard this packet */
+ 		goto drop;
+ 
+-	po = lookup_chan(ntohs(header->call_id), iph->saddr);
++	po = lookup_chan(dev_net(skb->dev), ntohs(header->call_id),
++			 iph->saddr);
+ 	if (po) {
+ 		skb_dst_drop(skb);
+ 		nf_reset_ct(skb);
+@@ -402,9 +413,8 @@ static int pptp_bind(struct socket *sock, struct sockaddr_unsized *uservaddr,
+ 		goto out;
+ 	}
+ 
+-	if (add_chan(po, &sp->sa_addr.pptp))
+-		error = -EBUSY;
+-	else
++	error = add_chan(po, &sp->sa_addr.pptp);
++	if (!error)
+ 		sk->sk_state |= PPPOX_BOUND;
+ 
+ out:
+@@ -429,7 +439,8 @@ static int pptp_connect(struct socket *sock, struct sockaddr_unsized *uservaddr,
+ 	if (sp->sa_protocol != PX_PROTO_PPTP)
+ 		return -EINVAL;
+ 
+-	if (lookup_chan_dst(sp->sa_addr.pptp.call_id, sp->sa_addr.pptp.sin_addr.s_addr))
++	if (lookup_chan_dst(sock_net(sk), sp->sa_addr.pptp.call_id,
++			    sp->sa_addr.pptp.sin_addr.s_addr))
+ 		return -EALREADY;
+ 
+ 	lock_sock(sk);
+@@ -644,19 +655,43 @@ static const struct gre_protocol gre_pptp_protocol = {
+ 	.handler = pptp_rcv,
+ };
+ 
++static __net_init int pptp_init_net(struct net *net)
++{
++	struct pptp_net *pn = pptp_pernet(net);
++
++	xa_init_flags(&pn->chans, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
++
++	return 0;
++}
++
++static __net_exit void pptp_exit_net(struct net *net)
++{
++	struct pptp_net *pn = pptp_pernet(net);
++
++	/* a failed bind() can leave empty nodes behind */
++	xa_destroy(&pn->chans);
++}
++
++static struct pernet_operations pptp_net_ops = {
++	.init = pptp_init_net,
++	.exit = pptp_exit_net,
++	.id   = &pptp_net_id,
++	.size = sizeof(struct pptp_net),
++};
++
+ static int __init pptp_init_module(void)
+ {
+ 	int err = 0;
+ 	pr_info("PPTP driver version " PPTP_DRIVER_VERSION "\n");
+ 
+-	callid_sock = vzalloc(array_size(sizeof(void *), (MAX_CALLID + 1)));
+-	if (!callid_sock)
+-		return -ENOMEM;
++	err = register_pernet_subsys(&pptp_net_ops);
++	if (err)
++		return err;
+ 
+ 	err = gre_add_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
+ 	if (err) {
+ 		pr_err("PPTP: can't add gre protocol\n");
+-		goto out_mem_free;
++		goto out_unregister_pernet;
+ 	}
+ 
+ 	err = proto_register(&pptp_sk_proto, 0);
+@@ -677,8 +712,8 @@ out_unregister_sk_proto:
+ 	proto_unregister(&pptp_sk_proto);
+ out_gre_del_protocol:
+ 	gre_del_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
+-out_mem_free:
+-	vfree(callid_sock);
++out_unregister_pernet:
++	unregister_pernet_subsys(&pptp_net_ops);
+ 
+ 	return err;
+ }
+@@ -688,7 +723,7 @@ static void __exit pptp_exit_module(void)
+ 	unregister_pppox_proto(PX_PROTO_PPTP);
+ 	proto_unregister(&pptp_sk_proto);
+ 	gre_del_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
+-	vfree(callid_sock);
++	unregister_pernet_subsys(&pptp_net_ops);
+ }
+ 
+ module_init(pptp_init_module);
 
-+	spin_lock_init(&dev->carrier_lock);
- 	INIT_DELAYED_WORK(&dev->carrier_work, ipheth_carrier_check_work);
-
- 	retval = ipheth_alloc_urbs(dev);
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
