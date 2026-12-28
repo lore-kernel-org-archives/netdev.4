@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798439279;
-	b=wSQ/2DpWZYO/QJD626XU+wFSkJPmoOA1z3u9+MxMQ+t2+ra2Tc0QWi1q9sxksYoDKN1t
-	 6qNskZg/HZtU/tsX1BcrTDOZacxIIWCfj8/tv3rcZvsmuaJpdTGQw1DmJCTI4VC/ZeW7b
-	 VAUZrS1Gx8JIzN9AtGFTTNCiPFqFPoou/OFsfi2uwfundCQ3q1IeMW5WnukPdOMOzOCRl
-	 ljrHZOd81/gk/zW36FP/Odi3AJeLmbIAx1ZhdRVCwMJOCVTTeRHFUSk2E+LfNyi62McNP
-	 n5Ud8yxl5k7JKX4hRwJzYRvJrXuKsPN+h3n4U2vf8crv/dM3dARSBnXv/5ekyOgQ+8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439279;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=571ezrbqTA5LZ9Py5+Oqncvkqdio7+KcUHDUOxlze7Y=;
-	b=hTt5IgMLb6BFzdG9uO/74cYT/I/A4W41FSHzW3xtRZGhCcPkZ6n2T9lw2bK9JAt+zK53
-	 1CfpHahu6RMEIJ9al6SlTB/bsFhX6468viz5V8jb9S24lxk54l4iB5DFuUUOBo63ljakS
-	 p6qg3Z1UoJLGrPhy2Km2ZZe+8nnmzkzLnHEhIeOqIWYhO46ZF1qti/hmXJm7i7FCSBI6S
-	 HF9QQdh7gIPL6C16gaGC18Y+rZbPNCBMpnEc8xbMX9NS4YGNe0scfRhroD6qVGdviMI4Z
-	 yvrNR1qkFvmxVC9I2VkE+NNxuxyt0uudOQIMUkhTYjxx09eEFaFSmmj6eQ21JnsFZFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WkqHbAwP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011066.outbound.protection.outlook.com [40.93.194.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798439549;
+	b=Rr9BjRGAa32o/Sh57Tzw6HKSQkVw33lHuWQFoGNuNHLuAD7HRFIHO/jTNvwDtU7KX2qE
+	 un4aehrirgd+ygbzU5pEWHIH8HanfMxn1Bsh0Qncpg2T9Hf5V6TltpxmZ+i6GMtUhC5Og
+	 hZ+ylYS77Ps8xaIJmeaielPGHTWKKPzhyuxajv4YbBqSuMFDOTCn70EUAxpvP35Yz6PVv
+	 4OX+dknMSGE/IZo7fiypSspfWx/6aEZPOWq1ATcBjkOeCnlPE2nalRuramhqo31nxXGFQ
+	 nJ+uum8c+hEb85DrvI2ZeqZpxL4cMerZODKhmLmVGrcGxobGaROLapg0R5X88CZgRkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439549;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yvIhvBwfVn2jVihUGcpqrxdB/hADZ9gZsApQo3V3IXw=;
+	b=p5qiiQkU8S8hTb6MtiSbAnyLpSqTaKYvaCcGr04gGyE3g0yGZ4aa21rfNANlvZLRAOQh
+	 U0guR6bbc7LHX3PE1FaFveojRJJ6w130xEAxcIYfMmJVSwMjyUgbhC82yKg/OvG4Mm3B8
+	 QwJwNyl5aKVSmubZcND9LflHXvaC5Vax7B0xzcHenbxMUT13TQW85PC3bP8d+QRjhmd7D
+	 T99VefTIt12xBQqoPBBUfF9+M9Ei/VSXgm1qPcmpzzmKU7rzs020lQQaL60kN0Qc3T07p
+	 Vb54l5PTLm59ZV8WR1KAFg39xZyvab5kS2RE+pTF2uNkOEQp8p4HJ23mp8s3B/07fgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK2cgdzZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB65606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 06:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB65606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A031606A682
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 06:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WkqHbAwP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Lg2SmeElkCk767gEgeflbcgtupDV7ZKoLCEGNtKQ+XTFLJq4fVbkyewUpxVXkQzpbQ2zrLFu4aDCN9QXT98rXokV/I28zdnz25UhNzeH9v/wckb8Zxmu1mvoRDUw+AIZB8RxjQ3dt+uxY6W+OjMll8YKr2CJJyv9V7jEbQEgFP2e9tji2UEF7OuSaXOZvdIaH8xl5FKhLBmYLN3KIuStep6evGOC0ujM1hWEj80EP+rZPmsmkKcR8HJiNX6j1oNJ/pSpvy372tIwVCYWTKRPHQaemioYGRId0p/9En+FhqcPBCARqYF4uOzAi+OJ2jBWQlcR7IV3E1H8xvdMwLB3GA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=571ezrbqTA5LZ9Py5+Oqncvkqdio7+KcUHDUOxlze7Y=;
- b=d4x8AZzhYNdu/sDmhfLE9ivZEoKMBNgRmgNjF4r4dFESAP2bDouAPGgH1VEp1DUpBMhpY3FaXJL6PiHDg1jL8koylxBzi9nqHj27C9wFxQyq0j0nfK9kEu4vdxfUMcr1vbokVGwdcGsoOiC3WIVZVXSmcT00AGLOkoPs7cJG/FpPL+lRzie/Nfk1K0kBFoHHywI/vvN9KsO/7+TmgCSswMKoHreD8OH2u3sUmlGPEjkJmpsea7uBXNxTq6YxOKgNwQqMt47UWChD1s+JSOv8SK/ogs32fR/oT8OnfAg6dR+TvekaTcMgTz1sjJ2VkglMPzKzd/kdoxpyECGJQRXowA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=571ezrbqTA5LZ9Py5+Oqncvkqdio7+KcUHDUOxlze7Y=;
- b=WkqHbAwPSJv0TB8YCJSVphJN8DkqAVFXZhCH08r4LwaS1w5zHB9H9QqKEcn2t8GBq1hZKrVcOE1YK8ouD7hlqf2PGEELAqQ/OyDStdn5oE8rK2l//SgkATMXEyOErvRvp+WKI4uvTAVXIzX8GScQ0l4sYjKhHqrJcjCPb/dSMLeGoGJicNzaxIZv4pUNElbQhsKivjW89unJidEywhKkOUBhgkM79TS2HJZBNxWgYalADPeHxV0f2RcatSxVob4xrXSLtehJXwJ2dx5ORaKjO5BYydXJ0nuEPvXberyoypc2tQcVUWiSqHpuCY5flgDP1ghhAq/oC6+fYpQEuMJIDQ==
-Received: from BN9PR03CA0934.namprd03.prod.outlook.com (2603:10b6:408:108::9)
- by DS0PR12MB999290.namprd12.prod.outlook.com (2603:10b6:8:424::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 06:27:56 +0000
-Received: from BN7PEPF0000009F.namprd04.prod.outlook.com
- (2603:10b6:408:108:cafe::37) by BN9PR03CA0934.outlook.office365.com
- (2603:10b6:408:108::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
- 28 Dec 2026 06:27:56 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BN7PEPF0000009F.mail.protection.outlook.com (10.167.248.151) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 06:27:55 +0000
-Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 27 Dec
- 2026 22:27:40 -0800
-Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail203.nvidia.com
- (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 27 Dec
- 2026 22:27:40 -0800
-Received: from vdi.nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.9)
- with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Sun, 27
- Dec 2026 22:27:38 -0800
-From: Moshe Shemesh <moshe@nvidia.com>
-To: <netdev@vger.kernel.org>, Stephen Hemminger <stephen@networkplumber.org>,
-	David Ahern <dsahern@gmail.com>, Jiri Pirko <jiri@nvidia.com>
-CC: Mark Zhang <markzhang@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>
-Subject: [PATCH iproute2] devlink: return error from sb port pool show
-Date: Mon, 28 Dec 2026 08:27:22 +0200
-Message-ID: <1798439242-3649670-1-git-send-email-moshe@nvidia.com>
-X-Mailer: git-send-email 1.8.4.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK2cgdzZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5658F1F000D9;
+	Mon, 28 Dec 2026 06:32:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798439549;
+	bh=yvIhvBwfVn2jVihUGcpqrxdB/hADZ9gZsApQo3V3IXw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK2cgdzZKRLQR6IzLCB6D6ZLY1SJBUAOClGRydceuVYQBnOJOf2lU5zKFoVSh6Gnr
+	 SVmHgWO03/j4blDkRmFaduwlRS1jivnFfZeZLiWWg+N7D7ReOFcRFzAPBK50I+GED5
+	 bo9iHRlonS55SCWTVSFbVZcyeGvVL9mSlR79t58kqFQxV02bdSqxilhQWBgyW5ReJC
+	 NV9AKFdAE0rlKzDOxYu10VALzoGGl3N3KtYUyRAYZszOYJY3l7WagXj1fIqaAFCBeM
+	 3nCPOFGwf+Gm1ICsBSTDlern0+pHv8Cn0Cgkq1vSRtxqmQxcW4B8WZ/IBbN6+xNCa6
+	 TlDJK/OxZfQaA==
+Date: Mon, 28 Dec 2026 07:32:25 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] net: airoha: ppe: program egress MTU across all
+ PPE instances
+Message-ID: <azICeZeH_jbYQERN@lore-qca>
+References: <20261227180136.75068-1-yyh94306@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,70 +61,244 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF0000009F:EE_|DS0PR12MB999290:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ccb266d-f5dc-402b-92aa-08df64abb5b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|261223233116899003|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|3023799007|18002099003|261102123227099003|261021121427099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	TntHmLsBjxnGxuE9tC0R1LPrs05U/WNqYhdfcAHO2kUfr0gkbBXUR3DRIMUwrILxlt//ybvDX7E8DEB/3hnHgdxId7vkA+jQc6szT793AdD34fMwVzhGav5jFQXhLNoK7lzPfM8qlvhFfQYUl4h6fB3BZB14CCOTRuhM6duUX8zLhSQMVn+H/N7+454WKbVA7lNrRYg5ctEGlOlREcyJp/jeEb/hjfMc2F1eGPyihREgI0cETPSzsxLIloM1N6gd8xWs8ygq8V4CAkv5sW5i4C/cGlnNjU1v8jryGNoDEE0NplSU6DU/tUI+1+Lo8t4dHJUuDJcPHDWTCvOo2MSaaJaaitVHj7YAbjS8HyM7QePG1m/UYmnNP/ZRVe0Tn7LFSxlOCN6WjnsPz8fNVaCmGOUo5MjCJaafGAikUEJpxBFZyaEatVjAFzKxwzPYPvmIQgoaUnR7zhqqaQrUkHNraQs9dJnhoYZXB47kK88t1z23SuupObaYeDqY69O2VI6A7kbRakVqvauGHkWt914Qg5lY1iZhmPaQkfSBEykbZkIEOC0Fh1WP63mwmWT6jzxwCwnrvuoK5oi9fQpLdOnDn8J5iPpeUfgUCRCYTu4xZNAy7LNx2diQpPN9Uq7C5abkeH1pKUbUFsxgm5yL4mNCg2qOAsCrVF3x7bUCd7D+A69lLGVp28D5nhKqKLECWwYg92Ud4dfS9II/rmiNbzo8OQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(261223233116899003)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(261102123227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	I/uWfefV3L1wA9/61xkU9/Wl7o4n6U69IRzghxfVZHFtsNXli52rHBNFSPnBjyvUNuBcvywcijORK/qNqbLlRA5dteeEbk98NwgJY/u9x0sja1nLT286Pt3GUt01yo/SzH2SLyuJPKYpArJDe0RGx9rzarVa7zTeGFuzJH6ev+6RFloscW0AzAbcSM8hk0t2CgyReHj9kGUw/7E615yvifOysKBDpP839Knvd8Me2abj/+Hx+apE4dsBlm9nMKMeomIWuFX2NctxIMpy+YKQ3BUN+6hISN8iUEyinOgEpVbKpbKiyxuIpb3xWxC6+tGYPLasvE0Wmuc2hYvxp3FtC9RzD9uF2z3Qt5qopXvfP67MDRSYeRrqtTVgykpZZ3+cPUAjPFNA5uLMrrTb3j8HEnkmemcIA2osGy8vsB4gTN8QD+JFuhO9Vc6TBFBRLsvj
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 06:27:55.9129
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ccb266d-f5dc-402b-92aa-08df64abb5b8
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN7PEPF0000009F.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999290
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QsihJ39VqEk4EmRF"
+Content-Disposition: inline
+In-Reply-To: <20261227180136.75068-1-yyh94306@gmail.com>
 
-From: Mark Zhang <markzhang@nvidia.com>
+--QsihJ39VqEk4EmRF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-cmd_sb_port_pool_show() saves the result of mnlu_gen_socket_sndrcv()
-in err but then returns 0, so a failing kernel request is reported
-on stderr but the command still exits with status 0:
+> Each PPE checks the length of forwarded packets against the MTU
+> configured for the egress port in that PPE.
+>=20
+> Commit a7c6debfec17 ("net: airoha: fix max receive size configuration")
+> replaced the initialization of all egress MTU slots on all PPEs in
+> airoha_ppe_hw_init() with per-port MTU updates. However,
+> airoha_ppe_set_xmit_frame_size() only programs the PPE selected
+> according to the calling netdevice's LAN/WAN role.
+>=20
+> On EN7581 with PPE1 enabled, packets received on WAN enter PPE1,
+> whereas a LAN netdevice only programs its egress MTU in PPE0. On a
+> Gemtek XR1710G (EN7581) with GDM2 as WAN and GDM4 as 10G LAN, the
+> MTU for GDM4 (slot 7) remained zero in PPE1 after NPU PPE
+> initialization, causing WAN-to-GDM4 traffic to fail hardware
+> forwarding with EXCEED_MTU.
+>=20
+> Program the egress port MTU on all physical PPE instances. Read
+> sibling MTUs with READ_ONCE() to pair with WRITE_ONCE() in
+> airoha_dev_change_mtu(), and serialize the scan and packed
+> REG_PPE_MTU read-modify-writes with a dedicated spinlock since
+> airoha_ppe_hw_init() runs under flow_offload_mutex while netdevice
+> MTU/state updates run under RTNL.
 
-  $ devlink sb port pool show pci/0000:06:00.0/0 sb 0 pool 0
-  kernel answers: No such device
-  $ echo $?
-  0
+I think you are fixing two different problems here. Can you please split the
+patches? Moreover, I think we do not need to add a brand new spinlock here,=
+ we
+just need to grab flow_offload_mutex. Something like:
 
-All the other sb show commands return the sndrcv result. Do the same
-here.
-
-Fixes: e3d0f0c0e3d8 ("devlink: add option to generate JSON output")
-Signed-off-by: Mark Zhang <markzhang@nvidia.com>
-Reviewed-by: Shay Drory <shayd@nvidia.com>
-Signed-off-by: Moshe Shemesh <moshe@nvidia.com>
----
- devlink/devlink.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/devlink/devlink.c b/devlink/devlink.c
-index b6b24b49..5b4fe45c 100644
---- a/devlink/devlink.c
-+++ b/devlink/devlink.c
-@@ -6646,7 +6646,7 @@ static int cmd_sb_port_pool_show(struct dl *dl)
- 	pr_out_section_start(dl, "port_pool");
- 	err = mnlu_gen_socket_sndrcv(&dl->nlg, nlh, cmd_sb_port_pool_show_cb, dl);
- 	pr_out_section_end(dl);
--	return 0;
-+	return err;
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/etherne=
+t/airoha/airoha_eth.c
+index 044ad0302ef3..4f33d88e2f85 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.c
++++ b/drivers/net/ethernet/airoha/airoha_eth.c
+@@ -2160,17 +2160,24 @@ static void airoha_update_netdev_features(struct ai=
+roha_gdm_dev *dev)
+ 	}
  }
- 
- static int cmd_sb_port_pool_set(struct dl *dl)
--- 
-2.18.2
+=20
+-static void airoha_dev_set_xmit_frame_size(struct net_device *netdev)
++static void __airoha_dev_set_xmit_frame_size(struct net_device *netdev)
+ {
+ 	struct airoha_gdm_dev *dev =3D netdev_priv(netdev);
+=20
+-	airoha_ppe_set_xmit_frame_size(dev);
++	__airoha_ppe_set_xmit_frame_size(dev);
+ 	if (!airoha_is_lan_gdm_dev(dev))
+ 		airoha_fe_rmw(dev->eth, REG_WAN_MTU0, WAN_MTU0_MASK,
+ 			      FIELD_PREP(WAN_MTU0_MASK,
+ 					 VLAN_ETH_HLEN + netdev->mtu));
+ }
+=20
++static void airoha_dev_set_xmit_frame_size(struct net_device *netdev)
++{
++	mutex_lock(&flow_offload_mutex);
++	__airoha_dev_set_xmit_frame_size(netdev);
++	mutex_unlock(&flow_offload_mutex);
++}
++
+ static int airoha_dev_open(struct net_device *netdev)
+ {
+ 	struct airoha_gdm_dev *dev =3D netdev_priv(netdev);
+@@ -3525,7 +3532,7 @@ static void airoha_disable_qos_for_gdm34(struct net_d=
+evice *netdev)
+ 	airoha_dev_set_qdma(dev);
+=20
+ 	airoha_set_macaddr(dev, netdev->dev_addr);
+-	airoha_ppe_set_xmit_frame_size(dev);
++	__airoha_ppe_set_xmit_frame_size(dev);
+=20
+ 	if (netif_running(netdev))
+ 		airoha_set_gdm_port_fwd_cfg(dev->eth,
+@@ -3574,7 +3581,7 @@ static int airoha_enable_qos_for_gdm34(struct net_dev=
+ice *netdev,
+ 	if (err)
+ 		goto error_disable_loopback;
+=20
+-	airoha_dev_set_xmit_frame_size(netdev);
++	__airoha_dev_set_xmit_frame_size(netdev);
+ 	if (netif_running(netdev)) {
+ 		u32 pse_port;
+=20
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/etherne=
+t/airoha/airoha_eth.h
+index d270729e22ff..b40c12238954 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.h
++++ b/drivers/net/ethernet/airoha/airoha_eth.h
+@@ -757,7 +757,14 @@ airoha_qdma_deref(struct airoha_gdm_dev *dev)
+ 					 lockdep_is_held(&flow_offload_mutex));
+ }
+=20
+-void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev);
++void __airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev);
++static inline void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *d=
+ev)
++{
++	mutex_lock(&flow_offload_mutex);
++	__airoha_ppe_set_xmit_frame_size(dev);
++	mutex_unlock(&flow_offload_mutex);
++}
++
+ void airoha_ppe_set_cpu_port(struct airoha_gdm_dev *dev, u8 ppe_id, u8 fpo=
+rt);
+ bool airoha_ppe_is_enabled(struct airoha_eth *eth, int index);
+ void airoha_ppe_check_skb(struct airoha_ppe_dev *dev, struct sk_buff *skb,
+diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/etherne=
+t/airoha/airoha_ppe.c
+index e1f7a90ec560..13430c03fa3e 100644
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -100,13 +100,15 @@ void airoha_ppe_set_cpu_port(struct airoha_gdm_dev *d=
+ev, u8 ppe_id, u8 fport)
+ 		      __field_prep(DFT_CPORT_MASK(fport), fe_cpu_port));
+ }
+=20
+-void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
++void __airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+ {
+ 	struct airoha_gdm_port *port =3D dev->port;
+ 	struct airoha_eth *eth =3D dev->eth;
+ 	int i, ppe_id, index;
+ 	u32 len =3D 0;
+=20
++	lockdep_assert_held(&flow_offload_mutex);
++
+ 	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
+ 		struct airoha_gdm_dev *d =3D port->devs[i];
+ 		struct net_device *netdev;
+@@ -215,7 +217,7 @@ static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
+ 				 airoha_ppe_is_enabled(eth, 1);
+ 			fport =3D airoha_get_fe_port(dev);
+ 			airoha_ppe_set_cpu_port(dev, ppe_id, fport);
+-			airoha_ppe_set_xmit_frame_size(dev);
++			__airoha_ppe_set_xmit_frame_size(dev);
+ 		}
+ 	}
+ }
 
+
+Regards,
+Lorenzo
+
+>=20
+> Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> ---
+> Changes in v2:
+> - Program the port's egress MTU across all physical PPE instances
+>   instead of aggregating MTUs per PPE. Hardware testing on EN7581
+>   showed that the ingress PPE checks the egress port's MTU; with GDM4
+>   used only as LAN, v1 programmed PPE1 slot 7 to VLAN_ETH_HLEN
+>   (18 bytes), which still triggered EXCEED_MTU on WAN-to-GDM4 traffic.
+> - Read sibling MTUs with READ_ONCE() and serialize the scan and
+>   packed REG_PPE_MTU updates across RTNL and flow_offload_mutex paths
+>   with ppe_mtu_lock.
+>=20
+> v1: https://lore.kernel.org/netdev/20261225025717.103336-1-yyh94306@gmail=
+=2Ecom/
+>=20
+>  drivers/net/ethernet/airoha/airoha_ppe.c | 19 +++++++++++++------
+>  1 file changed, 13 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
+net/airoha/airoha_ppe.c
+> index e1f7a90ec..b50f16083 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+> @@ -20,6 +20,8 @@
+>   */
+>  DEFINE_MUTEX(flow_offload_mutex);
+>  static DEFINE_SPINLOCK(ppe_lock);
+> +/* Serialize REG_PPE_MTU updates across RTNL and flow_offload_mutex path=
+s. */
+> +static DEFINE_SPINLOCK(ppe_mtu_lock);
+> =20
+>  static const struct rhashtable_params airoha_flow_table_params =3D {
+>  	.head_offset =3D offsetof(struct airoha_flow_table_entry, node),
+> @@ -104,9 +106,11 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gd=
+m_dev *dev)
+>  {
+>  	struct airoha_gdm_port *port =3D dev->port;
+>  	struct airoha_eth *eth =3D dev->eth;
+> -	int i, ppe_id, index;
+> +	int i, index;
+>  	u32 len =3D 0;
+> =20
+> +	spin_lock(&ppe_mtu_lock);
+> +
+>  	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
+>  		struct airoha_gdm_dev *d =3D port->devs[i];
+>  		struct net_device *netdev;
+> @@ -116,15 +120,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_g=
+dm_dev *dev)
+> =20
+>  		netdev =3D netdev_from_priv(d);
+>  		if (netif_running(netdev))
+> -			len =3D max_t(u32, len, netdev->mtu);
+> +			len =3D max_t(u32, len, READ_ONCE(netdev->mtu));
+>  	}
+>  	len +=3D VLAN_ETH_HLEN;
+> =20
+> -	ppe_id =3D !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+> +	/* Each ingress PPE checks the MTU of the egress port. */
+>  	index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
+> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> -		      FP_EGRESS_MTU_MASK(index),
+> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +	for (i =3D 0; i < eth->soc->num_ppe; i++)
+> +		airoha_fe_rmw(eth, REG_PPE_MTU(i, index),
+> +			      FP_EGRESS_MTU_MASK(index),
+> +			      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +
+> +	spin_unlock(&ppe_mtu_lock);
+>  }
+> =20
+>  static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
+> --=20
+> 2.43.0
+>=20
+
+--QsihJ39VqEk4EmRF
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCazICeQAKCRA6cBh0uS2t
+rNG4AQCdrK/D338GdZ1ZHhPT7e6uxQ/1Ll4YqT6kgDFYdr/p+gEA4Llcc5S5qLAz
+LkC8ahZwDIjXnsWsRNQ+2+XcOo4FlAk=
+=nMfZ
+-----END PGP SIGNATURE-----
+
+--QsihJ39VqEk4EmRF--
