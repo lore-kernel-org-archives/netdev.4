@@ -1,184 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=3.216.221.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798448749;
-	b=JJjwErIFp3e81q5WgjZeIswe3goU2UHjChcU665Lo4tlKuLX1ddgaqcYJNPqmJRyMvzg
-	 +y4za3BxcS7bBRsBok00Xk/oLh9isE47geQ5Sy6M5AaHRwC0vkt1hFfAweTnWiy6b+bzt
-	 RtmgsaaHPJoOColaB23LjHIlD8W9ZbkYJoXfqO/YPpH0b3OXredsxCF00PPLq4uI8wfiw
-	 8nSSHqdpX94eA2JxbffmUGnButVJnPnY4fyM0kD9XDapeLRbrD55/fPIUi+dRk3lcBRk7
-	 mjKY1n9VfUnI1yXG/zL1upYl+gPKBnwR9fLY9gv+wmptSlhwj0aycD+Dktkv1PWES3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448749;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=/1Mq93Crma1x1qeFnPgINguXzJ0Qj8bBJmJhcANsHlE=;
-	b=d9HRBvLC0JS+DKrxD1PbM29mlnm9MEdbKpcqpRSSlIvinj2eT3pMBZEshI6WCpFmm3gD
-	 a7ftuDlcLcnVXI+JiVZQ4zZF9WmY4wNdaebM2gaZBiiM7XswkZQxO90Rp6KnzLXCgH6jv
-	 DhRLSTboXc0N7x3NgMMm/Klm57IgR8fxb1aAvWdwsMI0Vzk0JSyw1guoT2QxeDQuQhHfE
-	 AVe93gxbjbOqkGdt9dkpMHWOsVMrwSfxawMHiYmTq7ft2EFmyyLLv21SCmxlIiCqVBU+1
-	 4oxDe2T2M1LJUqTzgHN1NdO6kA3GdzdY++OVHGpOlKDJ7p8pdFaQXPaeog8SW1Up7AQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cw4uH4iL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=3.216.221.67
-Received: from iad-out-006.esa.us-east-1.outbound.mail-perimeter.amazon.com (iad-out-006.esa.us-east-1.outbound.mail-perimeter.amazon.com [3.216.221.67])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798448981;
+	b=5knJWmhc9UXK/Jc61Czoa2lPQhJEFNLhX0Qu8ISVcknJ1f9yTRjbFXYj3nYXkzjIQb6S
+	 Wo09+AuINz+Oxq5BW+BOIBIlcf01lmduT45uWBWQyN5JNc92pDGchU3+Gs1g/u+soE+pN
+	 w53jnZNdnOi5TsXXuf6iRPUa7cXg6FU0Hmyy2gn9lKfkcyX9VR/gi34ZpMwjcLzVmWXUn
+	 fgjoBy50LTZuiIhUueCcsq6kr6+FmQdFq6kwkGIrcE1hqsKm9wgjTo8v9ABDk1JVuPRK6
+	 Tq64OOEFvFSjDsspJwBySf3WerSAGU8xkHq1rCumeEZMbMJVIHFS74VM+ZYZRIBjZcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448981;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Y7zfALesau5NTWQhzAVjI/1UYekCyjDmVC1MTfcEp9M=;
+	b=P1yG3jiPJQkWGBzGA2+PATCh9Xqhg6AUBCQlcOkgGXYjr3iGJo2gm6BgqiRo+uVKg5r4
+	 mQTilmxBoev0o+SPQRSNkfq+4Am+Pdn6tORAfzEo5Z4kdSlW59LJnI6fVDhQmzXuNR/E6
+	 R8X2/hrqffvYTDV7i+SEdcLtEqBNMcdss6d+DoOUWGQo+Z4uQsOfBuitRxLGPmT6Qihu1
+	 bHzpV4Fc2AhzfDKtrxXBV1dQvyRvMhrJoKGx0IFLAi6qdLQ30PmfmG6MEDR1FlyrwFP7L
+	 p7M97+0wBlV0vGr6Sqr6b64t19lsGrdMQsD+zaTp+51pXCAlD2cCJi5D+o5+awQhfgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaEJmoJL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B681606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B681606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8D6606A697;
+	Mon, 28 Dec 2026 09:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cw4uH4iL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798448748; x=1829984748;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=/1Mq93Crma1x1qeFnPgINguXzJ0Qj8bBJmJhcANsHlE=;
-  b=cw4uH4iLeO/kekck/PcDe08NiMIex08TnFM4nXGAAgTyfLA7hri5IkTv
-   ix3KBcX1KolisSjB+aSwlxH6IK+p96QFEivSLi7ZBUl521ASPnnY+WjXf
-   SWifyuzDfua3jc7NFWhfekfnneEsZBM9njVkjFtdPcbBOG41xp/zm5Z3g
-   dZVU9WGTFXE54pps+7fwBaCoQObDILMzzloqq4wy8xhhMxg4BTgQVFUCQ
-   WhkMQoaVpQUsB+rOOS3TLLO4Wm6ffAeSr2bZwOKsudD+Z13iiWXnDl6nt
-   0teM3Fv1j1Y3SfwKWVBCcBIhdNFv00GZ3MNo18s+qCOxEijsN79+MSfnk
-   w==;
-X-CSE-ConnectionGUID: V4iE9fwSQLiOPijIXpb3XQ==
-X-CSE-MsgGUID: FvDekwbBSBupUtetLMG3GA==
-X-IronPort-AV: E=Sophos;i="6.29,131,1794873600"; 
-   d="scan'208";a="35416014"
-Received: from ip-10-4-7-229.ec2.internal (HELO smtpout.naws.us-east-1.prod.farcaster.email.amazon.dev) ([10.4.7.229])
-  by internal-iad-out-006.esa.us-east-1.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 09:05:45 +0000
-Received: from EX19MTAUEA001.ant.amazon.com [52.94.133.131:16612]
- by smtpin.naws.us-east-1.prod.farcaster.email.amazon.dev [10.0.26.23:2525] with esmtp (Farcaster)
- id 5bdc3e76-04f4-4277-bcbb-35afe1be0a91; Mon, 28 Dec 2026 09:05:45 +0000 (UTC)
-X-Farcaster-Flow-ID: 5bdc3e76-04f4-4277-bcbb-35afe1be0a91
-Received: from EX19EXOUEA001.ant.amazon.com (10.252.134.47) by
- EX19MTAUEA001.ant.amazon.com (10.252.134.203) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Mon, 28 Dec 2026 09:05:44 +0000
-Received: from DM2PR0701CU001.outbound.protection.outlook.com (10.252.135.42)
- by EX19EXOUEA001.ant.amazon.com (10.252.134.47) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58
- via Frontend Transport; Mon, 28 Dec 2026 09:05:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EPRWKr+DuXsmZXc/ReDD1c5GV10QnX6xP5P/u+hpF3YRYxH38rXxUgqTsy4EkrDQjFiV14YMBk12Mi2utc2i92whRm+Ae1H3qMFQC7EaV9vAC1zgpJKM00R4awhOxklO1oEQcFzIMyNDU+I/EEclbSlj3f567LTZdjeGZscq3qEwCfzFDs1Wz1BUTEvZgNibDjzQ6QO5sRm6uvkfC9cb21fIlDkjdG+dOX/UomWBc/Obee55b5bvJ74mAPdKc0MlaeQehPuIJMJBtrzjv6j/P5qrea1vC2wYND7kLKH9yd9Hi9RlrfsgZb12UABCuoBN6Gy2g5+nBmxHXkXvg2S+xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/1Mq93Crma1x1qeFnPgINguXzJ0Qj8bBJmJhcANsHlE=;
- b=HCgmMu2rIse+J5GBpq2wdptX1hRNOfNk39abr2UasDoWewd4HO50yj638s5X4VwtkE2t0oxAf7IZ9rZo1tb52qBMcidEkvYTQbtIYo3LGWG7SGewk5AStvilzexO0vaEHAfnZfOVtl03+z8xClGWUgvTTpt2cCVt13LHS5Ot7INWJZIPtxMUHSDsQLEXVL1e87N1JRFvaz0lTJeowGtnJVKtUiD1Ywxbm6TMeJhiTK/CINW8591a3webF7wuvqpHhUZXF+0jfJ5O75Vue2f5UdbDfHOWi3j7tby7GXXCpo4/aVK+Ne6GOVXcfTVuLDnCPkI10Yd3jLWnVXKdmm7e3w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amazon.com; dmarc=pass action=none header.from=amazon.com;
- dkim=pass header.d=amazon.com; arc=none
-Received: from DS4PR18MB988372.namprd18.prod.outlook.com (2603:10b6:8:34a::21)
- by SJ4PPF67FC7C8F0.namprd18.prod.outlook.com (2603:10b6:a0f:fc02::f22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 09:05:42 +0000
-Received: from DS4PR18MB988372.namprd18.prod.outlook.com
- ([fe80::baa5:616b:7cd7:e316]) by DS4PR18MB988372.namprd18.prod.outlook.com
- ([fe80::baa5:616b:7cd7:e316%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 09:05:42 +0000
-From: "Bshara, Saeed [C]" <saeedb@amazon.com>
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Richard Cochran
-	<richardcochran@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
-CC: Miroslav Lichvar <mlichvar@redhat.com>, Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>, Huazhong Tan <tanhuazhong@huawei.com>,
-	Yufeng Mo <moyufeng@huawei.com>, Guangbin Huang <huangguangbin2@huawei.com>,
-	Andrei Botila <andrei.botila@oss.nxp.com>, Heiner Kallweit
-	<hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "Radu Pirea
- (NXP OSS)" <radu-nicolae.pirea@oss.nxp.com>, "Kiyanovski, Arthur"
-	<akiyano@amazon.com>, "Bernstein, Amit" <amitbern@amazon.com>
-Subject: RE:  [PATCH net 1/3] ptp: Initialize sts for each sample in
- ptp_sys_offset_extended()
-Thread-Topic: [PATCH net 1/3] ptp: Initialize sts for each sample in
- ptp_sys_offset_extended()
-Thread-Index: AQHdlqqdyX3pfa456keOcY3bhERMcg==
-Date: Mon, 28 Dec 2026 09:05:42 +0000
-Message-ID: <DS4PR18MB988372A1214C17A6CD92354334B722A@DS4PR18MB988372.namprd18.prod.outlook.com>
-References: <20261226114652.3854815-1-saeedb@amazon.com>
- <20261226114652.3854815-2-saeedb@amazon.com>
- <ef84493b-5449-4280-b693-0410c3293239@linux.dev>
-In-Reply-To: <ef84493b-5449-4280-b693-0410c3293239@linux.dev>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amazon.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PR18MB988372:EE_|SJ4PPF67FC7C8F0:EE_
-x-ms-office365-filtering-correlation-id: 7fca9684-4528-4c59-1d31-08df64c1bff5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|23010399003|366016|376014|1800799024|7416014|11063799006|4143699003|56012099006|38070700021|18002099003|22082099003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|10067099003;
-x-microsoft-antispam-message-info: qQAjZcfcr0oJaQOzMuHBUYOz99yU7AWr1WZBp9Qig8Xnex3odC3A5Ae47/7YqY9K450ZaCkw1NHFDrE6QgV5r/ahMxV8diKSi+u0k8aN1ObdpPm8PufNJB9CYFG20lx4samJthf1rZuhNJCOcDUmYtoFdApm2ov6zT3J1GWNteK55zhpytV/6/wn4EigCtstbfjwqLYGMWWqZSLMfVgly5PQ1iPkAR5lkxTIa0p9h7wujnMIueYSgqJonxcu7L2ZxEp1alTWrCHMOkpwZDPoWQPdHdwGuh6I8wteUS6N0uHZ5G3HomeyBE2/wSWpyDvYUTJxmRnbdGFd8DQyg2MjLVISuxZUarCB+Scxle1CAGdMJ5QpgERNn0qz6WAvVgjGs3ySG6SS0CZhy75qtXeD+ja+d9Jv0bKwnscXGcuWkt8cfhngK2iwNlP0hcqaJ0h9oAavesftn1meuBZtrm5PFakwott6cuw1z7qWafId2EE8q7vTzj7/Pjlzgz5TScmjoKsCoK/gvu/KOJhSlJHAyWIJBcBMoKU7FLrQPXBELYGNHxUJE+NzKDZLYmqsCrah6SnHSfxG9C3EDK7yVt0upVxfls6n0d+KPq9JkYZ4AsIrJ11Vf9J1ncWm8pHrlumztbekFKdntrfCG2FdzYy0+uxxe1ZtlAK4db9rW86NpYM0DcXqFKLk3/hXkr4gp/ju4XyH/M2aa9dp6qZgt9lh8Q==
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR18MB988372.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(376014)(1800799024)(7416014)(11063799006)(4143699003)(56012099006)(38070700021)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?ZTdkMVk4THJKNlZWelUvZ1V2ZHRPQUVSSkdPQ0JGQUdrc0pvMkFBVXZMNjYr?=
- =?utf-8?B?VGwxRUxzMVI1RzdzK1duWkJwWEUveWkvc3NyQ0kyUzArK1BNb01pT3REV1JZ?=
- =?utf-8?B?Vm05WEtrd2RXTnBGWmtqTFpaN2dsT2hRZXJJUzZnK3l5d05NY0l3S3RxZ0Rk?=
- =?utf-8?B?UE54S0pQTTJEVHNoajhwbFNiWS9Vb012Uk5RWmVUZmpLUTU5dXhncHZlOWUx?=
- =?utf-8?B?bnBJOVRIY0x2SHNiZ0Y1cjVBWHQzejhUTEU4M1R6UW1hSC9FakhOUURVSDZS?=
- =?utf-8?B?R1BQRWs1cHdHVm9vQmZYSUhWZWJrOC84UmdhMDVLczhQUjhBWlN6eWJCblRK?=
- =?utf-8?B?SHpyQlIxUVlZOCs5bjhMYkVoMXpSZGFPd3RidUIyTUNCQ0JNRkdPSGo0WHds?=
- =?utf-8?B?TzQwNVU0MEo5c0k5Y01BeVY0M3VDS2FLR3BMT1hGT0d6eDFMaFU5VVByN1E4?=
- =?utf-8?B?dGI3WEhTanBlWnc3NzlhK3NvZ0pqSGZNY3BmNFRwdlE0RmVPT0dEMUtuTE9Y?=
- =?utf-8?B?RVJTbjczOU5FQ2d6V29tdWEycjJBejVvWnpuRHB2Tk8vbHd5VWtxd0hqYVEv?=
- =?utf-8?B?NkdMaTNlWFFhOTh2Q0o2Wk5mZXI4ck1lVmRKZ2svZHBDWG5GSXpJc1V3ald5?=
- =?utf-8?B?OXZqSVA1MmhWK0hNM3BTakJ1N0d5eDNiUzJqS2NCa0ZsdmFmaDJmQ1dWMjhS?=
- =?utf-8?B?MlVESUVjeWEyeFZIYk1GYkE4Tm9KWXA2NUFkckQyOXJSOHpZR2M0UjBLQVNO?=
- =?utf-8?B?TDVVb2xyMTA5bGtuUVliYjVXOVZjUnpMcGhVZ3RzeERqVjkvcTRQZDJlLzZX?=
- =?utf-8?B?bGlnQ20yN2lqL1BuMVV5STNCT25KVzRyejh0eTMwZHMrQ1Y2Tjd1V3hRS1hw?=
- =?utf-8?B?THV2M1hIbzhta1poeUxlRkpwcUlmci9jemFUNk4ydVpoSWdkV1RQK2t6V0I2?=
- =?utf-8?B?ZXdRWUVhaWpxcHVrN3FzUGdmN1d5eDVlSkFoV2dWN1RPRjk1YTBMdGg5T3oy?=
- =?utf-8?B?ZmN2TWxHdjVtVVp5V09UWncvUGVuVVl5RnlZZkJyODdJay9aZGdXOTZ0clk1?=
- =?utf-8?B?ejNQU2hCMkNabHlLYkRkVjQ4K1c2Rk9VcndPUU1VMGdmQk5nUjNDWWwvZ3ha?=
- =?utf-8?B?MjlUaHNhLzhqOUMzYWVZQndtTW9iTlJPVVJZKzlwa01ucTVaZk5XR2cyb3Iw?=
- =?utf-8?B?bmNnVTlzWlQwL3RvWUxKS3BvWFh0ZmlUdWlGZ1RIVmxROUZxYWVMcHA4WFNE?=
- =?utf-8?B?c3VLVzNpbHNPd1NlK2EvNklleWFzT3dPWWV6bzFzaytUbjRhQnRJZ2htZkNn?=
- =?utf-8?B?cHpsK3RaQzFJT2IvTkFoSDBSWElUNlpONEZXcXhVbW1Pb2E0SmduWE9uSnBV?=
- =?utf-8?B?VmlRWkNIYmhyeWk2VC9kSHkrSFhTYnpxeFBKVTRwVjBKZFdra0toUkpxR2lm?=
- =?utf-8?B?RkNVV29TZDR5dFRSSUd1Rmk3WnhFVjBRN0J2SXhJZFlYYVFXNGxUMHlBQSt0?=
- =?utf-8?B?RjA2Qndaa3R2RWsvKzFTNjYweGVxREYvMWF5NEo4ZHJIaGEvY0Z5OHF6Wms0?=
- =?utf-8?B?MC9iUkhKZW1HQ1IwenM2YU5XUkVINkRIaVowWmJuZ3lURDU0bXIvZksydCtG?=
- =?utf-8?B?YzVZZ1RIb3IyU3ZJSE1zb052KzBrT0VLS0NmVmpab1RUKzFuY0JMYXoxaVFz?=
- =?utf-8?B?dnFQU25SMG5JaHhVL29nUFVXNXd5a0pnMHR5RWttajVVWVJpbVY0b09UZjRw?=
- =?utf-8?B?YTI5bDk0a00yWmVJWnNDTHRpNnI2MFB0VG5xcWl0K29Iam9lcWE1TG1BY01E?=
- =?utf-8?B?UVplYVZEaE42Qlc2QXU1a0w2bUpRUTMvamNiSzhMcVdpbW1jVVZzWldsb1FQ?=
- =?utf-8?B?N2FveXNpTm8vdHAzR3hBelpUbWU3VXdpV0IyZ3dUdi9RT3FGK3lqWnA2UmRG?=
- =?utf-8?B?N1lyQUI5dGp3NWp1RFlYL0Q1U21VZ2E3VlJtcVdiSERINm9DLzNjRU9FK1ps?=
- =?utf-8?B?U2RRd1Robm5Zem4wdHZXallSY2NrS2wxNlhoUjJkdktWcDJxMy84U0tkTmt5?=
- =?utf-8?B?Y29kTmh1RS9DK1JXWCtnVER1bFY4YWZiRitPcXdwRDZHWUw1UjRMdTlVN2JN?=
- =?utf-8?B?cE5xa2VwSWRGY21LbUpGblhpMEluT0twZjR2VTU0ZTdaa01aZ3JES1FaaEpQ?=
- =?utf-8?B?ZVpTb3Jqd2h3TDM2TDZBZG5pajk3Ly9Hb2pMTUtzUzlKbmVNaEJRRHNUaG1F?=
- =?utf-8?B?bk1HeE9nN3RkaXp1SUwxZmc3bVdvNktBSnJIZW4wNExhNVVzVXh4QkhsS0w3?=
- =?utf-8?Q?kRvLoca/rjmypXkE6w?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaEJmoJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC60D1F000DA;
+	Mon, 28 Dec 2026 09:09:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798448980;
+	bh=Y7zfALesau5NTWQhzAVjI/1UYekCyjDmVC1MTfcEp9M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iaEJmoJLg3F1LYpUceJ9l5tDA8gjIICDZAwDwFCJTqCKVp+oHuyp6RBabUOXm1PLf
+	 +ZvoKra75gKG5GJ0003VYeSlllD6sv3wPuhsjjOt0shLuk06Cqz79vt2Yvg9D1SBae
+	 RJIlBqnJXEN4FWvFjKTa+46D8PB4NngrNY8wk/IVHhvUva/RnjWx8V1XcYV2KGW2mN
+	 HXC1kkGHzPV8eTZTqQ066cAzv+zl7m/x1C7bEtEnSYZnpX2F4/VdLFVStixygdMkxX
+	 SktTP3SdIHAHGIMgFnJ/DD3/T7oQptVbGewiejGa2uV3x+NRMEU/2ty06f/kJFXm5D
+	 whjAsK5rNV+IA==
+Subject: Re: [PATCH net v3] net: slicoss: reject transmit completions that
+ name an invalid buffer
+From: netdev-bot+sashiko@kernel.org
+To: guozh23@xiaopeng.com
+Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 09:09:39 +0000
+Message-ID: <179844897946.179043.15391016483133311232@kernel.org>
+In-Reply-To: <20261224083823.2951452-1-guozh23@xiaopeng.com>
+References: <20261224083823.2951452-1-guozh23@xiaopeng.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -188,31 +63,310 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: kTegm7gTFWcuT+NCJQMf+IDesyigzvzJiAQ9JtUrAPFiFyIm5nSfTtjkT75MT4yJAlSJEduKImroBNIDEt5+poKDEqgYlNU4712JyhGJpNt79Ya0Bubpr9xKCBLG1NqnlWYnEt203GUF8XRHe86PKqNBlFZj7WUQ6Ekz9bU4s1FuDdFgXwrOK5A9zIg5UA9QEExjTXz+M9hMJ0v7vv8jBeefEjfThzKHaQHd3SxID5tsKyNUkHSasaI4BBS+ZXsrYmB+gkMzgchMBFHE+80sgc6RneKdTmgcOtvPL8tfjkASPHnF+arQCMMJSr6rahSX2OwmoBm66VPdlwBzhV2K4Q==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR18MB988372.namprd18.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7fca9684-4528-4c59-1d31-08df64c1bff5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 09:05:42.1581
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5280104a-472d-4538-9ccf-1e1d0efe8b1b
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: aI2MYGwWNeRUw0q/0IMDILjkNWdEeU0hZDkgvk1647JoJ34wengCB+MRXX6uK1m82VVBMF44TbAEylwYbcvnKw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ4PPF67FC7C8F0
-X-OriginatorOrg: amazon.com
 
-PiA+DQo+ID4gLSAgICAgc3RzLmNsb2NraWQgPSBleHRvZmYtPmNsb2NraWQ7DQo+ID4gICAgICAg
-Zm9yICh1bnNpZ25lZCBpbnQgaSA9IDA7IGkgPCBleHRvZmYtPm5fc2FtcGxlczsgaSsrKSB7DQo+
-ID4gKyAgICAgICAgICAgICBzdHJ1Y3QgcHRwX3N5c3RlbV90aW1lc3RhbXAgc3RzID0gew0KPiA+
-ICsgICAgICAgICAgICAgICAgICAgICAuY2xvY2tpZCA9IGV4dG9mZi0+Y2xvY2tpZCwNCj4gPiAr
-ICAgICAgICAgICAgIH07DQo+IA0KPiBubyBuZWVkIHJlLWluaXQgaXQgZXZlcnkgdGltZS4gc2lu
-Z2xlIHplcm8taW5pdCBpbiB0aGUgYmVnaW5uaW5nIG9mIHRoZSBmdW5jdGlvbg0KPiB3aWxsIG1h
-a2UgaXQgZ29vZCBlbm91Z2gNCg0KSW5kZWVkIHNob3VsZCBiZSBlbm91Z2ggYXMgbG9uZyBhcyBn
-ZXR0aW1leCBjYWxscyBwdHBfcmVhZF9zeXN0ZW1fcHJldHMvcG9zdHMgdW5sZXNzIGl0IHJldHVy
-bnMgYW4gZXJyb3IsIHRoYXQgd2lsbCBiZSB0aGUgY2FzZSBvbmNlIDIvMyBhbmQgMy8zIGFwcGxp
-ZWQuDQpIb3dldmVyLCAgdGhpcyBwZXIgc2FtcGxlIHJlc2V0IHdpbGwgY2F0Y2ggZnV0dXJlIGNh
-c2VzIHdoZXJlIHRoZSBhYm92ZSB3b24ndCBob2xkIGR1ZSB0byBzb21lIGJ1Zy4gRnJvbSB0aGUg
-b3RoZXIgc2lkZSwgdGhlcmUgaXMgdGhlIG92ZXJoZWFkIHdpdGggdGhpcyByZS1pbml0ICh+MTA0
-IGJ5dGVzIG1lbXNldCkuDQpPdGhlciBvcHRpb24gaXMgdG8gcmVzZXQgb25seSBzdHMucHJlX3N0
-cy52YWxpZCBhbmQgc3RzLnBvc3Rfc3RzLnZhbGlkIHBlciBzYW1wbGUgLCBzaG91bGQgYmUgY2hl
-YXAgYW5kIHJvYnVzdC4gDQpzYWVlZGINCg0K
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 (2) · Medium: 2 (2) · Low: 1 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new SLIC_SKIP_STAT_DESC_IDX path in slic_xmit_complete()
+  consumes a completion with an unusable handle but does nothing about…
+- [Medium] slic_next_compl_idx() tests stat->status and then reads
+  stat->hnd from the same coherent DMA descriptor with no dma_rmb() in…
+- [Low] The commit message does not mention that the patch changes how
+  the slic_xmit_complete() loop in…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  slic_xmit_complete() still trusts any in-range completion index…
+- [High] This problem wasn't introduced by this patch, but
+  slic_handle_receive() passes a device-written 16-bit length to…
+- [Medium] This problem wasn't introduced by this patch, but slic_poll()
+  is not told when slic_xmit_complete() stops at SLIC_MAX_TX_COMPLETIONS…
+- [Medium] This problem wasn't introduced by this patch, but
+  slic_xmit_complete() publishes txq->done_idx to the lockless reader in…
+- [Low] This problem wasn't introduced by this patch, but the 'no skb
+  found for desc idx' warning in slic_xmit_complete() is a plain…
+
+--
+
+net: slicoss: reject transmit completions that name an invalid buffer
+
+This commit bounds the TX buffer index that slic_next_compl_idx() derives
+from the device-written status descriptor. Out of range values are returned
+as SLIC_SKIP_STAT_DESC_IDX, which slic_xmit_complete() warns about and skips.
+The completion loop is also changed to a fixed number of iterations.
+
+> Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
+> slic_xmit_complete() warn about it and continue draining the status ring,
+> in the same way as it already does for a completion that has no skb.  A
+> low field of zero, whose computed index is 0xffffffff, now takes this path
+> too instead of ending the loop.
+
+[Severity: Low]
+This isn't a bug, but could the commit message also mention the new loop
+bound in slic_xmit_complete() in drivers/net/ethernet/alacritech/slicoss.c?
+
+The old loop counted only completions with a valid skb:
+
+	} while (frames < SLIC_MAX_TX_COMPLETIONS);
+
+The new one counts every consumed status descriptor, including the existing
+"no skb found" completions:
+
+	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
+
+The reason is only given in the v3 changelog below the --- line, which is
+dropped when the patch is applied.
+
+> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+> index 9456ffd5067e8..366bf5878154c 100644
+> --- a/drivers/net/ethernet/alacritech/slicoss.c
+> +++ b/drivers/net/ethernet/alacritech/slicoss.c
+> @@ -91,6 +91,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
+>  		return SLIC_INVALID_STAT_DESC_IDX;
+>  
+>  	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
+> +	if (idx >= SLIC_NUM_TX_DESCS)
+> +		idx = SLIC_SKIP_STAT_DESC_IDX;
+
+[Severity: Medium]
+Is a dma_rmb() needed in slic_next_compl_idx() between the stat->status test
+and the stat->hnd read?
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_next_compl_idx() {
+	...
+	if (!stat->status)
+		return SLIC_INVALID_STAT_DESC_IDX;
+
+	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
+	...
+}
+
+The descriptors come from dma_alloc_coherent() in slic_init_stat_queue(), and
+nothing orders these two loads. On a weakly ordered CPU, can the driver see
+the new status together with the 0 it stored in stat->hnd at the last reset?
+
+In that case idx becomes 0xffffffff and the new check turns it into
+SLIC_SKIP_STAT_DESC_IDX. The descriptor is then cleared, "invalid tx
+completion idx" is logged, and a valid completion from working hardware is
+lost along with its skb and DMA mapping.
+
+The missing barrier predates this patch, and the same stale read used to end
+the loop. The new check and this statement in the commit message do depend on
+the read being ordered, though:
+
+    An index that does not name a ring entry can only come from faulty or
+    malicious hardware.
+
+Would adding dma_rmb() after the status test close this?
+
+>  	/* reset desc */
+>  	stat->hnd = 0;
+>  	stat->status = 0;
+> @@ -348,15 +350,23 @@ static void slic_xmit_complete(struct slic_device *sdev)
+
+[ ... ]
+
+> -	do {
+> +	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
+>  		idx = slic_next_compl_idx(sdev);
+>  		if (idx == SLIC_INVALID_STAT_DESC_IDX)
+>  			break;
+
+[Severity: Medium]
+This is a pre-existing issue, but what happens when slic_xmit_complete()
+stops at SLIC_MAX_TX_COMPLETIONS with status descriptors still pending?
+
+The limit is 100, while the TX ring has 256 entries. slic_xmit_complete()
+returns void, so slic_poll() can't tell that work is left. It completes NAPI
+and acknowledges the interrupt:
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_poll() {
+	...
+	if (done < todo) {
+		napi_complete_done(napi, done);
+		/* reenable irqs */
+		sm_data->isr = 0;
+		...
+		slic_write(sdev, SLIC_REG_ISR, 0);
+	...
+}
+
+slic_handle_receive() never writes to done, so this branch is taken for any
+positive budget.
+
+It isn't clear from the driver whether the device raises SLIC_ISR_CMD again
+for descriptors it has already posted. If it doesn't, would the leftover
+completions wait until a later transmit completes? And if all 100 iterations
+were skipped entries with the queue stopped, could TX stall?
+
+The patch slightly widens this case, because skipped and no-skb completions
+now count towards the limit.
+
+>  
+> +		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
+> +			if (net_ratelimit())
+> +				netdev_warn(dev, "invalid tx completion idx\n");
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Can this skip path in slic_xmit_complete() leak the skb and DMA mapping of
+the slot the device actually finished with?
+
+Suppose the device completes slot N but writes an out of range handle:
+
+slic_next_compl_idx()
+    clears the descriptor, advances stq->done_idx, returns the skip value
+slic_xmit_complete()
+    continues, txbuffs[N] keeps its skb and mapping
+    next valid completion for N+1 sets txq->done_idx = N+1
+
+Slot N now looks free to slic_get_free_queue_descs(). When put_idx wraps
+around to it, slic_xmit() overwrites the old record without a check:
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_xmit() {
+	...
+	buff = &txq->txbuffs[txq->put_idx];
+	buff->skb = skb;
+	dma_unmap_addr_set(buff, map_addr, paddr);
+	dma_unmap_len_set(buff, map_len, maplen);
+	...
+}
+
+There is also a stall case. If the queue is stopped and the remaining
+completions are all skipped, txq->done_idx never moves and the queue is not
+woken. slic_netdev_ops has no ndo_tx_timeout to recover from that.
+
+Should the skip path trigger a recovery such as a card reset and ring
+re-init, or should the driver reclaim the slots that done_idx passes over?
+
+> +
+>  		txq->done_idx = idx;
+>  		buff = &txq->txbuffs[idx];
+>  
+
+[Severity: High]
+This isn't a bug introduced by this patch, but should slic_xmit_complete()
+also check that an in-range index names an outstanding slot?
+
+A handle with a low field of 1..256 passes the new check, and txq->done_idx
+is updated before the skb test:
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_xmit_complete() {
+	...
+	txq->done_idx = idx;
+	buff = &txq->txbuffs[idx];
+
+	if (unlikely(!buff->skb)) {
+		netdev_warn(dev,
+			    "no skb found for desc idx %i\n", idx);
+		continue;
+	}
+	...
+}
+
+The no-skb path does not restore done_idx. For example, with all transmits
+complete, put_idx = 10 and done_idx = 9, a bogus hnd of 12 gives:
+
+    idx = 11, txq->done_idx = 11, txbuffs[11].skb is NULL, continue
+    slic_get_free_queue_descs(10, 11, 256) returns 11 - 10 - 1 = 0
+
+slic_xmit() then returns NETDEV_TX_BUSY on every attempt. Nothing is
+outstanding to correct done_idx and there is no ndo_tx_timeout, so does TX
+stay stalled until the interface is taken down and up?
+
+Two other cases look possible with a duplicate or bogus in-range handle:
+
+- With a full ring at put_idx = 10 and done_idx = 11, a repeated completion
+  for slot 10 sets done_idx = 10 and the free count becomes 255. slic_xmit()
+  can then overwrite in-flight slots and leak their skbs and DMA mappings.
+
+- An index naming a different in-flight slot unmaps and frees an skb the
+  device may still be reading.
+
+Moving the done_idx assignment after the skb check would fix the empty-slot
+cases. The in-flight case would need an outstanding-range or in-order check.
+
+[Severity: Low]
+This is a pre-existing issue, but could the "no skb found for desc idx"
+netdev_warn() in slic_xmit_complete(), in
+drivers/net/ethernet/alacritech/slicoss.c, be rate limited as well?
+
+The new out of range branch just above it uses net_ratelimit(). A device that
+keeps sending handles in 1..256 for slots with a NULL skb still reaches the
+plain netdev_warn(), up to 100 times per call with the new loop bound.
+
+> @@ -374,7 +384,7 @@ static void slic_xmit_complete(struct slic_device *sdev)
+>  
+>  		dev_kfree_skb_any(buff->skb);
+>  		buff->skb = NULL;
+> -	} while (frames < SLIC_MAX_TX_COMPLETIONS);
+> +	}
+>  	/* make sure xmit sees the new value for done_idx */
+>  	smp_wmb();
+
+[Severity: Medium]
+This is a pre-existing issue, but is this smp_wmb() in slic_xmit_complete()
+in drivers/net/ethernet/alacritech/slicoss.c in the right place?
+
+txq->done_idx is written with a plain store in each iteration, and the only
+write barrier comes after the loop. Nothing explicitly orders the
+buff->skb = NULL store for slot N before the later done_idx store that lets
+slic_xmit() reuse slot N.
+
+With a nearly full ring and slot N next to be filled, can this happen on a
+weakly ordered CPU?
+
+CPU0 slic_xmit_complete()            CPU1 slic_xmit()
+txbuffs[N].skb = NULL (delayed)
+txq->done_idx = N+2 (visible)
+                                     sees a free descriptor
+                                     txbuffs[N].skb = new skb
+NULL store becomes visible,
+new skb pointer is lost
+
+The completion for the new skb would then print "no skb found", and the skb
+and its DMA mapping would leak. The completion loop runs outside
+netif_tx_lock(), which is only taken afterwards.
+
+The unmap and free calls between the two stores may provide ordering on some
+configurations, but nothing here guarantees it.
+
+Would smp_store_release() for done_idx, or an smp_wmb() before each store,
+close the gap? The lockless accesses to done_idx also lack READ_ONCE() and
+WRITE_ONCE() annotations.
+
+[Severity: High]
+This isn't a bug introduced by this patch, and it is in the RX path rather
+than in the code quoted above, but can the device-written length in
+slic_handle_receive() overrun the receive skb?
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_handle_receive() {
+	...
+	len = le32_to_cpu(desc->length) & SLIC_IRHDDR_FLEN_MSK;
+	skb_put(skb, len);
+	...
+}
+
+SLIC_IRHDDR_FLEN_MSK is 0x0000ffff, so len can be as large as 65535.
+slic_refill_rx_queue() allocates only SLIC_RX_BUFF_SIZE + ALIGN_MASK (2303)
+bytes and maps 2048 of them for DMA.
+
+If the device sets SLIC_IRHDDR_SVALID without SLIC_IRHDDR_ERR and writes an
+oversized length, skb_put() ends up in skb_over_panic().
+
+If the length exceeds the mapped area but still fits the tailroom, does
+napi_gro_receive() pass bytes the device never wrote up the stack?
+
+Could len be checked against the usable buffer size before skb_put()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224083823.2951452-1-guozh23%40xiaopeng.com
