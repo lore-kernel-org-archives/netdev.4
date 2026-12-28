@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474632;
-	b=Pwhr/kPA3HsObVsk0U2KuWyasDQ12P99/1DTsmqMXQWr2ePSttpcytk7kTCO30GNyKvi
-	 FJIRwIVO69Kn867xXr9PPJQTvQkC58UvBaVsiLE8HGpCY4wuovKNlz/pFyNhAv9Hk4sJU
-	 Q+CbHjA5hqM2YJPMWs+H5EkxEL3USUHdfXsNZ2EUgjeec2DRcUdgZo8uFc6hqxmHtEfvO
-	 XcUUOjNR460ph2X18bdNMzC2tAeZA0ygxHM3eMAygsFbmCaoUb904KqBjffAOPPqNka+N
-	 6tTl/vZImK2DFnUvsMwzTh668586eRKL1vr89Q5rnRbPpGwCHtqPW86xSBb7yr3L/sA==
+	t=1798474816;
+	b=TLzCSSkArgpl0gPb1psDSzUV72Or2LdnSWbq/97UpWfLIhmMFsHuGUD1Laqe7Lr/pI0J
+	 A0mcyTUywz/nUPFGAA8HKgZAU9+6R2iEOjkMve+vXHcXJAGOvIdtcGy877rvClDKj0e+x
+	 Yi8WYVWNsAMTJ4y/kA9O3WwzQQN9R/efayG8XyiQAebwj2mEd1oav85b+7cj9kI73zSsA
+	 x0DJMji41vrvUlC6/pEwyY3TP9RUWWDCpjx2L3ZWc41QvZS6xj6k8Wx/6cMc8xg/Zk2R3
+	 NS3TGYNt5N7/5mhC6Wm/gC3yi5P8TNdeZvUc3aj6iMAlG4nCmxKF2FHaRVuqOU6IAMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474816;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XnfEBWtl5G62siIQKnM2TV706ss3LRYRQ2NGHeUmiIA=;
-	b=oPnLZ/n57q88pWjFCuYP676vs+xwq7GjmeNvQ1PW90yiNCUvsqtJo3P/YbJQLWEO3R+S
-	 H3I3mWNAY0el01q4aR1iRqHclP4vSlhEXUWd55c+n7YwyMxG9vXXO0nu7CCjwY8MXMP8M
-	 BpMgsx+UWwfdEoEE/p99aU6pBSW0kP4RtBuIXJxylWWmHTxB+A01rfgZiCuN64R9+ttMi
-	 KU5rmNUrLmHag2TCwztmuhX2Zzs0ckkNffw/0BnoSp7hw2nfcpBjvIhvkJJDV0WCgtUzD
-	 CEpr7YQycI4xykxtCSMs3tSsuBVGsOLGK6j0POukJd9n6Ob0+VUhEFuA4S5ML14ij6g==
+	bh=Yc8boRXu7tZ0J8yWzX+g8lCrHpzvK7jvMJZtjvA5Haw=;
+	b=iNYM2g5xqxG891HCyg3KCXdPjpPAE5lslWeYqFgBUQ5DwXEaxXXKG5dWP21/SoCs09L0
+	 MHCGFen5s1diLQSr+TxfP6ewk+d5k7Co4ssLwvWr+25ZTy8BckRnDtVaaLzFR99u9vTdR
+	 s6U5a1JgNqSClui9qnbKEgRN6zq2UvbP3Sf+GoaQwJZGoW1jziDdTGY573Tk/g3FmquVq
+	 ThXDu+FPqjP8mMjJ4/Qk153g9vsYWLdcepnnJFjDoSDaJKVEWqsCSyJ9glzl1xM6t5tdB
+	 WrVHo5LHmZFv+/qXNo0iAPEpiUX5rCAWUtyR4y6pnTw1wKHKpqf5b+099zzk5c70njg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBmXGoHS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m04yO3Jg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F14606A31F;
-	Mon, 28 Dec 2026 16:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D573F606A31F;
+	Mon, 28 Dec 2026 16:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBmXGoHS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD42A1F000D9;
-	Mon, 28 Dec 2026 16:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m04yO3Jg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496FE1F000D9;
+	Mon, 28 Dec 2026 16:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474632;
-	bh=XnfEBWtl5G62siIQKnM2TV706ss3LRYRQ2NGHeUmiIA=;
+	s=k20260515; t=1798474816;
+	bh=Yc8boRXu7tZ0J8yWzX+g8lCrHpzvK7jvMJZtjvA5Haw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nBmXGoHS2a0fUbDjmxs/OlQ9o6mYL+s1JcU7JdzdzTiK05vURMfJSPALilmoOz8UK
-	 87+klTtU53STmPBHNmwKccDtO9VKwAvksTnc7hB+8w2aGrd0ukK6zxNbuTI++v+2nB
-	 kPZrVD6b+sL7+ZpSv/FvlaDthR3ST6RnJP8Yhs+NoglDbPS7JfluWb4yt1DKzGXMzs
-	 T4jQWQul3utLr2Q0fHSOqWha59wwoCQNV0snKbnidI0uKt0SAaRWZ1z2VP3HSkSbuL
-	 1Lm6N6n4Eiez0bcXxYuqHzyOJ8/JwtZYry64NYDQmQkAKuWVocQHnZeOv4fbn2d3aI
-	 hN6rKkprXxhHg==
-Subject: Re: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
+	b=m04yO3JgO0vYKqphbLnIeoycvA8ZpwQG2uSx0GGY9UaPzYI/bc3LfbNPKVPx75VT9
+	 wRV+7WjCSBnLNG9J4RfPh2VvBbAp4yQ9TlBp9ndj/Ytp4EoSRpzUrGZjim1u4RXAhn
+	 cHpY7ZOeBlweVnCFjHCkPiKAFCob9ZLq/TAsAjEevmIaAZEYWpf6UwFNoZJgvkTkwy
+	 vOh8pBxdPXhJLzJLIe+t3sFBwn7hDCLFW0q94unmNAYkNDKmNd1EpiqGtxUQZDwAkQ
+	 dOd625JrODztsRToX7YLzx+ylDmErsWv1rwfc7yeHFIHtSeRvxMKaSgw+xkNfFMgMW
+	 f03Vw7TTPaeHg==
+Subject: Re: [PATCH net v7] ipv6: bound routing header recursion
 From: netdev-bot+sashiko@kernel.org
-To: liuwb@xiaopeng.com
-Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- bhargava.marreddy@broadcom.com, rajashekar.hudumula@broadcom.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 16:17:11 +0000
-Message-ID: <179847463133.179043.10852444273512521646@kernel.org>
-In-Reply-To: <20261224160036.3257551-1-liuwb@xiaopeng.com>
-References: <20261224160036.3257551-1-liuwb@xiaopeng.com>
-X-sashiko-severity: High
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ david.lebrun@uclouvain.be, alex.aring@gmail.com, andrea.mayer@uniroma2.it,
+ rostedt@goodmis.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ linux-rt-devel@lists.linux.dev, sdf.kernel@gmail.com, kuniyu@google.com,
+ wang.zhan@smartx.com, mkarsten@uwaterloo.ca
+Date: Mon, 28 Dec 2026 16:20:14 +0000
+Message-ID: <179847481482.179043.16578210239897142264@kernel.org>
+In-Reply-To: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
+References: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,211 +78,163 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The lower bound in bnge_hwrm_resp_len_ok() is off by one against
-  the response header it is meant to protect.
-- [Medium] The new -EIO exit in the polling path of __hwrm_send_ctx() can
-  release or reuse the response buffer while the device may still be…
-- [Low] The commit message understates the bug in the polling path of
-  __hwrm_send_ctx().
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the bnxt
-  driver has the same unchecked firmware response length in…
+- [Medium] ipv6_rthdr_dst_input() (net/ipv6/exthdrs.c:371) keeps the
+  shared transmit recursion counter raised for the whole dst_input()…
+- [Low] The permanent commit message omits a behaviour change that the
+  author measured.
+- [Low] ip6_skb_dst_mtu() (include/net/ip6_route.h:316) and
+  ip6_fragment() (net/ipv6/ip6_output.c:895) ignore the IPv6 options of…
+- [Low] The kernel-doc for SKB_DROP_REASON_RECURSION_LIMIT
+  (include/net/dropreason-core.h:644) defines the reason only as a 'Dead…
 
 --
 
-net: bnge: reject an out-of-range HWRM response length
+ipv6: bound routing header recursion
 
-This commit adds bnge_hwrm_resp_len_ok() and calls it from both the
-completion ring path and the polling path of __hwrm_send_ctx(). Firmware
-response lengths below sizeof(struct output) or above the one-page response
-buffer are now rejected with -EIO before the valid byte pointer is formed.
+This commit adds ipv6_rthdr_dst_input(), which bounds the non-loopback
+dst_input() handoffs made by the SRH and RPL receivers using the shared
+transmit recursion counter. At the limit, the packet is counted as an input
+discard and dropped with SKB_DROP_REASON_RECURSION_LIMIT.
 
-> The completion ring path writes the valid bit without checking it first,
-> and the polling path reads it before failing. Short lengths make the
-> valid bit overlap the response header, and long lengths access outside
-> the buffer.
+> Bound these non-loopback handoffs with dev_xmit_recursion(), as
+> lwtunnel_input() already does. At the limit, count an input discard and
+> drop the packet with RECURSION_LIMIT.
 
 [Severity: Low]
-This isn't a bug in the code, but is the description of the polling path in
-__hwrm_send_ctx() (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) accurate?
+Could the commit message also mention the change for packets forwarded into
+IP tunnels?
 
-It reads as if the polling path only does an out-of-bounds read and then
-fails. Without the new check, the loop ends as soon as the out-of-range byte
-is non-zero:
+ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c raises the shared counter around
+every non-loopback handoff, including the last one into ip6_forward(). The
+tunnel code tests the same counter against IP_TUNNEL_RECURSION_LIMIT (5).
 
-	if (*valid)
-		break;
+The notes below the --- line record the result for SRH packets with local
+intermediate segments forwarded into an ip6tnl device:
 
-Execution then skips the BNGE_HWRM_FIN_WAIT_USEC timeout branch and reaches
-the write shared by both paths:
+    3, 4 and 5 segments are delivered as before. 6 and 7 are now
+    dropped at the tunnel, because its recursion limit reads the same
+    depth.
 
-	*valid = 0;
+That text will not be part of the git history or of stable backports.
 
-With a resp_len larger than the page, that is an out-of-bounds write. The
-path only fails after the read if the byte stays zero for the whole wait.
+These drops also differ from what the message describes. They happen in
+ip6tunnel_xmit() in include/net/ip6_tunnel.h, increment the tunnel's
+tx_errors instead of InDiscards, and log "Dead loop on virtual device".
 
-Polling is also the default, since bnge_hwrm_req_create() sets cmpl_ring to
-BNGE_HWRM_NO_CMPL_RING.
-
-Could the message say that both paths can write outside the buffer?
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> index 80231286d29a3..36a10ebe21411 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> @@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd, struct input *req)
->  			dev_err((bd)->dev, fmt, __VA_ARGS__);       \
->  	} while (0)
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 9e88a0e942f78..9cddc252b583f 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+>  			   (__be32 *)addr);
+>  }
 >  
-> +static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
-> +				  struct bnge_hwrm_ctx *ctx,
-> +				  u16 len, u32 req_type)
+> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				 struct inet6_dev *idev)
 > +{
-> +	if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESERVED) {
+> +	if (dev_xmit_recursion()) {
+> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
 
-[Severity: High]
-Is the lower bound in bnge_hwrm_resp_len_ok()
-(drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) off by one?
+[Severity: Low]
+This isn't a functional bug, but should the kernel-doc for
+SKB_DROP_REASON_RECURSION_LIMIT be broadened to cover this use?
 
-struct output in include/linux/bnge/hsi.h is exactly 8 bytes and has no valid
-member:
+include/net/dropreason-core.h currently describes the reason as:
 
-	/* output (size:64b/8B) */
-	struct output {
-		__le16	error_code;
-		__le16	req_type;
-		__le16	seq_id;
-		__le16	resp_len;
-	};
+	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
+	 * tunnel whose route to its remote end goes out of the tunnel device
+	 * itself.
 
-A firmware resp_len of 8 passes the check, and __hwrm_send_ctx() then
-computes:
+ipv6_rthdr_dst_input() now also emits it on the IPv6 receive path, when an
+SRH or RPL header needs too many nested non-loopback handoffs. No virtual
+device and no loop are involved in that case.
 
-	valid = ((u8 *)ctx->resp) + len - 1;
-
-That is byte 7, the high byte of resp_len, so the valid byte still overlaps
-the response header.
-
-In the polling path, that byte is zero for a length of 8. The loop runs for
-the full BNGE_HWRM_FIN_WAIT_USEC and returns -EBUSY instead of the new -EIO.
-
-In the completion ring path, there is no valid byte check. The write of
-*valid = 0 goes into resp_len, and a header-only response with an error_code
-of 0 is returned as success.
-
-Lengths 9 to 15 also pass. There a payload byte is treated as the valid byte
-and then zeroed.
-
-The generic error response, struct hwrm_err_output, is 16 bytes with valid at
-byte 15, and hsi.h has no 8-byte output layout for any command.
-
-Would sizeof(struct hwrm_err_output) be the right minimum here? At the least,
-should a length equal to sizeof(struct output) be rejected?
-
-> +		bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n",
-> +			      len, req_type);
-> +		return false;
+> +		return;
 > +	}
 > +
-> +	return true;
+> +	dev_xmit_recursion_inc();
+> +	dst_input(skb);
+> +	dev_xmit_recursion_dec();
+
+[Severity: Medium]
+Can this drop finite packets that were delivered before, once they reach the
+transmit path?
+
+In ipv6_rthdr_dst_input(), the counter stays raised for the whole dst_input()
+call. That covers final forwarding through ip6_forward() and synchronous
+replies after local delivery, as well as re-entry into ip6_input(). The depth
+set by the sender's segments_left is then added to the level tested by the
+transmit loop detectors.
+
+For IP tunnel egress after 5 non-loopback handoffs:
+
+ipv6_rthdr_dst_input()            level is now 5
+  ip6_forward()
+    __dev_queue_xmit()            level is now 6
+      ip6tunnel_xmit()
+        dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT    6 > 5, drop
+
+iptunnel_xmit() in net/ipv4/ip_tunnel_core.c has the same check for tunnels
+with an IPv4 outer header.
+
+For other noqueue egress devices such as veth or bridge, the 9th handoff is
+accepted and raises the level to 9. __dev_queue_xmit() in net/core/dev.c then
+drops the packet, because 9 is above XMIT_RECURSION_LIMIT (8):
+
+		if (dev_xmit_recursion())
+			goto recursion_alert;
+
+With CONFIG_KASAN the limit is 4, so this happens at the 5th handoff.
+
+Both paths log a rate-limited "Dead loop on virtual device %s ... fix it
+urgently!" message naming a device that is not looping. The tunnel path also
+increments that device's tx_errors.
+
+On a node with seg6_enabled or rpl_seg_enabled set, and with intermediate
+segments that resolve to local or anycast routes on a non-loopback device, a
+remote sender can choose segments_left to trigger this.
+
+Would a separate counter for routing header re-entry work here, or raising
+this one only when dst->input is ip6_input?
+
+[Severity: Low]
+Does the raised level also change how local sockets' replies are fragmented?
+
+When the last segment is local through a non-loopback dst, the packet is
+delivered inside the nested dst_input() in ipv6_rthdr_dst_input(), so
+dev_recursion_level() is non-zero during local delivery.
+
+ip6_skb_dst_mtu() in include/net/ip6_route.h and ip6_fragment() in
+net/ipv6/ip6_output.c both ignore the socket's IPv6 options in that state:
+
+	struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
+				inet6_sk(skb->sk) : NULL;
+
+A reply sent synchronously from that receive path would then lose the
+socket's IPV6_MTU_DISCOVER (probe and above) and IPV6_MTU (np->frag_size)
+settings, and be fragmented using the route MTU.
+
+SCTP looks like one such case. It sends skbs owned by the real socket and can
+set ignore_df, so replies larger than the MTU can reach ip6_fragment(). TCP
+appears largely unaffected.
+
+sk_mc_loop() in net/core/sock.c also returns false at any non-zero level:
+
+	if (dev_recursion_level())
+		return false;
+
+This suppresses the loopback copy of a multicast packet forwarded from the
+nested call. The effect there looks small, since ipv6_rthdr_rcv() drops
+routing headers with a multicast destination, so only taps and raw sockets
+could notice the missing copy.
+
+lwtunnel_input() already exposes these readers in a similar way. Is it
+intended to extend that to the plain SRH and RPL paths?
+
 > +}
-> +
 
 [ ... ]
 
-> @@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
->  			goto exit;
->  		}
->  		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-> +		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-> +			rc = -EIO;
-> +			goto exit;
-> +		}
->  		valid = ((u8 *)ctx->resp) + len - 1;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-__hwrm_send() in drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c need the same
-check?
-
-It uses the firmware-supplied resp_len to locate the valid byte in three
-places, and none of them compares it against the one-page
-BNXT_HWRM_RESP_RESERVED buffer.
-
-The completion path has no check on len at all:
-
-	len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-	...
-	valid = ((u8 *)ctx->resp) + len - 1;
-
-A zero length points before the buffer there, and a length above PAGE_SIZE
-points past it.
-
-The missed-completion recovery path for HWRM_RING_FREE only checks that len
-is non-zero and that the sequence id matches:
-
-	if (len && resp_seq_id == ctx->req->seq_id)
-		valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
-
-The polling path relies on the same two conditions.
-
-All successful paths then reach *valid = 0, so a resp_len above PAGE_SIZE can
-give the same out-of-bounds write that this patch fixes in bnge.
-
-Is an equivalent bnxt fix planned?
-
->  	} else {
->  		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
-> @@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
->  			goto exit;
->  		}
->  
-> +		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-> +			rc = -EIO;
-> +			goto exit;
-> +		}
-> +
-
-[Severity: Medium]
-Can this exit in the polling path of __hwrm_send_ctx()
-(drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) release or reuse the
-response buffer while the device is still writing to it?
-
-At this point the driver has only seen a non-zero resp_len and a matching
-seq_id, which shows that the header has landed. The valid byte loop below
-waits for the rest of the response, and the new check jumps to exit before
-it.
-
-For a context that is not held, the buffer goes straight back to the pool:
-
-__hwrm_send_ctx()
-  __hwrm_ctx_invalidate()
-    dma_pool_free()
-
-dma_pool_free() requires that the device not touch the block again.
-
-A held context can be reused right away. bnge_hwrm_stat_ctx_free() ignores
-the send error and loops:
-
-	req->stat_ctx_id = cpu_to_le32(nqr->hw_stats_ctx_id);
-	bnge_hwrm_req_send(bd, req);
-
-The next send clears the same response page and issues a new command. If late
-writes from the rejected response land after that memset, could they leave a
-non-zero byte where the next valid byte is expected?
-
-It isn't proven that firmware reporting an invalid length would still have
-writes outstanding, but nothing in this path rules it out.
-
-Before this patch, an oversized length could still wait up to 50 ms in the
-valid loop if the out-of-range byte was zero.
-
-Would a bounded delay before leaving on this path be safer?
-
->  		/* Last byte of resp contains valid bit */
->  		valid = ((u8 *)ctx->resp) + len - 1;
->  		for (j = 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224160036.3257551-1-liuwb%40xiaopeng.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85%40certik.com
