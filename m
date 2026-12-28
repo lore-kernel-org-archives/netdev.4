@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446942;
-	b=oiDBsz3P3agyqINHvfMF4DGiMW19eKmcM0o8/BwAfrHxIUn7Pu5DzfG7HvAxFZnSIrof
-	 PW1ZKwRl0Oq3hMNE3MQpXx3oFBlOElUoLa/AWvkeowYnf+agIOY2QuM9SyEFg9AhiPPWA
-	 7IP8TBBNdEr2gOlkGj+EIghvnI4GIyaC5w3ijuUMo/XweOx8Z2pKVIweQzy/hAoVvZZyL
-	 KQSdTx7ZmYQyC6OFLxxRpIZOHe1lN0rJH5D/Lenk2ZkiuRSpHyOt0NyDLL2p1e6MsMv6Y
-	 PO001W5Qxhccu86/A2+GP2ZUih748hp3ORlkkoT2xWZ+P1D0Bj8yHziZAmolHJWU7jA==
+	t=1798446952;
+	b=sFKEJ281Nb1lONiYeBCI3QC0losZ6RWY7WKy8wvAy9WGpDag0HN+Nsao3EK29+Sd1eAU
+	 tTeaX4qohdedav/QPvc9s/B7G8m167YKd/e+ELOYCUXxR/wlx5pw+3demd86R3OrU3CS/
+	 j14aJQ+3Mc7bB0pQ6McUU5YWJ+S3Q/k5oP/daoVlqFtUL3D+RPaeySI9SwaZxvNzSrCFJ
+	 FuyQrS+8gfgRO/BtJFL0Ld1r1BbzGoE08RaZBkx8UTbwA66cX6HkK3DjJXquHFv/3bvSs
+	 5bT/g9D9VsRtX0mu6G2SdsM+YTgJV18tl3LNyDerop1GC5o7fw/4oNy8vnFGLz+yPvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446942;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=27BazyK1Kcd4/KMKyTMTiohqovXbu1z+I510dQ3q1uw=;
-	b=pQJkZo1W+9wERfQ1Fh/f49oC97C1AXRWVPhZUC6Blzm5ZF27H9RprF7Ukp3jlPsF07sz
-	 9EFIV+Q0+uLKimF/HsIgEz15uraUnVM0oC0O79mQA2Q5Kz9mPWiXURCOHoCAjIJq2jnfM
-	 VXk7DLQ2p++En/kmTU2T3s6i+auORuMH36R2qE+oi7l7gplftSi5qN7lvsz6EV4W6g0Oq
-	 v7lNqzw9+hElOPXFTvmtqa+sIiE5SYPgBodgSp9BZFRRHLcces4xeNtzUu2o4vvYSbmAi
-	 /NaPqtqO1mo+lblj8jAuO2sY/mcsOpo+Q+GP9mhu1ahm2PId9kdWkbxjiR9NARhuWTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WxQteLpr1xLVUKEUEoFwkv5V+NYmXXinEZ2ZfceIygE=;
+	b=QUFmCSkxhGiz9UHh0aDLOonf1PGKORkpO4b+lSS/F2CmUrD/jGBuEzcgZKIyohvuofdI
+	 dAvl/w1hSLWykmo/hjOT4NUTzq67GZ/ueXOj1ZbhiCuEYcKtMC09+kA1mqN67koeRSUpk
+	 KZASjZ6DVVbE2ALiRSxpHW3ukYKZz+5uOOd/nzTjNFuiMNSnZMFmBaqWw4calj4aQ9KF8
+	 RPsVaIrugQvUiTNWSFGBbe1kZ4VTHHImUQBvaKWtKVyUObU7IFNwSucdT54PwSKf+ECmG
+	 enK8Wr1+F63AAU9e1VXeBSjTz4PLuQR/9uRD6PF/GNFxzFiSa/+fd3Dq0NopgSgrVUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jKff+9VZ;
-	arc=none smtp.remote-ip=95.215.58.182
-Received: from out-182.mta1.migadu.com (out-182.mta1.migadu.com [95.215.58.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g96RqFJU;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80309606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80309606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F05606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:35:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F05606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jKff+9VZ
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YUbS44MBH7wpzzY0nPSvPgYFDS2CZVbq2/ASt7PwW48=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798446939; v=1; x=1799051739;
- b=jKff+9VZKuss7h7OC0Tpym9omEIZfyXhnu7D3dnlMSfnpzCQpOfE83GGjvEgvhS52gUWiiFK
- JtOAd1Vf5iC2Ddx+1zF6AAeb9SINMEdGuPiO6kRj3Kj73nVLuE3rb6xfix5fxj8pqky6N+l/Qtf
- 4PjRf1ARvkM/9VllYq+q+Okw=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a043b10e47736268;
-	Mon, 28 Dec 2026 08:35:38 +0000
-X-Mizu-Trace-ID: a043b10e47736268
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: netdev@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g96RqFJU
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f59f770a06so28333345ad.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 00:35:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798446951; x=1799051751; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WxQteLpr1xLVUKEUEoFwkv5V+NYmXXinEZ2ZfceIygE=;
+        b=g96RqFJUU3TTodmg9tZy371/ETKkru9xQbJaaqrYZ96jtH4AjDCVM+8xTMSRqi5g5e
+         pBm/v6yIcbWVb7Y2VrvWAsbtN+nmfpMItn27VV/pw9FIE0vqgcVfgjdGFCZrZlk84Zfh
+         /7ZZJaMorr+wb8NyMPF67jKli2BBwruhvszdB2d9a18yIoglqvBJiIarN588zW9BqEJn
+         N/2Y4M2N8UgYta9nTHn6wzGLSvrsrlSuB5DZoOVVyESKNnN1735V6VcC2vQClWOokNgn
+         m5OugWnKQoKWD79C/tfkk1SrCE9UU/1fW9qACan/XqrBYhjv1I/KlVqEogb71jp2Ltaw
+         4W1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798446951; x=1799051751;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WxQteLpr1xLVUKEUEoFwkv5V+NYmXXinEZ2ZfceIygE=;
+        b=2JRmCaDJhj4ksCf6fIX33CNpG3lju/+wWCiQlobjmuZjSE5inbbf8gcq2EoHaaN7Ig
+         6cfagq2QpFJcFs9bz23E/JhIctk1XPt2/0abK0qNxfyjy4ns33e8LcISHxFm/7XtF0Hj
+         O7xtReUphqNrp28DymtXWlffEZlS2dfk/wsWX0Zx6pujpZKJt2WXclkFmK4UVl6tIb8O
+         ktDgDyxI1aAiX7WNZEqs8/Fo8qDK+q51bxfVuk1F2D+0h8e/6Re2AHPlEsHPb3lAS+OB
+         Xdg26HQ/viqhb8QwU1SLNer1s8hXHxpzMBd1Ehj1jx6VDkLnWuN+Rryd5QDlEZtexgWB
+         FP1g==
+X-Forwarded-Encrypted: i=1; AL+hErHcTaAM7YTvYl7U7WuvAbev8RmSAsd3JhT3vyjxqt4cCVfFdLTDGiseFcq4q+eVi0NydYy1m54=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFA77zmIx1Rt/nG9ZDyze3ScEWDe6Tm+/0qZERHTKjqN0NaP5r
+	xtc9Z//R95KjzeFz8TI+GXXmOqBQwSKi26m5wz2P3XPl0sl2M1c+4qpXrih6XQ==
+X-Gm-Gg: AZFdTZdHOLHSMWu0TARA3Xv57ymCGhSpbPwEwjHaPfJeh0MJ3b2IQpzTgroolK3DP9r
+	1YAxUISsQynu//nkJeIB1mWrLbUH3UUka+0hoMHtf+HfCIik63jtgkjkzdi+V0QDKkSqL2/u0Ip
+	I3RtB7TCd6PRfrH8b24d9GXdFHosRvgakqQ+06dn/yEp0wzECUFEF5IdRNmH2nBiexzHu4Jf2Rs
+	NwHN6VS+Ybnmyaeuw14b6m5jgKK8ExtVH4xWLrLQWrNXxjtB9Ae9Dr5rOVpBDlSVbIF9oNIj7MT
+	gXPBMst4w2wG6Q+hpUeblGvy5nA97X6VI3FkklBRk7FYsFj6MVCkmjworLlZwsNdA2XMBzhP5+7
+	XFdPSAILjG6Gf65XksJaUpreFxJl8m4j1IeKEbWfEXq6v+zlFA8OX92jfmViJRn41pf8ZRPC+hY
+	3lG99cZ8Z+BOohZMhmqfZxIrDX0zJ16yhhUOC3OqWIGmnyvCTnrNPdZ3Ween6HpAsbPM4GJmavh
+	HpHn6bdpRdB8MI7no/jNYKZIEud163zGo7O1kYLV+Vrfzv26TgXPLJ33/5ZKJnM8jbPVFMDnQvm
+	gh0kztEJqPeUv6FX5wx/mFK+cqa3m+wRDfq/QgGilZSWl6vlJxt7VWpkXm0jixHJhQ==
+X-Received: by 2002:a17:902:cecb:b0:2f0:dc93:78a4 with SMTP id d9443c01a7336-2f772126fe2mr163459855ad.26.1798446950653;
+        Mon, 28 Dec 2026 00:35:50 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm177489505ad.54.2026.12.28.00.35.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:35:50 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Lorenzo Colitti <lorenzo@google.com>,
-	Martin KaFai Lau <martin.lau@kernel.org>,
-	Aditi Ghag <aditi.ghag@isovalent.com>,
-	bpf@vger.kernel.org
-Subject: [PATCH net v2] tcp: fix race with a child's owner in inet_csk_listen_stop()
-Date: Mon, 28 Dec 2026 16:35:24 +0800
-Message-ID: <20261228083526.298306-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-rt-devel@lists.linux.dev,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: count qdisc transmits in the tunnel recursion level
+Date: Mon, 28 Dec 2026 17:35:36 +0900
+Message-ID: <20261228083536.578-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,226 +107,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A child is in ehash before accept(), so its socket lock can be owned
-while the listener is closed. Three owners are known:
+iptunnel_xmit() and ip6tunnel_xmit() drop packets that are nested too
+deep, based on dev_recursion_level(). That level only grows for devices
+without a qdisc and for the tunnels themselves. A device with a qdisc
+that can be bypassed calls its driver from __dev_xmit_skb() on the same
+stack, but is not counted.
 
-- the bpf tcp iterator, lock_sock() on every full socket
-- tcp_abort() from SOCK_DESTROY
-- sockmap, sk_msg redirect to a child added by a sockops prog
+Up to MAX_NEST_DEV such devices can be stacked between two tunnels. With
+three VLANs with a pfifo qdisc on each gretap device, a single packet
+overflows a 16K stack before the tunnel limit is reached:
 
-The first two have been reported a few times already, and sockmap hit
-it recently as well.
+  BUG: TASK stack guard page was hit
+   ...
+   __dev_queue_xmit
+   vlan_dev_hard_start_xmit
+   dev_hard_start_xmit
+   sch_direct_xmit
+   __dev_queue_xmit
+   ...
+   iptunnel_xmit
+   ip_tunnel_xmit
+   gre_tap_xmit
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-In all of them inet_csk_listen_stop() does not take the child's socket
-lock. It only takes bh_lock_sock() and then disconnects and destroys
-the child under the owner:
+An unprivileged user can set this up in a user and network namespace.
 
-WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
-CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
-Tainted: [W]=WARN
-RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
-RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
-RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
-RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
-R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
-FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- __tcp_close+0xb64/0xee0
- tcp_close+0x24/0xf0
- inet_release+0x10a/0x240
- __sock_release+0xaf/0x270
- sock_close+0x18/0x30
- __fput+0x360/0xa90
- fput_close_sync+0xe6/0x1d0
- __x64_sys_close+0x80/0xe0
- x64_sys_call+0x2680/0x27e0
- do_syscall_64+0xe7/0x630
- entry_SYSCALL_64_after_hwframe+0x76/0x7e
-RIP: 0033:0x7ff67387a724
-RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
-RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
-R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
- </TASK>
+Count the qdisc path too, separately from the level that is checked for
+devices without a qdisc, so that nothing changes for them. There is no
+check in the qdisc path itself: stacks of devices are bounded by
+MAX_NEST_DEV, only tunnels can lead to another stack.
 
-Wait for the owner: take the child's lock with lock_sock_nested()
-before bh_lock_sock(). The callers hold the listener's lock, and the
-order, listener then child, is the one the comment in tcp_fastopen.c
-describes. Destroying a socket with its lock owned and releasing it
-afterwards is what tcp_close() does.
+Since tunnel devices with a qdisc, such as gretap, now add two levels
+instead of one, raise the tunnel limit to 8. The deepest stacks tried on
+x86-64 then leave more than 6K of the 16K stack. Keep 5 with KASAN, where
+frames are much larger.
 
-BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
-gets here from tcp_abort(), inside the iterator prog. So skip
-inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
-bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
-is still held there. No child is lost in between: accept() needs the
-listener's lock, and inet_csk_reqsk_queue_add() drops a new child once
-the listener has left TCP_LISTEN.
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
+(also with PREEMPT_RT) and 6.18.71.
 
-Other options:
-1. Fix the owners one by one. This was done for one race in
-   tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
-   tcp_abort() of an unaccepted child"), which notes that the WARN can
-   still trigger.
-2. Let the owner do it from tcp_release_cb(). It needs a new deferred
-   flag, and the listener and the req must stay around until then.
-
-inet_csk_listen_stop() no longer runs in BPF context, and it can't
-close a child under tcp_abort() any more. So drop the
-has_current_bpf_ctx() check in front of cond_resched(), and the
-re-check in tcp_abort() from the commit above.
-
-Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
-Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Fixes: 6f1a9140ecda ("net: add xmit recursion limit to tunnel xmit functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
-v2: Drop dead code.
-v1: https://lore.kernel.org/netdev/20261220002537.114902-1-jiayuan.chen@linux.dev/
----
- net/ipv4/inet_connection_sock.c | 15 +++++++++++----
- net/ipv4/tcp.c                  | 19 ++++---------------
- net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
- 3 files changed, 25 insertions(+), 20 deletions(-)
+Nested gretap devices with the default qdisc now reach the limit after four
+levels instead of six, and earlier with VLANs in between. Tunnels without a
+qdisc can nest four instead of three deep.
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 1404f2132e84..c703051fc9c2 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
- 	return NULL;
+ include/linux/netdevice.h      | 29 +++++++++++++++++++++++++++--
+ include/linux/netdevice_xmit.h |  1 +
+ include/net/ip_tunnels.h       | 11 ++++++++---
+ net/core/dev.c                 |  5 +++++
+ 4 files changed, 41 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index e7a91d3febc..3f1dba67ec2 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3716,10 +3716,25 @@ DECLARE_PER_CPU(struct page_pool_bh, system_page_pool);
+ #define XMIT_RECURSION_LIMIT	8
+ #endif
+ 
++/* dev_recursion_level() also counts the devices with a qdisc that the packet is
++ * nested in. They use the same stack, but are not subject to
++ * XMIT_RECURSION_LIMIT: MAX_NEST_DEV limits how many of them can be stacked.
++ */
+ #ifndef CONFIG_PREEMPT_RT
+ static inline int dev_recursion_level(void)
+ {
+-	return this_cpu_read(softnet_data.xmit.recursion);
++	return this_cpu_read(softnet_data.xmit.recursion) +
++	       this_cpu_read(softnet_data.xmit.qdisc_nest);
++}
++
++static inline void dev_xmit_qdisc_nest_inc(void)
++{
++	__this_cpu_inc(softnet_data.xmit.qdisc_nest);
++}
++
++static inline void dev_xmit_qdisc_nest_dec(void)
++{
++	__this_cpu_dec(softnet_data.xmit.qdisc_nest);
  }
  
-+/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
-+#define INET_CSK_CHILD_DEPTH_NESTING	2
-+#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
-+#error "The child requires its own lockdep subclass"
+ static inline bool dev_xmit_recursion(void)
+@@ -3740,7 +3755,17 @@ static inline void dev_xmit_recursion_dec(void)
+ #else
+ static inline int dev_recursion_level(void)
+ {
+-	return current->net_xmit.recursion;
++	return current->net_xmit.recursion + current->net_xmit.qdisc_nest;
++}
++
++static inline void dev_xmit_qdisc_nest_inc(void)
++{
++	current->net_xmit.qdisc_nest++;
++}
++
++static inline void dev_xmit_qdisc_nest_dec(void)
++{
++	current->net_xmit.qdisc_nest--;
+ }
+ 
+ static inline bool dev_xmit_recursion(void)
+diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
+index 286ae5a6101..c51c1015e93 100644
+--- a/include/linux/netdevice_xmit.h
++++ b/include/linux/netdevice_xmit.h
+@@ -11,6 +11,7 @@ struct net_device;
+ struct netdev_xmit {
+ 	u16 recursion;
+ 	u8  more;
++	u8  qdisc_nest;
+ #ifdef CONFIG_NET_EGRESS
+ 	u8  skip_txqueue;
+ #endif
+diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
+index 87046ba50d4..9489b60d895 100644
+--- a/include/net/ip_tunnels.h
++++ b/include/net/ip_tunnels.h
+@@ -28,11 +28,16 @@
+ #endif
+ 
+ /* Recursion limit for tunnel xmit to detect routing loops.
+- * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
+- * recursion involves route lookups and full IP output, consuming much
+- * more stack per level, so a lower limit is needed.
++ * It is compared with the number of devices and tunnels the packet is already
++ * nested in. Up to MAX_NEST_DEV more devices can follow the last tunnel, and
++ * tunnel recursion involves route lookups and full IP output, so leave enough
++ * stack for that.
+  */
++#ifdef CONFIG_KASAN
+ #define IP_TUNNEL_RECURSION_LIMIT	5
++#else
++#define IP_TUNNEL_RECURSION_LIMIT	8
 +#endif
-+
- /*
-  *	This routine closes sockets which have been at least partially
-  *	opened, but not yet accepted.
-@@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
- 		struct sock *child = req->sk, *nsk;
- 		struct request_sock *nreq;
  
-+		sock_hold(child);
-+		/* The child is in ehash and can have an owner, wait for it */
-+		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
- 		local_bh_disable();
- 		bh_lock_sock(child);
--		WARN_ON(sock_owned_by_user(child));
--		sock_hold(child);
+ /* Keep error state on tunnel for 30 sec */
+ #define IPTUNNEL_ERR_TIMEO	(30*HZ)
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415e..167bb29c2ba 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
  
- 		nsk = reuseport_migrate_sock(sk, child, NULL);
- 		if (nsk) {
-@@ -1574,10 +1581,10 @@ void inet_csk_listen_stop(struct sock *sk)
- 		reqsk_put(req);
- 		bh_unlock_sock(child);
- 		local_bh_enable();
-+		release_sock(child);
- 		sock_put(child);
- 
--		if (!has_current_bpf_ctx())
--			cond_resched();
-+		cond_resched();
- 	}
- 	reqsk_fastopen_purge_rst(queue);
- 	WARN_ON_ONCE(sk->sk_ack_backlog);
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index f4a0afa862ba..55d9f35782df 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -5137,8 +5137,6 @@ void tcp_done(struct sock *sk)
- int tcp_abort(struct sock *sk, int err)
- {
- 	int state = inet_sk_state_load(sk);
--	bool listener = false;
--	int ret = 0;
- 
- 	if (state == TCP_NEW_SYN_RECV) {
- 		struct request_sock *req = inet_reqsk(sk);
-@@ -5174,32 +5172,23 @@ int tcp_abort(struct sock *sk, int err)
- 
- 	if (sk->sk_state == TCP_LISTEN) {
- 		tcp_set_state(sk, TCP_CLOSE);
--		inet_csk_listen_stop(sk);
--		listener = true;
-+		/* bpf_iter_tcp_seq_show() does it after the prog */
-+		if (!has_current_bpf_ctx())
-+			inet_csk_listen_stop(sk);
+ 	trace_net_dev_queue(skb);
+ 	if (q->enqueue) {
++		/* The qdisc may call the driver directly. Count this level so
++		 * that tunnels stacked below see how deep we really are.
++		 */
++		dev_xmit_qdisc_nest_inc();
+ 		rc = __dev_xmit_skb(skb, q, dev, txq);
++		dev_xmit_qdisc_nest_dec();
+ 		goto out;
  	}
  
--	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
- 	local_bh_disable();
- 	bh_lock_sock(sk);
- 
--	/* An unaccepted child might have been closed by
--	 * inet_csk_listen_stop() while we were not holding its BH lock.
--	 */
--	if (!listener && sk->sk_state == TCP_CLOSE) {
--		ret = -ENOENT;
--		goto out;
--	}
--
- 	if (tcp_need_reset(sk->sk_state))
- 		tcp_send_active_reset(sk, SK_RST_REASON_TCP_STATE);
- 	tcp_done_with_error(sk, err);
- 
--out:
- 	bh_unlock_sock(sk);
- 	local_bh_enable();
- 	if (!has_current_bpf_ctx())
- 		release_sock(sk);
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(tcp_abort);
- 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index ab0943e4fb2c..57b0e2003978 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -3289,6 +3289,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
- {
- 	struct bpf_iter_meta meta;
- 	struct bpf_prog *prog;
-+	bool listener = false;
- 	struct sock *sk = v;
- 	uid_t uid;
- 	int ret;
-@@ -3296,8 +3297,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
- 	if (v == SEQ_START_TOKEN)
- 		return 0;
- 
--	if (sk_fullsock(sk))
-+	if (sk_fullsock(sk)) {
- 		lock_sock(sk);
-+		listener = sk->sk_state == TCP_LISTEN;
-+	}
- 
- 	if (unlikely(sk_unhashed(sk))) {
- 		ret = SEQ_SKIP;
-@@ -3319,6 +3322,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
- 	prog = bpf_iter_get_info(&meta, false);
- 	ret = tcp_prog_seq_show(prog, &meta, v, uid);
- 
-+	/* The prog may have aborted the listener, see tcp_abort().
-+	 * Close the children left in its accept queue here.
-+	 */
-+	if (listener && sk->sk_state == TCP_CLOSE)
-+		inet_csk_listen_stop(sk);
-+
- unlock:
- 	if (sk_fullsock(sk))
- 		release_sock(sk);
 -- 
 2.43.0
 
