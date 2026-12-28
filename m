@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460982;
-	b=H55nHu/2o2KEAQvJrcCODxVeHz01cJdI0it6YYN6iQslEcNU0ZCdrjNWtJstfxCJXXWF
-	 rslU/DhmCzvtyp2tjVQILM5EjKuRnqA3LbZTqIRxrbxT9OR9pDoudT9iQN7Na5s8D3bqI
-	 6X5nAh4HVv3GqnCvpE52ZDyg73ZCnA6N9DVF575KvBuWVy3wA1D0tao3zN7u6OUwuMxlL
-	 +Va+k9vbbfRczjEg34rLihCrR+uxSrekiQsHa5vIcG87KLiF5+bX0DJ4di8a6QLLnk+Lh
-	 4oSsGtflDRJw9ccI5v8lr6SLSb+YaGmtllTcBkA+rjOL1RoDBqnPPxFwY1MFo4glJew==
+	t=1798461131;
+	b=tE3agE3L6B5/zfGXX0qoJpJYQY2m4+we3tMZzoRElDF3iamaFLA0XMBbax5Lj939R/Sp
+	 MMm93Rk5unrSt/kTuLettpqXQjppLyjQWc78Aw4xzuEhYcnTqnl/jTaFLcwnlzBr6kCFy
+	 yRt97a08tqCn+5Z+9hxvutjoDFaXbh8xRrY+Xe0TTJeRzZ8b07sS/+kB0mpGrKukH/Wl4
+	 4RqEEguRzyAsIlXYZ4toMrE3t4A9iKD1hFk68qjQ+ku9mn4ycU6fwEKclzHW4QLhQFkUB
+	 uVqJg8VMkWpMmNrGr8WKXSzguB6jJIpXUwOmVUR5EKglL7gQ0jwaek6E+3mc/Bb8Mtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460982;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Xvml3UjqpsnuDQjpCRjzqVWvvoeTqgZpOdx0v7m0QQs=;
-	b=YhjeHklgd/raAXOtouPc+oBBe70/gDnp+pywdpEBiZXs+N/qz72xyzuYyV3RfiHzQ8VY
-	 eF3fE3eG/ik3Uhc0F4sLcRdDjEf+slN82Kr3+d4R85jk5RBmVI4owX4n6vioG4QvQS00B
-	 D6F9DWHYM4i2TI2P7L+lbPNY3ByGCFrepFgkU3hmNCtjpDUUSejs7RgAngHj/W4GvAXV+
-	 g5kGinybfMist7NQGfAKLZ4W8+EpEI14RpCDaonwnCd5k2G5EAo/5zGBozGvDy/pOtTqG
-	 e2NS59N4+Td/TEA0pCZPe8qKrgZpnuxNxTdsYKI+ePOtFIwg/L+dwaW2nnjMYVTbVbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461131;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=kdmquPEPiDrrCcvbTifsVq0kNeHCz1evKooiwrvvCmc=;
+	b=eTn3AYEV+OJP7qf8ukT8M/ve02UJ6pD8/vR2ZpMAj2mcLMAnwSptKs05HpAwY+uoV1WW
+	 W0VY5IEsf4jJRrK77ulnR74S//kGwInj3IChFZRKq2RXcwjMyjJynN7QlIkeR65ncCh4U
+	 WFmCatPHJZxBd1AkM2/rEXjYKzJPkqzm9NyvEmbaGFl1vd7a81ZiR9XEd1xGH6oOuIgyL
+	 vvnZ2rjGTiMuh5HPxpvK+Qb5VKA9V3mhCGisb+mcNU2kiAgGPztzT4eSGY/4FivRmsU4V
+	 lI/ar3DV3tFgfEyOW4ddj9UFvW0hxwkQ1rMRKfYo+/Wxt7niLQOsOMw2Gw0rylRbJhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIjcPtrB;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4VvcVV3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D05606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:29:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0D05606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F40A606A31F;
+	Mon, 28 Dec 2026 12:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIjcPtrB
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f743644693so29827895ad.3
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:29:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798460981; x=1799065781; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xvml3UjqpsnuDQjpCRjzqVWvvoeTqgZpOdx0v7m0QQs=;
-        b=eIjcPtrBu1cgn/3ino0SauH+Fz2hhq3C75c9OXoPcQ/3uBgxFYJaYAN1su2IIpYUA3
-         x1ZoMCy7KiTYhdDRuAiVqSaYuNw7n/+mx5Df1heU03h21IjPYEhkJjFda6lAU71ZasOF
-         ebwbEX6iW8+asH2upadOtiDSh/0QUKLbuZbzMmwhRGnMzFiJhtEaTuVHTfdnejHWdWu6
-         VUVZnlR+GybZiotcG+guey1Q0JrdBM/A4BcCdlY/ujln5FKIKb98rurxEEVSW7naOvUa
-         Rq6uLuqxZHVyr0dz5MqufeTu5/ThfGZHMO3PrnlzodWmcbxTpNzY8uFzPeQOgNUiVAQh
-         ruJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798460981; x=1799065781;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xvml3UjqpsnuDQjpCRjzqVWvvoeTqgZpOdx0v7m0QQs=;
-        b=OcwK3fKZRe5fy6Drv4PygsIBrrH4QR9E+2WjFHT9vhn+rPEnHYX5N7fUXGWrutW7YE
-         Tf1jYcSjC1XdI0OT9P6Jw33/JQqUmIkBuKnoSEJa0mYWg8lUTLZzkBLK7fmS9wdxPQIi
-         eCFr6+qXqrS0nm+jYuIpN4/p8cJK1WwtjifX7cuaEnqOgZCYMmn1h+KUCerAfOzrrRvz
-         3Z4cA64ipWbkRydl8RHxTvNbPz4EMTuwoWhcacu29lqrVBRHnPxTg8ZxD9MosmttH6gF
-         FinOQJTfbm8I9ulqmB1UvvNR8rl1aNDpiaqdBgZPwUVa7VDQ+C3FE1SoVN34hsj5fMzg
-         qC+w==
-X-Forwarded-Encrypted: i=1; AL+hErFEjSGURXGE0THH1MnZSxV9wwMxlK3BM/54FPDL5pD2xuyvS4VSkC+UqybwrMoCJ6mXC6euizE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaTIMLYdziuoplZEeEEqc0tW+1VCFR1ChS+crm6Ad0Q2ttwF6y
-	xnM/SxvMJx5D1PRFwahSfKbFV1Slt/O+HGSGNWYKM2jACsahObhFK/pI
-X-Gm-Gg: AZFdTZdPNWvpiuKv7rPlRI2Kt7scpMag2NFEot1E5SaYRwfoELWCy4xGOswrU+FspG2
-	UnP8MQ54JtKjrYoFDw3hustyHuZqGEp7C4VS92IuSJqh8DuyLUhy2WCxfG/dn2jGwjOCXNDc2JO
-	9c1bll9ej9umFSc1Vf0b2V/YS79U4GqkIY/Q/ODh65/lpew5MfgjxU80RGIxJEfiHQypkAEl7Pr
-	GCZiG82nNCuppdgSZvtrZvbIzwdf0nkR3dqPTdDz24X88ykwc1lHc1FWWCwW1EWl2gRlZwGRjK8
-	NwjhEkZP4tywq/+nBRBQOekc8sRigNQinOk2GqPNbkGhS0m5xy+fvjGuuoGnPAM4NGZrDYR4hlY
-	UmzlzCXkY6wQKOL3igGQvEtGYerDVXLrTTb3jfL37vXbaCXuiSI16v1x63lgCK16Jba3paR7JP6
-	a1s7BmOPM/XQv5as32EN+C3FBM/FfrJT/ZLvKNyqJU7wWCRFsV+XiPiDd0a7ef5uHgkW/e2GKyw
-	rIFHbR++XkFCMoMNdtJxKOCGcL3QTqAqpEu8eietUzPm9ZRkqKYC9ZSKAqrcfW01iFY/9hDXxpk
-	GnblJOxlo/tGE1LD1SEnJPMN5vqxLrhimqekyW/zpXM67hSsl3n+hSgTFMJ6Rd25cQ==
-X-Received: by 2002:a17:902:f687:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f7722fdd59mr163560905ad.28.1798460981039;
-        Mon, 28 Dec 2026 04:29:41 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm185182585ad.55.2026.12.28.04.29.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:29:40 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Aaron Conole <aconole@ovn.org>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Ilya Maximets <i.maximets@ovn.org>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: openvswitch: fix use-after-free when fragmentation is nested
-Date: Mon, 28 Dec 2026 21:29:12 +0900
-Message-ID: <20261228122912.1386-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4VvcVV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9531F000D9;
+	Mon, 28 Dec 2026 12:32:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798461130;
+	bh=kdmquPEPiDrrCcvbTifsVq0kNeHCz1evKooiwrvvCmc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z4VvcVV3LjfB2pjFhUak1Vb+067wX8jsS206vXyHhqbqI7IEm0b6NBrw6n8/jN7gc
+	 UOe86tT9VwSG8iwv5yiafqqQryiIZ4z/MdUWiw5tYA6nCldKZn/OczIDzVAC4k3bJa
+	 zkKk+bpqkWLFxWeSMbwIXM46P5Z5mJtPGT6CJ03txiNZpSCqpppggGtb7knKNICioA
+	 dhBlj3UdwbCtDXVldiWUmP7l2Bu7/Ya54wIhZeqr1/6vVlqAORHaCd8UUYNxcpSSIM
+	 gEztrm745aLxTCctpc0yIFhc0UPpOAaY/l4ArKhtNhxUSWIW5d++xDbKoMeDA3oyE7
+	 4UiWuzDHLQA3g==
+Subject: Re: [PATCH net 1/3] esp6: fix uninitialized esp header pointer in
+ crypto offload
+From: netdev-bot+sashiko@kernel.org
+To: yuehaibing@huawei.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, sd@queasysnail.net, yumike@google.com,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev
+Date: Mon, 28 Dec 2026 12:32:09 +0000
+Message-ID: <179846112964.179043.6787146969632257615@kernel.org>
+In-Reply-To: <20261224123757.3782888-2-yuehaibing@huawei.com>
+References: <20261224123757.3782888-2-yuehaibing@huawei.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,202 +64,289 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ovs_fragment() keeps the output port, the dst, the L2 header and the cb of
-the packet in per-CPU data while ip_do_fragment() sends the fragments. One
-fragment can lead to another ovs_fragment() call on the same CPU, for example
-when it goes to a tunnel, the tunnel packet is fragmented in turn and routed
-to an internal port, and the ct action there reassembles it. The inner call
-overwrites the data, and the remaining fragments of the outer packet are
-sent to the output port of the inner packet, with its header and its dst.
-The inner call has dropped its reference to that dst, which can have been
-the last one:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-  rcuref - imbalanced put()
-  BUG: KASAN: slab-use-after-free in dst_release+0x2e/0x1e0
-  Write of size 4 at addr ff11000007f87a40 by task swapper/0/0
-   dst_release
-   __dev_queue_xmit
-   macvlan_start_xmit
-   dev_hard_start_xmit
-   sch_direct_xmit
-   __qdisc_run
-   net_tx_action
+Critical: 0 (1) · High: 2 (3) · Medium: 0 (1) · Low: 0
 
-An unprivileged user can do this in a user and network namespace.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Keep the data on the stack, together with the temporary dst that is there
-already. Each fragment points to that dst when it reaches
-ovs_vport_output(), so the data can be found from the fragment. This adds 88
-bytes to the stack frame of ovs_fragment() on x86-64.
+- [High] At this commit, esp6_xmit() reaches esp6_output_udp_encap() with
+  a valid pointer.
+- [High] At this commit, esp6_xmit() writes only esph->spi through the
+  advanced ESP header pointer.
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64: the
-reproducer does not trigger KASAN anymore, all fragments leave through the
-right port, and large IPv4 and IPv6 pings through the ct action are
-reassembled by the receiver as before.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  esp6_xmit() derives the IV from the wrong sequence number for…
+- [High] This problem wasn't introduced by this patch, but esp6_xmit()
+  skips esp6_output_head() when hw_offload is true and the skb is GSO,…
+- [High] This problem wasn't introduced by this patch, but IPv6 ESP-in-
+  UDP packets sent through crypto offload carry a zero UDP checksum.
+- [High] This problem wasn't introduced by this patch, but an IPv6
+  ESPINTCP SA with crypto offload that falls back to software in…
+- [Medium] This problem wasn't introduced by this patch, but
+  esp6_output_head() calls esp6_output_encap() before checking…
 
-Fixes: 7f8a436eaa2c ("openvswitch: Add conntrack action")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
-With CONFIG_DEBUG_NET, ovs_fragment() still warns once in skb_dst_check_unset(),
-as before this patch.
- net/openvswitch/actions.c  | 61 ++++++++++++++++++++++++++------------
- net/openvswitch/datapath.h | 15 ----------
- 2 files changed, 42 insertions(+), 34 deletions(-)
+--
 
-diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
-index c8503901c95..48e54c180ef 100644
---- a/net/openvswitch/actions.c
-+++ b/net/openvswitch/actions.c
-@@ -42,6 +42,31 @@
- 
- struct ovs_pcpu_storage __percpu *ovs_pcpu_storage;
- 
-+#define MAX_L2_LEN	(VLAN_ETH_HLEN + 3 * MPLS_HLEN)
-+
-+/* Lives on the stack of ovs_fragment(). Every fragment that reaches
-+ * ovs_vport_output() still points to frag_dst, which leads back to the data of
-+ * its own packet, also when ovs_fragment() is running more than once on this
-+ * CPU.
-+ */
-+struct ovs_frag_data {
-+	union {
-+		struct dst_entry frag_dst;
-+		struct rtable rt;
-+		struct rt6_info rt6;
-+	};
-+	unsigned long dst;
-+	struct vport *vport;
-+	struct ovs_skb_cb cb;
-+	__be16 inner_protocol;
-+	u16 network_offset;	/* valid only for MPLS */
-+	u16 vlan_tci;
-+	__be16 vlan_proto;
-+	unsigned int l2_len;
-+	u8 mac_proto;
-+	u8 l2_data[MAX_L2_LEN];
-+};
-+
- /* Make a clone of the 'key', using the pre-allocated percpu 'flow_keys'
-  * space. Return NULL if out of key spaces.
-  */
-@@ -729,7 +754,9 @@ static int set_sctp(struct sk_buff *skb, struct sw_flow_key *flow_key,
- static int ovs_vport_output(struct net *net, struct sock *sk,
- 			    struct sk_buff *skb)
- {
--	struct ovs_frag_data *data = this_cpu_ptr(&ovs_pcpu_storage->frag_data);
-+	struct ovs_frag_data *data = container_of(skb_dst(skb),
-+						  struct ovs_frag_data,
-+						  frag_dst);
- 	struct vport *vport = data->vport;
- 
- 	if (skb_cow_head(skb, data->l2_len) < 0) {
-@@ -776,12 +803,11 @@ static struct dst_ops ovs_dst_ops = {
-  * ovs_vport_output(), which is called once per fragmented packet.
-  */
- static void prepare_frag(struct vport *vport, struct sk_buff *skb,
--			 u16 orig_network_offset, u8 mac_proto)
-+			 struct ovs_frag_data *data, u16 orig_network_offset,
-+			 u8 mac_proto)
- {
- 	unsigned int hlen = skb_network_offset(skb);
--	struct ovs_frag_data *data;
- 
--	data = this_cpu_ptr(&ovs_pcpu_storage->frag_data);
- 	data->dst = skb->_skb_refdst;
- 	data->vport = vport;
- 	data->cb = *OVS_CB(skb);
-@@ -806,6 +832,8 @@ static void ovs_fragment(struct net *net, struct vport *vport,
- {
- 	enum ovs_drop_reason reason;
- 	u16 orig_network_offset = 0;
-+	struct ovs_frag_data data;
-+	unsigned long orig_dst;
- 
- 	if (eth_p_mpls(skb->protocol)) {
- 		orig_network_offset = skb_network_offset(skb);
-@@ -819,34 +847,29 @@ static void ovs_fragment(struct net *net, struct vport *vport,
- 	}
- 
- 	if (key->eth.type == htons(ETH_P_IP)) {
--		struct rtable ovs_rt = { 0 };
--		unsigned long orig_dst;
--
--		prepare_frag(vport, skb, orig_network_offset,
-+		memset(&data.rt, 0, sizeof(data.rt));
-+		prepare_frag(vport, skb, &data, orig_network_offset,
- 			     ovs_key_mac_proto(key));
--		dst_init(&ovs_rt.dst, &ovs_dst_ops, NULL,
-+		dst_init(&data.frag_dst, &ovs_dst_ops, NULL,
- 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
--		ovs_rt.dst.dev = vport->dev;
-+		data.frag_dst.dev = vport->dev;
- 
- 		orig_dst = skb->_skb_refdst;
--		skb_dst_set_noref(skb, &ovs_rt.dst);
-+		skb_dst_set_noref(skb, &data.frag_dst);
- 		IPCB(skb)->frag_max_size = mru;
- 
- 		ip_do_fragment(net, skb->sk, skb, ovs_vport_output);
- 		refdst_drop(orig_dst);
- 	} else if (key->eth.type == htons(ETH_P_IPV6)) {
--		unsigned long orig_dst;
--		struct rt6_info ovs_rt;
--
--		prepare_frag(vport, skb, orig_network_offset,
-+		memset(&data.rt6, 0, sizeof(data.rt6));
-+		prepare_frag(vport, skb, &data, orig_network_offset,
- 			     ovs_key_mac_proto(key));
--		memset(&ovs_rt, 0, sizeof(ovs_rt));
--		dst_init(&ovs_rt.dst, &ovs_dst_ops, NULL,
-+		dst_init(&data.frag_dst, &ovs_dst_ops, NULL,
- 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
--		ovs_rt.dst.dev = vport->dev;
-+		data.frag_dst.dev = vport->dev;
- 
- 		orig_dst = skb->_skb_refdst;
--		skb_dst_set_noref(skb, &ovs_rt.dst);
-+		skb_dst_set_noref(skb, &data.frag_dst);
- 		IP6CB(skb)->frag_max_size = mru;
- 
- 		ip6_fragment(net, skb->sk, skb, ovs_vport_output);
-diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
-index 7a7afaeceee..3764552fa35 100644
---- a/net/openvswitch/datapath.h
-+++ b/net/openvswitch/datapath.h
-@@ -181,20 +181,6 @@ struct ovs_net {
- 	bool xt_label;
- };
- 
--#define MAX_L2_LEN	(VLAN_ETH_HLEN + 3 * MPLS_HLEN)
--struct ovs_frag_data {
--	unsigned long dst;
--	struct vport *vport;
--	struct ovs_skb_cb cb;
--	__be16 inner_protocol;
--	u16 network_offset;	/* valid only for MPLS */
--	u16 vlan_tci;
--	__be16 vlan_proto;
--	unsigned int l2_len;
--	u8 mac_proto;
--	u8 l2_data[MAX_L2_LEN];
--};
--
- struct deferred_action {
- 	struct sk_buff *skb;
- 	const struct nlattr *actions;
-@@ -222,7 +208,6 @@ struct action_flow_keys {
- struct ovs_pcpu_storage {
- 	struct action_fifo action_fifos;
- 	struct action_flow_keys flow_keys;
--	struct ovs_frag_data frag_data;
- 	int exec_level;
- 	struct task_struct *owner;
- 	local_lock_t bh_lock;
+esp6: fix uninitialized esp header pointer in crypto offload
+
+This commit initializes esp.esph in esp6_xmit() before calling
+esp6_output_head(), so the encapsulation helpers no longer write through an
+uninitialized pointer. It also keeps the pointer advanced by
+esp6_output_head() instead of overwriting it with ip_esp_hdr(skb).
+
+> diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
+> index ca947cb94fb78..d70895aea4cee 100644
+> --- a/net/ipv6/esp6_offload.c
+> +++ b/net/ipv6/esp6_offload.c
+
+[ ... ]
+
+> @@ -340,6 +341,8 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+>  	esp.plen = esp.clen - skb->len - esp.tfclen;
+>  	esp.tailen = esp.tfclen + esp.plen + alen;
+>  
+> +	esp.esph = ip_esp_hdr(skb);
+> +
+
+[Severity: Medium]
+This is a pre-existing issue, but can the encapsulation header be written
+into header bytes that are still shared with a clone?
+
+esp.esph points at the real packet header here, and esp6_output_head() in
+net/ipv6/esp6.c calls esp6_output_encap() before it looks at skb_cloned() or
+reaches skb_cow_data():
+
+	if (x->encap) {
+		int err = esp6_output_encap(x, skb, esp);
+		...
+	}
+	...
+	if (!skb_cloned(skb)) {
+
+If the egress skb was cloned earlier, for example by a tc mirred mirror
+action in tcf_mirred_to_dev(), the UDP or ESPINTCP header written by
+esp6_output_udp_encap() or esp6_output_tcp_encap() would also show up in the
+clone.
+
+The ordering dates from commit 0146dca70b87 ("xfrm: add support for UDPv6
+encapsulation of ESP"), and is shared with the regular esp6_output() path and
+with IPv4 esp_output_head().
+
+>  	if (!hw_offload || !skb_is_gso(skb)) {
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what builds the UDP header in
+esp6_xmit() when hw_offload is true, the skb is GSO and x->encap is set?
+
+This condition is false in that case, so esp6_output_head() is skipped. The
+ESP header is then written into the space esp6_init_state() reserved for the
+UDP header, and no UDP header is sent.
+
+This can be reached on a device advertising both NETIF_F_HW_ESP and
+NETIF_F_GSO_ESP, such as netdevsim, when a TCP GSO skb matches the SA.
+
+IPv4 esp_xmit() has an extra test for this:
+
+	if (!hw_offload || !skb_is_gso(skb) || (hw_offload && encap_type == UDP_ENCAP_ESPINUDP)) {
+
+For UDP encapsulation this is resolved later in the series by "esp6: fix IPv6
+ESP UDP encapsulation crypto offload".
+
+>  		esp.nfrags = esp6_output_head(x, skb, &esp);
+
+[Severity: High]
+Now that esp.esph is valid, does this call corrupt the destination MAC
+address for an SA with encap espinudp and crypto offload?
+
+esp6_output_udp_encap() in net/ipv6/esp6.c ends with an unconditional write:
+
+	*skb_mac_header(skb) = IPPROTO_UDP;
+
+On this path __dev_queue_xmit() has already called skb_reset_mac_header(), so
+mac_header points at the Ethernet header:
+
+__dev_queue_xmit()
+  skb_reset_mac_header(skb)
+  validate_xmit_xfrm()
+    esp6_xmit()
+      esp6_output_head()
+        esp6_output_encap()
+          esp6_output_udp_encap()
+
+The first byte of the destination MAC would become 0x11, while
+ipv6_hdr(skb)->nexthdr stays IPPROTO_ESP as set by esp6_gso_encap(). The
+reproducer in the commit message appears to hit this.
+
+IPv4 guards the write in esp_output_udp_encap():
+
+	if (!xo || encap_type != UDP_ENCAP_ESPINUDP)
+		*skb_mac_header(skb) = IPPROTO_UDP;
+
+and sets ip_hdr(skb)->protocol in esp_xmit() instead.
+
+This is resolved later in the series by "esp6: fix IPv6 ESP UDP encapsulation
+crypto offload". Could the two changes be combined or reordered so that this
+commit is correct on its own?
+
+[Severity: High]
+This is a pre-existing issue, but where does the outer UDP checksum get
+filled in for IPv6 ESP-in-UDP packets sent through crypto offload?
+
+esp6_output_udp_encap() sets uh->check = 0 and relies on
+esp_output_encap_csum() to compute it after encryption. That helper is only
+called from esp6_output_tail() and esp_output_done().
+
+With hw_offload set, esp6_xmit() returns before esp6_output_tail():
+
+	if (hw_offload) {
+		...
+		xo->flags |= XFRM_XMIT;
+		return 0;
+	}
+
+Nothing asks the device to generate the checksum either. For example,
+ixgbe_ipsec_tx() passes no information about an outer UDP header.
+
+By default, Linux receivers drop these packets in __udp6_lib_rcv():
+
+	if (!uh->check && !udp_get_no_check6_rx(sk))
+		goto report_csum_error;
+
+The problem is still present at the end of the series, where it also extends
+to the software fallback. "esp6: fix IPv6 ESP UDP encapsulation crypto
+offload" stops writing IPPROTO_UDP through skb_mac_header() on this path, but
+esp_output_encap_csum() still tests that byte:
+
+	if (*skb_mac_header(skb) == IPPROTO_UDP) {
+
+Should such SAs be refused unless the driver can generate the checksum, and
+should esp_output_encap_csum() use a different test for UDP encapsulation?
+
+>  		if (esp.nfrags < 0)
+> @@ -348,13 +351,13 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+>  
+>  	seq = xo->seq.low;
+>  
+> -	esp.esph = ip_esp_hdr(skb);
+> -	esp.esph->spi = x->id.spi;
+> +	esph = esp.esph;
+> +	esph->spi = x->id.spi;
+>  
+>  	skb_push(skb, -skb_network_offset(skb));
+>  
+>  	if (xo->flags & XFRM_GSO_SEGMENT) {
+> -		esp.esph->seq_no = htonl(seq);
+> +		esph->seq_no = htonl(seq);
+
+[Severity: High]
+Is esph->seq_no left uninitialized in esp6_xmit() for a non-GSO packet on an
+SA with x->encap set?
+
+esph now points past the encapsulation header. The spi field is written
+through it unconditionally, but seq_no is only written when XFRM_GSO_SEGMENT
+is set.
+
+The earlier store in esp6_gso_encap() went to the un-advanced position:
+
+	esph->seq_no = htonl(XFRM_SKB_CB(skb)->seq.output.low);
+
+With UDP encapsulation, those bytes have since been overwritten by the UDP
+header. The relocated seq_no would then hold stale skb contents, which are
+sent on the wire or authenticated by the software fallback.
+
+The regular esp6_output() path writes seq_no unconditionally after
+esp6_output_head(), and IPv4 esp_xmit() has an extra store for offloaded UDP
+encapsulation.
+
+For UDP encapsulation this is resolved later in the series by "esp6: fix IPv6
+ESP UDP encapsulation crypto offload".
+
+>  
+>  		if (!skb_is_gso(skb))
+>  			xo->seq.low++;
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can esp6_xmit() reuse an IV
+for software-encrypted GSO segments?
+
+xo->seq.low is incremented here, and esp.seqno is then built from the
+incremented value rather than from the saved seq:
+
+	esp.seqno = cpu_to_be64(xo->seq.low + ((u64)xo->seq.hi << 32));
+
+A segment whose ESP header carries sequence number N is encrypted with the IV
+for N+1. If the last segment of a GSO train has sequence number e:
+
+last GSO segment:
+  esph->seq_no = e
+  xo->seq.low++
+  esp.seqno = e + 1
+
+next non-GSO packet on the same SA:
+  xo->seq.low = e + 1, from xfrm_replay_overflow_offload()
+  XFRM_GSO_SEGMENT is clear, so there is no increment
+  esp.seqno = e + 1
+
+esp6_output_tail() copies esp->seqno into the IV, and seqiv_aead_encrypt()
+only XORs it with a fixed per-key salt. For AES-GCM and other counter-mode
+AEADs, this looks like nonce reuse under the same key.
+
+This doesn't need UDP encapsulation or an offload device, since
+xfrm_dev_offload_ok() also accepts plain software SAs. The hardware path
+returns before esp.seqno is used.
+
+IPv4 esp_xmit() uses the saved value:
+
+	esp.seqno = cpu_to_be64(seq + ((u64)xo->seq.hi << 32));
+
+Should IPv6 do the same, while making sure seq.hi is right when the low word
+wraps? The code is unchanged at the end of the series.
+
+[Severity: High]
+This is a pre-existing issue, but can the software fallback at the end of
+esp6_xmit() lead to a NULL pointer dereference for an ESPINTCP SA configured
+with crypto offload?
+
+The fallback is taken when the device lacks NETIF_F_HW_ESP, for example after
+esp-hw-offload is turned off with ethtool, or when x->xso.dev != skb->dev. If
+encryption then completes synchronously:
+
+esp6_xmit()
+  esp6_output_tail()
+    esp_output_tail_tcp()
+      xfrm_trans_queue_net(..., esp_output_tcp_encap_cb)
+
+The queued callback in net/ipv6/esp6.c does:
+
+	struct dst_entry *dst = skb_dst(skb);
+	struct xfrm_state *x = dst->xfrm;
+
+xfrm_output_one() has already popped the xfrm dst by this point, and
+__dev_queue_xmit() drops the dst entirely on devices with
+IFF_XMIT_DST_RELEASE, so dst can be NULL.
+
+If the dst was kept, dst->xfrm is NULL and esp6_find_tcp_sk() would fault
+reading x->encap.
+
+Before this patch the uninitialized esp.esph would normally fault first, and
+execution can now reach the callback.
+
+The hardware path also looks wrong for ESPINTCP. esp6_xmit() returns 0 and
+the frame goes straight to the netdev instead of through the TCP socket, with
+esph->seq_no unwritten for non-GSO packets.
+
+This is still present at the end of the series, which only handles
+UDP_ENCAP_ESPINUDP. Would it make sense to reject ESPINTCP with crypto
+offload when the state is added, or to pass the xfrm_state to the callback
+without relying on skb_dst()?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224123757.3782888-1-yuehaibing%40huawei.com
