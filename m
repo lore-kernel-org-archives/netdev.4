@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427402;
-	b=jtn1aaHp3VG/0D97uQtpKZp6IBCDNi9F60jNWF49Nnc2lWI4bBbBYXnWcASflaJb7vdA
-	 6eoErUxukeSY+vjAXm9BAZC4XBUd4tTwEOGqtYOBxB3Sc8u65WHQvzfQIGmvWmXdEGLqx
-	 fj6DfvDwTS6Wt1Z7NbZMNp3pmEb926gAOSPRvfQDQYVqbFgK+PMGl5Y4TiTjJEIM6tUin
-	 rexF66/J3Q6pCsu253eQRddi1deOA+XVgIWn3LOKtI99nRDMevELw5D+atASXI4rb3a85
-	 AhYfihAoujf8JbKkxFlQSgjD8ZkaLfA3Zera/UhHx48422NahnuELRKBSbNM0HbLlvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427402;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=DgUiUfr4KDEyKVBY17SLrOgXt4SGOm11RHB1DUS1sg8=;
-	b=k9NrJNfxe7l4MYvvOPPkL81FehhicFCiJZM1n5UBHu46JlzwANTo6HWu0Kq1CTmpVBlF
-	 JylpcfyD3gwoL+XYKNEsJYcsqMcmfFWZvo1LTM6e/m6WzWWff0k3FtO/gLINvtUoTqtp4
-	 +v6l7NYyigcVBDKdERCEP12BEVqZpaO3bwekh2N4nsStYLpuGg4nZpakyEKeOIf3WCw13
-	 PDQjqiYv+QThBAbO27uDWFTVe448LDDPqtT1y6cahm8IywPADd/GIjSja9xTr9X0S3LDT
-	 F6+wUs/9pef8K4IULClkhGIMP3GpX8MFrUFfdm7I6R1Dott1VApteyKTX1cfnXBfgjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=Zy0V1slU;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=e9gSIh+z;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CC12606A31F;
-	Mon, 28 Dec 2026 03:09:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC12606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798427475;
+	b=k0xaILT6Diqh3QmBZdG3bfY4q5SQngkCPQ3hgXoeDTL7Ka/Z5sa08Zl0DHUYjAZO2sr9
+	 G0584sO4Zd1WCA1rZi33bI5QUrTn0QPRrumOThQTcOHWTyTlICaIf0o2gXkhaCP1MY7+4
+	 LWmqVJG0QZPqHzcUAosy/aGWH8hjDNBncKQUUQs3XErFe7aDyG7Q/Ii7kF5QBcDgWq7Lh
+	 ZIG7HKOslrDdfj/slV4DzPSg58p495m3Tfv8DF1r/R/9AlI0CCLxrAVcQrcnNb103T9rj
+	 g2kPruBwyPuFJn8OMtF5PO6wEHOEB+USwCsssw4bbSbc/7LRzCOBiArLcqgqZsLDmHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798427475;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/5PpGfOWM1H61ncIGLAq5Mp9ZLeSWHW8s9J4Y9paA1g=;
+	b=gmmvt+JpuipZ+dbe4LVbENPURXa+WwPWJvHy891vX/xbx+s31GXIGQ02/Hlh9ktVAUgn
+	 W9Gn7qCjDnrNWVtxvK1Km38U/znpfpLX/6uC4bWJyDDa9wwk4NRKdmpZYd4qRtKOnREK1
+	 69STy1RZv2i96OhtIwih1wfVVH2sk0NlR8e3l/mGZEJL3v4o2RKQB9DIpm+H0HkE62JGt
+	 YJB/SyJ+D0+qMqkxWpSoZUYYD7R5NgpDs4/GRhBEEZ1OiKRE2akPwA5qMGBhMCZhRRnYQ
+	 YETO8K5cc7R5CGondTJNOruwB5JJOEXWJamu23UWTD05+cOowXpwcs6Cf/QEZiayZyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PbsEJ5In;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.38
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013038.outbound.protection.outlook.com [40.93.196.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BFC606A31F;
+	Mon, 28 Dec 2026 03:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08BFC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=Zy0V1slU;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=e9gSIh+z
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BS38lUr004683;
-	Mon, 28 Dec 2026 04:08:52 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id A027B1227F3;
-	Mon, 28 Dec 2026 04:08:41 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1798427323; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DgUiUfr4KDEyKVBY17SLrOgXt4SGOm11RHB1DUS1sg8=;
-	b=Zy0V1slU3pXzsa97vJhaNtpHwgO3zZvJJOi/6ODmzZNV+uoGE1bJQ718QXuWnB9CNL1GWL
-	a8Bup0wRkjQ5PUAQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1798427323; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DgUiUfr4KDEyKVBY17SLrOgXt4SGOm11RHB1DUS1sg8=;
-	b=e9gSIh+zgJjQVIPIFdrrvk3S8eS+ZtyfYUVRBaknEg/Pk6JOL1DGjGS63TPQw2YWYA/fnM
-	7LSI+szbE5TWl0DC3OZXC+sfRp6/CL97cG9iuGyCWoykUYAgZ48TELMi8IY47sMDbnibrw
-	em69ECM8Y59TfFtyLZ/7dqfYpP54qnlPZlRdmsnO7n7jYsIM3YrHl4cBJCiC/kRoJCArlU
-	IQuHSijMH5DGmil1KTyo4g9EN2Rer03CpfSZTsCJU94w5evKowY4zkfU3IL8ooWQRi4tgB
-	9ghSZOD+yqVNQFtsZD4TMKPUxEe9QfYzBnYPIiE+4KUKAfax0f9TNGr6AYDtCg==
-Date: Mon, 28 Dec 2026 04:08:41 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        willemb@google.com, horms@kernel.org, ast@kernel.org,
-        daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
-        memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com,
-        sdf@fomichev.me, stefano.salsano@uniroma2.it, hangbin.liu@linux.dev,
-        Andrea Mayer
- <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net v2 1/2] seg6: fix IPv6 receive state after BPF
- End.DT6 decapsulation
-Message-Id: <20261228040841.314c281ea0f76e8c0f2d09c9@uniroma2.it>
-In-Reply-To: <20261222190943.162435-1-leegun25@proton.me>
-References: <20261222190943.162435-1-leegun25@proton.me>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PbsEJ5In
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oTi45eoqtq0ABX2bHPgEU/OICuWsv/zQLe5N1ZNnpHrFvIiH366Hl6T3BQSl3TGzwQy1R3RUQKh5No76a+zLZuvCK56WWuj4TWSAON1TF89npcsMcxfvdOvF9MYnIgAJRmIo5EIAMKH3wezTv9UfSb2TrB50LosCIphGROykAK5IyGJ9wAu7zSxD2Y8JpUw4JYWLuXWwe8I/XBoVex6+9rSqxlI+CJASZoRmZ2rlu9uVub3SlsAvCcSl9Zyr3Mf7HU2M3kFfLMbpbGY7VCuhP9AtJMUuIR+TTghUlcSHsDthcIQaEcxa18UMOklKCws6H6vFRwvXLafK9uGEkCxtow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/5PpGfOWM1H61ncIGLAq5Mp9ZLeSWHW8s9J4Y9paA1g=;
+ b=ydaBNvmfX/rs41XYUdD+tZjH6HOo4HDdmInnGPFtz/S237Cawzp0EuY86MUVCCzNB2HXMC0XkZGYtE2y2uQ5dfKpF+GNVqSKtZBppIjJJrcP3TRInoA2PW8+4VG0VNs7VfxqMhJhTlrb3dhLwPi1Bck9p4OqUlpZ3TkF08Iv4dKwj9TZEWqQSuvzLtEkzgmut68tcvx0JLRU/7yThxWMeTL2LDQNVBabeqMwd2tk5l+9zDnO/seckKi4lMNTHR06v6Ss/hVh0ibOwVR75wP3033mjud6PXsMmq/3aKmwbTAmRGgmiiejgiudKQhCrfGWxHJQsYhVkgmPcMTxvEOJ1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/5PpGfOWM1H61ncIGLAq5Mp9ZLeSWHW8s9J4Y9paA1g=;
+ b=PbsEJ5InpLMb/e9zbDtmfnJOEgfGftQjVaTL5D8b+tQ5K4eyhM7p2mcriNcO0vwc3JspHRMvSB1lEhZZmiGvxSpAWZapoie9Ui6khPfrUAFQMkfySmBMEWEpG/Aa1pxtyEsu3Elx6kl96a/17wEcemWV6kX63Mg1BOowRGw4Nm2AWzrvQ8BANaC6qw/fPv0Ml7tPkc3cyNa4w8feLsztARXxPY+Rji8zqzZwOLsPsnT5ndjZe/R7szLFTaZP4UzjC07q+ZoHa8FcuWrD9yCsXA/Khqj9Ro8AAF/1U1rs9+GtHuqclh5lx+er3+feon527hkaw4hZzaaaE35iAzohwA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SAVPR12MB999143.namprd12.prod.outlook.com
+ (2603:10b6:806:4e5::21) by SJ2PR12MB9138.namprd12.prod.outlook.com
+ (2603:10b6:a03:565::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 03:11:11 +0000
+Received: from SAVPR12MB999143.namprd12.prod.outlook.com
+ ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
+ ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 03:11:11 +0000
+Message-ID: <0e74a9cc-a563-4492-b97e-504a256adf65@nvidia.com>
+Date: Mon, 28 Dec 2026 11:11:02 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5e: Bound GENEVE TLV option length to stack
+ buffer size
+To: Ziheng Wei <zihengw03@163.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261227095320.1925769-1-zihengw03@163.com>
+Content-Language: en-US
+From: Jianbo Liu <jianbol@nvidia.com>
+In-Reply-To: <20261227095320.1925769-1-zihengw03@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI3PR02CA0009.apcprd02.prod.outlook.com
+ (2603:1096:4:295::14) To SAVPR12MB999143.namprd12.prod.outlook.com
+ (2603:10b6:806:4e5::21)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,160 +102,124 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|SJ2PR12MB9138:EE_
+X-MS-Office365-Filtering-Correlation-Id: 90fec150-bc3c-457f-1b94-08df64903975
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|261223233116899003|22082099003|18002099003|921020|10067099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261022115727099003|261028144727099003|261021135927099003|261021133027099003|261021130227099003|261021121427099003|261021123027099003|261022075727099003|261022113327099003|261022105027099003|261102123227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	GlKWH7erv1ozUjH+4wkhgVrY6Lq2dbAAA1ydFDfzC6E8MXnFfpFzRiScCAsJlvz6/QJ6UfT3U0HvIGD0Fdv1KmaxpOGbj4hy87dBTztORI+HNhqeX3NMOrIi13O1BjBaWmpHaiS55sXJ7YvB46VfnylAqEVq297mocIr0gpcsUAT692ogJX6/pR8ha4A99WxHPFlZkKc0EoJeT9/DCCIYGku4jWuhR4l4TkfLMbW9Pgm3mSP1xRtPfRk8ENg7/3Pccz/yUZyCnOVOJUVeaXYp8WqflnKcyrPq+bX/ZSYv0AZjffvtnG+A7t2HG+pIC7DHKKTjafBqrdzijWOuS/rji6zW/9HzVZsmnEltaVlbNF4w0bdQ+CpYJZx4WlrJfghxqtNAY6qE+mZxrFeBypwnguyfVkX2IhiAXBg6zxSa12oqBaHf6JmG3skCjXAUIrArHDJLyCCRC7aCZUMDWRhwAcVts7PZa95DG4axyh0p53lTsru1CPx7d9BacL30SgsGPb/WGXLfz0V7k2MPbNvkz+QYHn7gcoEYfNbZHSX8zWMduAd6zcdvAri90h38QNDnwAYPp3nAcGbtbNlhqmjNGGK++vu41fbZ0ggfwKgFVLQbv0D/tTIVaF/ezrWENiZh2osg8M2ySV3iaviI3g9wI4EB5cDQ9y7yFotEpmRAMzSgqsPVzqgKZgRW5vPTbWoCVgn/I2X5BqSFLVVICR5xw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(261223233116899003)(22082099003)(18002099003)(921020)(10067099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261022115727099003)(261028144727099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261022113327099003)(261022105027099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WnZacExUM3BFdjN3VWs3TXd1RnFEQzBmWG51eERXZWRxSng1NUoydnVmMGZp?=
+ =?utf-8?B?QzB6S2xpUmFCV0c5OGZTOXpNWVFPbDNOQlgxSXAxU3FTcGhDeXdqL0FFeUVE?=
+ =?utf-8?B?S1doeFdoVStKRG1PNU1JVk1NWUJwd2xUQnZRaEQ0c21FTnZWVlNOakk5UlZl?=
+ =?utf-8?B?QVlCVTIxck1NblR4bUFNWWhTL0EwWFBadUJ0SjFxdjZsRGpNTW96cFFRdVZ3?=
+ =?utf-8?B?RWFCdjFpSWlJalBkcGo4eFZweGx1OWFrTXBRaVpPdVBlYWVyMGdPVFpiYmtr?=
+ =?utf-8?B?Mm5Mb014WElDdXk1bFNWOTRhN3FiK3pXZnNOaDRBYlN1TlZjQnpJSFJiaHZG?=
+ =?utf-8?B?UUFEUzZRUXRDRFF3YWNqYmg2azFsYjhDQWtpSW1pNmRHa25qMU5EakVjamxq?=
+ =?utf-8?B?RDl6K0pYSXNxUmNIb2RubHBwbThUOW1na1ZqZjdDd3hmbWtGVnhJUzZRdldT?=
+ =?utf-8?B?R0ZoMzg2THJ1YU1oOVJWSUZjNVJvSXRzd3JzMENTcU8zWnNqNkNXYnFGa0t2?=
+ =?utf-8?B?aWVab0tIV1JUemhPTEQ0anV0WWI1aDVoeVZpUWdrVEJaMk5jOUNhL2FQdXln?=
+ =?utf-8?B?V0MyaGVYbWwySnU3NWRIai9oRFlOaVZQaVVzblBpU0JDdGE5RWJJb3BjOVBi?=
+ =?utf-8?B?TTVqam8xTmpxQWFvcEdQUjBpM2JucUhXZGhuRTdDQ3NiUDhmK2tseGpOeURo?=
+ =?utf-8?B?Q0x0YVV5eFlxMWNzRzRMMmhGcGNaOG80b0d6R1NiZWtmZnZFZWZpUUJ6dFlq?=
+ =?utf-8?B?YlBuWDNVNVV1SVBnUFpHUkF3SVkwMkNldlZBVWNsMkxaNU5rUHBwNmswb0U4?=
+ =?utf-8?B?dU5GbXQ1YWhTWG8ra0Ixb0xqN0Q2b0N2WHdnZDc3TTV0YWRsRTNmYTJadnU4?=
+ =?utf-8?B?aFY1WmFEM1hsQ1Z1MVcyZ0trTTJ1TU01R0RMRUxlYjdVaUpQNlFYUmNpYlYx?=
+ =?utf-8?B?dE04WGpKUWN0eTJBSU9wMnpYWlZvVWlraTcyc2JOODdHdnNHVElLTW9YQTlu?=
+ =?utf-8?B?Q3dRam8va1BsRXpzdDBZN29mUk9heEhVb1RDWEYzWXd4VGkxeGd2cjV3YW9I?=
+ =?utf-8?B?Z1NpdVN3N0U0OHI4b0lFV3BybDB4VGdOWGd4RDZmWEJuazZMYzFPNWROQTJV?=
+ =?utf-8?B?Y3NwZi83RFV3endYTCt0c3FsdW9YU1h0OEp0NnUzMTU0d2pCbklrRE92ME5L?=
+ =?utf-8?B?d3MrT29XTjM3VkpCUEF2V2U5UE1NN0pLc055T2h2am91TEJBa3BDV1NTRytM?=
+ =?utf-8?B?QmxJWlZyZzFqaXZiRjltd29EaEliaUx1VkV0ZVNaZFlJYk9qRWlTMFVlclpv?=
+ =?utf-8?B?SFRRNkxuR2U5Mi81R3NxK1dIdkUxK2taaUtGeXV0QVlBSGgrR0w1Z1N2T1B3?=
+ =?utf-8?B?ckJwRHRMNDFCaXJwR3hDMG1KZmRmY0k5b3E5Tk1ncTl5ZmpRTnpIdkpzeWZa?=
+ =?utf-8?B?U1NpYkw0MTc0YzdJLyt4a202WTlHaVNoZjFyTEQrODJyV0FWaFVyQ21EK3hC?=
+ =?utf-8?B?dTdNTjNnYy9DYWs5aXlwNWw0bmhPZFppd0xVNjJWNDRldmNSb0JrYTNFL2dP?=
+ =?utf-8?B?cWFVTjNFYkR2T1JHcURWR3FtUkttWmNaNmlWNFBvZU5nSnZpQ2VadlNqbnRV?=
+ =?utf-8?B?RUR5L0R3QlJ1SGVZTlZQc1h5RnJMSUEwYTRsVnpxTnE2RVVwTHNINHJ1SzF5?=
+ =?utf-8?B?VVNJcU1wM2tiZ2w2UUZXZmlZWldiQVJmTnVlT1lyUjduSTVmMVAxNGtqWC9l?=
+ =?utf-8?B?UlZYOHdBQmF5U2xHOFdyUENCeFh4T3NzN0VvdXNyeFJPZmVRNk1SVyt2RGc3?=
+ =?utf-8?B?clFzOXlJb2lkSXo3Um56VS82UnZha3JLU2o0Q3NWV050aXk4eWdqdW5pTVZp?=
+ =?utf-8?B?cmh2bk9PSmhkbkdVTVdGYTFhWndMTmFrUFRIanpnZGZEaXRyNEJHbnpHMytk?=
+ =?utf-8?B?ZU15anF6RlJ3ZjE1R0FNa1Vqd0xpcHEyS2Zab3EyaytyZHlWM2J0bnpvWWU3?=
+ =?utf-8?B?MVUzc0p5RTRBbkk1SEZuSFFRRjhaQXBMSHVWZzY5aFpBdWcwb1VPVEVsL3lR?=
+ =?utf-8?B?T21vbGhrWjVWTFo1dXpPZlRsQ2NtLzdxSUQ2SkFVNjYxQ1NPUlNnQ2RKTjRB?=
+ =?utf-8?B?RTlsTzdsWDhkVjVHakl4QWp3YzJYOHNDWmdxWUkrN09PeTJXcFo3NDRSQStO?=
+ =?utf-8?B?TFl0eWNYNnUwK2hwYVJjUWxmRUp2OW1RSVNRQ3dBUGU1Y1RXTFBmQXIzbW5Q?=
+ =?utf-8?B?Z2NEVjEvOEVjTnRuaFk4bVVxMExtaFRxejhEMDZYOGdGb3ZnTWh5WDQwbkVZ?=
+ =?utf-8?B?dlIzREJwcnU2Yjc3RHE3RjNGZ2dsMXBYSDNQVENJZUE0OXdIblJ5UT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90fec150-bc3c-457f-1b94-08df64903975
+X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 03:11:11.2818
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0ikR/ahXJkPXlVlrxLhQvYzLf5xc/GcVl/Fq4txmGVjl2H76C1VLsR9WXX26zguCvj+ztnScCQPB5m6mdEfJbg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9138
 
-On Tue, 22 Dec 2026 19:09:52 +0000
-Lee Keon-Hyeong <leegun25@proton.me> wrote:
 
-> The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
-> headers but leaves IP6CB(skb) containing offsets and flags from the
-> outer packet. It also leaves the transport header at the network header.
-> As a result, upper-layer protocol handlers can interpret the inner IPv6
-> header as a transport header.
 
-Hi Lee,
+On 12/27/2026 5:53 PM, Ziheng Wei wrote:
+> In mlx5e_tc_tun_parse_geneve_options(), opt_data_key and opt_data_mask
+> are 4-byte __be32 stack variables. The function only checks
+> option_key->length against max_tlv_option_data_len (a 5-bit firmware
+> capability allowing up to 31 dwords, or 124 bytes) and does not check
+> option_mask->length at all.
+> 
+> When firmware advertises max_geneve_tlv_option_data_len > 1, a tc
 
-Thanks for the patch and for adding the trace.
+To reach memcpy() in mlx5e_tc_tun_parse_geneve_options(), 
+enc_opts.mask->data must be non-zero (otherwise the function returns 
+early at the option_mask check), which requires geneve_tlv_option_0_data 
+to be set.
 
->
-> An outer packet with Hop-by-Hop, Destination Options and an SRH reaches
-> a local End.BPF SID through ipv6_rthdr_rcv(), lwtunnel_input() and
-> seg6_local_input(). The BPF program calls bpf_lwt_seg6_action() with
-> SEG6_LOCAL_ACTION_END_DT6, which decapsulates the inner multicast
-> packet. After End.BPF returns, dst_input() follows the non-loopback
-> multicast route selected by seg6_lookup_nexthop() to ip6_mc_input();
+As far as I know, ft_field_support.geneve_tlv_option_0_data and 
+max_geneve_tlv_option_data_len > 1 are mutually exclusive in firmware. 
+Are you aware of any device that supports both?
 
-Nit: "After the BPF program returns" would be more precise here.
-input_action_end_bpf() calls dst_input() itself.
-
-> local delivery then calls ip6_input(), ip6_input_finish() and
-> ip6_protocol_deliver_rcu(). The last function reads
-> skb_network_header(skb)[nhoff] using the stale nhoff relative to the
-> inner IPv6 header, beyond the skb head.
-
-Nit: reading this, it looks like the bug only happens with an inner
-multicast packet, but it also happens with a unicast one delivered locally,
-e.g. with a local route in a VRF. It would help to say that multicast is
-just the case in the trace below.
-
->
-> KASAN reports on 7.4.0-rc7-g9e74372f2d5d:
->
->   BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu+0x123d/0x1270
->   Read of size 1 at addr ffff8880099210a0 by task poc/2069
->   Call Trace:
->    <IRQ>
->    ip6_protocol_deliver_rcu+0x123d/0x1270
->    ip6_input_finish+0x1db/0x3b0
->    ip6_input+0xd1/0x210
->    ip6_mc_input+0x355/0x990
->    input_action_end_bpf+0xc63/0xda0
->    seg6_local_input_core.isra.0+0xe3/0x1f0
->    seg6_local_input+0xc4/0x3c0
->    lwtunnel_input+0x258/0x360
->    ipv6_rthdr_rcv+0x4a6f/0x5aa0
-
-I can reproduce the KASAN report here without the patch, and I no longer
-see it with v2.
-
->
-> Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
-> fixed this issue in decap_and_validate(), but does not cover End.BPF.
->
-> Record End.DT6 decapsulation in the per-CPU SEG6 BPF state and reset
-> IP6CB after the BPF program returns, since bpf_prog_run_save_cb() can
-> restore stale control block fields.
->
-> Extract the IP6CB initialization from decap_and_validate() into
-> seg6_reset_ip6cb() and reuse it in the End.BPF path, preserving iif and
-> IP6SKB_L3SLAVE. Clear reset_ip6cb at each End.BPF entry.
->
-> Set the transport header to sizeof(struct ipv6hdr) after decapsulation,
-> as in the native End.DT6 path.
-
-As I see it, this patch fixes two separate issues:
- i) the stale IP6CB causes the out-of-bounds read in the trace;
-ii) the wrong transport header can cause UDP packets to be dropped on
-    local delivery, and forwarded TCP GSO packets to be dropped
-    (SKB_BAD_GSO). With only the IP6CB reset, as in v1, the drops are
-    still there.
-
-The commit message explains the wrong transport header, but not the drops
-it causes. I think it would be worth splitting this patch in two, each one
-explaining and fixing its own issue. WDYT?
-
->
-> Found during an LLM-assisted code review. Reproduced on v7.4-rc7
-> and net/main (8092f60a2062) with KASAN and VRF enabled, without
-> kernel modifications or fault injection.
->
-> On patched net/main, local delivery completed without a KASAN
-> report. Both lwt_seg6local subtests passed.
->
-> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+> flower offload rule with a multi-dword GENEVE option key or mask
+> causes the memcpy() calls into opt_data_key and opt_data_mask to
+> overflow those 4-byte stack buffers, corrupting the kernel stack.
+> 
+> Reject options whose key or mask data length exceeds
+> sizeof(opt_data_key) or sizeof(opt_data_mask) before creating the TLV
+> option object.
+> 
+> Found by LLM-assisted static analysis.
+> Tested in QEMU with KASAN by invoking
+> mlx5e_tc_tun_parse_geneve_options() directly; not tested on real
+> hardware.
+> 
+> Fixes: 9272e3df3023 ("net/mlx5e: Geneve, Add support for encap/decap flows offload")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 > ---
-> Changes in v2:
-> - Fix the transport header offset.
-> - Add a UDP local-delivery regression test.
-> - Document the local delivery path and include the KASAN trace.
-> - Rebase onto net/main (8092f60a2062).
+>   drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
+> index 102403ba87c0..e798b478ba8b 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
+> @@ -241,7 +241,9 @@ static int mlx5e_tc_tun_parse_geneve_options(struct mlx5e_priv *priv,
+>   	    !memchr_inv(option_mask->opt_data, 0, option_mask->length * 4))
+>   		return 0;
+>   
+> -	if (option_key->length > max_tlv_option_data_len) {
+> +	if (option_key->length > max_tlv_option_data_len ||
+> +	    option_key->length * 4 > sizeof(opt_data_key) ||
+> +	    option_mask->length * 4 > sizeof(opt_data_mask)) {
+>   		NL_SET_ERR_MSG_MOD(extack,
+>   				   "Matching on GENEVE options: unsupported option len");
+>   		netdev_warn(priv->netdev,
 
-The patch does not apply to the current net/main, because 53e0a84a417d
-("seg6: discard CHECKSUM_COMPLETE after the End.BPF program") changed the
-code next to it in input_action_end_bpf(). v3 needs a rebase.
-
-> - Drop the v1 Reviewed-by tag due to code changes.
-> [snip]
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 4e1e1b710..f8b8542dd 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -7176,8 +7176,9 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
->  		__skb_pull(skb, hdroff);
->  		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
->  		skb_reset_network_header(skb);
-> -		skb_reset_transport_header(skb);
-> +		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
->  		skb->encapsulation = 0;
-
-Sashiko reports that gso_type keeps the tunnel bits here [1]. This
-predates your patch and looks like a separate issue.
-
-[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222190943.162435-1-leegun25%40proton.me
-
-> +		srh_state->reset_ip6cb = true;
->  
->  		bpf_compute_data_pointers(skb);
->  		bpf_update_srh_state(skb);
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 27157a445..306a5a1d9 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> [snip]
-> @@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
->  	srh_state->srh = srh;
->  	srh_state->hdrlen = srh->hdrlen << 3;
->  	srh_state->valid = true;
-> +	srh_state->reset_ip6cb = false;
->  
->  	rcu_read_lock();
->  	bpf_compute_data_pointers(skb);
-> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
->  
->  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
->  		goto drop;
-> +	if (srh_state->reset_ip6cb)
-> +		seg6_reset_ip6cb(skb);
-
-Nit: a short comment here would help, to say why the reset is not done
-in bpf_lwt_seg6_action().
-
-> [snip]
-
-Thanks,
-Andrea
