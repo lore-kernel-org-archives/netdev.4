@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462628;
-	b=KKguNrF83jPFXwYeSkqg4V7o0wXdTtcTuQTQcIhJBmGsBxZpwMc4op3LZijEUWDC7KKg
-	 Qk9PbqATwTVAwR7JxYF9EmdxySjxs71QSRQnr2T78ufS/IxVi1Bias9qN2ezpket3CiON
-	 G+bR3beAMOxOq9uwCaQQhbpJw3C3g3k/6neKAFYbauWFZPmarFxHKqSNg4dwlzhDa6DHX
-	 /joPB03XNNVjV2/2v5dL43U7oAO2TNN1xwqvsrpX26YM4vXMDQBRQCQibZIMt0yoMbZ7G
-	 VIquu3BLozpz0vsVlBzlpdjW1ruLtATD3tKtl9pHGre8u/6E1SyAe7Cy2wE3gP6Y1Ow==
+	t=1798462709;
+	b=JDoB1pvElRUKEf3dyA6PpH887Css29QR9ltcVu485/0pKpkC91ss5TJxpg6m/eCW/IOR
+	 Lj/WSKAj49/e/rozQJAZRtnNZ2WrBipEZSjTcjSMnCE2W5bjYlD96GOWQR8pqPrL0L0ap
+	 /Izua+2BEBBN6a0xY5GNCMCF6Oj10aP9NnbJ5tAGa/gnTifRyo/jKnbHACckTTX1gTPAu
+	 HPm/24L5u67XQl1X7l7/858k1gFn74xlmoP670Be2oTUVLqw5jUh27TYjUHhlEEZedx2d
+	 sB7UOwBwlACNt3rInMp4ftz2gQ+5RKTjkQ0IAXIKtE7pjwkHnVttyXH3EJgyI9WRWWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462628;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=a7WPlQun1FtHLhCuSPJJ3yatSJscV2R9FUwW+U4aw5w=;
-	b=g/6erUhgtXUlgKKRent87D+wj6ahEVkC1Jvj9EGxAPxaGapaizJio5JVzLgm6VIrNjR8
-	 fG+UInd0ukm1g1AyDDhGvTR7HRn7NvcawNq0pWAIb9sSTo61pENlIYzV9GvuehKLqUBBh
-	 8QS5deJWXE/Z/IvU6xZ1CD3rX7tsk4yRaN+ha4yE+IrAGBK3BwSwYOUmL0Z4ho8uQEd4U
-	 sLgCOilNNOdtGlvhWjTt58DqSXuOVQOQwMBv7OSZpNVChOZNerPuSZHmK+G+Gn+5RLLvG
-	 xOsnDOwLSIWxNPWNy3vm/SdUI9axn7AgoP0VP2zCug3mD9nnx4LvjBjliU4tOQrrBQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462709;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=o9mcu/LgiCI8B0Dcckwtx9vMPLMWwBhhnKfXipUzSNw=;
+	b=Ze8BO28zfZA1CEgV+zQ0eVKUfoMT3cWm/2x4dxdOMb/iTrWq36KQuhWe2aw715+SRSpL
+	 cbWeDFAGwm6LcQXKeg2z7VmEuzlQ7oIqbkBGzxvGinvIpfpSwG9gzTp11LIZ/Fsd223SY
+	 WFjE4ErHVBl1jjwXF/IKzT7UipYfbteMrTGarooseSnqu6gS8Z+4wscidK40OBJzTzoC4
+	 QQxkYrSDzVhWmLUNkjWbY8Xmv8zjg4XLRZJijmYbpNfiEAhpLe7zQYdWWAgA/OT2hRuJQ
+	 G1sRl0hOK2W8IA9BlanDJurgK6PqjuVYXBqoIQ24PNp2Rgna6pYap8Hbk3+VdLNODBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="V8XOA/Lk";
-	arc=none smtp.remote-ip=95.215.58.88
-Received: from out-88.mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D88606A682
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D88606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FkukXfEV;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B380E606A689;
+	Mon, 28 Dec 2026 12:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B380E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V8XOA/Lk
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/WYI0IVcKUhCauBmaYMBz1ffXiXr9lygplj4hUfjdyU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462624; v=1; x=1799067424;
- b=V8XOA/LkL/2LMVkE38QkOoS/9q97BHQR3P3DCz7y+hgiwNNCNEf8RpB6G9HOWFZ5oIpW3J6A
- B9s74bo67H8o6FZ7qaB0Y2X5FVoMd2sRMDVnPc8w08co88IgZF9Efb+gFdkKJLarBijlN6+wtWS
- qB/oV7Q0keohJA1SZoxGz8Ds=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 59b29eb885757084;
-	Mon, 28 Dec 2026 12:57:04 +0000
-X-Mizu-Trace-ID: 59b29eb885757084
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FkukXfEV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=o9mcu/LgiCI8B0Dcckwtx9vMPLMWwBhhnK
+	fXipUzSNw=; b=FkukXfEVptRvdPrXUpLNcVLvJvihw0HT74UaREpCAVtV2rpWwV
+	IMNQTuUYv4143wD7cF+a76i+mBH3qUWMzV6iNVb0AZf/AfNJDq34DkySfqTadcda
+	S2SdNEFMlg6gerkWXW5j80vP5Mtw82AoqJn65CHJdDuQVdKRAbZ3tGDw8=
+Received: from localhost.localdomain (unknown [101.52.241.91])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQDHTbnmXDJrV01RAA--.34771S2;
+	Mon, 28 Dec 2026 20:58:15 +0800 (CST)
+From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: netfilter-devel@vger.kernel.org,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
 	netdev@vger.kernel.org
-Subject: [PATCH bpf] bpf: devmap: fix wrong xdp_prog run on frames sharing a bulk queue
-Date: Mon, 28 Dec 2026 20:56:49 +0800
-Message-ID: <20261228125650.215117-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH nf 1/2] netfilter: conntrack: tcp: tighten unassured RST bypass exceptions
+Date: Mon, 28 Dec 2026 20:58:15 +0800
+Message-Id: <20261228125815.1086040-1-yangyx22@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <azJPdXcc0HZzUVRb@chamomile>
+References: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn> <20261225104939.1986306-2-yangyx22@mails.tsinghua.edu.cn> <azJPdXcc0HZzUVRb@chamomile>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,77 +64,33 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQDHTbnmXDJrV01RAA--.34771S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYd7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26w1j
+	6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxV
+	W0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWl
+	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
+	8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
+	jcxG0xvY0x0EwIxGrwCY02Avz4vE14v_Xr1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxV
+	Aaw2AFwI0_JF0_Jw1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
+	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI4
+	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4U
+	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
+	8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jYGQhUUUUU=
+X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-Two devmap entries can point to the same netdev with different progs,
-e.g. traffic of two tenants leaves through the same uplink and each
-entry has a prog that pushes its own VLAN tag:
+Hi Pablo,
 
-  map[0] = {eth1, progA}		<= push VLAN 100
-  map[1] = {eth1, progB}		<= push VLAN 200
+Understood, thanks for the clear feedback.  I will retarget these TCP
+conntrack patches to nf-next instead of nf, drop the Fixes tags so they
+do not get pulled into stable prematurely, and include packetdrill
+regression tests under tools/testing/selftests/net/netfilter/packetdrill/
+covering both the corner cases and normal/legitimate TCP flows (along
+with verifying the existing nf_conntrack_packetdrill.sh suite) before
+resending.
 
-Frames redirected to map[0] should run progA and frames redirected to
-map[1] should run progB. But frames redirected to map[0] can run progB,
-and vice versa, so they leave with the wrong tag.
-
-The bulk queue is per netdev, not per devmap entry, and bq->xdp_prog is
-only set by the first frame queued after __dev_flush(). Frames queued
-after that are added no matter which prog they came with:
-
-	if (!bq->dev_rx) {		<= first frame after __dev_flush()
-		bq->dev_rx = dev_rx;
-		bq->xdp_prog = xdp_prog;	<= used for all queued frames
-		list_add(&bq->flush_node, flush_list);
-	}
-
-	bq->q[bq->count++] = xdpf;
-
-The same goes for an entry with a prog mixed with an entry without one,
-or with bpf_redirect() to the same netdev.
-
-Fix it by sending the queued frames out before switching to another
-prog. Send them with XDP_XMIT_FLUSH, since the frames queued after the
-switch may all be dropped by the new prog and then nothing flushes them.
-
-The cost is that frames for different progs are no longer sent in one
-bulk when they arrive interleaved. That is the price to pay for such a
-setup.
-
-Saving a prog per frame would work too, but it grows the per-cpu bulk
-queue and needs more changes.
-
-Fixes: cb261b594b41 ("bpf: Run devmap xdp_prog on flush instead of bulk enqueue")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
-sashiko may point out a related case: 16 frames are queued, the 17th
-frame makes bq_enqueue() send them with bq_xmit_all(bq, 0), and then the
-prog returns XDP_DROP for the 17th frame. __dev_flush() has nothing left
-to send, so the first 16 frames are not flushed until later traffic does
-it.
-
-This is not handled here. It also comes from the blamed commit, but
-nobody has complained about it, so the use case looks limited. This
-patch only fixes the case we hit in production.
----
- kernel/bpf/devmap.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
-index 2037d23364be..5bbc62b0f206 100644
---- a/kernel/bpf/devmap.c
-+++ b/kernel/bpf/devmap.c
-@@ -470,6 +470,12 @@ static void bq_enqueue(struct net_device *dev, struct xdp_frame *xdpf,
- 	local_lock_nested_bh(&dev->xdp_bulkq->bq_lock);
- 	bq = this_cpu_ptr(dev->xdp_bulkq);
- 
-+	if (bq->dev_rx && unlikely(bq->xdp_prog != xdp_prog)) {
-+		/* Queued frames must run the prog they were enqueued with. */
-+		bq_xmit_all(bq, XDP_XMIT_FLUSH);
-+		bq->xdp_prog = xdp_prog;
-+	}
-+
- 	if (unlikely(bq->count == DEV_MAP_BULK_SIZE))
- 		bq_xmit_all(bq, 0);
- 
--- 
-2.43.0
+Thanks,
+Yuxiang
 
