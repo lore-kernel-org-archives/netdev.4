@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476450;
-	b=hNeLrnoznPV4Nr3752eew5wi4tKYiz881zYv63bbPlTP5+CB4OYlhW2a1uLsCUjgD3+p
-	 lR7R7vYKBhSup4SUbXPnaXQXsl991AcgV3hmzgtCd8MNrYhotkndl4goXIQe7QL7IVuSW
-	 7OUpxHQ4VK54EqjmaCznyOqDggex8kQE2nmj7aJ+qHHdGRkn54A9l186gDJX9C+ZiyYup
-	 FqYytIuSzwfYHE20jbDFZljx0ZxPEv5VmxqTtjq281mj0VAxu3CkpoholWhJgjbtNWTOw
-	 XWy7jTzwH37bRjEEok9hGFoqCoThdbYi8zcxSFMl8bNUGxCNT3v+2H/XH36yqk6FucA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476450;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zAYPUveuETqPYSnE+DEvVz/Ptcm/5Rx2Q5Y1PYiPM48=;
-	b=e+kVMQkW+vvBbRdU1oiyYHybqc1k7nRIYaKVWFHctQM2XoJ8JkurVMRuEAnpPkSrStvx
-	 IZwz7wMB4kiBELr90LWTkIvvs0uCbptQmgHPa7qAJo3WwvuNqbUHgy8Sdkz8KRXgLwGRf
-	 YtmvpPi5emeTqaDHTy/QwpB6odptpQIdbLr4SvDLWbil6yHpA46kVHRCu4ErJy6WcZGiI
-	 txSAn70O1sM7L/g5mXHHxd1JKru5bY5zi8DD110LXxpSxyjir9pxoEFzzE7xPl4nIAdpa
-	 tKa9g7tG4cp7O6Tal+CgMprRQogEDakjCTGd/DMqJwUGss4wXYIKoQ0PyweT/L9ZsEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/+d3I3C";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798476487;
+	b=L2ns97eC9+7od+C+lxW/U5fK8vX8tgThwO1sz4cZNMb1nj0kxsxOuuWWmvh3r76SLKwE
+	 o7Y39L2RWWcDCI3yQ/4KJRYnU/+GbF2cfWdnr/LFuvOTYU0QragDX5Rf1huBNRa5XGpfh
+	 bGL0gBkHKpr5uC4trERDAMwuXG6sutW+AZV6/LLBJuFTmyH7x4Yr8ZbhmR9ydJLsBZ0Ix
+	 uQcByJbP7cebCFSkyf7wXIvMeuVH3ZYSI2E9ue10m+k7M6R3S+pNUsvh8MsJJap4vmuCi
+	 VtMOAt3SQ2qpU+RVopoezdSE+P80b9ySBtc0ldpenw+O8XF0xU51lfZcA+LzrlONndA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
+	b=Aa0KSQ6wnZfbv0xMJIN7KKVLDqCd0DsQvU2ma8T14K6blLJoVWtOLWitxbOvNqSH9PKe
+	 pY6DUQiQpu78tb/01HS4yRlFedsC5ZrY8Ll0Fu0ECa/RO6BB/0axuhBpRGSmajRqlBa+f
+	 USAZwC30zwUbBI7J+Uj8xV70gbZL8areleWJ2ZJOf1CPUp1p/CBa0BIBJUrnrUs43BgJp
+	 xeRRbuVhg8aois/8y8cg2B+6kEihPa8ooOrPcKy0PLFMa+JNg/bYCsvAAWZizB8hIwjmw
+	 V/Q2XqOdPzgPt8IddVNFYPiLg+kJcK2+KVhY/HFOYVGkqEHKAswz9WAiPHhL3T82ziQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=R1F3vIUC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B649D606A686;
-	Mon, 28 Dec 2026 16:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E89606A335
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 16:48:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E89606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/+d3I3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1391F000D9;
-	Mon, 28 Dec 2026 16:47:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476450;
-	bh=zAYPUveuETqPYSnE+DEvVz/Ptcm/5Rx2Q5Y1PYiPM48=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=h/+d3I3CphLXuOHKQvw0+T3bdEl1Oz20V5t4BCIXebqFWtNQ6nWkgXydcGFD6raQC
-	 IiKlN6vGufZ0HUmhQaIMdb5/lGIjJ41/BiEoTB4jpWSaLUYLOCJd9tpE9r8iv/9CC6
-	 2hIGiFRfFvyhaUgEG6pOuV0copUB8K1vIVi26omryAH2pmtmHbQGJAk/ebc3RX0H/+
-	 SYQkCJl7RAlBQOcolcKqgrzQTPKwoeeZ+2Rn1NALECkCshYuwKl8dhxWG2lLflR3Zl
-	 jdq2I/R+9jxR3DbBzsjK0yhhK+iVCiSmug6hb64E5QhHPGB4cJvDbbDBn4gpO1u64h
-	 SgY16zz3pYbPw==
-Message-ID: <74f5e152-6776-44ce-bf54-8967f3e97b22@kernel.org>
-Date: Mon, 28 Dec 2026 17:47:23 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=R1F3vIUC
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-682562fe257so1247490d50.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:48:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798476486; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N6vjOSp+y4apxjdkHHnoRueHCqcRhYU3OTwGGMLawPPGEFiL145sj4mSYh+kiVfqjg
+         MAl+WnnuaKf0vUwajKenoWQjwhKcW68fS92PpzMIN327jcuSO2k8tQzY1xdAMYjgFIBV
+         iPFLgi92eZ1pepnOdqZZmcK8kD4FVuu8iyP9tsUxLs3OZ5ktt0oxhwNyMSelW9+VHZqB
+         EcnsEBplLcjScDeOPpoL6biskfpIM0H+h+puLp5qkMkEmjQa8n0gldlYgmP6Hear+U3B
+         hD4o0zES5ZM9uA0ll6nW2LGrRs9Fu72xv4YS8d9KcN+a5KV/QLBr9u02IDz8ivOSn/7E
+         +4Iw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
+        fh=Apnvas0SxT7lb5cPtdjFpdHb0IfcWw/x0iV+EwRHPd0=;
+        b=qLEdo4mHdZIKN0hK8GcwgsXzOsAgSNp2INsSLOEa4BVCwqLEPIF237ky/XFSytJtUJ
+         rmheF6tX6kjnzODNBRZ/q1t4uNpny5qpz1ngZBHe3ZFDTP5BV2kh+moqSOSwhciy0ltP
+         9rQbkQdl0dGJrHt5kfsbcIKi1DncjqBgBqerZcO/KzsTgs+TWrR5MXK1dfDGGNioRNEV
+         tmRFLORyKI337iFejhvyk8xZOvX3D/k5FcPnpl/u2DK1CCBMdAahVr+wauFZ6amFquOO
+         RheCy8HhXGH+SA//A6POHRZWh3mULfuLwV7X4PSaJkbC41U78u8AFRaUnTMc8bnCEho/
+         qc/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1798476486; x=1799081286; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
+        b=R1F3vIUCVsDVkshQAi9ahBat1x6t7eZhxn22NKmN8oSg604XAS9xfwoxztpyvszStX
+         zSqftI4Zjc4yty0tBABKpWpdo0ln28DVdU5aqyMtIQBftkjzt4dkFwvbg5GQdh1+epyH
+         UeEmKnz07AuGQvHRavcKetQw/Vw1gXU0OewbM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798476486; x=1799081286;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
+        b=xgK8vt123i73Vf2wUfzGv7FaYHME9BD9KDE5ev0ZeNC5FmY4d4powOMTUWEiMojhbc
+         a4aWz9/0YJ9cBxMMp8VBhHrrcO739RU8xGeHJpQXd8gqUcEDp4U4wLw+ckOMz5kg0GuX
+         GqNcFWzN+6QZ0MV8bPiKMcQZ7s/dcjjFVplihB00QDg+Cvx4To3USVl3phn3dHBxbL7W
+         1UXi244l+aT3fqLzInnJmmo2vB24X5LLLkZMPkNmnJIJqI0ldYdeDAluO/X0aLDu8Qc/
+         IQ06Mnb2GaouIU4fkOuYBOpPWr07XPlSQI0XZfEM+hH+PNJK9fGKCKiUOB1wHZkRM2Gn
+         WvUw==
+X-Forwarded-Encrypted: i=1; AL+hErFshElMF5YixgLqFq3vwYaIRKuvIS87j8t/Uj6SlWkgoPYlCSaZEymWuSZp1ujfML8gK8klnA0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWsziDNOrB9D4xp+ZM6xmErb7Ksgqrn7hr0KF9iZo5s3c6P9tj
+	+Y0hki9Hbu/YJ1qOfzeqotoV5eVFFo5uxlBkOZYSjY4CpEmlKy24ExJnc71zz6f7J7Vi48jZMak
+	7Vh+PmeBj6jF3zd1U5n0R4eTQWR7reaNu2FkFoHRp
+X-Gm-Gg: AZFdTZcDSyAY7vx+0VbUwgC3WLwIk52Yh509LONasHveH5d8wbUYtDTYLsPIkPlXBW7
+	IFdk+3seSs3iGqrZM6gpIBcS4j1X8JAWwNc1yI9h+tYxcodXZyIvrVFO9znfDniSYo4mg+bvCcK
+	VlHhiXMv92OWRREQXc3CqO0G1JfGrehq74dkVejF+f8Z5VX3kME/ACLUXWtdFkzfOmMW9/4asry
+	fk3cXTOzvgoV1I30NsW71o3o5IF0EUlepCmwLdov+nrIGjf6rslH0HMnEHtg5a1l2scJchOIJT2
+	5d6l2wYZutpikJG8tO93t+VUkw1ejYHRP16ZSjrTiqV0htMQ/qi/ALLWCn77EK5EVUzV0VM5VgY
+	BaW2cCqfM0TAcdrqCnLHYAUu64tyKTTCi6euCz/2Zf6m7EjroxeTy5QhbZ2/H8BaYDKWEqBNN
+X-Received: by 2002:a53:d015:0:b0:67d:e75f:123e with SMTP id
+ 956f58d0204a3-6820eb92931mr6203186d50.62.1798476485644; Mon, 28 Dec 2026
+ 08:48:05 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,98 +101,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next] selftests: mptcp: turn forwarding off in the
- test namespaces
-Content-Language: fr
-To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261228105605.3800235-1-eva.kurchatova@virtuozzo.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261228105605.3800235-1-eva.kurchatova@virtuozzo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <cover.1798346362.git.zhiqizhangg@gmail.com> <6219231d41ff15ff671e18e9304d75584ed981d6.1798346362.git.zhiqizhangg@gmail.com>
+In-Reply-To: <6219231d41ff15ff671e18e9304d75584ed981d6.1798346362.git.zhiqizhangg@gmail.com>
+From: Victor Nogueira <victor@mojatatu.com>
+Date: Mon, 28 Dec 2026 13:47:54 -0300
+X-Gm-Features: Aa3M54q3DuvST1r8pYMjmvyujydn1hn5xFKXgrNlIeCoj9vW8SZRlOPszeuu5yg
+Message-ID: <CA+NMeC91nWzgyRK7v04XTC7kSW5K9HE5uX2AL68TqJHajw-maA@mail.gmail.com>
+Subject: Re: [PATCH net v3 1/2] net/sched: cbs: update all instances on link changes
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org, 
+	xuanqiang.luo@linux.dev, jhs@mojatatu.com, jiri@resnulli.us, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Eva,
+On Sun, Dec 27, 2026 at 1:41=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com>=
+ wrote:
+>
+> cbs_dev_notifier() stops at the first CBS instance attached to the
+> notified device. Since new instances are added at the head of cbs_list,
+> only the most recently created instance refreshes its port_rate on
+> NETDEV_UP or NETDEV_CHANGE. Older instances continue to calculate
+> credits and packet transmission times using the previous link speed.
+>
+> Found by manual source inspection. Reproduce with two software CBS
+> children under a prio root on a TAP device: cache a 10 Mbit/s link speed,
+> change the advertised speed to 100 Mbit/s, then bring the device up or
+> toggle its carrier. With a 50 Mbit/s idleslope, the older instance shapes
+> at about 8.6 Mbit/s until identical CBS parameters are reapplied.
+>
+> The CBS instance list is updated by cbs_init() and cbs_destroy(), and
+> traversed by cbs_dev_notifier(), while RTNL is held. Drop cbs_list_lock,
+> mirroring the taprio list handling, and walk the list once under RTNL.
+> Query the port rate lazily when the first matching instance is found,
+> then store that same rate in every CBS instance attached to the notified
+> device.
+>
+> Match the device through the CBS qdisc in q->watchdog.qdisc. The child
+> qdisc can be noop_qdisc if cbs_graft() fails to allocate its default
+> replacement; using the child's device would skip that CBS instance.
+> Sashiko's automated review identified this allocation-failure case by
+> source inspection.
+>
+> Keep cbs_set_port_rate() as the helper that stores the rate for an
+> individual instance, and add cbs_get_port_rate() for the notifier path
+> that needs to reuse one link-speed query across several instances.
+>
+> The regression selftest in the next patch fails both NETDEV_UP and
+> NETDEV_CHANGE cases on the unpatched net base and passes both with this
+> fix in arm64 QEMU. Both instances then shape at about 50 Mbit/s, while
+> the unrelated-device control stays near 5 Mbit/s. The original regression
+> was reproduced without kernel instrumentation or error injection.
+>
+> A separate failslab run forces the default-child allocation in cbs_graft(=
+)
+> to fail and verifies the noop child through rtnetlink. With that child in
+> place during the notification, restoring only a FIFO child afterwards
+> leaves both tests passing. Reverting only the notifier device lookup to
+> the child makes both tests fail.
+>
+> Fixes: e0a7683d30e9 ("net/sched: cbs: fix port_rate miscalculation")
+> Link: https://lore.kernel.org/netdev/179809838966.179043.3670436986782052=
+813@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+> Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-On 28/12/2026 11:56, Eva Kurchatova wrote:
-> A new namespace inherits net.ipv4.ip_forward from the host. On a host
-> that routes, "invalid address, ADD_ADDR timeout" in mptcp_join.sh then
-> counts 0 JOINs where it wants 1. The SYN to the unreachable address the
-> server announces draws an ICMP error instead of being dropped, so each
-> ADD_ADDR retransmission starts a subflow attempt that fails at once,
-> the unreachable address uses up both accepted slots, and the valid
-> address announced after it never gets a subflow.
-> 
-> Turn IPv4 and IPv6 forwarding off when the namespaces are set up. IPv6
-> forwarding is inherited only with net.core.devconf_inherit_init_net
-> set to 1 or 3, but clearing it costs nothing. mptcp_connect.sh and
-> simult_flows.sh, which need a router, turn both on again where they
-> need them.
-
-Thank you, the modifications look good to me, but I have few comments:
-
-- net-next is closed, so you will need to re-send it next year:
-  https://docs.kernel.org/process/maintainer-netdev.html
-  https://netdev.bots.linux.dev/net-next.html
-
-- Your Signed-off-by is missing:
-  https://docs.kernel.org/process/submitting-patches.html
-
-- Why not adding these lines in setup_ns from net/lib.sh?
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
