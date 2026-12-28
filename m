@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798458166;
-	b=R7b5ytGJIPVVac+Bx4liUZM7aBAXw182h449mCzw1/yBkNe9HmcIkf8fV7lDhARo7O9z
-	 ryLp/waWoe9IieJ8X5GUE3RAzFO6Pb/wabNFwunbJKZOC7X91oSIt40KsbkcgMpMVPUa3
-	 1jIVB8+6WEuYSgP4SvhA/pUEWe3LiGxYR+qhd5ypT5gDYo5P3oex7fRbTzbgFypNcrQKG
-	 AdG5mJkfN0UNwr3H/aOh7TmqT4YP+zNDVhTnm/x6dE+9kQUVCSbQR1P4uV1+SUdHmmLMO
-	 v9OT2aE1CA2pOuotpqi6d5ZzzMUyB+2dvbhl+miEyWTnh26bh0n2s02qbxv1D4CEzNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=jAZXVMfAFAlNYw7hbRKRJzS0XW4Vc4sD4c84T2nMQhM=;
-	b=bQQCBaQlKIP6uGue7Lv6XlRBZWUOqGU8ltB+5WKJCNAFyODwczN2LbeEbGw7ut2XJqRJ
-	 0+Vm8uOFueCMekOrutkztx+JaEyb7tv6h+1rwzhrg8oWMmsRIzIi/ZeLx6r+0X//oFyVI
-	 oDEIaVNxFyvXE1EhUickLMpR9rJcXODA7acYh9+GhPAzLJ33xeG28xtd+X7ZV+S7KjSpM
-	 IXuQVuJuLTNcCS5Qv4O/AGk0jHcw994duj/T3CDDrhpMT3byOLbrRg+Y8zdAtEXtPhD3P
-	 vzlx5wWN29pi5sKEDKtgnL/TCcQK4ETIkkXLpa+BxD3NphVX6CgGKGIxl2UfxBdu6mw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5i+kNg6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.174
-Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798458175;
+	b=UoGVgeu6WjdzunZcoMESktPqSdN51JFF3lb1BWSi+fD+4u8PWHatamaphyCWEN1fBvOd
+	 punwHn1QSag3UzF9cmjvOe7QOE04SZttOIKSSdXik1AtCY/TFZF8voc9VBtQPElk4Bum5
+	 j2qU/E4+Rx21UJL5fFX421xZUMs4WBnTugaYIuS7OaRgT+/BXwEHoXm23cR0qfF9Btsd4
+	 zYyD/am6FPnWqzvx3GWPC2u+ub5e+VgmvV0elHX5yv/idiqmCk04VdnCIL911+2TkXKFF
+	 oaQRpyfIB8uu+lmohCem2VTnwCZBbnEg8Btihbnc0jY+xp4l3FkjSeYbzZDkzVQm7eA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458175;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-JNJ;
+	bh=FzuzxOkJf84s8NtBEk97G8+q0uo9SHHY0+jyrLzbOno=;
+	b=5f8SSfRPsRkp0K8J+gv64hFI1s7JhoKF5QPgNawpl3BwNzA2wx2pzx8LDX7LRI2YErv0
+	 g334PexesXBSbxXXU3WOOruqo1fi6AoJ5LlA7if5z7YYqC5zVW4FVc75W9/LnynPAerS/
+	 fZip+pZ4WFpY4ILGGta1h8w/IC3vaU14+93YSniSyw8MChir2NM/rjyQOvK0vZW9MGYXt
+	 AsG+Hu/PR+QU0GXt7f2bDowch5UUD4WrX6+bZODErfYh7cXvsB4njDw9H5WOh9/+0w1Ws
+	 6U+ZEvT8iOVYffJu62tD2Gn4hC1p8Ny/z9S135Ztqy89QdsKYuVeEi0oOk2Sajw2gUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b="laX0/nb/";
+	arc=none smtp.remote-ip=57.103.90.181
+Received: from outbound.ci.icloud.com (ci-2006e-snip4-11.eps.apple.com [57.103.90.181])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D36606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D36606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E4660A261A
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E4660A261A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5i+kNg6
-Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-588b90147f1so2863497b6e.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 03:42:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798458164; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mB9yE+D6d/qfdN3Hlyim8nIX0WaMn2fkg07/tU548A1YJ/YIbRHLJzNd8y1N7+146l
-         BV44Uv3pucJpm5gwLyEnvqh/moL3qebfMa4KillZgmQFn/ZUMUD98YdlGBgt7NY1XJFD
-         KzZYBaNrznsxs4JGXsOhJjhzU44o8VAKMEcH25ZJYDqfkuyOvPKp1CcqrHgW1M74z3WZ
-         gYfrbvPQDLtzvLz2RZZYy9bmdwQ6p6yEIpWDJMNXBZraSNw+fm/t0lnVRSXfHmDvz9ng
-         15GW8xWN9BJApNrTsnRZ4VMwCGkxYn0iGcUDqgutyEG9QL8NyNCzhQgrQGdhnYtK5MC3
-         gecw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=jAZXVMfAFAlNYw7hbRKRJzS0XW4Vc4sD4c84T2nMQhM=;
-        fh=FzbyDSzzdLbpbGIJpL2Bzd/p30YIggZJmpz/MR4LRiY=;
-        b=De9UznzWdHCR5lFUcNidyqyhR1n+avbi3v3WuG2swOp4JdUX2XCTGX0BjBnTFUN2Mh
-         FHkcpRz1unmIzVqbyx3GBnNmQnv0DdvsADPBo97hoTujyUVZW8cLhBoR9B4JpjplEcH4
-         sbRwHPNVQ/xzBk+D6tKcYlgmHlBwaIiYFsoizWklpGKchHIH6bwbLbcQ22Y+2j9Z9Vau
-         wmix210UX3KSadDMD/o8IIDzJo3Gwyaz5tFz5oGFUwfLlky5UEJO7hDJWQmfA3mNqlww
-         KY4o5zliKWx09fb2cCyS2JYQs7wemQKYWbU7PemJQ9LJkDzQz7dSEM2OKuUHYTluJX0b
-         cp3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798458164; x=1799062964; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jAZXVMfAFAlNYw7hbRKRJzS0XW4Vc4sD4c84T2nMQhM=;
-        b=m5i+kNg6Oh/49wdlMXr5RJHv63TeM0Vdn7N/khDKbHh/cp9hIg7wE1ZGf5/TsgZL6Q
-         YfSrJ/1lr0MPMs6StSbqQqHSx8swqDZheJAVejtS7Ld7AxRzfBH8IcxhyxuUoeYfC2x2
-         YDbStzUMnF/ISPDzAnF852Tbb5YJWoRXDJmGMrb5nN4u8T16Mq8gL+A0fVrQZO5inBtC
-         Rdwv08c2dh4RooC9Ljr9gGD9JbEuJ1CDzlhTTAhmljlcumEdNnUZaKq8n6WYL2x0iBZ0
-         k5RNN0/NMwn429leQHrL/nJHLBwQ/eMyTVnHsheuT5xFBvrN0GFwGgTJzroZ5GkIsPiK
-         89kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798458164; x=1799062964;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jAZXVMfAFAlNYw7hbRKRJzS0XW4Vc4sD4c84T2nMQhM=;
-        b=TgimsjXVs7357J65sF8bSkpd74Vw2o0rL+lcdpkEiCll4Fpe5YxxnuYMr0gtnqglLv
-         SGbVCK+vgT6UImq++0dm/2vBHXPFPIZoT2qabfFE7sExCUtBgQgYrZ4AMszyFARii1mt
-         rfVdIeswPLQ92KM3WBzoGPH9Q2p1/JZK8LYDQz8ByWbqeR1uX3IuRJG7ZHV1sto3Ed3N
-         v8IWUChxEkxf1BAFsYdgfGrAaxD4JopvPdLsZ5Q49I65GJsL3ih0ohgKEgUoF/cDtw3b
-         8UUQ1ogFn8LhOWR83dGqaMvtHGxxr0hGfNxVNjhcHpZtkQ/npII6dmOxDxf1/1jib9Ot
-         EQ9Q==
-X-Gm-Message-State: AB4q+uFLAH2aDUdRJak9g566vHwhuhKmsGCVqdVWVz46bL5lCtbLK7KE
-	9cLZqnQG2k5plg0I+tzVZ2IIAVdwDjFKo8j5bmuVUq7jxU45ceGO/CurLZz75HyJJ3n530WGM33
-	D7Qtsxxfm4wzjASiWKeYacRx/4FM933M=
-X-Gm-Gg: AZFdTZcwhZojMpAnvpWGz5IYlT84SLvLaD11hCsuRpoPocDrhR2Cjyyhoa8FsGCYc0u
-	3Eq5Y0eC02lWA+tKR5YRyj7abfxPXZVHDPkvxgrEFzbN7+Zll+pZSIHCN2ZHI0BLAC6Spm6dkct
-	bTjn8JnVhBhRqph2W6F+WK5VGVeYwkuThcyonaVQACSaRo93nNdpj29RIxp8sI3t0FCBztZk+Dd
-	UeHMy6z9dz3gTbcvuC4Zu+vq0lupdYNvfy2V79GTIxygAQ9vg5ywojwmzdkUbsutKHPz0rWWWz+
-	38h2mtIEUsOZsZlCiZX9OwzKMjnxulPxSLQAHBr7GYVzOJWMIKeIDPuNGf1NLALBzGJ3d8dgtNU
-	FDeAGLFgA4ReN6pPRshsym3DqULS5r2W7RBfsXCLI6XwLLtoMwe9/xWMduQ==
-X-Received: by 2002:a05:6808:6705:b0:580:42d8:c514 with SMTP id
- 5614622812f47-589a549dfcfmr16527228b6e.64.1798458164378; Mon, 28 Dec 2026
- 03:42:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=laX0/nb/
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-8 (Postfix) with ESMTPS id D37F018004BF;
+	Mon, 28 Dec 2026 11:42:52 +0000 (UTC)
+X-ICL-RepId: 01a2bc75-e527-7027-8d2b-95d8bcf67d35
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1798458173; x=1829994173; bh=FzuzxOkJf84s8NtBEk97G8+q0uo9SHHY0+jyrLzbOno=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=laX0/nb/e5hsYczK8RB4OxEoXF683VqiOFUm+c0PfA1KzwNVJV63GCsEf7EPZ0raTvh+KMGB3Qri3iGqk1jSS6/klvrmXgzGU039jHwRJIJoiz4D5RuNsadtLaV6fJ7OQLvfM/okazjPXTRTSblT80XV8SDXGpXuvc2Ejo1pfeLhJq0ohjAnaDWGg7pBdykOcvk3XPu7hDvsiDg/gCGnFMH54CDKqTNbO7MaQalMs7TGNPFCvf9a+Hf4AuV+OltFtRrK7M6pog1znnjToVXlnS6NfJJSUjYntpa/GcYcmUFv8tSe8VRJRT/d6J5caSU5OaUsVEZJfIhYu+Msb7bUJA==
+mail-alias-created-date: 1621344842221
+Received: from DelNac.mail.msk (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-8 (Postfix) with ESMTPSA id 20F9018001E3;
+	Mon, 28 Dec 2026 11:42:48 +0000 (UTC)
+From: Vladimir Vdovin <deliran@verdict.gg>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-hardening@vger.kernel.org,
+	fmancera@suse.de,
+	jamessawyer@outlook.com,
+	Vladimir Vdovin <deliran@verdict.gg>
+Subject: [PATCH nf-next v2 0/4] netfilter: nf_conncount: reduce list_lock contention at the limit
+Date: Mon, 28 Dec 2026 14:42:27 +0300
+Message-ID: <20261228114231.35807-1-deliran@verdict.gg>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,166 +80,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223065811.94575-1-michele.dionisio@gmail.com>
- <20261223065811.94575-2-michele.dionisio@gmail.com> <20261226123109.GA3435677@shredder>
- <CAFwEtmqWtShTzyC+e5qg8gNv9+3zXTrvwS+06iP0uynRvV-ZuQ@mail.gmail.com>
-In-Reply-To: <CAFwEtmqWtShTzyC+e5qg8gNv9+3zXTrvwS+06iP0uynRvV-ZuQ@mail.gmail.com>
-From: Michele Dionisio <michele.dionisio@gmail.com>
-Date: Mon, 28 Dec 2026 12:42:31 +0100
-X-Gm-Features: Aa3M54pXQQlquwTC_e4BDqrSIeeGGLhDt_VFbzYMqffZKz8K9OzeSnKtj8toKUE
-Message-ID: <CAFwEtmq4_MMmn43nAbrcS2WL58GCeXyd6=XxwfNivuM=5ONf+Q@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] net: arp: let broadcast replies to our requests
- confirm reachability
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=JqtkP84C c=1 sm=1 tr=0 ts=6b324b3d
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=wbbCu9YnSpm8ZdSLOl1R:22 a=__9QxtVTdCNDNBp0H-tI:22 a=VwQbUJbxAAAA:8
+ a=UqCG9HQmAAAA:8 a=MqbSS0WUpPlG7bheQ7AA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfX2uZ1YEi2t/zE
+ cPkhYJ+UjO8QH2PbMUfMkmeIK4eRbXlPxvsjFhdpPXiTCOfeyhe2xGtmuuNH1jeyUkw18FtT0iP
+ 43p/BFjp3xomzn9XwVZXEPNYe/WMzbM=
+X-Proofpoint-ORIG-GUID: tblMbCnO8w1af2tyv9pTK7Nr3clnwa-Z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfX8+w5hWa4BhU2
+ Fjz2DqtpnKAlFL4oY6+cYdLfDY5q+NIypy0eJdQnmWMJY74zmi50V+GBZF+AFr1qr8W09r6eAra
+ FVisZsxgBuuK2L/1T8n7FsYgqsp6EgdWss6lkYkdUkui9CwWWT3XO76dPAV5Dy9J0Mz/haLmQEK
+ 4+sWgsdXyGzuabd3tYoag81HyREgmNFhwJyx4Z6CVVZoV3wBPTzOvFKFWwjNhRIcTOzyJH0SBRi
+ v76empOZtS+1J8JvTPWtRa+KWbvOcNKqm1IRSpsyeBBHf+0Evr09iTyUAuZadTERNI0iJ7pauZz
+ Cigv7aJcCa5d3rhhFTYcKDfgrzJZlbrDt48lbYqYaXYb4dfLwsFhgObm7XzVeI=
+X-Proofpoint-GUID: tblMbCnO8w1af2tyv9pTK7Nr3clnwa-Z
+X-JNJ: AAAAAAABUBgdGtFXtb+Oik71rx/CsZIoTTKe4kZPDDoKDn2iUd4qSHcJByhdpPENRilidy
+ 109NIYvt9CpysaYNIQPXrP956lBcWMAGaaEPBGMCTzNtpYy7tVjvCzlJ8G2OHEUmIIyRwa
+ xV8N5Fpc9BQDT22YToDtJcl/iyF+iytnzc6Lkx4xRQj/XD7JsrVCr4M1OphtCC+QHeWbG3
+ mSLYtSK/fHlG7Njvhtk5u79eHOFwb5IbOWwzBso0mD3lhq2BxO/jKYaO+84Zw/qqNv98c1
+ qlhR/8frtOuZsr/4AZ8Z8kAf9F51SSsKLxYkqkkpAkWkzsIHOq1KQCE8ewuUwFHI9IVGdO
+ 9pRkAzjTonHIlwfHLFC4QXoUajW+05x5wHfnTp/DUGuokQK0a9xTo3lowVpatyJ6afAwHB
+ xgloVJwm7fA5bTHP3sj7Op7FzlI2Hlte/nhLgsVHz8ijebPApfCQ1VuNUaRpeoj7BJUQ9i
+ ops9l6pmzFk+CebGmxU3XOEY9oFQJoRogUaVUrV5p7zbF6JMHZet5XdZ5zVsSvtJDAPsxe
+ IAzI4hGk/L6PdZ3Rl9vwPS2clWqGwQEGsglxgFVL7DuVEnRr1FKrYu0P3gK/AkrhljzWzT
+ WkMb/5Egrpg88FhJ6jlAPXEknZ8aXXrdl2DWa0EzwQRrZhqD2yxfQ58p3+cZkCugU4vvlQ
+ w9VXj3y7y2QOknL5pNuW0ykdohrSrGBNfrFNGew+G7phREMJo2xCGwFX5H/qiwiJ9bQoa3
+ YhYQBiwSHEc3TPbfBquVxjtPqrWL607VUF0b4jfY56jXpOe2E0aIdqlTcAnrzMWfuCr09S
+ 7dainLXDzMlh26Z9goAIExngOhQF2xQQ8Z/8BUD31NAzpF+ymWFVbnXUePRzOpUlOa/hiM
+ bVe3Cx1aFLH0muHerc0RU5ahKGDiBT1Fh8n0suWVIvBRnfevblfDkimcbhYFXDRvgJlqZ5
+ zdAHk+qxHUui1Rrlj0C9pvl1B5R+QacPoFgzESrdXq9gqYHbBbww+gB5I5daUErJDqb3xW
+ 8xqgJbuUR6jnSXWTfqtTclaDxG/s3urWi5SY98VVXrap32FVJMf8s2vYGi1M1ehY+Dq++7
+ FLMddAsVOVa6SeT6x3HaDM1Gju+1dfnMXATqaQ/dUpKoOfuOeatqJQPbJi3iMYc5X0EV9A
+ uOUivjGfxYUBpFcVOqCYj+oABJEuhDiMaF+com/Lobzdg8q7eMF1W1yZ0uYOa2E/Xhlc/E
+ JfPBLSScvHbhPkO+0OWxk62jqwSVxBc7gY8iO2qZrIdeZxZrabvRgLOmK7EomgPX/8Edoj
+ WiqeMdMgU8VdW/YDnVw3qpJEYgE+/4yr8mMWJKnZrmyE1wx+K1KBnlpqCUYj3Lxd0jEhQm
+ FPcEQA3PG9Wk+12sPvpNvYjCdS2IqSRhm3WjqA2bB/9CDOSoO8MMfVf2dtaMV+6sJI0DJB
+ Ar
 
-> Let's limit to link-local IPs which is consistent with RFC 3927 and
-> limits the damage an attacker can cause given that the gateway address
-> is usually not a link-local one.
+On a 128-CPU hypervisor with 64 RX queues, about 2 Mpps of TCP SYNs
+to one VM filled an Open vSwitch zone limited to 500,000 connections.
+The host became unreachable.
 
-I answered too quickly in my previous mail, sorry. I agree with the limit,
-but I would like to check with you how to tell that an address is
-link-local.
+perf showed 96.82% of all cycles in native_queued_spin_lock_slowpath,
+almost all through nf_conncount_count_skb(). With v2 this fell to
+9.15%, mostly in the slab allocator.
 
-I have a v2 ready that adds ipv4_is_linklocal_169() to the check:
+All connections in a zone share one list_lock. Even at the limit,
+OVS takes it to record connections it then rejects. GC can look up
+all 500,000 live entries under that lock with BH disabled because
+only evictions count towards the budget.
 
-return skb->pkt_type == PACKET_BROADCAST &&
-      ipv4_is_linklocal_169(sip) && tha &&
-      !memcmp(tha, dev->dev_addr, dev->addr_len);
+Limit GC to 128 entries per pass and skip the trylock if GC already
+ran this jiffy. OVS checks the count before recording a connection
+and again after insertion in case another CPU filled the zone.
+Below the limit this costs one extra lookup. The nft and xt connlimit
+matches still count connections above the limit since a match need
+not result in a drop.
 
-It works, but I don't like having the address range hardcoded here. I
-would prefer a slightly more complex check, based on how the receiving
-device is configured: the sender IP address must be in the subnet of an
-address with scope link on that device. Instead of
-ipv4_is_linklocal_169(sip), it would be:
+Sizing the slot array by CPU count, as Florian suggested [1], reduces
+lock sharing between different keys. It does not help a single zone.
 
-in_dev_for_each_ifa_rcu(ifa, in_dev)
-if (ifa->ifa_scope == RT_SCOPE_LINK &&
-   inet_ifa_match(sip, ifa))
-return true;
+Changes since v1 [2]
 
-A gateway outside that subnet stays protected, as with the prefix, even if
-the device has both a routable and a link-local address. The check also
-covers subnets that the administrator configured as link-local in another
-range, and it is consistent with the sysctl of my RFC series [1], which
-uses the scope to decide when to broadcast a reply.
+ * Save the GC cursor separately to preserve insertion order.
+   James Sawyer [3] found that rotating the list slowed down
+   repeated packets of the oldest unreplied UDP flow.
+ * Pair the lockless read of last_gc with WRITE_ONCE().
+ * Use kvzalloc_flex() for the slot array.
+ * Drop the OVS logging patch.
 
-The drawback is that it does not cover a host whose 169.254 address was
-added without scope link, or that has only a routable address. Accepting
-either the prefix or the scope would cover these too.
+Testing
 
-Which one do you prefer: the scope, the prefix, or both? If it is the
-prefix only, v2 is ready as it is.
+I compared v2 with nf-next at 52ea7895c537 on arm64 under KVM
+(4 vCPUs, HZ=250, lockdep and CONFIG_DEBUG_LIST).
 
-[1] https://lore.kernel.org/netdev/20261211074049.10123-1-michele.dionisio@gmail.com/
+I used two netns connected by veth and this nftables input rule.
 
-Thanks,
-Michele
+  ct state new udp dport 5060 ct count over 60000 counter drop
 
-Il giorno lun 28 dic 2026 alle ore 10:39 Michele Dionisio
-<michele.dionisio@gmail.com> ha scritto:
->
-> > This is not accurate. On Wi-Fi with client isolation a station can inject
-> > broadcast frames using the group key, but not unicast ones. Please reword.
->
-> You are right, thanks. In v2 the paragraph will say that in this case a
-> spoofed reply becomes more effective: today it can replace the lladdr but
-> the entry goes to NUD_STALE, with this patch it goes to NUD_REACHABLE
-> without a unicast probe. With the limit you asked for in your other mail,
-> this only concerns link-local neighbours.
->
-> > This tag can be removed. See commit 1e035297ffda ("docs: remove
-> > Assisted-by references").
->
-> Will do, on both patches. The cover letter keeps the description of how
-> the tool was used.
->
-> > The diff LGTM, but the subject prefix should be "PATCH net-next" ("PATCH
-> > net-next v2" in the next version) given that this is not a regression
-> > fix / security issue.
->
-> OK, I will repost as "PATCH net-next v2" when net-next opens.
->
-> Thanks for the review,
-> Michele
->
-> Il giorno sab 26 dic 2026 alle ore 13:31 Ido Schimmel
-> <idosch@nvidia.com> ha scritto:
-> >
-> > On Wed, Dec 23, 2026 at 07:58:06AM +0100, Michele Dionisio wrote:
-> > > When an ARP reply is received as link-layer broadcast, arp_process()
-> > > sets the neighbour entry to NUD_STALE instead of NUD_REACHABLE, whatever
-> > > the sender IP address is: such a reply may answer the request of another
-> > > host, so it does not show that the sender receives our packets.
-> > >
-> > > RFC 3927 section 2.5 requires ARP replies for link-local addresses to be
-> > > sent as link-layer broadcast, and implementations that follow it do
-> > > that.  A Linux host talking to one of them never gets a confirmation
-> > > from ARP: the entry goes STALE -> DELAY -> PROBE, the unicast probes are
-> > > answered with broadcast replies that are ignored in PROBE state (an
-> > > update to STALE with an unchanged lladdr keeps the current state), and
-> > > the entry ends up FAILED and is resolved again.  Without confirmations
-> > > from upper layers this repeats every few seconds, with extra ARP
-> > > traffic.  This was observed with a Linux 7.0 host pinging an embedded
-> > > device that broadcasts its replies: the capture shows the unicast probe
-> > > 5 seconds after the resolution.
-> > >
-> > > The target hardware address of a reply is copied from the sender
-> > > hardware address of the request, so it tells whether the broadcast
-> > > reply answers a request sent from the receiving device.  Let such a
-> > > reply confirm reachability as a unicast reply does.  Broadcast replies
-> > > whose target hardware address is not ours, e.g. the answers to the
-> > > requests of other hosts, which everybody on the link receives, still
-> > > only set NUD_STALE.
-> > >
-> > > The check is deliberately not limited to link-local addresses.  RFC 3927
-> > > is the reason why such replies are sent, but what shows that the sender
-> > > receives our packets is the target hardware address, and that holds for
-> > > any IP address.
-> > >
-> > > A pending request (entry in INCOMPLETE or PROBE state) is not required,
-> > > because it is not required for a unicast reply either.
-> > >
-> > > The target protocol address is not checked: with the default
-> > > arp_announce=0 the request can carry a sender IP address configured on
-> > > another interface, and the hardware address is enough to tell that the
-> > > request was sent from this device.  Devices whose ARP packets have no
-> > > target hardware address (IEEE 1394) are not affected.
-> > >
-> > > This does not make cache poisoning easier: whoever can send us a
-> > > broadcast reply with our hardware address as target can already send us
-> > > the same reply as unicast.
-> >
-> > This is not accurate. On Wi-Fi with client isolation a station can inject
-> > broadcast frames using the group key, but not unicast ones. Please reword.
-> > See:
-> >
-> > https://lore.kernel.org/netdev/20261217063105.1117356-1-starchang@google.com/
-> >
-> > >
-> > > Assisted-by: Claude:claude-opus-5-5
-> >
-> > This tag can be removed. See commit 1e035297ffda ("docs: remove
-> > Assisted-by references").
-> >
-> > > Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
-> >
-> > The diff LGTM, but the subject prefix should be "PATCH net-next" ("PATCH
-> > net-next v2" in the next version) given that this is not a regression
-> > fix / security issue. See ("So please, people, the ..."):
-> >
-> > https://lore.kernel.org/all/alpine.LFD.2.21.999.1806242116240.20621@xps13.linux-foundation.org/
-> >
-> > net-next is currently closed, please repost when it opens:
-> >
-> > https://netdev.bots.linux.dev/net-next.html
-> >
-> > Please also read:
-> >
-> > https://docs.kernel.org/next/process/maintainer-netdev.html
-> >
-> > pw-bot: defer
+With 4,000 unreplied UDP flows, both kernels needed one lookup for
+a repeat of the oldest flow and 4,000 for the newest. For each flow,
+timings were similar across kernels.
+
+I counted nf_conntrack_find_get() calls for the next new flow, then
+timed nf_conncount_add_skb() for 200 more flows added 10 ms apart
+so GC was due each time. Times include probe overhead.
+
+  New flow, GC due              base       v2
+  Conntrack lookups             4000      128
+  Median time (us)              1009       66
+  95th percentile (us)          1230      147
+
+OVS admission delay
+
+Expired entries still count until GC reaches them. In a full OVS
+zone of 100,000 connections, I retried a new UDP flow every 1 ms.
+After freeing one random entry, median admission time rose from
+25.5 ms to 1.34 s. After freeing 1% at once, it fell from 2.86 ms
+to 0.25 ms.
+
+In a separate test I freed 10 entries and tried 10 flows every
+10 ms for three seconds. The base kernel admitted 2,960 of 3,000
+new flows and v2 admitted 632.
+
+More frequent GC could increase contention when all entries are
+live. I'd welcome feedback on this trade-off.
+
+[1] https://lore.kernel.org/netfilter-devel/20260413123712.42993-1-deliran@verdict.gg/
+[2] https://lore.kernel.org/netfilter-devel/20261117115308.95134-1-deliran@verdict.gg/
+[3] https://lore.kernel.org/netfilter-devel/DU4P194MB2971BF001962DD268C485FB7A726A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM/
+
+Vladimir Vdovin (4):
+  netfilter: nf_conncount: bound the number of entries examined by GC
+  netfilter: nf_conncount: check last_gc before taking list_lock
+  netfilter: nf_conncount: size the slot array by CPU count
+  openvswitch: conntrack: check the zone limit before recording a
+    connection
+
+ include/net/netfilter/nf_conntrack_count.h |   1 +
+ net/netfilter/nf_conncount.c               | 101 ++++++++++++++++-----
+ net/openvswitch/conntrack.c                |   9 ++
+ 3 files changed, 90 insertions(+), 21 deletions(-)
+
+
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+-- 
+2.56.0
+
