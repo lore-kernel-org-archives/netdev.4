@@ -1,105 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460402;
-	b=S/sDef/5u1umgpRf6Vn9MpEJVQZAXnTDXQ/MuwnE3ludztSusEuSd/NX/pvmSvhngciK
-	 elvvhAxE/3U24STZ8oMQQrvfh7s8vtVOPW89+k/fA2R/LsGYNCYpa/RSrJwkqGKO/YuMq
-	 Cls9P0+kzZqTGZSmWZn4NgjlpCMH/bdzgO4Cs9JHu6b4Q2xIrMQBNmnWR01aT/tg8b24e
-	 9C6qG9LGwxV/qUpTe6RBF8+a5asvdqKJKsWGH6Omec95REMmMAdTvOUjOGG5zGApDdtxG
-	 BvOAE4nCyTfWYn4CvZFjfzoGNv6ntwj0YP30i3nEFa6EjDUjvfs7SrJGo1WHxvMgtjQ==
+	t=1798460570;
+	b=X1ToITSFB26hqGhFEdm31TtltzNShkw1iRU1J1zUE9CMUudcDRXTOsz99PTgT/Bt+2V9
+	 xooMrN1n+gmY3qUtK7z6iJfj2Fr+6gaiFDC/VWRNrNYclagKcmxRKKnSz217zeDTtUOcW
+	 RN4Bpxisf6AIT+ERWE159cL6GAHWI8RnGVPpAfFVrQli/FGdDvzFK2hxwfwoyob9Kp0cg
+	 F9p3xCp6vv5aI3i43b3UuCraGM7X1h/XWcc4dVozr0z6bSMYdX1xXHGHVKe8UNqXAJczi
+	 avXNtwm9h5eP5okLSUFy5/nxctC0AcDzb3wTG6BoI47wVjhQUl/o0b7hILKMuMkqFNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460402;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DIDlOa+OXrELNBKwVb8lwimnFrAbGgjrAFIPepjwtQM=;
-	b=UkfYNrXY56oL9BGHQT1ys/2VTVjowOHTAVGdJK5QXn2gTjrr3FG6a4ss1P9PNaS/I4Bh
-	 8S01Hku5Qz7FHLq9r+YqBUS+zIzgtP6N3tGBTPS7jxTQSeHsPS1mIzclzhxsbT4C4GR+S
-	 Z/pDNCXVvh853G2AvU9o+QsYG1pJ8u0BhD2wqUPkItgVRRxzLtOug2cBAZS0tcfuXkLE3
-	 1D/c9XOtl04U+ct7z2anutPDARoPI/oVWIeHugAxXI8RjBsQcLdTQZhmHIvtthQnkOO+Y
-	 FrOiCdFm58xOPicfVyvGx77p6JB4dY0gxqSW5UKaJpRbDz0byGjwkwykeUnNTkC5IOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460570;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
+	b=wCHzGP3LRagM/Rfl6NKBAM2LgWsVkXc6vcm+24xGfcDJhqr/+UAGF1bcCm4bJQ5QVh+h
+	 cjXpESjYgJSQAvkJFWc4EskIPF0aMBKYBbqcWj6hTeqnB2AdR7uFTJocGoxDNrvPN0qHP
+	 zTerHp2qKLhEBJHXfXwzuX75v3h/F6/ilID+ymGtN86r0gmdpNjLF7IJhOfV9Ri1occlg
+	 blkQ7u9+To50p6cg2vXbXDUMmwFdrvfrySo8xwYlGVLNqyA/xBoT9UZ6LX1LRgcC0E7Ik
+	 IjS+/ED+foq7fX/xm5u52RAigKcCmkdSjEbq8MMioBWNcas0/xJ+KsPIdMFFAtSyVbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="c6w6/r2W";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TOc36KH4;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=r0+mT0lD;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7560E606A682
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7560E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6FC606A684
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:22:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B6FC606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6w6/r2W
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso1573423a12.3
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:20:02 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TOc36KH4;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=r0+mT0lD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798460569;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
+	b=TOc36KH49XGTSo/cqz7x280/ZNypIQghccxdLci2WCyVshpY1IfhVAKwLSCR9SqTLfRPr2
+	7GMdcClFYZgHzUOlNjSpU9Gi0oA0Vd8DT+Iz05Ouv6xUcq9kca7qcKpFu+rxfNPglKIfXe
+	WJE2gv6ypSRWIxDjj3ghwNWMi+grO6U=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-425-xnxKMRcnO0K1HMP_6KbBIg-1; Mon, 28 Dec 2026 12:22:47 +0000
+X-MC-Unique: xnxKMRcnO0K1HMP_6KbBIg-1
+X-Mimecast-MFC-AGG-ID: xnxKMRcnO0K1HMP_6KbBIg_1798460566
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4f14e8c4a35so2483320f8f.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:22:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798460402; x=1799065202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DIDlOa+OXrELNBKwVb8lwimnFrAbGgjrAFIPepjwtQM=;
-        b=c6w6/r2WE9U+DNFmDq3hry/jWcGKlX6XpJXtpFiouZpQWKQjur5NJHOz9qoPtn4Rff
-         kjdcCG5cA9IFJWlzlap1gTCMNyVWTQToBKSZrZpTZcZ+ErifxPg0QzmNj6fk5dd2aYa8
-         /137Su/gLfwl8nBxTm1DvotdMLQWrGZJ1AtkoxqDfXt2WG2NPo43XefuqzaUWQdAuMFE
-         9A7S4UBsqmnTMZw/8m0M/TOMjV9NqKDcN6/PEMT+Le+mc8GDHEOSKa6Po3tDwdMZYaTq
-         IpmwNBgB8Dutz1uLz5pHCbLbMkTySz/na/f5KALDe/e9YwiqW8SkDT02Q9eKirCmIH0N
-         ce6g==
+        d=redhat.com; s=google; t=1798460565; x=1799065365; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
+        b=r0+mT0lDJjF0JYsfQCcEsjAH09CjjurMYil8u/D6125ZV6heVG2kQseFMKqn0oPbjD
+         4nYloXJnGqtzMlbWtwx2Yc/xNY55L8xwDwDxMDvofKqUDR+uAsbxf6a6gHUiaiO4zwdo
+         uYS5UbpNgvvq77ECza4LIlLoRXSLufFwX6I4ERRlqnLzKyWuyxGdHTFxTGpRUdq+X0V0
+         ZQrsaeGjP/avolH0PDsXyrP0ZMVSGwI2yd2BB4sdrL0lcf6WRUS5J96NhlwQw9v0bNpW
+         plKuu/V6QfSP7JcRiW/Br9YzA42C3zOnnahnJ/Wz8FuKMMBm8C4CnCMwIYzwlrWHLG6B
+         SbCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798460402; x=1799065202;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DIDlOa+OXrELNBKwVb8lwimnFrAbGgjrAFIPepjwtQM=;
-        b=DXVadBSCReAxC005bBCy4UGa7qFvtp5AxtxQ1SyRA8o9LayCF28In1sISdqhW3MLVG
-         eI2/hrNaIdyMi3aZ//xOm84UxFUVcPMIySYbSYsiIHGXjpzMr+1g+YhvHlOlzTX/IpHw
-         sYDKIoBsrZC6T56bm9IT7LFUeRC357Oo/OOrjFwMAl5Oc8ftpYUjaEaWN22l5W6n9Fhi
-         AqoFLAbRPndkMQBV5aa/F0yfzcuNnGGJMh+qTNsrpdWeBEY6T/4taq2d8hImKohR+oYI
-         Snnp6qPcXfdRqXeybPBHnOU3YOG2emD9sECh8W6pM+vAeQQ0Jv/uWetVAve3eofPZRwd
-         5MBg==
-X-Forwarded-Encrypted: i=1; AL+hErEnnX0v2k6GIKScAs2JZaICSnbCxICIA9HpptNv5bFDUfuRdtxvRcI0ERgRXpf/c3O/jJOAyN4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9+x/QtyuqfWmeLHLD2BeoOW8OjQMzxsZWZEyQympMgateCXJj
-	jm/cvSdDlijC/JYH2vSaOhopIZog01ANm2gz0HaP7ytySKEQfZ7BZ27G
-X-Gm-Gg: AZFdTZetvJ7N0gO3D6o//6K9pNnk8Yhe8VxvppzPhBJKwr7vhlndL0FlBaAbe0sruTm
-	06CXQKSAeU3HIp3zYFBtNSBlCzxT1yRfwRmVB4hRJhifzI1xDVtbi38WuC+K6ER6cuKh97gSxQI
-	dCP3PkhbMJr/YptFmiyDfZ2SytyhwjETRwlEmzeIUUskHKg16inWaRImqoLFvNKT7f6GZfIvcox
-	aRh9utsHOvyppTUcBYTtIZQ5XNyc8b/MBXv4pWL6AEtZs4DXjP+26nLgNkWaSw9q7TGvhufFpyn
-	ux2q2pU9X1aw7vnlNctkPdWJ80yh41scTPncLKb30YCfN51v6CmhMrV5gIqSKEtWHyC722G/JBn
-	+IJdXUOFJavIgU9hiNyhhwPDXytiB7O5eF1tQZmns5EgShVJsRl9/srkKgEd5W9irhu07ZWNY0s
-	RERmLd/Viq+SFfES/4ns2atps4HDRlRHcstmEnIiG74Fz/haUWgvwKWFbUgaxg5Kxc+N5MybmIE
-	CopNF8WATKbTcNU0FmiXFXz+mpNeWDQeGOH87IJlxnfWLuMxpeAsW96UpgiuSRHD9zz9Y6jD6mX
-	cjqS1QBUN13nhgQ3Y7TzPrIMXjygb4tY0n1s862SFrC50z59iTsnBZFlh/2nyE6FmA==
-X-Received: by 2002:a17:90b:51c3:b0:3bb:9904:9a5a with SMTP id 98e67ed59e1d1-3bbbaf8ed88mr15154422a91.4.1798460401689;
-        Mon, 28 Dec 2026 04:20:01 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm23394344a91.4.2026.12.28.04.19.57
+        d=1e100.net; s=20260707; t=1798460565; x=1799065365;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
+        b=NTXesqMjaARp+VpWN2NXtQsCUkKXDPBW+SV6OCH0ErBej+iw2pQb8+stCSxejW1n+m
+         RydW8rZq/7W8JBm8izbukmd/d8nx7QQZFbrKteQ4It9iTnlroPcjrMxQgdZUAR1HNZ5g
+         aZv2rpkDcd4IXH3jrnLWmoWpFVm8Q5aL7ipr0ripE19u0FHv9U335FrFy7ug5qmEFom0
+         S82oUcLjy1BAV2p/Rrtga0m6nGQs6tQrRvUd+Gyi+YVgjWmD20egbpppXdr+MyjmVl+k
+         2EuWKCQxqsAl1dE4BQIJuhnDuAkhByAEJ+uWCWg2+J4BxL/Hk2JXinmMfSb/b6NuXtTs
+         6KsA==
+X-Gm-Message-State: AB4q+uGuN+p7vW+4AKQJnxTXZn8mqtj79sv9euP8ndkTDyJdqwnaA8Xg
+	J2sYtKDfJhVHmwzmYLGYu4PuLTzNtjmvpy6r0HiFPh0QOjgFIasQeTRbSpu/V5LzjFosLcD6zFH
+	5lPJDOLFXL8aWNXf/X/WFpwl3/syn0uH8gkRcKP3jN7rW+xW6oLW4mp9hbA==
+X-Gm-Gg: AZFdTZcs4xquPT8BKaD4eoL8hk9F7fKdqDwu+/T+aVmcvzxhjLYRoLV7bl0/0IzP/+/
+	EixTavIOHyO0Qk3ghz1/jO7rKuxzOsB6f0Ka2KVXNu3TXKjBjGS20cwVHlIYmCE0QylIGl3hSl3
+	Mp5LGiv86iXyOK7dcdpojQaXoziAzc+KPNFS/70J7ALRfnT9tkcJuOb/CL8Md+5GGBzHVL6uh2O
+	OHLvuzUktWuqpBqsfignKWl45XYaQIviFQWqcWzShBWjyZwEZ8zgQrSa+K39vT0Ry42wQQiElyV
+	AOMzsUrShbm0jtRjlty0G5kQ5DytfiF/IDUhd1cD9Be/BAY4j0GITK8N8JozLKkgksfnIQXmI6Q
+	Zz5x25BhR701CvwQyN8FSk2Qu0us6lUJj8Qlq56ZIoITgBBN/sp/26A==
+X-Received: by 2002:a05:6000:d8c:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4f00e1d8e8bmr23221330f8f.56.1798460565404;
+        Mon, 28 Dec 2026 04:22:45 -0800 (PST)
+X-Received: by 2002:a05:6000:d8c:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4f00e1d8e8bmr23221289f8f.56.1798460564762;
+        Mon, 28 Dec 2026 04:22:44 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm52046731f8f.6.2026.12.28.04.22.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:20:01 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] xsk: don't expose the TX metadata address as a hardware timestamp
-Date: Mon, 28 Dec 2026 21:19:24 +0900
-Message-ID: <20261228121924.1200-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+        Mon, 28 Dec 2026 04:22:44 -0800 (PST)
+Date: Mon, 28 Dec 2026 07:22:40 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Shahar Shitrit <shshitrit@nvidia.com>
+Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
+	virtualization@lists.linux.dev, parav@nvidia.com, yohadt@nvidia.com,
+	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, jgg@ziepe.ca,
+	kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+	edumazet@google.com, gal@nvidia.com, tariqt@nvidia.com,
+	jiri@nvidia.com, feliu@nvidia.com
+Subject: Re: [PATCH net 1/2] virtio_pci: Fix admin virtqueue use-after-free
+ after driver unbind
+Message-ID: <20261228072034-mutt-send-email-mst@kernel.org>
+References: <20261222153907.3967572-1-shshitrit@nvidia.com>
+ <20261222153907.3967572-2-shshitrit@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,214 +119,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222153907.3967572-2-shshitrit@nvidia.com>
 
-xsk_skb_metadata() stores the kernel address of the completion timestamp
-field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
-That is fine while the skb belongs to the sender. But a packet sent over a
-virtual device such as veth is received with the same shared info, and
-clones for packet sockets share it as well. A socket with
-SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
-timestamp of the packet:
+On Tue, Dec 22, 2026 at 05:39:06PM +0200, Shahar Shitrit wrote:
+> vp_del_vqs() frees the admin virtqueue but leaves vp_dev->admin_vq.info
+> pointing to the freed memory. When the virtio type specific driver
+> unbinds from the virtio device, the PF remains bound to virtio-pci,
+> so virtio_vfio_pci can still send admin commands through it for its VFs.
+> 
+> For example, unloading virtio_net from the PF and then stopping a VM
+> with a VF bound to virtio_vfio_pci triggers an admin command to stop
+> the VF. This command accesses the freed admin virtqueue and crashes
+> the host.
+> 
+> The pointer used to be cleared on deletion, under the same lock that
+> admin commands ran under, so such a command failed with -EIO. The
+> cited commit removed both, assuming that no VF exists once the admin
+> virtqueue is deleted. That is not the case. The admin virtqueue
+> belongs to virtio-pci, but it is deleted with the other virtqueues
+> when the type specific driver unbinds. The VFs are removed only when
+> virtio-pci itself unbinds from the PF.
+> 
+> Clear admin_vq.info under the admin virtqueue lock when deleting the
+> queue, and check it under the same lock before sending a command.
+> Return -EIO if the queue is gone, and skip admin virtqueue cleanup
+> if it has already been deleted.
+> 
+> Fixes: 4199107e3912 ("virtio_pci_modern: treat vp_dev->admin_vq.info.vq pointer as static")
+> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
+> Reviewed-by: Feng Liu <feliu@nvidia.com>
+> ---
+>  drivers/virtio/virtio_pci_common.c | 11 +++++++++--
+>  drivers/virtio/virtio_pci_modern.c | 15 ++++++---------
+>  2 files changed, 15 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
+> index 79d3395f37050..806d26dedc8d9 100644
+> --- a/drivers/virtio/virtio_pci_common.c
+> +++ b/drivers/virtio/virtio_pci_common.c
+> @@ -274,11 +274,18 @@ void vp_del_vqs(struct virtio_device *vdev)
+>  	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+>  	struct virtio_pci_vq_info *info;
+>  	struct virtqueue *vq, *n;
+> +	unsigned long flags;
+>  	int i;
+>  
+>  	list_for_each_entry_safe(vq, n, &vdev->vqs, list) {
+> -		info = vp_is_avq(vdev, vq->index) ? vp_dev->admin_vq.info :
+> -						    vp_dev->vqs[vq->index];
+> +		if (vp_is_avq(vdev, vq->index)) {
+> +			spin_lock_irqsave(&vp_dev->admin_vq.lock, flags);
+> +			info = vp_dev->admin_vq.info;
+> +			vp_dev->admin_vq.info = NULL;
+> +			spin_unlock_irqrestore(&vp_dev->admin_vq.lock, flags);
+> +		} else {
+> +			info = vp_dev->vqs[vq->index];
+> +		}
+>  
+>  		if (vp_dev->per_vq_vectors) {
+>  			int v = info->msix_vector;
+> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+> index 28ccb2130e277..107f3d868aa79 100644
+> --- a/drivers/virtio/virtio_pci_modern.c
+> +++ b/drivers/virtio/virtio_pci_modern.c
+> @@ -85,10 +85,6 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
+>  	unsigned long flags;
+>  	int ret;
+>  
+> -	vq = admin_vq->info->vq;
+> -	if (!vq)
+> -		return -EIO;
+> -
+>  	if (opcode != VIRTIO_ADMIN_CMD_LIST_QUERY &&
+>  	    opcode != VIRTIO_ADMIN_CMD_LIST_USE &&
+>  	    !((1ULL << opcode) & admin_vq->supported_cmds))
+> @@ -97,10 +93,11 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
+>  	init_completion(&cmd->completion);
+>  
+>  again:
+> -	if (virtqueue_is_broken(vq))
+> -		return -EIO;
+> -
+>  	spin_lock_irqsave(&admin_vq->lock, flags);
+> +	vq = admin_vq->info ? admin_vq->info->vq : NULL;
+> +	if (!vq || virtqueue_is_broken(vq))
+> +		goto unlock_err;
+> +
+>  	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
 
-  hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
 
-An unprivileged user can do this in a user and network namespace. It tells
-them where the kernel maps the umem, that is memory whose content they
-control.
+Actually... wow. GFP_KERNEL under a spinlock. And we never noticed.
+The locking has to be rethought here.
 
-Keep the pointer in struct xsk_addrs, which the skb destructor already
-uses, and allocate that struct if a timestamp was requested. The hwtstamps
-field then stays zero.
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64 with single
-and multi-buffer packets, with and without KASAN.
-
-Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
-
-6.18.y has the same bug, but the code around it differs, so this patch will
-need a backport there.
-
- include/linux/skbuff.h |  5 +---
- net/xdp/xsk.c          | 55 +++++++++++++++++++++++++++++-------------
- 2 files changed, 39 insertions(+), 21 deletions(-)
-
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c609cafc7a1..2f1338ec2bb 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -613,10 +613,7 @@ struct skb_shared_info {
- 	/* Warning: this field is not always filled in (UFO)! */
- 	unsigned short	gso_segs;
- 	struct sk_buff	*frag_list;
--	union {
--		struct skb_shared_hwtstamps hwtstamps;
--		struct xsk_tx_metadata_compl xsk_meta;
--	};
-+	struct skb_shared_hwtstamps hwtstamps;
- 	unsigned int	gso_type;
- 	u32		tskey;
- 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 0318e02e8e0..cee2518b1c8 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -49,6 +49,7 @@
- 
- struct xsk_addrs {
- 	u32 num_descs;
-+	__u64 *tx_timestamp;
- 	u64 addrs[MAX_SKB_FRAGS + 1];
- };
- 
-@@ -834,18 +835,35 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
- 	return xsk_addr;
- }
- 
--static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
-+static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr,
-+				       __u64 *tx_timestamp)
- {
--	if (IS_ENABLED(CONFIG_64BIT)) {
-+	struct xsk_addrs *xsk_addr;
-+
-+	if (IS_ENABLED(CONFIG_64BIT) && !tx_timestamp) {
- 		skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
- 		return 0;
- 	}
- 
--	if (unlikely(!__xsk_addrs_alloc(skb, addr)))
-+	xsk_addr = __xsk_addrs_alloc(skb, addr);
-+	if (unlikely(!xsk_addr))
- 		return -ENOMEM;
-+
-+	xsk_addr->tx_timestamp = tx_timestamp;
- 	return 0;
- }
- 
-+static __u64 *xsk_skb_destructor_get_tx_timestamp(struct sk_buff *skb)
-+{
-+	struct xsk_addrs *xsk_addr;
-+
-+	if (xsk_skb_destructor_is_addr(skb))
-+		return NULL;
-+
-+	xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
-+	return xsk_addr->tx_timestamp;
-+}
-+
- static void xsk_inc_num_desc(struct sk_buff *skb)
- {
- 	struct xsk_addrs *xsk_addr;
-@@ -921,11 +939,11 @@ static void xsk_cq_cancel_locked(struct xsk_buff_pool *pool, u32 n)
- INDIRECT_CALLABLE_SCOPE
- void xsk_destruct_skb(struct sk_buff *skb)
- {
--	struct xsk_tx_metadata_compl *compl = &skb_shinfo(skb)->xsk_meta;
-+	__u64 *tx_timestamp = xsk_skb_destructor_get_tx_timestamp(skb);
- 
--	if (compl->tx_timestamp) {
-+	if (tx_timestamp) {
- 		/* sw completion timestamp, not a real one */
--		*compl->tx_timestamp = ktime_get_tai_fast_ns();
-+		*tx_timestamp = ktime_get_tai_fast_ns();
- 	}
- 
- 	xsk_cq_submit_addr_locked(xdp_sk(skb->sk)->pool, skb);
-@@ -933,13 +951,13 @@ void xsk_destruct_skb(struct sk_buff *skb)
- }
- 
- static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
--			     u64 addr)
-+			     u64 addr, __u64 *tx_timestamp)
- {
- 	int err;
- 
- 	skb_reset_network_header(skb);
- 
--	err = xsk_skb_destructor_set_addr(skb, addr);
-+	err = xsk_skb_destructor_set_addr(skb, addr, tx_timestamp);
- 	if (unlikely(err))
- 		return err;
- 
-@@ -979,7 +997,7 @@ static void xsk_drop_skb(struct sk_buff *skb)
- 
- static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 			    struct xdp_desc *desc, struct xsk_buff_pool *pool,
--			    u32 hr)
-+			    u32 hr, __u64 **tx_timestamp)
- {
- 	struct xsk_tx_metadata *meta = NULL;
- 	u16 csum_start, csum_offset;
-@@ -1008,9 +1026,8 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 
- 	if (flags & XDP_TXMD_FLAGS_LAUNCH_TIME)
- 		skb->skb_mstamp_ns = READ_ONCE(meta->request.launch_time);
--	if (!(flags & XDP_TXMD_FLAGS_TIMESTAMP))
--		meta = NULL;
--	xsk_tx_metadata_to_compl(meta, &skb_shinfo(skb)->xsk_meta);
-+	if (flags & XDP_TXMD_FLAGS_TIMESTAMP)
-+		*tx_timestamp = &meta->completion.tx_timestamp;
- 
- 	return 0;
- }
-@@ -1090,7 +1107,8 @@ static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
- }
- 
- static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
--					      struct xdp_desc *desc)
-+					      struct xdp_desc *desc,
-+					      __u64 **tx_timestamp)
- {
- 	struct xsk_buff_pool *pool = xs->pool;
- 	u32 hr, len, ts, offset, copy, copied;
-@@ -1112,7 +1130,8 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
- 
- 		skb_reserve(skb, hr);
- 		if (desc->options & XDP_TX_METADATA) {
--			err = xsk_skb_metadata(skb, buffer, desc, pool, hr);
-+			err = xsk_skb_metadata(skb, buffer, desc, pool, hr,
-+					       tx_timestamp);
- 			if (unlikely(err)) {
- 				kfree_skb(skb);
- 				return ERR_PTR(err);
-@@ -1170,10 +1189,11 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- {
- 	struct net_device *dev = xs->dev;
- 	struct sk_buff *skb = xs->skb;
-+	__u64 *tx_timestamp = NULL;
- 	int err;
- 
- 	if (dev->priv_flags & IFF_TX_SKB_NO_LINEAR) {
--		skb = xsk_build_skb_zerocopy(xs, desc);
-+		skb = xsk_build_skb_zerocopy(xs, desc, &tx_timestamp);
- 		if (IS_ERR(skb)) {
- 			err = PTR_ERR(skb);
- 			skb = NULL;
-@@ -1202,7 +1222,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 
- 			if (desc->options & XDP_TX_METADATA) {
- 				err = xsk_skb_metadata(skb, buffer, desc,
--						       xs->pool, hr);
-+						       xs->pool, hr,
-+						       &tx_timestamp);
- 				if (unlikely(err))
- 					goto free_err;
- 			}
-@@ -1241,7 +1262,7 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 	}
- 
- 	if (!xs->skb) {
--		err = xsk_skb_init_misc(skb, xs, desc->addr);
-+		err = xsk_skb_init_misc(skb, xs, desc->addr, tx_timestamp);
- 		if (unlikely(err))
- 			goto free_err;
- 	}
--- 
-2.43.0
-
+>  	if (ret < 0) {
+>  		if (ret == -ENOSPC) {
+> @@ -354,10 +351,10 @@ static void vp_modern_avq_cleanup(struct virtio_device *vdev)
+>  	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
+>  		return;
+>  
+> -	vq = vp_dev->admin_vq.info->vq;
+> -	if (!vq)
+> +	if (!vp_dev->admin_vq.info)
+>  		return;
+>  
+> +	vq = vp_dev->admin_vq.info->vq;
+>  	while ((cmd = virtqueue_detach_unused_buf(vq))) {
+>  		cmd->ret = -EIO;
+>  		complete(&cmd->completion);
+> -- 
+> 2.49.0
+> 
