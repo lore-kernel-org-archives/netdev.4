@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447140;
-	b=ydXvUrabmhGcnG7wUavkNaLoqZvERyp2GXEyP0ZOW62aPJSmPpkjeS/NSLZVDZCRa8aQ
-	 cSPkv4s1G0aL3NWao/fMo/cKRx7kQaec3MK93mae+G7ohQNNo28EY/cDjvgUy8A25XPm1
-	 xuDlnzHY/T7jm5CDncC7aUjDRE7kWu03z/+KOZaOB9wDvdHtAiZ3Alvt4yee8n3vTYY0+
-	 T7Gaaww0yiW8aDb6EdPGnoI9e1xxvPGmyBjiEAStznOTHQZ7Yhe4nnkSD4bCIRKKmr2ju
-	 wF0B1AvAMvZOUVVn/IUC9a/f36NCtSC5P7weLCUyUK5mvn4qmZE43yREiHqtDgNVwAw==
+	t=1798447525;
+	b=XaV9Yq39wajfWHVW9V+HYmlK5CZXD8e4RoUk8UjHksra5iwDWrrt+j6R+D2iM9gYXGMn
+	 PJwTnuQrWdneIH+2XqWgjUduV1bFUZP9TJjyRmkPC8R/JzgqQ/lWNp4izlfZvWBrFc2ay
+	 sUSS1dA8WT1dsIvklbETF5JcM/vZ47YR5deOMyHG88SH8uMH6pq6bR/vr+YxS998xz0r8
+	 9+A9gYEwZR1kY50+xVfwxL3iBElgfC7h8lt+m+bVtFPP6D/HaUdVjhnYOMjv5Jl4c0CTg
+	 2uBAJHiZYLeFbttAcZYHJv5MT9hQp+rKqfAyg9JYVDVDVklYlBNKLMW4+Iq+sO1DUeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447140;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6FrVd6W3F+ixT2aQZJhqQPuWFYBys0IzPxVgZjg/hkQ=;
-	b=nS1b/QVBbTt/yEGFw7EzP5tN3k5EZOxDhCX2/uJWN9kJPMcIXjJafcLv+c9JO8W0HFOl
-	 5jnn+yAqJm+WS7DbZPFGifz4nH80fGd633l23P5KFUbr+hMxLRPIqHpPptTR3eOfeSA6J
-	 uwO28vzitCVUoHFa7w97PtJ39jfR4928WJTTSnp3/KDP9/dk4FC6zFOFU9hoXgQMLkPDG
-	 WyGANpNBJcc/hQ0NAqVihbzTP4ILYaqbFNF1L7+TGPQ0bs/biKWTNF+ggRjHp5gqhLv4k
-	 TtY2sPb1Gv+fGdw4b2RGS6GZREl7qKbI3SvrWGULDykK8t/ThTQEa0zYkQFiECdog4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447525;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WnyUulROWvBVcRzNugiBB2NBufKlsUgRCQL6X/SPN1Q=;
+	b=gCXOtEtPmMU/+RUC/cPm2AdmJTqwqFllShftycOfva5x3WCjZji+pfIYmCI+/DdzJ3EJ
+	 yTnCWWLKFz85+zj1DnQgwk6NjLMOTp3nnzexkLlxEjyqXiNySUySsGAt8Lxtt197c13z+
+	 dG1C3KMs6hnAOuQUiUQmiLdH2iqJcaOhOb9p6CzdACbCz5ZOS5yMGV0f9F+Cb7Fllw0Ki
+	 mz5QcjI8Jn1ZfZM3LDmrljO79Apo2KtYnOIFOJtnYuzgqJIVsySDrgzLSXdw54CEo4ki5
+	 v1Vl3hY1G1X35wzWWXea9Ujxh2MklluPd4wtSOI1sAJHZkCGNv6ZJZe5alFsGjrdDdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rsTC6le3;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QapETCjT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E01606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E01606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFE2606A31F;
+	Mon, 28 Dec 2026 08:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rsTC6le3
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso2159875a91.2
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 00:38:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798447139; x=1799051939; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6FrVd6W3F+ixT2aQZJhqQPuWFYBys0IzPxVgZjg/hkQ=;
-        b=rsTC6le3Du3V5vtjiI+HdO2Sv0keeXBPg++dBx5MWa+7KSep5JcNXnWpS81Dz9J0fh
-         aGNeRMLG/5KlpNdqCkzBuqj9YVr/l6+TkLw+SmeHV9AcMG7/ZTkSd0SjSDeTbIVmGe5a
-         l82D4D6afL5+nqolwWYcAQHwfc0wJj2KssAh2MV7HbcuvcegW4NrSNyVj+roXMbYeh95
-         S0cOFSOrlnbtY+fPFy9tVptsK7TVO7CsLYiqHIusOdr9KA6kzCULpao3mjL2jQll0mni
-         GrlFUD4AN+9+Ke+1LNqi/gclFtgEzXtxDb+YL1lPaP+JspxClGzxZYYvP9w4Z6lv3uV6
-         eOAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447139; x=1799051939;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6FrVd6W3F+ixT2aQZJhqQPuWFYBys0IzPxVgZjg/hkQ=;
-        b=ZcP9cSkplpPCLJ793EpeL4SietXNYvmhIr2BKxN0qfpfu0vMrK7cv4j4XSlbjuyPn/
-         Djh40Qq9mUNr6/ZzkF8QKu/ARgcCCP/u4gZGdTJ8oPjzaoek7GZ3D5AohN9Owwe79UCM
-         UBH9O+xxjMN2r67IDXPn11O5Y6+UrHtY4j1TpPgTfWws5wWIG4i25ldB9TX+FA7A5lU9
-         Ez54wg4gQXSN77N/lCNrOZCswlKizrbaF70vyqKnMfJfqMA5jqWlu/pOZlBkstPyH6g6
-         YZMLBHJadXJrDYOueS+eieAfpqCJImpN0S8/m/2oNYhbP46aN1bluy99d0TNtDOABORA
-         R4Bg==
-X-Forwarded-Encrypted: i=1; AL+hErHAjHkrQg7TF8cTq0mP4eEv1/Eq73lrkFlja4G7Zv+Zei7ZG+TUkSLrMuMWxRLMn/BKEd0vIYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHriwHqmC3W7GrfmvG3lSy0fNpNGdHD/7SDqUlyjbXPidsdjRyl
-	owVskHUDfS11JtcWQDL/FdrPgUJJ2fTC9iU3+G/tZC6lWpOmw0rK+XYHjxHW6Q==
-X-Gm-Gg: AZFdTZcV87vup1+Zaovil8gVC3+rnwEjsdUBPhAWaTEGg5h2mH6Fxqn9E4qllfBHc9v
-	INHBYPY0zSWZ9TgWabqWVdMYOw20HiDCwXTj3tb8+utnZ+pmJ9hCWFQqZvfWDmdeHZPSHmwuk8I
-	iS0mmsoG16ZQDcLg8WBXMnulRcEVs4JIiwGVSrEurRp5w1YF+f7rVMzrMFV2TWfqmsfXoeFtyqR
-	yFWze9HMjEdaTncWhhaC8RmDW6eh5hhseRphjBc9UFoG0/CBuuRhQbap9ZhDNi/soTNkUAsL8ck
-	ESlE0PlGNeMzwOMLE1oa18Vaz1RhJtbMXg+ze85TG4Iy6PJ9VBz5tP8sxRq3nkJ6jFWUDwY5lRr
-	/wJZ6Ra2IBdBQcXL7/5eDBMvMy2qV4+p+CDYts3382jWcurRHPAzf0X+H6qTMI+pTIfU4BHVKnm
-	VLYcU9ztI6pKT9qDmY/9HlhfZLTEs5h6aGJgbOVHlhim8kUa/tolDmnfUMujw1vgd9iOZpjk8gN
-	PnVq9wxaO8vWaQaaS5holeaMoAze7dputCowOAgY4fJSCOi4lHkjyWqEdYzq5XIQF8w/E22txiJ
-	xH2uYOh63qwYJF9XLGVXT1OUiz16SX4v6kOdrkJj2D+dJuhp+rDqc7Wfz6/Owp5Rbax5WtSNnU1
-	xeM9lLhzSPMw=
-X-Received: by 2002:a17:90b:1809:b0:3bb:8c11:c7cd with SMTP id 98e67ed59e1d1-3bbbb5beaf3mr15422376a91.37.1798447139176;
-        Mon, 28 Dec 2026 00:38:59 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm18868885a91.15.2026.12.28.00.38.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:38:58 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] l2tp: fix deadlock when a tunnel is routed over l2tp
-Date: Mon, 28 Dec 2026 17:38:46 +0900
-Message-ID: <20261228083846.631-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QapETCjT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7685A1F000DA;
+	Mon, 28 Dec 2026 08:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798447525;
+	bh=WnyUulROWvBVcRzNugiBB2NBufKlsUgRCQL6X/SPN1Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QapETCjTncbYkTWkC7FzHOgSfNbfu6683mYKcjY68r+KWS0R1AbZV3puGl7Ktb/6y
+	 Pw4TpUy/6q2zdF/2RqRWSmTv8Rdq8YvU58AcZH24No7EPwGkX3vDm1glDdBfKrPPtQ
+	 cHtnhGptRLPS8uEDVaPt8gwYx21J3bVqq7pzXFSWU/50pGm8Y4dC32m3H8SZod494K
+	 67WtqXVF4hWJ6gX6OYqp7cG8crlrI2k9eBnL6UO0f5bRTPszWoreiJZWeTd0rMa8I8
+	 QGB0pwYF2fSjmSfWQL4sgXmZT1ShjvgSrRNVhIbhHTGdjc0B7tCqyvYt2hSJmpU0Ht
+	 2LVOU6BCy+opQ==
+Subject: Re: [PATCH net v3] net: sis190: fix lost TX queue wakeup between xmit
+ and completion
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: romieu@fr.zoreil.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hdanton@sina.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 08:45:24 +0000
+Message-ID: <179844752402.179043.1567926827474746080@kernel.org>
+In-Reply-To: <179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn>
+References: <179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,256 +63,376 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-l2tp_xmit_core() holds the tunnel socket lock while it passes the packet
-to IP. If the route to the tunnel peer goes over another session of the
-same tunnel, the packet comes back to l2tp_xmit_core() on the same CPU,
-which then spins forever on the lock it already holds, with BHs disabled:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-  rcu: INFO: rcu_sched self-detected stall on CPU
-  RIP: 0010:queued_spin_lock_slowpath
-   l2tp_xmit_skb
-   l2tp_eth_dev_xmit
-   dev_hard_start_xmit
-   sch_direct_xmit
-   __dev_queue_xmit
-   ...
+Critical: 0 (2) · High: 2 (2) · Medium: 0 (2) · Low: 2
 
-An unprivileged user can set this up in a user and network namespace, and
-hang all CPUs by using one tunnel per CPU. Two tunnels which are routed
-over each other could also deadlock between two CPUs.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The lock is needed for the checks of the socket state and for the cached
-route, but not for the transmission. Route the packet under the lock, and
-send it after the lock is released. ip_queue_xmit() skips its own route
-lookup for a routed packet. inet6_csk_xmit() can not do that, so call
-ip6_xmit() directly. RCU keeps the route valid. The flow is now on the
-stack instead of in the socket, where another CPU could change it.
+- [High] The fix leaves a second lost-wakeup path open.
+- [High] The new wake condition in sis190_tx_interrupt() can still wake a
+  completely full TX ring, contrary to the commit message claim that it…
+- [Low] The commit message describes a completion-side ordering bug that
+  the pre-patch code did not have.
+- [Low] The patch reworks a lockless handshake on tp->cur_tx and
+  tp->dirty_tx but marks only one access.
 
-Without the lock such a loop would recurse, so also apply the recursion
-limit of the other IP tunnels. Long chains of different L2TP tunnels need
-it too, they could overflow the stack before.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  sis190_tx_timeout() can race with sis190_tx_interrupt() on another CPU…
+- [Critical] This problem wasn't introduced by this patch, but
+  sis190_remove_one() calls cancel_work_sync(&tp->phy_task) before…
+- [High] This problem wasn't introduced by this patch, but cur_tx and
+  dirty_tx are published without ordering against the descriptor and…
+- [High] This problem wasn't introduced by this patch, but
+  sis190_tx_timeout() tears down the TX ring before the chip and the…
+- [Medium] This problem wasn't introduced by this patch, but
+  sis190_mii_probe() calls list_add(&tp->first_phy, &phy->list) with the…
+- [Medium] This problem wasn't introduced by this patch, but on half-
+  duplex links sis190_start_xmit() modifies a descriptor after handing…
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
-(also with lockdep, KASAN and PREEMPT_RT) and 6.18.71.
+--
 
-Fixes: 6af88da14ee2 ("l2tp: Fix locking in l2tp_core.c")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-Without "net: count qdisc transmits in the tunnel recursion level", which I
-sent separately, devices with a qdisc between the tunnels are not counted, so
-that a chain with many VLANs can still overflow the stack. The deadlock fix
-does not depend on it.
+net: sis190: fix lost TX queue wakeup between xmit and completion
 
-"[PATCH net-next v10] l2tp: fix double dst_release() on sk_dst_cache race"
-from June changes the same function. It is not in the tree I used, and as far
-as I can see it still transmits with the lock held.
+This commit reworks the TX queue stop/wake handshake between
+sis190_start_xmit() and sis190_tx_interrupt(). It replaces the pre-reclaim
+queue_stopped snapshot with a check of the queue state and ring space after
+tp->dirty_tx is published. It also upgrades the barriers on both sides to
+full barriers.
 
-Ten parallel pings on two CPUs, over IPv4, IPv6 and up to three nested L2TP
-tunnels, show no loss with this patch.
+Link: https://lore.kernel.org/netdev/179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn/
+Link: https://lore.kernel.org/netdev/179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn/
 
- net/l2tp/l2tp_core.c | 133 +++++++++++++++++++++++++++++++++++--------
- 1 file changed, 109 insertions(+), 24 deletions(-)
+> 2. Missing store-load ordering on both sides:
 
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index aec84c8893b..fdf5e6381ac 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -1214,19 +1214,92 @@ static int l2tp_build_l2tpv3_header(struct l2tp_session *session, void *buf,
- 	return bufp - optr;
- }
- 
--/* Queue the packet to IP for output: tunnel socket lock must be held */
--static int l2tp_xmit_queue(struct l2tp_tunnel *tunnel, struct sk_buff *skb, struct flowi *fl)
-+#if IS_ENABLED(CONFIG_IPV6)
-+static int l2tp_route_v6(struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6)
-+{
-+	struct ipv6_pinfo *np = inet6_sk(sk);
-+	struct inet_sock *inet = inet_sk(sk);
-+	struct in6_addr *final_p, final;
-+	struct dst_entry *dst;
-+
-+	memset(fl6, 0, sizeof(*fl6));
-+	fl6->flowi6_proto = sk->sk_protocol;
-+	fl6->daddr = sk->sk_v6_daddr;
-+	fl6->saddr = np->saddr;
-+	fl6->flowlabel = np->flow_label;
-+	fl6->flowi6_oif = sk->sk_bound_dev_if;
-+	fl6->flowi6_mark = READ_ONCE(sk->sk_mark);
-+	fl6->fl6_sport = inet->inet_sport;
-+	fl6->fl6_dport = inet->inet_dport;
-+	fl6->flowi6_uid = sk_uid(sk);
-+	security_sk_classify_flow(sk, flowi6_to_flowi_common(fl6));
-+
-+	dst = __sk_dst_check(sk, np->dst_cookie);
-+	if (!dst) {
-+		final_p = fl6_update_dst(fl6, rcu_dereference(np->opt), &final);
-+		dst = ip6_dst_lookup_flow(sock_net(sk), sk, fl6, final_p);
-+		if (IS_ERR(dst))
-+			return PTR_ERR(dst);
-+		ip6_dst_store(sk, dst, false, false);
-+		/* Restore final destination back after routing done */
-+		fl6->daddr = sk->sk_v6_daddr;
-+	}
-+	skb_dst_set_noref(skb, dst);
-+
-+	return 0;
-+}
-+#endif
-+
-+static int l2tp_route_v4(struct sock *sk, struct sk_buff *skb, struct flowi4 *fl4)
-+{
-+	struct rtable *rt;
-+
-+	inet_sk_init_flowi4(inet_sk(sk), fl4);
-+
-+	rt = dst_rtable(__sk_dst_check(sk, 0));
-+	if (!rt) {
-+		rt = ip_route_output_flow(sock_net(sk), fl4, sk);
-+		if (IS_ERR(rt))
-+			return PTR_ERR(rt);
-+		sk_setup_caps(sk, &rt->dst);
-+	}
-+	skb_dst_set_noref(skb, &rt->dst);
-+
-+	return 0;
-+}
-+
-+/* Route the packet to the tunnel peer. The tunnel socket lock must be held, it
-+ * protects the cached route. The caller must stay in the same RCU read-side
-+ * critical section until the packet is sent.
-+ */
-+static int l2tp_route(struct sock *sk, struct sk_buff *skb, struct flowi *fl)
-+{
-+	skb_dst_drop(skb);
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (l2tp_sk_is_v6(sk))
-+		return l2tp_route_v6(sk, skb, &fl->u.ip6);
-+#endif
-+	return l2tp_route_v4(sk, skb, &fl->u.ip4);
-+}
-+
-+/* Pass a routed packet to IP for output. The tunnel socket lock must not be
-+ * held: the route can lead to another l2tp device, even one of the same tunnel.
-+ */
-+static int l2tp_xmit_queue(struct sock *sk, struct sk_buff *skb, struct flowi *fl)
- {
- 	int err;
- 
- 	skb->ignore_df = 1;
--	skb_dst_drop(skb);
-+	dev_xmit_recursion_inc();
- #if IS_ENABLED(CONFIG_IPV6)
--	if (l2tp_sk_is_v6(tunnel->sock))
--		err = inet6_csk_xmit(tunnel->sock, skb, NULL);
-+	if (l2tp_sk_is_v6(sk))
-+		err = ip6_xmit(sk, skb, &fl->u.ip6, READ_ONCE(sk->sk_mark),
-+			       rcu_dereference(inet6_sk(sk)->opt),
-+			       inet6_sk(sk)->tclass, READ_ONCE(sk->sk_priority));
- 	else
- #endif
--		err = ip_queue_xmit(tunnel->sock, skb, fl);
-+		err = ip_queue_xmit(sk, skb, fl);
-+	dev_xmit_recursion_dec();
- 
- 	return err >= 0 ? NET_XMIT_SUCCESS : NET_XMIT_DROP;
- }
-@@ -1239,9 +1312,18 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
- 	struct sock *sk = tunnel->sock;
- 	u16 hdr_len = session->hdr_len;
- 	int headroom, uhlen, udp_len;
--	int ret = NET_XMIT_SUCCESS;
- 	struct inet_sock *inet;
- 	struct udphdr *uh;
-+	struct flowi fl;
-+	int ret;
-+
-+	/* Each nested tunnel uses more of the kernel stack */
-+	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
-+		net_crit_ratelimited("%s: dead loop on tunnel, fix it urgently!\n",
-+				     tunnel->name);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-+		return NET_XMIT_DROP;
-+	}
- 
- 	if (tunnel->version == L2TP_HDR_VER_2 && !send_seq)
- 		hdr_len -= 4;
-@@ -1268,6 +1350,8 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
- 
- 	nf_reset_ct(skb);
- 
-+	rcu_read_lock();
-+
- 	/* L2TP uses its own lockdep subclass to avoid lockdep splats caused by
- 	 * nested socket calls on the same lockdep socket class. This can
- 	 * happen when data from a user socket is routed over l2tp, which uses
-@@ -1275,20 +1359,14 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
- 	 */
- 	spin_lock_nested(&sk->sk_lock.slock, L2TP_DEPTH_NESTING);
- 
--	if (sock_owned_by_user(sk)) {
--		kfree_skb(skb);
--		ret = NET_XMIT_DROP;
--		goto out_unlock;
--	}
-+	if (sock_owned_by_user(sk))
-+		goto drop_unlock;
- 
- 	/* The user-space may change the connection status for the user-space
- 	 * provided socket at run time: we must check it under the socket lock
- 	 */
--	if (tunnel->fd >= 0 && sk->sk_state != TCP_ESTABLISHED) {
--		kfree_skb(skb);
--		ret = NET_XMIT_DROP;
--		goto out_unlock;
--	}
-+	if (tunnel->fd >= 0 && sk->sk_state != TCP_ESTABLISHED)
-+		goto drop_unlock;
- 
- 	/* Report transmitted length before we add encap header, which keeps
- 	 * statistics consistent for both UDP and IP encap tx/rx paths.
-@@ -1305,11 +1383,8 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
- 		uh->source = inet->inet_sport;
- 		uh->dest = inet->inet_dport;
- 		udp_len = uhlen + hdr_len + data_len;
--		if (udp_len > U16_MAX) {
--			kfree_skb(skb);
--			ret = NET_XMIT_DROP;
--			goto out_unlock;
--		}
-+		if (udp_len > U16_MAX)
-+			goto drop_unlock;
- 		udp_set_len_short(uh, udp_len);
- 
- 		/* Calculate UDP checksum if configured to do so */
-@@ -1328,12 +1403,22 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
- 		break;
- 	}
- 
--	ret = l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
-+	if (l2tp_route(sk, skb, &fl))
-+		goto drop_unlock;
- 
--out_unlock:
- 	spin_unlock(&sk->sk_lock.slock);
- 
-+	ret = l2tp_xmit_queue(sk, skb, &fl);
-+	rcu_read_unlock();
-+
- 	return ret;
-+
-+drop_unlock:
-+	spin_unlock(&sk->sk_lock.slock);
-+	rcu_read_unlock();
-+	kfree_skb(skb);
-+
-+	return NET_XMIT_DROP;
- }
- 
- /* If caller requires the skb to have a ppp header, the header must be
+[ ... ]
+
+>    (arm64, powerpc, riscv). On the completion side, smp_wmb() after
+>    publishing tp->dirty_tx does not order that store before checking
+>    netif_queue_stopped(dev).
+
+[Severity: Low]
+This isn't a runtime problem, but is this description of the completion side
+accurate? Before this patch, sis190_tx_interrupt() in
+drivers/net/ethernet/sis/sis190.c never called netif_queue_stopped(). It only
+tested the local snapshot:
+
+	tp->dirty_tx = dirty_tx;
+	smp_wmb();
+	if (queue_stopped)
+		netif_wake_queue(dev);
+
+When queue_stopped was true, the first access to the XOFF bit was the
+test_and_clear_bit() in netif_tx_wake_queue(), which is already fully
+ordered. When it was false, XOFF was not examined at all, so that failure is
+entirely the stale snapshot described in item 1.
+
+Could the message say that smp_mb() is needed because of the newly added
+netif_queue_stopped() check, and that the only store-load hole that existed
+before was in sis190_start_xmit()?
+
+> diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
+> index ed5276d492b97..6fcc48f187dc4 100644
+> --- a/drivers/net/ethernet/sis/sis190.c
+> +++ b/drivers/net/ethernet/sis/sis190.c
+> @@ -688,15 +688,9 @@ static void sis190_tx_interrupt(struct net_device *dev,
+>  {
+>  	struct net_device_stats *stats = &dev->stats;
+>  	u32 pending, dirty_tx = tp->dirty_tx;
+> -	/*
+> -	 * It would not be needed if queueing was allowed to be enabled
+> -	 * again too early (hint: think preempt and unclocked smp systems).
+> -	 */
+> -	unsigned int queue_stopped;
+>  
+>  	smp_rmb();
+>  	pending = tp->cur_tx - dirty_tx;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but are cur_tx and dirty_tx
+published with enough ordering against the descriptors and skb slots they
+cover?
+
+In sis190_start_xmit() the barrier comes after the increment, so nothing
+orders the OWNbit store before the new cur_tx:
+
+	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
+	...
+	tp->cur_tx++;
+
+	smp_wmb();
+
+In sis190_tx_interrupt() there is no read barrier between the cur_tx load
+here and the later load of txd->status in the loop.
+
+If a handler is running for an earlier completion on a weakly ordered CPU,
+can it see the new cur_tx together with the old zeroed status? It would then
+treat a just-queued frame as completed, and unmap and free its skb while the
+device is about to read it.
+
+In the other direction, tp->dirty_tx is stored with no barrier after the
+descriptor and tp->Tx_skbuff[entry] are cleared. Can those late clearing
+stores overwrite a slot that sis190_start_xmit() has already reused?
+
+The barriers changed by this patch cover only the stop/wake handshake.
+
+> -	queue_stopped = (pending == NUM_TX_DESC);
+>  
+>  	for (; pending; pending--, dirty_tx++) {
+>  		unsigned int entry = dirty_tx % NUM_TX_DESC;
+
+[Severity: Critical]
+This is a pre-existing issue, but can this reclaim loop race with
+sis190_tx_timeout() on another CPU and free the same skb twice?
+
+sis190_tx_timeout() in drivers/net/ethernet/sis/sis190.c relies on tp->lock
+to keep the handler out:
+
+	/* Stop a shared interrupt from scavenging while we are. */
+	spin_lock_irq(&tp->lock);
+	sis190_tx_clear(tp);
+	spin_unlock_irq(&tp->lock);
+
+Neither sis190_irq() nor sis190_tx_interrupt() takes tp->lock, and the
+timeout path never waits for a handler that is already running.
+
+If a TX timeout coincides with completion handling, both CPUs can load the
+same tp->Tx_skbuff[i] before either one clears it. Both would then unmap and
+free that skb.
+
+If sis190_tx_clear() gets there first, the handler can instead see the zeroed
+status as a completion and dereference a NULL skb at:
+
+	stats->tx_bytes += skb->len;
+
+[Severity: High]
+This is also a pre-existing issue, but does sis190_tx_timeout() tear down the
+TX ring before the chip and the interrupt handler are quiesced? This overlaps
+with the tp->lock question above, but the DMA and stale index parts look
+separate.
+
+The timeout path clears CmdTxEnb and IntrMask with posted writes, then calls
+sis190_tx_clear(). The soft reset only happens afterwards, in
+sis190_hw_start(). The writes are not unconditionally flushed, and there is no
+wait for the Tx engine to stop.
+
+Can the chip still be reading buffers while sis190_tx_clear() unmaps and
+frees them?
+
+For the index, suppose a handler on another CPU is in this loop with a local
+dirty_tx of 70:
+
+sis190_tx_timeout()
+  sis190_tx_clear()
+    tp->cur_tx = tp->dirty_tx = 0;
+
+sis190_tx_interrupt()
+  tp->dirty_tx = dirty_tx;	/* stores 70 */
+
+On a later TX interrupt, would pending = tp->cur_tx - dirty_tx underflow, so
+that the loop walks into an empty slot and dereferences a NULL skb?
+
+sis190_down() has the ordering that seems to be needed: sis190_asic_down(),
+then synchronize_irq(), then sis190_tx_clear(). Since ndo_tx_timeout runs in
+timer context, where synchronize_irq() may not be usable, would the reset need
+to move to a work item?
+
+> @@ -722,8 +716,10 @@ static void sis190_tx_interrupt(struct net_device *dev,
+>  
+>  	if (tp->dirty_tx != dirty_tx) {
+>  		tp->dirty_tx = dirty_tx;
+
+[Severity: Low]
+Should the other lockless accesses to tp->cur_tx and tp->dirty_tx be marked
+as well? The patch adds READ_ONCE(tp->cur_tx) below, but these stay plain:
+
+sis190_tx_interrupt():
+	pending = tp->cur_tx - dirty_tx;
+	tp->dirty_tx = dirty_tx;
+
+sis190_start_xmit():
+	tp->cur_tx++;
+	dirty_tx = tp->dirty_tx;
+	if (dirty_tx != tp->dirty_tx)
+
+These are data races under the LKMM and can be reported by KCSAN. The herd7
+result in the commit message applies here only if the accesses in the litmus
+test match the source.
+
+The re-check in sis190_start_xmit() also depends on the compiler emitting a
+second load of tp->dirty_tx. On x86, __smp_mb__after_atomic() is an empty
+statement, so that now relies on the memory clobber in set_bit().
+
+Documentation/networking/driver.rst shows WRITE_ONCE() and READ_ONCE() for
+ring indexes. Could the same be used here?
+
+> -		smp_wmb();
+> -		if (queue_stopped)
+> +		/* Pairs with smp_mb__after_atomic() in sis190_start_xmit(). */
+> +		smp_mb();
+> +		if (netif_queue_stopped(dev) &&
+> +		    (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC)
+>  			netif_wake_queue(dev);
+
+[Severity: High]
+Can this still wake a completely full ring? The commit message says the check
+"preserves the guard against waking a ring that was concurrently refilled",
+but the two tests are not atomic with netif_wake_queue().
+
+With NUM_TX_DESC = 64, dirty_tx = D and cur_tx = D+63:
+
+CPU1 sis190_start_xmit()
+  cur_tx = D+64, reads dirty_tx = D, stops the queue
+
+CPU0 sis190_tx_interrupt()
+  publishes dirty_tx = D+1
+  sees the queue stopped, 63 < 64, decides to wake
+
+CPU1 sis190_start_xmit()
+  re-reads dirty_tx = D+1, wakes the queue itself
+  next xmit: cur_tx = D+65, ring full again, stops the queue
+
+CPU0 sis190_tx_interrupt()
+  netif_wake_queue() clears the newer stop
+
+sis190_start_xmit() has no index-based ring-full check on entry and relies
+only on OWNbit. If the oldest descriptor still has OWNbit set, the next xmit
+hits "BUG! Tx Ring full when queue awake!".
+
+If the chip has completed that descriptor but it has not been reclaimed yet,
+doesn't the next xmit overwrite tp->Tx_skbuff[entry], leaking the old skb and
+its DMA mapping?
+
+In that case cur_tx - dirty_tx becomes 65, and the equality test in
+sis190_start_xmit() no longer stops the queue:
+
+	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+
+Reclaim can then visit the same slot twice and dereference a NULL skb at
+skb->len on the second visit.
+
+include/net/netdev_queues.h notes that this style of lockless wake does not
+prevent false wake ups, and that drivers should check for ring full at the
+start of the xmit handler. Would a cur_tx - dirty_tx >= NUM_TX_DESC check,
+with stop and re-check, at the top of sis190_start_xmit() close this?
+
+>  	}
+>  }
+> @@ -1242,7 +1238,8 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+>  	dirty_tx = tp->dirty_tx;
+>  	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+>  		netif_stop_queue(dev);
+> -		smp_rmb();
+> +		/* Pairs with smp_mb() in sis190_tx_interrupt(). */
+> +		smp_mb__after_atomic();
+>  		if (dirty_tx != tp->dirty_tx)
+>  			netif_wake_queue(dev);
+
+[Severity: High]
+Does the other netif_stop_queue() call in sis190_start_xmit() need the same
+treatment? The OWNbit branch at the top of the function stops the queue with
+no barrier and no re-check:
+
+	if (unlikely(le32_to_cpu(desc->status) & OWNbit)) {
+		netif_stop_queue(dev);
+		netif_err(tp, tx_err, dev,
+			  "BUG! Tx Ring full when queue awake!\n");
+		return NETDEV_TX_BUSY;
+	}
+
+This branch needs an awake queue on a full ring, which the wake race described
+above can still produce. If the ring then drains completely between the OWNbit
+read and the stop:
+
+sis190_start_xmit()
+  reads desc->status, OWNbit set
+
+sis190_tx_interrupt()
+  reclaims all outstanding descriptors
+  netif_queue_stopped(dev) is false, no wake
+
+sis190_start_xmit()
+  netif_stop_queue(dev)
+  return NETDEV_TX_BUSY
+
+The ring is now empty, so no further TX completion will arrive to wake the
+queue. Wouldn't it stay stopped until dev_watchdog() calls
+sis190_tx_timeout(), which is the failure this patch sets out to fix?
+
+Could this branch use the same stop, full barrier, re-check and wake sequence
+as the ring-full path here?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but on half-duplex links, does
+sis190_start_xmit() modify the descriptor after the chip already owns it?
+
+	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
+	if (tp->negotiated_lpa & (LPA_1000HALF | LPA_100HALF | LPA_10HALF)) {
+		/* Half Duplex */
+		desc->status |= cpu_to_le32(COLEN | CRSEN | BKFEN);
+		if (tp->negotiated_lpa & (LPA_1000HALF | LPA_1000FULL))
+			desc->status |= cpu_to_le32(EXTEN | BSTEN); /* gigabit HD */
+	}
+
+If the Tx engine is already working through earlier descriptors, it could
+fetch this one without COLEN, CRSEN and BKFEN.
+
+If the chip also writes back completion status between the load and store of
+one of these updates, the store would put OWNbit back on a finished
+descriptor. sis190_tx_interrupt() would then stop at that entry until the
+watchdog resets the device.
+
+Could the full status value be built in a local variable and written once
+after the wmb()?
+
+[Severity: Critical]
+This is a pre-existing issue, but can phy_task run after the net_device has
+been freed? sis190_remove_one() in drivers/net/ethernet/sis/sis190.c cancels
+the work before unregistering the device:
+
+	sis190_mii_remove(dev);
+	cancel_work_sync(&tp->phy_task);
+	unregister_netdev(dev);
+	sis190_release_board(pdev);
+
+If the interface is up when the device is removed, both sis190_phy_timer()
+and the LinkChange branch in sis190_irq() can call
+schedule_work(&tp->phy_task) after the cancel. sis190_down() and
+sis190_close() stop the timer and the interrupt later, but nothing cancels or
+flushes the work again.
+
+sis190_release_board() then calls iounmap() and free_netdev(). A phy_task that
+is still pending, or blocked in rtnl_lock(), would be using freed memory,
+including the work_struct itself.
+
+Should cancel_work_sync() move to after unregister_netdev() and before
+sis190_release_board()?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but are the list_add() arguments
+swapped in sis190_mii_probe() in drivers/net/ethernet/sis/sis190.c?
+
+	list_add(&tp->first_phy, &phy->list);
+
+The prototype is list_add(new, head), so this inserts the list head into the
+new entry's list. When more than one PHY address responds, only the last
+sis190_phy stays reachable from tp->first_phy.
+
+Doesn't that leak the earlier sis190_phy allocations, since sis190_free_phy()
+walks from first_phy? sis190_default_phy() walks the same list, so it would
+only consider the last PHY when choosing a transceiver.
+
+Should this be list_add(&phy->list, &tp->first_phy), or list_add_tail() with
+the same argument order?
+
+>  	}
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179810094455.2581819.8787085895799823873%40otcaix.iscas.ac.cn
