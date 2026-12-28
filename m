@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436328;
-	b=JDABO83ehK9xZM93QmNtdhJ8nFyPTULZ5pJiwaEg4QnabKAsLYMsWrnz6nx0+OnvmUnk
-	 /XE2SrGPlT61aTafI+cUX4WcgSlG4Pfifu+rCi4ZgTC+Jcs8xElVJOEO45XCB1ob5PP/J
-	 aHcgIB/eAv1rC93RmZQREfpWHARSi/h9mABP+6fENTkRo9f6JgN77tEDg0iu8KsxFhf5G
-	 KMlWzNLbd1/ZRkAtzQoKvvIv/MuCoyavslEfJJ0u+6A9ByKVvYdnqJN2uxQ3dWwqUTvOd
-	 gQzql9gY4isqOAOASigRXHjeqxaHGmF7Pav4oS0cHdE0729Yow8dGLdRmVaQ6Rq74dQ==
+	t=1798436442;
+	b=jT6hzCEVqpBcq5n5HHEwbWDEF50+GOdtBa4+x8W7EOY0pEEIZPcBuSs+uI30MQq/AEXl
+	 B/xhd4pJ0Vl5EkHCaPKavJT1Atfv686UpbKQwKWvgc7DXD09qobS2UupGrk1aVo5xUD9J
+	 lMk49lHoOvwEC7FEwXBbKn79s1qyleYBK9NyaEauXWu0w8URNMIsBH43yDAoFMzGlWbf8
+	 uy/s1sbG9RhpZlKv379FINrNZgM3MKoigxNNQ7c/JX+bv4XwkdU6FPdEQjZRvEFHx3Z+L
+	 JEEXo9qMEaic5z+LsYX4+gWasnGOEtC4YhoDmnG/DgwydBBqjPnZ1557478oLh/P0bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436328;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis;
-	bh=y3259ie3Mnrg8EtBWHjZaByReJw1MTmWuaunaZiEolw=;
-	b=bh0jlo3wnyuWOt/TPs7QaTZTYyfTxKxlww9nrx83pNsZp8LTqoPb2+bszeypSsGlYxtG
-	 BqhxK2UQ+Bqi1cmfhSbz2IfbCAzKWMuiw6SNl+yM/Zv1NOByCyW/4NsDW0gDTsABqhUCR
-	 ZOglJjlxzluTYSUFXUih99g4mA/tl3tplYcCisHanKqS7HVrbMNQl9X2FSKnzDGgNgD2D
-	 /op5QJBT1bCbdm19RMK3QRdRJyuTRmlDELlJxltOpO/qfdasiwZWBL+F/Lzl9uJ0TA+LU
-	 5EM2VJcjTIxEhbIeq7pldrCc0S4Ut/WFv4OJmkb5xQ7yz2BBx1yYUrLs18mMozKhlTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436442;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PjShPNPhEQqCYmo1D2QP6xvd85obts8LnFvMu7E32M0=;
+	b=z8LBjgWnAib+TPwFleACQUm9iVsH3pzF9oNGqwQBjKXYfE6hZ9QSshuJVo+Mg4kr9Jjs
+	 X76AE1kzPQDnz5A4AUp/phdo+/bAh3bpZWjkexW3xGSJAMfg56OUuraTJTUH0bPdrUZHd
+	 6KfVcwnYzUWYfooeHOw2nqb4caxYH+CbXiIwnprxpOHIfDuzqOzQnkXVTvmire3k8wOG4
+	 jIU/2h22kVNzFMZyQ8OYGGH7IPxOOQ6Fd545ojKcGc7dRCF//YnavUjLl9CMpwYwcqVto
+	 HKHx2FQWp2ZSSA0MQ5Z8lFGFRCoI85UbjBP4VaPB8FUNqx9TGpd3ZA4cidwt8fsek2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=GYUQ4pmi;
-	arc=none smtp.remote-ip=205.220.177.32
-Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7675C606A691;
-	Mon, 28 Dec 2026 05:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7675C606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="VsiidH/p";
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A463F606A31F;
+	Mon, 28 Dec 2026 05:40:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A463F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=GYUQ4pmi
-Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS1dLqv1826618;
-	Mon, 28 Dec 2026 05:38:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=corp-2026-11-19; bh=y3259ie3Mnrg8EtBWHjZaByReJw1M
-	TmWuaunaZiEolw=; b=GYUQ4pmimE4Wap16YYOMBaDogty1SpXNuQbJJucgoPiww
-	WfmZ8p5Jza/cNoNFu3AAf6GYMoTNSVcZYhN+s6PRCkqfWrAU/5RIHDr3+CVaB2gp
-	nLndlmR2uFz84orO+KM8ru2b8r60YoAXzmVGdguVXiuPe9WmKzU2Iew11roJzDCi
-	aZpp5pYdbAkXNG3OymSQwYkVzeZsYmtx5ezPBPS8xPViLL/nxZKLGu+1lXOpLlx3
-	O8FTQU+1ZceYGOCQ3ebH6N0vgVv50MCQ0FWca1WIDvC4a+vAhizAen/H5sdLsPAJ
-	HQ7JTnftPyedfsINZXVGyVN4BdAIKjudkxW2a670g==
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt5mbh6uh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 28 Dec 2026 05:38:30 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS58rLU2659764;
-	Mon, 28 Dec 2026 05:38:29 GMT
-Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4juhc2gfcu-1;
-	Mon, 28 Dec 2026 05:38:29 +0000 (GMT)
-From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        shuah@kernel.org, jiri@resnulli.us, petrm@nvidia.com,
-        netdev@vger.kernel.org, virtualization@lists.linux.dev,
-        linux-kselftest@vger.kernel.org
-Cc: harshit.m.mogalapalli@oracle.com
-Subject: [PATCH v2 net] selftests: virtio_net: fail on MAC assignment type read errors
-Date: Sun, 27 Dec 2026 21:38:28 -0800
-Message-ID: <20261228053828.1970602-1-harshit.m.mogalapalli@oracle.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VsiidH/p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=PjShPNPhEQqCYmo1D2QP6
+	xvd85obts8LnFvMu7E32M0=; b=VsiidH/p3EjOSmrYID5aW+JaLQXF9yy0cV967
+	+3SClY7MmgC7m4ujzUsAOxRDTqU+lyfDOqHP1ZncL2YLpFkvJkd+moMztgpowEAt
+	45wG6fWwqik4iHGykshDUJpy9VfQpc2rjj86YnxC3lbsjr9hlBMIFp1FYd6NKFUg
+	hydRKo=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgBnFh5P9jFr9PbGAA--.28633S2;
+	Mon, 28 Dec 2026 13:40:31 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.61.8])
+	by mtasvr (Coremail) with SMTP id _____wAXDl1N9jFrGcUnAQ--.44637S2;
+	Mon, 28 Dec 2026 13:40:30 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] mlxsw: core_linecards: avoid deadlock cancelling
+ status timeout work
+Date: Mon, 28 Dec 2026 13:40:24 +0800
+Message-ID: <179843642454.7781.11989316987822387281@whu.edu.cn>
+In-Reply-To: <20261225113548.GA2952904@shredder>
+References: <179789223514.243262.1642745619989457677@whu.edu.cn>
+ <20261225113548.GA2952904@shredder>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,82 +69,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- lowpriorityscore=0 adultscore=0 bulkscore=0 mlxlogscore=999 phishscore=0
- spamscore=0 malwarescore=0 mlxscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612280020
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX9HDZKPiaorJI
- okjsbWcD2QbTfstHVH5Zlm7aAcIswv07LthWmcVgxkBOGxdjYR4Yariv2ON+I1rCZtKmAf94JmS
- KFAnC3Gx5I0266hilEHRLay3pcfuHkT/xfPc7WV0YEtnZ8r/quDDOmGt6sg/EwM32l5sEXIZbNA
- POtnCHzbY5RhcaKfj2kMije9Kdgy0EsL8A1Zx/KVTbSoeGjRDe5MA/giAFUHUxT5jiTh/AdW+fK
- o56hCk2153gmcHQchNN0if5ptlr7bc3ACgP/88+8xFhUlZ7Zt5a/h2/xhEbnL6vd8QkxZFpILlE
- Tj4u3vbDezhMz9wYp8Zrt2nAIdhn8IgIs7d40hXCM+HGLrfeLojTYu+QBpBrknDnpib7iHI0ol8
- b1L85T/OV8D6Uv4SNHRpMaiuR8rzcXkyQcXwDCB9RzpUmc0BVfMvBmSvicLtPQA/TMEilS2Bs2c
- uNmnVAg3Uo7y9naZOAg==
-X-Proofpoint-GUID: iFsYNUwtdoYs-lmqG_eHpluDoYOoEo4n
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX8ZSVCFNAK7tY
- GZVUi/rE+HSZLG2m4qdiI5GqNJxHrgjGZMmCXoNA00D7ZipgfOIt9N9+BfeSffn6a93olBlfFll
- zyKp081b+kGdbxQkS0DT0BBK6aeshos1dc1hSv4Dep1F+45DgGfV
-X-Proofpoint-ORIG-GUID: iFsYNUwtdoYs-lmqG_eHpluDoYOoEo4n
-X-Authority-Analysis: v=2.4 cv=W4itxhWk c=1 sm=1 tr=0 ts=6b31f5d6 cx=c_pps
- a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=BqU2WV_vvsyTyxaotp0D:22 a=c92rfblmAAAA:8 a=yPCof4ZbAAAA:8
- a=g6EY7Q6AccDlgkn_eXkA:9 a=GvGzcOZaWPEFPQC_NcjD:22
+X-CM-TRANSID:Bg4BCgBnFh5P9jFr9PbGAA--.28633S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxGF48Cr1kCr4ftFyUXw1DJrb_yoW5GFWfpF
+	y3JrW7t3yrXr1jvFW8ZrWUuFy5W3yxWa43XrZ7tF9xAFWDtFnxAr45ta4YgF4UJrs5Arna
+	q3WUZF9xAFWDA3JanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBFb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
+	kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07UnNVgUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcPCGsxL2YXFwAAsS
 
-When VIRTIO_NET_F_MAC is filtered out, virtio_net generates a random
-MAC address. The filtered check in f_mac_test() treats any nonzero
-exit status from grep as success, so a failure to read
-addr_assign_type passes the check.
+mlxsw_linecard_status_event_to_schedule() and
+mlxsw_linecard_status_event_done() call cancel_delayed_work_sync() on
+linecard->status_event_to_dw while holding linecard->lock (called from
+mlxsw_linecard_provision(), mlxsw_linecard_unprovision(), and
+mlxsw_linecard_status_process()).  Meanwhile,
+mlxsw_linecard_status_event_to_work() acquires linecard->lock, causing a
+deadlock if the timeout worker runs concurrently.
 
-Require a whole-line match for NET_ADDR_RANDOM (1) or NET_ADDR_SET
-(3) and use check_err() to fail on a mismatch or read error.
-Userspace can replace the random MAC between rebind and the check,
-as systemd-udevd can do with MACAddressPolicy=persistent.
+Use mutex_trylock(&linecard->lock) in
+mlxsw_linecard_status_event_to_work() and reschedule the delayed work if
+the lock is already held.  This allows an ongoing
+cancel_delayed_work_sync() under linecard->lock to complete without
+deadlocking, as cancel_delayed_work_sync() safely handles self-requeuing
+work items.
 
-In a two-interface QEMU guest, the test passes with the driver's
-random MAC and after a userspace MAC change. Temporarily removing
-the expected sysfs path fails the assignment check.
+Found by code inspection and compile-tested only (no mlxsw hardware
+available).
 
-Fixes: ccfaed04db5e ("selftests: virtio_net: add initial tests")
-Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Fixes: b217127e5e4e ("mlxsw: core_linecards: Add line card objects and implement provisioning")
+Suggested-by: Ido Schimmel <idosch@nvidia.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
-Changes from v1 to v2:
-- Accept NET_ADDR_SET (3) alongside NET_ADDR_RANDOM (1). Sashiko
-  pointed out that systemd-udevd can replace the random MAC before
-  the test reads addr_assign_type when MACAddressPolicy=persistent.
+Hi Ido,
 
-Sashiko review:
-https://sashiko.dev/#/patchset/20261226200121.1605345-1-harshit.m.mogalapalli@oracle.com?part=1
----
- .../selftests/drivers/net/virtio_net/basic_features.sh   | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Thank you for the review and the much simpler fix!  Updated to use
+mutex_trylock() with rescheduling as suggested.
 
-diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-index 31e3dc7096d9..264f6e1770d1 100755
---- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-+++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-@@ -72,10 +72,11 @@ f_mac_test()
- 	virtio_filter_feature_add $h2 $VIRTIO_NET_F_MAC
- 	setup_prepare
+Changes in v2:
+- Switch to mutex_trylock(&linecard->lock) + mlxsw_core_schedule_dw()
+  in mlxsw_linecard_status_event_to_work() instead of adding a pending
+  flag and using asynchronous cancel_delayed_work() (per Ido Schimmel).
+- Add the 'net' target tree prefix and testing note.
+
+ drivers/net/ethernet/mellanox/mlxsw/core_linecards.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c b/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
+index f801f04ca..a6ef0aca6 100644
+--- a/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
++++ b/drivers/net/ethernet/mellanox/mlxsw/core_linecards.c
+@@ -813,7 +813,10 @@ static void mlxsw_linecard_status_event_to_work(struct work_struct *work)
+ 		container_of(work, struct mlxsw_linecard,
+ 			     status_event_to_dw.work);
  
--	grep -q 0 /sys/class/net/$h1/addr_assign_type
--	check_fail $? "Permanent address assign type for $h1 is set when F_MAC feature is filtered"
--	grep -q 0 /sys/class/net/$h2/addr_assign_type
--	check_fail $? "Permanent address assign type for $h2 is set when F_MAC feature is filtered"
-+	# Userspace may replace the random MAC after the device is rebound.
-+	grep -Eqx '1|3' /sys/class/net/$h1/addr_assign_type
-+	check_err $? "Expected a random or userspace-set MAC address on $h1 after filtering F_MAC"
-+	grep -Eqx '1|3' /sys/class/net/$h2/addr_assign_type
-+	check_err $? "Expected a random or userspace-set MAC address on $h2 after filtering F_MAC"
- 
- 	ping_do $h1 $H2_IPV4
- 	check_err $? "Ping failed"
+-	mutex_lock(&linecard->lock);
++	if (!mutex_trylock(&linecard->lock)) {
++		mlxsw_core_schedule_dw(&linecard->status_event_to_dw, 1);
++		return;
++	}
+ 	dev_err(linecard->linecards->bus_info->dev, "linecard %u: Timeout reached waiting on %s status event",
+ 		linecard->slot_index,
+ 		mlxsw_linecard_status_event_type_name[linecard->status_event_type_to]);
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.55.0
+2.43.0
 
