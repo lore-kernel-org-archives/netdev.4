@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471930;
-	b=kBnWjiFR/1eKkY0FeahZWuRX1cZQN6LHrTQWZdlOwGKptjabbqfvGsx165kJGhz/IN4j
-	 1nPiOXUJVUyC3s8NrskAkZyLSPxwlGwDh7mg1xJNAkYHy0kkXRtddWQ7N1BztKpacSJu9
-	 Camax9Z0IvK5luxRyQZv92DgupT9eb5gqTzcaJDBzNjO0571HscknW+8kE74DsJx3UqXX
-	 WgN6zAypyQLsTrI/d0a1vEzqpqq4j228PbsNEBpBn5/d5BzAp1OSTuGkIAx2g7kXai8bR
-	 sxr3PFf/PECeEe3sO6LaRRFhX5F+ubJjaXMVSrI08TB7hnrs8OyHgkKJO4ROK0suwDg==
+	t=1798472400;
+	b=eMAwG5GyuqSspJhHTpawypMXU31A2RfaztA6zspCwkBNA2Szlj5A1WorIPk9S2oBDlur
+	 RvI8mSWXiLETKW7CaoXU6dQpeF/9jKqCcsZQ+J4zvEK6Lf737mSrI72zjjAelbrQ65cYJ
+	 UxhmWZxyTTFikzAC0A81uaIGnyGcA5nHOSPXYoZHbfK8Au33DtkLqBBO0efD9wy08fmsd
+	 OeWmUTNu/4pAJUotqZj+5JZ61cazs0qEt5Hm2Dxzu+CJw3RA/sbHtUZHgvZWGBLHKqJzc
+	 QjERtl9bzSqbEzSJL17X4izAR16kZ+gEBU1bR1Z7W2DQINgPbClMA32MBRbGVVDdi1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471930;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=/SYHw4Uvwf98Xpq3Lfvy7P+D4i39PrNUz7JHqQNB2iI=;
-	b=gFo5Motb+E5JtvfbezrbBnCv7Mn/uQxvMeXHs9ZubhcNkYRL+ESsRZaiRfOE3CEvNGt9
-	 hVXSX6ETcf6DK7hOHRrIGWEHgn3LWIFE7iHD6+F6XJgJDxY+MRllzNVJvjPQXe0CKzNDX
-	 byjT0Gnmr4K6SBo3zwADPgclg1cNXdVw5tQmNEF4VGh9BMv9y2X1FJOQo5vRIVx5aAD5n
-	 QlpV/kz9hJfco6oWuPdcrFrmp/Fvuei5x9X0INptaOZF5u2W33zOvNjGKqbe7cczOYKNZ
-	 BFz9k10+1PicBdG7xx0dTfu2McB1VQsamQ7uIeyMDzVd+sbXdRF7B1PtOQ/SnFfCUKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798472400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dRA79H9kNJ9C8Sr6JFmTY0xO/7xSgefCn5otsYkcPKE=;
+	b=TCrQUnEv2vOG06dl15nr88HiSPev3XRNhEgGUEloMfk4HyXfJr6L7erjKxJiDM6i247s
+	 X1gcrh4+YBDyPHRi+HyAFLgr89twHoCGE7US2H367XJzALavhIKVBAJI03SfXh+4neaut
+	 +rtSD7FzM+eq4JDxGiFPHkEMnDdSyuHW3rMAWVh2GLmZVc9JKT26AvSL6fVTUNMt9C4ru
+	 DgBn+LmnfnJLrBsEjffoWQojkHm89O/anVY8IJ+mXJ2mlbCGqPUXlLg6w2yriG7tT1jRs
+	 IGFv/cdij47rGlK3JitEj2IW2yIT/F7cZduR67uaJQ2ODoLwYPizA7YwKTtnoAELm/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oCiE5qj9;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0H6Lsk2E;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C5606A31F;
-	Mon, 28 Dec 2026 15:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4C5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2569606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 15:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2569606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oCiE5qj9
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jygLQ4R97znq;
-	Mon, 28 Dec 2026 16:31:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798471918;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/SYHw4Uvwf98Xpq3Lfvy7P+D4i39PrNUz7JHqQNB2iI=;
-	b=oCiE5qj9LxiqLYrQmM6pC8ed3cYD95SWL+vWFyCRfg30ehoIVD9LXrK8gSyIbuwIlcltzI
-	A+1z/pQvuErdbDe7h3NLjOTduUwbEpe/X/8SI9jkMJ+5iUARu4WRf4fpAEISSRutfeeAVC
-	jtAseGxpdqO9pdFECpVgQQGXmAzzgOspmF2pYJVByTwXJeVpXRv4VJ2S6+nVC32Z6i0VZo
-	McJFTsjKOoHLu/v26KodAJu/h+nqxip1QmVzyze2FRwjyL1qUkqIcnSInmKO9U44ToDNew
-	yA65OQF0x9/kRu1XvMF75NOIvzORgN59wau89/V615VrwsOTeU9P+hgfyqtcxg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0H6Lsk2E
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so50310475e9.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 07:39:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798472398; x=1799077198; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dRA79H9kNJ9C8Sr6JFmTY0xO/7xSgefCn5otsYkcPKE=;
+        b=0H6Lsk2ExwdjjYT1JhoIHqcsy71btm3OtpOiWY2zbJijna66XFspxLj4x1726crYwd
+         JTHIfXBDvxPejp03WoWdTevtVyrQBzwgCKe20VG8oNNvdCdS5KMYX85wgO0RFbN+WSiS
+         TTEMsT10DTsNtVelLY0fEFRlVisToAMkrn/mDfoV36HoB22VWyGAAH1cTdAT1QyJqKPB
+         dyyfSgtPpdRZZ5/6Wjz94yYNJgfyWU9C8p3WdOmjLnuGs2L20yaRpxjE8s8ssBsBju5m
+         w1GtBsBwRpDORrBtKVEnyoIKUslSCspNb/k8CW110FtsRdyRaD0PpqvWWh5I3s0ERBkR
+         2uKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798472398; x=1799077198;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dRA79H9kNJ9C8Sr6JFmTY0xO/7xSgefCn5otsYkcPKE=;
+        b=dlvedAQ0IaQAG2eoDo1sFFDb2lS/yKMEFKU7iz5Xk/cmixIUFrIMltOhtMdfK6nzUQ
+         1n1H/Ng7wPKDCzX9rnyC/VWPBqjPSfCjBvneGho5REPUqTmLXVz6ablv6J3nBniPUDoP
+         oCXkl3BDRMMFeXjufi1mSwYyynt7k1GyBhHUFxOYoGjpPVX3FSlwwxqJzHnLHubE+F7x
+         mxpT0uOsNPnmj+I1977G5XRsyfeUzqhgvfzCLiLMpMdnRkAp6Rz27uirgiE1QfO8DMew
+         M3UVHsQzZmGY1eedxwhXQyMuhYJTVtn1FJHWebf8DE+P7S5TlFJsJVN1ofBBD/k+6K3a
+         708w==
+X-Gm-Message-State: AB4q+uFdk9ntBOUi6oxNfiBvV+PNxDSBA3Jvmp4oimfjGSoglBBm8gZ+
+	IIzTs1+aWvqMovWC/PUyl0QPfP3T0QnZjDjTz4yUbNt3orWOwNO4loOs4qvWnEQwHBI=
+X-Gm-Gg: AZFdTZc4DpAXv5uM5Y8gO//7E/HI2ufoJbhngbYtmxfz640oMewst8LeiBqFhGzyFfo
+	ZsE4bKcBiH78g7FpHYXTjcaOmgH5a0qmomeQaPnbDLvzwF3BVLC2fSgSPntCUvTesZzgJpdrqWA
+	Hcykq3ltTMtIJajxoBTAxv8u2Z8KYOVkcFlZgmyXQOx7Q1IKmFMmbnnVCwMPJsgvmQ3J7bmcFJw
+	QOdzq47nLEiIK8c8QXiX+UJgcozKTKXB3vdWoenDTJOyu/QNt9EaV1fGu6lhAyNJ7cKR/FLzr9a
+	3No9pzZ0cigm4dkR5ny5Y2GHHWnZjZZe/J/h7/IQO+ONYTNk1Ix9aCYEKMgt35bVislJ123lGUl
+	7NqQ8B2WhPqioo9ZhepzSbZAwgaMoWfQLLhClazuL4tBX+g+pluVDHzWNMC4MgDeGpftxi+2n/E
+	7+dPRebvSiCDarRbUJta3q31CD/rAx9Z88hOOlOYoxVfA+KOUhTe6Ncwse7BLhybjeghZVvpqMi
+	HgjPqM7ZIk24xJv2u88VhaFrEYTHwzzevAVgLAWYJPDTn0WTQ58O0tS6my6jJeGZ5wSkKLUoyl1
+	qNV9/xJM3auAsMtCd1z3TGN4I4hgUTMnu2PBPIRAXA9BOVmSZfJ9McjlCADQjyN70HedrG43tCL
+	XW7KdkZMYQhXRJh81Y0vxq0yIRsPCFlcqcH0xvc4JB4rLGcOrqzELr9A=
+X-Received: by 2002:a05:600c:45c3:b0:4bd:ab80:92f5 with SMTP id 5b1f17b1804b1-4bdcf8aa30bmr307363555e9.15.1798472397958;
+        Mon, 28 Dec 2026 07:39:57 -0800 (PST)
+Received: from kube-dc-bastion.. (static.47.218.99.88.clients.your-server.de. [88.99.218.47])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm709268025e9.11.2026.12.28.07.39.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:39:57 -0800 (PST)
+From: Bohdan Tsap <bohdaq@gmail.com>
+To: netdev@vger.kernel.org
+Cc: john.fastabend@gmail.com,
 	kuba@kernel.org,
+	sd@queasysnail.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
 	pabeni@redhat.com,
-	netdev@vger.kernel.org,
 	horms@kernel.org,
-	pablo@netfilter.org,
-	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Aaron Conole <aconole@redhat.com>,
-	Eelco Chaudron <echaudro@redhat.com>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Florian Westphal <fw@strlen.de>
-Subject: Re: [PATCH RFC net-next v2 3/5] net: leave a disabled UDP checksum alone under CHECKSUM_PARTIAL
-Date: Mon, 28 Dec 2026 16:31:47 +0100
-Message-ID: <20261228153148.708591-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
+	willemb@google.com,
+	dickson.wu@certik.com
+Subject: Re: [RFC net-next 1/2] tls: push pending open record on close
+Date: Mon, 28 Dec 2026 16:39:53 +0100
+Message-ID: <20261228153953.3448173-1-bohdaq@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261225184143.1976951-2-bohdaq@gmail.com>
+References: <20261225184143.1976951-2-bohdaq@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,71 +105,22 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jygLQ4R97znq
 
-On Mon, 28 Dec 2026 10:47:47 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> Several callers rewrite the UDP checksum under CHECKSUM_PARTIAL even
-> when the checksum field is zero, and turn the zero into CSUM_MANGLED_0:
->
-> 	if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-> 		inet_proto_csum_replace*(&uh->check, ...);
-> 		if (!uh->check)
-> 			uh->check = CSUM_MANGLED_0;
-> 	}
->
-> A zero UDP checksum means that the checksum is disabled
-> (udp_set_csum() with nocheck).  When such a packet is CHECKSUM_PARTIAL,
-> its offload target is the inner transport header and the outer field
-> stays zero.  0xffff is a valid checksum value, not
-> the "no checksum" marker, so the peer verifies a checksum that does not
-> match and drops the packet.  Before the previous patch the update
-> itself was skipped for a zero field and only the 0xffff remained; now
-> the delta is written into the field.
->
-> Keep the update for a zero field only when the field holds a
-> pseudo-header seed, where zero is a legitimate value that has to follow
+sashiko.dev flagged two problems in this patch; both are real and are
+fixed for v2:
 
-But is zero really a legitimate value for the pseudo-header seed? I
-don't think a valid UDP CHECKSUM_PARTIAL seed can ever be 0x0000 (proto
-= 17 and len >= 8 guarantee a non-zero 1's-complement sum, which always
-folds to [0x0001, 0xffff]), as Sashiko also pointed out in [1]. More on
-this below...
+ - sk_err and SEND_SHUTDOWN are read before wait_on_pending_writer(),
+   which drops the socket lock, so the check can be stale. The push
+   then just fails in tcp_sendmsg_locked(), but the check belongs after
+   the wait.
 
-> pseudo-header changes: the offload target, or the outer UDP checksum of
-> a GSO tunnel.  skb_csum_is_seed() identifies both.  A disabled checksum
-> is not updated at all.
-[...]
-> diff --git a/net/ipv6/ila/ila_common.c b/net/ipv6/ila/ila_common.c
-> index b78179bfc4c7..435b692cd419 100644
-> --- a/net/ipv6/ila/ila_common.c
-> +++ b/net/ipv6/ila/ila_common.c
-> @@ -96,7 +96,7 @@ static void ila_csum_adjust_transport(struct sk_buff *skb,
->  			struct udphdr *uh = (struct udphdr *)
->  					(skb_network_header(skb) + nhoff);
->  
-> -			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-> +			if (uh->check || skb_csum_is_seed(&uh->check, skb)) {
+ - The push should be skipped where tcp_close() discards unsent data
+   anyway: SO_LINGER with a zero timeout (otherwise the record can go
+   out right before the RST, unlike corked data on plain TCP) and
+   TCP_REPAIR (in TCP_RECV_QUEUE mode the send would put the record on
+   the receive queue).
 
-So the skb_csum_is_seed check here (and at the other sites in this
-patch) looks unnecessary for UDP.
-
-Additionally all the call sites handled here (and
-udp_partial_csum_update in patch 5) still unconditionally run
-if (!uh->check) uh->check = CSUM_MANGLED_0 right afterward, directly
-contradicting patch 4's comment that "A seed may legitimately be zero
-and must not be mangled."
-
-Finally, on default IPv4 VXLAN/Geneve (nocheck, uh->check == 0, inner
-CHECKSUM_PARTIAL), if (uh->check || skb_csum_is_seed(...)) enters
-skb_csum_is_seed, misses sum == target, and loads
-skb_shinfo(skb)->gso_type on every single packet.
-
-I'd suggest simply using if (uh->check) which matches udp_manip_pkt and
-__udpv4_gso_segment_csum and is a single check with zero skb_shinfo
-touch.
-
-[1] https://sashiko.dev/#/patchset/20261222092050.523576-1-lvjunyu%40cmss.chinamobile.com?part=1
-
--- 
-Ralf Lici
-Mandelbit Srl
+With both changes the tls selftest passes (978/978) on a KASAN, lockdep
+and kmemleak kernel, and with SO_LINGER 0 the peer now sees only the
+reset, as with plain TCP. I'll wait for comments on the approach before
+posting v2.
