@@ -1,52 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469094;
-	b=B0hdarn/7mhCOoU4cwBEEg/SrukqRELpNxsdsPbzn+r5H3lAGrlEl4+4EIGmKZ6KsYOa
-	 rGrHdjlaBh8/MV4ePA03k1LzXXBGqB3f0QRnr9OCJ9PVYleY67q67U1cSEaFcuagiVa7Z
-	 aSsG0qUwPbg/5YoYEA9UEKZ60WtuNAYdwDui9NFu9XxmoLLewnbwAv3nSra1f5OSzh7ok
-	 OXaaqhfF9bfsggH6fkpX7Fn1F6ccWRG95fLBo6MvTTb6oGIckRURfusdubPUeaJfCGXG7
-	 CT7vwtV1elgR7fHUOCPShOVF7mFmrLM4H7CgKP0lupN6D5powTe46Oo1hXtWycEZ+lQ==
+	t=1798469577;
+	b=ctPvM+SNSisbT7Cpr/lEgic3zHaqLljOarcKKDw9tnSZ44pUcIJ2zoIKm80J9kjylT2V
+	 Z2c8EmDvMpisUbLcTcN07wFRXHnEYt9nMeCLzpdrXZj3rIZfIuhl6PWE0BkpqnI2AkP19
+	 fUWg+6cR3Km+XAp3ZuojeHApn6WZSHj8RoHpYD3XTZjHwKg54dxGEILCCUGjDosw73NCy
+	 7Y6o/PyPty6yrdrHL3uA6KizHxiEZEqhHNPU+xFfxNj/qYXpW/MkSXmKRP1tdKs7/7BLp
+	 K0KTmzh0GD5K/H2tv1V2gwfQiCwb4aWUV1tw8u1HMefyObmGRXJrpBv6/OUSAVWl/5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469094;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RJhWtRZEdrGK+xXyVV/XVp71TsF8BxMBtDs+8FHYjNo=;
-	b=qXD29f7OwSFAR3wHy4FOelQUX2RV8sxmDCAorJvVZf9dhbfFaqOPpB+02FVIcgMMKv3f
-	 wptXAfV4X6u4nBlfpOH9KHlRrN44vPK9cCxypwuE2lpNo8zcLQxxF/QDTy+/VemaYSYru
-	 VBg85Y1XSKb/iLUF163hGsATEYUsRiKFU6v01u62xaCTdFSc/tdf79517fpJvB/vc66t1
-	 SdsSlO4D3DfwNi1/BW28nsfrfHKc2vxWDGJizLMFTNPZvbB+R7i5rgUEwEm/J4cA7PT1q
-	 W7EYoxgLW0nD7c2/YpUMvR1uO79EffVev+3VA2V0FaQTkNRtG47oDtYBe84cZreV/qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469577;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=IJDZ/fV0eWEnl/ZNtNyUCSy9h5XvU/hEcBmihLp3cRw=;
+	b=qnFWyP79OKEP3LDmLmDepzNQUU1NYFfmhMFfEPHSEbyA18BaDocCP14P0oH+3jObrbck
+	 nsjfJmpEG2sPbEtOjXyKrLcLUd/tsb85jE+UskeH4+mHF3rSj2+5Nelt/Tk+0Cgb7KLEF
+	 dQWur4jOYUIRvApaBaE+54l2WwO8VvoRUsRfUzeVLm6E2+pKqDYWv1ET6JSzfgEsGrioW
+	 wOUzwVddLW499kyhjH8BLva/QMIvSTYX3qDXPs0QN62dPHGTeidsNMYHNwLU8rn5bNQPa
+	 uMoFXkkmVhNBo2gKROnsTx/Izw5sHbYaWu/2M2Sjha/cuxA8HdEiYS4nLpyiIn0J3pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=U2eCW1ty;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ejJz0+vD;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED5F606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 14:44:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED5F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F45606A31F;
+	Mon, 28 Dec 2026 14:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F45606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=U2eCW1ty
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1798469091; bh=uzm6vyEPDkCpRdxLiLMUGqDk5uhYOObPHVUtTdHiQSc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=U2eCW1ty0iAFouGQKG8B9ezW2OnptO4BUk61vK0fr6aBeJt15FMmgZJkc323sWlMp
-	 vU6FTSkr8C/+MKObqDYtk0+G/m6uKmkSQ36FWoyHd4I2GRpouiSEXS+cStCCTXF4CY
-	 Jp9mxgWTht0nk2VQ9fbMvX9HSwFMiYsxYBS57BxUfr7txxcY2fhc7f4auiDW+QRn3h
-	 dQI6286YHicP+YMg6Ff99mYRcD86LFu6OtRIqNyoSZHmOhc9PvaZ0ZXDAeqCz8WYst
-	 vDsELtwTkrNZxhumOaa7b6gB0dG+XXJqxiYx2nDNUQ/XZd3BD9cuMVhZHjIsa2hN6n
-	 g0RFunHXsp8GA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 9573844C0111;
-	Mon, 28 Dec 2026 15:44:50 +0100 (CET)
-Message-ID: <09bf27f1-1c24-4f78-9ddd-023ac4ef37fd@corp.free.fr>
-Date: Mon, 28 Dec 2026 15:44:49 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ejJz0+vD
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jyfT852kmzNm0b;
+	Mon, 28 Dec 2026 15:52:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798469564;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IJDZ/fV0eWEnl/ZNtNyUCSy9h5XvU/hEcBmihLp3cRw=;
+	b=ejJz0+vDy0dinZNQb41cC9q80QozUrsF0IDjACm3szUIL2yTYyKgQc/vtpqcubNgbu2mg/
+	tl6jDdaGQZgY61e7uQsl3sHp+mcsHOg2Bhm5qU5mzkjH1n6oM1yq+ZVzQ11LjfauWI4QBs
+	eAJ5wRjuN8CslXfdMHiZ9fb15BzQe0Bo+ksSWpJ0UpW2wUXthQxVNvYr3u9OK2CGi/Kj+P
+	xCvP05MIPpn4rTIaEBmw/nrVcSG0Lm1Yr59M4XM3f1yicJ3h8YTObdj2Maq8kivVLIKDtj
+	+tSy46ucx4GTFjcMlxETtQ2oNwNPZON3ZPTD96tqIBsaKJn/j3Posl3PQqlpXw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pablo@netfilter.org,
+	netfilter-devel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH RFC net-next v2 1/5] net: update complete checksums in inet_proto_csum_replace*()
+Date: Mon, 28 Dec 2026 15:52:30 +0100
+Message-ID: <20261228145236.661743-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228024749.1312869-2-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-2-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,45 +80,113 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 5/6] bonding: serialize adding an SA with a failover
-To: Sasha Levin <sashal@kernel.org>
-Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Nikolay Aleksandrov <razor@blackwall.org>, Leon Romanovsky
- <leon@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Jianbo Liu <jianbol@nvidia.com>,
- Tariq Toukan <tariqt@nvidia.com>, Jarod Wilson <jarod@redhat.com>,
- Eren Chou <manbing3@gmail.com>, Zizhen Liu <pointerliu@126.com>,
- netdev@vger.kernel.org
-References: <20261225031758.2043429-1-sashal@kernel.org>
- <20261225031758.2043429-5-sashal@kernel.org>
- <6ede0306-4e26-4f5f-815f-bb50294159b1@corp.free.fr>
- <20261228141321.337443-1-sashal@kernel.org>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <20261228141321.337443-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jyfT852kmzNm0b
 
+Hi Lvjunyu,
 
+Thanks for addressing this with a core fix.
 
-On 12/28/26 15:13, Sasha Levin wrote:
-> On Sat, Dec 26, 2026 at 06:30:03PM +0100, Alexandre Cassen wrote:
->> maybe there is a joint effort here.
-> 
-> I think it makes sense. How do we move forward?
+On Mon, 28 Dec 2026 10:47:45 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> +static inline bool skb_csum_is_seed(const __sum16 *sum,
+> +				    const struct sk_buff *skb)
 
-I just sent v3 [1] (to comply with sashiko)
+Every skb_* helper in this file takes skb as the first argument so I
+think (skb, sum) would be more idiomatic.
 
-you can take code provided to be part of your patchset (not a pb my 
-side), since it is based on your series.
+> +{
+> +	unsigned char *target = skb_checksum_start(skb) + skb->csum_offset;
 
+This reads skb->csum_start/skb->csum_offset even when ip_summed !=
+CHECKSUM_PARTIAL (when that union holds skb->csum instead). For
+instance, if skb->csum is 0xffff8000 it forms a pointer well past the
+end of skb->head (formally UB even without dereferencing). If instead
+skb->csum isn't set (for CHECKSUM_NONE) it may cause an uninitialized
+read under KMSAN.
 
-[1] 
-https://lore.kernel.org/netdev/20261228143421.2496980-1-acassen@corp.free.fr/
+> +	unsigned int gso_type = skb_shinfo(skb)->gso_type;
 
+Maybe the compiler optimizes this away (although it's not guaranteed)
+but, as discussed in the former series, I don't see a good reason for
+potentially loading the shinfo cold cache line even on the
+non-CHECKSUM_PARTIAL and common non-encapsulated paths.
 
+Since gso_type is needed only once, inlining its access in the return
+statement would make this both clearer and safer.
+
+> +
+> +	if (skb->ip_summed != CHECKSUM_PARTIAL)
+> +		return false;
+> +
+> +	if (sum == (const __sum16 *)target)
+> +		return true;
+
+Nit: this cast (unsigned char * -> const __sum16 *) and similarly below,
+increases alignment from 1 to 2 bytes and converting a pointer to a type
+with stricter alignment when the address isn't aligned for that type is
+UB, even without dereferencing it. Most likely on x86/arm64 the
+generated instruction is identical, so it's mostly a C hygiene /
+-Wcast-align / UBSan-alignment point, but reversing the cast (that is,
+casting sum to const unsigned char *) is well-defined and costs nothing.
+
+> +
+> +	return (gso_type & (SKB_GSO_UDP_TUNNEL_CSUM | SKB_GSO_PARTIAL)) ==
+> +		SKB_GSO_UDP_TUNNEL_CSUM &&
+> +	       sum < (const __sum16 *)skb_checksum_start(skb);
+> +}
+> +
+>  static inline int skb_transport_offset(const struct sk_buff *skb)
+>  {
+>  	return skb_transport_header(skb) - skb->data;
+> diff --git a/net/core/utils.c b/net/core/utils.c
+> index dd86913988f4..8593b6012d6d 100644
+> --- a/net/core/utils.c
+> +++ b/net/core/utils.c
+> @@ -432,10 +432,30 @@ void inet_proto_csum_replace4(__sum16 *sum, struct sk_buff *skb,
+>  			skb->csum = ~csum_add(csum_sub(~(skb->csum),
+>  						       (__force __wsum)from),
+>  					      (__force __wsum)to);
+> -	} else if (pseudohdr)
+> -		*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+> -						    (__force __wsum)from),
+> -					   (__force __wsum)to));
+> +	} else if (skb_csum_is_seed(sum, skb)) {
+> +		/* A pseudo-header seed: update it as such for the fields
+> +		 * it covers; other fields lie within the range that is
+> +		 * checksummed, which needs no update.
+> +		 */
+> +		if (pseudohdr)
+> +			*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+> +							    (__force __wsum)from),
+> +						   (__force __wsum)to));
+> +	} else {
+> +		/* A complete checksum: the LCO checksum of a locally
+> +		 * generated encapsulated packet, or a transport header
+> +		 * aggregated by GRO or embedded in an ICMP error.  Update
+> +		 * it in place, as on the non-CHECKSUM_PARTIAL path.
+> +		 *
+> +		 * Zero is a valid checksum value here, and a chained update
+> +		 * must not lose a zero intermediate result, so the field is
+> +		 * not skipped.  A UDP checksum of zero means that the
+> +		 * checksum is disabled and cannot be told apart from a
+> +		 * complete checksum of zero; callers that may rewrite a
+> +		 * disabled UDP checksum test for it before calling.
+> +		 */
+> +		csum_replace4(sum, from, to);
+> +	}
+
+Instead of adding this else statement, you could handle the complete
+checksum case directly inside the pre-existing if (skb->ip_summed !=
+CHECKSUM_PARTIAL) branch by simply changing the condition to if
+(!skb_csum_is_seed(skb, sum)). That collapses both branches into one
+(since skb->ip_summed == CHECKSUM_COMPLETE is false under
+CHECKSUM_PARTIAL, skb->csum is still untouched for LCO), turns replace16
+and replace_by_diff into 1-line diffs, and automatically gets rid of all
+the redundant comments, whose rationale now lives in the
+skb_csum_is_seed kdoc.
+
+The same idea applies to the other 2 helpers.
+
+-- 
+Ralf Lici
+Mandelbit Srl
