@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415450;
-	b=vPAbPCl/rcnX7mC6+b34yagA1f2FTy1nAxD6wz1LV/rbKF5apT2niRNNE/gQlchmVPK3
-	 PfjzbNjj0K9ikGDSI7L0BIndJkKmFVARlwxt2ejgGgUm35bo2PyuqcU1+o9VVIZYuWZ83
-	 zYwadk1/++F7pKKdWvx4R5cgwgz0/6CYI75QzfU1/Fc1JuVOZPFPjdBv4Z4GwGgGwPIm4
-	 1bixQtSP3bnGyjm7+Ml4i4RV+/El8B1K6RG632A9qQywuuNDsAkTiE2SNu2hT5tcDqlTA
-	 FEP9WQ5YS2/36fvtlob1hUjOWNOVOan54Sm8vzBQFQ8WtYcB2SiQx1+8mbdjPC/olHA==
+	t=1798417966;
+	b=OzUiYropFOpyoh0A2fru3eG5F9VqsrowaR/A1RAo2dIsMVxpvFSRMnt4Eg4yS4VXQe9R
+	 hrBOhvq7pAMRoGQIY+V7ovIs+kmSQJ0MU5SXCGYC5ztakrPzArAYdHNYuWf2m/tCvTztI
+	 X+b1G2Tzuq0YXWk+wPjeDBUSFP//T08bYoaFXmYpLonXUzHMprkLGDRdERCD3cnKwDFNn
+	 oZHMdkrncXWU18WFTMvEa9h8Js1n/aQdbjVk60imFTXa+3y0nfi0YgMm0KwAD8pEFgStY
+	 cldzhPetfVNpJ38wxRtCIa7nERF9P69YtJLLcSapFiK2bYwJWkWKCYwy0K/uXRsisRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=dZGwSjskQ2h9QXVCB+KUhdPKuF1dkRMkkUA1PV4kA1c=;
-	b=tVROVGbaOKxBgbRC7n0qad7apI4edxpYxEzzwuuMKyDwBG8nX4RBIBJ4qfVkq9qECzyF
-	 wrxHaH+RbkzJ3+jrDPsn99IlFdZPqCGdGfoO4ATlmNpwu/9PFIuT6KbWd9d1AyYu6D3Mv
-	 xaKmKEzjfiNilCxzKoTSYWBn2qX8WJT5sCPHj6R4UL1lxyzt6VXZ+ZZo13/jk35TjhSWb
-	 uk9jt8vj+oLdnzpU9Ea5DDC1Wz6SCcPoN/RR8G7Qh+sl6F6MuE3Z9RiettX89hABTdO8s
-	 4sA/JKDLJPcb4dT0PzYAOxSr5KP0NmRSepfXf5eGQPxcjxqse5Pe8s9wpalkF5MynNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798417966;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2DRpDRIAeuYvHB6slQDwpMnau0kYSZjxRViU5wB7yHA=;
+	b=LrbWTV5YXmcYY+sfShe6Ujy6N/RcXFRwvxenwccUgXI5mCnoyCwmSpiTc21fW9/qG8Sb
+	 eaVQ5vtGPKz0e026ZyDbY4/zHJE51OQS57Q/pfpYmlkwWrEORkfR6X39O1ZUvfKycCvj8
+	 fpcvksVJc1IzfojrAGP0hSrREDA8gYYy9hOZEf6CCF4PTID02zDSAGUZLnKvxnsU1yn3h
+	 AoU6dR5+HWSnmHtSAsfUKec9xJSDfnk1rbgtY7trl6RT9eRi142bOQV1+bH6ovYxyYTuH
+	 yFQcDY8/EkUJQ3+emcgLSUjzqgKSC2IPGcdhoz7ON1C3zU2JmmnpJezFKQQCOwqC3YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T08Fo8D4;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMyyqmKh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBE5606A31F
-	for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 23:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBE5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66764606A31F;
+	Mon, 28 Dec 2026 00:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T08Fo8D4
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d60183f9so3789771c88.1
-        for <netdev@vger.kernel.org>; Sun, 27 Dec 2026 15:50:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798415449; x=1799020249; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dZGwSjskQ2h9QXVCB+KUhdPKuF1dkRMkkUA1PV4kA1c=;
-        b=T08Fo8D4E4lzYFnsEoUzw+G81a3CTVIwUsm1WsVUAuSqQ5AyGayd/EGQFUEY0TcfXx
-         UatMpZFmsd0oruKP7eHt8F7yUcdENo8fP99RptadjwCokRaG4405OaelzPvWGF+BUQNK
-         T8ypdF9tpyql05IY9b+XAsQ3H3vYxBkE71CqjeqYsmkKQsBC+0Rkh+758nNN85uLZ/b8
-         7HoO3FFppBxO+aEH99n0SA0CS+xY1oqw+D6CB06AqgwOf5ett3gQAj6ojFM831WOcdJR
-         eTqoppggdml84oHVdx6NGC4t3/bBxFVuIbRxbQY2tSFNlxli4vFxB/fEXXPIezy48V+b
-         9VAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415449; x=1799020249;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dZGwSjskQ2h9QXVCB+KUhdPKuF1dkRMkkUA1PV4kA1c=;
-        b=cvkgnD8JHLo+ocsQ3ET7/rNQRtC/Y8hBYylCfFd6IjjnOiWQ3gnu0e4DC5b8bUcFE9
-         CjSNOFaVp1Q0GQ5ABnpWFZDS1tbfobRXdAlLmY9mcUhh1yrI/5lftaD0Wek9u85QjACs
-         5MJcQnQzpTpS3W5ra5WHEXaIYJkABfJTouktHnMMy37RGAHPwRVPBOA6KNLAY44AlgYQ
-         9CBdeias+pGBAf9vSn+MJrVy786USwE5mSVEhI7Z+bPX8xLBtfNfU3ba3tUDw9psUA2h
-         r3VK5p0CRzvHz1fQeNmOF+z5rPemRhiB85NrC85Hd4uoXsnMpgBFROic02+KVj806Ad0
-         cnkg==
-X-Forwarded-Encrypted: i=1; AL+hErGHJWD5Ai8W6jRyu7RUiRgiwmBiLe9Ta3uSlLzVwmsl/2R0ksB85AQUZ84vZfgl1Tg/WcBgUSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEES1A8+toTLt2a1iZm+l5UHW8f1CoC29WdEiQlGnVD/kUkcRc8
-	pJ27YMXLCam2i0bjh8WPe/eQKQwyRE0J1QlUzYIcxj6FksO9WPMcxoZA
-X-Gm-Gg: AZFdTZfuVxbaxFW5LP3JS+82gReFPnrO84WOMkRafRn+2DY/6BKQSZvZ8qRt9u/EIxK
-	nAkcScBsy+xj1EsmwmFKBAwsASmx2tv0gqTMZM7t2TwH+qficSTy6EVIbGS+aYeM/X+5mDTJDDC
-	WgVuWxY87PFwpO28/OTEWqNXz6pvJ5qYpbWOUQNe5SKYQ5yUr4XW8DBEvmLjsAwutzkX1ifMFDh
-	D7xmlh4g6nfpv7XBSs9sZQB+A5D7aVffYLWd2SvHVstYomPwQ+KRfT6/LrUyVRZrQazFrlbQOjD
-	d6gGdvkxwh/WxsLe4vM9HiyerhfdyfYgw7Bl4k1wdi0ludMljylaPWsyowjmWcP7dZEhb/+0Rh/
-	+R5RKzPd5pUUnYVNROY2dNEoNFwLZBbJQxYQ8+xwjBmQmtBmX08nxj5Ubkzops7GqMZAravX5bN
-	yE/ZuWO+QLRoe0vKu0Lr5PAUt6MW/llGfpfKkJJvJkVlyaTZcVaa3SHk5cLdqhLAluNKLIF7Q6D
-	nRYQqbz4kJuuve3KuCjEq11vdlHj9AHlah9F/5cGk1iMFgPN8BOXiWOHZ6d1E5ZheWftbLsyMrh
-	WnMXw5oFoUPalC0aWytQpgu8G+tV3YNspXFJxOV0AbNP9ydbvTWc0yvQyuiTT+owNLJArTtzAYy
-	UPtFjn6OhOE2hS3j/oC+oGZ0GpfdLXG5DL15w4eLRjz4S2RC4YhMH
-X-Received: by 2002:a05:7022:787:b0:1c6:a641:1b77 with SMTP id a92af1059eb24-1c9b8c29458mr27790082c88.25.1798415449007;
-        Sun, 27 Dec 2026 15:50:49 -0800 (PST)
-Received: from v4bel ([211.209.222.29])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm76189588c88.9.2026.12.27.15.50.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:50:48 -0800 (PST)
-Date: Mon, 28 Dec 2026 08:50:43 +0900
-From: Hyunwoo Kim <imv4bel@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>, Ralf Lici <ralf@mandelbit.com>
-Cc: Hyunwoo Kim <imv4bel@gmail.com>, netdev@vger.kernel.org
-Subject: [PATCH net v2] net: dst: keep old metrics alive after copy-on-write
-Message-ID: <azGkU00Axj6qyexM@v4bel>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMyyqmKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69131F000D9;
+	Mon, 28 Dec 2026 00:32:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798417966;
+	bh=2DRpDRIAeuYvHB6slQDwpMnau0kYSZjxRViU5wB7yHA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jMyyqmKhV7CJ4ZBzkyO8ixTaqZEE9jxNgsj+DUAHzYxdHSIaw7/T9CRmED40Taa2P
+	 fAqf/6s0UqDI/Lk422rX07y+KuF55nvdUb6yB8xgqtY6wQVKbltz89bVS2MI+sLZuP
+	 QPdg1xrjYc6F0INVUFmker/vqPArGruCyf70Mt5i8sfF1X2XnWJx/HqgnZsXMWDaHW
+	 77bqV0p9Kj06PmXWbiOrW8jCtlPU2kRphE9/MC7OrEJ8Mnygh9CvcPA+YOMPYQ6WK6
+	 IAnRQ+whaEHRnEogYbDNvSWjz7B5T20L7BguUlxrYVWzVaSMyada5VtHS/f8JI+JRU
+	 3bF5OhWX6YzBg==
+Subject: Re: [PATCH net v2 1/2] gve: Only assign IRQ affinity to online CPUs
+From: netdev-bot+sashiko@kernel.org
+To: joshwash@google.com
+Cc: netdev@vger.kernel.org, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ jordanrhee@google.com, willemb@google.com, przemyslaw.kitszel@intel.com,
+ maolson@google.com, amaan.cheval@gmail.com, nktgrg@google.com,
+ horms@kernel.org, jeroendb@google.com, awogbemila@google.com,
+ csully@google.com, eugenehlee@google.com, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 00:32:44 +0000
+Message-ID: <179841796444.179043.11391996048763565347@kernel.org>
+In-Reply-To: <20261224001915.287248-2-joshwash@google.com>
+References: <20261224001915.287248-2-joshwash@google.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,125 +65,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-An IPv6 redirect exception can share metrics with its parent FIB route.
-A TCP send can load the metrics pointer before a Router Advertisement
-updates the exception's MTU. On this shared exception, the MTU update
-triggers copy-on-write, which drops the exception's reference to the old
-metrics. A subsequent Router Advertisement with a zero router lifetime
-removes the FIB route and purges the exception. The purge drops the
-exception's reference to the FIB route even if a socket still holds the
-dst. Once the last reference to the old metrics is dropped, the TCP send
-reads the MTU from freed memory.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The race was reproduced by inserting mdelay() between the pointer load
-and dereference in dst_metric_raw(). KASAN reported:
+Low priority / nit picks for your consideration:
 
- BUG: KASAN: slab-use-after-free in ip6_dst_mtu_maybe_forward.constprop.0+0x2f9/0x320
- Read of size 4 at addr ffff88800bc59804 by task poc/94
- ...
- Call Trace:
-  <TASK>
-  ...
-  ip6_dst_mtu_maybe_forward.constprop.0+0x2f9/0x320
-  tcp_current_mss+0x16f/0x510
-  ...
-  tcp_send_mss+0x1c/0x220
-  tcp_sendmsg_locked+0x595/0x3ad0
-  ...
-  tcp_sendmsg+0x26/0x40
-  sock_write_iter+0x361/0x4d0
-  ...
-  </TASK>
- ...
- Allocated by task 89:
-  ...
-  fib6_metric_set+0xec/0x1f0
-  ndisc_router_discovery+0x2716/0x3530
- ...
- Freed by task 0:
-  ...
-  kfree+0x15c/0x590
-  ip6_dst_destroy+0x29b/0x360
-  dst_destroy+0xaf/0x320
-  rcu_core+0x6b1/0x1e00
-  ...
+- [Low] The commit message of "gve: Only assign IRQ affinity to online
+  CPUs" does not describe the user-visible impact of the bug, and its…
 
-Transfer the dst's existing reference to the old refcounted metrics to
-the new copy by storing the old metrics pointer in struct dst_metrics.
-Drop it when the copy is freed.
+--
 
-This issue was found through AI-based auditing.
+gve: Only assign IRQ affinity to online CPUs
 
-Fixes: f5b51fe804ec ("ipv6: route: purge exception on removal")
-Cc: stable@vger.kernel.org
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Assisted-by: LLM
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
----
-Changes in v2:
-- Store the old metrics pointer in struct dst_metrics instead of a
-  separate COW wrapper. (Ido)
-- v1: https://lore.kernel.org/all/ay4oAXB8BajDVUBj@v4bel/
----
- include/net/dst.h | 1 +
- include/net/ip.h  | 5 ++++-
- net/core/dst.c    | 4 +---
- 3 files changed, 6 insertions(+), 4 deletions(-)
+This commit replaces gve_get_node_mask() with gve_get_numa_cpu() so that
+queue IRQ affinities are only assigned to online CPUs, preferring the
+device's NUMA node. It also holds cpus_read_lock() while setting affinities
+in gve_setup_notify_blocks() and splits the TX/RX block indices on
+priv->num_ntfy_blks / 2.
 
-diff --git a/include/net/dst.h b/include/net/dst.h
-index a692fe85f4bccd..a7c3da9c7a8b7f 100644
---- a/include/net/dst.h
-+++ b/include/net/dst.h
-@@ -100,6 +100,7 @@ struct dst_entry {
- struct dst_metrics {
- 	u32		metrics[RTAX_MAX];
- 	refcount_t	refcnt;
-+	struct dst_metrics *old;
- } __aligned(4);		/* Low pointer bits contain DST_METRICS_FLAGS */
- extern const struct dst_metrics dst_default_metrics;
- 
-diff --git a/include/net/ip.h b/include/net/ip.h
-index 4f32ad6d27fae2..e419f1b0906836 100644
---- a/include/net/ip.h
-+++ b/include/net/ip.h
-@@ -563,8 +563,11 @@ void ip_dst_metrics_put(struct dst_entry *dst)
- {
- 	struct dst_metrics *p = (struct dst_metrics *)DST_METRICS_PTR(dst);
- 
--	if (p != &dst_default_metrics && refcount_dec_and_test(&p->refcnt))
-+	if (p != &dst_default_metrics && refcount_dec_and_test(&p->refcnt)) {
-+		if (p->old)
-+			ip_fib_metrics_put(p->old);
- 		kfree(p);
-+	}
- }
- 
- void __ip_select_ident(struct net *net, struct iphdr *iph, int segs);
-diff --git a/net/core/dst.c b/net/core/dst.c
-index a1b58850d56f02..ed27a99f85a6ac 100644
---- a/net/core/dst.c
-+++ b/net/core/dst.c
-@@ -204,6 +204,7 @@ u32 *dst_cow_metrics_generic(struct dst_entry *dst, unsigned long old)
- 		unsigned long prev, new;
- 
- 		refcount_set(&p->refcnt, 1);
-+		p->old = old & DST_METRICS_REFCOUNTED ? old_p : NULL;
- 		memcpy(p->metrics, old_p->metrics, sizeof(p->metrics));
- 
- 		new = (unsigned long) p;
-@@ -214,9 +215,6 @@ u32 *dst_cow_metrics_generic(struct dst_entry *dst, unsigned long old)
- 			p = (struct dst_metrics *)__DST_METRICS_PTR(prev);
- 			if (prev & DST_METRICS_READ_ONLY)
- 				p = NULL;
--		} else if (prev & DST_METRICS_REFCOUNTED) {
--			if (refcount_dec_and_test(&old_p->refcnt))
--				kfree(old_p);
- 		}
- 	}
- 	BUILD_BUG_ON(offsetof(struct dst_metrics, metrics) != 0);
+> gve_get_node_mask() returns cpu_all_mask when priv->numa_node is
+> NUMA_NO_NODE, and gve_setup_notify_blocks() iterates node_mask without
+> filtering against cpu_online_mask or holding cpus_read_lock(). As a
+> result, IRQ affinities can be assigned to offline CPUs or walk past
+> nr_cpu_ids if the device's NUMA node has no online CPUs.
+
+[Severity: Low]
+This isn't a bug in the code, but could the commit message describe the
+user-visible impact, and is "IRQ affinities can be assigned to offline CPUs"
+accurate as written?
+
+The old gve_setup_notify_blocks() in
+drivers/net/ethernet/google/gve/gve_main.c could pass cpumask_of(cur_cpu) for
+an offline CPU (NUMA_NO_NODE with cpu_all_mask), or for cur_cpu >= nr_cpu_ids
+(empty node mask), to irq_set_affinity_and_hint().
+
+However, the genirq core appears to reject such a request before it reaches
+the irqchip:
+
+kernel/irq/manage.c:irq_do_set_affinity() {
+    ...
+	cpumask_and(tmp_mask, prog_mask, cpu_online_mask);
+	if (!force && !cpumask_empty(tmp_mask))
+		ret = chip->irq_set_affinity(data, tmp_mask, force);
+	else if (force)
+		ret = chip->irq_set_affinity(data, mask, force);
+	else
+		ret = -EINVAL;
+    ...
+}
+
+The caller then stores the hint and discards that error:
+
+kernel/irq/manage.c:__irq_apply_affinity_hint() {
+    ...
+		scoped_irqdesc->affinity_hint = m;
+		ret = 0;
+	}
+
+	if (!ret && m && setaffinity)
+		__irq_set_affinity(irq, m, false);
+	return ret;
+}
+
+So the vector would keep its previous or default affinity, and only
+affinity_hint would refer to the offline or nonexistent CPU.
+
+Is the observable effect then lost IRQ spreading and NUMA locality plus a
+misleading affinity_hint, rather than lost interrupts, a stalled queue or an
+out-of-bounds access?
+
+> This issue was found by Sashiko during review of a related XPS change
+> and confirmed by code inspection but not triggered directly. The fix was
+> tested on single-NUMA and multi-NUMA GCE gVNIC VMs using both GQI and
+> DQO queue formats.
+>
+> Fixes: d991666b7b69 ("gve: make IRQ handlers and page allocation NUMA aware")
+> Cc: stable@vger.kernel.org
+
+Since this is tagged for stable, would it make sense to add a sentence or two
+stating that effect? Documentation/process/submitting-patches.rst asks for
+this in the same situation:
+
+    Even if the problem was spotted during code review, describe the impact
+    you think it can have on users.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224001915.287248-1-joshwash%40google.com
