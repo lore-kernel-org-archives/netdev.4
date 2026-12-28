@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500006;
-	b=ejr7LaqPr1G5u4SshSARndnFgXMii62luZDqI/RZgtqYpN3dtim+HcNxr3EFoOBUXtIc
-	 GDxMJH2wnNcneUg+NjMT8QloSu3JIPUTtZ/JmgzaMCkBa9DYHkYLsbV3La1L0lpNNyYbs
-	 iutYJ04MUE5SD8TBhSeG2qXkN4Vwa1B1RDYPHYpN5j3dSBwRtNffVfLz9N3pgIe4D1Avc
-	 H7H9ECN6+ekDDo7k3j8N04pPaiuRlL0jHF3yeiMJoMuVCgsR0ZosLcUcPkwEsyDujPnzq
-	 cvwwl009hZA/6u0OhVT8cDCsARFeCmqHy/Obhqcy2/Pdxc6q2DCOht6bYoao1qU5ouw==
+	t=1798500010;
+	b=Os+dAX0eHzxdJr1yfDmTSfARGibFZMBs0Xd7pL4Yop/4QEQSwJMbDl712oXWYZVGjG8/
+	 BvjjJ4E06GkcXdmTE4suwEP6WLFeX8kbguLipDz2qFu9NZwAJ4r3l6wpokiy3fUCepUSK
+	 /becC0Nz7Liu+ZvCIzRwSDNBX2gM4ipniQkOuOuaybfHttlzmm9uYJOgkIEnNdQDDSutQ
+	 uMTwBqwpMgX2hVs2UooMPWy2Gamhlcgn2iVJomjET8hXvWokMlfiU8wLbP/G6AeTIvP/F
+	 fDti5lmLNj6Eo7HH46wUTnSsUWf0cv6qOMheKPEMwTVuLkusJoFu3bL66xc5FBeAOAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500010;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=EoF3gYRHxHgg2jAQvdJfno4r2rKHLUN6/wnNG1P02cg=;
-	b=Gp19ODUWTas0aNC12xZAQc80AcvuDEgicu72RtyLIeQOnppOLA6UuGM9iUCTEvkEoTPl
-	 DaYyoRhdyWb7kDppPt/yJsHnd2jbccopKKG6sg4sphJb/1LDSI0P5gvxqmCuvt05wXb5t
-	 Ch2O12ep59r7tIfYVChlgZshHOOBZCz/OV12EtU0hwHVZ+m3doEuJ6YoMsiKXmEX1jDjL
-	 aKGuNS/Sez16BfuHnhk7MYI+3Oftn+fa1DYju81/Loy8gvXyYat69vmflyVXqNTXgONcf
-	 PFTlPXHWiJ27Vht8b/Bh1z6gDvMMbZUXYOHxJAWptzQTy9sXelf/p3/o6qFLwa4CTRw==
+	bh=Io+fIOk52P9mxWls6ddxf0Gjm55s7t6VD2IhZHsHigc=;
+	b=2hvZ39S8Ge2mbZcJ84ZB4+teJJNXIz53Vlzu2t+ZRqIjK+24kQ0qNlo0eZbPTS+6ao1z
+	 xIb1qGAoi1++mKA/6LvbNlUA8Wcybqxgk90wtMxQBLshSIJjuBmLRQwi65p4GIJU19fh/
+	 P+Rvz0oyg7czii5HIhktHKapEJNy1YYX3DDeum0xqCtxEtr9PksVMUk6U+iPyVgUvVw1F
+	 oBQX8VW8afljHnay7ZS3nZ0FVsZUN0llG5ai8NXBDdYiQtFUtzvQChjFrXU+poozjmoyw
+	 1ytcJVGYCnnsSWrJtGC5uu9+Xz5Oj1mNcadeQ1q4YNEGv/2wQQFFuNxgjny1jLxOHTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmoEGysq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaJe6P7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFB0606A31F;
-	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBE2606A6A3;
+	Mon, 28 Dec 2026 23:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmoEGysq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DD31F000D9;
-	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaJe6P7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E7B1F000DC;
+	Mon, 28 Dec 2026 23:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500006;
-	bh=EoF3gYRHxHgg2jAQvdJfno4r2rKHLUN6/wnNG1P02cg=;
+	s=k20260515; t=1798500009;
+	bh=Io+fIOk52P9mxWls6ddxf0Gjm55s7t6VD2IhZHsHigc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LmoEGysqfxX+nxbGOAuRjTZPeBcs77NuQNBW4w4+A/yRxTP07fKu57V8XWcO/oyO8
-	 nLTvIvQb0YKa4No6vNR6K5BDemeMdkOZ6An5MKJo/Xrp1Hg7Fxiwl8eiyQrTOIprkC
-	 0+RBGOSFPnJkOShh4MSko1xDW/yMi8aoEEXMKkNpYpjKjkz1IPkTQOuTWXJwecHjvb
-	 E3V6Yo9dJr0T+xA63E2NCNCh1OmbJ7kZ4nkbF3spUYY7pZc6eEICpts+tHeM3UWr33
-	 pjWcSSf+fzAg7qCO5HvxnK0P0egntDiZaM687t15IPuETKaVBXhHLChfjk6whG1INy
-	 8a13eLJ5dB96g==
+	b=EaJe6P7VON1NcnZYRyFIHV2rNr9lrtndyXUtWfVHQ5DzH+vjWWFwSsIwS2wweOMWd
+	 /T8aFmoET4EDbSehaDOYEKC+o2Y6uU2cT99Rg+l8MI5aE3kisaROTNlfBcQVPdTnEC
+	 It4bmBMlDQYZkYx7Mgalp/i79lPDUv1OwB1IL63KDlmQF4/9rUzT58NAZ5dQ3pBGUy
+	 ZMoFsGLneSankfb7twP6E8NHrhUrv3PQDOI5EGA5YXVR3yv5z2Fky5EDjEVeNJOgYt
+	 Vi7POhDhGHVkpHRd9YgRgzNCkJ8szwgMOr1J4DyWimB4pAVTlDdpdaOstw8kphS5Of
+	 QVAOIcCrIWQdw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BFE393106A;
-	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C77393106A;
+	Mon, 28 Dec 2026 23:20:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: Fix unbalanced fmsg binary nest on dump
- create
- error
+Subject: Re: [PATCH net v2] net: natsemi: remove broken dspcfg_workaround
+ sysfs
+ attribute
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179850000530.2058907.10013283705389434443.git-patchwork-notify@kernel.org>
-Date: Mon, 28 Dec 2026 23:20:05 +0000
-References: <20261221235657.1021300-1-bailuyao1997@gmail.com>
-In-Reply-To: <20261221235657.1021300-1-bailuyao1997@gmail.com>
-To: Luyao Bai <bailuyao1997@gmail.com>
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, michaelgur@nvidia.com, horms@kernel.org,
- shayd@nvidia.com, jiri@resnulli.us, jbrandeb@kernel.org,
- przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179850000804.2058907.7948031292354027233.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:20:08 +0000
+References: <20261222023117.22587-1-26031212453@stu.xidian.edu.cn>
+In-Reply-To: <20261222023117.22587-1-26031212453@stu.xidian.edu.cn>
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, byu@xidian.edu.cn
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 21 Dec 2026 23:56:57 +0000 you wrote:
-> mlx5e_health_rsc_fmsg_dump() starts a binary pair nest with
-> devlink_fmsg_binary_pair_nest_start() and then creates the resource
-> dump command. If mlx5_rsc_dump_cmd_create() fails, with -EOPNOTSUPP
-> when the resource dump menu of the firmware does not list the requested
-> segment type or with -ENOMEM, the code jumps to free_page and skips
-> devlink_fmsg_binary_pair_nest_end().
+On Tue, 22 Dec 2026 10:31:17 +0800 you wrote:
+> The dspcfg_workaround sysfs attribute is attached to the PCI device via
+> NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
+> passed to natsemi_show_dspcfg_workaround() and
+> natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
+> Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
+> struct pci_dev as a struct net_device and triggering KASAN
+> slab-out-of-bounds accesses:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5e: Fix unbalanced fmsg binary nest on dump create error
-    https://git.kernel.org/netdev/net/c/48e16472a3ed
+  - [net,v2] net: natsemi: remove broken dspcfg_workaround sysfs attribute
+    https://git.kernel.org/netdev/net/c/435776c534e6
 
 You are awesome, thank you!
 -- 
