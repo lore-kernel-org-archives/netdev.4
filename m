@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798501206;
-	b=h6+89P1UpGQ0Yc3Csvt03nwxGAZkFJ2MO4I+HPoXvpX9VeVQntW23Ps5OmX3hhFbtnJf
-	 nvL6Hom0KDAG7YEwqnM7sMwrV3H1oFFVOKZ+mLNuqyfOLJum9ErK1VgTwXpubsrPJhb6n
-	 P0bp4W/xvLO8lRwBPpIDEcAmIQqCPSJ9aDFvqvI31nGrzLKUquTs5HsbByZL/T2/8q3w5
-	 Yf1izbile9mGPL7L4lZEB6asd1Xjs+NZX2w/x3L8GedcL5Y4c5PRyTkis/j1rgnEz5Ve1
-	 L4a3Ea+hO0RvRLZgnxTTzyW5SUzhWDYdkGtVkcYDkJJ0gioypFGYH0FStFIhNxRN8jw==
+	t=1798501663;
+	b=mh4zEEcKKpdxqWLp+o0UJQVXUJRYgQO6oI8aVz8QYG9w4B+hUoq0nzerDmsJIdJnE5jD
+	 SpNeJ9A/e+ZeEw7VWKZ9GF2Ri5TNTh4qVaOa13QSQXF7f477mqd6ZthA/iQwoYZb6Ifk8
+	 /j1yLxnl2d7ebu9VGuFvjhkx90CWOkz2BlJ4c6uoFX6L/JaY13CS+FCuYqd7UKuEeEPqa
+	 si+u5Hdk/2kzFpjt8RTlBabLMSNkxPUseur5eakCoyPG4rDtqzwEqOG4LMEoENn3Qe50O
+	 /abMDxQ5NhDN60Dv4ALhqtLIFSKV3GBvh40AHnbQCZdMEEiiRMlezWh3z3Zl6PyCBvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
-	b=2RDMSjRQsieI/8oxhmy05txyXXk5smTm8qMpFJx3EV9hbIMvBOzgqF5jFYoBiLdSaYe6
-	 9HvHyVGU1spwWnS37Pp8Zy/IFSBDM/C9reYxTXsugM1AyRKpO9CUP+6UC3aCgeLqZBOiW
-	 NjLimPJZAwUnoBJd8yz977izWBrGkvYN5AysdLb6I02zVuXMh210UoYaiPCPEDlEOBTDv
-	 siYzgZ4VWsbyD0DbwTrMpGUHUH5qlXyUs1t5xP0nx0xOvxQNB7Fx8ExSOT5ZGIAH4gKb4
-	 XTQnCOkQpcRQ/O4Ltz7ANtPFxGbWqsQEMejZ1DA9fHYODoIi35QZ2cdpFSE1o2Hwa/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798501663;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2HsqwYfe2KmdaDREeBW6LLT750nWXsK4avpuus8nZUk=;
+	b=j6Nchtxm94mQ9xL1eeCmDON+ltsjuDYgfSuBiQp1rkcO+47XNMCv7vJ95bDaeSWLDY4H
+	 q9syrphrPQrS0QgQUEL/kbKAnB5IxRdWzEKc2cllNVQf41IRGx3VTRuMZZEa8TlLouQyH
+	 zXkuQhbDDHkGYj7RN9Jx6FNcPexcYvPdcmsmJq72AOXsDcV6p13mLgJ+6xM4E9YtldwsH
+	 udaLGhGXbIM5/gUjmP7R60xARnze85HBFvKiY4GG8F9CtFwV9bvh94G4T2gvsyTm+TqTa
+	 +LqYZLXk3Db46ao1SB8mF8gf3dZ5cwiq8enA0Dvq9+AiDY3QgY75BG4wvVnySSgxD8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qe5pF97u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8461C606A31F;
-	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699BA606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 23:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A521F000DA;
-	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qe5pF97u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEA11F000D9;
+	Mon, 28 Dec 2026 23:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798501206;
-	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UUCbDq32dkx5x81FXbv+l/itkNxKSWY0UaJivWUOyFEiUd3sStdSdUwJK9QnBUAeh
-	 aNnIJdhr17e2ffFSnTtmKKeYOzo3ZFtxp2wzhPJUI8MCPHsmlK+ROrfyPuQ/nNQNMa
-	 wCBqjIxVIBXMjvPiWnd9rNeA/vST82AijJ/Hu/GRRo5VBsD5e2Qy/ukYyvHd+lhAmF
-	 ZyP4WFdCC7VdnH037/GLY1uvQeJ7AXoAAcr3TLd8ExBTDCs84LxCr1ZR+QpA2oXYss
-	 BxM81CGsJqHdEZRoPFPTp6Bf0YsLxWxgfQGM1Y5zkaRpH4tZYmOKDmZWX7lvX8yLvl
-	 MM5BAxx5P8+pA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D58393106A;
-	Mon, 28 Dec 2026 23:40:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798501663;
+	bh=2HsqwYfe2KmdaDREeBW6LLT750nWXsK4avpuus8nZUk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Qe5pF97u8iWQjsTHqhTgJepqrF9FaH2i6rE4D50feTI7IEZSXsCIUCbUl/h7cgZnR
+	 Ie0Xft8zYLGJxvFDKaATG5eNMsYT6JmTLk7tLQw3ez7KiTZnBfKR/FImaHSDds8Tp9
+	 3K1N07RSidl9ys7F8y5puWE/W55Cs79DsTiuG9s6OFCg17SespkL1jXCd9GVHZUlci
+	 wl44XpdmyN2Xv5dJDl1fUKi1cQYvM0LRl3D8Jlg81aLd4ZwJHNOYs5fddEP1V2n0Gg
+	 HqcEXIc3atrvAEGIf3KOMuNlTmgCb4ycqHvpT1rT3ADYUKd0VzRL+KZwSH7N/Dx85s
+	 WgIdMyrGjwVXQ==
+Date: Mon, 28 Dec 2026 15:47:42 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: zhuorao yang <alex000young@gmail.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] net/sched: cls_u32: balance hnode reference in
+ u32_change
+Message-ID: <20261228154742.0c13c874@kernel.org>
+In-Reply-To: <35c80f3904444a06a38170d715c25878@kernelpatch.local>
+References: <35c80f3904444a06a38170d715c25878@kernelpatch.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +62,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850120454.2065759.16492729939769862892.git-patchwork-notify@kernel.org>
-Date: Mon, 28 Dec 2026 23:40:04 +0000
-References: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-In-Reply-To: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-To: Linmao Li <lilinmao@kylinos.cn>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
- nic_swsd@realtek.com, hsu.chih.kai@realtek.com, mail@birger-koblitz.de,
- vladimir@vtimofeenko.com, sashal@kernel.org, regressions@lists.linux.dev,
- stable@vger.kernel.org, linux-usb@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Tue, 15 Dec 2026 01:58:44 +0000 zhuorao yang wrote:
+> From e8b3b2cb7b9bc7c3fab6bc112354327d394a9807 Mon Sep 17 00:00:00 2001
+> From: zhuorao yang <alex000young@gmail.com>
+> Date: Mon, 7 Dec 2026 10:33:49 +0800
+> Subject: [PATCH net v2] net/sched: cls_u32: balance hnode reference in u32_change
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Posting seems to include duplicated email headers?
 
-On Mon, 21 Dec 2026 10:40:59 +0800 you wrote:
-> This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
-> 
-> With that commit, the carrier of an RTL8156B never comes up: the link
-> partner sees the link, but the interface stays NO-CARRIER. The commit
-> turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
-> only triggers a recheck, so the carrier stays off if BMSR keeps
-> reporting link down. The reporter confirmed that reverting the commit
-> on top of 6.18.68 restores the link.
-> 
-> [...]
+> u32_change() may drop RTNL while loading an action module. A non-root
+> hash node can then be removed by a concurrent RTM_DELTFILTER, leaving
+> the error cleanup with a stale pointer. Pin non-root hash nodes before
+> any path that jumps to erridr, and drop the pin on both success and
+> failure. Root hash nodes remain protected by their owning tcf_proto and
+> cannot be removed through u32_delete().
 
-Here is the summary with links:
-  - [net] Revert "r8152: Use BMSR to detect the link state"
-    https://git.kernel.org/netdev/net/c/0c82fd813518
+Please refute or address the AI feedback withing a day or two.
 
-You are awesome, thank you!
+looks like at least a commit message update will be needed here
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
