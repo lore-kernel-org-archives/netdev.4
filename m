@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479496;
-	b=0HCQwhQ3bbc1Ds3atd7vj+9hylcq24jKYTXV/I8yEZZ2SsB77gt2AXilpoNARokN3bdo
-	 YA7TFvTU0LqpY9sZ1P9f4rXuN6Ticiu7PXKFzcREeCcbSIO+lrc//WxoWLqZviaTeNmmY
-	 njmGWmukKMhATSU+fsdrwXoEruYsr/c6fCskFpRw0jIC+pUueXoS/Qbb7AzAAYqxRWa68
-	 DitmrEb/68arijR8iOs0AafunSGvisY8oqidbRkJnGmcjH79E1+qilBC1Nhs1kIQ5c7fV
-	 rncZ05RjGSK9DB6QZmusTIESSzm5Mjj06UYXdVd3eVfxTN1/u4+3hCW3HW1BUwaM7hQ==
+	t=1798479498;
+	b=E/CD99XaVNFRfab9WuWGnxMLNuaB+/2KCRySgoK6KPjQ6PHYnhleft4x/St6U0I1HJW1
+	 7NTkmb9mu7jg1xo/Bh+J29PoYw7+KdvVllPaskrt66zBQq6XxITa37h9ogfiGuRT/Y2vL
+	 oYCuuhTO90XrHRMyWje1nA+l8uthOMgaGAoc2PXweamLkMKvt2KtC9UtSqEzab78Nqh5X
+	 o6/hkwSqMI77iMuAeoyQJ0uphrnPhs9boDzqBP3rh3XTG3XqzyTW3BDttDVmTG8I3j2kn
+	 +nR1xG1uB0r1UqJaNLdAdNvN7kncS6fYqML60iRT97JrkpmIbfsNAJa1PhIoxskFtmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Xn+sJwQf10YEOy/pyxMUwhiZCtvNMryFSdWM512G37I=;
-	b=y4ArU4qf8nx8QrK32nZXGqzwWj4S9uy6E2FOBoLUsigKqfht2C3JGKegUYu4Y34t1DX9
-	 DV9e74D+7lt/1rPLM+gtLILKpNZ47i2Z41j0LbSASO0jSlROYqG/1XEGNQdh8AlbDOPTz
-	 U7FHSTfRaK1DOLJr+z33emTsKSxy1BY45HJ9uKISojqYva1bXhmY17sI4KRJuI1jnW2q1
-	 5Uv6yIjzxCNEfGnGXpoCn71iL9P0bKmopZuXc94FOvjHDYhjQnR8YW3eOrT9sTtL0Miab
-	 Rdksu4xzOO2gaE3Grq9o0JiQo8LFeFyFIf+IXwJgs9vWgJwxi3G3/oQzCvpGQEVRnpw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8SgH9VNPHydCLZk0erEQX+pHrji/sTFyJT0ppYRt5lI=;
+	b=AQ3Oaw5GiIovN6OQvwmhHxn+vvomq9GJN7b8YKn1XO3nTcMMxqbSg41POFPECRzEiV1U
+	 xXK4OI3Umre4KXgG7qbCysnMcxKTBmHibzejwVQ5ij/4mEoHSW6Pc3xp0G2fxVlxKyy5X
+	 cvhnZIGXAcr57lbiJMoeyzTEF+Ok8g+aDa0LFRFFvRNZUt7XeibMFJ+zFq3yRg9AOuKjz
+	 91KIr4dbME1FvJNhrXeHuAhqJP1UCPA+d5czogTVO/PYFQAftJJMXaMwCPiXZQJDGMdkU
+	 4fu8bYMLkpx4fFK/g5kKZwgpvWdUbr2vzCohUKD1PLcoceKYKGKBvxxN70y5Cg8MBtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RFK1acMz;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cT0cmuj0;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7332606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7332606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D04606A682
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D04606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RFK1acMz
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so8764975a12.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:38:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cT0cmuj0
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6de557d8b86so652213a12.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:38:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798479494; x=1799084294; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xn+sJwQf10YEOy/pyxMUwhiZCtvNMryFSdWM512G37I=;
-        b=RFK1acMzuYZAsWAdADi4b9RCS3RvKG0Yk4vGJFTM3XGt4mkvJEBf4Xo0jn5vL9EhzK
-         xt9ziSif9HDTuA9G0wZXQxK3q1Y5P5hCWfTMTXU03L7fSpEZilqLhjIsBJriup0eCxgN
-         tEhH617I4n/3KLddrRx9J8cqPnIn1pIOtC0gMphShlr8VA37wg6KpsQDfKHh3eZ8FqLW
-         xvdvJazlRg0DUqYRlI9MHd2fmjBTFGTeicloTdmduNP3KjJPyNdXcQ5vKyoE6hqddiVr
-         rc3ZwbULBjKfK1ALGtEkQDbDLWyIjdbAQyozyFyOnQ7KACN09Tsq3tShx1xH6Zva9QLN
-         FKVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479494; x=1799084294;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1798479496; x=1799084296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xn+sJwQf10YEOy/pyxMUwhiZCtvNMryFSdWM512G37I=;
-        b=aIW5EwmkXV6P11MwXmAiDLYh7flIHbJKWGMvyNoP2AIj33trI+QQskvWrHO0IYXlRk
-         59bUYQCNYb2FM5B5A4kTV8pO/LFVgsdOIwCw51tOnT+IQvbQ0QO1dfy4asiKYBso2bKP
-         V4ZBeFVO49mtF/ICyEPG+hTmyarLhvoaVaHjVht6qLX6IYMkSa8xowf4oOnx1CpBSj6L
-         fHvIK6Jnr4l4eGUa8JM2YV52irqwi0lAPEie0ffz4nEF5lXfFZhrtkqXoDoa0o+1hXti
-         gYlj2bIheKqst3IRnlGUIdAy/AQfIPnwzlHe8femYIrxx8HA2c+cIoee2HYJO+lDwWVw
-         /3HA==
-X-Forwarded-Encrypted: i=1; AL+hErEoYNDYaf4kxLI/cGbgH9+tQspa/YERmmudCOjaE3gHO4m6cihRDO115iKnIM0wyKZNkzekftA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnXAWcuhkXG3x+hbF6oC292AmNlqwsePys2dgYj0mXCW0HxboH
-	WIO3jBu/W/I9ahzZkkIDpohL2ZZcxF4oHXfe/VuzyUjD+ceJMzgQrePEhac45ti0kg==
-X-Gm-Gg: AZFdTZdSxjYKfE/vIt3OrtEbkrQfrz/4BI5yhfvSJL/AhYhaDB92odkEzhLpIGFPsE4
-	kI3SLWA5fFzV3lr+ItoxFr1yTwVnuVgHYuf3rvxvEUWYCLM2Zk+SKolUrEjg8vc5Ta3GraTvsFY
-	szxEM74lb6VfkzPNRUi92VhaeokRubxatY9Soq+vW9+S9x0MAnXytEx2AoM3QYLFbApOyYrcRRj
-	WijR1ZG1MP9D531CGn+HDJ+KQpnKw7NOFXxgqM0rBkYEljp+6+U7vCi4wNy/CII/VgYcKRFxeLY
-	wYWxBY/4hR+H5OuH3DHSa9TP2uEu79T5JCMocgqD8OhFTTkIAw3wGWK35bOL/JF2OB/8hqf8u6f
-	3cWf7Jp+fL0uef55anpe5x7hjkPgObIPv5umddwUJtImznWWtmZcQlsrMX/d2GMsy9Hrxe45I7u
-	a9pEHwMkAIl7iqHyMw5lQxIl53y+tJ7TQ6Z6XhF9jDfH2FpHhii2phscbCFuXqvKQEm/wQkgUot
-	WMZ+jrbn/d0kWQ5QCZ5sAbXDZlajXV0X+rLkx/dsAOFvJPgjselbwpr7poH1bq5u/z41BsfHs6Z
-	oZt6iJFBvwECll/6pPdBknpRjF+ANFW9gXDU9QwZoKCYmRKyXDmyMI9eTlspeynWuUA2RdMtKOI
-	o9dMr7YM5DMyDMk2iVWCH5tTwZtsr2oXnTWdEeSBDR1bMa6mzMK8EixyiWDvBwkjTxPdBGZXKa9
-	lPDr6S2rENG9bCxWtvrKd/J0t0UUuL8QsZgk+phGzQbta34BuTEJtAqlef8SKPAjRrY6ObQcP8B
-	mfa5Qd7G1gHR9yW1GSAMMtoRT4Suz+3RNUBv8bcNVu2DWEccjQRChhcLwfC63+FKEpcbMBZ+m5H
-	YoTwAQXWhaK7iYOB17ZUTGplCW3RSJ/DkzPOmy+QzWjOx8jyLiVDaOxPm5p7tQ==
-X-Received: by 2002:a05:6402:c550:b0:6d6:38e:ba62 with SMTP id 4fb4d7f45d1cf-6d6038ebf39mr4603379a12.43.1798479493603;
-        Mon, 28 Dec 2026 09:38:13 -0800 (PST)
+        bh=8SgH9VNPHydCLZk0erEQX+pHrji/sTFyJT0ppYRt5lI=;
+        b=cT0cmuj0WCQIqgEU+jz8hsJxKMVv9kJECi5CFTvh6EYslM6/WLQpYc7gP5iPal5o7Y
+         y2Dtzr9vy2Dm1+BVrLrOdKz7fY5E0wXL2LBDM75Z9bOpxGGjudd3mCkR8ET5FIMAnEYP
+         zHZYx+lSSqNKFlm7pBciwTfARedFeH48pLYI8vfB6zkFE6to6Mz+JhYgTCkT0M9UV6x1
+         ODcgrZaTaKMLR5IfinpoTmcYSQp8zpUNxb+LeZJKJ/yU1xGGXFWYguHMDffsf4T76y1B
+         s27jC7/5EQihtnjv+9wPg4nNunFy2fJN7hOXxqEzK81GppUtzypidIDyHBkyzOaQIy3/
+         53RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798479496; x=1799084296;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8SgH9VNPHydCLZk0erEQX+pHrji/sTFyJT0ppYRt5lI=;
+        b=LZEAxfe8GjfHeAe8/scD1lJUkAbu11TiHKgjbCEv6CkwLP07lv/6m1ouBnunDXNODN
+         Rbu/ROrjYzYxb1nMGmnuySP8atzh+9CyGoluE+p6U53LX5lB9RhKtNrj5Mh7lmTvsGMJ
+         LEl+bYOVnA0dVc+wCJcv5Y6HPjWjb9SNiR8eC8L2P086D5zHe7ivfyNN+FHm3Cas8qBu
+         zjCN7/929+M4jisfZFnejXBmocx+Dn6vzlWcz0Hj9IIa3cTUboP3FrAZIR+RtqaW02Th
+         alPNZbd6jRcUHomSSr8JMoNSZM3Jai2wVehJvjbSFDckENrpLGDBGgLai4zTNdjs+epi
+         TTkw==
+X-Forwarded-Encrypted: i=1; AL+hErGUE81ij1T4irZzS8Xy5aVVb5Rhl3ED6bFf6YTr61Qe9ZqoEbr5o0L5SHmhZ31Q4LKPrsL9qBA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHBx9ZknQgvYeKpXsIDoMc1d6wXjQSJoBCSAsV8FjAeZXR32pE
+	u8yiVe9wLXFc9qYsBaPXycITPtWyimEgl0mOU9Ss924NVnHoDwL+O4+DhLWt5dafNQ==
+X-Gm-Gg: AZFdTZflbreM7SX98ZcDeB4WfgofA1xRBbJaHLqhgpNA6oVROoH3OBgPMkxbtqibD9l
+	r3pMVZQodxrrj4FdtPFogpj9oHamadX8M0QnBW7MNlNljnlNHzhnhMZocKbSGvSaLr4loCxGxCA
+	cClTmTF4NA5vcRx2ROeOctUsiEQoZcbhfM1YSDnYlMZea1TCYy4ejRH/SIXDX7k67hH4VXT7qo8
+	52K4BhEd6VGAHphSVlw2vLqK1vYEhjZcf64tQSHhtURYENX76nbIIHx5HbT/vbkZc+lT2wpHmOb
+	3CwKVK5HombSVcxrwKuC8FGJiOJTevEosoEObVq7F5fcxXd1KCs+kqwPPiZ4LqDDNHhCjQhZxNH
+	RxW2sjw/5N1eh3j96P83AtnRE4D+AjwkM/hRdPRL/D6mw8OPCUoACLxAVvoZYRJt4YwQ0xR6H97
+	v1/IXygfqFfkF80RnC3+UXeF1ruPv4y5MzzCwGT/GZto0Ki0knASipY7PLPdA6As/6nTTYjb6MF
+	wgoGt1JBU8hOwc4UCp6RCLoNhZ6kA4u//2WOX8Fgdf+OPtSs8SvMPcnoD3bJPEke6g2hGhAJjP2
+	hcPnoKHyrOTqrz+MTZcMZz0d/0eGX00JGR6lwv5ITi9TdDvmR+aITgyqSUEnbw+j25KhSihpiHP
+	DITz5V23n24cPdbJHnPze7eMx7z2Tmrz+SxYIFc/exjoIddZ4L1/zskEskzSGN/TJL/alaPbWEP
+	zaquuswtX7O+CBmXNRcJ/NBUaQacixXi7jaNcvUQc6c4bu00xjiNVsJQ6noVqTbb8hJXXy9qjys
+	XXlssoiRkGPFJThozVTUgeXcuZ6bIjc6rlQb+O34CIR8m4vcVWhg1Tzfm5QgHv+M+Og4v5kHrb7
+	dk4d2DUYp+j3kB7LQqVM/AmSY4aVUMrvjx/2fLunZbXQGem3igfXBh44XYbdI0+1QDop/3bHY5r
+	wxqMMWag=
+X-Received: by 2002:a05:6402:28cd:b0:6dc:14be:dad2 with SMTP id 4fb4d7f45d1cf-6dc14bede55mr2395967a12.23.1798479495897;
+        Mon, 28 Dec 2026 09:38:15 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd951383c.dip0.t-ipconnect.de. [217.81.56.60])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm6492147a12.7.2026.12.28.09.38.12
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm6492147a12.7.2026.12.28.09.38.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:38:13 -0800 (PST)
+        Mon, 28 Dec 2026 09:38:14 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -100,10 +102,12 @@ Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	Shuah Khan <shuah@kernel.org>,
 	netdev@vger.kernel.org
-Subject: [PATCH nf v4 0/2] netfilter: flowtable: untagged pvid of a bridge port
-Date: Mon, 28 Dec 2026 18:38:09 +0100
-Message-ID: <20261228173811.3078484-1-julius@bairaktaris.de>
+Subject: [PATCH nf v4 1/2] netfilter: flowtable: leave the untagged pvid of a bridge port out of the flow
+Date: Mon, 28 Dec 2026 18:38:10 +0100
+Message-ID: <20261228173811.3078484-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228173811.3078484-1-julius@bairaktaris.de>
+References: <20261228173811.3078484-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,82 +120,445 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 On a router with its LAN address on a VLAN device of a VLAN-filtering
-bridge over switch ports, TCP connections stall once the software
-flowtable takes them, because the replies leave the port with a VLAN tag.
-OpenWrt issue 27001 shows it on a D-Link DGS-1210-10P.
+bridge, over switch ports that send this VLAN untagged, TCP connections
+stall once the software flowtable takes them: the replies leave the port
+with a VLAN tag.
 
-Patch 1 leaves the untagged PVID of a bridge port out of the flow and
-ignores its tag in the lookup. It adds a bridge helper for that. Other
-VLANs that a port sends untagged and some stacked VLANs, on software ports
-as well, are no longer offloaded: frames of another VLAN matched their
-flows. Patch 2 adds the cases to nft_flowtable.sh, with a software bridge.
+For a VLAN that the switch handles, the bridge reports
+DEV_PATH_BR_VLAN_UNTAG_HW. The flow keeps the VLAN then, to match the
+frames of a switch that adds the tag towards the CPU, and the transmit
+path pushes every VLAN of the flow. If the switch does not add the tag,
+the frames from the LAN do not match the flow either.
 
-Tested in QEMU with KASAN and lockdep:
-- dsa_loop, changed to use the mtk tag, with a model of the switch that
-  delivers frames of the PVID untagged, or tagged with DSA removing the
-  tag, or tagged with DSA keeping it. Without patch 1 the replies leave
-  the port tagged in all three. With it both directions are offloaded and
-  the replies leave untagged.
-- nft_flowtable.sh: without patch 1, the checks for five of the six new
-  cases fail, IPv4 and IPv6. With it, all checks pass, three runs with the
-  bridge built in and three with bridge and flowtable as modules.
+Leave the VLAN out of the flow, as for DEV_PATH_BR_VLAN_UNTAG. In the
+lookup, ignore the tag if it is the untagged PVID of the bridge port: the
+bridge puts a frame with that tag and one without it into the same VLAN.
+untag_vlan_aware_bridge_pvid does not tell which switches add the tag:
+mv88e6xxx does not set it, and dsa_rcv_ll() adds a tag only to frames
+that came in tagged.
 
-The check in the lookup takes about 36 ns for a frame with the tag of the
-PVID and 30 ns with another tag, in a KVM guest without KASAN; untagged
-frames skip it. struct flow_offload stays at 296 bytes; the two removed
-fields were bits.
+Any other VLAN that the port sends untagged is not offloaded, because an
+untagged frame from the port is not in it. The same goes for a flow with
+an inner VLAN tag, if a frame with only that tag belongs to another VLAN
+of the bridge or to a VLAN device on the port. Both apply to software
+ports as well, and to an address on the bridge itself
+(DEV_PATH_BR_VLAN_KEEP), where the VLAN is the PVID of the bridge. The
+lookup keeps the tag of the PVID if another tag follows or if the port
+has a VLAN device for it.
 
-I used Claude (Anthropic) to help write these patches.
+The lookup asks the bridge once per tagged frame from a bridge port,
+through the new br_vlan_is_untagged_pvid_rcu(). One netlink request can
+change both the PVID and the untagged flag, so __vlan_flags_update() now
+orders the two writes.
 
-Changes in v4 (the first five from Sashiko's review of v3):
-- 1/2: keep the tag of the PVID in the lookup if another VLAN tag follows.
-  With an 802.1ad bridge, such a frame matched the flow of a VLAN device
-  on the port.
-- 1/2: one bridge helper instead of several calls and a hash lookup per
-  packet.
-- 1/2: do not offload a VLAN on top of the untagged PVID if a frame with
-  only the inner tag is in another VLAN.
-- 1/2: read the PVID and its untagged flag consistently while they change.
-- 1/2: a bridge port that is a VLAN device itself: compare the port with
-  the lower device of the VLAN device, not with its real device.
-- 1/2: with the address on the bridge itself, offload only if the PVID of
-  the bridge is also the untagged PVID of the port. This replaces 3/4.
-- 2/2: new cases for a VLAN on top of the untagged PVID and for the address
-  on the bridge, which replace 4/4; ns1 uses VLAN devices and static
-  neighbours.
-- Rebased onto nf, commit messages rewritten.
-- v3: https://lore.kernel.org/netfilter-devel/20261219113041.2591059-1-julius@bairaktaris.de/
+Nothing sets ingress_vlans any more: remove it and in_vlan_ingress. The
+hardware rules do not change, they skipped these VLANs. With VLAN
+filtering, the flowtable now needs the bridge: it cannot be built in when
+the bridge is a module, and loading it loads the bridge.
 
-Changes in v3:
-- 1/4: keep the tag in the lookup when a VLAN device on the port receives
-  the frame; depend on BRIDGE || !BRIDGE_VLAN_FILTERING; remove
-  ingress_vlans and in_vlan_ingress.
-- 2/4: new case with the address on a VLAN device of the port.
-- v2: https://lore.kernel.org/netfilter-devel/20261206230517.631458-1-julius@bairaktaris.de/
+Seen on a D-Link DGS-1210-10P with OpenWrt and kernel 7.3.7, whose switch
+driver is not in mainline: connections stop after 10 to 25 packets, and a
+capture on the port shows the replies with an 802.1Q header. With the
+first version of this patch, the connections run there and the captured
+replies are untagged. Confirmed without that driver in QEMU, with
+dsa_loop changed to use the mtk tag and a model of the switch behind it.
+This version was tested in QEMU, with that setup and nft_flowtable.sh.
 
-Changes in v2:
-- Patches 3 and 4 (new): the PVID check for DEV_PATH_BR_VLAN_KEEP.
-- v1: https://lore.kernel.org/netfilter-devel/20261205211954.22155-1-julius@bairaktaris.de/
+Fixes: 26267bf9bb57 ("netfilter: flowtable: bridge vlan hardware offload and switchdev")
+Fixes: c653d5a78f34 ("netfilter: flowtable: inline vlan encapsulation in xmit path")
+Link: https://github.com/openwrt/openwrt/issues/27001
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+nf_br_utils_hook from Pablo's roaming patch would avoid the dependency on
+the bridge module, but it is not in nf:
+https://lore.kernel.org/netfilter-devel/20261014210256.1573072-1-pablo@netfilter.org/
 
-Julius Bairaktaris (2):
-  netfilter: flowtable: leave the untagged pvid of a bridge port out of
-    the flow
-  selftests: netfilter: nft_flowtable.sh: cover the untagged pvid of a
-    bridge port
+ include/linux/if_bridge.h             |  8 +++++
+ include/net/netfilter/nf_flow_table.h | 17 +++++++---
+ net/bridge/br_vlan.c                  | 49 +++++++++++++++++++++++----
+ net/netfilter/Kconfig                 |  1 +
+ net/netfilter/nf_flow_table_core.c    |  2 --
+ net/netfilter/nf_flow_table_ip.c      | 28 +++++++++++++--
+ net/netfilter/nf_flow_table_offload.c | 10 ++----
+ net/netfilter/nf_flow_table_path.c    | 46 ++++++++++++++++++++-----
+ 8 files changed, 130 insertions(+), 31 deletions(-)
 
- include/linux/if_bridge.h                     |   8 ++
- include/net/netfilter/nf_flow_table.h         |  17 ++-
- net/bridge/br_vlan.c                          |  49 ++++++-
- net/netfilter/Kconfig                         |   1 +
- net/netfilter/nf_flow_table_core.c            |   2 -
- net/netfilter/nf_flow_table_ip.c              |  28 +++-
- net/netfilter/nf_flow_table_offload.c         |  10 +-
- net/netfilter/nf_flow_table_path.c            |  46 ++++--
- .../selftests/net/netfilter/nft_flowtable.sh  | 136 ++++++++++++++++++
- 9 files changed, 266 insertions(+), 31 deletions(-)
-
-
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+diff --git a/include/linux/if_bridge.h b/include/linux/if_bridge.h
+index 75673b8bffcb8..5c5fc35bbf9be 100644
+--- a/include/linux/if_bridge.h
++++ b/include/linux/if_bridge.h
+@@ -148,6 +148,8 @@ int br_vlan_get_info(const struct net_device *dev, u16 vid,
+ 		     struct bridge_vlan_info *p_vinfo);
+ int br_vlan_get_info_rcu(const struct net_device *dev, u16 vid,
+ 			 struct bridge_vlan_info *p_vinfo);
++bool br_vlan_is_untagged_pvid_rcu(const struct net_device *dev, __be16 proto,
++				  u16 vid);
+ bool br_mst_enabled(const struct net_device *dev);
+ int br_mst_get_info(const struct net_device *dev, u16 msti, unsigned long *vids);
+ int br_mst_get_state(const struct net_device *dev, u16 msti, u8 *state);
+@@ -184,6 +186,12 @@ static inline int br_vlan_get_info_rcu(const struct net_device *dev, u16 vid,
+ 	return -EINVAL;
+ }
+ 
++static inline bool br_vlan_is_untagged_pvid_rcu(const struct net_device *dev,
++						__be16 proto, u16 vid)
++{
++	return false;
++}
++
+ static inline bool br_mst_enabled(const struct net_device *dev)
+ {
+ 	return false;
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 7cdd8f7256ba3..0c3d38f52cfeb 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -3,6 +3,7 @@
+ 
+ #include <linux/in.h>
+ #include <linux/in6.h>
++#include <linux/if_vlan.h>
+ #include <linux/netdevice.h>
+ #include <linux/rhashtable-types.h>
+ #include <linux/rcupdate.h>
+@@ -153,8 +154,7 @@ struct flow_offload_tuple {
+ 					xmit_type:3,
+ 					encap_num:2,
+ 					needs_gso_segment:1,
+-					tun_num:2,
+-					in_vlan_ingress:2;
++					tun_num:2;
+ 	u16				mtu;
+ 	u32				dst_cookie;
+ 	struct dst_entry		*dst_cache;
+@@ -223,8 +223,7 @@ struct nf_flow_route {
+ 			} encap[NF_FLOW_TABLE_ENCAP_MAX];
+ 			struct flow_offload_tunnel tun;
+ 			u8			num_encaps:2,
+-						num_tuns:2,
+-						ingress_vlans:2;
++						num_tuns:2;
+ 		} in;
+ 		struct {
+ 			u32			ifindex;
+@@ -413,6 +412,16 @@ static inline bool nf_flow_pppoe_proto(struct sk_buff *skb, __be16 *inner_proto)
+ 	return true;
+ }
+ 
++/* A vlan device on a bridge port takes its frames before the bridge does. */
++static inline bool nf_flow_vlan_dev_on_port(struct net_device *port,
++					    __be16 proto, u16 vid)
++{
++	struct net_device *vdev = __vlan_find_dev_deep_rcu(port, proto, vid);
++
++	/* __vlan_find_dev_deep_rcu() also looks at the bridge */
++	return vdev && dev_get_iflink(vdev) == port->ifindex;
++}
++
+ #define NF_FLOW_TABLE_STAT_INC(net, count) __this_cpu_inc((net)->ft.stat->count)
+ #define NF_FLOW_TABLE_STAT_DEC(net, count) __this_cpu_dec((net)->ft.stat->count)
+ #define NF_FLOW_TABLE_STAT_INC_ATOMIC(net, count)	\
+diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
+index f88b8c0d4da01..b4215e87cc368 100644
+--- a/net/bridge/br_vlan.c
++++ b/net/bridge/br_vlan.c
+@@ -60,18 +60,21 @@ static bool __vlan_flags_update(struct net_bridge_vlan *v, u16 flags,
+ 	if (!commit)
+ 		goto out;
+ 
+-	if (flags & BRIDGE_VLAN_INFO_PVID) {
+-		if (pvid != v)
+-			RCU_INIT_POINTER(vg->pvid, v);
+-	} else if (pvid == v) {
++	if (pvid == v && !(flags & BRIDGE_VLAN_INFO_PVID))
+ 		RCU_INIT_POINTER(vg->pvid, NULL);
+-	}
+ 
+ 	if (flags & BRIDGE_VLAN_INFO_UNTAGGED)
+ 		vlan_flags |= BRIDGE_VLAN_INFO_UNTAGGED;
+ 	else
+ 		vlan_flags &= ~BRIDGE_VLAN_INFO_UNTAGGED;
+-	WRITE_ONCE(v->flags, vlan_flags);
++
++	/* v leaves the pvid before its flags change and becomes the pvid after
++	 * that, for br_vlan_is_untagged_pvid_rcu().
++	 */
++	smp_store_release(&v->flags, vlan_flags);
++
++	if (pvid != v && (flags & BRIDGE_VLAN_INFO_PVID))
++		rcu_assign_pointer(vg->pvid, v);
+ 
+ out:
+ 	return change;
+@@ -1593,6 +1596,40 @@ int br_vlan_get_info_rcu(const struct net_device *dev, u16 vid,
+ }
+ EXPORT_SYMBOL_GPL(br_vlan_get_info_rcu);
+ 
++/**
++ * br_vlan_is_untagged_pvid_rcu - check for the untagged pvid of a bridge port
++ * @dev: bridge port
++ * @proto: vlan protocol
++ * @vid: vlan id
++ *
++ * Return: true if @dev is a port of a vlan filtering bridge with vlan protocol
++ * @proto, @vid is the pvid of the port and the port sends it untagged.
++ */
++bool br_vlan_is_untagged_pvid_rcu(const struct net_device *dev, __be16 proto,
++				  u16 vid)
++{
++	const struct net_bridge_vlan_group *vg;
++	const struct net_bridge_vlan *v;
++	const struct net_bridge_port *p;
++
++	p = br_port_get_check_rcu(dev);
++	if (!p || !br_opt_get(p->br, BROPT_VLAN_ENABLED) ||
++	    p->br->vlan_proto != proto)
++		return false;
++
++	vg = nbp_vlan_group_rcu(p);
++	v = vg ? rcu_dereference(vg->pvid) : NULL;
++	if (!v || v->vid != vid)
++		return false;
++
++	/* pairs with __vlan_flags_update() */
++	if (!(smp_load_acquire(&v->flags) & BRIDGE_VLAN_INFO_UNTAGGED))
++		return false;
++
++	return v == rcu_access_pointer(vg->pvid);
++}
++EXPORT_SYMBOL_GPL(br_vlan_is_untagged_pvid_rcu);
++
+ static int br_vlan_is_bind_vlan_dev(const struct net_device *dev)
+ {
+ 	return is_vlan_dev(dev) &&
+diff --git a/net/netfilter/Kconfig b/net/netfilter/Kconfig
+index 09874c26fd135..950facb870774 100644
+--- a/net/netfilter/Kconfig
++++ b/net/netfilter/Kconfig
+@@ -710,6 +710,7 @@ config NF_FLOW_TABLE_INET
+ 
+ config NF_FLOW_TABLE
+ 	tristate "Netfilter flow table module"
++	depends on BRIDGE || !BRIDGE_VLAN_FILTERING
+ 	depends on NETFILTER_INGRESS
+ 	depends on NF_CONNTRACK
+ 	depends on NF_TABLES
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 6fe49199b2c22..13463f7cd27f3 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -115,8 +115,6 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 	for (i = route->tuple[dir].in.num_encaps - 1; i >= 0; i--) {
+ 		flow_tuple->encap[j].id = route->tuple[dir].in.encap[i].id;
+ 		flow_tuple->encap[j].proto = route->tuple[dir].in.encap[i].proto;
+-		if (route->tuple[dir].in.ingress_vlans & BIT(i))
+-			flow_tuple->in_vlan_ingress |= BIT(j);
+ 		j++;
+ 	}
+ 
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index f120de02e6f5b..b1e33083a7e46 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -8,6 +8,7 @@
+ #include <linux/ipv6.h>
+ #include <linux/netdevice.h>
+ #include <linux/if_ether.h>
++#include <linux/if_bridge.h>
+ #include <linux/if_vlan.h>
+ #include <net/gre.h>
+ #include <net/gso.h>
+@@ -156,8 +157,22 @@ struct nf_flowtable_ctx {
+ 		/* IP tunnel protocol */
+ 		u8 inner_proto;
+ 	} tun;
++	bool			br_pvid;
+ };
+ 
++/* The flow does not carry the untagged pvid of a bridge port, but a switch may
++ * add it to the frames it hands to the cpu.
++ */
++static bool nf_flow_br_pvid_untagged(const struct sk_buff *skb)
++{
++	u16 vid = skb_vlan_tag_get_id(skb);
++
++	return netif_is_bridge_port(skb->dev) &&
++	       skb->protocol != htons(ETH_P_8021Q) &&
++	       br_vlan_is_untagged_pvid_rcu(skb->dev, skb->vlan_proto, vid) &&
++	       !nf_flow_vlan_dev_on_port(skb->dev, skb->vlan_proto, vid);
++}
++
+ static void nf_flow_tuple_encap(struct nf_flowtable_ctx *ctx,
+ 				struct sk_buff *skb,
+ 				struct flow_offload_tuple *tuple)
+@@ -170,9 +185,13 @@ static void nf_flow_tuple_encap(struct nf_flowtable_ctx *ctx,
+ 	int i = 0;
+ 
+ 	if (skb_vlan_tag_present(skb)) {
+-		tuple->encap[i].id = skb_vlan_tag_get_id(skb);
+-		tuple->encap[i].proto = skb->vlan_proto;
+-		i++;
++		if (nf_flow_br_pvid_untagged(skb)) {
++			ctx->br_pvid = true;
++		} else {
++			tuple->encap[i].id = skb_vlan_tag_get_id(skb);
++			tuple->encap[i].proto = skb->vlan_proto;
++			i++;
++		}
+ 	}
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_8021Q):
+@@ -435,6 +454,9 @@ static void nf_flow_encap_pop(struct nf_flowtable_ctx *ctx,
+ 	struct vlan_hdr *vlan_hdr;
+ 	int i;
+ 
++	if (ctx->br_pvid)
++		__vlan_hwaccel_clear_tag(skb);
++
+ 	for (i = 0; i < tuplehash->tuple.encap_num; i++) {
+ 		if (skb_vlan_tag_present(skb)) {
+ 			__vlan_hwaccel_clear_tag(skb);
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 4279511c897bc..c146971dc8676 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -120,7 +120,7 @@ static int nf_flow_rule_match(struct nf_flow_match *match,
+ 
+ 	mask->meta.ingress_ifindex = 0xffffffff;
+ 
+-	if (tuple->encap_num > 0 && !(tuple->in_vlan_ingress & BIT(0)) &&
++	if (tuple->encap_num > 0 &&
+ 	    tuple->encap[0].proto == htons(ETH_P_8021Q)) {
+ 		NF_FLOW_DISSECTOR(match, FLOW_DISSECTOR_KEY_VLAN, vlan);
+ 		nf_flow_rule_vlan_match(&key->vlan, &mask->vlan,
+@@ -129,7 +129,7 @@ static int nf_flow_rule_match(struct nf_flow_match *match,
+ 		vlan_encap = true;
+ 	}
+ 
+-	if (tuple->encap_num > 1 && !(tuple->in_vlan_ingress & BIT(1)) &&
++	if (tuple->encap_num > 1 &&
+ 	    tuple->encap[1].proto == htons(ETH_P_8021Q)) {
+ 		if (vlan_encap) {
+ 			NF_FLOW_DISSECTOR(match, FLOW_DISSECTOR_KEY_CVLAN,
+@@ -701,9 +701,6 @@ nf_flow_rule_route_common(struct net *net, const struct flow_offload *flow,
+ 	for (i = 0; i < tuple->encap_num; i++) {
+ 		struct flow_action_entry *entry;
+ 
+-		if (tuple->in_vlan_ingress & BIT(i))
+-			continue;
+-
+ 		if (tuple->encap[i].proto == htons(ETH_P_8021Q)) {
+ 			entry = flow_action_entry_next(flow_rule);
+ 			if (!entry)
+@@ -717,9 +714,6 @@ nf_flow_rule_route_common(struct net *net, const struct flow_offload *flow,
+ 	for (i = 0; i < other_tuple->encap_num; i++) {
+ 		struct flow_action_entry *entry;
+ 
+-		if (other_tuple->in_vlan_ingress & BIT(i))
+-			continue;
+-
+ 		entry = flow_action_entry_next(flow_rule);
+ 		if (!entry)
+ 			return -1;
+diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
+index 4ca6e09c7f8e8..567b7a682bd46 100644
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -3,6 +3,8 @@
+ #include <linux/module.h>
+ #include <linux/init.h>
+ #include <linux/etherdevice.h>
++#include <linux/if_bridge.h>
++#include <linux/if_vlan.h>
+ #include <linux/netlink.h>
+ #include <linux/netfilter.h>
+ #include <linux/spinlock.h>
+@@ -92,7 +94,6 @@ struct nft_forward_info {
+ 	struct flow_offload_tunnel tun;
+ 	struct dst_entry *tun_dst;
+ 	u8 num_tuns;
+-	u8 ingress_vlans;
+ 	u8 h_source[ETH_ALEN];
+ 	u8 h_dest[ETH_ALEN];
+ 	bool needs_gso_segment;
+@@ -102,6 +103,28 @@ struct nft_forward_info {
+ static bool nft_flowtable_find_dev(const struct net_device *dev,
+ 				   struct nft_flowtable *ft);
+ 
++/* The flow does not carry this vlan: the bridge has to put a frame that comes
++ * from the port without it, or with only the inner tag, into the same vlan.
++ */
++static bool nft_dev_br_pvid_untagged(const struct net_device_path_stack *stack,
++				     const struct nft_forward_info *info, int i)
++{
++	struct net_device *port = (struct net_device *)stack->path[i + 1].dev;
++	const struct net_device_path *path = &stack->path[i];
++	const struct id *inner;
++
++	if (info->num_encaps > 0) {
++		inner = &info->encap[info->num_encaps - 1];
++		if (inner->proto == path->bridge.vlan_proto ||
++		    (eth_type_vlan(inner->proto) &&
++		     nf_flow_vlan_dev_on_port(port, inner->proto, inner->id)))
++			return false;
++	}
++
++	return br_vlan_is_untagged_pvid_rcu(port, path->bridge.vlan_proto,
++					    path->bridge.vlan_id);
++}
++
+ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 			     struct nft_forward_info *info,
+ 			     unsigned char *ha, struct nft_flowtable *ft)
+@@ -166,12 +189,6 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
+ 
+ 			switch (path->bridge.vlan_mode) {
+-			case DEV_PATH_BR_VLAN_UNTAG_HW:
+-				if (info->num_encaps == 0)
+-					goto err_out;
+-
+-				info->ingress_vlans |= BIT(info->num_encaps - 1);
+-				break;
+ 			case DEV_PATH_BR_VLAN_TAG:
+ 				if (info->num_encaps >= NF_FLOW_TABLE_ENCAP_MAX)
+ 					goto err_out;
+@@ -180,13 +197,27 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 				info->encap[info->num_encaps].proto = path->bridge.vlan_proto;
+ 				info->num_encaps++;
+ 				break;
++			case DEV_PATH_BR_VLAN_UNTAG_HW:
+ 			case DEV_PATH_BR_VLAN_UNTAG:
+ 				if (info->num_encaps == 0)
+ 					goto err_out;
+ 
+ 				info->num_encaps--;
++				if (!nft_dev_br_pvid_untagged(stack, info, i))
++					goto err_out;
+ 				break;
+ 			case DEV_PATH_BR_VLAN_KEEP:
++				/* No vlan filtering, or the port sends the vlan
++				 * tagged and the flow carries it.
++				 */
++				if (!path->bridge.vlan_proto ||
++				    (info->num_encaps > 0 &&
++				     info->encap[info->num_encaps - 1].proto ==
++				     path->bridge.vlan_proto))
++					break;
++
++				if (!nft_dev_br_pvid_untagged(stack, info, i))
++					goto err_out;
+ 				break;
+ 			}
+ 			info->xmit_type = FLOW_OFFLOAD_XMIT_DIRECT;
+@@ -262,7 +293,6 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
+ 	}
+ 
+ 	route->tuple[!dir].in.num_encaps = info.num_encaps;
+-	route->tuple[!dir].in.ingress_vlans = info.ingress_vlans;
+ 
+ 	if (info.xmit_type == FLOW_OFFLOAD_XMIT_DIRECT) {
+ 		memcpy(route->tuple[dir].out.h_source, info.h_source, ETH_ALEN);
 -- 
 2.53.0
 
