@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487577;
-	b=el4MCD/Ji7GOl2drc5lQsJ/qd5A8B9VwEbOHcnxFZPseJ/0CKCFEYhyRPzh1rIDJ8kp3
-	 XU9AW4vjHUYAFJc9STCfHDyWtYgsfI55NmKWuyw45NTnOWg1rPIzBt10jG5U5m9LyTztZ
-	 3yRo27Ln8PUFr3e5/3/yhuABE8CnuBwqbP7Nga8SHHJ63WeAy9eihebEPfuF9iQSkgq/V
-	 IPftPc9TNMaj18gKr+udAy+/ahP7GH9tVW+9Ej8EAJAwgJNkes7ywJLrZ1WSA3ZCmfyrj
-	 yN0CuHJhwvp7nQAuLHMuwxqiQH6KBzvCOuQuoEnSgEidRGx46IWzGNO+UfTa8BETRtA==
+	t=1798487582;
+	b=YOKL85OoSM7hLtGNoVn5RWLXKG6FSoWNFRdFtJ+uHbQ6N0RL9OYgdSxDjzBmR6qOsrmj
+	 G3cF7NXg8Ho9lDqMqGeqmG++ebcxUxTR4Sra5q1STyflNvunEKRl5DfYUMQG/IgM3wVKb
+	 p4Y100CiHtvrAJWrQZE+IUchwgJ0G8oi53KjCgtoM6mx+eBLl1SNlH/oC4OmfZ/A4TQ86
+	 OTwWsHOmxggCYKDpYgtTjNkaN9UIesiABL+yICYtjq5JDxp5I5E04Tjuo0bT+vXI9a3z/
+	 +X691Jj+nyRXa9OERUdTHnBM6h5d9QJSNz0HU42LrYIa5pLLNp8Pl6P3zHSbB0iS6zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487582;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=pA430sSBhUgeOQvb9r31+oqttUsuPP4B6n58GyvTwIA=;
-	b=1DWX+wXaZWW9tQ94wW7wl94QEOXlIglQbf5urQ4xuEMZncF1c3LPNgyFeR4Tc55gJuzj
-	 K22f3mpo7zShUA9ctzEuvU+1TvxJcjC1LkbHvGjYiNV9Nc+Mt5MWXMI3f2q1CyC3nmWUo
-	 MwOIlLY6Wryzq7EviN5cJ0bqTwcbz/lcbSAO9oj+6/H5eEbVcY+ya4IPx2swCVjOuSH22
-	 g7UCLfbfSNF1+q9txeDBxoRJrtpmgwhP6IwAgE5CqqEpnkbnqoy+hGz1yB5kFJWk02fnz
-	 AN/QvVOXJYdxbP8dKSwbS8ewOXHE6zVeRMQILt4SmJtciV6NF3wnyRR5zTxz8/OfvfQ==
+	bh=C0KZO/2DPcetxpPc4HcVGg9Ix33qVOxm3Kg87TY0Bzo=;
+	b=4KjTKfAsb5O+xH8P1HwGk9Kvz/OnswUvOEuZNjDLLJz3PTz/FfhfiQPiOmDRciu+kF9J
+	 na6RVDFvxGuXmhGcE5Q+Z8HJ3tu4GUZrfC55vJfPB5QZc5EkxiBmJibP34u/tfekowEcQ
+	 TWH/zvELEDTx23EAAuy0XFLt8rx9XwIG/4GZPETf8bpFkW110FSoaQio5i7W/qJ8O5R6S
+	 74H1laV8fhXhMBGskb/WTAJEGFseVRfRZIvwaNoc8Y7Pxrg/US2AElF8OqS8h0th0W32z
+	 J2Eahfjlup1rkVtNjQaPlZIq2H4WvBGFyJGPJCp5UCkJu9aLbvOHAL3MLQ/AFS3LIaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=my1Y93+F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHMJbcs8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA46606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6B6606A335
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=my1Y93+F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875551F000DB;
-	Mon, 28 Dec 2026 19:52:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHMJbcs8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271C51F000DA;
+	Mon, 28 Dec 2026 19:52:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798487577;
-	bh=pA430sSBhUgeOQvb9r31+oqttUsuPP4B6n58GyvTwIA=;
+	s=k20260515; t=1798487581;
+	bh=C0KZO/2DPcetxpPc4HcVGg9Ix33qVOxm3Kg87TY0Bzo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=my1Y93+FG8HrAMnv5UqhxGpjlH2YpQxeVVpp34FrJ7dUKp+obEb8B3rc3yLdNQo+1
-	 CNGRft6cjn5KEnf0YxTWA6XpjXc1JQQVMU0ycOXmF6VrgF05TxjFoKJcOjgmVD8WS7
-	 JL8drFP5jnTp5j4+OKKj5uNRZ8ttYeq3CAcwQ1MuQEoXEEnYnyElWVdpuIQJMkyqBb
-	 YKdb6ONkani2E0Rqt0H5wPyg2wO4V+wNiyrt2In7DRnyv9bmrC28bP0462PculKdL0
-	 EiS2jnEvMnhrqNnfr4HpirIrjztZlB4BxwYvUDCczklO7UMEj2pW79xeKjhO0+lno7
-	 jppHAp0HUK78g==
+	b=WHMJbcs8+23gPP298KRINrxUsA0/f6r/Kf190pHayywnWfqui+LjKPF/fkYKVd3wE
+	 A2Z1iZYBWfGJB8FR2ix2ID3tb76k0cM8yIEHUcmIFonIpdBBYrMQpM+x+MjePoQK/L
+	 KPUm4Pw+Wb51YA4WqBCu9ZBfCNRAAw21UEPEUryuYhokVyu8SugMUqUZKf+IzjKQHU
+	 cs6WFwvf83fX0YN3iKUEBmqRI1v8h5rhUDca2nnE6LpFnrFniO1OJ2Aqh5c8Y4TW+q
+	 TQf7IGV60+jE+rvFH2ST3TwKSC7wai2JgB9iojkPP9rl+0m3zuVHenkQG3QtoMaN7Y
+	 HpMUwHk0qYanw==
 From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 28 Dec 2026 20:52:46 +0100
-Subject: [PATCH net v2 1/2] net: dsa: restore DSCP mappings from the
- remaining APP entries
+Date: Mon, 28 Dec 2026 20:52:47 +0100
+Subject: [PATCH net v2 2/2] net: dcb: include all matching priorities in
+ the APP mask
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-dcb-app-mask-v2-1-77f6b3258096@kernel.org>
+Message-Id: <20261228-dcb-app-mask-v2-2-77f6b3258096@kernel.org>
 References: <20261228-dcb-app-mask-v2-0-77f6b3258096@kernel.org>
 In-Reply-To: <20261228-dcb-app-mask-v2-0-77f6b3258096@kernel.org>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -67,166 +67,68 @@ Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
  netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-Deleting a DSCP APP entry passes its priority directly to the driver's
-port_del_dscp_prio callback, even when other priorities remain for the
-same DSCP. If the deleted priority matches the hardware mapping, drivers
-such as ocelot, ksz and yt921x clear it instead of selecting a remaining
-priority.
+A selector/protocol pair can have more than one IEEE APP priority.
+dcb_ieee_getapp_mask() currently returns only the first matching entry,
+so the mask contains one bit instead of all configured priorities. New
+entries are inserted at the head of the list, making callers select the
+most recently added priority regardless of their intended policy.
 
-This also breaks a downward "dcb app replace" once dcb_ieee_getapp_mask()
-returns all matching priorities: adding DSCP 5 priority 2 alongside
-priority 7 keeps hardware at 7, then deleting priority 7 clears the
-mapping despite the remaining priority 2 entry.
+Walk the APP list under dcb_lock and accumulate every entry matching the
+network device, selector and protocol. Restore the bitmap semantics lost
+when the lookup loop was replaced with dcb_app_lookup(), and clarify the
+input argument and bitmap result in the function documentation.
 
-Add a helper that programs the highest priority in the current APP mask,
-or deletes the old mapping when the mask is empty. Use it after deleting
-an APP entry and when rolling back failed additions or deletions. Restore
-the local APP table before restoring hardware, including failures while
-replicating a global DSCP mapping to other ports. Preserve the original
-error and report failures of the restoration attempt.
+DSA selects the highest configured priority. Its DSCP users include
+felix/ocelot, ksz and yt921x; rtl8365mb also uses the default-priority
+path. Apply this together with the preceding DSA delete and rollback fix
+so that removing the highest priority selects a remaining entry.
 
-This prepares DSA for the complete APP bitmap returned by the following
-DCB fix. The existing single-match lookup still limits priority selection
-until that fix is applied.
+The exported helper also serves non-DSA callers. FCoE and iSCSI users
+that select the lowest set bit now select the lowest configured priority.
+ixgbe can retain its current FCoE priority while it remains in the mask,
+and its FCoE fallback and VF default UP selection see all configured
+priorities instead of just the newest entry.
 
-Fixes: 47d75f782206 ("net: dsa: report and change port dscp priority using dcbnl")
+Codex assisted with diagnosis, development and the revised description.
+
+Fixes: 716b31abbd39 ("dcbnl: Move dcb app lookup code into dcb_app_lookup()")
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- net/dsa/user.c | 82 +++++++++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 55 insertions(+), 27 deletions(-)
+ net/dcb/dcbnl.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/net/dsa/user.c b/net/dsa/user.c
-index 041f9060c8ef..21d533c73bb3 100644
---- a/net/dsa/user.c
-+++ b/net/dsa/user.c
-@@ -2290,13 +2290,36 @@ static int dsa_user_dcbnl_ieee_global_dscp_setdel(struct net_device *dev,
- 	return err;
- }
+diff --git a/net/dcb/dcbnl.c b/net/dcb/dcbnl.c
+index 95250658ecc1..047e895af4bc 100644
+--- a/net/dcb/dcbnl.c
++++ b/net/dcb/dcbnl.c
+@@ -2093,9 +2093,9 @@ int dcb_setapp(struct net_device *dev, struct dcb_app *new)
+ EXPORT_SYMBOL(dcb_setapp);
  
-+/* Program the highest remaining APP priority, or remove the old mapping. */
-+static int dsa_user_dcbnl_update_dscp_prio(struct net_device *dev,
-+					   struct dcb_app *app, u8 old_prio)
-+{
-+	struct dsa_port *dp = dsa_user_to_port(dev);
-+	struct dsa_switch *ds = dp->ds;
-+	unsigned long mask = dcb_ieee_getapp_mask(dev, app);
-+
-+	if (mask) {
-+		if (!ds->ops->port_add_dscp_prio)
-+			return -EOPNOTSUPP;
-+
-+		return ds->ops->port_add_dscp_prio(ds, dp->index, app->protocol,
-+						 __fls(mask));
+ /**
+- * dcb_ieee_getapp_mask - retrieve the IEEE DCB application priority
++ * dcb_ieee_getapp_mask - retrieve the IEEE DCB application priority bitmap
+  * @dev: network interface
+- * @app: where to store the retrieve application data
++ * @app: application selector and protocol to match
+  *
+  * Helper routine which on success returns a non-zero 802.1Qaz user
+  * priority bitmap otherwise returns 0 to indicate the dcb_app was
+@@ -2107,9 +2107,12 @@ u8 dcb_ieee_getapp_mask(struct net_device *dev, struct dcb_app *app)
+ 	u8 prio = 0;
+ 
+ 	spin_lock_bh(&dcb_lock);
+-	itr = dcb_app_lookup(app, dev->ifindex, -1);
+-	if (itr)
+-		prio |= 1 << itr->app.priority;
++	list_for_each_entry(itr, &dcb_app_list, list) {
++		if (itr->app.selector == app->selector &&
++		    itr->app.protocol == app->protocol &&
++		    itr->ifindex == dev->ifindex)
++			prio |= BIT(itr->app.priority);
 +	}
-+
-+	if (!ds->ops->port_del_dscp_prio)
-+		return -EOPNOTSUPP;
-+
-+	return ds->ops->port_del_dscp_prio(ds, dp->index, app->protocol,
-+					 old_prio);
-+}
-+
- static int __maybe_unused
- dsa_user_dcbnl_add_dscp_prio(struct net_device *dev, struct dcb_app *app)
- {
- 	struct dsa_port *dp = dsa_user_to_port(dev);
- 	struct dsa_switch *ds = dp->ds;
- 	unsigned long mask, new_prio;
--	int err, port = dp->index;
-+	int err, restore_err, port = dp->index;
- 	u8 dscp = app->protocol;
+ 	spin_unlock_bh(&dcb_lock);
  
- 	if (!ds->ops->port_add_dscp_prio)
-@@ -2316,23 +2339,26 @@ dsa_user_dcbnl_add_dscp_prio(struct net_device *dev, struct dcb_app *app)
- 	new_prio = __fls(mask);
- 
- 	err = ds->ops->port_add_dscp_prio(ds, port, dscp, new_prio);
--	if (err) {
--		dcb_ieee_delapp(dev, app);
--		return err;
--	}
-+	if (err)
-+		goto restore_app;
- 
- 	if (!ds->dscp_prio_mapping_is_global)
- 		return 0;
- 
- 	err = dsa_user_dcbnl_ieee_global_dscp_setdel(dev, app, false);
--	if (err) {
--		if (ds->ops->port_del_dscp_prio)
--			ds->ops->port_del_dscp_prio(ds, port, dscp, new_prio);
--		dcb_ieee_delapp(dev, app);
--		return err;
--	}
-+	if (!err)
-+		return 0;
- 
--	return 0;
-+restore_app:
-+	/* Restore the APP table before choosing the hardware priority. */
-+	restore_err = dcb_ieee_delapp(dev, app);
-+	if (!restore_err)
-+		restore_err = dsa_user_dcbnl_update_dscp_prio(dev, app, new_prio);
-+	if (restore_err)
-+		netdev_err(dev, "Failed to restore DSCP priority mapping: %d\n",
-+			   restore_err);
-+
-+	return err;
- }
- 
- static int __maybe_unused dsa_user_dcbnl_ieee_setapp(struct net_device *dev,
-@@ -2386,8 +2412,7 @@ dsa_user_dcbnl_del_dscp_prio(struct net_device *dev, struct dcb_app *app)
- {
- 	struct dsa_port *dp = dsa_user_to_port(dev);
- 	struct dsa_switch *ds = dp->ds;
--	int err, port = dp->index;
--	u8 dscp = app->protocol;
-+	int err, restore_err;
- 
- 	if (!ds->ops->port_del_dscp_prio)
- 		return -EOPNOTSUPP;
-@@ -2396,25 +2421,28 @@ dsa_user_dcbnl_del_dscp_prio(struct net_device *dev, struct dcb_app *app)
- 	if (err)
- 		return err;
- 
--	err = ds->ops->port_del_dscp_prio(ds, port, dscp, app->priority);
--	if (err) {
--		dcb_ieee_setapp(dev, app);
--		return err;
--	}
-+	err = dsa_user_dcbnl_update_dscp_prio(dev, app, app->priority);
-+	if (err)
-+		goto restore_app;
- 
- 	if (!ds->dscp_prio_mapping_is_global)
- 		return 0;
- 
- 	err = dsa_user_dcbnl_ieee_global_dscp_setdel(dev, app, true);
--	if (err) {
--		if (ds->ops->port_add_dscp_prio)
--			ds->ops->port_add_dscp_prio(ds, port, dscp,
--						    app->priority);
--		dcb_ieee_setapp(dev, app);
--		return err;
--	}
-+	if (!err)
-+		return 0;
- 
--	return 0;
-+restore_app:
-+	/* The deleted entry need not have been the highest priority. */
-+	restore_err = dcb_ieee_setapp(dev, app);
-+	if (!restore_err)
-+		restore_err = dsa_user_dcbnl_update_dscp_prio(dev, app,
-+							      app->priority);
-+	if (restore_err)
-+		netdev_err(dev, "Failed to restore DSCP priority mapping: %d\n",
-+			   restore_err);
-+
-+	return err;
- }
- 
- static int __maybe_unused dsa_user_dcbnl_ieee_delapp(struct net_device *dev,
+ 	return prio;
 
 -- 
 2.98.0
