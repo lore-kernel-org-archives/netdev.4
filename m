@@ -1,76 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470352;
-	b=zTrxMjaj7LChBWLtRCYcpiWk7sE6xG0X0s3HLSRg2ysRbRf7/VF/qjX+PXHZiZJI5//M
-	 HjVRXBxdvu7j0e3w2PGMZmBgzRn9tSfK7SXNmI8o/vHd3DSyP+KnuPkiaHI+syKpPUYph
-	 jQlPLYSYefINJMdZuhNf+dxQ5KkY+eicnxXQkv5/gUxh3eS6BwTyPI84Ld/6NAHSFyh5t
-	 QEeQ9FQUk41zATtLs6WjhQXjCc+mI3rI8+/QK2PjbrA1j6fjhqRUH8LOvhVyq/6BtCEuX
-	 9uDeJXWtzDQ+nFZ8JCratlLouT+MWUPPHYpdRlGmIGnluI2KOHoZbKleo6lq1+MOB+A==
+	t=1798470697;
+	b=ZXAr73WOnx9q99ic+mrDYJEg9j3bH7rWpP2bazR6YX6zSz1FjunHeZsQyjCiK0d7TQyj
+	 ciU+o9MMgPDkoYIuW2fTbKwcuAgt2jEGqqGSS+gGFq3hIFxJpdjNSRLp1z8NlpDzEyXYr
+	 /yYHrO72HlNN7IZ0f52C+7DKlB67h3g3XtpTsdvnNcoxa1AvBD9AJ5HcdtfqiheHyAo75
+	 aSo2OgbuAgWoevOp9b0EZ7QjAcisikjlUxJid/S/tm4DL9DiqWknlwab/YPCNLeIA17Ab
+	 tuwcMwRC2dKm+KvM+JAoX9CbLwKsYVywsqTeShTKO6ZsyOGd1s54AlFyq8CDwNdl6Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470352;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=+lCo/97DIO4RlA1YDwjJRx59OvNaXDrZdxKK0/zvzDg=;
-	b=2S66wAKZ6tkP3t1pNEF3GXcUAnAnB3aOWhBas8huv+wpuaknNGRPboKr27sUMaaHG8b8
-	 vnttNkZ03NghJnWQHynxJOgUUtAXoEMtdmNVagHacAnJQC7VVM7sQTrzY4p3dEya/K49/
-	 1AlLLHTWElbm/L3qjBwLHzwlNeudbMN8ZXdsH8O+yUpq4LHt0jTwW1qR50JvGPF+fqYx4
-	 gW/Ddci0hH831eNNU2vNzr8WjKLx4Wzi8PMA2fjlDHjCpevt1ZOvM5FIG8FMeUzI++sig
-	 Ffc9kcYzmNq0Q6hnmwJe1U1caKr8kelVMgDZMaxq9dSRY8jbJjnfNmH1uGxvTUQsqqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470697;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
+	b=GWUdlw4Kar422O6j1eUlAg7hebE039nEsZlX96n7Cm02AeNAmTH8gh0YVScIc1tWIhGO
+	 WtCmZvggD8ax6MXWzhC/u8Axr7/AqyZZisk7chrrL9Svt4k/ueLDtSuieJ7q0r86vsOwW
+	 I8FMTGlXYh1Z+jIYt8nSb6He9OVfVXvzujUnJNIhgSSmkA1U9mw91dygOc5E15h+SAiJ/
+	 YVgcO9ZAROUoraYpQ3i0y0w+yTuQhkhuw+AJqocp+QJC+hqjC5W9l27TOWAF5WCRiIFKz
+	 CSx0+Ne7yzc40DVg/TeXaZVHj0vtyJOW2sGLJy3CSXqy9QdGJB1WwPWsH3KMcm7fU1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dBvAGqbk;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B24606A31F;
-	Mon, 28 Dec 2026 15:05:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B24606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5FC606A689
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 15:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dBvAGqbk
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jyfm61nxTz9v1g;
-	Mon, 28 Dec 2026 16:05:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798470342;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+lCo/97DIO4RlA1YDwjJRx59OvNaXDrZdxKK0/zvzDg=;
-	b=dBvAGqbkXEYbi1qvWjCpLGGDXrwpvd7CseWbzIeSc7k8MNC0t6Sp0ojhCxYpSPzztyfwui
-	8nAKnf82Tp6yT8aT+Ux1TAMKeQ9gPnxhz+InVnEHWXzGyANgjx0O5FlruRVRvSiJCDmJoQ
-	QUKQ4xwneN8ge9p+o332RLTjy2nE3hXJNPzV1FDOivub6p+N7cGwExiGcmELg8Pv1Jtv2Y
-	d+klR3cLzK6w9OiytyMW2pelFn6nAIH06DMxHS7JPfLdR8772D0uqfgVWqoZSO4yGT77Rc
-	3lSugRk3NNBMP+TejA9f+lgIP+Ei54ZGaC8n8IYitgwhQi55cMuWjKZIHuOujw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	pablo@netfilter.org,
-	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v2 2/5] docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
-Date: Mon, 28 Dec 2026 16:05:28 +0100
-Message-ID: <20261228150529.678032-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228024749.1312869-3-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-3-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD611F000DB;
+	Mon, 28 Dec 2026 15:11:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798470696;
+	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=MPu3OzMRunnGc3D/rBuE3UBAE/IUIR2G8jst36bbJ1WHO6UlxT9J2GnEHhMdmE73r
+	 vdkCacsfXPnsN3uIdwsp/9HwPkRKJ4bxzVB9sYTORJvIOqyTiaKUfPpPlkPhcMtw/w
+	 1ubTjQTzeAB5F9eAiUi2YIVorJpb2bufbZi+/gotHQwIDUpRF6XBhh7KSf22nuaoMB
+	 1xK6vEoX/HAXCJ/4x/3ih39NlB8ZiTT76eFR1toybVtlYT7J/iWRzRhncHlaouD8wC
+	 9fW8Epdy9mucYnTUk8NK2gIDiWYmXBUzKkxGwgzNDXcfR76KC3d9ZwADldcMr1BzvH
+	 oBvV3lSbscrmw==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 41DEDF40066;
+	Mon, 28 Dec 2026 10:11:35 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 28 Dec 2026 10:11:35 -0500
+X-ME-Sender: <xms:J3wya25arNzdVVUvbEwYYbCsX6IHuqd1iAwEK-xZbd_E_ASo0wq0VA>
+    <xme:J3wya6somGtOnY-xzrt_ce4C0mwcrreSKORdFjcOHNijyAuGu4i--zIpvYGQ7avvT
+    KH4DQhb2531zNVAcWiFlSr01hbGuXnI4IoYAl6h6icXfLoZcVbX5U3d>
+X-ME-Proxy-Cause: dmFkZTGYF3JbjWv55JkfUfh/jYASBdk7VNFK1P9Skoin6Up91gQ9OfjqX5QzLj8NWvGxxO
+    +foO/IwnSB42EVYcLuPn26rGm37NdSb0tlXyRSfDTITvEyyG3+AliX0WPfywvP5S8hNKif
+    8alAzBC+TaM1lGzkiVHWEQGVOrnt4OOlzNDG7fDCW6sdt6Bh2IPKNy9xGHuNoiUj1gsNmv
+    rd82oanEP26k9oDCbzKWn/uAvjNIwcgwR9JnbzTyQ7dglzjYypQ3MGwhsoWpPCIlRqWB++
+    hChRPmVtlnx8BxrO6+HXF278n8Qx1yGvtNRj+QwMavRL1wxXHBUNZ+pHb7t9X6tkg6I8mU
+    q4Eq8N/vtkx7TaKEFFE9coD8jUMQLDVYw5qsuUq2ictawGca/N1RV7Aa47eg5f/5m2uT7W
+    O0EKXzm8IJAmB09NhwrMzP5Sh2FV+yNZPlmkbTc8S/1HQY5K/2x9CLGhqBaIqEyiIHLqFu
+    SKK1Pxa9jIBUUyy3VM1s2pBHmlfq5CfZ29cBsu0oUDEfpIMry9+buK2G75h6o2CTBdkNl+
+    jJ3ct+tcTOzSIN5IsINSCnJjj+5qfGPBsWBmNTekrkeQOrkVRodTxUwJwrC4Tra27+btaa
+    Nx7UNHprPhz+tf2w8QN8en1AIFPJXKfjDpZLQsNCZmm0fuw6z+FhJahqmH+Q
+X-ME-Proxy: <xmx:J3wya3I1rV9BxG6gQH4ifqvnjuODysgM_ibzrsTGOZuWPY8aQCl1Nw>
+    <xmx:J3wyaxrNSeHBZO_KjxCjg9omemR2IM6bawIegXsoBN2u7pZE0kSE6w>
+    <xmx:J3wya9u6k3OwywHZk-E3Xqka0l__fHLx2udjelW7gXCnp0s0Sj-Nkw>
+    <xmx:J3wyazKdVSl1yaOOAuz_Og7-js57VQuzJIeJRUNwjAYvwsI8ZIBujQ>
+    <xmx:J3wya0q9tERsbWANatTzFJWM8bknW7GnUdAweCDyXMTuoaykk7c8_uES>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1CC7D7839B2; Mon, 28 Dec 2026 10:11:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,63 +77,159 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jyfm61nxTz9v1g
+X-ThreadId: AqVyUWd1heco
+Date: Mon, 28 Dec 2026 10:11:14 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: luob87709@gmail.com
+Cc: "Jeff Layton" <jlayton@kernel.org>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <50636ef6-5edd-4db4-b96f-57e3b4852a72@slotpi15m67>
+In-Reply-To: 
+ <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
+References: 
+ <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
+Subject: Re: [PATCH] SUNRPC: serialize socket callbacks with sk_callback_lock in
+ svcsock
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 10:47:46 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> Describe how the checksum rewriting helpers tell a pseudo-header seed
-> from a complete checksum under CHECKSUM_PARTIAL, and that the helpers
-> do not treat a zero checksum field specially, so callers that may
-> rewrite a disabled UDP checksum have to test for it themselves.
+Hello, thanks for the report.
+
+
+> - __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
+>   context without lock_sock() or bh_lock_sock(),
+> - TCP listening sockets invoke parent->sk_data_ready() from
+>   tcp_child_process() without locking the parent socket, and
+> - sock_wfree() invokes sk->sk_write_space() without lock_sock().
 >
-> Suggested-by: Ralf Lici <ralf@mandelbit.com>
+> As a result, svc_data_ready(), svc_write_space(),
+> svc_tcp_listen_data_ready(), and svc_tcp_state_change() can read
+> sk->sk_user_data concurrently with svc_sock_detach() and dereference
+> svsk after svc_sock_free() has freed it:
 
-Erm... not that I remember actually :)
+None of the three callers listed invokes sk_state_change. Is there a
+caller of sk_state_change that does not hold the socket lock? If not,
+the description shouldn't list svc_tcp_state_change() as affected.
 
-[...]
-> +LCO and checksum rewriting helpers
-> +----------------------------------
-> +
-> +When a header rewrite changes fields that are covered by a checksum field,
-> +inet_proto_csum_replace4(), inet_proto_csum_replace16() and
-> +inet_proto_csum_replace_by_diff() update that field.
-> +
-> +Under CHECKSUM_PARTIAL, two kinds of checksum fields hold the
-> +pseudo-header seed that the device combines with the checksum it
-> +computes, and both are updated as seeds:
-> +
-> +  - the offload target, the field at csum_start + csum_offset;
-> +  - the outer UDP checksum of a GSO tunnel (SKB_GSO_UDP_TUNNEL_CSUM),
-> +    which lies before csum_start.  After a GSO partial segmentation
-> +    (SKB_GSO_PARTIAL) it holds a complete checksum instead.
-> +
-> +skb_csum_is_seed() identifies these fields.
-> +
-> +Any other checksum field in the packet holds a complete checksum, for
-> +instance the LCO checksum of a locally generated encapsulated packet, a
-> +transport header aggregated by GRO, or a transport header embedded in an
-> +ICMP error.  It is updated in place, in the same way as when ip_summed is
-> +not CHECKSUM_PARTIAL.
-> +
-> +The helpers do not treat a zero checksum field specially when they
-> +update a complete checksum: zero is a valid checksum value, and a caller
-> +that chains several updates on the same field relies on a zero
-> +intermediate result being updated by the next call.  A UDP checksum of
-> +zero means that the checksum is disabled and cannot be told apart from a
-> +complete checksum of zero, so a caller that rewrites a UDP checksum under
-> +CHECKSUM_PARTIAL leaves a zero field alone unless skb_csum_is_seed()
-> +reports it, as it already does for the other ip_summed values.
 
-This sits under the LCO section, yet much of it describes non-LCO cases
-(offload target, GSO tunnel seed, GRO, ICMP errors) and the last
-paragraph reads like caller-contract instructions for
-inet_proto_csum_replace*.
+> Fixes: 069c225b8820 ("SUNRPC: lock the socket while detaching it")
 
-Keeping a short 3-4 line note under LCO pointing to skb_csum_is_seed
-(and moving any remaining detail into kernel-doc on
-inet_proto_csum_replace4/skb_csum_is_seed) would fit much better IMHO
-(and you could probably merge this into the previous patch).
+Commit 069c225b8820 added lock_sock() and the sk_user_data = NULL
+store to svc_sock_detach(). The callbacks read sk_user_data without a
+lock before that commit as well, so it narrowed this race and did not
+introduce it. Is there an earlier commit this tag should name?
+
+
+> diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+> index 48c4c0ad720e..682970e6c737 100644
+> --- a/net/sunrpc/svcsock.c
+> +++ b/net/sunrpc/svcsock.c
+> @@ -345,20 +345,24 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
+>   */
+>  static void svc_data_ready(struct sock *sk)
+>  {
+> -	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
+> +	void (*odata)(struct sock *sk) = NULL;
+> +	struct svc_sock	*svsk;
+>
+>  	trace_sk_data_ready(sk);
+>
+> +	read_lock_bh(&sk->sk_callback_lock);
+> +	svsk = sk->sk_user_data;
+
+svc_data_ready() runs each time TCP queues received data on a
+connected socket. Taking a BH-disabled rwlock there costs two atomic
+operations on sk_callback_lock for every call, even when the lock is
+not contended. I'd like to find a way to keep that cost out of the
+socket receive path -- or the patch description / cover letter
+should include measurements that demonstrate the performance cost
+of the patch, as it is currently proposed, is acceptable.
+
+<hand waving>
+
+Notice that the callbacks do not need to exclude each other. They
+need the svc_sock to stay allocated until they return. RCU can
+provide that guarantee without a lock in the callbacks. AFAICT:
+
+ - The four callbacks fetch the svc_sock with
+   rcu_dereference_sk_user_data() inside rcu_read_lock().
+
+ - svc_sock_detach() clears the pointer with
+   rcu_assign_sk_user_data(sk, NULL).
+
+ - svc_sock_free() defers kfree(svsk) until after a grace period.
+   struct svc_sock does not have an rcu_head today, so one would
+   need to be added for kfree_rcu().
+
+rcu_assign_sk_user_data() and rcu_dereference_sk_user_data() also
+order the store in svc_setup_socket() against the callbacks, so the
+wmb()/rmb() pair can still go away.
+
+With RCU, a callback can run after svc_sock_detach() has returned
+and before the svc_sock is freed. Can you check that
+svc_xprt_enqueue() and svc_xprt_deferred_close() are safe to call
+on a transport that svc_delete_xprt() is tearing down? I believe
+XPT_BUSY is still set at that point and svc_xprt_enqueue() returns
+early, but each of the four callbacks needs to be checked carefully.
+
+</hand waving>
+
+Folks on netdev who know the socket callback code better than I do,
+please chime in.
+
+
+> @@ -366,15 +370,20 @@ static void svc_data_ready(struct sock *sk)
+>   */
+>  static void svc_write_space(struct sock *sk)
+>  {
+> -	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
+> +	void (*owspace)(struct sock *sk) = NULL;
+> +	struct svc_sock	*svsk;
+>
+> +	read_lock_bh(&sk->sk_callback_lock);
+> +	svsk = sk->sk_user_data;
+>  	if (svsk) {
+> -		/* Refer to svc_setup_socket() for details. */
+> -		rmb();
+>  		trace_svcsock_write_space(&svsk->sk_xprt, 0);
+> -		svsk->sk_owspace(sk);
+> +		owspace = svsk->sk_owspace;
+>  		svc_xprt_enqueue(&svsk->sk_xprt);
+>  	}
+> +	read_unlock_bh(&sk->sk_callback_lock);
+> +
+> +	if (owspace)
+> +		owspace(sk);
+
+I wonder if this new logic can lose a wake-up on a TCP socket.
+svc_xprt_enqueue() now runs before the saved sk_write_space callback.
+On TCP the saved callback is sk_stream_write_space(), which clears
+SOCK_NOSPACE:
+
+net/core/stream.c:sk_stream_write_space() {
+	if (__sk_stream_is_writeable(sk, 1) && sock) {
+		sk_clear_nospace(sk);
+	...
+}
+
+svc_xprt_enqueue() -> svc_xprt_ready() -> svc_tcp_has_wspace() tests
+the same bit:
+
+	return !test_bit(SOCK_NOSPACE, &svsk->sk_sock->flags);
+
+__tcp_check_space() invokes sk_write_space only while SOCK_NOSPACE is
+set. So svc_xprt_ready() sees the bit set and declines to enqueue the
+transport, and then sk_stream_write_space() clears the bit. TCP does
+not invoke sk_write_space again until SOCK_NOSPACE is set again, and a
+transport with XPT_DATA set can sit unqueued.
+
+The RCU version does not need to move the saved callbacks out of the
+critical section, so each callback could keep its current order.
+
 
 -- 
-Ralf Lici
-Mandelbit Srl
+Chuck Lever
