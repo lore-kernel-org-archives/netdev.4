@@ -1,81 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482214;
-	b=UabCzAFyPq70IlI35QMkUJY+Sbxwb5EL+mMedNt6XOEehJmK8EiuFj3+HViJyolj8FHn
-	 2LmHs3Ie2+Hep2Y/4aaRI0OCHgED9TjW0iSi1gOBMlZBN8ONysM9SXluDOLOirDpFnxwX
-	 q56iix9AHxBxB2FpaYnlHJk8CZ3+kF5Vq7/Qm656qdElHjc8UrCU7RvWjh3nhh3G64p+3
-	 ZiGC8TjD2E/NrxxT6XhFQ/EAns0QlArzYhD3Vs3xiawEBFPKMNjTRnzoaURcmCQN0qirM
-	 n+DID/Iyt18DYKYtBZk42XDtBwKa9S0QMs5qwV2R6znsdtbIhLalq71sBN+1dQlohtg==
+	t=1798482999;
+	b=kGXBxzauwmtmuchsU5pAG8bVBW1OZ4EzYo03HXskI28CVVCKY98E5qTymjvZP86YdlW6
+	 91Dbx1wpA2wjSm8La/Ef+gOqvxkeS5pDeEQU3U4aywRTVl6bHvbd8Du+vqy79KI01xW+n
+	 rmcCcgjT8ZLxjQHgio/je6l16T34fpEkJ8OoUxyJ88taaAUKqmQFevY/D/u0+BF9Cceql
+	 pi5U4wteFg/gG1TmaIRBd19DgXveQs5sJqrZ771ZXie6+elmSJ4sLAJG0Hk38GksBKtr4
+	 0g0D0t+8cPpbt1dQ1yQ3wUf+9bXhWkthAjnJdwlVSC9tAqwm0fblXHoiADBuNNhQZWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482214;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=7WNjLEHhLTw19RVWzWFNJp2Ti3du+ExWdR3DkKsRE8g=;
-	b=lhXbKhvnI0I2NBWnCYNb4essg0n8xtH/HoGPdWtU2ExdALL8w7xQMcbaMMWc44Vsrtcn
-	 Ud0M0VAbjcthZe9BQyJM9dIUhPoPRgt35u52CJNMnGPipbYzps/vtc1e547c95GQw5UFp
-	 u2k9EhJvrOr+T92j5bOlCmX+hto/kKFvHyUPHs3oWID8jYd8ComIQT0/JZbNch7pM6s6t
-	 nUyMLkCQsJ/+kx2lxXPqROP5NQBFCYKU4WiOr2QyrlxxbKKqxznbsJMXq6u0L/jbMDPsG
-	 sjakN/OByrkPQAx99jCGQsX1nbFKoTly7hCSyANab9yWpr4DX6YtAtOeM8V3yT7CGNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482999;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=P3h6dxI/JOBKIqtqEO3/lQNMu8XKqlEK1w0IDTgInSU=;
+	b=oIuMq8V8zhMm4yfQ3JYTBQRiwwt8PCSTx2h5D3D1NdmccRf6VVkVgJE4bw6F44JPwkkq
+	 5SMaHTkVXCzowHV06RNOI9GSKhfHPnBwCS0WnhVUqBkaU4deqRqxpT2bTaxDJT85n9OcN
+	 hIRy3wgFfKfxoAQxGO3E44R+kNB8XW2uWzqXnH0Kw7k6q8p085pNl9Skjr4Yiez3PbV+I
+	 Z9+4inVKdWtK2rFEnKoEGsGgURPX6qA6RuwzJt/+k2PBoYJh9lAoCvl8JnHOWTCchhzZK
+	 iw9kynZpg/WBnyYMy5pOupIhYGpXbxbL9PxiRXumnYsaRbhEi9oy2EaAWWTEjQUWedA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=y8fCUBKu;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6NKcFX+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9DE606A31F;
-	Mon, 28 Dec 2026 18:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9DE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDB3606A31F;
+	Mon, 28 Dec 2026 18:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=y8fCUBKu
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 3C8DE22A45;
-	Mon, 28 Dec 2026 20:23:23 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=7WNjLEHhLTw19RVWzWFNJp2Ti3du+ExWdR3DkKsRE8g=; b=y8fCUBKuxUsk
-	7gaH7YVbLdQD1Q13Ul/Swov27NYAd4Tt9WBxCcF62/a8kzNdlUWdVCHjCPp5A48q
-	1Ck9Qv9+oKAriiWxw/VkUzre6EJWMlN8+v2QMT63YX3IG+yBZtr+eAbR+Rrh4pD1
-	mFK/n0dkqbz4yIbtEssIdDZ5n2zPaC6EPDQ+zCPvtvfpTsAW+0bp4fvXG/9WfpHB
-	IX+0USUQ2OOWpknAGTLX+7go2OMQye+KoZ/luktbGBDm7FlNmYiUv9V7Lvqc5ICB
-	uMKGv/GBL/Gg5gAT80jwnuuFglb8oJpsclBWNf1l9XrVe84roH+cl5KEE1fNuXAd
-	HYeH0RJbTiWdeC8AZGWa9pC4gqeGH1gG+VFgXYFPa2pD7s1UOb109t+jsn/9seVi
-	vOZeGrYNFDhjeN7kI/KqZoLFwMUcneM22uFhmnLj3sXXRt8d5elDsJFlbDzqdE9z
-	H/1HzBQfRutmMROEd02WUmKlV6cHL8HURNJd+D/1OWRwMtNVVwm982sr74Dcbp8T
-	Dl95YtQ2Kd8AqtF6hI4fREnKykRn64RVyCmBlSscH5YookJH3cyPAOeI76OaPfMU
-	J4ayHzWvoX8gqpadOeP/FW89c3lAPxqr20MQI1OUleM/IxYD7Y6AeDayTm79tsE0
-	VBexhkwga/TPr5WH2CSWjOh6c+3ftXg=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 28 Dec 2026 20:23:23 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id 9BAA26097F;
-	Mon, 28 Dec 2026 20:23:22 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BSINCTr071296;
-	Mon, 28 Dec 2026 20:23:13 +0200
-Date: Mon, 28 Dec 2026 20:23:12 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: James Sawyer <james@jamessawyer.co.uk>
-cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
-        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-        linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH nf v2] ipvs: use a keyed hash for the LBLC and LBLCR
- caches
-In-Reply-To: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
-Message-ID: <3f2e9b13-841a-5e91-acad-cfbdf9bcd1ef@ssi.bg>
-References: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6NKcFX+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F3E1F000D9;
+	Mon, 28 Dec 2026 18:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798482999;
+	bh=P3h6dxI/JOBKIqtqEO3/lQNMu8XKqlEK1w0IDTgInSU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=n6NKcFX+DtUDrqT4yiL9/gJWVfgw2ydbLwY4ylQdmECJfKkj9O+1RI1FYCWgVVUO/
+	 ihz0R4Sr5MMqpFCyk/x/lDs/lfz6r2biA9Rzbn8D9fEKFoJ2wCKvH/BkAKR1tpluWY
+	 jIylKmJW8QlYT4rhoRCwSkhyrwM3U6yhyMNnPoUUnIjpym1MG8S9edVwazoDzXUDvd
+	 DllSvdg6QYLDlEsp6KaoAImGUst+nVGUkuw0ALEp+aXb+G3WQiSd5PRzG8atA3byZf
+	 SvZpBbqUkyV+8KRSjxp0YgyBwCqeprDQcAEF61Bm+chDwTONTg+cLdqoSvwwyiwDZz
+	 f4Lr8+eOyiXyg==
+Subject: Re: [PATCH net] net/handshake: require CAP_NET_ADMIN to join the
+ tlshd multicast group
+From: netdev-bot+sashiko@kernel.org
+To: security@opensec.in
+Cc: netdev@vger.kernel.org, cel@kernel.org,
+ kernel-tls-handshake@lists.linux.dev, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 18:36:38 +0000
+Message-ID: <179848299829.179043.1516480643972209100@kernel.org>
+In-Reply-To: <20261224182148.3562938-1-security@opensec.in>
+References: <20261224182148.3562938-1-security@opensec.in>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,351 +64,204 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-	Hello,
+Critical: 0 · High: 0 · Medium: 1 · Low: 4
 
-On Thu, 24 Dec 2026, James Sawyer via B4 Relay wrote:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> From: James Sawyer <james@jamessawyer.co.uk>
-> 
-> ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
-> with hash_32() of the packet's destination address. hash_32() has no
-> key, and an IPv6 address is first folded by XOR-ing its four words, so
-> anyone who can send traffic through a fwmark LBLC/LBLCR service can
-> choose destinations that all land in one of the 1024 buckets. Commit
-> 2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
-> at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
-> them.
-> 
-> A packet for an uncached destination walks its bucket twice: in
-> ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
-> svc->sched_lock. Once the cache is full no entry is added, so the same
-> uncached destinations can be sent again and again.
-> 
-> Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
-> cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
-> this patch for the "patched" rows). The service is fwmark-based with the
-> usual "local 0/0" policy route, the cache is pre-filled with 24576
-> entries, and each figure is the mean ip_vs_*_schedule() time over 2000
-> new destinations:
-> 
->                    spread over buckets   all in one bucket
->   LBLC                     4.2 us              970 us
->   LBLC, patched            5.2 us              5.4 us
->   LBLCR                    6.1 us             1028 us
->   LBLCR, patched           6.3 us              6.6 us
-> 
-> Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
-> in softirq.
-> 
-> Hash the whole address with siphash and a random per-table key, as the
-> connection table already does. Compute the bucket once in the schedule
-> function and pass it to the get, new and hash helpers.
-> 
-> The problem was found with an AI coding assistant (Claude, Anthropic)
-> while auditing unkeyed hash tables in the kernel. The assistant also
-> wrote the patch and this changelog and ran the measurements above. I
-> have reviewed all of it.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-
-	Patch looks good to me, thanks!
-
-Acked-by: Julian Anastasov <ja@ssi.bg>
-
-> ---
-> Changes in v2:
-> - Compute the bucket once in the schedule function and pass it to the
->   get, new and hash helpers (Julian Anastasov).
-> - Hash IPv6 addresses with siphash_4u32() over the four address words
->   (Eric Biggers).
-> - Disclose AI assistance in the changelog.
-> - The timings in the changelog were measured with v1. v2 changes no
->   lookup logic and was build-tested only.
-> - Link to v1: https://patch.msgid.link/20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk
-> ---
->  net/netfilter/ipvs/ip_vs_lblc.c  | 44 ++++++++++++++++++++++++----------------
->  net/netfilter/ipvs/ip_vs_lblcr.c | 44 ++++++++++++++++++++++++----------------
->  2 files changed, 52 insertions(+), 36 deletions(-)
-> 
-> diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
-> index e1111c3b2721..4506f927e7de 100644
-> --- a/net/netfilter/ipvs/ip_vs_lblc.c
-> +++ b/net/netfilter/ipvs/ip_vs_lblc.c
-> @@ -42,7 +42,8 @@
->  #include <linux/kernel.h>
->  #include <linux/skbuff.h>
->  #include <linux/jiffies.h>
-> -#include <linux/hash.h>
-> +#include <linux/random.h>
-> +#include <linux/siphash.h>
->  
->  /* for sysctl */
->  #include <linux/fs.h>
-> @@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
->   */
->  struct ip_vs_lblc_table {
->  	struct rcu_head		rcu_head;
-> +	siphash_key_t		hash_key;	/* hash key for bucket */
->  	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
->  	struct timer_list       periodic_timer; /* collect stale entries */
->  	struct ip_vs_service	*svc;		/* pointer back to service */
-> @@ -145,16 +147,19 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
->   *	Returns hash value for IPVS LBLC entry
->   */
->  static inline unsigned int
-> -ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
-> +ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
-> +		   const union nf_inet_addr *addr)
->  {
-> -	__be32 addr_fold = addr->ip;
-> -
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af == AF_INET6)
-> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
-> -			    addr->ip6[2]^addr->ip6[3];
-> +		return siphash_4u32((__force u32)addr->all[0],
-> +				     (__force u32)addr->all[1],
-> +				     (__force u32)addr->all[2],
-> +				     (__force u32)addr->all[3],
-> +				     &tbl->hash_key) & IP_VS_LBLC_TAB_MASK;
->  #endif
-> -	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
-> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-> +	       IP_VS_LBLC_TAB_MASK;
->  }
->  
->  
-> @@ -163,10 +168,9 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
->   *	returns bool success.
->   */
->  static void
-> -ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
-> +ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en,
-> +		unsigned int hash)
->  {
-> -	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
-> -
->  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
->  	atomic_inc(&tbl->entries);
->  }
-> @@ -174,10 +178,9 @@ ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
->  
->  /* Get ip_vs_lblc_entry associated with supplied parameters. */
->  static inline struct ip_vs_lblc_entry *
-> -ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
-> +ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl, unsigned int hash,
->  	       const union nf_inet_addr *addr)
->  {
-> -	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
->  	struct ip_vs_lblc_entry *en;
->  
->  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-> @@ -193,12 +196,13 @@ ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
->   * address to a server. Called under spin lock.
->   */
->  static inline struct ip_vs_lblc_entry *
-> -ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
-> -	       u16 af, struct ip_vs_dest *dest)
-> +ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, unsigned int hash,
-> +	       const union nf_inet_addr *daddr, u16 af,
-> +	       struct ip_vs_dest *dest)
->  {
->  	struct ip_vs_lblc_entry *en;
->  
-> -	en = ip_vs_lblc_get(af, tbl, daddr);
-> +	en = ip_vs_lblc_get(af, tbl, hash, daddr);
->  	if (en) {
->  		if (en->dest == dest)
->  			return en;
-> @@ -219,7 +223,7 @@ ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
->  	ip_vs_dest_hold(dest);
->  	en->dest = dest;
->  
-> -	ip_vs_lblc_hash(tbl, en);
-> +	ip_vs_lblc_hash(tbl, en, hash);
->  
->  	return en;
->  }
-> @@ -356,6 +360,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
->  		return -ENOMEM;
->  
->  	svc->sched_data = tbl;
-> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
->  	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
->  		  "current service\n", sizeof(*tbl));
->  
-> @@ -487,11 +492,14 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	struct ip_vs_lblc_table *tbl = svc->sched_data;
->  	struct ip_vs_dest *dest = NULL;
->  	struct ip_vs_lblc_entry *en;
-> +	unsigned int hash;
->  
->  	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
->  
-> +	hash = ip_vs_lblc_hashkey(tbl, svc->af, &iph->daddr);
-> +
->  	/* First look in our cache */
-> -	en = ip_vs_lblc_get(svc->af, tbl, &iph->daddr);
-> +	en = ip_vs_lblc_get(svc->af, tbl, hash, &iph->daddr);
->  	if (en) {
->  		/* We only hold a read lock, but this is atomic */
->  		en->lastuse = jiffies;
-> @@ -521,7 +529,7 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	/* If we fail to create a cache entry, we'll just use the valid dest */
->  	spin_lock_bh(&svc->sched_lock);
->  	if (!tbl->dead)
-> -		ip_vs_lblc_new(tbl, &iph->daddr, svc->af, dest);
-> +		ip_vs_lblc_new(tbl, hash, &iph->daddr, svc->af, dest);
->  	spin_unlock_bh(&svc->sched_lock);
->  
->  out:
-> diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
-> index dfb5bf83750d..3cdf372c8f21 100644
-> --- a/net/netfilter/ipvs/ip_vs_lblcr.c
-> +++ b/net/netfilter/ipvs/ip_vs_lblcr.c
-> @@ -41,7 +41,8 @@
->  #include <linux/jiffies.h>
->  #include <linux/list.h>
->  #include <linux/slab.h>
-> -#include <linux/hash.h>
-> +#include <linux/random.h>
-> +#include <linux/siphash.h>
->  
->  /* for sysctl */
->  #include <linux/fs.h>
-> @@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
->   */
->  struct ip_vs_lblcr_table {
->  	struct rcu_head		rcu_head;
-> +	siphash_key_t		hash_key;	/* hash key for bucket */
->  	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
->  	atomic_t                entries;        /* number of entries */
->  	int                     max_size;       /* maximum size of entries */
-> @@ -308,16 +310,19 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
->   *	Returns hash value for IPVS LBLCR entry
->   */
->  static inline unsigned int
-> -ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
-> +ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
-> +		    const union nf_inet_addr *addr)
->  {
-> -	__be32 addr_fold = addr->ip;
-> -
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af == AF_INET6)
-> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
-> -			    addr->ip6[2]^addr->ip6[3];
-> +		return siphash_4u32((__force u32)addr->all[0],
-> +				     (__force u32)addr->all[1],
-> +				     (__force u32)addr->all[2],
-> +				     (__force u32)addr->all[3],
-> +				     &tbl->hash_key) & IP_VS_LBLCR_TAB_MASK;
->  #endif
-> -	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
-> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-> +	       IP_VS_LBLCR_TAB_MASK;
->  }
->  
->  
-> @@ -326,10 +331,9 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
->   *	returns bool success.
->   */
->  static void
-> -ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
-> +ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en,
-> +		 unsigned int hash)
->  {
-> -	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
-> -
->  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
->  	atomic_inc(&tbl->entries);
->  }
-> @@ -337,10 +341,9 @@ ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
->  
->  /* Get ip_vs_lblcr_entry associated with supplied parameters. */
->  static inline struct ip_vs_lblcr_entry *
-> -ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
-> +ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl, unsigned int hash,
->  		const union nf_inet_addr *addr)
->  {
-> -	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
->  	struct ip_vs_lblcr_entry *en;
->  
->  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-> @@ -356,12 +359,13 @@ ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
->   * IP address to a server. Called under spin lock.
->   */
->  static inline struct ip_vs_lblcr_entry *
-> -ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
-> -		u16 af, struct ip_vs_dest *dest)
-> +ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, unsigned int hash,
-> +		const union nf_inet_addr *daddr, u16 af,
-> +		struct ip_vs_dest *dest)
->  {
->  	struct ip_vs_lblcr_entry *en;
->  
-> -	en = ip_vs_lblcr_get(af, tbl, daddr);
-> +	en = ip_vs_lblcr_get(af, tbl, hash, daddr);
->  	if (!en) {
->  		if (atomic_read(&tbl->entries) >= tbl->max_size * 3 / 2)
->  			return NULL;
-> @@ -380,7 +384,7 @@ ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
->  
->  		ip_vs_dest_set_insert(&en->set, dest, false);
->  
-> -		ip_vs_lblcr_hash(tbl, en);
-> +		ip_vs_lblcr_hash(tbl, en, hash);
->  		return en;
->  	}
->  
-> @@ -518,6 +522,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
->  		return -ENOMEM;
->  
->  	svc->sched_data = tbl;
-> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
->  	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
->  		  "current service\n", sizeof(*tbl));
->  
-> @@ -650,11 +655,14 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	struct ip_vs_lblcr_table *tbl = svc->sched_data;
->  	struct ip_vs_dest *dest;
->  	struct ip_vs_lblcr_entry *en;
-> +	unsigned int hash;
->  
->  	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
->  
-> +	hash = ip_vs_lblcr_hashkey(tbl, svc->af, &iph->daddr);
-> +
->  	/* First look in our cache */
-> -	en = ip_vs_lblcr_get(svc->af, tbl, &iph->daddr);
-> +	en = ip_vs_lblcr_get(svc->af, tbl, hash, &iph->daddr);
->  	if (en) {
->  		en->lastuse = jiffies;
->  
-> @@ -705,7 +713,7 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	/* If we fail to create a cache entry, we'll just use the valid dest */
->  	spin_lock_bh(&svc->sched_lock);
->  	if (!tbl->dead)
-> -		ip_vs_lblcr_new(tbl, &iph->daddr, svc->af, dest);
-> +		ip_vs_lblcr_new(tbl, hash, &iph->daddr, svc->af, dest);
->  	spin_unlock_bh(&svc->sched_lock);
->  
->  out:
-> 
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261223-ipvs-lblc-siphash-059070ac322e
-> 
-> Best regards,
-> --  
-> James Sawyer <james@jamessawyer.co.uk>
-
-Regards
+- [Medium] The new check on joining the "tlshd" group is weaker than the
+  check on the commands an agent must issue.
+- [Low] The patch is tagged Cc: stable with a Fixes: commit from the v6.4
+  cycle, but it uses GENL_MCAST_CAP_NET_ADMIN, which was only added in…
+- [Low] The new code in print_kernel_mcgrp_src()
+  (tools/net/ynl/pyynl/ynl_gen_c.py) handles only `uns-admin-perm` and…
+- [Low] net/handshake: Fixes trailer cites wrong commit 3b3009ea8abb
+- [Low] tools/ynl: print_kernel_mcgrp_src() silently drops unsupported
+  flags
 
 --
-Julian Anastasov <ja@ssi.bg>
 
+net/handshake: require CAP_NET_ADMIN to join the tlshd multicast group
+
+This commit requires CAP_NET_ADMIN to join the "tlshd" multicast group, so
+that an unprivileged listener is no longer mistaken for a handshake agent and
+AUTH_TLS calls do not hold nfsd threads until they time out. The flag is added
+to the handshake netlink spec and to the generated genl.c. ynl_gen_c.py is
+taught to emit it for multicast groups.
+
+> diff --git a/net/handshake/genl.c b/net/handshake/genl.c
+> index 26e3efec64ca7..9b7576b0d515a 100644
+> --- a/net/handshake/genl.c
+> +++ b/net/handshake/genl.c
+> @@ -44,7 +44,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
+>  
+>  static const struct genl_multicast_group handshake_nl_mcgrps[] = {
+>  	[HANDSHAKE_NLGRP_NONE] = { "none", },
+> -	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", },
+> +	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", .flags = GENL_MCAST_CAP_NET_ADMIN, },
+
+[Severity: Low]
+Does the Fixes: tag name the commit that introduced this problem?
+
+Commit 3b3009ea8abb ("net/handshake: Create a NETLINK service for
+handling handshake requests") created handshake_nl_mcgrps[] with only
+the HANDSHAKE_NLGRP_NONE placeholder. There was no "tlshd" group to
+join at that point.
+
+The HANDSHAKE_NLGRP_TLSHD entry, without any capability flag, came with
+commit 2fd5532044a8 ("net/handshake: Add a kernel API for requesting a
+TLSv1.3 handshake"). The same commit added the tlshd group to
+Documentation/netlink/specs/handshake.yaml.
+
+Both commits are from the v6.4 cycle, so the set of affected releases
+does not change. The tag still attributes the bug to the wrong commit,
+which misleads anyone following it through git history or using it to
+track stable backports.
+
+Should the Fixes: tag point at 2fd5532044a8 instead?
+
+[Severity: Medium]
+Is this check weaker than the one applied to the commands an agent has to
+send?
+
+For the flag added to handshake_nl_mcgrps[], the join is checked against the
+user namespace that owns the netns:
+
+net/netlink/genetlink.c:genl_bind() {
+    ...
+		if ((grp->flags & GENL_MCAST_CAP_NET_ADMIN) &&
+		    !ns_capable(net->user_ns, CAP_NET_ADMIN))
+			ret = -EPERM;
+    ...
+}
+
+ACCEPT and DONE in handshake_nl_ops[] use GENL_ADMIN_PERM, which goes through
+netlink_capable() and is checked against init_user_ns:
+
+net/netlink/af_netlink.c:netlink_capable() {
+	return netlink_ns_capable(skb, &init_user_ns, cap);
+}
+
+In a netns owned by a non-initial user namespace, a task with CAP_NET_ADMIN
+only in that namespace could then still join "tlshd", while every ACCEPT or
+DONE it sends fails with -EPERM.
+
+handshake_genl_notify() in net/handshake/netlink.c only looks for a listener:
+
+	if (!genl_has_listeners(&handshake_nl_family, net,
+				proto->hp_handler_class))
+		return -ESRCH;
+
+If a host administrator has started nfsd in that netns, would
+svc_tcp_handshake() in net/sunrpc/svcsock.c still hold an nfsd thread for the
+full SVC_HANDSHAKE_TO on each AUTH_TLS call, instead of failing at once?
+
+The commit message says:
+
+> ACCEPT and DONE already need CAP_NET_ADMIN, so a listener without it can
+> never act as an agent. Require CAP_NET_ADMIN to join the group as well.
+> l2tp got the same change in commit 41055751bb7b ("l2tp: require
+> CAP_NET_ADMIN to join the l2tp multicast group").
+
+This reads as if the two checks were the same privilege. The l2tp commands use
+GENL_UNS_ADMIN_PERM, which matches the l2tp group check, so that commit is not
+an exact precedent.
+
+Could the two checks be aligned, or the remaining case be described in the
+commit message?
+
+[Severity: Low]
+Will this build on all of the stable trees that the tags point at?
+
+The Fixes: commit is from the v6.4 cycle, but GENL_MCAST_CAP_NET_ADMIN in
+include/net/genetlink.h was only added in v6.8 by commit cd4d7263d58a
+("genetlink: Use internal flags for multicast groups").
+
+The 6.6.y series has the "tlshd" entry in handshake_nl_mcgrps[] but not the
+macro (checked at v6.6 and v6.6.120), so net/handshake/genl.c would not
+compile there with this change. The ynl_gen_c.py hunk would not apply to 6.6
+either, since the script was tools/net/ynl/ynl-gen-c.py at that point.
+
+Could the prerequisite be noted on the Cc: stable line? Alternatively, the
+message could say that older trees need .flags = GENL_UNS_ADMIN_PERM, which is
+what genl_bind() tested before cd4d7263d58a.
+
+>  };
+>  
+>  struct genl_family handshake_nl_family __ro_after_init = {
+> diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py b/tools/net/ynl/pyynl/ynl_gen_c.py
+> index 3fdf5efb618a6..cc9579e23a7e4 100755
+> --- a/tools/net/ynl/pyynl/ynl_gen_c.py
+> +++ b/tools/net/ynl/pyynl/ynl_gen_c.py
+> @@ -3140,7 +3140,10 @@ def print_kernel_mcgrp_src(family, cw):
+>      for grp in family.mcgrps['list']:
+>          name = grp['name']
+>          grp_id = c_upper(f"{family.ident_name}-nlgrp-{name}")
+> -        cw.p('[' + grp_id + '] = { "' + name + '", },')
+> +        flags = ''
+> +        if 'uns-admin-perm' in grp.get('flags', []):
+> +            flags = ' .flags = GENL_MCAST_CAP_NET_ADMIN,'
+
+[Severity: Low]
+Should print_kernel_mcgrp_src() fail on group flags it cannot express,
+rather than dropping them silently?
+
+The new test only looks for uns-admin-perm in grp.get('flags', []). Any
+other flag that the schema accepts is ignored. For multicast groups,
+genetlink.yaml and genetlink-legacy.yaml also allow admin-perm through
+flags: *cmd_flags, and in genetlink-c.yaml admin-perm is the only value
+allowed.
+
+A spec with flags: [admin-perm] on a group would therefore validate, but
+the generated struct genl_multicast_group entry would have no .flags at
+all. genl_bind() would then let any local user join a group whose spec
+asks for it to be restricted, and nothing at generation time would point
+that out.
+
+No in-tree spec sets admin-perm on a multicast group today, so this does
+not affect any current family.
+
+There is no GENL_MCAST_* flag for a CAP_NET_ADMIN check against
+init_user_ns, so admin-perm has nothing to map to here. Elsewhere
+ynl_gen_c.py raises an Exception for constructs it does not support.
+Could this loop over the group flags and do the same for anything other
+than uns-admin-perm?
+
+[Severity: Low]
+What happens in print_kernel_mcgrp_src() when a multicast group is declared
+with flags: [admin-perm]?
+
+The schemas reuse the command flags for groups through flags: *cmd_flags.
+Documentation/netlink/genetlink.yaml accepts both values on a group:
+
+	enum: [ admin-perm, uns-admin-perm ]
+
+In Documentation/netlink/genetlink-c.yaml, admin-perm is the only accepted
+value:
+
+	enum: [ admin-perm ]
+
+A spec with admin-perm on a group would pass schema validation, but the test
+above is false for it. The generated entry would then be { "name", } with no
+permission flag, and genl_bind() would let any user join the group.
+
+No in-tree spec sets admin-perm on a multicast group today, so this is latent,
+and the output for such a group is the same as before this patch.
+
+Could the generator raise an exception for group flags it cannot express, or
+could the schemas limit group flags to the supported value?
+
+> +        cw.p('[' + grp_id + '] = { "' + name + '",' + flags + ' },')
+>      cw.block_end(';')
+>      cw.nl()
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224182148.3562938-1-security%40opensec.in
