@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474584;
-	b=TjGCChCH52ECrrJdMl///I46trvkPOHwmVWVxjlvcoecfe1lzaN95jwA34sVluFoWjml
-	 s92YUAJaUZhHGpfwqzvjdr/PN7MwEAquf9lnMpl5hOrZo4sc7quhtQrfwzMKgKflJgkXx
-	 d46FpHejLJrp1naepjyo1XtDjOxxCyV+stOnITrOTb52lI5CMZ/w5tQy3XEmMlupbm8JI
-	 BcJj1km9xsKLSsn7WGOKVXcFOsv/MLGnYo+D/pLCnyXeu5PbQpVYYRt0CzmluSHzANhg8
-	 9JnD+kfCjqxAQUqC1BIoXEPLWD9GZvtCTB2vLTzckeWV2Qbeu78G5pcj3ebxJMfv8/A==
+	t=1798474632;
+	b=Pwhr/kPA3HsObVsk0U2KuWyasDQ12P99/1DTsmqMXQWr2ePSttpcytk7kTCO30GNyKvi
+	 FJIRwIVO69Kn867xXr9PPJQTvQkC58UvBaVsiLE8HGpCY4wuovKNlz/pFyNhAv9Hk4sJU
+	 Q+CbHjA5hqM2YJPMWs+H5EkxEL3USUHdfXsNZ2EUgjeec2DRcUdgZo8uFc6hqxmHtEfvO
+	 XcUUOjNR460ph2X18bdNMzC2tAeZA0ygxHM3eMAygsFbmCaoUb904KqBjffAOPPqNka+N
+	 6tTl/vZImK2DFnUvsMwzTh668586eRKL1vr89Q5rnRbPpGwCHtqPW86xSBb7yr3L/sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474584;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=RZIXOsei4J4e3boLqJnTrK+mVZE0WGB/OAho7/LPpxU=;
-	b=NzMsDtLEgzJo7l3mX8aDZPy5lQWjd0kdjdekCqDfVKTBvM1IBlr6FcOpEVsIeLp7mGKN
-	 r+o3XlOgYI6+bHmJpMnnY7LbGdShiMHSKPeppptKca2tSyxgeEKzv/MLZ+YPXq9GXZsTY
-	 Psk2JGSKr5Bb9RyTiEn0gEYJqKngWhLUHskw2dm6O0wfe59khqb/hK3woQjp4KSp/JuTN
-	 F/YFM0asRs4WsOCA4Y8sgkXSLrSQZubKv2UYIts8ewnJCphog22PlFYk8V2+cnJ0cuV36
-	 2ZVCFBOsSitYMSDU1sV+ujRZ+meKcVbeFcZFaH71enm56XFQFwaZF9fmlqDYrONPFQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474632;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XnfEBWtl5G62siIQKnM2TV706ss3LRYRQ2NGHeUmiIA=;
+	b=oPnLZ/n57q88pWjFCuYP676vs+xwq7GjmeNvQ1PW90yiNCUvsqtJo3P/YbJQLWEO3R+S
+	 H3I3mWNAY0el01q4aR1iRqHclP4vSlhEXUWd55c+n7YwyMxG9vXXO0nu7CCjwY8MXMP8M
+	 BpMgsx+UWwfdEoEE/p99aU6pBSW0kP4RtBuIXJxylWWmHTxB+A01rfgZiCuN64R9+ttMi
+	 KU5rmNUrLmHag2TCwztmuhX2Zzs0ckkNffw/0BnoSp7hw2nfcpBjvIhvkJJDV0WCgtUzD
+	 CEpr7YQycI4xykxtCSMs3tSsuBVGsOLGK6j0POukJd9n6Ob0+VUhEFuA4S5ML14ij6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=JYtblURG;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBmXGoHS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDAC606A31F;
-	Mon, 28 Dec 2026 16:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDAC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F14606A31F;
+	Mon, 28 Dec 2026 16:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=JYtblURG
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jyhKT2FWVz5xRr;
-	Mon, 28 Dec 2026 17:16:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798474573;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RZIXOsei4J4e3boLqJnTrK+mVZE0WGB/OAho7/LPpxU=;
-	b=JYtblURGZTaRIoSoT2pF5KxcwfEdYy6jw5cYEJtRkADTP9HLRr9T5bT+kI3Qc8vALXAB/y
-	XD+On3DPyRJRxsMQdgm4T+v0aVpiyTMe4i4P66H9SSrZR41sTdUyxXzsULuHkzbihidibP
-	FOKUv/1P/xerP1/IkJaYtN8wykei+YM2SfNGji/iBAeypqC0i6rj1CndsFyDt255JC8EsQ
-	Gfgae8VQ5ODRIqCDpxAH4bj4MNcEjIEjsbKRCYN57PIRACe64zP23G3Cv80p2j1tM+RH06
-	0uZ8d4zFaoazzXeUj1NJ0tIvGGzzolDc8d569Jcz3MePoXpfaHnTqfjTDJvftg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	pablo@netfilter.org,
-	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Julian Anastasov <ja@ssi.bg>,
-	lvs-devel@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v2 5/5] ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
-Date: Mon, 28 Dec 2026 17:16:03 +0100
-Message-ID: <20261228161603.778860-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228024749.1312869-6-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-6-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBmXGoHS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD42A1F000D9;
+	Mon, 28 Dec 2026 16:17:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798474632;
+	bh=XnfEBWtl5G62siIQKnM2TV706ss3LRYRQ2NGHeUmiIA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nBmXGoHS2a0fUbDjmxs/OlQ9o6mYL+s1JcU7JdzdzTiK05vURMfJSPALilmoOz8UK
+	 87+klTtU53STmPBHNmwKccDtO9VKwAvksTnc7hB+8w2aGrd0ukK6zxNbuTI++v+2nB
+	 kPZrVD6b+sL7+ZpSv/FvlaDthR3ST6RnJP8Yhs+NoglDbPS7JfluWb4yt1DKzGXMzs
+	 T4jQWQul3utLr2Q0fHSOqWha59wwoCQNV0snKbnidI0uKt0SAaRWZ1z2VP3HSkSbuL
+	 1Lm6N6n4Eiez0bcXxYuqHzyOJ8/JwtZYry64NYDQmQkAKuWVocQHnZeOv4fbn2d3aI
+	 hN6rKkprXxhHg==
+Subject: Re: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
+From: netdev-bot+sashiko@kernel.org
+To: liuwb@xiaopeng.com
+Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ bhargava.marreddy@broadcom.com, rajashekar.hudumula@broadcom.com,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 16:17:11 +0000
+Message-ID: <179847463133.179043.10852444273512521646@kernel.org>
+In-Reply-To: <20261224160036.3257551-1-liuwb@xiaopeng.com>
+References: <20261224160036.3257551-1-liuwb@xiaopeng.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,100 +63,223 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jyhKT2FWVz5xRr
 
-On Mon, 28 Dec 2026 10:47:49 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
->  static inline void
-> -tcp_partial_csum_update(int af, struct tcphdr *tcph,
-> -		     const union nf_inet_addr *oldip,
-> -		     const union nf_inet_addr *newip,
-> -		     __be16 oldlen, __be16 newlen)
-> +tcp_partial_csum_update(struct sk_buff *skb, int af, struct tcphdr *tcph,
-> +			const union nf_inet_addr *oldip,
-> +			const union nf_inet_addr *newip,
-> +			__be16 oldlen, __be16 newlen,
-> +			__be16 oldport, __be16 newport)
->  {
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af == AF_INET6)
-> -		tcph->check =
-> -			~csum_fold(ip_vs_check_diff16(oldip->ip6, newip->ip6,
-> -					 ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(tcph->check))));
-> +		inet_proto_csum_replace16(&tcph->check, skb, oldip->ip6,
-> +					  newip->ip6, true);
->  	else
->  #endif
-> -	tcph->check =
-> -		~csum_fold(ip_vs_check_diff4(oldip->ip, newip->ip,
-> -				ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(tcph->check))));
-> +		inet_proto_csum_replace4(&tcph->check, skb, oldip->ip,
-> +					 newip->ip, true);
-> +	inet_proto_csum_replace2(&tcph->check, skb, oldlen, newlen, true);
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-nit: Both here and in udp_partial_csum_update inet_proto_csum_replace2
-is called unconditionally even though oldlen == newlen (and similarly
-for oldport == newport) unless an IPVS cp->app helper changed the packet
-length. Gating it on if (oldlen != newlen) skips an unnecessary call on
-the fast path.
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
 
-> +	inet_proto_csum_replace2(&tcph->check, skb, oldport, newport, false);
->  }
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[...]
->  static inline void
-> -udp_partial_csum_update(int af, struct udphdr *uhdr,
-> -		     const union nf_inet_addr *oldip,
-> -		     const union nf_inet_addr *newip,
-> -		     __be16 oldlen, __be16 newlen)
-> +udp_partial_csum_update(struct sk_buff *skb, int af, struct udphdr *uhdr,
-> +			const union nf_inet_addr *oldip,
-> +			const union nf_inet_addr *newip,
-> +			__be16 oldlen, __be16 newlen,
-> +			__be16 oldport, __be16 newport)
->  {
-> +	/* Leave a disabled checksum at zero: only a seed may be zero. */
-> +	if (!uhdr->check && !skb_csum_is_seed(&uhdr->check, skb))
+- [High] The lower bound in bnge_hwrm_resp_len_ok() is off by one against
+  the response header it is meant to protect.
+- [Medium] The new -EIO exit in the polling path of __hwrm_send_ctx() can
+  release or reuse the response buffer while the device may still be…
+- [Low] The commit message understates the bug in the polling path of
+  __hwrm_send_ctx().
 
-The same point I raised in 3/5 on if (!uhdr->check &&
-!skb_csum_is_seed(...)) vs if (!uhdr->check) applies here as well.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the bnxt
+  driver has the same unchecked firmware response length in…
 
-> +		return;
+--
+
+net: bnge: reject an out-of-range HWRM response length
+
+This commit adds bnge_hwrm_resp_len_ok() and calls it from both the
+completion ring path and the polling path of __hwrm_send_ctx(). Firmware
+response lengths below sizeof(struct output) or above the one-page response
+buffer are now rejected with -EIO before the valid byte pointer is formed.
+
+> The completion ring path writes the valid bit without checking it first,
+> and the polling path reads it before failing. Short lengths make the
+> valid bit overlap the response header, and long lengths access outside
+> the buffer.
+
+[Severity: Low]
+This isn't a bug in the code, but is the description of the polling path in
+__hwrm_send_ctx() (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) accurate?
+
+It reads as if the polling path only does an out-of-bounds read and then
+fails. Without the new check, the loop ends as soon as the out-of-range byte
+is non-zero:
+
+	if (*valid)
+		break;
+
+Execution then skips the BNGE_HWRM_FIN_WAIT_USEC timeout branch and reaches
+the write shared by both paths:
+
+	*valid = 0;
+
+With a resp_len larger than the page, that is an out-of-bounds write. The
+path only fails after the read if the byte stays zero for the whole wait.
+
+Polling is also the default, since bnge_hwrm_req_create() sets cmpl_ring to
+BNGE_HWRM_NO_CMPL_RING.
+
+Could the message say that both paths can write outside the buffer?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+> index 80231286d29a3..36a10ebe21411 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
+> @@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd, struct input *req)
+>  			dev_err((bd)->dev, fmt, __VA_ARGS__);       \
+>  	} while (0)
+>  
+> +static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
+> +				  struct bnge_hwrm_ctx *ctx,
+> +				  u16 len, u32 req_type)
+> +{
+> +	if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESERVED) {
+
+[Severity: High]
+Is the lower bound in bnge_hwrm_resp_len_ok()
+(drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) off by one?
+
+struct output in include/linux/bnge/hsi.h is exactly 8 bytes and has no valid
+member:
+
+	/* output (size:64b/8B) */
+	struct output {
+		__le16	error_code;
+		__le16	req_type;
+		__le16	seq_id;
+		__le16	resp_len;
+	};
+
+A firmware resp_len of 8 passes the check, and __hwrm_send_ctx() then
+computes:
+
+	valid = ((u8 *)ctx->resp) + len - 1;
+
+That is byte 7, the high byte of resp_len, so the valid byte still overlaps
+the response header.
+
+In the polling path, that byte is zero for a length of 8. The loop runs for
+the full BNGE_HWRM_FIN_WAIT_USEC and returns -EBUSY instead of the new -EIO.
+
+In the completion ring path, there is no valid byte check. The write of
+*valid = 0 goes into resp_len, and a header-only response with an error_code
+of 0 is returned as success.
+
+Lengths 9 to 15 also pass. There a payload byte is treated as the valid byte
+and then zeroed.
+
+The generic error response, struct hwrm_err_output, is 16 bytes with valid at
+byte 15, and hsi.h has no 8-byte output layout for any command.
+
+Would sizeof(struct hwrm_err_output) be the right minimum here? At the least,
+should a length equal to sizeof(struct output) be rejected?
+
+> +		bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n",
+> +			      len, req_type);
+> +		return false;
+> +	}
 > +
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af == AF_INET6)
-> -		uhdr->check =
-> -			~csum_fold(ip_vs_check_diff16(oldip->ip6, newip->ip6,
-> -					 ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(uhdr->check))));
-> +		inet_proto_csum_replace16(&uhdr->check, skb, oldip->ip6,
-> +					  newip->ip6, true);
->  	else
->  #endif
-> -	uhdr->check =
-> -		~csum_fold(ip_vs_check_diff4(oldip->ip, newip->ip,
-> -				ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(uhdr->check))));
-> +		inet_proto_csum_replace4(&uhdr->check, skb, oldip->ip,
-> +					 newip->ip, true);
-> +	inet_proto_csum_replace2(&uhdr->check, skb, oldlen, newlen, true);
-> +	inet_proto_csum_replace2(&uhdr->check, skb, oldport, newport, false);
+> +	return true;
+> +}
 > +
-> +	/* A complete checksum can fold to zero, which the peer would read
-> +	 * as a disabled checksum; 0xffff is the same value in one's
-> +	 * complement arithmetic and does not have that meaning.  Write it
-> +	 * after the last update: a further update with equal old and new
-> +	 * values folds an intermediate 0xffff back to zero.
-> +	 */
 
-nit: The code is trivial enough that the comment isn't really needed.
+[ ... ]
 
-> +	if (!uhdr->check)
-> +		uhdr->check = CSUM_MANGLED_0;
->  }
+> @@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
+>  			goto exit;
+>  		}
+>  		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
+> +		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
+> +			rc = -EIO;
+> +			goto exit;
+> +		}
+>  		valid = ((u8 *)ctx->resp) + len - 1;
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but does
+__hwrm_send() in drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c need the same
+check?
+
+It uses the firmware-supplied resp_len to locate the valid byte in three
+places, and none of them compares it against the one-page
+BNXT_HWRM_RESP_RESERVED buffer.
+
+The completion path has no check on len at all:
+
+	len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
+	...
+	valid = ((u8 *)ctx->resp) + len - 1;
+
+A zero length points before the buffer there, and a length above PAGE_SIZE
+points past it.
+
+The missed-completion recovery path for HWRM_RING_FREE only checks that len
+is non-zero and that the sequence id matches:
+
+	if (len && resp_seq_id == ctx->req->seq_id)
+		valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
+
+The polling path relies on the same two conditions.
+
+All successful paths then reach *valid = 0, so a resp_len above PAGE_SIZE can
+give the same out-of-bounds write that this patch fixes in bnge.
+
+Is an equivalent bnxt fix planned?
+
+>  	} else {
+>  		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
+> @@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
+>  			goto exit;
+>  		}
+>  
+> +		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
+> +			rc = -EIO;
+> +			goto exit;
+> +		}
+> +
+
+[Severity: Medium]
+Can this exit in the polling path of __hwrm_send_ctx()
+(drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) release or reuse the
+response buffer while the device is still writing to it?
+
+At this point the driver has only seen a non-zero resp_len and a matching
+seq_id, which shows that the header has landed. The valid byte loop below
+waits for the rest of the response, and the new check jumps to exit before
+it.
+
+For a context that is not held, the buffer goes straight back to the pool:
+
+__hwrm_send_ctx()
+  __hwrm_ctx_invalidate()
+    dma_pool_free()
+
+dma_pool_free() requires that the device not touch the block again.
+
+A held context can be reused right away. bnge_hwrm_stat_ctx_free() ignores
+the send error and loops:
+
+	req->stat_ctx_id = cpu_to_le32(nqr->hw_stats_ctx_id);
+	bnge_hwrm_req_send(bd, req);
+
+The next send clears the same response page and issues a new command. If late
+writes from the rejected response land after that memset, could they leave a
+non-zero byte where the next valid byte is expected?
+
+It isn't proven that firmware reporting an invalid length would still have
+writes outstanding, but nothing in this path rules it out.
+
+Before this patch, an oversized length could still wait up to 50 ms in the
+valid loop if the out-of-range byte was zero.
+
+Would a bounded delay before leaving on this path be safer?
+
+>  		/* Last byte of resp contains valid bit */
+>  		valid = ((u8 *)ctx->resp) + len - 1;
+>  		for (j = 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
 
 -- 
-Ralf Lici
-Mandelbit Srl
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224160036.3257551-1-liuwb%40xiaopeng.com
