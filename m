@@ -1,45 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434771;
-	b=nXglruB2b01VEHE0xIDCekS6Wzm/Emp4HWhmlA+dwyexWuo9FPijzlDLnghySw+41x1S
-	 +GzJEhlh/YDyscuRuRDNUVI8/kqZdLnsoxZat24U2qRnb7tc2yOqJE2odgCUawWmcIFoi
-	 1K1L1b3EfmLwNFrBx5pAC1PojzYV5HMGvefT2sPsqSuJAUHNKUdydUzG7+ACfRO8FXFlE
-	 qRtEQeXoQI9q72pbPhc9Ded+0fgvLyClvGVYtXoe5LGR6pgnkpiUjmHoH0d9Wzz7OzZkJ
-	 1rKtO3e24c9S8wMvLr2sAstPKb8cw5pIIHeoPylR640FSNUEKqY+cnKgDk6cMksJc1g==
+	t=1798435530;
+	b=5HjTr5/+z2XsG34KIJk7c/MfcD9Hbw5DEGatBnjmNqaQcYY2z/BjNdUmJgDHczlWHrWm
+	 PMplzM52iUoOHSnd1YzIjfBRFWqqBHhm/DF+J+u0skz7+Bfr3/uEYiAJ+3UAkJeMFYYTd
+	 GgAp2yJsCxSFPbJ3KCuEvs8CsUqqizVrfU8SKhcNOdyJfsO/NWGaiPikv6VePd5kYLuep
+	 FLCGBjnv/9HbEA5sO2FuWes9BOQPIUGiLb0dSGciQ27fKipB0ge9vBpP/P6bPBcB6oaUJ
+	 o9thwQsbp9+JRFuKMtacQ2p3DjlIehdw4UssL+pAkZQHKWRg1CdVhseXEc8i4Kkgy6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434771;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=Ypim/7cee+zv/+nq/7vPtg+r3gtq9Wma9H9HE9PqQCQ=;
-	b=L38UQwgR0k+vTVQVMFQxIdC0M9tB897SLJ5ZCArThxFUCURRVFYMO1mQqdYMteQlw4j/
-	 MuCcy72OzWngHjXc042dkc7Gkam6Pf/0Q+DI1m1ThyyTAFscjgNjdm9MqJfpDwXoAG2C4
-	 vH6Nq4XLXb4MOCn5jZjFQ9HkYYCE3CoQiq8IEliifRYHsIbDo8XB52dltcrxbCTrOtISz
-	 4WMzKVbaTw9Sw7vf6mZQH+1U35shDDdrh6D7HjNo3EBXUEBo6txZ5GgFVd8EvlKw3B4st
-	 rEE+nQU91m1Rx7uMbisil9vzUe9HXn1pfAoNTMy1NeWmZIogOd9wJcHO+oCBPXMad4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435530;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UoMvZ7RcxYlzoh8U8UAmw2VU9PKMCm2fvEcoH3RUOOE=;
+	b=ZATUDAQYvIatv7vkaiI2upRUWmLzfV85LDbzOF89p72c3RqoCabwI98hD5rlFzP0hBCr
+	 AfO60yt5EyFFA6RqdeerWBJybVliepMZgBEGiUPe8RBpnGmxgXnY6VBKpy9L3mEj0NcDZ
+	 JLfhJFmV0zysuhGEcslhVTfe7wjdhpD6v/zBxQxaQTnnTqpih9zlcbTdiWYa7HGIoY9Z8
+	 ajFGqezwobX/Vx9y8ToqGVlY6r04wSu4nO6ddMjzKVKpH3IKVj101BLHC8A8mwZjv1hIx
+	 pUJLBgFwE2t46HAFClmBsUhn6agVy64Rw4KoOKpjBbIrQH+n7dw5y9eKKeK82OOdRLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRE8fKX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvyjIFmG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C63D606A31F;
-	Mon, 28 Dec 2026 05:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A96606A31F;
+	Mon, 28 Dec 2026 05:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRE8fKX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4971F000D9;
-	Mon, 28 Dec 2026 05:12:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvyjIFmG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2956C1F000DA;
+	Mon, 28 Dec 2026 05:25:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798434770;
-	bh=Ypim/7cee+zv/+nq/7vPtg+r3gtq9Wma9H9HE9PqQCQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IxRE8fKXiJoHctqpj1SShGtRpaOdN79nxH5ljsa9Glk0+DJ4tL7mm4KAKFjM7KAvM
-	 U5faPN8AVDhd2GCuHXeE0tSJ65ydSsak4R6h4Dwo2tjUbYLS8PPWC2bUoTsgVYnmK0
-	 YRfQ/zXCNuDPvcgkZgGX/55O5waJmzKGjt7pZUuHzP4vjMII+lTvOQSg8N/UtrE+LE
-	 THS+DunKVegTPJcOztmAKdRt695x9Cl/nnNHse+QZ0BXmU5artrjyAPDUvr2aQR0y4
-	 3QJq9u8h6ZmINMcDfPLQNR/eSyxyloRinUkwKtYhfdrIPiTC9EQmsIlzplM6w3WGUA
-	 Kq17AtGYGGDGQ==
-Content-Type: multipart/mixed; boundary="===============8142006705280487511=="
+	s=k20260515; t=1798435529;
+	bh=UoMvZ7RcxYlzoh8U8UAmw2VU9PKMCm2fvEcoH3RUOOE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CvyjIFmG0rgA1xmbzFXUjWeujHBYKttdT3x9AaqQFpWoHndSZef6fkmtt+H0KsD5U
+	 mjjHfoijOAnaXHfCU4qBuCxGTT9M8NdkSaK3zI/1kY+WME3xY2MqcdB0X0O7gJjq04
+	 AzUKt5y5sQpbzpecvn/QRlBWhPgwzP0ILawaepFEdoVZ7NRyA9K5dv8nJ0Je2A7wE3
+	 U3lDvfYQdFYofts5JNKrL9zgnJKNGAXQDD5lFcbFnZ8SWj6kNhaEFjUOgTckATMaQw
+	 187P+JOypD02AVlqlpUovtagK1kQAuljPH7IjeRnobuck7cMW0NRzmtzRkJqtPMz9S
+	 1UzbkZJdah50w==
+Subject:
+ Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the PMA
+From: netdev-bot+sashiko@kernel.org
+To: shengchao.guo@oss.qualcomm.com
+Cc: kuba@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, hongmei.xu@oss.qualcomm.com, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 05:25:28 +0000
+Message-ID: <179843552871.179043.2552975627739680788@kernel.org>
+In-Reply-To: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,127 +64,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <a7e97d45e5b91b363c9b38e672de61914cb0e3364969973ada45330a4b7de4c4@mail.kernel.org>
-In-Reply-To: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-References: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-Subject: Re: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in unix_bpf_recvmsg()
-From: bot+bpf-ci@kernel.org
-To: luob87709@gmail.com,john.fastabend@gmail.com,jakub@cloudflare.com,jiayuan.chen@linux.dev,kuniyu@google.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org
-Cc: netdev@vger.kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 28 Dec 2026 05:12:48 +0000 (UTC)
 
---===============8142006705280487511==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> unix/bpf: fix wait loop and ingress_skb check in unix_bpf_recvmsg()
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-TL;DR: In unix_msg_wait_data(), an skb still in transit to a sockmap verdict
-program may make unix_bpf_recvmsg() fall back to __unix_recvmsg(), where a
-blocking recv() could sleep indefinitely or bypass the verdict.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
-> --- a/net/unix/unix_bpf.c
-> +++ b/net/unix/unix_bpf.c
+- [Medium] aqr113c_get_features()
+  (drivers/net/phy/aquantia/aquantia_main.c:1137) returns the unfiltered…
+- [Medium] aqr113c_get_features() now builds the speed and Autoneg
+  capabilities entirely from live PMA/AN registers, but nothing…
+
+--
+
+net: phy: aquantia: read AQR113C abilities from the PMA
+
+This commit replaces the fixed AQR113C link mode list with the abilities
+reported by genphy_c45_pma_read_abilities(). It also sets the PMA/PMD and AN
+bits in mmds_present so the read works when the PHY was found via Clause 22,
+and keeps the TP link mode set explicitly.
+
+> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
+> index 312bae4927a8f..a3c57350d0d7f 100644
+> --- a/drivers/net/phy/aquantia/aquantia_main.c
+> +++ b/drivers/net/phy/aquantia/aquantia_main.c
+> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device *phydev)
+>  
+>  static int aqr113c_get_features(struct phy_device *phydev)
+>  {
 
 [ ... ]
 
->  static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
-> -			      long timeo)
-> +			      long *timeo)
->  {
->  	DEFINE_WAIT_FUNC(wait, woken_wake_function);
->  	struct unix_sock *u = unix_sk(sk);
->  	int ret = 0;
+> +	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
 >  
-> -	if (sk->sk_shutdown & RCV_SHUTDOWN)
-> -		return 1;
-> +	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
-> +		return 0;
+> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
+> -			 phydev->supported);
+> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+>  
+> -	genphy_c45_read_eee_abilities(phydev);
+> -	return 0;
+> +	return genphy_c45_pma_read_abilities(phydev);
 
-With a stream_verdict or skb_verdict program attached, can an skb in
-sk->sk_receive_queue be in transit to the verdict program here, so that
-returning 0 sends the caller to __unix_recvmsg() and the reader sleeps there?
+[Severity: Medium]
+Does aqr113c_get_features() now also report backplane modes in
+phydev->supported?
 
-The sender queues the skb, drops the state lock and then calls sk_data_ready(),
-which is sk_psock_verdict_data_ready().  Its read_skb callback takes u->iolock
-to dequeue the skb and move it to psock->ingress_msg:
+The commit message says:
 
-unix_stream_sendmsg():
-	__skb_queue_tail(&other->sk_receive_queue, skb);
-	spin_unlock(&other->sk_receive_queue.lock);
-	unix_state_unlock(other);
-	READ_ONCE(other->sk_data_ready)(other);
+    1.11 = 0x40fc and 1.21 = 0x0003, i.e. 100M, 1G, 2.5G, 5G and 10G.
 
-unix_stream_read_skb():
-	mutex_lock(&u->iolock);
-	spin_lock(&queue->lock);
-	skb = __skb_dequeue(queue);
+0x40fc also has the 10GBASE-KX4 (0x0008), 10GBASE-KR (0x0010) and
+1000BASE-KX (0x0040) bits set, and these are mapped into the supported mask:
 
-unix_bpf_recvmsg() holds u->iolock from the entry check, through
-sk_msg_recvmsg(), up to this new unix_sk_has_data() test.  A sender that
-queues in that window blocks on the iolock, and its skb stays visible in
-sk_receive_queue.
+drivers/net/phy/phy-c45.c:genphy_c45_pma_read_ext_abilities() {
+    ...
+	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT,
+			 phydev->supported,
+			 val & MDIO_PMA_EXTABLE_10GBKX4);
+	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT,
+			 phydev->supported,
+			 val & MDIO_PMA_EXTABLE_10GBKR);
+    ...
+	linkmode_mod_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT,
+			 phydev->supported,
+			 val & MDIO_PMA_EXTABLE_1000BKX);
+    ...
+}
 
-Before this patch, finding unix_sk_has_data() true on entry made
-unix_msg_wait_data() return 0 and unix_bpf_recvmsg() return -EAGAIN.  Now it
-returns 0 and unix_bpf_recvmsg() takes the fallback:
+The fixed list being replaced had none of these modes. They would now be
+advertised by default and reported to userspace on a twisted-pair port.
 
-	if (sk_psock_queue_empty(psock)) {
-		mutex_unlock(&u->iolock);
-		sk_psock_put(sk, psock);
-		return __unix_recvmsg(sk, msg, len, flags);
-	}
+phy_ethtool_ksettings_set() only masks the requested advertisement with
+phydev->supported, so a request for just KR, KX4 or KX would now be accepted
+where it previously returned -EINVAL.
 
-Once the iolock is dropped, the blocked sender dequeues the skb, runs the
-verdict and queues the data to ingress_msg:
+Neither aqr_config_aneg() nor genphy_c45_an_config_aneg() can program those
+modes. Would such a request clear every BASE-T speed advertisement and leave
+the link unable to come up?
 
-sk_psock_skb_ingress_self()
-  sk_psock_skb_ingress_enqueue()
-    sk_psock_data_ready()
+Assuming the AQR113C has no usable backplane media side, could the three modes
+be cleared after a successful PMA read? If exposing them is intended, could
+the commit message say why?
 
-The reader in __unix_stream_recvmsg() -> unix_stream_read_generic() then finds
-sk_receive_queue empty and sleeps in unix_stream_data_wait(), which wakes up
-only when the tail changes:
+[Severity: Medium]
+Can these registers be read before host-loaded firmware has finished starting?
 
-	tail = skb_peek_tail(&sk->sk_receive_queue);
-	if (tail != last ||
-	    sk->sk_err ||
-	    (sk->sk_shutdown & RCV_SHUTDOWN) ||
-	    signal_pending(current) ||
-	    !timeo)
-		break;
+If no firmware is running at probe time, aqr_firmware_load() loads an image
+from nvmem or the filesystem. aqr_fw_boot() then releases the microprocessor
+and returns immediately:
 
-sk_psock_data_ready() wakes it, but read_skb has already dequeued the skb, so
-the tail is still NULL and the reader sleeps again.  Later messages follow the
-same enqueue, read_skb dequeue and ingress_msg sequence.  A blocking recv()
-without SO_RCVTIMEO would then stay asleep until a signal arrives, while data
-piles up in ingress_msg where the native path cannot see it.  Dgram sockets
-behave the same way, since __unix_dgram_recvmsg() loops in
-__skb_wait_for_more_packets() until queue->prev changes.
+drivers/net/phy/aquantia/aquantia_firmware.c:aqr_fw_boot() {
+    ...
+	phy_write_mmd(phydev, MDIO_MMD_VEND1, VEND1_GLOBAL_CONTROL2,
+		      VEND1_GLOBAL_CONTROL2_UP_RUN_STALL_OVD);
 
-If the reader wins the iolock instead, unix_stream_read_generic() reads the skb
-straight from sk_receive_queue and bypasses the verdict program (SK_DROP or
-redirect).  In the old code that window returned -EAGAIN.
+	return 0;
+}
 
-The commit message names this hazard as the reason for handling sk_err under
-the iolock ("end up sleeping in __unix_recvmsg() where sockmap ingress data is
-not visible").  Doesn't this early return add another route into the same
-hazard for data that arrives right after sk_msg_recvmsg()?
+aqr_wait_reset_complete() isn't called again after that, so the sequence is:
 
-The comparison with tcp_bpf and vsock_bpf also doesn't seem to carry over,
-since AF_UNIX dequeues for the verdict in a separate u->iolock section after
-the enqueue, so the reader can see the in-transit skb while holding the lock.
+phy_probe()
+  aqr107_probe()
+    aqr_firmware_load()
+      aqr_wait_reset_complete()    <- -ETIMEDOUT, no firmware running
+      aqr_firmware_load_nvmem() or aqr_firmware_load_fs()
+        aqr_fw_boot()              <- returns without waiting
+  aqr113c_get_features()
+    genphy_c45_pma_read_abilities()
 
-Should the sk_receive_queue part of unix_sk_has_data() be excluded when a
-verdict program is attached, or should the loop keep waiting while ingress_msg
-is empty and the queued skb is pending verdict processing?
+If AN STAT1 and PMA STAT2 still read as zero at that point,
+genphy_c45_pma_read_abilities() skips the extended abilities and returns 0
+with no speed modes and no Autoneg. phy_probe() then does:
 
+	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
+			       phydev->supported))
+		phydev->autoneg = 0;
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Would that leave the PHY with no usable speeds and autonegotiation disabled
+until it is probed again? The fixed list didn't depend on this timing.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52225416519
---===============8142006705280487511==--
+What these registers return while the firmware boots depends on the hardware
+and couldn't be confirmed from the code. The driver does already poll in
+aqr_wait_reset_complete() and aqr_gen2_fill_interface_modes() for values that
+aren't valid right away.
+
+Could aqr_wait_reset_complete() be called after a host firmware load, or
+before reading the abilities here?
+
+>  }
+>  
+>  static int aqr_gen4_config_init(struct phy_device *phydev)
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224051715.1129100-1-shengchao.guo%40oss.qualcomm.com
