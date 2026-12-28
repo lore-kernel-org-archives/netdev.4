@@ -1,104 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490239;
-	b=TnE1wmLnvVbA+JAtz5lFk5fb8K5kGsd7IqB570KNm66YvMtN1KacI1pwz8RhCcQA9m0n
-	 ZLu/zBVlP8APGQyHWYfrewEl1uVXEodxYQi5r27e7iCLp9+8KqN/qlKNfdaJWesnNk47w
-	 38s9+P1Tv4dDoiB4KDmnYhd1WEROi8/jLnpvSG1WI+4XTDpYvMKrKhp2FtG5RRKfighYQ
-	 rMlfwDpaR9qvH//bCpQztA9g0CZK8PTycRSAaVWbdqOooxO7wlKBDg94QtVv13pdLPNh9
-	 ZrvfC/YZnd4w5gV5O4idSDERKIupxH04vyU4gXElkQKOeQjsQI84f1zdmnAA1VeSm5g==
+	t=1798490446;
+	b=EnOCWSazp5uqapcouoCQIWKpbKWlYuk0EJooL8m/wev0vUpHVId+eJNZJVoEXehROsz/
+	 oE35Q7YkFT9yTba3JyjVuMug5m7RrWQsD8mKWKmL56Dc8u8byiykPiBkpAPgxiQhcSloP
+	 UgHrpnH2jQUXWhz1fI7AdhHFIypHBtKGMlOG153HTlWkLFCt4Jb1uHlOb10K+o2xyixsn
+	 TF3hlS8mOl1nC93s+SW/U873hS5jLSjE6FmPTG4G51GKUePy2AnjjcwDbGTpxf3DKj4f4
+	 5mnHbEgjSvtQ6Uh2y0Dlw7HUEFPPsnhjgcBZl3Oe/iuEYNy9ftfCDfHkcQl1PlDyWZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490446;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N+2mYKzOPA7N6aITUe54G3CEMYxNk0PrWG0Twn8q3ZI=;
-	b=3yPJEiuoDNA4PO8JuToBoIssrER65pxwofxI0a9zJQfnoeysTi5jLgKKL8U9Lm1qG+cp
-	 EXvVzDQoguKbUA8TLBr1uAbFGxESgW3PQEHUrok7oZpryK/TdFXwX3TmVukQcWOHzvCcK
-	 /6gwSVPsnZecm8fMH99NdTX9jtIRiovfhkzYKLmTPGv9Ynavo++2QD4+Vetpm0VinGqni
-	 7YWTVsSz8z/QIcgk8hVzlXP07KYvz/TC739fP/ABx+Vad7Mr403zKB/uLFKi1n4l97qBo
-	 /su6RTbjQCGcYsYvNgqwuBTXumlAqN1MB8FSxRUxWYO4YM3w5qixcDDoskRbQ0KxsBg==
+	bh=JDz1q2UayWSrEjnIEaVPUBqHFpGyBS4ezJBlhkkHCO4=;
+	b=P1HjAAXe/5Q/na5isCqEPwFOUwx3rQX0c6Hp4SB+tu8Tgw3sl0PCQEt5eGLpSopp2rEz
+	 XwpZJ/sEzHTvMjj/E5A0G1W7VpHRkoLVXwBF22MVDBJ5kcROSPEO2l4NH2HlclIALKTSi
+	 D9fUxx2ux1AyDZvS+L5G5LPvTlb9MK8HsVRCrQknhy5axcY4ragtTBbTXV2o1WZCxx7dO
+	 cEneJBZHmOHYXmu/YEKvdQbbwvAtV7M8ZDggIbOyrA55Gl6MTe5JeesiOxgJBIWgBtE71
+	 11l4jmgouH9OAqxeq8HKrM+JpRkRx/RJrXkCbAPVo8Ucfx2AqjA7g9ZeNxhRvB9V3yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjNuXnCQ;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZVH8ZJh;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64632606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 20:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64632606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF42606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 20:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF42606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjNuXnCQ
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b7d5547177so46570767b3.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:37:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZVH8ZJh
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b9694f4fa1so11692447b3.2
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:40:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798490237; x=1799095037; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N+2mYKzOPA7N6aITUe54G3CEMYxNk0PrWG0Twn8q3ZI=;
-        b=PjNuXnCQscNCSZ+Aaa94dcELyAJl2FB+yetMIaXdloDmgEDRuDS/NdjOyUi5tTGMeT
-         LxhWg/JZRMc4SsdqlJ8SxCVzkDahWp16ERGGDsAqZ5wDsM2TuEah5cq632MO2QnxMtqG
-         vC9UECz2CFoHtI/X1r5noDQDndbZGrud/w03x2VC7XHuPkL2Rl1/r6DTWHzKIdnq6qLp
-         eCYBttX3Pp5Pr2oOeoC9Y1oUY0RpO5Ea15hpUjXyI6vS47km6qgrCb0oq3PAIckOIaPR
-         jqgtPLeJ9tDrCgQ7nyO7+PP/5h6262/C6hfGMb+sDXw8UPqi86rIlRoNrda3IbP2jlqc
-         HJ4g==
+        d=gmail.com; s=20260707; t=1798490445; x=1799095245; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JDz1q2UayWSrEjnIEaVPUBqHFpGyBS4ezJBlhkkHCO4=;
+        b=kZVH8ZJhxo0lSyN+HJbnStxoQ4WMIFktovCYrL6OZjPxlmnTrCAsfEXrhaaj2g6dUs
+         zoHVrjJUWtev7/IZ8rsKF40q3FVh8TfmCR5sVqBw7YerRtUcCbqyvQCmGhDQ89l5Xxry
+         vHz3kZVD0QkLR3sMpTVPHS91yZcg4bS+1a4gcat5vppT0GzZxt6FKqYb5zTNc+arJhc5
+         +6ygSg2GbaENRtpJOmYM8P0klMLiflclo6bZZQVKzapspLeFtlcIv6oSFazGn+CNTTFb
+         Q48dKGDVepN2F37/nG9ZuHb6iV61CiCKbzKojhUhmUbqKDC4AaMRcmS8tiWvBh7+jwGO
+         7khQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798490237; x=1799095037;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N+2mYKzOPA7N6aITUe54G3CEMYxNk0PrWG0Twn8q3ZI=;
-        b=zqwFSBUiC7EXv+8mTc2lH/BKoDUReuphPQm7Uww7BmlrdkYg5CFkgAka4kDcFunRld
-         ROWlF1+F9Vnsk3x3S1EIbTCuuGjY3sHrWnexZ/5wYas60h/qfcmlFjpsmVvr8K6oQ5YA
-         US6kt8mUyttlrXwdbC6u+5CfUd9zBrFEn8cR1GSusfXRodrZ7NkMAZT44BiYIjvHk9Mw
-         4xRy1B8uMY6m+4rsRjM6W8lzgXaH7aWok8p3aL4fHApwpUZ41dPd/DN94KTRbjaB+w7h
-         T5hO1qfHwj2fL8x89uXS7WyUwgG+0ahZL2CDP5g4J+Tngpma0tJhmWPHNfi64T6LLBV8
-         9Mdg==
-X-Gm-Message-State: AB4q+uGSgXrLsszxx4JMfG5LBOVR1VXQmKpvcO++R/Ft2qEo92QkOhav
-	w24JBh1jUsyyPhsVlki+OolO84pBtL2AU4lYZ8RpKeP6Y7Bjlz52LIsD
-X-Gm-Gg: AZFdTZeEYl+FDbEvrQ7jXz1Q0nHkbM+AzMdTWDA9Ca541ALSdaxVFh3i9i99zQAQyPz
-	MJJkldSyX7bRlyd7px+Z79rSHO1O1UZOWfrxrk1QgkEmJSeicwXaZqp6A+iRMmjpBqmHYRQKk3x
-	EE6VOZQPZiOGoIYG90UFtTiz/VHd1zYo4XI7T99RFQDSx7gACllYEaKeBOFV7HTNDTa1z+21SNN
-	XgXdZczZnXi43YHWB2MXCsilrRvpfycIJXn+7n5VdQtkkHl0QP19p+VEG7nXoPUjpZquSF4HBFd
-	C71bKOLhBV7AolUOzNwZa69O4B5mW9APX2nnbqnQQ1ZnVbTkz/ZF4i9eXAOR/vUNzhupGVVwnnG
-	L4lUYzkQ+yvS9zA6Iod/i8v6TdlFFgH3wRW8A7RS74S1e5gccRkqX0zb2Z4Xd2myA71we4ZnM2Z
-	uTN7SSMO1AvWomXH3b72OWcaOb2JgqYK0HYKBGYJBmW7kBU/LV900KIzHaDZVfdeo5LoB+pjvlJ
-	EKyaXRMUmCUDQBbVwiWqfpylW/+P5YC2aha1K/m9ZdqtRVfeoQn8Gy5H6BmCIBNcA/ZEcXadH5w
-	iqBWFeNWA3Z5fZU1Z21bDcP4iIxy2zE+fYrLqL9qD+H9l+M7G+5xhQaBZXHqer/S+l+xvwBnH+k
-	=
-X-Received: by 2002:a05:690c:a1d8:b0:8b7:e3ee:a9e7 with SMTP id 00721157ae682-8b9193c025emr45399847b3.103.1798490237283;
-        Mon, 28 Dec 2026 12:37:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798490445; x=1799095245;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JDz1q2UayWSrEjnIEaVPUBqHFpGyBS4ezJBlhkkHCO4=;
+        b=U6C4FWRHfxBphZNhUXrU+vRJhjqcjSHDn+Uz1K5Jooss2P9pVZDgjcgQSrJhppRYJW
+         2HEj722/f9dGJQrU35Bh60Z4HOvwmVqJ01tJyRTXrR1tUnCaRxCgj/g7SiYpjIlbi1AA
+         Vlsu8grqRDnJGAMW73D6uIyA91AqAKW1SjBZKe/oeXw6ys50F92AY/KSnpwuPMXwIXSs
+         qtV9ulyPzvXnt7CeohfJQvKOpL04bFWTzpvLK59Rwu8MXGNTFtRfAQ1KTlqs7aV9sfFI
+         UHEXkZSX9+5FIpviLnzgs69wMFp+2rAAs10qQXA03LDmkSEqLXv+aHQ514YFFbicoZuv
+         tpgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrZ1cPLcK5yKi5NPiYVWF4ABAabj2Jrm88/JT9A5WtFa+1liyvJw2/yutdx6B2psQk6KvmPqs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdr8dmyIltN1EpqZ0ZJp87GsEDyQsPhCXmRohLpZxn5x9whqKy
+	jjvWQr319UysTrBejXrWT8cfQYmNU+zqf448IpH6EA/5wm0QIMwXMNRI
+X-Gm-Gg: AZFdTZfJ+jgI5nVMygzFB+c7+SjciQxQuDFq4NTdfgOoH1eaQNDV2hbjj76VeKFuVFA
+	iktPxPHpx9xKPQdXqypK+2NhGnhf/BEXrYhR2TMs8agwlfO3gI1zAxrQsFXcUAxQpzcr4tIxTwh
+	ptBlVu3MCpIRyHIV3P9UdgXypovVySR3J7Pl8c/z6jYERWqw0RwPm9zUo3hzIt6b/UZPAF9jnVN
+	Igq7xvAP2c+gteLQyrxH3kwxp/0H87rTTRVoDSpYcSI8T9PzKngGETGhKR72xLM/N4NGsl+qDM1
+	cpb9ONXz5+iPhH/TKP8/87mcmMFywsr7ZUUs5ADdkuo+N6I2PxlWNGN7iMb/aF6modm4YGxgLbt
+	FwTbE2LDlwCMZ4ch++fw5X7RoixsWYr24rKw+iaiMDCnBgFwuYmDJdFPtTTcyjQVU8FCS2edI5g
+	Dura8Alg6FJRFxyr7KkfF1LfjrTvW5vvEn627/vRGcz2YSJZeTOfVkmgbvW8e2QhS223ejCZJ9/
+	Hs5af2Icl7HHJP+EWlrgN9v0xiIvw9r3M1JtmkHjrF/LoMkw1ffb/M/TR+xEs483xeVOTbqplgs
+	CkGL5/+PkwQf3amZO6QLiXwwY1KJadGq+KnY+CC44ZMnSdgZD19Ovt1dRQ+KuTfj7YG7358x5qy
+	ZE/W7BjDFfjt4xFVrNnu0
+X-Received: by 2002:a05:690c:1d:b0:8b9:daf:43d6 with SMTP id 00721157ae682-8b91935d7e1mr54666567b3.53.1798490444651;
+        Mon, 28 Dec 2026 12:40:44 -0800 (PST)
 Received: from VPN-156-211.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2eac80fsm127587187b3.24.2026.12.28.12.37.13
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecff74sm129356567b3.25.2026.12.28.12.40.40
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 12:37:16 -0800 (PST)
+        Mon, 28 Dec 2026 12:40:44 -0800 (PST)
 From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-To: jiayuan.chen@linux.dev
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	edumazet@kernel.org,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	lorenzo@google.com,
-	martin.lau@kernel.org,
-	aditi.ghag@isovalent.com
-Subject: Re: [PATCH net v2] tcp: fix race with a child's owner in inet_csk_listen_stop()
-Date: Mon, 28 Dec 2026 15:37:08 -0500
-Message-ID: <20261228203708.209-1-juanagusnicco@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	netdev@vger.kernel.org,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Norbert Szetei <norbert@doyensec.com>,
+	Lin Jiapeng <jiapenglin@tencent.com>
+Subject: [PATCH net] tcp: leave the old reuseport group on listen() without SO_REUSEPORT
+Date: Mon, 28 Dec 2026 15:40:23 -0500
+Message-ID: <20261228204023.2319-1-juanagusnicco@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228083526.298306-1-jiayuan.chen@linux.dev>
-References: <20261228083526.298306-1-jiayuan.chen@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,229 +109,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 16:35:24 +0800, Jiayuan Chen wrote:
-> A child is in ehash before accept(), so its socket lock can be owned
-> while the listener is closed. Three owners are known:
->
-> - the bpf tcp iterator, lock_sock() on every full socket
-> - tcp_abort() from SOCK_DESTROY
-> - sockmap, sk_msg redirect to a child added by a sockops prog
->
-> The first two have been reported a few times already, and sockmap hit
-> it recently as well.
->
-> In all of them inet_csk_listen_stop() does not take the child's socket
-> lock. It only takes bh_lock_sock() and then disconnects and destroys
-> the child under the owner:
->
-> WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
-> CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
-> Tainted: [W]=WARN
-> RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
-> RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
-> RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
-> RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
-> R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
-> FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
-> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-> CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
-> PKRU: 55555554
-> Call Trace:
->  <TASK>
->  __tcp_close+0xb64/0xee0
->  tcp_close+0x24/0xf0
->  inet_release+0x10a/0x240
->  __sock_release+0xaf/0x270
->  sock_close+0x18/0x30
->  __fput+0x360/0xa90
->  fput_close_sync+0xe6/0x1d0
->  __x64_sys_close+0x80/0xe0
->  x64_sys_call+0x2680/0x27e0
->  do_syscall_64+0xe7/0x630
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> RIP: 0033:0x7ff67387a724
-> RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-> RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
-> RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
-> R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
->  </TASK>
->
-> Wait for the owner: take the child's lock with lock_sock_nested()
-> before bh_lock_sock(). The callers hold the listener's lock, and the
-> order, listener then child, is the one the comment in tcp_fastopen.c
-> describes. Destroying a socket with its lock owned and releasing it
-> afterwards is what tcp_close() does.
->
-> BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
-> gets here from tcp_abort(), inside the iterator prog. So skip
-> inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
-> bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
-> is still held there. No child is lost in between: accept() needs the
-> listener's lock, and inet_csk_reqsk_queue_add() drops a new child once
-> the listener has left TCP_LISTEN.
->
-> Other options:
-> 1. Fix the owners one by one. This was done for one race in
->    tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
->    tcp_abort() of an unaccepted child"), which notes that the WARN can
->    still trigger.
-> 2. Let the owner do it from tcp_release_cb(). It needs a new deferred
->    flag, and the listener and the req must stay around until then.
->
-> inet_csk_listen_stop() no longer runs in BPF context, and it can't
-> close a child under tcp_abort() any more. So drop the
-> has_current_bpf_ctx() check in front of cond_resched(), and the
-> re-check in tcp_abort() from the commit above.
->
-> Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
-> Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
-> v2: Drop dead code.
-> v1: https://lore.kernel.org/netdev/20261220002537.114902-1-jiayuan.chen@linux.dev/
-> ---
->  net/ipv4/inet_connection_sock.c | 15 +++++++++++----
->  net/ipv4/tcp.c                  | 19 ++++---------------
->  net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
->  3 files changed, 25 insertions(+), 20 deletions(-)
->
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 1404f2132e84..c703051fc9c2 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
->  	return NULL;
->  }
->  
-> +/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
-> +#define INET_CSK_CHILD_DEPTH_NESTING	2
-> +#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
-> +#error "The child requires its own lockdep subclass"
-> +#endif
-> +
->  /*
->   *	This routine closes sockets which have been at least partially
->   *	opened, but not yet accepted.
-> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
->  		struct sock *child = req->sk, *nsk;
->  		struct request_sock *nreq;
->  
-> +		sock_hold(child);
-> +		/* The child is in ehash and can have an owner, wait for it */
-> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
->  		local_bh_disable();
->  		bh_lock_sock(child);
-> -		WARN_ON(sock_owned_by_user(child));
-> -		sock_hold(child);
->  
->  		nsk = reuseport_migrate_sock(sk, child, NULL);
->  		if (nsk) {
-> @@ -1574,10 +1581,10 @@ void inet_csk_listen_stop(struct sock *sk)
->  		reqsk_put(req);
->  		bh_unlock_sock(child);
->  		local_bh_enable();
-> +		release_sock(child);
->  		sock_put(child);
->  
-> -		if (!has_current_bpf_ctx())
-> -			cond_resched();
-> +		cond_resched();
->  	}
->  	reqsk_fastopen_purge_rst(queue);
->  	WARN_ON_ONCE(sk->sk_ack_backlog);
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index f4a0afa862ba..55d9f35782df 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -5137,8 +5137,6 @@ void tcp_done(struct sock *sk)
->  int tcp_abort(struct sock *sk, int err)
->  {
->  	int state = inet_sk_state_load(sk);
-> -	bool listener = false;
-> -	int ret = 0;
->  
->  	if (state == TCP_NEW_SYN_RECV) {
->  		struct request_sock *req = inet_reqsk(sk);
-> @@ -5174,32 +5172,23 @@ int tcp_abort(struct sock *sk, int err)
->  
->  	if (sk->sk_state == TCP_LISTEN) {
->  		tcp_set_state(sk, TCP_CLOSE);
-> -		inet_csk_listen_stop(sk);
-> -		listener = true;
-> +		/* bpf_iter_tcp_seq_show() does it after the prog */
-> +		if (!has_current_bpf_ctx())
-> +			inet_csk_listen_stop(sk);
->  	}
->  
-> -	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
->  	local_bh_disable();
->  	bh_lock_sock(sk);
->  
-> -	/* An unaccepted child might have been closed by
-> -	 * inet_csk_listen_stop() while we were not holding its BH lock.
-> -	 */
-> -	if (!listener && sk->sk_state == TCP_CLOSE) {
-> -		ret = -ENOENT;
-> -		goto out;
-> -	}
-> -
->  	if (tcp_need_reset(sk->sk_state))
->  		tcp_send_active_reset(sk, SK_RST_REASON_TCP_STATE);
->  	tcp_done_with_error(sk, err);
->  
-> -out:
->  	bh_unlock_sock(sk);
->  	local_bh_enable();
->  	if (!has_current_bpf_ctx())
->  		release_sock(sk);
-> -	return ret;
-> +	return 0;
->  }
->  EXPORT_SYMBOL_GPL(tcp_abort);
->  
-> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-> index ab0943e4fb2c..57b0e2003978 100644
-> --- a/net/ipv4/tcp_ipv4.c
-> +++ b/net/ipv4/tcp_ipv4.c
-> @@ -3289,6 +3289,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
->  {
->  	struct bpf_iter_meta meta;
->  	struct bpf_prog *prog;
-> +	bool listener = false;
->  	struct sock *sk = v;
->  	uid_t uid;
->  	int ret;
-> @@ -3296,8 +3297,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
->  	if (v == SEQ_START_TOKEN)
->  		return 0;
->  
-> -	if (sk_fullsock(sk))
-> +	if (sk_fullsock(sk)) {
->  		lock_sock(sk);
-> +		listener = sk->sk_state == TCP_LISTEN;
-> +	}
->  
->  	if (unlikely(sk_unhashed(sk))) {
->  		ret = SEQ_SKIP;
-> @@ -3319,6 +3322,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
->  	prog = bpf_iter_get_info(&meta, false);
->  	ret = tcp_prog_seq_show(prog, &meta, v, uid);
->  
-> +	/* The prog may have aborted the listener, see tcp_abort().
-> +	 * Close the children left in its accept queue here.
-> +	 */
-> +	if (listener && sk->sk_state == TCP_CLOSE)
-> +		inet_csk_listen_stop(sk);
-> +
->  unlock:
->  	if (sk_fullsock(sk))
->  		release_sock(sk);
-> -- 
-> 2.43.0
+When request migration is enabled, a TCP socket that stops listening
+stays in its reuseport group: reuseport_stop_listen_sock() moves it to
+the closed section of reuse->socks[].
 
-Reviewed-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Tested-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+If SO_REUSEPORT is cleared before the socket listens again, inet_hash()
+skips the reuseport code and leaves it in the closed section. But
+inet_unhash() only checks sk_reuseport_cb, so the next time the socket
+stops listening it is added to the closed section again.
+
+sk_destruct() removes only one of the entries, so reuseport_grow() later
+writes to the freed socket:
+
+  BUG: KASAN: slab-use-after-free in reuseport_grow+0x21b/0x250
+  Write of size 8 at addr ff1100000df09fe0 by task ru/230
+
+If this is repeated, the closed section also grows past the start of
+socks[] and overwrites reuse->prog with a pointer to the socket, which
+the kernel then uses as a BPF program. Unprivileged users can trigger
+both in a user namespace, where they can enable tcp_migrate_req.
+
+Fix this by removing the socket from its old group when it listens again
+without SO_REUSEPORT, so that a socket in the closed section is never
+hashed as a listener.
+
+There are two previous patches about the bug that didn't make it. Norbert
+Szetei was the first reporter and Lin Jiapeng submitted the same diff as
+Szetei. Both leave a null-deref open caused by racing listen() against
+another socket that stops listening.
+
+Fixes: 333bb73f620e ("tcp: Keep TCP_CLOSE sockets in the reuseport group.")
+Reported-by: Norbert Szetei <norbert@doyensec.com>
+Closes: https://lore.kernel.org/netdev/6E4F8645-9453-45F1-B068-52E1B14E8B0C@doyensec.com/
+Reported-by: Lin Jiapeng <jiapenglin@tencent.com>
+Closes: https://lore.kernel.org/netdev/20261106135841.418-1-ljp1205831794@gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+---
+This patch does not fix every mismatch between sk_reuseport and
+sk_reuseport_cb, but it fixes the one that corrupts the reuseport group.
+I found no memory corruption from the others, they can be handled in
+net-next.
+
+I have an exploit that uses this corruption to get root on Ubuntu 24.04
+(kernel 7.0.0-1022-gcp) from an unprivileged user, on default config. I
+can share the exploit or how it works with the maintainers.
+
+I tested the patch on mainline 4ec72f133408 with KASAN. Without it, both
+cases reproduce, and a test that randomly clears and sets SO_REUSEPORT,
+listens and stops listening gets a KASAN report with 4 of 4 seeds. With it,
+KASAN reports nothing in any of them. Pending connections still migrate to
+another listener of the group.
+
+There is a net-next series that would close the bug on mainline but is not
+intended for stable since it is a uAPI change: 
+https://patchwork.kernel.org/project/netdevbpf/patch/20261218024919.1313996-3-kuniyu@google.com/
+That patch would also break CRIU. To restore a TCP listener, CRIU sets
+SO_REUSEPORT, calls bind() and listen(), and then clears SO_REUSEPORT if
+the original socket did not use it. That last step would fail with -EBUSY,
+and CRIU aborts the restore. I confirmed it with the current criu-dev
+branch and a TCP server that does not use SO_REUSEPORT. That would be a
+regression on stable, and I think net-next should avoid it too.
+
+This patch applies to all supported stable branches and I tested that it
+fixes the bug on each of them. They already have the unhashed_state field
+it uses, which was added by 8cc3aef0cb19.
+
+The bug was first reported by Norbert Szetei. He did not mention how it
+was discovered.
+
+ net/ipv4/inet_hashtables.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+index 95b8cb3..1d2a177 100644
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -814,6 +814,10 @@ int inet_hash(struct sock *sk)
+ 		err = inet_reuseport_add_sock(sk, ilb2);
+ 		if (err)
+ 			goto unlock;
++	} else if (inet_csk(sk)->unhashed_state == TCP_LISTEN &&
++		   rcu_access_pointer(sk->sk_reuseport_cb)) {
++		/* SO_REUSEPORT was cleared, do not stay in the old group. */
++		reuseport_detach_sock(sk);
+ 	}
+ 	sock_set_flag(sk, SOCK_RCU_FREE);
+ 	if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
+-- 
+2.53.0
+
