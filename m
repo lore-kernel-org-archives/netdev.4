@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798484608;
-	b=ZLjBbcWfUqq3IoBCbrVK4kH20byfoTBFv7dMS8uE5jwJZsGPZs3g5tfPk69J1ibwMemE
-	 cE6rZfSvBZzhrdyKUpuFlIfN02SP62Wu8zgiBh1L/g7Qm/Z1hGiaYF/I6gYBk6+jpTTL/
-	 Nuu11RQpLCwKG6hAJEhMq/1y+yQ/XHfDO8u1xtncp785WqQPjvC8J2klFOpGiork/bZp5
-	 tIRKXYawec8QXsf98C/88vIbWG7wl6EqaPNIa3bSD4pYFv6Xg3p2ThcbWml+rPImdgG0C
-	 KoLplxMGXjY3cP5QgQjECvt4UmMjwWY/74XXgUBOO/uscE0+AN8LveGOVvrq6F5qrtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798484608;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iARY1/aulZ1JIDMs66qn6QlLH+t3jl5Lu0PiblVBUj4=;
-	b=GDuIspe7NbfA2+vbdNGXr2gVfAHQMLy2udIrEq1vr0SpU7TMIurATzmC5vjd+rcuEmIw
-	 XzM16zkaPI3w6UNiAF0MX28UM/xbgBSVKgGmdlwL0LK47wPOyHLCn8cvsI1FUZ5sHmYc0
-	 UbP9VV8YWZwzFxHubJkvAsyO5iBhPIa306O1zWfSqCfggzWjwUhlKGw4Ri63FeFkYni2G
-	 X9eBJJVa2YvI91lHP88Itfd9kbYgcrzzzdmLltZ5XaXOCofqjuhaKqO70lvqRPBFKkS5V
-	 weIXhROhWcV+XjzffynZVd1tsbz9MP88hXcXv552+xw6l53avgSI1EcPAzuBkvtsc1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=iQfGiIIj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798485008;
+	b=s/nzJfbhHljGxfevtiK+fHTaWuugoWB8qAfBV2egMRfn5zDS6GqTuNd8cV66G0WQrrRc
+	 IN/ROQpjqb2ePzBmMTptwdNCEbU/suWZsxa4dCktKVi8SOkctvAU32OV4mB8Ly2Pl3zII
+	 QYv2tKGcH6nCbrO1xOKP50u83cLYIFA86OoBB67+xW8weLGM/NXSvuPNHeEwJqZkyLn+m
+	 iULlEA849uebrEQyXOk1jR4FUff9pbv3XKUuXfPFACFDtzmXqtG5pnRHRukIYOgM3Kwls
+	 7M7zsSKV0VykcCTrxIioLdLrma3IrPygxLCpgzD3bneLVLuoIWIpfNlkSR8vTrIBI2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=hsZC0tkdEF6x6s6VmXCI2aqRUQoUzRNcsjxg7xoBu4s=;
+	b=DpHd96fGYbVkVBe5w4tRZscf/di7pzEGcOJyjoXCp2UC8vdm/6Klh0ZJwaL3q989xZQd
+	 SqwSniESWrEEzSr4jBKpOi4ZPZpKL0BAkykxANZtueTV8c2laAyTZwc0QerTGJETGFqgZ
+	 pCPiYhVwAtRh6p+YYF5IsVsk+pIQbBYoi2+g/R7bNAnDqoPK72vr/63RkJZH1hidFsqcu
+	 GiuzNNHfHlQYHB32Lp9PnkLiv6aQ1VOzPi9THwpb83pSz425mcmUgGFuqyOl4xkvi1Zvz
+	 iSHrKhH6nStOE2O6Qmch1kD5ZHEbiOMZpWi6dVUqYzRqnxdjSCbwQQpzbgK4mDZEoQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Usz/QKbf";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278F1606A686
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278F1606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015AA606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 19:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=iQfGiIIj
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ceed5105cbso6733909a12.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 11:03:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798484606; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kkAdvhkhgsgvfj/9aWmiNb+Zv+EbQP3cGnvUvE+6GgzOSWinF3gdAuqkoyj8AP00qf
-         v6xhNOtFuTV7iDYqTd2GOpWTkPWXSybm3JPOCjoJxr2JTVRnxQls0Y721luezAx8u68f
-         cZcY7bJSWCWDJM9CV+AVAt/DlPqtaGz/8J1VRYiG0C7Jgp2VmHesuMjBjRMkBcG9KvxR
-         mRAF2ATKRiQpUdF4UZGm/H6U7AF1oygK2ndvhDMdLyPvo5XHHRPw45wNwPFLMFfNPPOl
-         F5hgb7FtSvaMZhc0SJVgrHCcwtJsFMn8tLFRG1Prf+rv/b9a9/SaX3bjuR2u/W3D8TyC
-         XamQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iARY1/aulZ1JIDMs66qn6QlLH+t3jl5Lu0PiblVBUj4=;
-        fh=qk4YKKv3NfUQQtUHIrsafUHiFWwQ7/xp7PlfIOXAEjY=;
-        b=mI1+l7SBGng5R/7WFDxUiMy5I0wCx6NhVezRbS8PNc/ZIpQZILLBQZMTtbE8BFYnQp
-         Fa+StmAqwnqgBQU0mAsEwZQ99SWrtWyWkXEKb/wTOMbH8+zyjr1LeNU1WupIzGnE+Tqy
-         Qsvv4d+9iZMpzbw+DNDvA9WvpkL7+eeEqMAH2tBwTtoGkC/+SY/v+1ulAbANhgyw7dp2
-         +J2axGm3Zgav6N9vsZnE2c3iGOjy9kBxD0mjZXJqHuTUBW8aXQKJCdD5YvQGRAHtxQJN
-         12kSqVbwyf/rx7TopZetokVoj0rMGMyjFM/p2s5vJAG4mRT16hKDsDbnZmLO33ELb66X
-         VIdA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798484606; x=1799089406; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iARY1/aulZ1JIDMs66qn6QlLH+t3jl5Lu0PiblVBUj4=;
-        b=iQfGiIIj4o7MvkTRy/3TpFc8QSk39pMG88nTXx8VBQpymej5wE4Eci+PrD6zQh1ukZ
-         a2d0BAtotXqrPnq+fylCyzr9diFInDQNIIT7vU7GKbojo4U+TpLXmQJc4NoEtW0VXg4M
-         69fSavhNRyee2vjmpDqKe9WleO7GjBjdoH09Y=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798484606; x=1799089406;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iARY1/aulZ1JIDMs66qn6QlLH+t3jl5Lu0PiblVBUj4=;
-        b=NpY1u7Qoqi67PNSurDtDL5SvhQ4grc+d2+TVsRHg+6NV90yFEPoCLDHHAWI+AVWj1u
-         xIbVJRCopdvm3+y9ksfFUEp2yIv+lBsO0j6jJ3b1OQBxlKvYUsQjkoKAE8aIdGMLc9M8
-         wiQIja4PgqFbnZP1o5XVLRFcxMeCtlInZQHKv5ReRCnJQLlPg8VIE4SUK1Qnm95pwdrD
-         Gaz3SsqAYzCgetjOoLnp/bbDfhXY0i/YLwd04I2+kYztTe/eKwasLh2SETiYnj1ohebm
-         VjPEAN698FVJej7Ud3mNiD8M9JNBJeDUUUyJK2v9Xp5bZYxZpf023NYGlZBIOIGCO/3f
-         ybcg==
-X-Forwarded-Encrypted: i=1; AL+hErGXAUJlfvOe0Z56d9CI/ktr+UT+56nCpc1yfFizAU35TKgKgTyQhU2/kIRACQx3mj6klQbCReE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgPgfk4ScKmP2XA4s87y2l4+5i96hijJN8AxB+N44+kxicGom6
-	jvS5khIl0aAHBLsRfWJJsGCh1rEgpNiZRpA1+/7KRXhYvw3rvjreRz7QO/HLK7uSRMtzltYxAcs
-	hIyGVoXR6HBXn0cdmZa1OgDkvipZ1SAZGRhWeglPH
-X-Gm-Gg: AZFdTZcDVpMy2/eQV/hYW8tb2gOpv5XaIzgN7vpcsqNwZnUP3kMNCUT78MTWorDx2iF
-	4+sdhutLRJRHZxyO7DTHWn/4hqa3f604E/ppubdDoiwD9IBJfDHZ4TOCQIEWXFqC9qBi2PeRydC
-	F6aBYQbQC9G0S8uQq3PYoN7pd1umoa2AAPg5MvuMkkI7ur0M7+vvHHIT8w2FBtXc2VadjbJHZA6
-	smtotKtGpaSRgT9ccD0fYxnUMJq0fWwaC/iFeGZhH/ensW9KlNDDi8eUo4b1f9zfcy+eXo5UCPB
-	pMDeFFDJeGy8XA+pKpgnhSkQnnmJwsX/w1Pu1f9jzHRWIKAAmH0iQz2a/fMpfoWC7lQIel7L4MT
-	Jejjdpgm29trhWGLPxhuKYsHiCzRDIZz24n/W6dbCw7GCk1xWUM/z8Ac/eHfRb4ucaniAh3fh
-X-Received: by 2002:a05:6402:274e:b0:6d3:898c:3e5e with SMTP id
- 4fb4d7f45d1cf-6d3898c7c97mr11884850a12.44.1798484606131; Mon, 28 Dec 2026
- 11:03:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Usz/QKbf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840021F000DA;
+	Mon, 28 Dec 2026 19:10:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798485007;
+	bh=hsZC0tkdEF6x6s6VmXCI2aqRUQoUzRNcsjxg7xoBu4s=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Usz/QKbfzQ1GLdF0E5yR6Oc9BNs8QPX4tYRCrxN/SLiL/dsVcIWXQRmaQd0x6YOBC
+	 sgFQD1FdGFuCy3mg+DjRq3L1n+Y/zxObKgwZQkNZ/Lr2XnpnuuqFEX62wpJXs1bJ9q
+	 gBB4g8tD9Uw8bWO3w0Ame2SECoRp/mvEv1jTgScZyYGuI/JaE13j0uuet3SWBmYUdF
+	 z5sajwPV/fvvnHVoujhaEYJP0VyqHZTcejom9/D9xnuYNJGJIYMxOKcLfyyjfNB7Hu
+	 5s2R8j8gMFAysr65ovqFiTMLjlt5SfwtUZUKYm6IpYZ+lO19QlQrzT7pYtpWXzRrEO
+	 E8ZF3pqQ7YR+g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BBD393105E;
+	Mon, 28 Dec 2026 19:10:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,36 +53,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com> <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
-In-Reply-To: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
-From: Victor Nogueira <victor@mojatatu.com>
-Date: Mon, 28 Dec 2026 16:03:13 -0300
-X-Gm-Features: Aa3M54oDGthKswigzlriYHXyw3R0T6_pvLcTL8oz7dxfitunju_RD3LqMp3vkWY
-Message-ID: <CA+NMeC9Z3c7qZb85iAAVg3pkZSb8-V1kz9j4q+VJM58eVRAZNQ@mail.gmail.com>
-Subject: Re: [PATCH net v3 2/2] selftests: tc-testing: add qfq reentrant
- qlen_notify tests
-To: Hao Chen <pikaball@foxmail.com>
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/4] net: add missing netif_device_present() checks
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179848500629.1935194.16273884448205672132.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 19:10:06 +0000
+References: <20261222163753.84577-1-kuba@kernel.org>
+In-Reply-To: <20261222163753.84577-1-kuba@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: davem@davemloft.net, netdev@vger.kernel.org, edumazet@google.com,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org
 
-On Mon, Dec 28, 2026 at 11:28=E2=80=AFAM Hao Chen <pikaball@foxmail.com> wr=
-ote:
->
-> Add tdc regression tests to qfq.json for synchronous qfq_qlen_notify()
-> reentrancy during qfq_dequeue():
->
-> - 7e31: drop-on-peek in qfq_peek_skb() with one remaining aggregate.
-> - 7e32: drop-on-peek in qfq_peek_skb() with multiple remaining
->   aggregates.
-> - 7e33: nested qfq where inner agg_dequeue()'s qdisc_peek_len() drops a
->   trailing oversized packet.
->
-> Signed-off-by: Hao Chen <pikaball@foxmail.com>
+Hello:
 
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Tue, 22 Dec 2026 08:37:49 -0800 you wrote:
+> Someone at Meta reported that their machine crashed while playing
+> with switchdev modes on mlx5. Crash came from our stats collection
+> daemon which was trying to get qstats at the same time as the user
+> was changing the switchdev mode.
+> 
+> While, ideally, the driver should not be using the detached device
+> state as a way to work around locking problems (I think that's
+> what's happening here?) most of net's driver facing APIs already
+> check that the device is present. So qstats not checking feels
+> like a legitimate gap.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,1/4] netdev: qstats: check netif_device_present()
+    https://git.kernel.org/netdev/net/c/262a4ae7a98b
+  - [net,2/4] net-sysfs: check netif_device_present() in tx_maxrate_store()
+    https://git.kernel.org/netdev/net/c/e69010107e68
+  - [net,3/4] dcbnl: check netif_device_present()
+    https://git.kernel.org/netdev/net/c/e943bdf0dad5
+  - [net,4/4] rtnetlink: check netif_device_present() for bridge SELF ops
+    https://git.kernel.org/netdev/net/c/0db03d0c24ad
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
