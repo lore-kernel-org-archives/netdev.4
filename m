@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798419892;
-	b=Garg6HS/WApUHIYzVDXdMUOktBgTK1x8bZRkQZPgGDq2Z9oeUDyy4GTgoPnr2z5hRaB3
-	 84O3167ec4uBk2fGvZeQ8iGS1TjO4c0Y7Lm7yFfAIEuas3Bl8QLZJRZKYTfFbEMLX8R92
-	 tOz66Yilpg7BpF+CWyGxvNUH3ePsczmKNyUL2rE6PKjRGTnxE70zno8G8ORL4mzYHJJRP
-	 VuC0NQq+n/kyP1IHZ2W1FXRwtipIfxr5JplJ/pasOBMACUh2HQTycxoVXsJI58pHLMovk
-	 P0CsNyxaGDM1E8BkhODbpHROM0D1JsANMUlTBIkFmnDsEjYCyWAyduWkqm6vrjUcNKg==
+	t=1798420934;
+	b=CqwgzGFPZfLQWxFMHFtNHCBXzyVDJwgknHJxzZZ8R+Uryg9csyM1miX4aWBJaByviIck
+	 SkeMo5Vp2i75rtvLyJcYQrEUhTMNDkBn3EPKcVIZoFkVNj5k7GcxpauLtWT0mbA+O/qbM
+	 dnlohjAEq8KEegIlJmF8TclI8+H3CKLKBmV9OEv648FwsTRXz4WLTdPFhsBwQUMU2dy6t
+	 qcOqz2BkShw/gOpk5mK7XTXtV8lhF1pc2IvlWnXZ1NxE9ISv94hIkUSUKiuQTM6XBxKKv
+	 KCthMk1+MNy4QmFHMTOdCd1YGvrgk83pFQPnjO1QRyWOry+nvbuOXMKc4RSBrvj+zTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798419892;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=e9OM/qUME9Doew7sVUP8lRZfdHmynVr4D358Qvb7If4=;
-	b=UKCDoSjwdMiOZiGf7gqJ81sAkh5i2qNV1Gi3dgIYS/EcTcLg7TNmNkKRwp+XqxzW9dJa
-	 mHn3ByMRrXEpi64ngWltjrf0xQYJPyK/QV3KYqftKlGzm5w83YvcVn8RxAG4/mCz7Sztw
-	 qrxpGDtZTAQqRvWY6HbFj8uFq2PNvL0Hegbhl8MTJve45Sx02nShIhukadglTq9y94Jzd
-	 QGmBgF8Ks+U/MBpddvqNTOuAFE71PrPP3lsIzcUOuoTxDE1uj8IhIBqqBTJHi2U1ZskNj
-	 gQJoQk+tJUELKjnS+gqmwxkXm9PgcKfvfoQZV0GwTZwRf3KX0ygoBVCRDOynq+Krkgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798420934;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=H5bq8PQZNKtllSuvKWIdZIKOG66bA1xlqz8n32ywccU=;
+	b=Z2sJFfuI+0N4Fii+SL+1yQ+D8cHqZwqDnUnHTKyuLRvtnBMlW4BpIn1eCbAko+TAuVSy
+	 PMc7INAv5isEyUHX//1dQTz4gSfoTnpEWWDLXh1dJHteQZ1NzCRkO/FYalCEMmC27KhHZ
+	 qI6p7B/KnmDkKWLvgUUEFH0JBX7mu0HWgRjmNIcrcg+GE/69uQYgKNz9sF6Fy5fbOaIvD
+	 VsugNIErhy1wFxmPm2ZgdAwy0PxgI33wqVZugyZu1wp1cp0p9A+iyRJEGhMp+24YyJy6V
+	 BgnwKTXmMA/q5n5VIFiMCIN7HedEHu5kCXq+QZLz5MssLqOwItSbrhTGSGuBXjVVRkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ak6PjdzQ;
-	arc=none smtp.remote-ip=95.215.58.11
-Received: from out-11.mta1.migadu.com (out-11.mta1.migadu.com [95.215.58.11])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K44Lq2sX;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F91B606A32A
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F91B606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89197606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 01:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89197606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ak6PjdzQ
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QB85T4HZFKvrs55pyL+LDc2JpZno10ALnAtg0wTRkfE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798419888; v=1; x=1799024688;
- b=ak6PjdzQ3U00CbzZJVbSGNfkpaZhNGkrBAClQiXZdfsrU9fPV5bgu5K3l9S9RGHSuueG5E5o
- N8YkVebXFfWdcasZI/U10HnTELHt83bN+koo3qHSZvbBg3J7+L2zPpxHJqBdTunKIKuM9pJDkFi
- ebADNK6B9iqbW6rhj+0xDOTI=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 3e395defc176155a;
-	Mon, 28 Dec 2026 01:04:48 +0000
-X-Mizu-Trace-ID: 3e395defc176155a
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 09:04:33 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: qipeng ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	shuah@kernel.org
-Subject: Re: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
-Message-ID: <azG1oSQahBmPV0GE@fedora>
-References: <ayx9Xleg8a1r-CaI@fedora>
- <20261224065001.652-1-goodmandqp@gmail.com>
- <ayzgm8O3v1Dr4KZn@fedora>
- <CABgadCsBr0j7agu0NhYUuxBubp2uioK9xDffN-goWhhqSPLJuQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K44Lq2sX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=H5bq8PQZNKtllSuvKWIdZIKOG66bA1xlqz8n32ywccU=; b=K44Lq2sXUjYXZTCAMs0X+PHMDR
+	PjbcW5GRKP4Xm2NX6Lu1N0PzvfHRDK+wrB6l8lwVHMlqt+FpPsLXsOHPuqw/Tb4CE6fFYlcQGG3KD
+	JNOjgRLGWP7NSl+MLX1TYFPT8oBsC7IeKEQl2ruZBIP7DYm9dMINJ3fFOblwKpQ9alPDIb136s3D9
+	GxGzdUJMioZKTrRQjAZbZbSiXKJVj3jk0+CU9n7tm8wtnwvn58aISIUpghKVwAR/NvHYnodmONZpK
+	EkNTgZam6O8Z4ifwAcTcvxCyDtUhbdhd7Ddt7wHblOBvL3qaUlO3Yg9S8RocSH4llOBkBxEifywGR
+	axd5JOmA==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Marius Dinu <marius@psihoexpert.ro>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, Coia Prant <coiaprant@gmail.com>,
+ Eric Dumazet <edumazet@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject:
+ Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+Date: Mon, 28 Dec 2026 02:21:55 +0100
+Message-ID: <y3fgWTV_RhCr4k6GlFqEVQ@sntech.de>
+In-Reply-To: <ay2dMrHm04OVbaD8@GRAPHRT>
+References:
+ <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+ <5ljOGcDtQRqnzBeiimrIVQ@sntech.de> <ay2dMrHm04OVbaD8@GRAPHRT>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,41 +66,129 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CABgadCsBr0j7agu0NhYUuxBubp2uioK9xDffN-goWhhqSPLJuQ@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hi Qipeng,
-On Thu, Dec 24, 2026 at 06:52:11PM +0900, qipeng ding wrote:
-> On Thu, Dec 24, 2026 at 05:06:35PM +0800, Hangbin Liu wrote:
-> > Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> 
-> Thank you for the review, Hangbin.
-> 
-> I also looked into the two medium-severity findings in Sashiko's
-> review of v1. I reproduced both on v2 using the actual test script
-> with mocked namespace setup and external commands:
-> 
-> - With -t 'arp help', the script can return 0 after a verifier failure.
-> - A later setup abort returning 4 (SKIP) or 2 (XFAIL) can mask an
->   earlier failure.
-> 
-> v2 fixes the original false pass when the test cases complete
-> normally. A candidate EXIT trap preserving an already-recorded
-> ksft_fail produced the expected exit statuses in seven isolated
-> checks. I have not run live namespace tests.
-> 
-> I also checked the v6.1 and v6.6 release tags. Their versions of the
-> script lack the lib.sh prerequisites, so a backport would need
-> adaptation.
-> 
-> Since v2 already has your Reviewed-by, I would prefer to address
-> these remaining exit-status edge cases in a separate follow-up,
-> unless you would prefer a v3.
+Am Donnerstag, 24. Dezember 2026, 23:31:14 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Marius Dinu:
+> On Thu, 2026-12-24 15.38.19 ++0100, Heiko St=C3=BCbner wrote:
+> > Am Donnerstag, 24. Dezember 2026, 12:27:37 Mitteleurop=C3=A4ische Norma=
+lzeit schrieb Shawn Lin:
+> > > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+> > > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platform=
+s,
+> > > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+> > > PM_GENERIC_DOMAINS_OF.
+> > >=20
+> > > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depen=
+ds on
+> > > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp inste=
+ad of
+> > > PSCI. All devices with power-domains then fail to attach to a domain =
+and
+> > > fail probe when CONFIG_MODULES=3Dn:
+> > >=20
+> > >   rockchip-rga ff920000.rga: ignoring dependency for device,
+> > >   assuming no driver
+> > >   ...
+> > >   panfrost ffa30000.gpu: ignoring dependency for device,
+> > >   assuming no driver
+> > >=20
+> > > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. T=
+he
+> > > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub retur=
+ning
+> > > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
+> > > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
+> > > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requi=
+res.
+> > >=20
+> > > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds =
+the
+> > > glue driver, but it no longer forces genpd on. If the XPCS device is =
+never
+> > > instantiated the driver simply never probes; if it is probed without =
+genpd,
+> > > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
+> > >=20
+> > > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform gl=
+ue driver")
+> > > Reported-by: Marius Dinu <marius@psihoexpert.ro>
+> > > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPH=
+RT/
+> > > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+> > >=20
+> > > ---
+> > >=20
+> > > Changes in v2:
+> > > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP inst=
+ead of
+> > >   adding a Kconfig dependency, a conditional select and an xpcs_rk_cr=
+eate()
+> > >   stub.
+> > >=20
+> > >  drivers/net/pcs/Kconfig | 1 -
+> > >  1 file changed, 1 deletion(-)
+> > >=20
+> > > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> > > index 108d47257bee..19ae5af2335a 100644
+> > > --- a/drivers/net/pcs/Kconfig
+> > > +++ b/drivers/net/pcs/Kconfig
+> > > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+> > >  	tristate "Rockchip XPCS controller support"
+> > >  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+> > >  	select GENERIC_PHY
+> > > -	select PM_GENERIC_DOMAINS if PM
+> > >  	help
+> > >  	  Support for XPCS controller on Rockchip RK356x SoC.
+> >=20
+> > hmm, I'd disagree with the solution I guess.
+> >=20
+> > RK3288 also has power-domains, which I guess are currently broken due
+> > to the HAVE_ARM_SMCCC_DISCOVERY thing there?
+> > (same for rk3188, rk3066, etc)
+> >=20
+> > Disabling PM_GENERIC_DOMAINS is just hacking around the actual issue
+> > that the arm32 power-domains are currently broken I guess?
+> >=20
+> >=20
+> > arm_smccc_1_1_get_conduit() has stubs for when=20
+> > CONFIG_HAVE_ARM_SMCCC_DISCOVERY is not enabled.
+> > So I guess the nicer option would be to just set=20
+> > drivers/pmdomain/rockchip/Kconfig to
+> >=20
+> >     depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64
+> >=20
+> > I guess, as the ARM32 SoCs do not care about the SIP call to
+> > trusted-firmware at all.
+> >=20
+> >=20
+> > Heiko
+> >=20
+>=20
+> The rockchip power domains driver does support RK3288, but it's not visib=
+le
+> in menuconfig because of HAVE_ARM_SMCCC_DISCOVERY dependency. I removed t=
+hat,
+> built the kernel with the driver, and everything works, net and video. No
+> errors at all.
+> My system doesn't have SMCCC/PSCI/TEE-OS/BL31.
+>=20
+> However, "depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64" does not make it
+> visible. I had to comment it out entirely to see the driver.
 
-For pre-existing issues not introduced by this patch, I agree to fix them
-in a separate patch. For the two medium issues reported by Sashiko against
-this patch, I think we should fix them here.
+So managed to find time to look a bit deeper:
 
-Thanks
-Hangbin
+I think we can actually get rid of the whole build-dependency now.
+Somewhere during the last 7.4 cycle the - very very fresh -
+commit 6cc03818814a ("firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DIS=
+COVERY=3Dn")
+was added that provides the stubs I mentioned, so now it does not matter
+if HAVE_ARM_SMCCC_DISCOVERY is enabled or not, hence the whole depends
+can just go away I think.
+
+
+Heiko
+
+
+
