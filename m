@@ -1,115 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460570;
-	b=X1ToITSFB26hqGhFEdm31TtltzNShkw1iRU1J1zUE9CMUudcDRXTOsz99PTgT/Bt+2V9
-	 xooMrN1n+gmY3qUtK7z6iJfj2Fr+6gaiFDC/VWRNrNYclagKcmxRKKnSz217zeDTtUOcW
-	 RN4Bpxisf6AIT+ERWE159cL6GAHWI8RnGVPpAfFVrQli/FGdDvzFK2hxwfwoyob9Kp0cg
-	 F9p3xCp6vv5aI3i43b3UuCraGM7X1h/XWcc4dVozr0z6bSMYdX1xXHGHVKe8UNqXAJczi
-	 avXNtwm9h5eP5okLSUFy5/nxctC0AcDzb3wTG6BoI47wVjhQUl/o0b7hILKMuMkqFNw==
+	t=1798460771;
+	b=362kN3bimDg8mIFK3uCwtth2+8C/kwgeU8FNTehblOdgU7QvHJcQjMXCMLwHo7I0UAtB
+	 GDcflOoknNASvPVkP5kQiePT297p/KcS1Po/sWZcN2oBmEOFYJYva9+LR5E6ecO/cXXvo
+	 pX1mVJ2na5kelzVBuWdZVtTWi0pAXTrESmO+QvTNlC0MVJ3VipdsWTX3cNHyVq+/9wL+z
+	 4w+en25iMvPaoBrWysJBx7NfM21b/gqWIMJzg+aFxyVlO+yK6e6rbNkgl8c/C/eZlrClS
+	 pKxiLmy1DivpzREA2vbFJA1C9n+H+/NY7zYvi4ukXqFO1l/I86yDbVUndku2v26Ti8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460570;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
-	b=wCHzGP3LRagM/Rfl6NKBAM2LgWsVkXc6vcm+24xGfcDJhqr/+UAGF1bcCm4bJQ5QVh+h
-	 cjXpESjYgJSQAvkJFWc4EskIPF0aMBKYBbqcWj6hTeqnB2AdR7uFTJocGoxDNrvPN0qHP
-	 zTerHp2qKLhEBJHXfXwzuX75v3h/F6/ilID+ymGtN86r0gmdpNjLF7IJhOfV9Ri1occlg
-	 blkQ7u9+To50p6cg2vXbXDUMmwFdrvfrySo8xwYlGVLNqyA/xBoT9UZ6LX1LRgcC0E7Ik
-	 IjS+/ED+foq7fX/xm5u52RAigKcCmkdSjEbq8MMioBWNcas0/xJ+KsPIdMFFAtSyVbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oBhH/2AFKPUd78fXjpqEiRpuV1MHL5Nxo+4H/aQtgok=;
+	b=xZKqjb4tLpKhCa1kfBPntxwE9heUvhiDGy2fsd6V3Mn/FxCgXiL1h1tZSGpXQI+hGHQP
+	 /Wp7CZ5+0tk1UFs0ecnLqBY7Dhrk7MoSfYprcn5tmkUUrr7TE8dXyFmNn0OQN2O3e3OA5
+	 13ycDF2+EYJkDrxWxjms+aYWEa4s3hEcARdgrjbNPWNyZ8IdF5aRZ3n5+/+qAHnF5YQpm
+	 pzujIg4T4zDfEaCnDOP8IUFPO1hxahPLhbl1Vt2XG3+nX4qfU1g7SpQz6cZLiZVPueFyD
+	 DyUBpORPdIx4VPCILQFaPOMsLW8bmKNvCuRmrHJ2bu86g/K2O1bsQxc1AClOGdxpGhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TOc36KH4;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=r0+mT0lD;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yxdTDwaY;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6FC606A684
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B6FC606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305F0606A682
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 12:26:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305F0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TOc36KH4;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=r0+mT0lD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798460569;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
-	b=TOc36KH49XGTSo/cqz7x280/ZNypIQghccxdLci2WCyVshpY1IfhVAKwLSCR9SqTLfRPr2
-	7GMdcClFYZgHzUOlNjSpU9Gi0oA0Vd8DT+Iz05Ouv6xUcq9kca7qcKpFu+rxfNPglKIfXe
-	WJE2gv6ypSRWIxDjj3ghwNWMi+grO6U=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-425-xnxKMRcnO0K1HMP_6KbBIg-1; Mon, 28 Dec 2026 12:22:47 +0000
-X-MC-Unique: xnxKMRcnO0K1HMP_6KbBIg-1
-X-Mimecast-MFC-AGG-ID: xnxKMRcnO0K1HMP_6KbBIg_1798460566
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4f14e8c4a35so2483320f8f.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:22:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yxdTDwaY
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f554371927so29195215ad.1
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 04:26:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798460565; x=1799065365; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
-        b=r0+mT0lDJjF0JYsfQCcEsjAH09CjjurMYil8u/D6125ZV6heVG2kQseFMKqn0oPbjD
-         4nYloXJnGqtzMlbWtwx2Yc/xNY55L8xwDwDxMDvofKqUDR+uAsbxf6a6gHUiaiO4zwdo
-         uYS5UbpNgvvq77ECza4LIlLoRXSLufFwX6I4ERRlqnLzKyWuyxGdHTFxTGpRUdq+X0V0
-         ZQrsaeGjP/avolH0PDsXyrP0ZMVSGwI2yd2BB4sdrL0lcf6WRUS5J96NhlwQw9v0bNpW
-         plKuu/V6QfSP7JcRiW/Br9YzA42C3zOnnahnJ/Wz8FuKMMBm8C4CnCMwIYzwlrWHLG6B
-         SbCQ==
+        d=gmail.com; s=20260707; t=1798460770; x=1799065570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oBhH/2AFKPUd78fXjpqEiRpuV1MHL5Nxo+4H/aQtgok=;
+        b=yxdTDwaYPbBmFLu+v68sx3EhtEJ4smC5fKhTrsA33PwqROg8Rrk4E/l6azc0XxNs5H
+         FC0GL7cC1oEz8mU4okpM5f0PGkZTXJCsQPw2d8delB1sjr/UhMCND4zPehHsn3wgikbt
+         fDalca3fWXXKECTCzR/Wgd3kedmE5VcnDngJVTEyw+SPm+74Tu1kv4OPggJEDe/i7glP
+         F52lJi6jf6BgNY7oL65yALJ8+0KrqMWUbrgyW8Qf8CsgziLjaIaJCRf4cuv7se2tsKxQ
+         sdvEj4a8HYFcu8sBwvG51A40dtTV9yBXF4CehZer2CuBFJ/WJw31EZ/O5zyiUZeo0JBU
+         jUHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798460565; x=1799065365;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iyO+IGA0j5ffLwkZyl+A4pAnf3pjJPNWJd1jL8qGR+A=;
-        b=NTXesqMjaARp+VpWN2NXtQsCUkKXDPBW+SV6OCH0ErBej+iw2pQb8+stCSxejW1n+m
-         RydW8rZq/7W8JBm8izbukmd/d8nx7QQZFbrKteQ4It9iTnlroPcjrMxQgdZUAR1HNZ5g
-         aZv2rpkDcd4IXH3jrnLWmoWpFVm8Q5aL7ipr0ripE19u0FHv9U335FrFy7ug5qmEFom0
-         S82oUcLjy1BAV2p/Rrtga0m6nGQs6tQrRvUd+Gyi+YVgjWmD20egbpppXdr+MyjmVl+k
-         2EuWKCQxqsAl1dE4BQIJuhnDuAkhByAEJ+uWCWg2+J4BxL/Hk2JXinmMfSb/b6NuXtTs
-         6KsA==
-X-Gm-Message-State: AB4q+uGuN+p7vW+4AKQJnxTXZn8mqtj79sv9euP8ndkTDyJdqwnaA8Xg
-	J2sYtKDfJhVHmwzmYLGYu4PuLTzNtjmvpy6r0HiFPh0QOjgFIasQeTRbSpu/V5LzjFosLcD6zFH
-	5lPJDOLFXL8aWNXf/X/WFpwl3/syn0uH8gkRcKP3jN7rW+xW6oLW4mp9hbA==
-X-Gm-Gg: AZFdTZcs4xquPT8BKaD4eoL8hk9F7fKdqDwu+/T+aVmcvzxhjLYRoLV7bl0/0IzP/+/
-	EixTavIOHyO0Qk3ghz1/jO7rKuxzOsB6f0Ka2KVXNu3TXKjBjGS20cwVHlIYmCE0QylIGl3hSl3
-	Mp5LGiv86iXyOK7dcdpojQaXoziAzc+KPNFS/70J7ALRfnT9tkcJuOb/CL8Md+5GGBzHVL6uh2O
-	OHLvuzUktWuqpBqsfignKWl45XYaQIviFQWqcWzShBWjyZwEZ8zgQrSa+K39vT0Ry42wQQiElyV
-	AOMzsUrShbm0jtRjlty0G5kQ5DytfiF/IDUhd1cD9Be/BAY4j0GITK8N8JozLKkgksfnIQXmI6Q
-	Zz5x25BhR701CvwQyN8FSk2Qu0us6lUJj8Qlq56ZIoITgBBN/sp/26A==
-X-Received: by 2002:a05:6000:d8c:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4f00e1d8e8bmr23221330f8f.56.1798460565404;
-        Mon, 28 Dec 2026 04:22:45 -0800 (PST)
-X-Received: by 2002:a05:6000:d8c:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4f00e1d8e8bmr23221289f8f.56.1798460564762;
-        Mon, 28 Dec 2026 04:22:44 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm52046731f8f.6.2026.12.28.04.22.42
+        d=1e100.net; s=20260707; t=1798460770; x=1799065570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oBhH/2AFKPUd78fXjpqEiRpuV1MHL5Nxo+4H/aQtgok=;
+        b=ZkQfAzNR8OyrX40sIxStGmficWl2A3mIqxPpMi6ksFSCK8t3FUeBgvQGnhxaqssqHd
+         tEkBQ72oGZ9zoCHwvQRZwxtmeTb95Q6YRaCJi4slCUe2dDOZNfYtj3rfgxQ3V5EaSB37
+         OTR0YYNFYKQrUUj+nxhscFWzLqtabQ8JgGGQB8fFgXadbI09aKbuHqAw2mMZ60/S///h
+         rRGWFjW0O/89bVUmENLx+4bBay/Ff6SesOIQX/TPS25i9Oc4h+mV1LaKlYjHTWfIx/wB
+         LDfJguxakQQX/DxJxGXfq9scMZhAiNJSHsIZIJHQmJGwaTYytM4hctBMGFDtX0yk66Fk
+         GKLw==
+X-Forwarded-Encrypted: i=1; AL+hErG9j5ZtN+1gNpmT33XzzHQfpQaPhO00jsR4xvOoJqTKT4V3ZRV0XZ+c0RygFYvCYORe2QzTrAU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMab/i1qF/kxU4b09EqphKh//fzdJUc9wa5an3K90wm5ZOgT2P
+	eYGBneEWyH4Xk7BWePKhC7kf5FBMGtULNz3OCqH4Drs2800w5xlQmi809xqDlQ==
+X-Gm-Gg: AZFdTZdhUJVrBYb3vDVt3EbtEzYA0O+1lMH+DO+L+YvI8vc6VOJSwOmbGB0MwyMGafX
+	HP8yd85iQcJvfRnBroBF0XgSxr0ObEcoK2pHYiMtXCy8jFRz2+dEa6bK4lBI9WRlObrv4WsEloj
+	79Ipb0W8KbugzEbsO+CHWSzbwB8e+GpnF1t0tmtleTk3P8TiXQdzmxLyjczVLzn5xdYEGQZ4f+S
+	TSV2/gnXvzz8SPxkVbg8tlCMgi3xVGQybP2aZYZt0HWlKnxVpIWV9MHXvIbtFQwDWDbwrs6/MmM
+	uTs956HfYR8rmMy6zvj8G1VeqXsbnsKduFAW1NIstfv62QPg8nYoWPduomAbjQpk755lDkrp5S7
+	TMwcfPN1lOTFCWjJLXSFCzPkKYHKoCMVG22GHzB0pqpBh08i10y7Fq8cDORe92dj65MvAtQLzqV
+	pUn7HdGcP0Y88l7i+Rdv3ZNzTMntUeeYeFJ1rwcjKGFx9meufaZGNdvX8/fcL2fuyBj6UDY8nAQ
+	MClGOxz04aXz6su2feQKb/MgxgphfKFSswKBDNttvXd5g/m8dnKmF0FzUH7/SzayVgHc0XmE5SM
+	/BPhAgMRGKKbetHd28xO17oXj8Cb40mxKI9O3Y991nCh1hzYM0nrKn3rlhz2woCOXQ==
+X-Received: by 2002:a17:903:350d:b0:2f6:c1b6:9752 with SMTP id d9443c01a7336-2f765998bcemr128421845ad.19.1798460770343;
+        Mon, 28 Dec 2026 04:26:10 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52a056sm182230985ad.69.2026.12.28.04.26.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:22:44 -0800 (PST)
-Date: Mon, 28 Dec 2026 07:22:40 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Shahar Shitrit <shshitrit@nvidia.com>
-Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
-	virtualization@lists.linux.dev, parav@nvidia.com, yohadt@nvidia.com,
-	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, jgg@ziepe.ca,
-	kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
-	edumazet@google.com, gal@nvidia.com, tariqt@nvidia.com,
-	jiri@nvidia.com, feliu@nvidia.com
-Subject: Re: [PATCH net 1/2] virtio_pci: Fix admin virtqueue use-after-free
- after driver unbind
-Message-ID: <20261228072034-mutt-send-email-mst@kernel.org>
-References: <20261222153907.3967572-1-shshitrit@nvidia.com>
- <20261222153907.3967572-2-shshitrit@nvidia.com>
+        Mon, 28 Dec 2026 04:26:09 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	wenxu <wenxu@ucloud.cn>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net/sched: sch_frag: fix use-after-free when fragmentation is nested
+Date: Mon, 28 Dec 2026 21:25:10 +0900
+Message-ID: <20261228122510.1293-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,116 +103,171 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222153907.3967572-2-shshitrit@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 05:39:06PM +0200, Shahar Shitrit wrote:
-> vp_del_vqs() frees the admin virtqueue but leaves vp_dev->admin_vq.info
-> pointing to the freed memory. When the virtio type specific driver
-> unbinds from the virtio device, the PF remains bound to virtio-pci,
-> so virtio_vfio_pci can still send admin commands through it for its VFs.
-> 
-> For example, unloading virtio_net from the PF and then stopping a VM
-> with a VF bound to virtio_vfio_pci triggers an admin command to stop
-> the VF. This command accesses the freed admin virtqueue and crashes
-> the host.
-> 
-> The pointer used to be cleared on deletion, under the same lock that
-> admin commands ran under, so such a command failed with -EIO. The
-> cited commit removed both, assuming that no VF exists once the admin
-> virtqueue is deleted. That is not the case. The admin virtqueue
-> belongs to virtio-pci, but it is deleted with the other virtqueues
-> when the type specific driver unbinds. The VFs are removed only when
-> virtio-pci itself unbinds from the PF.
-> 
-> Clear admin_vq.info under the admin virtqueue lock when deleting the
-> queue, and check it under the same lock before sending a command.
-> Return -EIO if the queue is gone, and skip admin virtqueue cleanup
-> if it has already been deleted.
-> 
-> Fixes: 4199107e3912 ("virtio_pci_modern: treat vp_dev->admin_vq.info.vq pointer as static")
-> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
-> Reviewed-by: Feng Liu <feliu@nvidia.com>
-> ---
->  drivers/virtio/virtio_pci_common.c | 11 +++++++++--
->  drivers/virtio/virtio_pci_modern.c | 15 ++++++---------
->  2 files changed, 15 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
-> index 79d3395f37050..806d26dedc8d9 100644
-> --- a/drivers/virtio/virtio_pci_common.c
-> +++ b/drivers/virtio/virtio_pci_common.c
-> @@ -274,11 +274,18 @@ void vp_del_vqs(struct virtio_device *vdev)
->  	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
->  	struct virtio_pci_vq_info *info;
->  	struct virtqueue *vq, *n;
-> +	unsigned long flags;
->  	int i;
->  
->  	list_for_each_entry_safe(vq, n, &vdev->vqs, list) {
-> -		info = vp_is_avq(vdev, vq->index) ? vp_dev->admin_vq.info :
-> -						    vp_dev->vqs[vq->index];
-> +		if (vp_is_avq(vdev, vq->index)) {
-> +			spin_lock_irqsave(&vp_dev->admin_vq.lock, flags);
-> +			info = vp_dev->admin_vq.info;
-> +			vp_dev->admin_vq.info = NULL;
-> +			spin_unlock_irqrestore(&vp_dev->admin_vq.lock, flags);
-> +		} else {
-> +			info = vp_dev->vqs[vq->index];
-> +		}
->  
->  		if (vp_dev->per_vq_vectors) {
->  			int v = info->msix_vector;
-> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-> index 28ccb2130e277..107f3d868aa79 100644
-> --- a/drivers/virtio/virtio_pci_modern.c
-> +++ b/drivers/virtio/virtio_pci_modern.c
-> @@ -85,10 +85,6 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
->  	unsigned long flags;
->  	int ret;
->  
-> -	vq = admin_vq->info->vq;
-> -	if (!vq)
-> -		return -EIO;
-> -
->  	if (opcode != VIRTIO_ADMIN_CMD_LIST_QUERY &&
->  	    opcode != VIRTIO_ADMIN_CMD_LIST_USE &&
->  	    !((1ULL << opcode) & admin_vq->supported_cmds))
-> @@ -97,10 +93,11 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
->  	init_completion(&cmd->completion);
->  
->  again:
-> -	if (virtqueue_is_broken(vq))
-> -		return -EIO;
-> -
->  	spin_lock_irqsave(&admin_vq->lock, flags);
-> +	vq = admin_vq->info ? admin_vq->info->vq : NULL;
-> +	if (!vq || virtqueue_is_broken(vq))
-> +		goto unlock_err;
-> +
->  	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
+sch_fragment() keeps the dst, the L2 header and the cb of the packet in
+per-CPU data while ip_do_fragment() sends the fragments. One fragment can
+lead to another sch_fragment() call on the same CPU, for example when it is
+redirected to a tunnel, the tunnel packet is fragmented in turn, and act_ct
+and act_mirred on the lower device reassemble and forward it. The inner call
+overwrites the data, and the remaining fragments of the outer packet are
+sent with the wrong header and with the dst of the inner packet. The inner
+call has dropped its reference to that dst, which can have been the last
+one:
 
+  rcuref - imbalanced put()
+  BUG: KASAN: slab-use-after-free in dst_release+0x2e/0x1e0
+  Write of size 4 at addr ff11000007efba40 by task swapper/0/0
+   dst_release
+   __dev_queue_xmit
+   macvlan_start_xmit
+   dev_hard_start_xmit
+   sch_direct_xmit
+   __qdisc_run
+   net_tx_action
 
-Actually... wow. GFP_KERNEL under a spinlock. And we never noticed.
-The locking has to be rethought here.
+An unprivileged user can do this in a user and network namespace. On
+PREEMPT_RT the inner call also takes a lock that this task already holds.
 
+Keep the data on the stack, together with the temporary dst that is there
+already. Each fragment points to that dst when it reaches sch_frag_xmit(),
+so the data can be found from the fragment. The per-CPU data and its lock
+are not needed anymore. This adds 72 bytes to the stack frame of
+sch_fragment() on x86-64.
 
->  	if (ret < 0) {
->  		if (ret == -ENOSPC) {
-> @@ -354,10 +351,10 @@ static void vp_modern_avq_cleanup(struct virtio_device *vdev)
->  	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
->  		return;
->  
-> -	vq = vp_dev->admin_vq.info->vq;
-> -	if (!vq)
-> +	if (!vp_dev->admin_vq.info)
->  		return;
->  
-> +	vq = vp_dev->admin_vq.info->vq;
->  	while ((cmd = virtqueue_detach_unused_buf(vq))) {
->  		cmd->ret = -EIO;
->  		complete(&cmd->completion);
-> -- 
-> 2.49.0
-> 
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+reproducer does not trigger KASAN anymore, also on PREEMPT_RT, and large
+IPv4 and IPv6 pings through act_ct and act_mirred are reassembled by the
+receiver as before.
+
+Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment support.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The reproducer is not posted here, I send it to the maintainers separately.
+With CONFIG_DEBUG_NET, sch_fragment() still warns once in skb_dst_check_unset(),
+as before this patch.
+ net/sched/sch_frag.c | 54 +++++++++++++++++++++-----------------------
+ 1 file changed, 26 insertions(+), 28 deletions(-)
+
+diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
+index 75ee5275091..142b7f98c41 100644
+--- a/net/sched/sch_frag.c
++++ b/net/sched/sch_frag.c
+@@ -8,7 +8,17 @@
+ #include <net/ip6_fib.h>
+ #include <net/ip6_route.h>
+ 
++/* Lives on the stack of sch_fragment(). Every fragment that reaches
++ * sch_frag_xmit() still points to frag_dst, which leads back to the data of
++ * its own packet, also when sch_fragment() is running more than once on this
++ * CPU.
++ */
+ struct sch_frag_data {
++	union {
++		struct dst_entry frag_dst;
++		struct rtable rt;
++		struct rt6_info rt6;
++	};
+ 	unsigned long dst;
+ 	struct qdisc_skb_cb cb;
+ 	__be16 inner_protocol;
+@@ -17,18 +27,14 @@ struct sch_frag_data {
+ 	unsigned int l2_len;
+ 	u8 l2_data[VLAN_ETH_HLEN];
+ 	int (*xmit)(struct sk_buff *skb);
+-	local_lock_t bh_lock;
+-};
+-
+-static DEFINE_PER_CPU(struct sch_frag_data, sch_frag_data_storage) = {
+-	.bh_lock = INIT_LOCAL_LOCK(bh_lock),
+ };
+ 
+ static int sch_frag_xmit(struct net *net, struct sock *sk, struct sk_buff *skb)
+ {
+-	struct sch_frag_data *data = this_cpu_ptr(&sch_frag_data_storage);
++	struct sch_frag_data *data = container_of(skb_dst(skb),
++						  struct sch_frag_data,
++						  frag_dst);
+ 
+-	lockdep_assert_held(&data->bh_lock);
+ 	if (skb_cow_head(skb, data->l2_len) < 0) {
+ 		kfree_skb(skb);
+ 		return -ENOMEM;
+@@ -53,12 +59,11 @@ static int sch_frag_xmit(struct net *net, struct sock *sk, struct sk_buff *skb)
+ }
+ 
+ static void sch_frag_prepare_frag(struct sk_buff *skb,
++				  struct sch_frag_data *data,
+ 				  int (*xmit)(struct sk_buff *skb))
+ {
+ 	unsigned int hlen = skb_network_offset(skb);
+-	struct sch_frag_data *data;
+ 
+-	data = this_cpu_ptr(&sch_frag_data_storage);
+ 	data->dst = skb->_skb_refdst;
+ 	data->cb = *qdisc_skb_cb(skb);
+ 	data->xmit = xmit;
+@@ -89,6 +94,8 @@ static struct dst_ops sch_frag_dst_ops = {
+ static int sch_fragment(struct net *net, struct sk_buff *skb,
+ 			u16 mru, int (*xmit)(struct sk_buff *skb))
+ {
++	struct sch_frag_data data;
++	unsigned long orig_dst;
+ 	int ret = -1;
+ 
+ 	if (skb_network_offset(skb) > VLAN_ETH_HLEN) {
+@@ -97,39 +104,30 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
+ 	}
+ 
+ 	if (skb_protocol(skb, true) == htons(ETH_P_IP)) {
+-		struct rtable sch_frag_rt = { 0 };
+-		unsigned long orig_dst;
+-
+-		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+-		sch_frag_prepare_frag(skb, xmit);
+-		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
++		memset(&data.rt, 0, sizeof(data.rt));
++		sch_frag_prepare_frag(skb, &data, xmit);
++		dst_init(&data.frag_dst, &sch_frag_dst_ops, NULL,
+ 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+-		sch_frag_rt.dst.dev = skb->dev;
++		data.frag_dst.dev = skb->dev;
+ 
+ 		orig_dst = skb->_skb_refdst;
+-		skb_dst_set_noref(skb, &sch_frag_rt.dst);
++		skb_dst_set_noref(skb, &data.frag_dst);
+ 		IPCB(skb)->frag_max_size = mru;
+ 
+ 		ret = ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+-		local_unlock_nested_bh(&sch_frag_data_storage.bh_lock);
+ 		refdst_drop(orig_dst);
+ 	} else if (skb_protocol(skb, true) == htons(ETH_P_IPV6)) {
+-		unsigned long orig_dst;
+-		struct rt6_info sch_frag_rt;
+-
+-		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+-		sch_frag_prepare_frag(skb, xmit);
+-		memset(&sch_frag_rt, 0, sizeof(sch_frag_rt));
+-		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
++		memset(&data.rt6, 0, sizeof(data.rt6));
++		sch_frag_prepare_frag(skb, &data, xmit);
++		dst_init(&data.frag_dst, &sch_frag_dst_ops, NULL,
+ 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+-		sch_frag_rt.dst.dev = skb->dev;
++		data.frag_dst.dev = skb->dev;
+ 
+ 		orig_dst = skb->_skb_refdst;
+-		skb_dst_set_noref(skb, &sch_frag_rt.dst);
++		skb_dst_set_noref(skb, &data.frag_dst);
+ 		IP6CB(skb)->frag_max_size = mru;
+ 
+ 		ret = ip6_fragment(net, skb->sk, skb, sch_frag_xmit);
+-		local_unlock_nested_bh(&sch_frag_data_storage.bh_lock);
+ 		refdst_drop(orig_dst);
+ 	} else {
+ 		net_warn_ratelimited("Fail frag %s: eth=%x, MRU=%d, MTU=%d\n",
+-- 
+2.43.0
+
