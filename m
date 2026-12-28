@@ -1,94 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479201;
-	b=y3Clbsx/TgEcOQAXZA3/Ym+UQ1nRkLyuagGeNx6IfAPr2NZo0IFujHWXpGyAPAQVZAF4
-	 jMxZCi91rqWRg7ZfjsZlfCf6ZtKAxIJJg5JL0KLdtsaStg3pKv/hm4M49zAcuMQ6Sn03Y
-	 WMTslgYipYRPuUudt6PGvBpFelBWe35TqW3OSMegH2wsjU0ClQ4uDNkFJHmu3Vb0vKj06
-	 zgs5EqPNtL1/XyG8KKRDfJlT3et5RYPDCYbpFZa/yT9zn/00E6v/T9coWAHeisvtXt/6l
-	 mbZ1q4YFJNn1E4sRSJaeimCa0XU5ShUucQTRDGBZFtTpz9+N9bRSQwc/HOowe6wnKgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2k2RjH6vc+5Gg1wRBDERVgEhvXEgyZW1bqGWIVHsBB0=;
-	b=AkYuvZzIb4lLsAKb1MGO49n076c16PE8dIZiWpbd20LOjkgkBjNOA8pqT3CCtltQKUAN
-	 0StgcQ8/tSZVLE9WFodTkWy7bceNz+L37xeQrLTC4CKmA9n/IN0F46CfkuFaPdM0EDJO6
-	 IXNb2cvGGKEAnb51hNbPyUSH3APdepdcFeaOMC4bQBR0H6HN29SzfbdMBExeu1kz6hpwG
-	 QWdn6K1thEfw3S6dMEH6BbB/bJZmTtgCRWykY/AxyVx56s54mgZA1b+SC2aQuJtl/tndS
-	 ijc/oQOX8Wb0MQrXZg40NgYu7QVvq/35J5IelIevApyRsMWjmMN7bL3sT2L/k6L+CbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfnFpuvK;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798479391;
+	b=luWAue6WjNkjlPtO6Jr3f4XUx1l6fuxYMge23lKSq2ZJN4ML3hQOSOWxxegXnmp0spBA
+	 wa0rtwz4Yxd1d5oqvt0FhVHtynsVRFNbdTfd1LKu8/KuEi8zRniM9a9KNVOL6rgJvqyvQ
+	 ohbZIkgw66faDajcswJXug/24R4S8oadwubZxBQZxLf94GNZGCVC0xMK7Yf1zQJe2O6zK
+	 /N3cJuJeyD1BrLTrA8nR+NS8FPBlxLdJV9D8CV2IpbHaYHpSUUr5bcP/6KFkGYDRHOddW
+	 DizxAW5fnf9TUq+eULYBOobmKCfsrfYXKYgwmrzs0rkBK6OsucgHCXoTlaFuHsY/8Sg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479391;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yOqiS7NdG4A6+heMZonGxVSGtIdOnpl/+rOX9FONWGw=;
+	b=z5zVmqlliKWpGgpB4Z/Xpic9Rs94T+GeMRe7FMF7SnfiuQZML5oAbzO8oSBTyVkkt3nG
+	 5k1RgAdG4XNzDG3UfJDofMjMT7YdfJUYMifKcpqEXVcvki1Lx+R1UB6uXili1Q6KlDm6F
+	 E2yBeFB7EtCIqXu9Kiv08tLhv3CW7PlNdafzazpDRtcOl01/ImNQ9Kvaf9ZsiRPA2GmFS
+	 qwuFP1NiG1EqcmrJtR2UYvjSqdow9673ZdcYggnl2AoDX0r2FDBRsA1aZnEqMD9Vplawr
+	 9+1eVg/iRgDoesOLrmycRhmrR0Y8Jbq/A/d+yZI3X92ZwAI2hTfbs4NFIH04E34G9gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Jb26WT6C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.24
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011024.outbound.protection.outlook.com [52.103.43.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C586606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 17:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C586606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDB3606A31F;
+	Mon, 28 Dec 2026 17:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDB3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfnFpuvK
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38af265f23cso12152048eec.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 09:33:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798479199; x=1799083999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2k2RjH6vc+5Gg1wRBDERVgEhvXEgyZW1bqGWIVHsBB0=;
-        b=UfnFpuvKI3hqwPznkXSlxcHBpS9USemTSvhchXZgT6nW3fpXLGtCUaVP67jVXD6edW
-         4yqmERSauhqr0wOy0McgTPo0iQTwCOq1hyHTpBy1N2XPg7n/ElCZvXHu/sfLBzroPaKU
-         Q/p6luHKsbQVu5i892+vcYu77//4fxsEtUuqmOltQSJle3ZL8YJKYkc84CxEKar+C/CK
-         KFGzqo5HIrQ9RqWuOkThKeZkh2W3VA84VjMlXgEEv2G02H5d9zjvGUM47jQcwDISbQCF
-         5tOFuYV32aOArZjDlzMy+dchHaU1g7urHYFhATJrhzvk6MRsl8hIRSbEFwhMQ5lDNNc1
-         3EUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479199; x=1799083999;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2k2RjH6vc+5Gg1wRBDERVgEhvXEgyZW1bqGWIVHsBB0=;
-        b=doIfEkBsG+nSNGYAufqM7G749pbuc9fmTHItltx61VgvhcjaROsyUQXmPXuGVmkEGq
-         uurg6ykLDC+/M5CCZ8Tv08UD2LB+E25/d63+OJD8Xp6YsxrHTvqdxyH+1GT8EWz6YQIU
-         6doNt0EWHlx5mt95u35RDQn6yXzTtGwoRkttfLWHwMDiqKuiX6tOW7KaYS0zVJXu87CV
-         Dkpj5sYKV6M1jlg+sJv8KZi6cRgoviKnsFaAGab3ZTRMT6zqjEMlo7yHWt71fchxSaWf
-         poVvVXxrWr/65fvCyJci+h5ErloA+qB3x4mSE/WSlSrLHlPN7LsxZzfe6oNldu9StTp8
-         CzrA==
-X-Gm-Message-State: AB4q+uF4/obu7LAKkxtjKdwsDpBUllKMxN1YaDwG9Jvj52A8lu1ifiIo
-	MqRGUxANMIhX3oMHyTdGKpFGCW189Mm3/r9YhbrFeZxYXTnSqN0ffoKW
-X-Gm-Gg: AZFdTZehg7plj5rUfTUdqn78gl4BhhB9nuieAVtXhWzB3/hdZsyOrCwFkbBvM8BVn+t
-	3NlT57F/4SYKLIWOgAroDrh2tk/U6bbsiGv4e9+VzquCFWjHp0DHRq7ygbvGDLgO5v1RasLs/69
-	yF6XtU7amFbI8VjNuu7VBtc6kO+fMHkSHXZ9p1OWQoFFdxSHsr6TJaw2Vzf0tYD1ce3MJ+b3V9z
-	BFxuidaPrSNjbCMu60n4j3wyIhjEcIAnu5r6kLwLmY7/ACFd0T2vlLdlf7zPxLFoHONWH0l+766
-	/Z+1/IE7306TsHYlleyhNOb3CpFIWQmZrJx+j1pWyRbxSJ+7klyw+w0UElQDknsleKF1hLvY9h7
-	ygBmQ2mXZ30WTeL6lyPgBOJAqAqg+ARDt70eQWfzkSnQIDx5UUe/t/3QuYfDt1fG4lQsmYMTnVY
-	8VEU/fv2A0YsimngAf7oCxNdb2jJym5nyo4mke2zgyluX70e9Kev+71x8XFShBjMYKa4QQYOC2t
-	GO138QYsJbCmCYm+11ZziR3yV77P+Lv57dVZ90vp04h8Ld3CDvQfjPW+zheKiP4yIQo1iC8krBf
-	m1y19EsYcjHZc6EKY9rXa6DuneXlayf9l2m6sjfb7qg9358bkjydaezt/H4Dh0ZLGrLAg/1PQpo
-	2a/jBrzNl2TVVbsjDI4f3QZuddsuZLyTy1cScJ2fLJUd7
-X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr31742411eec.0.1798479199166;
-        Mon, 28 Dec 2026 09:33:19 -0800 (PST)
-Received: from DESKTOP-TQQQPP3 ([211.226.111.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm33345390eec.26.2026.12.28.09.33.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:33:18 -0800 (PST)
-From: GeunSoo Son <soovwv@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-ppp@vger.kernel.org,
-	Qingfang Deng <qingfang.deng@linux.dev>
-Subject: [PATCH net v3] pptp: make the call id table per network namespace
-Date: Tue, 29 Dec 2026 02:33:04 +0900
-Message-ID: <20261228173304.999441-1-soovwv@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.2
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Jb26WT6C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UL3po98576Qa8WhHRyCfDdQRC30lmiOGJjAa6o9yj1ew+HihOZ26PEKw6eSbnV81oQ6OsDMNaeyzIDUNh49Bpe/PcHuUtmjFpAR5gNEtEU5ag5cp1ndNfjEpGwocI4hYehKHcAgGRI5ha1s8k5z7WWt3AM+1sAFz3aOWkFoISAxThX3sfnrHdBcIrDh0trHBykQS7MA8vdKnTH3xuB+S+EzbguyuEzelgIZEi6NONDwYh7ACehzbosomVn5Ldv6egSgtzaJD9/E8ZaVzUgXQ77jnCKqjpq89u5Tcq841GmheEy/6TILbYAiadMKcY7TQCZkBYud45yeAEcbph0fa2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yOqiS7NdG4A6+heMZonGxVSGtIdOnpl/+rOX9FONWGw=;
+ b=iiYo2cFNis8BDMPwtjvx1OilkF43NwJ7zQYfkAyKSwNdPeR9bcV+RVISitz5zTvfY6KzuBk0slePad5nk7hoYKXrR56zBFgPGUG18od0ZSZp6G4kRR3L50xbG6qctXSkjq99RAgav3QOuOtmJwL0l6iFcreSwt6jkQix330FzOnD+AqeTyyj+tCXrXaSovyzpCO4cPH96wNyAnrvIPdRUQIZUpavwz7TQzqO7YruEhLXqCBzzy2V7GQ1QCKX2WRNVXM7PevHdpKh3rkldpi53dsFxLdrtOV1CESJKu1H1GMZbW2n01nU4W6BMftSQuRl7F2kxkOa1uxSSuCalvVsPg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yOqiS7NdG4A6+heMZonGxVSGtIdOnpl/+rOX9FONWGw=;
+ b=Jb26WT6Cf3dep5uDSZZAM87v/hAX5Q2ykaseGbFKlCuWA74ZAzk2g/M6Wtko/vDbuxZrXtU+0Q82jxdGGc8m1VF7hl8mGVaPIeIg6dJtpEIUwwaqNrXEyWphKE0VTJz2ECtQu6PE90Aavddxk2wx1dPRtLpjBs70yvdP62qmZkp33SLpu0VG+FXkyRj7K2AdgXKMdAxt3Zg5jE77/ANUxK5vcoZyj21ZFJPboYcmSq/4+FONmllUCXveMqpvxxsHyQ1GcmN89G8Cs4gSquS9ntxXcJUYaA+Wfrng+9rqOwTHzn/E384FE4MbrcU1Gs1BKjjbILkDd1uU996PRLzMtw==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OS3PR01MB6967.jpnprd01.prod.outlook.com (2603:1096:604:120::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 17:36:24 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 17:36:24 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH net] virtio_net: fix out-of-bounds send queue index for XDP
+Message-ID:
+ <OS3PR01MB10251D7D663873D960E2E1D87E722A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "=?utf-8?Q?=C3=96mer_Mete_Kaya?=" <omermetekaya0@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, "Alexei Starovoitov" <ast@kernel.org>, 
+	"Daniel Borkmann" <daniel@iogearbox.net>, 
+	"Jesper Dangaard Brouer" <hawk@kernel.org>, 
+	"John Fastabend" <john.fastabend@gmail.com>, 
+	"Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
+	"Stanislav Fomichev" <sdf@fomichev.me>, 
+	"Dust Li" <dust.li@linux.alibaba.com>, <netdev@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <20261228145343.299794-1-omermetekaya0@gmail.com>
+References: <20261228145343.299794-1-omermetekaya0@gmail.com>
+Date: Mon, 28 Dec 2026 17:36:13 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TP0P295CA0008.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:2::20) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <2ad173e5-7123-4d2a-ac51-79ec378314a7@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,350 +107,155 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB6967:EE_
+X-MS-Office365-Filtering-Correlation-Id: 47f3a661-93bd-42a7-4d6e-08df650917e4
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|8060799015|25010399006|4140399003|24121999003|55001999006|23021999003|15080799012|22091999003|5072599009|25031999004|6090799003|24021099003|19110799012|41001999006|261223233016899003|12091999003|40105399003|52005399003|56899033|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?TElrZUUvUkp6S05QcENDMktsMWQzd0R3UStmTHYwVnlJZ0QyRnowRXozQ2Zs?=
+ =?utf-8?B?OXNwcldjRHpuMUNNZ29aZlgzY3lLdFZQZ05CYmNTZDBSUkQvakd3eXR5UzNl?=
+ =?utf-8?B?M2VpTVBIUUd2UHlVY2t2OFpSQlVqRE0vYXRwV0VZWWw4YTdEc3lVSi9QSWE1?=
+ =?utf-8?B?LzRydUhpekEwbkkrUTZFUnA5OThhVHZXTE5xWmc2NXhWYThlaEJKTVdGK3M0?=
+ =?utf-8?B?WjZzbFpySVFqY1gwZ2lVSzRUcVU5OE5sckQrOHE4UmxwdS8zUkh6aEd0SnJ6?=
+ =?utf-8?B?RTZHOEFFZnJ2RnNoQmZ1U2h1dkxrUUVEdGlaMW9sQmR4a3FkNUgxVk42YnVa?=
+ =?utf-8?B?VDZqOG10dktPNVV5dDNoYjVWY0xzVk9JazVKUXQ2Yk9mTmZhVXlEOUhvMFc5?=
+ =?utf-8?B?WmtkRW1xeXVMUnZPL25vSThhcWhiNWd3K1M0ZEd3cE9sdG9obkFnUXZHdmIy?=
+ =?utf-8?B?U1JPMlNBNzNRZUhSYW1OL2IvSjBpc3E3R0ozZ0llNDlWaEJEdGhvWDM5QVZT?=
+ =?utf-8?B?M3psQmQrelNmYktZZ0JKaU84anZsRGE3VWdSU2JCaC9mNGdTaUhsazlIR0lN?=
+ =?utf-8?B?RW9CN3JzdnlIS0drYnpaZjY0c212M0ZPSGtTSE56S054ZmNMb0JTcU1JV0Ir?=
+ =?utf-8?B?YktXM1pvL1F1ZVVjZmQxRWsrdzdNUVd0bE1meWVQRlFXclRQWkFRWmFmSXMv?=
+ =?utf-8?B?Q1JNQ0RtSlZGVjh3a05BWVcwTjBsRnlrekFaVVE1aXpaTS9MWHlBMitYRE0v?=
+ =?utf-8?B?RFdMSWE4S21lK2JuOHQ2WUVZNWJacUk4Wi9MM1hnOWlPVG4xRjJha2RWS2dF?=
+ =?utf-8?B?R09NZ0ovOVhlajM2K2RBdjExdmd5QmFEOVFYeXZIbFRpancyUFBpa3dBWTUv?=
+ =?utf-8?B?Q1lKY2tmMFI0V09lRWF0R2JsK09ibCtVcEhuK0RPNXc1Q0ZoNjNEVW0wdWdB?=
+ =?utf-8?B?RlpJWnVGV1prQU9vblBaeVIzeWV6ZFhqZ2tCQVdOUnNYZnJ1WGY1Q3lmTEds?=
+ =?utf-8?B?MlczVzlsSWFLZ2FVTDFjRFBOUlloc0d3bkNobE9RQXIvd2pFazlBRFJGVmVB?=
+ =?utf-8?B?SmJoOFc0TStaaS8weFpIZEpxZ0gzTHppL3JITGZQNGRlUnpLZm9lSnBrbmNn?=
+ =?utf-8?B?VG9mSEt4UEQzWFV1VHJNZWl4dDVscWFtV1IwU29mZmpQWDNWZFJIRnBMa1pi?=
+ =?utf-8?B?b0pzRFYyeno1WmVBNHQ0Wk1JOXFLOE9iNm0yWW05dmNESU9jTThReFZnM0J0?=
+ =?utf-8?B?aUhIa2pveHc2cUNMUTlmd2wxYTk4YVNXanRsM3ZiM0RvendhOEN4Vk02NGFD?=
+ =?utf-8?B?cTRhV0tycDV2aHppVnR0Z0JCUUNLekJtY2FWQ2tFSktYcFJDWXFuWEtSdlNs?=
+ =?utf-8?B?bWhEVHlJOVl6MmI0TGgyaTlLOTJjU1duZEJheitMdEx6V1ZoaVdVcG1BZVEz?=
+ =?utf-8?B?RzZEa0hkWVRPWVJmM0ltSzVxYnAwQ0pwQXE1Wmd6bjlwQkFUdThrNmVZR0Yy?=
+ =?utf-8?B?c1h1aGFvaHcvbEEyWDJxdkxxcmpjbDBEYXc4dEZSd0RqMVltQzFCVjhlSTk0?=
+ =?utf-8?B?Qm1Ndz09?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bTNCbXZURkpkVXA4NSt6VXZxMUoxb0tUK0tla0tlT05xNU5ucFBoRGZGdHV0?=
+ =?utf-8?B?K2VRRTNtMkVjSGp0NGEzREdwcWViaVVYSkRUUDRtYWtralMyNGc4NVdic2Nl?=
+ =?utf-8?B?a0ZTNXNlVHJibWJ6TzA4K1dsVHBGRzFJUlBEaGVWWjZvNkZsYnhmakhHdUFn?=
+ =?utf-8?B?cGpNNUhOWGRzNFJyOUE2QkhaM0lzbzFud1oxU0FBVjBSMDdtcE5LVHRvY1U5?=
+ =?utf-8?B?SVJFakxXR3U0a0NKMldkNGdDNEJNcVpZU1pLYlpySk9wdG1OS3NHdlJObkdp?=
+ =?utf-8?B?ZWJQa3MzdFBsVXZNY3NWTVNaemUvZHNtVlhySHg4alZqLzFESXR0d0srRUI1?=
+ =?utf-8?B?VmYxTTFuL21iYk5jdkJaeDcreElPd1dkVDdySVFEazhCdXZmc0ZGbXNMTTI4?=
+ =?utf-8?B?b0FqaDBSMjRSanNJS3lmMURwZC9mbUFiWXlXVXZ3WEQ5b1hIVVh1ckxtS1JY?=
+ =?utf-8?B?RWRzUGVlWkxkQjh1WG5lMDFVWHc0eHIvVXRrZDIyc0FpdTBEU1BnU3RIRjN1?=
+ =?utf-8?B?VFJCamw5U3hnSEJITk9McUJmK29uUWIxdTFkVHVqTDFIVXlsZkpDdEt5aFJN?=
+ =?utf-8?B?N0JFazllYVFIRXNzay9ZQ2VMSnlJU0JyU3MyMWFHb2ZIcG0rOFo0VlYwTWRx?=
+ =?utf-8?B?Unp2RUpFMW56VVhnSEhZK090bVJZN1E4NEIxc2w2N2xseUtjdUVRdHh1UC9P?=
+ =?utf-8?B?d2x2cXlRNnkrV1FCNDhWWiszVDhkU2d4YjVuQzN5WHRFa1k4eTNQdUpJSVhV?=
+ =?utf-8?B?M2sreHJkaDU1NDFUajV5UjNZNTVxcGx0aWFZSWxMUWx5am9vdHJnM0M1Zmpn?=
+ =?utf-8?B?eWNHdk9HSndWa0kyeXFHbHpKSzNTbXF2WEVCMzQwckRjNzdHZER5dHA3aUZB?=
+ =?utf-8?B?UUk4SzFqTCtzelVQUW5qVkIyODhDT0JNb0dmckhUVjlwU2NvVm1tSGJNN0Nv?=
+ =?utf-8?B?dFk4OEgwc0xvY2xaNklaRXpYR0prK3p5TzREK1E0eFIzcmdsUjk1czRodG1x?=
+ =?utf-8?B?amFySXdoYkUvUkFJNTQ1eFB4Z2d4NmFtNzlScjBna3dFdEJyK3VQUFJ2Nk9L?=
+ =?utf-8?B?bkx2VHgwRExTeEtMUVBGMFNSUkhkczdDOGtxOEZnaXJRdW1QamU3cDNvOW1m?=
+ =?utf-8?B?aHkxTU5NUXlYclp0azNKa3ZDRWd1a3JXQUgrV2VsdXpkVWJTbE43WExYd1JY?=
+ =?utf-8?B?d25hZnNqMGYwRmY0Mm85aXJsK0MvK25jN2R6K01vMVg5R1BZb2RSZWZ1enBV?=
+ =?utf-8?B?WWlzZmdmQjh1cEg5MlNiVXZHWVVJS0dpOFhxTzdBamJYYlpNaXNYbzVnYmlG?=
+ =?utf-8?B?NUc0cUlSU0VDRHREQ0hUT2EvQlVqaU5HM2xGMDhoNm83Sy9IWGNlVnFvTGE5?=
+ =?utf-8?B?OGVmOHB1blBpSDR1Uld1aFJhVFQxdVRNVnhCdjd4SUVSRjh4dUEwY0s0ZVlU?=
+ =?utf-8?B?WTZiWFVLN2pnUURidFV4N3BsODBhdTFnUVNxa0c5Q2pKRVEwUXBaZXd1WWRW?=
+ =?utf-8?B?cDRNK1JqSXM2bkVXdEpOZklwUzd6OUNLOUZyZ1JweW4wYzA2Z1lPRENGY29j?=
+ =?utf-8?B?OGVIQkZacUZwS3ZLMzZHdm1sbnVpcGJaSFZwRVRzaEtmZHZpNnNJaFd3M1Ir?=
+ =?utf-8?B?bGpTV0kzN0JPOHEySmlxVHBUczZ6Nm9OeHlyc0Mzcks5S0dmUDBSa3pON2h0?=
+ =?utf-8?B?dHBZdG1jY25yTS9XQ3VNbWpxRlh3V01VZmJqL0tpMzJ0VCtBRVpnQ2lwSDJx?=
+ =?utf-8?B?aGc2dkFWeXJtVm9LL3JGOVhWVmpnSG5KVFAwOEJWcEtBdmx0TXRmTlRKKzBl?=
+ =?utf-8?B?bWcrSUd0b1NIakphZm9FU21BQ2J3UGVTRCtiMlcrV3k0RVJSNHdvRVkvME9D?=
+ =?utf-8?B?TXZEUWxOUjB0L0ZFTVVvTVFiSmoxR21kenF1ZUxZeWxaU0pwZWRCK2FXYUdM?=
+ =?utf-8?Q?7LwhtqyDFD6BPrHsfSY+h1B2Xllo23Yq?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 47f3a661-93bd-42a7-4d6e-08df650917e4
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 17:36:24.3751
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB6967
 
-The PPTP driver keeps one call id table, callid_sock[] with
-callid_bitmap, for all network namespaces, and none of its users checks
-the namespace:
+> When there are not enough queues for XDP, xdp_queue_pairs is 0 and XDP
+> has to share the regular send queues. virtnet_xdp_get_sq() instead
+> checks curr_queue_pairs > nr_cpu_ids, which can also be true in that
+> case. It then picks sq[curr_queue_pairs + cpu], past the end of the
+> array, and does so without the tx lock.
+>
+> Test xdp_queue_pairs, which says whether dedicated queues exist.
 
- - pptp_rcv() looks a socket up by call id and source address only, so a
-   GRE packet received in one namespace can reach a PPTP socket of
-   another one.
- - bind() fails with -EBUSY when another namespace uses the call id.
- - connect() fails with -EALREADY when another namespace has a session
-   with the same peer address and call id.
+What if RSS is negotiated but MQ is not?
 
-The transmit path has used the namespace of the socket since commit
-08252b32311c ("pptp: lookup route with the proper net namespace"), and
-PPPoE, GRE and L2TP already do their lookups per namespace.
+virtnet_set_queues() returns 0 without updating curr_queue_pairs. But virtn=
+et_xdp_set() still sets xdp_queue_pairs.=20
 
-A process that has CAP_NET_RAW in its own network namespace and knows
-the call id and peer address of a session in another namespace can pass
-frames to that session and disrupt it, even when there is no network
-path between the two namespaces. Calling bind() and connect() needs no
-capability.
+So XDP may pick a regular TX queue and skip the lock, race with start_xmit(=
+), right ?
 
-Keep the bound sockets in an XArray per namespace. The receive path uses
-the namespace of the receiving device; bind(), connect() and release()
-use that of the socket. A socket no longer gets GRE packets that arrive
-in another namespace. The XArray also finds a free call id when bind()
-is given 0, so the array, the bitmap and chan_lock go away.
+In an RSS-only, driver may incorrectly record the number of XDP queues. thi=
+s might be a separate, pre-existing bug
 
-bind() now allocates XArray nodes and can fail with -ENOMEM.
-add_chan() tests for err < 0 because xa_alloc_cyclic() returned 1 after
-a wrap before commit 4c97a17a252b ("xarray: make xa_alloc_cyclic()
-return 0 on all success cases"). connect() now also sees a socket bound
-to call id 65535; the old loop stopped one before it.
-
-I led this work and used an AI coding assistant as a tool for research,
-code, tests and text. The bug was found with it, by searching the socket
-families for missing namespace checks. Test programs confirmed it on
-mainline, with no kernel change and no error injection.
-
-With this patch the same programs no longer show the problem on a kernel
-with KASAN and lockdep. The kernel selftests have no PPTP test, and I
-did not run the other selftests.
-
-Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
-Signed-off-by: GeunSoo Son <soovwv@gmail.com>
----
-v3:
- - don't erase index 0 of the XArray when a socket that was never bound
-   is closed; XA_FLAGS_ALLOC1 reserves it (sashiko review of v2). In my
-   tests this did not lead to a wrong call id.
-v2: https://lore.kernel.org/netdev/20261224154936.323616-1-soovwv@gmail.com/
- - XArray per namespace instead of a 64K array, as discussed with
-   Qingfang Deng; this also removes the 520 KiB allocation that the
-   sashiko.dev review of v1 commented on
- - use my real name, as requested by Qingfang Deng
-v1: https://lore.kernel.org/netdev/20261223085511.72263-1-soovwv@gmail.com/
-
-Tested on the base commit with KASAN and lockdep: packets no longer
-cross between two namespaces, and bind() and connect() no longer fail
-because of the other namespace. Filling the automatic call id range, 40
-seconds of bind() and close() under GRE traffic, and bind() failures
-from failslab gave no warning. A build that prints index 0 shows that
-closing an unbound socket clears it with v2 and leaves it with v3.
-
-I did not repeat the other tests and timings listed in v2, because only
-del_chan() has changed since then.
-
-The review of v2 also lists older issues in pptp_connect(), such as two
-connect() calls at the same time both passing the -EALREADY check. The
-unpatched driver has them too, so I left them out of this fix.
-
-A sender that has a route to the session and can spoof the peer address
-can still pass frames to it; PPTP has no authentication for that.
-
-A reproducer is available and can be sent privately to the maintainers.
-
- drivers/net/ppp/pptp.c | 139 ++++++++++++++++++++++++++---------------
- 1 file changed, 87 insertions(+), 52 deletions(-)
-
-diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
-index a797a06..9540419 100644
---- a/drivers/net/ppp/pptp.c
-+++ b/drivers/net/ppp/pptp.c
-@@ -13,7 +13,6 @@
- #include <linux/netdevice.h>
- #include <linux/net.h>
- #include <linux/skbuff.h>
--#include <linux/vmalloc.h>
- #include <linux/init.h>
- #include <linux/ppp_channel.h>
- #include <linux/ppp_defs.h>
-@@ -25,7 +24,7 @@
- #include <linux/ip.h>
- #include <linux/rcupdate.h>
- #include <linux/security.h>
--#include <linux/spinlock.h>
-+#include <linux/xarray.h>
- 
- #include <net/sock.h>
- #include <net/protocol.h>
-@@ -34,6 +33,8 @@
- #include <net/route.h>
- #include <net/gre.h>
- #include <net/pptp.h>
-+#include <net/net_namespace.h>
-+#include <net/netns/generic.h>
- 
- #include <linux/uaccess.h>
- 
-@@ -41,22 +42,33 @@
- 
- #define MAX_CALLID 65535
- 
--static DECLARE_BITMAP(callid_bitmap, MAX_CALLID + 1);
--static struct pppox_sock __rcu **callid_sock;
-+static unsigned int pptp_net_id __read_mostly;
- 
--static DEFINE_SPINLOCK(chan_lock);
-+struct pptp_net {
-+	/* bound sockets, indexed by local call id */
-+	struct xarray chans;
-+	/* where the search for a free call id starts */
-+	u32 next_call_id;
-+};
- 
- static struct proto pptp_sk_proto __read_mostly;
- static const struct ppp_channel_ops pptp_chan_ops;
- static const struct proto_ops pptp_ops;
- 
--static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
-+static struct pptp_net *pptp_pernet(struct net *net)
-+{
-+	return net_generic(net, pptp_net_id);
-+}
-+
-+static struct pppox_sock *lookup_chan(struct net *net, u16 call_id,
-+				      __be32 s_addr)
- {
-+	struct pptp_net *pn = pptp_pernet(net);
- 	struct pppox_sock *sock;
- 	struct pptp_opt *opt;
- 
- 	rcu_read_lock();
--	sock = rcu_dereference(callid_sock[call_id]);
-+	sock = xa_load(&pn->chans, call_id);
- 	if (sock) {
- 		opt = &sock->proto.pptp;
- 		if (opt->dst_addr.sin_addr.s_addr != s_addr)
-@@ -69,64 +81,62 @@ static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
- 	return sock;
- }
- 
--static int lookup_chan_dst(u16 call_id, __be32 d_addr)
-+static bool lookup_chan_dst(struct net *net, u16 call_id, __be32 d_addr)
- {
-+	struct pptp_net *pn = pptp_pernet(net);
-+	XA_STATE(xas, &pn->chans, 0);
- 	struct pppox_sock *sock;
- 	struct pptp_opt *opt;
--	int i;
-+	bool found = false;
- 
- 	rcu_read_lock();
--	i = 1;
--	for_each_set_bit_from(i, callid_bitmap, MAX_CALLID) {
--		sock = rcu_dereference(callid_sock[i]);
--		if (!sock)
-+	xas_for_each(&xas, sock, MAX_CALLID) {
-+		if (xas_retry(&xas, sock))
- 			continue;
- 		opt = &sock->proto.pptp;
- 		if (opt->dst_addr.call_id == call_id &&
--			  opt->dst_addr.sin_addr.s_addr == d_addr)
-+		    opt->dst_addr.sin_addr.s_addr == d_addr) {
-+			found = true;
- 			break;
-+		}
- 	}
- 	rcu_read_unlock();
- 
--	return i < MAX_CALLID;
-+	return found;
- }
- 
-+/* Returns 0, -EBUSY when the call id is taken or none is free, or -ENOMEM. */
- static int add_chan(struct pppox_sock *sock,
- 		    struct pptp_addr *sa)
- {
--	static int call_id;
--
--	spin_lock(&chan_lock);
--	if (!sa->call_id)	{
--		call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, call_id + 1);
--		if (call_id == MAX_CALLID) {
--			call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, 1);
--			if (call_id == MAX_CALLID)
--				goto out_err;
--		}
--		sa->call_id = call_id;
--	} else if (test_bit(sa->call_id, callid_bitmap)) {
--		goto out_err;
--	}
-+	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
-+	u32 call_id = sa->call_id;
-+	int err;
- 
-+	if (call_id)
-+		err = xa_insert(&pn->chans, call_id, sock, GFP_KERNEL);
-+	else
-+		/* MAX_CALLID itself is only bound on request */
-+		err = xa_alloc_cyclic(&pn->chans, &call_id, sock,
-+				      XA_LIMIT(1, MAX_CALLID - 1),
-+				      &pn->next_call_id, GFP_KERNEL);
-+	if (err < 0)
-+		return err;
-+
-+	sa->call_id = call_id;
- 	sock->proto.pptp.src_addr = *sa;
--	set_bit(sa->call_id, callid_bitmap);
--	rcu_assign_pointer(callid_sock[sa->call_id], sock);
--	spin_unlock(&chan_lock);
- 
- 	return 0;
--
--out_err:
--	spin_unlock(&chan_lock);
--	return -1;
- }
- 
- static void del_chan(struct pppox_sock *sock)
- {
--	spin_lock(&chan_lock);
--	clear_bit(sock->proto.pptp.src_addr.call_id, callid_bitmap);
--	RCU_INIT_POINTER(callid_sock[sock->proto.pptp.src_addr.call_id], NULL);
--	spin_unlock(&chan_lock);
-+	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
-+	u16 call_id = sock->proto.pptp.src_addr.call_id;
-+
-+	/* 0 if the socket was never bound; XA_FLAGS_ALLOC1 reserves index 0 */
-+	if (call_id)
-+		xa_erase(&pn->chans, call_id);
- }
- 
- static struct rtable *pptp_route_output(const struct pppox_sock *po,
-@@ -368,7 +378,8 @@ static int pptp_rcv(struct sk_buff *skb)
- 		/* if invalid, discard this packet */
- 		goto drop;
- 
--	po = lookup_chan(ntohs(header->call_id), iph->saddr);
-+	po = lookup_chan(dev_net(skb->dev), ntohs(header->call_id),
-+			 iph->saddr);
- 	if (po) {
- 		skb_dst_drop(skb);
- 		nf_reset_ct(skb);
-@@ -402,9 +413,8 @@ static int pptp_bind(struct socket *sock, struct sockaddr_unsized *uservaddr,
- 		goto out;
- 	}
- 
--	if (add_chan(po, &sp->sa_addr.pptp))
--		error = -EBUSY;
--	else
-+	error = add_chan(po, &sp->sa_addr.pptp);
-+	if (!error)
- 		sk->sk_state |= PPPOX_BOUND;
- 
- out:
-@@ -429,7 +439,8 @@ static int pptp_connect(struct socket *sock, struct sockaddr_unsized *uservaddr,
- 	if (sp->sa_protocol != PX_PROTO_PPTP)
- 		return -EINVAL;
- 
--	if (lookup_chan_dst(sp->sa_addr.pptp.call_id, sp->sa_addr.pptp.sin_addr.s_addr))
-+	if (lookup_chan_dst(sock_net(sk), sp->sa_addr.pptp.call_id,
-+			    sp->sa_addr.pptp.sin_addr.s_addr))
- 		return -EALREADY;
- 
- 	lock_sock(sk);
-@@ -644,19 +655,43 @@ static const struct gre_protocol gre_pptp_protocol = {
- 	.handler = pptp_rcv,
- };
- 
-+static __net_init int pptp_init_net(struct net *net)
-+{
-+	struct pptp_net *pn = pptp_pernet(net);
-+
-+	xa_init_flags(&pn->chans, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
-+
-+	return 0;
-+}
-+
-+static __net_exit void pptp_exit_net(struct net *net)
-+{
-+	struct pptp_net *pn = pptp_pernet(net);
-+
-+	/* a failed bind() can leave empty nodes behind */
-+	xa_destroy(&pn->chans);
-+}
-+
-+static struct pernet_operations pptp_net_ops = {
-+	.init = pptp_init_net,
-+	.exit = pptp_exit_net,
-+	.id   = &pptp_net_id,
-+	.size = sizeof(struct pptp_net),
-+};
-+
- static int __init pptp_init_module(void)
- {
- 	int err = 0;
- 	pr_info("PPTP driver version " PPTP_DRIVER_VERSION "\n");
- 
--	callid_sock = vzalloc(array_size(sizeof(void *), (MAX_CALLID + 1)));
--	if (!callid_sock)
--		return -ENOMEM;
-+	err = register_pernet_subsys(&pptp_net_ops);
-+	if (err)
-+		return err;
- 
- 	err = gre_add_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
- 	if (err) {
- 		pr_err("PPTP: can't add gre protocol\n");
--		goto out_mem_free;
-+		goto out_unregister_pernet;
- 	}
- 
- 	err = proto_register(&pptp_sk_proto, 0);
-@@ -677,8 +712,8 @@ out_unregister_sk_proto:
- 	proto_unregister(&pptp_sk_proto);
- out_gre_del_protocol:
- 	gre_del_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
--out_mem_free:
--	vfree(callid_sock);
-+out_unregister_pernet:
-+	unregister_pernet_subsys(&pptp_net_ops);
- 
- 	return err;
- }
-@@ -688,7 +723,7 @@ static void __exit pptp_exit_module(void)
- 	unregister_pppox_proto(PX_PROTO_PPTP);
- 	proto_unregister(&pptp_sk_proto);
- 	gre_del_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
--	vfree(callid_sock);
-+	unregister_pernet_subsys(&pptp_net_ops);
- }
- 
- module_init(pptp_init_module);
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+> Found by Sashiko. Reproduced in QEMU with 8 queue
+> pairs, 2 CPUs and XDP_TX: KASAN reports slab-out-of-bounds in
+> __free_old_xmit() without this patch. With it, XDP_TX works and KASAN
+> is quiet.
+>
+> Fixes: 97c2c69e1926 ("virtio-net: support XDP when not more queues")
+> Signed-off-by: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
+> ---
+>  drivers/net/virtio_net.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 2b58b7e4f059..ac87a87574ef 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
+fo *vi,
+>  	return 0;
+>  }
+> =20
+> -/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for x=
+dp tx on
+> +/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp=
+ tx on
+>   * the current cpu, so it does not need to be locked.
+>   *
+>   * Here we use marco instead of inline functions because we have to deal=
+ with
+> @@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
+fo *vi,
+>  	typeof(vi) v =3D (vi);                                            \
+>  	unsigned int qp;                                                \
+>  									\
+> -	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
+> +	if (v->xdp_queue_pairs) {                                       \
+>  		qp =3D v->curr_queue_pairs - v->xdp_queue_pairs;          \
+>  		qp +=3D cpu;                                              \
+>  		txq =3D netdev_get_tx_queue(v->dev, qp);                  \
+> @@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
+fo *vi,
+>  	typeof(vi) v =3D (vi);                                            \
+>  									\
+>  	txq =3D netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
+> -	if (v->curr_queue_pairs > nr_cpu_ids)                           \
+> +	if (v->xdp_queue_pairs)                                         \
+>  		__netif_tx_release(txq);                                \
+>  	else                                                            \
+>  		__netif_tx_unlock(txq);                                 \
+> --=20
+> 2.43.0
+>
+>
