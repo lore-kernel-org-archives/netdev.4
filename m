@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495974;
-	b=tQATVduBFsN3ZKkFAdt8F4jzTp8rvfSX6bUIo7WSAMG8UCbcdR5CylMURSTJpUeJV5dU
-	 zaA6ObIrxf+lxHha/1epBhT3owJPwVdTZM0owwhjQmM6owriwoMTjqeU3a14uaRblqMcf
-	 1qxgrsaS+lo9VFY8kR8w8LmmN1jPIXbI6QB7OoGXFaPaye0bjM/JqLcUvJP5e1Di8Icfq
-	 ObVeAB0Jqw2JTs84e9n8YfBM4lVhUkEyRKU/uf+94if/ak1xDhUDYv7dht5x+HXUoeyNh
-	 y5PnNjRADVdLN5uQWYIRrX3O0wGuLvaab+NI63P/AL54gdvbBeeJQqbhc2U/knReGkw==
+	t=1798495978;
+	b=dwL1ICwnOr1xArKZgoe5GpZF8WJWJ/bR89PHZbDYvZJ0d39trwfEDcNWeAb9al5mqmcr
+	 BzCLWZ7ChiMWEFEl1JXwB6uGyPLGalO0CnU9H8KWhu8RW++FNHt4HNyUo5xh9aH0OzQWT
+	 x/s4PHjnsKbEV3MdtEg9jEHbaBR52pEjEjPSpYR2FrNyRKpdJa2N2rW2L+UZ1036k1aO4
+	 s3ollR/kOh51v4e25F9UateLnq016junSzbfRyJuV/kROf1DDyUYhilTIF9vOoBADH32S
+	 ygZJsHj76ZdgpQPtBRjcnMyv4gO33a+mScOzaNwfy8lrRjZOppgdL5sawhCPNZauGzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495978;
 	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=CzvLTOx6AmrqfdYrJalMpa9LUAQ/aeWWGHiv9Mri+WY=;
-	b=qfl4gG1Km3RGqx+ewqiRw0eeonWlZ875EcvNS+XqF/v/39arUnZtY3Dq10LyYqbtqHtl
-	 yco/qfbdv7Go0GRf7LtoljeioidwEgzuCSi+P2bWxhbSG53ljSdqLVcfPNgE/PCXnW7JP
-	 03n+8/rY7itDaH/0RRO51qLIXjc5oic/cQ8DmfcKMp6BRoRC6z4gm0osW11GCJKh/j4/o
-	 RKT3f6GPRTXlWZEkFIo4MARwa3VeGXgXGo74MzRVQtDDz5STvfVACAPJOJq8JyP8k7lRV
-	 x19dQX/jc2GRL+D6KJaw00QM/3g9POMYQ6OXtd72gOAGaNyS5hsxpkfyFA0lWk041Cw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=79lz7hUMt7gIE9lT04SJLCd/vKj1vgbFi4GBK0dWXQU=;
+	b=n2877un5nkVcCMfaqCfr+w75pIaYRKEdADjpbtRLr92uy6CgpkX7ntBcDyZNWFsEpYiN
+	 k7cMGqUvPcr+pR28SgS1P8xdEpIPhm7KbmzhQIg41VPBpCtZQu90qgoveln8lbDG6dSPM
+	 HA/Xv3x1dcsGNsSmJVR5Fl+fH1onUVKAnfkQyLc2MQhFceX9hWGRNhDJUK6h6tgJVZshd
+	 j8tjSVkVOJiM0j/mvCU8NowB7oYHTbkmFdZpswEhUZ6ywSg3/UnA1sfdm8I9VkzcCz8mu
+	 gG+jHD/TypstTSeb6QF53qZo3+M28KIbLH3P3hyOBdvQNr2eNREP/UrYHJILsoAvkxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=devling.xyz;
 	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=Yz5k+HwT;
-	arc=none smtp.remote-ip=136.175.108.23
-Received: from mail-108-mta23.mxroute.com (mail-108-mta23.mxroute.com [136.175.108.23])
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b="CRut0P/Z";
+	arc=none smtp.remote-ip=136.175.108.207
+Received: from mail-108-mta207.mxroute.com (mail-108-mta207.mxroute.com [136.175.108.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4E7606A335
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 22:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B4E7606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACDF606A335
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 22:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACDF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=Yz5k+HwT
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=CRut0P/Z
 Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
  (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta23.mxroute.com (ZoneMTA) with ESMTPSA id 1a2beb68c7d000b42b.00b
+ by mail-108-mta207.mxroute.com (ZoneMTA) with ESMTPSA id 1a2beb695d4000b42b.00b
  for <netdev@vger.kernel.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 28 Dec 2026 22:12:44 +0000
-X-Zone-Loop: 647599a8f52e42f76f79c624020c4d4f94aede728549
-Received: by filter007.mxroute.com (Postfix) id 4jyrDk2l62zWZpv;
-	Mon, 28 Dec 2026 22:12:38 +0000 (UTC)
+ Mon, 28 Dec 2026 22:12:46 +0000
+X-Zone-Loop: 336c24557dbea2b217069b7477b300f1f78506c2fd75
+Received: by filter007.mxroute.com (Postfix) id 4jyrDt046RzWZpV;
+	Mon, 28 Dec 2026 22:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:
-	Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References; bh=CzvLTOx6AmrqfdYrJalMpa9LUAQ/aeWWGHiv9Mri+WY=; b=Yz5k+HwTG2SKQB
-	P3FCM+Gg7ldjE9kme0oRNvRU2q2E7NUCZSjD/S1t5pvtFx0bl4pr+uAbmMXntLMqRIm2HfXv3z9mj
-	alDorpZMqEMfhKrGHs/q296+AY4zP96vAyx5QTKnutedul1iRzU0OOcLhvT0LpKV5cv24bH/gpB5s
-	/hmsj4O/E+U89NPs6wPCsF7E1wNZfYH19FmlHfvdDDYLcWxcZZSKFyRvs4C46qgrJYd9H+wVvPe87
-	e2xCrVaSvhVWcuDJrYAVCJE0PMyPcc3MNmlVfxT9dP9jMrKJ7ilZAO6pJjfmr8HEY/4l/onH6/qtD
-	TS+p0+a66vkTL5od3g+w==;
+	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=79lz7hUMt7gIE9lT04SJLCd/vKj1vgbFi4GBK0dWXQU=; b=CRut0P
+	/Z8UCPoQ21VIOhXQIO3g542ZaIzVHXgCd7hrxT9yq3hcW8yjVsO49hPLfeoJ+HbWgaKlbWX0hEkq9
+	S3HHayPKT5lJ2OfHVsw6QcEJGuewDPWJJkJOUut5szcraIRz5gpoIsfPIPI6VgVpFJNR7B6dAGVqn
+	z5+sVnL5SLgevwSZ/DuCf+2RIchuPhhvMXOzDo5bpkZKdLdW72gKMubEGemqsf7LKmI6A/jN8G17l
+	Kbp1QFePiDb5eVLWXoV526UHm93/MUCJdgoBUvUKDqVmDnncey8NK4DfC8TpoevLih/+dK7mb5IiJ
+	N2MLoK7BcgKmw30HL8D3Fi8nkLLg==;
 Received: from submission.mxroute.com
 	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <valentin@devling.xyz>)
-	id 1xiIxG-00000004zSM-0YK7;
-	Mon, 28 Dec 2026 23:12:34 +0100
+	id 1xiIxO-00000004zSM-2CYS;
+	Mon, 28 Dec 2026 23:12:42 +0100
 From: Valentin D'Emmanuele <valentin@devling.xyz>
 To: netdev@vger.kernel.org
 Cc: linux-sctp@vger.kernel.org,
@@ -71,10 +72,12 @@ Cc: linux-sctp@vger.kernel.org,
 	Simon Horman <horms@kernel.org>,
 	Austin Schuh <austin.linux@gmail.com>,
 	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH net 0/3] sctp: fix lost messages, leaked sockets and blocked sockets
-Date: Mon, 28 Dec 2026 23:12:01 +0100
-Message-ID: <20261228221204.3204097-1-valentin@devling.xyz>
+Subject: [PATCH net 3/3] sctp: end partial delivery when the association shuts down
+Date: Mon, 28 Dec 2026 23:12:04 +0100
+Message-ID: <20261228221204.3204097-4-valentin@devling.xyz>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228221204.3204097-1-valentin@devling.xyz>
+References: <20261228221204.3204097-1-valentin@devling.xyz>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,55 +90,48 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Authenticated-Id: valentin@devling.xyz
 
-Patch 1 fixes messages that the receiver acknowledges and then loses when
-memory is short.
+If an association shuts down during partial delivery, the rest of the
+message never comes, but sp->pd_mode stays set. At the default
+SCTP_FRAGMENT_INTERLEAVE level, a one-to-many socket then delivers
+nothing more, for any association, until it is closed.
 
-Patches 2 and 3 have a security impact. Any peer that can set up an
-association can cause both, by leaving a message unfinished while the
-receiver has it in partial delivery:
+Any peer that can set up an association can cause this, a Linux sender
+even by accident: it leaves a message unfinished when its lifetime
+expires halfway.
 
-- Patch 2: if the program then closes the socket, the peer can keep it
-  from ever being freed. This needs a program that subscribed to
-  SCTP_PARTIAL_DELIVERY_EVENT, which is off by default.
-- Patch 3: if the peer then shuts down the association, a one-to-many
-  socket by default delivers no more data, for any association, until it
-  is closed. On a one-to-one socket, only the data of that peer is
-  affected.
+Free what is left in the queues, as the deletion does, and end the
+partial delivery. The reader gets SCTP_PARTIAL_DELIVERY_ABORTED, if it
+subscribed to that event.
 
-Linux defaults to level 0 of SCTP_FRAGMENT_INTERLEAVE, where a peer can
-block a one-to-many socket while its association lasts (RFC 6458,
-section 8.1.20, advises level 1). The bug is that the block outlasts the
-association.
+Austin Schuh's patch "sctp: end partial delivery when the association
+restarts" fixes the same after a restart.
 
-A Linux sender can cause the block of patch 3 by accident, when the
-lifetime of a message expires halfway. Austin Schuh's series [1] fixes
-that sender, and the same block after a restart. The code of both series
-applies together with git am -3.
+Without the previous patch, more closed sockets would get the event.
 
-The series passes my reproducers of these bugs, lksctp-tools and the SCTP
-selftests, also with KASAN. For patch 1, the test makes allocations fail.
-Reproducers are available on request.
-
-This series was written and tested with the help of an AI coding
+This patch was written and tested with the help of an AI coding
 assistant; I reviewed it.
 
-[1] https://lore.kernel.org/all/20261226231437.304988-1-austin.linux@gmail.com/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
+---
+ net/sctp/sm_sideeffect.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
-
-Valentin D'Emmanuele (3):
-  sctp: copy a fragment for reassembly before acknowledging it
-  sctp: do not queue a partial delivery event on a closed socket
-  sctp: end partial delivery when the association shuts down
-
- net/sctp/sm_sideeffect.c     |  4 ++++
- net/sctp/stream_interleave.c |  3 ++-
- net/sctp/ulpevent.c          | 26 +++++++++++++++++++-------
- net/sctp/ulpqueue.c          |  5 +++--
- 4 files changed, 28 insertions(+), 10 deletions(-)
-
-
-base-commit: 5622dfedaf514fd78a117364acdb40b4cbbfe2d0
+diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
+index d2e63d9fda..ca1793ada8 100644
+--- a/net/sctp/sm_sideeffect.c
++++ b/net/sctp/sm_sideeffect.c
+@@ -919,6 +919,10 @@ static void sctp_cmd_delete_tcb(struct sctp_cmd_seq *cmds,
+ {
+ 	struct sock *sk = asoc->base.sk;
+ 
++	sctp_ulpq_flush(&asoc->ulpq);
++	/* That frees the rest of a message in partial delivery.  End it. */
++	asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
++
+ 	/* If it is a non-temporary association belonging to a TCP-style
+ 	 * listening socket that is not closed, do not free it so that accept()
+ 	 * can pick it up later.
 -- 
 2.53.0
 
