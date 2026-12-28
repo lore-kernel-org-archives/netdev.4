@@ -1,65 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496651;
-	b=UbbgHt/aUgBCtbMjK4ET38vTN23FZQ+5teuMObX8gcnXx299WRc04Z2upfqhHW3rmjby
-	 WF3Rtl2v1S/vI96c5v7xLRjoqgKGQJNT67aL5lGVxl2R7ObKA+8M+PMZgo8R3gH12Gdp7
-	 /4V6etpSVJo5XQDBWH2gH4G6vCKlglI1XHOFfWkg7V9qmJnmZMxZsIM/m56PkcqFjQVx0
-	 1tl7JmoPcJmNqqcUBUAesG2cjhiJok+Li+EqelXj/An3epYxn+5Yf1SjtBnMg5LVGZHZq
-	 1xL2jc6Xas29RsASYF8EmA74cMabdebzB+cGm8vlaah2bFU6rUQZQVwhf9UGIz3c/2Q==
+	t=1798497006;
+	b=zrR9z/v1RMpLKlDij2QYQJhDLEhz0GHHJ2JQIEyyeEhr5MvYwn2/EIw+IIBeumXIMhSw
+	 Z7NeEiuCQM1FQgZHCUFCZIob1ZoTFjP28t9H/KYp2MFAKsIixWzGRfPbQRP+3vtgHqzct
+	 vgwr8ytCRtOM4pHQY3198fcwbTITo2dWkK+VEKnIqZi9hpflWsvJ4jiIO+/7fnFD3s7U1
+	 gHFT8pJ7TZItF6W0KRkPeD64N62TYNEVp7JfVTfag/jRIyrsPcPfUJealZWll+SqG/DwI
+	 0H4NZUYsXb6tHKatmfpOCQe4smljHpAIjZk+H25vBv166K2UEaq4Kuv1GFvCjqcq1vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496651;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NK+/S6obBrEAlhLIQxVZ9dse5lni9CYhuzAkoBQi8/U=;
-	b=mzfCB58MIS+330+eZXmg8ObPK4PopjZUcYTVUfnnPIXTSBFx5eJ4QxobOOE8/E1mPExb
-	 fDL8kr7NZ2ix/Xqs0jTXsNc5H9KYJ6U/6yNZLKj8UXB+GQAU1hm627eab/DVjhiaq1x7+
-	 zRBdOVlOr1zBzuwPpLsHmqpTDZxPwiqfnCyNpK0XzPzPnr3c1EKTmYkEvNQhEKxj1RDDg
-	 gfVCpQK50IzPHfnuv0MaXHukvPudSHnHgT6V0ADLyzxZAbY+iLV3w0zkn++ZqpK320md+
-	 HDoEV1TfO+o8bRpCjAgAS6/xAR9eN2wMQDGmIsjTWsiatM3Akg89AGfsooY7pCeo76g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=d38wnFwC+DtDOd7dd4aciUiir1G4fci/elIrjfhu3Ss=;
+	b=KpW3IWiG7rffWVgcKW5TrudINWKC4tEA4Dphu/Mu5wdyqSk/j4v+c6wzDWNdVZkmWhUO
+	 QDtuLdgFC2YO3WGyvbvWidfxTYo1E3nRhD65xRDONJL48Ti19rMHzbFtGtgwfBat+mOUd
+	 Z76IceJ3bzdlwIQXanLLp+iR5eUND+1L1XOTb8PJONFGzP2lff0r+GNAgNbtXeulzKNrO
+	 7twId1wpr243Lkye1DBQ6olR8M4LFvewI70Ksz6g5JktA3puhMmm1+4ZyII9ZnHRfN3u+
+	 IWcY8DnpXyoYtxo+s4134avP1XGNCW5b3bfxAohxyltX8JmUStzKROLS3Ai3sVR4DgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzZQQgvU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnR90E2V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE3B606A31F;
-	Mon, 28 Dec 2026 22:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DFE606A31F;
+	Mon, 28 Dec 2026 22:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzZQQgvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643B61F000D9;
-	Mon, 28 Dec 2026 22:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnR90E2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC1B1F000D9;
+	Mon, 28 Dec 2026 22:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496651;
-	bh=NK+/S6obBrEAlhLIQxVZ9dse5lni9CYhuzAkoBQi8/U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZzZQQgvUxCKT6jdcgTUuMA2JuPXk7rke5GUex97TN0i0CCJTFb1RNxb7ivB/s6TvE
-	 DSfcpp787X1Btw6ANYkEqBNJRw+udbLsrcn2Li7fD4Fn+XW/kQZe4AgKZ6V8EL0y8D
-	 GezPIzCrQdX5XTsrN8ongLw9xjJmm6u9IOuWlYRpK172G5BHrUEB3Tjcm1p6kX6T/S
-	 HFQqZfo+zIMEFsEp0fAbwNuIqKpFyNlIWZ11d56rdm00CC+C/zlVvQ/9sVm+wyKj8o
-	 jSYO2u0tJ4ETZwSYlHsEOfVvTrg8P0pJBy72mei/WyJ32YHGm7gRfIqEO7GpFn8v76
-	 Q3MN5fxzLrAiQ==
-Date: Mon, 28 Dec 2026 14:24:09 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: Lee Keon-Hyeong <leegun25@proton.me>, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Andrea Mayer <andrea.mayer@uniroma2.it>, "David
- S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
- <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Stefano
- Salsano <stefano.salsano@uniroma2.it>
-Subject: Re: [PATCH net v3 2/3] seg6: fix transport header after End.BPF
- decapsulation
-Message-ID: <20261228142409.4364e851@kernel.org>
-In-Reply-To: <azIeL5JlHHRAHGet@fedora>
-References: <20261228163024.2263747-0-leegun25@proton.me>
-	<20261228163024.2263747-2-leegun25@proton.me>
-	<azIeL5JlHHRAHGet@fedora>
+	s=k20260515; t=1798497006;
+	bh=d38wnFwC+DtDOd7dd4aciUiir1G4fci/elIrjfhu3Ss=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=OnR90E2Vl4saQEWKndtLkxPevcSMGirSp7SjQSob4IAv50PZV1wx6+WBGz4Bojmk6
+	 aOxns7BHxCe5cbaocP4mMiKggZbX4for793TGp0ARTg3wo7/6s5XsjHuF0XbQ7Ze0A
+	 OTlDOzz8NQk86Q50o4WeQI23huhWiJrcimyGHvJtkqvz6+Ti73sodEdG1f1S2sVCug
+	 eJ4poXcqGpjU3NoXE6Q2kA6wYhlQtj83/B9lmogp5iAUQvErFtIVd3+hLr74Ipt9W1
+	 uR8t6aen6R1LSfVUiNVi6qgo16T8+N6MblgjTVuQth7Z0/y+9yxr6BhAxoJtXEmAf+
+	 O886KNC2boQzQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D3D3931065;
+	Mon, 28 Dec 2026 22:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,16 +53,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] bng_en: add the 800G CR8, SR8 and DR8 PHY types
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179849700454.2037868.17220928018465395947.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 22:30:04 +0000
+References: <179800892337.3074526.7902873349824461875@gmail.com>
+In-Reply-To: <179800892337.3074526.7902873349824461875@gmail.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ bhargava.marreddy@broadcom.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-On Mon, 28 Dec 2026 16:30:39 +0800 Hangbin Liu wrote:
-> > Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-> > Link: https://lore.kernel.org/r/179789762672.3133.8399021972368326013@kernel.org  
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Wed, 23 Dec 2026 06:55:23 +0000 you wrote:
+> bnge_phy_types[] translates the PHY type reported by firmware into a media
+> type, but it ends at 400G_BASEER4 (0x37), while the firmware interface
+> defines PHY types up to 800G_BASEDR8 (0x3d). For the 800G types,
+> bnge_get_media() returns BNGE_MEDIA_UNKNOWN unless the firmware reports
+> DAC media.
 > 
-> Please use the `Closes` tag for the report link. The `Link` tag is added
-> by the bot for your patch link.
+> On an 800G SR8 or DR8 port, bnge_get_link_mode() therefore returns
+> BNGE_LINK_MODE_UNKNOWN and link ksettings fall back to the default speeds.
+> The supported, advertised and link partner modes list all media types
+> instead of the installed one, and the preference for the installed media
+> in bnge_set_ethtool_speeds() never matches. In addition, no table entry
+> produces 800000baseDR8, so it is never reported and a request to
+> advertise it is ignored.
+> 
+> [...]
 
-I don't think there's a hard rule like that, Link is fine. 
-Closes is a pre-AI attempt to automatically track when fixes
-appear in the tree. IMO it's unnecessary burden on developers.
+Here is the summary with links:
+  - [net,v3] bng_en: add the 800G CR8, SR8 and DR8 PHY types
+    https://git.kernel.org/netdev/net/c/a6f642db853c
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
