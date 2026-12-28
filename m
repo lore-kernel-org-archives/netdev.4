@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474097;
-	b=ipCNGgBvCws2EySTIjVNBQavFtMotw6M19/3kC/8q5PqhWakYnp3TNzCuJjWaVcYUS6j
-	 pINbLCqUwrv35QviiyLvO2h043bt5emm7nNP3gDpZ4S4rzuiJup2zmc+mm3DiHg0BiSmO
-	 kXQh7ICUEi5KqVI/SXFQdQjlRvpAuZ4pVbhJgi+jZC1bMZGJXel4ey+jXuEYIxy4EW8KB
-	 sIAclIxvL0piCQQKlMyQJbHeFY0OzwAemFusv1g8yXwH4oHlYH2puSki/ErzCPZJwtkQK
-	 8oW1OUtfYDvQjXVPhHAeWBZTzpEkN/Ts+MdViId8FvBJ8fc6UEMZ1zET4RnftkyzwDg==
+	t=1798474478;
+	b=pV9L243plsEQ9c3hfC8NtRnq2f03F2RPLZ8i/RyEfmrhZ9Guyd5cWTtWz/YrrKMjcF7I
+	 UcgM4yTI2sC8TtBkT5JwNoQqdrrIzQtPbjYIJZxAcgzrs9FOTs7PWxlJQTSlqAEym58O8
+	 Y5okblQl6eitoUjCkyieCJdZFxwgc7rD78Khj3eAk8/85tr3IOjlJjccckjJc7QZB/HJc
+	 5XVtc4MXrZZgGXT2OEe25IvWa8xd9166WBrtbOhfDofqKYTdaENthaPe1Ne1L5AHssUaR
+	 WBCKt0AI9LcsqVQdSU4b9iDW/pnqwuZyqp4veDdg+aGQZ7wp7CT6tthdOTpna29WZfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Zz3urrK50hYNrlw5Ruot5zfZqd9i8zxRRfC7e2JDr44=;
-	b=tJA40SXZZO4ab5x+1D0kgCdzQ6cHWmEhPNhdfpVn1NW4wxBwGgYTEKYRCr/QAHBjUi7b
-	 ws9KNsl4b8MQ8vt+KclcfWTHToZ80OVh81XCVeVRnBOLQCQD9/LJsVV4iwNFl9KkKuM3a
-	 nCb4gPkkpGP0QAIjQvp5reIwMGc506/HsqQRsQzgkgrySYQjfehOYLajH2vglSC2iQ13o
-	 cBMmNiji1TITFVicZxIFILppcrkAA/qIZCKczD8izlEAZ7ULXzenx5ujVyPkAVvYfRr/b
-	 CS5KPu2N6LhLQxwZX6D7V8+zBTD/MduULXNEMyTV8av/vpbxbLsiD+Wl/WfUxVDXQhA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=w2ggP7BCfAY29QJitd2zqNSTekrmP/e71yQR0pl1UtM=;
+	b=oH2QiMAToWUHxD87DlpaDE740wd9KOaA9REdmrllLqg1frQp1Ff3kyTzhnsN+TapjLn2
+	 6FbBGC++28tizzMeJeSXjFGdxDXMiF2YKBaYMUolblz/IJ395tBzEicyapRhQKve1vq4k
+	 UP7dExcuh797S+6VQFCwLSp8q5FJVU964mtndlUfhqZs9vDn7TOHrAVxsUqg5a17bZELR
+	 ILZY0btNEz2GTKzQiWcUJf/XmJVZKmVCrbx5im4yLadv8+K9KtpZQCh40c1T/wrhmsEWu
+	 UNDeNpSTVifiIR/X3EouzVhmw8VNJ0Zk7pMmllZMkeMeYG/RSeUG4G3yTpTI87Lpa2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eI6Ya4u1;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=M605OtGp;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18E4606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 16:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975D7606A683
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 16:14:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975D7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eI6Ya4u1
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efb90d8790so3476220f8f.0
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:08:16 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=M605OtGp
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5a4df40fd7so183919566b.0
+        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 08:14:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798474095; x=1799078895; darn=vger.kernel.org;
+        d=ieee.org; s=google; t=1798474476; x=1799079276; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zz3urrK50hYNrlw5Ruot5zfZqd9i8zxRRfC7e2JDr44=;
-        b=eI6Ya4u1h2jev7ZncWmXNUtYzSJpGFV0qjHExvwEfsMBYddTF+M0LU+UQtbSZ8se/T
-         0YzceT1qc4g3Ym0Vbkbt8W8eBZWdiTOcvTbJlD4/oJg4HtHj8BlSi6peatD/RlT1poIP
-         zVgatlrQnBe/B9nwa5UPqdOGva1p/WttoS9qxxG64s9GLNutdCpBQLwISdRqwjFpI2cb
-         u7dI08Kjc9GNdV57LvP70OPWESo43RWpUOhxZ2YRrWHtf78eud+e822BleVri5M7pSom
-         MrAqDQs1wKUfrCtIdz+z6klhA39AUlSaoZgexPV5Pxrpt0TreNO7dXj7g6e7KWlIu0eI
-         ZMoA==
+        bh=w2ggP7BCfAY29QJitd2zqNSTekrmP/e71yQR0pl1UtM=;
+        b=M605OtGpNl2rPtAN6Z1OoTXDUgheZDkdDiIY3HGolDsDaG4Sl5r8Ejuy1XYxSJVGJN
+         XPAJ/AexL7vmnEqCKLYrh8OTMJUKPcydgrwt6M14R4d/TC4+DauWyjUJmJ5jNGqIVZAf
+         nPAk5nO30Q3qowFHRvo+QQPPtVYca+xOq2f2I=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798474095; x=1799078895;
+        d=1e100.net; s=20260707; t=1798474476; x=1799079276;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zz3urrK50hYNrlw5Ruot5zfZqd9i8zxRRfC7e2JDr44=;
-        b=dMXzsQzZzOry0b7qpt7qydCvqo88gqtaY51XNXxCBkdIZfbLeq3kxhK95YLVvqGaxZ
-         RzhT0QddMVekafTvO/zu9/gZCOwspJTTjUABUgWxP62bZtCDZrCWQ64ufzetnxjHs+oM
-         CycV0c7FzhKizDj5sNEm3FER89PD8n2zspu+jhSyg6pUkDumbhwpTn5Pym+aTQzu6Jv5
-         rk6G2K8Q1SIk4ufv5Yrci/VdxXvPFSXhZhWVNWLeD3vVTGSYEJVWEE8hyIenmCB6UhdD
-         +ONWm9UyYr6JMmXc2COgfjt68zdqaZt7nEu0a+Cr7vApY6Hxv/xg7G0ujfgrGjnjtZNs
-         Cv6Q==
-X-Gm-Message-State: AB4q+uGTnSaaPHYEg8UC2GpbsEcbrDpfwQLzz/N8TwvwmuiA/VJjyOp4
-	RLpHK0DzoFvjMsNR7NK8xi1T2mQmz5b2KxhdQcGL33mm5JJP0sV4fp45
-X-Gm-Gg: AZFdTZfcugPpkJ/c3U4hVxsRUAPVxkXmLYGKHEwUSYJ4EaWgDnpXWSOAk+6OoSq3KrL
-	PrJ9ceqLRKqHNN9Cxe2jY3I1IWRa+sAuPvtGjxTvIm2uxJeXiR+laDtu27l5qqTN9wFHGpRpR6M
-	Wl6aqcCs1D8YinEfUXBMS+ALJ8na/WHIKyq5zElJArGvek7O2PdZajjH6rqNfBxSIW8ZTfdCR/j
-	rLXMKtErn9Zi2nmEtFFEnbq5aRzEMsveyZE7boT/wCdGKIynNGt6dQvJePb+Zc2e3Tpc1rPFX3w
-	D5cso3CaYTfpt561GB5NQTia6u0lpgllhMFKfDaTH+us0XUBeXXjEkxoqA021pTlWJN5N8HuEUd
-	wEWFyTwkgQibxegsoW5/w1w9Fek1iBqqJOzuZtUn4rASx9gAx8WwYXti5WvXq+jA45vt34pK9JU
-	I7LKrmuLPWHFRnWoMi7mwS0oVJT+OZBoB+fCjj6co2579y0dVIM4cY7szjbwo5FBZjwDZUqCsaO
-	EAjYbpmIodQOGq/9ADBQ0+9A42NxZOYEK/Xq5zRVln5qBT4eZUBHWhpqHAL3bljNCoPy3yl6d+r
-	X0xJqmecSdFXrWQ+HlOCMazJKOAV3CJj/JvAlCKVAexOn/4Vv4gu7vxeZ7AOqlYWd+A1wGP4isQ
-	gS2I+FLrW4Z8SRzszmET43WSRvYfEtm2N0ZhF4X0pTr8/m9liRaF5j4QJnvrRUbikmSYR
-X-Received: by 2002:a05:6000:2b85:b0:4ef:e29:396e with SMTP id ffacd0b85a97d-4effb7a6a97mr19346386f8f.6.1798474095119;
-        Mon, 28 Dec 2026 08:08:15 -0800 (PST)
-Received: from kali ([188.64.207.55])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm53357140f8f.24.2026.12.28.08.08.13
+        bh=w2ggP7BCfAY29QJitd2zqNSTekrmP/e71yQR0pl1UtM=;
+        b=I11k4u5dWI3aZA/1DdbQcWQ3XMZde/mH2EH4s0BweHVWGPPbJIGyNHMCdHnM59lZEJ
+         CwafovPiVmaLktZiNoigwDJf1KMelVZcG2f7iXsDQEZaOvIBcF1hT+WNOnGUtjwaBqCd
+         NkM7V3Stin1zAS2kkgIK2vp2RsrrUjRMDOz5A3rXYyFg0jtAQjx9jQz2Yp4RuXwCZz3g
+         nGl2+D2FMCy7tIR5xoAgveMsk/EViHDBggkSF3zkoHmHtz3PiwvSd+977fwEIhhCvJAL
+         8kqb4viKKE08VILk+soOZC9HSiE22HKGkYihwzvht2hyhUIIdvvhxQhrAAjctx4Gh/+U
+         c71A==
+X-Forwarded-Encrypted: i=1; AL+hErF+flsRjcbxGa9K+IvO53Nbania7lMExDmGCYXoHnOWgn8C2CXd/HPnIcUrmIiPw/L/upFxUes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLwEaIAxbFm1MoVPIT1Jol5zDs2+wmDloSd0ErlDaeNZcgeyFC
+	DpK4Wu2a27IBs9vDlE8K8W07dZUWEW4ZkVgGeItmJ7zVDXZncn5f85wa7jpkJnQvuQ==
+X-Gm-Gg: AZFdTZd37N6GUbJg0LKP4f3qCRRlwP6j6KCRg1CXlwJjfK866S3414DtSHVbsKYHmol
+	z0yKGEqcucRFnnsuxFXTGTiPUIBvgI4c6bt/CyAvPkoeW424eF7srhppwDDIVCcd7Zsjcd98MzC
+	ItXh9t2kZ0WR16IHR7QZywFo/VaddrmB9mM/ObGSAkFHiOXS9cV3XAOd+vQ2XicOR3mrPz8ZR5l
+	MTi1scI57kzxg8Li9lrms5ptudIbScHIS3W6Nw5F3WurPqAdHzC1x/2pnVJbO/Eb5jwWemcYyTu
+	fCaQgEoNlfdstt1kH3Z+c7KnxdtrIYn/nbiaC181Owanzs7d3vtP/+y4Ox/95q9bsbhQGryeG1l
+	UpbpDgiuB9P/Q228i11cetWSZ47WlMuYUO5mFcpL5h4dWTkXhoakjxUaveOYc50MWMXSY2QuneQ
+	SItQQEsO0CZ/rgJm2CrVqqcl3q7Lk12rGzXGNDEetk0Coewmt3HhFvE3OcE6tlk6gJlB5ErRCHR
+	6Srx00eE0sIkCjrL5NjG0TPoaRsCH3ReqW3pJ0KUKuhNwyLDcZdHV+4O/S27TR2WML8t7evPbhP
+	U8X5vnEfKizjf2jmOcwuc6B7CLw1rUKcaC4xgUT0H0T7pLvRQkKPk0610U+E7IrUE8teoy0FFof
+	PwocjiVnLYx0LaOjjhBmNyI90QAOc0l0ExofZ6BQnYW3SNsTrdG47eGvLcRKXr7cu4fKl6BqYeF
+	MyCe4s4pyEO9r5x/jNevITOBJ/wgrD63Vv0aiKY2bkSNYdQ29WtUkSi1FFgmKrqFxl8pGphCqNT
+	JF/PcJgr4ct2A==
+X-Received: by 2002:a17:907:dab:b0:c51:982e:28be with SMTP id a640c23a62f3a-c59ea815e86mr1156575566b.26.1798474475942;
+        Mon, 28 Dec 2026 08:14:35 -0800 (PST)
+Received: from localhost.localdomain ([89.174.254.11])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a660d0asm780986866b.83.2026.12.28.08.14.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 08:08:14 -0800 (PST)
-From: Naveh Medalion <naveh.me123@gmail.com>
-To: krzk@kernel.org,
-	kuba@kernel.org,
+        Mon, 28 Dec 2026 08:14:35 -0800 (PST)
+From: Marcin Kowalczyk <m.kowalczyk@ieee.org>
+To: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	jacob.e.keller@intel.com,
+	dima.ruinskiy@intel.com,
+	aleksander.lobakin@intel.com,
+	maciej.fijalkowski@intel.com,
+	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	lkp@intel.com,
-	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
-	Naveh Medalion <naveh.me123@gmail.com>
-Subject: [PATCH net v7] nfc: nci: stop queuing work when unregistering device
-Date: Mon, 28 Dec 2026 18:07:51 +0200
-Message-ID: <20261228160751.17176-1-naveh.me123@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Subject: [PATCH iwl-net] e1000e: avoid counting linear payload multiple times in TSO
+Date: Mon, 28 Dec 2026 11:14:13 -0500
+Message-ID: <20261228161413.123373-1-m.kowalczyk@ieee.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,328 +106,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-syzbot hit a "pwq busy" warning in destroy_workqueue() when removing an
-NCI device in nci_unregister_device().
+e1000_tx_map() adds skb_headlen(skb) for each extra TSO segment.
+The linear head can contain payload, even when it initially holds
+only headers, since the 82571/2/3 workaround can pull in four bytes.
+Counting that payload again inflates the TX byte total used by
+e1000_update_itr().
 
-After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
-nci_close_device"), there is a small window where new work can still get
-added to cmd_wq, tx_wq, rx_wq, or hci_dev->msg_rx_work during teardown.
-Even after nci_unregister_device() sets NCI_UNREG and nci_close_device()
-flushes the workqueues, concurrent callers in nci_send_cmd(),
-nci_send_data(), nci_recv_frame(), nci_rsp_packet(),
-nci_core_conn_credits_ntf_packet(), nci_hci_data_received_cb(), or
-expiring cmd_timer/data_timer can still queue work before
-destroy_workqueue() runs. Also, nci_cmd_work() and nci_tx_work() can
-restart cmd_timer and data_timer after teardown has started.
+For example, consider four segments with 1440 bytes of payload and
+54 bytes of headers each. With 1440 payload bytes in the linear
+head, the driver counts 10296 bytes instead of 5976. For a sample
+containing just this skb, that can move the TX interrupt moderation
+class from low_latency to bulk_latency.
 
-Add an NCI_DESTROYING flag set in nci_unregister_device() after
-nci_close_device() completes, followed by lock/unlock barriers on
-cmd_q.lock, tx_q.lock, rx_q.lock, and hci_dev->msg_rx_queue.lock. Check
-this flag under the respective lock before queuing cmd_work, tx_work, or
-rx_work, before scheduling hci_dev->msg_rx_work, and before re-arming
-cmd_timer or data_timer. Finally, synchronously cancel both timers, all
-work items (including hci_dev->msg_rx_work), and purge any remaining skbs
-before destroying the workqueues.
+Start with skb->len, which already includes all the payload and one
+set of headers. Add skb_tcp_all_headers(skb) for each extra segment.
+Read the TCP header before mapping the data for DMA. Keep the full
+length for accounting since the u8 length used for TSO setup would
+truncate headers longer than 255 bytes.
 
-Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
-Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
-Signed-off-by: Naveh Medalion <naveh.me123@gmail.com>
+Tested on an emulated e1000e on the net tree under x86-64 QEMU,
+comparing the byte count at TX completion with the sum of the
+frame lengths on the virtual link, excluding FCS. The IPv4 case
+above went from 10296 to 5976 bytes. A TCPv6 socket sending 4000
+bytes in four segments with 254-byte headers went from 5028 to
+5016 bytes. With 258-byte headers the count stayed at 5032 bytes.
+Compile-tested on x86-64 with W=1 (allyesconfig and allmodconfig).
+No physical NIC was tested. Found by comparing the e1000 and e1000e
+TX paths. I used test-only kernel hooks to trace TX completion in QEMU.
+A custom KUnit test generated the IPv4 skb. The two IPv6 cases
+above used TCPv6 sockets. No fault injection was needed.
+
+Codex helped diagnose the counter discrepancy and cross-check the
+patch and test harness.
+
+Fixes: bc7f75fa9788 ("[E1000E]: New pci-express e1000 driver (currently for ICH9 devices only)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marcin Kowalczyk <m.kowalczyk@ieee.org>
 ---
-Changes in v7:
-- Avoid nesting tx_q.lock inside cmd_q.lock in nci_unregister_device() to
-  prevent lockdep recursive locking warnings across sk_buff_head queues.
-- Guard queuing rx_work in nci_recv_frame() and nci_data_timer() under
-  ndev->rx_q.lock, and guard scheduling hci_dev->msg_rx_work under
-  ndev->hci_dev->msg_rx_queue.lock in nci_hci_data_received_cb().
-- Synchronously cancel rx_work and hci_dev->msg_rx_work and purge all
-  remaining skb queues in nci_unregister_device().
+ drivers/net/ethernet/intel/e1000e/netdev.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Changes in v6:
-- Check NCI_DESTROYING under ndev->tx_q.lock before updating cur_conn_id
-  and enqueuing skbs in nci_send_data() and nci_queue_tx_data_frags(),
-  freeing the skb(s) and returning -ENODEV on teardown.
-
-Changes in v5:
-- Guard the data path (nci_send_data(), nci_core_conn_credits_ntf_packet(),
-  nci_data_timer(), and nci_tx_work()) with NCI_DESTROYING under
-  ndev->tx_q.lock, and cancel/purge data_timer, tx_work, and tx_q in
-  nci_unregister_device().
-- Fix whitespace and blank line formatting issues in core.c and rsp.c.
-- Fix Closes: URL and sender name consistency.
-
-Changes in v4:
-- Fix indentation of nci_send_frame() in nci_cmd_work().
-
-Changes in v3:
-- Replace early NCI_UNREG/NCI_UP checks with a dedicated NCI_DESTROYING
-  flag serialized under ndev->cmd_q.lock after nci_close_device(), so
-  nfcmrvl firmware downloads and device reset during close are not blocked.
-- Also guard queuing cmd_work in nci_rsp_packet() and re-arming cmd_timer
-  in nci_cmd_work() under ndev->cmd_q.lock.
-- Purge ndev->cmd_q after cancel_work_sync() in nci_unregister_device() to
-  avoid leaking queued command skbs.
----
- include/net/nfc/nci_core.h |  1 +
- net/nfc/nci/core.c         | 78 +++++++++++++++++++++++++++++++++-----
- net/nfc/nci/data.c         | 26 +++++++++++--
- net/nfc/nci/hci.c          |  9 ++++-
- net/nfc/nci/ntf.c          |  5 ++-
- net/nfc/nci/rsp.c          |  5 ++-
- 6 files changed, 107 insertions(+), 17 deletions(-)
-
-diff --git a/include/net/nfc/nci_core.h b/include/net/nfc/nci_core.h
-index 664d5058e..6d560dcb3 100644
---- a/include/net/nfc/nci_core.h
-+++ b/include/net/nfc/nci_core.h
-@@ -31,6 +31,7 @@ enum nci_flag {
- 	NCI_DATA_EXCHANGE,
- 	NCI_DATA_EXCHANGE_TO,
- 	NCI_UNREG,
-+	NCI_DESTROYING,
- };
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..3615dfa00636 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -5605,6 +5605,12 @@ static int e1000_tx_map(struct e1000_ring *tx_ring, struct sk_buff *skb,
+ 	unsigned int offset = 0, size, count = 0, i;
+ 	unsigned int f, bytecount, segs;
  
- /* NCI device states */
-diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-index 73e3a9647..8c5e3a860 100644
---- a/net/nfc/nci/core.c
-+++ b/net/nfc/nci/core.c
-@@ -622,18 +622,28 @@ static int nci_close_device(struct nci_dev *ndev)
- static void nci_cmd_timer(struct timer_list *t)
- {
- 	struct nci_dev *ndev = timer_container_of(ndev, t, cmd_timer);
-+	unsigned long flags;
- 
--	atomic_set(&ndev->cmd_cnt, 1);
--	queue_work(ndev->cmd_wq, &ndev->cmd_work);
-+	spin_lock_irqsave(&ndev->cmd_q.lock, flags);
-+	if (!test_bit(NCI_DESTROYING, &ndev->flags)) {
-+		atomic_set(&ndev->cmd_cnt, 1);
-+		queue_work(ndev->cmd_wq, &ndev->cmd_work);
-+	}
-+	spin_unlock_irqrestore(&ndev->cmd_q.lock, flags);
- }
- 
- /* NCI data exchange timer function */
- static void nci_data_timer(struct timer_list *t)
- {
- 	struct nci_dev *ndev = timer_container_of(ndev, t, data_timer);
-+	unsigned long flags;
- 
--	set_bit(NCI_DATA_EXCHANGE_TO, &ndev->flags);
--	queue_work(ndev->rx_wq, &ndev->rx_work);
-+	spin_lock_irqsave(&ndev->rx_q.lock, flags);
-+	if (!test_bit(NCI_DESTROYING, &ndev->flags)) {
-+		set_bit(NCI_DATA_EXCHANGE_TO, &ndev->flags);
-+		queue_work(ndev->rx_wq, &ndev->rx_work);
-+	}
-+	spin_unlock_irqrestore(&ndev->rx_q.lock, flags);
- }
- 
- static int nci_dev_up(struct nfc_dev *nfc_dev)
-@@ -1329,6 +1339,33 @@ void nci_unregister_device(struct nci_dev *ndev)
- 
- 	nci_close_device(ndev);
- 
-+	set_bit(NCI_DESTROYING, &ndev->flags);
++	segs = skb_shinfo(skb)->gso_segs ?: 1;
++	bytecount = skb->len;
++	/* The linear head can contain payload. Only the headers repeat. */
++	if (segs > 1 && skb_is_gso(skb))
++		bytecount += (segs - 1) * skb_tcp_all_headers(skb);
 +
-+	spin_lock_irq(&ndev->cmd_q.lock);
-+	spin_unlock_irq(&ndev->cmd_q.lock);
-+
-+	spin_lock_irq(&ndev->tx_q.lock);
-+	spin_unlock_irq(&ndev->tx_q.lock);
-+
-+	spin_lock_irq(&ndev->rx_q.lock);
-+	spin_unlock_irq(&ndev->rx_q.lock);
-+
-+	timer_delete_sync(&ndev->cmd_timer);
-+	timer_delete_sync(&ndev->data_timer);
-+	cancel_work_sync(&ndev->cmd_work);
-+	cancel_work_sync(&ndev->tx_work);
-+	cancel_work_sync(&ndev->rx_work);
-+	if (ndev->hci_dev) {
-+		spin_lock_irq(&ndev->hci_dev->msg_rx_queue.lock);
-+		spin_unlock_irq(&ndev->hci_dev->msg_rx_queue.lock);
-+		cancel_work_sync(&ndev->hci_dev->msg_rx_work);
-+		skb_queue_purge(&ndev->hci_dev->msg_rx_queue);
-+		skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
-+	}
-+	skb_queue_purge(&ndev->cmd_q);
-+	skb_queue_purge(&ndev->tx_q);
-+	skb_queue_purge(&ndev->rx_q);
-+
- 	destroy_workqueue(ndev->cmd_wq);
- 	destroy_workqueue(ndev->rx_wq);
- 	destroy_workqueue(ndev->tx_wq);
-@@ -1359,8 +1396,15 @@ int nci_recv_frame(struct nci_dev *ndev, struct sk_buff *skb)
- 	}
+ 	i = tx_ring->next_to_use;
  
- 	/* Queue frame for rx worker thread */
--	skb_queue_tail(&ndev->rx_q, skb);
-+	spin_lock_irq(&ndev->rx_q.lock);
-+	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-+		spin_unlock_irq(&ndev->rx_q.lock);
-+		kfree_skb(skb);
-+		return -ENODEV;
-+	}
-+	__skb_queue_tail(&ndev->rx_q, skb);
- 	queue_work(ndev->rx_wq, &ndev->rx_work);
-+	spin_unlock_irq(&ndev->rx_q.lock);
- 
- 	return 0;
- }
-@@ -1411,8 +1455,15 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
- 	if (plen)
- 		skb_put_data(skb, payload, plen);
- 
--	skb_queue_tail(&ndev->cmd_q, skb);
-+	spin_lock_irq(&ndev->cmd_q.lock);
-+	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-+		spin_unlock_irq(&ndev->cmd_q.lock);
-+		kfree_skb(skb);
-+		return -ENODEV;
-+	}
-+	__skb_queue_tail(&ndev->cmd_q, skb);
- 	queue_work(ndev->cmd_wq, &ndev->cmd_work);
-+	spin_unlock_irq(&ndev->cmd_q.lock);
- 
- 	return 0;
- }
-@@ -1548,8 +1599,11 @@ static void nci_tx_work(struct work_struct *work)
- 
- 		nci_send_frame(ndev, skb);
- 
--		mod_timer(&ndev->data_timer,
--			  jiffies + msecs_to_jiffies(NCI_DATA_TIMEOUT));
-+		spin_lock_irq(&ndev->tx_q.lock);
-+		if (!test_bit(NCI_DESTROYING, &ndev->flags))
-+			mod_timer(&ndev->data_timer,
-+				  jiffies + msecs_to_jiffies(NCI_DATA_TIMEOUT));
-+		spin_unlock_irq(&ndev->tx_q.lock);
- 		kcov_remote_stop();
- 	}
- }
-@@ -1632,8 +1686,12 @@ static void nci_cmd_work(struct work_struct *work)
- 
- 		nci_send_frame(ndev, skb);
- 
--		mod_timer(&ndev->cmd_timer,
--			  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
-+		spin_lock_irq(&ndev->cmd_q.lock);
-+		if (!test_bit(NCI_DESTROYING, &ndev->flags))
-+			mod_timer(&ndev->cmd_timer,
-+				  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
-+		spin_unlock_irq(&ndev->cmd_q.lock);
-+
- 		kcov_remote_stop();
- 	}
- }
-diff --git a/net/nfc/nci/data.c b/net/nfc/nci/data.c
-index 4253edea5..28ae39128 100644
---- a/net/nfc/nci/data.c
-+++ b/net/nfc/nci/data.c
-@@ -148,6 +148,11 @@ static int nci_queue_tx_data_frags(struct nci_dev *ndev,
- 
- 	/* queue all fragments atomically */
- 	spin_lock_irqsave(&ndev->tx_q.lock, flags);
-+	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-+		spin_unlock_irqrestore(&ndev->tx_q.lock, flags);
-+		rc = -ENODEV;
-+		goto free_exit;
-+	}
- 
- 	while ((skb_frag = __skb_dequeue(&frags_q)) != NULL)
- 		__skb_queue_tail(&ndev->tx_q, skb_frag);
-@@ -186,7 +191,16 @@ int nci_send_data(struct nci_dev *ndev, __u8 conn_id, struct sk_buff *skb)
- 		/* no need to fragment packet */
- 		nci_push_data_hdr(ndev, conn_id, skb, NCI_PBF_LAST);
- 
--		skb_queue_tail(&ndev->tx_q, skb);
-+		spin_lock_irq(&ndev->tx_q.lock);
-+		if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-+			spin_unlock_irq(&ndev->tx_q.lock);
-+			rc = -ENODEV;
-+			goto free_exit;
-+		}
-+		ndev->cur_conn_id = conn_id;
-+		__skb_queue_tail(&ndev->tx_q, skb);
-+		queue_work(ndev->tx_wq, &ndev->tx_work);
-+		spin_unlock_irq(&ndev->tx_q.lock);
- 	} else {
- 		/* fragment packet and queue the fragments */
- 		rc = nci_queue_tx_data_frags(ndev, conn_id, skb);
-@@ -194,10 +208,14 @@ int nci_send_data(struct nci_dev *ndev, __u8 conn_id, struct sk_buff *skb)
- 			pr_err("failed to fragment tx data packet\n");
- 			goto free_exit;
+ 	while (len) {
+@@ -5662,10 +5668,6 @@ static int e1000_tx_map(struct e1000_ring *tx_ring, struct sk_buff *skb,
  		}
--	}
- 
--	ndev->cur_conn_id = conn_id;
--	queue_work(ndev->tx_wq, &ndev->tx_work);
-+		spin_lock_irq(&ndev->tx_q.lock);
-+		if (!test_bit(NCI_DESTROYING, &ndev->flags)) {
-+			ndev->cur_conn_id = conn_id;
-+			queue_work(ndev->tx_wq, &ndev->tx_work);
-+		}
-+		spin_unlock_irq(&ndev->tx_q.lock);
-+	}
- 
- 	goto exit;
- 
-diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
-index c03e8a0bd..2a6471a6a 100644
---- a/net/nfc/nci/hci.c
-+++ b/net/nfc/nci/hci.c
-@@ -500,8 +500,15 @@ void nci_hci_data_received_cb(void *context,
- 		nci_hci_hcp_message_rx(ndev, pipe, type,
- 				       NCI_STATUS_OK, hcp_skb);
- 	} else {
--		skb_queue_tail(&ndev->hci_dev->msg_rx_queue, hcp_skb);
-+		spin_lock_irq(&ndev->hci_dev->msg_rx_queue.lock);
-+		if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-+			spin_unlock_irq(&ndev->hci_dev->msg_rx_queue.lock);
-+			kfree_skb(hcp_skb);
-+			return;
-+		}
-+		__skb_queue_tail(&ndev->hci_dev->msg_rx_queue, hcp_skb);
- 		schedule_work(&ndev->hci_dev->msg_rx_work);
-+		spin_unlock_irq(&ndev->hci_dev->msg_rx_queue.lock);
- 	}
- }
- 
-diff --git a/net/nfc/nci/ntf.c b/net/nfc/nci/ntf.c
-index f5c9a8ab7..39b19a08d 100644
---- a/net/nfc/nci/ntf.c
-+++ b/net/nfc/nci/ntf.c
-@@ -91,8 +91,11 @@ static int nci_core_conn_credits_ntf_packet(struct nci_dev *ndev,
  	}
  
- 	/* trigger the next tx */
--	if (!skb_queue_empty(&ndev->tx_q))
-+	spin_lock_irq(&ndev->tx_q.lock);
-+	if (!test_bit(NCI_DESTROYING, &ndev->flags) &&
-+	    !skb_queue_empty(&ndev->tx_q))
- 		queue_work(ndev->tx_wq, &ndev->tx_work);
-+	spin_unlock_irq(&ndev->tx_q.lock);
- 
- 	return 0;
- }
-diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
-index 02024c942..d24646290 100644
---- a/net/nfc/nci/rsp.c
-+++ b/net/nfc/nci/rsp.c
-@@ -455,7 +455,10 @@ void nci_rsp_packet(struct nci_dev *ndev, struct sk_buff *skb)
- 	kfree_skb(skb);
- 
- 	/* trigger the next cmd */
-+	spin_lock_irq(&ndev->cmd_q.lock);
- 	atomic_set(&ndev->cmd_cnt, 1);
--	if (!skb_queue_empty(&ndev->cmd_q))
-+	if (!test_bit(NCI_DESTROYING, &ndev->flags) &&
-+	    !skb_queue_empty(&ndev->cmd_q))
- 		queue_work(ndev->cmd_wq, &ndev->cmd_work);
-+	spin_unlock_irq(&ndev->cmd_q.lock);
- }
--- 
-2.53.0
+-	segs = skb_shinfo(skb)->gso_segs ? : 1;
+-	/* multiply data chunks by size of headers */
+-	bytecount = ((segs - 1) * skb_headlen(skb)) + skb->len;
+-
+ 	tx_ring->buffer_info[i].skb = skb;
+ 	tx_ring->buffer_info[i].segs = segs;
+ 	tx_ring->buffer_info[i].bytecount = bytecount;
 
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
