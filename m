@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482089;
-	b=MMEYghzxqQIZwPKWlS7ghjdhUKxYNIDk4KZW4jrSGS4QasyPCix2aFDI4hTrgkF3f+2d
-	 izq/BbOS2IiYPkij0iW5XN8ba7WovxcUqOGRBwyQrMly3ucklGR1QEEctwr1awgg6iADw
-	 6yj1iEQR1Q56uRS+AXpAWPX0Fw1nB0aN8Gbw6jBUQnXt/R1/s5C69+Y5k4LEMUkg2Ka+0
-	 29qsdlsa/3CaqCPTNSspVAuwZiGzdY3SG97neuH4OeakoNFNrw1mR3zdRjzXUvBqVAVME
-	 ksxqeV4GXyJQgOrNTXuXxfPXjWJP7Oy4HsiBMeL7SVPwgXpaMX+5pBW+NBAXJMNOzpQ==
+	t=1798482214;
+	b=UabCzAFyPq70IlI35QMkUJY+Sbxwb5EL+mMedNt6XOEehJmK8EiuFj3+HViJyolj8FHn
+	 2LmHs3Ie2+Hep2Y/4aaRI0OCHgED9TjW0iSi1gOBMlZBN8ONysM9SXluDOLOirDpFnxwX
+	 q56iix9AHxBxB2FpaYnlHJk8CZ3+kF5Vq7/Qm656qdElHjc8UrCU7RvWjh3nhh3G64p+3
+	 ZiGC8TjD2E/NrxxT6XhFQ/EAns0QlArzYhD3Vs3xiawEBFPKMNjTRnzoaURcmCQN0qirM
+	 n+DID/Iyt18DYKYtBZk42XDtBwKa9S0QMs5qwV2R6znsdtbIhLalq71sBN+1dQlohtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482089;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5SmmmXEFNqMIhEH5vpZBmgvyZVq6jlcFxkZTF0hTBn0=;
-	b=Ybs+PNMJfU54C+Sq0iLNlQw/gnZ7fnlVNGXdWUZc2Q6NziJImEe469VOM1AATYeAVcfv
-	 JYdKcW7toJZDlo3c/HuF1B1jqMmtpxDUHAM5n7DDvd2NyWfuBGJP85YTO55l865py7yHJ
-	 hhFUJzRgGWG/OvLZbPHFL1uMLVfa2980XaLpxZqTmBjUL4QGWDfwkt48LR89L5TnRv/4Q
-	 8UaKXy6ygezTWqGGvA/PEhdwSP+jWrolQ15X8VFhAUjA7R3tplJRXJOpyGPr7fEU3M0/N
-	 8Qj7mIkF7/aAiu8raoxnJKoYRkfYXXVI1hVigOfNhvmIh6IV+NNEhjLgj1Q5ugYX6uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482214;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=7WNjLEHhLTw19RVWzWFNJp2Ti3du+ExWdR3DkKsRE8g=;
+	b=lhXbKhvnI0I2NBWnCYNb4essg0n8xtH/HoGPdWtU2ExdALL8w7xQMcbaMMWc44Vsrtcn
+	 Ud0M0VAbjcthZe9BQyJM9dIUhPoPRgt35u52CJNMnGPipbYzps/vtc1e547c95GQw5UFp
+	 u2k9EhJvrOr+T92j5bOlCmX+hto/kKFvHyUPHs3oWID8jYd8ComIQT0/JZbNch7pM6s6t
+	 nUyMLkCQsJ/+kx2lxXPqROP5NQBFCYKU4WiOr2QyrlxxbKKqxznbsJMXq6u0L/jbMDPsG
+	 sjakN/OByrkPQAx99jCGQsX1nbFKoTly7hCSyANab9yWpr4DX6YtAtOeM8V3yT7CGNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6tiZys7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=y8fCUBKu;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735C4606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 18:21:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9DE606A31F;
+	Mon, 28 Dec 2026 18:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9DE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6tiZys7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A2811F000D9;
-	Mon, 28 Dec 2026 18:21:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798482089;
-	bh=5SmmmXEFNqMIhEH5vpZBmgvyZVq6jlcFxkZTF0hTBn0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=S6tiZys77oO4unWt74oGvYlID+CaGhh9QAIGk0HDybXuEEgC5CEXO5uuwlspWFG7r
-	 EieMtrGz7kgGvdoa5KtPt0o5dTIulz8h+OBt8BOFPZGhJg+QBfCQeefOXimJhpQ7OV
-	 l9XCSMxZmzPGU7eO6Q+IoK34WzDd0zyg2vzmSQ2G60M2wX9W68Wwk4RhgVPdH6v3N3
-	 YxmEc7JxQXGbVRVQZtBRaEosO+oV1cpnWxfaPUVBk06Lu4f4IJZ31i1UqUFEc6XLSk
-	 aFPizE67+yATRWjyham/k0nPkCH0lEbEmLXhumLdrrHQFk3BWmtmBtWNxTCcc2tMZy
-	 CIZLez+l19XLA==
-Subject:
- Re: [PATCH net] net/sched: pie, fq_pie: stop the timer before the final reset
-From: netdev-bot+sashiko@kernel.org
-To: omermetekaya0@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, mysuryan@cisco.com, vijaynsu@cisco.com,
- lesliemonis@gmail.com, tahiliani@nitk.edu.in, vsaicharan1998@gmail.com,
- mohitbhasi1998@gmail.com,
- syzbot+35aa3f316d1a1d6b905e@syzkaller.appspotmail.com, netdev@vger.kernel.org
-Date: Mon, 28 Dec 2026 18:21:27 +0000
-Message-ID: <179848208771.179043.10829927428406129110@kernel.org>
-In-Reply-To: <20261224181829.1824527-1-omermetekaya0@gmail.com>
-References: <20261224181829.1824527-1-omermetekaya0@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=y8fCUBKu
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 3C8DE22A45;
+	Mon, 28 Dec 2026 20:23:23 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=7WNjLEHhLTw19RVWzWFNJp2Ti3du+ExWdR3DkKsRE8g=; b=y8fCUBKuxUsk
+	7gaH7YVbLdQD1Q13Ul/Swov27NYAd4Tt9WBxCcF62/a8kzNdlUWdVCHjCPp5A48q
+	1Ck9Qv9+oKAriiWxw/VkUzre6EJWMlN8+v2QMT63YX3IG+yBZtr+eAbR+Rrh4pD1
+	mFK/n0dkqbz4yIbtEssIdDZ5n2zPaC6EPDQ+zCPvtvfpTsAW+0bp4fvXG/9WfpHB
+	IX+0USUQ2OOWpknAGTLX+7go2OMQye+KoZ/luktbGBDm7FlNmYiUv9V7Lvqc5ICB
+	uMKGv/GBL/Gg5gAT80jwnuuFglb8oJpsclBWNf1l9XrVe84roH+cl5KEE1fNuXAd
+	HYeH0RJbTiWdeC8AZGWa9pC4gqeGH1gG+VFgXYFPa2pD7s1UOb109t+jsn/9seVi
+	vOZeGrYNFDhjeN7kI/KqZoLFwMUcneM22uFhmnLj3sXXRt8d5elDsJFlbDzqdE9z
+	H/1HzBQfRutmMROEd02WUmKlV6cHL8HURNJd+D/1OWRwMtNVVwm982sr74Dcbp8T
+	Dl95YtQ2Kd8AqtF6hI4fREnKykRn64RVyCmBlSscH5YookJH3cyPAOeI76OaPfMU
+	J4ayHzWvoX8gqpadOeP/FW89c3lAPxqr20MQI1OUleM/IxYD7Y6AeDayTm79tsE0
+	VBexhkwga/TPr5WH2CSWjOh6c+3ftXg=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Mon, 28 Dec 2026 20:23:23 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id 9BAA26097F;
+	Mon, 28 Dec 2026 20:23:22 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BSINCTr071296;
+	Mon, 28 Dec 2026 20:23:13 +0200
+Date: Mon, 28 Dec 2026 20:23:12 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: James Sawyer <james@jamessawyer.co.uk>
+cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+        linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>
+Subject: Re: [PATCH nf v2] ipvs: use a keyed hash for the LBLC and LBLCR
+ caches
+In-Reply-To: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
+Message-ID: <3f2e9b13-841a-5e91-acad-cfbdf9bcd1ef@ssi.bg>
+References: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,189 +85,351 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 (1) · High: 1 · Medium: 0 · Low: 0 (1)
+	Hello,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Thu, 24 Dec 2026, James Sawyer via B4 Relay wrote:
 
-- [High] The fix is incomplete.
+> From: James Sawyer <james@jamessawyer.co.uk>
+> 
+> ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
+> with hash_32() of the packet's destination address. hash_32() has no
+> key, and an IPv6 address is first folded by XOR-ing its four words, so
+> anyone who can send traffic through a fwmark LBLC/LBLCR service can
+> choose destinations that all land in one of the 1024 buckets. Commit
+> 2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
+> at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
+> them.
+> 
+> A packet for an uncached destination walks its bucket twice: in
+> ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
+> svc->sched_lock. Once the cache is full no entry is added, so the same
+> uncached destinations can be sent again and again.
+> 
+> Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
+> cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
+> this patch for the "patched" rows). The service is fwmark-based with the
+> usual "local 0/0" policy route, the cache is pre-filled with 24576
+> entries, and each figure is the mean ip_vs_*_schedule() time over 2000
+> new destinations:
+> 
+>                    spread over buckets   all in one bucket
+>   LBLC                     4.2 us              970 us
+>   LBLC, patched            5.2 us              5.4 us
+>   LBLCR                    6.1 us             1028 us
+>   LBLCR, patched           6.3 us              6.6 us
+> 
+> Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
+> in softirq.
+> 
+> Hash the whole address with siphash and a random per-table key, as the
+> connection table already does. Compute the bucket once in the schedule
+> function and pass it to the get, new and hash helpers.
+> 
+> The problem was found with an AI coding assistant (Claude, Anthropic)
+> while auditing unkeyed hash tables in the kernel. The assistant also
+> wrote the patch and this changelog and ran the measurements above. I
+> have reviewed all of it.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but sch_sfq
-  has the same unlocked reset versus timer race, with worse consequences.
-- [Low] This problem wasn't introduced by this patch, but the locking
-  comment above qdisc_reset() (net/sched/sch_generic.c:1110) says `Under…
+	Patch looks good to me, thanks!
+
+Acked-by: Julian Anastasov <ja@ssi.bg>
+
+> ---
+> Changes in v2:
+> - Compute the bucket once in the schedule function and pass it to the
+>   get, new and hash helpers (Julian Anastasov).
+> - Hash IPv6 addresses with siphash_4u32() over the four address words
+>   (Eric Biggers).
+> - Disclose AI assistance in the changelog.
+> - The timings in the changelog were measured with v1. v2 changes no
+>   lookup logic and was build-tested only.
+> - Link to v1: https://patch.msgid.link/20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk
+> ---
+>  net/netfilter/ipvs/ip_vs_lblc.c  | 44 ++++++++++++++++++++++++----------------
+>  net/netfilter/ipvs/ip_vs_lblcr.c | 44 ++++++++++++++++++++++++----------------
+>  2 files changed, 52 insertions(+), 36 deletions(-)
+> 
+> diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
+> index e1111c3b2721..4506f927e7de 100644
+> --- a/net/netfilter/ipvs/ip_vs_lblc.c
+> +++ b/net/netfilter/ipvs/ip_vs_lblc.c
+> @@ -42,7 +42,8 @@
+>  #include <linux/kernel.h>
+>  #include <linux/skbuff.h>
+>  #include <linux/jiffies.h>
+> -#include <linux/hash.h>
+> +#include <linux/random.h>
+> +#include <linux/siphash.h>
+>  
+>  /* for sysctl */
+>  #include <linux/fs.h>
+> @@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
+>   */
+>  struct ip_vs_lblc_table {
+>  	struct rcu_head		rcu_head;
+> +	siphash_key_t		hash_key;	/* hash key for bucket */
+>  	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
+>  	struct timer_list       periodic_timer; /* collect stale entries */
+>  	struct ip_vs_service	*svc;		/* pointer back to service */
+> @@ -145,16 +147,19 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
+>   *	Returns hash value for IPVS LBLC entry
+>   */
+>  static inline unsigned int
+> -ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
+> +ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
+> +		   const union nf_inet_addr *addr)
+>  {
+> -	__be32 addr_fold = addr->ip;
+> -
+>  #ifdef CONFIG_IP_VS_IPV6
+>  	if (af == AF_INET6)
+> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
+> -			    addr->ip6[2]^addr->ip6[3];
+> +		return siphash_4u32((__force u32)addr->all[0],
+> +				     (__force u32)addr->all[1],
+> +				     (__force u32)addr->all[2],
+> +				     (__force u32)addr->all[3],
+> +				     &tbl->hash_key) & IP_VS_LBLC_TAB_MASK;
+>  #endif
+> -	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
+> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
+> +	       IP_VS_LBLC_TAB_MASK;
+>  }
+>  
+>  
+> @@ -163,10 +168,9 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
+>   *	returns bool success.
+>   */
+>  static void
+> -ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
+> +ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en,
+> +		unsigned int hash)
+>  {
+> -	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
+> -
+>  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
+>  	atomic_inc(&tbl->entries);
+>  }
+> @@ -174,10 +178,9 @@ ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
+>  
+>  /* Get ip_vs_lblc_entry associated with supplied parameters. */
+>  static inline struct ip_vs_lblc_entry *
+> -ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
+> +ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl, unsigned int hash,
+>  	       const union nf_inet_addr *addr)
+>  {
+> -	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
+>  	struct ip_vs_lblc_entry *en;
+>  
+>  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
+> @@ -193,12 +196,13 @@ ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
+>   * address to a server. Called under spin lock.
+>   */
+>  static inline struct ip_vs_lblc_entry *
+> -ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
+> -	       u16 af, struct ip_vs_dest *dest)
+> +ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, unsigned int hash,
+> +	       const union nf_inet_addr *daddr, u16 af,
+> +	       struct ip_vs_dest *dest)
+>  {
+>  	struct ip_vs_lblc_entry *en;
+>  
+> -	en = ip_vs_lblc_get(af, tbl, daddr);
+> +	en = ip_vs_lblc_get(af, tbl, hash, daddr);
+>  	if (en) {
+>  		if (en->dest == dest)
+>  			return en;
+> @@ -219,7 +223,7 @@ ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
+>  	ip_vs_dest_hold(dest);
+>  	en->dest = dest;
+>  
+> -	ip_vs_lblc_hash(tbl, en);
+> +	ip_vs_lblc_hash(tbl, en, hash);
+>  
+>  	return en;
+>  }
+> @@ -356,6 +360,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
+>  		return -ENOMEM;
+>  
+>  	svc->sched_data = tbl;
+> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
+>  	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
+>  		  "current service\n", sizeof(*tbl));
+>  
+> @@ -487,11 +492,14 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+>  	struct ip_vs_lblc_table *tbl = svc->sched_data;
+>  	struct ip_vs_dest *dest = NULL;
+>  	struct ip_vs_lblc_entry *en;
+> +	unsigned int hash;
+>  
+>  	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
+>  
+> +	hash = ip_vs_lblc_hashkey(tbl, svc->af, &iph->daddr);
+> +
+>  	/* First look in our cache */
+> -	en = ip_vs_lblc_get(svc->af, tbl, &iph->daddr);
+> +	en = ip_vs_lblc_get(svc->af, tbl, hash, &iph->daddr);
+>  	if (en) {
+>  		/* We only hold a read lock, but this is atomic */
+>  		en->lastuse = jiffies;
+> @@ -521,7 +529,7 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+>  	/* If we fail to create a cache entry, we'll just use the valid dest */
+>  	spin_lock_bh(&svc->sched_lock);
+>  	if (!tbl->dead)
+> -		ip_vs_lblc_new(tbl, &iph->daddr, svc->af, dest);
+> +		ip_vs_lblc_new(tbl, hash, &iph->daddr, svc->af, dest);
+>  	spin_unlock_bh(&svc->sched_lock);
+>  
+>  out:
+> diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
+> index dfb5bf83750d..3cdf372c8f21 100644
+> --- a/net/netfilter/ipvs/ip_vs_lblcr.c
+> +++ b/net/netfilter/ipvs/ip_vs_lblcr.c
+> @@ -41,7 +41,8 @@
+>  #include <linux/jiffies.h>
+>  #include <linux/list.h>
+>  #include <linux/slab.h>
+> -#include <linux/hash.h>
+> +#include <linux/random.h>
+> +#include <linux/siphash.h>
+>  
+>  /* for sysctl */
+>  #include <linux/fs.h>
+> @@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
+>   */
+>  struct ip_vs_lblcr_table {
+>  	struct rcu_head		rcu_head;
+> +	siphash_key_t		hash_key;	/* hash key for bucket */
+>  	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
+>  	atomic_t                entries;        /* number of entries */
+>  	int                     max_size;       /* maximum size of entries */
+> @@ -308,16 +310,19 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
+>   *	Returns hash value for IPVS LBLCR entry
+>   */
+>  static inline unsigned int
+> -ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
+> +ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
+> +		    const union nf_inet_addr *addr)
+>  {
+> -	__be32 addr_fold = addr->ip;
+> -
+>  #ifdef CONFIG_IP_VS_IPV6
+>  	if (af == AF_INET6)
+> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
+> -			    addr->ip6[2]^addr->ip6[3];
+> +		return siphash_4u32((__force u32)addr->all[0],
+> +				     (__force u32)addr->all[1],
+> +				     (__force u32)addr->all[2],
+> +				     (__force u32)addr->all[3],
+> +				     &tbl->hash_key) & IP_VS_LBLCR_TAB_MASK;
+>  #endif
+> -	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
+> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
+> +	       IP_VS_LBLCR_TAB_MASK;
+>  }
+>  
+>  
+> @@ -326,10 +331,9 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
+>   *	returns bool success.
+>   */
+>  static void
+> -ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
+> +ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en,
+> +		 unsigned int hash)
+>  {
+> -	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
+> -
+>  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
+>  	atomic_inc(&tbl->entries);
+>  }
+> @@ -337,10 +341,9 @@ ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
+>  
+>  /* Get ip_vs_lblcr_entry associated with supplied parameters. */
+>  static inline struct ip_vs_lblcr_entry *
+> -ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
+> +ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl, unsigned int hash,
+>  		const union nf_inet_addr *addr)
+>  {
+> -	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
+>  	struct ip_vs_lblcr_entry *en;
+>  
+>  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
+> @@ -356,12 +359,13 @@ ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
+>   * IP address to a server. Called under spin lock.
+>   */
+>  static inline struct ip_vs_lblcr_entry *
+> -ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
+> -		u16 af, struct ip_vs_dest *dest)
+> +ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, unsigned int hash,
+> +		const union nf_inet_addr *daddr, u16 af,
+> +		struct ip_vs_dest *dest)
+>  {
+>  	struct ip_vs_lblcr_entry *en;
+>  
+> -	en = ip_vs_lblcr_get(af, tbl, daddr);
+> +	en = ip_vs_lblcr_get(af, tbl, hash, daddr);
+>  	if (!en) {
+>  		if (atomic_read(&tbl->entries) >= tbl->max_size * 3 / 2)
+>  			return NULL;
+> @@ -380,7 +384,7 @@ ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
+>  
+>  		ip_vs_dest_set_insert(&en->set, dest, false);
+>  
+> -		ip_vs_lblcr_hash(tbl, en);
+> +		ip_vs_lblcr_hash(tbl, en, hash);
+>  		return en;
+>  	}
+>  
+> @@ -518,6 +522,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
+>  		return -ENOMEM;
+>  
+>  	svc->sched_data = tbl;
+> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
+>  	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
+>  		  "current service\n", sizeof(*tbl));
+>  
+> @@ -650,11 +655,14 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+>  	struct ip_vs_lblcr_table *tbl = svc->sched_data;
+>  	struct ip_vs_dest *dest;
+>  	struct ip_vs_lblcr_entry *en;
+> +	unsigned int hash;
+>  
+>  	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
+>  
+> +	hash = ip_vs_lblcr_hashkey(tbl, svc->af, &iph->daddr);
+> +
+>  	/* First look in our cache */
+> -	en = ip_vs_lblcr_get(svc->af, tbl, &iph->daddr);
+> +	en = ip_vs_lblcr_get(svc->af, tbl, hash, &iph->daddr);
+>  	if (en) {
+>  		en->lastuse = jiffies;
+>  
+> @@ -705,7 +713,7 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
+>  	/* If we fail to create a cache entry, we'll just use the valid dest */
+>  	spin_lock_bh(&svc->sched_lock);
+>  	if (!tbl->dead)
+> -		ip_vs_lblcr_new(tbl, &iph->daddr, svc->af, dest);
+> +		ip_vs_lblcr_new(tbl, hash, &iph->daddr, svc->af, dest);
+>  	spin_unlock_bh(&svc->sched_lock);
+>  
+>  out:
+> 
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261223-ipvs-lblc-siphash-059070ac322e
+> 
+> Best regards,
+> --  
+> James Sawyer <james@jamessawyer.co.uk>
+
+Regards
 
 --
+Julian Anastasov <ja@ssi.bg>
 
-net/sched: pie, fq_pie: stop the timer before the final reset
-
-This commit shuts down the pie and fq_pie adaptation timers at the start of
-->reset() when the qdisc refcount is zero. The aim is to keep the timer from
-running, and dividing by avg_dq_rate, while the final unlocked reset in
-__qdisc_destroy() clears the same state.
-
-Closes: https://syzkaller.appspot.com/bug?extid=35aa3f316d1a1d6b905e
-
-> diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
-> index 7b588ef6585c0..fcda33fb0044e 100644
-> --- a/net/sched/sch_fq_pie.c
-> +++ b/net/sched/sch_fq_pie.c
-> @@ -545,6 +545,9 @@ static void fq_pie_reset(struct Qdisc *sch)
->  	struct fq_pie_sched_data *q = qdisc_priv(sch);
->  	u32 idx;
->  
-> +	if (!refcount_read(&sch->refcnt))
-> +		timer_shutdown_sync(&q->adapt_timer);
-> +
->  	INIT_LIST_HEAD(&q->new_flows);
->  	INIT_LIST_HEAD(&q->old_flows);
->  	for (idx = 0; idx < q->flows_cnt; idx++) {
-> diff --git a/net/sched/sch_pie.c b/net/sched/sch_pie.c
-> index 4da93eb500901..d2eb85efa3ae5 100644
-> --- a/net/sched/sch_pie.c
-> +++ b/net/sched/sch_pie.c
-> @@ -536,6 +536,9 @@ static void pie_reset(struct Qdisc *sch)
->  {
->  	struct pie_sched_data *q = qdisc_priv(sch);
->  
-> +	if (!refcount_read(&sch->refcnt))
-> +		timer_shutdown_sync(&q->adapt_timer);
-> +
-
-[Severity: High]
-Does this guard in pie_reset(), and the same one in fq_pie_reset(), cover a
-pie or fq_pie qdisc that is a child of a classful qdisc?
-
-When the parent is destroyed, its ->reset() resets the children while the
-parent still holds a reference to each of them. With a root prio:
-
-__qdisc_destroy(prio)
-   qdisc_reset(prio)                 <- no root lock held
-      prio_reset()
-         qdisc_reset(q->queues[prio])
-            pie_reset()              <- child refcnt is still 1
-   ops->destroy(prio)
-      prio_destroy()
-         qdisc_put(q->queues[prio])  <- child refcnt drops to 0 here
-
-In the first pie_reset() call the refcount is non-zero, so
-timer_shutdown_sync() is skipped and pie_vars_reset() runs with the timer
-still armed. The shutdown only happens on the second reset, from the
-qdisc_put() in prio_destroy().
-
-pie_timer() takes qdisc_lock(qdisc_root_sleeping(sch)), which the destroy
-path does not hold. Can avg_dq_rate then be cleared between the check and the
-divide in pie_calculate_probability()?
-
-net/sched/sch_pie.c:pie_calculate_probability() {
-    ...
-		if (vars->avg_dq_rate > 0)
-			qdelay = (backlog << PIE_SCALE) / vars->avg_dq_rate;
-    ...
-}
-
-These are plain reads, so nothing prevents the compiler from loading
-avg_dq_rate twice.
-
-The triggering case would be a root prio or tbf with a pie or fq_pie child
-that has dq_rate_estimator enabled and a non-zero avg_dq_rate, followed by
-"tc qdisc del dev X root" or a root replace.
-
-qdisc_graft() calls dev_deactivate(dev, false) on that path, so no earlier
-locked reset clears avg_dq_rate. Other parents that call qdisc_reset() on
-their children include htb, hfsc, drr, qfq, ets, multiq, red, sfb, netem, cbs
-and taprio.
-
-Could the fix avoid depending on the child's own refcount?
-
-An unconditional timer_shutdown_sync() in ->reset() would not work, because
-dev_reset_queue() and the qdisc_purge_queue() callers invoke ->reset() under
-the lock the timer takes.
-
-Holding the lock used by the timer around the destroy-time qdisc_reset()
-would cover the whole tree. It would deadlock with the timer_shutdown_sync()
-added here, though, so it would have to replace this change rather than
-extend it.
-
-[Severity: Critical]
-This is a pre-existing issue and was not introduced by this patch, but does
-sfq_reset() in net/sched/sch_sfq.c have the same unlocked reset versus timer
-race?
-
-__qdisc_destroy() calls sfq_reset() without the root lock, and perturb_timer
-is only stopped later in sfq_destroy():
-
-net/sched/sch_sfq.c:sfq_reset() {
-    ...
-	while ((skb = sfq_dequeue(sch)) != NULL)
-		rtnl_kfree_skbs(skb, skb);
-}
-
-If sfq_perturbation() fires during that loop, it calls sfq_rehash(), which
-dequeues and requeues every skb on the same slot lists. The lock it takes is
-not held by the destroy path.
-
-Can this sequence corrupt the slot lists?
-
-CPU0                                 CPU1
-sfq_reset()
-  sfq_dequeue()
-    selects a slot from q->tail
-                                     sfq_perturbation()
-                                       sfq_rehash()
-                                         empties that slot
-    slot_dequeue_head(slot)
-      returns slot->skblist_next,
-      which now points to the slot
-  rtnl_kfree_skbs(skb, skb)
-
-slot_dequeue_head() has no empty-slot check, so the slot itself would be
-queued for freeing as an skb. sfq_destroy() then frees q->slots before the
-deferred free runs.
-
-In another interleaving, both CPUs could dequeue the same skb, with CPU0
-queueing it for freeing while CPU1 links it back into a slot.
-
-The triggering case would be an sfq qdisc with a non-zero perturb period, no
-filter attached and packets still queued, destroyed by deleting or replacing
-the root qdisc.
-
-Packets can still be queued at that point because qdisc_graft() calls
-dev_deactivate(dev, false), which has skipped the queue reset since commit
-47e8dbb6e763 ("net/sched: do not reset queues in graft operations").
-
-Would a fix at the __qdisc_destroy() level cover sfq as well?
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but should the locking comment
-above qdisc_reset() in net/sched/sch_generic.c be updated?
-
-/* Under qdisc_lock(qdisc) and BH! */
-
-void qdisc_reset(struct Qdisc *qdisc)
-
-__qdisc_destroy() calls qdisc_reset() without that lock, and the new
-timer_shutdown_sync() calls in pie_reset() and fq_pie_reset() now depend on
-the lock not being held when refcnt is 0.
-
-If a future caller followed the comment and held the lock for a final reset,
-could timer_shutdown_sync() wait for pie_timer() or fq_pie_timer() while that
-handler waits for the same lock?
-
-No caller in the current tree appears to do this. Could the comment describe
-the unlocked destroy-time call?
-
->  	qdisc_reset_queue(sch);
->  	pie_vars_reset(&q->vars);
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224181829.1824527-1-omermetekaya0%40gmail.com
