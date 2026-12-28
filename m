@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495345;
-	b=e755bqj1crYzb09po0gr2v8poD0xxijipNt1G6M+k6HCsYqb6/XB+p159wEQKSWts10i
-	 1ztPgi6ivFCyAWZyYy2TLoHA2LzBMGLojmewmr67QL+Wtj3UmYUB1N6PNyLtu1zzonTtp
-	 7RG/THP0G1L5HiFRtLzwnEh/et/CwdyFpDF3jvC3smYsUJj3ojQk8z+8BoDFxqj7uZNqs
-	 lAbiT+2aNJPqZS68k6n+FiRI8PAL6KXc8150Uw7G3381XM3VOKKp9LY+/1k+4egDhnmHK
-	 sSk/68AaBXErRpUVdMF+MP3zTyHCBuJcCPnoaG31ouTQ5fovC9u6ETXjsMmm521m9CA==
+	t=1798495857;
+	b=JV0RvfL85gsKpQg8+lDDUM2BMsMr3mQw3YO3dIomFFUGYZ12ttFfyHs2xlcM+KNeNaMU
+	 cB0W4Kwnrjsz8CChaujM2g7ocJQO2tg3WqDaEVY5WUgzN+reGU4ROR+5ifzTLlp2rlQpn
+	 mzBcwnVmtD+rFL7EZOTqWYL12bopouhGjTUm8JMCRcqxgvs3lfNfZq9E/ZwSu42CUpcBN
+	 oTTG6zQP0OrVAFBinmjnhoJnLB9VdoDDsChM9+ML5HjJX/+C3kosoSBd375dwX9SW9yxC
+	 DDy63gKLrLeA2pNkk04fLdC3aj7KWmYshy68TnKzUQ4wJoCI8s29nACh9ZJ4UnbJRzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495857;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=o0ZyYfA+IER+H2KwEIUib3zlUXKBN3w5V3NSg/WlbRQ=;
-	b=JU2pbFQph3u2U5BkOlOJjvTH+UnC8CGAM2/+uM/LzKNNEP+Q40qfHQ02O1DF+bMsSjX7
-	 N5/LoBAUamw0a0Y886chxJCT8INF4K8PDtL1w6nk5CZnuGPlahGw4QtKh0FVw6hAugDwd
-	 XHfNVordMQKfOxP5uOZBVkdRFntr+TSqogC68MbVi2JA1IcuLI2V0JDN/vu6jFV+5XuMV
-	 p6gWDzmq3cLHf2oMEt7Th57gR0rcnPS8d/ZvUp6ECsSdpFhgoQPZBrS2p6UJWAgxGJCLt
-	 UclSZ4+1afco/ynE9tqN55KVx3r8jvJPUqhw+yZG2Rv+sFkJhAn3i1vg+i2XAbLiGyA==
+	bh=0SpJjFJf2QsE0itPcFf56+FIBDcO/1Z38SOZFHRTY+I=;
+	b=DWaHcSO/AILliticltYphxGhvDbrvOV+HaK718znKoG7SPhhn7wH8NIi833MOfgtG3RQ
+	 tv2Gv1OOf+fHOHzLH2r51X0D7zq6OqTSX5DytlINmBdy6VQ3ZLLjz48A8rebu41619PuQ
+	 y0nUldOzWYjLRkNtHEtjfiRUtAUCHCWXOhBBBsQrvshpizhKxKHQWfinAqqLbwkxyzGBQ
+	 NA17LcmF81uMjshluz+MgcAphGvxX/WaIy+ODE0yl6nEKsoEu0LWfMQ9yNU0KXFaDeyoL
+	 EiIqVgIzOQ7DkDbld0qbA+ZNscN5+g8XZ/QAWO7cWalOMDB9+wSyFQ1W0ifw9MAMfVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADNk5PIo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Fg0Xkw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FB6606A31F;
-	Mon, 28 Dec 2026 22:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634BF606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 22:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADNk5PIo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A31E1F000DA;
-	Mon, 28 Dec 2026 22:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Fg0Xkw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7C2A1F000D9;
+	Mon, 28 Dec 2026 22:10:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798495345;
-	bh=o0ZyYfA+IER+H2KwEIUib3zlUXKBN3w5V3NSg/WlbRQ=;
+	s=k20260515; t=1798495857;
+	bh=0SpJjFJf2QsE0itPcFf56+FIBDcO/1Z38SOZFHRTY+I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ADNk5PIoD+SVtjycX9eeDhnFVHeCScI/moOtoJf3Q8fUMXIXS4IpB8cqUJKTE6GO2
-	 iR6Eg/IvyKSCL49mJiJLCRxtXV0NEULefh8JSvFcweQ6KtzO2goyKrRF0vH7D6Fpkf
-	 rq3UnYWN3taHxt5c4msUfif+YRQ/Lo1Dwr6gP7b/TPjEuagC2E4tKqPI5a8sazjt0L
-	 3WkBAa4zKAPQ499NUNNoYYU3G0LGthwEAcOnZ1rP50HgWPE1bX/oMV1n2sYXGyA3b2
-	 6vZUvWd3BzOKqa66djvCtpNthAwtTjicwU9A9+SbO4BYzlCFZY59qoRshc9E6Mn0+J
-	 YOBuNoGNmHNrA==
-Date: Mon, 28 Dec 2026 14:02:24 -0800
+	b=N6Fg0XkwbwuLqFNT2041iNnbwYxk32cel/rlNw6K6yXtS5x5eec2NMzACPOIjAWzc
+	 ZRho5EvuYWW3xQkFZpF1cqqdy5EJCMYxQ5rkL4vHI1jK0JS+6474B65ts7szgQWgjN
+	 +HLjdrNprHS01IqLnpgJj1ABSxkt694PG6mB3LMY11vzMPcE/XHY8awaupiCNwKkMW
+	 MFuYulLylM/MBbFsnCAT9ZWULaNq24x6rRgTmbxOws65RyvIG4FaGwGxuUfsaUHrkc
+	 wRMEOsjBCsIfu5cCSLzZeM8kaYvDs3dNWGC2tzROyIvxJZnGxBgwumn69IotCg7j3d
+	 6DhAZKyYtoUDg==
+Date: Mon, 28 Dec 2026 14:10:55 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Zhefu Peng <ilskdw@gmail.com>
-Cc: wangliang.w@bytedance.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, kuniyu@google.com,
- mschiffer@universe-factory.net, nicolas.dichtel@6wind.com,
- willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
- idosch@nvidia.com
-Subject: Re: [PATCH net] selftests: net: expand VXLAN snoop migration
- coverage
-Message-ID: <20261228140224.7649fe99@kernel.org>
-In-Reply-To: <20261224100221.57222-1-ilskdw@gmail.com>
-References: <20261224091848.37556-1-wangliang.w@bytedance.com>
-	<20261224092049.38758-1-wangliang.w@bytedance.com>
-	<20261224100221.57222-1-ilskdw@gmail.com>
+To: Carlos Bienvenido =?UTF-8?B?R2FyY8OtYSBEw61heg==?= <cbgarcia@suvoz.es>
+Cc: netdev@vger.kernel.org, rmody@marvell.com, GR-Linux-NIC-Dev@marvell.com
+Subject: Re: [REPORT] bnx2: BCM5709 hardware TSO causes heavy TX loss on 7.0
+ kernel, OK on 6.8
+Message-ID: <20261228141055.6f784cb7@kernel.org>
+In-Reply-To: <CAE4qBq0=XaGQVEyVHx1Yr0pMfSATa6UFoUpUnpH3sqJxhzSpYw@mail.gmail.com>
+References: <CAE4qBq0=XaGQVEyVHx1Yr0pMfSATa6UFoUpUnpH3sqJxhzSpYw@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,14 +58,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 24 Dec 2026 18:02:21 +0800 Zhefu Peng wrote:
-> If v9 needs another version, I will add your patch to the series as
-> patch 3, with you as the author. If v9 is applied as it is, please
-> resend yours after that, since it does not apply to net before.
+On Sun, 27 Dec 2026 12:01:46 +0100 Carlos Bienvenido Garc=C3=ADa D=C3=ADaz =
+wrote:
+> Hi,
+>=20
+> (Resend as plain text. The first copy was rejected by netdev for
+> containing an HTML part. Apologies to the maintainers for the
+> duplicate.)
+>=20
+> On a 7.0-based kernel, hardware TSO on a BCM5709 (bnx2) almost
+> stops bulk TCP transmit. The same machine works fine on 6.8. The
+> receive path is not affected. Turning off TSO alone (GSO still on)
+> fixes it.
+>=20
+> Note: this is the Proxmox VE kernel 7.0.14-36-pve (Ubuntu-based),
+> not a mainline build. I have not tested mainline yet, and can do so
+> if that helps.
 
-Why do you say "if v9 needs another version".
-You have sent pw-bot: cr, yourself, marking this as not really
-to be applied. v9 is not going to be applied (or reviewed any further).
+Yes, please. It's unlikely to be a driver change, the driver hasn't
+changed much. The core OTOH had quite a lot of changes so let's confirm
+the problem is still there upstream before we dig in.
