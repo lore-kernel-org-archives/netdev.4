@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449191;
-	b=tTAL6pmc+SrJKV2MgsagpCpwBACXczPzP20S8jVFXJkO++gynuyCHWjCEw/SL8OvXjLl
-	 2GIv181N0qmRKj/jD9Oa6FTBE7RHfEoc0hgVnAYC/Iljr4bLeQEeOcZJmiTyWvy05ubwm
-	 no1PobtiKiHolcEkr9z8A1iS8fLlNGNBWkit+7Kq69W/X1G37YVM3FbCCFx1FEb1xirPY
-	 D6vQc3SwHYRELUbBK884HaMGOYIAGB4NHOXmypihXyYXMDkQFcuBQ6goLB9aFqTul/bnE
-	 btaj3jG9kOwT/lF76L2PGfvH2JAtPw2YXaTiz7WpAWfptfmsIdpWf5+NzoXEfSUgNJw==
+	t=1798449345;
+	b=f2/jp6VJLsaJmjYbz960QpScZ1cgbHWXZ6vVfCXZ0FK4E0XujddQ8NCym/iO+ERHtGBK
+	 klyK6CC0NS+5F4dZhxEmwCwAH64xGz8NF4iKtc0RDsPKuppYCyTdltV2uPCERSrTreHIw
+	 bPGRNOijEaWITBnuEgGoOWxAAP5JlZRhmxGwqXuXks8bSZR0p/jY4+f3XlUMZW7SiciQ3
+	 8bJOs3hwExME0WCSWXzItl5rB5KMwcCPeusI5d9NyDpCsa7nOXR1pxkf1AexVtbjnvYwl
+	 pqrtWfJs3Gc0tcWYdsDSugmHw7x7etO0PZgoUPfP//TQmH7Gf+FkeVvkQ06K9+ZWwbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449191;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=I0ZHEbE8ESCFRv3gw7dh+6XhDVfQLdyKCRH2txWTT8c=;
-	b=3EThjPDLh9h39aB3QurUrHL8F3GsNwYmwz2WttxoGXdUBOSGAbIEmX8rBo/SozWh9HlY
-	 NgQYPin15WerQ6sOODXbzzoTPlrq0RjnEyju2qvdroIe38BVE/w1L/HZmg11kIFkiE3J0
-	 q26ndzSC30FVvUSRKhCrukRmKXM8qVgaNNUJsic/BHeX8VAnd9zIS1y+r2JX5TBYXwbQS
-	 LyVQoXREG88/QwAIJ/Mj9wwNhWbBt5iUY2jHrG4GRbLObyWJYHxFzBYwuRRIFosePFBT5
-	 VB5Riy3W0qVE2RsyidTbdLiqRPNIezXjC6i192NNGUh6SzgQiCJz5/Y4vxJD7iu7tLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449345;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=frltKFUfQLNU1ZOEEIdOoWceOFNgWZlIsLS6V3jVG6c=;
+	b=LDqmddROJpU/3cpFocGjAncf1d2MrgT6+McLkn7z4BDi0DfEoUWUwX0FoxZJNB71t4QL
+	 5a5Ng4MS1/v+ROfAtAb4iwckX9vIjsFcvElZLI82b6HfZo2kaFh1HyL3L+prCtR2etHQc
+	 yi+dyDhmePq2xhboVuPmwjyE7fGUdMTtGKSBb5gcp8dv/jYiTa7iSeBYKP2uGmfJvGF3t
+	 TgtVQq3NlfgGLr60H+/nBWjt9Yyblw4/ANodnusKwgF7KZbex5nDnQ+5xT6vz+IQwaGdA
+	 wICFLu6Gb2wQP56vOFO/SpVvYPkSGFrrovLso6BNn5FH4nfOVX46vzq6Sx2daL0Y4XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=zju.edu.cn;
-	spf=pass smtp.mailfrom=zju.edu.cn;
-	dkim=pass header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=gw2610 header.b=WTvNHqGE;
-	dkim=pass header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=cm2610 header.b=WiOQdDfv;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B125606A31F;
-	Mon, 28 Dec 2026 09:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B125606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=zju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zju.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDpRDFoJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91649606A31F;
+	Mon, 28 Dec 2026 09:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=gw2610 header.b=WTvNHqGE;
-	dkim=pass (2048-bit key, unprotected) header.d=zju.edu.cn header.i=@zju.edu.cn header.a=rsa-sha256 header.s=cm2610 header.b=WiOQdDfv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=zju.edu.cn; s=gw2610; h=Received:DKIM-Signature:Received:From:
-	To:Cc:Subject:Date:Message-ID:MIME-Version:
-	Content-Transfer-Encoding; bh=I0ZHEbE8ESCFRv3gw7dh+6XhDVfQLdyKCR
-	H2txWTT8c=; b=WTvNHqGEkUiTItQcvXN3/bFUgh/X1vw+RJY1SVdLz2ummHjTzH
-	Fcx5l0E91Kl+Mh75IcgEmbOeQdM05sQgj7OSsxd+nQrGLf0PVzdXGqIh0lEV2acX
-	HRdYnxRjw4jpkerpNXDn+ay82nJg7HLil7rL7vhtt4GJ6L8KjxV1l/djo=
-Received: from zju.edu.cn (unknown [10.98.66.117])
-	by mtasvr (Coremail) with SMTP id _____wCXQz0WKDJrWUaRAg--.61S3;
-	Mon, 28 Dec 2026 17:12:55 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=zju.edu.cn; s=cm2610; h=From:To:Subject:Date:Message-ID; bh=I0
-	ZHEbE8ESCFRv3gw7dh+6XhDVfQLdyKCRH2txWTT8c=; b=WiOQdDfvNWvkYcKp81
-	kuHbOQQJfGVV2Ce1dQxOFcn6mwL4rX+3q6DonCVECaRP+7sHzVOsMgVqgg+3+346
-	sfZ1m9FQIskUWJuMl7jUSxacMsc1OkNzf1C6toEptQD3O3JwmlkhJkERFxDmMX4a
-	3fx2AOju7tKoeI9+dsRxLg6wepOTU4tyCgHpEkqcj3mz1rNNDpWD2wl9CDuTZGs3
-	9Ooyp5/eICdmKA3e+xPAa8ovTxCfdTWwAzphsSn10H1NvLMJ1JpRcc37ygzzfGdg
-	V9Yy2LQfEOjpm3xS0p8JH9xxJOFB3mcbmnJj3A5NExfzVubYRYvwzkaZTaIEW3iM
-	ChUQ==
-Received: from ubuntu (unknown [10.98.66.117])
-	by mail-app3 (Coremail) with UTF8SMTPA id zS_KCgCXN6IUKDJr6N0kAg--.56757S2;
-	Mon, 28 Dec 2026 17:12:53 +0800 (CST)
-From: Fan Wu <fanwu01@zju.edu.cn>
-To: netdev@vger.kernel.org
-Cc: kys@microsoft.com,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	longli@microsoft.com,
-	ernis@linux.microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	songl@zju.edu.cn,
-	Fan Wu <fanwu01@zju.edu.cn>
-Subject: [PATCH net v6] net: mana: fix reset work race with device removal
-Date: Mon, 28 Dec 2026 09:12:31 +0000
-Message-ID: <20261228091231.186408-1-fanwu01@zju.edu.cn>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDpRDFoJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846671F000D9;
+	Mon, 28 Dec 2026 09:15:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798449345;
+	bh=frltKFUfQLNU1ZOEEIdOoWceOFNgWZlIsLS6V3jVG6c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mDpRDFoJPYngdkdi/2EXFlBzQM8zP+RzVegpydiY3mNv42zx/TUJjuEprgmvVG9/U
+	 dsCMRTZnKXgPravRkTmWpln34l+dnnHE6x6T+CP72tJleWjQXtjvCAseeySSr4zvdu
+	 PPajRyFZwMwdENXLAM7aVZccTPX8oi+65pLywuhWWF4Pao4M6ujF2hoSU4BrzWlTtw
+	 +gGd1cGQqrH9BEIr54yE0lSBK1TdnF1TUoTxCYfUmfGgaAE7D6oFkTpVZiBygFwh2b
+	 MP8rnX6TxwI1ghzlECm5xCMyRLp9xfSiOg+67B5iIbFkHLzW0hYz8Er5/+xrNTw26C
+	 g+gUwMtdiUKow==
+Subject:
+ Re: [PATCH net v2] libie: clear FW log state on init failure and deinit
+From: netdev-bot+sashiko@kernel.org
+To: junlin_0118@163.com
+Cc: aleksander.lobakin@intel.com, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 09:15:44 +0000
+Message-ID: <179844934408.179043.6308138078126940335@kernel.org>
+In-Reply-To: <20261224090543.230473-1-junlin_0118@163.com>
+References: <20261224090543.230473-1-junlin_0118@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,882 +65,374 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:zS_KCgCXN6IUKDJr6N0kAg--.56757S2
-X-CM-SenderInfo: qrstjiaswqq6lmxovvfxof0/
-X-CM-DELIVERINFO: =?B?n4yFKwXKKxbFmtjJiESix3B1w3vZ3A9ovKVTomAyoQazvoRs/NHSP8GI2EvgeEEW7R
-	sfnbfYAegEspJ+qccDMUwRutszkDrAFGPw+scUK2PgIVhSVIK2+i7Od2JpLpG6+pwmTyxs
-	Mh4eFnJAYDyB6DTb6Cyp9E6mavGmQbzmcFsnzP86
-X-Coremail-Antispam: 1Uk129KBj9fXoWfWrykJryftF15CF18CryUArc_yoW5Xw1fAo
-	WfXrsxXw48J34UC3yxtry8JFW3XFWv9asYgF1F9FsrZF1kX3WY934UGw13A3WrWr1Fk342
-	v34fXwn7uFWDtrnrl-sFpf9Il3svdjkaLaAFLSUrUUUUUb8apTn2vfkv8UJUUUU8wcxFpf
-	9Il3svdxBIdaVrn0xqx4xG64xvF2IEw4CE5I8CrVC2j2Jv73VFW2AGmfu7bjvjm3AaLaJ3
-	UjIYCTnIWjp_UUUOj7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI
-	8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl84x0c7CEw4AK67xG
-	Y2AK021l84ACjcxK6xIIjxv20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14
-	v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAF
-	wI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjx
-	CEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAF
-	wI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0x
-	vY0x0EwIxGrwACjcxG0xvY0x0EwIxGrVCF72vEw4AK0wACI402YVCY1x02628vn2kIc2xK
-	xwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r
-	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij
-	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr
-	0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
-	0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jbo7NUUUUU=
 
-Reset work can outlive the GDMA context when a MANA device is removed.
-Ejecting an Azure MANA Direct device during reset also lets remove and
-reset tear down the same hardware channel. This caused a NULL pointer
-dereference in mana_gd_destroy_queue().
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Hold a reference to the context for each queued reset. Block new service
-work and drain the active reset before tearing down the device.
+Critical: 0 · High: 2 (4) · Medium: 1 · Low: 1 (3)
 
-If recovery needs a PCI rescan, check the binding and call kill_device()
-under the device lock. Detach before taking the rescan lock because
-SR-IOV teardown can take that lock. If VFs are active, resume removal
-when they are disabled. Limit FPGA recovery to the affected function.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: fbe346ce9d62 ("net: mana: Handle Reset Request from MANA NIC")
-Cc: stable@vger.kernel.org
-Assisted-by: Codex:gpt-6.2
-Co-developed-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
----
-Changes in v6:
-- Hold a GDMA context reference across service work and drain it on teardown.
-- Recheck the PCI binding before removal, including after probe failure.
-- Resume deferred PCI removal when VFs are disabled.
-- Handle resets received during probe on PCI and CDX.
+- [High] The fix is incomplete for the 'deinit -> failed re-init ->
+  deinit' sequence that the commit message claims to close.
+- [High] The new NULL/size check in libie_get_fwlog_data() does not make
+  the event path safe against teardown.
+- [Medium] The new guard in libie_get_fwlog_data() treats a non-NULL
+  ring.rings and a non-zero ring.size as 'initialized', but…
+- [Low] The struct comment and kernel-doc still describe fwlog->supported
+  as a cached hardware/firmware capability.
 
-Link: https://lore.kernel.org/netdev/20260927105243.592348-1-fanwu01@zju.edu.cn/
- .../net/ethernet/microsoft/mana/gdma_cdx.c    |  18 +-
- .../net/ethernet/microsoft/mana/gdma_main.c   |  92 ++++-
- .../net/ethernet/microsoft/mana/gdma_pci.c    | 362 +++++++++++++++---
- drivers/net/ethernet/microsoft/mana/mana_en.c |  20 +-
- include/net/mana/gdma.h                       |  47 ++-
- 5 files changed, 450 insertions(+), 89 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but ixgbe_remove()
+  calls ixgbe_fwlog_deinit() before ixgbe_dbg_adapter_exit() removes the…
+- [High] This problem wasn't introduced by this patch, but
+  libie_get_fwlog_data() clears a ring slot with memset(log->data, 0,…
+- [High] This problem wasn't introduced by this patch, but
+  libie_get_fwlog_data() copies 'len' bytes into a 4096-byte ring slot…
+- [High] This problem wasn't introduced by this patch, but no lock
+  serialises the fwlog ring between the debugfs handlers and the event…
+- [Low] This problem wasn't introduced by this patch, but fwlog.h tells
+  callers to set LIBIE_FWLOG_OPTION_REGISTER_ON_INIT before…
+- [Low] This problem wasn't introduced by this patch, but the kernel-doc
+  of libie_get_fwlog_data() describes 'len' as the length of the event…
+- [Low] This problem wasn't introduced by this patch, but
+  libie_get_fwlog_data() advances tail before calling…
 
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-index 0d01e3d2f..e6e29697a 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-@@ -221,6 +221,10 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_dev)
- 
- 	mutex_init(&gc->eq_test_event_mutex);
- 	mutex_init(&gc->gic_mutex);
-+	kref_init(&gc->kref);
-+	spin_lock_init(&gc->serv_lock);
-+	init_waitqueue_head(&gc->serv_waitq);
-+	gc->serv_state = MANA_SERV_PROBING;
- 	dev_set_drvdata(&cdx_dev->dev, gc);
- 	gc->bar0_pa = cdx_resource_start(cdx_dev, 0);
- 	gc->bar0_size = cdx_resource_len(cdx_dev, 0);
-@@ -259,10 +263,14 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_dev)
- 	if (err)
- 		goto remove_mana;
- 
--	/* If a hardware reset event arrived over HWC during probe, roll back:
--	 * the device state the rest of probe observed is no longer valid.
-+	/* If a hardware reset event arrived over HWC during probe, roll
-+	 * back: the device state the rest of probe observed is no longer
-+	 * valid.  The probe tail publishes the admission outcome (or the
-+	 * terminal rollback state) in the same serv_lock section that
-+	 * read the latch.  This bus provides no service path, so a
-+	 * latched event here only forces the rollback.
- 	 */
--	if (test_and_set_bit(GC_PROBE_SUCCEEDED, &gc->flags)) {
-+	if (mana_service_probe_complete(gc)) {
- 		err = -EPROTO;
- 		goto remove_rdma;
- 	}
-@@ -279,7 +287,7 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_dev)
- 	iounmap(bar0_va);
- free_gc:
- 	dev_set_drvdata(&cdx_dev->dev, NULL);
--	vfree(gc);
-+	mana_service_put(gc);
- clear_master:
- 	cdx_clear_master(cdx_dev);
- 	return err;
-@@ -298,7 +306,7 @@ static int mana_cdx_gd_remove(struct cdx_device *cdx_dev)
- 	iounmap(gc->bar0_va);
- 
- 	dev_set_drvdata(&cdx_dev->dev, NULL);
--	vfree(gc);
-+	mana_service_put(gc);
- 	return 0;
- }
- 
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-index 0e352d63d..56a63c914 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-@@ -676,6 +676,85 @@ int mana_schedule_serv_work(struct gdma_context *gc, enum gdma_eqe_type type)
- 
- 	return gc->bus_ops->schedule_serv_work(gc, type);
- }
-+EXPORT_SYMBOL_NS(mana_schedule_serv_work, "NET_MANA");
-+
-+static void mana_gd_release_gc(struct kref *kref)
-+{
-+	vfree(container_of(kref, struct gdma_context, kref));
-+}
-+
-+/*
-+ * mana_service_put - drop a gc service reference.  Only the teardown
-+ * owner (after drvdata is NULL) and the worker's epilogue (as its last
-+ * gc access) may drop the final reference.
-+ */
-+void mana_service_put(struct gdma_context *gc)
-+{
-+	kref_put(&gc->kref, mana_gd_release_gc);
-+}
-+EXPORT_SYMBOL_NS(mana_service_put, "NET_MANA");
-+
-+/*
-+ * mana_service_probe_complete - publish the probe's admission outcome
-+ * from the transport probe tail: LIVE, or the terminal DEAD when an
-+ * EQE latched PROBE_LATCHED, in the same serv_lock section that read
-+ * the latch.  Returns true when the probe must roll back.
-+ */
-+bool mana_service_probe_complete(struct gdma_context *gc)
-+{
-+	unsigned long flags;
-+	bool rollback;
-+
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	rollback = gc->serv_state == MANA_SERV_PROBE_LATCHED;
-+	gc->serv_state = rollback ? MANA_SERV_DEAD : MANA_SERV_LIVE;
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+
-+	return rollback;
-+}
-+EXPORT_SYMBOL_NS(mana_service_probe_complete, "NET_MANA");
-+
-+/*
-+ * mana_service_active - true while driver-level recovery actions must
-+ * hold off: a cycle is in flight, owns its PCI tail, or the gc is not
-+ * fully probed and living.
-+ */
-+bool mana_service_active(struct gdma_context *gc)
-+{
-+	unsigned long flags;
-+	bool active;
-+
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	active = gc->serv_state != MANA_SERV_LIVE || gc->serv_in_flight ||
-+		 gc->serv_pci_owner != MANA_SERV_PCI_NONE;
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+
-+	return active;
-+}
-+
-+/* An event during probe latches PROBE_LATCHED; the probe tail
-+ * decides its fate in the same lock section.
-+ */
-+static void mana_service_eqe_event(struct gdma_context *gc,
-+				   enum gdma_eqe_type type)
-+{
-+	unsigned long flags;
-+	bool latched = false;
-+
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	if (gc->serv_state == MANA_SERV_PROBING) {
-+		gc->serv_state = MANA_SERV_PROBE_LATCHED;
-+		latched = true;
-+	}
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+
-+	if (latched) {
-+		dev_info(gc->dev, "Service is to be processed in probe\n");
-+		return;
-+	}
-+
-+	mana_schedule_serv_work(gc, type);
-+}
- 
- /* The servicing workqueue is owned by the GDMA core because the queueing
-  * sites live here and in mana_en.c, which every transport shares. Each bus
-@@ -843,18 +922,7 @@ static void mana_gd_process_eqe(struct gdma_queue *eq)
- 	case GDMA_EQE_HWC_FPGA_RECONFIG:
- 	case GDMA_EQE_HWC_RESET_REQUEST:
- 		dev_info(gc->dev, "Recv MANA service type:%d\n", type);
--
--		if (!test_and_set_bit(GC_PROBE_SUCCEEDED, &gc->flags)) {
--			/*
--			 * Device is in probe and we received a hardware reset
--			 * event, the probe function will detect that the flag
--			 * has changed and perform service procedure.
--			 */
--			dev_info(gc->dev,
--				 "Service is to be processed in probe\n");
--			break;
--		}
--		mana_schedule_serv_work(gc, type);
-+		mana_service_eqe_event(gc, type);
- 		break;
- 
- 	default:
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-index d74293e8b..bf5ff1c80 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-@@ -33,69 +33,145 @@ static struct mana_dev_recovery_work {
- 
- static int mana_gd_suspend(struct pci_dev *pdev, pm_message_t state);
- static int mana_gd_resume(struct pci_dev *pdev);
-+static struct pci_driver mana_driver;
- 
- #define MANA_SERVICE_PERIOD 10
- 
--static void mana_serv_rescan(struct pci_dev *pdev)
-+/* Retire a non-removing exit.  Wake under the lock: the waitqueue head
-+ * lives in gc.
-+ */
-+static void mana_service_cycle_gc_done(struct gdma_context *gc)
- {
--	struct pci_bus *parent;
-+	unsigned long flags;
- 
--	pci_lock_rescan_remove();
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	gc->serv_in_flight = false;
-+	wake_up(&gc->serv_waitq);
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+}
- 
--	parent = pdev->bus;
--	if (!parent) {
--		dev_err(&pdev->dev, "MANA service: no parent bus\n");
--		goto out;
--	}
-+/* Close admission and drain an in-flight cycle.  A SERVICE claim is
-+ * kept only when this task is the executing cycle (gc->serv_worker);
-+ * any other task is an external teardown and revokes it.
-+ */
-+static void mana_service_quiesce(struct gdma_context *gc)
-+{
-+	unsigned long flags;
- 
--	pci_stop_and_remove_bus_device(pdev);
--	pci_rescan_bus(parent);
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	gc->serv_state = MANA_SERV_DEAD;
- 
--out:
--	pci_unlock_rescan_remove();
--}
-+	if (gc->serv_pci_owner != MANA_SERV_PCI_SERVICE ||
-+	    current != gc->serv_worker)
-+		WRITE_ONCE(gc->serv_pci_owner, MANA_SERV_PCI_ABORTED);
- 
--static void mana_serv_fpga(struct pci_dev *pdev)
--{
--	struct pci_bus *bus, *parent;
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
- 
--	pci_lock_rescan_remove();
-+	wait_event(gc->serv_waitq, !READ_ONCE(gc->serv_in_flight));
-+}
- 
--	bus = pdev->bus;
--	if (!bus) {
--		dev_err(&pdev->dev, "MANA service: no bus\n");
--		goto out;
-+/* Retire the cycle and claim the PCI tail in one serv_lock section (a
-+ * second cycle admitted in between would race this tail's teardown).
-+ * Only serv_lock: a teardown waiting for the retire may already hold
-+ * the device lock.
-+ */
-+static bool mana_service_claim_pci_tail(struct gdma_context *gc)
-+{
-+	unsigned long flags;
-+	bool claimed = false;
-+
-+	/* Skip the lock if teardown already revoked the claim. */
-+	if (smp_load_acquire(&gc->serv_pci_owner) != MANA_SERV_PCI_NONE)
-+		return false;
-+
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	if (gc->serv_state == MANA_SERV_LIVE &&
-+	    gc->serv_pci_owner == MANA_SERV_PCI_NONE) {
-+		WRITE_ONCE(gc->serv_pci_owner, MANA_SERV_PCI_SERVICE);
-+		gc->serv_in_flight = false;
-+		wake_up(&gc->serv_waitq);
-+		claimed = true;
- 	}
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
- 
--	parent = bus->parent;
--	if (!parent) {
--		dev_err(&pdev->dev, "MANA service: no parent bus\n");
--		goto out;
--	}
-+	return claimed;
-+}
- 
--	pci_stop_and_remove_bus_device(bus->self);
-+static bool mana_serv_claim_driverless_device(struct pci_dev *pdev)
-+{
-+	bool claimed = false;
- 
--	msleep(MANA_SERVICE_PERIOD * 1000);
-+	device_lock(&pdev->dev);
-+	if (device_is_registered(&pdev->dev) && !pdev->driver &&
-+	    !pci_get_drvdata(pdev) && pdev->bus)
-+		claimed = kill_device(&pdev->dev);
-+	device_unlock(&pdev->dev);
- 
--	pci_rescan_bus(parent);
-+	return claimed;
-+}
- 
--out:
-+/* Detach before taking the rescan lock: MANA remove disables SR-IOV,
-+ * which takes that lock itself.  Nothing can rebind after kill_device().
-+ */
-+static void mana_serv_rescan(struct pci_dev *pdev, struct gdma_context *gc,
-+			     bool fpga)
-+{
-+	struct pci_bus *bus;
-+	unsigned long flags;
-+	bool claimed = false;
-+
-+	device_lock(&pdev->dev);
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	if (gc->serv_pci_owner != MANA_SERV_PCI_SERVICE)
-+		goto unlock;
-+
-+	if (!device_is_registered(&pdev->dev) || pdev->driver != &mana_driver ||
-+	    pci_get_drvdata(pdev) != gc || !pdev->bus) {
-+		gc->serv_pci_owner = MANA_SERV_PCI_NONE;
-+	} else if (pci_num_vf(pdev)) {
-+		/* The VF-disable callback holds this same device lock. */
-+		gc->serv_tail_fpga = fpga;
-+		gc->serv_pci_owner = MANA_SERV_PCI_WAIT_VFS;
-+	} else if (kill_device(&pdev->dev)) {
-+		gc->serv_worker = current;
-+		claimed = true;
-+	} else {
-+		gc->serv_pci_owner = MANA_SERV_PCI_ABORTED;
-+	}
-+unlock:
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+	device_unlock(&pdev->dev);
-+	if (!claimed)
-+		return;
-+
-+	device_release_driver(&pdev->dev);
-+	pci_lock_rescan_remove();
-+	if (device_is_registered(&pdev->dev)) {
-+		bus = pdev->bus;
-+		pci_stop_and_remove_bus_device(pdev);
-+		if (fpga)
-+			msleep(MANA_SERVICE_PERIOD * 1000);
-+		if (READ_ONCE(gc->serv_pci_owner) == MANA_SERV_PCI_SERVICE &&
-+		    system_state == SYSTEM_RUNNING)
-+			pci_rescan_bus(bus);
-+	}
- 	pci_unlock_rescan_remove();
- }
- 
--static void mana_serv_reset(struct pci_dev *pdev)
-+static void mana_serv_remove_function(struct pci_dev *pdev,
-+				      struct gdma_context *gc, bool fpga)
-+{
-+	if (mana_service_claim_pci_tail(gc))
-+		mana_serv_rescan(pdev, gc, fpga);
-+	else
-+		mana_service_cycle_gc_done(gc);
-+}
-+
-+static void mana_serv_reset(struct pci_dev *pdev, struct gdma_context *gc)
- {
--	struct gdma_context *gc = pci_get_drvdata(pdev);
- 	struct hw_channel_context *hwc;
- 	int ret;
- 
--	if (!gc) {
--		/* Perform PCI rescan on device if GC is not set up */
--		dev_err(&pdev->dev, "MANA service: GC not setup, rescanning\n");
--		mana_serv_rescan(pdev);
--		return;
--	}
--
- 	hwc = gc->hwc.driver_data;
- 	if (!hwc) {
- 		dev_err(&pdev->dev, "MANA service: no HWC\n");
-@@ -113,9 +189,11 @@ static void mana_serv_reset(struct pci_dev *pdev)
- 
- 	ret = mana_gd_resume(pdev);
- 	if (ret == -ETIMEDOUT || ret == -EPROTO) {
--		/* Perform PCI rescan on device if we failed on HWC */
-+		/* A rejected claim must still retire, or the teardown
-+		 * would wait for this cycle forever.
-+		 */
- 		dev_err(&pdev->dev, "MANA service: resume failed, rescanning\n");
--		mana_serv_rescan(pdev);
-+		mana_serv_remove_function(pdev, gc, false);
- 		return;
- 	}
- 
-@@ -125,26 +203,78 @@ static void mana_serv_reset(struct pci_dev *pdev)
- 		dev_info(&pdev->dev, "MANA reset cycle completed\n");
- 
- out:
--	clear_bit(GC_IN_SERVICE, &gc->flags);
-+	mana_service_cycle_gc_done(gc);
- }
- 
--static void mana_do_service(enum gdma_eqe_type type, struct pci_dev *pdev)
-+static void mana_do_service(enum gdma_eqe_type type, struct pci_dev *pdev,
-+			    struct gdma_context *gc)
- {
- 	switch (type) {
- 	case GDMA_EQE_HWC_FPGA_RECONFIG:
--		mana_serv_fpga(pdev);
-+		mana_serv_remove_function(pdev, gc, true);
- 		break;
- 
- 	case GDMA_EQE_HWC_RESET_REQUEST:
--		mana_serv_reset(pdev);
-+		mana_serv_reset(pdev, gc);
- 		break;
- 
- 	default:
- 		dev_err(&pdev->dev, "MANA service: unknown type %d\n", type);
-+		mana_service_cycle_gc_done(gc);
- 		break;
- 	}
- }
- 
-+/* Late half of a failed probe: re-request the reset against the
-+ * current device state - by admission, by claiming the driverless
-+ * function, or not at all.
-+ */
-+static void mana_service_recovery_entry(enum gdma_eqe_type type,
-+					struct pci_dev *pdev)
-+{
-+	struct gdma_context *gc = NULL;
-+	bool registered, driverless = false;
-+
-+	device_lock(&pdev->dev);
-+	registered = device_is_registered(&pdev->dev);
-+	if (registered && pdev->driver == &mana_driver) {
-+		gc = pci_get_drvdata(pdev);
-+		if (gc)
-+			mana_schedule_serv_work(gc, type);
-+	} else if (registered && !pdev->driver) {
-+		driverless = true;
-+	}
-+	device_unlock(&pdev->dev);
-+
-+	if (!registered || !driverless)
-+		return;
-+
-+	/* Once killed, no driver-core probe may claim the old pci_dev
-+	 * before the rescan creates a new one.
-+	 */
-+	if (!try_module_get(THIS_MODULE))
-+		return;
-+
-+	if (mana_serv_claim_driverless_device(pdev)) {
-+		struct pci_bus *bus;
-+
-+		pci_lock_rescan_remove();
-+		if (!device_is_registered(&pdev->dev))
-+			goto out_unlock;
-+
-+		bus = pdev->bus;
-+		pci_stop_and_remove_bus_device(pdev);
-+
-+		if (bus && system_state == SYSTEM_RUNNING)
-+			pci_rescan_bus(bus);
-+
-+out_unlock:
-+		pci_unlock_rescan_remove();
-+	}
-+
-+	module_put(THIS_MODULE);
-+}
-+
- static void mana_recovery_delayed_func(struct work_struct *w)
- {
- 	struct mana_dev_recovery_work *work;
-@@ -161,7 +291,7 @@ static void mana_recovery_delayed_func(struct work_struct *w)
- 		list_del(&dev->list);
- 		spin_unlock_irqrestore(&work->lock, flags);
- 
--		mana_do_service(dev->type, dev->pdev);
-+		mana_service_recovery_entry(dev->type, dev->pdev);
- 		pci_dev_put(dev->pdev);
- 		kfree(dev);
- 
-@@ -171,17 +301,50 @@ static void mana_recovery_delayed_func(struct work_struct *w)
- 	spin_unlock_irqrestore(&work->lock, flags);
- }
- 
-+static void mana_service_tail_work(struct work_struct *work)
-+{
-+	struct gdma_context *gc = container_of(work, struct gdma_context,
-+					       serv_tail_work);
-+	struct pci_dev *pdev = to_pci_dev(gc->dev);
-+
-+	mana_serv_rescan(pdev, gc, gc->serv_tail_fpga);
-+	mana_service_put(gc);
-+	pci_dev_put(pdev);
-+	module_put(THIS_MODULE);
-+}
-+
-+/* Called with the PF device lock held after disabling its VFs. */
-+static void mana_service_resume_tail(struct pci_dev *pdev,
-+				     struct gdma_context *gc)
-+{
-+	unsigned long flags;
-+
-+	device_lock_assert(&pdev->dev);
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	if (gc->serv_pci_owner == MANA_SERV_PCI_WAIT_VFS &&
-+	    !pci_num_vf(pdev) && try_module_get(THIS_MODULE)) {
-+		gc->serv_pci_owner = MANA_SERV_PCI_SERVICE;
-+		kref_get(&gc->kref);
-+		pci_dev_get(pdev);
-+		schedule_work(&gc->serv_tail_work);
-+	}
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+}
-+
- static void mana_serv_func(struct work_struct *w)
- {
- 	struct mana_serv_work *mns_wk;
-+	struct gdma_context *gc;
- 	struct pci_dev *pdev;
- 
- 	mns_wk = container_of(w, struct mana_serv_work, serv_work);
-+	gc = mns_wk->gc;
- 	pdev = mns_wk->pdev;
- 
--	if (pdev)
--		mana_do_service(mns_wk->type, pdev);
-+	mana_do_service(mns_wk->type, pdev, gc);
- 
-+	/* The admission reference is the callback's last gc access. */
-+	mana_service_put(gc);
- 	pci_dev_put(pdev);
- 	kfree(mns_wk);
- 	module_put(THIS_MODULE);
-@@ -191,29 +354,65 @@ static int mana_pci_schedule_serv_work(struct gdma_context *gc,
- 				       enum gdma_eqe_type type)
- {
- 	struct mana_serv_work *mns_wk;
--
--	if (test_and_set_bit(GC_IN_SERVICE, &gc->flags)) {
--		dev_info(gc->dev, "Already in service\n");
-+	struct device *dev = gc->dev;
-+	struct pci_dev *pdev;
-+	unsigned long flags;
-+	bool admit = false;
-+	bool dead = false;
-+
-+	spin_lock_irqsave(&gc->serv_lock, flags);
-+	if (gc->serv_state == MANA_SERV_PROBING ||
-+	    gc->serv_state == MANA_SERV_PROBE_LATCHED) {
-+		spin_unlock_irqrestore(&gc->serv_lock, flags);
-+		return -EAGAIN;
-+	}
-+	if (gc->serv_pci_owner == MANA_SERV_PCI_WAIT_VFS &&
-+	    type == GDMA_EQE_HWC_FPGA_RECONFIG)
-+		gc->serv_tail_fpga = true;
-+	if (gc->serv_state == MANA_SERV_LIVE && !gc->serv_in_flight &&
-+	    READ_ONCE(gc->serv_pci_owner) == MANA_SERV_PCI_NONE) {
-+		if (kref_get_unless_zero(&gc->kref)) {
-+			gc->serv_in_flight = true;
-+			admit = true;
-+		} else {
-+			dead = true;
-+		}
-+	} else if (gc->serv_state == MANA_SERV_DEAD) {
-+		dead = true;
-+	}
-+	spin_unlock_irqrestore(&gc->serv_lock, flags);
-+
-+	if (!admit) {
-+		if (dead)
-+			return -ENODEV;
-+		/* A rejection holds no ref: log through the pointer
-+		 * captured before the critical section.
-+		 */
-+		dev_info(dev, "Already in service\n");
- 		return -EBUSY;
- 	}
- 
- 	if (!try_module_get(THIS_MODULE)) {
--		dev_info(gc->dev, "Module is unloading\n");
--		clear_bit(GC_IN_SERVICE, &gc->flags);
-+		dev_info(dev, "Module is unloading\n");
-+		mana_service_cycle_gc_done(gc);
-+		mana_service_put(gc);
- 		return -ENODEV;
- 	}
- 
- 	mns_wk = kzalloc_obj(*mns_wk, GFP_ATOMIC);
- 	if (!mns_wk) {
-+		mana_service_cycle_gc_done(gc);
-+		mana_service_put(gc);
- 		module_put(THIS_MODULE);
--		clear_bit(GC_IN_SERVICE, &gc->flags);
- 		return -ENOMEM;
- 	}
- 
--	dev_info(gc->dev, "Start MANA service type:%d\n", type);
--	mns_wk->pdev = to_pci_dev(gc->dev);
-+	pdev = to_pci_dev(dev);
-+	dev_info(dev, "Start MANA service type:%d\n", type);
-+	mns_wk->gc = gc;
-+	mns_wk->pdev = pdev;
- 	mns_wk->type = type;
--	pci_dev_get(mns_wk->pdev);
-+	pci_dev_get(pdev);
- 	INIT_WORK(&mns_wk->serv_work, mana_serv_func);
- 	schedule_work(&mns_wk->serv_work);
- 	return 0;
-@@ -589,6 +788,11 @@ static int mana_gd_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	mutex_init(&gc->eq_test_event_mutex);
- 	mutex_init(&gc->gic_mutex);
-+	kref_init(&gc->kref);
-+	spin_lock_init(&gc->serv_lock);
-+	init_waitqueue_head(&gc->serv_waitq);
-+	INIT_WORK(&gc->serv_tail_work, mana_service_tail_work);
-+	gc->serv_state = MANA_SERV_PROBING;
- 	pci_set_drvdata(pdev, gc);
- 	gc->bar0_pa = pci_resource_start(pdev, 0);
- 	gc->bar0_size = pci_resource_len(pdev, 0);
-@@ -622,7 +826,7 @@ static int mana_gd_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	 * If a hardware reset event has occurred over HWC during probe,
- 	 * rollback and perform hardware reset procedure.
- 	 */
--	if (test_and_set_bit(GC_PROBE_SUCCEEDED, &gc->flags)) {
-+	if (mana_service_probe_complete(gc)) {
- 		err = -EPROTO;
- 		goto cleanup_mana_rdma;
- 	}
-@@ -639,8 +843,9 @@ static int mana_gd_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	xa_destroy(&gc->irq_contexts);
- 	pci_iounmap(pdev, bar0_va);
- free_gc:
-+	mana_service_quiesce(gc);
- 	pci_set_drvdata(pdev, NULL);
--	vfree(gc);
-+	mana_service_put(gc);
- release_region:
- 	pci_release_regions(pdev);
- disable_dev:
-@@ -682,6 +887,14 @@ static void mana_gd_remove(struct pci_dev *pdev)
- {
- 	struct gdma_context *gc = pci_get_drvdata(pdev);
- 
-+	/* NULL: a teardown already completed; shutdown quiesced but
-+	 * kept gc attached for this final cleanup.
-+	 */
-+	if (!gc)
-+		return;
-+
-+	mana_service_quiesce(gc);
-+
- 	pci_disable_sriov(pdev);
- 
- 	mana_rdma_remove(&gc->mana_ib);
-@@ -693,10 +906,20 @@ static void mana_gd_remove(struct pci_dev *pdev)
- 
- 	pci_iounmap(pdev, gc->bar0_va);
- 
--	vfree(gc);
-+	/* After the drain and the drvdata clear: an in-flight worker may
-+	 * still hold its own reference; its epilogue is what frees gc.
-+	 */
-+	pci_set_drvdata(pdev, NULL);
-+	mana_service_put(gc);
- 
- 	pci_release_regions(pdev);
--	pci_disable_device(pdev);
-+
-+	/* Shutdown may already have disabled the device (it keeps the gc
-+	 * attached so this final cleanup still runs); disabling twice
-+	 * would trip the enable_cnt warning without changing state.
-+	 */
-+	if (pci_is_enabled(pdev))
-+		pci_disable_device(pdev);
- 
- 	dev_dbg(&pdev->dev, "mana gdma remove successful\n");
- }
-@@ -743,8 +966,17 @@ static void mana_gd_shutdown(struct pci_dev *pdev)
- {
- 	struct gdma_context *gc = pci_get_drvdata(pdev);
- 
-+	if (!gc)
-+		return;
-+
- 	dev_info(&pdev->dev, "Shutdown was called\n");
- 
-+	/* The suspend-style teardown below keeps netdevs and mana_context
-+	 * alive (both reference gc): final cleanup belongs to
-+	 * mana_gd_remove(), which the core can still run later.
-+	 */
-+	mana_service_quiesce(gc);
-+
- 	mana_rdma_remove(&gc->mana_ib);
- 	mana_remove(&gc->mana, true);
- 
-@@ -755,11 +987,17 @@ static void mana_gd_shutdown(struct pci_dev *pdev)
- 
- static int mana_sriov_configure(struct pci_dev *pdev, int numvfs)
- {
-+	struct gdma_context *gc = pci_get_drvdata(pdev);
- 	int err = 0;
- 
- 	dev_info(&pdev->dev, "Requested num VFs: %d\n", numvfs);
- 
- 	if (numvfs > 0) {
-+		/* A late VF enable would make remove re-enter the
-+		 * rescan lock via sriov_del_vfs().
-+		 */
-+		if (gc && mana_service_active(gc))
-+			return -EBUSY;
- 		err = pci_enable_sriov(pdev, numvfs);
- 	} else {
- 		if (pci_vfs_assigned(pdev)) {
-@@ -769,6 +1007,8 @@ static int mana_sriov_configure(struct pci_dev *pdev, int numvfs)
- 		}
- 
- 		pci_disable_sriov(pdev);
-+		if (gc)
-+			mana_service_resume_tail(pdev, gc);
- 	}
- 
- 	return err ? err : numvfs;
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 4212bbe09..2e03c12e6 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -1041,8 +1041,11 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
- 		return;
- 	}
- 
--	/* Already in service, hence tx queue reset is not required.*/
--	if (test_bit(GC_IN_SERVICE, &gc->flags))
-+	/* Already in service, hence tx queue reset is not required.
-+	 * This also holds off while the gc is not a fully probed, living
-+	 * device, so a reset cannot be queued into an unwinding probe.
-+	 */
-+	if (mana_service_active(gc))
- 		return;
- 
- 	if (!apc->port_is_up || txqueue >= apc->num_queues)
-@@ -4281,15 +4284,18 @@ static void mana_gf_stats_work_handler(struct work_struct *work)
- 
- 	err = mana_query_gf_stats(ac);
- 	if (err == -ETIMEDOUT) {
--		/* HWC timeout detected - reset stats and stop rescheduling */
-+		/* Retry while the probe is running or on a temporary
-+		 * admission failure; a running cycle re-arms on resume.
-+		 */
- 		ac->hwc_timeout_occurred = true;
- 		memset(&ac->hc_stats, 0, sizeof(ac->hc_stats));
- 		dev_warn(gc->dev,
- 			 "Gf stats wk handler: gf stats query timed out.\n");
--		/* As HWC timed out, indicating a faulty HW state and needs a
--		 * reset.
--		 */
--		mana_schedule_serv_work(gc, GDMA_EQE_HWC_RESET_REQUEST);
-+
-+		err = mana_schedule_serv_work(gc, GDMA_EQE_HWC_RESET_REQUEST);
-+		if (err == -EAGAIN || err == -ENOMEM)
-+			schedule_delayed_work(&ac->gf_stats_work,
-+					      MANA_GF_STATS_PERIOD);
- 		return;
- 	}
- 	schedule_delayed_work(&ac->gf_stats_work, MANA_GF_STATS_PERIOD);
-diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index 7a710913c..e2161d131 100644
---- a/include/net/mana/gdma.h
-+++ b/include/net/mana/gdma.h
-@@ -241,6 +241,7 @@ enum gdma_page_type {
- 
- struct mana_serv_work {
- 	struct work_struct serv_work;
-+	struct gdma_context *gc;	/* admission ref held until the epilogue */
- 	struct pci_dev *pdev;
- 	enum gdma_eqe_type type;
- };
-@@ -438,9 +439,27 @@ struct gdma_irq_context {
- 	bool dyn_msix;
- };
- 
--enum gdma_context_flags {
--	GC_PROBE_SUCCEEDED	= 0,
--	GC_IN_SERVICE		= 1,
-+/* Service-cycle admission state.  An EQE arriving during probe latches
-+ * PROBE_LATCHED; the probe tail then publishes LIVE or the terminal DEAD
-+ * from the same serv_lock section that read the latch, so admission is
-+ * never open on an unwinding probe.
-+ */
-+enum mana_serv_state {
-+	MANA_SERV_PROBING,
-+	MANA_SERV_PROBE_LATCHED,
-+	MANA_SERV_LIVE,
-+	MANA_SERV_DEAD,
-+};
-+
-+/* Who owns the right to stop/remove/rescan the function: the service
-+ * cycle (SERVICE) or an external teardown (ABORTED, published under the
-+ * device lock).
-+ */
-+enum mana_serv_pci_owner {
-+	MANA_SERV_PCI_NONE,
-+	MANA_SERV_PCI_SERVICE,
-+	MANA_SERV_PCI_WAIT_VFS,
-+	MANA_SERV_PCI_ABORTED,
- };
- 
- struct gdma_context;
-@@ -564,7 +583,23 @@ struct gdma_context {
- 
- 	struct workqueue_struct *service_wq;
- 
--	unsigned long		flags;
-+	/* Service-cycle lifetime.  serv_lock is a leaf spinlock, taken
-+	 * irqsave, never held across sleep, nestable under the device
-+	 * lock.  Admission takes a kref reference in the same serv_lock
-+	 * section that marks the cycle in flight; the worker's epilogue
-+	 * drops it as its last gc access.
-+	 */
-+	struct kref		kref;
-+	spinlock_t		serv_lock; /* protects the service state below */
-+	wait_queue_head_t	serv_waitq;
-+	enum mana_serv_state	serv_state;
-+	enum mana_serv_pci_owner serv_pci_owner;
-+	bool			serv_in_flight;
-+	bool			serv_tail_fpga;
-+	struct work_struct	serv_tail_work;
-+
-+	/* Set under the device lock when this task commits removal. */
-+	struct task_struct	*serv_worker;
- 
- 	/* Protect access to GIC context */
- 	struct mutex		gic_mutex;
-@@ -614,6 +649,10 @@ ssize_t mana_gd_read_ring(struct gdma_queue *q, char __user *buf,
- 
- int mana_schedule_serv_work(struct gdma_context *gc, enum gdma_eqe_type type);
- 
-+bool mana_service_probe_complete(struct gdma_context *gc);
-+void mana_service_put(struct gdma_context *gc);
-+bool mana_service_active(struct gdma_context *gc);
-+
- int mana_gd_alloc_service_wq(struct gdma_context *gc);
- 
- void mana_gd_free_service_wq(struct gdma_context *gc);
+--
 
+libie: clear FW log state on init failure and deinit
+
+This commit clears fwlog->supported when libie_aq_fwlog_get() fails in
+libie_fwlog_init(), and clears the ring pointer and size when the ring
+buffer allocation fails. It also resets the ring state and
+fwlog->supported in libie_fwlog_deinit(), and makes libie_get_fwlog_data()
+return early when the ring is not set up.
+
+> diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
+> index 96bba57c8a5b9..66c3a74a1ea20 100644
+> --- a/drivers/net/ethernet/intel/libie/fwlog.c
+> +++ b/drivers/net/ethernet/intel/libie/fwlog.c
+> @@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+>  
+>  		/* read the current config from the FW and store it */
+>  		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
+
+[Severity: Low]
+This is a pre-existing issue, but is LIBIE_FWLOG_OPTION_REGISTER_ON_INIT
+still meant to do anything? The comment in
+include/linux/net/intel/libie/fwlog.h says:
+
+	/* set before calling libie_fwlog_init() so the PF registers for
+	 * firmware logging on initialization
+	 */
+#define LIBIE_FWLOG_OPTION_REGISTER_ON_INIT	BIT(2)
+
+No code reads this flag, and libie_fwlog_init() never calls
+libie_fwlog_register().
+
+An option set beforehand would also be lost, since libie_aq_fwlog_get()
+starts with memset(cfg, 0, sizeof(*cfg)).
+
+Could the define and its comment be removed?
+
+> -		if (status)
+> +		if (status) {
+> +			fwlog->supported = false;
+>  			return status;
+> +		}
+
+[Severity: Low]
+This isn't a runtime bug, but should the documentation of fwlog->supported
+be updated to match its new meaning? In
+include/linux/net/intel/libie/fwlog.h the field is described as:
+
+	bool supported; /* does hardware support FW logging? */
+
+and the kernel-doc of libie_fwlog_supported() says "Cached for whether FW
+supports FW logging or not".
+
+With this patch the field is also cleared on capable hardware, both at the
+end of libie_fwlog_deinit() and here when libie_aq_fwlog_get() fails for any
+reason, including a local -ENOMEM.
+
+>  
+>  		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
+>  						 LIBIE_FWLOG_RING_SIZE_DFLT);
+> @@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+>  			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
+>  			libie_fwlog_free_ring_buffs(&fwlog->ring);
+>  			kfree(fwlog->ring.rings);
+> +			fwlog->ring.rings = NULL;
+> +			fwlog->ring.size = 0;
+>  			return status;
+>  		}
+
+[Severity: Medium]
+Can the new check in libie_get_fwlog_data() pass while the ring is only
+partly built? libie_fwlog_init() sets ring.rings and ring.size before the
+data buffers exist:
+
+	fwlog->ring.size = LIBIE_FWLOG_RING_SIZE_DFLT;
+	fwlog->ring.index = LIBIE_FWLOG_RING_SIZE_INDEX_DFLT;
+
+	status = libie_fwlog_alloc_ring_buffs(&fwlog->ring);
+
+In ixgbe_probe() the netdev is already registered when ixgbe_fwlog_init()
+runs, so ixgbe_service_task() may be running if the interface was brought up.
+
+If a FW log event is handled while libie_fwlog_alloc_ring_buffs() is in
+vzalloc(), would the check pass and memset() write through a NULL log->data?
+
+On the failure path above, the rings array is also freed before the pointer
+is cleared, so could a concurrent event use the freed array?
+
+This depends on firmware delivering log events during probe, for example if
+the PF is still registered from an earlier driver instance. It was not
+verified that the registration survives the reset done in probe.
+
+Would it help to build the ring in a local variable and publish it only once
+it is complete, under a lock or with proper ordering?
+
+>  
+> @@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
+>  	if (fwlog->ring.rings) {
+>  		libie_fwlog_free_ring_buffs(&fwlog->ring);
+>  		kfree(fwlog->ring.rings);
+> +		fwlog->ring.rings = NULL;
+> +		fwlog->ring.size = 0;
+> +		fwlog->ring.head = 0;
+> +		fwlog->ring.tail = 0;
+>  	}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the debugfs files still
+use this state while it is being torn down in ixgbe? In
+drivers/net/ethernet/intel/ixgbe/ixgbe_main.c, ixgbe_remove() does:
+
+	ixgbe_fwlog_deinit(&adapter->hw);
+	ixgbe_dbg_adapter_exit(adapter);
+
+libie_fwlog_deinit() does not remove the debugfs files, so they stay usable
+until ixgbe_dbg_adapter_exit() runs. In that window:
+
+  - An access under modules/ reaches libie_find_module_by_dentry(), which
+    evaluates modules[i] on a freed or NULL fwlog->debugfs_modules.
+
+  - A read of data in libie_debugfs_data_read() can call copy_to_user() on a
+    freed log->data.
+
+  - A write to log_size can free the old rings in libie_fwlog_realloc_rings()
+    at the same time as the kfree() here.
+
+  - A write to log_size after deinit sees ring.size == 0, so it installs a
+    new ring that nothing frees.
+
+The files are mode 0600, so this needs root access during device removal.
+
+The ice driver uses the opposite order. __fwlog_deinit() calls
+ice_debugfs_pf_deinit() before libie_fwlog_deinit().
+
+Could the two calls in ixgbe_remove() be swapped?
+
+> +
+> +	fwlog->supported = false;
+>  }
+
+[Severity: High]
+Is the "deinit -> failed re-init -> deinit" sequence from the commit message
+fully closed by this? If __fwlog_init() succeeds during the re-init and a
+later step fails, nothing clears supported again.
+
+In drivers/net/ethernet/intel/ice/ice_common.c, the ice_init_hw() unwind only
+destroys the control queues:
+
+err_unroll_cqinit:
+	ice_destroy_all_ctrlq(hw);
+	return status;
+
+A failure in ice_clear_pf_cfg(), ice_init_nvm(), ice_get_caps(),
+ice_sched_init_port() or ice_wait_fw_load() would then lead to:
+
+ice_cfg_tx_topo()
+  ice_deinit_hw()             clears supported
+  ice_init_hw()
+    __fwlog_init()            sets supported back to true
+    later step fails
+    ice_destroy_all_ctrlq()   destroys sq_lock, sets sq.count to 0
+  returns -ENODEV
+
+later teardown
+  ice_deinit_hw()
+    libie_fwlog_deinit()      supported is still true
+      libie_fwlog_set()
+      libie_fwlog_unregister()
+        ice_sq_send_cmd()     locks the destroyed sq_lock
+
+ice_init_dev_hw() falls back to safe mode on that -ENODEV, so initialization
+continues. A failed ice_init_hw() in ice_devlink_reinit_up() looks similar,
+since the PF stays bound for a later teardown.
+
+What happens when the first ice_init_hw() in ice_probe() fails this way?
+Probe returns directly, so it looks like the rings, their 1 MB of buffers and
+debugfs_modules leak. The debugfs files would also keep pointing at
+hw->fwlog after devres frees the ice_pf.
+
+Should the ice_init_hw() error path call __fwlog_deinit(hw) before
+ice_destroy_all_ctrlq(hw)?
+
+>  EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
+>  
+> @@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
+>  {
+>  	struct libie_fwlog_data *log;
+>  
+> +	if (!fwlog->ring.rings || !fwlog->ring.size)
+> +		return;
+> +
+
+[Severity: High]
+Is this unlocked check enough to protect the event path from teardown? Both
+drivers free the rings before stopping the service task that calls
+libie_get_fwlog_data().
+
+In ixgbe_remove():
+
+	ixgbe_fwlog_deinit(&adapter->hw);
+	ixgbe_dbg_adapter_exit(adapter);
+
+	set_bit(__IXGBE_REMOVING, &adapter->state);
+	cancel_work_sync(&adapter->service_task);
+
+In ice_remove() and ice_devlink_reinit_down(), ice_deinit_hw() runs before
+ice_deinit_dev(), which is where ice_service_task_stop() is called.
+
+Could this sequence happen while FW logging is enabled?
+
+CPU1 (service task)
+libie_get_fwlog_data()
+  ring.rings and ring.size checks pass
+
+CPU2 (remove or devlink reload)
+libie_fwlog_deinit()
+  libie_fwlog_free_ring_buffs()
+  kfree(fwlog->ring.rings)
+  fwlog->ring.rings = NULL
+
+CPU1
+  memset(log->data, 0, PAGE_SIZE)    log->data is freed or NULL
+
+The check can also pass after the buffers are freed, because the pointer is
+cleared last.
+
+The teardown order predates this patch, but the new check does not close the
+window. Should the service task be cancelled, or event delivery otherwise
+stopped and drained, before the rings are freed?
+
+>  	log = &fwlog->ring.rings[fwlog->ring.tail];
+
+[Severity: High]
+This is a pre-existing issue, but what serializes the ring between this event
+path and the debugfs handlers at runtime? libie_fwlog_realloc_rings() swaps
+the ring without a lock:
+
+	libie_fwlog_free_ring_buffs(&fwlog->ring);
+	kfree(fwlog->ring.rings);
+
+	fwlog->ring.rings = ring.rings;
+	fwlog->ring.size = ring.size;
+
+If two processes write different valid sizes to log_size, can both reach the
+kfree() before either stores the new pointer, freeing the same array twice?
+
+Can a log_size write also free log->data while libie_debugfs_data_read() is
+in copy_to_user() on it?
+
+When the ring shrinks, the new pointer is stored before tail is reset, so an
+event in between could index past the new array here.
+
+The debugfs files are mode 0600, so the write side needs root. These paths
+all run in process context, so would a mutex in struct libie_fwlog work?
+
+>  
+>  	memset(log->data, 0, PAGE_SIZE);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does this memset() overrun the
+slot when PAGE_SIZE is larger than 4096? libie_fwlog_alloc_ring_buffs()
+places the slots LIBIE_AQ_MAX_BUF_LEN (4096) bytes apart in one allocation:
+
+	nr_bytes = rings->size * LIBIE_AQ_MAX_BUF_LEN;
+	mem = vzalloc(nr_bytes);
+
+With 16K or 64K pages, each FW log event would zero the slots that follow,
+including unread data.
+
+Near the end of the ring it would write past the vmalloc allocation. With the
+default 256 entries this starts at tail 241 for 64K pages and at tail 253 for
+16K pages.
+
+Should the length be LIBIE_AQ_MAX_BUF_LEN instead?
+
+[Severity: High]
+This is a pre-existing issue, but can len exceed the 4096-byte slot in the
+copy that follows this memset() in libie_get_fwlog_data()?
+
+	log->data_size = len;
+
+	memcpy(log->data, buf, log->data_size);
+
+Both callers, __ice_clean_ctrlq() in ice_main.c and ixgbe_handle_fw_event()
+in ixgbe_main.c, pass the raw descriptor length:
+
+	libie_get_fwlog_data(&hw->fwlog, event.msg_buf,
+			     le16_to_cpu(event.desc.datalen));
+
+ice_clean_rq_elem() and ixgbe_aci_get_event() already compute a clamped
+length in e->msg_len, but it is not used here.
+
+If the device reports a datalen above 4096, the memcpy() would read past the
+4096-byte event buffer and write past the slot. libie_debugfs_data_read()
+would then use the same data_size as its copy_to_user() length.
+
+No evidence was found that shipping firmware reports such a length.
+
+Could the callers pass event.msg_len, or could len be clamped to
+LIBIE_AQ_MAX_BUF_LEN?
+
+[Severity: Low]
+This is a pre-existing issue, but the kernel-doc of libie_get_fwlog_data() in
+fwlog.c describes len as:
+
+ * @len: len of event descriptor
+
+The function uses len as the number of payload bytes to copy from buf, and
+both callers pass event.desc.datalen. Could this say that it is the length of
+the event data in bytes?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but does the end of
+libie_get_fwlog_data() drop the oldest unread log one insertion early? It
+advances tail before testing for a full ring:
+
+	libie_fwlog_ring_increment(&fwlog->ring.tail, fwlog->ring.size);
+
+	if (libie_fwlog_ring_full(&fwlog->ring)) {
+
+libie_fwlog_ring_full() returns true when the next increment would reach
+head:
+
+	if (head < tail && (tail - head == (rings->size - 1)))
+		return true;
+
+With head at 0 and the default size of 256, the 255th insertion moves tail to
+255 and head is then advanced to 1. That leaves 254 readable entries instead
+of 255.
+
+Should the full test happen before tail is advanced?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224090543.230473-1-junlin_0118%40163.com
