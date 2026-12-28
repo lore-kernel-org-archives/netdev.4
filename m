@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436465;
-	b=UJWlgzPXbomopmHEZpPJwTlqLKTdShT859LgEzhJiFRFMHuIJxMfaRd09N6qd/IC/08M
-	 euUF6O+24faPDFXPWtWinC3QOUN1bDbsOiJQ8yn8rundayCGP0VqenUjG+g88FlwY9Ln+
-	 KmYrTfu0Gw+F4Y/XaR8aLZ/lhAE2BmdGqp6yT16lFO0El9DfOnC0Vd74aR2dtGIKKK4jt
-	 rRuVKjlgmyFm15EViB7g2WPTAOK3vPt1xapmFB1XRjaqD1ws9Bpf+CyV3iZuRsszF1qPV
-	 3y5yQ7bkva4wA0TNcyMjzyueQEhDdBGF5crKGwpUok5Ab/tpBq7+12zh+RFgUJLLNQw==
+	t=1798436666;
+	b=pu6RNHbMzP33Lwi0S+kWdcXaxNwHPvkCbEYevduY/KjDrMkXQLMZz3CXKsRELctTUNIj
+	 8qgtkfunbLSiApg6ux4t1f03mYWl/F5P8NyJh2WILcVqfyzqi36Pr5JAnBCUPJWD5iIeO
+	 3k6puCTExrKis87STFXfC52vZdjg6LSYmfQYo1OhvpeKTseDJilETrCHnL/ryRIzJUjmB
+	 edBylytcXnqrKOJzMho74BLl+im4MW/gsyKkZKY/sUCrlCgsTtaBqtuciuqlexy1zYj7C
+	 0gjVh3kbi17lTeKBtP+PSoF2/HIwOoUQQmKMfQLVi60F0jedVdiqHaUy0Rl3NlWSaBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436465;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=V3PxxsypgnSzWwCkfYheOi6y1jLE2SWQGuerPrSfK7I=;
-	b=QiF/fc5uzLFFj+zloHVudXaNd9m62APdCwZjte+SIVhm+WQcOgujgEZt0KVYkz2zt6mp
-	 VNGIuk7uLDEdCtwbw8D01roBZ+MKP1hMby5/eVyIoEl5NUFF1Tmpcn/nRr3G4Wi729RuX
-	 6tqhr30uaKd5oRQV1Tw9aGU+QO1rSZHG00Q7Tl4SKIvu1TJu/0aoDgXEd/J6o8PwPHwXo
-	 RZU9ihct2rGhJM50v5FCDsWPx2YVrnEmdxB5po7fiRYFJe2PoIWb3YJIUbZ0Kagn902kQ
-	 rMlMQlM6J1SmX/668O0dwRmgEJM7PcbpFUey5sYpDmqdL6IELpN8+EoeKe9Ojj7gQxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436666;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qtK79Xfy83yFjBHjeDdcI80d67Bkh0ZqQw2xVimfTug=;
+	b=M+6yrJT6ovcE6A7lbpsH5LDawVH+9fIMVfxRP67lkpDhAvOcPoqtPwCAk2qtrkqI5BK7
+	 JIS+dhXtwoJpNPWLdv1IEijJQgAmf1TUimKRp8uiOk2AQgwqaxvTm/+SiTZm1ah7W7Byu
+	 VNj8z9MqIq63glqNnz7DmehnVItZnhRUbUhGRY1eTRcbtbV6vtuvjMmQ6Y1if5GcWqB4f
+	 AAL57HeVvgQZnskZ5DLKbPUDq6GNSMEcjDsHW46MiPAYHOwfGMc1E+xK+z/cWJgPk36HX
+	 xxRLRgAGEPzmCs+NA9MR4whgYXcXbtpGijgjPmcuuaIddJJsai6RTUzXU3qaQjeNoIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iM0bE9qK;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3B4D606A31F;
-	Mon, 28 Dec 2026 05:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JcPvNCgd;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88AF606A31F
+	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 05:44:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D88AF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iM0bE9qK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=V3PxxsypgnSzWwCkfYheO
-	i6y1jLE2SWQGuerPrSfK7I=; b=iM0bE9qKaR5Dng5oUdEaj3gugt2Jhe8KnuO23
-	OOG1OEtyp3bhVKwijCGQrwiPeUqCXJ18u6FHaOWEO+yhIbZPRst/U/ub+nB42PP3
-	zXXCWOnaVaJMj+yWVJNnMqKzshK0NYwobc09nqc/HYVzSiy//zgh7xCnmVnb9AEW
-	QrxbDU=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDnlR1o9jFrCPfGAA--.52463S2;
-	Mon, 28 Dec 2026 13:40:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.61.8])
-	by mtasvr (Coremail) with SMTP id _____wAXDl1N9jFrGcUnAQ--.44637S5;
-	Mon, 28 Dec 2026 13:40:55 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Moshe Shemesh <moshe@nvidia.com>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net/mlx5: SF, drain fw_reset before teardown
-Date: Mon, 28 Dec 2026 13:40:24 +0800
-Message-ID: <179843642455.7781.17613928307681457378@whu.edu.cn>
-In-Reply-To: <2ff542f9-5485-467d-8335-2aa6bd735f9c@nvidia.com>
-References: <179792445089.243262.111644908968744070@whu.edu.cn>
- <2ff542f9-5485-467d-8335-2aa6bd735f9c@nvidia.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JcPvNCgd
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798436658; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=qtK79Xfy83yFjBHjeDdcI80d67Bkh0ZqQw2xVimfTug=;
+	b=JcPvNCgd1NzsWZDV4vHl54SXfFYc/oXtLy7xO/AdNDj3i73QfimxuPdvAOIvWUQFHBoN7Zl/LMNgFh/k28qnUZ8/kIY+eITfqfxSbTwTdty7SvL9hTtx2q+AcPM5+AXU5XE7UYplLtWMhyqxEdq6qgG/LRcu26qaljLdJ2TgA/E=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=zoutao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XIp0ADA_1798436656;
+Received: from localhost.localdomain(mailfrom:zoutao@linux.alibaba.com fp:SMTPD_---0XIp0ADA_1798436656 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 13:44:17 +0800
+From: Tao Zou <zoutao@linux.alibaba.com>
+To: netdev@vger.kernel.org
+Cc: edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	ycheng@google.com,
+	nanditad@google.com,
+	vanj@google.com,
+	soheil@google.com,
+	jiayuan.chen@linux.dev
+Subject: [PATCH net v2 0/2] tcp_bbr: fix stale timestamps after long idle
+Date: Mon, 28 Dec 2026 13:44:13 +0800
+Message-Id: <20261228134353.v2.1-zoutao@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,32 +70,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDnlR1o9jFrCPfGAA--.52463S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOU7k0a2IF6F4UM7kC6x804xWl1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
-	x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8
-	Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAK
-	I48JMxAIw28IcVCjz48v1sIEY20_GF4l4c8EcI0En4kS14v26r126r1DMxAqzxv26xkF7I
-	0En4kS14v26r1q6r43MxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1D
-	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
-	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj6F1UMIIF0xvE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
-	80aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
-	43ZEXa7xRRRwZ3UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYPCGsxL2YXJgAAsi
+Content-Transfer-Encoding: 8bit
 
-Hi Moshe,
+Changes in v2:
+ - Keep the timestamps 32-bit and detect stale values, instead of
+   making probe_rtt_done_stamp 64-bit, as Jiayuan Chen suggested.
+ - Drop the "forever" wording. Jiayuan Chen is right that after()
+   gives the right answer again once tcp_jiffies32 has moved 2^32
+   jiffies past the stamp; the wrong answer lasts up to 2^31 jiffies,
+   not forever.
+ - Add a patch for min_rtt_stamp. v1 only described that problem in
+   the cover letter.
 
-Thank you for clarifying that SFs do not participate in the firmware
-reset flow and do not receive these events.  Please ignore and drop this
-patch; I am withdrawing it.
+v1: https://lore.kernel.org/netdev/20261225062035.28489-1-zoutao@linux.alibaba.com/
 
-Best regards,
-Keqin Zhang
+---
+
+This series fixes two places where BBR compares tcp_jiffies32 against a
+timestamp that can be more than 2^31 jiffies old. Both need a
+connection that stays idle for more than 2^31 jiffies (24.8 days with
+HZ=1000, 99.4 days with HZ=250) between the time the timestamp is
+recorded and the next time data flows. Pure ACKs do not reach the
+congestion control, so nothing refreshes the timestamps while the
+connection is idle.
+
+Patch 1 fixes the PROBE_RTT exit check. Once probe_rtt_done_stamp is
+more than 2^31 jiffies old, after() reports for up to 2^31 jiffies that
+the exit time has not arrived yet, and the connection stays in
+PROBE_RTT with cwnd capped at 4 packets.
+
+Patch 2 fixes the min_rtt filter expiry check, which uses the same kind
+of comparison against min_rtt_stamp. While the comparison gives the
+wrong answer, PROBE_RTT is not entered and min_rtt_us keeps its old
+value unless a lower sample arrives. If the path RTT grew while the
+connection was idle, cwnd is then sized with a min_rtt_us that is too
+small for the path. We have not observed this case; it comes from
+reading the code.
+
+Both patches keep the timestamps 32-bit. Each of them is written in
+only one way, so a value that could not have been written that way is
+one left over from before tcp_jiffies32 moved more than 2^31 jiffies:
+
+ - probe_rtt_done_stamp is always set to tcp_jiffies32 +
+   bbr_probe_rtt_mode_ms, so a stamp further in the future than that
+   is stale. This is the check PLB uses for pause_until in
+   tcp_plb_check_rehash().
+ - min_rtt_stamp is always set to the current tcp_jiffies32, so a
+   stamp that appears to be in the future is stale.
+
+Testing: net/ipv4/tcp_bbr.o builds with W=1 and no warnings under
+allyesconfig and allmodconfig (CONFIG_WERROR=y in both) on top of v7.4.
+The full kernel was also built for x86_64 with CONFIG_TCP_CONG_BBR=y
+and CONFIG_WERROR=y; a loopback BBR connection entered PROBE_RTT once
+the min_rtt filter window had expired and left it again about 200 ms
+later.
+
+Tao Zou (2):
+  tcp_bbr: fix a connection stuck in PROBE_RTT after long idle
+  tcp_bbr: fix stale min_rtt_us after long idle
+
+ net/ipv4/tcp_bbr.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+-- 
+2.39.5 (Apple Git-154)
 
