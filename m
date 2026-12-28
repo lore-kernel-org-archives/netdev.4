@@ -1,88 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471102;
-	b=y2PP3FmVjL0PrISI4aNvJXhFO0MwkDC2pIXpl4UCPOJq9TMlU1OGnEyTmFoW8Y5420RK
-	 rXXlagqpqMp2biLmr+Rvg4N5R9J01MjFXjKwsNvRlN5nSOs60/R0pXa07T1IQ0Un2ab/1
-	 /dLKZpLxat288xBWUsaZHjyVuabr5xJck2Kiq1wJVMmO7RNfcAB0H5Ge4YDA/WVMJzAga
-	 ZcAzHIZVo/qJG3ss85w6pinkZDuV6aG6nSmVWu4w+0nHzqUorRgfGNRA/vGpwZ74mz7J2
-	 UagzmaTh55a6cP6mzndbeDNcyUyn84xC8NmJ8F/A4evszl2ETi01oN2d5/iySSsgz7A==
+	t=1798471233;
+	b=YLpfcAHDmScEVEX1FC2aIrOJBAbklYM/eRoVbT3G9p3d5sSSZfqlko+ME57EBb8XsBlW
+	 UPaW9ZwBJ0Naq+ffA9q7TSL+vgAM2IjMGNrIkzrHtHADFFA4jUEoixPWMhzd8vW9jBnfq
+	 kuP3DU+QG9DHlT/pWI/yDBGBun2LaGyZ9pjrIC8BdxuMz/ria2hH+tAQJ/iiM/6+ZikXu
+	 /H31Xu3IeiMyH8I0vJnk3tuebQq3W31JhSXnPGuXzRVVyKdIOGRiCN4hVMQGWLSDayPy8
+	 HXg8+0VJf2/ApUC8K53udt8apkML/hMW5g4Zy5uWAMNBVj5qNHwrCFhcJu9c9XHXpQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471233;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UxIQsd1TQYxKiQQk45zU5HO8GuGcqqcoTJb4+7Y1j0w=;
-	b=hS3xmSIKL5/5OqT1M1/sHqIsoqWe9Lb4bJB1ysWxFY3hHmrn+a0qwBvAimFUcfua9yq2
-	 5NlQaeyb5dBzhmA/XbYy7mJDdFz4O1dJ1NqQ5QR14KhXAw4R6x9E2q+k4CqDBM92pMYEl
-	 co2tKQteWUu0evMdZhKoCKcvNPDEj75Dm4WDFQkxPV36T0t7toGJ6VSTDvDmIi/MwCE/j
-	 cf4uEosSJ1KmcXyKbNktTZkuPiHHQJB5h7m7d9nQW96oNz0hEMUzzOU4maQsKRdOEqZPd
-	 z/qC5RXs3V8Touqb2/GmCTtl0x0KeMv80Ml2alyR0W3XLiFzWu1+bQO3IQHCDqtE8LQ==
+	bh=d4xhPf+fHGSZiBH1XXHGJqs+YIvOvqzT190P3UJn5NA=;
+	b=iObSDW51twQIDVaCGQzVjB94EXT8VWgBqlvCWrjIPRWUIgbwnsEZwdGEzU3w2rQaubMh
+	 FsB9EyVAaO7p2gLn55vzroyczgjXs8/WbVSY/mJxdyAUBjq1Ge8VDiaX0zTMxUoihiiDh
+	 vjxHqxwDg2uE9Ycdc74YS3R+5Z1Czm3ml/hFwA+JLB+0abmMynj3QTQHNcX0rbCOrWxLv
+	 wX3g8LroBMa/9Okt65AsyLdBMPNC+VJSQAvCj/OuZeq+y3oQFRFidnUswy6vVc6Xrpxrd
+	 MzPQRErFIMpbzq45G2o2vx8LXsFTn6EmF1FpbFefU3Y5kGLflon2wxyZs8jX4++L5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=DKQ39Ev9;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrWYWpp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E2C606A31F
-	for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 15:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E2C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB07606A31F;
+	Mon, 28 Dec 2026 15:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=DKQ39Ev9
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef23c94113so3424341f8f.1
-        for <netdev@vger.kernel.org>; Mon, 28 Dec 2026 07:18:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798471100; x=1799075900; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UxIQsd1TQYxKiQQk45zU5HO8GuGcqqcoTJb4+7Y1j0w=;
-        b=DKQ39Ev92rIL2jThRLhY/pnx9RL8HruDPLttQy1vDv2QPeGaKVBXeLDunNPe7PH2eL
-         mqJ26ddsGyVXNSDDctrdTRGccGf1kkc/1CSqb8ZRD/bwfr7xLYGrpsVIKA5Css4kub8p
-         oR3umRg3tyrf9chjEVF8snVWXMmYoAwud7+WyKBbHpo1HGGydAuLxfRscSKwKjkg1GPO
-         C2z0CxWIX6yUAxz/BVtx7b7quAmRIPOF/6OdmbQ+wmaNCyzg0idAaFIG8mAWyCTGGUpc
-         IA/Nhi2StONTyGsTDC6XHSzNJU3YbjnjCVu32plbjVFJEq8ZmUfds5sou4AmkIDxx89f
-         VdtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798471100; x=1799075900;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UxIQsd1TQYxKiQQk45zU5HO8GuGcqqcoTJb4+7Y1j0w=;
-        b=R9RqLkn6DZPODvnaXTeiT5KDxGGJhL1rxaQKEPzhcNLXWjey4hL/4dm+M+Lkatzwjs
-         l2qKpu/CDuJW2TBvL5JzhbXHOMy4cteCBv3lwaii4AADPEuy6IWjJd4TZ4G6j8+5uALJ
-         Az1RSR6FIbPhzi57mHgIn6t4B67Vrzpe3MQp9pNaI6mj0N5U5s5y3Ky5r8xOhOszOBKb
-         529pbxc1auRLU3Ty7a6KYwm3E5VSGFsg8x18TRF5g1nnoBcSQ7lH+5gqRFayDU2Z0Srj
-         fK1lk0X1LWCW8fPWGv01qLhCr/gf6ObMmLhHQdeK2Bs2vtKA3ecruXIUPN4oy8KI9lRA
-         K5Uw==
-X-Forwarded-Encrypted: i=1; AL+hErGJ76d4uPxHii/F+Oqr0de1/e05QE1Onyv4yj3dqN6eq/0TzAdV7JJsqgI1g5gQ/xFJAJ853A8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8drm9qbCG+boQIL4yJJd1ZIsLxtlJ/wlOYz+a+HLI73SWpGKa
-	65jvy1A0tSYIz+xpcDmAUSVVxC5Bj3JJRC/PstlJ0JbyRipPW183Mckd2+pG0g1+FiY=
-X-Gm-Gg: AZFdTZfOMs9LG4pC9SSKin0jNkDnm4La6KWOlF/GvAwxiFGFTJ9EZVRVQS9bQQO2f1G
-	SqnkADugeWwCxwTeQ5lF4devFgN4rXy+Em9mRH9hI90RvFGxm8+SFsyOoR4IgJoJ17LsPapGj1K
-	z0zC8OcItM5Pz0Qi5pIxS8YON8F1dTXzjS7CIM02m3RAFthdMETPBDcMa/fE46VtmPVYzwD9ww0
-	l/zMXB6TWRZSBulOJX9MFJL99B9odaE0Rgxk68xurghpUFrlYLifElEQMDOB/V60K4wIxRhWXLe
-	3S6MgHwqYRiqPXBpMFgGyVnmjOvGZ883k2dsYOn5hdPN+7lOHN6GYQdktxR7GUSRuFqyKsI8K/y
-	6JMxUsgl/XVede5/8SEN3NxTR7qCXcO+Zy4ad679AvE8tsTD1RJNpGshij3oUeNYVcMwz3oR/Xc
-	jsdLsXDkM6foBqSyLWWv6qpMJpFxyQ9+fwk+FAYx7uT2NNHuTMMTjNGjnixydLHOgXlffZaXxRC
-	F37zqKHCxSRFbKMZ/m96MzbHc/H/etr6UlVq4nHaSwW2xxX6Bayj1wvXanF+kUsuQhCj7qk1ts1
-	nLfLVqw6GQTo6PuYO9ysJvDmJfhvIp/PIsd9l5kcErJzqUFPqBv6jA4=
-X-Received: by 2002:a05:6000:2911:b0:4f0:d6d7:ef9a with SMTP id ffacd0b85a97d-4f0d6d7f2a6mr35424738f8f.12.1798471100034;
-        Mon, 28 Dec 2026 07:18:20 -0800 (PST)
-Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm63197932f8f.56.2026.12.28.07.18.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 07:18:19 -0800 (PST)
-Message-ID: <e1f905b1-bf12-4897-9158-ff205bdcb3f8@blackwall.org>
-Date: Mon, 28 Dec 2026 17:18:17 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKrWYWpp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0411F000DA;
+	Mon, 28 Dec 2026 15:20:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798471232;
+	bh=d4xhPf+fHGSZiBH1XXHGJqs+YIvOvqzT190P3UJn5NA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SKrWYWppwp4S269Av/+NR7rJxXuLGMqdMgkx4W0v83AcnzXECIf7ZQCx5lQDw0EuV
+	 VfXS/qeGrx5/5b31uHa4ag5oF3KQ9iiNR7rgwvznrcTpESGCBnzwcX0quE1BbRBDPb
+	 HddCyXiD9v0Iv4z10ZY7GNE1ykriVBNBufaJoZINHLLAKz5DKgSB0EepotitsmyIOI
+	 HPNoreioL5eP0NrbZDcLRAYhQmAierY+rjhcTOnKYJwCDhArCBzv+U9wZX0xPO2yxA
+	 BkvSYskuSb+OrighqWyJHTPt35zhZZjJWqa0goOpPgH4RBg+IJ8HsV8VkcBd7ssuDt
+	 hOfHds1cLlDaw==
+From: Chuck Lever <cel@kernel.org>
+To: jlayton@kernel.org,
+	trondmy@kernel.org,
+	anna@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	l1za0.sec@gmail.com
+Cc: neil@brown.name,
+	okorniev@redhat.com,
+	Dai.Ngo@oracle.com,
+	tom@talpey.com,
+	horms@kernel.org,
+	yebin10@huawei.com,
+	linux-nfs@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] svcrdma: allow initialization when sysctl is disabled
+Date: Mon, 28 Dec 2026 10:20:28 -0500
+Message-ID: <179847122082.2467742.11128369881139326318.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219044818.3929348-1-l1za0.sec@gmail.com>
+References: <20261219044818.3929348-1-l1za0.sec@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,175 +75,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 0/4] net: bridge, dsa: track MDB memberships
- by cookie
-To: admin@wizle.tech, Jiri Pirko <jiri@resnulli.us>,
- Ivan Vecera <ivecera@redhat.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev, linux-doc@vger.kernel.org,
- =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
- <jensemil.schulzostergaard@microchip.com>
-References: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
-Content-Language: en-US
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On 12/27/26 12:12, Anatoliy Oleinikov via B4 Relay wrote:
-> A switch whose multicast entries are keyed by MAC address and VID cannot
-> tell apart IP groups that share a MAC address: when a port leaves one of
-> them, its driver removes the port from the entry the other group still
-> needs. Jens Emil Schulz Østergaard showed in a review of the lan9645x
-> driver [1] that the driver cannot count its way out of it, as the bridge
-> also notifies switchdev of changes to an existing port group.
+On Sat, 19 Dec 2026 12:48:18 +0800, l1za0.sec@gmail.com wrote:
+> When CONFIG_SYSCTL is disabled, register_sysctl() returns NULL even
+> though no registration was attempted. Treating this as an allocation
+> failure prevents the RPC/RDMA module from loading.
 > 
-> v2 made the bridge notify only when a group is joined or left, and counted
-> the entries in DSA. Nikolay Aleksandrov showed on dsa_loop that a count
-> per MAC address and VID cannot be exact: it cannot tell the failed
-> addition of one group from the successful one of another, and neither can
-> the check that keeps the replay from repeating a queued addition. He
-> suggested to give each membership a cookie, which is what v3 does.
+> Only treat NULL as an error when sysctl is enabled. Always destroy the
+> counters at cleanup, including when there is no sysctl table.
 > 
-> Patch 1 gives each port group and each host join a u64 cookie and passes
-> it in the MDB object. Patch 2 stops the notifications for changes that
-> the MDB object does not carry. A replace still notifies, with the same
-> cookie, so that it retries an offload that had failed. Patch 3 indexes
-> the MDB entries of DSA ports in an rhashtable. Patch 4 makes DSA count the
-> entries on all ports, and hold one reference per cookie: a repeated
-> addition does not take another one, and the deletion of a membership that
-> the port has not accepted does not drop the one of another group. What is
-> left of them when a port leaves a bridge, or fails to join it, is deleted
-> before the drivers are told that it leaves.
-> 
-> Drivers other than DSA see one new field, which they can ignore, and fewer
-> repeated additions.
-> 
-> The fix for the replay of the deletions, which stops at the first one that
-> fails, is sent separately to net: "net: bridge: switchdev: continue MDB
-> deletion replay on error". The series does not depend on it, but both
-> change the lines around the calls in br_switchdev_mdb_replay(), so merging
-> net into net-next will conflict there.
-> 
-> One case stays as it was. When the last port leaves an L2 group that the
-> host has joined as well, br_multicast_sg_del_exclude_ports(), which is
-> meant for (S, G) entries, clears host_joined without a notification. The
-> host entry then stays in switchdev. With patch 4, DSA deletes it when the
-> port leaves the bridge.
-> 
-> Tested in an arm64 virtme-ng VM on net-next (all four patches build
-> cleanly with W=1 individually):
-> 
-> - bridge_mdb.sh, bridge_mdb_host.sh, bridge_mdb_port_down.sh,
->   bridge_igmp.sh (17/17) and bridge_mld.sh (15/15) all pass.
->   bridge_mdb_max.sh passes 67/73; the 6 failures are in
->   test_maxgroups_too_low() on ctl4/ctl6, where the test script itself
->   calls bridge_maxgroups_errmsg_check_cfg instead of ..._${CFG} on a
->   control-plane add that has no netlink extack.
-> - On veth with ftrace on switchdev_port_obj_{add,del}: a port group
->   added, replaced twice (including source_list) and deleted makes 4
->   additions and 2 deletions; a host join added, replaced and deleted
->   makes 2 and 1; IGMPv3 EXCLUDE {}, BLOCK {S1}, ALLOW {S2} followed by
->   delete makes 3 additions and 3 deletions (down from 6 and 3).
-> - On dsa_loop with test-only MDB ops (supporting -ENOSPC injection on
->   port_mdb_add) and a test-only knob to skip the deletion replay, traced
->   with dsa_mdb_* events:
->   - two groups sharing one MAC (239.1.1.1, 239.129.1.1) produce add_hw,
->     add_bump (refcount 2), del_drop (1), del_hw;
->   - failed add of G1 (-ENOSPC), successful add of G2 on the same MAC,
->     then del of G1 leaves G2 untouched (no driver call); del of G2 calls
->     del_hw;
->   - failed add of G1 (-ENOSPC), then replace retries and succeeds
->     (add_hw); a second replace on the offloaded G1 is a no-op (same
->     cookie); del calls del_hw;
->   - host join on br0 takes references on the CPU port, host replace is a
->     no-op, host del drops them cleanly;
->   - port leave with and without the deletion replay removes both
->     references, and re-joining and re-adding hits add_hw, with no kernel
->     warnings.
-> 
-> The code, the changelogs and this letter were drafted with Claude
-> (Anthropic).
-> 
-> [1] https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
-> 
-> Changes in v3:
-> - Identify memberships by a u64 cookie in struct switchdev_obj_port_mdb
->   instead of counting per MAC address and VID (Nikolay Aleksandrov).
-> - Compare the cookie in the replay's check for queued additions and on
->   the completion of an offload.
-> - Notify switchdev of a replace again, with the same cookie, so that it
->   still retries a failed offload, as mlxsw needs. The changes of the
->   offload flags in v2's patch 1 are gone with that.
-> - Do not pass the host joins that (S, G) entries inherit from (*, G) to
->   switchdev, neither in the replay nor in a deletion through netlink.
-> - Drop v2's patch 2. The replay stays off while snooping is disabled, as
->   lan966x and mlxsw need. Its other part, going on past a failed
->   deletion, is the separate fix for net.
-> - Look up the MDB entries of DSA ports in an rhashtable instead of a list.
-> - Undo an addition on the other switches of the tree and on the conduit if
->   one of them refuses it, and let a deletion reach all switches even if
->   one fails it.
-> - Delete the leftovers of a port before DSA_NOTIFIER_BRIDGE_LEAVE, also
->   when joining the bridge fails, and delete them from the DSA links of
->   other switches, the CPU port and the conduit too.
-> - Update all comments on the address tracepoints, and dsa.rst.
-> - Link to v2: https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
-> 
-> ---
-> Anatoliy Oleinikov (4):
->       net: switchdev, bridge: add membership cookie to MDB objects
->       net: bridge: mdb: notify switchdev only on membership changes
->       net: dsa: index port MDB entries in an rhashtable
->       net: dsa: track bridge MDB memberships by cookie on all ports
-> 
->  Documentation/networking/dsa/dsa.rst |  16 ++-
->  include/net/dsa.h                    |  15 +-
->  include/net/switchdev.h              |   6 +
->  net/bridge/br_mdb.c                  |  12 +-
->  net/bridge/br_multicast.c            |  29 +++-
->  net/bridge/br_private.h              |   7 +-
->  net/bridge/br_switchdev.c            |  30 ++--
->  net/dsa/dsa.c                        |  20 +++
->  net/dsa/port.c                       | 259 +++++++++++++++++++++++++++--------
->  net/dsa/port.h                       |   9 +-
->  net/dsa/switch.c                     | 167 ++++++++++++++++++----
->  net/dsa/switch.h                     |   8 ++
->  net/dsa/trace.h                      |  24 ++--
->  net/dsa/user.c                       |   2 +-
->  net/switchdev/switchdev.c            |   1 +
->  15 files changed, 477 insertions(+), 128 deletions(-)
-> ---
-> base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-> change-id: 20261208-mdb-pair-65233035bfbc
-> 
-> Best regards,
-> --  
-> Anatoliy Oleinikov <admin@wizle.tech>
+> [...]
 
-Hi Anatoliy,
+Applied to nfsd-testing, thanks!
 
-I think cookies are the right way to count memberships. Hw install
-needs separate tracking though. If two groups share a MAC/VID and VLAN recreation
-clears the hw entry, replacing either group should reinstall it and leave the
-count at two. In v3 the existing cookie makes replace a noop.
+[1/1] svcrdma: allow initialization when sysctl is disabled
+      commit: 52fde7f35ca8d2ff9eaa1da99c85a980cf736a08
 
-Failed deletion or rollback also needs to leave enough state for
-cleanup to be retried. The silent L2 host leave needs to retire its
-cookie so repeated joins don't accumulate refs.
-
-I'd keep the current IGMPv3/MLDv2 notifications so state changes can
-still retry a failed add.
-
-Also since patch 3 is a performance change, please include before/after numbers
-for the same cookie implementation with and without the hash table. How long is
-RTNL held during MDB replay and teardown at small and large group counts?
-
-Cheers,
-  Nik
+--
+Chuck Lever <cel@kernel.org>
